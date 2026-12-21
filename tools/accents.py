@@ -157,43 +157,45 @@ def _base_strokes(base, P, dotless):
     return st, ls, rs
 
 
-def _make(uv, base, marks):
+def _make(uv, base, marks, bchar=None):
+    ch = bchar or base
+
     def fn(P):
-        dotless = base in "ij" and any(mk in ABOVE for mk in marks)
+        dotless = ch in "ijіј" and any(mk in ABOVE for mk in marks)
         st, ls, rs = _base_strokes(base, P, dotless)
         x0, y0, x1, y1 = _bounds(st)
-        upper = base.isupper()
+        upper = ch.isupper()
         cx = (x0 + x1) / 2
-        if base in "ij":
+        if ch in "ijіј":
             cx = 0                                    # the stem
-        if base in "aq" and P.a_form != "single" and base == "a":
+        if ch in "aq" and P.a_form != "single" and ch == "a":
             cx = (x0 + x1) / 2
         out = list(st)
-        top = (P.cap if upper else (P.xh if base not in "bdfhklt" else P.asc)) + _gap(P)
-        if base in "ij":
+        top = (P.cap if upper else (P.xh if ch not in "bdfhklt" else P.asc)) + _gap(P)
+        if ch in "ijіј":
             top = P.xh + _gap(P)
         s = 0.82 if upper else 1.0
         s *= 1 - 0.22 * getattr(P, "bold", 0.0)      # heavy weights: compact marks so neighbours don't touch
-        if base in "iIjlJt" or base == "dotlessi":
+        if ch in "iIjlJt" or ch == "dotlessi":
             s *= 0.78                                 # narrow letters: keep the mark within the letter's space
         for mk in marks:
-            if mk == 0x30C and base in CARON_VERT:
-                out += mk_caronvert(P, x1 + P.nw * 0.12 if base != "L" else x0 + P.capw * 0.30,
-                                    (P.asc if base != "L" else P.cap) - P.w, s)
+            if mk == 0x30C and ch in CARON_VERT:
+                out += mk_caronvert(P, x1 + P.nw * 0.12 if ch != "L" else x0 + P.capw * 0.30,
+                                    (P.asc if ch != "L" else P.cap) - P.w, s)
             elif mk in ABOVE:
-                if base == "g":
+                if ch == "g":
                     top = P.xh + _gap(P)
                 out += ABOVE[mk](P, cx, top, s)
                 top += _h(P, s) + _gap(P) * 0.8
-            elif mk == 0x327 and base in COMMA_BELOW:
-                if base == "g":   # ģ: turned comma above
+            elif mk == 0x327 and ch in COMMA_BELOW:
+                if ch == "g":   # ģ: turned comma above
                     out += [S(cx - P.nw * 0.03, P.xh + P.W * 0.9).L(cx + P.nw * 0.07, P.xh + P.W * 0.9 + _h(P, 1))]
                 else:
                     out += mk_commabelow(P, cx, 0, s)
             elif mk == 0x327:
                 out += mk_cedilla(P, cx, 0, s)
             elif mk == 0x328:
-                out += mk_ogonek(P, x1 - P.w if base not in "aeiu" else x1 - P.w, 0, s)
+                out += mk_ogonek(P, x1 - P.w if ch not in "aeiu" else x1 - P.w, 0, s)
             else:
                 raise KeyError(hex(mk))
         return out, ls, rs

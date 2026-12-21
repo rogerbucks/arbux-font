@@ -762,5 +762,7 @@ def g_slash(P):
 
 
 import accents  # noqa: E402  (registers accented + extra Western European letters)
+import symbols  # noqa: E402  (punctuation, currency, maths, arrows, shapes, UI symbols)
+import scripts  # noqa: E402  (Greek and Cyrillic)
 
 GLYPH_ORDER = [".notdef", "space"] + list(G.keys())
