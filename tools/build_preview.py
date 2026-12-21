@@ -25,6 +25,7 @@ SIDE = {"S": 1.0, "R": 0.82, "O": 0.62, "D": 0.30, "N": -0.35}
 LAST = {}
 ACCENT_AIR = (0.03, 0.09)  # extra sidebearing (in sb) each side of accented letters: (lightest, heaviest)
 FIG_AIR = 0.10        # extra sidebearing each side of figures
+SPACE_W = 0.92        # word space, in n-widths (Roger: space between numbers too tight at 0.78)
 LOW_MARKS = {"period", "comma", "colon", "semicolon"}
 
 
@@ -41,7 +42,7 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
         nd.moveTo((x0, y0)); nd.lineTo((x0, y1)); nd.lineTo((x1, y1)); nd.lineTo((x1, y0)); nd.closePath()
     glyphs[".notdef"] = nd.glyph(); metrics[".notdef"] = (500, 50)
     glyphs["space"] = TTGlyphPen(None).glyph()
-    metrics["space"] = (match["space"] if match else int(p.nw * 0.78), 0)
+    metrics["space"] = (match["space"] if match else int(p.nw * SPACE_W), 0)
     LAST["space"] = metrics["space"][0]
     cmap[0x20] = "space"
     for name, (uni, fn) in G.items():
