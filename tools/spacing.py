@@ -168,7 +168,7 @@ def auto_kern(shapes, p, names, factor=0.7, minimum=20):
             else:
                 kerns.pop((a, b), None)
     import kern_review
-    return kern_review.apply(kerns, p.sb)
+    return kern_review.apply(kerns, p.sb, p.W)
 
 
 NEAREST = False

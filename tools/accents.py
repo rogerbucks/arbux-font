@@ -45,6 +45,11 @@ def _shift(strokes, dx, dy=0):
 # ---------------------------------------------------------------- marks
 # Each mark: (P, cx, y, s) -> strokes. y is the bottom of the mark zone (above letters) or the
 # baseline (below); s scales the mark (1 lowercase, smaller for capitals).
+def _gap(P):
+    """Space between letter and accent: keeps a fixed minimum so light weights don't crowd."""
+    return P.xh * 0.07 + P.W * 0.45
+
+
 def _h(P, s):
     return P.xh * 0.20 * s
 
@@ -70,11 +75,11 @@ def mk_caron(P, cx, y, s):
 
 
 def _dot_r(P):
-    return P.w * 1.12
+    return P.w * 1.12 * (1 - 0.15 * getattr(P, "bold", 0.0))
 
 
 def mk_dieresis(P, cx, y, s):
-    r = _dot_r(P); d = max(P.nw * 0.19 * s, r * 1.6)
+    r = _dot_r(P); d = max(P.nw * 0.19 * s, r * 1.45)
     return [Dot(cx - d, y + r, r), Dot(cx + d, y + r, r)]
 
 
@@ -163,19 +168,22 @@ def _make(uv, base, marks):
         if base in "aq" and P.a_form != "single" and base == "a":
             cx = (x0 + x1) / 2
         out = list(st)
-        top = (P.cap if upper else (P.xh if base not in "bdfhklt" else P.asc)) + P.W * 0.85
+        top = (P.cap if upper else (P.xh if base not in "bdfhklt" else P.asc)) + _gap(P)
         if base in "ij":
-            top = P.xh + P.W * 0.85
+            top = P.xh + _gap(P)
         s = 0.82 if upper else 1.0
+        s *= 1 - 0.22 * getattr(P, "bold", 0.0)      # heavy weights: compact marks so neighbours don't touch
+        if base in "iIjlJt" or base == "dotlessi":
+            s *= 0.78                                 # narrow letters: keep the mark within the letter's space
         for mk in marks:
             if mk == 0x30C and base in CARON_VERT:
                 out += mk_caronvert(P, x1 + P.nw * 0.12 if base != "L" else x0 + P.capw * 0.30,
                                     (P.asc if base != "L" else P.cap) - P.w, s)
             elif mk in ABOVE:
                 if base == "g":
-                    top = P.xh + P.W * 0.85
+                    top = P.xh + _gap(P)
                 out += ABOVE[mk](P, cx, top, s)
-                top += _h(P, s) + P.W * 1.2
+                top += _h(P, s) + _gap(P) * 0.8
             elif mk == 0x327 and base in COMMA_BELOW:
                 if base == "g":   # ģ: turned comma above
                     out += [S(cx - P.nw * 0.03, P.xh + P.W * 0.9).L(cx + P.nw * 0.07, P.xh + P.W * 0.9 + _h(P, 1))]
@@ -258,11 +266,14 @@ def g_Thorn(P):
 
 
 def g_germandbls(P):
-    k = m(P); rT = P.nw * 0.40; ym = k["A"] - 2 * rT + P.w * 0.6
-    s1 = S(0, k["B"]).L(0, k["A"] - rT).arc(rT, k["A"] - rT, rT, rT, 180, -90, P.n)
-    bw = P.nw * 0.56
-    lo = S(rT * 0.55, ym).L(rT * 0.8, ym).arc(rT * 0.8, (ym + k["B"]) / 2, bw * 0.9, (ym - k["B"]) / 2,
-                                               90, -90, P.n).L(P.nw * 0.20, k["B"])
+    """ß: stem + arch into a small upper bowl, then an open lower bowl whose end stays clear of the stem."""
+    k = m(P); rT = P.nw * 0.40
+    yc = k["A"] - rT
+    s1 = S(0, k["B"]).L(0, yc).arc(rT, yc, rT, rT, 180, -60, P.n)
+    xe, ye = rT + rT * 0.5, yc - rT * 0.866          # where the upper bowl ends (angle -60)
+    bw = P.nw * 0.50
+    ry = (ye - k["B"] + P.ov) / 2
+    lo = S(xe, ye).arc(xe, ye - ry, bw, ry, 90, -105, P.n)
     return [s1, lo], "S", "R"
 
 

@@ -19,7 +19,19 @@ def _pair(s):
     return tuple(NAMES.get(c, c) for c in s)
 
 
-def apply(kerns, sb):
+# Weight-dependent fixes (Roger, review 2): (sidebearings at the lightest master, at the heaviest),
+# blended linearly by stroke weight. Applied to every pair in the left x right letter sets.
+STRAIGHT_LEFT = "bhiklmnpru"
+ROUND = "acdegoqs"
+BY_WEIGHT = [
+    ("a", "l" + STRAIGHT_LEFT, (-0.30, -0.10)),   # "alike": a then l too loose, more so when light
+    ("l", ROUND, (0.25, -0.06)),                   # "l and": too tight when light, a smidge loose when bold
+    ("t", STRAIGHT_LEFT + "l", (0.25, 0.0)),       # "neither": th too tight when light
+]
+W_LIGHT, W_HEAVY = 44, 128
+
+
+def apply(kerns, sb, W=66):
     for p in HALVE:
         k = kerns.get(_pair(p))
         if k:
@@ -33,4 +45,10 @@ def apply(kerns, sb):
         for b in "abcdefghijklmnopqrstuvwxyz":
             if (a + b) not in HALVE:
                 kerns[(a, b)] = int(round((kerns.get((a, b), 0) - f * sb) / 2) * 2)
+    t = min(1.0, max(0.0, (W - W_LIGHT) / (W_HEAVY - W_LIGHT)))
+    for lefts, rights, (lo, hi) in BY_WEIGHT:
+        f = lo + (hi - lo) * t
+        for a in lefts:
+            for b in rights:
+                kerns[(a, b)] = int(round((kerns.get((a, b), 0) + f * sb) / 2) * 2)
     return {k: v for k, v in kerns.items() if v}
