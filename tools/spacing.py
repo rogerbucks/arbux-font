@@ -116,4 +116,32 @@ def auto_kern(shapes, p, names, factor=0.7, minimum=20):
             k = max(k, p.sb * 0.33 - float(np.min(d)))
             if k < -minimum:
                 kerns[(a, b)] = int(round(k / 2) * 2)
+    # Small marks (. , ' ") only sit in one band of the line. The area measure above under-reads
+    # them (e.g. "T." or "\"A" stayed loose), so kern them by the nearest ink *within their band*,
+    # matched to how close they sit to a plain straight-sided letter.
+    for a in names:
+        for b in names:
+            if (a in MARKS) == (b in MARKS):
+                continue
+            mark, other = (b, a) if b in MARKS else (a, b)
+            band = np.isfinite(prof[mark][0])
+            ref = "H" if (len(other) == 1 and other.isupper()) or other in FIGS_ else "n"
+            def gap(x, y, rows):
+                return float(np.min((shapes[x][2] - prof[x][1][rows]) + prof[y][0][rows]))
+            target = gap(ref, mark, band) if mark == b else gap(mark, ref, band)
+            have = gap(a, b, band)
+            if not np.isfinite(have):
+                continue
+            # tuck only part of the way into open space, and never more than ~1.2 sidebearings
+            k = max((target - have) * 0.6, -p.sb * 1.2)
+            La, Ra = prof[a]; Lb, Rb = prof[b]
+            k = max(k, p.sb * 0.33 - float(np.min((shapes[a][2] - Ra) + Lb)), -p.sb * 2.4)
+            if k < -minimum:
+                kerns[(a, b)] = int(round(k / 2) * 2)
+            else:
+                kerns.pop((a, b), None)
     return kerns
+
+
+MARKS = {"period", "comma", "quotesingle", "quotedbl", "quoteright"}
+FIGS_ = {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"}
