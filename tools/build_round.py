@@ -3,7 +3,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from build_preview import build, DIRECTIONS
 
-NARROW = dict(nw=304, capw=372, W=90, xh=560)
+NARROW = dict(nw=289, capw=354, W=90, xh=560)  # 5% narrower again, per Roger
 PICKED = dict(NARROW, zero="plain", eight="stacked", arch_ya=0.55, arch_t0=180)
 OPTIONS = {
     "1": dict(zero="slash", eight="stacked", arch_ya=0.55, arch_t0=180),
