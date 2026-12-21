@@ -100,13 +100,40 @@ def auto_kern(shapes, p, names, factor=0.7, minimum=20):
         comb = np.minimum(ra + lb, rsb + lsb + 2 * depth)
         return float(np.mean(comb - indiv))
 
+    def nearest(a, b, zone):
+        """How much further apart the pair's closest points are than each glyph's own closest point.
+
+        Per-glyph optical spacing already balances each letter's open area against a straight
+        neighbour, so a straight or one-sided pair (ll, rn, Hn) needs no kern. Kerning is only for
+        pairs whose closest points sit at different heights (To, Wa, LT), where a gap opens up.
+        """
+        La, Ra = prof[a]; Lb, Rb = prof[b]
+        ra = shapes[a][2] - Ra[zone]; lb = Lb[zone]
+        both = np.isfinite(ra) & np.isfinite(lb)
+        if not both.any():
+            return 0.0
+        rsb = float(np.min(ra[np.isfinite(ra)])); lsb = float(np.min(lb[np.isfinite(lb)]))
+        return float(np.min(ra[both] + lb[both])) - (rsb + lsb)
+
+    def straight(g, side, zone, depth):
+        """True if the glyph's facing side is mostly a vertical stem (l, n, H, r's left, b's left)."""
+        L, R = prof[g]
+        x = (shapes[g][2] - R[zone]) if side == 1 else L[zone]
+        x = x[np.isfinite(x)]
+        if len(x) == 0:
+            return False
+        return float(np.mean(x <= np.min(x) + 0.08 * depth)) >= 0.6
+
     dx_, dc_ = 0.16 * p.xh, 0.16 * p.cap
     kerns = {}
     for a in names:
         for b in names:
             low = (len(a) == 1 and a.islower()) or (len(b) == 1 and b.islower())
             zone, depth = (zx, dx_) if low else (zc, dc_)
-            k = -interaction(a, b, zone, depth) * factor
+            own = lambda g: (zx, dx_) if (len(g) == 1 and g.islower()) else (zc, dc_)
+            if straight(a, 1, *own(a)) or straight(b, 0, *own(b)):
+                continue     # optical spacing already balanced this pair against a straight side
+            k = -nearest(a, b, zone) * factor if NEAREST else -interaction(a, b, zone, depth) * factor
             k = max(k, -p.sb * 2.4)
             if k >= -minimum:
                 continue
@@ -140,8 +167,10 @@ def auto_kern(shapes, p, names, factor=0.7, minimum=20):
                 kerns[(a, b)] = int(round(k / 2) * 2)
             else:
                 kerns.pop((a, b), None)
-    return kerns
+    import kern_review
+    return kern_review.apply(kerns, p.sb)
 
 
+NEAREST = False
 MARKS = {"period", "comma", "quotesingle", "quotedbl", "quoteright"}
 FIGS_ = {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"}

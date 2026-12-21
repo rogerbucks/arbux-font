@@ -744,7 +744,7 @@ def g_pl(P):
     cy = P.cap * 0.38; ry = P.cap * 0.62; rx = P.nw * 0.55
     s = S(*_se(rx, cy, rx, ry, math.radians(112), 2.0))
     s.arc(rx, cy, rx, ry, 112, 248, 2.0, join=False)
-    return [s], "R", "O"
+    return [s], "R", "S"     # inner side spaced like a stem: "(T", "(j" were too tight
 
 
 @glyph("parenright", 0x29)
