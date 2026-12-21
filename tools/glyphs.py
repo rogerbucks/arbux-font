@@ -759,4 +759,6 @@ def g_slash(P):
     return [S(0, P.desc * 0.55).L(P.nw * 0.85, k["C"])], "D", "D"
 
 
+import accents  # noqa: E402  (registers accented + extra Western European letters)
+
 GLYPH_ORDER = [".notdef", "space"] + list(G.keys())

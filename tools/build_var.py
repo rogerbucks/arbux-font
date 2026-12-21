@@ -22,6 +22,7 @@ from glyphs import G, GLYPH_ORDER, P
 from build_caption import TEXT, CAPTION, MICRO
 from build_weights_demo import AIRYK
 import varstroke as vs
+from accents import COMPOSITE, kern_fea
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = f"{ROOT}/build/var"
@@ -69,12 +70,17 @@ def master(wght, opsz, ref, kern_pairs):
         nd.moveTo((x0, y0)); nd.lineTo((x0, y1)); nd.lineTo((x1, y1)); nd.lineTo((x1, y0)); nd.closePath()
     glyphs[".notdef"] = nd.glyph(); metrics[".notdef"] = (500, 50)
     glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (ref["space"] - tight, 0)
+    dxs = {}
     for name, (uni, fn) in G.items():
         cs = vs.contours(fn(p)[0], W)
         xmin, _, xmax, _ = vs.bounds(cs)
         adv0, lsb0, w0 = ref["metrics"][name]
-        lsb = lsb0 - ((xmax - xmin) - w0) / 2 - tight / 2      # centre in the reference advance
-        dx = lsb - xmin
+        if name in COMPOSITE:
+            dx = dxs[COMPOSITE[name]]                          # sit exactly on the base letter
+        else:
+            lsb = lsb0 - ((xmax - xmin) - w0) / 2 - tight / 2  # centre in the reference advance
+            dx = lsb - xmin
+        dxs[name] = dx
         pen = TTGlyphPen(None)
         vs.draw(cs, pen, dx=dx)
         g = pen.glyph()
@@ -97,7 +103,7 @@ def master(wght, opsz, ref, kern_pairs):
     fb.setupOS2(sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
                 sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0x80)
     fb.setupPost()
-    fea = "feature kern {\n" + "".join(f"  pos {a} {b} {ref['kerns'].get((a, b), 0)};\n" for a, b in kern_pairs) + "} kern;\n"
+    fea = kern_fea({pr: ref["kerns"].get(pr, 0) for pr in kern_pairs})
     addOpenTypeFeaturesFromString(fb.font, fea)
     fb.setupHead(unitsPerEm=1000)
     path = f"{OUT}/masters/ArbuxSans-wght{wght}-opsz{opsz}.ttf"

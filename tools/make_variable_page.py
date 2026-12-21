@@ -51,6 +51,12 @@ footer{color:var(--mute);font-size:14px}
 <p id="sample">Reading speed improves with open letter shapes. Zero and capital O never look alike: 0O, and neither do 1, l and I. Typography, AVA, Lol, rhythm, minimum. The quick brown fox jumps over the lazy dog. 0123456789.</p>
 </div></section>
 <section class="band"><div class="wrap">
+<h2>Western European letters (new)</h2>
+<p class="note">Every accented letter is built from its base letter, so it shares the base letter's spacing and kerning at every weight and size.</p>
+<p class="acc" style="font-size:34px;line-height:1.5;overflow-wrap:anywhere;margin:0 0 8px">ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħĨĩĪīĬĭĮįİıĲĳĴĵĶķĸĹĺĻļĽľĿŀŁłŃńŅņŇňŊŋŌōŎŏŐőŒœŔŕŖŗŘřŚśŜŝŞşŠšŢţŤťŦŧŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽž</p>
+<p class="acc" style="font-size:22px;margin:0">Ærøskøbing, Œuvre, Straße, Þórður, Łódź, Dvořák, Đakovo, São João, Çağrı, Ångström, Słońce, Győr, Ţară, Žluťoučký kůň.</p>
+</div></section>
+<section class="band"><div class="wrap">
 <h2>Size waterfall</h2>
 <p class="note">Same text at every size, using the weight above. Sizes are in CSS pixels; points are three quarters of that.</p>
 <div class="fall" id="fall"></div>
@@ -63,7 +69,7 @@ footer{color:var(--mute);font-size:14px}
 <button id="play" type="button">Play zoom</button></div>
 <div class="view" id="v"></div>
 </div></section>
-<footer class="band"><div class="wrap">Arbux Sans, early build: Latin letters, figures and basic punctuation only. Accents, italics, Greek, Cyrillic and symbols come next. SIL Open Font License 1.1.</div></footer>
+<footer class="band"><div class="wrap">Arbux Sans, early build: Latin with Western European accents, figures and basic punctuation. Italics, Greek, Cyrillic and symbols come next. SIL Open Font License 1.1.</div></footer>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -75,7 +81,7 @@ function name(w){let b=WN[0];for(const x of WN)if(Math.abs(x[0]-w)<Math.abs(b[0]
 function upd(){const w=+$('w').value,s=+$('s').value,a=$('auto').checked;
  $('wr').textContent=name(w);$('sr').textContent=s+'px \u00b7 '+(s*.75).toFixed(1)+'pt';
  const sm=$('sample');sm.style.fontWeight=w;sm.style.fontSize=s+'px';sm.style.fontOpticalSizing=a?'auto':'none';sm.style.fontVariationSettings=a?'normal':"'opsz' 16";
- $('fall').style.fontWeight=w;document.querySelectorAll('.node').forEach(n=>n.style.fontWeight=w)}
+ $('fall').style.fontWeight=w;document.querySelectorAll('.acc').forEach(a=>a.style.fontWeight=w);document.querySelectorAll('.node').forEach(n=>n.style.fontWeight=w)}
 for(const i of ['w','s','auto'])$(i).addEventListener('input',upd);
 const labels=['Reading speed improves with open letter shapes','Low vision readers need taller lowercase letters','Spacing that is too tight slows every reader','Kerning fixes awkward gaps between pairs','Dyslexia style guides ask for wider spacing','Zero and capital O must never be confused','Small sizes need heavier and simpler shapes','Hinting snaps strokes to the pixel grid','Variable fonts blend weights smoothly','Large headings look better slightly tighter','Greek and Cyrillic come after the Latin set','Symbols and arrows match the stroke style'];
 const W=168,H=64,GX=210,GY=112,FS=14,cols=4;

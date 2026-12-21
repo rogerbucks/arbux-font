@@ -5,6 +5,7 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from skeleton import outline, to_ttglyph
 from glyphs import G, GLYPH_ORDER, P
+from accents import COMPOSITE, SPECIAL, kern_fea
 from spacing import optical_sidebearings, auto_kern
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 
@@ -45,7 +46,16 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
         strokes, ls, rs = fn(p)
         pp = outline(strokes, p.W)
         xmin, ymin, xmax, ymax = pp.bounds
-        if p.optical and ((len(name) == 1 and name.isalpha()) or name in FIGS):
+        if name in COMPOSITE:
+            # accented letter: exactly the base letter's position and advance
+            dx, adv = shapes[COMPOSITE[name]][1], shapes[COMPOSITE[name]][2]
+            glyphs[name] = to_ttglyph(pp, dx)
+            metrics[name] = (adv, round(xmin + dx))
+            LAST.setdefault("w", {})[name] = (adv, round(xmin + dx), xmax - xmin)
+            shapes[name] = (pp, dx, adv)
+            cmap[uni] = name
+            continue
+        if p.optical and ((len(name) == 1 and name.isalpha()) or name in FIGS or name in SPECIAL):
             lower = len(name) == 1 and name.islower()
             zone = (0, p.xh) if lower else (0, p.cap)
             depth = 0.16 * (zone[1] - zone[0])
@@ -95,7 +105,7 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
         kn = [n for n in shapes if (len(n) == 1 and n.isalpha()) or n in FIGS or n in ('period','comma','quoteright','quotedbl','quotesingle','hyphen')]
         kerns = match["kerns"] if match else auto_kern(shapes, p, kn, factor=getattr(p, 'kern_factor', 0.7), minimum=getattr(p, 'kern_min', 20))
         LAST["kerns"] = kerns
-        fea = 'feature kern {\n' + ''.join(f'  pos {a} {b} {v};\n' for (a, b), v in kerns.items()) + '} kern;\n'
+        fea = kern_fea(kerns)
         addOpenTypeFeaturesFromString(fb.font, fea)
         print(f'{tag}: {len(kerns)} kerning pairs')
     fb.setupHead(unitsPerEm=1000)
