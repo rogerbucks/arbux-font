@@ -28,6 +28,7 @@ class P:
         self.spurs = False     # dyslexia b/d p/q differentiation
         self.sb = 62           # sidebearing for straight sides
         self.track = 0
+        self.optical = False
         self.__dict__.update(kw)
 
     @property

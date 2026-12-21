@@ -5,6 +5,8 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from skeleton import outline, to_ttglyph
 from glyphs import G, GLYPH_ORDER, P
+from spacing import optical_sidebearings, auto_kern
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 
 DIRECTIONS = {
     "A": dict(label="Soft", W=84, xh=530, nw=296, capw=380, n=2.25, arch_t0=166,
@@ -15,6 +17,7 @@ DIRECTIONS = {
               a_form="double", zero="slash", spurs=True, sb=84),
 }
 
+FIGS = {"zero","one","two","three","four","five","six","seven","eight","nine"}
 SIDE = {"S": 1.0, "R": 0.82, "O": 0.62, "D": 0.30, "N": -0.35}
 
 
@@ -25,7 +28,7 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
     if W:
         d["W"] = W
     p = P(**d)
-    glyphs, metrics, cmap = {}, {}, {}
+    glyphs, metrics, cmap, shapes = {}, {}, {}, {}
     nd = TTGlyphPen(None)
     for (x0, y0, x1, y1) in [(50, 0, 450, 700), (100, 50, 400, 650)]:
         nd.moveTo((x0, y0)); nd.lineTo((x0, y1)); nd.lineTo((x1, y1)); nd.lineTo((x1, y0)); nd.closePath()
@@ -36,12 +39,22 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
         strokes, ls, rs = fn(p)
         pp = outline(strokes, p.W)
         xmin, ymin, xmax, ymax = pp.bounds
-        lsb = p.sb * SIDE[ls] + p.track / 2
-        rsb = p.sb * SIDE[rs] + p.track / 2
+        if p.optical and (name.isalpha() or name in FIGS):
+            lower = len(name) == 1 and name.islower()
+            zone = (0, p.xh) if lower else (0, p.cap)
+            depth = 0.16 * (zone[1] - zone[0])
+            ref = p.sb * 1.22 if lower else p.sb * 1.32
+            lsb, rsb = optical_sidebearings(pp, zone, ref, depth)
+            lsb = max(lsb, -p.sb * 0.6) + p.track / 2
+            rsb = max(rsb, -p.sb * 0.6) + p.track / 2
+        else:
+            lsb = p.sb * SIDE[ls] + p.track / 2
+            rsb = p.sb * SIDE[rs] + p.track / 2
         dx = round(lsb - xmin)
         glyphs[name] = to_ttglyph(pp, dx)
         adv = round(lsb + (xmax - xmin) + rsb)
         metrics[name] = (adv, round(xmin + dx))
+        shapes[name] = (pp, dx, adv)
         cmap[uni] = name
     tag = tag or key
     fam = f"Arbux Preview {tag} {label}"
@@ -59,6 +72,12 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
                 sxHeight=p.xh, sCapHeight=p.cap, usWeightClass=700 if weight_name == "Bold" else 400,
                 fsSelection=0x80 | (0x20 if weight_name == "Bold" else 0x40))
     fb.setupPost()
+    if p.optical:
+        kn = [n for n in shapes if n.isalpha() or n in FIGS or n in ('period','comma','quoteright','quotedbl','quotesingle','hyphen')]
+        kerns = auto_kern(shapes, p, kn)
+        fea = 'feature kern {\n' + ''.join(f'  pos {a} {b} {v};\n' for (a, b), v in kerns.items()) + '} kern;\n'
+        addOpenTypeFeaturesFromString(fb.font, fea)
+        print(f'{tag}: {len(kerns)} kerning pairs')
     fb.setupHead(unitsPerEm=1000)
     os.makedirs(out, exist_ok=True)
     base = f"{out}/ArbuxPreview{tag}-{weight_name}"
