@@ -36,7 +36,9 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
     for (x0, y0, x1, y1) in [(50, 0, 450, 700), (100, 50, 400, 650)]:
         nd.moveTo((x0, y0)); nd.lineTo((x0, y1)); nd.lineTo((x1, y1)); nd.lineTo((x1, y0)); nd.closePath()
     glyphs[".notdef"] = nd.glyph(); metrics[".notdef"] = (500, 50)
-    glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (int(p.nw * 0.78), 0)
+    glyphs["space"] = TTGlyphPen(None).glyph()
+    metrics["space"] = (match["space"] if match else int(p.nw * 0.78), 0)
+    LAST["space"] = metrics["space"][0]
     cmap[0x20] = "space"
     for name, (uni, fn) in G.items():
         strokes, ls, rs = fn(p)
