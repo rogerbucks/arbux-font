@@ -83,7 +83,7 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
                        "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
                        "licenseInfoURL": "https://openfontlicense.org"})
     fb.setupOS2(sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
-                sxHeight=p.xh, sCapHeight=p.cap, usWeightClass=700 if weight_name == "Bold" else 400,
+                sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=700 if weight_name == "Bold" else 400,
                 fsSelection=0x80 | (0x20 if weight_name == "Bold" else 0x40))
     fb.setupPost()
     if p.optical:

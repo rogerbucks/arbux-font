@@ -196,11 +196,12 @@ def g_a(P):
     if P.a_form == "single":
         rx = P.nw * 0.52; xs = 2 * rx
         return [S(xs, k["X"]).L(xs, k["B"]), bowl_left(P, xs, k["X"], k["B"], rx)], "R", "S"
+    b = getattr(P, "bold", 0.0)
     sa = P.nw * 0.90
-    ya = P.xh * 0.58
+    ya = P.xh * (0.58 + 0.03 * b)        # heavy strokes: lift the top arch to give the bowl room
     ry = k["X"] + P.ov - ya
     top = S(sa, k["B"]).L(sa, ya).arc(sa / 2, ya, sa / 2, ry, 0, 152, P.n, join=False)
-    ybt = P.xh * 0.54 - k["w"]
+    ybt = P.xh * (0.54 + 0.04 * b) - k["w"]
     rb = sa * 0.48
     cy = (ybt + k["B"] - P.ov) / 2
     bry = (ybt - (k["B"] - P.ov)) / 2
@@ -228,10 +229,12 @@ def g_c(P):
 
 @glyph("e", 0x65)
 def g_e(P):
-    k = m(P); rx = P.nw * 0.52; ye = P.xh * 0.52
+    k = m(P); rx = P.nw * 0.52
+    b = getattr(P, "bold", 0.0)          # 0 at the text weight, 1 at the heaviest master
+    ye = P.xh * (0.52 - 0.03 * b)        # heavy strokes: lower the bar so the eye stays open
     t = math.degrees(math.asin(min(1, (ye - k["cy"]) / k["ry"])))
     s = S(rx - rx * 0.92, ye).L(2 * rx, ye)
-    s.arc(rx, k["cy"], rx, k["ry"], t, 328, P.n)
+    s.arc(rx, k["cy"], rx, k["ry"], t, 328 - 14 * b, P.n)   # and open the aperture
     return [s], "R", "O"
 
 

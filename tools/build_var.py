@@ -2,7 +2,7 @@
 
 Axes
   wght 200-800, default 400. Roger's chosen stroke (W=66, shown as 'Light' in the demos) is the
-       Regular (400) master, so apps get it without setting a weight. 200 -> W44, 800 -> W150.
+       Regular (400) master, so apps get it without setting a weight. 200 -> W44, 800 -> W128 (see weight_params).
   opsz 5-72 (CSS px), default 16. Masters at 5 (Micro), 10 (Caption) and 16 (Text).
        Text (>= 16px) tightens spacing by TIGHTEN em; from 10px down it is C's airy spacing.
 
@@ -26,21 +26,42 @@ import varstroke as vs
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = f"{ROOT}/build/var"
 TIGHTEN = 0.02                     # em removed per glyph at >= 16px (Roger: D at -2%)
-WGHT = {200: 44, 400: 66, 800: 150}
+WGHT = {200: 44, 400: 66, 800: 128}
 OPSZ = {16: {}, 10: dict(xh=CAPTION["xh"], ov=12), 5: dict(xh=MICRO["xh"], asc=MICRO["asc"], desc=MICRO["desc"], ov=14)}
-WSCALE = {16: 1.0, 10: CAPTION["W"] / TEXT["W"], 5: MICRO["W"] / TEXT["W"]}
+WADD = {16: 0, 10: 10, 5: 18}       # small sizes: a little heavier, added (not scaled) so bold stays sane
 FAMILY = "Arbux Sans"
+
+
+W_TEXT = 66
+
+
+def weight_params(W):
+    """Weight compensation, so heavy weights keep their counters and their spacing balance.
+
+    Strokes grow inward as well as outward, so without help the counters of a, e, s, 8, B shrink
+    while the gaps between letters stay the same: the eye reads that as loose spacing and clogged
+    letters. Heavy masters therefore get wider letters (most of the added weight goes to width),
+    smaller sidebearings, a touch more x-height, and per-glyph fixes keyed on `bold`.
+    """
+    d = W - W_TEXT
+    hv = max(0.0, d)
+    return dict(nw=AIRYK["nw"] + 0.75 * hv, capw=AIRYK["capw"] + 0.75 * hv,
+                sb=AIRYK["sb"] - 0.5 * d, xh=round(AIRYK["xh"] + 0.25 * hv),
+                bold=hv / (WGHT[800] - W_TEXT))
 
 
 def reference(W):
     """Optical spacing + kerning of the airy Text design at stroke W (the static build)."""
-    bp.build("B", over=dict(AIRYK, W=W), tag=f"VarRef{round(W)}", out=f"{OUT}/ref")
+    bp.build("B", over=dict(AIRYK, W=W, **weight_params(W)), tag=f"VarRef{round(W)}", out=f"{OUT}/ref")
     return dict(metrics=dict(bp.LAST["metrics"]), kerns=dict(bp.LAST["kerns"]), space=bp.LAST["space"])
 
 
 def master(wght, opsz, ref, kern_pairs):
-    W = WGHT[wght] * WSCALE[opsz]
-    p = P(**dict(AIRYK, W=W, **OPSZ[opsz]))
+    W = WGHT[wght] + WADD[opsz]
+    wp = weight_params(WGHT[wght])
+    if "xh" in OPSZ[opsz]:
+        wp["xh"] = OPSZ[opsz]["xh"] + (wp["xh"] - AIRYK["xh"])
+    p = P(**dict(AIRYK, **dict(OPSZ[opsz], **wp), W=W))
     tight = round(TIGHTEN * 1000) if opsz == 16 else 0
     glyphs, metrics, cmap = {}, {}, {0x20: "space"}
     nd = TTGlyphPen(None)
