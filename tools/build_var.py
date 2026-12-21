@@ -1,0 +1,115 @@
+"""Build the Arbux Sans variable font (wght + opsz) from the locked D design.
+
+Axes
+  wght 200-800, default 400. Roger's chosen stroke (W=66, shown as 'Light' in the demos) is the
+       Regular (400) master, so apps get it without setting a weight. 200 -> W44, 800 -> W150.
+  opsz 5-72 (CSS px), default 16. Masters at 5 (Micro), 10 (Caption) and 16 (Text).
+       Text (>= 16px) tightens spacing by TIGHTEN em; from 10px down it is C's airy spacing.
+
+Every glyph is drawn with tools/varstroke.py, so all masters are point-compatible.
+Overlaps are kept (OVERLAP_SIMPLE flag); the static fonts remove them.
+"""
+import os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from fontTools.fontBuilder import FontBuilder
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
+from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, SourceDescriptor, InstanceDescriptor
+from fontTools import varLib
+from fontTools.ttLib import TTFont
+import build_preview as bp
+from glyphs import G, GLYPH_ORDER, P
+from build_caption import TEXT, CAPTION, MICRO
+from build_weights_demo import AIRYK
+import varstroke as vs
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = f"{ROOT}/build/var"
+TIGHTEN = 0.02                     # em removed per glyph at >= 16px (Roger: D at -2%)
+WGHT = {200: 44, 400: 66, 800: 150}
+OPSZ = {16: {}, 10: dict(xh=CAPTION["xh"], ov=12), 5: dict(xh=MICRO["xh"], asc=MICRO["asc"], desc=MICRO["desc"], ov=14)}
+WSCALE = {16: 1.0, 10: CAPTION["W"] / TEXT["W"], 5: MICRO["W"] / TEXT["W"]}
+FAMILY = "Arbux Sans"
+
+
+def reference(W):
+    """Optical spacing + kerning of the airy Text design at stroke W (the static build)."""
+    bp.build("B", over=dict(AIRYK, W=W), tag=f"VarRef{round(W)}", out=f"{OUT}/ref")
+    return dict(metrics=dict(bp.LAST["metrics"]), kerns=dict(bp.LAST["kerns"]), space=bp.LAST["space"])
+
+
+def master(wght, opsz, ref, kern_pairs):
+    W = WGHT[wght] * WSCALE[opsz]
+    p = P(**dict(AIRYK, W=W, **OPSZ[opsz]))
+    tight = round(TIGHTEN * 1000) if opsz == 16 else 0
+    glyphs, metrics, cmap = {}, {}, {0x20: "space"}
+    nd = TTGlyphPen(None)
+    for (x0, y0, x1, y1) in [(50, 0, 450, 700), (100, 50, 400, 650)]:
+        nd.moveTo((x0, y0)); nd.lineTo((x0, y1)); nd.lineTo((x1, y1)); nd.lineTo((x1, y0)); nd.closePath()
+    glyphs[".notdef"] = nd.glyph(); metrics[".notdef"] = (500, 50)
+    glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (ref["space"] - tight, 0)
+    for name, (uni, fn) in G.items():
+        cs = vs.contours(fn(p)[0], W)
+        xmin, _, xmax, _ = vs.bounds(cs)
+        adv0, lsb0, w0 = ref["metrics"][name]
+        lsb = lsb0 - ((xmax - xmin) - w0) / 2 - tight / 2      # centre in the reference advance
+        dx = lsb - xmin
+        pen = TTGlyphPen(None)
+        vs.draw(cs, pen, dx=dx)
+        g = pen.glyph()
+        g.flags[0] |= 0x40                                      # OVERLAP_SIMPLE
+        glyphs[name] = g
+        metrics[name] = (adv0 - tight, round(xmin + dx))
+        cmap[uni] = name
+    fb = FontBuilder(1000, isTTF=True)
+    fb.setupGlyphOrder(GLYPH_ORDER)
+    fb.setupCharacterMap(cmap)
+    fb.setupGlyf(glyphs)
+    for n, g in glyphs.items():
+        g.recalcBounds(fb.font["glyf"])
+    fb.setupHorizontalMetrics(metrics)
+    fb.setupHorizontalHeader(ascent=950, descent=-250)
+    fb.setupNameTable({"familyName": FAMILY, "styleName": "Regular",
+                       "copyright": "Copyright 2026 The Arbux Font Project Authors (https://github.com/rogerbucks/arbux-font)",
+                       "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+                       "licenseInfoURL": "https://openfontlicense.org"})
+    fb.setupOS2(sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
+                sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0x80)
+    fb.setupPost()
+    fea = "feature kern {\n" + "".join(f"  pos {a} {b} {ref['kerns'].get((a, b), 0)};\n" for a, b in kern_pairs) + "} kern;\n"
+    addOpenTypeFeaturesFromString(fb.font, fea)
+    fb.setupHead(unitsPerEm=1000)
+    path = f"{OUT}/masters/ArbuxSans-wght{wght}-opsz{opsz}.ttf"
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fb.save(path)
+    return path
+
+
+def main():
+    refs = {wg: reference(W) for wg, W in WGHT.items()}
+    pairs = sorted(set().union(*(r["kerns"] for r in refs.values())))
+    ds = DesignSpaceDocument()
+    for tag, name, lo, df, hi in [("wght", "Weight", 200, 400, 800), ("opsz", "Optical size", 5, 16, 72)]:
+        a = AxisDescriptor(); a.tag, a.name, a.minimum, a.default, a.maximum = tag, name, lo, df, hi
+        ds.addAxis(a)
+    for wg in WGHT:
+        for oz in OPSZ:
+            s = SourceDescriptor()
+            s.path = master(wg, oz, refs[wg], pairs)
+            s.location = {"Weight": wg, "Optical size": oz}
+            ds.addSource(s)
+    for wg, sty in [(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"),
+                    (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")]:
+        i = InstanceDescriptor(); i.familyName, i.styleName = FAMILY, sty
+        i.location = {"Weight": wg, "Optical size": 16}
+        ds.addInstance(i)
+    ds.write(f"{OUT}/ArbuxSans.designspace")
+    vf, _, _ = varLib.build(ds)
+    vf.save(f"{OUT}/ArbuxSans[opsz,wght].ttf")
+    vf.flavor = "woff2"
+    vf.save(f"{OUT}/ArbuxSans[opsz,wght].woff2")
+    print("variable font:", f"{OUT}/ArbuxSans[opsz,wght].ttf", len(pairs), "kerning pairs")
+
+
+if __name__ == "__main__":
+    main()

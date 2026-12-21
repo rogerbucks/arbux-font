@@ -169,6 +169,11 @@ def contours(strokes, W):
 def draw(cs, pen, dx=0, nd=0):
     r = (lambda p: (round(p[0] + dx, nd) if nd else round(p[0] + dx), round(p[1], nd) if nd else round(p[1])))
     for c in cs:
+        # a contour that ends where it started must close on exactly the same point in every
+        # master, otherwise rounding decides whether the pen drops the duplicate (point counts differ)
+        c = list(c)
+        if c[-1][0] != "M" and math.hypot(*_v(c[-1][-1], c[0][1])) < 2:
+            c[-1] = c[-1][:-1] + (c[0][1],)
         for o in c:
             if o[0] == "M":
                 pen.moveTo(r(o[1]))
@@ -183,3 +188,10 @@ def union(cs):
     pp = pathops.Path()
     draw(cs, pp.getPen(), nd=3)
     return pathops.simplify(pp, clockwise=True)
+
+
+def bounds(cs):
+    """Tight bounds of the overlapping contours (no overlap removal needed)."""
+    pp = pathops.Path()
+    draw(cs, pp.getPen(), nd=3)
+    return pp.bounds
