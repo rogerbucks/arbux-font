@@ -11,6 +11,8 @@ from build_caption import TEXT, CAPTION, MICRO
 WEIGHTS = [58, 66, 74, 82, 90]
 WIDE = dict(TEXT, nw=CAPTION["nw"], capw=CAPTION["capw"])
 AIRY = dict(TEXT, nw=MICRO["nw"], capw=MICRO["capw"], sb=MICRO["sb"])
+# D: airy letters with stronger optical kerning (pairs tighten more, smaller pairs kept)
+AIRYK = dict(AIRY, kern_factor=1.0, kern_min=10)
 if __name__ == "__main__":
     for W in WEIGHTS:
         cw, mw = round(W * CAPTION["W"] / TEXT["W"]), round(W * MICRO["W"] / TEXT["W"])
@@ -27,4 +29,9 @@ if __name__ == "__main__":
         bp.build("B", over=dict(AIRY, W=cw, xh=CAPTION["xh"], ov=12), tag=f"AiryCaption{W}", match=ref)
         bp.build("B", over=dict(AIRY, W=mw, xh=MICRO["xh"], asc=MICRO["asc"], desc=MICRO["desc"], ov=14),
                  tag=f"AiryMicro{W}", match=ref)
+        bp.build("B", over=dict(AIRYK, W=W), tag=f"AiryKText{W}")
+        ref = dict(metrics=dict(bp.LAST["metrics"]), kerns=dict(bp.LAST["kerns"]), space=bp.LAST["space"])
+        bp.build("B", over=dict(AIRYK, W=cw, xh=CAPTION["xh"], ov=12), tag=f"AiryKCaption{W}", match=ref)
+        bp.build("B", over=dict(AIRYK, W=mw, xh=MICRO["xh"], asc=MICRO["asc"], desc=MICRO["desc"], ov=14),
+                 tag=f"AiryKMicro{W}", match=ref)
         print("weight", W, "done")

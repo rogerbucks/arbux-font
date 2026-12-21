@@ -88,7 +88,7 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
     fb.setupPost()
     if p.optical:
         kn = [n for n in shapes if (len(n) == 1 and n.isalpha()) or n in FIGS or n in ('period','comma','quoteright','quotedbl','quotesingle','hyphen')]
-        kerns = match["kerns"] if match else auto_kern(shapes, p, kn)
+        kerns = match["kerns"] if match else auto_kern(shapes, p, kn, factor=getattr(p, 'kern_factor', 0.7), minimum=getattr(p, 'kern_min', 20))
         LAST["kerns"] = kerns
         fea = 'feature kern {\n' + ''.join(f'  pos {a} {b} {v};\n' for (a, b), v in kerns.items()) + '} kern;\n'
         addOpenTypeFeaturesFromString(fb.font, fea)
