@@ -11,7 +11,7 @@ html = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arbux zoom test</title>
-<meta name="claude:search" content="An interactive demo of a zoomable knowledge map labelled in an original rounded sans-serif font. A zoom slider shrinks and enlarges three identical maps: a narrow design that widens at small sizes, wide letters at every size, and wide letters with generous spacing at every size. A stroke slider changes letter weight. Labels that re-wrap while zooming are highlighted. It looks like a mind-map or graph canvas.">
+<meta name="claude:search" content="An interactive demo of a zoomable knowledge map labelled in an original rounded sans-serif font. A zoom slider shrinks and enlarges three identical maps: wide letters with spacing that grows gradually as text shrinks, wide letters at every size, and wide letters with generous spacing at every size. A stroke slider changes letter weight. Labels that re-wrap while zooming are highlighted. It looks like a mind-map or graph canvas.">
 <style>FF
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#15181c,#eef0f2);--mute:light-dark(#5b6470,#9aa3ad);--acc:#e8553d;--soft:light-dark(#fff1ec,#2a1c18);--line:light-dark(#d9dce1,#353a40);--node:light-dark(#ffffff,#1d2126)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -54,13 +54,13 @@ footer{color:var(--mute);font-size:14px}
 <button id="play" type="button">Play zoom</button>
 </div>
 <div class="panes">
-<div class="pane"><h2>A. Before: narrow, wider when small</h2><p>Small sizes switch to wider designs. <span class="stat" id="sa"></span></p><div class="view" id="va"></div></div>
+<div class="pane"><h2>A. Wide, spacing grows as you zoom out</h2><p>B's letters, with spacing that opens up gradually from 16px down to 5px, ending as airy as C. <span class="stat" id="sa"></span></p><div class="view" id="va"></div></div>
 <div class="pane"><h2>B. Wide at every size</h2><p>Wide letters everywhere. As text shrinks it blends smoothly into taller, bolder small-size shapes. <span class="stat" id="sb"></span></p><div class="view" id="vb"></div></div>
 <div class="pane"><h2>C. Wide and airy at every size</h2><p>A's widest letters and spacing, kept at every size. <span class="stat" id="sc"></span></p><div class="view" id="vc"></div></div>
 </div>
-<div class="key"><span><b>A</b> switches design at 11px and 8px.</span><span><b>B and C</b> blend from 13px down to 6px with no steps.</span></div>
+<div class="key"><span>All three blend shapes smoothly from 16px down to 5px. A also opens its spacing gradually over the same range.</span></div>
 </div></section>
-<footer class="band"><div class="wrap">B and C fake the finished font's smooth size axis by fading between two neighbouring designs. The real font redraws each letter continuously, so it will look smoother still. The stroke slider steps between five weights here; in the finished font weight is a smooth axis too. Labels are sample text.</div></footer>
+<footer class="band"><div class="wrap">The demo fakes the finished font's smooth size axis by fading between two neighbouring designs. The real font redraws each letter continuously, so it will look smoother still. The stroke slider steps between five weights here; in the finished font weight is a smooth axis too. Labels are sample text.</div></footer>
 <script>
 {
 const labels=['Reading speed improves with open letter shapes','Low vision readers need taller lowercase letters','Spacing that is too tight slows every reader','Kerning fixes awkward gaps between pairs','Dyslexia style guides ask for wider spacing','Zero and capital O must never be confused','Small sizes need heavier and simpler shapes','Hinting snaps strokes to the pixel grid','Variable fonts blend weights smoothly','Large headings look better slightly tighter','Greek and Cyrillic come after the Latin set','Symbols and arrows match the stroke style'];
@@ -69,7 +69,9 @@ const nodes=labels.map((t,i)=>({t,x:(i%cols-(cols-1)/2)*GX,y:(Math.floor(i/cols)
 const edges=[[0,1],[1,2],[2,6],[0,4],[4,5],[5,9],[3,7],[7,11],[6,10],[8,9],[10,11],[1,5]];
 const $=i=>document.getElementById(i);
 const zOf=v=>0.12*Math.pow(6/0.12,v/1000);
-function blend(px,p){const w=wt();if(px>=13)return [p+'Text'+w,null,0];if(px>=9)return [p+'Text'+w,p+'Caption'+w,(13-px)/4];if(px>=6)return [p+'Caption'+w,p+'Micro'+w,(9-px)/3];return [p+'Micro'+w,null,0]}
+function blend(px,p){const w=wt();if(px>=16)return [p+'Text'+w,null,0];if(px>=10)return [p+'Text'+w,p+'Caption'+w,(16-px)/6];if(px>=5)return [p+'Caption'+w,p+'Micro'+w,(10-px)/5];return [p+'Micro'+w,null,0]}
+const TRACK=0.128;
+function track(px){return px>=16?0:px<=5?TRACK:TRACK*(16-px)/11}
 function font(mode,px){const w=wt(),p=mode==='b'?'Arbux Wide':'Arbux ';if(px>=11)return p+'Text'+w;if(px>=8)return p+'Caption'+w;return p+'Micro'+w}
 function computeBreaks(){const c=document.createElement('canvas').getContext('2d');c.font=FS+'px "Arbux Text'+wt()+'"';const inner=W-14;breaks=nodes.map(n=>{const ws=n.t.split(' '),L=[];let cur='';for(const w of ws){const t=cur?cur+' '+w:w;if(c.measureText(t).width>inner&&cur){L.push(cur);cur=w}else cur=t}L.push(cur);return L})}
 const views={a:{el:$('va'),st:$('sa'),base:[]},b:{el:$('vb'),st:$('sb'),base:[]},c:{el:$('vc'),st:$('sc'),base:[]}};
@@ -94,7 +96,7 @@ function layout(v,mode,z,measureOnly){
   if(!d.firstChild||d.firstChild.className!=='t'){d.textContent='';const s=document.createElement('span');s.className='t';d.appendChild(s)}
   d.style.font=px+'px/1.25 "'+f+'",sans-serif';
   const t=d.firstChild;
-  if(mode==='b'||mode==='c'){const [fa,fb,tt]=blend(px,mode==='b'?'Arbux Wide':'Arbux Airy');d.style.font=px+'px/1.25 "'+fa+'",sans-serif';t.innerHTML='';const l1=document.createElement('span');l1.className='l1';l1.textContent=n.t;t.appendChild(l1);if(fb&&tt>0){const l2=document.createElement('span');l2.className='l2';l2.textContent=n.t;l2.style.fontFamily='"'+fb+'"';l2.style.opacity=tt;t.appendChild(l2)}}
+  if(mode!=='x'){const [fa,fb,tt]=blend(px,mode==='c'?'Arbux Airy':'Arbux Wide');d.style.font=px+'px/1.25 "'+fa+'",sans-serif';d.style.letterSpacing=mode==='a'?track(px)+'em':'0';t.innerHTML='';const l1=document.createElement('span');l1.className='l1';l1.textContent=n.t;t.appendChild(l1);if(fb&&tt>0){const l2=document.createElement('span');l2.className='l2';l2.textContent=n.t;l2.style.fontFamily='"'+fb+'"';l2.style.opacity=tt;t.appendChild(l2)}}
   else if(mode==='x'){t.innerHTML='';let sq=0;for(const ln of breaks[i]){const l=document.createElement('span');l.className='ln';l.textContent=ln;t.appendChild(l);const inner=W*z-2*pad,lw=l.scrollWidth;if(lw>inner){l.style.transform='scaleX('+(inner/lw)+')';sq=1}}v.sq=(v.sq||0)+sq}else{t.textContent=n.t}
   out.push(lines(d,px));
  });
