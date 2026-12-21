@@ -23,7 +23,7 @@ SIDE = {"S": 1.0, "R": 0.82, "O": 0.62, "D": 0.30, "N": -0.35}
 
 
 LAST = {}
-ACCENT_AIR = 0.09     # extra sidebearing (in sb) each side of accented letters
+ACCENT_AIR = (0.03, 0.09)  # extra sidebearing (in sb) each side of accented letters: (lightest, heaviest)
 FIG_AIR = 0.10        # extra sidebearing each side of figures
 LOW_MARKS = {"period", "comma", "colon", "semicolon"}
 
@@ -52,7 +52,8 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
             # accented letter: exactly the base letter's position and advance
             # accented letter: the base letter's position, plus a little air on both sides so
             # marks don't crowd their neighbours (Roger: accented text too tight at all weights)
-            extra = round(p.sb * ACCENT_AIR) if name not in BELOW_ONLY else 0
+            t = min(1.0, max(0.0, (p.W - 44) / (128 - 44)))
+            extra = round(p.sb * (ACCENT_AIR[0] + (ACCENT_AIR[1] - ACCENT_AIR[0]) * t)) if name not in BELOW_ONLY else 0
             dx, adv = shapes[COMPOSITE[name]][1] + extra, shapes[COMPOSITE[name]][2] + 2 * extra
             glyphs[name] = to_ttglyph(pp, dx)
             metrics[name] = (adv, round(xmin + dx))
