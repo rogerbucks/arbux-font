@@ -142,10 +142,25 @@ def mk_caronvert(P, x, y, s):
     return [S(x, y).L(x - P.nw * 0.05, y - _h(P, 1) * 1.1)]
 
 
+def mk_dotbelow(P, cx, y, s):
+    r = _dot_r(P)
+    return [Dot(cx, -P.xh * 0.10 - r, r)]
+
+
+def mk_circumflexbelow(P, cx, y, s):
+    a = P.nw * 0.22; h = P.xh * 0.16; y0 = -P.xh * 0.08 - h
+    return [S(cx - a, y0).L(cx, y0 + h).L(cx + a, y0)]
+
+
+def mk_macronbelow(P, cx, y, s):
+    a = P.nw * 0.26; y0 = -P.xh * 0.14
+    return [S(cx - a, y0).L(cx + a, y0)]
+
+
 ABOVE = {0x300: mk_grave, 0x301: mk_acute, 0x302: mk_circumflex, 0x303: mk_tilde, 0x304: mk_macron,
          0x306: mk_breve, 0x307: mk_dot, 0x308: mk_dieresis, 0x30A: mk_ring, 0x30B: mk_hungarumlaut,
          0x30C: mk_caron}
-BELOW = {0x327: mk_cedilla, 0x328: mk_ogonek}
+BELOW = {0x327: mk_cedilla, 0x328: mk_ogonek, 0x323: mk_dotbelow, 0x32D: mk_circumflexbelow, 0x331: mk_macronbelow}
 COMMA_BELOW = set("GKLNRgklnr")          # Latvian/… cedilla is drawn as a comma below
 CARON_VERT = set("dltL")
 
@@ -194,6 +209,8 @@ def _make(uv, base, marks, bchar=None):
                     out += mk_commabelow(P, cx, 0, s)
             elif mk == 0x327:
                 out += mk_cedilla(P, cx, 0, s)
+            elif mk in (0x323, 0x32D, 0x331):
+                out += BELOW[mk](P, cx, 0, s)
             elif mk == 0x328:
                 out += mk_ogonek(P, x1 - P.w if ch not in "aeiu" else x1 - P.w, 0, s)
             else:
@@ -211,7 +228,7 @@ def _register(uv, fn, base=None):
         SPECIAL.add(n)
 
 
-RANGES = list(range(0xC0, 0x100)) + list(range(0x100, 0x180))
+RANGES = list(range(0xC0, 0x100)) + list(range(0x100, 0x180)) + list(range(0x1E00, 0x1F00))
 for uv in RANGES:
     d = unicodedata.normalize("NFD", chr(uv))
     if len(d) < 2 or d[0] not in G:
@@ -364,6 +381,27 @@ def g_OE(P):
                S(xs, P.cap * 0.52).L(xs + ew * 0.85, P.cap * 0.52)]
     return st, "R", "O"
 
+
+def g_florin(P):
+    k = m(P); rt = P.nw * 0.28; x0 = P.nw * 0.30
+    s = S(x0 + rt * 1.6, k["A"]).arc(x0 + rt, k["A"] - rt * 0.3, rt * 0.6, rt * 0.6, 60, 180, 2.0).L(x0 + rt * 0.4, k["D"] + rt) \
+        .arc(x0 - rt * 0.2, k["D"] + rt, rt * 0.6, rt * 0.7, 0, -150, 2.0)
+    return [s, S(0, k["X"]).L(x0 + P.nw * 0.45, k["X"])], "O", "O"
+
+
+def _hook_top(P, x, y, right=True):
+    r = P.nw * 0.18
+    return S(x, y).arc(x + (r if right else -r), y, r, r * 1.1, 180 if right else 0, 60 if right else 120, 2.0)
+
+
+_register(0x180, _with("b", lambda P, st: _strike(st, P, -P.nw * 0.16, P.nw * 0.30, P.asc - P.xh * 0.26)))
+_register(0x19E, _with("n", lambda P, st: st + [S(P.nw, P.w * 2).L(P.nw, m(P)["D"])]))
+_register(0x181, _with("B", lambda P, st: st + [S(0, cm(P)["C"]).L(-P.capw * 0.22, cm(P)["C"] - P.cap * 0.10)]))
+_register(0x187, _with("C", lambda P, st: st + [S(P.capw * 0.95, P.cap * 0.82).C(P.capw * 1.0, P.cap * 0.98, P.capw * 1.15, P.cap * 1.02, P.capw * 1.25, P.cap * 0.95)]))
+_register(0x193, _with("G", lambda P, st: st + [S(P.capw * 0.95, P.cap * 0.82).C(P.capw * 1.0, P.cap * 0.98, P.capw * 1.15, P.cap * 1.02, P.capw * 1.25, P.cap * 0.95)]))
+_register(0x1A4, _with("P", lambda P, st: st + [S(0, cm(P)["C"]).L(-P.capw * 0.22, cm(P)["C"] - P.cap * 0.10)]))
+_register(0x24B, _with("q", lambda P, st: [x for x in st] + [S(_bounds(st)[2] - P.w, m(P)["D"] + P.w).C(_bounds(st)[2] + P.nw * 0.2, m(P)["D"], _bounds(st)[2] + P.nw * 0.25, m(P)["D"] * 0.6, _bounds(st)[2] + P.nw * 0.1, m(P)["D"] * 0.4)]))
+_register(0x192, g_florin)
 
 for uv, fn in [(0xFE, g_thorn), (0xDE, g_Thorn), (0xDF, g_germandbls), (0xF0, g_eth), (0x14B, g_eng),
                (0x14A, g_Eng), (0x138, g_kgreenlandic), (0xE6, g_ae), (0x153, g_oe), (0xC6, g_AE), (0x152, g_OE),

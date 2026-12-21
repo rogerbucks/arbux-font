@@ -664,18 +664,24 @@ def eight_cross(P, f, k):
 
 
 # ---------------------------------------------------------------- punctuation
+def pr(P):
+    """Punctuation dot radius: clearly larger than the stroke, with a floor for light weights
+    (Roger: full stop a little small)."""
+    return max(P.w * 1.38, P.xh * 0.05)
+
+
 def pdot(P, x, y):
-    return Dot(x, y, P.w * 1.15)
+    return Dot(x, y, pr(P))
 
 
 @glyph("period", 0x2E)
 def g_period(P):
-    r = P.w * 1.15
+    r = pr(P)
     return [pdot(P, 0, r)], "S", "S"
 
 
 def comma_strokes(P, y0):
-    r = P.w * 1.15
+    r = pr(P)
     return [pdot(P, 0, y0 + r), S(r * 0.55, y0 + r).C(r * 0.55, y0 - r * 0.6,
                                                       0, y0 - r * 1.6, -r * 0.9, y0 - r * 2.4)]
 
@@ -687,25 +693,25 @@ def g_comma(P):
 
 @glyph("colon", 0x3A)
 def g_colon(P):
-    r = P.w * 1.15
+    r = pr(P)
     return [pdot(P, 0, r), pdot(P, 0, P.xh - r)], "S", "S"
 
 
 @glyph("semicolon", 0x3B)
 def g_semicolon(P):
-    r = P.w * 1.15
+    r = pr(P)
     return comma_strokes(P, 0) + [pdot(P, 0, P.xh - r)], "S", "S"
 
 
 @glyph("exclam", 0x21)
 def g_exclam(P):
-    k = cm(P); r = P.w * 1.15
+    k = cm(P); r = pr(P)
     return [S(0, k["C"]).L(0, P.cap * 0.32), pdot(P, 0, r)], "S", "S"
 
 
 @glyph("question", 0x3F)
 def g_question(P):
-    k = cm(P); qw = P.nw * 0.90; cy = P.cap * 0.72; ry = k["C"] + P.ov - cy; r = P.w * 1.15
+    k = cm(P); qw = P.nw * 0.90; cy = P.cap * 0.72; ry = k["C"] + P.ov - cy; r = pr(P)
     s = S(*_se(qw / 2, cy, qw / 2, ry, math.radians(160), P.n))
     s.arc(qw / 2, cy, qw / 2, ry, 160, -70, P.n, join=False)
     s.L(qw * 0.45, P.cap * 0.32)

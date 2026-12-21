@@ -21,6 +21,9 @@ import build_preview as bp
 from glyphs import G, GLYPH_ORDER, P
 from build_caption import TEXT, CAPTION, MICRO
 from build_weights_demo import AIRYK
+import math
+import skia
+from skeleton import Dot
 import varstroke as vs
 from accents import COMPOSITE, kern_fea
 
@@ -51,18 +54,37 @@ def weight_params(W):
                 bold=hv / (WGHT[800] - W_TEXT))
 
 
-def reference(W):
+ITALIC = dict(a_form="single")      # italic: slanted, plus the cursive single-storey a
+SLANT = 9.0                         # degrees
+
+
+def reference(W, italic=False):
     """Optical spacing + kerning of the airy Text design at stroke W (the static build)."""
-    bp.build("B", over=dict(AIRYK, W=W, **weight_params(W)), tag=f"VarRef{round(W)}", out=f"{OUT}/ref")
+    extra = ITALIC if italic else {}
+    bp.build("B", over=dict(AIRYK, W=W, **weight_params(W), **extra), tag=f"VarRef{'It' if italic else ''}{round(W)}",
+             out=f"{OUT}/ref")
     return dict(metrics=dict(bp.LAST["metrics"]), kerns=dict(bp.LAST["kerns"]), space=bp.LAST["space"])
 
 
-def master(wght, opsz, ref, kern_pairs):
+def slant(strokes, P):
+    """Lean the skeleton (not the outline), so strokes keep their weight."""
+    t = math.tan(math.radians(SLANT)); c = P.xh / 2
+    mt = skia.Matrix(); mt.setSkew(t, 0, 0, c)
+    out = []
+    for s in strokes:
+        if isinstance(s, Dot):
+            out.append(Dot(s.x + t * (s.y - c), s.y, s.r))
+        else:
+            s.p.transform(mt); out.append(s)
+    return out
+
+
+def master(wght, opsz, ref, kern_pairs, italic=False):
     W = WGHT[wght] + WADD[opsz]
     wp = weight_params(WGHT[wght])
     if "xh" in OPSZ[opsz]:
         wp["xh"] = OPSZ[opsz]["xh"] + (wp["xh"] - AIRYK["xh"])
-    p = P(**dict(AIRYK, **dict(OPSZ[opsz], **wp), W=W))
+    p = P(**dict(AIRYK, **dict(OPSZ[opsz], **wp), W=W, **(ITALIC if italic else {})))
     tight = round(TIGHTEN * 1000) if opsz == 16 else 0
     glyphs, metrics, cmap = {}, {}, {0x20: "space"}
     nd = TTGlyphPen(None)
@@ -72,7 +94,8 @@ def master(wght, opsz, ref, kern_pairs):
     glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (ref["space"] - tight, 0)
     dxs = {}
     for name, (uni, fn) in G.items():
-        cs = vs.contours(fn(p)[0], W)
+        st = fn(p)[0]
+        cs = vs.contours(slant(st, p) if italic else st, W)
         xmin, _, xmax, _ = vs.bounds(cs)
         adv0, lsb0, w0 = ref["metrics"][name]
         if name in COMPOSITE:                                  # sit on the base letter, plus its extra air
@@ -96,24 +119,24 @@ def master(wght, opsz, ref, kern_pairs):
         g.recalcBounds(fb.font["glyf"])
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=950, descent=-250)
-    fb.setupNameTable({"familyName": FAMILY, "styleName": "Regular",
+    fb.setupNameTable({"familyName": FAMILY, "styleName": "Italic" if italic else "Regular",
                        "copyright": "Copyright 2026 The Arbux Font Project Authors (https://github.com/rogerbucks/arbux-font)",
                        "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
                        "licenseInfoURL": "https://openfontlicense.org"})
     fb.setupOS2(sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
-                sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0x80)
-    fb.setupPost()
+                sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0x81 if italic else 0xC0)
+    fb.setupPost(italicAngle=-SLANT if italic else 0)
     fea = kern_fea({pr: ref["kerns"].get(pr, 0) for pr in kern_pairs})
     addOpenTypeFeaturesFromString(fb.font, fea)
-    fb.setupHead(unitsPerEm=1000)
-    path = f"{OUT}/masters/ArbuxSans-wght{wght}-opsz{opsz}.ttf"
+    fb.setupHead(unitsPerEm=1000, macStyle=2 if italic else 0)
+    path = f"{OUT}/masters/ArbuxSans{'-Italic' if italic else ''}-wght{wght}-opsz{opsz}.ttf"
     os.makedirs(os.path.dirname(path), exist_ok=True)
     fb.save(path)
     return path
 
 
-def main():
-    refs = {wg: reference(W) for wg, W in WGHT.items()}
+def main(italic=False):
+    refs = {wg: reference(W, italic) for wg, W in WGHT.items()}
     pairs = sorted(set().union(*(r["kerns"] for r in refs.values())))
     ds = DesignSpaceDocument()
     for tag, name, lo, df, hi in [("wght", "Weight", 200, 400, 800), ("opsz", "Optical size", 5, 16, 72)]:
@@ -122,21 +145,39 @@ def main():
     for wg in WGHT:
         for oz in OPSZ:
             s = SourceDescriptor()
-            s.path = master(wg, oz, refs[wg], pairs)
+            s.path = master(wg, oz, refs[wg], pairs, italic)
             s.location = {"Weight": wg, "Optical size": oz}
             ds.addSource(s)
     for wg, sty in [(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"),
                     (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")]:
-        i = InstanceDescriptor(); i.familyName, i.styleName = FAMILY, sty
+        i = InstanceDescriptor(); i.familyName = FAMILY
+        i.styleName = ("Italic" if sty == "Regular" else sty + " Italic") if italic else sty
         i.location = {"Weight": wg, "Optical size": 16}
         ds.addInstance(i)
-    ds.write(f"{OUT}/ArbuxSans.designspace")
+    base = f"{OUT}/ArbuxSans{'-Italic' if italic else ''}[opsz,wght]"
+    ds.write(base.replace("[opsz,wght]", "") + ".designspace")
     vf, _, _ = varLib.build(ds)
-    vf.save(f"{OUT}/ArbuxSans[opsz,wght].ttf")
+    add_stat(vf, italic)
+    vf.save(base + ".ttf")
     vf.flavor = "woff2"
-    vf.save(f"{OUT}/ArbuxSans[opsz,wght].woff2")
-    print("variable font:", f"{OUT}/ArbuxSans[opsz,wght].ttf", len(pairs), "kerning pairs")
+    vf.save(base + ".woff2")
+    print("variable font:", base + ".ttf", len(pairs), "kerning pairs")
+
+
+def add_stat(vf, italic):
+    from fontTools.otlLib.builder import buildStatTable
+    wn = [(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")]
+    axes = [
+        dict(tag="wght", name="Weight", values=[dict(value=v, name=n, **({"flags": 2, "linkedValue": 700} if v == 400 else {})) for v, n in wn]),
+        dict(tag="opsz", name="Optical size", values=[dict(value=5, name="Micro"), dict(value=10, name="Caption"),
+                                                       dict(value=16, name="Text", flags=2)]),
+        dict(tag="ital", name="Italic", values=[dict(value=1, name="Italic")] if italic else
+             [dict(value=0, name="Roman", flags=2, linkedValue=1)]),
+    ]
+    buildStatTable(vf, axes, elidedFallbackName=2)
 
 
 if __name__ == "__main__":
-    main()
+    main(italic="--italic" in sys.argv)
+    if "--both" in sys.argv:
+        main(italic=True)

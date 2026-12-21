@@ -10,7 +10,7 @@ import copy
 import math
 import skia
 from fontTools.agl import UV2AGL
-from glyphs import G, S, Dot, m, cm, _se, ring, mirror_x, comma_strokes, pdot
+from glyphs import G, S, Dot, m, cm, _se, ring, mirror_x, comma_strokes, pdot, pr
 
 SYMBOL = set()
 
@@ -217,7 +217,7 @@ def g_multiply(P):
 
 @sym(0xF7)
 def g_divide(P):
-    y = ax(P); r = P.nw * 0.34; d = P.w * 1.15
+    y = ax(P); r = P.nw * 0.34; d = pr(P)
     return [S(0, y).L(2 * r, y), Dot(r, y + r * 0.75, d), Dot(r, y - r * 0.75, d)]
 
 
@@ -352,7 +352,7 @@ def g_brokenbar(P):
 # ---------------------------------------------------------------- Latin-1 / general punctuation
 @sym(0xA1, "S", "S")
 def g_exclamdown(P):
-    r = P.w * 1.15
+    r = pr(P)
     return [S(0, P.xh - P.cap * 0.32 + P.w).L(0, P.desc * 0.6), pdot(P, 0, P.xh - r)]
 
 
@@ -439,7 +439,7 @@ def g_degree(P):
 
 @sym(0xB7, "S", "S")
 def g_periodcentered(P):
-    return [Dot(0, ax(P), P.w * 1.15)]
+    return [Dot(0, ax(P), pr(P))]
 
 
 @sym(0x2022, "S", "S")
@@ -450,7 +450,7 @@ def g_bullet(P):
 
 @sym(0x2026, "S", "S")
 def g_ellipsis(P):
-    r = P.w * 1.15; d = P.nw * 0.42
+    r = pr(P); d = P.nw * 0.42
     return [Dot(0, r, r), Dot(d, r, r), Dot(2 * d, r, r)]
 
 
