@@ -104,11 +104,12 @@ function layout(v,mode,z,measureOnly){
 }
 function draw(){
  const z=zOf(+$('z').value),px=FS*z;
- $('zr').textContent=Math.round(z*100)+'% \u00b7 text '+(px<10?px.toFixed(1):Math.round(px))+'px';
+ $('zr').textContent=Math.round(z*100)+'% \u00b7 '+(px*.75).toFixed(1)+'pt ('+(px<10?px.toFixed(1):Math.round(px))+'px)';
  for(const k in views){const v=views[k];
   const L=layout(v,k,z);
   let c=0;L.forEach((l,i)=>{const rw=l!==null&&v.base[i]!==undefined&&l!==v.base[i];v.n[i].classList.toggle('rw',rw);if(rw)c++});
-  v.st.textContent=c?c+' of 12 labels re-wrapped.':(k==='c'&&v.sq?'No re-wraps; '+v.sq+' labels narrowed slightly.':'No labels re-wrapped.');
+  const [fa,fb,tt]=blend(px,k==='c'?'Arbux Airy':'Arbux Wide'),xr=n=>n.includes('Micro')?.626:n.includes('Caption')?.592:.56,xh=px*(xr(fa)*(1-tt)+(fb?xr(fb)*tt:0));
+  v.st.textContent='Font '+(px*.75).toFixed(1)+'pt, lowercase '+xh.toFixed(1)+'px tall. '+(c?c+' of 12 labels re-wrapped.':(k==='c'&&v.sq?'No re-wraps; '+v.sq+' labels narrowed slightly.':'No labels re-wrapped.');
   v.st.classList.toggle('bad',c>0);
  }
 }
