@@ -8,6 +8,7 @@ HALVE = "LO GO LJ RY RT Ye Pe Po Re Ko Ca Ce Co Cy ky ry rv re ra ro rs rx rg ty
 LOOSEN = {"L1": 0.35, "T7": 0.35, "ft": 0.15, "fl": 0.15}
 # flagged "too loose": tighten by this many sidebearings
 TIGHTEN = {"To": 0.5, "Vo": 0.45, "Wo": 0.45, "Wa": 0.45, "sa": 0.2,
+           "ad": 0.22, "aq": 0.22, "ag": 0.14, "ao": 0.12, "ae": 0.10, "ac": 0.10,   # "Reading": a-d loose when large
            ".\"": 0.6, ",\"": 0.6, ".'": 0.6, ",'": 0.6}
 # capitals with a straight or round right side read loose before lowercase (Ha, Ho, Ja, Sa, Ba)
 CAP_TO_LOWER = ("HIMNUJSBD", 0.18)

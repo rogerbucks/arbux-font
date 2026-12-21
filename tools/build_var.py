@@ -95,7 +95,7 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
     dxs = {}
     for name, (uni, fn) in G.items():
         st = fn(p)[0]
-        cs = vs.contours(slant(st, p) if italic else st, W)
+        cs = vs.planned(("sans", italic, name), slant(st, p) if italic else st, W)
         xmin, _, xmax, _ = vs.bounds(cs)
         adv0, lsb0, w0 = ref["metrics"][name]
         if name in COMPOSITE:                                  # sit on the base letter, plus its extra air

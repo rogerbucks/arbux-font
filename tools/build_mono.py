@@ -64,7 +64,7 @@ def master(wght, opsz, italic=False):
             st = squeeze(st, room / (x1 - x0), x0)
         if italic:
             st = bv.slant(st, p)
-        cs = vs.contours(st, W)
+        cs = vs.planned(("mono", italic, name), st, W)
         bx0, _, bx1, _ = vs.bounds(cs)
         dx = (CELL - (bx1 - bx0)) / 2 - bx0
         pen = TTGlyphPen(None)
