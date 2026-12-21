@@ -44,7 +44,7 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
         strokes, ls, rs = fn(p)
         pp = outline(strokes, p.W)
         xmin, ymin, xmax, ymax = pp.bounds
-        if p.optical and (name.isalpha() or name in FIGS):
+        if p.optical and ((len(name) == 1 and name.isalpha()) or name in FIGS):
             lower = len(name) == 1 and name.islower()
             zone = (0, p.xh) if lower else (0, p.cap)
             depth = 0.16 * (zone[1] - zone[0])
@@ -87,7 +87,7 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
                 fsSelection=0x80 | (0x20 if weight_name == "Bold" else 0x40))
     fb.setupPost()
     if p.optical:
-        kn = [n for n in shapes if n.isalpha() or n in FIGS or n in ('period','comma','quoteright','quotedbl','quotesingle','hyphen')]
+        kn = [n for n in shapes if (len(n) == 1 and n.isalpha()) or n in FIGS or n in ('period','comma','quoteright','quotedbl','quotesingle','hyphen')]
         kerns = match["kerns"] if match else auto_kern(shapes, p, kn)
         LAST["kerns"] = kerns
         fea = 'feature kern {\n' + ''.join(f'  pos {a} {b} {v};\n' for (a, b), v in kerns.items()) + '} kern;\n'
