@@ -1,0 +1,128 @@
+"""Build Arbux Mono (variable wght + opsz, upright and italic) from the Arbux Sans skeletons.
+
+Every glyph sits centred in one fixed cell. Letters too wide for the cell (m w M W ш ж …) are
+narrowed by squeezing the skeleton horizontally, so stroke weight stays the same. Mono-specific
+forms: slashed zero, and i / j / l with a top-left tab (i also gets a foot) so i, l, 1 and I
+stay distinct in code.
+"""
+import os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+import skia
+from fontTools.fontBuilder import FontBuilder
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, SourceDescriptor, InstanceDescriptor
+from fontTools import varLib
+from glyphs import G, GLYPH_ORDER, P, S, Dot, m
+from accents import _bounds
+import build_var as bv
+import varstroke as vs
+
+CELL = 620
+MIN_SIDE = 0.10          # of the cell, each side
+FAMILY = "Arbux Mono"
+
+
+def mono_forms(name, st, p):
+    k = m(p); tab = p.nw * 0.26
+    if name in ("i", "dotlessi"):
+        return st + [S(-tab, k["X"]).L(0, k["X"]), S(-tab, k["B"]).L(tab, k["B"])]
+    if name in ("j", "uni0237"):
+        return st + [S(-tab, k["X"]).L(0, k["X"])]
+    if name == "l":
+        return st + [S(-tab, k["A"]).L(0, k["A"])]
+    return st
+
+
+def squeeze(strokes, sx, x0):
+    mt = skia.Matrix(); mt.setScale(sx, 1, x0, 0)
+    out = []
+    for s in strokes:
+        if isinstance(s, Dot):
+            out.append(Dot(x0 + (s.x - x0) * sx, s.y, s.r))
+        else:
+            s.p.transform(mt); out.append(s)
+    return out
+
+
+def master(wght, opsz, italic=False):
+    W = bv.WGHT[wght] + bv.WADD[opsz]
+    wp = bv.weight_params(bv.WGHT[wght])
+    if "xh" in bv.OPSZ[opsz]:
+        wp["xh"] = bv.OPSZ[opsz]["xh"] + (wp["xh"] - bv.AIRYK["xh"])
+    p = P(**dict(bv.AIRYK, **dict(bv.OPSZ[opsz], **wp), W=W, zero="slash", **(bv.ITALIC if italic else {})))
+    room = CELL * (1 - 2 * MIN_SIDE) - W
+    glyphs, metrics, cmap = {}, {}, {0x20: "space"}
+    nd = TTGlyphPen(None)
+    for (x0, y0, x1, y1) in [(50, 0, 450, 700), (100, 50, 400, 650)]:
+        nd.moveTo((x0, y0)); nd.lineTo((x0, y1)); nd.lineTo((x1, y1)); nd.lineTo((x1, y0)); nd.closePath()
+    glyphs[".notdef"] = nd.glyph(); metrics[".notdef"] = (CELL, 50)
+    glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (CELL, 0)
+    for name, (uni, fn) in G.items():
+        st = mono_forms(name, fn(p)[0], p)
+        x0, _, x1, _ = _bounds(st)
+        if x1 - x0 > room:
+            st = squeeze(st, room / (x1 - x0), x0)
+        if italic:
+            st = bv.slant(st, p)
+        cs = vs.contours(st, W)
+        bx0, _, bx1, _ = vs.bounds(cs)
+        dx = (CELL - (bx1 - bx0)) / 2 - bx0
+        pen = TTGlyphPen(None)
+        vs.draw(cs, pen, dx=dx)
+        g = pen.glyph(); g.flags[0] |= 0x40
+        glyphs[name] = g
+        metrics[name] = (CELL, round(bx0 + dx))
+        cmap[uni] = name
+    fb = FontBuilder(1000, isTTF=True)
+    fb.setupGlyphOrder(GLYPH_ORDER)
+    fb.setupCharacterMap(cmap)
+    fb.setupGlyf(glyphs)
+    for n, g in glyphs.items():
+        g.recalcBounds(fb.font["glyf"])
+    fb.setupHorizontalMetrics(metrics)
+    fb.setupHorizontalHeader(ascent=950, descent=-250)
+    fb.setupNameTable({"familyName": FAMILY, "styleName": "Italic" if italic else "Regular",
+                       "copyright": "Copyright 2026 The Arbux Font Project Authors (https://github.com/rogerbucks/arbux-font)",
+                       "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+                       "licenseInfoURL": "https://openfontlicense.org"})
+    fb.setupOS2(version=4, sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
+                sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0x81 if italic else 0xC0)
+    fb.font["OS/2"].panose.bFamilyType = 2
+    fb.font["OS/2"].panose.bProportion = 9      # monospaced
+    fb.setupPost(isFixedPitch=1, italicAngle=-bv.SLANT if italic else 0)
+    fb.setupHead(unitsPerEm=1000, macStyle=2 if italic else 0)
+    path = f"{bv.OUT}/masters/ArbuxMono{'-Italic' if italic else ''}-wght{wght}-opsz{opsz}.ttf"
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fb.save(path)
+    return path
+
+
+def main(italic=False):
+    ds = DesignSpaceDocument()
+    for tag, name, lo, df, hi in [("wght", "Weight", 200, 400, 800), ("opsz", "Optical size", 5, 16, 72)]:
+        a = AxisDescriptor(); a.tag, a.name, a.minimum, a.default, a.maximum = tag, name, lo, df, hi
+        ds.addAxis(a)
+    for wg in bv.WGHT:
+        for oz in bv.OPSZ:
+            s = SourceDescriptor(); s.path = master(wg, oz, italic)
+            s.location = {"Weight": wg, "Optical size": oz}
+            ds.addSource(s)
+    for wg, sty in [(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"),
+                    (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")]:
+        i = InstanceDescriptor(); i.familyName = FAMILY
+        i.styleName = ("Italic" if sty == "Regular" else sty + " Italic") if italic else sty
+        i.location = {"Weight": wg, "Optical size": 16}
+        ds.addInstance(i)
+    base = f"{bv.OUT}/ArbuxMono{'-Italic' if italic else ''}[opsz,wght]"
+    vf, _, _ = varLib.build(ds)
+    bv.add_stat(vf, italic)
+    bv.finalize(vf, FAMILY, "Italic" if italic else "Regular")
+    vf.save(base + ".ttf")
+    vf.flavor = "woff2"
+    vf.save(base + ".woff2")
+    print("mono:", base + ".ttf")
+
+
+if __name__ == "__main__":
+    main(False)
+    main(True)

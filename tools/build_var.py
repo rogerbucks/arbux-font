@@ -123,7 +123,7 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
                        "copyright": "Copyright 2026 The Arbux Font Project Authors (https://github.com/rogerbucks/arbux-font)",
                        "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
                        "licenseInfoURL": "https://openfontlicense.org"})
-    fb.setupOS2(sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
+    fb.setupOS2(version=4, sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
                 sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0x81 if italic else 0xC0)
     fb.setupPost(italicAngle=-SLANT if italic else 0)
     fea = kern_fea({pr: ref["kerns"].get(pr, 0) for pr in kern_pairs})
@@ -158,10 +158,54 @@ def main(italic=False):
     ds.write(base.replace("[opsz,wght]", "") + ".designspace")
     vf, _, _ = varLib.build(ds)
     add_stat(vf, italic)
+    finalize(vf, FAMILY, "Italic" if italic else "Regular")
     vf.save(base + ".ttf")
     vf.flavor = "woff2"
     vf.save(base + ".woff2")
     print("variable font:", base + ".ttf", len(pairs), "kerning pairs")
+
+
+VERSION = 0.100
+
+
+def finalize(font, family, style, ps_family=None):
+    """Release metadata shared by every Arbux build (Font Bakery: names, version, code pages,
+    win metrics from real bounds, no Mac names, smart dropout + gasp for crisp small sizes)."""
+    from fontTools.ttLib import newTable
+    from fontTools.ttLib.tables import ttProgram
+    from fontTools.pens.boundsPen import BoundsPen
+    ps = (ps_family or family.replace(" ", "")) + "-" + style.replace(" ", "")
+    nm = font["name"]
+    nm.removeNames(platformID=1)
+    full = family + ("" if style == "Regular" else " " + style)
+    for nid, val in [(1, family), (2, style), (3, f"{VERSION:.3f};ARBX;{ps}"), (4, full),
+                     (5, f"Version {VERSION:.3f}"), (6, ps)]:
+        nm.setName(val, nid, 3, 1, 0x409)
+    font["head"].fontRevision = VERSION
+    for t in font["cmap"].tables:                          # no-break and narrow no-break spaces share the space
+        if t.isUnicode() and 0x20 in t.cmap:
+            for u in (0xA0, 0x202F):
+                t.cmap.setdefault(u, t.cmap[0x20])
+    os2 = font["OS/2"]
+    os2.recalcCodePageRanges(font)
+    os2.recalcUnicodeRanges(font)
+    gs = font.getGlyphSet(); y0, y1 = 0, 0
+    for g in font.getGlyphOrder():
+        bp = BoundsPen(gs); gs[g].draw(bp)
+        if bp.bounds:
+            y0, y1 = min(y0, bp.bounds[1]), max(y1, bp.bounds[3])
+    if "fvar" in font:     # other masters can reach further: keep 10% headroom
+        y1, y0 = y1 * 1.1, y0 * 1.1
+    os2.usWinAscent = max(os2.usWinAscent, round(y1)); os2.usWinDescent = max(os2.usWinDescent, round(-y0))
+    font["hhea"].ascent, font["hhea"].descent, font["hhea"].lineGap = os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap
+    os2.fsSelection |= 0x80                               # USE_TYPO_METRICS
+    if "prep" not in font:
+        prep = newTable("prep"); prep.program = ttProgram.Program()
+        prep.program.fromAssembly(["PUSHW[ ]", "511", "SCANCTRL[ ]", "PUSHB[ ]", "4", "SCANTYPE[ ]"])
+        font["prep"] = prep
+    if "gasp" not in font:
+        gasp = newTable("gasp"); gasp.gaspRange = {0xFFFF: 0x000F}; font["gasp"] = gasp
+    return font
 
 
 def add_stat(vf, italic):

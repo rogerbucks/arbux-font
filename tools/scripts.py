@@ -561,3 +561,28 @@ for uv in list(range(0x400, 0x460)) + [0x4C1, 0x4C2, 0x4D0, 0x4D1, 0x4D2, 0x4D3,
         n = name_of(uv)
         G[n] = (uv, _make(uv, bn, marks, d[0]))
         accents.COMPOSITE[n] = bn
+
+
+# ================================================================ case partners (Font Bakery case_mapping)
+# Rare letters whose other case was already in the set (ThoughtKnot pseudo-loc / homoglyphs).
+from accents import _hook_top, _strike
+
+
+def _tall(P, attr, val):
+    p2 = copy.copy(P); setattr(p2, attr, val)
+    return p2
+
+
+accents._register(0x243, lambda P: (lambda st: (st[0] + [S(-P.capw * 0.12, cm(P)["C"]).L(P.capw * 0.45, cm(P)["C"])], st[1], st[2]))(G["B"][1](P)))
+accents._register(0x253, lambda P: (lambda st: (st[0] + [_hook_top(P, 0, m(P)["A"] - P.w * 0.5)], st[1], st[2]))(G["b"][1](P)))
+accents._register(0x188, lambda P: (lambda st: (st[0] + [_hook_top(P, _bounds(st[0])[2] - P.nw * 0.1, m(P)["X"] - P.w)], st[1], st[2]))(G["c"][1](P)))
+accents._register(0x260, lambda P: (lambda st: (st[0] + [_hook_top(P, _bounds(st[0])[2] - P.w * 0.5, m(P)["X"])], st[1], st[2]))(G["g"][1](P)))
+accents._register(0x1A5, lambda P: (lambda st: (st[0] + [_hook_top(P, 0, m(P)["X"])], st[1], st[2]))(G["p"][1](P)))
+accents._register(0x191, lambda P: (lambda st: (st[0] + [S(0, P.w).L(0, P.desc * 0.5).L(-P.capw * 0.2, P.desc * 0.6)], st[1], st[2]))(G["F"][1](P)))
+# capital forms drawn from the lowercase skeleton at cap height
+accents._register(0x220, lambda P: G["uni019E"][1](_tall(P, "xh", P.cap)) if "uni019E" in G else G[name_of(0x19E)][1](_tall(P, "xh", P.cap)))
+accents._register(0x4BA, lambda P: G["h"][1](_tall(P, "asc", P.cap)))
+accents._register(0x500, lambda P: (lambda st: (mirror_x(st[0], P.capw * 0.45), "S", "O"))(G["P"][1](P)))
+alias(0x51A, "Q")
+alias(0x51C, "W")
+alias(0x24A, "Q")
