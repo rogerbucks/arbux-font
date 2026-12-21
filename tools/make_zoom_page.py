@@ -50,8 +50,8 @@ footer{color:var(--mute);font-size:14px}
 <span class="read" id="zr"></span>
 <label for="w" style="flex:0 1 260px">Stroke <input id="w" type="range" min="0" max="4" step="1" value="1"></label>
 <span class="read" id="wr" style="min-width:8ch"></span>
-<label for="sp" style="flex:1 1 240px">A spacing, large <input id="sp" type="range" min="0" max="6" step="0.5" value="2"></label><span class="read" id="spr" style="min-width:6ch"></span>
-<label for="sx" style="flex:1 1 240px">extra when small <input id="sx" type="range" min="0" max="13" step="0.5" value="8"></label><span class="read" id="sxr" style="min-width:6ch"></span>
+<label for="sp" style="flex:1 1 240px">A spacing, large <input id="sp" type="range" min="0" max="6" step="0.5" value="3"></label><span class="read" id="spr" style="min-width:6ch"></span>
+<label for="sx" style="flex:1 1 240px">extra when small <input id="sx" type="range" min="0" max="13" step="0.5" value="8.5"></label><span class="read" id="sxr" style="min-width:6ch"></span>
 <label style="flex:0 0 auto"><input type="checkbox" id="frame"> Bold frames on all</label>
 <button id="play" type="button">Play zoom</button>
 </div>
