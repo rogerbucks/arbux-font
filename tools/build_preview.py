@@ -22,6 +22,7 @@ SIDE = {"S": 1.0, "R": 0.82, "O": 0.62, "D": 0.30, "N": -0.35}
 
 
 LAST = {}
+LOW_MARKS = {"period", "comma", "colon", "semicolon"}
 
 
 def build(key, weight_name="Regular", W=None, out="build/preview", over=None, tag=None, match=None):
@@ -55,6 +56,10 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
         else:
             lsb = p.sb * SIDE[ls] + p.track / 2
             rsb = p.sb * SIDE[rs] + p.track / 2
+            if name in LOW_MARKS:
+                # small dots look further away the lighter the stroke: pull them in at light weights
+                f = min(1.0, max(0.6, p.W / 66))
+                lsb *= f; rsb *= (1 + f) / 2
         dx = round(lsb - xmin)
         glyphs[name] = to_ttglyph(pp, dx)
         adv = round(lsb + (xmax - xmin) + rsb)
