@@ -282,9 +282,11 @@ def g_l(P):
 
 
 def idot(P, x):
-    k = m(P)
-    r = k["w"] * 1.12
-    return Dot(x, P.xh + P.W * 0.85 + r, r)
+    """The i/j dot: clearly bigger than the stroke and well clear of the stem (Roger: dot was hard
+    to see on its own at every zoom), with a floor so light weights still get a visible dot."""
+    r = max(P.w * 1.45, P.xh * 0.058)
+    gap = P.xh * 0.09 + P.W * 0.45
+    return Dot(x, P.xh + gap + r, r)
 
 
 @glyph("i", 0x69)
