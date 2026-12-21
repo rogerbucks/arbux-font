@@ -16,6 +16,8 @@ NAMES = {".": "period", ",": "comma", "'": "quotesingle", '"': "quotedbl", "1": 
 
 
 def _pair(s):
+    if isinstance(s, tuple):
+        return s
     return tuple(NAMES.get(c, c) for c in s)
 
 
@@ -27,7 +29,13 @@ BY_WEIGHT = [
     ("a", "l" + STRAIGHT_LEFT, (-0.30, -0.10)),   # "alike": a then l too loose, more so when light
     ("l", ROUND, (0.25, -0.06)),                   # "l and": too tight when light, a smidge loose when bold
     ("t", STRAIGHT_LEFT + "l", (0.25, 0.0)),       # "neither": th too tight when light
+    ("DOQ", "vwy", (0.22, 0.0)),                   # "Dvořák": Dv too close when light
 ]
+FIGS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+# "1,048": the figure after a comma / full stop sat too far away
+for _f in FIGS:
+    TIGHTEN[("comma", _f)] = 0.25
+    TIGHTEN[("period", _f)] = 0.15
 W_LIGHT, W_HEAVY = 44, 128
 
 

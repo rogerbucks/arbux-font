@@ -47,7 +47,7 @@ def weight_params(W):
     d = W - W_TEXT
     hv = max(0.0, d)
     return dict(nw=AIRYK["nw"] + 0.75 * hv, capw=AIRYK["capw"] + 0.75 * hv,
-                sb=AIRYK["sb"] - 0.5 * min(d, 0) - 0.35 * hv, xh=round(AIRYK["xh"] + 0.25 * hv),
+                sb=AIRYK["sb"] + 0.15 * min(d, 0) - 0.35 * hv, xh=round(AIRYK["xh"] + 0.25 * hv),
                 bold=hv / (WGHT[800] - W_TEXT))
 
 
