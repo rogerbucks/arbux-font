@@ -13,6 +13,7 @@ from fontTools.agl import UV2AGL
 import glyphs as g
 from glyphs import G, S, Dot, m, cm, _se
 
+BELOW_ONLY = set()  # accented letters whose only marks sit below (ç, ą): no extra air needed
 COMPOSITE = {}     # glyph name -> base glyph name (shares base spacing + kerning class)
 SPECIAL = set()    # new letters that need their own optical spacing
 
@@ -216,6 +217,8 @@ for uv in RANGES:
     marks = [ord(c) for c in d[1:]]
     if all(mk in ABOVE or mk in BELOW for mk in marks):
         _register(uv, _make(uv, d[0], marks), d[0])
+        if all(mk in BELOW for mk in marks):
+            BELOW_ONLY.add(name_of(uv))
 
 
 # ---------------------------------------------------------------- new letters

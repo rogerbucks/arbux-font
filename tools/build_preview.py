@@ -5,7 +5,7 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from skeleton import outline, to_ttglyph
 from glyphs import G, GLYPH_ORDER, P
-from accents import COMPOSITE, SPECIAL, kern_fea
+from accents import COMPOSITE, SPECIAL, BELOW_ONLY, kern_fea
 from spacing import optical_sidebearings, auto_kern
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 
@@ -23,6 +23,8 @@ SIDE = {"S": 1.0, "R": 0.82, "O": 0.62, "D": 0.30, "N": -0.35}
 
 
 LAST = {}
+ACCENT_AIR = 0.09     # extra sidebearing (in sb) each side of accented letters
+FIG_AIR = 0.10        # extra sidebearing each side of figures
 LOW_MARKS = {"period", "comma", "colon", "semicolon"}
 
 
@@ -48,7 +50,10 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
         xmin, ymin, xmax, ymax = pp.bounds
         if name in COMPOSITE:
             # accented letter: exactly the base letter's position and advance
-            dx, adv = shapes[COMPOSITE[name]][1], shapes[COMPOSITE[name]][2]
+            # accented letter: the base letter's position, plus a little air on both sides so
+            # marks don't crowd their neighbours (Roger: accented text too tight at all weights)
+            extra = round(p.sb * ACCENT_AIR) if name not in BELOW_ONLY else 0
+            dx, adv = shapes[COMPOSITE[name]][1] + extra, shapes[COMPOSITE[name]][2] + 2 * extra
             glyphs[name] = to_ttglyph(pp, dx)
             metrics[name] = (adv, round(xmin + dx))
             LAST.setdefault("w", {})[name] = (adv, round(xmin + dx), xmax - xmin)
@@ -63,6 +68,8 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
             lsb, rsb = optical_sidebearings(pp, zone, ref, depth)
             lsb = max(lsb, -p.sb * 0.6) + p.track / 2
             rsb = max(rsb, -p.sb * 0.6) + p.track / 2
+            if name in FIGS:      # Roger: figures a smidge more spaced
+                lsb += p.sb * FIG_AIR; rsb += p.sb * FIG_AIR
         else:
             lsb = p.sb * SIDE[ls] + p.track / 2
             rsb = p.sb * SIDE[rs] + p.track / 2

@@ -75,8 +75,8 @@ def master(wght, opsz, ref, kern_pairs):
         cs = vs.contours(fn(p)[0], W)
         xmin, _, xmax, _ = vs.bounds(cs)
         adv0, lsb0, w0 = ref["metrics"][name]
-        if name in COMPOSITE:
-            dx = dxs[COMPOSITE[name]]                          # sit exactly on the base letter
+        if name in COMPOSITE:                                  # sit on the base letter, plus its extra air
+            dx = dxs[COMPOSITE[name]] + (adv0 - ref["metrics"][COMPOSITE[name]][0]) / 2
         else:
             lsb = lsb0 - ((xmax - xmin) - w0) / 2 - tight / 2  # centre in the reference advance
             dx = lsb - xmin
