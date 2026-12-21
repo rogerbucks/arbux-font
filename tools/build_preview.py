@@ -1,0 +1,72 @@
+"""Build quick preview fonts for the design directions (static TTF + WOFF2)."""
+import sys, os
+sys.path.insert(0, os.path.dirname(__file__))
+from fontTools.fontBuilder import FontBuilder
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from skeleton import outline, to_ttglyph
+from glyphs import G, GLYPH_ORDER, P
+
+DIRECTIONS = {
+    "A": dict(label="Soft", W=84, xh=530, nw=296, capw=380, n=2.25, arch_t0=166,
+              a_form="double", zero="slash", spurs=False, sb=60),
+    "B": dict(label="Round", W=92, xh=560, nw=342, capw=420, n=1.95, arch_t0=172,
+              a_form="single", zero="dot", spurs=False, sb=64),
+    "C": dict(label="Clear", W=86, xh=540, nw=312, capw=400, n=2.6, arch_t0=162,
+              a_form="double", zero="slash", spurs=True, sb=84),
+}
+
+SIDE = {"S": 1.0, "R": 0.82, "O": 0.62, "D": 0.30, "N": -0.35}
+
+
+def build(key, weight_name="Regular", W=None, out="build/preview"):
+    d = dict(DIRECTIONS[key])
+    label = d.pop("label")
+    if W:
+        d["W"] = W
+    p = P(**d)
+    glyphs, metrics, cmap = {}, {}, {}
+    nd = TTGlyphPen(None)
+    for (x0, y0, x1, y1) in [(50, 0, 450, 700), (100, 50, 400, 650)]:
+        nd.moveTo((x0, y0)); nd.lineTo((x0, y1)); nd.lineTo((x1, y1)); nd.lineTo((x1, y0)); nd.closePath()
+    glyphs[".notdef"] = nd.glyph(); metrics[".notdef"] = (500, 50)
+    glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (int(p.nw * 0.78), 0)
+    cmap[0x20] = "space"
+    for name, (uni, fn) in G.items():
+        strokes, ls, rs = fn(p)
+        pp = outline(strokes, p.W)
+        xmin, ymin, xmax, ymax = pp.bounds
+        lsb = p.sb * SIDE[ls] + p.track / 2
+        rsb = p.sb * SIDE[rs] + p.track / 2
+        dx = round(lsb - xmin)
+        glyphs[name] = to_ttglyph(pp, dx)
+        adv = round(lsb + (xmax - xmin) + rsb)
+        metrics[name] = (adv, round(xmin + dx))
+        cmap[uni] = name
+    fam = f"Arbux Preview {key} {label}"
+    fb = FontBuilder(1000, isTTF=True)
+    fb.setupGlyphOrder(GLYPH_ORDER)
+    fb.setupCharacterMap(cmap)
+    fb.setupGlyf(glyphs)
+    fb.setupHorizontalMetrics(metrics)
+    fb.setupHorizontalHeader(ascent=950, descent=-250)
+    fb.setupNameTable({"familyName": fam, "styleName": weight_name,
+                       "copyright": "Copyright 2026 The Arbux Font Project Authors (https://github.com/rogerbucks/arbux-font)",
+                       "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+                       "licenseInfoURL": "https://openfontlicense.org"})
+    fb.setupOS2(sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
+                sxHeight=p.xh, sCapHeight=p.cap, usWeightClass=700 if weight_name == "Bold" else 400,
+                fsSelection=0x80 | (0x20 if weight_name == "Bold" else 0x40))
+    fb.setupPost()
+    fb.setupHead(unitsPerEm=1000)
+    os.makedirs(out, exist_ok=True)
+    base = f"{out}/ArbuxPreview{key}-{weight_name}"
+    fb.save(base + ".ttf")
+    fb.font.flavor = "woff2"
+    fb.save(base + ".woff2")
+    return base
+
+
+if __name__ == "__main__":
+    for k in DIRECTIONS:
+        print(build(k))
+        print(build(k, "Bold", W=DIRECTIONS[k]["W"] * 1.62))
