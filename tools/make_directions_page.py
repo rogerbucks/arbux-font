@@ -5,7 +5,7 @@ from build_preview import DIRECTIONS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 faces = []
-for k, d in DIRECTIONS.items():
+for k in list(DIRECTIONS) + ["R1", "R2", "R3"]:
     for wt, num in (("Regular", 400), ("Bold", 700)):
         b = base64.b64encode(open(f"{ROOT}/build/preview/ArbuxPreview{k}-{wt}.woff2", "rb").read()).decode()
         faces.append(f"@font-face{{font-family:'Arbux {k}';font-weight:{num};"
@@ -29,26 +29,33 @@ html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arbux design directions</title>
-<meta name="claude:search" content="A type specimen comparing three early design directions for an original rounded humanist sans-serif font. Readers switch between directions, compare them against common system fonts at sizes from 8 to 72 pixels, and check easily confused characters such as I, l and 1 or O and 0. It looks like a type foundry specimen sheet.">
+<meta name="claude:search" content="A type specimen for a narrower rounded design direction, with pickers for alternative zero, eight and n shapes, plus the three early design directions for an original rounded humanist sans-serif font. Readers switch between directions, compare them against common system fonts at sizes from 8 to 72 pixels, and check easily confused characters such as I, l and 1 or O and 0. It looks like a type foundry specimen sheet.">
 <style>
 {''.join(faces)}
 :root{{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15181c,#eef0f2);--mute:light-dark(#5b6470,#9aa3ad);--acc:#e8553d;--soft:light-dark(#fff1ec,#2a1c18);--line:light-dark(#e4e6ea,#2a2e33)}}
 :root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}
 *{{box-sizing:border-box;min-width:0}}
-body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Arbux A',system-ui,sans-serif;overflow-x:clip}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Arbux R1',system-ui,sans-serif;overflow-x:clip}}
 .band{{padding:clamp(28px,4vw,56px) max(5vw,16px)}}
 .wrap{{max-width:1240px;margin:0 auto}}
 header{{background:var(--acc);color:#fff}}
-header h1{{font:700 clamp(32px,6vw,52px)/1.05 'Arbux B',sans-serif;margin:0 0 10px}}
+header h1{{font:700 clamp(32px,6vw,52px)/1.05 'Arbux R1',sans-serif;margin:0 0 10px}}
 header p{{margin:0;max-width:62ch;font-size:17px}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}}
-.card{{background:var(--soft);border-radius:18px;padding:22px}}
+.pick{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-bottom:18px}}
+.pick fieldset{{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0}}
+.pick legend{{font-weight:700;padding:0 6px}}
+.pick .opts{{display:flex;gap:10px}}
+.pick button{{flex:1;font-size:44px;line-height:1.15;padding:8px 6px;border-radius:12px}}
+.pick button small{{display:block;font:13px/1.3 system-ui,sans-serif;color:inherit}}
+.pick button[aria-pressed=true]{{background:var(--acc);color:#fff;border-color:var(--acc)}}
+.card{{background:var(--bg);border-radius:18px;padding:22px}}
 .card h2{{margin:0;font-size:24px;display:flex;gap:10px;align-items:center}}
 .tag{{background:var(--acc);color:#fff;border-radius:999px;width:34px;height:34px;display:grid;place-items:center;font-size:18px}}
 .big{{font-size:clamp(56px,9vw,92px);line-height:1.1;margin:10px 0}}
 .pan{{font-size:19px;margin:4px 0}}
 .why{{color:var(--mute);font-size:15px;margin-top:12px}}
-h3{{font:700 26px/1.2 'Arbux B',sans-serif;margin:0 0 6px}}
+h3{{font:700 26px/1.2 'Arbux R1',sans-serif;margin:0 0 6px}}
 .sub{{color:var(--mute);margin:0 0 18px;max-width:70ch}}
 .ctl{{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:18px}}
 .ctl label{{display:flex;gap:6px;align-items:center;min-height:44px}}
@@ -69,21 +76,25 @@ select,button{{font:inherit;font-size:16px;min-height:44px;padding:6px 12px;bord
 footer{{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}}
 </style></head><body>
 <header class="band"><div class="wrap">
-<h1>Pick a direction for Arbux Sans</h1>
-<p>Three original, rounded and warm takes on the same humanist skeleton. Look at them big, small and in a paragraph, then tell me which one feels right, or what to mix.</p>
+<h1>Arbux Round, narrower</h1>
+<p>You picked Round. It is now about 10% narrower. Choose a zero, an eight and an n below. Everything on this page updates as you choose.</p>
 </div></header>
 
-<section class="band"><div class="wrap grid">{cards}</div></section>
+<section class="band"><div class="wrap">
+<div class="pick" id="pick"></div>
+<p class="big" id="hero"></p>
+<p class="pan" id="heroP"></p>
+</div></section>
 
 <section class="band" style="background:var(--soft)"><div class="wrap">
-<h3>Every size from 8px to 72px</h3>
-<p class="sub">The left column is Arbux, the right is a familiar font for comparison. Small sizes are where readable fonts win or lose.</p>
+<h3>Where we started</h3>
+<p class="sub">The three original directions, for reference.</p>
+<div class="grid">{cards}</div></div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+<h3>Every size, from 4pt to 72px</h3>
+<p class="sub">Left is Arbux, right is a familiar font. The pt rows show tiny print sizes. They are still early, before small-size tuning and hinting.</p>
 <div class="ctl">
-<div class="seg" role="group" aria-label="Direction">
-<button id="dA" aria-pressed="true" data-d="A">A Soft</button>
-<button id="dB" aria-pressed="false" data-d="B">B Round</button>
-<button id="dC" aria-pressed="false" data-d="C">C Clear</button>
-</div>
 <label>Compare with <select id="cmp">
 <option value="Verdana,sans-serif">Verdana</option>
 <option value="system-ui,sans-serif">System UI</option>
@@ -97,7 +108,7 @@ footer{{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}}
 
 <section class="band"><div class="wrap">
 <h3>Characters people mix up</h3>
-<p class="sub">Each set should read as different shapes at a glance. Uses the direction picked above.</p>
+<p class="sub">Each set should read as different shapes at a glance.</p>
 <div class="conf" id="conf"></div>
 </div></section>
 
@@ -111,21 +122,33 @@ footer{{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}}
 
 <script>
 {{
-const sizes=[8,9,10,11,12,13,14,16,18,20,24,28,32,40,48,56,64,72];
-const sample='Handgloves Il1 O0 rn m';
+const sizes=['4pt','5pt','6pt','7pt','8pt','9px','10px','11px','12px','13px','14px','16px','18px','20px','24px','28px','32px','40px','48px','56px','64px','72px'];
+const sample='Handgloves 2008 Il1 O0 rn m';
 const sets=[['Il1|!','capital I, small l, one, bar'],['O0oQ','capital O, zero, small o, Q'],['rn m cl d','r+n vs m, c+l vs d'],['bdpq','mirror letters'],['5S 8B 2Z 6b','figures vs letters'],['ilj ft','thin letters']];
-const para='Good type is invisible. When letters are open, evenly spaced and clearly different from one another, the eye stops working out shapes and simply reads. That matters most for people with low vision, for readers with dyslexia, and for everyone squinting at a phone on a bright day. Arbux aims to stay calm at 72 pixels and still clear at 9.';
-let d='A';
+const para='Good type is invisible. When letters are open, evenly spaced and clearly different from one another, the eye stops working out shapes and simply reads. That matters most for people with low vision, for readers with dyslexia, and for everyone squinting at a phone on a bright day. Arbux aims to stay calm at 72 pixels and still clear at 9. In 2008, 80 of 100 readers agreed.';
+const groups=[['zero','Zero','0',['Slash','Reverse slash','Plain, narrow']],['eight','Eight','8',['Two bowls','Crossed','Two soft-square bowls']],['n','n, h, m, u, r','n',['Smooth shoulder','Mid branch','Low branch']]];
+const chars={{zero:'0',eight:'8',n:'nhmur'}};
+const ch={{zero:'1',eight:'1',n:'1'}};
+try{{Object.assign(ch,JSON.parse(localStorage.getItem('arbuxPick')||'{{}}'))}}catch(e){{}}
 const $=i=>document.getElementById(i);
-function draw(){{
- const f="'Arbux "+d+"',sans-serif", c=$('cmp').value, w=$('bold').checked?700:400;
- const cname=$('cmp').selectedOptions[0].textContent;
- $('ladder').innerHTML='<span class="h">px</span><span class="h">Arbux '+d+'</span><span class="h">'+cname+'</span>'+sizes.map(s=>'<span class="n">'+s+'</span><div style="font:'+w+' '+s+'px/1.3 '+f+'">'+sample+'</div><div style="font:'+w+' '+s+'px/1.3 '+c+'">'+sample+'</div>').join('');
- $('conf').innerHTML=sets.map(x=>'<div><p style="font-family:'+f+';font-weight:'+w+'">'+x[0]+'</p><small>'+x[1]+'</small></div>').join('');
- $('read').innerHTML='<div><h4>Arbux '+d+'</h4><p style="font:'+w+' 17px/1.6 '+f+'">'+para+'</p></div><div><h4>'+cname+'</h4><p style="font:'+w+' 17px/1.6 '+c+'">'+para+'</p></div>';
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function mix(t){{return [...t].map(c=>{{for(const g in chars)if(chars[g].includes(c))return '<span style="font-family:Arbux R'+ch[g]+'">'+esc(c)+'</span>';return esc(c)}}).join('')}}
+function pick(){{
+ $('pick').innerHTML=groups.map(g=>'<fieldset><legend>'+g[1]+'</legend><div class="opts">'+g[3].map((l,i)=>'<button id="p-'+g[0]+(i+1)+'" data-g="'+g[0]+'" data-v="'+(i+1)+'" aria-pressed="'+(ch[g[0]]==String(i+1))+'" style="font-family:Arbux R'+(i+1)+'">'+g[2]+'<small>'+l+'</small></button>').join('')+'</div></fieldset>').join('');
+ $('pick').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{{ch[b.dataset.g]=b.dataset.v;try{{localStorage.setItem('arbuxPick',JSON.stringify(ch))}}catch(e){{}}pick();draw()}}));
 }}
-document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{{d=b.dataset.d;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();}}));
+function draw(){{
+ const f="'Arbux R1',sans-serif", c=$('cmp').value, w=$('bold').checked?700:400;
+ const cname=$('cmp').selectedOptions[0].textContent;
+ document.querySelectorAll('.r1').forEach(e=>e.style.fontFamily=f);
+ $('hero').innerHTML=mix('0 8 2008 nhmur');$('hero').style.fontFamily=f;
+ $('heroP').innerHTML=mix('In 2008, 80 humans ran a 10km run; numbers like 0800 and 1080 must never be misread.');$('heroP').style.fontFamily=f;
+ $('ladder').innerHTML='<span class="h">size</span><span class="h">Arbux Round</span><span class="h">'+cname+'</span>'+sizes.map(s=>'<span class="n">'+s+'</span><div style="font:'+w+' '+s+'/1.3 '+f+'">'+mix(sample)+'</div><div style="font:'+w+' '+s+'/1.3 '+c+'">'+sample+'</div>').join('');
+ $('conf').innerHTML=sets.map(x=>'<div><p style="font-family:'+f+';font-weight:'+w+'">'+mix(x[0])+'</p><small>'+x[1]+'</small></div>').join('');
+ $('read').innerHTML='<div><h4>Arbux Round</h4><p style="font:'+w+' 17px/1.6 '+f+'">'+mix(para)+'</p></div><div><h4>'+cname+'</h4><p style="font:'+w+' 17px/1.6 '+c+'">'+para+'</p></div>';
+}}
 $('cmp').addEventListener('change',draw);$('bold').addEventListener('change',draw);
+pick();
 draw();
 }}
 </script>

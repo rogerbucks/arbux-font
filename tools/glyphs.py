@@ -21,6 +21,8 @@ class P:
         self.capw = 380        # base cap width
         self.n = 2.2           # superellipse exponent (2 = ellipse, higher = squarer)
         self.arch_t0 = 165     # where arches branch off stems
+        self.arch_ya = 0.42    # height (x xh) of the arch centre
+        self.eight = "stacked" # stacked | cross | square
         self.a_form = "double"
         self.zero = "slash"    # slash | dot
         self.spurs = False     # dyslexia b/d p/q differentiation
@@ -76,7 +78,7 @@ def m(P):
 
 def arch(P, x0, nw, top, ya=None):
     """Arch branching from a stem at x0 and dropping into a stem at x0+nw."""
-    ya = P.xh * 0.42 if ya is None else ya
+    ya = P.xh * P.arch_ya if ya is None else ya
     rx = nw / 2
     ry = top + P.ov - ya
     s = S(*_se(x0 + rx, ya, rx, ry, math.radians(P.arch_t0), P.n))
@@ -139,7 +141,7 @@ def g_m(P):
 
 @glyph("r", 0x72)
 def g_r(P):
-    k = m(P); rx = P.nw * 0.45; ya = P.xh * 0.42
+    k = m(P); rx = P.nw * 0.45; ya = P.xh * P.arch_ya
     ry = k["X"] + P.ov - ya
     s = S(*_se(rx, ya, rx, ry, math.radians(P.arch_t0), P.n))
     s.arc(rx, ya, rx, ry, P.arch_t0, 62, P.n, join=False)
@@ -538,9 +540,14 @@ def fw(P):
 @glyph("zero", 0x30)
 def g_0(P):
     k = cm(P); rx = fw(P) * 0.46
+    if P.zero == "plain":
+        rx = fw(P) * 0.40
+        return [ring(rx, k["cy"], rx, k["ry"], 2.35)], "R", "R"
     out = [ring(rx, k["cy"], rx, k["ry"], P.n)]
     if P.zero == "dot":
         out.append(Dot(rx, k["cy"], k["w"] * 1.05))
+    elif P.zero == "rslash":
+        out.append(S(rx - rx * 0.40, P.cap * 0.68).L(rx + rx * 0.40, P.cap * 0.32))
     else:
         out.append(S(rx - rx * 0.42, P.cap * 0.30).L(rx + rx * 0.42, P.cap * 0.70))
     return out, "R", "R"
@@ -606,6 +613,18 @@ def g_7(P):
 @glyph("eight", 0x38)
 def g_8(P):
     k = cm(P); f = fw(P); ym = P.cap * 0.56
+    if P.eight == "cross":
+        return [eight_cross(P, f, k)], "R", "R"
+    if P.eight in ("square", "stacked"):
+        ym = P.cap * 0.54
+        ne = 2.35 if P.eight == "square" else P.n
+        ryU = (k["C"] + P.ov - ym) / 2; ryL = (ym - (k["B"] - P.ov)) / 2
+        return [ring(f / 2, k["C"] + P.ov - ryU, f * 0.42, ryU, ne),
+                ring(f / 2, k["B"] - P.ov + ryL, f * 0.49, ryL, ne)], "R", "R"
+    if False:
+        ryU = ryL = 0
+        return [ring(f / 2, k["C"] + P.ov - ryU, f * 0.44, ryU, P.n),
+                ring(f / 2, k["B"] - P.ov + ryL, f * 0.48, ryL, P.n)], "R", "R"
     ryU = (k["C"] + P.ov - ym) / 2 + k["w"] * 0.5; ryL = (ym - (k["B"] - P.ov)) / 2 + k["w"] * 0.5
     return [ring(f / 2, k["C"] + P.ov - ryU, f * 0.41, ryU, P.n),
             ring(f / 2, k["B"] - P.ov + ryL, f * 0.50, ryL, P.n)], "R", "R"
@@ -616,6 +635,26 @@ def g_9(P):
     f = fw(P)
     st, l, r = g_6(P)
     return rotate180(st, f * 0.49, P.cap / 2), r, l
+
+
+def eight_cross(P, f, k):
+    """One continuous stroke that crosses at the waist (lemniscate-style 8)."""
+    from skeleton import fit_curve
+    ym = P.cap * 0.55
+    bt = k["C"] + P.ov - ym
+    bb = ym - (k["B"] - P.ov)
+    at, ab = f * 0.84, f * 0.98
+
+    def fn(t):
+        s = math.sin(t)
+        a = at if s >= 0 else ab
+        b = bt if s >= 0 else bb
+        return (f / 2 + a * math.sin(2 * t) / 2, ym + b * s)
+    s = S(*fn(0))
+    for seg in fit_curve(fn, 0, 2 * math.pi, 16):
+        s.C(*seg[1], *seg[2], *seg[3])
+    s.p.close()
+    return s
 
 
 # ---------------------------------------------------------------- punctuation

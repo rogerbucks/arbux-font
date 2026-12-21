@@ -74,6 +74,22 @@ def sarc_beziers(cx, cy, rx, ry, t0, t1, n=2.0):
     return out
 
 
+def fit_curve(fn, t0, t1, k):
+    """Fit cubic Beziers to any parametric curve fn(t) -> (x, y)."""
+    h = 1e-5
+    ts = [t0 + (t1 - t0) * i / k for i in range(k + 1)]
+    out = []
+    for i in range(k):
+        ta, tb = ts[i], ts[i + 1]
+        dt = tb - ta
+        pa, pb = fn(ta), fn(tb)
+        da = [(a - b) / (2 * h) for a, b in zip(fn(ta + h), fn(ta - h))]
+        db = [(a - b) / (2 * h) for a, b in zip(fn(tb + h), fn(tb - h))]
+        out.append((pa, (pa[0] + da[0] * dt / 3, pa[1] + da[1] * dt / 3),
+                    (pb[0] - db[0] * dt / 3, pb[1] - db[1] * dt / 3), pb))
+    return out
+
+
 def ring(cx, cy, rx, ry, n=2.0):
     s = S(*_se(cx, cy, rx, ry, 0, n))
     s.arc(cx, cy, rx, ry, 0, 360, n, join=False)

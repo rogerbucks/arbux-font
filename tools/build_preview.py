@@ -18,8 +18,9 @@ DIRECTIONS = {
 SIDE = {"S": 1.0, "R": 0.82, "O": 0.62, "D": 0.30, "N": -0.35}
 
 
-def build(key, weight_name="Regular", W=None, out="build/preview"):
+def build(key, weight_name="Regular", W=None, out="build/preview", over=None, tag=None):
     d = dict(DIRECTIONS[key])
+    d.update(over or {})
     label = d.pop("label")
     if W:
         d["W"] = W
@@ -42,7 +43,8 @@ def build(key, weight_name="Regular", W=None, out="build/preview"):
         adv = round(lsb + (xmax - xmin) + rsb)
         metrics[name] = (adv, round(xmin + dx))
         cmap[uni] = name
-    fam = f"Arbux Preview {key} {label}"
+    tag = tag or key
+    fam = f"Arbux Preview {tag} {label}"
     fb = FontBuilder(1000, isTTF=True)
     fb.setupGlyphOrder(GLYPH_ORDER)
     fb.setupCharacterMap(cmap)
@@ -59,7 +61,7 @@ def build(key, weight_name="Regular", W=None, out="build/preview"):
     fb.setupPost()
     fb.setupHead(unitsPerEm=1000)
     os.makedirs(out, exist_ok=True)
-    base = f"{out}/ArbuxPreview{key}-{weight_name}"
+    base = f"{out}/ArbuxPreview{tag}-{weight_name}"
     fb.save(base + ".ttf")
     fb.font.flavor = "woff2"
     fb.save(base + ".woff2")

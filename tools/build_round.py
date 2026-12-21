@@ -1,0 +1,16 @@
+"""Round direction, narrower, with three options each for 0, 8 and n."""
+import os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from build_preview import build, DIRECTIONS
+
+NARROW = dict(nw=304, capw=372, W=90, xh=560)
+OPTIONS = {
+    "1": dict(zero="slash", eight="stacked", arch_ya=0.55, arch_t0=180),
+    "2": dict(zero="rslash", eight="cross", arch_ya=0.42, arch_t0=160),
+    "3": dict(zero="plain", eight="square", arch_ya=0.30, arch_t0=146),
+}
+if __name__ == "__main__":
+    for k, o in OPTIONS.items():
+        over = dict(NARROW, **o)
+        print(build("B", over=over, tag="R" + k))
+        print(build("B", "Bold", W=NARROW["W"] * 1.62, over=over, tag="R" + k))
