@@ -48,7 +48,7 @@ footer{color:var(--mute);font-size:14px}
 <div class="ctl">
 <label for="z">Zoom <input id="z" type="range" min="0" max="1000" value="560"></label>
 <span class="read" id="zr"></span>
-<label for="w" style="flex:0 1 260px">Stroke <input id="w" type="range" min="0" max="4" step="1" value="2"></label>
+<label for="w" style="flex:0 1 260px">Stroke <input id="w" type="range" min="0" max="4" step="1" value="1"></label>
 <span class="read" id="wr" style="min-width:8ch"></span>
 <button id="play" type="button">Play zoom</button>
 </div>
@@ -57,7 +57,7 @@ footer{color:var(--mute);font-size:14px}
 <div class="pane"><h2>B. Same widths at every size</h2><p>Small sizes get taller and bolder, never wider. <span class="stat" id="sb"></span></p><div class="view" id="vb"></div></div>
 <div class="pane"><h2>C. Wider, with line breaks locked</h2><p>Uses A's wider designs, but keeps the 100% line breaks. A line that would overflow is narrowed just enough to fit. <span class="stat" id="sc"></span></p><div class="view" id="vc"></div></div>
 </div>
-<div class="key"><span><b>11px and up:</b> normal design</span><span><b>8 to 11px:</b> small-size design</span><span><b>3 to 8px:</b> micro design</span><span><b>Under 3px:</b> grey bars instead of letters</span></div>
+<div class="key"><span><b>11px and up:</b> normal design</span><span><b>8 to 11px:</b> small-size design</span><span><b>3 to 8px:</b> micro design</span></div>
 </div></section>
 <footer class="band"><div class="wrap">The stroke slider steps between five weights here; in the finished font it is a smooth weight axis you can set to any value. In the finished font the designs blend smoothly on a size axis instead of switching in steps, so B changes weight and height gradually with no jumps. The demo steps between designs so you can see each one. Labels are sample text.</div></footer>
 <script>
@@ -89,7 +89,6 @@ function layout(v,mode,z,measureOnly){
   d.style.width=(W*z)+'px';d.style.minHeight=(H*z)+'px';d.style.padding=pad+'px';
   d.style.left=(cw/2+n.x*z-W*z/2)+'px';d.style.top=(ch/2+n.y*z-H*z/2)+'px';
   d.style.borderRadius=(8*z)+'px';
-  if(px<3){d.innerHTML='<span class="greek" style="height:'+Math.max(1,px*.6)+'px;width:90%;margin:'+(px*.4)+'px 0"></span><span class="greek" style="height:'+Math.max(1,px*.6)+'px;width:60%"></span>';d.style.font='';out.push(null);return}
   if(!d.firstChild||d.firstChild.className!=='t'){d.textContent='';const s=document.createElement('span');s.className='t';d.appendChild(s)}
   d.style.font=px+'px/1.25 "'+f+'",sans-serif';
   const t=d.firstChild;
@@ -104,7 +103,7 @@ function draw(){
  for(const k in views){const v=views[k];
   const L=layout(v,k,z);
   let c=0;L.forEach((l,i)=>{const rw=l!==null&&v.base[i]!==undefined&&l!==v.base[i];v.n[i].classList.toggle('rw',rw);if(rw)c++});
-  v.st.textContent=px<3?'Too small to read: shown as bars.':c?c+' of 12 labels re-wrapped.':(k==='c'&&v.sq?'No re-wraps; '+v.sq+' labels narrowed slightly.':'No labels re-wrapped.');
+  v.st.textContent=c?c+' of 12 labels re-wrapped.':(k==='c'&&v.sq?'No re-wraps; '+v.sq+' labels narrowed slightly.':'No labels re-wrapped.');
   v.st.classList.toggle('bad',c>0);
  }
 }
@@ -119,7 +118,7 @@ $('play').addEventListener('click',()=>{
 });
 $('z').addEventListener('input',draw);
 $('w').addEventListener('input',()=>{$('wr').textContent=WN[+$('w').value];document.body.style.fontFamily='"Arbux Text'+wt()+'",system-ui,sans-serif';base();draw()});
-$('wr').textContent=WN[2];
+$('wr').textContent=WN[1];document.body.style.fontFamily='"Arbux Text'+wt()+'",system-ui,sans-serif';
 const ro=new ResizeObserver(()=>{base();draw()});
 Promise.all(['Text','Caption','Micro','CaptionDup','MicroDup'].flatMap(k=>[58,66,74,82,90].map(w=>document.fonts.load('12px "Arbux '+k+w+'"')))).then(()=>{base();draw();ro.observe($('va'))},()=>{base();draw()});
 }

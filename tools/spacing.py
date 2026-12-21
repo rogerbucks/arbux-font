@@ -77,7 +77,7 @@ def _prof_arrays(pp, dx, y0, y1):
     return L, R
 
 
-def auto_kern(shapes, p, names, factor=0.7, minimum=12):
+def auto_kern(shapes, p, names, factor=0.7, minimum=20):
     """Optical kerning: make each pair's perceived gap match the n-n / H-H gap.
 
     shapes: name -> (pathops path, dx, advance). Returns {(left, right): value}.
@@ -89,22 +89,24 @@ def auto_kern(shapes, p, names, factor=0.7, minimum=12):
     zx = (ys >= 0) & (ys <= p.xh)
     zc = (ys >= 0) & (ys <= p.cap)
 
-    def gap(a, b, zone, depth):
+    def interaction(a, b, zone, depth):
+        """Extra white space the pair shows beyond what per-glyph spacing already accounted for."""
         La, Ra = prof[a]; Lb, Rb = prof[b]
-        d = (shapes[a][2] - Ra[zone]) + Lb[zone]
-        da = np.minimum(shapes[a][2] - Ra[zone], depth)
-        db = np.minimum(Lb[zone], depth)
-        return float(np.mean(np.minimum(d, da + db)))
+        ra = shapes[a][2] - Ra[zone]; lb = Lb[zone]
+        rsb = float(np.min(shapes[a][2] - Ra)); lsb = float(np.min(Lb))
+        ra = np.where(np.isfinite(ra), ra, rsb + 4 * depth)
+        lb = np.where(np.isfinite(lb), lb, lsb + 4 * depth)
+        indiv = np.minimum(ra - rsb, depth) + np.minimum(lb - lsb, depth) + rsb + lsb
+        comb = np.minimum(ra + lb, rsb + lsb + 2 * depth)
+        return float(np.mean(comb - indiv))
 
     dx_, dc_ = 0.16 * p.xh, 0.16 * p.cap
-    t_low = gap("n", "n", zx, dx_)
-    t_cap = gap("H", "H", zc, dc_)
     kerns = {}
     for a in names:
         for b in names:
             low = (len(a) == 1 and a.islower()) or (len(b) == 1 and b.islower())
-            zone, depth, tgt = (zx, dx_, t_low) if low else (zc, dc_, t_cap)
-            k = (tgt - gap(a, b, zone, depth)) * factor
+            zone, depth = (zx, dx_) if low else (zc, dc_)
+            k = -interaction(a, b, zone, depth) * factor
             k = max(k, -p.sb * 2.4)
             if k >= -minimum:
                 continue
