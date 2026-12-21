@@ -21,7 +21,10 @@ FIGS = {"zero","one","two","three","four","five","six","seven","eight","nine"}
 SIDE = {"S": 1.0, "R": 0.82, "O": 0.62, "D": 0.30, "N": -0.35}
 
 
-def build(key, weight_name="Regular", W=None, out="build/preview", over=None, tag=None):
+LAST = {}
+
+
+def build(key, weight_name="Regular", W=None, out="build/preview", over=None, tag=None, match=None):
     d = dict(DIRECTIONS[key])
     d.update(over or {})
     label = d.pop("label")
@@ -53,11 +56,20 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
         dx = round(lsb - xmin)
         glyphs[name] = to_ttglyph(pp, dx)
         adv = round(lsb + (xmax - xmin) + rsb)
+        if match and name in match["metrics"]:
+            # duplexed: keep the reference advance, centre the new shape in it
+            adv0, lsb0, w0 = match["metrics"][name]
+            lsb = lsb0 - ((xmax - xmin) - w0) / 2
+            dx = round(lsb - xmin)
+            glyphs[name] = to_ttglyph(pp, dx)
+            adv = adv0
         metrics[name] = (adv, round(xmin + dx))
+        LAST.setdefault("w", {})[name] = (adv, round(xmin + dx), xmax - xmin)
         shapes[name] = (pp, dx, adv)
         cmap[uni] = name
     tag = tag or key
     fam = f"Arbux Preview {tag} {label}"
+    LAST["metrics"] = dict(LAST.pop("w"))
     fb = FontBuilder(1000, isTTF=True)
     fb.setupGlyphOrder(GLYPH_ORDER)
     fb.setupCharacterMap(cmap)
@@ -74,7 +86,8 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
     fb.setupPost()
     if p.optical:
         kn = [n for n in shapes if n.isalpha() or n in FIGS or n in ('period','comma','quoteright','quotedbl','quotesingle','hyphen')]
-        kerns = auto_kern(shapes, p, kn)
+        kerns = match["kerns"] if match else auto_kern(shapes, p, kn)
+        LAST["kerns"] = kerns
         fea = 'feature kern {\n' + ''.join(f'  pos {a} {b} {v};\n' for (a, b), v in kerns.items()) + '} kern;\n'
         addOpenTypeFeaturesFromString(fb.font, fea)
         print(f'{tag}: {len(kerns)} kerning pairs')

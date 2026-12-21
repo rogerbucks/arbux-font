@@ -1,0 +1,117 @@
+"""Write specimens/zoom.html: wider vs same-width small sizes in a zooming map."""
+import base64, os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ff = ""
+for k in ("Text", "Caption", "Micro", "CaptionDup", "MicroDup"):
+    b = base64.b64encode(open(f"{ROOT}/build/preview/ArbuxPreview{k}-Regular.woff2", "rb").read()).decode()
+    ff += f"@font-face{{font-family:'Arbux {k}';src:url(data:font/woff2;base64,{b}) format('woff2')}}"
+
+html = r"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arbux zoom test</title>
+<meta name="claude:search" content="An interactive demo of a zoomable knowledge map labelled in an original rounded sans-serif font. A zoom slider shrinks and enlarges two identical maps side by side: one uses wider letter designs at small sizes, the other keeps letter widths fixed. Labels that re-wrap while zooming are highlighted. It looks like a mind-map or graph canvas.">
+<style>FF
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#15181c,#eef0f2);--mute:light-dark(#5b6470,#9aa3ad);--acc:#e8553d;--soft:light-dark(#fff1ec,#2a1c18);--line:light-dark(#d9dce1,#353a40);--node:light-dark(#ffffff,#1d2126)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Arbux Text',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--acc);color:#fff}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 10px}header p{margin:0;max-width:66ch;font-size:17px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:16px}
+.ctl label{display:flex;gap:10px;align-items:center;flex:1 1 320px}
+input[type=range]{flex:1;accent-color:var(--acc);min-height:44px}
+button{font:inherit;font-size:16px;min-height:44px;padding:6px 18px;border-radius:10px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.read{font-weight:700;min-width:13ch}
+.panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.pane h2{font-size:21px;margin:0}
+.pane p{margin:2px 0 10px;color:var(--mute);font-size:15px}
+.stat{font-weight:700;color:var(--ink)}
+.stat.bad{color:var(--acc)}
+.view{position:relative;height:440px;overflow:hidden;border-radius:16px;background:var(--soft)}
+.view svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;background:var(--node);border:1px solid var(--line);border-radius:8px;line-height:1.25;color:var(--ink);overflow:hidden}
+.node.rw{outline:3px solid var(--acc);outline-offset:0}
+.t{display:block}.greek{display:block;background:var(--mute);opacity:.55;border-radius:99px}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--mute);font-size:14px;margin-top:14px}
+.key b{color:var(--ink)}
+footer{color:var(--mute);font-size:14px}
+</style></head><body>
+<header class="band"><div class="wrap">
+<h1>Zooming: two ways to keep tiny text clear</h1>
+<p>The same map twice. Drag the zoom slider or press Play. Each label's box shrinks with the zoom, just as in your app. Labels outlined in orange have re-wrapped onto a different number of lines than at 100%.</p>
+</div></header>
+<section class="band"><div class="wrap">
+<div class="ctl">
+<label for="z">Zoom <input id="z" type="range" min="0" max="1000" value="560"></label>
+<span class="read" id="zr"></span>
+<button id="play" type="button">Play zoom</button>
+</div>
+<div class="panes">
+<div class="pane"><h2>A. Wider small sizes</h2><p>Small sizes switch to wider designs. <span class="stat" id="sa"></span></p><div class="view" id="va"></div></div>
+<div class="pane"><h2>B. Same widths at every size</h2><p>Small sizes get taller and bolder, never wider. <span class="stat" id="sb"></span></p><div class="view" id="vb"></div></div>
+</div>
+<div class="key"><span><b>11px and up:</b> normal design</span><span><b>8 to 11px:</b> small-size design</span><span><b>3 to 8px:</b> micro design</span><span><b>Under 3px:</b> grey bars instead of letters</span></div>
+</div></section>
+<footer class="band"><div class="wrap">In the finished font the designs blend smoothly on a size axis instead of switching in steps, so B changes weight and height gradually with no jumps. The demo steps between designs so you can see each one. Labels are sample text.</div></footer>
+<script>
+{
+const labels=['Reading speed improves with open letter shapes','Low vision readers need taller lowercase letters','Spacing that is too tight slows every reader','Kerning fixes awkward gaps between pairs','Dyslexia style guides ask for wider spacing','Zero and capital O must never be confused','Small sizes need heavier and simpler shapes','Hinting snaps strokes to the pixel grid','Variable fonts blend weights smoothly','Large headings look better slightly tighter','Greek and Cyrillic come after the Latin set','Symbols and arrows match the stroke style'];
+const W=168,H=64,GX=210,GY=112,FS=14,cols=4;
+const nodes=labels.map((t,i)=>({t,x:(i%cols-(cols-1)/2)*GX,y:(Math.floor(i/cols)-1)*GY}));
+const edges=[[0,1],[1,2],[2,6],[0,4],[4,5],[5,9],[3,7],[7,11],[6,10],[8,9],[10,11],[1,5]];
+const $=i=>document.getElementById(i);
+const zOf=v=>0.12*Math.pow(6/0.12,v/1000);
+function font(mode,px){if(px>=11)return 'Arbux Text';if(px>=8)return mode==='a'?'Arbux Caption':'Arbux CaptionDup';return mode==='a'?'Arbux Micro':'Arbux MicroDup'}
+const views={a:{el:$('va'),st:$('sa'),base:[]},b:{el:$('vb'),st:$('sb'),base:[]}};
+for(const k in views){const v=views[k];
+ v.svg=document.createElementNS('http://www.w3.org/2000/svg','svg');v.el.appendChild(v.svg);
+ v.n=nodes.map(n=>{const d=document.createElement('div');d.className='node';v.el.appendChild(d);return d});}
+function lines(d,px){return Math.round(d.firstChild.offsetHeight/(px*1.25))}
+function layout(v,mode,z,measureOnly){
+ const cw=v.el.clientWidth,ch=v.el.clientHeight,px=FS*z,pad=7*z;
+ const f=font(mode,px);
+ let svg='';
+ for(const [a,b] of edges){const A=nodes[a],B=nodes[b];svg+='<line x1="'+(cw/2+A.x*z)+'" y1="'+(ch/2+A.y*z)+'" x2="'+(cw/2+B.x*z)+'" y2="'+(ch/2+B.y*z)+'" stroke="var(--line)" stroke-width="'+Math.max(1,2*z)+'"/>';}
+ if(!measureOnly)v.svg.innerHTML=svg;
+ const out=[];
+ nodes.forEach((n,i)=>{const d=v.n[i];
+  d.style.width=(W*z)+'px';d.style.minHeight=(H*z)+'px';d.style.padding=pad+'px';
+  d.style.left=(cw/2+n.x*z-W*z/2)+'px';d.style.top=(ch/2+n.y*z-H*z/2)+'px';
+  d.style.borderRadius=(8*z)+'px';
+  if(px<3){d.innerHTML='<span class="greek" style="height:'+Math.max(1,px*.6)+'px;width:90%;margin:'+(px*.4)+'px 0"></span><span class="greek" style="height:'+Math.max(1,px*.6)+'px;width:60%"></span>';d.style.font='';out.push(null);return}
+  if(!d.firstChild||d.firstChild.className!=='t'){d.textContent='';const s=document.createElement('span');s.className='t';s.textContent=n.t;d.appendChild(s)}
+  d.style.font=px+'px/1.25 "'+f+'",sans-serif';
+  out.push(lines(d,px));
+ });
+ return out;
+}
+function draw(){
+ const z=zOf(+$('z').value),px=FS*z;
+ $('zr').textContent=Math.round(z*100)+'% \u00b7 text '+(px<10?px.toFixed(1):Math.round(px))+'px';
+ for(const k in views){const v=views[k];
+  const L=layout(v,k,z);
+  let c=0;L.forEach((l,i)=>{const rw=l!==null&&v.base[i]!==undefined&&l!==v.base[i];v.n[i].classList.toggle('rw',rw);if(rw)c++});
+  v.st.textContent=px<3?'Too small to read: shown as bars.':c?c+' of 12 labels re-wrapped.':'No labels re-wrapped.';
+  v.st.classList.toggle('bad',c>0);
+ }
+}
+function base(){for(const k in views){views[k].base=layout(views[k],k,1,true)}}
+let raf=0;
+$('play').addEventListener('click',()=>{
+ if(raf){cancelAnimationFrame(raf);raf=0;$('play').textContent='Play zoom';return}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){$('z').value=$('z').value>500?150:800;draw();return}
+ $('play').textContent='Stop';let t0=null;
+ const step=t=>{t0??=t;const ph=((t-t0)/9000)%1;$('z').value=Math.round(500+480*Math.sin(ph*2*Math.PI));draw();raf=requestAnimationFrame(step)};
+ raf=requestAnimationFrame(step);
+});
+$('z').addEventListener('input',draw);
+const ro=new ResizeObserver(()=>{base();draw()});
+Promise.all(['Text','Caption','Micro','CaptionDup','MicroDup'].map(k=>document.fonts.load('12px "Arbux '+k+'"'))).then(()=>{base();draw();ro.observe($('va'))},()=>{base();draw()});
+}
+</script></body></html>"""
+html = html.replace("FF", ff, 1)
+open(f"{ROOT}/specimens/zoom.html", "w").write(html)
+print("ok", len(html))
