@@ -100,7 +100,7 @@ function draw(){
   const L=layout(v,k,z);
   let c=0;L.forEach((l,i)=>{const rw=l!==null&&v.base[i]!==undefined&&l!==v.base[i];v.n[i].classList.toggle('rw',rw);if(rw)c++});
   const [fa,fb,tt]=blend(px,k==='c'?'Arbux Airy':'Arbux Wide'),xr=n=>n.includes('Micro')?.626:n.includes('Caption')?.592:.56,xh=px*(xr(fa)*(1-tt)+(fb?xr(fb)*tt:0));
-  v.st.textContent='Font '+(px*.75).toFixed(1)+'pt, lowercase '+xh.toFixed(1)+'px tall. '+(c?c+' of 12 labels re-wrapped.':(k==='c'&&v.sq?'No re-wraps; '+v.sq+' labels narrowed slightly.':'No labels re-wrapped.');
+  v.st.textContent='Font '+(px*.75).toFixed(1)+'pt, lowercase '+xh.toFixed(1)+'px tall. '+(c?c+' of 12 labels re-wrapped.':(k==='c'&&v.sq?'No re-wraps; '+v.sq+' labels narrowed slightly.':'No labels re-wrapped.'));
   v.st.classList.toggle('bad',c>0);
  }
 }
