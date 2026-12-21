@@ -26,7 +26,7 @@ button{font:inherit;font-size:16px;min-height:44px;padding:6px 18px;border-radiu
 .view svg{position:absolute;inset:0;width:100%;height:100%}
 .node{position:absolute;background:var(--node);border:1px solid var(--line);border-radius:8px;line-height:1.25;color:var(--ink);overflow:hidden}
 .node.rw{outline:3px solid var(--acc);outline-offset:0}
-.t{display:block}.ln{display:block;white-space:nowrap;transform-origin:0 50%}.greek{display:block;background:var(--mute);opacity:.55;border-radius:99px}
+.t{display:block;position:relative}.l1{display:block}.l2{position:absolute;left:0;top:0;width:100%}.ln{display:block;white-space:nowrap;transform-origin:0 50%}.greek{display:block;background:var(--mute);opacity:.55;border-radius:99px}
 .key{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--mute);font-size:14px;margin-top:14px}
 .key b{color:var(--ink)}
 footer{color:var(--mute);font-size:14px}
@@ -45,11 +45,11 @@ footer{color:var(--mute);font-size:14px}
 </div>
 <div class="panes">
 <div class="pane"><h2>A. Before: narrow, wider when small</h2><p>Small sizes switch to wider designs. <span class="stat" id="sa"></span></p><div class="view" id="va"></div></div>
-<div class="pane"><h2>B. Now: wide at every size</h2><p>Wide letters everywhere. Small sizes only get taller and bolder. <span class="stat" id="sb"></span></p><div class="view" id="vb"></div></div>
+<div class="pane"><h2>B. Now: wide at every size</h2><p>Wide letters everywhere. As text shrinks it blends smoothly into taller, bolder small-size shapes. <span class="stat" id="sb"></span></p><div class="view" id="vb"></div></div>
 </div>
-<div class="key"><span><b>11px and up:</b> normal design</span><span><b>8 to 11px:</b> small-size design</span><span><b>3 to 8px:</b> micro design</span></div>
+<div class="key"><span><b>A</b> switches design at 11px and 8px.</span><span><b>B</b> blends from 13px down to 6px with no steps.</span></div>
 </div></section>
-<footer class="band"><div class="wrap">The stroke slider steps between five weights here; in the finished font it is a smooth weight axis you can set to any value. In the finished font the designs blend smoothly on a size axis instead of switching in steps, so B changes weight and height gradually with no jumps. The demo steps between designs so you can see each one. Labels are sample text.</div></footer>
+<footer class="band"><div class="wrap">B fakes the finished font's smooth size axis by fading between two neighbouring designs. The real font redraws each letter continuously, so it will look smoother still. The stroke slider steps between five weights here; in the finished font weight is a smooth axis too. Labels are sample text.</div></footer>
 <script>
 {
 const labels=['Reading speed improves with open letter shapes','Low vision readers need taller lowercase letters','Spacing that is too tight slows every reader','Kerning fixes awkward gaps between pairs','Dyslexia style guides ask for wider spacing','Zero and capital O must never be confused','Small sizes need heavier and simpler shapes','Hinting snaps strokes to the pixel grid','Variable fonts blend weights smoothly','Large headings look better slightly tighter','Greek and Cyrillic come after the Latin set','Symbols and arrows match the stroke style'];
@@ -58,6 +58,7 @@ const nodes=labels.map((t,i)=>({t,x:(i%cols-(cols-1)/2)*GX,y:(Math.floor(i/cols)
 const edges=[[0,1],[1,2],[2,6],[0,4],[4,5],[5,9],[3,7],[7,11],[6,10],[8,9],[10,11],[1,5]];
 const $=i=>document.getElementById(i);
 const zOf=v=>0.12*Math.pow(6/0.12,v/1000);
+function blend(px){const w=wt(),p='Arbux Wide';if(px>=13)return [p+'Text'+w,null,0];if(px>=9)return [p+'Text'+w,p+'Caption'+w,(13-px)/4];if(px>=6)return [p+'Caption'+w,p+'Micro'+w,(9-px)/3];return [p+'Micro'+w,null,0]}
 function font(mode,px){const w=wt(),p=mode==='b'?'Arbux Wide':'Arbux ';if(px>=11)return p+'Text'+w;if(px>=8)return p+'Caption'+w;return p+'Micro'+w}
 function computeBreaks(){const c=document.createElement('canvas').getContext('2d');c.font=FS+'px "Arbux Text'+wt()+'"';const inner=W-14;breaks=nodes.map(n=>{const ws=n.t.split(' '),L=[];let cur='';for(const w of ws){const t=cur?cur+' '+w:w;if(c.measureText(t).width>inner&&cur){L.push(cur);cur=w}else cur=t}L.push(cur);return L})}
 const views={a:{el:$('va'),st:$('sa'),base:[]},b:{el:$('vb'),st:$('sb'),base:[]}};
@@ -82,7 +83,8 @@ function layout(v,mode,z,measureOnly){
   if(!d.firstChild||d.firstChild.className!=='t'){d.textContent='';const s=document.createElement('span');s.className='t';d.appendChild(s)}
   d.style.font=px+'px/1.25 "'+f+'",sans-serif';
   const t=d.firstChild;
-  if(mode==='c'){t.innerHTML='';let sq=0;for(const ln of breaks[i]){const l=document.createElement('span');l.className='ln';l.textContent=ln;t.appendChild(l);const inner=W*z-2*pad,lw=l.scrollWidth;if(lw>inner){l.style.transform='scaleX('+(inner/lw)+')';sq=1}}v.sq=(v.sq||0)+sq}else{t.textContent=n.t}
+  if(mode==='b'){const [fa,fb,tt]=blend(px);d.style.font=px+'px/1.25 "'+fa+'",sans-serif';t.innerHTML='';const l1=document.createElement('span');l1.className='l1';l1.textContent=n.t;t.appendChild(l1);if(fb&&tt>0){const l2=document.createElement('span');l2.className='l2';l2.textContent=n.t;l2.style.fontFamily='"'+fb+'"';l2.style.opacity=tt;t.appendChild(l2)}}
+  else if(mode==='c'){t.innerHTML='';let sq=0;for(const ln of breaks[i]){const l=document.createElement('span');l.className='ln';l.textContent=ln;t.appendChild(l);const inner=W*z-2*pad,lw=l.scrollWidth;if(lw>inner){l.style.transform='scaleX('+(inner/lw)+')';sq=1}}v.sq=(v.sq||0)+sq}else{t.textContent=n.t}
   out.push(lines(d,px));
  });
  return out;
