@@ -153,7 +153,7 @@ separate-parts test.
 | Separate parts stay separate | `tools/qa_separation.py`, run in every full build. Every character in the four variable fonts at weight 800 and 8, 11, 16, 24, 36 and 72px | Nothing joins or fills in, and gaps meet the minimums below | 🟡 No unlisted problems, but 298 characters are listed as known problems |
 | Font standards | Font Bakery `check-universal` | 0 failures | ✅ 0, reported by the build |
 | Spacing by eye | Kerning page, plus "Reading", "Handgloves", "Dvořák" and "1,048" | Roger is happy | ⏳ Waiting for Roger |
-| Optimisation | `tools/qa_optimise.py` | Meets `optimisation-standard.md` | 🔄 Not in the build yet. Mono fails one rule: 17% repeated shapes, limit 15% (design thread's run) |
+| Optimisation | `tools/qa_optimise.py` | Meets `optimisation-standard.md` | ✅ All four main fonts pass every rule, reported by the check's author. 🔄 The check joins the build with pull request 3 |
 | All sizes and styles | Test page, 3pt to 72pt | Roger is happy | ⏳ Waiting for Roger |
 | Symbols in sentences | Symbols next to real words, small and large | Roger is happy | ⏳ [Page ready](https://claude.ai/artifact/RiW9SfiZN4ViVvRMxSb1Tj), 🔄 symbols that fill in are being redrawn (💡 Claude) |
 
