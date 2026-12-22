@@ -157,10 +157,64 @@ def mk_macronbelow(P, cx, y, s):
     return [S(cx - a, y0).L(cx + a, y0)]
 
 
+def mk_hookabove(P, cx, y, s):
+    """Vietnamese hook above: a small question-mark curl."""
+    a = P.nw * 0.12 * s; h = _h(P, s)
+    st = S(*_se(cx, y + h * 0.62, a, h * 0.38, math.radians(160), 2.0))
+    st.arc(cx, y + h * 0.62, a, h * 0.38, 160, -80, 2.0, join=False)
+    return [st]
+
+
+def mk_doublegrave(P, cx, y, s):
+    d = P.nw * 0.13 * s
+    return mk_grave(P, cx - d, y, s * 0.85) + mk_grave(P, cx + d, y, s * 0.85)
+
+
+def mk_invbreve(P, cx, y, s):
+    a = P.nw * 0.24 * s; h = _h(P, s)
+    st = S(*_se(cx, y, a, h, math.radians(180), 2.0))
+    st.arc(cx, y, a, h, 180, 0, 2.0, join=False)
+    return [st]
+
+
+def _below_y(P, s):
+    return -P.xh * 0.10 - _h(P, s) * 0.8
+
+
+def mk_ringbelow(P, cx, y, s):
+    r = max(P.nw * 0.10, P.w * 1.5)
+    st = S(cx, -P.xh * 0.08 - P.w)
+    st.arc(cx, -P.xh * 0.08 - P.w - r, r, r, 90, 450, 2.0, join=False)
+    return [st]
+
+
+def mk_tildebelow(P, cx, y, s):
+    return mk_tilde(P, cx, _below_y(P, 0.9) - P.w, 0.9)
+
+
+def mk_brevebelow(P, cx, y, s):
+    return mk_breve(P, cx, _below_y(P, 0.9) - P.w, 0.9)
+
+
+def mk_dieresisbelow(P, cx, y, s):
+    r = _dot_r(P)
+    return mk_dieresis(P, cx, -P.xh * 0.10 - 2 * r, 1.0)
+
+
+def mk_horn(P, x1, top):
+    """Vietnamese horn: a curl that grows out of the top right of o / u (x1 = right edge, top = letter top)."""
+    r = P.nw * 0.24
+    xs = x1 - P.w * 1.2; ys = top - P.xh * 0.10
+    return [S(xs, ys).C(xs + r * 0.55, ys + r * 0.05, xs + r * 0.95, ys + r * 0.45, xs + r * 0.85, ys + r * 1.05)]
+
+
 ABOVE = {0x300: mk_grave, 0x301: mk_acute, 0x302: mk_circumflex, 0x303: mk_tilde, 0x304: mk_macron,
          0x306: mk_breve, 0x307: mk_dot, 0x308: mk_dieresis, 0x30A: mk_ring, 0x30B: mk_hungarumlaut,
-         0x30C: mk_caron}
-BELOW = {0x327: mk_cedilla, 0x328: mk_ogonek, 0x323: mk_dotbelow, 0x32D: mk_circumflexbelow, 0x331: mk_macronbelow}
+         0x30C: mk_caron, 0x309: mk_hookabove, 0x30F: mk_doublegrave, 0x311: mk_invbreve}
+BELOW = {0x327: mk_cedilla, 0x328: mk_ogonek, 0x323: mk_dotbelow, 0x32D: mk_circumflexbelow, 0x331: mk_macronbelow,
+         0x326: mk_commabelow, 0x325: mk_ringbelow, 0x330: mk_tildebelow, 0x32E: mk_brevebelow, 0x324: mk_dieresisbelow,
+         0x31B: None}                       # horn: drawn on the letter itself (see _make)
+VIET_SIDE = {0x301: 1, 0x309: 1, 0x300: -1}  # after a circumflex, these sit beside it (Vietnamese)
 COMMA_BELOW = set("GKLNRgklnr")          # Latvian/… cedilla is drawn as a comma below
 CARON_VERT = set("dltL")
 
@@ -193,7 +247,18 @@ def _make(uv, base, marks, bchar=None):
         s *= 1 - 0.22 * getattr(P, "bold", 0.0)      # heavy weights: compact marks so neighbours don't touch
         if ch in "iIjlJt" or ch == "dotlessi":
             s *= 0.78                                 # narrow letters: keep the mark within the letter's space
+        prev = None
         for mk in marks:
+            if mk == 0x31B:
+                out += mk_horn(P, x1, (P.cap if upper else P.xh))
+                continue
+            if prev == 0x302 and mk in VIET_SIDE:
+                a = P.nw * 0.24 * s
+                sx = cx + VIET_SIDE[mk] * (a + P.nw * 0.10 * s)
+                out += ABOVE[mk](P, sx, top - _h(P, s) - _gap(P) * 0.8 + _h(P, s) * 0.45, s * 0.85)
+                prev = mk
+                continue
+            prev = mk
             if mk == 0x30C and ch in CARON_VERT:
                 out += mk_caronvert(P, x1 + P.nw * 0.12 if ch != "L" else x0 + P.capw * 0.30,
                                     (P.asc if ch != "L" else P.cap) - P.w, s)
@@ -209,7 +274,9 @@ def _make(uv, base, marks, bchar=None):
                     out += mk_commabelow(P, cx, 0, s)
             elif mk == 0x327:
                 out += mk_cedilla(P, cx, 0, s)
-            elif mk in (0x323, 0x32D, 0x331):
+            elif mk == 0x326:
+                out += mk_commabelow(P, cx, 0, s)
+            elif mk in (0x323, 0x32D, 0x331, 0x325, 0x330, 0x32E, 0x324):
                 out += BELOW[mk](P, cx, 0, s)
             elif mk == 0x328:
                 out += mk_ogonek(P, x1 - P.w if ch not in "aeiu" else x1 - P.w, 0, s)
@@ -228,7 +295,7 @@ def _register(uv, fn, base=None):
         SPECIAL.add(n)
 
 
-RANGES = list(range(0xC0, 0x100)) + list(range(0x100, 0x180)) + list(range(0x1E00, 0x1F00))
+RANGES = list(range(0xC0, 0x100)) + list(range(0x100, 0x180)) + list(range(0x180, 0x250)) + list(range(0x1E00, 0x1F00))
 for uv in RANGES:
     d = unicodedata.normalize("NFD", chr(uv))
     if len(d) < 2 or d[0] not in G:
@@ -411,9 +478,13 @@ for uv, fn in [(0xFE, g_thorn), (0xDE, g_Thorn), (0xDF, g_germandbls), (0xF0, g_
 
 def kern_fea(kerns):
     """kern feature using classes, so accented letters share their base letter's kerning."""
+    import features
     members = {}
     for n, b in COMPOSITE.items():
         members.setdefault(b, [b]).append(n)
+    for n, b in features.KERN_LIKE.items():
+        if n not in members.get(b, []):
+            members.setdefault(b, [b]).append(n)
     cls = lambda x: "[" + " ".join(members[x]) + "]" if x in members else x
     lines = [f"  pos {cls(a)} {cls(b)} {v};" for (a, b), v in kerns.items()]
     return "feature kern {\n" + "\n".join(lines) + "\n} kern;\n"

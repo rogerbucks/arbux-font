@@ -622,10 +622,10 @@ def g_8(P):
     if P.eight == "cross":
         return [eight_cross(P, f, k)], "R", "R"
     if P.eight in ("square", "stacked"):
-        ym = P.cap * 0.54
+        ym = P.cap * 0.555                 # small top bowl, narrow waist: keeps 8 apart from B when small
         ne = 2.35 if P.eight == "square" else P.n
         ryU = (k["C"] + P.ov - ym) / 2; ryL = (ym - (k["B"] - P.ov)) / 2
-        return [ring(f / 2, k["C"] + P.ov - ryU, f * 0.42, ryU, ne),
+        return [ring(f / 2, k["C"] + P.ov - ryU, f * 0.375, ryU, ne),
                 ring(f / 2, k["B"] - P.ov + ryL, f * 0.49, ryL, ne)], "R", "R"
     if False:
         ryU = ryL = 0
@@ -770,5 +770,7 @@ def g_slash(P):
 import accents  # noqa: E402  (registers accented + extra Western European letters)
 import symbols  # noqa: E402  (punctuation, currency, maths, arrows, shapes, UI symbols)
 import scripts  # noqa: E402  (Greek and Cyrillic)
+import extras   # noqa: E402  (the rest of the agreed set: small figures, maths, accents, ẞ, more Cyrillic …)
+import features  # noqa: E402  (alternates for stylistic sets, tabular figures, case forms; GSUB code)
 
-GLYPH_ORDER = [".notdef", "space"] + list(G.keys())
+GLYPH_ORDER = [".notdef", "space"] + list(G.keys()) + list(features.SPACES)

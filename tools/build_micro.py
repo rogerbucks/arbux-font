@@ -14,6 +14,8 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from glyphs import G, GLYPH_ORDER, P
 from skeleton import stroke_to_path
 import build_var as bv
+import features
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 
 PX = 125                 # font units per pixel (UPM 1000 = 8 px)
 OUT = bv.OUT
@@ -77,6 +79,53 @@ def bitmap(strokes, W, ss=8):
     return cov > 0.5, x0, y0
 
 
+# Hand-drawn pixels for letters the automatic rasteriser muddles at 8px (e and a looked like 8, 0 like D …).
+# name -> (y of the top row, rows from top to bottom). x-height 5 rows (y 0-4), caps 6 (0-5), descender y -1, -2.
+PIX = {
+    "a": (4, [".###.", "....#", ".####", "#...#", ".####"]),
+    "e": (4, [".###.", "#...#", "#####", "#....", ".###."]),
+    "s": (4, [".####", "#....", ".###.", "....#", "####."]),
+    "g": (4, [".####", "#...#", "#...#", "#...#", ".####", "....#", ".###."]),
+    "f": (5, ["..##", ".#..", "####", ".#..", ".#..", ".#.."]),
+    "zero": (5, [".##.", "#..#", "#.##", "##.#", "#..#", ".##."]),
+    "four": (5, ["...#.", "..##.", ".#.#.", "#..#.", "#####", "...#."]),
+    "percent": (5, ["##...#", "##..#.", "...#..", "..#...", ".#..##", "#...##"]),
+    "germandbls": (5, [".##.", "#..#", "#.#.", "#..#", "#..#", "#.#."]),
+    "uni1E9E": (5, ["####", "#..#", "#.#.", "#..#", "#..#", "#.#."]),
+    "D": (5, ["####.", "#...#", "#...#", "#...#", "#...#", "####."]),
+    "ae": (4, [".##.##.", "...#..#", ".######", "#..#...", ".##.###"]),
+    "oslash": (4, [".####", "#..##", "#.#.#", "##..#", "####."]),
+    "uni03B5": (4, [".###", "#...", ".##.", "#...", ".###"]),
+}
+
+
+def _raster(strokes, W):
+    bm, x0, y0 = bitmap(snap(strokes), W)
+    if bm is None:
+        return set()
+    return {(x0 + c, y0 + r) for r, c in zip(*np.nonzero(bm))}
+
+
+def _pix_set(name, dx=0):
+    top, rows = PIX[name]
+    return {(dx + c, top - r) for r, row in enumerate(rows) for c, ch in enumerate(row) if ch == "#"}
+
+
+def pixels(name, fn, p):
+    """Lit pixels of a glyph: hand-drawn where PIX has it (also under accents on those letters), else rasterised."""
+    from accents import COMPOSITE
+    if name in PIX:
+        return _pix_set(name)
+    base = COMPOSITE.get(name)
+    st = fn(p)[0]
+    if base in PIX:
+        nb = len(G[base][1](p)[0])
+        own = _raster(st[:nb], p.W)
+        dx = min(x for x, y in own) if own else 0
+        return _pix_set(base, dx) | _raster(st[nb:], p.W)
+    return _raster(st, p.W)
+
+
 def main():
     p = P(**dict(bv.AIRYK, W=PX * 0.80, xh=5 * PX, cap=6 * PX, asc=6.4 * PX, desc=-2 * PX, ov=0,
                  nw=round(bv.AIRYK["nw"] * 1.26), capw=round(bv.AIRYK["capw"] * 1.18)))
@@ -87,29 +136,33 @@ def main():
     glyphs[".notdef"] = nd.glyph(); metrics[".notdef"] = (6 * PX, PX)
     glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (3 * PX, 0)
     for name, (uni, fn) in G.items():
-        bm, x0, y0 = bitmap(snap(fn(p)[0]), p.W)
+        px = pixels(name, fn, p)
         pen = TTGlyphPen(None)
-        if bm is None or not bm.any():
-            glyphs[name] = pen.glyph(); metrics[name] = (3 * PX, 0); cmap[uni] = name
+        if not px:
+            glyphs[name] = pen.glyph(); metrics[name] = (3 * PX, 0)
+            if uni is not None:
+                cmap[uni] = name
             continue
-        cols = np.where(bm.any(axis=0))[0]
-        cmin, cmax = cols.min(), cols.max()
-        # skia rows run top-down in y-up font space mirrored: row r covers font y from (y0 + r) .. (y0 + r + 1)
-        for r in range(bm.shape[0]):
-            row = bm[r]
+        cmin = min(x for x, y in px); cmax = max(x for x, y in px)
+        for y in sorted({y for x, y in px}):
             c = cmin
             while c <= cmax:
-                if row[c]:
-                    s = c
-                    while c <= cmax and row[c]:
+                if (c, y) in px:
+                    s0 = c
+                    while (c, y) in px:
                         c += 1
-                    xa, xb = (s - cmin + 1) * PX, (c - cmin + 1) * PX
-                    ya, yb = (y0 + r) * PX, (y0 + r + 1) * PX
-                    pen.moveTo((xa, ya)); pen.lineTo((xa, yb)); pen.lineTo((xb, yb)); pen.lineTo((xb, ya)); pen.closePath()
+                    xa, xb = (s0 - cmin + 1) * PX, (c - cmin + 1) * PX
+                    pen.moveTo((xa, y * PX)); pen.lineTo((xa, (y + 1) * PX)); pen.lineTo((xb, (y + 1) * PX)); pen.lineTo((xb, y * PX)); pen.closePath()
                 else:
                     c += 1
         glyphs[name] = pen.glyph()
         metrics[name] = ((cmax - cmin + 3) * PX, PX)      # 1 px each side
+        if uni is not None:
+            cmap[uni] = name
+    for name, (uni, wf) in features.SPACES.items():
+        glyphs[name] = TTGlyphPen(None).glyph()
+        w = 0 if name in features.ZERO_WIDTH else max(1, round(wf(3 * PX, {"zero.tnum": metrics["zero"], "period": metrics["period"]}) / PX)) * PX
+        metrics[name] = (w, 0)
         cmap[uni] = name
     fb = FontBuilder(1000, isTTF=True)
     fb.setupGlyphOrder(GLYPH_ORDER)
@@ -125,6 +178,7 @@ def main():
                 sxHeight=5 * PX, sCapHeight=6 * PX, usWeightClass=400, fsSelection=0xC0)
     fb.setupPost()
     fb.setupHead(unitsPerEm=1000)
+    addOpenTypeFeaturesFromString(fb.font, features.gsub_fea(GLYPH_ORDER, mono=True))
     bv.finalize(fb.font, "Arbux Micro", "Regular")
     os.makedirs(f"{OUT}/static", exist_ok=True)
     fb.save(f"{OUT}/static/ArbuxMicro-Regular.ttf")

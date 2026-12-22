@@ -7,8 +7,80 @@ import glob, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont, OverlapMode
+import logging
 import ttfautohint
+import pathops
+from fontTools.pens.recordingPen import RecordingPen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.ttLib.removeOverlaps import removeOverlaps
 import build_var as bv
+
+
+class _Failed(logging.Handler):
+    def __init__(self):
+        super().__init__(); self.names = []
+
+    def emit(self, record):
+        msg = record.getMessage()
+        if "Failed to remove overlaps" in msg:
+            self.names.append(msg.split("'")[1])
+
+
+def union_by_contour(font, name):
+    """Fallback when Skia can't simplify a whole glyph at once: union its contours one by one."""
+    rp = RecordingPen(); font.getGlyphSet()[name].draw(rp)
+    conts, cur = [], []
+    for op, args in rp.value:
+        cur.append((op, args))
+        if op in ("closePath", "endPath"):
+            conts.append(cur); cur = []
+    acc = None
+    for c in conts:
+        p = pathops.Path(); pen = p.getPen()
+        for op, args in c:
+            getattr(pen, op)(*args)
+        acc = p if acc is None else pathops.op(acc, p, pathops.PathOp.UNION, fix_winding=True)
+    tp = TTGlyphPen(None); acc.draw(tp)
+    g = tp.glyph(); g.recalcBounds(font["glyf"])
+    font["glyf"][name] = g
+
+
+def _ybounds(font):
+    from fontTools.pens.boundsPen import BoundsPen
+    gs = font.getGlyphSet(); y0 = y1 = 0
+    for g in font.getGlyphOrder():
+        bp = BoundsPen(gs); gs[g].draw(bp)
+        if bp.bounds:
+            y0, y1 = min(y0, bp.bounds[1]), max(y1, bp.bounds[3])
+    return y0, y1
+
+
+def family_win(srcs):
+    """One usWinAscent/Descent for the whole family, covering every glyph of every weight and style
+    (Windows clips outside it; Font Bakery wants it identical across the family)."""
+    asc = desc = 0
+    for src in srcs:
+        vf = TTFont(src)
+        asc, desc = max(asc, vf["OS/2"].usWinAscent), max(desc, vf["OS/2"].usWinDescent)
+        for w in (200, 800):
+            y0, y1 = _ybounds(instantiateVariableFont(TTFont(src), {"wght": w, "opsz": 16}))
+            asc, desc = max(asc, round(y1)), max(desc, round(-y0))
+    return asc, desc
+
+
+def fit_win_metrics(font, win):
+    font["OS/2"].usWinAscent, font["OS/2"].usWinDescent = win
+
+
+def remove_overlaps(font):
+    h = _Failed(); log = logging.getLogger("fontTools.ttLib.removeOverlaps"); log.addHandler(h)
+    try:
+        removeOverlaps(font, ignoreErrors=True)
+    finally:
+        log.removeHandler(h)
+    for n in h.names:
+        union_by_contour(font, n)
+        print("  overlaps removed contour by contour:", n)
 
 OUT = f"{bv.OUT}/static"
 WEIGHTS = [(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")]
@@ -22,14 +94,18 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     made = []
     for fam, pat in [("ArbuxSans", "ArbuxSans"), ("ArbuxMono", "ArbuxMono")]:
+        win = family_win([f"{bv.OUT}/{pat}{i}[opsz,wght].ttf" for i in ("", "-Italic")
+                          if os.path.exists(f"{bv.OUT}/{pat}{i}[opsz,wght].ttf")])
         for italic in (False, True):
             src = f"{bv.OUT}/{pat}{'-Italic' if italic else ''}[opsz,wght].ttf"
             if not os.path.exists(src):
                 continue
             for wv, wn in WEIGHTS:
                 vf = TTFont(src)
-                st = instantiateVariableFont(vf, {"wght": wv, "opsz": 16}, overlap=OverlapMode.REMOVE_AND_IGNORE_ERRORS,
+                st = instantiateVariableFont(vf, {"wght": wv, "opsz": 16}, overlap=OverlapMode.KEEP_AND_SET_FLAGS,
                                              updateFontNames=False)
+                remove_overlaps(st)
+                fit_win_metrics(st, win)
                 famname = fam.replace("Arbux", "Arbux ")
                 sty = style_name(wn, italic).replace("Italic", " Italic").strip() if wn != "Regular" or italic else "Regular"
                 rib = wn in ("Regular", "Bold")
@@ -45,12 +121,9 @@ def main():
                 sel = 0
                 if italic: sel |= 0x01
                 if wn == "Bold": sel |= 0x20
-                if not italic and wn == "Regular": sel |= 0x40
+                if not italic and wn != "Bold": sel |= 0x40      # legacy subfamily is "Regular"
                 st["OS/2"].fsSelection = sel | 0x80
                 st["head"].macStyle = (1 if wn == "Bold" else 0) | (2 if italic else 0)
-                for t in ("STAT",):
-                    if t in st:
-                        del st[t]
                 raw = f"{OUT}/{fam}-{style_name(wn, italic)}.unhinted.ttf"
                 st.save(raw)
                 out = raw.replace(".unhinted", "")
@@ -61,7 +134,10 @@ def main():
                 except Exception as e:
                     print("hinting failed for", out, e)
                     os.replace(raw, out)
-                f = TTFont(out); f.flavor = "woff2"; f.save(out.replace(".ttf", ".woff2"))
+                f = TTFont(out)
+                f["head"].flags |= 1 << 3          # hinted: force integer ppem (Font Bakery integer_ppem_if_hinted)
+                f.save(out)
+                f.flavor = "woff2"; f.save(out.replace(".ttf", ".woff2"))
                 made.append(out)
                 print("static:", os.path.basename(out))
     return made

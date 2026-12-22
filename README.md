@@ -9,17 +9,33 @@ An original, open font family built to be easy to read: on screens, in long text
 | Warm, friendly look | Rounded stroke ends and joins on a humanist skeleton |
 | Works everywhere | Variable TTF, static OTF and TTF, WOFF2 for the web |
 
-**Status:** design directions stage. See `specimens/directions.html`.
+**Status:** version 0.100, complete character set for review. Test page: `specimens/test.html`.
+
+| Family | What it is |
+|---|---|
+| Arbux Sans, Arbux Sans Italic | Variable fonts, weight 200–800 and optical size 5–72 |
+| Arbux Mono, Arbux Mono Italic | Same design in one fixed width for code |
+| Arbux Micro | Pixel font for crisp 8px text |
+
+**Coverage (1,110 characters):** Latin for Western, Central and Eastern European languages, Vietnamese, Romanian,
+Turkish and Azerbaijani; Greek; Cyrillic for Russian, Ukrainian, Belarusian, Serbian, Macedonian, Bulgarian, Kazakh,
+Tatar, Bashkir, Uzbek, Tajik and Kyrgyz; punctuation, currency, maths, arrows and monochrome UI symbols.
+
+**Features:** `ss01` dyslexia-friendly b d p q (not mirror images), `ss02` single-storey a, `liga` fi fl,
+`tnum`/`pnum` figures, `frac`, `sups`, `subs`/`sinf`, `numr`/`dnom`, `case` punctuation, kerning.
 
 ## How it is made
 
 Every glyph is drawn as centre-line strokes in `tools/glyphs.py`. `tools/skeleton.py` expands the strokes with
 round caps and joins. One skeleton gives every weight and style, and the design is original from the first line.
+`sources/` holds zipped UFO 3 snapshots of every master (`.ufoz`) with designspace files, for any UFO editor or fontmake.
 
 ```sh
 pip install -r requirements.txt
-python3 tools/build_preview.py          # preview fonts into build/preview
-python3 tools/make_directions_page.py   # specimens/directions.html
+python3 tools/build_all.py              # every font into build/var, WOFF2 into fonts/, UFO sources into sources/
+python3 tools/make_test_page.py         # specimens/test.html
+python3 tools/qa_confusables.py         # letters that must never look alike
+fontbakery check-universal build/var/*.ttf
 ```
 
 ## Licence

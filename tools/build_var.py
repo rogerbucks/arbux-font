@@ -26,6 +26,8 @@ import skia
 from skeleton import Dot
 import varstroke as vs
 from accents import COMPOSITE, kern_fea
+import features
+from extras import WSCALE
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = f"{ROOT}/build/var"
@@ -95,7 +97,7 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
     dxs = {}
     for name, (uni, fn) in G.items():
         st = fn(p)[0]
-        cs = vs.planned(("sans", italic, name), slant(st, p) if italic else st, W)
+        cs = vs.planned(("sans", italic, name), slant(st, p) if italic else st, W * WSCALE.get(name, 1.0))
         xmin, _, xmax, _ = vs.bounds(cs)
         adv0, lsb0, w0 = ref["metrics"][name]
         if name in COMPOSITE:                                  # sit on the base letter, plus its extra air
@@ -110,6 +112,12 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
         g.flags[0] |= 0x40                                      # OVERLAP_SIMPLE
         glyphs[name] = g
         metrics[name] = (adv0 - tight, round(xmin + dx))
+        if uni is not None:
+            cmap[uni] = name
+    for name, (uni, wf) in features.SPACES.items():
+        glyphs[name] = TTGlyphPen(None).glyph()
+        adv = ref["metrics"][name][0]
+        metrics[name] = (adv - tight if uni in (0x2007, 0x2008) else adv, 0)
         cmap[uni] = name
     fb = FontBuilder(1000, isTTF=True)
     fb.setupGlyphOrder(GLYPH_ORDER)
@@ -126,12 +134,14 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
     fb.setupOS2(version=4, sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
                 sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0x81 if italic else 0xC0)
     fb.setupPost(italicAngle=-SLANT if italic else 0)
-    fea = kern_fea({pr: ref["kerns"].get(pr, 0) for pr in kern_pairs})
+    fea = features.gsub_fea(GLYPH_ORDER) + kern_fea({pr: ref["kerns"].get(pr, 0) for pr in kern_pairs})
     addOpenTypeFeaturesFromString(fb.font, fea)
+    FEA[(italic, wght, opsz)] = fea
     fb.setupHead(unitsPerEm=1000, macStyle=2 if italic else 0)
     path = f"{OUT}/masters/ArbuxSans{'-Italic' if italic else ''}-wght{wght}-opsz{opsz}.ttf"
     os.makedirs(os.path.dirname(path), exist_ok=True)
     fb.save(path)
+    open(path[:-4] + ".fea", "w").write(FEA[(italic, wght, opsz)])
     return path
 
 
@@ -165,6 +175,7 @@ def main(italic=False):
     print("variable font:", base + ".ttf", len(pairs), "kerning pairs")
 
 
+FEA = {}             # feature code per master (kept for the UFO sources)
 VERSION = 0.100
 
 
@@ -182,10 +193,15 @@ def finalize(font, family, style, ps_family=None):
                      (5, f"Version {VERSION:.3f}"), (6, ps)]:
         nm.setName(val, nid, 3, 1, 0x409)
     font["head"].fontRevision = VERSION
-    for t in font["cmap"].tables:                          # no-break and narrow no-break spaces share the space
-        if t.isUnicode() and 0x20 in t.cmap:
-            for u in (0xA0, 0x202F):
-                t.cmap.setdefault(u, t.cmap[0x20])
+    from fontTools.misc.timeTools import timestampNow
+    font["head"].created = font["head"].modified = timestampNow()
+    import features
+    names = set(font.getGlyphOrder())
+    for t in font["cmap"].tables:                          # no-break spaces, soft hyphen … share an existing glyph
+        if t.isUnicode():
+            for u, g in features.SHARED.items():
+                if g in names:
+                    t.cmap.setdefault(u, g)
     os2 = font["OS/2"]
     os2.recalcCodePageRanges(font)
     os2.recalcUnicodeRanges(font)

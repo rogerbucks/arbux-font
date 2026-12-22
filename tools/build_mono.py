@@ -14,16 +14,36 @@ from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, Source
 from fontTools import varLib
 from glyphs import G, GLYPH_ORDER, P, S, Dot, m
 from accents import _bounds
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
+import features
+from extras import WSCALE
 import build_var as bv
 import varstroke as vs
 
 CELL = 620
 MIN_SIDE = 0.10          # of the cell, each side
 FAMILY = "Arbux Mono"
+FEA = {}
 
 
 def mono_forms(name, st, p):
+    """Mono-only shapes. Wide letters get shallower middles, so squeezing them into the cell leaves
+    open counters instead of a dark knot (M W m w)."""
     k = m(p); tab = p.nw * 0.26
+    if name in ("M", "W", "w"):
+        pts = st[0].p.getPoints(st[0].p.countPoints())
+        if name == "M" and len(pts) == 5:
+            mid = (pts[2].x(), p.cap * 0.46)
+        elif name in ("W", "w") and len(pts) == 5:
+            top = p.cap if name == "W" else p.xh
+            mid = (pts[2].x(), top * 0.60)
+        else:
+            return st
+        s0 = S(pts[0].x(), pts[0].y()).L(pts[1].x(), pts[1].y()).L(*mid).L(pts[3].x(), pts[3].y()).L(pts[4].x(), pts[4].y())
+        return [s0] + st[1:]
+    if name == "m":
+        p2 = P(**dict(p.__dict__)); p2.arch_ya = p.arch_ya + 0.08     # arches branch higher: rounder, more open counters
+        return G["m"][1](p2)[0]
     if name in ("i", "dotlessi"):
         return st + [S(-tab, k["X"]).L(0, k["X"]), S(-tab, k["B"]).L(tab, k["B"])]
     if name in ("j", "uni0237"):
@@ -64,7 +84,7 @@ def master(wght, opsz, italic=False):
             st = squeeze(st, room / (x1 - x0), x0)
         if italic:
             st = bv.slant(st, p)
-        cs = vs.planned(("mono", italic, name), st, W)
+        cs = vs.planned(("mono", italic, name), st, W * WSCALE.get(name, 1.0))
         bx0, _, bx1, _ = vs.bounds(cs)
         dx = (CELL - (bx1 - bx0)) / 2 - bx0
         pen = TTGlyphPen(None)
@@ -72,6 +92,11 @@ def master(wght, opsz, italic=False):
         g = pen.glyph(); g.flags[0] |= 0x40
         glyphs[name] = g
         metrics[name] = (CELL, round(bx0 + dx))
+        if uni is not None:
+            cmap[uni] = name
+    for name, (uni, wf) in features.SPACES.items():
+        glyphs[name] = TTGlyphPen(None).glyph()
+        metrics[name] = (0 if name in features.ZERO_WIDTH else CELL, 0)
         cmap[uni] = name
     fb = FontBuilder(1000, isTTF=True)
     fb.setupGlyphOrder(GLYPH_ORDER)
@@ -91,9 +116,12 @@ def master(wght, opsz, italic=False):
     fb.font["OS/2"].panose.bProportion = 9      # monospaced
     fb.setupPost(isFixedPitch=1, italicAngle=-bv.SLANT if italic else 0)
     fb.setupHead(unitsPerEm=1000, macStyle=2 if italic else 0)
+    addOpenTypeFeaturesFromString(fb.font, features.gsub_fea(GLYPH_ORDER, mono=True))
+    FEA[(italic, wght, opsz)] = features.gsub_fea(GLYPH_ORDER, mono=True)
     path = f"{bv.OUT}/masters/ArbuxMono{'-Italic' if italic else ''}-wght{wght}-opsz{opsz}.ttf"
     os.makedirs(os.path.dirname(path), exist_ok=True)
     fb.save(path)
+    open(path[:-4] + ".fea", "w").write(FEA[(italic, wght, opsz)])
     return path
 
 

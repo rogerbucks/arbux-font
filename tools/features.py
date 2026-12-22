@@ -1,0 +1,190 @@
+"""OpenType layout: stylistic sets, ligatures, figures, fractions and case-sensitive punctuation.
+
+Alternate glyphs are unencoded entries in glyphs.G (Unicode None); every builder skips them in the
+character map and reaches them through the GSUB code from gsub_fea().
+
+  ss01  Dyslexia-friendly letters: b d p q are no longer mirror images (d ends in a tail like l,
+        q ends in a flick), so they can't be told apart only by direction.
+  ss02  Children's / infant forms: single-storey a (the shape taught in handwriting).
+  liga  fi fl (the f's hook runs into the i or l instead of clashing with the dot).
+  tnum  Tabular figures (one width) for columns of numbers; pnum restores proportional figures.
+  sups subs sinf numr dnom frac   Superior / inferior figures and automatic fractions (1/2 -> ½ style).
+  case  Hyphens, dashes, brackets, guillemets and bullets raised to sit centred on capitals.
+
+Imported at the end of glyphs.py, after extras.py.
+"""
+import copy
+import accents
+import extras
+from accents import name_of
+from glyphs import G
+from skeleton import Dot
+
+FIG = extras.FIG
+KERN_LIKE = {}          # alternate glyph -> glyph whose kerning class it joins
+TNUM = {}               # tabular figure -> proportional figure
+SETS = {"ss01": {}, "ss02": {}}
+CASE = {}
+
+
+def _sig(strokes):
+    out = []
+    for s in strokes:
+        if isinstance(s, Dot):
+            out.append(("d", round(s.x, 1), round(s.y, 1), round(s.r, 1)))
+        else:
+            out.append(tuple(round(v, 1) for pt in s.p.getPoints(s.p.countPoints()) for v in (pt.x(), pt.y())))
+    return tuple(out)
+
+
+def _variant(fn, over):
+    def alt(P):
+        p2 = copy.copy(P); p2.__dict__.update(over)
+        return fn(p2)
+    return alt
+
+
+def _probe():
+    """A representative parameter set for finding which glyphs an option changes."""
+    from glyphs import P
+    return P(W=66, nw=364, capw=418, xh=560, n=1.95, arch_ya=0.55, arch_t0=180, zero="plain")
+
+
+ALT_OPTIONS = {"ss01": dict(spurs=True), "ss02": dict(a_form="single")}
+
+
+def _make_sets():
+    p = _probe()
+    names = [n for n, (u, f) in G.items() if u is not None]
+    for tag, over in ALT_OPTIONS.items():
+        p2 = copy.copy(p); p2.__dict__.update(over)
+        changed = []
+        for n in names:
+            uni, fn = G[n]
+            try:
+                if _sig(fn(p)[0]) != _sig(fn(p2)[0]):
+                    changed.append(n)
+            except Exception:
+                continue
+        # bases first, so composites can sit on their alternate base
+        changed.sort(key=lambda n: n in accents.COMPOSITE)
+        for n in changed:
+            alt = f"{n}.{tag}"
+            G[alt] = (None, _variant(G[n][1], over))
+            SETS[tag][n] = alt
+            base = accents.COMPOSITE.get(n)
+            if base is not None and base in SETS[tag]:
+                accents.COMPOSITE[alt] = SETS[tag][base]
+                if n in accents.BELOW_ONLY:
+                    accents.BELOW_ONLY.add(alt)
+            else:
+                accents.SPECIAL.add(alt)
+            KERN_LIKE[alt] = accents.COMPOSITE.get(n, n)
+
+
+def _tnum():
+    for f in FIG:
+        n = f + ".tnum"
+        G[n] = (None, G[f][1])
+        TNUM[n] = f
+
+
+def _shifted(fn, dy):
+    def g(P):
+        st, ls, rs = fn(P)
+        return accents._shift(st, 0, dy(P)), ls, rs
+    return g
+
+
+CASE_SHIFT = {
+    "hyphen": lambda P: (P.cap - P.xh) / 2, "endash": lambda P: (P.cap - P.xh) / 2, "emdash": lambda P: (P.cap - P.xh) / 2,
+    "guillemotleft": lambda P: (P.cap - P.xh) / 2, "guillemotright": lambda P: (P.cap - P.xh) / 2,
+    "guilsinglleft": lambda P: (P.cap - P.xh) / 2, "guilsinglright": lambda P: (P.cap - P.xh) / 2,
+    "bullet": lambda P: (P.cap - P.xh) / 2, "periodcentered": lambda P: (P.cap - P.xh) / 2,
+    "parenleft": lambda P: P.cap * 0.08, "parenright": lambda P: P.cap * 0.08,
+    "bracketleft": lambda P: P.cap * 0.08, "bracketright": lambda P: P.cap * 0.08,
+    "braceleft": lambda P: P.cap * 0.08, "braceright": lambda P: P.cap * 0.08,
+    "multiply": lambda P: (P.cap - P.xh) / 2, "plus": lambda P: (P.cap - P.xh) / 2, "minus": lambda P: (P.cap - P.xh) / 2,
+    "equal": lambda P: (P.cap - P.xh) / 2, "less": lambda P: (P.cap - P.xh) / 2, "greater": lambda P: (P.cap - P.xh) / 2,
+}
+
+
+def _case():
+    for n, dy in CASE_SHIFT.items():
+        if n not in G:
+            continue
+        alt = n + ".case"
+        G[alt] = (None, _shifted(G[n][1], dy))
+        CASE[n] = alt
+        accents.COMPOSITE[alt] = n          # same horizontal metrics and kerning as the original
+        accents.BELOW_ONLY.add(alt)
+
+
+_make_sets()
+_tnum()
+_case()
+
+
+def gsub_fea(glyph_names, mono=False):
+    """GSUB feature code for a font that holds glyph_names (alternates missing from a font are skipped)."""
+    have = set(glyph_names)
+    L = ["languagesystem DFLT dflt;", "languagesystem latn dflt;", "languagesystem grek dflt;", "languagesystem cyrl dflt;", ""]
+
+    def single(tag, pairs, name):
+        pairs = [(a, b) for a, b in pairs if a in have and b in have]
+        if not pairs:
+            return
+        L.append(f"feature {tag} {{")
+        if name:
+            L.append(f'  featureNames {{ name "{name}"; }};')
+        for a, b in pairs:
+            L.append(f"  sub {a} by {b};")
+        L.append(f"}} {tag};")
+
+    single("ss01", SETS["ss01"].items(), "Dyslexia-friendly b d p q")
+    single("ss02", SETS["ss02"].items(), "Single-storey a")
+    if not mono and {"uniFB01", "uniFB02", "f", "i", "l"} <= have:
+        L += ["feature liga {", "  sub f i by uniFB01;", "  sub f l by uniFB02;", "} liga;"]
+    if not mono:
+        single("tnum", [(b, a) for a, b in TNUM.items()], None)
+        single("pnum", list(TNUM.items()), None)
+    sups = [(f, s) for f, s in zip(FIG, extras.SUP_NAMES)]
+    subs = [(f, s) for f, s in zip(FIG, extras.SUB_NAMES)]
+    dnom = [(f, s) for f, s in zip(FIG, extras.DNOM_NAMES)]
+    single("sups", sups, None)
+    single("subs", subs, None)
+    single("sinf", subs, None)
+    single("numr", sups, None)
+    single("dnom", dnom, None)
+    if all(f in have for f in FIG) and all(n in have for n in extras.SUP_NAMES + extras.DNOM_NAMES) and "fraction" in have:
+        figs = " ".join(FIG)
+        L += [f"@FIG = [{figs}];", f"@NUMR = [{' '.join(extras.SUP_NAMES)}];", f"@DNOM = [{' '.join(extras.DNOM_NAMES)}];",
+              "lookup FRAC_NUMR { sub @FIG by @NUMR; } FRAC_NUMR;",
+              "lookup FRAC_DNOM { sub @NUMR by @DNOM; } FRAC_DNOM;",
+              "feature frac {",
+              "  lookup FRAC_NUMR;",
+              "  sub slash by fraction;",
+              "  sub [fraction @DNOM] @NUMR' lookup FRAC_DNOM;",
+              "} frac;"]
+    single("case", CASE.items(), None)
+    return "\n".join(L) + "\n"
+
+
+# ---------------------------------------------------------------- spaces (empty glyphs with their own widths)
+# width(space, metrics) in font units; metrics are the reference metrics {glyph: (advance, lsb, width)}.
+SPACES = {
+    name_of(0x2002): (0x2002, lambda sp, mt: 500),                  # en space
+    name_of(0x2003): (0x2003, lambda sp, mt: 1000),                 # em space
+    name_of(0x2004): (0x2004, lambda sp, mt: 333),                  # three-per-em
+    name_of(0x2005): (0x2005, lambda sp, mt: 250),                  # four-per-em
+    name_of(0x2006): (0x2006, lambda sp, mt: 167),                  # six-per-em
+    name_of(0x2007): (0x2007, lambda sp, mt: mt["zero.tnum"][0]),   # figure space: one tabular figure
+    name_of(0x2008): (0x2008, lambda sp, mt: mt["period"][0]),      # punctuation space
+    name_of(0x2009): (0x2009, lambda sp, mt: 200),                  # thin space
+    name_of(0x200A): (0x200A, lambda sp, mt: 100),                  # hair space
+    name_of(0x200B): (0x200B, lambda sp, mt: 0),                    # zero width space
+    name_of(0x2060): (0x2060, lambda sp, mt: 0),                    # word joiner
+}
+ZERO_WIDTH = {name_of(0x200B), name_of(0x2060)}
+# code points that share an existing glyph (set in build_var.finalize)
+SHARED = {0xA0: "space", 0x202F: "space", 0xAD: "hyphen", 0x2010: "hyphen", 0x2011: "hyphen", 0x2012: "endash"}

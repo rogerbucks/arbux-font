@@ -8,6 +8,8 @@ from glyphs import G, GLYPH_ORDER, P
 from accents import COMPOSITE, SPECIAL, BELOW_ONLY, kern_fea
 from spacing import optical_sidebearings, auto_kern
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
+import features
+from extras import WSCALE
 
 DIRECTIONS = {
     "A": dict(label="Soft", W=84, xh=530, nw=296, capw=380, n=2.25, arch_t0=166,
@@ -47,7 +49,7 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
     cmap[0x20] = "space"
     for name, (uni, fn) in G.items():
         strokes, ls, rs = fn(p)
-        pp = outline(strokes, p.W)
+        pp = outline(strokes, p.W * WSCALE.get(name, 1.0))
         xmin, ymin, xmax, ymax = pp.bounds
         if name in COMPOSITE:
             # accented letter: exactly the base letter's position and advance
@@ -60,7 +62,8 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
             metrics[name] = (adv, round(xmin + dx))
             LAST.setdefault("w", {})[name] = (adv, round(xmin + dx), xmax - xmin)
             shapes[name] = (pp, dx, adv)
-            cmap[uni] = name
+            if uni is not None:
+                cmap[uni] = name
             continue
         if p.optical and ((len(name) == 1 and name.isalpha()) or name in FIGS or name in SPECIAL):
             lower = len(name) == 1 and name.islower()
@@ -82,6 +85,10 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
         dx = round(lsb - xmin)
         glyphs[name] = to_ttglyph(pp, dx)
         adv = round(lsb + (xmax - xmin) + rsb)
+        if name in features.TNUM:        # tabular figures: one width (the widest figure), shape centred
+            adv = max(shapes[f][2] for f in FIGS)
+            dx = round((adv - (xmax - xmin)) / 2 - xmin)
+            glyphs[name] = to_ttglyph(pp, dx)
         if match and name in match["metrics"]:
             # duplexed: keep the reference advance, centre the new shape in it
             adv0, lsb0, w0 = match["metrics"][name]
@@ -92,6 +99,12 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
         metrics[name] = (adv, round(xmin + dx))
         LAST.setdefault("w", {})[name] = (adv, round(xmin + dx), xmax - xmin)
         shapes[name] = (pp, dx, adv)
+        if uni is not None:
+            cmap[uni] = name
+    for name, (uni, wf) in features.SPACES.items():
+        glyphs[name] = TTGlyphPen(None).glyph()
+        metrics[name] = (round(wf(metrics["space"][0], {n: (a, 0, 0) for n, (a, _) in metrics.items()})), 0)
+        LAST["w"][name] = (metrics[name][0], 0, 0)
         cmap[uni] = name
     tag = tag or key
     fam = f"Arbux Preview {tag} {label}"
@@ -114,7 +127,7 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
         kn = [n for n in shapes if (len(n) == 1 and n.isalpha()) or n in FIGS or n in ('period','comma','quoteright','quotedbl','quotesingle','hyphen')]
         kerns = match["kerns"] if match else auto_kern(shapes, p, kn, factor=getattr(p, 'kern_factor', 0.7), minimum=getattr(p, 'kern_min', 20))
         LAST["kerns"] = kerns
-        fea = kern_fea(kerns)
+        fea = features.gsub_fea(GLYPH_ORDER) + kern_fea(kerns)
         addOpenTypeFeaturesFromString(fb.font, fea)
         print(f'{tag}: {len(kerns)} kerning pairs')
     fb.setupHead(unitsPerEm=1000)

@@ -19,20 +19,22 @@ FONTS = [("Arbux Sans", f"{V}/ArbuxSans[opsz,wght].woff2", "normal", "200 800"),
          ("Arbux Micro", f"{V}/static/ArbuxMicro-Regular.woff2", "normal", "400")]
 
 BLOCKS = [(0x20, 0x7F, "Basic Latin"), (0xA0, 0x100, "Latin-1 Supplement"), (0x100, 0x180, "Latin Extended-A"),
-          (0x180, 0x250, "Latin Extended-B"), (0x370, 0x400, "Greek"), (0x400, 0x530, "Cyrillic"),
-          (0x1E00, 0x1F00, "Latin Extended Additional"), (0x2000, 0x2070, "General Punctuation"),
-          (0x20A0, 0x20D0, "Currency Symbols"), (0x2100, 0x2150, "Letterlike Symbols"), (0x2190, 0x2200, "Arrows"),
+          (0x180, 0x250, "Latin Extended-B"),
+          (0x250, 0x2B0, "IPA Extensions"), (0x2B0, 0x300, "Spacing Modifier Letters"), (0x370, 0x400, "Greek"), (0x400, 0x530, "Cyrillic"),
+          (0x1E00, 0x1F00, "Latin Extended Additional"), (0x2000, 0x2070, "General Punctuation"), (0x2070, 0x20A0, "Superscripts and Subscripts"),
+          (0x20A0, 0x20D0, "Currency Symbols"), (0x2100, 0x2150, "Letterlike Symbols"), (0x2150, 0x2190, "Number Forms"), (0x2190, 0x2200, "Arrows"),
           (0x2200, 0x2300, "Mathematical Operators"), (0x2300, 0x2400, "Miscellaneous Technical"),
           (0x2460, 0x2500, "Enclosed Alphanumerics"), (0x2500, 0x2580, "Box Drawing"), (0x25A0, 0x2600, "Geometric Shapes"),
           (0x2600, 0x2700, "Miscellaneous Symbols"), (0x2700, 0x27C0, "Dingbats"), (0x27C0, 0x2800, "Mathematical brackets"),
-          (0x2900, 0x2980, "Supplemental Arrows-B"), (0x2980, 0x2A00, "Miscellaneous Mathematical Symbols-B")]
+          (0x2900, 0x2980, "Supplemental Arrows-B"), (0x2980, 0x2A00, "Miscellaneous Mathematical Symbols-B"),
+          (0xFB00, 0xFB50, "Alphabetic Presentation Forms")]
 
 
 def main():
     cmap = TTFont(FONTS[0][1]).getBestCmap()
     groups = []
     for lo, hi, title in BLOCKS:
-        cps = [u for u in sorted(cmap) if lo <= u < hi and u != 0x20]
+        cps = [u for u in sorted(cmap) if lo <= u < hi and u != 0x20 and unicodedata.category(chr(u)) not in ("Zs", "Cf")]
         if cps:
             groups.append((title, [(u, unicodedata.name(chr(u), f"U+{u:04X}").title()) for u in cps]))
     total = sum(len(c) for _, c in groups)
@@ -97,6 +99,9 @@ input[type=checkbox]{accent-color:var(--acc);width:20px;height:20px}
 .chars .cp{font:11px/1 ui-monospace,monospace;color:var(--mute)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 footer{color:var(--mute);font-size:14px}
+.feat .frow{display:grid;grid-template-columns:minmax(10em,16em) 1fr 1fr;gap:6px 18px;align-items:baseline;border-top:1px solid var(--line);padding:6px 0;font-size:22px}
+.feat .lab{color:var(--mute);font:600 14px/1.3 'Arbux Sans',sans-serif}
+@media (max-width:640px){.feat .frow{grid-template-columns:1fr}}
 </style></head><body>
 <header class="band"><div class="wrap">
 <h1>Arbux test page</h1>
@@ -112,6 +117,13 @@ footer{color:var(--mute);font-size:14px}
 <label><input type="checkbox" id="auto" checked> Auto optical size</label>
 <label class="grow" for="oz">Optical size <input id="oz" type="range" min="5" max="72" step="1" value="16" disabled></label><span class="read" id="ozr"></span>
 <label><input type="checkbox" id="cmp"> Compare with system font</label>
+<span role="group" aria-label="Typographic features" style="display:flex;flex-wrap:wrap;gap:4px 16px">
+<label><input type="checkbox" class="fea" value="ss01"> Dyslexia b d p q (ss01)</label>
+<label><input type="checkbox" class="fea" value="ss02"> Single-storey a (ss02)</label>
+<label><input type="checkbox" class="fea" value="tnum"> Tabular figures</label>
+<label><input type="checkbox" class="fea" value="case"> Capital punctuation</label>
+<label><input type="checkbox" class="fea" value="liga" checked> fi fl ligatures</label>
+</span>
 </div>
 <label for="sample" class="note" style="display:block;margin-top:14px">Sample text (edit to test your own)</label>
 <input type="text" id="sample" value="Reading speed improves with open letter shapes. 0O 1lI Handgloves 1,048.95 Ærøskøbing Straße Dvořák Съешь ещё αλεπού → ✓ ★">
@@ -121,11 +133,28 @@ footer{color:var(--mute);font-size:14px}
 <p class="note">Points as set in CSS (1pt = 1.33px). Arbux Micro is a pixel font: it is only crisp at 6pt (8px) and whole multiples.</p>
 <div class="fall" id="fall"></div>
 </div></section>
+<section class="band" aria-labelledby="h-fea"><div class="wrap">
+<h2 id="h-fea">Features: off, then on</h2>
+<p class="note">Each row shows the same text without, then with, the OpenType feature. In CSS: <code>font-feature-settings: "ss01"</code> and so on.</p>
+<div class="feat" id="feat">
+<div class="frow"><span class="lab">Dyslexia letters <code>ss01</code></span><span>bad dog, quip pod: bdpq</span><span style="font-feature-settings:'ss01'">bad dog, quip pod: bdpq</span></div>
+<div class="frow"><span class="lab">Single-storey a <code>ss02</code></span><span>a cat ate an apple, ä á</span><span style="font-feature-settings:'ss02'">a cat ate an apple, ä á</span></div>
+<div class="frow"><span class="lab">Ligatures <code>liga</code></span><span style="font-feature-settings:'liga' 0">fifty flowers in the office</span><span>fifty flowers in the office</span></div>
+<div class="frow"><span class="lab">Fractions <code>frac</code></span><span>1/2 3/4 15/32 cup</span><span style="font-feature-settings:'frac'">1/2 3/4 15/32 cup</span></div>
+<div class="frow"><span class="lab">Superscript <code>sups</code> / inferior <code>sinf</code></span><span>x2 + y3, H2O, CO2</span><span>x<span style="font-feature-settings:'sups'">2</span> + y<span style="font-feature-settings:'sups'">3</span>, H<span style="font-feature-settings:'sinf'">2</span>O, CO<span style="font-feature-settings:'sinf'">2</span></span></div>
+<div class="frow"><span class="lab">Tabular figures <code>tnum</code></span><span>1111.11<br>8888.88</span><span style="font-feature-settings:'tnum'">1111.11<br>8888.88</span></div>
+<div class="frow"><span class="lab">Capital punctuation <code>case</code></span><span>(HELLO) A-Z «OK» [X] H–M</span><span style="font-feature-settings:'case'">(HELLO) A-Z «OK» [X] H–M</span></div>
+<div class="frow"><span class="lab">Built in</span><span>¹ ² ³ ¼ ½ ¾ ⅓ ⅞ ª º № ‰ ′ ″</span><span>∞ √ ∑ ∆ ∏ ∫ ∂ ◊ Ω µ ẞ</span></div>
+</div>
+</div></section>
 <section class="band" aria-labelledby="h-para"><div class="wrap">
 <h2 id="h-para">Paragraphs</h2>
 <div class="para" id="para">
 <p style="font-size:12pt">Good type disappears: the reader sees words, not letters. Open shapes, generous spacing and a tall x-height help readers with low vision and dyslexia, and they help everyone else too. <em>Italic is used for emphasis</em>, and <strong>bold for strong emphasis</strong>. Numbers line up: 1,048.95 — 3,141 — 2026-12-21.</p>
 <p style="font-size:9pt">At small sizes the letters become taller, heavier and more open automatically, and spacing opens up from 10px down, so text stays readable when you zoom out of a map.</p>
+<p style="font-size:14pt" lang="vi">Tiếng Việt: Người ở đây được những ước mơ ẩm ướt và hạnh phúc.</p>
+<p style="font-size:14pt" lang="kk">Қазақ тілі: Әр адамның өз ұлттық мәдениеті бар. Ғылым, Үкімет, Һ, Ң, Ө.</p>
+<p style="font-size:14pt" lang="ro">Română: Știința și țara își așteaptă răspunsul.</p>
 <p style="font-size:16pt">Η γρήγορη καφέ αλεπού πηδάει πάνω από τον τεμπέλη σκύλο. Съешь же ещё этих мягких французских булок, да выпей же чаю.</p>
 </div>
 </div></section>
@@ -137,7 +166,7 @@ footer{color:var(--mute);font-size:14px}
 </div>
 </div></section>
 </main>
-<footer class="band"><div class="wrap">Arbux Sans, Arbux Mono and Arbux Micro. Early build for review. SIL Open Font License 1.1.</div></footer>
+<footer class="band"><div class="wrap">Arbux Sans, Arbux Mono and Arbux Micro. Build 0.100 for review: complete character set, stylistic sets and typesetting features. SIL Open Font License 1.1.</div></footer>
 <script>
 {
 const $=i=>document.getElementById(i);const PT=PTS;
@@ -153,11 +182,15 @@ function upd(){const fam=$('fam').value,micro=fam==='Arbux Micro';
  const n=WN.reduce((b,x)=>Math.abs(x[0]-w)<Math.abs(b[0]-w)?x:b);$('wr').textContent=w+(w===n[0]?' '+n[1]:'');
  $('ozr').textContent=auto?'auto':$('oz').value;
  const css={fontFamily:"'"+fam+"',system-ui,sans-serif",fontWeight:w,fontStyle:it?'italic':'normal',
-  fontOpticalSizing:auto?'auto':'none',fontVariationSettings:auto?'normal':"'opsz' "+$('oz').value};
+  fontOpticalSizing:auto?'auto':'none',fontVariationSettings:auto?'normal':"'opsz' "+$('oz').value,
+  fontFeatureSettings:[...document.querySelectorAll('.fea')].map(c=>'"'+c.value+'" '+(c.checked?1:0)).join(',')};
  for(const el of [...document.querySelectorAll('.fall .txt:not(.cmp)'),$('para'),$('charwrap')])Object.assign(el.style,css);
+ const fc={fontFamily:css.fontFamily,fontWeight:w,fontStyle:css.fontStyle};
+ document.querySelectorAll('.feat .frow>span:not(.lab)').forEach(e=>Object.assign(e.style,fc));
  document.querySelectorAll('.fall .txt').forEach(t=>t.textContent=$('sample').value);
  document.body.classList.toggle('cmpon',$('cmp').checked)}
 for(const i of ['fam','ital','w','auto','oz','cmp','sample'])$(i).addEventListener('input',upd);
+document.querySelectorAll('.fea').forEach(c=>c.addEventListener('input',upd));
 upd();
 }
 </script></body></html>"""
