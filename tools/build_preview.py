@@ -10,6 +10,7 @@ from spacing import optical_sidebearings, auto_kern
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import features
 from extras import WSCALE, wscale
+import varstroke as vs
 
 DIRECTIONS = {
     "A": dict(label="Soft", W=84, xh=530, nw=296, capw=380, n=2.25, arch_t0=166,
@@ -49,7 +50,11 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
     cmap[0x20] = "space"
     for name, (uni, fn) in G.items():
         strokes, ls, rs = fn(p)
-        pp = outline(strokes, p.W * wscale(name, p.W))
+        scale = wscale(name, p.W)
+        if getattr(p, "regular", p.W) < p.W:            # heavier than Regular: spacing sees the real, squarer ends
+            pp = vs.union(vs.slim_contours(strokes, p.W * scale, regular=p.regular * wscale(name, p.regular)))
+        else:
+            pp = outline(strokes, p.W * scale)
         xmin, ymin, xmax, ymax = pp.bounds
         if name in COMPOSITE:
             # accented letter: exactly the base letter's position and advance

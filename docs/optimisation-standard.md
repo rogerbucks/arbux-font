@@ -28,7 +28,7 @@ every size from 5 to 72 px. Single-weight files are a separate output.
 | 1. WOFF2 size | At or below the limit for that font in `LIMIT_KB` |
 | 2. Side spacing | No glyph with a side bearing that differs from its stored left edge |
 | 3. Rounding noise | At most 60 combined weight-and-size changes of 1/1000 em or less per character |
-| 4. Outline points | At most 30 stored per character |
+| 4. Outline points | At most 35 stored per character (30 before the flat bold ends) |
 | 5. Repeated shapes | At most 10% of stored outline pieces. A piece counts only if it also changes the same way with weight and size |
 | 6. Glyph names | None in WOFF2 |
 | 7. Same letters before and after slimming | Same characters. No width or shaping differences. Outlines within 5/1000 em |

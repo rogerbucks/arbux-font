@@ -1,7 +1,8 @@
 """Interpolation-safe stroke expansion for variable fonts.
 
 Every skeleton segment becomes its own closed "capsule" contour: the segment offset
-by half the stroke width on each side, plus round caps at both ends. The number and
+by half the stroke width on each side, plus caps at both ends (round up to Regular; heavier
+weights keep Regular's corner size, see _cap). The number and
 type of points depends only on the skeleton's structure, never on the stroke width
 or the metrics, so every master is point-compatible and weight interpolates exactly
 (offset points are linear in the stroke width). Overlapping capsules give round joins
@@ -57,7 +58,7 @@ def _isect(a, ta, b, tb):
     return c
 
 
-def _cap(center, n_from, r):
+def _semicircle(center, n_from, r):
     """Semicircle (clockwise) from center + r*n_from to center - r*n_from. Returns quad pieces."""
     a0 = math.atan2(n_from[1], n_from[0])
     step = -math.pi / CAP_PIECES
@@ -99,9 +100,9 @@ def capsule(seg, w):
         L = [(p0[0] + n[0] * w, p0[1] + n[1] * w), (p1[0] + n[0] * w, p1[1] + n[1] * w)]
         R = [(p1[0] - n[0] * w, p1[1] - n[1] * w), (p0[0] - n[0] * w, p0[1] - n[1] * w)]
         ops = [("M", L[0]), ("L", L[1])]
-        ops += [("Q", c, p) for c, p in _cap(p1, n, w)]
+        ops += [("Q", c, p) for c, p in _semicircle(p1, n, w)]
         ops += [("L", R[1])]
-        ops += [("Q", c, p) for c, p in _cap(p0, (-n[0], -n[1]), w)]
+        ops += [("Q", c, p) for c, p in _semicircle(p0, (-n[0], -n[1]), w)]
         return ops
     P = seg[1:]
     ts = [i / N_CURVE for i in range(N_CURVE + 1)]
@@ -113,17 +114,17 @@ def capsule(seg, w):
     ops = [("M", left[0])]
     for i in range(N_CURVE):
         ops.append(("Q", _isect(left[i], tans[i], left[i + 1], tans[i + 1]), left[i + 1]))
-    ops += [("Q", c, p) for c, p in _cap(pts[-1], nrm[-1], w)]
+    ops += [("Q", c, p) for c, p in _semicircle(pts[-1], nrm[-1], w)]
     for i in range(N_CURVE, 0, -1):
         ops.append(("Q", _isect(right[i], tans[i], right[i - 1], tans[i - 1]), right[i - 1]))
-    ops += [("Q", c, p) for c, p in _cap(pts[0], (-nrm[0][0], -nrm[0][1]), w)]
+    ops += [("Q", c, p) for c, p in _semicircle(pts[0], (-nrm[0][0], -nrm[0][1]), w)]
     return ops
 
 
 # ---------------------------------------------------------------- slim contours (runs)
 # A stroke's segments that meet smoothly are drawn as ONE contour: left offsets along the run, a cap,
 # right offsets back, a cap. A closed smooth stroke (o, 0) becomes two rings. Corners still start a new
-# capsule, so joins stay round. Decisions use only the skeleton's structure + clear angle margins, so all
+# contour. Decisions use only the skeleton's structure + clear angle margins, so all
 # masters stay point-compatible. About 5x fewer points than one capsule per segment.
 SMOOTH_DEG = 12      # joins turning less than this are merged into one run
 CAP_SLIM = 2         # quad pieces per semicircle cap
@@ -215,24 +216,245 @@ def _cap_slim(center, n_from, r):
     return out
 
 
-def _run_ops(run, w):
+# ---------------------------------------------------------------- stroke ends heavier than Regular
+# Roger (2026-12-22): bold keeps Regular's corner size. A round end grows with the stroke, so ExtraBold had about
+# twice Regular's rounding and looked childish. Above Regular, every visible end and outer corner is flat with
+# corners of radius r (half of Regular's stroke at the same optical size). At Regular and lighter r == w, and the
+# points fall exactly on the old half circle, so those weights don't change.
+ROUND, SQUARE, LEVEL, FLAT, MITER = "round", "square", "level", "flat", "miter"
+BURIED = 28          # units: an end this close to another stroke's centre line is hidden inside it
+FLAT_FROM = 70       # corners turning more than this get a flat tip (v, A, accents) instead of a pointed one,
+MITER_MAX = 100      # except arrowheads, which stay pointed up to here
+LEVEL_DEG = 57       # long straight strokes within this angle of upright are cut level (x, A, V feet)
+TRIM_DEG = 65        # flatter ones up to here are cut square, but no taller than a round end (Q tail); so are
+                     # exact diagonals (multiply sign, arrows)
+TRIM_SHORT = 75      # the same for curves (c, s, e) and short strokes (accents), so gaps stay open
+CURVE_TRIM = 0.4     # curves are cut back further, so the openings of c, e, s and g don't narrow
+LEVEL_MIN = 160      # units: shorter strokes (accents, commas) are cut square to the stroke
+
+
+def _unslant(v, tan):
+    return _norm((v[0] - tan * v[1], v[1]))
+
+
+def _is_axis(u):
+    return min(abs(u[0]), abs(u[1])) < 0.035             # within 2 degrees of upright or level
+
+
+def _square_cut(t, tan):
+    """Direction an end faces: level for upright strokes, along the slant for level ones, else along the stroke."""
+    u = _unslant(t, tan)
+    if abs(u[0]) < 0.035:
+        return (0.0, math.copysign(1.0, t[1]))
+    if abs(u[1]) < 0.035:
+        return _norm((math.copysign(1.0, t[0]), -math.copysign(1.0, t[0]) * tan))
+    return t
+
+
+def _samples(run):
+    """Points along a run with their distance from its start."""
+    pts = [run[0][1]]
+    for g in run:
+        k = max(2, int(math.hypot(*_v(g[1], g[-1])) / 12))
+        for i in range(1, k + 1):
+            f = i / k
+            pts.append((g[1][0] + f * (g[2][0] - g[1][0]), g[1][1] + f * (g[2][1] - g[1][1])) if g[0] == "L"
+                       else _cubic(g[1:], f))
+    d = [0.0]
+    for a, b in zip(pts, pts[1:]):
+        d.append(d[-1] + math.hypot(*_v(a, b)))
+    return pts, d
+
+
+def _classify(runs, solid, tan):
+    """How each run end is drawn: {(run, end): (kind, partner end, option)}, end 0 = start, 1 = finish.
+    The option is "cut level" for FLAT; for SQUARE, how far past
+    its corners the end may reach (1 = as high as a round end, 0 = not trimmed).
+    `runs` are (stroke number, segments); `solid` are closed smooth strokes, which only hide other ends."""
+    ends, out = {}, {}
+    for i, (_, run) in enumerate(runs):
+        t0, t1 = _start_tan(run[0]), _end_tan(run[-1])
+        if len(run) == 1 and math.hypot(*_v(run[0][1], run[0][-1])) < 6:
+            out[i, 0] = out[i, 1] = (ROUND, None, False)    # a stub between two strokes: hidden in their corner
+            continue
+        ends[i, 0] = (run[0][1], (-t0[0], -t0[1]), run[0])
+        ends[i, 1] = (run[-1][-1], t1, run[-1])
+    lines = [(i, *_samples(run)) for i, (_, run) in enumerate(runs)] + [(None, *_samples(r)) for r in solid]
+    for e, (p, t, seg) in ends.items():
+        if e in out:
+            continue
+        node = [f for f in ends if math.hypot(*_v(p, ends[f][0])) < 6]
+        buried = False
+        for i, pts, d in lines:
+            touching = [f[1] for f in node if f[0] == i]
+            for q, s in zip(pts, d):
+                if (0 in touching and s < 3 * BURIED) or (1 in touching and d[-1] - s < 3 * BURIED):
+                    continue
+                if math.hypot(*_v(p, q)) < BURIED:
+                    buried = True
+        if buried:
+            out.update({f: (ROUND, None, False) for f in node}); continue
+        if len(node) == 1:
+            u = _unslant(t, tan)
+            lean = math.degrees(math.atan2(abs(u[0]), abs(u[1])))
+            size = math.hypot(*_v(seg[1], seg[2])) if seg[0] == "L" else 0
+            long = size > LEVEL_MIN
+            diagonal = abs(lean - 45) < 0.05
+            if long and 2 < lean < LEVEL_DEG and not diagonal and (lean < 44 or size > 1.3 * LEVEL_MIN):
+                out[e] = (LEVEL, None, False)
+            else:
+                out[e] = (SQUARE, None, float(44 <= lean < TRIM_DEG) if long else
+                          (CURVE_TRIM if seg[0] == "C" else 1.0) * (2 < lean < TRIM_SHORT))
+            continue
+        head = len(node) > 2
+        if head:                                   # an arrow's shaft ends inside its head's corner
+            same = [(f, g) for f in node for g in node if f < g and runs[f[0]][0] == runs[g[0]][0]]
+            out.update({f: (ROUND, None, False) for f in node})
+            if len(same) != 1:
+                continue
+            third = ends[next(f for f in node if f not in same[0])][1]
+            tips = [ends[f][1] for f in same[0]]
+            if len(node) > 3 or sum(third[k] * (tips[0][k] + tips[1][k]) for k in (0, 1)) <= 0:
+                continue                                    # Y: the stem carries on from the corner
+            node = list(same[0])
+        f, g = node
+        tf, tg = ends[f][1], ends[g][1]
+        turn = 180 - _angle(tf, tg)
+        axis = [_is_axis(_unslant(x, tan)) for x in (tf, tg)]
+        if turn < SMOOTH_DEG:
+            kinds = (ROUND, ROUND)
+        elif all(axis):
+            kinds = (SQUARE, SQUARE)
+        elif turn <= (MITER_MAX if head else FLAT_FROM):
+            kinds = (MITER, MITER)
+        elif any(axis):                                     # N, z, 1: the upright or level stroke makes the corner
+            kinds = tuple(SQUARE if x else ROUND for x in axis)
+        else:
+            kinds = (FLAT, FLAT)
+        level = False
+        if kinds[0] == FLAT:
+            b = _unslant((tf[0] + tg[0], tf[1] + tg[1]), tan)
+            level = abs(b[0]) < 0.35                        # v, w, A: the tip is cut level
+        out[f], out[g] = (kinds[0], g, level), (kinds[1], f, level)
+    return out
+
+
+def _cap(p, t, w, r, kind, other, option, tan):
+    """Stroke end at p facing t, from the left edge to the right edge.
+    Returns (first point, ops, first point is off the plain edge, last point is off the plain edge)."""
+    n = (-t[1], t[0])
+    heavy = w - r > 1e-6
+    neg = (-n[0], -n[1])
+
+    def at(c, v, k):
+        return (c[0] + v[0] * k, c[1] + v[1] * k)
+
+    def corner(v, d, rad):
+        """Centre and control direction of a corner of radius rad between the edge facing v and the cut facing d."""
+        k = 1 + v[0] * d[0] + v[1] * d[1]
+        u = ((v[0] + d[0]) / k, (v[1] + d[1]) / k)
+        return at(p, u, w - rad), u
+
+    def hidden(v, d):
+        """Control point of a quarter turn of radius w that never swells past the circle (it sits inside another stroke)."""
+        half = math.sqrt(max(0.0, (1 + v[0] * d[0] + v[1] * d[1]) / 2))
+        return at(p, _norm((v[0] + d[0], v[1] + d[1])), w * (1.92 - half))
+
+    def old(v, d):
+        """The part of a round end's quarter curve that starts facing v and stops facing d: (start, control, stop).
+        Regular's points sit where the flat end's corners will be, so the weights in between have no dents."""
+        side = _norm((d[0] - v[0] * (v[0] * d[0] + v[1] * d[1]), d[1] - v[1] * (v[0] * d[0] + v[1] * d[1])))
+        want = _angle(v, d)
+        lo, hi = 0.0, 1.0
+        for _ in range(40):
+            k = (lo + hi) / 2
+            lo, hi = (k, hi) if math.degrees(math.atan2(2 * k - k * k, 1 - k * k)) < want else (lo, k)
+        x, y = 1 - lo * lo, 2 * lo - lo * lo
+        return at(p, v, w), at(at(p, v, w), side, w * lo), at(at(p, v, w * x), side, w * y)
+
+    if kind == ROUND:
+        if not heavy:
+            return at(p, n, w), _cap_slim(p, n, w), False, False
+        a, z = hidden(n, t), hidden(neg, t)                 # tip halfway between the controls: slim.py can drop it
+        return at(p, n, w), [("Q", a, ((a[0] + z[0]) / 2, (a[1] + z[1]) / 2)), ("Q", z, at(p, neg, w))], False, False
+    if kind == LEVEL:                                       # two pieces per corner: one is much sharper than the other
+        d = (0.0, math.copysign(1.0, t[1]))
+        sides = []
+        for v in (n, neg):
+            wide = v[0] * d[0] + v[1] * d[1] < 0            # the sharp corner turns more than a quarter: split it at t
+            if heavy:
+                c, u = corner(v, d, r)
+                h = t if wide else _norm(u)
+                k1, k2 = 1 + v[0] * h[0] + v[1] * h[1], 1 + d[0] * h[0] + d[1] * h[1]
+                sides.append((at(c, v, r), at(c, ((v[0] + h[0]) / k1, (v[1] + h[1]) / k1), r), at(c, h, r),
+                              at(c, ((d[0] + h[0]) / k2, (d[1] + h[1]) / k2), r), at(c, d, r)))
+            elif wide:
+                sides.append((at(p, v, w), at(at(p, v, w), t, w), *old(t, d)))
+            else:
+                a, q, z = old(v, d)
+                a1, z1 = ((a[0] + q[0]) / 2, (a[1] + q[1]) / 2), ((z[0] + q[0]) / 2, (z[1] + q[1]) / 2)
+                sides.append((a, a1, ((a1[0] + z1[0]) / 2, (a1[1] + z1[1]) / 2), z1, z))
+        x, y = sides
+        return x[0], [("Q", x[1], x[2]), ("Q", x[3], x[4]), ("L", y[4]), ("Q", y[3], y[2]), ("Q", y[1], y[0])], True, True
+    if kind == SQUARE:
+        d = _square_cut(t, tan)
+        (c1, u1), (c2, u2) = corner(n, d, r), corner(neg, d, r)
+        if option and heavy:                                # no further up or down than the round end reached
+            back = (w - r) * (1 - option * min(1.0, (1 - abs(t[0])) / abs(t[1])))
+            c1, c2 = at(c1, t, -back), at(c2, t, -back)
+        ops = [("Q", at(c1, u1, r), at(c1, d, r)), ("L", at(c2, d, r)), ("Q", at(c2, u2, r), at(c2, neg, r))]
+        return at(c1, n, r), ops, True, True
+    b = _norm((t[0] + other[0], t[1] + other[1]))
+    left = n[0] * b[0] + n[1] * b[1] > 0                    # which edge is on the outside of the corner
+    o = n if left else neg
+    i = (-o[0], -o[1])
+    if kind == FLAT:
+        d = (0.0, math.copysign(1.0, b[1])) if option else b
+        c, u = corner(o, d, r)
+        a, q, z = (at(c, o, r), at(c, u, r), at(c, d, r)) if heavy else old(o, d)
+        pts = [a, q, z, at(p, d, w) if heavy else z, hidden(i, d), at(p, i, w)]
+    else:
+        o2 = (-other[1], other[0])                          # the other stroke's outside edge
+        if o2[0] * b[0] + o2[1] * b[1] < 0:
+            o2 = (-o2[0], -o2[1])
+        c, _ = corner(o, o2, r)
+        ks = 1 + o[0] * b[0] + o[1] * b[1]
+        pts = [at(c, o, r), at(c, ((o[0] + b[0]) / ks, (o[1] + b[1]) / ks), r), at(c, b, r),
+               at(c, ((o2[0] + b[0]) / ks, (o2[1] + b[1]) / ks), r), at(c, o2, r), at(p, i, w)]
+        if not heavy:
+            pts = [*old(o, b), *old(o2, b)[1::-1], at(p, i, w)]
+    if kind == FLAT:                                        # on off on on off on
+        q = pts if left else pts[::-1]
+        ops = [("Q", q[1], q[2]), ("L", q[3]), ("Q", q[4], q[5])]
+    elif left:                                              # on off on off on on
+        q = pts; ops = [("Q", q[1], q[2]), ("Q", q[3], q[4]), ("L", q[5])]
+    else:
+        q = pts[::-1]; ops = [("L", q[1]), ("Q", q[2], q[3]), ("Q", q[4], q[5])]
+    return q[0], ops, left, not left
+
+
+def _run_ops(run, w, start_cap, end_cap):
+    """One contour: left side, end cap, right side, start cap. Caps come from _cap."""
     ns = [_pieces(g) for g in run]
-    start, ops = None, []
-    for g, n in zip(run, ns):                           # left side, forwards
-        s0, o, _, _ = _side(g, w, 1, n)
-        if start is None:
-            start = s0
-        ops += o
-    end_seg = run[-1]; pe = end_seg[-1]; te = _end_tan(end_seg)
-    ops += _cap_slim(pe, (-te[1], te[0]), w)            # end cap: left -> right
-    rops = []
-    for g, n in zip(reversed(run), reversed(ns)):       # right side = left side of the reversed run
-        _, o, _, _ = _side(_rev_seg(g), w, 1, n)
-        rops += o
-    ops += rops
-    ps = run[0][1]; t0 = _start_tan(run[0])
-    ops += _cap_slim(ps, (t0[1], -t0[0]), w)             # start cap: right -> left
-    return [("M", start)] + ops
+    back = [_rev_seg(g) for g in reversed(run)]
+
+    def side(segs, ns, after, cap):
+        first, ops = None, []
+        for g, n in zip(segs, ns):
+            s0, o, _, _ = _side(g, w, 1, n)
+            first = first or s0
+            ops += o
+        if after[3] and segs[0][0] == "C":                  # from the previous cap's corner to where the curve starts
+            ops.insert(0, ("L", first))
+        if cap[2]:                                          # on to where the next cap's corner starts
+            if segs[-1][0] == "L":
+                ops[-1] = ("L", cap[0])
+            else:
+                ops.append(("L", cap[0]))
+        return ops + cap[1]
+
+    ops = side(run, ns, start_cap, end_cap) + side(back, ns[::-1], end_cap, start_cap)
+    return [("M", ops[-1][-1])] + ops
 
 
 def _ring_ops(run, w, sign, ns):
@@ -247,6 +469,13 @@ def _ring_ops(run, w, sign, ns):
 
 def _stroke_runs(path):
     segs = [g for g in _segments(path) if math.hypot(*_v(g[1], g[-1])) > 1e-6 or g[0] == "C"]
+    joined = []                                             # a stub line of a few units just moves the curve's start
+    for g in segs:
+        if joined and _decide(g[0] == "C" and joined[-1][0] == "L" and math.hypot(*_v(joined[-1][1], joined[-1][2])) < 6
+                             and _angle(_end_tan(joined[-1]), _start_tan(g)) < 30):
+            g = ("C", joined.pop()[1], *g[2:])
+        joined.append(g)
+    segs = joined
     closed = False
     it = skia.Path.Iter(path, False)
     while True:
@@ -266,37 +495,65 @@ def _stroke_runs(path):
     return runs, ring
 
 
-def slim_contours(strokes, W, plan=None):
+def slim_contours(strokes, W, plan=None, regular=None, slant=0.0):
+    """Contours of a glyph at stroke width W. `regular` is the same glyph's stroke width at the Regular weight:
+    heavier strokes keep its corner size (None: fully round ends). `slant` is the italic angle in degrees."""
     global _PLAN
     _PLAN = plan
     try:
-        return _slim(strokes, W)
+        return _slim(strokes, W, W if regular is None else min(W, regular), math.tan(math.radians(slant)))
     finally:
         _PLAN = None
 
 
-def _slim(strokes, W):
+def _slim(strokes, W, corner, tan):
     from skeleton import Dot
     w = W / 2
     out = []
+    parts = []                                              # (stroke, runs, ring) or a Dot
     for s in strokes:
         if isinstance(s, Dot):
-            ops = [("M", (s.x + s.r, s.y))] + _cap_slim((s.x, s.y), (1, 0), s.r) + _cap_slim((s.x, s.y), (-1, 0), s.r)
+            parts.append(s)
+        else:
+            parts += [_stroke_runs(sp) for sp in _split_moves(s.p)]
+    flat = [(k, run) for k, x in enumerate(parts) if not isinstance(x, Dot) and not x[1] for run in x[0]]
+    solid = [x[0][0] for x in parts if not isinstance(x, Dot) and x[1]]
+    if _PLAN is None or _PLAN.recording:
+        kinds = _decide(_classify(flat, solid, tan))
+    else:
+        kinds = _decide(None)
+
+    def facing(e):
+        run = flat[e[0]][1]
+        if e[1]:
+            return _end_tan(run[-1])
+        t = _start_tan(run[0])
+        return (-t[0], -t[1])
+
+    def cap(i, end):
+        run = flat[i][1]
+        kind, other, option = kinds[i, end]
+        return _cap(run[-1][-1] if end else run[0][1], facing((i, end)), w, corner / 2, kind,
+                    facing(other) if other else None, option, tan)
+
+    i = 0
+    for x in parts:
+        if isinstance(x, Dot):
+            ops = [("M", (x.x + x.r, x.y))] + _cap_slim((x.x, x.y), (1, 0), x.r) + _cap_slim((x.x, x.y), (-1, 0), x.r)
             out.append(_reverse(ops) if _decide(_area(ops) >= 0) else ops)
             continue
-        subpaths = _split_moves(s.p)
-        for sp in subpaths:
-            runs, ring = _stroke_runs(sp)
-            if ring:
-                ns = [_pieces(g) for g in runs[0]]
-                a, b = _ring_ops(runs[0], w, 1, ns), _ring_ops(runs[0], w, -1, ns)
-                outer, inner = (a, b) if _decide(abs(_area(a)) > abs(_area(b))) else (b, a)
-                out.append(_reverse(outer) if _decide(_area(outer) >= 0) else outer)
-                out.append(_reverse(inner) if _decide(_area(inner) <= 0) else inner)
-                continue
-            for run in runs:
-                c = _run_ops(run, w)
-                out.append(_reverse(c) if _decide(_area(c) >= 0) else c)
+        runs, ring = x
+        if ring:
+            ns = [_pieces(g) for g in runs[0]]
+            a, b = _ring_ops(runs[0], w, 1, ns), _ring_ops(runs[0], w, -1, ns)
+            outer, inner = (a, b) if _decide(abs(_area(a)) > abs(_area(b))) else (b, a)
+            out.append(_reverse(outer) if _decide(_area(outer) >= 0) else outer)
+            out.append(_reverse(inner) if _decide(_area(inner) <= 0) else inner)
+            continue
+        for run in runs:
+            c = _run_ops(run, w, cap(i, 0), cap(i, 1))
+            out.append(_reverse(c) if _decide(_area(c) >= 0) else c)
+            i += 1
     return out
 
 
@@ -325,8 +582,8 @@ def _split_moves(path):
 
 def dot(x, y, r):
     ops = [("M", (x + r, y))]
-    ops += [("Q", c, p) for c, p in _cap((x, y), (1, 0), r)]
-    ops += [("Q", c, p) for c, p in _cap((x, y), (-1, 0), r)]
+    ops += [("Q", c, p) for c, p in _semicircle((x, y), (1, 0), r)]
+    ops += [("Q", c, p) for c, p in _semicircle((x, y), (-1, 0), r)]
     return ops
 
 
@@ -403,12 +660,12 @@ def bounds(cs):
 PLANS = {}
 
 
-def planned(key, strokes, W):
+def planned(key, strokes, W, regular=None, slant=0.0):
     """slim_contours with the structure decisions shared by every master drawn under the same key."""
     pl = PLANS.get(key)
     if pl is None:
         pl = PLANS[key] = Plan()
-        cs = slim_contours(strokes, W, pl)
+        cs = slim_contours(strokes, W, pl, regular, slant)
         pl.replay()
         return cs
-    return slim_contours(strokes, W, pl.replay())
+    return slim_contours(strokes, W, pl.replay(), regular, slant)
