@@ -15,16 +15,18 @@ def trial_faces():
     for o in book_text.OPTIONS:
         if book_text.trial_id(o) != o["id"]:
             continue
-        paths = book_text.option_fonts(o)
-        if not all(map(os.path.exists, paths)):
+        faces = [(f"Arbux {o['id']}", book_text.option_fonts(o))]
+        if "commit" in o:
+            faces.append((f"Arbux {o['id']} Mono", book_text.option_fonts(o, "Mono")))
+        if not all(os.path.exists(p) for _, paths in faces for p in paths):
             print(f"{o['name']}: fonts not prepared, left out of the Book tab. Run python3 tools/book_options.py")
             continue
-        for path, style in zip(paths, ("normal", "italic")):
+        for family, path, style in [(n, p, s) for n, paths in faces for p, s in zip(paths, ("normal", "italic"))]:
             opt = subset.Options(flavor="woff2", layout_features=["*"], notdef_outline=True)
             font = subset.load_font(path, opt)
             s = subset.Subsetter(opt); s.populate(text=text); s.subset(font)
             b = io.BytesIO(); subset.save_font(font, b, opt)
-            css += (f"@font-face{{font-family:'Arbux {o['id']}';src:url(data:font/woff2;base64,{base64.b64encode(b.getvalue()).decode()}) "
+            css += (f"@font-face{{font-family:'{family}';src:url(data:font/woff2;base64,{base64.b64encode(b.getvalue()).decode()}) "
                     f"format('woff2');font-style:{style};font-weight:200 800}}\n")
         ready.add(o["id"])
     return css, ready
@@ -38,7 +40,7 @@ def options(ready):
             continue
         out.append(dict(id=o["id"], name=o["name"], what=o["what"], dw=o["dw"], ls=o["ls"], ws=o["ws"],
                         fam=f"Arbux {trial}" if trial else None,
-                        small="shapes" in o))
+                        mono=f"Arbux {trial} Mono" if trial and "commit" in o else None, small="shapes" in o))
     return out
 
 
@@ -90,6 +92,24 @@ def challenges_html():
     return f'<table class="chal"><thead><tr><td></td>{head}</tr></thead><tbody>{rows}</tbody></table><div class="pairs">{cards}</div>'
 
 
+def band(m, screen, lo, hi):
+    """Average misreads per 1,000 over the sizes from lo to hi."""
+    v = [n for k, n in m.items() if k.startswith(screen) and lo <= int(k.split("-")[1]) <= hi]
+    return sum(v) / len(v)
+
+
+def mono_html(f):
+    path = f"{book_text.BOOK}/scores-mono.json"
+    if not os.path.exists(path):
+        return ""
+    vs = json.load(open(path, encoding="utf-8"))["versions"]
+    rows = "".join(f'<tr{" class=best" if v["id"] == "today" else ""}><th scope="row">{html.escape(v["name"])}</th>'
+                   f'<td data-l="Tiny">{f(band(v["misreads"], "sharp", 4, 6))}</td><td data-l="Small">{f(band(v["misreads"], "standard", 8, 11))}</td>'
+                   f'<td data-l="Reading">{f(band(v["misreads"], "standard", 12, 16))}</td></tr>' for v in vs)
+    return ('<h3>Arbux Mono</h3><p class="note">Misread letters per 1,000, on the same passages and at the same sizes.</p>'
+            f'<table class="score stack"><thead><tr><th>Version</th><th>Tiny</th><th>Small</th><th>Reading</th></tr></thead><tbody>{rows}</tbody></table>')
+
+
 def scores_html():
     path = f"{book_text.BOOK}/scores.json"
     if not os.path.exists(path):
@@ -126,7 +146,7 @@ def scores_html():
     else:
         title = "Small text is clearer than before" if avg(today, tiny) < avg(old, tiny) - 1 else "How well today’s font reads"
     return f"""<h2>{title}</h2>
-<p class="lead">Letters misread per 1,000, averaged over tiny text (4 to 6px, sharp screen): <b>{f(avg(old, tiny))} {"today" if old is today else "before"}, {f(avg(best, tiny))} {"today" if best is today else "with " + best["name"]}</b>.
+<p class="lead">Arbux Sans: letters misread per 1,000, averaged over tiny text (4 to 6px, sharp screen): <b>{f(avg(old, tiny))} {"today" if old is today else "before"}, {f(avg(best, tiny))} {"today" if best is today else "with " + best["name"]}</b>.
 {html.escape(book_text.RECOMMENDED_WHY)} From 12px up, all versions read well.</p>
 <ul class="what">{what}</ul>
 <h3>Misread letters per 1,000, by text size</h3>
@@ -134,17 +154,18 @@ def scores_html():
 <div class="legend" id="legend"></div>
 <div class="charts"><figure><figcaption>Sharp screen (Mac or phone)</figcaption><svg id="cSharp" role="img" aria-label="Misreads by size on a sharp screen; the numbers are in the table below"></svg></figure>
 <figure><figcaption>Standard screen</figcaption><svg id="cStd" role="img" aria-label="Misreads by size on a standard screen; the numbers are in the table below"></svg></figure></div>
-<h3>Scorecard</h3>
+<h3>Arbux Sans scorecard</h3>
 <table class="score stack"><thead><tr><th>Version</th><th>Tiny</th><th>Small</th><th>Reading</th><th>Gaps</th><th>Colour</th><th>Letters</th><th>Pages</th></tr></thead><tbody>{rows}</tbody></table>
 <p class="note"><b>Tiny, Small, Reading:</b> misreads per 1,000 at 4 to 6px (sharp), 8 to 11px and 12 to 16px (standard). <b>Gaps:</b> how much the space between letters varies.
 <b>Colour:</b> how much the darkness varies along a line. <b>Letters:</b> letters per line in a {34}em column. <b>Pages:</b> 900px screens for the book’s prose at 16px. For Gaps and Colour, lower is more even.</p>
+{mono_html(f)}
 <h3>What gets misread at 5px on a sharp screen</h3>
 <ul class="what"><li><b>{old['name']}:</b> {top(old, "sharp-5")}.</li><li><b>{best['name']}:</b> {top(best, "sharp-5")}.</li></ul>
 <details><summary>All the numbers</summary><div class="scroll"><table><thead><tr><th>Version</th>{head}</tr></thead><tbody>{full}</tbody></table></div></details>
 <h3>What these scores can’t show</h3>
 <ul class="what"><li>A text recognition program did the reading, not people. It can’t judge comfort, speed, tiredness or how a dyslexic reader finds the page.</li>
 <li>It reads letter by letter with its dictionary off. People guess from the whole word, so they misread less than this.</li>
-<li>It read {d["pages"]} stretches from across the book, about {round(d["words"], -2):,} words, in Regular and italic. Differences of a point or so between versions are noise. Bold and Mono were not scored.</li>
+<li>It read {d["pages"]} stretches from across the book, about {round(d["words"], -2):,} words, in Regular and italic. Differences of a point or so between versions are noise. Bold was not scored.</li>
 <li>Pages were drawn by Chromium without hinting, as Macs and iPhones do. Windows will differ a little.</li></ul>
 <script type="application/json" id="scoreData">{json.dumps(chart)}</script>"""
 
@@ -248,9 +269,9 @@ function fit(){document.documentElement.style.setProperty('--barh',$('bar').offs
 function hold(change){const lead=rows.find(r=>r.getBoundingClientRect().bottom>90),y=lead&&lead.getBoundingClientRect().top;
  const h=lead&&lead.getBoundingClientRect().height,into=h&&y<90?(90-y)/h:0;change();
  if(lead&&scrollY>40){const r=lead.getBoundingClientRect();scrollBy(0,into?r.top+into*r.height-90:r.top-y)}}
-function look(i){const o=VERS[i],fam=$('bfm').value,px=$('bsz').value*4/3,sans=fam==='Arbux Sans',micro=fam==='Arbux Micro';
+function look(i){const o=VERS[i],fam=$('bfm').value,px=$('bsz').value*4/3,own=fam==='Arbux Sans'?o.fam:fam==='Arbux Mono'?o.mono:null,micro=fam==='Arbux Micro';
  const w=Math.min(800,+$('bw').value+(fam.startsWith('Arbux')?o.dw:0));
- return{fontFamily:fam==='system-ui'?'system-ui,sans-serif':"'"+(sans&&o.fam||fam)+"',system-ui,sans-serif",fontWeight:micro?400:w,fontStyle:micro?'normal':$('bit').value,
+ return{fontFamily:fam==='system-ui'?'system-ui,sans-serif':"'"+(own||fam)+"',system-ui,sans-serif",fontWeight:micro?400:w,fontStyle:micro?'normal':$('bit').value,
   letterSpacing:o.ls?o.ls+'em':'normal',wordSpacing:o.ws?o.ws+'em':'normal',fontVariationSettings:"'opsz' "+Math.max(5,Math.min(72,px))}}
 function draw(){const c=+$('bcmp').value,two=c>=0,vw=$('bvw').value,pt=+$('bsz').value,px=pt*4/3,fam=$('bfm').value;
  Object.assign(bk.style,look(v),{fontSize:pt+'pt',lineHeight:$('blh').value});
@@ -268,7 +289,7 @@ function draw(){const c=+$('bcmp').value,two=c>=0,vw=$('bvw').value,pt=+$('bsz')
  seg.forEach((b,i)=>{b.setAttribute('aria-checked',i===v);b.tabIndex=i===v?0:-1});
  const o=VERS[v];$('hint').textContent=fam==='Arbux Micro'?(pt%6?'Arbux Micro is only crisp at 6pt and its multiples.':'Arbux Micro, the pixel font.')
   :fam==='system-ui'?'This device’s own font, for comparison.'
-  :fam==='Arbux Mono'&&o.fam?'This version changes Arbux Sans only, so Mono looks the same as Today.'
+  :fam==='Arbux Mono'&&o.fam&&!o.mono?'This version changes Arbux Sans only, so Mono looks the same as Today.'
   :o.small&&px>=16?o.name+' looks the same as Today from 12pt up. Try a smaller size.':o.what+'.';
  $('hint').prepend(pt+'pt is '+(+px.toFixed(1))+'px on screen. ');
  fit()}
