@@ -76,7 +76,7 @@ round caps and joins. One skeleton gives every weight and style, and the design 
 
 ## Install
 
-Download the TTF zip from [Releases](https://github.com/rogerbucks/arbux-font/releases), once version 1 is out. Releases also carry OTF, web
+Download the TTF zip from [Releases](https://github.com/rogerbucks/arbux-font/releases). Releases also carry OTF, web
 fonts and editable UFO sources: see `docs/releases.md`. The web fonts are in `fonts/` too.
 
 ## Build
