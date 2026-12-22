@@ -40,6 +40,8 @@ python3 tools/qa_separation.py          # ExtraBold keeps parts apart and counte
 fontbakery check-universal build/var/*.ttf
 ```
 
+These checks also run on every pull request: see `docs/checks.md`.
+
 ## Licence
 
 SIL Open Font License 1.1, see `OFL.txt`. It sits alongside MPL-licensed code without conflict, since the fonts are

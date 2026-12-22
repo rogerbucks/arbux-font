@@ -1,0 +1,182 @@
+# Font checks for every pull request. "Font checks" (the last job) is the one to make required.
+# What each job covers and how to make the look-alike report blocking: docs/checks.md
+name: Checks
+
+on:
+  pull_request:
+    branches: [main, design-directions]
+  push:
+    branches: [main, design-directions]
+  schedule:
+    - cron: "0 16 * * *"        # 2 am Brisbane. GitHub runs schedules from the default branch only
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PYTHONPATH: tools
+  PIP_CONSTRAINT: ${{ github.workspace }}/.github/constraints.txt
+
+jobs:
+  quick:
+    name: Secrets and code errors
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      fonts: ${{ steps.scope.outputs.fonts }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Look for leaked secrets
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -sSfL --retry 4 --retry-all-errors -o gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v$VERSION/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "$SHA256  gitleaks.tar.gz" | sha256sum -c
+          tar xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git --no-banner --redact "$GITHUB_WORKSPACE"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Look for code errors
+        run: |
+          pip install -q ruff
+          ruff check tools --select E9,F63,F7,F82
+      - name: Does this change affect the fonts?
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          fonts=true
+          if [ -n "$BASE" ]; then
+            changed=$(git diff --name-only "$BASE...HEAD")
+            grep -qE '^(tools/|fonts/|sources/|requirements\.txt|\.github/)' <<<"$changed" || fonts=false
+          fi
+          echo "fonts=$fonts" | tee -a "$GITHUB_OUTPUT"
+
+  build:
+    name: Build the fonts
+    needs: quick
+    if: needs.quick.outputs.fonts == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            .github/constraints.txt
+      - &install
+        name: Install the font tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1
+          pip install -q -r requirements.txt
+      - name: Build Sans, Sans Italic, Mono and Mono Italic side by side
+        run: |
+          pids=()
+          for font in build_var:False build_var:True build_mono:False build_mono:True; do
+            python -c "import ${font%:*} as b; b.main(${font#*:})" & pids+=($!)
+          done
+          failed=0
+          for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+          exit $failed
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fonts
+          path: |
+            build/var/*.ttf
+            build/var/*.woff2
+            build/var/unslimmed/
+          retention-days: 7
+
+  test:
+    name: ${{ matrix.name }}
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Gaps and counters stay open in bold
+            run: python tools/qa_separation.py
+          - name: Size, spacing and quality limits
+            run: python tools/qa_optimise.py
+          - name: Font Bakery, Sans
+            run: >-
+              fontbakery check-universal --succinct -x fontdata_namecheck -l FAIL -e FAIL
+              build/var/ArbuxSans*.ttf
+          - name: Font Bakery, Mono
+            run: >-
+              fontbakery check-universal --succinct -x fontdata_namecheck -l FAIL -e FAIL
+              build/var/ArbuxMono*.ttf
+          - name: Single-weight and Micro fonts build
+            run: python tools/build_micro.py && python tools/build_static.py
+          - name: Look-alike letters (report only)
+            run: |
+              for font in build/var/*.ttf; do
+                echo "### $(basename "$font")"; echo '```'
+                rc=0; python tools/qa_confusables.py "$font" > report.txt 2>&1 || rc=$?
+                cat report.txt; echo '```'
+                if [ $rc -ne 0 ]; then
+                  if ! grep -q '^CHECK' report.txt; then cat report.txt >&2; exit 1; fi
+                  echo "::warning title=Look-alike letters::$(basename "$font"): $(tail -n1 report.txt)" >&2
+                fi
+              done >> "$GITHUB_STEP_SUMMARY"
+    steps:
+      - *checkout
+      - *python
+      - *install
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: fonts
+          path: build/var
+      - name: ${{ matrix.name }}
+        run: ${{ matrix.run }}
+
+  full:
+    name: Full nightly build
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - *checkout
+      - *python
+      - *install
+      - run: python tools/build_all.py
+
+  gate:
+    name: Font checks
+    if: always()
+    needs: [quick, build, test]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every check passed, or was not needed
+        env:
+          QUICK: ${{ needs.quick.result }}
+          FONTS: ${{ needs.quick.outputs.fonts }}
+          BUILD: ${{ needs.build.result }}
+          TEST: ${{ needs.test.result }}
+        run: |
+          echo "quick=$QUICK fonts=$FONTS build=$BUILD test=$TEST"
+          [ "$QUICK" = success ] || exit 1
+          if [ "$FONTS" = false ]; then echo "No font files changed, so the font tests were not needed."; exit 0; fi
+          [ "$BUILD" = success ] && [ "$TEST" = success ]
