@@ -164,6 +164,7 @@ separate-parts test.
 | Spacing by eye | Kerning page, plus "Reading", "Handgloves", "Dvořák" and "1,048" | Roger is happy | ⏳ Waiting for Roger |
 | Optimisation | `tools/qa_optimise.py` | Meets `optimisation-standard.md` | ✅ All rules pass, reported by the build |
 | All sizes and styles | Test page, 3pt to 72pt | Roger is happy | ⏳ Waiting for Roger |
+| Reading a whole book | `tools/qa_book.py` (run by hand) and the Book tab of the test page: misread letters per 1,000, even gaps, even colour | No worse than the last release. A machine reader stands in for people, so Roger's eye decides | 🟡 h is often read as n at 10px and below, because h stands only 17 to 26% taller than n there. Trial fixes are in the Book tab |
 | Symbols in sentences | Symbols next to real words, small and large | Roger is happy | ⏳ [Page ready](https://claude.ai/artifact/RiW9SfiZN4ViVvRMxSb1Tj), 🔄 symbols that fill in are being redrawn (💡 Claude) |
 
 The look-alike failures are mostly in the heaviest weight:

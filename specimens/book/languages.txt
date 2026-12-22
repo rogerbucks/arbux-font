@@ -1,0 +1,32 @@
+# en | Reference | Pangrams and numbers
+The quick brown fox jumps over the lazy dog. On 3 January 1892, 1,048 people paid $16.50 each (about £12.75 or €14.20) to see “The Mad Tea-Party” at 7:30 pm; 86% said they’d return.
+
+# fr | Français | Aventures d’Alice au pays des merveilles, translated by Henri Bué, 1869
+Alice, assise auprès de sa sœur sur le gazon, commençait à s’ennuyer de rester là à ne rien faire ; une ou deux fois elle avait jeté les yeux sur le livre que lisait sa sœur ; mais quoi ! pas d’images, pas de dialogues ! « La belle avance, » pensait Alice, « qu’un livre sans images, sans causeries ! »
+
+Elle s’était mise à réfléchir, (tant bien que mal, car la chaleur du jour l’endormait et la rendait lourde,) se demandant si le plaisir de faire une couronne de marguerites valait bien la peine de se lever et de cueillir les fleurs, quand tout à coup un lapin blanc aux yeux roses passa près d’elle.
+
+# de | Deutsch | Alice’s Abenteuer im Wunderland, translated by Antonie Zimmermann, 1869
+Alice fing an sich zu langweilen; sie saß schon lange bei ihrer Schwester am Ufer und hatte nichts zu thun. Das Buch, das ihre Schwester las, gefiel ihr nicht; denn es waren weder Bilder noch Gespräche darin. »Und was nützen Bücher,« dachte Alice, »ohne Bilder und Gespräche?«
+
+Sie überlegte sich eben, (so gut es ging, denn sie war schläfrig und dumm von der Hitze,) ob es der Mühe werth sei aufzustehen und Gänseblümchen zu pflücken, um eine Kette damit zu machen, als plötzlich ein weißes Kaninchen mit rothen Augen dicht an ihr vorbeirannte.
+
+# vi | Tiếng Việt | Truyện Kiều, Nguyễn Du, about 1820
+> Trăm năm trong cõi người ta,
+> Chữ tài chữ mệnh khéo là ghét nhau.
+> Trải qua một cuộc bể dâu,
+> Những điều trông thấy mà đau đớn lòng.
+> Lạ gì bỉ sắc tư phong,
+> Trời xanh quen thói má hồng đánh ghen.
+
+# el | Ελληνικά | Ιθάκη, C. P. Cavafy, 1911
+> Σα βγεις στον πηγαιμό για την Ιθάκη,
+> να εύχεσαι νάναι μακρύς ο δρόμος,
+> γεμάτος περιπέτειες, γεμάτος γνώσεις.
+> Τους Λαιστρυγόνας και τους Κύκλωπας,
+> τον θυμωμένο Ποσειδώνα μη φοβάσαι.
+
+# ru | Русский | Анна Каренина, Leo Tolstoy, 1878
+Все счастливые семьи похожи друг на друга, каждая несчастливая семья несчастлива по-своему.
+
+Всё смешалось в доме Облонских. Жена узнала, что муж был в связи с бывшею в их доме француженкою-гувернанткой, и объявила мужу, что не может жить с ним в одном доме.

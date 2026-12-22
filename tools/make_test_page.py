@@ -3,15 +3,27 @@
 - Every family and style: Arbux Sans, Arbux Sans Italic, Arbux Mono (+ Italic), Arbux Micro.
 - Weight and optical size controls, editable sample text.
 - Waterfall from 3pt to 72pt.
+- Common formatting challenges side by side in Regular, Bold, Italic and Mono.
+- Book tab: the whole of Alice's Adventures in Wonderland, today's font and the options, 3pt to 72pt, phone and
+  desktop widths. Scores tab: the readability checks (tools/qa_book.py). Both are written by book_tab.py.
 - Every character in the fonts, grouped by Unicode block, each with its code point and Unicode
   name, exposed to screen readers (the glyph itself is hidden from them; the name is read).
 """
 import base64, html, json, os, sys, unicodedata
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.ttLib import TTFont
+import book_tab
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = f"{ROOT}/build/var"
+
+
+def font_file(path):
+    """The font just built, or the released one in fonts/ when there is no build here."""
+    released = f"{ROOT}/fonts/" + ("static/" if "/static/" in path else "variable/") + os.path.basename(path)
+    return path if os.path.exists(path) else released
+
+
 FONTS = [("Arbux Sans", f"{V}/ArbuxSans[opsz,wght].woff2", "normal", "200 800"),
          ("Arbux Sans", f"{V}/ArbuxSans-Italic[opsz,wght].woff2", "italic", "200 800"),
          ("Arbux Mono", f"{V}/ArbuxMono[opsz,wght].woff2", "normal", "200 800"),
@@ -31,7 +43,7 @@ BLOCKS = [(0x20, 0x7F, "Basic Latin"), (0xA0, 0x100, "Latin-1 Supplement"), (0x1
 
 
 def main():
-    cmap = TTFont(FONTS[0][1]).getBestCmap()
+    cmap = TTFont(font_file(FONTS[0][1])).getBestCmap()
     groups = []
     for lo, hi, title in BLOCKS:
         cps = [u for u in sorted(cmap) if lo <= u < hi and u != 0x20 and unicodedata.category(chr(u)) not in ("Zs", "Cf")]
@@ -41,9 +53,10 @@ def main():
 
     ff = ""
     for fam, path, style, weight in FONTS:
-        if os.path.exists(path):
-            b = base64.b64encode(open(path, "rb").read()).decode()
-            ff += f"@font-face{{font-family:'{fam}';src:url(data:font/woff2;base64,{b}) format('woff2');font-style:{style};font-weight:{weight}}}\n"
+        b = base64.b64encode(open(font_file(path), "rb").read()).decode()
+        ff += f"@font-face{{font-family:'{fam}';src:url(data:font/woff2;base64,{b}) format('woff2');font-style:{style};font-weight:{weight}}}\n"
+    trial_ff, ready = book_tab.trial_faces()
+    opts = book_tab.options(ready)
 
     chars = []
     for title, cps in groups:
@@ -58,7 +71,10 @@ def main():
     PT = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 42, 48, 60, 72]
     # fill the short placeholders first: base64 font data could contain them by chance
     page = TEMPLATE.replace("TOTAL", str(total)).replace("PTS", json.dumps(PT)) \
-        .replace("<!--CHARS-->", "\n".join(chars)).replace("/*FF*/", ff, 1)
+        .replace("<!--CHARS-->", "\n".join(chars)) \
+        .replace("<!--CHALLENGES-->", book_tab.challenges_html()).replace("<!--SCORES-->", book_tab.scores_html()) \
+        .replace("<!--BOOK-->", book_tab.book_panel(opts)).replace("/*BOOKCSS*/", book_tab.CSS) \
+        .replace("/*BOOKJS*/", book_tab.JS.replace("/*VERS*/[]", json.dumps(opts))).replace("/*FF*/", ff + trial_ff, 1)
     open(f"{ROOT}/specimens/test.html", "w").write(page)
     print("ok", len(page), total, "characters")
 
@@ -67,7 +83,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arbux test page</title>
-<meta name="claude:search" content="A full test page for the Arbux font family: Arbux Sans, Sans Italic, Mono, Mono Italic and the Micro pixel font. Controls for family, italic, weight and optical size, editable sample text, a size waterfall from 3 to 72 points, and every character in the fonts with its Unicode code point and name for screen readers.">
+<meta name="claude:search" content="A full test page for the Arbux font family: Arbux Sans, Sans Italic, Mono, Mono Italic and the Micro pixel font. Controls for family, italic, weight and optical size, editable sample text, a size waterfall from 3 to 72 points, common formatting challenges side by side, and every character in the fonts with its Unicode code point and name for screen readers. A Book tab shows the whole of Alice's Adventures in Wonderland in today's font or a trial version, at any size, in phone or desktop width. A Scores tab ranks the versions by automatic readability checks.">
 <style>
 /*FF*/
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#15181c,#eef0f2);--mute:light-dark(#5b6470,#9aa3ad);--acc:#e8553d;--soft:light-dark(#f6f7f9,#1c1f23);--line:light-dark(#d9dce1,#353a40)}
@@ -75,8 +91,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Arbux Sans',system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-header{background:var(--acc);color:#fff}
-h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:700}header p{margin:0;max-width:72ch;font-size:17px}
+h1{font-weight:700}
 h2{font-size:26px;margin:0 0 8px;font-weight:600}h3{font-size:19px;margin:22px 0 8px;font-weight:600}h3 .n{color:var(--mute);font-weight:400}
 .ctl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:0 calc(-1*max(4vw,16px));padding:8px max(4vw,16px);position:sticky;top:0;z-index:5;background:var(--bg);box-shadow:0 6px 12px -10px rgba(0,0,0,.4)}
 .ctl label{display:flex;gap:8px;align-items:center;font-size:15px}
@@ -102,13 +117,16 @@ footer{color:var(--mute);font-size:14px}
 .feat .frow{display:grid;grid-template-columns:minmax(10em,16em) 1fr 1fr;gap:6px 18px;align-items:baseline;border-top:1px solid var(--line);padding:6px 0;font-size:22px}
 .feat .lab{color:var(--mute);font:600 14px/1.3 'Arbux Sans',sans-serif}
 @media (max-width:640px){.feat .frow{grid-template-columns:1fr}}
-</style></head><body>
-<header class="band"><div class="wrap">
-<h1>Arbux test page</h1>
-<p>Every family, style, weight and size, plus all TOTAL characters. Pick a family and style at the top; everything on the page follows. Screen readers announce each character by its Unicode name.</p>
+/*BOOKCSS*/</style></head><body>
+<header class="top"><h1>Arbux</h1><div class="tabs" role="tablist" aria-label="Test page">
+<button role="tab" id="t-samples" data-t="samples" aria-controls="p-samples" aria-selected="true">Samples</button>
+<button role="tab" id="t-book" data-t="book" aria-controls="p-book" aria-selected="false" tabindex="-1">Book</button>
+<button role="tab" id="t-scores" data-t="scores" aria-controls="p-scores" aria-selected="false" tabindex="-1">Scores</button>
 </div></header>
 <main>
-<section class="band" aria-labelledby="h-ctl"><div class="wrap">
+<div id="p-samples" role="tabpanel" aria-labelledby="t-samples">
+<div class="band" style="padding-bottom:0"><div class="wrap"><p class="note">Every family, style, weight and size, plus all TOTAL characters. Pick a family and style at the top; everything on the page follows. Screen readers announce each character by its Unicode name.</p></div></div>
+<section class="band" style="padding-top:0" aria-labelledby="h-ctl"><div class="wrap">
 <h2 id="h-ctl" class="sr">Controls</h2>
 <div class="ctl" role="group" aria-label="Font controls">
 <label>Family <select id="fam"><option>Arbux Sans</option><option>Arbux Mono</option><option>Arbux Micro</option></select></label>
@@ -132,6 +150,11 @@ footer{color:var(--mute);font-size:14px}
 <h2 id="h-fall">Sizes from 3pt to 72pt</h2>
 <p class="note">Points as set in CSS (1pt = 1.33px). Arbux Micro is a pixel font: it is only crisp at 6pt (8px) and whole multiples.</p>
 <div class="fall" id="fall"></div>
+</div></section>
+<section class="band" aria-labelledby="h-chal"><div class="wrap">
+<h2 id="h-chal">Formatting challenges, side by side</h2>
+<p class="note">The spots where fonts usually go wrong, in four styles. These stay the same whatever is picked above.</p>
+<!--CHALLENGES-->
 </div></section>
 <section class="band" aria-labelledby="h-fea"><div class="wrap">
 <h2 id="h-fea">Features: off, then on</h2>
@@ -165,8 +188,15 @@ footer{color:var(--mute);font-size:14px}
 <!--CHARS-->
 </div>
 </div></section>
-</main>
 <footer class="band"><div class="wrap">Arbux Sans, Arbux Mono and Arbux Micro. Build 0.100 for review: complete character set, stylistic sets and typesetting features. SIL Open Font License 1.1.</div></footer>
+</div>
+<div id="p-book" role="tabpanel" aria-labelledby="t-book" hidden>
+<!--BOOK-->
+</div>
+<div id="p-scores" role="tabpanel" aria-labelledby="t-scores" hidden><div class="band"><div class="wrap">
+<!--SCORES-->
+</div></div></div>
+</main>
 <script>
 {
 const $=i=>document.getElementById(i);const PT=PTS;
@@ -193,7 +223,10 @@ for(const i of ['fam','ital','w','auto','oz','cmp','sample'])$(i).addEventListen
 document.querySelectorAll('.fea').forEach(c=>c.addEventListener('input',upd));
 upd();
 }
-</script></body></html>"""
+/*BOOKJS*/
+</script>
+<!-- puts the controls back after the published page is updated -->
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.id)was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script></body></html>"""
 
 if __name__ == "__main__":
     main()
