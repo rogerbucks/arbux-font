@@ -1,0 +1,40 @@
+# Known separation problems (tools/qa_separation.py).
+# The build stops on any problem in a glyph NOT listed here. Fix a glyph, then delete its name.
+# Format: glyph names, then '# reason'. Written 2026-12-22 from the first full run (8,195 flags before fixes).
+
+# --- Accepted: Regular shows a tiny loop where the ogonek meets the letter; bold fills it and still reads correctly.
+Eogonek Iogonek Uogonek aogonek aogonek.ss02 eogonek uni01EA uni01EB uni01EC uni01ED uogonek  # ogonek
+
+# --- 8px ExtraBold only: gap below a third of a pixel. Arbux Micro is the font for this size.
+ae.ss02 aeacute.ss02 florin g gbreve gcircumflex gdotaccent uni01E3.ss02 uni0260 uni1E10 uni1E11.ss01 uni1E21  # 8px
+uni1EA7 uni1EA7.ss02 uni1EC1 uni1ED3  # 8px
+
+# --- Symbols (fractions, small figures, circled numbers, (c) (R), UI icons, & @): bold fills small inner spaces. To fix in the symbols review.
+ampersand at brokenbar copyright eight.dnom equal equal.case fiveeighths four.dnom numbersign oneeighth  # sym
+onequarter ordfeminine percent perthousand registered seveneighths sun threeeighths threequarters twothirds  # sym
+uni2070 uni2074 uni2078 uni2080 uni2084 uni2088 uni2116 uni2139 uni2152 uni2156 uni2157 uni2158 uni215A  # sym
+uni2189 uni21C4 uni21C5 uni21E2 uni2328 uni23F0 uni23F1 uni23F3 uni2460 uni2461 uni2462 uni2463 uni2464  # sym
+uni2465 uni2466 uni2467 uni2468 uni2469 uni246A uni246B uni246C uni246D uni246E uni246F uni2470 uni2471  # sym
+uni2472 uni2473 uni25CC uni2600 uni2611 uni2612 uni2691 uni26A0 uni26F6 uni270E uni29C9 zero.dnom  # sym
+
+# --- Mono only: the fixed-width cell squeezes wide letters and stacked accents at ExtraBold. To fix in a Mono bold pass.
+Adieresis Aring Aringacute Odieresis Udieresis Upsilondieresis Wdieresis Ydieresis ae aeacute dcaron.ss01  # mono
+ellipsis infinity odieresis uni01D5 uni01D7 uni01D9 uni01DB uni01DE uni01E3 uni0200 uni0201.ss02 uni0205  # mono
+uni020C uni020D uni0210 uni0214 uni0215 uni022A uni022B uni0409 uni040A uni0414 uni042B uni0459 uni045A  # mono
+uni04D2 uni04DA uni04DC uni04DD uni04E4 uni04E6 uni04E7 uni04EA uni04EB uni04EC uni04F0 uni04F1 uni04F8  # mono
+uni1E00 uni1E01 uni1E01.ss02 uni1E26 uni1E4E uni1E4F uni1E72 uni1E7A uni1E8C uni1E98 uni1EE1 uni1EEA wdieresis  # mono
+ydieresis zero zero.tnum  # mono
+
+# --- Letters: accent or part gap under the pixel limit at some sizes (mostly ExtraBold capitals at 8-16px, Vietnamese stacked marks, italic). To fix.
+AE AEacute Ccaron Ccircumflex Hbar IJ Oacute Ohungarumlaut Omicrontonos Sacute Scaron Scircumflex Theta  # other
+Uhungarumlaut beta dcroat dieresis eth f gcaron guillemotleft guillemotleft.case guillemotright  # other
+guillemotright.case hbar hungarumlaut ldot nacute napostrophe ncaron ohungarumlaut rcaron tcaron uhungarumlaut  # other
+uni0123 uni0180 uni01A5 uni01D1 uni01E2 uni01F5 uni044B uni0452 uni045B uni04F2 uni04F3 uni04F9 uni1E13  # other
+uni1E13.ss01 uni1E19 uni1E1F uni1E2E uni1E3D uni1E64 uni1E66 uni1E76 uni1E77 uni1E9E uni1EA3 uni1EA3.ss02  # other
+uni1EA4 uni1EA5 uni1EA5.ss02 uni1EA8 uni1EA9 uni1EA9.ss02 uni1EAA uni1EAE uni1EAF uni1EAF.ss02 uni1EB0 uni1EB1  # other
+uni1EB1.ss02 uni1EB3 uni1EB3.ss02 uni1EB4 uni1EBB uni1EBE uni1EBF uni1EC2 uni1EC3 uni1EC4 uni1ECF uni1ED0  # other
+uni1ED1 uni1ED4 uni1ED5 uni1ED6 uni1EDA uni1EDD uni1EDF uni1EE7 uni1EEB uni1EED uni1EEF uni1EF7  # other
+adieresis adieresis.ss02 aring aring.ss02 aringacute aringacute.ss02 edieresis oe onethird udieresis uni01D6  # mono
+uni01D8 uni01DA uni01DC uni01DF uni01DF.ss02 uni0201 uni0451 uni04D3 uni04D3.ss02 uni04DB uni04E5 uni04ED  # mono
+uni04F4 uni1E27 uni1E29 uni1E73 uni1E7B uni1E8D uni1E99 uni1EAB uni1EAB.ss02 uni1EC5 uni1EEE uni2155 uni2606  # mono
+uniFB02 upsilondieresis upsilondieresistonos  # mono

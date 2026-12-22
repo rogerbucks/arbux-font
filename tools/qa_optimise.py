@@ -7,18 +7,18 @@
 --dir holds <font>.ttf and <font>.woff2; --before holds the same fonts saved just before slimming.
 """
 import argparse, os, random, sys
-from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
+from fontTools.varLib.iup import iup_delta
 from scipy.spatial import cKDTree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Largest allowed WOFF2, in KB (1 KB = 1000 bytes). Raise one only with the reason in the commit message.
 LIMIT_KB = {"ArbuxSans[opsz,wght]": 165, "ArbuxSans-Italic[opsz,wght]": 185,
             "ArbuxMono[opsz,wght]": 200, "ArbuxMono-Italic[opsz,wght]": 225}
-MAX_REPEATED = 0.15      # share of stored outline pieces that are copies of another one
+MAX_REPEATED = 0.10      # share of stored outline pieces that are copies of another one
 MAX_POINTS = 30         # outline points stored per character
 MAX_TINY = 60           # combined weight-and-size changes of 1 unit or less, stored per character
 MAX_SHAPE = 5.0          # largest outline difference before/after slimming, in 1/1000 em
@@ -29,22 +29,38 @@ PIECE = 8                # outlines are compared as straight pieces no longer th
 
 def stored(font):
     """What the font stores: share of repeated outline pieces, outline points per character, and combined
-    weight-and-size changes of 1 unit or less per character (mostly rounding noise)."""
+    weight-and-size changes of 1 unit or less per character (mostly rounding noise).
+
+    A piece counts as repeated only if it also changes the same way with weight and size (within 2 units):
+    pieces that match at Regular but not at ExtraBold can't be shared."""
     glyf, gvar = font["glyf"], font["gvar"].variations
-    pieces, points, tiny = Counter(), 0, 0
+    regions = sorted({tuple(sorted(v.axes.items())) for vs in gvar.values() for v in vs})
+    kinds, pieces, repeated, points, tiny = {}, 0, 0, 0, 0
     for name in font.getGlyphOrder():
-        g, start = glyf[name], 0
-        if g.numberOfContours > 0:
-            points += len(g.coordinates)
-            for end in g.endPtsOfContours:
-                pts, on = g.coordinates[start:end + 1], g.flags[start:end + 1]
-                pieces[tuple((x - pts[0][0], y - pts[0][1], f & 1) for (x, y), f in zip(pts, on))] += 1
-                start = end + 1
+        g = glyf[name]
         for v in gvar.get(name, []):
             if len(v.axes) > 1:
                 tiny += sum(d is not None and max(abs(d[0]), abs(d[1])) <= 1 for d in v.coordinates)
+        if g.numberOfContours <= 0:
+            continue
+        coords, ends = [tuple(p) for p in g.coordinates], list(g.endPtsOfContours)
+        points += len(coords)
+        moves = np.zeros((len(regions), len(coords), 2))
+        for v in gvar.get(name, []):
+            full = iup_delta(v.coordinates, coords + [(0, 0)] * 4, ends)      # fill in the implied changes
+            moves[regions.index(tuple(sorted(v.axes.items())))] = np.array(full[:-4], float)
+        for start, end in zip([0] + [e + 1 for e in ends], [e + 1 for e in ends]):
+            pts = coords[start:end]
+            key = tuple((x - pts[0][0], y - pts[0][1], f & 1) for (x, y), f in zip(pts, g.flags[start:end]))
+            move = moves[:, start:end] - moves[:, start:start + 1]
+            known = kinds.setdefault(key, [])
+            if any(np.abs(move - k).max(initial=0) <= 2 for k in known):
+                repeated += 1
+            else:
+                known.append(move)
+            pieces += 1
     chars = len(set(font.getBestCmap().values()))
-    return 1 - len(pieces) / sum(pieces.values()), points / chars, tiny / chars
+    return repeated / pieces, points / chars, tiny / chars
 
 
 def hb_font(path):

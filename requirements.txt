@@ -10,3 +10,4 @@ Pillow
 numpy
 scipy
 uharfbuzz>=0.40
+ttfautohint-py

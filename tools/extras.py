@@ -18,7 +18,7 @@ import unicodedata
 import accents
 import scripts
 from accents import name_of, _bounds, _shift, _make, _register, ABOVE, mk_acute, mk_dieresis, mk_dot, _gap, _h
-from glyphs import G, S, Dot, m, cm, _se, ring, rotate180, mirror_x, fw, pdot, pr, comma_strokes, foot_tail
+from glyphs import G, S, Dot, m, cm, _se, ring, rotate180, mirror_x, fw, pdot, pr, comma_strokes, foot_tail, grow
 import symbols
 from symbols import sym, xform, arc, poly, ax
 
@@ -275,14 +275,14 @@ def g_fi(P):
     """f flows over into the i: the hook becomes the top of a tall i stem, so no dot collides with it."""
     k = m(P); x0 = P.nw * 0.24; rf = P.nw * 0.36
     s = S(x0, k["B"]).L(x0, k["A"] - rf + P.ov).arc(x0 + rf, k["A"] - rf + P.ov, rf, rf, 180, 0, 2.0).L(x0 + 2 * rf, k["B"])
-    return [s, S(0, k["X"]).L(x0 + P.nw * 0.46, k["X"])], "O", "S"
+    return [s, S(0, k["X"]).L(x0 + P.nw * 0.46 - grow(P), k["X"])], "O", "S"     # heavy: bar stops short of the i
 
 
 def g_fl(P):
     k = m(P); x0 = P.nw * 0.24; rf = P.nw * 0.36; rt = P.nw * 0.30
     s = S(x0, k["B"]).L(x0, k["A"] - rf + P.ov).arc(x0 + rf, k["A"] - rf + P.ov, rf, rf, 180, 0, 2.0)
     foot_tail(s, x0 + 2 * rf, None, rt, P)
-    return [s, S(0, k["X"]).L(x0 + P.nw * 0.46, k["X"])], "O", "O"
+    return [s, S(0, k["X"]).L(x0 + P.nw * 0.46 - grow(P), k["X"])], "O", "O"
 
 
 _register(0xFB01, g_fi)

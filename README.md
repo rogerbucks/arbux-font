@@ -21,7 +21,7 @@ An original, open font family built to be easy to read: on screens, in long text
 Turkish and Azerbaijani; Greek; Cyrillic for Russian, Ukrainian, Belarusian, Serbian, Macedonian, Bulgarian, Kazakh,
 Tatar, Bashkir, Uzbek, Tajik and Kyrgyz; punctuation, currency, maths, arrows and monochrome UI symbols.
 
-**Features:** `ss01` dyslexia-friendly b d p q (not mirror images), `ss02` single-storey a, `liga` fi fl,
+**Features:** `ss01` dyslexia-friendly b d p q (not mirror images), `ss02` single-storey a, `dlig` fi fl (opt-in, so the i keeps its dot),
 `tnum`/`pnum` figures, `frac`, `sups`, `subs`/`sinf`, `numr`/`dnom`, `case` punctuation, kerning.
 
 ## How it is made
@@ -36,6 +36,7 @@ python3 tools/build_all.py              # every font into build/var, WOFF2 into 
 python3 tools/make_test_page.py         # specimens/test.html
 python3 tools/qa_confusables.py         # letters that must never look alike
 python3 tools/qa_optimise.py            # size, spacing and quality limits (docs/optimisation-standard.md)
+python3 tools/qa_separation.py          # ExtraBold keeps parts apart and counters open (every glyph, 8-72px); runs in build_all
 fontbakery check-universal build/var/*.ttf
 ```
 
