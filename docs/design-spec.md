@@ -123,6 +123,9 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 ## 8. Files and use
 
 - ✅ **Roger:** variable TTF, OTF/TTF and WOFF2, under the SIL Open Font License.
+- ✅ **Roger:** the TTF and OTF files, and the editable UFO masters, are attached to GitHub releases, not stored in the
+  repository. See `releases.md`.
+- 💡 **Claude:** every font allows installable embedding (`fsType` 0), as the licence does.
 - ✅ **Roger:** the variable fonts come first, because zooming needs them. Single-weight files are a separate, extra output.
 - ✅ **Roger:** make the files smaller and faster in the same formats, with no visible change.
 - ✅ **Roger:** optimise the fonts at every major build, using the standard below. The four main web fonts went from
