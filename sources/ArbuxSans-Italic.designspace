@@ -23,6 +23,12 @@
         <dimension name="Optical size" xvalue="5"/>
       </location>
     </source>
+    <source filename="ArbuxSans/ArbuxSans-Italic-wght200-opsz72.ufoz">
+      <location>
+        <dimension name="Weight" xvalue="200"/>
+        <dimension name="Optical size" xvalue="72"/>
+      </location>
+    </source>
     <source filename="ArbuxSans/ArbuxSans-Italic-wght400-opsz10.ufoz">
       <location>
         <dimension name="Weight" xvalue="400"/>
@@ -41,6 +47,12 @@
         <dimension name="Optical size" xvalue="5"/>
       </location>
     </source>
+    <source filename="ArbuxSans/ArbuxSans-Italic-wght400-opsz72.ufoz">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+        <dimension name="Optical size" xvalue="72"/>
+      </location>
+    </source>
     <source filename="ArbuxSans/ArbuxSans-Italic-wght800-opsz10.ufoz">
       <location>
         <dimension name="Weight" xvalue="800"/>
@@ -57,6 +69,12 @@
       <location>
         <dimension name="Weight" xvalue="800"/>
         <dimension name="Optical size" xvalue="5"/>
+      </location>
+    </source>
+    <source filename="ArbuxSans/ArbuxSans-Italic-wght800-opsz72.ufoz">
+      <location>
+        <dimension name="Weight" xvalue="800"/>
+        <dimension name="Optical size" xvalue="72"/>
       </location>
     </source>
   </sources>

@@ -21,7 +21,7 @@ An original, open font family built to be easy to read: on screens, in long text
 Turkish and Azerbaijani; Greek; Cyrillic for Russian, Ukrainian, Belarusian, Serbian, Macedonian, Bulgarian, Kazakh,
 Tatar, Bashkir, Uzbek, Tajik and Kyrgyz; punctuation, currency, maths, arrows and monochrome UI symbols.
 
-**Features:** `ss01` dyslexia-friendly b d p q (not mirror images), `ss02` single-storey a, `liga` fi fl,
+**Features:** `ss01` dyslexia-friendly b d p q (not mirror images), `ss02` single-storey a, `dlig` fi fl (opt-in, so the i keeps its dot),
 `tnum`/`pnum` figures, `frac`, `sups`, `subs`/`sinf`, `numr`/`dnom`, `case` punctuation, kerning.
 
 ## How it is made

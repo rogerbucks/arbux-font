@@ -131,7 +131,7 @@ def main(italic=False):
         a = AxisDescriptor(); a.tag, a.name, a.minimum, a.default, a.maximum = tag, name, lo, df, hi
         ds.addAxis(a)
     for wg in bv.WGHT:
-        for oz in bv.OPSZ:
+        for oz in (16, 10, 5):        # fixed cell: no display-size spacing master
             s = SourceDescriptor(); s.path = master(wg, oz, italic)
             s.location = {"Weight": wg, "Optical size": oz}
             ds.addSource(s)
