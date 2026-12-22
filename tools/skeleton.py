@@ -19,6 +19,7 @@ class S:
         self.p = skia.Path()
         self.p.moveTo(x, y)
         self.cur = (x, y)
+        self.wf = 1.0          # stroke width factor (1 = the glyph's stroke; accents can be lighter in bold)
 
     def L(self, x, y):
         self.p.lineTo(x, y)

@@ -911,55 +911,42 @@ uni1ED5 Sans 8,24  # squarer bold ends
 uni2460 Sans 72  # squarer bold ends
 uni246A Sans 36,72  # squarer bold ends
 uni29C9 Sans 16  # squarer bold ends
-dcroat MonoItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
-hbar MonoItalic 11  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
-dcroat Mono 8  # 8px only, already closed before Option 3 (bold accent backlog)
-Iogonek SansItalic 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
-Ohungarumlaut SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
-Scedilla SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
-eth SansItalic 8,11  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
-uni0180 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni0228 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni1E1C SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni1EA7 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni1EA7.ss02 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni1EA8 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni1EAF SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni1EAF.ss02 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni1EC1 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni1EC2 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni1ED3 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni2139 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
-Ccedilla Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
-Eogonek Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
-Iogonek Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
-Scedilla Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
-ccedilla Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
-cedilla Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
-eth Sans 8,11  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
-scedilla Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni0162 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni0163 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni0180 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni0228 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni0229 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni1E08 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni1E09 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni1E10 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni1E11 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni1E11.ss01 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni1E1C Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni1E1D Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni1E28 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni1E29 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
-uni1EA3 Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
-uni1EA3.ss02 Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
-uni1EB3 Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
-uni1EB3.ss02 Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
-uni1EBB Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
-uni1ECF Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
-uni1EDF Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
-uni1EE7 Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
-uni1EED Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
-uni1EF7 Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
-uni2139 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+dcroat MonoItalic 8  # 8px only, ExtraBold (bold accent backlog)
+eth MonoItalic 11  # ð: narrow gap above the bowl in ExtraBold at small sizes (lighter stem already)
+hbar MonoItalic 11  # Mono Italic ħ at 11px, already closed before (Mono unchanged)
+dcroat Mono 8  # 8px only, ExtraBold (bold accent backlog)
+eth Mono 11  # ð: narrow gap above the bowl in ExtraBold at small sizes (lighter stem already)
+Ohungarumlaut SansItalic 8  # 8px only, ExtraBold (bold accent backlog)
+Scedilla SansItalic 8  # 8px only, ExtraBold (bold accent backlog)
+eth SansItalic 8,11  # ð: narrow gap above the bowl in ExtraBold at small sizes (lighter stem already)
+uni0180 SansItalic 8  # 8px only, ExtraBold (bold accent backlog)
+uni0228 SansItalic 8  # 8px only, ExtraBold (bold accent backlog)
+uni1E1C SansItalic 8  # 8px only, ExtraBold (bold accent backlog)
+uni1EA7 SansItalic 8  # 8px only, ExtraBold (bold accent backlog)
+uni1EA7.ss02 SansItalic 8  # 8px only, ExtraBold (bold accent backlog)
+uni1EAF SansItalic 8  # 8px only, ExtraBold (bold accent backlog)
+uni1EAF.ss02 SansItalic 8  # 8px only, ExtraBold (bold accent backlog)
+uni1EC1 SansItalic 8  # 8px only, ExtraBold (bold accent backlog)
+uni1ED3 SansItalic 8  # 8px only, ExtraBold (bold accent backlog)
+uni2139 SansItalic 8  # 8px only, ExtraBold (bold accent backlog)
+Ccedilla Sans 8  # 8px only, ExtraBold (bold accent backlog)
+Scedilla Sans 8  # 8px only, ExtraBold (bold accent backlog)
+ccedilla Sans 8  # 8px only, ExtraBold (bold accent backlog)
+cedilla Sans 8  # 8px only, ExtraBold (bold accent backlog)
+eth Sans 8,11  # ð: narrow gap above the bowl in ExtraBold at small sizes (lighter stem already)
+scedilla Sans 8  # 8px only, ExtraBold (bold accent backlog)
+uni0162 Sans 8  # 8px only, ExtraBold (bold accent backlog)
+uni0163 Sans 8  # 8px only, ExtraBold (bold accent backlog)
+uni0180 Sans 8  # 8px only, ExtraBold (bold accent backlog)
+uni0228 Sans 8  # 8px only, ExtraBold (bold accent backlog)
+uni0229 Sans 8  # 8px only, ExtraBold (bold accent backlog)
+uni1E08 Sans 8  # 8px only, ExtraBold (bold accent backlog)
+uni1E09 Sans 8  # 8px only, ExtraBold (bold accent backlog)
+uni1E10 Sans 8  # 8px only, ExtraBold (bold accent backlog)
+uni1E11 Sans 8  # 8px only, ExtraBold (bold accent backlog)
+uni1E11.ss01 Sans 8  # 8px only, ExtraBold (bold accent backlog)
+uni1E1C Sans 8  # 8px only, ExtraBold (bold accent backlog)
+uni1E1D Sans 8  # 8px only, ExtraBold (bold accent backlog)
+uni1E28 Sans 8  # 8px only, ExtraBold (bold accent backlog)
+uni1E29 Sans 8  # 8px only, ExtraBold (bold accent backlog)
+uni2139 Sans 8  # 8px only, ExtraBold (bold accent backlog)
