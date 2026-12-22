@@ -70,7 +70,7 @@ SLANT = 9.0                         # degrees
 def reference(W, italic=False):
     """Optical spacing + kerning of the airy Text design at stroke W (the static build)."""
     extra = ITALIC if italic else {}
-    bp.build("B", over=dict(AIRYK, W=W, **weight_params(W), **extra), tag=f"VarRef{'It' if italic else ''}{round(W)}",
+    bp.build("B", over=dict(AIRYK, W=W, regular=W_TEXT, **weight_params(W), **extra), tag=f"VarRef{'It' if italic else ''}{round(W)}",
              out=f"{OUT}/ref")
     return dict(metrics=dict(bp.LAST["metrics"]), kerns=dict(bp.LAST["kerns"]), space=bp.LAST["space"])
 
@@ -105,7 +105,8 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
     dxs = {}
     for name, (uni, fn) in G.items():
         st = fn(p)[0]
-        cs = vs.planned(("sans", italic, name), slant(st, p) if italic else st, W * WSCALE.get(name, 1.0))
+        cs = vs.planned(("sans", italic, name), slant(st, p) if italic else st, W * WSCALE.get(name, 1.0),
+                        regular=(WGHT[400] + WADD[opsz]) * WSCALE.get(name, 1.0), slant=SLANT if italic else 0)
         xmin, _, xmax, _ = vs.bounds(cs)
         adv0, lsb0, w0 = ref["metrics"][name]
         if name in COMPOSITE:                                  # sit on the base letter, plus its extra air

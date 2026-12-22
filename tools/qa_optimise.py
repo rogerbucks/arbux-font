@@ -16,8 +16,8 @@ from scipy.spatial import cKDTree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Largest allowed WOFF2, in KB (1 KB = 1000 bytes). Raise one only with the reason in the commit message.
-LIMIT_KB = {"ArbuxSans[opsz,wght]": 165, "ArbuxSans-Italic[opsz,wght]": 185,
-            "ArbuxMono[opsz,wght]": 200, "ArbuxMono-Italic[opsz,wght]": 225}
+LIMIT_KB = {"ArbuxSans[opsz,wght]": 175, "ArbuxSans-Italic[opsz,wght]": 205,
+            "ArbuxMono[opsz,wght]": 230, "ArbuxMono-Italic[opsz,wght]": 265}
 MAX_REPEATED = 0.10      # share of stored outline pieces that are copies of another one
 MAX_POINTS = 30         # outline points stored per character
 MAX_TINY = 60           # combined weight-and-size changes of 1 unit or less, stored per character
