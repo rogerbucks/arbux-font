@@ -511,12 +511,15 @@ def _slim(strokes, W, corner, tan):
     w = W / 2
     out = []
     parts = []                                              # (stroke, runs, ring) or a Dot
+    pf = []                                                 # width factor of each part (S.wf)
     for s in strokes:
         if isinstance(s, Dot):
-            parts.append(s)
+            parts.append(s); pf.append(1.0)
         else:
-            parts += [_stroke_runs(sp) for sp in _split_moves(s.p)]
+            sub = [_stroke_runs(sp) for sp in _split_moves(s.p)]
+            parts += sub; pf += [getattr(s, "wf", 1.0)] * len(sub)
     flat = [(k, run) for k, x in enumerate(parts) if not isinstance(x, Dot) and not x[1] for run in x[0]]
+    fw = [pf[k] for k, x in enumerate(parts) if not isinstance(x, Dot) and not x[1] for run in x[0]]
     solid = [x[0][0] for x in parts if not isinstance(x, Dot) and x[1]]
     if _PLAN is None or _PLAN.recording:
         kinds = _decide(_classify(flat, solid, tan))
@@ -533,11 +536,11 @@ def _slim(strokes, W, corner, tan):
     def cap(i, end):
         run = flat[i][1]
         kind, other, option = kinds[i, end]
-        return _cap(run[-1][-1] if end else run[0][1], facing((i, end)), w, corner / 2, kind,
+        return _cap(run[-1][-1] if end else run[0][1], facing((i, end)), w * fw[i], corner / 2 * fw[i], kind,
                     facing(other) if other else None, option, tan)
 
     i = 0
-    for x in parts:
+    for x, f in zip(parts, pf):
         if isinstance(x, Dot):
             ops = [("M", (x.x + x.r, x.y))] + _cap_slim((x.x, x.y), (1, 0), x.r) + _cap_slim((x.x, x.y), (-1, 0), x.r)
             out.append(_reverse(ops) if _decide(_area(ops) >= 0) else ops)
@@ -545,13 +548,13 @@ def _slim(strokes, W, corner, tan):
         runs, ring = x
         if ring:
             ns = [_pieces(g) for g in runs[0]]
-            a, b = _ring_ops(runs[0], w, 1, ns), _ring_ops(runs[0], w, -1, ns)
+            a, b = _ring_ops(runs[0], w * f, 1, ns), _ring_ops(runs[0], w * f, -1, ns)
             outer, inner = (a, b) if _decide(abs(_area(a)) > abs(_area(b))) else (b, a)
             out.append(_reverse(outer) if _decide(_area(outer) >= 0) else outer)
             out.append(_reverse(inner) if _decide(_area(inner) <= 0) else inner)
             continue
         for run in runs:
-            c = _run_ops(run, w, cap(i, 0), cap(i, 1))
+            c = _run_ops(run, w * f, cap(i, 0), cap(i, 1))
             out.append(_reverse(c) if _decide(_area(c) >= 0) else c)
             i += 1
     return out

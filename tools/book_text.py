@@ -11,26 +11,28 @@ BOOK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 TRIALS = os.path.join(os.path.dirname(os.path.dirname(BOOK)), "build", "options")
 
 # The versions compared. dw = extra weight, ls / ws = extra space between letters / words (em).
-# shapes = changes to the tiny (5px) and small (10px) designs, built as trial fonts by book_options.py:
-# asc = height of tall letters (b d f h k l), xh = height of small letters (a c e n o), in 1/1000 em.
-# fonts = the option whose trial fonts to use, when it isn't this one.
+# A version uses the released fonts unless it has one of these, which book_options.py prepares:
+# commit = the fonts as released at that commit.
+# shapes = trial fonts with changes to the tiny (5px) and small (10px) designs, such as {5: dict(asc=836)}:
+#          asc = height of tall letters (b d f h k l), xh = height of small letters (a c e n o), in 1/1000 em.
+# fonts = the version whose prepared fonts to use, when it isn't this one.
 OPTIONS = [
     dict(id="today", name="Today", what="The font as it is now", dw=0, ls=0, ws=0),
-    dict(id="taller", name="Option 1", what="Below 16px, tall letters such as h, d and l stand taller", dw=0, ls=0, ws=0,
-         shapes={5: dict(asc=836), 10: dict(asc=790)}),
-    dict(id="balanced", name="Option 2", what="Below 16px, tall letters stand a little taller and small letters a little lower",
-         dw=0, ls=0, ws=0, shapes={5: dict(asc=800, xh=590), 10: dict(asc=775, xh=578)}),
-    dict(id="bolder", name="Option 3", what="Option 2, slightly bolder at every size", dw=40, ls=0, ws=0, fonts="balanced"),
+    dict(id="before", name="Before", what="The font before 22 December 2026: lighter, with shorter tall letters below 16px",
+         dw=0, ls=0, ws=0, commit="5b8273d"),
 ]
+RECOMMENDED = None          # while a choice is open: the id Claude recommends
+RECOMMENDED_WHY = ""        # and why, in a sentence or two
 
-RECOMMENDED = "taller"      # Claude's pick after the scores in specimens/book/scores.json; Roger decides
-RECOMMENDED_WHY = ("It removes most of the misreads by itself, and it keeps the weight and the large small letters already chosen. "
-                   "Option 2 scores about the same but changes more. Option 3 does a little better at 8px, but makes all text bolder.")
+
+def trial_id(o):
+    """The folder in build/options/ this version's fonts are in, or None for the released fonts."""
+    return o.get("fonts") or (o["id"] if "shapes" in o or "commit" in o else None)
 
 
 def option_fonts(o):
     """(upright, italic) WOFF2 paths for an option; the trial fonts must have been built."""
-    trial = o.get("fonts") or ("shapes" in o and o["id"])
+    trial = trial_id(o)
     d = os.path.join(TRIALS, trial) if trial else os.path.join(os.path.dirname(os.path.dirname(BOOK)), "fonts", "variable")
     return f"{d}/ArbuxSans[opsz,wght].woff2", f"{d}/ArbuxSans-Italic[opsz,wght].woff2"
 
