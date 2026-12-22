@@ -1,14 +1,25 @@
 """Build every Arbux font in order: Sans (upright + italic), Mono, Micro, static + hinted, ThoughtKnot
 subsets, Obsidian CSS, UFO sources; then copy the WOFF2 files into fonts/.
+After the variable fonts, the separation test runs (tools/qa_separation.py, report in build/qa/separation.txt);
+the build stops if a glyph not in tools/qa_separation_known.txt loses a gap or counter at ExtraBold.
 
     python3 tools/build_all.py            # everything
     python3 tools/build_all.py --no-ufo   # skip the UFO export
 """
-import glob, os, shutil, sys
+import glob, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import build_var, build_mono, build_micro, build_static
 
 ROOT = build_var.ROOT
+
+
+def separation():
+    os.makedirs(f"{ROOT}/build/qa", exist_ok=True)
+    r = subprocess.run([sys.executable, f"{ROOT}/tools/qa_separation.py"], capture_output=True, text=True)
+    open(f"{ROOT}/build/qa/separation.txt", "w").write(r.stdout + r.stderr)
+    print("separation:", (r.stdout.strip().splitlines() or ["?"])[-1])
+    if r.returncode:
+        sys.exit("separation test failed: see build/qa/separation.txt")
 
 
 def copy_woff2():
@@ -24,6 +35,7 @@ if __name__ == "__main__":
     build_var.main(True)
     build_mono.main(False)
     build_mono.main(True)
+    separation()
     build_micro.main()
     build_static.main()
     copy_woff2()

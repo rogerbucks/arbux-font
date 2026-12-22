@@ -12,7 +12,7 @@ import math
 import unicodedata
 import accents
 from accents import name_of, _bounds, _shift, _make, ABOVE, BELOW
-from glyphs import G, S, Dot, m, cm, _se, ring, mirror_x, rotate180, cap_bowl, arch, bowl_right, bowl_left, foot_tail
+from glyphs import G, S, Dot, m, cm, _se, ring, mirror_x, rotate180, cap_bowl, arch, bowl_right, bowl_left, foot_tail, grow
 
 ALIAS = set()
 
@@ -404,8 +404,8 @@ def Soft(P):
 
 
 def Yeru(P):
-    k = cm(P); w = P.capw * 0.88
-    return Soft(P) + [S(w + P.capw * 0.18, k["C"]).L(w + P.capw * 0.18, k["B"])]
+    k = cm(P); w = P.capw * 0.88; x = w + P.capw * 0.18 + grow(P, 1.4)    # heavy: stem stays clear of the bowl
+    return Soft(P) + [S(x, k["C"]).L(x, k["B"])]
 
 
 def E_rev(P):

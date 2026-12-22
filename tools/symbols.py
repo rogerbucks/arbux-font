@@ -10,7 +10,7 @@ import copy
 import math
 import skia
 from fontTools.agl import UV2AGL
-from glyphs import G, S, Dot, m, cm, _se, ring, mirror_x, comma_strokes, pdot, pr
+from glyphs import G, S, Dot, m, cm, _se, ring, mirror_x, comma_strokes, pdot, pr, clear
 
 SYMBOL = set()
 
@@ -199,7 +199,7 @@ def g_asciitilde(P):
 
 @sym(0x2248)
 def g_approxequal(P):
-    d = P.xh * 0.12
+    d = max(P.xh * 0.12, (P.W + clear(P)) / 2 + P.xh * 0.07)
     return [_tilde_line(P, ax(P) + d, P.nw * 0.70), _tilde_line(P, ax(P) - d, P.nw * 0.70)]
 
 
@@ -217,8 +217,8 @@ def g_multiply(P):
 
 @sym(0xF7)
 def g_divide(P):
-    y = ax(P); r = P.nw * 0.34; d = pr(P)
-    return [S(0, y).L(2 * r, y), Dot(r, y + r * 0.75, d), Dot(r, y - r * 0.75, d)]
+    y = ax(P); r = P.nw * 0.34; d = pr(P); o = max(r * 0.75, P.w + clear(P) + d)
+    return [S(0, y).L(2 * r, y), Dot(r, y + o, d), Dot(r, y - o, d)]
 
 
 @sym(0xAC)
@@ -353,7 +353,7 @@ def g_brokenbar(P):
 @sym(0xA1, "S", "S")
 def g_exclamdown(P):
     r = pr(P)
-    return [S(0, P.xh - P.cap * 0.32 + P.w).L(0, P.desc * 0.6), pdot(P, 0, P.xh - r)]
+    return [S(0, P.xh - max(P.cap * 0.32 - P.w, 2 * r + clear(P) + P.w)).L(0, P.desc * 0.6), pdot(P, 0, P.xh - r)]
 
 
 @sym(0xBF, "O", "O")
@@ -411,17 +411,24 @@ def g_paragraph(P):
     return [bowl, S(w * 0.55, k["C"]).L(w * 0.55, P.desc * 0.5), S(w * 0.55, k["C"]).L(w, k["C"]).L(w, P.desc * 0.5)]
 
 
+def _inside(P, r, cy, strokes, extent):
+    """Letter inside a ring (© ®): shrink it about the centre so it stays clear of the ring when heavy."""
+    room = (r - P.W) - P.w - clear(P)                       # ring inner edge - letter half-stroke - gap
+    f = min(1.0, room / extent)
+    return xform(strokes, f, f, r * (1 - f), cy * (1 - f))
+
+
 @sym(0xA9, "R", "R")
 def g_copyright(P):
     r = P.cap * 0.50; cy = P.cap * 0.50
-    return [circle(r, cy, r - P.w), arc(r, cy, r * 0.42, r * 0.46, 50, 310)]
+    return [circle(r, cy, r - P.w)] + _inside(P, r, cy, [arc(r, cy, r * 0.42, r * 0.46, 50, 310)], r * 0.46)
 
 
 @sym(0xAE, "R", "R")
 def g_registered(P):
     r = P.cap * 0.50; cy = P.cap * 0.50; x0 = r * 0.68; t = cy + r * 0.45; b = cy - r * 0.45
-    return [circle(r, cy, r - P.w), S(x0, b).L(x0, t).L(r * 1.05, t).arc(r * 1.05, cy + r * 0.22, r * 0.26, r * 0.23, 90, -90, 2.0)
-            .L(x0, cy), S(r * 1.0, cy).L(r * 1.35, b)]
+    return [circle(r, cy, r - P.w)] + _inside(P, r, cy, [S(x0, b).L(x0, t).L(r * 1.05, t).arc(r * 1.05, cy + r * 0.22, r * 0.26, r * 0.23, 90, -90, 2.0)
+            .L(x0, cy), S(r * 1.0, cy).L(r * 1.35, b)], r * 0.5)
 
 
 @sym(0x2122, "S", "S")
@@ -433,7 +440,7 @@ def g_trademark(P):
 
 @sym(0xB0, "O", "O")
 def g_degree(P):
-    r = P.nw * 0.16
+    r = max(P.nw * 0.16, (P.W + 1.2 * clear(P)) / 2)       # heavy: keep the ring's hole open
     return [circle(r, P.cap - r - P.w, r)]
 
 
@@ -450,7 +457,7 @@ def g_bullet(P):
 
 @sym(0x2026, "S", "S")
 def g_ellipsis(P):
-    r = pr(P); d = P.nw * 0.42
+    r = pr(P); d = max(P.nw * 0.42, 2 * r + clear(P))
     return [Dot(0, r, r), Dot(d, r, r), Dot(2 * d, r, r)]
 
 
@@ -505,14 +512,18 @@ def g_guilsinglright(P):
     return [_guil(P, 0, True)]
 
 
+def _guil_step(P):
+    return max(P.nw * 0.30, 1.3 * (P.W + clear(P)))
+
+
 @sym(0xAB)
 def g_guillemotleft(P):
-    return [_guil(P, 0, False), _guil(P, P.nw * 0.30, False)]
+    return [_guil(P, 0, False), _guil(P, _guil_step(P), False)]
 
 
 @sym(0xBB)
 def g_guillemotright(P):
-    return [_guil(P, 0, True), _guil(P, P.nw * 0.30, True)]
+    return [_guil(P, 0, True), _guil(P, _guil_step(P), True)]
 
 
 @sym(0x2020, "O", "O")

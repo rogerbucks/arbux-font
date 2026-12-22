@@ -35,6 +35,7 @@ pip install -r requirements.txt
 python3 tools/build_all.py              # every font into build/var, WOFF2 into fonts/, UFO sources into sources/
 python3 tools/make_test_page.py         # specimens/test.html
 python3 tools/qa_confusables.py         # letters that must never look alike
+python3 tools/qa_separation.py          # ExtraBold keeps parts apart and counters open (every glyph, 8-72px); runs in build_all
 fontbakery check-universal build/var/*.ttf
 ```
 

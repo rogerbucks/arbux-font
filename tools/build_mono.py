@@ -81,11 +81,19 @@ def master(wght, opsz, italic=False):
     for name, (uni, fn) in G.items():
         st = mono_forms(name, fn(p)[0], p)
         x0, _, x1, _ = _bounds(st)
+        sw = W
         if x1 - x0 > room:
-            st = squeeze(st, room / (x1 - x0), x0)
+            f = room / (x1 - x0)
+            st = squeeze(st, f, x0)
+            # A squeezed glyph keeps its stroke, so its gaps shrink; above Regular, the added weight shrinks with
+            # the squeeze too, or heavy æ œ Ä Ы … fill in (tools/qa_separation.py). Regular and lighter unchanged.
+            base = bv.WGHT[400] + bv.WADD[opsz]
+            if W > base:
+                sw = base + (W - base) * f ** 1.5
+                st = [Dot(d.x, d.y, d.r * sw / W) if isinstance(d, Dot) else d for d in st]   # dots slim with it
         if italic:
             st = bv.slant(st, p)
-        cs = vs.planned(("mono", italic, name), st, W * WSCALE.get(name, 1.0))
+        cs = vs.planned(("mono", italic, name), st, sw * WSCALE.get(name, 1.0))
         bx0, _, bx1, _ = vs.bounds(cs)
         dx = (CELL - (bx1 - bx0)) / 2 - bx0
         pen = TTGlyphPen(None)
