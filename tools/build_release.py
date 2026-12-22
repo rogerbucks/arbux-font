@@ -21,6 +21,7 @@ from build_static import WEIGHTS, style_name
 
 ROOT, OUT = bv.ROOT, f"{bv.ROOT}/build/release"
 VERSION = f"{bv.VERSION:.3f}"
+REPO = "rogerbucks/arbux-font"
 VARIABLE = [f"{f}{i}[opsz,wght]" for f in ("ArbuxSans", "ArbuxMono") for i in ("", "-Italic")]
 STATIC = [f"{f}-{style_name(w, i)}" for f in ("ArbuxSans", "ArbuxMono") for i in (False, True) for _, w in WEIGHTS]
 STATIC.append("ArbuxMicro-Regular")
@@ -126,7 +127,14 @@ def main(argv=None):
               "For everyday use on Windows choose the TTF fonts, which are sharper at small sizes."))
     pack("WOFF2", web)
     pack("sources", src)
-    open(f"{OUT}/notes.md", "w").write(f"""Arbux Sans, Arbux Mono and Arbux Micro, version {VERSION}.
+    open(f"{OUT}/notes.md", "w").write(f"""An original font family built to be easy to read, on screens, in long text and at any zoom level.
+
+- **Arbux Sans** and **Arbux Mono**, upright and italic, in seven weights that adjust themselves from tiny to large text.
+- **Arbux Micro**, a pixel font for crisp 8px text.
+- Latin, Vietnamese, Greek and Cyrillic, plus arrows, ticks, stars and other symbols.
+- Optional letter shapes for dyslexic readers (`ss01`) and children (`ss02`).
+
+Which file do I need?
 
 | Download | For |
 |---|---|
@@ -135,7 +143,11 @@ def main(argv=None):
 | Arbux-{VERSION}-WOFF2.zip | Websites and web apps |
 | Arbux-{VERSION}-sources.zip | Editing the letter shapes in a font editor |
 
-Licence: SIL Open Font License 1.1.
+**To install:** unzip the TTF file, open the fonts in the `variable` folder and choose Install.
+
+This is an early version, so letter shapes and spacing may still change before 1.0.
+
+Licence: SIL Open Font License 1.1. [See the font in use](https://github.com/{REPO}/tree/v{VERSION}#readme).
 """)
 
 
