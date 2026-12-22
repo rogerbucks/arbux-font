@@ -793,13 +793,13 @@ def g_warning(P):
     w = P.W * wscale("uni26A0", P.W, mono=bool(room)) / 2   # the stroke this symbol is really drawn with (capped)
     g = max(P.xh * 0.08, 0.9 * w)                           # clear gap, as clear() for that stroke
     rd = min(w, 36) * 0.95
-    if room and P.W > 66:
+    if room:                                               # Mono: narrower triangle at every weight
         g *= 0.7; rd *= 0.8                                 # Mono's narrow heavy triangle: a smaller, tighter mark
     sx = min(1.0, (room - P.W) / s) if room else 1.0        # Mono squeezes the triangle to fit the cell
     yd = y0 + w + g * 1.2 + rd                              # dot: a clear gap above the base at every weight
     yb = yd + rd + g + w                                    # stem starts a clear gap above the dot
     # the stem stops where the inside of the triangle is still a clear gap wider than the stem on each side
-    top = y0 + s * 0.88 * (1 - 2 * (2.15 * w + g) / (sx * s)) - w
+    top = y0 + s * 0.88 * (1 - 2 * (2.15 * w + g * 0.5) / (sx * s)) - w   # sides slope away: half a gap is enough
     yt = max(yb + s * (0.05 if room else 0.07), min(yb + s * 0.15, top))
     return [poly(pts), S(s / 2, yt).L(s / 2, yb), Dot(s / 2, yd, rd)]   # mark low, big gap under the tip
 
