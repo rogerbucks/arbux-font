@@ -27,9 +27,9 @@ SYM_CAP = {}         # glyph -> stroke above which it grows only a third as fast
 SYM_RATE = {}        # glyph -> how fast it grows past SYM_CAP, if not a third (0: stops there)
 
 
-def wscale(name, W):
+def wscale(name, W, mono=False):
     """Stroke factor for a glyph at stroke W: WSCALE, and for capped symbols a slower climb past SYM_CAP."""
-    f = WSCALE.get(name, 1.0)
+    f = WSCALE.get(name, 1.0) * (MONO_WSCALE.get(name, 1.0) if mono else 1.0)
     cap = SYM_CAP.get(name)
     if cap and W > cap:
         f *= (cap + (W - cap) * SYM_RATE.get(name, 1 / 3)) / W
@@ -426,12 +426,20 @@ for _n in ["uni%04X" % (0x2460 + i) for i in range(20)] + ["copyright", "registe
                                                            "arrowdblleft", "arrowdblright", "uni21C5", "uni2328", "uni270E",
                                                            "uni2600", "uni263C", "infinity"]:
     SYM_CAP[_n] = 80                     # past Medium, these thicken a third as fast so gaps stay open
-for _i in range(20):
-    WSCALE["uni%04X" % (0x2460 + _i)] = 0.80   # circled numbers: digits are drawn small, so a lighter stroke
-    SYM_CAP["uni%04X" % (0x2460 + _i)] = 66    # and past Regular they thicken only a third as fast
+CIRCLED = {"uni%04X" % (0x2460 + _i): _i + 1 for _i in range(20)}
+MONO_WSCALE = {n: 0.62 for n, k in CIRCLED.items() if k >= 10}   # Mono ⑩–⑳: narrow digits need a clearly thinner stroke
+for _n in CIRCLED:
+    WSCALE[_n] = 0.80                          # circled numbers: digits are drawn small, so a lighter stroke
+    SYM_CAP[_n] = 66; SYM_RATE[_n] = 0.0       # and all twenty stay at Regular's thickness at every weight
+
+
+def circled_stroke(k, mono, W):
+    """Stroke factor the circled number k is drawn with (matches wscale)."""
+    n = "uni%04X" % (0x2460 + k - 1)
+    return wscale(n, W, mono)
 SYM_CAP["registered"] = 66                   # ® has the busiest inside: same slow climb
-for _n in ["uni%04X" % (0x2460 + i) for i in range(9, 20)] + ["uni2600", "uni26A0"]:
-    SYM_RATE[_n] = 0.0                       # ⑩–⑳, ☀, ⚠: no thicker than Regular, or they fill in (worst in Mono)
+for _n in ["uni2600", "uni26A0"]:
+    SYM_RATE[_n] = 0.0                       # ☀, ⚠: no thicker than Regular, or they fill in (worst in Mono)
 WSCALE["uni2501"] = 1.8                  # ━ heavy horizontal: one heavy stroke
 WSCALE["uni275A"] = 1.9                  # ❚ heavy vertical bar
 WSCALE["uni2716"] = 1.6                  # ✖ heavy X

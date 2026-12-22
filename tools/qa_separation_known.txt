@@ -219,14 +219,12 @@ uni2461 Mono 8,11  # sym
 uni2461 MonoItalic 8,11,16  # sym
 uni2462 MonoItalic 8  # sym
 uni2463 MonoItalic 8,11  # sym
-uni2463 Sans 8,11,16  # sym
-uni2463 SansItalic 8,11,16,24  # sym
 uni2464 MonoItalic 8,11  # sym
 uni2465 MonoItalic 8  # sym
 uni2466 Mono 8,11  # sym
 uni2466 MonoItalic 8,11,16  # sym
-uni2467 Mono 8,11,16  # sym
-uni2467 MonoItalic 8,11,16,24,72  # sym
+uni2467 Mono 8,11  # sym
+uni2467 MonoItalic 8,11,16  # sym
 uni2468 MonoItalic 8  # sym
 uni2469 Mono 8,11  # sym
 uni2469 MonoItalic 8,11  # sym
@@ -236,26 +234,22 @@ uni246B Mono 8,11  # sym
 uni246B MonoItalic 8,11,16  # sym
 uni246C Mono 8,11  # sym
 uni246C MonoItalic 8,11  # sym
-uni246D Mono 8,11,16,24,36,72  # sym
+uni246D Mono 8,11,16,24,36  # sym
 uni246D MonoItalic 8,11,16,24,36,72  # sym
 uni246D Sans 8,11,16,24,36  # sym
 uni246D SansItalic 8,11,16,24,36  # sym
 uni246E Mono 8,11  # sym
 uni246E MonoItalic 8,11  # sym
-uni246F Mono 8,11,16,24,36,72  # sym
-uni246F MonoItalic 8,11,16,24,36,72  # sym
+uni246F Mono 8,11,16  # sym
+uni246F MonoItalic 8,11,16  # sym
 uni2470 Mono 8,11  # sym
 uni2470 MonoItalic 8,11,16  # sym
-uni2470 Sans 8,11,16,24,36  # sym
-uni2470 SansItalic 8,11,16,24,36  # sym
-uni2471 Mono 8,11,16,24,36,72  # sym
-uni2471 MonoItalic 8,11,16,24,36,72  # sym
-uni2472 Mono 8,11,16,24,36,72  # sym
-uni2472 MonoItalic 8,11,16,24,36,72  # sym
-uni2472 Sans 11  # sym
-uni2472 SansItalic 8,11,16,24,36,72  # sym
-uni2473 Mono 8,11,16,24,36,72  # sym
-uni2473 MonoItalic 8,11,16,24,36,72  # sym
+uni2471 Mono 8,11,16  # sym
+uni2471 MonoItalic 8,11,16  # sym
+uni2472 Mono 8,11,16  # sym
+uni2472 MonoItalic 8,11,16  # sym
+uni2473 Mono 8,11,16,24  # sym
+uni2473 MonoItalic 8,11,16,24  # sym
 uni25CC Mono 8,11,16,24,36,72  # sym
 uni25CC MonoItalic 8,11,16,24,36,72  # sym
 uni25CC Sans 8,11,16,24,36,72  # sym
@@ -791,33 +785,45 @@ uni27E7 SansItalic 8,11  # sym: symbols review batch 1, still tight here
 uni27E6 Sans 8,11  # sym: symbols review batch 1, still tight here
 uni27E7 Sans 8,11  # sym: symbols review batch 1, still tight here
 sun MonoItalic 11  # sym: symbols review follow-up, still tight here
-uni2460 MonoItalic 11,16  # sym: symbols review follow-up, still tight here
+uni2460 MonoItalic 11  # sym: symbols review follow-up, still tight here
 uni2462 MonoItalic 11  # sym: symbols review follow-up, still tight here
 uni2464 MonoItalic 16  # sym: symbols review follow-up, still tight here
-uni2465 MonoItalic 11,16,24,36,72  # sym: symbols review follow-up, still tight here
-uni2467 MonoItalic 36  # sym: symbols review follow-up, still tight here
-uni2468 MonoItalic 11,16,24,36,72  # sym: symbols review follow-up, still tight here
-uni2469 MonoItalic 16,24,36,72  # sym: symbols review follow-up, still tight here
-uni246A MonoItalic 16,24,36,72  # sym: symbols review follow-up, still tight here
-uni246B MonoItalic 24,36,72  # sym: symbols review follow-up, still tight here
-uni246C MonoItalic 16,24,36,72  # sym: symbols review follow-up, still tight here
-uni246E MonoItalic 16,24,36,72  # sym: symbols review follow-up, still tight here
-uni2470 MonoItalic 24,36,72  # sym: symbols review follow-up, still tight here
+uni2465 MonoItalic 11,16  # sym: symbols review follow-up, still tight here
+uni2468 MonoItalic 11,16  # sym: symbols review follow-up, still tight here
+uni2469 MonoItalic 16  # sym: symbols review follow-up, still tight here
+uni246A MonoItalic 16,24  # sym: symbols review follow-up, still tight here
+uni246B MonoItalic 24  # sym: symbols review follow-up, still tight here
+uni246C MonoItalic 16  # sym: symbols review follow-up, still tight here
+uni246E MonoItalic 16  # sym: symbols review follow-up, still tight here
 uni26A0 MonoItalic 72  # sym: symbols review follow-up, still tight here
 sun Mono 11  # sym: symbols review follow-up, still tight here
-uni2460 Mono 8,11  # sym: symbols review follow-up, still tight here
 uni2464 Mono 8,11  # sym: symbols review follow-up, still tight here
-uni2465 Mono 8,11,16,24,36,72  # sym: symbols review follow-up, still tight here
-uni2467 Mono 24,36,72  # sym: symbols review follow-up, still tight here
-uni2468 Mono 8,11,16,24,36,72  # sym: symbols review follow-up, still tight here
+uni2465 Mono 8,11  # sym: symbols review follow-up, still tight here
+uni2468 Mono 8,11  # sym: symbols review follow-up, still tight here
 uni2469 Mono 16,24,36,72  # sym: symbols review follow-up, still tight here
-uni246A Mono 11,16,24,36,72  # sym: symbols review follow-up, still tight here
-uni246B Mono 16,24,36,72  # sym: symbols review follow-up, still tight here
-uni246C Mono 16,24,36,72  # sym: symbols review follow-up, still tight here
-uni246E Mono 16,24,36,72  # sym: symbols review follow-up, still tight here
-uni2470 Mono 16,24,36,72  # sym: symbols review follow-up, still tight here
+uni246A Mono 11,16,24  # sym: symbols review follow-up, still tight here
+uni246B Mono 16,24  # sym: symbols review follow-up, still tight here
+uni246C Mono 16  # sym: symbols review follow-up, still tight here
+uni246E Mono 16  # sym: symbols review follow-up, still tight here
+uni2470 Mono 16,24  # sym: symbols review follow-up, still tight here
 sun SansItalic 8,11  # sym: symbols review follow-up, still tight here
 uni2600 SansItalic 8  # sym: symbols review follow-up, still tight here
 sun Sans 11  # sym: symbols review follow-up, still tight here
-uni2472 Sans 16,24,36,72  # sym: symbols review follow-up, still tight here
 uni2600 Sans 8,11  # sym: symbols review follow-up, still tight here
+uni2461 MonoItalic 24,36  # sym: circled numbers, tight at small sizes
+uni2462 MonoItalic 16  # sym: circled numbers, tight at small sizes
+uni2463 MonoItalic 16  # sym: circled numbers, tight at small sizes
+uni2466 MonoItalic 24,36  # sym: circled numbers, tight at small sizes
+uni2461 Mono 16,24,36  # sym: circled numbers, tight at small sizes
+uni2462 Mono 8,11,16  # sym: circled numbers, tight at small sizes
+uni2463 Mono 8,11,16  # sym: circled numbers, tight at small sizes
+uni2464 Mono 16  # sym: circled numbers, tight at small sizes
+uni2466 Mono 16,24,36  # sym: circled numbers, tight at small sizes
+uni246A SansItalic 8,11  # sym: circled numbers, tight at small sizes
+uni246B SansItalic 8,11  # sym: circled numbers, tight at small sizes
+uni246D SansItalic 72  # sym: circled numbers, tight at small sizes
+uni2473 SansItalic 11  # sym: circled numbers, tight at small sizes
+uni246A Sans 8,11  # sym: circled numbers, tight at small sizes
+uni246B Sans 8,11  # sym: circled numbers, tight at small sizes
+uni246C Sans 11  # sym: circled numbers, tight at small sizes
+uni246E Sans 11  # sym: circled numbers, tight at small sizes

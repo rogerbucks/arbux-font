@@ -904,22 +904,19 @@ _FIGN = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
 def _circled(n):
     def fn(P):
         import glyphs as g
+        from extras import circled_stroke
         digits = [int(c) for c in str(n)]
         b, t, s = box(P); cy = (t + b) / 2
-        r = s * (0.58 if len(digits) == 1 else 0.66)          # ring larger (was 0.55); ⑩–⑳ larger still
-        sc = 0.50 if len(digits) == 1 else 0.54              # two digits: taller (was 0.40) ...
+        r = s * 0.62                                          # one size and ring for all twenty (was 0.55)
         rx = r
-        room = getattr(P, "mono_room", None)                  # Mono: the ring is an oval that fits the cell
+        room = getattr(P, "mono_room", None)                  # Mono: full height, as wide as the cell allows
         if room:
-            rx = min(r, (room - min(P.W, 66)) / 2)          # sized for Regular, so bold keeps its size
-            if rx < r:                                        # stay round: shrink the whole badge to fit
-                sc *= rx / r; r = rx
+            rx = min(r, (room - min(P.W, 66)) / 2)
         cx = rx
         out = [ring(cx, cy, rx, r, 2.0)]
-        sx = sc if len(digits) == 1 else sc * 0.60           # ... and narrower (was 0.72 of the height)
-        p2 = copy.copy(P); p2.W = P.W * 0.85
-        widths = []
-        parts = []
+        sw = P.W * circled_stroke(n, bool(room), P.W)         # the stroke these digits will be drawn with
+        sc = 0.50 if len(digits) == 1 else 0.48
+        widths, parts = [], []
         for d in digits:
             st, _, _ = g.G[_FIGN[d]][1](P)
             xs = []
@@ -929,13 +926,13 @@ def _circled(n):
                 else:
                     rb = x.p.computeTightBounds(); xs += [rb.left(), rb.right()]
             widths.append((min(xs), max(xs))); parts.append(st)
-        gap = P.nw * (0.10 if len(digits) == 1 else 0.06)
-        inner = 2 * rx - 2 * P.W - 2 * clear(P)                # digits fit inside the ring with a clear gap
+        sx = sc if len(digits) == 1 else sc * 0.66
+        gap = max(P.nw * 0.06, sw + clear(P) * 0.6) if len(digits) > 1 else 0   # digits never touch each other
         nat = sum(w1 - w0 for w0, w1 in widths)
-        if nat * sx + gap * (len(digits) - 1) > inner:
-            gap = max(P.W * 0.9 + clear(P) * 0.5, gap) if len(digits) > 1 else gap
-            sx = max(0.18, (inner - gap * (len(digits) - 1)) / nat)
-        total = sum((w1 - w0) * sx for w0, w1 in widths) + gap * (len(digits) - 1)
+        inner = 2 * rx - 2 * sw - 2 * clear(P)                # centreline room inside the ring, with a clear gap
+        if nat * sx + gap > inner:
+            sx = max(0.15, (inner - gap) / nat)               # narrower digits, same height
+        total = nat * sx + gap
         x = cx - total / 2
         for (w0, w1), st in zip(widths, parts):
             out += xform(st, sx, sc, x - w0 * sx, cy - P.cap * sc / 2)
