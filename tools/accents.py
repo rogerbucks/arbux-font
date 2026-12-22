@@ -58,7 +58,7 @@ def _grow(P, k=1.0):
 def _light(P, strokes, k=0.5):
     """Curled marks (hook above, ogonek) and the stem of ð take only part of the added bold weight, so their curl stays open.
     Regular and lighter unchanged."""
-    w0 = 66 if getattr(P, "mono_room", None) else 72
+    w0 = 72                                            # Regular's stroke (Sans and Mono)
     f = 1 - k * max(0.0, P.W - w0) / P.W
     for st in strokes:
         if isinstance(st, S):
