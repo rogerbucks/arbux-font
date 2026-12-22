@@ -213,7 +213,7 @@ def g_a(P):
 def g_g(P):
     k = m(P); rx = P.nw * 0.52; xs = 2 * rx
     rg = P.nw * 0.48
-    ry = P.xh * 0.33
+    ry = P.xh * 0.33 - 0.55 * max(0.0, P.W - 66)    # heavy strokes: flatter hook, so its end stays clear of the bowl
     st = S(xs, k["X"]).L(xs, k["D"] - P.ov + ry)
     st.arc(xs - rg, k["D"] - P.ov + ry, rg, ry, 0, -158, 2.0, join=False)
     return [st, bowl_left(P, xs, k["X"], k["B"], rx)], "R", "S"
@@ -555,7 +555,8 @@ def g_0(P):
     elif P.zero == "rslash":
         out.append(S(rx - rx * 0.40, P.cap * 0.68).L(rx + rx * 0.40, P.cap * 0.32))
     else:
-        out.append(S(rx - rx * 0.42, P.cap * 0.30).L(rx + rx * 0.42, P.cap * 0.70))
+        e = 1 - grow(P) * 0.009              # heavy: shorter slash, so it stays clear of the ring (else 0 reads as Ø)
+        out.append(S(rx - rx * 0.42 * e, P.cap * (0.5 - 0.20 * e)).L(rx + rx * 0.42 * e, P.cap * (0.5 + 0.20 * e)))
     return out, "R", "R"
 
 
@@ -670,6 +671,17 @@ def pr(P):
     return max(P.w * 1.38, P.xh * 0.05)
 
 
+def clear(P):
+    """Smallest open space between two separate parts of a glyph (dot and stem, accent and letter, two marks).
+    Grows with the stroke, so heavy weights keep their parts apart (tools/qa_separation.py checks it)."""
+    return max(P.xh * 0.08, P.W * 0.45)
+
+
+def grow(P, k=1.0):
+    """Extra room for heavy weights: 0 at Regular (W 66) and lighter, k units per added unit of stroke."""
+    return k * max(0.0, P.W - 66)
+
+
 def pdot(P, x, y):
     return Dot(x, y, pr(P))
 
@@ -706,7 +718,7 @@ def g_semicolon(P):
 @glyph("exclam", 0x21)
 def g_exclam(P):
     k = cm(P); r = pr(P)
-    return [S(0, k["C"]).L(0, P.cap * 0.32), pdot(P, 0, r)], "S", "S"
+    return [S(0, k["C"]).L(0, max(P.cap * 0.32, 2 * r + clear(P) + P.w)), pdot(P, 0, r)], "S", "S"
 
 
 @glyph("question", 0x3F)
@@ -714,7 +726,7 @@ def g_question(P):
     k = cm(P); qw = P.nw * 0.90; cy = P.cap * 0.72; ry = k["C"] + P.ov - cy; r = pr(P)
     s = S(*_se(qw / 2, cy, qw / 2, ry, math.radians(160), P.n))
     s.arc(qw / 2, cy, qw / 2, ry, 160, -70, P.n, join=False)
-    s.L(qw * 0.45, P.cap * 0.32)
+    s.L(qw * 0.45, max(P.cap * 0.32, 2 * r + clear(P) + P.w))
     return [s, pdot(P, qw * 0.45, r)], "O", "O"
 
 

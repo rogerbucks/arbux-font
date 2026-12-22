@@ -94,10 +94,10 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     made = []
     for fam, pat in [("ArbuxSans", "ArbuxSans"), ("ArbuxMono", "ArbuxMono")]:
-        win = family_win([f"{bv.OUT}/{pat}{i}[opsz,wght].ttf" for i in ("", "-Italic")
-                          if os.path.exists(f"{bv.OUT}/{pat}{i}[opsz,wght].ttf")])
+        win = family_win([f"{bv.OUT}/unslimmed/{pat}{i}[opsz,wght].ttf" for i in ("", "-Italic")
+                          if os.path.exists(f"{bv.OUT}/unslimmed/{pat}{i}[opsz,wght].ttf")])
         for italic in (False, True):
-            src = f"{bv.OUT}/{pat}{'-Italic' if italic else ''}[opsz,wght].ttf"
+            src = f"{bv.OUT}/unslimmed/{pat}{'-Italic' if italic else ''}[opsz,wght].ttf"   # simple glyphs: safest for hinting
             if not os.path.exists(src):
                 continue
             for wv, wn in WEIGHTS:

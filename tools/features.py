@@ -6,7 +6,8 @@ character map and reaches them through the GSUB code from gsub_fea().
   ss01  Dyslexia-friendly letters: b d p q are no longer mirror images (d ends in a tail like l,
         q ends in a flick), so they can't be told apart only by direction.
   ss02  Children's / infant forms: single-storey a (the shape taught in handwriting).
-  liga  fi fl (the f's hook runs into the i or l instead of clashing with the dot).
+  dlig  fi fl, opt-in (the f's hook runs into the i or l). Not on by default: in fi the i loses its dot,
+        and Arbux keeps every letter recognisable on its own.
   tnum  Tabular figures (one width) for columns of numbers; pnum restores proportional figures.
   sups subs sinf numr dnom frac   Superior / inferior figures and automatic fractions (1/2 -> ½ style).
   case  Hyphens, dashes, brackets, guillemets and bullets raised to sit centred on capitals.
@@ -144,7 +145,8 @@ def gsub_fea(glyph_names, mono=False):
     single("ss01", SETS["ss01"].items(), "Dyslexia-friendly b d p q")
     single("ss02", SETS["ss02"].items(), "Single-storey a")
     if not mono and {"uniFB01", "uniFB02", "f", "i", "l"} <= have:
-        L += ["feature liga {", "  sub f i by uniFB01;", "  sub f l by uniFB02;", "} liga;"]
+        # opt-in only (dlig): in fi the hook replaces the i's dot, and single letters must stay recognisable
+        L += ["feature dlig {", "  sub f i by uniFB01;", "  sub f l by uniFB02;", "} dlig;"]
     if not mono:
         single("tnum", [(b, a) for a, b in TNUM.items()], None)
         single("pnum", list(TNUM.items()), None)

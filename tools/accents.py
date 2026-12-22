@@ -48,7 +48,11 @@ def _shift(strokes, dx, dy=0):
 # baseline (below); s scales the mark (1 lowercase, smaller for capitals).
 def _gap(P):
     """Space between letter and accent: keeps a fixed minimum so light weights don't crowd."""
-    return P.xh * 0.07 + P.W * 0.45
+    return P.xh * 0.07 + P.W * 0.45 + 0.45 * max(0.0, P.W - 90)   # heavy weights: more room, or marks touch the letter
+
+
+def _grow(P, k=1.0):
+    return g.grow(P, k)
 
 
 def _h(P, s):
@@ -115,7 +119,7 @@ def mk_ring(P, cx, y, s):
 
 
 def mk_hungarumlaut(P, cx, y, s):
-    d = P.nw * 0.13 * s
+    d = max(P.nw * 0.13 * s, 0.6 * (P.W + g.clear(P)))
     return mk_acute(P, cx - d, y, s * 0.85) + mk_acute(P, cx + d, y, s * 0.85)
 
 
@@ -129,7 +133,7 @@ def mk_cedilla(P, cx, y, s):
 def mk_ogonek(P, cx, y, s):
     r = P.nw * 0.16
     st = S(cx, P.w)
-    st.arc(cx - r, P.w, r, r * 1.3, 0, -120, 2.0)
+    st.arc(cx - r, P.w, r, r * 1.3 + _grow(P, 1.6), 0, -120, 2.0)   # heavy: deeper curl, its tip stays off the letter
     return [st]
 
 
@@ -166,7 +170,7 @@ def mk_hookabove(P, cx, y, s):
 
 
 def mk_doublegrave(P, cx, y, s):
-    d = P.nw * 0.13 * s
+    d = max(P.nw * 0.13 * s, 0.6 * (P.W + g.clear(P)))
     return mk_grave(P, cx - d, y, s * 0.85) + mk_grave(P, cx + d, y, s * 0.85)
 
 
@@ -254,30 +258,28 @@ def _make(uv, base, marks, bchar=None):
                 continue
             if prev == 0x302 and mk in VIET_SIDE:
                 a = P.nw * 0.24 * s
-                sx = cx + VIET_SIDE[mk] * (a + P.nw * 0.10 * s)
+                sx = cx + VIET_SIDE[mk] * (a + P.nw * 0.10 * s + _grow(P, 1.3))
                 out += ABOVE[mk](P, sx, top - _h(P, s) - _gap(P) * 0.8 + _h(P, s) * 0.45, s * 0.85)
                 prev = mk
                 continue
             prev = mk
             if mk == 0x30C and ch in CARON_VERT:
-                out += mk_caronvert(P, x1 + P.nw * 0.12 if ch != "L" else x0 + P.capw * 0.30,
+                out += mk_caronvert(P, _grow(P, 2.1 if ch == "t" else 1.1) + (x1 + P.nw * 0.12 if ch != "L" else x0 + P.capw * 0.30),
                                     (P.asc if ch != "L" else P.cap) - P.w, s)
             elif mk in ABOVE:
                 if ch == "g":
                     top = P.xh + _gap(P)
                 out += ABOVE[mk](P, cx, top, s)
-                top += _h(P, s) + _gap(P) * 0.8
+                top += _h(P, s) + _gap(P) * 0.8 + _grow(P, 1.0)     # stacked marks stay apart when heavy
             elif mk == 0x327 and ch in COMMA_BELOW:
                 if ch == "g":   # ģ: turned comma above
                     out += [S(cx - P.nw * 0.03, P.xh + P.W * 0.9).L(cx + P.nw * 0.07, P.xh + P.W * 0.9 + _h(P, 1))]
                 else:
-                    out += mk_commabelow(P, cx, 0, s)
+                    out += _shift(mk_commabelow(P, cx, 0, s), 0, -_grow(P))
             elif mk == 0x327:
                 out += mk_cedilla(P, cx, 0, s)
-            elif mk == 0x326:
-                out += mk_commabelow(P, cx, 0, s)
-            elif mk in (0x323, 0x32D, 0x331, 0x325, 0x330, 0x32E, 0x324):
-                out += BELOW[mk](P, cx, 0, s)
+            elif mk in (0x326, 0x323, 0x32D, 0x331, 0x325, 0x330, 0x32E, 0x324):
+                out += _shift(BELOW[mk](P, cx, 0, s), 0, -_grow(P))   # heavy: drop below-marks clear of the letter
             elif mk == 0x328:
                 out += mk_ogonek(P, x1 - P.w if ch not in "aeiu" else x1 - P.w, 0, s)
             else:

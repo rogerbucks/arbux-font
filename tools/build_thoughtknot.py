@@ -1,7 +1,11 @@
 """Subset builds for ThoughtKnot: the characters its UI uses (docs/thoughtknot-characters.md) plus full
 Western European, Latin Extended-A (pseudo-localisation) and basic Greek and Cyrillic (homoglyph tests).
-Writes fonts/thoughtknot/*.woff2. Run after build_var.py and build_mono.py."""
-import os, subprocess
+Writes fonts/thoughtknot/*.woff2. Run after build_var.py and build_mono.py.
+Keeps only the OpenType features an app UI uses (kerning, dyslexia and single-storey sets,
+figures, capital punctuation), so fraction and superscript glyphs stay out of the bundle."""
+import os, subprocess, tempfile
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "build", "var")
@@ -16,6 +20,7 @@ RANGES = ",".join([
     "U+2302", "U+2328", "U+23F0-23F3", "U+2460-2473", "U+2500-25FF",
     "U+2600-26FF", "U+2700-27BF", "U+2921,U+2922", "U+29C9",
 ])
+WGHT = (400, 700)    # the app only sets regular and bold: dropping the light and heavy ends saves about a quarter
 FILES = ["ArbuxSans[opsz,wght]", "ArbuxSans-Italic[opsz,wght]", "ArbuxMono[opsz,wght]"]
 
 
@@ -23,7 +28,9 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     for f in FILES:
         out = os.path.join(OUT, f.replace("[opsz,wght]", "-ThoughtKnot") + ".woff2")
-        subprocess.run(["pyftsubset", os.path.join(SRC, f + ".ttf"), f"--unicodes={RANGES}", "--layout-features=*",
+        tmp = os.path.join(tempfile.mkdtemp(), "vf.ttf")
+        instantiateVariableFont(TTFont(os.path.join(SRC, f + ".ttf")), {"wght": WGHT}).save(tmp)
+        subprocess.run(["pyftsubset", tmp, f"--unicodes={RANGES}", "--layout-features=kern,ss01,ss02,tnum,pnum,case",
                         "--flavor=woff2", "--name-IDs=*", f"--output-file={out}"], check=True)
         print("thoughtknot:", os.path.basename(out), os.path.getsize(out) // 1024, "KB")
 

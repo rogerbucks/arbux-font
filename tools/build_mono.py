@@ -5,6 +5,7 @@ narrowed by squeezing the skeleton horizontally, so stroke weight stays the same
 forms: slashed zero, and i / j / l with a top-left tab (i also gets a foot) so i, l, 1 and I
 stay distinct in code.
 """
+import math
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import skia
@@ -24,6 +25,7 @@ CELL = 620
 MIN_SIDE = 0.10          # of the cell, each side
 FAMILY = "Arbux Mono"
 FEA = {}
+RAW = {}
 
 
 def mono_forms(name, st, p):
@@ -80,15 +82,25 @@ def master(wght, opsz, italic=False):
     for name, (uni, fn) in G.items():
         st = mono_forms(name, fn(p)[0], p)
         x0, _, x1, _ = _bounds(st)
+        sw = W
         if x1 - x0 > room:
-            st = squeeze(st, room / (x1 - x0), x0)
+            f = room / (x1 - x0)
+            st = squeeze(st, f, x0)
+            # A squeezed glyph keeps its stroke, so its gaps shrink; above Regular, the added weight shrinks with
+            # the squeeze too, or heavy æ œ Ä Ы … fill in (tools/qa_separation.py). Regular and lighter unchanged.
+            base = bv.WGHT[400] + bv.WADD[opsz]
+            if W > base:
+                q = math.ceil(f ** 1.5 * 4) / 4            # in 1/4 steps, so stems and dots stay shared (slim.py)
+                sw = base + (W - base) * q
+                st = [Dot(d.x, d.y, d.r * sw / W) if isinstance(d, Dot) else d for d in st]   # dots slim with it
         if italic:
             st = bv.slant(st, p)
-        cs = vs.planned(("mono", italic, name), st, W * WSCALE.get(name, 1.0))
+        cs = vs.planned(("mono", italic, name), st, sw * WSCALE.get(name, 1.0))
         bx0, _, bx1, _ = vs.bounds(cs)
         dx = (CELL - (bx1 - bx0)) / 2 - bx0
         pen = TTGlyphPen(None)
-        vs.draw(cs, pen, dx=dx)
+        vs.draw(cs, pen, dx=dx, nd=5)                           # unrounded: kept for slim.py
+        RAW.setdefault(italic, {}).setdefault((wght, opsz), {})[name] = (list(pen.points), list(pen.endPts), list(pen.types))
         g = pen.glyph(); g.flags[0] |= 0x40
         glyphs[name] = g
         metrics[name] = (CELL, round(bx0 + dx))
@@ -104,6 +116,8 @@ def master(wght, opsz, italic=False):
     fb.setupGlyf(glyphs)
     for n, g in glyphs.items():
         g.recalcBounds(fb.font["glyf"])
+        if g.numberOfContours:   # side bearing = glyf xMin (control points included), or renderers shift the glyph
+            metrics[n] = (metrics[n][0], g.xMin)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=950, descent=-250)
     fb.setupNameTable({"familyName": FAMILY, "styleName": "Italic" if italic else "Regular",
@@ -131,7 +145,7 @@ def main(italic=False):
         a = AxisDescriptor(); a.tag, a.name, a.minimum, a.default, a.maximum = tag, name, lo, df, hi
         ds.addAxis(a)
     for wg in bv.WGHT:
-        for oz in bv.OPSZ:
+        for oz in (16, 10, 5):        # fixed cell: no display-size spacing master
             s = SourceDescriptor(); s.path = master(wg, oz, italic)
             s.location = {"Weight": wg, "Optical size": oz}
             ds.addSource(s)
@@ -145,9 +159,13 @@ def main(italic=False):
     vf, _, _ = varLib.build(ds)
     bv.add_stat(vf, italic)
     bv.finalize(vf, FAMILY, "Italic" if italic else "Regular")
-    vf.save(base + ".ttf")
-    vf.flavor = "woff2"
-    vf.save(base + ".woff2")
+    os.makedirs(f"{bv.OUT}/unslimmed", exist_ok=True)
+    unslimmed = f"{bv.OUT}/unslimmed/{os.path.basename(base)}.ttf"     # before slimming (static fonts start here)
+    vf.save(unslimmed)
+    import slim
+    size, info = slim.slim(unslimmed, RAW[italic], f"{bv.OUT}/masters/ArbuxMono{'-Italic' if italic else ''}-wght%d-opsz%d.ttf",
+                           base + ".woff2", base + ".ttf")
+    print("slim woff2:", os.path.basename(base) + ".woff2", size // 1024, "KB", info)
     print("mono:", base + ".ttf")
 
 
