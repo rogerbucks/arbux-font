@@ -16,6 +16,7 @@ them is wrong: fix it or ask Roger.
 ✅ **Roger:** a font that makes reading easy and stays readable at many zoom levels.
 
 - **For:** general readers, dyslexic readers, low-vision readers and children, all in one family.
+- **Main target:** a zooming app, where the same text can be tiny or huge.
 - **Used on:** screens first (interfaces and long reading). Print is secondary.
 - **Original:** not based on copyrighted fonts.
 
@@ -86,7 +87,7 @@ them is wrong: fix it or ask Roger.
 
 **Zooming apps** must set the optical size from *text size × zoom*, not text size alone. Use `web/arbux-zoom.js`.
 
-**Tiny text:** ✅ Roger chose a minimum of 6pt (8px) on standard screens for Sans, plus **Arbux Micro**, a pixel font for
+**Tiny text:** ✅ Roger: keep the small-size design, because it will be used later. ✅ Roger also chose a minimum of 6pt (8px) on standard screens for Sans, plus **Arbux Micro**, a pixel font for
 crisp small text. Use Micro at 8px or whole multiples only.
 
 ## 6. Recommended text settings
@@ -114,6 +115,7 @@ crisp small text. Use Micro at 8px or whole multiples only.
 ## 8. Files and use
 
 - ✅ **Roger:** variable TTF, OTF/TTF and WOFF2, under the SIL Open Font License.
+- ✅ **Roger:** the variable fonts come first, because zooming needs them. Single-weight files are a separate, extra output.
 - ✅ **Roger:** make the files smaller and faster in the same formats, with no visible change.
 - 🔄 ✅ **Roger:** optimise the fonts at every major build, using the standard below. A trial cut the four
   main web fonts from 1,396 KB to 678 KB.
@@ -128,8 +130,8 @@ crisp small text. Use Micro at 8px or whole multiples only.
 added in a separate pull request.
 
 In short: remove rounding noise, drop points the curve doesn't need, store repeated shapes once, remove internal names from
-web files, and correct each letter's side spacing. Nothing visible may be lost. In particular, keep the small-size design,
-because Roger chose it.
+web files, and correct each letter's side spacing. Nothing visible may be lost. In particular, never remove the small-size
+design to save space (✅ Roger).
 
 ## 9. What Arbux won't do
 
