@@ -42,7 +42,7 @@ def known():
         for line in open(KNOWN_FILE):
             body = line.partition("#")[0].split()
             if len(body) == 3:
-                out[(body[1], body[0])] = {int(x) for x in body[2].split(",")}
+                out.setdefault((body[1], body[0]), set()).update(int(x) for x in body[2].split(","))
     return out
 
 

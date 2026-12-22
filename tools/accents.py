@@ -270,7 +270,8 @@ def _make(uv, base, marks, bchar=None):
                 if ch == "g":
                     top = P.xh + _gap(P)
                 out += ABOVE[mk](P, cx, top, s)
-                top += _h(P, s) + _gap(P) * 0.8 + _grow(P, 1.0)     # stacked marks stay apart when heavy
+                hm = 2 * max(P.nw * 0.13 * s, P.w * 1.6) if mk == 0x30A else _h(P, s)   # a ring is taller than _h
+                top += hm + _gap(P) * 0.8 + _grow(P, 1.0)     # stacked marks stay apart when heavy
             elif mk == 0x327 and ch in COMMA_BELOW:
                 if ch == "g":   # ģ: turned comma above
                     out += [S(cx - P.nw * 0.03, P.xh + P.W * 0.9).L(cx + P.nw * 0.07, P.xh + P.W * 0.9 + _h(P, 1))]

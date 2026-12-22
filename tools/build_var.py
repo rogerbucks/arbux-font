@@ -39,9 +39,13 @@ WADD = {16: 0, 72: 0, 10: 10, 5: 18}       # small sizes: a little heavier, adde
 # Text shapes with tighter spacing; an avar map holds opsz 16-36 at the Text design, so nothing changes below
 # about 28pt (37px) and the tightening grows gradually to 72px. Only advances and kerning change (no outline
 # deltas), so it adds almost nothing to the file.
-LARGE_TIGHTEN = 0.015                # em removed per glyph at 72px, on top of TIGHTEN
-LARGE_FROM = 36                      # px: spacing starts tightening above this optical size
-LARGE_KERN = {("a", "d"): -14, ("a", "q"): -12, ("a", "g"): -8, ("a", "o"): -6, ("a", "c"): -6, ("a", "e"): -6}
+# Display spacing (Roger 2026-12-22: "Reading" still loose at 27pt and 36pt). Text spacing holds to LARGE_FROM px,
+# tightens to 60% by 36px (27pt) and is full from LARGE_FULL px (36pt) up; avar does the ramp.
+LARGE_TIGHTEN = 0.020                # em removed per glyph when full, on top of TIGHTEN (was 0.015, full only at 72px)
+LARGE_FROM = 24                      # px (18pt): spacing starts tightening above this optical size (was 36)
+LARGE_MID = (36, 0.6)                # px, share of the full amount reached there
+LARGE_FULL = 48                      # px (36pt): full amount from here up
+LARGE_KERN = {("a", "d"): -16, ("a", "q"): -14, ("a", "g"): -9, ("a", "o"): -7, ("a", "c"): -7, ("a", "e"): -7}
 FAMILY = "Arbux Sans"
 
 
@@ -244,11 +248,13 @@ def finalize(font, family, style, ps_family=None):
 
 
 def add_avar(vf):
-    """Hold opsz 16-LARGE_FROM at the Text design; display tightening grows from there to 72."""
+    """Hold opsz 16-LARGE_FROM at the Text design; display tightening ramps in to full at LARGE_FULL."""
     from fontTools.ttLib import newTable
     av = newTable("avar")
-    n = (LARGE_FROM - 16) / (72 - 16)
-    av.segments = {"wght": {-1.0: -1.0, 0.0: 0.0, 1.0: 1.0}, "opsz": {-1.0: -1.0, 0.0: 0.0, n: 0.0, 1.0: 1.0}}
+    nz = lambda px: (px - 16) / (72 - 16)
+    av.segments = {"wght": {-1.0: -1.0, 0.0: 0.0, 1.0: 1.0},
+                   "opsz": {-1.0: -1.0, 0.0: 0.0, nz(LARGE_FROM): 0.0, nz(LARGE_MID[0]): LARGE_MID[1],
+                            nz(LARGE_FULL): 1.0, 1.0: 1.0}}
     vf["avar"] = av
 
 
