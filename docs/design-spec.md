@@ -69,6 +69,7 @@ them is wrong: fix it or ask Roger.
 - ✅ **Roger:** all styles, with a continuous weight range. It runs from 200 to 800.
 - ✅ **Roger:** bold must not look loosely spaced. Bold letters are wider and sit closer together.
 - 💡 **Claude:** watch thin strokes at small sizes, because the default is fairly light.
+- ✅ **Roger, 2026-12-22 (book test, Option 3):** Sans is slightly bolder at every size. Regular looks as the old 440 did (stroke 72, was 66) and Light as the old 240; ExtraBold is unchanged and the weights between follow. Mono keeps its old strokes until Roger decides.
 
 ## 5. Spacing and size
 
@@ -77,7 +78,7 @@ them is wrong: fix it or ask Roger.
 
 | Size on screen | Spacing | Shapes |
 |---|---|---|
-| **10px and below** | Wide and airy | Taller and slightly heavier as text shrinks to 5px |
+| **10px and below** | Wide and airy | Taller and slightly heavier as text shrinks to 5px. In Sans, tall letters (h, d, l) stand taller and small letters a little lower, so h is not read as n (✅ Roger, 2026-12-22, Option 3: x-height 590 and ascender 800 at 5px, 578 and 775 at 10px). Mono unchanged |
 | **10 to 16px** | Tightens gradually, by 2% of the text size per letter | Blend smoothly to normal |
 | **16 to 24px** | Stays at the 16px setting | Normal |
 | **24 to 48px (18 to 36pt)** | Sans tightens gradually, by a further 1.2% per letter at 36px and 2% at 48px | Normal |

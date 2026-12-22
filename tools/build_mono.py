@@ -67,11 +67,11 @@ def squeeze(strokes, sx, x0):
 
 
 def master(wght, opsz, italic=False):
-    W = bv.WGHT[wght] + bv.WADD[opsz]
-    wp = bv.weight_params(bv.WGHT[wght])
-    if "xh" in bv.OPSZ[opsz]:
-        wp["xh"] = bv.OPSZ[opsz]["xh"] + (wp["xh"] - bv.AIRYK["xh"])
-    p = P(**dict(bv.AIRYK, **dict(bv.OPSZ[opsz], **wp), W=W, zero="slash", **(bv.ITALIC if italic else {})))
+    W = bv.MONO_WGHT[wght] + bv.WADD[opsz]
+    wp = bv.weight_params(bv.MONO_WGHT[wght])
+    if "xh" in bv.MONO_OPSZ[opsz]:
+        wp["xh"] = bv.MONO_OPSZ[opsz]["xh"] + (wp["xh"] - bv.AIRYK["xh"])
+    p = P(**dict(bv.AIRYK, **dict(bv.MONO_OPSZ[opsz], **wp), W=W, zero="slash", **(bv.ITALIC if italic else {})))
     room = CELL * (1 - 2 * MIN_SIDE) - W
     glyphs, metrics, cmap = {}, {}, {0x20: "space"}
     nd = TTGlyphPen(None)
@@ -88,7 +88,7 @@ def master(wght, opsz, italic=False):
             st = squeeze(st, f, x0)
             # A squeezed glyph keeps its stroke, so its gaps shrink; above Regular, the added weight shrinks with
             # the squeeze too, or heavy æ œ Ä Ы … fill in (tools/qa_separation.py). Regular and lighter unchanged.
-            base = bv.WGHT[400] + bv.WADD[opsz]
+            base = bv.MONO_WGHT[400] + bv.WADD[opsz]
             if W > base:
                 q = math.ceil(f ** 1.5 * 4) / 4            # in 1/4 steps, so stems and dots stay shared (slim.py)
                 sw = base + (W - base) * q
@@ -96,7 +96,7 @@ def master(wght, opsz, italic=False):
         if italic:
             st = bv.slant(st, p)
         cs = vs.planned(("mono", italic, name), st, sw * WSCALE.get(name, 1.0),
-                        regular=(bv.WGHT[400] + bv.WADD[opsz]) * WSCALE.get(name, 1.0), slant=bv.SLANT if italic else 0)
+                        regular=(bv.MONO_WGHT[400] + bv.WADD[opsz]) * WSCALE.get(name, 1.0), slant=bv.SLANT if italic else 0)
         bx0, _, bx1, _ = vs.bounds(cs)
         dx = (CELL - (bx1 - bx0)) / 2 - bx0
         pen = TTGlyphPen(None)
@@ -145,7 +145,7 @@ def main(italic=False):
     for tag, name, lo, df, hi in [("wght", "Weight", 200, 400, 800), ("opsz", "Optical size", 5, 16, 72)]:
         a = AxisDescriptor(); a.tag, a.name, a.minimum, a.default, a.maximum = tag, name, lo, df, hi
         ds.addAxis(a)
-    for wg in bv.WGHT:
+    for wg in bv.MONO_WGHT:
         for oz in (16, 10, 5):        # fixed cell: no display-size spacing master
             s = SourceDescriptor(); s.path = master(wg, oz, italic)
             s.location = {"Weight": wg, "Optical size": oz}
