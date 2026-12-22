@@ -3,13 +3,13 @@
 The reference for every change to Arbux Sans, Arbux Mono and Arbux Micro. If the fonts and this page disagree, one of
 them is wrong: fix it or ask Roger.
 
-**Last updated:** 22 December 2026, against fonts at commit `2bdc87c`.
+**Last updated:** 22 December 2026, against fonts at commit `9e7c4a0`.
 
 | Label | Meaning |
 |---|---|
 | ✅ **Roger** | Roger decided or asked for it. Only Roger changes it. |
 | 💡 **Claude** | Claude's choice or advice. Roger hasn't confirmed it. |
-| 🔄 **In progress** | Being built now, so not in the fonts at the commit above. |
+| 🔄 **In progress** | Not finished in the fonts at the commit above. |
 
 ## 1. Purpose
 
@@ -32,7 +32,7 @@ them is wrong: fix it or ask Roger.
 | 4 | 🙂 **Warm look** | Rounded and friendly |
 | 5 | 📦 **Small files** | Smaller only if nothing visible changes |
 
-*Example:* joining f and i looks tidy but removes the dot on the i, so clear letters win and the join goes off by default.
+*Example:* joining f and i looks tidy but removes the dot on the i, so clear letters win and the join is off by default.
 
 ## 3. Letter shapes
 
@@ -55,7 +55,7 @@ them is wrong: fix it or ask Roger.
 |---|---|---|
 | `ss01` | d gets a tail and q a flick, so b/d and p/q aren't mirror images | Dyslexic readers |
 | `ss02` | Simpler, single-storey a | Children |
-| 🔄 fi/fl join | Joins f to i or l. On by default in Sans today, moving to off (💡 Claude) | Display text |
+| `dlig` | Joins f to i or l. Sans only. Off by default, so the i keeps its dot (💡 Claude) | Display text |
 
 `ss01` changes shapes only. It doesn't add spacing, although `research.md` says it does.
 
@@ -75,15 +75,16 @@ them is wrong: fix it or ask Roger.
 |---|---|---|
 | **10px and below** | Wide and airy | Taller and slightly heavier as text shrinks to 5px |
 | **10 to 16px** | Tightens gradually, by 2% of the text size per letter | Blend smoothly to normal |
-| **16px and up** | Stays at the 16px setting | Normal |
-| 🔄 **Above 28pt (about 37px)** | Slightly tighter again. ✅ Roger asked; final values pending | Normal |
+| **16 to 36px** | Stays at the 16px setting | Normal |
+| **Above 36px (about 28pt)** | Sans tightens gradually, by a further 1.5% per letter at 72px. ✅ Roger asked; 💡 Claude set the amount. Mono keeps its fixed width | Normal |
 
 - ✅ **Roger:** letters stay wide at every size, with strong kerning (pair-by-pair spacing).
 - ✅ **Roger:** changes with zoom are gradual. Lines may re-wrap gently, never all at once.
 - ✅ **Roger:** no grey bars in place of tiny text.
 - ✅ **Roger:** word spaces are wide enough to separate numbers. Figures and accented letters get extra room.
-- 🔄 ✅ **Roger:** a and d in "Reading" sit slightly closer. This was flagged twice, so check it at large sizes on every release.
-- 🔄 ✅ **Roger approved:** fix a fault that draws many letters slightly too far right. Letters will shift a little at all sizes.
+- ✅ **Roger:** a and d in "Reading" sit slightly closer. The latest change starts above 36px, reaches 1.4% of the text size at
+  72px and applies at every weight. Roger flagged this twice, so check it at large sizes on every release.
+- ✅ **Roger approved:** each letter sits exactly where it was designed to. An earlier fault drew many slightly too far right.
 
 **Zooming apps** must set the optical size from *text size × zoom*, not text size alone. Use `web/arbux-zoom.js`.
 
@@ -117,17 +118,16 @@ crisp small text. Use Micro at 8px or whole multiples only.
 - ✅ **Roger:** variable TTF, OTF/TTF and WOFF2, under the SIL Open Font License.
 - ✅ **Roger:** the variable fonts come first, because zooming needs them. Single-weight files are a separate, extra output.
 - ✅ **Roger:** make the files smaller and faster in the same formats, with no visible change.
-- 🔄 ✅ **Roger:** optimise the fonts at every major build, using the standard below. A trial cut the four
-  main web fonts from 1,396 KB to 678 KB.
+- ✅ **Roger:** optimise the fonts at every major build, using the standard below. The four main web fonts went from
+  1,396 KB to 715 KB: Sans 144, Sans Italic 167, Mono 189 and Mono Italic 214.
 - ✅ **Roger:** in Obsidian, Arbux is **its own theme**, separate from the ThoughtKnot plug-in.
-  This replaces the plan in `thoughtknot-integration.md`, and the note in `obsidian/README.md` that the plug-in
-  carries its own copy of the fonts.
+  Install steps are in `obsidian/README.md`. This replaces the plan in `thoughtknot-integration.md`.
 
 ### Optimisation standard for every major build
 
 ✅ **Roger:** optimise the fonts with each major build. The steps, pass limits and size limits are in
-[`optimisation-standard.md`](optimisation-standard.md), and `tools/qa_optimise.py` checks them. 🔄 Both files are being
-added in a separate pull request.
+[`optimisation-standard.md`](optimisation-standard.md), and `tools/qa_optimise.py` checks them. 🔄 Both files are in
+[pull request 3](https://github.com/rogerbucks/arbux-font/pull/3), not merged yet.
 
 In short: remove rounding noise, drop points the curve doesn't need, store repeated shapes once, remove internal names from
 web files, and correct each letter's side spacing. Nothing visible may be lost. In particular, never remove the small-size
@@ -144,20 +144,32 @@ design to save space (✅ Roger).
 💡 **Claude** chose the pass marks. ✅ **Roger** asked for the test page, for automated checks, and for the
 separate-parts test.
 
-| Check | How | Pass | At `2bdc87c` |
+| Check | How | Pass | At `9e7c4a0` |
 |---|---|---|---|
-| Look-alike letters | `tools/qa_confusables.py`, run on Sans and on Mono | Every pair scores 0.25 or more | ❌ Sans: 3 results below. Mono: 11 below |
-| Separate parts stay separate | Every character at each main size, at the heaviest weight (800). 🔄 Test being built | No gap closes and no enclosed space fills in. Sizes and limits pending | ❌ Roger found the lower loop of bold g touching its upper part, on the left |
+| Look-alike letters | `tools/qa_confusables.py`, run on Sans and on Mono | Every pair scores 0.25 or more | ❌ Sans: 3 results below. Mono: 11 below. Next on the design list |
+| Separate parts stay separate | `tools/qa_separation.py`, run in every full build. Every character in the four variable fonts at weight 800 and 8, 11, 16, 24, 36 and 72px | Nothing joins or fills in, and gaps meet the minimums below | 🟡 No unlisted problems, but 298 characters are listed as known problems |
 | Font standards | Font Bakery `check-universal` | 0 failures | ✅ 0, reported by the build |
-| Spacing by eye | Kerning page, plus "Reading", "Handgloves", "Dvořák" and "1,048" | Roger is happy | 🔄 Changes in progress |
-| Optimisation | `tools/qa_optimise.py` | Meets `optimisation-standard.md` | 🔄 Being added to the build |
+| Spacing by eye | Kerning page, plus "Reading", "Handgloves", "Dvořák" and "1,048" | Roger is happy | ⏳ Waiting for Roger |
+| Optimisation | `tools/qa_optimise.py` | Meets `optimisation-standard.md` | 🔄 Not in the build yet. Mono fails one rule: 17% repeated shapes, limit 15% (design thread's run) |
 | All sizes and styles | Test page, 3pt to 72pt | Roger is happy | ⏳ Waiting for Roger |
 | Symbols in sentences | Symbols next to real words, small and large | Roger is happy | ⏳ Page being made |
 
 The look-alike failures are mostly in the heaviest weight:
 
-- **Sans, at 11px:** a/e and 8/B at weight 800, and the bar | against l at weight 200.
-- **Mono:** a/e, O/0, 8/B, 5/S and I/l at weight 800, I/l at weight 200, and I/1 at weight 400.
+- **Sans, at 11px:** a/e, 2/Z and 8/B at weight 800.
+- **Mono:** a/e, O/0, 8/B and 5/S at weight 800, I/1 at weights 200 and 400, and I/l at weight 200.
+
+**Smallest visible gap, by text size**
+
+| 8px | 11px | 16px | 24px | 36px | 72px |
+|---|---|---|---|---|---|
+| 0.35px | 0.5px | 0.6px | 0.75px | 1px | 1.5px |
+
+**Known problems don't stop a build.** They're listed with reasons in `tools/qa_separation_known.txt`. A listed character is
+skipped at every size and in every font, so a new fault in it would be missed. This matters for g:
+
+- g still joins at 8px in all four fonts, and at 11px in upright Mono, at weight 800.
+- 🔄 💡 **Claude:** list known problems by font and size, so g is still tested everywhere else.
 
 ## 11. Waiting for Roger
 
