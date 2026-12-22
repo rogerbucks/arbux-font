@@ -44,7 +44,7 @@ them is wrong: fix it or ask Roger.
 | The dot on i and j is large and high enough to see when the letter stands alone | ✅ Roger |
 | Full stop, comma, colon, ! and ? have larger dots | ✅ Roger asked for the full stop; Claude matched the rest |
 | Parts that should be separate stay separate, even in the heaviest weight: the holes in a and e stay open, and the lower loop of g stays clear of its upper part | ✅ Roger |
-| ß is open, so it doesn't read as B | ✅ Roger flagged it; Claude redrew it |
+| ß is open, so it doesn't read as B | ✅ Roger approved the redrawn ß |
 | Italic leans about 9° with a few handwritten forms, such as a simpler a. It isn't full cursive | ✅ Roger |
 | Strokes stay even, without strong thick and thin contrast | 💡 Claude |
 | Mono 0 has a slash, for code | 💡 Claude |
@@ -155,7 +155,7 @@ separate-parts test.
 | Spacing by eye | Kerning page, plus "Reading", "Handgloves", "Dvořák" and "1,048" | Roger is happy | ⏳ Waiting for Roger |
 | Optimisation | `tools/qa_optimise.py` | Meets `optimisation-standard.md` | 🔄 Not in the build yet. Mono fails one rule: 17% repeated shapes, limit 15% (design thread's run) |
 | All sizes and styles | Test page, 3pt to 72pt | Roger is happy | ⏳ Waiting for Roger |
-| Symbols in sentences | Symbols next to real words, small and large | Roger is happy | ⏳ [Page ready](https://claude.ai/artifact/RiW9SfiZN4ViVvRMxSb1Tj), waiting for Roger. Fixes proposed for ①–⑳, ⌨, ✎, ☀/☼ and ♥/❤ |
+| Symbols in sentences | Symbols next to real words, small and large | Roger is happy | ⏳ [Page ready](https://claude.ai/artifact/RiW9SfiZN4ViVvRMxSb1Tj), 🔄 symbols that fill in are being redrawn (💡 Claude) |
 
 The look-alike failures are mostly in the heaviest weight:
 
@@ -176,7 +176,7 @@ skipped at every size and in every font, so a new fault in it would be missed. T
 
 ## 11. Waiting for Roger
 
-- Do the symbols and ß look right?
+- Do the redrawn symbols look right? A before and after is coming.
 
 ## Where the exact numbers live
 
