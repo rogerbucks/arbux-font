@@ -245,7 +245,8 @@ def finalize(font, family, style, ps_family=None):
             y0, y1 = min(y0, bp.bounds[1]), max(y1, bp.bounds[3])
     if "fvar" in font:     # other masters can reach further: keep 10% headroom
         y1, y0 = y1 * 1.1, y0 * 1.1
-    os2.usWinAscent = max(os2.usWinAscent, round(y1)); os2.usWinDescent = max(os2.usWinDescent, round(-y0))
+    step = lambda v: int(math.ceil(v / 50.0) * 50)      # whole 50s, so every font of the family gets the same value
+    os2.usWinAscent = max(os2.usWinAscent, step(y1)); os2.usWinDescent = max(os2.usWinDescent, step(-y0))
     font["hhea"].ascent, font["hhea"].descent, font["hhea"].lineGap = os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap
     os2.fsSelection |= 0x80                               # USE_TYPO_METRICS
     if "prep" not in font:
