@@ -2,7 +2,7 @@
 
 Arbux is its own Obsidian theme, separate from the ThoughtKnot plug-in (the plug-in bundles no fonts).
 Both options below carry the full variable fonts: every weight, italics, and automatic optical size.
-Each file is under 1 MB, well inside Obsidian Sync's 5 MB per-file limit (Standard plan).
+Each file is about 1.1 MB, well inside Obsidian Sync's 5 MB per-file limit (Standard plan).
 
 **Theme (Obsidian's default look with Arbux type)**
 1. Copy the `theme/Arbux` folder into your vault's `.obsidian/themes/` folder.

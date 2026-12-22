@@ -5,7 +5,7 @@ for crisp small sizes on Windows / low-DPI screens. Output: TTF, WOFF2 and OTF i
 The OTF is the same design with cubic (CFF) outlines and no hinting, for design and print apps.
 The fonts are independent of each other, so they are built side by side, one per processor.
 """
-import glob, os, sys
+import copy, glob, os, sys
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.ttLib import TTFont
@@ -22,6 +22,7 @@ from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib.removeOverlaps import removeOverlaps
 import build_var as bv
+from qa_separation import raster
 
 
 class _Failed(logging.Handler):
@@ -80,7 +81,19 @@ def fit_win_metrics(font, win):
     font["OS/2"].usWinAscent, font["OS/2"].usWinDescent = win
 
 
+def _ink(font):
+    """Inked pixels of every glyph, to notice shapes that overlap removal damaged."""
+    gs, out = font.getGlyphSet(), {}
+    for n in font.getGlyphOrder():
+        a = raster(gs, n)
+        if a is not None:
+            out[n] = int(a.sum())
+    return out
+
+
 def remove_overlaps(font):
+    before = copy.deepcopy(font["glyf"].glyphs)
+    ink = _ink(font)
     h = _Failed(); log = logging.getLogger("fontTools.ttLib.removeOverlaps"); log.addHandler(h)
     try:
         removeOverlaps(font, ignoreErrors=True)
@@ -89,6 +102,21 @@ def remove_overlaps(font):
     for n in h.names:
         union_by_contour(font, n)
         print("  overlaps removed contour by contour:", n)
+    after = _ink(font)
+    for n in ink:                                          # Skia can also lose part of a shape without saying so
+        off = abs(after.get(n, 0) - ink[n])
+        if n in h.names or off <= 0.1 * ink[n]:            # outline rounding alone moves a few percent
+            continue
+        kept = font["glyf"].glyphs[n]
+        font["glyf"].glyphs[n] = before[n]
+        union_by_contour(font, n)
+        a = raster(font.getGlyphSet(), n)
+        if a is None or abs(int(a.sum()) - ink[n]) >= off:
+            font["glyf"].glyphs[n] = kept
+            print("  WARNING: overlap removal damaged", n)
+        else:
+            print("  part of the shape was lost, redone contour by contour:", n)
+
 
 OUT = f"{bv.OUT}/static"
 WEIGHTS = [(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")]
