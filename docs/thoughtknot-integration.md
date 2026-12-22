@@ -1,6 +1,7 @@
 # Getting Arbux into ThoughtKnot
 
-Status: plan, December 2026. Nothing has changed in ThoughtKnot yet.
+Status: replaced on 22 December 2026. The plug-in will not bundle fonts: Arbux is its own Obsidian theme instead (see
+`obsidian/README.md`), and the ThoughtKnot font subsets were removed. The plan below is kept for its findings.
 
 ## What I found in ThoughtKnot
 

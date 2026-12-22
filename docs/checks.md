@@ -6,7 +6,7 @@ sums up the rest. Make that one required in the repository settings.
 | Check | Runs on a pull request | Blocks |
 |---|---|---|
 | Leaked secrets, code errors | Always | Yes |
-| Build of the four variable fonts | When `tools/`, `fonts/`, `sources/`, `requirements.txt` or `.github/` change | Yes |
+| Build of the four variable fonts | When `tools/`, `fonts/`, `requirements.txt` or `.github/` change | Yes |
 | Gaps and counters in bold (`qa_separation.py`) | Same | Yes, for problems not in `qa_separation_known.txt` |
 | Size, spacing and quality limits (`qa_optimise.py`) | Same | Yes |
 | Font Bakery, Sans and Mono | Same | Yes, on FAIL or ERROR |

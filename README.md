@@ -28,12 +28,20 @@ Tatar, Bashkir, Uzbek, Tajik and Kyrgyz; punctuation, currency, maths, arrows an
 
 Every glyph is drawn as centre-line strokes in `tools/glyphs.py`. `tools/skeleton.py` expands the strokes with
 round caps and joins. One skeleton gives every weight and style, and the design is original from the first line.
-`sources/` holds zipped UFO 3 snapshots of every master (`.ufoz`) with designspace files, for any UFO editor or fontmake.
+
+## Install
+
+Download the TTF zip from [Releases](https://github.com/rogerbucks/arbux-font/releases), once version 1 is out. Releases also carry OTF, web
+fonts and editable UFO sources: see `docs/releases.md`. The web fonts are in `fonts/` too.
+
+## Build
 
 ```sh
 pip install -r requirements.txt
-python3 tools/build_all.py              # every font into build/var, WOFF2 into fonts/, UFO sources into sources/
+python3 tools/build_all.py              # every font into build/var, WOFF2 into fonts/, UFO sources into build/sources/
+python3 tools/build_release.py          # checks the fonts and packs the release zips into build/release/
 python3 tools/make_test_page.py         # specimens/test.html
+python3 tools/make_symbols_page.py build/var "label" build/symbols.html   # every symbol inside a sentence
 python3 tools/qa_confusables.py         # letters that must never look alike
 python3 tools/qa_optimise.py            # size, spacing and quality limits (docs/optimisation-standard.md)
 python3 tools/qa_separation.py          # ExtraBold keeps parts apart and counters open (every glyph, 8-72px); runs in build_all

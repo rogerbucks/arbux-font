@@ -1,5 +1,5 @@
-"""Build every Arbux font in order: Sans (upright + italic), Mono, Micro, static + hinted, ThoughtKnot
-subsets, Obsidian CSS, UFO sources; then copy the WOFF2 files into fonts/.
+"""Build every Arbux font in order: Sans (upright + italic), Mono, Micro, static + hinted,
+Obsidian CSS, UFO sources (build/sources); then copy the WOFF2 files into fonts/.
 After the variable fonts, the separation test runs (tools/qa_separation.py, report in build/qa/separation.txt);
 the build stops if a glyph not in tools/qa_separation_known.txt loses a gap or counter at ExtraBold.
 
@@ -39,8 +39,7 @@ if __name__ == "__main__":
     build_micro.main()
     build_static.main()
     copy_woff2()
-    import build_thoughtknot, build_obsidian
-    build_thoughtknot.main() if hasattr(build_thoughtknot, "main") else None
+    import build_obsidian
     build_obsidian.main() if hasattr(build_obsidian, "main") else None
     if "--no-ufo" not in sys.argv:
         import export_ufo

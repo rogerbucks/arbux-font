@@ -225,6 +225,7 @@ def finalize(font, family, style, ps_family=None):
                 if g in names:
                     t.cmap.setdefault(u, g)
     os2 = font["OS/2"]
+    os2.fsType = 0                                         # installable embedding: the OFL allows it without limits
     os2.recalcCodePageRanges(font)
     os2.recalcUnicodeRanges(font)
     gs = font.getGlyphSet(); y0, y1 = 0, 0

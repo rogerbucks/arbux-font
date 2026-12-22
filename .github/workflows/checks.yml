@@ -60,7 +60,7 @@ jobs:
           fonts=true
           if [ -n "$BASE" ]; then
             changed=$(git diff --name-only "$BASE...HEAD")
-            grep -qE '^(tools/|fonts/|sources/|requirements\.txt|\.github/)' <<<"$changed" || fonts=false
+            grep -qE '^(tools/|fonts/|requirements\.txt|\.github/)' <<<"$changed" || fonts=false
           fi
           echo "fonts=$fonts" | tee -a "$GITHUB_OUTPUT"
 

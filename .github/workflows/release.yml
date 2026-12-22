@@ -1,0 +1,93 @@
+# Builds the downloads for a GitHub release: TTF, OTF, WOFF2 and the editable UFO sources (tools/build_release.py).
+# Pushing a tag such as v0.100 publishes the release. Any other run is a dry run: it builds and checks the same
+# files and keeps them for 7 days on the run's page, but publishes nothing. How to release: docs/releases.md
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths: [.github/workflows/release.yml, tools/build_release.py, tools/build_static.py, tools/export_ufo.py]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PYTHONPATH: tools
+  PIP_CONSTRAINT: ${{ github.workspace }}/.github/constraints.txt
+
+jobs:
+  build:
+    name: Build the release files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            .github/constraints.txt
+      - name: Install the font tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1
+          pip install -q -r requirements.txt
+      - name: Build Sans, Sans Italic, Mono and Mono Italic side by side
+        run: |
+          pids=()
+          for font in build_var:False build_var:True build_mono:False build_mono:True; do
+            python -c "import ${font%:*} as b; b.main(${font#*:})" & pids+=($!)
+          done
+          failed=0
+          for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+          exit $failed
+      - name: Build Micro, the single-weight fonts and the UFO sources
+        run: |
+          python tools/build_micro.py
+          python tools/build_static.py
+          python tools/export_ufo.py
+      - name: Check the letters, sizes and spacing
+        run: |
+          python tools/qa_separation.py
+          python tools/qa_optimise.py
+      - name: Check every font and pack the downloads
+        env:
+          TAG: ${{ github.event_name == 'push' && github.ref_name || '' }}
+        run: |
+          python tools/build_release.py ${TAG:+--tag "$TAG"}
+          cat build/release/notes.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: build/release/
+          retention-days: 7
+
+  publish:
+    name: Publish the release
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: >-
+          gh release create "$TAG" release/*.zip --repo "$GITHUB_REPOSITORY" --verify-tag
+          --title "Arbux ${TAG#v}" --notes-file release/notes.md
