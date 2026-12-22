@@ -34,3 +34,7 @@ uni1E13.ss01 uni1E19 uni1E1F uni1E2E uni1E3D uni1E64 uni1E66 uni1E76 uni1E77 uni
 uni1EA4 uni1EA5 uni1EA5.ss02 uni1EA8 uni1EA9 uni1EA9.ss02 uni1EAA uni1EAE uni1EAF uni1EAF.ss02 uni1EB0 uni1EB1  # other
 uni1EB1.ss02 uni1EB3 uni1EB3.ss02 uni1EB4 uni1EBB uni1EBE uni1EBF uni1EC2 uni1EC3 uni1EC4 uni1ECF uni1ED0  # other
 uni1ED1 uni1ED4 uni1ED5 uni1ED6 uni1EDA uni1EDD uni1EDF uni1EE7 uni1EEB uni1EED uni1EEF uni1EF7  # other
+adieresis adieresis.ss02 aring aring.ss02 aringacute aringacute.ss02 edieresis oe onethird udieresis uni01D6  # mono
+uni01D8 uni01DA uni01DC uni01DF uni01DF.ss02 uni0201 uni0451 uni04D3 uni04D3.ss02 uni04DB uni04E5 uni04ED  # mono
+uni04F4 uni1E27 uni1E29 uni1E73 uni1E7B uni1E8D uni1E99 uni1EAB uni1EAB.ss02 uni1EC5 uni1EEE uni2155 uni2606  # mono
+uniFB02 upsilondieresis upsilondieresistonos  # mono

@@ -5,6 +5,7 @@ narrowed by squeezing the skeleton horizontally, so stroke weight stays the same
 forms: slashed zero, and i / j / l with a top-left tab (i also gets a foot) so i, l, 1 and I
 stay distinct in code.
 """
+import math
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import skia
@@ -89,7 +90,8 @@ def master(wght, opsz, italic=False):
             # the squeeze too, or heavy æ œ Ä Ы … fill in (tools/qa_separation.py). Regular and lighter unchanged.
             base = bv.WGHT[400] + bv.WADD[opsz]
             if W > base:
-                sw = base + (W - base) * f ** 1.5
+                q = math.ceil(f ** 1.5 * 4) / 4            # in 1/4 steps, so stems and dots stay shared (slim.py)
+                sw = base + (W - base) * q
                 st = [Dot(d.x, d.y, d.r * sw / W) if isinstance(d, Dot) else d for d in st]   # dots slim with it
         if italic:
             st = bv.slant(st, p)
