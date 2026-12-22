@@ -1,0 +1,155 @@
+"""Pack the built fonts into the files attached to a GitHub release (.github/workflows/release.yml).
+
+Run after tools/build_all.py. Every font is checked first (names, version, licence, and that each OTF matches its
+TTF); a font that fails stops the release. Output: build/release/
+    Arbux-<version>-TTF.zip      variable and single-weight TrueType fonts, for installing on Mac, Windows and Linux
+    Arbux-<version>-OTF.zip      single-weight OpenType (CFF) fonts, for design and print apps
+    Arbux-<version>-WOFF2.zip    web fonts
+    Arbux-<version>-sources.zip  editable UFO masters and designspace files
+    notes.md                     the release text
+
+    python3 tools/build_release.py                 # pack
+    python3 tools/build_release.py --tag v0.100    # pack, and check that the tag matches the fonts' version
+"""
+import argparse, glob, os, shutil, sys, zipfile
+from multiprocessing import Pool
+sys.path.insert(0, os.path.dirname(__file__))
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.ttLib import TTFont
+import build_var as bv
+from build_static import WEIGHTS, style_name
+
+ROOT, OUT = bv.ROOT, f"{bv.ROOT}/build/release"
+VERSION = f"{bv.VERSION:.3f}"
+REPO = "rogerbucks/arbux-font"
+VARIABLE = [f"{f}{i}[opsz,wght]" for f in ("ArbuxSans", "ArbuxMono") for i in ("", "-Italic")]
+STATIC = [f"{f}-{style_name(w, i)}" for f in ("ArbuxSans", "ArbuxMono") for i in (False, True) for _, w in WEIGHTS]
+STATIC.append("ArbuxMicro-Regular")
+INSTALL = f"""Arbux {VERSION}
+
+{{what}}
+
+Mac:      open a font file and choose Install, or drag the files into Font Book.
+Windows:  select the files, right-click and choose Install.
+
+{{which}}
+
+Licence: SIL Open Font License 1.1, see OFL.txt. Free to use, embed and change, but not to sell on its own.
+https://github.com/rogerbucks/arbux-font
+"""
+
+
+def bounds(font):
+    gs, out = font.getGlyphSet(), {}
+    for u, g in font.getBestCmap().items():
+        bp = BoundsPen(gs); gs[g].draw(bp)
+        out[u] = (gs[g].width, bp.bounds or (0, 0, 0, 0))
+    return out
+
+
+def check(path):
+    """Problems with one font file, as a list of sentences."""
+    f, base, bad = TTFont(path), os.path.basename(path), []
+    name = f["name"].getDebugName
+    ps = base.split("[")[0].rsplit(".", 1)[0]
+    if "[" in base and "-" not in ps:
+        ps += "-Regular"
+    family = {"ArbuxSans": "Arbux Sans", "ArbuxMono": "Arbux Mono", "ArbuxMicro": "Arbux Micro"}[ps.split("-")[0]]
+    want = {3: f"{VERSION};ARBX;{ps}", 5: f"Version {VERSION}", 6: ps, 14: "https://openfontlicense.org"}
+    bad += [f"{base}: name {i} is {name(i)!r}, expected {v!r}" for i, v in want.items() if name(i) != v]
+    if (name(16) or name(1)) != family:
+        bad.append(f"{base}: family is {name(16) or name(1)!r}, expected {family!r}")
+    if "SIL Open Font License, Version 1.1" not in (name(13) or ""):
+        bad.append(f"{base}: licence text is missing")
+    if name(0) != open(f"{ROOT}/OFL.txt").readline().strip():
+        bad.append(f"{base}: copyright differs from OFL.txt")
+    if abs(f["head"].fontRevision - bv.VERSION) > 0.0005:
+        bad.append(f"{base}: revision is {f['head'].fontRevision}")
+    if f["OS/2"].fsType != 0:
+        bad.append(f"{base}: embedding is restricted")
+    if path.endswith(".otf"):
+        if f.sfntVersion != "OTTO" or "glyf" in f:
+            bad.append(f"{base}: not a CFF font")
+        a, b = bounds(f), bounds(TTFont(path[:-4] + ".ttf"))
+        if a.keys() != b.keys():
+            bad.append(f"{base}: characters differ from the TTF")
+        else:
+            off = [u for u in a if a[u][0] != b[u][0] or max(abs(x - y) for x, y in zip(a[u][1], b[u][1])) > 1]
+            if off:
+                bad.append(f"{base}: {len(off)} characters differ from the TTF, such as U+{off[0]:04X}")
+    return bad
+
+
+def pack(kind, files, readme=None):
+    """files: (path on disk, path in the zip). Returns the zip's path."""
+    top = f"Arbux-{VERSION}-{kind}"
+    with zipfile.ZipFile(f"{OUT}/{top}.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        z.write(f"{ROOT}/OFL.txt", f"{top}/OFL.txt")
+        if readme:
+            z.writestr(f"{top}/README.txt", readme)
+        for src, dst in files:
+            z.write(src, f"{top}/{dst}")
+    print(f"release: {top}.zip, {len(files)} files, {os.path.getsize(f'{OUT}/{top}.zip') / 1e6:.1f} MB")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tag", help="the release's git tag, which must be v<version>")
+    a = ap.parse_args(argv)
+    if a.tag and a.tag != f"v{VERSION}":
+        sys.exit(f"tag {a.tag} does not match the fonts' version: set VERSION in tools/build_var.py or tag v{VERSION}")
+    var, st = bv.OUT, f"{bv.OUT}/static"
+    ttf = [(f"{var}/{n}.ttf", f"variable/{n}.ttf") for n in VARIABLE] + [(f"{st}/{n}.ttf", f"static/{n}.ttf") for n in STATIC]
+    otf = [(f"{st}/{n}.otf", f"{n}.otf") for n in STATIC]
+    web = [(s[:-4] + ".woff2", d[:-4] + ".woff2") for s, d in ttf]
+    src = [(p, os.path.relpath(p, f"{ROOT}/build/sources")) for p in
+           sorted(glob.glob(f"{ROOT}/build/sources/**/*", recursive=True)) if os.path.isfile(p)]
+    missing = [s for s, _ in ttf + otf + web if not os.path.exists(s)] + ([] if src else ["build/sources"])
+    if missing:
+        sys.exit("run tools/build_all.py first, missing: " + ", ".join(map(os.path.basename, missing[:5]))
+                 + (f" and {len(missing) - 5} more" if len(missing) > 5 else ""))
+    with Pool() as pool:
+        bad = sum(pool.map(check, [s for s, _ in ttf + otf + web], chunksize=1), [])
+    if bad:
+        sys.exit("\n".join(bad))
+    print(f"release: {len(ttf) + len(otf) + len(web)} fonts passed the name, version, licence and outline checks")
+
+    shutil.rmtree(OUT, ignore_errors=True)
+    os.makedirs(OUT)
+    pack("TTF", ttf, INSTALL.format(
+        what="Arbux Sans and Arbux Mono, plus Arbux Micro, a pixel font for crisp 8px text.",
+        which="Install one folder, not both, because the fonts share the same names:\n"
+              "  variable/  every weight and size in one file per style. Best for current apps.\n"
+              "  static/    one file per weight. For apps that don't support variable fonts. Arbux Micro is here."))
+    pack("OTF", otf, INSTALL.format(
+        what="Single-weight OpenType fonts for design and print apps.",
+        which="Install these or the TTF fonts, not both, because they share the same names.\n"
+              "For everyday use on Windows choose the TTF fonts, which are sharper at small sizes."))
+    pack("WOFF2", web)
+    pack("sources", src)
+    open(f"{OUT}/notes.md", "w").write(f"""An original font family built to be easy to read, on screens, in long text and at any zoom level.
+
+- **Arbux Sans** and **Arbux Mono**, upright and italic, in seven weights that adjust themselves from tiny to large text.
+- **Arbux Micro**, a pixel font for crisp 8px text.
+- Latin, Vietnamese, Greek and Cyrillic, plus arrows, ticks, stars and other symbols.
+- Optional letter shapes for dyslexic readers (`ss01`) and children (`ss02`).
+
+Which file do I need?
+
+| Download | For |
+|---|---|
+| Arbux-{VERSION}-TTF.zip | **Installing on a Mac or Windows PC** |
+| Arbux-{VERSION}-OTF.zip | Design and print apps |
+| Arbux-{VERSION}-WOFF2.zip | Websites and web apps |
+| Arbux-{VERSION}-sources.zip | Editing the letter shapes in a font editor |
+
+**To install:** unzip the TTF file, open the fonts in the `variable` folder and choose Install.
+
+This is an early version, so letter shapes and spacing may still change before 1.0.
+
+Licence: SIL Open Font License 1.1. [See the font in use](https://github.com/{REPO}/tree/v{VERSION}#readme).
+""")
+
+
+if __name__ == "__main__":
+    main()

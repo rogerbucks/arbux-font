@@ -1,15 +1,23 @@
 """Static fonts from the variable fonts: every named weight, upright and italic, Sans and Mono.
 
 Overlaps are removed (static renderers expect it), then each font is hinted with ttfautohint
-for crisp small sizes on Windows / low-DPI screens. Output: TTF + WOFF2 in build/var/static/.
+for crisp small sizes on Windows / low-DPI screens. Output: TTF, WOFF2 and OTF in build/var/static/.
+The OTF is the same design with cubic (CFF) outlines and no hinting, for design and print apps.
+The fonts are independent of each other, so they are built side by side, one per processor.
 """
 import copy, glob, os, sys
+from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont, OverlapMode
 import logging
+import cffsubr
 import ttfautohint
 import pathops
+from fontTools.fontBuilder import FontBuilder
+from fontTools.pens.filterPen import ContourFilterPen
+from fontTools.pens.qu2cuPen import Qu2CuPen
+from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib.removeOverlaps import removeOverlaps
@@ -118,56 +126,93 @@ def style_name(w, italic):
     return (("Italic" if w == "Regular" else w + "Italic") if italic else w)
 
 
+class StartPointPen(ContourFilterPen):
+    """Gives contours made only of curve control points (a TrueType shorthand) a real start point, as cubic needs."""
+
+    def filterContour(self, contour):
+        pts = contour[0][1]
+        if contour[0][0] == "qCurveTo" and pts[-1] is None:
+            (ax, ay), (bx, by) = pts[-2], pts[0]
+            mid = ((ax + bx) / 2, (ay + by) / 2)
+            return [("moveTo", (mid,)), ("qCurveTo", (*pts[:-1], mid)), ("closePath", ())]
+
+
+def save_otf(ttf, path):
+    """The same font with cubic (CFF) outlines, within 0.5/1000 em of the TrueType ones."""
+    f = TTFont(ttf)
+    gs, widths = f.getGlyphSet(), {g: m[0] for g, m in f["hmtx"].metrics.items()}
+    cs = {}
+    for g in f.getGlyphOrder():
+        pen = T2CharStringPen(widths[g], gs)
+        gs[g].draw(StartPointPen(Qu2CuPen(pen, 0.5, all_cubic=True, reverse_direction=True)))
+        cs[g] = pen.getCharString()
+    nm = f["name"].getDebugName
+    for t in ("glyf", "loca", "cvt ", "fpgm", "prep", "gasp"):
+        if t in f:
+            del f[t]
+    f.sfntVersion = "OTTO"
+    f["maxp"].tableVersion = 0x00005000
+    fb = FontBuilder(font=f)
+    fb.setupCFF(nm(6), {"version": nm(5).split()[-1], "FullName": nm(4), "FamilyName": nm(16) or nm(1),
+                        "Weight": nm(17) or nm(2), "Copyright": nm(0)}, cs, {})
+    f["post"].formatType = 3.0                 # glyph names live in the CFF table
+    cffsubr.subroutinize(f)
+    f.save(path)
+
+
+def instance(fam, italic, wv, wn, win):
+    """One named weight: hinted TTF, WOFF2 and unhinted OTF."""
+    ps = f"{fam}-{style_name(wn, italic)}"
+    src = f"{bv.OUT}/unslimmed/{fam}{'-Italic' if italic else ''}[opsz,wght].ttf"   # simple glyphs: safest for hinting
+    st = instantiateVariableFont(TTFont(src), {"wght": wv, "opsz": 16}, overlap=OverlapMode.KEEP_AND_SET_FLAGS,
+                                 updateFontNames=False)
+    remove_overlaps(st)
+    fit_win_metrics(st, win)
+    famname = fam.replace("Arbux", "Arbux ")
+    sty = style_name(wn, italic).replace("Italic", " Italic").strip() if wn != "Regular" or italic else "Regular"
+    rib = wn in ("Regular", "Bold")
+    name = st["name"]
+    fam_legacy = famname if rib else f"{famname} {wn}"
+    sub_legacy = ("Bold " if wn == "Bold" else "") + ("Italic" if italic else ("Regular" if wn != "Bold" else ""))
+    sub_legacy = sub_legacy.strip() or "Regular"
+    for nid, val in [(1, fam_legacy), (2, sub_legacy), (3, f"{bv.VERSION:.3f};ARBX;{ps}"), (4, f"{famname} {sty}"),
+                     (6, ps), (16, famname), (17, sty)]:
+        name.setName(val, nid, 3, 1, 0x409)
+    name.removeNames(nameID=25)
+    st["OS/2"].usWeightClass = wv
+    sel = 0
+    if italic: sel |= 0x01
+    if wn == "Bold": sel |= 0x20
+    if not italic and wn != "Bold": sel |= 0x40      # legacy subfamily is "Regular"
+    st["OS/2"].fsSelection = sel | 0x80
+    st["head"].macStyle = (1 if wn == "Bold" else 0) | (2 if italic else 0)
+    raw = f"{OUT}/{ps}.unhinted.ttf"
+    st.save(raw)
+    save_otf(raw, f"{OUT}/{ps}.otf")
+    out = raw.replace(".unhinted", "")
+    ttfautohint.ttfautohint(in_file=raw, out_file=out, hint_composites=True, default_script="latn", no_info=True)
+    os.remove(raw)
+    f = TTFont(out)
+    f["head"].flags |= 1 << 3          # hinted: force integer ppem (Font Bakery integer_ppem_if_hinted)
+    f.save(out)
+    f.flavor = "woff2"; f.save(out.replace(".ttf", ".woff2"))
+    print("static:", os.path.basename(out), flush=True)
+    return out
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    made = []
-    for fam, pat in [("ArbuxSans", "ArbuxSans"), ("ArbuxMono", "ArbuxMono")]:
-        win = family_win([f"{bv.OUT}/unslimmed/{pat}{i}[opsz,wght].ttf" for i in ("", "-Italic")
-                          if os.path.exists(f"{bv.OUT}/unslimmed/{pat}{i}[opsz,wght].ttf")])
-        for italic in (False, True):
-            src = f"{bv.OUT}/unslimmed/{pat}{'-Italic' if italic else ''}[opsz,wght].ttf"   # simple glyphs: safest for hinting
-            if not os.path.exists(src):
-                continue
-            for wv, wn in WEIGHTS:
-                vf = TTFont(src)
-                st = instantiateVariableFont(vf, {"wght": wv, "opsz": 16}, overlap=OverlapMode.KEEP_AND_SET_FLAGS,
-                                             updateFontNames=False)
-                remove_overlaps(st)
-                fit_win_metrics(st, win)
-                famname = fam.replace("Arbux", "Arbux ")
-                sty = style_name(wn, italic).replace("Italic", " Italic").strip() if wn != "Regular" or italic else "Regular"
-                rib = wn in ("Regular", "Bold")
-                name = st["name"]
-                fam_legacy = famname if rib else f"{famname} {wn}"
-                sub_legacy = ("Bold " if wn == "Bold" else "") + ("Italic" if italic else ("Regular" if wn != "Bold" else ""))
-                sub_legacy = sub_legacy.strip() or "Regular"
-                for nid, val in [(1, fam_legacy), (2, sub_legacy), (4, f"{famname} {sty}"),
-                                 (6, f"{fam}-{style_name(wn, italic)}"), (16, famname), (17, sty)]:
-                    name.setName(val, nid, 3, 1, 0x409)
-                name.removeNames(nameID=25)
-                st["OS/2"].usWeightClass = wv
-                sel = 0
-                if italic: sel |= 0x01
-                if wn == "Bold": sel |= 0x20
-                if not italic and wn != "Bold": sel |= 0x40      # legacy subfamily is "Regular"
-                st["OS/2"].fsSelection = sel | 0x80
-                st["head"].macStyle = (1 if wn == "Bold" else 0) | (2 if italic else 0)
-                raw = f"{OUT}/{fam}-{style_name(wn, italic)}.unhinted.ttf"
-                st.save(raw)
-                out = raw.replace(".unhinted", "")
-                try:
-                    ttfautohint.ttfautohint(in_file=raw, out_file=out, hint_composites=True,
-                                            default_script="latn", no_info=True)
-                    os.remove(raw)
-                except Exception as e:
-                    print("hinting failed for", out, e)
-                    os.replace(raw, out)
-                f = TTFont(out)
-                f["head"].flags |= 1 << 3          # hinted: force integer ppem (Font Bakery integer_ppem_if_hinted)
-                f.save(out)
-                f.flavor = "woff2"; f.save(out.replace(".ttf", ".woff2"))
-                made.append(out)
-                print("static:", os.path.basename(out))
+    jobs = []
+    for fam in ("ArbuxSans", "ArbuxMono"):
+        srcs = {i: f"{bv.OUT}/unslimmed/{fam}{'-Italic' if i else ''}[opsz,wght].ttf" for i in (False, True)}
+        srcs = {i: p for i, p in srcs.items() if os.path.exists(p)}
+        win = family_win(srcs.values())
+        jobs += [(fam, i, wv, wn, win) for i in srcs for wv, wn in WEIGHTS]
+    with Pool() as pool:
+        made = pool.starmap(instance, jobs, chunksize=1)
+    micro = f"{OUT}/ArbuxMicro-Regular"          # from build_micro.py
+    if os.path.exists(micro + ".ttf"):
+        save_otf(micro + ".ttf", micro + ".otf")
     return made
 
 
