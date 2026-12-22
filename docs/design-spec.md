@@ -43,7 +43,7 @@ them is wrong: fix it or ask Roger.
 | Sans 0 is plain and narrow. 8 is two stacked bowls. n has a smooth shoulder | ✅ Roger |
 | The dot on i and j is large and high enough to see when the letter stands alone | ✅ Roger |
 | Full stop, comma, colon, ! and ? have larger dots | ✅ Roger asked for the full stop; Claude matched the rest |
-| Bold keeps the holes in a and e open | ✅ Roger |
+| Parts that should be separate stay separate, even in the heaviest weight: the holes in a and e stay open, and the lower loop of g stays clear of its upper part | ✅ Roger |
 | ß is open, so it doesn't read as B | ✅ Roger flagged it; Claude redrew it |
 | Italic leans about 9° with a few handwritten forms, such as a simpler a. It isn't full cursive | ✅ Roger |
 | Strokes stay even, without strong thick and thin contrast | 💡 Claude |
@@ -141,11 +141,13 @@ design to save space (✅ Roger).
 
 ## 10. Checks before each release
 
-💡 **Claude** chose the pass marks. ✅ **Roger** asked for the test page and for automated checks.
+💡 **Claude** chose the pass marks. ✅ **Roger** asked for the test page, for automated checks, and for the
+separate-parts test.
 
 | Check | How | Pass | At `2bdc87c` |
 |---|---|---|---|
 | Look-alike letters | `tools/qa_confusables.py`, run on Sans and on Mono | Every pair scores 0.25 or more | ❌ Sans: 3 results below. Mono: 11 below |
+| Separate parts stay separate | Every character at each main size, at the heaviest weight (800). 🔄 Test being built | No gap closes and no enclosed space fills in. Sizes and limits pending | ❌ Roger found the lower loop of bold g touching its upper part, on the left |
 | Font standards | Font Bakery `check-universal` | 0 failures | ✅ 0, reported by the build |
 | Spacing by eye | Kerning page, plus "Reading", "Handgloves", "Dvořák" and "1,048" | Roger is happy | 🔄 Changes in progress |
 | Optimisation | `tools/qa_optimise.py` | Meets `optimisation-standard.md` | 🔄 Being added to the build |
