@@ -914,3 +914,5 @@ uni1ED5 Sans 8,24  # squarer bold ends
 uni2460 Sans 72  # squarer bold ends
 uni246A Sans 36,72  # squarer bold ends
 uni29C9 Sans 16  # squarer bold ends
+uni21C5 SansItalic 72  # sym: tight after the squarer bold ends
+uni1EA9.ss02 Sans 16  # sym: tight after the squarer bold ends
