@@ -911,55 +911,55 @@ uni1ED5 Sans 8,24  # squarer bold ends
 uni2460 Sans 72  # squarer bold ends
 uni246A Sans 36,72  # squarer bold ends
 uni29C9 Sans 16  # squarer bold ends
-Iogonek SansItalic 16,24,36,72  # Option 3: tiny hole open in the bolder Regular, closed in ExtraBold as before
-Ohungarumlaut SansItalic 8  # Option 3 small-size shapes: 8px only
-Scedilla SansItalic 8  # Option 3 small-size shapes: 8px only
-eth SansItalic 8,11  # Option 3: tiny hole open in the bolder Regular, closed in ExtraBold as before
-hbar SansItalic 8,11,16,24,36,72  # Option 3: tiny hole open in the bolder Regular, closed in ExtraBold as before
-uni0180 SansItalic 8  # Option 3 small-size shapes: 8px only
-uni0228 SansItalic 8  # Option 3 small-size shapes: 8px only
-uni1E1C SansItalic 8  # Option 3 small-size shapes: 8px only
-uni1EA7 SansItalic 8  # Option 3 small-size shapes: 8px only
-uni1EA7.ss02 SansItalic 8  # Option 3 small-size shapes: 8px only
-uni1EA8 SansItalic 8  # Option 3 small-size shapes: 8px only
-uni1EAF SansItalic 8  # Option 3 small-size shapes: 8px only
-uni1EAF.ss02 SansItalic 8  # Option 3 small-size shapes: 8px only
-uni1EC1 SansItalic 8  # Option 3 small-size shapes: 8px only
-uni1EC2 SansItalic 8  # Option 3 small-size shapes: 8px only
-uni1ED3 SansItalic 8  # Option 3 small-size shapes: 8px only
-uni2139 SansItalic 8  # Option 3 small-size shapes: 8px only
-Ccedilla Sans 8  # Option 3 small-size shapes: 8px only
-Eogonek Sans 16,24,36,72  # Option 3: tiny hole open in the bolder Regular, closed in ExtraBold as before
-Iogonek Sans 16,24,36,72  # Option 3: tiny hole open in the bolder Regular, closed in ExtraBold as before
-Scedilla Sans 8  # Option 3 small-size shapes: 8px only
-ccedilla Sans 8  # Option 3 small-size shapes: 8px only
-cedilla Sans 8  # Option 3 small-size shapes: 8px only
-dcroat Sans 8  # Option 3 small-size shapes: 8px only
-eth Sans 8,11  # Option 3: tiny hole open in the bolder Regular, closed in ExtraBold as before
-hbar Sans 8  # Option 3: tiny hole open in the bolder Regular, closed in ExtraBold as before
-scedilla Sans 8  # Option 3 small-size shapes: 8px only
-uni0162 Sans 8  # Option 3 small-size shapes: 8px only
-uni0163 Sans 8  # Option 3 small-size shapes: 8px only
-uni0180 Sans 8  # Option 3 small-size shapes: 8px only
-uni0228 Sans 8  # Option 3 small-size shapes: 8px only
-uni0229 Sans 8  # Option 3 small-size shapes: 8px only
-uni1E08 Sans 8  # Option 3 small-size shapes: 8px only
-uni1E09 Sans 8  # Option 3 small-size shapes: 8px only
-uni1E10 Sans 8  # Option 3 small-size shapes: 8px only
-uni1E11 Sans 8  # Option 3 small-size shapes: 8px only
-uni1E11.ss01 Sans 8  # Option 3 small-size shapes: 8px only
-uni1E1C Sans 8  # Option 3 small-size shapes: 8px only
-uni1E1D Sans 8  # Option 3 small-size shapes: 8px only
-uni1E28 Sans 8  # Option 3 small-size shapes: 8px only
-uni1E29 Sans 8  # Option 3 small-size shapes: 8px only
-uni1EA3 Sans 16,24,36,72  # Option 3: tiny hole open in the bolder Regular, closed in ExtraBold as before
-uni1EA3.ss02 Sans 16,24,36,72  # Option 3: tiny hole open in the bolder Regular, closed in ExtraBold as before
-uni1EB3 Sans 16,24,36,72  # Option 3: tiny hole open in the bolder Regular, closed in ExtraBold as before
-uni1EB3.ss02 Sans 16,24,36,72  # Option 3: tiny hole open in the bolder Regular, closed in ExtraBold as before
-uni1EBB Sans 16,24,36,72  # Option 3: tiny hole open in the bolder Regular, closed in ExtraBold as before
-uni1ECF Sans 16,24,36,72  # Option 3: tiny hole open in the bolder Regular, closed in ExtraBold as before
-uni1EDF Sans 16,24,36,72  # Option 3: tiny hole open in the bolder Regular, closed in ExtraBold as before
-uni1EE7 Sans 16,24,36,72  # Option 3: tiny hole open in the bolder Regular, closed in ExtraBold as before
-uni1EED Sans 16,24,36,72  # Option 3: tiny hole open in the bolder Regular, closed in ExtraBold as before
-uni1EF7 Sans 16,24,36,72  # Option 3: tiny hole open in the bolder Regular, closed in ExtraBold as before
-uni2139 Sans 8  # Option 3 small-size shapes: 8px only
+dcroat MonoItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
+hbar MonoItalic 11  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
+dcroat Mono 8  # 8px only, already closed before Option 3 (bold accent backlog)
+Iogonek SansItalic 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
+Ohungarumlaut SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
+Scedilla SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
+eth SansItalic 8,11  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
+uni0180 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni0228 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni1E1C SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni1EA7 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni1EA7.ss02 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni1EA8 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni1EAF SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni1EAF.ss02 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni1EC1 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni1EC2 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni1ED3 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni2139 SansItalic 8  # 8px only, already closed before Option 3 (bold accent backlog)
+Ccedilla Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+Eogonek Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
+Iogonek Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
+Scedilla Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+ccedilla Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+cedilla Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+eth Sans 8,11  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
+scedilla Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni0162 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni0163 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni0180 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni0228 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni0229 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni1E08 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni1E09 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni1E10 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni1E11 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni1E11.ss01 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni1E1C Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni1E1D Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni1E28 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni1E29 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)
+uni1EA3 Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
+uni1EA3.ss02 Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
+uni1EB3 Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
+uni1EB3.ss02 Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
+uni1EBB Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
+uni1ECF Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
+uni1EDF Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
+uni1EE7 Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
+uni1EED Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
+uni1EF7 Sans 16,24,36,72  # bold accent hole, already closed before Option 3; to fix: lighter mark stroke in bold
+uni2139 Sans 8  # 8px only, already closed before Option 3 (bold accent backlog)

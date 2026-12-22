@@ -55,6 +55,11 @@ def _grow(P, k=1.0):
     return g.grow(P, k)
 
 
+def _barlift(P):
+    """ħ đ ƀ in Sans bold: the bar rises, so the hole under it stays open (Mono's narrower letters are already clear)."""
+    return 0.0 if getattr(P, "mono_room", None) else _grow(P, 1.3)
+
+
 def _h(P, s):
     return P.xh * 0.20 * s
 
@@ -331,8 +336,8 @@ def o_slash(P, st):
 _register(0xF8, _with("o", o_slash))
 _register(0xD8, _with("O", o_slash))
 _register(0x111, _with("d", lambda P, st: _strike(st, P, _bounds(st)[2] - P.nw * 0.30, _bounds(st)[2] + P.nw * 0.16,
-                                                  P.asc - P.xh * 0.26)))
-_register(0x127, _with("h", lambda P, st: _strike(st, P, -P.nw * 0.16, P.nw * 0.30, P.asc - P.xh * 0.26)))
+                                                  P.asc - P.xh * 0.26 + _barlift(P))))
+_register(0x127, _with("h", lambda P, st: _strike(st, P, -P.nw * 0.16, P.nw * 0.30, P.asc - P.xh * 0.26 + _barlift(P))))
 _register(0x126, _with("H", lambda P, st: _strike(st, P, _bounds(st)[0] - P.nw * 0.14, _bounds(st)[2] + P.nw * 0.14,
                                                   P.cap * 0.76)))
 for uv in (0x110, 0xD0):
