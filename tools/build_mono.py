@@ -104,6 +104,8 @@ def master(wght, opsz, italic=False):
     fb.setupGlyf(glyphs)
     for n, g in glyphs.items():
         g.recalcBounds(fb.font["glyf"])
+        if g.numberOfContours:   # side bearing = glyf xMin (control points included), or renderers shift the glyph
+            metrics[n] = (metrics[n][0], g.xMin)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=950, descent=-250)
     fb.setupNameTable({"familyName": FAMILY, "styleName": "Italic" if italic else "Regular",
