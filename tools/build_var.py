@@ -32,8 +32,16 @@ from extras import WSCALE, wscale
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = f"{ROOT}/build/var"
 TIGHTEN = 0.02                     # em removed per glyph at >= 16px (Roger: D at -2%)
-WGHT = {200: 44, 400: 66, 800: 128}
-OPSZ = {16: {}, 72: {}, 10: dict(xh=CAPTION["xh"], ov=12), 5: dict(xh=MICRO["xh"], asc=MICRO["asc"], desc=MICRO["desc"], ov=14)}
+# Roger 2026-12-22 (book test, Option 3): Sans is slightly bolder at every size. Each master is drawn as the old
+# font looked 40 weight units heavier (Regular = old 440, Light = old 240); ExtraBold stays as it was.
+# Mono keeps the old strokes (MONO_WGHT): Roger's choice named Sans only.
+WGHT = {200: 48, 400: 72, 800: 128}
+MONO_WGHT = {200: 44, 400: 66, 800: 128}
+CORNER_W = 66                      # bold corner size: the old Regular's, so ExtraBold is unchanged
+# Small sizes (Roger 2026-12-22, Option 2 shapes): tall letters (h d l) stand taller and small letters a little
+# lower, so h is not read as n below 16px.
+OPSZ = {16: {}, 72: {}, 10: dict(xh=578, asc=775, ov=12), 5: dict(xh=590, asc=800, desc=MICRO["desc"], ov=14)}
+MONO_OPSZ = {16: {}, 72: {}, 10: dict(xh=CAPTION["xh"], ov=12), 5: dict(xh=MICRO["xh"], asc=MICRO["asc"], desc=MICRO["desc"], ov=14)}   # Mono: unchanged
 WADD = {16: 0, 72: 0, 10: 10, 5: 18}       # small sizes: a little heavier, added (not scaled) so bold stays sane
 # Display sizes (Roger: "slightly tighter on letters above 28pt", and a-d in "Reading"). The 72 master has the
 # Text shapes with tighter spacing; an avar map holds opsz 16-36 at the Text design, so nothing changes below
@@ -74,7 +82,7 @@ SLANT = 9.0                         # degrees
 def reference(W, italic=False):
     """Optical spacing + kerning of the airy Text design at stroke W (the static build)."""
     extra = ITALIC if italic else {}
-    bp.build("B", over=dict(AIRYK, W=W, regular=W_TEXT, **weight_params(W), **extra), tag=f"VarRef{'It' if italic else ''}{round(W)}",
+    bp.build("B", over=dict(AIRYK, W=W, regular=W if W <= WGHT[400] else CORNER_W, **weight_params(W), **extra), tag=f"VarRef{'It' if italic else ''}{round(W)}",
              out=f"{OUT}/ref")
     return dict(metrics=dict(bp.LAST["metrics"]), kerns=dict(bp.LAST["kerns"]), space=bp.LAST["space"])
 
@@ -109,8 +117,9 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
     dxs = {}
     for name, (uni, fn) in G.items():
         st = fn(p)[0]
+        R = (CORNER_W if wght > 400 else WGHT[400]) + WADD[opsz]
         cs = vs.planned(("sans", italic, name), slant(st, p) if italic else st, W * wscale(name, W),
-                        regular=(WGHT[400] + WADD[opsz]) * wscale(name, WGHT[400] + WADD[opsz]), slant=SLANT if italic else 0)
+                        regular=R * wscale(name, R), slant=SLANT if italic else 0)
         xmin, _, xmax, _ = vs.bounds(cs)
         adv0, lsb0, w0 = ref["metrics"][name]
         if name in COMPOSITE:                                  # sit on the base letter, plus its extra air
