@@ -9,6 +9,8 @@ An original, open font family built to be easy to read: on screens, in long text
 | Warm, friendly look | Rounded stroke ends and joins on a humanist skeleton |
 | Works everywhere | Variable TTF, static OTF and TTF, WOFF2 for the web |
 
+**Design spec:** [docs/design-spec.md](docs/design-spec.md) holds the design decisions, spacing rules and release checks.
+
 **Status:** version 0.100, complete character set for review. Test page: `specimens/test.html`.
 
 | Family | What it is |
