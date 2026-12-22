@@ -55,6 +55,17 @@ def _grow(P, k=1.0):
     return g.grow(P, k)
 
 
+def _light(P, strokes, k=0.5):
+    """Curled marks (hook above, ogonek) and the stem of ð take only part of the added bold weight, so their curl stays open.
+    Regular and lighter unchanged."""
+    w0 = 66 if getattr(P, "mono_room", None) else 72
+    f = 1 - k * max(0.0, P.W - w0) / P.W
+    for st in strokes:
+        if isinstance(st, S):
+            st.wf = f
+    return strokes
+
+
 def _barlift(P):
     """ħ đ ƀ in Sans bold: the bar rises, so the hole under it stays open (Mono's narrower letters are already clear)."""
     return 0.0 if getattr(P, "mono_room", None) else _grow(P, 1.3)
@@ -138,7 +149,7 @@ def mk_cedilla(P, cx, y, s):
 def mk_ogonek(P, cx, y, s):
     r = P.nw * 0.16
     st = S(cx, P.w)
-    st.arc(cx - r, P.w, r, r * 1.3 + _grow(P, 1.6), 0, -120, 2.0)   # heavy: deeper curl, its tip stays off the letter
+    st.arc(cx - r, P.w, r, r * 1.3 + _grow(P, 2.6), 0, -120, 2.0)   # heavy: deeper curl, its tip stays off the letter
     return [st]
 
 
@@ -168,9 +179,9 @@ def mk_macronbelow(P, cx, y, s):
 
 def mk_hookabove(P, cx, y, s):
     """Vietnamese hook above: a small question-mark curl."""
-    a = P.nw * 0.12 * s; h = _h(P, s)
+    a = P.nw * 0.16 * s; h = _h(P, s) * 1.25          # larger than a dot-sized curl, so ả never reads as ȧ
     st = S(*_se(cx, y + h * 0.62, a, h * 0.38, math.radians(160), 2.0))
-    st.arc(cx, y + h * 0.62, a, h * 0.38, 160, -80, 2.0, join=False)
+    st.arc(cx, y + h * 0.62, a, h * 0.38, 160, -50, 2.0, join=False)   # open curl (was to -80)
     return [st]
 
 
@@ -263,8 +274,9 @@ def _make(uv, base, marks, bchar=None):
                 continue
             if prev == 0x302 and mk in VIET_SIDE:
                 a = P.nw * 0.24 * s
-                sx = cx + VIET_SIDE[mk] * (a + P.nw * 0.10 * s + _grow(P, 1.3))
-                out += ABOVE[mk](P, sx, top - _h(P, s) - _gap(P) * 0.8 + _h(P, s) * 0.45, s * 0.85)
+                sx = cx + VIET_SIDE[mk] * (a + P.nw * (0.13 if mk == 0x309 else 0.10) * s + _grow(P, 1.3))   # the larger hook sits a little further out
+                mark = ABOVE[mk](P, sx, top - _h(P, s) - _gap(P) * 0.8 + _h(P, s) * 0.45, s * 0.85)
+                out += _light(P, mark, 1.0) if mk == 0x309 else mark
                 prev = mk
                 continue
             prev = mk
@@ -274,7 +286,8 @@ def _make(uv, base, marks, bchar=None):
             elif mk in ABOVE:
                 if ch == "g":
                     top = P.xh + _gap(P)
-                out += ABOVE[mk](P, cx, top, s)
+                mark = ABOVE[mk](P, cx, top, s)
+                out += _light(P, mark, 1.0) if mk == 0x309 else mark
                 hm = 2 * max(P.nw * 0.13 * s, P.w * 1.6) if mk == 0x30A else _h(P, s)   # a ring is taller than _h
                 top += hm + _gap(P) * 0.8 + _grow(P, 1.0)     # stacked marks stay apart when heavy
             elif mk == 0x327 and ch in COMMA_BELOW:
@@ -287,7 +300,7 @@ def _make(uv, base, marks, bchar=None):
             elif mk in (0x326, 0x323, 0x32D, 0x331, 0x325, 0x330, 0x32E, 0x324):
                 out += _shift(BELOW[mk](P, cx, 0, s), 0, -_grow(P))   # heavy: drop below-marks clear of the letter
             elif mk == 0x328:
-                out += mk_ogonek(P, x1 - P.w if ch not in "aeiu" else x1 - P.w, 0, s)
+                out += _light(P, mk_ogonek(P, x1 - P.w if ch not in "aeiu" else x1 - P.w, 0, s), 1.0)
             else:
                 raise KeyError(hex(mk))
         return out, ls, rs
@@ -379,9 +392,10 @@ def g_eth(P):
     st, _, _ = G["o"][1](P)
     x0, y0, x1, y1 = _bounds(st)
     cx = (x0 + x1) / 2
-    stem = S(x1 - P.w, k["cy"]).C(x1 - P.w, P.xh * 0.95, cx + P.nw * 0.15, P.asc * 0.92, cx - P.nw * 0.10, k["A"])
+    stem = S(x1, k["cy"]).C(x1, P.xh * 0.95,   # starts on the bowl's own line, so no bump or trapped sliver inside
+                cx + P.nw * 0.15, P.asc * 0.92, cx - P.nw * 0.10, k["A"])
     bar = S(cx - P.nw * 0.10, P.asc * 0.80).L(x1 + P.nw * 0.04, P.asc * 0.92)
-    return st + [stem, bar], "R", "R"
+    return st + _light(P, [stem, bar], 1.0), "R", "R"
 
 
 def g_eng(P):

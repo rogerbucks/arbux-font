@@ -48,6 +48,7 @@ them is wrong: fix it or ask Roger.
 | Above Regular, stroke ends and outer corners are flat with Regular's corner size, instead of growing rounder, so bold looks less childish. The dots on i and j, full stops and other dots stay round | ✅ Roger chose the corner size; 💡 Claude kept the dots round |
 | Above Regular, the feet and tips of v, w, x, k, A, K and similar are cut level with the line | 💡 Claude |
 | Above Regular, the crossbars of f and t move down as the weight grows, so the bar keeps clear of the hook in bold. Bar ends stay square like the rest of the bold (option B1) | ✅ Roger, 2026-12-22 |
+| Above Regular, curled marks stay light so their curl stays open: the Vietnamese hook above and the ogonek keep Regular's stroke, and the stem of ð takes none of the added weight. The hook above is a little larger and more open at every weight, so ả never reads as ȧ. The bars of ħ đ ƀ rise with the weight | 💡 Claude, 2026-12-22 (Roger's rule: parts stay separate at full bold) |
 | ß is open, so it doesn't read as B | ✅ Roger approved the redrawn ß |
 | Italic leans about 9° with a few handwritten forms, such as a simpler a. It isn't full cursive | ✅ Roger |
 | Strokes stay even, without strong thick and thin contrast | 💡 Claude |

@@ -149,7 +149,7 @@ This is an early version, so letter shapes and spacing may still change before 1
 
 **Known issues**
 
-- In ExtraBold (800), small gaps fill in on some accented letters: the Vietnamese hook above (ả ẳ ẻ ỏ ở ủ ử ỷ), Ę, Į and ð.
+- In ExtraBold (800) at 11px, the small gap above the bowl of ð is very narrow.
 - About 30 more characters lose a small gap in ExtraBold at 8px only.
 
 Licence: SIL Open Font License 1.1. [See the font in use](https://github.com/{REPO}/tree/v{VERSION}#readme).
