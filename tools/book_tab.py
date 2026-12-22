@@ -3,7 +3,7 @@ import base64, html, io, json, os
 import book_text
 
 SIZES = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 42, 48, 60, 72]
-SHOWN = ["today", "taller", "balanced", "bolder"]           # colour slots in the scores chart, in this order
+SHOWN = [o["id"] for o in book_text.OPTIONS][:4]           # colour slots in the scores chart, in this order
 
 
 def trial_faces():
@@ -13,11 +13,11 @@ def trial_faces():
     text += "".join(chr(c) for c in range(32, 127))
     css, ready = "", set()
     for o in book_text.OPTIONS:
-        if "shapes" not in o:
+        if book_text.trial_id(o) != o["id"]:
             continue
         paths = book_text.option_fonts(o)
         if not all(map(os.path.exists, paths)):
-            print(f"{o['name']}: trial fonts not built, left out of the Book tab. Run python3 tools/book_options.py")
+            print(f"{o['name']}: fonts not prepared, left out of the Book tab. Run python3 tools/book_options.py")
             continue
         for path, style in zip(paths, ("normal", "italic")):
             opt = subset.Options(flavor="woff2", layout_features=["*"], notdef_outline=True)
@@ -33,11 +33,12 @@ def trial_faces():
 def options(ready):
     out = []
     for o in book_text.OPTIONS:
-        trial = o.get("fonts") or ("shapes" in o and o["id"]) or None
+        trial = book_text.trial_id(o)
         if trial and trial not in ready:
             continue
         out.append(dict(id=o["id"], name=o["name"], what=o["what"], dw=o["dw"], ls=o["ls"], ws=o["ws"],
-                        fam=f"Arbux {trial}" if trial else None))
+                        fam=f"Arbux {trial}" if trial else None,
+                        small="shapes" in o))
     return out
 
 
@@ -101,7 +102,10 @@ def scores_html():
     small = [k for k in vs[0]["misreads"] if k.startswith("standard-") and int(k[9:]) <= 11]
     read = [k for k in vs[0]["misreads"] if k.startswith("standard-") and int(k[9:]) >= 12]
     own = sorted((v for v in vs if not v["ref"]), key=lambda v: avg(v, tiny + small))
-    best, today = by.get(book_text.RECOMMENDED, own[0]), by["today"]
+    today = by["today"]
+    # an open choice compares today with the recommended option; otherwise the earlier font with today's
+    best = by.get(book_text.RECOMMENDED, today)
+    old = today if best is not today else by.get("before", today)
     f = lambda x: f"{x:.1f}"
     rows = "".join(
         f'<tr{" class=best" if v is best else ""}><th scope="row"><i class="k" style="--c:var(--s{SHOWN.index(v["id"]) + 1 if v["id"] in SHOWN else 0})"></i>'
@@ -117,9 +121,12 @@ def scores_html():
     top = lambda v, k: ", ".join(mix(v, k).split(", ")[:4]) or "none"
     chart = dict(versions=[dict(id=v["id"], name=v["name"], ref=v["ref"], slot=SHOWN.index(v["id"]) + 1 if v["id"] in SHOWN else 0, m=v["misreads"]) for v in vs])
     refs = " and ".join(v["name"] for v in vs if v["ref"])
-    title = f"Recommended: {best['name']}, for small text"
+    if best is not today:
+        title = f"Recommended: {best['name']}, for small text"
+    else:
+        title = "Small text is clearer than before" if avg(today, tiny) < avg(old, tiny) - 1 else "How well today’s font reads"
     return f"""<h2>{title}</h2>
-<p class="lead">Letters misread per 1,000, averaged over tiny text (4 to 6px, sharp screen): <b>{f(avg(today, tiny))} today, {f(avg(best, tiny))} with {best['name']}</b>.
+<p class="lead">Letters misread per 1,000, averaged over tiny text (4 to 6px, sharp screen): <b>{f(avg(old, tiny))} {"today" if old is today else "before"}, {f(avg(best, tiny))} {"today" if best is today else "with " + best["name"]}</b>.
 {html.escape(book_text.RECOMMENDED_WHY)} From 12px up, all versions read well.</p>
 <ul class="what">{what}</ul>
 <h3>Misread letters per 1,000, by text size</h3>
@@ -132,7 +139,7 @@ def scores_html():
 <p class="note"><b>Tiny, Small, Reading:</b> misreads per 1,000 at 4 to 6px (sharp), 8 to 11px and 12 to 16px (standard). <b>Gaps:</b> how much the space between letters varies.
 <b>Colour:</b> how much the darkness varies along a line. <b>Letters:</b> letters per line in a {34}em column. <b>Pages:</b> 900px screens for the book’s prose at 16px. For Gaps and Colour, lower is more even.</p>
 <h3>What gets misread at 5px on a sharp screen</h3>
-<ul class="what"><li><b>Today:</b> {top(today, "sharp-5")}.</li><li><b>{best['name']}:</b> {top(best, "sharp-5")}.</li></ul>
+<ul class="what"><li><b>{old['name']}:</b> {top(old, "sharp-5")}.</li><li><b>{best['name']}:</b> {top(best, "sharp-5")}.</li></ul>
 <details><summary>All the numbers</summary><div class="scroll"><table><thead><tr><th>Version</th>{head}</tr></thead><tbody>{full}</tbody></table></div></details>
 <h3>What these scores can’t show</h3>
 <ul class="what"><li>A text recognition program did the reading, not people. It can’t judge comfort, speed, tiredness or how a dyslexic reader finds the page.</li>
@@ -261,8 +268,8 @@ function draw(){const c=+$('bcmp').value,two=c>=0,vw=$('bvw').value,pt=+$('bsz')
  seg.forEach((b,i)=>{b.setAttribute('aria-checked',i===v);b.tabIndex=i===v?0:-1});
  const o=VERS[v];$('hint').textContent=fam==='Arbux Micro'?(pt%6?'Arbux Micro is only crisp at 6pt and its multiples.':'Arbux Micro, the pixel font.')
   :fam==='system-ui'?'This device’s own font, for comparison.'
-  :fam==='Arbux Mono'&&o.fam?'The options change the letter shapes of Arbux Sans only.'
-  :v&&o.fam&&!o.dw&&px>=16?o.name+' looks the same as Today from 12pt up. Try a smaller size.':o.what+'.';
+  :fam==='Arbux Mono'&&o.fam?'This version changes Arbux Sans only, so Mono looks the same as Today.'
+  :o.small&&px>=16?o.name+' looks the same as Today from 12pt up. Try a smaller size.':o.what+'.';
  $('hint').prepend(pt+'pt is '+(+px.toFixed(1))+'px on screen. ');
  fit()}
 const set=()=>hold(draw);
