@@ -33,3 +33,5 @@ if __name__ == "__main__":
     if "--no-ufo" not in sys.argv:
         import export_ufo
         export_ufo.main()
+    import qa_optimise                      # docs/optimisation-standard.md: a build that breaks it fails
+    sys.exit(1 if qa_optimise.main([]) else 0)

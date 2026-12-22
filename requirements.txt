@@ -7,3 +7,6 @@ fontmake>=3.9
 fontbakery>=0.13
 brotli
 Pillow
+numpy
+scipy
+uharfbuzz>=0.40

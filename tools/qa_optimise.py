@@ -1,0 +1,173 @@
+"""Check the variable fonts against docs/optimisation-standard.md. Exit code 1 if any rule fails.
+
+    python3 tools/qa_optimise.py                      # build/var against build/var/unslimmed
+    python3 tools/qa_optimise.py --dir D --before B   # other folders
+    python3 tools/qa_optimise.py --step 5             # quicker look: compare every 5th character
+
+--dir holds <font>.ttf and <font>.woff2; --before holds the same fonts saved just before slimming.
+"""
+import argparse, os, random, sys
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+import numpy as np
+import uharfbuzz as hb
+from fontTools.ttLib import TTFont
+from scipy.spatial import cKDTree
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Largest allowed WOFF2, in KB (1 KB = 1000 bytes). Raise one only with the reason in the commit message.
+LIMIT_KB = {"ArbuxSans[opsz,wght]": 165, "ArbuxSans-Italic[opsz,wght]": 185,
+            "ArbuxMono[opsz,wght]": 200, "ArbuxMono-Italic[opsz,wght]": 225}
+MAX_REPEATED = 0.15      # share of stored outline pieces that are copies of another one
+MAX_POINTS = 30         # outline points stored per character
+MAX_TINY = 60           # combined weight-and-size changes of 1 unit or less, stored per character
+MAX_SHAPE = 5.0          # largest outline difference before/after slimming, in 1/1000 em
+SETTINGS = [(200, 5), (200, 16), (400, 5), (400, 10), (400, 16), (400, 72), (800, 5), (800, 16), (800, 72), (600, 8), (300, 40)]
+SCALE = 64
+PIECE = 8                # outlines are compared as straight pieces no longer than this
+
+
+def stored(font):
+    """What the font stores: share of repeated outline pieces, outline points per character, and combined
+    weight-and-size changes of 1 unit or less per character (mostly rounding noise)."""
+    glyf, gvar = font["glyf"], font["gvar"].variations
+    pieces, points, tiny = Counter(), 0, 0
+    for name in font.getGlyphOrder():
+        g, start = glyf[name], 0
+        if g.numberOfContours > 0:
+            points += len(g.coordinates)
+            for end in g.endPtsOfContours:
+                pts, on = g.coordinates[start:end + 1], g.flags[start:end + 1]
+                pieces[tuple((x - pts[0][0], y - pts[0][1], f & 1) for (x, y), f in zip(pts, on))] += 1
+                start = end + 1
+        for v in gvar.get(name, []):
+            if len(v.axes) > 1:
+                tiny += sum(d is not None and max(abs(d[0]), abs(d[1])) <= 1 for d in v.coordinates)
+    chars = len(set(font.getBestCmap().values()))
+    return 1 - len(pieces) / sum(pieces.values()), points / chars, tiny / chars
+
+
+def hb_font(path):
+    f = hb.Font(hb.Face(hb.Blob.from_file_path(path)))
+    f.scale = (1000 * SCALE, 1000 * SCALE)
+    return f
+
+
+def outline(font, gid):
+    """The glyph as short straight pieces (starts, ends), drawn by HarfBuzz."""
+    segs, cur, first = [], [None], [None]
+
+    def steps(length, least): return np.linspace(0, 1, max(least, int(np.ceil(length / PIECE))) + 1)[:, None]
+
+    def move(x, y, _): cur[0] = first[0] = np.array([x, y]) / SCALE
+
+    def line(x, y, _):
+        p = np.array([x, y]) / SCALE
+        if (p != cur[0]).any():
+            segs.append(cur[0] + (p - cur[0]) * steps(np.linalg.norm(p - cur[0]), 1))
+        cur[0] = p
+
+    def quad(cx, cy, x, y, _):
+        c, p = np.array([cx, cy]) / SCALE, np.array([x, y]) / SCALE
+        t = steps(np.linalg.norm(c - cur[0]) + np.linalg.norm(p - c), 4)
+        segs.append((1 - t) ** 2 * cur[0] + 2 * t * (1 - t) * c + t * t * p)
+        cur[0] = p
+
+    def close(_): line(*(first[0] * SCALE), None)
+
+    fn = hb.DrawFuncs()
+    fn.set_move_to_func(move); fn.set_line_to_func(line); fn.set_quadratic_to_func(quad); fn.set_close_path_func(close)
+    font.draw_glyph(gid, fn)
+    return (np.concatenate([s[:-1] for s in segs]), np.concatenate([s[1:] for s in segs])) if segs else None
+
+
+def farthest(p, q):
+    """Largest distance from outline p to outline q."""
+    a, d = q[0], q[1] - q[0]
+    _, near = cKDTree(a + d / 2).query(p[0], k=min(12, len(a)))
+    near = near.reshape(len(p[0]), -1)
+    w, d = p[0][:, None] - a[near], d[near]
+    u = np.clip((w * d).sum(-1) / np.maximum((d * d).sum(-1), 1e-12), 0, 1)
+    return np.linalg.norm(w - u[..., None] * d, axis=-1).min(1).max()
+
+
+def compare(before, after, step):
+    """(largest shape difference, its glyph, advance differences, shaping differences)"""
+    names = TTFont(before).getGlyphOrder()
+    a, b = hb_font(before), hb_font(after)
+    chars = sorted(a.face.unicodes)
+    if chars != sorted(b.face.unicodes):
+        return None
+    rnd = random.Random(1)
+    texts = ["".join(map(chr, rnd.choices(chars, k=40))) for _ in range(150)] + ["AVATAR Wave To. 1/2 first flat", "Ёлка Γειά Tạ Việt"]
+    worst, adv, shaped = (0.0, "-"), 0, 0
+    for w, o in SETTINGS:
+        for f in (a, b):
+            f.set_variations({"wght": w, "opsz": o})
+        for gid, name in enumerate(names):
+            adv += a.get_glyph_h_advance(gid) != b.get_glyph_h_advance(gid)
+            if gid % step:
+                continue
+            p, q = outline(a, gid), outline(b, gid)
+            if (p is None) != (q is None):
+                worst = (float("inf"), name)
+            elif p is not None:
+                worst = max(worst, (max(farthest(p, q), farthest(q, p)), f"{name} at wght {w}, opsz {o}"))
+        for i, text in enumerate(texts):
+            runs = []
+            for f in (a, b):
+                buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties()
+                hb.shape(f, buf, {t: i % 2 == 0 for t in ("liga", "dlig", "frac", "ss01", "ss02", "tnum", "sups", "case")})
+                runs.append([(g.codepoint, g.cluster, p.x_advance, p.x_offset, p.y_offset)
+                             for g, p in zip(buf.glyph_infos, buf.glyph_positions)])
+            shaped += runs[0] != runs[1]
+    return worst[0], worst[1], adv, shaped
+
+
+def check(args):
+    base, folder, before, step = args
+    rows, ttf, woff = [], f"{folder}/{base}.ttf", f"{folder}/{base}.woff2"
+    if not (os.path.exists(ttf) and os.path.exists(woff)):
+        return base, [(False, "files", f"{base}.ttf and .woff2 must both exist")]
+    kb = os.path.getsize(woff) / 1000
+    rows.append((kb <= LIMIT_KB[base], "1 size", f"{kb:.0f} KB (limit {LIMIT_KB[base]})"))
+    font = TTFont(woff)
+    glyf, hmtx = font["glyf"], font["hmtx"]
+    off = [n for n in font.getGlyphOrder() if glyf[n].numberOfContours and hmtx[n][1] != glyf[n].xMin]
+    rows.append((not off, "2 side spacing", f"{len(off)} characters off-centre"))
+    rep, points, tiny = stored(font)
+    rows.append((tiny <= MAX_TINY, "3 rounding noise", f"{tiny:.0f} tiny changes per character (limit {MAX_TINY})"))
+    rows.append((points <= MAX_POINTS, "4 outline points", f"{points:.0f} per character (limit {MAX_POINTS})"))
+    rows.append((rep <= MAX_REPEATED, "5 repeated shapes", f"{rep:.0%} (limit {MAX_REPEATED:.0%})"))
+    rows.append((font["post"].formatType == 3, "6 no glyph names in WOFF2", f"post format {font['post'].formatType:g}"))
+    ref = f"{before}/{base}.ttf"
+    if not os.path.exists(ref):
+        rows.append((False, "7 same letters", f"no pre-slimming font at {ref}"))
+    else:
+        r = compare(ref, ttf, step)
+        rows.append((False, "7 same letters", "character sets differ") if r is None else
+                    (r[0] <= MAX_SHAPE and not r[2] and not r[3], "7 same letters",
+                     f"shape {r[0]:.1f}/1000 at most ({r[1]}), {r[2]} width and {r[3]} shaping differences"))
+    return base, rows
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dir", default=f"{ROOT}/build/var")
+    ap.add_argument("--before")
+    ap.add_argument("--step", type=int, default=1)
+    a = ap.parse_args(argv)
+    jobs = [(b, a.dir, a.before or f"{a.dir}/unslimmed", a.step) for b in LIMIT_KB]
+    failed = 0
+    with ProcessPoolExecutor() as pool:
+        for base, rows in pool.map(check, jobs):
+            print(base)
+            for ok, rule, detail in rows:
+                failed += not ok
+                print(f"  {'PASS' if ok else 'FAIL'}  {rule}: {detail}")
+    print("Optimisation standard:", f"{failed} FAILED" if failed else "all passed")
+    return failed
+
+
+if __name__ == "__main__":
+    sys.exit(1 if main() else 0)
