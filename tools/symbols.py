@@ -171,14 +171,18 @@ def g_greater(P):
 
 @sym(0x2264)
 def g_lessequal(P):
-    y = ax(P) + P.xh * 0.08; r = P.nw * 0.34
-    return [S(2 * r, y + r * 0.8).L(0, y).L(2 * r, y - r * 0.8), S(0, y - r * 1.25).L(2 * r, y - r * 1.25)]
+    r = P.nw * 0.34; gap = max(r * 0.55, P.W + clear(P))   # bar never touches the arm (was 0.45 r, joined in bold)
+    y = ax(P) + (gap - r * 0.45) / 2 + P.xh * 0.08
+    yb = y - r * 0.8 - gap
+    return [S(2 * r, y + r * 0.8).L(0, y).L(2 * r, y - r * 0.8), S(0, yb).L(2 * r, yb)]
 
 
 @sym(0x2265)
 def g_greaterequal(P):
-    y = ax(P) + P.xh * 0.08; r = P.nw * 0.34
-    return [S(0, y + r * 0.8).L(2 * r, y).L(0, y - r * 0.8), S(0, y - r * 1.25).L(2 * r, y - r * 1.25)]
+    r = P.nw * 0.34; gap = max(r * 0.55, P.W + clear(P))   # bar never touches the arm (was 0.45 r, joined in bold)
+    y = ax(P) + (gap - r * 0.45) / 2 + P.xh * 0.08
+    yb = y - r * 0.8 - gap
+    return [S(0, y + r * 0.8).L(2 * r, y).L(0, y - r * 0.8), S(0, yb).L(2 * r, yb)]
 
 
 @sym(0x2260)
@@ -262,13 +266,13 @@ def g_bracketright(P):
 
 @sym(0x27E6, "S", "R")
 def g_whitesquarebracketleft(P):
-    w = P.nw * 0.52; t = P.cap * 1.02; b = P.desc * 0.55; d = min(P.W, 80) * 1.75  # longer arms (was 0.40), wider inside
+    w = P.nw * 0.60; t = P.cap * 1.02; b = P.desc * 0.55; d = min(P.W, 80) * 1.75 + P.nw * 0.12  # more room between uprights
     return [S(w, t).L(0, t).L(0, b).L(w, b), S(d, t).L(d, b)]
 
 
 @sym(0x27E7, "R", "S")
 def g_whitesquarebracketright(P):
-    w = P.nw * 0.52; t = P.cap * 1.02; b = P.desc * 0.55; d = w - min(P.W, 80) * 1.75
+    w = P.nw * 0.60; t = P.cap * 1.02; b = P.desc * 0.55; d = w - min(P.W, 80) * 1.75 - P.nw * 0.12
     return [S(0, t).L(w, t).L(w, b).L(0, b), S(d, t).L(d, b)]
 
 
@@ -553,7 +557,8 @@ def _arr(uv, ang, double=False, dashed=False, long=False, heavy=False):
         cx, cy = L / 2, y
         dx, dy = math.cos(a) * L / 2, math.sin(a) * L / 2
         if ang % 90 and not ang % 45:
-            dx, dy = dx * 0.85, dy * 0.85
+            k = 1.19 if double else 1.02                  # longer diagonals; ⤡ ⤢ heads well apart
+            dx, dy = dx * k, dy * k
         x0, y0, x1, y1 = cx - dx, cy - dy, cx + dx, cy + dy
         if dashed:
             out = []
@@ -596,13 +601,17 @@ def g_arrowdblleft(P):
 
 @sym(0x21C4)
 def g_arrowrightoverleft(P):
-    y = ax(P); d = P.xh * 0.17; L = P.nw
+    y = ax(P); L = P.nw; h = P.nw * 0.24
+    d = max(P.xh * 0.20, (h * 0.64 + P.W * 1.5 + clear(P)) / 2)   # head clears the other shaft at every weight
+    if getattr(P, "mono_room", None):
+        d *= 1.15                                          # Mono squeezes the heads wider: a little more room
     return arrow(P, 0, y + d, L, y + d, P.nw * 0.24) + arrow(P, L, y - d, 0, y - d, P.nw * 0.24)
 
 
 @sym(0x21C5)
 def g_arrowupdown(P):
-    y = ax(P); L = P.nw; d = P.nw * 0.22                 # shafts further apart (was 0.18)
+    y = ax(P); L = P.nw; h = P.nw * 0.24
+    d = max(P.nw * 0.26, (h * 0.64 + P.W * 1.5 + clear(P)) / 2)   # head clears the other shaft at every weight
     return arrow(P, L / 2 - d, y - L / 2, L / 2 - d, y + L / 2, P.nw * 0.24) + arrow(P, L / 2 + d, y + L / 2, L / 2 + d, y - L / 2, P.nw * 0.24)
 
 
@@ -689,8 +698,9 @@ def g_dottedcircle(P):
 @sym(0x25D0, "R", "R")
 def g_circlelefthalfblack(P):
     b, t, s = box(P); r = s * 0.42; cy = (t + b) / 2
-    fill = [arc(r, cy, r * f, r * f, 90, 270) for f in (0.8, 0.6, 0.4, 0.2)]
-    return [circle(r, cy, r), S(r, cy + r).L(r, cy - r)] + fill
+    c = r - P.w                                            # black edge sits exactly on the centre line
+    fill = [arc(c, cy, r * f, r * f, 90, 270) for f in (0.8, 0.6, 0.4, 0.2)]
+    return [circle(r, cy, r), S(c, cy + r - P.w).L(c, cy - r + P.w)] + fill
 
 
 @sym(0x2500, "N", "N")
@@ -778,7 +788,8 @@ def g_blackfourpointedstar(P):
 def g_warning(P):
     b, t, s = box(P); s *= 0.98; y0 = b
     pts = [(0, y0), (s, y0), (s / 2, y0 + s * 0.88)]
-    return [poly(pts), S(s / 2, y0 + s * 0.54).L(s / 2, y0 + s * 0.40), Dot(s / 2, y0 + s * 0.24, min(P.w, 36) * 0.9)]
+    m = 0.90 if getattr(P, "mono_room", None) else 1.0  # Mono's narrower triangle: mark sits lower still
+    return [poly(pts), S(s / 2, y0 + s * 0.45 * m).L(s / 2, y0 + s * 0.30 * m), Dot(s / 2, y0 + s * 0.16 * m, min(P.w, 36) * 0.95)]  # lower: more room under the tip
 
 
 @sym(0x2691)
@@ -915,7 +926,7 @@ def _circled(n):
         cx = rx
         out = [ring(cx, cy, rx, r, 2.0)]
         sw = P.W * circled_stroke(n, bool(room), P.W)         # the stroke these digits will be drawn with
-        sc = 0.50 if len(digits) == 1 else 0.48
+        sc = 0.50 if len(digits) == 1 else 0.52
         widths, parts = [], []
         for d in digits:
             st, _, _ = g.G[_FIGN[d]][1](P)
@@ -926,12 +937,14 @@ def _circled(n):
                 else:
                     rb = x.p.computeTightBounds(); xs += [rb.left(), rb.right()]
             widths.append((min(xs), max(xs))); parts.append(st)
-        sx = sc if len(digits) == 1 else sc * 0.66
-        gap = max(P.nw * 0.06, sw + clear(P) * 0.6) if len(digits) > 1 else 0   # digits never touch each other
+        sx = sc if len(digits) == 1 else sc * 0.80              # two digits: less squeezed (was 0.66)
+        gap = max(P.nw * 0.06, sw + clear(P) * 0.9) if len(digits) > 1 else 0   # digits never touch each other
         nat = sum(w1 - w0 for w0, w1 in widths)
         inner = 2 * rx - 2 * sw - 2 * clear(P)                # centreline room inside the ring, with a clear gap
         if nat * sx + gap > inner:
-            sx = max(0.15, (inner - gap) / nat)               # narrower digits, same height
+            sx = max(0.15, (inner - gap) / nat)               # narrower digits...
+            if len(digits) > 1 and sx < sc * 0.72:
+                sc = sx / 0.72                                # ...but never squeezed past 0.72: smaller instead, so 0 stays open
         total = nat * sx + gap
         x = cx - total / 2
         for (w0, w1), st in zip(widths, parts):

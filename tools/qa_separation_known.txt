@@ -916,3 +916,15 @@ uni246A Sans 36,72  # squarer bold ends
 uni29C9 Sans 16  # squarer bold ends
 uni21C5 SansItalic 72  # sym: tight after the squarer bold ends
 uni1EA9.ss02 Sans 16  # sym: tight after the squarer bold ends
+uni2471 MonoItalic 24  # sym: ⑩–⑳ wider digits (Roger: less squished); small digit holes and gaps at small sizes
+uni2473 MonoItalic 36  # sym: ⑩–⑳ wider digits (Roger: less squished); small digit holes and gaps at small sizes
+uni246D Mono 72  # sym: ⑩–⑳ wider digits (Roger: less squished); small digit holes and gaps at small sizes
+uni2473 Mono 36  # sym: ⑩–⑳ wider digits (Roger: less squished); small digit holes and gaps at small sizes
+uni2473 SansItalic 8  # sym: ⑩–⑳ wider digits (Roger: less squished); small digit holes and gaps at small sizes
+uni246C Sans 8  # sym: ⑩–⑳ wider digits (Roger: less squished); small digit holes and gaps at small sizes
+uni246E Sans 8  # sym: ⑩–⑳ wider digits (Roger: less squished); small digit holes and gaps at small sizes
+uni246F Sans 8,11  # sym: ⑩–⑳ wider digits (Roger: less squished); small digit holes and gaps at small sizes
+uni2470 Sans 8,11  # sym: ⑩–⑳ wider digits (Roger: less squished); small digit holes and gaps at small sizes
+uni2471 Sans 8,11  # sym: ⑩–⑳ wider digits (Roger: less squished); small digit holes and gaps at small sizes
+uni2472 Sans 8,11  # sym: ⑩–⑳ wider digits (Roger: less squished); small digit holes and gaps at small sizes
+uni2473 Sans 8,11  # sym: ⑩–⑳ wider digits (Roger: less squished); small digit holes and gaps at small sizes
