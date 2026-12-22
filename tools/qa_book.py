@@ -9,6 +9,7 @@ A machine reader stands in for a person here. It can't measure comfort, reading 
 
     python3 tools/book_options.py                          # first, the other fonts to compare
     python3 tools/qa_book.py                               # writes specimens/book/scores.json (about 10 minutes)
+    python3 tools/qa_book.py --family Mono                 # writes scores-mono.json
     python3 tools/qa_book.py --sample 17 --standard 8,12 --sharp 5 --out /tmp/x.json   # a quick look
     python3 tools/qa_book.py --ref "Inter=/path/Inter.woff2"   # add another font as a yardstick
 
@@ -44,10 +45,10 @@ def pages():
     return out + ([cur] if cur else [])
 
 
-def versions(refs):
+def versions(refs, family):
     v = []
     for o in book_text.OPTIONS:
-        up, it = book_text.option_fonts(o)
+        up, it = book_text.option_fonts(o, family)
         if not os.path.exists(up):
             sys.exit(f"{o['name']} needs its fonts prepared: run python3 tools/book_options.py first")
         v.append(dict(o, font=up, italic=it))
@@ -164,7 +165,7 @@ def gaps(v, size, pairs):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--sample", type=int, default=4, help="read every Nth page"); ap.add_argument("--skip", type=int, default=2, help="start at this page")
-    ap.add_argument("--out", default=f"{book_text.BOOK}/scores.json"); ap.add_argument("--ref", action="append", default=[])
+    ap.add_argument("--family", choices=["Sans", "Mono"], default="Sans"); ap.add_argument("--out"); ap.add_argument("--ref", action="append", default=[])
     ap.add_argument("--options", help="JSON list of options to try instead of book_text.OPTIONS")
     ap.add_argument("--standard", default=",".join(map(str, STANDARD))); ap.add_argument("--sharp", default=",".join(map(str, SHARP)))
     a = ap.parse_args(argv)
@@ -177,7 +178,7 @@ def main(argv=None):
     pairs = collections.Counter(p for t in (normal(" ".join(p)) for p in book) for p in zip(t, t[1:]) if all("a" <= c <= "z" for c in p))
     sizes = [("standard", int(s), 1) for s in a.standard.split(",") if s] + [("sharp", int(s), 2) for s in a.sharp.split(",") if s]
     tmp, result = tempfile.mkdtemp(prefix="book-"), []
-    vs = versions([r.split("=", 1) for r in a.ref])
+    vs = versions([r.split("=", 1) for r in a.ref], a.family)
     try:
         runs = []
         for v in vs:
@@ -219,7 +220,7 @@ def main(argv=None):
                 result.append(r)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    with open(a.out, "w") as f:
+    with open(a.out or f"{book_text.BOOK}/scores{'-mono' if a.family == 'Mono' else ''}.json", "w") as f:
         json.dump(dict(pages=len(pgs), book_pages=len(book), words=sum(len(t.split()) for t in truth), letters=letters, versions=result), f, indent=1, ensure_ascii=False)
 
 
