@@ -24,6 +24,7 @@ from symbols import sym, xform, arc, poly, ax
 
 WSCALE = {}          # glyph -> stroke weight factor (small figures are drawn lighter so they don't look bold)
 SYM_CAP = {}         # glyph -> stroke above which it grows only a third as fast (symbols whose gaps close in bold)
+SYM_RATE = {}        # glyph -> how fast it grows past SYM_CAP, if not a third (0: stops there)
 
 
 def wscale(name, W):
@@ -31,7 +32,7 @@ def wscale(name, W):
     f = WSCALE.get(name, 1.0)
     cap = SYM_CAP.get(name)
     if cap and W > cap:
-        f *= (cap + (W - cap) / 3) / W
+        f *= (cap + (W - cap) * SYM_RATE.get(name, 1 / 3)) / W
     return f
 FIG = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 
@@ -428,6 +429,9 @@ for _n in ["uni%04X" % (0x2460 + i) for i in range(20)] + ["copyright", "registe
 for _i in range(20):
     WSCALE["uni%04X" % (0x2460 + _i)] = 0.80   # circled numbers: digits are drawn small, so a lighter stroke
     SYM_CAP["uni%04X" % (0x2460 + _i)] = 66    # and past Regular they thicken only a third as fast
+SYM_CAP["registered"] = 66                   # ® has the busiest inside: same slow climb
+for _n in ["uni%04X" % (0x2460 + i) for i in range(9, 20)] + ["uni2600", "uni26A0"]:
+    SYM_RATE[_n] = 0.0                       # ⑩–⑳, ☀, ⚠: no thicker than Regular, or they fill in (worst in Mono)
 WSCALE["uni2501"] = 1.8                  # ━ heavy horizontal: one heavy stroke
 WSCALE["uni275A"] = 1.9                  # ❚ heavy vertical bar
 WSCALE["uni2716"] = 1.6                  # ✖ heavy X

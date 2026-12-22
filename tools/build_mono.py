@@ -71,7 +71,7 @@ def master(wght, opsz, italic=False):
     wp = bv.weight_params(bv.WGHT[wght])
     if "xh" in bv.OPSZ[opsz]:
         wp["xh"] = bv.OPSZ[opsz]["xh"] + (wp["xh"] - bv.AIRYK["xh"])
-    p = P(**dict(bv.AIRYK, **dict(bv.OPSZ[opsz], **wp), W=W, zero="slash", **(bv.ITALIC if italic else {})))
+    p = P(**dict(bv.AIRYK, **dict(bv.OPSZ[opsz], **wp), W=W, zero="slash", mono_room=CELL * (1 - 2 * MIN_SIDE), **(bv.ITALIC if italic else {})))
     room = CELL * (1 - 2 * MIN_SIDE) - W
     glyphs, metrics, cmap = {}, {}, {0x20: "space"}
     nd = TTGlyphPen(None)

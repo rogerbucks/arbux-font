@@ -426,7 +426,7 @@ def g_copyright(P):
 
 @sym(0xAE, "R", "R")
 def g_registered(P):
-    r = P.cap * 0.50; cy = P.cap * 0.50; x0 = r * 0.68; t = cy + r * 0.45; b = cy - r * 0.45
+    r = P.cap * 0.54; cy = P.cap * 0.50; x0 = r * 0.68; t = cy + r * 0.45; b = cy - r * 0.45
     return [circle(r, cy, r - P.w)] + _inside(P, r, cy, [S(x0, b).L(x0, t).L(r * 1.05, t).arc(r * 1.05, cy + r * 0.22, r * 0.26, r * 0.23, 90, -90, 2.0)
             .L(x0, cy), S(r * 1.0, cy).L(r * 1.35, b)], r * 0.5)
 
@@ -778,7 +778,7 @@ def g_blackfourpointedstar(P):
 def g_warning(P):
     b, t, s = box(P); s *= 0.98; y0 = b
     pts = [(0, y0), (s, y0), (s / 2, y0 + s * 0.88)]
-    return [poly(pts), S(s / 2, y0 + s * 0.58).L(s / 2, y0 + s * 0.38), Dot(s / 2, y0 + s * 0.20, min(P.w, 40) * 1.0)]
+    return [poly(pts), S(s / 2, y0 + s * 0.54).L(s / 2, y0 + s * 0.40), Dot(s / 2, y0 + s * 0.24, min(P.w, 36) * 0.9)]
 
 
 @sym(0x2691)
@@ -835,11 +835,11 @@ def g_hourglass(P):
 
 
 def _sun(P, rays_out=1.0, solid=False):
-    b, t, s = box(P); cy = (t + b) / 2; r = s * 0.20; cx = s * 0.5
-    out = [circle(cx, cy, r)] + ([Dot(cx, cy, r - 1.5 * P.w)] if solid and r > 1.5 * P.w else [])
+    b, t, s = box(P); cy = (t + b) / 2; r = s * (0.20 if solid else 0.23); cx = s * 0.5   # ☼: a roomier middle
+    out = [circle(cx, cy, r)] + ([Dot(cx, cy, r)] if solid else [])                     # ☀: filled to the ring
     for i in range(8):
-        a = math.radians(i * 45)
-        out.append(S(cx + r * 1.55 * math.cos(a), cy + r * 1.55 * math.sin(a)).L(cx + r * 2.25 * rays_out * math.cos(a), cy + r * 2.25 * rays_out * math.sin(a)))
+        a = math.radians(i * 45); r0 = 1.8 if solid else 1.55     # ☀: rays start further out, clear of the disc
+        out.append(S(cx + r * r0 * math.cos(a), cy + r * r0 * math.sin(a)).L(cx + r * 2.25 * rays_out * math.cos(a), cy + r * 2.25 * rays_out * math.sin(a)))
     return out
 
 
@@ -906,9 +906,16 @@ def _circled(n):
         import glyphs as g
         digits = [int(c) for c in str(n)]
         b, t, s = box(P); cy = (t + b) / 2
-        r = s * (0.58 if len(digits) == 1 else 0.66); cx = r   # ring larger (was 0.55); ⑩–⑳ larger still
-        out = [circle(cx, cy, r)]
+        r = s * (0.58 if len(digits) == 1 else 0.66)          # ring larger (was 0.55); ⑩–⑳ larger still
         sc = 0.50 if len(digits) == 1 else 0.54              # two digits: taller (was 0.40) ...
+        rx = r
+        room = getattr(P, "mono_room", None)                  # Mono: the ring is an oval that fits the cell
+        if room:
+            rx = min(r, (room - min(P.W, 66)) / 2)          # sized for Regular, so bold keeps its size
+            if rx < r:                                        # stay round: shrink the whole badge to fit
+                sc *= rx / r; r = rx
+        cx = rx
+        out = [ring(cx, cy, rx, r, 2.0)]
         sx = sc if len(digits) == 1 else sc * 0.60           # ... and narrower (was 0.72 of the height)
         p2 = copy.copy(P); p2.W = P.W * 0.85
         widths = []
@@ -923,6 +930,11 @@ def _circled(n):
                     rb = x.p.computeTightBounds(); xs += [rb.left(), rb.right()]
             widths.append((min(xs), max(xs))); parts.append(st)
         gap = P.nw * (0.10 if len(digits) == 1 else 0.06)
+        inner = 2 * rx - 2 * P.W - 2 * clear(P)                # digits fit inside the ring with a clear gap
+        nat = sum(w1 - w0 for w0, w1 in widths)
+        if nat * sx + gap * (len(digits) - 1) > inner:
+            gap = max(P.W * 0.9 + clear(P) * 0.5, gap) if len(digits) > 1 else gap
+            sx = max(0.18, (inner - gap * (len(digits) - 1)) / nat)
         total = sum((w1 - w0) * sx for w0, w1 in widths) + gap * (len(digits) - 1)
         x = cx - total / 2
         for (w0, w1), st in zip(widths, parts):
