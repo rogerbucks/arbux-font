@@ -82,7 +82,7 @@ them is wrong: fix it or ask Roger.
 - ✅ **Roger:** no grey bars in place of tiny text.
 - ✅ **Roger:** word spaces are wide enough to separate numbers. Figures and accented letters get extra room.
 - 🔄 ✅ **Roger:** a and d in "Reading" sit slightly closer. This was flagged twice, so check it at large sizes on every release.
-- 🔄 💡 **Claude:** fix a fault that draws many letters slightly too far right. Letters will shift a little at all sizes.
+- 🔄 ✅ **Roger approved:** fix a fault that draws many letters slightly too far right. Letters will shift a little at all sizes.
 
 **Zooming apps** must set the optical size from *text size × zoom*, not text size alone. Use `web/arbux-zoom.js`.
 
@@ -115,10 +115,41 @@ crisp small text. Use Micro at 8px or whole multiples only.
 
 - ✅ **Roger:** variable TTF, OTF/TTF and WOFF2, under the SIL Open Font License.
 - ✅ **Roger:** make the files smaller and faster in the same formats, with no visible change.
-- 🔄 💡 **Claude:** a slimming step cut the four main web fonts from 1,396 KB to 678 KB in a trial.
+- 🔄 ✅ **Roger:** optimise the fonts at every major build, using the standard below.
 - ✅ **Roger:** in Obsidian, Arbux is **its own theme**, separate from the ThoughtKnot plug-in.
   This replaces the plan in `thoughtknot-integration.md`, and the note in `obsidian/README.md` that the plug-in
   carries its own copy of the fonts.
+
+### Optimisation standard for every major build
+
+✅ **Roger:** run these steps with each major build. 💡 **Claude** set the pass limits, and reads "major build" as any build
+that replaces the files in `fonts/`. 🔄 The steps are being added to the build script now.
+
+| Step | What it does | Sans in the trial |
+|---|---|---|
+| 1. Remove rounding noise | Drops tiny weight and size changes that nobody can see | 324 → 246 KB |
+| 2. Drop implied points | Leaves out points the curve already passes through | 223 KB |
+| 3. Reuse repeated shapes | Stores each shape once, so é reuses e | about 143 KB |
+| 4. Remove glyph names | Web files only. Desktop TTFs keep them | about 140 KB |
+| 5. Correct side spacing | Puts each letter where it was designed to sit | No size change |
+
+Compare the slimmed fonts with the same build before slimming. All of these must pass:
+
+| Check | Pass limit | Trial result |
+|---|---|---|
+| Characters and features | None lost | None lost |
+| Letter widths and kerning | No differences | No differences |
+| Letter shapes, after allowing for step 5 | At most 4/1000 of the text size (0.07px at 16px) | 4/1000 at worst |
+| Font Bakery on the slimmed files | 0 failures | Not run yet |
+| File size | Record all four main fonts below. Explain any growth over 5% | See below |
+
+| WOFF2 size | Sans | Sans Italic | Mono | Mono Italic | Total |
+|---|---|---|---|---|---|
+| Before, at `2bdc87c` | 324 KB | 354 KB | 341 KB | 377 KB | 1,396 KB |
+| Trial | 140 KB | 161 KB | 177 KB | 200 KB | 678 KB |
+
+If a check fails, ship the unslimmed fonts with step 5 only. Don't remove the small-size design to save space: Roger chose it.
+Safari and Mac and Windows apps haven't been tested with slimmed fonts yet.
 
 ## 9. What Arbux won't do
 
@@ -135,6 +166,7 @@ crisp small text. Use Micro at 8px or whole multiples only.
 | Look-alike letters | `tools/qa_confusables.py`, run on Sans and on Mono | Every pair scores 0.25 or more | ❌ Sans: 3 results below. Mono: 11 below |
 | Font standards | Font Bakery `check-universal` | 0 failures | ✅ 0, reported by the build |
 | Spacing by eye | Kerning page, plus "Reading", "Handgloves", "Dvořák" and "1,048" | Roger is happy | 🔄 Changes in progress |
+| Optimisation | Section 8 standard | Every limit met | 🔄 Being added to the build |
 | All sizes and styles | Test page, 3pt to 72pt | Roger is happy | ⏳ Waiting for Roger |
 | Symbols in sentences | Symbols next to real words, small and large | Roger is happy | ⏳ Page being made |
 
