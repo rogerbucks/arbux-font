@@ -360,30 +360,44 @@ def _cap(p, t, w, r, kind, other, option, tan):
         half = math.sqrt(max(0.0, (1 + v[0] * d[0] + v[1] * d[1]) / 2))
         return at(p, _norm((v[0] + d[0], v[1] + d[1])), w * (1.92 - half))
 
+    def old(v, d):
+        """The part of a round end's quarter curve that starts facing v and stops facing d: (start, control, stop).
+        Regular's points sit where the flat end's corners will be, so the weights in between have no dents."""
+        side = _norm((d[0] - v[0] * (v[0] * d[0] + v[1] * d[1]), d[1] - v[1] * (v[0] * d[0] + v[1] * d[1])))
+        want = _angle(v, d)
+        lo, hi = 0.0, 1.0
+        for _ in range(40):
+            k = (lo + hi) / 2
+            lo, hi = (k, hi) if math.degrees(math.atan2(2 * k - k * k, 1 - k * k)) < want else (lo, k)
+        x, y = 1 - lo * lo, 2 * lo - lo * lo
+        return at(p, v, w), at(at(p, v, w), side, w * lo), at(at(p, v, w * x), side, w * y)
+
     if kind == ROUND:
         if not heavy:
             return at(p, n, w), _cap_slim(p, n, w), False, False
         a, z = hidden(n, t), hidden(neg, t)                 # tip halfway between the controls: slim.py can drop it
         return at(p, n, w), [("Q", a, ((a[0] + z[0]) / 2, (a[1] + z[1]) / 2)), ("Q", z, at(p, neg, w))], False, False
     if kind == LEVEL:                                       # two pieces per corner: one is much sharper than the other
-        d = (0.0, math.copysign(1.0, t[1])) if heavy else t
+        d = (0.0, math.copysign(1.0, t[1]))
         sides = []
         for v in (n, neg):
-            c, u = corner(v, d, r)
-            a, z = at(c, v, r), at(c, d, r)
+            wide = v[0] * d[0] + v[1] * d[1] < 0            # the sharp corner turns more than a quarter: split it at t
             if heavy:
-                h = _norm(u)
-                k1 = 1 + v[0] * h[0] + v[1] * h[1]
-                sides.append((a, at(c, ((v[0] + h[0]) / k1, (v[1] + h[1]) / k1), r), at(c, h, r),
-                              at(c, ((d[0] + h[0]) / k1, (d[1] + h[1]) / k1), r), z))
-            else:                                           # the old single curve, split in half
-                q = at(c, u, r)
+                c, u = corner(v, d, r)
+                h = t if wide else _norm(u)
+                k1, k2 = 1 + v[0] * h[0] + v[1] * h[1], 1 + d[0] * h[0] + d[1] * h[1]
+                sides.append((at(c, v, r), at(c, ((v[0] + h[0]) / k1, (v[1] + h[1]) / k1), r), at(c, h, r),
+                              at(c, ((d[0] + h[0]) / k2, (d[1] + h[1]) / k2), r), at(c, d, r)))
+            elif wide:
+                sides.append((at(p, v, w), at(at(p, v, w), t, w), *old(t, d)))
+            else:
+                a, q, z = old(v, d)
                 a1, z1 = ((a[0] + q[0]) / 2, (a[1] + q[1]) / 2), ((z[0] + q[0]) / 2, (z[1] + q[1]) / 2)
                 sides.append((a, a1, ((a1[0] + z1[0]) / 2, (a1[1] + z1[1]) / 2), z1, z))
         x, y = sides
         return x[0], [("Q", x[1], x[2]), ("Q", x[3], x[4]), ("L", y[4]), ("Q", y[3], y[2]), ("Q", y[1], y[0])], True, True
     if kind == SQUARE:
-        d = _square_cut(t, tan) if heavy else t
+        d = _square_cut(t, tan)
         (c1, u1), (c2, u2) = corner(n, d, r), corner(neg, d, r)
         if option and heavy:                                # no further up or down than the round end reached
             back = (w - r) * (1 - option * min(1.0, (1 - abs(t[0])) / abs(t[1])))
@@ -393,16 +407,12 @@ def _cap(p, t, w, r, kind, other, option, tan):
     b = _norm((t[0] + other[0], t[1] + other[1]))
     left = n[0] * b[0] + n[1] * b[1] > 0                    # which edge is on the outside of the corner
     o = n if left else neg
-    if not heavy:
-        d, q = t, [at(p, o, w), at(p, _norm((o[0] + t[0], o[1] + t[1])), w * math.sqrt(2)), at(p, t, w)]
-        i = (-o[0], -o[1])
-        q2 = [at(p, _norm((i[0] + t[0], i[1] + t[1])), w * math.sqrt(2)), at(p, i, w)]
-        pts = q + ([q[-1]] if kind == FLAT else []) + q2 + ([q2[-1]] if kind == MITER else [])
-    elif kind == FLAT:
+    i = (-o[0], -o[1])
+    if kind == FLAT:
         d = (0.0, math.copysign(1.0, b[1])) if option else b
-        i = (-o[0], -o[1])
         c, u = corner(o, d, r)
-        pts = [at(c, o, r), at(c, u, r), at(c, d, r), at(p, d, w), hidden(i, d), at(p, i, w)]
+        a, q, z = (at(c, o, r), at(c, u, r), at(c, d, r)) if heavy else old(o, d)
+        pts = [a, q, z, at(p, d, w) if heavy else z, hidden(i, d), at(p, i, w)]
     else:
         o2 = (-other[1], other[0])                          # the other stroke's outside edge
         if o2[0] * b[0] + o2[1] * b[1] < 0:
@@ -410,7 +420,9 @@ def _cap(p, t, w, r, kind, other, option, tan):
         c, _ = corner(o, o2, r)
         ks = 1 + o[0] * b[0] + o[1] * b[1]
         pts = [at(c, o, r), at(c, ((o[0] + b[0]) / ks, (o[1] + b[1]) / ks), r), at(c, b, r),
-               at(c, ((o2[0] + b[0]) / ks, (o2[1] + b[1]) / ks), r), at(c, o2, r), at(p, (-o[0], -o[1]), w)]
+               at(c, ((o2[0] + b[0]) / ks, (o2[1] + b[1]) / ks), r), at(c, o2, r), at(p, i, w)]
+        if not heavy:
+            pts = [*old(o, b), *old(o2, b)[1::-1], at(p, i, w)]
     if kind == FLAT:                                        # on off on on off on
         q = pts if left else pts[::-1]
         ops = [("Q", q[1], q[2]), ("L", q[3]), ("Q", q[4], q[5])]

@@ -45,7 +45,8 @@ them is wrong: fix it or ask Roger.
 | Full stop, comma, colon, ! and ? have larger dots | ✅ Roger asked for the full stop; Claude matched the rest |
 | Parts that should be separate stay separate, even in the heaviest weight: the holes in a and e stay open, and the lower loop of g stays clear of its upper part | ✅ Roger |
 | The round part of d, g, a, q, b and p runs straight into the upright bar, with no knob at the join | ✅ Roger flagged d and g; Claude matched the rest |
-| 🔄 Bold strokes keep Regular's corner size instead of growing rounder ends, so bold looks less childish | ✅ Roger |
+| Above Regular, stroke ends and outer corners are flat with Regular's corner size, instead of growing rounder, so bold looks less childish. The dots on i and j, full stops and other dots stay round | ✅ Roger chose the corner size; 💡 Claude kept the dots round |
+| Above Regular, the feet and tips of v, w, x, k, A, K and similar are cut level with the line | 💡 Claude |
 | ß is open, so it doesn't read as B | ✅ Roger approved the redrawn ß |
 | Italic leans about 9° with a few handwritten forms, such as a simpler a. It isn't full cursive | ✅ Roger |
 | Strokes stay even, without strong thick and thin contrast | 💡 Claude |
@@ -126,7 +127,8 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger:** the variable fonts come first, because zooming needs them. Single-weight files are a separate, extra output.
 - ✅ **Roger:** make the files smaller and faster in the same formats, with no visible change.
 - ✅ **Roger:** optimise the fonts at every major build, using the standard below. The four main web fonts went from
-  1,396 KB to 715 KB: Sans 144, Sans Italic 167, Mono 190 and Mono Italic 215.
+  1,396 KB to 715 KB. The flatter bold ends then added about 18%: now 841 KB (Sans 169, Sans Italic 197, Mono 223 and
+  Mono Italic 252).
 - ✅ **Roger:** in Obsidian, Arbux is **its own theme**, separate from the ThoughtKnot plug-in.
   Install steps are in `obsidian/README.md`. This replaces the plan in `thoughtknot-integration.md`.
 
@@ -152,8 +154,8 @@ separate-parts test.
 
 | Check | How | Pass | At `c8855b9` |
 |---|---|---|---|
-| Look-alike letters | `tools/qa_confusables.py`, run on Sans and on Mono | Every pair scores 0.25 or more | ❌ Sans: 3 results below. Mono: 11 below. 🔄 Waiting for the new bold |
-| Separate parts stay separate | `tools/qa_separation.py`, run in every full build. Every character in the four variable fonts at weight 800 and 8, 11, 16, 24, 36 and 72px | Nothing joins or fills in, and gaps meet the minimums below | 🟡 g is clear at every size. No unlisted problems, but 297 characters still have known ones |
+| Look-alike letters | `tools/qa_confusables.py`, run on Sans and on Mono | Every pair scores 0.25 or more | ❌ With the new bold: Sans 2 results below, Mono 12 below |
+| Separate parts stay separate | `tools/qa_separation.py`, run in every full build. Every character in the four variable fonts at weight 800 and 8, 11, 16, 24, 36 and 72px | Nothing joins or fills in, and gaps meet the minimums below | 🟡 g is clear at every size. No unlisted problems, but about 300 characters still have known ones |
 | Font standards | Font Bakery `check-universal` | 0 failures | ✅ 0, reported by the build |
 | Spacing by eye | Kerning page, plus "Reading", "Handgloves", "Dvořák" and "1,048" | Roger is happy | ⏳ Waiting for Roger |
 | Optimisation | `tools/qa_optimise.py` | Meets `optimisation-standard.md` | ✅ All rules pass, reported by the build |
@@ -162,7 +164,7 @@ separate-parts test.
 
 The look-alike failures are mostly in the heaviest weight:
 
-- **Sans, at 11px:** a/e, 2/Z and 8/B at weight 800.
+- **Sans, at 11px:** 5/S and 8/B at weight 800.
 - **Mono:** a/e, O/0, 8/B and 5/S at weight 800, I/1 at weights 200 and 400, and I/l at weight 200.
 
 **Smallest visible gap, by text size**
