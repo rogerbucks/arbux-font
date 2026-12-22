@@ -22,7 +22,7 @@ def build(option, italic):
 def earlier(option):
     d = f"{book_text.TRIALS}/{option['id']}"
     os.makedirs(d, exist_ok=True)
-    for path in book_text.option_fonts(option):
+    for path in book_text.option_fonts(option) + book_text.option_fonts(option, "Mono"):
         name = os.path.basename(path)
         font = subprocess.run(["git", "show", f"{option['commit']}:fonts/variable/{name}"], capture_output=True, check=True,
                               cwd=os.path.dirname(os.path.abspath(__file__))).stdout

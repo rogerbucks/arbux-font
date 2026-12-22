@@ -30,11 +30,11 @@ def trial_id(o):
     return o.get("fonts") or (o["id"] if "shapes" in o or "commit" in o else None)
 
 
-def option_fonts(o):
-    """(upright, italic) WOFF2 paths for an option; the trial fonts must have been built."""
+def option_fonts(o, family="Sans"):
+    """(upright, italic) WOFF2 paths for a version in Arbux Sans or Mono. Prepared ones exist once book_options.py has run."""
     trial = trial_id(o)
     d = os.path.join(TRIALS, trial) if trial else os.path.join(os.path.dirname(os.path.dirname(BOOK)), "fonts", "variable")
-    return f"{d}/ArbuxSans[opsz,wght].woff2", f"{d}/ArbuxSans-Italic[opsz,wght].woff2"
+    return f"{d}/Arbux{family}[opsz,wght].woff2", f"{d}/Arbux{family}-Italic[opsz,wght].woff2"
 
 
 def _read(name):
