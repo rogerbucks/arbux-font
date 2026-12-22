@@ -95,7 +95,8 @@ def master(wght, opsz, italic=False):
                 st = [Dot(d.x, d.y, d.r * sw / W) if isinstance(d, Dot) else d for d in st]   # dots slim with it
         if italic:
             st = bv.slant(st, p)
-        cs = vs.planned(("mono", italic, name), st, sw * WSCALE.get(name, 1.0))
+        cs = vs.planned(("mono", italic, name), st, sw * WSCALE.get(name, 1.0),
+                        regular=(bv.WGHT[400] + bv.WADD[opsz]) * WSCALE.get(name, 1.0), slant=bv.SLANT if italic else 0)
         bx0, _, bx1, _ = vs.bounds(cs)
         dx = (CELL - (bx1 - bx0)) / 2 - bx0
         pen = TTGlyphPen(None)
