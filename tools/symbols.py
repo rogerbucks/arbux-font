@@ -699,7 +699,7 @@ def g_dottedcircle(P):
 def g_circlelefthalfblack(P):
     b, t, s = box(P); r = s * 0.42; cy = (t + b) / 2
     c = r - P.w                                            # black edge sits exactly on the centre line
-    fill = [arc(c, cy, r * f, r * f, 90, 270) for f in (0.8, 0.6, 0.4, 0.2)]
+    fill = [arc(c, cy, (r - P.w) * f, (r - P.w) * f, 90, 270) for f in (0.9, 0.68, 0.46, 0.24)]   # stays inside the ring
     return [circle(r, cy, r), S(c, cy + r - P.w).L(c, cy - r + P.w)] + fill
 
 
@@ -786,10 +786,22 @@ def g_blackfourpointedstar(P):
 
 @sym(0x26A0)
 def g_warning(P):
+    from extras import wscale
     b, t, s = box(P); s *= 0.98; y0 = b
     pts = [(0, y0), (s, y0), (s / 2, y0 + s * 0.88)]
-    m = 0.90 if getattr(P, "mono_room", None) else 1.0  # Mono's narrower triangle: mark sits lower still
-    return [poly(pts), S(s / 2, y0 + s * 0.45 * m).L(s / 2, y0 + s * 0.30 * m), Dot(s / 2, y0 + s * 0.16 * m, min(P.w, 36) * 0.95)]  # lower: more room under the tip
+    room = getattr(P, "mono_room", None)
+    w = P.W * wscale("uni26A0", P.W, mono=bool(room)) / 2   # the stroke this symbol is really drawn with (capped)
+    g = max(P.xh * 0.08, 0.9 * w)                           # clear gap, as clear() for that stroke
+    rd = min(w, 36) * 0.95
+    if room and P.W > 66:
+        g *= 0.7; rd *= 0.8                                 # Mono's narrow heavy triangle: a smaller, tighter mark
+    sx = min(1.0, (room - P.W) / s) if room else 1.0        # Mono squeezes the triangle to fit the cell
+    yd = y0 + w + g * 1.2 + rd                              # dot: a clear gap above the base at every weight
+    yb = yd + rd + g + w                                    # stem starts a clear gap above the dot
+    # the stem stops where the inside of the triangle is still a clear gap wider than the stem on each side
+    top = y0 + s * 0.88 * (1 - 2 * (2.15 * w + g) / (sx * s)) - w
+    yt = max(yb + s * (0.05 if room else 0.07), min(yb + s * 0.15, top))
+    return [poly(pts), S(s / 2, yt).L(s / 2, yb), Dot(s / 2, yd, rd)]   # mark low, big gap under the tip
 
 
 @sym(0x2691)
