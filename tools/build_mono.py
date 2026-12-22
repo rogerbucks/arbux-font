@@ -24,6 +24,7 @@ CELL = 620
 MIN_SIDE = 0.10          # of the cell, each side
 FAMILY = "Arbux Mono"
 FEA = {}
+RAW = {}
 
 
 def mono_forms(name, st, p):
@@ -88,7 +89,8 @@ def master(wght, opsz, italic=False):
         bx0, _, bx1, _ = vs.bounds(cs)
         dx = (CELL - (bx1 - bx0)) / 2 - bx0
         pen = TTGlyphPen(None)
-        vs.draw(cs, pen, dx=dx)
+        vs.draw(cs, pen, dx=dx, nd=5)                           # unrounded: kept for slim.py
+        RAW.setdefault(italic, {}).setdefault((wght, opsz), {})[name] = (list(pen.points), list(pen.endPts), list(pen.types))
         g = pen.glyph(); g.flags[0] |= 0x40
         glyphs[name] = g
         metrics[name] = (CELL, round(bx0 + dx))
@@ -147,9 +149,13 @@ def main(italic=False):
     vf, _, _ = varLib.build(ds)
     bv.add_stat(vf, italic)
     bv.finalize(vf, FAMILY, "Italic" if italic else "Regular")
-    vf.save(base + ".ttf")
-    vf.flavor = "woff2"
-    vf.save(base + ".woff2")
+    os.makedirs(f"{bv.OUT}/unslimmed", exist_ok=True)
+    unslimmed = f"{bv.OUT}/unslimmed/{os.path.basename(base)}.ttf"     # before slimming (static fonts start here)
+    vf.save(unslimmed)
+    import slim
+    size, info = slim.slim(unslimmed, RAW[italic], f"{bv.OUT}/masters/ArbuxMono{'-Italic' if italic else ''}-wght%d-opsz%d.ttf",
+                           base + ".woff2", base + ".ttf")
+    print("slim woff2:", os.path.basename(base) + ".woff2", size // 1024, "KB", info)
     print("mono:", base + ".ttf")
 
 

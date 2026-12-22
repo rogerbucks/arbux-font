@@ -115,7 +115,8 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
             dx = lsb - xmin
         dxs[name] = dx
         pen = TTGlyphPen(None)
-        vs.draw(cs, pen, dx=dx)
+        vs.draw(cs, pen, dx=dx, nd=5)                           # unrounded: kept for slim.py
+        RAW.setdefault(italic, {}).setdefault((wght, opsz), {})[name] = (list(pen.points), list(pen.endPts), list(pen.types))
         g = pen.glyph()
         g.flags[0] |= 0x40                                      # OVERLAP_SIMPLE
         glyphs[name] = g
@@ -181,12 +182,17 @@ def main(italic=False):
     add_avar(vf)
     add_stat(vf, italic)
     finalize(vf, FAMILY, "Italic" if italic else "Regular")
-    vf.save(base + ".ttf")
-    vf.flavor = "woff2"
-    vf.save(base + ".woff2")
+    os.makedirs(f"{OUT}/unslimmed", exist_ok=True)
+    unslimmed = f"{OUT}/unslimmed/{os.path.basename(base)}.ttf"     # before slimming (static fonts start here)
+    vf.save(unslimmed)
+    import slim
+    size, info = slim.slim(unslimmed, RAW[italic], f"{OUT}/masters/ArbuxSans{'-Italic' if italic else ''}-wght%d-opsz%d.ttf",
+                           base + ".woff2", base + ".ttf")
+    print("slim woff2:", os.path.basename(base) + ".woff2", size // 1024, "KB", info)
     print("variable font:", base + ".ttf", len(pairs), "kerning pairs")
 
 
+RAW = {}             # italic -> (wght, opsz) -> glyph -> unrounded (points, endPts, types), for slim.py
 FEA = {}             # feature code per master (kept for the UFO sources)
 VERSION = 0.100
 
