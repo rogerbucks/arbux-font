@@ -3,16 +3,18 @@
 The skeleton code in tools/ is the real source of the design; the UFOs are a standard, editable
 snapshot of every master (outlines, metrics, character map, alternates and the full feature code),
 so the fonts can be opened and rebuilt in any UFO tool (Fontra, FontForge, Glyphs, RoboFont, fontmake).
-Output: sources/<Family>/*.ufoz (zipped UFO 3, about 1 MB each) and sources/<Family>.designspace
+Output: build/sources/<Family>/*.ufoz (zipped UFO 3, about 1 MB each) and build/sources/<Family>.designspace.
+They are not stored in the repository: each GitHub release carries them (tools/build_release.py).
 """
 import glob, os, re, shutil, sys
+from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(__file__))
 import ufoLib2
 from fontTools.ttLib import TTFont
 from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, SourceDescriptor, InstanceDescriptor
 import build_var as bv
 
-SRC = f"{bv.ROOT}/sources"
+SRC = f"{bv.ROOT}/build/sources"
 STYLES = [(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")]
 
 
@@ -78,9 +80,9 @@ def export(prefix, family, italic):
 
 
 def main():
-    for prefix, family in [("ArbuxSans", "Arbux Sans"), ("ArbuxMono", "Arbux Mono")]:
-        for italic in (False, True):
-            export(prefix, family, italic)
+    with Pool() as pool:
+        pool.starmap(export, [(p, n, i) for p, n in [("ArbuxSans", "Arbux Sans"), ("ArbuxMono", "Arbux Mono")]
+                              for i in (False, True)], chunksize=1)
     micro = f"{bv.OUT}/static/ArbuxMicro-Regular.ttf"
     if os.path.exists(micro):
         os.makedirs(f"{SRC}/ArbuxMicro", exist_ok=True)

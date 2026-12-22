@@ -6,16 +6,17 @@ sums up the rest. Make that one required in the repository settings.
 | Check | Runs on a pull request | Blocks |
 |---|---|---|
 | Leaked secrets, code errors | Always | Yes |
-| Build of the four variable fonts | When `tools/`, `fonts/`, `sources/`, `requirements.txt` or `.github/` change | Yes |
+| Build of the four variable fonts | When `tools/`, `fonts/`, `requirements.txt` or `.github/` change | Yes |
 | Gaps and counters in bold (`qa_separation.py`) | Same | Yes, for problems not in `qa_separation_known.txt` |
 | Size, spacing and quality limits (`qa_optimise.py`) | Same | Yes |
 | Font Bakery, Sans and Mono | Same | Yes, on FAIL or ERROR |
 | Single-weight and Micro fonts build | Same | Yes |
+| README pictures and facts match the fonts in `fonts/` (`make_readme.py --check`) | Same | Yes |
 | Look-alike letters (`qa_confusables.py`) | Same | Not yet, it only warns |
 
 - The full `tools/build_all.py` runs nightly on `main`, once this workflow is on `main`.
 - Font Bakery's `fontdata_namecheck` is left out because it depends on an outside website.
-- The checks rebuild the fonts from `tools/`. They do not test the files committed in `fonts/`, so rebuild and commit
+- The checks rebuild the fonts from `tools/`. Apart from the README check, they do not test the files committed in `fonts/`, so rebuild and commit
   those with `tools/build_all.py` before a release.
 - Tool versions are pinned in `.github/constraints.txt`.
 - No fixed waits (`sleep`) in tests, and speed tests count operations, not seconds.
