@@ -1,0 +1,193 @@
+# Arbux design spec
+
+The reference for every change to Arbux Sans, Arbux Mono and Arbux Micro. If the fonts and this page disagree, one of
+them is wrong: fix it or ask Roger.
+
+**Last updated:** 22 December 2026, against fonts at commit `c8855b9`.
+
+| Label | Meaning |
+|---|---|
+| ✅ **Roger** | Roger decided or asked for it. Only Roger changes it. |
+| 💡 **Claude** | Claude's choice or advice. Roger hasn't confirmed it. |
+| 🔄 **In progress** | Not finished in the fonts at the commit above. |
+
+## 1. Purpose
+
+✅ **Roger:** a font that makes reading easy and stays readable at many zoom levels.
+
+- **For:** general readers, dyslexic readers, low-vision readers and children, all in one family.
+- **Main target:** a zooming app, where the same text can be tiny or huge.
+- **Used on:** screens first (interfaces and long reading). Print is secondary.
+- **Original:** not based on copyrighted fonts.
+
+## 2. Priorities, in order
+
+✅ **Roger**, 22 December 2026. When two rules clash, the higher one wins.
+
+| | Priority | In practice |
+|---|---|---|
+| 1 | 👁️ **Clear letters** | Each letter can be identified on its own |
+| 2 | 🔍 **Readable at every size** | Shapes and spacing adapt smoothly from tiny to large, because the main target is a zooming app |
+| 3 | ↔️ **Even spacing** | Gaps look equal to the eye, not just to a ruler |
+| 4 | 🙂 **Warm look** | Rounded and friendly |
+| 5 | 📦 **Small files** | Smaller only if nothing visible changes |
+
+*Example:* joining f and i looks tidy but removes the dot on the i, so clear letters win and the join is off by default.
+
+## 3. Letter shapes
+
+| Rule | Decided by |
+|---|---|
+| Rounded, warm sans-serif with open shapes (direction "B Round") | ✅ Roger |
+| I, l and 1 never look alike, nor do O and 0 | ✅ Roger |
+| Sans 0 is plain and narrow. 8 is two stacked bowls. n has a smooth shoulder | ✅ Roger |
+| The dot on i and j is large and high enough to see when the letter stands alone | ✅ Roger |
+| Full stop, comma, colon, ! and ? have larger dots | ✅ Roger asked for the full stop; Claude matched the rest |
+| Parts that should be separate stay separate, even in the heaviest weight: the holes in a and e stay open, and the lower loop of g stays clear of its upper part | ✅ Roger |
+| The round part of d, g, a, q, b and p runs straight into the upright bar, with no knob at the join | ✅ Roger flagged d and g; Claude matched the rest |
+| 🔄 Bold strokes keep Regular's corner size instead of growing rounder ends, so bold looks less childish | ✅ Roger |
+| ß is open, so it doesn't read as B | ✅ Roger approved the redrawn ß |
+| Italic leans about 9° with a few handwritten forms, such as a simpler a. It isn't full cursive | ✅ Roger |
+| Strokes stay even, without strong thick and thin contrast | 💡 Claude |
+| Mono 0 has a slash, for code | 💡 Claude |
+
+**Optional shapes**, off by default:
+
+| Switch | What it does | For |
+|---|---|---|
+| `ss01` | d gets a tail and q a flick, so b/d and p/q aren't mirror images | Dyslexic readers |
+| `ss02` | Simpler, single-storey a | Children |
+| `dlig` | Joins f to i or l. Sans only. Off by default, so the i keeps its dot (💡 Claude) | Display text |
+
+`ss01` changes shapes only. It doesn't add spacing, although `research.md` says it does.
+
+## 4. Weight
+
+- ✅ **Roger:** the default is a light stroke. It is named Regular (400), so apps use it automatically.
+- ✅ **Roger:** all styles, with a continuous weight range. It runs from 200 to 800.
+- ✅ **Roger:** bold must not look loosely spaced. Bold letters are wider and sit closer together.
+- 💡 **Claude:** watch thin strokes at small sizes, because the default is fairly light.
+
+## 5. Spacing and size
+
+✅ **Roger:** space by eye, using perceived gaps.
+💡 **Claude:** too tight confuses letters, and too loose breaks words apart.
+
+| Size on screen | Spacing | Shapes |
+|---|---|---|
+| **10px and below** | Wide and airy | Taller and slightly heavier as text shrinks to 5px |
+| **10 to 16px** | Tightens gradually, by 2% of the text size per letter | Blend smoothly to normal |
+| **16 to 24px** | Stays at the 16px setting | Normal |
+| **24 to 48px (18 to 36pt)** | Sans tightens gradually, by a further 1.2% per letter at 36px and 2% at 48px | Normal |
+| **48px and up** | Sans stays at the 48px setting | Normal |
+
+- ✅ **Roger:** large text is tighter, clearly so at 27pt and 36pt. 💡 **Claude** set the amounts. Mono keeps its fixed width.
+- ✅ **Roger:** letters stay wide at every size, with strong kerning (pair-by-pair spacing).
+- ✅ **Roger:** changes with zoom are gradual. Lines may re-wrap gently, never all at once.
+- ✅ **Roger:** no grey bars in place of tiny text.
+- ✅ **Roger:** word spaces are wide enough to separate numbers. Figures and accented letters get extra room.
+- ✅ **Roger:** a and d in "Reading" sit closer still, by an extra 1.6% at full strength, in every weight. Roger has raised
+  large-size spacing three times, so check "Reading" at 27, 36 and 54pt on every release.
+- ✅ **Roger approved:** each letter sits exactly where it was designed to. An earlier fault drew many slightly too far right.
+
+**Zooming apps** must set the optical size from *text size × zoom*, not text size alone. Use `web/arbux-zoom.js`.
+
+**Tiny text:** ✅ Roger: keep the small-size design, because it will be used later. ✅ Roger also chose a minimum of 6pt (8px) on standard screens for Sans, plus **Arbux Micro**, a pixel font for
+crisp small text. Use Micro at 8px or whole multiples only.
+
+## 6. Recommended text settings
+
+✅ **Roger** accepted these as a starting point on 22 December 2026 and asked for a small print size. 💡 **Claude** chose the
+small print values. None of them has been tested with readers. Sizes are at 100% zoom.
+
+| Where | Size | Line height |
+|---|---|---|
+| Long reading | 18px | 1.6 |
+| Notes and body text | 16px | 1.6 |
+| Cards and interface | 14px | 1.5 |
+| Labels | 12px | 1.4 |
+| Small print, such as footnotes and legal notes | 11px (about 8pt) | 1.5 |
+
+- **Small print:** short passages only, and never for anything people must read. Low-vision readers will need to zoom.
+- **Column width:** up to about 34 times the text size, or roughly 65 characters.
+- **Allow extra width:** at 16px, Arbux runs about 13% wider than the Mac system font, 8% wider than Inter and 16% wider
+  than Helvetica (Sans, regular weight, one test paragraph).
+
+## 7. Characters
+
+- ✅ **Roger:** Latin with Western European accents, Greek, Cyrillic, and one-colour symbols such as arrows, ticks, stars,
+  checkboxes and warnings. Later additions include Vietnamese and more Cyrillic languages.
+- ✅ **Roger:** every character ThoughtKnot needs, listed in `thoughtknot-characters.md`.
+- **Today:** 1,110 characters, the same set in every family.
+
+## 8. Files and use
+
+- ✅ **Roger:** variable TTF, OTF/TTF and WOFF2, under the SIL Open Font License.
+- ✅ **Roger:** the variable fonts come first, because zooming needs them. Single-weight files are a separate, extra output.
+- ✅ **Roger:** make the files smaller and faster in the same formats, with no visible change.
+- ✅ **Roger:** optimise the fonts at every major build, using the standard below. The four main web fonts went from
+  1,396 KB to 715 KB: Sans 144, Sans Italic 167, Mono 190 and Mono Italic 215.
+- ✅ **Roger:** in Obsidian, Arbux is **its own theme**, separate from the ThoughtKnot plug-in.
+  Install steps are in `obsidian/README.md`. This replaces the plan in `thoughtknot-integration.md`.
+
+### Optimisation standard for every major build
+
+✅ **Roger:** optimise the fonts with each major build. The steps, pass limits and size limits are in
+[`optimisation-standard.md`](optimisation-standard.md), and `tools/qa_optimise.py` checks them at the end of every full build.
+
+In short: remove rounding noise, drop points the curve doesn't need, store repeated shapes once, remove internal names from
+web files, and correct each letter's side spacing. Nothing visible may be lost. In particular, never remove the small-size
+design to save space (✅ Roger).
+
+## 9. What Arbux won't do
+
+- 🚫 **Colour emoji.** The device supplies them. (✅ Roger chose one-colour symbols instead)
+- 🚫 **Arabic, Hebrew, Chinese, Japanese or Korean.** The device's fonts take over. (💡 Claude)
+- 🚫 **Trade clear letters for style or smaller files.** (💡 Claude, follows from section 2)
+
+## 10. Checks before each release
+
+💡 **Claude** chose the pass marks. ✅ **Roger** asked for the test page, for automated checks, and for the
+separate-parts test.
+
+| Check | How | Pass | At `c8855b9` |
+|---|---|---|---|
+| Look-alike letters | `tools/qa_confusables.py`, run on Sans and on Mono | Every pair scores 0.25 or more | ❌ Sans: 3 results below. Mono: 11 below. 🔄 Waiting for the new bold |
+| Separate parts stay separate | `tools/qa_separation.py`, run in every full build. Every character in the four variable fonts at weight 800 and 8, 11, 16, 24, 36 and 72px | Nothing joins or fills in, and gaps meet the minimums below | 🟡 g is clear at every size. No unlisted problems, but 297 characters still have known ones |
+| Font standards | Font Bakery `check-universal` | 0 failures | ✅ 0, reported by the build |
+| Spacing by eye | Kerning page, plus "Reading", "Handgloves", "Dvořák" and "1,048" | Roger is happy | ⏳ Waiting for Roger |
+| Optimisation | `tools/qa_optimise.py` | Meets `optimisation-standard.md` | ✅ All rules pass, reported by the build |
+| All sizes and styles | Test page, 3pt to 72pt | Roger is happy | ⏳ Waiting for Roger |
+| Symbols in sentences | Symbols next to real words, small and large | Roger is happy | ⏳ [Page ready](https://claude.ai/artifact/RiW9SfiZN4ViVvRMxSb1Tj), 🔄 symbols that fill in are being redrawn (💡 Claude) |
+
+The look-alike failures are mostly in the heaviest weight:
+
+- **Sans, at 11px:** a/e, 2/Z and 8/B at weight 800.
+- **Mono:** a/e, O/0, 8/B and 5/S at weight 800, I/1 at weights 200 and 400, and I/l at weight 200.
+
+**Smallest visible gap, by text size**
+
+| 8px | 11px | 16px | 24px | 36px | 72px |
+|---|---|---|---|---|---|
+| 0.35px | 0.5px | 0.6px | 0.75px | 1px | 1.5px |
+
+**Known problems don't stop a build.** `tools/qa_separation_known.txt` lists each one by character, font and size, with a
+reason. Anything not listed stops the build. Most are symbols, Mono, and stacked accents.
+
+**On GitHub:** these checks run on pull requests that change the fonts. See [`checks.md`](checks.md).
+
+## 11. Waiting for Roger
+
+- Do the redrawn symbols look right? A before and after is coming.
+
+## Where the exact numbers live
+
+| Topic | File |
+|---|---|
+| Weights, optical sizes, tightening | `tools/build_var.py` |
+| Letter widths, side spacing | `tools/build_caption.py`, `tools/build_weights_demo.py` |
+| Roger's kerning corrections | `tools/kern_review.py` |
+| Word spaces, room around figures and accents | `tools/build_preview.py` |
+| Why these rules help reading | `docs/research.md` |
+
+**Changing this spec:** update it in the same pull request as the font change, with the label for who decided.
