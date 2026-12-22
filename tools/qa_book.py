@@ -7,14 +7,14 @@
 
 A machine reader stands in for a person here. It can't measure comfort, reading speed, tiredness or dyslexia.
 
-    python3 tools/book_options.py                          # first, the trial fonts (about a minute)
+    python3 tools/book_options.py                          # first, the other fonts to compare
     python3 tools/qa_book.py                               # writes specimens/book/scores.json (about 10 minutes)
     python3 tools/qa_book.py --sample 17 --standard 8,12 --sharp 5 --out /tmp/x.json   # a quick look
     python3 tools/qa_book.py --ref "Inter=/path/Inter.woff2"   # add another font as a yardstick
 
 Needs tesseract, rapidfuzz, and Node with Playwright. Not part of the full build.
 """
-import argparse, collections, functools, html, io, json, os, re, shutil, subprocess, sys, tempfile
+import argparse, collections, functools, io, json, os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
@@ -49,7 +49,7 @@ def versions(refs):
     for o in book_text.OPTIONS:
         up, it = book_text.option_fonts(o)
         if not os.path.exists(up):
-            sys.exit(f"{o['name']} needs its trial fonts: run python3 tools/book_options.py first")
+            sys.exit(f"{o['name']} needs its fonts prepared: run python3 tools/book_options.py first")
         v.append(dict(o, font=up, italic=it))
     return v + [dict(id=name.lower().replace(" ", "-"), name=name, what="Another font, as a yardstick", dw=0, ls=0, ws=0,
                      font=path, italic=None, ref=True) for name, path in refs]
