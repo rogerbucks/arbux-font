@@ -266,7 +266,8 @@ def g_f(P):
     k = m(P); x0 = P.nw * 0.24; rf = P.nw * 0.36
     s = S(x0, k["B"]).L(x0, k["A"] - rf + P.ov)
     s.arc(x0 + rf, k["A"] - rf + P.ov, rf, rf, 180, 48, 2.0)
-    bar = S(0, k["X"]).L(x0 + P.nw * 0.46, k["X"])
+    yb = k["X"] - grow(P, 0.9)                 # bold: bar drops so it stays clear of the hook (Roger, B1)
+    bar = S(0, yb).L(x0 + P.nw * 0.46, yb)
     return [s, bar], "O", "D"
 
 
@@ -275,7 +276,8 @@ def g_t(P):
     k = m(P); x0 = P.nw * 0.22; rt = P.nw * 0.28
     s = S(x0, P.xh + P.xh * 0.20 - k["w"])
     foot_tail(s, x0, None, rt, P)
-    bar = S(0, k["X"]).L(x0 + P.nw * 0.44, k["X"])
+    yb = k["X"] - grow(P, 0.9)                 # bold: bar drops so it stays clear of the hook (Roger, B1)
+    bar = S(0, yb).L(x0 + P.nw * 0.44, yb)
     return [s, bar], "O", "D"
 
 
