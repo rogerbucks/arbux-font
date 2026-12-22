@@ -88,7 +88,13 @@ def arch(P, x0, nw, top, ya=None):
     return s
 
 
-def bowl_right(P, x0, top, bottom, rx, t0=150):
+# Where a bowl's ends stop, in degrees from the stem side. Ends close to the stem (12) run into it smoothly;
+# ends further off (30) left round knobs where bowl met stem in d g a q b p (Roger, 2026-12-22).
+BOWL_T0L = 12
+BOWL_T0R = 180 - BOWL_T0L
+
+
+def bowl_right(P, x0, top, bottom, rx, t0=BOWL_T0R):
     """Bowl attached on the right of a stem at x0 (b, p)."""
     cy = (top + bottom) / 2
     ry = (top - bottom) / 2 + P.ov
@@ -97,7 +103,7 @@ def bowl_right(P, x0, top, bottom, rx, t0=150):
     return s
 
 
-def bowl_left(P, xs, top, bottom, rx, t0=30):
+def bowl_left(P, xs, top, bottom, rx, t0=BOWL_T0L):
     """Bowl attached on the left of a stem at xs (d, q, a, g)."""
     cy = (top + bottom) / 2
     ry = (top - bottom) / 2 + P.ov
@@ -213,7 +219,7 @@ def g_a(P):
 def g_g(P):
     k = m(P); rx = P.nw * 0.52; xs = 2 * rx
     rg = P.nw * 0.48
-    ry = P.xh * 0.33 - 0.55 * max(0.0, P.W - 66)    # heavy strokes: flatter hook, so its end stays clear of the bowl
+    ry = P.xh * 0.33 - 0.85 * max(0.0, P.W - 66)    # heavy strokes: flatter hook, so its end stays clear of the bowl
     st = S(xs, k["X"]).L(xs, k["D"] - P.ov + ry)
     st.arc(xs - rg, k["D"] - P.ov + ry, rg, ry, 0, -158, 2.0, join=False)
     return [st, bowl_left(P, xs, k["X"], k["B"], rx)], "R", "S"
