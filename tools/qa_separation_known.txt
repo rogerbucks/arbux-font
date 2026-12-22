@@ -950,3 +950,71 @@ uni1E1D Sans 8  # 8px only, ExtraBold (bold accent backlog)
 uni1E28 Sans 8  # 8px only, ExtraBold (bold accent backlog)
 uni1E29 Sans 8  # 8px only, ExtraBold (bold accent backlog)
 uni2139 Sans 8  # 8px only, ExtraBold (bold accent backlog)
+AE MonoItalic 72  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+AEacute MonoItalic 72  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+Ccedilla MonoItalic 8  # Mono small-text fix: 8px only
+Scedilla MonoItalic 8  # Mono small-text fix: 8px only
+Upsilondieresis MonoItalic 24  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+Uring MonoItalic 11  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+Ydieresis MonoItalic 24  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+aringacute MonoItalic 8  # Mono small-text fix: 8px only
+aringacute.ss02 MonoItalic 8  # Mono small-text fix: 8px only
+at MonoItalic 72  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+eth MonoItalic 8  # Mono small-text fix: 8px only
+odieresis MonoItalic 11  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+oneeighth MonoItalic 11  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+registered MonoItalic 8  # Mono small-text fix: 8px only
+sun MonoItalic 8  # Mono small-text fix: 8px only
+uni0180 MonoItalic 8  # Mono small-text fix: 8px only
+uni01E2 MonoItalic 72  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+uni0201 MonoItalic 8  # Mono small-text fix: 8px only
+uni0201.ss02 MonoItalic 8  # Mono small-text fix: 8px only
+uni0205 MonoItalic 8  # Mono small-text fix: 8px only
+uni020C MonoItalic 24  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+uni0214 MonoItalic 8,11  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+uni0228 MonoItalic 8  # Mono small-text fix: 8px only
+uni022B MonoItalic 11  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+uni0402 MonoItalic 11  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+uni04E7 MonoItalic 11  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+uni04EB MonoItalic 11  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+uni04F0 MonoItalic 24  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+uni04F1 MonoItalic 8  # Mono small-text fix: 8px only
+uni1E08 MonoItalic 8  # Mono small-text fix: 8px only
+uni1E10 MonoItalic 8  # Mono small-text fix: cedilla under D at 11px ExtraBold
+uni1E1C MonoItalic 8  # Mono small-text fix: 8px only
+uni1E4E MonoItalic 72  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+uni1E4F MonoItalic 8,11  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+uni1EEE MonoItalic 11  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+uni2116 MonoItalic 72  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+uni2139 MonoItalic 8  # Mono small-text fix: 8px only
+ydieresis MonoItalic 8  # Mono small-text fix: 8px only
+Ccedilla Mono 8  # Mono small-text fix: 8px only
+Scedilla Mono 8  # Mono small-text fix: 8px only
+aringacute.ss02 Mono 8  # Mono small-text fix: 8px only
+ccedilla Mono 8  # Mono small-text fix: 8px only
+cedilla Mono 8  # Mono small-text fix: 8px only
+dcaron.ss01 Mono 24,36  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+eth Mono 8  # Mono small-text fix: 8px only
+scedilla Mono 8  # Mono small-text fix: 8px only
+uni0162 Mono 8  # Mono small-text fix: 8px only
+uni0163 Mono 8  # Mono small-text fix: 8px only
+uni0180 Mono 8  # Mono small-text fix: 8px only
+uni0201 Mono 8  # Mono small-text fix: 8px only
+uni0228 Mono 8  # Mono small-text fix: 8px only
+uni0229 Mono 8  # Mono small-text fix: 8px only
+uni04DA Mono 24  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+uni04F2 Mono 36  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+uni1E08 Mono 8  # Mono small-text fix: 8px only
+uni1E09 Mono 8  # Mono small-text fix: 8px only
+uni1E10 Mono 11  # Mono small-text fix: cedilla under D at 11px ExtraBold
+uni1E11 Mono 8  # Mono small-text fix: 8px only
+uni1E11.ss01 Mono 11  # Mono small-text fix: cedilla under D at 11px ExtraBold
+uni1E1C Mono 8  # Mono small-text fix: 8px only
+uni1E1D Mono 8  # Mono small-text fix: 8px only
+uni1E28 Mono 8  # Mono small-text fix: 8px only
+uni1E8C Mono 24  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+uni1EA8 Mono 11  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+uni1EAF.ss02 Mono 8  # Mono small-text fix: 8px only
+uni1EB1.ss02 Mono 8  # Mono small-text fix: 8px only
+uni2116 Mono 72  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
+uni2139 Mono 8  # Mono small-text fix: 8px only

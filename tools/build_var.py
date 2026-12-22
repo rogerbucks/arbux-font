@@ -34,14 +34,14 @@ OUT = f"{ROOT}/build/var"
 TIGHTEN = 0.02                     # em removed per glyph at >= 16px (Roger: D at -2%)
 # Roger 2026-12-22 (book test, Option 3): Sans is slightly bolder at every size. Each master is drawn as the old
 # font looked 40 weight units heavier (Regular = old 440, Light = old 240); ExtraBold stays as it was.
-# Mono keeps the old strokes (MONO_WGHT): Roger's choice named Sans only.
+# Mono matches (Roger 2026-12-22, "Yes, match Sans").
 WGHT = {200: 48, 400: 72, 800: 128}
-MONO_WGHT = {200: 44, 400: 66, 800: 128}
+MONO_WGHT = WGHT
 CORNER_W = 66                      # bold corner size: the old Regular's, so ExtraBold is unchanged
 # Small sizes (Roger 2026-12-22, Option 2 shapes): tall letters (h d l) stand taller and small letters a little
 # lower, so h is not read as n below 16px.
 OPSZ = {16: {}, 72: {}, 10: dict(xh=578, asc=775, ov=12), 5: dict(xh=590, asc=800, desc=MICRO["desc"], ov=14)}
-MONO_OPSZ = {16: {}, 72: {}, 10: dict(xh=CAPTION["xh"], ov=12), 5: dict(xh=MICRO["xh"], asc=MICRO["asc"], desc=MICRO["desc"], ov=14)}   # Mono: unchanged
+MONO_OPSZ = OPSZ                   # Mono: same small-size shapes as Sans (Roger 2026-12-22)
 WADD = {16: 0, 72: 0, 10: 10, 5: 18}       # small sizes: a little heavier, added (not scaled) so bold stays sane
 # Display sizes (Roger: "slightly tighter on letters above 28pt", and a-d in "Reading"). The 72 master has the
 # Text shapes with tighter spacing; an avar map holds opsz 16-36 at the Text design, so nothing changes below
@@ -245,7 +245,8 @@ def finalize(font, family, style, ps_family=None):
             y0, y1 = min(y0, bp.bounds[1]), max(y1, bp.bounds[3])
     if "fvar" in font:     # other masters can reach further: keep 10% headroom
         y1, y0 = y1 * 1.1, y0 * 1.1
-    os2.usWinAscent = max(os2.usWinAscent, round(y1)); os2.usWinDescent = max(os2.usWinDescent, round(-y0))
+    step = lambda v: int(math.ceil(v / 50.0) * 50)      # whole 50s, so every font of the family gets the same value
+    os2.usWinAscent = max(os2.usWinAscent, step(y1)); os2.usWinDescent = max(os2.usWinDescent, step(-y0))
     font["hhea"].ascent, font["hhea"].descent, font["hhea"].lineGap = os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap
     os2.fsSelection |= 0x80                               # USE_TYPO_METRICS
     if "prep" not in font:
