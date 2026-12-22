@@ -12,8 +12,9 @@ at the Regular weight (400) and the same optical size:
 
 Sizes are CSS px; the optical size axis follows the size (font-optical-sizing: auto).
 Run: python3 tools/qa_separation.py [--fonts build/var/X.ttf ...] [--sizes 11,16,...]
-Exit code 1 when anything fails that is not listed in tools/qa_separation_known.txt (glyph name + reason:
-accepted designs, or known issues still to fix). The report lists glyph, size, and what closed.
+Exit code 1 when anything fails that is not listed in tools/qa_separation_known.txt (glyph, font, sizes and a
+reason: accepted designs, or known issues still to fix). An entry excuses only its font and sizes.
+The report lists glyph, size, and what closed.
 build_all.py runs it after every build and stops on a new problem.
 """
 import argparse, glob, os, sys
@@ -28,15 +29,23 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KNOWN_FILE = os.path.join(ROOT, "tools", "qa_separation_known.txt")
 
 
+def short(path):
+    """ArbuxSans-Italic[opsz,wght].ttf -> SansItalic."""
+    return os.path.basename(path).split("[")[0].replace("Arbux", "").replace("-", "")
+
+
 def known():
-    """Glyph name -> reason, from qa_separation_known.txt ('name  # reason'; a reason line covers names above it)."""
+    """(font, glyph) -> set of sizes, from qa_separation_known.txt. A line is 'glyph font sizes  # reason',
+    e.g. 'g Mono 8,11  # ...'. Only those fonts and sizes are excused; anything else in that glyph still fails."""
     out = {}
     if os.path.exists(KNOWN_FILE):
         for line in open(KNOWN_FILE):
-            body, _, why = line.partition("#")
-            for n in body.split():
-                out[n] = why.strip()
+            body = line.partition("#")[0].split()
+            if len(body) == 3:
+                out[(body[1], body[0])] = {int(x) for x in body[2].split(",")}
     return out
+
+
 SIZES = [8, 11, 16, 24, 36, 72]       # px, the main sizes (8px = 6pt, the smallest supported size)
 HEAVY, REF = 800, 400
 EM_PX = 240                            # raster size of one em for the topology check (2.5 units per pixel)
@@ -152,24 +161,25 @@ def main():
     for (f, _, _), r in zip(jobs, res):
         per.setdefault(f, []).extend(r)
     ok = known()
-    bad = 0; listed = set()
+    bad = 0; new_rows = []
     for f in a.fonts:
+        fn = short(f)
         fails = per[f]
-        new = [x for x in fails if x[0] not in ok]
+        new = [x for x in fails if x[1] not in ok.get((fn, x[0]), ())]
         bad += len(new)
         print(f"{os.path.basename(f)}: {len(new)} new problems, {len(fails) - len(new)} known")
         by = {}
         for n, s, why in fails:
-            by.setdefault(n, []).append(f"{s}px {why}")
+            tag = "NEW   " if s not in ok.get((fn, n), ()) else "known "
+            by.setdefault(n, []).append(f"{tag}{s}px {why}")
         for n, v in sorted(by.items()):
-            tag = "known " if n in ok else "NEW   "
-            print(f"  {tag}{n:18} " + " | ".join(v))
-            listed.add(n)
-    if a.write_known:
+            print(f"  {n:18} " + " | ".join(v))
+        for n in sorted({x[0] for x in new}):
+            new_rows.append(f"{n} {fn} {','.join(str(x[1]) for x in new if x[0] == n)}  # to review")
+    if a.write_known and new_rows:
         with open(KNOWN_FILE, "a") as fh:
-            for n in sorted(listed - set(ok)):
-                fh.write(f"{n}  # to review\n")
-    print("PASS" if not bad else f"FAIL: {bad} new problems (fix them, or list them in tools/qa_separation_known.txt with a reason)")
+            fh.write("\n".join(new_rows) + "\n")
+    print("PASS" if not bad else f"FAIL: {bad} new problems (fix them, or list glyph, font and sizes in tools/qa_separation_known.txt with a reason)")
     return 1 if bad else 0
 
 

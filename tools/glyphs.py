@@ -213,7 +213,7 @@ def g_a(P):
 def g_g(P):
     k = m(P); rx = P.nw * 0.52; xs = 2 * rx
     rg = P.nw * 0.48
-    ry = P.xh * 0.33 - 0.55 * max(0.0, P.W - 66)    # heavy strokes: flatter hook, so its end stays clear of the bowl
+    ry = P.xh * 0.33 - 0.85 * max(0.0, P.W - 66)    # heavy strokes: flatter hook, so its end stays clear of the bowl
     st = S(xs, k["X"]).L(xs, k["D"] - P.ov + ry)
     st.arc(xs - rg, k["D"] - P.ov + ry, rg, ry, 0, -158, 2.0, join=False)
     return [st, bowl_left(P, xs, k["X"], k["B"], rx)], "R", "S"
