@@ -22,13 +22,13 @@ them is wrong: fix it or ask Roger.
 
 ## 2. Priorities, in order
 
-💡 **Claude: proposed order, not confirmed by Roger.** When two rules clash, the higher one wins.
+✅ **Roger**, 22 December 2026. When two rules clash, the higher one wins.
 
 | | Priority | In practice |
 |---|---|---|
 | 1 | 👁️ **Clear letters** | Each letter can be identified on its own |
-| 2 | ↔️ **Even spacing** | Gaps look equal to the eye, not just to a ruler |
-| 3 | 🔍 **Readable at every size** | Shapes and spacing adapt smoothly from tiny to large |
+| 2 | 🔍 **Readable at every size** | Shapes and spacing adapt smoothly from tiny to large, because the main target is a zooming app |
+| 3 | ↔️ **Even spacing** | Gaps look equal to the eye, not just to a ruler |
 | 4 | 🙂 **Warm look** | Rounded and friendly |
 | 5 | 📦 **Small files** | Smaller only if nothing visible changes |
 
@@ -93,15 +93,18 @@ crisp small text. Use Micro at 8px or whole multiples only.
 
 ## 6. Recommended text settings
 
-💡 **Claude: not confirmed by Roger, and not tested with readers.**
+✅ **Roger** accepted these as a starting point on 22 December 2026 and asked for a small print size. 💡 **Claude** chose the
+small print values. None of them has been tested with readers. Sizes are at 100% zoom.
 
 | Where | Size | Line height |
 |---|---|---|
 | Long reading | 18px | 1.6 |
 | Notes and body text | 16px | 1.6 |
 | Cards and interface | 14px | 1.5 |
-| Smallest labels | 12px | 1.4 |
+| Labels | 12px | 1.4 |
+| Small print, such as footnotes and legal notes | 11px (about 8pt) | 1.5 |
 
+- **Small print:** short passages only, and never for anything people must read. Low-vision readers will need to zoom.
 - **Column width:** up to about 34 times the text size, or roughly 65 characters.
 - **Allow extra width:** at 16px, Arbux runs about 13% wider than the Mac system font, 8% wider than Inter and 16% wider
   than Helvetica (Sans, regular weight, one test paragraph).
@@ -152,7 +155,7 @@ separate-parts test.
 | Spacing by eye | Kerning page, plus "Reading", "Handgloves", "Dvořák" and "1,048" | Roger is happy | ⏳ Waiting for Roger |
 | Optimisation | `tools/qa_optimise.py` | Meets `optimisation-standard.md` | 🔄 Not in the build yet. Mono fails one rule: 17% repeated shapes, limit 15% (design thread's run) |
 | All sizes and styles | Test page, 3pt to 72pt | Roger is happy | ⏳ Waiting for Roger |
-| Symbols in sentences | Symbols next to real words, small and large | Roger is happy | ⏳ Page being made |
+| Symbols in sentences | Symbols next to real words, small and large | Roger is happy | ⏳ [Page ready](https://claude.ai/artifact/RiW9SfiZN4ViVvRMxSb1Tj), waiting for Roger. Fixes proposed for ①–⑳, ⌨, ✎, ☀/☼ and ♥/❤ |
 
 The look-alike failures are mostly in the heaviest weight:
 
@@ -173,9 +176,7 @@ skipped at every size and in every font, so a new fault in it would be missed. T
 
 ## 11. Waiting for Roger
 
-1. Is the priority order in section 2 right?
-2. Are the text sizes and line heights in section 6 right?
-3. Do the symbols and ß look right?
+- Do the symbols and ß look right?
 
 ## Where the exact numbers live
 
