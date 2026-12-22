@@ -27,7 +27,7 @@ from skeleton import Dot
 import varstroke as vs
 from accents import COMPOSITE, kern_fea
 import features
-from extras import WSCALE
+from extras import WSCALE, wscale
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = f"{ROOT}/build/var"
@@ -109,7 +109,7 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
     dxs = {}
     for name, (uni, fn) in G.items():
         st = fn(p)[0]
-        cs = vs.planned(("sans", italic, name), slant(st, p) if italic else st, W * WSCALE.get(name, 1.0))
+        cs = vs.planned(("sans", italic, name), slant(st, p) if italic else st, W * wscale(name, W))
         xmin, _, xmax, _ = vs.bounds(cs)
         adv0, lsb0, w0 = ref["metrics"][name]
         if name in COMPOSITE:                                  # sit on the base letter, plus its extra air

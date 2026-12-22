@@ -9,7 +9,7 @@ from accents import COMPOSITE, SPECIAL, BELOW_ONLY, kern_fea
 from spacing import optical_sidebearings, auto_kern
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import features
-from extras import WSCALE
+from extras import WSCALE, wscale
 
 DIRECTIONS = {
     "A": dict(label="Soft", W=84, xh=530, nw=296, capw=380, n=2.25, arch_t0=166,
@@ -49,7 +49,7 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
     cmap[0x20] = "space"
     for name, (uni, fn) in G.items():
         strokes, ls, rs = fn(p)
-        pp = outline(strokes, p.W * WSCALE.get(name, 1.0))
+        pp = outline(strokes, p.W * wscale(name, p.W))
         xmin, ymin, xmax, ymax = pp.bounds
         if name in COMPOSITE:
             # accented letter: exactly the base letter's position and advance

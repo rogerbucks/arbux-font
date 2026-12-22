@@ -262,13 +262,13 @@ def g_bracketright(P):
 
 @sym(0x27E6, "S", "R")
 def g_whitesquarebracketleft(P):
-    w = P.nw * 0.40; t = P.cap * 1.02; b = P.desc * 0.55; d = P.W * 1.6
+    w = P.nw * 0.52; t = P.cap * 1.02; b = P.desc * 0.55; d = min(P.W, 80) * 1.75  # longer arms (was 0.40), wider inside
     return [S(w, t).L(0, t).L(0, b).L(w, b), S(d, t).L(d, b)]
 
 
 @sym(0x27E7, "R", "S")
 def g_whitesquarebracketright(P):
-    w = P.nw * 0.40; t = P.cap * 1.02; b = P.desc * 0.55; d = w - P.W * 1.6
+    w = P.nw * 0.52; t = P.cap * 1.02; b = P.desc * 0.55; d = w - min(P.W, 80) * 1.75
     return [S(0, t).L(w, t).L(w, b).L(0, b), S(d, t).L(d, b)]
 
 
@@ -585,8 +585,8 @@ _arr(0x2922, 45, double=True)       # ⤢
 
 @sym(0x21D2)
 def g_arrowdblright(P):
-    y = ax(P); L = P.nw; d = P.xh * 0.11
-    return [S(0, y + d).L(L * 0.8, y + d), S(0, y - d).L(L * 0.8, y - d), S(L * 0.62, y + d * 3).L(L, y).L(L * 0.62, y - d * 3)]
+    y = ax(P); L = P.nw; d = P.xh * 0.13                 # bars further apart (was 0.11)
+    return [S(0, y + d).L(L * 0.74, y + d), S(0, y - d).L(L * 0.74, y - d), S(L * 0.58, y + d * 3).L(L, y).L(L * 0.58, y - d * 3)]
 
 
 @sym(0x21D0)
@@ -602,7 +602,7 @@ def g_arrowrightoverleft(P):
 
 @sym(0x21C5)
 def g_arrowupdown(P):
-    y = ax(P); L = P.nw; d = P.nw * 0.18
+    y = ax(P); L = P.nw; d = P.nw * 0.22                 # shafts further apart (was 0.18)
     return arrow(P, L / 2 - d, y - L / 2, L / 2 - d, y + L / 2, P.nw * 0.24) + arrow(P, L / 2 + d, y + L / 2, L / 2 + d, y - L / 2, P.nw * 0.24)
 
 
@@ -676,8 +676,8 @@ def g_whitecircle(P):
 
 @sym(0x25CF, "R", "R")
 def g_blackcircle(P):
-    b, t, s = box(P); r = s * 0.42
-    return filled_circle(r, (t + b) / 2, r)
+    b, t, s = box(P); r = s * 0.42; cy = (t + b) / 2
+    return [circle(r, cy, r - P.w), Dot(r, cy, r - 1.5 * P.w)]       # true-circle edge, solid middle
 
 
 @sym(0x25CC, "R", "R")
@@ -701,14 +701,13 @@ def g_boxhoriz(P):
 
 @sym(0x2501, "N", "N")
 def g_boxhorizheavy(P):
-    y = ax(P); d = P.W * 0.35
-    return [S(0, y + d).L(P.nw * 1.0, y + d), S(0, y - d).L(P.nw * 1.0, y - d)]
+    y = ax(P)
+    return [S(0, y).L(P.nw * 1.0, y)]          # one stroke, drawn heavier (WSCALE in extras)
 
 
 @sym(0x275A, "S", "S")
 def g_heavyverticalbar(P):
-    d = P.W * 0.4
-    return [S(-d, P.cap).L(-d, 0 + P.w), S(d, P.cap).L(d, P.w)]
+    return [S(0, P.cap - P.w).L(0, P.w)]       # one stroke, drawn heavier (WSCALE in extras)
 
 
 @sym(0x29C9)
@@ -746,11 +745,8 @@ def g_multiplyx(P):
 
 @sym(0x2716)
 def g_heavymultiplyx(P):
-    b, t, s = box(P); s *= 0.66; y0 = b + (t - b - s) / 2; d = P.W * 0.30
-    out = []
-    for o in (-d, d):
-        out += [S(o, y0).L(s + o, y0 + s), S(o, y0 + s).L(s + o, y0)]
-    return out
+    b, t, s = box(P); s *= 0.66; y0 = b + (t - b - s) / 2
+    return [S(0, y0).L(s, y0 + s), S(0, y0 + s).L(s, y0)]     # one X, drawn heavier (WSCALE in extras)
 
 
 def _star(P, n=5, inner=0.42, scale=0.92):
@@ -782,7 +778,7 @@ def g_blackfourpointedstar(P):
 def g_warning(P):
     b, t, s = box(P); s *= 0.98; y0 = b
     pts = [(0, y0), (s, y0), (s / 2, y0 + s * 0.88)]
-    return [poly(pts), S(s / 2, y0 + s * 0.62).L(s / 2, y0 + s * 0.34), Dot(s / 2, y0 + s * 0.18, P.w * 1.1)]
+    return [poly(pts), S(s / 2, y0 + s * 0.58).L(s / 2, y0 + s * 0.38), Dot(s / 2, y0 + s * 0.20, min(P.w, 40) * 1.0)]
 
 
 @sym(0x2691)
@@ -793,19 +789,19 @@ def g_flag(P):
 
 @sym(0x270E)
 def g_pencil(P):
-    b, t, s = box(P); s *= 0.86; d = s * 0.12
-    return [poly([(0, b), (d * 2.2, b + d * 0.6), (s, t - d * 1.4), (s - d * 1.6, t), (d * 0.6, b + d * 2.2)]),
-            S(s - d * 3.1, t - d * 2.9).L(s - d * 1.5, t - d * 4.4)]
+    b, t, s = box(P); s *= 0.86; d = s * 0.15             # wider body (was 0.12)
+    return [poly([(0, b), (d * 2.4, b + d * 0.5), (s, t - d * 1.4), (s - d * 1.4, t), (d * 0.5, b + d * 2.4)]),
+            S(s - d * 3.0, t - d * 2.6).L(s - d * 1.6, t - d * 4.0)]     # one dividing line, well clear of the tip
 
 
 @sym(0x2328)
 def g_keyboard(P):
     b, t, s = box(P); w = s * 1.30; h = s * 0.66; y0 = b + (t - b - h) / 2
     out = [poly([(0, y0), (w, y0), (w, y0 + h), (0, y0 + h)])]
-    for row, y in enumerate((y0 + h * 0.70, y0 + h * 0.46)):
-        for i in range(4):
-            out.append(Dot(w * (0.2 + 0.2 * i), y, P.w * 0.95))
-    out.append(S(w * 0.28, y0 + h * 0.22).L(w * 0.72, y0 + h * 0.22))
+    for row, y in enumerate((y0 + h * 0.70, y0 + h * 0.47)):
+        for i in range(3):                                # six smaller keys
+            out.append(Dot(w * (0.27 + 0.23 * i), y, min(P.w, 40) * 0.75))
+    out.append(S(w * 0.30, y0 + h * 0.24).L(w * 0.70, y0 + h * 0.24))
     return out
 
 
@@ -838,9 +834,9 @@ def g_hourglass(P):
     return [S(0, t).L(w, t), S(0, b).L(w, b), S(w * 0.08, t).L(w * 0.92, b), S(w * 0.92, t).L(w * 0.08, b)]
 
 
-def _sun(P, rays_out=1.0):
+def _sun(P, rays_out=1.0, solid=False):
     b, t, s = box(P); cy = (t + b) / 2; r = s * 0.20; cx = s * 0.5
-    out = [circle(cx, cy, r)]
+    out = [circle(cx, cy, r)] + ([Dot(cx, cy, r - 1.5 * P.w)] if solid and r > 1.5 * P.w else [])
     for i in range(8):
         a = math.radians(i * 45)
         out.append(S(cx + r * 1.55 * math.cos(a), cy + r * 1.55 * math.sin(a)).L(cx + r * 2.25 * rays_out * math.cos(a), cy + r * 2.25 * rays_out * math.sin(a)))
@@ -849,7 +845,7 @@ def _sun(P, rays_out=1.0):
 
 @sym(0x2600)
 def g_sun(P):
-    return _sun(P)
+    return _sun(P, solid=True)         # ☀ black sun: solid disc; ☼ stays outlined
 
 
 @sym(0x263C)
@@ -867,8 +863,8 @@ def g_cloud(P):
             arc(w * 0.82, y0 + s * 0.15, w * 0.12, s * 0.15, -90, 40)]
 
 
-def _heart(P):
-    b, t, s = box(P); s *= 0.9; y0 = b + s * 0.05
+def _heart(P, scale=0.9):
+    b, t, s = box(P); s *= scale; y0 = b + s * 0.05
     return [(s / 2, y0), (s * 0.08, y0 + s * 0.48), (s * 0.06, y0 + s * 0.72), (s * 0.18, y0 + s * 0.88), (s * 0.36, y0 + s * 0.88),
             (s / 2, y0 + s * 0.74), (s * 0.64, y0 + s * 0.88), (s * 0.82, y0 + s * 0.88), (s * 0.94, y0 + s * 0.72), (s * 0.92, y0 + s * 0.48)]
 
@@ -880,7 +876,7 @@ def g_heart(P):
 
 @sym(0x2764)
 def g_heavyheart(P):
-    return filled_poly(P, _heart(P))
+    return filled_poly(P, _heart(P, 1.06))     # ❤ larger and fuller than ♥
 
 
 @sym(0x266A)
@@ -908,11 +904,12 @@ _FIGN = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
 def _circled(n):
     def fn(P):
         import glyphs as g
-        b, t, s = box(P); r = s * 0.55; cy = (t + b) / 2; cx = r
-        out = [circle(cx, cy, r)]
         digits = [int(c) for c in str(n)]
-        sc = 0.50 if len(digits) == 1 else 0.40
-        sx = sc if len(digits) == 1 else sc * 0.72
+        b, t, s = box(P); cy = (t + b) / 2
+        r = s * (0.58 if len(digits) == 1 else 0.66); cx = r   # ring larger (was 0.55); ⑩–⑳ larger still
+        out = [circle(cx, cy, r)]
+        sc = 0.50 if len(digits) == 1 else 0.54              # two digits: taller (was 0.40) ...
+        sx = sc if len(digits) == 1 else sc * 0.60           # ... and narrower (was 0.72 of the height)
         p2 = copy.copy(P); p2.W = P.W * 0.85
         widths = []
         parts = []
@@ -925,7 +922,7 @@ def _circled(n):
                 else:
                     rb = x.p.computeTightBounds(); xs += [rb.left(), rb.right()]
             widths.append((min(xs), max(xs))); parts.append(st)
-        gap = P.nw * 0.10
+        gap = P.nw * (0.10 if len(digits) == 1 else 0.06)
         total = sum((w1 - w0) * sx for w0, w1 in widths) + gap * (len(digits) - 1)
         x = cx - total / 2
         for (w0, w1), st in zip(widths, parts):

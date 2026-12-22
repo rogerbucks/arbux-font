@@ -76,10 +76,8 @@ brokenbar Mono 8,11,16,24  # sym
 brokenbar MonoItalic 8,11,16,24  # sym
 brokenbar Sans 8,11,16,24  # sym
 brokenbar SansItalic 8,11,16,24  # sym
-copyright Mono 8,11,16,24,36,72  # sym
-copyright MonoItalic 8,11,16,24,36,72  # sym
-copyright Sans 11  # sym
-copyright SansItalic 11  # sym
+copyright Mono 8,11  # sym
+copyright MonoItalic 8,11,16  # sym
 eight.dnom Mono 8  # sym
 eight.dnom MonoItalic 8,11  # sym
 eight.dnom Sans 8  # sym
@@ -194,10 +192,10 @@ uni21C4 Mono 8,11,16,24,36,72  # sym
 uni21C4 MonoItalic 8,11,16,24,36,72  # sym
 uni21C4 Sans 8,11,16,24,36,72  # sym
 uni21C4 SansItalic 8,11,16,24,36,72  # sym
-uni21C5 Mono 8,11,16,24,36,72  # sym
+uni21C5 Mono 8,11,16,24,36  # sym
 uni21C5 MonoItalic 8,11,16,24,36,72  # sym
-uni21C5 Sans 8,11,16,24,36,72  # sym
-uni21C5 SansItalic 8,11,16,24,36,72  # sym
+uni21C5 Sans 8,11,16,24,36  # sym
+uni21C5 SansItalic 8,11,16,24,36  # sym
 uni21E2 Sans 16,24,36,72  # sym
 uni21E2 SansItalic 16,24,36,72  # sym
 uni2328 Mono 8,11,16,24,36,72  # sym
@@ -216,86 +214,59 @@ uni23F3 Mono 8,11  # sym
 uni23F3 MonoItalic 8,11  # sym
 uni23F3 Sans 8,11  # sym
 uni23F3 SansItalic 8,11  # sym
-uni2460 Mono 8,11,16,24,36,72  # sym
-uni2460 MonoItalic 8,11,16,24,36,72  # sym
-uni2460 Sans 8,11,16,24,36  # sym
-uni2460 SansItalic 8,11,16,24,36,72  # sym
-uni2461 Mono 8,11,16,24,36,72  # sym
-uni2461 MonoItalic 8,11,16,24,36,72  # sym
-uni2461 Sans 8,11,16,24,36,72  # sym
-uni2461 SansItalic 8,11,16,24,36,72  # sym
-uni2462 Mono 8,11,16,24,36,72  # sym
-uni2462 MonoItalic 8,11,16,24,36,72  # sym
-uni2462 Sans 8,11,16  # sym
-uni2462 SansItalic 8,11,16,24,36  # sym
-uni2463 Mono 8,11,16,24,36,72  # sym
+uni2460 MonoItalic 8  # sym
+uni2461 Mono 8,11  # sym
+uni2461 MonoItalic 8,11,16  # sym
+uni2462 MonoItalic 8  # sym
+uni2463 Mono 11,16,24,36,72  # sym
 uni2463 MonoItalic 8,11,16,24,36,72  # sym
-uni2463 Sans 8,11,16,24,36,72  # sym
-uni2463 SansItalic 8,11,16,24,36,72  # sym
-uni2464 Mono 8,11,16,24,36,72  # sym
-uni2464 MonoItalic 8,11,16,24,36,72  # sym
-uni2464 Sans 8,11,16,24,36,72  # sym
-uni2464 SansItalic 8,11,16,24,36,72  # sym
-uni2465 Mono 8,11,16,24,36,72  # sym
-uni2465 MonoItalic 8,11,16,24,36,72  # sym
-uni2465 Sans 8,11  # sym
-uni2465 SansItalic 8,11,16,24  # sym
-uni2466 Mono 8,11,16,24,36,72  # sym
-uni2466 MonoItalic 8,11,16,24,36,72  # sym
-uni2466 Sans 8,11,16,24,36,72  # sym
-uni2466 SansItalic 8,11,16,24,36,72  # sym
-uni2467 Mono 8,11,16,24,36,72  # sym
-uni2467 MonoItalic 8,11,16,24,36,72  # sym
-uni2467 Sans 8,11,16,24,36,72  # sym
-uni2467 SansItalic 8,11,16,24,36,72  # sym
-uni2468 Mono 8,11,16,24,36,72  # sym
-uni2468 MonoItalic 8,11,16,24,36,72  # sym
-uni2468 Sans 8,11  # sym
-uni2468 SansItalic 8,11,16,24  # sym
-uni2469 Mono 8,11,16,24,36,72  # sym
-uni2469 MonoItalic 8,11,16,24,36,72  # sym
-uni2469 Sans 8,11,16,24,36,72  # sym
+uni2463 Sans 8,11,16  # sym
+uni2463 SansItalic 8,11,16,24  # sym
+uni2464 MonoItalic 8,11  # sym
+uni2465 MonoItalic 8  # sym
+uni2466 Mono 8,11,24  # sym
+uni2466 MonoItalic 8,11,16  # sym
+uni2467 Mono 8,11,16  # sym
+uni2467 MonoItalic 8,11,16,24,72  # sym
+uni2468 MonoItalic 8  # sym
+uni2469 Mono 8,11  # sym
+uni2469 MonoItalic 8,11  # sym
+uni2469 Sans 8,11  # sym
 uni2469 SansItalic 8,11,16,24,36,72  # sym
-uni246A Mono 8,11,16,24,36,72  # sym
-uni246A MonoItalic 8,11,16,24,36,72  # sym
+uni246A Mono 8  # sym
+uni246A MonoItalic 8,11  # sym
 uni246A Sans 8,11,16,24  # sym
 uni246A SansItalic 8,11,16,24,36,72  # sym
-uni246B Mono 8,11,16,24,36,72  # sym
-uni246B MonoItalic 8,11,16,24,36,72  # sym
-uni246B Sans 8,11,16,24,36,72  # sym
-uni246B SansItalic 8,11,16,24,36,72  # sym
-uni246C Mono 8,11,16,24,36,72  # sym
-uni246C MonoItalic 8,11,16,24,36,72  # sym
-uni246C Sans 8,11,16,24,36,72  # sym
-uni246C SansItalic 8,11,16,24,36,72  # sym
+uni246B Mono 8,11  # sym
+uni246B MonoItalic 8,11,16  # sym
+uni246C Mono 8,11  # sym
+uni246C MonoItalic 8,11  # sym
 uni246D Mono 8,11,16,24,36,72  # sym
 uni246D MonoItalic 8,11,16,24,36,72  # sym
 uni246D Sans 8,11,16,24,36,72  # sym
 uni246D SansItalic 8,11,16,24,36,72  # sym
-uni246E Mono 8,11,16,24,36,72  # sym
-uni246E MonoItalic 8,11,16,24,36,72  # sym
-uni246E Sans 8,11,16,24,36,72  # sym
-uni246E SansItalic 8,11,16,24  # sym
+uni246E Mono 8,11  # sym
+uni246E MonoItalic 8,11  # sym
+uni246E SansItalic 8  # sym
 uni246F Mono 8,11,16,24,36,72  # sym
 uni246F MonoItalic 8,11,16,24,36,72  # sym
-uni246F Sans 8,11,16,24,36,72  # sym
-uni246F SansItalic 8,11,16,24,36,72  # sym
-uni2470 Mono 8,11,16,24,36,72  # sym
-uni2470 MonoItalic 8,11,16,24,36,72  # sym
+uni246F SansItalic 16,24,36,72  # sym
+uni2470 Mono 8,11  # sym
+uni2470 MonoItalic 8,11,16  # sym
 uni2470 Sans 8,11,16,24,36,72  # sym
 uni2470 SansItalic 8,11,16,24,36,72  # sym
 uni2471 Mono 8,11,16,24,36,72  # sym
 uni2471 MonoItalic 8,11,16,24,36,72  # sym
-uni2471 Sans 8,11,16,24,36,72  # sym
+uni2471 Sans 8,11  # sym
 uni2471 SansItalic 8,11,16,24,36,72  # sym
 uni2472 Mono 8,11,16,24,36,72  # sym
 uni2472 MonoItalic 8,11,16,24,36,72  # sym
-uni2472 Sans 8,11,16,24,36,72  # sym
+uni2472 Sans 8,11  # sym
 uni2472 SansItalic 8,11,16,24,36,72  # sym
 uni2473 Mono 8,11,16,24,36,72  # sym
 uni2473 MonoItalic 8,11,16,24,36,72  # sym
-uni2473 Sans 8,11,16,24,36,72  # sym
-uni2473 SansItalic 8,11,16,24,36,72  # sym
+uni2473 Sans 8,11  # sym
+uni2473 SansItalic 8,11  # sym
 uni25CC Mono 8,11,16,24,36,72  # sym
 uni25CC MonoItalic 8,11,16,24,36,72  # sym
 uni25CC Sans 8,11,16,24,36,72  # sym
@@ -317,15 +288,13 @@ uni2691 MonoItalic 8,11  # sym
 uni2691 Sans 8,11  # sym
 uni2691 SansItalic 8,11  # sym
 uni26A0 Mono 8,11,16,24,36,72  # sym
-uni26A0 MonoItalic 8,11,16,24,36,72  # sym
+uni26A0 MonoItalic 8,11,16,24,36  # sym
 uni26A0 Sans 8,11,16,24,36,72  # sym
 uni26A0 SansItalic 8,11,16,24,36,72  # sym
 uni26F6 Mono 8,11  # sym
 uni26F6 MonoItalic 8,11  # sym
-uni270E Mono 8,11,16,24,36,72  # sym
-uni270E MonoItalic 8,11,16,24,36,72  # sym
-uni270E Sans 8,11,16,24,36,72  # sym
-uni270E SansItalic 8,11,16,24,36,72  # sym
+uni270E Mono 8,11  # sym
+uni270E MonoItalic 8,11,16,24,72  # sym
 uni29C9 Mono 8,11  # sym
 uni29C9 MonoItalic 8,11  # sym
 uni29C9 Sans 8,11  # sym
@@ -365,8 +334,6 @@ edieresis Mono 8,11,16  # mono
 edieresis MonoItalic 8,11,16  # mono
 ellipsis Mono 8,11,16,24,36,72  # mono
 ellipsis MonoItalic 8,11,16,24,36,72  # mono
-infinity Mono 8,11  # mono
-infinity MonoItalic 8,11  # mono
 odieresis Mono 8,11,16  # mono
 odieresis MonoItalic 8,16  # mono
 oe Mono 8,11  # mono
@@ -658,7 +625,7 @@ uni1E13 Mono 16  # other
 uni1E13 MonoItalic 16  # other
 uni1E13 Sans 8,11,16  # other
 uni1E13 SansItalic 8,11,16  # other
-uni1E13.ss01 Sans 8,11  # other
+uni1E13.ss01 Sans 11  # other
 uni1E13.ss01 SansItalic 8,11,16  # other
 uni1E19 Mono 11,16  # other
 uni1E19 MonoItalic 11,16  # other
@@ -696,7 +663,7 @@ uni1EA3 Sans 11  # other
 uni1EA3 SansItalic 16,24,36,72  # other
 uni1EA3.ss02 Mono 11  # other
 uni1EA3.ss02 MonoItalic 16,24,36,72  # other
-uni1EA3.ss02 Sans 8,11  # other
+uni1EA3.ss02 Sans 11  # other
 uni1EA3.ss02 SansItalic 16,24,36,72  # other
 uni1EA4 SansItalic 8,11  # other
 uni1EA5 MonoItalic 8  # other
@@ -709,11 +676,11 @@ uni1EA8 MonoItalic 8,11,16,24,36,72  # other
 uni1EA8 Sans 8,11,16,24,36  # other
 uni1EA8 SansItalic 11,16,24,36,72  # other
 uni1EA9 Mono 8,11,16,24  # other
-uni1EA9 MonoItalic 8,11,16,24  # other
+uni1EA9 MonoItalic 11,16,24  # other
 uni1EA9 Sans 11  # other
 uni1EA9.ss02 Mono 8,11,16,24,36,72  # other
-uni1EA9.ss02 MonoItalic 8,11,16,24  # other
-uni1EA9.ss02 Sans 11,16  # other
+uni1EA9.ss02 MonoItalic 11,16,24  # other
+uni1EA9.ss02 Sans 11  # other
 uni1EAA SansItalic 11,16  # other
 uni1EAE Sans 8,11,16,24  # other
 uni1EAE SansItalic 11,16  # other
@@ -730,11 +697,11 @@ uni1EB0 SansItalic 8,11,16,24,36  # other
 uni1EB1 Mono 8,11,16,24  # other
 uni1EB1 MonoItalic 11,16,24  # other
 uni1EB1 Sans 8,11,16,24  # other
-uni1EB1 SansItalic 8,11,16,24,36  # other
+uni1EB1 SansItalic 8,11,16,24  # other
 uni1EB1.ss02 Mono 11,16,24  # other
 uni1EB1.ss02 MonoItalic 11,16,24  # other
 uni1EB1.ss02 Sans 8,11,16,24  # other
-uni1EB1.ss02 SansItalic 8,11,16,24,36  # other
+uni1EB1.ss02 SansItalic 8,11,16,24  # other
 uni1EB3 Mono 11  # other
 uni1EB3 MonoItalic 16,24,36,72  # other
 uni1EB3 Sans 11  # other
@@ -824,3 +791,14 @@ aringacute Sans 8,11,16,24  # bold accent gap at small sizes; waits for the bold
 aringacute.ss02 Sans 8,11,16,24  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
 uni01CE.ss02 Sans 11  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
 uni01F5 Sans 11  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
+registered MonoItalic 8  # sym: symbols review batch 1, still tight here
+uni27E6 MonoItalic 8,11  # sym: symbols review batch 1, still tight here
+uni27E7 MonoItalic 8,11  # sym: symbols review batch 1, still tight here
+uni27E6 Mono 8,11  # sym: symbols review batch 1, still tight here
+uni27E7 Mono 8,11  # sym: symbols review batch 1, still tight here
+uni2600 SansItalic 11  # sym: symbols review batch 1, still tight here
+uni27E6 SansItalic 8,11  # sym: symbols review batch 1, still tight here
+uni27E7 SansItalic 8,11  # sym: symbols review batch 1, still tight here
+uni246A Sans 36,72  # sym: symbols review batch 1, still tight here
+uni27E6 Sans 8,11  # sym: symbols review batch 1, still tight here
+uni27E7 Sans 8,11  # sym: symbols review batch 1, still tight here

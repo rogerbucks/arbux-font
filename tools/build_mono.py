@@ -17,7 +17,7 @@ from glyphs import G, GLYPH_ORDER, P, S, Dot, m
 from accents import _bounds
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import features
-from extras import WSCALE
+from extras import WSCALE, wscale
 import build_var as bv
 import varstroke as vs
 
@@ -95,7 +95,7 @@ def master(wght, opsz, italic=False):
                 st = [Dot(d.x, d.y, d.r * sw / W) if isinstance(d, Dot) else d for d in st]   # dots slim with it
         if italic:
             st = bv.slant(st, p)
-        cs = vs.planned(("mono", italic, name), st, sw * WSCALE.get(name, 1.0))
+        cs = vs.planned(("mono", italic, name), st, sw * wscale(name, sw))
         bx0, _, bx1, _ = vs.bounds(cs)
         dx = (CELL - (bx1 - bx0)) / 2 - bx0
         pen = TTGlyphPen(None)
