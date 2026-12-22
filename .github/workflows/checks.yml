@@ -129,6 +129,8 @@ jobs:
               build/var/ArbuxMono*.ttf
           - name: Single-weight and Micro fonts build
             run: python tools/build_micro.py && python tools/build_static.py
+          - name: README pictures match the fonts
+            run: python tools/make_readme.py --check
           - name: Look-alike letters (report only)
             run: |
               for font in build/var/*.ttf; do

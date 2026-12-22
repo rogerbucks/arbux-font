@@ -1,0 +1,189 @@
+"""Draw the README's pictures from the real fonts and fill in its facts, so the page always shows the latest build.
+
+Reads the web fonts in fonts/variable/, writes docs/readme/<name>-light.svg and -dark.svg, and rewrites the part of
+README.md between the facts markers. Letters are stored as outlines, because GitHub does not load fonts in a README.
+tools/build_all.py runs this on every full build.
+
+    python3 tools/make_readme.py            # redraw
+    python3 tools/make_readme.py --check    # fail if the pictures or facts don't match the fonts in fonts/
+"""
+import io, os, sys
+import uharfbuzz as hb
+from fontTools.ttLib import TTFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = f"{ROOT}/docs/readme"
+FILES = {"sans": "ArbuxSans", "italic": "ArbuxSans-Italic", "mono": "ArbuxMono", "monoitalic": "ArbuxMono-Italic"}
+THEMES = {"light": dict(ink="#1f2328", mute="#59636e", acc="#c93a22", line="#d1d9e0"),
+          "dark": dict(ink="#f0f6fc", mute="#9198a1", acc="#ff8068", line="#3d444d")}
+W = 880                                   # about as wide as GitHub shows a README, so sizes are close to real pixels
+WEIGHTS = [(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold"),
+           (800, "ExtraBold")]
+FONTS, FACES = {}, {}
+
+
+def path_of(key):
+    return f"{ROOT}/fonts/variable/{FILES[key]}[opsz,wght].woff2"
+
+
+def load():
+    for key in FILES:
+        f = FONTS[key] = TTFont(path_of(key))
+        f.flavor = None
+        b = io.BytesIO(); f.save(b)
+        FACES[key] = hb.Face(b.getvalue())
+
+
+class Picture:
+    def __init__(self, height, colours):
+        self.h, self.c, self.defs, self.body = height, colours, {}, []
+
+    def outline(self, font, key):
+        if key not in self.defs:
+            d = []
+            n = lambda *v: " ".join(f"{round(x, 1):g}" for x in v)
+            fn = hb.DrawFuncs()
+            fn.set_move_to_func(lambda x, y, _: d.append("M" + n(x, y)))
+            fn.set_line_to_func(lambda x, y, _: d.append("L" + n(x, y)))
+            fn.set_quadratic_to_func(lambda a, b, x, y, _: d.append("Q" + n(a, b, x, y)))
+            fn.set_cubic_to_func(lambda a, b, e, f, x, y, _: d.append("C" + n(a, b, e, f, x, y)))
+            fn.set_close_path_func(lambda _: d.append("Z"))
+            font.draw_glyph(key[-1], fn)
+            self.defs[key] = (f"g{len(self.defs)}", "".join(d))
+        return self.defs[key]
+
+    def text(self, x, y, size, s, font="sans", wght=400, opsz=None, colour="ink", anchor="start", **features):
+        """One line of text with its baseline at y. The optical size follows the text size unless given. Returns its width."""
+        opsz = min(72, max(5, size)) if opsz is None else opsz
+        f = hb.Font(FACES[font]); f.set_variations({"wght": wght, "opsz": opsz})
+        buf = hb.Buffer(); buf.add_str(s); buf.guess_segment_properties()
+        hb.shape(f, buf, features)
+        if any(i.codepoint == 0 for i in buf.glyph_infos):
+            sys.exit(f"the {font} font lacks a character in {s!r}")
+        k = size / FACES[font].upem
+        width = sum(p.x_advance for p in buf.glyph_positions) * k
+        pen, uses = 0, []
+        for i, p in zip(buf.glyph_infos, buf.glyph_positions):
+            gid, d = self.outline(f, (font, wght, opsz, i.codepoint))
+            if d:
+                uses.append(f'<use href="#{gid}" x="{round(pen + p.x_offset, 1):g}" y="{round(p.y_offset, 1):g}"/>')
+            pen += p.x_advance
+        x -= {"start": 0, "middle": width / 2, "end": width}[anchor]
+        self.body.append(f'<g fill="{self.c[colour]}" transform="translate({x:.1f} {y:.1f}) scale({k:.5f} {-k:.5f})">'
+                         + "".join(uses) + "</g>")
+        return width
+
+    def rule(self, y):
+        self.body.append(f'<path d="M0 {y}H{W}" stroke="{self.c["line"]}"/>')
+
+    def svg(self):
+        defs = "".join(f'<path id="{i}" d="{d}"/>' for i, d in self.defs.values() if d)
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {self.h}" width="{W}" height="{self.h}">'
+                f'<defs>{defs}</defs>{"".join(self.body)}</svg>\n')
+
+
+def hero(c):
+    p = Picture(270, c)
+    p.text(-6, 150, 190, "Arbux", wght=600, colour="acc")
+    p.text(W, 78, 56, "Aa", anchor="end")
+    p.text(W, 146, 56, "Gg", "italic", anchor="end")
+    p.text(0, 226, 36, "Clear letters, from tiny to huge.")
+    return p
+
+
+def clear(c):
+    p = Picture(300, c)
+    for i, (s, label) in enumerate([("Il1", "I, l and 1"), ("O0", "O and 0"), ("B8ß", "B, 8 and ß"), ("rnm", "r n and m")]):
+        x = W * (i + 0.5) / 4
+        p.text(x, 92, 88, s, anchor="middle")
+        p.text(x, 132, 22, label, colour="mute", anchor="middle")
+    p.rule(160)
+    p.text(W * 0.25, 240, 80, "bdpq", anchor="middle")
+    p.text(W * 0.25, 284, 22, "Standard", colour="mute", anchor="middle")
+    p.text(W * 0.75, 240, 80, "bdpq", colour="acc", anchor="middle", ss01=True)
+    p.text(W * 0.75, 284, 22, "Dyslexia-friendly option", colour="mute", anchor="middle")
+    return p
+
+
+def weights(c):
+    p = Picture(438, c)
+    for i, (w, name) in enumerate(WEIGHTS):
+        y = 46 + i * 60
+        p.text(0, y, 44, "Reading made easy", wght=w)
+        p.text(490, y, 44, "Reading", "italic", wght=w)
+        p.text(W, y, 22, f"{name} {w}", colour="mute", anchor="end")
+    return p
+
+
+def sizes(c):
+    p = Picture(330, c)
+    for x, opsz, label in ((0, 5, "Drawn for 5px"), (W / 3, 16, "Drawn for 16px"), (W * 2 / 3, 72, "Drawn for 72px")):
+        p.text(x, 92, 84, "Page", opsz=opsz, colour="acc" if opsz == 5 else "ink")
+        p.text(x, 136, 22, label, colour="mute")
+    p.rule(162)
+    y = 162
+    for s in (12, 16, 24, 40):
+        y += s * 1.1 + 13
+        p.text(0, y, s, "Small text opens up, large text tightens.")
+        p.text(W, y, 18, f"{s}px", colour="mute", anchor="end")
+    return p
+
+
+def languages(c):
+    p = Picture(262, c)
+    for i, (s, label) in enumerate([("Crème brûlée, Straße, Łódź", "Latin"), ("Tiếng Việt rất đẹp", "Vietnamese"),
+                                    ("Καλημέρα κόσμε", "Greek"), ("Съешь ещё булок", "Cyrillic"),
+                                    ("← ↑ → ↓ ✓ ✗ ★ ☆ ① ② ③ ⚠ ♥ ⌂", "Symbols")]):
+        y = 38 + i * 50
+        p.text(0, y, 38, s)
+        p.text(W, y, 22, label, colour="mute", anchor="end")
+    return p
+
+
+def mono(c):
+    p = Picture(196, c)
+    for i, (s, col, f) in enumerate([("# O and 0, I and l and 1", "mute", "monoitalic"), ("def zoom(level=1.0):", "ink", "mono"),
+                                     ("    if level >= 0.10:", "ink", "mono"), ("        return level * 100", "acc", "mono")]):
+        p.text(0, 36 + i * 46, 32, s, f, colour=col)
+    return p
+
+
+PICTURES = [hero, clear, weights, sizes, languages, mono]
+
+
+def facts():
+    sizes = " · ".join(f"{n} {round(os.path.getsize(path_of(k)) / 1024)} KB" for k, n in
+                       [("sans", "Sans"), ("italic", "Sans Italic"), ("mono", "Mono"), ("monoitalic", "Mono Italic")])
+    return (f"| Version | Characters | Weights | Web font sizes |\n|---|---|---|---|\n"
+            f"| {FONTS['sans']['head'].fontRevision:.3f} | {len(FONTS['sans'].getBestCmap()):,} | 200 to 800, plus italics | {sizes} |\n")
+
+
+def outputs():
+    """path -> contents of everything this script writes."""
+    load()
+    out = {f"{OUT}/{f.__name__}-{t}.svg": f(c).svg() for f in PICTURES for t, c in THEMES.items()}
+    readme = open(f"{ROOT}/README.md", encoding="utf-8").read()
+    a, b = "<!-- facts:start (written by tools/make_readme.py) -->\n", "<!-- facts:end -->"
+    if a not in readme or b not in readme:
+        sys.exit("README.md has lost its facts markers")
+    out[f"{ROOT}/README.md"] = readme.split(a)[0] + a + facts() + b + readme.split(b, 1)[1]
+    return out
+
+
+def main(argv=()):
+    out = outputs()
+    if "--check" in argv:
+        stale = [os.path.relpath(p, ROOT) for p, s in out.items()
+                 if not os.path.exists(p) or open(p, encoding="utf-8").read() != s]
+        if stale:
+            sys.exit("out of date, run python3 tools/make_readme.py: " + ", ".join(stale))
+        print("README pictures and facts match the fonts")
+        return
+    os.makedirs(OUT, exist_ok=True)
+    for p, s in out.items():
+        open(p, "w", encoding="utf-8").write(s)
+    print(f"readme: {len(out) - 1} pictures, {sum(len(s) for p, s in out.items() if p.endswith('.svg')) // 1024} KB")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
