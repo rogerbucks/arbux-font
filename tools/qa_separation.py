@@ -14,15 +14,20 @@ Sizes are CSS px; the optical size axis follows the size (font-optical-sizing: a
 Run: python3 tools/qa_separation.py [--fonts build/var/X.ttf ...] [--sizes 11,16,...]
 Exit code 1 when anything fails that is not listed in tools/qa_separation_known.txt (glyph, font, sizes and a
 reason: accepted designs, or known issues still to fix). An entry excuses only its font and sizes.
+Solid pictures of the wide Unicode coverage (tools/solid.py: snowman, chess, maths alphabets) are one outline at every
+weight, so bold can't close anything in them. They are judged by eye, not here.
 The report lists glyph, size, and what closed.
 build_all.py runs it after every build and stops on a new problem.
 """
-import argparse, glob, os, sys
+import argparse, glob, os, re, sys, zlib
 import numpy as np
 import skia
 from scipy import ndimage
 from fontTools.ttLib import TTFont
-from fontTools.varLib.instancer import instantiateVariableFont
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import glyphs  # noqa: F401  (fills NEW)
+from more_letters import NEW
+from fontTools.varLib.models import normalizeValue, piecewiseLinearMap
 from fontTools.pens.basePen import BasePen
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -46,6 +51,9 @@ def known():
     return out
 
 
+PATTERN = re.compile(r"uni(28[0-9A-F]{2}|259[1-3])$")     # braille and shades: many dots at fixed places, sized to stay apart
+WIDE_FROM = 16         # px: characters of the wide Unicode coverage (phonetics, ancient Greek, maths ...) are held to
+                       # these limits from here up. Below, dense ones may blur in the heaviest weight.
 SIZES = [8, 11, 16, 24, 36, 72]       # px, the main sizes (8px = 6pt, the smallest supported size)
 HEAVY, REF = 800, 400
 EM_PX = 240                            # raster size of one em for the topology check (2.5 units per pixel)
@@ -109,24 +117,39 @@ def topology(ink):
     return parts, len(holes), gap * upx, counter * upx
 
 
+def by_design(font_path, sizes):
+    """Sizes grouped by the drawing they use (16, 24 and 36px share the text design), so each drawing is measured once."""
+    vf = TTFont(font_path); ax = next(a for a in vf["fvar"].axes if a.axisTag == "opsz")
+    seg = vf["avar"].segments["opsz"] if "avar" in vf else {-1.0: -1.0, 0.0: 0.0, 1.0: 1.0}
+    out = {}
+    for s in sizes:
+        v = normalizeValue(max(ax.minValue, min(ax.maxValue, s)), (ax.minValue, ax.defaultValue, ax.maxValue))
+        out.setdefault(round(piecewiseLinearMap(v, seg), 4), []).append(s)
+    return list(out.values())
+
+
 def check(font_path, sizes, names=None):
+    """sizes: px sizes that use the same drawing (by_design)."""
     vf = TTFont(font_path)
     axes = {a.axisTag: a for a in vf["fvar"].axes}
     opsz = lambda s: max(axes["opsz"].minValue, min(axes["opsz"].maxValue, s))
     order = [n for n in vf.getGlyphOrder() if not n.startswith("_c") and n not in (".notdef",)]
+    order = [n for n in order if not PATTERN.match(n)]
     if names:
         order = [n for n in order if n in names]
     fails = []
-    for s in sizes:
-        loc = opsz(s)
-        ref = instantiateVariableFont(TTFont(font_path), {"wght": REF, "opsz": loc}).getGlyphSet()
-        hv = instantiateVariableFont(TTFont(font_path), {"wght": min(HEAVY, axes["wght"].maxValue), "opsz": loc}).getGlyphSet()
-        for n in order:
-            a, b = raster(ref, n), raster(hv, n)
-            if a is None or b is None:
-                continue
-            pa, ha, _, _ = topology(a)
-            pb, hb, gap, cnt = topology(b)
+    loc = opsz(sizes[0])
+    ref = vf.getGlyphSet(location={"wght": REF, "opsz": loc})
+    hv = vf.getGlyphSet(location={"wght": min(HEAVY, axes["wght"].maxValue), "opsz": loc})
+    for n in order:
+        wide = n.split(".")[0] in NEW
+        judged = [s for s in sizes if s >= WIDE_FROM or not wide]
+        a, b = (raster(ref, n), raster(hv, n)) if judged else (None, None)
+        if a is None or b is None or wide and np.array_equal(a, b):          # a solid picture, the same at every weight
+            continue
+        pa, ha, _, _ = topology(a)
+        pb, hb, gap, cnt = topology(b)
+        for s in judged:
             why = []
             if pb < pa:
                 why.append(f"{pa - pb} part(s) joined")
@@ -154,9 +177,11 @@ def main():
     sizes = [int(x) for x in a.sizes.split(",")]
     names = set(a.glyphs.split(",")) if a.glyphs else None
     from multiprocessing import Pool
-    jobs = [(f, [s], names) for f in a.fonts for s in sizes]
+    todo = set(names or TTFont(a.fonts[0]).getGlyphOrder())
+    parts = [{n for n in todo if zlib.crc32(n.encode()) % 3 == k} for k in range(3)]           # even shares of the work
+    jobs = [(f, group, part) for f in a.fonts for group in by_design(f, sizes) for part in parts]
     with Pool() as pool:
-        res = pool.starmap(check, jobs)
+        res = pool.starmap(check, jobs, chunksize=1)
     per = {}
     for (f, _, _), r in zip(jobs, res):
         per.setdefault(f, []).extend(r)

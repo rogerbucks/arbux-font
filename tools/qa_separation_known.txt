@@ -1252,3 +1252,1418 @@ uhungarumlaut SansItalic 36  # 12° italic (2026-12-23): already tight at anothe
 uni0402 SansItalic 11  # 12° italic (2026-12-23): already tight at another size in ExtraBold, now just under the line here too
 uni04F3 SansItalic 36  # 12° italic (2026-12-23): already tight at another size in ExtraBold, now just under the line here too
 uni1EE1 SansItalic 8,11  # 12° italic (2026-12-23): already tight at another size in ExtraBold, now just under the line here too
+colonmonetary MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+notelement Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+notelement MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+notelement Sans 16,24  # wide coverage: dense in the heaviest weight, lighter weights are clear
+notelement SansItalic 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+peseta Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+peseta MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+theta1 Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+u10144 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1014A Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1014A MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1014A Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1014A SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1014E Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1014E MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1014E Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1014E SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u10150 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10150 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10150 Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10150 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10151 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10151 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10151 Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10151 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10153 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10153 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10153 Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10153 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10155 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10155 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10156 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10156 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10156 Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10156 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10174 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10174 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10174 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10174 SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10189 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10189 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10189 Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10189 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10787.ss01 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u10788.ss01 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u10789 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10789.ss01 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10789.ss01 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10789.ss01 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u10789.ss01 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1078A Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1078A SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1078A.ss01 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1078C.ss01 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1078C.ss01 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1078C.ss01 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1078D.ss01 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1078D.ss01 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1078D.ss01 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u10791 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10791 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u10791 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u10791 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1079B Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1079B MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1079B Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1079B SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1079C MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1079C SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1079D Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1079D MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1079D Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1079D SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u107A1 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u107A1 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u107A1 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u107A1 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u107AB Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u107AB MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u107AB Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u107AB SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u107AC Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u107AC MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u107AC Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u107AC SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u107AD Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u107AD MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u107AD Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u107AD SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u107AE Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u107AE SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u107B9 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u107B9 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u107B9 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u107B9 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF04 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF04 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1DF04 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF06 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF06 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF06 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF0C Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF0C SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF0D Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF0D MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF0D Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1DF0D SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1DF0E Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1DF0E Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1DF0F Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF0F MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF0F Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF0F SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF12 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF12 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF13 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF13 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF17 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1DF17 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1DF17 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1DF17 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1DF19.ss01 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1DF19.ss01 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1DF1C MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1DF1C Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1DF1C SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1DF1E Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF1E MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1DF1E Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1DF1E SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1E06C SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F107 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F10B Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F10B MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F10D Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F10D MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F10E Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F10E MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F10F MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F110 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F110 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F111 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F111 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F112 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F113 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F113 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F114 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F115 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F116 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F116 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F117 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F117 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F119 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F11A Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F11A MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F11B Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F11C Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F11C MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F11D Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F11D MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F11E Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F11E MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F120 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F121 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F121 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F122 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F126 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F127 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F127 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F129 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F129 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F12B Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F12B MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F12C Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F12C MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F12D Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F12D MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F12E MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F12F Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F12F MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F14C Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F14C MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F14E Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F16F Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F16F MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F16F Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F16F SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F192 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F192 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F193 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F193 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F194 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F194 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F196 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F196 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F197 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F197 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F198 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F198 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F199 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F199 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F19B Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F19B MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F19C Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F19C MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F19C Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F19C SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F19C.ss01 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F19C.ss01 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F19C.ss01 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F19C.ss01 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F19F Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F19F MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F1A0 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1A0 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1A1 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1A1 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1A2 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1A2 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1A3 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F1A3 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F1A4 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1A4 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1A5.ss01 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1A5.ss01 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1A5.ss01 Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1A5.ss01 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1A7 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F1A7 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F1A8 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F1A8 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F1A8 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F1A8 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F1A9 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F1A9 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F1AA Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1AA MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1AB Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F1AB MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1AC Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+u1F1AC MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1AD Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1AD MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1E6 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1E6 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1E7 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1E7 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1E8 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1E8 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1E9 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1E9 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1EA Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1EA MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1EB Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1EB MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1EC Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1EC MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1ED Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1ED MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1EE Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1EE MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1EF Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1EF MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F0 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F0 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F1 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F1 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F2 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F2 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F3 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F3 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F4 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F4 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F5 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F5 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F6 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F6 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F7 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F7 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F8 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F8 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F9 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1F9 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1FA Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1FA MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1FB Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1FB MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1FC Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1FC MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1FD Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1FD MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1FE Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1FE MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1FF Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+u1F1FF MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni0194 Sans 16,24  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0194 SansItalic 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni01A3 Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni01A3 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni01C5 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni01C6 Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni01C6 MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni01C6.ss01 Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni01C6.ss01 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni01CA Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni01CA MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni01F2 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni01F2 MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni01F3 Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni01F3 MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni01F3.ss01 Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni01F3.ss01 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni0238.ss01 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni0238.ss01 Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0238.ss01 SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0239.ss01 Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0239.ss01 SansItalic 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni023A Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni023A MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni023A Sans 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni023A SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni023E Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni023E MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni023E Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni023E SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0255 Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0255 SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0257.ss01 Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni0257.ss01 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni0257.ss01 SansItalic 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0263 Sans 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0263 SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0264 Sans 16,24  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0264 SansItalic 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni026C Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni026C SansItalic 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0286 Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0286 SansItalic 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0291 MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni029D Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni029D SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni02A0.ss01 Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni02A0.ss01 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni02A0.ss01 Sans 16,24  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni02A0.ss01 SansItalic 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni02A4.ss01 Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni02A4.ss01 SansItalic 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni02A5.ss01 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni02A6 Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni02A6 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni02A6 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni02A8 Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni02A8 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni02A8 Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni02A8 SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni02AC SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni02E0 Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni02E0 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni02E0 Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni02E0 SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni030F Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni030F Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni033B Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni033B MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni033B Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni033B SansItalic 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0352 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni0352 MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni0352 Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0352 SansItalic 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0356 Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni0356 Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0356 SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni03D4 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni03D4 MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni0473 Sans 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0473 SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0478 Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni0478 MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni052A Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni052A MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni052B Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni052B MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1D1E MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1D2D Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1D2D SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1D5D Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1D5D SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1D66 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1D66 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1D7A Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1D7A SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1D83 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1D83 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1D83 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1D91.ss01 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1D91.ss01 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1D91.ss01 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DA8 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DA8 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DBD Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DBD Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DC0 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DC0 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DC0 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DC0 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DC1 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DC1 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DC1 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DC1 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DD4.ss02 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DD4.ss02 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DD4.ss02 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DD4.ss02 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DEA Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DEA MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DEA Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DEA SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DEB Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DEB MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DEB Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DEB SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DF2 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DF2 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DF2 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DF2 SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DF2.ss02 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DF2.ss02 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DF2.ss02 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DF2.ss02 SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DF3 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DF3 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DF3 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DF3 SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DF4 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DF4 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DF4 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DF4 SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DFD MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DFD SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DFF Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DFF MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DFF Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DFF SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1F0A Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F0A MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F0B Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F0B MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F0C Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F0C MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F0D Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F0D MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F2A Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F2A MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F2B Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F2B MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F2C Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F2C MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F2D Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F2D MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F42 Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni1F4A Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F4A MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F4B Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F4B MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F4C Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F5B Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F5B MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F5D Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F5D MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F62 Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni1F63 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1F6A Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F6A MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F6B Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F6B MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F6C Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F6C MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F6D Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F6D MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F8A Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F8A MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F8B Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F8B MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F8C Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F8C MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F8D Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F8D MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F90 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F91 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F92 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F93 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F95 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F96 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F97 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F9A Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F9A MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F9B Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F9B MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F9C Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F9C MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F9D Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F9D MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1FA2 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1FA3 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1FAA Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1FAA MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1FAB Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1FAB MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1FAC Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1FAC MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1FAD Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1FAD MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1FAE MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1FC2 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1FC3 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1FC4 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1FC7 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2031 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2031 MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni20A5 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni20A6 Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni20A6 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni20A8 Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni20A8 MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni20A9 Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni20A9 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni20A9 Sans 16,24  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni20A9 SansItalic 16,24  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni20B1 Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni20B1 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni20B1 Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni20B1 SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni20DA MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni20DA SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2100 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2100 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2100.ss02 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2100.ss02 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2100.ss02 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2101 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2103 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2103 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2105 Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2105 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2114 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2117 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2117 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2117 Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2117 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2121 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2121 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2123 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2123 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni213B Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni213B MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni214C Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni214C MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni214D Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni214D MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni214F Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni214F MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2163 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2163 MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2165 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2165 MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2166 Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2166 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2167 Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2167 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2168 MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni216A MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni216B Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni216B MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2176 Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2176 MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni217B Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni217B MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2182 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2182 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni219A SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni219B MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni219B SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni21AE MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni21AE SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni21CE Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni21CE SansItalic 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni21E0 MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni21ED MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni21F4 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni21FD Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni21FD MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni21FE Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni21FE MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni21FF Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni21FF MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni220C Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni220C MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni220C Sans 16,24  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni220C SansItalic 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni221C Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni221C MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni221C Sans 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni221C SansItalic 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni222F Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni222F MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2230 Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2230 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2230 Sans 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni2230 SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni2254 MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2255 MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni225C Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni225C MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni225C Sans 16,24  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni225C SansItalic 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni225D Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni225D MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni225D Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni225D SansItalic 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni225D.ss01 Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni225D.ss01 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni225D.ss01 Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni225D.ss01 SansItalic 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni225F Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni225F MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni225F Sans 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni225F SansItalic 16,24  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni2274 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2274 MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2274 Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni2274 SansItalic 16,24  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni2289 Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2289 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2289 Sans 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni2289 SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni228C Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni228C MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni228C Sans 16,24  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni228C SansItalic 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni228E MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni228E SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni229A Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni229A MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni229A Sans 16,24  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni229A SansItalic 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni229B MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni229B SansItalic 16,24  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni229C Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni229C MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni229C Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni229C SansItalic 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni22AD Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni22AD MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni22AD Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni22AD SansItalic 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni22B9 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni22B9 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni22D8 MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni22D9 MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni22E3 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni22E3 MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni22E3 Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni22E3 SansItalic 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni22EC Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni22EC MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni22EC Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni22EC SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni230C Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni230C MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni230C Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni230C SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni230D Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni230D Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni230D SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni230E Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni230E Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni230E SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni230F Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni230F MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni230F Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni230F SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2324 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2324 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2325 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2325 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2326 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni232B Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni232C Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni232C MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni232E Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni232E MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni232E Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni232E SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni234C MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni234D Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni234D MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni234E Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni234E MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni234E SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2353 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2354 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2354 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2355 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2355 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2355 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni235F Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni235F MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni236A Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni236A MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni236A Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni236A SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni236E Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni236E MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni236E Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni236E SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni236F Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni236F MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni237C Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni237C MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni237C SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2381 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2381 SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2381.ss02 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2381.ss02 SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2382 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2382 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2382.ss02 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2383 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2383 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2383 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2383.ss02 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2383.ss02 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2384 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2384 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2387 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni238C Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni238C MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2393 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2393 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni23D4 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni23D4 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni23D5 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni23D5 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni23E3 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni23E3 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2400 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2400 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2401 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2401 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2402 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2402 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2403 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2404 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2404 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2405 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2405 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2406 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2406 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2407 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2407 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2409 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2409 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni240A MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni240A SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2410 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2410 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2411 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2411 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2412 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2412 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2413 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2413 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2414 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2414 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2414 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2415 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2415 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2416 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2416 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2418 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2418 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2419 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2419 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2419 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni241A Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni241A MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni241B Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni241B MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni241E MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni241E SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2421 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2421 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2424 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2424 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2474 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2474 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2475 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2476 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2477 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2477 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2478 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2479 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2479 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni247B Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni247B MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni247C Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni247C MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni247D Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni247D MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni247F Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni247F MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2480 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2480 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2482 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2482 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2483 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2483 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2485 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2485 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2486 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2486 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2487 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2487 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2491 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2491 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2492 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2492 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2494 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2494 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2495 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2495 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2496 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2496 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2497 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2497 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2499 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2499 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni249A Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni249A MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni249B Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni249B MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni249C Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni249C MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni249C.ss02 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni249C.ss02 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni249C.ss02 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni249D Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni249D MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni249E Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni249E MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni249F Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni249F MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24A0 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24A0 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24A2 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24A2 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24A2 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24A3 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24A3 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24A6 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24A6 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24A8 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24A8 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24AA Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24AA MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24AB Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24AB MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24AC Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24AC MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24AD Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24AD MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24AE MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24B0 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24B0 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24B3 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24B3 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24B4 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24B4 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24B6 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24B6 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24B7 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24B7 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24B9 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24B9 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24BD Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24BD MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24C0 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24C0 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24C2 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24C2 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24C3 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24C3 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24C5 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24C6 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24C6 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24C7 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24C7 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24C9 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24C9 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24CA Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24CA MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24CB Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24CB MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24CC Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24CC MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24CD Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24CD MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24CE Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24CE MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24CF Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24CF MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24D0.ss02 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24D0.ss02 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24D3 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24D3 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24D3.ss01 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24D3.ss01 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24D5 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24D5 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24D6 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24D6 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24D7 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24D8 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24D8 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24D8 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24D8 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24D9 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24D9 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24D9 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24D9 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24DA Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24DA MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24DC MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24DD MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24DF MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24E0 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24E0.ss01 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24E0.ss01 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24E4 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24E5 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24E6 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24E7 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24E8 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24E8 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24EA Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24EA MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni24F5 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24F5 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24F6 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24F6 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24F6 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24F7 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24F7 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24F8 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24F8 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24F8 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24F9 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24F9 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24FA Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24FA MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24FB Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24FB MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24FB SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24FC Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24FC MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24FD Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24FD MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24FE Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24FE SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni260A MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni260B MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni26A4 Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni26A4 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni26A9 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni26AD Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni26AD MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni26CC Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni26CC MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni26CC SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni26E2 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni26E2 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2783 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2783 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27BE Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27BE MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27BF MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27C1 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27C1 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27C1 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27C1 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27C3 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni27C3 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni27C3 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni27C3 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni27C4 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni27C4 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni27C4 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni27C4 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni27C7 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27C7 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27C7 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27C7 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27CE MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27CE SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27CF MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27CF SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27D0 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27D1 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27D1 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27D1 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27D1 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27F4 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni27F4 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni290C Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni290C MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni290D Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni290D MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni290E Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni290E MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni290F Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni290F MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2910 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2910 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2911 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2911 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2915 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2915 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2915 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2915 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni293C MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni293C Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni293C SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni293D Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni293D Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni293D SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2982 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2982 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2982 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2982 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2993 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2993 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2993 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2993 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2994 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2994 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2994 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2994 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni299D MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni299D Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni299D SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni299E Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni299E MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni299E Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni299E SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni29AF SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29B7 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29B7 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29B7 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29B7 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29B9 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29B9 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29B9 Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29B9 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29BC Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29BC MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29BC Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29BC SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29BE Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29BE MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29BE SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29C0 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29C0 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29C0 Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29C0 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29C1 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29C1 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29C1 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29C2 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni29C2 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni29C8 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29C8 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29C8 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29C8 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29E1 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29E1 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni29E1 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A0C Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A0C MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A10 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A10 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A15 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A15 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A15 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A15 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A16 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A16 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A16 Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A16 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A27 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2A27 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2A27 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2A27 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2A28 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A28 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A28 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A28 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A32 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A32 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A32 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A32 SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A34 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A34 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A34 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A34 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A35 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A35 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A35 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A35 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A37 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A37 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A38 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A38 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A38 Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A38 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A3A Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A3A MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A3A Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A3A SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A3B Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A3B Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A3B SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A40 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A41 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A41 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A41 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A41 SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A44 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A44 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A45 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A45 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A50 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A50 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A50 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A50 SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A74 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A75 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A75 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A78 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A78 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A78 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A78 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A79 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A79 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A79 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A79 SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A7A Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A7A MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A7A Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A7A SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A7B Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A7B MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A7B Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A7B SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A7C Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A7C MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A7C Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A7C SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A7F Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A7F MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A7F Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A7F SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A80 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A80 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A80 Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A80 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A97 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A97 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A97 Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A97 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A98 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A98 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A98 Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A98 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2AA1 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2AA1 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2AA1 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2AA1 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2AA2 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2AA2 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2AA2 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2AA2 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2AA3 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2AA3 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2AA3 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2AA3 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2ADC MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2ADC SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2AE1 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2AE1 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2AF7 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2AF7 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2AF8 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2AF8 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2AFB Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2AFB MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B31 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B31 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B31 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B31 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B32 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B32 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B37 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B37 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B38 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B38 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B3A Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B3A MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B3A SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2B5A MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2B6A Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B6A MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B6C Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B6C MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B70 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B70 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B72 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B72 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B76 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B7E Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B7E MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B92 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B92 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B93 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B93 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2BD5 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2BD8 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2BD8 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2BD8 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2BD8 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2BE0 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2BE0 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2BE0 Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2BE0 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2C65 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2C65 Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni2C65 SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni2C65.ss02 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2C65.ss02 Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni2C65.ss02 SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni2C66 Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2C66 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2C66 Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni2C66 SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni2C74 Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni2C74 SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni2C77 Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni2C77 SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni2C7A Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni2C7A SansItalic 16,24  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni2DFD Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2DFD MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2DFD Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2DFD SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2DFE Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2DFE MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2DFE Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2DFE SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2DFF Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2DFF MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2DFF Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2DFF SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E08 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2E08 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2E08 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2E08 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E16 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E16 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E16 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E16 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E1A Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E1A MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E1A Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E1A SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E2D Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E2D MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E49 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2E49 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2E49 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2E49 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2E4C Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2E4C MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2E4C Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2E4C SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2E4E Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E4E MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E4E Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E4E SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E4F Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E4F MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E4F Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E4F SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2E53 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2E53 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2E53 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2E53 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2E54 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2E54 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2E54 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni2E54 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA66A Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA66A MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA66B MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA66C Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA66C MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA66D Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA66D MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA676 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA676 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA676 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA676 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA680 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA684 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA684 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA685 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA685 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA717 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA717 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA717 Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA717 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA718 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA718 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA718 SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA728 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA728 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA728 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA728 SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA73A Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA73A SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA73B Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA73B SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA743 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA743 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA745 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA745 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA74C Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA74C MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA74C Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA74C SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA752 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA752 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA753 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA753 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA759 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA75F Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA75F SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA770 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA78E Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA78E SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA797 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA7A8 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA7A8 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA7AD Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uniA7AD Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uniA7AD SansItalic 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uniA7BC Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA7BC MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA7BC Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA7BC SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA7C2 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA7C2 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA7C3 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA7C3 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniA7F8 Sans 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniA7F8 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniAB36 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniAB36 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniAB36 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniAB36 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniAB39 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniAB39 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniAB39 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniAB39 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniAB3A Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniAB3A Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniAB3A SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniAB3B Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniAB3B MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniAB3B Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniAB3B SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniAB3C Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniAB3C MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniAB3C Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniAB3C SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniAB41 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniAB41 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniAB44 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniAB44 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniAB49 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniAB49 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniAB49 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniAB49 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniAB4A Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniAB4A MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniAB4A Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniAB4A SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uniAB54 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniAB66 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniAB67 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniAB67 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniAB67 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniFB03 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniFB03 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniFB04 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uniFB04 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)

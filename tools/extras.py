@@ -15,6 +15,8 @@ Imported at the end of glyphs.py, after scripts.py; registers into glyphs.G.
 import copy
 import math
 import unicodedata
+import json
+import os
 import accents
 import scripts
 from accents import name_of, _bounds, _shift, _make, _register, ABOVE, mk_acute, mk_dieresis, mk_dot, _gap, _h
@@ -24,16 +26,37 @@ from symbols import sym, xform, arc, poly, ax
 
 WSCALE = {}          # glyph -> stroke weight factor (small figures are drawn lighter so they don't look bold)
 SYM_CAP = {}         # glyph -> stroke above which it grows only a third as fast (symbols whose gaps close in bold)
+MONO_CAP = {}        # the same for Arbux Mono, where wide glyphs are squeezed (default: SYM_CAP)
+MONO_RATE = {}
 SYM_RATE = {}        # glyph -> how fast it grows past SYM_CAP, if not a third (0: stops there)
 
 
 def wscale(name, W, mono=False):
     """Stroke factor for a glyph at stroke W: WSCALE, and for capped symbols a slower climb past SYM_CAP."""
     f = WSCALE.get(name, 1.0) * (MONO_WSCALE.get(name, 1.0) if mono else 1.0)
-    cap = SYM_CAP.get(name)
+    cap = MONO_CAP.get(name, SYM_CAP.get(name)) if mono else SYM_CAP.get(name)
     if cap and W > cap:
-        f *= (cap + (W - cap) * SYM_RATE.get(name, 1 / 3)) / W
+        f *= (cap + (W - cap) * (MONO_RATE.get(name, SYM_RATE.get(name, 1 / 3)) if mono else SYM_RATE.get(name, 1 / 3))) / W
     return f
+
+
+def load_bold_caps():
+    """Stroke caps measured by tools/fit_bold.py (bold_caps.json), on top of those set by hand. Last import step."""
+    HAND_CAP.update(SYM_CAP)
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bold_caps.json")
+    if not os.path.exists(path):
+        return
+    data = json.load(open(path))
+    for table, key in ((SYM_CAP, "sans"), (MONO_CAP, "mono")):
+        for cap, names in data[key].items():
+            for n in names:
+                if n in G:
+                    table[n] = int(cap)
+                    if int(cap) <= 72:
+                        (SYM_RATE if key == "sans" else MONO_RATE)[n] = 0.0
+
+
+HAND_CAP = {}
 FIG = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 
 

@@ -23,6 +23,7 @@ from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib.removeOverlaps import removeOverlaps
 import build_var as bv
+import webfonts
 from qa_separation import raster
 
 
@@ -198,7 +199,7 @@ def instance(fam, italic, wv, wn, win):
     f = TTFont(out)
     f["head"].flags |= 1 << 3          # hinted: force integer ppem (Font Bakery integer_ppem_if_hinted)
     f.save(out)
-    f.flavor = "woff2"; f.save(out.replace(".ttf", ".woff2"))
+    webfonts.write(out, out.replace(".ttf", ".woff2"), webfonts.split(f)[0])      # everyday characters only
     print("static:", os.path.basename(out), flush=True)
     return out
 

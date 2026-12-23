@@ -19,6 +19,10 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import features
 from extras import WSCALE, wscale
 import build_var as bv
+import more_marks as mm
+from more_grid import GRID, UPRIGHT
+from more_letters import NEW
+from solid import Cut
 import varstroke as vs
 
 CELL = 620
@@ -66,24 +70,41 @@ def squeeze(strokes, sx, x0):
     return out
 
 
+def line_room(name, st, W):
+    """Widest a glyph's centre lines may be: the cell less its sides and one stroke. Characters of the wide Unicode coverage
+    count the stroke they are really drawn with, and solid pictures have none, so those stay the same at every weight."""
+    if all(isinstance(s, Cut) for s in st):
+        W = 0
+    elif name.split(".")[0] in NEW:
+        W *= wscale(name, W, mono=True)
+    return CELL * (1 - 2 * MIN_SIDE) - W
+
+
 def master(wght, opsz, italic=False):
     W = bv.MONO_WGHT[wght] + bv.WADD[opsz]
     wp = bv.weight_params(bv.MONO_WGHT[wght])
     if "xh" in bv.MONO_OPSZ[opsz]:
         wp["xh"] = bv.MONO_OPSZ[opsz]["xh"] + (wp["xh"] - bv.AIRYK["xh"])
     p = P(**dict(bv.AIRYK, **dict(bv.MONO_OPSZ[opsz], **wp), W=W, zero="slash", mono_room=CELL * (1 - 2 * MIN_SIDE), **(bv.ITALIC if italic else {})))
-    room = CELL * (1 - 2 * MIN_SIDE) - W
     glyphs, metrics, cmap = {}, {}, {0x20: "space"}
     nd = TTGlyphPen(None)
     for (x0, y0, x1, y1) in [(50, 0, 450, 700), (100, 50, 400, 650)]:
         nd.moveTo((x0, y0)); nd.lineTo((x0, y1)); nd.lineTo((x1, y1)); nd.lineTo((x1, y0)); nd.closePath()
     glyphs[".notdef"] = nd.glyph(); metrics[".notdef"] = (CELL, 50)
     glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (CELL, 0)
+    anchors, mark_box = {}, {}
+    takes_accents = set(mm.bases())
     for name, (uni, fn) in G.items():
         st = mono_forms(name, fn(p)[0], p)
+        if not st:                                                # the blank braille cell
+            glyphs[name] = TTGlyphPen(None).glyph(); metrics[name] = (CELL, 0); cmap[uni] = name
+            RAW.setdefault(italic, {}).setdefault((wght, opsz), {})[name] = ([], [], [])
+            continue
         x0, _, x1, _ = _bounds(st)
         sw = W
-        if x1 - x0 > room:
+        placed = name in GRID or name in mm.MARKS
+        room = line_room(name, st, W)
+        if x1 - x0 > room and not placed:
             f = room / (x1 - x0)
             st = squeeze(st, f, x0)
             # A squeezed glyph keeps its stroke, so its gaps shrink; above Regular, the added weight shrinks with
@@ -93,19 +114,28 @@ def master(wght, opsz, italic=False):
                 q = math.ceil(f ** 1.5 * 4) / 4            # in 1/4 steps, so stems and dots stay shared (slim.py)
                 sw = base + (W - base) * q
                 st = [Dot(d.x, d.y, d.r * sw / W) if isinstance(d, Dot) else d for d in st]   # dots slim with it
-        if italic:
+        if name in takes_accents:
+            anchors[name] = bv.anchor(st, p)
+        lean = italic and name not in GRID and name not in UPRIGHT
+        if lean:
             st = bv.slant(st, p)
         R = (bv.CORNER_W if wght > 400 else bv.MONO_WGHT[400]) + bv.WADD[opsz]
         cs = vs.planned(("mono", italic, name), st, sw * wscale(name, sw, mono=True),
-                        regular=R * wscale(name, R, mono=True), slant=bv.SLANT if italic else 0)
-        bx0, _, bx1, _ = vs.bounds(cs)
+                        regular=R * wscale(name, R, mono=True), slant=bv.SLANT if lean else 0)
+        bx0, by0, bx1, by1 = vs.bounds(cs)
         dx = (CELL - (bx1 - bx0)) / 2 - bx0
+        if name in GRID:
+            dx = 0
+        elif name in mm.MARKS:
+            dx = mm.default_dx(name, CELL); mark_box[name] = (bx0, by0, bx1, by1)
+        if name in anchors:
+            anchors[name] = (*anchors[name], dx)
         pen = TTGlyphPen(None)
         vs.draw(cs, pen, dx=dx, nd=5)                           # unrounded: kept for slim.py
         RAW.setdefault(italic, {}).setdefault((wght, opsz), {})[name] = (list(pen.points), list(pen.endPts), list(pen.types))
         g = pen.glyph(); g.flags[0] |= 0x40
         glyphs[name] = g
-        metrics[name] = (CELL, round(bx0 + dx))
+        metrics[name] = (0 if name in mm.MARKS else CELL, round(bx0 + dx))
         if uni is not None:
             cmap[uni] = name
     for name, (uni, wf) in features.SPACES.items():
@@ -132,8 +162,10 @@ def master(wght, opsz, italic=False):
     fb.font["OS/2"].panose.bProportion = 9      # monospaced
     fb.setupPost(isFixedPitch=1, italicAngle=-bv.SLANT if italic else 0)
     fb.setupHead(unitsPerEm=1000, macStyle=2 if italic else 0)
-    addOpenTypeFeaturesFromString(fb.font, features.gsub_fea(GLYPH_ORDER, mono=True))
-    FEA[(italic, wght, opsz)] = features.gsub_fea(GLYPH_ORDER, mono=True)
+    fea = features.gsub_fea(GLYPH_ORDER, mono=True) + mm.ccmp_fea(GLYPH_ORDER)
+    fea += mm.mark_fea(anchors, mark_box, p, mm.default_dx("", CELL), bv.slant_x(p) if italic else lambda x, y: x)
+    addOpenTypeFeaturesFromString(fb.font, fea)
+    FEA[(italic, wght, opsz)] = fea
     path = f"{bv.OUT}/masters/ArbuxMono{'-Italic' if italic else ''}-wght{wght}-opsz{opsz}.ttf"
     os.makedirs(os.path.dirname(path), exist_ok=True)
     fb.save(path)
@@ -167,7 +199,9 @@ def main(italic=False):
     import slim
     size, info = slim.slim(unslimmed, RAW[italic], f"{bv.OUT}/masters/ArbuxMono{'-Italic' if italic else ''}-wght%d-opsz%d.ttf",
                            base + ".woff2", base + ".ttf")
-    print("slim woff2:", os.path.basename(base) + ".woff2", size // 1024, "KB", info)
+    import webfonts
+    parts = webfonts.variable(base + ".ttf", base + ".woff2")      # everyday, Extra, Symbols
+    print("slim woff2:", os.path.basename(base), size // 1024, "KB, split into", " + ".join(str(n // 1024) for n in parts), "KB", info)
     print("mono:", base + ".ttf")
 
 

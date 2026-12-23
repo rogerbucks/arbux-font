@@ -206,7 +206,8 @@ def g_a(P):
     sa = P.nw * 0.90
     ya = P.xh * (0.58 + 0.03 * b)        # heavy strokes: lift the top arch to give the bowl room
     ry = k["X"] + P.ov - ya
-    top = S(sa, k["B"]).L(sa, ya).arc(sa / 2, ya, sa / 2, ry, 0, 152, P.n, join=False)
+    foot = getattr(P, "a_foot", k["B"])  # æ ends this stem inside its e
+    top = S(sa, foot).L(sa, ya).arc(sa / 2, ya, sa / 2, ry, 0, 152, P.n, join=False)
     ybt = P.xh * (0.54 + 0.04 * b) - k["w"]
     rb = sa * 0.48
     cy = (ybt + k["B"] - P.ov) / 2
@@ -791,6 +792,25 @@ import accents  # noqa: E402  (registers accented + extra Western European lette
 import symbols  # noqa: E402  (punctuation, currency, maths, arrows, shapes, UI symbols)
 import scripts  # noqa: E402  (Greek and Cyrillic)
 import extras   # noqa: E402  (the rest of the agreed set: small figures, maths, accents, ẞ, more Cyrillic …)
+import more_letters  # noqa: E402  (Unicode coverage: rest of Latin, IPA, archaic Greek, more Cyrillic, raised letters)
+import more_latin  # noqa: E402  (Latin Extended-C, capitals of phonetic letters)
+import more_marks  # noqa: E402  (combining accents, ancient Greek, mark anchors)
+import more_phonetics  # noqa: E402  (phonetic extensions, dialect letters, raised phonetic letters)
+import more_medieval  # noqa: E402  (Latin Extended-D, tone letters, encoded ligatures)
+import more_cyrillic  # noqa: E402  (Cyrillic Extended, letters over letters, the rest of the accents)
+import more_symbols  # noqa: E402  (punctuation, currency, arrows, maths)
+import more_maths  # noqa: E402,F401  (maths A and B, supplemental operators)
+import more_arrows  # noqa: E402,F401  (arrows A, B, C, block and dingbat arrows)
+import more_shapes    # noqa: E402  (geometric shapes, stars, asterisks, crosses, ornaments)
+import more_punctuation # noqa: E402  (Supplemental Punctuation, Ornamental Dingbats)
+import more_technical   # noqa: E402  (technical and letter-like signs)
+import more_pictures    # noqa: E402  (weather, chess, zodiac, planets, signs, hands)
+import more_alphabets   # noqa: E402  (mathematical alphabets)
+import more_ancient     # noqa: E402,F401  (ancient Greek numbers and music, Cyrillic Extended-D)
+import more_grid  # noqa: E402  (box drawing, blocks, braille)
+import more_legacy  # noqa: E402,F401  (legacy computing: block pictures)
+import more_enclosed  # noqa: E402,F401  (circled and squared letters, control pictures)
 import features  # noqa: E402  (alternates for stylistic sets, tabular figures, case forms; GSUB code)
+extras.load_bold_caps()
 
 GLYPH_ORDER = [".notdef", "space"] + list(G.keys()) + list(features.SPACES)

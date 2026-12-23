@@ -25,7 +25,10 @@ import math
 import skia
 from skeleton import Dot
 import varstroke as vs
-from accents import COMPOSITE, kern_fea
+from accents import COMPOSITE, _bounds, kern_fea
+import more_marks as mm
+from more_grid import GRID, UPRIGHT
+from solid import Cut
 import features
 from extras import WSCALE, wscale
 
@@ -100,6 +103,18 @@ def slant(strokes, P):
     return out
 
 
+def slant_x(P):
+    """Where slant() moves a point: used for the anchors that place accents."""
+    t = math.tan(math.radians(SLANT))
+    return lambda x, y: x + t * (y - P.xh / 2)
+
+
+def anchor(strokes, P):
+    """Upright anchor of a letter for combining accents: its middle, and the heights of its top and bottom."""
+    box = _bounds(strokes)
+    return (box[0] + box[2]) / 2, *mm.anchor_heights(P, box)
+
+
 def master(wght, opsz, ref, kern_pairs, italic=False):
     W = WGHT[wght] + WADD[opsz]
     wp = weight_params(WGHT[wght])
@@ -114,18 +129,32 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
         nd.moveTo((x0, y0)); nd.lineTo((x0, y1)); nd.lineTo((x1, y1)); nd.lineTo((x1, y0)); nd.closePath()
     glyphs[".notdef"] = nd.glyph(); metrics[".notdef"] = (500, 50)
     glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (ref["space"] - adv_tight, 0)
-    dxs = {}
+    dxs, anchors, mark_box = {}, {}, {}
+    takes_accents = set(mm.bases())
+    mark_dx = mm.default_dx("", ref["metrics"]["n"][0])
     for name, (uni, fn) in G.items():
         st = fn(p)[0]
+        still = name in ref["still"]                           # a solid picture: one outline, one spacing in every master
+        if not st:                                             # the blank braille cell
+            glyphs[name] = TTGlyphPen(None).glyph(); metrics[name] = (ref["metrics"][name][0], 0); cmap[uni] = name
+            RAW.setdefault(italic, {}).setdefault((wght, opsz), {})[name] = ([], [], [])
+            continue
+        lean = italic and name not in GRID and name not in UPRIGHT
+        if name in takes_accents:
+            anchors[name] = anchor(st, p)
         R = (CORNER_W if wght > 400 else WGHT[400]) + WADD[opsz]
-        cs = vs.planned(("sans", italic, name), slant(st, p) if italic else st, W * wscale(name, W),
-                        regular=R * wscale(name, R), slant=SLANT if italic else 0)
-        xmin, _, xmax, _ = vs.bounds(cs)
+        cs = vs.planned(("sans", italic, name), slant(st, p) if lean else st, W * wscale(name, W),
+                        regular=R * wscale(name, R), slant=SLANT if lean else 0)
+        xmin, ymin, xmax, ymax = vs.bounds(cs)
         adv0, lsb0, w0 = ref["metrics"][name]
-        if name in COMPOSITE:                                  # sit on the base letter, plus its extra air
+        if name in GRID:
+            dx = 0
+        elif name in mm.MARKS:
+            dx = mm.default_dx(name, ref["metrics"]["n"][0]); mark_box[name] = (xmin, ymin, xmax, ymax)
+        elif name in COMPOSITE:                                # sit on the base letter, plus its extra air
             dx = dxs[COMPOSITE[name]] + (adv0 - ref["metrics"][COMPOSITE[name]][0]) / 2
         else:
-            lsb = lsb0 - ((xmax - xmin) - w0) / 2 - tight / 2  # centre in the reference advance
+            lsb = lsb0 - ((xmax - xmin) - w0) / 2 - (0 if still else tight / 2)  # centre in the reference advance
             dx = lsb - xmin
         dxs[name] = dx
         pen = TTGlyphPen(None)
@@ -134,7 +163,8 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
         g = pen.glyph()
         g.flags[0] |= 0x40                                      # OVERLAP_SIMPLE
         glyphs[name] = g
-        metrics[name] = (adv0 - adv_tight, round(xmin + dx))
+        fixed = name in GRID or name in mm.MARKS or still
+        metrics[name] = (adv0 if fixed else adv0 - adv_tight, round(xmin + dx))
         if uni is not None:
             cmap[uni] = name
     for name, (uni, wf) in features.SPACES.items():
@@ -161,6 +191,8 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
     fb.setupPost(italicAngle=-SLANT if italic else 0)
     extra = LARGE_KERN if opsz == 72 else {}
     fea = features.gsub_fea(GLYPH_ORDER) + kern_fea({pr: ref["kerns"].get(pr, 0) + extra.get(pr, 0) for pr in kern_pairs})
+    fea += mm.ccmp_fea(GLYPH_ORDER) + mm.mark_fea({n: (*a, dxs[n]) for n, a in anchors.items()}, mark_box, p, mark_dx,
+                                                  slant_x(p) if italic else lambda x, y: x)
     addOpenTypeFeaturesFromString(fb.font, fea)
     FEA[(italic, wght, opsz)] = fea
     fb.setupHead(unitsPerEm=1000, macStyle=2 if italic else 0)
@@ -171,8 +203,18 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
     return path
 
 
+def still_glyphs():
+    """Glyphs made only of finished outlines (tools/solid.py), which look the same at every weight and size."""
+    p = P(**dict(AIRYK, **weight_params(WGHT[400]), W=WGHT[400]))
+    drawn = ((n, fn(p)[0]) for n, (_, fn) in G.items() if n not in GRID and n not in mm.MARKS and n not in COMPOSITE)
+    return {n for n, st in drawn if st and all(isinstance(s, Cut) for s in st)}
+
+
 def main(italic=False):
     refs = {wg: reference(W, italic) for wg, W in WGHT.items()}
+    still = still_glyphs()
+    for r in refs.values():
+        r["metrics"].update({n: refs[400]["metrics"][n] for n in still}); r["still"] = still
     pairs = sorted(set().union(*(r["kerns"] for r in refs.values())) | set(LARGE_KERN))
     ds = DesignSpaceDocument()
     for tag, name, lo, df, hi in [("wght", "Weight", 200, 400, 800), ("opsz", "Optical size", 5, 16, 72)]:
@@ -202,7 +244,9 @@ def main(italic=False):
     import slim
     size, info = slim.slim(unslimmed, RAW[italic], f"{OUT}/masters/ArbuxSans{'-Italic' if italic else ''}-wght%d-opsz%d.ttf",
                            base + ".woff2", base + ".ttf")
-    print("slim woff2:", os.path.basename(base) + ".woff2", size // 1024, "KB", info)
+    import webfonts
+    parts = webfonts.variable(base + ".ttf", base + ".woff2")      # everyday, Extra, Symbols
+    print("slim woff2:", os.path.basename(base), size // 1024, "KB, split into", " + ".join(str(n // 1024) for n in parts), "KB", info)
     print("variable font:", base + ".ttf", len(pairs), "kerning pairs")
 
 
@@ -232,7 +276,7 @@ def finalize(font, family, style, ps_family=None):
     for t in font["cmap"].tables:                          # no-break spaces, soft hyphen … share an existing glyph
         if t.isUnicode():
             for u, g in features.SHARED.items():
-                if g in names:
+                if g in names and (u < 0x10000 or t.format == 12):
                     t.cmap.setdefault(u, g)
     os2 = font["OS/2"]
     os2.fsType = 0                                         # installable embedding: the OFL allows it without limits

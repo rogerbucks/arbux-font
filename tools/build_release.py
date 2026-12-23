@@ -18,6 +18,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 import build_var as bv
 from build_static import WEIGHTS, style_name
+from webfonts import PARTS, part
 
 ROOT, OUT = bv.ROOT, f"{bv.ROOT}/build/release"
 VERSION = f"{bv.VERSION:.3f}"
@@ -51,7 +52,7 @@ def check(path):
     """Problems with one font file, as a list of sentences."""
     f, base, bad = TTFont(path), os.path.basename(path), []
     name = f["name"].getDebugName
-    ps = base.split("[")[0].rsplit(".", 1)[0]
+    ps = base.replace("-Extra[", "[").replace("-Symbols[", "[").split("[")[0].rsplit(".", 1)[0]    # parts of the same font
     if "[" in base and "-" not in ps:
         ps += "-Regular"
     family = {"ArbuxSans": "Arbux Sans", "ArbuxMono": "Arbux Mono", "ArbuxMicro": "Arbux Micro"}[ps.split("-")[0]]
@@ -102,6 +103,7 @@ def main(argv=None):
     ttf = [(f"{var}/{n}.ttf", f"variable/{n}.ttf") for n in VARIABLE] + [(f"{st}/{n}.ttf", f"static/{n}.ttf") for n in STATIC]
     otf = [(f"{st}/{n}.otf", f"{n}.otf") for n in STATIC]
     web = [(s[:-4] + ".woff2", d[:-4] + ".woff2") for s, d in ttf]
+    web += [(f"{var}/{x}.woff2", f"variable/{x}.woff2") for x in (part(n, p) for n in VARIABLE for p in PARTS)]
     src = [(p, os.path.relpath(p, f"{ROOT}/build/sources")) for p in
            sorted(glob.glob(f"{ROOT}/build/sources/**/*", recursive=True)) if os.path.isfile(p)]
     missing = [s for s, _ in ttf + otf + web if not os.path.exists(s)] + ([] if src else ["build/sources"])
@@ -125,7 +127,9 @@ def main(argv=None):
         what="Single-weight OpenType fonts for design and print apps.",
         which="Install these or the TTF fonts, not both, because they share the same names.\n"
               "For everyday use on Windows choose the TTF fonts, which are sharper at small sizes."))
-    pack("WOFF2", web)
+    pack("WOFF2", web, "Web fonts. variable/ holds each font in three files: everyday characters, -Extra "
+                       "(phonetics, ancient Greek, historic letters) and -Symbols (arrows, maths, shapes, pictures).\n"
+                       "web/arbux.css in the repository loads the last two only when a page needs them. static/ has the everyday characters only.\n")
     pack("sources", src)
     open(f"{OUT}/notes.md", "w").write(f"""An original font family built to be easy to read, on screens, in long text and at any zoom level.
 

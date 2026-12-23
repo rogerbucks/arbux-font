@@ -19,7 +19,7 @@ SPECIAL = set()    # new letters that need their own optical spacing
 
 
 def name_of(uv):
-    return UV2AGL.get(uv, f"uni{uv:04X}")
+    return UV2AGL.get(uv, f"uni{uv:04X}" if uv < 0x10000 else f"u{uv:X}")
 
 
 def _bounds(strokes):
@@ -431,18 +431,19 @@ def _pair(a, b, gap):
 
 
 def g_ae(P):
-    sa, ls, _ = G["a"][1](P)
+    p2 = copy.copy(P); p2.a_foot = P.w + m(P)["ry"] * 0.36     # the a's stem ends inside the e's curve, with no foot of its own
+    sa, ls, _ = G["a"][1](p2)
     se, _, rs = G["e"][1](P)
-    xa = _bounds(sa)[2] - P.w            # the a's right stem
-    xe = _bounds(se)[0] + P.w            # the e's left curve
+    xa = _bounds(sa)[2]                  # the a's right stem
+    xe = _bounds(se)[0]                  # the e's left curve
     return sa + _shift(se, xa - xe), ls, rs
 
 
 def g_oe(P):
     so, ls, _ = G["o"][1](P)
     se, _, rs = G["e"][1](P)
-    xo = _bounds(so)[2] - P.w
-    xe = _bounds(se)[0] + P.w
+    xo = _bounds(so)[2]
+    xe = _bounds(se)[0]
     return so + _shift(se, xo - xe), ls, rs
 
 

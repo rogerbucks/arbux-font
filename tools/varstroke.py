@@ -507,20 +507,20 @@ def slim_contours(strokes, W, plan=None, regular=None, slant=0.0):
 
 
 def _slim(strokes, W, corner, tan):
-    from skeleton import Dot
+    from skeleton import Dot, Fill
     w = W / 2
     out = []
     parts = []                                              # (stroke, runs, ring) or a Dot
     pf = []                                                 # width factor of each part (S.wf)
     for s in strokes:
-        if isinstance(s, Dot):
+        if isinstance(s, (Dot, Fill)):
             parts.append(s); pf.append(1.0)
         else:
             sub = [_stroke_runs(sp) for sp in _split_moves(s.p)]
             parts += sub; pf += [getattr(s, "wf", 1.0)] * len(sub)
-    flat = [(k, run) for k, x in enumerate(parts) if not isinstance(x, Dot) and not x[1] for run in x[0]]
-    fw = [pf[k] for k, x in enumerate(parts) if not isinstance(x, Dot) and not x[1] for run in x[0]]
-    solid = [x[0][0] for x in parts if not isinstance(x, Dot) and x[1]]
+    flat = [(k, run) for k, x in enumerate(parts) if not isinstance(x, (Dot, Fill)) and not x[1] for run in x[0]]
+    fw = [pf[k] for k, x in enumerate(parts) if not isinstance(x, (Dot, Fill)) and not x[1] for run in x[0]]
+    solid = [x[0][0] for x in parts if not isinstance(x, (Dot, Fill)) and x[1]]
     if _PLAN is None or _PLAN.recording:
         kinds = _decide(_classify(flat, solid, tan))
     else:
@@ -544,6 +544,21 @@ def _slim(strokes, W, corner, tan):
         if isinstance(x, Dot):
             ops = [("M", (x.x + x.r, x.y))] + _cap_slim((x.x, x.y), (1, 0), x.r) + _cap_slim((x.x, x.y), (-1, 0), x.r)
             out.append(_reverse(ops) if _decide(_area(ops) >= 0) else ops)
+            continue
+        if isinstance(x, Fill):
+            ops, it = [], skia.Path.Iter(x.p, False)
+            while True:
+                verb, pts = it.next()
+                if verb == skia.Path.kDone_Verb:
+                    break
+                q = [(t.x(), t.y()) for t in pts]
+                if verb == skia.Path.kMove_Verb:
+                    ops.append(("M", q[0]))
+                elif verb == skia.Path.kLine_Verb:
+                    ops.append(("L", q[1]))
+                elif verb == skia.Path.kQuad_Verb:
+                    ops.append(("Q", q[1], q[2]))
+            out.append(_reverse(ops) if _decide((_area(ops) >= 0) != x.hole) else ops)
             continue
         runs, ring = x
         if ring:

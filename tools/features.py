@@ -17,6 +17,7 @@ Imported at the end of glyphs.py, after extras.py.
 import copy
 import accents
 import extras
+import more_letters
 from accents import name_of
 from glyphs import G
 from skeleton import Dot
@@ -183,6 +184,7 @@ SPACES = {
     name_of(0x2007): (0x2007, lambda sp, mt: mt["zero.tnum"][0]),   # figure space: one tabular figure
     name_of(0x2008): (0x2008, lambda sp, mt: mt["period"][0]),      # punctuation space
     name_of(0x2009): (0x2009, lambda sp, mt: 200),                  # thin space
+    name_of(0x205F): (0x205F, lambda sp, mt: 222),                  # medium mathematical space (4/18 em)
     name_of(0x200A): (0x200A, lambda sp, mt: 100),                  # hair space
     name_of(0x200B): (0x200B, lambda sp, mt: 0),                    # zero width space
     name_of(0x2060): (0x2060, lambda sp, mt: 0),                    # word joiner
@@ -190,3 +192,4 @@ SPACES = {
 ZERO_WIDTH = {name_of(0x200B), name_of(0x2060)}
 # code points that share an existing glyph (set in build_var.finalize)
 SHARED = {0xA0: "space", 0x202F: "space", 0xAD: "hyphen", 0x2010: "hyphen", 0x2011: "hyphen", 0x2012: "endash"}
+SHARED.update(more_letters.SHARE)

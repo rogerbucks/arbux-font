@@ -13,13 +13,23 @@ import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools.varLib.iup import iup_delta
 from scipy.spatial import cKDTree
+from webfonts import part
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Largest allowed WOFF2, in KB (1 KB = 1000 bytes). Raise one only with the reason in the commit message.
-LIMIT_KB = {"ArbuxSans[opsz,wght]": 178, "ArbuxSans-Italic[opsz,wght]": 205,
-            "ArbuxMono[opsz,wght]": 238, "ArbuxMono-Italic[opsz,wght]": 272}
+# These are the everyday files. Raised 2026-12-23 (from 178, 205, 238, 272): 37 combining accents and the anchors that
+# place them on any letter.
+LIMIT_KB = {"ArbuxSans[opsz,wght]": 199, "ArbuxSans-Italic[opsz,wght]": 234,
+            "ArbuxMono[opsz,wght]": 252, "ArbuxMono-Italic[opsz,wght]": 292}
+# The two files a page fetches only when it uses their characters (tools/webfonts.py). Set 2026-12-23 at the full Unicode
+# coverage of Latin, Greek, Cyrillic and symbols.
+PART_LIMIT_KB = {"Extra": {"ArbuxSans[opsz,wght]": 440, "ArbuxSans-Italic[opsz,wght]": 515,
+                           "ArbuxMono[opsz,wght]": 560, "ArbuxMono-Italic[opsz,wght]": 660},
+                 "Symbols": {"ArbuxSans[opsz,wght]": 790, "ArbuxSans-Italic[opsz,wght]": 905,
+                             "ArbuxMono[opsz,wght]": 860, "ArbuxMono-Italic[opsz,wght]": 965}}
 MAX_REPEATED = 0.10      # share of stored outline pieces that are copies of another one
-MAX_POINTS = 35         # outline points stored per character (flat bold ends need two more per end than round ones)
+MAX_POINTS = 35         # outline points stored per everyday character (flat bold ends need two more per end than round ones)
+MAX_POINTS_ALL = 48     # the same for the whole font: script, black-letter and picture symbols need more points than letters
 MAX_TINY = 60           # combined weight-and-size changes of 1 unit or less, stored per character
 MAX_SHAPE = 5.0          # largest outline difference before/after slimming, in 1/1000 em
 SETTINGS = [(200, 5), (200, 16), (400, 5), (400, 10), (400, 16), (400, 72), (800, 5), (800, 16), (800, 72), (600, 8), (300, 40)]
@@ -61,6 +71,19 @@ def stored(font):
             pieces += 1
     chars = len(set(font.getBestCmap().values()))
     return repeated / pieces, points / chars, tiny / chars
+
+
+def everyday_points(font, chars):
+    """Outline points stored per character for these characters only, with the shared pieces they use."""
+    cmap, glyf = font.getBestCmap(), font["glyf"]
+    todo, seen = [cmap[u] for u in chars], set()
+    while todo:
+        name = todo.pop()
+        if name not in seen:
+            seen.add(name)
+            todo += [c.glyphName for c in glyf[name].components] if glyf[name].isComposite() else []
+    points = sum(len(glyf[n].coordinates) for n in seen if glyf[n].numberOfContours > 0)
+    return points / len({cmap[u] for u in chars})
 
 
 def hb_font(path):
@@ -147,13 +170,24 @@ def check(args):
         return base, [(False, "files", f"{base}.ttf and .woff2 must both exist")]
     kb = os.path.getsize(woff) / 1000
     rows.append((kb <= LIMIT_KB[base], "1 size", f"{kb:.0f} KB (limit {LIMIT_KB[base]})"))
-    font = TTFont(woff)
+    everyday = set(TTFont(woff).getBestCmap())
+    web = set(everyday)
+    for name, limit in PART_LIMIT_KB.items():
+        file = part(woff, name)
+        kb = os.path.getsize(file) / 1000 if os.path.exists(file) else float("inf")
+        rows.append((kb <= limit[base], f"1 size, {name} file", f"{kb:.0f} KB (limit {limit[base]})"))
+        web |= set(TTFont(file).getBestCmap()) if kb < 1e9 else set()
+    lost = set(TTFont(ttf).getBestCmap()) ^ web
+    rows.append((not lost, "1 nothing lost in the split", f"{len(lost)} characters differ between the web files and the TTF"))
+    font = TTFont(ttf); font["post"].formatType = TTFont(woff)["post"].formatType
     glyf, hmtx = font["glyf"], font["hmtx"]
     off = [n for n in font.getGlyphOrder() if glyf[n].numberOfContours and hmtx[n][1] != glyf[n].xMin]
     rows.append((not off, "2 side spacing", f"{len(off)} characters off-centre"))
     rep, points, tiny = stored(font)
     rows.append((tiny <= MAX_TINY, "3 rounding noise", f"{tiny:.0f} tiny changes per character (limit {MAX_TINY})"))
-    rows.append((points <= MAX_POINTS, "4 outline points", f"{points:.0f} per character (limit {MAX_POINTS})"))
+    few = everyday_points(font, everyday & set(font.getBestCmap()))
+    rows.append((few <= MAX_POINTS, "4 outline points, everyday", f"{few:.0f} per character (limit {MAX_POINTS})"))
+    rows.append((points <= MAX_POINTS_ALL, "4 outline points, whole font", f"{points:.0f} per character (limit {MAX_POINTS_ALL})"))
     rows.append((rep <= MAX_REPEATED, "5 repeated shapes", f"{rep:.0%} (limit {MAX_REPEATED:.0%})"))
     rows.append((font["post"].formatType == 3, "6 no glyph names in WOFF2", f"post format {font['post'].formatType:g}"))
     ref = f"{before}/{base}.ttf"

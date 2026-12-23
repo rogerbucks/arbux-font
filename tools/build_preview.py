@@ -9,6 +9,9 @@ from accents import COMPOSITE, SPECIAL, BELOW_ONLY, kern_fea
 from spacing import optical_sidebearings, auto_kern
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import features
+from more_letters import XZONE
+from more_marks import MARKS, default_dx
+from more_grid import GRID, CELL as GRID_CELL
 from extras import WSCALE, wscale
 import varstroke as vs
 
@@ -50,12 +53,23 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
     cmap[0x20] = "space"
     for name, (uni, fn) in G.items():
         strokes, ls, rs = fn(p)
+        if not strokes:                                  # the blank braille cell
+            glyphs[name] = TTGlyphPen(None).glyph(); metrics[name] = (GRID_CELL, 0); cmap[uni] = name
+            LAST.setdefault("w", {})[name] = (GRID_CELL, 0, 0)
+            continue
         scale = wscale(name, p.W)
         if getattr(p, "regular", p.W) < p.W:            # heavier than Regular: spacing sees the real, squarer ends
             pp = vs.union(vs.slim_contours(strokes, p.W * scale, regular=p.regular * wscale(name, p.regular)))
         else:
             pp = outline(strokes, p.W * scale)
         xmin, ymin, xmax, ymax = pp.bounds
+        if name in MARKS or name in GRID:                # own place: over the letter before, or in a fixed cell
+            dx = round(default_dx(name, metrics["n"][0])) if name in MARKS else 0
+            adv = 0 if name in MARKS else GRID_CELL
+            glyphs[name] = to_ttglyph(pp, dx)
+            metrics[name] = (adv, round(xmin + dx)); cmap[uni] = name
+            LAST.setdefault("w", {})[name] = (adv, round(xmin + dx), xmax - xmin)
+            continue
         if name in COMPOSITE:
             # accented letter: exactly the base letter's position and advance
             # accented letter: the base letter's position, plus a little air on both sides so
@@ -70,8 +84,8 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
             if uni is not None:
                 cmap[uni] = name
             continue
-        if p.optical and ((len(name) == 1 and name.isalpha()) or name in FIGS or name in SPECIAL):
-            lower = len(name) == 1 and name.islower()
+        if p.optical and ((len(name) == 1 and name.isalpha()) or name in FIGS or name in SPECIAL or name in XZONE):
+            lower = len(name) == 1 and name.islower() or name in XZONE
             zone = (0, p.xh) if lower else (0, p.cap)
             depth = 0.16 * (zone[1] - zone[0])
             ref = p.sb * 1.22 if lower else p.sb * 1.32
