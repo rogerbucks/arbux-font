@@ -9,7 +9,7 @@ from accents import COMPOSITE, SPECIAL, BELOW_ONLY, kern_fea
 from spacing import optical_sidebearings, auto_kern
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import features
-from extras import WSCALE
+from extras import WSCALE, wscale
 import varstroke as vs
 
 DIRECTIONS = {
@@ -50,9 +50,9 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
     cmap[0x20] = "space"
     for name, (uni, fn) in G.items():
         strokes, ls, rs = fn(p)
-        scale = WSCALE.get(name, 1.0)
+        scale = wscale(name, p.W)
         if getattr(p, "regular", p.W) < p.W:            # heavier than Regular: spacing sees the real, squarer ends
-            pp = vs.union(vs.slim_contours(strokes, p.W * scale, regular=p.regular * scale))
+            pp = vs.union(vs.slim_contours(strokes, p.W * scale, regular=p.regular * wscale(name, p.regular)))
         else:
             pp = outline(strokes, p.W * scale)
         xmin, ymin, xmax, ymax = pp.bounds
