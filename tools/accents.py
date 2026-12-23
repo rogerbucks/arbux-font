@@ -19,7 +19,7 @@ SPECIAL = set()    # new letters that need their own optical spacing
 
 
 def name_of(uv):
-    return UV2AGL.get(uv, f"uni{uv:04X}")
+    return UV2AGL.get(uv, f"uni{uv:04X}" if uv < 0x10000 else f"u{uv:X}")
 
 
 def _bounds(strokes):
