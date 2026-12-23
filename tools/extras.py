@@ -447,7 +447,8 @@ for uv in list(range(0x180, 0x250)) + list(range(0x1E00, 0x1F00)):
 # ---------------------------------------------------------------- symbol stroke caps and heavy shapes (symbols review)
 for _n in ["uni%04X" % (0x2460 + i) for i in range(20)] + ["copyright", "registered", "uni27E6", "uni27E7", "uni26A0",
                                                            "arrowdblleft", "arrowdblright", "uni21C4", "uni21C5", "uni2328", "uni270E",
-                                                           "uni2600", "uni263C", "infinity"]:
+                                                           "uni2600", "uni263C", "infinity",
+                                                           "trademark", "at", "paragraph"]:   # open-gap check (2026-12-23)
     SYM_CAP[_n] = 80                     # past Medium, these thicken a third as fast so gaps stay open
 CIRCLED = {"uni%04X" % (0x2460 + _i): _i + 1 for _i in range(20)}
 MONO_WSCALE = {n: 0.62 for n, k in CIRCLED.items() if k >= 10}   # Mono ⑩–⑳: narrow digits need a clearly thinner stroke
