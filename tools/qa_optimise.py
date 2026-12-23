@@ -18,10 +18,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Largest allowed WOFF2, in KB (1 KB = 1000 bytes). Raise one only with the reason in the commit message.
 # These are the everyday files. Raised 2026-12-23 (from 178, 205, 238, 265): 37 combining accents and the anchors that
 # place them on any letter.
-LIMIT_KB = {"ArbuxSans[opsz,wght]": 196, "ArbuxSans-Italic[opsz,wght]": 231,
-            "ArbuxMono[opsz,wght]": 250, "ArbuxMono-Italic[opsz,wght]": 290}
-EXTRA_LIMIT_KB = {"ArbuxSans[opsz,wght]": 330, "ArbuxSans-Italic[opsz,wght]": 380,
-                  "ArbuxMono[opsz,wght]": 405, "ArbuxMono-Italic[opsz,wght]": 465}      # the -Extra file (tools/webfonts.py)
+LIMIT_KB = {"ArbuxSans[opsz,wght]": 199, "ArbuxSans-Italic[opsz,wght]": 234,
+            "ArbuxMono[opsz,wght]": 252, "ArbuxMono-Italic[opsz,wght]": 292}
+EXTRA_LIMIT_KB = {"ArbuxSans[opsz,wght]": 345, "ArbuxSans-Italic[opsz,wght]": 395,
+                  "ArbuxMono[opsz,wght]": 420, "ArbuxMono-Italic[opsz,wght]": 485}      # the -Extra file (tools/webfonts.py)
 MAX_REPEATED = 0.10      # share of stored outline pieces that are copies of another one
 MAX_POINTS = 35         # outline points stored per character (flat bold ends need two more per end than round ones)
 MAX_TINY = 60           # combined weight-and-size changes of 1 unit or less, stored per character

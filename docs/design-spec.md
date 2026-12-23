@@ -144,7 +144,8 @@ small print values. None of them has been tested with readers. Sizes are at 100%
   1,396 KB to 715 KB. The flatter bold ends then added about 18%: now 841 KB (Sans 169, Sans Italic 197, Mono 223 and
   Mono Italic 252).
 - 💡 **Claude, 2026-12-23:** each web font comes in two files, so the wider character set doesn't slow everyday pages. The main
-  file has the everyday characters and the common accents. The **Extra** file has the rest, and `web/arbux.css` makes a browser fetch
+  file has the everyday characters and the usual accents. The **Extra** file has the rest and every accent, because a browser draws a letter
+  and its accent from one file, and `web/arbux.css` makes a browser fetch
   it only when a page needs it. The installable fonts hold everything in one file. Single-weight web files and the Obsidian
   theme have the everyday characters only.
 - ✅ **Roger:** in Obsidian, Arbux is **its own theme**, separate from the ThoughtKnot plug-in.

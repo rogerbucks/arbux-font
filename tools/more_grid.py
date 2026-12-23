@@ -14,6 +14,7 @@ from symbols import ax
 
 CELL = 620                   # width of a grid character in every family (the Mono cell)
 TOP, BOTTOM = 950, -250      # the line's top and bottom
+LAP = 20                     # box lines run a little past the line, so no hairline shows between two rows
 GRID = set()                 # glyphs drawn in cell coordinates: fixed width, not moved, not squeezed, not slanted
 
 
@@ -60,8 +61,8 @@ def box(l=0, r=0, u=0, d=0):
             out = []
             if l: out.append(rect(0, y - half[l], x + v if (u or d) else x, y + half[l]))
             if r: out.append(rect(x - v if (u or d) else x, y - half[r], CELL, y + half[r]))
-            if u: out.append(rect(x - half[u], y - z if (l or r) else y, x + half[u], TOP))
-            if d: out.append(rect(x - half[d], BOTTOM, x + half[d], y + z if (l or r) else y))
+            if u: out.append(rect(x - half[u], y - z if (l or r) else y, x + half[u], TOP + LAP))
+            if d: out.append(rect(x - half[d], BOTTOM - LAP, x + half[d], y + z if (l or r) else y))
             return out
         e = t / 2
         out = []
@@ -85,7 +86,7 @@ def box(l=0, r=0, u=0, d=0):
                 else:
                     near = y + sgn * g                                  # the horizontal line nearest this arm
                     stop = near - sgn * e if side else (y if other else y - sgn * (g + e))
-                a, b = sorted((stop, TOP if sgn == 1 else BOTTOM))
+                a, b = sorted((stop, TOP + LAP if sgn == 1 else BOTTOM - LAP))
                 out.append(rect(sx - e, a, sx + e, b))
         for s in ((-1, 1) if dh else (0,)):
             sy = y + s * g
@@ -160,7 +161,8 @@ def rounded(sx, sy):
         pts = lambda q: [(x + sx * (r - q * math.cos(math.pi / 2 * i / n)), y + sy * (r - q * math.sin(math.pi / 2 * i / n))) for i in range(n + 1)]
         return [Ring4(pts, r + h, r - h, (x + sx * r, y + sy * r), sx, sy),
                 rect(*sorted((x + sx * r, CELL if sx > 0 else 0))[:1], y - h, sorted((x + sx * r, CELL if sx > 0 else 0))[1], y + h),
-                rect(x - h, min(y + sy * r, TOP if sy > 0 else BOTTOM), x + h, max(y + sy * r, TOP if sy > 0 else BOTTOM))]
+                rect(x - h, min(y + sy * r, TOP + LAP if sy > 0 else BOTTOM - LAP), x + h,
+                     max(y + sy * r, TOP + LAP if sy > 0 else BOTTOM - LAP))]
     return fn
 
 
