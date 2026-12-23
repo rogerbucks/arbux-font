@@ -16,7 +16,7 @@ SYMBOL = set()
 
 
 def name_of(uv):
-    return UV2AGL.get(uv, f"uni{uv:04X}")
+    return UV2AGL.get(uv, f"uni{uv:04X}" if uv <= 0xFFFF else f"u{uv:X}")
 
 
 def sym(uv, ls="O", rs="O"):

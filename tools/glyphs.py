@@ -799,7 +799,9 @@ import more_phonetics  # noqa: E402  (phonetic extensions, dialect letters, rais
 import more_medieval  # noqa: E402  (Latin Extended-D, tone letters, encoded ligatures)
 import more_cyrillic  # noqa: E402  (Cyrillic Extended, letters over letters, the rest of the accents)
 import more_symbols  # noqa: E402  (punctuation, currency, arrows, maths)
+import more_maths  # noqa: E402,F401  (maths A and B, supplemental operators)
 import more_grid  # noqa: E402  (box drawing, blocks, braille)
+import more_enclosed  # noqa: E402,F401  (circled and squared letters, control pictures)
 import features  # noqa: E402  (alternates for stylistic sets, tabular figures, case forms; GSUB code)
 extras.load_bold_caps()
 

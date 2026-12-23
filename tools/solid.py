@@ -1,0 +1,242 @@
+"""Solid shapes for symbols: silhouettes, and letters cut out of black discs and squares.
+
+A solid shape is worked out once, from the Regular drawing, with real union / subtract / intersect. Every weight then
+uses that same outline, so all masters match point for point, the shape adds nothing to the weight data, and a cut-out
+never closes up in bold. In Mono a wide shape is scaled down whole instead of being squeezed.
+"""
+import math
+import pathops
+import skia
+import varstroke as vs
+from skeleton import Dot, Fill, S
+
+MIN_AREA = 60
+
+
+class Area:
+    """A filled region. a + b joins, a - b cuts, a & b keeps the overlap, a ^ b keeps what only one of them covers."""
+
+    def __init__(self, path=None):
+        self.p = path if path is not None else pathops.Path()
+
+    def _op(self, o, kind):
+        return Area(pathops.op(self.p, o.p, kind, fix_winding=True))
+
+    def __add__(self, o):
+        return self._op(o, pathops.PathOp.UNION)
+
+    def __sub__(self, o):
+        return self._op(o, pathops.PathOp.DIFFERENCE)
+
+    def __and__(self, o):
+        return self._op(o, pathops.PathOp.INTERSECTION)
+
+    def __xor__(self, o):
+        return self._op(o, pathops.PathOp.XOR)
+
+    def map(self, fn):
+        """The region with every point moved by fn(x, y)."""
+        q = pathops.Path(); pen = q.getPen()
+        for ops in self.contours():
+            pen.moveTo(fn(*ops[0][1]))
+            for o in ops[1:]:
+                (pen.lineTo if o[0] == "L" else pen.qCurveTo)(*[fn(*t) for t in o[1:]])
+            pen.closePath()
+        return Area(pathops.simplify(q, clockwise=True))
+
+    def move(self, dx, dy=0):
+        return self.map(lambda x, y: (x + dx, y + dy))
+
+    def scale(self, sx, sy=None, cx=0, cy=0):
+        sy = sx if sy is None else sy
+        return self.map(lambda x, y: (cx + (x - cx) * sx, cy + (y - cy) * sy))
+
+    def rot(self, deg, cx=0, cy=0):
+        c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+        return self.map(lambda x, y: (cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c))
+
+    def mirror(self, cx=0):
+        return self.scale(-1, 1, cx)
+
+    def flip(self, cy=0):
+        return self.scale(1, -1, 0, cy)
+
+    @property
+    def box(self):
+        return self.p.bounds
+
+    def contours(self):
+        """Closed contours as lists of ("M"/"L", point) and ("Q", control, point)."""
+        out = []
+        for verb, pts in self.p:
+            if verb == pathops.PathVerb.MOVE:
+                out.append([("M", pts[0])])
+            elif verb == pathops.PathVerb.LINE:
+                out[-1].append(("L", pts[0]))
+            elif verb == pathops.PathVerb.QUAD:
+                out[-1].append(("Q", *pts))
+            elif verb != pathops.PathVerb.CLOSE:
+                raise ValueError(verb)
+        return out
+
+    def edge(self, w):
+        """A line of width w along the outline."""
+        a = Area()
+        for ops in self.contours():
+            s = S(*ops[0][1])
+            for o in ops[1:] + [("L", ops[0][1])]:
+                if math.dist(s.cur, o[-1]) < 0.5:
+                    continue
+                if o[0] == "L":
+                    s.L(*o[1])
+                else:
+                    (x0, y0), (cx, cy), (x1, y1) = s.cur, o[1], o[2]
+                    s.C(x0 + (cx - x0) * 2 / 3, y0 + (cy - y0) * 2 / 3, x1 + (cx - x1) * 2 / 3, y1 + (cy - y1) * 2 / 3, x1, y1)
+            a = a + ink([s], w)
+        return a
+
+    def grow(self, d):
+        return self + self.edge(2 * d)
+
+    def shrink(self, d):
+        return self - self.edge(2 * d)
+
+    def outline(self, w):
+        """Only a rim of width w, just inside the edge."""
+        return self - self.shrink(w)
+
+
+def _from_ops(cs):
+    p = pathops.Path(); vs.draw(cs, p.getPen(), nd=2)
+    return Area(pathops.simplify(p, clockwise=True))
+
+
+def ink(strokes, w):
+    """Strokes drawn at width w, round ends, as a region."""
+    a = _from_ops(vs.contours([s for s in strokes if not isinstance(s, Fill)], w))
+    for s in strokes:
+        if isinstance(s, Fill):
+            f = poly([(q.x(), q.y()) for q in s.p.getPoints(s.p.countPoints())][:-1] if s.p.isLastContourClosed() else [])
+            a = a - f if s.hole else a + f
+    return a
+
+
+def poly(pts):
+    p = pathops.Path(); pen = p.getPen(); pen.moveTo(pts[0])
+    for q in pts[1:]:
+        pen.lineTo(q)
+    pen.closePath()
+    return Area(pathops.simplify(p, clockwise=True))
+
+
+def rect(x0, y0, x1, y1):
+    return poly([(x0, y0), (x0, y1), (x1, y1), (x1, y0)])
+
+
+def disc(cx, cy, r, ry=None):
+    ry = r if ry is None else ry
+    n = 8; k = 1 / math.cos(math.pi / n)
+    at = lambda a, f=1.0: (cx + r * f * math.cos(a), cy + ry * f * math.sin(a))
+    p = pathops.Path(); pen = p.getPen(); pen.moveTo(at(0))
+    for i in range(n):
+        pen.qCurveTo(at(2 * math.pi * (i + 0.5) / n, k), at(2 * math.pi * (i + 1) / n))
+    pen.closePath()
+    return Area(pathops.simplify(p, clockwise=True))
+
+
+def ringed(cx, cy, r, w):
+    """A circle line of width w centred on radius r."""
+    return disc(cx, cy, r + w / 2) - disc(cx, cy, r - w / 2)
+
+
+def soft(pts, r):
+    """A polygon with corners rounded to about radius r, same outer size."""
+    a = poly(pts).shrink(r)
+    return a.grow(r)
+
+
+def pill(x0, y0, x1, y1, w):
+    return ink([S(x0, y0).L(x1, y1)], w)
+
+
+def blob(pts, close=True):
+    """Smooth closed region through the points (Catmull-Rom)."""
+    n = len(pts); s = S(*pts[0])
+    for i in range(n):
+        a, b, c, d = pts[i - 1], pts[i], pts[(i + 1) % n], pts[(i + 2) % n]
+        s.C(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, *c)
+    return inside(s)
+
+
+def inside(s):
+    """The region inside a stroke path: its outline as straight and quadratic pieces."""
+    p = pathops.Path(); pen = p.getPen(); first = True
+    for g in vs._segments(s.p):
+        if first:
+            pen.moveTo(g[1]); first = False
+        if g[0] == "L":
+            pen.lineTo(g[2])
+        else:
+            c = g[1:]; n = 4
+            for i in range(n):
+                t0, t1 = i / n, (i + 1) / n
+                a, b = vs._cubic(c, t0), vs._cubic(c, t1)
+                pen.qCurveTo(vs._isect(a, vs._ctan(c, t0), b, vs._ctan(c, t1)), b)
+    pen.closePath()
+    return Area(pathops.simplify(p, clockwise=True))
+
+
+class Cut(Fill):
+    """One contour of a solid shape: lines and quadratics, used as it is at every weight."""
+
+    def __init__(self, ops, hole):
+        S.__init__(self, *ops[0][1])
+        for o in ops[1:]:
+            (self.p.lineTo if o[0] == "L" else self.p.quadTo)(*[c for q in o[1:] for c in q])
+        self.p.close()
+        self.hole = hole
+
+
+def _clean(ops):
+    """Whole units, without the tiny steps that boolean operations leave behind."""
+    r = lambda q: (round(q[0]), round(q[1]))
+    out = [("M", r(ops[0][1]))]
+    for o in ops[1:]:
+        o = (o[0], *[r(q) for q in o[1:]])
+        if math.dist(out[-1][-1], o[-1]) >= 2:
+            out.append(o)
+        elif len(out) > 1:
+            out[-1] = out[-1][:-1] + (o[-1],)
+    if len(out) > 2 and math.dist(out[-1][-1], out[0][1]) < 2:
+        out[-1] = out[-1][:-1] + (out[0][1],)
+    return out
+
+
+_CACHE = {}
+
+
+def reference():
+    import build_var as bv
+    import glyphs as g
+    return g.P(**dict(bv.AIRYK, **bv.weight_params(72), W=72))
+
+
+def frozen(key, fn, cy=None):
+    """Glyph function for a solid shape. fn(R) returns an Area drawn with the Regular settings R."""
+    def draw(P):
+        if key not in _CACHE:
+            a = fn(reference())
+            cs = [c for c in (_clean(o) for o in a.contours()) if len(c) > 2 and abs(vs._area(c)) > MIN_AREA]
+            _CACHE[key] = [(c, vs._area(c) > 0) for c in cs]
+        cs = _CACHE[key]
+        room = getattr(P, "mono_room", None)
+        if room:
+            pts = [q for c, _ in cs for o in c for q in o[1:]]
+            x0, x1 = min(q[0] for q in pts), max(q[0] for q in pts)
+            f = min(1.0, room / (x1 - x0))
+            if f < 1:
+                y = P.cap / 2 if cy is None else cy
+                m = lambda q: (round((q[0] - x0) * f), round(y + (q[1] - y) * f))
+                cs = [([(o[0], *[m(q) for q in o[1:]]) for o in c], h) for c, h in cs]
+        return [Cut(c, h) for c, h in cs]
+    return draw
