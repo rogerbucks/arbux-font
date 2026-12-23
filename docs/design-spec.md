@@ -124,7 +124,7 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger:** every character ThoughtKnot needs, listed in `thoughtknot-characters.md`.
 - ✅ **Roger, 2026-12-23:** cover all of Unicode for Latin, Greek, Cyrillic and symbols, about 6,300 characters, all drawn as
   Arbux originals ("I want them all done"). Other scripts, such as Chinese, Arabic and Hindi, are left to the device.
-- **Batch 1, 2026-12-23:** COUNT characters in Sans and Mono, up from 1,110. New: the rest of Latin Extended-B and C, the
+- **Batch 1, 2026-12-23:** 2,894 characters in Sans and Mono, up from 1,110. New: the rest of Latin Extended-B and C, the
   International Phonetic Alphabet, combining accents that sit on any letter, ancient Greek with all its accents, Coptic, old and
   minority Cyrillic, Roman numerals, punctuation, currency, every arrow and maths operator, box drawing, blocks and braille.
 - 🔄 **Still to draw:** technical signs, dingbats, more maths and arrows, the rest of Latin and phonetics, enclosed characters.

@@ -10,7 +10,7 @@ An original, open font family built to be easy to read: on screens, in long text
 <!-- facts:start (written by tools/make_readme.py) -->
 | Version | Characters | Weights | Web font sizes |
 |---|---|---|---|
-| 0.100 | 1,110 | 200 to 800, plus italics | Sans 172 KB · Sans Italic 198 KB · Mono 231 KB · Mono Italic 257 KB |
+| 0.100 | 2,894 | 200 to 800, plus italics | Sans 187 KB · Sans Italic 220 KB · Mono 238 KB · Mono Italic 275 KB |
 <!-- facts:end -->
 
 ## Letters you can't mix up

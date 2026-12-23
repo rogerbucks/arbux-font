@@ -74,3 +74,4 @@ add(0xA7B0, "D", "S", turned_cap("K"))
 add(0xA7B1, "D", "D", turned_cap("T"))
 add(0xA7B2, "O", "O", lambda P: (lambda x, r, d: [S(x, cm(P)["C"]).L(x, P.cap * 0.10).C(x, d, x - r * 1.6, d, x - r * 1.5, P.desc * 0.30).C(x - r * 1.4, P.desc * -0.10, x - r * 0.3, P.desc * 0.25, x + r * 1.1, d)])(0, P.nw * 0.34 + grow(P, 0.5), P.desc * 0.62))
 add(0xA7C5, "O", "O", lambda P: B("S", P) + [S(P.capw * 0.07, P.cap * 0.18).L(P.capw * 0.07, P.desc * 0.35).C(P.capw * 0.07, P.desc * 0.72, P.capw * 0.15, P.desc * 0.72 + P.w, P.capw * 0.32, P.desc * 0.72 + P.w)])
+low(0x1D7D, "S", "R", lambda P: B("p", P) + [S(-P.nw * 0.24, P.desc * 0.50).L(P.nw * 0.26, P.desc * 0.50)])       # ᵽ, the small letter of Ᵽ
