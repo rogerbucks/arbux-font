@@ -76,7 +76,7 @@ def weight_params(W):
 
 
 ITALIC = dict(a_form="single")      # italic: slanted, plus the cursive single-storey a
-SLANT = 9.0                         # degrees
+SLANT = 12.0                        # degrees (was 9: too upright in v w x z e o c s; Roger, 2026-12-23)
 
 
 def reference(W, italic=False):
