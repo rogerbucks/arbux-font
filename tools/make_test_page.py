@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.ttLib import TTFont
 import book_tab
 import webfonts
+from webfonts import PARTS, part
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = f"{ROOT}/build/var"
@@ -31,27 +32,78 @@ FONTS = [("Arbux Sans", f"{V}/ArbuxSans[opsz,wght].woff2", "normal", "200 800"),
          ("Arbux Mono", f"{V}/ArbuxMono-Italic[opsz,wght].woff2", "italic", "200 800"),
          ("Arbux Micro", f"{V}/static/ArbuxMicro-Regular.woff2", "normal", "400")]
 
-def extra_file(path):
-    """The web file with the less common characters (tools/webfonts.py)."""
-    return path.replace("[", "-Extra[")
+def more_files(path):
+    """The web files with the less common characters (tools/webfonts.py)."""
+    return [part(path, n) for n in PARTS]
 
 
-BLOCKS = [(0x20, 0x7F, "Basic Latin"), (0xA0, 0x100, "Latin-1 Supplement"), (0x100, 0x180, "Latin Extended-A"),
-          (0x180, 0x250, "Latin Extended-B"),
-          (0x250, 0x2B0, "IPA Extensions"), (0x2B0, 0x300, "Spacing Modifier Letters"), (0x300, 0x370, "Combining Accents"), (0x370, 0x400, "Greek"), (0x400, 0x530, "Cyrillic"),
-          (0x1E00, 0x1F00, "Latin Extended Additional"), (0x1F00, 0x2000, "Greek Extended"), (0x2000, 0x2070, "General Punctuation"), (0x2070, 0x20A0, "Superscripts and Subscripts"),
-          (0x20A0, 0x20D0, "Currency Symbols"), (0x2100, 0x2150, "Letterlike Symbols"), (0x2150, 0x2190, "Number Forms"), (0x2190, 0x2200, "Arrows"),
-          (0x2200, 0x2300, "Mathematical Operators"), (0x2300, 0x2400, "Miscellaneous Technical"),
-          (0x2460, 0x2500, "Enclosed Alphanumerics"), (0x2500, 0x2580, "Box Drawing"), (0x2580, 0x25A0, "Block Elements"), (0x25A0, 0x2600, "Geometric Shapes"),
-          (0x2600, 0x2700, "Miscellaneous Symbols"), (0x2700, 0x27C0, "Dingbats"), (0x27C0, 0x2800, "Mathematical brackets"),
-          (0x2800, 0x2900, "Braille Patterns"), (0x2900, 0x2980, "Supplemental Arrows-B"), (0x2980, 0x2A00, "Miscellaneous Mathematical Symbols-B"),
-          (0x2C60, 0x2C80, "Latin Extended-C"), (0xA720, 0xA800, "Latin Extended-D"), (0xFB00, 0xFB50, "Alphabetic Presentation Forms")]
+BLOCKS = [
+    (0x20, 0x7F, "Basic Latin"),
+    (0xA0, 0x100, "Latin-1 Supplement"),
+    (0x100, 0x180, "Latin Extended-A"),
+    (0x180, 0x250, "Latin Extended-B"),
+    (0x250, 0x2B0, "IPA Extensions"),
+    (0x2B0, 0x300, "Spacing Modifier Letters"),
+    (0x300, 0x370, "Combining Accents"),
+    (0x370, 0x400, "Greek"),
+    (0x400, 0x530, "Cyrillic"),
+    (0x1AB0, 0x1B00, "Combining Accents Extended"),
+    (0x1C80, 0x1C90, "Cyrillic Extended-C"),
+    (0x1D00, 0x1D80, "Phonetic Extensions"),
+    (0x1D80, 0x1DC0, "Phonetic Extensions Supplement"),
+    (0x1DC0, 0x1E00, "Combining Accents Supplement"),
+    (0x1E00, 0x1F00, "Latin Extended Additional"),
+    (0x1F00, 0x2000, "Greek Extended"),
+    (0x2000, 0x2070, "General Punctuation"),
+    (0x2070, 0x20A0, "Superscripts and Subscripts"),
+    (0x20A0, 0x20D0, "Currency Symbols"),
+    (0x20D0, 0x2100, "Combining Marks for Symbols"),
+    (0x2100, 0x2150, "Letterlike Symbols"),
+    (0x2150, 0x2190, "Number Forms"),
+    (0x2190, 0x2200, "Arrows"),
+    (0x2200, 0x2300, "Mathematical Operators"),
+    (0x2300, 0x2400, "Miscellaneous Technical"),
+    (0x2400, 0x2460, "Control Pictures and OCR"),
+    (0x2460, 0x2500, "Enclosed Alphanumerics"),
+    (0x2500, 0x2580, "Box Drawing"),
+    (0x2580, 0x25A0, "Block Elements"),
+    (0x25A0, 0x2600, "Geometric Shapes"),
+    (0x2600, 0x2700, "Miscellaneous Symbols"),
+    (0x2700, 0x27C0, "Dingbats"),
+    (0x27C0, 0x2800, "Mathematical brackets"),
+    (0x2800, 0x2900, "Braille Patterns"),
+    (0x2900, 0x2980, "Supplemental Arrows-B"),
+    (0x2980, 0x2A00, "Miscellaneous Mathematical Symbols-B"),
+    (0x2A00, 0x2B00, "Supplemental Mathematical Operators"),
+    (0x2B00, 0x2C00, "Miscellaneous Symbols and Arrows"),
+    (0x2C60, 0x2C80, "Latin Extended-C"),
+    (0x2DE0, 0x2E00, "Cyrillic Extended-A"),
+    (0x2E00, 0x2E80, "Supplemental Punctuation"),
+    (0xA640, 0xA6A0, "Cyrillic Extended-B"),
+    (0xA700, 0xA720, "Modifier Tone Letters"),
+    (0xA720, 0xA800, "Latin Extended-D"),
+    (0xAB30, 0xAB70, "Latin Extended-E"),
+    (0xFB00, 0xFB50, "Alphabetic Presentation Forms"),
+    (0xFE20, 0xFE30, "Combining Half Marks"),
+    (0x10140, 0x10190, "Ancient Greek Numbers"),
+    (0x101A0, 0x101A1, "Ancient Symbols"),
+    (0x10780, 0x107C0, "Latin Extended-F"),
+    (0x1D200, 0x1D250, "Ancient Greek Musical Notation"),
+    (0x1D400, 0x1D800, "Mathematical Alphabets"),
+    (0x1DF00, 0x1E000, "Latin Extended-G"),
+    (0x1E030, 0x1E090, "Cyrillic Extended-D"),
+    (0x1F100, 0x1F200, "Enclosed Alphanumeric Supplement"),
+    (0x1F650, 0x1F680, "Ornamental Dingbats"),
+    (0x1F780, 0x1F800, "Geometric Shapes Extended"),
+    (0x1F800, 0x1F900, "Supplemental Arrows-C"),
+    (0x1FB00, 0x1FC00, "Symbols for Legacy Computing"),
+]
 
 
 def main():
     everyday = set(TTFont(font_file(FONTS[0][1])).getBestCmap())
-    extra = set(TTFont(font_file(extra_file(FONTS[0][1]))).getBestCmap())
-    cmap = everyday | extra
+    more = [set(TTFont(font_file(p)).getBestCmap()) for p in more_files(FONTS[0][1])]
+    cmap = everyday.union(*more)
     groups = []
     for lo, hi, title in BLOCKS:
         cps = [u for u in sorted(cmap) if lo <= u < hi and u != 0x20 and unicodedata.category(chr(u)) not in ("Zs", "Cf")]
@@ -64,9 +116,10 @@ def main():
         b = base64.b64encode(open(font_file(path), "rb").read()).decode()
         ff += f"@font-face{{font-family:'{fam}';src:url(data:font/woff2;base64,{b}) format('woff2');font-style:{style};font-weight:{weight}}}\n"
         if "Micro" not in fam:
-            b = base64.b64encode(open(font_file(extra_file(path)), "rb").read()).decode()
-            ff += (f"@font-face{{font-family:'{fam}';src:url(data:font/woff2;base64,{b}) format('woff2');font-style:{style};"
-                   f"font-weight:{weight};unicode-range:{webfonts.unicode_range(extra)}}}\n")
+            for file, codes in zip(more_files(path), more):
+                b = base64.b64encode(open(font_file(file), "rb").read()).decode()
+                ff += (f"@font-face{{font-family:'{fam}';src:url(data:font/woff2;base64,{b}) format('woff2');font-style:{style};"
+                       f"font-weight:{weight};unicode-range:{webfonts.unicode_range(codes)}}}\n")
     trial_ff, ready = book_tab.trial_faces()
     opts = book_tab.options(ready)
 

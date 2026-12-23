@@ -10,7 +10,7 @@ An original, open font family built to be easy to read: on screens, in long text
 <!-- facts:start (written by tools/make_readme.py) -->
 | Version | Characters | Weights | Web font sizes |
 |---|---|---|---|
-| 0.100 | 2,894 | 200 to 800, plus italics | Sans 191 KB · Sans Italic 224 KB · Mono 242 KB · Mono Italic 280 KB |
+| 0.100 | 7,599 | 200 to 800, plus italics | Sans 184 KB · Sans Italic 219 KB · Mono 235 KB · Mono Italic 283 KB |
 <!-- facts:end -->
 
 ## Letters you can't mix up
@@ -62,12 +62,12 @@ An original, open font family built to be easy to read: on screens, in long text
 | Arbux Mono, Arbux Mono Italic | Same design in one fixed width for code |
 | Arbux Micro | Pixel font for crisp 8px text |
 
-**Coverage:** Latin for European, African and other languages, Vietnamese and the International Phonetic Alphabet; modern
-and ancient Greek; Cyrillic for Slavic and many other languages, modern and historic; combining accents that sit on any
-letter; punctuation, currency, maths, arrows, box drawing, braille and monochrome UI symbols.
+**Coverage:** the Latin, Greek and Cyrillic letters of Unicode, modern, historic and phonetic, with combining accents that
+sit on any letter; punctuation and currency; maths, with its script, black-letter and double-struck alphabets; arrows,
+shapes, box drawing, braille, technical signs and one-colour pictographs.
 
-**Web fonts** come in two files each: everyday characters, and an `-Extra` file with the rest. Use `web/arbux.css` and a browser
-loads the Extra file only when a page needs it.
+**Web fonts** come in three files each: everyday characters, `-Extra` with the rarer letters and `-Symbols` with the rarer symbols. Use
+`web/arbux.css` and a browser loads the last two only when a page needs them.
 
 **Features:** `ss01` dyslexia-friendly b d p q (not mirror images), `ss02` single-storey a, `dlig` fi fl (opt-in, so the i keeps its dot),
 `tnum`/`pnum` figures, `frac`, `sups`, `subs`/`sinf`, `numr`/`dnom`, `case` punctuation, kerning.

@@ -9,12 +9,14 @@ Imported in glyphs.py after more_pictures.py.
 import copy
 import math
 import unicodedata
+import numpy as np
+from scipy.interpolate import CubicSpline
 import symbols
 from accents import name_of, _bounds, _shift
 from glyphs import G, S, Dot
 from more_grid import CELL, GRID, UPRIGHT
 from more_letters import NEW, SHARE
-from solid import Area, disc, frozen, ink, poly, raw, rect, reference
+from solid import Area, disc, frozen, ink, poly, raw, rect, reference, traced
 import varstroke as vs
 
 HEAVY = 128                                                    # stroke of the bold alphabets: the text's own ExtraBold
@@ -65,7 +67,7 @@ def text_letter(base, bold, italic):
         st = src(p)[0]
         if italic:
             st = lean(st, p.xh)
-        return bold_ink(st) if bold else raw(vs.contours(st, W * _scale(name_of(base), W)))
+        return bold_ink(st) if bold else traced(st, W * _scale(name_of(base), W))
     return ("text", base, bold, italic), fn, src
 
 
@@ -83,18 +85,18 @@ def mono_letter(base):
         if b - a > room:
             st = bm.squeeze(st, room / (b - a), a)
         a, _, b, _ = _bounds(st)
-        return raw(vs.contours(_shift(st, (CELL - a - b) / 2), 72))
+        return traced(_shift(st, (CELL - a - b) / 2), 72)
     return ("mono", base), fn
 
 
 # ================================================================ script: one flowing line, drawn upright and then slanted
 def flow(pts, k):
-    """A smooth stroke through the points (hundredths of the capital height)."""
-    pts = [(x * k, y * k) for x, y in pts]
-    s = S(*pts[0]); n = len(pts)
-    for i in range(n - 1):
-        a, b, c, d = pts[max(0, i - 1)], pts[i], pts[i + 1], pts[min(n - 1, i + 2)]
-        s.C(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, *c)
+    """A smooth line through the points, like one movement of the pen (a cubic spline: its bend never jumps)."""
+    q = np.array(pts, float) * k
+    t = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(q, axis=0).T) ** 0.6)])
+    d = CubicSpline(t, q, bc_type="natural").derivative()(t); s = S(*q[0])
+    for a, b, da, db, h in zip(q, q[1:], d, d[1:], np.diff(t)):
+        s.C(*(a + da * h / 3), *(b - db * h / 3), *b)
     return s
 
 
@@ -160,7 +162,7 @@ def script(ch, bold):
     def fn(R):
         k = R.cap / 100; w = 108 if bold else 60; kx = 1.10 if bold else 1.0
         st = [Dot(q[0] * k * kx, q[1] * k, w * 0.60) if isinstance(q, tuple) else flow([(x * kx, y) for x, y in q], k) for q in SCRIPT[ch]]
-        return raw(vs.contours(lean(st, R.xh), w))
+        return traced(lean(st, R.xh), w)
     return ("script", ch, bold), fn
 
 
@@ -367,7 +369,7 @@ def _letter(uv, name, ch):
         key, fn = double(ch)
         if italic:                                                     # ⅅ ⅆ ⅇ ⅈ ⅉ
             key, fn = key + ("it",), (lambda f: lambda R: _leanarea(f(R), R))(fn)
-        math_letter(uv, key, fn)
+        math_letter(uv, key, fn, lambda P: (None, "R", "R"))           # upright double lines need a little more air
     elif "MONOSPACE" in name:
         key, fn = mono_letter(base); math_letter(uv, key, fn, grid=True)
     else:

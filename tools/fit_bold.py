@@ -55,7 +55,7 @@ def ink(n, W, mono, italic=False):
     if mono:
         st = bm.mono_forms(n, st, p)
         x0, _, x1, _ = _bounds(st)
-        room = bm.CELL * (1 - 2 * bm.MIN_SIDE) - W
+        room = bm.line_room(n, st, W)
         if x1 - x0 > room and n not in mm.MARKS:
             f = room / (x1 - x0)
             st = bm.squeeze(st, f, x0)

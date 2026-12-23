@@ -1,5 +1,5 @@
 """Build every Arbux font in order: Sans (upright + italic), Mono, Micro, static + hinted,
-the everyday/Extra split of the web fonts (tools/webfonts.py), Obsidian CSS, UFO sources (build/sources); copy the WOFF2 files into fonts/
+the everyday/Extra/Symbols split of the web fonts (tools/webfonts.py), Obsidian CSS, UFO sources (build/sources); copy the WOFF2 files into fonts/
 and redraw the README's pictures from them.
 After the variable fonts, the separation test runs (tools/qa_separation.py, report in build/qa/separation.txt);
 the build stops if a glyph not in tools/qa_separation_known.txt loses a gap or counter at ExtraBold.
@@ -42,7 +42,7 @@ def copy_woff2():
 if __name__ == "__main__":
     with get_context("spawn").Pool(min(4, os.cpu_count() or 1)) as pool:      # the four variable fonts, side by side
         pool.map(variable, [("sans", False), ("sans", True), ("mono", False), ("mono", True)], chunksize=1)
-    webfonts.css(f"{ROOT}/web/arbux.css", webfonts.split(TTFont(f"{build_var.OUT}/ArbuxSans[opsz,wght].ttf"))[1])
+    webfonts.css(f"{ROOT}/web/arbux.css", TTFont(f"{build_var.OUT}/ArbuxSans[opsz,wght].ttf"))
     separation()
     build_micro.main()
     build_static.main()

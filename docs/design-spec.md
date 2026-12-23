@@ -50,7 +50,7 @@ them is wrong: fix it or ask Roger.
 | Above Regular, the crossbars of f and t move down as the weight grows, so the bar keeps clear of the hook in bold. Bar ends stay square like the rest of the bold (option B1) | ✅ Roger, 2026-12-22 |
 | Above Regular, curled marks stay light so their curl stays open: the Vietnamese hook above and the ogonek keep Regular's stroke, and the stem of ð takes none of the added weight. The hook above is a little larger and more open at every weight, so ả never reads as ȧ. The bars of ħ đ ƀ rise with the weight | 💡 Claude, 2026-12-22 (Roger's rule: parts stay separate at full bold) |
 | ß is open, so it doesn't read as B | ✅ Roger approved the redrawn ß |
-| Italic leans about 9° with a few handwritten forms, such as a simpler a. It isn't full cursive | ✅ Roger |
+| Italic leans 12° (was 9°, which hid the lean in letters with no upright stem: v w x z e o c s) with a few handwritten forms, such as a simpler a. It isn't full cursive | ✅ Roger, 2026-12-23 |
 | Strokes stay even, without strong thick and thin contrast | 💡 Claude |
 | Mono 0 has a slash, for code | 💡 Claude |
 
@@ -122,14 +122,26 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger:** Latin with Western European accents, Greek, Cyrillic, and one-colour symbols such as arrows, ticks, stars,
   checkboxes and warnings. Later additions include Vietnamese and more Cyrillic languages.
 - ✅ **Roger:** every character ThoughtKnot needs, listed in `thoughtknot-characters.md`.
-- ✅ **Roger, 2026-12-23:** cover all of Unicode for Latin, Greek, Cyrillic and symbols, about 7,400 characters, all drawn as
+- ✅ **Roger, 2026-12-23:** cover all of Unicode for Latin, Greek, Cyrillic and symbols, about 7,600 characters, all drawn as
   Arbux originals ("I want them all done"). Other scripts, such as Chinese, Arabic and Hindi, are left to the device.
 - **Batch 1, 2026-12-23:** 2,894 characters in Sans and Mono, up from 1,110. New: the rest of Latin Extended-B and C, the
   International Phonetic Alphabet, combining accents that sit on any letter, ancient Greek with all its accents, Coptic, old and
   minority Cyrillic, Roman numerals, punctuation, currency, every arrow and maths operator, box drawing, blocks and braille.
 - 💡 **Claude, 2026-12-23:** æ and œ (and ǣ ǽ ӕ) share one stroke where the two letters meet. They used to overlap by a full
   stroke, which made a dark blob in every weight. The upright æ also loses the small foot at its join.
-- 🔄 **Still to draw:** technical signs, dingbats, more maths and arrows, the rest of Latin and phonetics, enclosed characters.
+- **Batch 2, 2026-12-23:** the rest of Latin, phonetic and Cyrillic letters, enclosed letters and numbers, maths, arrows, shapes,
+  stars, ornaments, old punctuation, technical signs, and pictographs from Miscellaneous Symbols and Dingbats.
+- **Batch 3, 2026-12-23:** the mathematical alphabets, the block pictures of old computers, ancient Greek numbers and musical
+  notation, and raised and lowered Cyrillic. 7,599 characters in all.
+- 💡 **Claude, not included:** emoji pictures (🌍 🚗), which the device draws in colour; game tiles and playing cards; modern and
+  Byzantine music; alchemical signs; and the full-width letters that Chinese and Japanese text uses.
+- 💡 **Claude:** the mathematical alphabets mean something by their weight and slant, so each looks the same in every font: they never
+  get bolder or lean. Arbux has no serifs, so its "sans-serif" maths letters share the plain maths drawings. Script letters are one flowing line,
+  black letter is a broad pen, and double-struck letters double their main stroke.
+- 💡 **Claude:** solid pictures (stars, ornaments, chess, weather) keep one weight in every font, which keeps the files small.
+- 💡 **Claude:** coloured circles and squares (🟥 🟦 🟩) are drawn in one colour with the hatching that heralds use: red upright lines,
+  blue level lines, green and purple slanted lines, yellow dots, orange dots and lines, brown crossed lines.
+- 💡 **Claude, 2026-12-23:** ♥ and ❤ are now smooth curves. The old ones were made of short straight pieces.
 - 💡 **Claude:** Arbux Micro keeps its first set. The new characters are too detailed for a five-pixel letter.
 - 💡 **Claude:** a dense new character thickens less than its neighbours in bold, so its gaps stay open
   (`tools/fit_bold.py`). Box, block and braille characters have one fixed width in every font and never lean, so they join up.
@@ -145,10 +157,10 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger:** optimise the fonts at every major build, using the standard below. The four main web fonts went from
   1,396 KB to 715 KB. The flatter bold ends then added about 18%: now 841 KB (Sans 169, Sans Italic 197, Mono 223 and
   Mono Italic 252).
-- 💡 **Claude, 2026-12-23:** each web font comes in two files, so the wider character set doesn't slow everyday pages. The main
-  file has the everyday characters and the usual accents. The **Extra** file has the rest and every accent, because a browser draws a letter
-  and its accent from one file, and `web/arbux.css` makes a browser fetch
-  it only when a page needs it. The installable fonts hold everything in one file. Single-weight web files and the Obsidian
+- 💡 **Claude, 2026-12-23:** each web font comes in three files, so the wider character set doesn't slow everyday pages. The main
+  file has the everyday characters and the usual accents. The **Extra** file has the rarer letters and every accent, because a browser draws a letter
+  and its accent from one file. The **Symbols** file has the rarer symbols. `web/arbux.css` makes a browser fetch
+  those two only when a page needs them. The installable fonts hold everything in one file. Single-weight web files and the Obsidian
   theme have the everyday characters only.
 - ✅ **Roger:** in Obsidian, Arbux is **its own theme**, separate from the ThoughtKnot plug-in.
   Install steps are in `obsidian/README.md`. This replaces the plan in `thoughtknot-integration.md`.
@@ -176,7 +188,7 @@ separate-parts test.
 | Check | How | Pass | At `c8855b9` |
 |---|---|---|---|
 | Look-alike letters | `tools/qa_confusables.py`, run on Sans and on Mono | Every pair scores 0.25 or more | ❌ With the new bold: Sans 2 results below, Mono 12 below |
-| Separate parts stay separate | `tools/qa_separation.py`, run in every full build. Every character in the four variable fonts at weight 800 and 8, 11, 16, 24, 36 and 72px. The wide coverage of section 7 is checked from 16px up (💡 Claude) | Nothing joins or fills in, and gaps meet the minimums below | 🟡 g is clear at every size. No unlisted problems, but about 300 characters still have known ones |
+| Separate parts stay separate | `tools/qa_separation.py`, run in every full build. Every character in the four variable fonts at weight 800 and 8, 11, 16, 24, 36 and 72px. The wide coverage of section 7 is checked from 16px up, except solid pictures, which are the same at every weight (💡 Claude) | Nothing joins or fills in, and gaps meet the minimums below | 🟡 g is clear at every size. No unlisted problems, but about 300 characters still have known ones |
 | Font standards | Font Bakery `check-universal` | 0 failures | ✅ 0, reported by the build |
 | Spacing by eye | Kerning page, plus "Reading", "Handgloves", "Dvořák" and "1,048" | Roger is happy | ⏳ Waiting for Roger |
 | Optimisation | `tools/qa_optimise.py` | Meets `optimisation-standard.md` | ✅ All rules pass, reported by the build |

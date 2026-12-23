@@ -6,6 +6,8 @@ never closes up in bold. In Mono a wide shape is scaled down whole instead of be
 """
 import math
 import pathops
+from fontTools.cu2qu import curve_to_quadratic
+from fontTools.qu2cu import quadratic_to_curves
 import skia
 import varstroke as vs
 from skeleton import Dot, Fill, S
@@ -118,23 +120,35 @@ def raw(cs):
     return Area(p)
 
 
-def _picture(a):
+def _picture(a, k=0.1):
     """Coarse picture of a region (1 unit in 10), to notice when the boolean engine went wrong."""
-    s = skia.Surface(200, 200); c = s.getCanvas(); q = skia.Path(); q.setFillType(skia.PathFillType.kWinding)
+    s = skia.Surface(int(2000 * k), int(2000 * k)); c = s.getCanvas(); q = skia.Path(); q.setFillType(skia.PathFillType.kWinding)
     for ops in a.contours():
         q.moveTo(*ops[0][1])
         for o in ops[1:]:
             q.lineTo(*o[1]) if o[0] == "L" else q.quadTo(*o[1], *o[2])
         q.close()
-    c.translate(60, 60); c.scale(0.1, 0.1); c.drawPath(q, skia.Paint(AntiAlias=True))
+    c.translate(600 * k, 600 * k); c.scale(k, k); c.drawPath(q, skia.Paint(AntiAlias=True))
     return s.makeImageSnapshot().toarray()[:, :, 3].astype(int)
 
 
-def _from_ops(cs):
-    a = raw(cs); want = _picture(a)
+def traced(strokes, w):
+    """Strokes at width w, round ends, overlaps kept. The light outline of tools/varstroke.py can grow a spike where a
+    line bends tighter than its own width: then the full outline is used, with its strokes merged."""
+    a = raw(vs.slim_contours(strokes, w)); full = vs.contours(strokes, w)
+    wrong = abs(_picture(a, 0.25) - _picture(raw(full), 0.25)) > 100
+    return _merged(raw(full)) if wrong.sum() > 2 else a
+
+
+def _merged(a):
+    """The same region without overlaps."""
+    want = _picture(a)
     for nudge in (0, 0.013, -0.021, 0.034, 0.055, -0.08):
         q = a.p if not nudge else _nudged(a, nudge)
-        b = Area(pathops.simplify(q, clockwise=True))
+        try:
+            b = Area(pathops.simplify(q, clockwise=True))
+        except pathops.PathOpsError:
+            continue
         if abs(_picture(b) - want).sum() < 0.03 * want.sum() + 2500:
             return b
     raise ValueError("could not merge the strokes")
@@ -154,7 +168,7 @@ def _nudged(a, k):
 
 def ink(strokes, w):
     """Strokes drawn at width w, round ends, as a region."""
-    a = _from_ops(vs.contours([s for s in strokes if not isinstance(s, Fill)], w))
+    a = _merged(traced([s for s in strokes if not isinstance(s, Fill)], w))
     for s in strokes:
         if isinstance(s, Fill):
             f = poly([(q.x(), q.y()) for q in s.p.getPoints(s.p.countPoints())][:-1] if s.p.isLastContourClosed() else [])
@@ -253,6 +267,35 @@ def _clean(ops):
     return out
 
 
+def _refit(ops, tol=1.5):
+    """The same outline with fewer curve pieces: smooth runs are drawn again within tol units."""
+    start = ops[0][1]; out = [ops[0]]; run = []; at = start
+
+    def flush():
+        if not run:
+            return
+        new = []
+        for c in quadratic_to_curves(run, tol / 2):
+            c = [complex(*q) for q in c]
+            if len(c) == 4:
+                c = curve_to_quadratic([(q.real, q.imag) for q in c], tol / 2)
+                c = [complex(round(q[0]), round(q[1])) if 0 < i < len(c) - 1 else complex(*q) for i, q in enumerate(c)]
+            for i in range(1, len(c) - 1):
+                e = c[-1] if i == len(c) - 2 else (c[i] + c[i + 1]) / 2        # a joint its neighbours imply is not stored
+                new.append(("Q", (c[i].real, c[i].imag), (e.real, e.imag)))
+        out.extend(new if len(new) < len(run) or len(new) == 1 else [("Q", *q[1:]) for q in run])
+        run.clear()
+
+    for o in ops[1:]:
+        if o[0] == "L":
+            flush(); out.append(o)
+        else:
+            run.append((at, o[1], o[2]))
+        at = o[-1]
+    flush()
+    return out
+
+
 _CACHE = {}
 
 
@@ -268,8 +311,9 @@ def frozen(key, fn, cy=None, squeeze=False):
     def draw(P):
         if key not in _CACHE:
             a = fn(reference())
-            cs = [c for c in (_clean(o) for o in a.contours()) if len(c) > 2 and abs(vs._area(c)) > MIN_AREA]
-            _CACHE[key] = [(c, vs._area(c) > 0) for c in cs]
+            cs = [_refit(c) for c in (_clean(o) for o in a.contours()) if len(c) > 2 and abs(vs._area(c)) > MIN_AREA]
+            ink_ = max((vs._area(c) for c in cs), key=abs) > 0        # the largest contour is ink: the ones that turn its way are too
+            _CACHE[key] = [(c, (vs._area(c) > 0) != ink_) for c in cs]
         cs = _CACHE[key]
         room = getattr(P, "mono_room", None)
         if room:

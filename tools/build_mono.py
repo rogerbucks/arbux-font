@@ -21,6 +21,8 @@ from extras import WSCALE, wscale
 import build_var as bv
 import more_marks as mm
 from more_grid import GRID, UPRIGHT
+from more_letters import NEW
+from solid import Cut
 import varstroke as vs
 
 CELL = 620
@@ -68,13 +70,22 @@ def squeeze(strokes, sx, x0):
     return out
 
 
+def line_room(name, st, W):
+    """Widest a glyph's centre lines may be: the cell less its sides and one stroke. Characters of the wide Unicode coverage
+    count the stroke they are really drawn with, and solid pictures have none, so those stay the same at every weight."""
+    if all(isinstance(s, Cut) for s in st):
+        W = 0
+    elif name.split(".")[0] in NEW:
+        W *= wscale(name, W, mono=True)
+    return CELL * (1 - 2 * MIN_SIDE) - W
+
+
 def master(wght, opsz, italic=False):
     W = bv.MONO_WGHT[wght] + bv.WADD[opsz]
     wp = bv.weight_params(bv.MONO_WGHT[wght])
     if "xh" in bv.MONO_OPSZ[opsz]:
         wp["xh"] = bv.MONO_OPSZ[opsz]["xh"] + (wp["xh"] - bv.AIRYK["xh"])
     p = P(**dict(bv.AIRYK, **dict(bv.MONO_OPSZ[opsz], **wp), W=W, zero="slash", mono_room=CELL * (1 - 2 * MIN_SIDE), **(bv.ITALIC if italic else {})))
-    room = CELL * (1 - 2 * MIN_SIDE) - W
     glyphs, metrics, cmap = {}, {}, {0x20: "space"}
     nd = TTGlyphPen(None)
     for (x0, y0, x1, y1) in [(50, 0, 450, 700), (100, 50, 400, 650)]:
@@ -92,6 +103,7 @@ def master(wght, opsz, italic=False):
         x0, _, x1, _ = _bounds(st)
         sw = W
         placed = name in GRID or name in mm.MARKS
+        room = line_room(name, st, W)
         if x1 - x0 > room and not placed:
             f = room / (x1 - x0)
             st = squeeze(st, f, x0)
@@ -116,7 +128,7 @@ def master(wght, opsz, italic=False):
             dx = 0
         elif name in mm.MARKS:
             dx = mm.default_dx(name, CELL); mark_box[name] = (bx0, by0, bx1, by1)
-        elif name in anchors:
+        if name in anchors:
             anchors[name] = (*anchors[name], dx)
         pen = TTGlyphPen(None)
         vs.draw(cs, pen, dx=dx, nd=5)                           # unrounded: kept for slim.py
@@ -188,8 +200,8 @@ def main(italic=False):
     size, info = slim.slim(unslimmed, RAW[italic], f"{bv.OUT}/masters/ArbuxMono{'-Italic' if italic else ''}-wght%d-opsz%d.ttf",
                            base + ".woff2", base + ".ttf")
     import webfonts
-    core, extra = webfonts.variable(base + ".ttf", base + ".woff2")      # everyday characters, and the rest
-    print("slim woff2:", os.path.basename(base), size // 1024, "KB, split into", core // 1024, "+", extra // 1024, "KB", info)
+    parts = webfonts.variable(base + ".ttf", base + ".woff2")      # everyday, Extra, Symbols
+    print("slim woff2:", os.path.basename(base), size // 1024, "KB, split into", " + ".join(str(n // 1024) for n in parts), "KB", info)
     print("mono:", base + ".ttf")
 
 

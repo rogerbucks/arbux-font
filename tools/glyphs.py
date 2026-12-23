@@ -806,6 +806,7 @@ import more_punctuation # noqa: E402  (Supplemental Punctuation, Ornamental Ding
 import more_technical   # noqa: E402  (technical and letter-like signs)
 import more_pictures    # noqa: E402  (weather, chess, zodiac, planets, signs, hands)
 import more_alphabets   # noqa: E402  (mathematical alphabets)
+import more_ancient     # noqa: E402,F401  (ancient Greek numbers and music, Cyrillic Extended-D)
 import more_grid  # noqa: E402  (box drawing, blocks, braille)
 import more_legacy  # noqa: E402,F401  (legacy computing: block pictures)
 import more_enclosed  # noqa: E402,F401  (circled and squared letters, control pictures)

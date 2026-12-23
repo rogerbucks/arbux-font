@@ -441,7 +441,7 @@ _slq = lambda P: [_wbar(P, g_(P) / 2), _wbar(P, -g_(P) / 2)] + _slp(P)
 mk(0x29E3, _slq, busy=True); mk(0x29E5, lambda P: [_wbar(P, y * g_(P)) for y in (1, 0, -1)] + _slp(P, 2.0), busy=True); rm(0x29E4, lambda P: tl(P, 0, 1.1), _slq, w=0.80, k=0.8)
 mk(0x29E6, lambda P: [S(s * P.nw * 0.62, P.nw * 0.34).L(s * P.nw * 0.62, -P.nw * 0.34) for s in (1, -1)] + [S(-P.nw * 0.62, s * g_(P) / 2).L(P.nw * 0.62, s * g_(P) / 2) for s in (1, -1)], ls="S", rs="S", busy=True)
 mk(0x29E7, lambda P: EQ(P) + [S(0, P.nw * 0.46).L(0, -P.nw * 0.46)], busy=True)
-_dtri = lambda P, s: (lambda a: [poly([(-a, a * 0.85), (a, a * 0.85), (0, -a * 0.85)])] + filled_poly(P, [(0, a * 0.85), (s * a, a * 0.85), (0, -a * 0.85)]))(P.nw * 0.60)
+_dtri = lambda P, s: (lambda a: [S(0, a * 0.85).L(-s * a, a * 0.85).L(0, -a * 0.85)] + filled_poly(P, [(0, a * 0.85), (s * a, a * 0.85), (0, -a * 0.85)]))(P.nw * 0.60)
 mk(0x29E8, lambda P: _dtri(P, -1), ls="D", rs="D", cap=CAP); mk(0x29E9, lambda P: _dtri(P, 1), ls="D", rs="D", cap=CAP)
 _darr = lambda P, y0, y1: [S(0, y0).L(0, y1), S(-P.nw * 0.20, y1 + P.nw * 0.22).L(0, y1).L(P.nw * 0.20, y1 + P.nw * 0.22)]
 _fdia = lambda P, r, k=1.0: filled_poly(P, [(-r * k, 0), (0, r), (r * k, 0), (0, -r)])

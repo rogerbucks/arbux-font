@@ -10,6 +10,7 @@ tools/build_all.py runs this on every full build.
 import io, os, sys
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
+from webfonts import PARTS, part
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = f"{ROOT}/docs/readme"
@@ -152,8 +153,8 @@ PICTURES = [hero, clear, weights, sizes, languages, mono]
 
 
 def characters():
-    """Characters in Arbux Sans: its everyday web file plus its Extra file."""
-    return len(set(FONTS["sans"].getBestCmap()) | set(TTFont(path_of("sans").replace("[", "-Extra[")).getBestCmap()))
+    """Characters in Arbux Sans: its three web files together."""
+    return len(set(FONTS["sans"].getBestCmap()).union(*(TTFont(part(path_of("sans"), n)).getBestCmap() for n in PARTS)))
 
 
 def facts():
