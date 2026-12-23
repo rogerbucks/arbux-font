@@ -206,7 +206,8 @@ def g_a(P):
     sa = P.nw * 0.90
     ya = P.xh * (0.58 + 0.03 * b)        # heavy strokes: lift the top arch to give the bowl room
     ry = k["X"] + P.ov - ya
-    top = S(sa, k["B"]).L(sa, ya).arc(sa / 2, ya, sa / 2, ry, 0, 152, P.n, join=False)
+    foot = getattr(P, "a_foot", k["B"])  # æ ends this stem inside its e
+    top = S(sa, foot).L(sa, ya).arc(sa / 2, ya, sa / 2, ry, 0, 152, P.n, join=False)
     ybt = P.xh * (0.54 + 0.04 * b) - k["w"]
     rb = sa * 0.48
     cy = (ybt + k["B"] - P.ov) / 2

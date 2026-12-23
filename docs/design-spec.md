@@ -122,11 +122,13 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger:** Latin with Western European accents, Greek, Cyrillic, and one-colour symbols such as arrows, ticks, stars,
   checkboxes and warnings. Later additions include Vietnamese and more Cyrillic languages.
 - ✅ **Roger:** every character ThoughtKnot needs, listed in `thoughtknot-characters.md`.
-- ✅ **Roger, 2026-12-23:** cover all of Unicode for Latin, Greek, Cyrillic and symbols, about 6,300 characters, all drawn as
+- ✅ **Roger, 2026-12-23:** cover all of Unicode for Latin, Greek, Cyrillic and symbols, about 7,400 characters, all drawn as
   Arbux originals ("I want them all done"). Other scripts, such as Chinese, Arabic and Hindi, are left to the device.
 - **Batch 1, 2026-12-23:** 2,894 characters in Sans and Mono, up from 1,110. New: the rest of Latin Extended-B and C, the
   International Phonetic Alphabet, combining accents that sit on any letter, ancient Greek with all its accents, Coptic, old and
   minority Cyrillic, Roman numerals, punctuation, currency, every arrow and maths operator, box drawing, blocks and braille.
+- 💡 **Claude, 2026-12-23:** æ and œ (and ǣ ǽ ӕ) share one stroke where the two letters meet. They used to overlap by a full
+  stroke, which made a dark blob in every weight. The upright æ also loses the small foot at its join.
 - 🔄 **Still to draw:** technical signs, dingbats, more maths and arrows, the rest of Latin and phonetics, enclosed characters.
 - 💡 **Claude:** Arbux Micro keeps its first set. The new characters are too detailed for a five-pixel letter.
 - 💡 **Claude:** a dense new character thickens less than its neighbours in bold, so its gaps stay open
