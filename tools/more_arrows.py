@@ -5,14 +5,14 @@ Everything is drawn pointing right around (0, 0) and then turned. Imported in gl
 """
 import math
 import extras
-from accents import _bounds, _shift
+from accents import _shift
 from glyphs import S, Dot, clear, pr, mirror_x
 from more_letters import B, SHARE, rev
 from more_maths import AP, EQ, GT, LT, PL, SB, TL, g_, pile
-from more_symbols import CAP, LEN, _arc_arrow, _double, _hooked, _white, _x, add, arrows, gap, gapb, head, mk, place, r_, rot, shaft, tick, tl
+from more_symbols import CAP, LEN, _arc_arrow, _hooked, _white, _x, add, arrows, gap, gapb, head, mk, place, r_, rot, shaft, tick, tl
 from skeleton import Fill
 from solid import Area, disc, frozen, ink, poly as area, rect, soft
-from symbols import arc, ax, circle, poly
+from symbols import arc, circle, poly
 
 R, U, L, D = 0, 90, 180, -90
 LURD = (L, U, R, D)

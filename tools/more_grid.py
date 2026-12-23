@@ -15,6 +15,7 @@ from symbols import ax
 CELL = 620                   # width of a grid character in every family (the Mono cell)
 TOP, BOTTOM = 950, -250      # the line's top and bottom
 LAP = 20                     # box lines run a little past the line, so no hairline shows between two rows
+UPRIGHT = set()              # glyphs that keep their own slant in the italic fonts (mathematical alphabets)
 GRID = set()                 # glyphs drawn in cell coordinates: fixed width, not moved, not squeezed, not slanted
 
 

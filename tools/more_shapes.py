@@ -8,8 +8,8 @@ Imported in glyphs.py after more_arrows.py.
 """
 import math
 import symbols
-from accents import _bounds, _shift
-from glyphs import S, Dot, mirror_x
+from accents import _bounds
+from glyphs import S, Dot
 from more_letters import B
 from more_symbols import add, rot
 from solid import Area, disc, frozen, ink, inside, poly, rect, ringed, soft
@@ -300,7 +300,6 @@ def drop(r0, r1, r):
 
 
 balloon = lambda r1, r, w=44: disc(r1 - r, 0, r) + rect(0, -w / 2, r1 - r, w / 2)
-_dia_end = lambda r1, r, w: poly([(r1 - 2 * r, 0), (r1 - r, r), (r1, 0), (r1 - r, -r)]) + rect(0, -w / 2, r1 - r, w / 2)
 shape(0x2722, lambda: around(drop(0, 330, 78), 4).grow(6)); shape(0x2723, lambda: around(balloon(325, 80), 4)); shape(0x2724, lambda: around(balloon(330, 112, 80), 4))
 shape(0x2725, lambda: around(rect(0, -24, 260, 24) + disc(270, 0, 56) + disc(204, 62, 56) + disc(204, -62, 56), 4))
 shape(0x273B, lambda: around(drop(0, 330, 60), 6, 90).grow(6)); shape(0x273C, lambda: around(drop(80, 335, 74), 6, 90)); shape(0x273D, lambda: around(drop(0, 335, 88), 6, 90).grow(4))
@@ -367,6 +366,8 @@ def heart(k=1.0):
     return inside(s).scale(k)
 
 
+for _n, _u, _k in (("heart", 0x2665, 0.88), ("uni2764", 0x2764, 1.06)):       # ♥ ❤ were many-sided; they now share the round shape of ♡
+    symbols.G[_n] = (_u, (lambda f: lambda P: (f(P), "O", "O"))(frozen(f"u{_u:X}", lambda R, k=_k: (lambda a: a.move(-a.box[0], R.cap / 2))(heart(k)))), )
 shape(0x2763, lambda: heart(0.78).move(0, 125) + disc(0, -230, 92)); shape(0x2765, lambda: heart().rot(90))
 _floral = lambda: heart(0.86).move(0, -70) + ink([S(0, 120).C(10, 210, 60, 280, 170, 290)], 46) + (inside(S(30, 215).C(-50, 330, -160, 340, -260, 270).C(-200, 200, -90, 170, 30, 215)))
 shape(0x2766, _floral); shape(0x2767, lambda: _floral().rot(90)); shape(0x2619, lambda: _floral().rot(-90))

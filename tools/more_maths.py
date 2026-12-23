@@ -5,11 +5,11 @@ Imported in glyphs.py after more_symbols.py.
 """
 import math
 from accents import _bounds, _shift
-from glyphs import G, S, Dot, clear, pr, ring, cm, mirror_x
-from more_letters import B, SHARE, _mid, over, rev, turn, x1
-from more_symbols import (CAP, _int, _int_mid, _nary, _x, OR, SQ, add, cup, dot, elem, flipy, gap, gapb, head, lt, mk, place, prec, r_, rot, shaft,
-                          sqsub, subset, tl, tri, turnstile, _elemx, _star_pts)
-from symbols import arc, ax, circle, filled_poly, poly, xform
+from glyphs import S, Dot, clear, pr, cm, mirror_x
+from more_letters import B, SHARE, _mid, over, rev, turn
+from more_symbols import (CAP, _int, _int_mid, _nary, _x, OR, SQ, add, cup, dot, elem,
+                          flipy, gap, gapb, lt, mk, prec, r_, rot, subset, tl, tri)
+from symbols import arc, circle, filled_poly, poly, xform
 
 g_ = lambda P: gapb(P) * 1.04                                          # stroke to stroke inside a busy sign
 dg = lambda P: P.w * 0.8 + pr(P) * 0.8 + clear(P) * 0.8                # dot to stroke inside one

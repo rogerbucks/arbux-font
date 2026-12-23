@@ -20,7 +20,7 @@ import features
 from extras import WSCALE, wscale
 import build_var as bv
 import more_marks as mm
-from more_grid import GRID
+from more_grid import GRID, UPRIGHT
 import varstroke as vs
 
 CELL = 620
@@ -104,7 +104,7 @@ def master(wght, opsz, italic=False):
                 st = [Dot(d.x, d.y, d.r * sw / W) if isinstance(d, Dot) else d for d in st]   # dots slim with it
         if name in takes_accents:
             anchors[name] = bv.anchor(st, p)
-        lean = italic and name not in GRID
+        lean = italic and name not in GRID and name not in UPRIGHT
         if lean:
             st = bv.slant(st, p)
         R = (bv.CORNER_W if wght > 400 else bv.MONO_WGHT[400]) + bv.WADD[opsz]

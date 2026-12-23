@@ -6,11 +6,11 @@ import math
 import symbols
 from accents import _bounds, _shift
 from glyphs import S, Dot, mirror_x, rotate180, pr, clear, comma_strokes
-from more_letters import B, SHARE, over, rev, turn, x1
-from more_shapes import at, disc, drop, fat, line, out, shape, sq, union, _char, around, dia
-from more_symbols import add, gap, gapb, rot
-from solid import Area, ink, inside, poly, rect
-from symbols import ax, arc, circle, filled_poly, xform, _tilde_line
+from more_letters import B, SHARE, rev
+from more_shapes import at, disc, fat, line, out, shape, sq, _char, around
+from more_symbols import add, gap, rot
+from solid import ink, inside, poly, rect
+from symbols import ax, arc, circle, xform, _tilde_line
 
 # ================================================================ Supplemental Punctuation
 TOP = 0.62                                                       # New Testament signs hang between this height and the caps

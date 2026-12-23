@@ -27,7 +27,7 @@ from skeleton import Dot
 import varstroke as vs
 from accents import COMPOSITE, _bounds, kern_fea
 import more_marks as mm
-from more_grid import GRID
+from more_grid import GRID, UPRIGHT
 import features
 from extras import WSCALE, wscale
 
@@ -137,7 +137,7 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
             glyphs[name] = TTGlyphPen(None).glyph(); metrics[name] = (ref["metrics"][name][0], 0); cmap[uni] = name
             RAW.setdefault(italic, {}).setdefault((wght, opsz), {})[name] = ([], [], [])
             continue
-        lean = italic and name not in GRID
+        lean = italic and name not in GRID and name not in UPRIGHT
         if name in takes_accents:
             anchors[name] = anchor(st, p)
         R = (CORNER_W if wght > 400 else WGHT[400]) + WADD[opsz]

@@ -6,7 +6,7 @@ Imported in glyphs.py after more_grid.py.
 import extras
 import symbols
 from accents import name_of, _bounds, _shift
-from glyphs import G, S, Dot, ring, clear, mirror_x
+from glyphs import S, Dot, ring, clear, mirror_x
 from more_letters import B, NEW, over
 from more_symbols import add, rot, _arc_arrow
 from solid import Area, disc, frozen, ink, rect, soft

@@ -20,7 +20,13 @@ class Area:
         self.p = path if path is not None else pathops.Path()
 
     def _op(self, o, kind):
-        return Area(pathops.op(self.p, o.p, kind, fix_winding=True))
+        for nudge in (0, 0.31, -0.47, 0.83):                     # the boolean engine can fail on exact coincidences
+            try:
+                q = o if not nudge else o.map(lambda x, y: (x + nudge, y + nudge * 0.7))
+                return Area(pathops.op(self.p, q.p, kind, fix_winding=True))
+            except pathops.PathOpsError:
+                pass
+        raise ValueError("boolean operation failed")
 
     def __add__(self, o):
         return self._op(o, pathops.PathOp.UNION)
@@ -106,9 +112,44 @@ class Area:
         return self - self.shrink(w)
 
 
-def _from_ops(cs):
+def raw(cs):
+    """Contours as they are, overlaps kept: for letters that need no cutting."""
     p = pathops.Path(); vs.draw(cs, p.getPen(), nd=2)
-    return Area(pathops.simplify(p, clockwise=True))
+    return Area(p)
+
+
+def _picture(a):
+    """Coarse picture of a region (1 unit in 10), to notice when the boolean engine went wrong."""
+    s = skia.Surface(200, 200); c = s.getCanvas(); q = skia.Path(); q.setFillType(skia.PathFillType.kWinding)
+    for ops in a.contours():
+        q.moveTo(*ops[0][1])
+        for o in ops[1:]:
+            q.lineTo(*o[1]) if o[0] == "L" else q.quadTo(*o[1], *o[2])
+        q.close()
+    c.translate(60, 60); c.scale(0.1, 0.1); c.drawPath(q, skia.Paint(AntiAlias=True))
+    return s.makeImageSnapshot().toarray()[:, :, 3].astype(int)
+
+
+def _from_ops(cs):
+    a = raw(cs); want = _picture(a)
+    for nudge in (0, 0.013, -0.021, 0.034, 0.055, -0.08):
+        q = a.p if not nudge else _nudged(a, nudge)
+        b = Area(pathops.simplify(q, clockwise=True))
+        if abs(_picture(b) - want).sum() < 0.03 * want.sum() + 2500:
+            return b
+    raise ValueError("could not merge the strokes")
+
+
+def _nudged(a, k):
+    p = pathops.Path(); pen = p.getPen(); n = 0
+    for ops in a.contours():
+        for o in ops:
+            f = []
+            for x, y in o[1:]:
+                n += 1; f.append((x + k * (n * 7 % 11 - 5), y + k * (n * 5 % 13 - 6)))
+            (pen.moveTo if o[0] == "M" else pen.lineTo if o[0] == "L" else pen.qCurveTo)(*f)
+        pen.closePath()
+    return p
 
 
 def ink(strokes, w):
@@ -221,8 +262,9 @@ def reference():
     return g.P(**dict(bv.AIRYK, **bv.weight_params(72), W=72))
 
 
-def frozen(key, fn, cy=None):
-    """Glyph function for a solid shape. fn(R) returns an Area drawn with the Regular settings R."""
+def frozen(key, fn, cy=None, squeeze=False):
+    """Glyph function for a solid shape. fn(R) returns an Area drawn with the Regular settings R.
+    squeeze: in Mono, narrow a wide shape instead of scaling it down (letters)."""
     def draw(P):
         if key not in _CACHE:
             a = fn(reference())
@@ -234,7 +276,9 @@ def frozen(key, fn, cy=None):
             pts = [q for c, _ in cs for o in c for q in o[1:]]
             x0, x1 = min(q[0] for q in pts), max(q[0] for q in pts)
             f = min(1.0, room / (x1 - x0))
-            if f < 1:
+            if f < 1 and squeeze:
+                cs = [([(o[0], *[(round((q[0] - x0) * f), q[1]) for q in o[1:]]) for o in c], h) for c, h in cs]
+            elif f < 1:
                 y = P.cap / 2 if cy is None else cy
                 m = lambda q: (round((q[0] - x0) * f), round(y + (q[1] - y) * f))
                 cs = [([(o[0], *[m(q) for q in o[1:]]) for o in c], h) for c, h in cs]
