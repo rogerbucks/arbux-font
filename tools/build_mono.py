@@ -17,7 +17,7 @@ from glyphs import G, GLYPH_ORDER, P, S, Dot, m
 from accents import _bounds
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import features
-from extras import WSCALE
+from extras import WSCALE, wscale
 import build_var as bv
 import varstroke as vs
 
@@ -71,7 +71,7 @@ def master(wght, opsz, italic=False):
     wp = bv.weight_params(bv.MONO_WGHT[wght])
     if "xh" in bv.MONO_OPSZ[opsz]:
         wp["xh"] = bv.MONO_OPSZ[opsz]["xh"] + (wp["xh"] - bv.AIRYK["xh"])
-    p = P(**dict(bv.AIRYK, **dict(bv.MONO_OPSZ[opsz], **wp), W=W, zero="slash", **(bv.ITALIC if italic else {})))
+    p = P(**dict(bv.AIRYK, **dict(bv.MONO_OPSZ[opsz], **wp), W=W, zero="slash", mono_room=CELL * (1 - 2 * MIN_SIDE), **(bv.ITALIC if italic else {})))
     room = CELL * (1 - 2 * MIN_SIDE) - W
     glyphs, metrics, cmap = {}, {}, {0x20: "space"}
     nd = TTGlyphPen(None)
@@ -95,8 +95,9 @@ def master(wght, opsz, italic=False):
                 st = [Dot(d.x, d.y, d.r * sw / W) if isinstance(d, Dot) else d for d in st]   # dots slim with it
         if italic:
             st = bv.slant(st, p)
-        cs = vs.planned(("mono", italic, name), st, sw * WSCALE.get(name, 1.0),
-                        regular=((bv.CORNER_W if wght > 400 else bv.MONO_WGHT[400]) + bv.WADD[opsz]) * WSCALE.get(name, 1.0), slant=bv.SLANT if italic else 0)
+        R = (bv.CORNER_W if wght > 400 else bv.MONO_WGHT[400]) + bv.WADD[opsz]
+        cs = vs.planned(("mono", italic, name), st, sw * wscale(name, sw, mono=True),
+                        regular=R * wscale(name, R, mono=True), slant=bv.SLANT if italic else 0)
         bx0, _, bx1, _ = vs.bounds(cs)
         dx = (CELL - (bx1 - bx0)) / 2 - bx0
         pen = TTGlyphPen(None)

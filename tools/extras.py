@@ -23,6 +23,17 @@ import symbols
 from symbols import sym, xform, arc, poly, ax
 
 WSCALE = {}          # glyph -> stroke weight factor (small figures are drawn lighter so they don't look bold)
+SYM_CAP = {}         # glyph -> stroke above which it grows only a third as fast (symbols whose gaps close in bold)
+SYM_RATE = {}        # glyph -> how fast it grows past SYM_CAP, if not a third (0: stops there)
+
+
+def wscale(name, W, mono=False):
+    """Stroke factor for a glyph at stroke W: WSCALE, and for capped symbols a slower climb past SYM_CAP."""
+    f = WSCALE.get(name, 1.0) * (MONO_WSCALE.get(name, 1.0) if mono else 1.0)
+    cap = SYM_CAP.get(name)
+    if cap and W > cap:
+        f *= (cap + (W - cap) * SYM_RATE.get(name, 1 / 3)) / W
+    return f
 FIG = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 
 
@@ -148,8 +159,12 @@ def g_second(P):
 
 @sym(0x221E, "R", "R")
 def g_infinity(P):
-    y = ax(P); rx = P.nw * 0.30; ry = P.xh * 0.22
-    return [ring(rx, y, rx, ry, 2.0), ring(3 * rx - P.w * 0.6, y, rx, ry, 2.0)]
+    """One crossing loop (a figure of eight on its side), not two overlapping o's."""
+    y = ax(P); a = P.nw * 0.70; b = P.xh * 0.28; cx = a
+    return [S(cx, y).C(cx + a * 0.45, y + b * 1.35, cx + a, y + b, cx + a, y)
+            .C(cx + a, y - b, cx + a * 0.45, y - b * 1.35, cx, y)
+            .C(cx - a * 0.45, y + b * 1.35, cx - a, y + b, cx - a, y)
+            .C(cx - a, y - b, cx - a * 0.45, y - b * 1.35, cx, y)]
 
 
 @sym(0x221A, "O", "O")
@@ -404,3 +419,27 @@ for uv in list(range(0x180, 0x250)) + list(range(0x1E00, 0x1F00)):
         n = name_of(uv)
         G[n] = (uv, _make(uv, bn, marks, d[0]))
         accents.COMPOSITE[n] = bn
+
+
+# ---------------------------------------------------------------- symbol stroke caps and heavy shapes (symbols review)
+for _n in ["uni%04X" % (0x2460 + i) for i in range(20)] + ["copyright", "registered", "uni27E6", "uni27E7", "uni26A0",
+                                                           "arrowdblleft", "arrowdblright", "uni21C4", "uni21C5", "uni2328", "uni270E",
+                                                           "uni2600", "uni263C", "infinity"]:
+    SYM_CAP[_n] = 80                     # past Medium, these thicken a third as fast so gaps stay open
+CIRCLED = {"uni%04X" % (0x2460 + _i): _i + 1 for _i in range(20)}
+MONO_WSCALE = {n: 0.62 for n, k in CIRCLED.items() if k >= 10}   # Mono ⑩–⑳: narrow digits need a clearly thinner stroke
+for _n in CIRCLED:
+    WSCALE[_n] = 0.80                          # circled numbers: digits are drawn small, so a lighter stroke
+    SYM_CAP[_n] = 66; SYM_RATE[_n] = 0.0       # and all twenty stay at Regular's thickness at every weight
+
+
+def circled_stroke(k, mono, W):
+    """Stroke factor the circled number k is drawn with (matches wscale)."""
+    n = "uni%04X" % (0x2460 + k - 1)
+    return wscale(n, W, mono)
+SYM_CAP["registered"] = 66                   # ® has the busiest inside: same slow climb
+for _n in ["uni2600", "uni26A0"]:
+    SYM_RATE[_n] = 0.0                       # ☀, ⚠: no thicker than Regular, or they fill in (worst in Mono)
+WSCALE["uni2501"] = 1.8                  # ━ heavy horizontal: one heavy stroke
+WSCALE["uni275A"] = 1.9                  # ❚ heavy vertical bar
+WSCALE["uni2716"] = 1.6                  # ✖ heavy X
