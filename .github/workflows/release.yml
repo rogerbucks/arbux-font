@@ -84,10 +84,15 @@ jobs:
         with:
           name: release
           path: release
-      - name: Create the GitHub release
+      - name: Create the GitHub release, or fill in one made on the Releases page
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: >-
-          gh release create "$TAG" release/*.zip --repo "$GITHUB_REPOSITORY" --verify-tag
-          --title "Arbux ${TAG#v}" --notes-file release/notes.md
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" release/*.zip --clobber
+            gh release edit "$TAG" --title "Arbux ${TAG#v}" --notes-file release/notes.md
+          else
+            gh release create "$TAG" release/*.zip --verify-tag --title "Arbux ${TAG#v}" --notes-file release/notes.md
+          fi

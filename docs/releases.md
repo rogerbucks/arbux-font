@@ -15,7 +15,8 @@ Each zip carries the licence. The TTF and OTF zips also have install steps.
 ## Making a release
 
 1. Set `VERSION` in `tools/build_var.py`, run `tools/build_all.py` and merge the rebuilt fonts.
-2. Push a tag with the same number, for example `v0.100`. `.github/workflows/release.yml` builds everything from
+2. Push a tag with the same number, for example `v0.100`, or publish a new release with that tag on the
+   [Releases page](https://github.com/rogerbucks/arbux-font/releases/new). `.github/workflows/release.yml` builds everything from
    `tools/`, checks it and publishes the release. It stops if the tag and the fonts' version differ.
 
 The version in `VERSION` is what apps show, so raise it for every release.
