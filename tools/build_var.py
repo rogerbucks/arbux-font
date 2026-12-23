@@ -1,0 +1,289 @@
+"""Build the Arbux Sans variable font (wght + opsz) from the locked D design.
+
+Axes
+  wght 200-800, default 400. Roger's chosen stroke (W=66, shown as 'Light' in the demos) is the
+       Regular (400) master, so apps get it without setting a weight. 200 -> W44, 800 -> W128 (see weight_params).
+  opsz 5-72 (CSS px), default 16. Masters at 5 (Micro), 10 (Caption) and 16 (Text).
+       Text (>= 16px) tightens spacing by TIGHTEN em; from 10px down it is C's airy spacing.
+
+Every glyph is drawn with tools/varstroke.py, so all masters are point-compatible.
+Overlaps are kept (OVERLAP_SIMPLE flag); the static fonts remove them.
+"""
+import os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from fontTools.fontBuilder import FontBuilder
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
+from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, SourceDescriptor, InstanceDescriptor
+from fontTools import varLib
+from fontTools.ttLib import TTFont
+import build_preview as bp
+from glyphs import G, GLYPH_ORDER, P
+from build_caption import TEXT, CAPTION, MICRO
+from build_weights_demo import AIRYK
+import math
+import skia
+from skeleton import Dot
+import varstroke as vs
+from accents import COMPOSITE, kern_fea
+import features
+from extras import WSCALE, wscale
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = f"{ROOT}/build/var"
+TIGHTEN = 0.02                     # em removed per glyph at >= 16px (Roger: D at -2%)
+# Roger 2026-12-22 (book test, Option 3): Sans is slightly bolder at every size. Each master is drawn as the old
+# font looked 40 weight units heavier (Regular = old 440, Light = old 240); ExtraBold stays as it was.
+# Mono matches (Roger 2026-12-22, "Yes, match Sans").
+WGHT = {200: 48, 400: 72, 800: 128}
+MONO_WGHT = WGHT
+CORNER_W = 66                      # bold corner size: the old Regular's, so ExtraBold is unchanged
+# Small sizes (Roger 2026-12-22, Option 2 shapes): tall letters (h d l) stand taller and small letters a little
+# lower, so h is not read as n below 16px.
+OPSZ = {16: {}, 72: {}, 10: dict(xh=578, asc=775, ov=12), 5: dict(xh=590, asc=800, desc=MICRO["desc"], ov=14)}
+MONO_OPSZ = OPSZ                   # Mono: same small-size shapes as Sans (Roger 2026-12-22)
+WADD = {16: 0, 72: 0, 10: 10, 5: 18}       # small sizes: a little heavier, added (not scaled) so bold stays sane
+# Display sizes (Roger: "slightly tighter on letters above 28pt", and a-d in "Reading"). The 72 master has the
+# Text shapes with tighter spacing; an avar map holds opsz 16-36 at the Text design, so nothing changes below
+# about 28pt (37px) and the tightening grows gradually to 72px. Only advances and kerning change (no outline
+# deltas), so it adds almost nothing to the file.
+# Display spacing (Roger 2026-12-22: "Reading" still loose at 27pt and 36pt). Text spacing holds to LARGE_FROM px,
+# tightens to 60% by 36px (27pt) and is full from LARGE_FULL px (36pt) up; avar does the ramp.
+LARGE_TIGHTEN = 0.020                # em removed per glyph when full, on top of TIGHTEN (was 0.015, full only at 72px)
+LARGE_FROM = 24                      # px (18pt): spacing starts tightening above this optical size (was 36)
+LARGE_MID = (36, 0.6)                # px, share of the full amount reached there
+LARGE_FULL = 48                      # px (36pt): full amount from here up
+LARGE_KERN = {("a", "d"): -16, ("a", "q"): -14, ("a", "g"): -9, ("a", "o"): -7, ("a", "c"): -7, ("a", "e"): -7}
+FAMILY = "Arbux Sans"
+
+
+W_TEXT = 66
+
+
+def weight_params(W):
+    """Weight compensation, so heavy weights keep their counters and their spacing balance.
+
+    Strokes grow inward as well as outward, so without help the counters of a, e, s, 8, B shrink
+    while the gaps between letters stay the same: the eye reads that as loose spacing and clogged
+    letters. Heavy masters therefore get wider letters (most of the added weight goes to width),
+    smaller sidebearings, a touch more x-height, and per-glyph fixes keyed on `bold`.
+    """
+    d = W - W_TEXT
+    hv = max(0.0, d)
+    return dict(nw=AIRYK["nw"] + 0.75 * hv, capw=AIRYK["capw"] + 0.75 * hv,
+                sb=AIRYK["sb"] + 0.15 * min(d, 0) - 0.35 * hv, xh=round(AIRYK["xh"] + 0.25 * hv),
+                bold=hv / (WGHT[800] - W_TEXT))
+
+
+ITALIC = dict(a_form="single")      # italic: slanted, plus the cursive single-storey a
+SLANT = 9.0                         # degrees
+
+
+def reference(W, italic=False):
+    """Optical spacing + kerning of the airy Text design at stroke W (the static build)."""
+    extra = ITALIC if italic else {}
+    bp.build("B", over=dict(AIRYK, W=W, regular=W if W <= WGHT[400] else CORNER_W, **weight_params(W), **extra), tag=f"VarRef{'It' if italic else ''}{round(W)}",
+             out=f"{OUT}/ref")
+    return dict(metrics=dict(bp.LAST["metrics"]), kerns=dict(bp.LAST["kerns"]), space=bp.LAST["space"])
+
+
+def slant(strokes, P):
+    """Lean the skeleton (not the outline), so strokes keep their weight."""
+    t = math.tan(math.radians(SLANT)); c = P.xh / 2
+    mt = skia.Matrix(); mt.setSkew(t, 0, 0, c)
+    out = []
+    for s in strokes:
+        if isinstance(s, Dot):
+            out.append(Dot(s.x + t * (s.y - c), s.y, s.r))
+        else:
+            s.p.transform(mt); out.append(s)
+    return out
+
+
+def master(wght, opsz, ref, kern_pairs, italic=False):
+    W = WGHT[wght] + WADD[opsz]
+    wp = weight_params(WGHT[wght])
+    if "xh" in OPSZ[opsz]:
+        wp["xh"] = OPSZ[opsz]["xh"] + (wp["xh"] - AIRYK["xh"])
+    p = P(**dict(AIRYK, **dict(OPSZ[opsz], **wp), W=W, **(ITALIC if italic else {})))
+    tight = round(TIGHTEN * 1000) if opsz in (16, 72) else 0          # shapes sit as in Text
+    adv_tight = tight + (round(LARGE_TIGHTEN * 1000) if opsz == 72 else 0)   # advances: tighter at display sizes
+    glyphs, metrics, cmap = {}, {}, {0x20: "space"}
+    nd = TTGlyphPen(None)
+    for (x0, y0, x1, y1) in [(50, 0, 450, 700), (100, 50, 400, 650)]:
+        nd.moveTo((x0, y0)); nd.lineTo((x0, y1)); nd.lineTo((x1, y1)); nd.lineTo((x1, y0)); nd.closePath()
+    glyphs[".notdef"] = nd.glyph(); metrics[".notdef"] = (500, 50)
+    glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (ref["space"] - adv_tight, 0)
+    dxs = {}
+    for name, (uni, fn) in G.items():
+        st = fn(p)[0]
+        R = (CORNER_W if wght > 400 else WGHT[400]) + WADD[opsz]
+        cs = vs.planned(("sans", italic, name), slant(st, p) if italic else st, W * wscale(name, W),
+                        regular=R * wscale(name, R), slant=SLANT if italic else 0)
+        xmin, _, xmax, _ = vs.bounds(cs)
+        adv0, lsb0, w0 = ref["metrics"][name]
+        if name in COMPOSITE:                                  # sit on the base letter, plus its extra air
+            dx = dxs[COMPOSITE[name]] + (adv0 - ref["metrics"][COMPOSITE[name]][0]) / 2
+        else:
+            lsb = lsb0 - ((xmax - xmin) - w0) / 2 - tight / 2  # centre in the reference advance
+            dx = lsb - xmin
+        dxs[name] = dx
+        pen = TTGlyphPen(None)
+        vs.draw(cs, pen, dx=dx, nd=5)                           # unrounded: kept for slim.py
+        RAW.setdefault(italic, {}).setdefault((wght, opsz), {})[name] = (list(pen.points), list(pen.endPts), list(pen.types))
+        g = pen.glyph()
+        g.flags[0] |= 0x40                                      # OVERLAP_SIMPLE
+        glyphs[name] = g
+        metrics[name] = (adv0 - adv_tight, round(xmin + dx))
+        if uni is not None:
+            cmap[uni] = name
+    for name, (uni, wf) in features.SPACES.items():
+        glyphs[name] = TTGlyphPen(None).glyph()
+        adv = ref["metrics"][name][0]
+        metrics[name] = (adv - adv_tight if uni in (0x2007, 0x2008) else adv, 0)
+        cmap[uni] = name
+    fb = FontBuilder(1000, isTTF=True)
+    fb.setupGlyphOrder(GLYPH_ORDER)
+    fb.setupCharacterMap(cmap)
+    fb.setupGlyf(glyphs)
+    for n, g in glyphs.items():
+        g.recalcBounds(fb.font["glyf"])
+        if g.numberOfContours:   # side bearing = glyf xMin (control points included), or renderers shift the glyph
+            metrics[n] = (metrics[n][0], g.xMin)
+    fb.setupHorizontalMetrics(metrics)
+    fb.setupHorizontalHeader(ascent=950, descent=-250)
+    fb.setupNameTable({"familyName": FAMILY, "styleName": "Italic" if italic else "Regular",
+                       "copyright": "Copyright 2026 The Arbux Font Project Authors (https://github.com/rogerbucks/arbux-font)",
+                       "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+                       "licenseInfoURL": "https://openfontlicense.org"})
+    fb.setupOS2(version=4, sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
+                sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0x81 if italic else 0xC0)
+    fb.setupPost(italicAngle=-SLANT if italic else 0)
+    extra = LARGE_KERN if opsz == 72 else {}
+    fea = features.gsub_fea(GLYPH_ORDER) + kern_fea({pr: ref["kerns"].get(pr, 0) + extra.get(pr, 0) for pr in kern_pairs})
+    addOpenTypeFeaturesFromString(fb.font, fea)
+    FEA[(italic, wght, opsz)] = fea
+    fb.setupHead(unitsPerEm=1000, macStyle=2 if italic else 0)
+    path = f"{OUT}/masters/ArbuxSans{'-Italic' if italic else ''}-wght{wght}-opsz{opsz}.ttf"
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fb.save(path)
+    open(path[:-4] + ".fea", "w").write(FEA[(italic, wght, opsz)])
+    return path
+
+
+def main(italic=False):
+    refs = {wg: reference(W, italic) for wg, W in WGHT.items()}
+    pairs = sorted(set().union(*(r["kerns"] for r in refs.values())) | set(LARGE_KERN))
+    ds = DesignSpaceDocument()
+    for tag, name, lo, df, hi in [("wght", "Weight", 200, 400, 800), ("opsz", "Optical size", 5, 16, 72)]:
+        a = AxisDescriptor(); a.tag, a.name, a.minimum, a.default, a.maximum = tag, name, lo, df, hi
+        ds.addAxis(a)
+    for wg in WGHT:
+        for oz in OPSZ:
+            s = SourceDescriptor()
+            s.path = master(wg, oz, refs[wg], pairs, italic)
+            s.location = {"Weight": wg, "Optical size": oz}
+            ds.addSource(s)
+    for wg, sty in [(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"),
+                    (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")]:
+        i = InstanceDescriptor(); i.familyName = FAMILY
+        i.styleName = ("Italic" if sty == "Regular" else sty + " Italic") if italic else sty
+        i.location = {"Weight": wg, "Optical size": 16}
+        ds.addInstance(i)
+    base = f"{OUT}/ArbuxSans{'-Italic' if italic else ''}[opsz,wght]"
+    ds.write(base.replace("[opsz,wght]", "") + ".designspace")
+    vf, _, _ = varLib.build(ds)
+    add_avar(vf)
+    add_stat(vf, italic)
+    finalize(vf, FAMILY, "Italic" if italic else "Regular")
+    os.makedirs(f"{OUT}/unslimmed", exist_ok=True)
+    unslimmed = f"{OUT}/unslimmed/{os.path.basename(base)}.ttf"     # before slimming (static fonts start here)
+    vf.save(unslimmed)
+    import slim
+    size, info = slim.slim(unslimmed, RAW[italic], f"{OUT}/masters/ArbuxSans{'-Italic' if italic else ''}-wght%d-opsz%d.ttf",
+                           base + ".woff2", base + ".ttf")
+    print("slim woff2:", os.path.basename(base) + ".woff2", size // 1024, "KB", info)
+    print("variable font:", base + ".ttf", len(pairs), "kerning pairs")
+
+
+RAW = {}             # italic -> (wght, opsz) -> glyph -> unrounded (points, endPts, types), for slim.py
+FEA = {}             # feature code per master (kept for the UFO sources)
+VERSION = 0.100
+
+
+def finalize(font, family, style, ps_family=None):
+    """Release metadata shared by every Arbux build (Font Bakery: names, version, code pages,
+    win metrics from real bounds, no Mac names, smart dropout + gasp for crisp small sizes)."""
+    from fontTools.ttLib import newTable
+    from fontTools.ttLib.tables import ttProgram
+    from fontTools.pens.boundsPen import BoundsPen
+    ps = (ps_family or family.replace(" ", "")) + "-" + style.replace(" ", "")
+    nm = font["name"]
+    nm.removeNames(platformID=1)
+    full = family + ("" if style == "Regular" else " " + style)
+    for nid, val in [(1, family), (2, style), (3, f"{VERSION:.3f};ARBX;{ps}"), (4, full),
+                     (5, f"Version {VERSION:.3f}"), (6, ps)]:
+        nm.setName(val, nid, 3, 1, 0x409)
+    font["head"].fontRevision = VERSION
+    from fontTools.misc.timeTools import timestampNow
+    font["head"].created = font["head"].modified = timestampNow()
+    import features
+    names = set(font.getGlyphOrder())
+    for t in font["cmap"].tables:                          # no-break spaces, soft hyphen … share an existing glyph
+        if t.isUnicode():
+            for u, g in features.SHARED.items():
+                if g in names:
+                    t.cmap.setdefault(u, g)
+    os2 = font["OS/2"]
+    os2.fsType = 0                                         # installable embedding: the OFL allows it without limits
+    os2.recalcCodePageRanges(font)
+    os2.recalcUnicodeRanges(font)
+    gs = font.getGlyphSet(); y0, y1 = 0, 0
+    for g in font.getGlyphOrder():
+        bp = BoundsPen(gs); gs[g].draw(bp)
+        if bp.bounds:
+            y0, y1 = min(y0, bp.bounds[1]), max(y1, bp.bounds[3])
+    if "fvar" in font:     # other masters can reach further: keep 10% headroom
+        y1, y0 = y1 * 1.1, y0 * 1.1
+    step = lambda v: int(math.ceil(v / 50.0) * 50)      # whole 50s, so every font of the family gets the same value
+    os2.usWinAscent = max(os2.usWinAscent, step(y1)); os2.usWinDescent = max(os2.usWinDescent, step(-y0))
+    font["hhea"].ascent, font["hhea"].descent, font["hhea"].lineGap = os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap
+    os2.fsSelection |= 0x80                               # USE_TYPO_METRICS
+    if "prep" not in font:
+        prep = newTable("prep"); prep.program = ttProgram.Program()
+        prep.program.fromAssembly(["PUSHW[ ]", "511", "SCANCTRL[ ]", "PUSHB[ ]", "4", "SCANTYPE[ ]"])
+        font["prep"] = prep
+    if "gasp" not in font:
+        gasp = newTable("gasp"); gasp.gaspRange = {0xFFFF: 0x000F}; font["gasp"] = gasp
+    return font
+
+
+def add_avar(vf):
+    """Hold opsz 16-LARGE_FROM at the Text design; display tightening ramps in to full at LARGE_FULL."""
+    from fontTools.ttLib import newTable
+    av = newTable("avar")
+    nz = lambda px: (px - 16) / (72 - 16)
+    av.segments = {"wght": {-1.0: -1.0, 0.0: 0.0, 1.0: 1.0},
+                   "opsz": {-1.0: -1.0, 0.0: 0.0, nz(LARGE_FROM): 0.0, nz(LARGE_MID[0]): LARGE_MID[1],
+                            nz(LARGE_FULL): 1.0, 1.0: 1.0}}
+    vf["avar"] = av
+
+
+def add_stat(vf, italic):
+    from fontTools.otlLib.builder import buildStatTable
+    wn = [(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")]
+    axes = [
+        dict(tag="wght", name="Weight", values=[dict(value=v, name=n, **({"flags": 2, "linkedValue": 700} if v == 400 else {})) for v, n in wn]),
+        dict(tag="opsz", name="Optical size", values=[dict(value=5, name="Micro"), dict(value=10, name="Caption"),
+                                                       dict(value=16, name="Text", flags=2),
+                                                       dict(value=72, name="Display")]),
+        dict(tag="ital", name="Italic", values=[dict(value=1, name="Italic")] if italic else
+             [dict(value=0, name="Roman", flags=2, linkedValue=1)]),
+    ]
+    buildStatTable(vf, axes, elidedFallbackName=2)
+
+
+if __name__ == "__main__":
+    main(italic="--italic" in sys.argv)
+    if "--both" in sys.argv:
+        main(italic=True)

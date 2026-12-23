@@ -1,18 +1,14 @@
 # Arbux
 Original open font family: Arbux Sans, Mono and Micro. Main target: a zooming app.
 
-## Where the work is
-- The live work is on `design-directions` (pull request 1). `main` has no fonts, tools or docs until that merges.
-- Start font work from `design-directions` and open pull requests into it. The files named below are on that branch.
-- When pull request 1 merges, delete this section.
-
 ## Where decisions live
-- Design: `docs/design-spec.md` (added by pull request 2). Only Roger changes rows marked Roger. Update it in the same pull request as any font change.
+- Design: `docs/design-spec.md`. Only Roger changes rows marked Roger. Update it in the same pull request as any font change.
 - File size and speed: `docs/optimisation-standard.md`
 
 ## Commands
 - Install if missing: `uv pip install --system --break-system-packages -r requirements.txt`. skia also needs the system package `libegl1`.
 - Full build: `python3 tools/build_all.py`. It takes about 10 minutes, so run it in the background.
+- Release: `docs/releases.md`. Pushing a `v*` tag publishes, so only do it when Roger asks.
 - Look-alike letters: `python3 tools/qa_confusables.py [font file]`, on Sans and on Mono. The full build doesn't include it.
 - Font Bakery: `fontbakery check-universal`, with Sans and Mono in separate runs. A mixed run fails on family names.
 

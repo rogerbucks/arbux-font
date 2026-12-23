@@ -1,0 +1,445 @@
+"""The rest of the agreed character set (December 2026 completion pass).
+
+  - Latin-1 leftovers: superscript and fraction figures, ordinals, currency sign, micro sign
+  - punctuation and maths: per mille, fraction slash, numero, primes, infinity, root, sum, product,
+    increment, integral, partial, lozenge, ohm
+  - standalone (spacing) accents, capital sharp S, long s, n-apostrophe, dotless j, modifier apostrophes
+  - Greek question mark, ano teleia, spacing tonos and dialytika tonos
+  - Cyrillic for Kazakh, Tatar, Bashkir, Uzbek, Azerbaijani, Tajik, Kyrgyz (descender letters, schwa,
+    barred o, straight u with bar, …) and their accented forms
+  - Latin schwa (Azerbaijani) and the remaining Latin Extended Additional letters
+  - fi / fl ligatures, superior / inferior / numerator / denominator figures and vulgar fractions
+
+Imported at the end of glyphs.py, after scripts.py; registers into glyphs.G.
+"""
+import copy
+import math
+import unicodedata
+import accents
+import scripts
+from accents import name_of, _bounds, _shift, _make, _register, ABOVE, mk_acute, mk_dieresis, mk_dot, _gap, _h
+from glyphs import G, S, Dot, m, cm, _se, ring, rotate180, mirror_x, fw, pdot, pr, comma_strokes, foot_tail, grow
+import symbols
+from symbols import sym, xform, arc, poly, ax
+
+WSCALE = {}          # glyph -> stroke weight factor (small figures are drawn lighter so they don't look bold)
+SYM_CAP = {}         # glyph -> stroke above which it grows only a third as fast (symbols whose gaps close in bold)
+SYM_RATE = {}        # glyph -> how fast it grows past SYM_CAP, if not a third (0: stops there)
+
+
+def wscale(name, W, mono=False):
+    """Stroke factor for a glyph at stroke W: WSCALE, and for capped symbols a slower climb past SYM_CAP."""
+    f = WSCALE.get(name, 1.0) * (MONO_WSCALE.get(name, 1.0) if mono else 1.0)
+    cap = SYM_CAP.get(name)
+    if cap and W > cap:
+        f *= (cap + (W - cap) * SYM_RATE.get(name, 1 / 3)) / W
+    return f
+FIG = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+
+
+def _strokes(name, P):
+    return G[name][1](P)[0]
+
+
+# ================================================================ small figures
+SMALL = 0.60          # small figures: size relative to full figures
+SUP_Y = 0.40          # superior baseline (x cap height): tops line up with the capitals
+SUB_Y = -0.16         # inferior baseline
+
+
+def small_fig(fig, P, y):
+    st = _strokes(fig, P)
+    return xform(st, SMALL, SMALL, 0, P.cap * y)
+
+
+def _small(fig, y):
+    return lambda P: (small_fig(fig, P, y), "O", "O")
+
+
+SUPS = {0x2070: 0, 0xB9: 1, 0xB2: 2, 0xB3: 3, 0x2074: 4, 0x2075: 5, 0x2076: 6, 0x2077: 7, 0x2078: 8, 0x2079: 9}
+SUP_NAMES, SUB_NAMES, DNOM_NAMES = [], [], []
+for uv, i in sorted(SUPS.items(), key=lambda t: t[1]):
+    n = name_of(uv)
+    _register(uv, _small(FIG[i], SUP_Y)); WSCALE[n] = 0.80; SUP_NAMES.append(n)
+for i in range(10):
+    n = name_of(0x2080 + i)
+    _register(0x2080 + i, _small(FIG[i], SUB_Y)); WSCALE[n] = 0.80; SUB_NAMES.append(n)
+for i in range(10):                     # denominators: small figures standing on the baseline (frac feature)
+    n = FIG[i] + ".dnom"
+    G[n] = (None, _small(FIG[i], 0.0)); accents.SPECIAL.add(n); WSCALE[n] = 0.80; DNOM_NAMES.append(n)
+
+
+@sym(0x2044, "N", "N")
+def g_fraction(P):
+    """Fraction slash: steep, and leaning into its neighbours so ½ reads as one unit."""
+    k = cm(P)
+    return [S(0, k["B"] - P.cap * 0.02).L(P.nw * 0.62, P.cap * 1.0)]
+
+
+def vulgar(num, den):
+    def fn(P):
+        a = small_fig(num, P, SUP_Y) if isinstance(num, str) else []
+        if isinstance(num, list):
+            for f in num:
+                st = small_fig(f, P, SUP_Y)
+                if a:
+                    st = _shift(st, _bounds(a)[2] - _bounds(st)[0] + P.W * 1.2)
+                a += st
+        sl = g_fraction(P)
+        sl = _shift(sl, _bounds(a)[2] - P.nw * 0.30)
+        d = []
+        for f in (den if isinstance(den, list) else [den]):
+            st = small_fig(f, P, 0.0)
+            st = _shift(st, (_bounds(d)[2] + P.W * 1.2 if d else _bounds(sl)[2] - P.nw * 0.22) - _bounds(st)[0])
+            d += st
+        return a + sl + d, "O", "O"
+    return fn
+
+
+VULGAR = {0xBC: ("one", "four"), 0xBD: ("one", "two"), 0xBE: ("three", "four"),
+          0x2150: ("one", "seven"), 0x2151: ("one", "nine"), 0x2152: ("one", ["one", "zero"]), 0x2153: ("one", "three"),
+          0x2154: ("two", "three"), 0x2155: ("one", "five"), 0x2156: ("two", "five"), 0x2157: ("three", "five"),
+          0x2158: ("four", "five"), 0x2159: ("one", "six"), 0x215A: ("five", "six"), 0x215B: ("one", "eight"),
+          0x215C: ("three", "eight"), 0x215D: ("five", "eight"), 0x215E: ("seven", "eight"), 0x2189: ("zero", "three")}
+for uv, (a, b) in VULGAR.items():
+    _register(uv, vulgar(a, b)); WSCALE[name_of(uv)] = 0.80
+
+
+# ---------------------------------------------------------------- ordinals ª º
+def _ordinal(base):
+    def fn(P):
+        st = xform(_strokes(base, P), SMALL, SMALL, 0, P.cap * 0.42)
+        x0, _, x1, _ = _bounds(st)
+        return st + [S(x0, P.cap * 0.42 - P.W * 1.3).L(x1, P.cap * 0.42 - P.W * 1.3)], "O", "O"
+    return fn
+
+
+_register(0xAA, _ordinal("a")); WSCALE["ordfeminine"] = 0.85
+_register(0xBA, _ordinal("o")); WSCALE["ordmasculine"] = 0.85
+
+
+# ================================================================ punctuation and maths
+@sym(0xA4, "O", "O")
+def g_currency(P):
+    r = P.nw * 0.26; c = P.nw * 0.45; y = ax(P)
+    out = [ring(c, y, r, r, 2.0)]
+    for a in (45, 135, 225, 315):
+        t = math.radians(a)
+        out.append(S(c + r * 1.05 * math.cos(t), y + r * 1.05 * math.sin(t)).L(c + r * 1.6 * math.cos(t), y + r * 1.6 * math.sin(t)))
+    return out
+
+
+@sym(0x2030, "O", "O")
+def g_perthousand(P):
+    st = G["percent"][1](P)[0]
+    x1 = _bounds(st)[2]
+    r = P.nw * 0.20
+    return st + [arc(x1 + r * 0.9, r * 1.3 + P.w * 0.0, r, r * 1.3, 0, 360)]
+
+
+@sym(0x2116, "S", "O")
+def g_numero(P):
+    n = _strokes("N", P)
+    x1 = _bounds(n)[2]
+    o = xform(_strokes("o", P), 0.55, 0.55, x1 + P.nw * 0.12, P.cap * 0.40)
+    ox0, _, ox1, _ = _bounds(o)
+    return n + o + [S(ox0, P.cap * 0.40 - P.W * 1.2).L(ox1, P.cap * 0.40 - P.W * 1.2)]
+
+
+@sym(0x2032, "S", "S")
+def g_minute(P):
+    return [S(P.nw * 0.08, P.cap).L(-P.nw * 0.06, P.cap * 0.68)]
+
+
+@sym(0x2033, "S", "S")
+def g_second(P):
+    d = P.W * 2.0
+    return [S(P.nw * 0.08, P.cap).L(-P.nw * 0.06, P.cap * 0.68), S(P.nw * 0.08 + d, P.cap).L(-P.nw * 0.06 + d, P.cap * 0.68)]
+
+
+@sym(0x221E, "R", "R")
+def g_infinity(P):
+    """One crossing loop (a figure of eight on its side), not two overlapping o's."""
+    y = ax(P); a = P.nw * 0.70; b = P.xh * 0.28; cx = a
+    return [S(cx, y).C(cx + a * 0.45, y + b * 1.35, cx + a, y + b, cx + a, y)
+            .C(cx + a, y - b, cx + a * 0.45, y - b * 1.35, cx, y)
+            .C(cx - a * 0.45, y + b * 1.35, cx - a, y + b, cx - a, y)
+            .C(cx - a, y - b, cx - a * 0.45, y - b * 1.35, cx, y)]
+
+
+@sym(0x221A, "O", "O")
+def g_radical(P):
+    k = cm(P)
+    return [S(0, P.cap * 0.44).L(P.nw * 0.16, P.cap * 0.50).L(P.nw * 0.42, k["B"]).L(P.nw * 0.80, k["C"]).L(P.nw * 1.20, k["C"])]
+
+
+@sym(0x222B, "O", "O")
+def g_integral(P):
+    x = P.nw * 0.36
+    return [S(P.nw * 0.70, P.cap * 0.94).C(P.nw * 0.62, P.cap * 1.02, x, P.cap * 1.02, x, P.cap * 0.84)
+            .L(x, P.desc * 0.20).C(x, P.desc * 0.62, P.nw * 0.10, P.desc * 0.62, 0, P.desc * 0.48)]
+
+
+@sym(0x2202, "R", "R")
+def g_partialdiff(P):
+    k = cm(P); rx = P.nw * 0.46; ry = P.xh * 0.40 - P.w * 0.3; cy = ry + P.w - P.ov
+    x1 = rx * 2
+    return [ring(rx, cy, rx, ry, P.n),
+            S(x1, cy).C(x1, P.cap * 0.80, rx * 1.4, k["C"], rx * 0.30, P.cap * 0.90)]
+
+
+@sym(0x25CA, "D", "D")
+def g_lozenge(P):
+    k = cm(P); w = P.nw * 0.80
+    return [poly([(0, P.cap / 2), (w / 2, k["C"]), (w, P.cap / 2), (w / 2, k["B"])])]
+
+
+for uv, src in [(0x2211, 0x3A3), (0x2206, 0x394), (0x220F, 0x3A0), (0x2126, 0x3A9), (0xB5, 0x3BC)]:
+    scripts.alias(uv, name_of(src))
+
+
+# ================================================================ standalone accents
+def _spacing_mark(fn, below=False):
+    def g(P):
+        y = P.xh + _gap(P)
+        return fn(P, 0, y, 1.0)
+    return g
+
+
+for uv, mk in [(0x2C6, 0x302), (0x2C7, 0x30C), (0x2D8, 0x306), (0x2D9, 0x307), (0x2DA, 0x30A), (0x2DC, 0x303),
+               (0x2DD, 0x30B)]:
+    sym(uv)(_spacing_mark(ABOVE[mk]))
+
+
+@sym(0x2DB, "O", "O")
+def g_ogonek(P):
+    return accents.mk_ogonek(P, 0, 0, 1.0)
+
+
+@sym(0x384, "O", "O")
+def g_tonos(P):
+    return mk_acute(P, 0, P.cap - _h(P, 1) * 0.9, 1.0)
+
+
+@sym(0x385, "O", "O")
+def g_dialytikatonos(P):
+    y = P.xh + _gap(P)
+    return mk_dieresis(P, 0, y, 1.1) + mk_acute(P, 0, y + P.w * 0.5, 0.9)
+
+
+@sym(0x2BC, "S", "S")
+def g_apostrophemod(P):
+    return comma_strokes(P, P.cap - P.w * 2.3)
+
+
+@sym(0x2BB, "S", "S")
+def g_commaturnedmod(P):
+    return rotate180(comma_strokes(P, P.cap - P.w * 2.3), 0, P.cap - P.w * 1.6)
+
+
+scripts.alias(0x37E, "semicolon")
+scripts.alias(0x387, "periodcentered")
+
+
+# ================================================================ Latin letters
+def g_Germandbls(P):
+    """Capital sharp S: a flat top that turns into a diagonal, then one round bowl below."""
+    k = cm(P); w = P.capw * 0.92; rc = P.capw * 0.26; ym = P.cap * 0.56
+    top = S(0, k["B"]).L(0, k["C"] - rc).arc(rc, k["C"] - rc, rc, rc + P.ov * 0.4, 180, 90, P.n) \
+        .L(w * 0.78, k["C"]).L(w * 0.42, ym)
+    bowl = S(w * 0.42, ym).L(w * 0.50, ym).arc(w * 0.50, (ym + k["B"]) / 2, w * 0.48, (ym - k["B"]) / 2 + P.ov * 0.4, 90, -90, P.n) \
+        .L(w * 0.26, k["B"])
+    return [top, bowl], "S", "R"
+
+
+_register(0x1E9E, g_Germandbls)
+_register(0x17F, lambda P: ([G["f"][1](P)[0][0]], "O", "O"))                         # ſ
+_register(0x149, lambda P: (lambda q, n: (q + _shift(n, _bounds(q)[2] + P.sb * 0.9 - _bounds(n)[0]), "S", "S"))(
+    comma_strokes(P, P.cap - P.w * 2.3), _strokes("n", P)))                           # ŉ
+_register(0x237, lambda P: ([x for x in _strokes("j", P) if not isinstance(x, Dot)], "N", "S"))   # ȷ
+accents.COMPOSITE.pop("uni0237", None)
+
+
+def g_schwa(P):
+    st = _strokes("e", P)
+    x0, y0, x1, y1 = _bounds(st)
+    return rotate180(st, (x0 + x1) / 2, P.xh / 2), "O", "R"
+
+
+def g_Schwa(P):
+    p2 = copy.copy(P); p2.xh = P.cap; p2.nw = P.capw * 1.02
+    st = _strokes("e", p2)
+    x0, y0, x1, y1 = _bounds(st)
+    return rotate180(st, (x0 + x1) / 2, P.cap / 2), "O", "R"
+
+
+_register(0x259, g_schwa)
+_register(0x18F, g_Schwa)
+_register(0x4D9, g_schwa)
+_register(0x4D8, g_Schwa)
+scripts.alias(0x1E9F, name_of(0x3B4))                                                   # ẟ
+_register(0x1E9B, lambda P: (_strokes("longs", P) + mk_dot(P, P.nw * 0.62, P.asc + _gap(P) * 0.6, 1.0), "O", "O"))
+_register(0x1E9C, lambda P: (_strokes("longs", P) + [S(-P.nw * 0.06, P.xh * 0.40).L(P.nw * 0.52, P.xh * 0.72)], "O", "O"))
+_register(0x1E9D, lambda P: (_strokes("longs", P) + [S(-P.nw * 0.12, P.asc * 0.70).L(P.nw * 0.30, P.asc * 0.70)], "O", "O"))
+_register(0x1E9A, lambda P: (lambda st: (st + [arc(_bounds(st)[2] + P.nw * 0.02, P.xh + _gap(P) + P.nw * 0.10,
+                                                     P.nw * 0.10, P.nw * 0.10, 270, 450)], "O", "S"))(_strokes("a", P)))
+
+
+# ---------------------------------------------------------------- f ligatures
+def g_fi(P):
+    """f flows over into the i: the hook becomes the top of a tall i stem, so no dot collides with it."""
+    k = m(P); x0 = P.nw * 0.24; rf = P.nw * 0.36
+    s = S(x0, k["B"]).L(x0, k["A"] - rf + P.ov).arc(x0 + rf, k["A"] - rf + P.ov, rf, rf, 180, 0, 2.0).L(x0 + 2 * rf, k["B"])
+    return [s, S(0, k["X"]).L(x0 + P.nw * 0.46 - grow(P), k["X"])], "O", "S"     # heavy: bar stops short of the i
+
+
+def g_fl(P):
+    k = m(P); x0 = P.nw * 0.24; rf = P.nw * 0.36; rt = P.nw * 0.30
+    s = S(x0, k["B"]).L(x0, k["A"] - rf + P.ov).arc(x0 + rf, k["A"] - rf + P.ov, rf, rf, 180, 0, 2.0)
+    foot_tail(s, x0 + 2 * rf, None, rt, P)
+    return [s, S(0, k["X"]).L(x0 + P.nw * 0.46 - grow(P), k["X"])], "O", "O"
+
+
+_register(0xFB01, g_fi)
+_register(0xFB02, g_fl)
+
+
+# ================================================================ Cyrillic (Kazakh, Tatar, Bashkir, Uzbek, Azerbaijani, …)
+small = scripts.small
+
+
+def _cyr(name):
+    return lambda P: G[name][1](P)[0]
+
+
+def _tail_right(get, lower):
+    """Add the short descender to the right-most stem or leg (Қ Ң Ҳ Ҷ Җ)."""
+    def fn(P):
+        st = get(P)
+        x1 = _bounds(st)[2] - P.w
+        return st + [S(x1, P.w).L(x1 + P.nw * 0.04, P.desc * 0.42)]
+    return fn
+
+
+def _tail_mid(get):
+    """Small hook under the middle of the letter (Ҙ Ҫ)."""
+    def fn(P):
+        st = get(P)
+        x0, _, x1, _ = _bounds(st)
+        cx = (x0 + x1) / 2
+        return st + [S(cx, P.w * 0.2).L(cx, -P.xh * 0.10).C(cx, -P.xh * 0.22, cx - P.nw * 0.05, -P.xh * 0.28, cx - P.nw * 0.16, -P.xh * 0.30)]
+    return fn
+
+
+def cy(uv, ls, rs, fn):
+    scripts.new(uv, ls, rs)(fn)
+
+
+def _bar(get, y_of, x_from, x_to):
+    def fn(P):
+        st = get(P)
+        x0, _, x1, _ = _bounds(st)
+        return st + [S(x_from(P, x0, x1), y_of(P)).L(x_to(P, x0, x1), y_of(P))]
+    return fn
+
+
+GE, GE_s = _cyr(name_of(0x413)), _cyr(name_of(0x433))
+cy(0x492, "O", "O", _bar(GE, lambda P: P.cap * 0.50, lambda P, a, b: -P.nw * 0.14, lambda P, a, b: P.capw * 0.36))
+cy(0x493, "O", "O", _bar(GE_s, lambda P: P.xh * 0.50, lambda P, a, b: -P.nw * 0.12, lambda P, a, b: P.nw * 0.36))
+cy(0x49A, "S", "D", _tail_right(_cyr("K"), False))
+cy(0x49B, "S", "D", _tail_right(_cyr(name_of(0x43A)), True))
+cy(0x4A2, "S", "S", _tail_right(_cyr("H"), False))
+cy(0x4A3, "S", "S", _tail_right(_cyr(name_of(0x43D)), True))
+cy(0x4B2, "D", "D", _tail_right(_cyr("X"), False))
+cy(0x4B3, "D", "D", _tail_right(_cyr("x"), True))
+cy(0x4B6, "S", "S", _tail_right(_cyr(name_of(0x427)), False))
+cy(0x4B7, "S", "S", _tail_right(_cyr(name_of(0x447)), True))
+cy(0x496, "D", "D", _tail_right(_cyr(name_of(0x416)), False))
+cy(0x497, "D", "D", _tail_right(_cyr(name_of(0x436)), True))
+cy(0x498, "O", "R", _tail_mid(_cyr(name_of(0x417))))
+cy(0x499, "O", "R", _tail_mid(_cyr(name_of(0x437))))
+cy(0x4AA, "R", "O", _tail_mid(_cyr("C")))
+cy(0x4AB, "R", "O", _tail_mid(_cyr("c")))
+# Ҡ ҡ (Bashkir): K whose stem starts with a short bar to the left
+cy(0x4A0, "O", "D", lambda P: _cyr("K")(P) + [S(-P.capw * 0.22, cm(P)["C"]).L(0, cm(P)["C"])])
+cy(0x4A1, "O", "D", lambda P: _cyr(name_of(0x43A))(P) + [S(-P.nw * 0.20, m(P)["X"]).L(0, m(P)["X"])])
+# Ҝ ҝ (Azerbaijani): K with a short vertical stroke through the arms
+cy(0x49C, "S", "D", lambda P: _cyr("K")(P) + [S(P.capw * 0.30, P.cap * 0.30).L(P.capw * 0.30, P.cap * 0.70)])
+cy(0x49D, "S", "D", lambda P: _cyr(name_of(0x43A))(P) + [S(P.nw * 0.30, P.xh * 0.24).L(P.nw * 0.30, P.xh * 0.76)])
+# Ұ ұ (Kazakh): straight U with a bar
+cy(0x4B0, "D", "D", lambda P: (lambda st: st + [S(P.capw * 0.24, P.cap * 0.32).L(P.capw * 0.76, P.cap * 0.32)])(_cyr(name_of(0x4AE))(P)))
+cy(0x4B1, "D", "D", lambda P: (lambda st: st + [S(P.nw * 0.24, P.desc * 0.30).L(P.nw * 0.76, P.desc * 0.30)])(_cyr(name_of(0x4AF))(P)))
+# Ҹ ҹ (Azerbaijani): Ч with a short vertical through the bar
+cy(0x4B8, "S", "S", lambda P: (lambda st: st + [S((_bounds(st)[0] + _bounds(st)[2]) / 2, P.cap * 0.30).L((_bounds(st)[0] + _bounds(st)[2]) / 2, P.cap * 0.66)])(_cyr(name_of(0x427))(P)))
+cy(0x4B9, "S", "S", lambda P: (lambda st: st + [S((_bounds(st)[0] + _bounds(st)[2]) / 2, P.xh * 0.26).L((_bounds(st)[0] + _bounds(st)[2]) / 2, P.xh * 0.70)])(_cyr(name_of(0x447))(P)))
+
+
+# Ө ө (barred o) and Latin Ɵ ɵ
+def _barred(base, upper):
+    def fn(P):
+        st = _strokes(base, P)
+        x0, _, x1, _ = _bounds(st)
+        y = (P.cap if upper else P.xh) / 2
+        return st + [S(x0 + P.w, y).L(x1 - P.w, y)], "R", "R"
+    return fn
+
+
+for uv, base, up in [(0x4E8, "O", True), (0x4E9, "o", False), (0x19F, "O", True), (0x275, "o", False)]:
+    _register(uv, _barred(base, up))
+
+
+# accented Cyrillic built on the letters above and on existing ones (Ӛ Ӫ Ӣ Ӯ Ӱ Ӧ Ӟ Ӵ Ӥ Ӭ Ӗ Ӓ …)
+for uv in list(range(0x400, 0x530)):
+    if name_of(uv) in G:
+        continue
+    d = unicodedata.normalize("NFD", chr(uv))
+    if len(d) < 2:
+        continue
+    bn = name_of(ord(d[0])) if ord(d[0]) > 0x7F else d[0]
+    if bn not in G:
+        continue
+    marks = [ord(c) for c in d[1:]]
+    if all(mk in ABOVE for mk in marks):
+        n = name_of(uv)
+        G[n] = (uv, _make(uv, bn, marks, d[0]))
+        accents.COMPOSITE[n] = bn
+
+# Latin composites whose base was only drawn here (Ə́ …) and anything newly reachable
+for uv in list(range(0x180, 0x250)) + list(range(0x1E00, 0x1F00)):
+    if name_of(uv) in G:
+        continue
+    d = unicodedata.normalize("NFD", chr(uv))
+    if len(d) < 2:
+        continue
+    bn = name_of(ord(d[0])) if ord(d[0]) > 0x7F else d[0]
+    if bn not in G:
+        continue
+    marks = [ord(c) for c in d[1:]]
+    if all(mk in ABOVE or mk in accents.BELOW for mk in marks):
+        n = name_of(uv)
+        G[n] = (uv, _make(uv, bn, marks, d[0]))
+        accents.COMPOSITE[n] = bn
+
+
+# ---------------------------------------------------------------- symbol stroke caps and heavy shapes (symbols review)
+for _n in ["uni%04X" % (0x2460 + i) for i in range(20)] + ["copyright", "registered", "uni27E6", "uni27E7", "uni26A0",
+                                                           "arrowdblleft", "arrowdblright", "uni21C4", "uni21C5", "uni2328", "uni270E",
+                                                           "uni2600", "uni263C", "infinity"]:
+    SYM_CAP[_n] = 80                     # past Medium, these thicken a third as fast so gaps stay open
+CIRCLED = {"uni%04X" % (0x2460 + _i): _i + 1 for _i in range(20)}
+MONO_WSCALE = {n: 0.62 for n, k in CIRCLED.items() if k >= 10}   # Mono ⑩–⑳: narrow digits need a clearly thinner stroke
+for _n in CIRCLED:
+    WSCALE[_n] = 0.80                          # circled numbers: digits are drawn small, so a lighter stroke
+    SYM_CAP[_n] = 66; SYM_RATE[_n] = 0.0       # and all twenty stay at Regular's thickness at every weight
+
+
+def circled_stroke(k, mono, W):
+    """Stroke factor the circled number k is drawn with (matches wscale)."""
+    n = "uni%04X" % (0x2460 + k - 1)
+    return wscale(n, W, mono)
+SYM_CAP["registered"] = 66                   # ® has the busiest inside: same slow climb
+for _n in ["uni2600", "uni26A0"]:
+    SYM_RATE[_n] = 0.0                       # ☀, ⚠: no thicker than Regular, or they fill in (worst in Mono)
+WSCALE["uni2501"] = 1.8                  # ━ heavy horizontal: one heavy stroke
+WSCALE["uni275A"] = 1.9                  # ❚ heavy vertical bar
+WSCALE["uni2716"] = 1.6                  # ✖ heavy X

@@ -1,0 +1,796 @@
+"""Arbux glyph skeletons (original designs, centre-line construction).
+
+Each function takes a parameter set P and returns (strokes, left_side, right_side)
+where side is one of 'S' straight, 'R' round, 'D' diagonal, 'O' open.
+"""
+import math
+import skia
+from skeleton import S, Dot, ring, _se
+
+
+class P:
+    def __init__(self, **kw):
+        # defaults: a soft humanist regular
+        self.W = 86
+        self.xh = 530
+        self.cap = 700
+        self.asc = 750
+        self.desc = -210
+        self.ov = 10
+        self.nw = 300          # n stem-to-stem centre distance
+        self.capw = 380        # base cap width
+        self.n = 2.2           # superellipse exponent (2 = ellipse, higher = squarer)
+        self.arch_t0 = 165     # where arches branch off stems
+        self.arch_ya = 0.42    # height (x xh) of the arch centre
+        self.eight = "stacked" # stacked | cross | square
+        self.a_form = "double"
+        self.zero = "slash"    # slash | dot
+        self.spurs = False     # dyslexia b/d p/q differentiation
+        self.sb = 62           # sidebearing for straight sides
+        self.track = 0
+        self.optical = False
+        self.__dict__.update(kw)
+
+    @property
+    def w(self):
+        return self.W / 2
+
+
+def mirror_x(strokes, cx):
+    m = skia.Matrix(); m.setScale(-1, 1, cx, 0)
+    out = []
+    for s in strokes:
+        if isinstance(s, Dot):
+            out.append(Dot(2 * cx - s.x, s.y, s.r))
+        else:
+            s.p.transform(m)
+            out.append(s)
+    return out
+
+
+def rotate180(strokes, cx, cy):
+    m = skia.Matrix(); m.setRotate(180, cx, cy)
+    out = []
+    for s in strokes:
+        if isinstance(s, Dot):
+            out.append(Dot(2 * cx - s.x, 2 * cy - s.y, s.r))
+        else:
+            s.p.transform(m)
+            out.append(s)
+    return out
+
+
+G = {}
+
+
+def glyph(name, uni):
+    def deco(fn):
+        G[name] = (uni, fn)
+        return fn
+    return deco
+
+
+# ---------------------------------------------------------------- helpers
+def m(P):
+    w = P.w
+    return dict(w=w, B=w, X=P.xh - w, Cc=P.cap - w, A=P.asc - w, D=P.desc + w,
+                cy=P.xh / 2, ry=P.xh / 2 - w + P.ov, ov=P.ov)
+
+
+def arch(P, x0, nw, top, ya=None):
+    """Arch branching from a stem at x0 and dropping into a stem at x0+nw."""
+    ya = P.xh * P.arch_ya if ya is None else ya
+    rx = nw / 2
+    ry = top + P.ov - ya
+    s = S(*_se(x0 + rx, ya, rx, ry, math.radians(P.arch_t0), P.n))
+    s.arc(x0 + rx, ya, rx, ry, P.arch_t0, 0, P.n, join=False)
+    s.L(x0 + nw, P.w)
+    return s
+
+
+# Where a bowl's ends stop, in degrees from the stem side. Ends close to the stem (12) run into it smoothly;
+# ends further off (30) left round knobs where bowl met stem in d g a q b p (Roger, 2026-12-22).
+BOWL_T0L = 12
+BOWL_T0R = 180 - BOWL_T0L
+
+
+def bowl_right(P, x0, top, bottom, rx, t0=BOWL_T0R):
+    """Bowl attached on the right of a stem at x0 (b, p)."""
+    cy = (top + bottom) / 2
+    ry = (top - bottom) / 2 + P.ov
+    s = S(*_se(x0 + rx, cy, rx, ry, math.radians(t0), P.n))
+    s.arc(x0 + rx, cy, rx, ry, t0, -t0, P.n, join=False)
+    return s
+
+
+def bowl_left(P, xs, top, bottom, rx, t0=BOWL_T0L):
+    """Bowl attached on the left of a stem at xs (d, q, a, g)."""
+    cy = (top + bottom) / 2
+    ry = (top - bottom) / 2 + P.ov
+    cx = xs - rx
+    s = S(*_se(cx, cy, rx, ry, math.radians(t0), P.n))
+    s.arc(cx, cy, rx, ry, t0, 360 - t0, P.n, join=False)
+    return s
+
+
+def foot_tail(s, x, y_from, r, P):
+    """Continue a vertical stroke at x down into a right-curving tail."""
+    s.L(x, P.w - P.ov + r)
+    s.arc(x + r, P.w - P.ov + r, r, r, 180, 285, 2.0)
+    return s
+
+
+# ---------------------------------------------------------------- lowercase
+@glyph("o", 0x6F)
+def g_o(P):
+    k = m(P); rx = P.nw * 0.53
+    return [ring(rx, k["cy"], rx, k["ry"], P.n)], "R", "R"
+
+
+@glyph("n", 0x6E)
+def g_n(P):
+    k = m(P)
+    return [S(0, k["B"]).L(0, k["X"]), arch(P, 0, P.nw, k["X"])], "S", "S"
+
+
+@glyph("h", 0x68)
+def g_h(P):
+    k = m(P)
+    return [S(0, k["B"]).L(0, k["A"]), arch(P, 0, P.nw, k["X"])], "S", "S"
+
+
+@glyph("m", 0x6D)
+def g_m(P):
+    k = m(P); nm = P.nw * 0.80
+    return [S(0, k["B"]).L(0, k["X"]), arch(P, 0, nm, k["X"]),
+            arch(P, nm, nm, k["X"])], "S", "S"
+
+
+@glyph("r", 0x72)
+def g_r(P):
+    k = m(P); rx = P.nw * 0.45; ya = P.xh * P.arch_ya
+    ry = k["X"] + P.ov - ya
+    s = S(*_se(rx, ya, rx, ry, math.radians(P.arch_t0), P.n))
+    s.arc(rx, ya, rx, ry, P.arch_t0, 62, P.n, join=False)
+    return [S(0, k["B"]).L(0, k["X"]), s], "S", "O"
+
+
+@glyph("u", 0x75)
+def g_u(P):
+    k = m(P); nw = P.nw
+    s = rotate180([arch(P, 0, nw, k["X"])], nw / 2, P.xh / 2)
+    return [S(nw, k["X"]).L(nw, k["B"])] + s, "S", "S"
+
+
+@glyph("b", 0x62)
+def g_b(P):
+    k = m(P); rx = P.nw * 0.53
+    st = S(0, k["A"]).L(0, k["B"])
+    return [st, bowl_right(P, 0, k["X"], k["B"], rx)], "S", "R"
+
+
+@glyph("p", 0x70)
+def g_p(P):
+    k = m(P); rx = P.nw * 0.53
+    return [S(0, k["X"]).L(0, k["D"]), bowl_right(P, 0, k["X"], k["B"], rx)], "S", "R"
+
+
+@glyph("d", 0x64)
+def g_d(P):
+    k = m(P); rx = P.nw * 0.53; xs = 2 * rx
+    st = S(xs, k["A"])
+    if P.spurs:
+        foot_tail(st, xs, None, P.nw * 0.26, P)
+    else:
+        st.L(xs, k["B"])
+    return [st, bowl_left(P, xs, k["X"], k["B"], rx)], "R", "D" if P.spurs else "S"
+
+
+@glyph("q", 0x71)
+def g_q(P):
+    k = m(P); rx = P.nw * 0.53; xs = 2 * rx
+    st = S(xs, k["X"]).L(xs, k["D"])
+    out = [st, bowl_left(P, xs, k["X"], k["B"], rx)]
+    if P.spurs:  # tail flick distinguishes q from p
+        out.append(S(xs, k["D"]).L(xs + P.nw * 0.30, k["D"]))
+    return out, "R", "D" if P.spurs else "S"
+
+
+@glyph("a", 0x61)
+def g_a(P):
+    k = m(P)
+    if P.a_form == "single":
+        rx = P.nw * 0.52; xs = 2 * rx
+        return [S(xs, k["X"]).L(xs, k["B"]), bowl_left(P, xs, k["X"], k["B"], rx)], "R", "S"
+    b = getattr(P, "bold", 0.0)
+    sa = P.nw * 0.90
+    ya = P.xh * (0.58 + 0.03 * b)        # heavy strokes: lift the top arch to give the bowl room
+    ry = k["X"] + P.ov - ya
+    top = S(sa, k["B"]).L(sa, ya).arc(sa / 2, ya, sa / 2, ry, 0, 152, P.n, join=False)
+    ybt = P.xh * (0.54 + 0.04 * b) - k["w"]
+    rb = sa * 0.48
+    cy = (ybt + k["B"] - P.ov) / 2
+    bry = (ybt - (k["B"] - P.ov)) / 2
+    bowl = S(sa, ybt).L(rb, ybt).arc(rb, cy, rb, bry, 90, 345, P.n, join=False)
+    return [top, bowl], "O", "S"
+
+
+@glyph("g", 0x67)
+def g_g(P):
+    k = m(P); rx = P.nw * 0.52; xs = 2 * rx
+    rg = P.nw * 0.48
+    ry = P.xh * 0.33 - 0.85 * max(0.0, P.W - 66)    # heavy strokes: flatter hook, so its end stays clear of the bowl
+    st = S(xs, k["X"]).L(xs, k["D"] - P.ov + ry)
+    st.arc(xs - rg, k["D"] - P.ov + ry, rg, ry, 0, -158, 2.0, join=False)
+    return [st, bowl_left(P, xs, k["X"], k["B"], rx)], "R", "S"
+
+
+@glyph("c", 0x63)
+def g_c(P):
+    k = m(P); rx = P.nw * 0.50
+    s = S(*_se(rx, k["cy"], rx, k["ry"], math.radians(48), P.n))
+    s.arc(rx, k["cy"], rx, k["ry"], 48, 314, P.n, join=False)
+    return [s], "R", "O"
+
+
+@glyph("e", 0x65)
+def g_e(P):
+    k = m(P); rx = P.nw * 0.52
+    b = getattr(P, "bold", 0.0)          # 0 at the text weight, 1 at the heaviest master
+    ye = P.xh * (0.52 - 0.03 * b)        # heavy strokes: lower the bar so the eye stays open
+    t = math.degrees(math.asin(min(1, (ye - k["cy"]) / k["ry"])))
+    s = S(rx - rx * 0.92, ye).L(2 * rx, ye)
+    s.arc(rx, k["cy"], rx, k["ry"], t, 328 - 14 * b, P.n)   # and open the aperture
+    return [s], "R", "O"
+
+
+@glyph("s", 0x73)
+def g_s(P):
+    return s_shape(P, P.nw * 0.86, m(P)["X"], m(P)["B"]), "O", "O"
+
+
+def s_shape(P, sw, top, bot):
+    ym = (top + bot) / 2 + (top - bot) * 0.03
+    ryU = (top + P.ov - ym) / 2; yU = ym + ryU
+    ryL = (ym - (bot - P.ov)) / 2; yL = ym - ryL
+    rxU = sw / 2 * 0.90; rxL = sw / 2
+    cx = sw / 2
+    s = S(*_se(cx, yU, rxU, ryU, math.radians(32), P.n))
+    s.arc(cx, yU, rxU, ryU, 32, 270, P.n, join=False)
+    s.arc(cx, yL, rxL, ryL, 90, -148, P.n)
+    return [s]
+
+
+@glyph("f", 0x66)
+def g_f(P):
+    k = m(P); x0 = P.nw * 0.24; rf = P.nw * 0.36
+    s = S(x0, k["B"]).L(x0, k["A"] - rf + P.ov)
+    s.arc(x0 + rf, k["A"] - rf + P.ov, rf, rf, 180, 48, 2.0)
+    yb = k["X"] - grow(P, 0.9)                 # bold: bar drops so it stays clear of the hook (Roger, B1)
+    bar = S(0, yb).L(x0 + P.nw * 0.46, yb)
+    return [s, bar], "O", "D"
+
+
+@glyph("t", 0x74)
+def g_t(P):
+    k = m(P); x0 = P.nw * 0.22; rt = P.nw * 0.28
+    s = S(x0, P.xh + P.xh * 0.20 - k["w"])
+    foot_tail(s, x0, None, rt, P)
+    yb = k["X"] - grow(P, 0.9)                 # bold: bar drops so it stays clear of the hook (Roger, B1)
+    bar = S(0, yb).L(x0 + P.nw * 0.44, yb)
+    return [s, bar], "O", "D"
+
+
+@glyph("l", 0x6C)
+def g_l(P):
+    k = m(P); rt = P.nw * 0.30
+    s = S(0, k["A"])
+    foot_tail(s, 0, None, rt, P)
+    return [s], "S", "O"
+
+
+def idot(P, x):
+    """The i/j dot: clearly bigger than the stroke and well clear of the stem (Roger: dot was hard
+    to see on its own at every zoom), with a floor so light weights still get a visible dot."""
+    r = max(P.w * 1.45, P.xh * 0.058)
+    gap = P.xh * 0.09 + P.W * 0.45
+    return Dot(x, P.xh + gap + r, r)
+
+
+@glyph("i", 0x69)
+def g_i(P):
+    k = m(P)
+    return [S(0, k["B"]).L(0, k["X"]), idot(P, 0)], "S", "S"
+
+
+@glyph("j", 0x6A)
+def g_j(P):
+    k = m(P); rj = P.nw * 0.32; ry = P.xh * 0.26
+    s = S(0, k["X"]).L(0, k["D"] - P.ov + ry)
+    s.arc(-rj, k["D"] - P.ov + ry, rj, ry, 0, -150, 2.0, join=False)
+    return [s, idot(P, 0)], "N", "S"
+
+
+@glyph("k", 0x6B)
+def g_k(P):
+    k = m(P); kw = P.nw * 0.92
+    arm = S(kw, k["X"]).L(k["w"] * 0.4, P.xh * 0.34)
+    leg = S(kw * 0.36, P.xh * 0.50).L(kw * 1.02, k["B"])
+    return [S(0, k["B"]).L(0, k["A"]), arm, leg], "S", "D"
+
+
+@glyph("v", 0x76)
+def g_v(P):
+    k = m(P); vw = P.nw * 1.06
+    return [S(0, k["X"]).L(vw / 2, k["B"]).L(vw, k["X"])], "D", "D"
+
+
+@glyph("w", 0x77)
+def g_w(P):
+    k = m(P); ww = P.nw * 1.62
+    return [S(0, k["X"]).L(ww * 0.25, k["B"]).L(ww * 0.5, k["X"] * 0.86)
+            .L(ww * 0.75, k["B"]).L(ww, k["X"])], "D", "D"
+
+
+@glyph("x", 0x78)
+def g_x(P):
+    k = m(P); xw = P.nw * 0.98
+    return [S(0, k["X"]).L(xw, k["B"]), S(xw, k["X"]).L(0, k["B"])], "D", "D"
+
+
+@glyph("y", 0x79)
+def g_y(P):
+    k = m(P); yw = P.nw * 1.06
+    ex, ey = yw * 0.40, k["D"] + P.xh * 0.14
+    f = (k["X"] - k["B"]) / (k["X"] - ey)
+    jx = yw - f * (yw - ex)
+    right = S(yw, k["X"]).L(ex, ey).C(ex - yw * 0.06, k["D"] + P.xh * 0.02,
+                                      yw * 0.20, k["D"], yw * 0.02, k["D"])
+    left = S(0, k["X"]).L(jx, k["B"])
+    return [left, right], "D", "D"
+
+
+@glyph("z", 0x7A)
+def g_z(P):
+    k = m(P); zw = P.nw * 0.90
+    return [S(0, k["X"]).L(zw, k["X"]).L(0, k["B"]).L(zw, k["B"])], "D", "D"
+
+
+# ---------------------------------------------------------------- capitals
+def cm(P):
+    w = P.w
+    return dict(w=w, B=w, C=P.cap - w, cy=P.cap / 2, ry=P.cap / 2 - w + P.ov)
+
+
+@glyph("A", 0x41)
+def g_A(P):
+    k = cm(P); aw = P.capw * 1.18; yb = P.cap * 0.30
+    f = (yb - k["B"]) / (k["C"] - k["B"])
+    return [S(0, k["B"]).L(aw / 2, k["C"]).L(aw, k["B"]),
+            S(aw / 2 * f, yb).L(aw - aw / 2 * f, yb)], "D", "D"
+
+
+def cap_bowl(P, x_in, top, bot, rx):
+    cy = (top + bot) / 2; ry = (top - bot) / 2
+    return S(0, top).L(x_in, top).arc(x_in, cy, rx, ry, 90, -90, P.n).L(0, bot)
+
+
+@glyph("B", 0x42)
+def g_B(P):
+    k = cm(P); bw = P.capw * 0.92; ym = P.cap * 0.54
+    return [S(0, k["B"]).L(0, k["C"]), cap_bowl(P, bw * 0.52, k["C"], ym, bw * 0.40),
+            cap_bowl(P, bw * 0.55, ym, k["B"], bw * 0.45)], "S", "R"
+
+
+@glyph("C", 0x43)
+def g_C(P):
+    k = cm(P); rx = P.capw * 0.60
+    s = S(*_se(rx, k["cy"], rx, k["ry"], math.radians(46), P.n))
+    s.arc(rx, k["cy"], rx, k["ry"], 46, 314, P.n, join=False)
+    return [s], "R", "O"
+
+
+@glyph("D", 0x44)
+def g_D(P):
+    k = cm(P); dw = P.capw * 1.10
+    return [S(0, k["B"]).L(0, k["C"]),
+            S(0, k["C"]).L(dw * 0.40, k["C"]).arc(dw * 0.40, k["cy"], dw * 0.60,
+                                                  k["C"] - k["cy"] + P.ov * 0.4, 90, -90, P.n)
+            .L(0, k["B"])], "S", "R"
+
+
+@glyph("E", 0x45)
+def g_E(P):
+    k = cm(P); ew = P.capw * 0.74
+    return [S(ew, k["C"]).L(0, k["C"]).L(0, k["B"]).L(ew, k["B"]),
+            S(0, P.cap * 0.52).L(ew * 0.88, P.cap * 0.52)], "S", "O"
+
+
+@glyph("F", 0x46)
+def g_F(P):
+    k = cm(P); ew = P.capw * 0.72
+    return [S(ew, k["C"]).L(0, k["C"]).L(0, k["B"]),
+            S(0, P.cap * 0.50).L(ew * 0.88, P.cap * 0.50)], "S", "O"
+
+
+@glyph("G", 0x47)
+def g_G(P):
+    k = cm(P); rx = P.capw * 0.62
+    s = S(*_se(rx, k["cy"], rx, k["ry"], math.radians(44), P.n))
+    s.arc(rx, k["cy"], rx, k["ry"], 44, 345, P.n, join=False)
+    xe, ye = _se(rx, k["cy"], rx, k["ry"], math.radians(345), P.n)
+    s.L(xe, P.cap * 0.45).L(rx * 1.08, P.cap * 0.45)
+    return [s], "R", "S"
+
+
+@glyph("H", 0x48)
+def g_H(P):
+    k = cm(P); hw = P.capw * 0.98
+    return [S(0, k["B"]).L(0, k["C"]), S(hw, k["B"]).L(hw, k["C"]),
+            S(0, P.cap * 0.52).L(hw, P.cap * 0.52)], "S", "S"
+
+
+@glyph("I", 0x49)
+def g_I(P):
+    k = cm(P); iw = P.capw * 0.20
+    return [S(0, k["B"]).L(0, k["C"]), S(-iw, k["C"]).L(iw, k["C"]),
+            S(-iw, k["B"]).L(iw, k["B"])], "S", "S"
+
+
+@glyph("J", 0x4A)
+def g_J(P):
+    k = cm(P); jx = P.capw * 0.56; rx = jx * 0.52; ry = P.cap * 0.24
+    s = S(jx, k["C"]).L(jx, k["B"] - P.ov + ry)
+    s.arc(jx - rx, k["B"] - P.ov + ry, rx, ry, 0, -162, 2.0, join=False)
+    return [s], "O", "S"
+
+
+@glyph("K", 0x4B)
+def g_K(P):
+    k = cm(P); kw = P.capw * 0.95
+    return [S(0, k["B"]).L(0, k["C"]), S(kw, k["C"]).L(k["w"] * 0.4, P.cap * 0.36),
+            S(kw * 0.34, P.cap * 0.53).L(kw * 1.03, k["B"])], "S", "D"
+
+
+@glyph("L", 0x4C)
+def g_L(P):
+    k = cm(P)
+    return [S(0, k["C"]).L(0, k["B"]).L(P.capw * 0.72, k["B"])], "S", "O"
+
+
+@glyph("M", 0x4D)
+def g_M(P):
+    k = cm(P); mw = P.capw * 1.26
+    return [S(0, k["B"]).L(0, k["C"]).L(mw / 2, P.cap * 0.28).L(mw, k["C"]).L(mw, k["B"])], "S", "S"
+
+
+@glyph("N", 0x4E)
+def g_N(P):
+    k = cm(P); nw = P.capw * 0.98
+    return [S(0, k["B"]).L(0, k["C"]).L(nw, k["B"]).L(nw, k["C"])], "S", "S"
+
+
+@glyph("O", 0x4F)
+def g_O(P):
+    k = cm(P); rx = P.capw * 0.64
+    return [ring(rx, k["cy"], rx, k["ry"], P.n)], "R", "R"
+
+
+@glyph("P", 0x50)
+def g_P(P):
+    k = cm(P); pw = P.capw * 0.92
+    return [S(0, k["B"]).L(0, k["C"]), cap_bowl(P, pw * 0.50, k["C"], P.cap * 0.44, pw * 0.44)], "S", "R"
+
+
+@glyph("Q", 0x51)
+def g_Q(P):
+    k = cm(P); rx = P.capw * 0.64
+    return [ring(rx, k["cy"], rx, k["ry"], P.n),
+            S(rx * 1.15, P.cap * 0.20).L(rx * 2.15, -P.cap * 0.10)], "R", "R"
+
+
+@glyph("R", 0x52)
+def g_R(P):
+    k = cm(P); pw = P.capw * 0.92; ym = P.cap * 0.46
+    return [S(0, k["B"]).L(0, k["C"]), cap_bowl(P, pw * 0.50, k["C"], ym, pw * 0.44),
+            S(pw * 0.48, ym).L(pw * 1.02, k["B"])], "S", "D"
+
+
+@glyph("S", 0x53)
+def g_S(P):
+    k = cm(P)
+    return s_shape(P, P.capw * 0.90, k["C"], k["B"]), "O", "O"
+
+
+@glyph("T", 0x54)
+def g_T(P):
+    k = cm(P); tw = P.capw * 0.98
+    return [S(0, k["C"]).L(tw, k["C"]), S(tw / 2, k["C"]).L(tw / 2, k["B"])], "O", "O"
+
+
+@glyph("U", 0x55)
+def g_U(P):
+    k = cm(P); uw = P.capw * 0.98; yc = P.cap * 0.40
+    ry = yc - (k["B"] - P.ov)
+    return [S(0, k["C"]).L(0, yc).arc(uw / 2, yc, uw / 2, ry, 180, 360, P.n).L(uw, k["C"])], "S", "S"
+
+
+@glyph("V", 0x56)
+def g_V(P):
+    k = cm(P); vw = P.capw * 1.12
+    return [S(0, k["C"]).L(vw / 2, k["B"]).L(vw, k["C"])], "D", "D"
+
+
+@glyph("W", 0x57)
+def g_W(P):
+    k = cm(P); ww = P.capw * 1.66
+    return [S(0, k["C"]).L(ww * 0.24, k["B"]).L(ww * 0.5, k["C"] * 0.84)
+            .L(ww * 0.76, k["B"]).L(ww, k["C"])], "D", "D"
+
+
+@glyph("X", 0x58)
+def g_X(P):
+    k = cm(P); xw = P.capw * 1.02
+    return [S(0, k["C"]).L(xw, k["B"]), S(xw, k["C"]).L(0, k["B"])], "D", "D"
+
+
+@glyph("Y", 0x59)
+def g_Y(P):
+    k = cm(P); yw = P.capw * 1.04; yj = P.cap * 0.44
+    return [S(0, k["C"]).L(yw / 2, yj).L(yw, k["C"]), S(yw / 2, yj).L(yw / 2, k["B"])], "D", "D"
+
+
+@glyph("Z", 0x5A)
+def g_Z(P):
+    k = cm(P); zw = P.capw * 0.92
+    return [S(0, k["C"]).L(zw, k["C"]).L(0, k["B"]).L(zw, k["B"])], "D", "D"
+
+
+# ---------------------------------------------------------------- figures
+def fw(P):
+    return P.nw * 1.08
+
+
+@glyph("zero", 0x30)
+def g_0(P):
+    k = cm(P); rx = fw(P) * 0.46
+    if P.zero == "plain":
+        rx = fw(P) * 0.40
+        return [ring(rx, k["cy"], rx, k["ry"], 2.35)], "R", "R"
+    out = [ring(rx, k["cy"], rx, k["ry"], P.n)]
+    if P.zero == "dot":
+        out.append(Dot(rx, k["cy"], k["w"] * 1.05))
+    elif P.zero == "rslash":
+        out.append(S(rx - rx * 0.40, P.cap * 0.68).L(rx + rx * 0.40, P.cap * 0.32))
+    else:
+        e = 1 - grow(P) * 0.009              # heavy: shorter slash, so it stays clear of the ring (else 0 reads as Ø)
+        out.append(S(rx - rx * 0.42 * e, P.cap * (0.5 - 0.20 * e)).L(rx + rx * 0.42 * e, P.cap * (0.5 + 0.20 * e)))
+    return out, "R", "R"
+
+
+@glyph("one", 0x31)
+def g_1(P):
+    k = cm(P); f = fw(P); x1 = f * 0.52
+    return [S(x1, k["B"]).L(x1, k["C"]).L(x1 - f * 0.34, k["C"] - P.cap * 0.17),
+            S(x1 - f * 0.34, k["B"]).L(x1 + f * 0.34, k["B"])], "O", "O"
+
+
+@glyph("two", 0x32)
+def g_2(P):
+    k = cm(P); f = fw(P); cy = P.cap * 0.70; ry = k["C"] + P.ov - cy; rx = f * 0.47
+    s = S(*_se(f * 0.49, cy, rx, ry, math.radians(158), P.n))
+    s.arc(f * 0.49, cy, rx, ry, 158, -18, P.n, join=False)
+    s.L(0, k["B"]).L(f, k["B"])
+    return [s], "O", "O"
+
+
+@glyph("three", 0x33)
+def g_3(P):
+    k = cm(P); f = fw(P); ym = P.cap * 0.55
+    ryU = (k["C"] + P.ov - ym) / 2; ryL = (ym - (k["B"] - P.ov)) / 2
+    yU, yL = ym + ryU, ym - ryL
+    s = S(*_se(f * 0.48, yU, f * 0.44, ryU, math.radians(152), P.n))
+    s.arc(f * 0.48, yU, f * 0.44, ryU, 152, -90, P.n, join=False)
+    s.arc(f * 0.48, yL, f * 0.50, ryL, 90, -152, P.n)
+    return [s], "O", "R"
+
+
+@glyph("four", 0x34)
+def g_4(P):
+    k = cm(P); f = fw(P); xs = f * 0.70; yb = P.cap * 0.30
+    return [S(xs, k["B"]).L(xs, k["C"]).L(0, yb).L(f * 1.02, yb)], "D", "O"
+
+
+@glyph("five", 0x35)
+def g_5(P):
+    k = cm(P); f = fw(P); cy = P.cap * 0.33; ry = cy - (k["B"] - P.ov); rx = f * 0.50
+    s = S(f * 0.90, k["C"]).L(f * 0.14, k["C"]).L(f * 0.08, P.cap * 0.58)
+    s.arc(f * 0.48, cy, rx, ry, 128, -150, P.n)
+    return [s], "O", "R"
+
+
+@glyph("six", 0x36)
+def g_6(P):
+    k = cm(P); f = fw(P); cy = P.cap * 0.33; ry = cy - (k["B"] - P.ov); rx = f * 0.49
+    bcy = (k["C"] + P.ov + k["B"] - P.ov) / 2; bry = (k["C"] - k["B"]) / 2 + P.ov
+    s = S(*_se(rx, bcy, rx, bry, math.radians(58), P.n))
+    s.arc(rx, bcy, rx, bry, 58, 180, P.n, join=False)
+    s.L(rx - rx, cy)
+    return [ring(rx, cy, rx, ry, P.n), s], "R", "R"
+
+
+@glyph("seven", 0x37)
+def g_7(P):
+    k = cm(P); f = fw(P)
+    return [S(0, k["C"]).L(f, k["C"]).L(f * 0.34, k["B"])], "O", "O"
+
+
+@glyph("eight", 0x38)
+def g_8(P):
+    k = cm(P); f = fw(P); ym = P.cap * 0.56
+    if P.eight == "cross":
+        return [eight_cross(P, f, k)], "R", "R"
+    if P.eight in ("square", "stacked"):
+        ym = P.cap * 0.555                 # small top bowl, narrow waist: keeps 8 apart from B when small
+        ne = 2.35 if P.eight == "square" else P.n
+        ryU = (k["C"] + P.ov - ym) / 2; ryL = (ym - (k["B"] - P.ov)) / 2
+        return [ring(f / 2, k["C"] + P.ov - ryU, f * 0.375, ryU, ne),
+                ring(f / 2, k["B"] - P.ov + ryL, f * 0.49, ryL, ne)], "R", "R"
+    if False:
+        ryU = ryL = 0
+        return [ring(f / 2, k["C"] + P.ov - ryU, f * 0.44, ryU, P.n),
+                ring(f / 2, k["B"] - P.ov + ryL, f * 0.48, ryL, P.n)], "R", "R"
+    ryU = (k["C"] + P.ov - ym) / 2 + k["w"] * 0.5; ryL = (ym - (k["B"] - P.ov)) / 2 + k["w"] * 0.5
+    return [ring(f / 2, k["C"] + P.ov - ryU, f * 0.41, ryU, P.n),
+            ring(f / 2, k["B"] - P.ov + ryL, f * 0.50, ryL, P.n)], "R", "R"
+
+
+@glyph("nine", 0x39)
+def g_9(P):
+    f = fw(P)
+    st, l, r = g_6(P)
+    return rotate180(st, f * 0.49, P.cap / 2), r, l
+
+
+def eight_cross(P, f, k):
+    """One continuous stroke that crosses at the waist (lemniscate-style 8)."""
+    from skeleton import fit_curve
+    ym = P.cap * 0.55
+    bt = k["C"] + P.ov - ym
+    bb = ym - (k["B"] - P.ov)
+    at, ab = f * 0.84, f * 0.98
+
+    def fn(t):
+        s = math.sin(t)
+        a = at if s >= 0 else ab
+        b = bt if s >= 0 else bb
+        return (f / 2 + a * math.sin(2 * t) / 2, ym + b * s)
+    s = S(*fn(0))
+    for seg in fit_curve(fn, 0, 2 * math.pi, 16):
+        s.C(*seg[1], *seg[2], *seg[3])
+    s.p.close()
+    return s
+
+
+# ---------------------------------------------------------------- punctuation
+def pr(P):
+    """Punctuation dot radius: clearly larger than the stroke, with a floor for light weights
+    (Roger: full stop a little small)."""
+    return max(P.w * 1.38, P.xh * 0.05)
+
+
+def clear(P):
+    """Smallest open space between two separate parts of a glyph (dot and stem, accent and letter, two marks).
+    Grows with the stroke, so heavy weights keep their parts apart (tools/qa_separation.py checks it)."""
+    return max(P.xh * 0.08, P.W * 0.45)
+
+
+def grow(P, k=1.0):
+    """Extra room for heavy weights: 0 at Regular (W 66) and lighter, k units per added unit of stroke."""
+    return k * max(0.0, P.W - 66)
+
+
+def pdot(P, x, y):
+    return Dot(x, y, pr(P))
+
+
+@glyph("period", 0x2E)
+def g_period(P):
+    r = pr(P)
+    return [pdot(P, 0, r)], "S", "S"
+
+
+def comma_strokes(P, y0):
+    r = pr(P)
+    return [pdot(P, 0, y0 + r), S(r * 0.55, y0 + r).C(r * 0.55, y0 - r * 0.6,
+                                                      0, y0 - r * 1.6, -r * 0.9, y0 - r * 2.4)]
+
+
+@glyph("comma", 0x2C)
+def g_comma(P):
+    return comma_strokes(P, 0), "S", "S"
+
+
+@glyph("colon", 0x3A)
+def g_colon(P):
+    r = pr(P)
+    return [pdot(P, 0, r), pdot(P, 0, P.xh - r)], "S", "S"
+
+
+@glyph("semicolon", 0x3B)
+def g_semicolon(P):
+    r = pr(P)
+    return comma_strokes(P, 0) + [pdot(P, 0, P.xh - r)], "S", "S"
+
+
+@glyph("exclam", 0x21)
+def g_exclam(P):
+    k = cm(P); r = pr(P)
+    return [S(0, k["C"]).L(0, max(P.cap * 0.32, 2 * r + clear(P) + P.w)), pdot(P, 0, r)], "S", "S"
+
+
+@glyph("question", 0x3F)
+def g_question(P):
+    k = cm(P); qw = P.nw * 0.90; cy = P.cap * 0.72; ry = k["C"] + P.ov - cy; r = pr(P)
+    s = S(*_se(qw / 2, cy, qw / 2, ry, math.radians(160), P.n))
+    s.arc(qw / 2, cy, qw / 2, ry, 160, -70, P.n, join=False)
+    s.L(qw * 0.45, max(P.cap * 0.32, 2 * r + clear(P) + P.w))
+    return [s, pdot(P, qw * 0.45, r)], "O", "O"
+
+
+@glyph("hyphen", 0x2D)
+def g_hyphen(P):
+    y = P.xh * 0.48
+    return [S(0, y).L(P.nw * 0.62, y)], "O", "O"
+
+
+@glyph("endash", 0x2013)
+def g_endash(P):
+    y = P.xh * 0.48
+    return [S(0, y).L(P.nw * 1.5, y)], "O", "O"
+
+
+@glyph("quotesingle", 0x27)
+def g_qs(P):
+    k = cm(P)
+    return [S(0, k["C"]).L(0, P.cap * 0.70)], "S", "S"
+
+
+@glyph("quotedbl", 0x22)
+def g_qd(P):
+    k = cm(P); d = P.W * 2.2
+    return [S(0, k["C"]).L(0, P.cap * 0.70), S(d, k["C"]).L(d, P.cap * 0.70)], "S", "S"
+
+
+@glyph("quoteright", 0x2019)
+def g_qr(P):
+    return comma_strokes(P, P.cap - P.w * 2.3), "S", "S"
+
+
+@glyph("parenleft", 0x28)
+def g_pl(P):
+    cy = P.cap * 0.38; ry = P.cap * 0.62; rx = P.nw * 0.55
+    s = S(*_se(rx, cy, rx, ry, math.radians(112), 2.0))
+    s.arc(rx, cy, rx, ry, 112, 248, 2.0, join=False)
+    return [s], "R", "S"     # inner side spaced like a stem: "(T", "(j" were too tight
+
+
+@glyph("parenright", 0x29)
+def g_pr(P):
+    st, l, r = g_pl(P)
+    return mirror_x(st, P.nw * 0.3), r, l
+
+
+@glyph("slash", 0x2F)
+def g_slash(P):
+    k = cm(P)
+    return [S(0, P.desc * 0.55).L(P.nw * 0.85, k["C"])], "D", "D"
+
+
+import accents  # noqa: E402  (registers accented + extra Western European letters)
+import symbols  # noqa: E402  (punctuation, currency, maths, arrows, shapes, UI symbols)
+import scripts  # noqa: E402  (Greek and Cyrillic)
+import extras   # noqa: E402  (the rest of the agreed set: small figures, maths, accents, ẞ, more Cyrillic …)
+import features  # noqa: E402  (alternates for stylistic sets, tabular figures, case forms; GSUB code)
+
+GLYPH_ORDER = [".notdef", "space"] + list(G.keys()) + list(features.SPACES)

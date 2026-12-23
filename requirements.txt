@@ -1,0 +1,13 @@
+fonttools[woff]>=4.55
+skia-python>=87.6
+skia-pathops>=0.8
+ufo2ft>=3.3
+ufoLib2>=0.16
+fontmake>=3.9
+fontbakery>=0.13
+brotli
+Pillow
+numpy
+scipy
+uharfbuzz>=0.40
+ttfautohint-py

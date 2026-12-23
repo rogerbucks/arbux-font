@@ -1,0 +1,512 @@
+"""Accented and extra Western European letters (Latin-1 Supplement + Latin Extended-A).
+
+Accented letters are built from their base letter's skeleton plus a mark skeleton, so they
+stay point-compatible across every master and inherit the base letter's spacing and kerning.
+Letters with no base (ß, æ, ø, þ, ð, ŋ ...) are drawn here and get their own optical spacing.
+
+Imported at the end of glyphs.py; registers into glyphs.G.
+"""
+import copy
+import math
+import unicodedata
+from fontTools.agl import UV2AGL
+import glyphs as g
+from glyphs import G, S, Dot, m, cm, _se
+
+BELOW_ONLY = set()  # accented letters whose only marks sit below (ç, ą): no extra air needed
+COMPOSITE = {}     # glyph name -> base glyph name (shares base spacing + kerning class)
+SPECIAL = set()    # new letters that need their own optical spacing
+
+
+def name_of(uv):
+    return UV2AGL.get(uv, f"uni{uv:04X}")
+
+
+def _bounds(strokes):
+    x0 = y0 = math.inf; x1 = y1 = -math.inf
+    for s in strokes:
+        if isinstance(s, Dot):
+            b = (s.x - s.r, s.y - s.r, s.x + s.r, s.y + s.r)
+        else:
+            r = s.p.computeTightBounds(); b = (r.left(), r.top(), r.right(), r.bottom())
+        x0, y0, x1, y1 = min(x0, b[0]), min(y0, b[1]), max(x1, b[2]), max(y1, b[3])
+    return x0, y0, x1, y1
+
+
+def _shift(strokes, dx, dy=0):
+    out = []
+    for s in strokes:
+        if isinstance(s, Dot):
+            out.append(Dot(s.x + dx, s.y + dy, s.r))
+        else:
+            s.p.offset(dx, dy); out.append(s)
+    return out
+
+
+# ---------------------------------------------------------------- marks
+# Each mark: (P, cx, y, s) -> strokes. y is the bottom of the mark zone (above letters) or the
+# baseline (below); s scales the mark (1 lowercase, smaller for capitals).
+def _gap(P):
+    """Space between letter and accent: keeps a fixed minimum so light weights don't crowd."""
+    return P.xh * 0.07 + P.W * 0.45 + 0.45 * max(0.0, P.W - 90)   # heavy weights: more room, or marks touch the letter
+
+
+def _grow(P, k=1.0):
+    return g.grow(P, k)
+
+
+def _light(P, strokes, k=0.5):
+    """Curled marks (hook above, ogonek) and the stem of ð take only part of the added bold weight, so their curl stays open.
+    Regular and lighter unchanged."""
+    w0 = 72                                            # Regular's stroke (Sans and Mono)
+    f = 1 - k * max(0.0, P.W - w0) / P.W
+    for st in strokes:
+        if isinstance(st, S):
+            st.wf = f
+    return strokes
+
+
+def _barlift(P):
+    """ħ đ ƀ in Sans bold: the bar rises, so the hole under it stays open (Mono's narrower letters are already clear)."""
+    return 0.0 if getattr(P, "mono_room", None) else _grow(P, 1.3)
+
+
+def _h(P, s):
+    return P.xh * 0.20 * s
+
+
+def mk_acute(P, cx, y, s):
+    a = P.nw * 0.13 * s
+    return [S(cx - a, y).L(cx + a, y + _h(P, s))]
+
+
+def mk_grave(P, cx, y, s):
+    a = P.nw * 0.13 * s
+    return [S(cx + a, y).L(cx - a, y + _h(P, s))]
+
+
+def mk_circumflex(P, cx, y, s):
+    a = P.nw * 0.24 * s
+    return [S(cx - a, y).L(cx, y + _h(P, s)).L(cx + a, y)]
+
+
+def mk_caron(P, cx, y, s):
+    a = P.nw * 0.24 * s
+    return [S(cx - a, y + _h(P, s)).L(cx, y).L(cx + a, y + _h(P, s))]
+
+
+def _dot_r(P):
+    return P.w * 1.12 * (1 - 0.15 * getattr(P, "bold", 0.0))
+
+
+def mk_dieresis(P, cx, y, s):
+    r = _dot_r(P); d = max(P.nw * 0.19 * s, r * 1.45)
+    return [Dot(cx - d, y + r, r), Dot(cx + d, y + r, r)]
+
+
+def mk_dot(P, cx, y, s):
+    r = _dot_r(P)
+    return [Dot(cx, y + r, r)]
+
+
+def mk_macron(P, cx, y, s):
+    a = P.nw * 0.26 * s
+    return [S(cx - a, y + _h(P, s) * 0.45).L(cx + a, y + _h(P, s) * 0.45)]
+
+
+def mk_breve(P, cx, y, s):
+    a = P.nw * 0.24 * s; h = _h(P, s)
+    st = S(*_se(cx, y + h, a, h, math.radians(180), 2.0))
+    st.arc(cx, y + h, a, h, 180, 360, 2.0, join=False)
+    return [st]
+
+
+def mk_tilde(P, cx, y, s):
+    a = P.nw * 0.28 * s; h = _h(P, s) * 0.75; y0 = y + h * 0.15
+    return [S(cx - a, y0).C(cx - a * 0.6, y0 + h, cx - a * 0.2, y0 + h, cx, y0 + h / 2)
+            .C(cx + a * 0.2, y0, cx + a * 0.6, y0, cx + a, y0 + h)]
+
+
+def mk_ring(P, cx, y, s):
+    r = max(P.nw * 0.13 * s, P.w * 1.6)
+    st = S(cx, y + 2 * r)
+    st.arc(cx, y + r, r, r, 90, 450, 2.0, join=False)
+    return [st]
+
+
+def mk_hungarumlaut(P, cx, y, s):
+    d = max(P.nw * 0.13 * s, 0.6 * (P.W + g.clear(P)))
+    return mk_acute(P, cx - d, y, s * 0.85) + mk_acute(P, cx + d, y, s * 0.85)
+
+
+def mk_cedilla(P, cx, y, s):
+    k = m(P); r = P.nw * 0.14
+    st = S(cx, k["B"] - P.w * 0.2).L(cx, -P.xh * 0.08)
+    st.arc(cx, -P.xh * 0.08 - r, r, r, 90, -150, 2.0)
+    return [st]
+
+
+def mk_ogonek(P, cx, y, s):
+    r = P.nw * 0.16
+    st = S(cx, P.w)
+    st.arc(cx - r, P.w, r, r * 1.3 + _grow(P, 2.6), 0, -120, 2.0)   # heavy: deeper curl, its tip stays off the letter
+    return [st]
+
+
+def mk_commabelow(P, cx, y, s):
+    return [S(cx + P.nw * 0.04, -P.xh * 0.10).L(cx - P.nw * 0.08, -P.xh * 0.28)]
+
+
+def mk_caronvert(P, x, y, s):
+    """Caron on d, l, t, L: a short stroke to the right of the stem top (like an apostrophe)."""
+    return [S(x, y).L(x - P.nw * 0.05, y - _h(P, 1) * 1.1)]
+
+
+def mk_dotbelow(P, cx, y, s):
+    r = _dot_r(P)
+    return [Dot(cx, -P.xh * 0.10 - r, r)]
+
+
+def mk_circumflexbelow(P, cx, y, s):
+    a = P.nw * 0.22; h = P.xh * 0.16; y0 = -P.xh * 0.08 - h
+    return [S(cx - a, y0).L(cx, y0 + h).L(cx + a, y0)]
+
+
+def mk_macronbelow(P, cx, y, s):
+    a = P.nw * 0.26; y0 = -P.xh * 0.14
+    return [S(cx - a, y0).L(cx + a, y0)]
+
+
+def mk_hookabove(P, cx, y, s):
+    """Vietnamese hook above: a small question-mark curl."""
+    a = P.nw * 0.16 * s; h = _h(P, s) * 1.25          # larger than a dot-sized curl, so ả never reads as ȧ
+    st = S(*_se(cx, y + h * 0.62, a, h * 0.38, math.radians(160), 2.0))
+    st.arc(cx, y + h * 0.62, a, h * 0.38, 160, -50, 2.0, join=False)   # open curl (was to -80)
+    return [st]
+
+
+def mk_doublegrave(P, cx, y, s):
+    d = max(P.nw * 0.13 * s, 0.6 * (P.W + g.clear(P)))
+    return mk_grave(P, cx - d, y, s * 0.85) + mk_grave(P, cx + d, y, s * 0.85)
+
+
+def mk_invbreve(P, cx, y, s):
+    a = P.nw * 0.24 * s; h = _h(P, s)
+    st = S(*_se(cx, y, a, h, math.radians(180), 2.0))
+    st.arc(cx, y, a, h, 180, 0, 2.0, join=False)
+    return [st]
+
+
+def _below_y(P, s):
+    return -P.xh * 0.10 - _h(P, s) * 0.8
+
+
+def mk_ringbelow(P, cx, y, s):
+    r = max(P.nw * 0.10, P.w * 1.5)
+    st = S(cx, -P.xh * 0.08 - P.w)
+    st.arc(cx, -P.xh * 0.08 - P.w - r, r, r, 90, 450, 2.0, join=False)
+    return [st]
+
+
+def mk_tildebelow(P, cx, y, s):
+    return mk_tilde(P, cx, _below_y(P, 0.9) - P.w, 0.9)
+
+
+def mk_brevebelow(P, cx, y, s):
+    return mk_breve(P, cx, _below_y(P, 0.9) - P.w, 0.9)
+
+
+def mk_dieresisbelow(P, cx, y, s):
+    r = _dot_r(P)
+    return mk_dieresis(P, cx, -P.xh * 0.10 - 2 * r, 1.0)
+
+
+def mk_horn(P, x1, top):
+    """Vietnamese horn: a curl that grows out of the top right of o / u (x1 = right edge, top = letter top)."""
+    r = P.nw * 0.24
+    xs = x1 - P.w * 1.2; ys = top - P.xh * 0.10
+    return [S(xs, ys).C(xs + r * 0.55, ys + r * 0.05, xs + r * 0.95, ys + r * 0.45, xs + r * 0.85, ys + r * 1.05)]
+
+
+ABOVE = {0x300: mk_grave, 0x301: mk_acute, 0x302: mk_circumflex, 0x303: mk_tilde, 0x304: mk_macron,
+         0x306: mk_breve, 0x307: mk_dot, 0x308: mk_dieresis, 0x30A: mk_ring, 0x30B: mk_hungarumlaut,
+         0x30C: mk_caron, 0x309: mk_hookabove, 0x30F: mk_doublegrave, 0x311: mk_invbreve}
+BELOW = {0x327: mk_cedilla, 0x328: mk_ogonek, 0x323: mk_dotbelow, 0x32D: mk_circumflexbelow, 0x331: mk_macronbelow,
+         0x326: mk_commabelow, 0x325: mk_ringbelow, 0x330: mk_tildebelow, 0x32E: mk_brevebelow, 0x324: mk_dieresisbelow,
+         0x31B: None}                       # horn: drawn on the letter itself (see _make)
+VIET_SIDE = {0x301: 1, 0x309: 1, 0x300: -1}  # after a circumflex, these sit beside it (Vietnamese)
+COMMA_BELOW = set("GKLNRgklnr")          # Latvian/… cedilla is drawn as a comma below
+CARON_VERT = set("dltL")
+
+
+def _base_strokes(base, P, dotless):
+    st, ls, rs = G[base][1](P)
+    if dotless:
+        st = [x for x in st if not isinstance(x, Dot)]
+    return st, ls, rs
+
+
+def _make(uv, base, marks, bchar=None):
+    ch = bchar or base
+
+    def fn(P):
+        dotless = ch in "ijіј" and any(mk in ABOVE for mk in marks)
+        st, ls, rs = _base_strokes(base, P, dotless)
+        x0, y0, x1, y1 = _bounds(st)
+        upper = ch.isupper()
+        cx = (x0 + x1) / 2
+        if ch in "ijіј":
+            cx = 0                                    # the stem
+        if ch in "aq" and P.a_form != "single" and ch == "a":
+            cx = (x0 + x1) / 2
+        out = list(st)
+        top = (P.cap if upper else (P.xh if ch not in "bdfhklt" else P.asc)) + _gap(P)
+        if ch in "ijіј":
+            top = P.xh + _gap(P)
+        s = 0.82 if upper else 1.0
+        s *= 1 - 0.22 * getattr(P, "bold", 0.0)      # heavy weights: compact marks so neighbours don't touch
+        if ch in "iIjlJt" or ch == "dotlessi":
+            s *= 0.78                                 # narrow letters: keep the mark within the letter's space
+        prev = None
+        for mk in marks:
+            if mk == 0x31B:
+                out += mk_horn(P, x1, (P.cap if upper else P.xh))
+                continue
+            if prev == 0x302 and mk in VIET_SIDE:
+                a = P.nw * 0.24 * s
+                sx = cx + VIET_SIDE[mk] * (a + P.nw * (0.13 if mk == 0x309 else 0.10) * s + _grow(P, 1.3))   # the larger hook sits a little further out
+                mark = ABOVE[mk](P, sx, top - _h(P, s) - _gap(P) * 0.8 + _h(P, s) * 0.45, s * 0.85)
+                out += _light(P, mark, 1.0) if mk == 0x309 else mark
+                prev = mk
+                continue
+            prev = mk
+            if mk == 0x30C and ch in CARON_VERT:
+                out += mk_caronvert(P, _grow(P, 2.1 if ch == "t" else 1.1) + (x1 + P.nw * 0.12 if ch != "L" else x0 + P.capw * 0.30),
+                                    (P.asc if ch != "L" else P.cap) - P.w, s)
+            elif mk in ABOVE:
+                if ch == "g":
+                    top = P.xh + _gap(P)
+                mark = ABOVE[mk](P, cx, top, s)
+                out += _light(P, mark, 1.0) if mk == 0x309 else mark
+                hm = 2 * max(P.nw * 0.13 * s, P.w * 1.6) if mk == 0x30A else _h(P, s)   # a ring is taller than _h
+                top += hm + _gap(P) * 0.8 + _grow(P, 1.0)     # stacked marks stay apart when heavy
+            elif mk == 0x327 and ch in COMMA_BELOW:
+                if ch == "g":   # ģ: turned comma above
+                    out += [S(cx - P.nw * 0.03, P.xh + P.W * 0.9).L(cx + P.nw * 0.07, P.xh + P.W * 0.9 + _h(P, 1))]
+                else:
+                    out += _shift(mk_commabelow(P, cx, 0, s), 0, -_grow(P))
+            elif mk == 0x327:
+                out += mk_cedilla(P, cx, 0, s)
+            elif mk in (0x326, 0x323, 0x32D, 0x331, 0x325, 0x330, 0x32E, 0x324):
+                out += _shift(BELOW[mk](P, cx, 0, s), 0, -_grow(P))   # heavy: drop below-marks clear of the letter
+            elif mk == 0x328:
+                out += _light(P, mk_ogonek(P, x1 - P.w if ch not in "aeiu" else x1 - P.w, 0, s), 1.0)
+            else:
+                raise KeyError(hex(mk))
+        return out, ls, rs
+    return fn
+
+
+def _register(uv, fn, base=None):
+    n = name_of(uv)
+    G[n] = (uv, fn)
+    if base:
+        COMPOSITE[n] = base
+    else:
+        SPECIAL.add(n)
+
+
+RANGES = list(range(0xC0, 0x100)) + list(range(0x100, 0x180)) + list(range(0x180, 0x250)) + list(range(0x1E00, 0x1F00))
+for uv in RANGES:
+    d = unicodedata.normalize("NFD", chr(uv))
+    if len(d) < 2 or d[0] not in G:
+        continue
+    marks = [ord(c) for c in d[1:]]
+    if all(mk in ABOVE or mk in BELOW for mk in marks):
+        _register(uv, _make(uv, d[0], marks), d[0])
+        if all(mk in BELOW for mk in marks):
+            BELOW_ONLY.add(name_of(uv))
+
+
+# ---------------------------------------------------------------- new letters
+def _strike(st, P, x0, x1, y):
+    return st + [S(x0, y).L(x1, y)]
+
+
+def _with(base, extra):
+    def fn(P):
+        st, ls, rs = G[base][1](P)
+        return extra(P, st), ls, rs
+    return fn
+
+
+def o_slash(P, st):
+    x0, y0, x1, y1 = _bounds(st)
+    pad = P.nw * 0.06
+    return st + [S(x0 + pad, y0 - pad).L(x1 - pad, y1 + pad)]
+
+
+_register(0xF8, _with("o", o_slash))
+_register(0xD8, _with("O", o_slash))
+_register(0x111, _with("d", lambda P, st: _strike(st, P, _bounds(st)[2] - P.nw * 0.30, _bounds(st)[2] + P.nw * 0.16,
+                                                  P.asc - P.xh * 0.26 + _barlift(P))))
+_register(0x127, _with("h", lambda P, st: _strike(st, P, -P.nw * 0.16, P.nw * 0.30, P.asc - P.xh * 0.26 + _barlift(P))))
+_register(0x126, _with("H", lambda P, st: _strike(st, P, _bounds(st)[0] - P.nw * 0.14, _bounds(st)[2] + P.nw * 0.14,
+                                                  P.cap * 0.76)))
+for uv in (0x110, 0xD0):
+    _register(uv, _with("D", lambda P, st: _strike(st, P, -P.nw * 0.16, P.capw * 0.36, P.cap * 0.5)))
+_register(0x166, _with("T", lambda P, st: _strike(st, P, _bounds(st)[0] + P.capw * 0.30, _bounds(st)[2] - P.capw * 0.30, P.cap * 0.5)))
+_register(0x167, _with("t", lambda P, st: _strike(st, P, -P.nw * 0.02, P.nw * 0.50, P.xh * 0.52)))
+_register(0x142, _with("l", lambda P, st: st + [S(-P.nw * 0.16, P.xh * 0.42).L(P.nw * 0.20, P.xh * 0.78)]))
+_register(0x141, _with("L", lambda P, st: st + [S(-P.nw * 0.14, P.cap * 0.36).L(P.nw * 0.28, P.cap * 0.62)]))
+_register(0x131, lambda P: (_base_strokes("i", P, True)[0], "S", "S"))
+_register(0x140, _with("l", lambda P, st: st + [Dot(P.nw * 0.42, P.xh * 0.55, _dot_r(P))]))
+_register(0x13F, _with("L", lambda P, st: st + [Dot(P.capw * 0.46, P.cap * 0.48, _dot_r(P))]))
+
+
+def g_thorn(P):
+    k = m(P)
+    st, ls, rs = G["p"][1](P)
+    return st + [S(0, k["X"]).L(0, k["A"])], "S", "R"
+
+
+def g_Thorn(P):
+    k = cm(P); pw = P.capw * 0.92
+    return [S(0, k["B"]).L(0, k["C"]), g.cap_bowl(P, pw * 0.48, P.cap * 0.78, P.cap * 0.24, pw * 0.42)], "S", "R"
+
+
+def g_germandbls(P):
+    """ß: stem + arch into a small upper bowl, then an open lower bowl whose end stays clear of the stem."""
+    k = m(P); rT = P.nw * 0.40
+    yc = k["A"] - rT
+    s1 = S(0, k["B"]).L(0, yc).arc(rT, yc, rT, rT, 180, -60, P.n)
+    xe, ye = rT + rT * 0.5, yc - rT * 0.866          # where the upper bowl ends (angle -60)
+    bw = P.nw * 0.50
+    ry = (ye - k["B"] + P.ov) / 2
+    lo = S(xe, ye).arc(xe, ye - ry, bw, ry, 90, -105, P.n)
+    return [s1, lo], "S", "R"
+
+
+def g_eth(P):
+    k = m(P)
+    st, _, _ = G["o"][1](P)
+    x0, y0, x1, y1 = _bounds(st)
+    cx = (x0 + x1) / 2
+    stem = S(x1, k["cy"]).C(x1, P.xh * 0.95,   # starts on the bowl's own line, so no bump or trapped sliver inside
+                cx + P.nw * 0.15, P.asc * 0.92, cx - P.nw * 0.10, k["A"])
+    bar = S(cx - P.nw * 0.10, P.asc * 0.80).L(x1 + P.nw * 0.04, P.asc * 0.92)
+    return st + _light(P, [stem, bar], 1.0), "R", "R"
+
+
+def g_eng(P):
+    k = m(P); rj = P.nw * 0.30; ry = P.xh * 0.24
+    st, _, _ = G["n"][1](P)
+    st = [x for x in st]
+    st.append(S(P.nw, k["B"]).L(P.nw, k["D"] - P.ov + ry).arc(P.nw - rj, k["D"] - P.ov + ry, rj, ry, 0, -150, 2.0))
+    return st, "S", "S"
+
+
+def g_Eng(P):
+    k = cm(P); rj = P.nw * 0.32; ry = P.xh * 0.24
+    st, _, _ = G["N"][1](P)
+    x1 = _bounds(st)[2] - P.w
+    st.append(S(x1, k["B"]).L(x1, P.desc + P.w - P.ov + ry).arc(x1 - rj, P.desc + P.w - P.ov + ry, rj, ry, 0, -150, 2.0))
+    return st, "S", "S"
+
+
+def g_kgreenlandic(P):
+    p2 = copy.copy(P); p2.cap = P.xh; p2.capw = P.nw * 1.0
+    st, ls, rs = G["K"][1](p2)
+    return st, ls, rs
+
+
+def _pair(a, b, gap):
+    def fn(P):
+        sa, ls, _ = G[a][1](P)
+        sb, _, rs = G[b][1](P)
+        x1 = _bounds(sa)[2]
+        x0 = _bounds(sb)[0]
+        return sa + _shift(sb, x1 - x0 + gap(P)), ls, rs
+    return fn
+
+
+def g_ae(P):
+    sa, ls, _ = G["a"][1](P)
+    se, _, rs = G["e"][1](P)
+    xa = _bounds(sa)[2] - P.w            # the a's right stem
+    xe = _bounds(se)[0] + P.w            # the e's left curve
+    return sa + _shift(se, xa - xe), ls, rs
+
+
+def g_oe(P):
+    so, ls, _ = G["o"][1](P)
+    se, _, rs = G["e"][1](P)
+    xo = _bounds(so)[2] - P.w
+    xe = _bounds(se)[0] + P.w
+    return so + _shift(se, xo - xe), ls, rs
+
+
+def g_AE(P):
+    k = cm(P)
+    sa, ls, _ = G["A"][1](P)
+    x1 = _bounds(sa)[2]
+    aw = x1 - _bounds(sa)[0]
+    # A whose right leg stops at the top; E shares the apex
+    st = [S(0, k["B"]).L(aw * 0.62, k["C"]), S(aw * 0.18, P.cap * 0.30).L(aw * 0.62, P.cap * 0.30)]
+    ew = P.capw * 0.62
+    xs = aw * 0.62
+    st += [S(xs + ew, k["C"]).L(xs, k["C"]).L(xs, k["B"]).L(xs + ew, k["B"]), S(xs, P.cap * 0.52).L(xs + ew * 0.85, P.cap * 0.52)]
+    return st, "D", "O"
+
+
+def g_OE(P):
+    k = cm(P)
+    so, ls, _ = G["O"][1](P)
+    x0, _, x1, _ = _bounds(so)
+    xs = x1 - P.w - P.capw * 0.08
+    # flatten: O plus an E whose stem stands just inside the O's right side
+    ew = P.capw * 0.58
+    st = so + [S(xs + ew, k["C"]).L(xs, k["C"]).L(xs, k["B"]).L(xs + ew, k["B"]),
+               S(xs, P.cap * 0.52).L(xs + ew * 0.85, P.cap * 0.52)]
+    return st, "R", "O"
+
+
+def g_florin(P):
+    k = m(P); rt = P.nw * 0.28; x0 = P.nw * 0.30
+    s = S(x0 + rt * 1.6, k["A"]).arc(x0 + rt, k["A"] - rt * 0.3, rt * 0.6, rt * 0.6, 60, 180, 2.0).L(x0 + rt * 0.4, k["D"] + rt) \
+        .arc(x0 - rt * 0.2, k["D"] + rt, rt * 0.6, rt * 0.7, 0, -150, 2.0)
+    return [s, S(0, k["X"]).L(x0 + P.nw * 0.45, k["X"])], "O", "O"
+
+
+def _hook_top(P, x, y, right=True):
+    r = P.nw * 0.18
+    return S(x, y).arc(x + (r if right else -r), y, r, r * 1.1, 180 if right else 0, 60 if right else 120, 2.0)
+
+
+_register(0x180, _with("b", lambda P, st: _strike(st, P, -P.nw * 0.16, P.nw * 0.30, P.asc - P.xh * 0.26)))
+_register(0x19E, _with("n", lambda P, st: st + [S(P.nw, P.w * 2).L(P.nw, m(P)["D"])]))
+_register(0x181, _with("B", lambda P, st: st + [S(0, cm(P)["C"]).L(-P.capw * 0.22, cm(P)["C"] - P.cap * 0.10)]))
+_register(0x187, _with("C", lambda P, st: st + [S(P.capw * 0.95, P.cap * 0.82).C(P.capw * 1.0, P.cap * 0.98, P.capw * 1.15, P.cap * 1.02, P.capw * 1.25, P.cap * 0.95)]))
+_register(0x193, _with("G", lambda P, st: st + [S(P.capw * 0.95, P.cap * 0.82).C(P.capw * 1.0, P.cap * 0.98, P.capw * 1.15, P.cap * 1.02, P.capw * 1.25, P.cap * 0.95)]))
+_register(0x1A4, _with("P", lambda P, st: st + [S(0, cm(P)["C"]).L(-P.capw * 0.22, cm(P)["C"] - P.cap * 0.10)]))
+_register(0x24B, _with("q", lambda P, st: [x for x in st] + [S(_bounds(st)[2] - P.w, m(P)["D"] + P.w).C(_bounds(st)[2] + P.nw * 0.2, m(P)["D"], _bounds(st)[2] + P.nw * 0.25, m(P)["D"] * 0.6, _bounds(st)[2] + P.nw * 0.1, m(P)["D"] * 0.4)]))
+_register(0x192, g_florin)
+
+for uv, fn in [(0xFE, g_thorn), (0xDE, g_Thorn), (0xDF, g_germandbls), (0xF0, g_eth), (0x14B, g_eng),
+               (0x14A, g_Eng), (0x138, g_kgreenlandic), (0xE6, g_ae), (0x153, g_oe), (0xC6, g_AE), (0x152, g_OE),
+               (0x133, _pair("i", "j", lambda P: P.sb * 1.3)), (0x132, _pair("I", "J", lambda P: P.sb * 1.4))]:
+    _register(uv, fn)
+
+
+def kern_fea(kerns):
+    """kern feature using classes, so accented letters share their base letter's kerning."""
+    import features
+    members = {}
+    for n, b in COMPOSITE.items():
+        members.setdefault(b, [b]).append(n)
+    for n, b in features.KERN_LIKE.items():
+        if n not in members.get(b, []):
+            members.setdefault(b, [b]).append(n)
+    cls = lambda x: "[" + " ".join(members[x]) + "]" if x in members else x
+    lines = [f"  pos {cls(a)} {cls(b)} {v};" for (a, b), v in kerns.items()]
+    return "feature kern {\n" + "\n".join(lines) + "\n} kern;\n"

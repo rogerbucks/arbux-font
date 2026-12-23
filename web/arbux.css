@@ -1,0 +1,42 @@
+/* Arbux fonts for the web. Point the URLs at where the WOFF2 files are served. */
+@font-face {
+  font-family: 'Arbux Sans';
+  src: url('../fonts/variable/ArbuxSans[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Arbux Sans';
+  src: url('../fonts/variable/ArbuxSans-Italic[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Arbux Mono';
+  src: url('../fonts/variable/ArbuxMono[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Arbux Mono';
+  src: url('../fonts/variable/ArbuxMono-Italic[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Arbux Micro';
+  src: url('../fonts/static/ArbuxMicro-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+/* Plain pages: the browser sets opsz from font-size. Zooming views use arbux-zoom.js instead. */
+:root {
+  font-optical-sizing: auto;
+}
+/* Tiny text: bolder node frames help the eye find the label (set by applyArbuxZoom). */
+[data-arbux-tiny] .node > :is(rect, path, polygon, ellipse) {
+  stroke-width: 2px;
+}
