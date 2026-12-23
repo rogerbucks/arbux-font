@@ -18,6 +18,7 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.filterPen import ContourFilterPen
 from fontTools.pens.qu2cuPen import Qu2CuPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
+from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib.removeOverlaps import removeOverlaps
@@ -35,8 +36,9 @@ class _Failed(logging.Handler):
             self.names.append(msg.split("'")[1])
 
 
-def union_by_contour(font, name):
-    """Fallback when Skia can't simplify a whole glyph at once: union its contours one by one."""
+def union_by_contour(font, name, scale=1):
+    """Fallback when Skia can't simplify a whole glyph at once: union its contours one by one.
+    Working at a larger scale sidesteps some near-touching edges that Skia gets wrong."""
     rp = RecordingPen(); font.getGlyphSet()[name].draw(rp)
     conts, cur = [], []
     for op, args in rp.value:
@@ -47,9 +49,9 @@ def union_by_contour(font, name):
     for c in conts:
         p = pathops.Path(); pen = p.getPen()
         for op, args in c:
-            getattr(pen, op)(*args)
+            getattr(pen, op)(*[a and (a[0] * scale, a[1] * scale) for a in args])
         acc = p if acc is None else pathops.op(acc, p, pathops.PathOp.UNION, fix_winding=True)
-    tp = TTGlyphPen(None); acc.draw(tp)
+    tp = TTGlyphPen(None); acc.draw(TransformPen(tp, (1 / scale, 0, 0, 1 / scale, 0, 0)))
     g = tp.glyph(); g.recalcBounds(font["glyf"])
     font["glyf"][name] = g
 
@@ -107,15 +109,16 @@ def remove_overlaps(font):
         off = abs(after.get(n, 0) - ink[n])
         if n in h.names or off <= 0.1 * ink[n]:            # outline rounding alone moves a few percent
             continue
-        kept = font["glyf"].glyphs[n]
-        font["glyf"].glyphs[n] = before[n]
-        union_by_contour(font, n)
-        a = raster(font.getGlyphSet(), n)
-        if a is None or abs(int(a.sum()) - ink[n]) >= off:
-            font["glyf"].glyphs[n] = kept
-            print("  WARNING: overlap removal damaged", n)
-        else:
-            print("  part of the shape was lost, redone contour by contour:", n)
+        for scale in (1, 7, 64):
+            font["glyf"].glyphs[n] = copy.deepcopy(before[n])
+            union_by_contour(font, n, scale)
+            a = raster(font.getGlyphSet(), n)
+            if a is not None and abs(int(a.sum()) - ink[n]) <= 0.05 * ink[n]:
+                print("  part of the shape was lost, redone contour by contour:", n)
+                break
+        else:                                              # overlapping strokes draw correctly, a damaged shape doesn't
+            font["glyf"].glyphs[n] = before[n]
+            print("  part of the shape was lost, overlaps kept:", n)
 
 
 OUT = f"{bv.OUT}/static"
