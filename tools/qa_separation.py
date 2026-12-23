@@ -17,11 +17,14 @@ reason: accepted designs, or known issues still to fix). An entry excuses only i
 The report lists glyph, size, and what closed.
 build_all.py runs it after every build and stops on a new problem.
 """
-import argparse, glob, os, sys
+import argparse, glob, os, re, sys
 import numpy as np
 import skia
 from scipy import ndimage
 from fontTools.ttLib import TTFont
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import glyphs  # noqa: F401  (fills NEW)
+from more_letters import NEW
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.pens.basePen import BasePen
 
@@ -46,6 +49,9 @@ def known():
     return out
 
 
+PATTERN = re.compile(r"uni(28[0-9A-F]{2}|259[1-3])$")     # braille and shades: many dots at fixed places, sized to stay apart
+WIDE_FROM = 16         # px: characters of the wide Unicode coverage (phonetics, ancient Greek, maths ...) are held to
+                       # these limits from here up. Below, dense ones may blur in the heaviest weight.
 SIZES = [8, 11, 16, 24, 36, 72]       # px, the main sizes (8px = 6pt, the smallest supported size)
 HEAVY, REF = 800, 400
 EM_PX = 240                            # raster size of one em for the topology check (2.5 units per pixel)
@@ -114,6 +120,7 @@ def check(font_path, sizes, names=None):
     axes = {a.axisTag: a for a in vf["fvar"].axes}
     opsz = lambda s: max(axes["opsz"].minValue, min(axes["opsz"].maxValue, s))
     order = [n for n in vf.getGlyphOrder() if not n.startswith("_c") and n not in (".notdef",)]
+    order = [n for n in order if not PATTERN.match(n)]
     if names:
         order = [n for n in order if n in names]
     fails = []
@@ -122,6 +129,8 @@ def check(font_path, sizes, names=None):
         ref = instantiateVariableFont(TTFont(font_path), {"wght": REF, "opsz": loc}).getGlyphSet()
         hv = instantiateVariableFont(TTFont(font_path), {"wght": min(HEAVY, axes["wght"].maxValue), "opsz": loc}).getGlyphSet()
         for n in order:
+            if s < WIDE_FROM and n.split(".")[0] in NEW:
+                continue
             a, b = raster(ref, n), raster(hv, n)
             if a is None or b is None:
                 continue

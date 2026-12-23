@@ -1,5 +1,5 @@
 """Build every Arbux font in order: Sans (upright + italic), Mono, Micro, static + hinted,
-Obsidian CSS, UFO sources (build/sources); copy the WOFF2 files into fonts/
+the everyday/Extra split of the web fonts (tools/webfonts.py), Obsidian CSS, UFO sources (build/sources); copy the WOFF2 files into fonts/
 and redraw the README's pictures from them.
 After the variable fonts, the separation test runs (tools/qa_separation.py, report in build/qa/separation.txt);
 the build stops if a glyph not in tools/qa_separation_known.txt loses a gap or counter at ExtraBold.
@@ -9,9 +9,17 @@ the build stops if a glyph not in tools/qa_separation_known.txt loses a gap or c
 """
 import glob, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import build_var, build_mono, build_micro, build_static
+from multiprocessing import get_context
+from fontTools.ttLib import TTFont
+import build_var, build_mono, build_micro, build_static, webfonts
 
 ROOT = build_var.ROOT
+
+
+def variable(job):
+    module, italic = job
+    module = {"sans": build_var, "mono": build_mono}[module]
+    module.main(italic)
 
 
 def separation():
@@ -32,10 +40,9 @@ def copy_woff2():
 
 
 if __name__ == "__main__":
-    build_var.main(False)
-    build_var.main(True)
-    build_mono.main(False)
-    build_mono.main(True)
+    with get_context("spawn").Pool(min(4, os.cpu_count() or 1)) as pool:      # the four variable fonts, side by side
+        pool.map(variable, [("sans", False), ("sans", True), ("mono", False), ("mono", True)], chunksize=1)
+    webfonts.css(f"{ROOT}/web/arbux.css", webfonts.split(TTFont(f"{build_var.OUT}/ArbuxSans[opsz,wght].ttf"))[1])
     separation()
     build_micro.main()
     build_static.main()

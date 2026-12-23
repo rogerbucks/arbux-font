@@ -791,6 +791,12 @@ import accents  # noqa: E402  (registers accented + extra Western European lette
 import symbols  # noqa: E402  (punctuation, currency, maths, arrows, shapes, UI symbols)
 import scripts  # noqa: E402  (Greek and Cyrillic)
 import extras   # noqa: E402  (the rest of the agreed set: small figures, maths, accents, ẞ, more Cyrillic …)
+import more_letters  # noqa: E402  (Unicode coverage: rest of Latin, IPA, archaic Greek, more Cyrillic, raised letters)
+import more_latin  # noqa: E402  (Latin Extended-C, capitals of phonetic letters)
+import more_marks  # noqa: E402  (combining accents, ancient Greek, mark anchors)
+import more_symbols  # noqa: E402  (punctuation, currency, arrows, maths)
+import more_grid  # noqa: E402  (box drawing, blocks, braille)
 import features  # noqa: E402  (alternates for stylistic sets, tabular figures, case forms; GSUB code)
+extras.load_bold_caps()
 
 GLYPH_ORDER = [".notdef", "space"] + list(G.keys()) + list(features.SPACES)

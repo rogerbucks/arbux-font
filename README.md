@@ -62,9 +62,12 @@ An original, open font family built to be easy to read: on screens, in long text
 | Arbux Mono, Arbux Mono Italic | Same design in one fixed width for code |
 | Arbux Micro | Pixel font for crisp 8px text |
 
-**Coverage:** Latin for Western, Central and Eastern European languages, Vietnamese, Romanian,
-Turkish and Azerbaijani; Greek; Cyrillic for Russian, Ukrainian, Belarusian, Serbian, Macedonian, Bulgarian, Kazakh,
-Tatar, Bashkir, Uzbek, Tajik and Kyrgyz; punctuation, currency, maths, arrows and monochrome UI symbols.
+**Coverage:** Latin for European, African and other languages, Vietnamese and the International Phonetic Alphabet; modern
+and ancient Greek; Cyrillic for Slavic and many other languages, modern and historic; combining accents that sit on any
+letter; punctuation, currency, maths, arrows, box drawing, braille and monochrome UI symbols.
+
+**Web fonts** come in two files each: everyday characters, and an `-Extra` file with the rest. Use `web/arbux.css` and a browser
+loads the Extra file only when a page needs it.
 
 **Features:** `ss01` dyslexia-friendly b d p q (not mirror images), `ss02` single-storey a, `dlig` fi fl (opt-in, so the i keeps its dot),
 `tnum`/`pnum` figures, `frac`, `sups`, `subs`/`sinf`, `numr`/`dnom`, `case` punctuation, kerning.

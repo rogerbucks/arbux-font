@@ -1,0 +1,131 @@
+"""Find the bold stroke for the characters of the wide Unicode coverage (more_*.py), so their gaps stay open.
+
+A dense character drawn with ExtraBold's full stroke fills in. For each one, upright and italic, in Sans and in Mono, this tries
+the full stroke first and then lighter ones, and keeps the heaviest that has the same separate parts and enclosed
+spaces as Regular with at least GAP units between them. Sans letters never go below LETTER_MIN, so they still look bold. Mono letters may, because wide ones are
+squeezed into the cell.
+
+Writes tools/bold_caps.json, which extras.load_bold_caps() reads. Run it after drawing or changing characters there,
+before a build (about 30 seconds):  python3 tools/fit_bold.py
+"""
+import json, math, os, sys, unicodedata
+from multiprocessing import Pool
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import skia
+import glyphs as g
+import build_mono as bm
+import build_var as bv
+import extras
+import more_grid as mg
+import more_letters as ml
+import more_marks as mm
+import qa_separation as qa
+import varstroke as vs
+from accents import _bounds
+from skeleton import Dot
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bold_caps.json")
+CAPS = (None, 104, 92, 84, 76, 72)          # None: no cap. 72: stays at Regular's stroke
+LETTER_MIN = 84
+GAP = 37.5                                  # units: qa_separation's limit at 16px, the hardest size of the text design
+REG, BOLD = bv.WGHT[400], bv.WGHT[800]
+
+
+def params(W, mono, italic):
+    k = dict(bv.AIRYK, **bv.weight_params(W), W=W, **(bv.ITALIC if italic else {}))
+    if mono:
+        k.update(zero="slash", mono_room=bm.CELL * (1 - 2 * bm.MIN_SIDE))
+    return g.P(**k)
+
+
+PS = {(w, m, i): params(w, m, i) for w in (REG, BOLD) for m in (False, True) for i in (False, True)}
+
+
+class _Drawn:
+    def __init__(self, path): self.path = path
+    def draw(self, pen): pen.p.addPath(self.path)
+
+
+def ink(n, W, mono, italic=False):
+    """The glyph as pixels, drawn as build_var and build_mono do at opsz 16."""
+    p = PS[(W, mono, italic)]
+    st, sw = g.G[n][1](p)[0], W
+    if not st:
+        return None
+    if mono:
+        st = bm.mono_forms(n, st, p)
+        x0, _, x1, _ = _bounds(st)
+        room = bm.CELL * (1 - 2 * bm.MIN_SIDE) - W
+        if x1 - x0 > room and n not in mm.MARKS:
+            f = room / (x1 - x0)
+            st = bm.squeeze(st, f, x0)
+            if W > REG:
+                sw = REG + (W - REG) * math.ceil(f ** 1.5 * 4) / 4
+                st = [Dot(d.x, d.y, d.r * sw / W) if isinstance(d, Dot) else d for d in st]
+    if italic:
+        st = bv.slant(st, p)
+    R = bv.CORNER_W if W > REG else REG
+    path = skia.Path()
+
+    class Pen:
+        def moveTo(self, a): path.moveTo(*a)
+        def lineTo(self, a): path.lineTo(*a)
+        def qCurveTo(self, a, b): path.quadTo(*a, *b)
+        def closePath(self): path.close()
+
+    vs.draw(vs.slim_contours(st, sw * extras.wscale(n, sw, mono=mono), regular=R * extras.wscale(n, R, mono=mono),
+                             slant=bv.SLANT if italic else 0), Pen(), nd=2)
+    return qa.raster({n: _Drawn(path)}, n)
+
+
+def is_letter(n):
+    u = g.G[n.split(".")[0]][0]
+    return unicodedata.category(chr(u))[0] == "L" and not 0x2B0 <= u < 0x300
+
+
+def fit(job):
+    n, mono = job
+    caps, rates = (extras.MONO_CAP, extras.MONO_RATE) if mono else (extras.SYM_CAP, extras.SYM_RATE)
+    hand = extras.HAND_CAP.get(n)
+    tries = []
+    for cap in [hand] + [c for c in CAPS if c and (hand is None or c < hand) and not (c < LETTER_MIN and not mono and is_letter(n))]:
+        caps.pop(n, None); rates.pop(n, None)
+        if cap:
+            caps[n] = cap
+            if cap <= REG and cap != hand:
+                rates[n] = 0.0
+        elif mono:
+            extras.SYM_CAP.pop(n, None)
+        if not tries:
+            reg = [ink(n, REG, mono, i) for i in (False, True)]
+            if reg[0] is None:
+                return n, mono, None, True
+            want = [qa.topology(a)[:2] for a in reg]
+        got = [qa.topology(ink(n, BOLD, mono, i)) for i in (False, True)]
+        same = all(b[:2] == a for a, b in zip(want, got))
+        open_ = min(min(b[2:]) for b in got)
+        if same and open_ >= GAP:
+            return n, mono, cap if cap != hand else None, True
+        off = sum(abs(b[k] - a[k]) for a, b in zip(want, got) for k in (0, 1))
+        tries.append((-off, min(open_, 30), cap or 200) if same else (-off, 0, -(cap or 200)))
+    best = abs(max(tries)[2])                       # nothing passes: the fewest faults, then the most open
+    return n, mono, best if best not in (200, hand) else None, False
+
+
+def main():
+    names = [n for n in g.G if n.split(".")[0] in ml.NEW and n not in mg.GRID]
+    with Pool() as pool:
+        res = pool.map(fit, [(n, m) for n in names for m in (False, True)], chunksize=20)
+    out = {"sans": {}, "mono": {}}
+    for n, mono, cap, _ in res:
+        if cap:
+            out["mono" if mono else "sans"].setdefault(str(cap), []).append(n)
+    out = {k: {c: sorted(v[c]) for c in sorted(v, key=int)} for k, v in out.items()}
+    json.dump(out, open(OUT, "w"), indent=1)
+    for mono, label in ((False, "Sans"), (True, "Mono")):
+        left = [n for n, m, _, ok in res if m == mono and not ok]
+        print(f"{label}: {sum(len(v) for v in out[label.lower()].values())} capped, {len(left)} still tight: {' '.join(left)}")
+
+
+if __name__ == "__main__":
+    main()

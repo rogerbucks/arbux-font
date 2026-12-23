@@ -41,6 +41,18 @@ class S:
         return self
 
 
+class Fill(S):
+    """A solid polygon with exact, sharp corners (box drawing, blocks): its outline is the shape itself, so the
+    stroke width does not change it. hole=True cuts it out of the shapes around it."""
+
+    def __init__(self, pts, hole=False):
+        super().__init__(*pts[0])
+        for q in pts[1:]:
+            self.L(*q)
+        self.p.close()
+        self.hole = hole
+
+
 def _se(cx, cy, rx, ry, t, n):
     c, s = math.cos(t), math.sin(t)
     e = 2.0 / n
@@ -115,6 +127,9 @@ def stroke_to_path(strokes, width):
             p.addCircle(s.x, s.y, s.r)
             paths.append(p)
             continue
+        if isinstance(s, Fill):
+            paths.append(s.p)
+            continue
         f = skia.Path()
         paint.getFillPath(s.p, f, None, 0.15)
         paths.append(f)
@@ -150,10 +165,11 @@ def _skia_into_pathops(sp, pp):
 def outline(strokes, width):
     """Return a pathops.Path with overlaps removed, TrueType winding."""
     acc = pathops.Path()
-    for sp in stroke_to_path(strokes, width):
+    for st, sp in zip(strokes, stroke_to_path(strokes, width)):
         pp = pathops.Path()
         _skia_into_pathops(sp, pp)
-        acc = pathops.op(acc, pp, pathops.PathOp.UNION, fix_winding=True)
+        cut = pathops.PathOp.DIFFERENCE if getattr(st, "hole", False) else pathops.PathOp.UNION
+        acc = pathops.op(acc, pp, cut, fix_winding=True)
     acc = pathops.simplify(acc, clockwise=True)
     return acc
 

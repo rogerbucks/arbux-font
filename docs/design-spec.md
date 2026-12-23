@@ -122,7 +122,15 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger:** Latin with Western European accents, Greek, Cyrillic, and one-colour symbols such as arrows, ticks, stars,
   checkboxes and warnings. Later additions include Vietnamese and more Cyrillic languages.
 - ✅ **Roger:** every character ThoughtKnot needs, listed in `thoughtknot-characters.md`.
-- **Today:** 1,110 characters, the same set in every family.
+- ✅ **Roger, 2026-12-23:** cover all of Unicode for Latin, Greek, Cyrillic and symbols, about 6,300 characters, all drawn as
+  Arbux originals ("I want them all done"). Other scripts, such as Chinese, Arabic and Hindi, are left to the device.
+- **Batch 1, 2026-12-23:** COUNT characters in Sans and Mono, up from 1,110. New: the rest of Latin Extended-B and C, the
+  International Phonetic Alphabet, combining accents that sit on any letter, ancient Greek with all its accents, Coptic, old and
+  minority Cyrillic, Roman numerals, punctuation, currency, every arrow and maths operator, box drawing, blocks and braille.
+- 🔄 **Still to draw:** technical signs, dingbats, more maths and arrows, the rest of Latin and phonetics, enclosed characters.
+- 💡 **Claude:** Arbux Micro keeps its first set. The new characters are too detailed for a five-pixel letter.
+- 💡 **Claude:** a dense new character thickens less than its neighbours in bold, so its gaps stay open
+  (`tools/fit_bold.py`). Box, block and braille characters have one fixed width in every font and never lean, so they join up.
 
 ## 8. Files and use
 
@@ -135,6 +143,10 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger:** optimise the fonts at every major build, using the standard below. The four main web fonts went from
   1,396 KB to 715 KB. The flatter bold ends then added about 18%: now 841 KB (Sans 169, Sans Italic 197, Mono 223 and
   Mono Italic 252).
+- 💡 **Claude, 2026-12-23:** each web font comes in two files, so the wider character set doesn't slow everyday pages. The main
+  file has the everyday characters and the common accents. The **Extra** file has the rest, and `web/arbux.css` makes a browser fetch
+  it only when a page needs it. The installable fonts hold everything in one file. Single-weight web files and the Obsidian
+  theme have the everyday characters only.
 - ✅ **Roger:** in Obsidian, Arbux is **its own theme**, separate from the ThoughtKnot plug-in.
   Install steps are in `obsidian/README.md`. This replaces the plan in `thoughtknot-integration.md`.
 
@@ -150,7 +162,7 @@ design to save space (✅ Roger).
 ## 9. What Arbux won't do
 
 - 🚫 **Colour emoji.** The device supplies them. (✅ Roger chose one-colour symbols instead)
-- 🚫 **Arabic, Hebrew, Chinese, Japanese or Korean.** The device's fonts take over. (💡 Claude)
+- 🚫 **Arabic, Hebrew, Hindi, Chinese, Japanese, Korean and other scripts.** The device's fonts take over. (✅ Roger, 2026-12-23)
 - 🚫 **Trade clear letters for style or smaller files.** (💡 Claude, follows from section 2)
 
 ## 10. Checks before each release
@@ -161,7 +173,7 @@ separate-parts test.
 | Check | How | Pass | At `c8855b9` |
 |---|---|---|---|
 | Look-alike letters | `tools/qa_confusables.py`, run on Sans and on Mono | Every pair scores 0.25 or more | ❌ With the new bold: Sans 2 results below, Mono 12 below |
-| Separate parts stay separate | `tools/qa_separation.py`, run in every full build. Every character in the four variable fonts at weight 800 and 8, 11, 16, 24, 36 and 72px | Nothing joins or fills in, and gaps meet the minimums below | 🟡 g is clear at every size. No unlisted problems, but about 300 characters still have known ones |
+| Separate parts stay separate | `tools/qa_separation.py`, run in every full build. Every character in the four variable fonts at weight 800 and 8, 11, 16, 24, 36 and 72px. The wide coverage of section 7 is checked from 16px up (💡 Claude) | Nothing joins or fills in, and gaps meet the minimums below | 🟡 g is clear at every size. No unlisted problems, but about 300 characters still have known ones |
 | Font standards | Font Bakery `check-universal` | 0 failures | ✅ 0, reported by the build |
 | Spacing by eye | Kerning page, plus "Reading", "Handgloves", "Dvořák" and "1,048" | Roger is happy | ⏳ Waiting for Roger |
 | Optimisation | `tools/qa_optimise.py` | Meets `optimisation-standard.md` | ✅ All rules pass, reported by the build |

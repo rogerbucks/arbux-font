@@ -32,6 +32,10 @@
   src: url('../fonts/static/ArbuxMicro-Regular.woff2') format('woff2');
   font-display: swap;
 }
+/* The rest of the characters: phonetics, ancient Greek, arrows, maths, box drawing and more. A browser fetches these
+   files only when the page uses one of the characters listed. */
+/* extra:start (written by tools/webfonts.py) */
+/* extra:end */
 /* Plain pages: the browser sets opsz from font-size. Zooming views use arbux-zoom.js instead. */
 :root {
   font-optical-sizing: auto;

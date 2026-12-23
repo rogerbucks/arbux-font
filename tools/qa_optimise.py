@@ -16,8 +16,12 @@ from scipy.spatial import cKDTree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Largest allowed WOFF2, in KB (1 KB = 1000 bytes). Raise one only with the reason in the commit message.
-LIMIT_KB = {"ArbuxSans[opsz,wght]": 178, "ArbuxSans-Italic[opsz,wght]": 205,
-            "ArbuxMono[opsz,wght]": 238, "ArbuxMono-Italic[opsz,wght]": 265}
+# These are the everyday files. Raised 2026-12-23 (from 178, 205, 238, 265): 37 combining accents and the anchors that
+# place them on any letter.
+LIMIT_KB = {"ArbuxSans[opsz,wght]": 196, "ArbuxSans-Italic[opsz,wght]": 231,
+            "ArbuxMono[opsz,wght]": 250, "ArbuxMono-Italic[opsz,wght]": 290}
+EXTRA_LIMIT_KB = {"ArbuxSans[opsz,wght]": 330, "ArbuxSans-Italic[opsz,wght]": 380,
+                  "ArbuxMono[opsz,wght]": 405, "ArbuxMono-Italic[opsz,wght]": 465}      # the -Extra file (tools/webfonts.py)
 MAX_REPEATED = 0.10      # share of stored outline pieces that are copies of another one
 MAX_POINTS = 35         # outline points stored per character (flat bold ends need two more per end than round ones)
 MAX_TINY = 60           # combined weight-and-size changes of 1 unit or less, stored per character
@@ -147,7 +151,12 @@ def check(args):
         return base, [(False, "files", f"{base}.ttf and .woff2 must both exist")]
     kb = os.path.getsize(woff) / 1000
     rows.append((kb <= LIMIT_KB[base], "1 size", f"{kb:.0f} KB (limit {LIMIT_KB[base]})"))
-    font = TTFont(woff)
+    extra = woff.replace("[", "-Extra[")
+    kb = os.path.getsize(extra) / 1000 if os.path.exists(extra) else float("inf")
+    rows.append((kb <= EXTRA_LIMIT_KB[base], "1 size, Extra file", f"{kb:.0f} KB (limit {EXTRA_LIMIT_KB[base]})"))
+    lost = set(TTFont(ttf).getBestCmap()) ^ (set(TTFont(woff).getBestCmap()) | set(TTFont(extra).getBestCmap()) if kb < 1e9 else set())
+    rows.append((not lost, "1 nothing lost in the split", f"{len(lost)} characters differ between the web files and the TTF"))
+    font = TTFont(ttf); font["post"].formatType = TTFont(woff)["post"].formatType
     glyf, hmtx = font["glyf"], font["hmtx"]
     off = [n for n in font.getGlyphOrder() if glyf[n].numberOfContours and hmtx[n][1] != glyf[n].xMin]
     rows.append((not off, "2 side spacing", f"{len(off)} characters off-centre"))

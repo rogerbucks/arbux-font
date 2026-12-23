@@ -13,6 +13,7 @@ import base64, html, json, os, sys, unicodedata
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.ttLib import TTFont
 import book_tab
+import webfonts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = f"{ROOT}/build/var"
@@ -30,20 +31,27 @@ FONTS = [("Arbux Sans", f"{V}/ArbuxSans[opsz,wght].woff2", "normal", "200 800"),
          ("Arbux Mono", f"{V}/ArbuxMono-Italic[opsz,wght].woff2", "italic", "200 800"),
          ("Arbux Micro", f"{V}/static/ArbuxMicro-Regular.woff2", "normal", "400")]
 
+def extra_file(path):
+    """The web file with the less common characters (tools/webfonts.py)."""
+    return path.replace("[", "-Extra[")
+
+
 BLOCKS = [(0x20, 0x7F, "Basic Latin"), (0xA0, 0x100, "Latin-1 Supplement"), (0x100, 0x180, "Latin Extended-A"),
           (0x180, 0x250, "Latin Extended-B"),
-          (0x250, 0x2B0, "IPA Extensions"), (0x2B0, 0x300, "Spacing Modifier Letters"), (0x370, 0x400, "Greek"), (0x400, 0x530, "Cyrillic"),
-          (0x1E00, 0x1F00, "Latin Extended Additional"), (0x2000, 0x2070, "General Punctuation"), (0x2070, 0x20A0, "Superscripts and Subscripts"),
+          (0x250, 0x2B0, "IPA Extensions"), (0x2B0, 0x300, "Spacing Modifier Letters"), (0x300, 0x370, "Combining Accents"), (0x370, 0x400, "Greek"), (0x400, 0x530, "Cyrillic"),
+          (0x1E00, 0x1F00, "Latin Extended Additional"), (0x1F00, 0x2000, "Greek Extended"), (0x2000, 0x2070, "General Punctuation"), (0x2070, 0x20A0, "Superscripts and Subscripts"),
           (0x20A0, 0x20D0, "Currency Symbols"), (0x2100, 0x2150, "Letterlike Symbols"), (0x2150, 0x2190, "Number Forms"), (0x2190, 0x2200, "Arrows"),
           (0x2200, 0x2300, "Mathematical Operators"), (0x2300, 0x2400, "Miscellaneous Technical"),
-          (0x2460, 0x2500, "Enclosed Alphanumerics"), (0x2500, 0x2580, "Box Drawing"), (0x25A0, 0x2600, "Geometric Shapes"),
+          (0x2460, 0x2500, "Enclosed Alphanumerics"), (0x2500, 0x2580, "Box Drawing"), (0x2580, 0x25A0, "Block Elements"), (0x25A0, 0x2600, "Geometric Shapes"),
           (0x2600, 0x2700, "Miscellaneous Symbols"), (0x2700, 0x27C0, "Dingbats"), (0x27C0, 0x2800, "Mathematical brackets"),
-          (0x2900, 0x2980, "Supplemental Arrows-B"), (0x2980, 0x2A00, "Miscellaneous Mathematical Symbols-B"),
-          (0xFB00, 0xFB50, "Alphabetic Presentation Forms")]
+          (0x2800, 0x2900, "Braille Patterns"), (0x2900, 0x2980, "Supplemental Arrows-B"), (0x2980, 0x2A00, "Miscellaneous Mathematical Symbols-B"),
+          (0x2C60, 0x2C80, "Latin Extended-C"), (0xA720, 0xA800, "Latin Extended-D"), (0xFB00, 0xFB50, "Alphabetic Presentation Forms")]
 
 
 def main():
-    cmap = TTFont(font_file(FONTS[0][1])).getBestCmap()
+    everyday = set(TTFont(font_file(FONTS[0][1])).getBestCmap())
+    extra = set(TTFont(font_file(extra_file(FONTS[0][1]))).getBestCmap())
+    cmap = everyday | extra
     groups = []
     for lo, hi, title in BLOCKS:
         cps = [u for u in sorted(cmap) if lo <= u < hi and u != 0x20 and unicodedata.category(chr(u)) not in ("Zs", "Cf")]
@@ -55,6 +63,10 @@ def main():
     for fam, path, style, weight in FONTS:
         b = base64.b64encode(open(font_file(path), "rb").read()).decode()
         ff += f"@font-face{{font-family:'{fam}';src:url(data:font/woff2;base64,{b}) format('woff2');font-style:{style};font-weight:{weight}}}\n"
+        if "Micro" not in fam:
+            b = base64.b64encode(open(font_file(extra_file(path)), "rb").read()).decode()
+            ff += (f"@font-face{{font-family:'{fam}';src:url(data:font/woff2;base64,{b}) format('woff2');font-style:{style};"
+                   f"font-weight:{weight};unicode-range:{webfonts.unicode_range(extra)}}}\n")
     trial_ff, ready = book_tab.trial_faces()
     opts = book_tab.options(ready)
 
@@ -62,7 +74,7 @@ def main():
     for title, cps in groups:
         gid = title.lower().replace(" ", "-")
         items = "".join(
-            f'<li><span class="g" aria-hidden="true">{html.escape(chr(u))}</span>'
+            f'<li><span class="g" aria-hidden="true">{"\u25cc" if 0x300 <= u < 0x370 else ""}{html.escape(chr(u))}</span>'
             f'<span class="cp" aria-hidden="true">{u:04X}</span>'
             f'<span class="sr">U+{u:04X} {html.escape(n)}</span></li>' for u, n in cps)
         chars.append(f'<section class="blk" aria-labelledby="{gid}"><h3 id="{gid}">{html.escape(title)} '

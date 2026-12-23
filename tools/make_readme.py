@@ -151,11 +151,16 @@ def mono(c):
 PICTURES = [hero, clear, weights, sizes, languages, mono]
 
 
+def characters():
+    """Characters in Arbux Sans: its everyday web file plus its Extra file."""
+    return len(set(FONTS["sans"].getBestCmap()) | set(TTFont(path_of("sans").replace("[", "-Extra[")).getBestCmap()))
+
+
 def facts():
     sizes = " · ".join(f"{n} {round(os.path.getsize(path_of(k)) / 1024)} KB" for k, n in
                        [("sans", "Sans"), ("italic", "Sans Italic"), ("mono", "Mono"), ("monoitalic", "Mono Italic")])
     return (f"| Version | Characters | Weights | Web font sizes |\n|---|---|---|---|\n"
-            f"| {FONTS['sans']['head'].fontRevision:.3f} | {len(FONTS['sans'].getBestCmap()):,} | 200 to 800, plus italics | {sizes} |\n")
+            f"| {FONTS['sans']['head'].fontRevision:.3f} | {characters():,} | 200 to 800, plus italics | {sizes} |\n")
 
 
 def outputs():
