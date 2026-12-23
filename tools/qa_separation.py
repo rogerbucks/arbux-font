@@ -9,6 +9,10 @@ at the Regular weight (400) and the same optical size:
      e, a, o, 8, ...) must match Regular. Bold may not join parts or close counters.
   2. Visible gaps: on screen, at that size, the narrowest gap between two parts and the narrowest enclosed
      space must be at least MIN_PX pixels wide, so the eye still sees them as separate.
+  3. Open gaps (open on one side or between strokes of one part, e.g. €'s and ≠'s bars, @'s spiral): no slit
+     that a disc of the size limit can't enter may be longer than NOTCH limits in ExtraBold, unless Regular
+     already has one nearly as long (a design feature, not bold closing it up). Corners and joins make
+     short wedges, so they don't count.
 
 Sizes are CSS px; the optical size axis follows the size (font-optical-sizing: auto).
 Run: python3 tools/qa_separation.py [--fonts build/var/X.ttf ...] [--sizes 11,16,...]
@@ -128,6 +132,25 @@ def by_design(font_path, sizes):
     return list(out.values())
 
 
+NOTCH = 2.5      # longest slit allowed in bold, in (size limit) lengths, if Regular's was under 2/3 of it.
+                 # Corners and joins make short wedges (A, W, M: under 2.3 at every weight); at 16px bold
+                 # the bars of € ≠ ŧ ™ and the gap in @'s spiral were 3 to 8.
+
+
+def _disc(d):
+    r = d / 2; n = int(np.ceil(r)); y, x = np.ogrid[-n:n + 1, -n:n + 1]
+    return x * x + y * y <= r * r
+
+
+def narrow(ink, d):
+    """Length of the longest slit of background that a disc of diameter d (pixels) can't enter, in d's: a gap
+    narrower than d, open or closed. Measured as the diagonal of the slit's bounding box."""
+    pad = int(d) + 2
+    a = np.pad(ink, pad)
+    lab, _ = ndimage.label(ndimage.binary_closing(a, structure=_disc(d)) & ~a)
+    return max((np.hypot(y.stop - y.start, x.stop - x.start) / d for y, x in ndimage.find_objects(lab)), default=0.0)
+
+
 def check(font_path, sizes, names=None):
     """sizes: px sizes that use the same drawing (by_design)."""
     vf = TTFont(font_path)
@@ -162,6 +185,10 @@ def check(font_path, sizes, names=None):
                 why.append(f"gap {gap * s / 1000:.2f}px")
             if cnt < lim:
                 why.append(f"counter {cnt * s / 1000:.2f}px")
+            upx = 1000.0 / EM_PX; dpx = lim / upx
+            na, nb = narrow(a, dpx), narrow(b, dpx)
+            if nb > NOTCH and nb > 1.5 * na:
+                why.append(f"open gap narrows ({na:.2f} -> {nb:.2f})")
             if why:
                 fails.append((n, s, "; ".join(why)))
     return fails

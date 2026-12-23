@@ -2667,3 +2667,435 @@ uniFB03 Mono 16,24  # wide coverage: dense, a gap is just under the limit at the
 uniFB03 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uniFB04 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uniFB04 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+Omega MonoItalic 8,11,16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+Omegatonos MonoItalic 8,11,16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+at MonoItalic 8  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+brokenbar MonoItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+five.dnom MonoItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+musicalnote MonoItalic 11,16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+nine.dnom MonoItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+onehalf MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+onethird MonoItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+partialdiff MonoItalic 11,16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+phi MonoItalic 8  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+six.dnom MonoItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+three.dnom MonoItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+trademark MonoItalic 8,11  # ™ in bold at 8-11px: T and M closer than the line; to fix with the next symbol pass
+u10150 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u10151 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1078A.ss01 MonoItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u107B8 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1DF00 MonoItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1DF05 MonoItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1DF12.ss01 MonoItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1DF18 MonoItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1DF1D MonoItalic 24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1F100 MonoItalic 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1F101 MonoItalic 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1F11B MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1F16E MonoItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1F194 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1F197 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+ubreve MonoItalic 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni00B3 MonoItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni01A2 MonoItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni0213 MonoItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni0217 MonoItalic 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni02A5 MonoItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni032B MonoItalic 24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni033C MonoItalic 24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni0356 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni03A9 MonoItalic 8,11,16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni042E MonoItalic 72  # open-gap check: Ю ю short join bar between stem and bowl, by design; reads fine by eye
+uni0439 MonoItalic 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni0444 MonoItalic 8  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni046C MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni048B MonoItalic 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni0496 MonoItalic 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni0497 MonoItalic 8,11,16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni049E MonoItalic 24  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni04B8 MonoItalic 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni04B9 MonoItalic 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1D75 MonoItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1DBD MonoItalic 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1E2A MonoItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1E2B MonoItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EA5 MonoItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EA5.ss02 MonoItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EBF MonoItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1ED1 MonoItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1F6F MonoItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1FAF MonoItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1FC6 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1FC7 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1FD0 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1FE0 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2070 MonoItalic 24,36  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2075 MonoItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2076 MonoItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2079 MonoItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2080 MonoItalic 24,36  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2083 MonoItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2085 MonoItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2086 MonoItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2089 MonoItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2151 MonoItalic 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2155 MonoItalic 24,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2181 MonoItalic 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni21F9 MonoItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni220A MonoItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni220D MonoItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni221B MonoItalic 24  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22AF MonoItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22F4 MonoItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22F7 MonoItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22FC MonoItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22FE MonoItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni23E8 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni247E MonoItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni249F.ss01 MonoItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni24E0.ss01 MonoItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2641 MonoItalic 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni26A8 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni26B8 MonoItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2902 MonoItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2948 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2A19 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2A1A MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2A20 MonoItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2B37 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2BE4 MonoItalic 24  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2DF7 MonoItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA652 MonoItalic 24,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA653 MonoItalic 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA654 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA655 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA657 MonoItalic 24  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA65C MonoItalic 16,24  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA663 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA69F MonoItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA729 MonoItalic 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA740 MonoItalic 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA759.ss01 MonoItalic 24  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA76E MonoItalic 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA770 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA774 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA7A7 MonoItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA7A8 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniFB01 MonoItalic 8,11,16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+zero.dnom MonoItalic 24,36  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+Omega Mono 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+Omegatonos Mono 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+abreve.ss02 Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+brokenbar Mono 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+ebreve Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+five.dnom Mono 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+gbreve Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+musicalnote Mono 8,11,16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+nine.dnom Mono 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+obreve Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+onehalf Mono 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+onethird Mono 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+partialdiff Mono 16,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+six.dnom Mono 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+three.dnom Mono 8  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+trademark Mono 11  # ™ in bold at 8-11px: T and M closer than the line; to fix with the next symbol pass
+u10150 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u10151 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u10783.ss02 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1078A.ss01 Mono 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u107B8 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1DF00 Mono 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1DF12.ss01 Mono 16,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1DF18 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1DF1C Mono 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1F100 Mono 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1F101 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1F194 Mono 24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+ubreve Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni00B3 Mono 8  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni0203.ss02 Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni0207 Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni020F Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni0217 Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni0234 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni02A5.ss01 Mono 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni032B Mono 24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni033C Mono 24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni03A9 Mono 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni042E Mono 36,72  # open-gap check: Ю ю short join bar between stem and bowl, by design; reads fine by eye
+uni0439 Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni045E Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni046C Mono 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni048B Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni0496 Mono 8  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni0497 Mono 8,11,16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni04B8 Mono 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni04B9 Mono 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni04D1.ss02 Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni04D7 Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni052B Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1D4B Mono 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1D5F Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1E1D Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EA5 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EA7 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EAF.ss02 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EB1.ss02 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EB3.ss02 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EB5.ss02 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EB7.ss02 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EC1 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1F4A Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1F6A Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1F6B Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1F6D Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1FAA Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1FAB Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1FAD Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1FD0 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1FE0 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2075 Mono 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2076 Mono 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2079 Mono 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2083 Mono 8  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2085 Mono 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2086 Mono 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2089 Mono 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2150 Mono 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2151 Mono 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2155 Mono 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2189 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni21F9 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni220A Mono 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni220D Mono 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2241 Mono 24,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22AE Mono 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22AF Mono 16,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22F4 Mono 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22F7 Mono 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22FC Mono 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22FE Mono 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni247E Mono 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni249F.ss01 Mono 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni24E0.ss01 Mono 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni24FA Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni24FC Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni24FD Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2643 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni26A5 Mono 24  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni26B7 Mono 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni26B8 Mono 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2948 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2A19 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2A1A Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2A55 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2A56 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2BE1 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2DF7 Mono 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2E19 Mono 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2E48 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA64E Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA652 Mono 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA653 Mono 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA654 Mono 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA655 Mono 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA663 Mono 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA69F Mono 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA763 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA774 Mono 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA7A8 Mono 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA7BD Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniFB01 Mono 8,11,16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+Euro SansItalic 8  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+abreve SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+abreve.ss02 SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+brokenbar SansItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+ebreve SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+five.dnom SansItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+gbreve SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+musicalnote SansItalic 11,16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+nine.dnom SansItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+obreve SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+onethird SansItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+partialdiff SansItalic 11,16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+six.dnom SansItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+theta1 SansItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+three.dnom SansItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+u10150 SansItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u10151 SansItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u10783.ss02 SansItalic 16,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u10789 SansItalic 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u10790 SansItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u10795 SansItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u107B8 SansItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1DF00 SansItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1DF05 SansItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1DF18 SansItalic 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1DF19 SansItalic 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1DF19.ss01 SansItalic 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1DF1D SansItalic 24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1F16F SansItalic 24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+ubreve SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni00B3 SansItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni01A3 SansItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni0203 SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni0203.ss02 SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni0207 SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni020F SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni0213 SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni0217 SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni032B SansItalic 24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni033C SansItalic 24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni03EF SansItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni042E SansItalic 8,11,16,24,36,72  # open-gap check: Ю ю short join bar between stem and bowl, by design; reads fine by eye
+uni0439 SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni044E SansItalic 16,24,36,72  # open-gap check: Ю ю short join bar between stem and bowl, by design; reads fine by eye
+uni045E SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni048B SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni049C SansItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni049E SansItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni04B4 SansItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni04B5 SansItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni04B9 SansItalic 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni04BC SansItalic 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni04BE SansItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni04D1 SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni04D1.ss02 SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni04D7 SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni1D75 SansItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1DBD SansItalic 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1E1D SansItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EB5 SansItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EB5.ss02 SansItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EB7 SansItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EB7.ss02 SansItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1FB0 SansItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1FD0 SansItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1FE0 SansItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2075 SansItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2076 SansItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2079 SansItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2083 SansItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2085 SansItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2086 SansItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2089 SansItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni20BA SansItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2189 SansItalic 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni220A SansItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni220D SansItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22D4 SansItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22F4 SansItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22F7 SansItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22FC SansItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22FE SansItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni24A1 SansItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2641 SansItalic 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni26A6 SansItalic 24  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni26A8 SansItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni26B8 SansItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni29C9 SansItalic 24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2A19 SansItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2A1A SansItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2A20 SansItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2AFB SansItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2AFD SansItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2B5A SansItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2BDA SansItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2DF7 SansItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA653 SansItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA685 SansItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA69F SansItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA728 SansItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA729 SansItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA758 SansItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA765 SansItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA772 SansItalic 24  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA778 SansItalic 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA79B SansItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA7A0 SansItalic 24  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA7A7 SansItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA7A9 SansItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+Euro Sans 8  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+brokenbar Sans 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+five.dnom Sans 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+g Sans 8  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+gcaron Sans 8  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+gcircumflex Sans 8  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+gdotaccent Sans 8  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+musicalnote Sans 8,11,16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+nine.dnom Sans 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+partialdiff Sans 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+six.dnom Sans 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+three.dnom Sans 8  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+u10150 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u10151 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u10783.ss02 Sans 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u10790 Sans 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u107B8 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1DF18 Sans 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1DF19.ss01 Sans 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni00B3 Sans 8  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni0123 Sans 8  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni01A3 Sans 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni01F5 Sans 8  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni0234 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni032B Sans 24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni033C Sans 24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni042E Sans 8,11,16,36  # open-gap check: Ю ю short join bar between stem and bowl, by design; reads fine by eye
+uni044E Sans 36,72  # open-gap check: Ю ю short join bar between stem and bowl, by design; reads fine by eye
+uni049C Sans 11,16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni04B4 Sans 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni04B5 Sans 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni04B9 Sans 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni04BC Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni04BE Sans 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1D5F Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1FD0 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2075 Sans 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2076 Sans 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2079 Sans 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2083 Sans 8  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2085 Sans 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2086 Sans 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2089 Sans 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
+uni2189 Sans 8  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni219A Sans 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni219B Sans 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni220A Sans 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni220D Sans 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2241 Sans 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22AE Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22F4 Sans 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22F7 Sans 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22FC Sans 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni22FE Sans 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni26A5 Sans 24  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni26A6 Sans 16,24  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni26B8 Sans 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni29C9 Sans 24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2A19 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2A1A Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2A55 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2A56 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2B5A Sans 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2BDA Sans 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni2DF7 Sans 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA653 Sans 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA685 Sans 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA69F Sans 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA728 Sans 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA758 Sans 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA763 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA765 Sans 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA769 Sans 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA770 Sans 16,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA778 Sans 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA7A2 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA7A9 Sans 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA7BA Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA7BB.ss02 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA7BD Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniAB52 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniFB01 Sans 11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniFB02 Sans 11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review

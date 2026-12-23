@@ -356,7 +356,8 @@ _register(0x126, _with("H", lambda P, st: _strike(st, P, _bounds(st)[0] - P.nw *
 for uv in (0x110, 0xD0):
     _register(uv, _with("D", lambda P, st: _strike(st, P, -P.nw * 0.16, P.capw * 0.36, P.cap * 0.5)))
 _register(0x166, _with("T", lambda P, st: _strike(st, P, _bounds(st)[0] + P.capw * 0.30, _bounds(st)[2] - P.capw * 0.30, P.cap * 0.5)))
-_register(0x167, _with("t", lambda P, st: _strike(st, P, -P.nw * 0.02, P.nw * 0.50, P.xh * 0.52)))
+_register(0x167, _with("t", lambda P, st: _strike(st, P, -P.nw * 0.02, P.nw * 0.50,
+          min(P.xh * 0.52, m(P)["X"] - _grow(P, 0.9) - P.W - g.clear(P)))))   # bold: below t's lowered bar, with a gap
 _register(0x142, _with("l", lambda P, st: st + [S(-P.nw * 0.16, P.xh * 0.42).L(P.nw * 0.20, P.xh * 0.78)]))
 _register(0x141, _with("L", lambda P, st: st + [S(-P.nw * 0.14, P.cap * 0.36).L(P.nw * 0.28, P.cap * 0.62)]))
 _register(0x131, lambda P: (_base_strokes("i", P, True)[0], "S", "S"))

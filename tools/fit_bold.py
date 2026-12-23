@@ -2,7 +2,8 @@
 
 A dense character drawn with ExtraBold's full stroke fills in. For each one, upright and italic, in Sans and in Mono, this tries
 the full stroke first and then lighter ones, and keeps the heaviest that has the same separate parts and enclosed
-spaces as Regular with at least GAP units between them. Sans letters never go below LETTER_MIN, so they still look bold. Mono letters may, because wide ones are
+spaces as Regular with at least GAP units between them, and no open gap that bold narrows into a long slit
+(qa_separation's third rule). Sans letters never go below LETTER_MIN, so they still look bold. Mono letters may, because wide ones are
 squeezed into the cell.
 
 Writes tools/bold_caps.json, which extras.load_bold_caps() reads. Run it after drawing or changing characters there,
@@ -29,6 +30,7 @@ CAPS = (None, 104, 92, 84, 76, 72)          # None: no cap. 72: stays at Regular
 LETTER_MIN = 84
 GAP = 37.5                                  # units: qa_separation's limit at 16px, the hardest size of the text design
 REG, BOLD = bv.WGHT[400], bv.WGHT[800]
+D = GAP * qa.EM_PX / 1000.0                 # the same limit in raster pixels, for open gaps
 
 
 def params(W, mono, italic):
@@ -101,10 +103,12 @@ def fit(job):
             if reg[0] is None:
                 return n, mono, None, True
             want = [qa.topology(a)[:2] for a in reg]
-        got = [qa.topology(ink(n, BOLD, mono, i)) for i in (False, True)]
+            slit = [max(qa.NOTCH, 1.5 * qa.narrow(a, D)) for a in reg]
+        heavy = [ink(n, BOLD, mono, i) for i in (False, True)]
+        got = [qa.topology(b) for b in heavy]
         same = all(b[:2] == a for a, b in zip(want, got))
         open_ = min(min(b[2:]) for b in got)
-        if same and open_ >= GAP:
+        if same and open_ >= GAP and all(qa.narrow(b, D) <= lim for b, lim in zip(heavy, slit)):
             return n, mono, cap if cap != hand else None, True
         off = sum(abs(b[k] - a[k]) for a, b in zip(want, got) for k in (0, 1))
         tries.append((-off, min(open_, 30), cap or 200) if same else (-off, 0, -(cap or 200)))

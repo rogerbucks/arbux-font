@@ -151,9 +151,14 @@ def g_minus(P):
     return [S(0, y).L(2 * r, y)]
 
 
+def _bars(P, d):
+    """Half the distance between two parallel bars: bold keeps a clear gap between them (= ≠ €)."""
+    return max(d, (P.W + clear(P)) / 2)
+
+
 @sym(0x3D)
 def g_equal(P):
-    y = ax(P); r = P.nw * 0.34; d = P.xh * 0.13
+    y = ax(P); r = P.nw * 0.34; d = _bars(P, P.xh * 0.13)
     return [S(0, y + d).L(2 * r, y + d), S(0, y - d).L(2 * r, y - d)]
 
 
@@ -187,7 +192,7 @@ def g_greaterequal(P):
 
 @sym(0x2260)
 def g_notequal(P):
-    y = ax(P); r = P.nw * 0.34; d = P.xh * 0.13
+    y = ax(P); r = P.nw * 0.34; d = _bars(P, P.xh * 0.13)
     return [S(0, y + d).L(2 * r, y + d), S(0, y - d).L(2 * r, y - d), S(r * 0.55, y - r * 1.1).L(r * 1.45, y + r * 1.1)]
 
 
@@ -396,8 +401,9 @@ def g_yen(P):
 def g_Euro(P):
     import glyphs as g
     st, _, _ = g.G["C"][1](P)
-    return st + [S(-P.capw * 0.12, P.cap * 0.60).L(P.capw * 0.70, P.cap * 0.60),
-                 S(-P.capw * 0.12, P.cap * 0.40).L(P.capw * 0.62, P.cap * 0.40)]
+    d = _bars(P, P.cap * 0.10); y = P.cap * 0.50
+    return st + [S(-P.capw * 0.12, y + d).L(P.capw * 0.70, y + d),
+                 S(-P.capw * 0.12, y - d).L(P.capw * 0.62, y - d)]
 
 
 @sym(0xA7, "O", "O")
@@ -438,8 +444,9 @@ def g_registered(P):
 @sym(0x2122, "S", "S")
 def g_trademark(P):
     k = cm(P); y0 = P.cap * 0.62; w = P.nw * 0.40
+    m0 = max(w * 1.35, w + P.W + clear(P))                   # bold: M keeps clear of T's bar
     return [S(0, k["C"]).L(w, k["C"]), S(w / 2, k["C"]).L(w / 2, y0),
-            S(w * 1.35, y0).L(w * 1.35, k["C"]).L(w * 1.85, y0 + (k["C"] - y0) * 0.35).L(w * 2.35, k["C"]).L(w * 2.35, y0)]
+            S(m0, y0).L(m0, k["C"]).L(m0 + w * 0.5, y0 + (k["C"] - y0) * 0.35).L(m0 + w, k["C"]).L(m0 + w, y0)]
 
 
 @sym(0xB0, "O", "O")
