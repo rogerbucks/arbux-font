@@ -51,7 +51,7 @@ def check(path):
     """Problems with one font file, as a list of sentences."""
     f, base, bad = TTFont(path), os.path.basename(path), []
     name = f["name"].getDebugName
-    ps = base.split("[")[0].rsplit(".", 1)[0].replace("-Extra", "")       # an Extra web file is part of the same font
+    ps = base.replace("-Extra[", "[").split("[")[0].rsplit(".", 1)[0]       # an Extra web file is part of the same font
     if "[" in base and "-" not in ps:
         ps += "-Regular"
     family = {"ArbuxSans": "Arbux Sans", "ArbuxMono": "Arbux Mono", "ArbuxMicro": "Arbux Micro"}[ps.split("-")[0]]
