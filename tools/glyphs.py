@@ -801,6 +801,8 @@ import more_cyrillic  # noqa: E402  (Cyrillic Extended, letters over letters, th
 import more_symbols  # noqa: E402  (punctuation, currency, arrows, maths)
 import more_maths  # noqa: E402,F401  (maths A and B, supplemental operators)
 import more_arrows  # noqa: E402,F401  (arrows A, B, C, block and dingbat arrows)
+import more_shapes    # noqa: E402  (geometric shapes, stars, asterisks, crosses, ornaments)
+import more_punctuation # noqa: E402  (Supplemental Punctuation, Ornamental Dingbats)
 import more_grid  # noqa: E402  (box drawing, blocks, braille)
 import more_enclosed  # noqa: E402,F401  (circled and squared letters, control pictures)
 import features  # noqa: E402  (alternates for stylistic sets, tabular figures, case forms; GSUB code)
