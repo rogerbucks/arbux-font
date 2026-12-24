@@ -7,7 +7,7 @@ One weight, upright, one size design: in bold the outlines would swallow the col
 that apps without colour support show, and that U+FE0E (text style) asks for. Signs that Arbux Sans has keep that drawing.
 Sequences (families, flags, keycaps, skin tones) are ligatures; U+FE0F is dropped first, so they work with and without it.
 """
-import argparse, glob, os, sys
+import argparse, functools, glob, os, sys
 from multiprocessing import get_context
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools import feaLib  # noqa: F401
@@ -68,6 +68,13 @@ def contours(a):
 
 
 def draw(code):
+    try:
+        return drawn(code)
+    except Exception as err:                     # report every faulty drawing at once
+        return "".join(map(chr, code)), f"{type(err).__name__}: {err}"
+
+
+def drawn(code):
     """(code, advance, one-colour outline, [(outline, colour)]) of one emoji."""
     import colour_kit as k
     parts = DRAW[code](); given = None
@@ -104,6 +111,9 @@ def build(only=None):
     codes = [c for c in DRAW if only is None or c in only]
     with get_context("fork").Pool(min(4, os.cpu_count() or 1)) as pool:
         done = pool.map(draw, codes, chunksize=8)
+    bad = [d for d in done if len(d) == 2]
+    if bad:
+        sys.exit("could not draw:\n" + "\n".join(f"  {ch}  {why}" for ch, why in bad))
     glyphs = {".notdef": glyph([(("M", (60, 0)), ("L", (60, 700)), ("L", (440, 700)), ("L", (440, 0)))]), "space": glyph([])}
     widths = {".notdef": 500, "space": 300}; cmap = {0x20: "space", ZWJ: "zwj", VS16: "vs16"}; plain = {}; colr = {}; stored = {}
     for n in ("zwj", "vs16"):
@@ -182,6 +192,7 @@ def write_sheet(match=None, path=None):
     return path
 
 
+@functools.lru_cache(None)
 def sans():
     """Arbux Sans as built, at the text size: {code point: (font, glyph name)}."""
     found = {}
