@@ -26,6 +26,10 @@ python3 tools/make_reader_page.py hebrew     # page for check 5
 To add a script: write `tools/script_<name>.py` like `script_hebrew.py`, then add it to `TAGS` in `build_script.py` and to
 `SCRIPTS` in `qa_script.py` and `make_reader_page.py`.
 
+When readers approve a script, it joins the main fonts with a row in `GROUPS` in `tools/webfonts.py`, limits in `PART_LIMIT_KB` in
+`tools/qa_optimise.py` and a block in `tools/make_test_page.py`. Its marks go in its own web file. These scripts have no italic: list
+them in `UPRIGHT_ONLY`, test that path, and leave them out of the italic fonts (the build doesn't do that yet).
+
 ## Status
 
 **Hebrew: preview, 2026-12-24.** 136 characters: letters, vowel points, Bible accents, Yiddish pairs and wide letters. 22 KB.
