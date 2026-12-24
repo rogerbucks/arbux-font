@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.ttLib import TTFont
 import book_tab
 import webfonts
-from webfonts import PARTS, part
+from webfonts import parts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = f"{ROOT}/build/var"
@@ -34,7 +34,7 @@ FONTS = [("Arbux Sans", f"{V}/ArbuxSans[opsz,wght].woff2", "normal", "200 800"),
 
 def more_files(path):
     """The web files with the less common characters (tools/webfonts.py)."""
-    return [part(path, n) for n in PARTS]
+    return [p for _, p in parts(path)]
 
 
 BLOCKS = [
@@ -85,15 +85,20 @@ BLOCKS = [
     (0xAB30, 0xAB70, "Latin Extended-E"),
     (0xFB00, 0xFB50, "Alphabetic Presentation Forms"),
     (0xFE20, 0xFE30, "Combining Half Marks"),
+    (0xFF00, 0xFFF0, "Full-width Letters"),
     (0x10140, 0x10190, "Ancient Greek Numbers"),
     (0x101A0, 0x101A1, "Ancient Symbols"),
     (0x10780, 0x107C0, "Latin Extended-F"),
+    (0x1D100, 0x1D200, "Musical Symbols"),
     (0x1D200, 0x1D250, "Ancient Greek Musical Notation"),
     (0x1D400, 0x1D800, "Mathematical Alphabets"),
     (0x1DF00, 0x1E000, "Latin Extended-G"),
     (0x1E030, 0x1E090, "Cyrillic Extended-D"),
+    (0x1F000, 0x1F030, "Mahjong Tiles"),
+    (0x1F030, 0x1F0A0, "Domino Tiles"),
     (0x1F100, 0x1F200, "Enclosed Alphanumeric Supplement"),
     (0x1F650, 0x1F680, "Ornamental Dingbats"),
+    (0x1F700, 0x1F780, "Alchemical Symbols"),
     (0x1F780, 0x1F800, "Geometric Shapes Extended"),
     (0x1F800, 0x1F900, "Supplemental Arrows-C"),
     (0x1FB00, 0x1FC00, "Symbols for Legacy Computing"),

@@ -238,7 +238,7 @@ def g_c(P):
 def g_e(P):
     k = m(P); rx = P.nw * 0.52
     b = getattr(P, "bold", 0.0)          # 0 at the text weight, 1 at the heaviest master
-    ye = P.xh * (0.52 - 0.03 * b)        # heavy strokes: lower the bar so the eye stays open
+    ye = P.xh * (0.52 - 0.07 * b)        # heavy strokes: lower the bar so the eye stays open (option: lower still, e ≠ a)
     t = math.degrees(math.asin(min(1, (ye - k["cy"]) / k["ry"])))
     s = S(rx - rx * 0.92, ye).L(2 * rx, ye)
     s.arc(rx, k["cy"], rx, k["ry"], t, 328 - 14 * b, P.n)   # and open the aperture
@@ -558,13 +558,15 @@ def g_0(P):
     if P.zero == "plain":
         rx = fw(P) * 0.40
         return [ring(rx, k["cy"], rx, k["ry"], 2.35)], "R", "R"
+    if P.zero == "slash":
+        rx = fw(P) * 0.42                  # option: Mono 0 narrower than O
     out = [ring(rx, k["cy"], rx, k["ry"], P.n)]
     if P.zero == "dot":
         out.append(Dot(rx, k["cy"], k["w"] * 1.05))
     elif P.zero == "rslash":
         out.append(S(rx - rx * 0.40, P.cap * 0.68).L(rx + rx * 0.40, P.cap * 0.32))
     else:
-        e = 1 - grow(P) * 0.009              # heavy: shorter slash, so it stays clear of the ring (else 0 reads as Ø)
+        e = 1 - grow(P) * 0.003              # (option: longer slash in bold, O ≠ 0) heavy: shorter slash, so it stays clear of the ring (else 0 reads as Ø)
         out.append(S(rx - rx * 0.42 * e, P.cap * (0.5 - 0.20 * e)).L(rx + rx * 0.42 * e, P.cap * (0.5 + 0.20 * e)))
     return out, "R", "R"
 
@@ -572,7 +574,8 @@ def g_0(P):
 @glyph("one", 0x31)
 def g_1(P):
     k = cm(P); f = fw(P); x1 = f * 0.52
-    return [S(x1, k["B"]).L(x1, k["C"]).L(x1 - f * 0.34, k["C"] - P.cap * 0.17),
+    fl = 0.42 if getattr(P, "mono_room", None) else 0.34    # option: Mono 1 longer flag (1 ≠ I)
+    return [S(x1, k["B"]).L(x1, k["C"]).L(x1 - f * fl, k["C"] - P.cap * 0.22 * fl / 0.34),
             S(x1 - f * 0.34, k["B"]).L(x1 + f * 0.34, k["B"])], "O", "O"
 
 
@@ -635,7 +638,7 @@ def g_8(P):
         ym = P.cap * 0.555                 # small top bowl, narrow waist: keeps 8 apart from B when small
         ne = 2.35 if P.eight == "square" else P.n
         ryU = (k["C"] + P.ov - ym) / 2; ryL = (ym - (k["B"] - P.ov)) / 2
-        return [ring(f / 2, k["C"] + P.ov - ryU, f * 0.375, ryU, ne),
+        return [ring(f / 2, k["C"] + P.ov - ryU, f * (0.375 - (0 if getattr(P, "mono_room", None) else 0.05) * getattr(P, "bold", 0.0)), ryU, ne),   # option: narrower top bowl in bold (8 ≠ B)
                 ring(f / 2, k["B"] - P.ov + ryL, f * 0.49, ryL, ne)], "R", "R"
     if False:
         ryU = ryL = 0
@@ -807,9 +810,13 @@ import more_technical   # noqa: E402  (technical and letter-like signs)
 import more_pictures    # noqa: E402  (weather, chess, zodiac, planets, signs, hands)
 import more_alphabets   # noqa: E402  (mathematical alphabets)
 import more_ancient     # noqa: E402,F401  (ancient Greek numbers and music, Cyrillic Extended-D)
+import more_alchemy     # noqa: E402,F401  (alchemical signs)
+import more_tiles       # noqa: E402,F401  (mahjong tiles and dominoes)
 import more_grid  # noqa: E402  (box drawing, blocks, braille)
 import more_legacy  # noqa: E402,F401  (legacy computing: block pictures)
 import more_enclosed  # noqa: E402,F401  (circled and squared letters, control pictures)
+import more_music     # noqa: E402,F401  (musical notation)
+import more_fullwidth  # noqa: E402,F401  (full-width letters and signs)
 import features  # noqa: E402  (alternates for stylistic sets, tabular figures, case forms; GSUB code)
 extras.load_bold_caps()
 

@@ -18,7 +18,7 @@ every size from 5 to 72 px. Single-weight files are a separate output.
 | 3 | Drop curve points that their neighbours already imply, if they do so in every master | Less to store and draw | Visually identical |
 | 4 | Store each repeated shape once and reuse it (é uses e plus its accent) | Most outline pieces are copies | Visually identical |
 | 5 | Remove glyph names from WOFF2 files only | Browsers don't use them. Desktop TTFs keep them | Lossless |
-| 6 | Split each variable web font into everyday characters, Extra (rarer letters) and Symbols (`tools/webfonts.py`) | A page that uses only everyday characters never loads the rest | Lossless |
+| 6 | Split each variable web font into everyday characters and groups such as Symbols, Greek and Cyrillic (`tools/webfonts.py`) | A page loads only the groups it uses | Lossless |
 
 ## Pass limits
 
@@ -26,7 +26,7 @@ every size from 5 to 72 px. Single-weight files are a separate output.
 
 | Rule | Limit |
 |---|---|
-| 1. WOFF2 size | Everyday file at or below `LIMIT_KB`, Extra and Symbols files at or below `PART_LIMIT_KB`, and together they hold every character of the TTF |
+| 1. WOFF2 size | Everyday file at or below `LIMIT_KB`, each group's file at or below `PART_LIMIT_KB`, and together they hold every character of the TTF |
 | 2. Side spacing | No glyph with a side bearing that differs from its stored left edge |
 | 3. Rounding noise | At most 60 combined weight-and-size changes of 1/1000 em or less per character |
 | 4. Outline points | At most 35 stored per everyday character (30 before the flat bold ends), and 48 across the whole font, because script, black-letter and picture symbols need more points than letters |

@@ -19,6 +19,7 @@ from scripts import arc
 from symbols import xform, sym
 
 MARKS = {}           # combining glyph -> "top", "bottom" or "over" (through the letter)
+NOTES = {}           # musical note -> distance from its left edge to the middle of its head (more_music.py)
 DOUBLE = set()       # marks that span two letters: they sit between them, not on one
 
 
@@ -395,7 +396,7 @@ def bases():
     for n, (u, _) in G.items():
         if n in MARKS:
             continue
-        if u is None and n.endswith((".ss01", ".ss02")) or u is not None and unicodedata.category(chr(u)) in ("Lu", "Ll", "Lo") or u == 0x25CC:
+        if u is None and n.endswith((".ss01", ".ss02")) or u is not None and unicodedata.category(chr(u)) in ("Lu", "Ll", "Lo") or u == 0x25CC or n in NOTES:
             out.append(n)
     return out
 
@@ -458,3 +459,12 @@ def ccmp_fea(have):
     a, b = " ".join(p[0] for p in pairs), " ".join(p[1] for p in pairs)
     return (f"feature ccmp {{\n  lookup SOFTDOT {{\n    sub [{a}]' [{' '.join(tops)}] by [{b}];\n"
             f"    sub [{a}]' [{' '.join(lows)}] [{' '.join(tops)}] by [{b}];\n  }} SOFTDOT;\n}} ccmp;\n")
+
+
+def note_fea(have):
+    """A note written as head + stem + flag is drawn as the one note it stands for."""
+    from more_music import LIGATURES
+    rules = [(name_of(u), [name_of(p) for p in parts]) for u, parts in sorted(LIGATURES.items(), key=lambda q: -len(q[1]))]
+    if any(n not in have for r, parts in rules for n in (r, *parts)):
+        return ""
+    return "feature ccmp {\n  lookup NOTES {\n" + "".join(f"    sub {' '.join(p)} by {r};\n" for r, p in rules) + "  } NOTES;\n} ccmp;\n"

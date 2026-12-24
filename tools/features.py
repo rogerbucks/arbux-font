@@ -188,8 +188,11 @@ SPACES = {
     name_of(0x200A): (0x200A, lambda sp, mt: 100),                  # hair space
     name_of(0x200B): (0x200B, lambda sp, mt: 0),                    # zero width space
     name_of(0x2060): (0x2060, lambda sp, mt: 0),                    # word joiner
+    name_of(0x3000): (0x3000, lambda sp, mt: 1000),                 # full-width space
+    name_of(0x1D159): (0x1D159, lambda sp, mt: 300),                # an invisible note head
+    **{name_of(u): (u, lambda sp, mt: 0) for u in range(0x1D173, 0x1D17B)},      # where beams, ties, slurs and phrases begin and end
 }
-ZERO_WIDTH = {name_of(0x200B), name_of(0x2060)}
+ZERO_WIDTH = {name_of(u) for u in (0x200B, 0x2060, *range(0x1D173, 0x1D17B))}
 # code points that share an existing glyph (set in build_var.finalize)
 SHARED = {0xA0: "space", 0x202F: "space", 0xAD: "hyphen", 0x2010: "hyphen", 0x2011: "hyphen", 0x2012: "endash"}
 SHARED.update(more_letters.SHARE)

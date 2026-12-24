@@ -1,7 +1,9 @@
 """Obsidian: a CSS snippet (works with any theme) and a minimal "Arbux" theme, both carrying the full
 variable fonts as data URLs (Obsidian cannot load font files next to a snippet).
 Writes obsidian/snippets/arbux-fonts.css and obsidian/theme/Arbux/{theme.css,manifest.json}."""
-import base64, json, os
+import base64, json, os, tempfile
+from fontTools.ttLib import TTFont
+import webfonts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VAR = os.path.join(HERE, "..", "build", "var")
@@ -25,7 +27,10 @@ body {
 def faces():
     out = []
     for fam, style, f in FACES:
-        data = base64.b64encode(open(os.path.join(VAR, f + ".woff2"), "rb").read()).decode()
+        ttf = os.path.join(VAR, f + ".ttf")
+        with tempfile.TemporaryDirectory() as tmp:
+            webfonts.write(ttf, f"{tmp}/one.woff2", webfonts.first(TTFont(ttf)))      # the first character set in one file
+            data = base64.b64encode(open(f"{tmp}/one.woff2", "rb").read()).decode()
         out.append(f"@font-face {{\n  font-family: '{fam}';\n  font-style: {style};\n  font-weight: 200 800;\n"
                    f"  font-display: swap;\n  src: url(data:font/woff2;base64,{data}) format('woff2');\n}}")
     return "\n".join(out)

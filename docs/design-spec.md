@@ -135,8 +135,16 @@ small print values. None of them has been tested with readers. Sizes are at 100%
   stars, ornaments, old punctuation, technical signs, and pictographs from Miscellaneous Symbols and Dingbats.
 - **Batch 3, 2026-12-23:** the mathematical alphabets, the block pictures of old computers, ancient Greek numbers and musical
   notation, and raised and lowered Cyrillic. 7,599 characters in all.
-- 💡 **Claude, not included:** emoji pictures (🌍 🚗), which the device draws in colour; game tiles and playing cards; modern and
-  Byzantine music; alchemical signs; and the full-width letters that Chinese and Japanese text uses.
+- ✅ **Roger, 2026-12-24:** add game tiles, modern music, alchemy signs and full-width letters.
+- **Batch 4, 2026-12-24:** those four groups, 612 characters: mahjong tiles and dominoes, musical notation (modern, old, chant and
+  Kievan), alchemical signs with the newest planet signs, and full-width letters. 8,211 characters in all. Each group has a web
+  file of its own.
+- 💡 **Claude, not included:** emoji pictures (🌍 🚗), which the device draws in colour; playing cards; and Byzantine music.
+- 💡 **Claude, 2026-12-24:** music and tiles keep one weight and stay upright in italics. A note written as head, stem and flag is drawn
+  as one note. Alchemy signs and full-width letters get bolder and lean like text.
+- 💡 **Claude, 2026-12-24:** a full-width character is one em wide in Sans and exactly two cells in Mono, so columns stay in line.
+- 💡 **Claude, 2026-12-24:** the tiles are drawn in one colour for now. Their drawings name each part (frame, sign, dots) in `LAYERS` of
+  `tools/more_tiles.py`, so colour can be added later without drawing them again.
 - 💡 **Claude:** the mathematical alphabets mean something by their weight and slant, so each looks the same in every font: they never
   get bolder or lean. Arbux has no serifs, so its "sans-serif" maths letters share the plain maths drawings. Script letters are one flowing line,
   black letter is a broad pen, and double-struck letters double their main stroke.
@@ -159,11 +167,15 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger:** optimise the fonts at every major build, using the standard below. The four main web fonts went from
   1,396 KB to 715 KB. The flatter bold ends then added about 18%: now 841 KB (Sans 169, Sans Italic 197, Mono 223 and
   Mono Italic 252).
-- 💡 **Claude, 2026-12-23:** each web font comes in three files, so the wider character set doesn't slow everyday pages. The main
-  file has the everyday characters and the usual accents. The **Extra** file has the rarer letters and every accent, because a browser draws a letter
-  and its accent from one file. The **Symbols** file has the rarer symbols. `web/arbux.css` makes a browser fetch
-  those two only when a page needs them. The installable fonts hold everything in one file. Single-weight web files and the Obsidian
-  theme have the everyday characters only.
+- ✅ **Roger, 2026-12-24:** split the web files so that a page downloads only the characters it uses, in sensible groups. The person using
+  them copies one folder and links one stylesheet, `arbux.css`.
+- 💡 **Claude, 2026-12-24:** the groups are listed in `tools/webfonts.py`. The everyday file has every common Latin letter, figures,
+  punctuation, the usual accents and a few signs such as → and ✓. **Symbols**, **Greek**, **Cyrillic**, **Music**, **Tiles**,
+  **Alchemy**, **FullWidth**, **MoreSymbols** and **MoreLetters** are separate. The everyday Sans file went from 188 KB to 113 KB. Vietnamese and Central European letters stay
+  in the everyday file, because a browser can't adjust the space between letters from two files (T and ế). For the same
+  reason Greek and Cyrillic letters no longer tuck in next to a full stop or comma on web pages. Every file with letters has the usual
+  accents, because a browser draws a letter and its accent from one file. The installable fonts hold everything in one file.
+  Single-weight web files and the Obsidian theme hold the first character set in one file, without the groups that came later.
 - ✅ **Roger:** in Obsidian, Arbux is **its own theme**, separate from the ThoughtKnot plug-in.
   Install steps are in `obsidian/README.md`. This replaces the plan in `thoughtknot-integration.md`.
 
@@ -193,6 +205,7 @@ separate-parts test.
 | Separate parts stay separate | `tools/qa_separation.py`, run in every full build. Every character in the four variable fonts at weight 800 and 8, 11, 16, 24, 36 and 72px. The wide coverage of section 7 is checked from 16px up, except solid pictures, which are the same at every weight (💡 Claude) | Nothing joins or fills in, and gaps meet the minimums below | 🟡 g is clear at every size. No unlisted problems, but about 300 characters still have known ones |
 | Open gaps stay open in bold | `tools/qa_separation.py`, same run (💡 Claude, 2026-12-23). A slit of background too narrow for the gap minimum may not grow longer than 2.5 minimums in ExtraBold unless Regular already has one nearly as long. Corners make short wedges and don't count. `tools/fit_bold.py` applies the same rule when it picks the bold stroke for the wide coverage | Bars of = ≠ € ŧ, ™, @ and ¶ keep a clear gap in bold | 🟡 = ≠ € ŧ ™ @ ¶ fixed (bars move apart with weight; ™ @ ¶ thicken a third as fast past Medium). About 220 rarer characters listed, mostly breve cups at 36 to 72px and small figures at 8 to 11px |
 | Smooth rounds at every weight | By eye at 400, 500, 600, 700 and 800, plus a scan of 964 common characters for notches that appear only between Regular and ExtraBold (💡 Claude, 2026-12-24) | No kinks or dents in curves | ✅ Squarish rounds (0 and other superellipse curves) were kinked where they cross the centre lines; curve handles are now capped at 0.4 of the chord (`tools/skeleton.py`) |
+| Look-alike pairs pulled apart | `tools/qa_confusables.py` at 11, 16 and 32px | Roger picked all four (2026-12-24) | ✅ e's bar lower in bold (a/e); Sans 8's top bowl narrower in bold (8/B); Mono 0 narrower with a longer slash that may touch the ring (O/0); Mono 1 longer flag (I/1). Small copies (superscripts, enclosed) listed in qa_separation_known.txt |
 | Font standards | Font Bakery `check-universal` | 0 failures | ✅ 0, reported by the build |
 | Spacing by eye | Kerning page, plus "Reading", "Handgloves", "Dvořák" and "1,048" | Roger is happy | ⏳ Waiting for Roger |
 | Optimisation | `tools/qa_optimise.py` | Meets `optimisation-standard.md` | ✅ All rules pass, reported by the build |

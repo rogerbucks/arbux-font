@@ -11,7 +11,7 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import features
 from more_letters import XZONE
 from more_marks import MARKS, default_dx
-from more_grid import GRID, CELL as GRID_CELL
+from more_grid import FIXED, GRID, CELL as GRID_CELL
 from extras import WSCALE, wscale
 import varstroke as vs
 
@@ -69,6 +69,12 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
             glyphs[name] = to_ttglyph(pp, dx)
             metrics[name] = (adv, round(xmin + dx)); cmap[uni] = name
             LAST.setdefault("w", {})[name] = (adv, round(xmin + dx), xmax - xmin)
+            continue
+        if name in FIXED:                                # a set width, such as a full-width letter's square
+            adv = round(1000 * FIXED[name][0]); side = FIXED[name][1]
+            lsb = round(adv / 2 + xmin if side is None else adv * side - (xmax - xmin) / 2)
+            glyphs[name] = to_ttglyph(pp, lsb - xmin); metrics[name] = (adv, lsb); cmap[uni] = name
+            LAST.setdefault("w", {})[name] = (adv, lsb, xmax - xmin)
             continue
         if name in COMPOSITE:
             # accented letter: exactly the base letter's position and advance

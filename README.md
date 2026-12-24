@@ -10,7 +10,7 @@ An original, open font family built to be easy to read: on screens, in long text
 <!-- facts:start (written by tools/make_readme.py) -->
 | Version | Characters | Weights | Web font sizes |
 |---|---|---|---|
-| 0.100 | 7,599 | 200 to 800, plus italics | Sans 184 KB · Sans Italic 218 KB · Mono 235 KB · Mono Italic 283 KB |
+| 0.100 | 8,211 | 200 to 800, plus italics | Sans 110 KB · Sans Italic 132 KB · Mono 147 KB · Mono Italic 179 KB |
 <!-- facts:end -->
 
 ## Letters you can't mix up
@@ -64,10 +64,11 @@ An original, open font family built to be easy to read: on screens, in long text
 
 **Coverage:** the Latin, Greek and Cyrillic letters of Unicode, modern, historic and phonetic, with combining accents that
 sit on any letter; punctuation and currency; maths, with its script, black-letter and double-struck alphabets; arrows,
-shapes, box drawing, braille, technical signs and one-colour pictographs.
+shapes, box drawing, braille, technical signs and one-colour pictographs; music, mahjong tiles and dominoes, alchemy signs, and
+full-width letters.
 
-**Web fonts** come in three files each: everyday characters, `-Extra` with the rarer letters and `-Symbols` with the rarer symbols. Use
-`web/arbux.css` and a browser loads the last two only when a page needs them.
+**Web fonts** are easy to add: copy one folder and link one stylesheet, `arbux.css`. Each font is stored in groups (everyday Latin
+characters, symbols, Greek, Cyrillic, music, tiles and so on), and a browser downloads only the groups a page uses.
 
 **Features:** `ss01` dyslexia-friendly b d p q (not mirror images), `ss02` single-storey a, `dlig` fi fl (opt-in, so the i keeps its dot),
 `tnum`/`pnum` figures, `frac`, `sups`, `subs`/`sinf`, `numr`/`dnom`, `case` punctuation, kerning.
