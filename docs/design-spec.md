@@ -157,11 +157,15 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger:** optimise the fonts at every major build, using the standard below. The four main web fonts went from
   1,396 KB to 715 KB. The flatter bold ends then added about 18%: now 841 KB (Sans 169, Sans Italic 197, Mono 223 and
   Mono Italic 252).
-- 💡 **Claude, 2026-12-23:** each web font comes in three files, so the wider character set doesn't slow everyday pages. The main
-  file has the everyday characters and the usual accents. The **Extra** file has the rarer letters and every accent, because a browser draws a letter
-  and its accent from one file. The **Symbols** file has the rarer symbols. `web/arbux.css` makes a browser fetch
-  those two only when a page needs them. The installable fonts hold everything in one file. Single-weight web files and the Obsidian
-  theme have the everyday characters only.
+- ✅ **Roger, 2026-12-24:** split the web files so that a page downloads only the characters it uses, in sensible groups. The person using
+  them copies one folder and links one stylesheet, `arbux.css`.
+- 💡 **Claude, 2026-12-24:** the groups are listed in `tools/webfonts.py`. The everyday file has every common Latin letter, figures,
+  punctuation, the usual accents and a few signs such as → and ✓. **Symbols**, **Greek**, **Cyrillic**, **MoreSymbols** and
+  **MoreLetters** are separate. The everyday Sans file went from 188 KB to 113 KB. Vietnamese and Central European letters stay
+  in the everyday file, because a browser can't adjust the space between letters from two files (T and ế). For the same
+  reason Greek and Cyrillic letters no longer tuck in next to a full stop or comma on web pages. Every file with letters has the usual
+  accents, because a browser draws a letter and its accent from one file. The installable fonts hold everything in one file.
+  Single-weight web files and the Obsidian theme hold the first character set in one file, without MoreSymbols and MoreLetters.
 - ✅ **Roger:** in Obsidian, Arbux is **its own theme**, separate from the ThoughtKnot plug-in.
   Install steps are in `obsidian/README.md`. This replaces the plan in `thoughtknot-integration.md`.
 

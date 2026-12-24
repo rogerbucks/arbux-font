@@ -11,14 +11,14 @@ TTF); a font that fails stops the release. Output: build/release/
     python3 tools/build_release.py                 # pack
     python3 tools/build_release.py --tag v0.100    # pack, and check that the tag matches the fonts' version
 """
-import argparse, glob, os, shutil, sys, zipfile
+import argparse, glob, os, re, shutil, sys, zipfile
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 import build_var as bv
 from build_static import WEIGHTS, style_name
-from webfonts import PARTS, part
+from webfonts import GROUPS, PARTS, part, release_css
 
 ROOT, OUT = bv.ROOT, f"{bv.ROOT}/build/release"
 VERSION = f"{bv.VERSION:.3f}"
@@ -52,7 +52,8 @@ def check(path):
     """Problems with one font file, as a list of sentences."""
     f, base, bad = TTFont(path), os.path.basename(path), []
     name = f["name"].getDebugName
-    ps = base.replace("-Extra[", "[").replace("-Symbols[", "[").split("[")[0].rsplit(".", 1)[0]    # parts of the same font
+    ps = base.split("[")[0].rsplit(".", 1)[0]
+    ps = next((ps[:-len(p) - 1] for p in PARTS if "[" in base and ps.endswith("-" + p)), ps)      # parts of the same font
     if "[" in base and "-" not in ps:
         ps += "-Regular"
     family = {"ArbuxSans": "Arbux Sans", "ArbuxMono": "Arbux Mono", "ArbuxMicro": "Arbux Micro"}[ps.split("-")[0]]
@@ -93,6 +94,24 @@ def pack(kind, files, readme=None):
     print(f"release: {top}.zip, {len(files)} files, {os.path.getsize(f'{OUT}/{top}.zip') / 1e6:.1f} MB")
 
 
+WEB = """Arbux web fonts.
+
+To use them:
+  1. Copy this whole folder to your website and call it "arbux".
+  2. Link one stylesheet:   <link rel="stylesheet" href="arbux/arbux.css">
+  3. Use the fonts:         body {{ font-family: "Arbux Sans", sans-serif; }}
+                            code {{ font-family: "Arbux Mono", monospace; }}
+
+You don't need to pick files. Each font is stored in groups of characters, and a browser downloads only the groups a page uses.
+Keep the folders and file names as they are, so the stylesheet can find them.
+
+variable/  the fonts arbux.css uses, in every weight and size. The file without a group name has the everyday characters. The others:
+{groups}
+static/    one file per weight, without the rarer letters and symbols, for tools that can't use variable fonts.
+arbux-zoom.js  optional, for apps that zoom: it picks the letter design that suits the size on screen.
+"""
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", help="the release's git tag, which must be v<version>")
@@ -127,9 +146,13 @@ def main(argv=None):
         what="Single-weight OpenType fonts for design and print apps.",
         which="Install these or the TTF fonts, not both, because they share the same names.\n"
               "For everyday use on Windows choose the TTF fonts, which are sharper at small sizes."))
-    pack("WOFF2", web, "Web fonts. variable/ holds each font in three files: everyday characters, -Extra "
-                       "(phonetics, ancient Greek, historic letters) and -Symbols (arrows, maths, shapes, pictures).\n"
-                       "web/arbux.css in the repository loads the last two only when a page needs them. static/ has the everyday characters only.\n")
+    os.makedirs(f"{ROOT}/build/web", exist_ok=True)
+    open(f"{ROOT}/build/web/arbux.css", "w").write(release_css(f"{ROOT}/web/arbux.css"))
+    lost = [u for u in re.findall(r"url\('([^']+)'\)", open(f"{ROOT}/build/web/arbux.css").read()) if u not in {d for _, d in web}]
+    if lost:
+        sys.exit("arbux.css points at files that are not in the web download: " + ", ".join(lost))
+    web += [(f"{ROOT}/build/web/arbux.css", "arbux.css"), (f"{ROOT}/web/arbux-zoom.js", "arbux-zoom.js")]
+    pack("WOFF2", web, WEB.format(groups="\n".join(f"  -{n:<12} {what}" for n, what, *_ in GROUPS)))
     pack("sources", src)
     open(f"{OUT}/notes.md", "w").write(f"""An original font family built to be easy to read, on screens, in long text and at any zoom level.
 

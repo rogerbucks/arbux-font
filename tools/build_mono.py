@@ -200,7 +200,7 @@ def main(italic=False):
     size, info = slim.slim(unslimmed, RAW[italic], f"{bv.OUT}/masters/ArbuxMono{'-Italic' if italic else ''}-wght%d-opsz%d.ttf",
                            base + ".woff2", base + ".ttf")
     import webfonts
-    parts = webfonts.variable(base + ".ttf", base + ".woff2")      # everyday, Extra, Symbols
+    parts = webfonts.variable(base + ".ttf", base + ".woff2")      # the everyday file and one per group
     print("slim woff2:", os.path.basename(base), size // 1024, "KB, split into", " + ".join(str(n // 1024) for n in parts), "KB", info)
     print("mono:", base + ".ttf")
 
