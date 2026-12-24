@@ -107,7 +107,7 @@ def glyph(cs):
 def build(only=None):
     import build_var as bv
     import colour_kit as k
-    _start(); want = wanted()
+    _start()
     codes = [c for c in DRAW if only is None or c in only]
     with get_context("fork").Pool(min(4, os.cpu_count() or 1)) as pool:
         done = pool.map(draw, codes, chunksize=8)
@@ -127,7 +127,6 @@ def build(only=None):
     ligs = []
     for code, adv, mono, ls in done:
         n = name_of(code); glyphs[n] = glyph(mono); widths[n] = adv
-        toned = any(c == "skin" for _, c in ls) and [t for t in TONES if tone(code, t) in want]
         refs = [(store(cs, adv), c) for cs, c in ls]
         colr[n] = [(g, k.TEXT if c is None else k.NAMES.index(c)) for g, c in refs]
         if len(code) == 1:
@@ -135,10 +134,12 @@ def build(only=None):
             glyphs[n + ".text"] = glyph(mono); widths[n + ".text"] = adv
         else:
             ligs.append((code, n))
-        for i, t in enumerate(toned or [], 1):
-            m = f"{n}.tone{i}"; glyphs[m] = glyph(mono); widths[m] = adv
-            colr[m] = [(g, k.TEXT if c is None else k.NAMES.index(f"skin{i}" if c == "skin" else c)) for g, c in refs]
-            ligs.append((tone(code, t), m))
+        for seq, i, j in (toned().get(code, ()) if any(c in ("skin", "skinb") for _, c in ls) else ()):
+            m = f"{n}.tone{i}{j if j != i else ''}"
+            if m not in glyphs:
+                glyphs[m] = glyph(mono); widths[m] = adv
+                colr[m] = [(g, k.TEXT if c is None else k.NAMES.index({"skin": f"skin{i}", "skinb": f"skin{j}"}.get(c, c))) for g, c in refs]
+            ligs.append((seq, m))
     for code, _ in ligs:                         # every character of a sequence needs a glyph of its own
         for c in code:
             if c not in cmap:
@@ -166,9 +167,20 @@ def build(only=None):
     return fb.font, len(done), len([x for x in ligs if ".tone" in x[1]])
 
 
-def tone(code, t):
-    """A sequence with one skin tone: it goes after the first character."""
-    return (code[0], t, *code[1:])
+PAIRS = {"🫱‍🫲": "🤝", "🧑‍🐰‍🧑": "👯", "👨‍🐰‍👨": "👯‍♂", "👩‍🐰‍👩": "👯‍♀", "🧑‍🫯‍🧑": "🤼", "👨‍🫯‍👨": "🤼‍♂", "👩‍🫯‍👩": "🤼‍♀", "👩‍🤝‍👩": "👭",
+         "👩‍🤝‍👨": "👫", "👨‍🤝‍👨": "👬", "🧑‍❤‍💋‍🧑": "💏", "🧑‍❤‍🧑": "💑"}          # two people with a tone each: the emoji whose drawing they use
+
+
+@functools.lru_cache(None)
+def toned():
+    """Skin-tone sequences by the emoji they belong to: {emoji: [(sequence, first tone, second tone)]}."""
+    pairs = {tuple(map(ord, a)): tuple(map(ord, b)) for a, b in PAIRS.items()}; out = {}
+    for seq in wanted():
+        t = [TONES.index(c) + 1 for c in seq if c in TONES]
+        if t:
+            base = tuple(c for c in seq if c not in TONES)
+            out.setdefault(pairs.get(base, base) if len(t) == 2 else base, []).append((seq, t[0], t[-1]))
+    return out
 
 
 def main(sheet=False):

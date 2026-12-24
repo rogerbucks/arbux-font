@@ -4,7 +4,8 @@ An emoji is a list of parts, back to front, drawn round (0, 0) in a box of about
     body(area, "red")     a coloured shape with a rim in the text colour, so it stays clear on light and dark
     on(area, "ink")       a flat detail on top of a body, no rim. Dark details use "ink", never the text colour
     text(area)            lines in the text colour, for parts that stand free of any body
-Register one with e("🔒", lambda: [...]). A "skin" colour gives the emoji its five skin tones.
+Register one with e("🔒", lambda: [...]). "skin" (and "skinb" for a second person) gives the emoji its
+five skin tones.
 The one-colour version that apps without colour support show is worked out from the same parts (one_colour).
 """
 import math
@@ -16,10 +17,11 @@ PAL = dict(red="D23B30", orange="D9731F", yellow="FFC83D", green="1F8F55", blue=
            grey="7F8A96", ink="15181C", white="FFFFFF", pale="DCE6EF", pink="E0609A", lime="8CC152", sky="8CC8F0", tan="E2B77E",
            dark="4A535E", rose="F7B4C4", cream="FFF0CF", teal="1E8E96", wine="8C2A3C", gold="E0A21B", navy="2B4A86",
            forest="1C6B41", peach="F2A65E", lilac="C9B2EA", mint="A9DDC0",
-           skin="FFC83D", skin1="F7D9BC", skin2="E8BC93", skin3="C98F62", skin4="A86B43", skin5="8A5536")
+           skin="FFC83D", skin1="F7D9BC", skin2="E8BC93", skin3="C98F62", skin4="A86B43", skin5="8A5536",
+           hair="5A3826", skinb="FFC83D")
 NAMES = list(PAL)                             # the order is the font's palette: only add at the end
 TEXT = 0xFFFF
-LIGHT = {"white", "yellow", "pale", "sky", "tan", "rose", "cream", "peach", "lilac", "mint", "lime", "skin", "gold"}
+LIGHT = {"white", "yellow", "pale", "sky", "tan", "rose", "cream", "peach", "lilac", "mint", "lime", "skin", "skinb", "gold"}
 RIM = 42                                      # outline width: two thirds of a pixel in 16px text
 MID = 350                                     # height of the middle of an emoji: half the capitals
 ADVANCE = 760
@@ -53,6 +55,8 @@ moved = lambda parts, dx, dy=0: change(parts, lambda a: a.move(dx, dy))
 turned = lambda parts, deg, cx=0, cy=0: change(parts, lambda a: a.rot(deg, cx, cy))
 mirrored = lambda parts: change(parts, lambda a: a.mirror())
 sized = lambda parts, k, dx=0, dy=0: change(parts, lambda a: a.scale(k).move(dx, dy))   # rims keep their width
+mini = lambda parts, k, dx=0, dy=0: [(p[0], p[1].scale(k).move(dx, dy), p[2], max(20, p[3] * k)) if p[0] == "body" else (p[0], p[1].scale(k).move(dx, dy), *p[2:])
+                                    for p in flat_list(parts)]                    # rims get thinner too
 recolour = lambda parts, **to: [(p[0], p[1], to.get(p[2], p[2]), *p[3:]) if len(p) > 2 else p for p in flat_list(parts)]
 
 
