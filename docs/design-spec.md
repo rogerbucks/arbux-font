@@ -123,7 +123,9 @@ small print values. None of them has been tested with readers. Sizes are at 100%
   checkboxes and warnings. Later additions include Vietnamese and more Cyrillic languages.
 - ✅ **Roger:** every character ThoughtKnot needs, listed in `thoughtknot-characters.md`.
 - ✅ **Roger, 2026-12-23:** cover all of Unicode for Latin, Greek, Cyrillic and symbols, about 7,600 characters, all drawn as
-  Arbux originals ("I want them all done"). Other scripts, such as Chinese, Arabic and Hindi, are left to the device.
+  Arbux originals ("I want them all done").
+- ✅ **Roger, 2026-12-24:** add overseas scripts too, all drawn as Arbux originals. Each is a labelled preview, outside the main
+  fonts, until native readers approve it. Hebrew is first. Checks and status: `overseas-scripts.md`.
 - **Batch 1, 2026-12-23:** 2,894 characters in Sans and Mono, up from 1,110. New: the rest of Latin Extended-B and C, the
   International Phonetic Alphabet, combining accents that sit on any letter, ancient Greek with all its accents, Coptic, old and
   minority Cyrillic, Roman numerals, punctuation, currency, every arrow and maths operator, box drawing, blocks and braille.
@@ -177,7 +179,7 @@ design to save space (✅ Roger).
 ## 9. What Arbux won't do
 
 - 🚫 **Colour emoji.** The device supplies them. (✅ Roger chose one-colour symbols instead)
-- 🚫 **Arabic, Hebrew, Hindi, Chinese, Japanese, Korean and other scripts.** The device's fonts take over. (✅ Roger, 2026-12-23)
+- 🚫 **Borrowed letters.** Overseas scripts are drawn as originals or left to the device's fonts. (✅ Roger, 2026-12-24)
 - 🚫 **Trade clear letters for style or smaller files.** (💡 Claude, follows from section 2)
 
 ## 10. Checks before each release

@@ -1,0 +1,159 @@
+"""Build one overseas script as its own preview font: Sans, variable weight and optical size, same masters as Arbux Sans.
+
+    python3 tools/build_script.py hebrew      # build/scripts/ArbuxHebrewPreview[opsz,wght].ttf and .woff2
+
+A preview stays out of fonts/, web/arbux.css and the releases until native readers approve it (docs/overseas-scripts.md).
+A script module (tools/script_<name>.py) gives LETTERS, MARKS, COMPOSED, anchors() and height().
+"""
+import importlib, os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from fontTools.fontBuilder import FontBuilder
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
+from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, SourceDescriptor, InstanceDescriptor
+from fontTools import varLib
+import build_var as bv
+import varstroke as vs
+from build_weights_demo import AIRYK
+from glyphs import P
+from spacing import optical_sidebearings, auto_kern
+
+OUT = f"{bv.ROOT}/build/scripts"
+TAGS = {"hebrew": "hebr"}
+RTL = {"hebrew"}
+SPACE = 0.92               # word space in n-widths, as in Arbux Sans
+
+
+def params(wght, opsz):
+    wp = bv.weight_params(bv.WGHT[wght])
+    if "xh" in bv.OPSZ[opsz]:
+        wp["xh"] = bv.OPSZ[opsz]["xh"] + (wp["xh"] - AIRYK["xh"])
+    return P(**dict(AIRYK, **dict(bv.OPSZ[opsz], **wp), W=bv.WGHT[wght] + bv.WADD[opsz]))
+
+
+def outline(mod, name, st, p, wght, opsz):
+    R = (bv.CORNER_W if wght > 400 else bv.WGHT[400]) + bv.WADD[opsz]
+    return vs.planned((mod.__name__, name), st, p.W, regular=R)
+
+
+def reference(mod, wght):
+    """Spacing and kerning at the Text size: {letter: (advance, left side, ink width)}, {(left, right): kern}."""
+    p = params(wght, 16); T = mod.height(p); met, shapes = {}, {}
+    for n, (u, fn) in mod.LETTERS.items():
+        if n in mod.COMPOSED:
+            continue
+        pp = vs.union(outline(mod, n, fn(p)[0], p, wght, 16)); x0, _, x1, _ = pp.bounds
+        l, r = (max(v, p.sb * 0.45) for v in optical_sidebearings(pp, (0, T), p.sb * 1.18, 0.16 * T))
+        met[n] = (round(l + x1 - x0 + r), round(l), x1 - x0); shapes[n] = (pp, round(l - x0), met[n][0])
+    kern = auto_kern(shapes, p, [n for n, (u, _) in mod.LETTERS.items() if 0x5D0 <= u <= 0x5EA], factor=0.5, minimum=12)
+    return met, {k: v for k, v in kern.items() if k[0] in shapes and k[1] in shapes}      # auto_kern adds Arbux Sans's own pairs
+
+
+def mark_code(mod, at, box, p):
+    """GPOS: marks on letters, and a second mark beside the first (to its left in right-to-left text)."""
+    gap = round(p.xh * 0.075); L = []
+    pt = lambda x, y: f"<anchor {round(x)} {round(y)}>"
+    cls = {}
+    for n, (_, c, _) in mod.MARKS.items():
+        cls.setdefault(c, []).append(n); L.append(f"markClass {n} {pt(0, 0)} @{c};")
+    side = {"bot": "bot", "botr": "bot", "top": "top", "topl": "top", "topr": "top", "hol": "top", "shin": "top", "sin": "top"}
+    for n, (_, c, _) in mod.MARKS.items():
+        if c in side:
+            L.append(f"markClass {n} {pt(box[n][2] + gap, 0)} @{side[c]}_beside;")
+    L.append("feature mark {\n lookup MARKS {")
+    for n, a in at.items():
+        L.append(f"  pos base {n} " + " ".join(f"{pt(*a[c])} mark @{c}" for c in cls) + ";")
+    L.append(" } MARKS;\n} mark;\nfeature mkmk {")
+    for s in ("bot", "top"):
+        names = [n for n, (_, c, _) in mod.MARKS.items() if side.get(c) == s]
+        L.append(f" lookup BESIDE_{s} {{\n  lookupflag MarkAttachmentType [{' '.join(names)}];")
+        L += [f"  pos mark {n} {pt(box[n][0], 0)} mark @{s}_beside;" for n in names]
+        L.append(f" }} BESIDE_{s};")
+    return "\n".join(L + ["} mkmk;"]) + "\n"
+
+
+def master(script, mod, wght, opsz, ref, pairs, raw):
+    p = params(wght, opsz); met, kerns = ref
+    tight = round(bv.TIGHTEN * 1000) if opsz in (16, 72) else 0
+    adv_tight = tight + (round(bv.LARGE_TIGHTEN * 1000) if opsz == 72 else 0)
+    glyphs, metrics, cmap, dxs, at, box = {}, {}, {0x20: "space"}, {}, {}, {}
+    nd = TTGlyphPen(None)
+    for x0, y0, x1, y1 in [(50, 0, 450, 700), (100, 50, 400, 650)]:
+        nd.moveTo((x0, y0)); nd.lineTo((x0, y1)); nd.lineTo((x1, y1)); nd.lineTo((x1, y0)); nd.closePath()
+    glyphs[".notdef"] = nd.glyph(); metrics[".notdef"] = (500, 50)
+    glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (int(params(wght, 16).nw * SPACE) - adv_tight, 0)
+    raw[(wght, opsz)] = {}
+
+    def add(n, st, dx, adv):
+        cs = outline(mod, n, st, p, wght, opsz); pen = TTGlyphPen(None); vs.draw(cs, pen, dx=dx, nd=5)
+        raw[(wght, opsz)][n] = (list(pen.points), list(pen.endPts), list(pen.types))
+        g = pen.glyph(); g.flags[0] |= 0x40; glyphs[n] = g; metrics[n] = (adv, 0)
+
+    for n in sorted(mod.LETTERS, key=lambda n: n in mod.COMPOSED):
+        u, fn = mod.LETTERS[n]; st, given = fn(p)
+        base = mod.COMPOSED.get(n, n); adv, lsb, w = met[base]
+        if n == base:
+            x0, _, x1, _ = vs.bounds(outline(mod, n, st, p, wght, opsz))
+            dxs[n] = lsb - (x1 - x0 - w) / 2 - tight / 2 - x0
+        add(n, st, dxs[base], adv - adv_tight); cmap[u] = n
+        at[n] = {c: (x + dxs[base], y) for c, (x, y) in mod.anchors(n, p, mod.LETTERS[base][1](p)[0], given).items()}
+    for n, (u, c, fn) in mod.MARKS.items():
+        st = fn(p); box[n] = vs.bounds(outline(mod, n, st, p, wght, opsz)); add(n, st, 0, 0); cmap[u] = n
+    fb = FontBuilder(1000, isTTF=True)
+    fb.setupGlyphOrder([".notdef", "space", *sorted(mod.LETTERS), *sorted(mod.MARKS)])
+    fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs)
+    for n, g in glyphs.items():
+        g.recalcBounds(fb.font["glyf"])
+        if g.numberOfContours:
+            metrics[n] = (metrics[n][0], g.xMin)
+    fb.setupHorizontalMetrics(metrics); fb.setupHorizontalHeader(ascent=950, descent=-250)
+    fb.setupNameTable({"familyName": family(script), "styleName": "Regular",
+                       "copyright": "Copyright 2026 The Arbux Font Project Authors (https://github.com/rogerbucks/arbux-font)",
+                       "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+                       "licenseInfoURL": "https://openfontlicense.org"})
+    fb.setupOS2(version=4, sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
+                sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0xC0)
+    fb.setupPost()
+    fea = f"languagesystem DFLT dflt;\nlanguagesystem {TAGS[script]} dflt;\n" + getattr(mod, "FEATURES", "")
+    fea += "table GDEF { GlyphClassDef [%s], , [%s], ; } GDEF;\n" % (" ".join(sorted(mod.LETTERS)), " ".join(sorted(mod.MARKS)))
+    fea += "feature kern {\n lookup KERN {\n  lookupflag IgnoreMarks;\n"
+    for l, r in pairs:                                      # right to left: the letter read first stands on the right
+        v = kerns.get((l, r), 0)
+        fea += f"  pos {r} {l} <{v} 0 {v} 0>;\n" if script in RTL else f"  pos {l} {r} {v};\n"
+    fea += " } KERN;\n} kern;\n" + mark_code(mod, at, box, p)
+    addOpenTypeFeaturesFromString(fb.font, fea); fb.setupHead(unitsPerEm=1000)
+    path = f"{OUT}/masters/{script}-wght{wght}-opsz{opsz}.ttf"
+    os.makedirs(os.path.dirname(path), exist_ok=True); fb.save(path)
+    return path
+
+
+def family(script):
+    return f"Arbux {script.title()} Preview"
+
+
+def main(script):
+    import slim
+    mod = importlib.import_module(f"script_{script}")
+    refs = {w: reference(mod, w) for w in bv.WGHT}
+    pairs = sorted(set().union(*(k for _, k in refs.values())))
+    raw, ds = {}, DesignSpaceDocument()
+    for tag, name, lo, df, hi in [("wght", "Weight", 200, 400, 800), ("opsz", "Optical size", 5, 16, 72)]:
+        a = AxisDescriptor(); a.tag, a.name, a.minimum, a.default, a.maximum = tag, name, lo, df, hi; ds.addAxis(a)
+    for w in bv.WGHT:
+        for o in bv.OPSZ:
+            s = SourceDescriptor(); s.path = master(script, mod, w, o, refs[w], pairs, raw)
+            s.location = {"Weight": w, "Optical size": o}; ds.addSource(s)
+    for w, sty in ((200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")):
+        i = InstanceDescriptor(); i.familyName, i.styleName, i.location = family(script), sty, {"Weight": w, "Optical size": 16}; ds.addInstance(i)
+    vf, _, _ = varLib.build(ds)
+    bv.add_avar(vf); bv.add_stat(vf, False); bv.finalize(vf, family(script), "Regular")
+    base = f"{OUT}/{family(script).replace(' ', '')}[opsz,wght]"
+    os.makedirs(f"{OUT}/unslimmed", exist_ok=True)
+    un = f"{OUT}/unslimmed/{os.path.basename(base)}.ttf"; vf.save(un)
+    size, info = slim.slim(un, raw, f"{OUT}/masters/{script}-wght%d-opsz%d.ttf", base + ".woff2", base + ".ttf")
+    print(f"{family(script)}: {len(vf.getBestCmap())} characters, {len(pairs)} kerning pairs, WOFF2 {size / 1024:.1f} KB", info)
+    return base + ".ttf"
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
