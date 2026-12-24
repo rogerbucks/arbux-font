@@ -20,7 +20,7 @@ import features
 from extras import WSCALE, wscale
 import build_var as bv
 import more_marks as mm
-from more_grid import GRID, UPRIGHT
+from more_grid import FIXED, GRID, UPRIGHT
 from more_letters import NEW
 from solid import Cut
 import varstroke as vs
@@ -77,7 +77,16 @@ def line_room(name, st, W):
         W = 0
     elif name.split(".")[0] in NEW:
         W *= wscale(name, W, mono=True)
-    return CELL * (1 - 2 * MIN_SIDE) - W
+    return room_for(name) - W
+
+
+def cells(name):
+    """Width of a glyph: one cell, or two for a full-width character."""
+    return round(CELL * 2 * FIXED[name][0]) if name in FIXED else CELL
+
+
+def room_for(name):
+    return cells(name) - 2 * MIN_SIDE * CELL
 
 
 def master(wght, opsz, italic=False):
@@ -104,7 +113,7 @@ def master(wght, opsz, italic=False):
         sw = W
         placed = name in GRID or name in mm.MARKS
         room = line_room(name, st, W)
-        if x1 - x0 > room and not placed:
+        if x1 - x0 > room and not placed and FIXED.get(name, (1, 0.5))[1] is not None:
             f = room / (x1 - x0)
             st = squeeze(st, f, x0)
             # A squeezed glyph keeps its stroke, so its gaps shrink; above Regular, the added weight shrinks with
@@ -115,7 +124,7 @@ def master(wght, opsz, italic=False):
                 sw = base + (W - base) * q
                 st = [Dot(d.x, d.y, d.r * sw / W) if isinstance(d, Dot) else d for d in st]   # dots slim with it
         if name in takes_accents:
-            anchors[name] = bv.anchor(st, p)
+            anchors[name] = bv.anchor(st, p, name)
         lean = italic and name not in GRID and name not in UPRIGHT
         if lean:
             st = bv.slant(st, p)
@@ -123,7 +132,8 @@ def master(wght, opsz, italic=False):
         cs = vs.planned(("mono", italic, name), st, sw * wscale(name, sw, mono=True),
                         regular=R * wscale(name, R, mono=True), slant=bv.SLANT if lean else 0)
         bx0, by0, bx1, by1 = vs.bounds(cs)
-        dx = (CELL - (bx1 - bx0)) / 2 - bx0
+        side = FIXED.get(name, (1, 0.5))[1]
+        dx = cells(name) / 2 if side is None else cells(name) * side - (bx1 - bx0) / 2 - bx0
         if name in GRID:
             dx = 0
         elif name in mm.MARKS:
@@ -135,12 +145,12 @@ def master(wght, opsz, italic=False):
         RAW.setdefault(italic, {}).setdefault((wght, opsz), {})[name] = (list(pen.points), list(pen.endPts), list(pen.types))
         g = pen.glyph(); g.flags[0] |= 0x40
         glyphs[name] = g
-        metrics[name] = (0 if name in mm.MARKS else CELL, round(bx0 + dx))
+        metrics[name] = (0 if name in mm.MARKS else cells(name), round(bx0 + dx))
         if uni is not None:
             cmap[uni] = name
     for name, (uni, wf) in features.SPACES.items():
         glyphs[name] = TTGlyphPen(None).glyph()
-        metrics[name] = (0 if name in features.ZERO_WIDTH else CELL, 0)
+        metrics[name] = (0 if name in features.ZERO_WIDTH else 2 * CELL if uni == 0x3000 else CELL, 0)
         cmap[uni] = name
     fb = FontBuilder(1000, isTTF=True)
     fb.setupGlyphOrder(GLYPH_ORDER)
@@ -162,7 +172,7 @@ def master(wght, opsz, italic=False):
     fb.font["OS/2"].panose.bProportion = 9      # monospaced
     fb.setupPost(isFixedPitch=1, italicAngle=-bv.SLANT if italic else 0)
     fb.setupHead(unitsPerEm=1000, macStyle=2 if italic else 0)
-    fea = features.gsub_fea(GLYPH_ORDER, mono=True) + mm.ccmp_fea(GLYPH_ORDER)
+    fea = features.gsub_fea(GLYPH_ORDER, mono=True) + mm.ccmp_fea(GLYPH_ORDER) + mm.note_fea(GLYPH_ORDER)
     fea += mm.mark_fea(anchors, mark_box, p, mm.default_dx("", CELL), bv.slant_x(p) if italic else lambda x, y: x)
     addOpenTypeFeaturesFromString(fb.font, fea)
     FEA[(italic, wght, opsz)] = fea
@@ -200,7 +210,7 @@ def main(italic=False):
     size, info = slim.slim(unslimmed, RAW[italic], f"{bv.OUT}/masters/ArbuxMono{'-Italic' if italic else ''}-wght%d-opsz%d.ttf",
                            base + ".woff2", base + ".ttf")
     import webfonts
-    parts = webfonts.variable(base + ".ttf", base + ".woff2")      # everyday, Extra, Symbols
+    parts = webfonts.variable(base + ".ttf", base + ".woff2")      # the everyday file and one per group
     print("slim woff2:", os.path.basename(base), size // 1024, "KB, split into", " + ".join(str(n // 1024) for n in parts), "KB", info)
     print("mono:", base + ".ttf")
 

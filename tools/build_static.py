@@ -199,7 +199,7 @@ def instance(fam, italic, wv, wn, win):
     f = TTFont(out)
     f["head"].flags |= 1 << 3          # hinted: force integer ppem (Font Bakery integer_ppem_if_hinted)
     f.save(out)
-    webfonts.write(out, out.replace(".ttf", ".woff2"), webfonts.split(f)[0])      # everyday characters only
+    webfonts.write(out, out.replace(".ttf", ".woff2"), webfonts.first(f))      # the first character set
     print("static:", os.path.basename(out), flush=True)
     return out
 

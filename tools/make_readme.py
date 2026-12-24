@@ -10,7 +10,8 @@ tools/build_all.py runs this on every full build.
 import io, os, sys
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
-from webfonts import PARTS, part
+from itertools import groupby
+from webfonts import PARTS, parts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = f"{ROOT}/docs/readme"
@@ -29,10 +30,17 @@ def path_of(key):
 
 def load():
     for key in FILES:
-        f = FONTS[key] = TTFont(path_of(key))
-        f.flavor = None
-        b = io.BytesIO(); f.save(b)
-        FACES[key] = hb.Face(b.getvalue())
+        for name, path in [("", path_of(key)), *parts(path_of(key))]:       # the web files of one font, everyday characters first
+            f = FONTS[key, name] = TTFont(path)
+            f.flavor = None
+            b = io.BytesIO(); f.save(b)
+            FACES[key, name] = hb.Face(b.getvalue())
+
+
+def file_with(font, char):
+    """The web file that has a character, as a browser would pick it."""
+    name = next((n for n in ("", *PARTS) if (font, n) in FONTS and ord(char) in FONTS[font, n].getBestCmap()), None)
+    return name if name is not None else sys.exit(f"the {font} font lacks {char!r}")
 
 
 class Picture:
@@ -56,19 +64,18 @@ class Picture:
     def text(self, x, y, size, s, font="sans", wght=400, opsz=None, colour="ink", anchor="start", **features):
         """One line of text with its baseline at y. The optical size follows the text size unless given. Returns its width."""
         opsz = min(72, max(5, size)) if opsz is None else opsz
-        f = hb.Font(FACES[font]); f.set_variations({"wght": wght, "opsz": opsz})
-        buf = hb.Buffer(); buf.add_str(s); buf.guess_segment_properties()
-        hb.shape(f, buf, features)
-        if any(i.codepoint == 0 for i in buf.glyph_infos):
-            sys.exit(f"the {font} font lacks a character in {s!r}")
-        k = size / FACES[font].upem
-        width = sum(p.x_advance for p in buf.glyph_positions) * k
         pen, uses = 0, []
-        for i, p in zip(buf.glyph_infos, buf.glyph_positions):
-            gid, d = self.outline(f, (font, wght, opsz, i.codepoint))
-            if d:
-                uses.append(f'<use href="#{gid}" x="{round(pen + p.x_offset, 1):g}" y="{round(p.y_offset, 1):g}"/>')
-            pen += p.x_advance
+        for name, run in groupby(s, lambda c: file_with(font, c)):
+            f = hb.Font(FACES[font, name]); f.set_variations({"wght": wght, "opsz": opsz})
+            buf = hb.Buffer(); buf.add_str("".join(run)); buf.guess_segment_properties()
+            hb.shape(f, buf, features)
+            for i, p in zip(buf.glyph_infos, buf.glyph_positions):
+                gid, d = self.outline(f, (font, name, wght, opsz, i.codepoint))
+                if d:
+                    uses.append(f'<use href="#{gid}" x="{round(pen + p.x_offset, 1):g}" y="{round(p.y_offset, 1):g}"/>')
+                pen += p.x_advance
+        k = size / 1000
+        width = pen * k
         x -= {"start": 0, "middle": width / 2, "end": width}[anchor]
         self.body.append(f'<g fill="{self.c[colour]}" transform="translate({x:.1f} {y:.1f}) scale({k:.5f} {-k:.5f})">'
                          + "".join(uses) + "</g>")
@@ -153,15 +160,15 @@ PICTURES = [hero, clear, weights, sizes, languages, mono]
 
 
 def characters():
-    """Characters in Arbux Sans: its three web files together."""
-    return len(set(FONTS["sans"].getBestCmap()).union(*(TTFont(part(path_of("sans"), n)).getBestCmap() for n in PARTS)))
+    """Characters in Arbux Sans: all its web files together."""
+    return len(set().union(*(FONTS["sans", n].getBestCmap() for n in ("", *PARTS))))
 
 
 def facts():
     sizes = " · ".join(f"{n} {round(os.path.getsize(path_of(k)) / 1024)} KB" for k, n in
                        [("sans", "Sans"), ("italic", "Sans Italic"), ("mono", "Mono"), ("monoitalic", "Mono Italic")])
     return (f"| Version | Characters | Weights | Web font sizes |\n|---|---|---|---|\n"
-            f"| {FONTS['sans']['head'].fontRevision:.3f} | {characters():,} | 200 to 800, plus italics | {sizes} |\n")
+            f"| {FONTS['sans', '']['head'].fontRevision:.3f} | {characters():,} | 200 to 800, plus italics | {sizes} |\n")
 
 
 def outputs():

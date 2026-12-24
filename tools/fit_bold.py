@@ -117,7 +117,7 @@ def fit(job):
 
 
 def main():
-    names = [n for n in g.G if n.split(".")[0] in ml.NEW and n not in mg.GRID]
+    names = [n for n in g.G if n.split(".")[0] in ml.NEW and n not in mg.GRID and n not in mg.FIXED]
     with Pool() as pool:
         res = pool.map(fit, [(n, m) for n in names for m in (False, True)], chunksize=20)
     out = {"sans": {}, "mono": {}}

@@ -1,43 +1,97 @@
-"""Split each web font (WOFF2) in three, so everyday pages stay as light as before the wide Unicode coverage.
+"""Split each web font (WOFF2) into groups of characters, so a page downloads only the groups it uses.
 
-  ArbuxSans[opsz,wght].woff2         everyday characters: the first character set plus the usual combining accents
-  ArbuxSans-Extra[opsz,wght].woff2   the rest of the letters and accents (phonetics, ancient Greek, historic Latin and Cyrillic)
-  ArbuxSans-Symbols[opsz,wght].woff2 the rest of the symbols (arrows, maths and its alphabets, box drawing, shapes, pictures ...)
+  ArbuxSans[opsz,wght].woff2               everyday: Latin letters, figures, punctuation, the usual accents, a few arrows and signs
+  ArbuxSans-<group>[opsz,wght].woff2       one file for each entry of GROUPS below
 
-web/arbux.css gives the Extra and Symbols files a unicode-range, so a browser fetches one only when a page uses it. Those
-faces come last there, so they win when two files could draw a character: ῇ and ≰ then use their own drawing, not separate parts.
-The installable fonts (TTF, OTF) are never split. The single-weight WOFF2 files hold the everyday characters only.
+web/arbux.css gives every group a unicode-range, so a browser fetches it only when a page uses one of its characters. Those
+faces come after the everyday one, so they win when two files could draw a character: ῇ and ≰ then use their own drawing,
+not separate parts.
+
+To add characters: draw them, then add a line to GROUPS and its size limits to tools/qa_optimise.py. The rest (arbux.css, the release
+downloads, the test page, the checks) follows GROUPS. A script that has no italic also goes in UPRIGHT_ONLY.
+
+Keep letters that stand next to each other in one group: a browser can't kern across two files. That is why Vietnamese and
+Central European letters stay with the everyday ones (T and ế, V and ő). The price for Greek and Cyrillic is that their
+letters no longer tuck in next to a full stop, comma or quotation mark.
+
+The installable fonts (TTF, OTF) are never split. The single-weight WOFF2 files and the Obsidian theme hold FIRST in one file.
 """
 import io
 from itertools import product
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
-# A browser draws a letter and its accents from one file, or falls back to another font. So every accent is in the Extra file,
-# next to the phonetic, Greek and old Cyrillic letters, and the ones used on everyday letters are in the everyday file too:
-# the accents of living languages, then the phonetic ones (t͡s, t̪, n̩).
+# A browser draws a letter and its accents from one file, or falls back to another font. So the usual accents are in every
+# file with letters: the accents of living languages, then the phonetic ones (t͡s, t̪, n̩). MoreLetters has all of them.
 MARKS = {*range(0x300, 0x363), *range(0x483, 0x488)}
 EVERYDAY_MARKS = {*range(0x300, 0x316), 0x31B, *range(0x323, 0x329), 0x32D, 0x32E, 0x330, 0x331, 0x335, 0x338, 0x342, 0x345,
                   *range(0x318, 0x31B), *range(0x31C, 0x321), 0x329, 0x32A, 0x32C, 0x32F, 0x334, *range(0x339, 0x33E), 0x35C, 0x361}
 
 
-PARTS = ("Extra", "Symbols")          # the files next to the everyday one
-SYMBOLS = [(0x2010, 0x2070), (0x20A0, 0x2150), (0x2190, 0x2C00), (0x2E00, 0x2E80), (0x3000, 0x3040), (0x10140, 0x101B0), (0x1D200, 0x1D250), (0x1D400, 0x1D800), (0x1F000, 0x1FC00)]
+def between(*spans):
+    return {u for a, b in spans for u in range(a, b)}
+
+
+SYMBOLS = between((0x2010, 0x2070), (0x20A0, 0x2150), (0x2190, 0x2C00), (0x2E00, 0x2E80), (0x3000, 0x3040), (0x10140, 0x101B0),
+                  (0x1D200, 0x1D250), (0x1D400, 0x1D800), (0x1F000, 0x1FC00))
+EVERYDAY_SYMBOLS = set(map(ord, "™−←↑→↓✓≤≥≈≠"))          # so common that they should not cost a page a second file
+GREEK = between((0x370, 0x3E2), (0x3F0, 0x400), (0x1F00, 0x2000))
+CYRILLIC = between((0x400, 0x530))
+
+# name, what is in it, its age and its characters: a set, or None for all the rest. The first match wins.
+# "early" groups are part of the first character set and "late" ones of the wide Unicode coverage. An "own" group is a subject
+# or a script by itself: it takes all of its characters.
+GROUPS = [
+    ("Music", "modern, old, chant and Kievan musical notation", "own", between((0x1D100, 0x1D1EB))),
+    ("Tiles", "mahjong tiles and dominoes", "own", between((0x1F000, 0x1F094))),
+    ("Alchemy", "alchemical signs", "own", between((0x1F700, 0x1F780))),
+    ("FullWidth", "full-width letters, figures and punctuation", "own", between((0x3000, 0x3001), (0xFF01, 0xFFF0))),
+    ("Symbols", "arrows, ticks, stars, circled numbers, fractions and maths signs", "early", between((0x2100, 0x2C00)) - EVERYDAY_SYMBOLS),
+    ("Greek", "modern Greek letters", "early", GREEK),
+    ("Cyrillic", "modern Cyrillic letters", "early", CYRILLIC),
+    ("MoreSymbols", "rarer arrows, maths and its alphabets, box drawing, shapes and pictures", "late", SYMBOLS),
+    ("MoreLetters", "phonetics, ancient Greek, historic Latin and Cyrillic, and every accent", "late", None),
+]
+PARTS = [g[0] for g in GROUPS]
+FIRST = ["", *(g[0] for g in GROUPS if g[2] == "early")]       # together: the first character set
+LETTERS = {"Greek", "Cyrillic"}                                # groups that also carry the usual accents
+UPRIGHT_ONLY = set()                                           # groups with no italic: italic text shows them upright
 
 
 def part(woff2, name):
-    """Path of the Extra or Symbols file that goes with an everyday web file."""
-    return woff2.replace("[", f"-{name}[")
+    """Path of a group's file, next to the everyday web file."""
+    return woff2.replace("[", f"-{name}[") if name else woff2
+
+
+def parts(woff2):
+    """The group files that go with an everyday web file, as (group, path)."""
+    return [(name, part(woff2, name)) for name in PARTS if not ("-Italic" in woff2 and name in UPRIGHT_ONLY)]
 
 
 def split(font):
-    """Code points of a font's three web files: everyday, Extra, Symbols."""
+    """Code points of each web file: "" is the everyday file, the rest are GROUPS."""
     from glyphs import G
     from more_letters import NEW, SHARE
-    late = {u for n, (u, _) in G.items() if u is not None and n in NEW} | set(SHARE)
     have = set(font.getBestCmap())
-    symbol = {u for a, b in SYMBOLS for u in range(a, b)}
-    return have - (late - EVERYDAY_MARKS), have & (late - symbol | MARKS), have & late & symbol
+    late = {u for n, (u, _) in G.items() if u is not None and n in NEW} | set(SHARE)
+    left = {"early": have - (late - EVERYDAY_MARKS), "late": have & late}
+    out = {name: have & chars for name, _, age, chars in GROUPS if age == "own"}
+    left = {age: codes.difference(*out.values()) for age, codes in left.items()}
+    for name, _, age, chars in GROUPS:
+        if age == "own":
+            continue
+        out[name] = set(left[age]) if chars is None else left[age] & chars
+        left[age] -= out[name]
+    out["MoreLetters"] |= have & MARKS
+    for name in LETTERS:
+        out[name] |= have & EVERYDAY_MARKS
+    return {"": left["early"], **out}
+
+
+def first(font):
+    """The first character set, for files that hold everything in one: single weights and Obsidian."""
+    groups = split(font)
+    return set().union(*(groups[n] for n in FIRST))
 
 
 def write(src, out, codes):
@@ -55,21 +109,28 @@ def write(src, out, codes):
 
 
 def variable(ttf, woff2):
-    """The three web files from a finished (slimmed) variable TTF."""
-    codes = split(TTFont(ttf))
-    return [write(ttf, out, c) for out, c in zip((woff2, *(part(woff2, n) for n in PARTS)), codes)]
+    """Write every web file of a finished (slimmed) variable TTF. Returns their sizes."""
+    groups = split(TTFont(ttf))
+    return [write(ttf, path, groups[name]) for name, path in [("", woff2), *parts(woff2)]]
 
 
 def css(path, font):
-    """Rewrite the Extra and Symbols faces in web/arbux.css, between its markers."""
+    """Rewrite the group faces in web/arbux.css, between its markers."""
     text = open(path).read()
-    a, b = "/* extra:start (written by tools/webfonts.py) */\n", "/* extra:end */"
+    a, b = "/* groups:start (written by tools/webfonts.py) */\n", "/* groups:end */"
+    groups = split(font)
     faces = []
-    for fam, style, (file, codes) in product(("Sans", "Mono"), ("normal", "italic"), zip(PARTS, split(font)[1:])):
-        name = f"Arbux{fam}{'-Italic' if style == 'italic' else ''}-{file}[opsz,wght].woff2"
-        faces.append(f"@font-face {{\n  font-family: 'Arbux {fam}';\n  src: url('../fonts/variable/{name}') format('woff2-variations');\n"
-                     f"  font-weight: 200 800;\n  font-style: {style};\n  font-display: swap;\n  unicode-range: {unicode_range(codes)};\n}}\n")
+    for fam, style, name in product(("Sans", "Mono"), ("normal", "italic"), PARTS):
+        lean = "-Italic" if style == "italic" and name not in UPRIGHT_ONLY else ""
+        file = part(f"Arbux{fam}{lean}[opsz,wght].woff2", name)
+        faces.append(f"@font-face {{\n  font-family: 'Arbux {fam}';\n  src: url('../fonts/variable/{file}') format('woff2-variations');\n"
+                     f"  font-weight: 200 800;\n  font-style: {style};\n  font-display: swap;\n  unicode-range: {unicode_range(groups[name])};\n}}\n")
     open(path, "w").write(text.split(a)[0] + a + "".join(faces) + b + text.split(b, 1)[1])
+
+
+def release_css(path):
+    """arbux.css for the release download, where it sits next to the variable and static folders."""
+    return open(path).read().replace("url('../fonts/", "url('")
 
 
 def unicode_range(codes):
