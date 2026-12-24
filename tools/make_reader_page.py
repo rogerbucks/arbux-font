@@ -8,8 +8,19 @@ import build_script as bs
 
 GENESIS = "בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ׃ וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹהִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם׃"
 RIGHTS = "כל בני האדם נולדו בני חורין ושווים בערכם ובזכויותיהם. כולם חוננו בתבונה ובמצפון, לפיכך חובה עליהם לנהוג איש ברעהו ברוח של אחווה."
+HY = "Բոլոր մարդիկ ծնվում են ազատ ու հավասար իրենց արժանապատվությամբ ու իրավունքներով։ Նրանք ունեն բանականություն ու խիղճ և միմյանց պետք է եղբայրաբար վերաբերվեն։"
+KA = "ყველა ადამიანი იბადება თავისუფალი და თანასწორი თავისი ღირსებითა და უფლებებით. მათ მინიჭებული აქვთ გონება და სინდისი და ერთმანეთის მიმართ უნდა იქცეოდნენ ძმობის სულისკვეთებით."
+SHAPE = "Is each letter the right shape? Does any look odd, childish or foreign?"
+BOLD = "Same question. Look for gaps that close up."
+ALIKE = "Tap a group if you had to look twice."
+UNEVEN = "Tap any word that looks uneven, too tight or too loose."
+
+
+def span(a, b): return [chr(u) for u in range(a, b + 1)]
+
+
 SCRIPTS = {"hebrew": dict(
-    name="Hebrew", lang="he", dir="rtl", own="הקישו על כל אות או מילה שנראית לכם לא תקינה.",
+    version="2", name="Hebrew", lang="he", dir="rtl", own="הקישו על כל אות או מילה שנראית לכם לא תקינה.",
     parts=[  # id, heading, note, style, items
         ("letters", "The alphabet", "Is each letter the right shape? Does any look odd, childish or foreign?", "big", list("אבגדהוזחטיכךלמםנןסעפףצץקרשת")),
         ("bold", "The alphabet in bold", "Same question. Look for gaps that close up.", "big bold", list("אבגדהוזחטיכךלמםנןסעפףצץקרשת")),
@@ -18,6 +29,28 @@ SCRIPTS = {"hebrew": dict(
         ("small", "Small text", "Tap any word that is hard to read.", "small", RIGHTS.split()),
         ("points", "Vowel points", "Tap a word if a point is missing, misplaced or touching.", "points", GENESIS.split()),
         ("mixed", "Beside English and numbers", "Does the Hebrew look the same size and weight as the English?", "text", ["שלום", "Hello", "ירושלים", "Jerusalem", "2026", "ספר", "Book", "מים", "Water"]),
+    ]),
+    "armenian": dict(name="Armenian", lang="hy", dir="ltr", own="Հպեք ցանկացած տառի կամ բառի, որը ձեզ սխալ է թվում։", version="1", parts=[
+        ("letters", "Small letters", SHAPE, "big", span(0x561, 0x587)),
+        ("caps", "Capitals", SHAPE, "big", span(0x531, 0x556)),
+        ("bold", "Small letters in bold", BOLD, "big bold", span(0x561, 0x587)),
+        ("capsbold", "Capitals in bold", BOLD, "big bold", span(0x531, 0x556)),
+        ("alike", "Letters that are easy to mix up", ALIKE, "mid", ["ո ռ ր", "ե է", "ծ ձ ճ", "զ գ ղ", "ս տ ա", "ն մ և", "Ձ Զ Չ", "Յ Ց", "Ո Ռ Ր", "Դ Ղ", "Ն Մ Ս"]),
+        ("text", "Normal reading size", UNEVEN, "text", HY.split()),
+        ("small", "Small text", "Tap any word that is hard to read.", "small", HY.split()),
+        ("signs", "Punctuation", "Is each sign the right shape and in the right place?", "points", ["Ի՞նչ", "Այո՛", "Ո՜հ", "խիղճ՝", "ազատ։", "«Հայաստան»", "1000֏"]),
+        ("mixed", "Beside English and numbers", "Does the Armenian look the same size and weight as the English?", "text", ["Բարև", "Hello", "Երևան", "Yerevan", "2026", "Գիրք", "Book", "Ջուր", "Water"]),
+    ]),
+    "georgian": dict(name="Georgian", lang="ka", dir="ltr", own="შეეხეთ ნებისმიერ ასოს ან სიტყვას, რომელიც არასწორად გეჩვენებათ.", version="1", parts=[
+        ("letters", "The alphabet", SHAPE, "big", span(0x10D0, 0x10F0)),
+        ("bold", "The alphabet in bold", BOLD, "big bold", span(0x10D0, 0x10F0)),
+        ("caps", "Mtavruli, the capital style for headings", SHAPE, "big", span(0x1C90, 0x1CB0)),
+        ("alike", "Letters that are easy to mix up", ALIKE, "mid", ["კ პ ვ", "გ ვ", "უ ე", "ხ ნ წ", "მ შ", "ლ დ ღ", "თ ო რ", "ჰ პ", "ბ ზ", "ც კ", "ქ ძ", "ჯ ჭ"]),
+        ("text", "Normal reading size", UNEVEN, "text", KA.split()),
+        ("small", "Small text", "Tap any word that is hard to read.", "small", KA.split()),
+        ("heading", "A heading in Mtavruli", UNEVEN, "points", ["".join(chr(ord(c) + 0xBC0) for c in w) for w in "საქართველოს დედაქალაქი თბილისი".split()]),
+        ("mixed", "Beside English and numbers", "Does the Georgian look the same size and weight as the English?", "text", ["გამარჯობა", "Hello", "თბილისი", "Tbilisi", "2026", "წიგნი", "Book", "წყალი", "Water"]),
+        ("old", "Church alphabets (only if you read them)", "Asomtavruli capitals first, then Nuskhuri.", "mid", span(0x10A0, 0x10C5) + span(0x2D00, 0x2D25)),
     ])}
 
 PAGE = r"""<!DOCTYPE html>
@@ -84,7 +117,7 @@ if(hot&&hot.ready)hot.ready(start);else start();
 def main(script):
     c = SCRIPTS[script]; b64 = lambda p: base64.b64encode(open(p, "rb").read()).decode()
     font = f"{bs.OUT}/{bs.family(script).replace(' ', '')}[opsz,wght].woff2"
-    html = PAGE % dict(c, latin=b64(f"{bs.bv.ROOT}/fonts/variable/ArbuxSans[opsz,wght].woff2"), font=b64(font), version="1",
+    html = PAGE % dict(c, latin=b64(f"{bs.bv.ROOT}/fonts/variable/ArbuxSans[opsz,wght].woff2"), font=b64(font),
                        parts=json.dumps(c["parts"], ensure_ascii=False))
     out = f"{bs.OUT}/{script}-reader-test.html"; open(out, "w", encoding="utf8").write(html); print(out, len(html) // 1024, "KB")
 

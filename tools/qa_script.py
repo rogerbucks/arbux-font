@@ -8,7 +8,7 @@
              The trusted fonts are only measured. No outline is copied from them.
 4 Real text  words shaped with HarfBuzz: right font, right order, marks attached, nothing touching or cut off
 
-Needs: apt-get install tesseract-ocr tesseract-ocr-heb culmus hunspell-he
+Needs: apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-freefont-ttf fonts-bpg-georgian
 """
 import argparse, collections, glob, os, random, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(__file__))
@@ -21,7 +21,17 @@ from scipy import ndimage
 import build_script as bs
 
 CULMUS = "/usr/share/fonts/truetype/culmus/"
-SCRIPTS = {"hebrew": dict(
+FREE = "/usr/share/fonts/truetype/"
+BPG = FREE + "fonts-bpg-georgian/BPG_"
+SCRIPTS = {"georgian": dict(
+    code="Geor", ocr="kat", letters=[chr(u) for u in range(0x10D0, 0x10F1)], words="tesseract:kat", ref="ი",
+    trusted=[FREE + "dejavu/DejaVuSans.ttf", FREE + "dejavu/DejaVuSerif.ttf", FREE + "freefont/FreeSans.ttf", BPG + "Sans_Medium_GPL&GNU.ttf", BPG + "Ingiri_GPL&GNU.ttf"],
+    pointed="ყველა ადამიანი იბადება თავისუფალი და თანასწორი თავისი ღირსებითა და უფლებებით მათ მინიჭებული აქვთ გონება და სინდისი და ერთმანეთის მიმართ უნდა იქცეოდნენ ძმობის სულისკვეთებით"),
+    "armenian": dict(
+    code="Armn", ocr="hye", letters=[chr(u) for u in (*range(0x531, 0x557), *range(0x561, 0x587))], words="aspell:hy", ref="\u0578", 
+    trusted=[FREE + f for f in ("dejavu/DejaVuSans.ttf", "dejavu/DejaVuSerif.ttf", "freefont/FreeSans.ttf", "freefont/FreeSerif.ttf")],
+    pointed="Բոլոր մարդիկ ծնվում են ազատ ու հավասար իրենց արժանապատվությամբ ու իրավունքներով։ Նրանք ունեն բանականություն ու խիղճ՝ միմյանց պետք է եղբայրաբար վերաբերվեն։"),
+    "hebrew": dict(
     code="Hebr", ocr="heb", letters=[chr(u) for u in range(0x5D0, 0x5EB)], words="/usr/share/hunspell/he_IL.dic",
     trusted=[CULMUS + f for f in ("SimpleCLM-Medium.ttf", "MiriamCLM-Book.ttf", "NachlieliCLM-Light.otf", "FrankRuehlCLM-Medium.ttf",
                                   "DavidCLM-Medium.otf", "HadasimCLM-Regular.ttf")],
@@ -74,7 +84,17 @@ def complete(cfg, path):
 
 def word_list(cfg, n):
     good = set(cfg["letters"])
-    ws = {l.split("/")[0].strip() for l in open(cfg["words"], encoding="utf8")}
+    if cfg["words"].startswith("aspell:"):
+        text = subprocess.run(["aspell", "-d", cfg["words"][7:], "--encoding=utf-8", "dump", "master"], capture_output=True).stdout.decode("utf8", "ignore")
+    elif cfg["words"].startswith("tesseract:"):       # no Georgian spelling list is packaged; every font reads the same words, so the comparison is fair
+        with tempfile.TemporaryDirectory() as d:
+            data = glob.glob(f"/usr/share/tesseract-ocr/*/tessdata/{cfg['words'][10:]}.traineddata")[0]
+            subprocess.run(["combine_tessdata", "-u", data, f"{d}/x."], capture_output=True, check=True)
+            subprocess.run(["dawg2wordlist", f"{d}/x.lstm-unicharset", f"{d}/x.lstm-word-dawg", f"{d}/w"], capture_output=True, check=True)
+            text = open(f"{d}/w", encoding="utf8").read()
+    else:
+        text = open(cfg["words"], encoding="utf8").read()
+    ws = {l.split("/")[0].strip() for l in text.splitlines()}
     ws = sorted(w for w in ws if 2 <= len(w) <= 9 and set(w) <= good)
     return random.Random(7).sample(ws, n)
 
@@ -101,7 +121,7 @@ def distance(a, b):
 def ocr(cfg, face, words, px, zoom):
     """Misread letters per 1,000, and what they were read as. zoom: how much the page is enlarged before reading."""
     lines = [" ".join(words[i:i + 7]) for i in range(0, len(words), 7)]
-    W, lh = int(px * 42), int(px * 1.8)
+    W, lh = int(max(face.shape(l)[1] for l in lines) * px / face.upem + px * 4), int(px * 1.8)
     s = skia.Surface(W, lh * len(lines) + lh); c = s.getCanvas(); c.clear(skia.ColorWHITE)
     for i, l in enumerate(lines):
         face.draw(c, l, W - px * 2, lh * (i + 1), px)
@@ -146,14 +166,17 @@ def reading(script, cfg, path, n):
     return ok
 
 
-def raster(face, ch, n=96):
-    """The letter's ink on a grid, scaled so the script's normal height (bet) fills 60%; centred sideways."""
-    def box(c):
-        return face.path(face.shape(c)[0][0][0]).computeTightBounds()
-    b, r = box("\u05D1"), box(ch); k = n * 0.6 / (b.bottom() - b.top())
-    s = skia.Surface(n, n); c = s.getCanvas(); c.translate(n / 2, n * 0.72); c.scale(k, -k); c.translate(-(r.left() + r.right()) / 2, -b.top())
-    c.drawPath(face.path(face.shape(ch)[0][0][0]), skia.Paint(AntiAlias=True))
-    return s.makeImageSnapshot().toarray()[:, :, 3] > 100
+def rasters(face, letters, ref, n=96):
+    """{letter: its ink on a grid}. Scaled so a letter of normal height (ref) fills 60% (45% where capitals are taller), and so that
+    capitals and small letters each have the same middle width in every font: a narrower design is not a wrong letter."""
+    path = {c: face.path(face.shape(c)[0][0][0]) for c in letters}; box = {c: p.computeTightBounds() for c, p in path.items()}
+    b = box[ref]; high = b.bottom() - b.top(); k = n * (0.45 if any(c.isupper() for c in letters) else 0.6) / high; out = {}
+    wide = {up: np.median([box[c].width() for c in letters if c.isupper() == up] or [1]) for up in (True, False)}
+    for c in letters:
+        r = box[c]; kx = k * high * (1.15 if c.isupper() else 0.9) / wide[c.isupper()]
+        s = skia.Surface(n, n); g = s.getCanvas(); g.translate(n / 2, n * 0.72); g.scale(kx, -k); g.translate(-(r.left() + r.right()) / 2, -b.top())
+        g.drawPath(path[c], skia.Paint(AntiAlias=True)); out[c] = s.makeImageSnapshot().toarray()[:, :, 3] > 100
+    return out
 
 
 def topo(a):
@@ -162,24 +185,34 @@ def topo(a):
     return int((np.atleast_1d(sizes) > 6).sum()), sum(1 for i in range(2, nb + 1) if (bg == i).sum() > 6)
 
 
-def shapes(cfg, path):
-    arb = Face(path, 400, 16); refs = [Face(f) for f in cfg["trusted"]]; L = cfg["letters"]
+def compare(L, mine, others):
+    """{letter: why it looks unlike the same letter in the other fonts}."""
     field = lambda a: ndimage.distance_transform_edt(~a)
-    R = {l: [raster(f, l) for f in refs] for l in L}
-    print("3 shape: letters to look at"); odd = 0
+    F = [{m: field(o[m]) for m in L} for o in others]; out = {}
     for l in L:
-        a = raster(arb, l); fa = field(a); why = []
-        votes = collections.Counter(topo(x) for x in R[l]); t = topo(a)
+        a = mine[l]; fa = field(a); why = []
+        votes = collections.Counter(topo(o[l]) for o in others); t = topo(a)
         if t not in votes:
             why.append(f"parts/holes {t}, trusted {dict(votes)}")
-        d = {m: np.median([(fa[x].mean() + field(x)[a].mean()) / 2 for x in R[m]]) for m in L}
-        best = sorted(d, key=d.get)[:2]
-        if best[0] != l:
-            why.append(f"closest to {best[0]} ({d[best[0]]:.2f}), itself {d[l]:.2f}")
+        d = {m: np.median([(fa[o[m]].mean() + f[m][a].mean()) / 2 for o, f in zip(others, F)]) for m in L}
+        best = min(d, key=d.get)
+        if best != l:
+            why.append(f"closest to {best} ({d[best]:.2f}), itself {d[l]:.2f}")
         if why:
-            odd += 1; print(f"  {l} {ud.name(l)}: " + "; ".join(why))
-    print(f"  {len(L) - odd} of {len(L)} match in parts, holes and nearest letter")
-    return odd
+            out[l] = "; ".join(why)
+    return out
+
+
+def shapes(cfg, path):
+    """Passes when no more letters stand out than in a trusted font held against the others, which is what taste alone does."""
+    L = cfg["letters"]; ref = cfg.get("ref", "\u05D1")
+    refs = [rasters(Face(f), L, ref) for f in cfg["trusted"]]; odd = compare(L, rasters(Face(path, 400, 16), L, ref), refs)
+    print("3 shape: letters to look at")
+    for l, why in odd.items():
+        print(f"  {l} {ud.name(l)}: {why}")
+    usual = [len(compare(L, r, refs[:i] + refs[i + 1:])) for i, r in enumerate(refs)]
+    print(f"  {len(L) - len(odd)} of {len(L)} match in parts, holes and nearest letter; standing out: Arbux {len(odd)}, each trusted font against the rest {usual}")
+    return len(odd) > np.median(usual)
 
 
 def min_gap(a, b, step=4):
@@ -194,14 +227,15 @@ def min_gap(a, b, step=4):
 
 
 def real_text(cfg, path, n):
-    TT = TTFont(path); marks = {g for g, k in TT["GDEF"].table.GlyphClassDef.classDefs.items() if k == 3}
+    TT = TTFont(path); marks = {g for g, k in TT["GDEF"].table.GlyphClassDef.classDefs.items() if k == 3} if "GDEF" in TT and TT["GDEF"].table.GlyphClassDef else set()
     bad = collections.Counter(); ex = {}
+    rtl = cfg["code"] == "Hebr"; combos, L = [], cfg["letters"]
     pts = [0x5B0, 0x5B1, 0x5B2, 0x5B3, 0x5B4, 0x5B5, 0x5B6, 0x5B7, 0x5B8, 0x5B9, 0x5BB, 0x5BC]
-    full = [l for l in cfg["letters"] if l not in "ךםןףץ"]            # end-of-word letters: only final kaf takes points, and only two
+    full = [] if not rtl else [l for l in cfg["letters"] if l not in "ךםןףץ"]            # end-of-word letters: only final kaf takes points, and only two
     combos = [l + chr(v) for l in full for v in pts] + [l + "\u05BC" + chr(v) for l in full for v in pts[:-1]]
-    combos += ["ך" + d + v for d in ("", "\u05BC") for v in "\u05B0\u05B8"]
-    pairs = [a + b for a in cfg["letters"] for b in cfg["letters"]]
-    combos += ["ש" + d + chr(v) for d in "\u05C1\u05C2" for v in pts]
+    combos += ["ך" + d + v for d in ("", "\u05BC") for v in "\u05B0\u05B8" if rtl]
+    pairs = [a + b for a in L for b in L if not (a.islower() and b.isupper())]
+    combos += ["ש" + d + chr(v) for d in "\u05C1\u05C2" for v in pts if rtl]
     words = cfg["pointed"].split() + word_list(cfg, n) + combos + pairs
     near = set(pairs)
     for w, o in ((200, 16), (400, 16), (400, 5), (800, 16), (800, 5)):
@@ -211,8 +245,8 @@ def real_text(cfg, path, n):
             note = lambda k: (bad.update([k]), ex.setdefault(k, []).append((t, w, o)))
             if any(g == 0 for g, *_ in run):
                 note("missing glyph")
-            if cl != sorted(cl, reverse=True):
-                note("not right to left")
+            if cl != sorted(cl, reverse=rtl):
+                note("wrong direction")
             ink = []
             for g, _, x, y in run:
                 m = skia.Matrix(); m.setTranslate(x, y); p = skia.Path(f.path(g)); p.transform(m)

@@ -19,7 +19,7 @@ from glyphs import P
 from spacing import optical_sidebearings, auto_kern
 
 OUT = f"{bv.ROOT}/build/scripts"
-TAGS = {"hebrew": "hebr"}
+TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor"}
 RTL = {"hebrew"}
 SPACE = 0.92               # word space in n-widths, as in Arbux Sans
 
@@ -43,10 +43,14 @@ def reference(mod, wght):
         if n in mod.COMPOSED:
             continue
         pp = vs.union(outline(mod, n, fn(p)[0], p, wght, 16)); x0, _, x1, _ = pp.bounds
-        l, r = (max(v, p.sb * 0.45) for v in optical_sidebearings(pp, (0, T), p.sb * 1.18, 0.16 * T))
+        z = mod.zone(n, p) if hasattr(mod, "zone") else ((0, T), 1.18)
+        l = r = p.sb * mod.SIDES[n] if z is None else 0
+        if z:
+            l, r = (max(v, p.sb * 0.45) for v in optical_sidebearings(pp, z[0], p.sb * z[1], 0.16 * (z[0][1] - z[0][0])))
         met[n] = (round(l + x1 - x0 + r), round(l), x1 - x0); shapes[n] = (pp, round(l - x0), met[n][0])
-    kern = auto_kern(shapes, p, [n for n, (u, _) in mod.LETTERS.items() if 0x5D0 <= u <= 0x5EA], factor=0.5, minimum=12)
-    return met, {k: v for k, v in kern.items() if k[0] in shapes and k[1] in shapes}      # auto_kern adds Arbux Sans's own pairs
+    kern = auto_kern(shapes, p, [n for n, (u, _) in mod.LETTERS.items() if u in mod.KERNED], factor=0.5, minimum=12)
+    ok = getattr(mod, "kerned", lambda a, b: True); u = lambda n: mod.LETTERS[n][0]
+    return met, {k: v for k, v in kern.items() if k[0] in shapes and k[1] in shapes and ok(u(k[0]), u(k[1]))}      # auto_kern adds Arbux Sans's own pairs
 
 
 def mark_code(mod, at, box, p):
@@ -56,6 +60,8 @@ def mark_code(mod, at, box, p):
     cls = {}
     for n, (_, c, _) in mod.MARKS.items():
         cls.setdefault(c, []).append(n); L.append(f"markClass {n} {pt(0, 0)} @{c};")
+    if not mod.MARKS:
+        return ""
     side = {"bot": "bot", "botr": "bot", "top": "top", "topl": "top", "topr": "top", "hol": "top", "shin": "top", "sin": "top"}
     for n, (_, c, _) in mod.MARKS.items():
         if c in side:
@@ -115,7 +121,8 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
                 sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0xC0)
     fb.setupPost()
     fea = f"languagesystem DFLT dflt;\nlanguagesystem {TAGS[script]} dflt;\n" + getattr(mod, "FEATURES", "")
-    fea += "table GDEF { GlyphClassDef [%s], , [%s], ; } GDEF;\n" % (" ".join(sorted(mod.LETTERS)), " ".join(sorted(mod.MARKS)))
+    if mod.MARKS:
+        fea += "table GDEF { GlyphClassDef [%s], , [%s], ; } GDEF;\n" % (" ".join(sorted(mod.LETTERS)), " ".join(sorted(mod.MARKS)))
     fea += "feature kern {\n lookup KERN {\n  lookupflag IgnoreMarks;\n"
     for l, r in pairs:                                      # right to left: the letter read first stands on the right
         v = kerns.get((l, r), 0)

@@ -11,6 +11,7 @@ Anything not given is worked out from the letter's bounds in place().
 from skeleton import S, Dot
 
 LETTERS, MARKS = {}, {}          # name -> (code point or None, function);  MARKS: name -> (code point, class, function)
+KERNED = range(0x5D0, 0x5EB)       # letters that get kerning
 WIDE = 1.45                      # width of the wide letters used to fill a line
 
 
@@ -40,6 +41,7 @@ class K:
         self.air = P.xh * 0.13            # smallest gap between parts that must stay apart
         self.D = P.desc + P.w; self.A = P.asc + P.w * 0.4
         self.r = P.nw * 0.24
+        self.light = max(0, 72 - P.W) / 24; self.heavy = max(0, P.W - 72) / 56       # 0 at Regular, 1 at Light and ExtraBold
 
 
 def corner(x0, y0, x, y1, r):
@@ -53,7 +55,7 @@ def alef(P, wide=1.0):
     d = lambda f: (q * f, t - h * f)
     arm = S(q * 0.93, t).C(q * 0.93, t - h * 0.30, q * 0.84, t - h * 0.46, *d(0.60))
     leg = S(q * 0.05, b).C(q * 0.05, b + h * 0.34, q * 0.12, b + h * 0.52, *d(0.35))
-    return [S(0, t).L(q, b), arm, leg], dict(dag=(q * 0.46, b + h * 0.06))
+    return [S(0, t).L(q, b), arm, leg], dict(dag=(q * (0.46 - 0.02 * k.heavy), b + h * (0.06 - 0.06 * k.heavy)))
 
 
 @letter(0x5D0)
@@ -75,7 +77,7 @@ def g_gimel(P):
 
 
 def dalet(P, wide=1.0):
-    k = K(P, wide); x = k.q * 0.80 if wide == 1 else k.q - P.nw * 0.2
+    k = K(P, wide); x = k.q * (0.80 - 0.07 * k.light) if wide == 1 else k.q - P.nw * 0.2
     return [S(0, k.t).L(k.q, k.t), S(x, k.t).L(x, k.b)], dict(dag=(x * 0.44, k.T / 2), bot=(x, 0))
 
 
@@ -104,7 +106,7 @@ def g_vav(P):
 @letter(0x5D6)
 def g_zayin(P):
     k = K(P); x = k.q * 0.28
-    return [S(0, k.t).L(k.q * 0.50, k.t), S(x, k.t).L(k.q * 0.25, k.b)], dict(bot=(k.q * 0.25, 0), dag=(x - k.W / 2 - k.air * 0.7 - dot_r(P), k.T * 0.46))
+    return [S(0, k.t).L(k.q * (0.50 + 0.09 * k.light), k.t), S(x, k.t).L(k.q * 0.25, k.b)], dict(bot=(k.q * 0.25, 0), dag=(x - k.W / 2 - k.air * 0.7 - dot_r(P), k.T * 0.46))
 
 
 @letter(0x5D7)
@@ -211,20 +213,20 @@ def g_ayin(P): return ayin(P)
 def pe_curl(P, k, x):
     """The curl inside pe: down from the left end of the roof, then in."""
     y = k.t - max(k.h * 0.44, k.W + k.air)
-    return S(x, k.t).L(x, y).L(x + P.nw * 0.32, y)
+    return S(x, k.t).L(x, y).L(x + P.nw * (0.32 - 0.10 * k.heavy), y)
 
 
 @letter(0x5E3)
 def g_pefinal(P):
     k = K(P); q = k.q * 0.96; r = k.r * 1.3
-    return [corner(P.nw * 0.05, k.t, q, k.D, r), pe_curl(P, k, P.nw * 0.05)], dict(bot=(q * 0.42, 0), dag=((P.nw * 0.37 + q) / 2, k.T * 0.56))
+    return [corner(P.nw * 0.05, k.t, q, k.D, r), pe_curl(P, k, P.nw * 0.05)], dict(bot=(q * 0.42, 0), dag=((P.nw * (0.37 - 0.10 * k.heavy) + q) / 2, k.T * 0.56))
 
 
 @letter(0x5E4)
 def g_pe(P):
     k = K(P); q = k.q; rx = P.nw * 0.44; ry = k.h / 2; x = P.nw * 0.05
     s = S(x, k.t).L(q - rx, k.t).arc(q - rx, k.b + ry, rx, ry, 90, -90, 2.3).L(0, k.b)
-    return [s, pe_curl(P, k, x)], dict(dag=((P.nw * 0.37 + q) / 2, k.T / 2))
+    return [s, pe_curl(P, k, x)], dict(dag=((P.nw * (0.37 - 0.10 * k.heavy) + q) / 2, k.T / 2))
 
 
 @letter(0x5E5)
@@ -239,7 +241,7 @@ def g_tsadifinal(P):
 def g_tsadi(P):
     k = K(P); q = k.q * 0.90
     arm = S(q, k.t).C(q, k.t - k.h * 0.32, q * 0.88, k.t - k.h * 0.45, q * 0.55, k.t - k.h * 0.55)
-    return [S(0, k.t).L(q, k.b).L(q * 0.02, k.b), arm], dict(dag=(q * 0.14, k.b + k.h * 0.37))
+    return [S(0, k.t).L(q, k.b).L(q * 0.02, k.b), arm], dict(dag=(q * (0.14 - 0.13 * k.heavy), k.b + k.h * (0.37 + 0.03 * k.heavy)))
 
 
 @letter(0x5E7)
@@ -369,7 +371,7 @@ def dot_r(P):
 
 def dag_r(P):
     """The dot inside a letter: the same size as the others, but smaller in bold, where the room inside shrinks."""
-    return 27 + 0.145 * P.W
+    return 30 + 0.105 * P.W
 
 
 def m_w(P): return min(1.0, (50 + 0.42 * (P.W - 50)) / P.W)          # accents use a lighter stroke in heavy weights
