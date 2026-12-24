@@ -80,9 +80,15 @@ def sarc_beziers(cx, cy, rx, ry, t0, t1, n=2.0):
             return ((p2[0] - p1[0]) / (2 * h), (p2[1] - p1[1]) / (2 * h))
 
         da, db = d(ta), d(tb)
+        # Past n = 2 the curve's speed is infinite where it crosses an axis, so the plain Hermite handle there
+        # reaches beyond the next point and puts a kink in the outline (the dents in 0's top and bottom).
+        # Cap each handle at 0.4 of the chord; ordinary arcs (about a third) are untouched.
+        lim = 0.4 * math.dist(pa, pb)
+        fa = min(1.0, lim / max(1e-9, math.hypot(*da) * abs(dt) / 3))
+        fb = min(1.0, lim / max(1e-9, math.hypot(*db) * abs(dt) / 3))
         out.append((pa,
-                    (pa[0] + da[0] * dt / 3, pa[1] + da[1] * dt / 3),
-                    (pb[0] - db[0] * dt / 3, pb[1] - db[1] * dt / 3),
+                    (pa[0] + da[0] * dt / 3 * fa, pa[1] + da[1] * dt / 3 * fa),
+                    (pb[0] - db[0] * dt / 3 * fb, pb[1] - db[1] * dt / 3 * fb),
                     pb))
     return out
 
