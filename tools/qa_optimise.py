@@ -13,7 +13,7 @@ import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools.varLib.iup import iup_delta
 from scipy.spatial import cKDTree
-from webfonts import PARTS, part
+from webfonts import parts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Largest allowed WOFF2, in KB (1 KB = 1000 bytes). Raise one only with the reason in the commit message.
@@ -22,7 +22,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIMIT_KB = {"ArbuxSans[opsz,wght]": 119, "ArbuxSans-Italic[opsz,wght]": 143,
             "ArbuxMono[opsz,wght]": 158, "ArbuxMono-Italic[opsz,wght]": 193}
 # The files a page fetches only when it uses their characters (GROUPS in tools/webfonts.py): Sans, Sans Italic, Mono, Mono Italic.
-PART_LIMIT_KB = {"Symbols": (62, 70, 72, 80), "Greek": (36, 42, 35, 42), "Cyrillic": (56, 64, 60, 72),
+PART_LIMIT_KB = {"Music": (18, 18, 19, 19), "Tiles": (9, 9, 10, 10), "Alchemy": (68, 80, 80, 93), "FullWidth": (39, 44, 38, 43),
+                 "Symbols": (62, 70, 72, 80), "Greek": (36, 42, 35, 42), "Cyrillic": (56, 64, 60, 72),
                  "MoreSymbols": (790, 905, 860, 965), "MoreLetters": (450, 530, 565, 675)}
 MAX_REPEATED = 0.10      # share of stored outline pieces that are copies of another one
 MAX_POINTS = 35         # outline points stored per everyday character (flat bold ends need two more per end than round ones)
@@ -169,9 +170,8 @@ def check(args):
     rows.append((kb <= LIMIT_KB[base], "1 size", f"{kb:.0f} KB (limit {LIMIT_KB[base]})"))
     everyday = set(TTFont(woff).getBestCmap())
     web = set(everyday)
-    for name in PARTS:
+    for name, file in parts(woff):
         limit = dict(zip(LIMIT_KB, PART_LIMIT_KB[name]))
-        file = part(woff, name)
         kb = os.path.getsize(file) / 1000 if os.path.exists(file) else float("inf")
         rows.append((kb <= limit[base], f"1 size, {name} file", f"{kb:.0f} KB (limit {limit[base]})"))
         web |= set(TTFont(file).getBestCmap()) if kb < 1e9 else set()

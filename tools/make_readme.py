@@ -11,7 +11,7 @@ import io, os, sys
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from itertools import groupby
-from webfonts import PARTS, part
+from webfonts import PARTS, parts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = f"{ROOT}/docs/readme"
@@ -30,8 +30,8 @@ def path_of(key):
 
 def load():
     for key in FILES:
-        for name in ("", *PARTS):                       # the web files of one font, everyday characters first
-            f = FONTS[key, name] = TTFont(part(path_of(key), name))
+        for name, path in [("", path_of(key)), *parts(path_of(key))]:       # the web files of one font, everyday characters first
+            f = FONTS[key, name] = TTFont(path)
             f.flavor = None
             b = io.BytesIO(); f.save(b)
             FACES[key, name] = hb.Face(b.getvalue())
@@ -39,7 +39,7 @@ def load():
 
 def file_with(font, char):
     """The web file that has a character, as a browser would pick it."""
-    name = next((n for n in ("", *PARTS) if ord(char) in FONTS[font, n].getBestCmap()), None)
+    name = next((n for n in ("", *PARTS) if (font, n) in FONTS and ord(char) in FONTS[font, n].getBestCmap()), None)
     return name if name is not None else sys.exit(f"the {font} font lacks {char!r}")
 
 

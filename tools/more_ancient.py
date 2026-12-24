@@ -17,9 +17,9 @@ from symbols import circle, xform
 
 
 # ================================================================ a small notation
-def sign(uv, *parts, ls="O", rs="O", cap=None):
+def sign(uv, *parts, ls="O", rs="O", cap=None, w=None):
     """parts: a list of (x, y) is a line with corners, a tuple of points a smooth curve, ("o", x, y, r) a ring,
-    (".", x, y) a dot, and ("Δ", x, y, h) that letter at height h, centred on x, y. The grid is one capital high."""
+    (".", x, y) a dot (a fourth number is its largest radius), and ("Δ", x, y, h) that letter at height h, centred on x, y. The grid is one capital high."""
     def fn(P):
         X = lambda x: x * P.cap / 100 * 0.92; Y = lambda y: P.w + y * (P.cap - 2 * P.w) / 100
         out = []
@@ -34,13 +34,13 @@ def sign(uv, *parts, ls="O", rs="O", cap=None):
             elif q[0] == "o":
                 out.append(circle(X(q[1]), Y(q[2]), q[3] * P.cap / 100))
             elif q[0] == ".":
-                out.append(Dot(X(q[1]), Y(q[2]), pr(P)))
+                out.append(Dot(X(q[1]), Y(q[2]), min(pr(P), *q[3:]) if q[3:] else pr(P)))
             else:
-                st = B(ord(q[0]), P) if q[0] not in "TXMHE" else B(q[0], P)
+                st = B(q[0] if q[0].isascii() else ord(q[0]), P)
                 k = q[3] / 100; st = xform(st, k * 0.95, k, 0, 0); a, b, c, d = _bounds(st)
                 out += _shift(st, X(q[1]) - (a + c) / 2, Y(q[2]) - (b + d) / 2)
         return out
-    add(uv, fn, ls, rs, cap=cap or (84 if len(parts) > 1 else None))
+    add(uv, fn, ls, rs, w=w, cap=cap or (84 if len(parts) > 1 else None))
 
 
 PI = [(0, 0), (0, 100), (76, 100), (76, 74)]                  # five: a pi with a short right leg

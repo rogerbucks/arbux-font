@@ -8,7 +8,7 @@ faces come after the everyday one, so they win when two files could draw a chara
 not separate parts.
 
 To add characters: draw them, then add a line to GROUPS and its size limits to tools/qa_optimise.py. The rest (arbux.css, the release
-downloads, the test page, the checks) follows GROUPS.
+downloads, the test page, the checks) follows GROUPS. A script that has no italic also goes in UPRIGHT_ONLY.
 
 Keep letters that stand next to each other in one group: a browser can't kern across two files. That is why Vietnamese and
 Central European letters stay with the everyday ones (T and ế, V and ő). The price for Greek and Cyrillic is that their
@@ -38,9 +38,14 @@ EVERYDAY_SYMBOLS = set(map(ord, "™−←↑→↓✓≤≥≈≠"))          #
 GREEK = between((0x370, 0x3E2), (0x3F0, 0x400), (0x1F00, 0x2000))
 CYRILLIC = between((0x400, 0x530))
 
-# name, what is in it, and its characters: a set, or None for the rest of the letters or symbols. The first match wins.
-# "early" groups are part of the first character set; the others hold the wide Unicode coverage.
+# name, what is in it, its age and its characters: a set, or None for all the rest. The first match wins.
+# "early" groups are part of the first character set and "late" ones of the wide Unicode coverage. An "own" group is a subject
+# or a script by itself: it takes all of its characters.
 GROUPS = [
+    ("Music", "modern, old, chant and Kievan musical notation", "own", between((0x1D100, 0x1D1EB))),
+    ("Tiles", "mahjong tiles and dominoes", "own", between((0x1F000, 0x1F094))),
+    ("Alchemy", "alchemical signs", "own", between((0x1F700, 0x1F780))),
+    ("FullWidth", "full-width letters, figures and punctuation", "own", between((0x3000, 0x3001), (0xFF01, 0xFFF0))),
     ("Symbols", "arrows, ticks, stars, circled numbers, fractions and maths signs", "early", between((0x2100, 0x2C00)) - EVERYDAY_SYMBOLS),
     ("Greek", "modern Greek letters", "early", GREEK),
     ("Cyrillic", "modern Cyrillic letters", "early", CYRILLIC),
@@ -50,11 +55,17 @@ GROUPS = [
 PARTS = [g[0] for g in GROUPS]
 FIRST = ["", *(g[0] for g in GROUPS if g[2] == "early")]       # together: the first character set
 LETTERS = {"Greek", "Cyrillic"}                                # groups that also carry the usual accents
+UPRIGHT_ONLY = set()                                           # groups with no italic: italic text shows them upright
 
 
 def part(woff2, name):
     """Path of a group's file, next to the everyday web file."""
     return woff2.replace("[", f"-{name}[") if name else woff2
+
+
+def parts(woff2):
+    """The group files that go with an everyday web file, as (group, path)."""
+    return [(name, part(woff2, name)) for name in PARTS if not ("-Italic" in woff2 and name in UPRIGHT_ONLY)]
 
 
 def split(font):
@@ -64,8 +75,11 @@ def split(font):
     have = set(font.getBestCmap())
     late = {u for n, (u, _) in G.items() if u is not None and n in NEW} | set(SHARE)
     left = {"early": have - (late - EVERYDAY_MARKS), "late": have & late}
-    out = {}
+    out = {name: have & chars for name, _, age, chars in GROUPS if age == "own"}
+    left = {age: codes.difference(*out.values()) for age, codes in left.items()}
     for name, _, age, chars in GROUPS:
+        if age == "own":
+            continue
         out[name] = set(left[age]) if chars is None else left[age] & chars
         left[age] -= out[name]
     out["MoreLetters"] |= have & MARKS
@@ -96,7 +110,8 @@ def write(src, out, codes):
 
 def variable(ttf, woff2):
     """Write every web file of a finished (slimmed) variable TTF. Returns their sizes."""
-    return [write(ttf, part(woff2, name), codes) for name, codes in split(TTFont(ttf)).items()]
+    groups = split(TTFont(ttf))
+    return [write(ttf, path, groups[name]) for name, path in [("", woff2), *parts(woff2)]]
 
 
 def css(path, font):
@@ -106,7 +121,8 @@ def css(path, font):
     groups = split(font)
     faces = []
     for fam, style, name in product(("Sans", "Mono"), ("normal", "italic"), PARTS):
-        file = part(f"Arbux{fam}{'-Italic' if style == 'italic' else ''}[opsz,wght].woff2", name)
+        lean = "-Italic" if style == "italic" and name not in UPRIGHT_ONLY else ""
+        file = part(f"Arbux{fam}{lean}[opsz,wght].woff2", name)
         faces.append(f"@font-face {{\n  font-family: 'Arbux {fam}';\n  src: url('../fonts/variable/{file}') format('woff2-variations');\n"
                      f"  font-weight: 200 800;\n  font-style: {style};\n  font-display: swap;\n  unicode-range: {unicode_range(groups[name])};\n}}\n")
     open(path, "w").write(text.split(a)[0] + a + "".join(faces) + b + text.split(b, 1)[1])

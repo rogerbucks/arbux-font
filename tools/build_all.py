@@ -36,8 +36,9 @@ def copy_woff2():
     for f in glob.glob(f"{out}/variable/*.woff2"):          # a group that was renamed or dropped must not stay behind
         os.remove(f)
     for f in glob.glob(f"{build_var.OUT}/*wght].ttf"):
-        for name in ("", *webfonts.PARTS):
-            shutil.copy(webfonts.part(f[:-4] + ".woff2", name), f"{out}/variable/")
+        web = f[:-4] + ".woff2"
+        for path in (web, *(p for _, p in webfonts.parts(web))):
+            shutil.copy(path, f"{out}/variable/")
     for f in glob.glob(f"{build_var.OUT}/static/*.woff2"):
         shutil.copy(f, f"{out}/static/")
 

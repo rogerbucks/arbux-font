@@ -18,7 +18,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 import build_var as bv
 from build_static import WEIGHTS, style_name
-from webfonts import GROUPS, PARTS, part, release_css
+from webfonts import GROUPS, PARTS, parts, release_css
 
 ROOT, OUT = bv.ROOT, f"{bv.ROOT}/build/release"
 VERSION = f"{bv.VERSION:.3f}"
@@ -122,7 +122,7 @@ def main(argv=None):
     ttf = [(f"{var}/{n}.ttf", f"variable/{n}.ttf") for n in VARIABLE] + [(f"{st}/{n}.ttf", f"static/{n}.ttf") for n in STATIC]
     otf = [(f"{st}/{n}.otf", f"{n}.otf") for n in STATIC]
     web = [(s[:-4] + ".woff2", d[:-4] + ".woff2") for s, d in ttf]
-    web += [(f"{var}/{x}.woff2", f"variable/{x}.woff2") for x in (part(n, p) for n in VARIABLE for p in PARTS)]
+    web += [(f"{var}/{x}.woff2", f"variable/{x}.woff2") for n in VARIABLE for _, x in parts(n)]
     src = [(p, os.path.relpath(p, f"{ROOT}/build/sources")) for p in
            sorted(glob.glob(f"{ROOT}/build/sources/**/*", recursive=True)) if os.path.isfile(p)]
     missing = [s for s, _ in ttf + otf + web if not os.path.exists(s)] + ([] if src else ["build/sources"])

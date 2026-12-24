@@ -27,7 +27,7 @@ from skeleton import Dot
 import varstroke as vs
 from accents import COMPOSITE, _bounds, kern_fea
 import more_marks as mm
-from more_grid import GRID, UPRIGHT
+from more_grid import FIXED, GRID, UPRIGHT
 from solid import Cut
 import features
 from extras import WSCALE, wscale
@@ -109,10 +109,11 @@ def slant_x(P):
     return lambda x, y: x + t * (y - P.xh / 2)
 
 
-def anchor(strokes, P):
-    """Upright anchor of a letter for combining accents: its middle, and the heights of its top and bottom."""
+def anchor(strokes, P, name=None):
+    """Upright anchor of a letter for combining accents: its middle (a note: the middle of its head), and the heights of
+    its top and bottom."""
     box = _bounds(strokes)
-    return (box[0] + box[2]) / 2, *mm.anchor_heights(P, box)
+    return box[0] + mm.NOTES.get(name, (box[2] - box[0]) / 2), *mm.anchor_heights(P, box)
 
 
 def master(wght, opsz, ref, kern_pairs, italic=False):
@@ -134,14 +135,14 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
     mark_dx = mm.default_dx("", ref["metrics"]["n"][0])
     for name, (uni, fn) in G.items():
         st = fn(p)[0]
-        still = name in ref["still"]                           # a solid picture: one outline, one spacing in every master
+        still = name in ref["still"] or name in FIXED                           # a solid picture: one outline, one spacing in every master
         if not st:                                             # the blank braille cell
             glyphs[name] = TTGlyphPen(None).glyph(); metrics[name] = (ref["metrics"][name][0], 0); cmap[uni] = name
             RAW.setdefault(italic, {}).setdefault((wght, opsz), {})[name] = ([], [], [])
             continue
         lean = italic and name not in GRID and name not in UPRIGHT
         if name in takes_accents:
-            anchors[name] = anchor(st, p)
+            anchors[name] = anchor(st, p, name)
         R = (CORNER_W if wght > 400 else WGHT[400]) + WADD[opsz]
         cs = vs.planned(("sans", italic, name), slant(st, p) if lean else st, W * wscale(name, W),
                         regular=R * wscale(name, R), slant=SLANT if lean else 0)
@@ -191,7 +192,7 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
     fb.setupPost(italicAngle=-SLANT if italic else 0)
     extra = LARGE_KERN if opsz == 72 else {}
     fea = features.gsub_fea(GLYPH_ORDER) + kern_fea({pr: ref["kerns"].get(pr, 0) + extra.get(pr, 0) for pr in kern_pairs})
-    fea += mm.ccmp_fea(GLYPH_ORDER) + mm.mark_fea({n: (*a, dxs[n]) for n, a in anchors.items()}, mark_box, p, mark_dx,
+    fea += mm.ccmp_fea(GLYPH_ORDER) + mm.note_fea(GLYPH_ORDER) + mm.mark_fea({n: (*a, dxs[n]) for n, a in anchors.items()}, mark_box, p, mark_dx,
                                                   slant_x(p) if italic else lambda x, y: x)
     addOpenTypeFeaturesFromString(fb.font, fea)
     FEA[(italic, wght, opsz)] = fea

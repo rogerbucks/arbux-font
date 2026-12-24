@@ -133,8 +133,16 @@ small print values. None of them has been tested with readers. Sizes are at 100%
   stars, ornaments, old punctuation, technical signs, and pictographs from Miscellaneous Symbols and Dingbats.
 - **Batch 3, 2026-12-23:** the mathematical alphabets, the block pictures of old computers, ancient Greek numbers and musical
   notation, and raised and lowered Cyrillic. 7,599 characters in all.
-- 💡 **Claude, not included:** emoji pictures (🌍 🚗), which the device draws in colour; game tiles and playing cards; modern and
-  Byzantine music; alchemical signs; and the full-width letters that Chinese and Japanese text uses.
+- ✅ **Roger, 2026-12-24:** add game tiles, modern music, alchemy signs and full-width letters.
+- **Batch 4, 2026-12-24:** those four groups, 612 characters: mahjong tiles and dominoes, musical notation (modern, old, chant and
+  Kievan), alchemical signs with the newest planet signs, and full-width letters. 8,211 characters in all. Each group has a web
+  file of its own.
+- 💡 **Claude, not included:** emoji pictures (🌍 🚗), which the device draws in colour; playing cards; and Byzantine music.
+- 💡 **Claude, 2026-12-24:** music and tiles keep one weight and stay upright in italics. A note written as head, stem and flag is drawn
+  as one note. Alchemy signs and full-width letters get bolder and lean like text.
+- 💡 **Claude, 2026-12-24:** a full-width character is one em wide in Sans and exactly two cells in Mono, so columns stay in line.
+- 💡 **Claude, 2026-12-24:** the tiles are drawn in one colour for now. Their drawings name each part (frame, sign, dots) in `LAYERS` of
+  `tools/more_tiles.py`, so colour can be added later without drawing them again.
 - 💡 **Claude:** the mathematical alphabets mean something by their weight and slant, so each looks the same in every font: they never
   get bolder or lean. Arbux has no serifs, so its "sans-serif" maths letters share the plain maths drawings. Script letters are one flowing line,
   black letter is a broad pen, and double-struck letters double their main stroke.
@@ -160,12 +168,12 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger, 2026-12-24:** split the web files so that a page downloads only the characters it uses, in sensible groups. The person using
   them copies one folder and links one stylesheet, `arbux.css`.
 - 💡 **Claude, 2026-12-24:** the groups are listed in `tools/webfonts.py`. The everyday file has every common Latin letter, figures,
-  punctuation, the usual accents and a few signs such as → and ✓. **Symbols**, **Greek**, **Cyrillic**, **MoreSymbols** and
-  **MoreLetters** are separate. The everyday Sans file went from 188 KB to 113 KB. Vietnamese and Central European letters stay
+  punctuation, the usual accents and a few signs such as → and ✓. **Symbols**, **Greek**, **Cyrillic**, **Music**, **Tiles**,
+  **Alchemy**, **FullWidth**, **MoreSymbols** and **MoreLetters** are separate. The everyday Sans file went from 188 KB to 113 KB. Vietnamese and Central European letters stay
   in the everyday file, because a browser can't adjust the space between letters from two files (T and ế). For the same
   reason Greek and Cyrillic letters no longer tuck in next to a full stop or comma on web pages. Every file with letters has the usual
   accents, because a browser draws a letter and its accent from one file. The installable fonts hold everything in one file.
-  Single-weight web files and the Obsidian theme hold the first character set in one file, without MoreSymbols and MoreLetters.
+  Single-weight web files and the Obsidian theme hold the first character set in one file, without the groups that came later.
 - ✅ **Roger:** in Obsidian, Arbux is **its own theme**, separate from the ThoughtKnot plug-in.
   Install steps are in `obsidian/README.md`. This replaces the plan in `thoughtknot-integration.md`.
 
