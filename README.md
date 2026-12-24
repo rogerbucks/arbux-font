@@ -41,6 +41,15 @@ An original, open font family built to be easy to read: on screens, in long text
   <img src="docs/readme/languages-light.svg" width="880" alt="Sample words in Latin, Vietnamese, Greek and Cyrillic, and a row of symbols such as arrows, ticks, stars and circled numbers.">
 </picture>
 
+## Every emoji, in colour
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/colour-dark.svg">
+  <img src="docs/readme/colour-light.svg" width="880" alt="Four rows of emoji in flat colours with a clear outline: smileys, hands and people with different skin tones, animals, food, travel, objects, signs and flags.">
+</picture>
+
+Arbux Colour is a separate font, so nothing changes unless you ask for it: `font-family: "Arbux Colour", "Arbux Sans", sans-serif`.
+
 ## Arbux Mono, for code
 
 <picture>
@@ -61,6 +70,7 @@ An original, open font family built to be easy to read: on screens, in long text
 | Arbux Sans, Arbux Sans Italic | Variable fonts, weight 200–800 and optical size 5–72 |
 | Arbux Mono, Arbux Mono Italic | Same design in one fixed width for code |
 | Arbux Micro | Pixel font for crisp 8px text |
+| Arbux Colour | All 3,944 emoji of Unicode 17, skin tones and flags included, in flat colours (COLR version 0) |
 
 **Coverage:** the Latin, Greek and Cyrillic letters of Unicode, modern, historic and phonetic, with combining accents that
 sit on any letter; punctuation and currency; maths, with its script, black-letter and double-struck alphabets; arrows,
@@ -88,6 +98,8 @@ fonts and editable UFO sources: see `docs/releases.md`. The web fonts are in `fo
 ```sh
 pip install -r requirements.txt
 python3 tools/build_all.py              # every font into build/var, WOFF2 into fonts/, UFO sources into build/sources/
+python3 tools/build_colour.py           # only the colour emoji; --sheet also writes a page that shows them all
+python3 tools/qa_colour.py              # every emoji is there, in colour, as one picture
 python3 tools/build_release.py          # checks the fonts and packs the release zips into build/release/
 python3 tools/make_readme.py            # this page's pictures and facts, drawn from fonts/; runs in build_all
 python3 tools/make_test_page.py         # specimens/test.html

@@ -125,6 +125,10 @@ def css(path, font):
         file = part(f"Arbux{fam}{lean}[opsz,wght].woff2", name)
         faces.append(f"@font-face {{\n  font-family: 'Arbux {fam}';\n  src: url('../fonts/variable/{file}') format('woff2-variations');\n"
                      f"  font-weight: 200 800;\n  font-style: {style};\n  font-display: swap;\n  unicode-range: {unicode_range(groups[name])};\n}}\n")
+    from build_colour import web_codes
+    for style in ("normal", "italic"):                       # the same file for both, so that a browser doesn't slant or thicken it
+        faces.append(f"@font-face {{\n  font-family: 'Arbux Colour';\n  src: url('../fonts/colour/ArbuxColour-Regular.woff2') format('woff2');\n"
+                     f"  font-weight: 200 800;\n  font-style: {style};\n  font-display: swap;\n  unicode-range: {unicode_range(web_codes())};\n}}\n")
     open(path, "w").write(text.split(a)[0] + a + "".join(faces) + b + text.split(b, 1)[1])
 
 
