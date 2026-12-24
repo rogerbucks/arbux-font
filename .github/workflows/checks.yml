@@ -129,6 +129,10 @@ jobs:
               build/var/ArbuxMono*.ttf
           - name: Single-weight and Micro fonts build
             run: python tools/build_micro.py && python tools/build_static.py
+          - name: Colour emoji build and pass their checks
+            run: >-
+              python tools/build_colour.py && python tools/qa_colour.py &&
+              fontbakery check-universal --succinct -x fontdata_namecheck -l FAIL -e FAIL build/colour/ArbuxColour-Regular.ttf
           - name: README pictures match the fonts
             run: python tools/make_readme.py --check
           - name: Look-alike letters (report only)

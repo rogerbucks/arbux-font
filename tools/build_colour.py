@@ -1,13 +1,13 @@
 """Build Arbux Colour: flat-colour emoji (COLR version 0, which every current browser reads, Safari included).
 
-    python3 tools/build_colour.py             # build/colour/ArbuxColour-Regular.ttf and .woff2
+    python3 tools/build_colour.py             # build/colour/ArbuxColour-Regular.ttf and .woff2, and the web file in fonts/colour/
     python3 tools/build_colour.py --sheet     # also build/colour/sheet.html, every emoji on light and dark
 
 One weight, upright, one size design: in bold the outlines would swallow the colour. Each emoji also has a one-colour glyph
 that apps without colour support show, and that U+FE0E (text style) asks for. Signs that Arbux Sans has keep that drawing.
 Sequences (families, flags, keycaps, skin tones) are ligatures; U+FE0F is dropped first, so they work with and without it.
 """
-import argparse, functools, glob, os, sys
+import argparse, functools, glob, os, shutil, sys
 from multiprocessing import get_context
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools import feaLib  # noqa: F401
@@ -26,6 +26,10 @@ FAMILY = "Arbux Colour"
 LIST = f"{ROOT}/tools/colour_emoji.txt"
 TONES = [0x1F3FB + i for i in range(5)]
 VS15, VS16, ZWJ = 0xFE0E, 0xFE0F, 0x200D
+SWATCH = {**{t: f"skin{i + 1}" for i, t in enumerate(TONES)}, 0x1F9B0: "orange", 0x1F9B1: "hair", 0x1F9B2: "skin", 0x1F9B3: "pale"}
+# Never taken from Arbux Colour on a web page: ordinary text uses them. (A keycap such as 1️⃣ in a
+# web page's text therefore comes from the device.) The joining characters must be here, or a browser splits 👩‍💻 in two.
+NOT_ON_WEB = {*range(0x80), *map(ord, "©®™")}
 
 
 def wanted():
@@ -36,6 +40,11 @@ def wanted():
             code, group, name = row.rstrip("\n").split(";", 2)
             out[tuple(int(c, 16) for c in code.split())] = (group, name)
     return out
+
+
+def web_codes():
+    """The characters web/arbux.css lets a browser take from Arbux Colour."""
+    return {VS16, *(c for code in wanted() for c in code)} - NOT_ON_WEB
 
 
 def drawings():
@@ -140,10 +149,16 @@ def build(only=None):
                 glyphs[m] = glyph(mono); widths[m] = adv
                 colr[m] = [(g, k.TEXT if c is None else k.NAMES.index({"skin": f"skin{i}", "skinb": f"skin{j}"}.get(c, c))) for g, c in refs]
             ligs.append((seq, m))
-    for code, _ in ligs:                         # every character of a sequence needs a glyph of its own
-        for c in code:
-            if c not in cmap:
-                cmap[c] = name_of((c,)); glyphs[cmap[c]] = glyph([]); widths[cmap[c]] = 0 if c in TONES or 0xE0000 <= c < 0xE0080 or c == 0x20E3 else 760
+    for c in sorted({c for code, _ in ligs for c in code} - set(cmap)):        # the characters that only make up sequences
+        n = cmap[c] = name_of((c,)); widths[n] = 0; glyphs[n] = glyph([])
+        letter = c if c < 0x80 else c - 0x1F1E6 + 65 if 0x1F1E6 <= c < 0x1F200 else None
+        if letter:                               # digits, # and *, and the letters of flags, as in Arbux Sans
+            area, widths[n] = sans_area(letter, sans()); glyphs[n] = glyph(contours(area))
+        elif c == 0x20E3:                        # an empty keycap
+            area = k.box(-300, -300, 300, 300, 90).move(k.ADVANCE / 2, k.MID); widths[n] = k.ADVANCE; glyphs[n] = glyph(contours(area - area.shrink(k.RIM)))
+        elif c in SWATCH:                        # a skin tone or hair by itself is a colour swatch
+            adv = widths[n] = k.ADVANCE; area = k.box(-200, -200, 200, 200, 80).move(adv / 2, k.MID)
+            glyphs[n] = glyph(contours(area)); colr[n] = [(store(contours(x), adv), i) for x, i in ((area, k.TEXT), (area.shrink(k.RIM), k.NAMES.index(SWATCH[c])))]
     fb = FontBuilder(1000, isTTF=True)
     fb.setupGlyphOrder(list(glyphs)); fb.setupCharacterMap(cmap, [(u, VS15, n) for u, n in plain.items()] + [(u, VS16, None) for u in plain])
     fb.setupGlyf(glyphs)
@@ -155,7 +170,7 @@ def build(only=None):
                        "copyright": "Copyright 2026 The Arbux Font Project Authors (https://github.com/rogerbucks/arbux-font)",
                        "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
                        "licenseInfoURL": "https://openfontlicense.org"}, mac=False)
-    fb.setupOS2(version=4, sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300, sxHeight=500,
+    fb.setupOS2(version=4, sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=950, usWinDescent=0, sxHeight=500,
                 sCapHeight=700, usWeightClass=400, fsSelection=0xC0, achVendID="ARBX", fsType=0)
     fb.setupPost(keepGlyphNames=False); fb.font["head"].fontRevision = bv.VERSION
     fea = "languagesystem DFLT dflt;\nfeature ccmp {\n lookup VS { sub vs16 by NULL; } VS;\n"
@@ -164,6 +179,7 @@ def build(only=None):
     addOpenTypeFeaturesFromString(fb.font, fea + "} ccmp;\n")
     fb.font["COLR"] = buildCOLR(colr, version=0)
     fb.font["CPAL"] = buildCPAL([[tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)) + (1.0,) for h in k.PAL.values()]])
+    bv.finalize(fb.font, FAMILY, "Regular")
     return fb.font, len(done), len([x for x in ligs if ".tone" in x[1]])
 
 
@@ -187,8 +203,9 @@ def main(sheet=False):
     os.makedirs(OUT, exist_ok=True)
     font, n, tones = build(); path = f"{OUT}/ArbuxColour-Regular"
     font.save(path + ".ttf")
-    web = TTFont(path + ".ttf"); web.flavor = "woff2"; web.save(path + ".woff2")
+    web = TTFont(path + ".ttf", recalcTimestamp=False); web.flavor = "woff2"; web.save(path + ".woff2")
     print(f"Arbux Colour: {n} drawings, {tones} skin tones, {os.path.getsize(path + '.woff2') / 1024:.0f} KB web file")
+    os.makedirs(f"{ROOT}/fonts/colour", exist_ok=True); shutil.copy(path + ".woff2", f"{ROOT}/fonts/colour/")
     if sheet:
         write_sheet()
 

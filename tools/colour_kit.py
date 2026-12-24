@@ -159,10 +159,13 @@ def layers(parts):
 
 
 def one_colour(parts):
-    """The same picture in one colour: rims, dark details and coloured details are solid, the inside of a body is open."""
+    """The same picture in one colour: rims, dark details and coloured details are solid, the inside of a body is open.
+    Light details are cut out, unless there is nothing else to see."""
     out = Area()
+    dark = lambda p: p[0] == "text" or p[2] not in LIGHT if p[0] != "body" else p[2] in ("ink", "dark")
+    only_light = not any(dark(p) for p in parts)                      # white signs on a coloured plate: then they are what to show
     for p in parts:
-        if p[0] == "text" or (p[0] == "body" and p[2] in ("ink", "dark")) or (p[0] == "on" and p[2] not in LIGHT):
+        if dark(p) or (only_light and p[0] == "on"):
             out = out + p[1]
         elif p[0] == "on":
             out = out - p[1]

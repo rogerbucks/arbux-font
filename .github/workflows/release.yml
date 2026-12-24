@@ -7,7 +7,7 @@ on:
   push:
     tags: ["v*"]
   pull_request:
-    paths: [.github/workflows/release.yml, tools/build_release.py, tools/build_static.py, tools/export_ufo.py]
+    paths: [.github/workflows/release.yml, tools/build_release.py, tools/build_static.py, tools/build_colour.py, tools/export_ufo.py]
   workflow_dispatch:
 
 permissions:
@@ -50,15 +50,17 @@ jobs:
           failed=0
           for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
           exit $failed
-      - name: Build Micro, the single-weight fonts and the UFO sources
+      - name: Build Micro, the colour emoji, the single-weight fonts and the UFO sources
         run: |
           python tools/build_micro.py
+          python tools/build_colour.py
           python tools/build_static.py
           python tools/export_ufo.py
       - name: Check the letters, sizes and spacing
         run: |
           python tools/qa_separation.py
           python tools/qa_optimise.py
+          python tools/qa_colour.py
       - name: Check every font and pack the downloads
         env:
           TAG: ${{ github.event_name == 'push' && github.ref_name || '' }}

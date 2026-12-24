@@ -163,7 +163,7 @@ def job(tool, fn):
 d("🧑", lambda: person("p", "teal")); d("👨", lambda: person("m")); d("👩", lambda: person("w", "purple"))
 trio("👱", lambda k: person(k, "teal", "gold"))
 beard = lambda c="hair": [body(both(curve((0, -10), (60, 25, 110, 30, 150, 85), (182, 90), (190, -60, 110, -150, 0, -150))), c, 28), on(line((-38, -38), (-15, -62, 15, -62, 38, -38), w=20), "white")]
-trio("🧔", lambda k: person("m" if k != "w" else "w", "green", face="eyes", front=beard()))
+trio("🧔", lambda k: person("m" if k != "w" else "w", "blue" if k == "m" else "green", face="eyes", front=beard()))
 for tool, st, c in (("🦰", None, "orange"), ("🦱", "curly", "hair"), ("🦳", None, "pale"), ("🦲", "bald", "hair")):
     job(tool, lambda k, st=st, c=c: person(k, {"m": "blue", "w": "purple", "p": "teal"}[k], c, style=st))
 child = lambda k, c, st=None: [*mini(person(k, c, style=st), 0.92, 0, -10)]
@@ -210,7 +210,7 @@ d("🥷", lambda: [body(curve((-290, -325), (-290, -60, -120, -95, 0, -95), (120
 trio("👷", lambda k: person(k, "orange", front=[*hard_hat("yellow"), on(both(rect(60, -290, 110, -120)), "yellow")]))
 crown = [body(shape((-160, 290), (-80, 210), (0, 310), (80, 210), (160, 290), (140, 150), (-140, 150), r=12), "gold", 24), on(disc(0, 190, 22), "red")]
 d("🫅", lambda: person("p", "purple", front=crown)); d("🤴", lambda: person("m", "red", front=crown)); d("👸", lambda: person("w", "pink", front=crown))
-trio("👳", lambda k: person("m" if k != "w" else k, "teal", style="none" if k != "w" else None, face="smile", front=[body(join(disc(0, 200, 205, 125)), "orange", 32), ink(line((-150, 160), (0, 280), w=20), line((150, 160), (-20, 250), w=20)), *bit(disc(0, 215, 30), "red", 12)]))
+trio("👳", lambda k: person("m" if k != "w" else k, "teal", style="none" if k != "w" else None, face="smile", front=[body(join(disc(0, 200, 205, 125)), "purple" if k == "p" else "orange", 32), ink(line((-150, 160), (0, 280), w=20), line((150, 160), (-20, 250), w=20)), *bit(disc(0, 215, 30), "red", 12)]))
 d("👲", lambda: person("m", "red", front=[body(curve((-185, 130), (-185, 340, 185, 340, 185, 130)), "ink", 28), on(disc(0, 285, 28), "red")]))
 d("🧕", lambda: [body(join(disc(0, 80, 240, 240), curve((-290, -325), (-290, 60, 290, 60, 290, -325))), "purple"), on(disc(0, 60, 150, 160), "skin"), ink(eyes_(55), line((-48, -15), (-22, -45, 22, -45, 48, -15), w=22)), ink(line((-150, -110), (0, -190), (180, -120), w=20))])
 trio("🤵", lambda k: person(k, "ink", front=[on(shape((-85, -132), (85, -132), (0, -290), r=4), "white"), on(both(shape((0, -150), (55, -120), (55, -185), r=4)), "red")]))
@@ -231,7 +231,7 @@ trio("🧙", lambda k: person(k, "purple", "pale" if k == "m" else "hair", face=
 trio("🧚", lambda k: person(k, "green", "gold", behind=[body(both(join(disc(240, 60, 90, 170).rot(-25, 240, 60), disc(240, -180, 85, 100))), "sky", 30)], front=[on(star(5, 50, 0.5, x=0, y=250), "yellow")]))
 trio("🧛", lambda k: person(k, "ink", "ink", face="eyes", behind=[body(both(shape((60, -60), (260, 80), (300, -325), (0, -325), r=12)), "red", 30)], front=[ink(line((-55, -20), (55, -20), w=20)), white(both(shape((20, -24), (42, -24), (31, -62), r=3))), on(shape((-60, -132), (60, -132), (0, -250), r=4), "white")]))
 trio("🧝", lambda k: person(k, "green", "gold", behind=[body(both(shape((150, 90), (320, 180), (170, 0), r=14)), "skin", 26)]))
-trio("🧞", lambda k: recolour(person(k, "purple", "ink", style="bun" if k != "m" else "bald", front=[on(line((-180, -230), (180, -230), w=34), "gold"), *([body(shape((-40, -120), (40, -120), (0, -200), r=10), "ink", 16)] if k == "m" else [])]), skin="sky"))
+trio("🧞", lambda k: recolour(person(k, "purple", "ink", style={"p": "bun", "m": "bald", "w": "long"}[k], front=[on(line((-180, -230), (180, -230), w=34), "gold"), *([body(shape((-40, -120), (40, -120), (0, -200), r=10), "ink", 16)] if k == "m" else [])]), skin="sky"))
 trio("🧟", lambda k: recolour(person(k, "brown", "dark", face="none", front=[white(both(disc(68, 65, 38))), ink(both(disc(68, 65, 14)), line((-60, -40), (-30, -10), (0, -40), (30, -10), (60, -40), w=18), line((60, 150), (120, 120), w=16))]), skin="lime"))
 d("🧌", lambda: [body(both(shape((150, 90), (325, 190), (190, -20), r=14)), "green", 28), *recolour(person("m", "brown", "forest", style="curly", face="eyes", front=[ink(line((-70, -30), (70, -30), w=22)), white(both(shape((30, -30), (62, -30), (46, 25), r=4))), *bit(disc(0, 20, 50, 40), "lime", 16)]), skin="green")])
 d("🫈", lambda: [body(join(disc(0, 60, 250, 260), curve((-300, -325), (-300, 0, 300, 0, 300, -325)), *[shape((x - 30, -300), (x + 30, -300), (x, -330), r=4) for x in (-200, 0, 200)]), "brown"), on(disc(0, 50, 145, 125), "tan"), ink(eyes_(75), disc(0, 25, 26, 18), line((-50, -25), (50, -25), w=20)), ink(*[line((x, -140), (x - 14, -200), w=20) for x in (-150, -50, 50, 150)])])

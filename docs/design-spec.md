@@ -139,7 +139,7 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - **Batch 4, 2026-12-24:** those four groups, 612 characters: mahjong tiles and dominoes, musical notation (modern, old, chant and
   Kievan), alchemical signs with the newest planet signs, and full-width letters. 8,211 characters in all. Each group has a web
   file of its own.
-- 💡 **Claude, not included:** emoji pictures (🌍 🚗), which the device draws in colour; playing cards; and Byzantine music.
+- 💡 **Claude, not included in Sans and Mono:** emoji pictures (🌍 🚗), which Arbux Colour has; playing cards; and Byzantine music.
 - 💡 **Claude, 2026-12-24:** music and tiles keep one weight and stay upright in italics. A note written as head, stem and flag is drawn
   as one note. Alchemy signs and full-width letters get bolder and lean like text.
 - 💡 **Claude, 2026-12-24:** a full-width character is one em wide in Sans and exactly two cells in Mono, so columns stay in line.
@@ -155,6 +155,24 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - 💡 **Claude:** Arbux Micro keeps its first set. The new characters are too detailed for a five-pixel letter.
 - 💡 **Claude:** a dense new character thickens less than its neighbours in bold, so its gaps stay open
   (`tools/fit_bold.py`). Box, block and braille characters have one fixed width in every font and never lean, so they join up.
+
+### Colour emoji: Arbux Colour
+
+- ✅ **Roger, 2026-12-24:** colour symbols are welcome. The choice was **every emoji, in style A**: an outline in the text colour with flat colours
+  inside. All are Arbux originals. This replaces the decision of 2026-12-21 to leave colour emoji to the device.
+- 💡 **Claude:** it is a separate font, so Sans and Mono keep their approved one-colour symbols and their size. All 3,944 emoji of Unicode 17 are
+  in: 1,914 pictures and 2,030 skin-tone versions. Signs that Arbux Sans has keep that drawing, with colour added.
+- 💡 **Claude:** one weight, never slanted. In bold the outline would swallow the colour.
+- 💡 **Claude:** the format is COLR version 0, because Safari can't show version 1. Apps without colour fonts show a one-colour drawing. For a
+  country's flag that is its two letters.
+- 💡 **Claude:** the outline follows the text colour, so every emoji shows on light and dark. Details inside a colour use a fixed dark ink.
+- 💡 **Claude:** coloured circles and squares keep their hatching, so colour-blind readers can tell them apart.
+- 💡 **Claude:** coats of arms, seals and writing on flags are simplified. The Arabic on the flags of Saudi Arabia and Iraq, and the
+  Japanese characters on signs such as 🈶, still need a reader's check.
+- 💡 **Claude:** territories without a widely used flag of their own show the flag they fly officially, such as France's for Réunion.
+- 💡 **Claude, on web pages:** name Arbux Colour before Arbux Sans. The other way round, Sans draws the signs it has in one colour, and a flag
+  as two boxed letters. Keycaps such as 1️⃣ come from the device, because the font must not take over ordinary digits.
+- The drawings are in `tools/colour_*.py`, the list of emoji in `tools/colour_emoji.txt`, and the checks in `tools/qa_colour.py`.
 
 ## 8. Files and use
 
@@ -190,7 +208,7 @@ design to save space (✅ Roger).
 
 ## 9. What Arbux won't do
 
-- 🚫 **Colour emoji.** The device supplies them. (✅ Roger chose one-colour symbols instead)
+- 🚫 **Colour in Arbux Sans or Mono.** Their symbols stay one colour. Colour emoji are in a separate font, Arbux Colour (section 7).
 - 🚫 **Borrowed letters.** Overseas scripts are drawn as originals or left to the device's fonts. (✅ Roger, 2026-12-24)
 - 🚫 **Trade clear letters for style or smaller files.** (💡 Claude, follows from section 2)
 

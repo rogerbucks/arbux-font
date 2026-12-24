@@ -26,6 +26,7 @@ REPO = "rogerbucks/arbux-font"
 VARIABLE = [f"{f}{i}[opsz,wght]" for f in ("ArbuxSans", "ArbuxMono") for i in ("", "-Italic")]
 STATIC = [f"{f}-{style_name(w, i)}" for f in ("ArbuxSans", "ArbuxMono") for i in (False, True) for _, w in WEIGHTS]
 STATIC.append("ArbuxMicro-Regular")
+COLOUR = "ArbuxColour-Regular"
 INSTALL = f"""Arbux {VERSION}
 
 {{what}}
@@ -56,7 +57,7 @@ def check(path):
     ps = next((ps[:-len(p) - 1] for p in PARTS if "[" in base and ps.endswith("-" + p)), ps)      # parts of the same font
     if "[" in base and "-" not in ps:
         ps += "-Regular"
-    family = {"ArbuxSans": "Arbux Sans", "ArbuxMono": "Arbux Mono", "ArbuxMicro": "Arbux Micro"}[ps.split("-")[0]]
+    family = {"ArbuxSans": "Arbux Sans", "ArbuxMono": "Arbux Mono", "ArbuxMicro": "Arbux Micro", "ArbuxColour": "Arbux Colour"}[ps.split("-")[0]]
     want = {3: f"{VERSION};ARBX;{ps}", 5: f"Version {VERSION}", 6: ps, 14: "https://openfontlicense.org"}
     bad += [f"{base}: name {i} is {name(i)!r}, expected {v!r}" for i, v in want.items() if name(i) != v]
     if (name(16) or name(1)) != family:
@@ -101,6 +102,7 @@ To use them:
   2. Link one stylesheet:   <link rel="stylesheet" href="arbux/arbux.css">
   3. Use the fonts:         body {{ font-family: "Arbux Sans", sans-serif; }}
                             code {{ font-family: "Arbux Mono", monospace; }}
+     For Arbux's own colour emoji, name that font first:   body {{ font-family: "Arbux Colour", "Arbux Sans", sans-serif; }}
 
 You don't need to pick files. Each font is stored in groups of characters, and a browser downloads only the groups a page uses.
 Keep the folders and file names as they are, so the stylesheet can find them.
@@ -108,6 +110,7 @@ Keep the folders and file names as they are, so the stylesheet can find them.
 variable/  the fonts arbux.css uses, in every weight and size. The file without a group name has the everyday characters. The others:
 {groups}
 static/    one file per weight, without the rarer letters and symbols, for tools that can't use variable fonts.
+colour/    Arbux Colour, every emoji in one file. A page that has no emoji doesn't download it.
 arbux-zoom.js  optional, for apps that zoom: it picks the letter design that suits the size on screen.
 """
 
@@ -120,6 +123,7 @@ def main(argv=None):
         sys.exit(f"tag {a.tag} does not match the fonts' version: set VERSION in tools/build_var.py or tag v{VERSION}")
     var, st = bv.OUT, f"{bv.OUT}/static"
     ttf = [(f"{var}/{n}.ttf", f"variable/{n}.ttf") for n in VARIABLE] + [(f"{st}/{n}.ttf", f"static/{n}.ttf") for n in STATIC]
+    ttf.append((f"{bv.ROOT}/build/colour/{COLOUR}.ttf", f"colour/{COLOUR}.ttf"))
     otf = [(f"{st}/{n}.otf", f"{n}.otf") for n in STATIC]
     web = [(s[:-4] + ".woff2", d[:-4] + ".woff2") for s, d in ttf]
     web += [(f"{var}/{x}.woff2", f"variable/{x}.woff2") for n in VARIABLE for _, x in parts(n)]
@@ -138,10 +142,11 @@ def main(argv=None):
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(OUT)
     pack("TTF", ttf, INSTALL.format(
-        what="Arbux Sans and Arbux Mono, plus Arbux Micro, a pixel font for crisp 8px text.",
+        what="Arbux Sans and Arbux Mono, plus Arbux Micro, a pixel font for crisp 8px text, and Arbux Colour, every emoji in colour.",
         which="Install one folder, not both, because the fonts share the same names:\n"
               "  variable/  every weight and size in one file per style. Best for current apps.\n"
-              "  static/    one file per weight. For apps that don't support variable fonts. Arbux Micro is here."))
+              "  static/    one file per weight. For apps that don't support variable fonts. Arbux Micro is here.\n"
+              "colour/ is a separate font, so you can add it to either. Apps that can't show colour fonts draw its emoji in one colour."))
     pack("OTF", otf, INSTALL.format(
         what="Single-weight OpenType fonts for design and print apps.",
         which="Install these or the TTF fonts, not both, because they share the same names.\n"
@@ -158,6 +163,7 @@ def main(argv=None):
 
 - **Arbux Sans** and **Arbux Mono**, upright and italic, in seven weights that adjust themselves from tiny to large text.
 - **Arbux Micro**, a pixel font for crisp 8px text.
+- **Arbux Colour**, every Unicode 17 emoji in flat colours with an outline, skin tones and flags included. It is a separate font, so nothing changes unless you use it.
 - Latin, Vietnamese, Greek and Cyrillic, plus arrows, ticks, stars and other symbols.
 - Optional letter shapes for dyslexic readers (`ss01`) and children (`ss02`).
 

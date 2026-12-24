@@ -1,5 +1,5 @@
 """Build every Arbux font in order: Sans (upright + italic), Mono, Micro, static + hinted,
-the web fonts split into groups of characters (tools/webfonts.py), Obsidian CSS, UFO sources (build/sources); copy the WOFF2 files into fonts/
+the web fonts split into groups of characters (tools/webfonts.py), Arbux Colour (emoji), Obsidian CSS, UFO sources (build/sources); copy the WOFF2 files into fonts/
 and redraw the README's pictures from them.
 After the variable fonts, the separation test runs (tools/qa_separation.py, report in build/qa/separation.txt);
 the build stops if a glyph not in tools/qa_separation_known.txt loses a gap or counter at ExtraBold.
@@ -11,7 +11,7 @@ import glob, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from multiprocessing import get_context
 from fontTools.ttLib import TTFont
-import build_var, build_mono, build_micro, build_static, webfonts
+import build_var, build_mono, build_micro, build_static, build_colour, qa_colour, webfonts
 
 ROOT = build_var.ROOT
 
@@ -51,6 +51,9 @@ if __name__ == "__main__":
     build_micro.main()
     build_static.main()
     copy_woff2()
+    build_colour.main()                     # after copy_woff2: signs that Arbux Sans has keep its drawing
+    if not qa_colour.main():
+        sys.exit("the colour emoji test failed")
     import make_readme, build_obsidian
     make_readme.main()                      # the README's pictures and facts, drawn from the new fonts
     build_obsidian.main() if hasattr(build_obsidian, "main") else None

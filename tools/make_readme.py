@@ -1,6 +1,6 @@
 """Draw the README's pictures from the real fonts and fill in its facts, so the page always shows the latest build.
 
-Reads the web fonts in fonts/variable/, writes docs/readme/<name>-light.svg and -dark.svg, and rewrites the part of
+Reads the web fonts in fonts/, writes docs/readme/<name>-light.svg and -dark.svg, and rewrites the part of
 README.md between the facts markers. Letters are stored as outlines, because GitHub does not load fonts in a README.
 tools/build_all.py runs this on every full build.
 
@@ -21,7 +21,7 @@ THEMES = {"light": dict(ink="#1f2328", mute="#59636e", acc="#c93a22", line="#d1d
 W = 880                                   # about as wide as GitHub shows a README, so sizes are close to real pixels
 WEIGHTS = [(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold"),
            (800, "ExtraBold")]
-FONTS, FACES = {}, {}
+FONTS, FACES, COLOUR = {}, {}, {}
 
 
 def path_of(key):
@@ -35,6 +35,8 @@ def load():
             f.flavor = None
             b = io.BytesIO(); f.save(b)
             FACES[key, name] = hb.Face(b.getvalue())
+    f = COLOUR["font"] = TTFont(f"{ROOT}/fonts/colour/ArbuxColour-Regular.woff2"); f.flavor = None
+    b = io.BytesIO(); f.save(b); COLOUR["face"] = hb.Face(b.getvalue())
 
 
 def file_with(font, char):
@@ -156,7 +158,30 @@ def mono(c):
     return p
 
 
-PICTURES = [hero, clear, weights, sizes, languages, mono]
+EMOJI = """😀 😂 🥰 😎 🤔 😴 🥳 🤖 👋 👍 🤝🏽 👩🏽‍💻 🧑🏿‍🚀 👨🏻‍🍳
+🐶 🦊 🐼 🦋 🐙 🌻 🌵 🍎 🍕 🍔 🍩 ☕ 🚗 ✈️
+🏠 🌈 ⚡ 🎉 🎁 ⚽ 🎸 📷 💡 📚 ❤️ ✅ ⚠️ 🏳️‍🌈
+🇦🇺 🇧🇷 🇨🇦 🇫🇷 🇬🇷 🇮🇳 🇯🇵 🇰🇪 🇰🇷 🇳🇿 🇺🇦 🇺🇸 🇻🇳 🇿🇦"""
+
+
+def colour(c):
+    """Emoji from Arbux Colour: each is a stack of flat outlines."""
+    p = Picture(268, c); f = COLOUR["font"]; hbf = hb.Font(COLOUR["face"]); order = f.getGlyphOrder(); layers = f["COLR"].ColorLayers
+    palette = [f"#{x.red:02x}{x.green:02x}{x.blue:02x}" for x in f["CPAL"].palettes[0]]
+    for j, row in enumerate(EMOJI.split("\n")):
+        for i, emoji in enumerate(row.split()):
+            buf = hb.Buffer(); buf.add_str(emoji); buf.guess_segment_properties(); hb.shape(hbf, buf)
+            if len(buf.glyph_infos) != 1:
+                sys.exit(f"Arbux Colour does not draw {emoji} as one picture")
+            uses = []
+            for x in layers[order[buf.glyph_infos[0].codepoint]]:
+                gid, _ = p.outline(hbf, ("colour", f.getGlyphID(x.name)))
+                uses.append(f'<use href="#{gid}" fill="{c["ink"] if x.colorID == 0xFFFF else palette[x.colorID]}"/>')
+            p.body.append(f'<g transform="translate({i * 63.2:.1f} {54 + j * 66}) scale(.076 -.076)">{"".join(uses)}</g>')
+    return p
+
+
+PICTURES = [hero, clear, weights, sizes, languages, mono, colour]
 
 
 def characters():
