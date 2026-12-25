@@ -1,0 +1,31 @@
+TAGBANWA: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Tagbanwa letters stand on the line and are as tall as capitals. A small hook above or below changes the vowel.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1760 | ᝠ | letter | none | normal | yes | 1 | a deep curve like Latin u with a hook at its left top and its right top, and a small tail below its left side
+U+1761 | ᝡ | letter | none | tall | no | 2 | a deep curve like Latin u with a hook at each top, and a short stroke above its right side
+U+1762 | ᝢ | letter | none | tall | yes/no | 1 | a wavy line that runs down
+U+1763 | ᝣ | letter | none | normal | no | 1 | two crossing curves
+U+1764 | ᝤ | letter | none | normal/tall | no | 1 | an arched roof with a wavy line hanging down from its middle
+U+1765 | ᝥ | letter | none | normal | no | 1 | a fork open to the left, and a stroke that hooks down at the right
+U+1766 | ᝦ | letter | none | tall | yes | 1 | a wavy line that runs down, and from its middle a stroke that hooks back at the right
+U+1767 | ᝧ | letter | none | tall | no | 1 | a deep curve like Latin u with a hook at each top, and a longer curve above its right side
+U+1768 | ᝨ | letter | none | normal | no | 1 | an arched roof on a stem
+U+1769 | ᝩ | letter | none | normal | no | 1 | a deep curve like Latin u with a hook at each top, and a stroke down from its right side
+U+176A | ᝪ | letter | middle middle | normal | no | 1 | a wide ring
+U+176B | ᝫ | letter | bottom/middle left/middle | normal | no | 1 | a deep curve like Latin u with a hook at each top and a bar across the middle
+U+176C | ᝬ | letter | none | normal | no | 1 | a deep curve like Latin u with a hook at its left top, its right side curling round at the top
+U+176E | ᝮ | letter | none | normal | no | 1 | a deep curve like Latin u with a hook at each top, and a line of small steps down from its right side
+U+176F | ᝯ | letter | none | normal | no | 1 | a big curve open at the right, with a second curve from its foot that turns down at the right
+U+1770 | ᝰ | letter | none | normal | no | 1 | a deep curve like Latin u with a hook at its left top, its right side going on as a wavy line that runs down
+U+1772 | ◌ᝲ | above | 0 | small | no | 1 | a vowel sign: a small hook above
+U+1773 | ◌ᝳ | below | 0 | small | yes | 1 | a vowel sign: a small hook below

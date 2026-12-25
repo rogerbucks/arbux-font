@@ -1,0 +1,36 @@
+HANUNOO: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Hanunoo letters are leaning strokes cut into bamboo, as tall as capitals. A bar above or below changes the vowel.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1720 | ᜠ | letter | none | normal | no | 1 | a slanting stem with a bar rising to it from the left, and a long stroke from its foot to the upper right
+U+1721 | ᜡ | letter | none | normal | no | 2 | a slanting stem with a bar rising to it from the left, a long stroke from its foot to the upper right, and a short stroke below that one
+U+1722 | ᜢ | letter | none | normal | no | 1 | like the digit 3 made of straight strokes
+U+1723 | ᜣ | letter | middle/top middle/right | normal | no | 1 | a slanting stem whose top makes a loop to the right
+U+1724 | ᜤ | letter | none | normal | no | 1 | like a leaning Cyrillic И
+U+1725 | ᜥ | letter | none | normal | no | 1 | like a leaning Latin K whose arm starts at the foot
+U+1726 | ᜦ | letter | none | normal | no | 1 | like a leaning Latin W
+U+1727 | ᜧ | letter | none | normal | no | 2 | a short slanting stem with a dash above, a bar rising to it from the left, and a long stroke from its foot to the upper right
+U+1728 | ᜨ | letter | top right | normal | no | 1 | a flat top and two slanting stems, the second making a loop at its top
+U+1729 | ᜩ | letter | none | normal | no | 1 | a slanting stem with a bar rising to it from the left, a long stroke to the upper right, and a short stroke down from its middle
+U+172A | ᜪ | letter | none | normal | no | 1 | like the digit 7 with a sagging top
+U+172B | ᜫ | letter | bottom/middle left/middle | normal | no | 1 | a slanting stem with a bar rising to it from the left, a long stroke to the upper right, and a stroke that crosses it to the lower right
+U+172C | ᜬ | letter | none | normal | no | 1 | a bar rising to a shape like a leaning Cyrillic И
+U+172D | ᜭ | letter | none | normal | no | 1 | one level bar
+U+172E | ᜮ | letter | none | normal | yes | 1 | like a leaning Cyrillic И whose foot goes on into a hook below the line
+U+172F | ᜯ | letter | none | normal | no | 1 | a slanting stem with a bar rising to it from the left, a long stroke to the upper right, and a cup at its top
+U+1730 | ᜰ | letter | none | normal | yes | 1 | a bar rising to a slanting stem, a stroke to a second stem, and from its foot a stroke that turns down below the line
+U+1731 | ᜱ | letter | none | normal | no | 1 | a slanting stem and a long curve from its foot to the upper right
+U+1732 | ◌ᜲ | above | 0 | small | no | 1 | a vowel sign: a bar above
+U+1733 | ◌ᜳ | below | 0 | small | yes | 1 | a vowel sign: a bar below
+U+1734 | ᜴ | letter | none | tall | yes | 1 | the sign that takes the vowel away: a long curve from below the line up to the right
+U+1735 | ᜵ | letter | none | tall | yes | 1 | the single punctuation mark: a tall leaning stroke
+U+1736 | ᜶ | letter | none | tall | yes | 2 | the double punctuation mark: two tall leaning strokes
