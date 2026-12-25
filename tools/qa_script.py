@@ -42,7 +42,15 @@ THAI = [chr(u) for u in (*range(0xE01, 0xE31), 0xE32, *range(0xE40, 0xE46))]
 DEVA = [chr(u) for u in (*range(0x905, 0x90C), 0x90F, 0x910, 0x911, 0x913, 0x914, *range(0x915, 0x929), *range(0x92A, 0x931), 0x932, 0x933, *range(0x935, 0x93A))]
 BENG = [chr(u) for u in (*range(0x985, 0x98C), 0x98F, 0x990, 0x993, 0x994, *range(0x995, 0x9A9), *range(0x9AA, 0x9B1), 0x9B2, *range(0x9B6, 0x9BA), 0x9CE, 0x9DC, 0x9DD, 0x9DF)]
 GURU = [chr(u) for u in (0xA05, 0xA06, 0xA07, 0xA08, 0xA09, 0xA0A, 0xA0F, 0xA10, 0xA13, 0xA14, *range(0xA15, 0xA29), *range(0xA2A, 0xA31), 0xA32, 0xA35, 0xA38, 0xA39, 0xA5C, 0xA72, 0xA73)]
-SCRIPTS = {"punjabi": dict(
+GUJR = [chr(u) for u in (*range(0xA85, 0xA8C), 0xA8D, 0xA8F, 0xA90, 0xA91, 0xA93, 0xA94, *range(0xA95, 0xAA9), *range(0xAAA, 0xAB1), 0xAB2, 0xAB3, *range(0xAB5, 0xABA))]
+SCRIPTS = {"gujarati": dict(
+    code="Gujr", ocr="guj", again=True, letters=GUJR, words="/usr/share/hunspell/gu_IN.dic", ref="ન", joined=False, hanging=True, bases=GUJR[13:],
+    trusted=[FREE + f for f in ("noto/NotoSansGujarati-Regular.ttf", "lohit-gujarati/Lohit-Gujarati.ttf", "noto/NotoSerifGujarati-Regular.ttf", "samyak-fonts/Samyak-Gujarati.ttf")],
+    marks=[*"ાિીુૂૃેૈોૌૅૉંઃ઼્", *(v + "ં" for v in "ાિીુૂેૈો"), "્ર", "્ય", "્વ", "્મ", "્ત", "્યા", "્રિ", "્રી", "્રે", "્રો", "્રુ", "્યું"], room=(-700, 1330),
+    # The start of the Universal Declaration of Human Rights in Gujarati, and words with every sign
+    pointed="પ્રતિષ્ઠા અને અધિકારોની દૃષ્ટિએ સર્વ માનવો જન્મથી સ્વતંત્ર અને સમાન હોય છે તેમનામાં વિચારશક્તિ અને અંતઃકરણ હોય છે અને તેમણે પરસ્પર બંધુત્વની ભાવનાથી વર્તવું જોઇએ "
+            "ગુજરાતી ક્ષમા જ્ઞાન ત્રણ શ્રી દ્રાક્ષ વિદ્યા ઉદ્યોગ સિદ્ધ દ્વાર પદ્મ ચિહ્ન બ્રહ્મા હૃદય રુચિ રૂપ જાજમ જીવન સત્તા પટ્ટી ચિઠ્ઠી હડ્ડી ઋતુ ઊંટ ઈંટ ઍપલ ઑફિસ ઐતિહાસિક ઔષધ ઓગણીસ ઝાડ ઠંડી ઢોલ થાળી ધનુષ ફળ ભાષા ળ ષટ્કોણ કૅમેરા કૉલેજ ધર્મ સૂર્ય કર્યું ડ્રેસ ટ્રેન કૃપા ઘડિયાળ વાઙ્મય ચઞ્ચુ ૐ ૦૧૨૩૪૫૬૭૮૯"),
+    "punjabi": dict(
     code="Guru", ocr="pan", again=True, letters=GURU, words="tesseract:pan", ref="ਸ", joined=False, hanging=True, bases=[c for c in GURU[10:] if c not in "ੲੳ"],
     trusted=[FREE + f for f in ("noto/NotoSansGurmukhi-Regular.ttf", "lohit-punjabi/Lohit-Gurmukhi.ttf", "fonts-guru-extra/Saab.ttf", "noto/NotoSerifGurmukhi-Regular.ttf")],
     marks=[*"ਾਿੀੁੂੇੈੋੌੰੱਂ਼੍", *(v + "ਂ" for v in "ਾੀੇੈੋੌ"), *(v + "ੰ" for v in "ਿੁੂ"), *(v + "ੱ" for v in "ਿੁੇ"), "੍ਰ", "੍ਹ", "੍ਵ", "੍ਯ", "੍ਰਿ", "੍ਰੀ", "੍ਰੇ", "੍ਹੇ", "੍ਰੋ", "੍ਰੁ"], room=(-700, 1330),

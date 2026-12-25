@@ -824,20 +824,7 @@ def features(met, k):
     L.append("feature pres {\n lookup YA_LOW {\n  sub [" + " ".join(name(c) + ".half" for c in ROUND) + "] uni092F' by uni092F.low;\n } YA_LOW;")
     # The sign i: the stem it must reach is the sum of the half letters' widths and the stem's place in the last one
     half_n = [n for n in LETTERS if n.endswith(".half") or n == "eyelash"]; full = [n for n in LETTERS if n in met and n not in half_n and not n.startswith("uni093F") and (LETTERS[n][0] is None or 0x915 <= LETTERS[n][0] <= 0x939 or 0x958 <= LETTERS[n][0] <= 0x95F or 0x978 <= LETTERS[n][0] <= 0x97F)]
-    own = met["uni093F"][1] + k.w; to = {}
-    for n in full:
-        st, at = parts(LETTERS, n, k); to[n] = own + met[n][0] - (hg.span([s for s in st if not isinstance(s, Dot)][:len(st) - at.get("free", 0)])[0] - k.w if "lx" not in at else at["lx"] * k.q) + at.get("xs", 0.3) * k.q
-    pick = lambda d: min(REACH, key=lambda t: abs(REACH[t] * k.q - d)); L.append(" lookup REACH {")
-    for hs in (0, 1, 2):
-        wide_ = {round(met[n][2] / 40) * 40 for n in half_n} if hs else {0}; groups = {w: [n for n in half_n if round(met[n][2] / 40) * 40 == w] for w in wide_} if hs else {0: []}
-        if hs == 2:
-            L += [f"  sub uni093F' [{' '.join(half_n)}] [{' '.join(half_n)}] [{' '.join(full)}] by uni093F.w6;"]; continue
-        for w, hn in sorted(groups.items()):
-            bins = {}
-            for n in full:
-                bins.setdefault(pick(to[n] + w), []).append(n)
-            L += [f"  sub uni093F' {'[' + ' '.join(hn) + '] ' if hs else ''}[{' '.join(ns)}] by uni093F{t};" for t, ns in bins.items() if t]
-    L.append(" } REACH;\n} pres;")
+    L.append(hg.reach_rules(LETTERS, REACH, "uni093F", met, k, half_n, full) + "\n} pres;")
     lean = [n for n, (_, d) in LETTERS.items() if n in met and parts(LETTERS, n, k)[1].get("lift")] + ["uni0946", "uni0947", "uni0948", "uniA8FF", "uni093A", "reph", "reph.join"]
     L.append(f"feature abvs {{\n sub [{' '.join(lean)}] uni0901' by moon.right;\n sub [uni0947 uni0948 uni094B uni094C] reph' by reph.join;\n}} abvs;")
     rule("blws", [(f"{r} uni0941", "ra_u"), (f"{r} uni0942", "ra_uu"), ("uni0926 uni0941", "da_u"), ("uni0939 uni0943", "ha_ri")])

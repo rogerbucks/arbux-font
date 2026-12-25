@@ -157,6 +157,23 @@ def mark_code(mod, at, box, p):
     return "\n".join(L + ["} mkmk;"]) + "\n"
 
 
+def reach_rules(letters, reach, sign, met, k, half_n, full):
+    """GSUB: how far the arch of the sign i (`sign`, with one glyph per entry of `reach`) goes. It ends over the stem of the letter it belongs to, and that
+    stem's place is the sum of the half letters' widths and the stem's place in the last letter."""
+    own = met[sign][1] + k.w; to = {}; L = [" lookup REACH {"]
+    for n in full:
+        st, at = parts(letters, n, k); to[n] = own + met[n][0] - (span([s for s in st if not isinstance(s, Dot)][:len(st) - at.get("free", 0)])[0] - k.w if "lx" not in at else at["lx"] * k.q) + at.get("xs", 0.3) * k.q
+    pick = lambda d: min(reach, key=lambda t: abs(reach[t] * k.q - d)); size = lambda n: round(met[n][2] / 40) * 40
+    for hs in (0, 1):
+        for w in sorted({size(n) for n in half_n}) if hs else (0,):
+            bins = {}; hn = [n for n in half_n if size(n) == w]
+            for n in full:
+                bins.setdefault(pick(to[n] + w), []).append(n)
+            L += [f"  sub {sign}' {'[' + ' '.join(hn) + '] ' if hs else ''}[{' '.join(ns)}] by {sign}{t};" for t, ns in bins.items() if t]
+    L.append(f"  sub {sign}' [{' '.join(half_n)}] [{' '.join(half_n)}] [{' '.join(full)}] by {sign}{max(reach, key=reach.get)};")
+    return "\n".join(L + [" } REACH;"])
+
+
 def headline(k, x0, x1): return wide(S(x0, k.H).L(x1, k.H), k, k.lh)
 
 
