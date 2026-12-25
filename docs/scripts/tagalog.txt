@@ -1,0 +1,39 @@
+TAGALOG: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Baybayin letters stand on the line and are as tall as capitals. A dot above or below changes the vowel, and a cross below takes it away.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+Measured on one font only, because hardly any font has them: U+170D U+1715 U+171F
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1700 | ᜀ | letter | none | tall | no | 1 | a deep curve like Latin u whose right side bends over, its left side crossed by a long bar and joined by a short bar
+U+1701 | ᜁ | letter | none | normal | no | 2 | a wave over a shape with two points
+U+1702 | ᜂ | letter | none | normal | no | 1 | like the digit 3
+U+1703 | ᜃ | letter | none | normal | no | 1 | two waves, one above the other, joined by an upright
+U+1704 | ᜄ | letter | none | normal | no | 1 | like the digit 3 joined at the top to a stroke that comes down and turns right
+U+1705 | ᜅ | letter | none | normal | no | 1 | a round stroke with a hook at each end, joined in the middle to a hook at the right
+U+1706 | ᜆ | letter | none | normal | no | 1 | a stroke that rises and bends over to the right, with a small hook at its left
+U+1707 | ᜇ | letter | none | normal | no | 1 | a wave on top, and from its left a deep curve that ends in a second wave below
+U+1708 | ᜈ | letter | none | normal | yes/no | 1 | a tall arch with a wavy line hanging down inside
+U+1709 | ᜉ | letter | none | normal | no | 1 | a deep curve like Latin u with a bar at its left top, its right side bending over, and a short stroke down from the right side
+U+170A | ᜊ | letter | middle middle | normal | no | 1 | a round ring with a point that goes in at the foot
+U+170B | ᜋ | letter | bottom/middle left/middle | normal | no | 1 | a deep curve like Latin u with a bar at its left top, its right side bending over, and an arched bar across the middle
+U+170C | ᜌ | letter | none | normal | no | 1 | a deep curve like Latin u with a bar at its left top, its right side curling round at the top
+U+170D | ᜍ | letter | none | normal | no | 1 | a wave on top, and from its left a deep curve that ends in a second wave below, crossed by a short stroke
+U+170E | ᜎ | letter | none | normal | no | 1 | a wave on top with a wavy line hanging down from its middle
+U+170F | ᜏ | letter | none | normal | no | 1 | a deep round curve with a bar at its left top, its right side curling in over the top
+U+1710 | ᜐ | letter | none | normal | no | 1 | a flag and a stem, joined from the foot to a shape like the digit 3
+U+1711 | ᜑ | letter | none | normal | no | 1 | a level wave
+U+1712 | ◌ᜒ | above | 0 | small | no | 1 | a vowel sign: a dot above
+U+1713 | ◌ᜓ | below | 0 | small | yes | 1 | a vowel sign: a dot below
+U+1714 | ◌᜔ | below | 0 | small | yes | 1 | the sign that takes the vowel away: a small cross below
+U+1715 | ᜕ | letter | none | normal | yes | 1 | a sign that takes the vowel away: a stroke from below the line that turns up at the right
+U+171F | ᜟ | letter | none | normal/tall | no | 1 | a stem that hooks up at its left foot and carries a narrow digit 3 at its right
+U+1735 | ᜵ | letter | none | tall | yes | 1 | the single punctuation mark: a tall leaning stroke
+U+1736 | ᜶ | letter | none | tall | yes | 2 | the double punctuation mark: two tall leaning strokes

@@ -1,0 +1,43 @@
+BUGINESE: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Buginese (Lontara) letters are hills and valleys of leaning strokes. Vowel signs are dots and small angles around the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1A00 | ᨀ | letter | none | tall | no | 2 | two leaning strokes side by side
+U+1A01 | ᨁ | letter | none | tall | no | 2 | a hill, a valley and a long arm that leans back to the upper left, with a dot under the hill
+U+1A02 | ᨂ | letter | none | tall | no | 1 | a stroke that leans left, joined in its middle by a short stroke from the lower left
+U+1A03 | ᨃ | letter | none | normal | no | 1 | a hill with a second right side below the first
+U+1A04 | ᨄ | letter | none | tall | no | 1 | a hill, a valley and a long arm that leans back to the upper left
+U+1A05 | ᨅ | letter | none | tall | no | 1 | a stroke that leans left and hooks right at the top, joined by a short stroke from the lower left
+U+1A06 | ᨆ | letter | none | normal | no | 1 | a wide valley
+U+1A07 | ᨇ | letter | none | tall | no | 1 | a valley whose right arm leans back, joined at the left by a short stroke from the lower left
+U+1A08 | ᨈ | letter | none | normal | no | 1 | a wide hill
+U+1A09 | ᨉ | letter | none | normal | no | 2 | a wide valley with a dot above it
+U+1A0A | ᨊ | letter | none | normal | no | 2 | a wide hill with a dot below it
+U+1A0B | ᨋ | letter | none | tall | no | 2 | a hill, a valley and a long arm that leans back, with a small hill under the first
+U+1A0C | ᨌ | letter | none | tall | no | 2 | a hill and a valley side by side that reach into each other, the valley's right arm leaning back
+U+1A0D | ᨍ | letter | none | normal | no | 1 | a hill whose right side turns back inward at a corner and ends in a hook
+U+1A0E | ᨎ | letter | none | normal | no | 2 | two hills with a small valley below the middle
+U+1A0F | ᨏ | letter | none | normal | no | 1 | two crossing hills
+U+1A10 | ᨐ | letter | none | normal | no | 3 | two hills with a dot below each
+U+1A11 | ᨑ | letter | none | normal | no | 2 | a hill with a smaller hill below it
+U+1A12 | ᨒ | letter | none | normal/tall | no | 2 | a hill and a valley, with a second hill at the upper right
+U+1A13 | ᨓ | letter | none | normal | no | 1 | two hills
+U+1A14 | ᨔ | letter | middle middle | normal | no | 1 | a leaf: a ring with a corner at the left and at the right
+U+1A15 | ᨕ | letter | none | normal | no | 2 | two hills with a dot below the second
+U+1A16 | ᨖ | letter | middle left/middle, middle middle/right | normal | no | 1 | two leaves side by side, like the sign for infinity
+U+1A17 | ◌ᨗ | above | 0 | small | no | 1 | a vowel sign: a dot above
+U+1A18 | ◌ᨘ | below | 0 | small | yes | 1 | a vowel sign: a dot below
+U+1A19 | ᨙ | letter | none | normal | yes/no | 1 | a vowel sign before the letter: an angle that points left
+U+1A1A | ᨚ | letter | none | normal | no | 1 | a vowel sign after the letter: a hill with a long right side
+U+1A1B | ◌ᨛ | above | 0 | small | no | 1 | a vowel sign: a small angle above that points right
+U+1A1E | ᨞ | letter | none | normal/tall | no | 3 | the mark for a pause: three dots that step down to the right
+U+1A1F | ᨟ | letter | none | tall | yes/no | 2 | the mark for the end of a section: a hill over a valley, each with a short upright

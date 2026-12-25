@@ -1,0 +1,61 @@
+KAYAHLI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Kayah Li letters stand on the line and are as tall as capitals; a few have a tail below the line. Vowel signs sit above and tone signs below.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+A900 | ꤀ | letter | middle middle | normal | no | 1 | the digit zero: a wide ring
+U+A901 | ꤁ | letter | bottom middle/right | normal | no | 1 | the digit one: a flat top, and below it a round loop open at the right with a small slanting stroke inside its foot
+U+A902 | ꤂ | letter | none | normal | no | 1 | the digit two: like Latin V
+U+A903 | ꤃ | letter | bottom middle/right | normal | no | 1 | the digit three: like Latin Z with its top turning down at the left and a small bowl on its foot
+U+A904 | ꤄ | letter | none | normal | no | 1 | the digit four: a short stem, an arch that climbs to the right, and a long right leg that turns left at the foot
+U+A905 | ꤅ | letter | none | normal | no | 1 | the digit five: like a square C with a short foot
+U+A906 | ꤆ | letter | bottom right | normal | no | 1 | the digit six: a stem, a slanting stroke up to a second stem, and a small ring at its foot
+U+A907 | ꤇ | letter | none | normal | no | 1 | the digit seven: a round cup whose right side turns left at the top
+U+A908 | ꤈ | letter | none | normal | no | 1 | the digit eight: a stem, a flat foot and a short right side
+U+A909 | ꤉ | letter | none | normal | no | 1 | the digit nine: a round cup whose left side turns right at the top
+U+A90A | ꤊ | letter | bottom/middle left | normal | no | 1 | a flat bar with a leg that curls round at the left foot into a tall arch with a stem at the right
+U+A90B | ꤋ | letter | middle/top middle | normal | no | 1 | like Greek theta, open at the lower left
+U+A90C | ꤌ | letter | middle/top middle/right | normal | no | 1 | a stem and an arch with a bar across its middle
+U+A90D | ꤍ | letter | none | normal | no | 1 | like a wide Latin C
+U+A90E | ꤎ | letter | bottom/middle middle | normal | no | 1 | a wide arch whose left leg makes a small loop inside and ends in a short foot
+U+A90F | ꤏ | letter | none | normal | no | 1 | a flat top with a right stem, and from its foot an arch back to a short left leg
+U+A910 | ꤐ | letter | none | normal | yes | 1 | a stem that reaches below the line, and at its right a round head on a slanting leg with a foot to the left
+U+A911 | ꤑ | letter | none | normal | yes | 1 | a round ring open at the left, its left side going on into a cup below the line
+U+A912 | ꤒ | letter | bottom right | normal | no | 1 | a slanting top bar, a stem, and an arch that ends in a small ring
+U+A913 | ꤓ | letter | none | tall | no | 1 | a round cup whose right side rises high, with a short bar to the left
+U+A914 | ꤔ | letter | none | normal | yes | 1 | like Latin S, its lower left end going on into a cup below the line
+U+A915 | ꤕ | letter | middle/top middle | normal | no | 1 | like a wide Latin e with a slanting bar
+U+A916 | ꤖ | letter | none | tall | no | 1 | a tall stem that turns right at the top and ends in a tick down, with an arch under it whose right leg turns right at the foot
+U+A917 | ꤗ | letter | bottom/middle middle | normal | no | 1 | a round cup with a pointed roof inside
+U+A918 | ꤘ | letter | bottom middle/right | normal | no | 1 | like Latin Z with a small bowl on its foot
+U+A919 | ꤙ | letter | bottom right | normal | no | 1 | a stem and an arch whose right leg ends in a small ring
+U+A91A | ꤚ | letter | none | normal | yes | 1 | a stem and an arch whose right leg turns left below the line
+U+A91B | ꤛ | letter | none | normal | no | 1 | a cup joined to an arch at its right
+U+A91C | ꤜ | letter | none | normal | yes | 1 | an arch joined to a cup at its right, the right side going on into a tail below the line
+U+A91D | ꤝ | letter | none | tall | no | 1 | a round cup whose left side rises high, with a short bar to the right
+U+A91E | ꤞ | letter | none | normal | yes | 1 | like a wide Latin C whose lower end goes on into a tail below the line
+U+A91F | ꤟ | letter | middle/top left | normal | yes | 1 | a narrow leaf at the left, a curve from its foot to a tall right stem that turns left below the line
+U+A920 | ꤠ | letter | none | normal | no | 1 | like Latin M whose right leg goes on into a round foot to the left
+U+A921 | ꤡ | letter | none | tall | no | 1 | like Latin N whose right stem rises high and turns left over the letter
+U+A922 | ꤢ | letter | none | normal | no | 1 | like Greek epsilon
+U+A923 | ꤣ | letter | none | normal | no | 1 | two stems joined by a curve that climbs from the left foot to the right top
+U+A924 | ꤤ | letter | bottom/middle middle/right | normal | no | 1 | a round stroke from the upper left, its foot joined by a slanting stroke to the upper right
+U+A925 | ꤥ | letter | top middle, bottom/middle middle | normal | no | 1 | a wide ring with a sagging bar near its top
+U+A926 | ◌ꤦ | above | 0 | small | no | 1 | a vowel sign: a dot above
+U+A927 | ◌ꤧ | above | 0 | small | no | 1 | a vowel sign: a bar above that slants down to the right
+U+A928 | ◌ꤨ | above | 0 | small | no | 1 | a vowel sign: a flat roof above
+U+A929 | ◌ꤩ | above | 0 | small | no | 1 | a vowel sign: a cup above
+U+A92A | ◌ꤪ | above | 0 | small | no | 2 | a vowel sign: a cup above with a dot inside
+U+A92B | ◌꤫ | below | 0 | small | yes | 1 | a tone sign: a dot below
+U+A92C | ◌꤬ | below | 0 | small | yes | 1 | a tone sign: a cup below whose left end turns inward
+U+A92D | ◌꤭ | below | 0 | small | yes | 2 | a tone sign: a cup below whose left end turns inward, with a dot inside
+U+A92E | ꤮ | letter | none | normal | no | 1 | the hyphen: a shallow arch at mid height
+U+A92F | ꤯ | letter | none | normal | no | 1 | the full stop: an upright stroke

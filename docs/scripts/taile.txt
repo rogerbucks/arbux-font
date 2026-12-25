@@ -1,0 +1,48 @@
+TAILE: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Tai Le letters stand on the line and are as tall as Latin small letters; some vowels rise high and some letters have a tail below the line.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1950 | ᥐ | letter | none | normal | no | 1 | a short stem at the left whose foot runs up into a tall arch at the right
+U+1951 | ᥑ | letter | bottom/middle middle/right | normal | no | 1 | a small hook, then a letter like Latin a
+U+1952 | ᥒ | letter | none | normal | no | 1 | like Latin n
+U+1953 | ᥓ | letter | middle middle/right | normal | no | 1 | a short stem and a small arch that runs into a round ring with a stem at its right
+U+1954 | ᥔ | letter | none | normal | no | 1 | a short stem and a small arch that runs into a letter like Latin u
+U+1955 | ᥕ | letter | none | normal | no | 1 | like Latin w with round feet and a short middle
+U+1956 | ᥖ | letter | middle left/middle | normal | no | 1 | a round ring with a stem at its right, joined to an arch
+U+1957 | ᥗ | letter | middle left/middle, middle middle/right | normal | no | 1 | two round rings side by side with a stem at the right
+U+1958 | ᥘ | letter | none | normal | no | 1 | two low cups side by side, joined to a full-height stem at the right
+U+1959 | ᥙ | letter | none | normal | no | 1 | like Latin u
+U+195A | ᥚ | letter | bottom/middle middle/right | normal | no | 1 | a cup that joins a round ring at the right, a hook over the ring and a stem at its right
+U+195B | ᥛ | letter | bottom/middle middle | normal | no | 1 | like Latin u with a bar across its middle
+U+195C | ᥜ | letter | bottom/middle middle/right | normal | yes | 1 | a cup that joins a round ring at the right, a hook over the ring and a tail that turns left below the line
+U+195D | ᥝ | letter | middle middle | normal | no | 1 | like a round Latin a: a ring with a stem at its right
+U+195E | ᥞ | letter | middle left/middle | normal | yes | 1 | a ring whose right side goes on as a tail that turns left below the line, joined to an arch at the right
+U+195F | ᥟ | letter | none | normal | yes | 1 | a small arch whose right leg turns left below the line, joined to a second arch
+U+1960 | ᥠ | letter | bottom/middle middle | normal | yes | 1 | like Latin a with a small stem at its upper left and a tail that turns left below the line
+U+1961 | ᥡ | letter | none | normal | yes | 1 | a short stem and a small arch that runs into a letter like Latin y
+U+1962 | ᥢ | letter | none | normal | no | 1 | like Cyrillic И with a steep middle
+U+1963 | ᥣ | letter | none | tall | no | 1 | a tall stem that turns right at the foot
+U+1964 | ᥤ | letter | bottom/middle middle/right | tall | no | 1 | a tall narrow arch with a bowl inside, on its right leg
+U+1965 | ᥥ | letter | none | tall | no | 1 | a tall narrow arch whose right leg stops short
+U+1966 | ᥦ | letter | none | tall | yes | 1 | a tall narrow arch whose right leg turns left below the line
+U+1967 | ᥧ | letter | none | normal | yes | 2 | a stem that turns right at the foot, over a shallow curve
+U+1968 | ᥨ | letter | none | normal | yes | 1 | a stem that turns right below the line
+U+1969 | ᥩ | letter | none | normal | yes | 1 | a deep narrow cup that reaches below the line
+U+196A | ᥪ | letter | bottom/middle middle | tall | yes | 1 | a tall round stroke open at the lower right, with a bowl inside on its right leg
+U+196B | ᥫ | letter | none | tall | yes | 1 | a tall round stroke open at the lower right, its right leg stopping short
+U+196C | ᥬ | letter | none | tall | no | 1 | a tall stem that turns right at the top
+U+196D | ᥭ | letter | none | normal | yes | 1 | a short stem and a small arch whose right leg turns left below the line, joined to a cup at the right
+U+1970 | ᥰ | letter | none | normal | no | 1 | a tone sign like the Greek letter pi, its right leg turning right at the foot
+U+1971 | ᥱ | letter | middle/top middle | normal | no | 1 | a tone sign like Latin e
+U+1972 | ᥲ | letter | middle left/middle | normal | no | 1 | a tone sign like the Greek letter alpha: a ring and a stroke that turns right at the foot
+U+1973 | ᥳ | letter | middle/top middle/right | normal | no | 1 | a tone sign: a cup with a small bowl hanging inside from its right side
+U+1974 | ᥴ | letter | none | normal | no | 1 | a tone sign like Latin c

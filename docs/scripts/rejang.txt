@@ -1,0 +1,50 @@
+REJANG: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Rejang letters are made of leaning straight strokes and are as tall as capitals. Vowel signs sit above, below, or at the upper left, where the lean leaves room.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+A930 | ꤰ | letter | none | normal | no | 1 | a leaning stem with a tick down from its top and a second tick from its middle
+U+A931 | ꤱ | letter | none | normal | no | 1 | a leaning stem with a tick down from its top
+U+A932 | ꤲ | letter | none | normal | no | 1 | a zigzag like Latin N crossed by another leaning stroke
+U+A933 | ꤳ | letter | middle/top middle/right | normal | no | 1 | a leaning stem with a diamond at its top right
+U+A934 | ꤴ | letter | none | normal | no | 1 | a leaning stem with a tick down from its top and a small zigzag from its middle
+U+A935 | ꤵ | letter | none | normal | no | 1 | like a leaning Latin M
+U+A936 | ꤶ | letter | none | normal | no | 1 | a tick mark
+U+A937 | ꤷ | letter | none | normal | no | 1 | one leaning stroke
+U+A938 | ꤸ | letter | none | normal | no | 1 | two crossing strokes, each with a tick up at its foot
+U+A939 | ꤹ | letter | bottom/middle middle | normal | no | 1 | a leaning stem with a tick down from its top and a small diamond at its foot
+U+A93A | ꤺ | letter | middle/top middle | normal | no | 1 | a leaning stem and a diamond joined to a second point with a tick down
+U+A93B | ꤻ | letter | none | normal | no | 1 | a leaning stem that goes on as a high zigzag
+U+A93C | ꤼ | letter | none | normal | no | 1 | two leaning stems side by side, each with a tick down from its top
+U+A93D | ꤽ | letter | middle middle | normal | no | 1 | two leaning stems, the first with a tick down from its top, joined at the foot by a slanting stroke
+U+A93E | ꤾ | letter | none | normal | no | 1 | like a leaning Latin N
+U+A93F | ꤿ | letter | none | normal | no | 1 | like a leaning Latin W with a short middle
+U+A940 | ꥀ | letter | none | normal | no | 1 | two leaning stems, the first with a tick down that meets the second
+U+A941 | ꥁ | letter | none | normal | no | 1 | a tick mark with another tick down from its top
+U+A942 | ꥂ | letter | none | normal | no | 1 | two leaning stems joined by a slanting stroke from the middle of the first to the foot of the second
+U+A943 | ꥃ | letter | none | normal | no | 2 | a small roof inside a big roof
+U+A944 | ꥄ | letter | none | normal | no | 1 | like a leaning Latin N crossed by a tall V
+U+A945 | ꥅ | letter | middle left/middle | normal | no | 1 | two leaning stems joined at the foot, the second going on as a high zigzag
+U+A946 | ꥆ | letter | none | normal | no | 1 | a leaning stem that goes on as a high zigzag, with a tick from its middle
+U+A947 | ◌ꥇ | left | 0 | small | no | 1 | a vowel sign: a dot at the upper left
+U+A948 | ◌ꥈ | below | 0 | small | yes | 1 | a vowel sign: a dot below, at the left
+U+A949 | ◌ꥉ | left | 0 | small | no | 1 | a vowel sign: a short upright at the upper left
+U+A94A | ◌ꥊ | above | 0 | small | no | 1 | a vowel sign: a roof above
+U+A94B | ◌ꥋ | left | 0 | small | no | 2 | a vowel sign: a short upright at the upper left and a dot below
+U+A94C | ◌ꥌ | below | 0 | small | yes | 1 | a vowel sign: a hook below that turns right
+U+A94D | ◌ꥍ | below | 0 | small | yes | 2 | a vowel sign: two short uprights below
+U+A94E | ◌ꥎ | below | 0 | small | yes | 2 | a vowel sign: two short uprights below, at the right
+U+A94F | ◌ꥏ | left | 0 | small | no | 1 | the sign for a final ng: a short leaning stroke at the upper left
+U+A950 | ◌ꥐ | left | 0 | small | no | 2 | the sign for a final n: two short leaning strokes at the upper left
+U+A951 | ◌ꥑ | above | 0 | small | no | 1 | the sign for a final r: a small V above
+U+A952 | ꥒ | letter | none | normal | no | 2 | the sign for a final h: two dots after the letter, one above the other
+U+A953 | ◌꥓ | above | 1 | small | no | 1 | the sign that takes the vowel away: a ring above
+U+A95F | ꥟ | letter | middle middle | normal | no | 1 | the section mark: a small ring with eight curved rays, like a sun

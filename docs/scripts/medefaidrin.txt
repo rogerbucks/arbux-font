@@ -1,0 +1,104 @@
+MEDEFAIDRIN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Medefaidrin letters stand on the line. Capitals are as tall as Latin capitals; the small letters have shapes of their own. The digits go up to nineteen.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+16E40 | 𖹀 | letter | middle/top middle/right | normal | yes | 1 | a stem with a small wave at its foot, a hook that crosses it from the left, and at the right a spiral that curls inside and ends in a point below the line
+U+16E41 | 𖹁 | letter | none | normal | no | 1 | a stem with a small wave at its foot, and a slanting stroke from its top that hooks up at the lower right
+U+16E42 | 𖹂 | letter | middle/top left/middle | normal | no | 1 | like the digit 4 joined to a tall round stroke that hooks inward at the top right, with a tick between them
+U+16E43 | 𖹃 | letter | middle/top left/middle, bottom left/middle | normal | no | 1 | like Latin Z with a loop at its lower left, its foot hooking up, and a curling stroke across the middle
+U+16E44 | 𖹄 | letter | middle/top left/middle, bottom/middle middle | normal | no | 1 | a stem that bends over at the top, a wavy foot joined to a round bowl at the right, a bar across the middle and a tick down from the top
+U+16E45 | 𖹅 | letter | none | tall | no | 1 | a flat top whose left end curls down, a long stroke from its right end that curls in at the foot, and a short upright through the top
+U+16E46 | 𖹆 | letter | middle/top middle | tall | no | 1 | a triangle that points down, with an upright through its top side
+U+16E47 | 𖹇 | letter | none | normal | no | 1 | a stem, a wave that climbs to the upper right, and from there a long stroke that hooks up at the foot
+U+16E48 | 𖹈 | letter | bottom/middle left/middle | normal | yes | 1 | a flat top, a long slanting stroke from its right end to below the line, and back up to a bar in the middle
+U+16E49 | 𖹉 | letter | none | normal | yes | 1 | a hook at the upper left that runs down below the line, a flat foot, and a tall stroke at the right that hooks inward at the top
+U+16E4A | 𖹊 | letter | none | normal | no | 1 | like Latin S with two short uprights through its middle
+U+16E4B | 𖹋 | letter | none | tall | no | 1 | like Latin S with a short upright through its top
+U+16E4C | 𖹌 | letter | middle/top middle | normal | no | 1 | a big curve open at the lower left, with a round arch inside it
+U+16E4D | 𖹍 | letter | none | normal | no | 1 | two curving stems side by side, both turning left at the foot, joined by a wavy top, with a bar out from the first to the left
+U+16E4E | 𖹎 | letter | middle middle | normal | no | 1 | a steep triangle open at the left, crossed by a slanting stroke at the top, with a hook to the left at its foot
+U+16E4F | 𖹏 | letter | none | normal | no | 1 | like Latin E: a wavy top bar, a middle bar that crosses the stem and ends in a hook, and a round foot
+U+16E50 | 𖹐 | letter | bottom/middle left/middle | normal | no | 1 | a hooked stroke that meets a triangle at its foot, joined to a second stem that turns left at the foot
+U+16E51 | 𖹑 | letter | middle/top middle | normal | no | 1 | like the digit 4 on top of a round hook
+U+16E52 | 𖹒 | letter | middle left/middle | normal | no | 1 | like the digit 3 turned into one tall curve with a small loop inside, and a hook from its middle to the upper right
+U+16E53 | 𖹓 | letter | none | normal | no | 1 | two round curves back to back, crossed by two short bars
+U+16E54 | 𖹔 | letter | middle/top left/middle, middle left/middle | normal | no | 1 | a steep narrow triangle open at the lower left, crossed by a slanting stroke, on a wavy foot that hooks up at the right
+U+16E55 | 𖹕 | letter | top middle | normal | no | 1 | a flat top with a square C at the left and a long curving stem at the right, joined by a bar, the foot turning left
+U+16E56 | 𖹖 | letter | none | normal | yes | 1 | a tall stroke that hooks right at the top and ends in a bar, and from the bar a stroke that turns left below the line
+U+16E57 | 𖹗 | letter | none | normal | no | 1 | a big round stroke like Latin D open at the left, with two short slanting strokes inside at the upper left
+U+16E58 | 𖹘 | letter | none | tall | no | 1 | a square U at the left and a big round stroke at the right that curls in at the foot, under one roof with a short upright through it
+U+16E59 | 𖹙 | letter | none | normal | no | 1 | like Latin P: a narrow wedge at the left and a bowl that curls in at the right
+U+16E5A | 𖹚 | letter | middle/top middle | normal | no | 2 | a heart with a dip at the top, an open wedge at its foot and a short bar inside
+U+16E5B | 𖹛 | letter | none | normal | no | 1 | like Latin C facing left
+U+16E5C | 𖹜 | letter | none | normal | no | 1 | a round hook that ends in a point on the line, a bar from it to the right, and a short stem that turns right at the foot
+U+16E5D | 𖹝 | letter | top middle, middle/top right | normal | no | 1 | two curves back to back under an arched roof that curls in at its right end
+U+16E5E | 𖹞 | letter | bottom/middle middle/right, bottom left/middle | normal | no | 1 | a tall stem that loops at the foot into a big bowl at the right, crossed by a stroke that hooks down at the left
+U+16E5F | 𖹟 | letter | bottom left | normal | yes | 1 | like a pound sign: a hooked stem, a loop at the foot, and a long foot to the right crossed by an upright
+U+16E60 | 𖹠 | letter | none | normal | no | 1 | the small letter: a small arch at the left and a flat top at the right, from which a long stroke turns left at the foot
+U+16E61 | 𖹡 | letter | none | normal | no | 1 | the small letter: a wide round ring open at the foot, both ends curling in
+U+16E62 | 𖹢 | letter | none | normal | no | 1 | the small letter: a stem with a tick at its upper left, and a long stroke from its foot that curls in at the upper right
+U+16E63 | 𖹣 | letter | middle middle | normal | no | 1 | the small letter: a round spiral like Latin e turned round, with a slanting stroke across its right side
+U+16E64 | 𖹤 | letter | top left/middle, bottom/middle middle | normal/tall | no | 1 | the small letter: a tall wedge, crossed by a hooked stroke, on a foot that rises into a round bowl at the right
+U+16E65 | 𖹥 | letter | bottom left/middle | normal | yes | 1 | the small letter: a hook at the top, a loop on the line, and a tail that turns left below the line
+U+16E66 | 𖹦 | letter | middle middle | normal | no | 1 | the small letter: a triangle that points down, with a short upright on its top side
+U+16E67 | 𖹧 | letter | none | normal/tall | no | 1 | the small letter: a tall curve that leans right and comes back down as a second stroke, whose foot turns left
+U+16E68 | 𖹨 | letter | bottom/under middle | normal | yes | 1 | the small letter: a round hook that runs down to a point below the line, and back up to a bar in the middle
+U+16E69 | 𖹩 | letter | none | normal | yes | 1 | the small letter: a hooked stroke down to below the line, and a second stroke back up that hooks inward
+U+16E6A | 𖹪 | letter | none | normal | no | 1 | the small letter: like Latin s with a short upright through its middle
+U+16E6B | 𖹫 | letter | none | normal | no | 2 | the small letter: a narrow Latin s with a dot above
+U+16E6C | 𖹬 | letter | middle/top middle/right, middle left/middle, bottom/middle middle/right | normal/tall | no | 1 | the small letter: a tall wedge crossed by a bar, with a curve from the bar's left end to the foot of the right side
+U+16E6D | 𖹭 | letter | bottom/middle middle | normal | no | 1 | the small letter: a heart
+U+16E6E | 𖹮 | letter | none | normal | no | 1 | the small letter: like Latin j without its dot, crossed by a slanting bar at the top
+U+16E6F | 𖹯 | letter | bottom middle | normal | no | 1 | the small letter: like the digit 6
+U+16E70 | 𖹰 | letter | none | normal | no | 1 | the small letter: a tall stem, a bar from it to the right, and a curved stem that turns left at the foot
+U+16E71 | 𖹱 | letter | none | normal | no | 1 | the small letter: like the digit 3 with a flat top
+U+16E72 | 𖹲 | letter | bottom/middle middle/right | normal | no | 1 | the small letter: like Latin C facing left, with a small loop inside its right side
+U+16E73 | 𖹳 | letter | none | normal | no | 1 | the small letter: two round curves back to back, crossed by one bar
+U+16E74 | 𖹴 | letter | middle/top middle/right | normal/tall | no | 1 | the small letter: a tall wedge with a loop at its foot, joined by a bar
+U+16E75 | 𖹵 | letter | middle/top middle | normal | no | 1 | the small letter: an arch with a long stem that turns left at the foot, crossed by a bar
+U+16E76 | 𖹶 | letter | none | normal/tall | no | 1 | the small letter: a tall hooked stroke that ends in a bar, and from the bar a slanting stroke to the lower left
+U+16E77 | 𖹷 | letter | none | normal | no | 2 | the small letter: like Latin c facing left with an acute accent
+U+16E78 | 𖹸 | letter | none | normal | no | 1 | the small letter: a round ring open at the foot with an upright through its top
+U+16E79 | 𖹹 | letter | none | normal | no | 1 | the small letter: like Latin p with an open bowl, standing on the line
+U+16E7A | 𖹺 | letter | none | normal | no | 2 | the small letter: like Latin x with a dot above
+U+16E7B | 𖹻 | letter | none | normal | no | 1 | the small letter: like Latin c facing left
+U+16E7C | 𖹼 | letter | middle middle/right | normal | no | 1 | the small letter: a wedge open at the top, its left side starting with a short bar and its right side ending in a loop
+U+16E7D | 𖹽 | letter | middle/top middle | normal | no | 1 | the small letter: two crossing strokes joined by an arched roof
+U+16E7E | 𖹾 | letter | none | normal/tall | no | 1 | the small letter: like the digit 3, rising above the other small letters
+U+16E7F | 𖹿 | letter | none | normal | yes | 1 | the small letter: like the digit 4, its stem reaching below the line
+U+16E80 | 𖺀 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | the digit zero: a tall ring with a bar across the middle
+U+16E81 | 𖺁 | letter | bottom/middle middle/right | normal | no | 1 | the digit one: like the digit 4 upside down
+U+16E82 | 𖺂 | letter | middle/top left/middle | normal | no | 1 | the digit two: like the digit 4
+U+16E83 | 𖺃 | letter | middle/top middle/right | normal | no | 1 | the digit three: like the digit 4 mirrored
+U+16E84 | 𖺄 | letter | middle/top middle | normal | no | 2 | the digit four: a triangle that points down, with a dot inside
+U+16E85 | 𖺅 | letter | none | normal | no | 1 | the digit five: like the digit 2 with a wavy foot, crossed by two bars
+U+16E86 | 𖺆 | letter | none | normal | no | 1 | the digit six: like Latin Y crossed by a bar, its stem hooking up to the right at the foot
+U+16E87 | 𖺇 | letter | none | normal | no | 1 | the digit seven: an arrow that points down
+U+16E88 | 𖺈 | letter | none | normal | no | 1 | the digit eight: an arrow that points up
+U+16E89 | 𖺉 | letter | bottom/middle middle/right | normal | no | 1 | the digit nine: a slanting stem and a tall wedge on one bar
+U+16E8A | 𖺊 | letter | none | normal | no | 1 | the digit ten: like the digit 7 with a bar across its stem
+U+16E8B | 𖺋 | letter | none | normal | no | 1 | the digit eleven: two stems crossed by one bar
+U+16E8C | 𖺌 | letter | middle middle | normal | no | 1 | the digit twelve: two stems crossed by two bars
+U+16E8D | 𖺍 | letter | none | normal | no | 1 | the digit thirteen: three stems crossed by one bar
+U+16E8E | 𖺎 | letter | none | normal | no | 1 | the digit fourteen: a hooked stroke that comes down to the right, a slanting bar across it and a slanting foot to the left
+U+16E8F | 𖺏 | letter | middle/top middle/right, middle/top left/middle | normal | no | 1 | the digit fifteen: like Latin A with a stem down its middle
+U+16E90 | 𖺐 | letter | top middle/right | normal | no | 1 | the digit sixteen: a stem and, from its foot, a stroke that makes a loop at the upper right and comes down again
+U+16E91 | 𖺑 | letter | none | normal | no | 1 | the digit seventeen: a hooked stroke that comes down to the right, a level bar across it and a wavy foot to the left
+U+16E92 | 𖺒 | letter | none | normal | no | 1 | the digit eighteen: a tall stem that hooks right at the top and left at the foot, crossed by two bars
+U+16E93 | 𖺓 | letter | middle left/middle | normal | no | 1 | the digit nineteen: like Latin C with a round bowl inside its left side
+U+16E94 | 𖺔 | letter | none | normal | no | 1 | the digit one, second form: a stem with a tick up to the right from its foot
+U+16E95 | 𖺕 | letter | none | normal | no | 1 | the digit two, second form: a stem with a tick down to the left from its top
+U+16E96 | 𖺖 | letter | none | normal | no | 1 | the digit three, second form: a stem with a tick down to the right from its top
+U+16E97 | 𖺗 | letter | none | normal | yes | 1 | the comma: a short slanting stroke on the line
+U+16E98 | 𖺘 | letter | none | normal | yes | 2 | the full stop: two short slanting strokes on the line
+U+16E99 | 𖺙 | letter | middle middle/right, middle left/middle | normal | no | 1 | a sign for the word "and so on": three round loops in a row like handwriting
+U+16E9A | 𖺚 | letter | none | normal | no | 2 | the exclamation mark: a stem that turns right at its foot, above a dot

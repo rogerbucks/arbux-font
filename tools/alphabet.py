@@ -7,6 +7,9 @@ stroke. x is 0 at the left edge, in units of K.q (about 0.88 of the height).
     h x y            a quarter turn that leaves level and arrives upright
     v x y            a quarter turn that leaves upright and arrives level
     C a b c d x y    a free curve
+    S x y x y ...    a smooth curve through these points; s: the same, leaving in the direction the stroke arrived
+    l x y            a straight line that the curve before it runs into smoothly
+    R x y r          a straight line towards this corner, which is rounded off from r before it to r after it (then L or R)
     Z                closes the stroke into a ring
     O x y rx ry      a ring
     D x y [r]        a dot (r: size against the normal dot)
@@ -16,7 +19,8 @@ G at the start: x and y are read off a grid instead, where 1 is the letter's ful
 A number can carry its change in bold: .5+2 is 0.5, and 0.5 + 0.002 per unit of extra stroke. W .8 at the start: dense letters keep 80% of the
 stroke that bold adds. I .15 after G: the letter leans, .15 to the right at its top.
 """
-import copy, re
+import cmath, copy, re
+import numpy as np
 import skia
 from glyphs import G
 from skeleton import S, Dot, ring
@@ -66,9 +70,32 @@ def latin(P, k, name, dx, dy, sx):
     return out
 
 
+def smooth(pts, first=None, last=None):
+    """Cubic pieces through these points, as round as they can be (Hobby's method). first, last: directions at the ends, if fixed."""
+    z = [complex(*p) for p in pts]; n = len(z) - 1; d = [z[i + 1] - z[i] for i in range(n)]; turn = [cmath.phase(d[i + 1] / d[i]) for i in range(n - 1)]
+    A = np.zeros((n + 1, n + 1)); r = np.zeros(n + 1)       # unknown: the angle at which the curve leaves each point, against the chord
+    if first is None: A[0, 0] = A[0, 1] = 1; r[0] = -turn[0] if turn else 0
+    else: A[0, 0] = 1; r[0] = cmath.phase(complex(*first) / d[0])
+    for i in range(1, n):
+        a, b = 1 / abs(d[i - 1]), 1 / abs(d[i]); A[i, i - 1] = a; A[i, i] = 2 * (a + b); A[i, i + 1] = b
+        r[i] = -2 * a * turn[i - 1] - (b * turn[i] if i < n - 1 else 0)
+    if last is None: A[n, n - 1] = A[n, n] = 1
+    else: A[n, n] = 1; r[n] = cmath.phase(complex(*last) / d[-1])
+    t = np.linalg.solve(A, r); out = []
+
+    def reach(a, b):
+        sa, ca, sb, cb = np.sin(a), np.cos(a), np.sin(b), np.cos(b)
+        return (2 + 2 ** .5 * (sa - sb / 16) * (sb - sa / 16) * (ca - cb)) / (3 * (1 + (5 ** .5 - 1) / 2 * ca + (3 - 5 ** .5) / 2 * cb))
+    for i in range(n):
+        a = t[i]; b = -(t[i + 1] + (turn[i] if i < n - 1 else 0)) if i < n - 1 else -t[n]
+        p, q = z[i] + d[i] * cmath.exp(1j * a) * min(reach(a, b), .7), z[i + 1] - d[i] * cmath.exp(-1j * b) * min(reach(b, a), .7)
+        out.append((p.real, p.imag, q.real, q.imag, *pts[i + 1]))
+    return out
+
+
 def draw(k, text, ease=1.0):
     """The strokes of a letter written in the commands above. ease: the share of the bold weight kept by every letter."""
-    out, s, share = [], None, 1.0; toks = re.findall(r"[=~|^][A-Za-z]+|[A-Za-z]|-?[\d.]+(?:[+-][\d.]+(?=\s|$))?", text); i = 0; cur = (0, 0); n = 0
+    out, s, share, way = [], None, 1.0, None; toks = re.findall(r"[=~|^][A-Za-z]+|[A-Za-z]|-?[\d.]+(?:[+-][\d.]+(?=\s|$))?", text); i = 0; cur = (0, 0); n = 0
 
     def take(c):
         nonlocal i
@@ -85,12 +112,24 @@ def draw(k, text, ease=1.0):
             share, = take(1)
         elif cmd == "M":
             cur = tuple(take(2)); s = S(*at(*cur)); out.append(s)
-        elif cmd == "L":
-            cur = tuple(take(2)); s.L(*at(*cur))
+        elif cmd in "Ll":
+            old = at(*cur) if not isinstance(cur, complex) else (cur.real, cur.imag); cur = tuple(take(2)); s.L(*at(*cur)); way = (at(*cur)[0] - old[0], at(*cur)[1] - old[1])
+        elif cmd == "R":
+            x, y, r = take(3); assert toks[i] in "LR", text; c, e = complex(*at(x, y)), complex(*at(_number(toks[i + 1], k.up), _number(toks[i + 2], k.up)))
+            p = complex(*(at(*cur) if not isinstance(cur, complex) else (cur.real, cur.imag))); r *= k.h; a = c + (p - c) / abs(p - c) * r; b = c + (e - c) / abs(e - c) * r
+            s.L(a.real, a.imag); s.C(*[v for z in (a + (c - a) * .6, b + (c - b) * .6, b) for v in (z.real, z.imag)]); cur = b
+        elif cmd in "Ss":
+            v = [cur]
+            while more(): v.append(tuple(take(2)))
+            pts = [at(*c) for c in v]; to = None; cur = v[-1]
+            if i < len(toks) and toks[i] == "l":
+                e = at(_number(toks[i + 1], k.up), _number(toks[i + 2], k.up)); to = (e[0] - pts[-1][0], e[1] - pts[-1][1])
+            for c in smooth(pts, way if cmd == "s" else None, to): s.C(*c)
+            way = (c[4] - c[2], c[5] - c[3])
         elif cmd in "hv":
             a, b = cur; x, y = take(2); t = TURN
             p = (a + (x - a) * t, b, x, y - (y - b) * t) if cmd == "h" else (a, b + (y - b) * t, x - (x - a) * t, y)
-            s.C(*at(*p[:2]), *at(*p[2:]), *at(x, y)); cur = (x, y)
+            s.C(*at(*p[:2]), *at(*p[2:]), *at(x, y)); cur = (x, y); way = tuple(m - n for m, n in zip(at(x, y), at(*p[2:])))
         elif cmd == "C":
             v = take(6); s.C(*at(*v[:2]), *at(*v[2:4]), *at(*v[4:])); cur = (v[4], v[5])
         elif cmd == "Z":
@@ -121,13 +160,14 @@ class Mark(K):
 
 
 def places(name, P, st, inside=None):
-    """Where marks sit: over or under the middle of the letter, a little off its ink. inside: where a mark inside the letter goes, as parts of
+    """Where marks sit: over or under the middle of the letter, a little off its ink. left: beside its upper half. inside: where a mark inside the letter goes, as parts of
     its width and of the height of a capital; without it, the mark follows the letter at half its height."""
     import varstroke
     r = [s.p.computeTightBounds() if not isinstance(s, Dot) else skia.Rect.MakeLTRB(s.x - s.r, s.y - s.r, s.x + s.r, s.y + s.r) for s in st]; h = P.W / 2; gap = P.xh * 0.12
+    high = [v for s in st if not isinstance(s, Dot) for m in [skia.PathMeasure(s.p, False)] for i in range(41) for v in [m.getPosTan(m.getLength() * i / 40)[0]] if v.y() > 0.5 * P.cap]
     mid = (min(b.left() for b in r) + max(b.right() for b in r)) / 2
     left, right = min(b.left() for b in r) - h, max(b.right() for b in r) + h
-    return dict(mid=(left + inside[0] * (right - left), inside[1] * P.cap) if inside else (right + 3 * gap, 0.5 * P.cap), top=(mid, max(max(b.bottom() for b in r) + h, P.xh) + gap), bot=(mid, min(min(b.top() for b in r) - h, 0) - gap))
+    return dict(right=(right + 2 * gap, 0.5 * P.cap), left=(min([v.x() for v in high] or [left + h]) - h - gap / 2, 0.61 * P.cap), mid=(left + inside[0] * (right - left), inside[1] * P.cap) if inside else (right + 3 * gap, 0.5 * P.cap), top=(mid, max(max(b.bottom() for b in r) + h, P.xh) + gap), bot=(mid, min(min(b.top() for b in r) - h, 0) - gap))
 
 
 def alphabet(module, forms, small=None, words=None, spread=(1.25, 1.18), ease=0.66, depth=0, arms=(), pairs=None, bold=1.0, own=None, marks=None, high=1.0, wide=1.0, inside=None):
@@ -135,7 +175,7 @@ def alphabet(module, forms, small=None, words=None, spread=(1.25, 1.18), ease=0.
 
     small: {capital: small letter}, where the small letters are the capitals at a smaller size. high, wide: the letters' height and width, where 1 is a Latin capital. own: {capital: (letter, words)}, small letters with a shape of their own. words: one line for each form, in the same order.
     spread: side space of full-height and small letters. ease: the share of the bold weight kept by small letters. depth: how far below the line
-    a letter counts for its spacing. marks: {code: ("top", "bot" or "mid", drawing, words)}, drawn around x 0 (1 = letter height), y 0 at the letter's edge. inside: {code: (x, y)}, see places(). bold: the share of the bold weight kept by full-height letters. arms: letters that never kern with the next one. pairs: kern(a, b), if not every pair of letters."""
+    a letter counts for its spacing. marks: {code: ("top", "bot", "mid", "left" or "right", drawing, words)}, drawn around x 0 (1 = letter height), y 0 at the letter's edge. inside: {code: (x, y)}, see places(). bold: the share of the bold weight kept by full-height letters. arms: letters that never kern with the next one. pairs: kern(a, b), if not every pair of letters."""
     small = small or {}; own = own or {}; little = {v: k for k, v in small.items()}; letters = {}
     size = lambda P: P.cap * 0.62 + P.xh * 0.21             # small letters: a little above x-height, so that hooks and bars stay open
     for u, text in forms.items():

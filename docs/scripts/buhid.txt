@@ -1,0 +1,33 @@
+BUHID: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Buhid letters are leaning, square-cornered strokes on small-capital height, and some arms rise higher. A bar above or below changes the vowel.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1740 | ᝀ | letter | none | tall | no | 1 | a flag and a slanting stem, a flat foot, and a long arm that rises high to the right
+U+1741 | ᝁ | letter | none | tall | yes | 2 | a flag and a slanting stem, a flat foot and a long arm that rises high to the right, with a bar below
+U+1742 | ᝂ | letter | none | normal | no | 1 | a line that steps down to the right
+U+1743 | ᝃ | letter | none | normal | no | 2 | two level bars
+U+1744 | ᝄ | letter | none | normal | no | 1 | a stem that steps to the right halfway down
+U+1745 | ᝅ | letter | none | normal | no | 1 | a square C facing left with a bar out from its right side
+U+1746 | ᝆ | letter | none | normal | no | 1 | like a square leaning Latin w
+U+1747 | ᝇ | letter | none | tall | no | 1 | two tall slanting stems on a flat foot, with a bar out to the left of the first
+U+1748 | ᝈ | letter | none | tall | no | 1 | like a tall leaning Latin T
+U+1749 | ᝉ | letter | none | normal | no | 1 | a square cup with a bar out from each side at the top
+U+174A | ᝊ | letter | none | normal | no | 1 | a square C facing left
+U+174B | ᝋ | letter | middle middle | tall | no | 1 | a leaning box whose right side rises high
+U+174C | ᝌ | letter | none | normal | no | 1 | a flag, a square cup and a square arch side by side
+U+174D | ᝍ | letter | none | normal | no | 1 | one level bar
+U+174E | ᝎ | letter | middle/top middle/right | normal | yes | 1 | a square cup whose right side turns back over the top and runs down through it below the line
+U+174F | ᝏ | letter | none | normal | no | 1 | a square spiral that starts at the upper left and curls in
+U+1750 | ᝐ | letter | none | tall | yes/no | 1 | a line that steps down to the right three times
+U+1751 | ᝑ | letter | none | normal | no | 1 | like a leaning Latin L
+U+1752 | ◌ᝒ | above | 0 | small | no | 1 | a vowel sign: a bar above
+U+1753 | ◌ᝓ | below | 0 | small | yes | 1 | a vowel sign: a bar below
