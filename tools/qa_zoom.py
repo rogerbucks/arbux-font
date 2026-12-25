@@ -19,6 +19,10 @@ OUT = 24            # degrees: how far that outward turn goes
 KNOWN = {           # script: letters looked at zoomed in and accepted, with the reason
     "thai": {"uni0E0E": "where the tail leaves the stem in light", "uni0E5B": "where the curl leaves its ring", "uni0E36": "a ring on a dome"},
     "lao": {"uni0E86": "the inside of the notch in bold", "uni0E8C": "the same", "uni0E91": "the same", "uni0EA0": "the inside of the hook in bold"},
+    "hindi": {**{f"uni{u:04X}": "a very small sign" for u in [*range(0xA8E0, 0xA8F2), 0x1CFA]}, **{n: "half letters that end where ra leaves them" for n in ("uni0916.ra.half", "uni0936_uni0930.half")},
+              "uniA8FD": "where the hook leaves the end of the headline", **{n: "between two curls" for n in ("uni0960", "uni0961", "uniA8F7")}, **{n: "where two hooks part in light" for n in ("uni0975", "uniA8FE", "uni094F", "uniA8FF")},
+              **{n: "the corner where the bowl leaves the bar" for n in ("uni091C", "uni095B", "uni0979", "uni091C.half", "uni095B.half")},
+              **{n: "a small curl, shallow" for n in ("uni092D.ra", "uni092D.ra.half", "ra_uu")}, "uni091D.ra": "where ra meets the tail in bold", "uni091D.ra.half": "the same"},
 }
 
 

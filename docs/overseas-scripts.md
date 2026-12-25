@@ -19,7 +19,7 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 | 5 Native readers | Ideally two, one a type designer. Roger sends the test page |
 
 ```sh
-apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo
+apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo
 python3 tools/build_script.py hebrew         # preview font in build/scripts/
 python3 tools/qa_script.py hebrew            # checks 1 to 4 (--only 2 for one of them)
 python3 tools/qa_describe.py arabic          # the font against docs/scripts/arabic.txt (--trusted tests the file on trusted fonts)
@@ -132,3 +132,20 @@ description check and the zoom check pass.
 
 Thai and Lao share `tools/loops.py` (rings, stems, stacked signs). It also joins each ring to its stem without a dent. Their description files were tested on trusted fonts first; Noto Looped
 agrees with every line of both. Font Bakery: one failure each, the long preview name.
+
+**Hindi: for review, 2026-12-25.** The Devanagari script, which also writes Marathi, Nepali and Sanskrit. 218 characters: all 165 Unicode
+lists for the script and the Vedic signs shared with others, plus about 130 half letters and joined forms. 132 KB.
+Checks 1 to 4, the description check and the zoom check pass.
+
+- **Reading:** Regular misreads 10.7, 6.4 and 6.1 letters per 1,000 at 12, 16 and 40px. The middle trusted font has 11.0, 4.3 and 4.9, so this is a pass
+  within the limit, not a tie. The first drawing had 27.1, 18.9 and 16.1. What fixed it: the parts under the headline sat too high, and
+  the dot below was too close to its letter.
+- **Shape:** 1 of 46 letters stands out (न, a tie with म). The five trusted fonts have 1, 3, 4, 4 and 22.
+- **Description:** `docs/scripts/hindi.txt` covers 128 characters and 25 joined forms. It was tested on seven trusted fonts before use. All
+  153 match at weights 200, 400 and 800.
+- **Weak spot:** ExtraBold misreads 16.6 per 1,000 at 12px, mostly the dot above being dropped.
+- Joined letters follow plain modern practice: त्त, न्न, श्व and ष्ट stand side by side. Traditional fonts stack some of them. A question for the readers.
+- U+11B0A, new in Unicode, was drawn from its name alone: no picture could be reached. Compare it with the Unicode chart before Hindi is finished.
+- Vedic signs, small Samaveda letters and head marks have no reading, shape or description check. They were compared by eye with published fonts.
+- `tools/hanging.py` holds what other scripts with a headline (Bengali, Gurmukhi and more) can share: the headline that runs through, half letters,
+  ra forms, dots below and stacked signs.

@@ -35,11 +35,20 @@ def lookalikes(c):
 
 
 KSET = set(KS)
-JOINED = (".init", ".medi", ".linit", ".lmedi")            # letter forms that join the next letter
+JOINED = (".init", ".medi", ".linit", ".lmedi", ".half")         # letter forms that join the next letter
 LAO = [chr(u) for u in (*range(0xE81, 0xEAF), 0xEB0, 0xEB2, 0xEBD, *range(0xEC0, 0xEC5), 0xEDC, 0xEDD) if ud.category(chr(u)) != "Cn"]
 MARKS_TH = "ัิีึืฺุู็่้๊๋์ํ๎ำ"
 THAI = [chr(u) for u in (*range(0xE01, 0xE31), 0xE32, *range(0xE40, 0xE46))]
-SCRIPTS = {"lao": dict(
+DEVA = [chr(u) for u in (*range(0x905, 0x90C), 0x90F, 0x910, 0x911, 0x913, 0x914, *range(0x915, 0x929), *range(0x92A, 0x931), 0x932, 0x933, *range(0x935, 0x93A))]
+SCRIPTS = {"hindi": dict(
+    code="Deva", ocr="hin", letters=DEVA, words="/usr/share/hunspell/hi_IN.dic", ref="न", joined=False, hanging=True, bases=DEVA[11:],
+    trusted=[FREE + f for f in ("noto/NotoSansDevanagari-Regular.ttf", "lohit-devanagari/Lohit-Devanagari.ttf", "freefont/FreeSans.ttf", "fonts-deva-extra/kalimati.ttf", "noto/NotoSerifDevanagari-Regular.ttf")],
+    marks=[*"ािीुूृॄॅॆेैॉॊोौ्ंँः़", *(v + "ं" for v in "ािीुूृेैोौॅॉ"), *(v + "ँ" for v in "ाुूे"), "़ु", "़ू", "़े", "्र", "्य", "्त", "्क", "्म", "्रु", "॒", "॑", "ु॒", "े॑"], room=(-620, 1330),
+    # The start of the Universal Declaration of Human Rights in Hindi, Marathi, Nepali and Sanskrit, and words with joined letters
+    pointed="सभी मनुष्यों को गौरव और अधिकारों के मामले में जन्मजात स्वतन्त्रता और समानता प्राप्त है। उन्हें बुद्धि और अन्तरात्मा की देन प्राप्त है और परस्पर उन्हें भाईचारे के भाव से बर्ताव करना चाहिये। "
+            "सर्व मानवी व्यक्ति जन्मतः स्वतंत्र आहेत व त्यांना समान प्रतिष्ठा व समान अधिकार आहेत सबै व्यक्तिहरू जन्मजात स्वतन्त्र हुन् ती सबैको समान अधिकार र महत्व छ सर्वे मानवाः स्वतन्त्राः समुत्पन्नाः वर्तन्ते अपि च गौरवदृशा अधिकारदृशा च समानाः एव वर्तन्ते "
+            "क्षेत्र ज्ञान त्रिशूल श्रीमान राष्ट्र ट्रक ड्रम विद्यालय द्वारा उद्देश्य पद्म चिह्न ब्राह्मण आह्वान प्रह्लाद ह्रदय हृदय रुपया रूप मिट्टी चिट्ठी अड्डा बुड्ढा शङ्कर गङ्गा उद्घाटन उद्भव अद्भुत शुद्ध कर्म वर्षों धर्मों लड़का पढ़ाई ज़रूर फ़ौज़ क़लम ख़ुद ग़ज़ल ०१२३४५६७८९ ॐ"),
+    "lao": dict(
     code="Laoo", ocr="lao", letters=[c for c in LAO if c not in "ຆຉຌຎຏຐຑຒຓຘຠຨຩຬ"], words="/usr/share/hunspell/lo_LA.dic", ref="ບ", joined=False,      # the letters for Pali and Sanskrit, new in 2019, are in few fonts
     bases=[c for c in LAO if ud.name(c).startswith("LAO LETTER") or c in "ໜໝ"],
     trusted=[FREE + f for f in ("noto/NotoLoopedLao-Regular.ttf", "lao/Phetsarath_OT.ttf", "noto/NotoSansLao-Regular.ttf", "noto/NotoSerifLao-Regular.ttf")],
@@ -330,7 +339,8 @@ def squares(path, limit=25):
     return not bad
 
 
-def real_text(cfg, path, n):
+def real_text(cfg, path, n, script=None):
+    attached = ()
     TT = TTFont(path); marks = {g for g, k in TT["GDEF"].table.GlyphClassDef.classDefs.items() if k == 3} if "GDEF" in TT and TT["GDEF"].table.GlyphClassDef else set()
     bad = collections.Counter(); ex = {}
     heb = cfg["code"] == "Hebr"; rtl = cfg["code"] in ("Hebr", "Arab"); combos, L = [], cfg["letters"][::max(1, len(cfg["letters"]) // 76)]
@@ -344,6 +354,10 @@ def real_text(cfg, path, n):
     combos += [f.format(l) + (v if isinstance(v, str) else chr(v)) + e for l in cfg.get("bases", cfg["letters"]) for v in cfg.get("marks", ()) for f, e in forms]      # each letter in each form, with each mark
     words = cfg["pointed"].split() + word_list(cfg, n) + combos + pairs
     near = set(pairs); low, high = cfg.get("room", (-400, 1200))
+    if cfg.get("hanging"):
+        import importlib
+        mod = importlib.import_module(f"script_{script}"); attached = mod.ATTACHED; under = {(w, o): mod.height(bs.params(w, o)) * 0.80 for w in (200, 400, 800) for o in (5, 16)}
+    slab = lambda top: skia.Path().addRect(skia.Rect.MakeLTRB(-9e3, -3e3, 9e3, top))
     for w, o in ((200, 16), (400, 16), (400, 5), (800, 16), (800, 5)):
         f = Face(path, w, o)
         for t in words:
@@ -357,18 +371,20 @@ def real_text(cfg, path, n):
             for g, _, x, y in run:
                 m = skia.Matrix(); m.setTranslate(x, y); p = skia.Path(f.path(g)); p.transform(m)
                 ink.append((f.names[g] in marks, simple(p), g))
-            solid = [i for i, x in enumerate(ink) if not x[0]]; joins = {(i, j) for i, j in zip(solid, solid[1:]) if f.names[ink[j][2]].endswith(JOINED)}      # these two are one stroke
+            if cfg.get("hanging"):                         # the headline joins the letters on purpose: look at what is under it
+                top = under[w, o]; ink = [(m, (p if m else simple(skia.Op(p, slab(top), skia.kIntersect_PathOp) or skia.Path())), g) for m, p, g in ink]
+            solid = [i for i, x in enumerate(ink) if not x[0]]; joins = {(i, j) for i, j in zip(solid, solid[1:]) if f.names[ink[j][2]].endswith(JOINED + (".low",)) or f.names[ink[i][2]].endswith((".half", "eyelash"))}      # these two are one stroke
             if t in near and not joins:                           # two letters: their ink must stay clearly apart
                 gap = min_gap(ink[0][1], ink[1][1])
-                if gap < 45:
+                if gap < (30 if cfg.get("hanging") else 45):
                     note("letters closer than 45 units")
             for i, (ma, pa, ga) in enumerate(ink):
                 b = pa.computeTightBounds()
                 if b.bottom() > high or b.top() < low:
                     note("outside the line")
                 for j, (mb, pb, gb) in enumerate(ink[i + 1:], i + 1):
-                    if (i, j) in joins:
-                        continue
+                    if (i, j) in joins or f.names[gb].endswith(".join") or mb and not ma and f.names[gb] in attached and i == max(s for s in solid if s < j):
+                        continue                               # one stroke, or a sign that hangs on its letter's stem
                     if skia.Rect.Intersects(b, pb.computeTightBounds()):
                         q = skia.Op(pa, pb, skia.kIntersect_PathOp)
                         if q and not q.isEmpty() and q.computeTightBounds().width() * q.computeTightBounds().height() > 60:
@@ -383,7 +399,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("script"); ap.add_argument("--quick", action="store_true")
     ap.add_argument("--only", type=int, choices=(1, 2, 3, 4)); a = ap.parse_args()
     cfg = SCRIPTS[a.script]; path = f"{bs.OUT}/{bs.family(a.script).replace(' ', '')}[opsz,wght].ttf"; n = 140 if a.quick else 700
-    checks = {1: lambda: complete(cfg, path), 2: lambda: reading(a.script, cfg, path, n), 3: lambda: not shapes(cfg, path), 4: lambda: real_text(cfg, path, n)}
+    checks = {1: lambda: complete(cfg, path), 2: lambda: reading(a.script, cfg, path, n), 3: lambda: not shapes(cfg, path), 4: lambda: real_text(cfg, path, n, a.script)}
     r = {k: f() for k, f in checks.items() if a.only in (None, k)}
     print("RESULT: " + (f"check {a.only or '1 to 4'}: pass" if all(r.values()) else "needs a look: check " + ", ".join(str(k) for k, x in r.items() if not x)))
     return 0 if all(r.values()) else 1
