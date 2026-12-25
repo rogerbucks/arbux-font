@@ -5,7 +5,7 @@
 A preview stays out of fonts/, web/arbux.css and the releases until native readers approve it (docs/overseas-scripts.md).
 A script module (tools/script_<name>.py) gives LETTERS, MARKS, COMPOSED, anchors() and height().
 """
-import importlib, os, sys
+import importlib, multiprocessing, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
@@ -20,8 +20,8 @@ from glyphs import P
 from spacing import optical_sidebearings, auto_kern
 
 OUT = f"{bv.ROOT}/build/scripts"
-TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang"}
-RTL = {"hebrew"}
+TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang", "arabic": "arab"}
+RTL = {"hebrew", "arabic"}
 SPACE = 0.92               # word space in n-widths, as in Arbux Sans
 
 
@@ -39,6 +39,8 @@ def outline(mod, name, st, p, wght, opsz):
 
 def reference(mod, wght):
     """Spacing and kerning at the Text size: {letter: (advance, left side, ink width)}, {(left, right): kern}."""
+    if hasattr(mod, "BARE"):
+        return joined_reference(mod, wght)
     if hasattr(mod, "advance"):                             # a script on a square grid: fixed widths, no kerning
         return None, {}
     p = params(wght, 16); T = mod.height(p); met, shapes = {}, {}
@@ -54,6 +56,27 @@ def reference(mod, wght):
     kern = auto_kern(shapes, p, [n for n, (u, _) in mod.LETTERS.items() if u in mod.KERNED], factor=0.5, minimum=12)
     ok = getattr(mod, "kerned", lambda a, b: True); u = lambda n: mod.LETTERS[n][0]
     return met, {k: v for k, v in kern.items() if k[0] in shapes and k[1] in shapes and ok(u(k[0]), u(k[1]))}      # auto_kern adds Arbux Sans's own pairs
+
+
+def joined_reference(mod, wght):
+    """The same for a script whose letters join. A joined side has no space; a free side is measured on the letter without its dots.
+    Kerning is between groups of letters that share a shape: {letter: (left side, right side)}, {(left group, right group): kern}."""
+    p = params(wght, 16); met, side, shapes = {}, {}, {}; mod.GROUPS.clear()
+    for n, (_, fn) in mod.LETTERS.items():
+        st, given = fn(p); key = mod.BARE.get(n, n)
+        if key not in side:
+            pp = vs.union(outline(mod, f"{n}|bare", mod.bare(n, p), p, wght, 16)); (z, f) = mod.zone(n, p)
+            side[key] = pp, [max(v, p.sb * 0.45) for v in optical_sidebearings(pp, z, p.sb * f, 0.16 * p.xh)]
+        pp, (l, r) = side[key]; met[n] = (0 if given["xl"] is not None else l, 0 if given["xr"] is not None else r)
+        g = mod.kern_group(n)
+        if g:
+            mod.GROUPS.setdefault(g, []).append(n)
+            if g not in shapes:
+                qq = vs.union(outline(mod, n, st, p, wght, 16)); x0, _, x1, _ = pp.bounds
+                shapes[g] = (qq, l - x0 if given["xl"] is None else -given["xl"], (l - x0 if given["xl"] is None else -given["xl"]) + (x1 + r if given["xr"] is None else given["xr"]))
+    free = {g: (mod.LETTERS[ns[0]][1](p)[1]) for g, ns in mod.GROUPS.items()}
+    kern = auto_kern(shapes, p, list(shapes), factor=0.5, minimum=12)
+    return met, {k: v for k, v in kern.items() if k[0] in free and k[1] in free and free[k[0]]["xr"] is None and free[k[1]]["xl"] is None}
 
 
 def mark_code(mod, at, box, p):
@@ -90,7 +113,7 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
     for x0, y0, x1, y1 in [(50, 0, 450, 700), (100, 50, 400, 650)]:
         nd.moveTo((x0, y0)); nd.lineTo((x0, y1)); nd.lineTo((x1, y1)); nd.lineTo((x1, y0)); nd.closePath()
     glyphs[".notdef"] = nd.glyph(); metrics[".notdef"] = (500, 50)
-    glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (int(params(wght, 16).nw * SPACE) - adv_tight if met else 300, 0)
+    glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (int(params(wght, 16).nw * getattr(mod, "SPACE", SPACE)) - adv_tight if met else 300, 0)
     raw[(wght, opsz)] = {}
 
     def add(n, st, dx, adv):
@@ -100,6 +123,14 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
 
     for n in sorted(mod.LETTERS, key=lambda n: n in mod.COMPOSED):
         u, fn = mod.LETTERS[n]; st, given = fn(p)
+        if hasattr(mod, "BARE"):                            # letters that join: the joined edges stay where they are drawn
+            l, r = met[n]; x0, _, x1, _ = vs.bounds(outline(mod, f"{n}|bare", mod.bare(n, p), p, wght, opsz))
+            dx = -given["xl"] if given["xl"] is not None else l - tight / 2 - x0
+            add(n, st, dx, round(dx + (given["xr"] if given["xr"] is not None else x1 + r - tight / 2 - (adv_tight - tight))))
+            if u is not None:
+                cmap[u] = n
+            at[n] = {c: (given[c][0] + dx, given[c][1]) for c in ("top", "bot") if c in given}
+            continue
         if met is None:
             add(n, st, 0, mod.advance(n))
             if u is not None:                               # parts of a syllable have no code of their own
@@ -133,10 +164,12 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
         fea += "table GDEF { GlyphClassDef [%s], , [%s], ; } GDEF;\n" % (" ".join(sorted(mod.LETTERS)), " ".join(sorted(mod.MARKS)))
     if pairs:
         fea += "feature kern {\n lookup KERN {\n  lookupflag IgnoreMarks;\n"
-    for l, r in pairs:                                      # right to left: the letter read first stands on the right
+    if hasattr(mod, "BARE"):
+        fea += "".join(f"  pos [{' '.join(mod.GROUPS[r])}] [{' '.join(mod.GROUPS[l])}] <{v} 0 {v} 0>;\n" for l, r in pairs for v in [kerns.get((l, r), 0)])
+    for l, r in [] if hasattr(mod, "BARE") else pairs:      # right to left: the letter read first stands on the right
         v = kerns.get((l, r), 0)
         fea += f"  pos {r} {l} <{v} 0 {v} 0>;\n" if script in RTL else f"  pos {l} {r} {v};\n"
-    fea += (" } KERN;\n} kern;\n" if pairs else "") + mark_code(mod, at, box, p)
+    fea += (" } KERN;\n} kern;\n" if pairs else "") + (mod.mark_code(at, box, p) if hasattr(mod, "mark_code") else mark_code(mod, at, box, p))
     addOpenTypeFeaturesFromString(fb.font, fea); fb.setupHead(unitsPerEm=1000)
     path = f"{OUT}/masters/{script}-wght{wght}-opsz{opsz}.ttf"
     os.makedirs(os.path.dirname(path), exist_ok=True); fb.save(path)
@@ -147,6 +180,9 @@ def family(script):
     return f"Arbux {script.title()} Preview"
 
 
+def _run(wo): return _job(wo)
+
+
 def main(script):
     import slim
     mod = importlib.import_module(f"script_{script}")
@@ -155,10 +191,15 @@ def main(script):
     raw, ds = {}, DesignSpaceDocument()
     for tag, name, lo, df, hi in [("wght", "Weight", 200, 400, 800), ("opsz", "Optical size", 5, 16, 72)]:
         a = AxisDescriptor(); a.tag, a.name, a.minimum, a.default, a.maximum = tag, name, lo, df, hi; ds.addAxis(a)
-    for w in bv.WGHT:
-        for o in bv.OPSZ:
-            s = SourceDescriptor(); s.path = master(script, mod, w, o, refs[w], pairs, raw)
-            s.location = {"Weight": w, "Optical size": o}; ds.addSource(s)
+    where = [(w, o) for w in bv.WGHT for o in bv.OPSZ]; paths = [master(script, mod, *where[0], refs[where[0][0]], pairs, raw)]
+    global _job                                             # the first master settles every stroke's plan; the others follow it, side by side
+    _job = lambda wo: (lambda r: (master(script, mod, *wo, refs[wo[0]], pairs, r), r))({})
+    with multiprocessing.get_context("fork").Pool(min(4, os.cpu_count())) as pool:
+        for path, r in pool.imap(_run, where[1:]):
+            paths.append(path); raw.update(r)
+    for (w, o), path in zip(where, paths):
+        s = SourceDescriptor(); s.path = path
+        s.location = {"Weight": w, "Optical size": o}; ds.addSource(s)
     for w, sty in ((200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")):
         i = InstanceDescriptor(); i.familyName, i.styleName, i.location = family(script), sty, {"Weight": w, "Optical size": 16}; ds.addInstance(i)
     vf, _, _ = varLib.build(ds)
