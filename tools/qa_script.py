@@ -8,8 +8,8 @@
              The trusted fonts are only measured. No outline is copied from them.
 4 Real text  words shaped with HarfBuzz: right font, right order, marks attached, nothing touching or cut off
 
-Needs: apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-freefont-ttf fonts-bpg-georgian hunspell-ko fonts-nanum
-       fonts-unfonts-core fonts-baekmuk
+Needs: apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-freefont-ttf fonts-bpg-georgian hunspell-ko fonts-nanum
+       fonts-unfonts-core fonts-baekmuk fonts-noto-core fonts-vazirmatn
 """
 import argparse, collections, glob, os, random, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(__file__))

@@ -127,6 +127,7 @@ def main():
         like[s] = like.get(s, 0) + 1
     L = ["ARABIC: WHAT EACH LETTER MUST LOOK LIKE", "",
          "Written from the Unicode data and general knowledge of the script before the letters were drawn, not from our drawings.",
+         "Then tested on trusted fonts, which corrected some entries.",
          "Made by tools/describe_arabic.py. Read by tools/qa_describe.py, which checks a font against it. Edit the tables in the first file, not this one.", "",
          "HOW TO READ IT", "Arabic runs from right to left. A letter changes with its place in a word: alone, at the end, in the middle, at the start.",
          "Signs: a: above, b: below, i: inside the bowl, on: attached to the letter, side: beside it.", "3 dots form a triangle that points up; \"3 dots down\" points down; \"upright\" is one above the other.",

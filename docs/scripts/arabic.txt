@@ -1,6 +1,7 @@
 ARABIC: WHAT EACH LETTER MUST LOOK LIKE
 
 Written from the Unicode data and general knowledge of the script before the letters were drawn, not from our drawings.
+Then tested on trusted fonts, which corrected some entries.
 Made by tools/describe_arabic.py. Read by tools/qa_describe.py, which checks a font against it. Edit the tables in the first file, not this one.
 
 HOW TO READ IT

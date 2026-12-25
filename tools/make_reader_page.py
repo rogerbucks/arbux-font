@@ -11,6 +11,10 @@ RIGHTS = "כל בני האדם נולדו בני חורין ושווים בער�
 HY = "Բոլոր մարդիկ ծնվում են ազատ ու հավասար իրենց արժանապատվությամբ ու իրավունքներով։ Նրանք ունեն բանականություն ու խիղճ և միմյանց պետք է եղբայրաբար վերաբերվեն։"
 KA = "ყველა ადამიანი იბადება თავისუფალი და თანასწორი თავისი ღირსებითა და უფლებებით. მათ მინიჭებული აქვთ გონება და სინდისი და ერთმანეთის მიმართ უნდა იქცეოდნენ ძმობის სულისკვეთებით."
 KO = "모든 인간은 태어날 때부터 자유로우며 그 존엄과 권리에 있어 동등하다. 인간은 천부적으로 이성과 양심을 부여받았으며 서로 형제애의 정신으로 행동하여야 한다."
+AR = "يولد جميع الناس أحرارًا متساوين في الكرامة والحقوق. وقد وهبوا عقلًا وضميرًا وعليهم أن يعامل بعضهم بعضًا بروح الإخاء."
+AR_POINTS = "بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ وُلِدَ النَّاسُ أَحْرَارًا مُتَسَاوِينَ فِي الكَرَامَةِ وَالحُقُوقِ"
+FA = "تمام افراد بشر آزاد به دنیا می‌آیند و از لحاظ حیثیت و حقوق با هم برابرند. گل ژاله پنجره چاپ"
+UR = "تمام انسان آزاد اور حقوق و عزت کے اعتبار سے برابر پیدا ہوئے ہیں۔ لڑکی ٹھنڈا ڈاک بڑے چھوٹے"
 SHAPE = "Is each letter the right shape? Does any look odd, childish or foreign?"
 BOLD = "Same question. Look for gaps that close up."
 ALIKE = "Tap a group if you had to look twice."
@@ -64,6 +68,18 @@ SCRIPTS = {"hebrew": dict(
         ("small", "Small text", "Tap any word that is hard to read.", "small", KO.split()),
         ("mixed", "Beside English and numbers", "Does the Korean look the same size and weight as the English?", "text", ["안녕하세요", "Hello", "서울", "Seoul", "2026", "책", "Book", "물", "Water"]),
         ("old", "Old letters (only if you know them)", "Letters from before modern spelling.", "mid", list("ㆍㅿㆁㆆㅸㅹㆄㅱㆅㅥㅦㅴㅵ")),
+    ]),
+    "arabic": dict(name="Arabic", lang="ar", dir="rtl", own="اضغط على أي حرف أو كلمة تبدو لك غير صحيحة.", version="1", parts=[
+        ("letters", "The alphabet", SHAPE, "big", list("ابتثجحخدذرزسشصضطظعغفقكلمنهويءأإآؤئةى")),
+        ("forms", "Joined letters: start, middle and end", "Does each letter join smoothly and keep its right shape?", "mid", [f"{c}\u0640{c}\u0640{c}" for c in "بجسصطعفقكلمنهي"] + ["لا", "لأ", "لإ", "لآ"]),
+        ("bold", "The alphabet in bold", BOLD, "big bold", list("ابتثجحخدذرزسشصضطظعغفقكلمنهويءأإآؤئةى")),
+        ("alike", "Letters that are easy to mix up", ALIKE, "mid", ["ب ت ث ن ي", "ج ح خ", "د ذ ر ز", "س ش", "ص ض ط ظ", "ع غ ء", "ف ق", "ك ل", "ه ة", "و ؤ", "ي ى ئ"]),
+        ("text", "Normal reading size", UNEVEN, "text", AR.split()),
+        ("small", "Small text", "Tap any word that is hard to read.", "small", AR.split()),
+        ("points", "Vowel marks", "Tap a word if a mark is missing, misplaced or touching.", "points", AR_POINTS.split()),
+        ("mixed", "Beside English and numbers", "Does the Arabic look the same size and weight as the English?", "text", ["مرحبا", "Hello", "القاهرة", "Cairo", "2026", "٢٠٢٦", "كتاب", "Book", "ماء", "Water"]),
+        ("persian", "Persian (only if you read it)", UNEVEN, "text", FA.split() + ["۱۲۳۴۵۶۷۸۹۰"]),
+        ("urdu", "Urdu (only if you read it)", "This is the plain, level style and not the sloping Nastaliq style. Tap any word that looks wrong for that style.", "text", UR.split()),
     ])}
 
 PAGE = r"""<!DOCTYPE html>

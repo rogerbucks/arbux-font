@@ -39,8 +39,14 @@ def beside(k, *parts, gap=0.075):
 # ---------------------------------------------------------------- marks
 def w_(text, f=0.42): return lambda k: small(k, text, f)
 def sig(n): return SIGNS[n]
-def box(k, a, h): return thin(k, [S(-a, 0).L(-a, h).L(a, h).L(a, 0).L(-a, 0).L(-a, h)])
-def diamond(k): a = 15 * e(k) + 0.25 * k.more; return thin(k, [S(0, 0).L(-a, a).L(0, 2 * a).L(a, a).L(0, 0).L(-a, a)], 0.8)
+def closed(*p):
+    """A closed shape with straight sides. It starts in the middle of a side, so that every corner is a joint and no side is drawn twice."""
+    x, y = (p[0][0] + p[-1][0]) / 2, (p[0][1] + p[-1][1]) / 2; s = S(x, y)
+    for q in (*p, (x, y)):
+        s.L(*q)
+    return s
+def box(k, a, h): return thin(k, [closed((-a, h), (a, h), (a, 0), (-a, 0))])
+def diamond(k): a = 15 * e(k) + 0.25 * k.more; return thin(k, [closed((-a, a), (0, 2 * a), (a, a), (0, 0))], 0.8)
 def circle(k, r=20): r = r * e(k) + 0.2 * k.more; return thin(k, [ring(0, r, r, r)])
 def big_dot(k): return [Dot(0, 0, dot_r(k) * 1.25)]
 def curl(k): a = 16 * e(k) + 0.2 * k.more; return thin(k, [S(-a, a * 0.2).C(-a * 1.25, -a * 0.9, -a * 0.2, -a * 0.9, 0, 0).C(a * 0.2, a * 0.9, a * 1.25, a * 0.9, a, -a * 0.2)])
@@ -115,9 +121,7 @@ def hollow_star(k):
     """Two squares turned against each other, with a ring in the middle: the rub el hizb."""
     c = k.P.cap / 2; a = c * 1.02; q = a * 0.7071; o = []
     for p in ([(q, q), (-q, q), (-q, -q), (q, -q)], [(a, 0), (0, a), (-a, 0), (0, -a)]):
-        s = S(p[0][0], p[0][1] + c)
-        for x, y in p[1:] + p[:2]:
-            s.L(x, y + c)
+        s = closed(*((x, y + c) for x, y in p))
         o.append(s)
     return thin(k, o + [ring(0, c, a * 0.24, a * 0.24)], 1.0)
 
@@ -138,7 +142,7 @@ def paren(k, f):
     c = k.P.cap * 0.45; h = k.P.cap * 0.72; w = k.u * 0.42; g = k.P.xh * 0.13; st = []
     for s in (1, -1):
         p = S(w * 0.9, c + s * h).C(w * 0.25, c + s * h * 0.75, 0, c + s * h * 0.5, 0, c + s * (g + k.w * 0.4)); st.append(p)
-    a = g * 0.75; st.append(S(0, c - a).L(-a, c).L(0, c + a).L(a, c).L(0, c - a).L(-a, c)); st[-1].wf = 0.62
+    a = g * 0.75; st.append(closed((-a, c), (0, c + a), (a, c), (0, c - a))); st[-1].wf = 0.62
     return st if f > 0 else flip(st, True)
 
 
