@@ -48,7 +48,16 @@ ORYA = [chr(u) for u in (*range(0xB05, 0xB0C), 0xB0F, 0xB10, 0xB13, 0xB14, *rang
 TAML = [chr(u) for u in (*range(0xB85, 0xB8B), *range(0xB8E, 0xB91), *range(0xB92, 0xB95), 0xB95, 0xB99, 0xB9A, 0xB9C, 0xB9E, 0xB9F, 0xBA3, 0xBA4, *range(0xBA8, 0xBAB), *range(0xBAE, 0xBBA))]
 TELU = [chr(u) for u in (*range(0xC05, 0xC0C), 0xC0E, 0xC0F, 0xC10, 0xC12, 0xC13, 0xC14, *range(0xC15, 0xC29), *range(0xC2A, 0xC34), *range(0xC35, 0xC3A))]
 KNDA = [chr(u) for u in (*range(0xC85, 0xC8C), 0xC8E, 0xC8F, 0xC90, 0xC92, 0xC93, 0xC94, *range(0xC95, 0xCA9), *range(0xCAA, 0xCB4), *range(0xCB5, 0xCBA))]
-SCRIPTS = {"kannada": dict(
+MLYM = [chr(u) for u in (*range(0xD05, 0xD0D), 0xD0E, 0xD0F, 0xD10, 0xD12, 0xD13, 0xD14, *range(0xD15, 0xD29), *range(0xD2A, 0xD3A), *range(0xD7A, 0xD80))]
+SCRIPTS = {"malayalam": dict(
+    code="Mlym", ocr="mal", again=True, letters=MLYM, words="tesseract:mal", ref="പ", joined=False, bases=MLYM[14:50],
+    trusted=[NPM + f for f in ("noto-sans-malayalam.ttf", "noto-serif-malayalam.ttf", "manjari.ttf", "baloo-chettan-2.ttf", "anek-malayalam.ttf")] + [FREE + f for f in ("lohit-malayalam/Lohit-Malayalam.ttf", "malayalam/Rachana-Regular.ttf")],
+    marks=[*"ാിീുൂൃെേൈൊോൌൗ്ംഃ", "്ര", "്യ", "്വ", "്ല", "്യാ", "്രി"], room=(-800, 1330),
+    # The start of the Universal Declaration of Human Rights in Malayalam, and words with every letter and sign
+    pointed="മനുഷ്യരെല്ലാവരും തുല്യാവകാശങ്ങളോടും അന്തസ്സോടും സ്വാതന്ത്ര്യത്തോടുംകൂടി ജനിച്ചിട്ടുള്ളവരാണ് അന്യോന്യം ഭ്രാതൃഭാവത്തോടെ പെരുമാറുവാനാണ് മനുഷ്യന്ന് വിവേകബുദ്ധിയും മനസ്സാക്ഷിയും സിദ്ധമായിരിക്കുന്നത് "
+            "അമ്മ ആന ഇല ഈച്ച ഉപ്പ് ഊഞ്ഞാൽ ഋഷി എലി ഏണി ഐക്യം ഒട്ടകം ഓണം ഔഷധം കൃഷ്ണൻ ഖേദം ഗംഗ ഘടികാരം മാങ്ങ ചങ്ങല ഛായ ജ്ഞാനം ഝടുതി കഞ്ഞി മഞ്ചാടി അഞ്ജലി കുട്ടി പീഠം ഡബ്ബ ഢക്ക കണ്ണ് വണ്ടി പത്ത് കഥ മുദ്ര ധനം നന്ദി പന്ത് ബന്ധം ഫലം പുസ്തകം ഭാഷ പമ്പ യാത്ര "
+            "രാജ്യം പറ്റ കാറ്റ് എന്റെ വെള്ളം പുഴ വാഴപ്പഴം ശ്രീ പക്ഷി രാഷ്ട്രം സ്ഥലം ബ്രഹ്മം ഹൃദയം ക്ലാസ്സ് പ്ലാവ് വിദ്യാർത്ഥി അവൾ അവർ പെൺകുട്ടി മൗനം ദുഃഖം സൌഖ്യം ആത്മാവ് ഉത്സവം രത്നം ഗ്ലാസ് ശക്തി അഗ്നി വിശ്വാസം ആശ്ചര്യം ശബ്ദം കൽപ്പന ഗോൾഡ് ൦൧൨൩൪൫൬൭൮൯"),
+    "kannada": dict(
     code="Knda", ocr="kan", again=True, letters=KNDA, words="tesseract:kan", ref="ಬ", joined=False, bases=KNDA[13:],
     trusted=[NPM + f for f in ("noto-sans-kannada.ttf", "noto-serif-kannada.ttf", "baloo-tamma-2.ttf", "anek-kannada.ttf")] + [FREE + f for f in ("lohit-kannada/Lohit-Kannada.ttf", "Gubbi/Gubbi.ttf", "Navilu/Navilu.ttf")],
     marks=[*"ಾಿೀುೂೃೆೇೈೊೋೌ್ಂಃ", "್ರ", "್ಯ", "್ವ", "್ತ", "್ಲ", "್ರಿ", "್ಯಾ"], room=(-800, 1330), touch="ಷ್ಯ",      # also touches in the trusted fonts
@@ -251,6 +260,8 @@ def ocr(cfg, face, words, px, zoom):
     got = [" ".join(l.split()) for l in t.splitlines() if l.strip()]
     good = set(cfg["letters"]) | set("".join(cfg["marks"]) if cfg.get("joined") is False else "") | {"\u09bc", "\u09d7"}
     split = (lambda t: ud.normalize("NFD", t)) if cfg["code"] == "Beng" else str      # a letter with a dot can be written as one character or two
+    if cfg["code"] == "Mlym":                              # a final consonant can also be written as a letter and the no-vowel sign, and the recogniser does
+        final = str.maketrans({"ൺ": "ണ്", "ൻ": "ന്", "ർ": "ര്", "ൽ": "ല്", "ൾ": "ള്", "ൿ": "ക്"}); split = lambda t: t.translate(final)
     keep = lambda t: "".join(ch for ch in split(t).replace("\u0E33", "\u0E4D\u0E32").replace("\u0EB3", "\u0ECD\u0EB2").replace("ໜ", "ຫນ").replace("ໝ", "ຫມ") if ch in good)
     bad = []; lost = lambda d: sum(1 for _, x in d if not x) > 3
     if len(got) == len(lines):
