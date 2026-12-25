@@ -1,0 +1,53 @@
+ELBASAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Elbasan letters stand on the line. Some rise above the others and some drop below the line, like small Latin and Greek letters.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10500 | 𐔀 | letter | none | normal | no | 1 | two letters C, a tall one and a lower one, tied by a bar
+U+10501 | 𐔁 | letter | bottom middle | normal | no | 1 | like Latin X closed by a bar at the foot
+U+10502 | 𐔂 | letter | none | normal | yes | 1 | a stem that drops below the line, with a wide bowl that starts from a slanting stroke at the upper left
+U+10503 | 𐔃 | letter | none | tall | no | 1 | a low arch and a cup side by side; the right stem rises above the other letters
+U+10504 | 𐔄 | letter | none | tall | no | 1 | a square cup whose right stem rises above the other letters
+U+10505 | 𐔅 | letter | none | tall | no | 2 | the same as 𐔄 with a dot above its short stem
+U+10506 | 𐔆 | letter | middle/top middle | normal | no | 1 | a triangle that points down
+U+10507 | 𐔇 | letter | none | normal | no | 1 | like Latin Z
+U+10508 | 𐔈 | letter | none | normal | yes | 1 | like Latin C with a stem down from its foot
+U+10509 | 𐔉 | letter | bottom/middle middle | normal/tall | no | 1 | like Latin b
+U+1050A | 𐔊 | letter | bottom/middle middle/right | normal | no | 1 | like the digit 6 with a bar at its top
+U+1050B | 𐔋 | letter | bottom/middle middle/right | normal | yes | 1 | like the Greek letter phi in one open stroke, its stem below the line
+U+1050C | 𐔌 | letter | none | normal | yes | 1 | a small C on a bigger C that drops below the line
+U+1050D | 𐔍 | letter | none | normal | no | 1 | like Cyrillic И
+U+1050E | 𐔎 | letter | none | normal | no | 1 | an upright stroke
+U+1050F | 𐔏 | letter | none | normal | no | 1 | like Greek capital gamma
+U+10510 | 𐔐 | letter | none | normal | no | 1 | like Greek capital lambda
+U+10511 | 𐔑 | letter | none | tall | no | 2 | the same as 𐔐 with a dot above
+U+10512 | 𐔒 | letter | none | tall | no | 1 | like a square Latin h
+U+10513 | 𐔓 | letter | none | normal | no | 1 | like Latin N
+U+10514 | 𐔔 | letter | none | normal | yes | 1 | a stem that drops below the line, with a slanting stroke from its top that curls up at the foot
+U+10515 | 𐔕 | letter | none | normal | no | 1 | a bar at the top and a stem down from its right end
+U+10516 | 𐔖 | letter | middle middle | normal | no | 1 | like Latin O
+U+10517 | 𐔗 | letter | none | normal | no | 1 | like Greek capital pi
+U+10518 | 𐔘 | letter | none | normal | no | 1 | like Latin K
+U+10519 | 𐔙 | letter | none | tall | yes | 1 | a square cup whose right stem is long above and below
+U+1051A | 𐔚 | letter | none | tall | yes | 2 | the same as 𐔙 with a dot above its short stem
+U+1051B | 𐔛 | letter | none | normal | no | 1 | like Latin C with straight ends
+U+1051C | 𐔜 | letter | middle/top middle | normal | no | 1 | a square Latin A
+U+1051D | 𐔝 | letter | none | normal | no | 1 | like Latin V
+U+1051E | 𐔞 | letter | top/over middle, bottom/middle middle | tall | no | 1 | a tall ring with a bar across the middle
+U+1051F | 𐔟 | letter | bottom/middle middle | normal | no | 1 | two strokes that cross, with a loop at the foot
+U+10520 | 𐔠 | letter | none | normal | yes | 1 | a square Greek mu: a cup whose left stem drops below the line
+U+10521 | 𐔡 | letter | none | normal | yes | 1 | like Latin h whose right leg curves to the left below the line
+U+10522 | 𐔢 | letter | bottom/middle middle | tall | no | 1 | the same loop as 𐔟, with a right arm that curls to the left high above the other letters
+U+10523 | 𐔣 | letter | none | normal | yes | 1 | a tall Latin S that drops below the line
+U+10524 | 𐔤 | letter | none | normal | yes | 1 | like Latin y with a round foot
+U+10525 | 𐔥 | letter | none | normal | no | 1 | like Latin F
+U+10526 | 𐔦 | letter | none | normal | no | 1 | like Latin L
+U+10527 | 𐔧 | letter | none | normal | no | 1 | like Latin X

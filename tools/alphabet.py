@@ -14,7 +14,7 @@ stroke. x is 0 at the left edge, in units of K.q (about 0.88 of the height).
     ~NAME |NAME ^NAME   the same letter turned half round, mirrored left to right, or flipped upside down
 G at the start: x and y are read off a grid instead, where 1 is the letter's full height with its strokes (a stroke is 0.12 thick, so y runs .06 to .94).
 A number can carry its change in bold: .5+2 is 0.5, and 0.5 + 0.002 per unit of extra stroke. W .8 at the start: dense letters keep 80% of the
-stroke that bold adds.
+stroke that bold adds. I .15 after G: the letter leans, .15 to the right at its top.
 """
 import copy, re
 import skia
@@ -37,6 +37,8 @@ class K:
 
 class Grid(K):
     """The same letter box, read off a grid where 1 is the full height with the strokes."""
+
+    lean = 0
 
     def __init__(self, k): self.__dict__.update(k.__dict__); self.q = k.q * 1.27; self.h = k.h / 0.88
     def x(self, v): return (v - .06) * self.q
@@ -72,28 +74,34 @@ def draw(k, text, ease=1.0):
         nonlocal i
         v = [_number(t, k.up) for t in toks[i:i + c]]; i += c; return v
     more = lambda: i < len(toks) and not re.match(r"[=~|^A-Za-z]", toks[i])
+    at = lambda x, y: (k.x(x + getattr(k, "lean", 0) * (y - .06)), k.y(y))
     while i < len(toks):
         cmd = toks[i]; i += 1
         if cmd == "G":
             k = Grid(k)
+        elif cmd == "I":
+            k.lean, = take(1)
         elif cmd == "W":
             share, = take(1)
         elif cmd == "M":
-            cur = tuple(take(2)); s = S(k.x(cur[0]), k.y(cur[1])); out.append(s)
+            cur = tuple(take(2)); s = S(*at(*cur)); out.append(s)
         elif cmd == "L":
-            cur = tuple(take(2)); s.L(k.x(cur[0]), k.y(cur[1]))
+            cur = tuple(take(2)); s.L(*at(*cur))
         elif cmd in "hv":
             a, b = cur; x, y = take(2); t = TURN
             p = (a + (x - a) * t, b, x, y - (y - b) * t) if cmd == "h" else (a, b + (y - b) * t, x - (x - a) * t, y)
-            s.C(k.x(p[0]), k.y(p[1]), k.x(p[2]), k.y(p[3]), k.x(x), k.y(y)); cur = (x, y)
+            s.C(*at(*p[:2]), *at(*p[2:]), *at(x, y)); cur = (x, y)
         elif cmd == "C":
-            v = take(6); s.C(*(f(z) for f, z in zip((k.x, k.y) * 3, v))); cur = (v[4], v[5])
+            v = take(6); s.C(*at(*v[:2]), *at(*v[2:4]), *at(*v[4:])); cur = (v[4], v[5])
         elif cmd == "Z":
             s.p.close()
         elif cmd == "O":
-            x, y, rx, ry = take(4); out.append(ring(k.x(x), k.y(y), rx * k.q, ry * k.h, k.P.n))
+            x, y, rx, ry = take(4); o = ring(k.x(x), k.y(y), rx * k.q, ry * k.h, k.P.n); lean = getattr(k, "lean", 0) * k.q / k.h
+            if lean:
+                m = skia.Matrix(); m.setAll(1, lean, -lean * k.y(.06), 0, 1, 0, 0, 0, 1); o.p.transform(m)
+            out.append(o)
         elif cmd == "D":
-            x, y = take(2); r = take(1)[0] if more() else 1; out.append(Dot(k.x(x), k.y(y), k.dot * r))
+            x, y = take(2); r = take(1)[0] if more() else 1; out.append(Dot(*at(x, y), k.dot * r))
         elif cmd[0] in "=~|^":
             x, y = take(2) if more() else (0, 0); sx = take(1)[0] if more() else 1; out += latin(k.P, k, cmd, x, y, sx)
         else:
@@ -106,25 +114,44 @@ def draw(k, text, ease=1.0):
     return out
 
 
-def alphabet(module, forms, small=None, words=None, spread=(1.25, 1.18), ease=0.66, depth=0, arms=(), pairs=None, bold=1.0, own=None):
+class Mark(K):
+    """x 0 is the middle of the letter below, y 0 the edge of its ink. One unit is the height of a capital."""
+
+    def __init__(self, P): super().__init__(P, P.cap); self.q = self.h = P.cap; self.b = 0; self.dot = 0.5 * P.W * 1.18
+
+
+def places(name, P, st, inside=None):
+    """Where marks sit: over or under the middle of the letter, a little off its ink. inside: where a mark inside the letter goes, as parts of
+    its width and of the height of a capital; without it, the mark follows the letter at half its height."""
+    import varstroke
+    r = [s.p.computeTightBounds() if not isinstance(s, Dot) else skia.Rect.MakeLTRB(s.x - s.r, s.y - s.r, s.x + s.r, s.y + s.r) for s in st]; h = P.W / 2; gap = P.xh * 0.12
+    mid = (min(b.left() for b in r) + max(b.right() for b in r)) / 2
+    left, right = min(b.left() for b in r) - h, max(b.right() for b in r) + h
+    return dict(mid=(left + inside[0] * (right - left), inside[1] * P.cap) if inside else (right + 3 * gap, 0.5 * P.cap), top=(mid, max(max(b.bottom() for b in r) + h, P.xh) + gap), bot=(mid, min(min(b.top() for b in r) - h, 0) - gap))
+
+
+def alphabet(module, forms, small=None, words=None, spread=(1.25, 1.18), ease=0.66, depth=0, arms=(), pairs=None, bold=1.0, own=None, marks=None, high=1.0, wide=1.0, inside=None):
     """Everything build_script.py needs from a script module, made from {code point: letter in the commands above}.
 
-    small: {capital: small letter}, where the small letters are the capitals at a smaller size. own: {capital: (letter, words)}, small letters with a shape of their own. words: one line for each form, in the same order.
+    small: {capital: small letter}, where the small letters are the capitals at a smaller size. high, wide: the letters' height and width, where 1 is a Latin capital. own: {capital: (letter, words)}, small letters with a shape of their own. words: one line for each form, in the same order.
     spread: side space of full-height and small letters. ease: the share of the bold weight kept by small letters. depth: how far below the line
-    a letter counts for its spacing. bold: the share of the bold weight kept by full-height letters. arms: letters that never kern with the next one. pairs: kern(a, b), if not every pair of letters."""
+    a letter counts for its spacing. marks: {code: ("top", "bot" or "mid", drawing, words)}, drawn around x 0 (1 = letter height), y 0 at the letter's edge. inside: {code: (x, y)}, see places(). bold: the share of the bold weight kept by full-height letters. arms: letters that never kern with the next one. pairs: kern(a, b), if not every pair of letters."""
     small = small or {}; own = own or {}; little = {v: k for k, v in small.items()}; letters = {}
     size = lambda P: P.cap * 0.62 + P.xh * 0.21             # small letters: a little above x-height, so that hooks and bars stay open
     for u, text in forms.items():
-        letters[f"uni{u:04X}"] = (u, lambda P, t=text: (draw(K(P, P.cap), t, bold), {}))
+        letters[f"uni{u:04X}"] = (u, lambda P, t=text: (draw(K(P, P.cap * high, wide), t, bold), {}))
         if u in small:
             letters[f"uni{small[u]:04X}"] = (small[u], lambda P, t=own.get(u, (text,))[0]: (draw(K(P, size(P)), t, ease), {}))
+    signs = {f"uni{u:04X}": (u, side, lambda P, t=text: draw(Mark(P), t, 0.8)) for u, (side, text, _) in (marks or {}).items()}
     module.update(
-        LETTERS=letters, MARKS={}, COMPOSED={}, SIDES={}, KERNED=[*forms, *little], height=lambda P: P.xh, anchors=lambda *a: {},
-        zone=lambda name, P: (((-depth * P.cap, P.cap), spread[0]) if letters[name][0] not in little else ((-depth * size(P), size(P)), spread[1])),
+        LETTERS=letters, MARKS=signs, COMPOSED={}, SIDES={}, KERNED=[*forms, *little], height=lambda P: P.xh, anchors=lambda name, P, st, given: places(name, P, st, (inside or {}).get(letters[name][0])) if marks else {},
+        zone=lambda name, P: (((-depth * P.cap, P.cap * high), spread[0]) if letters[name][0] not in little else ((-depth * size(P), size(P)), spread[1])),
         kerned=lambda a, b: a not in arms and (pairs(a, b) if pairs else b in little or a not in little))      # no capital follows a small letter
+    if marks and words:
+        words = words.strip() + "\n" + "\n".join(w for _, _, w in marks.values()); forms = {**forms, **{u: 0 for u in marks}}
     if words:
         lines = words.strip().split("\n"); assert len(lines) == len(forms), (len(lines), len(forms))
-        module["WORDS"] = dict(zip(forms, lines)); module["WORDS"].update({v: f"the small letter: the same shape as {chr(k)}, smaller" + (own[k][1] if k in own else "") for k, v in small.items()})
+        module["WORDS"] = dict(zip(forms, lines)); module["WORDS"].update({v: own[k][1] if k in own and own[k][1].startswith("the small letter") else f"the small letter: the same shape as {chr(k)}, smaller" + (own[k][1] if k in own else "") for k, v in small.items()})
 
 
 def table(text):

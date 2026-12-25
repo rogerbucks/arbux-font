@@ -1,0 +1,49 @@
+BASSAVAH: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Bassa Vah letters stand on the line and are as tall as capitals. Five tones are small marks inside the seven vowels.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+16AD0 | 𖫐 | letter | none | normal | no | 1 | like the digit 3 with straight ends
+U+16AD1 | 𖫑 | letter | none | normal | no | 1 | a tall arch
+U+16AD2 | 𖫒 | letter | none | normal | no | 1 | like Latin t with a flag at its top and a long foot that rises at the right
+U+16AD3 | 𖫓 | letter | none | normal | no | 1 | a long bar that turns back at the right
+U+16AD4 | 𖫔 | letter | none | normal | no | 1 | like Latin g: a C at the top and a hook below it
+U+16AD5 | 𖫕 | letter | none | normal | no | 1 | like the digit 6 whose bowl stays open
+U+16AD6 | 𖫖 | letter | none | normal | no | 1 | like Latin S
+U+16AD7 | 𖫗 | letter | bottom/middle left/middle | normal | no | 1 | a flag at the top, a stroke down to a round loop at the left, and a bar to the right
+U+16AD8 | 𖫘 | letter | none | normal | no | 1 | like the digit 4 with a flag at its top
+U+16AD9 | 𖫙 | letter | none | normal | no | 1 | a long bar with a short slanting stroke down from its right end
+U+16ADA | 𖫚 | letter | bottom middle/right | normal | no | 1 | a flag at the top, a stem, and a loop at its foot whose end crosses to the left
+U+16ADB | 𖫛 | letter | none | normal | no | 1 | a bar with a slanting stroke up from its left end and one down from its right end
+U+16ADC | 𖫜 | letter | none | normal | no | 1 | like Latin C facing left
+U+16ADD | 𖫝 | letter | bottom/middle middle | normal | no | 1 | a flag at the top and a stem with a ring at the left of its foot
+U+16ADE | 𖫞 | letter | none | normal | no | 1 | a small hook at the top left, a step to the right and a stem down
+U+16ADF | 𖫟 | letter | none | normal | no | 1 | like Latin Z with a bar through the middle
+U+16AE0 | 𖫠 | letter | none | normal | no | 1 | like Latin V standing on a bar
+U+16AE1 | 𖫡 | letter | top middle | normal | no | 1 | a small ring at the top on a wide bell that is open at the foot
+U+16AE2 | 𖫢 | letter | none | normal | no | 1 | a low Latin Z with long bars
+U+16AE3 | 𖫣 | letter | none | normal | no | 1 | a stem with a flag at the left of its top and a bar at its foot
+U+16AE4 | 𖫤 | letter | none | normal | no | 1 | like Latin I with bars at the top, middle and foot
+U+16AE5 | 𖫥 | letter | none | normal | no | 1 | like the digit 7
+U+16AE6 | 𖫦 | letter | top left/middle | normal | no | 1 | a stem with a small loop at its top that crosses to the left, and a wide foot that curls up at the right
+U+16AE7 | 𖫧 | letter | none | normal | no | 1 | like Latin n with a flag at its top left
+U+16AE8 | 𖫨 | letter | top middle | normal | no | 1 | a stem with a small loop at its top that crosses to the left, and a big round foot that curls back in
+U+16AE9 | 𖫩 | letter | middle middle | normal | no | 1 | a ring
+U+16AEA | 𖫪 | letter | none | normal | no | 1 | a wide round m with a short middle leg, its outer legs curling in at the foot
+U+16AEB | 𖫫 | letter | none | normal | no | 1 | like the digit 3 turned around, with a wavy tail that rises at the right
+U+16AEC | 𖫬 | letter | none | normal | no | 1 | an arrow head that points to the left
+U+16AED | 𖫭 | letter | bottom/middle left/middle | normal | no | 1 | the same as 𖫗 with a second bar
+U+16AF0 | ◌𖫰 | inside | 0 | small | no | 1 | a dot inside the vowel: high tone
+U+16AF1 | ◌𖫱 | inside | 0 | small | no | 1 | a small curve inside the vowel, open at the left: low tone
+U+16AF2 | ◌𖫲 | inside | 0 | small | no | 2 | two dots inside the vowel, one above the other: middle tone
+U+16AF3 | ◌𖫳 | inside | 0 | small | no | 1 | a short bar inside the vowel: low to middle tone
+U+16AF4 | ◌𖫴 | inside | 0 | small | no | 2 | a dot and a small curve inside the vowel: high to low tone
+U+16AF5 | 𖫵 | letter | none | normal | no | 3 | the full stop: a tall upright with a short bar at each side that does not touch it

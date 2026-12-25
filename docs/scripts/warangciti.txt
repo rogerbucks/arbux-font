@@ -1,0 +1,97 @@
+WARANGCITI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Warang Citi has capital and small letters. The capitals are angular; most small letters are rounder and some have another shape.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+118A0 | 𑢠 | letter | none | normal | no | 1 | like Latin V
+U+118A1 | 𑢡 | letter | none | normal | no | 1 | a stem with a bar to the right at its top and a bar to the left at its foot
+U+118A2 | 𑢢 | letter | none | normal | no | 1 | like Latin F whose lower bar crosses the stem
+U+118A3 | 𑢣 | letter | none | normal | no | 1 | like Latin L
+U+118A4 | 𑢤 | letter | none | normal | no | 1 | like Latin Y with a bar to the left at its foot
+U+118A5 | 𑢥 | letter | none | normal | no | 1 | like Latin H; each stem has a bar to the right at its top and a bar to the left at its foot
+U+118A6 | 𑢦 | letter | none | normal | no | 1 | like Latin E whose middle bar crosses the stem
+U+118A7 | 𑢧 | letter | none | normal | no | 1 | a stem with a bar to the right that goes down in a step
+U+118A8 | 𑢨 | letter | middle/top middle | normal | no | 1 | a triangle that points down
+U+118A9 | 𑢩 | letter | none | normal | no | 1 | like Latin Z
+U+118AA | 𑢪 | letter | none | normal | no | 1 | like the digit 3 with a flat hooked top, its foot curling up inside
+U+118AB | 𑢫 | letter | none | normal | no | 1 | two stems under a slanting roof
+U+118AC | 𑢬 | letter | middle/top middle | normal | no | 1 | a box open at the lower left, its middle bar sticking out at the right
+U+118AD | 𑢭 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | two rings side by side with a tall stem between them
+U+118AE | 𑢮 | letter | none | normal | no | 1 | like Latin E
+U+118AF | 𑢯 | letter | none | normal | no | 1 | a stem at the right, joined to a square C at its left
+U+118B0 | 𑢰 | letter | none | normal | no | 1 | an arch and a cup side by side, sharing the middle stem
+U+118B1 | 𑢱 | letter | none | normal | no | 1 | a short stem that steps up to the right
+U+118B2 | 𑢲 | letter | none | normal | no | 1 | a tall stem on a bar whose right end turns up
+U+118B3 | 𑢳 | letter | none | normal | no | 1 | a stem with a slanting stroke at its upper left that ends in a short bar, and a tick to the right at its foot
+U+118B4 | 𑢴 | letter | none | normal | no | 1 | a deep cup with a bar from its right side that does not reach the left
+U+118B5 | 𑢵 | letter | middle middle | normal | no | 1 | like Latin O
+U+118B6 | 𑢶 | letter | middle/top middle | normal | no | 1 | a stem on a bar, with a triangle at its left whose lower side runs on to the lower right
+U+118B7 | 𑢷 | letter | middle middle | normal | no | 1 | a diamond
+U+118B8 | 𑢸 | letter | none | normal | no | 1 | a deep cup with a short bar out from each side at the top
+U+118B9 | 𑢹 | letter | none | normal | no | 1 | a round cup with a flat bar at its upper left and a small hook at its upper right
+U+118BA | 𑢺 | letter | none | normal | no | 1 | a big round stroke from the top that curls in at the left and ends in a short bar
+U+118BB | 𑢻 | letter | none | normal | no | 1 | like the digit 5
+U+118BC | 𑢼 | letter | none | normal | no | 1 | like Latin T
+U+118BD | 𑢽 | letter | bottom/middle middle/right | normal | no | 1 | a deep cup with a bar across its middle and a flag at its upper left
+U+118BE | 𑢾 | letter | none | normal | no | 1 | a stem with a flag at its top left and two slanting strokes from its foot to the right
+U+118BF | 𑢿 | letter | none | normal | no | 1 | like Latin h with a bar at the top and a bar to the left at its foot
+U+118C0 | 𑣀 | letter | none | normal | no | 1 | the small letter: like a round Latin v with a flag at the left
+U+118C1 | 𑣁 | letter | none | normal | no | 1 | the small letter: a stem that turns right at the top and left at the foot
+U+118C2 | 𑣂 | letter | none | normal | no | 1 | the small letter: like Latin f
+U+118C3 | 𑣃 | letter | none | normal | no | 1 | the small letter: like Latin l with a round foot
+U+118C4 | 𑣄 | letter | none | normal | no | 1 | the small letter: like Latin y with a flag at the left and a round foot
+U+118C5 | 𑣅 | letter | none | normal | no | 1 | the small letter: like Cyrillic И with a hook to the right at the top left and one to the left at the foot
+U+118C6 | 𑣆 | letter | none | normal | no | 1 | the small letter: like the digit 7 with a bar through its stem
+U+118C7 | 𑣇 | letter | none | normal | no | 1 | the small letter: like the digit 7 with a round shoulder
+U+118C8 | 𑣈 | letter | bottom/middle middle | normal | no | 1 | the small letter: a rounded triangle that points down
+U+118C9 | 𑣉 | letter | none | normal | no | 1 | the small letter: like Latin S turned around
+U+118CA | 𑣊 | letter | bottom middle | normal | no | 1 | the small letter: like the digit 3 whose foot curls in and closes a flat loop
+U+118CB | 𑣋 | letter | none | normal | no | 1 | the small letter: an arch with a hook to the left at its left foot and a flag at its upper right
+U+118CC | 𑣌 | letter | middle left/middle | normal | no | 1 | the small letter: like the digit 9 whose bowl runs on to the right as a short bar
+U+118CD | 𑣍 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | the small letter: two rings side by side with a slanting stem between them
+U+118CE | 𑣎 | letter | none | normal | no | 1 | the small letter: like the digit 3 turned around
+U+118CF | 𑣏 | letter | none | normal | no | 1 | the small letter: like Latin y whose left side curls in at the top
+U+118D0 | 𑣐 | letter | none | normal | no | 1 | the small letter: an arch and a cup side by side, with a hook at the left foot and a flag at the upper right
+U+118D1 | 𑣑 | letter | none | normal | no | 1 | the small letter: a short stem that steps up to the right
+U+118D2 | 𑣒 | letter | none | normal | no | 1 | the small letter: like Latin c with a short upright at the right end of its top
+U+118D3 | 𑣓 | letter | none | normal | no | 1 | the small letter: a short stem tied by a slanting stroke to a taller stem whose foot turns to the right
+U+118D4 | 𑣔 | letter | middle right | normal | no | 1 | the small letter: like a round Latin v whose right side loops over into a ring and crosses itself
+U+118D5 | 𑣕 | letter | bottom/middle middle | normal | no | 1 | the small letter: like the digit 6
+U+118D6 | 𑣖 | letter | middle middle | normal | no | 1 | the small letter: a stem on a bar, with a curved triangle at its left whose lower side runs on to the lower right
+U+118D7 | 𑣗 | letter | bottom/middle middle | normal | no | 1 | the small letter: a diamond
+U+118D8 | 𑣘 | letter | none | normal | no | 1 | the small letter: a deep cup whose sides both turn out at the top
+U+118D9 | 𑣙 | letter | none | normal | no | 1 | the small letter: a cup and an arch side by side, sharing the middle stem
+U+118DA | 𑣚 | letter | none | normal | no | 1 | the small letter: a small C facing left inside a bigger one, tied at the lower left
+U+118DB | 𑣛 | letter | none | normal | no | 1 | the small letter: like the digit 5
+U+118DC | 𑣜 | letter | bottom/middle middle | normal | no | 1 | the small letter: two strokes that cross near the top, with a loop below
+U+118DD | 𑣝 | letter | bottom/middle middle | normal | no | 1 | the small letter: a cup with a bar across its middle; its left side runs up into a small flag
+U+118DE | 𑣞 | letter | none | normal | no | 1 | the small letter: a C at the lower left whose upper end waves to the right and turns up, crossed by a short stroke from the top
+U+118DF | 𑣟 | letter | none | normal | no | 1 | the small letter: like Latin h that turns right at the top and left at the foot
+U+118E0 | 𑣠 | letter | bottom/middle middle | normal | no | 1 | the digit 0: a ring
+U+118E1 | 𑣡 | letter | bottom/middle middle | normal | no | 1 | the digit 1: a wavy stroke that ends in a pointed loop at the foot
+U+118E2 | 𑣢 | letter | bottom right, bottom left | normal | no | 1 | the digit 2: a roof on two pointed loops
+U+118E3 | 𑣣 | letter | none | normal | no | 1 | the digit 3: like Latin m with a flag at the left and a round right foot
+U+118E4 | 𑣤 | letter | middle/top middle | normal | no | 1 | the digit 4: like the digit 4
+U+118E5 | 𑣥 | letter | middle/top right, bottom left | normal | no | 1 | the digit 5: like a handwritten Z with a loop at the upper right and one at the lower left
+U+118E6 | 𑣦 | letter | none | normal | no | 1 | the digit 6: like Latin W whose sides turn out at the top
+U+118E7 | 𑣧 | letter | none | normal | no | 1 | the digit 7: like the digit 2 whose foot runs round into a tall right side
+U+118E8 | 𑣨 | letter | none | normal | no | 1 | the digit 8: a hook at the top on a slanting stroke, like the digit 7 with a round top
+U+118E9 | 𑣩 | letter | none | normal | no | 1 | the digit 9: like Latin C with a short upright at the end of its top
+U+118EA | 𑣪 | letter | bottom/middle left/middle | normal | no | 1 | the number 10: a stem with a leaf at its left and a curved stroke at its right, all from the foot
+U+118EB | 𑣫 | letter | bottom/middle middle | normal | no | 1 | the number 20: a cup and an arch that overlap in the middle
+U+118EC | 𑣬 | letter | none | normal | no | 1 | the number 30: a cup and an arch that touch in the middle
+U+118ED | 𑣭 | letter | middle/top left/middle | normal | no | 1 | the number 40: like the digit 4 whose bar turns down at the right
+U+118EE | 𑣮 | letter | top right, middle/top left/middle, bottom middle/right, bottom left | normal | no | 1 | the number 50: a stroke with a loop at both ends, crossed by a long wave
+U+118EF | 𑣯 | letter | middle/top left, middle/top right, middle/top middle, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | the number 60: like Latin W crossed by a bar with a ring at both ends
+U+118F0 | 𑣰 | letter | middle right | normal | no | 1 | the number 70: like the digit 2 whose foot rises into a tall loop at the right
+U+118F1 | 𑣱 | letter | none | normal | no | 1 | the number 80: a short upright and a round stroke that sweeps down to the left
+U+118F2 | 𑣲 | letter | none | normal | no | 1 | the number 90: like Latin C with a small arch at the end of its top
+U+118FF | 𑣿 | letter | none | tall | yes/no | 1 | the sacred sign om: a heart-shaped leaf on a stalk that reaches into it, with a smaller curl inside

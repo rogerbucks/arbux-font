@@ -1,0 +1,48 @@
+SORASOMPENG: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Sora Sompeng letters stand on the line and are tall and narrow. Small rings are part of most letters, so every ring must stay open.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+110D0 | 𑃐 | letter | middle/top right | normal | no | 1 | a stem with a slanting stroke at its upper left, and an arch at its upper right that ends in a ring
+U+110D1 | 𑃑 | letter | top middle, bottom/middle left/middle | normal | no | 1 | like the digit 3 with a ring at its top and a ring at the end of its lower bowl
+U+110D2 | 𑃒 | letter | bottom/middle middle/right | normal | no | 1 | a stem at the right with a hooked bar at its top and a pointed wedge at its lower left
+U+110D3 | 𑃓 | letter | none | normal | no | 1 | a small C at the top, a stem down from its lower end, and a bar along the foot
+U+110D4 | 𑃔 | letter | top left, bottom middle/right | normal | no | 1 | a stem with a ring at the left of its top and an arch at its right that ends in a ring
+U+110D5 | 𑃕 | letter | bottom left/middle | normal | no | 1 | a flag at the top left, then a round stroke that ends in a ring at the lower left
+U+110D6 | 𑃖 | letter | top right, bottom middle/right | normal | no | 1 | a loop at the foot whose ends cross; one ends at the left, the other turns up into a ring at the top right
+U+110D7 | 𑃗 | letter | top right, middle left/middle | normal | no | 1 | a stem with a slanting stroke and a pointed wedge at its left, and a ring at its upper right
+U+110D8 | 𑃘 | letter | top right, bottom/middle left/middle | normal | no | 1 | a ring at the top right with an arm to the left, on a stem that turns at the foot and ends in a ring at the left
+U+110D9 | 𑃙 | letter | bottom/middle left/middle | normal | no | 1 | a hooked bar at the top on a stem that turns at the foot and ends in a ring at the left
+U+110DA | 𑃚 | letter | bottom middle/right | normal | no | 1 | a hooked bar at the top on a short stem, then a C at the foot that ends in a ring inside
+U+110DB | 𑃛 | letter | top left/middle, bottom left/middle | normal | no | 1 | a ring at the top, a zigzag down, and a round stroke that ends in a ring at the lower left
+U+110DC | 𑃜 | letter | bottom/middle left/middle | normal | no | 1 | a cup at the top whose right side goes down, turns at the foot and ends in a ring at the left
+U+110DD | 𑃝 | letter | top left/middle, bottom middle/right | normal | no | 1 | a stem with a ring at the right of its top, a short arm to the left, and an arch at its right that ends in a ring
+U+110DE | 𑃞 | letter | bottom middle/right | normal | no | 1 | a small wavy hook at the top on a C that ends in a ring inside
+U+110DF | 𑃟 | letter | bottom left/middle | normal | no | 1 | a hooked bar at the top, a dent, and a stem that turns at the foot and ends in a ring at the left
+U+110E0 | 𑃠 | letter | top middle/right, bottom/middle middle/right | normal | no | 1 | a stem at the left whose foot turns to the right and rises into a ring, and a bar at the top that ends in a small ring
+U+110E1 | 𑃡 | letter | top right, bottom/middle left/middle | normal | no | 1 | the same as 𑃗, with a step before the ring
+U+110E2 | 𑃢 | letter | bottom left, bottom right | normal | no | 1 | two curves that part from a point at the top, each ending in a loop at the foot
+U+110E3 | 𑃣 | letter | bottom middle | normal | no | 1 | a stem with a loop at the right of its foot, a curved arm above it, and a short bar to the left
+U+110E4 | 𑃤 | letter | bottom middle/right | normal | no | 1 | a hooked bar at the top, a slanting stroke, and a C at the foot that ends in a ring inside
+U+110E5 | 𑃥 | letter | none | normal | no | 1 | like Latin U with a flag at the left of its top
+U+110E6 | 𑃦 | letter | top left/middle | normal | no | 1 | like the digit 2 with a ring inside its top
+U+110E7 | 𑃧 | letter | top right | normal | no | 1 | two stems tied by a bar near the foot, with a ring at the top right
+U+110E8 | 𑃨 | letter | top middle | normal | no | 1 | a ring at the top right of a stem whose foot turns to the right
+U+110F0 | 𑃰 | letter | middle middle | normal | no | 1 | the digit 0: a tall narrow ring
+U+110F1 | 𑃱 | letter | top middle/right | normal | no | 1 | the digit 1: a stem with a ring at the right of its top and a short bar to the left
+U+110F2 | 𑃲 | letter | top left/middle | normal | no | 1 | the digit 2: a stem with a ring at the left of its top and a short bar to the right
+U+110F3 | 𑃳 | letter | top middle, bottom middle | normal | no | 1 | the digit 3: a stem with a ring at the left of both ends
+U+110F4 | 𑃴 | letter | bottom middle/right | normal | no | 1 | the digit 4: a stem with a ring at the left of its foot and a short arm further left
+U+110F5 | 𑃵 | letter | bottom left/middle | normal | no | 1 | the digit 5: a stem with a small triangle at the right of its foot
+U+110F6 | 𑃶 | letter | bottom middle/right | normal | no | 1 | the digit 6: a stem with a ring at the right of its foot, the end turning left
+U+110F7 | 𑃷 | letter | bottom middle | normal | no | 1 | the digit 7: a stem with a slanting flag at the right of its top and a ring at the right of its foot
+U+110F8 | 𑃸 | letter | none | normal | no | 1 | the digit 8: like Latin L
+U+110F9 | 𑃹 | letter | bottom/middle middle | normal | no | 1 | the digit 9: a stem with a bowl at the right of its foot that crosses it

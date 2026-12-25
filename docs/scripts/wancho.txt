@@ -1,0 +1,72 @@
+WANCHO: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Wancho letters stand on the line and look handwritten. A dot inside or beside a letter makes another letter. Four tones are marks above the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1E2C0 | 𞋀 | letter | top left/middle | normal | no | 1 | a slanting stroke with a small loop at its top left, tied by a curve to a second slanting stroke
+U+1E2C1 | 𞋁 | letter | top left/middle | normal | no | 2 | the same as 𞋀 with a dot between the strokes
+U+1E2C2 | 𞋂 | letter | middle/top left/middle | normal | no | 1 | a big C crossed by a slanting line, its foot curling up at the right
+U+1E2C3 | 𞋃 | letter | none | normal | no | 1 | a slanting stroke with a big C at its top that curls inside
+U+1E2C4 | 𞋄 | letter | top middle | normal | no | 1 | a small loop at the top with an arm to the right, and a hook at the foot
+U+1E2C5 | 𞋅 | letter | none | normal | no | 1 | a slanting stroke whose foot turns to the right and curls up
+U+1E2C6 | 𞋆 | letter | none | normal | no | 1 | a slanting stroke, a bar along the foot, and a small c on the bar
+U+1E2C7 | 𞋇 | letter | bottom/middle middle, middle/top middle | normal | no | 1 | a big ring with a small ring inside at the top
+U+1E2C8 | 𞋈 | letter | top left/middle | normal | no | 1 | a small loop at the top left, an arm that turns up at the right, and a leg down to the right
+U+1E2C9 | 𞋉 | letter | none | normal | no | 1 | a slanting stroke with a bar along the foot
+U+1E2CA | 𞋊 | letter | none | normal | no | 1 | a slanting stroke and an upright that meet at the top; the upright's foot turns to the right
+U+1E2CB | 𞋋 | letter | none | normal | no | 1 | a wave at the top that comes to a point at the right, then sweeps back and hooks at the foot
+U+1E2CC | 𞋌 | letter | middle/top middle | normal | no | 1 | a ring at the top left of a stem, a wavy arm at the upper right, and a wave to the left at the foot
+U+1E2CD | 𞋍 | letter | none | normal | no | 1 | a long bar with an arrow head near its right end
+U+1E2CE | 𞋎 | letter | top right, bottom left | normal | no | 1 | like a handwritten L with a loop at the top and a loop at the lower left
+U+1E2CF | 𞋏 | letter | top right, bottom left | normal | no | 2 | the same as 𞋎 with a dot at the right
+U+1E2D0 | 𞋐 | letter | none | normal | no | 1 | a hook at the top that comes down to a bar, with a slanting leg from the bar's left end
+U+1E2D1 | 𞋑 | letter | none | normal | no | 2 | the same as 𞋐 with a dot beside the leg
+U+1E2D2 | 𞋒 | letter | none | normal | no | 1 | like a round m with a short middle leg
+U+1E2D3 | 𞋓 | letter | top middle/right | normal | no | 1 | a slanting stroke that loops over at the top right and runs back to a hook at the upper left
+U+1E2D4 | 𞋔 | letter | none | normal | no | 1 | a tall arch
+U+1E2D5 | 𞋕 | letter | none | normal | no | 1 | a short bar at the left that steps up into an arch with a long right leg
+U+1E2D6 | 𞋖 | letter | none | normal | no | 2 | the same as 𞋕 with a dot inside the arch
+U+1E2D7 | 𞋗 | letter | none | normal | no | 1 | a hook at the top on a stem, and a wave to the left along the foot
+U+1E2D8 | 𞋘 | letter | none | normal | no | 1 | a hook at the upper left, a point at the upper right, and a round foot that curls inside
+U+1E2D9 | 𞋙 | letter | bottom middle/right | normal | no | 1 | a peak with a small loop on its right leg and an arm to the right
+U+1E2DA | 𞋚 | letter | none | normal | no | 1 | a hook at the top on a stem, and a low arch at the left of its foot
+U+1E2DB | 𞋛 | letter | bottom right | normal | no | 1 | a hook at the top, a stem with a ring at the right of its foot, and a curve to the lower left
+U+1E2DC | 𞋜 | letter | none | normal | no | 1 | like Latin Z with a round foot
+U+1E2DD | 𞋝 | letter | middle middle/right | normal | no | 1 | a C at the top that curls inside, with a tail that drops from the curl and turns left
+U+1E2DE | 𞋞 | letter | none | normal | no | 1 | a big spiral that starts at the upper left, runs along the foot and curls in from the top
+U+1E2DF | 𞋟 | letter | none | normal | no | 1 | an arch and a cup side by side, sharing the middle stem
+U+1E2E0 | 𞋠 | letter | middle/top middle/right | normal | no | 1 | a ribbon: a bowl at the upper right whose two ends cross and stand on the line
+U+1E2E1 | 𞋡 | letter | none | normal | no | 2 | the same as 𞋗 with a dot at the left
+U+1E2E2 | 𞋢 | letter | middle left/middle | normal | no | 1 | a slanting bar at the top, a small loop at the left, and a big round stroke at the right
+U+1E2E3 | 𞋣 | letter | bottom/middle middle/right | normal | no | 1 | like the digit 6 with a tail that turns to the left at the foot
+U+1E2E4 | 𞋤 | letter | bottom/middle middle/right | normal | no | 2 | the same as 𞋣 with a dot inside its top
+U+1E2E5 | 𞋥 | letter | none | normal | no | 1 | like the digit 9 with an open bowl
+U+1E2E6 | 𞋦 | letter | top left/middle | normal | no | 1 | a small loop at the top left with an arm to the upper right and a leg to the lower right, and a slanting line at the lower left tied to the leg
+U+1E2E7 | 𞋧 | letter | bottom middle | normal | no | 1 | a hook at the top on a stem whose foot loops round to the left and ends in a bar that crosses it
+U+1E2E8 | 𞋨 | letter | middle middle/right, bottom left | normal | no | 1 | like a fish: two strokes that meet in a point at the right, crossed by a slanting stroke from a loop at the lower left
+U+1E2E9 | 𞋩 | letter | top middle/right | normal | no | 1 | a stem with a ring at the right of its top and a hook at the left, its foot curling up at the right
+U+1E2EA | 𞋪 | letter | none | normal | no | 2 | the same as 𞋞 with a dot in its middle
+U+1E2EB | 𞋫 | letter | bottom left/middle | normal | no | 1 | a slanting stroke from the upper right that loops at the lower left and arches over to the right
+U+1E2EC | ◌𞋬 | above | 0 | small | no | 1 | a dot above the letter: a tone
+U+1E2ED | ◌𞋭 | above | 0 | small | no | 2 | two dots above the letter: a tone
+U+1E2EE | ◌𞋮 | above | 0 | small | no | 1 | a short tick above the letter: a tone
+U+1E2EF | ◌𞋯 | above | 0 | small | no | 2 | two short ticks above the letter: a tone
+U+1E2F0 | 𞋰 | letter | middle middle | normal | no | 1 | the digit 0: a tall ring
+U+1E2F1 | 𞋱 | letter | none | normal | no | 1 | the digit 1: a stem that hooks over to the left at the top
+U+1E2F2 | 𞋲 | letter | middle/top middle | normal | no | 1 | the digit 2: a ring at the top left inside a long curve, like the digit 9
+U+1E2F3 | 𞋳 | letter | none | normal | no | 1 | the digit 3: like Latin a with a round open top and an open bowl
+U+1E2F4 | 𞋴 | letter | none | normal | no | 1 | the digit 4: a bar at the top, a slanting stroke, and a hook at the foot
+U+1E2F5 | 𞋵 | letter | bottom/middle middle/right | normal | no | 1 | the digit 5: a stem with a bowl at the right of its foot and a hook at the left
+U+1E2F6 | 𞋶 | letter | none | normal | no | 1 | the digit 6: like a question mark without its dot
+U+1E2F7 | 𞋷 | letter | none | normal | no | 1 | the digit 7: a flag, an upright and a slanting line that meet at the foot
+U+1E2F8 | 𞋸 | letter | bottom/middle middle | normal | no | 1 | the digit 8: like the digit 4 standing on a point
+U+1E2F9 | 𞋹 | letter | bottom/middle middle/right | normal | no | 1 | the digit 9: a hook at the top, a ring at the foot, and a stroke between them that runs up to the right
+U+1E2FF | 𞋿 | letter | middle/top middle/right | normal | no | 1 | a C at the top that curls inside, with a tail that drops from the curl, crossed by a bar: the sign for money
