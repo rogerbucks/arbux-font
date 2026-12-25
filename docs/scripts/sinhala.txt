@@ -1,0 +1,723 @@
+SINHALA SCRIPT: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, stems and parts were measured on four published fonts, never on our drawings.
+Then tested on trusted fonts. tools/qa_describe.py checks a font against it.
+
+HOW TO READ IT
+Sinhala letters are round and stand on the line, with no headline. Many begin with a brow, a small hook over the left shoulder that turns into the letter's waist. Some have a tall sweep, a long stroke that goes from the right side over the top and ends at the left. Vowel signs stand before, after, over or below the letter.
+Heights: 1 is the top of a round letter without a sweep.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the letter, "under" below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Below: whether the character drops clearly below the line ("yes/no": styles differ). Parts: how many separate pieces.
+Where: a letter, a mark above, below or right of one, or a sign that joins its letter and is measured alone here.
+
+Measured on one font only, because hardly any font has them: 
+
+CHARACTERS
+code | character | where | headline | stem | loops | below | parts | description
+U+0D81 | ඁ | above | - | - | 0 | - | 2 | a small cup with a dot in it, over the letter
+U+0D82 | ං | right | - | - | 1 | - | 1 | a small ring after the letter
+U+0D83 | ඃ | right | - | - | 2 | - | 2 | two small rings, one over the other, after the letter
+U+0D85 | අ | letter | none | right/middle/none | middle/top right, bottom/middle left/middle? | yes | 1 | a brow over a waist, a body open at the right, a tall stem through the foot line, and a small leaf at the right of the stem
+U+0D86 | ආ | letter | none | right/middle/none | middle/top middle, bottom/middle left/middle? | yes | 2 | the letter a and beside it the sign aa, an arch open at the left
+U+0D87 | ඇ | letter | none | right/middle/none | middle/top middle, bottom/middle left/middle? | yes | 2 | the letter a and beside it the sign ae, a hook with a flat top
+U+0D88 | ඈ | letter | none | right/middle/none | middle/top middle, bottom/middle left/middle? | yes | 2 | the letter a and beside it the sign aae, the sign ae with a double top
+U+0D89 | ඉ | letter | none | right/middle/none | middle middle | yes | 1 | a curl inside a big arch, and a cup that hangs below the line
+U+0D8A | ඊ | letter | none | right/middle/none | over left/middle, top/over right, middle middle | no | 3 | a round ring with a stroke that rises to the right, and a small ring at each side of that stroke
+U+0D8B | උ | letter | none | right/middle/none | none | yes | 1 | a brow over a waist, and a big body below that opens at the right
+U+0D8C | ඌ | letter | none | right/middle/none | none | yes | 2 | the letter u and beside it the length sign
+U+0D8D | ඍ | letter | none | right/middle/none | top middle?, bottom/middle right | no | 2 | the letter sa and beside it the sign for vocalic r
+U+0D8E | ඎ | letter | none | right/middle/none | top left/middle?, bottom/middle middle/right, bottom/middle right | no | 3 | the letter sa and beside it the sign for vocalic r twice
+U+0D8F | ඏ | letter | none | right/middle/none | middle/top left?, middle/top right?, top middle/right?, bottom left?, bottom right? | no | 1 | two brows back to back over one wide bowl, with an arc at each side
+U+0D90 | ඐ | letter | none | right/middle/none | middle/top left?, middle/top middle/right?, top middle?, bottom left?, bottom middle? | no | 2 | the letter vocalic l and beside it the length sign, or a mark of length
+U+0D91 | එ | letter | none | right/middle/none | top/over middle/right | no | 1 | a bar, a brow, a round body, and a leaf over its right side
+U+0D92 | ඒ | letter | none | right/middle/none | over right, top/over middle/right | no | 1 | the letter e with the no-vowel flag on its leaf
+U+0D93 | ඓ | letter | none | right/middle/none | top/over right, middle left | no | 2 | the sign e, a spiral, in front of the letter e
+U+0D94 | ඔ | letter | none | right/middle/none | top middle | no | 1 | a small curled eye inside, two cups at the foot, and one long sweep over the top that ends at the left
+U+0D95 | ඕ | letter | none | right/middle/none | over middle?, top middle | no | 1 | the letter o with the sign for a long vowel on its sweep
+U+0D96 | ඖ | letter | none | right/middle/none | top left/middle | no | 2 | the letter o and beside it the length sign
+U+0D9A | ක | letter | none | right/middle/none | bottom/middle left/middle | no | 1 | a small hook at the upper left, a slanting stroke that runs into a big arch, and a smaller arch with two cups inside it
+U+0D9B | ඛ | letter | none | right/middle/none | bottom left/middle | no/yes | 1 | a small loop at the lower left, a round body whose right side slants to the foot, and a tall sweep that ends over it
+U+0D9C | ග | letter | none | right/middle/none | none | no | 1 | an open cup at the left, a small curl in the middle, and a big arch at the right
+U+0D9D | ඝ | letter | none | right/middle/none | top middle/right? | no | 1 | a bar, two brows back to back, and a small arch in the middle of the foot
+U+0D9E | ඞ | letter | none | right/middle/none | top left/middle?, top left | no | 1 | a curl at the upper left, a flowing body with two cups at the foot, and a tall sweep over it
+U+0D9F | ඟ | letter | none | right/middle/none | middle/top left? | no | 1 | the letter ga with an arc at the left
+U+0DA0 | ච | letter | none | right/middle/none | none | no | 1 | a bar, a brow, a round body, and a tall sweep over it that ends at the left
+U+0DA1 | ඡ | letter | none | right/middle/none | top middle/right, top middle?, middle/top middle/right | no | 1 | two brows over a wide bowl; the right one is a big loop with a tail that rises to the right
+U+0DA2 | ජ | letter | none | right/middle/none | top right, top middle/right | no | 1 | two brows over a wide bowl; the right one is a small loop with a tail that rises to the right
+U+0DA3 | ඣ | letter | none | right/middle/none | top middle, bottom/middle left/middle | no | 1 | the start of ka joined to a second body with two cups and a tall sweep
+U+0DA4 | ඤ | letter | none | right/middle/none | top middle/right, middle/top left?, bottom/middle left/middle | yes | 1 | an arc at the left, the start of ka, and the letter da joined to it, with its tail below the line
+U+0DA5 | ඥ | letter | none | right/middle/none | middle/top middle/right, middle/top left? | yes | 1 | an arc at the left, the start of ga, and the letter da joined to it, with its tail below the line
+U+0DA6 | ඦ | letter | none | right/middle/none | top right, middle/top left?, top middle/right | no | 1 | the letter ja with an arc at the left
+U+0DA7 | ට | letter | none | right/middle/none | none | no | 1 | an open top, a round body, and a tall sweep over it that ends at the left
+U+0DA8 | ඨ | letter | none | right/middle/none | top/over middle/right | no | 1 | an open top, two cups at the foot, and a leaf over the right side
+U+0DA9 | ඩ | letter | none | right/middle/none | none | no | 1 | a bar, a brow, two cups at the foot, and a tall sweep that ends at the left
+U+0DAA | ඪ | letter | none | right/middle/none | top/over middle/right | no | 1 | a bar, a brow, two cups at the foot, and a leaf over the right side
+U+0DAB | ණ | letter | none | right/middle/none | top left/middle, middle left/middle, middle/top left/middle, bottom/middle right?, middle/top left/middle?, bottom/middle middle/right? | no | 1 | a spiral with a long slanting stroke through it, and two arches at the right
+U+0DAC | ඬ | letter | none | right/middle/none | top left?, middle/top left? | no | 1 | the letter dda with an arc at the left
+U+0DAD | ත | letter | none | right/middle/none | bottom/middle left/middle | no | 1 | a small hook at the upper left, a slanting stroke that runs into a big arch, and a smaller bowl inside it
+U+0DAE | ථ | letter | none | right/middle/none | top/over middle/right | no | 1 | an open top, a round body, and a leaf over the right side
+U+0DAF | ද | letter | none | right/middle/none | none | yes | 1 | a brow over a waist, a body open at the right, and a small tail below the line
+U+0DB0 | ධ | letter | none | right/middle/none | none | no | 1 | an open top, two cups at the foot, and a tall sweep that ends at the left
+U+0DB1 | න | letter | none | right/middle/none | bottom/middle left/middle | no | 1 | a small hook at the upper left, a stroke that swings from the lower left into a big arch, and a bowl inside it
+U+0DB3 | ඳ | letter | none | right/middle/none | middle/top middle? | yes | 1 | the letter da with an arc at the left
+U+0DB4 | ප | letter | none | right/middle/none | top middle/right? | no | 1 | two brows back to back over one wide bowl
+U+0DB5 | ඵ | letter | none | right/middle/none | top/over middle/right | no | 1 | a brow, a round body, and a leaf over the right side
+U+0DB6 | බ | letter | none | right/middle/none | bottom left/middle | no | 1 | a small loop at the lower left, a round body that flows into a cup, and a tall sweep that ends at the left
+U+0DB7 | භ | letter | none | right/middle/none | none | no | 1 | a bar and a brow at the left, a small curl in the middle, and a big arch at the right
+U+0DB8 | ම | letter | none | right/middle/none | top middle | no | 1 | a small curled eye inside a round body, and a tall sweep that ends at the left
+U+0DB9 | ඹ | letter | none | right/middle/none | top middle | no | 1 | the start of ba joined to the letter ma
+U+0DBA | ය | letter | none | right/middle/none | top middle/right? | no | 1 | an open top at the left, a brow at the right, and two cups at the foot
+U+0DBB | ර | letter | none | right/middle/none | middle middle | no | 1 | a round ring with one stroke that rises to the upper right
+U+0DBD | ල | letter | none | right/middle/none | none | yes | 1 | a big ring open at the right, with a short bar and a small bowl inside its top
+U+0DC0 | ව | letter | none | right/middle/none | none | no | 1 | a brow, a round body, and a tall sweep that ends at the left
+U+0DC1 | ශ | letter | none | right/middle/none | bottom/middle right | no | 1 | the letter ga whose right side ends in a small loop at the foot
+U+0DC2 | ෂ | letter | none | right/middle/none | top middle/right, bottom/middle middle | no | 1 | two brows over a wide bowl, and a flat ring inside it
+U+0DC3 | ස | letter | none | right/middle/none | top middle/right? | no | 1 | a bar, two brows back to back, and two cups at the foot
+U+0DC4 | හ | letter | none | right/middle/none | none | no | 1 | a brow at the left, a small curl in the middle, and a big arch at the right
+U+0DC5 | ළ | letter | none | right/middle/none | top middle | yes | 1 | two small bumps on a bar, a cup under it, and a big body that hangs below the line and opens at the right
+U+0DC6 | ෆ | letter | none | right/middle/none | none | no | 1 | two arches side by side, open at the foot in the middle
+U+0DCA | ් | sign | - | - | 1 | - | 1 | a small flag that stands on the letter: no vowel. On letters with a tall sweep it is a second arch on the sweep
+U+0DCF | ා | sign | - | - | 0 | - | 1 | an arch open at the left, after the letter
+U+0DD0 | ැ | sign | - | - | 0 | - | 1 | a hook with a flat top, after the letter
+U+0DD1 | ෑ | sign | - | - | 0 | - | 1 | the sign ae with a double top
+U+0DD2 | ි | sign | - | - | 0 | - | 1 | an arch over the letter
+U+0DD3 | ී | sign | - | - | 1 | - | 1 | an arch over the letter with a small ring at its right end
+U+0DD4 | ු | sign | - | - | 0 | - | 1 | a stroke below the letter that turns to the left, or a hook under letters with a big arch
+U+0DD6 | ූ | sign | - | - | 0 | - | 1 | the sign u with one more bend
+U+0DD8 | ෘ | sign | - | - | 1 | - | 1 | a small bowl with a tall stem at its right, after the letter
+U+0DD9 | ෙ | sign | - | - | 1 | - | 1 | a spiral in front of the letter
+U+0DDA | ේ | sign | - | - | 2 | - | 1/2/3 | the sign e, and the no-vowel flag on the letter
+U+0DDB | ෛ | sign | - | - | 2 | - | 2 | the sign e twice in front of the letter
+U+0DDC | ො | sign | - | - | 1 | - | 2/3 | the sign e in front of the letter and the sign aa after it
+U+0DDD | ෝ | sign | - | - | 2 | - | 2/3 | the sign o with the no-vowel flag
+U+0DDE | ෞ | sign | - | - | 1 | - | 2/3 | the sign e in front of the letter and the length sign after it
+U+0DDF | ෟ | sign | - | - | 0 | - | 1 | a hook at the left that runs into an arch open at the left
+U+0DE6 | ෦ | letter | none | right/middle/none | top middle/right | no | 1 | a stem with a small flag at its top
+U+0DE7 | ෧ | letter | none | right/middle/none | middle left/middle | no | 1 | a spiral whose outer arch comes down at the right
+U+0DE8 | ෨ | letter | none | right/middle/none | middle left/middle | no | 1 | the digit one with a second arch at the right
+U+0DE9 | ෩ | letter | none | right/middle/none | middle left | no | 2 | the digit one with a second arch and the sign aa
+U+0DEA | ෪ | letter | none | right/middle/none | top right, top left/middle?, middle/top middle/right | no | 1 | like the letter ja, with a curl in the left brow
+U+0DEB | ෫ | letter | none | right/middle/none | top middle/right? | yes | 1 | like the letter da, with a curl in the brow
+U+0DEC | ෬ | letter | none | right/middle/none | bottom/middle right | no | 1 | a wide arch that ends in a ring at the lower right
+U+0DED | ෭ | letter | none | right/middle/none | none | no | 1 | a hook with a flat top, like the sign ae
+U+0DEE | ෮ | letter | none | right/middle/none | bottom/middle middle | no | 1 | like the letter ra
+U+0DEF | ෯ | letter | none | right/middle/none | top/over middle?, over middle/right, middle left/middle | no | 1/2 | the digit two with the sign ii over it
+U+0DF2 | ෲ | sign | - | - | 2 | - | 2 | the sign for vocalic r twice
+U+0DF3 | ෳ | sign | - | - | 0/1 | - | 1/2 | the length sign twice
+U+0DF4 | ෴ | letter | none | right/middle/none | none | no | 1 | a zigzag line that starts and ends in a small curve: end of a text
+U+111E1 | 𑇡 | letter | none | right/middle/none | middle left/middle | no | 1 | a spiral whose outer arch comes down on a stem
+U+111E2 | 𑇢 | letter | none | right/middle/none | middle left/middle | no/yes | 1 | a spiral whose outer arch crosses and runs off to the right in a wave
+U+111E3 | 𑇣 | letter | none | right/middle/none | middle left | no | 1 | a spiral with a second arch that ends in a small tail
+U+111E4 | 𑇤 | letter | none | right/middle/none | bottom/under right | yes | 1 | three arches side by side, and a bowl that hangs from the last stem
+U+111E5 | 𑇥 | letter | none | right/middle/none | middle left | no | 1 | a spiral with two more arches and a small tail
+U+111E6 | 𑇦 | letter | none | right/middle/none | none | no | 1 | an arc at the left, a round body, and a tall sweep over it
+U+111E7 | 𑇧 | letter | none | right/middle/none | bottom/under middle | yes | 1 | an arch over a loop that hangs below the line, and a stem at the right
+U+111E8 | 𑇨 | letter | none | right/middle/none | bottom/under middle | yes | 1 | three arches side by side and a flat loop below that crosses to the right
+U+111E9 | 𑇩 | letter | none | right/middle/none | none | yes | 1 | three small arches inside a big ring, and a stem at the right
+U+111EA | 𑇪 | letter | none | right/middle/none | bottom/middle middle/right | no | 1 | an arc at the left, a round body, and a bowl joined to a stem at the right
+U+111EB | 𑇫 | letter | none | right/middle/none | none | no | 1 | like the letter sa with an arc at the left and a curl with a stem on top
+U+111EC | 𑇬 | letter | none | right/middle/none | middle/top middle | no | 1 | a round body with an arc at the left and a curl with a stem on top
+U+111ED | 𑇭 | letter | none | right/middle/none | bottom/middle left/middle, bottom/middle middle/right | no | 1 | the start of nya joined to a bowl and a stem
+U+111EE | 𑇮 | letter | none | right/middle/none | bottom/middle left/middle, bottom left/middle | no | 1 | a body with a small loop, an arc at the left, and a curl with a stem on top
+U+111EF | 𑇯 | letter | none | right/middle/none | bottom/middle middle?, bottom/under middle/right | yes | 1 | arches, a long narrow loop below the line, and a stem at the right
+U+111F0 | 𑇰 | letter | none | right/middle/none | bottom/middle left/middle?, bottom/middle right, bottom/under left/middle | yes | 1 | the number sixty without its stem, joined to the number ten
+U+111F1 | 𑇱 | letter | none | right/middle/none | none | no | 1 | a round body with an arc at the left and a curl with a stem on top
+U+111F2 | 𑇲 | letter | none | right/middle/none | top right | no | 1 | a round body with a small 3 inside, an arc at the left, and a curl with a stem on top
+U+111F3 | 𑇳 | letter | none | right/middle/none | bottom/under left/middle, bottom/under right | yes | 1 | arches, a flat loop below that crosses to the right, and an arch with a stem
+U+111F4 | 𑇴 | letter | none | right/middle/none | bottom/under middle/right, bottom/under middle | yes | 1 | arches, a spiral that hangs below, and a stem at the right
+
+A LETTER WITH ITS VOWEL, AND JOINED LETTERS
+rule | how it must look
+i, ii | an arch close over the middle of the letter: පි පී. On a letter with a tall sweep it grows out of the sweep: ටි ටී. Round the rising stroke of ර ණ ජ ඡ and the leaf of ථ ඵ: රි ථි
+no vowel | a small flag that stands on the letter: ක්. On a letter with a tall sweep, a second arch on the sweep: ම්
+u, uu | a stroke below that turns to the left: පු පූ. A hook under letters with a big arch at the right: කු ගු තු භු ශු. After ර they look like the signs ae and aae: රු රූ
+ae, aae | a hook after the letter: කැ කෑ. After ර it stands high: රැ රෑ
+e, o, au | a spiral in front of the letter: කෙ කො කෞ
+ra second, joined | a cup under the letter that hangs from its lower right: ක්‍ර
+ya second, joined | a shape of its own right after the letter, a small ya with one brow: ක්‍ය
+ra first, joined | a curl over the next letter: ර්‍ම
+two letters joined with U+200D | one shape: ක්‍ෂ න්‍ද. The no-vowel sign must not show
+
+SEQUENCES
+text | parts | headline | wider than one letter | what it is
+කා | 2 | none | yes/no | ka with aa: an arch after the letter
+කැ | 2 | none | yes/no | ka with ae: a hook after the letter
+කි | 1/2 | none | yes/no | ka with i: an arch over the letter
+කී | 1/2 | none | yes/no | ka with ii: an arch with a small ring over the letter
+කු | 1 | none | yes/no | ka with u
+කූ | 1 | none | yes/no | ka with uu
+කෙ | 2 | none | yes/no | ka with e: a spiral in front
+කේ | 2 | none | yes/no | ka with ee: a spiral in front and the no-vowel flag
+කො | 3 | none | yes/no | ka with o: a spiral in front and an arch after
+කෝ | 3 | none | yes/no | ka with oo
+කෞ | 3 | none | yes/no | ka with au
+කෘ | 2 | none | yes/no | ka with vocalic r after the letter
+ක් | 1 | none | yes/no | ka with no vowel
+ඛා | 2 | none | yes/no | kha with aa: an arch after the letter
+ඛැ | 2 | none | yes/no | kha with ae: a hook after the letter
+ඛි | 1 | none | yes/no | kha with i: an arch over the letter
+ඛී | 1/2 | none | yes/no | kha with ii: an arch with a small ring over the letter
+ඛු | 1 | none | yes/no | kha with u
+ඛූ | 1 | none | yes/no | kha with uu
+ඛෙ | 2 | none | yes/no | kha with e: a spiral in front
+ඛේ | 2 | none | yes/no | kha with ee: a spiral in front and the no-vowel flag
+ඛො | 3 | none | yes/no | kha with o: a spiral in front and an arch after
+ඛෝ | 3 | none | yes/no | kha with oo
+ඛෞ | 3 | none | yes/no | kha with au
+ඛෘ | 2 | none | yes/no | kha with vocalic r after the letter
+ඛ් | 1 | none | yes/no | kha with no vowel
+ගා | 2 | none | yes/no | ga with aa: an arch after the letter
+ගැ | 2 | none | yes/no | ga with ae: a hook after the letter
+ගි | 1/2 | none | yes/no | ga with i: an arch over the letter
+ගී | 1/2 | none | yes/no | ga with ii: an arch with a small ring over the letter
+ගු | 1 | none | yes/no | ga with u
+ගූ | 1 | none | yes/no | ga with uu
+ගෙ | 2 | none | yes/no | ga with e: a spiral in front
+ගේ | 2 | none | yes/no | ga with ee: a spiral in front and the no-vowel flag
+ගො | 3 | none | yes/no | ga with o: a spiral in front and an arch after
+ගෝ | 3 | none | yes/no | ga with oo
+ගෞ | 3 | none | yes/no | ga with au
+ගෘ | 2 | none | yes/no | ga with vocalic r after the letter
+ග් | 1 | none | yes/no | ga with no vowel
+ඝා | 2 | none | yes/no | gha with aa: an arch after the letter
+ඝැ | 2 | none | yes/no | gha with ae: a hook after the letter
+ඝි | 1/2 | none | yes/no | gha with i: an arch over the letter
+ඝී | 1/2 | none | yes/no | gha with ii: an arch with a small ring over the letter
+ඝු | 1 | none | yes/no | gha with u
+ඝූ | 1 | none | yes/no | gha with uu
+ඝෙ | 2 | none | yes/no | gha with e: a spiral in front
+ඝේ | 2 | none | yes/no | gha with ee: a spiral in front and the no-vowel flag
+ඝො | 3 | none | yes/no | gha with o: a spiral in front and an arch after
+ඝෝ | 3 | none | yes/no | gha with oo
+ඝෞ | 3 | none | yes/no | gha with au
+ඝෘ | 2 | none | yes/no | gha with vocalic r after the letter
+ඝ් | 1 | none | yes/no | gha with no vowel
+ඞා | 2 | none | yes/no | nga with aa: an arch after the letter
+ඞැ | 2 | none | yes/no | nga with ae: a hook after the letter
+ඞි | 1 | none | yes/no | nga with i: an arch over the letter
+ඞී | 1/2 | none | yes/no | nga with ii: an arch with a small ring over the letter
+ඞු | 1 | none | yes/no | nga with u
+ඞූ | 1 | none | yes/no | nga with uu
+ඞෙ | 2 | none | yes/no | nga with e: a spiral in front
+ඞේ | 2 | none | yes/no | nga with ee: a spiral in front and the no-vowel flag
+ඞො | 3 | none | yes/no | nga with o: a spiral in front and an arch after
+ඞෝ | 3 | none | yes/no | nga with oo
+ඞෞ | 3 | none | yes/no | nga with au
+ඞෘ | 2 | none | yes/no | nga with vocalic r after the letter
+ඞ් | 1 | none | yes/no | nga with no vowel
+ඟා | 2 | none | yes/no | nnga with aa: an arch after the letter
+ඟැ | 2 | none | yes/no | nnga with ae: a hook after the letter
+ඟි | 1/2 | none | yes/no | nnga with i: an arch over the letter
+ඟී | 1/2 | none | yes/no | nnga with ii: an arch with a small ring over the letter
+ඟු | 1 | none | yes/no | nnga with u
+ඟූ | 1 | none | yes/no | nnga with uu
+ඟෙ | 2 | none | yes/no | nnga with e: a spiral in front
+ඟේ | 2 | none | yes/no | nnga with ee: a spiral in front and the no-vowel flag
+ඟො | 3 | none | yes/no | nnga with o: a spiral in front and an arch after
+ඟෝ | 3 | none | yes/no | nnga with oo
+ඟෞ | 3 | none | yes/no | nnga with au
+ඟෘ | 2 | none | yes/no | nnga with vocalic r after the letter
+ඟ් | 1 | none | yes/no | nnga with no vowel
+චා | 2 | none | yes/no | ca with aa: an arch after the letter
+චැ | 2 | none | yes/no | ca with ae: a hook after the letter
+චි | 1 | none | yes/no | ca with i: an arch over the letter
+චී | 1/2 | none | yes/no | ca with ii: an arch with a small ring over the letter
+චු | 1 | none | yes/no | ca with u
+චූ | 1 | none | yes/no | ca with uu
+චෙ | 2 | none | yes/no | ca with e: a spiral in front
+චේ | 2 | none | yes/no | ca with ee: a spiral in front and the no-vowel flag
+චො | 3 | none | yes/no | ca with o: a spiral in front and an arch after
+චෝ | 3 | none | yes/no | ca with oo
+චෞ | 3 | none | yes/no | ca with au
+චෘ | 2 | none | yes/no | ca with vocalic r after the letter
+ච් | 1 | none | yes/no | ca with no vowel
+ඡා | 2 | none | yes/no | cha with aa: an arch after the letter
+ඡැ | 2 | none | yes/no | cha with ae: a hook after the letter
+ඡි | 1/2 | none | yes/no | cha with i: an arch over the letter
+ඡී | 1/2 | none | yes/no | cha with ii: an arch with a small ring over the letter
+ඡු | 1 | none | yes/no | cha with u
+ඡූ | 1 | none | yes/no | cha with uu
+ඡෙ | 2 | none | yes/no | cha with e: a spiral in front
+ඡේ | 2 | none | yes/no | cha with ee: a spiral in front and the no-vowel flag
+ඡො | 3 | none | yes/no | cha with o: a spiral in front and an arch after
+ඡෝ | 3 | none | yes/no | cha with oo
+ඡෞ | 3 | none | yes/no | cha with au
+ඡෘ | 2 | none | yes/no | cha with vocalic r after the letter
+ඡ් | 1 | none | yes/no | cha with no vowel
+ජා | 2 | none | yes/no | ja with aa: an arch after the letter
+ජැ | 2 | none | yes/no | ja with ae: a hook after the letter
+ජි | 1/2 | none | yes/no | ja with i: an arch over the letter
+ජී | 1/2 | none | yes/no | ja with ii: an arch with a small ring over the letter
+ජු | 1 | none | yes/no | ja with u
+ජූ | 1 | none | yes/no | ja with uu
+ජෙ | 2 | none | yes/no | ja with e: a spiral in front
+ජේ | 2 | none | yes/no | ja with ee: a spiral in front and the no-vowel flag
+ජො | 3 | none | yes/no | ja with o: a spiral in front and an arch after
+ජෝ | 3 | none | yes/no | ja with oo
+ජෞ | 3 | none | yes/no | ja with au
+ජෘ | 2 | none | yes/no | ja with vocalic r after the letter
+ජ් | 1 | none | yes/no | ja with no vowel
+ඣා | 2 | none | yes/no | jha with aa: an arch after the letter
+ඣැ | 2 | none | yes/no | jha with ae: a hook after the letter
+ඣි | 1 | none | yes/no | jha with i: an arch over the letter
+ඣී | 1/2 | none | yes/no | jha with ii: an arch with a small ring over the letter
+ඣු | 1 | none | yes/no | jha with u
+ඣූ | 1 | none | yes/no | jha with uu
+ඣෙ | 2 | none | yes/no | jha with e: a spiral in front
+ඣේ | 2 | none | yes/no | jha with ee: a spiral in front and the no-vowel flag
+ඣො | 3 | none | yes/no | jha with o: a spiral in front and an arch after
+ඣෝ | 3 | none | yes/no | jha with oo
+ඣෞ | 3 | none | yes/no | jha with au
+ඣෘ | 2 | none | yes/no | jha with vocalic r after the letter
+ඣ් | 1 | none | yes/no | jha with no vowel
+ඤා | 2 | none | yes/no | nya with aa: an arch after the letter
+ඤැ | 2 | none | yes/no | nya with ae: a hook after the letter
+ඤි | 1/2 | none | yes/no | nya with i: an arch over the letter
+ඤී | 1/2 | none | yes/no | nya with ii: an arch with a small ring over the letter
+ඤු | 1 | none | yes/no | nya with u
+ඤූ | 1 | none | yes/no | nya with uu
+ඤෙ | 2 | none | yes/no | nya with e: a spiral in front
+ඤේ | 2 | none | yes/no | nya with ee: a spiral in front and the no-vowel flag
+ඤො | 3 | none | yes/no | nya with o: a spiral in front and an arch after
+ඤෝ | 3 | none | yes/no | nya with oo
+ඤෞ | 3 | none | yes/no | nya with au
+ඤෘ | 2 | none | yes/no | nya with vocalic r after the letter
+ඤ් | 1 | none | yes/no | nya with no vowel
+ඥා | 2 | none | yes/no | jnya with aa: an arch after the letter
+ඥැ | 2 | none | yes/no | jnya with ae: a hook after the letter
+ඥි | 1/2 | none | yes/no | jnya with i: an arch over the letter
+ඥී | 1/2 | none | yes/no | jnya with ii: an arch with a small ring over the letter
+ඥු | 1 | none | yes/no | jnya with u
+ඥූ | 1 | none | yes/no | jnya with uu
+ඥෙ | 2 | none | yes/no | jnya with e: a spiral in front
+ඥේ | 2 | none | yes/no | jnya with ee: a spiral in front and the no-vowel flag
+ඥො | 3 | none | yes/no | jnya with o: a spiral in front and an arch after
+ඥෝ | 3 | none | yes/no | jnya with oo
+ඥෞ | 3 | none | yes/no | jnya with au
+ඥෘ | 2 | none | yes/no | jnya with vocalic r after the letter
+ඥ් | 1 | none | yes/no | jnya with no vowel
+ඦා | 2 | none | yes/no | nyja with aa: an arch after the letter
+ඦැ | 2 | none | yes/no | nyja with ae: a hook after the letter
+ඦි | 1/2 | none | yes/no | nyja with i: an arch over the letter
+ඦී | 1/2 | none | yes/no | nyja with ii: an arch with a small ring over the letter
+ඦු | 1 | none | yes/no | nyja with u
+ඦූ | 1 | none | yes/no | nyja with uu
+ඦෙ | 2 | none | yes/no | nyja with e: a spiral in front
+ඦේ | 2 | none | yes/no | nyja with ee: a spiral in front and the no-vowel flag
+ඦො | 3 | none | yes/no | nyja with o: a spiral in front and an arch after
+ඦෝ | 3 | none | yes/no | nyja with oo
+ඦෞ | 3 | none | yes/no | nyja with au
+ඦෘ | 2 | none | yes/no | nyja with vocalic r after the letter
+ඦ් | 1 | none | yes/no | nyja with no vowel
+ටා | 2 | none | yes/no | tta with aa: an arch after the letter
+ටැ | 2 | none | yes/no | tta with ae: a hook after the letter
+ටි | 1 | none | yes/no | tta with i: an arch over the letter
+ටී | 1/2 | none | yes/no | tta with ii: an arch with a small ring over the letter
+ටු | 1 | none | yes/no | tta with u
+ටූ | 1 | none | yes/no | tta with uu
+ටෙ | 2 | none | yes/no | tta with e: a spiral in front
+ටේ | 2 | none | yes/no | tta with ee: a spiral in front and the no-vowel flag
+ටො | 3 | none | yes/no | tta with o: a spiral in front and an arch after
+ටෝ | 3 | none | yes/no | tta with oo
+ටෞ | 3 | none | yes/no | tta with au
+ටෘ | 2 | none | yes/no | tta with vocalic r after the letter
+ට් | 1 | none | yes/no | tta with no vowel
+ඨා | 2 | none | yes/no | ttha with aa: an arch after the letter
+ඨැ | 2 | none | yes/no | ttha with ae: a hook after the letter
+ඨි | 1/2 | none | yes/no | ttha with i: an arch over the letter
+ඨී | 1/2 | none | yes/no | ttha with ii: an arch with a small ring over the letter
+ඨු | 1 | none | yes/no | ttha with u
+ඨූ | 1 | none | yes/no | ttha with uu
+ඨෙ | 2 | none | yes/no | ttha with e: a spiral in front
+ඨේ | 2 | none | yes/no | ttha with ee: a spiral in front and the no-vowel flag
+ඨො | 3 | none | yes/no | ttha with o: a spiral in front and an arch after
+ඨෝ | 3 | none | yes/no | ttha with oo
+ඨෞ | 3 | none | yes/no | ttha with au
+ඨෘ | 2 | none | yes/no | ttha with vocalic r after the letter
+ඨ් | 1 | none | yes/no | ttha with no vowel
+ඩා | 2 | none | yes/no | dda with aa: an arch after the letter
+ඩැ | 2 | none | yes/no | dda with ae: a hook after the letter
+ඩි | 1 | none | yes/no | dda with i: an arch over the letter
+ඩී | 1/2 | none | yes/no | dda with ii: an arch with a small ring over the letter
+ඩු | 1 | none | yes/no | dda with u
+ඩූ | 1 | none | yes/no | dda with uu
+ඩෙ | 2 | none | yes/no | dda with e: a spiral in front
+ඩේ | 2 | none | yes/no | dda with ee: a spiral in front and the no-vowel flag
+ඩො | 3 | none | yes/no | dda with o: a spiral in front and an arch after
+ඩෝ | 3 | none | yes/no | dda with oo
+ඩෞ | 3 | none | yes/no | dda with au
+ඩෘ | 2 | none | yes/no | dda with vocalic r after the letter
+ඩ් | 1 | none | yes/no | dda with no vowel
+ඪා | 2 | none | yes/no | ddha with aa: an arch after the letter
+ඪැ | 2 | none | yes/no | ddha with ae: a hook after the letter
+ඪි | 1/2 | none | yes/no | ddha with i: an arch over the letter
+ඪී | 1/2 | none | yes/no | ddha with ii: an arch with a small ring over the letter
+ඪු | 1 | none | yes/no | ddha with u
+ඪූ | 1 | none | yes/no | ddha with uu
+ඪෙ | 2 | none | yes/no | ddha with e: a spiral in front
+ඪේ | 2 | none | yes/no | ddha with ee: a spiral in front and the no-vowel flag
+ඪො | 3 | none | yes/no | ddha with o: a spiral in front and an arch after
+ඪෝ | 3 | none | yes/no | ddha with oo
+ඪෞ | 3 | none | yes/no | ddha with au
+ඪෘ | 2 | none | yes/no | ddha with vocalic r after the letter
+ඪ් | 1 | none | yes/no | ddha with no vowel
+ණා | 2 | none | yes/no | nna with aa: an arch after the letter
+ණැ | 2 | none | yes/no | nna with ae: a hook after the letter
+ණි | 1/2 | none | yes/no | nna with i: an arch over the letter
+ණී | 1/2 | none | yes/no | nna with ii: an arch with a small ring over the letter
+ණු | 1 | none | yes/no | nna with u
+ණූ | 1 | none | yes/no | nna with uu
+ණෙ | 2 | none | yes/no | nna with e: a spiral in front
+ණේ | 2 | none | yes/no | nna with ee: a spiral in front and the no-vowel flag
+ණො | 3 | none | yes/no | nna with o: a spiral in front and an arch after
+ණෝ | 3 | none | yes/no | nna with oo
+ණෞ | 3 | none | yes/no | nna with au
+ණෘ | 2 | none | yes/no | nna with vocalic r after the letter
+ණ් | 1 | none | yes/no | nna with no vowel
+ඬා | 2 | none | yes/no | nndda with aa: an arch after the letter
+ඬැ | 2 | none | yes/no | nndda with ae: a hook after the letter
+ඬි | 1 | none | yes/no | nndda with i: an arch over the letter
+ඬී | 1/2 | none | yes/no | nndda with ii: an arch with a small ring over the letter
+ඬු | 1 | none | yes/no | nndda with u
+ඬූ | 1 | none | yes/no | nndda with uu
+ඬෙ | 2 | none | yes/no | nndda with e: a spiral in front
+ඬේ | 2 | none | yes/no | nndda with ee: a spiral in front and the no-vowel flag
+ඬො | 3 | none | yes/no | nndda with o: a spiral in front and an arch after
+ඬෝ | 3 | none | yes/no | nndda with oo
+ඬෞ | 3 | none | yes/no | nndda with au
+ඬෘ | 2 | none | yes/no | nndda with vocalic r after the letter
+ඬ් | 1 | none | yes/no | nndda with no vowel
+තා | 2 | none | yes/no | ta with aa: an arch after the letter
+තැ | 2 | none | yes/no | ta with ae: a hook after the letter
+ති | 1/2 | none | yes/no | ta with i: an arch over the letter
+තී | 1/2 | none | yes/no | ta with ii: an arch with a small ring over the letter
+තු | 1 | none | yes/no | ta with u
+තූ | 1 | none | yes/no | ta with uu
+තෙ | 2 | none | yes/no | ta with e: a spiral in front
+තේ | 2 | none | yes/no | ta with ee: a spiral in front and the no-vowel flag
+තො | 3 | none | yes/no | ta with o: a spiral in front and an arch after
+තෝ | 3 | none | yes/no | ta with oo
+තෞ | 3 | none | yes/no | ta with au
+තෘ | 2 | none | yes/no | ta with vocalic r after the letter
+ත් | 1 | none | yes/no | ta with no vowel
+ථා | 2 | none | yes/no | tha with aa: an arch after the letter
+ථැ | 2 | none | yes/no | tha with ae: a hook after the letter
+ථි | 1/2 | none | yes/no | tha with i: an arch over the letter
+ථී | 1/2 | none | yes/no | tha with ii: an arch with a small ring over the letter
+ථු | 1 | none | yes/no | tha with u
+ථූ | 1 | none | yes/no | tha with uu
+ථෙ | 2 | none | yes/no | tha with e: a spiral in front
+ථේ | 2 | none | yes/no | tha with ee: a spiral in front and the no-vowel flag
+ථො | 3 | none | yes/no | tha with o: a spiral in front and an arch after
+ථෝ | 3 | none | yes/no | tha with oo
+ථෞ | 3 | none | yes/no | tha with au
+ථෘ | 2 | none | yes/no | tha with vocalic r after the letter
+ථ් | 1 | none | yes/no | tha with no vowel
+දා | 2 | none | yes/no | da with aa: an arch after the letter
+දැ | 2 | none | yes/no | da with ae: a hook after the letter
+දි | 1/2 | none | yes/no | da with i: an arch over the letter
+දී | 1/2 | none | yes/no | da with ii: an arch with a small ring over the letter
+දු | 1 | none | yes/no | da with u
+දූ | 1 | none | yes/no | da with uu
+දෙ | 2 | none | yes/no | da with e: a spiral in front
+දේ | 2 | none | yes/no | da with ee: a spiral in front and the no-vowel flag
+දො | 3 | none | yes/no | da with o: a spiral in front and an arch after
+දෝ | 3 | none | yes/no | da with oo
+දෞ | 3 | none | yes/no | da with au
+දෘ | 2 | none | yes/no | da with vocalic r after the letter
+ද් | 1 | none | yes/no | da with no vowel
+ධා | 2 | none | yes/no | dha with aa: an arch after the letter
+ධැ | 2 | none | yes/no | dha with ae: a hook after the letter
+ධි | 1 | none | yes/no | dha with i: an arch over the letter
+ධී | 1/2 | none | yes/no | dha with ii: an arch with a small ring over the letter
+ධු | 1 | none | yes/no | dha with u
+ධූ | 1 | none | yes/no | dha with uu
+ධෙ | 2 | none | yes/no | dha with e: a spiral in front
+ධේ | 2 | none | yes/no | dha with ee: a spiral in front and the no-vowel flag
+ධො | 3 | none | yes/no | dha with o: a spiral in front and an arch after
+ධෝ | 3 | none | yes/no | dha with oo
+ධෞ | 3 | none | yes/no | dha with au
+ධෘ | 2 | none | yes/no | dha with vocalic r after the letter
+ධ් | 1 | none | yes/no | dha with no vowel
+නා | 2 | none | yes/no | na with aa: an arch after the letter
+නැ | 2 | none | yes/no | na with ae: a hook after the letter
+නි | 1/2 | none | yes/no | na with i: an arch over the letter
+නී | 1/2 | none | yes/no | na with ii: an arch with a small ring over the letter
+නු | 1 | none | yes/no | na with u
+නූ | 1 | none | yes/no | na with uu
+නෙ | 2 | none | yes/no | na with e: a spiral in front
+නේ | 2 | none | yes/no | na with ee: a spiral in front and the no-vowel flag
+නො | 3 | none | yes/no | na with o: a spiral in front and an arch after
+නෝ | 3 | none | yes/no | na with oo
+නෞ | 3 | none | yes/no | na with au
+නෘ | 2 | none | yes/no | na with vocalic r after the letter
+න් | 1 | none | yes/no | na with no vowel
+ඳා | 2 | none | yes/no | nda with aa: an arch after the letter
+ඳැ | 2 | none | yes/no | nda with ae: a hook after the letter
+ඳි | 1/2 | none | yes/no | nda with i: an arch over the letter
+ඳී | 1/2 | none | yes/no | nda with ii: an arch with a small ring over the letter
+ඳු | 1 | none | yes/no | nda with u
+ඳූ | 1 | none | yes/no | nda with uu
+ඳෙ | 2 | none | yes/no | nda with e: a spiral in front
+ඳේ | 2 | none | yes/no | nda with ee: a spiral in front and the no-vowel flag
+ඳො | 3 | none | yes/no | nda with o: a spiral in front and an arch after
+ඳෝ | 3 | none | yes/no | nda with oo
+ඳෞ | 3 | none | yes/no | nda with au
+ඳෘ | 2 | none | yes/no | nda with vocalic r after the letter
+ඳ් | 1 | none | yes/no | nda with no vowel
+පා | 2 | none | yes/no | pa with aa: an arch after the letter
+පැ | 2 | none | yes/no | pa with ae: a hook after the letter
+පි | 1/2 | none | yes/no | pa with i: an arch over the letter
+පී | 1/2 | none | yes/no | pa with ii: an arch with a small ring over the letter
+පු | 1 | none | yes/no | pa with u
+පූ | 1 | none | yes/no | pa with uu
+පෙ | 2 | none | yes/no | pa with e: a spiral in front
+පේ | 2 | none | yes/no | pa with ee: a spiral in front and the no-vowel flag
+පො | 3 | none | yes/no | pa with o: a spiral in front and an arch after
+පෝ | 3 | none | yes/no | pa with oo
+පෞ | 3 | none | yes/no | pa with au
+පෘ | 2 | none | yes/no | pa with vocalic r after the letter
+ප් | 1 | none | yes/no | pa with no vowel
+ඵා | 2 | none | yes/no | pha with aa: an arch after the letter
+ඵැ | 2 | none | yes/no | pha with ae: a hook after the letter
+ඵි | 1/2 | none | yes/no | pha with i: an arch over the letter
+ඵී | 1/2 | none | yes/no | pha with ii: an arch with a small ring over the letter
+ඵු | 1 | none | yes/no | pha with u
+ඵූ | 1 | none | yes/no | pha with uu
+ඵෙ | 2 | none | yes/no | pha with e: a spiral in front
+ඵේ | 2 | none | yes/no | pha with ee: a spiral in front and the no-vowel flag
+ඵො | 3 | none | yes/no | pha with o: a spiral in front and an arch after
+ඵෝ | 3 | none | yes/no | pha with oo
+ඵෞ | 3 | none | yes/no | pha with au
+ඵෘ | 2 | none | yes/no | pha with vocalic r after the letter
+ඵ් | 1 | none | yes/no | pha with no vowel
+බා | 2 | none | yes/no | ba with aa: an arch after the letter
+බැ | 2 | none | yes/no | ba with ae: a hook after the letter
+බි | 1 | none | yes/no | ba with i: an arch over the letter
+බී | 1/2 | none | yes/no | ba with ii: an arch with a small ring over the letter
+බු | 1 | none | yes/no | ba with u
+බූ | 1 | none | yes/no | ba with uu
+බෙ | 2 | none | yes/no | ba with e: a spiral in front
+බේ | 2 | none | yes/no | ba with ee: a spiral in front and the no-vowel flag
+බො | 3 | none | yes/no | ba with o: a spiral in front and an arch after
+බෝ | 3 | none | yes/no | ba with oo
+බෞ | 3 | none | yes/no | ba with au
+බෘ | 2 | none | yes/no | ba with vocalic r after the letter
+බ් | 1 | none | yes/no | ba with no vowel
+භා | 2 | none | yes/no | bha with aa: an arch after the letter
+භැ | 2 | none | yes/no | bha with ae: a hook after the letter
+භි | 1/2 | none | yes/no | bha with i: an arch over the letter
+භී | 1/2 | none | yes/no | bha with ii: an arch with a small ring over the letter
+භු | 1 | none | yes/no | bha with u
+භූ | 1 | none | yes/no | bha with uu
+භෙ | 2 | none | yes/no | bha with e: a spiral in front
+භේ | 2 | none | yes/no | bha with ee: a spiral in front and the no-vowel flag
+භො | 3 | none | yes/no | bha with o: a spiral in front and an arch after
+භෝ | 3 | none | yes/no | bha with oo
+භෞ | 3 | none | yes/no | bha with au
+භෘ | 2 | none | yes/no | bha with vocalic r after the letter
+භ් | 1 | none | yes/no | bha with no vowel
+මා | 2 | none | yes/no | ma with aa: an arch after the letter
+මැ | 2 | none | yes/no | ma with ae: a hook after the letter
+මි | 1 | none | yes/no | ma with i: an arch over the letter
+මී | 1/2 | none | yes/no | ma with ii: an arch with a small ring over the letter
+මු | 1 | none | yes/no | ma with u
+මූ | 1 | none | yes/no | ma with uu
+මෙ | 2 | none | yes/no | ma with e: a spiral in front
+මේ | 2 | none | yes/no | ma with ee: a spiral in front and the no-vowel flag
+මො | 3 | none | yes/no | ma with o: a spiral in front and an arch after
+මෝ | 3 | none | yes/no | ma with oo
+මෞ | 3 | none | yes/no | ma with au
+මෘ | 2 | none | yes/no | ma with vocalic r after the letter
+ම් | 1 | none | yes/no | ma with no vowel
+ඹා | 2 | none | yes/no | mba with aa: an arch after the letter
+ඹැ | 2 | none | yes/no | mba with ae: a hook after the letter
+ඹි | 1 | none | yes/no | mba with i: an arch over the letter
+ඹී | 1/2 | none | yes/no | mba with ii: an arch with a small ring over the letter
+ඹු | 1 | none | yes/no | mba with u
+ඹූ | 1 | none | yes/no | mba with uu
+ඹෙ | 2 | none | yes/no | mba with e: a spiral in front
+ඹේ | 2 | none | yes/no | mba with ee: a spiral in front and the no-vowel flag
+ඹො | 3 | none | yes/no | mba with o: a spiral in front and an arch after
+ඹෝ | 3 | none | yes/no | mba with oo
+ඹෞ | 3 | none | yes/no | mba with au
+ඹෘ | 2 | none | yes/no | mba with vocalic r after the letter
+ඹ් | 1 | none | yes/no | mba with no vowel
+යා | 2 | none | yes/no | ya with aa: an arch after the letter
+යැ | 2 | none | yes/no | ya with ae: a hook after the letter
+යි | 1/2 | none | yes/no | ya with i: an arch over the letter
+යී | 1/2 | none | yes/no | ya with ii: an arch with a small ring over the letter
+යු | 1 | none | yes/no | ya with u
+යූ | 1 | none | yes/no | ya with uu
+යෙ | 2 | none | yes/no | ya with e: a spiral in front
+යේ | 2 | none | yes/no | ya with ee: a spiral in front and the no-vowel flag
+යො | 3 | none | yes/no | ya with o: a spiral in front and an arch after
+යෝ | 3 | none | yes/no | ya with oo
+යෞ | 3 | none | yes/no | ya with au
+යෘ | 2 | none | yes/no | ya with vocalic r after the letter
+ය් | 1 | none | yes/no | ya with no vowel
+රා | 2 | none | yes/no | ra with aa: an arch after the letter
+රැ | 1/2 | none | yes/no | ra with ae: a hook after the letter
+රි | 1/2 | none | yes/no | ra with i: an arch over the letter
+රී | 1/2 | none | yes/no | ra with ii: an arch with a small ring over the letter
+රු | 1/2 | none | yes/no | ra with u
+රූ | 1/2 | none | yes/no | ra with uu
+රෙ | 2 | none | yes/no | ra with e: a spiral in front
+රේ | 2 | none | yes/no | ra with ee: a spiral in front and the no-vowel flag
+රො | 3 | none | yes/no | ra with o: a spiral in front and an arch after
+රෝ | 3 | none | yes/no | ra with oo
+රෞ | 3 | none | yes/no | ra with au
+රෘ | 2 | none | yes/no | ra with vocalic r after the letter
+ර් | 1 | none | yes/no | ra with no vowel
+ලා | 2 | none | yes/no | la with aa: an arch after the letter
+ලැ | 2 | none | yes/no | la with ae: a hook after the letter
+ලි | 1/2 | none | yes/no | la with i: an arch over the letter
+ලී | 1/2 | none | yes/no | la with ii: an arch with a small ring over the letter
+ලු | 1 | none | yes/no | la with u
+ලූ | 1 | none | yes/no | la with uu
+ලෙ | 2 | none | yes/no | la with e: a spiral in front
+ලේ | 2 | none | yes/no | la with ee: a spiral in front and the no-vowel flag
+ලො | 3 | none | yes/no | la with o: a spiral in front and an arch after
+ලෝ | 3 | none | yes/no | la with oo
+ලෞ | 3 | none | yes/no | la with au
+ලෘ | 2 | none | yes/no | la with vocalic r after the letter
+ල් | 1 | none | yes/no | la with no vowel
+වා | 2 | none | yes/no | va with aa: an arch after the letter
+වැ | 2 | none | yes/no | va with ae: a hook after the letter
+වි | 1 | none | yes/no | va with i: an arch over the letter
+වී | 1/2 | none | yes/no | va with ii: an arch with a small ring over the letter
+වු | 1 | none | yes/no | va with u
+වූ | 1 | none | yes/no | va with uu
+වෙ | 2 | none | yes/no | va with e: a spiral in front
+වේ | 2 | none | yes/no | va with ee: a spiral in front and the no-vowel flag
+වො | 3 | none | yes/no | va with o: a spiral in front and an arch after
+වෝ | 3 | none | yes/no | va with oo
+වෞ | 3 | none | yes/no | va with au
+වෘ | 2 | none | yes/no | va with vocalic r after the letter
+ව් | 1 | none | yes/no | va with no vowel
+ශා | 2 | none | yes/no | sha with aa: an arch after the letter
+ශැ | 2 | none | yes/no | sha with ae: a hook after the letter
+ශි | 1/2 | none | yes/no | sha with i: an arch over the letter
+ශී | 1/2 | none | yes/no | sha with ii: an arch with a small ring over the letter
+ශු | 1 | none | yes/no | sha with u
+ශූ | 1 | none | yes/no | sha with uu
+ශෙ | 2 | none | yes/no | sha with e: a spiral in front
+ශේ | 2 | none | yes/no | sha with ee: a spiral in front and the no-vowel flag
+ශො | 3 | none | yes/no | sha with o: a spiral in front and an arch after
+ශෝ | 3 | none | yes/no | sha with oo
+ශෞ | 3 | none | yes/no | sha with au
+ශෘ | 2 | none | yes/no | sha with vocalic r after the letter
+ශ් | 1 | none | yes/no | sha with no vowel
+ෂා | 2 | none | yes/no | ssa with aa: an arch after the letter
+ෂැ | 2 | none | yes/no | ssa with ae: a hook after the letter
+ෂි | 1/2 | none | yes/no | ssa with i: an arch over the letter
+ෂී | 1/2 | none | yes/no | ssa with ii: an arch with a small ring over the letter
+ෂු | 1 | none | yes/no | ssa with u
+ෂූ | 1 | none | yes/no | ssa with uu
+ෂෙ | 2 | none | yes/no | ssa with e: a spiral in front
+ෂේ | 2 | none | yes/no | ssa with ee: a spiral in front and the no-vowel flag
+ෂො | 3 | none | yes/no | ssa with o: a spiral in front and an arch after
+ෂෝ | 3 | none | yes/no | ssa with oo
+ෂෞ | 3 | none | yes/no | ssa with au
+ෂෘ | 2 | none | yes/no | ssa with vocalic r after the letter
+ෂ් | 1 | none | yes/no | ssa with no vowel
+සා | 2 | none | yes/no | sa with aa: an arch after the letter
+සැ | 2 | none | yes/no | sa with ae: a hook after the letter
+සි | 1/2 | none | yes/no | sa with i: an arch over the letter
+සී | 1/2 | none | yes/no | sa with ii: an arch with a small ring over the letter
+සු | 1 | none | yes/no | sa with u
+සූ | 1 | none | yes/no | sa with uu
+සෙ | 2 | none | yes/no | sa with e: a spiral in front
+සේ | 2 | none | yes/no | sa with ee: a spiral in front and the no-vowel flag
+සො | 3 | none | yes/no | sa with o: a spiral in front and an arch after
+සෝ | 3 | none | yes/no | sa with oo
+සෞ | 3 | none | yes/no | sa with au
+සෘ | 2 | none | yes/no | sa with vocalic r after the letter
+ස් | 1 | none | yes/no | sa with no vowel
+හා | 2 | none | yes/no | ha with aa: an arch after the letter
+හැ | 2 | none | yes/no | ha with ae: a hook after the letter
+හි | 1/2 | none | yes/no | ha with i: an arch over the letter
+හී | 1/2 | none | yes/no | ha with ii: an arch with a small ring over the letter
+හු | 1 | none | yes/no | ha with u
+හූ | 1 | none | yes/no | ha with uu
+හෙ | 2 | none | yes/no | ha with e: a spiral in front
+හේ | 2 | none | yes/no | ha with ee: a spiral in front and the no-vowel flag
+හො | 3 | none | yes/no | ha with o: a spiral in front and an arch after
+හෝ | 3 | none | yes/no | ha with oo
+හෞ | 3 | none | yes/no | ha with au
+හෘ | 2 | none | yes/no | ha with vocalic r after the letter
+හ් | 1 | none | yes/no | ha with no vowel
+ළා | 2 | none | yes/no | lla with aa: an arch after the letter
+ළැ | 2 | none | yes/no | lla with ae: a hook after the letter
+ළි | 1/2 | none | yes/no | lla with i: an arch over the letter
+ළී | 1/2 | none | yes/no | lla with ii: an arch with a small ring over the letter
+ළු | 1 | none | yes/no | lla with u
+ළූ | 1/2 | none | yes/no | lla with uu
+ළෙ | 2 | none | yes/no | lla with e: a spiral in front
+ළේ | 2 | none | yes/no | lla with ee: a spiral in front and the no-vowel flag
+ළො | 3 | none | yes/no | lla with o: a spiral in front and an arch after
+ළෝ | 3 | none | yes/no | lla with oo
+ළෞ | 3 | none | yes/no | lla with au
+ළෘ | 2 | none | yes/no | lla with vocalic r after the letter
+ළ් | 1 | none | yes/no | lla with no vowel
+ෆා | 2 | none | yes/no | fa with aa: an arch after the letter
+ෆැ | 2 | none | yes/no | fa with ae: a hook after the letter
+ෆි | 1/2 | none | yes/no | fa with i: an arch over the letter
+ෆී | 1/2 | none | yes/no | fa with ii: an arch with a small ring over the letter
+ෆු | 1 | none | yes/no | fa with u
+ෆූ | 1 | none | yes/no | fa with uu
+ෆෙ | 2 | none | yes/no | fa with e: a spiral in front
+ෆේ | 2 | none | yes/no | fa with ee: a spiral in front and the no-vowel flag
+ෆො | 3 | none | yes/no | fa with o: a spiral in front and an arch after
+ෆෝ | 3 | none | yes/no | fa with oo
+ෆෞ | 3 | none | yes/no | fa with au
+ෆෘ | 2 | none | yes/no | fa with vocalic r after the letter
+ෆ් | 1 | none | yes/no | fa with no vowel
+ක්‍ර | 1 | none | yes/no | ka with the cup for ra under it
+ග්‍ර | 1 | none | yes/no | ga with the cup for ra under it
+ච්‍ර | 1 | none | yes/no | ca with the cup for ra under it
+ජ්‍ර | 1 | none | yes/no | ja with the cup for ra under it
+ට්‍ර | 1 | none | yes/no | tta with the cup for ra under it
+ඩ්‍ර | 1 | none | yes/no | dda with the cup for ra under it
+ත්‍ර | 1 | none | yes/no | ta with the cup for ra under it
+ද්‍ර | 1 | none | yes/no | da with the cup for ra under it
+න්‍ර | 1/2 | none | yes/no | na with the cup for ra under it
+ප්‍ර | 1 | none | yes/no | pa with the cup for ra under it
+බ්‍ර | 1 | none | yes/no | ba with the cup for ra under it
+භ්‍ර | 1 | none | yes/no | bha with the cup for ra under it
+ම්‍ර | 1 | none | yes/no | ma with the cup for ra under it
+ව්‍ර | 1 | none | yes/no | va with the cup for ra under it
+ශ්‍ර | 1 | none | yes/no | sha with the cup for ra under it
+ස්‍ර | 1 | none | yes/no | sa with the cup for ra under it
+හ්‍ර | 1 | none | yes/no | ha with the cup for ra under it
+ක්‍ය | 2 | none | yes/no | ka with the sign for ya after it
+ඛ්‍ය | 2 | none | yes/no | kha with the sign for ya after it
+ග්‍ය | 2 | none | yes/no | ga with the sign for ya after it
+ච්‍ය | 2 | none | yes/no | ca with the sign for ya after it
+ජ්‍ය | 2 | none | yes/no | ja with the sign for ya after it
+ට්‍ය | 2 | none | yes/no | tta with the sign for ya after it
+ත්‍ය | 2 | none | yes/no | ta with the sign for ya after it
+ථ්‍ය | 2 | none | yes/no | tha with the sign for ya after it
+ද්‍ය | 2 | none | yes/no | da with the sign for ya after it
+ධ්‍ය | 2 | none | yes/no | dha with the sign for ya after it
+න්‍ය | 2 | none | yes/no | na with the sign for ya after it
+ප්‍ය | 2 | none | yes/no | pa with the sign for ya after it
+බ්‍ය | 2 | none | yes/no | ba with the sign for ya after it
+ම්‍ය | 2 | none | yes/no | ma with the sign for ya after it
+ල්‍ය | 2 | none | yes/no | la with the sign for ya after it
+ව්‍ය | 2 | none | yes/no | va with the sign for ya after it
+ශ්‍ය | 2 | none | yes/no | sha with the sign for ya after it
+ෂ්‍ය | 2 | none | yes/no | ssa with the sign for ya after it
+ස්‍ය | 2 | none | yes/no | sa with the sign for ya after it
+හ්‍ය | 2 | none | yes/no | ha with the sign for ya after it
+ක්‍ෂ | 1 | none | yes/no | ka and ssa joined in one shape
+ක්‍ව | 1 | none | yes/no | ka and va joined in one shape
+ත්‍ථ | 1 | none | yes/no | ta and tha joined in one shape
+ත්‍ව | 1 | none | yes/no | ta and va joined in one shape
+න්‍ථ | 1 | none | yes/no | na and tha joined in one shape
+න්‍ද | 1 | none | yes/no | na and da joined in one shape
+න්‍ධ | 1 | none | yes/no | na and dha joined in one shape
+න්‍ව | 1 | none | yes/no | na and va joined in one shape
+ද්‍ධ | 1 | none | yes/no | da and dha joined in one shape
+ද්‍ව | 1 | none | yes/no | da and va joined in one shape

@@ -49,7 +49,16 @@ TAML = [chr(u) for u in (*range(0xB85, 0xB8B), *range(0xB8E, 0xB91), *range(0xB9
 TELU = [chr(u) for u in (*range(0xC05, 0xC0C), 0xC0E, 0xC0F, 0xC10, 0xC12, 0xC13, 0xC14, *range(0xC15, 0xC29), *range(0xC2A, 0xC34), *range(0xC35, 0xC3A))]
 KNDA = [chr(u) for u in (*range(0xC85, 0xC8C), 0xC8E, 0xC8F, 0xC90, 0xC92, 0xC93, 0xC94, *range(0xC95, 0xCA9), *range(0xCAA, 0xCB4), *range(0xCB5, 0xCBA))]
 MLYM = [chr(u) for u in (*range(0xD05, 0xD0D), 0xD0E, 0xD0F, 0xD10, 0xD12, 0xD13, 0xD14, *range(0xD15, 0xD29), *range(0xD2A, 0xD3A), *range(0xD7A, 0xD80))]
-SCRIPTS = {"malayalam": dict(
+SINH = [chr(u) for u in (*range(0xD85, 0xD97), *range(0xD9A, 0xDB2), *range(0xDB3, 0xDBC), 0xDBD, *range(0xDC0, 0xDC7))]
+SCRIPTS = {"sinhala": dict(
+    code="Sinh", ocr="sin", again=True, letters=SINH, words="tesseract:sin", ref="ප", joined=False, bases=SINH[18:],
+    trusted=[NPM + f for f in ("noto-sans-sinhala.ttf", "noto-serif-sinhala.ttf", "abhaya-libre.ttf")] + [FREE + "sinhala/lklug.ttf"],
+    marks=[*"ාැෑිීුූෘෙේෛොෝෞ්ංඃ", "්‍ර", "්‍ය", "්‍රි", "්‍යා"], room=(-800, 1330),
+    # The start of the Universal Declaration of Human Rights in Sinhala, and words with every letter and sign
+    pointed="සියලු මනුෂ්‍යයෝ නිදහස්ව උපත ලබා ඇත ගරුත්වයෙන් හා අයිතිවාසිකම්වලින් සමාන වෙති යුක්ති අයුක්ති පිළිබඳ හැඟීමෙන් හා හෘදය සාක්ෂියෙන් යුත් ඔවුන් ඔවුනොවුන්ට සැලකිය යුත්තේ සහෝදරත්වය පිළිබඳ හැඟීමෙනි "
+            "අම්මා ආදරය ඇඳ ඈත ඉර ඊයේ උදය ඌරා ඍෂි එළදෙන ඒක ඓතිහාසික ඔරලෝසුව ඕලු ඖෂධ කපුටා ඛනිජ ගඟ ඝන සංඛ්‍යාව චන්ද්‍රයා ඡන්දය ජලය ඤාණය ප්‍රඥාව ටකරම් කණිටුව පාඨය ඩිංගිත්ත මූඪ කණුව හඬ තාත්තා කථාව දරුවා ධනය නගරය හඳ පොත ඵලය බල්ලා භාෂාව "
+            "මල අඹ යතුර රජ ලංකාව වතුර ශබ්දය ක්‍ෂය සිංහල හතර එළිය ෆෝනය ශ්‍රී ක්‍රමය ධර්මය ධර්‍මය සූර්‍යයා බුද්‍ධ විද්‍යාව විද්‍යාලය කෘෂි පෘථිවිය දූවිලි රූපය රැය රෑ කුළු කළුව ළමයා ළූ දුව ලූනු ගුරු තුන භූමිය ශූර කෞතුක දෛවය වෛද්‍ය දුඃඛ ෆාමසිය ටිකට් ගීත මී රතිඤ්ඤ ඥාති තත්‍ත්‍වය න්‍යාය ඉන්‍ද්‍රිය ත්‍රිකෝණ ෴"),
+    "malayalam": dict(
     code="Mlym", ocr="mal", again=True, letters=MLYM, words="tesseract:mal", ref="പ", joined=False, bases=MLYM[14:50],
     trusted=[NPM + f for f in ("noto-sans-malayalam.ttf", "noto-serif-malayalam.ttf", "manjari.ttf", "baloo-chettan-2.ttf", "anek-malayalam.ttf")] + [FREE + f for f in ("lohit-malayalam/Lohit-Malayalam.ttf", "malayalam/Rachana-Regular.ttf")],
     marks=[*"ാിീുൂൃെേൈൊോൌൗ്ംഃ", "്ര", "്യ", "്വ", "്ല", "്യാ", "്രി"], room=(-800, 1330),
@@ -317,11 +326,11 @@ def rasters(face, letters, ref, square=False, n=128):
             s = skia.Surface(n, n); g = s.getCanvas(); g.translate(n * 0.1, n * 0.9); g.scale(n * 0.8 / (x1 - x0), -n * 0.8 / (y1 - y0)); g.translate(-x0, -y0)
             g.drawPath(path[c], skia.Paint(AntiAlias=True)); out[c] = s.makeImageSnapshot().toarray()[:, :, 3] > 100
         return out
-    b = box[ref]; high = b.bottom() - b.top(); k = n * (0.45 if any(c.isupper() for c in letters) else 0.6) / high; out = {}
+    b = box[ref]; high = b.bottom() - b.top(); tall = ref == "ප"; k = n * (0.45 if any(c.isupper() for c in letters) else 0.5 if tall else 0.6) / high; out = {}
     wide = {up: np.median([box[c].width() for c in letters if c.isupper() == up] or [1]) for up in (True, False)}
     for c in letters:
         r = box[c]; kx = k * high * (1.15 if c.isupper() else 0.9) / wide[c.isupper()]
-        s = skia.Surface(n, n); g = s.getCanvas(); g.translate(n / 2, n * 0.72); g.scale(kx, -k); g.translate(-(r.left() + r.right()) / 2, -b.top())
+        s = skia.Surface(n, n); g = s.getCanvas(); g.translate(n / 2, n * (0.76 if tall else 0.72)); g.scale(kx, -k); g.translate(-(r.left() + r.right()) / 2, -b.top())
         g.drawPath(path[c], skia.Paint(AntiAlias=True)); out[c] = s.makeImageSnapshot().toarray()[:, :, 3] > 100
     return out
 
@@ -433,6 +442,8 @@ def real_text(cfg, path, n, script=None):
     combos += [f.format(l) + (v if isinstance(v, str) else chr(v)) + e for l in cfg.get("bases", cfg["letters"]) for v in cfg.get("marks", ()) for f, e in forms]      # each letter in each form, with each mark
     words = cfg["pointed"].split() + word_list(cfg, n) + combos + pairs
     near = set(pairs); low, high = cfg.get("room", (-400, 1200))
+    if script == "sinhala":
+        import script_sinhala; attached = script_sinhala.ATTACHED
     if cfg.get("hanging"):
         import importlib
         mod = importlib.import_module(f"script_{script}"); attached = mod.ATTACHED; under = {(w, o): mod.height(bs.params(w, o)) * 0.80 for w in (200, 400, 800) for o in (5, 16)}

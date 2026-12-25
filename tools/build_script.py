@@ -24,7 +24,7 @@ from spacing import SCALE, _prof_arrays, optical_sidebearings, auto_kern
 OUT = f"{bv.ROOT}/build/scripts"
 # Drawn before varstroke.BENDS. They keep their curves until their next round of drawing (docs/overseas-scripts.md, "Zoomed in")
 FLAT_BENDS = {f"script_{s}" for s in ("hebrew", "armenian", "georgian", "korean", "arabic")}
-TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang", "arabic": "arab", "thai": "thai", "lao": "lao ", "hindi": "dev2", "bengali": "bng2", "punjabi": "gur2", "gujarati": "gjr2", "odia": "ory2", "tamil": "tml2", "telugu": "tel2", "kannada": "knd2", "malayalam": "mlm2"}
+TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang", "arabic": "arab", "thai": "thai", "lao": "lao ", "hindi": "dev2", "bengali": "bng2", "punjabi": "gur2", "gujarati": "gjr2", "odia": "ory2", "tamil": "tml2", "telugu": "tel2", "kannada": "knd2", "malayalam": "mlm2", "sinhala": "sinh"}
 RTL = {"hebrew", "arabic"}
 SPACE = 0.92               # word space in n-widths, as in Arbux Sans
 
@@ -162,6 +162,8 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
         nd.moveTo((x0, y0)); nd.lineTo((x0, y1)); nd.lineTo((x1, y1)); nd.lineTo((x1, y0)); nd.closePath()
     glyphs[".notdef"] = nd.glyph(); metrics[".notdef"] = (500, 50)
     glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (int(params(wght, 16).nw * getattr(mod, "SPACE", SPACE)) - adv_tight if met else 300, 0)
+    for u in getattr(mod, "JOINERS", ()):                   # invisible characters that the font rules look for
+        n = f"uni{u:04X}"; glyphs[n] = TTGlyphPen(None).glyph(); metrics[n] = (0, 0); cmap[u] = n
     raw[(wght, opsz)] = {}
 
     def add(n, st, dx, adv):
@@ -185,7 +187,7 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
             if not given.get("nohead"):
                 g0, g1 = (v * k.q for v in given.get("gap", (0, 0)))      # a gap in the headline: two pieces
                 st = ([mod.hg.headline(k, a, g0), mod.hg.headline(k, g1, z)] if g1 else [mod.hg.headline(k, given["head"] * k.q if "head" in given else a, z)]) + st[1:]
-            add(n, st, -a, round(z - a)); at[n] = {c: (x - a, y) for c, (x, y) in mod.hg.anchors(k, st[0 if given.get("nohead") else 1:], given).items()}
+            add(n, st, -a, round(z - a)); at[n] = {c: (x - a, y) for c, (x, y) in getattr(mod, "hang", mod.hg.anchors)(k, st[0 if given.get("nohead") else 1:], given).items()}
             if u is not None:
                 cmap[u] = n
             continue
@@ -207,7 +209,7 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
         if u is not None:
             cmap[u] = n
     fb = FontBuilder(1000, isTTF=True)
-    fb.setupGlyphOrder([".notdef", "space", *sorted(mod.LETTERS), *sorted(mod.MARKS)])
+    fb.setupGlyphOrder([".notdef", "space", *(f"uni{u:04X}" for u in getattr(mod, "JOINERS", ())), *sorted(mod.LETTERS), *sorted(mod.MARKS)])
     fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs)
     for n, g in glyphs.items():
         g.recalcBounds(fb.font["glyf"])
