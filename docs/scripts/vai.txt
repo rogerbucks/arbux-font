@@ -1,0 +1,313 @@
+VAI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Vai signs are syllables, as tall as capitals and mostly wider. They are built from cups, stems, bars, rings and dots; two dots often turn one syllable into its neighbour.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+A500 | ꔀ | letter | middle left, middle right | normal | no | 3 | a stem between two long bars, with a small ring on each side
+U+A501 | ꔁ | letter | middle left, middle right | normal | no | 3 | a stem between two pairs of bars, with a small ring on each side
+U+A502 | ꔂ | letter | none | normal | yes | 1 | a cup, a second half cup, and a long slanting stroke that ends in a wide hook with a tick across it
+U+A503 | ꔃ | letter | middle middle/right | normal | no | 1 | a bar at the upper left whose stem bends into a tall stem on a bar, with a square step between them
+U+A504 | ꔄ | letter | middle middle/right | normal | no | 1 | two bars at the upper left whose stem bends into a tall stem on two bars, with a square step between them
+U+A505 | ꔅ | letter | middle/top left, middle/top right, bottom middle | normal | no | 1 | three rings, two above and one below, joined by a T
+U+A506 | ꔆ | letter | middle/top middle, bottom left, bottom right | normal | no | 3 | three rings, one above and two below, joined by a T upside down, with a dot on each side of its stem
+U+A507 | ꔇ | letter | none | normal | no | 1 | a stem on a bar, with a deep hook from its top to the left
+U+A508 | ꔈ | letter | none | normal | no | 3 | a stem on a bar, with a deep hook from its top to the left and a dot on each side
+U+A509 | ꔉ | letter | none | normal | no | 3 | like Latin T with a dot on each side of its stem
+U+A50A | ꔊ | letter | none | normal | no | 3 | like Latin T with a dot on each side of its stem and a bar below them
+U+A50B | ꔋ | letter | none | normal | no | 1 | like Latin T
+U+A50C | ꔌ | letter | middle/top middle | normal | no | 1 | a ring on a stem that stands on a bar
+U+A50D | ꔍ | letter | middle/top middle | normal | no | 1 | a ring on a stem that stands on two bars
+U+A50E | ꔎ | letter | none | normal | no | 1 | two cups on a stem, which has a bar to the right in the middle and at its foot
+U+A50F | ꔏ | letter | none | normal | no | 1 | two cups on a stem, which has three bars to the right
+U+A510 | ꔐ | letter | bottom left/middle | normal | no | 1 | two cups on a stem that ends in a loop, with two small cups to its right
+U+A511 | ꔑ | letter | bottom left/middle | normal | no | 3 | two cups on a stem that ends in a loop, with two small cups to its right and a dot above and below them
+U+A512 | ꔒ | letter | none | normal | no | 1 | two cups on a stem, with a short bar to the right that ends in a tick
+U+A513 | ꔓ | letter | none | normal | yes | 2 | two cups on a stem, with a short bar to the right that ends in a tick, and a wave below the line
+U+A514 | ꔔ | letter | none | normal | no | 2 | like the digit 1 twice
+U+A515 | ꔕ | letter | bottom/middle left/middle | normal | no | 1 | a bar at the top whose stem ends in a bowl to the left, and from the bowl a bar that turns down at the right
+U+A516 | ꔖ | letter | none | normal | no | 3 | three uprights
+U+A517 | ꔗ | letter | none | normal | no | 4 | three uprights over a bar
+U+A518 | ꔘ | letter | none | normal | no | 5 | five short uprights, placed like the five on a die
+U+A519 | ꔙ | letter | none | normal | no | 3 | a short upright in the middle, with a wide H above and below it
+U+A51A | ꔚ | letter | none | normal | no | 1 | two solid ovals on a line that curls up at both ends
+U+A51B | ꔛ | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | two tall loops on a line that curls up at both ends
+U+A51C | ꔜ | letter | none | normal | no | 4 | a short upright with two bars to the right, and three dots around their ends
+U+A51D | ꔝ | letter | none | normal | no | 4 | a short upright with a bar to the right, and three dots around its end
+U+A51E | ꔞ | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | two loops on a line between two pairs of uprights
+U+A51F | ꔟ | letter | bottom/middle middle | normal | no | 1 | two uprights joined by a line that makes a loop downward in the middle
+U+A520 | ꔠ | letter | none | normal | no | 1 | two uprights crossed by a long bar
+U+A521 | ꔡ | letter | top left | normal | no | 1 | a stem on a bar, with a deep hook from its top to the left that curls into a small ring
+U+A522 | ꔢ | letter | bottom/middle middle | normal | no | 3 | a tall loop whose ends cross at the top and turn down like a roof, with a dot inside each side
+U+A523 | ꔣ | letter | middle/top left/middle, middle/top middle/right | normal | no | 3 | two tall loops on a line that curls up at both ends, with a dot above each loop
+U+A524 | ꔤ | letter | none | normal | no | 1 | two cups on a stem that stands on a bar, with a short bar to the right that ends in a tick
+U+A525 | ꔥ | letter | none | normal | no | 3 | two cups on a stem that stands on a bar, with a bar to the right that ends in a tick, and a dot above and below it
+U+A526 | ꔦ | letter | none | normal | no | 1 | two cups on a stem that stands on a bar, crossed by a bar with a tick at both ends
+U+A527 | ꔧ | letter | middle middle | normal | no | 1 | a ring with a hook above it that opens to the left, and a hook below it that opens to the right
+U+A528 | ꔨ | letter | bottom/middle right | normal | no | 1 | two rows of two cups on a stem that ends in a small ring, with a slanting tick to its left
+U+A529 | ꔩ | letter | bottom/middle right | normal | no | 1 | two rows of two cups on a stem that ends in a small ring with a hook, with a slanting tick to its left
+U+A52A | ꔪ | letter | none | normal | no | 1 | two solid triangles, one above the other, that point right
+U+A52B | ꔫ | letter | top left, top right | normal | no | 1 | two long legs that curl into loops at the top and meet in the middle at a point
+U+A52C | ꔬ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | like the digit 8 with a bar from its waist to the right that ends in a tick
+U+A52D | ꔭ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 3 | like the digit 8 with a bar from its waist to the right that ends in a tick, and a dot above and below the bar
+U+A52E | ꔮ | letter | middle/top left/middle, middle/top middle/right, middle middle, bottom/middle middle | normal | no | 1 | a wheel: a small ring inside a large one, joined by three spokes
+U+A52F | ꔯ | letter | none | normal | no | 5 | like Latin T crossed by a lower bar, with four dots
+U+A530 | ꔰ | letter | none | normal | no | 5 | a cross with a dot in each corner
+U+A531 | ꔱ | letter | none | normal | no | 1 | two cups above two cups, joined at the left by an upright
+U+A532 | ꔲ | letter | none | normal | no | 1 | two cups above two cups, joined at the left by an upright, with a hook up from the middle of the top row and one down from the lower row
+U+A533 | ꔳ | letter | none | normal | no | 3 | a cup, a second half cup, and a long slanting stroke that ends in a wide hook, with two dots at its right
+U+A534 | ꔴ | letter | none | normal | no | 4 | a cup, a second half cup, and a long slanting stroke that ends in a wide hook, with three dots at its right
+U+A535 | ꔵ | letter | middle right | normal | no | 1 | an upright with a branch that rises to the right and curls inside itself
+U+A536 | ꔶ | letter | middle right | normal | no | 3 | an upright with a branch that rises to the right and curls inside itself, with a dot above and below the branch
+U+A537 | ꔷ | letter | none | normal | no | 1 | a large dot
+U+A538 | ꔸ | letter | none | normal | yes | 2 | a large dot, with a wave below the line
+U+A539 | ꔹ | letter | none | normal | no | 3 | a large dot between two small ones
+U+A53A | ꔺ | letter | none | normal | no | 1 | three small cups in a row, crossed by a tall wavy line
+U+A53B | ꔻ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 2 | like the digit 8 with a bar from its waist to the right that ends in two ticks
+U+A53C | ꔼ | letter | middle/top left, bottom/middle left | normal | no | 4 | like the digit 8 with a bar from its waist to the right that ends in two ticks, and a dot above and below the bar
+U+A53D | ꔽ | letter | middle left | normal | no | 2 | two zigzag points to the left like Greek Σ without its bars, with a small ring at the left
+U+A53E | ꔾ | letter | middle left | normal | no | 3 | two zigzag points to the left like Greek Σ without its bars, with a small ring at the left and a dot at the right
+U+A53F | ꔿ | letter | bottom/middle left/middle | normal | no | 1 | like the digit 6 with two flags to the right from its top
+U+A540 | ꕀ | letter | none | normal | no | 1 | three small cups in a row, open like a wave
+U+A541 | ꕁ | letter | none | normal | no | 3 | three small cups in a row, open like a wave, with two dots above
+U+A542 | ꕂ | letter | none | normal | no | 3 | three small cups in a row, open like a wave, with a dot above and below the middle one
+U+A543 | ꕃ | letter | bottom/middle middle | normal | no | 1 | like the digit 6 with a straight back
+U+A544 | ꕄ | letter | bottom/middle middle | normal | no | 2 | like the digit 6 with a straight back and a dot in its ring
+U+A545 | ꕅ | letter | bottom/middle middle | normal | no | 3 | two cups on a stem that ends in a loop, with a bar to the right that ends in a tick, and a dot above and below the bar
+U+A546 | ꕆ | letter | none | normal | no | 2 | like Latin C twice
+U+A547 | ꕇ | letter | none | normal | no | 1 | a snake of flat curves: a long loop at the top, a slanting bar in the middle and a long loop at the foot
+U+A548 | ꕈ | letter | bottom/middle left/middle | normal | no | 1 | a tall stem that ends in a bowl to the left, and from the bowl a bar that turns down at the right
+U+A549 | ꕉ | letter | middle/top middle | normal | no | 5 | a ring on a stem, with two dots on each side of the stem
+U+A54A | ꕊ | letter | middle/top middle | normal | no | 1 | a tall loop on a line that curls up at both ends
+U+A54B | ꕋ | letter | middle/top middle | normal | no | 3 | a tall loop on a line that curls up at both ends, with a dot above and below its right end
+U+A54C | ꕌ | letter | none | normal | no | 1 | three cups on two stems
+U+A54D | ꕍ | letter | none | normal | no | 3 | three cups on two stems, with a dot above and below the middle one
+U+A54E | ꕎ | letter | none | normal | no | 1 | a cup, a second half cup, and a long slanting stroke that ends in a wide hook
+U+A54F | ꕏ | letter | none | normal | no | 1 | two cups on a stem, with two small arches to its right
+U+A550 | ꕐ | letter | none | normal | no | 3 | two cups on a stem, with a dot on each side
+U+A551 | ꕑ | letter | middle/top left/middle, bottom/middle middle/right | normal | no | 1 | a slanting loop at the upper left and one at the lower right, joined like an ampersand
+U+A552 | ꕒ | letter | middle left/middle, middle right | normal | no | 2 | a tall box with a dot inside and a small box at its right side
+U+A553 | ꕓ | letter | middle/top left/middle | normal | no | 2 | a box with a dot inside, whose top and bottom sides run on to the right and curl down
+U+A554 | ꕔ | letter | bottom/middle middle | normal | no | 1 | a triangle
+U+A555 | ꕕ | letter | top middle, middle left, middle middle/right, bottom/middle middle | normal | no | 1 | a ring with a cross inside
+U+A556 | ꕖ | letter | bottom/middle middle | normal | no | 3 | a triangle with a dot on each side
+U+A557 | ꕗ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | like Latin B
+U+A558 | ꕘ | letter | none | normal | no | 1 | a short upright whose two ends make wide hooks to the left
+U+A559 | ꕙ | letter | none | normal | no | 1 | a short upright whose two ends make wide hooks to the left, joined by a bar to a short upright at the left
+U+A55A | ꕚ | letter | none | normal | no | 1 | two cups on a stem from the middle
+U+A55B | ꕛ | letter | none | normal | no | 1 | two cups on a stem from the middle, with a bar at its top and at its foot
+U+A55C | ꕜ | letter | none | normal | no | 3 | two low cups on a tall stem, with a dot above and below them
+U+A55D | ꕝ | letter | none | normal | no | 4 | two low cups on a tall stem, with a dot above and below them and one more upright at the right
+U+A55E | ꕞ | letter | none | normal | no | 2 | two uprights, the second with two bars to the right
+U+A55F | ꕟ | letter | none | normal | yes | 3 | two uprights, the second with two bars to the right, and a wave below the line
+U+A560 | ꕠ | letter | bottom/middle left, bottom/middle middle | normal | no | 1 | a box divided by an upright, whose top side runs on to the right and curls up
+U+A561 | ꕡ | letter | bottom/middle left, bottom/middle middle | normal | no | 3 | a box divided by an upright, whose top side runs on to the right and curls up, with a dot above and below the curl
+U+A562 | ꕢ | letter | middle/top left/middle, middle/top middle/right, bottom/middle middle | normal | no | 1 | three large rings that touch, two above and one below
+U+A563 | ꕣ | letter | middle/top left/middle, middle/top middle/right, bottom/middle middle | normal | no | 3 | three large rings that touch, two above and one below, with a dot at each side
+U+A564 | ꕤ | letter | middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | four round petals that meet in the middle
+U+A565 | ꕥ | letter | middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | yes/no | 5 | four round petals that meet in the middle, with a dot between them on each side
+U+A566 | ꕦ | letter | bottom/middle middle/right | normal | no | 1 | like the digit 6 with two slanting flags to the left
+U+A567 | ꕧ | letter | none | normal | no | 1 | a bar at the top with three legs that spread out
+U+A568 | ꕨ | letter | top left/middle, top middle/right | normal | no | 1 | two small arches on a bar, with three legs that spread out below
+U+A569 | ꕩ | letter | none | normal | no | 1 | two rows of small cups on a long slanting stroke that ends in a wide hook
+U+A56A | ꕪ | letter | none | normal | no | 1 | a stem with a deep hook from its top to the left
+U+A56B | ꕫ | letter | bottom right | normal | no | 1 | like the digit 2 whose foot ends in a ring
+U+A56C | ꕬ | letter | middle middle, middle/top left, middle/top right, bottom/middle left, bottom/middle right | normal | no | 1 | two uprights between two pairs of round bowls, like Latin B and its mirror image
+U+A56D | ꕭ | letter | bottom/middle middle | normal | no | 1 | three cups above three cups, joined by two stems
+U+A56E | ꕮ | letter | top left, top right | normal | no | 1 | two long legs that curl into loops at the top, joined by a sagging bar
+U+A56F | ꕯ | letter | none | normal | no | 1 | like Latin I with a bar at its top and foot
+U+A570 | ꕰ | letter | bottom/middle middle/right | normal | no | 1 | two small cups on a tall stem with a box at its lower right
+U+A571 | ꕱ | letter | none | normal | no | 1 | a tick and a bar that bends down into a stem on a bar, with a short bar to the right that ends in a tick
+U+A572 | ꕲ | letter | none | normal | no | 3 | a tick and a bar that bends down into a stem on a bar, with a short bar to the right that ends in a tick, and a dot above and below it
+U+A573 | ꕳ | letter | none | normal | no | 1 | a tick and a bar that bends down into a stem on a bar, crossed by a bar with a tick at both ends
+U+A574 | ꕴ | letter | none | normal | no | 1 | a bar on a short stem that turns right into a bar with a tick, and a second stem down to a bar
+U+A575 | ꕵ | letter | none | normal | no | 3 | a bar on a short stem that turns right into a bar with a tick, a second stem down to a bar, and a dot above and below the tick bar
+U+A576 | ꕶ | letter | none | normal | no | 1 | like Latin S with an upright tick at both ends
+U+A577 | ꕷ | letter | none | normal | no | 3 | like Latin S with an upright tick at both ends and a dot in each bowl
+U+A578 | ꕸ | letter | none | normal | no | 2 | an upright with a long curl to the right from its top and from its foot, with a dot between them
+U+A579 | ꕹ | letter | none | normal | no | 1 | two large dots joined by a bar
+U+A57A | ꕺ | letter | middle middle | normal | no | 1 | a tall diamond
+U+A57B | ꕻ | letter | middle middle | normal | no | 3 | a tall diamond with a dot on each side
+U+A57C | ꕼ | letter | middle middle | normal | no | 1 | a stem with a box at its left
+U+A57D | ꕽ | letter | none | normal | no | 1 | two cups on a stem from the middle, crossed by a lower bar
+U+A57E | ꕾ | letter | none | normal | no | 1 | two cups on a stem from the middle, crossed by two lower bars
+U+A57F | ꕿ | letter | none | normal | no | 4 | like Latin C with three dots at its left
+U+A580 | ꖀ | letter | none | normal | no | 5 | like Latin C with three dots at its left and one inside
+U+A581 | ꖁ | letter | none | normal | no | 1 | three cups on two stems that each stand on a bar
+U+A582 | ꖂ | letter | none | normal | no | 2 | three cups on two stems that each stand on a bar, with a dot between the stems
+U+A583 | ꖃ | letter | bottom middle/right | normal | no | 1 | two cups on a stem that ends in a loop, with a rising bar to the right that turns down
+U+A584 | ꖄ | letter | bottom middle/right | normal | yes | 2 | two cups on a stem that ends in a loop, with a rising bar to the right that turns down, and a wave below the line
+U+A585 | ꖅ | letter | none | normal | no | 1 | a cross whose four ends each have a bar
+U+A586 | ꖆ | letter | bottom/middle right, bottom middle | normal | no | 1 | two cups on a stem that ends in a loop, with a branch to the right that curls into a small ring
+U+A587 | ꖇ | letter | none | normal | no | 1 | two square cups on a stem that stands on a bar
+U+A588 | ꖈ | letter | none | normal | no | 3 | two square cups on a stem that stands on a bar, with a dot on each side
+U+A589 | ꖉ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | like the digit 8
+U+A58A | ꖊ | letter | middle/top middle, bottom/middle middle | normal | no | 5 | like the digit 8 with two dots on each side
+U+A58B | ꖋ | letter | none | normal | no | 5 | an upright with two dots on each side
+U+A58C | ꖌ | letter | none | normal | no | 3 | an upright with a dot on each side
+U+A58D | ꖍ | letter | none | normal | no | 4 | two uprights, with a dot between them and one at the right
+U+A58E | ꖎ | letter | none | normal | no | 3 | an upright with two dots at its right
+U+A58F | ꖏ | letter | top left, top right, bottom/middle middle | normal | no | 1 | two long legs that curl into loops at the top, joined by a sagging bar and by a straight bar at the foot
+U+A590 | ꖐ | letter | top left, top middle/right, bottom/middle middle | normal | no | 1 | two long legs that curl into loops at the top, joined by a sagging bar and by a straight bar that runs on to a tick at the right
+U+A591 | ꖑ | letter | none | normal | no | 1 | two bars, one below the other, that each turn down into a stem at the right
+U+A592 | ꖒ | letter | none | normal | no | 3 | two large dots joined by a bar, with a small dot above and below it
+U+A593 | ꖓ | letter | bottom middle | normal | no | 3 | two cups on a stem that ends in a loop, with a branch to the right that hooks down, and a dot above and below it
+U+A594 | ꖔ | letter | none | normal | no | 5 | like Latin I with a bar at its top and foot and two dots on each side
+U+A595 | ꖕ | letter | none | normal | no | 3 | two cups on a stem from the middle that steps to the right, with a dot on each side
+U+A596 | ꖖ | letter | none | normal | no | 3 | two cups on a stem from the middle that steps to the right and stands on two bars, with a dot on each side
+U+A597 | ꖗ | letter | none | normal | no | 1 | two cups on a stem from the middle that steps to the right and stands on a bar
+U+A598 | ꖘ | letter | middle/top middle, middle/top middle, bottom/middle middle | normal | no | 1 | a ring crossed near its foot by a line that makes a small loop inside
+U+A599 | ꖙ | letter | none | normal | no | 1 | two cups on a stem from the middle that steps to the right
+U+A59A | ꖚ | letter | none | normal | no | 1 | two cups on a stem from the middle that steps to the right and stands on two bars
+U+A59B | ꖛ | letter | middle middle | normal | no | 1 | two uprights crossed by two long bars
+U+A59C | ꖜ | letter | middle/top left, middle/top right, bottom middle | normal | no | 3 | three rings, two above and one below
+U+A59D | ꖝ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | like the digit 8 with a branch from its waist to the right that hooks down
+U+A59E | ꖞ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 3 | like the digit 8 with a branch from its waist to the right that hooks down, and a dot above and below it
+U+A59F | ꖟ | letter | top left | normal | no | 1 | two cups on a stem that stands on a bar, the left cup curling into a small ring
+U+A5A0 | ꖠ | letter | top left | normal | no | 3 | two cups on a stem that stands on a bar, the left cup curling into a small ring, with a dot on each side
+U+A5A1 | ꖡ | letter | top left, top right | normal | no | 1 | two cups on a stem that stands on a bar, both curling into small rings
+U+A5A2 | ꖢ | letter | middle left, middle right | normal | no | 1 | two rings joined by a bar, crossed by a tall curved stroke like an integral sign
+U+A5A3 | ꖣ | letter | middle left, middle right | normal | no | 1 | two rings joined by a bar, crossed by a tall curved stroke like an integral sign, with a second hook down beside it
+U+A5A4 | ꖤ | letter | middle/top middle | normal | no | 3 | a ring on a stem crossed by a low bar, with a dot above and below the bar at the right
+U+A5A5 | ꖥ | letter | middle/top left/middle | normal | no | 3 | a ring on a stem crossed by a low bar that ends in a tick, with a dot above and below the bar
+U+A5A6 | ꖦ | letter | none | normal | no | 1 | three uprights crossed by one line that rises to the right
+U+A5A7 | ꖧ | letter | none | normal | no | 3 | three uprights crossed by one line that rises to the right, with a dot on each side
+U+A5A8 | ꖨ | letter | none | normal | no | 1 | a short upright with a branch to the right that hooks down
+U+A5A9 | ꖩ | letter | none | normal | yes/no | 2 | a short upright with a branch to the right that hooks down, and a wave below it
+U+A5AA | ꖪ | letter | none | normal | no | 3 | a short upright with a branch to the right that hooks down, and a dot above and below the branch
+U+A5AB | ꖫ | letter | none | normal | no | 1 | a short upright with a branch to the right that hooks down to a second upright
+U+A5AC | ꖬ | letter | none | normal | no | 3 | like the digit 1 twice, small, with a short upright below
+U+A5AD | ꖭ | letter | none | normal | no | 5 | like the digit 1 twice, small, with a short upright below between two dots
+U+A5AE | ꖮ | letter | none | normal | no | 3 | like the digit 1 twice, small, with a short upright on a bar below
+U+A5AF | ꖯ | letter | none | normal | no | 5 | like the digit 1 twice, small, with a short upright on a bar below between two dots
+U+A5B0 | ꖰ | letter | none | normal | no | 3 | two short uprights with a branch to the right that hooks down, and two dots between them
+U+A5B1 | ꖱ | letter | none | normal | no | 1 | two short uprights with a branch to the right that hooks down
+U+A5B2 | ꖲ | letter | none | normal | no | 1 | three short uprights with a branch to the right that hooks down
+U+A5B3 | ꖳ | letter | none | normal | no | 3 | two short uprights with a branch to the right that hooks down, and a dot above and below the branch
+U+A5B4 | ꖴ | letter | middle middle | normal | no | 2 | a large ring with a dot inside
+U+A5B5 | ꖵ | letter | middle/top middle | normal | no | 4 | a ring with a dot inside, on a stem that stands on a bar, with a dot on each side of the stem
+U+A5B6 | ꖶ | letter | middle/top middle | normal | no | 2 | a ring with a dot inside, on a stem that stands on a bar
+U+A5B7 | ꖷ | letter | none | normal | no | 1 | two stems, with a deep hook over them that opens upward at the left
+U+A5B8 | ꖸ | letter | middle left/middle, middle/top middle/right, bottom/middle middle/right | normal | no | 1 | a tall box divided by an upright, with a bar across its right half
+U+A5B9 | ꖹ | letter | none | normal | no | 3 | like Latin U with two dots inside, one above the other
+U+A5BA | ꖺ | letter | none | normal | no | 1 | three rows of two cups, joined at the left by an upright
+U+A5BB | ꖻ | letter | none | normal | no | 4 | two half rings back to back, with a dot inside each
+U+A5BC | ꖼ | letter | none | normal | no | 4 | two half rings back to back, with a dot above and below where they come close
+U+A5BD | ꖽ | letter | none | normal | no | 1 | three rows of two flat cups on a stem that stands on a bar
+U+A5BE | ꖾ | letter | none | normal | no | 1 | like Latin H whose four ends turn outward into bars
+U+A5BF | ꖿ | letter | none | normal | no | 3 | three rows of two cups
+U+A5C0 | ꗀ | letter | none | normal | no | 1 | three rows of two flat cups on a stem that stands on two bars
+U+A5C1 | ꗁ | letter | middle left, middle right | normal | no | 1 | two rings joined by a bar, with two hooks down from it
+U+A5C2 | ꗂ | letter | middle left, middle right | normal | no | 1 | two rings joined by a bar, crossed by two tall curved strokes like integral signs
+U+A5C3 | ꗃ | letter | none | normal | no | 1 | a solid diamond with a hook that rises to the right
+U+A5C4 | ꗄ | letter | none | normal | no | 3 | a solid diamond with a hook that rises to the right, and two dots above
+U+A5C5 | ꗅ | letter | none | normal | no | 1 | two rows of two cups on a stem that stands on a bar
+U+A5C6 | ꗆ | letter | none | normal | no | 3 | two rows of two cups on a stem that stands on a bar, with a dot on each side
+U+A5C7 | ꗇ | letter | bottom/middle middle | normal | no | 1 | a triangle with a bar at each of its three corners
+U+A5C8 | ꗈ | letter | bottom/middle middle | normal | no | 4 | a triangle with two bars at each of its three corners
+U+A5C9 | ꗉ | letter | top middle, middle/top middle, bottom/middle middle | normal | no | 1 | like the digit 8 with a long bar across its upper ring
+U+A5CA | ꗊ | letter | top middle, middle/top middle, bottom/middle middle, bottom middle | normal | no | 1 | like the digit 8 with a long bar across each ring
+U+A5CB | ꗋ | letter | none | normal | no | 1 | like Latin E
+U+A5CC | ꗌ | letter | bottom middle/right | normal | no | 1 | two cups on a stem that ends in a loop, with a short rising end to the right
+U+A5CD | ꗍ | letter | none | normal | no | 3 | like Latin E with a dot in each half
+U+A5CE | ꗎ | letter | bottom middle/right | normal | no | 3 | two cups on a stem that ends in a loop, with a short rising end to the right and a dot on each side
+U+A5CF | ꗏ | letter | bottom/middle middle | normal | no | 1 | like Greek δ
+U+A5D0 | ꗐ | letter | bottom/middle middle | normal | yes | 2 | like Greek δ, with a wave below the line
+U+A5D1 | ꗑ | letter | middle/top middle | normal | no | 1 | a loop whose ends cross at the top and spread out, on a stem that stands on a bar
+U+A5D2 | ꗒ | letter | middle/top middle | normal | no | 3 | a loop whose ends cross at the top and spread out, on a stem that stands on a bar, with a dot on each side
+U+A5D3 | ꗓ | letter | none | normal | no | 1 | a stem on a bar, with two long branches to the right that end in drops
+U+A5D4 | ꗔ | letter | none | normal | no | 3 | a stem on a bar, with two long branches to the right that end in drops, and a dot on each side
+U+A5D5 | ꗕ | letter | none | normal | no | 1 | a stem on two bars, with two long branches to the right that end in drops
+U+A5D6 | ꗖ | letter | none | normal | no | 3 | a stem on two bars, with two long branches to the right that end in drops, and a dot on each side
+U+A5D7 | ꗗ | letter | top middle/right, middle middle/right | normal | no | 3 | a high small Latin B on a stem that stands on a bar, with a dot on each side
+U+A5D8 | ꗘ | letter | middle middle, top middle/right, middle middle/right | normal | no | 1 | a high small Latin B with a double stem that stands on a bar
+U+A5D9 | ꗙ | letter | middle middle, top middle/right, middle middle/right | normal | no | 3 | a high small Latin B with a double stem that stands on a bar, with a dot on each side
+U+A5DA | ꗚ | letter | middle/top middle, bottom/middle middle | normal | no | 3 | like the digit 8 with a dot in each ring
+U+A5DB | ꗛ | letter | none | normal | no | 1 | an upright with three long curls to the right
+U+A5DC | ꗜ | letter | none | normal | no | 5 | two short uprights joined by three small cups, with two dots above and two below
+U+A5DD | ꗝ | letter | bottom/middle middle | normal | no | 4 | a ring with a dot above it and one at each side of its foot
+U+A5DE | ꗞ | letter | middle middle | normal | no | 3 | a ring between two bars
+U+A5DF | ꗟ | letter | none | normal | no | 1 | like Latin S with two upright ticks at both ends
+U+A5E0 | ꗠ | letter | none | normal | no | 1 | like the digit 2 twice with wavy feet, joined by a bar
+U+A5E1 | ꗡ | letter | top middle/right, bottom middle/right, bottom left | normal | no | 1 | an upright that ends in a loop, with a rising line across a second, tall double loop
+U+A5E2 | ꗢ | letter | middle left | normal | no | 1 | a ring joined by two small cups to a short upright at the right
+U+A5E3 | ꗣ | letter | none | normal | no | 1 | like Latin K with a bar at each of its four ends
+U+A5E4 | ꗤ | letter | top left/middle, top middle/right, bottom middle/right, bottom left/middle | normal | no | 1 | two tall double loops crossed by a rising line
+U+A5E5 | ꗥ | letter | top left/middle, top middle/right, bottom middle/right, bottom left/middle | normal | no | 3 | two tall double loops crossed by a rising line, with a dot on each side
+U+A5E6 | ꗦ | letter | middle/top middle | normal | no | 1 | a loop whose ends cross at the top and spread out, on a stem that ends in a hook to the right
+U+A5E7 | ꗧ | letter | middle/top middle | normal | no | 1 | a loop whose ends cross at the top and spread out, on a stem that ends in two hooks to the right
+U+A5E8 | ꗨ | letter | none | normal | no | 1 | like Greek Σ without its bars
+U+A5E9 | ꗩ | letter | none | normal | no | 3 | like Greek Σ without its bars, with a dot on each side
+U+A5EA | ꗪ | letter | none | normal | no | 2 | an upright and a half ring that opens to the right
+U+A5EB | ꗫ | letter | none | normal | no | 4 | an upright and a half ring that opens to the right, with a dot above and below between them
+U+A5EC | ꗬ | letter | middle left, middle right | normal | no | 1 | two rings joined by a bar
+U+A5ED | ꗭ | letter | middle left, middle right | normal | no | 3 | two rings joined by a bar, with two dots below
+U+A5EE | ꗮ | letter | middle left, middle right | normal | no | 3 | two rings joined by a bar, with a dot above and below it
+U+A5EF | ꗯ | letter | middle right, bottom/middle left | normal | no | 1 | a bow tie: two triangles that meet at a point
+U+A5F0 | ꗰ | letter | middle right, bottom/middle left | normal | no | 3 | a bow tie: two triangles that meet at a point, with a dot above and below
+U+A5F1 | ꗱ | letter | none | normal | no | 1 | an upright with a long curl to the right from its top and from its foot
+U+A5F2 | ꗲ | letter | bottom/middle left | normal | no | 1 | two uprights joined by a long curl to the right from their top and from their foot
+U+A5F3 | ꗳ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | like the digit 8 crossed at its waist by a long bar with a tick at both ends
+U+A5F4 | ꗴ | letter | middle/top middle, bottom/middle middle | normal | no | 5 | like the digit 8 crossed at its waist by a long bar with a tick at both ends, with four dots
+U+A5F5 | ꗵ | letter | top middle, middle/top middle, bottom/middle middle, bottom middle | normal | no | 1 | like the digit 8 with a long bar across each ring, each with a tick at both ends
+U+A5F6 | ꗶ | letter | top middle, middle/top middle, bottom/middle middle, bottom middle | normal | no | 3 | like the digit 8 with a long bar across each ring, each with a tick at both ends, and a dot on each side
+U+A5F7 | ꗷ | letter | none | normal | no | 3 | three short uprights, two above and one below
+U+A5F8 | ꗸ | letter | none | normal | yes | 4 | three short uprights, two above and one below, and a wave below the line
+U+A5F9 | ꗹ | letter | none | normal | no | 5 | three short uprights, two above and one below between two dots
+U+A5FA | ꗺ | letter | none | normal | no | 4 | four short uprights: one above, one below and one on each side
+U+A5FB | ꗻ | letter | none | normal | no | 1 | three small cups in a row crossed by a stem
+U+A5FC | ꗼ | letter | none | normal | no | 3 | three small cups in a row crossed by a stem, with a dot below on each side
+U+A5FD | ꗽ | letter | none | normal | no | 5 | three small cups in a row crossed by a stem, with four dots
+U+A5FE | ꗾ | letter | none | normal | no | 5 | three small cups in a row crossed by a stem with a bar at its top and foot, with four dots
+U+A5FF | ꗿ | letter | none | normal | no | 1 | a short upright whose two ends make wide hooks to the left, with a bar to the right
+U+A600 | ꘀ | letter | none | normal | no | 4 | a short upright whose two ends make wide hooks to the left, with a bar to the right and three dots around its end
+U+A601 | ꘁ | letter | none | normal | no | 3 | a short upright whose two ends make wide hooks to the left, joined by a bar to a short upright at the right, with a dot above and below the bar
+U+A602 | ꘂ | letter | none | normal | no | 1 | a short upright whose two ends make wide hooks to the left, joined by a bar to a short upright at the right
+U+A603 | ꘃ | letter | none | normal | no | 1 | two cups on a stem from the middle that stands on a bar
+U+A604 | ꘄ | letter | none | normal | no | 3 | two cups on a stem from the middle that stands on a bar, with a dot on each side
+U+A605 | ꘅ | letter | none | normal | no | 3 | two cups on a stem from the middle that stands on two bars, with a dot on each side
+U+A606 | ꘆ | letter | none | normal | no | 1 | two cups on a stem from the middle that stands on a bar and is crossed by another bar
+U+A607 | ꘇ | letter | none | normal | no | 1 | two cups on a stem from the middle that stands on a bar with a tick at both ends
+U+A608 | ꘈ | letter | none | normal | no | 4 | four uprights
+U+A609 | ꘉ | letter | middle middle | normal | no | 1 | two half rings back to back that cross
+U+A60A | ꘊ | letter | bottom/middle middle, bottom/middle right, bottom middle, bottom right | normal | no | 1 | two cups on a stem from the middle that ends in a box divided by a cross
+U+A60B | ꘋ | letter | bottom/middle middle/right | normal | no | 1 | a cup, a second half cup, and a slanting stroke that ends in a ring like the digit 6
+U+A60C | ꘌ | letter | none | normal | no | 2 | two bars, one above the other
+U+A60D | ꘍ | letter | none | normal | no | 1 | a small roof on the line: the comma
+U+A60E | ꘎ | letter | none | normal | no | 1 | a low star with six arms: the full stop
+U+A60F | ꘏ | letter | none | normal | no | 1 | two low uprights joined by a falling line, with a curl on each side: the question mark
+U+A610 | ꘐ | letter | none | normal | no | 1 | a wide arch with a branch to the left and three curls at its feet and right side, each ending in a drop
+U+A611 | ꘑ | letter | bottom/middle middle | normal | no | 1 | two cups above two cups, joined by two stems
+U+A612 | ꘒ | letter | none | normal | no | 1 | like two Greek Σ without their bars, joined by a bar in the middle
+U+A613 | ꘓ | letter | none | normal | no | 1 | like Greek ε
+U+A614 | ꘔ | letter | none | normal | no | 1 | two cups on a stem crossed by a wavy line
+U+A615 | ꘕ | letter | middle/top middle | normal | no | 1 | a tall loop on a line that runs on to two uprights
+U+A616 | ꘖ | letter | middle middle | normal | no | 4 | a tall box with three dots inside, one above the other
+U+A617 | ꘗ | letter | none | normal | no | 2 | two uprights, one with a flag down to the left at its top and one with a flag up to the left at its foot
+U+A618 | ꘘ | letter | none | normal | no | 1 | like the digit 1 on a bar, with two long branches to the right that end in drops
+U+A619 | ꘙ | letter | none | normal | no | 1 | like Latin I with a bar at its top and foot, with a branch to the right that hooks down
+U+A61A | ꘚ | letter | none | tall | yes | 9 | like Latin C three times, with a dot above and below each
+U+A61B | ꘛ | letter | bottom/middle middle/right | normal | no | 1 | two small cups on a tall stem with a cup at its lower right that is closed by a bar
+U+A61C | ꘜ | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | a triangle that points down, divided by an upright
+U+A61D | ꘝ | letter | top middle, top right | normal | no | 1 | a stem on a bar, with two cups at its upper right closed by a bar
+U+A61E | ꘞ | letter | none | normal | no | 3 | two cups on a stem, with a bar to the right between two dots
+U+A61F | ꘟ | letter | top left/middle, bottom/middle middle/right | normal | no | 1 | a ring whose tail makes a small loop to the right
+U+A620 | ꘠ | letter | bottom/middle middle | normal | no | 2 | two small cups over a ring: the digit zero
+U+A621 | ꘡ | letter | none | normal | no | 1 | an upright: the digit one
+U+A622 | ꘢ | letter | top left/middle | normal | no | 3 | a ring on a stem with a wavy foot to the right, and a dot on each side: the digit two
+U+A623 | ꘣ | letter | top left/middle | normal | no | 1 | a ring with two small bowls at its right that end in a short stem: the digit three
+U+A624 | ꘤ | letter | none | normal | no | 1 | like the digit 4 with a flag at its top and a second stem: the digit four
+U+A625 | ꘥ | letter | none | normal | no | 1 | a stem with a flag at its top and an arch to the right from its foot: the digit five
+U+A626 | ꘦ | letter | bottom/middle middle | normal | no | 1 | like the digit 6 with a flag at its top, crossed by a bar: the digit six
+U+A627 | ꘧ | letter | bottom middle/right | normal | no | 1 | a wavy bar at the top whose stem ends in a ring: the digit seven
+U+A628 | ꘨ | letter | bottom/middle middle | normal | no | 3 | a ring under a cup with two dots above: the digit eight
+U+A629 | ꘩ | letter | top middle/right, bottom/middle left/middle | normal | no | 1 | a ring whose tail makes a small loop to the left: the digit nine
+U+A62A | ꘪ | letter | top left/middle, top middle/right | normal | no | 1 | two long legs that curl into loops at the top and end in flags that point outward, joined by a sagging bar
+U+A62B | ꘫ | letter | middle/top middle | normal | no | 1 | a ring on a stem that ends in a hook to the right

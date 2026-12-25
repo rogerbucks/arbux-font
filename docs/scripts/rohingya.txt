@@ -1,0 +1,63 @@
+ROHINGYA: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Hanifi Rohingya letters stand on a line that runs to the left, and join their neighbours along it, from right to left. Four signs stand above.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10D00 | 𐴀 | letter | middle/top middle/right | normal | no | 1 | a tall narrow loop on a short bar
+U+10D01 | 𐴁 | letter | none | normal | no | 1 | a tall stem that bends to the left at its top and at its foot
+U+10D02 | 𐴂 | letter | middle/top middle/right | normal | no | 1 | like the digit 9 with a long foot to the left
+U+10D03 | 𐴃 | letter | none | normal | no | 1 | a tall stem that hooks down to the left at its top and bends to the left at its foot
+U+10D04 | 𐴄 | letter | none | normal | no | 1 | a tall stem that bends to the right at its top and to the left at its foot
+U+10D05 | 𐴅 | letter | bottom/middle middle/right | normal | no | 1 | a tall stem that hooks down at its top, with a triangle at its lower left
+U+10D06 | 𐴆 | letter | bottom/middle middle/right | normal | no | 1 | a tall stem with a triangle at its lower left
+U+10D07 | 𐴇 | letter | bottom/middle middle/right, bottom/middle left/middle | normal | no | 1 | a ring with an arch over its right side, on a wavy foot
+U+10D08 | 𐴈 | letter | none | normal | no | 1 | a slanting stroke at the top that turns back into a round bowl
+U+10D09 | 𐴉 | letter | middle/top middle/right | normal | no | 2 | like the digit 9 with a long foot to the left and a dot above
+U+10D0A | 𐴊 | letter | none | normal | no | 1 | a half ring that opens to the left
+U+10D0B | 𐴋 | letter | bottom/middle middle/right, bottom middle | normal | no | 1 | a tall stem on a bar with a round bowl at its right that is divided inside
+U+10D0C | 𐴌 | letter | top middle/right | normal | no | 1 | a small loop at the top of a stem that bends to the left at its foot, with a short bar across
+U+10D0D | 𐴍 | letter | top middle, bottom/middle middle/right | normal | no | 1 | a small loop at the top of a stem on a bar, with a round bowl at its right
+U+10D0E | 𐴎 | letter | middle/top middle | normal | no | 1 | a tall narrow loop on a line that curls up at the right
+U+10D0F | 𐴏 | letter | none | normal | no | 1 | a bowl that opens to the left and curls inside at its top
+U+10D10 | 𐴐 | letter | none | normal | no | 1 | a round curl with a short wave at its lower left
+U+10D11 | 𐴑 | letter | middle/top left/middle, bottom/middle middle/right | normal | no | 1 | a tall narrow arch on a bar with a round bowl at its right
+U+10D12 | 𐴒 | letter | none | normal | no | 1 | like Latin e that curls inside, on a bar
+U+10D13 | 𐴓 | letter | none | normal | no | 1 | a tall stem that bends to the left at its foot
+U+10D14 | 𐴔 | letter | top left/middle, bottom/middle middle/right | normal | no | 1 | a small loop at the top of a stem whose foot runs into a round bowl at its right; joined to the next letter only the bowl stays
+U+10D15 | 𐴕 | letter | bottom/middle middle | normal | no | 1 | a wide arch with a ring inside at its left foot
+U+10D16 | 𐴖 | letter | top middle/right | normal | no | 1 | a small ring on top of a round bowl that opens to the left
+U+10D17 | 𐴗 | letter | top middle | normal | no | 1 | a small ring at the upper left of a stem that bends to the left at its foot
+U+10D18 | 𐴘 | letter | top middle | normal | no | 1 | a small loop at the upper left of a stem that bends to the left at its foot, with a short bar to the right
+U+10D19 | 𐴙 | letter | none | normal | yes | 2 | a short stem that bends to the left, with a dot below
+U+10D1A | 𐴚 | letter | bottom middle | normal | no | 1 | a tall stem crossed by a long slanting stroke
+U+10D1B | 𐴛 | letter | none | normal | no | 1 | a tall stem that bends to the left at its foot, with a small hook at its upper right
+U+10D1C | 𐴜 | letter | middle/top middle/right | tall | no | 4 | like the digit 9 with a long foot to the left and three dots above
+U+10D1D | 𐴝 | letter | bottom middle/right | normal | no | 1 | a low round bowl that ends in a point at the left
+U+10D1E | 𐴞 | letter | none | normal | yes | 2 | a short stem that bends to the left, with a hook below that opens to the left
+U+10D1F | 𐴟 | letter | none | normal | no | 1 | two low cups in a row
+U+10D20 | 𐴠 | letter | none | normal | yes | 2 | a short stem that bends to the left, with a hook below that opens to the right
+U+10D21 | 𐴡 | letter | bottom/middle middle/right | normal | no | 1 | like a small German ß on a bar
+U+10D22 | 𐴢 | letter | none | normal | no | 1 | a short stem that bends to the left
+U+10D23 | 𐴣 | letter | none | normal | no | 2 | a short stem that bends to the left, with a dot above
+U+10D24 | ◌𐴤 | above | 0 | small | no | 1 | the sign for a high tone: like a small Greek μ above
+U+10D25 | ◌𐴥 | above | 0 | small | no | 1 | the sign for a falling tone: like a small s above
+U+10D26 | ◌𐴦 | above | 0 | small | no | 1 | the sign for a rising tone: a wave above
+U+10D27 | ◌𐴧 | above | 0 | small | no | 1 | the sign for a doubled consonant: like a small w above
+U+10D30 | 𐴰 | letter | middle middle | normal | no | 1 | a tall ring: the digit zero
+U+10D31 | 𐴱 | letter | none | normal | no | 1 | an upright: the digit one
+U+10D32 | 𐴲 | letter | none | normal | no | 1 | like the digit 9 with an open ring: the digit two
+U+10D33 | 𐴳 | letter | none | normal | no | 1 | a flat top, a falling stroke and a round bowl that curls in: the digit three
+U+10D34 | 𐴴 | letter | none | normal | no | 1 | a stem with an arch at its left whose foot curls in: the digit four
+U+10D35 | 𐴵 | letter | top right | normal | no | 1 | a large half ring open to the right with a small ring on a curved stem inside: the digit five
+U+10D36 | 𐴶 | letter | none | normal | no | 1 | a flat top, a stem at the right and a round bowl that curls in: the digit six
+U+10D37 | 𐴷 | letter | bottom left | normal | no | 1 | like Latin Z with a small ring at its lower left: the digit seven
+U+10D38 | 𐴸 | letter | none | normal | no | 1 | a stem with an arch at its right whose foot curls in: the digit eight
+U+10D39 | 𐴹 | letter | middle/top left/middle | normal | no | 1 | like the digit 9 with a flag up to the right from its foot: the digit nine

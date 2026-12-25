@@ -1,0 +1,75 @@
+NKO: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+N’Ko letters are plain uprights, rings and boxes on capital height, written from right to left. Neighbouring letters join along the line. Tone signs stand above.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+07C0 | ߀ | letter | middle middle | normal | no | 1 | a tall ring, like the digit 0
+U+07C1 | ߁ | letter | none | normal | no | 1 | a stem on a bar with a flag that falls to the right from its top
+U+07C2 | ߂ | letter | none | normal | no | 1 | like the digit 4 turned round
+U+07C3 | ߃ | letter | none | normal | no | 1 | a stem with two bars to the left, in the middle and at its foot
+U+07C4 | ߄ | letter | none | normal | no | 1 | a square bend, like the digit 2 with a straight top
+U+07C5 | ߅ | letter | none | normal | no | 1 | a stem with a short bar to the right in the middle
+U+07C6 | ߆ | letter | none | normal | no | 1 | a short stem that steps to the right into another
+U+07C7 | ߇ | letter | none | normal | no | 1 | like a narrow Latin V with an upright left side
+U+07C8 | ߈ | letter | middle left/middle | normal | no | 1 | a stem with a triangle at its right that points down
+U+07C9 | ߉ | letter | top middle | normal | no | 1 | a ring on a stem
+U+07CA | ߊ | letter | none | normal | no | 1 | one upright
+U+07CB | ߋ | letter | bottom/middle middle | normal | no | 1 | a wide ring, like Latin o
+U+07CC | ߌ | letter | none | normal | no | 1 | like Latin Y
+U+07CD | ߍ | letter | none | normal | no | 1 | a roof, like Latin v upside down
+U+07CE | ߎ | letter | none | normal | no | 1 | a square cup, like Latin u with corners
+U+07CF | ߏ | letter | none | normal | no | 1 | a square bracket that opens to the left
+U+07D0 | ߐ | letter | middle/top middle | normal | no | 1 | a ring on a stem that stands on a bar
+U+07D1 | ߑ | letter | none | normal | no | 2 | a bar on the line with a short leaning stroke above it
+U+07D2 | ߒ | letter | top left/middle | normal | no | 1 | a small loop at the upper left, whose bar turns down into a stem
+U+07D3 | ߓ | letter | none | normal | no | 1 | like Latin F
+U+07D4 | ߔ | letter | none | normal | no | 1 | like Latin F turned round
+U+07D5 | ߕ | letter | bottom/middle middle | normal | no | 1 | like Latin b
+U+07D6 | ߖ | letter | none | normal | no | 1 | a flat top and a curved stroke that falls from its left end
+U+07D7 | ߗ | letter | none | normal | no | 1 | like the digit 1
+U+07D8 | ߘ | letter | bottom/middle middle/right, bottom/middle left/middle | normal | no | 1 | two arches on a bar, like a round Latin m that is closed below
+U+07D9 | ߙ | letter | none | normal | no | 1 | like Latin t without its hook
+U+07DA | ߚ | letter | bottom/middle middle | normal | no | 1 | two uprights joined at the foot and crossed by a bar
+U+07DB | ߛ | letter | bottom/middle middle | normal | no | 1 | a box with one round corner at the upper left
+U+07DC | ߜ | letter | middle/top middle | normal | no | 1 | a triangle that points down
+U+07DD | ߝ | letter | top middle/right, bottom/middle left/middle | normal | no | 1 | a round box at the left with a small loop at its upper right, in one stroke
+U+07DE | ߞ | letter | none | normal | no | 1 | a tall stem joined by a bar to a short upright at its left
+U+07DF | ߟ | letter | middle/top left/middle | normal | no | 1 | a loop at the upper left of a stem, whose end crosses the stem
+U+07E0 | ߠ | letter | none | normal | no | 1 | like Latin T
+U+07E1 | ߡ | letter | bottom/middle middle | normal | no | 1 | a triangle, like Greek Δ
+U+07E2 | ߢ | letter | middle middle | normal | no | 1 | a stem with a ring in its middle and a bar to the left at its top
+U+07E3 | ߣ | letter | none | normal | no | 1 | a tall stem whose top bends to the left and down
+U+07E4 | ߤ | letter | none | normal | no | 1 | a short upright joined by a bar to a stem at its right
+U+07E5 | ߥ | letter | bottom/middle middle | normal | no | 1 | like a square Latin a
+U+07E6 | ߦ | letter | middle middle | normal | no | 1 | a stem with a ring in its middle
+U+07E7 | ߧ | letter | middle middle | normal | no | 1 | a stem with a ring in its middle and a bar at its top
+U+07E8 | ߨ | letter | none | normal | yes | 1 | a leaning stroke through the line that hooks to the right below it, with a short bar to the left
+U+07E9 | ߩ | letter | under middle | normal | yes | 1 | a leaning stroke through the line with a small bowl at its foot, and a short bar to the left
+U+07EA | ߪ | letter | none | normal | yes | 1 | a small cross that hangs through the line
+U+07EB | ◌߫ | above | 0 | small | no | 1 | a tone sign: a bar above
+U+07EC | ◌߬ | above | 0 | small | no | 1 | a tone sign: a wave above that ends high
+U+07ED | ◌߭ | above | 0 | small | no | 1 | a tone sign: a dot above
+U+07EE | ◌߮ | above | 0 | small | no | 1 | a tone sign: a roof above
+U+07EF | ◌߯ | above | 0 | small | no | 1 | a tone sign: a bar above with a barb up at its right end
+U+07F0 | ◌߰ | above | 0 | small | no | 1 | a tone sign: a wave above that ends low
+U+07F1 | ◌߱ | above | 0 | small | no | 1 | a tone sign: a bar above with a barb up at its left end
+U+07F2 | ◌߲ | below | 0 | small | yes | 1 | the sign for a nasal vowel: a dot below
+U+07F3 | ◌߳ | above | 0 | small | no | 2 | a sign for foreign sounds: two dots above
+U+07F4 | ߴ | letter | none | normal | no | 1 | a short leaning wedge high up, wide at the top
+U+07F5 | ߵ | letter | none | normal | no | 1 | a short leaning wedge high up, wide at the foot
+U+07F6 | ߶ | letter | middle/top middle | normal | no | 1 | like the digit 2 with a closed ring at its top
+U+07F7 | ߷ | letter | bottom/middle middle | normal | no | 4 | a trefoil outline with a dot in each leaf
+U+07F8 | ߸ | letter | none | normal | no | 2 | a bar on the line with a dot above it: the comma
+U+07F9 | ߹ | letter | none | normal | no | 3 | a bar with two dots below it, one under the other: the exclamation mark
+U+07FA | ߺ | letter | none | normal | no | 1 | a bar on the line that makes a join longer
+U+07FD | ◌߽ | below | 0 | small | yes | 1 | an abbreviation sign: a flat bracket below
+U+07FE | ߾ | letter | top/over middle/right, top/over left/middle | normal/tall | no | 1 | two arches on a bar, on a stem that is crossed lower down
+U+07FF | ߿ | letter | bottom/middle middle | normal | no | 1 | like Latin b with a bar across its stem

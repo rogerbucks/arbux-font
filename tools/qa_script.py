@@ -483,7 +483,7 @@ def real_text(cfg, path, n, script=None):
     attached = ()
     TT = TTFont(path); marks = {g for g, k in TT["GDEF"].table.GlyphClassDef.classDefs.items() if k == 3} if "GDEF" in TT and TT["GDEF"].table.GlyphClassDef else set()
     bad = collections.Counter(); ex = {}
-    heb = cfg["code"] == "Hebr"; rtl = cfg["code"] in ("Hebr", "Arab"); combos, L = [], cfg["letters"][::max(1, len(cfg["letters"]) // 76)]
+    heb = cfg["code"] == "Hebr"; rtl = script in bs.RTL; combos, L = [], cfg["letters"][::max(1, len(cfg["letters"]) // 76)]
     pts = [0x5B0, 0x5B1, 0x5B2, 0x5B3, 0x5B4, 0x5B5, 0x5B6, 0x5B7, 0x5B8, 0x5B9, 0x5BB, 0x5BC]
     full = [] if not heb else [l for l in cfg["letters"] if l not in "ךםןףץ"]            # end-of-word letters: only final kaf takes points, and only two
     combos = [l + chr(v) for l in full for v in pts] + [l + "\u05BC" + chr(v) for l in full for v in pts[:-1]]

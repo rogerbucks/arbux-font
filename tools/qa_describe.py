@@ -14,6 +14,7 @@ from fontTools import unicodedata as ud
 from scipy import ndimage
 from fontTools.ttLib import TTFont
 import qa_script as qa
+from build_script import RTL
 from description import FORMS, hanging, is_hanging, is_simple, read, signs, simple
 
 ZWJ = "\u200d"
@@ -140,7 +141,7 @@ def check_simple(script, path, wght=None, opsz=16):
         c = chr(cp); name = ud.name(c, "").lower(); say = lambda t: out.append((cp, name, "", t))
         if cp not in cover:
             say("missing"); continue
-        base = f.shape(carrier_of(script))[0]; run = [(f.hb.get_nominal_glyph(cp), 0, 0, 0)] if where == "letter" else f.shape(carrier_of(script) + c)[0][len(base):]
+        base = f.shape(carrier_of(script))[0]; run = [(f.hb.get_nominal_glyph(cp), 0, 0, 0)] if where == "letter" else (lambda whole: whole[:-len(base)] if script in RTL else whole[len(base):])(f.shape(carrier_of(script) + c)[0])
         got = ink(f, run, k)
         if got is None:
             say("nothing drawn"); continue

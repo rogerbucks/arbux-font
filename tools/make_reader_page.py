@@ -299,7 +299,7 @@ if(hot&&hot.ready)hot.ready(start);else start();
 # Scripts drawn with tools/alphabet.py share one page: their parts come from the script module. {script: language code}
 SMALL = {"cherokee": "chr", "lisu": "lis", "osage": "osa", "deseret": "en-Dsrt", "shavian": "en-Shaw", "olchiki": "sat", "tifinagh": "zgh",
          "osmanya": "so-Osma", "sorasompeng": "srb", "mro": "mro", "wancho": "nnp", "toto": "txo", "bassavah": "bsq", "nagmundari": "unr",
-         "elbasan": "sq-Elba", "warangciti": "hoc", "sunuwar": "suz", "paucinhau": "ctd-Pauc", "medefaidrin": "mis-Medf", "taile": "tdd",
+         "elbasan": "sq-Elba", "warangciti": "hoc", "sunuwar": "suz", "paucinhau": "ctd-Pauc", "vai": "vai", "thaana": "dv", "nko": "nqo", "adlam": "ff-Adlm", "rohingya": "rhg-Rohg", "medefaidrin": "mis-Medf", "taile": "tdd",
          "kayahli": "eky", "rejang": "rej", "buginese": "bug", "tagalog": "tl-Tglg", "hanunoo": "hnn", "buhid": "bku", "tagbanwa": "tbw"}
 
 
@@ -315,7 +315,7 @@ def alike(script, c, n=12):
 def small_parts(script):
     import importlib
     import qa_script as qa
-    m = importlib.import_module(f"script_{script}"); c = qa.config(script); every = [chr(u) for u, _ in m.LETTERS.values()]
+    m = importlib.import_module(f"script_{script}"); c = qa.config(script); every = [chr(u) for u, _ in m.LETTERS.values() if u]
     text = c["pointed"].split(); rest = [x for x in every if x not in c["letters"]]
     parts = [("letters", "The letters", SHAPE, "big", c["letters"]), ("bold", "The letters in bold", BOLD, "big bold", c["letters"])]
     if rest:
