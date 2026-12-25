@@ -27,3 +27,13 @@ def signs(text, form):
         text, _, other = text.partition("; at the start and in the middle instead "); text = other if joined else text
     text, _, more = text.partition("; at the start and in the middle also ")
     return [tuple(s.split(":")) for s in text.split(", ") + ([more] if more and joined else []) if ":" in s]
+
+
+def simple(script):
+    """The same for a script whose letters keep one form: [(code, where, loops, height, below, parts)], each as written."""
+    rows = [[x.strip() for x in l.split(" | ")] for l in open(f"{DOCS}/{script}.txt", encoding="utf8") if l.startswith("U+")]
+    return [(int(f[0][2:], 16), *f[2:7]) for f in rows]
+
+
+def is_simple(script):
+    return "code | character | where" in open(f"{DOCS}/{script}.txt", encoding="utf8").read()

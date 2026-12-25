@@ -1,0 +1,99 @@
+THAI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+Written before the letters were drawn, from the standard way each letter is built and by looking at published fonts, not from our drawings.
+Then tested on trusted fonts. tools/qa_describe.py checks a font against it.
+
+HOW TO READ IT
+Loops are closed rings, given as height and side: "top left" is a ring at the top left of the letter. "?" after a loop means it is optional.
+A slash means either is right: "middle left/middle". "over" is above the normal letter height, "under" is below the line.
+Height: normal, tall (rises above the other letters) or small (a sign). Below: whether the letter drops below the line.
+Parts: how many separate pieces. Where: letter, or a mark above or below one.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+0E01 | ก | letter | none | normal | no | 1 | an arch on two legs; the left side has a small beak pointing left near the top
+U+0E02 | ข | letter | top/middle left | normal | no | 1 | a ring at the top left, a stroke that swings down into a round or square base, and a straight right stem
+U+0E03 | ฃ | letter | top/middle left | normal | no | 1 | kho khai with a notch in its head, just right of the ring
+U+0E04 | ค | letter | middle middle | normal | no | 1 | an arch with a ring in the middle; from the ring a stroke runs left and down to the foot of the left leg, over the ring
+U+0E05 | ฅ | letter | middle middle | normal | no | 1 | kho khwai with a notch in the middle of the roof
+U+0E06 | ฆ | letter | top/middle left, bottom left/middle | normal | no | 1 | a head like kho khuat with a notch, a ring at the foot, then a rising stroke to a straight right stem
+U+0E07 | ง | letter | top middle/right | normal | no | 1 | a ring at the top of a right stem; from its foot a stroke rises to the left
+U+0E08 | จ | letter | middle left/middle | normal | no | 1 | a roof curving down the right side to the foot, and a ring on the left whose stroke drops to the same foot
+U+0E09 | ฉ | letter | middle left, bottom right | normal | no | 1 | a roof and right side ending in a ring at the bottom right; a second ring on the left whose stroke drops to the line
+U+0E0A | ช | letter | top/middle left, middle/bottom middle/right? | normal/tall | no | 1 | kho khai with a small flag at the top of its right stem
+U+0E0B | ซ | letter | top/middle left, middle/bottom middle/right? | normal/tall | no | 1 | cho chang with a notch in its head
+U+0E0C | ฌ | letter | bottom left, bottom middle | normal | no | 1 | a beaked arch whose left leg ends in a ring; the arch ends in a second ring that joins a straight right stem
+U+0E0D | ญ | letter | bottom left, under middle/right | normal | yes | 2 | a beaked arch whose left leg ends in a ring, joined to a cup on the right; a separate small ring with a tail below the line
+U+0E0E | ฎ | letter | bottom left, under left/middle | normal | yes | 1 | pho samphao whose right stem drops below the line and turns left into a ring
+U+0E0F | ฏ | letter | bottom left, under left/middle | normal | yes | 1 | do chada with a notch in the part below the line
+U+0E10 | ฐ | letter | middle left/middle, under left, under right?/middle? | normal | yes | 2 | a roof with a flick over a cho chan body; a separate wavy foot with one or two rings below the line
+U+0E11 | ฑ | letter | top/middle left | normal | no | 1 | a notched head with a ring, a straight stem, then an arch down to the right foot
+U+0E12 | ฒ | letter | middle left/middle, bottom middle | normal | no | 1 | to tao whose right side ends in a ring that joins a straight right stem
+U+0E13 | ณ | letter | bottom left, bottom right | normal | no | 1 | a beaked arch whose left leg ends in a ring, then a stroke rising to a stem with a ring at its foot
+U+0E14 | ด | letter | middle middle | normal | no | 1 | an arch with a ring in the middle; from the ring a stroke runs right and down to the foot of the left leg, under the ring
+U+0E15 | ต | letter | middle middle | normal | no | 1 | do dek with a notch in the middle of the roof
+U+0E16 | ถ | letter | bottom left/middle | normal | no | 1 | a beaked arch; a ring at the foot of the left leg, on its inner side
+U+0E17 | ท | letter | top left | normal | no | 1 | a ring at the top of a left stem, then an arch down to the right foot
+U+0E18 | ธ | letter | none | normal | no | 1 | a roof with a flick, a step to the right, and an open box or curl below; no ring
+U+0E19 | น | letter | top left, bottom right | normal | no | 1 | a ring at the top of the left stem; from its foot a stroke rises to a right stem that ends in a ring at the bottom right
+U+0E1A | บ | letter | top left | normal | no | 1 | a ring at the top of the left stem, a flat base and a straight right stem
+U+0E1B | ป | letter | top left | tall | no | 1 | bo baimai with a tall right stem
+U+0E1C | ผ | letter | top left/middle | normal | no | 1 | a ring inside the top of the left stem, a low peak in the middle, and a straight right stem
+U+0E1D | ฝ | letter | top left/middle | tall | no | 1 | pho phueng with a tall right stem
+U+0E1E | พ | letter | top left | normal | no | 1 | a ring outside the top of the left stem, a high peak in the middle, and a straight right stem
+U+0E1F | ฟ | letter | top left | tall | no | 1 | pho phan with a tall right stem
+U+0E20 | ภ | letter | bottom left | normal | no | 1 | a beaked arch; a ring at the foot of the left leg, on its outer side
+U+0E21 | ม | letter | top left, bottom left | normal | no | 1 | a ring at the top of the left stem and another at its foot, then a stroke down to the foot of a straight right stem
+U+0E22 | ย | letter | top left/middle | normal | no | 1 | a ring inside the top left, a small step inward at the waist, a base and a straight right stem
+U+0E23 | ร | letter | bottom middle/right | normal | no | 1 | a roof with a flick, a step to the right, and a stem that ends in a ring at the foot
+U+0E24 | ฤ | letter | bottom left/middle | normal | yes | 1 | tho thung with a right stem that drops below the line
+U+0E25 | ล | letter | bottom left | normal | no | 1 | an open roof on a right stem; a second small arch inside starts from a ring at the bottom left
+U+0E26 | ฦ | letter | bottom left | normal | yes | 1 | pho samphao with a right stem that drops below the line
+U+0E27 | ว | letter | bottom middle/right | normal | no | 1 | an open roof on a right stem that ends in a ring at the foot
+U+0E28 | ศ | letter | middle middle | normal/tall | no | 1 | kho khwai with a flick at the top right
+U+0E29 | ษ | letter | top left, middle middle, middle right? | normal | no | 1 | bo baimai crossed at the right stem by a small ring with a tail
+U+0E2A | ส | letter | bottom left | normal/tall | no | 1 | lo ling with a flick at the top right
+U+0E2B | ห | letter | top left, top right | normal | no | 1 | a ring at the top of the left stem, a stroke rising to a second ring at the top right, and a right leg
+U+0E2C | ฬ | letter | top left, top/over right | normal/tall | no | 1 | pho phan with a ring and a flick at the top of its right stem
+U+0E2D | อ | letter | middle left | normal | no | 1 | a roof, round right side and base, with a ring on the inner left
+U+0E2E | ฮ | letter | middle left, top middle/right? | normal/tall | no | 1 | o ang with a flick or loop at the top right
+U+0E2F | ฯ | letter | top left | normal | no | 1 | a small ring with a tail that rises to the top of a straight right stem
+U+0E30 | ะ | letter | top left, bottom left | normal | no | 2 | two small rings with tails, one above the other
+U+0E31 | ◌ั | above | 1 | small | no | 1 | a small ring with a tail sweeping up to the right
+U+0E32 | า | letter | none | normal | no | 1 | an open roof on a straight right stem
+U+0E33 | ำ | letter | over left | tall | no | 2 | a ring above, then sara aa
+U+0E34 | ◌ิ | above | 1 | small | no | 1 | a low dome with a flat base
+U+0E35 | ◌ี | above | 1 | small | no | 1 | the dome with a short stroke at its right end
+U+0E36 | ◌ึ | above | 2 | small | no | 1 | the dome with a small ring at its right end
+U+0E37 | ◌ื | above | 1/2 | small | no | 1 | the dome with two short strokes at its right end
+U+0E38 | ◌ุ | below | 1 | small | yes | 1 | a small ring with a short stem dropping on its right
+U+0E39 | ◌ู | below | 1 | small | yes | 1 | a small ring with a small cup on its right
+U+0E3A | ◌ฺ | below | 0 | small | yes | 1 | a dot
+U+0E40 | เ | letter | bottom middle/right | normal | no | 1 | a straight stem with a ring at its foot, on the right
+U+0E41 | แ | letter | bottom left/middle, bottom right | normal | no | 2 | two sara e side by side
+U+0E42 | โ | letter | bottom middle/right | tall | no | 1 | a tall stem with a ring at its foot; at the top it steps left under a roof with a flick
+U+0E43 | ใ | letter | over left/middle, bottom middle/right | tall | no | 1 | a tall stem with a ring at its foot; the top curls round to the left into a second ring
+U+0E44 | ไ | letter | bottom middle/right | tall | no | 1 | a tall stem with a ring at its foot; the top turns left into a zigzag
+U+0E45 | ๅ | letter | none | normal | yes | 1 | sara aa with a stem that drops below the line
+U+0E46 | ๆ | letter | middle left | normal | yes | 1 | a ring under a notched roof, and a right stem that drops below the line
+U+0E47 | ◌็ | above | 1/2 | small | no | 1 | a small Thai eight
+U+0E48 | ◌่ | above | 0 | small | no | 1 | a short upright stroke
+U+0E49 | ◌้ | above | 1 | small | no | 1 | a small ring with a base and a tail sweeping up to the right
+U+0E4A | ◌๊ | above | 1 | small | no | 1 | a small Thai seven: a ring under a notched roof, and a tail up to the right
+U+0E4B | ◌๋ | above | 0 | small | no | 1 | a small plus sign
+U+0E4C | ◌์ | above | 1 | small | no | 1 | a small ring with a tail rising to the right
+U+0E4D | ◌ํ | above | 1 | small | no | 1 | a small ring
+U+0E4E | ◌๎ | above | 0 | small | no | 1 | a small reversed 3
+U+0E4F | ๏ | letter | middle middle, middle middle? | normal | no | 1/2 | a small disc or ring inside a larger ring
+U+0E50 | ๐ | letter | middle middle | normal | no | 1 | a plain ring as tall as a letter
+U+0E51 | ๑ | letter | middle middle | normal | yes? | 1 | a spiral that starts from a ring in the middle and ends at the foot
+U+0E52 | ๒ | letter | middle middle | normal/tall | no | 1 | a long left stroke and a flat base; the right side turns back over a notched roof to a ring inside
+U+0E53 | ๓ | letter | bottom left | normal | no | 1 | a ring at the foot of the left leg, then two arches
+U+0E54 | ๔ | letter | middle right/middle | normal/tall | no | 1 | a round left side with a flick at the top right, turning at the foot back to a ring in the middle
+U+0E55 | ๕ | letter | top/over middle, middle right/middle | normal/tall | no | 1 | Thai four with a second ring on its roof
+U+0E56 | ๖ | letter | bottom/middle left/middle | normal/tall | no | 1 | a flick at the top left, a round right side and base, ending in a ring inside
+U+0E57 | ๗ | letter | bottom left | normal/tall | no | 1 | Thai three whose last arch turns up into a tall right stem
+U+0E58 | ๘ | letter | middle/bottom right | normal/tall | no | 1 | a round left side with a flick at the top right, a low peak at the foot, ending in a ring at the right
+U+0E59 | ๙ | letter | bottom left | normal/tall | no | 1 | a ring at the foot of the left leg, an arch down to the right foot, and a flick rising at the top right
+U+0E5A | ๚ | letter | top left | normal | no | 2 | paiyannoi followed by a second upright stroke
+U+0E5B | ๛ | letter | middle/top left | normal | no | 1 | a spiral that starts from a ring and runs out to the right as a wave

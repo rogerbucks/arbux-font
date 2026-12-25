@@ -22,7 +22,7 @@ from scipy.ndimage import maximum_filter1d, minimum_filter1d
 from spacing import SCALE, _prof_arrays, optical_sidebearings, auto_kern
 
 OUT = f"{bv.ROOT}/build/scripts"
-TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang", "arabic": "arab"}
+TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang", "arabic": "arab", "thai": "thai", "lao": "lao "}
 RTL = {"hebrew", "arabic"}
 SPACE = 0.92               # word space in n-widths, as in Arbux Sans
 
@@ -165,7 +165,9 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
         if n == base:
             x0, _, x1, _ = vs.bounds(outline(mod, n, st, p, wght, opsz))
             dxs[n] = lsb - (x1 - x0 - w) / 2 - tight / 2 - x0
-        add(n, st, dxs[base], adv - adv_tight); cmap[u] = n
+        add(n, st, dxs[base], adv - adv_tight)
+        if u is not None:
+            cmap[u] = n
         at[n] = {c: (x + dxs[base], y) for c, (x, y) in mod.anchors(n, p, mod.LETTERS[base][1](p)[0], given).items()}
     for n, (u, c, fn) in mod.MARKS.items():
         st = fn(p); box[n] = vs.bounds(outline(mod, n, st, p, wght, opsz)); add(n, st, 0, 0); cmap[u] = n

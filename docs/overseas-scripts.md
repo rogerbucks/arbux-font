@@ -5,7 +5,7 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 
 | Stage | Meaning |
 |---|---|
-| Preview | Passes checks 1 to 4. A labelled font of its own, kept out of `fonts/`, `web/arbux.css` and releases |
+| For review | Passes checks 1 to 4 and waits for native readers (✅ Roger, 2026-12-25: mark them this way). A labelled preview font of its own, kept out of `fonts/`, `web/arbux.css` and releases |
 | Finished | Native readers approved it. It joins the main fonts |
 
 | Check | How |
@@ -34,7 +34,7 @@ them in `UPRIGHT_ONLY`, test that path, and leave them out of the italic fonts (
 
 ## Status
 
-**Hebrew: preview, 2026-12-24.** 136 characters: letters, vowel points, Bible accents, Yiddish pairs and wide letters. 22 KB.
+**Hebrew: for review, 2026-12-24.** 136 characters: letters, vowel points, Bible accents, Yiddish pairs and wide letters. 22 KB.
 
 - Regular misreads 0.7 letters per 1,000 at 12px, and 0.2 at 16px and 40px. The middle trusted font has 2.6, 0.8 and 0.7.
 - Version 2, same day: ז and ד have a longer bar in the light weights (12px misreads at weight 200 fell from 13 to 3 per 1,000), and
@@ -45,14 +45,14 @@ them in `UPRIGHT_ONLY`, test that path, and leave them out of the italic fonts (
 - Drawn from the character names alone, so ask a reader: the two signs new in Unicode 18 (U+05C8, U+05C9).
 - Not tested: two or more accents on one letter, Mono.
 
-**Armenian: preview, 2026-12-24.** 99 characters: both cases, joined pairs, punctuation, dram and eternity signs. 32 KB.
+**Armenian: for review, 2026-12-24.** 99 characters: both cases, joined pairs, punctuation, dram and eternity signs. 32 KB.
 
 - Regular misreads 2.8, 1.1 and 1.1 letters per 1,000 at 12, 16 and 40px. The middle trusted font has 3.8, 2.7 and 3.3.
 - The reading check found ե drawn like its capital Ե. It now has its own foot.
 - In bold, է and its capital Է are easy to swap in a test without context (6 to 8 per 1,000 in all).
 - Closer than the usual limit at weight 800: ե, թ and the pair ﬔ at 8px, թ and ﬔ at 11px.
 
-**Georgian: preview, 2026-12-24.** 173 characters: Mkhedruli, its Mtavruli capitals, and the historic Asomtavruli and Nuskhuri. 82 KB.
+**Georgian: for review, 2026-12-24.** 173 characters: Mkhedruli, its Mtavruli capitals, and the historic Asomtavruli and Nuskhuri. 82 KB.
 
 - Regular misreads 1.0, 0.8 and 0.6 letters per 1,000 at 12, 16 and 40px. Trusted fonts have almost none (0 to 1), so this is a pass
   within the limit, not a tie. The words come from the recogniser's own list, because no Georgian spelling list is packaged.
@@ -61,7 +61,7 @@ them in `UPRIGHT_ONLY`, test that path, and leave them out of the italic fonts (
   don't cover them. They passed completeness and the gap check only, so they need a reader most.
 - Closer than the usual limit at weight 800: ჰ ჱ and their capitals, Ჴ, Ჶ at most sizes; a few historic letters at 8 or 11px.
 
-**Korean: preview, 2026-12-25.** 11,742 characters: all 11,172 modern syllables, every modern and old letter, circled, bracketed and
+**Korean: for review, 2026-12-25.** 11,742 characters: all 11,172 modern syllables, every modern and old letter, circled, bracketed and
 half-width forms. 170 KB. Checks 1 to 4 pass.
 
 - How it is built: 1,059 parts are drawn (a letter for each place it can take in the square) and the syllables are put together from
@@ -81,7 +81,7 @@ half-width forms. 170 KB. Checks 1 to 4 pass.
 - Font Bakery: three failures. The long preview name; characters with no width (invisible fillers and two old tone marks); and shared
   pieces inside shared pieces, which keeps the file small but which some old software may draw wrongly. Fix or accept that before Korean joins the main fonts.
 
-**Arabic: preview, 2026-12-25.** 1,452 characters, every one Unicode lists: letters for Arabic, Persian, Urdu and the other languages
+**Arabic: for review, 2026-12-25.** 1,452 characters, every one Unicode lists: letters for Arabic, Persian, Urdu and the other languages
 that use the script, vowel and Quran marks, numbers, phrase signs, maths letters. 261 KB. Checks 1 to 4 and the description check pass.
 
 - A plain, level style (Naskh made simple), like the trusted fonts it is measured against. It is not the sloping Nastaliq style many

@@ -10,10 +10,11 @@ import collections, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
 import skia
+from fontTools import unicodedata as ud
 from scipy import ndimage
 from fontTools.ttLib import TTFont
 import qa_script as qa
-from description import FORMS, read, signs
+from description import FORMS, is_simple, read, signs, simple
 
 ZWJ = "\u200d"
 PIECES = {"small noon": 2, "small teh": 3}
@@ -58,7 +59,7 @@ def measure(face, t):
     return dict(up=up, low=low, holes=holes, top=top, bottom=bottom, left=b.left() + (xs.min() - pad) / k, right=adv - (b.left() + (xs.max() - pad) / k))
 
 
-def check(script, path, wght=None, opsz=16):
+def check_joined(script, path, wght=None, opsz=16):
     """[(code, name, form, complaint)] and how many forms were measured."""
     shapes, letters = read(script); f = qa.Face(path, wght, opsz); u = f.upem / 1000; out = []; seen = 0
     alef = measure(f, "\u0627"); tooth = measure(f, text("\u0649", "start")) or measure(f, text("\u0628", "start"))
@@ -90,12 +91,88 @@ def check(script, path, wght=None, opsz=16):
     return out, seen
 
 
-TRUSTED = {"arabic": [qa.FREE + p for p in ("noto/NotoSansArabic-Regular.ttf", "noto/NotoNaskhArabic-Regular.ttf", "scheherazade/Scheherazade-Regular.ttf", "harmattan/Harmattan-Regular.ttf",
+REF = {"thai": "\u0e01", "lao": "\u0e97"}                 # the letter that sets the normal height
+CARRIER = {"thai": "\u0e01", "lao": "\u0e94"}
+
+
+def ink(face, run, k, pad=8):
+    """The run drawn at k pixels a unit: (pixels, x of the left edge, y of the top edge in units)."""
+    path = skia.Path()
+    for g, _, x, y in run:
+        q = skia.Path(face.path(g)); m = skia.Matrix(); m.setTranslate(x, y); q.transform(m); path.addPath(q)
+    b = path.computeTightBounds()
+    if b.isEmpty():
+        return None
+    W, H = int(b.width() * k) + 2 * pad, int(b.height() * k) + 2 * pad
+    s = skia.Surface(W, H); c = s.getCanvas(); c.translate(pad, H - pad); c.scale(k, -k); c.translate(-b.left(), -b.top())
+    path.setFillType(skia.PathFillType.kWinding); c.drawPath(path, skia.Paint(AntiAlias=True))
+    return s.makeImageSnapshot().toarray()[:, :, 3] > 128, b.left() - pad / k, b.top() + (H - pad) / k
+
+
+ROWS = {"under": (-9, -0.02), "bottom": (-0.02, 0.37), "middle": (0.33, 0.67), "top": (0.63, 1.0), "over": (1.0, 9)}
+COLS = {"left": (-9, 0.36), "middle": (0.30, 0.70), "right": (0.64, 9)}
+
+
+def place(spot, x, y, slack=0.06):
+    """Whether a loop at (x, y), as parts of the letter's width and of the normal height, is where the file says."""
+    row, col = spot.rstrip("?").split(" ", 1); inside = lambda v, r: r[0] - slack <= v <= r[1] + slack
+    return any(inside(y, ROWS[r]) for r in row.split("/")) and any(inside(x, COLS[c.rstrip("?")]) for c in col.split("/"))
+
+
+def fits(spots, found):
+    """Every loop found has a place of its own, and every place that is not optional has a loop."""
+    from itertools import permutations
+    must = [s for s in spots if not s.endswith("?")]; n = len(found)
+    if not len(must) <= n <= len(spots):
+        return False
+    return any(all(place(s, *f) for s, f in zip(p, found)) and all(m in p for m in must) for p in permutations(spots, n))
+
+
+def check_simple(script, path, wght=None, opsz=16):
+    f = qa.Face(path, wght, opsz); k = 0.30 * 1000 / f.upem; out = []; seen = 0; cover = set(TTFont(path).getBestCmap())
+    a, _, y0 = ink(f, f.shape(REF[script])[0], k); H = y0 - np.nonzero(a.any(1))[0].min() / k
+    for cp, where, loops, height, below, parts in simple(script):
+        c = chr(cp); name = ud.name(c, "").lower(); say = lambda t: out.append((cp, name, "", t))
+        if cp not in cover:
+            say("missing"); continue
+        base = f.shape(CARRIER[script])[0]; run = [(f.hb.get_nominal_glyph(cp), 0, 0, 0)] if where == "letter" else f.shape(CARRIER[script] + c)[0][len(base):]
+        got = ink(f, run, k)
+        if got is None:
+            say("nothing drawn"); continue
+        seen += 1; a, x0, y0 = got; ys, xs = np.nonzero(a); left, width = xs.min(), xs.max() - xs.min() + 1
+        lab, n = ndimage.label(a, np.ones((3, 3))); n = sum(1 for s in ndimage.sum(a, lab, range(1, n + 1)) if s > 8)
+        bg, nb = ndimage.label(~np.pad(a, 1)); found = []
+        for i in range(2, nb + 1):
+            hy, hx = np.nonzero(bg == i)
+            if len(hy) >= 5:
+                found.append(((hx.mean() - 1 - left) / width, (y0 - (hy.mean() - 1) / k) / H))
+        top, bottom = (y0 - ys.min() / k) / H, (y0 - ys.max() / k) / H
+        if where == "letter":
+            spots = [] if loops == "none" else [s.strip() for s in loops.split(",")]
+            if not fits(spots, found):
+                say(f"loops at {' '.join(f'({x:.2f}, {y:.2f})' for x, y in found) or 'none'}, wanted {loops}")
+            if height == "normal" and top > 1.13 or height == "tall" and top < 1.10:
+                say(f"height {top:.2f}, wanted {height}")
+            if below == "yes" and bottom > -0.08 or below == "no" and bottom < -0.08:
+                say(f"lowest point {bottom:.2f}, wanted below the line: {below}")
+        else:
+            if str(len(found)) not in loops.split("/"):
+                say(f"{len(found)} loops, wanted {loops}")
+            if where == "above" and bottom < 0.9 or where == "below" and top > 0.02:
+                say(f"not {where} the letter ({bottom:.2f} to {top:.2f})")
+        if str(n) not in parts.split("/"):
+            say(f"{n} parts, wanted {parts}")
+    return out, seen
+
+
+TLWG = [qa.FREE + f"tlwg/{n}.ttf" for n in ("Loma", "Waree", "Garuda", "Norasi", "Sawasdee", "Laksaman")]
+TRUSTED = {"thai": [qa.FREE + "noto/NotoLoopedThai-Regular.ttf", *TLWG], "lao": [qa.FREE + "noto/NotoLoopedLao-Regular.ttf", qa.FREE + "lao/Phetsarath_OT.ttf"],
+           "arabic": [qa.FREE + p for p in ("noto/NotoSansArabic-Regular.ttf", "noto/NotoNaskhArabic-Regular.ttf", "scheherazade/Scheherazade-Regular.ttf", "harmattan/Harmattan-Regular.ttf",
                                             "vazirmatn/Vazirmatn-Regular.ttf", "dejavu/DejaVuSans.ttf", "noto/NotoKufiArabic-Regular.ttf")]}
 
 
 def main():
-    script = sys.argv[1]
+    script = sys.argv[1]; check = check_simple if is_simple(script) else check_joined
     if "--trusted" in sys.argv:
         votes, has = collections.Counter(), collections.Counter(); why = {}
         for p in TRUSTED[script]:
@@ -103,7 +180,7 @@ def main():
             print(f"{os.path.basename(p):36} {n} forms, {len([x for x in bad if x[3] != 'missing'])} complaints")
             for cp, name, form, t in bad:
                 if t != "missing":
-                    k = (cp, name, form, t.split(",")[0].split(" ")[0]); votes[k] += 1; why.setdefault(k, []).append(t)
+                    k = (cp, name, form, t.split("wanted")[0].split(" ")[0]); votes[k] += 1; why.setdefault(k, []).append(t)
             has.update(cover)
         for k, v in sorted(votes.items()):
             if v * 2 > has[k[0]]:
