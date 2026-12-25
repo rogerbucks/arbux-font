@@ -1,0 +1,55 @@
+NAGMUNDARI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Nag Mundari letters stand on the line and are as tall as capitals. Four marks above or below a letter change its sound.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1E4D0 | 𞓐 | letter | none | normal | no | 1 | like the digit 3
+U+1E4D1 | 𞓑 | letter | bottom/middle left/middle | normal | no | 1 | two stems tied by a bar; the left one is shorter and its foot turns up to the bar's left end
+U+1E4D2 | 𞓒 | letter | none | normal | no | 1 | a tall arch
+U+1E4D3 | 𞓓 | letter | none | normal | no | 1 | two small arches at the top, then a sweep to the left and a bowl along the foot
+U+1E4D4 | 𞓔 | letter | middle/top middle | normal | no | 1 | like Latin e
+U+1E4D5 | 𞓕 | letter | bottom left/middle | normal | no | 1 | like the digit 3 whose foot loops round into a bar that steps down at the right
+U+1E4D6 | 𞓖 | letter | none | normal | no | 1 | like Latin w with a long right stem
+U+1E4D7 | 𞓗 | letter | bottom/middle middle | normal | no | 1 | a C at the top and a ring at the foot, crossed by a short slanting stroke
+U+1E4D8 | 𞓘 | letter | middle/top left/middle | normal | no | 1 | like Latin q with a tick to the right at its foot
+U+1E4D9 | 𞓙 | letter | middle/top middle/right | normal | no | 1 | a tick at the left, a deep cup, and a loop at the upper right
+U+1E4DA | 𞓚 | letter | bottom left/middle, bottom right | normal | no | 1 | like Latin y at the top, on a wide arch that ends in a loop at both sides of the foot
+U+1E4DB | 𞓛 | letter | none | normal | no | 1 | like the digit 3 turned around, tied at its foot to a tall stem at the right
+U+1E4DC | 𞓜 | letter | middle/top middle/right | normal | no | 1 | a deep cup with a loop at the upper right
+U+1E4DD | 𞓝 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a ring with a bar through the middle that sticks out at both sides
+U+1E4DE | 𞓞 | letter | bottom/middle middle | normal | no | 1 | two strokes that cross, with a loop at the foot
+U+1E4DF | 𞓟 | letter | none | normal | no | 1 | like Latin C facing left
+U+1E4E0 | 𞓠 | letter | top left | normal | no | 1 | a slanting stem with a small loop at its top, tied by a bar to a C at the lower right
+U+1E4E1 | 𞓡 | letter | middle/top middle | normal | no | 1 | a ring on a bar, with a C below the bar
+U+1E4E2 | 𞓢 | letter | bottom/middle middle/right | normal | no | 1 | like Latin A without its bar, with a loop on its right leg
+U+1E4E3 | 𞓣 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | like the digit 8 with a bar through its waist
+U+1E4E4 | 𞓤 | letter | none | normal | no | 1 | like the digit 3 turned around
+U+1E4E5 | 𞓥 | letter | none | normal | no | 1 | a cup and an arch side by side, sharing the middle stem
+U+1E4E6 | 𞓦 | letter | middle/top middle/right | normal | no | 1 | a tick at the left, two small cups along the foot, and a loop at the upper right
+U+1E4E7 | 𞓧 | letter | bottom/middle left/middle | normal | no | 1 | an arch whose left leg loops at the foot and crosses itself to the upper left
+U+1E4E8 | 𞓨 | letter | none | normal | no | 1 | like Latin V with a short bar out from each end
+U+1E4E9 | 𞓩 | letter | none | normal | no | 1 | a stem at the right, joined to a cup with a short bar at its upper left
+U+1E4EA | 𞓪 | letter | bottom left/middle | normal | no | 1 | like a round digit 2 with a loop at its foot, tied to a tall stem at the right
+U+1E4EB | 𞓫 | letter | top left/middle | normal | no | 1 | a small ring with a short bar to the right, and a C below it
+U+1E4EC | ◌𞓬 | above | 0 | small | no | 1 | a dot above the letter: a nasal sound
+U+1E4ED | ◌𞓭 | above | 0 | small | no | 1 | a rising stroke above the letter: a stressed or rising sound
+U+1E4EE | ◌𞓮 | below | 0 | small | yes | 1 | a dot below the letter
+U+1E4EF | ◌𞓯 | above | 0 | small | no | 1 | a wavy line above the letter: a long sound
+U+1E4F0 | 𞓰 | letter | middle middle | normal | no | 1 | the digit 0: a box
+U+1E4F1 | 𞓱 | letter | none | normal | no | 1 | the digit 1: an upright stroke
+U+1E4F2 | 𞓲 | letter | none | normal | no | 1 | the digit 2: like Latin L
+U+1E4F3 | 𞓳 | letter | none | normal | no | 1 | the digit 3: like Latin Z
+U+1E4F4 | 𞓴 | letter | none | normal | no | 1 | the digit 4: like Latin M
+U+1E4F5 | 𞓵 | letter | none | normal | no | 1 | the digit 5: like the digit 2 drawn with square corners
+U+1E4F6 | 𞓶 | letter | none | normal | no | 1 | the digit 6: like Greek capital gamma
+U+1E4F7 | 𞓷 | letter | none | normal | no | 1 | the digit 7: a stem down, a bar to the left and a stem down
+U+1E4F8 | 𞓸 | letter | none | normal | no | 1 | the digit 8: a stem down, a bar to the right and a stem down
+U+1E4F9 | 𞓹 | letter | none | normal | no | 1 | the digit 9: a bar at the top and a stem down from its right end

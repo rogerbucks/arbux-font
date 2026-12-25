@@ -1,0 +1,53 @@
+OSMANYA: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Osmanya letters stand on the line, are all the same height and lean to the right like handwriting. Many end in a tail that swings up at the right.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10480 | 𐒀 | letter | bottom/middle middle | normal | no | 1 | a tall ring whose ends cross at the top
+U+10481 | 𐒁 | letter | bottom left/middle | normal | no | 1 | two cups side by side; the right stem goes on down into a loop that crosses it
+U+10482 | 𐒂 | letter | middle/top left | normal | no | 1 | a small ring at the left, tied by a bar to a stem with a tail
+U+10483 | 𐒃 | letter | none | normal | no | 1 | a leaning stem
+U+10484 | 𐒄 | letter | none | normal | no | 1 | like Latin M with a tail
+U+10485 | 𐒅 | letter | none | normal | no | 1 | a stem that hooks over at the top, with an arch at its middle that ends in a tail
+U+10486 | 𐒆 | letter | middle middle | normal | no | 1 | like Latin O
+U+10487 | 𐒇 | letter | none | normal | no | 1 | like the digit 7 with a wavy top
+U+10488 | 𐒈 | letter | bottom/middle middle | normal | no | 1 | a hook at the top that runs down into a ring at the foot
+U+10489 | 𐒉 | letter | middle/top middle | normal | no | 1 | a ring at the top with a curl below it that swings up to the right
+U+1048A | 𐒊 | letter | none | normal | no | 1 | a stem with a flag at the left of its top; the foot turns up and ends in a bar
+U+1048B | 𐒋 | letter | bottom left/middle | normal | no | 1 | a cup whose right stem goes on down into a loop that crosses it
+U+1048C | 𐒌 | letter | top left/middle | normal | no | 1 | a small loop at the top on two legs; the right leg ends in a tail
+U+1048D | 𐒍 | letter | none | normal | no | 1 | like the digit 4 with a round cup and a tail
+U+1048E | 𐒎 | letter | top right, bottom left | normal | no | 1 | like a handwritten Latin H: two stems tied by a slanting stroke that loops at both ends
+U+1048F | 𐒏 | letter | none | normal | no | 1 | a stem at the right with a cup at its upper left and an arch at its lower left
+U+10490 | 𐒐 | letter | none | normal | no | 1 | a tall arch whose right leg ends in a tail
+U+10491 | 𐒑 | letter | none | normal | no | 1 | like the digit 5 without its top bar
+U+10492 | 𐒒 | letter | none | normal | no | 1 | like a mirrored S
+U+10493 | 𐒓 | letter | none | normal | no | 1 | a cup at the left of a stem and an arch at its right that ends in a tail
+U+10494 | 𐒔 | letter | none | normal | no | 1 | a cup standing on a C
+U+10495 | 𐒕 | letter | top left/middle | normal | no | 1 | like the digit 8 opened at the lower right, with two short arms
+U+10496 | 𐒖 | letter | none | normal | no | 1 | like Latin S
+U+10497 | 𐒗 | letter | none | normal | no | 1 | a stem with a tail
+U+10498 | 𐒘 | letter | middle/top middle | normal | no | 1 | like the digit 9
+U+10499 | 𐒙 | letter | none | normal | no | 1 | like Latin h whose stem hooks over to the left at the top and whose arch ends in a tail
+U+1049A | 𐒚 | letter | none | normal | no | 1 | a stem at the right that hooks over to the left, with a low arch at its left
+U+1049B | 𐒛 | letter | none | normal | no | 1 | a C with a short stem that drops from its lower end
+U+1049C | 𐒜 | letter | none | normal | no | 1 | like Latin w with a tail
+U+1049D | 𐒝 | letter | none | normal | no | 1 | the same as 𐒙 with a second arch
+U+104A0 | 𐒠 | letter | middle middle | normal | no | 1 | the digit 0: like Latin O
+U+104A1 | 𐒡 | letter | none | normal | no | 1 | the digit 1: like a narrow Latin S whose ends run flat
+U+104A2 | 𐒢 | letter | none | normal | no | 1 | the digit 2: like the digit 3 facing the other way, its foot swinging up
+U+104A3 | 𐒣 | letter | none | normal | no | 1 | the digit 3: like Latin h with a bar across the top and a short tail to the right
+U+104A4 | 𐒤 | letter | bottom/middle middle | normal | no | 1 | the digit 4: a ring at the foot whose ends cross and spread at the top
+U+104A5 | 𐒥 | letter | top middle | normal | no | 1 | the digit 5: like the digit 8 opened at the lower right
+U+104A6 | 𐒦 | letter | none | normal | no | 1 | the digit 6: like Latin y with a round cup
+U+104A7 | 𐒧 | letter | none | normal | no | 1 | the digit 7: like Latin C facing left
+U+104A8 | 𐒨 | letter | none | normal | no | 1 | the digit 8: like Latin C
+U+104A9 | 𐒩 | letter | none | normal | no | 1 | the digit 9: like Latin U

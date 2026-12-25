@@ -297,7 +297,9 @@ if(hot&&hot.ready)hot.ready(start);else start();
 
 
 # Scripts drawn with tools/alphabet.py share one page: their parts come from the script module. {script: language code}
-SMALL = {"cherokee": "chr", "lisu": "lis", "osage": "osa", "deseret": "en-Dsrt", "shavian": "en-Shaw", "olchiki": "sat", "tifinagh": "zgh"}
+SMALL = {"cherokee": "chr", "lisu": "lis", "osage": "osa", "deseret": "en-Dsrt", "shavian": "en-Shaw", "olchiki": "sat", "tifinagh": "zgh",
+         "osmanya": "so-Osma", "sorasompeng": "srb", "mro": "mro", "wancho": "nnp", "toto": "txo", "bassavah": "bsq", "nagmundari": "unr",
+         "elbasan": "sq-Elba", "warangciti": "hoc", "sunuwar": "suz", "paucinhau": "ctd-Pauc"}
 
 
 def alike(script, c, n=12):

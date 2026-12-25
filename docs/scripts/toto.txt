@@ -1,0 +1,44 @@
+TOTO: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Toto letters stand on the line; several have a tail or a ring below it. A slanting stroke below a vowel makes it breathy.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1E290 | 𞊐 | letter | none | normal | yes | 2 | a big round stroke with a hook at the left and a slanting tail below the line, and a dot inside
+U+1E291 | 𞊑 | letter | middle middle | normal | yes | 1 | a stem that drops below the line, with a big round bowl whose foot crosses the stem
+U+1E292 | 𞊒 | letter | middle/top middle | normal | no | 1 | a ring on a short stem
+U+1E293 | 𞊓 | letter | bottom middle | normal | yes | 1 | a bar at the top, a short stem, and a ring at the foot
+U+1E294 | 𞊔 | letter | none | normal | yes | 1 | a stem that drops below the line and turns over into an open bowl
+U+1E295 | 𞊕 | letter | middle/top middle, bottom/under middle | normal | yes | 1 | two rings, one above the other, tied by a short stem; the lower one is below the line
+U+1E296 | 𞊖 | letter | none | normal | no | 1 | two stems under a bar, like Greek pi
+U+1E297 | 𞊗 | letter | bottom/middle left, bottom/middle right | tall | no | 3 | two rings side by side with a slanting stroke above them
+U+1E298 | 𞊘 | letter | bottom/middle middle | tall | no | 2 | a ring with a slanting stroke above it
+U+1E299 | 𞊙 | letter | none | normal | no | 1 | a stem that parts at the foot into two hooks, one to each side
+U+1E29A | 𞊚 | letter | middle middle/right | normal | no | 1 | a triangle that points to the left
+U+1E29B | 𞊛 | letter | none | normal | no | 1 | a bar at the top, and a tick like Latin V below it
+U+1E29C | 𞊜 | letter | none | normal | yes | 2 | the same as 𞊠 with a dot below
+U+1E29D | 𞊝 | letter | middle/top left/middle, bottom/under left/middle | normal | yes | 2 | two rings, one above the other; the lower one is below the line and has a tail to the right
+U+1E29E | 𞊞 | letter | none | normal | no | 1 | an arch whose left foot curls in
+U+1E29F | 𞊟 | letter | none | normal | no | 1 | an arrow head that points to the left
+U+1E2A0 | 𞊠 | letter | none | normal | yes | 1 | a big round stroke with a hook at the left and a slanting tail below the line
+U+1E2A1 | 𞊡 | letter | none | normal | yes | 1 | like the digit 3 with a slanting tail below the line
+U+1E2A2 | 𞊢 | letter | none | normal | yes | 2 | the same as 𞊡 with a second tail: breathy
+U+1E2A3 | 𞊣 | letter | middle middle | normal | no | 2 | a ring with a dot in the middle
+U+1E2A4 | 𞊤 | letter | middle middle | normal | yes | 3 | the same as 𞊣 with a slanting stroke below: breathy
+U+1E2A5 | 𞊥 | letter | none | normal | no | 2 | a deep cup whose right side curls in at the top, with a dot inside
+U+1E2A6 | 𞊦 | letter | bottom/middle middle | tall | no | 1 | like the digit 6 turned around, its arm rising above the other letters
+U+1E2A7 | 𞊧 | letter | bottom/middle middle | tall | yes | 2 | the same as 𞊦 with a slanting stroke below: breathy
+U+1E2A8 | 𞊨 | letter | none | normal | no | 1 | like Latin C facing left
+U+1E2A9 | 𞊩 | letter | none | normal | yes | 2 | the same as 𞊨 with a slanting stroke below: breathy
+U+1E2AA | 𞊪 | letter | middle/top middle | normal | yes | 1 | like the digit 9
+U+1E2AB | 𞊫 | letter | none | normal | no | 1 | like Latin H
+U+1E2AC | 𞊬 | letter | none | normal | yes | 2 | the same as 𞊫 with a slanting stroke below: breathy
+U+1E2AD | 𞊭 | letter | none | normal | no | 1 | like Latin A without its bar
+U+1E2AE | ◌𞊮 | above | 0 | small | no | 1 | a rising stroke above the letter: the rising tone

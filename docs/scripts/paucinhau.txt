@@ -1,0 +1,70 @@
+PAUCINHAU: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Pau Cin Hau letters stand on the line and are as tall as capitals. Twenty tone signs follow the letters; they are made of uprights, ticks and dots.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11AC0 | 𑫀 | letter | middle left/middle, bottom middle/right | normal | no | 1 | like Latin C with a stem inside whose foot is tied to a small round bowl
+U+11AC1 | 𑫁 | letter | middle middle/right, middle left | normal | no | 1 | like Latin O with a curve inside its left side
+U+11AC2 | 𑫂 | letter | none | normal | no | 1 | like Latin C
+U+11AC3 | 𑫃 | letter | middle/top middle, bottom middle | normal | no | 1 | like Latin O with a low arch inside its foot
+U+11AC4 | 𑫄 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | like Latin B
+U+11AC5 | 𑫅 | letter | none | normal | no | 1 | like Latin U with a bar across the top of its left side
+U+11AC6 | 𑫆 | letter | none | normal | no | 1 | a tall arch with a bar under its right foot
+U+11AC7 | 𑫇 | letter | none | normal | no | 1 | like the digit 2 with square corners at its foot
+U+11AC8 | 𑫈 | letter | bottom middle | normal | no | 1 | like Latin e turned half round
+U+11AC9 | 𑫉 | letter | none | normal | no | 1 | a stem with a slanting arm to the upper right
+U+11ACA | 𑫊 | letter | none | normal | no | 1 | a C facing left and an arrow head back to back
+U+11ACB | 𑫋 | letter | middle/top middle | normal | no | 1 | like Latin e with a slanting bar
+U+11ACC | 𑫌 | letter | none | normal | no | 1 | like the digit 3 turned around
+U+11ACD | 𑫍 | letter | none | normal | no | 1 | like Cyrillic И
+U+11ACE | 𑫎 | letter | none | normal | no | 1 | like Latin L
+U+11ACF | 𑫏 | letter | top middle/right, bottom middle/right | normal | no | 1 | like Latin C whose two ends curl back in loops
+U+11AD0 | 𑫐 | letter | middle left/middle | normal | no | 1 | like Latin C with a stem through it
+U+11AD1 | 𑫑 | letter | none | normal | no | 1 | like Latin Z
+U+11AD2 | 𑫒 | letter | none | normal | no | 1 | like a question mark without its dot
+U+11AD3 | 𑫓 | letter | none | normal | no | 1 | like Latin h
+U+11AD4 | 𑫔 | letter | middle/top right | normal | no | 1 | like Latin H with a flag at its upper left and a loop at its upper right
+U+11AD5 | 𑫕 | letter | bottom/middle middle | normal | no | 1 | two strokes that cross, with a loop below
+U+11AD6 | 𑫖 | letter | none | normal | no | 1 | like Latin S turned around
+U+11AD7 | 𑫗 | letter | none | normal | no | 1 | an arch whose left leg is short
+U+11AD8 | 𑫘 | letter | middle/top middle | normal | no | 1 | like Latin A
+U+11AD9 | 𑫙 | letter | bottom/middle middle | normal | no | 1 | like Latin d
+U+11ADA | 𑫚 | letter | none | normal | no | 1 | a hook to the left at the top of a stem, crossed by a bar: like Latin f turned around
+U+11ADB | 𑫛 | letter | none | normal | no | 1 | like Latin A without its bar
+U+11ADC | 𑫜 | letter | middle/top middle/right | normal | no | 1 | a deep cup with a loop at the upper right
+U+11ADD | 𑫝 | letter | none | normal | no | 1 | like Latin T
+U+11ADE | 𑫞 | letter | middle/top right | normal | no | 1 | like Latin H with a loop at its upper right
+U+11ADF | 𑫟 | letter | none | normal | no | 1 | like Latin V
+U+11AE0 | 𑫠 | letter | none | normal | no | 1 | a tall C whose foot goes on as a digit 3 inside it
+U+11AE1 | 𑫡 | letter | none | normal | no | 1 | a tall arch
+U+11AE2 | 𑫢 | letter | middle/top middle | normal | no | 1 | like Latin P
+U+11AE3 | 𑫣 | letter | bottom/middle left/middle | normal | no | 1 | like a question mark whose lower end loops round and crosses itself on its way down
+U+11AE4 | 𑫤 | letter | middle middle | normal | no | 1 | like Latin O
+U+11AE5 | 𑫥 | letter | none | normal | no | 1 | a tone sign: an upright stroke
+U+11AE6 | 𑫦 | letter | none | normal | no | 2 | a tone sign: an upright stroke and a dot at its right
+U+11AE7 | 𑫧 | letter | none | normal | no | 3 | a tone sign: an upright stroke and two dots at its right
+U+11AE8 | 𑫨 | letter | none | normal | no | 2 | a tone sign: two upright strokes
+U+11AE9 | 𑫩 | letter | none | normal | no | 3 | a tone sign: two upright strokes and a dot at the right
+U+11AEA | 𑫪 | letter | none | normal | no | 4 | a tone sign: two upright strokes and two dots at the right
+U+11AEB | 𑫫 | letter | none | normal | no | 1 | a tone sign: an upright stroke with a tick down from its top
+U+11AEC | 𑫬 | letter | none | normal | no | 2 | a tone sign: an upright stroke with a tick down from its top, and a dot below the tick
+U+11AED | 𑫭 | letter | none | normal | no | 2 | a tone sign: two upright strokes, each with a tick down from its top
+U+11AEE | 𑫮 | letter | none | normal | no | 3 | a tone sign: two upright strokes, each with a tick down from its top, and a dot at the right
+U+11AEF | 𑫯 | letter | none | normal | no | 1 | a tone sign: a dot at mid height
+U+11AF0 | 𑫰 | letter | none | normal | no | 2 | a tone sign: two dots, one above the other
+U+11AF1 | 𑫱 | letter | none | normal | no | 1 | a tone sign: two bars, one above the other, each with a tick down to the left from its right end
+U+11AF2 | 𑫲 | letter | none | normal | no | 2 | a tone sign: two bars with ticks, and a dot below
+U+11AF3 | 𑫳 | letter | none | normal | no | 1 | a tone sign: an upright stroke with a tick up from its foot
+U+11AF4 | 𑫴 | letter | none | normal | no | 2 | a tone sign: an upright stroke with a tick up from its foot, and a dot above the tick
+U+11AF5 | 𑫵 | letter | none | normal | no | 3 | a tone sign: an upright stroke with a tick up from its foot, and two dots above the tick
+U+11AF6 | 𑫶 | letter | none | normal | no | 2 | a tone sign: two upright strokes, each with a tick up from its foot
+U+11AF7 | 𑫷 | letter | none | normal | no | 3 | a tone sign: two upright strokes, each with a tick up from its foot, and a dot at the right
+U+11AF8 | 𑫸 | letter | none | normal | no | 4 | a tone sign: two upright strokes, each with a tick up from its foot, and two dots at the right

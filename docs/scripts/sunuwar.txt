@@ -1,0 +1,57 @@
+SUNUWAR: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Sunuwar letters stand on the line and are as tall as capitals.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11BC0 | 𑯀 | letter | middle middle/right | normal | no | 1 | a box whose top and foot bend inwards and stick out at the left
+U+11BC1 | 𑯁 | letter | bottom left/middle | normal | no | 1 | like a round digit 2 with a pointed loop at its foot
+U+11BC2 | 𑯂 | letter | none | normal | no | 1 | a cross standing on a bar
+U+11BC3 | 𑯃 | letter | none | normal | no | 1 | a stem crossed by a slanting bar
+U+11BC4 | 𑯄 | letter | none | normal | no | 1 | two stems crossed by a long slanting stroke from the top left
+U+11BC5 | 𑯅 | letter | none | normal | no | 1 | a hook that comes down to a point and rises again in a curve at the right
+U+11BC6 | 𑯆 | letter | none | normal | no | 1 | a stem crossed by a bar that ends in a curved leg at the right
+U+11BC7 | 𑯇 | letter | none | normal | no | 1 | a bar at the top with a stem in the middle and a curved leg at each side
+U+11BC8 | 𑯈 | letter | none | normal | no | 1 | like the digit 9 with a pointed top and an open bowl
+U+11BC9 | 𑯉 | letter | middle/top left/middle | normal | no | 1 | like Latin g whose bowl runs on to the right and turns up
+U+11BCA | 𑯊 | letter | none | normal | no | 1 | like Latin y whose left side curls in at the top
+U+11BCB | 𑯋 | letter | none | normal | no | 1 | a stem crossed by a bar that turns down at the right
+U+11BCC | 𑯌 | letter | none | normal | no | 1 | an arrow head that points to the left
+U+11BCD | 𑯍 | letter | middle/top left/middle | normal | no | 1 | a flag that loops round and goes on as an arch with a hooked right foot
+U+11BCE | 𑯎 | letter | none | normal | no | 1 | a stem whose foot turns to the left, crossed by a slanting bar
+U+11BCF | 𑯏 | letter | none | normal | no | 1 | like Latin V with a bar across its right side
+U+11BD0 | 𑯐 | letter | none | normal | no | 1 | a stem standing on a curve that rises from the lower left
+U+11BD1 | 𑯑 | letter | middle middle | normal | no | 1 | like Latin O
+U+11BD2 | 𑯒 | letter | none | normal | no | 1 | like the digit 7 with a bar through its stem
+U+11BD3 | 𑯓 | letter | none | normal | no | 1 | a stem with a slanting stroke down to the right that turns up in a curve
+U+11BD4 | 𑯔 | letter | middle/top left/middle | normal | no | 1 | like Latin C whose top turns back in a long slanting stroke to the foot
+U+11BD5 | 𑯕 | letter | none | normal | no | 1 | two stems tied by a bar, the left one with a hook at its foot and the right one ending in a small C
+U+11BD6 | 𑯖 | letter | middle middle/right | normal | no | 1 | a stem at the right, closed at the left by a zigzag
+U+11BD7 | 𑯗 | letter | none | normal | no | 1 | a bar at the top, a short stem and a round stroke like the foot of the digit 5
+U+11BD8 | 𑯘 | letter | bottom/middle left/middle | normal | no | 1 | a flag and a stem with a round loop at the left of its foot, whose end crosses to the right and turns down
+U+11BD9 | 𑯙 | letter | middle middle | normal | no | 1 | like Greek alpha
+U+11BDA | 𑯚 | letter | none | normal | no | 1 | like the digit 3 with a flat top
+U+11BDB | 𑯛 | letter | none | normal | no | 1 | two stems under a bar, the right one with a hooked foot
+U+11BDC | 𑯜 | letter | none | normal | no | 1 | a deep cup with a flag to the right at its upper right
+U+11BDD | 𑯝 | letter | none | normal | no | 1 | two curves that rise and part from a low arch
+U+11BDE | 𑯞 | letter | none | normal | no | 1 | a bar at the top and two slanting legs, like the digit 7 with a second leg
+U+11BDF | 𑯟 | letter | none | normal | no | 1 | like Latin Z with a short bar at the middle
+U+11BE0 | 𑯠 | letter | none | normal | no | 1 | like Latin C facing left with a short upright at the left of its top
+U+11BE1 | 𑯡 | letter | none | normal | no | 1 | a wide cup with a stem in its middle, its left side turning out and its right side curling over at the top
+U+11BF0 | 𑯰 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | the digit 0: a ring with a slanting stroke inside
+U+11BF1 | 𑯱 | letter | none | normal | no | 1 | the digit 1: an upright stroke
+U+11BF2 | 𑯲 | letter | none | normal | no | 1 | the digit 2: a stem crossed by two slanting bars
+U+11BF3 | 𑯳 | letter | none | normal | no | 1 | the digit 3: like the digit 2, but the lower bar stops at the stem
+U+11BF4 | 𑯴 | letter | middle middle | normal | no | 1 | the digit 4: a tall box
+U+11BF5 | 𑯵 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | the digit 5: a tall box with a bar across the middle
+U+11BF6 | 𑯶 | letter | bottom/middle middle/right | normal | no | 1 | the digit 6: a closed shape with a straight right side and a curved left side, wider at the foot
+U+11BF7 | 𑯷 | letter | middle left, middle middle/right | normal | no | 1 | the digit 7: a closed box, wider at the foot, with a stem in the middle
+U+11BF8 | 𑯸 | letter | none | normal | no | 1 | the digit 8: like Latin X
+U+11BF9 | 𑯹 | letter | none | normal | no | 1 | the digit 9: a stem with a bar to the right that ends in a short upright

@@ -20,7 +20,7 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 
 ```sh
 apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin,ben,asm,pan,guj,ori,tam,tel,kan,mal,sin,chr} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-beng fonts-beng-extra fonts-lohit-beng-bengali hunspell-bn fonts-guru fonts-guru-extra fonts-lohit-guru fonts-gujr-extra fonts-lohit-gujr fonts-samyak-gujr hunspell-gu fonts-orya fonts-orya-extra fonts-lohit-orya fonts-samyak-orya fonts-lohit-taml fonts-samyak-taml fonts-lohit-telu fonts-telu-extra fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo fonts-lohit-knda fonts-knda fonts-lohit-mlym fonts-mlym hunspell-ml fonts-lklug-sinhala hunspell-si fonts-lg-aboriginal fonts-ancient-scripts fonts-sil-tagmukay
-tools/get_trusted.sh anek-odia oriya baloo-bhaina-2 oriya hind-madurai tamil mukta-malar tamil catamaran tamil baloo-thambi-2 tamil noto-sans-telugu telugu noto-serif-telugu telugu hind-guntur telugu mandali telugu anek-telugu telugu baloo-tammudu-2 telugu noto-sans-kannada kannada noto-serif-kannada kannada baloo-tamma-2 kannada anek-kannada kannada noto-sans-malayalam malayalam noto-serif-malayalam malayalam manjari malayalam baloo-chettan-2 malayalam anek-malayalam malayalam noto-sans-sinhala sinhala noto-serif-sinhala sinhala abhaya-libre sinhala noto-sans-cherokee cherokee noto-sans-lisu lisu noto-sans-osage osage noto-sans-deseret deseret noto-sans-shavian shavian noto-sans-ol-chiki ol-chiki noto-sans-tifinagh tifinagh      # fonts that are not packages, for checking only
+tools/get_trusted.sh anek-odia oriya baloo-bhaina-2 oriya hind-madurai tamil mukta-malar tamil catamaran tamil baloo-thambi-2 tamil noto-sans-telugu telugu noto-serif-telugu telugu hind-guntur telugu mandali telugu anek-telugu telugu baloo-tammudu-2 telugu noto-sans-kannada kannada noto-serif-kannada kannada baloo-tamma-2 kannada anek-kannada kannada noto-sans-malayalam malayalam noto-serif-malayalam malayalam manjari malayalam baloo-chettan-2 malayalam anek-malayalam malayalam noto-sans-sinhala sinhala noto-serif-sinhala sinhala abhaya-libre sinhala noto-sans-cherokee cherokee noto-sans-lisu lisu noto-sans-osage osage noto-sans-deseret deseret noto-sans-shavian shavian noto-sans-ol-chiki ol-chiki noto-sans-tifinagh tifinagh noto-sans-osmanya osmanya noto-sans-sora-sompeng sora-sompeng noto-sans-mro mro noto-sans-wancho wancho noto-serif-toto toto noto-sans-bassa-vah bassa-vah noto-sans-nag-mundari nag-mundari noto-sans-elbasan elbasan noto-sans-warang-citi warang-citi noto-sans-sunuwar sunuwar noto-sans-pau-cin-hau pau-cin-hau      # fonts that are not packages, for checking only
 python3 tools/build_script.py hebrew         # preview font in build/scripts/
 python3 tools/qa_script.py hebrew            # checks 1 to 4 (--only 2 for one of them)
 python3 tools/qa_describe.py arabic          # the font against docs/scripts/arabic.txt (--trusted tests the file on trusted fonts)
@@ -38,7 +38,7 @@ its description file and the settings for the checks (`QA`). `python3 tools/make
 
 No text recogniser knows most of these scripts. Check 2 then matches every letter, small and softened, against all letters of the trusted
 fonts, and passes when no more letters look like the wrong one than the trusted fonts show among themselves (1 in 20 with one trusted font).
-Font Bakery also reports `descent` for Deseret and Ol Chiki, which have nothing below the line; that goes away inside the main fonts.
+Font Bakery also reports `descent` for scripts that have nothing below the line, such as Deseret and Wancho; that goes away inside the main fonts.
 Several have only one or two published fonts, so their shapes rest on less evidence than the big scripts.
 
 All of these are **for review**:
@@ -52,6 +52,17 @@ All of these are **for review**:
 | Shavian, 2026-12-25 | 48 | matching: 0, 0, 0 (one font) | ExtraBold: 𐑸 and 𐑹 close up |
 | Ol Chiki, 2026-12-25 | 48 | matching: 0, 0, 0 (0, 0, 0) | ExtraBold: 8 letters close up, ᱫ most |
 | Tifinagh, 2026-12-25 | 59, with the Tuareg letters | matching: 295, 277, 281 (402, 384, 393) | ExtraBold: the two rings of ⵓ touch. The joined pairs of Tuareg writing are not in the preview yet |
+| Osmanya, 2026-12-25 | 40 | matching: 125, 75, 100 (150, 138, 125) | ExtraBold: 𐒁, 𐒋 and 𐒎 are dense |
+| Sora Sompeng, 2026-12-25 | 35 | matching: 29, 29, 29 (one font) | ExtraBold: small rings close up in 5 letters. 𑃶 and 𑃹 look alike |
+| Mro, 2026-12-25 | 43 | matching: 24, 24, 24 (0, 0, 0) | 𖩀 is matched with 𖩉. ExtraBold: 𖩞 closes up |
+| Wancho, 2026-12-25 | 59, with four tones | matching: 18, 18, 18 (one font) | ExtraBold: 5 forms differ from the description. Letters that differ only by a dot are close at small sizes |
+| Toto, 2026-12-25 | 31, with the rising tone | matching: 33, 33, 33 (one font) | None found |
+| Bassa Vah, 2026-12-25 | 36, with five tones | matching: 0, 0, 0 (0, 0, 0) | ExtraBold: some tone marks touch the vowel they stand in (𖫨, 𖫫, 𖫭) |
+| Nag Mundari, 2026-12-25 | 42, with four marks | matching: 0, 0, 0 (one font) | ExtraBold: 1 form closes up |
+| Elbasan, 2026-12-25 | 40 | matching: 0, 0, 0 (0, 0, 0) | None found. Historic script, so scholars rather than native readers |
+| Warang Citi, 2026-12-25 | 84, both cases | matching: 0, 12, 0 (0, 0, 0) | The sacred sign om is simpler than in print. ExtraBold: 6 forms close up |
+| Sunuwar, 2026-12-25 | 44 | matching: 0, 0, 0 (one font) | ExtraBold: 1 form closes up |
+| Pau Cin Hau, 2026-12-25 | 57, with 20 tone signs | matching: 0, 0, 0 (0, 0, 0) | None found |
 
 ## Zoomed in: still to do
 The zoom check came with Thai. Run on the earlier scripts (2026-12-25) it marks 8 drawings in Hebrew, 14 in Armenian, 32 in Georgian,

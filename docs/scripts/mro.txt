@@ -1,0 +1,56 @@
+MRO: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Mro letters stand on the line and are as tall as capitals. Many are plain strokes with square corners, so which side is open is what tells them apart.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+16A40 | 𖩀 | letter | none | normal | no | 1 | like Latin C facing left
+U+16A41 | 𖩁 | letter | none | normal | no | 1 | like Latin L facing left
+U+16A42 | 𖩂 | letter | none | normal | no | 1 | like Latin L
+U+16A43 | 𖩃 | letter | middle/top middle | normal | no | 1 | like the digit 9 with a straight stem
+U+16A44 | 𖩄 | letter | none | normal | no | 1 | like Latin T upside down
+U+16A45 | 𖩅 | letter | none | normal | no | 1 | like Latin V upside down
+U+16A46 | 𖩆 | letter | none | normal | no | 1 | a C at the top with a stem that drops from the end of its lower side
+U+16A47 | 𖩇 | letter | none | normal | no | 1 | a square bracket, open at the right
+U+16A48 | 𖩈 | letter | none | normal | no | 1 | a bar at the top with a stem at its right end
+U+16A49 | 𖩉 | letter | none | normal | no | 1 | a square bracket, open at the left
+U+16A4A | 𖩊 | letter | none | normal | no | 1 | a tall stem, a slanting line up from its foot, and a short stem at the right
+U+16A4B | 𖩋 | letter | none | normal | no | 1 | like Latin T
+U+16A4C | 𖩌 | letter | none | normal | no | 1 | a stem with a bar to the right at its middle
+U+16A4D | 𖩍 | letter | none | normal | no | 1 | like Latin V
+U+16A4E | 𖩎 | letter | none | normal | no | 1 | a C at the foot with a short stem that rises from its upper end
+U+16A4F | 𖩏 | letter | none | normal | no | 5 | a cross with a dot in each corner
+U+16A50 | 𖩐 | letter | none | normal | no | 1 | like Latin P with a gap at the left
+U+16A51 | 𖩑 | letter | bottom/middle middle | normal | no | 2 | a ring at the foot with a slanting line up to the left, and a cup with a short upright at the upper right
+U+16A52 | 𖩒 | letter | middle/top left/middle, bottom left/middle | normal | no | 1 | a ring at the top whose right side sweeps down into a loop at the left, then runs along the foot to the right
+U+16A53 | 𖩓 | letter | middle/top left/middle | normal | no | 1 | a tall arch whose left side curls round into a loop
+U+16A54 | 𖩔 | letter | bottom/middle middle | normal | no | 1 | a bar at the top on a stem with a round bowl at its left
+U+16A55 | 𖩕 | letter | none | normal | no | 1 | a tall stem with a c at its left, joined at the middle
+U+16A56 | 𖩖 | letter | none | normal | no | 1 | a tall stem with a wavy arm at its left that rises and curls over
+U+16A57 | 𖩗 | letter | none | normal | no | 1 | like Latin C
+U+16A58 | 𖩘 | letter | none | normal | no | 1 | like Latin h with square corners
+U+16A59 | 𖩙 | letter | none | normal | no | 1 | an upright line
+U+16A5A | 𖩚 | letter | none | normal | no | 1 | a tall stem with a short slanting line that rises from its foot to the left
+U+16A5B | 𖩛 | letter | none | normal | no | 2 | a cup with a dot inside, its right side a tall stem
+U+16A5C | 𖩜 | letter | bottom/middle middle | normal | no | 1 | a cup at the top and a ring at the foot, joined by a stem at the right
+U+16A5D | 𖩝 | letter | bottom/middle middle | normal | no | 1 | like Latin d
+U+16A5E | 𖩞 | letter | none | normal | no | 2 | a C with a hook inside whose end rises, turns over and comes down as a tall stem at the right
+U+16A60 | 𖩠 | letter | middle middle | normal | no | 1 | the digit 0: a tall ring
+U+16A61 | 𖩡 | letter | middle left/middle | normal | no | 1 | the digit 1: a round stroke that curls into a small loop, on a stem with a foot
+U+16A62 | 𖩢 | letter | bottom/middle left/middle | normal | no | 1 | the digit 2: an S that curls into a small loop, on a stem
+U+16A63 | 𖩣 | letter | none | normal | no | 1 | the digit 3: a round stroke that turns back to the left, then a slanting line down to the right
+U+16A64 | 𖩤 | letter | none | normal | no | 1 | the digit 4: a C whose lower end turns into a slanting line down to the left
+U+16A65 | 𖩥 | letter | middle/top middle | normal | no | 1 | the digit 5: like the digit 9
+U+16A66 | 𖩦 | letter | none | normal | no | 1 | the digit 6: a C with a stem that drops from its lower end and swings up at the right
+U+16A67 | 𖩧 | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | the digit 7: two rings side by side on a stem
+U+16A68 | 𖩨 | letter | none | normal | no | 1 | the digit 8: a small C at the upper right whose lower end sweeps down into a bigger one at the left
+U+16A69 | 𖩩 | letter | none | normal | no | 1 | the digit 9: a small C at the upper left on a wide curve that rises to the upper right
+U+16A6E | 𖩮 | letter | none | normal | no | 2 | a dot and a short slanting line on the line: punctuation, the end of a sentence
+U+16A6F | 𖩯 | letter | none | normal | no | 3 | a dot and two short slanting lines on the line: punctuation, the end of a section
