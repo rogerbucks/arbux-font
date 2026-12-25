@@ -91,9 +91,9 @@ def check_joined(script, path, wght=None, opsz=16):
     return out, seen
 
 
-REF = {"thai": "\u0e01", "lao": "\u0e97", "hindi": "\u0928", "bengali": "\u09a8", "punjabi": "\u0a38", "gujarati": "\u0aa8"}      # the letter that sets the normal height
-DOT_BELOW = "\u093c\u09bc\u0a3c\u0abc"
-CARRIER = {"thai": "\u0e01", "lao": "\u0e94", "hindi": "\u0928", "bengali": "\u09a8", "punjabi": "\u0a38", "gujarati": "\u0aa8"}
+REF = {"thai": "\u0e01", "lao": "\u0e97", "hindi": "\u0928", "bengali": "\u09a8", "punjabi": "\u0a38", "gujarati": "\u0aa8", "odia": "\u0b28"}      # the letter that sets the normal height
+DOT_BELOW = "\u093c\u09bc\u0a3c\u0abc\u0b3c"
+CARRIER = {"thai": "\u0e01", "lao": "\u0e94", "hindi": "\u0928", "bengali": "\u09a8", "punjabi": "\u0a38", "gujarati": "\u0aa8", "odia": "\u0b28"}
 
 
 def ink(face, run, k, pad=8):
@@ -223,7 +223,7 @@ def check_hanging(script, path, wght=None, opsz=16):
                 say(f"{len(found)} loops, wanted {loops}")
         if str(n) not in parts.split("/"):
             say(f"{n} parts, wanted {parts}")
-    virama = {f.hb.get_nominal_glyph(ord(c)) for c in "\u094d\u09cd\u0a4d\u0acd" if ord(c) in cover}
+    virama = {f.hb.get_nominal_glyph(ord(c)) for c in "\u094d\u09cd\u0a4d\u0acd\u0b4d" if ord(c) in cover}
     for t, parts, head, wider, what in joined:
         say = lambda x: out.append((ord(t[0]), what, t, x)); run, w = f.shape(t); got = ink(f, run, k)
         if got is None or any(g == 0 for g, *_ in run):
@@ -243,6 +243,7 @@ TLWG = [qa.FREE + f"tlwg/{n}.ttf" for n in ("Loma", "Waree", "Garuda", "Norasi",
 TRUSTED = {"thai": [qa.FREE + "noto/NotoLoopedThai-Regular.ttf", *TLWG], "lao": [qa.FREE + "noto/NotoLoopedLao-Regular.ttf", qa.FREE + "lao/Phetsarath_OT.ttf"],
            "bengali": [qa.FREE + p for p in ("noto/NotoSansBengali-Regular.ttf", "lohit-bengali/Lohit-Bengali.ttf", "freefont/FreeSans.ttf", "noto/NotoSerifBengali-Regular.ttf", "fonts-beng-extra/Mukti.ttf", "fonts-beng-extra/LikhanNormal.ttf")],
            "gujarati": [qa.FREE + p for p in ("noto/NotoSansGujarati-Regular.ttf", "lohit-gujarati/Lohit-Gujarati.ttf", "noto/NotoSerifGujarati-Regular.ttf", "fonts-gujr-extra/Rekha.ttf", "samyak-fonts/Samyak-Gujarati.ttf")],
+           "odia": [qa.FREE + p for p in ("noto/NotoSansOriya-Regular.ttf", "lohit-oriya/Lohit-Odia.ttf", "samyak-fonts/Samyak-Oriya.ttf", "fonts-orya-extra/utkal.ttf")],
            "punjabi": [qa.FREE + p for p in ("noto/NotoSansGurmukhi-Regular.ttf", "lohit-punjabi/Lohit-Gurmukhi.ttf", "fonts-guru-extra/Saab.ttf", "noto/NotoSerifGurmukhi-Regular.ttf")],
            "hindi": [qa.FREE + p for p in ("noto/NotoSansDevanagari-Regular.ttf", "lohit-devanagari/Lohit-Devanagari.ttf", "freefont/FreeSans.ttf", "noto/NotoSerifDevanagari-Regular.ttf",
                                            "fonts-deva-extra/kalimati.ttf", "fonts-deva-extra/samanata.ttf", "fonts-deva-extra/chandas1-2.ttf")],

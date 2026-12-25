@@ -27,10 +27,22 @@ UNEVEN = "Tap any word that looks uneven, too tight or too loose."
 def span(a, b): return [chr(u) for u in range(a, b + 1)]
 
 
+OD = "ସମସ୍ତ ମନୁଷ୍ୟ ଜନ୍ମକାଳରୁ ସ୍ୱାଧୀନ ଏବଂ ମର୍ଯ୍ୟାଦା ଓ ଅଧିକାରରେ ସମାନ ସେମାନଙ୍କଠାରେ ବୁଦ୍ଧି ଓ ବିବେକ ନିହିତ ଅଛି ଏବଂ ସେମାନଙ୍କୁ ପରସ୍ପର ପ୍ରତି ଭ୍ରାତୃତ୍ୱ ମନୋଭାବରେ ବ୍ୟବହାର କରିବା ଉଚିତ"
 GU = "સવારે અમે નદી કિનારે ફરવા ગયા. બજારમાં તાજાં શાકભાજી અને ફળ વેચાતાં હતાં. વરસાદ પડે તે પહેલાં બાળકો શાળાએથી ઘરે પાછાં આવ્યાં."
 PA = "ਸਵੇਰੇ ਅਸੀਂ ਨਦੀ ਦੇ ਕੰਢੇ ਸੈਰ ਕਰਨ ਗਏ। ਬਾਜ਼ਾਰ ਵਿੱਚ ਤਾਜ਼ੀਆਂ ਸਬਜ਼ੀਆਂ ਅਤੇ ਫਲ ਵਿਕ ਰਹੇ ਸਨ। ਮੀਂਹ ਪੈਣ ਤੋਂ ਪਹਿਲਾਂ ਬੱਚੇ ਸਕੂਲ ਤੋਂ ਘਰ ਮੁੜ ਆਏ।"
 BN = "সকালে নদীর ধারে হাঁটতে হাঁটতে আমরা গল্প করছিলাম। বাজারে তাজা মাছ, সবজি আর ফল বিক্রি হচ্ছিল। বৃষ্টি নামার আগে ছেলেমেয়েরা স্কুল থেকে বাড়ি ফিরল।"
 SCRIPTS = {
+    "odia": dict(name="Odia", lang="or", dir="ltr", own="ଯେଉଁ ଅକ୍ଷର କିମ୍ବା ଶବ୍ଦ ଭୁଲ ଲାଗୁଛି, ତା ଉପରେ ଟିପନ୍ତୁ।", version="1", parts=[
+        ("letters", "The letters", SHAPE, "big", list("ଅଆଇଈଉଊଋଏଐଓଔକଖଗଘଙଚଛଜଝଞଟଠଡଢଣତଥଦଧନପଫବଭମଯରଲଳଶଷସହୱ") + ["ଡ଼", "ଢ଼", "ୟ", "କ୍ଷ", "ଜ୍ଞ"]),
+        ("vowels", "Vowel signs and other signs", SHAPE, "mid", ["କ" + c for c in "ାିୀୁୂୃେୈୋୌଂଃଁ"] + ["କ୍", "ର୍କ", "ଧି", "ଖି", "ଥି", "ଯି", "ୱା", "।", "୰"]),
+        ("bold", "The letters in bold", BOLD, "big bold", list("ଅଆଇଈଉଊଋଏଐଓଔକଖଗଘଙଚଛଜଝଞଟଠଡଢଣତଥଦଧନପଫବଭମଯରଲଳଶଷସହୱ") + ["ଡ଼", "ଢ଼", "ୟ", "କ୍ଷ", "ଜ୍ଞ"]),
+        ("alike", "Letters that are easy to mix up", ALIKE, "mid", ["କ ଜ ଳ", "ଚ ର ଋ", "ଡ ଢ ତ", "ଉ ଊ", "ଇ ଈ ଭ", "ଲ ଳ", "ଦ ବ ୱ", "ଯ ୟ ପ", "ଷ ପ ଫ", "ଗ ଖ ଘ", "ଶ ଣ", "ଅ ଥ ଧ", "ନ ମ", "ଟ ଗ", "ଏ ଐ", "ଓ ଔ", "ଠ ୦", "୨ ୬ ୭"]),
+        ("joined", "Joined letters", "Are these the forms you expect? Tap any that look wrong or old-fashioned.", "mid", "କ୍ଷ ଜ୍ଞ ଙ୍କ ଙ୍ଖ ଙ୍ଗ ଙ୍ଘ ଞ୍ଚ ଞ୍ଛ ଞ୍ଜ ଞ୍ଝ ଣ୍ଟ ଣ୍ଠ ଣ୍ଡ ଣ୍ଢ ନ୍ତ ନ୍ଥ ନ୍ଦ ନ୍ଧ ନ୍ନ ନ୍ମ ମ୍ପ ମ୍ଫ ମ୍ବ ମ୍ଭ ମ୍ମ କ୍ତ ତ୍ତ ତ୍ଥ ତ୍ମ ତ୍ନ ତ୍ସ ଦ୍ଦ ଦ୍ଧ ଦ୍ଭ ଦ୍ୱ ବ୍ଦ ବ୍ବ ଚ୍ଚ ଚ୍ଛ ଜ୍ଜ ଟ୍ଟ ଷ୍ଟ ଷ୍ଠ ଷ୍ଣ ସ୍ତ ସ୍ଥ ସ୍କ ସ୍ପ ଶ୍ଚ ହ୍ନ ହ୍ମ ଲ୍ଲ ପ୍ତ କ୍ର ତ୍ର ଦ୍ର ପ୍ର ଶ୍ର ସ୍ତ୍ର କ୍ୟ ଦ୍ୟ ର୍ମ".split()),
+        ("text", "Normal reading size", UNEVEN, "text", OD.split()),
+        ("small", "Small text", "Tap any word that is hard to read.", "small", OD.split()),
+        ("points", "Signs above and below", "Tap a word if a sign is missing, misplaced or touching.", "points", "ଓଡ଼ିଶା ଧର୍ମ ସୂର୍ଯ୍ୟ ବିଦ୍ୟାର୍ଥୀ ହିନ୍ଦୁସ୍ଥାନ ପ୍ରକୃତି କୃଷ୍ଣ କ୍ରୁଦ୍ଧ ମୈତ୍ରୀ କୌଣସି ପାଞ୍ଚ ଆଁ ଶକ୍ତି ବୁଦ୍ଧି ସ୍ତ୍ରୀ ବସ୍ତୁ ବନ୍ଧୁ ସ୍ପୃହା".split()),
+        ("mixed", "Beside English and numbers", "Does the Odia look the same size and weight as the English?", "text", ["ଭୁବନେଶ୍ୱର", "Bhubaneswar", "ଓଡ଼ିଶା", "Odisha", "2026", "୦୧୨୩୪୫୬୭୮୯", "ବହି", "Book", "ପାଣି", "Water"]),
+    ]),
     "gujarati": dict(name="Gujarati", lang="gu", dir="ltr", own="જે અક્ષર કે શબ્દ ખોટો લાગે તેના પર દબાવો.", version="1", parts=[
         ("letters", "The letters", SHAPE, "big", list("અઆઇઈઉઊઋએઐઓઔકખગઘઙચછજઝઞટઠડઢણતથદધનપફબભમયરલળવશષસહ") + ["ક્ષ", "જ્ઞ"]),
         ("vowels", "Vowel signs and other signs", SHAPE, "mid", ["ક" + c for c in "ાિીુૂૃેૈોૌૅૉંઃ"] + ["ક્", "ર્ક", "રુ", "રૂ", "જા", "જી", "હૃ", "દૃ", "ઍ", "ઑ", "ૐ", "૱"]),
