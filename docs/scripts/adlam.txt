@@ -1,0 +1,101 @@
+ADLAM: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Adlam has capitals and small letters, written from right to left. Neighbouring letters join along the line, and some letters change a little when they do.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1E900 | 𞤀 | letter | none | normal | no | 1 | a deep bowl with a bar at its top, whose right side curls back across the middle
+U+1E901 | 𞤁 | letter | none | normal | no | 1 | like Latin Y turned into a square: two arms that meet at the right over a bar
+U+1E902 | 𞤂 | letter | none | normal | no | 1 | an arch whose right leg bends to the left at its foot, joined by a slanting stroke to a stem at its right
+U+1E903 | 𞤃 | letter | none | normal | no | 1 | like Latin S with a flat foot
+U+1E904 | 𞤄 | letter | middle/top middle/right | normal | no | 1 | a stem joined to the bowl of a second stem at its right, whose foot bends to the right
+U+1E905 | 𞤅 | letter | none | normal | no | 1 | two deep cups, the right one closed by a bar at its top
+U+1E906 | 𞤆 | letter | none | normal | no | 1 | a stem with a bar at its foot, and a long curve from its top that swings to the right and back
+U+1E907 | 𞤇 | letter | none | normal | no | 1 | like Latin S with a flat top and foot, joined to a short stem at its right
+U+1E908 | 𞤈 | letter | none | normal | no | 1 | a cup whose left side runs down to a bar at the foot
+U+1E909 | 𞤉 | letter | middle/top left/middle, bottom middle/right | normal | no | 1 | like a round Latin B with a small loop at its foot
+U+1E90A | 𞤊 | letter | none | normal | yes | 1 | a stem with a bar at its top, and an arch to its right that runs below the line
+U+1E90B | 𞤋 | letter | none | normal | no | 1 | like Latin U
+U+1E90C | 𞤌 | letter | none | normal | no | 1 | like Latin C with a flat foot; joined to the letter before, its right side closes with a stem
+U+1E90D | 𞤍 | letter | bottom/middle middle | normal | no | 1 | a round bowl between two stems, with a bar at the top right
+U+1E90E | 𞤎 | letter | none | normal | no | 1 | like a low Latin C with a flat foot and a flag that rises to the left from its top
+U+1E90F | 𞤏 | letter | none | normal | no | 1 | a square arch with a short bar inside at the left
+U+1E910 | 𞤐 | letter | none | normal | no | 2 | like the digit 2, with a short upright hanging at its lower right
+U+1E911 | 𞤑 | letter | none | normal | no | 1 | a tall stem that bends to the left at its top, joined by a bar to a shorter stem that bends to the left at its foot
+U+1E912 | 𞤒 | letter | none | normal | no | 1 | like the digit 3 with a flat foot
+U+1E913 | 𞤓 | letter | bottom/middle middle | normal | no | 1 | a wide cup whose left side curls over and inside, joined by a slanting stroke to its right side
+U+1E914 | 𞤔 | letter | none | normal | yes/no | 1 | two arches side by side, the middle leg bending to the left at its foot
+U+1E915 | 𞤕 | letter | none | normal | no | 1 | a stem that bends to the left at its top, with two curves at its left like the digit 5
+U+1E916 | 𞤖 | letter | none | normal | no | 1 | like the digit 5 without its top bar
+U+1E917 | 𞤗 | letter | middle/top left/middle | normal | no | 1 | a loop at the top left of a stem that bends to the left at its foot, joined to a second stem at the right
+U+1E918 | 𞤘 | letter | none | normal | no | 1 | like the digit 3 with a short upright at its upper left
+U+1E919 | 𞤙 | letter | none | normal | yes/no | 1 | like Latin S over a small bowl, whose right end runs down through the line
+U+1E91A | 𞤚 | letter | none | normal | no | 1 | two arches, the middle leg bending to the right at its foot under the right arch
+U+1E91B | 𞤛 | letter | top middle/right | normal | no | 1 | like the digit 2 crossed by a stem that bends to the right at its foot
+U+1E91C | 𞤜 | letter | none | normal | no | 1 | a square arch with a short bar inside at the right
+U+1E91D | 𞤝 | letter | none | normal | no | 1 | like Latin F joined to a small cross with a bar at its foot
+U+1E91E | 𞤞 | letter | none | normal | no | 1 | like the digit 2 with a short stem at its left, joined to it by a bar
+U+1E91F | 𞤟 | letter | none | normal | no | 1 | an arch joined by a bar to a stem at its right that bends to the left at its foot
+U+1E920 | 𞤠 | letter | none | normal | no | 1 | like Latin P with an open bowl and a bar at its foot
+U+1E921 | 𞤡 | letter | none | normal | no | 1 | a deep cup joined by a bar to a stem at its right that bends to the left at its top
+U+1E922 | 𞤢 | letter | none | normal | no | 1 | the small letter alif: a bowl with a tall left side, whose right side curls back at the top
+U+1E923 | 𞤣 | letter | none | normal | no | 1 | the small letter daali: the capital's shape, smaller
+U+1E924 | 𞤤 | letter | none | normal | no | 1 | the small letter laam: an arch whose right leg bends to the left at its foot, like a square C turned round
+U+1E925 | 𞤥 | letter | middle/top middle | normal | no | 1 | the small letter miim: a loop at the top of a stem that bends to the left at its foot
+U+1E926 | 𞤦 | letter | none | normal | no | 1 | the small letter ba: a tall stem with a bar at its foot, joined to a round bowl that curls in
+U+1E927 | 𞤧 | letter | none | normal | no | 1 | the small letter sinnyiiyhe: two cups, like Latin w, with a taller left side
+U+1E928 | 𞤨 | letter | none | normal | no | 1 | the small letter pe: the capital's shape, smaller
+U+1E929 | 𞤩 | letter | none | normal | no | 1 | the small letter bhe: a small bowl on a stem that bends to the left at its foot, with a long flag up to the right
+U+1E92A | 𞤪 | letter | none | normal | no | 1 | the small letter ra: a cup whose taller left side runs down to a bar at the foot
+U+1E92B | 𞤫 | letter | none | normal | yes/no | 1 | the small letter e: a stem with an arch that bends back into a small loop at its foot
+U+1E92C | 𞤬 | letter | none | normal | yes | 1 | the small letter fa: a stem that runs below the line, with a bar at its top and a small bowl at its right
+U+1E92D | 𞤭 | letter | none | normal | no | 1 | the small letter i: like Latin u without its stem
+U+1E92E | 𞤮 | letter | none | normal | no | 1 | the small letter o: like Latin c with a flat foot; joined to the letter before, it closes into a ring with a tail
+U+1E92F | 𞤯 | letter | bottom/middle middle | normal | no | 1 | the small letter dha: a round bowl between two stems, the right one taller
+U+1E930 | 𞤰 | letter | none | normal | no | 1 | the small letter yhe: like Latin c with a flat foot and a wavy bar at its top
+U+1E931 | 𞤱 | letter | none | normal | no | 1 | the small letter waw: an arch with a short bar inside at the left
+U+1E932 | 𞤲 | letter | none | normal | no | 1 | the small letter nun: like the digit 2
+U+1E933 | 𞤳 | letter | none | normal | no | 1 | the small letter kaf: the capital's shape, smaller
+U+1E934 | 𞤴 | letter | none | normal | no | 1 | the small letter ya: like the digit 3 with a flat top and foot
+U+1E935 | 𞤵 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | the small letter tu: a wide cup whose left side curls over and inside, joined to its right side
+U+1E936 | 𞤶 | letter | none | normal | yes | 1 | the small letter nha: two arches, like Latin m, the last leg running below the line
+U+1E937 | 𞤷 | letter | none | normal | yes | 1 | the small letter va: two long curves that cross at the top, like a ribbon
+U+1E938 | 𞤸 | letter | none | normal | no | 1 | the small letter kha: like the digit 5 without its top bar
+U+1E939 | 𞤹 | letter | middle/top left/middle | normal | no | 1 | the small letter gbe: a small loop joined to a tall stem at its right
+U+1E93A | 𞤺 | letter | none | normal | no | 1 | the small letter zal: like the digit 3 with a taller upright at its left
+U+1E93B | 𞤻 | letter | none | normal | yes/no | 1 | the small letter kpo: the capital's shape, smaller
+U+1E93C | 𞤼 | letter | none | normal | yes | 1 | the small letter sha: two arches, the left leg running below the line and the middle one bending to the right
+U+1E93D | 𞤽 | letter | middle/top middle/right | normal | yes/no | 1 | the small letter jim: the capital's shape, smaller
+U+1E93E | 𞤾 | letter | none | normal | no | 1 | the small letter gemination of waw: an arch with a short bar inside at the right
+U+1E93F | 𞤿 | letter | none | normal | no | 1 | the small letter ng: the capital's shape, smaller
+U+1E940 | 𞥀 | letter | none | normal | no | 1 | the small letter: a stem with a bar at its foot, and a bowl whose top rises to the left
+U+1E941 | 𞥁 | letter | none | normal | no | 1 | the small letter: two arches whose middle leg stands on a bar
+U+1E942 | 𞥂 | letter | none | normal | no | 1 | the small letter: like Latin p with an open bowl and a bar at its foot
+U+1E943 | 𞥃 | letter | none | normal | no | 1 | the small letter: a cup joined by a bar to a stem at its right
+U+1E944 | ◌𞥄 | above | 0 | small | no | 1 | the sign for a long alif: a bar above that turns down, with a tick up to the right
+U+1E945 | ◌𞥅 | above | 0 | small | no | 1 | the sign for a long vowel: a small hook above that opens to the right
+U+1E946 | ◌𞥆 | above | 0 | small | no | 1 | the sign for a doubled consonant: a bar above with turned ends
+U+1E947 | ◌𞥇 | above | 0 | small | no | 1 | the hamza: a small curl above
+U+1E948 | ◌𞥈 | above | 0 | small | no | 1 | a sign for foreign sounds: a small V above
+U+1E949 | ◌𞥉 | above | 0 | small | no | 2 | a sign for foreign sounds, doubled: a small V above with one more stroke
+U+1E94A | ◌𞥊 | above | 0 | small | no | 1 | the nukta: a dot above
+U+1E94B | 𞥋 | letter | none | normal | no | 1 | a short upright high up: it marks a nasal sound
+U+1E950 | 𞥐 | letter | none | normal | no | 1 | a tall ring open at the left: the digit zero
+U+1E951 | 𞥑 | letter | none | normal | no | 1 | an upright: the digit one
+U+1E952 | 𞥒 | letter | none | normal | no | 1 | a stem with a flag that falls to the left from its top: the digit two
+U+1E953 | 𞥓 | letter | none | normal | no | 1 | a cup on top of a curve that opens to the right: the digit three
+U+1E954 | 𞥔 | letter | none | normal | no | 1 | a stem that swings to the left into a flat foot, with an arm up to the right: the digit four
+U+1E955 | 𞥕 | letter | middle/top middle | normal | no | 1 | a diamond with a hook below it: the digit five
+U+1E956 | 𞥖 | letter | none | normal | yes | 1 | a hook over a curl, with a leg at the right that runs below the line: the digit six
+U+1E957 | 𞥗 | letter | middle/top middle | normal | no | 1 | a loop at the top whose ends cross and spread like legs: the digit seven
+U+1E958 | 𞥘 | letter | bottom/middle middle | normal | no | 1 | a loop at the foot whose ends cross and spread like horns: the digit eight
+U+1E959 | 𞥙 | letter | middle/top middle | normal | no | 1 | like the digit 9 with an open bowl: the digit nine
+U+1E95E | 𞥞 | letter | none | normal | yes | 3 | two uprights that bend to the left over a slanting tail, with a dot: the exclamation mark that opens a sentence
+U+1E95F | 𞥟 | letter | none | normal | yes | 1 | a bowl under a bent roof, with a slanting tail: the question mark that opens a sentence

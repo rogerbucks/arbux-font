@@ -1,0 +1,63 @@
+THAANA: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Thaana letters are long strokes that rise to the right, on small-letter height. Every letter carries a vowel sign above or below it, or the ring that means no vowel.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+0780 | ހ | letter | none | normal | no | 1 | one long stroke that rises to the right
+U+0781 | ށ | letter | none | normal | yes | 1 | a long rising stroke whose head is a drop, with a cup to its right
+U+0782 | ނ | letter | none | normal | yes | 1 | a long rising stroke whose head is a drop, with two cups to its right
+U+0783 | ރ | letter | none | normal/tall | yes | 1 | a long rising stroke crossed by a falling one near its head
+U+0784 | ބ | letter | middle/top middle/right, middle left/middle | normal | no | 1 | a wide double loop, like an eye with a slanting line inside
+U+0785 | ޅ | letter | none | normal/tall | yes/no | 1 | a long rising stroke with a hook on its back
+U+0786 | ކ | letter | none | normal | no | 1 | two strokes from one foot, a short one up and a long one up to the right
+U+0787 | އ | letter | none | normal | no | 1 | a long rising stroke that turns down at its top, like a tent
+U+0788 | ވ | letter | middle/top middle | normal/tall | yes | 1 | a long rising stroke that ends in a loop
+U+0789 | މ | letter | none | normal | no | 1 | a flat top that turns back into a long falling stroke to the left
+U+078A | ފ | letter | none | tall | yes | 1 | a zigzag of three short teeth that ends in a long stroke down to the left
+U+078B | ދ | letter | none | normal/tall | yes | 1 | a long rising stroke whose head is a drop, with a tall hook to its right
+U+078C | ތ | letter | middle/top middle/right | normal | yes | 1 | a double bend that ends in a loop at the top right
+U+078D | ލ | letter | none | normal/tall | yes | 1 | a long rising stroke with a sharp double turn at its top
+U+078E | ގ | letter | none | normal | yes/no | 1 | a double bend, like a leaning letter S
+U+078F | ޏ | letter | none | normal | yes | 1 | a deep bowl below the line, with two cups at its top right
+U+0790 | ސ | letter | none | normal/tall | no | 1 | a very wide shallow bowl whose left end is a drop with a short tail
+U+0791 | ޑ | letter | none | normal | yes | 1 | a zigzag with a bowl at its foot
+U+0792 | ޒ | letter | none | normal | yes | 1 | a deep bowl below the line whose long arm is crossed near the top
+U+0793 | ޓ | letter | middle/top middle/right, middle/top left/middle | normal | yes | 1 | a deep bowl below the line with a wide double loop at its top
+U+0794 | ޔ | letter | none | normal | yes | 1 | a long rising stroke whose head is a drop, with a bar to the right that turns down
+U+0795 | ޕ | letter | none | tall | yes | 2 | a zigzag of three short teeth that ends in a long stroke down to the left, with a dot below
+U+0796 | ޖ | letter | none | tall | yes | 1 | a deep bowl below the line, with a tall hook at its top right
+U+0797 | ޗ | letter | middle/top middle/right | tall | yes | 1 | a long stroke that bends at its foot, with a ring below its upper half
+U+0798 | ޘ | letter | middle/top middle/right | tall | yes | 4 | a double bend that ends in a loop at the top right, with three dots above
+U+0799 | ޙ | letter | none | normal | no | 2 | one long stroke that rises to the right, with a dot below it
+U+079A | ޚ | letter | none | normal/tall | no | 2 | one long stroke that rises to the right, with a dot above it
+U+079B | ޛ | letter | none | tall | yes | 2 | a long rising stroke whose head is a drop, with a tall hook to its right and a dot above
+U+079C | ޜ | letter | none | normal/tall | yes | 2 | a long rising stroke crossed by a falling one near its head, with a dot above
+U+079D | ޝ | letter | none | tall | no | 4 | a very wide shallow bowl whose left end is a drop with a short tail, with three dots above
+U+079E | ޞ | letter | none | normal/tall | no | 2 | a very wide shallow bowl whose left end is a drop with a short tail, with a dot below
+U+079F | ޟ | letter | none | normal/tall | no | 2 | a very wide shallow bowl whose left end is a drop with a short tail, with a dot above
+U+07A0 | ޠ | letter | middle/top middle/right | normal | yes | 2 | a double bend that ends in a loop at the top right, with a dot below
+U+07A1 | ޡ | letter | middle/top middle/right | normal/tall | yes | 2 | a double bend that ends in a loop at the top right, with a dot above
+U+07A2 | ޢ | letter | none | normal | yes/no | 2 | a long rising stroke that turns down at its top, like a tent, with a dot below
+U+07A3 | ޣ | letter | none | normal/tall | no | 2 | a long rising stroke that turns down at its top, like a tent, with a dot above
+U+07A4 | ޤ | letter | none | tall | yes/no | 3 | a double bend, like a leaning letter S, with two dots above
+U+07A5 | ޥ | letter | middle/top middle | tall | yes | 2 | a long rising stroke that ends in a loop, with a dot above
+U+07A6 | ◌ަ | above | 0 | small | no | 1 | the vowel a: a short rising stroke above
+U+07A7 | ◌ާ | above | 0 | small | no | 2 | the long vowel aa: two short rising strokes above
+U+07A8 | ◌ި | below | 0 | small | yes | 1 | the vowel i: a short rising stroke below
+U+07A9 | ◌ީ | below | 0 | small | yes | 2 | the long vowel ee: two short rising strokes below
+U+07AA | ◌ު | above | 0 | small | no | 1 | the vowel u: a small hook above that points right
+U+07AB | ◌ޫ | above | 0 | small | no | 2 | the long vowel oo: two small hooks above that point right
+U+07AC | ◌ެ | above | 0 | small | no | 1 | the vowel e: a small hook above that points left
+U+07AD | ◌ޭ | above | 0 | small | no | 2 | the long vowel ey: two small hooks above that point left
+U+07AE | ◌ޮ | above | 0 | small | no | 1 | the vowel o: two small hooks above that cross
+U+07AF | ◌ޯ | above | 0 | small | no | 1 | the long vowel oa: a larger hook above that opens to the right
+U+07B0 | ◌ް | above | 1 | small | no | 1 | the sign for no vowel: a ring above
+U+07B1 | ޱ | letter | middle/top middle | normal | yes | 1 | a loop on a long bend that ends in a bowl below the line

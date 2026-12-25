@@ -27,9 +27,9 @@ FLAT_BENDS = {f"script_{s}" for s in ("hebrew", "armenian", "georgian", "korean"
 TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang", "arabic": "arab", "thai": "thai", "lao": "lao ", "hindi": "dev2", "bengali": "bng2", "punjabi": "gur2", "gujarati": "gjr2", "odia": "ory2", "tamil": "tml2", "telugu": "tel2", "kannada": "knd2", "malayalam": "mlm2", "sinhala": "sinh", "cherokee": "cher",
         "lisu": "lisu", "osage": "osge", "deseret": "dsrt", "shavian": "shaw", "olchiki": "olck", "tifinagh": "tfng",
         "osmanya": "osma", "sorasompeng": "sora", "mro": "mroo", "wancho": "wcho",
-        "toto": "toto", "bassavah": "bass", "nagmundari": "nagm", "elbasan": "elba", "warangciti": "wara", "sunuwar": "sunu", "paucinhau": "pauc", "medefaidrin": "medf", "taile": "tale", "kayahli": "kali", "rejang": "rjng", "buginese": "bugi", "tagalog": "tglg", "hanunoo": "hano", "buhid": "buhd", "tagbanwa": "tagb"}
-RTL = {"hebrew", "arabic"}
-NAMES = {"olchiki": "Ol Chiki", "sorasompeng": "Sora Sompeng", "bassavah": "Bassa Vah", "nagmundari": "Nag Mundari", "warangciti": "Warang Citi", "paucinhau": "Pau Cin Hau", "taile": "Tai Le", "kayahli": "Kayah Li"}      # where the script's name is more than one word
+        "toto": "toto", "bassavah": "bass", "nagmundari": "nagm", "elbasan": "elba", "warangciti": "wara", "sunuwar": "sunu", "paucinhau": "pauc", "medefaidrin": "medf", "taile": "tale", "kayahli": "kali", "rejang": "rjng", "buginese": "bugi", "tagalog": "tglg", "hanunoo": "hano", "buhid": "buhd", "tagbanwa": "tagb", "vai": "vaii", "thaana": "thaa", "nko": "nko ", "adlam": "adlm", "rohingya": "rohg"}
+RTL = {"hebrew", "arabic", "thaana", "nko", "adlam", "rohingya"}
+NAMES = {"olchiki": "Ol Chiki", "sorasompeng": "Sora Sompeng", "bassavah": "Bassa Vah", "nagmundari": "Nag Mundari", "warangciti": "Warang Citi", "paucinhau": "Pau Cin Hau", "taile": "Tai Le", "kayahli": "Kayah Li", "nko": "NKo", "rohingya": "Hanifi Rohingya"}      # where the script's name is more than one word
 SPACE = 0.92               # word space in n-widths, as in Arbux Sans
 
 
@@ -127,6 +127,8 @@ def joined_reference(mod, wght):
             if g not in shapes:
                 qq = vs.union(outline(mod, n, st, p, wght, 16)); x0, _, x1, _ = pp.bounds
                 dx = l - x0 if given["xl"] is None else -given["xl"]; shapes[g] = (qq, dx, dx + (x1 + r if given["xr"] is None else given["xr"]))
+    if not shapes:
+        return met, {}
     free = {g: (mod.LETTERS[ns[0]][1](p)[1]) for g, ns in mod.GROUPS.items()}
     return met, gap_kern(shapes, [g for g in shapes if free[g]["xr"] is None], [g for g in shapes if free[g]["xl"] is None], p, mod.KERN_TO)
 

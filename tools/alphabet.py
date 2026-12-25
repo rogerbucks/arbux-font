@@ -12,9 +12,12 @@ stroke. x is 0 at the left edge, in units of K.q (about 0.88 of the height).
     R x y r          a straight line towards this corner, which is rounded off from r before it to r after it (then L or R)
     Z                closes the stroke into a ring
     O x y rx ry      a ring
+    F x y x y ...    a solid shape with straight sides, whose edge is these points
     D x y [r]        a dot (r: size against the normal dot)
     =NAME x y [s]    a letter of Arbux Sans, moved by x, y and scaled by s sideways
     ~NAME |NAME ^NAME   the same letter turned half round, mirrored left to right, or flipped upside down
+    J x y x y        where the next letter joins at the left and the letter before at the right: a bar runs from here to the edge (joining scripts)
+    (r ...) (i ...)  only when the letter joins at the right; only when it does not. (l ...) (n ...): the same for the left
 G at the start: x and y are read off a grid instead, where 1 is the letter's full height with its strokes (a stroke is 0.12 thick, so y runs .06 to .94).
 A number can carry its change in bold: .5+2 is 0.5, and 0.5 + 0.002 per unit of extra stroke. W .8 at the start: dense letters keep 80% of the
 stroke that bold adds. I .15 after G: the letter leans, .15 to the right at its top.
@@ -23,7 +26,7 @@ import cmath, copy, re
 import numpy as np
 import skia
 from glyphs import G
-from skeleton import S, Dot, ring
+from skeleton import S, Dot, Fill, ring
 
 TURN = 0.58                                                 # how square a quarter turn is: 0.55 is a circle
 
@@ -139,6 +142,10 @@ def draw(k, text, ease=1.0):
             if lean:
                 m = skia.Matrix(); m.setAll(1, lean, -lean * k.y(.06), 0, 1, 0, 0, 0, 1); o.p.transform(m)
             out.append(o)
+        elif cmd == "F":
+            v = []
+            while more(): v.append(at(*take(2)))
+            out.append(Fill(v))
         elif cmd == "D":
             x, y = take(2); r = take(1)[0] if more() else 1; out.append(Dot(*at(x, y), k.dot * r))
         elif cmd[0] in "=~|^":
@@ -151,6 +158,20 @@ def draw(k, text, ease=1.0):
             if not isinstance(s, Dot):
                 s.wf = min(s.wf, (k.P.W - (1 - share) * k.up) / k.P.W)
     return out
+
+
+REACH = 0.11                                               # how far a joining bar runs past the ink, in capital heights
+
+
+def joined(k, text, right, left, ease):
+    """A letter that joins at these sides: (its strokes, how many of them are the letter itself, the joined edges at the left and right)."""
+    text = re.sub(r"\(([rinl]) ([^)]*)\)", lambda m: m[2] if {"r": right, "i": not right, "l": left, "n": not left}[m[1]] else "", text)
+    m = re.search(r"J ([-\d.]+) ([-\d.]+)(?: ([-\d.]+) ([-\d.]+))?", text); own = draw(k, text.replace(m[0], ""), ease); n = len(own); g = Grid(k); v = [float(x) for x in m.groups() if x]
+    b = [s.p.computeTightBounds() for s in own if not isinstance(s, Dot)]; room = (REACH + 0.06) * k.P.cap + max(0, 0.18 * k.P.cap - max(r.right() for r in b) + min(r.left() for r in b)) / 2; xl = min(r.left() for r in b) - room if left else None; xr = max(r.right() for r in b) + room if right else None
+    for x, y, to in ((v[0], v[1], xl), (v[-2], v[-1], xr)):
+        if to is not None:
+            s = S(g.x(x), g.y(y)); s.L(to, g.y(y)); s.wf = own[0].wf if not isinstance(own[0], Dot) else 1; own.append(s)
+    return own, n, xl, xr
 
 
 class Mark(K):
@@ -170,23 +191,39 @@ def places(name, P, st, inside=None):
     return dict(right=(right + 2 * gap, 0.5 * P.cap), left=(min([v.x() for v in high] or [left + h]) - h - gap / 2, 0.61 * P.cap), mid=(left + inside[0] * (right - left), inside[1] * P.cap) if inside else (right + 3 * gap, 0.5 * P.cap), top=(mid, max(max(b.bottom() for b in r) + h, P.xh) + gap), bot=(mid, min(min(b.top() for b in r) - h, 0) - gap))
 
 
-def alphabet(module, forms, small=None, words=None, spread=(1.25, 1.18), ease=0.66, depth=0, arms=(), pairs=None, bold=1.0, own=None, marks=None, high=1.0, wide=1.0, inside=None):
+def alphabet(module, forms, small=None, words=None, spread=(1.25, 1.18), ease=0.66, depth=0, arms=(), pairs=None, bold=1.0, own=None, marks=None, high=1.0, wide=1.0, inside=None, always=()):
     """Everything build_script.py needs from a script module, made from {code point: letter in the commands above}.
 
     small: {capital: small letter}, where the small letters are the capitals at a smaller size. high, wide: the letters' height and width, where 1 is a Latin capital. own: {capital: (letter, words)}, small letters with a shape of their own. words: one line for each form, in the same order.
     spread: side space of full-height and small letters. ease: the share of the bold weight kept by small letters. depth: how far below the line
-    a letter counts for its spacing. marks: {code: ("top", "bot", "mid", "left" or "right", drawing, words)}, drawn around x 0 (1 = letter height), y 0 at the letter's edge. inside: {code: (x, y)}, see places(). bold: the share of the bold weight kept by full-height letters. arms: letters that never kern with the next one. pairs: kern(a, b), if not every pair of letters."""
+    a letter counts for its spacing. marks: {code: ("top", "bot", "mid", "left" or "right", drawing, words)}, drawn around x 0 (1 = letter height), y 0 at the letter's edge. inside: {code: (x, y)}, see places(). bold: the share of the bold weight kept by full-height letters. arms: letters that never kern with the next one. pairs: kern(a, b), if not every pair of letters. A letter with J in its drawing joins its neighbours in right-to-left text; always: joining bars that have no free form."""
     small = small or {}; own = own or {}; little = {v: k for k, v in small.items()}; letters = {}
     size = lambda P: P.cap * 0.62 + P.xh * 0.21             # small letters: a little above x-height, so that hooks and bars stay open
     for u, text in forms.items():
         letters[f"uni{u:04X}"] = (u, lambda P, t=text: (draw(K(P, P.cap * high, wide), t, bold), {}))
         if u in small:
             letters[f"uni{small[u]:04X}"] = (small[u], lambda P, t=own.get(u, (text,))[0]: (draw(K(P, size(P)), t, ease), {}))
+    bodies, code = {}, {n: u for n, (u, _) in letters.items()}
+    for u, text in forms.items():
+        for end, (r, l) in dict([("", (False, False)), (".fina", (True, False)), (".medi", (True, True)), (".init", (False, True))]).items() if "J " in text else ():
+            if end and u in always:
+                continue
+            name = f"uni{u:04X}{end}"; r, l = (True, True) if u in always else (r, l); code[name] = u; bodies[name] = lambda P, t=text, r=r, l=l: joined(K(P, P.cap * high, wide), t, r, l, bold)
+
+            def form(P, name=name):
+                st, n, xl, xr = bodies[name](P); return st, dict(places(name, P, st[:n]), xl=xl, xr=xr)
+            letters[name] = (u if not end else None, form)
     signs = {f"uni{u:04X}": (u, side, lambda P, t=text: draw(Mark(P), t, 0.8)) for u, (side, text, _) in (marks or {}).items()}
     module.update(
-        LETTERS=letters, MARKS=signs, COMPOSED={}, SIDES={}, KERNED=[*forms, *little], height=lambda P: P.xh, anchors=lambda name, P, st, given: places(name, P, st, (inside or {}).get(letters[name][0])) if marks else {},
-        zone=lambda name, P: (((-depth * P.cap, P.cap * high), spread[0]) if letters[name][0] not in little else ((-depth * size(P), size(P)), spread[1])),
+        LETTERS=letters, MARKS=signs, COMPOSED={}, SIDES={}, KERNED=[*forms, *little], height=lambda P: P.xh, anchors=lambda name, P, st, given: places(name, P, st, (inside or {}).get(code[name])) if marks else {},
+        zone=lambda name, P: (((-depth * P.cap, P.cap * high), spread[0]) if code[name] not in little else ((-depth * size(P), size(P)), spread[1])),
         kerned=lambda a, b: a not in arms and (pairs(a, b) if pairs else b in little or a not in little))      # no capital follows a small letter
+    if bodies:                                              # letters that join: their forms are chosen by the font as you type
+        plain = {n: f for n, (_, f) in letters.items() if n not in bodies}
+        for n, f in plain.items():
+            letters[n] = (code[n], lambda P, n=n, f=f: (f(P)[0], dict(places(n, P, f(P)[0]), xl=None, xr=None)))
+        module.update(BARE=dict.fromkeys(bodies, ""), WIDE={"-"}, GROUPS={}, KERN_TO=None, kern_group=lambda name: None, bare=lambda name, P: (lambda b: b[0][:b[1]])(bodies[name](P)) if name in bodies else plain[name](P)[0],
+                      FEATURES="".join(f"feature {t} {{\n" + "".join(f" sub {n[:-5]} by {n};\n" for n in bodies if n.endswith("." + t)) + f"}} {t};\n" for t in ("init", "medi", "fina")))
     if marks and words:
         words = words.strip() + "\n" + "\n".join(w for _, _, w in marks.values()); forms = {**forms, **{u: 0 for u in marks}}
     if words:
