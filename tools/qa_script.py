@@ -47,7 +47,15 @@ GUJR = [chr(u) for u in (*range(0xA85, 0xA8C), 0xA8D, 0xA8F, 0xA90, 0xA91, 0xA93
 ORYA = [chr(u) for u in (*range(0xB05, 0xB0C), 0xB0F, 0xB10, 0xB13, 0xB14, *range(0xB15, 0xB29), *range(0xB2A, 0xB31), 0xB32, 0xB33, *range(0xB36, 0xB3A), 0xB5C, 0xB5D, 0xB5F, 0xB71)]
 TAML = [chr(u) for u in (*range(0xB85, 0xB8B), *range(0xB8E, 0xB91), *range(0xB92, 0xB95), 0xB95, 0xB99, 0xB9A, 0xB9C, 0xB9E, 0xB9F, 0xBA3, 0xBA4, *range(0xBA8, 0xBAB), *range(0xBAE, 0xBBA))]
 TELU = [chr(u) for u in (*range(0xC05, 0xC0C), 0xC0E, 0xC0F, 0xC10, 0xC12, 0xC13, 0xC14, *range(0xC15, 0xC29), *range(0xC2A, 0xC34), *range(0xC35, 0xC3A))]
-SCRIPTS = {"telugu": dict(
+KNDA = [chr(u) for u in (*range(0xC85, 0xC8C), 0xC8E, 0xC8F, 0xC90, 0xC92, 0xC93, 0xC94, *range(0xC95, 0xCA9), *range(0xCAA, 0xCB4), *range(0xCB5, 0xCBA))]
+SCRIPTS = {"kannada": dict(
+    code="Knda", ocr="kan", again=True, letters=KNDA, words="tesseract:kan", ref="ಬ", joined=False, bases=KNDA[13:],
+    trusted=[NPM + f for f in ("noto-sans-kannada.ttf", "noto-serif-kannada.ttf", "baloo-tamma-2.ttf", "anek-kannada.ttf")] + [FREE + f for f in ("lohit-kannada/Lohit-Kannada.ttf", "Gubbi/Gubbi.ttf", "Navilu/Navilu.ttf")],
+    marks=[*"ಾಿೀುೂೃೆೇೈೊೋೌ್ಂಃ", "್ರ", "್ಯ", "್ವ", "್ತ", "್ಲ", "್ರಿ", "್ಯಾ"], room=(-800, 1330), touch="ಷ್ಯ",      # also touches in the trusted fonts
+    # The start of the Universal Declaration of Human Rights in Kannada, and words with every letter and sign
+    pointed="ಎಲ್ಲಾ ಮಾನವರೂ ಸ್ವತಂತ್ರರಾಗಿಯೇ ಜನಿಸಿದ್ದಾರೆ ಹಾಗೂ ಘನತೆ ಮತ್ತು ಹಕ್ಕುಗಳಲ್ಲಿ ಸಮಾನರಾಗಿದ್ದಾರೆ ವಿವೇಕ ಮತ್ತು ಅಂತಃಕರಣಗಳನ್ನು ಪಡೆದವರಾದ್ದರಿಂದ ಅವರು ಪರಸ್ಪರ ಸಹೋದರ ಭಾವದಿಂದ ವರ್ತಿಸಬೇಕು "
+            "ಕನ್ನಡ ಅಮ್ಮ ಆನೆ ಇಲಿ ಈಜು ಉಪ್ಪು ಊಟ ಋಷಿ ಎಲೆ ಏಣಿ ಐದು ಒಂಟೆ ಓಟ ಔಷಧಿ ಕ್ಷಮಿಸು ಜ್ಞಾನ ಶ್ರೀ ತ್ರಿಕೋನ ಸ್ತ್ರೀ ವಿದ್ಯಾರ್ಥಿ ಘಂಟೆ ಛತ್ರಿ ಝರಿ ಙ ಞ ಟೊಮೆಟೊ ಠೀವಿ ಡಬ್ಬ ಢಂಗುರ ಹಣ್ಣು ಥಳಕು ಧನಸ್ಸು ಫಲ ಬೊಂಬೆ ಭಾಷೆ ಮೊಸರು ಮೋಡ ಯೋಗ ರೈಲು ಱ ೞ ಲಕ್ಷ್ಮಿ ಹಳ್ಳಿ ವೈದ್ಯ ಶಾಸ್ತ್ರ ಷಟ್ಕೋನ ಹೋಟೆಲ್ ಬೆಂಗಳೂರು ಕೃಷ್ಣ ಮುಖ್ಯ ಅಗ್ನಿ ಹುಚ್ಚು ಮಜ್ಜಿಗೆ ಚಿಟ್ಟೆ ಗುಡ್ಡ ಎರಡು ಕಷ್ಟ ಬ್ರಹ್ಮ ಸೌಖ್ಯ ಕಾಫಿ ಫೋಟೋ ವೊ ಸೂರ್ಯ ಧರ್ಮ ೦೧೨೩೪೫೬೭೮೯ ಽ"),
+    "telugu": dict(
     code="Telu", ocr="tel", again=True, letters=TELU, words="tesseract:tel", ref="బ", joined=False, bases=TELU[13:],
     trusted=[NPM + f for f in ("noto-sans-telugu.ttf", "hind-guntur.ttf", "mandali.ttf", "anek-telugu.ttf", "baloo-tammudu-2.ttf", "noto-serif-telugu.ttf")] + [FREE + f for f in ("lohit-telugu/Lohit-Telugu.ttf", "fonts-telu-extra/Pothana2000.ttf")],
     marks=[*"ాిీుూృెేైొోౌ్ంః", "్ర", "్య", "్వ", "్త", "్ల", "్రి", "్యా"], room=(-800, 1330), touch="ష్[యవ]|షృ|స్కా|క్ష్మి",      # joined groups that also touch in the trusted fonts
