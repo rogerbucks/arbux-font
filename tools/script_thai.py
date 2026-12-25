@@ -7,7 +7,7 @@ top = the x that signs above end at, bot = the x that signs below end at, low = 
 from skeleton import S, Dot
 from accents import _shift as move
 import loops as lp
-from loops import K, feet, head, loop, wide
+from loops import K, feet, head, loop, loose, wide
 
 COMPOSED = {}
 LETTERS, MARKS, letter, mark = lp.alphabet()
@@ -55,7 +55,7 @@ def cup(k, x0, x1, s, y1, r0=None, r1=None):
 
 def flick(k, x, y, a=1.0):
     """The short stroke that rises at the top right of so sala, so suea and ho nokhuk."""
-    return S(x - k.q * 0.17, y + k.h * 0.015).C(x + k.q * 0.02, y + k.h * 0.02, x + k.q * 0.15 * a, y + k.h * 0.08, x + k.q * 0.22 * a, y + k.h * 0.20)
+    return S(x - k.q * 0.19, y + k.h * 0.03).C(x + k.q * 0.02, y + k.h * 0.02, x + k.q * 0.15 * a, y + k.h * 0.08, x + k.q * 0.22 * a, y + k.h * 0.20)
 
 
 def roof(k, x, x1):
@@ -72,12 +72,12 @@ def step(k, x1, y):
     return s.C(x1 - r * 0.4, m - k.h * 0.03, x1, m - k.h * 0.09, x1, m - k.h * 0.21).L(x1, y)
 
 
-def inner(k, x, cx, cy, over):
+def inner(k, x, cx, cy, over, lw):
     """From the foot of the left leg (x) to the ring in the middle: over the ring (kho khwai) or under it (do dek)."""
     if over:
-        y = cy + k.e
-        return S(x, k.b).L(x, k.b + k.h * 0.10).C(x, cy - k.h * 0.02, cx - k.ro * 0.95, y, cx, y)
-    return S(x, k.b).C(x + k.q * 0.14, k.b + k.h * 0.13, cx + k.d, cy - k.h * 0.24, cx + k.d, cy - k.w * 0.9)
+        y = cy + k.hr + lw - k.w; e = cx - k.w * 0.9
+        return S(x, k.b).L(x, k.b + k.h * 0.10).C(x, cy - k.h * 0.02, cx - k.ro * 1.05, y, e, y)
+    d = cx + k.hr + lw - k.w; return S(x, k.b + k.z).C(x + k.q * 0.14, k.b + k.h * 0.13 + k.z, d, cy - k.h * 0.24, d, cy - k.w * 0.9)
 
 
 def full(k): return k.q * 1.10 + 0.55 * max(0, k.more)          # the width of kho khwai, do dek and their family
@@ -87,7 +87,7 @@ def body(k, over, top, x1=None):
     """Kho khwai, do dek and the letters built on them."""
     x1 = x1 or full(k); xl = x1 * 0.13; cx = x1 * (0.56 if over else 0.51); cy = k.y(0.49 - (0.0009 * max(0, k.more) if top is notched else 0))
     s = top(k, 0, x1, k.b); s.C(0, k.y(0.40), xl, k.y(0.28), xl, k.b)
-    return [s, inner(k, xl, cx, cy, over), loop(k, cx, cy, None, k.lw - 0.12 * max(0, k.more))]
+    lw = k.lw - 0.12 * max(0, k.more); return [s, inner(k, xl, cx, cy, over, lw), loop(k, cx, cy, None, lw)]
 
 
 # ---------------------------------------------------------------- consonants
@@ -98,9 +98,9 @@ def ko_kai(k): s, x = beak(k, k.q, k.b); return [s.L(x, k.b)]
 def kho(k, x1, notch):
     """Kho khai: a stroke that rises from a hanging ring, runs over it, pinches and drops into the cup. Without the roof over the ring it
     reads as bo baimai. Returns the strokes, the ring and the x of the cup's left side."""
-    hr, lw = k.hr * 0.92, k.lw * 0.92; ro = hr + lw; xl = k.w - ro; more = max(0, k.more); xa = ro + k.gap * 1.2 + k.w + 0.15 * more + (k.q * 0.05 + 0.25 * more if notch else 0); cy = k.T - k.W - k.gap - ro - (k.h * 0.075 - 0.15 * more if notch else k.h * 0.025)
+    hr, lw = k.hr * 0.92, k.lw * 0.92; ro = hr + lw; xl = k.w - ro; more = max(0, k.more); xa = ro + k.gap * 1.2 + k.w + 0.15 * more + (k.q * 0.05 + 0.25 * more if notch else 0); cy = k.T - k.W - k.gap - ro - (k.h * 0.075 - 0.15 * more if notch else k.h * 0.055)
     r = (xa - xl) / 2; x0 = xa - k.q * 0.14 + 0.08 * more
-    s = S(xl, cy + k.w * 0.5).L(xl, k.t - r)
+    s = S(xl, min(cy + k.w * 1.6, k.t - r - 2)).L(xl, k.t - r)
     if notch:
         s.arc(xl + r * 0.62, k.t - r, r * 0.62, r, 180, 90).L(xl + r, k.t - k.h * 0.12 + 0.05 * more).L(xa - r * 0.62, k.t).arc(xa - r * 0.62, k.t - r, r * 0.62, r, 90, 0, join=False)
     else:
@@ -157,12 +157,12 @@ def so_sala(k): x = full(k); return body(k, True, arch) + [flick(k, x, k.t - k.h
 
 def ring_to(k, cx, x1):
     """From a ring on the line to the foot of the stem at x1, and up."""
-    return [S(x1, k.t).L(x1, k.b), S(x1 - k.w * 0.2, k.b + k.w * 0.65).C(x1 - (x1 - cx) * 0.30, k.b + k.h * 0.15, cx + k.ro * 0.8, k.ro * 1.66, cx, k.ro + k.e)]
+    return [S(x1, k.t).L(x1, k.b), loose(S(x1 - k.w * 0.15, k.b + k.z).C(x1 - (x1 - cx) * 0.30, k.b + k.h * 0.17, cx + k.ro * 0.8, k.ro * 1.66, cx, k.ro + k.e))]
 
 
 @letter(0xE06)
 def kho_rakhang(k):
-    s, r, x0 = kho(k, 0, True); cx = x0 - k.ro * 0.18 + 1.6 * max(0, k.more); x1 = cx + k.q * 0.98
+    s, r, x0 = kho(k, 0, True); cx = x0 - k.ro * 0.18 + 1.8 * max(0, k.more); x1 = cx + k.q * 0.98
     s.L(x0, k.over)
     return [s, r, loop(k, cx, k.ro)] + ring_to(k, cx, x1)
 
@@ -170,7 +170,7 @@ def kho_rakhang(k):
 @letter(0xE07)
 def ngo_ngu(k):
     x = k.q * 0.66; c = k.c * 0.7; st = head(k, x, k.b)
-    st[0] = head(k, x, 0, foot=S(0, k.y(0.60)).C(x * 0.20, k.y(0.44), x * 0.42, k.y(0.20), x * 0.53, k.b).L(x - c, k.b).arc(x - c, k.b + c, c, c, 270, 360))[0]
+    st[0] = head(k, x, 0, foot=S(0, k.y(0.60)).C(x * 0.18, k.y(0.46), x * 0.36, k.y(0.24), x * 0.46, k.y(0.07)).C(x * 0.49, k.y(0.02), x * 0.53, k.b, x * 0.60, k.b).L(x - c, k.b).arc(x - c, k.b + c, c, c, 270, 360))[0]
     return st
 
 
@@ -189,9 +189,8 @@ def cho_chan(k):
 @letter(0xE09)
 def cho_ching(k):
     x1 = k.q * 1.02; s, ys = roof(k, 0, x1); xs = k.d + k.ro * 0.62; cy = k.y(0.50); cx = x1 + k.ro * 0.20
-    s.L(x1, k.over); left = S(cx - k.ro * 0.2, k.ro + k.e).C(cx - k.ro, k.ro * 1.9, xs + k.q * 0.10, k.y(0.20), xs, k.b)
-    left.L(xs, cy - k.w * 0.9)
-    return [s, left, loop(k, xs - k.d, cy), loop(k, cx, k.ro)], dict(top=x1 + k.w)
+    s.L(x1, k.over); left = loose(S(cx - k.ro * 0.2, k.ro + k.e).C(cx - k.ro, k.ro * 1.9, xs + k.q * 0.10, k.y(0.20) + k.z, xs, k.b + k.z))
+    return [s, left, S(xs, k.b).L(xs, cy - k.w * 0.9), loop(k, xs - k.d, cy), loop(k, cx, k.ro)], dict(top=x1 + k.w)
 
 
 def leg_ring(k, s, x, side): return feet(k, x, 0, side, s)
@@ -219,11 +218,11 @@ def low_ring(k): return max(17, k.hr * 0.62), min(k.lw, 56 + 0.18 * k.more)
 def tail(k, notch):
     """Do chada and to patak: the right stem drops, turns left and ends in a small ring."""
     x1 = k.q; hr, lw = low_ring(k); ro = hr + lw; D = k.D; y = D + ro; cx = x1 * 0.20; b = D + lw / 2
-    s, x = beak(k, x1, D + k.w, out=0.15); st = leg_ring(k, s, x, -1)
+    s, x = beak(k, x1, D + k.w - 0.3 * max(0, k.w - 36), out=0.15); st = leg_ring(k, s, x, -1)
     if notch:
         w = S(x1, b).L(x1 * 0.80, b).L(x1 * 0.70, D + ro * 1.35).L(x1 * 0.58, b).C(x1 * 0.50, D + ro * 1.2, cx + ro * 0.8, D + ro * 2 - lw / 2, cx, D + ro * 2 - lw / 2)
     else:
-        w = S(x1, b).C(x1 * 0.80, D + ro * 1.15, cx + ro, D + ro * 2 - lw / 2, cx, D + ro * 2 - lw / 2)
+        w = S(x1, D + k.w * 1.5 + k.z).C(x1 * 0.80, D + ro * 1.15 + k.z, cx + ro, D + ro * 2 - lw / 2, cx, D + ro * 2 - lw / 2)
     return st + [wide(w, k, lw), loop(k, cx, y, hr, lw)], dict(low=D)
 
 
@@ -243,8 +242,8 @@ def tho_than_body(k):
 
 @letter(0xE10)
 def tho_than(k):
-    st, x1 = tho_than_body(k); hr, lw = low_ring(k); hr *= 0.95; ro = hr + lw; top = -k.gap * 0.9; D = top - ro * 2; cx = ro * 0.75; y = D + ro; b = D + lw / 2; x2 = x1 - ro * 0.55
-    w = S(cx, D + ro * 2 - lw / 2).C(cx + ro * 0.9, D + ro * 2 - lw / 2, x1 * 0.44, D + ro, x1 * 0.50, b).L(x1 * 0.60, D + ro * 1.55).C(x1 * 0.62, D + ro * 0.6, x1 * 0.74, b, x2, b).C(x2 + ro * 0.6, b, x2 + ro - lw / 2, D + ro * 0.6, x2 + ro - lw / 2, D + ro * 1.25)
+    st, x1 = tho_than_body(k); hr, lw = low_ring(k); hr *= 0.95; ro = hr + lw; top = -k.gap * 0.9; D = top - ro * 2; cx = ro * 0.75; y = D + ro; b = D + lw / 2; x2 = x1 - ro * 0.55; x3 = x2 + hr * 0.8 + lw * 0.44
+    w = S(cx, D + ro * 2 - lw / 2).C(cx + ro * 0.9, D + ro * 2 - lw / 2, x1 * 0.44, D + ro, x1 * 0.50, b).L(x1 * 0.60, D + ro * 1.55).C(x1 * 0.62, D + ro * 0.6, x1 * 0.74, b, x2, b).C(x2 + ro * 0.6, b, x3, D + ro * 0.6, x3, D + ro * 1.25)
     return st + [wide(w, k, lw * 0.92), loop(k, cx, y, hr, lw), loop(k, x2, D + ro * 1.28, hr * 0.8, lw * 0.9)], dict(low=D, high=k.h * 0.035 + 0.22 * max(0, k.more))
 
 
@@ -255,13 +254,13 @@ def tho_than_short(k): return tho_than_body(k)[0], dict(high=k.h * 0.035 + 0.22 
 @letter(0xE11)
 def tho_nangmontho(k):
     s, r, x0 = kho(k, 0, True); s.L(x0, k.b); x1 = x0 + k.q * 0.98 + 0.3 * max(0, k.more)
-    return [s, r, springing(k, x0, x1, 0.36, 0.10)]
+    return [s, r, springing(k, x0, x1, 0.56, 0.10)]
 
 
 def springing(k, x0, x1, out=0.16, low=0.24):
     """The arch of tho thahan: it leaves the left stem low, runs up to the roof and comes down at x1."""
     r = (x1 - x0) * 0.30; ys = k.t - r * 1.3
-    return S(x1, k.b).L(x1, ys).C(x1, k.t - r * 0.25, x1 - r * 0.5, k.t, x1 - r * 0.95, k.t).C(x1 - r * 1.6, k.t, x1 - r * 2.0, k.y(0.80), x0 + (x1 - x0) * out, k.y(0.44)).L(x0, k.y(low))
+    return S(x1, k.b).L(x1, ys).C(x1, k.t - r * 0.25, x1 - r * 0.5, k.t, x1 - r * 0.95, k.t).C(x1 - r * 1.7, k.t, x0 + (x1 - x0) * (out + 0.06), k.y(0.62), x0 + k.w * 0.15, k.y(low))
 
 
 @letter(0xE17)
@@ -277,7 +276,7 @@ def closing(k, x, x1):
 @letter(0xE12)
 def tho_phuthao(k):
     x = full(k) * 1.06; up = k.over; xl = x * 0.11; cx = x * 0.47; cy = k.y(0.52 - 0.0012 * max(0, k.more)); x2 = x + k.q * 0.64
-    s = notched(k, 0, x, up); s.C(0, k.y(0.32), xl, k.y(0.22), xl, k.b); i = S(xl, k.b).C(xl + k.q * 0.14, k.b + k.h * 0.15, cx + k.d, cy - k.h * 0.24, cx + k.d, cy - k.w * 0.9)
+    s = notched(k, 0, x, up); s.C(0, k.y(0.32), xl, k.y(0.22), xl, k.b); i = S(xl, k.b + k.z).C(xl + k.q * 0.14, k.b + k.h * 0.15 + k.z, cx + k.d, cy - k.h * 0.24, cx + k.d, cy - k.w * 0.9)
     return [s, i, loop(k, cx, cy)] + closing(k, x + k.ro * 0.18, x2)
 
 
@@ -289,7 +288,7 @@ def cho_choe(k):
 def rising(k, x0, x1):
     """From the foot at x0 a stroke rises to the ring at the foot of the stem x1: no nu, no nen."""
     cx = x1 + k.ro * 0.22
-    return [S(x1, k.t).L(x1, k.over), S(x0 + k.w * 0.2, k.b + k.w * 0.65).C(x0 + (cx - x0) * 0.16, k.y(0.13), cx - k.ro * 1.35, k.ro * 1.62, cx - k.ro * 0.50, k.ro + k.e * 0.88), loop(k, cx, k.ro)]
+    return [S(x1, k.t).L(x1, k.over), loose(S(x0 + k.w * 0.15, k.b + k.z).C(x0 + (cx - x0) * 0.16, k.y(0.15), cx - k.ro * 1.35, k.ro * 1.62, cx - k.ro * 0.50, k.ro + k.e * 0.88)), loop(k, cx, k.ro)]
 
 
 @letter(0xE19)
@@ -347,7 +346,7 @@ def po_pla(k): st, x = bo(k, k.A + k.h * 0.04 - k.w); return st, tall(k, x)
 @letter(0xE29)
 def so_ruesi(k):
     st, x1 = bo(k, k.t); x1 += 0; hr, lw = k.hr * 0.72, k.lw * 0.9; cx = k.d + (x1 - k.d) * 0.52; cy = k.y(0.56); y = cy - hr - lw / 2
-    t = S(cx, y).C(cx + k.q * 0.24, y - k.h * 0.01, x1 + k.q * 0.02, y + k.h * 0.06, x1 + k.q * 0.24, y + k.h * 0.24)
+    t = S(cx, y).C(cx + k.q * 0.24, y - k.h * 0.03, x1 + k.q * 0.02, y + k.h * 0.06, x1 + k.q * 0.24, y + k.h * 0.24)
     return st + [wide(t, k, lw), loop(k, cx, cy, hr, lw)], dict(top=x1 + k.w, bot=x1 + k.w)
 
 
@@ -423,8 +422,8 @@ def so_suea(k): st, x = lo(k); return st + [flick(k, x, k.t - k.h * 0.10)], dict
 @letter(0xE2B)
 def ho_hip(k):
     x0 = k.d; x1 = x0 + k.q * 0.96; hr, lw = k.hr * 0.94, k.lw; ro = hr + lw; cx = x1 - ro * 0.35; cy = k.T - ro
-    d = S(x0, k.b).L(x0, k.y(0.10)).C(x0 + k.q * 0.14, k.y(0.32), cx - k.q * 0.42, k.y(0.58), cx - ro * 0.45, cy - ro * 0.62)
-    leg = S(x1, k.b).L(x1, k.y(0.33)).C(x1, k.y(0.47), x1 - k.q * 0.10, k.y(0.58), x1 - k.q * 0.33, k.y(0.56))
+    d = S(x0 + k.w * 0.15, k.y(0.10)).C(x0 + k.q * 0.14, k.y(0.32), cx - k.q * 0.42, k.y(0.58), cx - ro * 0.45, cy - ro * 0.62)
+    leg = S(x1, k.b).L(x1, k.y(0.33)).C(x1, k.y(0.47), x1 - k.q * 0.11, k.y(0.61), x1 - k.q * 0.30, k.y(0.63))
     return head(k, x0, k.b) + [d, leg, loop(k, cx, cy, hr, lw)], dict(top=x1 + k.w)
 
 
@@ -451,13 +450,13 @@ def ho_nokhuk(k): st, x = ang(k, True); return st, dict(top=x + k.w, high=k.h * 
 def comma(k, x, cy, hr, lw, reach, rise):
     """A ring with a tail that sweeps up to the right."""
     y = cy - hr - lw / 2
-    return [wide(S(x, y).C(x + reach * 0.45, y - k.h * 0.01, x + reach * 0.80, y + rise * 0.35, x + reach, y + rise), k, lw), loop(k, x, cy, hr, lw)]
+    return [wide(S(x, y).C(x + reach * 0.50, y - k.h * 0.03, x + reach * 0.80, y + rise * 0.35, x + reach, y + rise), k, lw), loop(k, x, cy, hr, lw)]
 
 
 @letter(0xE2F)
 def paiyannoi(k):
     x1 = k.q * 0.80; hr, lw = k.hr * 0.9, k.lw; cy = k.T - hr - lw; cx = 0; y = cy - hr - lw / 2
-    return [S(x1, k.b).L(x1, k.t), wide(S(cx, y).C(cx + k.q * 0.34, y - k.h * 0.02, x1 - k.q * 0.08, y + k.h * 0.10, x1, k.T - lw * 0.9), k, lw), loop(k, cx, cy, hr, lw)]
+    return [S(x1, k.b).L(x1, k.t), wide(S(cx, y).C(cx + k.q * 0.34, y - k.h * 0.02, x1 - k.q * 0.08, y + k.h * 0.08, x1, k.T - lw * 1.6), k, lw), loop(k, cx, cy, hr, lw)]
 
 
 @letter(0xE5A)
@@ -483,8 +482,8 @@ def lakkhangyao(k): return aa(k, k.D + k.w)[0], dict(low=k.D)
 
 @letter(0xE33)
 def sara_am(k):
-    r = k.sr + k.sw / 2
-    return aa(k, k.b)[0] + [wide(loop(k, -r - k.q * 0.10, k.T + k.gap + r, k.sr - k.sw / 2, k.sw), k, k.sw)]
+    r = k.sr * 1.15; o = r + k.sw / 2
+    return aa(k, k.b)[0] + [wide(loop(k, -o - k.q * 0.16, k.T + k.gap * 1.3 + o, r - k.sw / 2, k.sw), k, k.sw)]
 
 
 @letter(0xE40)
@@ -541,7 +540,7 @@ def fongman(k):
 def khomut(k):
     hr, lw = k.hr * 0.72, k.lw * 0.86; cy = k.y(0.50); cx = k.q * 0.44; R = k.h / 2 + k.w - lw / 2; m = k.b - k.w + lw / 2
     s = S(cx + hr + lw / 2, cy).C(cx + hr + lw / 2, cy + k.h * 0.30, cx - k.q * 0.05, cy + R, cx - k.q * 0.03, cy + R) if False else S(cx - k.d * 0.9, cy)
-    s = S(cx, cy + hr + lw / 2).C(cx + k.q * 0.20, cy + hr + lw * 0.6, cx + k.q * 0.24, cy + R, cx, cy + R).C(cx - k.q * 0.30, cy + R, cx - k.q * 0.44, cy + R * 0.5, cx - k.q * 0.44, cy)
+    s = S(cx, cy + hr + lw / 2).C(cx + k.q * 0.20, cy + hr + lw / 2, cx + k.q * 0.24, cy + R, cx, cy + R).C(cx - k.q * 0.30, cy + R, cx - k.q * 0.44, cy + R * 0.5, cx - k.q * 0.44, cy)
     s.C(cx - k.q * 0.44, cy - R * 0.55, cx - k.q * 0.26, m, cx + k.q * 0.02, m).C(cx + k.q * 0.32, m, cx + k.q * 0.40, k.y(0.30), cx + k.q * 0.56, k.y(0.92))
     x = cx + k.q * 0.56; s.L(x + k.q * 0.24, k.y(0.10)).L(x + k.q * 0.46, k.y(0.78)).L(x + k.q * 0.56, k.y(0.40)).C(x + k.q * 0.70, k.y(0.30), x + k.q * 0.84, k.y(0.34), x + k.q * 0.98, k.y(0.44))
     return [wide(s, k, lw), loop(k, cx, cy, hr, lw)]
@@ -555,7 +554,7 @@ def zero(k): r = k.h / 2 + k.P.ov / 2; return [lp.ring(0, k.T / 2, k.q * 0.56, r
 @letter(0xE51)
 def one(k):
     cx = k.q * 0.44; cy = k.y(0.44); hr, lw = k.hr, k.lw; x1 = k.q * 1.02
-    s = S(cx, cy - k.hr - k.w).C(k.q * 0.14, cy - k.hr - k.w, 0, k.y(0.36), 0, k.y(0.55)).C(0, k.y(0.83), k.q * 0.22, k.t, k.q * 0.52, k.t)
+    s = S(cx - k.w * 0.9, cy - k.ro + k.w).C(k.q * 0.12, cy - k.ro + k.w, 0, k.y(0.36), 0, k.y(0.55)).C(0, k.y(0.83), k.q * 0.22, k.t, k.q * 0.52, k.t)
     s.C(k.q * 0.84, k.t, x1, k.y(0.80), x1, k.y(0.52)).C(x1, k.y(0.22), k.q * 0.80, k.y(0.02), k.q * 0.44, k.b - k.h * 0.09)
     return [s, loop(k, cx, cy)]
 
@@ -595,7 +594,7 @@ def four_top(k):
 @letter(0xE54)
 def four(k):
     s = four_top(k); s.C(0, k.y(0.18), k.q * 0.18, k.b, k.q * 0.48, k.b).L(k.q * 1.06, k.b); cy = k.y(0.50); cx = k.q * 0.78
-    a = S(k.q * 0.86, k.b).C(k.q * 0.62, k.y(0.10), cx - k.d, k.y(0.26), cx - k.d, cy)
+    a = S(k.q * 0.86, k.b + k.w * 0.2).C(k.q * 0.62, k.y(0.10), cx - k.d, k.y(0.20), cx - k.d, cy - k.w * 0.9)
     return [s, a, loop(k, cx, cy)]
 
 
@@ -608,7 +607,7 @@ def five(k):
 def six(k):
     x1 = k.q * 0.98; cy = k.ro + k.h * 0.10; cx = k.q * 0.34
     s = S(0, k.T + k.h * 0.14).C(k.q * 0.10, k.y(1.0), k.q * 0.16, k.y(0.88), k.q * 0.20, k.y(0.72)).C(k.q * 0.32, k.y(0.80), k.q * 0.42, k.y(0.83), k.q * 0.54, k.y(0.83))
-    s.C(k.q * 0.82, k.y(0.83), x1, k.y(0.68), x1, k.y(0.42)).C(x1, k.y(0.14), k.q * 0.80, k.b, k.q * 0.52, k.b).C(k.q * 0.24, k.b, cx - k.d, k.y(0.08), cx - k.d, cy)
+    s.C(k.q * 0.82, k.y(0.83), x1, k.y(0.68), x1, k.y(0.42)).C(x1, k.y(0.14), k.q * 0.80, k.b, k.q * 0.52, k.b).C(k.q * 0.24, k.b, cx - k.d, k.y(0.02), cx - k.d, cy - k.w * 0.9)
     return [s, loop(k, cx, cy)]
 
 
@@ -616,7 +615,7 @@ def six(k):
 def eight(k):
     s = four_top(k); m = k.q * 0.42; cx = k.q * 0.88 + 0.35 * max(0, k.more); cy = k.y(0.50); x1 = cx + k.d
     s.C(0, k.y(0.16), k.q * 0.08, k.b, k.q * 0.22, k.b).C(k.q * 0.36, k.b, m, k.y(0.12), m, k.y(0.40))
-    r = S(m, k.y(0.34)).C(m, k.y(0.10), k.q * 0.56, k.b, k.q * 0.74, k.b).C(k.q * 0.94, k.b, x1, k.y(0.18), x1, cy)
+    r = S(m, k.y(0.34)).C(m, k.y(0.10), k.q * 0.56, k.b, k.q * 0.74, k.b).C(k.q * 0.94, k.b, x1, k.y(0.16), x1, cy - k.w * 0.9)
     return [s, r, loop(k, cx, cy)]
 
 
@@ -624,7 +623,7 @@ def eight(k):
 def nine(k):
     xm = k.q * 0.52; ys = k.t - k.h * 0.26; x1 = k.q * 1.04
     s = S(x1 - k.q * 0.10, k.b).L(xm, k.y(0.72)).C(xm - k.q * 0.05, k.y(0.94), xm - k.q * 0.14, k.t, xm * 0.5, k.t).C(xm * 0.14, k.t, 0, k.t - k.h * 0.12, 0, k.t - k.h * 0.30)
-    a = S(xm + k.q * 0.02, k.y(0.66)).C(xm + k.q * 0.08, k.y(0.92), xm + k.q * 0.18, k.t, xm + k.q * 0.28, k.t).L(x1 - k.q * 0.14, k.y(0.72)).C(x1 - k.q * 0.04, k.y(0.84), x1 + k.q * 0.02, k.y(1.0), x1 + k.q * 0.03, k.T + k.h * 0.14)
+    a = S(xm + k.q * 0.095, k.y(0.56)).C(xm + k.q * 0.08, k.y(0.92), xm + k.q * 0.18, k.t, xm + k.q * 0.28, k.t).L(x1 - k.q * 0.14, k.y(0.72)).C(x1 - k.q * 0.04, k.y(0.84), x1 + k.q * 0.02, k.y(1.0), x1 + k.q * 0.03, k.T + k.h * 0.14)
     return feet(k, 0, 0, 1, s) + [a]
 
 
@@ -640,7 +639,7 @@ class Dome:
 
     def draw(self, x1=None):
         x1 = self.x1 if x1 is None else x1; w = x1 - self.x0
-        return S(x1, self.y).L(self.x0, self.y).C(self.x0 + w * 0.04, self.t - (self.t - self.y) * 0.25, self.x0 + w * 0.26, self.t, self.x0 + w * 0.52, self.t).C(x1 - w * 0.22, self.t, x1 - w * 0.03, self.t - (self.t - self.y) * 0.4, x1, self.y)
+        return S(x1, self.y).L(self.x0, self.y).C(self.x0 + w * 0.07, self.t - (self.t - self.y) * 0.30, self.x0 + w * 0.26, self.t, self.x0 + w * 0.52, self.t).C(x1 - w * 0.22, self.t, x1 - w * 0.03, self.t - (self.t - self.y) * 0.4, x1, self.y)
 
 
 @mark(0xE34, "top")
@@ -648,12 +647,12 @@ def m_i(k): return [Dome(k).draw()]
 
 
 @mark(0xE35, "top")
-def m_ii(k): d = Dome(k); return [d.draw(), S(d.x1, d.y).L(d.x1, d.t + k.sw * 0.55 + k.P.xh * 0.025)]
+def m_ii(k): d = Dome(k); return [d.draw(), S(d.x1, d.y).L(d.x1, d.t + k.sw * 0.55 + k.P.xh * 0.055)]
 
 
 @mark(0xE37, "top")
 def m_uee(k):
-    d = Dome(k); g = k.sw + k.P.xh * 0.075; return [d.draw(d.x1), S(d.x1, d.y).L(d.x1, d.t + k.sw * 0.55 + k.P.xh * 0.025), S(d.x1 - g, d.t - k.sw * 0.7).L(d.x1 - g, d.t + k.sw * 0.55)]
+    d = Dome(k); g = k.sw + k.P.xh * 0.075; return [d.draw(d.x1), S(d.x1, d.y).L(d.x1, d.t + k.sw * 0.55 + k.P.xh * 0.055), S(d.x1 - g, d.t - k.sw * 0.7).L(d.x1 - g, d.t + k.sw * 0.55)]
 
 
 @mark(0xE36, "top")
@@ -711,7 +710,7 @@ def m_taikhu(k):
 
 @mark(0xE38, "bot")
 def m_u(k):
-    r = k.sr; x = -k.sw / 2; y = -r - k.sw / 2; return [sring(k, x - r, y), S(x, y).L(x, y - r - k.P.xh * 0.125 + 0.25 * max(0, k.more))]
+    r = k.sr; x = -k.sw / 2; y = -r - k.sw / 2; return [sring(k, x - r, y), S(x, y).L(x, y - r - k.P.xh * 0.10 + 0.25 * max(0, k.more))]
 
 
 @mark(0xE39, "bot")

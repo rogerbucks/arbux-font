@@ -45,14 +45,14 @@ def bowl(k, s, x0, x1, top, r=0.34):
 def neck(k, x0=None, top=None):
     """A ring at the top left whose stem sweeps back to the left into a bowl. Returns the stroke, the ring and the bowl's left x."""
     x0 = k.w if x0 is None else x0; xs = k.ro + k.d; cy = k.T - k.ro; y = cy - k.w * 0.9
-    s = S(xs, y).C(xs, y - k.h * 0.20, x0, k.y(0.52), x0, k.y(0.30))
+    s = S(xs, y).C(xs, y - k.h * 0.20, x0, k.y(0.52), x0, k.y(0.345))
     return s, loop(k, k.ro, cy), x0
 
 
 def hang(k, x1, notch=False, r=None):
     """A stroke that rises from a hanging ring at the top left and runs over it as a roof, down to the right side x1."""
     f = (0.74 if notch else 0.86) - 0.0024 * more(k); hr, lw = k.hr * f, k.lw * f; ro = hr + lw; cy = k.T - k.W - k.gap * 0.50 - ro - (k.h * 0.045 if notch else 0); xl = k.w; rl = ro * 0.95; ry = k.h * 0.32 if r is None else r
-    s = S(xl, cy + k.w * 1.2).L(xl, k.t - rl)
+    s = S(xl, min(cy + k.w * 1.6, k.t - rl - 2)).L(xl, k.t - rl)
     if notch:
         m = xl + (x1 - xl) * 0.52; a = (m - xl) * 0.42; b = (x1 - m) * 0.45
         s.C(xl, k.t - rl * 0.4, xl + a * 0.5, k.t, xl + a, k.t).C(m - a * 0.35, k.t, m - a * 0.1, k.t - k.h * 0.06, m, k.t - k.h * 0.09)
@@ -71,11 +71,11 @@ def sway(k, s, x1, down):
     return s.C(x0 + k.q * 0.80, top, x1, k.y(0.13), x1 + k.q * 0.03, k.b)
 
 
-def waist(k, s, foot, x0=None):
+def waist(k, s, foot, x0=None, ring=False):
     """The step inward at the waist: s comes down the left side at x0, turns in to a short bar, and a second bulge goes on to foot(stroke)."""
     x0 = k.w if x0 is None else x0; xb = x0 + k.q * 0.36; y = k.y(0.52)
     s.C(x0, k.y(0.60), x0 + k.q * 0.08, y, xb, y)
-    return s, foot(S(xb, y).C(x0 + k.q * 0.10, y, x0, k.y(0.42), x0, k.y(0.27)))
+    return s, foot(S(xb, y).C(x0 + k.q * 0.10, y, x0, k.y(0.42), x0, k.ro + k.w * 0.9 if ring else k.y(0.27)))
 
 
 def footring(k, x, side=1): return loop(k, x + side * k.d, k.ro)
@@ -105,11 +105,11 @@ def under(k, s, x): return s.L(x, k.y(-0.05)).L(x + k.q * 0.03, k.D + k.w)
 def curl(k, s, cy):
     """From the right side round the base and up a little into the bottom of a ring at the left. s stands at the right side."""
     x1, y = s.cur; m = k.w + (x1 - k.w) * 0.52; hr, lw = k.hr * 0.90, k.lw * 0.88; ro = hr + lw; cy -= k.ro - ro
-    s.C(x1, k.y(0.08), x1 - (x1 - m) * 0.35, k.b, m, k.b).C(m - (m - ro) * 0.40, k.b, ro + (m - ro) * 0.35, cy - hr - k.w, ro, cy - hr - k.w)
+    s.C(x1, k.y(0.08), x1 - (x1 - m) * 0.35, k.b, m, k.b).C(m - (m - ro) * 0.30, k.b, ro + k.w * 1.7 + (m - ro) * 0.2, cy - ro + k.w, ro + k.w * 1.7, cy - ro + k.w)
     return [s, loop(k, ro, cy, hr, lw)]
 
 
-def low(k): return k.ro + k.h * 0.06 - 0.20 * more(k)
+def low(k): return k.ro + k.h * 0.015 - 0.05 * more(k)
 
 
 def zig(k, x1, flick=True):
@@ -133,7 +133,7 @@ def cross(k, x1): return tailed(k, x1 - k.q * 0.33 - 0.2 * more(k), k.y(0.40))
 
 def swing(k, xs, x1, top):
     """A cup that leaves the stem xs low and rises at x1."""
-    return S(xs, k.y(0.24)).C(xs + k.q * 0.06, k.y(0.06), xs + k.q * 0.18, k.b, xs + (x1 - xs) * 0.55, k.b).C(x1 - k.q * 0.10, k.b, x1, k.y(0.10), x1, k.y(0.28)).L(x1, top)
+    xs += k.W - k.lw; return S(xs, k.y(0.24)).C(xs + k.q * 0.08, k.y(0.06), xs + k.q * 0.18, k.b, xs + (x1 - xs) * 0.55, k.b).C(x1 - k.q * 0.10, k.b, x1, k.y(0.10), x1, k.y(0.28)).L(x1, top)
 
 
 def curlfoot(k, s, xs): return s.L(xs, k.y(0.24)).C(xs, k.y(0.10), xs - k.q * 0.06, k.b, xs - k.q * 0.24, k.b)
@@ -168,7 +168,7 @@ def cho_tam(k): x1 = k.q * 0.96 + 0.3 * more(k); s, r = hang(k, x1, True); retur
 
 
 def kho_tam(k, x1):
-    s = vault(k, k.w, x1, k.b, k.y(0.72), 0.27); a, b = waist(k, s, lambda s: s.L(k.w, k.ro + k.w * 1.3)); return [a, b, footring(k, k.w)]
+    s = vault(k, k.w, x1, k.b, k.y(0.72), 0.27); a, b = waist(k, s, lambda s: s, ring=True); return [a, b, footring(k, k.w)]
 
 
 @letter(0xE84)
@@ -197,12 +197,12 @@ def cho_chan(k): x1 = k.q * 0.94; s, _ = th.roof(k, 0, x1); return th.chan(k, x1
 def cho_pali(k):
     x1 = k.q * 0.98; s, _ = th.roof(k, 0, x1); hr, lw = k.hr * 0.82, k.lw * 0.84; ro = hr + lw; xs = ro * 2 - lw / 2; cy = k.y(0.50)
     leg = wide(S(xs, ro + lw * 0.4).L(xs, cy - lw * 0.4), k, lw)
-    return [s.L(x1, k.b), leg, loop(k, ro, ro, hr, lw), loop(k, ro, cy, hr, lw), wide(S(xs, k.y(0.20)).C(xs + k.q * 0.14, k.y(0.20), x1 - k.q * 0.20, k.y(0.10), x1, k.b), k, k.W)]
+    return [s.L(x1, k.b), leg, loop(k, ro, ro, hr, lw), loop(k, ro, cy, hr, lw), wide(S(xs, k.y(0.20)).C(xs + k.q * 0.14, k.y(0.20), x1 - k.q * 0.20, k.y(0.12) + k.z, x1, k.b + k.z), k, k.W)]
 
 
 def nyo(k, x1, base):
     """A ring at the top left inside a bulge, the waist, then a base."""
-    cy = k.T - k.ro; s = S(k.w, cy + k.w * 0.2).L(k.w, k.y(0.70)); a, b = waist(k, s, base); return [a, b, loop(k, k.ro, cy)]
+    cy = k.T - k.ro; s = S(k.w, cy - k.w * 0.9).L(k.w, k.y(0.70)); a, b = waist(k, s, base); return [a, b, loop(k, k.ro, cy)]
 
 
 @letter(0xE8D)
@@ -217,7 +217,7 @@ def yo(k): x1 = k.q * 0.96; return nyo(k, x1, lambda s: bowl(k, s, k.w, x1, rise
 def nyo_pali(k):
     x1 = k.q * 0.90; x2 = x1 + k.q * 0.62; ry = k.h * 0.28; m = (x1 + x2) / 2; r = (x2 - x1) / 2; ra = k.h * 0.27
     s = S(x2, k.t).L(x2, k.b + ry).arc(m, k.b + ry, r, ry, 0, -180, 2.3).L(x1, k.t - ra).arc((k.w + x1) / 2, k.t - ra, (x1 - k.w) / 2, ra, 0, 180, 2.3).L(k.w, k.y(0.72))
-    a, b = waist(k, s, lambda s: s.L(k.w, k.ro + k.w * 1.3)); return [a, b, footring(k, k.w)]
+    a, b = waist(k, s, lambda s: s, ring=True); return [a, b, footring(k, k.w)]
 
 
 @letter(0xE8F)
@@ -241,8 +241,8 @@ def tho(k, s, x0, x1, span, r=0.32):
 
 @letter(0xE92)
 def tho_pali2(k):
-    x1 = k.q * 1.04 + 0.4 * more(k); x2 = x1 + k.q * 0.60; s = th.notched(k, k.w, x1, k.over, k.ro + k.w * 1.3)
-    return [s, footring(k, k.w), loop(k, x1 - k.d, k.ro), S(x1 - k.d, k.ro + k.e).C(x1 + k.q * 0.10, k.ro + k.e, x1 + k.q * 0.06, k.b, x1 + k.q * 0.32, k.b).C(x2 - k.w * 0.4, k.b, x2, k.y(0.08), x2, k.y(0.24)).L(x2, k.t)]
+    x1 = k.q * 1.04 + 0.4 * more(k); x2 = x1 + k.q * 0.60; s = th.notched(k, k.w, x1, k.ro + k.w * 0.9, k.ro + k.w * 1.3)
+    return [s, footring(k, k.w), loop(k, x1 - k.d, k.ro), S(x1 - k.d + k.w * 0.9, k.ro * 2 - k.w).C(x1 + k.q * 0.10, k.ro * 2 - k.w, x1 + k.q * 0.06, k.b, x1 + k.q * 0.32, k.b).C(x2 - k.w * 0.4, k.b, x2, k.y(0.08), x2, k.y(0.24)).L(x2, k.t)]
 
 
 @letter(0xE93)
@@ -268,9 +268,9 @@ def tho_tam(k): s, r, x0 = neck(k); return [tho(k, s, x0, x0 + k.q * 0.66, k.q *
 
 @letter(0xE98)
 def tho_pali3(k):
-    x1 = k.q * 0.94 + 0.3 * more(k); s = zig(k, x1); m = x1 * 0.62; cy = low(k); x0 = k.w
+    x1 = k.q * 0.94 + 0.3 * more(k); s = zig(k, x1); m = x1 * 0.62; cy = low(k) + 0.25 * more(k); x0 = k.w
     s.C(x1, k.y(0.06), x1 - k.q * 0.04, k.b, x1 - k.q * 0.14, k.b).C(m + k.q * 0.08, k.b, m + k.q * 0.03, k.y(0.10), m, k.y(0.18))
-    s.C(m - k.q * 0.04, k.y(0.08), m - k.q * 0.10, k.b, x0 + k.q * 0.22, k.b).C(x0 + k.q * 0.06, k.b, x0, k.y(0.10), x0, cy - k.w * 0.9)
+    s.C(m - k.q * 0.04, k.y(0.08), m - k.q * 0.10, k.b, x0 + k.q * 0.22, k.b).C(x0 + k.q * 0.06, k.b, x0, k.y(0.01), x0, cy - k.w * 1.25)
     return [s, loop(k, k.ro, cy)], dict(high=k.h * 0.025)
 
 
@@ -292,7 +292,7 @@ def po(k): st, x = bo(k, rise(k)); return st, tall(k, x)
 
 
 def pho(k, top, width=1.0):
-    x1 = k.q * width + 0.3 * more(k); cy = k.T - k.ro; return [twin(k, S(k.w, cy + k.w * 0.2), k.w, x1, top), loop(k, k.ro, cy)], x1
+    x1 = k.q * width + 0.3 * more(k); cy = k.T - k.ro; return [twin(k, S(k.w, cy - k.w * 0.9), k.w, x1, top), loop(k, k.ro, cy)], x1
 
 
 @letter(0xE9C)
@@ -335,9 +335,9 @@ def ro(k): x1 = k.q * 0.90; return curl(k, zig(k, x1, False), low(k))
 
 def lo_low(k, s, x1):
     """The lower half of lo: down the right side, a small turn at the foot, then up over a ring at the bottom left."""
-    x0 = k.w; top = k.ro + k.e
+    x0 = k.w; top = k.ro + k.e + k.h * 0.02
     s.L(x1, k.y(0.18)).C(x1, k.y(0.05), x1 - k.q * 0.04, k.b, x1 - k.q * 0.13, k.b).C(x1 - k.q * 0.30, k.b, x1 - k.q * 0.24, top, x0 + k.q * 0.30, top)
-    return [s.C(x0 + k.q * 0.10, top, x0, top - k.h * 0.10, x0, k.ro), loop(k, k.ro, k.ro)]
+    return [s.C(x0 + k.q * 0.08, top, x0, top - k.h * 0.02, x0, k.ro + k.w * 0.9), loop(k, k.ro, k.ro)]
 
 
 @letter(0xEA5)
@@ -357,7 +357,7 @@ def so_sung(k):
 
 @letter(0xEAD)
 def o(k):
-    x1 = k.q * 0.94; s = lid(k, x1, lambda y, m: S(x1, k.y(0.74)).C(x1 - k.q * 0.06, k.y(0.66), x1 - k.q * 0.20, y, m, y)); return curl(k, s.L(x1, k.y(0.34)), low(k))
+    x1 = k.q * 0.94; s = lid(k, x1, lambda y, m: S(x1 - k.w * 0.5, k.y(0.70)).C(x1 - k.q * 0.10, k.y(0.65), x1 - k.q * 0.20, y, m, y)); return curl(k, s.L(x1, k.y(0.34)), low(k))
 
 
 @letter(0xEA7)
@@ -383,9 +383,9 @@ def ho_sung(k): return ho(k, lambda s, a, b: s)[0]
 
 @letter(0xEAC)
 def lo_pali(k):
-    x1 = k.q * 0.90; x0 = k.w; cx = x1 - k.ro + k.w; cy = low(k)
+    x1 = k.q * 0.90; x0 = k.w; cx = x1 - k.ro + k.w; cy = low(k) + 0.25 * more(k)
     s = S(x1 + k.q * 0.03, k.T + k.h * 0.03).C(x1 - k.q * 0.03, k.y(0.80), x1 - k.q * 0.22, k.y(0.90), k.q * 0.52, k.y(0.97)).C(k.q * 0.22, k.y(1.03), x0, k.y(0.94), x0, k.y(0.78))
-    a, b = waist(k, s, lambda s: s.C(x0, k.y(0.08), x0 + k.q * 0.14, k.b, (x0 + x1) / 2, k.b).C(x1 - k.q * 0.10, k.b, x1, k.y(0.10), x1, cy)); return [a, b, loop(k, cx, cy)]
+    a, b = waist(k, s, lambda s: s.C(x0, k.y(0.08), x0 + k.q * 0.14, k.b, (x0 + x1) / 2, k.b).C(x1 - k.q * 0.10, k.b, x1, k.y(0.01), x1, cy - k.w * 1.25)); return [a, b, loop(k, cx, cy)]
 
 
 @letter(0xEAE)
@@ -421,7 +421,7 @@ def kh_nyo(k): x1 = k.q * 0.98 + 0.4 * more(k); return nyo(k, x1, lambda s: bowl
 @letter(0xEAF)
 def ellipsis(k):
     x1 = k.q * 0.80; hr, lw = k.hr * 0.9, k.lw; cy = k.T - hr - lw; y = cy - hr - lw / 2
-    return [S(x1, k.b).L(x1, k.t), wide(S(0, y).C(k.q * 0.34, y - k.h * 0.02, x1 - k.q * 0.08, y + k.h * 0.10, x1, k.T - lw * 0.9), k, lw), loop(k, 0, cy, hr, lw)]
+    return [S(x1, k.b).L(x1, k.t), wide(S(0, y).C(k.q * 0.34, y - k.h * 0.02, x1 - k.q * 0.08, y + k.h * 0.08, x1, k.T - lw * 1.6), k, lw), loop(k, 0, cy, hr, lw)]
 
 
 @letter(0xEB0)
@@ -438,7 +438,7 @@ def am(k): st = aa(k); r = k.sr * 1.12 + k.sw / 2; return st + [wide(lp.ring(k.r
 
 @letter(0xEBD)
 def nyo_sign(k):
-    x1 = k.q * 0.84; s = zig(k, x1).L(x1, k.D + k.h * 0.30); b = k.D + k.w; cy = k.D + low(k)
+    x1 = k.q * 0.84; s = zig(k, x1).L(x1, k.D + k.h * 0.30); b = k.D + k.w; cy = k.D + low(k) + k.h * 0.05
     return [s.C(x1, b + k.h * 0.08, x1 - k.q * 0.10, b, k.q * 0.42, b).C(k.q * 0.18, b, k.w, b + k.h * 0.09, k.w, cy - k.w * 0.9), loop(k, k.ro, cy)]
 
 
@@ -460,7 +460,7 @@ def oo(k):
 @letter(0xEC3)
 def ay(k):
     A = k.A + k.h * 0.12 - k.w; r = k.q * 0.33; cx = k.q * 0.06; x = 0; m = A - r * 1.05
-    s = S(cx - r * 0.95, m - k.h * 0.06).C(cx - r * 1.08, m + k.h * 0.02, cx - r, A, cx, A).C(cx + r, A, cx + r * 1.12, m + k.h * 0.02, cx + r * 0.86, m - k.h * 0.10)
+    s = S(cx - r * 0.95, m - k.h * 0.06).C(cx - r * 1.03, m + k.h * 0.09, cx - r, A, cx, A).C(cx + r, A, cx + r * 1.12, m + k.h * 0.02, cx + r * 0.86, m - k.h * 0.10)
     s.C(cx + r * 0.60, m - k.h * 0.24, x, k.y(0.66), x, k.y(0.48)); return [s.L(x, k.ro + k.w * 0.9), loop(k, x + k.d, k.ro)]
 
 
@@ -468,12 +468,12 @@ def ay(k):
 def ai(k):
     A = k.A + k.h * 0.18 - k.w; x = 0; x1 = k.q * 0.32 + 0.3 * more(k); y = k.y(0.98)
     s = S(x, k.ro + k.w * 0.9).L(x, k.y(0.52)).C(x, k.y(0.72), x1, k.y(0.70), x1, k.y(0.88)).C(x1, y, x1 - k.q * 0.14, y - k.h * 0.02, x + k.q * 0.04, y)
-    return [s, S(x + k.q * 0.04, y).C(x - k.q * 0.04, y + k.h * 0.10, x - k.q * 0.05, A - k.h * 0.06, x - k.q * 0.22, A), loop(k, x + k.d, k.ro)]
+    return [s, S(x + k.q * 0.04, y).C(x - k.q * 0.04, y + k.h * 0.10, x - k.q * 0.10, A - k.h * 0.09, x - k.q * 0.22, A), loop(k, x + k.d, k.ro)]
 
 
 @letter(0xEC6)
 def ko_la(k):
-    x1 = k.q * 0.98 + 0.3 * more(k); cy = k.y(0.47); s = hook(k, th_notched(k, k.w, x1, cy), x1, k.q * 0.08); return [s, loop(k, k.ro, cy)]
+    x1 = k.q * 0.98 + 0.3 * more(k); cy = k.y(0.47); s = hook(k, th_notched(k, k.w, x1, cy + k.w * 0.9), x1, k.q * 0.08); return [s, loop(k, k.ro, cy)]
 
 
 def th_notched(k, x0, x1, y0):
@@ -500,7 +500,7 @@ def tail(k, x, x0, y):
 @letter(0xED2)
 def two(k):
     x1 = k.q * 0.96; x0 = k.w; cy = low(k) + k.h * 0.06; s = tail(k, x1 - k.q * 0.05, x0, k.y(0.34))
-    s.C(x0, k.y(0.10), x0 + k.q * 0.16, k.b, x0 + (x1 - x0) * 0.52, k.b).C(x1 - k.q * 0.10, k.b, x1, k.y(0.12), x1, cy); return [s, loop(k, x1 + k.w - k.ro, cy)]
+    s.C(x0, k.y(0.10), x0 + k.q * 0.16, k.b, x0 + (x1 - x0) * 0.52, k.b).C(x1 - k.q * 0.10, k.b, x1, k.y(0.04), x1, cy - k.w * 0.9); return [s, loop(k, x1 + k.w - k.ro, cy)]
 
 
 def eave(k, x1, x0):
@@ -518,7 +518,7 @@ def three(k):
 def four(k):
     x0 = k.w; x1 = k.q * 0.94; cx = x1 - k.ro; cy = k.y(0.44); xs = cx - k.d
     s = tail(k, x1 - k.q * 0.06, x0, k.y(0.30)).C(x0, k.y(0.08), x0 + k.q * 0.05, k.b, x0 + k.q * 0.14, k.b).C(xs - k.q * 0.14, k.b, xs - k.q * 0.03, k.y(0.12), xs, k.y(0.24))
-    return [s, S(xs, cy).L(xs, k.y(0.20)).C(xs + k.q * 0.03, k.y(0.07), xs + k.q * 0.16, k.b, x1 + k.q * 0.03, k.b), loop(k, cx, cy)]
+    return [s, S(xs, cy - k.w * 0.9).L(xs, k.y(0.20)).C(xs + k.q * 0.03, k.y(0.07), xs + k.q * 0.16, k.b, x1 + k.q * 0.03, k.b), loop(k, cx, cy)]
 
 
 @letter(0xED4)
@@ -533,7 +533,7 @@ def five(k): hr, lw = k.hr * 0.82, k.lw * 0.86; return four(k) + [loop(k, k.q * 
 def six(k):
     x0 = k.w; x1 = k.q * 1.0 + 0.6 * more(k); cy = k.y(0.57); s = eave(k, x1, k.q * 0.18); m = (x0 + x1) / 2 + 0.2 * more(k); a = m - x0; ry = k.h * 0.17
     s.L(x1, k.b + ry).C(x1, k.b + ry * 0.35, x1 - a * 0.12, k.b, x1 - a * 0.42, k.b).C(m + a * 0.22, k.b, m + a * 0.06, k.y(0.12), m, k.y(0.24))
-    s.C(m - a * 0.06, k.y(0.12), m - a * 0.22, k.b, x0 + a * 0.42, k.b).C(x0 + a * 0.12, k.b, x0, k.b + ry * 0.35, x0, k.b + ry).L(x0, cy); hr, lw = k.hr * 0.9, k.lw - 0.25 * more(k); return [s, loop(k, hr + lw, cy, hr, lw)]
+    s.C(m - a * 0.06, k.y(0.12), m - a * 0.22, k.b, x0 + a * 0.42, k.b).C(x0 + a * 0.12, k.b, x0, k.b + ry * 0.35, x0, k.b + ry).L(x0, cy - k.w * 1.5); hr, lw = k.hr * 0.9, k.lw - 0.25 * more(k); return [s, loop(k, hr + lw, cy, hr, lw)]
 
 
 @letter(0xED7)
@@ -543,8 +543,8 @@ def seven(k): return ko(k, True, -1)[0]
 @letter(0xED8)
 def eight(k):
     x0 = k.w; x1 = k.q * 0.98 + 0.3 * more(k); cy = k.y(0.42); b = k.D + k.w; hr, lw = k.hr * 0.74, k.lw * 0.80; ro = hr + lw
-    s = th_notched(k, x0, x1, cy).L(x1, k.y(0.10)).C(x1, k.y(-0.10), x1 - k.q * 0.20, k.y(-0.10), k.q * 0.44, k.y(-0.15)).C(k.q * 0.14, k.y(-0.20), x0, k.y(-0.24), x0, b + k.h * 0.07).C(x0, b + k.h * 0.01, x0 + k.q * 0.07, b, x0 + k.q * 0.16, b)
-    return [s.C(k.q * 0.50, b, k.q * 0.48, k.D + ro * 1.5, x1 - ro * 0.8, k.D + ro * 2 - lw * 0.5), loop(k, k.ro, cy), loop(k, x1 - ro * 0.8, k.D + ro, hr, lw)]
+    s = th_notched(k, x0, x1, cy + k.w * 0.9).L(x1, k.y(0.10)).C(x1, k.y(-0.10), x1 - k.q * 0.20, k.y(-0.10), k.q * 0.44, k.y(-0.15)).C(k.q * 0.14, k.y(-0.20), x0, k.y(-0.24), x0, b + k.h * 0.07).C(x0, b + k.h * 0.01, x0 + k.q * 0.07, b, x0 + k.q * 0.16, b)
+    return [s.C(k.q * 0.50, b, k.q * 0.48, k.D + ro * 2 - k.w, x1 - ro * 0.8 - k.w * 1.6, k.D + ro * 2 - k.w), loop(k, k.ro, cy), loop(k, x1 - ro * 0.8, k.D + ro, hr, lw)]
 
 
 @letter(0xED9)
@@ -564,7 +564,7 @@ def dome(k, bar, dot):
     e = k.sw / 2; r = k.q * 0.33 + 0.3 * more(k); hi = k.P.xh * 0.27 + k.sw * 0.6 + (0.35 * more(k) if dot else 0); f = r * 0.55
     s = S(-f, e).C(-r * 1.05, e + hi * 0.10, -r * 1.12, hi - e, 0, hi - e).C(r * 1.12, hi - e, r * 1.05, e + hi * 0.10, f, e)
     if bar:
-        s.L(r + k.q * 0.16, e)
+        return [s, S(f, e).L(r + k.q * 0.16, e)] + ([Dot(0, hi * 0.40, min(k.sw * 0.62, 40))] if dot else [])
     return [s] + ([Dot(0, hi * 0.40, min(k.sw * 0.62, 40))] if dot else [])
 
 

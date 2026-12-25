@@ -15,6 +15,7 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 | 3 Shape | Same parts and holes as trusted fonts, and closest to the right letter. Passes when no more letters stand out than in a middle trusted font held against the others. Trusted fonts are measured, never copied |
 | 4 Real text | Direction, joining and marks; nothing touches or leaves the line |
 | Description | From Arabic on, a plain text file beside the font says what each character must look like (✅ Roger, 2026-12-25). `qa_describe.py` measures the finished font against it |
+| Zoomed in | From Thai on, `qa_zoom.py` looks for dents where strokes meet and strokes that poke into a ring. The other checks work at reading size and miss them. Accepted letters are listed in it with the reason |
 | 5 Native readers | Ideally two, one a type designer. Roger sends the test page |
 
 ```sh
@@ -22,11 +23,17 @@ apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao} culmus
 python3 tools/build_script.py hebrew         # preview font in build/scripts/
 python3 tools/qa_script.py hebrew            # checks 1 to 4 (--only 2 for one of them)
 python3 tools/qa_describe.py arabic          # the font against docs/scripts/arabic.txt (--trusted tests the file on trusted fonts)
+python3 tools/qa_zoom.py thai faults.png     # faults that only show when zoomed far in, circled in a picture
 python3 tools/make_reader_page.py hebrew     # page for check 5
 ```
 
 To add a script: write `tools/script_<name>.py` like `script_hebrew.py`, then add it to `TAGS` in `build_script.py` and to
 `SCRIPTS` in `qa_script.py` and `make_reader_page.py`.
+
+## Zoomed in: still to do
+The zoom check came with Thai. Run on the earlier scripts (2026-12-25) it marks 8 drawings in Hebrew, 14 in Armenian, 32 in Georgian,
+132 in Korean and 252 in Arabic. Most are small steps at the corner of a Z-like shape in ExtraBold; in Arabic the line also shows inside the ring of middle م.
+Nothing there changes how a letter reads. They get redrawn together in a later round. Until then `FLAT_BENDS` in `build_script.py` keeps them as merged.
 
 When readers approve a script, it joins the main fonts with a row in `GROUPS` in `tools/webfonts.py`, limits in `PART_LIMIT_KB` in
 `tools/qa_optimise.py` and a block in `tools/make_test_page.py`. Its marks go in its own web file. These scripts have no italic: list
@@ -103,25 +110,25 @@ that use the script, vowel and Quran marks, numbers, phrase signs, maths letters
 - Numbers, marks, phrase signs and rare letters have no reading check. Marks were checked for touching and position only.
 - Font Bakery: one failure, the long preview name.
 
-**Thai: for review, 2026-12-25.** 86 characters, every one Unicode lists as Thai (the baht sign ฿ was already in Arbux Sans). 44 KB. Checks 1
-to 4 and the description check pass.
+**Thai: for review, 2026-12-25.** 86 characters, every one Unicode lists as Thai (the baht sign ฿ was already in Arbux Sans). 47 KB. Checks 1
+to 4, the description check and the zoom check pass.
 
 - Traditional rings, not the loopless modern style, because the rings are what tells ค from ด and ข from บ.
-- **Reading:** Regular misreads 22.5, 11.8 and 10.7 letters per 1,000 at 12, 16 and 40px. The middle trusted font has 25.5, 9.6 and 8.6,
-  so this is a pass within the limit, not a tie. The first drawing had about 47 at 40px. That led to new heads for ข ฃ ช ซ ฆ ฑ and new shapes for ง
+- **Reading:** Regular misreads 21.2, 12.3 and 10.7 letters per 1,000 at 12, 16 and 40px. The middle trusted font has 25.5, 9.6 and 8.6,
+  so this is a narrow pass within the limit, not a tie (the 16px limit is 12.6). The first drawing had about 47 at 40px. That led to new heads for ข ฃ ช ซ ฆ ฑ and new shapes for ง
   and several small signs.
 - **Shape:** 8 of 55 letters stand out. The five trusted fonts have 5, 6, 10, 11 and 12.
 - Weak spot: in bold, ช is easy to read as ซ without context (the notch is the only difference).
 - ญ and ฐ lose their lower part before a sign below, by a font rule. ฎ and ฏ keep theirs, so ฎุ reaches further down than normal lines allow.
 
-**Lao: for review, 2026-12-25.** 83 characters, every one Unicode lists, with the 14 letters for Pali. 43 KB. Checks 1 to 4 and the
-description check pass.
+**Lao: for review, 2026-12-25.** 83 characters, every one Unicode lists, with the 14 letters for Pali. 46 KB. Checks 1 to 4, the
+description check and the zoom check pass.
 
-- **Reading:** Regular misreads 98.5, 67.9 and 83.5 per 1,000 at 12, 16 and 40px. The middle trusted font has 94.4, 76.8 and 89.1. The
+- **Reading:** Regular misreads 101.0, 70.2 and 81.4 per 1,000 at 12, 16 and 40px. The middle trusted font has 94.4, 76.8 and 89.1. The
   recogniser is weak at Lao in every font, so this check says less here than for other scripts.
-- **Shape:** 7 of 37 letters stand out. The four trusted fonts have 5, 6, 11 and 37. Only those four could be found.
+- **Shape:** 8 of 37 letters stand out. The four trusted fonts have 5, 6, 11 and 37. Only those four could be found.
 - The Pali letters have no reading or shape check: few fonts have them.
 - Vowel signs and tone marks sit over the middle of the letter, and left of a tall stem.
 
-Thai and Lao share `tools/loops.py` (rings, stems, stacked signs). Their description files were tested on trusted fonts first; Noto Looped
+Thai and Lao share `tools/loops.py` (rings, stems, stacked signs). It also joins each ring to its stem without a dent. Their description files were tested on trusted fonts first; Noto Looped
 agrees with every line of both. Font Bakery: one failure each, the long preview name.

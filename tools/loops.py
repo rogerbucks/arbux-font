@@ -3,6 +3,8 @@
 A ring is a little thinner than the stems in the heavy weights, so its hole stays open. A stem runs up to the middle of its ring, and their outer
 edges line up, so the outline turns from one into the other without a corner.
 """
+import math
+import skia
 from skeleton import S, Dot, ring
 
 
@@ -25,11 +27,13 @@ class K:
         self.sw = min(self.W, 52 + 0.36 * m)               # stroke of the small signs
         self.sr = 32 - 0.05 * m + self.sw / 2              # their ring, on its centre line
         self.gap = P.xh * 0.075
+        self.z = 2.0 * max(0, self.w - 36)                 # how far above a foot a slanting stroke starts, so that bold's squarer foot stays clean
 
     def y(self, f): return self.b + self.h * f
 
     def done(self, st, **at):
-        """Give every stroke its width. Rings and small signs have set theirs already."""
+        """Give every stroke its width, and every ring a smooth join. Rings and small signs have set theirs already."""
+        st = st + ties(self, st)
         for s in st:
             if not isinstance(s, Dot) and not hasattr(s, "set"):
                 s.wf = self.W / self.P.W
@@ -43,7 +47,42 @@ def wide(s, k, width):
 
 def loop(k, cx, cy, hr=None, lw=None):
     lw = lw or k.lw; r = (hr or k.hr) + lw / 2
-    return wide(ring(cx, cy, r, r), k, lw)
+    s = wide(ring(cx, cy, r, r), k, lw); s.ring = cx, cy, r + lw / 2, lw
+    return s
+
+
+def loose(s):
+    """A stroke that crosses a ring instead of running along its side: no join."""
+    s.loose = True
+    return s
+
+
+def ends(s):
+    """The two ends of an open stroke, each with the direction it points in."""
+    segs = [(v, [(q.x(), q.y()) for q in p]) for v, p in s.p if v in (skia.Path.kLine_Verb, skia.Path.kCubic_Verb)]
+    if not segs or hasattr(s, "ring"):
+        return []
+    way = lambda a, b: ((b[0] - a[0]) / math.dist(a, b), (b[1] - a[1]) / math.dist(a, b))
+    a, z = segs[0][1], segs[-1][1]
+    return [(a[0], way(a[1], a[0])), (z[-1], way(z[-2], z[-1]))]
+
+
+def ties(k, st):
+    """Where a stroke runs into the side of a ring, a short piece along their shared outer edge, so that the outline has no dent there."""
+    out = []
+    for r in st:
+        if not hasattr(r, "ring"):
+            continue
+        cx, cy, ro, lw = r.ring
+        for s in st:
+            if isinstance(s, Dot) or hasattr(s, "set") or hasattr(s, "loose"):
+                continue
+            for (x, y), (dx, dy) in ends(s):
+                x, y = x - cx, y - cy; back = -(x * dx + y * dy); n = x + back * dx, y + back * dy; d = math.hypot(*n)
+                if 0.3 * k.w < back < 2.1 * k.w and abs(d - (ro - k.w)) < 1.5:
+                    a = (ro - lw / 2) / d; px, py = cx + n[0] * a, cy + n[1] * a; far = back + 0.25 * k.w
+                    out.append(wide(S(px, py).L(px - dx * far, py - dy * far), k, lw))
+    return out
 
 
 def head(k, x, y0, side=-1, top=None, foot=None):
