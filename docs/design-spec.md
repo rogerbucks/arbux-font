@@ -125,8 +125,8 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger, 2026-12-23:** cover all of Unicode for Latin, Greek, Cyrillic and symbols, about 7,600 characters, all drawn as
   Arbux originals ("I want them all done").
 - ✅ **Roger, 2026-12-24:** add overseas scripts too, all drawn as Arbux originals. Each is a labelled preview, outside the main
-  fonts, until native readers approve it. Hebrew was first, then Armenian, Georgian, Korean, Arabic, Thai, Lao, Hindi, Bengali and
-  Punjabi.
+  fonts, until native readers approve it. Hebrew was first, then Armenian, Georgian, Korean, Arabic, Thai, Lao, Hindi, Bengali,
+  Punjabi and Gujarati.
   Checks and status: `overseas-scripts.md`.
 - ✅ **Roger, 2026-12-25:** every script in Unicode ("Fully unicode"), one after another. A plain text file beside each new
   script says what each character must look like, and the font is checked against it (`scripts/`).

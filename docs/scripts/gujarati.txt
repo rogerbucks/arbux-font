@@ -1,0 +1,157 @@
+GUJARATI SCRIPT: WHAT EACH CHARACTER MUST LOOK LIKE
+
+Written before the letters were drawn, from the standard way each letter is built and by looking at published fonts, not from our drawings.
+Then tested on trusted fonts. tools/qa_describe.py checks a font against it.
+
+HOW TO READ IT
+Gujarati has no headline: that is what tells it from Hindi. Letters stand side by side.
+Stem: an upright from the top to the foot: right, middle or none. In most fonts it ends in a small foot that curves to the right; in others it is
+plain. Arbux has the small foot. A sign that hangs from the stem takes the place of the foot.
+Loops are closed rings, given as height and side: "middle left" is a ring halfway up on the left. "over" is above the letters.
+"?" after a loop means it is optional: styles differ. Many fonts start a stroke with a round drop. Arbux uses a plain small curl or bar.
+A slash means either is right. Below: whether the letter drops clearly below the line ("yes/no": styles differ).
+Parts: how many separate pieces. Where: letter, or a sign above, below, left or right of one.
+
+CHARACTERS
+code | character | where | headline | stem | loops | below | parts | description
+U+0A81 | ઁ | above | - | - | 0 | - | 2 | a small cup, open upwards, with a dot in it: the vowel is said through the nose
+U+0A82 | ં | above | - | - | 0 | - | 1 | a dot above
+U+0A83 | ઃ | right | - | - | 0/2 | - | 2 | two small rings or dots, one over the other
+U+0A85 | અ | letter | none | right | none | no | 1 | the round head of ra at the left, its bowl running right into a short upright, and a bar from there into a right stem
+U+0A86 | આ | letter | none | right | none | no | 2 | the letter a with a second stem at its right
+U+0A87 | ઇ | letter | none | none/right | none | no | 1 | two round bowls open to the right, one over the other, and from the lower one a long stroke that rises at the right above the letter
+U+0A88 | ઈ | letter | none | none/right | middle/top/bottom right/middle? | no | 1 | as the letter i, but the long stroke ends in an arch at the top that hooks down to the right
+U+0A89 | ઉ | letter | none | none | none | no | 1 | a small 3 inside a long curve that rises at the left and over the top
+U+0A8A | ઊ | letter | none | right | none | no | 1 | a small 3 inside a long curve that rises at the left, arches over the top and comes down as a right stem
+U+0A8B | ઋ | letter | none | none/middle/right | top/middle middle?, top/middle right?, middle right/middle? | no/yes | 1 | a round roof at the left, a slanting leg back to the left, a middle stem, and at its right a curl with a hook under it
+U+0A8C | ઌ | letter | none | none | none | yes/no | 1 | a wide m of two round arches whose right leg curls inwards and ends in a small hook at the foot
+U+0A8D | ઍ | letter | none | right | none | no | 1/2 | the letter e with the short candra tick above
+U+0A8F | એ | letter | none | right | none | no | 1/2 | the letter a with one slanting stroke above its stem
+U+0A90 | ઐ | letter | none | right | none | no | 1/2/3 | the letter a with two slanting strokes above its stem
+U+0A91 | ઑ | letter | none | right | none | no | 2/3 | the letter aa with the short candra tick above
+U+0A93 | ઓ | letter | none | right | none | no | 2/3 | the letter aa with one slanting stroke above its right stem
+U+0A94 | ઔ | letter | none | right | none | no | 2/3/4 | the letter aa with two slanting strokes above its right stem
+U+0A95 | ક | letter | none | none | none | no | 1 | two bends like an S turned round, with a slanting bar across the waist
+U+0A96 | ખ | letter | none | right | none | no | 1 | a deep cup with a flag at the top left, a short upright, and a bar from there into a right stem
+U+0A97 | ગ | letter | none | right | none | no | 2 | a round curve open to the left, and a stem of its own at the right
+U+0A98 | ઘ | letter | none | right | none | no | 1 | a small bowl open to the right over a bigger one that runs into a right stem
+U+0A99 | ઙ | letter | none | none | none | no | 2 | the letter dda with a dot at its right
+U+0A9A | ચ | letter | none | right | none | no | 1 | the round head of ra at the left, its lower bowl running into a right stem
+U+0A9B | છ | letter | none | none | top right/middle? | no | 1 | two bowls open to the right, one over the other, and from the lower one a big round that rises at the right and curls inwards at the top
+U+0A9C | જ | letter | none | none | bottom/middle middle/right, top/middle left? | no | 1 | a curl at the top left whose stroke crosses itself in a loop at the foot and rises to the top right
+U+0A9D | ઝ | letter | none | none/right/middle | none | no | 1 | a round curve open to the left, and against its right side a slanting stroke with a second curve open to the left
+U+0A9E | ઞ | letter | none | right | none | no | 1 | a round curve open to the left with a bar from its right side into a right stem
+U+0A9F | ટ | letter | none | none | none | no | 1 | a round top open to the left and a bowl open to the right, like the figure 2 with a round foot
+U+0AA0 | ઠ | letter | none | none | bottom/middle middle | no | 1 | a small bend at the top open to the right, and a closed ring below
+U+0AA1 | ડ | letter | none | none | none | no | 1 | a letter S: open to the right above and open to the left below
+U+0AA2 | ઢ | letter | none | none | bottom/middle right/middle | no | 1 | the letter tta whose foot turns up and in to a small closed loop
+U+0AA3 | ણ | letter | none | right | none | no/yes | 3 | a left stem that bends to the right at the foot, a round curve open to the left over it, and a right stem
+U+0AA4 | ત | letter | none | right | none | no | 1 | a bar from a right stem that turns down into a curve open to the right
+U+0AA5 | થ | letter | none | right | top left/middle? | no | 1 | a small curl at the top left, a bowl below it that runs into a right stem
+U+0AA6 | દ | letter | none | none | none | no | 1 | two bowls open to the right, one over the other
+U+0AA7 | ધ | letter | none | right | none | no | 1 | a slanting tick and a small bowl over a bigger bowl that runs into a right stem
+U+0AA8 | ન | letter | none | right | middle left/middle? | no | 1 | a bar from a right stem to the left that ends in a small drop, curl or ring
+U+0AAA | પ | letter | none | right | none | no | 1 | a cup with a flag at the top left that runs into a right stem
+U+0AAB | ફ | letter | none | none | none | no/yes | 1 | the letter ka whose foot ends in a small bend and a tail down to the right
+U+0AAC | બ | letter | none | right | none | no | 1 | a round bowl open at the top, a short upright, and a bar from there into a right stem
+U+0AAD | ભ | letter | none | right | middle middle/left? | no | 1 | a tall hoop, open at the foot, whose right side ends in a small curl, and a bar from there into a right stem
+U+0AAE | મ | letter | none | right | middle/bottom left/middle? | no | 1 | a stroke with a flag at the top left that ends in a small curl or ring at the foot, and a bar from there into a right stem
+U+0AAF | ય | letter | none | right | none | no | 1 | a small round curve open to the left over a bowl that runs into a right stem
+U+0AB0 | ર | letter | none | none | bottom left? | no | 1 | a round top open to the left, a small bend at the waist, and a leg down to the right, like the figure 2
+U+0AB2 | લ | letter | none | right | none | no | 1/2 | a big round open to the right, and a bar from inside it into a right stem
+U+0AB3 | ળ | letter | none | right | none | no | 1 | a bowl whose right side rises into an arch that comes down as a right stem
+U+0AB5 | વ | letter | none | right | none | no | 1 | a round open to the right at the top that runs into a right stem
+U+0AB6 | શ | letter | none | right | top left/middle? | no | 2 | a small curl at the top left, a small bend at the waist, a leg down to the right, and a right stem of its own
+U+0AB7 | ષ | letter | none | right | middle/top middle | no | 1 | the letter pa with a slanting bar across its bowl
+U+0AB8 | સ | letter | none | right | none | no | 1 | the letter ra with a bar from its middle into a right stem
+U+0AB9 | હ | letter | none | none | middle right? | no/yes | 1/2 | a small bowl open to the right, a second round curling inwards under it, and outside both a long curve that ends open at the right foot
+U+0ABC | ઼ | below | - | - | 0 | - | 1 | one dot below
+U+0ABD | ઽ | letter | none | none | none | no | 1 | a letter S, as the letter dda: an a that is not said
+U+0ABE | ા | right | - | - | 0 | - | 1 | a stem after the letter
+U+0ABF | િ | left | - | - | 0 | - | 1 | a stem before the letter with an arch over the letter to the right
+U+0AC0 | ી | right | - | - | 0 | - | 1 | a stem after the letter with an arch to the left, over the letter
+U+0AC1 | ુ | below | - | - | 0 | - | 1 | a small round below that opens to the left
+U+0AC2 | ૂ | below | - | - | 0 | - | 1 | a small round below that opens to the right and ends in a tail down to the right
+U+0AC3 | ૃ | below | - | - | 0 | - | 1 | a small curve below, open to the right
+U+0AC4 | ૄ | below | - | - | 0 | - | 1 | two small curves below, open to the right, one under the other
+U+0AC5 | ૅ | above | - | - | 0 | - | 1 | a short tick above: a small cup leaning to the right
+U+0AC7 | ે | above | - | - | 0 | - | 1 | one slanting stroke above, down to the right onto the stem
+U+0AC8 | ૈ | above | - | - | 0 | - | 1/2 | two slanting strokes above
+U+0AC9 | ૉ | right | - | - | 0 | - | 1/2 | a stem after the letter with a short candra tick above
+U+0ACB | ો | right | - | - | 0 | - | 1/2 | a stem after the letter with one slanting stroke above
+U+0ACC | ૌ | right | - | - | 0 | - | 1/2/3 | a stem after the letter with two slanting strokes above
+U+0ACD | ્ | below | - | - | 0 | - | 1 | a short stroke that slants down to the right: no vowel follows
+U+0AD0 | ૐ | letter | none | none/right/middle | middle right?, middle middle/right?, top middle? | no/yes | 3 | om: a figure 3 with a curve at its right, and a small cup with a dot above
+U+0AE0 | ૠ | letter | none | none/middle/right | top/middle middle?, top/middle right?, middle right/middle? | no/yes | 1 | the letter vocalic r with a second hook at its right
+U+0AE1 | ૡ | letter | none | none | none | yes/no | 1 | the letter vocalic l with a second small hook under it
+U+0AE2 | ૢ | below | - | - | 0 | - | 1/2 | a very small m below with a curl: the sign for vocalic l
+U+0AE3 | ૣ | below | - | - | 0 | - | 1/2 | the same with a second small hook
+U+0AE6 | ૦ | letter | none | none | middle middle | no | 1 | zero: a ring
+U+0AE7 | ૧ | letter | none | right/none | top/middle left/middle | no | 1 | one: a ring at the top with a stem down at its right that ends in a small foot
+U+0AE8 | ૨ | letter | none | none | bottom/middle left/middle? | no | 1 | two: a round top open to the left, a small bend at the waist, and a leg down to the right
+U+0AE9 | ૩ | letter | none | none/right | none | no | 1 | three: two curves open to the left
+U+0AEA | ૪ | letter | none | none | bottom/middle middle | no | 1 | four: a cup, open upwards, whose strokes cross into a closed loop
+U+0AEB | ૫ | letter | none | right | none | no | 1 | five: like the letter pa
+U+0AEC | ૬ | letter | none | none | middle middle/right? | no/yes | 1 | six: a curve open to the right, a small bend at the waist, and a curve open to the left
+U+0AED | ૭ | letter | none | none | top/middle middle/right? | no | 1 | seven: a big curve, open to the upper left, that curls inwards at the top
+U+0AEE | ૮ | letter | none | none | none | no | 1 | eight: a slanting stroke down to the left that turns into a bowl open to the right
+U+0AEF | ૯ | letter | none | none | none | no | 2 | nine: a big round open to the right with a short bar inside it
+U+0AF0 | ૰ | letter | none | none | middle/bottom/top middle | no | 1 | the abbreviation sign: a small ring
+U+0AF1 | ૱ | letter | none | none | bottom right, bottom left? | yes/no | 2 | the rupee sign: the syllable ru with a small ring at the foot of its right side
+U+0AF9 | ૹ | letter | none | none | bottom/middle middle/right, top/middle left? | no/yes | 4 | the letter ja with three dots below
+U+0AFA | ૺ | above | - | - | 0 | - | 1 | the sign sukun: a small hook above, open to the left
+U+0AFB | ૻ | above | - | - | 0 | - | 1 | the sign shadda: a small w above
+U+0AFC | ૼ | above | - | - | 0 | - | 1 | the sign maddah: a short wave above
+U+0AFD | ૽ | above | - | - | 0 | - | 3 | three dots above in a triangle
+U+0AFE | ૾ | above | - | - | 1 | - | 1 | a small ring above
+U+0AFF | ૿ | above | - | - | 2 | - | 1/2 | two small rings above, side by side
+
+JOINED LETTERS
+A letter followed by the no-vowel sign and another letter joins it, and the no-vowel sign must not show.
+rule | how it must look
+half letters | a letter with a stem loses the stem and stands close to the next letter: સ્ત, ન્ત
+ka, pha, ja | they have no stem: they keep their shape and lean on the next letter: ક્ત, જ્ય
+ra second | ર after a letter with a stem becomes a slanting leg at the lower left of the stem: પ્ર. Under a round letter it is a small roof: ટ્ર
+ra first | ર before a letter becomes a hook above the stem of the letter after it, open to the right: ર્પ
+own shapes | ક્ષ જ્ઞ ત્ર શ્ર દ્ર ત્ત and the groups with દ and હ have shapes of their own
+stacks | two of ટ ઠ ડ ઢ stand one over the other
+
+SEQUENCES
+text | parts | headline | wider than one letter | what it is
+ક્ષ | 1/2 | none | no | kssa: one curl over a loop at the left, with a tail, and a bar into a right stem
+જ્ઞ | 1 | none | no | jnya: a bend like dda whose foot has a tail, and a bar along the top into a right stem
+ત્ર | 1 | none | no | tra: a round roof into a right stem, and a slanting leg back to the left
+શ્ર | 1 | none | no | shra: a small curl at the top left, a bar into a right stem, and a slanting leg back to the left
+પ્ર | 1 | none | no | pa with ra: a slanting leg at the lower left of the stem
+ગ્ર | 2 | none | no | ga with ra
+બ્ર | 1 | none | no | ba with ra
+ક્ર | 1 | none | no | ka with ra: a short slanting leg inside its lower bend
+દ્ર | 1 | none | no | da with ra
+ટ્ર | 1/2 | none | no | tta with ra: a small roof below, open downwards
+ડ્ર | 1/2 | none | no | dda with ra: the same
+ર્પ | 1/2 | none | no | ra before pa: a small hook above the stem, open to the right
+ર્મ | 1/2 | none | no | ra before ma: the same
+સ્ત | 1/2 | none | yes | half sa and ta
+ન્ત | 1/2 | none | yes | half na and ta
+ક્ત | 1/2 | none | yes | ka and ta
+પ્ત | 1/2 | none | yes | half pa and ta
+મ્મ | 1/2 | none | yes | half ma and ma
+લ્લ | 1/2/3 | none | yes | half la and la
+વ્ય | 1/2 | none | yes | half va and ya
+ખ્ય | 1/2 | none | yes | half kha and ya
+ચ્ચ | 1/2 | none | yes | half ca and ca
+જ્ય | 1/2 | none | yes | ja and ya
+ત્ય | 1/2 | none | yes | half ta and ya
+ષ્ટ | 1/2 | none | yes | half ssa and tta
+ત્ત | 1/2 | none | no | tta: the letter ta with two bars
+દ્ધ | 1 | none | no | da with dha under it
+દ્ય | 1 | none | no | da with ya
+દ્વ | 1 | none | no | da with va under it
+હ્મ | 1 | none | no | ha with ma
+દ્દ | 1 | none | no | da with da under it
+ટ્ટ | 1/2 | none | no | tta over tta
+ઠ્ઠ | 1/2 | none | no | ttha over ttha
+રુ | 1 | none | no | ra with u: the sign starts at its right side
+રૂ | 1/2 | none | no | ra with uu: like a figure 3 with a tail
+જી | 1 | none | yes/no | ja with ii: its right arm sweeps round and down under the letter
+જા | 1 | none | yes | ja with aa: its right arm runs into the stem

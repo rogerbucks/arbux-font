@@ -27,9 +27,21 @@ UNEVEN = "Tap any word that looks uneven, too tight or too loose."
 def span(a, b): return [chr(u) for u in range(a, b + 1)]
 
 
+GU = "સવારે અમે નદી કિનારે ફરવા ગયા. બજારમાં તાજાં શાકભાજી અને ફળ વેચાતાં હતાં. વરસાદ પડે તે પહેલાં બાળકો શાળાએથી ઘરે પાછાં આવ્યાં."
 PA = "ਸਵੇਰੇ ਅਸੀਂ ਨਦੀ ਦੇ ਕੰਢੇ ਸੈਰ ਕਰਨ ਗਏ। ਬਾਜ਼ਾਰ ਵਿੱਚ ਤਾਜ਼ੀਆਂ ਸਬਜ਼ੀਆਂ ਅਤੇ ਫਲ ਵਿਕ ਰਹੇ ਸਨ। ਮੀਂਹ ਪੈਣ ਤੋਂ ਪਹਿਲਾਂ ਬੱਚੇ ਸਕੂਲ ਤੋਂ ਘਰ ਮੁੜ ਆਏ।"
 BN = "সকালে নদীর ধারে হাঁটতে হাঁটতে আমরা গল্প করছিলাম। বাজারে তাজা মাছ, সবজি আর ফল বিক্রি হচ্ছিল। বৃষ্টি নামার আগে ছেলেমেয়েরা স্কুল থেকে বাড়ি ফিরল।"
 SCRIPTS = {
+    "gujarati": dict(name="Gujarati", lang="gu", dir="ltr", own="જે અક્ષર કે શબ્દ ખોટો લાગે તેના પર દબાવો.", version="1", parts=[
+        ("letters", "The letters", SHAPE, "big", list("અઆઇઈઉઊઋએઐઓઔકખગઘઙચછજઝઞટઠડઢણતથદધનપફબભમયરલળવશષસહ") + ["ક્ષ", "જ્ઞ"]),
+        ("vowels", "Vowel signs and other signs", SHAPE, "mid", ["ક" + c for c in "ાિીુૂૃેૈોૌૅૉંઃ"] + ["ક્", "ર્ક", "રુ", "રૂ", "જા", "જી", "હૃ", "દૃ", "ઍ", "ઑ", "ૐ", "૱"]),
+        ("bold", "The letters in bold", BOLD, "big bold", list("અઆઇઈઉઊઋએઐઓઔકખગઘઙચછજઝઞટઠડઢણતથદધનપફબભમયરલળવશષસહ") + ["ક્ષ", "જ્ઞ"]),
+        ("alike", "Letters that are easy to mix up", ALIKE, "mid", ["ક ફ", "ઘ ધ દ", "ય ચ થ", "ડ ટ ઠ ઢ", "ગ ણ ળ", "ન ત મ", "શ સ ર", "ખ બ ભ", "પ ષ વ", "ઇ ઈ છ", "ઉ ઊ", "જ ઝ ઞ", "હ હૃ", "૨ ર", "૬ ૭ ૯"]),
+        ("joined", "Joined letters", "Are these the forms you expect? Tap any that look wrong or old-fashioned.", "mid", "ક્ષ જ્ઞ ત્ર શ્ર દ્ર પ્ર ક્ર ટ્ર ત્ત દ્દ દ્ધ દ્વ દ્મ દ્ય હ્મ હ્ય હ્ન હ્વ હ્ર ન્ન ગ્ન શ્વ શ્ચ ટ્ટ ઠ્ઠ ડ્ડ ક્ત ક્ય જ્ય સ્ત ન્ત મ્મ લ્લ ષ્ટ સ્ત્ર".split()),
+        ("text", "Normal reading size", UNEVEN, "text", GU.split()),
+        ("small", "Small text", "Tap any word that is hard to read.", "small", GU.split()),
+        ("points", "Signs above and below", "Tap a word if a sign is missing, misplaced or touching.", "points", "ગુજરાતી કર્યું ધર્મ સૂર્ય વિદ્યાર્થી હિન્દુસ્તાન પ્રકૃતિ કૃષ્ણ ચોંટેલું ઊંચું પાંચ મૈત્રી કૌટુંબિક કૉલેજ કૅમેરા શક્તિ બુદ્ધિ સ્ત્રી".split()),
+        ("mixed", "Beside English and numbers", "Does the Gujarati look the same size and weight as the English?", "text", ["અમદાવાદ", "Ahmedabad", "ગુજરાત", "Gujarat", "2026", "૦૧૨૩૪૫૬૭૮૯", "પુસ્તક", "Book", "પાણી", "Water"]),
+    ]),
     "punjabi": dict(name="Punjabi", lang="pa", dir="ltr", own="ਜਿਹੜਾ ਅੱਖਰ ਜਾਂ ਸ਼ਬਦ ਗ਼ਲਤ ਲੱਗੇ, ਉਸ ਨੂੰ ਦਬਾਓ।", version="1", parts=[
         ("letters", "The letters", SHAPE, "big", list("ੳਅੲਸਹਕਖਗਘਙਚਛਜਝਞਟਠਡਢਣਤਥਦਧਨਪਫਬਭਮਯਰਲਵੜ") + ["ਸ਼", "ਖ਼", "ਗ਼", "ਜ਼", "ਫ਼", "ਲ਼"]),
         ("vowels", "Vowels and signs", SHAPE, "mid", list("ਅਆਇਈਉਊਏਐਓਔ") + ["ਸ" + c for c in "ਾਿੀੁੂੇੈੋੌੰਂੱ"] + ["ੴ", "।"]),
