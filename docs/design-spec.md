@@ -167,6 +167,9 @@ small print values. None of them has been tested with readers. Sizes are at 100%
   inside. All are Arbux originals. This replaces the decision of 2026-12-21 to leave colour emoji to the device.
 - 💡 **Claude:** it is a separate font, so Sans and Mono keep their approved one-colour symbols and their size. All 3,944 emoji of Unicode 17 are
   in: 1,914 pictures and 2,030 skin-tone versions. Signs that Arbux Sans has keep that drawing, with colour added.
+- ✅ **Roger, 2026-12-25:** the playing cards have colour. Hearts and diamonds are red, spades and clubs dark, and tarot trumps have a gold
+  star. In Sans and Mono they stay in one colour.
+- 💡 **Claude, 2026-12-25:** coloured cards, 🃏 included, are as high as a capital letter, so that the ranks read in a line of text.
 - 💡 **Claude:** one weight, never slanted. In bold the outline would swallow the colour.
 - 💡 **Claude:** the format is COLR version 0, because Safari can't show version 1. Apps without colour fonts show a one-colour drawing. For a
   country's flag that is its two letters.

@@ -4,7 +4,7 @@ What changed in each release. `tools/build_release.py` copies the section for th
 
 ## 0.300
 
-- **Playing cards:** all 82, with four suits, jokers, the card back and the tarot trumps, in Arbux Sans and Arbux Mono.
+- **Playing cards:** all 82, with four suits, jokers, the card back and the tarot trumps, in Arbux Sans and Arbux Mono. Arbux Colour has them in colour.
 
 ## 0.200
 
