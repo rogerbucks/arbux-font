@@ -1,0 +1,62 @@
+SHAVIAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Shavian spells English by its sounds and has no capitals. Tall letters rise to capital height, deep letters drop below the line, and short letters fill the space between.
+Many letters are another letter turned round, so height, depth and direction tell them apart.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, or tall (rises above the other letters). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10450 | 𐑐 | letter | none | normal | no | 1 | a tall stem whose top turns over to the left
+U+10451 | 𐑑 | letter | none | normal | no | 1 | a tall stem with a slanting flag at the left of its top, like the digit 1
+U+10452 | 𐑒 | letter | none | normal | no | 1 | a C with a short stem that rises from its upper end
+U+10453 | 𐑓 | letter | none | normal | no | 1 | a tall stem whose foot turns to the left
+U+10454 | 𐑔 | letter | none | normal | no | 1 | a tall stroke that curves down from the top left and curls round at the foot
+U+10455 | 𐑕 | letter | none | normal | no | 1 | a tall narrow S
+U+10456 | 𐑖 | letter | none | normal | no | 1 | a tall stroke that comes down to the left and turns right along the line
+U+10457 | 𐑗 | letter | none | normal | no | 1 | the same as 𐑖 with a short bar at its upper left
+U+10458 | 𐑘 | letter | none | normal | no | 1 | a tall line that slants down to the right
+U+10459 | 𐑙 | letter | middle/top middle | normal | no | 1 | a tall narrow loop whose ends cross at the foot
+U+1045A | 𐑚 | letter | none | normal | yes | 1 | a deep stem whose foot turns to the right
+U+1045B | 𐑛 | letter | none | normal | yes | 1 | a deep stem with a slanting flag at the right of its foot
+U+1045C | 𐑜 | letter | none | normal | yes | 1 | a round stroke open at the left, with a short stem that drops from its lower end
+U+1045D | 𐑝 | letter | none | normal | yes | 1 | a deep stem whose top turns to the right
+U+1045E | 𐑞 | letter | none | normal | yes | 1 | a curl at the top whose left side runs down to the right below the line
+U+1045F | 𐑟 | letter | none | normal | yes | 1 | a deep narrow S facing the other way
+U+10460 | 𐑠 | letter | none | normal | yes | 1 | a stroke that starts along the top and comes down to the left below the line
+U+10461 | 𐑡 | letter | none | normal | yes | 1 | the same as 𐑠 with a short bar at its lower right
+U+10462 | 𐑢 | letter | none | normal | yes | 1 | a deep line that slants up to the right
+U+10463 | 𐑣 | letter | bottom/under middle | normal | yes | 1 | a deep narrow loop whose ends cross at the top
+U+10464 | 𐑤 | letter | none | normal | no | 1 | a short C
+U+10465 | 𐑥 | letter | none | normal | no | 1 | a short S-shaped stroke that rises to the right
+U+10466 | 𐑦 | letter | none | normal | no | 1 | a short upright
+U+10467 | 𐑧 | letter | none | normal | no | 1 | a short stem whose foot turns to the right
+U+10468 | 𐑨 | letter | none | normal | no | 1 | a short stem whose foot turns to the left
+U+10469 | 𐑩 | letter | none | normal | no | 1 | a short stem whose top turns to the right
+U+1046A | 𐑪 | letter | none | normal | no | 1 | a short stem whose top turns to the left
+U+1046B | 𐑫 | letter | none | normal | no | 1 | like Latin small v
+U+1046C | 𐑬 | letter | none | normal | no | 1 | a stroke that comes down to a point at the left and turns back to the right, like a curly bracket
+U+1046D | 𐑭 | letter | none | normal | no | 1 | a small c whose lower end comes to a point and sweeps down to the left
+U+1046E | 𐑮 | letter | none | normal | no | 1 | a short C facing left
+U+1046F | 𐑯 | letter | none | normal | no | 1 | a short S-shaped stroke that falls to the right
+U+10470 | 𐑰 | letter | none | normal | no | 1 | two short uprights joined by a slanting line, the left one high and the right one low
+U+10471 | 𐑱 | letter | none | normal | no | 1 | a bar at the top, with a curve from its left end down to the right
+U+10472 | 𐑲 | letter | none | normal | no | 1 | a bar at the top, with a curve from its right end down to the left
+U+10473 | 𐑳 | letter | none | normal | no | 1 | like the digit 7
+U+10474 | 𐑴 | letter | bottom/middle middle | normal | no | 1 | like Latin small o
+U+10475 | 𐑵 | letter | none | normal | no | 1 | like Latin small v upside down
+U+10476 | 𐑶 | letter | none | normal | no | 1 | a stroke that comes down to a point at the right and turns back to the left
+U+10477 | 𐑷 | letter | none | normal | no | 1 | a small hook at the top whose lower end comes to a point and sweeps down to the right
+U+10478 | 𐑸 | letter | none | normal | no | 1 | a big round stroke open at the foot, whose left side comes to a point inside and sweeps down to the left
+U+10479 | 𐑹 | letter | none | normal | no | 1 | a big round stroke open at the top, whose left side comes to a point and turns over inside
+U+1047A | 𐑺 | letter | none | normal | no | 1 | a big C facing left with a small c hanging from its left side
+U+1047B | 𐑻 | letter | none | normal | no | 1 | a big C facing left with a small c on top of its left side
+U+1047C | 𐑼 | letter | none | normal | no | 1 | a round stroke that rises from the left foot, goes over the top and curls back along the line
+U+1047D | 𐑽 | letter | none | normal | no | 1 | the same as 𐑼 with a stem at the left
+U+1047E | 𐑾 | letter | none | normal | no | 1 | like Latin small r
+U+1047F | 𐑿 | letter | none | normal | no | 1 | a tall slanting line, then a shape like Latin small v upside down

@@ -1,0 +1,72 @@
+TIFINAGH: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 4 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Tifinagh letters stand on the line and are all the same height, except the small ring for the vowel a. They are built from straight lines, rings and dots.
+Many letters differ by one bar or one dot. U+2D7F, the consonant joiner, is invisible.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, or tall (rises above the other letters). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+2D30 | ⴰ | letter | bottom/middle middle? | normal | no | 1 | a small ring on the line, half the height of the other letters
+U+2D31 | ⴱ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a big ring with a bar across it
+U+2D32 | ⴲ | letter | middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a big ring with a cross inside
+U+2D33 | ⴳ | letter | top middle | normal | no | 1 | like Latin X with a bar across the top
+U+2D34 | ⴴ | letter | bottom middle | normal | no | 1 | like Latin X with a bar across the foot
+U+2D35 | ⴵ | letter | top middle, bottom middle | normal | no | 1 | like Latin X with a bar across the top and the foot: an hourglass
+U+2D36 | ⴶ | letter | none | normal/tall | no | 3 | an upright with a dot at each side of its top
+U+2D37 | ⴷ | letter | none | normal | no | 1 | like Latin V upside down
+U+2D38 | ⴸ | letter | none | normal | no | 1 | like Latin V
+U+2D39 | ⴹ | letter | none | normal/tall | no | 1 | like Latin E
+U+2D3A | ⴺ | letter | none | normal | no | 1 | like Latin E facing left
+U+2D3B | ⴻ | letter | top middle, bottom middle | normal | no | 3 | two small rings, one above the other, with a bar between them
+U+2D3C | ⴼ | letter | none | normal/tall | no | 1/2 | like Latin H with a short bar outwards at every end
+U+2D3D | ⴽ | letter | middle/top left/middle | normal | no | 1 | a stem and a bar at the top closed by a slanting line into a triangle, with a leg to the lower right
+U+2D3E | ⴾ | letter | none | normal | no | 3 | three dots: two at the left, one at the right
+U+2D3F | ⴿ | letter | bottom/middle left/middle | normal | no | 1 | a stem and a bar at the foot closed by a slanting line into a triangle, with an arm to the upper right
+U+2D40 | ⵀ | letter | middle left/middle, middle middle/right | normal/tall | no | 1 | a big ring with an upright through its middle
+U+2D41 | ⵁ | letter | middle/top left/middle, bottom/middle middle/right | normal | yes/no | 1 | a big ring crossed by a slanting line that sticks out at both ends
+U+2D42 | ⵂ | letter | none | normal/tall | no | 4 | four dots in a column
+U+2D43 | ⵃ | letter | none | normal | no | 1 | a slanting line with a leg to the lower right, like Greek lambda facing the other way
+U+2D44 | ⵄ | letter | none | normal | no | 1 | a square arch with a stem on top
+U+2D45 | ⵅ | letter | none | normal | no | 1 | like Latin X with a short upright in its upper half
+U+2D46 | ⵆ | letter | none | normal | no | 4 | four dots in a square
+U+2D47 | ⵇ | letter | middle/top left/middle | normal | no | 1 | a triangle at the upper left with a bar along the foot
+U+2D48 | ⵈ | letter | none | normal | no | 3 | three dots in a row
+U+2D49 | ⵉ | letter | none | normal/tall | no | 1 | a zigzag, like Greek sigma with slanting ends
+U+2D4A | ⵊ | letter | none | normal | no | 1 | like Latin I with bars at the top and the foot
+U+2D4B | ⵋ | letter | none | normal | no | 1/2 | two round strokes that touch in the middle, back to back
+U+2D4C | ⵌ | letter | middle middle | normal/tall | no | 1 | two uprights crossed by two bars, like a number sign
+U+2D4D | ⵍ | letter | none | normal/tall | no | 1/2 | like Latin N facing the other way
+U+2D4E | ⵎ | letter | none | normal/tall | no | 1 | a square bracket, open at the right
+U+2D4F | ⵏ | letter | none | normal/tall | no | 1 | an upright line
+U+2D50 | ⵐ | letter | none | normal | no | 1 | an upright crossed by two bars
+U+2D51 | ⵑ | letter | none | normal/tall | yes/no | 2 | an upright with a dot under it, like an exclamation mark
+U+2D52 | ⵒ | letter | bottom/middle middle? | normal | no | 1 | a bar at the top, a slanting line, and a round bowl at the foot, like an open 3 facing the other way
+U+2D53 | ⵓ | letter | top middle?, bottom middle? | normal | no | 2 | two small rings, one above the other
+U+2D54 | ⵔ | letter | middle middle | normal/tall | no | 1 | a big ring, like Latin O
+U+2D55 | ⵕ | letter | middle middle | normal | yes/no | 1 | a big ring with a slanting line through its lower right
+U+2D56 | ⵖ | letter | none | normal | no | 1 | a square cup on a stem
+U+2D57 | ⵗ | letter | none | normal | no | 3 | three dots in a column
+U+2D58 | ⵘ | letter | none | normal | no | 5 | five dots, one in the middle of a square
+U+2D59 | ⵙ | letter | middle middle | normal/tall | no | 2 | a big ring with a dot inside
+U+2D5A | ⵚ | letter | middle middle | normal | no | 1 | a big ring with a slanting line through its upper right
+U+2D5B | ⵛ | letter | top middle/right, bottom middle/right | normal/tall | no | 1 | like Latin C with a ring at each end
+U+2D5C | ⵜ | letter | none | normal/tall | no | 1 | an upright crossed by one bar, like a plus sign
+U+2D5D | ⵝ | letter | none | normal | no | 1 | like Latin X
+U+2D5E | ⵞ | letter | top right, bottom right | normal | no | 1 | like Latin C with a ring at each end and a small plus sign inside
+U+2D5F | ⵟ | letter | none | normal | no | 1 | like Latin E with a short upright across its middle bar
+U+2D60 | ⵠ | letter | bottom/middle middle | normal | no | 1 | a triangle that stands on its base
+U+2D61 | ⵡ | letter | none | normal | no | 1 | like Latin U with square corners
+U+2D62 | ⵢ | letter | none | normal/tall | no | 1 | a zigzag open at the foot
+U+2D63 | ⵣ | letter | none | normal/tall | no | 1 | an upright with a cup at the top and an arch at the foot
+U+2D64 | ⵤ | letter | none | normal/tall | no | 1 | a stem with a short slanting arm down from its top
+U+2D65 | ⵥ | letter | none | normal | no | 1 | an upright with a cup at the top, a bar across the middle and an arch at the foot
+U+2D66 | ⵦ | letter | none | normal | no | 1 | like a "less than" sign
+U+2D67 | ⵧ | letter | none | normal | no | 2 | two short bars side by side
+U+2D6F | ⵯ | letter | none | normal | no | 1 | a small square cup at the top, after a letter
+U+2D70 | ⵰ | letter | none | normal/tall | yes | 1 | a long curve that rises from below the line to the right: punctuation

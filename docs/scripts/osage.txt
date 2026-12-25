@@ -1,0 +1,86 @@
+OSAGE: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Osage letters stand on the line. Some come from Latin letters. A short bar or a dot added to a letter makes a new one, so bars and dots must be easy to see.
+Each small letter is its capital at a smaller size, except that a few have a taller stem or one that drops below the line.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, or tall (rises above the other letters). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+104B0 | 𐒰 | letter | none | normal | no | 1 | like Latin A without its bar
+U+104B1 | 𐒱 | letter | none | normal | no | 2 | like Latin A without its bar, with a short upright on the line between the feet
+U+104B2 | 𐒲 | letter | none | normal | no | 2 | like Latin A without its bar, with a dot inside
+U+104B3 | 𐒳 | letter | none | normal | no | 1 | like Latin Y upside down
+U+104B4 | 𐒴 | letter | middle/top middle | normal | yes | 1 | a stem with a ring at its right, and a slanting leg that drops below the line
+U+104B5 | 𐒵 | letter | none | normal | yes | 1 | a big C whose foot turns up into an arch; the arch's right leg drops below the line
+U+104B6 | 𐒶 | letter | none | normal | yes | 1 | the same as 𐒵 with a bar through the right leg
+U+104B7 | 𐒷 | letter | middle middle | normal | no | 1 | a tall ring touched at the right by a bent upright, like Greek alpha
+U+104B8 | 𐒸 | letter | middle middle | normal | no | 2 | the same as 𐒷 with a dot inside the ring
+U+104B9 | 𐒹 | letter | none | normal | no | 1 | a long slanting S-shaped stroke, like an integral sign, curling up at the left foot
+U+104BA | 𐒺 | letter | none | normal/tall | no | 1 | the same as 𐒹 with a short upright at its top end
+U+104BB | 𐒻 | letter | none | normal | no | 1 | like a horseshoe, open at the foot
+U+104BC | 𐒼 | letter | none | normal | yes | 1 | like Latin K whose leg is an arch that drops below the line and hooks to the left
+U+104BD | 𐒽 | letter | none | normal | yes | 1 | the same as 𐒼 with a bar through the top of the stem
+U+104BE | 𐒾 | letter | under middle/right | normal | yes | 1 | the same as 𐒼, but the leg ends in a small ring below the line
+U+104BF | 𐒿 | letter | none | normal | no | 1 | like a round L that leans over
+U+104C0 | 𐓀 | letter | middle/top middle | normal | no | 1 | a stem that turns right at the top and makes a hanging loop
+U+104C1 | 𐓁 | letter | none | normal | no | 1 | a slanting stroke with a bowl that leaves it at the middle and curls up at the right
+U+104C2 | 𐓂 | letter | middle middle | normal | no | 1 | like Latin O
+U+104C3 | 𐓃 | letter | middle middle | normal | no | 2 | like Latin O with a dot inside
+U+104C4 | 𐓄 | letter | middle middle | normal | no | 1 | a stem with a ring at the middle of its right side
+U+104C5 | 𐓅 | letter | middle middle/right | normal | no | 1 | the same as 𐓄 with a bar through the stem
+U+104C6 | 𐓆 | letter | none | normal | no | 1 | like a C whose lower half is a slanting line
+U+104C7 | 𐓇 | letter | bottom/middle left/middle | normal | yes | 1 | a hook over a ring, with an arm from the ring that drops below the line at the right
+U+104C8 | 𐓈 | letter | middle middle/right | normal | no | 1 | like Latin D with a slanting stem and a bar to the left at the top
+U+104C9 | 𐓉 | letter | middle middle/right | normal | no | 1 | the same as 𐓈 with a bar through the stem
+U+104CA | 𐓊 | letter | middle/top middle/right | normal | yes | 1 | a slanting D whose foot runs on into a round C below the line
+U+104CB | 𐓋 | letter | middle/top middle/right | normal | yes | 1 | the same as 𐓊 with a bar through the stem
+U+104CC | 𐓌 | letter | middle/top middle/right | normal | yes | 1 | the same as 𐓊 with a bar through the lower round
+U+104CD | 𐓍 | letter | none | normal | yes | 1 | a T with an arch at its right that drops below the line
+U+104CE | 𐓎 | letter | none | normal | no | 1 | like Latin U
+U+104CF | 𐓏 | letter | none | normal | no | 1 | a stroke like a flash of lightning
+U+104D0 | 𐓐 | letter | none | normal | no | 1 | an arch crossed by a tall stem
+U+104D1 | 𐓑 | letter | none | normal | no | 1 | a cup crossed by a tall stem, like Greek psi
+U+104D2 | 𐓒 | letter | none | normal | no | 1 | like the digit 7
+U+104D3 | 𐓓 | letter | none | normal | yes | 1 | like the digit 7 with an arch at its foot that drops below the line
+U+104D8 | 𐓘 | letter | none | normal | no | 1 | the small letter: the same shape as 𐒰, smaller
+U+104D9 | 𐓙 | letter | none | normal | no | 2 | the small letter: the same shape as 𐒱, smaller
+U+104DA | 𐓚 | letter | none | normal | no | 2 | the small letter: the same shape as 𐒲, smaller
+U+104DB | 𐓛 | letter | none | normal | no | 1 | the small letter: the same shape as 𐒳, smaller, and leaning like Greek lambda, its top above the other small letters
+U+104DC | 𐓜 | letter | bottom/middle left/middle | normal | yes | 1 | the small letter: the same shape as 𐒴, smaller
+U+104DD | 𐓝 | letter | none | normal | yes | 1 | the small letter: the same shape as 𐒵, smaller
+U+104DE | 𐓞 | letter | none | normal | yes | 1 | the small letter: the same shape as 𐒶, smaller
+U+104DF | 𐓟 | letter | bottom/middle middle | normal | no | 1 | the small letter: the same shape as 𐒷, smaller
+U+104E0 | 𐓠 | letter | bottom/middle middle | normal | no | 2 | the small letter: the same shape as 𐒸, smaller
+U+104E1 | 𐓡 | letter | none | normal | no | 1 | the small letter: the same shape as 𐒹, smaller
+U+104E2 | 𐓢 | letter | none | normal | no | 1 | the small letter: the same shape as 𐒺, smaller
+U+104E3 | 𐓣 | letter | none | normal | no | 1 | the small letter: the same shape as 𐒻, smaller
+U+104E4 | 𐓤 | letter | none | normal | yes | 1 | the small letter: the same shape as 𐒼, smaller, but its stem is tall
+U+104E5 | 𐓥 | letter | none | normal | yes | 1 | the small letter: the same shape as 𐒽, smaller, but its stem is tall
+U+104E6 | 𐓦 | letter | under middle | normal | yes | 1 | the small letter: the same shape as 𐒾, smaller, but its stem is tall
+U+104E7 | 𐓧 | letter | none | normal | no | 1 | the small letter: the same shape as 𐒿, smaller
+U+104E8 | 𐓨 | letter | bottom/middle middle | normal | no | 1 | the small letter: the same shape as 𐓀, smaller
+U+104E9 | 𐓩 | letter | none | normal | no | 1 | the small letter: the same shape as 𐓁, smaller
+U+104EA | 𐓪 | letter | bottom/middle middle | normal | no | 1 | the small letter: the same shape as 𐓂, smaller
+U+104EB | 𐓫 | letter | bottom/middle middle | normal | no | 2 | the small letter: the same shape as 𐓃, smaller
+U+104EC | 𐓬 | letter | bottom/middle middle | normal | yes | 1 | the small letter: the same shape as 𐓄, smaller, but its stem drops below the line
+U+104ED | 𐓭 | letter | bottom/middle middle/right | normal | yes | 1 | the small letter: the same shape as 𐓅, smaller, but its stem drops below the line
+U+104EE | 𐓮 | letter | none | normal | no | 1 | the small letter: the same shape as 𐓆, smaller
+U+104EF | 𐓯 | letter | bottom left/middle | normal | yes | 1 | the small letter: the same shape as 𐓇, smaller
+U+104F0 | 𐓰 | letter | bottom/middle middle/right | normal | no | 1 | the small letter: the same shape as 𐓈, smaller
+U+104F1 | 𐓱 | letter | bottom/middle middle/right | normal | no | 1 | the small letter: the same shape as 𐓉, smaller
+U+104F2 | 𐓲 | letter | middle middle/right | normal | yes | 1 | the small letter: the same shape as 𐓊, smaller
+U+104F3 | 𐓳 | letter | middle middle/right | normal | yes | 1 | the small letter: the same shape as 𐓋, smaller
+U+104F4 | 𐓴 | letter | middle middle/right | normal | yes | 1 | the small letter: the same shape as 𐓌, smaller
+U+104F5 | 𐓵 | letter | none | normal | yes | 1 | the small letter: the same shape as 𐓍, smaller
+U+104F6 | 𐓶 | letter | none | normal | no | 1 | the small letter: the same shape as 𐓎, smaller
+U+104F7 | 𐓷 | letter | none | normal | no | 1 | the small letter: the same shape as 𐓏, smaller
+U+104F8 | 𐓸 | letter | none | normal | no | 1 | the small letter: the same shape as 𐓐, smaller, with a taller stem
+U+104F9 | 𐓹 | letter | none | normal | no | 1 | the small letter: the same shape as 𐓑, smaller, with a taller stem
+U+104FA | 𐓺 | letter | none | normal | no | 1 | the small letter: the same shape as 𐓒, smaller
+U+104FB | 𐓻 | letter | none | normal | yes | 1 | the small letter: the same shape as 𐓓, smaller

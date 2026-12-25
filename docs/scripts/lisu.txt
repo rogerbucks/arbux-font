@@ -1,0 +1,64 @@
+LISU: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 3 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Lisu letters stand on the line and are as tall as Latin capitals. Many are Latin capitals; others are the same capitals turned upside down or facing the other way, so which way a letter faces is what tells it from its twin.
+The tones are dots and commas that follow the syllable.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, or tall (rises above the other letters). Below: whether the character drops below the line. Parts: how many separate pieces.
+Measured on one font only, because hardly any font has them: U+11FB0
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+A4D0 | ꓐ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | like Latin B
+U+A4D1 | ꓑ | letter | middle/top middle | normal | no | 1 | like Latin P
+U+A4D2 | ꓒ | letter | bottom/middle middle | normal | no | 1 | like Latin P turned upside down
+U+A4D3 | ꓓ | letter | middle middle | normal | no | 1 | like Latin D
+U+A4D4 | ꓔ | letter | none | normal | no | 1 | like Latin T
+U+A4D5 | ꓕ | letter | none | normal | no | 1 | like Latin T upside down
+U+A4D6 | ꓖ | letter | none | normal | no | 1 | like Latin G
+U+A4D7 | ꓗ | letter | none | normal | no | 1 | like Latin K
+U+A4D8 | ꓘ | letter | none | normal | no | 1 | like Latin K turned upside down
+U+A4D9 | ꓙ | letter | none | normal | no | 1 | like Latin J
+U+A4DA | ꓚ | letter | none | normal | no | 1 | like Latin C
+U+A4DB | ꓛ | letter | none | normal | no | 1 | like Latin C facing left
+U+A4DC | ꓜ | letter | none | normal | no | 1 | like Latin Z
+U+A4DD | ꓝ | letter | none | normal | no | 1 | like Latin F
+U+A4DE | ꓞ | letter | none | normal | no | 1 | like Latin F turned upside down
+U+A4DF | ꓟ | letter | none | normal | no | 1 | like Latin M
+U+A4E0 | ꓠ | letter | none | normal | no | 1 | like Latin N
+U+A4E1 | ꓡ | letter | none | normal | no | 1 | like Latin L
+U+A4E2 | ꓢ | letter | none | normal | no | 1 | like Latin S
+U+A4E3 | ꓣ | letter | middle/top left/middle | normal | no | 1 | like Latin R
+U+A4E4 | ꓤ | letter | bottom/middle middle | normal | no | 1 | like Latin R turned upside down
+U+A4E5 | ꓥ | letter | none | normal | no | 1 | like Latin V upside down
+U+A4E6 | ꓦ | letter | none | normal | no | 1 | like Latin V
+U+A4E7 | ꓧ | letter | none | normal | no | 1 | like Latin H
+U+A4E8 | ꓨ | letter | none | normal | no | 1 | like Latin G turned upside down
+U+A4E9 | ꓩ | letter | none | normal | no | 1 | like Latin J turned upside down
+U+A4EA | ꓪ | letter | none | normal | no | 1 | like Latin W
+U+A4EB | ꓫ | letter | none | normal | no | 1 | like Latin X
+U+A4EC | ꓬ | letter | none | normal | no | 1 | like Latin Y
+U+A4ED | ꓭ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | like Latin B turned upside down
+U+A4EE | ꓮ | letter | middle/top middle | normal | no | 1 | like Latin A
+U+A4EF | ꓯ | letter | bottom/middle middle | normal | no | 1 | like Latin A upside down
+U+A4F0 | ꓰ | letter | none | normal | no | 1 | like Latin E
+U+A4F1 | ꓱ | letter | none | normal | no | 1 | like Latin E facing left
+U+A4F2 | ꓲ | letter | none | normal | no | 1 | an upright line, like Latin I without bars
+U+A4F3 | ꓳ | letter | middle middle | normal | no | 1 | like Latin O
+U+A4F4 | ꓴ | letter | none | normal | no | 1 | like Latin U
+U+A4F5 | ꓵ | letter | none | normal | no | 1 | like Latin U upside down
+U+A4F6 | ꓶ | letter | none | normal | no | 1 | like Latin L turned upside down
+U+A4F7 | ꓷ | letter | middle middle | normal | no | 1 | like Latin D facing left
+U+A4F8 | ꓸ | letter | none | normal | no | 1 | a dot on the line: a tone
+U+A4F9 | ꓹ | letter | none | normal | yes | 1 | a comma on the line: a tone
+U+A4FA | ꓺ | letter | none | normal | no | 2 | two dots side by side on the line: a tone
+U+A4FB | ꓻ | letter | none | normal | yes | 2 | a dot, then a comma, on the line: a tone
+U+A4FC | ꓼ | letter | none | normal | yes | 2 | a dot above a comma: a tone
+U+A4FD | ꓽ | letter | none | normal | no | 2 | two dots, one above the other: a tone
+U+A4FE | ꓾ | letter | none | normal | no | 2 | a short bar, then a dot lower down: punctuation, a comma
+U+A4FF | ꓿ | letter | none | normal | no | 2 | two bars, one above the other: punctuation, a full stop
+U+11FB0 | 𑾰 | letter | none | normal | no | 1 | like Latin Y upside down

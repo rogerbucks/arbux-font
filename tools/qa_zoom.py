@@ -126,7 +126,8 @@ def _inside(x, y, c):
 
 
 def main(script, picture=None):
-    mod = importlib.import_module(f"script_{script}"); known = KNOWN.get(script, {}); rows = []
+    mod = importlib.import_module(f"script_{script}"); rows = []
+    known = {**KNOWN.get(script, {}), **{f"uni{ord(c):04X}": why for why, cs in getattr(mod, "ACCEPTED", {}).items() for c in cs}}
     code = {n: v[0] for n, v in {**mod.LETTERS, **mod.MARKS}.items()}
     for n in code:
         for w, o in WEIGHTS:
