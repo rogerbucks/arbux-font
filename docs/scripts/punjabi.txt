@@ -1,0 +1,122 @@
+GURMUKHI SCRIPT (PUNJABI): WHAT EACH CHARACTER MUST LOOK LIKE
+
+Written before the letters were drawn, from the standard way each letter is built and by looking at published fonts, not from our drawings.
+Then tested on trusted fonts. tools/qa_describe.py checks a font against it.
+
+HOW TO READ IT
+Letters hang from a headline, a bar along the top that joins the letters of a word. A few letters are open at the top, and that gap is what
+tells them from their neighbours: pa from dha, ma from sa.
+Headline: full (across the whole letter), part (a gap in it) or none. Stem: an upright from the headline to the foot: right, middle or none.
+Loops are closed rings, given as height and side: "middle left" is a ring halfway up on the left. "over" is above the headline.
+A space closed by the headline counts too. "?" after a loop means it is optional: styles differ.
+Many fonts start a bar with a round drop. Arbux uses a plain small curl, as other fonts without serifs do.
+A slash means either is right. Below: whether the letter drops clearly below the line ("yes/no": styles differ).
+Parts: how many separate pieces. Where: letter, or a sign above, below, left or right of one.
+
+CHARACTERS
+code | character | where | headline | stem | loops | below | parts | description
+U+0A01 | ਁ | above | - | - | 0 | - | 2/3 | the old sign adak bindi: a small cup, open upwards, with a dot over it
+U+0A02 | ਂ | above | - | - | 0 | - | 1 | a dot above the headline
+U+0A03 | ਃ | right | - | - | 0/2 | - | 2 | two small rings or dots, one over the other
+U+0A05 | ਅ | letter | part/none | right | none | no | 1 | a short bar at the left, two strokes that hang down like a leaning m, and an arm rising into a right stem; its top is open between
+U+0A06 | ਆ | letter | part/none | right/middle | none | no | 1 | the letter a with a short second stem at the right that ends halfway down
+U+0A07 | ਇ | letter | full | none | top/middle right/middle?, over middle? | no | 1 | the carrier iri with the vowel sign i: a stem before it and an arch over the headline
+U+0A08 | ਈ | letter | full | right | top/middle left/middle?, over middle/right? | no | 1 | the carrier iri with the vowel sign ii: a stem after it and an arch over the headline
+U+0A09 | ਉ | letter | full | none | over middle/right?, top middle, bottom/middle middle/right | yes | 2 | the carrier ura with one short curved line below
+U+0A0A | ਊ | letter | full | none | over middle/right?, top middle, bottom/middle middle/right | yes | 2/3 | the carrier ura with two short curved lines below
+U+0A0F | ਏ | letter | full | none | top/middle middle | no | 1 | the carrier iri with one slanting stroke above
+U+0A10 | ਐ | letter | part/none | right | over middle/right? | no | 1 | the letter a with two slanting strokes above
+U+0A13 | ਓ | letter | full | none | top middle, bottom/middle middle/right | no | 1 | the carrier ura whose top stroke is open at the right
+U+0A14 | ਔ | letter | part/none | right | over middle/right? | no | 1/2 | the letter a with the vowel sign au above
+U+0A15 | ਕ | letter | full | none/right | middle left/middle | no | 1 | a curve from the headline at the right that crosses itself in a loop to the left and ends in a leg down at the right
+U+0A16 | ਖ | letter | part/none | right | middle middle/left | no | 1 | a stroke that swells to the left, a rounded foot into a right stem, and a bar across; its top is open
+U+0A17 | ਗ | letter | full | right | middle/bottom left | no | 1 | the letter ra with a second stem at the right
+U+0A18 | ਘ | letter | part/none/full | right | none | no | 1 | two bowls side by side like a w, the left one swelling to the left, into a right stem; its top is open
+U+0A19 | ਙ | letter | full | none | bottom/middle left/middle, top left/middle? | yes/no | 1 | a short stem, a bar to the right, a bend down and back, and a loop at the lower left whose end runs out to the right
+U+0A1A | ਚ | letter | full | right/none | middle/bottom middle | no | 1 | a bar that starts in a small curl at the left, with a round bowl hung under it, closed by the right side
+U+0A1B | ਛ | letter | full | none | bottom left, bottom right/middle | no | 1 | a bend like an s, then two small bowls side by side at the foot
+U+0A1C | ਜ | letter | full | right | none | no | 1 | a bar that starts in a small curl at the left and runs into a right stem, with a short stem hanging from its left end
+U+0A1D | ਝ | letter | full | none | top middle, bottom/middle left/middle/right? | yes/no | 1 | a cup hung from the headline, a round bend to the right under it, and a curl at the foot that ends down to the right
+U+0A1E | ਞ | letter | full | none | top middle/left/right, middle middle? | no | 1 | a bend from the headline like an s turned round, with a stroke tying it to the headline at the left, and an open curve at the foot
+U+0A1F | ਟ | letter | full | none | none | no | 1 | a short stem at the right and a big bowl open to the right
+U+0A20 | ਠ | letter | full | none | middle/bottom middle | no | 1 | a short stem in the middle and a closed round bowl
+U+0A21 | ਡ | letter | full | none | bottom/middle left/middle, top left/middle? | no | 1 | a curve from the headline at the right, a small bend to the left, a big round to the right, and a loop at the lower left
+U+0A22 | ਢ | letter | full | none | bottom right/middle | no | 1 | a short stem at the right, a bar that starts in a small curl at the left, and a bowl under it that ends in a loop
+U+0A23 | ਣ | letter | full | none | none | no | 1 | a stroke from the headline that slants down to the right, a short stroke back from it, and a big bowl open to the right
+U+0A24 | ਤ | letter | full | none | top/middle left/middle? | no | 1 | a curve from the headline at the right, a small bend to the left, and a big round that ends open at the lower left
+U+0A25 | ਥ | letter | full | right | top middle, middle middle/left | no | 1 | the letter dha with a bar across it
+U+0A26 | ਦ | letter | full | none | none | no | 1 | a short stem at the right, a bar that starts in a small curl at the left, and a bowl under it that ends open at the right
+U+0A27 | ਧ | letter | full | right | top/middle middle/left | no | 1 | a stroke that swells to the left and a rounded foot into a right stem; the headline closes its top
+U+0A28 | ਨ | letter | full | none | none | no | 1 | a short stem in the middle and a round bowl that is open at the foot
+U+0A2A | ਪ | letter | part/none | right | none | no | 1 | as the letter dha, but its top is open
+U+0A2B | ਫ | letter | full | none | bottom/middle middle/right | no | 1 | a short stem at the right, a bar to the left, and a big round that ends in a loop inside
+U+0A2C | ਬ | letter | full | right | top middle, middle middle | no | 1 | a small bowl over a bigger one, both against a right stem
+U+0A2D | ਭ | letter | full | none | middle/top left/middle | no | 1 | a curve from the headline at the right with a loop to the left, and a big round that ends open at the lower left
+U+0A2E | ਮ | letter | part/none | right | none | no | 1 | a stroke that hangs down at the left and a bar into a right stem; its top is open
+U+0A2F | ਯ | letter | full | right | top/middle left/middle | no | 1 | a stroke that swells to the left, a rounded foot, a step up, and a bar into a right stem
+U+0A30 | ਰ | letter | full | right/none | middle/bottom middle | no | 1 | a right side that hangs from the headline and a round bowl closed against it
+U+0A32 | ਲ | letter | full | none | top middle | no | 1 | two strokes that cross under the headline, each ending in a hook that turns in at the foot
+U+0A33 | ਲ਼ | letter | full | none | top middle | no/yes | 2 | the letter la with a dot below
+U+0A35 | ਵ | letter | full | none | none | no | 1 | a short stem at the right, a deep bend to the left, a short bar, and an open curve at the foot
+U+0A36 | ਸ਼ | letter | full | right | top/middle middle | no/yes | 2 | the letter sa with a dot below
+U+0A38 | ਸ | letter | full | right | top/middle middle | no | 1 | a stroke that hangs down at the left and a bar into a right stem; the headline closes its top
+U+0A39 | ਹ | letter | full | right/none | none | no | 1 | a right side that hangs from the headline and turns up into an open curl at the left
+U+0A3C | ਼ | below | - | - | 0 | - | 1 | one dot below
+U+0A3E | ਾ | right | - | - | 0 | - | 1 | a short stem after the letter that ends halfway down
+U+0A3F | ਿ | left | - | - | 0/1 | - | 1 | a stem before the letter with an arch over the headline to the right
+U+0A40 | ੀ | right | - | - | 0/1 | - | 1 | a stem after the letter with an arch over the headline to the left
+U+0A41 | ੁ | below | - | - | 0 | - | 1 | one short curved line below
+U+0A42 | ੂ | below | - | - | 0 | - | 2 | two short curved lines below, one under the other
+U+0A47 | ੇ | above | - | - | 0 | - | 1 | one slanting stroke above, down to the right onto the headline
+U+0A48 | ੈ | above | - | - | 0/1 | - | 1/2 | two slanting strokes above
+U+0A4B | ੋ | above | - | - | 0 | - | 1 | a wave above, down to the right onto the headline
+U+0A4C | ੌ | above | - | - | 0/1 | - | 1/2 | a wave above that ends in a small arch
+U+0A4D | ੍ | below | - | - | 0 | - | 1 | a short stroke that slants down to the right: no vowel follows
+U+0A51 | ੑ | below | - | - | 0 | - | 1 | the sign udaat: a small hook below
+U+0A59 | ਖ਼ | letter | part/none | right | middle middle/left | no/yes | 2 | the letter kha with a dot below
+U+0A5A | ਗ਼ | letter | full | right | middle/bottom left | no/yes | 2 | the letter ga with a dot below
+U+0A5B | ਜ਼ | letter | full | right | none | no/yes | 2 | the letter ja with a dot below
+U+0A5C | ੜ | letter | full | none | top/middle left/middle?, bottom/middle left/middle/right? | yes/no | 1 | the letter dda, but its loop is replaced by two short legs at the foot
+U+0A5E | ਫ਼ | letter | full | none | bottom/middle middle/right | no/yes | 2 | the letter pha with a dot below
+U+0A66 | ੦ | letter | none | none | middle middle | no | 1 | zero: a ring
+U+0A67 | ੧ | letter | none | right/none | top/middle left/middle | no | 1 | one: a ring at the top with a stem down at its right
+U+0A68 | ੨ | letter | none | none | bottom/middle left/middle? | no | 1 | two: a big curve open to the left and a small bend, then a leg down to the right
+U+0A69 | ੩ | letter | none | none | bottom/middle left/middle?, middle/top left/middle? | yes/no | 1 | three: two curves open to the left, then a leg down to the right
+U+0A6A | ੪ | letter | none | none | bottom/middle middle | no | 1 | four: a cup, open upwards, whose strokes cross into a closed bowl
+U+0A6B | ੫ | letter | none | right | none | no | 1 | five: like the letter pa without its headline
+U+0A6C | ੬ | letter | none | none | middle/top middle/right?, top middle/right? | yes/no | 1 | six: two curves open to the right with a hook at the top
+U+0A6D | ੭ | letter | none | none | none | no | 1 | seven: a big curve, open to the left, that curls in at the top left
+U+0A6E | ੮ | letter | none | none | none | no | 1 | eight: a bar that starts in a small curl at the left, and a bowl under it that ends open at the right
+U+0A6F | ੯ | letter | none | none | none | no | 1 | nine: the digit eight with a hook over its right end
+U+0A70 | ੰ | above | - | - | 0 | - | 1 | a small arch above, open downwards
+U+0A71 | ੱ | above | - | - | 0 | - | 1 | a small cup above, open upwards
+U+0A72 | ੲ | letter | full | none | top middle | no | 1 | the carrier iri: a small bowl under the headline, closed by a short stem at the right, and an open curve under it
+U+0A73 | ੳ | letter | full | none | over middle, top middle, bottom/middle middle/right | no | 1 | the carrier ura: like a B with round sides whose top bowl rises over the headline as a dome
+U+0A74 | ੴ | letter | none/part | none/middle/right | top left, top middle/right?, bottom/middle middle/right?, over middle/right?, over right? | yes/no | 1/2 | ek onkar, one God: the digit one, then the carrier ura with its top stroke open and a long curve sweeping to the right above
+U+0A75 | ੵ | below | - | - | 0 | - | 1 | the sign yakash, a small hook below
+U+0A76 | ੶ | letter | none | none | middle/bottom/top middle? | no | 1 | the abbreviation sign: a small ring or dot at half height
+
+JOINED LETTERS
+A letter followed by the no-vowel sign and another letter joins it, and the no-vowel sign must not show.
+rule | how it must look
+ra second | ਰ after a letter becomes a small mark under its foot at the right: ਪ੍ਰ
+ha second | ਹ after a letter becomes a small hook under its foot: ਪੜ੍ਹ
+va second | ਵ after a letter becomes a small va under its foot: ਸ੍ਵ
+ya second | ਯ after a letter stands beside it in a short form: ਸ੍ਯ
+other seconds | in scripture ਗ ਚ ਟ ਠ ਤ ਥ ਦ ਧ ਨ ਮ may stand small under the first letter. Many fonts show the no-vowel sign instead
+doubling | ੱ stands over the letter before the doubled one: ਪੱਤਾ
+
+SEQUENCES
+text | parts | headline | wider than one letter | what it is
+ਪ੍ਰ | 1/2 | part/none | no | pa with ra
+ਸ੍ਰ | 1/2 | full/part | no | sa with ra
+ਗ੍ਰ | 1/2 | full/part | no | ga with ra
+ਤ੍ਰ | 1/2 | full | no | ta with ra
+ਕ੍ਰ | 1/2 | full/part | no | ka with ra
+ਬ੍ਰ | 1/2 | full/part | no | ba with ra
+ਨ੍ਹ | 1/2 | full | no | na with ha
+ਮ੍ਹ | 1/2 | part/none | no | ma with ha
+ੜ੍ਹ | 1/2 | full | no | rra with ha
+ਲ੍ਹ | 1/2 | full | no | la with ha
+ਸ੍ਵ | 1/2 | full | no | sa with va
+ਸ੍ਯ | 1/2 | full/part | yes | sa with ya

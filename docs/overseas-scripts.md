@@ -19,7 +19,7 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 | 5 Native readers | Ideally two, one a type designer. Roger sends the test page |
 
 ```sh
-apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin,ben,asm} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-beng fonts-beng-extra fonts-lohit-beng-bengali hunspell-bn fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo
+apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin,ben,asm,pan} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-beng fonts-beng-extra fonts-lohit-beng-bengali hunspell-bn fonts-guru fonts-guru-extra fonts-lohit-guru fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo
 python3 tools/build_script.py hebrew         # preview font in build/scripts/
 python3 tools/qa_script.py hebrew            # checks 1 to 4 (--only 2 for one of them)
 python3 tools/qa_describe.py arabic          # the font against docs/scripts/arabic.txt (--trusted tests the file on trusted fonts)
@@ -165,3 +165,14 @@ lists. 170 joined forms. 160 KB. Checks 1 to 4, the description check and the zo
 - U+11DF0 and U+11DF1, new in Unicode, were drawn from their names alone: no picture could be reached. Compare them with the Unicode chart
   before Bengali is finished. Font Bakery: one failure, the long preview name.
 - The recogniser drops whole lines of Bengali in every font, so `tools/qa_script.py` reads lost lines again word by word.
+
+**Punjabi: for review, 2026-12-25.** The Gurmukhi script. 80 characters, every one Unicode lists. 41 KB. Checks 1 to 4, the description check
+and the zoom check pass.
+
+- **Reading:** Regular misreads 14.4, 6.2 and 30.8 letters per 1,000 at 12, 16 and 40px. The middle trusted font has 18.2, 17.0 and 34.9.
+- **Shape:** 1 of 44 letters stands out (ਦ, a near tie with ਚ). The four trusted fonts have 2, 2, 4 and 4.
+- **Description:** `docs/scripts/punjabi.txt` covers 80 characters and 12 joined forms. All match at weights 200, 400 and 800.
+- **Weak spot:** Light misreads about twice as often as Regular.
+- ਰ, ਹ, ਵ and ten more letters have a small form that stands under another letter. Trusted fonts disagree about the ten: some show the no-vowel sign.
+  A question for the readers.
+- `tools/build_script.py` can now leave a gap in the headline. That gap is what tells ਪ from ਧ and ਮ from ਸ.

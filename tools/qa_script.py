@@ -41,7 +41,15 @@ MARKS_TH = "ัิีึืฺุู็่้๊๋์ํ๎ำ"
 THAI = [chr(u) for u in (*range(0xE01, 0xE31), 0xE32, *range(0xE40, 0xE46))]
 DEVA = [chr(u) for u in (*range(0x905, 0x90C), 0x90F, 0x910, 0x911, 0x913, 0x914, *range(0x915, 0x929), *range(0x92A, 0x931), 0x932, 0x933, *range(0x935, 0x93A))]
 BENG = [chr(u) for u in (*range(0x985, 0x98C), 0x98F, 0x990, 0x993, 0x994, *range(0x995, 0x9A9), *range(0x9AA, 0x9B1), 0x9B2, *range(0x9B6, 0x9BA), 0x9CE, 0x9DC, 0x9DD, 0x9DF)]
-SCRIPTS = {"bengali": dict(
+GURU = [chr(u) for u in (0xA05, 0xA06, 0xA07, 0xA08, 0xA09, 0xA0A, 0xA0F, 0xA10, 0xA13, 0xA14, *range(0xA15, 0xA29), *range(0xA2A, 0xA31), 0xA32, 0xA35, 0xA38, 0xA39, 0xA5C, 0xA72, 0xA73)]
+SCRIPTS = {"punjabi": dict(
+    code="Guru", ocr="pan", again=True, letters=GURU, words="tesseract:pan", ref="ਸ", joined=False, hanging=True, bases=[c for c in GURU[10:] if c not in "ੲੳ"],
+    trusted=[FREE + f for f in ("noto/NotoSansGurmukhi-Regular.ttf", "lohit-punjabi/Lohit-Gurmukhi.ttf", "fonts-guru-extra/Saab.ttf", "noto/NotoSerifGurmukhi-Regular.ttf")],
+    marks=[*"ਾਿੀੁੂੇੈੋੌੰੱਂ਼੍", *(v + "ਂ" for v in "ਾੀੇੈੋੌ"), *(v + "ੰ" for v in "ਿੁੂ"), *(v + "ੱ" for v in "ਿੁੇ"), "੍ਰ", "੍ਹ", "੍ਵ", "੍ਯ", "੍ਰਿ", "੍ਰੀ", "੍ਰੇ", "੍ਹੇ", "੍ਰੋ", "੍ਰੁ"], room=(-700, 1330),
+    # The start of the Universal Declaration of Human Rights in Punjabi, and words with every sign
+    pointed="ਸਾਰਾ ਮਨੁੱਖੀ ਪਰਿਵਾਰ ਆਪਣੀ ਮਹਿਮਾ ਸ਼ਾਨ ਅਤੇ ਹੱਕਾਂ ਦੇ ਪੱਖੋਂ ਜਨਮ ਤੋਂ ਹੀ ਆਜ਼ਾਦ ਹੈ ਅਤੇ ਸੁਤੇ ਸਿੱਧ ਸਾਰੇ ਲੋਕ ਬਰਾਬਰ ਹਨ। ਉਨ੍ਹਾਂ ਸਭਨਾ ਨੂੰ ਤਰਕ ਅਤੇ ਜ਼ਮੀਰ ਦੀ ਸੌਗਾਤ ਮਿਲੀ ਹੋਈ ਹੈ ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਭਰਾਤਰੀਭਾਵ ਦੀ ਭਾਵਨਾ ਰਖਦਿਆਂ ਆਪਸ ਵਿਚ ਵਿਚਰਣਾ ਚਾਹੀਦਾ ਹੈ। "
+            "ਪੰਜਾਬੀ ਗੁਰਮੁਖੀ ਪ੍ਰੇਮ ਸ੍ਰੀ ਕ੍ਰਿਪਾ ਗ੍ਰੰਥ ਪੜ੍ਹਨਾ ਚੜ੍ਹਦੀ ਕਲ੍ਹ ਉਨ੍ਹਾਂ ਸ੍ਵਰ ਸ੍ਵੈ ਫ਼ਸਲ ਖ਼ਬਰ ਗ਼ਲਤ ਜ਼ਿੰਦਗੀ ਗਿੱਲ਼ੀ ਤਲ਼ਾ ਬੱਚਾ ਚਿੱਠੀ ਪੁੱਤਰ ਕੁੰਜੀ ਊਠ ਔਰਤ ਐਨਕ ਓਹਲਾ ਏਕਤਾ ਇੱਟ ਈਦ ਆਂਡਾ ਘੋੜਾ ਝੰਡਾ ਞਾਣ ਙ ਛੱਤ ਡਾਢਾ ਠੰਢ ਥੈਲਾ ਫੁੱਲ ਭੈਣ ਯਾਦ ਵੇਲਾ ੴ ਸਤਿ ਨਾਮੁ ੦੧੨੩੪੫੬੭੮੯"),
+    "bengali": dict(
     code="Beng", ocr="ben", again=True, letters=BENG, words="/usr/share/hunspell/bn_BD.dic", ref="ন", joined=False, hanging=True, bases=BENG[11:-4],
     trusted=[FREE + f for f in ("noto/NotoSansBengali-Regular.ttf", "lohit-bengali/Lohit-Bengali.ttf", "freefont/FreeSans.ttf", "fonts-beng-extra/Mukti.ttf", "noto/NotoSerifBengali-Regular.ttf")],
     marks=[*"ািীুূৃেৈোৌ্ংঃঁ", *(v + "ঁ" for v in "ািুূেো"), *(v + "ং" for v in "িুে"), "্র", "্য", "্ব", "্ম", "্রু", "্যা", "্রি"], room=(-700, 1330),
