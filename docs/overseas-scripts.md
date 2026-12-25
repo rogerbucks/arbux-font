@@ -19,8 +19,8 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 | 5 Native readers | Ideally two, one a type designer. Roger sends the test page |
 
 ```sh
-apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin,ben,asm,pan,guj,ori,tam} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-beng fonts-beng-extra fonts-lohit-beng-bengali hunspell-bn fonts-guru fonts-guru-extra fonts-lohit-guru fonts-gujr-extra fonts-lohit-gujr fonts-samyak-gujr hunspell-gu fonts-orya fonts-orya-extra fonts-lohit-orya fonts-samyak-orya fonts-lohit-taml fonts-samyak-taml fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo
-tools/get_trusted.sh anek-odia oriya baloo-bhaina-2 oriya hind-madurai tamil mukta-malar tamil catamaran tamil baloo-thambi-2 tamil      # fonts that are not packages, for checking only
+apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin,ben,asm,pan,guj,ori,tam,tel} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-beng fonts-beng-extra fonts-lohit-beng-bengali hunspell-bn fonts-guru fonts-guru-extra fonts-lohit-guru fonts-gujr-extra fonts-lohit-gujr fonts-samyak-gujr hunspell-gu fonts-orya fonts-orya-extra fonts-lohit-orya fonts-samyak-orya fonts-lohit-taml fonts-samyak-taml fonts-lohit-telu fonts-telu-extra fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo
+tools/get_trusted.sh anek-odia oriya baloo-bhaina-2 oriya hind-madurai tamil mukta-malar tamil catamaran tamil baloo-thambi-2 tamil noto-sans-telugu telugu noto-serif-telugu telugu hind-guntur telugu mandali telugu anek-telugu telugu baloo-tammudu-2 telugu      # fonts that are not packages, for checking only
 python3 tools/build_script.py hebrew         # preview font in build/scripts/
 python3 tools/qa_script.py hebrew            # checks 1 to 4 (--only 2 for one of them)
 python3 tools/qa_describe.py arabic          # the font against docs/scripts/arabic.txt (--trusted tests the file on trusted fonts)
@@ -202,6 +202,19 @@ Checks 1 to 4, the description check and the zoom check pass.
 - **Weak spots:** କ and ଜ are close at 12px. The no-vowel sign is dropped most often. Stacked letters are dense in bold.
 - U+0B53 and U+0B54 are new in Unicode and drawn from their names alone (one dot and two dots above). Compare them with the Unicode chart.
 - The zoom check accepts 31 drawings by name: corners and small curls, looked at one by one.
+
+**Telugu: for review, 2026-12-25.** All 101 characters of the Telugu block. Each letter joined with a vowel sign has a shape of its own, 395 in all,
+and every letter has a small form for the second place in a joined group. 112 KB. Checks 1 to 4, the description check and the zoom check pass.
+
+- **Reading:** Regular misreads 4.9, 4.9 and 7.2 letters per 1,000 at 12, 16 and 40px. Eight trusted fonts have 6.6, 4.2 and 5.1 in the middle.
+- **Shape:** none of 48 letters stands out. The trusted fonts have 0 to 6.
+- **Description:** `docs/scripts/telugu.txt` covers 101 characters, 385 vowel forms and joined groups. All match at weights 200, 400 and 800.
+  The file was measured on published fonts. It did not say where a vowel sign sits, so signs in the wrong place on ఖ ట ణ బ జ and others were found by
+  looking at both side by side. Compare every letter with every sign for the next scripts too.
+- **Weak spots:** Light misreads 14.2 per 1,000 at 40px, mostly య read as వ. The no-vowel sign is dropped most often.
+- **Rare characters** with few or no fonts to compare: U+0C5C (old shri), U+0C5D, U+0C77 to U+0C7F.
+- ష with య or వ, స్కా, షృ and క్ష్మి touch at the joint, as they do in the trusted fonts.
+- The zoom check accepts 28 drawings by name, mostly one corner in extra bold ఱ and its vowel forms.
 
 **Tamil: for review, 2026-12-25.** 123 characters: all 72 of the Tamil block and all 51 old fractions and account signs of the Tamil Supplement.
 Each letter joined with i, ii, u or uu has a shape of its own, 96 in all, plus க்ஷ and ஸ்ரீ. 88 KB. Checks 1 to 4, the description check and the zoom check pass.

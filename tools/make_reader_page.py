@@ -32,7 +32,20 @@ GU = "સવારે અમે નદી કિનારે ફરવા ગય
 PA = "ਸਵੇਰੇ ਅਸੀਂ ਨਦੀ ਦੇ ਕੰਢੇ ਸੈਰ ਕਰਨ ਗਏ। ਬਾਜ਼ਾਰ ਵਿੱਚ ਤਾਜ਼ੀਆਂ ਸਬਜ਼ੀਆਂ ਅਤੇ ਫਲ ਵਿਕ ਰਹੇ ਸਨ। ਮੀਂਹ ਪੈਣ ਤੋਂ ਪਹਿਲਾਂ ਬੱਚੇ ਸਕੂਲ ਤੋਂ ਘਰ ਮੁੜ ਆਏ।"
 BN = "সকালে নদীর ধারে হাঁটতে হাঁটতে আমরা গল্প করছিলাম। বাজারে তাজা মাছ, সবজি আর ফল বিক্রি হচ্ছিল। বৃষ্টি নামার আগে ছেলেমেয়েরা স্কুল থেকে বাড়ি ফিরল।"
 TA = "காலையில் நாங்கள் ஆற்றங்கரையில் நடந்து சென்றோம். சந்தையில் புதிய காய்கறிகளும் பழங்களும் விற்றார்கள். மழை பெய்வதற்கு முன் குழந்தைகள் பள்ளியிலிருந்து வீடு திரும்பினார்கள்."
+TE = "ఉదయం మేము నది ఒడ్డున నడవడానికి వెళ్ళాము. సంతలో తాజా కూరగాయలు, పండ్లు అమ్ముతున్నారు. వర్షం పడకముందే పిల్లలు బడి నుండి ఇంటికి తిరిగి వచ్చారు."
 SCRIPTS = {
+    "telugu": dict(name="Telugu", lang="te", dir="ltr", own="ఏ అక్షరం లేదా పదం తప్పుగా కనిపిస్తే దానిపై నొక్కండి.", version="1", parts=[
+        ("letters", "The letters", SHAPE, "big", list("అఆఇఈఉఊఋఎఏఐఒఓఔకఖగఘఙచఛజఝఞటఠడఢణతథదధనపఫబభమయరఱలళవశషసహ") + ["క్ష", "ం", "ః"]),
+        ("vowels", "Vowel signs", SHAPE, "mid", ["క" + c for c in ["", *"ాిీుూృెేైొోౌ్"]] + "గి చి జి టి ణి తి ది ని పి బి మి యి రి లి వి శి సి హి పు పూ పొ పో ఘా ఘొ మో యో హా హో జు".split()),
+        ("bold", "The letters in bold", BOLD, "big bold", list("అఆఇఈఉఊఋఎఏఐఒఓఔకఖగఘఙచఛజఝఞటఠడఢణతథదధనపఫబభమయరఱలళవశషసహ") + ["క్ష"]),
+        ("alike", "Letters that are easy to mix up", ALIKE, "mid", ["ప ష వ", "స న", "ద ధ థ", "ట బ", "డ ఢ", "చ ఛ", "ప ఫ", "బ భ", "ర ఠ", "ల అ", "ఒ ఓ ఔ", "ఎ ఏ", "ఇ ఞ", "ఉ ఊ", "కి కీ", "కె కే", "కొ కో", "గ ౧", "ల ర", "మ య", "పు వు"]),
+        ("joined", "Joined letters", "Are these the forms you expect? Tap any that look wrong or old-fashioned.", "mid", "క్క గ్గ చ్చ జ్జ ట్ట డ్డ త్త ద్ద న్న ప్ప బ్బ మ్మ య్య ర్ర ల్ల వ్వ శ్శ స్స ళ్ళ ణ్ణ క్ష జ్ఞ శ్ర త్ర ప్ర క్ర ద్య క్య స్త స్థ ష్ట ష్ణ ద్ధ న్య వ్య ర్మ ర్త ర్య ల్ప స్క హ్మ స్త్రీ క్ష్మి".split()),
+        ("text", "Normal reading size", UNEVEN, "text", TE.split()),
+        ("small", "Small text", "Tap any word that is hard to read.", "small", TE.split()),
+        ("points", "Words with many signs", "Tap a word if a sign is missing, misplaced or touching.", "points", "స్వాతంత్ర్యం విశ్వవిద్యాలయం ప్రపంచం శాస్త్రవేత్త కృష్ణుడు లక్ష్మి జ్ఞానం పుస్తకం మ్యూజియం కొబ్బరి గోదావరి సౌందర్యం ముఖ్యమంత్రి రాష్ట్రం అంతఃకరణ నిశ్శబ్దం బ్రహ్మ".split()),
+        ("mixed", "Beside English and numbers", "Does the Telugu look the same size and weight as the English?", "text", ["హైదరాబాద్", "Hyderabad", "తెలుగు", "Telugu", "2026", "పుస్తకం", "Book", "నీళ్ళు", "Water"]),
+        ("digits", "Telugu numbers and rare letters", "Few people use these. Tap any you know that look wrong.", "mid", list("౦౧౨౩౪౫౬౭౮౯") + ["ఌ", "ౠ", "ౡ", "ఽ", "ౘ", "ౙ", "ఴ", "కౄ", "కఁ"]),
+    ]),
     "tamil": dict(name="Tamil", lang="ta", dir="ltr", own="எந்த எழுத்து அல்லது சொல் தவறாகத் தோன்றுகிறதோ, அதைத் தட்டவும்.", version="1", parts=[
         ("letters", "The letters", SHAPE, "big", list("அஆஇஈஉஊஎஏஐஒஓஔஃகஙசஞடணதநபமயரலவழளறனஜஶஷஸஹ") + ["க்ஷ", "ஸ்ரீ"]),
         ("vowels", "Vowel signs", SHAPE, "mid", ["க" + c for c in "ாிீுூெேைொோௌ்"] + ["டி", "டீ", "மி", "லீ", "ணை", "றா"]),

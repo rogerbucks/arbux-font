@@ -8,6 +8,7 @@ whole width, so that the headlines of neighbours run into one another. What a le
   stem   the stem's stroke number; a half letter is the letter without it              xs       x of that stem, or of the short neck: signs above stand there
   cx     x of the middle, for signs that stand clear below (left out: bx)
   bx     x where signs below hang, if not xs                                           by       how far down the letter reaches there, if not to the line
+  floor  how far down the letter reaches for signs that stand clear below, when only its tail goes lower
   free   number of last strokes that reach over the neighbours and take no side space  lx, rx   where the letter's space begins and ends, when it is not to be measured
 """
 import copy
@@ -137,7 +138,7 @@ def anchors(k, st, at):
     a, z = span(st); xs = at["xs"] * k.q if "xs" in at else (a + z) / 2; bx = at["bx"] * k.q if "bx" in at else xs; by = k.h * at.get("by", 0); g = k.gap
     top = max([k.T] + [s.p.computeTightBounds().bottom() + k.w for s in st if not isinstance(s, Dot)] + [s.y + s.r for s in st if isinstance(s, Dot)])
     low = min([0] + [s.p.computeTightBounds().top() - k.w for s in st if not isinstance(s, Dot)] + [s.y - s.r for s in st if isinstance(s, Dot)])
-    return dict(top=(xs + at.get("lift", 0) * k.q + (0.75 * k.up if at.get("lift") else 0), at.get("down", 0) * k.h), bot=(bx, by), high=(xs, top + g), low=(at["cx"] * k.q if "cx" in at else bx, low - g))
+    return dict(top=(xs + at.get("lift", 0) * k.q + (0.75 * k.up if at.get("lift") else 0), at.get("down", 0) * k.h), bot=(bx, by), high=(xs, top + g), low=(at["cx"] * k.q if "cx" in at else bx, (k.h * at["floor"] - k.w if "floor" in at else low) - g))
 
 
 def mark_code(mod, at, box, p):
@@ -149,10 +150,13 @@ def mark_code(mod, at, box, p):
     L = [f"markClass {n} {pt(*entry[n])} @{c};" for n, c in cls.items()] + ["feature mark {"]
     L += [f" pos base {n} " + " ".join(f"{pt(*a[c])} mark @{c}" for c in used) + ";" for n, a in at.items()] + ["} mark;", "feature mkmk {"]
     for up, own, clear in ((1, "top", "high"), (0, "bot", "low")):
-        ns = [n for n, c in cls.items() if c in (own, clear)]; L.append(f" lookup STACK_{own} {{\n  lookupflag MarkAttachmentType [{' '.join(ns)}];")
+        ns = [n for n, c in cls.items() if c in (own, clear)]
+        if not ns:
+            continue
+        L.append(f" lookup STACK_{own} {{\n  lookupflag MarkAttachmentType [{' '.join(ns)}];")
         for n in ns:
             x, y = mod.EXIT.get(n, (0, 0)); beyond = pt(mid(n), box[n][3] + g if up else box[n][1] - g)
-            L.append(f"  pos mark {n} {pt(x * k.q + (0.75 * k.up if up and x else 0), y * k.h - (0 if up else 0.9 * k.up)) if cls[n] == own else beyond} mark @{own}" + (f" {beyond} mark @{clear};" if clear in used else ";"))
+            L.append(f"  pos mark {n}" + f" {pt(x * k.q + (0.75 * k.up if up and x else 0), y * k.h - (0 if up else 0.9 * k.up)) if cls[n] == own else beyond} mark @{own}" * (own in used) + (f" {beyond} mark @{clear};" if clear in used else ";"))
         L.append(f" }} STACK_{own};")
     return "\n".join(L + ["} mkmk;"]) + "\n"
 

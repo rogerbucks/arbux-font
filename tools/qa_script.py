@@ -11,7 +11,7 @@
 Needs: apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-freefont-ttf fonts-bpg-georgian hunspell-ko fonts-nanum
        fonts-unfonts-core fonts-baekmuk fonts-noto-core fonts-vazirmatn
 """
-import argparse, collections, glob, os, random, subprocess, sys, tempfile
+import argparse, collections, glob, os, random, re, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
 import skia
@@ -46,7 +46,15 @@ GURU = [chr(u) for u in (0xA05, 0xA06, 0xA07, 0xA08, 0xA09, 0xA0A, 0xA0F, 0xA10,
 GUJR = [chr(u) for u in (*range(0xA85, 0xA8C), 0xA8D, 0xA8F, 0xA90, 0xA91, 0xA93, 0xA94, *range(0xA95, 0xAA9), *range(0xAAA, 0xAB1), 0xAB2, 0xAB3, *range(0xAB5, 0xABA))]
 ORYA = [chr(u) for u in (*range(0xB05, 0xB0C), 0xB0F, 0xB10, 0xB13, 0xB14, *range(0xB15, 0xB29), *range(0xB2A, 0xB31), 0xB32, 0xB33, *range(0xB36, 0xB3A), 0xB5C, 0xB5D, 0xB5F, 0xB71)]
 TAML = [chr(u) for u in (*range(0xB85, 0xB8B), *range(0xB8E, 0xB91), *range(0xB92, 0xB95), 0xB95, 0xB99, 0xB9A, 0xB9C, 0xB9E, 0xB9F, 0xBA3, 0xBA4, *range(0xBA8, 0xBAB), *range(0xBAE, 0xBBA))]
-SCRIPTS = {"tamil": dict(
+TELU = [chr(u) for u in (*range(0xC05, 0xC0C), 0xC0E, 0xC0F, 0xC10, 0xC12, 0xC13, 0xC14, *range(0xC15, 0xC29), *range(0xC2A, 0xC34), *range(0xC35, 0xC3A))]
+SCRIPTS = {"telugu": dict(
+    code="Telu", ocr="tel", again=True, letters=TELU, words="tesseract:tel", ref="బ", joined=False, bases=TELU[13:],
+    trusted=[NPM + f for f in ("noto-sans-telugu.ttf", "hind-guntur.ttf", "mandali.ttf", "anek-telugu.ttf", "baloo-tammudu-2.ttf", "noto-serif-telugu.ttf")] + [FREE + f for f in ("lohit-telugu/Lohit-Telugu.ttf", "fonts-telu-extra/Pothana2000.ttf")],
+    marks=[*"ాిీుూృెేైొోౌ్ంః", "్ర", "్య", "్వ", "్త", "్ల", "్రి", "్యా"], room=(-800, 1330), touch="ష్[యవ]|షృ|స్కా|క్ష్మి",      # joined groups that also touch in the trusted fonts
+    # The start of the Universal Declaration of Human Rights in Telugu, and words with every letter and sign
+    pointed="ప్రతిపత్తిస్వత్వముల విషయమున మానవులెల్లరును జన్మతః స్వతంత్రులును సమానులును నగుదురు వారు వివేదన అంతఃకరణ సంపన్నులగుటచే పరస్పరము భ్రాతృభావముతో వర్తింపవలయును "
+            "తెలుగు అమ్మ ఆవు ఇల్లు ఈగ ఉడుత ఊయల ఋషి ఎలుక ఏనుగు ఐదు ఒంటె ఓడ ఔషధం క్షమించు జ్ఞానం శ్రీ త్రికోణం స్త్రీ విద్యార్థి ఘంట ఛత్రం ఝాన్సీ ఞ ఙ టమాటా ఠీవి డబ్బు ఢంకా కణ్ణు థియేటర్ ధనుస్సు ఫలం బొమ్మ భాష మొక్క మోటు యోగం రైలు ఱంపం లక్ష్మి పళ్ళు వైద్యుడు శాస్త్రం షాపు పొయ్యి పోలీసు సౌకర్యం హోటల్ హైదరాబాద్ కృష్ణ ముఖ్యం అగ్ని పుచ్చకాయ మజ్జిగ చిట్టి గడ్డి రెండు పిల్ల గుర్రం నిశ్శబ్దం కష్టం బ్రహ్మ ౦౧౨౩౪౫౬౭౮౯ ఽ"),
+    "tamil": dict(
     code="Taml", ocr="tam", again=True, letters=TAML, words="tesseract:tam", ref="ப", joined=False, bases=TAML[12:],
     trusted=[FREE + f for f in ("noto/NotoSansTamil-Regular.ttf", "noto/NotoSerifTamil-Regular.ttf", "lohit-tamil/Lohit-Tamil.ttf", "samyak-fonts/Samyak-Tamil.ttf")] + [NPM + f for f in ("hind-madurai.ttf", "mukta-malar.ttf", "catamaran.ttf", "baloo-thambi-2.ttf")],
     marks=[*"ாிீுூெேைொோௌ்"], room=(-620, 1330),
@@ -414,7 +422,8 @@ def real_text(cfg, path, n, script=None):
         f = Face(path, w, o)
         for t in words:
             run, _ = f.shape(t); cl = [c for _, c, _, _ in run]
-            note = lambda k: (bad.update([k]), ex.setdefault(k, []).append((t, w, o)))
+            meets = cfg.get("touch") and re.search(cfg["touch"], t)
+            note = lambda k: k in ("letters touch", "mark touches letter") and meets or (bad.update([k]), ex.setdefault(k, []).append((t, w, o)))
             if any(g == 0 for g, *_ in run):
                 note("missing glyph")
             if cl != sorted(cl, reverse=rtl):
