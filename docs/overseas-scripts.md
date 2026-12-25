@@ -206,14 +206,14 @@ Checks 1 to 4, the description check and the zoom check pass.
 **Sinhala: for review, 2026-12-25.** All 111 characters: the Sinhala block and the 20 old Sinhala numbers. Many letters join the signs i, ii, u, uu and the
 no-vowel sign in a way of their own, and 13 pairs of letters join. 107 KB. Checks 1 to 4 and the zoom check pass.
 
-- **Reading:** Regular misreads 8.6, 3.3 and 3.8 letters per 1,000 at 12, 16 and 40px. Four trusted fonts have 19.0, 2.6 and 7.3 in the middle.
+- **Reading:** Regular misreads 7.2, 3.3 and 3.8 letters per 1,000 at 12, 16 and 40px. Four trusted fonts have 19.0, 2.6 and 7.3 in the middle.
   16px is above the middle but inside the limit of 5.6. One of the four is an old font (lklug) that the recogniser reads badly.
 - **Shape:** 4 of 59 letters stand out. The trusted fonts have 6 to 17.
 - **Description:** `docs/scripts/sinhala.txt` covers 691 letters, letters with signs and joined forms. **Not all match.** At Regular one old number (fifty)
   differs; at the smallest size four old numbers; at ExtraBold seven old numbers and the small loop of ඹ, which closes.
 - **What helped most:** measuring where the sign i sits on each letter in the trusted fonts (misreads 50 to 15 per 1,000), a joined ra as wide as its letter (15 to 7),
   and a u sign that starts at the end of the foot line of ල and ද.
-- **Weak spots:** bold is dense: ExtraBold misreads 34 per 1,000 at 16px (හ as ඟ, ග as ඟ, a dropped i or no-vowel sign). Light misreads 11 at 40px. The old numbers
+- **Weak spots:** bold is dense: ExtraBold misreads 31 per 1,000 at 16px (හ as ඟ, ග as ඟ, a dropped i or no-vowel sign). Light misreads 11 at 40px. The old numbers
   could be compared with one font only.
 - The zoom check accepts 33 drawings by name.
 
