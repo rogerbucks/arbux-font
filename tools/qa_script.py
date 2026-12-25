@@ -8,7 +8,8 @@
              The trusted fonts are only measured. No outline is copied from them.
 4 Real text  words shaped with HarfBuzz: right font, right order, marks attached, nothing touching or cut off
 
-Needs: apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-freefont-ttf fonts-bpg-georgian
+Needs: apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-freefont-ttf fonts-bpg-georgian hunspell-ko fonts-nanum
+       fonts-unfonts-core fonts-baekmuk
 """
 import argparse, collections, glob, os, random, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(__file__))
@@ -23,7 +24,22 @@ import build_script as bs
 CULMUS = "/usr/share/fonts/truetype/culmus/"
 FREE = "/usr/share/fonts/truetype/"
 BPG = FREE + "fonts-bpg-georgian/BPG_"
-SCRIPTS = {"georgian": dict(
+KS = [bytes([a, b]).decode("euc_kr") for a in range(0xB0, 0xC9) for b in range(0xA1, 0xFF)]       # the 2,350 syllables of the Korean standard
+NANUM = FREE + "nanum/Nanum"
+
+
+def lookalikes(c):
+    """Syllables that differ from c in one letter: the ones a wrong drawing would be taken for."""
+    s = ord(c) - 0xAC00; i, v, t = s // 588, s % 588 // 28, s % 28; at = lambda i, v, t: chr(0xAC00 + i * 588 + v * 28 + t)
+    return [q for q in {at(i, v, t), *(at(k, v, t) for k in range(19)), *(at(i, k, t) for k in range(21)), *(at(i, v, k) for k in range(28))} if q in KSET]
+
+
+KSET = set(KS)
+SCRIPTS = {"korean": dict(
+    code="Hang", ocr="kor", small=[11, 11.5, 12, 12.5, 13], letters=KS, words="nfc:/usr/share/hunspell/ko.dic", ref="가", rivals=lookalikes,
+    trusted=[NANUM + "Gothic.ttf", NANUM + "SquareRoundR.ttf", NANUM + "Myeongjo.ttf", FREE + "unfonts-core/UnDotum.ttf", FREE + "baekmuk/dotum.ttf"],
+    pointed="모든 인간은 태어날 때부터 자유로우며 그 존엄과 권리에 있어 동등하다 인간은 천부적으로 이성과 양심을 부여받았으며 서로 형제애의 정신으로 행동하여야 한다"),
+    "georgian": dict(
     code="Geor", ocr="kat", letters=[chr(u) for u in range(0x10D0, 0x10F1)], words="tesseract:kat", ref="ი",
     trusted=[FREE + "dejavu/DejaVuSans.ttf", FREE + "dejavu/DejaVuSerif.ttf", FREE + "freefont/FreeSans.ttf", BPG + "Sans_Medium_GPL&GNU.ttf", BPG + "Ingiri_GPL&GNU.ttf"],
     pointed="ყველა ადამიანი იბადება თავისუფალი და თანასწორი თავისი ღირსებითა და უფლებებით მათ მინიჭებული აქვთ გონება და სინდისი და ერთმანეთის მიმართ უნდა იქცეოდნენ ძმობის სულისკვეთებით"),
@@ -92,6 +108,8 @@ def word_list(cfg, n):
             subprocess.run(["combine_tessdata", "-u", data, f"{d}/x."], capture_output=True, check=True)
             subprocess.run(["dawg2wordlist", f"{d}/x.lstm-unicharset", f"{d}/x.lstm-word-dawg", f"{d}/w"], capture_output=True, check=True)
             text = open(f"{d}/w", encoding="utf8").read()
+    elif cfg["words"].startswith("nfc:"):              # stored as separate letters
+        text = ud.normalize("NFC", open(cfg["words"][4:], encoding="utf8").read())
     else:
         text = open(cfg["words"], encoding="utf8").read()
     ws = {l.split("/")[0].strip() for l in text.splitlines()}
@@ -149,12 +167,16 @@ def _ocr_job(j):
 
 def reading(script, cfg, path, n):
     from multiprocessing import Pool
-    words = word_list(cfg, n); sizes = [(12, 4), (16, 3), (40, 1)]
+    words = word_list(cfg, n); sizes = [(12, 4), (16, 3), (40, 1)]; near = cfg.get("small", [12])       # sizes that count together as 12px
     who = [(f"Arbux {w}", path, w) for w in (200, 400, 700, 800)] + [(os.path.basename(f).split(".")[0], f, None) for f in cfg["trusted"]]
     jobs = [(script, f, w, max(5, min(72, px)), words, px, z) for _, f, w in who for px, z in sizes]
+    more = [(script, f, w, px, words, px, 4) for _, f, w in who for px in near if px != 12]
     with Pool() as pool:
-        res = pool.map(_ocr_job, jobs, chunksize=1)
-    print(f"2 reading: misread letters per 1,000, {len(words)} dictionary words, at " + ", ".join(f"{p}px" for p, _ in sizes))
+        res = pool.map(_ocr_job, jobs + more, chunksize=1)
+    k = len(more) // len(who)
+    for i in range(len(who) if k else 0):                  # 12px: the average with its neighbours
+        same = [res[i * len(sizes)], *res[len(jobs) + i * k:len(jobs) + (i + 1) * k]]; res[i * len(sizes)] = (sum(x[0] for x in same) / len(same), same[0][1])
+    print(f"2 reading: misread letters per 1,000, {len(words)} dictionary words, at " + ", ".join(f"{p}px" for p, _ in sizes) + (f" (12px is the average of {near[0]} to {near[-1]}px)" if k else ""))
     rate = {}
     for i, (name, _, w) in enumerate(who):
         r = res[i * len(sizes):(i + 1) * len(sizes)]; rate[name] = [x[0] for x in r]
@@ -166,10 +188,16 @@ def reading(script, cfg, path, n):
     return ok
 
 
-def rasters(face, letters, ref, n=96):
+def rasters(face, letters, ref, square=False, n=128):
     """{letter: its ink on a grid}. Scaled so a letter of normal height (ref) fills 60% (45% where capitals are taller), and so that
     capitals and small letters each have the same middle width in every font: a narrower design is not a wrong letter."""
     path = {c: face.path(face.shape(c)[0][0][0]) for c in letters}; box = {c: p.computeTightBounds() for c, p in path.items()}
+    if square:                                             # every font's square, the edges most syllables reach, on the same frame
+        x0, y0, x1, y1 = (np.median([getattr(b, side)() for b in box.values()]) for side in ("left", "top", "right", "bottom")); out = {}
+        for c in letters:
+            s = skia.Surface(n, n); g = s.getCanvas(); g.translate(n * 0.1, n * 0.9); g.scale(n * 0.8 / (x1 - x0), -n * 0.8 / (y1 - y0)); g.translate(-x0, -y0)
+            g.drawPath(path[c], skia.Paint(AntiAlias=True)); out[c] = s.makeImageSnapshot().toarray()[:, :, 3] > 100
+        return out
     b = box[ref]; high = b.bottom() - b.top(); k = n * (0.45 if any(c.isupper() for c in letters) else 0.6) / high; out = {}
     wide = {up: np.median([box[c].width() for c in letters if c.isupper() == up] or [1]) for up in (True, False)}
     for c in letters:
@@ -185,18 +213,23 @@ def topo(a):
     return int((np.atleast_1d(sizes) > 6).sum()), sum(1 for i in range(2, nb + 1) if (bg == i).sum() > 6)
 
 
-def compare(L, mine, others):
-    """{letter: why it looks unlike the same letter in the other fonts}."""
-    field = lambda a: ndimage.distance_transform_edt(~a)
-    F = [{m: field(o[m]) for m in L} for o in others]; out = {}
+def compare(L, mine, others, rivals=None, holes=False, near=1.0):
+    """{letter: why it looks unlike the same letter in the other fonts}. rivals(l): the letters it could be taken for, or all.
+    holes: count holes only. In Korean it is a matter of style whether the letters of a syllable touch.
+    near: how much closer the wrong letter must be. Below 1, a tie does not count."""
+    field = lambda a: ndimage.distance_transform_edt(~a).astype("f4")
+    far = lambda v: np.partition(v, k := int(len(v) * 0.93))[k] if len(v) else 99
+    # In a crowded square a whole missing stroke hardly moves the average, but the worst 7% of the ink shows it at once
+    apart = (lambda a, b: max(far(a), far(b)) + (a.mean() + b.mean()) / 2) if holes else (lambda a, b: (a.mean() + b.mean()) / 2)
+    F = [{m: field(o[m]) for m in L} for o in others]; spots = [{m: np.flatnonzero(o[m]) for m in L} for o in others]; out = {}
     for l in L:
-        a = mine[l]; fa = field(a); why = []
-        votes = collections.Counter(topo(o[l]) for o in others); t = topo(a)
+        a = mine[l]; fa = field(a).ravel(); at = np.flatnonzero(a); why = []
+        kind = (lambda q: topo(q)[1]) if holes else topo; votes = collections.Counter(kind(o[l]) for o in others); t = kind(a)
         if t not in votes:
             why.append(f"parts/holes {t}, trusted {dict(votes)}")
-        d = {m: np.median([(fa[o[m]].mean() + f[m][a].mean()) / 2 for o, f in zip(others, F)]) for m in L}
+        d = {m: np.median([apart(fa[p[m]], f[m].ravel()[at]) for p, f in zip(spots, F) if len(p[m])]) for m in (rivals(l) if rivals else L)}
         best = min(d, key=d.get)
-        if best != l:
+        if best != l and d[best] < d[l] * near:
             why.append(f"closest to {best} ({d[best]:.2f}), itself {d[l]:.2f}")
         if why:
             out[l] = "; ".join(why)
@@ -206,11 +239,19 @@ def compare(L, mine, others):
 def shapes(cfg, path):
     """Passes when no more letters stand out than in a trusted font held against the others, which is what taste alone does."""
     L = cfg["letters"]; ref = cfg.get("ref", "\u05D1")
-    refs = [rasters(Face(f), L, ref) for f in cfg["trusted"]]; odd = compare(L, rasters(Face(path, 400, 16), L, ref), refs)
+    near = cfg.get("rivals"); h = near is not None
+    refs = [rasters(Face(f), L, ref, h) for f in cfg["trusted"]]; me = rasters(Face(path, 400, 16), L, ref, h)
+    jobs = [(L, me, refs, near, h)] + [(L, q, refs[:i] + refs[i + 1:], near, h) for i, q in enumerate(refs)]
+    if len(L) > 200:
+        from multiprocessing import Pool
+        with Pool() as pool:
+            odd, *usual = pool.starmap(compare, jobs, chunksize=1)
+    else:
+        odd, *usual = [compare(*j) for j in jobs]
+    usual = [len(u) for u in usual]
     print("3 shape: letters to look at")
-    for l, why in odd.items():
+    for l, why in list(odd.items())[:60]:
         print(f"  {l} {ud.name(l)}: {why}")
-    usual = [len(compare(L, r, refs[:i] + refs[i + 1:])) for i, r in enumerate(refs)]
     print(f"  {len(L) - len(odd)} of {len(L)} match in parts, holes and nearest letter; standing out: Arbux {len(odd)}, each trusted font against the rest {usual}")
     return len(odd) > np.median(usual)
 
@@ -226,10 +267,34 @@ def min_gap(a, b, step=4):
     return ndimage.distance_transform_edt(~ink[0])[ink[1]].min() * step
 
 
+def squares(path, limit=25):
+    """Korean: the letters inside a syllable must stay apart. Every pair of parts that meet, at the weights and sizes below."""
+    from script_korean import SYLLABLES
+    meet = {}
+    for cp, p in SYLLABLES.items():
+        for i in range(len(p)):
+            for q in p[i + 1:]:
+                meet.setdefault((p[i], q), chr(cp))
+    bad = collections.defaultdict(dict)
+    for w, o in ((200, 16), (400, 16), (800, 16), (800, 5)):
+        f = Face(path, w, o); full = {n: i for i, n in enumerate(f.names)}
+        step = 5; ink = {}
+        for n in {x for k in meet for x in k}:
+            s = skia.Surface(190, 200); c = s.getCanvas(); c.scale(1 / step, 1 / step); c.translate(15, 110); c.drawPath(f.path(full[n]), skia.Paint())
+            ink[n] = s.makeImageSnapshot().toarray()[:, :, 3] > 127
+        far = {n: ndimage.distance_transform_edt(~a).astype("f4") for n, a in ink.items()}
+        for (a, b), c in meet.items():
+            g = far[a][ink[b]].min() * step
+            if g < limit:
+                bad[c][f"{w}/{o}"] = round(float(g))
+    print(f"  letters inside syllables: {len(meet)} meeting pairs, 4 weights and sizes,", "all clear" if not bad else f"{len(bad)} closer than {limit} units: " + "  ".join(f"{c} {v}" for c, v in list(bad.items())[:40]))
+    return not bad
+
+
 def real_text(cfg, path, n):
     TT = TTFont(path); marks = {g for g, k in TT["GDEF"].table.GlyphClassDef.classDefs.items() if k == 3} if "GDEF" in TT and TT["GDEF"].table.GlyphClassDef else set()
     bad = collections.Counter(); ex = {}
-    rtl = cfg["code"] == "Hebr"; combos, L = [], cfg["letters"]
+    rtl = cfg["code"] == "Hebr"; combos, L = [], cfg["letters"][::max(1, len(cfg["letters"]) // 76)]
     pts = [0x5B0, 0x5B1, 0x5B2, 0x5B3, 0x5B4, 0x5B5, 0x5B6, 0x5B7, 0x5B8, 0x5B9, 0x5BB, 0x5BC]
     full = [] if not rtl else [l for l in cfg["letters"] if l not in "ךםןףץ"]            # end-of-word letters: only final kaf takes points, and only two
     combos = [l + chr(v) for l in full for v in pts] + [l + "\u05BC" + chr(v) for l in full for v in pts[:-1]]
@@ -267,7 +332,7 @@ def real_text(cfg, path, n):
     print(f"4 real text: {len(words)} words and letter-and-point pairs, 5 weights and sizes:", "PASS" if not bad else dict(bad))
     for k, v in ex.items():
         print(f"  {k}: " + "  ".join(f"{t} ({' '.join('%04X' % ord(c) for c in t)}) {w}/{o}" for t, w, o in v[:14]))
-    return not bad
+    return not bad and (cfg["code"] != "Hang" or squares(path))
 
 
 def main():
