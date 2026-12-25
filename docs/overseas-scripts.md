@@ -18,7 +18,7 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 | 5 Native readers | Ideally two, one a type designer. Roger sends the test page |
 
 ```sh
-apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn
+apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo
 python3 tools/build_script.py hebrew         # preview font in build/scripts/
 python3 tools/qa_script.py hebrew            # checks 1 to 4 (--only 2 for one of them)
 python3 tools/qa_describe.py arabic          # the font against docs/scripts/arabic.txt (--trusted tests the file on trusted fonts)
@@ -102,3 +102,26 @@ that use the script, vowel and Quran marks, numbers, phrase signs, maths letters
 - ExtraLight is weak in small text: 22.3 per 1,000 at 12px. Phrase signs are dense in small sizes.
 - Numbers, marks, phrase signs and rare letters have no reading check. Marks were checked for touching and position only.
 - Font Bakery: one failure, the long preview name.
+
+**Thai: for review, 2026-12-25.** 86 characters, every one Unicode lists as Thai (the baht sign ฿ was already in Arbux Sans). 44 KB. Checks 1
+to 4 and the description check pass.
+
+- Traditional rings, not the loopless modern style, because the rings are what tells ค from ด and ข from บ.
+- **Reading:** Regular misreads 22.5, 11.8 and 10.7 letters per 1,000 at 12, 16 and 40px. The middle trusted font has 25.5, 9.6 and 8.6,
+  so this is a pass within the limit, not a tie. The first drawing had about 47 at 40px. That led to new heads for ข ฃ ช ซ ฆ ฑ and new shapes for ง
+  and several small signs.
+- **Shape:** 8 of 55 letters stand out. The five trusted fonts have 5, 6, 10, 11 and 12.
+- Weak spot: in bold, ช is easy to read as ซ without context (the notch is the only difference).
+- ญ and ฐ lose their lower part before a sign below, by a font rule. ฎ and ฏ keep theirs, so ฎุ reaches further down than normal lines allow.
+
+**Lao: for review, 2026-12-25.** 83 characters, every one Unicode lists, with the 14 letters for Pali. 43 KB. Checks 1 to 4 and the
+description check pass.
+
+- **Reading:** Regular misreads 98.5, 67.9 and 83.5 per 1,000 at 12, 16 and 40px. The middle trusted font has 94.4, 76.8 and 89.1. The
+  recogniser is weak at Lao in every font, so this check says less here than for other scripts.
+- **Shape:** 7 of 37 letters stand out. The four trusted fonts have 5, 6, 11 and 37. Only those four could be found.
+- The Pali letters have no reading or shape check: few fonts have them.
+- Vowel signs and tone marks sit over the middle of the letter, and left of a tall stem.
+
+Thai and Lao share `tools/loops.py` (rings, stems, stacked signs). Their description files were tested on trusted fonts first; Noto Looped
+agrees with every line of both. Font Bakery: one failure each, the long preview name.

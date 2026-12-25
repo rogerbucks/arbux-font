@@ -9,27 +9,15 @@ from accents import _shift as move
 import loops as lp
 from loops import K, feet, head, loop, wide
 
-LETTERS, MARKS, COMPOSED = {}, {}, {}
+COMPOSED = {}
+LETTERS, MARKS, letter, mark = lp.alphabet()
 KERNED = [*range(0xE01, 0xE31), 0xE32, 0xE33, *range(0xE40, 0xE47)]
 METRICS = (1060, -330)
 SPACE = 1.00
 
 
-def name(u): return f"uni{u:04X}"
-
-
 def height(P): return K(P).T
 def zone(n, P): return (0, K(P).T), 1.26           # a little looser than Hebrew: the rings stick out and must not meet
-
-
-def letter(u, code=True, tag=""):
-    def deco(fn):
-        def draw(P):
-            k = K(P); r = fn(k); st, at = r if isinstance(r, tuple) else (r, {})
-            return k.done(st, **at)
-        LETTERS[name(u) + tag] = (u if code else None, draw); draw.shape = fn
-        return fn
-    return deco
 
 
 # ---------------------------------------------------------------- parts
@@ -641,16 +629,6 @@ def nine(k):
 
 
 # ---------------------------------------------------------------- signs above and below. x = 0 is the right edge of the letter's stem
-def mark(u, cls):
-    def deco(fn):
-        def draw(P):
-            k = K(P); st = [s if isinstance(s, Dot) else wide(s, k, k.sw) for s in fn(k)]
-            return st
-        MARKS[name(u)] = (u, cls, draw)
-        return fn
-    return deco
-
-
 def sring(k, cx, cy): return lp.ring(cx, cy, k.sr, k.sr)
 
 

@@ -36,12 +36,21 @@ def lookalikes(c):
 
 KSET = set(KS)
 JOINED = (".init", ".medi", ".linit", ".lmedi")            # letter forms that join the next letter
+LAO = [chr(u) for u in (*range(0xE81, 0xEAF), 0xEB0, 0xEB2, 0xEBD, *range(0xEC0, 0xEC5), 0xEDC, 0xEDD) if ud.category(chr(u)) != "Cn"]
 MARKS_TH = "ัิีึืฺุู็่้๊๋์ํ๎ำ"
 THAI = [chr(u) for u in (*range(0xE01, 0xE31), 0xE32, *range(0xE40, 0xE46))]
-SCRIPTS = {"thai": dict(
+SCRIPTS = {"lao": dict(
+    code="Laoo", ocr="lao", letters=[c for c in LAO if c not in "ຆຉຌຎຏຐຑຒຓຘຠຨຩຬ"], words="/usr/share/hunspell/lo_LA.dic", ref="ບ", joined=False,      # the letters for Pali and Sanskrit, new in 2019, are in few fonts
+    bases=[c for c in LAO if ud.name(c).startswith("LAO LETTER") or c in "ໜໝ"],
+    trusted=[FREE + f for f in ("noto/NotoLoopedLao-Regular.ttf", "lao/Phetsarath_OT.ttf", "noto/NotoSansLao-Regular.ttf", "noto/NotoSerifLao-Regular.ttf")],
+    marks=[*"ັິີຶື຺ຸູົຼ່້໊໋໌ໍ໎ຳ", *(v + t for v in "ັິີຶືົ" for t in "່້໊໋"), *(v + t for v in "ຸູ" for t in "່້໊໋"), "ຼົ", "ຼີ", "ຼື່", "ຼັ້", "່ຳ", "້ຳ"], room=(-600, 1400),
+    # The start of the Universal Declaration of Human Rights, and words with every kind of stack
+    pointed="ມະນຸດທຸກຄົນເກີດມາມີກຽດສັກສີ ສິດທິ ເສລີພາບ ແລະຄວາມສະເໝີພາບເທົ່າທຽມກັນ ທຸກໆຄົນມີເຫດຜົນແລະຄວາມຄິດຄວາມເຫັນສ່ວນຕົວ "
+            "ນ້ຳ ຫຼື ຫຼັງ ຫຼິ້ນ ໜຶ່ງ ໝູ່ ຢູ່ ຝົນ ປີ້ ຟ້າ ເຟີ້ ໃຫຍ່ ໄກ່ ໂຮງຮຽນ ເຮືອ ເບຍ ເຢັນ ປື້ມ ໐໑໒໓໔໕໖໗໘໙ ໆ ຯ"),
+    "thai": dict(
     code="Thai", ocr="tha", letters=THAI, words="/usr/share/hunspell/th_TH.dic", ref="บ", joined=False, bases=THAI[:46],
     trusted=[FREE + f for f in ("noto/NotoLoopedThai-Regular.ttf", "tlwg/Loma.ttf", "tlwg/Garuda.ttf", "tlwg/Norasi.ttf", "tlwg/Laksaman.ttf")],
-    marks=[*MARKS_TH, *(v + t for v in "ัิีึื" for t in "่้๊๋"), *(v + t for v in "ุู" for t in "่้๊๋"), "ิ์", "ุ์", "่ำ", "้ำ"], room=(-600, 1395),
+    marks=[*MARKS_TH, *(v + t for v in "ัิีึื" for t in "่้๊๋"), *(v + t for v in "ุู" for t in "่้๊๋"), "ิ์", "ุ์", "่ำ", "้ำ"], room=(-600, 1400),
     # The start of the Universal Declaration of Human Rights, and words with every kind of stack
     pointed="มนุษย์ทั้งหลายเกิดมามีอิสระและเสมอภาคกันในเกียรติศักดิ์และสิทธิ ต่างมีเหตุผลและมโนธรรม และควรปฏิบัติต่อกันด้วยเจตนารมณ์แห่งภราดรภาพ "
             "ฟ้าผ่า ฝั่ง ปู่ ปี่ ป้า ที่ ซึ้ง ญี่ปุ่น ฐานุ กฎุมพี น้ำ ย่ำ ฟื้น เกี๊ยะ ก๋วยเตี๋ยว เปิ้ล ฤๅษี ใหญ่ ไม้ ก็ เป็น ๑๒๓๔๕๖๗๘๙๐ ๆ ฯ"),
@@ -170,7 +179,7 @@ def ocr(cfg, face, words, px, zoom):
         t = subprocess.run(["tesseract", f.name, "-", "-l", cfg["ocr"], "--psm", "7" if alone else "6", "--dpi", "300"], capture_output=True, text=True, env={**os.environ, "OMP_THREAD_LIMIT": "1"}).stdout
     got = [" ".join(l.split()) for l in t.splitlines() if l.strip()]
     good = set(cfg["letters"]) | set("".join(cfg["marks"]) if cfg.get("joined") is False else "")
-    keep = lambda t: "".join(ch for ch in t.replace("\u0E33", "\u0E4D\u0E32") if ch in good)
+    keep = lambda t: "".join(ch for ch in t.replace("\u0E33", "\u0E4D\u0E32").replace("\u0EB3", "\u0ECD\u0EB2").replace("ໜ", "ຫນ").replace("ໝ", "ຫມ") if ch in good)
     bad = []
     if len(got) == len(lines):
         for a, b in zip(lines, got):

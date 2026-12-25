@@ -15,6 +15,8 @@ AR = "يولد جميع الناس أحرارًا متساوين في الكرا
 AR_POINTS = "بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ وُلِدَ النَّاسُ أَحْرَارًا مُتَسَاوِينَ فِي الكَرَامَةِ وَالحُقُوقِ"
 FA = "تمام افراد بشر آزاد به دنیا می‌آیند و از لحاظ حیثیت و حقوق با هم برابرند. گل ژاله پنجره چاپ"
 UR = "تمام انسان آزاد اور حقوق و عزت کے اعتبار سے برابر پیدا ہوئے ہیں۔ لڑکی ٹھنڈا ڈاک بڑے چھوٹے"
+TH = "มนุษย์ ทั้งหลาย เกิดมา มีอิสระ และ เสมอภาค กัน ใน เกียรติศักดิ์ และ สิทธิ ต่าง มี เหตุผล และ มโนธรรม และ ควร ปฏิบัติ ต่อกัน ด้วย เจตนารมณ์ แห่ง ภราดรภาพ"
+LO = "ມະນຸດ ທຸກຄົນ ເກີດມາ ມີກຽດ ສັກສີ ສິດທິ ເສລີພາບ ແລະ ຄວາມ ສະເໝີພາບ ເທົ່າທຽມກັນ ທຸກໆຄົນ ມີເຫດຜົນ ແລະ ຄວາມ ຄິດຄວາມເຫັນ ສ່ວນຕົວ"
 SHAPE = "Is each letter the right shape? Does any look odd, childish or foreign?"
 BOLD = "Same question. Look for gaps that close up."
 ALIKE = "Tap a group if you had to look twice."
@@ -24,7 +26,28 @@ UNEVEN = "Tap any word that looks uneven, too tight or too loose."
 def span(a, b): return [chr(u) for u in range(a, b + 1)]
 
 
-SCRIPTS = {"hebrew": dict(
+SCRIPTS = {"thai": dict(name="Thai", lang="th", dir="ltr", own="แตะตัวอักษรหรือคำใดก็ได้ที่ดูไม่ถูกต้อง", version="1", parts=[
+        ("letters", "The consonants", SHAPE, "big", span(0xE01, 0xE2E)),
+        ("vowels", "Vowels and signs", SHAPE, "mid", ["กะ", "กา", "กิ", "กี", "กึ", "กื", "กุ", "กู", "เก", "แก", "โก", "ใก", "ไก", "กำ", "กั", "ก็", "ก่", "ก้", "ก๊", "ก๋", "ก์", "ฤ", "ฤๅ", "ฦ", "ๆ", "ฯ"]),
+        ("bold", "The consonants in bold", BOLD, "big bold", span(0xE01, 0xE2E)),
+        ("alike", "Letters that are easy to mix up", ALIKE, "mid", ["ก ถ ภ", "ข ฃ บ", "ช ซ", "ค ฅ ศ", "ด ต ค", "ฎ ฏ", "ผ ฝ พ ฟ", "ท ฑ", "ธ ร ฐ", "น ม", "ล ส", "ว ง จ", "อ ฮ", "ฆ ม", "ฒ ฌ ณ"]),
+        ("text", "Normal reading size", UNEVEN, "text", TH.split()),
+        ("small", "Small text", "Tap any word that is hard to read.", "small", TH.split()),
+        ("points", "Stacked signs", "Tap a word if a sign is missing, misplaced or touching.", "points", "ที่ ซึ้ง ปู่ ปี่ ป้า ฝั่ง ฟ้า น้ำ ผึ้ง ญี่ปุ่น ฐานุ กฎุมพี เกี๊ยะ ก๋วยเตี๋ยว เปิ้ล".split()),
+        ("mixed", "Beside English and numbers", "Does the Thai look the same size and weight as the English?", "text", ["สวัสดี", "Hello", "กรุงเทพ", "Bangkok", "2026", "๑๒๓๔๕๖๗๘๙๐", "หนังสือ", "Book", "น้ำ", "Water"]),
+    ]),
+    "lao": dict(name="Lao", lang="lo", dir="ltr", own="ແຕະຕົວອັກສອນ ຫຼື ຄຳໃດກໍໄດ້ ທີ່ເບິ່ງແລ້ວບໍ່ຖືກຕ້ອງ", version="1", parts=[
+        ("letters", "The consonants", SHAPE, "big", list("ກຂຄງຈສຊຍດຕຖທນບປຜຝພຟມຢຣລວຫອຮໜໝ")),
+        ("vowels", "Vowels and signs", SHAPE, "mid", ["ກະ", "ກັ", "ກາ", "ກິ", "ກີ", "ກຶ", "ກື", "ກຸ", "ກູ", "ເກ", "ແກ", "ໂກ", "ໃກ", "ໄກ", "ກົ", "ກໍ", "ກຳ", "ກຽ", "ກຼ", "ກ່", "ກ້", "ກ໊", "ກ໋", "ກ໌", "ໆ", "ຯ"]),
+        ("bold", "The consonants in bold", BOLD, "big bold", list("ກຂຄງຈສຊຍດຕຖທນບປຜຝພຟມຢຣລວຫອຮໜໝ")),
+        ("alike", "Letters that are easy to mix up", ALIKE, "mid", ["ກ ຖ", "ຂ ຊ", "ຄ ດ ຕ", "ຍ ບ ຢ ປ", "ຜ ຝ", "ພ ຟ", "ນ ມ", "ທ ຫ", "ຣ ຮ", "ລ ສ", "ວ ອ ຈ", "ໃ ໄ ໂ"]),
+        ("text", "Normal reading size", UNEVEN, "text", LO.split()),
+        ("small", "Small text", "Tap any word that is hard to read.", "small", LO.split()),
+        ("points", "Stacked signs", "Tap a word if a sign is missing, misplaced or touching.", "points", "ນ້ຳ ຫຼື ຫຼັງ ຫຼິ້ນ ໜຶ່ງ ໝູ່ ຢູ່ ຝົນ ປີ້ ຟ້າ ເຟີ້ ໃຫຍ່ ເຮືອ ປື້ມ ບໍ່ ຂີ້".split()),
+        ("mixed", "Beside English and numbers", "Does the Lao look the same size and weight as the English?", "text", ["ສະບາຍດີ", "Hello", "ວຽງຈັນ", "Vientiane", "2026", "໐໑໒໓໔໕໖໗໘໙", "ປື້ມ", "Book", "ນ້ຳ", "Water"]),
+        ("old", "Letters for Pali and Sanskrit (only if you know them)", "Added to Unicode in 2019.", "mid", list("ຆຉຌຎຏຐຑຒຓຘຠຨຩຬ")),
+    ]),
+    "hebrew": dict(
     version="2", name="Hebrew", lang="he", dir="rtl", own="הקישו על כל אות או מילה שנראית לכם לא תקינה.",
     parts=[  # id, heading, note, style, items
         ("letters", "The alphabet", "Is each letter the right shape? Does any look odd, childish or foreign?", "big", list("אבגדהוזחטיכךלמםנןסעפףצץקרשת")),
@@ -99,7 +122,7 @@ header p{margin:0 0 6px;max-width:38em}header [lang]{font-size:21px;text-align:s
 section{padding:0 0 36px}section>p{margin:0 0 14px;color:var(--soft)}
 .set{display:flex;flex-wrap:wrap}
 .set button{font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:8px;cursor:pointer;padding:2px 5px;min-height:44px}
-.big button{font-size:56px;line-height:1.3;width:84px;border-color:var(--line);margin:4px}.bold button{font-weight:800}
+.big button{font-size:56px;line-height:1.3;min-width:84px;border-color:var(--line);margin:4px}.bold button{font-weight:800}
 .mid button{font-size:40px;line-height:1.3;padding:4px 18px;border-color:var(--line);margin:4px}
 .text button{font-size:22px}.small button{font-size:12px;min-width:32px}.points button{font-size:34px;line-height:1.9}
 .set button:hover{border-color:var(--soft)}button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--act);outline-offset:2px}

@@ -60,13 +60,38 @@ def feet(k, x, y1, side=1, s=None):
     return [s, loop(k, cx, cy)]
 
 
-def marks(mod, at, box, p, more=""):
-    """GPOS for marks that stack: each stands on the one before it. at: anchors of the letters, box: the marks' bounds."""
+def alphabet(K=K):
+    """Empty lists of letters and marks, and the decorators that fill them. K: the measurements to draw with. A letter returns its strokes, or (strokes, where marks go)."""
+    letters, signs = {}, {}
+
+    def letter(u, code=True, tag=""):
+        def deco(fn):
+            def draw(P):
+                k = K(P); r = fn(k); st, at = r if isinstance(r, tuple) else (r, {})
+                return k.done(st, **at)
+            letters[f"uni{u:04X}{tag}"] = (u if code else None, draw); draw.shape = fn
+            return fn
+        return deco
+
+    def mark(u, cls):
+        def deco(fn):
+            def draw(P):
+                k = K(P); return [s if isinstance(s, Dot) else wide(s, k, k.sw) for s in fn(k)]
+            signs[f"uni{u:04X}"] = (u, cls, draw); draw.shape = fn
+            return fn
+        return deco
+    return letters, signs, letter, mark
+
+
+def marks(mod, at, box, p, more="", centre=False):
+    """GPOS for marks that stack: each stands on the one before it. at: anchors of the letters, box: the marks' bounds.
+    centre: marks hang by their middle, not by x = 0."""
     pt = lambda x, y: f"<anchor {round(x)} {round(y)}>"; gap = p.xh * 0.055
     kinds = {c: [n for n, (_, k, _) in mod.MARKS.items() if k == c] for c in ("top", "bot")}
-    L = [f"markClass {n} {pt(0, 0)} @{c};" for c, ns in kinds.items() for n in ns] + ["feature mark {"]
+    mid = lambda n: (box[n][0] + box[n][2]) / 2 if centre else 0
+    L = [f"markClass {n} {pt(mid(n), 0)} @{c};" for c, ns in kinds.items() for n in ns] + ["feature mark {"]
     L += [f" pos base {n} " + " ".join(f"{pt(*a[c])} mark @{c}" for c in kinds) + ";" for n, a in at.items()] + ["} mark;", "feature mkmk {"]
     for c, ns in kinds.items():
         L.append(f" lookup STACK_{c} {{\n  lookupflag MarkAttachmentType [{' '.join(ns)}];")
-        L += [f"  pos mark {n} {pt(0, box[n][3] + gap if c == 'top' else box[n][1] - gap)} mark @{c};" for n in ns] + [f" }} STACK_{c};"]
+        L += [f"  pos mark {n} {pt(mid(n), box[n][3] + gap if c == 'top' else box[n][1] - gap)} mark @{c};" for n in ns] + [f" }} STACK_{c};"]
     return "\n".join(L + ["} mkmk;"]) + more + "\n"
