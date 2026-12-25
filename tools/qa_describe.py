@@ -91,9 +91,9 @@ def check_joined(script, path, wght=None, opsz=16):
     return out, seen
 
 
-REF = {"thai": "\u0e01", "lao": "\u0e97", "hindi": "\u0928", "bengali": "\u09a8", "punjabi": "\u0a38", "gujarati": "\u0aa8", "odia": "\u0b28", "tamil": "\u0baa", "telugu": "\u0c2c", "kannada": "\u0cac", "malayalam": "\u0d2a"}      # the letter that sets the normal height
+REF = {"thai": "\u0e01", "lao": "\u0e97", "hindi": "\u0928", "bengali": "\u09a8", "punjabi": "\u0a38", "gujarati": "\u0aa8", "odia": "\u0b28", "tamil": "\u0baa", "telugu": "\u0c2c", "kannada": "\u0cac", "malayalam": "\u0d2a", "sinhala": "\u0db4"}      # the letter that sets the normal height
 DOT_BELOW = "\u093c\u09bc\u0a3c\u0abc\u0b3c"
-CARRIER = {"thai": "\u0e01", "lao": "\u0e94", "hindi": "\u0928", "bengali": "\u09a8", "punjabi": "\u0a38", "gujarati": "\u0aa8", "odia": "\u0b28", "tamil": "\u0baa", "telugu": "\u0c2c", "kannada": "\u0cac", "malayalam": "\u0d2a"}
+CARRIER = {"thai": "\u0e01", "lao": "\u0e94", "hindi": "\u0928", "bengali": "\u09a8", "punjabi": "\u0a38", "gujarati": "\u0aa8", "odia": "\u0b28", "tamil": "\u0baa", "telugu": "\u0c2c", "kannada": "\u0cac", "malayalam": "\u0d2a", "sinhala": "\u0db4"}
 
 
 def ink(face, run, k, pad=8):
@@ -199,7 +199,7 @@ def check_hanging(script, path, wght=None, opsz=16):
             say("missing"); continue
         carrier = "\u092a" if c == "\u093c" else CARRIER[script]; whole = f.shape(carrier + c)[0]; bg = f.shape(carrier)[0][0][0]      # na and a dot are one character
         run = f.shape(c)[0] if where == "letter" else whole[1:] if where == "below" and c not in DOT_BELOW else [r for r in whole if r[0] != bg]      # a letter may change under a sign below it
-        if script in ("tamil", "telugu", "kannada", "malayalam") and (where == "sign" or where == "letter" and ud.category(c)[0] == "M" or not any(r[0] == bg for r in whole)):
+        if script in ("tamil", "telugu", "kannada", "malayalam", "sinhala") and (where == "sign" or where == "letter" and ud.category(c)[0] == "M" or not any(r[0] == bg for r in whole)):
             run = [(f.hb.get_nominal_glyph(cp), 0, 0, 0)]    # a sign that makes one shape with its letter: look at the sign alone
         if c in DOT_BELOW and whole[0][0] != bg:
             run = [(f.hb.get_nominal_glyph(cp), 0, 0, 0)]    # the font joins them, so look at the dot alone
@@ -246,6 +246,7 @@ TRUSTED = {"thai": [qa.FREE + "noto/NotoLoopedThai-Regular.ttf", *TLWG], "lao": 
            "bengali": [qa.FREE + p for p in ("noto/NotoSansBengali-Regular.ttf", "lohit-bengali/Lohit-Bengali.ttf", "freefont/FreeSans.ttf", "noto/NotoSerifBengali-Regular.ttf", "fonts-beng-extra/Mukti.ttf", "fonts-beng-extra/LikhanNormal.ttf")],
            "gujarati": [qa.FREE + p for p in ("noto/NotoSansGujarati-Regular.ttf", "lohit-gujarati/Lohit-Gujarati.ttf", "noto/NotoSerifGujarati-Regular.ttf", "fonts-gujr-extra/Rekha.ttf", "samyak-fonts/Samyak-Gujarati.ttf")],
            "odia": [qa.FREE + p for p in ("noto/NotoSansOriya-Regular.ttf", "lohit-oriya/Lohit-Odia.ttf", "samyak-fonts/Samyak-Oriya.ttf", "fonts-orya-extra/utkal.ttf")],
+           "sinhala": [*(qa.NPM + n + ".ttf" for n in ("noto-sans-sinhala", "noto-serif-sinhala", "abhaya-libre")), qa.FREE + "sinhala/lklug.ttf"],
            "malayalam": [*(qa.NPM + n + ".ttf" for n in ("noto-sans-malayalam", "noto-serif-malayalam", "manjari", "baloo-chettan-2", "anek-malayalam")), qa.FREE + "lohit-malayalam/Lohit-Malayalam.ttf"],
            "kannada": [*(qa.NPM + n + ".ttf" for n in ("noto-sans-kannada", "noto-serif-kannada", "baloo-tamma-2", "anek-kannada")), *(qa.FREE + p for p in ("lohit-kannada/Lohit-Kannada.ttf", "Gubbi/Gubbi.ttf", "Navilu/Navilu.ttf"))],
            "telugu": [*(qa.NPM + n + ".ttf" for n in ("noto-sans-telugu", "hind-guntur", "mandali", "anek-telugu", "baloo-tammudu-2", "noto-serif-telugu")), qa.FREE + "lohit-telugu/Lohit-Telugu.ttf"],

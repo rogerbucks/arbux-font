@@ -19,8 +19,8 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 | 5 Native readers | Ideally two, one a type designer. Roger sends the test page |
 
 ```sh
-apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin,ben,asm,pan,guj,ori,tam,tel,kan,mal} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-beng fonts-beng-extra fonts-lohit-beng-bengali hunspell-bn fonts-guru fonts-guru-extra fonts-lohit-guru fonts-gujr-extra fonts-lohit-gujr fonts-samyak-gujr hunspell-gu fonts-orya fonts-orya-extra fonts-lohit-orya fonts-samyak-orya fonts-lohit-taml fonts-samyak-taml fonts-lohit-telu fonts-telu-extra fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo fonts-lohit-knda fonts-knda fonts-lohit-mlym fonts-mlym hunspell-ml
-tools/get_trusted.sh anek-odia oriya baloo-bhaina-2 oriya hind-madurai tamil mukta-malar tamil catamaran tamil baloo-thambi-2 tamil noto-sans-telugu telugu noto-serif-telugu telugu hind-guntur telugu mandali telugu anek-telugu telugu baloo-tammudu-2 telugu noto-sans-kannada kannada noto-serif-kannada kannada baloo-tamma-2 kannada anek-kannada kannada noto-sans-malayalam malayalam noto-serif-malayalam malayalam manjari malayalam baloo-chettan-2 malayalam anek-malayalam malayalam      # fonts that are not packages, for checking only
+apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin,ben,asm,pan,guj,ori,tam,tel,kan,mal,sin} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-beng fonts-beng-extra fonts-lohit-beng-bengali hunspell-bn fonts-guru fonts-guru-extra fonts-lohit-guru fonts-gujr-extra fonts-lohit-gujr fonts-samyak-gujr hunspell-gu fonts-orya fonts-orya-extra fonts-lohit-orya fonts-samyak-orya fonts-lohit-taml fonts-samyak-taml fonts-lohit-telu fonts-telu-extra fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo fonts-lohit-knda fonts-knda fonts-lohit-mlym fonts-mlym hunspell-ml fonts-lklug-sinhala hunspell-si
+tools/get_trusted.sh anek-odia oriya baloo-bhaina-2 oriya hind-madurai tamil mukta-malar tamil catamaran tamil baloo-thambi-2 tamil noto-sans-telugu telugu noto-serif-telugu telugu hind-guntur telugu mandali telugu anek-telugu telugu baloo-tammudu-2 telugu noto-sans-kannada kannada noto-serif-kannada kannada baloo-tamma-2 kannada anek-kannada kannada noto-sans-malayalam malayalam noto-serif-malayalam malayalam manjari malayalam baloo-chettan-2 malayalam anek-malayalam malayalam noto-sans-sinhala sinhala noto-serif-sinhala sinhala abhaya-libre sinhala      # fonts that are not packages, for checking only
 python3 tools/build_script.py hebrew         # preview font in build/scripts/
 python3 tools/qa_script.py hebrew            # checks 1 to 4 (--only 2 for one of them)
 python3 tools/qa_describe.py arabic          # the font against docs/scripts/arabic.txt (--trusted tests the file on trusted fonts)
@@ -202,6 +202,20 @@ Checks 1 to 4, the description check and the zoom check pass.
 - **Weak spots:** କ and ଜ are close at 12px. The no-vowel sign is dropped most often. Stacked letters are dense in bold.
 - U+0B53 and U+0B54 are new in Unicode and drawn from their names alone (one dot and two dots above). Compare them with the Unicode chart.
 - The zoom check accepts 31 drawings by name: corners and small curls, looked at one by one.
+
+**Sinhala: for review, 2026-12-25.** All 111 characters: the Sinhala block and the 20 old Sinhala numbers. Many letters join the signs i, ii, u, uu and the
+no-vowel sign in a way of their own, and 13 pairs of letters join. 107 KB. Checks 1 to 4 and the zoom check pass.
+
+- **Reading:** Regular misreads 8.6, 3.3 and 3.8 letters per 1,000 at 12, 16 and 40px. Four trusted fonts have 19.0, 2.6 and 7.3 in the middle.
+  16px is above the middle but inside the limit of 5.6. One of the four is an old font (lklug) that the recogniser reads badly.
+- **Shape:** 4 of 59 letters stand out. The trusted fonts have 6 to 17.
+- **Description:** `docs/scripts/sinhala.txt` covers 691 letters, letters with signs and joined forms. **Not all match.** At Regular one old number (fifty)
+  differs; at the smallest size four old numbers; at ExtraBold seven old numbers and the small loop of ඹ, which closes.
+- **What helped most:** measuring where the sign i sits on each letter in the trusted fonts (misreads 50 to 15 per 1,000), a joined ra as wide as its letter (15 to 7),
+  and a u sign that starts at the end of the foot line of ල and ද.
+- **Weak spots:** bold is dense: ExtraBold misreads 34 per 1,000 at 16px (හ as ඟ, ග as ඟ, a dropped i or no-vowel sign). Light misreads 11 at 40px. The old numbers
+  could be compared with one font only.
+- The zoom check accepts 33 drawings by name.
 
 **Malayalam: for review, 2026-12-25.** All 118 characters of the Malayalam block, old fractions and measures included, plus 69 joined letters. 85 KB.
 Checks 1 to 4, the description check and the zoom check pass.

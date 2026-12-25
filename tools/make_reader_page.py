@@ -35,7 +35,20 @@ TA = "காலையில் நாங்கள் ஆற்றங்கரை
 TE = "ఉదయం మేము నది ఒడ్డున నడవడానికి వెళ్ళాము. సంతలో తాజా కూరగాయలు, పండ్లు అమ్ముతున్నారు. వర్షం పడకముందే పిల్లలు బడి నుండి ఇంటికి తిరిగి వచ్చారు."
 KN = "ಬೆಳಿಗ್ಗೆ ನಾವು ನದಿಯ ದಡದಲ್ಲಿ ನಡೆಯಲು ಹೋದೆವು. ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ತಾಜಾ ತರಕಾರಿ ಮತ್ತು ಹಣ್ಣುಗಳನ್ನು ಮಾರುತ್ತಿದ್ದರು. ಮಳೆ ಬರುವ ಮೊದಲು ಮಕ್ಕಳು ಶಾಲೆಯಿಂದ ಮನೆಗೆ ಮರಳಿದರು."
 ML = "രാവിലെ ഞങ്ങൾ പുഴയുടെ തീരത്ത് നടക്കാൻ പോയി. ചന്തയിൽ പുതിയ പച്ചക്കറികളും പഴങ്ങളും വിൽക്കുന്നുണ്ടായിരുന്നു. മഴ പെയ്യുന്നതിന് മുമ്പ് കുട്ടികൾ സ്കൂളിൽ നിന്ന് വീട്ടിലേക്ക് മടങ്ങി."
+SI = "සියලු මනුෂ්‍යයෝ නිදහස්ව උපත ලබා ඇත. ගරුත්වයෙන් හා අයිතිවාසිකම්වලින් සමාන වෙති. යුක්ති අයුක්ති පිළිබඳ හැඟීමෙන් හා හෘදය සාක්ෂියෙන් යුත් ඔවුන් ඔවුනොවුන්ට සැලකිය යුත්තේ සහෝදරත්වය පිළිබඳ හැඟීමෙනි."
 SCRIPTS = {
+    "sinhala": dict(name="Sinhala", lang="si", dir="ltr", own="කිසියම් අකුරක් හෝ වචනයක් වැරදි යැයි හැඟේ නම් එය තට්ටු කරන්න.", version="1", parts=[
+        ("letters", "The letters", SHAPE, "big", list("අආඇඈඉඊඋඌඍඑඒඓඔඕඖකඛගඝඞඟචඡජඣඤඥඦටඨඩඪණඬතථදධනඳපඵබභමඹයරලවශෂසහළෆ") + ["අං", "අඃ"]),
+        ("vowels", "Vowel signs", SHAPE, "mid", ["ක" + c for c in ["", *"ාැෑිීුූෘෙේෛොෝෞ්"]] + "රැ රෑ රු රූ ළු ළූ දු දූ තු ගු භු ශු ටි ටී චි වි වී ඩි ඩී ධි මි මී බි ණි ඛි ලු ලූ හු යි ම් ච් ව් ට් ඩ් ඵේ".split()),
+        ("bold", "The letters in bold", BOLD, "big bold", list("අආඇඈඉඊඋඌඍඑඒඓඔඕඖකඛගඝඞඟචඡජඣඤඥඦටඨඩඪණඬතථදධනඳපඵබභමඹයරලවශෂසහළෆ")),
+        ("alike", "Letters that are easy to mix up", ALIKE, "mid", ["හ භ ග ඟ", "න ත", "ඩ ඬ ඞ", "බ ඛ", "ච ව", "ප ජ ඡ", "ම ඹ ඔ", "එ ඵ ඒ", "ස ඝ ය ෂ", "ද ඳ", "උ ඌ", "ට ඨ", "ල ළ", "ඤ ඥ", "ක තා", "කි කී", "කු කූ"]),
+        ("joined", "Joined letters", "Are these the forms you expect? Tap any that look wrong or old-fashioned.", "mid", "ක්‍ර ප්‍ර ත්‍ර ද්‍ර ග්‍ර ශ්‍ර බ්‍ර ක්‍රි ප්‍රි ක්‍ය ත්‍ය ද්‍ය න්‍ය ව්‍ය ධ්‍ය ශ්‍ය ර්‍ම ර්‍ය ර්‍ණ ක්‍ෂ ක්‍ව ත්‍ව ත්‍ථ න්‍ද න්‍ධ න්‍ථ න්‍ව ද්‍ධ ද්‍ව ඤ්‍ච".split()),
+        ("text", "Normal reading size", UNEVEN, "text", SI.split()),
+        ("small", "Small text", "Tap any word that is hard to read.", "small", SI.split()),
+        ("points", "Words with many signs", "Tap a word if a sign is missing, misplaced or touching.", "points", "ශ්‍රී ලංකාව විශ්වවිද්‍යාලය ප්‍රශ්නය ක්‍රීඩාව නුවරඑළිය පොළොන්නරුව අනුරාධපුරය කෞතුකාගාරය ගොවිතැන් සෞඛ්‍යය පුස්තකාලය රූපවාහිනිය කෑම මිතුරෝ".split()),
+        ("mixed", "Beside English and numbers", "Does the Sinhala look the same size and weight as the English?", "text", ["කොළඹ", "Colombo", "සිංහල", "Sinhala", "2026", "පොත", "Book", "වතුර", "Water"]),
+        ("digits", "Sinhala numbers and rare letters", "Few people use some of these. Tap any you know that look wrong.", "mid", list("෦෧෨෩෪෫෬෭෮෯") + [chr(u) for u in range(0x111E1, 0x111F5)] + ["ඎ", "ඏ", "ඐ", "කෲ", "කෟ", "කෳ", "කඁ", "෴"]),
+    ]),
     "malayalam": dict(name="Malayalam", lang="ml", dir="ltr", own="ഏതെങ്കിലും അക്ഷരമോ വാക്കോ തെറ്റായി തോന്നിയാൽ അതിൽ തൊടുക.", version="1", parts=[
         ("letters", "The letters", SHAPE, "big", list("അആഇഈഉഊഋഎഏഐഒഓഔകഖഗഘങചഛജഝഞടഠഡഢണതഥദധനപഫബഭമയരറലളഴവശഷസഹൺൻർൽൾ") + ["അം", "അഃ"]),
         ("vowels", "Vowel signs", SHAPE, "mid", ["ക" + c for c in ["", *"ാിീുൂൃെേൈൊോൗ്"]] + "ഗി ചി ടീ ണു തു നൂ പു ബൃ മെ യേ രൈ റൊ ലോ ളി ഴു വി ശൂ ഷി സു ഹൃ ജു രൂ".split()),
