@@ -115,12 +115,21 @@ arbux-zoom.js  optional, for apps that zoom: it picks the letter design that sui
 """
 
 
+def changes():
+    """This version's section of CHANGELOG.md."""
+    found = re.search(rf"^## {re.escape(VERSION)}\n(.+?)(?=^## |\Z)", open(f"{ROOT}/CHANGELOG.md").read(), re.M | re.S)
+    if not found:
+        sys.exit(f"CHANGELOG.md has no section for {VERSION}: say what changed")
+    return found[1].strip()
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", help="the release's git tag, which must be v<version>")
     a = ap.parse_args(argv)
     if a.tag and a.tag != f"v{VERSION}":
         sys.exit(f"tag {a.tag} does not match the fonts' version: set VERSION in tools/build_var.py or tag v{VERSION}")
+    new = changes()
     var, st = bv.OUT, f"{bv.OUT}/static"
     ttf = [(f"{var}/{n}.ttf", f"variable/{n}.ttf") for n in VARIABLE] + [(f"{st}/{n}.ttf", f"static/{n}.ttf") for n in STATIC]
     ttf.append((f"{bv.ROOT}/build/colour/{COLOUR}.ttf", f"colour/{COLOUR}.ttf"))
@@ -164,10 +173,14 @@ def main(argv=None):
 - **Arbux Sans** and **Arbux Mono**, upright and italic, in seven weights that adjust themselves from tiny to large text.
 - **Arbux Micro**, a pixel font for crisp 8px text.
 - **Arbux Colour**, every Unicode 17 emoji in flat colours with an outline, skin tones and flags included. It is a separate font, so nothing changes unless you use it.
-- Latin, Vietnamese, Greek and Cyrillic, plus arrows, ticks, stars and other symbols.
+- Every Latin, Greek and Cyrillic letter in Unicode, plus maths, arrows, music and other symbols.
 - Optional letter shapes for dyslexic readers (`ss01`) and children (`ss02`).
 
-Which file do I need?
+## What is new in {VERSION}
+
+{new}
+
+## Which file do I need?
 
 | Download | For |
 |---|---|
@@ -176,14 +189,15 @@ Which file do I need?
 | Arbux-{VERSION}-WOFF2.zip | Websites and web apps |
 | Arbux-{VERSION}-sources.zip | Editing the letter shapes in a font editor |
 
-**To install:** unzip the TTF file, open the fonts in the `variable` folder and choose Install.
+**To install:** unzip the TTF file, open the fonts in the `variable` folder and choose Install. For the emoji, do the same in the `colour` folder. If an older Arbux is installed, remove it first.
 
 This is an early version, so letter shapes and spacing may still change before 1.0.
 
-**Known issues**
+## Known issues
 
-- In ExtraBold (800) at 11px, the small gap above the bowl of ð is very narrow.
-- About 30 more characters lose a small gap in ExtraBold at 8px only.
+- In ExtraBold (800), small gaps get very narrow or close up in about 1,100 characters, mostly rare letters and symbols.
+- The emoji have only been tested in Chrome's engine so far, not in Safari, Word or on a phone. Apps that can't show colour fonts draw them in one colour.
+- On web pages, keycap emoji such as 1️⃣ come from the reader's device.
 
 Licence: SIL Open Font License 1.1. [See the font in use](https://github.com/{REPO}/tree/v{VERSION}#readme).
 """)
