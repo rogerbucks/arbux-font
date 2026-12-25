@@ -17,7 +17,9 @@ import build_var as bv
 import varstroke as vs
 from build_weights_demo import AIRYK
 from glyphs import P
-from spacing import optical_sidebearings, auto_kern
+import numpy as np
+from scipy.ndimage import maximum_filter1d, minimum_filter1d
+from spacing import SCALE, _prof_arrays, optical_sidebearings, auto_kern
 
 OUT = f"{bv.ROOT}/build/scripts"
 TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang", "arabic": "arab"}
@@ -58,25 +60,48 @@ def reference(mod, wght):
     return met, {k: v for k, v in kern.items() if k[0] in shapes and k[1] in shapes and ok(u(k[0]), u(k[1]))}      # auto_kern adds Arbux Sans's own pairs
 
 
+def gap_kern(shapes, lefts, rights, p, same):
+    """A gap inside a word must not look like a space: every pair gets the smallest gap that the pair `same` has, as far as a limit.
+    Heights are blurred a little, so that a tail passing just under a letter still counts as near it."""
+    lo, hi = -750, 1150; blur = max(3, round(p.xh * 0.10 * SCALE) * 2 + 1); L, R = {}, {}
+    for g in {*lefts, *rights}:
+        l, r = _prof_arrays(shapes[g][0], shapes[g][1], lo, hi); L[g] = minimum_filter1d(l, blur); R[g] = shapes[g][2] - maximum_filter1d(r, blur)
+    gap = lambda a, b: float(np.min(R[a] + L[b])); want = gap(*same); out = {}
+    for a in lefts:
+        for b in rights:
+            v = max(want - gap(a, b), -p.nw * 0.36); v = 2 * round((v if v < 0 else max(0, v - want * 0.45)) / 2)
+            if abs(v) >= 8:
+                out[a, b] = v
+    return out
+
+
 def joined_reference(mod, wght):
     """The same for a script whose letters join. A joined side has no space; a free side is measured on the letter without its dots.
     Kerning is between groups of letters that share a shape: {letter: (left side, right side)}, {(left group, right group): kern}."""
     p = params(wght, 16); met, side, shapes = {}, {}, {}; mod.GROUPS.clear()
+    if not mod.WIDE:                                        # letters with a sign wider than themselves, at any weight
+        for w in bv.WGHT:
+            q = params(w, 16)
+            for n in mod.BARE:
+                a, b = (vs.bounds(outline(mod, n + x, s, q, w, 16)) for x, s in (("", mod.LETTERS[n][1](q)[0]), ("|bare", mod.bare(n, q))))
+                if b[0] - a[0] > 8 or a[2] - b[2] > 8:
+                    mod.WIDE.add(n)
     for n, (_, fn) in mod.LETTERS.items():
         st, given = fn(p); key = mod.BARE.get(n, n)
         if key not in side:
             pp = vs.union(outline(mod, f"{n}|bare", mod.bare(n, p), p, wght, 16)); (z, f) = mod.zone(n, p)
             side[key] = pp, [max(v, p.sb * 0.45) for v in optical_sidebearings(pp, z, p.sb * f, 0.16 * p.xh)]
-        pp, (l, r) = side[key]; met[n] = (0 if given["xl"] is not None else l, 0 if given["xr"] is not None else r)
+        pp, (l, r) = side[key]; full = vs.bounds(outline(mod, n, st, p, wght, 16)); b = pp.bounds
+        l, r = max(l, 26 + b[0] - full[0]), max(r, 26 + full[2] - b[2])      # wide signs keep their own room
+        met[n] = (0 if given["xl"] is not None else l, 0 if given["xr"] is not None else r)
         g = mod.kern_group(n)
         if g:
             mod.GROUPS.setdefault(g, []).append(n)
             if g not in shapes:
                 qq = vs.union(outline(mod, n, st, p, wght, 16)); x0, _, x1, _ = pp.bounds
-                shapes[g] = (qq, l - x0 if given["xl"] is None else -given["xl"], (l - x0 if given["xl"] is None else -given["xl"]) + (x1 + r if given["xr"] is None else given["xr"]))
+                dx = l - x0 if given["xl"] is None else -given["xl"]; shapes[g] = (qq, dx, dx + (x1 + r if given["xr"] is None else given["xr"]))
     free = {g: (mod.LETTERS[ns[0]][1](p)[1]) for g, ns in mod.GROUPS.items()}
-    kern = auto_kern(shapes, p, list(shapes), factor=0.5, minimum=12)
-    return met, {k: v for k, v in kern.items() if k[0] in free and k[1] in free and free[k[0]]["xr"] is None and free[k[1]]["xl"] is None}
+    return met, gap_kern(shapes, [g for g in shapes if free[g]["xr"] is None], [g for g in shapes if free[g]["xl"] is None], p, mod.KERN_TO)
 
 
 def mark_code(mod, at, box, p):
@@ -151,12 +176,12 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
         g.recalcBounds(fb.font["glyf"])
         if g.numberOfContours:
             metrics[n] = (metrics[n][0], g.xMin)
-    fb.setupHorizontalMetrics(metrics); fb.setupHorizontalHeader(ascent=950, descent=-250)
+    fb.setupHorizontalMetrics(metrics); up, low = getattr(mod, "METRICS", (950, -250)); fb.setupHorizontalHeader(ascent=up, descent=low)
     fb.setupNameTable({"familyName": family(script), "styleName": "Regular",
                        "copyright": "Copyright 2026 The Arbux Font Project Authors (https://github.com/rogerbucks/arbux-font)",
                        "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
                        "licenseInfoURL": "https://openfontlicense.org"})
-    fb.setupOS2(version=4, sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
+    fb.setupOS2(version=4, sTypoAscender=up, sTypoDescender=low, sTypoLineGap=0, usWinAscent=up + 50, usWinDescent=50 - low,
                 sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0xC0)
     fb.setupPost()
     fea = f"languagesystem DFLT dflt;\nlanguagesystem {TAGS[script]} dflt;\n" + getattr(mod, "FEATURES", "")

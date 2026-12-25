@@ -224,22 +224,46 @@ def letter(k, u, r, l, lig=False):
         else:
             q = put(k, q, xb, low, False); low = ink(k, q)[1] - air * 0.8
         st += q
-    k.dots = 1.0; b = ink(k, st); g.top = (x, max(up, b[3] + air * 0.6)); g.bot = (xb, min(low, b[1] - air * 0.6))
+    k.dots = 1.0; b = ink(k, st); m = air * 0.55; near = [i for i in (ink(k, [s]) for s in st) if i[0] < x + k.u * 0.2 and i[2] > x - k.u * 0.2]; g.top = (x, max([i[3] for i in near] or [b[3]]) + m); g.bot = (xb, min(b[1], 0) - m)
     return g, st
 
 
-def word(k, text, air=0.55):
-    """Letters joined into one word, right to left, on the line: strokes with the right edge at x = 0. Vowel marks are not used."""
-    out, x = [], 0.0; gap = k.P.sb * air; T = [ord(c) for c in text]; n = len(T)
-    both = lambda u: u in LETTER and JOINS[LETTER[u][0]] == "both"; right = lambda u: u in LETTER and JOINS[LETTER[u][0]] != "none"
-    for i, u in enumerate(T):
+VOWELS = {}                                                # code point: (top or bot, drawing), filled by script_arabic.py
+ZWJ, STRETCH = 0x200D, 0x640
+
+
+def word(k, text, air=0.55, edges=False, space=0.45):
+    """Letters joined into one word, right to left, on the line: strokes with the right edge at x = 0. A joiner at either end leaves
+    that end open; edges=True also gives the x of both ends, None where the end is not joined."""
+    T = []                                                  # [code, its vowel marks]
+    for u in map(ord, text):
+        if u in VOWELS:
+            T[-1][1].append(u)
+        else:
+            T.append([u, []])
+    out, x, first, last = [], 0.0, None, None; gap = k.P.sb * air; n = len(T); links = (ZWJ, STRETCH)
+    both = lambda i: 0 <= i < n and (T[i][0] in links or T[i][0] in LETTER and JOINS[LETTER[T[i][0]][0]] == "both")
+    right = lambda i: 0 <= i < n and (T[i][0] in links or T[i][0] in LETTER and JOINS[LETTER[T[i][0]][0]] != "none")
+    of = lambda i: LETTER.get(T[i][0], ("",))[0] if 0 <= i < n else ""
+    for i, (u, vowels) in enumerate(T):
         if u == 0x20:
-            x -= k.u * 0.45; continue
-        r = i > 0 and both(T[i - 1]) and right(u); l = both(u) and i + 1 < n and right(T[i + 1])
-        shape = LETTER[u][0]; lig = shape == "lam" and l and LETTER[T[i + 1]][0] == "alef" or shape == "alef" and r and LETTER[T[i - 1]][0] == "lam"
-        g, st = letter(k, u, r, l, lig); a, _, b, _ = ink(k, st); x1 = g.xr if r else b + gap / 2; x0 = g.xl if l else a - gap / 2
-        out += _shift(st, x - x1, 0); x -= x1 - x0
-    return out
+            x -= k.u * space; continue
+        if u == ZWJ:
+            first, last = (x, last) if i == 0 else (first, x); continue
+        if u == STRETCH:
+            w = k.u * 0.5; st = [S(x, k.b).L(x - w, k.b)]; top, bot = (x - w / 2, k.P.xh * 0.40), (x - w / 2, -k.P.xh * 0.1); x -= w
+        else:
+            r, l = both(i - 1) and right(i), both(i) and right(i + 1); lig = of(i) == "lam" and l and of(i + 1) == "alef" or of(i) == "alef" and r and of(i - 1) == "lam"
+            g, st = letter(k, u, r, l, lig); a, _, b, _ = ink(k, st); x1 = g.xr if r else b + gap / 2; x0 = g.xl if l else a - gap / 2
+            _shift(st, x - x1, 0); st = _dots(st, x - x1); top, bot = (g.top[0] + x - x1, g.top[1]), (g.bot[0] + x - x1, g.bot[1]); x -= x1 - x0
+        for v in vowels:
+            c, fn = VOWELS[v]; q = centred(k, fn(k)); q = put(k, q, *(top if c == "top" else bot), c == "top"); b = ink(k, q); st = st + q
+            top, bot = ((top[0], b[3] + k.P.xh * 0.055), bot) if c == "top" else (top, (bot[0], b[1] - k.P.xh * 0.055))
+        out += st
+    return (out, last, first) if edges else out
+
+
+def _dots(st, dx): return [Dot(s.x + dx, s.y, s.r) if isinstance(s, Dot) else s for s in st]
 
 
 def small(k, text, f, t=None):

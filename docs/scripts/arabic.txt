@@ -41,6 +41,7 @@ yeh with tail | right | 0/0 | - | alone end | yeh whose bowl ends in a tail turn
 yeh barree | right | 0/0 | - | - | a small head, then one long stroke that turns back to the right under the word
 rohingya yeh | right | 1/1 | - | - | a small ring standing on a long flat stroke whose left end hooks down
 thin yeh | both | 0/0/0/0 | - | alone end | a narrow yeh
+thin noon | both | 0/0/0/0 | - | alone end | a narrow noon
 vertical tail | right | 0/0 | - | alone end | a short hook whose stem falls straight down below the line
 hamza | none | 0 | - | - | a small c on top of a short slanting foot; it joins nothing
 
@@ -313,4 +314,5 @@ U+08C8 | ࣈ | graf | gaf | on:small hook
 U+10EC2 | 𐻂 | dal with two dots vertically below | dal | b:2 dots upright
 U+10EC3 | 𐻃 | tah with two dots vertically below | tah | b:2 dots upright
 U+10EC4 | 𐻄 | kaf with two dots vertically below | kaf | b:2 dots upright
+U+10EC6 | 𐻆 | thin noon | thin noon | a:dot
 U+10EC7 | 𐻇 | yeh with four dots below | yeh | b:4 dots

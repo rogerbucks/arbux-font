@@ -108,13 +108,16 @@ def beh(k, r, l):
 
 
 @shape("noon")
-def noon(k, r, l):
+def noon(k, r, l, wide=1.06):
     if l:
         return tooth(k, r, l, k.h)
-    q = k.u * 1.06 + k.more * 0.4; st = [bowl(k, q, q, k.h)]; xr = None
+    q = k.u * wide + k.more * 0.4; st = [bowl(k, q, q, k.h)]; xr = None
     if r:
         xr = q + k.u * 0.34; st.append(S(xr, k.b).L(q, k.b))
     return G(st, xr=xr, above=(q / 2, k.b + k.P.xh * 0.20), below=(q / 2, k.D), inside=(q / 2, k.b))
+
+
+SHAPES["thin noon"] = lambda k, r, l: noon(k, r, l, 0.80)
 
 
 def yeh_bowl(k, s, q, y, D, left):
@@ -128,8 +131,8 @@ def yeh(k, r, l):
         return tooth(k, r, l, k.h)
     q = k.u * 1.16 + k.more * 0.6; b = k.b; x = k.P.xh; D = k.D - 0.06 * x; left = b + 0.02 * x
     if r:
-        q *= 1.14; R = q + k.u * 0.20; hp = b + x * 0.23; xr = q * 0.70; D -= 0.02 * x; left = b - 0.13 * x
-        s = S(R, b).C(q * 1.06, b, q * 1.00, hp, q * 0.84, hp).C(q * 0.70, hp, xr, b + (hp - b) * 0.55, xr, b).L(xr, b - x * 0.02)
+        q *= 1.14; R = q + k.u * 0.20; hp = b + x * 0.15; xr = q * 0.72; D -= 0.01 * x; left = b - 0.10 * x
+        s = S(R, b).C(q * 1.04, b, q * 0.98, hp, q * 0.88, hp).C(q * 0.78, hp, xr, b + (hp - b) * 0.45, xr, b - x * 0.05).L(xr, b - x * 0.07)
         s.C(xr, D + (b - D) * 0.30, xr * 0.80, D, xr * 0.50, D).C(xr * 0.16, D, 0, D + (b - D) * 0.34, 0, left)
         return G([s], xr=R, above=(q * 0.50, hp), below=(xr * 0.5, D), inside=(xr * 0.5, b))
     t = x * 0.70 - k.w; y = b - x * 0.05; xm = q * 0.56 - k.more * 0.2

@@ -41,6 +41,7 @@ SHAPES = {
     "yeh barree": ("right", "0/0", "", "", "a small head, then one long stroke that turns back to the right under the word"),
     "rohingya yeh": ("right", "1/1", "", "", "a small ring standing on a long flat stroke whose left end hooks down"),
     "thin yeh": ("both", "0/0/0/0", "", "alone end", "a narrow yeh"),
+    "thin noon": ("both", "0/0/0/0", "", "alone end", "a narrow noon"),
     "vertical tail": ("right", "0/0", "", "alone end", "a short hook whose stem falls straight down below the line"),
     "hamza": ("none", "0", "", "", "a small c on top of a short slanting foot; it joins nothing"),
 }
@@ -48,7 +49,7 @@ GROUP = {"Alef": "alef", "Beh": "beh", "Hah": "hah", "Dal": "dal", "Reh": "reh",
          "Kaf": "kaf", "Gaf": "keheh", "Swash_Kaf": "swash kaf", "Lam": "lam", "Meem": "meem", "Noon": "noon", "Nya": "noon", "Heh": "heh", "Knotted_Heh": "heh doachashmee",
          "Heh_Goal": "heh goal", "Teh_Marbuta": "teh marbuta", "Teh_Marbuta_Goal": "teh marbuta goal", "Waw": "waw", "Straight_Waw": "straight waw", "Yeh": "yeh",
          "Farsi_Yeh": "yeh", "Yeh_With_Tail": "yeh with tail", "Yeh_Barree": "yeh barree", "Burushaski_Yeh_Barree": "yeh barree", "Rohingya_Yeh": "rohingya yeh",
-         "Thin_Yeh": "thin yeh", "Vertical_Tail": "vertical tail", "African_Feh": "feh", "African_Qaf": "qaf", "African_Noon": "noon"}
+         "Thin_Yeh": "thin yeh", "Thin_Noon": "thin noon", "Vertical_Tail": "vertical tail", "African_Feh": "feh", "African_Qaf": "qaf", "African_Noon": "noon"}
 # The signs each named letter carries before the name adds any: a above, b below, i inside
 OWN = {"BEH": "b:dot", "TEH": "a:2 dots", "THEH": "a:3 dots", "TTEH": "a:small tah", "TTEHEH": "a:2 dots upright", "BEEH": "b:2 dots upright", "PEH": "b:3 dots down", "TEHEH": "a:4 dots",
        "BEHEH": "b:4 dots", "JEEM": "i:dot", "KHAH": "a:dot", "NYEH": "i:2 dots", "DYEH": "i:2 dots upright", "TCHEH": "i:3 dots down", "TCHEHEH": "i:4 dots", "THAL": "a:dot",
@@ -58,7 +59,7 @@ OWN = {"BEH": "b:dot", "TEH": "a:2 dots", "THEH": "a:3 dots", "TTEH": "a:small t
        "YU": "a:small alef", "KIRGHIZ YU": "a:small v turned", "KIRGHIZ OE": "on:bar", "VE": "a:3 dots", "YEH": "b:2 dots", "E": "b:2 dots upright", "KASHMIRI YEH": "b:ring",
        "ALEF WASLA": "a:wasla", "AFRICAN QAF": "", "HAMZA": ""}
 # Letters whose names don't say it: the whole list of signs
-EXACT = {0x675: "side:hamza", 0x676: "side:hamza", 0x678: "side:hamza", 0x677: "a:damma side:hamza", 0x626: "a:hamza", 0x649: "", 0x6D1: "b:3 dots down", 0x777: "b:digit four",
+EXACT = {0x10EC6: "a:dot", 0x675: "side:hamza", 0x676: "side:hamza", 0x678: "side:hamza", 0x677: "a:damma side:hamza", 0x626: "a:hamza", 0x649: "", 0x6D1: "b:3 dots down", 0x777: "b:digit four",
          0x6A2: "b:dot", 0x6A5: "b:3 dots", 0x760: "b:2 dots", 0x761: "b:3 dots", 0x8B5: "b:dot", 0x750: "b:3 dots level", 0x6C0: "a:hamza", 0x6D5: "", 0x6BA: "", 0x6A1: "",
          0x66E: "", 0x66F: "", 0x88D: "b:2 dots upright", 0x8B0: "on:stroke down", 0x8C8: "on:small hook", 0x6AB: "on:ring", 0x76A: "on:bar", 0x8A6: "on:2 bars", 0x75B: "on:bar", 0x8AA: "on:ring",
          0x6CD: "", 0x886: "b:2 dots", 0x889: "a:small v turned", 0x76F: "i:small tah i:2 dots", 0x88E: "", 0x8AC: "b:2 dots", 0x8B1: "", 0x8AB: "i:dot", 0x8AD: "", 0x67C: "a:2 dots on:ring below", 0x6BC: "a:dot on:ring below", 0x689: "on:ring below", 0x693: "on:ring below", 0x6B0: "on:ring below", 0x6C4: "on:ring below",
@@ -101,7 +102,7 @@ def signs(u, name, shape):
 
 def rows():
     jg = groups()
-    jg.update({0x10EC2: "Dal", 0x10EC3: "Tah", 0x10EC4: "Kaf", 0x88F: "Noon", 0x10EC7: "Yeh"})      # newer than Perl's data
+    jg.update({0x10EC2: "Dal", 0x10EC3: "Tah", 0x10EC4: "Kaf", 0x88F: "Noon", 0x10EC6: "Thin_Noon", 0x10EC7: "Yeh"})      # newer than Perl's data
     for a, b in BLOCKS:
         for u in range(a, b):
             c = chr(u)

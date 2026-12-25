@@ -39,9 +39,9 @@ JOINED = (".init", ".medi", ".linit", ".lmedi")            # letter forms that j
 SCRIPTS = {"arabic": dict(
     code="Arab", ocr="ara", letters=[chr(u) for u in (*range(0x621, 0x63B), *range(0x641, 0x64B))], words="tesseract:ara", ref="ب",
     trusted=[FREE + f for f in ("noto/NotoSansArabic-Regular.ttf", "vazirmatn/Vazirmatn-Regular.ttf", "noto/NotoKufiArabic-Regular.ttf", "noto/NotoNaskhArabic-Regular.ttf", "dejavu/DejaVuSans.ttf")],
-    marks=[*range(0x64B, 0x653), 0x670],
+    marks=[*range(0x64B, 0x653), 0x670], room=(-740, 1375),                 # the line of Noto Sans Arabic
     # The start of the Universal Declaration of Human Rights, and lines of Persian and Urdu
-    pointed="يُولَدُ جَمِيعُ النَّاسِ أَحْرَارًا وَمُتَسَاوِينَ فِي الكَرَامَةِ وَالحُقُوقِ، وَقَدْ وُهِبُوا عَقْلًا وَضَمِيرًا وَعَلَيْهِمْ أَنْ يُعَامِلَ بَعْضُهُمْ بَعْضًا بِرُوحِ الإِخَاءِ. "
+    pointed="يُولَدُ جَمِيعُ النَّاسِ أَحْرَارًا وَمُتَسَاوِينَ فِي الكَرَامَةِ وَالحُقُوقِ، وَقَدْ وُهِبُوا عَقْلًا وَضَمِيرًا وَعَلَيْهِمْ أَنْ يُعَامِلَ بَعْضُهُمْ بَعْضًا بِرُوحِ الإِخَاءِ "
             "تمام ابنای بشر آزاد به دنیا می‌آیند و از لحاظ حیثیت و حقوق با هم برابرند گچ پژوهش "
             "تمام انسان آزاد اور حقوق و عزت کے اعتبار سے برابر پیدا ہوئے ہیں ٹھیک ڈاکٹر لڑکی"),
     "korean": dict(
@@ -315,7 +315,7 @@ def real_text(cfg, path, n):
     combos += ["ש" + d + chr(v) for d in "\u05C1\u05C2" for v in pts if heb]
     combos += [f.format(l) + chr(v) + e for l in cfg["letters"] for v in cfg.get("marks", ()) for f, e in (("{}", ""), ("ب{}", ""), ("ب{}", "ب"), ("{}", "ب"))]      # each letter in each form, with each mark
     words = cfg["pointed"].split() + word_list(cfg, n) + combos + pairs
-    near = set(pairs)
+    near = set(pairs); low, high = cfg.get("room", (-400, 1200))
     for w, o in ((200, 16), (400, 16), (400, 5), (800, 16), (800, 5)):
         f = Face(path, w, o)
         for t in words:
@@ -336,7 +336,7 @@ def real_text(cfg, path, n):
                     note("letters closer than 45 units")
             for i, (ma, pa, ga) in enumerate(ink):
                 b = pa.computeTightBounds()
-                if b.bottom() > 1200 or b.top() < -400:
+                if b.bottom() > high or b.top() < low:
                     note("outside the line")
                 for j, (mb, pb, gb) in enumerate(ink[i + 1:], i + 1):
                     if (i, j) in joins:

@@ -3,6 +3,7 @@
 Which shape and which signs a letter has comes from docs/scripts/arabic.txt, written before anything was drawn. Letters join: each has up
 to four forms, chosen by the font as you type. Joined edges meet exactly, at every weight and size.
 """
+import sys
 from description import read
 from arabic_shapes import K, SHAPES
 import arabic_signs as sg
@@ -57,11 +58,16 @@ def kern_group(name):
     """Letters that share a shape kern alike, apart from those with something under the line."""
     if name not in BARE or BARE[name][1] in (".medi", ".lig", ".linit", ".lmedi"):
         return None
+    if name in WIDE:
+        return name if name.split(".")[0] in OWN_KERN else None
     shape, e = BARE[name]; text = sg.LETTER[int(name[1:].lstrip("ni").split(".")[0], 16)][1]
     return shape + e + ("+" if "b:" in text or ("i:" in text and e == ".init") else "")
 
 
-GROUPS = {}
+GROUPS, WIDE = {}, set()
+OWN_KERN = {f"uni{u:04X}" for u in (0x622, 0x623, 0x624, 0x625, 0x629, 0x62B, 0x62A, 0x630, 0x632, 0x688, 0x691, 0x698)}      # common letters under a wide sign: kerned one by one
+KERN_TO = ("alef", "alef")                                # the gap between two alefs is the one to match
+METRICS = (1150, -600)                                     # taller lines than Latin: vowel marks stand above and below
 
 
 def height(P): return P.xh
@@ -84,20 +90,23 @@ def mark_code(at, box, P):
     for n, (_, c, _) in MARKS.items():
         cls.setdefault(c, []).append(n); L.append(f"markClass {n} {pt(0, 0)} @{c};")
     L.append("feature mark {\n lookup MARKS {")
-    L += [f"  pos base {n} " + " ".join(f"{pt(*a[c])} mark @{c}" for c in cls) + ";" for n, a in at.items()]
+    L += [f"  pos base {n} " + " ".join(f"{pt(*(a[c] if c in a else (a['top'][0], 0)))} mark @{c}" for c in cls) + ";" for n, a in at.items()]
     L.append(" } MARKS;\n} mark;\nfeature mkmk {")
     for c, names in cls.items():
         L.append(f" lookup STACK_{c} {{\n  lookupflag MarkAttachmentType [{' '.join(names)}];")
-        L += [f"  pos mark {n} {pt(0, box[n][3] + gap if c == 'top' else box[n][1] - gap)} mark @{c};" for n in names] + [f" }} STACK_{c};"]
+        L += [f"  pos mark {n} {pt(0, 0 if c == 'over' else box[n][3] + gap if c == 'top' else box[n][1] - gap)} mark @{c};" for n in names] + [f" }} STACK_{c};"]
     return "\n".join(L + ["} mkmk;"]) + "\n"
 
 
 # ---------------------------------------------------------------- vowel marks
+VFN = {}                                                   # the drawing before it is moved to its anchor
+
+
 def mark(u, c, fn):
     def draw(P):
         k = K(P); st = fn(k); b = ink(k, st)
-        return sg._shift(st, -(b[0] + b[2]) / 2, -(b[1] if c == "top" else b[3]))
-    MARKS[nm(u)] = (u, c, draw)
+        return sg._shift(st, -(b[0] + b[2]) / 2, -(b[3] if c == "bot" else b[1]))
+    MARKS[nm(u)] = (u, c, draw); VFN[u] = fn
 
 
 def pair(k, st, dy):
@@ -114,7 +123,7 @@ def _copy(s):
     return q
 
 
-def double(k): return sg.sw(k) + k.P.xh * 0.075
+def double(k): return sg.sw(k) + k.P.xh * 0.068 - 0.40 * k.more
 def shadda(k):
     from skeleton import S
     a = 13 * sg.e(k) + 0.3 * k.more; h = 15 * sg.e(k)
@@ -134,4 +143,86 @@ def tatweel(P):
 
 
 add("uni0640", 0x640, tatweel)
+
+
+# ---------------------------------------------------------------- everything else (arabic_more.py)
+ALIAS, EMPTY = {}, []                                      # codes that share another code's glyph; codes that show nothing
+
+
+def ends(k, st, xl=None, xr=None, x=None):
+    b = ink(k, st); x = (b[0] + b[2]) / 2 if x is None else x; g = k.P.xh * 0.06
+    return st, dict(xl=xl, xr=xr, top=(x, b[3] + g), bot=(x, min(0, b[1]) - g))
+
+
+def free(fn): return lambda P: (lambda k: ends(k, fn(k)))(K(P))
+
+
+def figure(d):
+    """Digits all take the same width, so columns line up."""
+    def fn(P):
+        k = K(P); w = (k.u * 0.74 + k.more * 0.35) / 2 + P.w + P.sb * 0.62
+        return ends(k, sg.digit(k, d), -w, w, 0)
+    return fn
+
+
+def ready(text):
+    def fn(P):
+        k = K(P); st, l, r = sg.word(k, text, edges=True)
+        return ends(k, st, l, r)
+    return fn
+
+
+def set_marks(marks, stretch):
+    def fn(P):
+        from skeleton import S
+        k = K(P); w = k.u * 0.62; st = [S(0, k.b).L(w, k.b)] if stretch else []; up, low = P.xh * 0.40, -P.xh * 0.1
+        for u in marks:
+            c, f = sg.VOWELS[u]; q = put(k, sg.centred(k, f(k)), w / 2, up if c == "top" else low, c == "top"); b = ink(k, q); st = st + q
+            up, low = (b[3] + P.xh * 0.055, low) if c == "top" else (up, b[1] - P.xh * 0.055)
+        return ends(k, st, 0 if stretch else None, w if stretch else None)
+    return fn
+
+
+def on_line(what):
+    def fn(P):
+        from skeleton import S
+        k = K(P); w = k.u * 0.70 + k.more; st = [S(0, k.b).L(w, k.b)]
+        if what == "waw":
+            q = letter(k, 0x648, False, False)[1]; b = ink(k, q); st += sg._shift(q, w / 2 - (b[0] + b[2]) / 2, 0)
+        elif what == "hamza":
+            st += put(k, sg.centred(k, thin(k, sg.hamza_at(k, 0, 0, 34 * sg.e(k) + 0.6 * k.more), 1.1)), w / 2, -P.xh * 0.08)
+        else:
+            st += put(k, SIGNS[what](k), w / 2, -P.xh * 0.10, False)
+        return ends(k, st, 0, w)
+    return fn
+
+
+def tail(P):
+    from skeleton import S
+    k = K(P); c, h = k.u * 0.40, P.xh * 0.40; w = k.u * 0.62
+    return ends(k, [S(w, k.b).L(c, k.b).arc(c, k.b + h * 0.92, c, h * 0.92, -90, -180, 2.2).L(0, k.b + h)], None, w)
+
+
+import arabic_more                                          # noqa: E402
+
+sg.VOWELS.update({u: (c, VFN[u]) for _, (u, c, _) in MARKS.items() if c in ("top", "bot")})
+arabic_more.register(sys.modules[__name__])
+sg.VOWELS.update({u: (c, VFN[u]) for _, (u, c, _) in MARKS.items() if c in ("top", "bot")})
+
+
+def finish(path, woff2):
+    """Codes that share a glyph, and codes that show nothing."""
+    import os
+    from fontTools.ttLib import TTFont
+    f = TTFont(path)
+    from fontTools.ttLib.tables._g_l_y_f import Glyph
+    g = Glyph(); g.numberOfContours = 0; order = f.getGlyphOrder() + ["empty"]; f["glyf"].glyphs["empty"] = g; f["gvar"].variations["empty"] = []; f["hmtx"].metrics["empty"] = (0, 0); f.setGlyphOrder(order); f["glyf"].glyphOrder = order
+    if "HVAR" in f and f["HVAR"].table.AdvWidthMap is not None:
+        f["HVAR"].table.AdvWidthMap.mapping["empty"] = 0xFFFFFFFF
+    for t in f["cmap"].tables:
+        t.cmap.update({u: n for u, n in [*ALIAS.items(), *((u, "empty") for u in EMPTY)] if u < 0x10000 or t.format == 12})
+    f["maxp"].recalc(f); f["OS/2"].recalcUnicodeRanges(f); f["OS/2"].recalcAvgCharWidth(f); f.save(path); f["post"].formatType = 3.0; f.flavor = "woff2"; f.save(woff2)
+    return os.path.getsize(woff2)
+
+
 FEATURES = features()
