@@ -24,7 +24,7 @@ from spacing import SCALE, _prof_arrays, optical_sidebearings, auto_kern
 OUT = f"{bv.ROOT}/build/scripts"
 # Drawn before varstroke.BENDS. They keep their curves until their next round of drawing (docs/overseas-scripts.md, "Zoomed in")
 FLAT_BENDS = {f"script_{s}" for s in ("hebrew", "armenian", "georgian", "korean", "arabic")}
-TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang", "arabic": "arab", "thai": "thai", "lao": "lao ", "hindi": "dev2", "bengali": "bng2"}
+TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang", "arabic": "arab", "thai": "thai", "lao": "lao ", "hindi": "dev2", "bengali": "bng2", "punjabi": "gur2"}
 RTL = {"hebrew", "arabic"}
 SPACE = 0.92               # word space in n-widths, as in Arbux Sans
 
@@ -183,7 +183,8 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
             cs, st, _ = hanging_body(mod, n, p, wght, opsz); x0, _, x1, _ = vs.bounds(cs); k = mod.K(p); l, r, _ = met[n]
             a = given["lx"] * k.q if "lx" in given else x0 - l + tight / 2; z = given["rx"] * k.q if "rx" in given else x1 + r - tight / 2 - (adv_tight - tight)
             if not given.get("nohead"):
-                st = [mod.hg.headline(k, given["head"] * k.q if "head" in given else a, z)] + st[1:]
+                g0, g1 = (v * k.q for v in given.get("gap", (0, 0)))      # a gap in the headline: two pieces
+                st = ([mod.hg.headline(k, a, g0), mod.hg.headline(k, g1, z)] if g1 else [mod.hg.headline(k, given["head"] * k.q if "head" in given else a, z)]) + st[1:]
             add(n, st, -a, round(z - a)); at[n] = {c: (x - a, y) for c, (x, y) in mod.hg.anchors(k, st[0 if given.get("nohead") else 1:], given).items()}
             if u is not None:
                 cmap[u] = n

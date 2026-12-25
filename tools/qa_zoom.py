@@ -34,6 +34,7 @@ KNOWN = {           # script: letters looked at zoomed in and accepted, with the
         "small first letters stacked on another, in bold": "09AE_09A8 09AE_09AC 09AE_09AD 09AE_09A4 09B2_0995 09B2_09AC 09B2_09B2 09B2_09AA 09B2_0997 09AE_09AD_09B0",
         "where ma joins the letter before it": "0995_09AE 0997_09AE 09A7_09AE 09AE_09AE 09B2_09AE 09B9_09AE 0995_09B7_09AE",
     }.items() for n in group.split()},
+    "punjabi": {"uni0A48": "where two strokes meet on the headline in bold", "uni0A28.low": "a very small second letter", "uni0A2E.low": "the same"},
 }
 
 

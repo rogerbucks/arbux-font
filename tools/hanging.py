@@ -4,7 +4,9 @@ letters joined with ra, stacks, and marks.
 A letter function returns its strokes without the headline. tools/build_script.py measures the letter, gives it side space and lays the headline over the
 whole width, so that the headlines of neighbours run into one another. What a letter can say about itself (its second return value):
   head   x where the headline begins, in letter units (left out: at the left edge)     nohead   no headline at all
+  gap    x where the headline breaks off and where it goes on (left out: it is whole)
   stem   the stem's stroke number; a half letter is the letter without it              xs       x of that stem, or of the short neck: signs above stand there
+  cx     x of the middle, for signs that stand clear below (left out: bx)
   bx     x where signs below hang, if not xs                                           by       how far down the letter reaches there, if not to the line
   free   number of last strokes that reach over the neighbours and take no side space  lx, rx   where the letter's space begins and ends, when it is not to be measured
 """
@@ -135,7 +137,7 @@ def anchors(k, st, at):
     a, z = span(st); xs = at["xs"] * k.q if "xs" in at else (a + z) / 2; bx = at["bx"] * k.q if "bx" in at else xs; by = k.h * at.get("by", 0); g = k.gap
     top = max([k.T] + [s.p.computeTightBounds().bottom() + k.w for s in st if not isinstance(s, Dot)] + [s.y + s.r for s in st if isinstance(s, Dot)])
     low = min([0] + [s.p.computeTightBounds().top() - k.w for s in st if not isinstance(s, Dot)] + [s.y - s.r for s in st if isinstance(s, Dot)])
-    return dict(top=(xs + at.get("lift", 0) * k.q + (0.75 * k.up if at.get("lift") else 0), at.get("down", 0) * k.h), bot=(bx, by), high=(xs, top + g), low=(bx, low - g))
+    return dict(top=(xs + at.get("lift", 0) * k.q + (0.75 * k.up if at.get("lift") else 0), at.get("down", 0) * k.h), bot=(bx, by), high=(xs, top + g), low=(at["cx"] * k.q if "cx" in at else bx, low - g))
 
 
 def mark_code(mod, at, box, p):

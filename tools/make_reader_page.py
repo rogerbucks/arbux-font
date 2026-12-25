@@ -27,8 +27,21 @@ UNEVEN = "Tap any word that looks uneven, too tight or too loose."
 def span(a, b): return [chr(u) for u in range(a, b + 1)]
 
 
+PA = "ਸਵੇਰੇ ਅਸੀਂ ਨਦੀ ਦੇ ਕੰਢੇ ਸੈਰ ਕਰਨ ਗਏ। ਬਾਜ਼ਾਰ ਵਿੱਚ ਤਾਜ਼ੀਆਂ ਸਬਜ਼ੀਆਂ ਅਤੇ ਫਲ ਵਿਕ ਰਹੇ ਸਨ। ਮੀਂਹ ਪੈਣ ਤੋਂ ਪਹਿਲਾਂ ਬੱਚੇ ਸਕੂਲ ਤੋਂ ਘਰ ਮੁੜ ਆਏ।"
 BN = "সকালে নদীর ধারে হাঁটতে হাঁটতে আমরা গল্প করছিলাম। বাজারে তাজা মাছ, সবজি আর ফল বিক্রি হচ্ছিল। বৃষ্টি নামার আগে ছেলেমেয়েরা স্কুল থেকে বাড়ি ফিরল।"
 SCRIPTS = {
+    "punjabi": dict(name="Punjabi", lang="pa", dir="ltr", own="ਜਿਹੜਾ ਅੱਖਰ ਜਾਂ ਸ਼ਬਦ ਗ਼ਲਤ ਲੱਗੇ, ਉਸ ਨੂੰ ਦਬਾਓ।", version="1", parts=[
+        ("letters", "The letters", SHAPE, "big", list("ੳਅੲਸਹਕਖਗਘਙਚਛਜਝਞਟਠਡਢਣਤਥਦਧਨਪਫਬਭਮਯਰਲਵੜ") + ["ਸ਼", "ਖ਼", "ਗ਼", "ਜ਼", "ਫ਼", "ਲ਼"]),
+        ("vowels", "Vowels and signs", SHAPE, "mid", list("ਅਆਇਈਉਊਏਐਓਔ") + ["ਸ" + c for c in "ਾਿੀੁੂੇੈੋੌੰਂੱ"] + ["ੴ", "।"]),
+        ("bold", "The letters in bold", BOLD, "big bold", list("ੳਅੲਸਹਕਖਗਘਙਚਛਜਝਞਟਠਡਢਣਤਥਦਧਨਪਫਬਭਮਯਰਲਵੜ") + ["ਸ਼", "ਖ਼", "ਗ਼", "ਜ਼", "ਫ਼", "ਲ਼"]),
+        ("alike", "Letters that are easy to mix up", ALIKE, "mid", ["ਪ ਧ ਥ ਖ", "ਮ ਸ", "ਰ ਗ ਹ ਚ", "ਵ ਞ ਛ", "ਡ ਤ ੜ ਙ", "ਨ ਠ ਲ", "ਟ ਣ ੲ", "ਦ ਢ ਫ", "ਕ ਭ", "ਜ ਸ", "ਬ ਯ", "ਅ ਘ"]),
+        ("joined", "Small letters below", "Are these the forms you expect? Tap any that look wrong or old-fashioned.", "mid", "ਪ੍ਰ ਸ੍ਰ ਕ੍ਰ ਗ੍ਰ ਤ੍ਰ ਬ੍ਰ ਨ੍ਹ ਮ੍ਹ ਲ੍ਹ ੜ੍ਹ ਰ੍ਹ ਸ੍ਵ".split()),
+        ("text", "Normal reading size", UNEVEN, "text", PA.split()),
+        ("small", "Small text", "Tap any word that is hard to read.", "small", PA.split()),
+        ("points", "Signs above and below", "Tap a word if a sign is missing, misplaced or touching.", "points", "ਪੰਜਾਬੀ ਗੁਰਮੁਖੀ ਪੁੱਤਰ ਕੁੰਜੀ ਸਿੱਖ ਉਨ੍ਹਾਂ ਪੜ੍ਹਨਾ ਗ੍ਰੰਥ ਪ੍ਰੇਮ ਨੂੰ ਮੈਂ ਕਿਉਂ ਦੋਸਤ ਚੌਲ਼ ਖ਼ੁਸ਼ ਫ਼ੈਸਲਾ ਜ਼ਿੰਦਗੀ".split()),
+        ("mixed", "Beside English and numbers", "Does the Punjabi look the same size and weight as the English?", "text", ["ਅੰਮ੍ਰਿਤਸਰ", "Amritsar", "ਪੰਜਾਬ", "Punjab", "2026", "੦੧੨੩੪੫੬੭੮੯", "ਕਿਤਾਬ", "Book", "ਪਾਣੀ", "Water"]),
+        ("others", "Scripture (only if you read it)", "Tap any that look wrong.", "mid", "ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ ਨਿਰਭਉ ਨਿਰਵੈਰੁ ਸ੍ਯ ਦ੍ਯ ਸੵ".split()),
+    ]),
     "bengali": dict(name="Bengali", lang="bn", dir="ltr", own="যে অক্ষর বা শব্দ ভুল মনে হয়, তার উপর চাপ দিন।", version="1", parts=[
         ("letters", "Vowels and consonants", SHAPE, "big", list("অআইঈউঊঋএঐওঔকখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহ") + ["ড়", "ঢ়", "য়", "ৎ"]),
         ("vowels", "Vowel signs and other signs", SHAPE, "mid", ["ক" + c for c in "ািীুূৃেৈোৌংঃঁ"] + ["ক্", "ক্য", "ক্র", "র্ক", "গু", "শু", "হু", "হৃ", "রু", "রূ", "৳", "।"]),
