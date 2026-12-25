@@ -17,6 +17,7 @@ FA = "تمام افراد بشر آزاد به دنیا می‌آیند و از 
 UR = "تمام انسان آزاد اور حقوق و عزت کے اعتبار سے برابر پیدا ہوئے ہیں۔ لڑکی ٹھنڈا ڈاک بڑے چھوٹے"
 TH = "มนุษย์ ทั้งหลาย เกิดมา มีอิสระ และ เสมอภาค กัน ใน เกียรติศักดิ์ และ สิทธิ ต่าง มี เหตุผล และ มโนธรรม และ ควร ปฏิบัติ ต่อกัน ด้วย เจตนารมณ์ แห่ง ภราดรภาพ"
 LO = "ມະນຸດ ທຸກຄົນ ເກີດມາ ມີກຽດ ສັກສີ ສິດທິ ເສລີພາບ ແລະ ຄວາມ ສະເໝີພາບ ເທົ່າທຽມກັນ ທຸກໆຄົນ ມີເຫດຜົນ ແລະ ຄວາມ ຄິດຄວາມເຫັນ ສ່ວນຕົວ"
+HI = "सभी मनुष्यों को गौरव और अधिकारों के मामले में जन्मजात स्वतन्त्रता और समानता प्राप्त है। उन्हें बुद्धि और अन्तरात्मा की देन प्राप्त है और परस्पर उन्हें भाईचारे के भाव से बर्ताव करना चाहिए।"
 SHAPE = "Is each letter the right shape? Does any look odd, childish or foreign?"
 BOLD = "Same question. Look for gaps that close up."
 ALIKE = "Tap a group if you had to look twice."
@@ -26,7 +27,19 @@ UNEVEN = "Tap any word that looks uneven, too tight or too loose."
 def span(a, b): return [chr(u) for u in range(a, b + 1)]
 
 
-SCRIPTS = {"thai": dict(name="Thai", lang="th", dir="ltr", own="แตะตัวอักษรหรือคำใดก็ได้ที่ดูไม่ถูกต้อง", version="1", parts=[
+SCRIPTS = {"hindi": dict(name="Hindi", lang="hi", dir="ltr", own="जो भी अक्षर या शब्द ग़लत लगे, उस पर टैप करें।", version="1", parts=[
+        ("letters", "Vowels and consonants", SHAPE, "big", list("अआइईउऊऋएऐओऔकखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहळ") + ["क्ष", "त्र", "ज्ञ", "श्र"]),
+        ("vowels", "Vowel signs and other signs", SHAPE, "mid", ["क" + c for c in "ािीुूृेैॉोौंँः"] + ["क़", "ख़", "ग़", "ज़", "ड़", "ढ़", "फ़", "ॐ", "।", "॥"]),
+        ("bold", "The letters in bold", BOLD, "big bold", list("अआइईउऊऋएऐओऔकखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहळ")),
+        ("alike", "Letters that are easy to mix up", ALIKE, "mid", ["घ ध", "भ म", "थ य", "ब व", "प ष फ", "ट ठ ढ द", "ड ङ इ", "ख र व", "श भ", "न त", "ज ञ", "ए प", "६ ई"]),
+        ("joined", "Joined letters", "Are these the forms you expect? Tap any that look wrong or old-fashioned.", "mid", "क्या क्र क्त ग्न च्च च्छ ज्य ट्ट ट्ठ ड्ड त्त त्य द्द द्ध द्म द्य द्र द्व न्न न्ह प्र ब्द भ्य म्ह ल्ल व्य श्च श्व ष्ट ष्ठ स्त स्र ह्न ह्म ह्य ह्र ह्व हृ रु रू र्क र्थी ट्र ड्र".split()),
+        ("text", "Normal reading size", UNEVEN, "text", HI.split()),
+        ("small", "Small text", "Tap any word that is hard to read.", "small", HI.split()),
+        ("points", "Signs above and below", "Tap a word if a sign is missing, misplaced or touching.", "points", "हिन्दी विद्यार्थी शक्ति स्त्रियों दुनिया वर्षों शर्तें पूर्ति ज़रूरत फ़िल्म लड़की पढ़ाई पाँच ढूँढ राष्ट्र कृष्ण गुरु शुरू".split()),
+        ("mixed", "Beside English and numbers", "Does the Hindi look the same size and weight as the English?", "text", ["नमस्ते", "Hello", "दिल्ली", "Delhi", "2026", "०१२३४५६७८९", "किताब", "Book", "पानी", "Water"]),
+        ("others", "Marathi, Nepali and Sanskrit (only if you read them)", "Tap any that look wrong.", "mid", "महाराष्ट्र आहे दुसऱ्या काळा ऑफिस नेपाली भएको हुन्छ धर्मक्षेत्रे कुरुक्षेत्रे सञ्जय गङ्गा विष्णुः ॠ ऌ ऽ".split()),
+    ]),
+    "thai": dict(name="Thai", lang="th", dir="ltr", own="แตะตัวอักษรหรือคำใดก็ได้ที่ดูไม่ถูกต้อง", version="1", parts=[
         ("letters", "The consonants", SHAPE, "big", span(0xE01, 0xE2E)),
         ("vowels", "Vowels and signs", SHAPE, "mid", ["กะ", "กา", "กิ", "กี", "กึ", "กื", "กุ", "กู", "เก", "แก", "โก", "ใก", "ไก", "กำ", "กั", "ก็", "ก่", "ก้", "ก๊", "ก๋", "ก์", "ฤ", "ฤๅ", "ฦ", "ๆ", "ฯ"]),
         ("bold", "The consonants in bold", BOLD, "big bold", span(0xE01, 0xE2E)),

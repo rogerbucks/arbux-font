@@ -1,0 +1,187 @@
+DEVANAGARI (HINDI, MARATHI, NEPALI, SANSKRIT): WHAT EACH CHARACTER MUST LOOK LIKE
+
+Written before the letters were drawn, from the standard way each letter is built and by looking at published fonts, not from our drawings.
+Then tested on trusted fonts. tools/qa_describe.py checks a font against it.
+
+HOW TO READ IT
+Letters hang from a headline, a bar along the top that joins the letters of a word.
+Headline: full (across the whole letter), part (a gap at the left) or none. Stem: an upright from the headline to the foot: right, middle or none.
+Loops are closed rings, given as height and side: "middle left" is a ring halfway up on the left. "?" after a loop means it is optional: styles differ.
+A slash means either is right. Below: whether the letter drops clearly below the line ("yes/no": styles differ).
+Parts: how many separate pieces. Where: letter, or a sign above, below, left or right of one.
+
+CHARACTERS
+code | character | where | headline | stem | loops | below | parts | description
+U+0904 | ऄ | letter | part | right | none | no | 1 | the letter a with a backward-curling stroke on top
+U+0905 | अ | letter | part | right | none | no | 1 | a figure three with a tail at the lower left, tied by a bar to a right stem; the headline covers only the stem side
+U+0906 | आ | letter | part | right | none | no | 1 | the letter a with a second stem
+U+0907 | इ | letter | full | none | bottom left/middle? | yes/no | 1 | a short neck at the right, two bends like an S, and a small curl at the foot with a tail to the right
+U+0908 | ई | letter | full | none | bottom left/middle? | yes/no | 1 | the letter i with a hook on top, open to the right
+U+0909 | उ | letter | full | none | none | no | 1 | a figure three hung from the headline, its lower bowl running out to a tail at the left
+U+090A | ऊ | letter | full | none | middle middle? | yes/no | 1 | the letter u with a hook on the right side that turns down
+U+090B | ऋ | letter | full | middle | top/middle middle/right? | yes/no | 1 | a stem in the middle, a crossing shape like sa on its left and a small curl on its right
+U+090C | ऌ | letter | full | none | none | yes/no | 1 | the two arches of la from a short neck, with a curl at the foot
+U+090D | ऍ | letter | full | none | none | yes | 2 | the letter e with a cup above the headline
+U+090E | ऎ | letter | full | none | none | yes | 1 | the letter e with a backward-curling stroke on top
+U+090F | ए | letter | full | none | none | yes | 1 | a left upright that turns right along a slope to a tail below the line, and a short inner upright at the right
+U+0910 | ऐ | letter | full | none | none | yes | 1 | the letter e with one slanting stroke on top, leaning left
+U+0911 | ऑ | letter | part | right | none | no | 2 | the letter aa with a cup above its last stem
+U+0912 | ऒ | letter | part | right | none | no | 1 | the letter aa with a backward-curling stroke on its last stem
+U+0913 | ओ | letter | part | right | none | no | 1 | the letter aa with one slanting stroke on its last stem
+U+0914 | औ | letter | part | right | none | no | 1 | the letter aa with two slanting strokes on its last stem
+U+0915 | क | letter | full | middle | middle left? | no | 1 | a stem in the middle, a bowl on its left and a hook on its right that turns down
+U+0916 | ख | letter | full | right | middle middle/right, middle left/middle? | no | 1 | ra on the left whose tail runs along the foot into va on the right
+U+0917 | ग | letter | full | right | middle left? | no | 1 | a short left stroke that ends in a thick foot turned left, and a separate-looking right stem
+U+0918 | घ | letter | full | right | middle/top middle | no | 1 | a left side with a bend inward at the middle, a base running into the right stem; the top is closed by the headline
+U+0919 | ङ | letter | full | none | none | no | 2 | the letter da-with-two-bends (dda) with a dot at the right
+U+091A | च | letter | full | right | none | no | 1 | a bar into the right stem below the headline, and a bowl hanging from it, turned left
+U+091B | छ | letter | full | none | middle left/middle?, middle/top right? | yes/no | 1 | a bend on the left, a big round base and a loop on the right
+U+091C | ज | letter | full | right | none | no | 1 | a bar from the right stem, from whose left end a bowl swings down and out to the left
+U+091D | झ | letter | full | right | middle/top middle?, bottom left? | yes/no | 1 | the letter i at the left, tied by a bar to a right stem
+U+091E | ञ | letter | full | right | none | no | 1 | a small open bowl at the left hung from a bar into a right stem
+U+091F | ट | letter | full | none | none | no | 1 | a short neck at the right, then a big bowl open to the right
+U+0920 | ठ | letter | full | none | bottom/middle middle? | no | 1 | a short neck, then a full round bowl, closed or nearly closed
+U+0921 | ड | letter | full | none | none | no | 1 | a short neck at the right, two bends like an S, the lower one running out to a tail at the left
+U+0922 | ढ | letter | full | none | bottom middle/right | no | 1 | a short neck, a big bowl, and a small ring inside at the lower right
+U+0923 | ण | letter | full | right | middle/top left/middle | no | 1 | a u-shaped cup under the headline, and a right stem apart from it
+U+0924 | त | letter | full | right | none | no | 1 | a right stem, and from its middle an arch that bends down to the left foot
+U+0925 | थ | letter | part | right | top left? | no | 1 | a curl at the top left, then a bowl into the right stem; the headline covers only the stem side
+U+0926 | द | letter | full | none | bottom middle/right? | yes/no | 1 | a short neck, a bowl open to the right, then a short tail down to the right
+U+0927 | ध | letter | part | right | top left? | no | 1 | like gha, but with a curl at the top left and a gap in the headline
+U+0928 | न | letter | full | right | middle left? | no | 1 | a bar from the middle of the right stem that ends in a small foot at the left
+U+0929 | ऩ | letter | full | right | middle left? | yes/no | 2 | the letter na with a dot below
+U+092A | प | letter | full | right | middle/top middle | no | 1 | a left upright and a bowl into the right stem, closed at the top by the headline
+U+092B | फ | letter | full | middle | middle/top left/middle | no | 1 | the letter pa with a hook on the right that turns down
+U+092C | ब | letter | full | right | middle left/middle, middle middle? | no | 1 | the letter va with a slanting stroke across the bowl
+U+092D | भ | letter | part | right | top left?, middle/bottom left? | no | 1 | like ma, but with a curl at the top left and a gap in the headline
+U+092E | म | letter | full | right | middle/top middle, middle/bottom left? | no | 1 | a left upright, a bar into the right stem, and a small foot at the lower left; closed above the bar
+U+092F | य | letter | full | right | middle/top middle | no | 1 | a bend on the left under the headline, then a bowl into the right stem
+U+0930 | र | letter | full | none | middle left/middle? | no | 1 | a short neck that bends to the left, then a slanting leg down to the right
+U+0931 | ऱ | letter | full | none | middle left/middle? | yes/no | 2 | the letter ra with a dot below
+U+0932 | ल | letter | full | right | none | no | 1 | two arches side by side at the left, tied to a right stem; the first ends in a tail at the foot
+U+0933 | ळ | letter | full | none | middle left/middle, middle middle/right | no | 1 | two rings side by side under a short neck
+U+0934 | ऴ | letter | full | none | middle left/middle, middle middle/right | yes/no | 2 | the letter lla with a dot below
+U+0935 | व | letter | full | right | middle left/middle? | no | 1 | a round bowl on the left of the right stem, clear of the headline
+U+0936 | श | letter | part/full | right | top left?, bottom left? | no | 1/2 | a curl at the top left with a slanting leg, and a right stem beside it
+U+0937 | ष | letter | full | right | middle/top left/middle, top middle | no | 1 | the letter pa with a slanting stroke across it
+U+0938 | स | letter | full | right | top middle/right, middle left/middle? | no | 1 | ra on the left with a bar from its bend into a right stem
+U+0939 | ह | letter | full | none | none | yes/no | 1 | a short neck, a bend to the right, then a curl below and a tail
+U+093D | ऽ | letter | none | none | none | no | 1 | an S-shaped hook that stands alone, with no headline
+U+0950 | ॐ | letter | none | none | top right?, middle right? | no | 3 | a figure three with a tail, a hook on its right, and a cup with a dot above
+U+0958 | क़ | letter | full | middle | middle left? | yes/no | 2 | the letter ka with a dot below
+U+0959 | ख़ | letter | full | right | middle middle/right, middle left/middle? | yes/no | 2 | the letter kha with a dot below
+U+095A | ग़ | letter | full | right | middle left? | yes/no | 2 | the letter ga with a dot below
+U+095B | ज़ | letter | full | right | none | yes/no | 2 | the letter ja with a dot below
+U+095C | ड़ | letter | full | none | none | yes/no | 2 | the letter dda with a dot below
+U+095D | ढ़ | letter | full | none | bottom middle/right | yes/no | 2 | the letter ddha with a dot below
+U+095E | फ़ | letter | full | middle | middle/top left/middle | yes/no | 2 | the letter pha with a dot below
+U+095F | य़ | letter | full | right | middle/top middle | yes/no | 2 | the letter ya with a dot below
+U+0960 | ॠ | letter | full | middle | top/middle middle/right? | yes | 1 | the vowel r with a second curl under the first
+U+0961 | ॡ | letter | full | none | none | yes | 1 | the vowel l with a second curl under the first
+U+0964 | । | letter | none | right/middle | none | no | 1 | one upright, the full stop
+U+0965 | ॥ | letter | none | right | none | no | 2 | two uprights, the end of a verse
+U+0966 | ० | letter | none | none | middle middle | no | 1 | zero: a ring, smaller than the letters
+U+0967 | १ | letter | none | none/right | top/middle left/middle? | yes/no | 1 | one: a loop or curl at the top with a tail down to the right
+U+0968 | २ | letter | none | none | none | yes/no | 1 | two: like a Latin 2 whose base is a short tail down to the right
+U+0969 | ३ | letter | none | none | none | yes/no | 1 | three: like a Latin 3 with a short tail down to the right
+U+096A | ४ | letter | none | none | bottom/middle middle | no | 1 | four: two arms that cross and close in a ring at the foot
+U+096B | ५ | letter | none | none/right | none | yes/no | 1 | five: a hook on the left that joins a right leg
+U+096C | ६ | letter | none | none | none | yes/no | 1 | six: the figure three turned round, with a short tail
+U+096D | ७ | letter | none | none/right | middle/top right? | no | 1 | seven: a left side and round base that rises and curls inward at the right
+U+096E | ८ | letter | none | none | none | no | 1 | eight: a slanting stroke from the top right that turns along the base
+U+096F | ९ | letter | none | none | top left/middle | yes/no | 1 | nine: a ring at the top with a tail down to the right
+U+0970 | ॰ | letter | none | none | middle/top middle | no | 1 | a small ring, the sign for a shortened word
+U+0971 | ॱ | letter | none | none | none | no | 1 | a high dot
+U+0972 | ॲ | letter | part | right | none | no | 2 | the letter a with a cup above
+U+0973 | ॳ | letter | part | right | none | no | 1/2 | the letter a with a short upright above its stem
+U+0974 | ॴ | letter | part | right | none | no | 1/2 | the letter aa with a short upright above its last stem
+U+0975 | ॵ | letter | part | right | none | no | 1 | the letter aa with a double backward curl on its last stem
+U+0976 | ॶ | letter | part | right | none | yes | 2 | the letter a with one cup below
+U+0977 | ॷ | letter | part | right | none | yes | 3 | the letter a with two cups below
+U+0978 | ॸ | letter | full | none | none | no | 1 | Marwari dda: a short neck, a bend to the left and a hook that turns down at the right
+U+0979 | ॹ | letter | full | right | none | yes | 4 | the letter ja with three dots below
+U+097A | ॺ | letter | full | right | top middle, middle left/middle | no | 1 | the letter ya with a slanting stroke across it
+U+097B | ॻ | letter | full | right | middle left? | yes/no | 1 | the letter ga with a bar under its foot
+U+097C | ॼ | letter | full | right | none | yes/no | 1 | the letter ja with a bar under its foot
+U+097D | ॽ | letter | none | none | none | no | 1 | like a question mark without a dot
+U+097E | ॾ | letter | full | none | none | yes/no | 1/2 | the letter dda with a bar below
+U+097F | ॿ | letter | full | right | middle left/middle, middle middle? | yes/no | 1 | the letter ba with a bar under its foot
+U+0900 | ऀ | above | - | - | 0 | - | 2 | an upside-down cup with a dot in it
+U+0901 | ँ | above | - | - | 0 | - | 2 | a cup with a dot in it
+U+0902 | ं | above | - | - | 0 | - | 1 | one dot
+U+0903 | ः | right | - | - | 0/2 | - | 2 | two dots or small rings, one over the other
+U+093A | ऺ | above | - | - | 0 | - | 1 | a short upright on the headline
+U+093B | ऻ | right | - | - | 0 | - | 1 | a stem that also rises over the headline
+U+093C | ़ | below | - | - | 0 | - | 1 | one dot below
+U+093E | ा | right | - | - | 0 | - | 1 | a stem after the letter
+U+093F | ि | left | - | - | 0 | - | 1 | a stem before the letter with an arch over the headline towards the right
+U+0940 | ी | right | - | - | 0 | - | 1 | a stem after the letter with an arch over the headline towards the left
+U+0941 | ु | below | - | - | 0/1 | - | 1 | a hook that curls to the left under the letter and rises at the right
+U+0942 | ू | below | - | - | 0/1 | - | 1 | a stroke at the left that falls to the right, like a tail
+U+0943 | ृ | below | - | - | 0 | - | 1 | a small c-shaped curl, open to the right
+U+0944 | ॄ | below | - | - | 0 | - | 1 | two small curls, one under the other
+U+0945 | ॅ | above | - | - | 0 | - | 1 | a cup
+U+0946 | ॆ | above | - | - | 0 | - | 1 | a backward-curling stroke, bent the other way from e
+U+0947 | े | above | - | - | 0 | - | 1 | one slanting stroke that leans left
+U+0948 | ै | above | - | - | 0/1 | - | 1 | two slanting strokes that meet at the headline
+U+0949 | ॉ | right | - | - | 0 | - | 2 | a stem with a cup above
+U+094A | ॊ | right | - | - | 0 | - | 1 | a stem with a backward-curling stroke
+U+094B | ो | right | - | - | 0 | - | 1 | a stem with one slanting stroke
+U+094C | ौ | right | - | - | 0/1 | - | 1 | a stem with two slanting strokes
+U+094D | ् | below | - | - | 0 | - | 1 | a short tail that slants down to the right: no vowel follows
+U+094E | ॎ | left | - | - | 0 | - | 1 | a stem before the letter with a tail curled over the headline
+U+094F | ॏ | right | - | - | 0 | - | 1/2 | a stem with a short upright above
+U+0951 | ॑ | above | - | - | 0 | - | 1 | a short upright high above
+U+0952 | ॒ | below | - | - | 0 | - | 1 | a bar under the letter
+U+0953 | ॓ | above | - | - | 0 | - | 1 | a grave accent
+U+0954 | ॔ | above | - | - | 0 | - | 1 | an acute accent
+U+0955 | ॕ | above | - | - | 0 | - | 2 | a cup over a bar
+U+0956 | ॖ | below | - | - | 0 | - | 1 | one cup below
+U+0957 | ॗ | below | - | - | 0 | - | 2 | two cups below
+U+0962 | ॢ | below | - | - | 0/1 | - | 1 | a small curl like the foot of the vowel l
+U+0963 | ॣ | below | - | - | 0/1 | - | 1 | the same with a second curl
+
+JOINED LETTERS
+A letter followed by the no-vowel sign and another letter joins it, and the no-vowel sign must not show.
+rule | how it must look
+half letter | a letter with a right stem loses the stem and leans on the next letter: ख ग घ च ज झ ञ ण त थ ध न प ब भ म य ल व श ष स, also in न्न त्त प्य
+half ka | क and फ keep their stem; the hook at the right gets short and touches the next letter
+ra first | र before a letter becomes a hook over the headline, above the end of the group: र्क
+ra second | र after a letter with a stem becomes a short slanting stroke at the lower left of the stem: क्र प्र
+ra under | र under ट ठ ड ढ छ becomes a small roof with two legs: ट्र
+ka-ssa | क्ष is one letter of its own shape: a curl at the top left and a loop below it, tied to a right stem; the headline covers only the stem side
+ja-nya | ज्ञ is one letter of its own shape
+ta-ra | त्र is a right stem with a bar at the middle and a slanting leg to its left
+sha-ra | श्र is one letter: a curl with a slanting stroke at the stem
+da group | द with ग घ द ध न ब भ म य र व is one block: the second letter small, under or inside the bowl
+ha group | ह with ण न म य र ल व and the sign ृ is one block
+round letters | ट ठ ड ढ on ट ठ ड ढ stand one over the other
+ra with u | रु and रू carry the vowel at the waist on the right, not below
+
+SEQUENCES
+text | parts | headline | wider than one letter | what it is
+क्ष | 1 | part | no | ka-ssa
+ज्ञ | 1 | full | no | ja-nya
+त्र | 1 | full | no | ta-ra
+श्र | 1/2 | part/full | no | sha-ra
+क्र | 1 | full | no | ka with ra
+प्र | 1 | full | no | pa with ra
+द्द | 1 | full | no | da on da
+द्ध | 1 | full | no | da with dha
+द्व | 1 | full | no | da with va
+द्य | 1 | full | no | da with ya
+द्म | 1 | full | no | da with ma
+ह्म | 1 | full | no | ha with ma
+ह्न | 1 | full | no | ha with na
+ह्य | 1 | full | no | ha with ya
+ट्ट | 1 | full | no | tta on tta
+ट्र | 1/2 | full | no | tta with ra under it
+रु | 1 | full | yes/no | ra with u
+रू | 1 | full | yes/no | ra with uu
+त्त | 1 | full | yes/no | ta with ta
+न्न | 1 | full | yes/no | na with na
+क्त | 1 | full | yes/no | ka with ta
+स्त | 1 | full | yes | sa with ta
+प्य | 1 | full | yes | pa with ya
+च्छ | 1/2 | full | yes | ca with cha
+ल्ल | 1 | full | yes/no | la with la

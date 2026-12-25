@@ -14,7 +14,7 @@ from fontTools import unicodedata as ud
 from scipy import ndimage
 from fontTools.ttLib import TTFont
 import qa_script as qa
-from description import FORMS, is_simple, read, signs, simple
+from description import FORMS, hanging, is_hanging, is_simple, read, signs, simple
 
 ZWJ = "\u200d"
 PIECES = {"small noon": 2, "small teh": 3}
@@ -91,8 +91,8 @@ def check_joined(script, path, wght=None, opsz=16):
     return out, seen
 
 
-REF = {"thai": "\u0e01", "lao": "\u0e97"}                 # the letter that sets the normal height
-CARRIER = {"thai": "\u0e01", "lao": "\u0e94"}
+REF = {"thai": "\u0e01", "lao": "\u0e97", "hindi": "\u0928"}               # the letter that sets the normal height
+CARRIER = {"thai": "\u0e01", "lao": "\u0e94", "hindi": "\u0928"}
 
 
 def ink(face, run, k, pad=8):
@@ -165,14 +165,88 @@ def check_simple(script, path, wght=None, opsz=16):
     return out, seen
 
 
+def rings(a, x, y0, k, H):
+    """Places of the closed loops in a drawing: x as a part of its width, y as a part of the normal height."""
+    left, width = x.min(), x.max() - x.min() + 1; bg, nb = ndimage.label(~np.pad(a, 1)); out = []
+    for i in range(2, nb + 1):
+        hy, hx = np.nonzero(bg == i)
+        if len(hy) >= 5:
+            out.append(((hx.mean() - 1 - left) / width, (y0 - (hy.mean() - 1) / k) / H))
+    return out
+
+
+def pieces(a):
+    lab, n = ndimage.label(a, np.ones((3, 3)))
+    return sum(1 for s in ndimage.sum(a, lab, range(1, n + 1)) if s > 8)
+
+
+def check_hanging(script, path, wght=None, opsz=16):
+    """Letters that hang from a headline. The normal height is the top of the headline."""
+    f = qa.Face(path, wght, opsz); k = 0.30 * 1000 / f.upem; out = []; seen = 0; cover = set(TTFont(path).getBestCmap()); singles, joined = hanging(script)
+    base = f.shape(CARRIER[script])[0][0][0]; a, _, y0 = ink(f, f.shape(REF[script])[0], k); H = y0 - np.nonzero(a.any(1))[0].min() / k; w0 = f.shape(CARRIER[script])[1]
+
+    def headline(a, xs, y0):
+        r = max(0, int((y0 - H * 0.95) * k)); return a[r].sum() / (xs.max() - xs.min() + 1) if r < len(a) else 0
+
+    def bar(want, got, say):
+        if want != "none" and not any({"full": got >= 0.88, "part": 0.5 <= got < 0.88}[w] for w in want.split("/")):
+            say(f"headline covers {got:.2f}, wanted {want}")
+
+    for cp, where, head, stem, loops, below, parts in singles:
+        c = chr(cp); name = ud.name(c, "").lower(); say = lambda t: out.append((cp, name, "", t))
+        if cp not in cover:
+            say("missing"); continue
+        carrier = "\u092a" if c == "\u093c" else CARRIER[script]; whole = f.shape(carrier + c)[0]; bg = f.shape(carrier)[0][0][0]      # na and a dot are one character
+        run = f.shape(c)[0] if where == "letter" else [r for r in whole if r[0] != bg]
+        if c == "\u093c" and whole[0][0] != bg:
+            run = [(f.hb.get_nominal_glyph(cp), 0, 0, 0)]    # the font joins them, so look at the dot alone
+        got = ink(f, run, k)
+        if got is None:
+            say("nothing drawn"); continue
+        seen += 1; a, x0, y0 = got; ys, xs = np.nonzero(a); found = rings(a, xs, y0, k, H); n = pieces(a); top, bottom = (y0 - ys.min() / k) / H, (y0 - ys.max() / k) / H
+        if where == "letter":
+            bar(head, headline(a, xs, y0), say)
+            band = a[max(0, int((y0 - H * 0.75) * k)):max(0, int((y0 - H * 0.12) * k))]; col = band.mean(0) if len(band) else np.zeros(a.shape[1]); st = (np.nonzero(col > 0.93)[0] - xs.min()) / (xs.max() - xs.min() + 1)
+            if not any({"right": len(st) and st.max() > 0.68, "middle": len(st) and 0.4 < st.max() < 0.72, "none": not len(st) or st.max() < 0.84}[w] for w in stem.split("/")):
+                say(f"stem at {st.max() if len(st) else 0:.2f} of the width, wanted {stem}")
+            if not fits([] if loops == "none" else [s.strip() for s in loops.split(",")], found):
+                say(f"loops at {' '.join(f'({x:.2f}, {y:.2f})' for x, y in found) or 'none'}, wanted {loops}")
+            if below == "yes" and bottom > -0.08 or below == "no" and bottom < -0.08:
+                say(f"lowest point {bottom:.2f}, wanted below the line: {below}")
+        else:
+            mid = x0 + (xs.min() + xs.max()) / 2 / k
+            if not {"above": bottom > 0.85, "below": top < 0.25 or c == "\u093c" and bottom >= 0, "left": whole[-1][0] == bg, "right": mid > w0 * 0.6}[where]:
+                say(f"not {where} the letter (x {mid:.0f}, height {bottom:.2f} to {top:.2f})")
+            if str(len(found)) not in loops.split("/"):
+                say(f"{len(found)} loops, wanted {loops}")
+        if str(n) not in parts.split("/"):
+            say(f"{n} parts, wanted {parts}")
+    virama = {f.hb.get_nominal_glyph(ord(c)) for c in "\u094d" if ord(c) in cover}
+    for t, parts, head, wider, what in joined:
+        say = lambda x: out.append((ord(t[0]), what, t, x)); run, w = f.shape(t); got = ink(f, run, k)
+        if got is None or any(g == 0 for g, *_ in run):
+            continue
+        seen += 1; a, x0, y0 = got; ys, xs = np.nonzero(a); one = max(f.shape(c)[1] for c in t if ud.category(c) == "Lo")
+        if any(g in virama for g, *_ in run):
+            say("shows the no-vowel sign"); continue
+        bar(head, headline(a, xs, y0), say)
+        if str(pieces(a)) not in parts.split("/"):
+            say(f"{pieces(a)} parts, wanted {parts}")
+        if wider == "no" and w > one * 1.45 or wider == "yes" and w < one * 1.1:
+            say(f"{w / one:.2f} times as wide as one letter, wanted wider: {wider}")
+    return out, seen
+
+
 TLWG = [qa.FREE + f"tlwg/{n}.ttf" for n in ("Loma", "Waree", "Garuda", "Norasi", "Sawasdee", "Laksaman")]
 TRUSTED = {"thai": [qa.FREE + "noto/NotoLoopedThai-Regular.ttf", *TLWG], "lao": [qa.FREE + "noto/NotoLoopedLao-Regular.ttf", qa.FREE + "lao/Phetsarath_OT.ttf"],
+           "hindi": [qa.FREE + p for p in ("noto/NotoSansDevanagari-Regular.ttf", "lohit-devanagari/Lohit-Devanagari.ttf", "freefont/FreeSans.ttf", "noto/NotoSerifDevanagari-Regular.ttf",
+                                           "fonts-deva-extra/kalimati.ttf", "fonts-deva-extra/samanata.ttf", "fonts-deva-extra/chandas1-2.ttf")],
            "arabic": [qa.FREE + p for p in ("noto/NotoSansArabic-Regular.ttf", "noto/NotoNaskhArabic-Regular.ttf", "scheherazade/Scheherazade-Regular.ttf", "harmattan/Harmattan-Regular.ttf",
                                             "vazirmatn/Vazirmatn-Regular.ttf", "dejavu/DejaVuSans.ttf", "noto/NotoKufiArabic-Regular.ttf")]}
 
 
 def main():
-    script = sys.argv[1]; check = check_simple if is_simple(script) else check_joined
+    script = sys.argv[1]; check = check_hanging if is_hanging(script) else check_simple if is_simple(script) else check_joined
     if "--trusted" in sys.argv:
         votes, has = collections.Counter(), collections.Counter(); why = {}
         for p in TRUSTED[script]:

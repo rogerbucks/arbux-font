@@ -37,3 +37,14 @@ def simple(script):
 
 def is_simple(script):
     return "code | character | where" in open(f"{DOCS}/{script}.txt", encoding="utf8").read()
+
+
+def hanging(script):
+    """For scripts that hang from a headline: [(code, where, headline, stem, loops, below, parts)] and
+    the joined sequences [(text, parts, headline, wider, what it is)]."""
+    rows = [[x.strip() for x in l.split(" | ")] for l in open(f"{DOCS}/{script}.txt", encoding="utf8")]; at = next((i for i, r in enumerate(rows) if r == ["SEQUENCES"]), len(rows))
+    return [(int(f[0][2:], 16), *f[2:8]) for f in rows if f[0].startswith("U+")], [tuple(f) for f in rows[at + 2:] if len(f) == 5]
+
+
+def is_hanging(script):
+    return "code | character | where | headline" in open(f"{DOCS}/{script}.txt", encoding="utf8").read()

@@ -24,7 +24,7 @@ from spacing import SCALE, _prof_arrays, optical_sidebearings, auto_kern
 OUT = f"{bv.ROOT}/build/scripts"
 # Drawn before varstroke.BENDS. They keep their curves until their next round of drawing (docs/overseas-scripts.md, "Zoomed in")
 FLAT_BENDS = {f"script_{s}" for s in ("hebrew", "armenian", "georgian", "korean", "arabic")}
-TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang", "arabic": "arab", "thai": "thai", "lao": "lao "}
+TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang", "arabic": "arab", "thai": "thai", "lao": "lao ", "hindi": "dev2"}
 RTL = {"hebrew", "arabic"}
 SPACE = 0.92               # word space in n-widths, as in Arbux Sans
 
@@ -46,6 +46,8 @@ def reference(mod, wght):
     """Spacing and kerning at the Text size: {letter: (advance, left side, ink width)}, {(left, right): kern}."""
     if hasattr(mod, "BARE"):
         return joined_reference(mod, wght)
+    if hasattr(mod, "features"):
+        return hanging_reference(mod, wght), {}
     if hasattr(mod, "advance"):                             # a script on a square grid: fixed widths, no kerning
         return None, {}
     p = params(wght, 16); T = mod.height(p); met, shapes = {}, {}
@@ -61,6 +63,24 @@ def reference(mod, wght):
     kern = auto_kern(shapes, p, [n for n, (u, _) in mod.LETTERS.items() if u in mod.KERNED], factor=0.5, minimum=12)
     ok = getattr(mod, "kerned", lambda a, b: True); u = lambda n: mod.LETTERS[n][0]
     return met, {k: v for k, v in kern.items() if k[0] in shapes and k[1] in shapes and ok(u(k[0]), u(k[1]))}      # auto_kern adds Arbux Sans's own pairs
+
+
+def hanging_body(mod, n, p, wght, opsz):
+    """Bounds and outline of a letter that hangs from a headline, without the headline and without strokes that reach over its neighbours."""
+    st, at = mod.LETTERS[n][1](p); body = st[0 if at.get("nohead") else 1:len(st) - at.get("free", 0)]
+    return outline(mod, n + "|body", body, p, wght, opsz), st, at
+
+
+def hanging_reference(mod, wght):
+    """Letters that hang from a headline: {letter: (space on the left, space on the right, width of the body)}. No kerning: the headline must not break."""
+    p = params(wght, 16); T = mod.height(p); met = {}
+    for n in mod.LETTERS:
+        cs, _, at = hanging_body(mod, n, p, wght, 16); pp = vs.union(cs); x0, _, x1, _ = pp.bounds
+        l = r = p.sb * 0.9 + at.get("pad", 0) * T
+        if not at.get("bare") and "pad" not in at:
+            l, r = (min(max(v, p.sb * 0.42), p.sb) for v in optical_sidebearings(pp, (0, T * 0.86), p.sb * mod.SIDES, 0.16 * T))
+        met[n] = (l, r, x1 - x0)
+    return met
 
 
 def gap_kern(shapes, lefts, rights, p, same):
@@ -159,6 +179,15 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
                 cmap[u] = n
             at[n] = {c: (given[c][0] + dx, given[c][1]) for c in ("top", "bot") if c in given}
             continue
+        if hasattr(mod, "features"):                        # a headline: laid over the whole advance, so that neighbours run into one another
+            cs, st, _ = hanging_body(mod, n, p, wght, opsz); x0, _, x1, _ = vs.bounds(cs); k = mod.K(p); l, r, _ = met[n]
+            a = given["lx"] * k.q if "lx" in given else x0 - l + tight / 2; z = given["rx"] * k.q if "rx" in given else x1 + r - tight / 2 - (adv_tight - tight)
+            if not given.get("nohead"):
+                st = [mod.hg.headline(k, given["head"] * k.q if "head" in given else a, z)] + st[1:]
+            add(n, st, -a, round(z - a)); at[n] = {c: (x - a, y) for c, (x, y) in mod.hg.anchors(k, st[0 if given.get("nohead") else 1:], given).items()}
+            if u is not None:
+                cmap[u] = n
+            continue
         if met is None:
             add(n, st, 0, mod.advance(n))
             if u is not None:                               # parts of a syllable have no code of their own
@@ -173,7 +202,9 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
             cmap[u] = n
         at[n] = {c: (x + dxs[base], y) for c, (x, y) in mod.anchors(n, p, mod.LETTERS[base][1](p)[0], given).items()}
     for n, (u, c, fn) in mod.MARKS.items():
-        st = fn(p); box[n] = vs.bounds(outline(mod, n, st, p, wght, opsz)); add(n, st, 0, 0); cmap[u] = n
+        st = fn(p); box[n] = vs.bounds(outline(mod, n, st, p, wght, opsz)); add(n, st, 0, 0)
+        if u is not None:
+            cmap[u] = n
     fb = FontBuilder(1000, isTTF=True)
     fb.setupGlyphOrder([".notdef", "space", *sorted(mod.LETTERS), *sorted(mod.MARKS)])
     fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs)
@@ -189,7 +220,7 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
     fb.setupOS2(version=4, sTypoAscender=up, sTypoDescender=low, sTypoLineGap=0, usWinAscent=up + 50, usWinDescent=50 - low,
                 sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0xC0)
     fb.setupPost()
-    fea = f"languagesystem DFLT dflt;\nlanguagesystem {TAGS[script]} dflt;\n" + getattr(mod, "FEATURES", "")
+    fea = f"languagesystem DFLT dflt;\nlanguagesystem {TAGS[script]} dflt;\n" + (mod.RULES if hasattr(mod, "features") else getattr(mod, "FEATURES", ""))
     if mod.MARKS:
         fea += "table GDEF { GlyphClassDef [%s], , [%s], ; } GDEF;\n" % (" ".join(sorted(mod.LETTERS)), " ".join(sorted(mod.MARKS)))
     if pairs:
@@ -217,6 +248,8 @@ def main(script):
     import slim
     mod = importlib.import_module(f"script_{script}")
     refs = {w: reference(mod, w) for w in bv.WGHT}
+    if hasattr(mod, "features"):
+        mod.RULES = mod.features(refs[400][0], mod.K(params(400, 16)))
     pairs = sorted(set().union(*(k for _, k in refs.values())))
     raw, ds = {}, DesignSpaceDocument()
     for tag, name, lo, df, hi in [("wght", "Weight", 200, 400, 800), ("opsz", "Optical size", 5, 16, 72)]:
