@@ -43,7 +43,7 @@ CYRILLIC = between((0x400, 0x530))
 # or a script by itself: it takes all of its characters.
 GROUPS = [
     ("Music", "modern, old, chant and Kievan musical notation", "own", between((0x1D100, 0x1D1EB))),
-    ("Tiles", "mahjong tiles and dominoes", "own", between((0x1F000, 0x1F094))),
+    ("Tiles", "mahjong tiles, dominoes and playing cards", "own", between((0x1F000, 0x1F100))),
     ("Alchemy", "alchemical signs", "own", between((0x1F700, 0x1F780))),
     ("FullWidth", "full-width letters, figures and punctuation", "own", between((0x3000, 0x3001), (0xFF01, 0xFFF0))),
     ("Symbols", "arrows, ticks, stars, circled numbers, fractions and maths signs", "early", between((0x2100, 0x2C00)) - EVERYDAY_SYMBOLS),

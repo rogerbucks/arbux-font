@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIMIT_KB = {"ArbuxSans[opsz,wght]": 119, "ArbuxSans-Italic[opsz,wght]": 143,
             "ArbuxMono[opsz,wght]": 158, "ArbuxMono-Italic[opsz,wght]": 193}
 # The files a page fetches only when it uses their characters (GROUPS in tools/webfonts.py): Sans, Sans Italic, Mono, Mono Italic.
-PART_LIMIT_KB = {"Music": (18, 18, 19, 19), "Tiles": (9, 9, 10, 10), "Alchemy": (68, 80, 80, 93), "FullWidth": (39, 44, 38, 43),
+PART_LIMIT_KB = {"Music": (18, 18, 19, 19), "Tiles": (14, 14, 16, 16), "Alchemy": (68, 80, 80, 93), "FullWidth": (39, 44, 38, 43),
                  "Symbols": (62, 70, 72, 80), "Greek": (36, 42, 35, 42), "Cyrillic": (56, 64, 60, 72),
                  "MoreSymbols": (790, 905, 860, 965), "MoreLetters": (450, 530, 565, 675)}
 MAX_REPEATED = 0.10      # share of stored outline pieces that are copies of another one

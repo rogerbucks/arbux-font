@@ -58,7 +58,7 @@
   font-weight: 200 800;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+1F000-1F02B, U+1F030-1F093;
+  unicode-range: U+1F000-1F02B, U+1F030-1F093, U+1F0A0-1F0AE, U+1F0B1-1F0BF, U+1F0C1-1F0CF, U+1F0D1-1F0F5;
 }
 @font-face {
   font-family: 'Arbux Sans';
@@ -130,7 +130,7 @@
   font-weight: 200 800;
   font-style: italic;
   font-display: swap;
-  unicode-range: U+1F000-1F02B, U+1F030-1F093;
+  unicode-range: U+1F000-1F02B, U+1F030-1F093, U+1F0A0-1F0AE, U+1F0B1-1F0BF, U+1F0C1-1F0CF, U+1F0D1-1F0F5;
 }
 @font-face {
   font-family: 'Arbux Sans';
@@ -202,7 +202,7 @@
   font-weight: 200 800;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+1F000-1F02B, U+1F030-1F093;
+  unicode-range: U+1F000-1F02B, U+1F030-1F093, U+1F0A0-1F0AE, U+1F0B1-1F0BF, U+1F0C1-1F0CF, U+1F0D1-1F0F5;
 }
 @font-face {
   font-family: 'Arbux Mono';
@@ -274,7 +274,7 @@
   font-weight: 200 800;
   font-style: italic;
   font-display: swap;
-  unicode-range: U+1F000-1F02B, U+1F030-1F093;
+  unicode-range: U+1F000-1F02B, U+1F030-1F093, U+1F0A0-1F0AE, U+1F0B1-1F0BF, U+1F0C1-1F0CF, U+1F0D1-1F0F5;
 }
 @font-face {
   font-family: 'Arbux Mono';

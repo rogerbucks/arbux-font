@@ -139,7 +139,12 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - **Batch 4, 2026-12-24:** those four groups, 612 characters: mahjong tiles and dominoes, musical notation (modern, old, chant and
   Kievan), alchemical signs with the newest planet signs, and full-width letters. 8,211 characters in all. Each group has a web
   file of its own.
-- 💡 **Claude, not included in Sans and Mono:** emoji pictures (🌍 🚗), which Arbux Colour has; playing cards; and Byzantine music.
+- ✅ **Roger, 2026-12-24:** add playing cards.
+- **Batch 5, 2026-12-25:** 82 playing cards: four suits with a knight, three jokers, the back and the tarot trumps. 8,293 characters in
+  all. They share the web file of the game tiles.
+- 💡 **Claude, 2026-12-25:** a card shows a large number or letter above a large suit, because rows of pips and portraits close up at text
+  size. The knight is C, for cavalier. A trump has a star below its number, and the fool is the star alone.
+- 💡 **Claude, not included in Sans and Mono:** emoji pictures (🌍 🚗), which Arbux Colour has, and Byzantine music.
 - 💡 **Claude, 2026-12-24:** music and tiles keep one weight and stay upright in italics. A note written as head, stem and flag is drawn
   as one note. Alchemy signs and full-width letters get bolder and lean like text.
 - 💡 **Claude, 2026-12-24:** a full-width character is one em wide in Sans and exactly two cells in Mono, so columns stay in line.

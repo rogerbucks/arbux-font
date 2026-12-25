@@ -96,6 +96,7 @@ BLOCKS = [
     (0x1E030, 0x1E090, "Cyrillic Extended-D"),
     (0x1F000, 0x1F030, "Mahjong Tiles"),
     (0x1F030, 0x1F0A0, "Domino Tiles"),
+    (0x1F0A0, 0x1F100, "Playing Cards"),
     (0x1F100, 0x1F200, "Enclosed Alphanumeric Supplement"),
     (0x1F650, 0x1F680, "Ornamental Dingbats"),
     (0x1F700, 0x1F780, "Alchemical Symbols"),
