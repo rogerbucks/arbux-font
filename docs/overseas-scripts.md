@@ -5,7 +5,7 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 
 | Stage | Meaning |
 |---|---|
-| Preview | Passes checks 1 to 4. A labelled font of its own, kept out of `fonts/`, `web/arbux.css` and releases |
+| For review | Passes checks 1 to 4 and waits for native readers (✅ Roger, 2026-12-25: mark them this way). A labelled preview font of its own, kept out of `fonts/`, `web/arbux.css` and releases |
 | Finished | Native readers approved it. It joins the main fonts |
 
 | Check | How |
@@ -15,18 +15,25 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 | 3 Shape | Same parts and holes as trusted fonts, and closest to the right letter. Passes when no more letters stand out than in a middle trusted font held against the others. Trusted fonts are measured, never copied |
 | 4 Real text | Direction, joining and marks; nothing touches or leaves the line |
 | Description | From Arabic on, a plain text file beside the font says what each character must look like (✅ Roger, 2026-12-25). `qa_describe.py` measures the finished font against it |
+| Zoomed in | From Thai on, `qa_zoom.py` looks for dents where strokes meet and strokes that poke into a ring. The other checks work at reading size and miss them. Accepted letters are listed in it with the reason |
 | 5 Native readers | Ideally two, one a type designer. Roger sends the test page |
 
 ```sh
-apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn
+apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo
 python3 tools/build_script.py hebrew         # preview font in build/scripts/
 python3 tools/qa_script.py hebrew            # checks 1 to 4 (--only 2 for one of them)
 python3 tools/qa_describe.py arabic          # the font against docs/scripts/arabic.txt (--trusted tests the file on trusted fonts)
+python3 tools/qa_zoom.py thai faults.png     # faults that only show when zoomed far in, circled in a picture
 python3 tools/make_reader_page.py hebrew     # page for check 5
 ```
 
 To add a script: write `tools/script_<name>.py` like `script_hebrew.py`, then add it to `TAGS` in `build_script.py` and to
 `SCRIPTS` in `qa_script.py` and `make_reader_page.py`.
+
+## Zoomed in: still to do
+The zoom check came with Thai. Run on the earlier scripts (2026-12-25) it marks 8 drawings in Hebrew, 14 in Armenian, 32 in Georgian,
+132 in Korean and 252 in Arabic. Most are small steps at the corner of a Z-like shape in ExtraBold; in Arabic the line also shows inside the ring of middle م.
+Nothing there changes how a letter reads. They get redrawn together in a later round. Until then `FLAT_BENDS` in `build_script.py` keeps them as merged.
 
 When readers approve a script, it joins the main fonts with a row in `GROUPS` in `tools/webfonts.py`, limits in `PART_LIMIT_KB` in
 `tools/qa_optimise.py` and a block in `tools/make_test_page.py`. Its marks go in its own web file. These scripts have no italic: list
@@ -34,7 +41,7 @@ them in `UPRIGHT_ONLY`, test that path, and leave them out of the italic fonts (
 
 ## Status
 
-**Hebrew: preview, 2026-12-24.** 136 characters: letters, vowel points, Bible accents, Yiddish pairs and wide letters. 22 KB.
+**Hebrew: for review, 2026-12-24.** 136 characters: letters, vowel points, Bible accents, Yiddish pairs and wide letters. 22 KB.
 
 - Regular misreads 0.7 letters per 1,000 at 12px, and 0.2 at 16px and 40px. The middle trusted font has 2.6, 0.8 and 0.7.
 - Version 2, same day: ז and ד have a longer bar in the light weights (12px misreads at weight 200 fell from 13 to 3 per 1,000), and
@@ -45,14 +52,14 @@ them in `UPRIGHT_ONLY`, test that path, and leave them out of the italic fonts (
 - Drawn from the character names alone, so ask a reader: the two signs new in Unicode 18 (U+05C8, U+05C9).
 - Not tested: two or more accents on one letter, Mono.
 
-**Armenian: preview, 2026-12-24.** 99 characters: both cases, joined pairs, punctuation, dram and eternity signs. 32 KB.
+**Armenian: for review, 2026-12-24.** 99 characters: both cases, joined pairs, punctuation, dram and eternity signs. 32 KB.
 
 - Regular misreads 2.8, 1.1 and 1.1 letters per 1,000 at 12, 16 and 40px. The middle trusted font has 3.8, 2.7 and 3.3.
 - The reading check found ե drawn like its capital Ե. It now has its own foot.
 - In bold, է and its capital Է are easy to swap in a test without context (6 to 8 per 1,000 in all).
 - Closer than the usual limit at weight 800: ե, թ and the pair ﬔ at 8px, թ and ﬔ at 11px.
 
-**Georgian: preview, 2026-12-24.** 173 characters: Mkhedruli, its Mtavruli capitals, and the historic Asomtavruli and Nuskhuri. 82 KB.
+**Georgian: for review, 2026-12-24.** 173 characters: Mkhedruli, its Mtavruli capitals, and the historic Asomtavruli and Nuskhuri. 82 KB.
 
 - Regular misreads 1.0, 0.8 and 0.6 letters per 1,000 at 12, 16 and 40px. Trusted fonts have almost none (0 to 1), so this is a pass
   within the limit, not a tie. The words come from the recogniser's own list, because no Georgian spelling list is packaged.
@@ -61,7 +68,7 @@ them in `UPRIGHT_ONLY`, test that path, and leave them out of the italic fonts (
   don't cover them. They passed completeness and the gap check only, so they need a reader most.
 - Closer than the usual limit at weight 800: ჰ ჱ and their capitals, Ჴ, Ჶ at most sizes; a few historic letters at 8 or 11px.
 
-**Korean: preview, 2026-12-25.** 11,742 characters: all 11,172 modern syllables, every modern and old letter, circled, bracketed and
+**Korean: for review, 2026-12-25.** 11,742 characters: all 11,172 modern syllables, every modern and old letter, circled, bracketed and
 half-width forms. 170 KB. Checks 1 to 4 pass.
 
 - How it is built: 1,059 parts are drawn (a letter for each place it can take in the square) and the syllables are put together from
@@ -81,7 +88,7 @@ half-width forms. 170 KB. Checks 1 to 4 pass.
 - Font Bakery: three failures. The long preview name; characters with no width (invisible fillers and two old tone marks); and shared
   pieces inside shared pieces, which keeps the file small but which some old software may draw wrongly. Fix or accept that before Korean joins the main fonts.
 
-**Arabic: preview, 2026-12-25.** 1,452 characters, every one Unicode lists: letters for Arabic, Persian, Urdu and the other languages
+**Arabic: for review, 2026-12-25.** 1,452 characters, every one Unicode lists: letters for Arabic, Persian, Urdu and the other languages
 that use the script, vowel and Quran marks, numbers, phrase signs, maths letters. 261 KB. Checks 1 to 4 and the description check pass.
 
 - A plain, level style (Naskh made simple), like the trusted fonts it is measured against. It is not the sloping Nastaliq style many
@@ -102,3 +109,26 @@ that use the script, vowel and Quran marks, numbers, phrase signs, maths letters
 - ExtraLight is weak in small text: 22.3 per 1,000 at 12px. Phrase signs are dense in small sizes.
 - Numbers, marks, phrase signs and rare letters have no reading check. Marks were checked for touching and position only.
 - Font Bakery: one failure, the long preview name.
+
+**Thai: for review, 2026-12-25.** 86 characters, every one Unicode lists as Thai (the baht sign ฿ was already in Arbux Sans). 47 KB. Checks 1
+to 4, the description check and the zoom check pass.
+
+- Traditional rings, not the loopless modern style, because the rings are what tells ค from ด and ข from บ.
+- **Reading:** Regular misreads 21.2, 12.3 and 10.7 letters per 1,000 at 12, 16 and 40px. The middle trusted font has 25.5, 9.6 and 8.6,
+  so this is a narrow pass within the limit, not a tie (the 16px limit is 12.6). The first drawing had about 47 at 40px. That led to new heads for ข ฃ ช ซ ฆ ฑ and new shapes for ง
+  and several small signs.
+- **Shape:** 8 of 55 letters stand out. The five trusted fonts have 5, 6, 10, 11 and 12.
+- Weak spot: in bold, ช is easy to read as ซ without context (the notch is the only difference).
+- ญ and ฐ lose their lower part before a sign below, by a font rule. ฎ and ฏ keep theirs, so ฎุ reaches further down than normal lines allow.
+
+**Lao: for review, 2026-12-25.** 83 characters, every one Unicode lists, with the 14 letters for Pali. 46 KB. Checks 1 to 4, the
+description check and the zoom check pass.
+
+- **Reading:** Regular misreads 101.0, 70.2 and 81.4 per 1,000 at 12, 16 and 40px. The middle trusted font has 94.4, 76.8 and 89.1. The
+  recogniser is weak at Lao in every font, so this check says less here than for other scripts.
+- **Shape:** 8 of 37 letters stand out. The four trusted fonts have 5, 6, 11 and 37. Only those four could be found.
+- The Pali letters have no reading or shape check: few fonts have them.
+- Vowel signs and tone marks sit over the middle of the letter, and left of a tall stem.
+
+Thai and Lao share `tools/loops.py` (rings, stems, stacked signs). It also joins each ring to its stem without a dent. Their description files were tested on trusted fonts first; Noto Looped
+agrees with every line of both. Font Bakery: one failure each, the long preview name.

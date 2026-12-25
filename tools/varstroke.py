@@ -167,11 +167,23 @@ def _decide(value):
     return _PLAN.take(value) if _PLAN is not None else value
 
 
+BENDS = False        # True: S-shaped segments get enough quads to keep both bends (tools/build_script.py turns it on)
+
+
+def _s_bend(seg):
+    """Does the segment turn one way and then the other?"""
+    ts = [_ctan(seg[1:], i / 12) for i in range(13)]
+    d = [math.degrees(math.atan2(a[0] * b[1] - a[1] * b[0], a[0] * b[0] + a[1] * b[1])) for a, b in zip(ts, ts[1:])]
+    return min(sum(x for x in d if x > 0), -sum(x for x in d if x < 0)) > 4
+
+
 def _pieces(seg):
     """Quads per offset side, by how much the segment bends."""
     if seg[0] == "L":
         return 0
     a = _turn_deg(seg)
+    if BENDS and a < 110 and _s_bend(seg):
+        return _decide(4)
     return _decide(1 if a < 50 else 2 if a < 110 else 4)
 
 

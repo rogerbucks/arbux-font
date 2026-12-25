@@ -1,0 +1,96 @@
+LAO: WHAT EACH CHARACTER MUST LOOK LIKE
+
+Written before the letters were drawn, from the standard way each letter is built and by looking at published fonts, not from our drawings.
+Then tested on trusted fonts. tools/qa_describe.py checks a font against it.
+
+HOW TO READ IT
+Loops are closed rings, given as height and side: "top left" is a ring at the top left of the letter. "?" after a loop means it is optional.
+A slash means either is right: "middle left/middle". "over" is above the normal letter height, "under" is below the line.
+Height: normal, tall (rises above the other letters) or small (a sign). Below: whether the letter drops below the line.
+Parts: how many separate pieces. Where: letter, or a mark above or below one.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+0E81 | ກ | letter | top left, bottom left | normal | no | 1 | a left stem with a ring at its top and another at its foot, then an arch down to the right foot
+U+0E82 | ຂ | letter | top left | normal | no | 1 | a ring inside the top left, a roof turning down the right side, a stroke back to the bottom left, and a wavy foot to the right
+U+0E84 | ຄ | letter | bottom left, middle left/middle? | normal | no | 1 | an arch with a small step inward at the left waist and a ring at the left foot
+U+0E86 | ຆ | letter | top left, bottom left? | normal | no | 1 | a notched head with a ring, then a wide double cup and a straight right stem
+U+0E87 | ງ | letter | top left/middle | normal | yes | 1 | a ring under a roof, and a right stem that drops below the line and turns left
+U+0E88 | ຈ | letter | middle left/middle | normal | no | 1 | a roof curving down the right side to the foot, and a ring on the left whose stroke drops to the same foot
+U+0E89 | ຉ | letter | bottom left, middle left/middle? | normal | no | 1 | an open roof on a right side, with a small step and a ring at the bottom left
+U+0E8A | ຊ | letter | top left | normal | yes | 1 | kho sung whose foot drops below the line at the right
+U+0E8C | ຌ | letter | top/middle left | normal | yes | 1 | so tam with a notch in its roof
+U+0E8D | ຍ | letter | top left/middle, middle left/middle? | normal | no | 1 | a ring at the top left, a small step inward at the waist, a round base and a straight right stem
+U+0E8E | ຎ | letter | bottom left, middle left/middle? | normal | no | 1 | a stepped arch with a ring at the left foot, joined to a cup on the right
+U+0E8F | ຏ | letter | top left/middle | normal | no | 1 | a ring at the top left, a small peak in the base and a straight right stem
+U+0E90 | ຐ | letter | bottom left | normal | yes | 1 | a stepped arch with a ring at the left foot and a right stem that drops below the line
+U+0E91 | ຑ | letter | top/middle left | normal | no | 1 | a notched head with a ring, a deep cup, then an arch down to the right foot
+U+0E92 | ຒ | letter | bottom left, bottom middle | normal | no | 1 | a notched arch with a ring at the left foot; its right side ends in a second ring joined to a cup on the right
+U+0E93 | ຓ | letter | bottom left | normal | no | 1 | two arches; a ring at the foot of the left leg
+U+0E94 | ດ | letter | bottom left/middle | normal | no | 1 | an arch with a ring at the foot of the left leg
+U+0E95 | ຕ | letter | bottom left/middle | normal | no | 1 | do dek with a notch in the middle of its roof
+U+0E96 | ຖ | letter | top left, bottom left/middle | normal | yes | 1 | a ring at the top left and another at the left foot, and a right stem that drops below the line
+U+0E97 | ທ | letter | top left | normal | no | 1 | a ring at the top left, a deep cup, then an arch down to the right foot
+U+0E98 | ຘ | letter | bottom left, middle right/left? | normal | no | 1 | a roof with a flick, a step to the right, and a round lower part with a ring at the bottom left
+U+0E99 | ນ | letter | top left, bottom left? | normal | no | 1 | a ring at the top of the left stem, a cup and a straight right stem
+U+0E9A | ບ | letter | top left | normal | no | 1 | a ring at the top left, a round cup and a straight right stem
+U+0E9B | ປ | letter | top left | tall | no | 1 | bo with a tall right stem
+U+0E9C | ຜ | letter | top left/middle, top right?, bottom middle? | normal/tall | no | 1 | a ring at the top left, a small peak in the base, and a right stem with a flick at the top
+U+0E9D | ຝ | letter | top left/middle, bottom middle? | tall | no | 1 | a ring at the top left, a small peak in the base and a tall right stem
+U+0E9E | ພ | letter | top left, bottom middle? | normal | no | 1 | a ring at the top left, two cups side by side and a straight right stem
+U+0E9F | ຟ | letter | top left, bottom middle? | tall | no | 1 | pho tam with a tall right stem
+U+0EA0 | ຠ | letter | bottom left, top left? | normal | no | 1 | a hooked head, a left stem with a ring at its foot, then an arch down to the right foot
+U+0EA1 | ມ | letter | bottom left | normal | no | 1 | two straight stems joined by a cup, with a ring at the bottom left
+U+0EA2 | ຢ | letter | top left/middle, middle left/middle? | tall | no | 1 | nyo with a tall right stem
+U+0EA3 | ຣ | letter | bottom left | normal | no | 1 | a roof with a flick, a step to the right, and a round lower part that turns back to a ring at the bottom left
+U+0EA5 | ລ | letter | bottom left | normal | no | 1 | an open roof on a right side; a second small arch inside starts from a ring at the bottom left
+U+0EA7 | ວ | letter | bottom left | normal | no | 1 | an open roof with a round right side that turns back to a ring at the bottom left
+U+0EA8 | ຨ | letter | bottom left, middle middle/right, middle/bottom right?, middle left/middle? | normal | no | 1 | kho tam crossed at the right stem by a small ring with a tail
+U+0EA9 | ຩ | letter | top left, middle middle, middle/bottom right? | normal | no | 1 | a cup with a ring at the top left, crossed at the right stem by a small ring with a tail
+U+0EAA | ສ | letter | bottom left, top/middle middle/left? | normal/tall | no | 1 | lo with a flick at the top right
+U+0EAB | ຫ | letter | top left, top middle | normal | no | 1 | a ring at the top left, a cup, a second ring at its top, then an arch down to the right foot
+U+0EAC | ຬ | letter | bottom right/middle, middle left? | normal | no | 1 | a roof with a flick, a step inward at the left waist, and a base that ends in a ring
+U+0EAD | ອ | letter | bottom left, top/middle middle | normal | no | 1 | a round shape crossed by a bar, with a ring at the bottom left
+U+0EAE | ຮ | letter | bottom left | normal | no | 1 | a roof with a flick, a step to the right, and a round lower part with a ring at the bottom left
+U+0EAF | ຯ | letter | top left | normal | yes? | 1 | a small ring with a tail that rises to a right stem
+U+0EB0 | ະ | letter | top left, bottom left | normal | no | 2 | two small rings with tails, one above the other
+U+0EB1 | ◌ັ | above | 1 | small | no | 1 | a small ring with a tail sweeping up to the right
+U+0EB2 | າ | letter | top/middle left | normal | no | 1 | a ring under a small roof on a straight right stem
+U+0EB3 | ຳ | letter | over left, top/middle left/middle | tall | no | 2 | a ring above, then vowel sign aa
+U+0EB4 | ◌ິ | above | 0 | small | no | 1 | a dome open at the foot, both ends turned in
+U+0EB5 | ◌ີ | above | 0 | small | no | 1 | the dome with a short bar to the right at its right end
+U+0EB6 | ◌ຶ | above | 0 | small | no | 2 | the dome with a dot inside
+U+0EB7 | ◌ື | above | 0 | small | no | 2 | the dome with the short bar and a dot inside
+U+0EB8 | ◌ຸ | below | 1 | small | yes | 1 | a small ring with a short stem dropping on its right
+U+0EB9 | ◌ູ | below | 1 | small | yes | 1 | a small ring with a small cup on its right
+U+0EBA | ◌຺ | below | 0 | small | yes | 1 | a dot
+U+0EBB | ◌ົ | above | 1 | small | no | 1 | a small ring with a tail arching up and over to the right
+U+0EBC | ◌ຼ | below | 1 | small | yes | 1 | a small ring with a wave to the right
+U+0EBD | ຽ | letter | under left | normal | yes | 1 | a roof with a flick, a step to the right, and a stem that drops below the line and turns left to a ring
+U+0EC0 | ເ | letter | bottom middle/right | normal | no | 1 | a straight stem with a ring at its foot, on the right
+U+0EC1 | ແ | letter | bottom left/middle, bottom right | normal | no | 2 | two vowel sign e side by side
+U+0EC2 | ໂ | letter | bottom middle/right | tall | no | 1 | a tall stem with a ring at its foot; at the top it steps left under a roof with a flick
+U+0EC3 | ໃ | letter | bottom middle/right | tall | no | 1 | a tall stem with a ring at its foot; the top curls round to the left into an open hook
+U+0EC4 | ໄ | letter | bottom middle/right | tall | no | 1 | a stem with a ring at its foot; a short stroke rises from its top to the left
+U+0EC6 | ໆ | letter | middle/top left | normal | yes | 1 | a ring under a notched roof, and a right stem that drops below the line and turns left
+U+0EC8 | ◌່ | above | 0 | small | no | 1 | a short upright stroke
+U+0EC9 | ◌້ | above | 1 | small | no | 1 | a small ring with a base and a tail sweeping up to the right
+U+0ECA | ◌໊ | above | 1 | small | no | 1 | a ring under a notched roof, and a tail up to the right
+U+0ECB | ◌໋ | above | 0 | small | no | 1 | a small plus sign
+U+0ECC | ◌໌ | above | 1 | small | no | 1 | a small ring with a tail rising to the right
+U+0ECD | ◌ໍ | above | 1 | small | no | 1 | a small ring
+U+0ECE | ◌໎ | above | 0 | small | no | 1 | a small reversed 3
+U+0ED0 | ໐ | letter | middle middle | normal | no | 1 | a plain ring as tall as a letter
+U+0ED1 | ໑ | letter | middle middle | normal | no | 1 | a spiral that starts from a ring in the middle and ends at the foot
+U+0ED2 | ໒ | letter | middle/bottom middle/right | normal/tall | no | 1 | a tail at the top right, a round left side and base, ending in a ring at the right
+U+0ED3 | ໓ | letter | bottom left, top middle? | normal/tall | no | 1 | a slanting roof over a cup, with a ring at the bottom left
+U+0ED4 | ໔ | letter | middle right/middle | normal/tall | no | 1 | a tail at the top right, a round left side, and a ring at the right waist above a flick at the foot
+U+0ED5 | ໕ | letter | top/over middle/left, middle right/middle | normal/tall | no | 1 | Lao four with a second ring on its roof
+U+0ED6 | ໖ | letter | middle left, top middle?, bottom middle? | normal/tall | no | 1 | a slanting roof over a cup with a small peak in its base, and a ring at the left
+U+0ED7 | ໗ | letter | top left, bottom left | normal | yes | 1 | ko with a right stem that drops below the line
+U+0ED8 | ໘ | letter | middle/bottom left, under middle/right, under/bottom left/middle? | normal | yes | 1 | a notched arch with a ring at the left, turning below the line into a loop with a ring
+U+0ED9 | ໙ | letter | bottom left | normal | no | 1 | a narrow arch with a ring at its left foot, joined to a cup and a straight right stem
+U+0EDC | ໜ | letter | top left, top middle, bottom middle? | normal | no | 1 | ho sung and no joined into one letter
+U+0EDD | ໝ | letter | top left, top middle, bottom middle | normal | no | 1 | ho sung and mo joined into one letter
+U+0EDE | ໞ | letter | top left, bottom left, middle middle, middle/bottom right? | normal | no | 1 | ko crossed at the right stem by a small ring with a tail
+U+0EDF | ໟ | letter | top left, middle middle, middle left?, middle/bottom right? | normal | no | 1 | nyo crossed at the right stem by a small ring with a tail

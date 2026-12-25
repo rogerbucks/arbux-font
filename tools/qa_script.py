@@ -36,7 +36,25 @@ def lookalikes(c):
 
 KSET = set(KS)
 JOINED = (".init", ".medi", ".linit", ".lmedi")            # letter forms that join the next letter
-SCRIPTS = {"arabic": dict(
+LAO = [chr(u) for u in (*range(0xE81, 0xEAF), 0xEB0, 0xEB2, 0xEBD, *range(0xEC0, 0xEC5), 0xEDC, 0xEDD) if ud.category(chr(u)) != "Cn"]
+MARKS_TH = "ัิีึืฺุู็่้๊๋์ํ๎ำ"
+THAI = [chr(u) for u in (*range(0xE01, 0xE31), 0xE32, *range(0xE40, 0xE46))]
+SCRIPTS = {"lao": dict(
+    code="Laoo", ocr="lao", letters=[c for c in LAO if c not in "ຆຉຌຎຏຐຑຒຓຘຠຨຩຬ"], words="/usr/share/hunspell/lo_LA.dic", ref="ບ", joined=False,      # the letters for Pali and Sanskrit, new in 2019, are in few fonts
+    bases=[c for c in LAO if ud.name(c).startswith("LAO LETTER") or c in "ໜໝ"],
+    trusted=[FREE + f for f in ("noto/NotoLoopedLao-Regular.ttf", "lao/Phetsarath_OT.ttf", "noto/NotoSansLao-Regular.ttf", "noto/NotoSerifLao-Regular.ttf")],
+    marks=[*"ັິີຶື຺ຸູົຼ່້໊໋໌ໍ໎ຳ", *(v + t for v in "ັິີຶືົ" for t in "່້໊໋"), *(v + t for v in "ຸູ" for t in "່້໊໋"), "ຼົ", "ຼີ", "ຼື່", "ຼັ້", "່ຳ", "້ຳ"], room=(-600, 1400),
+    # The start of the Universal Declaration of Human Rights, and words with every kind of stack
+    pointed="ມະນຸດທຸກຄົນເກີດມາມີກຽດສັກສີ ສິດທິ ເສລີພາບ ແລະຄວາມສະເໝີພາບເທົ່າທຽມກັນ ທຸກໆຄົນມີເຫດຜົນແລະຄວາມຄິດຄວາມເຫັນສ່ວນຕົວ "
+            "ນ້ຳ ຫຼື ຫຼັງ ຫຼິ້ນ ໜຶ່ງ ໝູ່ ຢູ່ ຝົນ ປີ້ ຟ້າ ເຟີ້ ໃຫຍ່ ໄກ່ ໂຮງຮຽນ ເຮືອ ເບຍ ເຢັນ ປື້ມ ໐໑໒໓໔໕໖໗໘໙ ໆ ຯ"),
+    "thai": dict(
+    code="Thai", ocr="tha", letters=THAI, words="/usr/share/hunspell/th_TH.dic", ref="บ", joined=False, bases=THAI[:46],
+    trusted=[FREE + f for f in ("noto/NotoLoopedThai-Regular.ttf", "tlwg/Loma.ttf", "tlwg/Garuda.ttf", "tlwg/Norasi.ttf", "tlwg/Laksaman.ttf")],
+    marks=[*MARKS_TH, *(v + t for v in "ัิีึื" for t in "่้๊๋"), *(v + t for v in "ุู" for t in "่้๊๋"), "ิ์", "ุ์", "่ำ", "้ำ"], room=(-600, 1400),
+    # The start of the Universal Declaration of Human Rights, and words with every kind of stack
+    pointed="มนุษย์ทั้งหลายเกิดมามีอิสระและเสมอภาคกันในเกียรติศักดิ์และสิทธิ ต่างมีเหตุผลและมโนธรรม และควรปฏิบัติต่อกันด้วยเจตนารมณ์แห่งภราดรภาพ "
+            "ฟ้าผ่า ฝั่ง ปู่ ปี่ ป้า ที่ ซึ้ง ญี่ปุ่น ฐานุ กฎุมพี น้ำ ย่ำ ฟื้น เกี๊ยะ ก๋วยเตี๋ยว เปิ้ล ฤๅษี ใหญ่ ไม้ ก็ เป็น ๑๒๓๔๕๖๗๘๙๐ ๆ ฯ"),
+    "arabic": dict(
     code="Arab", ocr="ara", letters=[chr(u) for u in (*range(0x621, 0x63B), *range(0x641, 0x64B))], words="tesseract:ara", ref="ب",
     trusted=[FREE + f for f in ("noto/NotoSansArabic-Regular.ttf", "vazirmatn/Vazirmatn-Regular.ttf", "noto/NotoKufiArabic-Regular.ttf", "noto/NotoNaskhArabic-Regular.ttf", "dejavu/DejaVuSans.ttf")],
     marks=[*range(0x64B, 0x653), 0x670], room=(-740, 1375),                 # the line of Noto Sans Arabic
@@ -108,7 +126,7 @@ def complete(cfg, path):
 
 
 def word_list(cfg, n):
-    good = set(cfg["letters"])
+    good = set(cfg["letters"]) | set("".join(cfg["marks"]) if cfg.get("joined") is False else "")
     if cfg["words"].startswith("aspell:"):
         text = subprocess.run(["aspell", "-d", cfg["words"][7:], "--encoding=utf-8", "dump", "master"], capture_output=True).stdout.decode("utf8", "ignore")
     elif cfg["words"].startswith("tesseract:"):       # no Georgian spelling list is packaged; every font reads the same words, so the comparison is fair
@@ -160,7 +178,8 @@ def ocr(cfg, face, words, px, zoom):
         im.save(f.name, skia.kPNG)
         t = subprocess.run(["tesseract", f.name, "-", "-l", cfg["ocr"], "--psm", "7" if alone else "6", "--dpi", "300"], capture_output=True, text=True, env={**os.environ, "OMP_THREAD_LIMIT": "1"}).stdout
     got = [" ".join(l.split()) for l in t.splitlines() if l.strip()]
-    keep = lambda t: "".join(ch for ch in t if ch in cfg["letters"])
+    good = set(cfg["letters"]) | set("".join(cfg["marks"]) if cfg.get("joined") is False else "")
+    keep = lambda t: "".join(ch for ch in t.replace("\u0E33", "\u0E4D\u0E32").replace("\u0EB3", "\u0ECD\u0EB2").replace("ໜ", "ຫນ").replace("ໝ", "ຫມ") if ch in good)
     bad = []
     if len(got) == len(lines):
         for a, b in zip(lines, got):
@@ -268,6 +287,14 @@ def shapes(cfg, path):
     return len(odd) > np.median(usual)
 
 
+def simple(p):
+    """The shape without overlaps, or as it is where Skia gives up."""
+    try:
+        return skia.Simplify(p) or p
+    except RuntimeError:
+        return p
+
+
 def min_gap(a, b, step=4):
     """Smallest distance between two shapes, in font units (measured on a grid of `step`)."""
     r, q = a.computeTightBounds(), b.computeTightBounds()
@@ -313,7 +340,8 @@ def real_text(cfg, path, n):
     combos += ["ך" + d + v for d in ("", "\u05BC") for v in "\u05B0\u05B8" if heb]
     pairs = [a + b for a in L for b in L if not (a.islower() and b.isupper())]
     combos += ["ש" + d + chr(v) for d in "\u05C1\u05C2" for v in pts if heb]
-    combos += [f.format(l) + chr(v) + e for l in cfg["letters"] for v in cfg.get("marks", ()) for f, e in (("{}", ""), ("ب{}", ""), ("ب{}", "ب"), ("{}", "ب"))]      # each letter in each form, with each mark
+    forms = (("{}", ""),) if cfg.get("joined") is False else (("{}", ""), ("ب{}", ""), ("ب{}", "ب"), ("{}", "ب"))
+    combos += [f.format(l) + (v if isinstance(v, str) else chr(v)) + e for l in cfg.get("bases", cfg["letters"]) for v in cfg.get("marks", ()) for f, e in forms]      # each letter in each form, with each mark
     words = cfg["pointed"].split() + word_list(cfg, n) + combos + pairs
     near = set(pairs); low, high = cfg.get("room", (-400, 1200))
     for w, o in ((200, 16), (400, 16), (400, 5), (800, 16), (800, 5)):
@@ -328,7 +356,7 @@ def real_text(cfg, path, n):
             ink = []
             for g, _, x, y in run:
                 m = skia.Matrix(); m.setTranslate(x, y); p = skia.Path(f.path(g)); p.transform(m)
-                ink.append((f.names[g] in marks, skia.Simplify(p) or p, g))
+                ink.append((f.names[g] in marks, simple(p), g))
             solid = [i for i, x in enumerate(ink) if not x[0]]; joins = {(i, j) for i, j in zip(solid, solid[1:]) if f.names[ink[j][2]].endswith(JOINED)}      # these two are one stroke
             if t in near and not joins:                           # two letters: their ink must stay clearly apart
                 gap = min_gap(ink[0][1], ink[1][1])

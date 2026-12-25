@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Faults that only show when a letter is zoomed far in. The other checks work at reading size and miss them.
+  dent    a small step in the outline where two strokes should run on into each other
+  ring    a stroke that pokes into the hole of a ring (scripts whose rings are drawn with tools/loops.py)
+Usage: python3 tools/qa_zoom.py <script> [picture.png]      exit 1 when anything is found that KNOWN doesn't list
+"""
+import importlib, math, sys
+import skia
+from fontTools.pens.basePen import BasePen
+import build_script as b
+import varstroke as vs
+
+WEIGHTS = ((400, 16), (800, 16), (800, 72), (200, 16))
+SHARP = 8           # units: a corner turns within this length
+DENT = (14, 58)     # degrees: how far a dent turns inwards. Real branches turn further
+NEAR = 46           # units: a dent has an outward turn this close to it
+DEEP = 3            # units: shallower ones can't be seen
+OUT = 24            # degrees: how far that outward turn goes
+KNOWN = {           # script: letters looked at zoomed in and accepted, with the reason
+    "thai": {"uni0E0E": "where the tail leaves the stem in light", "uni0E5B": "where the curl leaves its ring", "uni0E36": "a ring on a dome"},
+    "lao": {"uni0E86": "the inside of the notch in bold", "uni0E8C": "the same", "uni0E91": "the same", "uni0EA0": "the inside of the hook in bold"},
+}
+
+
+def flat(pp, step=2.0):
+    """Every contour as points `step` units apart."""
+    path = skia.Path()
+
+    class Pen(BasePen):
+        def _moveTo(self, a): path.moveTo(*a)
+        def _lineTo(self, a): path.lineTo(*a)
+        def _curveToOne(self, a, c, d): path.cubicTo(*a, *c, *d)
+        def _qCurveToOne(self, a, d): path.quadTo(*a, *d)
+        def _closePath(self): path.close()
+    pp.draw(Pen(None)); m = skia.PathMeasure(path, True, 4.0); out = []
+    while True:
+        n = int(m.getLength() / step)
+        if n > 8:
+            out.append([(q.x(), q.y()) for q in (m.getPosTan(i * m.getLength() / n)[0] for i in range(n))])
+        if not m.nextContour():
+            return path, out
+
+
+def dents(pts, step=2.0):
+    """Points where the outline turns sharply inwards by a little, right beside an outward turn. Contours run with ink on their left or right:
+    the caller has made every outer contour anticlockwise."""
+    n = len(pts); s = int(SHARP / step); near = int(NEAR / step); found = []
+    way = [math.atan2(pts[(i + 1) % n][1] - pts[i][1], pts[(i + 1) % n][0] - pts[i][0]) for i in range(n)]
+    turn = [math.degrees(math.remainder(way[(i + 1) % n] - way[i], 2 * math.pi)) for i in range(n)]
+    total = [sum(turn[(i + j) % n] for j in range(s)) for i in range(n)]
+    for i in range(n):
+        t = -total[i]
+        if DENT[0] < t < DENT[1] and all(-total[(i + j) % n] <= t for j in range(-s, s + 1)):
+            best = max(sum(turn[(i + d * j) % n] for j in range(s, m)) for d in (1, -1) for m in range(s + 1, near)) if n > 2 * near else 0
+            (x, y), (ax, ay), (bx, by) = (pts[(i + s // 2 + d) % n] for d in (0, -s * 2, s * 2))
+            deep = abs((bx - ax) * (ay - y) - (ax - x) * (by - ay)) / (math.hypot(bx - ax, by - ay) or 1)
+            if best > OUT and deep > DEEP:
+                found.append((pts[(i + s // 2) % n], round(t)))
+    return found
+
+
+def letter(mod, n, wght, opsz):
+    """(faults, path) of one letter or sign."""
+    p = b.params(wght, opsz); st = mod.LETTERS[n][1](p)[0] if n in mod.LETTERS else mod.MARKS[n][2](p)
+    pp = vs.union(b.outline(mod, n, st, p, wght, opsz)); path, cs = flat(pp); out = []
+    for c in cs:
+        # ink lies on the left of every contour when outer ones run anticlockwise and holes clockwise
+        area = sum(a[0] * z[1] - z[0] * a[1] for a, z in zip(c, c[1:] + c[:1])) / 2
+        x, y = c[0]; hole = sum(1 for o in cs if o is not c and _inside(x, y, o)) % 2
+        c = c if (area > 0) != bool(hole) else c[::-1]
+        out += [("dent", q, t) for q, t in dents(c)]
+    for r in st:
+        if hasattr(r, "ring"):
+            cx, cy, ro, lw = r.ring; hr = ro - lw
+            bad = sum(path.contains(cx + hr * f * math.cos(a / 18 * math.pi), cy + hr * f * math.sin(a / 18 * math.pi)) for a in range(36) for f in (0.5, 0.86))
+            if bad:
+                out.append(("ring", (cx, cy), bad))
+    return out, path
+
+
+def _inside(x, y, c):
+    r = False
+    for (x0, y0), (x1, y1) in zip(c, c[1:] + c[:1]):
+        if (y0 > y) != (y1 > y) and x < (x1 - x0) * (y - y0) / (y1 - y0) + x0:
+            r = not r
+    return r
+
+
+def main(script, picture=None):
+    mod = importlib.import_module(f"script_{script}"); known = KNOWN.get(script, {}); rows = []
+    code = {n: v[0] for n, v in {**mod.LETTERS, **mod.MARKS}.items()}
+    for n in code:
+        for w, o in WEIGHTS:
+            bad, path = letter(mod, n, w, o)
+            if bad:
+                rows.append((n, w, o, bad, path))
+    new = [r for r in rows if r[0] not in known]
+    for n in dict.fromkeys(r[0] for r in new):
+        print(f"{n} {chr(code[n]) if code[n] else ''}  " + "  ".join(f"{w}/{o}: " + ", ".join(f"{k} {t} at {q[0]:.0f},{q[1]:.0f}" for k, q, t in bad[:3]) for m, w, o, bad, _ in new if m == n))
+    if picture and new:
+        seen = {}
+        for r in new:
+            if r[0] not in seen or len(r[3]) > len(seen[r[0]][3]):
+                seen[r[0]] = r
+        cell = 260; cols = 8; k = 0.21; s = skia.Surface(cell * cols, cell * -(-len(seen) // cols)); c = s.getCanvas(); c.clear(skia.ColorWHITE)
+        for i, (n, w, o, bad, path) in enumerate(seen.values()):
+            c.save(); c.translate(i % cols * cell + 60, i // cols * cell + 200); c.scale(k, -k); c.drawPath(path, skia.Paint(AntiAlias=True))
+            for kind, q, _ in bad:
+                c.drawCircle(*q, 42, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=9, Color=0xffe02020 if kind == "dent" else 0xff2060e0))
+            c.restore()
+        s.makeImageSnapshot().save(picture, skia.kPNG)
+    letters = len({r[0] for r in new}); print(f"{script}: {len(code)} drawings, {letters} with a fault when zoomed in, {len(known)} accepted")
+    return 1 if letters else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(*sys.argv[1:3]))
