@@ -12,6 +12,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, SourceDescriptor, InstanceDescriptor
 from fontTools import varLib
+from fontTools.ttLib import TTFont
 import build_var as bv
 import varstroke as vs
 from build_weights_demo import AIRYK
@@ -19,7 +20,7 @@ from glyphs import P
 from spacing import optical_sidebearings, auto_kern
 
 OUT = f"{bv.ROOT}/build/scripts"
-TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor"}
+TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang"}
 RTL = {"hebrew"}
 SPACE = 0.92               # word space in n-widths, as in Arbux Sans
 
@@ -38,6 +39,8 @@ def outline(mod, name, st, p, wght, opsz):
 
 def reference(mod, wght):
     """Spacing and kerning at the Text size: {letter: (advance, left side, ink width)}, {(left, right): kern}."""
+    if hasattr(mod, "advance"):                             # a script on a square grid: fixed widths, no kerning
+        return None, {}
     p = params(wght, 16); T = mod.height(p); met, shapes = {}, {}
     for n, (u, fn) in mod.LETTERS.items():
         if n in mod.COMPOSED:
@@ -87,7 +90,7 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
     for x0, y0, x1, y1 in [(50, 0, 450, 700), (100, 50, 400, 650)]:
         nd.moveTo((x0, y0)); nd.lineTo((x0, y1)); nd.lineTo((x1, y1)); nd.lineTo((x1, y0)); nd.closePath()
     glyphs[".notdef"] = nd.glyph(); metrics[".notdef"] = (500, 50)
-    glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (int(params(wght, 16).nw * SPACE) - adv_tight, 0)
+    glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (int(params(wght, 16).nw * SPACE) - adv_tight if met else 300, 0)
     raw[(wght, opsz)] = {}
 
     def add(n, st, dx, adv):
@@ -97,6 +100,11 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
 
     for n in sorted(mod.LETTERS, key=lambda n: n in mod.COMPOSED):
         u, fn = mod.LETTERS[n]; st, given = fn(p)
+        if met is None:
+            add(n, st, 0, mod.advance(n))
+            if u is not None:                               # parts of a syllable have no code of their own
+                cmap[u] = n
+            continue
         base = mod.COMPOSED.get(n, n); adv, lsb, w = met[base]
         if n == base:
             x0, _, x1, _ = vs.bounds(outline(mod, n, st, p, wght, opsz))
@@ -123,11 +131,12 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
     fea = f"languagesystem DFLT dflt;\nlanguagesystem {TAGS[script]} dflt;\n" + getattr(mod, "FEATURES", "")
     if mod.MARKS:
         fea += "table GDEF { GlyphClassDef [%s], , [%s], ; } GDEF;\n" % (" ".join(sorted(mod.LETTERS)), " ".join(sorted(mod.MARKS)))
-    fea += "feature kern {\n lookup KERN {\n  lookupflag IgnoreMarks;\n"
+    if pairs:
+        fea += "feature kern {\n lookup KERN {\n  lookupflag IgnoreMarks;\n"
     for l, r in pairs:                                      # right to left: the letter read first stands on the right
         v = kerns.get((l, r), 0)
         fea += f"  pos {r} {l} <{v} 0 {v} 0>;\n" if script in RTL else f"  pos {l} {r} {v};\n"
-    fea += " } KERN;\n} kern;\n" + mark_code(mod, at, box, p)
+    fea += (" } KERN;\n} kern;\n" if pairs else "") + mark_code(mod, at, box, p)
     addOpenTypeFeaturesFromString(fb.font, fea); fb.setupHead(unitsPerEm=1000)
     path = f"{OUT}/masters/{script}-wght{wght}-opsz{opsz}.ttf"
     os.makedirs(os.path.dirname(path), exist_ok=True); fb.save(path)
@@ -158,6 +167,8 @@ def main(script):
     os.makedirs(f"{OUT}/unslimmed", exist_ok=True)
     un = f"{OUT}/unslimmed/{os.path.basename(base)}.ttf"; vf.save(un)
     size, info = slim.slim(un, raw, f"{OUT}/masters/{script}-wght%d-opsz%d.ttf", base + ".woff2", base + ".ttf")
+    if hasattr(mod, "finish"):
+        size = mod.finish(base + ".ttf", base + ".woff2"); vf = TTFont(base + ".ttf")
     print(f"{family(script)}: {len(vf.getBestCmap())} characters, {len(pairs)} kerning pairs, WOFF2 {size / 1024:.1f} KB", info)
     return base + ".ttf"
 

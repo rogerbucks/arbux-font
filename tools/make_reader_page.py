@@ -10,6 +10,7 @@ GENESIS = "בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָ�
 RIGHTS = "כל בני האדם נולדו בני חורין ושווים בערכם ובזכויותיהם. כולם חוננו בתבונה ובמצפון, לפיכך חובה עליהם לנהוג איש ברעהו ברוח של אחווה."
 HY = "Բոլոր մարդիկ ծնվում են ազատ ու հավասար իրենց արժանապատվությամբ ու իրավունքներով։ Նրանք ունեն բանականություն ու խիղճ և միմյանց պետք է եղբայրաբար վերաբերվեն։"
 KA = "ყველა ადამიანი იბადება თავისუფალი და თანასწორი თავისი ღირსებითა და უფლებებით. მათ მინიჭებული აქვთ გონება და სინდისი და ერთმანეთის მიმართ უნდა იქცეოდნენ ძმობის სულისკვეთებით."
+KO = "모든 인간은 태어날 때부터 자유로우며 그 존엄과 권리에 있어 동등하다. 인간은 천부적으로 이성과 양심을 부여받았으며 서로 형제애의 정신으로 행동하여야 한다."
 SHAPE = "Is each letter the right shape? Does any look odd, childish or foreign?"
 BOLD = "Same question. Look for gaps that close up."
 ALIKE = "Tap a group if you had to look twice."
@@ -51,6 +52,18 @@ SCRIPTS = {"hebrew": dict(
         ("heading", "A heading in Mtavruli", UNEVEN, "points", ["".join(chr(ord(c) + 0xBC0) for c in w) for w in "საქართველოს დედაქალაქი თბილისი".split()]),
         ("mixed", "Beside English and numbers", "Does the Georgian look the same size and weight as the English?", "text", ["გამარჯობა", "Hello", "თბილისი", "Tbilisi", "2026", "წიგნი", "Book", "წყალი", "Water"]),
         ("old", "Church alphabets (only if you read them)", "Asomtavruli capitals first, then Nuskhuri.", "mid", span(0x10A0, 0x10C5) + span(0x2D00, 0x2D25)),
+    ]),
+    "korean": dict(name="Korean", lang="ko", dir="ltr", own="이상해 보이는 글자나 단어를 눌러 주세요.", version="1", parts=[
+        ("letters", "The basic letters", SHAPE, "big", list("ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣㅐㅔ")),
+        ("open", "Syllables without a bottom letter", "Is each letter the right size and in the right place in its square?", "big", list("가나다라마바사아자차카타파하고노도로모보소오조초코토포호구누두루무부수우주추쿠투푸후거너더러머버서어저처커터퍼허과외위의")),
+        ("closed", "Syllables with a bottom letter", "Same question.", "big", list("한글강산물꽃집밥국말눈손발봄김박정최윤권원웃흥혁현옷빵땅")),
+        ("crowded", "Crowded syllables", "Is any one hard to make out?", "big", list("뷁꿻뚫읽값없앉많삶밟훑읊잃닭흙쌓뺐쨌꽤뛰쐐홱퀭훼봬")),
+        ("bold", "In bold", BOLD, "big bold", list("한글강산물꽃집밥국말훈민정음읽값없많를빨쨌뛰")),
+        ("alike", "Syllables that are easy to mix up", ALIKE, "mid", ["골 글 굴", "돌 들 둘", "교 고", "폐 페", "개 게", "애 에", "푹 폭", "응 용 융", "홍 흥", "쯤 픔", "찔 필", "울 을", "훈 흔", "댁 덱"]),
+        ("text", "Normal reading size", UNEVEN, "text", KO.split()),
+        ("small", "Small text", "Tap any word that is hard to read.", "small", KO.split()),
+        ("mixed", "Beside English and numbers", "Does the Korean look the same size and weight as the English?", "text", ["안녕하세요", "Hello", "서울", "Seoul", "2026", "책", "Book", "물", "Water"]),
+        ("old", "Old letters (only if you know them)", "Letters from before modern spelling.", "mid", list("ㆍㅿㆁㆆㅸㅹㆄㅱㆅㅥㅦㅴㅵ")),
     ])}
 
 PAGE = r"""<!DOCTYPE html>
