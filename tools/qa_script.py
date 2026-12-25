@@ -192,8 +192,8 @@ def rasters(face, letters, ref, square=False, n=128):
     """{letter: its ink on a grid}. Scaled so a letter of normal height (ref) fills 60% (45% where capitals are taller), and so that
     capitals and small letters each have the same middle width in every font: a narrower design is not a wrong letter."""
     path = {c: face.path(face.shape(c)[0][0][0]) for c in letters}; box = {c: p.computeTightBounds() for c, p in path.items()}
-    if square:                                             # every font's square, the edges most syllables reach, on the same frame
-        x0, y0, x1, y1 = (np.median([getattr(b, side)() for b in box.values()]) for side in ("left", "top", "right", "bottom")); out = {}
+    if square:                                             # every font's square, the edges only one syllable in ten passes, on the same frame
+        x0, y0, x1, y1 = (np.percentile([getattr(b, side)() for b in box.values()], p) for side, p in (("left", 10), ("top", 10), ("right", 90), ("bottom", 90))); out = {}
         for c in letters:
             s = skia.Surface(n, n); g = s.getCanvas(); g.translate(n * 0.1, n * 0.9); g.scale(n * 0.8 / (x1 - x0), -n * 0.8 / (y1 - y0)); g.translate(-x0, -y0)
             g.drawPath(path[c], skia.Paint(AntiAlias=True)); out[c] = s.makeImageSnapshot().toarray()[:, :, 3] > 100

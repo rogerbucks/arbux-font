@@ -7,6 +7,7 @@ together from those parts (finish()), so they cost almost nothing in file size a
 Boxes are the ink's outer edge, so a heavier weight grows inwards and every syllable keeps its size.
 """
 import math
+from korean_fit import FIT
 from skeleton import S, Dot, ring
 from fontTools import unicodedata as ud
 
@@ -131,25 +132,43 @@ FTOP = (None, 212, 256)            # top of the bottom letter beside an upright 
 FLOW = (None, 218, 258)            # and under a level one
 STEM = (BOT, 250, 292)             # foot of an upright vowel
 KIND = dict(zip(VOWEL, ["a", "ae", "a", "ae", "eo", "e", "eo", "e", "o", "wa", "wae", "oe", "o", "u", "wo", "we", "wi", "u", "eu", "ui", "i"]))
-WIDE = {"a": (85, 534), "i": (111, 563), "eo": (80, 539), "ae": (92, 469), "e": (80, 474), "o": (137, 771), "u": (144, 772), "eu": (154, 758), "wa": (82, 575), "wae": (73, 508), "oe": (110, 591), "wo": (135, 589), "we": (89, 509), "wi": (121, 564), "ui": (100, 605)}      # first letter, sideways
-FOOT = {"o": (374, 486, 503), "u": (406, 466, 484), "eu": (311, 410, 437), "ui": (346, 416, 447), "wa": (378, 443, 480), "wae": (388, 460, 502), "oe": (388, 480, 473), "wo": (388, 483, 506), "we": (410, 488, 506), "wi": (400, 469, 480)}
-SOLE = {"a": (148, 330, 367), "eo": (161, 321, 357), "ae": (137, 328, 355), "e": (119, 306, 336), "i": (140, 313, 374)}      # foot of a first letter beside an upright vowel
+WIDE = {"a": (88, 528), "i": (108, 534), "eo": (80, 533), "ae": (89, 466), "e": (80, 474), "o": (146, 762), "u": (156, 766), "eu": (154, 752), "wa": (94, 563), "wae": (88, 502), "oe": (119, 597), "wo": (129, 589), "we": (95, 506), "wi": (127, 570), "ui": (115, 608)}      # first letter, sideways
+FOOT = {"o": (368, 477, 509), "u": (406, 463, 478), "eu": (293, 416, 443), "ui": (346, 422, 450), "wa": (378, 443, 480), "wae": (379, 460, 502), "oe": (382, 480, 473), "wo": (388, 486, 506), "we": (416, 485, 500), "wi": (394, 469, 486)}
+SOLE = {"a": (154, 336, 370), "eo": (158, 318, 357), "ae": (149, 328, 349), "e": (119, 306, 330), "i": (146, 325, 374)}      # foot of a first letter beside an upright vowel
 # vowels, as centre lines. Tuples of three are for no, a light or a crowded bottom letter
-MID = {"a": (408, 496, 546), "eo": (434, 522, 537), "ae": (410, 529, 544), "e": (429, 508, 552), "i": (408, 505, 530)}      # height of the short bars on an upright vowel
-STEMS = {"a": [699], "i": [778], "eo": [774], "ae": [581, 776], "e": [619, 786], "wa": [708], "wae": [600, 797], "oe": [762], "wi": [753], "ui": [752], "wo": [767], "we": [614, 787]}
-ARM = {"eo": 581, "e": 507, "wo": 506, "we": 437}      # where a bar pointing left starts
-BAR = {"o": (70, 316, 354), "u": (258, 373, 408), "eu": (78, 334, 366), "ui": (173, 341, 369), "wi": (284, 378, 406), "wa": (152, 320, 356), "wae": (131, 317, 356), "oe": (168, 322, 349), "wo": (302, 401, 424), "we": (309, 392, 412)}      # height of the level stroke
-END = {"o": 866, "u": 866, "eu": 866, "wa": 682, "wae": 594, "oe": 714, "wo": 653, "we": 513, "wi": 618, "ui": 734}      # right end of the level stroke
-POST = {"wa": 323, "wae": 266, "oe": 378, "wo": 353, "we": 305, "wi": 385}      # the short upright on it
-SIDE = {"wa": (388, 466, 504), "wae": (384, 497, 575), "wo": (156, 318, 349), "we": (195, 318, 356)}      # height of the second vowel's bar
-TIP = {"o": (332, 453, 457), "wa": (334, 403, 437), "wae": (354, 407, 462), "oe": (344, 437, 434)}      # top of the short upright on ㅗ
-TWIN = {"a": (128, 92, 90), "eo": (110, 91, 70), "ae": (112, 70, 88), "e": (128, 98, 70)}      # half the distance between two short bars
+MID = {"a": (414, 508, 546), "eo": (437, 522, 543), "ae": (410, 529, 544), "e": (429, 496, 552), "i": (408, 505, 530)}      # height of the short bars on an upright vowel
+STEMS = {"a": [693], "i": [750], "eo": [762], "ae": [575, 764], "e": [613, 780], "wa": [702], "wae": [600, 779], "oe": [750], "wi": [741], "ui": [746], "wo": [752], "we": [611, 778]}
+ARM = {"eo": 575, "e": 507, "wo": 506, "we": 437}      # where a bar pointing left starts
+BAR = {"o": (70, 316, 354), "u": (264, 379, 402), "eu": (78, 340, 366), "ui": (173, 335, 369), "wi": (284, 378, 406), "wa": (152, 326, 356), "wae": (137, 314, 356), "oe": (162, 322, 352), "wo": (296, 401, 418), "we": (306, 392, 412)}      # height of the level stroke
+END = {"o": 866, "u": 866, "eu": 866, "wa": 682, "wae": 594, "oe": 714, "wo": 653, "we": 519, "wi": 609, "ui": 734}      # right end of the level stroke
+POST = {"wa": 329, "wae": 272, "oe": 366, "wo": 353, "we": 311, "wi": 385}      # the short upright on it
+SIDE = {"wa": (388, 466, 504), "wae": (384, 497, 575), "wo": (156, 324, 352), "we": (195, 324, 356)}      # height of the second vowel's bar
+TIP = {"o": (326, 441, 460), "wa": (334, 403, 437), "wae": (342, 401, 462), "oe": (338, 437, 434)}      # top of the short upright on ㅗ
+TWIN = {"a": (128, 92, 90), "eo": (110, 85, 76), "ae": (112, 70, 88), "e": (128, 98, 70)}      # half the distance between two short bars
 
 
-def down(j, f): return 0 if not j or j not in DEEP else (24, 24, 24)[f] if j == "ㅎ" else (0, 30, 22)[f]
+HIGH = "ㅎㅊ"                       # first letters stacked three high: a level vowel below them moves down most
+DROP = {"o": (24, 24, 24), "u": (24, 56, 44), "eu": (24, 40, 32), "wo": (24, 50, 36), "we": (24, 50, 36), "wi": (24, 50, 36)}
 
 
-def initial_box(kind, f, j=""):
+def down(j, k, f):
+    """How far a level vowel k moves down below the first letter j."""
+    return DROP.get(k, DROP["o"])[f] if j in HIGH else (0, 30, 22)[f] if j in DEEP else 0
+
+
+GROUP = {"a": "tall", "i": "tall", "eo": "tall", "ae": "narrow", "e": "narrow", "o": "o", "u": "level", "eu": "level"}      # the rest: corner
+
+
+def fit(j, k, f):
+    """Small corrections of a first letter's box (left, foot, right, top), measured letter by letter."""
+    return FIT.get(f"{j}{GROUP.get(k, 'corner')}{f}", (0, 0, 0, 0))
+
+
+def initial_box(kind, f, j):
+    return tuple(a + b for a, b in zip(square(kind, f, j), fit(j, kind, f)))
+
+
+def square(kind, f, j):
     x0, x1 = WIDE[kind]
     if j in PAIR and kind in UPRIGHT:
         x0, x1 = x0 - 12, x1 + (0 if kind in ("ae", "e") else 14) + (6 if j in "ㅆㅉ" else 0)
@@ -157,8 +176,8 @@ def initial_box(kind, f, j=""):
         x0, x1 = x0 + 4, x1 - 16
     tall = 24 if j in "ㅎㅊ" and j else 0                  # their short top stroke stands above the other letters
     if kind in FOOT:
-        return x0, FOOT[kind][f] - down(j, f), x1, (770 if not f else 785) + tall - (0 if f else 4)
-    return x0, SOLE[kind][f] - down(j, f) * 0.4 - (16 if j == "ㅎ" else 0), x1, (715, 762, 768)[f] + (down(j, f) * 0.4 if not tall else tall)
+        return x0, FOOT[kind][f] - down(j, kind, f), x1, (770 if not f else 785) + tall - (0 if f else 4)
+    return x0, SOLE[kind][f] - down(j, "o", f) * 0.4 - (16 if j == "ㅎ" else 0), x1, (715, 762, 768)[f] + (down(j, "o", f) * 0.4 if not tall else tall)
 
 
 def upright(P, xs, f, sw, arms=(), y=None):
@@ -218,7 +237,7 @@ UPRIGHT = ("a", "i", "eo", "ae", "e")
 def weight_class(t): return 0 if not t else 2 if t in CROWDED else 1
 
 
-UNDER = [(158, 752), (158, 824), (138, 790)]               # bottom letter, sideways: under a level vowel, an upright one, one with a bar to the right
+UNDER = [(158, 752), (186, 800), (168, 776)]               # bottom letter, sideways: under a level vowel, an upright one, one with a bar to the right
 
 
 def under(k): return 0 if k in ("o", "u", "eu") else 2 if k in ("a", "wa") else 1
@@ -239,9 +258,9 @@ for _n, _v in enumerate(VOWEL):
     for _f in range(3):
         part(f"kV{_n}.{_f}", lambda P, v=_v, f=_f: vowel(P, v, f))
         if KIND[_v] not in UPRIGHT:
-            part(f"kV{_n}.{_f}h", lambda P, v=_v, f=_f: vowel(P, v, f, down("ㅎ", f)))
+            part(f"kV{_n}.{_f}h", lambda P, v=_v, f=_f: vowel(P, v, f, down("ㅎ", KIND[v], f)))
             if _f:
-                part(f"kV{_n}.{_f}low", lambda P, v=_v, f=_f: vowel(P, v, f, down("ㅌ", f)))
+                part(f"kV{_n}.{_f}low", lambda P, v=_v, f=_f: vowel(P, v, f, down("ㅌ", KIND[v], f)))
 for _n, _t in enumerate(FINAL[1:], 1):
     for _u in range(3):
         part(f"kF{_n}.{_u}", lambda P, t=_t, u=_u: cons(P, t, final_box(t, u)))
@@ -250,7 +269,7 @@ for _n, _t in enumerate(FINAL[1:], 1):
 def pieces(cp):
     """The parts of a syllable."""
     s = cp - 0xAC00; i, v, t = s // 588, s % 588 // 28, s % 28; k = KIND[VOWEL[v]]; f = weight_class(FINAL[t])
-    low = "" if k in UPRIGHT or not down(INIT[i], f) else "h" if INIT[i] == "ㅎ" else "low"
+    low = "" if k in UPRIGHT or not down(INIT[i], k, f) else "h" if INIT[i] in HIGH else "low"
     return [f"kI{i}.{k}{f}", f"kV{v}.{f}{low}"] + ([f"kF{t}.{under(k)}"] if t else [])
 
 

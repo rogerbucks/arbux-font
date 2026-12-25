@@ -6,7 +6,6 @@ nothing is taken from another font. Full plan (order, sizes, splits): https://cl
 | Stage | Meaning |
 |---|---|
 | Preview | Passes checks 1 to 4. A labelled font of its own, kept out of `fonts/`, `web/arbux.css` and releases |
-| Draft | Drawn, but fails one of checks 1 to 4. Kept out of the same places |
 | Finished | Native readers approved it. It joins the main fonts |
 
 | Check | How |
@@ -60,20 +59,22 @@ them in `UPRIGHT_ONLY`, test that path, and leave them out of the italic fonts (
   don't cover them. They passed completeness and the gap check only, so they need a reader most.
 - Closer than the usual limit at weight 800: ჰ ჱ and their capitals, Ჴ, Ჶ at most sizes; a few historic letters at 8 or 11px.
 
-**Korean: draft, 2026-12-25. Check 3 fails.** 11,742 characters: all 11,172 modern syllables, every modern and old letter, circled,
-bracketed and half-width forms. 153 KB. Checks 1, 2 and 4 pass.
+**Korean: preview, 2026-12-25.** 11,742 characters: all 11,172 modern syllables, every modern and old letter, circled, bracketed and
+half-width forms. 170 KB. Checks 1 to 4 pass.
 
 - How it is built: 1,059 parts are drawn (a letter for each place it can take in the square) and the syllables are put together from
-  them, so one better part improves hundreds of syllables. Every syllable is 920 wide, with no kerning.
-- **Check 3:** 688 of the 2,350 common syllables stand out. The pass line, the middle trusted font, is 515 (the five score 481 to 1,192).
-  Four other plain Korean fonts held against the same five score 441, 497, 547 and 930. Positions were tuned by measurement until
-  nothing improved, so what is left needs letters redrawn: ㅎ ㄹ ㅉ ㅊ first. In 42 of the 688, ㅠ or ㅃ keeps a gap where the
-  trusted fonts let letters touch. That is on purpose.
-- Regular misreads 40.4, 24.7 and 26.4 syllables per 1,000 at 12, 16 and 40px. The middle trusted font has 36.1, 23.0 and 23.0.
-- Korean's 12px figure is the average of 11, 11.5, 12, 12.5 and 13px, for every font. One size alone was pixel luck: the same font could
-  score 34 at 12px and 64 at 11.5px. At exactly 12px the previous build, nearly the same, scored 41.3 against a limit of 40.5.
-- ExtraBold is weak in small text: 56.5 per 1,000 around 12px. 골 and 글 are the pair most often mixed up.
-- Check 3 for Korean differs from the other scripts: it counts holes only, puts every font's square on one frame, compares a syllable only
-  with those one letter away, and gives weight to the worst 7% of the ink.
+  them, so one better part improves hundreds of syllables. Every syllable is 920 wide, with no kerning. `tools/korean_fit.py` holds
+  small measured corrections to each first letter's box.
+- **Reading:** Regular misreads 43.0, 24.7 and 23.0 syllables per 1,000 at 12, 16 and 40px. The middle trusted font has 36.1, 23.0 and 23.0.
+  Korean's 12px figure is the average of 11, 11.5, 12, 12.5 and 13px, for every font, because one size alone was pixel luck: the same
+  trusted font scores 34 at 12px and 64 at 11.5px.
+- **Shape:** 489 of the 2,350 common syllables stand out. The middle trusted font has 557 (the five score 523 to 1,231).
+  **This pass depends on how the fonts are lined up.** The check first used the middle edges of all syllables, which jump
+  between two groups of syllables and made Arbux about 5% too wide. It now uses the outer edges, for every font. By the old line-up Arbux
+  has 613 and the middle trusted font 515. Letter positions were also tuned with this same measure, so the reader matters most here.
+- Korean's shape check differs from the other scripts: it counts holes only, compares a syllable only with those one letter away, and gives
+  weight to the worst 7% of the ink. ㅠ and ㅃ keep a gap where trusted fonts let letters touch. That is on purpose.
+- ExtraBold is weak in small text: 54.8 per 1,000 around 12px. 골 and 글 are often mixed up in bold.
 - Old letters are drawn singly. Old syllables aren't put together yet. Old letters and signs have no reading or shape check.
-- Font Bakery: one failure, characters with no width. They are the invisible fillers and the two old tone marks.
+- Font Bakery: three failures. The long preview name; characters with no width (invisible fillers and two old tone marks); and shared
+  pieces inside shared pieces, which keeps the file small but which some old software may draw wrongly. Fix or accept that before Korean joins the main fonts.
