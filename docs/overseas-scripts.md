@@ -1,7 +1,7 @@
 # Overseas scripts
 
 Scripts beyond Latin, Greek and Cyrillic, one at a time. ✅ Roger, 2026-12-24: every one is drawn as an Arbux original, and
-nothing is taken from another font. Full plan (order, sizes, splits): https://claude.ai/artifact/SPqzF2Yk5eBAPRx9LNrqDk
+nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unicode, living and historic, one after another. Full plan (order, sizes, splits): https://claude.ai/artifact/SPqzF2Yk5eBAPRx9LNrqDk
 
 | Stage | Meaning |
 |---|---|
@@ -14,12 +14,14 @@ nothing is taken from another font. Full plan (order, sizes, splits): https://cl
 | 2 Reading | Text recognition reads dictionary words; Regular must do about as well as the middle trusted font (within 3 per 1,000, or a quarter) |
 | 3 Shape | Same parts and holes as trusted fonts, and closest to the right letter. Passes when no more letters stand out than in a middle trusted font held against the others. Trusted fonts are measured, never copied |
 | 4 Real text | Direction, joining and marks; nothing touches or leaves the line |
+| Description | From Arabic on, a plain text file beside the font says what each character must look like (✅ Roger, 2026-12-25). `qa_describe.py` measures the finished font against it |
 | 5 Native readers | Ideally two, one a type designer. Roger sends the test page |
 
 ```sh
-apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko
+apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn
 python3 tools/build_script.py hebrew         # preview font in build/scripts/
 python3 tools/qa_script.py hebrew            # checks 1 to 4 (--only 2 for one of them)
+python3 tools/qa_describe.py arabic          # the font against docs/scripts/arabic.txt (--trusted tests the file on trusted fonts)
 python3 tools/make_reader_page.py hebrew     # page for check 5
 ```
 
@@ -78,3 +80,25 @@ half-width forms. 170 KB. Checks 1 to 4 pass.
 - Old letters are drawn singly. Old syllables aren't put together yet. Old letters and signs have no reading or shape check.
 - Font Bakery: three failures. The long preview name; characters with no width (invisible fillers and two old tone marks); and shared
   pieces inside shared pieces, which keeps the file small but which some old software may draw wrongly. Fix or accept that before Korean joins the main fonts.
+
+**Arabic: preview, 2026-12-25.** 1,452 characters, every one Unicode lists: letters for Arabic, Persian, Urdu and the other languages
+that use the script, vowel and Quran marks, numbers, phrase signs, maths letters. 261 KB. Checks 1 to 4 and the description check pass.
+
+- A plain, level style (Naskh made simple), like the trusted fonts it is measured against. It is not the sloping Nastaliq style many
+  Urdu readers prefer for books.
+- **Reading:** Regular misreads 6.2, 1.5 and 0.0 letters per 1,000 at 12, 16 and 40px. The middle trusted font has 8.7, 1.7 and 1.2.
+  The recogniser sometimes drops a whole line, so the check now also reads line by line at three sizes and keeps the best, for every font.
+- **Shape:** 10 of 36 letters stand out. The five trusted fonts have 7, 8, 11, 12 and 20.
+- **Description:** `docs/scripts/arabic.txt` covers 269 letters. All 889 forms (alone, end, middle, start) match it at weights 200, 400
+  and 800: signs above and below, loops, height, depth, joins. What it can and can't show:
+  - It was written before drawing, then tested on trusted fonts, which exposed 9 mistakes in it. DejaVu now disagrees with it 0 times,
+    Vazirmatn 2, Noto Sans 19 (mostly dots that touch). Two traditional book fonts disagree over 370 times.
+  - The drawing code places each letter's signs from this same file. So a wrong sign in the file would be wrong in the font too, and
+    only trusted fonts and readers can catch it.
+- Lam and alef join into one shape by a font rule, with any marks or dotted variants. Letters that don't join are kerned so that a
+  gap inside a word doesn't look like a space.
+- **Drawn from the character name alone,** because no picture could be reached: the crown letters U+10ED9 to U+10EEE, the crown mark
+  U+10EF9, and U+10ED0. Compare them with the Unicode chart before Arabic is finished.
+- ExtraLight is weak in small text: 22.3 per 1,000 at 12px. Phrase signs are dense in small sizes.
+- Numbers, marks, phrase signs and rare letters have no reading check. Marks were checked for touching and position only.
+- Font Bakery: one failure, the long preview name.

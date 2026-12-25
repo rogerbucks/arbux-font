@@ -1,0 +1,319 @@
+ARABIC: WHAT EACH LETTER MUST LOOK LIKE
+
+Written from the Unicode data and general knowledge of the script before the letters were drawn, not from our drawings.
+Then tested on trusted fonts, which corrected some entries.
+Made by tools/describe_arabic.py. Read by tools/qa_describe.py, which checks a font against it. Edit the tables in the first file, not this one.
+
+HOW TO READ IT
+Arabic runs from right to left. A letter changes with its place in a word: alone, at the end, in the middle, at the start.
+Signs: a: above, b: below, i: inside the bowl, on: attached to the letter, side: beside it.
+3 dots form a triangle that points up; "3 dots down" points down; "upright" is one above the other.
+Holes are closed loops. 1-2 means either is right.
+
+SHAPES
+shape | joins | holes alone/end/middle/start | tall | below the line | description
+alef | right | 0/0 | tall | - | one upright stroke, standing on the line
+beh | both | 0/0/0/0 | - | - | a long shallow dish on the line, both ends turned up; at the start and in the middle only a short tooth
+hah | both | 0/0/0/0 | - | alone end | a flat top stroke that turns back into a big bowl open to the right, below the line; at the start and in the middle only the top, meeting the line at a point
+dal | right | 0/0 | - | - | a short bent stroke like a hook, open to the left, on the line
+reh | right | 0/0 | - | alone end | a short curve that falls below the line to the left
+seen | both | 0/0/0/0 | - | alone end | three small teeth; alone and at the end a round bowl follows, below the line
+sad | both | 1/1/1/1 | - | alone end | a long flat loop on the line, then one small tooth; alone and at the end a round bowl follows
+tah | both | 1/1/1/1 | tall | - | a long flat loop on the line with a tall upright stroke at its left end
+ain | both | 0/1/1/0 | - | alone end | alone, a small open curve like c above a big bowl; in the middle a small closed loop; at the start only the small c
+feh | both | 1/1/1/1 | - | - | a small ring on a short neck at the right end of a long shallow dish
+qaf | both | 1/1/1/1 | - | alone end | a small ring with a deep round bowl; at the start and in the middle the same as feh
+kaf | both | 0/0/0/0 | tall | - | a tall stroke at the right with a flat foot and a small zigzag sign inside; at the start and in the middle a slanting arm instead
+keheh | both | 0/0/0/0 | tall | - | a slanting arm over a long flat foot, with no sign inside
+gaf | both | 0/0/0/0 | tall | - | keheh with a second, separate stroke along its arm
+swash kaf | both | 0/0/0/0 | tall | - | a kaf stretched wide with a long slanting arm
+lam | both | 0/0/0/0 | tall | alone end | a tall stroke that turns into a round bowl below the line; at the start and in the middle the tall stroke only
+meem | both | 1/1/1/1 | - | alone end | a small ring on the line; alone and at the end a straight tail falls below the line
+noon | both | 0/0/0/0 | - | alone end | a round, deep bowl, both ends up; at the start and in the middle a short tooth like beh
+heh | both | 1/1/1-2/2 | - | - | alone, one closed loop; at the end a loop against a short upright; at the start two loops side by side; in the middle two loops, one above the other
+heh doachashmee | both | 2/2/2/2 | - | - | a wide shape with two eyes side by side, in every form
+heh goal | both | 1/0/0/0 | - | - | alone, one closed loop; at the end an open hook; at the start a tooth with a separate small hook below; in the middle a small dip
+teh marbuta | right | 1/1 | - | - | heh's closed loop, alone or against a short upright
+teh marbuta goal | right | 1/0 | - | - | heh goal alone and at the end
+waw | right | 1/1 | - | alone end | a small ring whose right side runs on into a tail below the line, to the left
+straight waw | right | 1/1 | - | alone end | a small ring whose tail falls straight down below the line
+yeh | both | 0/0/0/0 | - | alone end | a flowing s-curve that ends in a wide bowl below the line; at the start and in the middle a short tooth like beh
+yeh with tail | right | 0/0 | - | alone end | yeh whose bowl ends in a tail turned down
+yeh barree | right | 0/0 | - | - | a small head, then one long stroke that turns back to the right under the word
+rohingya yeh | right | 1/1 | - | - | a small ring standing on a long flat stroke whose left end hooks down
+thin yeh | both | 0/0/0/0 | - | alone end | a narrow yeh
+thin noon | both | 0/0/0/0 | - | alone end | a narrow noon
+vertical tail | right | 0/0 | - | alone end | a short hook whose stem falls straight down below the line
+hamza | none | 0 | - | - | a small c on top of a short slanting foot; it joins nothing
+
+LETTERS
+code | letter | name | shape | signs
+U+0620 | ؠ | kashmiri yeh | yeh | b:ring
+U+0621 | ء | hamza | hamza | no signs
+U+0622 | آ | alef with madda above | alef | a:madda
+U+0623 | أ | alef with hamza above | alef | a:hamza
+U+0624 | ؤ | waw with hamza above | waw | a:hamza
+U+0625 | إ | alef with hamza below | alef | b:hamza
+U+0626 | ئ | yeh with hamza above | yeh | a:hamza
+U+0627 | ا | alef | alef | no signs
+U+0628 | ب | beh | beh | b:dot
+U+0629 | ة | teh marbuta | teh marbuta | a:2 dots
+U+062A | ت | teh | beh | a:2 dots
+U+062B | ث | theh | beh | a:3 dots
+U+062C | ج | jeem | hah | i:dot
+U+062D | ح | hah | hah | no signs
+U+062E | خ | khah | hah | a:dot
+U+062F | د | dal | dal | no signs
+U+0630 | ذ | thal | dal | a:dot
+U+0631 | ر | reh | reh | no signs
+U+0632 | ز | zain | reh | a:dot
+U+0633 | س | seen | seen | no signs
+U+0634 | ش | sheen | seen | a:3 dots
+U+0635 | ص | sad | sad | no signs
+U+0636 | ض | dad | sad | a:dot
+U+0637 | ط | tah | tah | no signs
+U+0638 | ظ | zah | tah | a:dot
+U+0639 | ع | ain | ain | no signs
+U+063A | غ | ghain | ain | a:dot
+U+063B | ػ | keheh with two dots above | keheh | a:2 dots
+U+063C | ؼ | keheh with three dots below | keheh | b:3 dots
+U+063D | ؽ | farsi yeh with inverted v | yeh | a:small v turned; at the start and in the middle also b:2 dots
+U+063E | ؾ | farsi yeh with two dots above | yeh | a:2 dots; at the start and in the middle also b:2 dots
+U+063F | ؿ | farsi yeh with three dots above | yeh | a:3 dots; at the start and in the middle also b:2 dots
+U+0641 | ف | feh | feh | a:dot
+U+0642 | ق | qaf | qaf | a:2 dots
+U+0643 | ك | kaf | kaf | no signs
+U+0644 | ل | lam | lam | no signs
+U+0645 | م | meem | meem | no signs
+U+0646 | ن | noon | noon | a:dot
+U+0647 | ه | heh | heh | no signs
+U+0648 | و | waw | waw | no signs
+U+0649 | ى | alef maksura | yeh | no signs
+U+064A | ي | yeh | yeh | b:2 dots
+U+066E | ٮ | dotless beh | beh | no signs
+U+066F | ٯ | dotless qaf | qaf | no signs
+U+0671 | ٱ | alef wasla | alef | a:wasla
+U+0672 | ٲ | alef with wavy hamza above | alef | a:wavy hamza
+U+0673 | ٳ | alef with wavy hamza below | alef | b:wavy hamza
+U+0675 | ٵ | high hamza alef | alef | side:hamza
+U+0676 | ٶ | high hamza waw | waw | side:hamza
+U+0677 | ٷ | u with hamza above | waw | a:damma, side:hamza
+U+0678 | ٸ | high hamza yeh | yeh | side:hamza
+U+0679 | ٹ | tteh | beh | a:small tah
+U+067A | ٺ | tteheh | beh | a:2 dots upright
+U+067B | ٻ | beeh | beh | b:2 dots upright
+U+067C | ټ | teh with ring | beh | a:2 dots, on:ring below
+U+067D | ٽ | teh with three dots above downwards | beh | a:3 dots down
+U+067E | پ | peh | beh | b:3 dots down
+U+067F | ٿ | teheh | beh | a:4 dots
+U+0680 | ڀ | beheh | beh | b:4 dots
+U+0681 | ځ | hah with hamza above | hah | a:hamza
+U+0682 | ڂ | hah with two dots vertical above | hah | a:2 dots upright
+U+0683 | ڃ | nyeh | hah | i:2 dots
+U+0684 | ڄ | dyeh | hah | i:2 dots upright
+U+0685 | څ | hah with three dots above | hah | a:3 dots
+U+0686 | چ | tcheh | hah | i:3 dots down
+U+0687 | ڇ | tcheheh | hah | i:4 dots
+U+0688 | ڈ | ddal | dal | a:small tah
+U+0689 | ډ | dal with ring | dal | on:ring below
+U+068A | ڊ | dal with dot below | dal | b:dot
+U+068B | ڋ | dal with dot below and small tah | dal | b:dot, a:small tah
+U+068C | ڌ | dahal | dal | a:2 dots
+U+068D | ڍ | ddahal | dal | b:2 dots
+U+068E | ڎ | dul | dal | a:3 dots
+U+068F | ڏ | dal with three dots above downwards | dal | a:3 dots down
+U+0690 | ڐ | dal with four dots above | dal | a:4 dots
+U+0691 | ڑ | rreh | reh | a:small tah
+U+0692 | ڒ | reh with small v | reh | a:small v
+U+0693 | ړ | reh with ring | reh | on:ring below
+U+0694 | ڔ | reh with dot below | reh | b:dot
+U+0695 | ڕ | reh with small v below | reh | b:small v
+U+0696 | ږ | reh with dot below and dot above | reh | b:dot, a:dot
+U+0697 | ڗ | reh with two dots above | reh | a:2 dots
+U+0698 | ژ | jeh | reh | a:3 dots
+U+0699 | ڙ | reh with four dots above | reh | a:4 dots
+U+069A | ښ | seen with dot below and dot above | seen | b:dot, a:dot
+U+069B | ڛ | seen with three dots below | seen | b:3 dots down
+U+069C | ڜ | seen with three dots below and three dots above | seen | b:3 dots down, a:3 dots
+U+069D | ڝ | sad with two dots below | sad | b:2 dots
+U+069E | ڞ | sad with three dots above | sad | a:3 dots
+U+069F | ڟ | tah with three dots above | tah | a:3 dots
+U+06A0 | ڠ | ain with three dots above | ain | a:3 dots
+U+06A1 | ڡ | dotless feh | feh | no signs
+U+06A2 | ڢ | feh with dot moved below | feh | b:dot
+U+06A3 | ڣ | feh with dot below | feh | a:dot, b:dot
+U+06A4 | ڤ | veh | feh | a:3 dots
+U+06A5 | ڥ | feh with three dots below | feh | b:3 dots
+U+06A6 | ڦ | peheh | feh | a:4 dots
+U+06A7 | ڧ | qaf with dot above | qaf | a:dot
+U+06A8 | ڨ | qaf with three dots above | qaf | a:3 dots
+U+06A9 | ک | keheh | keheh | no signs
+U+06AA | ڪ | swash kaf | swash kaf | no signs
+U+06AB | ګ | kaf with ring | keheh | on:ring
+U+06AC | ڬ | kaf with dot above | kaf | a:dot
+U+06AD | ڭ | ng | kaf | a:3 dots
+U+06AE | ڮ | kaf with three dots below | kaf | b:3 dots down
+U+06AF | گ | gaf | gaf | no signs
+U+06B0 | ڰ | gaf with ring | gaf | on:ring below
+U+06B1 | ڱ | ngoeh | gaf | a:2 dots
+U+06B2 | ڲ | gaf with two dots below | gaf | b:2 dots
+U+06B3 | ڳ | gueh | gaf | b:2 dots upright
+U+06B4 | ڴ | gaf with three dots above | gaf | a:3 dots
+U+06B5 | ڵ | lam with small v | lam | a:small v
+U+06B6 | ڶ | lam with dot above | lam | a:dot
+U+06B7 | ڷ | lam with three dots above | lam | a:3 dots
+U+06B8 | ڸ | lam with three dots below | lam | b:3 dots down
+U+06B9 | ڹ | noon with dot below | noon | a:dot, b:dot
+U+06BA | ں | noon ghunna | noon | no signs
+U+06BB | ڻ | rnoon | noon | a:small tah
+U+06BC | ڼ | noon with ring | noon | a:dot, on:ring below
+U+06BD | ڽ | noon with three dots above | noon | a:3 dots; at the start and in the middle instead b:3 dots down
+U+06BE | ھ | heh doachashmee | heh doachashmee | no signs
+U+06BF | ڿ | tcheh with dot above | hah | i:3 dots down, a:dot
+U+06C0 | ۀ | heh with yeh above | teh marbuta | a:hamza
+U+06C1 | ہ | heh goal | heh goal | no signs
+U+06C2 | ۂ | heh goal with hamza above | heh goal | a:hamza
+U+06C3 | ۃ | teh marbuta goal | teh marbuta goal | a:2 dots
+U+06C4 | ۄ | waw with ring | waw | on:ring below
+U+06C5 | ۅ | kirghiz oe | waw | on:bar
+U+06C6 | ۆ | oe | waw | a:small v
+U+06C7 | ۇ | u | waw | a:damma
+U+06C8 | ۈ | yu | waw | a:small alef
+U+06C9 | ۉ | kirghiz yu | waw | a:small v turned
+U+06CA | ۊ | waw with two dots above | waw | a:2 dots
+U+06CB | ۋ | ve | waw | a:3 dots
+U+06CC | ی | farsi yeh | yeh | no signs; at the start and in the middle also b:2 dots
+U+06CD | ۍ | yeh with tail | yeh with tail | no signs
+U+06CE | ێ | yeh with small v | yeh | a:small v; at the start and in the middle also b:2 dots
+U+06CF | ۏ | waw with dot above | waw | a:dot
+U+06D0 | ې | e | yeh | b:2 dots upright
+U+06D1 | ۑ | yeh with three dots below | yeh | b:3 dots down
+U+06D2 | ے | yeh barree | yeh barree | no signs
+U+06D3 | ۓ | yeh barree with hamza above | yeh barree | a:hamza
+U+06D5 | ە | ae | teh marbuta | no signs
+U+06EE | ۮ | dal with inverted v | dal | a:small v turned
+U+06EF | ۯ | reh with inverted v | reh | a:small v turned
+U+06FA | ۺ | sheen with dot below | seen | a:3 dots, b:dot
+U+06FB | ۻ | dad with dot below | sad | a:dot, b:dot
+U+06FC | ۼ | ghain with dot below | ain | a:dot, b:dot
+U+06FF | ۿ | heh with inverted v | heh doachashmee | a:small v turned
+U+0750 | ݐ | beh with three dots horizontally below | beh | b:3 dots level
+U+0751 | ݑ | beh with dot below and three dots above | beh | b:dot, a:3 dots
+U+0752 | ݒ | beh with three dots pointing upwards below | beh | b:3 dots
+U+0753 | ݓ | beh with three dots pointing upwards below and two dots above | beh | b:3 dots, a:2 dots
+U+0754 | ݔ | beh with two dots below and dot above | beh | b:2 dots, a:dot
+U+0755 | ݕ | beh with inverted small v below | beh | b:small v turned
+U+0756 | ݖ | beh with small v | beh | a:small v
+U+0757 | ݗ | hah with two dots above | hah | a:2 dots
+U+0758 | ݘ | hah with three dots pointing upwards below | hah | i:3 dots
+U+0759 | ݙ | dal with two dots vertically below and small tah | dal | b:2 dots upright, a:small tah
+U+075A | ݚ | dal with inverted small v below | dal | b:small v turned
+U+075B | ݛ | reh with stroke | reh | on:bar
+U+075C | ݜ | seen with four dots above | seen | a:4 dots
+U+075D | ݝ | ain with two dots above | ain | a:2 dots
+U+075E | ݞ | ain with three dots pointing downwards above | ain | a:3 dots down
+U+075F | ݟ | ain with two dots vertically above | ain | a:2 dots upright
+U+0760 | ݠ | feh with two dots below | feh | b:2 dots
+U+0761 | ݡ | feh with three dots pointing upwards below | feh | b:3 dots
+U+0762 | ݢ | keheh with dot above | keheh | a:dot
+U+0763 | ݣ | keheh with three dots above | keheh | a:3 dots
+U+0764 | ݤ | keheh with three dots pointing upwards below | keheh | b:3 dots
+U+0765 | ݥ | meem with dot above | meem | a:dot
+U+0766 | ݦ | meem with dot below | meem | b:dot
+U+0767 | ݧ | noon with two dots below | noon | a:dot, b:2 dots
+U+0768 | ݨ | noon with small tah | noon | a:dot, a:small tah
+U+0769 | ݩ | noon with small v | noon | a:dot, a:small v
+U+076A | ݪ | lam with bar | lam | on:bar
+U+076B | ݫ | reh with two dots vertically above | reh | a:2 dots upright
+U+076C | ݬ | reh with hamza above | reh | a:hamza
+U+076D | ݭ | seen with two dots vertically above | seen | a:2 dots upright
+U+076E | ݮ | hah with small tah below | hah | i:small tah
+U+076F | ݯ | hah with small tah and two dots | hah | i:small tah, i:2 dots
+U+0770 | ݰ | seen with small tah and two dots | seen | a:small tah, a:2 dots
+U+0771 | ݱ | reh with small tah and two dots | reh | a:small tah, a:2 dots
+U+0772 | ݲ | hah with small tah above | hah | a:small tah
+U+0773 | ݳ | alef with extended arabic-indic digit two above | alef | a:digit two
+U+0774 | ݴ | alef with extended arabic-indic digit three above | alef | a:digit three
+U+0775 | ݵ | farsi yeh with extended arabic-indic digit two above | yeh | a:digit two; at the start and in the middle also b:2 dots
+U+0776 | ݶ | farsi yeh with extended arabic-indic digit three above | yeh | a:digit three; at the start and in the middle also b:2 dots
+U+0777 | ݷ | farsi yeh with extended arabic-indic digit four below | yeh | b:digit four
+U+0778 | ݸ | waw with extended arabic-indic digit two above | waw | a:digit two
+U+0779 | ݹ | waw with extended arabic-indic digit three above | waw | a:digit three
+U+077A | ݺ | yeh barree with extended arabic-indic digit two above | yeh barree | a:digit two
+U+077B | ݻ | yeh barree with extended arabic-indic digit three above | yeh barree | a:digit three
+U+077C | ݼ | hah with extended arabic-indic digit four below | hah | i:digit four
+U+077D | ݽ | seen with extended arabic-indic digit four above | seen | a:digit four
+U+077E | ݾ | seen with inverted v | seen | a:small v turned
+U+077F | ݿ | kaf with two dots above | kaf | a:2 dots
+U+0870 | ࡰ | alef with attached fatha | alef | on:fatha
+U+0871 | ࡱ | alef with attached top right fatha | alef | on:top right fatha
+U+0872 | ࡲ | alef with right middle stroke | alef | on:right middle stroke
+U+0873 | ࡳ | alef with left middle stroke | alef | on:left middle stroke
+U+0874 | ࡴ | alef with attached kasra | alef | on:kasra
+U+0875 | ࡵ | alef with attached bottom right kasra | alef | on:bottom right kasra
+U+0876 | ࡶ | alef with attached round dot above | alef | on:round dot above
+U+0877 | ࡷ | alef with attached right round dot | alef | on:right round dot
+U+0878 | ࡸ | alef with attached left round dot | alef | on:left round dot
+U+0879 | ࡹ | alef with attached round dot below | alef | on:round dot below
+U+087A | ࡺ | alef with dot above | alef | a:dot
+U+087B | ࡻ | alef with attached top right fatha and dot above | alef | on:top right fatha and dot above
+U+087C | ࡼ | alef with right middle stroke and dot above | alef | on:right middle stroke and dot above
+U+087D | ࡽ | alef with attached bottom right kasra and dot above | alef | on:bottom right kasra and dot above
+U+087E | ࡾ | alef with attached top right fatha and left ring | alef | on:top right fatha and left ring
+U+087F | ࡿ | alef with right middle stroke and left ring | alef | on:right middle stroke and left ring
+U+0880 | ࢀ | alef with attached bottom right kasra and left ring | alef | on:bottom right kasra and left ring
+U+0881 | ࢁ | alef with attached right hamza | alef | on:right hamza
+U+0882 | ࢂ | alef with attached left hamza | alef | on:left hamza
+U+0886 | ࢆ | thin yeh | thin yeh | b:2 dots
+U+0889 | ࢉ | noon with inverted small v | noon | a:small v turned
+U+088A | ࢊ | hah with inverted small v below | hah | i:small v turned
+U+088B | ࢋ | tah with dot below | tah | b:dot
+U+088C | ࢌ | tah with three dots below | tah | b:3 dots down
+U+088D | ࢍ | keheh with two dots vertically below | keheh | b:2 dots upright
+U+088E | ࢎ | vertical tail | vertical tail | no signs
+U+088F | ࢏ | noon with ring above | noon | a:dot, a:ring
+U+08A0 | ࢠ | beh with small v below | beh | b:small v
+U+08A1 | ࢡ | beh with hamza above | beh | b:dot, a:hamza
+U+08A2 | ࢢ | jeem with two dots above | hah | i:dot, a:2 dots
+U+08A3 | ࢣ | tah with two dots above | tah | a:2 dots
+U+08A4 | ࢤ | feh with dot below and three dots above | feh | b:dot, a:3 dots
+U+08A5 | ࢥ | qaf with dot below | qaf | a:2 dots, b:dot
+U+08A6 | ࢦ | lam with double bar | lam | on:2 bars
+U+08A7 | ࢧ | meem with three dots above | meem | a:3 dots
+U+08A8 | ࢨ | yeh with two dots below and hamza above | yeh | b:2 dots, a:hamza
+U+08A9 | ࢩ | yeh with two dots below and dot above | yeh | b:2 dots, a:dot
+U+08AA | ࢪ | reh with loop | reh | on:ring
+U+08AB | ࢫ | waw with dot within | waw | i:dot
+U+08AC | ࢬ | rohingya yeh | rohingya yeh | b:2 dots
+U+08AE | ࢮ | dal with three dots below | dal | b:3 dots down
+U+08AF | ࢯ | sad with three dots below | sad | b:3 dots down
+U+08B0 | ࢰ | gaf with inverted stroke | gaf | on:stroke down
+U+08B1 | ࢱ | straight waw | straight waw | no signs
+U+08B2 | ࢲ | zain with inverted v above | reh | a:dot, a:small v turned
+U+08B3 | ࢳ | ain with three dots below | ain | b:3 dots down
+U+08B4 | ࢴ | kaf with dot below | kaf | b:dot
+U+08B5 | ࢵ | qaf with dot below and no dots above | qaf | b:dot
+U+08B6 | ࢶ | beh with small meem above | beh | b:dot, a:small meem
+U+08B7 | ࢷ | peh with small meem above | beh | b:3 dots down, a:small meem
+U+08B8 | ࢸ | teh with small teh above | beh | a:small teh
+U+08B9 | ࢹ | reh with small noon above | reh | a:small noon
+U+08BA | ࢺ | yeh with two dots below and small noon above | yeh | b:2 dots, a:small noon
+U+08BB | ࢻ | african feh | feh | no signs; at the start and in the middle also b:dot
+U+08BC | ࢼ | african qaf | qaf | no signs; at the start and in the middle also a:dot
+U+08BD | ࢽ | african noon | noon | no signs; at the start and in the middle also a:dot
+U+08BE | ࢾ | peh with small v | beh | b:3 dots down, a:small v
+U+08BF | ࢿ | teh with small v | beh | a:2 dots, a:small v
+U+08C0 | ࣀ | tteh with small v | beh | a:small tah, a:small v
+U+08C1 | ࣁ | tcheh with small v | hah | i:3 dots down, a:small v
+U+08C2 | ࣂ | keheh with small v | keheh | a:small v
+U+08C3 | ࣃ | ghain with three dots above | ain | a:dot, a:3 dots
+U+08C4 | ࣄ | african qaf with three dots above | qaf | a:3 dots; at the start and in the middle also a:dot
+U+08C5 | ࣅ | jeem with three dots above | hah | i:dot, a:3 dots
+U+08C6 | ࣆ | jeem with three dots below | hah | i:dot, b:3 dots down
+U+08C7 | ࣇ | lam with small tah above | lam | a:small tah
+U+08C8 | ࣈ | graf | gaf | on:small hook
+U+10EC2 | 𐻂 | dal with two dots vertically below | dal | b:2 dots upright
+U+10EC3 | 𐻃 | tah with two dots vertically below | tah | b:2 dots upright
+U+10EC4 | 𐻄 | kaf with two dots vertically below | kaf | b:2 dots upright
+U+10EC6 | 𐻆 | thin noon | thin noon | a:dot
+U+10EC7 | 𐻇 | yeh with four dots below | yeh | b:4 dots

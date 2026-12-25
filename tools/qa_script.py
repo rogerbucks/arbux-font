@@ -8,8 +8,8 @@
              The trusted fonts are only measured. No outline is copied from them.
 4 Real text  words shaped with HarfBuzz: right font, right order, marks attached, nothing touching or cut off
 
-Needs: apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-freefont-ttf fonts-bpg-georgian hunspell-ko fonts-nanum
-       fonts-unfonts-core fonts-baekmuk
+Needs: apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-freefont-ttf fonts-bpg-georgian hunspell-ko fonts-nanum
+       fonts-unfonts-core fonts-baekmuk fonts-noto-core fonts-vazirmatn
 """
 import argparse, collections, glob, os, random, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(__file__))
@@ -35,7 +35,16 @@ def lookalikes(c):
 
 
 KSET = set(KS)
-SCRIPTS = {"korean": dict(
+JOINED = (".init", ".medi", ".linit", ".lmedi")            # letter forms that join the next letter
+SCRIPTS = {"arabic": dict(
+    code="Arab", ocr="ara", letters=[chr(u) for u in (*range(0x621, 0x63B), *range(0x641, 0x64B))], words="tesseract:ara", ref="ب",
+    trusted=[FREE + f for f in ("noto/NotoSansArabic-Regular.ttf", "vazirmatn/Vazirmatn-Regular.ttf", "noto/NotoKufiArabic-Regular.ttf", "noto/NotoNaskhArabic-Regular.ttf", "dejavu/DejaVuSans.ttf")],
+    marks=[*range(0x64B, 0x653), 0x670], room=(-740, 1375),                 # the line of Noto Sans Arabic
+    # The start of the Universal Declaration of Human Rights, and lines of Persian and Urdu
+    pointed="يُولَدُ جَمِيعُ النَّاسِ أَحْرَارًا وَمُتَسَاوِينَ فِي الكَرَامَةِ وَالحُقُوقِ، وَقَدْ وُهِبُوا عَقْلًا وَضَمِيرًا وَعَلَيْهِمْ أَنْ يُعَامِلَ بَعْضُهُمْ بَعْضًا بِرُوحِ الإِخَاءِ "
+            "تمام ابنای بشر آزاد به دنیا می‌آیند و از لحاظ حیثیت و حقوق با هم برابرند گچ پژوهش "
+            "تمام انسان آزاد اور حقوق و عزت کے اعتبار سے برابر پیدا ہوئے ہیں ٹھیک ڈاکٹر لڑکی"),
+    "korean": dict(
     code="Hang", ocr="kor", small=[11, 11.5, 12, 12.5, 13], letters=KS, words="nfc:/usr/share/hunspell/ko.dic", ref="가", rivals=lookalikes,
     trusted=[NANUM + "Gothic.ttf", NANUM + "SquareRoundR.ttf", NANUM + "Myeongjo.ttf", FREE + "unfonts-core/UnDotum.ttf", FREE + "baekmuk/dotum.ttf"],
     pointed="모든 인간은 태어날 때부터 자유로우며 그 존엄과 권리에 있어 동등하다 인간은 천부적으로 이성과 양심을 부여받았으며 서로 형제애의 정신으로 행동하여야 한다"),
@@ -137,7 +146,8 @@ def distance(a, b):
 
 
 def ocr(cfg, face, words, px, zoom):
-    """Misread letters per 1,000, and what they were read as. zoom: how much the page is enlarged before reading."""
+    """Misread letters per 1,000, and what they were read as. zoom: how much the page is enlarged before reading (below 0: one line only)."""
+    alone, zoom = zoom < 0, abs(zoom)
     lines = [" ".join(words[i:i + 7]) for i in range(0, len(words), 7)]
     W, lh = int(max(face.shape(l)[1] for l in lines) * px / face.upem + px * 4), int(px * 1.8)
     s = skia.Surface(W, lh * len(lines) + lh); c = s.getCanvas(); c.clear(skia.ColorWHITE)
@@ -148,13 +158,15 @@ def ocr(cfg, face, words, px, zoom):
         im = im.resize(int(W * zoom), int(im.height() * zoom), skia.SamplingOptions(skia.CubicResampler.Mitchell()))
     with tempfile.NamedTemporaryFile(suffix=".png") as f:
         im.save(f.name, skia.kPNG)
-        t = subprocess.run(["tesseract", f.name, "-", "-l", cfg["ocr"], "--psm", "6", "--dpi", "300"], capture_output=True, text=True, env={**os.environ, "OMP_THREAD_LIMIT": "1"}).stdout
+        t = subprocess.run(["tesseract", f.name, "-", "-l", cfg["ocr"], "--psm", "7" if alone else "6", "--dpi", "300"], capture_output=True, text=True, env={**os.environ, "OMP_THREAD_LIMIT": "1"}).stdout
     got = [" ".join(l.split()) for l in t.splitlines() if l.strip()]
     keep = lambda t: "".join(ch for ch in t if ch in cfg["letters"])
     bad = []
     if len(got) == len(lines):
         for a, b in zip(lines, got):
             bad += distance(keep(a), keep(b))
+    elif not alone:                                        # it lost or split a line of the page: read line by line, at three sizes, because it also loses single lines at random
+        bad = [b for l in lines for b in min((ocr(cfg, face, l.split(), px, -zoom * f)[1] for f in (1, 0.75, 1.5)), key=len)]
     else:
         bad = distance(keep("".join(lines)), keep("".join(got)))
     return 1000 * len(bad) / len(keep("".join(lines))), bad
@@ -294,15 +306,16 @@ def squares(path, limit=25):
 def real_text(cfg, path, n):
     TT = TTFont(path); marks = {g for g, k in TT["GDEF"].table.GlyphClassDef.classDefs.items() if k == 3} if "GDEF" in TT and TT["GDEF"].table.GlyphClassDef else set()
     bad = collections.Counter(); ex = {}
-    rtl = cfg["code"] == "Hebr"; combos, L = [], cfg["letters"][::max(1, len(cfg["letters"]) // 76)]
+    heb = cfg["code"] == "Hebr"; rtl = cfg["code"] in ("Hebr", "Arab"); combos, L = [], cfg["letters"][::max(1, len(cfg["letters"]) // 76)]
     pts = [0x5B0, 0x5B1, 0x5B2, 0x5B3, 0x5B4, 0x5B5, 0x5B6, 0x5B7, 0x5B8, 0x5B9, 0x5BB, 0x5BC]
-    full = [] if not rtl else [l for l in cfg["letters"] if l not in "ךםןףץ"]            # end-of-word letters: only final kaf takes points, and only two
+    full = [] if not heb else [l for l in cfg["letters"] if l not in "ךםןףץ"]            # end-of-word letters: only final kaf takes points, and only two
     combos = [l + chr(v) for l in full for v in pts] + [l + "\u05BC" + chr(v) for l in full for v in pts[:-1]]
-    combos += ["ך" + d + v for d in ("", "\u05BC") for v in "\u05B0\u05B8" if rtl]
+    combos += ["ך" + d + v for d in ("", "\u05BC") for v in "\u05B0\u05B8" if heb]
     pairs = [a + b for a in L for b in L if not (a.islower() and b.isupper())]
-    combos += ["ש" + d + chr(v) for d in "\u05C1\u05C2" for v in pts if rtl]
+    combos += ["ש" + d + chr(v) for d in "\u05C1\u05C2" for v in pts if heb]
+    combos += [f.format(l) + chr(v) + e for l in cfg["letters"] for v in cfg.get("marks", ()) for f, e in (("{}", ""), ("ب{}", ""), ("ب{}", "ب"), ("{}", "ب"))]      # each letter in each form, with each mark
     words = cfg["pointed"].split() + word_list(cfg, n) + combos + pairs
-    near = set(pairs)
+    near = set(pairs); low, high = cfg.get("room", (-400, 1200))
     for w, o in ((200, 16), (400, 16), (400, 5), (800, 16), (800, 5)):
         f = Face(path, w, o)
         for t in words:
@@ -316,15 +329,18 @@ def real_text(cfg, path, n):
             for g, _, x, y in run:
                 m = skia.Matrix(); m.setTranslate(x, y); p = skia.Path(f.path(g)); p.transform(m)
                 ink.append((f.names[g] in marks, skia.Simplify(p) or p, g))
-            if t in near:                                    # two letters: their ink must stay clearly apart
+            solid = [i for i, x in enumerate(ink) if not x[0]]; joins = {(i, j) for i, j in zip(solid, solid[1:]) if f.names[ink[j][2]].endswith(JOINED)}      # these two are one stroke
+            if t in near and not joins:                           # two letters: their ink must stay clearly apart
                 gap = min_gap(ink[0][1], ink[1][1])
                 if gap < 45:
                     note("letters closer than 45 units")
             for i, (ma, pa, ga) in enumerate(ink):
                 b = pa.computeTightBounds()
-                if b.bottom() > 1200 or b.top() < -400:
+                if b.bottom() > high or b.top() < low:
                     note("outside the line")
-                for mb, pb, gb in ink[i + 1:]:
+                for j, (mb, pb, gb) in enumerate(ink[i + 1:], i + 1):
+                    if (i, j) in joins:
+                        continue
                     if skia.Rect.Intersects(b, pb.computeTightBounds()):
                         q = skia.Op(pa, pb, skia.kIntersect_PathOp)
                         if q and not q.isEmpty() and q.computeTightBounds().width() * q.computeTightBounds().height() > 60:
