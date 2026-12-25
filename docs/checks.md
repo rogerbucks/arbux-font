@@ -11,7 +11,7 @@ sums up the rest. Make that one required in the repository settings.
 | Size, spacing and quality limits (`qa_optimise.py`) | Same | Yes |
 | Font Bakery, Sans and Mono | Same | Yes, on FAIL or ERROR |
 | Single-weight and Micro fonts build | Same | Yes |
-| Colour emoji: all 3,944 are there, in colour, each as one picture (`qa_colour.py`), and Font Bakery | Same | Yes |
+| Colour emoji: all 3,944, and the playing cards, are there, in colour, each as one picture (`qa_colour.py`), and Font Bakery | Same | Yes |
 | README pictures and facts match the fonts in `fonts/` (`make_readme.py --check`) | Same | Yes |
 | Look-alike letters (`qa_confusables.py`) | Same | Not yet, it only warns |
 

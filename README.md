@@ -10,7 +10,7 @@ An original, open font family built to be easy to read: on screens, in long text
 <!-- facts:start (written by tools/make_readme.py) -->
 | Version | Characters | Weights | Web font sizes |
 |---|---|---|---|
-| 0.200 | 8,211 | 200 to 800, plus italics | Sans 110 KB · Sans Italic 132 KB · Mono 147 KB · Mono Italic 179 KB |
+| 0.200 | 8,293 | 200 to 800, plus italics | Sans 110 KB · Sans Italic 132 KB · Mono 146 KB · Mono Italic 179 KB |
 <!-- facts:end -->
 
 ## Letters you can't mix up
@@ -70,11 +70,11 @@ Arbux Colour is a separate font, so nothing changes unless you ask for it: `font
 | Arbux Sans, Arbux Sans Italic | Variable fonts, weight 200–800 and optical size 5–72 |
 | Arbux Mono, Arbux Mono Italic | Same design in one fixed width for code |
 | Arbux Micro | Pixel font for crisp 8px text |
-| Arbux Colour | All 3,944 emoji of Unicode 17, skin tones and flags included, in flat colours (COLR version 0) |
+| Arbux Colour | All 3,944 emoji of Unicode 17, skin tones and flags included, and the playing cards, in flat colours (COLR version 0) |
 
 **Coverage:** the Latin, Greek and Cyrillic letters of Unicode, modern, historic and phonetic, with combining accents that
 sit on any letter; punctuation and currency; maths, with its script, black-letter and double-struck alphabets; arrows,
-shapes, box drawing, braille, technical signs and one-colour pictographs; music, mahjong tiles and dominoes, alchemy signs, and
+shapes, box drawing, braille, technical signs and one-colour pictographs; music, mahjong tiles, dominoes and playing cards, alchemy signs, and
 full-width letters.
 
 **Web fonts** are easy to add: copy one folder and link one stylesheet, `arbux.css`. Each font is stored in groups (everyday Latin

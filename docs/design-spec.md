@@ -140,7 +140,12 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - **Batch 4, 2026-12-24:** those four groups, 612 characters: mahjong tiles and dominoes, musical notation (modern, old, chant and
   Kievan), alchemical signs with the newest planet signs, and full-width letters. 8,211 characters in all. Each group has a web
   file of its own.
-- 💡 **Claude, not included in Sans and Mono:** emoji pictures (🌍 🚗), which Arbux Colour has; playing cards; and Byzantine music.
+- ✅ **Roger, 2026-12-24:** add playing cards.
+- **Batch 5, 2026-12-25:** 82 playing cards: four suits with a knight, three jokers, the back and the tarot trumps. 8,293 characters in
+  all. They share the web file of the game tiles.
+- 💡 **Claude, 2026-12-25:** a card shows a large number or letter above a large suit, because rows of pips and portraits close up at text
+  size. The knight is C, for cavalier. A trump has a star below its number, and the fool is the star alone.
+- 💡 **Claude, not included in Sans and Mono:** emoji pictures (🌍 🚗), which Arbux Colour has, and Byzantine music.
 - 💡 **Claude, 2026-12-24:** music and tiles keep one weight and stay upright in italics. A note written as head, stem and flag is drawn
   as one note. Alchemy signs and full-width letters get bolder and lean like text.
 - 💡 **Claude, 2026-12-24:** a full-width character is one em wide in Sans and exactly two cells in Mono, so columns stay in line.
@@ -163,6 +168,9 @@ small print values. None of them has been tested with readers. Sizes are at 100%
   inside. All are Arbux originals. This replaces the decision of 2026-12-21 to leave colour emoji to the device.
 - 💡 **Claude:** it is a separate font, so Sans and Mono keep their approved one-colour symbols and their size. All 3,944 emoji of Unicode 17 are
   in: 1,914 pictures and 2,030 skin-tone versions. Signs that Arbux Sans has keep that drawing, with colour added.
+- ✅ **Roger, 2026-12-25:** the playing cards have colour. Hearts and diamonds are red, spades and clubs dark, and tarot trumps have a gold
+  star. In Sans and Mono they stay in one colour.
+- 💡 **Claude, 2026-12-25:** coloured cards, 🃏 included, are as high as a capital letter, so that the ranks read in a line of text.
 - 💡 **Claude:** one weight, never slanted. In bold the outline would swallow the colour.
 - 💡 **Claude:** the format is COLR version 0, because Safari can't show version 1. Apps without colour fonts show a one-colour drawing. For a
   country's flag that is its two letters.

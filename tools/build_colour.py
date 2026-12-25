@@ -7,7 +7,7 @@ One weight, upright, one size design: in bold the outlines would swallow the col
 that apps without colour support show, and that U+FE0E (text style) asks for. Signs that Arbux Sans has keep that drawing.
 Sequences (families, flags, keycaps, skin tones) are ligatures; U+FE0F is dropped first, so they work with and without it.
 """
-import argparse, functools, glob, os, shutil, sys
+import argparse, functools, glob, os, shutil, sys, unicodedata
 from multiprocessing import get_context
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools import feaLib  # noqa: F401
@@ -42,9 +42,14 @@ def wanted():
     return out
 
 
+def cards():
+    """The playing cards, which are not emoji (apart from the joker 🃏, which is): {code points: (group, name)}."""
+    return {(u,): ("cards", unicodedata.name(chr(u)).lower()) for u in range(0x1F0A0, 0x1F0F6) if unicodedata.name(chr(u), "") and (u,) not in wanted()}
+
+
 def web_codes():
     """The characters web/arbux.css lets a browser take from Arbux Colour."""
-    return {VS16, *(c for code in wanted() for c in code)} - NOT_ON_WEB
+    return {VS16, *(c for code in {**wanted(), **cards()} for c in code)} - NOT_ON_WEB
 
 
 def drawings():

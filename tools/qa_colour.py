@@ -1,6 +1,6 @@
 """Check Arbux Colour (build/colour, from tools/build_colour.py). Exit code 1 if any rule fails.
 
-  1 every emoji of the Unicode list is drawn in colour, as one character, with and without the hidden U+FE0F
+  1 every emoji of the Unicode list, and every playing card, is drawn in colour, as one character, with and without the hidden U+FE0F
   2 U+FE0E (text style) gives the one-colour drawing
   3 no two emoji look the same, except those that should
   4 details stay in the em box, and the web file within its size limit
@@ -8,9 +8,9 @@
 import os, sys
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
-from build_colour import OUT, ROOT, TONES, VS15, VS16, wanted, web_codes
+from build_colour import OUT, ROOT, TONES, VS15, VS16, cards, wanted, web_codes
 
-LIMIT_KB = 580           # everything in one file: 1,914 emoji and 2,030 skin-tone versions
+LIMIT_KB = 580           # everything in one file: 1,914 emoji, 2,030 skin-tone versions and 81 playing cards
 FRANCE = "BL CP FR GF GP MF NC PM RE WF YT"
 SAME = [FRANCE.split(), ["NO", "BV", "SJ"], ["AU", "HM"], ["US", "UM"], ["IO", "DG"], ["NL", "BQ"], ["ES", "EA"], ["ID", "MC"], ["RO", "TD"]]     # flags that are, or look, the same
 FAMILY = {(0x1F46A,), (0x1F468, 0x200D, 0x1F469, 0x200D, 0x1F466)}
@@ -26,7 +26,7 @@ def main():
         return [names[i.codepoint] for i in buf.glyph_infos]
 
     seen = {}
-    for code, (_, name) in wanted().items():
+    for code, (_, name) in {**wanted(), **cards()}.items():
         spelled = [c for x in code for c in ((x, VS16) if x in FULL else (x,))]
         first = shape(code)
         for form in (code, (*code, VS16), spelled):
@@ -56,7 +56,7 @@ def main():
     kb = os.path.getsize(path[:-4] + ".woff2") / 1000
     if kb > LIMIT_KB:
         bad.append(f"web file {kb:.0f} KB (limit {LIMIT_KB})")
-    print("\n".join(bad[:60])); print(f"colour: {len(wanted())} emoji checked, web file {kb:.0f} KB (limit {LIMIT_KB}), {len(bad)} problems")
+    print("\n".join(bad[:60])); print(f"colour: {len(wanted())} emoji and {len(cards())} cards checked, web file {kb:.0f} KB (limit {LIMIT_KB}), {len(bad)} problems")
     return not bad
 
 

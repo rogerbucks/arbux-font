@@ -2,6 +2,10 @@
 
 What changed in each release. `tools/build_release.py` copies the section for the version being released into its notes, and stops if there isn't one.
 
+## 0.300
+
+- **Playing cards:** all 82, with four suits, jokers, the card back and the tarot trumps, in Arbux Sans and Arbux Mono. Arbux Colour has them in colour.
+
 ## 0.200
 
 - **New font, Arbux Colour:** all 3,944 emoji of Unicode 17, skin tones and flags included, in flat colours with an outline.
