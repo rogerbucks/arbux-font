@@ -92,6 +92,10 @@ def check_joined(script, path, wght=None, opsz=16):
 
 
 REF = {"thai": "\u0e01", "lao": "\u0e97", "hindi": "\u0928", "bengali": "\u09a8", "punjabi": "\u0a38", "gujarati": "\u0aa8", "odia": "\u0b28", "tamil": "\u0baa", "telugu": "\u0c2c", "kannada": "\u0cac", "malayalam": "\u0d2a", "sinhala": "\u0db4"}      # the letter that sets the normal height
+def ref(script): return REF.get(script) or qa.config(script)["ref"]
+def carrier_of(script): return CARRIER.get(script) or qa.config(script)["ref"]
+
+
 DOT_BELOW = "\u093c\u09bc\u0a3c\u0abc\u0b3c"
 CARRIER = {"thai": "\u0e01", "lao": "\u0e94", "hindi": "\u0928", "bengali": "\u09a8", "punjabi": "\u0a38", "gujarati": "\u0aa8", "odia": "\u0b28", "tamil": "\u0baa", "telugu": "\u0c2c", "kannada": "\u0cac", "malayalam": "\u0d2a", "sinhala": "\u0db4"}
 
@@ -131,12 +135,12 @@ def fits(spots, found):
 
 def check_simple(script, path, wght=None, opsz=16):
     f = qa.Face(path, wght, opsz); k = 0.30 * 1000 / f.upem; out = []; seen = 0; cover = set(TTFont(path).getBestCmap())
-    a, _, y0 = ink(f, f.shape(REF[script])[0], k); H = y0 - np.nonzero(a.any(1))[0].min() / k
+    a, _, y0 = ink(f, f.shape(ref(script))[0], k); H = y0 - np.nonzero(a.any(1))[0].min() / k
     for cp, where, loops, height, below, parts in simple(script):
         c = chr(cp); name = ud.name(c, "").lower(); say = lambda t: out.append((cp, name, "", t))
         if cp not in cover:
             say("missing"); continue
-        base = f.shape(CARRIER[script])[0]; run = [(f.hb.get_nominal_glyph(cp), 0, 0, 0)] if where == "letter" else f.shape(CARRIER[script] + c)[0][len(base):]
+        base = f.shape(carrier_of(script))[0]; run = [(f.hb.get_nominal_glyph(cp), 0, 0, 0)] if where == "letter" else f.shape(carrier_of(script) + c)[0][len(base):]
         got = ink(f, run, k)
         if got is None:
             say("nothing drawn"); continue
@@ -184,7 +188,7 @@ def pieces(a):
 def check_hanging(script, path, wght=None, opsz=16):
     """Letters that hang from a headline. The normal height is the top of the headline."""
     f = qa.Face(path, wght, opsz); k = 0.30 * 1000 / f.upem; out = []; seen = 0; cover = set(TTFont(path).getBestCmap()); singles, joined = hanging(script)
-    base = f.shape(CARRIER[script])[0][0][0]; a, _, y0 = ink(f, f.shape(REF[script])[0], k); H = y0 - np.nonzero(a.any(1))[0].min() / k; w0 = f.shape(CARRIER[script])[1]
+    base = f.shape(carrier_of(script))[0][0][0]; a, _, y0 = ink(f, f.shape(ref(script))[0], k); H = y0 - np.nonzero(a.any(1))[0].min() / k; w0 = f.shape(carrier_of(script))[1]
 
     def headline(a, xs, y0):
         r = max(0, int((y0 - H * 0.95) * k)); return a[r].sum() / (xs.max() - xs.min() + 1) if r < len(a) else 0
@@ -197,7 +201,7 @@ def check_hanging(script, path, wght=None, opsz=16):
         c = chr(cp); name = ud.name(c, "").lower(); say = lambda t: out.append((cp, name, "", t))
         if cp not in cover:
             say("missing"); continue
-        carrier = "\u092a" if c == "\u093c" else CARRIER[script]; whole = f.shape(carrier + c)[0]; bg = f.shape(carrier)[0][0][0]      # na and a dot are one character
+        carrier = "\u092a" if c == "\u093c" else carrier_of(script); whole = f.shape(carrier + c)[0]; bg = f.shape(carrier)[0][0][0]      # na and a dot are one character
         run = f.shape(c)[0] if where == "letter" else whole[1:] if where == "below" and c not in DOT_BELOW else [r for r in whole if r[0] != bg]      # a letter may change under a sign below it
         if script in ("tamil", "telugu", "kannada", "malayalam", "sinhala") and (where == "sign" or where == "letter" and ud.category(c)[0] == "M" or not any(r[0] == bg for r in whole)):
             run = [(f.hb.get_nominal_glyph(cp), 0, 0, 0)]    # a sign that makes one shape with its letter: look at the sign alone
@@ -262,7 +266,7 @@ def main():
     script = sys.argv[1]; check = check_hanging if is_hanging(script) else check_simple if is_simple(script) else check_joined
     if "--trusted" in sys.argv:
         votes, has = collections.Counter(), collections.Counter(); why = {}
-        for p in TRUSTED[script]:
+        for p in TRUSTED.get(script) or qa.config(script)["trusted"]:
             cover = set(TTFont(p).getBestCmap()); bad, n = check(script, p)
             print(f"{os.path.basename(p):36} {n} forms, {len([x for x in bad if x[3] != 'missing'])} complaints")
             for cp, name, form, t in bad:

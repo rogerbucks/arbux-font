@@ -1,0 +1,95 @@
+DESERET: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Deseret spells English by its sounds. The letters stand on the line and are narrow and round.
+Several pairs differ only by a line inside the letter, so that line must stay clear.
+Each small letter is its capital at a smaller size.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, or tall (rises above the other letters). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10400 | 𐐀 | letter | bottom/middle middle | normal | no | 1 | a ring at the foot whose right side runs up and over to the left, like a round-topped partial sign
+U+10401 | 𐐁 | letter | none | normal | no | 1 | like the digit 3 facing the other way
+U+10402 | 𐐂 | letter | middle middle | normal | no | 1 | a round letter closed at the right, with a notch at the left whose bar points inside
+U+10403 | 𐐃 | letter | middle/top middle/right, bottom/middle middle | normal | no | 1 | a tall ring with a curved line inside from the top to the right side
+U+10404 | 𐐄 | letter | middle middle | normal | no | 1 | a tall ring, like Latin O
+U+10405 | 𐐅 | letter | middle left/middle, middle middle/right | normal | no | 1 | a tall ring with an upright through its middle
+U+10406 | 𐐆 | letter | none | normal | no | 1 | an upright crossed by a short slanting bar
+U+10407 | 𐐇 | letter | none | normal | no | 1 | a tall upright at the right with a low arch at its left foot
+U+10408 | 𐐈 | letter | none | normal | no | 1 | a tall upright with a short slanting stroke that rises from its foot to the left
+U+10409 | 𐐉 | letter | none | normal | no | 1 | a low zigzag that ends in a tall upright at the right
+U+1040A | 𐐊 | letter | none | normal | no | 1 | an upright with a cup at the right of its top
+U+1040B | 𐐋 | letter | middle/top middle | normal | no | 1 | like the digit 9 with a straight stem
+U+1040C | 𐐌 | letter | bottom/middle left/middle | normal | no | 1 | a tall stem that ends in a ring at the left foot, with a hook at the right foot
+U+1040D | 𐐍 | letter | middle/top left/middle, middle/top middle/right, bottom/middle middle | normal | no | 1 | like 𐐂 with a slanting line across the upper half
+U+1040E | 𐐎 | letter | none | normal | no | 1 | like a tall Greek omega
+U+1040F | 𐐏 | letter | middle/top left, bottom/middle middle | normal | no | 1 | like Latin V whose left arm loops over, with a line from the loop across both arms
+U+10410 | 𐐐 | letter | middle/top middle/right | normal | no | 1 | a stem with a ring at its upper right and a hook at its upper left, like Greek phi
+U+10411 | 𐐑 | letter | none | normal | no | 1 | a bar at the top with a stem at its right end
+U+10412 | 𐐒 | letter | middle middle | normal | no | 1 | like 𐐂 with a stem down its right side
+U+10413 | 𐐓 | letter | none | normal | no | 1 | a stem at the right that turns over to the left and hooks down
+U+10414 | 𐐔 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a tall round letter with a stem down its right side and a curved line inside
+U+10415 | 𐐕 | letter | none | normal | no | 1 | like Latin C
+U+10416 | 𐐖 | letter | none | normal | no | 1 | a C at the top whose foot runs into a slanting line, like the digit 5 turned over
+U+10417 | 𐐗 | letter | middle middle | normal | no | 1 | a tall ring whose foot is notched, with a short upright inside from the notch
+U+10418 | 𐐘 | letter | middle/top middle/right, bottom/middle middle | normal | no | 1 | the same as 𐐗 with a curved line inside from the top to the right side
+U+10419 | 𐐙 | letter | middle/top middle | normal | no | 1 | like Latin P with a round top
+U+1041A | 𐐚 | letter | middle middle? | normal | no | 1 | like the digit 3
+U+1041B | 𐐛 | letter | none | normal | no | 1 | like Latin L
+U+1041C | 𐐜 | letter | bottom middle | normal | no | 1 | two slanting lines that cross and close in a ring at the foot, like Greek gamma
+U+1041D | 𐐝 | letter | top middle, bottom middle | normal | no | 1 | like the digit 8 with a short arm at each side
+U+1041E | 𐐞 | letter | bottom/middle middle | normal | no | 1 | like the digit 6
+U+1041F | 𐐟 | letter | middle middle | normal | no | 1 | a tall round letter with a stem down its left side
+U+10420 | 𐐠 | letter | none | normal | no | 1 | like Latin S
+U+10421 | 𐐡 | letter | middle left/middle | normal | no | 1 | a tall stem with a ring at its left and a hook that rises at its right
+U+10422 | 𐐢 | letter | none | normal | no | 1 | like Latin J facing the other way
+U+10423 | 𐐣 | letter | none | normal | no | 1 | like Latin C facing left
+U+10424 | 𐐤 | letter | none | normal | no | 1 | two uprights, the left one high and the right one low, joined by a slanting line
+U+10425 | 𐐥 | letter | none | normal | no | 1 | like Latin N facing the other way
+U+10426 | 𐐦 | letter | none | normal | no | 1 | the same as 𐐉 with a short slanting bar across the upright
+U+10427 | 𐐧 | letter | middle left/middle, middle middle/right | normal | no | 1 | a tall ring with an upright through its middle, crossed by a short slanting bar
+U+10428 | 𐐨 | letter | bottom/middle middle | normal | no | 1 | the small letter: the same shape as 𐐀, smaller
+U+10429 | 𐐩 | letter | none | normal | no | 1 | the small letter: the same shape as 𐐁, smaller
+U+1042A | 𐐪 | letter | bottom/middle middle | normal | no | 1 | the small letter: the same shape as 𐐂, smaller
+U+1042B | 𐐫 | letter | middle middle/right, bottom/middle middle | normal | no | 1 | the small letter: the same shape as 𐐃, smaller
+U+1042C | 𐐬 | letter | bottom/middle middle | normal | no | 1 | the small letter: the same shape as 𐐄, smaller
+U+1042D | 𐐭 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | the small letter: the same shape as 𐐅, smaller
+U+1042E | 𐐮 | letter | none | normal | no | 1 | the small letter: the same shape as 𐐆, smaller
+U+1042F | 𐐯 | letter | none | normal | no | 1 | the small letter: the same shape as 𐐇, smaller
+U+10430 | 𐐰 | letter | none | normal | no | 1 | the small letter: the same shape as 𐐈, smaller
+U+10431 | 𐐱 | letter | none | normal | no | 1 | the small letter: the same shape as 𐐉, smaller
+U+10432 | 𐐲 | letter | none | normal | no | 1 | the small letter: the same shape as 𐐊, smaller
+U+10433 | 𐐳 | letter | middle middle | normal | no | 1 | the small letter: the same shape as 𐐋, smaller
+U+10434 | 𐐴 | letter | bottom left/middle | normal | no | 1 | the small letter: the same shape as 𐐌, smaller
+U+10435 | 𐐵 | letter | middle/top left/middle, middle middle/right, bottom middle | normal | no | 1 | the small letter: the same shape as 𐐍, smaller
+U+10436 | 𐐶 | letter | none | normal | no | 1 | the small letter: the same shape as 𐐎, smaller
+U+10437 | 𐐷 | letter | middle/top left, bottom/middle middle | normal | no | 1 | the small letter: the same shape as 𐐏, smaller
+U+10438 | 𐐸 | letter | middle middle/right | normal | no | 1 | the small letter: the same shape as 𐐐, smaller
+U+10439 | 𐐹 | letter | none | normal | no | 1 | the small letter: the same shape as 𐐑, smaller
+U+1043A | 𐐺 | letter | bottom/middle middle | normal | no | 1 | the small letter: the same shape as 𐐒, smaller
+U+1043B | 𐐻 | letter | none | normal | no | 1 | the small letter: the same shape as 𐐓, smaller
+U+1043C | 𐐼 | letter | middle middle, bottom middle | normal | no | 1 | the small letter: the same shape as 𐐔, smaller
+U+1043D | 𐐽 | letter | none | normal | no | 1 | the small letter: the same shape as 𐐕, smaller
+U+1043E | 𐐾 | letter | none | normal | no | 1 | the small letter: the same shape as 𐐖, smaller
+U+1043F | 𐐿 | letter | bottom/middle middle | normal | no | 1 | the small letter: the same shape as 𐐗, smaller
+U+10440 | 𐑀 | letter | middle middle/right, bottom/middle middle | normal | no | 1 | the small letter: the same shape as 𐐘, smaller
+U+10441 | 𐑁 | letter | middle middle | normal | no | 1 | the small letter: the same shape as 𐐙, smaller
+U+10442 | 𐑂 | letter | bottom/middle middle? | normal | no | 1 | the small letter: the same shape as 𐐚, smaller
+U+10443 | 𐑃 | letter | none | normal | no | 1 | the small letter: the same shape as 𐐛, smaller
+U+10444 | 𐑄 | letter | bottom middle | normal | no | 1 | the small letter: the same shape as 𐐜, smaller
+U+10445 | 𐑅 | letter | middle/top middle, bottom middle | normal | no | 1 | the small letter: the same shape as 𐐝, smaller
+U+10446 | 𐑆 | letter | bottom/middle middle | normal | no | 1 | the small letter: the same shape as 𐐞, smaller
+U+10447 | 𐑇 | letter | bottom/middle middle | normal | no | 1 | the small letter: the same shape as 𐐟, smaller
+U+10448 | 𐑈 | letter | none | normal | no | 1 | the small letter: the same shape as 𐐠, smaller
+U+10449 | 𐑉 | letter | bottom/middle left/middle | normal | no | 1 | the small letter: the same shape as 𐐡, smaller
+U+1044A | 𐑊 | letter | none | normal | no | 1 | the small letter: the same shape as 𐐢, smaller
+U+1044B | 𐑋 | letter | none | normal | no | 1 | the small letter: the same shape as 𐐣, smaller
+U+1044C | 𐑌 | letter | none | normal | no | 1 | the small letter: the same shape as 𐐤, smaller
+U+1044D | 𐑍 | letter | none | normal | no | 1 | the small letter: the same shape as 𐐥, smaller
+U+1044E | 𐑎 | letter | none | normal | no | 1 | the small letter: the same shape as 𐐦, smaller
+U+1044F | 𐑏 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | the small letter: the same shape as 𐐧, smaller

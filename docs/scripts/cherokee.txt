@@ -1,0 +1,186 @@
+CHEROKEE: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 5 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Cherokee letters stand on the line and look like Latin capitals, some with hooks, curls and loops of their own. Many resemblances are only in shape: Ꭰ looks like D but is the vowel a.
+Each small letter is its capital at a smaller size.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, or tall (rises above the other letters). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+13A0 | Ꭰ | letter | middle middle | normal | no | 1 | like Latin D
+U+13A1 | Ꭱ | letter | middle/top middle | normal | no | 1 | like Latin R, the leg ending in a small hook to the right
+U+13A2 | Ꭲ | letter | none | normal | no | 1 | like Latin T
+U+13A3 | Ꭳ | letter | bottom/middle left/middle | normal | no | 1 | a short bar on a stem, over a big round stroke that curls in at the right and a small ring at the left
+U+13A4 | Ꭴ | letter | middle left/middle, middle/top right? | normal | no | 1 | a big round O with a small hook at its upper right
+U+13A5 | Ꭵ | letter | none | normal | no | 2 | like Latin small i, as tall as a capital
+U+13A6 | Ꭶ | letter | none | normal | no | 1 | like Latin S with a bar through the middle
+U+13A7 | Ꭷ | letter | middle left/middle | normal | no | 1 | a narrow loop at the upper left that runs into a big bowl, open at the top
+U+13A8 | Ꭸ | letter | none | normal | no | 1 | an upright stem with a small cup on a branch at its right
+U+13A9 | Ꭹ | letter | none | normal | no | 1 | like Latin Y with a tail that hooks to the left
+U+13AA | Ꭺ | letter | middle/top middle, bottom middle? | normal | no | 1 | like Latin A
+U+13AB | Ꭻ | letter | none | normal | no | 1 | like Latin J
+U+13AC | Ꭼ | letter | none | normal | no | 1 | like Latin E
+U+13AD | Ꭽ | letter | middle left, bottom/middle middle/right? | normal | no | 1 | a small ring at the left, a stem, and a pointed triangle at the right of the stem
+U+13AE | Ꭾ | letter | none | normal | no | 1 | like Latin P with a gap at the upper left, the bowl reaching over a short stem
+U+13AF | Ꭿ | letter | middle/top middle/right, bottom/middle middle/right? | normal | no | 1 | like Latin A with a round top and both feet hooked to the left
+U+13B0 | Ꮀ | letter | none | normal | no | 1 | an upright stem with a bar to the right at mid height
+U+13B1 | Ꮁ | letter | none | normal | no | 1 | a stem with a bar to the right at the top, like Greek gamma
+U+13B2 | Ꮂ | letter | middle/top middle | normal | no | 1 | a tall loop whose ends cross at the foot; the left end hooks up, the right end carries a short bar
+U+13B3 | Ꮃ | letter | middle/top left/middle?, top middle/right? | normal | no | 1 | like Latin W
+U+13B4 | Ꮄ | letter | bottom/middle left/middle | normal | no | 1 | a ring at the foot with a stroke that rises from it and hooks over at the top right
+U+13B5 | Ꮅ | letter | none | normal | no | 1 | a stem whose top turns over to the right and curls in
+U+13B6 | Ꮆ | letter | none | normal | no | 1 | like Latin G with a bowl inside, closed to the right, on a short stem
+U+13B7 | Ꮇ | letter | none | normal | no | 1 | like Latin M
+U+13B8 | Ꮈ | letter | none | normal | no | 1 | a stem at the right whose top turns over to the left, and a wavy arm to the left below the middle
+U+13B9 | Ꮉ | letter | bottom/middle left/middle | normal | no | 1 | a short bar on a stem over an oval ring, with an arm to the left and a wave to the right
+U+13BA | Ꮊ | letter | middle left/middle | normal | no | 1 | a round O tied by a bar to a stem at its right
+U+13BB | Ꮋ | letter | none | normal | no | 1 | like Latin H
+U+13BC | Ꮌ | letter | none | normal | no | 1 | a short bar on a stem, over a round stroke that is open at the left
+U+13BD | Ꮍ | letter | bottom left/middle? | normal | no | 1 | like Latin Y with a hooked tail that carries a short bar
+U+13BE | Ꮎ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a round O with a bar across the middle
+U+13BF | Ꮏ | letter | none | normal | yes/no | 1/2 | like Latin small t whose foot runs into a T that drops below the line
+U+13C0 | Ꮐ | letter | none | normal | no | 1 | like Latin G
+U+13C1 | Ꮑ | letter | none | normal | no | 1 | like Latin A without its bar, with a round top and the left foot hooked
+U+13C2 | Ꮒ | letter | none | normal | no | 1 | like Latin small h
+U+13C3 | Ꮓ | letter | none | normal | no | 1 | like Latin Z
+U+13C4 | Ꮔ | letter | none | normal | no | 1 | like a mirrored P with two short bars to the left
+U+13C5 | Ꮕ | letter | middle left/middle | normal | no | 1 | a round O with a small cup on a branch at its right
+U+13C6 | Ꮖ | letter | none | normal | no | 1 | like Latin I with bars at the top and the foot
+U+13C7 | Ꮗ | letter | none | normal | no | 1 | like Greek small omega, the right side sweeping over the top to the left
+U+13C8 | Ꮘ | letter | middle/top middle/right?, top middle?, bottom/middle middle | normal | no | 1 | a tall narrow loop whose ends cross near the top; the left end hooks down, the right end curls in
+U+13C9 | Ꮙ | letter | top middle? | normal | no | 1 | like Latin V with a hook at the upper left and a wave at the upper right
+U+13CA | Ꮚ | letter | none | normal | no | 1 | like Greek small omega with a curl in the middle, the right side sweeping over the top to the left
+U+13CB | Ꮛ | letter | none | normal | no | 1 | like a round E, the lower part curling in with a bar
+U+13CC | Ꮜ | letter | bottom/middle middle | normal | no | 1 | like Latin U with a bar across the middle
+U+13CD | Ꮝ | letter | bottom/middle left | normal | no | 1 | a small ring at the left, tied to a big round stroke that sweeps over the top
+U+13CE | Ꮞ | letter | middle/top middle | normal | no | 1 | like the digit 4
+U+13CF | Ꮟ | letter | bottom/middle middle | normal | no | 1 | like Latin small b with a flat top and foot
+U+13D0 | Ꮠ | letter | none | normal | no | 1 | an upright stem crossed by a wave
+U+13D1 | Ꮡ | letter | top left?, bottom left/middle? | normal | no | 1 | a small ring at the top and a bigger one at the foot, with an arm that curls to the right
+U+13D2 | Ꮢ | letter | middle/top middle? | normal | no | 1 | like Latin R whose bowl and leg meet in a point before the stem
+U+13D3 | Ꮣ | letter | none | normal | no | 1 | a stem that turns up to the right and curls in
+U+13D4 | Ꮤ | letter | none | normal | no | 1 | two Vs that cross in the middle
+U+13D5 | Ꮥ | letter | top middle? | normal | no | 1 | like Latin S with two short bars to the right
+U+13D6 | Ꮦ | letter | bottom/middle middle/right? | normal | no | 1 | a bar at the top with a stem at its middle that ends in a ring at the right
+U+13D7 | Ꮧ | letter | none | normal | no | 1 | a stem at the right and a curved stroke that comes down from it to a hook at the left
+U+13D8 | Ꮨ | letter | none | normal | no | 1 | a stem at the right with a bar to the left at the top, and a curved stroke down to a hook at the left
+U+13D9 | Ꮩ | letter | none | normal | no | 1 | like Latin V
+U+13DA | Ꮪ | letter | none | normal | no | 1 | like Latin S
+U+13DB | Ꮫ | letter | bottom/middle left | normal | no | 1 | an oval ring, with two arches that run from its top to the right
+U+13DC | Ꮬ | letter | top middle, bottom left, bottom right | normal | no | 1 | three loops: one at the top, two side by side at the foot
+U+13DD | Ꮭ | letter | none | normal | no | 1 | like Latin L whose top turns over to the right
+U+13DE | Ꮮ | letter | none | normal | no | 1 | like Latin L
+U+13DF | Ꮯ | letter | none | normal | no | 1 | like Latin C
+U+13E0 | Ꮰ | letter | middle/top left, bottom/middle middle | normal | no | 1 | like Latin U with a small loop at the upper left and a bar across
+U+13E1 | Ꮱ | letter | middle/top left/middle?, bottom/middle middle | normal | no | 1 | a tall narrow loop whose ends cross near the top; the left end carries a short bar, the right end hooks down
+U+13E2 | Ꮲ | letter | middle/top middle | normal | no | 1 | like Latin P
+U+13E3 | Ꮳ | letter | none | normal | no | 1 | like Latin C with a short bar at its upper end and a curl at its lower end
+U+13E4 | Ꮴ | letter | none | normal | no | 1 | a T whose stem meets a long slanting stroke at the foot
+U+13E5 | Ꮵ | letter | none | normal | no | 1 | a stem with an arch from its middle that passes a second stem and hooks down
+U+13E6 | Ꮶ | letter | none | normal | no | 1 | like Latin K
+U+13E7 | Ꮷ | letter | bottom/middle left/middle | normal | no | 1 | like Latin small d
+U+13E8 | Ꮸ | letter | none | normal | no | 1 | like Latin C with a zigzag at both ends
+U+13E9 | Ꮹ | letter | none | normal | yes/no | 1 | like Latin G with a short bar and a tail that hooks to the right
+U+13EA | Ꮺ | letter | middle/top left/middle, middle/top right | normal | no | 1 | two tall loops side by side, joined at the foot, the left end hooking up
+U+13EB | Ꮻ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a round O with a stepped line inside
+U+13EC | Ꮼ | letter | middle/top left | normal | no | 1 | a loop at the left and a big round stroke at the right, joined at the foot, the right end curling in
+U+13ED | Ꮽ | letter | middle/top middle/right | normal | no | 1 | a loop at the top whose stroke crosses to the right and ends in a hook at the left foot
+U+13EE | Ꮾ | letter | bottom/middle middle | normal | no | 1 | like the digit 6
+U+13EF | Ꮿ | letter | none | normal | no | 1 | like Greek small omega with a wave across its middle
+U+13F0 | Ᏸ | letter | top middle/right?, bottom/middle middle/right | normal | yes/no | 1 | like Greek small beta with a hook at the left and a stem that drops below the line
+U+13F1 | Ᏹ | letter | bottom right? | normal | no | 1 | a short bar on a stem over a round stroke that curls in, with an arm to the left that ends in a curve
+U+13F2 | Ᏺ | letter | bottom/middle middle? | normal | no | 1 | like Latin small h whose top turns over to the right
+U+13F3 | Ᏻ | letter | none | normal | no | 1 | like Latin G with a zigzag at its upper end and a stem at the right
+U+13F4 | Ᏼ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | like Latin B
+U+13F5 | Ᏽ | letter | none | normal | no | 1 | like Latin G with a straight slanting top and a stem at the right
+U+13F8 | ᏸ | letter | middle middle/right, bottom middle/right? | normal | yes | 1 | the small letter: the same shape as Ᏸ, smaller
+U+13F9 | ᏹ | letter | none | normal | no | 1 | the small letter: the same shape as Ᏹ, smaller
+U+13FA | ᏺ | letter | none | normal | no | 1 | the small letter: the same shape as Ᏺ, smaller
+U+13FB | ᏻ | letter | none | normal | no | 1 | the small letter: the same shape as Ᏻ, smaller
+U+13FC | ᏼ | letter | middle/top middle, bottom middle | normal | no | 1 | the small letter: the same shape as Ᏼ, smaller
+U+13FD | ᏽ | letter | none | normal | no | 1 | the small letter: the same shape as Ᏽ, smaller
+U+AB70 | ꭰ | letter | bottom/middle middle | normal | no | 1 | the small letter: the same shape as Ꭰ, smaller
+U+AB71 | ꭱ | letter | middle middle | normal | no | 1 | the small letter: the same shape as Ꭱ, smaller
+U+AB72 | ꭲ | letter | none | normal | no | 1 | the small letter: the same shape as Ꭲ, smaller
+U+AB73 | ꭳ | letter | bottom/middle left/middle | normal | no | 1 | the small letter: the same shape as Ꭳ, smaller
+U+AB74 | ꭴ | letter | bottom/middle left/middle | normal | no | 1 | the small letter: the same shape as Ꭴ, smaller
+U+AB75 | ꭵ | letter | none | normal | no | 2 | the small letter: the same shape as Ꭵ, smaller
+U+AB76 | ꭶ | letter | none | normal | no | 1 | the small letter: the same shape as Ꭶ, smaller
+U+AB77 | ꭷ | letter | bottom/middle left/middle | normal | no | 1 | the small letter: the same shape as Ꭷ, smaller
+U+AB78 | ꭸ | letter | none | normal | no | 1 | the small letter: the same shape as Ꭸ, smaller
+U+AB79 | ꭹ | letter | none | normal | no | 1 | the small letter: the same shape as Ꭹ, smaller
+U+AB7A | ꭺ | letter | bottom/middle middle | normal | no | 1 | the small letter: the same shape as Ꭺ, smaller
+U+AB7B | ꭻ | letter | none | normal | no | 1 | the small letter: the same shape as Ꭻ, smaller
+U+AB7C | ꭼ | letter | none | normal | no | 1 | the small letter: the same shape as Ꭼ, smaller
+U+AB7D | ꭽ | letter | bottom/middle left/middle, bottom/middle right? | normal | no | 1 | the small letter: the same shape as Ꭽ, smaller
+U+AB7E | ꭾ | letter | none | normal | no | 1 | the small letter: the same shape as Ꭾ, smaller
+U+AB7F | ꭿ | letter | middle middle/right | normal | no | 1 | the small letter: the same shape as Ꭿ, smaller
+U+AB80 | ꮀ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮀ, smaller
+U+AB81 | ꮁ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮁ, smaller
+U+AB82 | ꮂ | letter | middle middle | normal | no | 1 | the small letter: the same shape as Ꮂ, smaller
+U+AB83 | ꮃ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮃ, smaller
+U+AB84 | ꮄ | letter | bottom/middle left/middle | normal | no | 1 | the small letter: the same shape as Ꮄ, smaller
+U+AB85 | ꮅ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮅ, smaller
+U+AB86 | ꮆ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮆ, smaller
+U+AB87 | ꮇ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮇ, smaller
+U+AB88 | ꮈ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮈ, smaller
+U+AB89 | ꮉ | letter | bottom left/middle | normal | no | 1 | the small letter: the same shape as Ꮉ, smaller
+U+AB8A | ꮊ | letter | bottom/middle left/middle | normal | no | 1 | the small letter: the same shape as Ꮊ, smaller
+U+AB8B | ꮋ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮋ, smaller
+U+AB8C | ꮌ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮌ, smaller
+U+AB8D | ꮍ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮍ, smaller
+U+AB8E | ꮎ | letter | middle middle, bottom middle | normal | no | 1 | the small letter: the same shape as Ꮎ, smaller
+U+AB8F | ꮏ | letter | none | normal | yes/no | 1 | the small letter: the same shape as Ꮏ, smaller
+U+AB90 | ꮐ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮐ, smaller
+U+AB91 | ꮑ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮑ, smaller
+U+AB92 | ꮒ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮒ, smaller
+U+AB93 | ꮓ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮓ, smaller
+U+AB94 | ꮔ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮔ, smaller
+U+AB95 | ꮕ | letter | bottom/middle left/middle | normal | no | 1 | the small letter: the same shape as Ꮕ, smaller
+U+AB96 | ꮖ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮖ, smaller
+U+AB97 | ꮗ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮗ, smaller
+U+AB98 | ꮘ | letter | bottom/middle middle | normal | no | 1 | the small letter: the same shape as Ꮘ, smaller
+U+AB99 | ꮙ | letter | middle/top middle/right? | normal | no | 1 | the small letter: the same shape as Ꮙ, smaller
+U+AB9A | ꮚ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮚ, smaller
+U+AB9B | ꮛ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮛ, smaller
+U+AB9C | ꮜ | letter | bottom middle | normal | no | 1 | the small letter: the same shape as Ꮜ, smaller
+U+AB9D | ꮝ | letter | bottom left | normal | no | 1 | the small letter: the same shape as Ꮝ, smaller
+U+AB9E | ꮞ | letter | bottom/middle middle | normal | no | 1 | the small letter: the same shape as Ꮞ, smaller
+U+AB9F | ꮟ | letter | bottom middle | normal | no | 1 | the small letter: the same shape as Ꮟ, smaller
+U+ABA0 | ꮠ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮠ, smaller
+U+ABA1 | ꮡ | letter | middle/top left, bottom left/middle? | normal | no | 1 | the small letter: the same shape as Ꮡ, smaller
+U+ABA2 | ꮢ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮢ, smaller
+U+ABA3 | ꮣ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮣ, smaller
+U+ABA4 | ꮤ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮤ, smaller
+U+ABA5 | ꮥ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮥ, smaller
+U+ABA6 | ꮦ | letter | bottom middle/right? | normal | no | 1 | the small letter: the same shape as Ꮦ, smaller
+U+ABA7 | ꮧ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮧ, smaller
+U+ABA8 | ꮨ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮨ, smaller
+U+ABA9 | ꮩ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮩ, smaller
+U+ABAA | ꮪ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮪ, smaller
+U+ABAB | ꮫ | letter | bottom/middle left | normal | no | 1 | the small letter: the same shape as Ꮫ, smaller
+U+ABAC | ꮬ | letter | middle/top middle, bottom left, bottom right | normal | no | 1 | the small letter: the same shape as Ꮬ, smaller
+U+ABAD | ꮭ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮭ, smaller
+U+ABAE | ꮮ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮮ, smaller
+U+ABAF | ꮯ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮯ, smaller
+U+ABB0 | ꮰ | letter | middle left, bottom middle/right | normal | no | 1 | the small letter: the same shape as Ꮰ, smaller
+U+ABB1 | ꮱ | letter | bottom/middle middle | normal | no | 1 | the small letter: the same shape as Ꮱ, smaller
+U+ABB2 | ꮲ | letter | middle middle | normal | no | 1 | the small letter: the same shape as Ꮲ, smaller
+U+ABB3 | ꮳ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮳ, smaller
+U+ABB4 | ꮴ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮴ, smaller
+U+ABB5 | ꮵ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮵ, smaller
+U+ABB6 | ꮶ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮶ, smaller
+U+ABB7 | ꮷ | letter | bottom left/middle | normal | no | 1 | the small letter: the same shape as Ꮷ, smaller
+U+ABB8 | ꮸ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮸ, smaller
+U+ABB9 | ꮹ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮹ, smaller
+U+ABBA | ꮺ | letter | middle left/middle, middle right | normal | no | 1 | the small letter: the same shape as Ꮺ, smaller
+U+ABBB | ꮻ | letter | middle middle, bottom middle | normal | no | 1 | the small letter: the same shape as Ꮻ, smaller
+U+ABBC | ꮼ | letter | middle left | normal | no | 1 | the small letter: the same shape as Ꮼ, smaller
+U+ABBD | ꮽ | letter | middle middle | normal | no | 1 | the small letter: the same shape as Ꮽ, smaller
+U+ABBE | ꮾ | letter | bottom middle | normal | no | 1 | the small letter: the same shape as Ꮾ, smaller
+U+ABBF | ꮿ | letter | none | normal | no | 1 | the small letter: the same shape as Ꮿ, smaller

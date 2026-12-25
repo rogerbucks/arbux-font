@@ -172,6 +172,16 @@ SCRIPTS = {"sinhala": dict(
             "וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר וַיְהִי־אוֹר׃ וַיַּרְא אֱלֹהִים אֶת־הָאוֹר כִּי־טוֹב וַיַּבְדֵּל אֱלֹהִים בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ׃")}
 
 
+def config(script):
+    """The checks' settings: in SCRIPTS, or for the smaller scripts QA in script_<name>.py. A trusted font is a path under /usr/share/fonts/truetype, or npm/<name>."""
+    if script in SCRIPTS:
+        return SCRIPTS[script]
+    import importlib
+    c = dict(importlib.import_module(f"script_{script}").QA)
+    c["trusted"] = [NPM + f[4:] + ".ttf" if f.startswith("npm/") else FREE + f for f in c["trusted"]]
+    return c
+
+
 class Face:
     """A font at one weight and size, drawn with HarfBuzz and Skia."""
 
@@ -216,6 +226,8 @@ def complete(cfg, path):
 
 def word_list(cfg, n):
     good = set(cfg["letters"]) | set("".join(cfg["marks"]) if cfg.get("joined") is False else "")
+    if re.search(r"^[^/:]+$", cfg["words"]):              # no word list is published: the words themselves
+        return cfg["words"].split()
     if cfg["words"].startswith("aspell:"):
         text = subprocess.run(["aspell", "-d", cfg["words"][7:], "--encoding=utf-8", "dump", "master"], capture_output=True).stdout.decode("utf8", "ignore")
     elif cfg["words"].startswith("tesseract:"):       # no Georgian spelling list is packaged; every font reads the same words, so the comparison is fair
@@ -290,10 +302,50 @@ def ocr(cfg, face, words, px, zoom):
 
 def _ocr_job(j):
     (script, path, wght, opsz, words, px, zoom) = j
-    return ocr(SCRIPTS[script], Face(path, wght, opsz), words, px, zoom)
+    return ocr(config(script), Face(path, wght, opsz), words, px, zoom)
+
+
+def _images(face, letters, ref, px):
+    """Every letter as gray pixels with letters of one height (0.72 px size), each at four places between two pixels."""
+    b = face.path(face.shape(ref)[0][0][0]).computeTightBounds(); k = 0.72 * px / b.bottom(); n = int(px * 2.4); out = []
+    for c in letters:
+        p = face.path(face.shape(c)[0][0][0]); r = p.computeTightBounds(); row = []
+        for sx, sy in ((0, 0), (.5, 0), (0, .5), (.5, .5)):
+            s = skia.Surface(n, n); g = s.getCanvas(); g.translate(n // 2 + sx, round(n * .68) + sy); g.scale(k, -k); g.translate(-(r.left() + r.right()) / 2, 0)
+            g.drawPath(p, skia.Paint(AntiAlias=True)); a = s.makeImageSnapshot().toarray()[:, :, 3].astype("f4"); row.append(a)
+        out.append(row)
+    return np.array(out)
+
+
+def matching(cfg, path):
+    """For scripts that no text recogniser knows. Every letter is drawn small, softened, and matched against every letter of a trusted font.
+    Passes when Arbux Regular is misread no more often than the trusted fonts are by one another (or than 1 letter in 20 with one trusted font)."""
+    L = cfg["letters"]; sizes = (12, 16, 40); T = cfg["trusted"]; short = lambda f: os.path.basename(f).split(".")[0]
+    who = [(f"Arbux {w}", path, w) for w in (200, 400, 700, 800)] + [(short(f), f, None) for f in T]; rate = {}; wrong = {w[0]: collections.Counter() for w in who}
+    for px in sizes:
+        soft = lambda a: ndimage.gaussian_filter(a, (0,) * (a.ndim - 2) + (px / 16,) * 2)
+        flat = lambda a: (lambda v: v / np.linalg.norm(v, axis=-1, keepdims=True))(a.reshape(*a.shape[:-2], -1) - a.mean((-1, -2))[..., None])
+        plate = {f: flat(np.array([soft(_images(Face(f), L, cfg["ref"], px)[:, i]) for i in range(4)])) for f in T}
+        for name, f, w in who:
+            me = flat(soft(_images(Face(f, w, max(5, min(72, px))), L, cfg["ref"], px)[:, 0])); got = []
+            for t in T:
+                if t == f:
+                    continue
+                best = np.max([me @ q.T for q in plate[t]], axis=0).argmax(1); got.append(np.mean(best != np.arange(len(L))) * 1000)
+                wrong[name].update((L[i], L[j]) for i, j in enumerate(best) if i != j)
+            rate.setdefault(name, []).append(np.mean(got) if got else None)
+    print(f"2 matching (no text recogniser knows this script): letters per 1,000 that look most like another letter of a trusted font, {len(L)} letters, at " + ", ".join(f"{p}px" for p in sizes))
+    for name, r in rate.items():
+        print(f"  {name:22}" + "".join(f"{x:8.1f}" if x is not None else "       -" for x in r) + "   " + "  ".join(f"{a}>{b} {k}" for (a, b), k in wrong[name].most_common(8)))
+    rest = [r for n, r in rate.items() if not n.startswith("Arbux") and r[0] is not None]
+    ref = np.median(rest, axis=0) if rest else [50 - 3 / 1.25] * 3; ok = all(a <= max(b * 1.25, b + 1000 / len(L) + 1) for a, b in zip(rate["Arbux 400"], ref))
+    print("  Regular against " + ("the middle trusted font" if rest else "the fixed limit") + ":", "PASS" if ok else "FAIL", [round(float(x), 1) for x in ref])
+    return ok
 
 
 def reading(script, cfg, path, n):
+    if not cfg.get("ocr"):
+        return matching(cfg, path)
     from multiprocessing import Pool
     words = word_list(cfg, n); sizes = [(12, 4), (16, 3), (40, 1)]; near = cfg.get("small", [12])       # sizes that count together as 12px
     who = [(f"Arbux {w}", path, w) for w in (200, 400, 700, 800)] + [(os.path.basename(f).split(".")[0], f, None) for f in cfg["trusted"]]
@@ -490,7 +542,7 @@ def real_text(cfg, path, n, script=None):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("script"); ap.add_argument("--quick", action="store_true")
     ap.add_argument("--only", type=int, choices=(1, 2, 3, 4)); a = ap.parse_args()
-    cfg = SCRIPTS[a.script]; path = f"{bs.OUT}/{bs.family(a.script).replace(' ', '')}[opsz,wght].ttf"; n = 140 if a.quick else 700
+    cfg = config(a.script); path = f"{bs.OUT}/{bs.family(a.script).replace(' ', '')}[opsz,wght].ttf"; n = 140 if a.quick else 700
     checks = {1: lambda: complete(cfg, path), 2: lambda: reading(a.script, cfg, path, n), 3: lambda: not shapes(cfg, path), 4: lambda: real_text(cfg, path, n, a.script)}
     r = {k: f() for k, f in checks.items() if a.only in (None, k)}
     print("RESULT: " + (f"check {a.only or '1 to 4'}: pass" if all(r.values()) else "needs a look: check " + ", ".join(str(k) for k, x in r.items() if not x)))

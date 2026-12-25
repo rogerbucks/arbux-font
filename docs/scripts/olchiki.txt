@@ -1,0 +1,62 @@
+OLCHIKI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Ol Chiki letters stand on the line and are all the same height. Round strokes meet slanting lines in sharp corners, and the corners must stay sharp.
+Dots, a wave and a short bar after a letter change its sound; they are separate characters, not marks on top of the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, or tall (rises above the other letters). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1C50 | ᱐ | letter | middle middle | normal | no | 1 | the digit 0: a tall narrow ring
+U+1C51 | ᱑ | letter | none | normal | no | 1 | the digit 1: a short upright, a line up to the top left, and a curve down to the lower right
+U+1C52 | ᱒ | letter | top middle | normal | no | 1 | the digit 2: a ring at the top on a round stroke like the digit 2
+U+1C53 | ᱓ | letter | top left/middle | normal | no | 1 | the digit 3: a ring at the top, an upright at its right, and a curve down to the lower right
+U+1C54 | ᱔ | letter | bottom middle | normal | no | 1 | the digit 4: a tall curve whose foot closes in a pointed drop
+U+1C55 | ᱕ | letter | none | normal | no | 1 | the digit 5: a big curve at the left that turns up into a smaller c
+U+1C56 | ᱖ | letter | top middle/right | normal | no | 1 | the digit 6: a big curve at the left whose top turns into a small ring
+U+1C57 | ᱗ | letter | none | normal | no | 1 | the digit 7: like the digit 2 with a short tick at its upper left
+U+1C58 | ᱘ | letter | top middle/right, middle/top left | normal | no | 1 | the digit 8: a cup whose left side rises into a loop that lies on its side
+U+1C59 | ᱙ | letter | bottom/middle middle/right | normal | no | 1 | the digit 9: a big curve at the left that turns up into a ring at the right
+U+1C5A | ᱚ | letter | bottom/middle middle | normal | no | 1 | a tall round letter with a hook at its upper left and a slanting line across it
+U+1C5B | ᱛ | letter | middle middle | normal | no | 1 | like Latin O
+U+1C5C | ᱜ | letter | none | normal | no | 1 | like Latin G with a c inside
+U+1C5D | ᱝ | letter | none | normal | no | 2 | like the digit 3 with a pointed middle and a short bar at the right
+U+1C5E | ᱞ | letter | middle/top middle | normal | no | 1 | a stem with a pointed bowl at the right of its upper part
+U+1C5F | ᱟ | letter | bottom/middle left/middle | normal | no | 1 | the same as ᱚ with a second curve down its right side
+U+1C60 | ᱠ | letter | bottom/middle middle | normal | no | 1 | a stem with a pointed bowl at the right of its lower part
+U+1C61 | ᱡ | letter | none | normal | no | 1 | a stem with a big curve at its right, joined to it by a slanting line at the foot
+U+1C62 | ᱢ | letter | none | normal | no | 1 | a stem at the right with a big curve at its left, joined to it by a slanting line at the foot
+U+1C63 | ᱣ | letter | none | normal | no | 1 | a small round hook inside a tall curve that is open at the top
+U+1C64 | ᱤ | letter | none | normal | no | 1 | a slanting line and an upright under a curved cap
+U+1C65 | ᱥ | letter | none | normal | no | 1 | an upright and a slanting line on a curved foot
+U+1C66 | ᱦ | letter | none | normal | no | 1 | two tall curves, joined at the foot by a pointed peak
+U+1C67 | ᱧ | letter | middle/top middle | normal | no | 1 | a stem at the right with a pointed bowl at the left of its upper part
+U+1C68 | ᱨ | letter | none | normal | no | 1 | a big curve from the upper left to the foot, a zigzag at the foot, and a slanting line inside
+U+1C69 | ᱩ | letter | none | normal | no | 1 | a short stem at the upper left with a big pointed bowl that is open at the lower left
+U+1C6A | ᱪ | letter | middle/top middle, bottom middle | normal | no | 1 | like a bell: a tall arch on a crescent
+U+1C6B | ᱫ | letter | none | normal | no | 2 | a pointed cap over a cup, with an upright between them
+U+1C6C | ᱬ | letter | none | normal | no | 1 | two tall curves, joined at the top by a pointed dip
+U+1C6D | ᱭ | letter | none | normal | no | 1 | a tall arch whose right side turns into a c inside
+U+1C6E | ᱮ | letter | none | normal | no | 1 | like Latin Z with a curved top and foot
+U+1C6F | ᱯ | letter | middle middle | normal | no | 1 | two uprights between a curved top and a curved foot
+U+1C70 | ᱰ | letter | none | normal | no | 1 | a round letter with an upright through its middle, open at the upper left and the lower right
+U+1C71 | ᱱ | letter | middle/top middle | normal | no | 1 | an upright and a slanting line between a curved top and a curved foot
+U+1C72 | ᱲ | letter | bottom/middle middle | normal | no | 1 | a slanting line and an upright between a curved top and a curved foot
+U+1C73 | ᱳ | letter | middle middle/right | normal | no | 1 | a C facing left with a ring inside, at the right
+U+1C74 | ᱴ | letter | none | normal | no | 1 | a stem with a big curve at its right, joined to it by a slanting line at the top
+U+1C75 | ᱵ | letter | none | normal | no | 1 | a round letter with an upright through its middle, open at the lower left and the upper right
+U+1C76 | ᱶ | letter | none | normal | no | 2 | a small round hook inside a cup, with a dot above its right side
+U+1C77 | ᱷ | letter | middle/top middle/right | normal | no | 1 | a round letter with a pointed peak at its foot and a loop at its top
+U+1C78 | ᱸ | letter | none | normal | no | 1 | a dot at the top: a sign that changes the vowel or the consonant before it
+U+1C79 | ᱹ | letter | none | normal | no | 1 | a dot on the line: a sign that changes the vowel before it
+U+1C7A | ᱺ | letter | none | normal | no | 2 | two dots, one above the other
+U+1C7B | ᱻ | letter | none | normal | no | 1 | a wave at the middle: a sign that makes the vowel before it long
+U+1C7C | ᱼ | letter | none | normal | no | 1 | a short bar at the middle
+U+1C7D | ᱽ | letter | middle/top middle | normal | no | 1 | a round letter that comes to a point at its foot, with a line across it
+U+1C7E | ᱾ | letter | none | normal | no | 1 | a short upright: punctuation, the end of a sentence
+U+1C7F | ᱿ | letter | none | normal | no | 2 | two short uprights: punctuation, the end of a section

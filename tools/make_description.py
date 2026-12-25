@@ -1,0 +1,78 @@
+"""Writes docs/scripts/<script>.txt for a script drawn with tools/alphabet.py: what every character must look like.
+
+    python3 tools/make_description.py cherokee
+
+The plain words are ABOUT and WORDS in tools/script_<name>.py. Loops, height, depth and parts are measured on the trusted fonts in QA, never on Arbux.
+"""
+import importlib, os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+import numpy as np
+from fontTools.ttLib import TTFont
+import build_script as bs
+import qa_describe as qd
+import qa_script as qa
+
+HEAD = """{title}: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on {n} published font{s}, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+{about}
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, or tall (rises above the other letters). Below: whether the character drops below the line. Parts: how many separate pieces.
+{one}
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+"""
+
+
+def spot(x, y):
+    row = ["under" if y < -.02 else "bottom" if y < .35 else "middle" if y < .65 else "top" if y <= 1 else "over"]; col = ["left" if x < .33 else "middle" if x < .67 else "right"]
+    for at, near, a, b in ((-.02, .08, "bottom", "under"), (.35, .11, "bottom", "middle"), (.65, .11, "middle", "top"), (1, .08, "top", "over")):
+        if abs(y - at) < near:
+            row = [a, b]
+    for at, a, b in ((.33, "left", "middle"), (.67, "middle", "right")):
+        if abs(x - at) < .09:
+            col = [a, b]
+    return "/".join(row) + " " + "/".join(col)
+
+
+def facts(c, fonts, ref):
+    """What the published fonts agree on for one character."""
+    seen = []
+    for path in fonts:
+        if ord(c) not in fonts[path]:
+            continue
+        f = qa.Face(path); k = 0.30 * 1000 / f.upem; a, _, y0 = qd.ink(f, f.shape(ref)[0], k); H = y0 - np.nonzero(a.any(1))[0].min() / k
+        got = qd.ink(f, [(f.hb.get_nominal_glyph(ord(c)), 0, 0, 0)], k)
+        if got:
+            a, _, y0 = got; ys, xs = np.nonzero(a); seen.append((qd.rings(a, xs, y0, k, H), qd.pieces(a), (y0 - ys.max() / k) / H, (y0 - ys.min() / k) / H))
+    if not seen:
+        return None
+    base = max((s[0] for s in seen), key=len); group = [[p] for p in base]; hits = [0] * len(base)
+    for rings, *_ in seen:                                  # the same loop in every font
+        left = list(range(len(base)))
+        for x, y in rings:
+            j = min(left, key=lambda j: (base[j][0] - x) ** 2 + (base[j][1] - y) ** 2); left.remove(j); hits[j] += 1; group[j].append((x, y))
+    loops = ", ".join(spot(*np.median(np.array(g), 0)) + ("" if h == len(seen) else "?") for g, h in zip(group, hits)) or "none"
+    low = [s[2] for s in seen]; high = [s[3] for s in seen]
+    below = "yes" if max(low) < -.10 else "no" if min(low) > -.06 else "yes/no"; height = "tall" if min(high) > 1.13 else "normal" if max(high) < 1.10 else "normal/tall"
+    return loops, height, below, "/".join(map(str, sorted({s[1] for s in seen}))), len(seen)
+
+
+def main(script):
+    mod = importlib.import_module(f"script_{script}"); cfg = qa.config(script); fonts = {p: set(TTFont(p).getBestCmap()) for p in cfg["trusted"]}; rows, one = [], []
+    for u, words in sorted(mod.WORDS.items()):
+        c = chr(u); got = facts(c, fonts, cfg["ref"])
+        if got is None:
+            sys.exit(f"U+{u:04X} is in none of the trusted fonts")
+        *f, n = got; one += [f"U+{u:04X}"] * (n == 1 and len(fonts) > 1); rows.append(" | ".join([f"U+{u:04X}", c, "letter", *f, words]))
+    note = "" if not one else f"Measured on one font only, because hardly any font has them: {' '.join(one) if len(one) < 60 else f'{len(one)} characters, {one[0]} to {one[-1]}'}\n"
+    out = f"{bs.bv.ROOT}/docs/scripts/{script}.txt"; n = len(fonts)
+    open(out, "w").write(HEAD.format(title=script.replace("_", " ").upper(), n=n, s="" if n == 1 else "s", about=mod.ABOUT, one=note) + "\n".join(rows) + "\n"); print(out, len(rows))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

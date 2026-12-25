@@ -19,8 +19,8 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 | 5 Native readers | Ideally two, one a type designer. Roger sends the test page |
 
 ```sh
-apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin,ben,asm,pan,guj,ori,tam,tel,kan,mal,sin} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-beng fonts-beng-extra fonts-lohit-beng-bengali hunspell-bn fonts-guru fonts-guru-extra fonts-lohit-guru fonts-gujr-extra fonts-lohit-gujr fonts-samyak-gujr hunspell-gu fonts-orya fonts-orya-extra fonts-lohit-orya fonts-samyak-orya fonts-lohit-taml fonts-samyak-taml fonts-lohit-telu fonts-telu-extra fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo fonts-lohit-knda fonts-knda fonts-lohit-mlym fonts-mlym hunspell-ml fonts-lklug-sinhala hunspell-si
-tools/get_trusted.sh anek-odia oriya baloo-bhaina-2 oriya hind-madurai tamil mukta-malar tamil catamaran tamil baloo-thambi-2 tamil noto-sans-telugu telugu noto-serif-telugu telugu hind-guntur telugu mandali telugu anek-telugu telugu baloo-tammudu-2 telugu noto-sans-kannada kannada noto-serif-kannada kannada baloo-tamma-2 kannada anek-kannada kannada noto-sans-malayalam malayalam noto-serif-malayalam malayalam manjari malayalam baloo-chettan-2 malayalam anek-malayalam malayalam noto-sans-sinhala sinhala noto-serif-sinhala sinhala abhaya-libre sinhala      # fonts that are not packages, for checking only
+apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin,ben,asm,pan,guj,ori,tam,tel,kan,mal,sin,chr} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-beng fonts-beng-extra fonts-lohit-beng-bengali hunspell-bn fonts-guru fonts-guru-extra fonts-lohit-guru fonts-gujr-extra fonts-lohit-gujr fonts-samyak-gujr hunspell-gu fonts-orya fonts-orya-extra fonts-lohit-orya fonts-samyak-orya fonts-lohit-taml fonts-samyak-taml fonts-lohit-telu fonts-telu-extra fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo fonts-lohit-knda fonts-knda fonts-lohit-mlym fonts-mlym hunspell-ml fonts-lklug-sinhala hunspell-si fonts-lg-aboriginal fonts-ancient-scripts fonts-sil-tagmukay
+tools/get_trusted.sh anek-odia oriya baloo-bhaina-2 oriya hind-madurai tamil mukta-malar tamil catamaran tamil baloo-thambi-2 tamil noto-sans-telugu telugu noto-serif-telugu telugu hind-guntur telugu mandali telugu anek-telugu telugu baloo-tammudu-2 telugu noto-sans-kannada kannada noto-serif-kannada kannada baloo-tamma-2 kannada anek-kannada kannada noto-sans-malayalam malayalam noto-serif-malayalam malayalam manjari malayalam baloo-chettan-2 malayalam anek-malayalam malayalam noto-sans-sinhala sinhala noto-serif-sinhala sinhala abhaya-libre sinhala noto-sans-cherokee cherokee noto-sans-lisu lisu noto-sans-osage osage noto-sans-deseret deseret noto-sans-shavian shavian noto-sans-ol-chiki ol-chiki noto-sans-tifinagh tifinagh      # fonts that are not packages, for checking only
 python3 tools/build_script.py hebrew         # preview font in build/scripts/
 python3 tools/qa_script.py hebrew            # checks 1 to 4 (--only 2 for one of them)
 python3 tools/qa_describe.py arabic          # the font against docs/scripts/arabic.txt (--trusted tests the file on trusted fonts)
@@ -30,6 +30,28 @@ python3 tools/make_reader_page.py hebrew     # page for check 5
 
 To add a script: write `tools/script_<name>.py` like `script_hebrew.py`, then add it to `TAGS` in `build_script.py` and to
 `SCRIPTS` in `qa_script.py` and `make_reader_page.py`.
+
+## The smaller scripts
+Small alphabets are drawn with `tools/alphabet.py`: each letter is one line of text in `tools/script_<name>.py`, next to the plain words for
+its description file and the settings for the checks (`QA`). `python3 tools/make_description.py <name>` writes `docs/scripts/<name>.txt`.
+`python3 tools/make_reader_page.py small` puts the reader tests of all of them on one page.
+
+No text recogniser knows most of these scripts. Check 2 then matches every letter, small and softened, against all letters of the trusted
+fonts, and passes when no more letters look like the wrong one than the trusted fonts show among themselves (1 in 20 with one trusted font).
+Font Bakery also reports `descent` for Deseret and Ol Chiki, which have nothing below the line; that goes away inside the main fonts.
+Several have only one or two published fonts, so their shapes rest on less evidence than the big scripts.
+
+All of these are **for review**:
+
+| Script | Characters | Check 2, Regular, per 1,000 at 12, 16, 40px (middle trusted font) | Known weak spots |
+|---|---|---|---|
+| Cherokee, 2026-12-25 | 172, both cases | reading: 0.6, 0.0, 1.1 (0.8, 0.3, 0.0) | ExtraBold: hooks close up in 23 forms, nearly all small letters |
+| Lisu, 2026-12-25 | 49 | matching: 16, 41, 24 (61, 61, 61) | None found. Many letters are Latin capitals turned round |
+| Osage, 2026-12-25 | 72, both cases | matching: 28, 28, 0 (one font) | ExtraBold: 3 small letters close up. The accents that Osage puts over vowels are not in the preview yet |
+| Deseret, 2026-12-25 | 80, both cases | matching: 163, 175, 150 (388, 425, 400) | ExtraBold: the bar inside 𐐧 touches its ring |
+| Shavian, 2026-12-25 | 48 | matching: 0, 0, 0 (one font) | ExtraBold: 𐑸 and 𐑹 close up |
+| Ol Chiki, 2026-12-25 | 48 | matching: 0, 0, 0 (0, 0, 0) | ExtraBold: 8 letters close up, ᱫ most |
+| Tifinagh, 2026-12-25 | 59, with the Tuareg letters | matching: 295, 277, 281 (402, 384, 393) | ExtraBold: the two rings of ⵓ touch. The joined pairs of Tuareg writing are not in the preview yet |
 
 ## Zoomed in: still to do
 The zoom check came with Thai. Run on the earlier scripts (2026-12-25) it marks 8 drawings in Hebrew, 14 in Armenian, 32 in Georgian,
