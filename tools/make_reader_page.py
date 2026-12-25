@@ -31,7 +31,20 @@ OD = "ସମସ୍ତ ମନୁଷ୍ୟ ଜନ୍ମକାଳରୁ ସ୍ୱ�
 GU = "સવારે અમે નદી કિનારે ફરવા ગયા. બજારમાં તાજાં શાકભાજી અને ફળ વેચાતાં હતાં. વરસાદ પડે તે પહેલાં બાળકો શાળાએથી ઘરે પાછાં આવ્યાં."
 PA = "ਸਵੇਰੇ ਅਸੀਂ ਨਦੀ ਦੇ ਕੰਢੇ ਸੈਰ ਕਰਨ ਗਏ। ਬਾਜ਼ਾਰ ਵਿੱਚ ਤਾਜ਼ੀਆਂ ਸਬਜ਼ੀਆਂ ਅਤੇ ਫਲ ਵਿਕ ਰਹੇ ਸਨ। ਮੀਂਹ ਪੈਣ ਤੋਂ ਪਹਿਲਾਂ ਬੱਚੇ ਸਕੂਲ ਤੋਂ ਘਰ ਮੁੜ ਆਏ।"
 BN = "সকালে নদীর ধারে হাঁটতে হাঁটতে আমরা গল্প করছিলাম। বাজারে তাজা মাছ, সবজি আর ফল বিক্রি হচ্ছিল। বৃষ্টি নামার আগে ছেলেমেয়েরা স্কুল থেকে বাড়ি ফিরল।"
+TA = "காலையில் நாங்கள் ஆற்றங்கரையில் நடந்து சென்றோம். சந்தையில் புதிய காய்கறிகளும் பழங்களும் விற்றார்கள். மழை பெய்வதற்கு முன் குழந்தைகள் பள்ளியிலிருந்து வீடு திரும்பினார்கள்."
 SCRIPTS = {
+    "tamil": dict(name="Tamil", lang="ta", dir="ltr", own="எந்த எழுத்து அல்லது சொல் தவறாகத் தோன்றுகிறதோ, அதைத் தட்டவும்.", version="1", parts=[
+        ("letters", "The letters", SHAPE, "big", list("அஆஇஈஉஊஎஏஐஒஓஔஃகஙசஞடணதநபமயரலவழளறனஜஶஷஸஹ") + ["க்ஷ", "ஸ்ரீ"]),
+        ("vowels", "Vowel signs", SHAPE, "mid", ["க" + c for c in "ாிீுூெேைொோௌ்"] + ["டி", "டீ", "மி", "லீ", "ணை", "றா"]),
+        ("bold", "The letters in bold", BOLD, "big bold", list("அஆஇஈஉஊஎஏஐஒஓஔஃகஙசஞடணதநபமயரலவழளறனஜஶஷஸஹ") + ["க்ஷ", "ஸ்ரீ"]),
+        ("alike", "Letters that are easy to mix up", ALIKE, "mid", ["க த ச", "ந ர ற", "ன ண", "ல வ", "ள ன", "ம ழ", "ப ட ம", "எ ஏ", "ஒ ஓ", "உ ஊ", "இ ஞ", "ங ந", "கு டு", "று நு", "ஷ ஹ", "க ௧", "எ ௭", "அ ௮"]),
+        ("joined", "Letters with u and uu", "Are these the forms you expect? Tap any that look wrong or old-fashioned.", "mid", [c + v for v in "ுூ" for c in "கஙசஞடணதநபமயரலவழளறனஜஷஸஹ"]),
+        ("text", "Normal reading size", UNEVEN, "text", TA.split()),
+        ("small", "Small text", "Tap any word that is hard to read.", "small", TA.split()),
+        ("points", "Words with many signs", "Tap a word if a sign is missing, misplaced or touching.", "points", "தமிழ்நாடு கூட்டுறவு சிறுத்தை மூங்கில் வீட்டுக்கு நூற்றாண்டு பௌர்ணமி ஞாயிறு எழுத்து புத்தகம் கிணற்றுநீர் ஜூலை ஹோட்டல் பஸ் லக்ஷ்மி ஊஞ்சல்".split()),
+        ("mixed", "Beside English and numbers", "Does the Tamil look the same size and weight as the English?", "text", ["சென்னை", "Chennai", "தமிழ்", "Tamil", "2026", "புத்தகம்", "Book", "தண்ணீர்", "Water"]),
+        ("old", "Old numbers and signs", "Few people use these. Tap any you know that look wrong.", "mid", span(0xBE6, 0xBFA)),
+    ]),
     "odia": dict(name="Odia", lang="or", dir="ltr", own="ଯେଉଁ ଅକ୍ଷର କିମ୍ବା ଶବ୍ଦ ଭୁଲ ଲାଗୁଛି, ତା ଉପରେ ଟିପନ୍ତୁ।", version="1", parts=[
         ("letters", "The letters", SHAPE, "big", list("ଅଆଇଈଉଊଋଏଐଓଔକଖଗଘଙଚଛଜଝଞଟଠଡଢଣତଥଦଧନପଫବଭମଯରଲଳଶଷସହୱ") + ["ଡ଼", "ଢ଼", "ୟ", "କ୍ଷ", "ଜ୍ଞ"]),
         ("vowels", "Vowel signs and other signs", SHAPE, "mid", ["କ" + c for c in "ାିୀୁୂୃେୈୋୌଂଃଁ"] + ["କ୍", "ର୍କ", "ଧି", "ଖି", "ଥି", "ଯି", "ୱା", "।", "୰"]),
