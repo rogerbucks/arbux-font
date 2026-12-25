@@ -45,7 +45,16 @@ BENG = [chr(u) for u in (*range(0x985, 0x98C), 0x98F, 0x990, 0x993, 0x994, *rang
 GURU = [chr(u) for u in (0xA05, 0xA06, 0xA07, 0xA08, 0xA09, 0xA0A, 0xA0F, 0xA10, 0xA13, 0xA14, *range(0xA15, 0xA29), *range(0xA2A, 0xA31), 0xA32, 0xA35, 0xA38, 0xA39, 0xA5C, 0xA72, 0xA73)]
 GUJR = [chr(u) for u in (*range(0xA85, 0xA8C), 0xA8D, 0xA8F, 0xA90, 0xA91, 0xA93, 0xA94, *range(0xA95, 0xAA9), *range(0xAAA, 0xAB1), 0xAB2, 0xAB3, *range(0xAB5, 0xABA))]
 ORYA = [chr(u) for u in (*range(0xB05, 0xB0C), 0xB0F, 0xB10, 0xB13, 0xB14, *range(0xB15, 0xB29), *range(0xB2A, 0xB31), 0xB32, 0xB33, *range(0xB36, 0xB3A), 0xB5C, 0xB5D, 0xB5F, 0xB71)]
-SCRIPTS = {"odia": dict(
+TAML = [chr(u) for u in (*range(0xB85, 0xB8B), *range(0xB8E, 0xB91), *range(0xB92, 0xB95), 0xB95, 0xB99, 0xB9A, 0xB9C, 0xB9E, 0xB9F, 0xBA3, 0xBA4, *range(0xBA8, 0xBAB), *range(0xBAE, 0xBBA))]
+SCRIPTS = {"tamil": dict(
+    code="Taml", ocr="tam", again=True, letters=TAML, words="tesseract:tam", ref="ப", joined=False, bases=TAML[12:],
+    trusted=[FREE + f for f in ("noto/NotoSansTamil-Regular.ttf", "noto/NotoSerifTamil-Regular.ttf", "lohit-tamil/Lohit-Tamil.ttf", "samyak-fonts/Samyak-Tamil.ttf")] + [NPM + f for f in ("hind-madurai.ttf", "mukta-malar.ttf", "catamaran.ttf", "baloo-thambi-2.ttf")],
+    marks=[*"ாிீுூெேைொோௌ்"], room=(-620, 1330),
+    # The start of the Universal Declaration of Human Rights in Tamil, and words with every letter and sign
+    pointed="மனிதப் பிறிவியினர் சகலரும் சுதந்திரமாகவே பிறக்கின்றனர் அவர்கள் மதிப்பிலும் உரிமைகளிலும் சமமானவர்கள் அவர்கள் நியாயத்தையும் மனச்சாட்சியையும் இயற்பண்பாகப் பெற்றவர்கள் அவர்கள் ஒருவருடனொருவர் சகோதர உணர்வுப் பாங்கில் நடந்துகொள்ளல் வேண்டும் "
+            "தமிழ் அம்மா ஆடு இலை ஈட்டி உலகம் ஊஞ்சல் எறும்பு ஏணி ஐந்து ஒட்டகம் ஓடம் ஔவை அஃது இஃது குடும்பம் கூடை சுவை சூரியன் ஞானம் நுங்கு நூல் பூனை புலி முயல் மூக்கு யுகம் யூகம் ருசி ரூபாய் வுவூ வீடு வானம் மழை பழுது வாழூர் களுக்கு உள்ளூர் காற்று ஆறூர் மணு கண்ணூர் பனு எனூர் பலூன் சொல்லுங்கள் "
+            "ஜன்னல் ஜூன் ஜுலை ஷாஜகான் ஸ்ரீ ஶ்ரீ ஹரி ஹூக்ளி க்ஷத்திரியர் பக்ஷி வருஷம் விஷூ ஸ்தலம் பஸ்ஸு கிணறு நீலம் டிசம்பர் டீ நாடு வீட்டூர் பாட்டி மொழி யோகா கௌதமர் செய்தி பேருந்து பையன் ௐ ௦௧௨௩௪௫௬௭௮௯ ௰௱௲ ௳௴௵௶௷௸௹௺"),
+    "odia": dict(
     code="Orya", ocr="ori", again=True, small=[11.5, 12, 12.5], taught=("Lohit-Odia", "Samyak-Oriya", "utkal"),      # the recogniser learned Odia from these fonts: printed, but not the pass mark
     letters=ORYA, words="tesseract:ori", ref="ନ", joined=False, hanging=True, bases=[c for c in ORYA[11:] if ord(c) not in (0xB5C, 0xB5D)],
     trusted=[FREE + f for f in ("noto/NotoSansOriya-Regular.ttf", "lohit-oriya/Lohit-Odia.ttf", "samyak-fonts/Samyak-Oriya.ttf", "fonts-orya-extra/utkal.ttf")] + [NPM + f for f in ("anek-odia.ttf", "baloo-bhaina-2.ttf")],

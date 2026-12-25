@@ -91,9 +91,9 @@ def check_joined(script, path, wght=None, opsz=16):
     return out, seen
 
 
-REF = {"thai": "\u0e01", "lao": "\u0e97", "hindi": "\u0928", "bengali": "\u09a8", "punjabi": "\u0a38", "gujarati": "\u0aa8", "odia": "\u0b28"}      # the letter that sets the normal height
+REF = {"thai": "\u0e01", "lao": "\u0e97", "hindi": "\u0928", "bengali": "\u09a8", "punjabi": "\u0a38", "gujarati": "\u0aa8", "odia": "\u0b28", "tamil": "\u0baa"}      # the letter that sets the normal height
 DOT_BELOW = "\u093c\u09bc\u0a3c\u0abc\u0b3c"
-CARRIER = {"thai": "\u0e01", "lao": "\u0e94", "hindi": "\u0928", "bengali": "\u09a8", "punjabi": "\u0a38", "gujarati": "\u0aa8", "odia": "\u0b28"}
+CARRIER = {"thai": "\u0e01", "lao": "\u0e94", "hindi": "\u0928", "bengali": "\u09a8", "punjabi": "\u0a38", "gujarati": "\u0aa8", "odia": "\u0b28", "tamil": "\u0baa"}
 
 
 def ink(face, run, k, pad=8):
@@ -199,6 +199,8 @@ def check_hanging(script, path, wght=None, opsz=16):
             say("missing"); continue
         carrier = "\u092a" if c == "\u093c" else CARRIER[script]; whole = f.shape(carrier + c)[0]; bg = f.shape(carrier)[0][0][0]      # na and a dot are one character
         run = f.shape(c)[0] if where == "letter" else whole[1:] if where == "below" and c not in DOT_BELOW else [r for r in whole if r[0] != bg]      # a letter may change under a sign below it
+        if script == "tamil" and (where == "letter" and ud.category(c)[0] == "M" or not any(r[0] == bg for r in whole)):
+            run = [(f.hb.get_nominal_glyph(cp), 0, 0, 0)]    # a sign that makes one shape with its letter: look at the sign alone
         if c in DOT_BELOW and whole[0][0] != bg:
             run = [(f.hb.get_nominal_glyph(cp), 0, 0, 0)]    # the font joins them, so look at the dot alone
         got = ink(f, run, k)
@@ -244,6 +246,7 @@ TRUSTED = {"thai": [qa.FREE + "noto/NotoLoopedThai-Regular.ttf", *TLWG], "lao": 
            "bengali": [qa.FREE + p for p in ("noto/NotoSansBengali-Regular.ttf", "lohit-bengali/Lohit-Bengali.ttf", "freefont/FreeSans.ttf", "noto/NotoSerifBengali-Regular.ttf", "fonts-beng-extra/Mukti.ttf", "fonts-beng-extra/LikhanNormal.ttf")],
            "gujarati": [qa.FREE + p for p in ("noto/NotoSansGujarati-Regular.ttf", "lohit-gujarati/Lohit-Gujarati.ttf", "noto/NotoSerifGujarati-Regular.ttf", "fonts-gujr-extra/Rekha.ttf", "samyak-fonts/Samyak-Gujarati.ttf")],
            "odia": [qa.FREE + p for p in ("noto/NotoSansOriya-Regular.ttf", "lohit-oriya/Lohit-Odia.ttf", "samyak-fonts/Samyak-Oriya.ttf", "fonts-orya-extra/utkal.ttf")],
+           "tamil": [qa.FREE + "noto/NotoSansTamil-Regular.ttf", qa.FREE + "lohit-tamil/Lohit-Tamil.ttf", *(qa.NPM + n + ".ttf" for n in ("hind-madurai", "mukta-malar", "catamaran", "baloo-thambi-2"))],
            "punjabi": [qa.FREE + p for p in ("noto/NotoSansGurmukhi-Regular.ttf", "lohit-punjabi/Lohit-Gurmukhi.ttf", "fonts-guru-extra/Saab.ttf", "noto/NotoSerifGurmukhi-Regular.ttf")],
            "hindi": [qa.FREE + p for p in ("noto/NotoSansDevanagari-Regular.ttf", "lohit-devanagari/Lohit-Devanagari.ttf", "freefont/FreeSans.ttf", "noto/NotoSerifDevanagari-Regular.ttf",
                                            "fonts-deva-extra/kalimati.ttf", "fonts-deva-extra/samanata.ttf", "fonts-deva-extra/chandas1-2.ttf")],

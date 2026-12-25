@@ -1,0 +1,253 @@
+TAMIL SCRIPT: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Stems, loops and parts were measured on five published fonts, never on our drawings.
+Then tested on trusted fonts. tools/qa_describe.py checks a font against it.
+
+HOW TO READ IT
+Tamil letters stand on the line. There is no headline, and no letters are stacked.
+Stem: an upright from the top to the foot, at the right, in the middle, or none.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "under" is below the line, "over" above the letters.
+"?" after a loop means it is optional: styles differ. Many fonts leave the small ring of a, i and u open.
+A slash means either is right. Below: whether the character drops clearly below the line ("yes/no": styles differ).
+Parts: how many separate pieces. Where: letter, or a sign above, left or right of one.
+The old fractions and signs of accounts (U+11FC0 to U+11FFF) were measured on one font only: few fonts have them.
+
+CHARACTERS
+code | character | where | headline | stem | loops | below | parts | description
+U+0B82 | ஂ | above | - | - | 1 | - | 1 | a small ring or dot above the letter: hardly used in Tamil
+U+0B83 | ஃ | letter | none | none | top/over middle, bottom/middle left, bottom/middle right | no/yes | 3 | three small rings in a triangle, one over two
+U+0B85 | அ | letter | none | right | middle/top middle?, bottom left/middle | no/yes | 1 | a small ring at the upper left whose stroke turns down at the right, round a wide flat bowl at the foot, and on as a bar to a right stem
+U+0B86 | ஆ | letter | none | right/none | middle/top left/middle?, bottom left/middle | yes | 1 | the letter a with a hook under its stem that turns back to the left
+U+0B87 | இ | letter | none | right/none | middle/top left/middle?, bottom/under middle, under middle/right, under left | yes | 1 | a small ring in a big arch, over a wide bow with a loop at each side, and a long leg at the right
+U+0B88 | ஈ | letter | none | right/middle/none | none | no | 3 | two stems under a bar, with one dot between them and one dot at the right
+U+0B89 | உ | letter | none | none | middle/top left? | no | 1 | a small ring at the upper left whose stroke turns back to the left and ends in a long flat foot
+U+0B8A | ஊ | letter | none | none | middle/top left?, middle middle | no | 2 | the letter u with a small letter lla over its foot
+U+0B8E | எ | letter | none | right/none | bottom/middle left/middle | no/yes | 1 | a ring like a 6 whose stroke turns over into a bar at the top, and a right stem under the bar
+U+0B8F | ஏ | letter | none | right/none | bottom/middle left/middle | yes | 1 | the letter e with a slanting stroke at the foot of its stem
+U+0B90 | ஐ | letter | none | none | middle/top left? | yes | 1 | a small ring and two arches at the top, a flat waist, and a wide w at the foot
+U+0B92 | ஒ | letter | none | right/none | bottom/middle left, bottom/middle middle/right? | yes | 1 | a ring at the left under one big arch that ends in a hook, and a tail below that turns back to the left
+U+0B93 | ஓ | letter | none | right/none | bottom/middle left, under left/middle? | yes | 1 | the letter o with a ring at the end of its tail
+U+0B94 | ஔ | letter | none | right | bottom/middle left, bottom/middle left/middle?, bottom/middle middle/right | yes | 2 | the letter o and beside it the letter lla
+U+0B95 | க | letter | none | middle/none | middle/top left/middle, bottom/middle left/middle | no/yes | 1 | a box with a bar through it, a bowl at the lower left and a hook at the lower right
+U+0B99 | ங | letter | none | right | none | no | 1 | two stems under a bar, a hook at the second, and a flat foot that runs to a right stem
+U+0B9A | ச | letter | none | right/middle/none | middle/top middle, bottom/middle left/middle | no/yes | 1 | a box with a bar through it and a bowl at the lower left: ka without its right hook
+U+0B9C | ஜ | letter | none | none | middle/top left?, under right? | yes | 1 | the top of the letter ai over a long s that ends in a ring below
+U+0B9E | ஞ | letter | none | right/middle/none | bottom/middle left/middle | yes | 1 | the letter e inside a long curve that comes from the upper left, round below, and joins its stem at the right
+U+0B9F | ட | letter | none | none | none | no | 1 | a left stem and a flat foot, like an L
+U+0BA3 | ண | letter | none | right | bottom/middle middle/right, bottom/middle left/middle, bottom/middle left | no/yes | 1 | a ring like a 6 and two loops in a row, then a bar with a stem
+U+0BA4 | த | letter | none | middle/none | middle/top left/middle, bottom/middle left/middle | yes | 1 | the letter ka whose right hook goes on below and back to the left, with a drop at its end
+U+0BA8 | ந | letter | none | middle/none | none | yes | 1 | two stems under a bar, and a hook from the second that goes below and back to the left
+U+0BA9 | ன | letter | none | right | bottom/middle middle, bottom/middle left | no/yes | 1 | a ring like a 6 and one loop, then a bar with a stem
+U+0BAA | ப | letter | none | right | none | no | 1 | two stems on a flat foot, open at the top
+U+0BAE | ம | letter | none | right | middle middle/right | no | 1 | a stem and a flat foot that closes into a tall round loop at the right
+U+0BAF | ய | letter | none | right | none | no/yes | 1 | three stems on a foot, the first joined by a round bend
+U+0BB0 | ர | letter | none | right/middle/none | none | yes | 1 | two stems under a bar, the second with a slanting stroke at its foot
+U+0BB1 | ற | letter | none | right | none | yes | 1 | two arches like an m, the second goes below and back to the left
+U+0BB2 | ல | letter | none | right | bottom/middle left | no/yes | 1 | a ring like a 6, an arch and a cup, open at the top right
+U+0BB3 | ள | letter | none | right/none | bottom/middle left | no/yes | 1 | a ring like a 6, an arch, and two stems under a bar
+U+0BB4 | ழ | letter | none | right | middle middle/right | yes | 1 | the letter ma with a curl below it
+U+0BB5 | வ | letter | none | right | bottom/middle left | no/yes | 1 | a ring like a 6, an arch, and a flat foot that runs to a right stem
+U+0BB6 | ஶ | letter | none | right | middle right | no/yes | 1 | two cups with a bar over the second, like a u joined to a closed box
+U+0BB7 | ஷ | letter | none | right/middle/none | middle/top middle/right?, bottom/middle left, bottom/middle right | yes | 1 | the letter va whose foot runs to a small loop with a long slanting stroke through it
+U+0BB8 | ஸ | letter | none | right | bottom/middle left | no/yes | 1 | a ring like a 6, two arches and a cup, open at the top right
+U+0BB9 | ஹ | letter | none | right | bottom/middle left | yes | 1 | the letter va joined to the letter rra
+U+0BBE | ா | right | - | - | 0 | - | 1 | a sign after the letter: two stems under a bar
+U+0BBF | ி | letter | none | right | none | no | 1 | a sign after the letter: an arch that rises over it and comes down as a stem
+U+0BC0 | ீ | letter | none | none | over middle/right | no | 1 | a sign over the letter's right end: a curl that ends in a ring
+U+0BC1 | ு | letter | none | none | middle/top middle/right | no | 1 | a sign after or under the letter: its shape changes with the letter
+U+0BC2 | ூ | letter | none | none | middle/top middle | no | 1 | a sign after or under the letter: its shape changes with the letter
+U+0BC6 | ெ | left | - | - | 1 | - | 1 | a sign before the letter: a tall arch with a ring at its lower left and a stem at the right
+U+0BC7 | ே | left | - | - | 2 | - | 1 | a sign before the letter: a tall curve with a ring at each end
+U+0BC8 | ை | left | - | - | 2 | - | 1 | a sign before the letter: a ring like a 6, one loop and an arch down to the line
+U+0BCA | ொ | letter | none | right | bottom/middle left | no/yes | 2/3/14/18 | two signs, the one for e before the letter and the one for aa after it
+U+0BCB | ோ | letter | none | right | over left/middle, bottom/middle left/middle | no/yes | 2/3/14/18 | two signs, the one for ee before the letter and the one for aa after it
+U+0BCC | ௌ | letter | none | right | bottom/middle left, bottom/middle middle/right | no/yes | 2/3/14/18 | two signs, the one for e before the letter and one like the letter lla after it
+U+0BCD | ் | above | - | - | 0 | - | 1 | a dot above the letter: no vowel
+U+0BD0 | ௐ | letter | none | right/none | middle middle?, bottom/middle left, bottom/under middle?, under left/middle? | yes | 2/3 | the holy syllable om: the letter o with a small ma and its dot inside
+U+0BD7 | ௗ | right | - | - | 1 | - | 1 | the second part of the sign au, like the letter lla
+U+0BE6 | ௦ | letter | none | right/none | middle middle | no/yes | 1 | zero: a ring
+U+0BE7 | ௧ | letter | none | middle/none | middle/top left/middle, bottom/middle left/middle | no/yes | 1 | one: the same shape as the letter ka
+U+0BE8 | ௨ | letter | none | none | middle/top left/middle? | no | 1 | two: like the letter u, with an open loop
+U+0BE9 | ௩ | letter | none | none | none | no | 1 | three: the letter nga without its right stem
+U+0BEA | ௪ | letter | none | middle/none | middle/top left/middle, bottom/middle left/middle | no/yes | 1 | four: the letter ca with a short stem at the end of its bar
+U+0BEB | ௫ | letter | none | right/middle/none | none | yes | 1 | five: two stems under a bar inside a big round curve, open at the upper right
+U+0BEC | ௬ | letter | none | middle/none | middle/top left/middle, bottom/middle left | no/yes | 1 | six: the letter ca with two short legs under its bar
+U+0BED | ௭ | letter | none | right/none | bottom/middle left/middle | no/yes | 1 | seven: the same shape as the letter e
+U+0BEE | ௮ | letter | none | right | middle/top middle?, bottom left/middle | no/yes | 1 | eight: like the letter a, with an open loop
+U+0BEF | ௯ | letter | none | right/middle/none | middle/top left/middle, bottom/middle left, bottom/middle middle/right | no/yes | 1 | nine: a box and a bowl like ka, then a ring under an arch
+U+0BF0 | ௰ | letter | none | right/middle/none | none | no/yes | 1 | ten: two cups like a w, the last stroke goes up and turns over to the left
+U+0BF1 | ௱ | letter | none | right/none | none | no | 1 | one hundred: an arch, and two stems under a bar
+U+0BF2 | ௲ | letter | none | middle/none | middle/top left/middle, bottom/middle left, bottom middle/right? | yes | 1 | one thousand: the letter ca with a leg that hooks below and back to the left
+U+0BF3 | ௳ | letter | none | right/middle/none | bottom/middle left | no/yes | 1 | day: the letter va without its right stem
+U+0BF4 | ௴ | letter | none | middle/none | over middle/right, over right?, middle middle | no | 1 | month: the letter ma with a small raised hook
+U+0BF5 | ௵ | letter | none | right/none | bottom/middle left | yes | 1 | year: a group of letters inside a big curve
+U+0BF6 | ௶ | letter | none | right | under left/middle | yes | 1 | debit: the letter pa whose right stem loops below to the left and runs on to another stem
+U+0BF7 | ௷ | letter | none | right/middle/none | bottom/middle left, bottom/middle middle/right | no/yes | 1 | credit: the letter e joined to a small ring under an arch
+U+0BF8 | ௸ | letter | none | right/middle/none | bottom/middle middle, middle/top right?, bottom/middle left, bottom/middle right | yes | 1 | as above: a big arch with a ring, a loop, and the end of the letter ssa
+U+0BF9 | ௹ | letter | none | right/middle/none | over middle/right?, over middle? | yes | 1 | rupee: two stems under a bar inside a big curve with a small raised hook
+U+0BFA | ௺ | letter | none | middle/none | over middle/right? | no/yes | 1 | number: the letter na with a small raised hook
+U+11FC0 | 𑿀 | letter | none | right/none | middle/top middle/right, bottom/middle left, bottom/middle middle/right | yes | 1 | one 320th: the letter va joined by an arch to the letter ta
+U+11FC1 | 𑿁 | letter | none | right/middle/none | none | no/yes | 1 | one 160th: a stem and a bar, and a second stem that swings round and back over the top
+U+11FC2 | 𑿂 | letter | none | none | top left/middle | yes | 1 | one 80th: a small ring over a big open curl, like an 8
+U+11FC3 | 𑿃 | letter | none | middle/none | over middle/right, top left | yes | 1 | one 64th: a small ring, a deep cup, and a loop at the top right
+U+11FC4 | 𑿄 | letter | none | right/middle/none | middle/top left/middle, middle/top middle?, bottom/middle left | no | 1 | one 40th: the box of ka, a small cup and a stem
+U+11FC5 | 𑿅 | letter | none | none | middle/top left, middle/top middle?, bottom/middle left | no | 1 | one 32nd: the box of ka and three small cups that climb to the right
+U+11FC6 | 𑿆 | letter | none | none | bottom/middle middle/right, bottom/middle middle/right? | yes | 1 | three 80ths: the letter nga without its right stem, joined to the sign for one 80th
+U+11FC7 | 𑿇 | letter | none | right/middle/none | middle/top left, bottom/middle left, bottom/under middle | yes | 1 | three 64ths: the letter ka whose right side makes a small loop below and a cup
+U+11FC8 | 𑿈 | letter | none | right/middle/none | none | no | 1 | one 20th: a round cup
+U+11FC9 | 𑿉 | letter | none | middle/none | none | no | 1 | one 16th: a cup, a small bump and a second cup higher up
+U+11FCA | 𑿊 | letter | none | middle/none | none | yes | 1 | one 16th, another shape: a cup, an arch and an open curl below
+U+11FCB | 𑿋 | letter | none | none | over left/middle | no | 1 | one 10th: a small ring over two cups like a w
+U+11FCC | 𑿌 | letter | none | right/middle/none | bottom/middle left, under middle | yes | 1 | one 8th: the letter ha whose end loops below and runs to a stem
+U+11FCD | 𑿍 | letter | none | right/middle/none | none | no | 1 | three 20ths: two stems and a cup whose end swings back over the top
+U+11FCE | 𑿎 | letter | none | none | none | yes | 1 | three 16ths: two stems and a wave of cups below
+U+11FCF | 𑿏 | letter | none | right/middle/none | middle/top left/middle, bottom/middle left | no | 1 | one 5th: the letter ka whose right side is a cup
+U+11FD0 | 𑿐 | letter | none | right/middle/none | over left | no | 1 | one quarter: a small ring over a cup with a tall right stem
+U+11FD1 | 𑿑 | letter | none | none | middle/top left/middle | yes | 1 | one half: a small ring whose stroke swings down to the left
+U+11FD2 | 𑿒 | letter | none | none | none | yes | 1 | one half, another shape: a 3 inside a big curve
+U+11FD3 | 𑿓 | letter | none | right/none | middle/top middle/right, bottom/middle left, bottom/middle middle/right | yes | 1 | three quarters: a ring like a 6 joined to the letter ta
+U+11FD4 | 𑿔 | letter | none | middle/none | over middle/right, over/top middle?, middle/top left/middle, bottom/middle left | no | 1 | the sign that makes a fraction 320 times smaller: the letter ka with a small raised loop
+U+11FD5 | 𑿕 | letter | none | none | bottom/middle left | no | 1 | unhusked rice: a ring like a 6, two arches, and a long flat foot
+U+11FD6 | 𑿖 | letter | none | middle/none | bottom/middle left, under middle/right, under left/middle | yes | 1 | a measure: a letter that loops below and ends in a small ring under an arch
+U+11FD7 | 𑿗 | letter | none | right/middle/none | bottom/middle left, under left/middle | yes | 1 | a measure: the same start, and its foot runs to a right stem
+U+11FD8 | 𑿘 | letter | none | right/middle/none | middle/top middle, bottom/middle middle | yes | 1 | a measure: an arch joined to the letter ta
+U+11FD9 | 𑿙 | letter | none | right/none | middle/top middle/right, bottom/middle middle/right | yes | 1 | a measure: the letter nga without its right stem, joined to the letter ta
+U+11FDA | 𑿚 | letter | none | none | none | yes | 1 | a measure: a stem, a flat foot, and a short stroke down
+U+11FDB | 𑿛 | letter | none | right/middle/none | over left, middle/top middle, bottom/middle middle, under middle | yes | 1 | a measure: a small ring joined to the letter ta with the sign u
+U+11FDC | 𑿜 | letter | none | right/middle/none | none | no | 1 | a measure: a stem, a bar, two arches, and a long stroke back over the top
+U+11FDD | 𑿝 | letter | none | none | middle/top left/middle, bottom/middle left | no | 1 | a small coin: the box of ka, an arch, and a flat foot
+U+11FDE | 𑿞 | letter | none | middle/none | none | no | 1 | a coin: a round cup with a long bar at the top right
+U+11FDF | 𑿟 | letter | none | right/middle/none | none | no | 1 | a gold coin: a bar whose end falls into a big open curl
+U+11FE0 | 𑿠 | letter | none | none | over left, bottom/middle middle/right | no | 1 | a gold coin: a small ring, a cup, a loop and a flat foot
+U+11FE1 | 𑿡 | letter | none | right/middle/none | under middle | yes | 1 | a weight: the letters pa and rra joined, with a loop below that runs to a stem
+U+11FE2 | 𑿢 | letter | none | right/none | middle/top left/middle, bottom/middle middle/right, bottom/middle left/middle | yes | 1 | a measure of land: ka inside a big curve that ends in a small loop
+U+11FE3 | 𑿣 | letter | none | middle/none | middle/top middle/right, bottom/middle left | no | 1 | a measure of land: the letter la with a tall curl that ends in a loop
+U+11FE4 | 𑿤 | letter | none | none | bottom/middle middle/right, under middle | yes | 1 | wet farmland: two stems and an arch, joined to the box of ca below
+U+11FE5 | 𑿥 | letter | none | middle/none | under left/middle, under middle/right | yes | 1 | dry farmland: the letter pa with two small loops under its stem
+U+11FE6 | 𑿦 | letter | none | middle/none | none | yes | 1 | land: two stems in a big curve whose end waves to the right
+U+11FE7 | 𑿧 | letter | none | right/none | middle/top left/middle, bottom left/middle, under middle | yes | 1 | salt pan: the letter a whose stem loops below and runs to a stem
+U+11FE8 | 𑿨 | letter | none | middle/none | bottom/middle left, under middle, under middle/right | yes | 1 | credit in old accounts: the letter va with two small loops under its stem
+U+11FE9 | 𑿩 | letter | none | none | none | no | 1 | number in old accounts: two stems, two arches, and a flat foot
+U+11FEA | 𑿪 | letter | none | none | under middle | yes | 1 | current: the same start, and its end loops below and runs to a stem
+U+11FEB | 𑿫 | letter | none | none | over middle/right, middle/top left, bottom/middle left | no | 1 | and odd, a bit more: the letter ca with a wave of small arches over it
+U+11FEC | 𑿬 | letter | none | middle/none | over middle/right, over middle? | no | 1 | spent: the letter pa with a raised loop at its top right
+U+11FED | 𑿭 | letter | none | middle/none | middle/top left/middle, bottom left, under middle, under middle/right | yes | 1 | total: the letter a with two small loops under its stem
+U+11FEE | 𑿮 | letter | none | middle/none | bottom/middle left, bottom/under middle/right, under middle/right | yes | 1 | in possession: the letter va with a small ca at the foot of its stem
+U+11FEF | 𑿯 | letter | none | right/none | middle middle/right | yes | 1 | starting from: the letter ma in a big curve whose end waves to the right
+U+11FF0 | 𑿰 | letter | none | right/middle/none | middle middle/right | yes | 1 | and the rest: the letter ma in a big curve that closes over the top
+U+11FF1 | 𑿱 | letter | none | middle/none | bottom/middle left, under middle/right, under left/middle | yes | 1 | and others: the letter va with a loop below, joined to a small letter la
+U+11FFF | 𑿿 | letter | none | middle/none | bottom/middle left | no | 1 | end of text: a ring like a 6 and three arches that get smaller, with a flat foot
+
+A LETTER WITH ITS VOWEL
+A letter and i, ii, u or uu make one shape. The vowel sign must touch the letter or stand close to it, and u and uu change with the letter.
+rule | how it must look
+i | an arch rises from the letter's right end and comes down as a stem: கி
+ii | a curl over the letter's right end that ends in a ring: கீ
+i, ii with tta | inside the letter, on its flat foot: டி டீ
+u, stem down | the right stem goes below the line: ஙு பு யு வு
+u, big curve | a curve from the upper left, round below and up at the right: கு மு ரு ளு ழு
+u, loop | the right side loops below to the left and runs on to a new stem: ஞு ணு து நு னு று லு
+uu | as u, with a ring, a second stem or a longer curve: கூ மூ தூ பூ
+u, uu with letters from Sanskrit | a sign after the letter: ஜு ஷூ
+no vowel | a dot over the letter: க்
+
+SEQUENCES
+text | parts | headline | wider than one letter | what it is
+கி | 1 | none | yes/no | ka with i: an arch over its right end that comes down as a stem
+கீ | 1 | none | yes/no | ka with ii: a curl over its right end that ends in a ring
+கு | 1 | none | yes/no | ka with u: inside a big curve from the upper left
+கூ | 1 | none | yes/no | ka with uu: with a ring under an arch at the right
+ஙி | 1 | none | yes/no | nga with i: an arch over its right end that comes down as a stem
+ஙீ | 1 | none | yes/no | nga with ii: a curl over its right end that ends in a ring
+ஙு | 1 | none | yes/no | nga with u: its right stem goes below the line
+ஙூ | 1 | none | yes/no | nga with uu: its right stem goes below the line, with a curve back to the left
+சி | 1 | none | yes/no | ca with i: an arch over its right end that comes down as a stem
+சீ | 1 | none | yes/no | ca with ii: a curl over its right end that ends in a ring
+சு | 1 | none | yes/no | ca with u: a leg under its bar
+சூ | 1 | none | yes/no | ca with uu: the same leg, and a big curve below
+ஜி | 1 | none | yes/no | ja with i: an arch over its right end that comes down as a stem
+ஜீ | 1 | none | yes/no | ja with ii: a curl over its right end that ends in a ring
+ஜு | 1 | none | yes/no | ja with u: a sign after it with a ring
+ஜூ | 1 | none | yes/no | ja with uu: a sign after it with a ring and a big curve
+ஞி | 1 | none | yes/no | nya with i: an arch over its right end that comes down as a stem
+ஞீ | 1 | none | yes/no | nya with ii: a curl over its right end that ends in a ring
+ஞு | 1 | none | yes/no | nya with u: its right side loops below and runs on to a new stem
+ஞூ | 1 | none | yes/no | nya with uu: its right side loops below and runs on to a new stem under a bar
+டி | 1 | none | yes/no | tta with i: an arch over its right end that comes down as a stem
+டீ | 1 | none | yes/no | tta with ii: a curl over its right end that ends in a ring
+டு | 1 | none | yes/no | tta with u: inside a big curve from the upper left
+டூ | 1 | none | yes/no | tta with uu: inside a big curve from the upper left that starts in a ring
+ணி | 1 | none | yes/no | nna with i: an arch over its right end that comes down as a stem
+ணீ | 1 | none | yes/no | nna with ii: a curl over its right end that ends in a ring
+ணு | 1 | none | yes/no | nna with u: its right side loops below and runs on to a new stem
+ணூ | 1 | none | yes/no | nna with uu: its right side loops below and runs on to a new stem under a bar
+தி | 1 | none | yes/no | ta with i: an arch over its right end that comes down as a stem
+தீ | 1 | none | yes/no | ta with ii: a curl over its right end that ends in a ring
+து | 1 | none | yes/no | ta with u: its right side loops below and runs on to a new stem
+தூ | 1 | none | yes/no | ta with uu: its right side loops below and runs on to a new stem under a bar
+நி | 1 | none | yes/no | na with i: an arch over its right end that comes down as a stem
+நீ | 1 | none | yes/no | na with ii: a curl over its right end that ends in a ring
+நு | 1 | none | yes/no | na with u: its right side loops below and runs on to a new stem
+நூ | 1 | none | yes/no | na with uu: its right side loops below and runs on to a new stem under a bar
+னி | 1 | none | yes/no | nnna with i: an arch over its right end that comes down as a stem
+னீ | 1 | none | yes/no | nnna with ii: a curl over its right end that ends in a ring
+னு | 1 | none | yes/no | nnna with u: its right side loops below and runs on to a new stem
+னூ | 1 | none | yes/no | nnna with uu: its right side loops below and runs on to a new stem under a bar
+பி | 1 | none | yes/no | pa with i: an arch over its right end that comes down as a stem
+பீ | 1 | none | yes/no | pa with ii: a curl over its right end that ends in a ring
+பு | 1 | none | yes/no | pa with u: its right stem goes below the line
+பூ | 1 | none | yes/no | pa with uu: its right stem goes below the line, with a curve back to the left
+மி | 1 | none | yes/no | ma with i: an arch over its right end that comes down as a stem
+மீ | 1/3 | none | yes/no | ma with ii: a curl over its right end that ends in a ring
+மு | 1 | none | yes/no | ma with u: inside a big curve from the upper left
+மூ | 1 | none | yes/no | ma with uu: inside a big curve from the upper left that starts in a ring
+யி | 1 | none | yes/no | ya with i: an arch over its right end that comes down as a stem
+யீ | 1 | none | yes/no | ya with ii: a curl over its right end that ends in a ring
+யு | 1 | none | yes/no | ya with u: its right stem goes below the line
+யூ | 1 | none | yes/no | ya with uu: its right stem goes below the line, with a curve back to the left
+ரி | 1 | none | yes/no | ra with i: an arch over its right end that comes down as a stem
+ரீ | 1 | none | yes/no | ra with ii: a curl over its right end that ends in a ring
+ரு | 1 | none | yes/no | ra with u: inside a big curve from the upper left
+ரூ | 1 | none | yes/no | ra with uu: inside a big curve from the upper left that starts in a ring
+றி | 1 | none | yes/no | rra with i: an arch over its right end that comes down as a stem
+றீ | 1 | none | yes/no | rra with ii: a curl over its right end that ends in a ring
+று | 1 | none | yes/no | rra with u: its right side loops below and runs on to a new stem
+றூ | 1 | none | yes/no | rra with uu: its right side loops below and runs on to a new stem under a bar
+லி | 1 | none | yes/no | la with i: an arch over its right end that comes down as a stem
+லீ | 1 | none | yes/no | la with ii: a curl over its right end that ends in a ring
+லு | 1 | none | yes/no | la with u: its right side loops below and runs on to a new stem
+லூ | 1 | none | yes/no | la with uu: its right side loops below and runs on to a new stem under a bar
+ளி | 1 | none | yes/no | lla with i: an arch over its right end that comes down as a stem
+ளீ | 1 | none | yes/no | lla with ii: a curl over its right end that ends in a ring
+ளு | 1 | none | yes/no | lla with u: inside a big curve from the upper left
+ளூ | 1 | none | yes/no | lla with uu: inside a big curve from the upper left that starts in a ring
+ழி | 1 | none | yes/no | llla with i: an arch over its right end that comes down as a stem
+ழீ | 1/2 | none | yes/no | llla with ii: a curl over its right end that ends in a ring
+ழு | 1 | none | yes/no | llla with u: inside a big curve from the upper left
+ழூ | 1 | none | yes/no | llla with uu: inside a big curve from the upper left that starts in a ring
+வி | 1 | none | yes/no | va with i: an arch over its right end that comes down as a stem
+வீ | 1 | none | yes/no | va with ii: a curl over its right end that ends in a ring
+வு | 1 | none | yes/no | va with u: its right stem goes below the line
+வூ | 1 | none | yes/no | va with uu: its right stem goes below the line, with a curve back to the left
+ஶி | 1 | none | yes/no | sha with i: an arch over its right end that comes down as a stem
+ஶீ | 1 | none | yes/no | sha with ii: a curl over its right end that ends in a ring
+ஶு | 1 | none | yes/no | sha with u: a sign after it with a ring
+ஶூ | 1 | none | yes/no | sha with uu: a sign after it with a ring and a big curve
+ஷி | 1 | none | yes/no | ssa with i: an arch over its right end that comes down as a stem
+ஷீ | 1 | none | yes/no | ssa with ii: a curl over its right end that ends in a ring
+ஷு | 1/2 | none | yes/no | ssa with u: a sign after it with a ring
+ஷூ | 1/2 | none | yes/no | ssa with uu: a sign after it with a ring and a big curve
+ஸி | 1 | none | yes/no | sa with i: an arch over its right end that comes down as a stem
+ஸீ | 1 | none | yes/no | sa with ii: a curl over its right end that ends in a ring
+ஸு | 1 | none | yes/no | sa with u: a sign after it with a ring
+ஸூ | 1 | none | yes/no | sa with uu: a sign after it with a ring and a big curve
+ஹி | 1 | none | yes/no | ha with i: an arch over its right end that comes down as a stem
+ஹீ | 1 | none | yes/no | ha with ii: a curl over its right end that ends in a ring
+ஹு | 1 | none | yes/no | ha with u: a sign after it with a ring
+ஹூ | 1 | none | yes/no | ha with uu: a sign after it with a ring and a big curve
+க்ஷி | 1 | none | yes/no | kssa with i: an arch over its right end that comes down as a stem
+க்ஷீ | 1 | none | yes/no | kssa with ii: a curl over its right end that ends in a ring
+க்ஷு | 1/2 | none | yes/no | kssa with u: a sign after it with a ring
+க்ஷூ | 1/2 | none | yes/no | kssa with uu: a sign after it with a ring and a big curve
+ஸ்ரீ | 1/3 | none | yes | the word sri, as one shape
+ஶ்ரீ | 1/3 | none | yes | the word sri, spelled the newer way: the same shape

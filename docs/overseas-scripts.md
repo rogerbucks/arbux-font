@@ -19,8 +19,8 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 | 5 Native readers | Ideally two, one a type designer. Roger sends the test page |
 
 ```sh
-apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin,ben,asm,pan,guj,ori} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-beng fonts-beng-extra fonts-lohit-beng-bengali hunspell-bn fonts-guru fonts-guru-extra fonts-lohit-guru fonts-gujr-extra fonts-lohit-gujr fonts-samyak-gujr hunspell-gu fonts-orya fonts-orya-extra fonts-lohit-orya fonts-samyak-orya fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo
-tools/get_trusted.sh anek-odia oriya baloo-bhaina-2 oriya      # fonts that are not packages, for checking only
+apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin,ben,asm,pan,guj,ori,tam} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-beng fonts-beng-extra fonts-lohit-beng-bengali hunspell-bn fonts-guru fonts-guru-extra fonts-lohit-guru fonts-gujr-extra fonts-lohit-gujr fonts-samyak-gujr hunspell-gu fonts-orya fonts-orya-extra fonts-lohit-orya fonts-samyak-orya fonts-lohit-taml fonts-samyak-taml fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo
+tools/get_trusted.sh anek-odia oriya baloo-bhaina-2 oriya hind-madurai tamil mukta-malar tamil catamaran tamil baloo-thambi-2 tamil      # fonts that are not packages, for checking only
 python3 tools/build_script.py hebrew         # preview font in build/scripts/
 python3 tools/qa_script.py hebrew            # checks 1 to 4 (--only 2 for one of them)
 python3 tools/qa_describe.py arabic          # the font against docs/scripts/arabic.txt (--trusted tests the file on trusted fonts)
@@ -202,3 +202,15 @@ Checks 1 to 4, the description check and the zoom check pass.
 - **Weak spots:** କ and ଜ are close at 12px. The no-vowel sign is dropped most often. Stacked letters are dense in bold.
 - U+0B53 and U+0B54 are new in Unicode and drawn from their names alone (one dot and two dots above). Compare them with the Unicode chart.
 - The zoom check accepts 31 drawings by name: corners and small curls, looked at one by one.
+
+**Tamil: for review, 2026-12-25.** 123 characters: all 72 of the Tamil block and all 51 old fractions and account signs of the Tamil Supplement.
+Each letter joined with i, ii, u or uu has a shape of its own, 96 in all, plus க்ஷ and ஸ்ரீ. 88 KB. Checks 1 to 4, the description check and the zoom check pass.
+
+- **Reading:** Regular misreads 0.8, 0.2 and 1.5 letters per 1,000 at 12, 16 and 40px. Eight trusted fonts have 4.4, 2.8 and 3.2 in the middle.
+- **Shape:** 1 of 35 letters stands out, ஜ. The trusted fonts have 1 to 7.
+- **Description:** `docs/scripts/tamil.txt` covers 123 characters and 98 joined forms. All match at weights 200, 400 and 800. The stems, loops and
+  parts in it were measured on five published fonts, not on Arbux.
+- **Weak spots:** Light misreads 5.9 per 1,000 at 40px, mostly த read as க. The rupee, month and number signs are dense in bold.
+- **The old account signs** (U+11FC0 to U+11FFF) were compared with one font only, Noto Sans Tamil Supplement, because hardly any other font has them.
+- The dot over a letter is a round dot. U+0B82, hardly used in Tamil, is a small ring.
+- The zoom check accepts 3 rare signs by name.

@@ -42,6 +42,7 @@ KNOWN = {           # script: letters looked at zoomed in and accepted, with the
         "between two close strokes of a joined letter": "0B1E_0B1C",
         "a very small letter or sign": "0B23.low 0B18.low 0B19.low 0B2D.low 0B2F.low 0B1E.low 0B62 0B63",
     }.items() for n in group.split()},
+    "tamil": {"uni0BF2": "where the arch leaves its short leg", "uni0BF9": "where the curve meets the small ring above", "u11FD4": "a small sign on top of ka, in bold"},
     "gujarati": {"uni0AA4_uni0AB0.half": "a half letter that ends where ra leaves it", "uni0AA8_uni0AA8": "the inside of a small curl in bold", "uni0AA8_uni0AA8.f": "the same",
                  "uni0AA6_uni0AAD": "where bha's curl passes its hoop, in a rare joined form", "uni0AFA": "a very small sign"},
     "punjabi": {"uni0A48": "where two strokes meet on the headline in bold", "uni0A28.low": "a very small second letter", "uni0A2E.low": "the same"},
