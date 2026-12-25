@@ -91,8 +91,9 @@ def check_joined(script, path, wght=None, opsz=16):
     return out, seen
 
 
-REF = {"thai": "\u0e01", "lao": "\u0e97", "hindi": "\u0928"}               # the letter that sets the normal height
-CARRIER = {"thai": "\u0e01", "lao": "\u0e94", "hindi": "\u0928"}
+REF = {"thai": "\u0e01", "lao": "\u0e97", "hindi": "\u0928", "bengali": "\u09a8"}      # the letter that sets the normal height
+DOT_BELOW = "\u093c\u09bc"
+CARRIER = {"thai": "\u0e01", "lao": "\u0e94", "hindi": "\u0928", "bengali": "\u09a8"}
 
 
 def ink(face, run, k, pad=8):
@@ -189,7 +190,7 @@ def check_hanging(script, path, wght=None, opsz=16):
         r = max(0, int((y0 - H * 0.95) * k)); return a[r].sum() / (xs.max() - xs.min() + 1) if r < len(a) else 0
 
     def bar(want, got, say):
-        if want != "none" and not any({"full": got >= 0.88, "part": 0.5 <= got < 0.88}[w] for w in want.split("/")):
+        if want != "none" and not any({"full": got >= 0.88, "part": 0.5 <= got < 0.88, "none": got < 0.5}[w] for w in want.split("/")):
             say(f"headline covers {got:.2f}, wanted {want}")
 
     for cp, where, head, stem, loops, below, parts in singles:
@@ -198,7 +199,7 @@ def check_hanging(script, path, wght=None, opsz=16):
             say("missing"); continue
         carrier = "\u092a" if c == "\u093c" else CARRIER[script]; whole = f.shape(carrier + c)[0]; bg = f.shape(carrier)[0][0][0]      # na and a dot are one character
         run = f.shape(c)[0] if where == "letter" else [r for r in whole if r[0] != bg]
-        if c == "\u093c" and whole[0][0] != bg:
+        if c in DOT_BELOW and whole[0][0] != bg:
             run = [(f.hb.get_nominal_glyph(cp), 0, 0, 0)]    # the font joins them, so look at the dot alone
         got = ink(f, run, k)
         if got is None:
@@ -207,7 +208,8 @@ def check_hanging(script, path, wght=None, opsz=16):
         if where == "letter":
             bar(head, headline(a, xs, y0), say)
             band = a[max(0, int((y0 - H * 0.75) * k)):max(0, int((y0 - H * 0.12) * k))]; col = band.mean(0) if len(band) else np.zeros(a.shape[1]); st = (np.nonzero(col > 0.93)[0] - xs.min()) / (xs.max() - xs.min() + 1)
-            if not any({"right": len(st) and st.max() > 0.68, "middle": len(st) and 0.4 < st.max() < 0.72, "none": not len(st) or st.max() < 0.84}[w] for w in stem.split("/")):
+            foot = a[max(0, int((y0 - H * 0.75) * k)):max(0, int((y0 - H * 0.02) * k))]; down = len(foot) and (foot.mean(0) > 0.96).any()      # the side of a heavy bowl is upright too, but not down to the foot
+            if not any({"right": len(st) and st.max() > 0.68, "middle": len(st) and 0.4 < st.max() < 0.72, "none": not len(st) or st.max() < 0.84 or not down}[w] for w in stem.split("/")):
                 say(f"stem at {st.max() if len(st) else 0:.2f} of the width, wanted {stem}")
             if not fits([] if loops == "none" else [s.strip() for s in loops.split(",")], found):
                 say(f"loops at {' '.join(f'({x:.2f}, {y:.2f})' for x, y in found) or 'none'}, wanted {loops}")
@@ -215,13 +217,13 @@ def check_hanging(script, path, wght=None, opsz=16):
                 say(f"lowest point {bottom:.2f}, wanted below the line: {below}")
         else:
             mid = x0 + (xs.min() + xs.max()) / 2 / k
-            if not {"above": bottom > 0.85, "below": top < 0.25 or c == "\u093c" and bottom >= 0, "left": whole[-1][0] == bg, "right": mid > w0 * 0.6}[where]:
+            if not {"above": bottom > 0.85, "below": top < 0.25 or c in DOT_BELOW and bottom >= 0, "left": whole[-1][0] == bg, "right": mid > w0 * 0.6}[where]:
                 say(f"not {where} the letter (x {mid:.0f}, height {bottom:.2f} to {top:.2f})")
             if str(len(found)) not in loops.split("/"):
                 say(f"{len(found)} loops, wanted {loops}")
         if str(n) not in parts.split("/"):
             say(f"{n} parts, wanted {parts}")
-    virama = {f.hb.get_nominal_glyph(ord(c)) for c in "\u094d" if ord(c) in cover}
+    virama = {f.hb.get_nominal_glyph(ord(c)) for c in "\u094d\u09cd" if ord(c) in cover}
     for t, parts, head, wider, what in joined:
         say = lambda x: out.append((ord(t[0]), what, t, x)); run, w = f.shape(t); got = ink(f, run, k)
         if got is None or any(g == 0 for g, *_ in run):
@@ -239,6 +241,7 @@ def check_hanging(script, path, wght=None, opsz=16):
 
 TLWG = [qa.FREE + f"tlwg/{n}.ttf" for n in ("Loma", "Waree", "Garuda", "Norasi", "Sawasdee", "Laksaman")]
 TRUSTED = {"thai": [qa.FREE + "noto/NotoLoopedThai-Regular.ttf", *TLWG], "lao": [qa.FREE + "noto/NotoLoopedLao-Regular.ttf", qa.FREE + "lao/Phetsarath_OT.ttf"],
+           "bengali": [qa.FREE + p for p in ("noto/NotoSansBengali-Regular.ttf", "lohit-bengali/Lohit-Bengali.ttf", "freefont/FreeSans.ttf", "noto/NotoSerifBengali-Regular.ttf", "fonts-beng-extra/Mukti.ttf", "fonts-beng-extra/LikhanNormal.ttf")],
            "hindi": [qa.FREE + p for p in ("noto/NotoSansDevanagari-Regular.ttf", "lohit-devanagari/Lohit-Devanagari.ttf", "freefont/FreeSans.ttf", "noto/NotoSerifDevanagari-Regular.ttf",
                                            "fonts-deva-extra/kalimati.ttf", "fonts-deva-extra/samanata.ttf", "fonts-deva-extra/chandas1-2.ttf")],
            "arabic": [qa.FREE + p for p in ("noto/NotoSansArabic-Regular.ttf", "noto/NotoNaskhArabic-Regular.ttf", "scheherazade/Scheherazade-Regular.ttf", "harmattan/Harmattan-Regular.ttf",
