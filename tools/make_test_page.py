@@ -13,6 +13,7 @@ import base64, html, json, os, sys, unicodedata
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.ttLib import TTFont
 import book_tab
+import build_var as bv
 import webfonts
 from webfonts import parts
 
@@ -140,7 +141,7 @@ def main():
 
     PT = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 42, 48, 60, 72]
     # fill the short placeholders first: base64 font data could contain them by chance
-    page = TEMPLATE.replace("TOTAL", str(total)).replace("PTS", json.dumps(PT)) \
+    page = TEMPLATE.replace("TOTAL", str(total)).replace("Build VERSION", f"Build {bv.VERSION:.3f}").replace("PTS", json.dumps(PT)) \
         .replace("<!--CHARS-->", "\n".join(chars)) \
         .replace("<!--CHALLENGES-->", book_tab.challenges_html()).replace("<!--SCORES-->", book_tab.scores_html()) \
         .replace("<!--BOOK-->", book_tab.book_panel(opts)).replace("/*BOOKCSS*/", book_tab.CSS) \
@@ -258,7 +259,7 @@ footer{color:var(--mute);font-size:14px}
 <!--CHARS-->
 </div>
 </div></section>
-<footer class="band"><div class="wrap">Arbux Sans, Arbux Mono and Arbux Micro. Build 0.100 for review: complete character set, stylistic sets and typesetting features. SIL Open Font License 1.1.</div></footer>
+<footer class="band"><div class="wrap">Arbux Sans, Arbux Mono and Arbux Micro. Build VERSION for review: complete character set, stylistic sets and typesetting features. SIL Open Font License 1.1.</div></footer>
 </div>
 <div id="p-book" role="tabpanel" aria-labelledby="t-book" hidden>
 <!--BOOK-->
