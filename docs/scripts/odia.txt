@@ -1,0 +1,160 @@
+ODIA SCRIPT: WHAT EACH CHARACTER MUST LOOK LIKE
+
+Written before the letters were drawn, from the standard way each letter is built and by looking at published fonts, not from our drawings.
+Then tested on trusted fonts. tools/qa_describe.py checks a font against it.
+
+HOW TO READ IT
+Most Odia letters have a big round dome where Hindi has its headline. What stands under the dome tells the letters apart, so that part must stay open.
+Stem: an upright from the top to the foot: right, middle or none. The short legs under a dome are not stems.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "under" is below the line.
+"?" after a loop means it is optional: styles differ. Many fonts end a stroke in a round drop. Arbux uses a plain end.
+A slash means either is right. Below: whether the letter drops clearly below the line ("yes/no": styles differ).
+Parts: how many separate pieces. Where: letter, or a sign above, below, left or right of one.
+
+CHARACTERS
+code | character | where | headline | stem | loops | below | parts | description
+U+0B01 | ଁ | above | - | - | 0 | - | 2 | a small cup, open upwards, with a dot in it: the vowel is said through the nose
+U+0B02 | ଂ | right | - | - | 1 | - | 1 | a small ring at the upper right of the letter
+U+0B03 | ଃ | right | - | - | 2 | - | 1/2 | a figure 8 or two rings, one over the other, after the letter
+U+0B05 | ଅ | letter | none | right | none | no | 1 | a 3 lying on its back at the top left whose last arch turns down through a slanting waist into a wide bowl, and a right stem
+U+0B06 | ଆ | letter | none | right | none | no | 2/1 | the letter a with a second stem at its right
+U+0B07 | ଇ | letter | none | none/right | bottom/middle left/middle, bottom/middle middle/right | no/yes | 1 | two rings side by side at the foot under a big round dome, and at the right the dome ends in a kink and a short leg
+U+0B08 | ଈ | letter | none | none/right | bottom/middle left/middle, bottom/middle middle/right | no/yes | 1 | the letter i with an opening at the upper left: the dome starts in a bend of its own there
+U+0B09 | ଉ | letter | none | none/right | bottom/middle middle/left? | no/yes | 1 | a big round dome, under it a round open bowl with a slanting stroke in it, and at the right a kink and a short leg
+U+0B0A | ଊ | letter | none | none/right | bottom/middle middle/left? | no/yes | 1 | the letter u with a small bump at the right, before the leg
+U+0B0B | ଋ | letter | none | none/right | bottom/middle middle/left | no/yes | 1 | one ring at the foot under a big round dome, and at the right a small bump and a short leg
+U+0B0C | ଌ | letter | none | none | bottom middle/right | no | 1 | a hook open to the left at the top, a slanting waist, a wide bowl, and inside its right end a small ring
+U+0B0F | ଏ | letter | none | right | top/middle middle/right? | no | 1 | a triangle: a right stem, a long slanting stroke from the left to its foot, and an arch from its top that ends in a small curl
+U+0B10 | ଐ | letter | none | right | none | no | 1/2 | the letter e with a second stem that rises above the line and bends to the left
+U+0B13 | ଓ | letter | none | none | bottom/middle middle? | no | 1 | a 3 inside a big curve open at the top
+U+0B14 | ଔ | letter | none | right/none | bottom/middle middle?, bottom/middle middle/right? | no | 1/2 | the letter o with a stem at the right that rises above the line and bends to the left
+U+0B15 | କ | letter | none | none/middle/right | bottom/middle left/middle | no | 1 | a big round dome over a small ring at the left and an arch with two short legs
+U+0B16 | ଖ | letter | none | right | bottom/middle left/middle | no | 1 | a round with a ring at the foot, open at the top, a small cup at the top right that runs into a right stem
+U+0B17 | ଗ | letter | none | right | bottom/middle left/middle | no | 1 | a dome that runs into a right stem, and a ring under it at the left
+U+0B18 | ଘ | letter | none | right | middle middle/left | no | 1 | a dome that runs into a right stem, and under it two cups side by side like a w
+U+0B19 | ଙ | letter | none | none | top right | no | 1 | a dome that ends in a small ring at the upper right, over an open bowl with a slanting stroke in it
+U+0B1A | ଚ | letter | none | none | bottom/middle left/middle | no | 1 | a big round dome open at the right, over one ring
+U+0B1B | ଛ | letter | none | none | middle/bottom middle, bottom/under left/middle, bottom/under right/middle, bottom middle? | no/yes | 1 | the letter ca with a figure 8 lying on its side under it
+U+0B1C | ଜ | letter | none | none/middle/right | bottom/middle left/middle? | no | 1 | a big round dome over an open bowl at the left and an arch with one leg at the right
+U+0B1D | ଝ | letter | none | none | bottom/middle left/middle | no | 1 | a round open at the top right with a cup hanging there, over a ring with a short leg to the right
+U+0B1E | ଞ | letter | none | none/right | middle/top middle?, middle/bottom middle?, middle/top right?, middle/bottom right?, middle left? | no | 1 | two small arches like an m, over the same two arches again, held at the left by one long curve
+U+0B1F | ଟ | letter | none | none/right | bottom/middle left/middle | no | 1 | the letter ca with a short stem at the upper right
+U+0B20 | ଠ | letter | none | none | middle middle | no | 1 | one big ring
+U+0B21 | ଡ | letter | none | none | bottom/middle middle/left? | no | 1 | a big round dome over an open bowl with a slanting stroke in it
+U+0B22 | ଢ | letter | none | none | bottom/middle middle/right | no/yes | 1 | a big round dome over an open bowl that ends in a small ring with a tail to the right
+U+0B23 | ଣ | letter | none | right | bottom/middle left/middle | no | 1 | a round with a ring at the foot, a small bend over it, and an arch that comes down as a right stem
+U+0B24 | ତ | letter | none | none | middle/bottom middle/right? | no | 1 | a big round dome over an open bowl whose right end curls inwards
+U+0B25 | ଥ | letter | none | right | none | no | 1 | a hook open to the left at the top, a slanting waist, a wide bowl, and a right stem
+U+0B26 | ଦ | letter | none | none/middle/right | none | no | 1 | a big round dome over a small cup with a stem at its right
+U+0B27 | ଧ | letter | none | right | none | no | 1 | a slanting stroke at the top left, a wide bowl under it, and a right stem
+U+0B28 | ନ | letter | none | none/middle/right | bottom left? | no | 1 | a big round dome over a slanting leg at the left and a short stem at the right
+U+0B2A | ପ | letter | none | right | middle middle | no | 1 | a dome that runs into a right stem, and an open bowl under it that ends at the foot of the stem
+U+0B2B | ଫ | letter | none | right | middle/top right, middle left/middle | no | 1 | the letter pa with a small ring at the upper right
+U+0B2C | ବ | letter | none | none/middle/right | bottom/middle left/middle | no | 1 | a big round dome over a ring whose right side goes down as a short stem
+U+0B2D | ଭ | letter | none | none/right | none | no/yes | 1 | a big round dome, under it a bowl with a small u inside, and at the right a kink and a short leg
+U+0B2E | ମ | letter | none | right | bottom left? | no | 1 | a dome that runs into a right stem, and a slanting leg at the lower left
+U+0B2F | ଯ | letter | none | right | middle middle, bottom left/middle? | no | 1 | the letter pa with a slanting leg at the lower left
+U+0B30 | ର | letter | none | none/right | bottom/middle left/middle | no/yes | 1 | a big round dome over one ring, and at the right a kink and a short leg
+U+0B32 | ଲ | letter | none | none/right | none | no/yes | 1 | a big round dome over two arches like an m, and at the right a kink and a short leg
+U+0B33 | ଳ | letter | none | none/middle/right | none | no | 1 | a big round dome over two arches like an m
+U+0B35 | ଵ | letter | none | none/middle/right | bottom/middle left/middle, bottom/middle middle/left? | no | 1/2 | the letter ba with a dot or a small ring in its ring
+U+0B36 | ଶ | letter | none | right | bottom/middle left/middle | no | 1 | a round with a ring at the foot like a 6, a bend over it, and an arch that comes down as a right stem
+U+0B37 | ଷ | letter | none | right | middle/bottom/top left/middle?, bottom/middle left/middle?, top/middle middle? | no | 1 | the letter pa with a slanting bar across it
+U+0B38 | ସ | letter | none | right | bottom/middle middle/right? | no | 1 | a dome that runs into a right stem, and under it a slanting stroke back to the lower left and a flat foot to the stem
+U+0B39 | ହ | letter | none | none/middle/right | bottom/middle middle? | no/yes | 1 | the letter da with a pointed foot under it
+U+0B3C | ଼ | below | - | - | 0 | - | 1 | one dot below
+U+0B3D | ଽ | letter | none | none | none | no | 1 | two pointed bends like a sigma: an a that is not said
+U+0B3E | ା | right | - | - | 0 | - | 1 | a stem after the letter
+U+0B3F | ି | above | - | - | 0 | - | 1 | a flat arch over the letter
+U+0B40 | ୀ | right | - | - | 0 | - | 1 | a stem after the letter with a short stroke at its top that slants down to the left
+U+0B41 | ୁ | below | - | - | 1 | - | 1 | a small ring below on a short stem, with a tail
+U+0B42 | ୂ | below | - | - | 0 | - | 1 | a small cup below on a short stem, with a tail to the right
+U+0B43 | ୃ | below | - | - | 0/1 | - | 1 | a small 3 or curl below
+U+0B44 | ୄ | below | - | - | 0/1 | - | 1 | a small curl below with one bend more
+U+0B47 | େ | left | - | - | 1 | - | 1 | a figure 6 before the letter
+U+0B48 | ୈ | right | - | - | 1 | - | 2 | a figure 6 before the letter, and a long bent stroke above the letter
+U+0B4B | ୋ | right | - | - | 1 | - | 2 | a figure 6 before the letter and a stem after it
+U+0B4C | ୌ | right | - | - | 1 | - | 2 | a figure 6 before the letter, and after it a stem that rises above the line and bends to the left
+U+0B4D | ୍ | below | - | - | 0 | - | 1 | a short stroke that slants down to the right: no vowel follows
+U+0B53 | ୓ | above | - | - | 0 | - | 1 | one dot above (new in Unicode 18, named from the standard; no font to compare)
+U+0B54 | ୔ | above | - | - | 0 | - | 2 | two dots above, side by side (new in Unicode 18, the same)
+U+0B55 | ୕ | above | - | - | 0 | - | 1 | a flat line above
+U+0B56 | ୖ | above | - | - | 0 | - | 1 | a long bent stroke above the letter
+U+0B57 | ୗ | right | - | - | 0 | - | 1 | a stem after the letter that rises above the line and bends to the left
+U+0B5C | ଡ଼ | letter | none | none | bottom/middle middle/left? | yes | 2 | the letter dda with a dot below
+U+0B5D | ଢ଼ | letter | none | none | bottom/middle middle/right | yes | 2 | the letter ddha with a dot below
+U+0B5F | ୟ | letter | none | none/middle/right | middle middle, bottom left/middle? | yes/no | 1 | the letter ya with a small hook at its foot
+U+0B60 | ୠ | letter | none | none/right | bottom/middle middle/left | no/yes | 1 | the letter vocalic r with a second bump at the right
+U+0B61 | ୡ | letter | none | none | bottom middle/right | yes | 1 | the letter vocalic l with a tail below
+U+0B62 | ୢ | below | - | - | 0/1/2/3 | - | 1 | a very small vocalic l below
+U+0B63 | ୣ | below | - | - | 0/1/2/3 | - | 1 | the same with a tail
+U+0B66 | ୦ | letter | none | none | middle middle | no | 1 | zero: a ring
+U+0B67 | ୧ | letter | none | none | top/middle middle/left/right | no | 1 | one: a ring at the top and a long curve from its left side down to the right
+U+0B68 | ୨ | letter | none | none | top/middle middle/left | no | 1 | two: like the figure 9, a ring at the top and a leg down to the left
+U+0B69 | ୩ | letter | none | none/right/middle | top/middle left? | no | 1 | three: a small curl at the left and two high arches like an m
+U+0B6A | ୪ | letter | none | none | bottom/middle middle | no | 1 | four: a loop at the foot whose two ends cross and rise to the left and right
+U+0B6B | ୫ | letter | none | none | top middle, bottom middle | no | 1 | five: a figure 8 with a short stroke at each side of its waist
+U+0B6C | ୬ | letter | none | none | top/middle left/middle? | no | 1 | six: a small curl at the left inside a big curve that goes over it and down to the lower left
+U+0B6D | ୭ | letter | none | none | middle left | no | 1 | seven: a ring at the left inside a big curve that goes over it and down to the lower left
+U+0B6E | ୮ | letter | none | none/right | none | no | 1 | eight: a corner, a bar at the top and a stem at its left
+U+0B6F | ୯ | letter | none | none/right | top middle? | no | 1 | nine: a big curve open to the right with a zigzag at the top right
+U+0B70 | ୰ | letter | none | none | none | no/yes | 2 | a tick like a v with a dot over it: put before the name of someone who has died
+U+0B71 | ୱ | letter | none | none/middle/right | bottom/middle left/middle? | no | 1 | the letter o, small, on top of a cup with a short stem
+U+0B72 | ୲ | letter | none | right/middle | none | no | 1 | a quarter: one upright stroke
+U+0B73 | ୳ | letter | none | right | none | no | 1/2 | a half: a small cup that runs into a stem
+U+0B74 | ୴ | letter | none | right | none | no | 1/2/3 | three quarters: two small cups side by side that run into a stem
+U+0B75 | ୵ | letter | none | none | none | no | 1 | one sixteenth: one slanting stroke
+U+0B76 | ୶ | letter | none | none | bottom left? | no | 1 | one eighth: a small curl at the lower left under an arch, and from there a long slanting stroke
+U+0B77 | ୷ | letter | none | none | none | no | 1 | three sixteenths: two small arches like an m, and from there a long slanting stroke
+
+JOINED LETTERS
+A letter followed by the no-vowel sign and another letter joins it, and the no-vowel sign must not show.
+rule | how it must look
+second letters | the second letter stands small below the first, at its right: ଷ୍ଟ. The small form often keeps only the part under the dome: କ୍କ
+ta second | a small ring at the lower right with a long curve to the left: ସ୍ତ
+ta first | a small pointed tail at the foot of the second letter: ତ୍ନ
+ra second | a flat hook below: ପ୍ର
+ra first | a small pointed hook over the letter: ର୍କ
+ya second | a small cup with a long stem at the right: କ୍ୟ
+own shapes | କ୍ଷ ଜ୍ଞ ତ୍ତ and the groups that start with ଙ ଞ ଚ ଟ ନ ମ ଦ ବ have shapes of their own
+
+SEQUENCES
+text | parts | headline | wider than one letter | what it is
+କ୍ଷ | 1 | none | no | kssa: the letter ssa with a slanting leg at the lower left
+ଜ୍ଞ | 1 | none | no | jnya: the top of nya over the small ring and two arches of ka
+ତ୍ର | 1/2 | none | no | ta with ra: a flat hook below, from the right down and back to the left
+କ୍ର | 1/2 | none | no | ka with ra: the same
+ପ୍ର | 1/2 | none | no | pa with ra: the same
+ର୍କ | 1/2 | none | no | ra before ka: a small pointed hook, open to the right, over the letter
+ର୍ମ | 1/2 | none | no | ra before ma: the same
+କ୍ୟ | 1/2 | none | yes | ka and ya: ya becomes a small cup with a long stem at the right
+ଦ୍ୟ | 1/2 | none | yes | da and ya: the same
+କ୍ୱ | 1/2 | none | no | ka with wa: a small cup with a stem below
+ଶ୍ୱ | 1/2 | none | no | sha with wa: the same
+ତ୍ତ | 1 | none | no | tta: a dome with a kink and a short leg at the right, like the letter u, and a 3 in its bowl
+ତ୍ନ | 1/2 | none | no | na with a small pointed tail at its foot: the tail is the letter ta
+ତ୍ମ | 1 | none | no | ma with the same tail
+ତ୍ସ | 1 | none | no | sa with the same tail
+ନ୍ତ | 1 | none | no | na with a small ring at the lower right and a long curve to the left under it: that is the letter ta
+ସ୍ତ | 1 | none | no | sa with the same
+କ୍ତ | 1 | none | no | ka with the same
+ନ୍ଦ | 1 | none | no | da with a slanting leg at the lower left
+ନ୍ଧ | 1 | none | no | the same with a slanting bar through the dome
+ଦ୍ଧ | 1 | none | no | da with two cups and a slanting bar through the dome
+ଙ୍କ | 1 | none | no | a dome with a ring at its upper right, over two small rings and an arch
+ଙ୍ଗ | 1 | none | yes/no | a stem with a ring at its upper right, over two small rings
+ଞ୍ଚ | 1 | none | no | the top of nya over a small bowl with a right stem
+ଞ୍ଜ | 1 | none | no | the top of nya over a 3 with a stem at its right
+ମ୍ପ | 1 | none | no | a letter with a slanting leg at the lower left, a right stem, and a bar slanting over the top
+ମ୍ବ | 1/2 | none | no | ma with a small cup and stem below
+ମ୍ଭ | 1 | none | no | ma with a small tail below, like a 3
+ମ୍ମ | 1/2 | none | no | ma with a small ma below
+ଲ୍ଲ | 1/2 | none | no | la with two small arches below
+ଣ୍ଡ | 1 | none | no | nna with a small ring at the foot of its stem and a curve to the left under it
+ଣ୍ଠ | 1 | none | no | nna with a ring at the foot of its stem
+ଷ୍ଟ | 1/2 | none | no | ssa with a small tta below
+ଚ୍ଚ | 1 | none | no | ca with two rings side by side
+ଟ୍ଟ | 1 | none | no | tta with two rings side by side
+ସ୍ତ୍ର | 1/2 | none | no | sa, ta and ra together
+କୁ | 1/2 | none | no | ka with the sign u at its foot
+ଟି | 1/2 | none | no | tta with the sign i over it

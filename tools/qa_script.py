@@ -23,6 +23,7 @@ import build_script as bs
 
 CULMUS = "/usr/share/fonts/truetype/culmus/"
 FREE = "/usr/share/fonts/truetype/"
+NPM = f"{bs.bv.ROOT}/build/trusted/"          # fonts that are not packaged: tools/get_trusted.sh fetches them
 BPG = FREE + "fonts-bpg-georgian/BPG_"
 KS = [bytes([a, b]).decode("euc_kr") for a in range(0xB0, 0xC9) for b in range(0xA1, 0xFF)]       # the 2,350 syllables of the Korean standard
 NANUM = FREE + "nanum/Nanum"
@@ -43,7 +44,16 @@ DEVA = [chr(u) for u in (*range(0x905, 0x90C), 0x90F, 0x910, 0x911, 0x913, 0x914
 BENG = [chr(u) for u in (*range(0x985, 0x98C), 0x98F, 0x990, 0x993, 0x994, *range(0x995, 0x9A9), *range(0x9AA, 0x9B1), 0x9B2, *range(0x9B6, 0x9BA), 0x9CE, 0x9DC, 0x9DD, 0x9DF)]
 GURU = [chr(u) for u in (0xA05, 0xA06, 0xA07, 0xA08, 0xA09, 0xA0A, 0xA0F, 0xA10, 0xA13, 0xA14, *range(0xA15, 0xA29), *range(0xA2A, 0xA31), 0xA32, 0xA35, 0xA38, 0xA39, 0xA5C, 0xA72, 0xA73)]
 GUJR = [chr(u) for u in (*range(0xA85, 0xA8C), 0xA8D, 0xA8F, 0xA90, 0xA91, 0xA93, 0xA94, *range(0xA95, 0xAA9), *range(0xAAA, 0xAB1), 0xAB2, 0xAB3, *range(0xAB5, 0xABA))]
-SCRIPTS = {"gujarati": dict(
+ORYA = [chr(u) for u in (*range(0xB05, 0xB0C), 0xB0F, 0xB10, 0xB13, 0xB14, *range(0xB15, 0xB29), *range(0xB2A, 0xB31), 0xB32, 0xB33, *range(0xB36, 0xB3A), 0xB5C, 0xB5D, 0xB5F, 0xB71)]
+SCRIPTS = {"odia": dict(
+    code="Orya", ocr="ori", again=True, small=[11.5, 12, 12.5], taught=("Lohit-Odia", "Samyak-Oriya", "utkal"),      # the recogniser learned Odia from these fonts: printed, but not the pass mark
+    letters=ORYA, words="tesseract:ori", ref="ନ", joined=False, hanging=True, bases=[c for c in ORYA[11:] if ord(c) not in (0xB5C, 0xB5D)],
+    trusted=[FREE + f for f in ("noto/NotoSansOriya-Regular.ttf", "lohit-oriya/Lohit-Odia.ttf", "samyak-fonts/Samyak-Oriya.ttf", "fonts-orya-extra/utkal.ttf")] + [NPM + f for f in ("anek-odia.ttf", "baloo-bhaina-2.ttf")],
+    marks=[*"ାିୀୁୂୃେୈୋୌଂଁଃ଼୍", *(v + "ଂ" for v in "ାିୀୁେୋ"), *(v + "ଁ" for v in "ାିୁେ"), "୍ର", "୍ୟ", "୍ୱ", "୍ମ", "୍ତ", "୍ୟା", "୍ରି", "୍ରୀ", "୍ରେ", "୍ରୋ", "୍ରୁ", "୍ୟୁ"], room=(-850, 1330),
+    # The start of the Universal Declaration of Human Rights in Odia, and words with every sign
+    pointed="ସମସ୍ତ ମନୁଷ୍ୟ ଜନ୍ମକାଳରୁ ସ୍ୱାଧୀନ ଏବଂ ମର୍ଯ୍ୟାଦା ଓ ଅଧିକାରରେ ସମାନ ସେମାନଙ୍କଠାରେ ବୁଦ୍ଧି ଓ ବିବେକ ନିହିତ ଅଛି ଏବଂ ସେମାନଙ୍କୁ ପରସ୍ପର ପ୍ରତି ଭ୍ରାତୃତ୍ୱ ମନୋଭାବରେ ବ୍ୟବହାର କରିବା ଉଚିତ "
+            "ଓଡ଼ିଆ ଓଡ଼ିଶା କ୍ଷମା ଜ୍ଞାନ ତ୍ରିଶ ଶ୍ରୀ ଚନ୍ଦ୍ର ବିଦ୍ୟା ଉଦ୍ୟାନ ସିଦ୍ଧ ଦ୍ୱାର ପଦ୍ମ ଚିହ୍ନ ବ୍ରହ୍ମା ହୃଦୟ ଋତୁ ଊର୍ମି ଈଶ୍ୱର ଐତିହାସିକ ଔଷଧ ଆଖି ଇଟା ଝିଅ ଘଣ୍ଟା ଅଣ୍ଡା କଣ୍ଠ ଫଳ ବଙ୍ଗଳା ଶଙ୍ଖ ପଞ୍ଚମ ଅଞ୍ଜଳି ବାଞ୍ଛା ଉତ୍ତର ଉତ୍ସବ ଆତ୍ମା ରତ୍ନ ଅନ୍ଧ ଚମ୍ପା ଆରମ୍ଭ ସମ୍ବାଦ ସମ୍ମାନ କୃଷ୍ଣ କଷ୍ଟ ସ୍ତ୍ରୀ ସ୍ଥାନ ଗ୍ରାମ ଧର୍ମ ସୂର୍ଯ୍ୟ କୌଶଳ ବୈଶାଖ ଢେଙ୍କାନାଳ ଗଢ଼ ପାହାଡ଼ ଦୁଃଖ ଚାନ୍ଦ ଡଙ୍ଗା ଠାକୁର ଥଣ୍ଡା ଯାତ୍ରା ୦୧୨୩୪୫୬୭୮୯"),
+    "gujarati": dict(
     code="Gujr", ocr="guj", again=True, letters=GUJR, words="/usr/share/hunspell/gu_IN.dic", ref="ન", joined=False, hanging=True, bases=GUJR[13:],
     trusted=[FREE + f for f in ("noto/NotoSansGujarati-Regular.ttf", "lohit-gujarati/Lohit-Gujarati.ttf", "noto/NotoSerifGujarati-Regular.ttf", "samyak-fonts/Samyak-Gujarati.ttf")],
     marks=[*"ાિીુૂૃેૈોૌૅૉંઃ઼્", *(v + "ં" for v in "ાિીુૂેૈો"), "્ર", "્ય", "્વ", "્મ", "્ત", "્યા", "્રિ", "્રી", "્રે", "્રો", "્રુ", "્યું"], room=(-700, 1330),
@@ -255,9 +265,9 @@ def reading(script, cfg, path, n):
         r = res[i * len(sizes):(i + 1) * len(sizes)]; rate[name] = [x[0] for x in r]
         mix = collections.Counter(b for x in r for b in x[1]).most_common(6)
         print(f"  {name:22}" + "".join(f"{x[0]:8.1f}" for x in r) + "   " + "  ".join(f"{a or '+'}>{b or '-'} {k}" for (a, b), k in mix))
-    ref = np.median([v for k, v in rate.items() if not k.startswith("Arbux")], axis=0)
+    ref = np.median([v for k, v in rate.items() if not k.startswith("Arbux") and k not in cfg.get("taught", ())], axis=0)
     ok = all(a <= max(b * 1.25, b + 3) for a, b in zip(rate["Arbux 400"], ref))
-    print("  Regular against the middle trusted font:", "PASS" if ok else "FAIL", [round(x, 1) for x in ref])
+    print("  Regular against the middle trusted font" + (" the recogniser did not learn from" if "taught" in cfg else "") + ":", "PASS" if ok else "FAIL", [round(x, 1) for x in ref])
     return ok
 
 
@@ -420,7 +430,8 @@ def real_text(cfg, path, n, script=None):
                         continue                               # one stroke, or a sign that hangs on its letter's stem
                     if skia.Rect.Intersects(b, pb.computeTightBounds()):
                         q = skia.Op(pa, pb, skia.kIntersect_PathOp)
-                        if q and not q.isEmpty() and q.computeTightBounds().width() * q.computeTightBounds().height() > 60:
+                        hung = mb and ma and j == i + 1 and cfg.get("hanging") and {f.names[ga], f.names[gb]} <= attached      # a sign on the foot of a low letter: only the joint may meet
+                        if q and not q.isEmpty() and q.computeTightBounds().width() * q.computeTightBounds().height() > (170 ** 2 if hung else 60):
                             note("mark touches letter" if ma != mb else "marks touch" if ma else "letters touch")
     print(f"4 real text: {len(words)} words and letter-and-point pairs, 5 weights and sizes:", "PASS" if not bad else dict(bad))
     for k, v in ex.items():

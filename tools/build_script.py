@@ -24,7 +24,7 @@ from spacing import SCALE, _prof_arrays, optical_sidebearings, auto_kern
 OUT = f"{bv.ROOT}/build/scripts"
 # Drawn before varstroke.BENDS. They keep their curves until their next round of drawing (docs/overseas-scripts.md, "Zoomed in")
 FLAT_BENDS = {f"script_{s}" for s in ("hebrew", "armenian", "georgian", "korean", "arabic")}
-TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang", "arabic": "arab", "thai": "thai", "lao": "lao ", "hindi": "dev2", "bengali": "bng2", "punjabi": "gur2", "gujarati": "gjr2"}
+TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang", "arabic": "arab", "thai": "thai", "lao": "lao ", "hindi": "dev2", "bengali": "bng2", "punjabi": "gur2", "gujarati": "gjr2", "odia": "ory2"}
 RTL = {"hebrew", "arabic"}
 SPACE = 0.92               # word space in n-widths, as in Arbux Sans
 

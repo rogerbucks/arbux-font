@@ -19,7 +19,8 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 | 5 Native readers | Ideally two, one a type designer. Roger sends the test page |
 
 ```sh
-apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin,ben,asm,pan,guj} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-beng fonts-beng-extra fonts-lohit-beng-bengali hunspell-bn fonts-guru fonts-guru-extra fonts-lohit-guru fonts-gujr-extra fonts-lohit-gujr fonts-samyak-gujr hunspell-gu fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo
+apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin,ben,asm,pan,guj,ori} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-beng fonts-beng-extra fonts-lohit-beng-bengali hunspell-bn fonts-guru fonts-guru-extra fonts-lohit-guru fonts-gujr-extra fonts-lohit-gujr fonts-samyak-gujr hunspell-gu fonts-orya fonts-orya-extra fonts-lohit-orya fonts-samyak-orya fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo
+tools/get_trusted.sh anek-odia oriya baloo-bhaina-2 oriya      # fonts that are not packages, for checking only
 python3 tools/build_script.py hebrew         # preview font in build/scripts/
 python3 tools/qa_script.py hebrew            # checks 1 to 4 (--only 2 for one of them)
 python3 tools/qa_describe.py arabic          # the font against docs/scripts/arabic.txt (--trusted tests the file on trusted fonts)
@@ -188,3 +189,16 @@ Checks 1 to 4, the description check and the zoom check pass.
   of ટ ઠ ડ ઢ are dense.
 - **Stems end in a small foot**, as in most Gujarati fonts. A vowel sign that hangs from the stem takes the foot's place (glyphs ending in `.f`).
 - The six signs for Arabic words (U+0AFA to U+0AFF) are rare. Only one trusted font has them, so compare them with the Unicode chart.
+
+**Odia: for review, 2026-12-25.** 93 characters, every one Unicode lists, 23 joined shapes and small second letters for the rest. 76 KB.
+Checks 1 to 4, the description check and the zoom check pass.
+
+- **Reading, read this with care:** Regular misreads 54.6, 29.8 and 26.2 letters per 1,000 at 12, 16 and 40px. Three modern fonts (Noto Sans,
+  Anek, Baloo) have 51.9, 44.1 and 40.9 in the middle, and Arbux is judged against those. Three older fonts (Lohit, Samyak, utkal) have 3 to 19.
+  The recogniser almost certainly learned Odia from those older fonts, so they are printed but don't count. Reading is therefore a weaker test here than
+  for other scripts, and native readers matter more.
+- **Shape:** 4 of 48 letters stand out. The trusted fonts have 2 to 9.
+- **Description:** `docs/scripts/odia.txt` covers 93 characters and 36 joined forms. All match at weights 200, 400 and 800.
+- **Weak spots:** କ and ଜ are close at 12px. The no-vowel sign is dropped most often. Stacked letters are dense in bold.
+- U+0B53 and U+0B54 are new in Unicode and drawn from their names alone (one dot and two dots above). Compare them with the Unicode chart.
+- The zoom check accepts 31 drawings by name: corners and small curls, looked at one by one.
