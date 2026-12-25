@@ -19,8 +19,8 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 | 5 Native readers | Ideally two, one a type designer. Roger sends the test page |
 
 ```sh
-apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin,ben,asm,pan,guj,ori,tam,tel} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-beng fonts-beng-extra fonts-lohit-beng-bengali hunspell-bn fonts-guru fonts-guru-extra fonts-lohit-guru fonts-gujr-extra fonts-lohit-gujr fonts-samyak-gujr hunspell-gu fonts-orya fonts-orya-extra fonts-lohit-orya fonts-samyak-orya fonts-lohit-taml fonts-samyak-taml fonts-lohit-telu fonts-telu-extra fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo
-tools/get_trusted.sh anek-odia oriya baloo-bhaina-2 oriya hind-madurai tamil mukta-malar tamil catamaran tamil baloo-thambi-2 tamil noto-sans-telugu telugu noto-serif-telugu telugu hind-guntur telugu mandali telugu anek-telugu telugu baloo-tammudu-2 telugu      # fonts that are not packages, for checking only
+apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin,ben,asm,pan,guj,ori,tam,tel,kan} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-beng fonts-beng-extra fonts-lohit-beng-bengali hunspell-bn fonts-guru fonts-guru-extra fonts-lohit-guru fonts-gujr-extra fonts-lohit-gujr fonts-samyak-gujr hunspell-gu fonts-orya fonts-orya-extra fonts-lohit-orya fonts-samyak-orya fonts-lohit-taml fonts-samyak-taml fonts-lohit-telu fonts-telu-extra fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo fonts-lohit-knda fonts-knda
+tools/get_trusted.sh anek-odia oriya baloo-bhaina-2 oriya hind-madurai tamil mukta-malar tamil catamaran tamil baloo-thambi-2 tamil noto-sans-telugu telugu noto-serif-telugu telugu hind-guntur telugu mandali telugu anek-telugu telugu baloo-tammudu-2 telugu noto-sans-kannada kannada noto-serif-kannada kannada baloo-tamma-2 kannada anek-kannada kannada      # fonts that are not packages, for checking only
 python3 tools/build_script.py hebrew         # preview font in build/scripts/
 python3 tools/qa_script.py hebrew            # checks 1 to 4 (--only 2 for one of them)
 python3 tools/qa_describe.py arabic          # the font against docs/scripts/arabic.txt (--trusted tests the file on trusted fonts)
@@ -202,6 +202,20 @@ Checks 1 to 4, the description check and the zoom check pass.
 - **Weak spots:** କ and ଜ are close at 12px. The no-vowel sign is dropped most often. Stacked letters are dense in bold.
 - U+0B53 and U+0B54 are new in Unicode and drawn from their names alone (one dot and two dots above). Compare them with the Unicode chart.
 - The zoom check accepts 31 drawings by name: corners and small curls, looked at one by one.
+
+**Kannada: for review, 2026-12-25.** All 92 characters of the Kannada block. Each letter joined with a vowel sign has a shape of its own, 288 in all,
+and every letter has a small form for the second place in a joined group. Many parts are shared with Telugu, its sister script. 115 KB.
+Checks 1 to 4, the description check and the zoom check pass.
+
+- **Reading:** Regular misreads 5.1, 6.6 and 8.3 letters per 1,000 at 12, 16 and 40px. Seven trusted fonts have 9.0, 6.4 and 6.0 in the middle, from 1 (Noto Sans) to 25.
+  40px is close to the limit of 9.0.
+- **Shape:** 2 of 48 letters stand out, ಊ and ಸ. The trusted fonts have 1 to 12.
+- **Description:** `docs/scripts/kannada.txt` covers 92 characters and 394 joined forms. All match at weights 200, 400 and 800.
+- **What helped most:** a second letter's raised arm must stand clear of the first letter, and letters about 9% narrower than Telugu's.
+- **Weak spots:** the second letters ನ (read as ಮ) and ಯ. The no-vowel sign is dropped most often.
+- **Rare characters** with no or few fonts to compare: U+0CDC (old shri), U+0C84, U+0CDD. ಌ and ೡ differ from font to font.
+- ಷ್ಯ touches at the joint, as it does in the trusted fonts.
+- The zoom check accepts 24 drawings by name, mostly the inside of small curls in extra bold.
 
 **Telugu: for review, 2026-12-25.** All 101 characters of the Telugu block. Each letter joined with a vowel sign has a shape of its own, 395 in all,
 and every letter has a small form for the second place in a joined group. 112 KB. Checks 1 to 4, the description check and the zoom check pass.

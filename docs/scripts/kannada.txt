@@ -1,0 +1,522 @@
+KANNADA SCRIPT: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, stems and parts were measured on seven published fonts, never on our drawings.
+Then tested on trusted fonts. tools/qa_describe.py checks a font against it.
+
+HOW TO READ IT
+Kannada letters are round and stand on the line. Most carry a bar on top whose right end turns up; ಖ ಙ ಜ ಞ ಟ ಣ ಬ ಱ ಲ ೞ have none. A vowel sign takes the place of the bar's right end, or stands at the right on letters without a bar.
+Heights: 1 is the top of a round letter or the bar, without the bar's raised end.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the letter, "under" below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Below: whether the character drops clearly below the line ("yes/no": styles differ). Parts: how many separate pieces. The short stroke below kha, gha, cha ... may touch the letter or not.
+Where: a letter, a mark above, below or right of one, or a sign that joins its letter and is measured alone here.
+
+Measured on one font, or on none, because hardly any font has them: U+0CDC
+
+CHARACTERS
+code | character | where | headline | stem | loops | below | parts | description
+U+0C80 | ಀ | letter | none | right/middle/none | none | no | 2 | a small cup with a dot in it, on the line: the nasal sign on its own
+U+0C81 | ಁ | above | - | - | 0 | - | 2 | a small cup, open upwards, with a dot in it, over the letter
+U+0C82 | ಂ | right | - | - | 1 | - | 1 | a ring after the letter
+U+0C83 | ಃ | right | - | - | 2 | - | 2 | two small rings, one over the other, after the letter
+U+0C84 | ಄ | letter | none | right/middle/none | none | no/yes | 1 | a spiral: an old sign at the start of a text
+U+0C85 | ಅ | letter | none | right/middle/none | middle/top left?, bottom/middle middle? | no | 1 | a ring at the upper left inside a big round bowl; the right side comes over and down into a short bar in the middle
+U+0C86 | ಆ | letter | none | right/middle/none | middle/top right, middle/top left, bottom/middle middle? | no | 1 | the letter a with a pinched right side, like a 3
+U+0C87 | ಇ | letter | none | right/middle/none | bottom/middle middle | no/yes | 1 | two arches at the top; the right side sweeps under to the left, makes a flat loop and ends in a tail at the lower right
+U+0C88 | ಈ | letter | none | right/middle/none | middle/top left/middle, middle/top right?, bottom/middle left/middle | no/yes | 1 | a ring under a bar that turns up at its right end, a long bar through the ring, and at the right a small 3 whose top closes into a ring
+U+0C89 | ಉ | letter | none | right/middle/none | middle/top left? | no | 1 | a ring at the upper left, a cup, an arch, and one more cup at the right
+U+0C8A | ಊ | letter | none | right/middle/none | middle/top left?, bottom/middle right? | no | 1 | the letter u whose last stroke goes up into an arch and curls in
+U+0C8B | ಋ | letter | none | right/middle/none | top left?, bottom/middle left | no | 1 | two small rings, one over the other, inside a round side; then a cup under a bar that turns up, and one more cup
+U+0C8C | ಌ | letter | none | right/middle/none | none | no/yes | 1 | two arches, a slanting waist, and a cup at the right
+U+0C8E | ಎ | letter | none | right/middle/none | none | no | 1 | an open curl at the lower left, a cup, and a right side that comes over the top to the left
+U+0C8F | ಏ | letter | none | right/middle/none | none | no | 1 | the letter e with a small cup on top at the left
+U+0C90 | ಐ | letter | none | right/middle/none | none | no | 1 | two arches at the top, a round right side, and an open curl at the lower left
+U+0C92 | ಒ | letter | none | right/middle/none | none | no | 1 | like a 2 whose foot goes on into a second cup, open at the right
+U+0C93 | ಓ | letter | none | right/middle/none | none | no | 1 | the letter o with a hook on top
+U+0C94 | ಔ | letter | none | right/middle/none | middle/top right? | no | 1/2 | the letter o under a bar with a curl at its end
+U+0C95 | ಕ | letter | none | right/middle/none | bottom/middle middle | no/yes | 1 | a ring under two bars joined by a short stem; the top bar turns up at its right end
+U+0C96 | ಖ | letter | none | right/middle/none | bottom/middle left | no | 1 | a small curl at the upper left, a loop at the foot, and a cup with a high right side
+U+0C97 | ಗ | letter | none | right/middle/none | none | no/yes | 1 | an arch, open below, under a bar that turns up
+U+0C98 | ಘ | letter | none | right/middle/none | middle/top left/middle? | yes | 2/3/4 | an open curl and two cups with a dot over them, a bar that turns up, and a short stroke below
+U+0C99 | ಙ | letter | none | right/middle/none | none | no | 2 | like the letter o with an arch over its right side and a dot in the middle
+U+0C9A | ಚ | letter | none | right/middle/none | none | no | 1 | like a 2 whose foot goes on into a cup, with a short bar on it, a stem, and a bar that turns up
+U+0C9B | ಛ | letter | none | right/middle/none | middle/top left/middle? | yes | 1/2 | a ring at the upper left inside two cups, a bar that turns up at the right, and a short stroke below
+U+0C9C | ಜ | letter | none | right/middle/none | none | no | 1 | like a 2, a cup at the lower right, and a second cup over it at the upper right
+U+0C9D | ಝ | letter | none | right/middle/none | middle left | yes | 1/2 | a ring and two cups, a bar that turns up, and a short stroke below
+U+0C9E | ಞ | letter | none | right/middle/none | bottom/middle left/middle | no/yes | 1 | the letter i with one more arch at the right
+U+0C9F | ಟ | letter | none | right/middle/none | middle/top left/middle? | no | 1 | two cups below; at the left a 3 turned round, at the right a 3
+U+0CA0 | ಠ | letter | none | right/middle/none | middle middle | no/yes | 2 | a ring with a dot in the middle, under a bar that turns up
+U+0CA1 | ಡ | letter | none | right/middle/none | middle middle, middle/top middle/right? | no | 1 | a dome over two cups, the right side pinched like a 3, under a bar that turns up
+U+0CA2 | ಢ | letter | none | right/middle/none | middle middle, middle/top middle/right? | yes | 1/2 | the letter dda with a short stroke below
+U+0CA3 | ಣ | letter | none | right/middle/none | bottom/middle middle/right? | no | 1 | like a 3 turned round at the left, an arch, and a curl inside at the lower right
+U+0CA4 | ತ | letter | none | right/middle/none | middle middle? | no | 1 | like a 3 with an open round foot, under a bar that turns up
+U+0CA5 | ಥ | letter | none | right/middle/none | middle middle | yes | 2/3 | a dome over two cups with a dot inside, a bar that turns up, and a short stroke below
+U+0CA6 | ದ | letter | none | right/middle/none | middle middle | no | 1 | a dome over two cups, under a bar that turns up
+U+0CA7 | ಧ | letter | none | right/middle/none | middle middle | yes | 1/2 | the letter da with a short stroke below
+U+0CA8 | ನ | letter | none | right/middle/none | none | no/yes | 1 | a wave from the lower left into a round right side, under a bar that turns up
+U+0CAA | ಪ | letter | none | right/middle/none | middle/top middle? | no | 2/3 | an open curl at the lower left and a cup, open at the top, with a dot over the middle, under a bar that turns up
+U+0CAB | ಫ | letter | none | right/middle/none | middle/top middle? | yes | 2/3/4 | the letter pa with a short stroke below
+U+0CAC | ಬ | letter | none | right/middle/none | none | no | 1 | like a 2 whose foot goes on into a cup with a high right side, without a bar
+U+0CAD | ಭ | letter | none | right/middle/none | none | yes | 1/2 | the letter ba with a bar that turns up at the right and a short stroke below
+U+0CAE | ಮ | letter | none | right/middle/none | none | no | 1 | the letter va with one more cup at the right
+U+0CAF | ಯ | letter | none | right/middle/none | middle left | no | 1 | a ring, a cup under a bar that turns up, and one more cup at the right
+U+0CB0 | ರ | letter | none | right/middle/none | middle middle | no/yes | 1 | a ring under a bar that turns up
+U+0CB1 | ಱ | letter | none | right/middle/none | middle/top left/middle?, middle/top middle/right?, bottom/middle middle | no | 1 | two small rings side by side inside two cups, joined by a bar below them
+U+0CB2 | ಲ | letter | none | right/middle/none | middle/top left/middle? | no | 1 | a ring at the upper left inside one wide bowl, open at the top
+U+0CB3 | ಳ | letter | none | right/middle/none | top left/middle, bottom middle | no/yes | 1 | a small ring at the left in a flat bowl, a second small ring below, and a bar that turns up at the right
+U+0CB5 | ವ | letter | none | right/middle/none | none | no | 1 | an open curl at the lower left, a cup and a round right side that reaches the bar; the bar turns up
+U+0CB6 | ಶ | letter | none | right/middle/none | bottom/middle middle | no/yes | 1 | a small curl at the upper left, a slanting waist, and a big round bowl, under a bar that turns up
+U+0CB7 | ಷ | letter | none | right/middle/none | middle/top middle? | no/yes | 2/3 | the letter pa with a slanting stroke through its lower right
+U+0CB8 | ಸ | letter | none | right/middle/none | middle/top middle? | no/yes | 2/3 | a wave from the lower left into a cup, open at the top, with a dot, under a bar that turns up
+U+0CB9 | ಹ | letter | none | right/middle/none | bottom/middle left/middle, bottom/middle middle/right | no | 1 | two rings side by side, a stem between them, and a bar that turns up
+U+0CBC | ಼ | below | - | - | 0 | - | 2 | two dots below the letter
+U+0CBD | ಽ | letter | none | right/middle/none | none | no | 1 | like an S with straight ends
+U+0CBE | ಾ | sign | - | - | 0/1 | - | 1 | a bar from the letter to the right that comes round and curls in
+U+0CBF | ಿ | sign | - | - | 1 | - | 1 | a small ring on top of the letter that opens at its foot to the left
+U+0CC0 | ೀ | sign | - | - | 2 | - | 2 | the sign i, then the length sign
+U+0CC1 | ು | sign | - | - | 0 | - | 1 | a cup at the right of the letter
+U+0CC2 | ೂ | sign | - | - | 0/1 | - | 1 | a cup at the right of the letter that goes up into an arch and curls in
+U+0CC3 | ೃ | sign | - | - | 0/1 | - | 1 | a small ring at the lower right with a bowl round it that rises at the right
+U+0CC4 | ೄ | sign | - | - | 1/2 | - | 1 | the sign for vocalic r with a bar and a curl at the right
+U+0CC6 | ೆ | sign | - | - | 0/1 | - | 1 | a hook over the right side of the letter, turned to the left
+U+0CC7 | ೇ | sign | - | - | 1/2 | - | 2 | the sign e, then the length sign
+U+0CC8 | ೈ | sign | - | - | 1 | - | 2 | the sign e, and at the lower right a small ring with a bowl round it
+U+0CCA | ೊ | sign | - | - | 0/1/2 | - | 2 | the sign e and the sign uu
+U+0CCB | ೋ | sign | - | - | 1/2/3 | - | 3 | the sign e, the sign uu and the length sign
+U+0CCC | ೌ | sign | - | - | 0/1 | - | 1 | a step up at the right end of the bar, a second bar, and a curl at its end
+U+0CCD | ್ | sign | - | - | 1 | - | 1 | the bar's right end loops back under itself and ends in a stroke to the right: no vowel
+U+0CD5 | ೕ | sign | - | - | 1 | - | 1 | a small ring whose left side runs down in a long curve to the line: makes the vowel long
+U+0CD6 | ೖ | sign | - | - | 0/1 | - | 1 | a small ring at the lower right with a bowl round it that ends in a small hook
+U+0CDC | ೜ | letter | none | none | over left/middle?, top/over middle?, middle/top right?, bottom/middle left?, middle left/middle? | yes/no | 1/2/3 | the word shri as one shape: sha with the sign ii, and a wide arc below
+U+0CDD | ೝ | letter | none | right/middle/none | none | no | 1 | four bars, one over the other, joined at the left: na without a vowel
+U+0CE0 | ೠ | letter | none | right/middle/none | top left?, bottom/middle right?, bottom/middle left | no | 1 | the letter vocalic r whose last stroke goes up into an arch and curls in
+U+0CE1 | ೡ | letter | none | right/middle/none | under left/middle? | no/yes | 1 | the letter vocalic l with one more part at the right or below
+U+0CE2 | ೢ | below | - | - | 0 | - | 1 | the sign for vocalic l: two humps that run down into a hook, small, below the letter
+U+0CE3 | ೣ | below | - | - | 0/1 | - | 1 | the same with one more part
+U+0CE6 | ೦ | letter | none | right/middle/none | middle middle | no | 1 | zero: a ring
+U+0CE7 | ೧ | letter | none | right/middle/none | none | no | 1 | one: an arch, open below
+U+0CE8 | ೨ | letter | none | right/middle/none | middle/top middle? | no | 1 | two: a curl at the top right that runs down into a long flat foot to the left
+U+0CE9 | ೩ | letter | none | right/middle/none | top left/middle?, bottom/middle left/middle | no | 1 | three: a curl at the top, a loop at the lower left and a foot to the right
+U+0CEA | ೪ | letter | none | right/middle/none | top/over left/middle?, bottom/middle middle | no/yes | 1 | four: a wide cup on a small ring
+U+0CEB | ೫ | letter | none | right/middle/none | top right, top left?, bottom/middle left/middle | no | 1 | five: a curl at the upper left that crosses to a small 3 at the right
+U+0CEC | ೬ | letter | none | right/middle/none | middle/top middle? | no | 1 | six: a stroke from the upper left into a loop, then a long flat foot
+U+0CED | ೭ | letter | none | right/middle/none | none | no | 1 | seven: like a 2 with a long flat foot
+U+0CEE | ೮ | letter | none | right/middle/none | middle/top left/middle | no | 1 | eight: a ring at the upper left inside a deep cup whose right side ends in a short bar at the top
+U+0CEF | ೯ | letter | none | right/middle/none | middle/top middle? | no | 1 | nine: like a 3 turned round, with a long bar at the top
+U+0CF1 | ೱ | letter | none | right/middle/none | middle/top middle, bottom/middle middle | no | 1 | two triangles, point to point, like an hourglass
+U+0CF2 | ೲ | letter | none | right/middle/none | middle left, middle right | no | 2 | two small rings side by side
+U+0CF3 | ೳ | above | - | - | 1 | - | 1 | a small ring at the upper right of the letter
+
+A LETTER WITH ITS VOWEL, AND JOINED LETTERS
+rule | how it must look
+any vowel sign | takes the place of the bar's right end. ು ೂ ೃ ೄ keep the bar as it is
+i on ಖ ಛ ನ ಬ ಭ ಮ ಯ ಲ ಳ ವ ಶ | the letter's own right side goes on over the letter and ends in a ring: ನಿ ಬಿ ಮಿ
+i on ಗ ಝ ಠ ಡ ಢ ಥ ದ ಧ ರ | the right side goes on over the letter as a cap: ಗಿ ದಿ ರಿ
+i on ಕ ಚ ಜ ಟ ತ ಹ | a ring on a short stem of its own, and no bar: ಕಿ ತಿ
+i on ಘ ಪ ಫ ಷ ಸ | a ring with a tail to the left over the letter, and no bar: ಪಿ ಸಿ
+any sign on ಙ ಞ ಱ ೞ | the arm at the right goes on into the sign: ಙಾ
+i on ಘ ಝ ಮ ಯ, and e | the last cup stays: ಮಿ ಮೆ
+long vowels | the short sign and then the length sign: ಕೀ ಕೇ ಕೋ
+u on ಪ ಫ ವ | the cup hangs lower, so that it isn't read as ಘ or ಮ: ಪು ವು
+second letter | stands small at the lower right, without its bar: ಕ್ಕ ಪ್ಪ. The no-vowel sign must not show
+ra second | an arc at the lower right: ಪ್ರ
+ta second | a small ring with a flat foot to the left: ಸ್ತ
+ra first | comes after the letter, like a 3 turned round with a bar on top: ರ್ಕ
+
+SEQUENCES
+text | parts | headline | wider than one letter | what it is
+ಕಾ | 1 | none | yes/no | ka with aa: a bar that comes round and curls in
+ಕಿ | 1 | none | yes/no | ka with i: a ring on top
+ಕೀ | 2 | none | yes/no | ka with ii: a ring on top and the length sign
+ಕು | 1 | none | yes/no | ka with u: a cup at the right
+ಕೂ | 1/2 | none | yes/no | ka with uu: a cup, an arch and a curl
+ಕೆ | 1 | none | yes/no | ka with e: a hook on top, turned left
+ಕೇ | 2 | none | yes/no | ka with ee: the sign e and the length sign
+ಕೊ | 1/2 | none | yes/no | ka with o
+ಕೋ | 2/3 | none | yes/no | ka with oo
+ಕೌ | 1 | none | yes/no | ka with au: a second bar higher up with a curl
+ಖಾ | 1 | none | yes/no | kha with aa: a bar that comes round and curls in
+ಖಿ | 1 | none | yes/no | kha with i: a ring on top
+ಖೀ | 2 | none | yes/no | kha with ii: a ring on top and the length sign
+ಖು | 1 | none | yes/no | kha with u: a cup at the right
+ಖೂ | 1 | none | yes/no | kha with uu: a cup, an arch and a curl
+ಖೆ | 1 | none | yes/no | kha with e: a hook on top, turned left
+ಖೇ | 2 | none | yes/no | kha with ee: the sign e and the length sign
+ಖೊ | 1 | none | yes/no | kha with o
+ಖೋ | 2 | none | yes/no | kha with oo
+ಖೌ | 1 | none | yes/no | kha with au: a second bar higher up with a curl
+ಗಾ | 1 | none | yes/no | ga with aa: a bar that comes round and curls in
+ಗಿ | 1 | none | yes/no | ga with i: a ring on top
+ಗೀ | 2 | none | yes/no | ga with ii: a ring on top and the length sign
+ಗು | 1 | none | yes/no | ga with u: a cup at the right
+ಗೂ | 1 | none | yes/no | ga with uu: a cup, an arch and a curl
+ಗೆ | 1 | none | yes/no | ga with e: a hook on top, turned left
+ಗೇ | 2 | none | yes/no | ga with ee: the sign e and the length sign
+ಗೊ | 1 | none | yes/no | ga with o
+ಗೋ | 2 | none | yes/no | ga with oo
+ಗೌ | 1 | none | yes/no | ga with au: a second bar higher up with a curl
+ಘಾ | 2/3/4 | none | yes/no | gha with aa: a bar that comes round and curls in
+ಘಿ | 2/3 | none | yes/no | gha with i: a ring on top
+ಘೀ | 3/4 | none | yes/no | gha with ii: a ring on top and the length sign
+ಘು | 3/4/5 | none | yes/no | gha with u: a cup at the right
+ಘೂ | 3/4/5 | none | yes/no | gha with uu: a cup, an arch and a curl
+ಘೆ | 2/3/4 | none | yes/no | gha with e: a hook on top, turned left
+ಘೇ | 3/4/5 | none | yes/no | gha with ee: the sign e and the length sign
+ಘೊ | 3/4 | none | yes/no | gha with o
+ಘೋ | 4/5 | none | yes/no | gha with oo
+ಘೌ | 2/3/4 | none | yes/no | gha with au: a second bar higher up with a curl
+ಙಾ | 2 | none | yes/no | nga with aa: a bar that comes round and curls in
+ಙಿ | 2 | none | yes/no | nga with i: a ring on top
+ಙೀ | 3 | none | yes/no | nga with ii: a ring on top and the length sign
+ಙು | 2 | none | yes/no | nga with u: a cup at the right
+ಙೂ | 2 | none | yes/no | nga with uu: a cup, an arch and a curl
+ಙೆ | 2 | none | yes/no | nga with e: a hook on top, turned left
+ಙೇ | 3 | none | yes/no | nga with ee: the sign e and the length sign
+ಙೊ | 2/3 | none | yes/no | nga with o
+ಙೋ | 3/4 | none | yes/no | nga with oo
+ಙೌ | 2 | none | yes/no | nga with au: a second bar higher up with a curl
+ಚಾ | 1 | none | yes/no | ca with aa: a bar that comes round and curls in
+ಚಿ | 1 | none | yes/no | ca with i: a ring on top
+ಚೀ | 2 | none | yes/no | ca with ii: a ring on top and the length sign
+ಚು | 1 | none | yes/no | ca with u: a cup at the right
+ಚೂ | 1 | none | yes/no | ca with uu: a cup, an arch and a curl
+ಚೆ | 1 | none | yes/no | ca with e: a hook on top, turned left
+ಚೇ | 2 | none | yes/no | ca with ee: the sign e and the length sign
+ಚೊ | 1 | none | yes/no | ca with o
+ಚೋ | 2 | none | yes/no | ca with oo
+ಚೌ | 1 | none | yes/no | ca with au: a second bar higher up with a curl
+ಛಾ | 1/2 | none | yes/no | cha with aa: a bar that comes round and curls in
+ಛಿ | 1/2 | none | yes/no | cha with i: a ring on top
+ಛೀ | 2/3 | none | yes/no | cha with ii: a ring on top and the length sign
+ಛು | 1/2 | none | yes/no | cha with u: a cup at the right
+ಛೂ | 1/2 | none | yes/no | cha with uu: a cup, an arch and a curl
+ಛೆ | 1/2 | none | yes/no | cha with e: a hook on top, turned left
+ಛೇ | 2/3 | none | yes/no | cha with ee: the sign e and the length sign
+ಛೊ | 1/2 | none | yes/no | cha with o
+ಛೋ | 2/3 | none | yes/no | cha with oo
+ಛೌ | 1/2 | none | yes/no | cha with au: a second bar higher up with a curl
+ಜಾ | 1 | none | yes/no | ja with aa: a bar that comes round and curls in
+ಜಿ | 1 | none | yes/no | ja with i: a ring on top
+ಜೀ | 2 | none | yes/no | ja with ii: a ring on top and the length sign
+ಜು | 1 | none | yes/no | ja with u: a cup at the right
+ಜೂ | 1 | none | yes/no | ja with uu: a cup, an arch and a curl
+ಜೆ | 1 | none | yes/no | ja with e: a hook on top, turned left
+ಜೇ | 2 | none | yes/no | ja with ee: the sign e and the length sign
+ಜೊ | 1 | none | yes/no | ja with o
+ಜೋ | 2 | none | yes/no | ja with oo
+ಜೌ | 1 | none | yes/no | ja with au: a second bar higher up with a curl
+ಝಾ | 1/2 | none | yes/no | jha with aa: a bar that comes round and curls in
+ಝಿ | 1/2 | none | yes/no | jha with i: a ring on top
+ಝೀ | 2/3 | none | yes/no | jha with ii: a ring on top and the length sign
+ಝು | 1/2 | none | yes/no | jha with u: a cup at the right
+ಝೂ | 1/2 | none | yes/no | jha with uu: a cup, an arch and a curl
+ಝೆ | 1/2 | none | yes/no | jha with e: a hook on top, turned left
+ಝೇ | 2/3 | none | yes/no | jha with ee: the sign e and the length sign
+ಝೊ | 1/2 | none | yes/no | jha with o
+ಝೋ | 2/3 | none | yes/no | jha with oo
+ಝೌ | 1/2 | none | yes/no | jha with au: a second bar higher up with a curl
+ಞಾ | 1 | none | yes/no | nya with aa: a bar that comes round and curls in
+ಞಿ | 1 | none | yes/no | nya with i: a ring on top
+ಞೀ | 2 | none | yes/no | nya with ii: a ring on top and the length sign
+ಞು | 1/2 | none | yes/no | nya with u: a cup at the right
+ಞೂ | 1/2 | none | yes/no | nya with uu: a cup, an arch and a curl
+ಞೆ | 1 | none | yes/no | nya with e: a hook on top, turned left
+ಞೇ | 2 | none | yes/no | nya with ee: the sign e and the length sign
+ಞೊ | 1/2 | none | yes/no | nya with o
+ಞೋ | 2/3 | none | yes/no | nya with oo
+ಞೌ | 1 | none | yes/no | nya with au: a second bar higher up with a curl
+ಟಾ | 1 | none | yes/no | tta with aa: a bar that comes round and curls in
+ಟಿ | 1 | none | yes/no | tta with i: a ring on top
+ಟೀ | 2 | none | yes/no | tta with ii: a ring on top and the length sign
+ಟು | 1 | none | yes/no | tta with u: a cup at the right
+ಟೂ | 1 | none | yes/no | tta with uu: a cup, an arch and a curl
+ಟೆ | 1 | none | yes/no | tta with e: a hook on top, turned left
+ಟೇ | 2 | none | yes/no | tta with ee: the sign e and the length sign
+ಟೊ | 1 | none | yes/no | tta with o
+ಟೋ | 2 | none | yes/no | tta with oo
+ಟೌ | 1 | none | yes/no | tta with au: a second bar higher up with a curl
+ಠಾ | 2 | none | yes/no | ttha with aa: a bar that comes round and curls in
+ಠಿ | 2 | none | yes/no | ttha with i: a ring on top
+ಠೀ | 3 | none | yes/no | ttha with ii: a ring on top and the length sign
+ಠು | 2 | none | yes/no | ttha with u: a cup at the right
+ಠೂ | 2 | none | yes/no | ttha with uu: a cup, an arch and a curl
+ಠೆ | 2 | none | yes/no | ttha with e: a hook on top, turned left
+ಠೇ | 3 | none | yes/no | ttha with ee: the sign e and the length sign
+ಠೊ | 2 | none | yes/no | ttha with o
+ಠೋ | 3 | none | yes/no | ttha with oo
+ಠೌ | 2 | none | yes/no | ttha with au: a second bar higher up with a curl
+ಡಾ | 1 | none | yes/no | dda with aa: a bar that comes round and curls in
+ಡಿ | 1 | none | yes/no | dda with i: a ring on top
+ಡೀ | 2 | none | yes/no | dda with ii: a ring on top and the length sign
+ಡು | 1/2 | none | yes/no | dda with u: a cup at the right
+ಡೂ | 1/2 | none | yes/no | dda with uu: a cup, an arch and a curl
+ಡೆ | 1 | none | yes/no | dda with e: a hook on top, turned left
+ಡೇ | 2 | none | yes/no | dda with ee: the sign e and the length sign
+ಡೊ | 1 | none | yes/no | dda with o
+ಡೋ | 2 | none | yes/no | dda with oo
+ಡೌ | 1 | none | yes/no | dda with au: a second bar higher up with a curl
+ಢಾ | 1/2 | none | yes/no | ddha with aa: a bar that comes round and curls in
+ಢಿ | 1/2 | none | yes/no | ddha with i: a ring on top
+ಢೀ | 2/3 | none | yes/no | ddha with ii: a ring on top and the length sign
+ಢು | 1/2 | none | yes/no | ddha with u: a cup at the right
+ಢೂ | 1/2 | none | yes/no | ddha with uu: a cup, an arch and a curl
+ಢೆ | 1/2 | none | yes/no | ddha with e: a hook on top, turned left
+ಢೇ | 2/3 | none | yes/no | ddha with ee: the sign e and the length sign
+ಢೊ | 1/2 | none | yes/no | ddha with o
+ಢೋ | 2/3 | none | yes/no | ddha with oo
+ಢೌ | 1/2 | none | yes/no | ddha with au: a second bar higher up with a curl
+ಣಾ | 2 | none | yes/no | nna with aa: a bar that comes round and curls in
+ಣಿ | 1 | none | yes/no | nna with i: a ring on top
+ಣೀ | 2 | none | yes/no | nna with ii: a ring on top and the length sign
+ಣು | 1 | none | yes/no | nna with u: a cup at the right
+ಣೂ | 1 | none | yes/no | nna with uu: a cup, an arch and a curl
+ಣೆ | 2 | none | yes/no | nna with e: a hook on top, turned left
+ಣೇ | 3 | none | yes/no | nna with ee: the sign e and the length sign
+ಣೊ | 2 | none | yes/no | nna with o
+ಣೋ | 3 | none | yes/no | nna with oo
+ಣೌ | 2 | none | yes/no | nna with au: a second bar higher up with a curl
+ತಾ | 1 | none | yes/no | ta with aa: a bar that comes round and curls in
+ತಿ | 1 | none | yes/no | ta with i: a ring on top
+ತೀ | 2 | none | yes/no | ta with ii: a ring on top and the length sign
+ತು | 1 | none | yes/no | ta with u: a cup at the right
+ತೂ | 1 | none | yes/no | ta with uu: a cup, an arch and a curl
+ತೆ | 1 | none | yes/no | ta with e: a hook on top, turned left
+ತೇ | 2 | none | yes/no | ta with ee: the sign e and the length sign
+ತೊ | 1 | none | yes/no | ta with o
+ತೋ | 2 | none | yes/no | ta with oo
+ತೌ | 1 | none | yes/no | ta with au: a second bar higher up with a curl
+ಥಾ | 2/3 | none | yes/no | tha with aa: a bar that comes round and curls in
+ಥಿ | 2/3 | none | yes/no | tha with i: a ring on top
+ಥೀ | 3/4 | none | yes/no | tha with ii: a ring on top and the length sign
+ಥು | 2/3 | none | yes/no | tha with u: a cup at the right
+ಥೂ | 2/3 | none | yes/no | tha with uu: a cup, an arch and a curl
+ಥೆ | 2/3 | none | yes/no | tha with e: a hook on top, turned left
+ಥೇ | 3/4 | none | yes/no | tha with ee: the sign e and the length sign
+ಥೊ | 2/3 | none | yes/no | tha with o
+ಥೋ | 3/4 | none | yes/no | tha with oo
+ಥೌ | 2/3 | none | yes/no | tha with au: a second bar higher up with a curl
+ದಾ | 1 | none | yes/no | da with aa: a bar that comes round and curls in
+ದಿ | 1 | none | yes/no | da with i: a ring on top
+ದೀ | 2 | none | yes/no | da with ii: a ring on top and the length sign
+ದು | 1/2 | none | yes/no | da with u: a cup at the right
+ದೂ | 1/2 | none | yes/no | da with uu: a cup, an arch and a curl
+ದೆ | 1 | none | yes/no | da with e: a hook on top, turned left
+ದೇ | 2 | none | yes/no | da with ee: the sign e and the length sign
+ದೊ | 1 | none | yes/no | da with o
+ದೋ | 2 | none | yes/no | da with oo
+ದೌ | 1 | none | yes/no | da with au: a second bar higher up with a curl
+ಧಾ | 1/2 | none | yes/no | dha with aa: a bar that comes round and curls in
+ಧಿ | 1/2 | none | yes/no | dha with i: a ring on top
+ಧೀ | 2/3 | none | yes/no | dha with ii: a ring on top and the length sign
+ಧು | 1/2 | none | yes/no | dha with u: a cup at the right
+ಧೂ | 1/2 | none | yes/no | dha with uu: a cup, an arch and a curl
+ಧೆ | 1/2 | none | yes/no | dha with e: a hook on top, turned left
+ಧೇ | 2/3 | none | yes/no | dha with ee: the sign e and the length sign
+ಧೊ | 1/2 | none | yes/no | dha with o
+ಧೋ | 2/3 | none | yes/no | dha with oo
+ಧೌ | 1/2 | none | yes/no | dha with au: a second bar higher up with a curl
+ನಾ | 1 | none | yes/no | na with aa: a bar that comes round and curls in
+ನಿ | 1 | none | yes/no | na with i: a ring on top
+ನೀ | 2 | none | yes/no | na with ii: a ring on top and the length sign
+ನು | 1 | none | yes/no | na with u: a cup at the right
+ನೂ | 1 | none | yes/no | na with uu: a cup, an arch and a curl
+ನೆ | 1 | none | yes/no | na with e: a hook on top, turned left
+ನೇ | 2 | none | yes/no | na with ee: the sign e and the length sign
+ನೊ | 1 | none | yes/no | na with o
+ನೋ | 2 | none | yes/no | na with oo
+ನೌ | 1 | none | yes/no | na with au: a second bar higher up with a curl
+ಪಾ | 3 | none | yes/no | pa with aa: a bar that comes round and curls in
+ಪಿ | 2 | none | yes/no | pa with i: a ring on top
+ಪೀ | 3 | none | yes/no | pa with ii: a ring on top and the length sign
+ಪು | 3/4 | none | yes/no | pa with u: a cup at the right
+ಪೂ | 3/4 | none | yes/no | pa with uu: a cup, an arch and a curl
+ಪೆ | 3 | none | yes/no | pa with e: a hook on top, turned left
+ಪೇ | 4 | none | yes/no | pa with ee: the sign e and the length sign
+ಪೊ | 3/4 | none | yes/no | pa with o
+ಪೋ | 4/5 | none | yes/no | pa with oo
+ಪೌ | 3 | none | yes/no | pa with au: a second bar higher up with a curl
+ಫಾ | 3/4 | none | yes/no | pha with aa: a bar that comes round and curls in
+ಫಿ | 2/3 | none | yes/no | pha with i: a ring on top
+ಫೀ | 3/4 | none | yes/no | pha with ii: a ring on top and the length sign
+ಫು | 3/4/5 | none | yes/no | pha with u: a cup at the right
+ಫೂ | 3/4/5 | none | yes/no | pha with uu: a cup, an arch and a curl
+ಫೆ | 3/4 | none | yes/no | pha with e: a hook on top, turned left
+ಫೇ | 4/5 | none | yes/no | pha with ee: the sign e and the length sign
+ಫೊ | 3/4/5 | none | yes/no | pha with o
+ಫೋ | 4/5/6 | none | yes/no | pha with oo
+ಫೌ | 3/4 | none | yes/no | pha with au: a second bar higher up with a curl
+ಬಾ | 1 | none | yes/no | ba with aa: a bar that comes round and curls in
+ಬಿ | 1 | none | yes/no | ba with i: a ring on top
+ಬೀ | 2 | none | yes/no | ba with ii: a ring on top and the length sign
+ಬು | 1/2 | none | yes/no | ba with u: a cup at the right
+ಬೂ | 1/2 | none | yes/no | ba with uu: a cup, an arch and a curl
+ಬೆ | 1 | none | yes/no | ba with e: a hook on top, turned left
+ಬೇ | 2 | none | yes/no | ba with ee: the sign e and the length sign
+ಬೊ | 1 | none | yes/no | ba with o
+ಬೋ | 2 | none | yes/no | ba with oo
+ಬೌ | 1 | none | yes/no | ba with au: a second bar higher up with a curl
+ಭಾ | 1/2 | none | yes/no | bha with aa: a bar that comes round and curls in
+ಭಿ | 1/2 | none | yes/no | bha with i: a ring on top
+ಭೀ | 2/3 | none | yes/no | bha with ii: a ring on top and the length sign
+ಭು | 1/2 | none | yes/no | bha with u: a cup at the right
+ಭೂ | 1/2 | none | yes/no | bha with uu: a cup, an arch and a curl
+ಭೆ | 1/2 | none | yes/no | bha with e: a hook on top, turned left
+ಭೇ | 2/3 | none | yes/no | bha with ee: the sign e and the length sign
+ಭೊ | 1/2 | none | yes/no | bha with o
+ಭೋ | 2/3 | none | yes/no | bha with oo
+ಭೌ | 1/2 | none | yes/no | bha with au: a second bar higher up with a curl
+ಮಾ | 1 | none | yes/no | ma with aa: a bar that comes round and curls in
+ಮಿ | 1 | none | yes/no | ma with i: a ring on top
+ಮೀ | 2 | none | yes/no | ma with ii: a ring on top and the length sign
+ಮು | 1 | none | yes/no | ma with u: a cup at the right
+ಮೂ | 1 | none | yes/no | ma with uu: a cup, an arch and a curl
+ಮೆ | 1 | none | yes/no | ma with e: a hook on top, turned left
+ಮೇ | 2 | none | yes/no | ma with ee: the sign e and the length sign
+ಮೊ | 1 | none | yes/no | ma with o
+ಮೋ | 2 | none | yes/no | ma with oo
+ಮೌ | 1 | none | yes/no | ma with au: a second bar higher up with a curl
+ಯಾ | 1 | none | yes/no | ya with aa: a bar that comes round and curls in
+ಯಿ | 1 | none | yes/no | ya with i: a ring on top
+ಯೀ | 2 | none | yes/no | ya with ii: a ring on top and the length sign
+ಯು | 1 | none | yes/no | ya with u: a cup at the right
+ಯೂ | 1 | none | yes/no | ya with uu: a cup, an arch and a curl
+ಯೆ | 1 | none | yes/no | ya with e: a hook on top, turned left
+ಯೇ | 2 | none | yes/no | ya with ee: the sign e and the length sign
+ಯೊ | 1 | none | yes/no | ya with o
+ಯೋ | 2 | none | yes/no | ya with oo
+ಯೌ | 1 | none | yes/no | ya with au: a second bar higher up with a curl
+ರಾ | 1 | none | yes/no | ra with aa: a bar that comes round and curls in
+ರಿ | 1 | none | yes/no | ra with i: a ring on top
+ರೀ | 2 | none | yes/no | ra with ii: a ring on top and the length sign
+ರು | 1/2 | none | yes/no | ra with u: a cup at the right
+ರೂ | 1/2 | none | yes/no | ra with uu: a cup, an arch and a curl
+ರೆ | 1 | none | yes/no | ra with e: a hook on top, turned left
+ರೇ | 2 | none | yes/no | ra with ee: the sign e and the length sign
+ರೊ | 1 | none | yes/no | ra with o
+ರೋ | 2 | none | yes/no | ra with oo
+ರೌ | 1 | none | yes/no | ra with au: a second bar higher up with a curl
+ಱಾ | 1 | none | yes/no | rra with aa: a bar that comes round and curls in
+ಱಿ | 1 | none | yes/no | rra with i: a ring on top
+ಱೀ | 2 | none | yes/no | rra with ii: a ring on top and the length sign
+ಱು | 1/2 | none | yes/no | rra with u: a cup at the right
+ಱೂ | 1/2 | none | yes/no | rra with uu: a cup, an arch and a curl
+ಱೆ | 1 | none | yes/no | rra with e: a hook on top, turned left
+ಱೇ | 2 | none | yes/no | rra with ee: the sign e and the length sign
+ಱೊ | 1/2 | none | yes/no | rra with o
+ಱೋ | 2/3 | none | yes/no | rra with oo
+ಱೌ | 1 | none | yes/no | rra with au: a second bar higher up with a curl
+ಲಾ | 1 | none | yes/no | la with aa: a bar that comes round and curls in
+ಲಿ | 1 | none | yes/no | la with i: a ring on top
+ಲೀ | 2 | none | yes/no | la with ii: a ring on top and the length sign
+ಲು | 1 | none | yes/no | la with u: a cup at the right
+ಲೂ | 1 | none | yes/no | la with uu: a cup, an arch and a curl
+ಲೆ | 1 | none | yes/no | la with e: a hook on top, turned left
+ಲೇ | 2 | none | yes/no | la with ee: the sign e and the length sign
+ಲೊ | 1 | none | yes/no | la with o
+ಲೋ | 2 | none | yes/no | la with oo
+ಲೌ | 1 | none | yes/no | la with au: a second bar higher up with a curl
+ಳಾ | 1 | none | yes/no | lla with aa: a bar that comes round and curls in
+ಳಿ | 1 | none | yes/no | lla with i: a ring on top
+ಳೀ | 2 | none | yes/no | lla with ii: a ring on top and the length sign
+ಳು | 1 | none | yes/no | lla with u: a cup at the right
+ಳೂ | 1/2 | none | yes/no | lla with uu: a cup, an arch and a curl
+ಳೆ | 1 | none | yes/no | lla with e: a hook on top, turned left
+ಳೇ | 2 | none | yes/no | lla with ee: the sign e and the length sign
+ಳೊ | 1/2 | none | yes/no | lla with o
+ಳೋ | 2/3 | none | yes/no | lla with oo
+ಳೌ | 1 | none | yes/no | lla with au: a second bar higher up with a curl
+ೞಾ | 1/2 | none | yes/no | fa with aa: a bar that comes round and curls in
+ೞಿ | 1/2 | none | yes/no | fa with i: a ring on top
+ೞೀ | 2/3 | none | yes/no | fa with ii: a ring on top and the length sign
+ೞು | 1/2 | none | yes/no | fa with u: a cup at the right
+ೞೂ | 1/2 | none | yes/no | fa with uu: a cup, an arch and a curl
+ೞೆ | 1/2 | none | yes/no | fa with e: a hook on top, turned left
+ೞೇ | 2/3 | none | yes/no | fa with ee: the sign e and the length sign
+ೞೊ | 1/2/3 | none | yes/no | fa with o
+ೞೋ | 2/3/4 | none | yes/no | fa with oo
+ೞೌ | 1/2 | none | yes/no | fa with au: a second bar higher up with a curl
+ವಾ | 1 | none | yes/no | va with aa: a bar that comes round and curls in
+ವಿ | 1 | none | yes/no | va with i: a ring on top
+ವೀ | 2 | none | yes/no | va with ii: a ring on top and the length sign
+ವು | 1/2 | none | yes/no | va with u: a cup at the right
+ವೂ | 1/2 | none | yes/no | va with uu: a cup, an arch and a curl
+ವೆ | 1 | none | yes/no | va with e: a hook on top, turned left
+ವೇ | 2 | none | yes/no | va with ee: the sign e and the length sign
+ವೊ | 1/2 | none | yes/no | va with o
+ವೋ | 2/3 | none | yes/no | va with oo
+ವೌ | 1 | none | yes/no | va with au: a second bar higher up with a curl
+ಶಾ | 1 | none | yes/no | sha with aa: a bar that comes round and curls in
+ಶಿ | 1 | none | yes/no | sha with i: a ring on top
+ಶೀ | 2 | none | yes/no | sha with ii: a ring on top and the length sign
+ಶು | 1 | none | yes/no | sha with u: a cup at the right
+ಶೂ | 1 | none | yes/no | sha with uu: a cup, an arch and a curl
+ಶೆ | 1 | none | yes/no | sha with e: a hook on top, turned left
+ಶೇ | 2 | none | yes/no | sha with ee: the sign e and the length sign
+ಶೊ | 1 | none | yes/no | sha with o
+ಶೋ | 2 | none | yes/no | sha with oo
+ಶೌ | 1 | none | yes/no | sha with au: a second bar higher up with a curl
+ಷಾ | 3 | none | yes/no | ssa with aa: a bar that comes round and curls in
+ಷಿ | 2 | none | yes/no | ssa with i: a ring on top
+ಷೀ | 3 | none | yes/no | ssa with ii: a ring on top and the length sign
+ಷು | 3/4 | none | yes/no | ssa with u: a cup at the right
+ಷೂ | 3/4 | none | yes/no | ssa with uu: a cup, an arch and a curl
+ಷೆ | 3 | none | yes/no | ssa with e: a hook on top, turned left
+ಷೇ | 4 | none | yes/no | ssa with ee: the sign e and the length sign
+ಷೊ | 3/4 | none | yes/no | ssa with o
+ಷೋ | 4/5 | none | yes/no | ssa with oo
+ಷೌ | 3 | none | yes/no | ssa with au: a second bar higher up with a curl
+ಸಾ | 3 | none | yes/no | sa with aa: a bar that comes round and curls in
+ಸಿ | 2 | none | yes/no | sa with i: a ring on top
+ಸೀ | 3 | none | yes/no | sa with ii: a ring on top and the length sign
+ಸು | 3 | none | yes/no | sa with u: a cup at the right
+ಸೂ | 3 | none | yes/no | sa with uu: a cup, an arch and a curl
+ಸೆ | 3 | none | yes/no | sa with e: a hook on top, turned left
+ಸೇ | 4 | none | yes/no | sa with ee: the sign e and the length sign
+ಸೊ | 3 | none | yes/no | sa with o
+ಸೋ | 4 | none | yes/no | sa with oo
+ಸೌ | 3 | none | yes/no | sa with au: a second bar higher up with a curl
+ಹಾ | 1 | none | yes/no | ha with aa: a bar that comes round and curls in
+ಹಿ | 1/2 | none | yes/no | ha with i: a ring on top
+ಹೀ | 2/3 | none | yes/no | ha with ii: a ring on top and the length sign
+ಹು | 1 | none | yes/no | ha with u: a cup at the right
+ಹೂ | 1 | none | yes/no | ha with uu: a cup, an arch and a curl
+ಹೆ | 1 | none | yes/no | ha with e: a hook on top, turned left
+ಹೇ | 2 | none | yes/no | ha with ee: the sign e and the length sign
+ಹೊ | 1 | none | yes/no | ha with o
+ಹೋ | 2 | none | yes/no | ha with oo
+ಹೌ | 1 | none | yes/no | ha with au: a second bar higher up with a curl
+ನ್ಕ | 2 | none | yes/no | na with a small ka at the lower right
+ನ್ಖ | 2 | none | yes/no | na with a small kha at the lower right
+ನ್ಗ | 2 | none | yes/no | na with a small ga at the lower right
+ನ್ಘ | 2/3 | none | yes/no | na with a small gha at the lower right
+ನ್ಙ | 3 | none | yes/no | na with a small nga at the lower right
+ನ್ಚ | 2 | none | yes/no | na with a small ca at the lower right
+ನ್ಛ | 2/3 | none | yes/no | na with a small cha at the lower right
+ನ್ಜ | 2 | none | yes/no | na with a small ja at the lower right
+ನ್ಝ | 1/2/3 | none | yes/no | na with a small jha at the lower right
+ನ್ಞ | 2 | none | yes/no | na with a small nya at the lower right
+ನ್ಟ | 2 | none | yes/no | na with a small tta at the lower right
+ನ್ಠ | 3 | none | yes/no | na with a small ttha at the lower right
+ನ್ಡ | 2 | none | yes/no | na with a small dda at the lower right
+ನ್ಢ | 2/3 | none | yes/no | na with a small ddha at the lower right
+ನ್ಣ | 2 | none | yes/no | na with a small nna at the lower right
+ನ್ತ | 2 | none | yes/no | na with a small ta at the lower right
+ನ್ಥ | 3/4 | none | yes/no | na with a small tha at the lower right
+ನ್ದ | 2 | none | yes/no | na with a small da at the lower right
+ನ್ಧ | 2/3 | none | yes/no | na with a small dha at the lower right
+ನ್ನ | 2 | none | yes/no | na with a small na at the lower right
+ನ್ಪ | 2 | none | yes/no | na with a small pa at the lower right
+ನ್ಫ | 2/3 | none | yes/no | na with a small pha at the lower right
+ನ್ಬ | 2 | none | yes/no | na with a small ba at the lower right
+ನ್ಭ | 2/3 | none | yes/no | na with a small bha at the lower right
+ನ್ಮ | 2 | none | yes/no | na with a small ma at the lower right
+ನ್ಯ | 2 | none | yes/no | na with a small ya at the lower right
+ನ್ರ | 2 | none | yes/no | na with a small ra at the lower right
+ನ್ಱ | 2 | none | yes/no | na with a small rra at the lower right
+ನ್ಲ | 2 | none | yes/no | na with a small la at the lower right
+ನ್ಳ | 2 | none | yes/no | na with a small lla at the lower right
+ನ್ವ | 2 | none | yes/no | na with a small va at the lower right
+ನ್ಶ | 2 | none | yes/no | na with a small sha at the lower right
+ನ್ಷ | 2 | none | yes/no | na with a small ssa at the lower right
+ನ್ಸ | 2 | none | yes/no | na with a small sa at the lower right
+ನ್ಹ | 2 | none | yes/no | na with a small ha at the lower right
