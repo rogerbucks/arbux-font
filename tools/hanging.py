@@ -143,14 +143,14 @@ def mark_code(mod, at, box, p):
     Signs of class high and low stand clear above and below whatever is there."""
     k = mod.K(p); pt = lambda x, y: f"<anchor {round(x)} {round(y)}>"; kinds = ("top", "bot", "high", "low"); g = k.gap; cls = {n: c for n, (_, c, _) in mod.MARKS.items()}
     mid = lambda n: (box[n][0] + box[n][2]) / 2
-    entry = {n: {"top": (0, 0), "bot": (0, 0), "high": (mid(n), box[n][1]), "low": (mid(n), box[n][3])}[c] for n, c in cls.items()}
+    used = [c for c in kinds if c in cls.values()]; entry = {n: {"top": (0, 0), "bot": (0, 0), "high": (mid(n), box[n][1]), "low": (mid(n), box[n][3])}[c] for n, c in cls.items()}
     L = [f"markClass {n} {pt(*entry[n])} @{c};" for n, c in cls.items()] + ["feature mark {"]
-    L += [f" pos base {n} " + " ".join(f"{pt(*a[c])} mark @{c}" for c in kinds) + ";" for n, a in at.items()] + ["} mark;", "feature mkmk {"]
+    L += [f" pos base {n} " + " ".join(f"{pt(*a[c])} mark @{c}" for c in used) + ";" for n, a in at.items()] + ["} mark;", "feature mkmk {"]
     for up, own, clear in ((1, "top", "high"), (0, "bot", "low")):
         ns = [n for n, c in cls.items() if c in (own, clear)]; L.append(f" lookup STACK_{own} {{\n  lookupflag MarkAttachmentType [{' '.join(ns)}];")
         for n in ns:
             x, y = mod.EXIT.get(n, (0, 0)); beyond = pt(mid(n), box[n][3] + g if up else box[n][1] - g)
-            L.append(f"  pos mark {n} {pt(x * k.q + (0.75 * k.up if up and x else 0), y * k.h - (0 if up else 0.9 * k.up)) if cls[n] == own else beyond} mark @{own} {beyond} mark @{clear};")
+            L.append(f"  pos mark {n} {pt(x * k.q + (0.75 * k.up if up and x else 0), y * k.h - (0 if up else 0.9 * k.up)) if cls[n] == own else beyond} mark @{own}" + (f" {beyond} mark @{clear};" if clear in used else ";"))
         L.append(f" }} STACK_{own};")
     return "\n".join(L + ["} mkmk;"]) + "\n"
 

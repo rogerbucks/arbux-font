@@ -27,7 +27,21 @@ UNEVEN = "Tap any word that looks uneven, too tight or too loose."
 def span(a, b): return [chr(u) for u in range(a, b + 1)]
 
 
-SCRIPTS = {"hindi": dict(name="Hindi", lang="hi", dir="ltr", own="जो भी अक्षर या शब्द ग़लत लगे, उस पर टैप करें।", version="1", parts=[
+BN = "সকালে নদীর ধারে হাঁটতে হাঁটতে আমরা গল্প করছিলাম। বাজারে তাজা মাছ, সবজি আর ফল বিক্রি হচ্ছিল। বৃষ্টি নামার আগে ছেলেমেয়েরা স্কুল থেকে বাড়ি ফিরল।"
+SCRIPTS = {
+    "bengali": dict(name="Bengali", lang="bn", dir="ltr", own="যে অক্ষর বা শব্দ ভুল মনে হয়, তার উপর চাপ দিন।", version="1", parts=[
+        ("letters", "Vowels and consonants", SHAPE, "big", list("অআইঈউঊঋএঐওঔকখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহ") + ["ড়", "ঢ়", "য়", "ৎ"]),
+        ("vowels", "Vowel signs and other signs", SHAPE, "mid", ["ক" + c for c in "ািীুূৃেৈোৌংঃঁ"] + ["ক্", "ক্য", "ক্র", "র্ক", "গু", "শু", "হু", "হৃ", "রু", "রূ", "৳", "।"]),
+        ("bold", "The letters in bold", BOLD, "big bold", list("অআইঈউঊঋএঐওঔকখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহ") + ["ড়", "ঢ়", "য়", "ৎ"]),
+        ("alike", "Letters that are easy to mix up", ALIKE, "mid", ["ব র ক", "ঘ য ষ ফ", "খ থ ধ", "ড ঙ ভ", "ঢ ঠ ট", "ন ল ণ", "ম স", "প গ শ", "অ জ আ", "ও ত", "এ ঞ", "কং কৎ", "কু কূ"]),
+        ("joined", "Joined letters", "Are these the forms you expect? Tap any that look wrong or old-fashioned.", "mid", "ক্ক ক্ত ক্ষ ক্ষ্ম ক্স গ্ধ ঙ্ক ঙ্গ চ্চ চ্ছ জ্জ জ্ঞ ঞ্চ ঞ্জ ট্ট ণ্ড ণ্ট ত্ত ত্থ ত্র দ্দ দ্ধ দ্ব দ্ভ ন্ট ন্ড ন্ত ন্ত্র ন্থ ন্দ ন্দ্র ন্ধ ন্ন প্ত প্র ব্দ ভ্র ম্প ম্ব ম্ভ ম্ম ল্প ল্ল শ্চ শ্র ষ্ট ষ্ঠ ষ্ণ স্ক স্ত স্ত্র স্থ স্প হ্ন হ্ম হ্ল".split()),
+        ("text", "Normal reading size", UNEVEN, "text", BN.split()),
+        ("small", "Small text", "Tap any word that is hard to read.", "small", BN.split()),
+        ("points", "Signs above and below", "Tap a word if a sign is missing, misplaced or touching.", "points", "চাঁদ পাঁচ দাঁড়িয়ে পড়াশোনা গাঢ় সময় বর্ষা কর্তৃপক্ষ সূর্য পূর্ণিমা মূল্য বন্ধু গুরু হৃদয় কৃষ্ণ সংখ্যা দুঃখ সৌন্দর্য বৈশাখ".split()),
+        ("mixed", "Beside English and numbers", "Does the Bengali look the same size and weight as the English?", "text", ["নমস্কার", "Hello", "ঢাকা", "Dhaka", "2026", "০১২৩৪৫৬৭৮৯", "বই", "Book", "জল", "Water"]),
+        ("others", "Assamese (only if you read it)", "Tap any that look wrong.", "mid", "ৰ ৱ অসমীয়া ভাষাৰ গুৱাহাটী ব্ৰহ্মপুত্ৰ আৰু কৰিবলৈ".split()),
+    ]),
+    "hindi": dict(name="Hindi", lang="hi", dir="ltr", own="जो भी अक्षर या शब्द ग़लत लगे, उस पर टैप करें।", version="1", parts=[
         ("letters", "Vowels and consonants", SHAPE, "big", list("अआइईउऊऋएऐओऔकखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहळ") + ["क्ष", "त्र", "ज्ञ", "श्र"]),
         ("vowels", "Vowel signs and other signs", SHAPE, "mid", ["क" + c for c in "ािीुूृेैॉोौंँः"] + ["क़", "ख़", "ग़", "ज़", "ड़", "ढ़", "फ़", "ॐ", "।", "॥"]),
         ("bold", "The letters in bold", BOLD, "big bold", list("अआइईउऊऋएऐओऔकखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहळ")),

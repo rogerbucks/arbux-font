@@ -23,6 +23,17 @@ KNOWN = {           # script: letters looked at zoomed in and accepted, with the
               "uniA8FD": "where the hook leaves the end of the headline", **{n: "between two curls" for n in ("uni0960", "uni0961", "uniA8F7")}, **{n: "where two hooks part in light" for n in ("uni0975", "uniA8FE", "uni094F", "uniA8FF")},
               **{n: "the corner where the bowl leaves the bar" for n in ("uni091C", "uni095B", "uni0979", "uni091C.half", "uni095B.half")},
               **{n: "a small curl, shallow" for n in ("uni092D.ra", "uni092D.ra.half", "ra_uu")}, "uni091D.ra": "where ra meets the tail in bold", "uni091D.ra.half": "the same"},
+    "bengali": {("" if "_u" in n or "_r" in n else "uni") + n.replace("_0", "_uni0"): why for why, group in {
+        "the corners of da in bold": "0988 09A6 09F8 09A6_09AC 09A6_09A7 09A6_09AD 09A6_09AE 09A6_0997 09A6_0998 09AC_09A6 09A8_09A6 09A6_09A6 ha_ri ra_uu 09A6_09B0 09A8_09A6_09B0 09A6_09A7_09B0 09A6.half",
+        "where a curl turns back": "09E1 ga_u ha_u 09C2",
+        "between the three bowls of nya": "099E 099C_099E 099E_099A 099E_099B 099E_099C 099E_099D 09B7_09A3 099E_09B0 099E.half",
+        "the end of the inner curl of tta and ddha": "099F 09A2 09DD 099F_09AC 09B7_099F 09B8_099F 0995_099F 09B2_099F 09A8_099F 09A3_099F 099F_09B0 09A2_09B0 09B7_099F_09B0 09A8_099F_09B0 09B8_099F_09B0 099F.half 09A2.half",
+        "where the ring of dha ends beside its triangle": "09A7 0997_09A7 09A7_09AC 09A7_09A8 09A8_09A7 09AC_09A7 09A7_09B0 09A8_09A7_09B0 09A7.half",
+        "where the first stroke leaves the headline": "09AB 09AF 09B7 09DF 09AB_09B2 0999_099A 0999_0996 0999_0998 0999_09AE 09B8_09A4_09B0 09AF_09B0 09B7_09B0 09B8_09B0 09AB_09B0 0999_09B0 0999_0995_09B0 09AB.half 09AF.half",
+        "where two joined letters meet": "09AC_09AD 09A5_09AC 09AD_09B0 099C_099D 0995_09B8 09B9_09AC 0995_09A4 09A4_09A5 099C_099C 09B9_09A8 09B9_09B2 09A8_09A4_09B0 0995.half 099D.half 09B9.half",
+        "small first letters stacked on another, in bold": "09AE_09A8 09AE_09AC 09AE_09AD 09AE_09A4 09B2_0995 09B2_09AC 09B2_09B2 09B2_09AA 09B2_0997 09AE_09AD_09B0",
+        "where ma joins the letter before it": "0995_09AE 0997_09AE 09A7_09AE 09AE_09AE 09B2_09AE 09B9_09AE 0995_09B7_09AE",
+    }.items() for n in group.split()},
 }
 
 

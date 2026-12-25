@@ -19,7 +19,7 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 | 5 Native readers | Ideally two, one a type designer. Roger sends the test page |
 
 ```sh
-apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo
+apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin,ben,asm} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-beng fonts-beng-extra fonts-lohit-beng-bengali hunspell-bn fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo
 python3 tools/build_script.py hebrew         # preview font in build/scripts/
 python3 tools/qa_script.py hebrew            # checks 1 to 4 (--only 2 for one of them)
 python3 tools/qa_describe.py arabic          # the font against docs/scripts/arabic.txt (--trusted tests the file on trusted fonts)
@@ -149,3 +149,19 @@ Checks 1 to 4, the description check and the zoom check pass.
 - Vedic signs, small Samaveda letters and head marks have no reading, shape or description check. They were compared by eye with published fonts.
 - `tools/hanging.py` holds what other scripts with a headline (Bengali, Gurmukhi and more) can share: the headline that runs through, half letters,
   ra forms, dots below and stacked signs.
+
+**Bengali: for review, 2026-12-25.** The script of Bengali and Assamese. 98 characters: every one Unicode
+lists. 170 joined forms. 160 KB. Checks 1 to 4, the description check and the zoom check pass.
+
+- **Reading:** Regular misreads 31.2, 20.6 and 28.2 letters per 1,000 at 12, 16 and 40px. The middle trusted font has 28.6, 19.3 and 28.4.
+  The first full drawing had 55.8, 35.0 and 38.4. Small changes were tried letter by letter against the recogniser, on several shapes each.
+- **Shape:** 3 of 47 letters stand out (খ, ঢ and ভ). The five trusted fonts have 3, 4, 4, 8 and 14.
+- **Description:** `docs/scripts/bengali.txt` covers 123 characters and joined forms. All match at weights 200, 400 and 800.
+- **Zoom check:** passes with 107 of 320 drawings accepted as they are, listed with reasons in `tools/qa_zoom.py`. They are small corners where
+  strokes meet, mostly in bold joined forms and only seen when zoomed far in. They belong to the later clean-up round.
+- **Weak spots:** ূ is read as ু in small text, which happens in trusted fonts too. ExtraBold misreads 38.8 per 1,000 at 12px. The densest joined
+  forms in bold (ঞ্জ, ষ্ট, ঙ্ক) fill in at small sizes.
+- Joined letters that are clear side by side stay side by side. Those with a form of their own (ক্ষ, জ্ঞ, ঙ্গ, ত্র, হ্ম and more) are drawn as readers know them.
+- U+11DF0 and U+11DF1, new in Unicode, were drawn from their names alone: no picture could be reached. Compare them with the Unicode chart
+  before Bengali is finished. Font Bakery: one failure, the long preview name.
+- The recogniser drops whole lines of Bengali in every font, so `tools/qa_script.py` reads lost lines again word by word.

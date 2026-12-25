@@ -40,7 +40,18 @@ LAO = [chr(u) for u in (*range(0xE81, 0xEAF), 0xEB0, 0xEB2, 0xEBD, *range(0xEC0,
 MARKS_TH = "ัิีึืฺุู็่้๊๋์ํ๎ำ"
 THAI = [chr(u) for u in (*range(0xE01, 0xE31), 0xE32, *range(0xE40, 0xE46))]
 DEVA = [chr(u) for u in (*range(0x905, 0x90C), 0x90F, 0x910, 0x911, 0x913, 0x914, *range(0x915, 0x929), *range(0x92A, 0x931), 0x932, 0x933, *range(0x935, 0x93A))]
-SCRIPTS = {"hindi": dict(
+BENG = [chr(u) for u in (*range(0x985, 0x98C), 0x98F, 0x990, 0x993, 0x994, *range(0x995, 0x9A9), *range(0x9AA, 0x9B1), 0x9B2, *range(0x9B6, 0x9BA), 0x9CE, 0x9DC, 0x9DD, 0x9DF)]
+SCRIPTS = {"bengali": dict(
+    code="Beng", ocr="ben", again=True, letters=BENG, words="/usr/share/hunspell/bn_BD.dic", ref="ন", joined=False, hanging=True, bases=BENG[11:-4],
+    trusted=[FREE + f for f in ("noto/NotoSansBengali-Regular.ttf", "lohit-bengali/Lohit-Bengali.ttf", "freefont/FreeSans.ttf", "fonts-beng-extra/Mukti.ttf", "noto/NotoSerifBengali-Regular.ttf")],
+    marks=[*"ািীুূৃেৈোৌ্ংঃঁ", *(v + "ঁ" for v in "ািুূেো"), *(v + "ং" for v in "িুে"), "্র", "্য", "্ব", "্ম", "্রু", "্যা", "্রি"], room=(-700, 1330),
+    # The start of the Universal Declaration of Human Rights in Bengali and Assamese, and words with joined letters
+    pointed="সমস্ত মানুষ স্বাধীনভাবে সমান মর্যাদা এবং অধিকার নিয়ে জন্মগ্রহণ করে। তাঁদের বিবেক এবং বুদ্ধি আছে সুতরাং সকলেরই একে অপরের প্রতি ভ্রাতৃত্বসুলভ মনোভাব নিয়ে আচরণ করা উচিত। "
+            "জন্মগতভাবে সকলো মানুহ মৰ্যদা আৰু অধিকাৰত সমান আৰু স্বতন্ত্ৰ। তেওঁলোকৰ বিবেক আছে বুদ্ধি আছে। "
+            "ক্ষমা জ্ঞান বিজ্ঞান ত্রিশ শ্রেষ্ঠ রাষ্ট্র স্ত্রী মন্ত্রী চন্দ্র ইচ্ছা উচ্চ লজ্জা উজ্জ্বল উত্তর তত্ত্ব শুদ্ধ বিদ্যালয় দ্বারা পদ্ম উদ্ভব চট্টগ্রাম ঠাণ্ডা কণ্ঠ ঘণ্টা শান্ত বন্ধু আনন্দ অন্ধ জন্ম সম্ভব সম্পূর্ণ লম্বা আম্মা "
+            "রক্ত শক্তি অক্টোবর ধাক্কা বাক্স মুগ্ধ অগ্নি যুগ্ম অঙ্ক শঙ্খ সঙ্গে সঙ্ঘ পঞ্চাশ বাঞ্ছা ব্যঞ্জন সপ্তাহ গল্প কল্পনা উল্কা পাল্লা পাল্টা নিশ্চয় প্রশ্ন বিশ্ব কষ্ট পৃষ্ঠা কৃষ্ণ শুষ্ক গ্রীষ্ম স্কুল স্থান স্পষ্ট স্মৃতি স্নান "
+            "ব্রাহ্মণ চিহ্ন অপরাহ্ণ আহ্বান হৃদয় গুরু শুরু রূপ হুকুম কিন্তু বস্তু কর্ম সূর্য বর্ষা অর্থ বড় আষাঢ় পাঁচ চাঁদ দুঃখ বাংলা উৎসব ০১২৩৪৫৬৭৮৯"),
+    "hindi": dict(
     code="Deva", ocr="hin", letters=DEVA, words="/usr/share/hunspell/hi_IN.dic", ref="न", joined=False, hanging=True, bases=DEVA[11:],
     trusted=[FREE + f for f in ("noto/NotoSansDevanagari-Regular.ttf", "lohit-devanagari/Lohit-Devanagari.ttf", "freefont/FreeSans.ttf", "fonts-deva-extra/kalimati.ttf", "noto/NotoSerifDevanagari-Regular.ttf")],
     marks=[*"ािीुूृॄॅॆेैॉॊोौ्ंँः़", *(v + "ं" for v in "ािीुूृेैोौॅॉ"), *(v + "ँ" for v in "ाुूे"), "़ु", "़ू", "़े", "्र", "्य", "्त", "्क", "्म", "्रु", "॒", "॑", "ु॒", "े॑"], room=(-620, 1330),
@@ -187,12 +198,18 @@ def ocr(cfg, face, words, px, zoom):
         im.save(f.name, skia.kPNG)
         t = subprocess.run(["tesseract", f.name, "-", "-l", cfg["ocr"], "--psm", "7" if alone else "6", "--dpi", "300"], capture_output=True, text=True, env={**os.environ, "OMP_THREAD_LIMIT": "1"}).stdout
     got = [" ".join(l.split()) for l in t.splitlines() if l.strip()]
-    good = set(cfg["letters"]) | set("".join(cfg["marks"]) if cfg.get("joined") is False else "")
-    keep = lambda t: "".join(ch for ch in t.replace("\u0E33", "\u0E4D\u0E32").replace("\u0EB3", "\u0ECD\u0EB2").replace("ໜ", "ຫນ").replace("ໝ", "ຫມ") if ch in good)
-    bad = []
+    good = set(cfg["letters"]) | set("".join(cfg["marks"]) if cfg.get("joined") is False else "") | {"\u09bc", "\u09d7"}
+    split = (lambda t: ud.normalize("NFD", t)) if cfg["code"] == "Beng" else str      # a letter with a dot can be written as one character or two
+    keep = lambda t: "".join(ch for ch in split(t).replace("\u0E33", "\u0E4D\u0E32").replace("\u0EB3", "\u0ECD\u0EB2").replace("ໜ", "ຫນ").replace("ໝ", "ຫມ") if ch in good)
+    bad = []; lost = lambda d: sum(1 for _, x in d if not x) > 3
     if len(got) == len(lines):
         for a, b in zip(lines, got):
-            bad += distance(keep(a), keep(b))
+            d = distance(keep(a), keep(b))
+            if cfg.get("again") and lost(d) and " " in a:
+                d = min([d, [e for w in a.split() for e in ocr(cfg, face, [w], px, -zoom)[1]]], key=len)
+            bad += d
+    elif cfg.get("again") and (not alone or " " in lines[0]):        # Bengali: whole lines go missing at every size, so read line by line, and a line with a gap word by word
+        bad = [b for l in (lines if len(lines) > 1 else lines[0].split()) for b in ocr(cfg, face, l.split(), px, -zoom)[1]]
     elif not alone:                                        # it lost or split a line of the page: read line by line, at three sizes, because it also loses single lines at random
         bad = [b for l in lines for b in min((ocr(cfg, face, l.split(), px, -zoom * f)[1] for f in (1, 0.75, 1.5)), key=len)]
     else:
