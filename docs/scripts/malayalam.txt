@@ -1,0 +1,674 @@
+MALAYALAM SCRIPT: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, stems and parts were measured on six published fonts, never on our drawings.
+Then tested on trusted fonts. tools/qa_describe.py checks a font against it.
+
+HOW TO READ IT
+Malayalam letters are rows of round arches on the line, all of one height, with no headline. Vowel signs stand before, after or on both sides of the letter. This is the modern printed style: the signs u, uu and ra stay apart from their letter.
+Heights: 1 is the top of a round letter .
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the letter, "under" below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Below: whether the character drops clearly below the line ("yes/no": styles differ). Parts: how many separate pieces. 
+Where: a letter, a mark above, below or right of one, or a sign that joins its letter and is measured alone here.
+
+Measured on one font only, because hardly any font has them: 
+
+CHARACTERS
+code | character | where | headline | stem | loops | below | parts | description
+U+0D00 | ഀ | above | - | - | 1 | - | 1 | a small ring over the letter: the nasal sign as an early form
+U+0D01 | ഁ | above | - | - | 0 | - | 2 | a small cup with a dot in it, over the letter
+U+0D02 | ം | right | - | - | 1 | - | 1 | a ring after the letter
+U+0D03 | ഃ | right | - | - | 2 | - | 2 | two small rings, one over the other, after the letter
+U+0D04 | ഄ | letter | none | right/middle/none | none | no | 2 | a short stem in the middle of a cup: an old Vedic sign
+U+0D05 | അ | letter | none | right/middle/none | middle left/middle, bottom/middle right | no | 1 | two arches that cross and close a tall ring in the middle, a stem, and at the right a ring under a round shoulder
+U+0D06 | ആ | letter | none | right/middle/none | middle left/middle, bottom/middle right | yes | 1 | the letter a whose right stroke goes down below the line and turns back to the left
+U+0D07 | ഇ | letter | none | right/middle/none | middle left | yes | 1 | a small ring inside the left of two arches, a waist, and a long flat foot below the line
+U+0D08 | ഈ | letter | none | right/middle/none | middle left | yes | 2 | the letter i and beside it the length sign, a tall stroke that starts at the top and closes in a ring at the foot
+U+0D09 | ഉ | letter | none | right/middle/none | middle left/middle | yes | 1 | a small ring inside one arch, a waist, and a long flat foot below the line
+U+0D0A | ഊ | letter | none | right/middle/none | middle left | yes | 2 | the letter u and beside it the length sign, a tall stroke with a ring at its foot
+U+0D0B | ഋ | letter | none | right/middle/none | middle/top left, middle/top right, bottom/under middle | yes | 1 | two arches with a small ring inside each, over a wide flat ring at the foot
+U+0D0C | ഌ | letter | none | right/middle/none | bottom/middle right, bottom/middle left | no | 1 | a ring at the left inside an arch, a stem, a second arch, and a ring at the lower right
+U+0D0E | എ | letter | none | right/middle/none | under middle/right | yes | 1 | a small horseshoe at the left, a bar, and a tall arch crossed by a stem; the right side goes below the line
+U+0D0F | ഏ | letter | none | right/middle/none | under middle/right | yes | 1 | the letter e whose right side is a 3 that ends below the line
+U+0D10 | ഐ | letter | none | right/middle/none | bottom/middle left, under middle/right | yes | 2 | a big arch with a ring at its lower left, and beside it the letter e
+U+0D12 | ഒ | letter | none | right/middle/none | bottom/middle left/middle | no/yes | 1 | a ring at the left under a big arch; the right side is a 3
+U+0D13 | ഓ | letter | none | right/middle/none | bottom/middle left | no/yes | 2 | the letter o and beside it the sign aa, an arch open at the left
+U+0D14 | ഔ | letter | none | right/middle/none | bottom/middle left | no/yes | 2 | the letter o and beside it the length sign
+U+0D15 | ക | letter | none | right/middle/none | middle/top middle, bottom/middle left, bottom/middle middle | no | 1 | a tall ring crossed by a bar; the bar comes round at the left to the foot and at the right turns down into a hook
+U+0D16 | ഖ | letter | none | right | bottom/middle left | no | 1 | a ring at the left inside a big arch, a flat foot, and a tall stem at the right
+U+0D17 | ഗ | letter | none | right/middle/none | none | no | 1 | a cup at the left and an arch at the right, joined in the middle like a wave
+U+0D18 | ഘ | letter | none | right | middle/top middle/right | no | 1 | a small horseshoe at the left, a bar into a round box, and below it a flat foot that rises in a tall stem at the right
+U+0D19 | ങ | letter | none | right/middle/none | bottom/middle left | no | 1 | a ring at the left inside an arch, and at the right a 3
+U+0D1A | ച | letter | none | right | none | no | 1 | a flat foot line with a small arch on it and a tall stem at its right end
+U+0D1B | ഛ | letter | none | right/middle/none | bottom/middle right | no | 1 | a flat foot line with a small arch on it, and at the right a big arch with a ring in it
+U+0D1C | ജ | letter | none | right/middle/none | middle/top left, bottom right?, bottom/middle left/middle? | no/yes | 1 | a small ring inside the left of two arches, a waist, and a flat loop below with a ring at the lower right
+U+0D1D | ഝ | letter | none | right/middle/none | bottom/middle left/middle | no/yes | 1 | two arches that cross and close a tall ring, then a cup and a tall stem at the right
+U+0D1E | ഞ | letter | none | right/middle/none | bottom/middle middle/right, bottom/middle left | no/yes | 1 | a ring at the left inside an arch, a stem, and two arches that cross and close a tall ring
+U+0D1F | ട | letter | none | right/middle/none | none | no/yes | 1 | like an S with a flat top, open at both sides
+U+0D20 | ഠ | letter | none | right/middle/none | middle middle | no/yes | 1 | a plain ring
+U+0D21 | ഡ | letter | none | right/middle/none | none | no | 1 | an arch, a cup and one more stroke up at the right, like a w after an arch
+U+0D22 | ഢ | letter | none | right/middle/none | middle/top right | no/yes | 1 | the letter da whose right side closes in a ring
+U+0D23 | ണ | letter | none | right/middle/none | bottom/middle left | no | 1 | a ring at the left inside an arch, and two more arches side by side
+U+0D24 | ത | letter | none | right/middle/none | bottom/middle middle | no | 1 | two arches that cross and close a tall ring in the middle
+U+0D25 | ഥ | letter | none | right/middle/none | middle middle/right | no | 1 | a tall stem at the left, a flat foot line, and an arch at the right that comes down to the foot line
+U+0D26 | ദ | letter | none | right/middle/none | none | no/yes | 1 | an arch at the left whose right side is a small 3
+U+0D27 | ധ | letter | none | right/middle/none | none | no | 1 | a deep cup, a point in the middle, and a second cup at the right
+U+0D28 | ന | letter | none | right/middle/none | none | no | 1 | two arches side by side with a stem between them
+U+0D29 | ഩ | letter | none | right/middle/none | bottom/middle left | no | 1 | an old letter: a ring at the left inside an arch, a stem, and a second arch
+U+0D2A | പ | letter | none | right | none | no | 1 | a small horseshoe at the left, a flat foot line, and a tall stem at the right
+U+0D2B | ഫ | letter | none | right/middle/none | middle right | no | 1 | a small horseshoe at the left, a flat foot line, and a box with a round top at the right
+U+0D2C | ബ | letter | none | right | bottom/middle left | no | 1 | a ring at the left inside an arch, a stem, a second arch, a flat foot, and a tall stem at the right
+U+0D2D | ഭ | letter | none | right/middle/none | none | no/yes | 1 | like the letter tta with a long left side that comes over the top
+U+0D2E | മ | letter | none | right/middle/none | middle left/middle?, bottom/middle middle/right | no | 1 | an arch with a flat foot, crossed by a stroke from its top to its foot, so that a loop closes at the right
+U+0D2F | യ | letter | none | right/middle/none | middle left, middle/top middle | no/yes | 1 | two rounds side by side that cross at the foot, open at the top right
+U+0D30 | ര | letter | none | right/middle/none | bottom/middle middle/right | no | 1 | a big arch with a ring at its lower right
+U+0D31 | റ | letter | none | right/middle/none | none | no | 1 | one plain arch, open below
+U+0D32 | ല | letter | none | right | middle/top left/middle | no | 1 | a small arch inside a box at the left, a flat foot line, and a tall stem at the right
+U+0D33 | ള | letter | none | right/middle/none | middle left/middle | yes | 1 | a small ring inside an arch, a 3 at the right, and a long flat foot below the line
+U+0D34 | ഴ | letter | none | right/middle/none | middle/top middle/right | no/yes | 1 | a cup at the left, a ring at the right, and a small hook below that turns to the left
+U+0D35 | വ | letter | none | right | none | no | 1 | a big arch at the left, a flat foot line, and a tall stem at the right
+U+0D36 | ശ | letter | none | right/middle/none | bottom/middle right | no | 1 | a cup at the left, an arch, and a ring at the lower right
+U+0D37 | ഷ | letter | none | right | middle/top middle, bottom/middle right | no | 1 | a small horseshoe at the left, a flat foot line, a loop at the top, and a slanting stroke up to a tall stem at the right
+U+0D38 | സ | letter | none | right/middle/none | none | no/yes | 1 | an arch, a stem in the middle, a second arch and a cup that rises at the right
+U+0D39 | ഹ | letter | none | right/middle/none | none | no | 1 | a small horseshoe at the left, a flat foot line, and a big arch at the right, open below
+U+0D3A | ഺ | letter | none | right/middle/none | none | no/yes | 1 | an old letter: a stem, a flat foot line and a short stem below it
+U+0D3B | ഻ | above | - | - | 0 | - | 1 | a small upright bar over the letter: an old no-vowel sign
+U+0D3C | ഼ | above | - | - | 1 | - | 1 | a small ring over the letter: an old no-vowel sign
+U+0D3D | ഽ | letter | none | right/middle/none | none | yes | 1 | a long S: a hook at the top right and one at the bottom left
+U+0D3E | ാ | sign | - | - | 0 | - | 1 | an arch at the right of the letter, open at the left
+U+0D3F | ി | sign | - | - | 0 | - | 1 | an arch at the right that starts over the letter and comes down to the line
+U+0D40 | ീ | sign | - | - | 1 | - | 1 | the sign i with a small ring or loop at its top left
+U+0D41 | ു | sign | - | - | 1 | - | 1 | a short stroke at the lower right of the letter with a ring or hook at its foot
+U+0D42 | ൂ | sign | - | - | 1/2 | - | 1 | the sign u with a second ring or a longer hook
+U+0D43 | ൃ | sign | - | - | 1 | - | 1 | a long curved stroke at the right that goes below the line and turns to the left
+U+0D44 | ൄ | sign | - | - | 0/1 | - | 1/2 | the sign for vocalic r with one more curl
+U+0D46 | െ | sign | - | - | 1 | - | 1 | like the letter e, small, in front of the letter: a ring under an arch with a stem at the right
+U+0D47 | േ | sign | - | - | 2 | - | 1 | the sign e with a loop at its right foot
+U+0D48 | ൈ | sign | - | - | 2 | - | 2 | two signs e side by side in front of the letter
+U+0D4A | ൊ | sign | - | - | 1/2 | - | 2/3 | the sign e before the letter and the sign aa after it
+U+0D4B | ോ | sign | - | - | 2/3 | - | 2/3 | the sign ee before the letter and the sign aa after it
+U+0D4C | ൌ | sign | - | - | 1 | - | 2/3 | the sign e before the letter and the length sign after it
+U+0D4D | ് | above | - | - | 0 | - | 1 | a small cup, open upwards, over the right end of the letter: no vowel
+U+0D4E | ൎ | sign | - | - | 0 | - | 1 | a small upright stroke over the letter: an old sign for ra before it
+U+0D4F | ൏ | letter | none | right/middle/none | bottom/middle left/middle | yes | 1 | the word para as one shape, an old measure: a w under a bar that comes round at the right
+U+0D54 | ൔ | letter | none | right/middle/none | middle/top middle?, middle left/middle, bottom middle/right? | no | 1 | the letter ma whose first stroke rises over the letter and turns to the left: m without a vowel
+U+0D55 | ൕ | letter | none | right/middle/none | middle left, middle/top middle | no/yes | 1 | the letter ya whose last stroke rises over the letter: y without a vowel
+U+0D56 | ൖ | letter | none | right/middle/none | middle/top middle/right, middle/top left/middle?, bottom/middle middle | no/yes | 1 | the letter llla whose last stroke rises over the letter: llla without a vowel
+U+0D57 | ൗ | sign | - | - | 0 | - | 1 | a tall stroke that starts at the top left and closes in a ring at the foot: makes the vowel long
+U+0D58 | ൘ | letter | none | right/middle/none | none | no | 1 | an old fraction, one hundred and sixtieth: like the letter ra with a small ring at the right
+U+0D59 | ൙ | letter | none | right/middle/none | middle/top right, bottom/middle middle | no | 1 | an old fraction, one fortieth: a big arch that joins a second arch with a ring
+U+0D5A | ൚ | letter | none | right/middle/none | bottom/middle right, middle middle? | no | 1 | an old fraction, three eightieths: arches and the letter ma
+U+0D5B | ൛ | letter | none | right/middle/none | none | no/yes | 1 | an old fraction, one twentieth: a stem under a bar, and a cup at the right
+U+0D5C | ൜ | letter | none | right/middle/none | none | no | 1 | an old fraction, one tenth: an arch and two cups
+U+0D5D | ൝ | letter | none | right/middle/none | none | no/yes | 1 | an old fraction, three twentieths: a tail at the left, and arches and cups
+U+0D5E | ൞ | letter | none | right/middle/none | bottom/middle left/middle | no | 1 | an old fraction, one fifth: an arch with a ring, under a bar that ends in a cup
+U+0D5F | ൟ | letter | none | right/middle/none | bottom/middle middle/right, middle left, middle right | no | 3 | an old letter ii: the letter ra with a small ring at each side
+U+0D60 | ൠ | letter | none | right/middle/none | middle/top left, middle/top right, bottom/under middle | yes | 2/3 | the letter vocalic r with one more tail
+U+0D61 | ൡ | letter | none | right/middle/none | bottom/middle middle/right, bottom/middle left | yes | 1 | the letter vocalic l whose last stroke goes below the line and turns back
+U+0D62 | ൢ | below | - | - | 2/3 | - | 1 | the sign for vocalic l: a small shape below the letter
+U+0D63 | ൣ | below | - | - | 2/3 | - | 1 | the same with one more part
+U+0D66 | ൦ | letter | none | right/middle/none | middle middle | no | 1 | zero: a ring
+U+0D67 | ൧ | letter | none | right/middle/none | middle middle/right | yes | 1 | one: a round box over a flat foot that starts below the line at the left
+U+0D68 | ൨ | letter | none | right/middle/none | none | no/yes | 1 | two: an arch that comes down into a flat foot to the right
+U+0D69 | ൩ | letter | none | right/middle/none | none | no | 1 | three: two arches with a flat foot to the right
+U+0D6A | ൪ | letter | none | right/middle/none | bottom/middle middle/right | no | 1 | four: an arch with a ring at its right, whose last stroke rises over the top
+U+0D6B | ൫ | letter | none | right/middle/none | none | no/yes | 1 | five: a big round shape with an open curl and a hook inside
+U+0D6C | ൬ | letter | none | right/middle/none | none | yes | 1 | six: three arches; the last goes below the line and turns to the left
+U+0D6D | ൭ | letter | none | right/middle/none | bottom/middle left/middle | no/yes | 1 | seven: a ring at the left inside a big arch that goes below the line at the right
+U+0D6E | ൮ | letter | none | right/middle/none | none | yes | 1 | eight: the letter va whose right stem goes below the line and turns to the left
+U+0D6F | ൯ | letter | none | right/middle/none | bottom/middle right | no | 1 | nine: an arch, a stem, and a ring at the right whose last stroke rises over the top
+U+0D70 | ൰ | letter | none | right/middle/none | none | yes | 1 | ten: a stem with a tail at the lower left, and a cup and a stem at the right
+U+0D71 | ൱ | letter | none | right/middle/none | none | yes | 1 | one hundred: two arches; the last goes below the line and turns to the left
+U+0D72 | ൲ | letter | none | right/middle/none | middle/top right, bottom/middle middle | no | 1 | one thousand: an arch, a stem, an arch with a ring, and a small ring at the right
+U+0D73 | ൳ | letter | none | right/middle/none | bottom/middle left/middle | no | 1 | a quarter: a long bar at the top whose left end turns down to a ring at the foot
+U+0D74 | ൴ | letter | none | right/middle/none | middle middle/right, bottom/middle left | no | 1 | a half: a ring in an arch whose last stroke rises over the top
+U+0D75 | ൵ | letter | none | right/middle/none | bottom/middle right, bottom/middle left | no | 1 | three quarters: the letter nna, short, whose last stroke rises over the top
+U+0D76 | ൶ | letter | none | right/middle/none | middle middle/right, bottom/middle right | no | 1 | one sixteenth: a small horseshoe, a flat foot line, and the letter ma
+U+0D77 | ൷ | letter | none | right/middle/none | bottom/middle middle/right | no | 1 | one eighth: a small horseshoe, a flat foot, an arch and a ring with a long arm at the right
+U+0D78 | ൸ | letter | none | right/middle/none | bottom/middle right, middle right? | no/yes | 1 | three sixteenths: a tail at the left, a row of cups and arches, and the letter ma
+U+0D79 | ൹ | letter | none | right/middle/none | bottom/middle middle/right | no | 1 | the date sign: an arch, a stem and a ring with a bar to the right
+U+0D7A | ൺ | letter | none | right/middle/none | bottom/middle right, bottom/middle left | no | 1 | the letter nna whose last stroke rises over the letter: nn without a vowel
+U+0D7B | ൻ | letter | none | right/middle/none | bottom/middle right | no | 1 | the letter na whose last stroke rises over the letter: n without a vowel
+U+0D7C | ർ | letter | none | right/middle/none | bottom/middle middle/right | no | 1 | the letter ra whose last stroke rises over the letter: r without a vowel
+U+0D7D | ൽ | letter | none | right/middle/none | bottom/middle left/middle, bottom/middle right | no | 1 | two crossing arches whose last stroke rises over the letter: l without a vowel
+U+0D7E | ൾ | letter | none | right/middle/none | bottom/middle right | no | 1 | a cup and an arch whose last stroke rises over the letter: ll without a vowel
+U+0D7F | ൿ | letter | none | right/middle/none | middle/top middle, bottom/middle left, bottom/middle middle, bottom/middle right | no | 1 | the letter ka whose last stroke rises over the letter: k without a vowel
+
+A LETTER WITH ITS VOWEL, AND JOINED LETTERS
+rule | how it must look
+e, ee, ai | stand in front of the letter: കെ കേ കൈ
+o, oo, au | one part in front of the letter and one after it; au is written with the length sign only: കൊ കോ കൌ
+u, uu, vocalic r | stand at the lower right and stay apart from the letter: കു കൂ കൃ
+no vowel | a small cup over the right end of the letter: ക്
+ra second | a stroke in front of the letter that goes round below it: പ്ര
+ya and va second | a sign of its own after the letter: ക്യ ക്വ
+a letter doubled, or joined in modern print | one shape, side by side or one below the other: ക്ക പ്പ ന്ത. The no-vowel sign must not show
+any other pair | both letters, with the no-vowel sign over the first
+
+SEQUENCES
+text | parts | headline | wider than one letter | what it is
+കാ | 2 | none | yes/no | ka with aa: an arch after the letter
+കി | 2 | none | yes/no | ka with i: an arch after the letter that starts over it
+കീ | 2 | none | yes/no | ka with ii: the sign i with a ring or loop at its top
+കു | 1/2 | none | yes/no | ka with u: a short stroke with a ring at its foot
+കൂ | 1/2 | none | yes/no | ka with uu: the sign u with one more ring or hook
+കൃ | 1/2 | none | yes/no | ka with r: a long curve below the line
+കെ | 2 | none | yes/no | ka with e: a sign in front
+കേ | 2 | none | yes/no | ka with ee: a sign in front with a loop
+കൈ | 3 | none | yes/no | ka with ai: two signs in front
+കൊ | 3 | none | yes/no | ka with o
+കോ | 3 | none | yes/no | ka with oo
+കൌ | 3 | none | yes/no | ka with au
+ഖാ | 2 | none | yes/no | kha with aa: an arch after the letter
+ഖി | 2 | none | yes/no | kha with i: an arch after the letter that starts over it
+ഖീ | 1/2 | none | yes/no | kha with ii: the sign i with a ring or loop at its top
+ഖു | 1/2 | none | yes/no | kha with u: a short stroke with a ring at its foot
+ഖൂ | 1/2 | none | yes/no | kha with uu: the sign u with one more ring or hook
+ഖൃ | 1/2 | none | yes/no | kha with r: a long curve below the line
+ഖെ | 2 | none | yes/no | kha with e: a sign in front
+ഖേ | 2 | none | yes/no | kha with ee: a sign in front with a loop
+ഖൈ | 3 | none | yes/no | kha with ai: two signs in front
+ഖൊ | 3 | none | yes/no | kha with o
+ഖോ | 3 | none | yes/no | kha with oo
+ഖൌ | 3 | none | yes/no | kha with au
+ഗാ | 2 | none | yes/no | ga with aa: an arch after the letter
+ഗി | 2 | none | yes/no | ga with i: an arch after the letter that starts over it
+ഗീ | 2 | none | yes/no | ga with ii: the sign i with a ring or loop at its top
+ഗു | 1/2 | none | yes/no | ga with u: a short stroke with a ring at its foot
+ഗൂ | 1/2 | none | yes/no | ga with uu: the sign u with one more ring or hook
+ഗൃ | 1/2 | none | yes/no | ga with r: a long curve below the line
+ഗെ | 2 | none | yes/no | ga with e: a sign in front
+ഗേ | 2 | none | yes/no | ga with ee: a sign in front with a loop
+ഗൈ | 3 | none | yes/no | ga with ai: two signs in front
+ഗൊ | 3 | none | yes/no | ga with o
+ഗോ | 3 | none | yes/no | ga with oo
+ഗൌ | 3 | none | yes/no | ga with au
+ഘാ | 2 | none | yes/no | gha with aa: an arch after the letter
+ഘി | 2 | none | yes/no | gha with i: an arch after the letter that starts over it
+ഘീ | 1/2 | none | yes/no | gha with ii: the sign i with a ring or loop at its top
+ഘു | 1/2 | none | yes/no | gha with u: a short stroke with a ring at its foot
+ഘൂ | 1/2 | none | yes/no | gha with uu: the sign u with one more ring or hook
+ഘൃ | 1/2 | none | yes/no | gha with r: a long curve below the line
+ഘെ | 2 | none | yes/no | gha with e: a sign in front
+ഘേ | 2 | none | yes/no | gha with ee: a sign in front with a loop
+ഘൈ | 3 | none | yes/no | gha with ai: two signs in front
+ഘൊ | 3 | none | yes/no | gha with o
+ഘോ | 3 | none | yes/no | gha with oo
+ഘൌ | 3 | none | yes/no | gha with au
+ങാ | 2 | none | yes/no | nga with aa: an arch after the letter
+ങി | 2 | none | yes/no | nga with i: an arch after the letter that starts over it
+ങീ | 2 | none | yes/no | nga with ii: the sign i with a ring or loop at its top
+ങു | 1/2 | none | yes/no | nga with u: a short stroke with a ring at its foot
+ങൂ | 1/2 | none | yes/no | nga with uu: the sign u with one more ring or hook
+ങൃ | 2 | none | yes/no | nga with r: a long curve below the line
+ങെ | 2 | none | yes/no | nga with e: a sign in front
+ങേ | 2 | none | yes/no | nga with ee: a sign in front with a loop
+ങൈ | 3 | none | yes/no | nga with ai: two signs in front
+ങൊ | 3 | none | yes/no | nga with o
+ങോ | 3 | none | yes/no | nga with oo
+ങൌ | 3 | none | yes/no | nga with au
+ചാ | 2 | none | yes/no | ca with aa: an arch after the letter
+ചി | 2 | none | yes/no | ca with i: an arch after the letter that starts over it
+ചീ | 1/2 | none | yes/no | ca with ii: the sign i with a ring or loop at its top
+ചു | 1/2 | none | yes/no | ca with u: a short stroke with a ring at its foot
+ചൂ | 1/2 | none | yes/no | ca with uu: the sign u with one more ring or hook
+ചൃ | 2 | none | yes/no | ca with r: a long curve below the line
+ചെ | 2 | none | yes/no | ca with e: a sign in front
+ചേ | 2 | none | yes/no | ca with ee: a sign in front with a loop
+ചൈ | 3 | none | yes/no | ca with ai: two signs in front
+ചൊ | 3 | none | yes/no | ca with o
+ചോ | 3 | none | yes/no | ca with oo
+ചൌ | 3 | none | yes/no | ca with au
+ഛാ | 2 | none | yes/no | cha with aa: an arch after the letter
+ഛി | 2 | none | yes/no | cha with i: an arch after the letter that starts over it
+ഛീ | 2 | none | yes/no | cha with ii: the sign i with a ring or loop at its top
+ഛു | 1/2 | none | yes/no | cha with u: a short stroke with a ring at its foot
+ഛൂ | 1/2 | none | yes/no | cha with uu: the sign u with one more ring or hook
+ഛൃ | 1/2 | none | yes/no | cha with r: a long curve below the line
+ഛെ | 2 | none | yes/no | cha with e: a sign in front
+ഛേ | 2 | none | yes/no | cha with ee: a sign in front with a loop
+ഛൈ | 3 | none | yes/no | cha with ai: two signs in front
+ഛൊ | 3 | none | yes/no | cha with o
+ഛോ | 3 | none | yes/no | cha with oo
+ഛൌ | 3 | none | yes/no | cha with au
+ജാ | 2 | none | yes/no | ja with aa: an arch after the letter
+ജി | 2 | none | yes/no | ja with i: an arch after the letter that starts over it
+ജീ | 2 | none | yes/no | ja with ii: the sign i with a ring or loop at its top
+ജു | 1/2 | none | yes/no | ja with u: a short stroke with a ring at its foot
+ജൂ | 1/2 | none | yes/no | ja with uu: the sign u with one more ring or hook
+ജൃ | 1/2 | none | yes/no | ja with r: a long curve below the line
+ജെ | 2 | none | yes/no | ja with e: a sign in front
+ജേ | 2 | none | yes/no | ja with ee: a sign in front with a loop
+ജൈ | 3 | none | yes/no | ja with ai: two signs in front
+ജൊ | 3 | none | yes/no | ja with o
+ജോ | 3 | none | yes/no | ja with oo
+ജൌ | 3 | none | yes/no | ja with au
+ഝാ | 2 | none | yes/no | jha with aa: an arch after the letter
+ഝി | 2 | none | yes/no | jha with i: an arch after the letter that starts over it
+ഝീ | 2 | none | yes/no | jha with ii: the sign i with a ring or loop at its top
+ഝു | 1/2 | none | yes/no | jha with u: a short stroke with a ring at its foot
+ഝൂ | 1/2 | none | yes/no | jha with uu: the sign u with one more ring or hook
+ഝൃ | 2 | none | yes/no | jha with r: a long curve below the line
+ഝെ | 2 | none | yes/no | jha with e: a sign in front
+ഝേ | 2 | none | yes/no | jha with ee: a sign in front with a loop
+ഝൈ | 3 | none | yes/no | jha with ai: two signs in front
+ഝൊ | 3 | none | yes/no | jha with o
+ഝോ | 3 | none | yes/no | jha with oo
+ഝൌ | 3 | none | yes/no | jha with au
+ഞാ | 2 | none | yes/no | nya with aa: an arch after the letter
+ഞി | 2 | none | yes/no | nya with i: an arch after the letter that starts over it
+ഞീ | 2 | none | yes/no | nya with ii: the sign i with a ring or loop at its top
+ഞു | 1/2 | none | yes/no | nya with u: a short stroke with a ring at its foot
+ഞൂ | 1/2 | none | yes/no | nya with uu: the sign u with one more ring or hook
+ഞൃ | 2 | none | yes/no | nya with r: a long curve below the line
+ഞെ | 2 | none | yes/no | nya with e: a sign in front
+ഞേ | 2 | none | yes/no | nya with ee: a sign in front with a loop
+ഞൈ | 3 | none | yes/no | nya with ai: two signs in front
+ഞൊ | 3 | none | yes/no | nya with o
+ഞോ | 3 | none | yes/no | nya with oo
+ഞൌ | 3 | none | yes/no | nya with au
+ടാ | 2 | none | yes/no | tta with aa: an arch after the letter
+ടി | 2 | none | yes/no | tta with i: an arch after the letter that starts over it
+ടീ | 2 | none | yes/no | tta with ii: the sign i with a ring or loop at its top
+ടു | 1/2 | none | yes/no | tta with u: a short stroke with a ring at its foot
+ടൂ | 1/2 | none | yes/no | tta with uu: the sign u with one more ring or hook
+ടൃ | 1/2 | none | yes/no | tta with r: a long curve below the line
+ടെ | 2 | none | yes/no | tta with e: a sign in front
+ടേ | 2 | none | yes/no | tta with ee: a sign in front with a loop
+ടൈ | 3 | none | yes/no | tta with ai: two signs in front
+ടൊ | 3 | none | yes/no | tta with o
+ടോ | 3 | none | yes/no | tta with oo
+ടൌ | 3 | none | yes/no | tta with au
+ഠാ | 2 | none | yes/no | ttha with aa: an arch after the letter
+ഠി | 2 | none | yes/no | ttha with i: an arch after the letter that starts over it
+ഠീ | 2 | none | yes/no | ttha with ii: the sign i with a ring or loop at its top
+ഠു | 1/2 | none | yes/no | ttha with u: a short stroke with a ring at its foot
+ഠൂ | 1/2 | none | yes/no | ttha with uu: the sign u with one more ring or hook
+ഠൃ | 2 | none | yes/no | ttha with r: a long curve below the line
+ഠെ | 2 | none | yes/no | ttha with e: a sign in front
+ഠേ | 2 | none | yes/no | ttha with ee: a sign in front with a loop
+ഠൈ | 3 | none | yes/no | ttha with ai: two signs in front
+ഠൊ | 3 | none | yes/no | ttha with o
+ഠോ | 3 | none | yes/no | ttha with oo
+ഠൌ | 3 | none | yes/no | ttha with au
+ഡാ | 2 | none | yes/no | dda with aa: an arch after the letter
+ഡി | 2 | none | yes/no | dda with i: an arch after the letter that starts over it
+ഡീ | 2 | none | yes/no | dda with ii: the sign i with a ring or loop at its top
+ഡു | 1/2 | none | yes/no | dda with u: a short stroke with a ring at its foot
+ഡൂ | 1/2 | none | yes/no | dda with uu: the sign u with one more ring or hook
+ഡൃ | 1/2 | none | yes/no | dda with r: a long curve below the line
+ഡെ | 2 | none | yes/no | dda with e: a sign in front
+ഡേ | 2 | none | yes/no | dda with ee: a sign in front with a loop
+ഡൈ | 3 | none | yes/no | dda with ai: two signs in front
+ഡൊ | 3 | none | yes/no | dda with o
+ഡോ | 3 | none | yes/no | dda with oo
+ഡൌ | 3 | none | yes/no | dda with au
+ഢാ | 2 | none | yes/no | ddha with aa: an arch after the letter
+ഢി | 2 | none | yes/no | ddha with i: an arch after the letter that starts over it
+ഢീ | 2 | none | yes/no | ddha with ii: the sign i with a ring or loop at its top
+ഢു | 1/2 | none | yes/no | ddha with u: a short stroke with a ring at its foot
+ഢൂ | 1/2 | none | yes/no | ddha with uu: the sign u with one more ring or hook
+ഢൃ | 1/2 | none | yes/no | ddha with r: a long curve below the line
+ഢെ | 2 | none | yes/no | ddha with e: a sign in front
+ഢേ | 2 | none | yes/no | ddha with ee: a sign in front with a loop
+ഢൈ | 3 | none | yes/no | ddha with ai: two signs in front
+ഢൊ | 3 | none | yes/no | ddha with o
+ഢോ | 3 | none | yes/no | ddha with oo
+ഢൌ | 3 | none | yes/no | ddha with au
+ണാ | 2 | none | yes/no | nna with aa: an arch after the letter
+ണി | 2 | none | yes/no | nna with i: an arch after the letter that starts over it
+ണീ | 2 | none | yes/no | nna with ii: the sign i with a ring or loop at its top
+ണു | 1/2 | none | yes/no | nna with u: a short stroke with a ring at its foot
+ണൂ | 1/2 | none | yes/no | nna with uu: the sign u with one more ring or hook
+ണൃ | 2 | none | yes/no | nna with r: a long curve below the line
+ണെ | 2 | none | yes/no | nna with e: a sign in front
+ണേ | 2 | none | yes/no | nna with ee: a sign in front with a loop
+ണൈ | 3 | none | yes/no | nna with ai: two signs in front
+ണൊ | 3 | none | yes/no | nna with o
+ണോ | 3 | none | yes/no | nna with oo
+ണൌ | 3 | none | yes/no | nna with au
+താ | 2 | none | yes/no | ta with aa: an arch after the letter
+തി | 2 | none | yes/no | ta with i: an arch after the letter that starts over it
+തീ | 2 | none | yes/no | ta with ii: the sign i with a ring or loop at its top
+തു | 1/2 | none | yes/no | ta with u: a short stroke with a ring at its foot
+തൂ | 1/2 | none | yes/no | ta with uu: the sign u with one more ring or hook
+തൃ | 1/2 | none | yes/no | ta with r: a long curve below the line
+തെ | 2 | none | yes/no | ta with e: a sign in front
+തേ | 2 | none | yes/no | ta with ee: a sign in front with a loop
+തൈ | 3 | none | yes/no | ta with ai: two signs in front
+തൊ | 3 | none | yes/no | ta with o
+തോ | 3 | none | yes/no | ta with oo
+തൌ | 3 | none | yes/no | ta with au
+ഥാ | 2 | none | yes/no | tha with aa: an arch after the letter
+ഥി | 2 | none | yes/no | tha with i: an arch after the letter that starts over it
+ഥീ | 2 | none | yes/no | tha with ii: the sign i with a ring or loop at its top
+ഥു | 1/2 | none | yes/no | tha with u: a short stroke with a ring at its foot
+ഥൂ | 1/2 | none | yes/no | tha with uu: the sign u with one more ring or hook
+ഥൃ | 1/2 | none | yes/no | tha with r: a long curve below the line
+ഥെ | 2 | none | yes/no | tha with e: a sign in front
+ഥേ | 2 | none | yes/no | tha with ee: a sign in front with a loop
+ഥൈ | 3 | none | yes/no | tha with ai: two signs in front
+ഥൊ | 3 | none | yes/no | tha with o
+ഥോ | 3 | none | yes/no | tha with oo
+ഥൌ | 3 | none | yes/no | tha with au
+ദാ | 2 | none | yes/no | da with aa: an arch after the letter
+ദി | 2 | none | yes/no | da with i: an arch after the letter that starts over it
+ദീ | 2 | none | yes/no | da with ii: the sign i with a ring or loop at its top
+ദു | 1/2 | none | yes/no | da with u: a short stroke with a ring at its foot
+ദൂ | 1/2 | none | yes/no | da with uu: the sign u with one more ring or hook
+ദൃ | 1/2 | none | yes/no | da with r: a long curve below the line
+ദെ | 2 | none | yes/no | da with e: a sign in front
+ദേ | 2 | none | yes/no | da with ee: a sign in front with a loop
+ദൈ | 3 | none | yes/no | da with ai: two signs in front
+ദൊ | 3 | none | yes/no | da with o
+ദോ | 3 | none | yes/no | da with oo
+ദൌ | 3 | none | yes/no | da with au
+ധാ | 2 | none | yes/no | dha with aa: an arch after the letter
+ധി | 2 | none | yes/no | dha with i: an arch after the letter that starts over it
+ധീ | 2 | none | yes/no | dha with ii: the sign i with a ring or loop at its top
+ധു | 1/2 | none | yes/no | dha with u: a short stroke with a ring at its foot
+ധൂ | 1/2 | none | yes/no | dha with uu: the sign u with one more ring or hook
+ധൃ | 1/2 | none | yes/no | dha with r: a long curve below the line
+ധെ | 2 | none | yes/no | dha with e: a sign in front
+ധേ | 2 | none | yes/no | dha with ee: a sign in front with a loop
+ധൈ | 3 | none | yes/no | dha with ai: two signs in front
+ധൊ | 3 | none | yes/no | dha with o
+ധോ | 3 | none | yes/no | dha with oo
+ധൌ | 3 | none | yes/no | dha with au
+നാ | 2 | none | yes/no | na with aa: an arch after the letter
+നി | 2 | none | yes/no | na with i: an arch after the letter that starts over it
+നീ | 2 | none | yes/no | na with ii: the sign i with a ring or loop at its top
+നു | 1/2 | none | yes/no | na with u: a short stroke with a ring at its foot
+നൂ | 1/2 | none | yes/no | na with uu: the sign u with one more ring or hook
+നൃ | 1/2 | none | yes/no | na with r: a long curve below the line
+നെ | 2 | none | yes/no | na with e: a sign in front
+നേ | 2 | none | yes/no | na with ee: a sign in front with a loop
+നൈ | 3 | none | yes/no | na with ai: two signs in front
+നൊ | 3 | none | yes/no | na with o
+നോ | 3 | none | yes/no | na with oo
+നൌ | 3 | none | yes/no | na with au
+പാ | 2 | none | yes/no | pa with aa: an arch after the letter
+പി | 2 | none | yes/no | pa with i: an arch after the letter that starts over it
+പീ | 1/2 | none | yes/no | pa with ii: the sign i with a ring or loop at its top
+പു | 1/2 | none | yes/no | pa with u: a short stroke with a ring at its foot
+പൂ | 1/2 | none | yes/no | pa with uu: the sign u with one more ring or hook
+പൃ | 1/2 | none | yes/no | pa with r: a long curve below the line
+പെ | 2 | none | yes/no | pa with e: a sign in front
+പേ | 2 | none | yes/no | pa with ee: a sign in front with a loop
+പൈ | 3 | none | yes/no | pa with ai: two signs in front
+പൊ | 3 | none | yes/no | pa with o
+പോ | 3 | none | yes/no | pa with oo
+പൌ | 3 | none | yes/no | pa with au
+ഫാ | 2 | none | yes/no | pha with aa: an arch after the letter
+ഫി | 2 | none | yes/no | pha with i: an arch after the letter that starts over it
+ഫീ | 2 | none | yes/no | pha with ii: the sign i with a ring or loop at its top
+ഫു | 1/2 | none | yes/no | pha with u: a short stroke with a ring at its foot
+ഫൂ | 1/2 | none | yes/no | pha with uu: the sign u with one more ring or hook
+ഫൃ | 2 | none | yes/no | pha with r: a long curve below the line
+ഫെ | 2 | none | yes/no | pha with e: a sign in front
+ഫേ | 2 | none | yes/no | pha with ee: a sign in front with a loop
+ഫൈ | 3 | none | yes/no | pha with ai: two signs in front
+ഫൊ | 3 | none | yes/no | pha with o
+ഫോ | 3 | none | yes/no | pha with oo
+ഫൌ | 3 | none | yes/no | pha with au
+ബാ | 2 | none | yes/no | ba with aa: an arch after the letter
+ബി | 2 | none | yes/no | ba with i: an arch after the letter that starts over it
+ബീ | 1/2 | none | yes/no | ba with ii: the sign i with a ring or loop at its top
+ബു | 1/2 | none | yes/no | ba with u: a short stroke with a ring at its foot
+ബൂ | 1/2 | none | yes/no | ba with uu: the sign u with one more ring or hook
+ബൃ | 1/2 | none | yes/no | ba with r: a long curve below the line
+ബെ | 2 | none | yes/no | ba with e: a sign in front
+ബേ | 2 | none | yes/no | ba with ee: a sign in front with a loop
+ബൈ | 3 | none | yes/no | ba with ai: two signs in front
+ബൊ | 3 | none | yes/no | ba with o
+ബോ | 3 | none | yes/no | ba with oo
+ബൌ | 3 | none | yes/no | ba with au
+ഭാ | 2 | none | yes/no | bha with aa: an arch after the letter
+ഭി | 2 | none | yes/no | bha with i: an arch after the letter that starts over it
+ഭീ | 2 | none | yes/no | bha with ii: the sign i with a ring or loop at its top
+ഭു | 1/2 | none | yes/no | bha with u: a short stroke with a ring at its foot
+ഭൂ | 1/2 | none | yes/no | bha with uu: the sign u with one more ring or hook
+ഭൃ | 1/2 | none | yes/no | bha with r: a long curve below the line
+ഭെ | 2 | none | yes/no | bha with e: a sign in front
+ഭേ | 2 | none | yes/no | bha with ee: a sign in front with a loop
+ഭൈ | 3 | none | yes/no | bha with ai: two signs in front
+ഭൊ | 3 | none | yes/no | bha with o
+ഭോ | 3 | none | yes/no | bha with oo
+ഭൌ | 3 | none | yes/no | bha with au
+മാ | 2 | none | yes/no | ma with aa: an arch after the letter
+മി | 2 | none | yes/no | ma with i: an arch after the letter that starts over it
+മീ | 2 | none | yes/no | ma with ii: the sign i with a ring or loop at its top
+മു | 1/2 | none | yes/no | ma with u: a short stroke with a ring at its foot
+മൂ | 1/2 | none | yes/no | ma with uu: the sign u with one more ring or hook
+മൃ | 1/2 | none | yes/no | ma with r: a long curve below the line
+മെ | 2 | none | yes/no | ma with e: a sign in front
+മേ | 2 | none | yes/no | ma with ee: a sign in front with a loop
+മൈ | 3 | none | yes/no | ma with ai: two signs in front
+മൊ | 3 | none | yes/no | ma with o
+മോ | 3 | none | yes/no | ma with oo
+മൌ | 3 | none | yes/no | ma with au
+യാ | 2 | none | yes/no | ya with aa: an arch after the letter
+യി | 2 | none | yes/no | ya with i: an arch after the letter that starts over it
+യീ | 2 | none | yes/no | ya with ii: the sign i with a ring or loop at its top
+യു | 1/2 | none | yes/no | ya with u: a short stroke with a ring at its foot
+യൂ | 1/2 | none | yes/no | ya with uu: the sign u with one more ring or hook
+യൃ | 2 | none | yes/no | ya with r: a long curve below the line
+യെ | 2 | none | yes/no | ya with e: a sign in front
+യേ | 2 | none | yes/no | ya with ee: a sign in front with a loop
+യൈ | 3 | none | yes/no | ya with ai: two signs in front
+യൊ | 3 | none | yes/no | ya with o
+യോ | 3 | none | yes/no | ya with oo
+യൌ | 3 | none | yes/no | ya with au
+രാ | 2 | none | yes/no | ra with aa: an arch after the letter
+രി | 2 | none | yes/no | ra with i: an arch after the letter that starts over it
+രീ | 2 | none | yes/no | ra with ii: the sign i with a ring or loop at its top
+രു | 1/2 | none | yes/no | ra with u: a short stroke with a ring at its foot
+രൂ | 1/2 | none | yes/no | ra with uu: the sign u with one more ring or hook
+രൃ | 2 | none | yes/no | ra with r: a long curve below the line
+രെ | 2 | none | yes/no | ra with e: a sign in front
+രേ | 2 | none | yes/no | ra with ee: a sign in front with a loop
+രൈ | 3 | none | yes/no | ra with ai: two signs in front
+രൊ | 3 | none | yes/no | ra with o
+രോ | 3 | none | yes/no | ra with oo
+രൌ | 3 | none | yes/no | ra with au
+റാ | 2 | none | yes/no | rra with aa: an arch after the letter
+റി | 2 | none | yes/no | rra with i: an arch after the letter that starts over it
+റീ | 2 | none | yes/no | rra with ii: the sign i with a ring or loop at its top
+റു | 1/2 | none | yes/no | rra with u: a short stroke with a ring at its foot
+റൂ | 1/2 | none | yes/no | rra with uu: the sign u with one more ring or hook
+റൃ | 2 | none | yes/no | rra with r: a long curve below the line
+റെ | 2 | none | yes/no | rra with e: a sign in front
+റേ | 2 | none | yes/no | rra with ee: a sign in front with a loop
+റൈ | 3 | none | yes/no | rra with ai: two signs in front
+റൊ | 3 | none | yes/no | rra with o
+റോ | 3 | none | yes/no | rra with oo
+റൌ | 3 | none | yes/no | rra with au
+ലാ | 2 | none | yes/no | la with aa: an arch after the letter
+ലി | 2 | none | yes/no | la with i: an arch after the letter that starts over it
+ലീ | 1/2 | none | yes/no | la with ii: the sign i with a ring or loop at its top
+ലു | 1/2 | none | yes/no | la with u: a short stroke with a ring at its foot
+ലൂ | 1/2 | none | yes/no | la with uu: the sign u with one more ring or hook
+ലൃ | 2 | none | yes/no | la with r: a long curve below the line
+ലെ | 2 | none | yes/no | la with e: a sign in front
+ലേ | 2 | none | yes/no | la with ee: a sign in front with a loop
+ലൈ | 3 | none | yes/no | la with ai: two signs in front
+ലൊ | 3 | none | yes/no | la with o
+ലോ | 3 | none | yes/no | la with oo
+ലൌ | 3 | none | yes/no | la with au
+ളാ | 2 | none | yes/no | lla with aa: an arch after the letter
+ളി | 2 | none | yes/no | lla with i: an arch after the letter that starts over it
+ളീ | 2 | none | yes/no | lla with ii: the sign i with a ring or loop at its top
+ളു | 1/2 | none | yes/no | lla with u: a short stroke with a ring at its foot
+ളൂ | 1/2 | none | yes/no | lla with uu: the sign u with one more ring or hook
+ളൃ | 1/2 | none | yes/no | lla with r: a long curve below the line
+ളെ | 2 | none | yes/no | lla with e: a sign in front
+ളേ | 2 | none | yes/no | lla with ee: a sign in front with a loop
+ളൈ | 3 | none | yes/no | lla with ai: two signs in front
+ളൊ | 3 | none | yes/no | lla with o
+ളോ | 3 | none | yes/no | lla with oo
+ളൌ | 3 | none | yes/no | lla with au
+ഴാ | 2 | none | yes/no | llla with aa: an arch after the letter
+ഴി | 2 | none | yes/no | llla with i: an arch after the letter that starts over it
+ഴീ | 2 | none | yes/no | llla with ii: the sign i with a ring or loop at its top
+ഴു | 1/2 | none | yes/no | llla with u: a short stroke with a ring at its foot
+ഴൂ | 1/2 | none | yes/no | llla with uu: the sign u with one more ring or hook
+ഴൃ | 2 | none | yes/no | llla with r: a long curve below the line
+ഴെ | 2 | none | yes/no | llla with e: a sign in front
+ഴേ | 2 | none | yes/no | llla with ee: a sign in front with a loop
+ഴൈ | 3 | none | yes/no | llla with ai: two signs in front
+ഴൊ | 3 | none | yes/no | llla with o
+ഴോ | 3 | none | yes/no | llla with oo
+ഴൌ | 3 | none | yes/no | llla with au
+വാ | 2 | none | yes/no | va with aa: an arch after the letter
+വി | 2 | none | yes/no | va with i: an arch after the letter that starts over it
+വീ | 1/2 | none | yes/no | va with ii: the sign i with a ring or loop at its top
+വു | 1/2 | none | yes/no | va with u: a short stroke with a ring at its foot
+വൂ | 1/2 | none | yes/no | va with uu: the sign u with one more ring or hook
+വൃ | 1/2 | none | yes/no | va with r: a long curve below the line
+വെ | 2 | none | yes/no | va with e: a sign in front
+വേ | 2 | none | yes/no | va with ee: a sign in front with a loop
+വൈ | 3 | none | yes/no | va with ai: two signs in front
+വൊ | 3 | none | yes/no | va with o
+വോ | 3 | none | yes/no | va with oo
+വൌ | 3 | none | yes/no | va with au
+ശാ | 2 | none | yes/no | sha with aa: an arch after the letter
+ശി | 2 | none | yes/no | sha with i: an arch after the letter that starts over it
+ശീ | 2 | none | yes/no | sha with ii: the sign i with a ring or loop at its top
+ശു | 1/2 | none | yes/no | sha with u: a short stroke with a ring at its foot
+ശൂ | 1/2 | none | yes/no | sha with uu: the sign u with one more ring or hook
+ശൃ | 1/2 | none | yes/no | sha with r: a long curve below the line
+ശെ | 2 | none | yes/no | sha with e: a sign in front
+ശേ | 2 | none | yes/no | sha with ee: a sign in front with a loop
+ശൈ | 3 | none | yes/no | sha with ai: two signs in front
+ശൊ | 3 | none | yes/no | sha with o
+ശോ | 3 | none | yes/no | sha with oo
+ശൌ | 3 | none | yes/no | sha with au
+ഷാ | 2 | none | yes/no | ssa with aa: an arch after the letter
+ഷി | 2 | none | yes/no | ssa with i: an arch after the letter that starts over it
+ഷീ | 1/2 | none | yes/no | ssa with ii: the sign i with a ring or loop at its top
+ഷു | 1/2 | none | yes/no | ssa with u: a short stroke with a ring at its foot
+ഷൂ | 1/2 | none | yes/no | ssa with uu: the sign u with one more ring or hook
+ഷൃ | 1/2 | none | yes/no | ssa with r: a long curve below the line
+ഷെ | 2 | none | yes/no | ssa with e: a sign in front
+ഷേ | 2 | none | yes/no | ssa with ee: a sign in front with a loop
+ഷൈ | 3 | none | yes/no | ssa with ai: two signs in front
+ഷൊ | 3 | none | yes/no | ssa with o
+ഷോ | 3 | none | yes/no | ssa with oo
+ഷൌ | 3 | none | yes/no | ssa with au
+സാ | 2 | none | yes/no | sa with aa: an arch after the letter
+സി | 2 | none | yes/no | sa with i: an arch after the letter that starts over it
+സീ | 2 | none | yes/no | sa with ii: the sign i with a ring or loop at its top
+സു | 1/2 | none | yes/no | sa with u: a short stroke with a ring at its foot
+സൂ | 1/2 | none | yes/no | sa with uu: the sign u with one more ring or hook
+സൃ | 1/2 | none | yes/no | sa with r: a long curve below the line
+സെ | 2 | none | yes/no | sa with e: a sign in front
+സേ | 2 | none | yes/no | sa with ee: a sign in front with a loop
+സൈ | 3 | none | yes/no | sa with ai: two signs in front
+സൊ | 3 | none | yes/no | sa with o
+സോ | 3 | none | yes/no | sa with oo
+സൌ | 3 | none | yes/no | sa with au
+ഹാ | 2 | none | yes/no | ha with aa: an arch after the letter
+ഹി | 2 | none | yes/no | ha with i: an arch after the letter that starts over it
+ഹീ | 2 | none | yes/no | ha with ii: the sign i with a ring or loop at its top
+ഹു | 1/2 | none | yes/no | ha with u: a short stroke with a ring at its foot
+ഹൂ | 1/2 | none | yes/no | ha with uu: the sign u with one more ring or hook
+ഹൃ | 1/2 | none | yes/no | ha with r: a long curve below the line
+ഹെ | 2 | none | yes/no | ha with e: a sign in front
+ഹേ | 2 | none | yes/no | ha with ee: a sign in front with a loop
+ഹൈ | 3 | none | yes/no | ha with ai: two signs in front
+ഹൊ | 3 | none | yes/no | ha with o
+ഹോ | 3 | none | yes/no | ha with oo
+ഹൌ | 3 | none | yes/no | ha with au
+ക്ക | 1 | none | yes/no | ka and ka joined in one shape
+ക്ട | 1/2/3 | none | yes/no | ka and tta joined in one shape
+ക്ത | 1 | none | yes/no | ka and ta joined in one shape
+ക്ല | 1/2 | none | yes/no | ka and la joined in one shape
+ക്ഷ | 1 | none | yes/no | ka and ssa joined in one shape
+ഗ്ഗ | 1 | none | yes/no | ga and ga joined in one shape
+ഗ്ദ | 1/2/3 | none | yes/no | ga and da joined in one shape
+ഗ്ന | 1 | none | yes/no | ga and na joined in one shape
+ഗ്മ | 1 | none | yes/no | ga and ma joined in one shape
+ഗ്ല | 1/2 | none | yes/no | ga and la joined in one shape
+ങ്ക | 1 | none | yes/no | nga and ka joined in one shape
+ങ്ങ | 1 | none | yes/no | nga and nga joined in one shape
+ച്ച | 1 | none | yes/no | ca and ca joined in one shape
+ച്ഛ | 1/2 | none | yes/no | ca and cha joined in one shape
+ജ്ജ | 1 | none | yes/no | ja and ja joined in one shape
+ജ്ഞ | 1 | none | yes/no | ja and nya joined in one shape
+ഞ്ച | 1 | none | yes/no | nya and ca joined in one shape
+ഞ്ജ | 1 | none | yes/no | nya and ja joined in one shape
+ഞ്ഞ | 1 | none | yes/no | nya and nya joined in one shape
+ട്ട | 1 | none | yes/no | tta and tta joined in one shape
+ഡ്ഡ | 1 | none | yes/no | dda and dda joined in one shape
+ഡ്ഢ | 1/2/3 | none | yes/no | dda and ddha joined in one shape
+ണ്ട | 1 | none | yes/no | nna and tta joined in one shape
+ണ്ഡ | 1 | none | yes/no | nna and dda joined in one shape
+ണ്ണ | 1/2 | none | yes/no | nna and nna joined in one shape
+ണ്മ | 1 | none | yes/no | nna and ma joined in one shape
+ത്ത | 1 | none | yes/no | ta and ta joined in one shape
+ത്ഥ | 1 | none | yes/no | ta and tha joined in one shape
+ത്ന | 1 | none | yes/no | ta and na joined in one shape
+ത്ഭ | 1 | none | yes/no | ta and bha joined in one shape
+ത്മ | 1 | none | yes/no | ta and ma joined in one shape
+ത്ല | 1/2/3 | none | yes/no | ta and la joined in one shape
+ത്സ | 1 | none | yes/no | ta and sa joined in one shape
+ദ്ദ | 1 | none | yes/no | da and da joined in one shape
+ദ്ധ | 1 | none | yes/no | da and dha joined in one shape
+ന്ത | 1 | none | yes/no | na and ta joined in one shape
+ന്ഥ | 1 | none | yes/no | na and tha joined in one shape
+ന്ദ | 1 | none | yes/no | na and da joined in one shape
+ന്ധ | 1 | none | yes/no | na and dha joined in one shape
+ന്ന | 1 | none | yes/no | na and na joined in one shape
+ന്മ | 1 | none | yes/no | na and ma joined in one shape
+ന്റ | 1/2 | none | yes/no | na and rra joined in one shape
+പ്പ | 1 | none | yes/no | pa and pa joined in one shape
+പ്ല | 1/2 | none | yes/no | pa and la joined in one shape
+ഫ്ല | 1/2 | none | yes/no | pha and la joined in one shape
+ബ്ദ | 1/2/3 | none | yes/no | ba and da joined in one shape
+ബ്ബ | 1 | none | yes/no | ba and ba joined in one shape
+ബ്ല | 1/2 | none | yes/no | ba and la joined in one shape
+മ്പ | 1 | none | yes/no | ma and pa joined in one shape
+മ്മ | 1 | none | yes/no | ma and ma joined in one shape
+മ്ല | 1/2 | none | yes/no | ma and la joined in one shape
+യ്യ | 1 | none | yes/no | ya and ya joined in one shape
+റ്റ | 1/2 | none | yes/no | rra and rra joined in one shape
+ല്പ | 1/2/3 | none | yes/no | la and pa joined in one shape
+ല്ല | 1/2 | none | yes/no | la and la joined in one shape
+ള്ള | 1 | none | yes/no | lla and lla joined in one shape
+വ്ല | 1/2/3 | none | yes/no | va and la joined in one shape
+വ്വ | 1 | none | yes/no | va and va joined in one shape
+ശ്ച | 1 | none | yes/no | sha and ca joined in one shape
+ശ്ല | 1/2 | none | yes/no | sha and la joined in one shape
+ശ്ശ | 1/2 | none | yes/no | sha and sha joined in one shape
+ഷ്ട | 1/2/3 | none | yes/no | ssa and tta joined in one shape
+സ്ഥ | 1 | none | yes/no | sa and tha joined in one shape
+സ്ല | 1/2 | none | yes/no | sa and la joined in one shape
+സ്സ | 1/2 | none | yes/no | sa and sa joined in one shape
+ഹ്ന | 1 | none | yes/no | ha and na joined in one shape
+ഹ്മ | 1 | none | yes/no | ha and ma joined in one shape
+ഹ്ല | 1/2/3 | none | yes/no | ha and la joined in one shape
+ക്ര | 1/2 | none | yes | ka with the stroke for ra in front
+ഗ്ര | 1/2 | none | yes | ga with the stroke for ra in front
+ച്ര | 2 | none | yes | ca with the stroke for ra in front
+ട്ര | 1/2 | none | yes | tta with the stroke for ra in front
+ത്ര | 1/2 | none | yes | ta with the stroke for ra in front
+ദ്ര | 1/2 | none | yes | da with the stroke for ra in front
+പ്ര | 1/2 | none | yes | pa with the stroke for ra in front
+ബ്ര | 1/2 | none | yes | ba with the stroke for ra in front
+മ്ര | 1/2 | none | yes | ma with the stroke for ra in front
+വ്ര | 1/2 | none | yes | va with the stroke for ra in front
+ശ്ര | 1/2 | none | yes | sha with the stroke for ra in front
+സ്ര | 1/2 | none | yes | sa with the stroke for ra in front
+ക്യ | 2 | none | yes/no | ka with the sign for ya after it
+ഖ്യ | 2 | none | yes/no | kha with the sign for ya after it
+ഗ്യ | 2 | none | yes/no | ga with the sign for ya after it
+ണ്യ | 2 | none | yes/no | nna with the sign for ya after it
+ത്യ | 2 | none | yes/no | ta with the sign for ya after it
+ദ്യ | 2 | none | yes/no | da with the sign for ya after it
+ന്യ | 2 | none | yes/no | na with the sign for ya after it
+മ്യ | 2 | none | yes/no | ma with the sign for ya after it
+ല്യ | 2 | none | yes/no | la with the sign for ya after it
+വ്യ | 2 | none | yes/no | va with the sign for ya after it
+ശ്യ | 2 | none | yes/no | sha with the sign for ya after it
+സ്യ | 2 | none | yes/no | sa with the sign for ya after it
+ഹ്യ | 2 | none | yes/no | ha with the sign for ya after it

@@ -19,8 +19,8 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 | 5 Native readers | Ideally two, one a type designer. Roger sends the test page |
 
 ```sh
-apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin,ben,asm,pan,guj,ori,tam,tel,kan} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-beng fonts-beng-extra fonts-lohit-beng-bengali hunspell-bn fonts-guru fonts-guru-extra fonts-lohit-guru fonts-gujr-extra fonts-lohit-gujr fonts-samyak-gujr hunspell-gu fonts-orya fonts-orya-extra fonts-lohit-orya fonts-samyak-orya fonts-lohit-taml fonts-samyak-taml fonts-lohit-telu fonts-telu-extra fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo fonts-lohit-knda fonts-knda
-tools/get_trusted.sh anek-odia oriya baloo-bhaina-2 oriya hind-madurai tamil mukta-malar tamil catamaran tamil baloo-thambi-2 tamil noto-sans-telugu telugu noto-serif-telugu telugu hind-guntur telugu mandali telugu anek-telugu telugu baloo-tammudu-2 telugu noto-sans-kannada kannada noto-serif-kannada kannada baloo-tamma-2 kannada anek-kannada kannada      # fonts that are not packages, for checking only
+apt-get install tesseract-ocr tesseract-ocr-{heb,hye,kat,kor,ara,tha,lao,hin,ben,asm,pan,guj,ori,tam,tel,kan,mal} culmus hunspell-he aspell aspell-hy fonts-dejavu fonts-lohit-deva fonts-deva-extra hunspell-hi fonts-beng fonts-beng-extra fonts-lohit-beng-bengali hunspell-bn fonts-guru fonts-guru-extra fonts-lohit-guru fonts-gujr-extra fonts-lohit-gujr fonts-samyak-gujr hunspell-gu fonts-orya fonts-orya-extra fonts-lohit-orya fonts-samyak-orya fonts-lohit-taml fonts-samyak-taml fonts-lohit-telu fonts-telu-extra fonts-freefont-ttf fonts-bpg-georgian fonts-nanum fonts-unfonts-core fonts-baekmuk hunspell-ko fonts-noto-core fonts-vazirmatn fonts-thai-tlwg-ttf fonts-lao hunspell-th hunspell-lo fonts-lohit-knda fonts-knda fonts-lohit-mlym fonts-mlym hunspell-ml
+tools/get_trusted.sh anek-odia oriya baloo-bhaina-2 oriya hind-madurai tamil mukta-malar tamil catamaran tamil baloo-thambi-2 tamil noto-sans-telugu telugu noto-serif-telugu telugu hind-guntur telugu mandali telugu anek-telugu telugu baloo-tammudu-2 telugu noto-sans-kannada kannada noto-serif-kannada kannada baloo-tamma-2 kannada anek-kannada kannada noto-sans-malayalam malayalam noto-serif-malayalam malayalam manjari malayalam baloo-chettan-2 malayalam anek-malayalam malayalam      # fonts that are not packages, for checking only
 python3 tools/build_script.py hebrew         # preview font in build/scripts/
 python3 tools/qa_script.py hebrew            # checks 1 to 4 (--only 2 for one of them)
 python3 tools/qa_describe.py arabic          # the font against docs/scripts/arabic.txt (--trusted tests the file on trusted fonts)
@@ -202,6 +202,20 @@ Checks 1 to 4, the description check and the zoom check pass.
 - **Weak spots:** କ and ଜ are close at 12px. The no-vowel sign is dropped most often. Stacked letters are dense in bold.
 - U+0B53 and U+0B54 are new in Unicode and drawn from their names alone (one dot and two dots above). Compare them with the Unicode chart.
 - The zoom check accepts 31 drawings by name: corners and small curls, looked at one by one.
+
+**Malayalam: for review, 2026-12-25.** All 118 characters of the Malayalam block, old fractions and measures included, plus 69 joined letters. 85 KB.
+Checks 1 to 4, the description check and the zoom check pass.
+
+- **Style:** today's printed style. The signs u, uu and vocalic r stay apart from their letter. The joined letters are the ones that at least three of five
+  modern fonts join; any other pair shows the no-vowel sign. The older style with many more joined letters could be added later.
+- **Reading:** Regular misreads 3.8, 4.0 and 3.4 letters per 1,000 at 12, 16 and 40px. Seven trusted fonts have 21.9, 6.4 and 6.6 in the middle, from 2 (Noto Sans) to 34.
+- **Shape:** none of 56 letters stands out. The trusted fonts have 0 to 5.
+- **Description:** `docs/scripts/malayalam.txt` covers 118 characters and 525 letters with signs or joined. All match at weights 200, 400 and 800.
+- **What helped most:** building nearly every letter as a row of round arches, and setting words beside a trusted font at once. That showed ര and റ swapped,
+  which no other check had named. A doubled pa is read far better with a small second pa below than with a wave on top.
+- **Weak spots:** Light misreads 13.8 per 1,000 at 40px, mostly the no-vowel sign. Few people know the old fractions, and few fonts have them to compare.
+- The preview has no rupee sign (Font Bakery asks for one); Arbux Sans has it.
+- The zoom check accepts 8 drawings by name.
 
 **Kannada: for review, 2026-12-25.** All 92 characters of the Kannada block. Each letter joined with a vowel sign has a shape of its own, 288 in all,
 and every letter has a small form for the second place in a joined group. Many parts are shared with Telugu, its sister script. 115 KB.
