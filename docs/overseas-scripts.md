@@ -31,6 +31,19 @@ python3 tools/make_reader_page.py hebrew     # page for check 5
 To add a script: write `tools/script_<name>.py` like `script_hebrew.py`, then add it to `TAGS` in `build_script.py` and to
 `SCRIPTS` in `qa_script.py` and `make_reader_page.py`.
 
+## The gallery
+A private page for Roger with every script: letters, text, weights, a box to type in, check results and weak spots. `tools/make_gallery.py`
+builds it from the preview fonts and this file, so nothing on it is written by hand.
+
+1. With the drawing: put one line in `tools/script_<name>.py`, `GALLERY = ("Africa", None, "ꕙꔤ")`: the part of the world (as in `WHERE` in
+   `tools/make_gallery.py`), the languages (`None` takes them from the first line of the file), and its own name or another real word (`None` shows its first letters).
+   After the merge, build from the latest `main` only: several people draw at once, and an older branch would drop the others' scripts from the list.
+2. `python3 tools/make_gallery.py --fonts build/scripts <folder with the other preview fonts> --links links.json` (a few seconds). It names every script it left out.
+3. Republish to the same artifact: `index.html` (it holds the list) and the changed files in `build/gallery/scripts/`, one for each script, font included.
+
+Sample text is Article 1 of the Universal Declaration of Human Rights where a translation in the script could be found
+(`tools/gallery_passages.json`, from the npm package `udhr`). The other scripts show their test letters, and the page says so.
+
 ## The smaller scripts
 Small alphabets are drawn with `tools/alphabet.py`: each letter is one line of text in `tools/script_<name>.py`, next to the plain words for
 its description file and the settings for the checks (`QA`). `python3 tools/make_description.py <name>` writes `docs/scripts/<name>.txt`.
