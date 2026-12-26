@@ -4,10 +4,13 @@ A preview until native readers approve it.
 Each sign is a consonant with its vowel. The shape gives the consonant; turning or mirroring it gives the vowel. A raised dot makes the vowel long, a dot beside the
 sign adds w, and small raised signs are consonants that end a syllable. Drawn with tools/alphabet.py. What every character must look like: docs/scripts/canadian.txt.
 """
+from fontTools import unicodedata as ud      # knows the newest characters
+
 from alphabet import alphabet, table
 
 SCRIPT = dict(tag="cans", lang="iu")
 GALLERY = ("Americas", "Inuktitut, Cree, Ojibwe, Blackfoot, Carrier and other languages of Canada", "ᖃᓂᐅᔮᖅᐸᐃᑦ")
+READER_NAME = "Canadian syllabics"
 LEANING = 125                                              # see varstroke.py
 FORMS, NOTES = table("""
 1400 / G M .058 .62 L .455 .62 M .058 .413-0.4 L .455 .413-0.4 / two short bars one above the other, a hyphen like =
@@ -744,6 +747,10 @@ METRICS = (1210, -410)
 _l = [chr(u) for u in FORMS]
 # the first article of the Universal Declaration of Human Rights is not at hand here: names of languages, places and days, then a run through every sign
 _words = "ᐃᓄᒃᑎᑐᑦ ᓄᓇᕗᑦ ᐃᖃᓗᐃᑦ ᖃᓂᐅᔮᖅᐸᐃᑦ ᐃᓄᐃᑦ ᓇᓄᖅ ᓀᐦᐃᔭᐍᐏᐣ ᐊᓂᔑᓈᐯᒧᐎᓐ ᑕᓂᓯ ᒪᓯᓇᐃᑲᐣ " + " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (11, 1), (13, 2))[:2 + i % 3]) for i in range(len(_l)))
+_inuk = "ᐃᐄᐅᐆᐊᐋᐱᐲᐳᐴᐸᐹᑉᑎᑏᑐᑑᑕᑖᑦᑭᑮᑯᑰᑲᑳᒃᒋᒌᒍᒎᒐᒑᒡᒥᒦᒧᒨᒪᒫᒻᓂᓃᓄᓅᓇᓈᓐᓯᓰᓱᓲᓴᓵᔅᓕᓖᓗᓘᓚᓛᓪᔨᔩᔪᔫᔭᔮᔾᕕᕖᕗᕘᕙᕚᕝᕆᕇᕈᕉᕋᕌᕐᕿᖀᖁᖂᖃᖄᖅᖏᖐᖑᖒᖓᖔᖕᙱᙲᙳᙴᙵᙶᖖᖠᖡᖢᖣᖤᖥᖦ"
+_named = lambda word: [c for c in _l if word in ud.name(c)]
+READER = {"Inuktitut": _inuk, "Carrier": _named("CARRIER"), "Blackfoot": _named("BLACKFOOT")}      # how the reader test splits them (make_reader_page.py)
+READER = {"Inuktitut": _inuk, "Cree, Ojibwe, Naskapi, Dene and others": [c for c in _l if not any(c in v for v in READER.values())], **READER}
 QA = dict(
     code="Cans", ocr=None, letters=_l, words=_words, ref="ᑌ", room=(-560, 1500),
     trusted=["npm/noto-sans-canadian-aboriginal"], pointed=_words)

@@ -2,6 +2,9 @@
 
     python3 tools/make_reader_page.py hebrew      # build/scripts/hebrew-reader-test.html (one file, fonts inside)
     python3 tools/make_reader_page.py small       # the same for all scripts in SMALL on one page, with a list to choose from
+    python3 tools/make_reader_page.py ethiopic,canadian,yi      # the same for the scripts named: build/scripts/ethiopic-canadian-yi-reader-test.html
+
+A script with many characters can say how to split them for its readers: READER = {title: characters} in its module.
 """
 import base64, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
@@ -313,11 +316,22 @@ def alike(script, c, n=12):
     return [f"{L[i]} {L[j]}" for i, j in zip(*np.unravel_index(np.argsort(-near, axis=None)[:n], near.shape))]
 
 
+def name(script):
+    """The script's name for its readers. READER_NAME in the module gives one that is too long for the font's own name."""
+    import importlib
+    return getattr(importlib.import_module(f"script_{script}"), "READER_NAME", bs.family(script)[6:-8])
+
+
 def small_parts(script):
     import importlib
     import qa_script as qa
     m = importlib.import_module(f"script_{script}"); c = qa.config(script); every = [chr(u) for u, _ in m.LETTERS.values() if u]
-    text = c["pointed"].split(); rest = [x for x in every if x not in c["letters"]]
+    text = c["pointed"].split(); groups = getattr(m, "READER", None)
+    if groups:                      # a large script: a part for each language or kind, so that nobody has to judge signs they never use
+        made_up = "Many of these words are made up, to show every sign beside others: judge only the look."
+        parts = [part for i, (title, L) in enumerate(groups.items()) for part in ((f"group{i}", title, SHAPE + " Skip a part that you don't read.", "mid", list(L)), (f"bold{i}", f"{title}, in bold", BOLD, "mid bold", list(L)))]
+        return parts + [("alike", "Signs that are easy to mix up", ALIKE, "mid", alike(script, c)), ("text", "Normal reading size", UNEVEN + " " + made_up, "text", text[:70]), ("small", "Small text", "Tap any word that is hard to read.", "small", text[:70])]
+    rest = [x for x in every if x not in c["letters"]]
     parts = [("letters", "The letters", SHAPE, "big", c["letters"]), ("bold", "The letters in bold", BOLD, "big bold", c["letters"])]
     if rest:
         parts.append(("rest", "Small letters, signs and rare characters", SHAPE, "mid", rest))
@@ -326,18 +340,17 @@ def small_parts(script):
     return parts
 
 
-def small():
-    """One page for all of SMALL: the page for one script, with a list at the top. The address ends in #cherokee and so on."""
+def small(scripts=SMALL, out="small", title="the smaller scripts"):
+    """One page for several scripts: the page for one script, with a list at the top. The address ends in #cherokee and so on."""
     b64 = lambda p: base64.b64encode(open(p, "rb").read()).decode(); font = lambda s: f"{bs.OUT}/{bs.family(s).replace(' ', '')}[opsz,wght].woff2"
-    name = lambda s: bs.family(s)[6:-8]
-    every = {s: dict(name=name(s), lang=l, dir="rtl" if s in bs.RTL else "ltr", version="1", parts=small_parts(s)) for s, l in SMALL.items()}
+    every = {s: dict(name=name(s), lang=l, dir="rtl" if s in bs.RTL else "ltr", version="1", parts=small_parts(s)) for s, l in scripts.items()}
     page = PAGE % dict(name="SCRIPT", latin=b64(f"{bs.bv.ROOT}/fonts/variable/ArbuxSans[opsz,wght].woff2"), font="FONT", lang="LANG", dir="DIR", own="", version="VERSION", parts="PARTS")
 
     def swap(a, b):
         nonlocal page
         assert a in page, a; page = page.replace(a, b)
-    swap("<title>SCRIPT reader test", "<title>Arbux small scripts reader test"); swap("for the SCRIPT letters", "for the smaller scripts")
-    swap("@font-face{font-family:ArbuxNew;src:url(data:font/woff2;base64,FONT);font-weight:200 800}", "\n".join(f"@font-face{{font-family:Arbux-{s};src:url(data:font/woff2;base64,{b64(font(s))});font-weight:200 800}}" for s in SMALL))
+    swap("<title>SCRIPT reader test", f"<title>Arbux reader test: {title}"); swap("for the SCRIPT letters", f"for {title}")
+    swap("@font-face{font-family:ArbuxNew;src:url(data:font/woff2;base64,FONT);font-weight:200 800}", "\n".join(f"@font-face{{font-family:Arbux-{s};src:url(data:font/woff2;base64,{b64(font(s))});font-weight:200 800}}" for s in scripts))
     swap("Arbux,ArbuxNew,", "Arbux,var(--new),"); swap('<p lang="LANG" dir="DIR"></p>', '<label for="pick">Script<select id="pick"></select></label>')
     swap("Does this SCRIPT look right?", 'Does this <span class="nm"></span> look right?'); swap("someone who reads SCRIPT?", 'someone who reads <span class="nm"></span>?')
     swap("const parts=PARTS, KEY='arbux-reader-SCRIPT',", f"const ALL={json.dumps(every, ensure_ascii=False)};let key=ALL[location.hash.slice(1)]?location.hash.slice(1):Object.keys(ALL)[0],now=ALL[key];const")
@@ -348,7 +361,10 @@ def small():
     swap("const start=d=>{", "$('pick').innerHTML=Object.keys(ALL).map(k=>`<option value=\"${k}\">${ALL[k].name}</option>`).join('');$('pick').addEventListener('change',e=>{key=e.target.value;st={bad:{},f:{}};draw();start()});draw();\nconst start=d=>{")
     swap("hot.snapshot(()=>st)", "hot.snapshot(()=>({...st,key}))"); swap("const s=d&&d.bad?d:load();", "if(d&&ALL[d.key]){key=d.key;draw()}const s=d&&d.bad?d:load();")
     swap("header p{", "header select{background:#fff;color:#14172b;max-width:20em}header p{")
-    out = f"{bs.OUT}/small-reader-test.html"; open(out, "w", encoding="utf8").write(page); print(out, len(page) // 1024, "KB")
+    if out != "small":
+        swap('Does this <span class="nm"></span> look right?', 'Do these <span class="nm"></span> letters look right?'); swap("It takes about five minutes.", "There are many signs, so do only the parts you read.")
+        swap("</title>", f'</title><meta name="claude:search" content="A test page for people who read {title}. They tap letters or words that look wrong in the Arbux preview fonts, answer three short questions and copy the result to send back.">')
+    out = f"{bs.OUT}/{out}-reader-test.html"; open(out, "w", encoding="utf8").write(page); print(out, len(page) // 1024, "KB")
 
 
 def main(script):
@@ -360,4 +376,8 @@ def main(script):
 
 
 if __name__ == "__main__":
-    small() if sys.argv[1] == "small" else main(sys.argv[1])
+    if "," in sys.argv[1]:
+        some = sys.argv[1].split(","); names = [name(s) for s in some]
+        small({s: SMALL[s] for s in some}, "-".join(some), ", ".join(names[:-1]) + " and " + names[-1])
+    else:
+        small() if sys.argv[1] == "small" else main(sys.argv[1])
