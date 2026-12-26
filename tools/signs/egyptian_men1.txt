@@ -160,7 +160,7 @@
 1349D / W 0.75 <p_head_man 29.04 28 0.7832 0.89> <p_body_stand 2.64 0 0.88 1> <men1_twofwd 28.16 34 0.88 1> / standing man, both arms held out at waist height
 1349E / W 0.75 <p_head_man 23.76 28 0.7832 0.89> <p_body_stand -2.64 0 0.88 1> <men1_twolow 22.88 34 0.88 1> / standing man, both arms held out and down to the front
 1301F / W 0.75 <p_head_man 31 28 0.89 0.89>  <p_body_stride 1 0>  <p_arm_raised 30 34>  <men1_bent 51 34> / running man, one arm raised in front, the other bent before his body
-1349F / W 0.75 <p_head_man 28.7 28 0.7298 0.89> <p_body_stride 4.1 0 0.82 1> M 29.52 37 C 20.5 40.6 13.94 32.1 2.46 28.8 M 42.64 37 L 54.94 40.6 L 58.22 60 / running man, one arm stretched forward, the other swinging behind
+1349F / W 0.75 <p_head_man 30 28 0.76 0.89 -10> <p_body_stride 8 0 0.82 1> M 32 38 C 22 42 14 36 2 30 M 48 38 L 62 44 L 64 62 / running man, one arm stretched forward, the other swinging behind
 13020 / W 0.75 <p_head_man 23.76 28 0.7832 0.89> <p_body_stand -2.64 0 0.88 1> <p_arm_up 22.88 34 0.88 1> <p_arm_up_back 41.36 34 0.88 1> / standing man, both arms raised high at his sides
 134A0 / W 0.75 <p_head_man 28.16 28 0.7832 0.89> <p_body_stand 1.76 0 0.88 1> <men1_vertin 27.28 34 0.88 1> <men1_vertin 45.76 34 -0.88 1> / standing man, both arms raised at his sides, elbows square
 134A1 / W .75 <p_head_man 26.4 29 0.7832 0.89 -8> <p_body_stand 0 0 0.88 1> <p_arm_hang 44 34 0.88 1> <p_arm_hang 25.52 35 -0.88 1> / standing man bending forward, both arms hanging

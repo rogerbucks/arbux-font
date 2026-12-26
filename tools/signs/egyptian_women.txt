@@ -89,7 +89,7 @@
 1370F / W .75 <p_woman_stand 6 0> M 37 37 L 22 44.2 L 7 35.4 M 7 85.7 L 7 27.1 L 8 9.2 L 20 18.2 L 7 27.1 <p_arm_hang 59 41.5> / standing woman holding a long flower in front of her face
 13710 / W .75 <w_lean 6 0> M 37 48 C 30 62 18 62 6 60 M 41 60 C 34 74 22 74 10 71 <w_water 3 51> / standing woman bending forward, a ripple of water above her hands
 13711 / W .75 <w_lean 10 13.6 .86 .86> <p_cup 32 18 1 1 -12> M 38 56 C 30 66 18 62 6 62 M 42 66 C 36 83 22 82 8 81 <w_water 3 54> <w_water 3 74> / standing woman with a low flat crown bending forward, two ripples of water above her hands
-13712 / W .75 <p_woman_stand 5 0> M 36 37 L 18 38.8 L 16 20 L 20 12.8 M 36 47 L 5 47 L 5 21.8 L 10 14.6 / standing woman both hands raised to her face, palms inward
+13712 / W .75 <p_woman_stand 5 0> M 35 36 L 24 42 L 21 20 L 26 11 M 35 44 L 14 46 L 11 22 L 16 13 / standing woman both hands raised to her face, palms inward
 13713 / W .75 <p_woman_stand 8 0> M 39 37 L 20 37.9 L 18 19.1 L 14 11 M 39 47 L 7 47 L 7 21.8 L 3 13.7 / standing woman both arms raised before her face, palms outward
 13714 / W .75 <p_woman_stand 0 0>  <p_arm_mouth 31 37> / standing woman with long hair, one hand to her mouth
 13715 / W .75 <p_woman_stand 0 0>  <p_arm_hang 31 37 -1 1>  <p_arm_hang 53 41.5> / standing woman with long hair, arms hanging at her sides
