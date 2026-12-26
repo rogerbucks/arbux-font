@@ -22,6 +22,7 @@ SOURCES = {                 # name after "npm/" in a script's settings: address,
     "tolong-siki": R12A + "uni11db0tolongsiki-webfont.woff2",
     "wolof-garay": R12A + "wolofgaraysansserif-webfont.woff2",
 }
+FILES = {"NewGardiner.ttf": RAW + "nederhof/newgardiner/ada0a764a520923ed05bc4a3198b043a0010661c/fonts/NewGardiner.ttf"}       # name after "noto/"
 PACKAGED = {"wqy-microhei": ("fonts-wqy-microhei", "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc")}      # a collection: its first font
 NOTO = RAW + "notofonts/notofonts.github.io/main/fonts/{0}/hinted/ttf/{0}-Regular.ttf"                     # Noto fonts newer than the system package
 APT = {"dejavu": "fonts-dejavu", "freefont": "fonts-freefont-ttf", "noto": "fonts-noto-core", "nanum": "fonts-nanum", "tlwg": "fonts-thai-tlwg-ttf",
@@ -91,10 +92,14 @@ def main(scripts):
         subprocess.run([*root, "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "install", "-y", "-qq", "--no-install-recommends", *sorted(apt)], check=True, stdout=subprocess.DEVNULL)
     os.makedirs(qa.NPM, exist_ok=True)
     for p in noto:                                          # newer than the packaged set: take the published file
+        n = os.path.basename(p)
         if not os.path.exists(p):
+            try:
+                data = urllib.request.urlopen(FILES.get(n) or NOTO.format(n.removesuffix("-Regular.ttf")), timeout=60).read()
+            except OSError as e:
+                print(f"could not fetch {n}: {e}", file=sys.stderr); continue
             with tempfile.NamedTemporaryFile() as t:
-                t.write(urllib.request.urlopen(NOTO.format(os.path.basename(p).removesuffix("-Regular.ttf")), timeout=60).read()); t.flush()
-                subprocess.run([*([] if os.geteuid() == 0 else ["sudo"]), "install", "-Dm644", t.name, p], check=True)
+                t.write(data); t.flush(); subprocess.run([*([] if os.geteuid() == 0 else ["sudo"]), "install", "-Dm644", t.name, p], check=True)
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
         for n, r in [(n, pool.submit(get, n, l)) for n, l in npm.items()]:
             try:

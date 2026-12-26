@@ -1,0 +1,2 @@
+# Cuneiform: checks not passed yet. check | most misses allowed | reason
+signs | 542 | Listed 2026-12-26, when these checks began; more in docs/overseas/ancient-signs.md. 692 of 1234 nearest to their own published sign (56.1%), 866 in the first five; median likeness 0.86 LOOK

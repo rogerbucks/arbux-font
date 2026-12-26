@@ -1,0 +1,2 @@
+# Nyiakeng Hmong: checks not passed yet. check | most misses allowed | reason
+description | 10 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. Regular 1: 𞅏; ExtraBold 9: 𞄃 𞄆 𞄑 𞄖 𞄙 𞄷 𞄻 𞅏

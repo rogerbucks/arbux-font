@@ -13,14 +13,26 @@ sums up the rest. Make that one required in the repository settings.
 | Single-weight and Micro fonts build | Same | Yes |
 | Colour emoji: all 3,944, and the playing cards, are there, in colour, each as one picture (`qa_colour.py`), and Font Bakery | Same | Yes |
 | README pictures and facts match the fonts in `fonts/` (`make_readme.py --check`) | Same | Yes |
+| Overseas scripts: build, all their checks, and the font in `preview/` matches the drawings (`check_script.py`) | For each script the change touches | Yes, for misses not in `docs/known-misses/` |
 | Look-alike letters (`qa_confusables.py`) | Same | Not yet, it only warns |
 
 - The full `tools/build_all.py` runs nightly on `main`, once this workflow is on `main`.
+- Every overseas script is checked weekly on `main`, early on Sunday in Brisbane. To check some now: Actions, Checks, Run workflow, and type their names or `all`.
 - Font Bakery's `fontdata_namecheck` is left out because it depends on an outside website.
 - The checks rebuild the fonts from `tools/`. Apart from the README check, they do not test the files committed in `fonts/`, so rebuild and commit
   those with `tools/build_all.py` before a release.
 - Tool versions are pinned in `.github/constraints.txt`.
 - No fixed waits (`sleep`) in tests, and speed tests count operations, not seconds.
+
+## Overseas scripts
+`tools/changed_scripts.py` picks the scripts. A script is checked when its drawing, description, known misses, preview font or a file its drawing
+uses has changed. When a file shared by many scripts changes, a sample of seven is checked, one for each way of building; the weekly run does the rest.
+
+`docs/known-misses/<script>.txt` lists what a script does not pass yet, one line for each check: `check | most misses allowed | reason`.
+A listed miss shows as a yellow warning on the pull request. It blocks when it gets worse than its number. An unlisted miss always blocks.
+
+Published fonts to compare with are fetched by `tools/get_trusted.py`. A font that is neither a system package nor on npm needs a line in `SOURCES` there.
+If one can't be fetched, its check does not run, and that blocks unless the script's file says `not run` in place of a number.
 
 ## Making the look-alike check block
 

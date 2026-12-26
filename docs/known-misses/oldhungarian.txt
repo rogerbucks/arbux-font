@@ -1,0 +1,3 @@
+# Old Hungarian: checks not passed yet. check | most misses allowed | reason
+reading | 472.7 | TO FIX: the letters face left to right. The published font and the direction of the script are right to left, so letters that are not symmetrical come out mirrored. The 18 per 1,000 in docs/overseas/historic-alphabets.md was measured against the published font's left-to-right forms. Listed 2026-12-26, when these checks began; more in docs/overseas/historic-alphabets.md. at 12, 16, 40px 436.4, 454.5, 472.7 (published fonts [47.6, 47.6, 47.6]); most often 𐳀>𐳚 3  𐳁>𐳞 3  𐳇>𐳎 3  𐳉>𐳊 3  𐳋>𐳐 3  𐳎>𐳔 3  𐳐>𐳄 3  𐳑>𐳄 3
+description | 194 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-alphabets.md. Regular 48: 𐲀 𐲁 𐲂 𐲃 𐲄 𐲅 𐲆 𐲇 𐲈 𐲉 𐲊 𐲌 and more

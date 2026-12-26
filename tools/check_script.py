@@ -32,9 +32,9 @@ def misses(check, code, out):
     if check == "signs":
         if "4 bold:" not in out:
             return None
-        got = [int(b) - int(a) for a, b in re.findall(r"^1 complete: (\d+) of (\d+)", out, re.M)]
-        got += [int(b) - int(a) for a, b in re.findall(r"^2 matching: (\d+) of (\d+)", out, re.M)]
-        return sum(got) + len(re.findall(r"\b[0-9A-F]{4,5}:\d+", "".join(re.findall(r"^3 room: (.*?);", out, re.M))))
+        left = lambda k: next((int(b) - int(a) for a, b, end in re.findall(rf"^{k}: ([0-9]+) of ([0-9]+)(.*)", out, re.M) if "PASS" not in end), 0)      # what the check itself passes does not count
+        room = re.search(r"^3 room: (?!PASS)(.*)", out, re.M)
+        return left("1 complete") + left("2 matching") + (max(1, len(re.findall(r"[0-9A-F]{4,5}:[0-9]+", room[1]))) if room else 0)
     if check in ("complete", "reading", "shape", "text") and "RESULT:" not in out or check == "zoom" and "with a fault" not in out or check == "description" and "RESULT:" not in out:
         return None
     if code == 0:
@@ -50,13 +50,35 @@ def misses(check, code, out):
     return sum(n(r"description: (\d+) differ")) if check == "description" else n(r"(\d+) with a fault")[0]
 
 
+def facts(check, out):
+    """What a check complained about, in one line for the list of known misses."""
+    some = lambda cs: " ".join(list(dict.fromkeys(cs))[:12]) + (" and more" if len(set(cs)) > 12 else ""); say = []
+    if check == "description":
+        for w, name in (("200", "Light"), ("400", "Regular"), ("800", "ExtraBold")):
+            for i, part in enumerate(re.findall(rf"^{w} .*?: (\d+) differ\n((?:  U[+].*\n)*)", out, re.M)):
+                say.append(f"{name}{' tiny text' if i else ''} {part[0]}: {some([chr(int(u, 16)) for u in re.findall(r'^  U[+]([0-9A-F]+)', part[1], re.M)])}")
+    elif check == "shape":
+        r = re.search(r"each trusted font against the rest (\[.*?\])", out); say.append(f"{some(re.findall(r'^  (\S+) [A-Z].*: ', out, re.M))} (published fonts: {r[1] if r else '?'})")
+    elif check == "text":
+        for kind, ex in re.findall(r"^  ([a-z][^:\n]+): (.*)", out.split("4 real text")[-1], re.M):
+            say.append(f"{kind}: {some(re.findall(r'(\S+) [(]', ex)[:6])}")
+    elif check == "reading":
+        r = re.search(r"^  Arbux 400\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*(.*)", out, re.M); m = re.search(r"FAIL (\[.*\])", out.replace("np.float64(", "").replace(")", ""))
+        say.append(f"at 12, 16, 40px {r[1]}, {r[2]}, {r[3]} (published fonts {m[1] if m else '?'}); most often {r[4]}")
+    elif check == "zoom":
+        say.append(some(re.findall(r"^\S+ (\S)  ", out, re.M)))
+    elif check == "signs":
+        say += [x[:220] for x in re.findall(r"^(?:1 complete|2 matching|3 room): (.*)", out, re.M) if "PASS" not in x]
+    return "; ".join(say)
+
+
 def known(script):
     """{check: (most misses allowed, reason)} from docs/known-misses/<script>.txt."""
     path = f"{KNOWN}/{script}.txt"; rows = {}
     for line in open(path, encoding="utf8") if os.path.exists(path) else ():
         if line.strip() and not line.startswith("#"):
             check, most, why = (x.strip() for x in line.split("|", 2))
-            if check not in WHAT or not why or why.startswith("TODO"):
+            if check not in WHAT or not why or "TODO" in why:
                 sys.exit(f"{path}: this line needs a check name, a number and a reason: {line.strip()}")
             rows[check] = (float("inf") if most == "not run" else float(most), why)
     return rows
@@ -77,11 +99,11 @@ def main():
     allowed = known(script); r = run(["build_script.py", script]); print(r.stdout[-400:])
     if r.returncode:
         print(r.stderr[-3000:]); print(f"::error title={script}::The font does not build"); return 1
-    jobs = commands(script); rows, new, logs = [], {}, {}
+    jobs = commands(script); rows, new, logs, full = [], {}, {}, {}
     with concurrent.futures.ThreadPoolExecutor(2) as pool:
         done = dict(zip(jobs, pool.map(run, jobs.values())))
     for check, r in done.items():
-        n = misses(check, r.returncode, r.stdout); logs[check] = r.stdout[-6000:] + (r.stderr[-2000:] if n is None else ""); most, why = allowed.get(check, (0, ""))
+        n = misses(check, r.returncode, r.stdout); full[check] = r.stdout; logs[check] = r.stdout[-6000:] + (r.stderr[-2000:] if n is None else ""); most, why = allowed.get(check, (0, ""))
         print(f"::group::{script}: {check}"); print(logs[check]); print("::endgroup::")
         found = "did not run" if n is None else f"{n:g} {WHAT[check]}"
         if n == 0:
@@ -102,7 +124,7 @@ def main():
     if "--list" in sys.argv and new:
         os.makedirs(KNOWN, exist_ok=True); path = f"{KNOWN}/{script}.txt"; keep = [f"{c} | {m:g} | {w}" for c, (m, w) in allowed.items() if c not in new]
         with open(path, "w", encoding="utf8") as f:
-            f.write(f"# {bs.NAMES.get(script, script.title())}: checks not passed yet. check | most misses allowed | reason\n" + "\n".join(keep + [f"{c} | {'not run' if n is None else f'{n:g}'} | TODO" for c, n in new.items()]) + "\n")
+            f.write(f"# {bs.NAMES.get(script, script.title())}: checks not passed yet. check | most misses allowed | reason\n" + "\n".join(keep + [f"{c} | {'not run' if n is None else f'{n:g}'} | TODO why. {facts(c, full[c])}" for c, n in new.items()]) + "\n")
     table = f"### {bs.NAMES.get(script, script.title())}\n| Check | Result | |\n|---|---|---|\n" + "".join(f"| {a} | {b} | {c} |\n" for a, b, c in rows)
     print(table)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

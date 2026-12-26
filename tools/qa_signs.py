@@ -48,7 +48,9 @@ def holes(path, n=220):
 
 
 def published(cfg):
-    faces = [q.Face(f) for f in cfg["trusted"]]; out = {}
+    faces = [q.Face(f) for f in cfg["trusted"] if os.path.exists(f)]; out = {}
+    if gone := [os.path.basename(f) for f in cfg["trusted"] if not os.path.exists(f)]:
+        print("not compared with, because the font is not here:", ", ".join(gone))
     for u in codes(cfg):
         for f in faces:
             g = f.hb.get_nominal_glyph(u)

@@ -49,7 +49,7 @@ def flank(k, x, foot=0.25, side=0.31):
     return k.pen(0.17, 1).c(0.24, 0.86, 0.29, 0.70, 0.14, 0.52).c(0.24, 0.36, 0.38, foot, 0.56, foot).c(0.68, foot, x - 0.12, foot + 0.01, x - 0.03, side - 0.01)
 
 
-def hang(k, x=0.19, foot=0.10):
+def hook(k, x=0.19, foot=0.10):
     """The stroke that hangs down at the left of sa and ma."""
     return k.pen(x, 1).c(x + 0.05, 0.82, x + 0.10, 0.68, x + 0.10, 0.46).c(x + 0.10, 0.30, x + 0.06, foot + 0.03, x - 0.05, foot)
 
@@ -162,7 +162,7 @@ def ee(k): return iri_(k) + shift(k, m_ee(k), 0.90), dict(free=1, xs=1.18, bx=0.
 
 # ---------------------------------------------------------------- consonants
 @letter(0xA38)
-def sa(k): return [hang(k), to(k, (0.29, 0.47), (0.90, 0.47)), k.stem(0.90)], dict(xs=0.90, cx=0.55)
+def sa(k): return [hook(k), to(k, (0.29, 0.47), (0.90, 0.47)), k.stem(0.90)], dict(xs=0.90, cx=0.55)
 
 
 @letter(0xA39)
@@ -277,7 +277,7 @@ def bha(k): return [k.pen(0.88, 1).c(0.88, 0.74, 0.70, 0.35, 0.42, 0.35).c(0.26,
 
 
 @letter(0xA2E)
-def ma(k): return [hang(k), to(k, (0.29, 0.47), (0.90, 0.47)), k.stem(0.90)], dict(gap=(0.19, 0.90), xs=0.90, cx=0.55)
+def ma(k): return [hook(k), to(k, (0.29, 0.47), (0.90, 0.47)), k.stem(0.90)], dict(gap=(0.19, 0.90), xs=0.90, cx=0.55)
 
 
 @letter(0xA2F)
