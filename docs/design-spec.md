@@ -74,7 +74,9 @@ the everyday file, such as a Greek letter. The Hangul fillers are not covered, b
 ✅ **Roger, 2026-12-26:** a font of its own for dyslexic readers, children and schools, because many apps don't offer the switches above.
 It covers small print too, with letters that are not joined and roomier spacing.
 
-- 💡 **Claude:** it is Arbux Sans with `ss01` and `ss02` always on, made from the finished Sans by `tools/build_easy.py`. A change to Sans reaches it by itself.
+- 💡 **Claude:** it is Arbux Sans with `ss01` and `ss02` always on and a small tail on the a, made from the finished Sans by `tools/build_easy.py`. A change to Sans reaches it by itself.
+- 💡 **Claude, 2026-12-26:** the simple a ends in the same small tail as its d. Without it, a and o differ very little in bold and in small print.
+  Roger can still choose the plain a: take `easy` out of `tools/build_easy.py`. `ss02` in Sans keeps the plain a.
 - 💡 **Claude:** each letter gets 3% of the text size more room, at every size, and a word space 19%. The gap between words is then three times the gap between
   letters (it is 2.4 times in Sans). Text runs about 12% wider. Sans is already spaced more widely than dyslexia guides ask for, so the extra goes
   mostly to the word spaces. No reader has tested the amounts yet.

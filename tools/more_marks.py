@@ -396,7 +396,7 @@ def bases():
     for n, (u, _) in G.items():
         if n in MARKS:
             continue
-        if u is None and n.endswith((".ss01", ".ss02")) or u is not None and unicodedata.category(chr(u)) in ("Lu", "Ll", "Lo") or u == 0x25CC or n in NOTES:
+        if u is None and n.endswith((".ss01", ".ss02", ".easy")) or u is not None and unicodedata.category(chr(u)) in ("Lu", "Ll", "Lo") or u == 0x25CC or n in NOTES:
             out.append(n)
     return out
 

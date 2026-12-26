@@ -2,7 +2,8 @@
 
 It is made from the finished Arbux Sans, so it always has the same drawings, weights and sizes. Three things differ:
 
-  Shapes    b d p q are not mirror images (the ss01 letters) and a is the simple one that children learn to write (ss02).
+  Shapes    b d p q are not mirror images (the ss01 letters) and a is the simple one that children learn to write, with a small
+            tail so that it is never taken for o ("easy" in features.py).
             They are the ordinary letters of this font, so they show in every app, also where font settings can't be reached.
   Spacing   LETTER and WORD below. A gap between words is about three times the gap between letters.
   Contents  the first character set of webfonts.py: Latin, modern Greek and Cyrillic, and common symbols. The phonetic letters
@@ -30,7 +31,7 @@ OWN_SPACES = {n for n, (u, _) in features.SPACES.items() if u not in (0x2007, 0x
 
 def pick_shapes(font):
     """Characters show their easy form, and only the first character set stays."""
-    easy = {**features.SETS["ss01"], **features.SETS["ss02"]}
+    easy = {**features.SETS["ss01"], **features.SETS["ss02"], **features.SETS["easy"]}
     for t in font["cmap"].tables:
         if t.isUnicode():
             t.cmap.update({u: easy[g] for u, g in t.cmap.items() if g in easy})

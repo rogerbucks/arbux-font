@@ -20,7 +20,7 @@ import features
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 
 # The tiny pixel font keeps the first character set: the later, wider Unicode coverage is too detailed for 5 pixels
-G = {n: g for n, g in _glyphs.G.items() if n.split(".")[0] not in NEW}
+G = {n: g for n, g in _glyphs.G.items() if n.split(".")[0] not in NEW and not n.endswith(".easy")}
 GLYPH_ORDER = [n for n in _glyphs.GLYPH_ORDER if n in G or n not in _glyphs.G]
 
 PX = 125                 # font units per pixel (UPM 1000 = 8 px)
