@@ -73,8 +73,8 @@ def part(woff2, name):
 
 
 def parts(woff2):
-    """The group files that go with an everyday web file, as (group, path)."""
-    return [(name, part(woff2, name)) for name in PARTS if not ("-Italic" in woff2 and name in UPRIGHT_ONLY)]
+    """The group files that go with an everyday web file, as (group, path). Easy Read has the first character set only."""
+    return [(name, part(woff2, name)) for name in (FIRST[1:] if "EasyRead" in woff2 else PARTS) if not ("-Italic" in woff2 and name in UPRIGHT_ONLY)]
 
 
 def split(font):
@@ -129,9 +129,11 @@ def css(path, font):
     a, b = "/* groups:start (written by tools/webfonts.py) */\n", "/* groups:end */"
     groups = split(font)
     faces = []
-    for fam, style, name in product(("Sans", "Mono"), ("normal", "italic"), PARTS):
+    for fam, style, name in product(("Sans", "Mono", "Easy Read"), ("normal", "italic"), PARTS):
+        if fam == "Easy Read" and name not in FIRST:
+            continue
         lean = "-Italic" if style == "italic" and name not in UPRIGHT_ONLY else ""
-        file = part(f"Arbux{fam}{lean}[opsz,wght].woff2", name)
+        file = part(f"Arbux{fam.replace(' ', '')}{lean}[opsz,wght].woff2", name)
         faces.append(f"@font-face {{\n  font-family: 'Arbux {fam}';\n  src: url('../fonts/variable/{file}') format('woff2-variations');\n"
                      f"  font-weight: 200 800;\n  font-style: {style};\n  font-display: swap;\n  unicode-range: {unicode_range(groups[name])};\n}}\n")
     from build_colour import web_codes

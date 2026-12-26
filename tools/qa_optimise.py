@@ -20,11 +20,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # These are the everyday files: Latin letters, figures, punctuation and the usual accents. Lowered 2026-12-24 (from 199, 234, 252
 # and 292) when common symbols, Greek and Cyrillic got files of their own.
 LIMIT_KB = {"ArbuxSans[opsz,wght]": 119, "ArbuxSans-Italic[opsz,wght]": 143,
-            "ArbuxMono[opsz,wght]": 158, "ArbuxMono-Italic[opsz,wght]": 193}
-# The files a page fetches only when it uses their characters (GROUPS in tools/webfonts.py): Sans, Sans Italic, Mono, Mono Italic.
+            "ArbuxMono[opsz,wght]": 158, "ArbuxMono-Italic[opsz,wght]": 193,
+            "ArbuxEasyRead[opsz,wght]": 119, "ArbuxEasyRead-Italic[opsz,wght]": 143}          # as for Sans, which it is made from
+# The files a page fetches only when it uses their characters (GROUPS in tools/webfonts.py): Sans, Sans Italic, Mono, Mono Italic, and Easy Read
+# and its italic for the groups that it has.
 PART_LIMIT_KB = {"Music": (45, 48, 46, 50), "Tiles": (14, 14, 16, 16), "Chess": (15, 15, 15, 16), "Computers": (39, 40, 41, 41), "Counting": (12, 13, 13, 14),
                  "Alchemy": (68, 80, 80, 93), "FullWidth": (44, 50, 43, 49),
-                 "Symbols": (62, 70, 72, 80), "Greek": (36, 42, 35, 42), "Cyrillic": (56, 64, 60, 72),
+                 "Symbols": (62, 70, 72, 80, 62, 70), "Greek": (36, 42, 35, 42, 36, 42), "Cyrillic": (56, 64, 60, 72, 56, 64),
                  "MoreSymbols": (840, 960, 905, 1015), "MoreLetters": (525, 610, 650, 770)}
 MAX_REPEATED = 0.10      # share of stored outline pieces that are copies of another one
 MAX_POINTS = 35         # outline points stored per everyday character (flat bold ends need two more per end than round ones)
@@ -132,6 +134,8 @@ def farthest(p, q):
 def compare(before, after, step):
     """(largest shape difference, its glyph, advance differences, shaping differences)"""
     names = TTFont(before).getGlyphOrder()
+    same = {n: i for i, n in enumerate(TTFont(after).getGlyphOrder())}      # slimming may add glyphs that others share
+    here = {n: i for i, n in enumerate(names)}; back = {i: here.get(n, n) for n, i in same.items()}
     a, b = hb_font(before), hb_font(after)
     chars = sorted(a.face.unicodes)
     if chars != sorted(b.face.unicodes):
@@ -143,20 +147,20 @@ def compare(before, after, step):
         for f in (a, b):
             f.set_variations({"wght": w, "opsz": o})
         for gid, name in enumerate(names):
-            adv += a.get_glyph_h_advance(gid) != b.get_glyph_h_advance(gid)
+            adv += a.get_glyph_h_advance(gid) != b.get_glyph_h_advance(same[name])
             if gid % step:
                 continue
-            p, q = outline(a, gid), outline(b, gid)
+            p, q = outline(a, gid), outline(b, same[name])
             if (p is None) != (q is None):
                 worst = (float("inf"), name)
             elif p is not None:
                 worst = max(worst, (max(farthest(p, q), farthest(q, p)), f"{name} at wght {w}, opsz {o}"))
         for i, text in enumerate(texts):
             runs = []
-            for f in (a, b):
+            for f, order in ((a, range(len(names))), (b, back)):
                 buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties()
                 hb.shape(f, buf, {t: i % 2 == 0 for t in ("liga", "dlig", "frac", "ss01", "ss02", "ss03", "tnum", "sups", "case")})
-                runs.append([(g.codepoint, g.cluster, p.x_advance, p.x_offset, p.y_offset)
+                runs.append([(order[g.codepoint], g.cluster, p.x_advance, p.x_offset, p.y_offset)
                              for g, p in zip(buf.glyph_infos, buf.glyph_positions)])
             shaped += runs[0] != runs[1]
     return worst[0], worst[1], adv, shaped
