@@ -17,6 +17,8 @@ ABOUT = "Duployan is a shorthand: letters are dots, lines, arcs and circles, and
 _l, _words = samples(FORMS, skip=(0x1BC9E,))
 QA = dict(code="Dupl", codes='1BC00-1BC6A 1BC70-1BC7C 1BC80-1BC88 1BC90-1BC99 1BC9C-1BC9F', scale=(0, 700), ocr=None, letters=_l, words=_words, ref=_l[2], trusted=["npm/noto-sans-duployan"], pointed=_words)
 
+LETTERS, SIDES, _seats = (globals()[k] for k in ("LETTERS", "SIDES", "anchors"))      # made by sign_script
+
 # Joining. Directions are in degrees, anticlockwise from "to the right". sense: +1 turns anticlockwise, -1 clockwise, 0 a straight line; +2 and -2: a circle; +3 and -3: a hook.
 WAYS = (0, 45, 60, 90, 120, 180, 225, 240, 270, 300)
 RINGS = {0x1BC41: (17, 78, 17), 0x1BC42: (17, 78, 17), 0x1BC43: (22, 73, 22), 0x1BC44: (27, 68, 27), 0x1BC45: (33, 62, 33), 0x1BC56: (27, 68, 27), 0x1BC5A: (30, 65, 30), 0x1BC5B: (29, 66, 29),
@@ -149,7 +151,6 @@ def _features(rules):
 
 
 FEATURES = _features(_build())
-_seats = anchors
 
 
 def anchors(name, P, st, given):
