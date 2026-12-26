@@ -215,7 +215,7 @@ _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3),
 _words = " ".join(w for w in _words.split() if w[0] not in "\u1b3d\u1b43" and "\u1b5f\u1b44" not in w)      # a sign needs a letter
 _v = [chr(u) for u in MARKS_ if u < 0x1B60]; _p = ["\u1b44" + chr(u) for u in SUBS]
 _words += " " + " ".join(_c[i] + _p[(i + j) % len(_p)] + _c[(i * 5 + j) % len(_c)] for i in range(len(_c)) for j in (3, 14, 25, 36)) + " " + " ".join(_c[i] + _v[(i + j) % len(_v)] + _c[(i * 7 + j) % len(_c)] for i in range(len(_c)) for j in (0, 4, 8))
-QA = dict(
+QA = dict(pad=64,
     code="Bali", ocr=None, letters=[c for c in _l if c not in "\u1b04\u1b35\u1b3b\u1b3d\u1b3e\u1b3f\u1b40\u1b41\u1b43\u1b44"], words=_words, ref="\u1b13", marks=_v, joined=False, bases=_c,
     trusted=["npm/noto-sans-balinese", "npm/noto-serif-balinese"], pointed=_words, under=1, as_published=True, room=(-1500, 1700))
 ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ᬉᬊᬾᬿᭀᭁ᭢", "where two strokes meet": "ᬨᬻ᭝ᬺᬍᬘ"}      # looked at zoomed in (qa_zoom.py)

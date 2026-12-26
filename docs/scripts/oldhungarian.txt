@@ -4,7 +4,7 @@ The plain words say how each character is built. Loops, height, depth and parts 
 tools/qa_describe.py checks a font against this file.
 
 HOW TO READ IT
-Old Hungarian runs from right to left. The strokes are straight and the bars slope down to the right, as they were cut into wood. Capitals and small letters have the same shape; the small ones are smaller. Six signs are numbers.
+Old Hungarian runs from right to left. The strokes are straight and the bars slope down to the left, as they were cut into wood. Capitals and small letters have the same shape; the small ones are smaller. Six signs are numbers.
 In the published font the capitals drop below the line. In Arbux they stand on it, like Latin capitals, so both are allowed here.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
 "?" after a loop means it is optional: styles differ. A slash means either is right.
@@ -12,54 +12,54 @@ Height: normal, tall (rises above the other letters) or small (a mark; its loops
 
 CHARACTERS
 code | character | where | loops | height | below | parts | description
-U+10C80 | 𐲀 | letter | top middle | tall | yes | 1 | a stem with a narrow pointed flag at its top right
-U+10C81 | 𐲁 | letter | middle/top middle | tall | yes | 1 | a stem with a pointed triangle at its top right
+U+10C80 | 𐲀 | letter | top middle | tall | yes | 1 | a stem with a narrow pointed flag at its top left
+U+10C81 | 𐲁 | letter | middle/top middle | tall | yes | 1 | a stem with a pointed triangle at its top left
 U+10C82 | 𐲂 | letter | none | tall | yes | 1 | like Latin X
 U+10C83 | 𐲃 | letter | middle middle | tall | yes | 1 | a pointed ring with four bent legs, like a beetle
 U+10C84 | 𐲄 | letter | none | tall | yes | 1 | an arrow that points up
 U+10C85 | 𐲅 | letter | none | tall | yes | 1 | an arrow that points up and down
-U+10C86 | 𐲆 | letter | middle middle | tall | yes | 1 | two stems joined by two bars that slope down to the right
-U+10C87 | 𐲇 | letter | none | tall | yes | 1 | a stem crossed at its middle by a bar that slopes down to the right
+U+10C86 | 𐲆 | letter | middle middle | tall | yes | 1 | two stems joined by two bars that slope down to the left
+U+10C87 | 𐲇 | letter | none | tall | yes | 1 | a stem crossed at its middle by a bar that slopes down to the left
 U+10C88 | 𐲈 | letter | none | tall | yes | 1 | like Latin X with a sloping bar through its middle
-U+10C89 | 𐲉 | letter | none | tall | yes | 1 | like Latin C whose two ends are crossed by short bars
+U+10C89 | 𐲉 | letter | none | tall | yes | 1 | like Latin C turned round, whose two ends are crossed by short bars
 U+10C8A | 𐲊 | letter | middle middle | tall | yes | 1 | two bows that cross near the top and the foot
-U+10C8B | 𐲋 | letter | none | tall | yes | 1 | like Latin C whose two ends turn sharply outwards to the left
+U+10C8B | 𐲋 | letter | none | tall | yes | 1 | like Latin C turned round, whose two ends turn sharply outwards to the right
 U+10C8C | 𐲌 | letter | top middle, middle left/middle, middle middle/right, bottom middle | tall | yes | 1 | a pointed ring with a cross like Latin X inside
-U+10C8D | 𐲍 | letter | none | tall | yes | 1 | like a tent, with a third leg from its left side
-U+10C8E | 𐲎 | letter | none | tall | yes | 1 | a stem crossed by two bars that slope down to the right
+U+10C8D | 𐲍 | letter | none | tall | yes | 1 | like a tent, with a third leg from its right side
+U+10C8E | 𐲎 | letter | none | tall | yes | 1 | a stem crossed by two bars that slope down to the left
 U+10C8F | 𐲏 | letter | middle middle | tall | yes | 1 | two angles that cross twice, with a diamond between them
-U+10C90 | 𐲐 | letter | none | tall | yes | 1 | a stem crossed near the top by a bar that slopes down to the right
-U+10C91 | 𐲑 | letter | none | tall | yes | 1 | like Latin T whose bar slopes down to the right
-U+10C92 | 𐲒 | letter | none | tall | yes | 1 | a stem with a short arm that falls from its top to the right
+U+10C90 | 𐲐 | letter | none | tall | yes | 1 | a stem crossed near the top by a bar that slopes down to the left
+U+10C91 | 𐲑 | letter | none | tall | yes | 1 | like Latin T whose bar slopes down to the left
+U+10C92 | 𐲒 | letter | none | tall | yes | 1 | a stem with a short arm that falls from its top to the left
 U+10C93 | 𐲓 | letter | middle middle | tall | yes | 1 | a tall diamond
-U+10C94 | 𐲔 | letter | none | tall | yes | 1 | a stem with an arm that falls to the right from its top and one that rises to the left from its foot
+U+10C94 | 𐲔 | letter | none | tall | yes | 1 | a stem with an arm that falls to the left from its top and one that rises to the right from its foot
 U+10C95 | 𐲕 | letter | none | tall | yes | 1 | like Latin X with a short bent end at every tip
 U+10C96 | 𐲖 | letter | none | tall | yes | 1 | like a tent with four legs
-U+10C97 | 𐲗 | letter | middle/top left/middle, bottom/middle middle/right | tall | yes | 1 | a pointed ring with a bar inside that slopes down to the right
-U+10C98 | 𐲘 | letter | top middle/right, bottom middle/right | tall | yes | 1 | like Latin B with two pointed bowls
-U+10C99 | 𐲙 | letter | none | tall | yes | 1 | a bow, like Latin C
-U+10C9A | 𐲚 | letter | middle middle | tall | yes | 1 | like Latin D turned round
-U+10C9B | 𐲛 | letter | none | tall | yes | 1 | a bow whose two ends turn back to the right
-U+10C9C | 𐲜 | letter | none | tall | yes | 1 | a bow whose foot turns up to the right and then back in
-U+10C9D | 𐲝 | letter | none | tall | yes | 1 | a zigzag like a sharp letter S
-U+10C9E | 𐲞 | letter | none | tall | yes | 1 | an angle that points right, beside a stem, like Latin K turned round
-U+10C9F | 𐲟 | letter | none | tall | yes | 1 | a bow whose foot turns up to the right and then back in, crossed by two short bars
-U+10CA0 | 𐲠 | letter | none | tall | yes | 1 | a stem with three arms that slope down to the right
+U+10C97 | 𐲗 | letter | middle/top left/middle, bottom/middle middle/right | tall | yes | 1 | a pointed ring with a bar inside that slopes down to the left
+U+10C98 | 𐲘 | letter | top middle/right, bottom middle/right | tall | yes | 1 | like Latin B turned round, with two pointed bowls
+U+10C99 | 𐲙 | letter | none | tall | yes | 1 | a bow, like Latin C turned round
+U+10C9A | 𐲚 | letter | middle middle | tall | yes | 1 | like Latin D
+U+10C9B | 𐲛 | letter | none | tall | yes | 1 | a bow whose two ends turn back to the left
+U+10C9C | 𐲜 | letter | none | tall | yes | 1 | a bow whose foot turns up to the left and then back in
+U+10C9D | 𐲝 | letter | none | tall | yes | 1 | a zigzag like a sharp letter S turned round
+U+10C9E | 𐲞 | letter | none | tall | yes | 1 | an angle that points left, beside a stem, like Latin K
+U+10C9F | 𐲟 | letter | none | tall | yes | 1 | a bow whose foot turns up to the left and then back in, crossed by two short bars
+U+10CA0 | 𐲠 | letter | none | tall | yes | 1 | a stem with three arms that slope down to the left
 U+10CA1 | 𐲡 | letter | middle middle | tall | yes | 1 | a pointed ring with a roof and four short legs, like a beetle
-U+10CA2 | 𐲢 | letter | none | tall | yes | 1 | like Latin H whose bar slopes down to the right
-U+10CA3 | 𐲣 | letter | none | normal | no | 1 | a short bar that slopes down to the right, at middle height
+U+10CA2 | 𐲢 | letter | none | tall | yes | 1 | like Latin H whose bar slopes down to the left
+U+10CA3 | 𐲣 | letter | none | normal | no | 1 | a short bar that slopes down to the left, at middle height
 U+10CA4 | 𐲤 | letter | none | tall | yes | 1 | like a tent, Latin V turned over
 U+10CA5 | 𐲥 | letter | none | tall | yes | 1 | a plain stem
-U+10CA6 | 𐲦 | letter | none | tall | yes | 1 | a stem with an arm that rises to the right from its middle
+U+10CA6 | 𐲦 | letter | none | tall | yes | 1 | a stem with an arm that rises to the left from its middle
 U+10CA7 | 𐲧 | letter | none | tall | yes | 1 | a stem with two arms that rise and bend down again at their ends
 U+10CA8 | 𐲨 | letter | none | tall | yes | 1 | like Latin X with a short bar at its top and one at its foot
-U+10CA9 | 𐲩 | letter | none | tall | yes | 1 | like Latin X with a short bar at each of its left ends
+U+10CA9 | 𐲩 | letter | none | tall | yes | 1 | like Latin X with a short bar at each of its right ends
 U+10CAA | 𐲪 | letter | middle middle | tall | yes | 1 | a tall box whose top and foot are bent inwards
 U+10CAB | 𐲫 | letter | middle right, middle left | tall | yes | 1 | two stems with a cross like Latin X between them
 U+10CAC | 𐲬 | letter | middle middle | tall | yes | 1 | a pointed ring with four straight legs
-U+10CAD | 𐲭 | letter | none | tall | yes | 1 | like Latin N whose left stem is short at the top and right stem short at the foot
+U+10CAD | 𐲭 | letter | none | tall | yes | 1 | like Latin N turned round, whose right stem is short at the top and left stem short at the foot
 U+10CAE | 𐲮 | letter | none | tall | yes | 1 | like Latin M
-U+10CAF | 𐲯 | letter | middle/top middle, bottom/middle middle | tall | yes | 1 | two stems joined by three bars that slope down to the right
+U+10CAF | 𐲯 | letter | middle/top middle, bottom/middle middle | tall | yes | 1 | two stems joined by three bars that slope down to the left
 U+10CB0 | 𐲰 | letter | none | tall | yes | 1 | a stem with two arms that rise from its middle
 U+10CB1 | 𐲱 | letter | none | tall | yes | 1 | a stem with three pairs of arms that rise and bend down again at their ends, like a fir tree
 U+10CB2 | 𐲲 | letter | middle left/middle, middle middle/right | tall | yes | 1 | a pointed ring with an upright inside

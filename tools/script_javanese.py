@@ -76,7 +76,7 @@ A9C8 / G A .01 .94 .22 .06 M .09 .94 R .75 .06 .08 L .22 .06 / a comma: a slanti
 A9C9 / G A .01 .94 .22 .06 M .09 .94 L .75 .06 M .51 .94 R 1.16 .06 .08 L .22 .06 / a full stop: two slanting strokes on one foot
 A9CA / G M .08 .94 L .08 -1.25 C .08 -1.38 .14 -1.45 .27 -1.45 / a stroke that opens text: an upright that runs far below the line and ends in a foot
 A9CB / G M .08 .94 L .08 -1.25 C .08 -1.38 .14 -1.45 .27 -1.45 M .43 .94 L .43 -1.25 C .43 -1.38 .49 -1.45 .62 -1.45 / a stroke that opens a new text: two uprights that run far below the line, each with a foot
-A9CC / G M .22 .94 L .22 -1.25 C .22 -1.38 .28 -1.45 .42 -1.45 M .33 1.78 C .21 1.81 .09 1.78 .09 1.67 C .09 1.52 .34 1.56 .34 1.40 C .34 1.31 .25 1.25 .15 1.19 / a mark that opens a letter to an older person: an upright that runs far below the line, with a small wave above it
+A9CC / G M .22 .94 L .22 -1.25 C .22 -1.38 .28 -1.45 .42 -1.45 M .37 1.72 C .25 1.75 .13 1.72 .13 1.61 C .13 1.46 .41 1.50 .41 1.34 C .41 1.25 .32 1.19 .22 1.13 / a mark that opens a letter to an older person: an upright that runs far below the line, with a small wave above it
 A9CD / G M .02 1.62 C .14 1.62 .21 1.55 .21 1.38 L .21 -.75 M .12 -1.60 C .24 -1.63 .35 -1.60 .35 -1.49 C .35 -1.35 .11 -1.38 .11 -1.22 C .11 -1.13 .20 -1.08 .29 -1.02 / a mark that opens a letter to a younger person: a tall upright with a hook at its top and a small wave below it
 A9CF / G A .24 .94 .45 .06 M .62 .93 R .08 .93 .08 L .45 .06 / the sign that repeats a word: like a mirrored digit 7
 A9D0 / G O .45 .50 .38 .44 / the digit 0: a ring
@@ -266,7 +266,7 @@ _l = [chr(u) for u in FORMS]; _c = [chr(u) for u in range(0xA98F, 0xA9B3)]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _p = ["\ua9c0" + chr(u) for u in SUBS]
 _words += " " + " ".join(_c[i] + _p[(i + j) % len(_p)] + _c[(i * 5 + j) % len(_c)] for i in range(len(_c)) for j in (3, 14, 25, 36)) + " " + " ".join(_c[i] + _m[(i + j) % len(_m)] + _c[(i * 7 + j) % len(_c)] for i in range(len(_c)) for j in (0, 4, 8))
-QA = dict(
+QA = dict(pad=64,
     code="Java", ocr=None, letters=[c for c in _l if c not in "\ua983\ua9b4\ua9b5\ua9ba\ua9bb\ua9bf\ua9c0"], words=_words, ref="\ua98f", marks=_m, joined=False, bases=_c,
     trusted=["npm/noto-sans-javanese", "noto/NotoSansJavanese-Regular.ttf"], pointed=_words, under=1, as_published=True, room=(-1500, 1700))
 ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ꦗꦘꦴ", "where two strokes meet": "꧁꧂꧇ꦁ"}      # looked at zoomed in (qa_zoom.py)

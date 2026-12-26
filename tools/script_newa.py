@@ -46,7 +46,7 @@ FORMS, NOTES = table("""
 11424 / G W .85 M .00 .95 L 1.14 .95 E J .00 .95 1.14 .95 M .62 .95 C .62 .78 .18 .82 .18 .65 C .18 .51 .38 .53 .63 .55 C .86 .56 .93 .44 .93 .23 L .93 .00 M .62 .54 L .62 .00 M .62 .23 C .46 .28 .23 .25 .20 .15 D .24 .14 1.5-4 / a double curve into an arch at the right, with the letter na small below
 11425 / G M .00 .95 L .92 .95 E J .00 .95 .92 .95 M .22 .95 C .26 .65 .13 .62 .13 .42 C .13 .28 .22 .22 .37 .22 C .52 .22 .63 .27 .71 .35 M .71 .95 L .71 .00 / a wavy bowl tied to a stem at the right
 11426 / G M .00 .95 L 1.01 .95 E J .00 .95 1.01 .95 M .52 .95 C .52 .69 .38 .62 .15 .61 L .60 .02 M .54 .43 C .53 .34 .48 .31 .43 .25 O .68 .43 .15 .15 / a curve to a point at the left, a slanting stroke down to the right, and a ring at its right
-11427 / G M .00 .95 L .92 .95 E J .00 .95 .92 .95 M .72 .95 L .72 .00 M .72 .67 C .35 .77 .15 .65 .15 .45 C .15 .28 .25 .22 .40 .22 C .54 .22 .65 .26 .72 .32 / a stem with a round bowl at the left
+11427 / G M .00 .95 L .92 .95 E J .00 .95 .92 .95 M .72 .95 L .72 .00 M .72 .67 C .35 .77 .08 .65 .08 .45 C .08 .26 .20 .20 .36 .20 C .52 .20 .65 .26 .72 .32 / a stem with a round bowl at the left
 11428 / G M .00 .95 L .88 .95 E J .00 .95 .88 .95 M .52 .03 L .12 .60 C .32 .65 .31 .92 .53 .92 C .65 .92 .71 .85 .71 .76 C .71 .65 .68 .58 .63 .53 / a point at the left with a long slanting stroke down to the right, and a hook under the line
 11429 / G M .00 .95 L .96 .95 E J .00 .95 .96 .95 M .24 .95 L .24 .42 D .17 .33 2.1-6 M .13 .35 C .15 .42 .23 .45 .32 .45 C .50 .45 .65 .40 .75 .32 M .75 .95 L .75 .00 / two stems tied by an arm, the left one short with a blob at its foot
 1142A / G W .85 M .00 .95 L 1.39 .95 E J .00 .95 1.39 .95 M .44 .95 C .44 .77 .13 .77 .13 .62 C .13 .49 .27 .49 .46 .51 C .69 .53 .85 .56 .98 .56 C 1.14 .56 1.19 .44 1.19 .27 L 1.19 .00 M .85 .95 L .85 .00 M .42 .50 L .42 .23 D .38 .16 1.4-4 M .37 .21 C .54 .28 .73 .25 .85 .15 / a double curve into an arch at the right, with the letter ma small below
@@ -54,7 +54,7 @@ FORMS, NOTES = table("""
 1142C / G M .00 .95 L .88 .95 E J .00 .95 .88 .95 M .67 .95 L .67 .00 M .08 .56 C .19 .52 .27 .52 .35 .56 C .46 .61 .58 .62 .67 .58 / a stem with a wavy arm to the left
 1142D / G W .9 M .00 .95 L 1.12 .95 E J .00 .95 1.12 .95 M .62 .95 C .62 .78 .18 .82 .18 .65 C .18 .51 .38 .53 .62 .55 C .85 .56 .92 .44 .92 .23 L .92 .00 M .58 .54 L .58 .00 M .13 .27 C .23 .22 .29 .24 .35 .27 C .45 .31 .52 .30 .58 .28 / a double curve into an arch at the right, with the letter ra small below
 1142E / G M .00 .95 L 1.09 .95 E J .00 .95 1.09 .95 M .89 .95 L .89 .00 M .45 .03 C .35 .19 .12 .35 .12 .54 C .12 .65 .20 .71 .31 .71 C .45 .71 .52 .62 .52 .50 C .52 .65 .63 .71 .72 .71 C .78 .71 .85 .69 .89 .66 / two small arches tied to a stem at the right, the left one ending in a slanting stroke
-1142F / G W .8 M .00 .95 L 1.19 .95 E J .00 .95 1.19 .95 M .62 .95 C .62 .78 .15 .82 .15 .64 C .15 .51 .38 .52 .62 .55 C .88 .57 .98 .45 .98 .27 L .98 .00 M .62 .54 L .62 .00 M .26 .02 C .19 .10 .12 .15 .12 .23 C .12 .29 .17 .32 .23 .32 C .32 .32 .37 .27 .37 .18 C .37 .28 .43 .32 .51 .32 C .55 .32 .58 .32 .62 .30 / a double curve into an arch at the right, with the letter la small below
+1142F / G W .8 M .00 .95 L 1.19 .95 E J .00 .95 1.19 .95 M .62 .95 C .62 .78 .09 .82 .09 .63 C .09 .50 .35 .51 .62 .55 C .90 .58 1.03 .45 1.03 .27 L 1.03 .00 M .62 .54 L .62 .00 M .20 .01 C .13 .09 .06 .14 .06 .22 C .06 .29 .11 .33 .19 .33 C .29 .33 .34 .27 .34 .18 C .34 .29 .41 .33 .50 .33 C .55 .33 .58 .32 .62 .30 / a double curve into an arch at the right, with the letter la small below
 11430 / G M .00 .95 L .98 .95 E J .00 .95 .98 .95 M .77 .95 L .77 .00 M .77 .73 C .46 .78 .15 .67 .15 .45 C .15 .32 .23 .26 .34 .26 C .48 .26 .50 .40 .61 .40 C .67 .40 .72 .37 .77 .34 / a stem with a bowl at the left whose foot waves up to the stem
 11431 / G M .82 1.00 L .82 .00 M .05 .97 C .15 .81 .42 .73 .42 .58 C .42 .48 .37 .43 .28 .43 C .20 .43 .14 .48 .14 .56 C .14 .73 .42 .81 .51 .95 C .54 .77 .65 .58 .82 .48 / a loop open at the top, then an arm down to a stem at the right, without the line
 11432 / G M .00 .95 L .92 .95 E J .00 .95 .92 .95 M .22 .95 C .26 .69 .13 .62 .13 .42 C .13 .28 .22 .22 .37 .22 C .50 .22 .62 .26 .71 .34 M .21 .78 L .71 .42 M .71 .95 L .71 .00 / a wavy bowl tied to a stem at the right, with a slanting stroke across it
@@ -86,7 +86,7 @@ FORMS, NOTES = table("""
 11458 / G M .02 .76 L .72 1.01 M .28 .85 C .42 .62 .15 .50 .15 .25 C .15 .10 .23 .05 .37 .05 C .55 .05 .69 .19 .82 .40 / the digit 8: a leaning bar with a curve below it that ends in a bowl open at the right
 11459 / G M .18 1.02 C .50 .91 .62 .81 .62 .64 C .62 .52 .55 .47 .46 .47 C .32 .47 .28 .58 .30 .72 C .13 .72 .06 .62 .06 .52 C .06 .27 .27 .10 .63 -.05 / the digit 9: a curl at the middle with a tail down to the right
 1145A / G M .05 .59 C .12 .42 .22 .28 .36 .20 M .05 .22 C .12 .05 .22 -.08 .36 -.17 / a double comma: two short strokes that lean down to the right, one above the other
-1145B / G D .42 .20 2-6 M .46 .13 C .32 .04 .06 .10 .06 .41 C .06 .59 .17 .70 .34 .70 C .62 .70 .65 .23 .86 .23 C 1.04 .23 1.02 .56 1.23 .56 C 1.40 .56 1.40 .27 1.57 .27 C 1.73 .27 1.73 .45 1.88 .45 C 1.98 .45 2.02 .41 2.09 .34 / a sign for a name to add: a curl with a blob that runs into a long wave
+1145B / G D .42 .20 2-6 M .46 .13 C .32 .04 .06 .10 .06 .41 C .06 .59 .17 .70 .34 .70 C .62 .70 .67 .20 .88 .20 C 1.06 .20 1.05 .56 1.26 .56 C 1.43 .56 1.44 .24 1.62 .24 C 1.78 .24 1.82 .40 1.99 .47 / a sign for a name to add: a curl with a blob that runs into a long wave
 1145D / G M -2.10 .98 L -1.76 .60 L -1.42 .98 M -2.10 .02 L -1.76 .40 L -1.42 .02 D -1.76 .98 1.4-3 D -1.76 .02 1.4-3 / a sign to add words: two angles that meet tip to tip, with a dot in each
 1145F / G M .13 .98 C .00 .73 .06 .44 .42 .44 C .65 .44 .77 .54 .84 .68 D .43 .74 1.7-4 M .32 .44 L .32 .02 M .32 .07 C .38 .15 .46 .19 .55 .19 C .69 .19 .81 .08 .95 .02 / a letter for the Vedic nasal: a bowl with a dot inside, on a stem with a wave at the foot
 11460 / G M .02 .95 L .82 .95 M .02 .05 L .85 .05 M .11 .95 L .76 .05 M .73 .95 L .11 .05 / the breath before ka: an hourglass shape
@@ -125,7 +125,7 @@ METRICS = (1410, -620)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0x1140E, 0x11435)]; _words += " " + " ".join(l + m for l in _c for m in (*_m, "\U00011435", "\U00011436", "\U00011437", "\U00011440", "\U00011441", "\U00011445"))
-QA = dict(
+QA = dict(pad=48,
     code="Newa", ocr=None, letters=[c for c in _l if c not in "𑐵𑐶𑐷𑑀𑑁𑑅"], words=_words, ref="𑐎", marks=_m, joined=False,
     trusted=["npm/noto-sans-newa", "noto/NotoSansNewa-Regular.ttf"], pointed=_words, room=(-1050, 1830), hanging=True)
 ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𑐆𑐇𑐗𑑀𑑊", "where two strokes meet": "𑐘𑐙𑐡𑐦𑐪𑐲𑑒𑑓𑑖𑑟𑐽"}      # looked at zoomed in (qa_zoom.py)

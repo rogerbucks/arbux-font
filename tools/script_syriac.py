@@ -7,7 +7,7 @@ from alphabet import alphabet, table
 SCRIPT = dict(tag="syrc", lang="syr", rtl=True)
 GALLERY = ("Middle East", "Syriac and modern Aramaic", "ܣܘܪܝܝܐ")
 FORMS, NOTES = table("""
-700 / G D .16 .28 D .39 .51 D .39 .06 D .63 .28 / the end of a paragraph: four dots in a diamond
+700 / G D .19 .28 1.2 D .39 .48 1.2 D .39 .08 1.2 D .59 .28 1.2 / the end of a paragraph: four dots in a diamond
 701 / G D .20 .49 / a full stop above the line: one dot
 702 / G D .17 -.08 / a full stop below the line: one dot
 703 / G D .17 .29 D .17 .64 / two dots, one above the other, high
@@ -17,15 +17,15 @@ FORMS, NOTES = table("""
 707 / G D .38 .40 D .17 .06 / two dots aslant, the right one higher
 708 / G D .17 .63 D .38 .30 / two dots aslant, high, the left one higher
 709 / G D .17 .10 D .38 -.22 / two dots aslant, low, the left one higher
-70A / G M .12 .69 L .65 .69 M .25 .69 L .25 .88 M .52 .69 L .52 .88 D .39 .40 D .39 .06 / a sign for a shortened word: a bar with two short horns, and two dots under it
-70B / G M .17 .81 L 1.06 .81 D .61 .53 / a sign that marks a passage: a high bar with a dot under it
+70A / G M .17 .64 L .61 .64 M .27 .64 L .27 .80 M .51 .64 L .51 .80 D .39 .38 1.15 D .39 .08 1.15 / a sign for a shortened word: a bar with two short horns, and two dots under it
+70B / G M .17 .81 L 1.06 .81 D .61 .58 1.2 / a sign that marks a passage: a high bar with a dot under it
 70C / G M .18 .95 L .62 .52 F .78 .61 .78 .36 .53 .36 / a sign that ends a marked passage: an arrow that points down to the right
 70D / G M .15 .46 L .86 .46 M .50 .82 L .50 .11 D .29 .68 .85 D .72 .68 .85 D .29 .25 .85 D .72 .25 .85 / a sign that marks an added passage: a cross with four dots
 70F / G M .11 .85 L 1.30 .85 D .11 .85 D .70 .85 D 1.30 .85 / the sign for shortened words and numbers: a high bar with three dots on it (it doesn't stretch over the letters yet)
 710 / G M 1.18 .76 C .98 .55 .74 .45 .45 .45 L .14 .45 L .22 .06 M .45 .45 (i C .68 .45 .78 .15 1.02 .06 ) (r C .68 .45 .71 .06 1.06 .06 ) J 1.06 .06 1.06 .06 / like a reversed K whose left stem is short: a point at the left, an arm that rises to the right and a leg that comes down to the line
 712 / G M .44 .52 L .94 .52 C 1.09 .52 1.14 .43 1.14 .28 C 1.14 .12 1.08 .06 .94 .06 (n L .28 .06 C .18 .06 .13 .06 .10 .14 ) (l L .54 .06 ) J .54 .06 .94 .06 / like a square C turned round, open at the left, with a long bar along the line
 713 / G M .62 .68 C .85 .35 1.12 .06 1.73 -.45 (n M .08 .06 C .46 .06 .77 .06 .98 -.02 ) (l M .42 .06 C .68 .06 .82 .06 .98 -.02 ) C 1.23 -.12 1.46 -.27 1.73 -.45 Q J .42 .06 1.14 .06 / a long stroke that slants from the upper left to below the line, and a second one that runs into it from the left
-714 / G M .62 .68 C .85 .35 1.12 .06 1.73 -.45 (n M .08 .06 C .46 .06 .77 .06 .98 -.02 ) (l M .42 .06 C .68 .06 .82 .06 .98 -.02 ) C 1.23 -.12 1.46 -.27 1.73 -.45 D .52 .32 Q J .42 .06 1.14 .06 / like gamal, with a dot between its two strokes
+714 / G M .62 .68 C .85 .35 1.12 .06 1.73 -.45 (n M .08 .06 C .46 .06 .77 .06 .98 -.02 ) (l M .42 .06 C .68 .06 .82 .06 .98 -.02 ) C 1.23 -.12 1.46 -.27 1.73 -.45 D .58 .30 1.2 Q J .42 .06 1.14 .06 / like gamal, with a dot between its two strokes
 715 / G M .06 .52 L .38 .52 C .48 .52 .50 .46 .51 .38 (i L .56 .06 ) (r L .54 .17 C .55 .06 .58 .06 .68 .06 ) D .25 .20 J .68 .06 .68 .06 / like a 7: a bar and a stem, with a dot under the bar
 716 / G M .06 .52 L .38 .52 C .48 .52 .50 .46 .51 .38 (i L .56 .06 ) (r L .54 .17 C .55 .06 .58 .06 .68 .06 ) J .68 .06 .68 .06 / like a 7: a bar and a stem
 717 / G M .32 .06 C .20 .10 .14 .18 .14 .28 C .14 .45 .23 .52 .38 .52 L .88 .52 C 1.04 .52 1.09 .42 1.09 .28 C 1.09 .13 1.03 .06 .92 .06 L .87 .06 M .67 .52 L .53 .06 J .92 .06 .92 .06 / a wide arch, bent in at both ends, with a slanting stroke in its middle
@@ -33,7 +33,7 @@ FORMS, NOTES = table("""
 719 / G M .14 .56 L .22 .06 (r M .21 .17 C .22 .06 .26 .06 .35 .06 ) J .35 .06 .35 .06 / a short stem that leans to the left
 71A / G M .75 .42 C .75 .29 .79 .27 .79 .18 C .79 .06 .72 .06 .65 .06 C .52 .06 .45 .12 .45 .23 L .42 .42 M .45 .23 C .45 .11 .35 .06 .28 .06 (n C .18 .06 .13 .09 .10 .14 ) J .28 .06 .65 .06 / two short teeth joined by a cup on the line
 71B / G M .41 .94 L .87 -.29 C .91 -.39 .95 -.42 1.00 -.42 C 1.12 -.42 1.28 -.15 1.28 .06 (n L .28 .06 C .18 .06 .13 .06 .10 .14 ) (l L .58 .06 ) J .58 .06 1.28 .06 / a tall stroke that leans to the left and goes below the line, where it turns back up to a bar on the line
-71C / G M .41 .94 L .87 -.29 C .91 -.39 .95 -.42 1.00 -.42 C 1.12 -.42 1.28 -.15 1.28 .06 (n L .28 .06 C .18 .06 .13 .06 .10 .14 ) (l L .58 .06 ) D 1.02 -.15 .85 J .58 .06 1.28 .06 / like teth, with a dot in the space below the line
+71C / G M .41 .94 L .87 -.29 C .91 -.39 .95 -.42 1.00 -.42 C 1.12 -.42 1.28 -.15 1.28 .06 (n L .28 .06 C .18 .06 .13 .06 .10 .14 ) (l L .58 .06 ) D 1.03 -.13 1.15 J .58 .06 1.28 .06 / like teth, with a dot in the space below the line
 71D / G (n M .13 .24 C .18 .19 .21 .11 .21 .06 C .21 -.02 .18 -.09 .13 -.14 ) (l M .20 .32 C .21 .25 .23 .21 .23 .15 C .23 .06 .18 .06 .10 .06 L .08 .06 ) J .10 .06 .20 .06 / a very small bow, half above and half below the line; joined at the left, a small tooth on the bar
 71E / G M .32 .06 C .20 .10 .14 .18 .14 .28 C .14 .45 .23 .52 .38 .52 L .88 .52 C 1.04 .52 1.09 .42 1.09 .28 C 1.09 .13 1.03 .06 .92 .06 L .87 .06 M .67 .52 L .53 .06 M .92 .06 L 1.37 .06 C 1.45 .06 1.49 .11 1.48 .18 C 1.48 .25 1.45 .27 1.45 .34 D .66 .98 .85 D .52 .77 .85 D .80 .77 .85 D .60 -.17 J 1.37 .06 1.37 .06 / the letters yudh and he written as one: a wide arch and a small tooth on a bar, with three dots above and one below
 71F / G (n M .16 .51 C .14 .45 .14 .40 .14 .35 C .14 .15 .25 .02 .38 .02 C .52 .02 .55 .13 .58 .26 C .60 .40 .63 .45 .72 .45 C .83 .45 .91 .31 1.00 .10 C 1.08 -.08 1.17 -.31 1.22 -.47 Q J .31 .06 1.02 .06 ) (l M .12 .44 C .18 .49 .24 .52 .32 .52 C .42 .52 .52 .45 .62 .32 L .76 .12 C .78 .06 .78 .06 .72 .06 L .15 .06 J .15 .06 .72 .06 ) / a wave: a cup, then an arch whose right end goes far below the line; joined at the left, an arch that runs back into a bar on the line
@@ -107,7 +107,8 @@ METRICS = (1210, -610)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [c for c in _l if c.isalpha()]; _words += " " + " ".join("".join(l + _m[(i * 3 + j) % len(_m)] for j, l in enumerate(_c[i:i + 3])) for i in range(0, 33, 3))
-QA = dict(
-    code="Syrc", ocr=None, letters=[c for c in _l if c not in ""], words=_words, ref="ܠ", marks=_m, joined=False,
-    trusted=["npm/syriac-chart", "noto/NotoSansSyriac-Regular.ttf"], pointed=_words, room=(-900, 1430))
+# The mark for shortened words is a line that programs stretch over a word: its drawing on its own has no fixed shape, so checks 2 and 3 leave it out.
+QA = dict(pad=48,
+    code="Syrc", ocr=None, letters=[c for c in _l if c != "\u070F"], words=_words, ref="ܠ", marks=_m, joined=False,
+    trusted=["npm/noto-sans-syriac", "noto/NotoSansSyriac-Regular.ttf"], pointed=_words, room=(-900, 1430))
 ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "܏ࡧ", "where two strokes meet": "ܩݎࡠࡡࡨࡩܐܓܔܙܝܮݍ"}      # looked at zoomed in (qa_zoom.py)
