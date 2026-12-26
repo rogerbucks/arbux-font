@@ -1,0 +1,2 @@
+# Phags-pa: checks not passed yet. check | most misses allowed | reason
+reading | 232.1 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-asia.md. at 12, 16, 40px 232.1, 160.7, 142.9 (published fonts [47.6, 47.6, 47.6]); most often ꡄ>ꡉ 3  ꡆ>ꡉ 3  ꡗ>ꡭ 3  ꡚ>ꡮ 3  ꡞ>ꡋ 3  ꡣ>ꡅ 3  ꡦ>ꡊ 3  ꡪ>ꡉ 3

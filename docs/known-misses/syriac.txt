@@ -1,0 +1,2 @@
+# Syriac: checks not passed yet. check | most misses allowed | reason
+description | 16 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. Light 3: ܌ ܏ ܲ; Regular 2: ܏ ܲ; Regular tiny text 2: ܏ ܲ; ExtraBold 9: ܀ ܏ ܜ ܲ ࡡ ࡢ ࡤ

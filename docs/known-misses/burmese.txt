@@ -1,0 +1,5 @@
+# Burmese: checks not passed yet. check | most misses allowed | reason
+reading | 15.5 | Listed 2026-12-26, when these checks began; more in docs/overseas/burmese-khmer-tibetan.md. at 12, 16, 40px 7.5, 5.4, 15.5 (published fonts [6.2, 4.7, 3.1]); most often း>- 13  ံ>- 8  ိ>- 7  ့>- 6  ီ>- 6  ှ>- 5
+text | 23 | Listed 2026-12-26, when these checks began; more in docs/overseas/burmese-khmer-tibetan.md. mark touches letter: သိရမည့် ညံ့တတ်သည် ဆုံးရှုံး ည့် ညှု ဧည့်
+description | 32 | Listed 2026-12-26, when these checks began; more in docs/overseas/burmese-khmer-tibetan.md. Light 9: ဪ ႒ ◌ ꧾ ꩾ ꩿ; Regular 4: ဪ ◌ ꧾ; Regular tiny text 4: ဪ ◌ ꧾ; ExtraBold 15: န ဦ ဪ ၌ ၨ ◌ ꧠ ꧣ ꧯ ꧱ ꩶ ꩸ and more
+zoom | 20 | Listed 2026-12-26, when these checks began; more in docs/overseas/burmese-khmer-tibetan.md. 𑛙 𑛝 𑛞

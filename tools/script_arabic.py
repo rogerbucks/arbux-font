@@ -73,7 +73,7 @@ METRICS = (1150, -600)                                     # taller lines than L
 def height(P): return P.xh
 
 
-def features():
+def joining_rules():
     """Joining forms, then lam with alef."""
     has = lambda e: [n[:-len(e)] for n in LETTERS if n.endswith(e)]; L = []
     for tag in ("init", "medi", "fina"):
@@ -225,4 +225,4 @@ def finish(path, woff2):
     return os.path.getsize(woff2)
 
 
-FEATURES = features()
+FEATURES = joining_rules()

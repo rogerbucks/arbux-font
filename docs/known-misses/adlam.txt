@@ -1,0 +1,2 @@
+# Adlam: checks not passed yet. check | most misses allowed | reason
+description | 14 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. ExtraBold 14: 𞤃 𞤆 𞤐 𞤑 𞤓 𞤚 𞤝 𞤞 𞤠 𞤩 𞤷 𞤿 and more

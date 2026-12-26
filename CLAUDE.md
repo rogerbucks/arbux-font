@@ -10,11 +10,12 @@ Original open font family: Arbux Sans, Mono and Micro. Main target: a zooming ap
 - Full build: `python3 tools/build_all.py`. It takes about 10 minutes, so run it in the background.
 - Release: `docs/releases.md`. A draft can be made any time; publish it only when Roger asks. Never push a `v*` tag.
 - Look-alike letters: `python3 tools/qa_confusables.py [font file]`, on Sans and on Mono. The full build doesn't include it.
+- One overseas script, built and checked as GitHub does it: `python3 tools/check_script.py <name>`. Add `--save` once, when the work is ready, to put its font in `preview/`.
 - Hidden, swapped or altered characters: `python3 tools/qa_integrity.py`. It fails if `fonts/` differs from what `tools/` builds.
 - Font Bakery: `fontbakery check-universal`, with Sans and Mono in separate runs. A mixed run fails on family names.
 
 ## Gotchas
-- `fonts/` is build output. Edit `tools/` and rebuild. If fonts conflict in a merge, rebuild instead of picking a side.
+- `fonts/` and `preview/` are build output. Edit `tools/` and rebuild. If fonts conflict in a merge, rebuild instead of picking a side.
 - Don't change an arc's angular span between weights. It breaks the variable font. Change radii or positions.
 - In `tools/symbols.py`, don't put a helper function directly after an `@sym` line. The decorator registers the helper instead of the symbol.
 

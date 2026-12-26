@@ -1,0 +1,5 @@
+# Soyombo: checks not passed yet. check | most misses allowed | reason
+reading | 250 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-asia.md. at 12, 16, 40px 250.0, 196.4, 196.4 (published fonts [47.6, 47.6, 47.6]); most often 𑩥>𑩯 3  𑩫>𑩢 3  𑩺>𑩾 3  𑪡>𑪠 3  𑪢>𑪠 3  𑪞>𑪟 2  𑪠>𑪞 2  𑩰>𑩢 2
+description | 80 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-asia.md. Light 24: 𑩒 𑩓 𑩙 𑩚 𑩢 𑩣 𑩤 𑩵 𑩶 𑩷 𑩼 𑪐 and more; Regular 17: 𑩒 𑩓 𑩙 𑩚 𑪐 𑪑 𑪒 𑪓 𑪞 𑪟 𑪠 𑪡 and more; Regular tiny text 17: 𑩒 𑩓 𑩙 𑩚 𑪐 𑪑 𑪒 𑪓 𑪞 𑪟 𑪠 𑪡 and more; ExtraBold 22: 𑩐 𑩒 𑩡 𑩳 𑩴 𑩸 𑩻 𑩼 𑩾 𑪐 𑪑 𑪒 and more
+zoom | 49 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-asia.md.
+shape | 8 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-asia.md. 𑩥 𑩱 𑩼 𑪞 𑪟 𑪠 𑪡 𑪢 (published fonts: [0])

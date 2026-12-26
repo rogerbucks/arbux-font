@@ -5,7 +5,7 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 
 | Stage | Meaning |
 |---|---|
-| For review | Passes checks 1 to 4 and waits for native readers (✅ Roger, 2026-12-25: mark them this way). A labelled preview font of its own, kept out of `fonts/`, `web/arbux.css` and releases |
+| For review | Passes checks 1 to 4 and waits for native readers (✅ Roger, 2026-12-25: mark them this way). A labelled preview font of its own in `preview/`, kept out of `fonts/`, `web/arbux.css` and releases |
 | Finished | Native readers approved it. It joins the main fonts |
 
 | Check | How |
@@ -30,6 +30,14 @@ python3 tools/make_reader_page.py hebrew     # page for check 5
 
 To add a script: write `tools/script_<name>.py` like `script_hebrew.py`, then add it to `TAGS` in `build_script.py` and to
 `SCRIPTS` in `qa_script.py` and `make_reader_page.py`.
+
+## Checked by GitHub
+✅ Roger, 2026-12-26: the preview fonts are saved in `preview/`, and GitHub tests each script before it goes in, with known misses listed openly.
+
+1. When the script is ready, run `python3 tools/check_script.py <name> --save`. It builds the font, runs every check and puts the font in `preview/`. Do this once
+   for each pull request, not after each correction: every saved copy stays in the repository's history.
+2. If it names a new miss, fix it, or add `--list` and write the reason in `docs/known-misses/<name>.txt`.
+3. Commit the drawing, `docs/scripts/`, `docs/known-misses/` and the font together. GitHub repeats the checks (`docs/checks.md`).
 
 ## The gallery
 A private page for Roger with every script: letters, text, weights, a box to type in, check results and weak spots. `tools/make_gallery.py`

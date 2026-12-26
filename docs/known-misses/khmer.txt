@@ -1,0 +1,5 @@
+# Khmer: checks not passed yet. check | most misses allowed | reason
+reading | 46.6 | Listed 2026-12-26, when these checks began; more in docs/overseas/burmese-khmer-tibetan.md. at 12, 16, 40px 46.6, 39.3, 41.5 (published fonts [45.1, 36.8, 25.6]); most often +>្ 33  ូ>ួ 25  ុ>- 16  ្>- 15  ដ>ត 15  ូ>- 14
+text | 48 | Listed 2026-12-26, when these checks began; more in docs/overseas/burmese-khmer-tibetan.md. mark touches letter: ឡ្ស ឡ្យ; outside the line: ឡ្តុ; letters touch: ជៀ ដៀ ឋៀ ថៀ ផៀ វៀ; marks touch: ផ្នួស ស្នូល ក្នុងផ្នែកសេចក្ដីថ្លៃថ្នូរ
+description | 120 | Listed 2026-12-26, when these checks began; more in docs/overseas/burmese-khmer-tibetan.md. Light 5: ើ ៃ ៅ ᧪; Regular 36: ឪ ឱ ឳ ើ ៃ ᧡ ᧢ ᧣ ᧤ ᧥ ᧦ ᧧ and more
+zoom | 12 | Listed 2026-12-26, when these checks began; more in docs/overseas/burmese-khmer-tibetan.md. 

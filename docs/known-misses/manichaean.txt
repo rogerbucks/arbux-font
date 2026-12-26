@@ -1,0 +1,2 @@
+# Manichaean: checks not passed yet. check | most misses allowed | reason
+description | 11 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-alphabets.md. Light 2: 𐫈 𐫲; Regular 2: 𐫈 𐫲; Regular tiny text 1: 𐫈; ExtraBold 6: 𐫐 𐫑 𐫒 𐫚 𐫱

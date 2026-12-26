@@ -1,0 +1,2 @@
+# Cherokee: checks not passed yet. check | most misses allowed | reason
+description | 33 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. Light 1: Ꮿ; Regular 4: ꭴ ꮘ ꮫ ꮱ; Regular tiny text 5: Ꮫ ꭴ ꮘ ꮫ ꮱ; ExtraBold 23: Ꮫ ᏹ ᏺ ꭴ ꭵ ꭿ ꮂ ꮆ ꮍ ꮏ ꮗ ꮘ and more

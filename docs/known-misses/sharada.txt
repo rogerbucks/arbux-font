@@ -1,0 +1,2 @@
+# Sharada: checks not passed yet. check | most misses allowed | reason
+zoom | 9 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-asia.md. 
