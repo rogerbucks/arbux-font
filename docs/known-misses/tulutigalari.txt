@@ -1,4 +1,4 @@
 # Tulu Tigalari: checks not passed yet. check | most misses allowed | reason
-reading | 220 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. at 12, 16, 40px 220.0, 220.0, 220.0 (published fonts [47.6, 47.6, 47.6]); most often 𑎃>𑎙 3  𑎇>𑎗 3  𑎎>𑎙 3  𑎐>𑎖 3  𑎑>𑎀 3  𑎖>𑎈 3  𑎨>𑎠 3  𑎮>𑎥 3
-shape | 14 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. 𑎃 𑎅 𑎇 𑎎 𑎑 𑎖 𑎙 𑎛 𑎦 𑎨 𑎪 𑎮 and more (published fonts: [0])
-description | 19 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. Light 4: 𑎇 𑏐 𑏑; Regular 4: 𑎇 𑏐 𑏑; Regular tiny text 4: 𑎇 𑏐 𑏑; ExtraBold 7: 𑎆 𑎇 𑎑 𑎳 𑏐 𑏑
+reading | 220 | Listed 2026-12-26, when these checks began; more in docs/overseas/tulu-tigalari.md. at 12, 16, 40px 220.0, 220.0, 220.0 (published fonts [47.6, 47.6, 47.6]); most often 𑎃>𑎙 3  𑎇>𑎗 3  𑎎>𑎙 3  𑎐>𑎖 3  𑎑>𑎀 3  𑎖>𑎈 3  𑎨>𑎠 3  𑎮>𑎥 3
+shape | 14 | Listed 2026-12-26, when these checks began; more in docs/overseas/tulu-tigalari.md. 𑎃 𑎅 𑎇 𑎎 𑎑 𑎖 𑎙 𑎛 𑎦 𑎨 𑎪 𑎮 and more (published fonts: [0])
+description | 19 | Listed 2026-12-26, when these checks began; more in docs/overseas/tulu-tigalari.md. Light 4: 𑎇 𑏐 𑏑; Regular 4: 𑎇 𑏐 𑏑; Regular tiny text 4: 𑎇 𑏐 𑏑; ExtraBold 7: 𑎆 𑎇 𑎑 𑎳 𑏐 𑏑
