@@ -1,2 +1,0 @@
-# Bamum: checks not passed yet. check | most misses allowed | reason
-description | 573 | Listed 2026-12-26, when these checks began; more in docs/overseas/bamum.md. Light 145: ꛷ 𖠀 𖠁 𖠇 𖠉 𖠊 𖠎 𖠏 𖠐 𖠡 𖠥 𖠨 and more; Regular 127: 𖠀 𖠁 𖠄 𖠆 𖠇 𖠉 𖠊 𖠍 𖠏 𖠐 𖠣 𖠤 and more; Regular tiny text 127: ꚪ ꛷ 𖠀 𖠁 𖠄 𖠅 𖠆 𖠇 𖠈 𖠏 𖠐 𖠣 and more; ExtraBold 174: ꚪ ꚴ ꛌ ꛲ ꛷ 𖠀 𖠁 𖠄 𖠅 𖠆 𖠇 𖠈 and more

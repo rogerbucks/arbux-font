@@ -12,6 +12,19 @@
 - Font Bakery: the long preview name fails on all 14, and some also get `descent`. Its look-up of names already in use could not run here.
 - Published fonts to compare with: Noto Sans for each script, and New Gardiner with UniHieroglyphica for Egyptian.
 
+Egyptian signs in real text (2026-12-26). The layout codes U+13430 to U+13455 and the turned signs that Unicode lists now work:
+
+| | Works | Doesn't work |
+|---|---|---|
+| Stacks | Signs above one another, rows of signs inside a stack, and a stack inside a row of a stack, all made to fit the height of one sign | A third level of brackets is laid out in a row. Four tall signs above one another are more than a stack can hold: they stick out |
+| Signs set into others | One sign in a corner, at the top, at the foot or in the middle of another, as large as the free space there allows, or laid over it | A whole group set into a sign stands beside it instead. Where a sign has no free space the small one touches it |
+| Name rings and walls | The two lines, or the wall, run over everything between the start and end codes, and the signs inside get smaller | A stack around a ring |
+| Mirrored and turned | Every sign, and the 138 turned signs of Unicode | In a stack, only the 1,072 oldest signs (U+13000 to U+1342F) are mirrored: a font holds 65,535 pictures at most, and this one has 64,480 |
+| Lost and damaged | Lost signs, blanks, and hatching over any quarter of a sign | Hatching over a sign that is itself set into another covers the larger one |
+
+- Signs in small groups have thinner lines than the signs beside them, because they are smaller copies.
+- `tools/hiero_groups.py` has the rules, `tools/qa_signs.py egyptian` tests 1,962 groups. Tried with HarfBuzz (Chrome, Firefox, Android) only: Safari and Word use other software to lay out text, and that is untested.
+
 | Script | Characters | Matching with the published signs | Known weak spots |
 |---|---|---|---|
 | Ugaritic, 2026-12-26 | 31 | matching: own sign nearest for 28 of 31 | 𐎀, 𐎚 and 𐎟 are nearer to another sign |
@@ -20,11 +33,11 @@
 | Cypro-Minoan, 2026-12-26 | 99 | matching: own sign nearest for 98 of 99 | 𒿜 is nearer to its neighbour |
 | Linear A, 2026-12-26 | 341 | matching: own sign nearest for 341 of 341 | Joined signs are small and dense in bold |
 | Linear B, 2026-12-26 | 211 | matching: own sign nearest for 211 of 211 | Small notches at sharp corners in ExtraBold |
-| Aegean Numbers, 2026-12-26 | 57 | matching: own sign nearest for 50 of 57, **not passed** | Groups of small rings differ only in short rays and a dash inside, so seven are nearer to a sign without them |
-| Mayan Numerals, 2026-12-26 | 20 | matching: own sign nearest for 17 of 20, **not passed** | Two dots over bars stand closer together than published. Bars and dots stay the same in every weight |
+| Aegean Numbers, 2026-12-26 | 57 | matching: own sign nearest for 55 of 57 | 90 thousand and 9 thousand are nearer to nine plain rings: their rays are short, so that three rings fit side by side |
+| Mayan Numerals, 2026-12-26 | 20 | matching: own sign nearest for 20 of 20 | Bars and dots stay the same in every weight |
 | Phaistos Disc, 2026-12-26 | 46, with 1 stroke below signs | matching: own sign nearest for 42 of 46 | 𐇜, 𐇮, 𐇲 and 𐇹 are nearer to another sign |
 | Meroitic Hiero, 2026-12-26 | 32 | matching: own sign nearest for 32 of 32 | None found |
 | Cuneiform, 2026-12-26 | 1,246 | matching: own sign nearest for 692 of 1,234, **not passed** | Frames are wider than published, and signs inside them are simpler. Twelve new numbers (U+1246F, U+12475 to U+1247F) are drawn from the name alone. Tall early signs are squeezed. 15 signs close a hole in ExtraBold |
 | Early Cuneiform, 2026-12-26 | 311 | matching: not tested, because no published font has these numbers | Drawn from their names and from pictures in a public sign list (CDLI). U+12587 to U+1258B, U+1258E to U+12599 are drawn from the name alone: compare them with the Unicode chart. 27 signs close a hole in ExtraBold |
 | Anatolian Hiero, 2026-12-26 | 583 | matching: own sign nearest for 572 of 583 | Some plain shapes are still fairly close to the published arrangement. U+14473 is simpler than its description |
-| Egyptian Hiero, 2026-12-26 | 5,105, with 38 layout signs | matching: own sign nearest for 3,327 of 5,105, **not passed** | The layout signs show as boxes: they don't stack signs yet. About 150 signs have no published description and were read from a picture alone. 255 signs close a hole in ExtraBold. U+13748, U+1314B, U+13869, U+1392A, U+13D49 and U+13DA9 are simplified |
+| Egyptian Hiero, 2026-12-26 | 5,105, with 38 layout signs | matching: own sign nearest for 3,327 of 5,105, **not passed** | Stacks, name rings and damage marks work, with the limits above. About 150 signs have no published description and were read from a picture alone. 255 signs close a hole in ExtraBold. U+13748, U+1314B, U+13869, U+1392A, U+13D49 and U+13DA9 are simplified |

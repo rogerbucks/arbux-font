@@ -25,7 +25,7 @@ lead / 1.1 / 0: /
 bartooth / 5.3 / 0: / M 2.8 4 L 2.85 1.0 / a bar with a short tooth
 shin / 3.5 / 0: / M .4 4 L 2.05 -.45 / a long slanting stroke
 lshin / 4.55 / 0: / M .4 4 L 1.4 1.1 C 2 -.6 2.6 -.95 3.85 -.85 L 3.95 -.3 / a long slanting stroke with an upturned foot
-tailup / 4.6 / 0:.2 / M 0 4 L .4 4 L .4 3.2 C .4 2 1.2 1.1 2.4 1.0 C 2.3 4 2.5 6 3.5 8 / a bowl that ends in a long stroke up
+tailup / 4.6 / 0:.2 / M 0 4 L .4 4 L .4 3.2 C .4 2 1.2 1.1 2.4 1.0 C 2.3 4 2.5 6 3.55 8.3 / a bowl that ends in a long stroke up
 drop / 3.4 / 0:1.5 / M 1.5 4 C 2.9 4 3.1 2.9 2.7 2.1 C 2.2 1.1 .8 .1 .9 -2.4 / a tail that swings down
 curl / 2.4 / 0:.7 / M .7 4 C 2 4 2.1 3 1.7 1.7 / a small curl down at the end
 hook / 3.95 / j:.4 / M 1.7 .55 C 1 1.8 .4 2.7 .4 4.3 C .4 6 1.3 6.85 2.35 6.85 C 3.7 6.85 4.2 5.6 4.25 3.64-3.6 / a tall arch open below
@@ -57,7 +57,7 @@ jm / 5.3 / 0: / M 3.3 4 C 3.3 2.4 2.8 1.9 1.7 1.3 C 1.1 1 .6 .6 .2 .1 / a stem t
 jmup / 6.4 / 0: / M 3.1 6.3 C 3.5 5.6 3.5 4.8 3.5 4 C 3.4 2.4 2.8 1.9 1.7 1.3 C 1.1 1 .6 .6 .2 .1 / a stem through the line that sweeps to the left
 ya / 3.6 / 0: / M .4 4 L 2.1 .5 L .4 -.7 / a slanting stroke that turns back to the left
 ra / 3.6 / 0: / M .4 4 L 2.3 -.45 M 1.6 1.2 L .4 -.45 / a slanting stroke with two feet
-hookra / 3.95 / j:.5 / M 2.3 .5 C 1.2 2.2 .4 3 .4 4.5 C .4 6.1 1.3 6.85 2.35 6.85 C 3.7 6.85 4.2 5.6 4.25 3.64-3.6 M 1.25 2.2 L .1 .6 / a tall arch with two feet
+hookra / 3.95 / j:.5 / M 2.6 .5 C 1.5 2.1 .5 3 .5 4.5 C .5 6.1 1.35 6.85 2.4 6.85 C 3.7 6.85 4.2 5.6 4.25 3.64-3.6 M 1.45 2.15 L -.1 .5 / a tall arch with two feet
 fatail / 0 /  / M 0 0 C -.6 -.7 -.6 -1.6 0 -2.4 / a small tail below the loop
 ka / 3.95 / j:.4 / M .4 1 L .4 4.3 C .4 6 1.3 6.85 2.35 6.85 C 3.7 6.85 4.2 5.6 4.25 3.64-3.6 M .5 3.4 C .8 2.4 1.4 1.5 2.2 .7 / a tall arch with a leg inside
 kadrop / 6.2 / j:.4 / M .4 1 L .4 4.3 C .4 6 1.5 6.9 3 6.9 C 4.8 6.9 5.8 5.7 5.8 4 C 5.8 1.6 2.9 0 3 -2.4 M .5 3.4 C .8 2.5 1.4 1.8 2.2 1.1 / a tall arch with a leg inside and a tail
@@ -84,10 +84,10 @@ tpb / 8 / 0:3.9 / M 1.9 4 L 1.9 1.4 M 1 1.4 L 5.4 1.4 C 4.4 2.5 3.9 3.4 3.9 4.6 
 below / 0 /  / M 0 0 L 1.2 0 C 2.1 0 2.3 -.6 2 -1.5 / a small hook below
 tma / 5 /  / M 4.4 7 C 3.2 5.2 2.6 3 2.7 1.1 C 1.1 1.2 .4 2.4 .4 4 C .4 5.6 1.1 6.4 2.1 6.35 C 2.8 6.3 3.2 5.7 3.4 4.8 / a bowl closed by a long stroke up
 loopt / 6.1 / 3.7: / M 2.8 1.2 C 2.1 2.2 1.4 3 .4 3.9 C .3 5.8 .7 6.85 2 6.85 C 3.4 6.85 3.8 5.4 3.7 4 C 3.6 2.9 3.3 2 2.8 1.2 / a pointed drop above the line
-tda / 5.1 / 0: / M .4 4 L 1.35 -.2 L 3.2 .8 L 1.8 4 / a slanting box under the line
-tdaend / 4.6 / 0:4 / M .4 4 L 1.35 -.2 L 3.2 .8 L 1.8 4 / a slanting box under the line
+tda / 5.1 / 0: / M .4 4 L 1.35 -.5 L 3.25 .6 L 1.8 4 / a slanting box under the line
+tdaend / 4.6 / 0:4 / M .4 4 L 1.35 -.5 L 3.25 .6 L 1.8 4 / a slanting box under the line
 tdaleg / 5.1 / 0: / M .4 4 L 2 -1.9 M 1.45 .1 L 3.2 .9 L 1.8 4 / a slanting box with a long leg
-daleg / 0 /  / M 3.2 .8 L 5.2 .8 / a short bar to the right at the foot
+daleg / 0 /  / M 3.2 .6 L 5.2 .6 / a short bar to the right at the foot
 ttsa / 5.5 / 0: / M 3.7 4 C 3.7 2.5 3.1 2.1 2.2 1.6 M 3.62 3.2 C 3.4 2.3 2.6 1.9 1.8 1.2 O 1.35 .1 1.0 1.05 / a stem that sweeps to a small ring
 tja / 5.3 / 0: / M 3.2 4 C 3.1 2.9 3.6 2.1 3.6 1.1 L 1.9 1.1 C .8 1.1 .4 .6 .4 -.05 C .4 -.8 .9 -1.1 1.9 -1.1 L 3.1 -1.15 C 3.6 -1.2 3.9 -1.3 4.2 -1.6 / a stem that winds like the letter S
 twa / 6.1 / 0: / M .4 4 L 1.7 .2 O 3.35 .4 1.6 1.55 / a slanting stroke with a round ring at its foot
@@ -119,15 +119,15 @@ three / 4.3 /  / M .1 6.6 C .9 7.5 3.6 7.6 3.5 5.6 C 3.4 4.3 2.4 4 .6 4 M 1.8 4 
 threeback / 4.3 /  / M 3.9 6.6 C 3.1 7.5 .4 7.6 .5 5.6 C .6 4.3 1.6 4 3.4 4 M 2.2 4 C .5 4 .2 3 .3 2.3 C .5 .5 2.8 .4 3.9 1.5 / like the figure 3 turned round
 aliend / 5.2 / 0:4.3 / M 4 4 L 4.7 4 L 4 2.1 / a bar that ends in a slanting stroke down
 cee / 4.2 / j:.4 / M 3.4 1.7 C 3.3 1 2.7 .95 2 1 C .9 1.1 .4 2.3 .4 4 C .4 5.9 1.2 6.95 2.4 6.95 C 3.9 6.95 4.4 5.6 4.5 3.64-3.6 / a tall arch that curls in at its foot
-agca / 5.6 / 0: / M 3.6 4 C 3.3 3 3.2 2.1 3.4 1.2 L 1.3 1.2 C .8 1.2 .4 1 0 .75 M 3.4 1.2 C 3.9 .6 4 -.1 3.7 -.7 C 3.3 -1.4 2.4 -1.3 1.7 -1.2 / a stem with a bar to the left and a curl at its foot
+agca / 5.6 / 0: / M 3.6 4 C 3.3 3 3.2 2.1 3.4 1.2 L 1.3 1.2 C .8 1.2 .4 1 0 .75 M 3.4 1.2 C 4.2 .5 4.4 -.2 4.1 -.8 C 3.7 -1.5 2.7 -1.5 2.3 -.8 / a stem with a bar to the left and a curl at its foot
 agtta / 5.3 / 0: / M 1.1 4 L 3.4 1.2 L 1.9 -.4 L .3 2 / a slanting stroke that turns back in a sharp V
 bowv / 8.3 / 0: / M .8 4 C .1 2.8 .3 .75 2.05 .75 C 3.9 .75 4 2.6 3.45 4 L 4.9 .7 L 5.4 .7 L 6.9 4 / a round loop and a V under the line
-agdda / 6.1 / 0: / M .4 4 C 1 1.5 1.7 -.9 3 -.9 C 4.3 -.9 4.4 .2 3.7 1.1 C 3 2 2.9 2.9 3.6 2.9 C 4.1 2.9 4.4 2.6 4.6 2.2 / a slanting stroke that winds up into a curl
+agdda / 6.1 / 0: / M .4 4 C 1 1.5 1.6 -1.1 3 -1.1 C 4.5 -1.1 4.5 0 3.7 .9 C 3 1.7 3 2.6 3.8 2.6 L 4.7 2.5 / a slanting stroke that winds up into a curl
 agnna / 4.9 / 0: / M .4 4 C 1 2 1.5 .9 2.7 0 D 3 -.2 2 / a slanting stroke that ends in a dot
 agtear / 5.1 / 0: / M .4 4 C .9 1.6 1 -.2 2.5 -.25 C 3.9 -.3 3.8 1.2 3.3 2 C 2.9 2.7 2.2 3.1 1.6 4 / a narrow drop under the line
-agda / 5.1 / 0: / M .4 4 L 1.35 -.2 L 3.3 .8 L 2.6 2 / a slanting stroke that turns back up in a hook
-agpa / 5.1 /  / M 5.45 3.64-3.6 C 5.4 6 4.6 7.35 3.1 7.35 C 1.3 7.35 .4 5.9 .4 4 L 3.6 4 C 4.1 2.2 3.8 .8 2.2 .8 C .9 .8 .5 1.6 .4 2.7 / a tall arch over an open ring
-agpadrop / 7.3 /  / M 4.2 -2.4 C 4.1 0 6.9 1.6 6.9 4.2 C 6.9 6.4 5.6 7.4 3.8 7.4 C 1.6 7.4 .4 5.9 .4 4 L 3.6 4 C 4.1 2.2 3.8 .8 2.2 .8 C .9 .8 .5 1.6 .4 2.7 / a tall arch over an open ring, with a tail
+agda / 5.1 / 0: / M .4 4 L 1.35 -.5 L 3.35 .6 L 2.7 1.9 / a slanting stroke that turns back up in a hook
+agpa / 5.1 /  / M 5.45 3.64-3.6 C 5.4 6 4.6 7.35 3.1 7.35 C 1.3 7.35 .4 5.9 .4 4 L 3.6 4 C 4.1 2.2 3.8 .8 2.2 .8 C 1.2 .8 .7 1.3 .5 2.1 / a tall arch over an open ring
+agpadrop / 7.3 /  / M 4.2 -2.4 C 4.1 0 6.9 1.6 6.9 4.2 C 6.9 6.4 5.6 7.4 3.8 7.4 C 1.6 7.4 .4 5.9 .4 4 L 3.6 4 C 4.1 2.2 3.8 .8 2.2 .8 C 1.2 .8 .7 1.3 .5 2.1 / a tall arch over an open ring, with a tail
 agpb / 7 / 0:3 / M .6 1.4 L 4.5 1.4 C 3.5 2.5 3 3.4 3 4.6 C 3 6.2 4 6.9 5.1 6.9 C 6.6 6.9 7.2 5.6 7.3 3.64-3.6 / two bars and an arch
 agpha / 5.1 /  / M 5.45 3.64-3.6 C 5.4 6 4.6 7.35 3.1 7.35 C 1.3 7.35 .4 5.9 .4 4 L 3.6 4 C 4 2.2 3.3 1.5 2.2 1.4 C 1 1.3 .4 .9 .4 0 C .4 -.8 1.2 -1 2.1 -1 C 3 -1 3.5 -1.1 3.9 -1.5 / a tall arch over a stroke that winds like the letter S
 agzha / 8 / 6.9: / M 4.6 .3 C 3.8 -1 2.2 -.95 1.3 .6 C .2 2.4 .2 5 1 6.3 C 1.8 7.6 3.7 7.7 4.6 6.2 C 5.4 4.8 5.4 3 5.55 1.0 M 5.5 2.1 C 5.65 3.4 6.1 4 6.9 4 / a large open ring and a stem
@@ -169,7 +169,7 @@ tooth tooth : 1820M1 182CM3 182DM3 1863M 1874M
 tailup : 1820F 1821F 1828F 185DF1
 crown hook : 1822i 185Ei 1873i
 hook : 1822i1,F 1835i1,F1 185Ei1,F 1873i1,F 1836F
-hook slash@1.9,-.9 : 1822i2
+hook slash@1.9,-1.3 : 1822i2
 crown shin : 1822I 1845I1 185EI 1873I 1888I
 shin : 1822I1,M 1835I,i 1836I1,M1,i1 1855I,M,F,i 186AI,i 1845M3 185EM 1873M 1888M
 tooth shin : 1822M1 185EM1 1873M2
@@ -180,7 +180,7 @@ bow : 1823M 1824M,I1 1825M 1826M,I1 1838M1 1847M2 1849M 1860M1
 tooth bow : 1823M1 1824M1 1849M1
 ba : 1823F 1824F,i1 1825F 1826F,i2 1838F1 1847F1 1849F 1860F1 182Ai,I,M 184Bi,I,M
 bowend : 1823F1 1824F1 1825F2 1826F2 1849F1 1860F3
-ba slash@2.9,-.9 : 1824i2 1826i3
+ba slash@2.9,-1.3 : 1824i2 1826i3
 crown bow curl : 1825i 1826i 1861i
 crown ba : 1825i1 1826i1 1849i
 crown bow shin : 1825I 1826I 1861I
@@ -191,12 +191,12 @@ crown lshin curl : 1827i
 crown lshin : 1827I
 lshin : 1827M 1838M,i,I 1876M1,i1,I1
 lshin curl : 1827F 1838F
-crown slash@2.8,-.7 : 1828i,I
-bartooth slash@2.9,-.7 : 1828i2,I2
-tooth slash@.8,-.7 : 1828M1
-tooth_ slash@.5,-.7 slash@2.7,-1 : 1828M3 1863M1
-tailup slash@2.4,-.8 : 1828F1
-tailup slash@1.2,-.9 slash@3.4,-1.2 : 1828F3 1863F
+crown slash@2.8,-1.1 : 1828i,I
+bartooth slash@2.9,-1.1 : 1828i2,I2
+tooth slash@.8,-1.1 : 1828M1
+tooth_ slash@.5,-1.1 slash@2.7,-1.4 : 1828M3 1863M1
+tailup slash@2.4,-1.2 : 1828F1
+tailup slash@1.2,-1.3 slash@3.4,-1.6 : 1828F3 1863F
 tooth khook : 1829i,I,M 184Ai,I,M 1862i,I,M
 tooth shin drop : 1829F
 badrop : 182AF
@@ -204,12 +204,12 @@ bow drop : 182AF1 184BF
 pa : 182Bi,I,M
 padrop : 182BF
 arch : 182Ci,I 182Di1,I1 1863i,I 1874i,I
-arch slash@2.0,-.8 slash@3.9,-1.0 : 182Ci1,I1 182Di,I
+arch slash@2.0,-1.2 slash@3.9,-1.4 : 182Ci1,I1 182Di,I
 khook : 182Ci2,I2,M 182Di2,I2,M 184Ei1,I1,M2 1863i1,I1,M2 1874i1,I1,M2 1889i,I,M
-khook slash@.7,-1.1 slash@2.8,-1.1 : 182Ci4,I4,M4 182Di4,I4,M4 1874i2,I2,M4
-tooth tooth slash@.7,-.7 slash@3.6,-.7 : 182CM1 182DM1 184DM 1874M1
+khook slash@.7,-1.5 slash@2.8,-1.5 : 182Ci4,I4,M4 182Di4,I4,M4 1874i2,I2,M4
+tooth tooth slash@.7,-1.1 slash@3.6,-1.1 : 182CM1 182DM1 184DM 1874M1
 tooth tailup : 182CF 182DF1
-tooth tailup slash@2.8,-.7 slash@5.2,-.9 : 182CF1 182DF3
+tooth tailup slash@2.8,-1.1 slash@5.2,-1.3 : 182CF1 182DF3
 shin drop : 182DF
 crown maflag@2.3,0 : 182Ei,I 184Fi,I
 tooth_ maflag@.5,0 : 182EM 184FM
@@ -223,9 +223,9 @@ sam : 1830M 1831M1
 safin : 1830F
 satail : 1830F1
 sam curl : 1830F2
-sa slash@2.4,8.5 slash@4.6,8.5 : 1831i,I
-sam slash@1.6,8.5 slash@3.8,8.5 : 1831M
-safin slash@1.6,8.5 slash@3.8,8.5 : 1831F
+sa slash@2.4,9.15 slash@4.6,9.15 : 1831i,I
+sam slash@1.6,9.15 slash@3.8,9.15 : 1831M
+safin slash@1.6,9.15 slash@3.8,9.15 : 1831F
 ta : 1832i,I,M1 1833i1,I 1868i,I2
 under : 1832M 1833M1,i,I1 1868M3
 ta curl : 1832F
@@ -294,7 +294,7 @@ tooth te_ drop : 184AF
 tpa : 184Ci,I,M
 tpb : 184Ci1,I1,M1
 tpadrop : 184CF
-crown tooth slash@2.8,-.8 slash@5.6,-.8 : 184Di,I
+crown tooth slash@2.8,-1.2 slash@5.6,-1.2 : 184Di,I
 crown tooth ring@4.3,-.9 : 184Ei,I
 tooth tooth ring@1.95,-.9 : 184EM
 tooth tooth below@.6,-.7 : 184EM1
@@ -342,8 +342,8 @@ hook ring@2.4,9 : 1865i1,I1,M1
 tooth tooth ring@3.1,6.4 : 1865M,F
 mga : 1866i,I,M,F
 sa diag@1.6,1.6 : 1867i,I
-sam diag@2,-1.1 : 1867M
-safin diag@2,-1.1 : 1867F
+sam diag@2.2,-1.55 : 1867M
+safin diag@2.2,-1.55 : 1867F
 pta : 1868i1,I
 under2 : 1868M
 ta slash@5.8,6.2 : 1869i,I
@@ -367,7 +367,7 @@ lead cha ring@3.2,6.4 : 1871i,I
 cha ring@2.1,6.4 : 1871M,F
 shin ring@1.6,6.3 : 1872i,I,M,F 1877i,I
 curl : 1873F1
-tooth tailup slash@2.8,-.6 slash@5.2,-.9 : 1874F
+tooth tailup slash@2.8,-1 slash@5.2,-1.3 : 1874F
 hookdrop : 1874F1
 hookdrop slash@.9,.3 slash@3.2,1.3 : 1874F2
 tra : 1875i1,I1,M1
@@ -389,9 +389,9 @@ aliend : 1887F
 crown cee : 1888i
 cee : 1888F 1897i,I,M,F 18A8i2,I2,M2
 hookv : 1889F
-crown khook slash@2.8,-.7 : 188Ai,I
-tooth khook slash@.8,-.7 : 188AM
-tooth hookdrop slash@.8,-.7 : 188AF
+crown khook slash@2.8,-1.1 : 188Ai,I
+tooth khook slash@.8,-1.1 : 188AM
+tooth hookdrop slash@.8,-1.1 : 188AF
 agca : 188Bi,I,M
 agca curl : 188BF
 agtta : 188Ci,I,M
@@ -409,21 +409,21 @@ agpa : 1892i,I,M
 agpb : 1892i1,I1,M1
 agpadrop : 1892F
 agpha : 1893i,I,M,F
-sam slash@1,-.8 slash@3.2,-.8 : 1894i,I,M 18A2M
-safin slash@1,-.8 slash@3.2,-.8 : 1894F 18A2F
+sam slash@1,-1.2 slash@3.2,-1.2 : 1894i,I,M 18A2M
+safin slash@1,-1.2 slash@3.2,-1.2 : 1894F 18A2F
 agzha : 1895i,I,M,F
 agza : 1896i,I,M
 agza curl : 1896F
 tda daleg@0,0 : 1898i,I,F,M
 agah : 1899i,I,M,F
-arch slash@6.4,6.2 ring@8.9,6.3 : 189Ai,I,M1
+arch slash@6.8,6.4 ring@9.4,6.4 : 189Ai,I,M1
 tooth tooth slash@1.6,6.2 ring@4.1,6.3 : 189AM,F
 crown_ ring@5.3,1.6 : 189Bi,I
 tooth_ gap ring@3.1,1.6 : 189BM,F
-sa topbar@2.6,0 ring@2.6,9 : 189Ci,I
-sam topbar@2.1,0 ring@2.1,9 : 189CM,F
-sa gap topbar@2.6,0 ring@6.2,6.3 : 189Di,I
-sam gap topbar@2.1,0 ring@5.7,6.3 : 189DM,F
+sa topbar@2.6,0 ring@2.6,9.55 : 189Ci,I
+sam topbar@2.1,0 ring@2.1,9.55 : 189CM,F
+sa gap topbar@2.6,0 ring@6.7,6.3 : 189Di,I
+sam gap topbar@2.1,0 ring@6.2,6.3 : 189DM,F
 lean ring@2.9,6.4 : 189Ei,I
 jmup ring@5.0,6.4 : 189EM
 jmup curl ring@5.0,6.4 : 189EF
@@ -432,19 +432,19 @@ jm gap ring@2.0,6.4 ring@5.0,6.4 : 189FM,F
 tda slash@2,6.1 : 18A0i,I,M
 tdaleg slash@2,6.1 : 18A0i1,I1,M1
 tda curl slash@2,6.1 : 18A0F
-ta gap slash@5.8,6.2 ring@8.2,6.3 : 18A1i,I
-pta gap slash@6.1,6.2 ring@8.5,6.3 : 18A1i1,I1
+ta gap slash@6.2,6.4 ring@8.8,6.4 : 18A1i,I
+pta gap slash@6.8,6.4 ring@9.4,6.4 : 18A1i1,I1
 under slash@1.5,6.2 ring@4.1,6.3 : 18A1M,F
 under2 slash@1.5,6.2 ring@4.1,6.3 : 18A1M1
-sa slash@1.6,-.8 slash@3.8,-.8 : 18A2i,I
+sa slash@1.6,-1.2 slash@3.8,-1.2 : 18A2i,I
 lean : 18A3i,I
 jmup : 18A3M,F
-sa diag@1.6,1.6 ring@2.6,8.9 : 18A4i,I
-sa topbar@2.6,0 diag@1.6,1.6 ring@2.6,9 : 18A4i1,I1
-sam diag@2,-1.1 ring@2.1,8.9 : 18A4M,F
-sam topbar@2.1,0 diag@2,-1.1 ring@2.1,9 : 18A4M1
-sa ring@2.6,8.9 : 18A5i,I
-sam ring@2.1,8.9 : 18A5M,F
+sa diag@1.6,1.6 ring@2.6,9.55 : 18A4i,I
+sa topbar@2.6,0 diag@1.6,1.6 ring@2.6,9.55 : 18A4i1,I1
+sam diag@2.2,-1.55 ring@2.1,9.55 : 18A4M,F
+sam topbar@2.1,0 diag@2.2,-1.55 ring@2.1,9.55 : 18A4M1
+sa ring@2.6,9.55 : 18A5i,I
+sam ring@2.1,9.55 : 18A5M,F
 halfu : 18A6i,I,M
 halfufin : 18A6F
 halfya : 18A7i,I
@@ -486,7 +486,7 @@ SIGNS = """
 1806 / todo soft hyphen / M 1 4 L 5.2 4 / a short bar on the line of the writing
 1807 / sibe syllable boundary marker / M 0 4 L 3.1 4 M .5 4 L .6 1 / a bar with one tooth
 1808 / manchu comma / M 1 5.7 C 2 5.7 2.6 5 2.6 4 C 2.6 3 2 2.3 1 2.3 / a small bow that opens to the start of the line
-1809 / manchu full stop / M 1 5.7 C 2 5.7 2.6 5 2.6 4 C 2.6 3 2 2.3 1 2.3 M 3.3 5.7 C 4.3 5.7 4.9 5 4.9 4 C 4.9 3 4.3 2.3 3.3 2.3 / two small bows, one after the other
+1809 / manchu full stop / M 1 5.7 C 2 5.7 2.6 5 2.6 4 C 2.6 3 2 2.3 1 2.3 M 4.1 5.7 C 5.1 5.7 5.7 5 5.7 4 C 5.7 3 5.1 2.3 4.1 2.3 / two small bows, one after the other
 1810 / zero / O 2.8 3.6 2.05 3.24 / a tall ring
 1811 / one / M .7 .36 L 2.2 .36 C 4 .36 4.8 1.6 4.8 3.8 C 4.8 5.9 3.9 6.8 2.7 6.8 C 1.3 6.8 .6 5.9 .6 4.7 C .6 3.6 1.3 3 2.7 3.05 / like the figure 9 with its ring left open
 1812 / two / M 1.4 0 C .8 1.5 .8 3 .8 3.9 C .8 6 1.7 6.8 2.9 6.8 C 4.3 6.8 5 5.9 5 4.4 C 5 2.9 4.3 1.5 3.6 .36 L 5.8 .36 / a tall arch with a foot to the right
@@ -499,13 +499,13 @@ SIGNS = """
 1819 / nine / M 3.2 0 C 1.6 1.7 .8 3 .8 4.6 C .8 6 1.6 6.8 2.6 6.8 C 3.7 6.8 4.3 6.1 4.3 5.2 C 4.3 4.3 3.8 3.8 3 3 L 4.9 3 / a hook that curls back to a short foot
 11660 / birga with ornament / =B 0 0 =P 5.7 5.8 4.2 / the opening hook with one bow
 11661 / rotated birga / =R 0 0 / the opening hook lying down
-11662 / double birga with ornament / =w .85 =H 0 2.6 .75 =B 0 -1 .75 =P 4.4 6.9 3.2 =P 4.4 3.3 3.2 / two opening hooks, one on the other, with two bows
-11663 / triple birga with ornament / =w .75 =H 0 3.9 .6 =H 0 1.5 .6 =B 0 -.9 .6 =P 3.6 7.3 2.2 =P 3.6 4.9 2.2 =P 3.6 2.5 2.2 / three opening hooks, one on the other, with three bows
-11664 / birga with double ornament / =B 0 0 =P 5.6 5.8 4.2 =P 7.4 5.8 4.2 =w .75 =V 1 -2.7 / the opening hook with two bows, over two curls and a tick
-11665 / rotated birga with ornament / =w .85 =R 0 1.6 =P 8.6 7.2 3.9 =w .7 =V 1 1.8 .8 =V 1 -.2 .8 =V 1 -2.2 .8 / the lying hook with a bow, over three rows of curls
+11662 / double birga with ornament / =w .75 =H 0 2.2 .75 =B 0 -1 .75 =P 4.5 6.9 3.5 =P 4.5 3.4 3.5 / two opening hooks, one on the other, with two bows
+11663 / triple birga with ornament / =w .62 =H 0 3.9 .6 =H 0 1.5 .6 =B 0 -.9 .6 =P 3.7 7.3 2.4 =P 3.7 4.9 2.4 =P 3.7 2.5 2.4 / three opening hooks, one on the other, with three bows
+11664 / birga with double ornament / =B 0 0 =P 5.6 5.8 4.2 =P 7.4 5.8 4.2 / the opening hook with two bows
+11665 / rotated birga with ornament / =R 0 0 =P 8.6 5.6 3.9 / the lying hook with a bow
 11666 / rotated birga with double ornament / =R 0 0 =P 8.6 5.6 3.9 =P 10.3 5.6 3.9 / the lying hook with two bows
 11667 / inverted birga / =I 0 0 / the opening hook upside down
-11668 / inverted birga with double ornament / =I 0 0 =P 5.8 3.5 4.1 =P 7.5 3.5 4.1 / the opening hook upside down with two bows
+11668 / inverted birga with double ornament / =I 0 0 =P 6.3 3.5 4.1 =P 8 3.5 4.1 / the opening hook upside down with two bows
 11669 / swirl birga / =W 0 0 / two hooks that curl round each other
 1166A / swirl birga with ornament / =W 0 0 =P 7.2 5.6 5.4 / two hooks that curl round each other, with a bow
 1166B / swirl birga with double ornament / =W 0 0 =P 7.2 5.6 5.4 =P 8.9 5.6 5.4 / two hooks that curl round each other, with two bows
@@ -513,11 +513,11 @@ SIGNS = """
 """
 OPENING = {                                                 # the parts of the opening signs, see _ornament
     "B": "M 2.4 2.1 C 1.6 2.3 1.4 3.2 1.4 4 C 1.4 5 2 5.7 3 5.7 C 4.2 5.7 4.8 4.8 4.8 3.6 C 4.8 2 3.6 .4 2.5 -.9",
-    "H": "M 2.4 2.1 C 1.6 2.3 1.4 3.2 1.4 4 C 1.4 5 2 5.7 3 5.7 C 4.2 5.7 4.8 4.8 4.8 3.9 C 4.8 3 4.3 2.4 3.6 1.9",
+    "H": "M 2.6 3 C 1.8 2.9 1.4 3.4 1.4 4 C 1.4 5 2 5.7 3 5.7 C 4.2 5.7 4.8 4.8 4.8 3.9 C 4.8 3 4.3 2.4 3.6 1.9",
     "R": "M 1 4.4 C 2.6 3 4.4 2 5.8 2 C 7 2 7.7 2.7 7.7 3.6 C 7.7 4.7 6.9 5.4 5.9 5.4 C 5 5.4 4.4 4.9 4 4.2",
     "I": "M 2.6 5.9 C 3.9 4.7 5.2 3.1 5.2 1.6 C 5.2 .2 4.4 -.5 3.2 -.5 C 2 -.5 1.4 .3 1.4 1.2 C 1.4 2.3 2.3 2.9 3.2 3.4",
     "W": "M 2.5 5.7 C 1.3 4.4 1.3 3 1.3 2.4 C 1.3 .9 1.8 .2 2.9 .2 C 3.9 .2 4.4 .7 4.4 1.7 M 3.2 3.3 C 2.9 4.6 3.6 5.5 4.6 5.5 C 5.9 5.5 6.5 4.6 6.5 3.4 C 6.5 2 6 .9 5.4 0",
-    "V": "M 1.6 .1 C 2 1.3 1.5 1.5 1.1 1.5 C .3 1.5 0 .8 0 .3 C 0 -.4 .4 -.8 1.1 -.8 C 1.5 -.8 1.8 -.6 1.8 -.2 M 3.8 .1 C 4.2 1.3 3.7 1.5 3.3 1.5 C 2.5 1.5 2.2 .8 2.2 .3 C 2.2 -.4 2.6 -.8 3.3 -.8 C 3.7 -.8 4 -.6 4 -.2 M 4.7 1.2 L 5.2 -.8 L 6.2 1.5",
+    "V": "M 1.35 .1 C 1.35 -.5 1.1 -.8 .75 -.8 C .25 -.8 0 -.3 0 .3 C 0 1 .4 1.5 1 1.5 C 1.8 1.5 2.1 1 2.45 .5 M 3.7 0 C 3.7 -.55 3.5 -.8 3.2 -.8 C 2.7 -.8 2.45 -.3 2.45 .3 C 2.45 1 2.85 1.5 3.45 1.5 C 4.6 1.5 5.1 .2 5.45 -.8 L 6.35 1.5",
 }
 
 
@@ -658,8 +658,9 @@ for _line in SIGNS.strip().split("\n"):                      # punctuation, digi
     _c, _name, _cmd, _words = re.split(r" / ", _line); _c = int(_c, 16); WORDS[_c] = _words
     LETTERS[f"uni{_c:04X}"] = (_c, lambda P, t=_cmd: (_ornament(P, t), dict(xl=None, xr=None))); _bodies[f"uni{_c:04X}"] = lambda P, t=_cmd: _ornament(P, t)
 _add("uni180A", 0x180A, "conn", 1, 1); WORDS[0x180A] = "a bar on the line that makes a join longer"
-for _c, _t, _w in ((0x1885, "=w .8 =V -5.6 10.4", "two small curls and a tick, above the letter"), (0x1886, "=w .7 =V -5.6 10.2 .85 =V -5.6 12.2 .85 =V -5.6 14.2 .85", "three rows of two small curls and a tick, above the letter"), (0x18A9, "M -3 -2.6 L -1.6 -2.6 C -.6 -2.6 -.4 -3.2 -.7 -4", "a small hook below the letter")):     # signs over or under the letter before them
+for _c, _t, _w in ((0x1885, "=w .74 =V -5.6 10.4", "two small curls and a tick, above the letter"), (0x1886, "=w .58 =V -5.6 10.2 .75 =V -5.6 12.8 .75 =V -5.6 15.4 .75", "three rows of two small curls and a tick, above the letter"), (0x18A9, "M -3 -2.6 L -1.6 -2.6 C -.6 -2.6 -.4 -3.2 -.7 -4", "a small hook below the letter")):     # signs over or under the letter before them
     WORDS[_c] = _w; LETTERS[f"uni{_c:04X}"] = (_c, lambda P, t=_t: (_ornament(P, t), dict(xl=0, xr=0))); _bodies[f"uni{_c:04X}"] = lambda P, t=_t: _ornament(P, t)
+AS_TYPED = True                                             # the published font keeps another form under the bare code of 126 letters: describe the letter that a reader sees
 JOINERS = (0x180B, 0x180C, 0x180D, 0x180E, 0x180F, 0x202F)
 
 # Which form a letter takes in a word. One rule a line: letters, position, the variant it takes | letters just before _ letters just after.
@@ -817,4 +818,4 @@ _pairs = _text.replace("\n", " ") + " " + _made
 QA = dict(
     code="Mong", ocr=None, letters=_l, words=_pairs, ref="ᠰ", marks=[], joined=False,
     joins=lambda a, b: bool(_joins.get(a, (0, 0))[1] and _joins.get(b, (0, 0))[0]), trusted=["npm/noto-sans-mongolian"], pointed=_pairs, room=(-460, 1700))
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ᠢᠵᠶᡕᡪᠸᡶᠯᠰᠱᠳᠷᡵᡌᡑᡖᡗᡚᡧᡲᡷᢂᢇᢈᢗᢨᢎᢑᢒᢔᢢᢘᢟᢠᢦᢧ᠒᠙", "where two strokes meet": "ᠬᠭᡣᡴᠮᡏᠯᠽᡀᡇᡗᡟᡤᡥᡬᢃᢏᢖᢚᢪ᠓𑙣"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ᠢᠵᠶᡕᡪᠸᡶᠯᠰᠱᢤᢥᠳᠷᡵᡌᡑᡖᡗᡚᡧᡲᡷᢂᢇᢈᢗᢨᢎᢑᢒᢔᢢᢘᢟᢠᢦᢧ᠒᠙", "where two strokes meet": "ᠬᠭᡣᡴᠮᡏᠯᠽᡀᡇᡗᡟᡤᡥᡬᢃᢏᢖᢚᢪ᠓𑙣"}      # looked at zoomed in (qa_zoom.py)
