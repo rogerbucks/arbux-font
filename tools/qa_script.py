@@ -320,21 +320,35 @@ def _images(face, letters, ref, px):
     return np.array(out)
 
 
+def twins(cfg):
+    """Pairs of letters that every trusted font draws alike, such as the Javanese digits that are also letters. Taking one for the other is no mistake.
+    A small letter that repeats its own capital, as c does with C, counts as one too: only its size tells them apart, and the letters beside it show that."""
+    L = cfg["letters"]; out = None
+    for t in cfg["trusted"]:
+        v = _images(Face(t), L, cfg.get("ref", "\u05D1"), 40)[:, 0].reshape(len(L), -1); v = v - v.mean(1)[:, None]; v /= np.maximum(np.linalg.norm(v, axis=1), 1e-6)[:, None]
+        m = v @ v.T; at = {c: i for i, c in enumerate(L)}
+        for c, i in at.items():
+            k = at.get(c.swapcase(), i); m[i, k] = 1 if m[i, k] > 0.8 else m[i, k]
+        i, j = np.nonzero(np.triu(m > 0.985, 1)); pairs = {frozenset((L[a], L[b])) for a, b in zip(i, j)}; out = pairs if out is None else out & pairs
+    return out
+
+
 def matching(cfg, path):
     """For scripts that no text recogniser knows. Every letter is drawn small, softened, and matched against every letter of a trusted font.
     Passes when Arbux Regular is misread no more often than the trusted fonts are by one another (or than 1 letter in 20 with one trusted font)."""
     L = cfg["letters"]; sizes = (12, 16, 40); T = cfg["trusted"]; short = lambda f: os.path.basename(f).split(".")[0]
-    who = [(f"Arbux {w}", path, w) for w in (200, 400, 700, 800)] + [(short(f), f, None) for f in T]; rate = {}; wrong = {w[0]: collections.Counter() for w in who}
+    held = lambda f: _images(Face(f), L, cfg["ref"], 40).any((1, 2, 3)) & (lambda cmap: np.array([all(ord(x) in cmap for x in c) for c in L]))(TTFont(f).getBestCmap()); has = {f: held(f) for f in [path, *T]}      # a font is not asked about a letter it lacks
+    same = twins(cfg); who = [(f"Arbux {w}", path, w) for w in (200, 400, 700, 800)] + [(short(f), f, None) for f in T]; rate = {}; wrong = {w[0]: collections.Counter() for w in who}
     for px in sizes:
         soft = lambda a: ndimage.gaussian_filter(a, (0,) * (a.ndim - 2) + (px / 16,) * 2)
-        flat = lambda a: (lambda v: v / np.linalg.norm(v, axis=-1, keepdims=True))(a.reshape(*a.shape[:-2], -1) - a.mean((-1, -2))[..., None])
+        flat = lambda a: (lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-6))(a.reshape(*a.shape[:-2], -1) - a.mean((-1, -2))[..., None])
         plate = {f: flat(np.array([soft(_images(Face(f), L, cfg["ref"], px)[:, i]) for i in range(4)])) for f in T}
         for name, f, w in who:
             me = flat(soft(_images(Face(f, w, max(5, min(72, px))), L, cfg["ref"], px)[:, 0])); got = []
             for t in T:
                 if t == f:
                     continue
-                best = np.max([me @ q.T for q in plate[t]], axis=0).argmax(1); got.append(np.mean(best != np.arange(len(L))) * 1000)
+                score = np.max([me @ q.T for q in plate[t]], axis=0); score[:, ~has[t]] = -9; best = score.argmax(1); best[~(has[f] & has[t])] = np.nonzero(~(has[f] & has[t]))[0]; best = np.array([i if frozenset((L[i], L[j])) in same else j for i, j in enumerate(best)]); got.append(np.sum(best != np.arange(len(L))) / max(1, np.sum(has[f] & has[t])) * 1000)
                 wrong[name].update((L[i], L[j]) for i, j in enumerate(best) if i != j)
             rate.setdefault(name, []).append(np.mean(got) if got else None)
     print(f"2 matching (no text recogniser knows this script): letters per 1,000 that look most like another letter of a trusted font, {len(L)} letters, at " + ", ".join(f"{p}px" for p in sizes))
@@ -373,9 +387,10 @@ def reading(script, cfg, path, n):
     return ok
 
 
-def rasters(face, letters, ref, square=False, n=128):
+def rasters(face, letters, ref, square=False, n=128, pad=0, common=()):
     """{letter: its ink on a grid}. Scaled so a letter of normal height (ref) fills 60% (45% where capitals are taller), and so that
-    capitals and small letters each have the same middle width in every font: a narrower design is not a wrong letter."""
+    capitals and small letters each have the same middle width in every font: a narrower design is not a wrong letter. pad: more room on every side, for scripts whose letters reach far beyond the line.
+    common: the letters that every font has, for that middle width."""
     path = {c: face.path(face.shape(c)[0][0][0]) for c in letters}; box = {c: p.computeTightBounds() for c, p in path.items()}
     if square:                                             # every font's square, the edges only one syllable in ten passes, on the same frame
         x0, y0, x1, y1 = (np.percentile([getattr(b, side)() for b in box.values()], p) for side, p in (("left", 10), ("top", 10), ("right", 90), ("bottom", 90))); out = {}
@@ -384,10 +399,10 @@ def rasters(face, letters, ref, square=False, n=128):
             g.drawPath(path[c], skia.Paint(AntiAlias=True)); out[c] = s.makeImageSnapshot().toarray()[:, :, 3] > 100
         return out
     b = box[ref]; high = b.bottom() - b.top(); tall = ref == "ප"; k = n * (0.45 if any(c.isupper() for c in letters) else 0.5 if tall else 0.6) / high; out = {}
-    wide = {up: np.median([box[c].width() for c in letters if c.isupper() == up] or [1]) for up in (True, False)}
+    wide = {up: np.median([box[c].width() for c in common or letters if c.isupper() == up] or [1]) for up in (True, False)}
     for c in letters:
         r = box[c]; kx = k * high * (1.15 if c.isupper() else 0.9) / wide[c.isupper()]
-        s = skia.Surface(n, n); g = s.getCanvas(); g.translate(n / 2, n * (0.76 if tall else 0.72)); g.scale(kx, -k); g.translate(-(r.left() + r.right()) / 2, -b.top())
+        s = skia.Surface(n + 2 * pad, n + 2 * pad); g = s.getCanvas(); g.translate(pad, pad); g.translate(n / 2, n * (0.76 if tall else 0.72)); g.scale(kx, -k); g.translate(-(r.left() + r.right()) / 2, -b.top())
         g.drawPath(path[c], skia.Paint(AntiAlias=True)); out[c] = s.makeImageSnapshot().toarray()[:, :, 3] > 100
     return out
 
@@ -398,7 +413,7 @@ def topo(a):
     return int((np.atleast_1d(sizes) > 6).sum()), sum(1 for i in range(2, nb + 1) if (bg == i).sum() > 6)
 
 
-def compare(L, mine, others, rivals=None, holes=False, near=1.0):
+def compare(L, mine, others, rivals=None, holes=False, near=1.0, same=()):
     """{letter: why it looks unlike the same letter in the other fonts}. rivals(l): the letters it could be taken for, or all.
     holes: count holes only. In Korean it is a matter of style whether the letters of a syllable touch.
     near: how much closer the wrong letter must be. Below 1, a tie does not count."""
@@ -406,15 +421,17 @@ def compare(L, mine, others, rivals=None, holes=False, near=1.0):
     far = lambda v: np.partition(v, k := int(len(v) * 0.93))[k] if len(v) else 99
     # In a crowded square a whole missing stroke hardly moves the average, but the worst 7% of the ink shows it at once
     apart = (lambda a, b: max(far(a), far(b)) + (a.mean() + b.mean()) / 2) if holes else (lambda a, b: (a.mean() + b.mean()) / 2)
-    F = [{m: field(o[m]) for m in L} for o in others]; spots = [{m: np.flatnonzero(o[m]) for m in L} for o in others]; out = {}
+    F = [{m: field(o[m]) for m in L if m in o} for o in others]; spots = [{m: np.flatnonzero(o[m]) for m in L if m in o} for o in others]; out = {}
     for l in L:
+        if l not in mine or not any(l in o for o in others):
+            continue                                   # nothing to compare with
         a = mine[l]; fa = field(a).ravel(); at = np.flatnonzero(a); why = []
-        kind = (lambda q: topo(q)[1]) if holes else topo; votes = collections.Counter(kind(o[l]) for o in others); t = kind(a)
+        kind = (lambda q: topo(q)[1]) if holes else topo; votes = collections.Counter(kind(o[l]) for o in others if l in o); t = kind(a)
         if t not in votes:
             why.append(f"parts/holes {t}, trusted {dict(votes)}")
-        d = {m: np.median([apart(fa[p[m]], f[m].ravel()[at]) for p, f in zip(spots, F) if len(p[m])]) for m in (rivals(l) if rivals else L)}
+        d = {m: np.median(v) for m in (rivals(l) if rivals else L) if (v := [apart(fa[p[m]], f[m].ravel()[at]) for p, f in zip(spots, F) if m in p and len(p[m])])}
         best = min(d, key=d.get)
-        if best != l and d[best] < d[l] * near:
+        if best != l and d[best] < d[l] * near and frozenset((l, best)) not in same:
             why.append(f"closest to {best} ({d[best]:.2f}), itself {d[l]:.2f}")
         if why:
             out[l] = "; ".join(why)
@@ -470,8 +487,14 @@ def shapes(cfg, path):
         return shapes_many(cfg, path)
     L = cfg["letters"]; ref = cfg.get("ref", "\u05D1")
     near = cfg.get("rivals"); h = near is not None
-    refs = [rasters(Face(f), L, ref, h) for f in cfg["trusted"]]; me = rasters(Face(path, 400, 16), L, ref, h)
-    jobs = [(L, me, refs, near, h)] + [(L, q, refs[:i] + refs[i + 1:], near, h) for i, q in enumerate(refs)]
+    pad = cfg.get("pad", 0); same = twins(cfg) if not h else ()
+    cmaps = [TTFont(f).getBestCmap() for f in cfg["trusted"]]; held = [{l for l in L if all(ord(x) in m for x in l)} for m in cmaps]
+    common = [l for l in L if all(l in k for k in held)]; kw = dict(square=h, pad=pad, common=common)
+    refs = [{l: a for l, a in rasters(Face(f), L, ref, **kw).items() if l in k} for f, k in zip(cfg["trusted"], held)]; me = rasters(Face(path, 400, 16), L, ref, **kw)
+    alone = [l for l in L if not any(l in q for q in refs)]
+    if alone:
+        print("  not compared, because no trusted font has them:", " ".join(alone))
+    jobs = [(L, me, refs, near, h, 1.0, same)] + [(L, q, refs[:i] + refs[i + 1:], near, h, 1.0, same) for i, q in enumerate(refs)]
     if len(L) > 200:
         from multiprocessing import Pool
         with Pool() as pool:
@@ -479,10 +502,12 @@ def shapes(cfg, path):
     else:
         odd, *usual = [compare(*j) for j in jobs]
     usual = [len(u) for u in usual]
-    print("3 shape: letters to look at")
+    print("3 shape: letters to look at" + (f" ({len(same)} pairs are the same shape in every trusted font: " + " ".join(sorted("".join(sorted(p)) for p in same)) + ")" if same else ""))
     for l, why in list(odd.items())[:60]:
         print(f"  {l} {ud.name(l)}: {why}")
     print(f"  {len(L) - len(odd)} of {len(L)} match in parts, holes and nearest letter; standing out: Arbux {len(odd)}, each trusted font against the rest {usual}")
+    if len(refs) == 1:                                     # one font can't show whether a small ring that closes is taste or a mistake: only the nearest letter counts
+        odd = [l for l, why in odd.items() if "closest" in why]; print(f"  one trusted font: {len(odd)} closest to another letter, at most 1 in 20 allowed ({len(L) // 20})"); return len(odd) > len(L) // 20
     return len(odd) > np.median(usual)
 
 
@@ -532,6 +557,22 @@ def squares(path, limit=25):
 def _look_job(job): return _look(job)
 
 
+def crossing(path, words):
+    """The words in which a published font also draws one letter or sign through another."""
+    f = Face(path); k = 1000 / f.upem; out = set()
+    for t in set(words):
+        ink = []
+        for g, _, x, y in f.shape(t)[0]:
+            m = skia.Matrix(); m.setScale(k, k); m.preTranslate(x, y); p = skia.Path(f.path(g)); p.transform(m); ink.append(simple(p))
+        for i, a in enumerate(ink):
+            for b in ink[i + 1:]:
+                if skia.Rect.Intersects(a.computeTightBounds(), b.computeTightBounds()):
+                    q = skia.Op(a, b, skia.kIntersect_PathOp)
+                    if q and not q.isEmpty() and q.computeTightBounds().width() * q.computeTightBounds().height() > 60 ** 2:      # a whole crossing, not the foot of a stem
+                        out.add(t)
+    return out
+
+
 def real_text(cfg, path, n, script=None):
     attached = getattr(__import__(f"script_{script}"), "ATTACHED", set()) if script else set()      # signs that run on from their letter's stem
     TT = TTFont(path); marks = {g for g, k in TT["GDEF"].table.GlyphClassDef.classDefs.items() if k == 3} if "GDEF" in TT and TT["GDEF"].table.GlyphClassDef else set()
@@ -552,12 +593,13 @@ def real_text(cfg, path, n, script=None):
     if cfg.get("hanging"):
         import importlib
         mod = importlib.import_module(f"script_{script}"); attached = getattr(mod, "ATTACHED", set()); under = {(w, o): getattr(mod, "height", lambda p: p.CAP)(bs.params(w, o)) * 0.80 for w in (200, 400, 800) for o in (5, 16)}
+    cross = crossing(cfg["trusted"][0], words) if cfg.get("as_published") else set()      # scripts whose deep letters run through what stands below them, in published fonts too
     slab = lambda top: skia.Path().addRect(skia.Rect.MakeLTRB(-9e3, -3e3, 9e3, top))
     def look(job):                                          # one weight and size, a quarter of the words
         (w, o), part = job; bad = collections.Counter(); ex = {}; f = Face(path, w, o)
         for t in words[part::4]:
             run, _ = f.shape(t); cl = [c for _, c, _, _ in run]
-            meets = cfg.get("touch") and re.search(cfg["touch"], t)
+            meets = cfg.get("touch") and re.search(cfg["touch"], t) or t in cross
             note = lambda k: k in ("letters touch", "mark touches letter", *cfg.get("joins", ())) and meets or (bad.update([k]), ex.setdefault(k, []).append((t, w, o)))
             if any(g == 0 for g, *_ in run):
                 note("missing glyph")
@@ -599,6 +641,8 @@ def real_text(cfg, path, n, script=None):
             bad.update(b)
             for k, v in e.items():
                 ex.setdefault(k, []).extend(v)
+    if cross:
+        print(f"  {len(cross)} words left out of the touching check: a published font also draws one part through another there")
     print(f"4 real text: {len(words)} words and letter-and-point pairs, 5 weights and sizes:", "PASS" if not bad else dict(bad))
     for k, v in ex.items():
         print(f"  {k}: " + "  ".join(f"{t} ({' '.join('%04X' % ord(c) for c in t)}) {w}/{o}" for t, w, o in v[:14]))

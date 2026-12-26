@@ -25,7 +25,7 @@ FORMS, NOTES = table("""
 1A2F / G M .05 .77 C .13 .88 .23 .93 .37 .93 C .59 .93 .74 .79 .74 .60 C .74 .32 .47 .14 .02 .05 C .43 .13 .66 .03 .84 -.20 / the letter da: a bow open at the left that runs to a point at the lower left, then a tail to the right
 1A30 / G M .13 .66 C .08 .70 .06 .75 .06 .79 C .06 .87 .12 .92 .19 .92 C .28 .92 .32 .86 .32 .76 C .34 .86 .41 .92 .49 .92 C .59 .92 .62 .85 .62 .76 C .62 .44 .07 .41 .07 .19 C .07 .10 .13 .05 .21 .05 C .39 .05 .51 .12 .56 .31 C .61 .12 .70 .05 .82 .05 C 1.00 .05 1.10 .19 1.10 .38 C 1.10 .62 .98 .82 .80 .98 / the letter low ratha: a double curl over a wave that ends in a tall arm at the right
 1A31 / G M .47 .05 C .22 .09 .07 .24 .07 .50 C .07 .76 .21 .93 .45 .93 C .67 .93 .80 .77 .80 .54 C .80 .36 .73 .27 .73 .17 C .73 .09 .81 .05 .92 .05 C 1.04 .05 1.12 .09 1.12 .17 C 1.12 .27 1.06 .36 1.06 .54 C 1.06 .77 1.19 .93 1.41 .93 C 1.64 .93 1.78 .76 1.78 .50 C 1.78 .24 1.62 .09 1.38 .05 / the letter rana: two round arches joined by a small bowl at the foot
-1A32 / G O .40 .50 .39 .44 M .78 .54 C .78 .76 .92 .93 1.15 .93 C 1.38 .93 1.51 .76 1.51 .50 C 1.51 .23 1.38 .05 1.15 .05 C 1.07 .05 1.00 .07 .95 .10 / the letter high ta: a ring joined to a bow open at the lower left
+1A32 / G O .40 .50 .365 .44 M .76 .54 C .76 .76 .90 .93 1.12 .93 C 1.34 .93 1.47 .76 1.47 .50 C 1.47 .23 1.34 .05 1.12 .05 C 1.04 .05 .97 .07 .92 .10 / the letter high ta: a ring joined to a bow open at the lower left
 1A33 / G M 1.08 -.00 C 1.08 .06 1.09 .13 1.09 .20 C 1.09 .68 .88 .93 .43 .93 C .21 .93 .07 .85 .07 .72 C .07 .58 .19 .51 .43 .51 C .19 .51 .07 .40 .07 .27 C .07 .13 .15 .05 .28 .05 C .40 .05 .48 .13 .48 .28 C .48 .13 .55 .05 .66 .05 C .78 .05 .84 .13 .85 .24 / the letter high tha: a big bow whose left side bends inward, with a wave at the foot inside
 1A34 / G M .24 .96 C .13 .80 .07 .66 .07 .50 C .07 .20 .24 .05 .59 .05 C .80 .05 .91 .14 .91 .28 C .91 .42 .78 .51 .56 .51 C .76 .51 .88 .60 .88 .74 C .88 .86 .81 .93 .69 .93 C .61 .93 .55 .89 .51 .83 / the letter low ta: a tall arm at the left into a bowl whose right side is like a 3
 1A35 / G M .49 .32 C .48 .15 .42 .05 .29 .05 C .15 .05 .07 .21 .07 .45 C .07 .74 .23 .93 .50 .93 M .49 .31 C .50 .15 .57 .05 .69 .05 C .84 .05 .92 .21 .92 .45 C .92 .74 .77 .93 .48 .93 / the letter low tha: a ring whose foot bends up to a point in the middle
@@ -147,7 +147,7 @@ def _low(text):
     def form(P):
         size = 0.6
         for _ in range(2):
-            st = draw(K(P, P.cap * size), text, 0.55); b = [s.p.computeTightBounds() for s in st]; x0, x1 = min(r.left() for r in b), max(r.right() for r in b); y0, y1 = min(r.top() for r in b), max(r.bottom() for r in b)
+            st = draw(K(P, P.cap * size), text, 0.3); b = [s.p.computeTightBounds() for s in st]; x0, x1 = min(r.left() for r in b), max(r.right() for r in b); y0, y1 = min(r.top() for r in b), max(r.bottom() for r in b)
             size = min(size, size * 0.8 * P.cap / (y1 - y0))
         for s in st:
             s.p.offset(-(x0 + x1) / 2, -y1 - P.W * 0.45); s.wf *= 0.85
@@ -181,7 +181,7 @@ _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0x1A20, 0x1A4D)]; _s = [chr(u) for u in FORMS if 0x1A55 <= u < 0x1A73]
 _words += " " + " ".join(l + m for l in _c for m in (*_m, *_s)) + " " + " ".join(a + "\u1A60" + b for a in "\u1A20\u1A23\u1A37\u1A48" for b in _c)
-QA = dict(
+QA = dict(pad=64,
     code="Lana", ocr=None, letters=[c for c in _l if c not in "ᩕᩗᩡᩣᩤᩭᩮᩯᩰᩱᩲ"], words=_words, ref="ᨣ", marks=_m, joined=False,
     trusted=["npm/noto-sans-tai-tham", "noto/NotoSansTaiTham-Regular.ttf"], pointed=_words, room=(-1500, 2300))
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ᨢᨬᨺᩎᩏᩐ᪑᪭᩶ᨰᨳᨾ", "where two strokes meet": "ᨮᨲᩡ᪔᪬ᩨ"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"where two strokes of a small letter below another one meet": ["uni1A25.low", "uni1A2C.low", "uni1A2E.low", "uni1A30.low", "uni1A33.low", "uni1A3E.low"], "a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ᨢᨬᨺᩎᩏᩐ᪑᪭᩶ᨰᨳᨾ", "where two strokes meet": "ᨮᨲᩡ᪔᪬ᩨ"}      # looked at zoomed in (qa_zoom.py)

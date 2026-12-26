@@ -118,7 +118,7 @@ def draw(k, text, ease=1.0):
         elif cmd == "W":
             share, = take(1)
         elif cmd == "T":
-            take(2 if toks[i + 1] != "M" and re.match(r"[\d.]", toks[i + 1]) else 1)
+            take(2 if toks[i + 1] != "M" and re.match(r"-?[\d.]", toks[i + 1]) else 1)
         elif cmd in "ENYQ":
             pass
         elif cmd == "A":
@@ -252,7 +252,7 @@ def alphabet(module, forms, small=None, words=None, spread=(1.25, 1.18), ease=0.
         for u in below:
             signs[f"uni{u:04X}.low"] = (None, "low", lambda P, t=own_low.get(u, forms[u]): lowered(P, draw(K(P, P.cap * high * scale, wide), t, bold * 0.72)))
         rule = f"feature blwf {{\n" + "".join(f" sub uni{joiner:04X} uni{u:04X} by uni{u:04X}.low;\n" for u in below) + "} blwf;\n"
-    tuck = {u: (float(m[1]), float(m[2] or 0)) for u, t in forms.items() for m in [re.search(r"\bT ([\d.]+)(?: ([\d.]+))?", t)] if m}
+    tuck = {u: (float(m[1]), float(m[2] or 0)) for u, t in forms.items() for m in [re.search(r"\bT (-?[\d.]+)(?: (-?[\d.]+))?", t)] if m}
     seats = {u: [float(v) for v in m.groups()] for u, t in forms.items() for m in re.finditer(r"(?:^|\s)A" + r" (-?[\d.]+)" * 4, t)}      # the last one counts
 
     def seated(name, P, st):

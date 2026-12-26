@@ -140,18 +140,18 @@ FORMS, NOTES = table("""
 16F85 / G M .05 .54 L .05 .045 L .25 .045 h .42 .18 v .25 .31 L .05 .31 / a small sign after the letter: like the small letter b with a flat foot
 16F86 / G M .16 .5 C .08 .46 .05 .4 .05 .34 v .22 .2 L .4 .2 M .4 .5 L .4 .045 / a small sign after the letter: like the digit 4 with a round bowl
 16F87 / G M .05 .4 L .05 .195 v .2 .045 h .35 .195 L .35 .25 v .5 .4 h .65 .25 L .65 .045 / a small sign after the letter: a wave: a small bowl that runs into a small arch
-16F93 / G M 0.049 0.357 L 0.331 0.357 M 0.190 0.357 L 0.190 0.045 / a small tone letter on the line: like the letter T
-16F94 / G M 0.067 0.445 L 0.322 0.445 L 0.173 0.261 L 0.199 0.261 h 0.349 0.155 v 0.190 0.045 C 0.120 0.045 0.076 0.067 0.049 0.111 / a small tone letter on the line: like the digit 3 with a flat top
-16F95 / G M 0.049 0.045 L 0.049 0.357 L 0.225 0.164 L 0.401 0.357 L 0.401 0.045 / a small tone letter on the line: like the letter M
-16F96 / G M 0.049 0.045 L 0.049 0.357 L 0.269 0.357 / a small tone letter on the line: a short stem with a bar at the top to the right
-16F97 / G M 0.331 0.375 C 0.305 0.428 0.252 0.445 0.199 0.445 C 0.032 0.445 0.023 0.287 0.199 0.247 C 0.393 0.208 0.375 0.045 0.190 0.045 C 0.129 0.045 0.076 0.067 0.049 0.120 / a small tone letter on the line: like the letter S
-16F98 / G M 0.049 0.357 L 0.049 0.045 L 0.269 0.045 / a small tone letter on the line: like the letter L
-16F99 / G M 0.155 0.445 L 0.155 0.164 C 0.155 0.085 0.199 0.045 0.252 0.045 C 0.296 0.045 0.322 0.058 0.349 0.093 M 0.041 0.313 L 0.305 0.313 / a small tone letter on the line: like the small letter t
+16F93 / G M .05 .33 L .285 .33 M .168 .33 L .168 .045 / a small tone letter on the line: like the letter T
+16F94 / G W .85 M .065 .335 L .245 .335 L .14 .21 L .165 .21 h .28 .125 v .160 .045 C .11 .045 .075 .06 .05 .09 / a small tone letter on the line: like the digit 3 with a flat top
+16F95 / G M .049 .045 L .049 .33 L .19 .18 L .33 .33 L .33 .045 / a small tone letter on the line: like the letter M
+16F96 / G M .049 .045 L .049 .33 L .235 .33 / a small tone letter on the line: a short stem with a bar at the top to the right
+16F97 / G W .85 M .265 .295 C .245 .33 .21 .345 .165 .345 C .035 .345 .03 .225 .165 .195 C .315 .165 .30 .035 .155 .035 C .108 .035 .07 .055 .049 .09 / a small tone letter on the line: like the letter S
+16F98 / G M .049 .33 L .049 .045 L .245 .045 / a small tone letter on the line: like the letter L
+16F99 / G W .85 M .130 .355 L .130 .13 C .130 .07 .16 .035 .205 .035 C .235 .035 .255 .04 .27 .055 M .049 .235 L .245 .235 / a small tone letter on the line: like the small letter t
 16F9A / G M 0.093 0.076 C 0.032 0.181 0.032 0.357 0.181 0.357 h 0.313 0.225 L 0.313 0.177 v 0.445 0.045 C 0.595 0.045 0.595 0.225 0.533 0.331 / a small tone letter on the line: a wave: a small arch that runs into a small bowl, with leaning ends
 16F9B / G M 0.093 0.045 C 0.032 0.181 0.032 0.357 0.181 0.357 h 0.313 0.225 L 0.313 0.045 M 0.313 0.225 v 0.445 0.357 C 0.595 0.357 0.595 0.181 0.533 0.045 / a small tone letter on the line: like the small letter m with leaning ends
-16F9C / G O 0.199 0.164 0.141 0.119 M 0.340 0.164 C 0.340 0.322 0.217 0.419 0.058 0.445 M 0.261 0.331 L 0.419 0.331 / a small tone letter on the line: a ring with a tail that rises to the left, and a short bar to the right
-16F9D / G O 0.225 0.305 0.167 0.110 M 0.058 0.305 C 0.058 0.164 0.129 0.067 0.269 0.045 / a small tone letter on the line: a ring with a tail that falls to the right
-16F9E / G M 0.393 0.045 C 0.217 0.076 0.102 0.217 0.102 0.340 v 0.225 0.459 h 0.349 0.340 C 0.349 0.217 0.234 0.155 0.049 0.155 / a small tone letter on the line: a loop whose ends cross below
+16F9C / G W .85 O .19 .130 .095 .095 M .285 .13 C .285 .27 .20 .37 .075 .395 M .22 .275 L .345 .275 / a small tone letter on the line: a ring with a tail that rises to the left, and a short bar to the right
+16F9D / G W .85 O .175 .235 .125 .09 M .049 .235 C .049 .12 .10 .04 .195 .02 / a small tone letter on the line: a ring with a tail that falls to the right
+16F9E / G W .85 M .315 .03 C .19 .06 .105 .18 .105 .29 v .195 .385 h .285 .29 C .285 .20 .20 .15 .049 .15 / a small tone letter on the line: a loop whose ends cross below
 16F9F / G M 0.093 0.357 C 0.032 0.225 0.032 0.045 0.181 0.045 h 0.313 0.177 L 0.313 0.357 M 0.313 0.177 v 0.445 0.045 C 0.595 0.045 0.595 0.225 0.533 0.357 / a small tone letter on the line: like the small letter w with round bowls and leaning ends
 """)
 MARKS_ = {
@@ -216,7 +216,7 @@ FEATURES += "feature ccmp {\n lookup PLACE {\n" + "".join(f"  sub uni{u:04X} uni
 FEATURES += "".join(f" lookup PAIR{e[1:]} {{ sub {_g('')}' lookup MOVE{e[1:]} {_g(e)}; }} PAIR{e[1:]};\n" for e in (".mid", ".high", ".top", ".bot")) + "} ccmp;\n"      # two vowels before one tone sign move together
 _m = [chr(u) for u in MARKS_]; _c, _s = [c for c in _l if c < "𖽋"], [chr(u) for u in _v]
 _words = " ".join(_c[i] + _s[i * 7 % len(_s)] + _c[(i * 11 + 5) % len(_c)] + _s[(i * 5 + 3) % len(_s)] for i in range(len(_c))) + " " + " ".join(_c[i % len(_c)] + _s[i % len(_s)] + _m[1 + i % 4] for i in range(208)) + " " + " ".join(c + _m[0] + _s[0] for c in _c) + " " + " ".join(_l[u] for u in range(len(_l)) if _l[u] >= "𖾓")
-QA = dict(
+QA = dict(pad=64,
     code="Plrd", ocr=None, letters=[c for c in _l if c not in "𖽑𖽒𖽓𖽔𖽕𖽖𖽗𖽘𖽙𖽚𖽛𖽜𖽝𖽞𖽟𖽠𖽡𖽢𖽣𖽤𖽥𖽦𖽧𖽨𖽩𖽪𖽫𖽬𖽭𖽮𖽯𖽰𖽱𖽲𖽳𖽴𖽵𖽶𖽷𖽸𖽹𖽺𖽻𖽼𖽽𖽾𖽿𖾀𖾁𖾂𖾃𖾄𖾅𖾆𖾇"], words=_words, ref="𖼞", marks=_m, joined=False,
     trusted=["npm/noto-sans-miao", "noto/NotoSansMiao-Regular.ttf"], pointed=_words, room=(-900, 1830))
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𖼚𖼛𖼜𖼝𖼻𖽑𖽒𖽓𖾔𖾕𖾙"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"a tight inner bend in bold": "𖾗", "a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𖼚𖼛𖼜𖼝𖼻𖽑𖽒𖽓𖾔𖾕𖾙"}      # looked at zoomed in (qa_zoom.py)

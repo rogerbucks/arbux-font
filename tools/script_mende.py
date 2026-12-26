@@ -105,7 +105,7 @@ FORMS, NOTES = table("""
 1E85F / G M .02 .85 L .85 .51 L .02 .18 M .42 .92 L .42 .06 / an open angle that points to the right, crossed by a stem
 1E860 / G W .8 M 1.17 .80 L .35 .55 C .20 .50 .06 .56 .06 .67 C .06 .79 .20 .81 .30 .79 C .54 .74 .78 .38 1.07 .25 C 1.26 .17 1.42 .24 1.42 .35 C 1.42 .46 1.29 .47 1.13 .43 L .31 .18 O 1.30 .84 .13 .13 O .17 .14 .13 .13 / a ribbon with two loops that ends in a ring at the upper right and at the lower left
 1E861 / G W .7 M .05 .73 L .05 .29 M .24 .73 L .24 .29 M .05 .51 L 1.20 .51 O .66 .37 .14 .14 O 1.20 .37 .14 .14 / a bar with two uprights at the left end and two rings hanging from it on the right
-1E862 / G W .55 O .20 .77 .14 .13 O .20 .19 .14 .13 M .20 .63 L .20 .33 M .04 .43 L .37 .53 / a ring at the top and one at the foot of a stem, with a slanting stroke across
+1E862 / G W .55 O .20 .82 .16 .14 O .20 .19 .16 .14 M .20 .68 L .20 .33 M .02 .43 L .38 .57 / a ring at the top and one at the foot of a stem, with a slanting stroke across
 1E863 / G M .06 .71 L .06 .51 L .92 .51 L .04 .06 / a bar with a short upright at the left end, and a slanting stroke back from its right end
 1E864 / G M .06 .71 L .06 .51 L .92 .51 L .04 .06 D .46 .79 1.35-4 / a bar with a short upright at the left end and a slanting stroke back from its right end, and a dot above
 1E865 / G M .06 .71 L .06 .51 L .92 .51 L .04 .06 D .34 .79 1.3-5 D .62 .79 1.3-5 / a bar with a short upright at the left end and a slanting stroke back from its right end, and two dots above
@@ -138,7 +138,7 @@ FORMS, NOTES = table("""
 1E880 / G O .28 .43 .22 .22 M .50 .43 L 1.30 .43 h 1.49 .56 v 1.30 .69 M .89 .85 L .89 .14 M .68 .66 L 1.11 .66 / a ring with a bar to the right that bends back at the end, and a cross through the bar
 1E881 / G M .19 .87 L .19 .12 M .02 .80 C .12 .88 .25 .90 .40 .90 h .80 .49 v .40 .06 C .25 .06 .12 .09 .02 .18 M .19 .47 L .79 .47 D .48 .68 1.35-4 / like the letter D with a bar inside, and a dot above the bar
 1E882 / G M .06 .92 L .06 .06 M .06 .38 C .06 .56 .21 .64 .34 .64 h .62 .38 L .62 .20 O .47 .20 .14 .14 / like the small letter h whose right leg ends in a ring
-1E883 / G W .8 M .05 .73 C .05 .88 .13 .92 .25 .91 C .40 .89 .44 .81 .69 .91 L .30 .06 O .78 .49 .13 .13 M .21 .49 L .64 .49 / like the digit 7 with a wavy top, crossed by a bar that ends in a ring on the right
+1E883 / G W .8 M .07 .77 C .07 .92 .15 .95 .27 .94 C .42 .92 .46 .86 .71 .94 L .32 .06 O .82 .50 .12 .12 M .27 .50 L .70 .50 / like the digit 7 with a wavy top, crossed by a bar that ends in a ring on the right
 1E884 / G M .06 .51 L .93 .51 L .93 .17 L .02 .17 M .08 .88 L .42 .51 M .42 .88 L .08 .51 / a square bracket open on the left, with a small x on its top bar
 1E885 / G O .18 .76 .14 .13 O .18 .22 .14 .13 M .33 .76 L .85 .76 h 1.12 .49 v .85 .22 L .33 .22 D .65 1.02 1.35-4 / a wide bow open on the left whose ends are rings, with a dot above
 1E886 / G M .05 .73 C .05 .87 .13 .91 .25 .90 C .40 .88 .44 .80 .67 .91 L .23 .06 C .40 .17 .50 .06 .64 .06 C .77 .06 .83 .13 .79 .25 / like the letter Z with a wavy top and foot
@@ -175,8 +175,8 @@ FORMS, NOTES = table("""
 1E8A5 / G O .82 .77 .14 .13 M .67 .77 L .06 .77 L .06 .50 L .60 .50 L .29 .06 D .11 .23 1.35-4 / a square bracket open on the right with a ring at the top right end and a slanting leg below, and a dot on the left
 1E8A6 / G M .05 .90 L .66 .90 L .05 .06 L .66 .06 Z D .08 .48 1.35-4 D .64 .48 1.35-4 / an hourglass, with a dot on each side
 1E8A7 / G M .41 .92 L .41 .06 M .41 .84 L .58 .84 h .78 .67 v .58 .51 L .28 .51 h .06 .35 v .28 .18 L .41 .18 D .16 .76 1.35-4 / a stem with a bow at the upper right and one at the lower left, and a dot at the upper left
-1E8A8 / G O .39 .51 .37 .37 D .39 .68 1.3-6.5 D .39 .34 1.3-6.5 D .22 .51 1.3-6.5 D .57 .51 1.3-6.5 / a ring with four dots inside
-1E8A9 / G M .05 .90 L .66 .90 L .05 .06 L .66 .06 Z / an hourglass
+1E8A8 / G O .39 .51 .37 .37 D .39 .69 1.5-6.5 D .39 .33 1.5-6.5 D .21 .51 1.5-6.5 D .58 .51 1.5-6.5 / a ring with four dots inside
+1E8A9 / G M .05 .95 L .66 .95 L .05 .06 L .66 .06 Z / an hourglass
 1E8AA / G W .6 M .06 .45 L .75 .45 h 1.00 .28 v .75 .12 L .06 .12 Z M .48 .90 L .48 .45 M .24 .90 L .72 .90 D .29 .67 1.1-4.5 D .67 .67 1.1-4.5 / a flat ring with a square left end, with a letter T on top and a dot on each side of its stem
 1E8AB / G O .39 .51 .35 .35 M .39 .86 L .39 .16 M .05 .51 L .74 .51 / a ring with a cross inside
 1E8AC / G O .82 .67 .14 .14 M .67 .67 L .06 .67 L .06 .33 L .38 .33 M .28 .93 L .52 .67 / a square bracket open on the right with a ring at the top right end, and a slanting stroke on the top bar
