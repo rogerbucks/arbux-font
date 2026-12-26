@@ -16,7 +16,7 @@
 # woman with long hair, LONG, 28 high
 :p_head_woman = M 0 0 C 2 -4 1 -9 -4 -9 L -8 -11 L -6 -19 C -4 -25 1 -28 6 -28 S 20 -22 22 -6 L 23 20 L 12 20 L 11 -4 C 10 -9 8 -10 9 -14 C 8 -19 2 -20 -5 -20 D -1 -14 .7
 # god with a long wig and a curved beard, LONG, 28 high
-:p_head_god = <p_head_woman> M -4 -9 C -4 1 -9 5 -16 4
+:p_head_god = <p_head_woman 0 3 1 1> M -4 -6 C -4 4 -9 8 -16 7
 # the same with less detail: use it when the figure is scaled below .82
 :p_head_woman_s = M 9 2 L 8 -3 C 1 -2 -5 -4 -5 -10 L -9 -12 L -6 -21 C -3 -28 2 -31 8 -31 C 20 -31 23 -22 23 -8 L 24 23 L 12 23 L 12 -17 C 12 -22 4 -21 -6 -21 D 2 -14 .8
 # the god with less detail: use it when the figure is scaled below .82
@@ -130,13 +130,13 @@
 # short sceptre with an animal head, to stand on a knee, 48 high
 :p_sceptre = M 0 0 L 0 -29 F 1 -25 -5 -27 -4 -32 -1 -43 2.5 -35
 # long sceptre with animal head and forked foot, 84 high, foot at 0 0
-:p_sceptre_long = M -5 0 L 0 -8 L 5 0 M 0 -8 L 0 -72 F 1 -67 -5 -69 -4 -75 -1 -87 2.5 -79
+:p_sceptre_long = M -8 0 L -3 -8 L 2 0 M -3 -8 L -3 -72 F -2 -67 -8 -69 -7 -75 -4 -87 -0.5 -79
 # flail held forward, 42 high, 28 wide, grip at 0 0
-:p_flail = M 0 1.5 L -10.08 -33.78 L -23.52 -5.22 L -13.44 -1.86 L -10.08 -33.78
+:p_flail = M 0 1.62 L -10.89 -36.48 L -25.4 -5.64 L -14.52 -2.01 L -10.89 -36.48
 # crook, 44 high; tall: sy 2
 :p_crook = M 0 0 L 0 -33.12 C 0 -43.24 -11.04 -43.24 -11.04 -34.96
 # ankh (sandal strap), 32 high, 18 wide, foot at 0 0. On a knee: turn -20
-:p_ankh = M 0 0 L 0 -14 M -9 -14 L 9 -14 M 0 -14 C -10 -24 -8 -32 0 -32 C 8 -32 10 -24 0 -14
+:p_ankh = M 0 0 L 0 -12.88 M -8.28 -12.88 L 8.28 -12.88 M 0 -12.88 C -9.2 -22.08 -7.36 -29.44 0 -29.44 C 7.36 -29.44 9.2 -22.08 0 -12.88
 # ankh hanging from a hand: its loop at 0 0
 :p_ankh_hang = <p_ankh 0 32>
 # papyrus stem or flower, 43 high, foot at 0 0
@@ -174,7 +174,7 @@
 # ostrich feather, 31 high; leaning: turn
 :p_feather = M 0 -1.5 L 0 -24.5 C 0 -31.86 11.04 -31.86 10.12 -24.5 C 9.2 -18.06 7.36 -10.7 0 -7.02
 # two tall feathers, 31 high, 22 wide
-:p_feathers = M 1.5 0 L -8.18 -1.76 L -8.18 -22.88 C -8.18 -29.04 1.5 -29.04 1.5 -22.88 L 1.5 0 L 11.18 -1.76 L 11.18 -22.88 C 11.18 -29.04 1.5 -29.04 1.5 -22.88
+:p_feathers = M 2.82 0 L -5.7 -1.55 L -5.7 -20.13 C -5.7 -25.56 2.82 -25.56 2.82 -20.13 L 2.82 0 L 11.34 -1.55 L 11.34 -20.13 C 11.34 -25.56 2.82 -25.56 2.82 -20.13
 # cow horns with the sun disc, 28 high, 34 wide
 :p_horns_sun = O 6 -13.44 8.16 8.16 M -11.28 -26.88 L -1.68 -16.32 M 23.28 -26.88 L 13.68 -16.32 M 1.2 0 L 1.2 -5.76 M 10.8 0 L 10.8 -5.76 M 1.2 0 L 10.8 0
 # cobra on the forehead, 12 high; stands on the brow, T + (-7 -21)
@@ -198,7 +198,7 @@
 # wrapped god for ANIMAL heads (falcon, jackal, ram, cow), whose wig ends on a round shoulder. T = 37 31, knee at 10 58
 :p_body_cloak_a = M 31 81 C 32 60 28 40 41 40 C 53 40 51 54 51 62 C 51 76 50 84 48 92 L 60 97 M 31 81 C 25 72 17 58 10 58 C 2 58 5 68 8 74 C 13 84 12 90 9 93 L 2 97 L 60 97
 # god with a long wig hanging behind the back and a curved beard, for p_body_cloak_w
-:p_head_god_c = M 6 6 C -4 7 -11 0 -9 -11 C -6 -23 0 -28 8 -28 C 21 -28 26 -14 26 4 L 26 38 L 19 38 M -7 -18 C 2 -17 12 -15 13 -10 C 13 -6 7 -7 8 -4 C 10 1 16 -2 18 8 L 19 22 M 6 6 C 11 6 15 5 17 2 M -5 2 C -6 8 -10 11 -16 11 D -1 -9 .8
+:p_head_god_c = M 6.24 6.24 C -4.16 7.28 -11.44 0 -9.36 -11.44 C -6.24 -23.92 0 -29.12 8.32 -29.12 C 21.84 -29.12 27.04 -14.56 27.04 4.16 L 27.04 39.52 L 19.76 39.52 M -7.28 -18.72 C 2.08 -17.68 12.48 -15.6 13.52 -10.4 C 13.52 -6.24 7.28 -7.28 8.32 -4.16 C 10.4 1.04 16.64 -2.08 18.72 8.32 L 19.76 22.88 M 6.24 6.24 C 11.44 6.24 15.6 5.2 17.68 2.08 M -5.2 2.08 C -6.24 8.32 -10.4 11.44 -16.64 11.44 D -1.04 -9.36 0.8
 # man on one knee with the back foot on its toes, as soldiers and prisoners kneel
 :p_man_open = <p_head_man 30 28 0.89 0.89> <men2_legsout -16 0>
 :men2_4_o = <p_man_open>  <p_arm_raised 31 37>  <men2_arm_in 47 37>
