@@ -1,0 +1,69 @@
+BATAK: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Batak letters are wide and are made of bent bars and long curves, as tall as capitals. Vowel signs stand above or after the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1BC0 | ᯀ | letter | none | normal | no | 1 | the vowel a: a wave whose right end turns back along the line
+U+1BC1 | ᯁ | letter | none | normal | no | 2 | the vowel a of Simalungun: a wave over a short bar at the right
+U+1BC2 | ᯂ | letter | none | normal | no | 1 | ha: a long arch crossed by a bent bar at the left
+U+1BC3 | ᯃ | letter | none | normal | no | 3 | ha of Simalungun: a wide bent bar over two short bars
+U+1BC4 | ᯄ | letter | none | normal | no | 2 | ha of Mandailing: a wide bent bar that turns down to the left, with a slanting stroke under it
+U+1BC5 | ᯅ | letter | middle middle | normal | no | 1 | ba: a wide ring with a dent in its foot
+U+1BC6 | ᯆ | letter | middle middle | normal | no | 1 | ba of Karo: a wide ring
+U+1BC7 | ᯇ | letter | none | normal | no | 1 | pa: one bent bar, standing high
+U+1BC8 | ᯈ | letter | none | normal | no | 1 | pa of Simalungun: a low wave in the middle
+U+1BC9 | ᯉ | letter | bottom/middle middle/right | tall | no | 2 | na: a wide ring under a bar
+U+1BCA | ᯊ | letter | bottom/middle middle | tall | no | 2 | na of Mandailing: a loop whose ends cross at the top, under a bar
+U+1BCB | ᯋ | letter | none | normal | no | 1 | wa: a wide arch whose feet turn in
+U+1BCC | ᯌ | letter | none | normal | no | 3 | wa of Simalungun: a wide bent bar over two short bars, far apart
+U+1BCD | ᯍ | letter | none | normal | no | 1 | wa of Pakpak: like Latin S with a flat top
+U+1BCE | ᯎ | letter | none | normal | no | 1 | ga: a bent bar that turns back to the left, standing high
+U+1BCF | ᯏ | letter | none | normal | no | 2 | ga of Simalungun: a wide bent bar over a short bar at the right
+U+1BD0 | ᯐ | letter | none | normal | no | 3 | ja: a rising and a falling stroke, with a short bar between them at the right
+U+1BD1 | ᯑ | letter | none | normal | no | 2 | da: a rising stroke over a falling stroke
+U+1BD2 | ᯒ | letter | none | normal | no | 2 | ra: two wide bent bars, the lower one turning down to the left
+U+1BD3 | ᯓ | letter | none | normal | no | 3 | ra of Simalungun: three bars, each further to the right
+U+1BD4 | ᯔ | letter | none | normal | no | 1 | ma: a deep bowl under a bar, whose right side rises like Latin Y
+U+1BD5 | ᯕ | letter | none | normal | no | 3 | ma of Simalungun: a bent bar, a rising stroke and a falling stroke
+U+1BD6 | ᯖ | letter | middle/top middle | normal | no | 1 | ta, southern: like Latin X closed at the top
+U+1BD7 | ᯗ | letter | none | normal | no | 1 | ta, northern: a bowl under a bar that runs into an arch whose foot turns in
+U+1BD8 | ᯘ | letter | none | normal | no | 1 | sa: a curve that rises to the right with a short foot, and a falling stroke that meets its middle
+U+1BD9 | ᯙ | letter | none | normal | no | 2 | sa of Simalungun: a wide bent bar over a short bar in the middle
+U+1BDA | ᯚ | letter | none | normal | no | 1 | sa of Mandailing: a wide bent bar with a leg that falls to the right
+U+1BDB | ᯛ | letter | none | normal | no | 1 | ya: a bowl under a bar that runs into an arch
+U+1BDC | ᯜ | letter | none | normal | no | 2 | ya of Simalungun: a wave of a bowl and an arch, with a bar over the bowl that does not touch it
+U+1BDD | ᯝ | letter | none | normal | no | 1 | nga: a wide sign that points to the left
+U+1BDE | ᯞ | letter | none | normal | no | 1 | la: a bent bar with a short leg that falls to the right from its left end
+U+1BDF | ᯟ | letter | none | normal | no | 2 | la of Simalungun: a wide bent bar over a short bar at the left
+U+1BE0 | ᯠ | letter | none | normal | no | 2 | nya: a long rising curve with a short foot, and a short stroke under it
+U+1BE1 | ᯡ | letter | bottom/middle left | normal | no | 1 | ca: a ring that runs into a small wave
+U+1BE2 | ᯢ | letter | none | normal | no | 2 | nda: a long falling stroke over a short rising one
+U+1BE3 | ᯣ | letter | middle middle | normal | no | 2 | mba: a wide ring with a dot in its middle
+U+1BE4 | ᯤ | letter | none | normal | no | 3 | the vowel i: three bars, the widest at the top
+U+1BE5 | ᯥ | letter | none | normal | no | 3 | the vowel u: three bars, the widest at the foot
+U+1BE6 | ◌᯦ | above | 0 | small | no | 2 | the sign that changes ba, wa or ja: two bars above, at the left
+U+1BE7 | ᯧ | letter | none | normal | no | 1 | the vowel e: a small sign that points to the right, after the letter
+U+1BE8 | ◌ᯨ | above | 0 | small | no | 1 | the vowel e of Pakpak: a small sign that points to the right, above, at the right
+U+1BE9 | ◌ᯩ | above | 0 | small | no | 1 | the vowel ee: a bar above, at the left
+U+1BEA | ᯪ | letter | bottom/middle middle | normal | no | 1 | the vowel i: a small ring after the letter
+U+1BEB | ᯫ | letter | none | normal | no | 2 | the vowel i of Karo: two short bars after the letter, one over the other
+U+1BEC | ᯬ | letter | none | normal | no | 1 | the vowel o: a small cross after the letter, like Latin X
+U+1BED | ◌ᯭ | above | 0 | small | no | 2 | the vowel o of Karo: a bar and a small sign that points to the right, above
+U+1BEE | ᯮ | letter | none | normal | yes | 1 | the vowel u: a small sign that points to the right, low after the letter
+U+1BEF | ◌ᯯ | above | 0 | small | no | 1 | the vowel u of Simalungun after sa: a rising stroke above
+U+1BF0 | ◌ᯰ | above | 0 | small | no | 1 | a final ng: a bar above
+U+1BF1 | ◌ᯱ | above | 0 | small | no | 2 | a final h: two bars above
+U+1BF2 | ᯲ | letter | none | normal | no | 1 | the sign that takes the vowel away: a falling stroke after the letter
+U+1BF3 | ᯳ | letter | none | normal | no | 1 | the sign that takes the vowel away in other places: a bar after the letter
+U+1BFC | ᯼ | letter | top middle, middle/top right, middle/top left, bottom/middle middle | tall | yes/no | 1 | a sign that starts a text: three strands plaited together
+U+1BFD | ᯽ | letter | top/over middle, middle/top left/middle, middle/top middle/right, bottom/middle middle | tall | yes | 1 | a sign that divides text: a flower with four leaves
+U+1BFE | ᯾ | letter | none | tall | yes/no | 3 | a sign that ends a part of a text: three tall waves side by side
+U+1BFF | ᯿ | letter | none | tall | yes/no | 1 | a sign that ends a text: a tall round bracket that opens to the left

@@ -164,7 +164,7 @@ def check_simple(script, path, wght=None, opsz=16):
         else:
             if str(len(found)) not in loops.split("/"):
                 say(f"{len(found)} loops, wanted {loops}")
-            if where == "above" and bottom < 0.9 or where == "below" and top > 0.02:
+            if where == "above" and bottom < 0.9 or where == "below" and top > qa.config(script).get("under", 0.02):   # signs may stand under a hook, beside the letter
                 say(f"not {where} the letter ({bottom:.2f} to {top:.2f})")
         if str(n) not in parts.split("/"):
             say(f"{n} parts, wanted {parts}")

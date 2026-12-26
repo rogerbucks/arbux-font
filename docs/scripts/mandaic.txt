@@ -1,0 +1,42 @@
+MANDAIC: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Mandaic letters stand on a bar that runs along the line and join their neighbours there, from right to left. Many rise high, and some go deep below the line. Three signs stand below a letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+0840 | ࡀ | letter | bottom/middle middle | normal | yes/no | 1 | a ring; joined, an arch on the line
+U+0841 | ࡁ | letter | none | normal | no | 1 | like a slanting letter Z with a cup at its right, on a stem over a long bar
+U+0842 | ࡂ | letter | over middle | tall | no | 1 | a bar whose right end turns up into a tall stroke with a ring at its top
+U+0843 | ࡃ | letter | none | normal | no | 1 | like the digit 4 with a bar at its foot
+U+0844 | ࡄ | letter | none | normal | no | 1 | a bar with three small teeth; joined at the right, two teeth
+U+0845 | ࡅ | letter | none | normal | no | 1 | a small stroke that bends round to a bar on the line; joined at the right, a short stem on a bar
+U+0846 | ࡆ | letter | none | tall | yes | 1 | a tall stem that goes below the line
+U+0847 | ࡇ | letter | bottom/middle middle | normal | no | 1 | a flat ring that rises to the right
+U+0848 | ࡈ | letter | middle/top middle/right | tall | no | 1 | two leaning strokes joined at the top, on a bar
+U+0849 | ࡉ | letter | none | normal | no | 1 | a slanting stroke whose foot turns to the right
+U+084A | ࡊ | letter | none | normal | yes | 1 | a slanting stroke with a flat foot, that runs into a deep v below the line
+U+084B | ࡋ | letter | none | tall | no | 1 | a tall stem whose foot turns to the left
+U+084C | ࡌ | letter | none | normal | yes | 1 | like the digit 2 turned round, whose upper bar runs into a long stem at the right
+U+084D | ࡍ | letter | none | normal | yes | 1 | a deep v that goes below the line
+U+084E | ࡎ | letter | bottom/middle middle/right | normal | no | 1 | a wide loop on the line, with a tooth and a bar at its left
+U+084F | ࡏ | letter | none | normal | no | 1 | like the digit 2 turned round, with a slanting stroke at its top
+U+0850 | ࡐ | letter | bottom/middle middle/right | normal | yes | 1 | like the digit 9 that runs into a deep v below the line
+U+0851 | ࡑ | letter | none | normal | yes | 1 | a deep v that goes below the line, with small teeth at its right
+U+0852 | ࡒ | letter | bottom/middle middle/right | normal | no | 1 | a slanting stroke, two bars and a stem at the right, with a small arch between the bars
+U+0853 | ࡓ | letter | none | normal | no | 1 | a slanting stroke, two bars and a stem at the right
+U+0854 | ࡔ | letter | bottom/middle left, bottom/middle right | normal | yes | 1 | two rings side by side that meet in a deep point below the line
+U+0855 | ࡕ | letter | none | normal | yes | 1 | a small bent stroke joined to a long stem at its right
+U+0856 | ࡖ | letter | none | normal | no | 1 | two slanting strokes on one bar
+U+0857 | ࡗ | letter | none | normal | yes | 1 | a slanting stroke on a bar, joined to a deep v below the line and a second slanting stroke
+U+0858 | ࡘ | letter | none | normal | yes | 1 | like the digit 3 turned round, going below the line
+U+0859 | ◌࡙ | below | 0 | small | yes | 2 | the sign for a foreign sound: two dots below
+U+085A | ◌࡚ | below | 0 | small | yes | 1 | the sign that makes a vowel long: a bar below
+U+085B | ◌࡛ | below | 0 | small | yes | 1 | the sign for a doubled consonant: a dot below
+U+085E | ࡞ | letter | bottom middle, bottom middle | normal | yes | 2 | a sign that divides text: a ring inside a ring

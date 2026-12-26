@@ -55,7 +55,7 @@ FORMS, NOTES = table("""
 MARKS_ = {
     0x10D24: ("top", "M -.13 .04 L -.13 .33 M -.13 .22 C -.13 .12 .12 .1 .12 .32", "the sign for a high tone: like a small Greek μ above"),
     0x10D25: ("top", "M .06 .33 S -.08 .24 .03 .16 -.07 .04", "the sign for a falling tone: like a small s above"),
-    0x10D26: ("top", "M -.21 .04 S -.07 .15 .07 .08 .21 .17", "the sign for a rising tone: a wave above"),
+    0x10D26: ("top", "M -.18 .04 S -.06 .15 .06 .08 .18 .17", "the sign for a rising tone: a wave above"),
     0x10D27: ("top", "M -.17 .27 v -.085 .05 h 0 .16 L 0 .21 M 0 .16 v .085 .05 h .17 .2 L .17 .27", "the sign for a doubled consonant: like a small w above"),
 }
 ABOUT = "Hanifi Rohingya letters stand on a line that runs to the left, and join their neighbours along it, from right to left. Four signs stand above."

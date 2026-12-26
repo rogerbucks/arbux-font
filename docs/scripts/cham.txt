@@ -1,0 +1,96 @@
+CHAM: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Cham letters are flowing chains of arches and bowls, as tall as capitals, and most end in a hook at the upper right. Vowel signs stand above or below that hook, or before the letter. Letters that end a syllable have a long tail.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+AA00 | ꨀ | letter | middle left, bottom left/middle | normal | no | 1 | the vowel a: like the digit 3 with a small ring at each end, then a hook
+U+AA01 | ꨁ | letter | bottom left/middle | normal | yes | 1 | the vowel i: a heart with a small ring at the left, open below, with a wavy tail below the line
+U+AA02 | ꨂ | letter | none | normal | no | 1 | the vowel u: like the digit 2 whose foot curls up
+U+AA03 | ꨃ | letter | middle middle/right | tall | no | 1 | the vowel e: a deep wave, then a small ring and a tall hook that rises above the other letters
+U+AA04 | ꨄ | letter | bottom left/middle | normal | yes | 1 | the vowel ai: a heart with a small ring at the left, open below, with a hooked tail below the line
+U+AA05 | ꨅ | letter | middle left/middle, bottom middle | normal | no | 1 | the vowel o: like the digit 3 with a small ring at each end
+U+AA06 | ꨆ | letter | none | normal | yes/no | 1 | ka: a curved foot, then two arches
+U+AA07 | ꨇ | letter | bottom/middle middle | normal | yes/no | 1 | kha: a curved foot and an arch, then a slanting loop and a hook
+U+AA08 | ꨈ | letter | bottom left/middle | normal | no | 1 | ga: a round left side with a small ring below, then two arches
+U+AA09 | ꨉ | letter | none | normal | no | 1 | gha: a deep wave with a notch, then two arches
+U+AA0A | ꨊ | letter | middle middle/right | normal | yes/no | 1 | ngue: like the digit 3 with a pointed foot, then an arch with a small ring inside
+U+AA0B | ꨋ | letter | middle middle/right | normal | yes | 1 | nga: like the digit 3, then an arch with a small ring inside, whose foot runs into a wavy tail below the line
+U+AA0C | ꨌ | letter | bottom/middle left/middle | normal | no | 1 | cha: a slanting loop and a hook
+U+AA0D | ꨍ | letter | bottom/middle middle/right, bottom/middle left | normal | no | 1 | chha: a slanting loop, an arch, a bowl with a small ring, then a hook
+U+AA0E | ꨎ | letter | none | normal | yes/no | 1 | ja: like the digit 3 with a pointed foot, then two arches
+U+AA0F | ꨏ | letter | bottom/middle left, bottom/middle middle | normal | no | 1 | jha: a ring and an arch, twice
+U+AA10 | ꨐ | letter | bottom/middle middle, bottom left | normal | no | 1 | nhue: a heart with a small ring at the left, then a slanting loop and a hook
+U+AA11 | ꨑ | letter | bottom/middle middle, bottom left | normal | yes | 1 | nhe: like nhue, with a wavy tail below the line
+U+AA12 | ꨒ | letter | bottom/middle middle, bottom left | normal | yes | 1 | nha: like nhue, with a wavy tail and a curved foot below the line
+U+AA13 | ꨓ | letter | bottom/middle left/middle | normal | no | 1 | ta: like the digit 6 with two arches at its top
+U+AA14 | ꨔ | letter | bottom/middle middle | normal | no | 1 | tha: a deep wave with a small ring inside, then a hook
+U+AA15 | ꨕ | letter | none | normal | yes/no | 1 | da: like the digit 3 with a pointed foot, then a hook
+U+AA16 | ꨖ | letter | none | normal | no | 1 | dha: a deep wave with a notch, then a hook
+U+AA17 | ꨗ | letter | bottom/middle left/middle | normal | no | 1 | nue: a slanting loop with a pointed foot at its right, then a hook
+U+AA18 | ꨘ | letter | bottom/middle left/middle | normal | yes | 1 | na: a slanting loop, then a hook, with a wavy tail below the middle
+U+AA19 | ꨙ | letter | bottom/middle left/middle | normal | yes | 1 | dda: a slanting loop, then a hook, with a wavy tail below the left
+U+AA1A | ꨚ | letter | bottom/middle left | normal | no | 1 | pa: a ring, then two arches
+U+AA1B | ꨛ | letter | bottom left/middle | normal | no | 1 | ppa: like the digit 3 with a small ring at its foot, then a hook
+U+AA1C | ꨜ | letter | bottom/middle middle/right, bottom/middle left | normal | no | 1 | pha: a ring, an arch, a bowl with a small ring, then a hook
+U+AA1D | ꨝ | letter | none | normal | no | 1 | ba: a deep wave with a hook at each end
+U+AA1E | ꨞ | letter | none | normal | no | 1 | bha: a deep wave, then two arches
+U+AA1F | ꨟ | letter | none | normal | no | 1 | mue: a deep wave with a notch, crossed by a short stroke, then a hook
+U+AA20 | ꨠ | letter | none | normal | yes | 1 | ma: a deep wave with a notch, then a hook, with a wavy tail below the middle
+U+AA21 | ꨡ | letter | under middle/right | normal | yes | 1 | ya: a deep wave with a notch, then a hook, with a long loop hanging below
+U+AA22 | ꨢ | letter | none | normal | yes/no | 1 | ra: an arch with a pointed foot, then two arches
+U+AA23 | ꨣ | letter | bottom/middle left | normal | no | 1 | la: a ring, then a hook
+U+AA24 | ꨤ | letter | bottom left/middle | normal | no | 1 | va: a heart with a small ring at the left, open below
+U+AA25 | ꨥ | letter | under middle/right | normal | yes | 1 | ssa: a deep wave with a notch, then a hook, with a long loop hanging below the right side
+U+AA26 | ꨦ | letter | middle left | normal | no | 1 | sa: a deep wave with a small ring at its start and a notch, then a hook
+U+AA27 | ꨧ | letter | bottom/middle left | normal | no | 1 | ha: a ring, then a wide wavy arch
+U+AA28 | ꨨ | letter | middle right, bottom/middle left | normal | no | 1 | the vowel sign for ha: a ring, then two arches with a small ring at the end
+U+AA29 | ◌ꨩ | above | 0 | small | no | 1 | the vowel aa: like a small s above
+U+AA2A | ◌ꨪ | above | 1 | small | no | 1 | the vowel i: like a small digit 9 above
+U+AA2B | ◌ꨫ | above | 1 | small | no | 2 | the vowel ii: like a small digit 9 above with a dot in its ring
+U+AA2C | ◌ꨬ | above | 1 | small | no | 1 | the vowel ei: like a small digit 9 above, whose right side is crossed by a short bar
+U+AA2D | ◌ꨭ | below | 0 | small | yes | 1 | the vowel u: a small wave below
+U+AA2E | ◌ꨮ | above | 0 | small | no | 1 | the vowel oe: a small cup above
+U+AA2F | ꨯ | letter | bottom/middle middle | normal | no | 1 | the vowel o: like the digit 6 with a small ring, standing high before the letter
+U+AA30 | ꨰ | letter | bottom/middle middle | normal | yes | 2 | the vowel ai: like the digit 6 with a small ring, standing high over a wave, before the letter
+U+AA31 | ◌ꨱ | above | 0 | small | no | 1 | the vowel au: like a small s above whose top runs up to the right
+U+AA32 | ◌ꨲ | below | 0 | small | yes | 1 | the vowel ue: a small curved stem below
+U+AA33 | ꨳ | letter | none | normal | no | 1 | the sign for y after a consonant: a small hook that hangs from the end of the letter
+U+AA34 | ꨴ | letter | none | tall | yes | 1 | the sign for r after a consonant: a tall curve before the letter, with a hook at its top and a foot that runs under the letter
+U+AA35 | ◌ꨵ | below | 1 | small | yes | 1 | the sign for l after a consonant: like a small digit 6 below
+U+AA36 | ◌ꨶ | below | 1 | small | yes | 1 | the sign for w after a consonant: a small loop below whose ends cross at the top
+U+AA40 | ꩀ | letter | none | normal | yes | 1 | a final k: like ka with a long tail
+U+AA41 | ꩁ | letter | bottom left/middle | normal | yes | 1 | a final g: like ga with a long tail
+U+AA42 | ꩂ | letter | middle middle/right | normal | yes | 1 | a final ng: like the digit 3 with a pointed foot, then an arch with a small ring and a long stem
+U+AA43 | ◌ꩃ | above | 0 | small | no | 1 | a final ng: a rising stroke above
+U+AA44 | ꩄ | letter | bottom/middle left/middle | normal | yes | 1 | a final ch: a slanting loop, then an arch with a long tail
+U+AA45 | ꩅ | letter | bottom/middle left/middle | normal | yes | 1 | a final t: like the digit 6 with two arches and a long tail
+U+AA46 | ꩆ | letter | bottom/middle left/middle | normal | yes | 1 | a final n: a slanting loop with a pointed foot, then an arch with a long tail
+U+AA47 | ꩇ | letter | bottom/middle left | normal | yes | 1 | a final p: a ring, then two arches and a long tail
+U+AA48 | ꩈ | letter | none | normal | yes | 1 | a final r: an arch with a pointed foot, then two arches and a long tail
+U+AA49 | ꩉ | letter | bottom/middle left | normal | yes | 1 | a final l: a ring, then an arch with a long tail
+U+AA4A | ꩊ | letter | bottom left/middle | normal | yes | 1 | a final v: a heart with a small ring at the left and a long tail at the right
+U+AA4B | ꩋ | letter | middle left | normal | yes | 1 | a final ss: a deep wave with a small ring at its start, then an arch with a long tail
+U+AA4C | ◌ꩌ | above | 0 | small | no | 1 | a final m: a dot above
+U+AA4D | ꩍ | letter | middle left/middle | normal | yes | 1 | a final h: like a question mark with a small ring at its start and a long stem, after the letter
+U+AA50 | ꩐ | letter | middle middle | normal | no | 1 | the digit zero: a ring
+U+AA51 | ꩑ | letter | middle left/middle | normal | yes | 1 | the digit one: like a question mark with a small ring at its start and a long stem
+U+AA52 | ꩒ | letter | middle middle | tall | no | 1 | the digit two: a spiral that ends in a small ring, with a wavy roof
+U+AA53 | ꩓ | letter | bottom left/middle | normal | yes | 1 | the digit three: the same shape as the vowel i
+U+AA54 | ꩔ | letter | bottom/middle left/middle | normal/tall | no | 1 | the digit four: like the digit 6 with a wavy roof
+U+AA55 | ꩕ | letter | bottom middle | normal | no | 1 | the digit five: like the digit 3 with a small ring at its foot
+U+AA56 | ꩖ | letter | bottom/middle left | normal | no | 1 | the digit six: the same shape as the letter la
+U+AA57 | ꩗ | letter | bottom/middle left | normal | yes | 1 | the digit seven: a ring, then an arch with a wavy tail below the line
+U+AA58 | ꩘ | letter | bottom/middle left/middle | normal | yes | 1 | the digit eight: a slanting loop, then an arch with a wavy tail below the line
+U+AA59 | ꩙ | letter | none | normal | yes | 1 | the digit nine: a deep wave, then an arch with a wavy tail below the line
+U+AA5C | ꩜ | letter | middle middle | tall | yes | 1 | a sign that starts a text: a large spiral
+U+AA5D | ꩝ | letter | none | normal | yes | 1 | the comma: a tall curved stem
+U+AA5E | ꩞ | letter | none | tall | yes | 5 | the full stop: two tall curved stems with three dots above
+U+AA5F | ꩟ | letter | none | normal | yes | 3 | a sign that ends a text: three curved stems, each taller than the one before

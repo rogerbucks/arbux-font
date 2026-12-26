@@ -299,7 +299,7 @@ if(hot&&hot.ready)hot.ready(start);else start();
 # Scripts drawn with tools/alphabet.py share one page: their parts come from the script module. {script: language code}
 SMALL = {"cherokee": "chr", "lisu": "lis", "osage": "osa", "deseret": "en-Dsrt", "shavian": "en-Shaw", "olchiki": "sat", "tifinagh": "zgh",
          "osmanya": "so-Osma", "sorasompeng": "srb", "mro": "mro", "wancho": "nnp", "toto": "txo", "bassavah": "bsq", "nagmundari": "unr",
-         "elbasan": "sq-Elba", "warangciti": "hoc", "sunuwar": "suz", "paucinhau": "ctd-Pauc", "vai": "vai", "thaana": "dv", "nko": "nqo", "adlam": "ff-Adlm", "rohingya": "rhg-Rohg", "newtailue": "khb-Talu", "taiviet": "blt-Tavt", "sundanese": "su-Sund", "limbu": "lif-Limb", "meeteimayek": "mni-Mtei", "medefaidrin": "mis-Medf", "taile": "tdd",
+         "elbasan": "sq-Elba", "warangciti": "hoc", "sunuwar": "suz", "paucinhau": "ctd-Pauc", "vai": "vai", "thaana": "dv", "nko": "nqo", "adlam": "ff-Adlm", "rohingya": "rhg-Rohg", "newtailue": "khb-Talu", "taiviet": "blt-Tavt", "sundanese": "su-Sund", "limbu": "lif-Limb", "meeteimayek": "mni-Mtei", "lepcha": "lep-Lepc", "cham": "cja-Cham", "mandaic": "mid-Mand", "batak": "btk-Batk", "yezidi": "kmr-Yezi", "medefaidrin": "mis-Medf", "taile": "tdd",
          "kayahli": "eky", "rejang": "rej", "buginese": "bug", "tagalog": "tl-Tglg", "hanunoo": "hnn", "buhid": "bku", "tagbanwa": "tbw"}
 
 
