@@ -3,7 +3,7 @@ All **for review**: they wait for native readers. How the checks work: `../overs
 
 | Script | Characters | Check 2, Regular, per 1,000 at 12, 16, 40px | Known weak spots |
 |---|---|---|---|
-| Kana, 2026-12-26 | 542 | reading: 26, 15, 15 (22, 16, 14) | Check 1: six very new old-style letters are missing. Check 3, shapes, **not passed**: 14 letters stand out against 13. ビ and ピ are the pair mixed up most at 12px |
+| Kana, 2026-12-26 | 549 | reading: 26, 15, 15 (22, 16, 14) | Check 3, shapes, **not passed**: 14 letters stand out against 13. ビ and ピ are the pair mixed up most at 12px |
 | Bopomofo, 2026-12-26 | 80 | matching: passed | Check 3, shapes, **not passed**: four letters stand out against 2. The small rings of the Minnan letters nearly close in bold |
 | Chinese 1, 2026-12-26 | 5,009 | reading: 90, 24, 18 (37, 18, 18), **not passed** | Small text trails the trusted fonts; at 40px it is level. Check 3, shapes, **not passed**. Bold is dense where a character has many strokes |
 | Chinese 2, 2026-12-26 | 5,260 | none: no word list uses mainly these characters | Check 3, shapes, **not passed**. The most crowded traditional characters close up in bold |
@@ -13,18 +13,18 @@ All **for review**: they wait for native readers. How the checks work: `../overs
 | Old Kana, 2026-12-26 | 285 | matching: 11, 0, 0, passed (one trusted font) | 96 letters have other loops than the one font we can compare with. The brush's thick and thin is left out, so tight loops close in bold |
 | Chinese signs, 2026-12-26 | 1,238 | matching: 469, 403, 387, **not passed** (one trusted font) | Everything inside a ring is matched by its ring first. Half-size signs crowd in bold. The figures and letters in units are narrow |
 
-## Kana: 542 characters
+## Kana: 549 characters
 Hiragana and katakana with the voiced, small, half-width and Ainu letters, ringed and squared words, the punctuation of Japanese and Chinese,
 and the forms for vertical text. Every letter fills a square of one em, drawn as centre lines (`tools/kana_shapes.py`, `tools/square.py`).
 
 | Check | Result |
 |---|---|
-| 1 Complete | 321 of 327. Missing: 1B124 to 1B128 and 1B168, six very new old-style letters that no font or chart we can reach shows. 1B123 is left out for the same reason. The 285 hentaigana (1B002 to 1B11E) have their own font, Old Kana |
+| 1 Complete | 327 of 327. Seven old letters (1B123 to 1B128, 1B168) are in no published font we can reach, so they were drawn by eye from Unicode's own charts. The 13 tone letters of Minnan (1AFF0 to 1AFFE) and 1B120 were first drawn from their names; compared with the charts, all 14 were wrong and are redrawn. The 285 hentaigana (1B002 to 1B11E) have their own font, Old Kana |
 | 2 Reading | Pass. Regular misreads 26, 15 and 15 letters per 1,000 at 12, 16 and 40px; the middle trusted font 22, 16 and 14 |
 | 3 Shape | Just misses: 14 letters stand out, 11 to 16 in the four trusted fonts (middle 13). Most are pairs that differ only in the voicing mark, or ヘ against へ |
 | 4 Real text | Pass: 22,069 words and pairs |
 | Description | 45 of 512 differ in Regular, 134 in ExtraBold. Looked at: rings that a bold stroke closes or opens, strokes that touch in the squared words, and marks the published fonts place elsewhere. No wrong letter among them |
-| Zoomed in | 63 letters accepted after looking: sharp corners in bold, and joints |
+| Zoomed in | 72 letters accepted after looking: sharp corners in bold, and joints |
 
 Weak spots: ヘ and へ look the same, as they do in every font. ビ and ピ, バ and パ are the pairs a recogniser mixes up most at 12px. The squared words are dense in bold.
 

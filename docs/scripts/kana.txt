@@ -10,7 +10,7 @@ Loops are closed rings, given as height and side: "bottom left" is a ring at the
 "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
 Measured on one font only, because hardly any font has them: U+3021 U+3022 U+3023 U+3024 U+3025 U+3026 U+3027 U+3028 U+3029 U+302A U+302B U+302C U+302D U+3038 U+3039 U+303A U+303E U+303F U+332C U+FE10 U+FE13 U+FE14 U+FE15 U+FE16 U+FE17 U+FE18 U+FE31 U+FE32 U+FE33 U+FE34 U+FE37 U+FE38 U+FE39 U+FE3A U+FE3B U+FE3C U+FE3D U+FE3E U+FE47 U+FE48 U+FE49 U+FE4A U+FE4B U+FE4C U+FE4D U+FE4E U+FE4F U+1B000 U+1B001 U+1F200 U+1F201 U+1F202 U+1F213
-In no published font we have, so not measured and not listed: U+1AFF0 U+1AFF1 U+1AFF2 U+1AFF3 U+1AFF5 U+1AFF6 U+1AFF7 U+1AFF8 U+1AFF9 U+1AFFA U+1AFFB U+1AFFD U+1AFFE U+1B11F U+1B120 U+1B121 U+1B122 U+1B132 U+1B150 U+1B151 U+1B152 U+1B155 U+1B164 U+1B165 U+1B166 U+1B167
+In no published font we have, so not measured and not listed: U+1AFF0 U+1AFF1 U+1AFF2 U+1AFF3 U+1AFF5 U+1AFF6 U+1AFF7 U+1AFF8 U+1AFF9 U+1AFFA U+1AFFB U+1AFFD U+1AFFE U+1B11F U+1B120 U+1B121 U+1B122 U+1B123 U+1B124 U+1B125 U+1B126 U+1B127 U+1B128 U+1B132 U+1B150 U+1B151 U+1B152 U+1B155 U+1B164 U+1B165 U+1B166 U+1B167 U+1B168
 
 CHARACTERS
 code | character | where | loops | height | below | parts | description

@@ -52,8 +52,8 @@ def add(cp, ps, width=None, name=None, light=1.0):
         WIDTH[n] = width
 
 
-KANA = [chr(u) for a, b in ((0x3041, 0x3097), (0x309B, 0x30A0), (0x30A1, 0x3100), (0x31F0, 0x3200), (0x1AFF0, 0x1AFFF), (0x1B000, 0x1B002), (0x1B11F, 0x1B123),
-                            (0x1B132, 0x1B133), (0x1B150, 0x1B153), (0x1B155, 0x1B156), (0x1B164, 0x1B168)) for u in range(a, b) if ud.name(chr(u), None)]
+KANA = [chr(u) for a, b in ((0x3041, 0x3097), (0x309B, 0x30A0), (0x30A1, 0x3100), (0x31F0, 0x3200), (0x1AFF0, 0x1AFFF), (0x1B000, 0x1B002), (0x1B11F, 0x1B129),
+                            (0x1B132, 0x1B133), (0x1B150, 0x1B153), (0x1B155, 0x1B156), (0x1B164, 0x1B169)) for u in range(a, b) if ud.name(chr(u), None)]
 BASE["゛"], BASE["゜"] = "10,8 20,24; 25,3 35,19", "o 16,16 11,11"
 for _c in (*KANA, *SIGNS):
     if _c == "ヿ" or _c not in ("",):
@@ -146,4 +146,4 @@ QA = dict(
           "パソコン ピアノ プール ペン ポスト ガラス ギター グラス ゲーム ゴルフ ザリガニ ジュース ズボン ゼリー ゾンビ ダンス デパート ドア バナナ ブラジル ベッド ボタン ヴァイオリン ファックス ウェブ ヱビス ヰスキー ヲタク",
     pointed="すべてのにんげんは、うまれながらにしてじゆうであり、かつ、そんげんとけんりとについてびょうどうである。 「テスト」 『ホン』 ヽヾゝゞ ㋐㋾ ㌔㍍ ｱｲｳ")
 UNSEEN_OK = True                                           # some rare signs are in no published font: they are listed at the top of the description
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ぼゑァアスズマルヱヹㇲㇽ𛅑𛅥〆〖〗〪〭〫〬ﾙﾚ㋐㋕㋧㋮㋸㋽🈀㌀㌁㌂㌃㌈㌋㌍㌏㌛㌦㌱㌸㍃㍄㍆㍐㍖︗︘", "where two strokes meet": "そぞゐゟタダチヂネ𛅐ｶﾁ㌐㍋"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𛄧ぼゑァアスズマルヱヹㇲㇽ𛅑𛅥〆〖〗〪〭〫〬ﾙﾚ㋐㋕㋧㋮㋸㋽🈀㌀㌁㌂㌃㌈㌋㌍㌏㌛㌦㌱㌸㍃㍄㍆㍐㍖︗︘", "where two strokes meet": "そぞゐゟタダチヂネ𛅐ｶﾁ㌐㍋"}      # looked at zoomed in (qa_zoom.py)
