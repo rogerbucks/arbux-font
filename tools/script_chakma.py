@@ -2,7 +2,8 @@
 
 Round open bowls. Drawn with tools/alphabet.py. What every character must look like: docs/scripts/chakma.txt.
 """
-from alphabet import alphabet, table
+from alphabet import Mark, alphabet, draw, table
+from more_forms import add_forms
 
 FORMS, NOTES = table("""
 11103 / G M .08 .70 C .11 .87 .25 .98 .45 .98 C .72 .98 .86 .79 .86 .52 C .86 .22 .72 .05 .45 .05 C .25 .05 .12 .13 .08 .30 M .86 .52 C .86 .79 1.00 .98 1.25 .98 C 1.51 .98 1.64 .79 1.64 .52 C 1.64 .22 1.51 .05 1.26 .05 C 1.17 .05 1.11 .07 1.06 .11 / two rings side by side, the left one open at the left and the right one open at the foot
@@ -76,16 +77,22 @@ MARKS_ = {
     0x11130: ("top", "M -.6 .46 L .22 .46 L .04 .05 M .5 .46 L .32 .0", "the vowel oi: a long bar above that turns down at the right, and a second leaning stroke"),
     0x11131: ("bot", "O 0 -.32 .24 .23", "the second part of the vowel o: a ring below"),
     0x11132: ("bot", "O 0 -.34 .26 .26 D 0 -.34 .8", "the second part of the vowel au: a ring below with a dot in it"),
-    0x11133: ("bot", "M -.28 -.38 L .28 -.38 M 0 -.1 L 0 -.66", "the sign that joins two letters: a cross below"),
+    0x11133: ("bot", "M -.28 -.38 L .28 -.38 M 0 -.1 L 0 -.66", "the sign that joins two letters: a cross below, seen only when no letter follows it"),
     0x11134: ("top", "M -.28 .14 L .28 .14", "the sign that takes the vowel away: a bar above"),
 }
 ABOUT = "Chakma letters are round and wide, a little taller than capitals. Vowel signs stand above, below, before or after the letter."
-alphabet(globals(), FORMS, words=NOTES, bold=0.85, high=0.92, depth=0.35, marks=MARKS_)
+alphabet(globals(), FORMS, words=NOTES, bold=0.85, high=0.92, depth=0.35, marks=MARKS_, stack=(0x11133, [u for u in range(0x11107, 0x11127) if u != 0x11120], 0.62))
+FEATURES, MARKS = globals()["FEATURES"], globals()["MARKS"]  # alphabet() makes these
+add_forms(globals(), "post", "11120 / G T .30 M .02 .22 C .10 .08 .22 .02 .36 .02 C .56 .02 .66 .14 .66 .34 L .66 1.30 / ya as the second letter: a hook from the foot of the first letter into a tall stem at its right", bold=0.85, high=0.92, depth=0.35)
+MARKS["uni11122.low"] = (None, "low", lambda P: draw(Mark(P), "M -.52 .02 C -.5 -.24 -.28 -.36 0 -.36 C .28 -.36 .5 -.24 .52 .02", 0.8))      # ra as the second letter: a wide bowl
+MARKS["uni11124.low"] = (None, "low", lambda P: draw(Mark(P), "O .3 -.24 .17 .17", 0.8))      # wa as the second letter: a ring at the lower right
+FEATURES += "feature pstf {\n sub uni11133 uni11120 by uni11120.post;\n} pstf;\n"
 METRICS = (1410, -560)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0x11103, 0x11127)]; _words += " " + " ".join(l + m for l in _c for m in _m)
+_words += " " + " ".join(a + "\U00011133" + _c[4 + (i + 7) % 32] for i, a in enumerate(_c[4:]))
 QA = dict(
     code="Cakm", ocr=None, letters=[c for c in _l if c not in "ꥒᨙᨚ᜕᜴ߺᮂᮡᮦᮧ᮪ᤣᤤᤥᤦᤩᤫᤰᤱᤳᤴᤵᤶᤷᤸꯣꯤꯦꯧ꯬ꫫꫮꫯꫵᰤᰥᰦᰧᰨᰩᰪᰫᰴᰵꨯꨰꨳꨴꩍᯧᯪᯫᯬᯮ᯲᯳ꠣꠤꠧꢀꢁꢴꢵꢷꢸꢹꢺꢻꢼꢽꢾꢿꣀꣁꣂꣃ𑶊𑶋𑶌𑶍𑶎𑶓𑶔𑶖𑵆𑴱𑴲𑴳𑴴𑴵𑴶𑴺𑴼𑴽𑴿𑵀𑵁𑵃𑵄𑵇𑄬𑅅𑅆"], words=_words, ref="𑄏", marks=_m, joined=False,
-    trusted=["npm/noto-sans-chakma", "noto/NotoSansChakma-Regular.ttf"], pointed=_words, room=(-900, 1830))
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𑄼𑅃𑄭𑄰", "where two strokes meet": "𑄑𑄒𑅄"}      # looked at zoomed in (qa_zoom.py)
+    trusted=["npm/noto-sans-chakma", "noto/NotoSansChakma-Regular.ttf"], pointed=_words, room=(-900, 1830), touch="𑄳𑄠")
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𑄼𑅃𑄭𑄰", "where two strokes meet": "𑄑𑄒𑅄", "where two strokes meet in a joined form": ["uni1110E.low", "uni11110.low", "uni11111.low", "uni11112.low", "uni1111E.low"]}      # looked at zoomed in (qa_zoom.py)
