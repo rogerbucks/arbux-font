@@ -1,5 +1,5 @@
 # Chinese 1: checks not passed yet. check | most misses allowed | reason
-reading | 90.8 | Listed 2026-12-26, when these checks began; more in docs/overseas/japanese-chinese.md. at 12, 16, 40px 90.8, 24.8, 18.3 (published fonts [36.6, 17.6, 18.3]); most often 剪>草 3  +>和 3  囊>吉 3  囊>台 3  恶>亚 2  蛮>亚 2
-shape | 63 | Listed 2026-12-26, when these checks began; more in docs/overseas/japanese-chinese.md. 倶>俱 冨>富 原>愿 唆>竣 囊>襄 墓>暮 增>増 宮>宫 彪>彤 徹>撤 慮>虑 截>裁 and more (published fonts: 13 of 5009, 17 of 5009, 45 of 5009)
-description | 23945 | Listed 2026-12-26, when these checks began; more in docs/overseas/japanese-chinese.md. Light 4171: 上 下 丑 专 丙 丛 両 严 並 个 中 临 and more; Regular 5415: 下 丑 丛 丝 丞 両 两 严 丧 个 临 为 and more; Regular tiny text 5415: 下 丑 丛 丝 丞 両 两 严 丧 个 临 为 and more; ExtraBold 8944: 下 不 丙 业 丛 东 丝 丞 両 两 严 並 and more
-zoom | 2776 | Listed 2026-12-26, when these checks began; more in docs/overseas/japanese-chinese.md. 万 专 丘 东 丝 丞 丢 严 丧 临 乃 么 and more
+reading | 90.2 | Listed 2026-12-26, when these checks began; more in docs/overseas/japanese-chinese.md. at 12, 16, 40px 90.2, 24.2, 17.6 (published fonts [36.6, 17.6, 18.3]); most often 剪>草 3  +>和 3  囊>吉 3  囊>台 3  恶>亚 2  蛮>亚 2
+shape | 61 | Listed 2026-12-26, when these checks began; more in docs/overseas/japanese-chinese.md. 倶>俱 冨>富 原>愿 囊>襄 墓>暮 增>増 宮>宫 彪>彤 徹>撤 慮>虑 截>裁 扛>杠 and more (published fonts: 13 of 5009, 17 of 5009, 45 of 5009)
+description | 23939 | Listed 2026-12-26, when these checks began; more in docs/overseas/japanese-chinese.md. Light 4171: 上 下 丑 专 丙 丛 両 严 並 个 中 临 and more; Regular 5410: 下 丑 丛 丝 丞 両 两 严 丧 个 临 为 and more; Regular tiny text 5410: 下 丑 丛 丝 丞 両 两 严 丧 个 临 为 and more; ExtraBold 8948: 下 不 丙 业 丛 东 丝 丞 両 两 严 並 and more
+zoom | 2775 | Listed 2026-12-26, when these checks began; more in docs/overseas/japanese-chinese.md. 万 专 丘 东 丝 丞 丢 严 丧 临 乃 么 and more
