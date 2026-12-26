@@ -33,7 +33,7 @@ Egyptian signs in real text (2026-12-26). The layout codes U+13430 to U+13455 an
 | Stacks | Signs above one another, rows of signs inside a stack, and a stack inside a row of a stack, all made to fit the height of one sign | A third level of brackets is laid out in a row. Four tall signs above one another are more than a stack can hold: they stick out |
 | Signs set into others | One sign in a corner, at the top, at the foot or in the middle of another, as large as the free space there allows, or laid over it | A whole group set into a sign stands beside it instead. Where a sign has no free space the small one touches it |
 | Name rings and walls | The two lines, or the wall, run over everything between the start and end codes, and the signs inside get smaller | A stack around a ring |
-| Mirrored and turned | Every sign, and the 138 turned signs of Unicode | In a stack, only the 1,072 oldest signs (U+13000 to U+1342F) are mirrored: a font holds 65,535 pictures at most, and this one has 64,947 |
+| Mirrored and turned | Every sign, and the 138 turned signs of Unicode | In a stack, only the 1,072 oldest signs (U+13000 to U+1342F) are mirrored: a font holds 65,535 pictures at most, and this one has 64,990 |
 | Lost and damaged | Lost signs, blanks, and hatching over any quarter of a sign | Hatching over a sign that is itself set into another covers the larger one |
 
 - Signs in small groups have thinner lines than the signs beside them, because they are smaller copies.
