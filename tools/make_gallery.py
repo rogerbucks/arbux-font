@@ -65,14 +65,15 @@ DECLARATION = {"Latn", "Grek", "Cyrl", "Zyyy", "Zinh", "Zzzz", "Zsye", "Zsym"}
 
 
 def plain(t): return re.sub(r"\s+", " ", re.sub(r"\*\*|`", "", t)).strip()
-def key(t): return re.sub(r"[^a-z]", "", t.lower())
+def key(t): return re.sub(r"[^a-z0-9]", "", t.lower())
 
 
 def results():
     """docs/overseas-scripts.md and docs/overseas/ as {name: dict(count, reading, weak, notes, failed)}, from the table and from the longer notes."""
     docs = f"{bs.bv.ROOT}/docs"; text = "\n\n".join(open(f, encoding="utf8").read() for f in [f"{docs}/overseas-scripts.md", *sorted(glob.glob(f"{docs}/overseas/*.md"))]); out = {}
     for name, count, reading, weak in re.findall(r"^\| ([^|\n]+?), 20\d\d-\d\d-\d\d \| ([^|\n]+) \| ([^|\n]+) \| ([^|\n]+) \|$", text, re.M):
-        weak = plain(weak); out[name] = dict(count=plain(count), reading=plain(reading).capitalize(), weak=[] if weak.startswith("None found") else [weak], notes=[] if weak in ("None found", "None found.") else [weak])
+        weak = plain(weak); before = out.get(name, {}).get("weak", []); out[name] = dict(count=plain(count), reading=plain(reading).capitalize(), weak=[] if weak.startswith("None found") else [weak], notes=[] if weak in ("None found", "None found.") else [weak])
+        out[name]["weak"] += before; out[name]["notes"] += before      # a script can have a second row, in gallery.md, with what its own file leaves out
     for name, body in re.findall(r"^\*\*([^*\n]+?): for review, [^*]*\*\*(.*?)(?=^\*\*[^*\n]+: for review|^##? |\Z)", text, re.M | re.S):
         points = [plain(b) for b in re.findall(r"^- (.*?)(?=^- |\n\n|\Z)", body, re.M | re.S)]
         first = lambda w: next((p for p in points if p.startswith(w)), "")
@@ -191,17 +192,20 @@ def one(job):
     return code, dict(key=s, name=name, region=region, about=about(s), count=int(re.match(r"[\d,]+", r["count"])[0].replace(",", "")), box=pic[0], path=pic[1], look=[c[0] for c in d["checks"] if c[1] == "look"], test=test)
 
 
-def to_do(done):
-    """Scripts that neither the main fonts nor a preview covers yet."""
+def to_do(drawn):
+    """Scripts of which neither the main fonts nor the previews in the gallery cover half."""
     have = set()
     for p in glob.glob(f"{bs.bv.ROOT}/fonts/variable/ArbuxSans*.woff2"):
+        have |= set(TTFont(p, lazy=True).getBestCmap())
+    for p in drawn:
         have |= set(TTFont(p, lazy=True).getBestCmap())
     every = collections.defaultdict(list)
     for u in range(0x323B0):
         s = ucd.script(chr(u))
         if s not in DECLARATION:
             every[s].append(u)
-    return sorted(ucd.script_name(s).replace("_", " ") for s, us in every.items() if s not in done and len(have.intersection(us)) < len(us) / 2)
+    part = {"Hani": "most Chinese characters", "Hira": "old Japanese kana"}
+    return sorted(part.get(s) or ucd.script_name(s).replace("_", " ") for s, us in every.items() if len(have.intersection(us)) < len(us) / 2)
 
 
 def main():
@@ -213,13 +217,15 @@ def main():
         fam = bs.family(s); short = fam[6:-8]; file = fam.replace(" ", "")
         path = next((p for d in a.fonts for p in (f"{d}/{file}[opsz,wght].ttf", f"{d}/{file}.ttf") if os.path.exists(p)), None)
         found = res.get(key(short)) or res.get(s) or next((v for v in res.values() if all(any(key(n).startswith(key(w)) for n in v[0].split()) for w in short.split())), None)      # "Inscr Pahlavi" is Inscriptional Pahlavi
+        if s in links.get("hold", ()):
+            left.append(f"{s} (on hold in the links file)"); continue
         if not path or not found:
             left.append(f"{s} ({'no font' if not path else 'no results in docs/'})"); continue
         jobs.append((s, path, *found, links))
     with multiprocessing.get_context("fork").Pool(min(4, os.cpu_count())) as pool:
         made = pool.map(one, jobs, chunksize=1)
-    cards = [c for _, c in made]; done = {code for code, _ in made}
-    order = [*WHERE, *sorted({c["region"] for c in cards} - {*WHERE, ELSEWHERE}), ELSEWHERE]; cards.sort(key=lambda c: (order.index(c["region"]), c["name"])); rest = to_do(done)
+    cards = [c for _, c in made]
+    order = [*WHERE, *sorted({c["region"] for c in cards} - {*WHERE, ELSEWHERE}), ELSEWHERE]; cards.sort(key=lambda c: (order.index(c["region"]), c["name"])); rest = to_do([j[1] for j in jobs])
     page = open(f"{HERE}/gallery.html", encoding="utf8").read()
     js = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("},{", "},\n{")
     page = page.replace("/*CARDS*/[]", js(cards)).replace("/*REST*/[]", js(rest)); open(f"{OUT}/index.html", "w", encoding="utf8").write(page)
