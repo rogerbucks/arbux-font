@@ -1,0 +1,39 @@
+OLDUYGHUR: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Old Uyghur is the parent of the Mongolian script. It was written downwards; in Unicode its letters lie on their side and run from right to left. Neighbouring letters join along the line and change their shape when they do.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10F70 | 𐽰 | letter | none | normal | yes/no | 1 | a tooth at the right end of a long bar; joined at the left, a tooth on the line
+U+10F71 | 𐽱 | letter | none | normal/tall | yes/no | 1 | a wide hook over a long bar
+U+10F72 | 𐽲 | letter | none | normal | yes | 1 | two teeth over a long tail that falls to the left; joined on both sides, two teeth on the line
+U+10F73 | 𐽳 | letter | middle middle/right | normal/tall | no | 1 | an arch on a bar
+U+10F74 | 𐽴 | letter | none | tall | no | 1 | a stem that turns to a short bar at the left, with a tick at its top
+U+10F75 | 𐽵 | letter | none | tall | no | 1 | two teeth at the right end of a long bar
+U+10F76 | 𐽶 | letter | none | tall | no | 1 | a hook over a bar
+U+10F77 | 𐽷 | letter | none | tall | no | 1 | a hook and a tooth on a long bar; joined at the left, the bar sinks below the line
+U+10F78 | 𐽸 | letter | none | tall | no | 1 | a very tall stroke with a hook to the left at its top, on a long bar
+U+10F79 | 𐽹 | letter | none | normal | yes | 1 | a tooth on a bar, with a second bar below the line
+U+10F7A | 𐽺 | letter | none | normal | no | 1 | a small leaning tooth that turns to a long bar; joined at the left, the tooth alone
+U+10F7B | 𐽻 | letter | none | normal | yes | 1 | two peaks whose feet meet below the line, with a long tail to the left
+U+10F7C | 𐽼 | letter | middle/top middle/right | tall | no | 1 | a ring on a line that swings up at the left; joined at the left, the line sinks below the ring
+U+10F7D | 𐽽 | letter | none | tall | no | 1 | two bars at the right, one over the other, joined by a short stem on a long bar
+U+10F7E | 𐽾 | letter | none | tall | no | 1 | two teeth on a bar
+U+10F7F | 𐽿 | letter | none | normal | yes | 1 | like Latin N that sinks below the line, with a long tail to the left
+U+10F80 | 𐾀 | letter | middle/top right | tall | no | 1 | a tooth and an arch at the right end of a long bar; joined at the left, like Latin b
+U+10F81 | 𐾁 | letter | none | tall | yes | 1 | a cup with a tail below the line that turns to the right; joined at the left, a tooth with that tail
+U+10F82 | ◌𐾂 | above | 0 | small | no | 1 | a dot above
+U+10F83 | ◌𐾃 | below | 0 | small | yes | 1 | a dot below
+U+10F84 | ◌𐾄 | above | 0 | small | no | 2 | two dots above
+U+10F85 | ◌𐾅 | below | 0 | small | yes | 2 | two dots below
+U+10F86 | 𐾆 | letter | none | tall | no | 1 | a slanting stroke
+U+10F87 | 𐾇 | letter | none | tall | no | 2 | two slanting strokes
+U+10F88 | 𐾈 | letter | none | normal | no | 2 | two dots side by side
+U+10F89 | 𐾉 | letter | none | tall | yes/no | 4 | four dots like a diamond

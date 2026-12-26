@@ -1,0 +1,40 @@
+PAHLAVI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Inscriptional Pahlavi runs from right to left. Its letters are round hooks and bent strokes with flat feet, as tall as capitals; many go below the line. The last eight characters are numbers.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10B60 | 𐭠 | letter | none | normal | no | 1 | a stem at the right on a long bar, with a leaning stroke at its left
+U+10B61 | 𐭡 | letter | none | normal | yes | 1 | a low corner: a short stem and a long bar to the left below the line
+U+10B62 | 𐭢 | letter | none | normal | no | 1 | a stroke that falls to the right, with a bar to the left at its foot
+U+10B63 | 𐭣 | letter | none | normal | yes | 1 | like the digit 3 that goes below the line
+U+10B64 | 𐭤 | letter | none | normal | no | 1 | a wide wave on two legs, the right one with a foot
+U+10B65 | 𐭥 | letter | none | normal | no | 1 | like the digit 2
+U+10B66 | 𐭦 | letter | none | normal | no | 1 | like Latin s with a corner at the lower right
+U+10B67 | 𐭧 | letter | none | normal | no | 1 | like the Greek capital omega with a hook at the right
+U+10B68 | 𐭨 | letter | none | tall | no | 1 | a tall hook that winds down to a foot at the right
+U+10B69 | 𐭩 | letter | none | normal | no | 1 | a round hook, open at the left
+U+10B6A | 𐭪 | letter | none | normal | yes | 1 | like the digit 3 that goes below the line and has a foot to the right
+U+10B6B | 𐭫 | letter | none | tall | yes | 1 | like Latin h whose right leg swings to the left below the line
+U+10B6C | 𐭬 | letter | middle middle/right | tall | no | 1 | a big bow to the right that crosses a bent stroke at its left
+U+10B6D | 𐭭 | letter | none | normal | yes | 1 | a bent stroke that goes below the line and ends in a foot to the right
+U+10B6E | 𐭮 | letter | none | normal | no | 1 | two round hooks side by side that touch at the top
+U+10B6F | 𐭯 | letter | middle middle | normal | yes | 1 | like Latin Q or q: a ring with a short stem below and a short bar at the right
+U+10B70 | 𐭰 | letter | none | normal | yes | 1 | a wave with a cup at the right, on a bent stroke that ends in a foot below the line
+U+10B71 | 𐭱 | letter | none | normal | no | 1 | two letters like the digit 2, joined at the foot
+U+10B72 | 𐭲 | letter | none | normal | yes | 1 | a bent stroke that ends in a foot below the line, with a round hook at its right
+U+10B78 | 𐭸 | letter | none | normal | yes | 1 | the number one: a tall stem with a hook at its upper left
+U+10B79 | 𐭹 | letter | none | normal | yes | 2 | the number two: two hooked stems
+U+10B7A | 𐭺 | letter | none | normal | yes | 3 | the number three: three hooked stems
+U+10B7B | 𐭻 | letter | none | normal | yes | 4 | the number four: four hooked stems
+U+10B7C | 𐭼 | letter | none | normal | no | 1 | the number ten: a flat bar that turns down into a stem at the right
+U+10B7D | 𐭽 | letter | none | normal | yes | 1 | the number twenty: like the digit 3 that goes below the line
+U+10B7E | 𐭾 | letter | middle/top middle/right | tall | yes | 1 | the number one hundred: a tall leaning stroke with a ring at its right and a bent foot
+U+10B7F | 𐭿 | letter | middle/top left | tall | yes | 1 | the number one thousand: a tall stem joined to a ring, whose right side runs down to a foot

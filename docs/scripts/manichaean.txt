@@ -1,0 +1,64 @@
+MANICHAEAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Manichaean is written from right to left. Neighbouring letters join along the line, and some letters change a little when they do. Some letters never join to the left. Dots above make further letters.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10AC0 | 𐫀 | letter | none | normal | no | 1 | an arch whose right end meets a taller bent stroke
+U+10AC1 | 𐫁 | letter | none | normal | no | 1 | a cup over a long bar, joined at the right by a slanting stroke
+U+10AC2 | 𐫂 | letter | none | tall | no | 3 | a cup over a long bar, joined at the right by a slanting stroke, with two dots above
+U+10AC3 | 𐫃 | letter | none | tall | yes | 1 | a long slanting stroke that goes below the line, with a bar on the line
+U+10AC4 | 𐫄 | letter | under middle/right | tall | yes | 1 | a long slanting stroke that ends in a ring below the line, with a bar on the line
+U+10AC5 | 𐫅 | letter | none | normal | yes | 1 | a small flag on a slanting stroke
+U+10AC6 | 𐫆 | letter | none | normal | no | 1 | a bar joined at the right to a bent stroke, with a long curve below it that swings to the left
+U+10AC7 | 𐫇 | letter | none | normal | yes/no | 1 | like a comma turned over: a small hook on a slanting stroke
+U+10AC8 | 𐫈 | letter | none | tall | yes | 3 | a small hook on a slanting stroke, with a dot above and a dot below
+U+10AC9 | 𐫉 | letter | none | normal | yes | 1 | a wave that hangs from a small hook and goes below the line
+U+10ACA | 𐫊 | letter | none | tall | yes | 3 | a wave that hangs from a small hook and goes below the line, with two dots above
+U+10ACB | 𐫋 | letter | none | tall | no | 1 | a tall stroke that swings round into an open bowl at the left
+U+10ACC | 𐫌 | letter | none | tall | no | 3 | a tall stroke that swings round into an open bowl at the left, with two dots above
+U+10ACD | 𐫍 | letter | none | normal | no | 1 | like Latin N with a curved leg at the left
+U+10ACE | 𐫎 | letter | top left/middle, bottom/under middle/right | tall | yes | 1 | a tall curve with a ring at its top and a second ring at its foot
+U+10ACF | 𐫏 | letter | none | normal | no | 1 | like Latin D without its stem: a hook over a short bar
+U+10AD0 | 𐫐 | letter | none | normal | yes | 1 | a small hook that runs down to a long bar below the line
+U+10AD1 | 𐫑 | letter | none | normal | yes | 2 | a small hook that runs down to a long bar below the line, with a dot above
+U+10AD2 | 𐫒 | letter | none | normal | yes | 3 | a small hook that runs down to a long bar below the line, with two dots above
+U+10AD3 | 𐫓 | letter | middle/top middle | tall | no | 1 | a tall slanting loop on a bar
+U+10AD4 | 𐫔 | letter | none | tall | no | 1 | a slanting stroke with a long bar to the left at its foot
+U+10AD5 | 𐫕 | letter | none | tall | no | 1 | two slanting strokes on a long bar
+U+10AD6 | 𐫖 | letter | bottom/middle middle/right | normal | no | 1 | an open bowl joined to a closed bowl under a sagging bar; joined at the left, the first bowl is a short foot
+U+10AD7 | 𐫗 | letter | none | normal | yes | 1 | a wave that hangs from a small hook and goes a little below the line
+U+10AD8 | 𐫘 | letter | bottom/middle middle, bottom/middle right | normal | no | 1 | two slanting loops side by side on a long bar
+U+10AD9 | 𐫙 | letter | none | normal | no | 1 | a slanting stroke with a hook at its top, that comes down to the right on a long bar
+U+10ADA | 𐫚 | letter | none | tall | no | 3 | a slanting stroke with a hook at its top, that comes down to the right on a long bar, with two dots above
+U+10ADB | 𐫛 | letter | bottom/middle middle/right | normal | no | 1 | a slanting loop on a long bar
+U+10ADC | 𐫜 | letter | bottom/middle middle/right | normal | no | 2 | a slanting loop on a long bar, with a dot above
+U+10ADD | 𐫝 | letter | none | normal | yes | 1 | a sagging bar with a bent stroke at its right, and a big hook below the line at its left
+U+10ADE | 𐫞 | letter | none | normal | no | 1 | an open bowl joined to a sagging bar that runs down at the right to a bar on the line; joined at the left, the bowl is a short foot
+U+10ADF | 𐫟 | letter | none | tall | no | 2 | an open bowl joined to a sagging bar that runs down at the right to a bar on the line, with a dot above
+U+10AE0 | 𐫠 | letter | none | tall | no | 3 | an open bowl joined to a sagging bar that runs down at the right to a bar on the line, with two dots above
+U+10AE1 | 𐫡 | letter | none | normal | yes | 2 | a small flag on a slanting stroke, with a dot above
+U+10AE2 | 𐫢 | letter | none | normal | no | 1 | two open bowls side by side, like Latin w
+U+10AE3 | 𐫣 | letter | none | tall | no | 3 | two open bowls side by side, like Latin w, with two dots above
+U+10AE4 | 𐫤 | letter | none | tall | no | 1 | like Latin h that leans to the left
+U+10AE5 | ◌𐫥 | above | 0 | small | no | 2 | the sign of a shortened word: two dots above
+U+10AE6 | ◌𐫦 | below | 0 | small | yes | 2 | the sign of a shortened word: two dots below
+U+10AEB | 𐫫 | letter | none | normal | yes | 1 | the number one: a long stroke that goes below the line; joined at the left, a small hook on the line
+U+10AEC | 𐫬 | letter | none | normal | no | 1 | the number five: a slanting stroke with a hook at its top, on a bar
+U+10AED | 𐫭 | letter | none | normal | yes | 1 | the number ten: a gate whose left leg goes below the line; joined at the left, both legs are short
+U+10AEE | 𐫮 | letter | bottom/middle middle/right | normal | no | 1 | the number twenty: a slanting loop on a bar
+U+10AEF | 𐫯 | letter | bottom/middle middle/right | normal | yes | 1 | the number one hundred: a closed bowl under a sagging bar, on a long leg that goes below the line
+U+10AF0 | 𐫰 | letter | none | tall | yes | 5 | a star: a dot with four arms, each ending in a small bracket round the dot
+U+10AF1 | 𐫱 | letter | none | tall | yes | 5 | a flower: a dot with four petals like horseshoes
+U+10AF2 | 𐫲 | letter | middle left/middle, middle middle/right | normal | no | 3 | two rings that touch, each with a dot inside
+U+10AF3 | 𐫳 | letter | middle middle | normal | no | 2 | a ring with a dot inside
+U+10AF4 | 𐫴 | letter | none | normal | no | 1 | a dot at middle height
+U+10AF5 | 𐫵 | letter | none | normal | no | 2 | two dots, one over the other
+U+10AF6 | 𐫶 | letter | none | normal | no | 1 | like Latin C, used to fill the end of a line

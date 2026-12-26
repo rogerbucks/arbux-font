@@ -1,0 +1,62 @@
+CARIAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Carian letters look like plain Greek capitals and are as tall as Latin ones, but most have a sound of their own. Old texts run in both directions; Unicode gives the left-to-right shapes.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+102A0 | 𐊠 | letter | middle/top middle | normal | no | 1 | like Latin A
+U+102A1 | 𐊡 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | like Latin B
+U+102A2 | 𐊢 | letter | none | normal | no | 1 | like Latin C
+U+102A3 | 𐊣 | letter | bottom/middle middle | normal | no | 1 | a tall triangle, like the Greek capital delta
+U+102A4 | 𐊤 | letter | none | normal | no | 1 | like Latin E whose bars slope down to the right
+U+102A5 | 𐊥 | letter | none | normal | no | 1 | like Latin F whose bars slope down to the right
+U+102A6 | 𐊦 | letter | none | normal | no | 1 | like Latin I with a bar at its top and foot
+U+102A7 | 𐊧 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a tall box with a bar across its middle
+U+102A8 | 𐊨 | letter | middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a ring with an upright cross inside
+U+102A9 | 𐊩 | letter | none | normal | no | 1 | a stem with an arm that slopes down to the right from its top
+U+102AA | 𐊪 | letter | none | normal | no | 1 | like Latin N whose right stem stops short of the foot
+U+102AB | 𐊫 | letter | middle middle | normal | no | 1 | like Latin O
+U+102AC | 𐊬 | letter | none | normal | no | 1 | an arch whose right leg is short
+U+102AD | 𐊭 | letter | middle/top middle | normal | no | 1 | a ring on a short stem
+U+102AE | 𐊮 | letter | middle middle | normal | no | 1 | a stem with a round bowl at its left, at middle height
+U+102AF | 𐊯 | letter | middle/top middle | normal | no | 1 | like Latin P with a short slanting tail under its bowl
+U+102B0 | 𐊰 | letter | none | normal | no | 1 | like Latin M with spread legs
+U+102B1 | 𐊱 | letter | none | normal | no | 1 | like Latin T
+U+102B2 | 𐊲 | letter | none | normal | no | 1 | like Latin Y
+U+102B3 | 𐊳 | letter | middle left/middle, middle middle/right | normal | no | 1 | a ring with a tall stem through it, like the Greek capital phi
+U+102B4 | 𐊴 | letter | none | normal | no | 1 | like Latin X
+U+102B5 | 𐊵 | letter | none | normal | no | 1 | a stem with two arms that rise from its middle
+U+102B6 | 𐊶 | letter | none | normal | no | 1 | like the Greek capital omega
+U+102B7 | 𐊷 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | like Latin M on a bar, two triangles side by side
+U+102B8 | 𐊸 | letter | middle left/middle, middle middle/right | normal | no | 1 | a ring with an upright inside
+U+102B9 | 𐊹 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | half a ring at the left of a stem, with a bar across its middle
+U+102BA | 𐊺 | letter | middle middle | normal | no | 1 | a tall box
+U+102BB | 𐊻 | letter | middle/top middle | normal | no | 1 | a square on a short stem
+U+102BC | 𐊼 | letter | middle/top middle | normal | no | 1 | a tall triangle that points down
+U+102BD | 𐊽 | letter | top middle | normal | no | 1 | a triangle that points down, on a stem
+U+102BE | 𐊾 | letter | none | normal | no | 2 | two wide roofs, one over the other
+U+102BF | 𐊿 | letter | none | normal | no | 1 | a bar on three legs
+U+102C0 | 𐋀 | letter | top middle, bottom middle | normal | no | 1 | two triangles that meet at their points, like an hourglass
+U+102C1 | 𐋁 | letter | top middle | normal | no | 1 | like Latin X with a bar across its top
+U+102C2 | 𐋂 | letter | none | normal | no | 2 | two bows back to back
+U+102C3 | 𐋃 | letter | none | normal | no | 2 | two bows, the upper one open at the right and the lower one open at the left, that do not touch
+U+102C4 | 𐋄 | letter | none | normal | no | 1 | like Latin X whose upper ends bend down again
+U+102C5 | 𐋅 | letter | none | normal | no | 1 | three stems with a bar through their middle
+U+102C6 | 𐋆 | letter | none | normal | no | 1 | an arrowhead that points right, over a bow open at the right
+U+102C7 | 𐋇 | letter | none | normal | no | 1 | an arrow that points up
+U+102C8 | 𐋈 | letter | none | normal | no | 3 | two short uprights at the top and one between them at the foot
+U+102C9 | 𐋉 | letter | none | normal | no | 1 | like the digit 6, with a bowl that stays open at the left
+U+102CA | 𐋊 | letter | none | normal | no | 1 | a big bow that rises to the right, with a smaller bow inside that starts at its foot
+U+102CB | 𐋋 | letter | none | normal | no | 1 | a big bow that falls to the right, with a smaller bow inside that starts at its top
+U+102CC | 𐋌 | letter | none | normal | no | 1 | like the digit 4 with a cup at the left, a bent stem and a bar that runs on past it
+U+102CD | 𐋍 | letter | none | normal | no | 1 | a stem with a curved arm at the right that rises to the top, like the Greek small letter mu
+U+102CE | 𐋎 | letter | none | normal | no | 2 | like Latin A with a low bar that does not touch its legs
+U+102CF | 𐋏 | letter | none | normal | no | 1 | like Latin H
+U+102D0 | 𐋐 | letter | none | normal | no | 1 | a square cup with a long stem through its middle, like a trident

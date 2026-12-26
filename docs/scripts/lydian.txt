@@ -1,0 +1,40 @@
+LYDIAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Lydian letters look like early Greek capitals turned round, are as tall as capitals and are written from right to left. The last sign is a small triangle that marks text.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10920 | 𐤠 | letter | middle middle | normal | no | 1 | like Latin A whose bar rises to the right
+U+10921 | 𐤡 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | like Latin B turned round
+U+10922 | 𐤢 | letter | none | normal | no | 1 | like Latin C turned round
+U+10923 | 𐤣 | letter | none | normal | no | 1 | a stem with an arm that falls to the left
+U+10924 | 𐤤 | letter | none | normal | no | 1 | a stem with two arms at its left that slope down to it
+U+10925 | 𐤥 | letter | none | normal | no | 1 | a stem with two arms at its left that fall away from it, like Latin F turned round
+U+10926 | 𐤦 | letter | none | normal | no | 1 | a plain stem
+U+10927 | 𐤧 | letter | middle middle | normal | no | 1 | like Latin D turned round
+U+10928 | 𐤨 | letter | none | normal | no | 1 | like Latin K turned round
+U+10929 | 𐤩 | letter | none | normal | no | 1 | a stem whose top falls away to the left
+U+1092A | 𐤪 | letter | none | normal | no | 1 | a stem whose top runs into a zigzag at the left
+U+1092B | 𐤫 | letter | none | normal | no | 1 | like Latin N turned round, with a high left end
+U+1092C | 𐤬 | letter | middle middle | normal | no | 1 | like Latin O, raised above the line
+U+1092D | 𐤭 | letter | middle/top middle | normal | no | 1 | like Latin P turned round
+U+1092E | 𐤮 | letter | none | normal | no | 1 | a hook open at the left over a small wave, like the digit 3 with a tail to the right
+U+1092F | 𐤯 | letter | none | normal | no | 1 | like Latin T
+U+10930 | 𐤰 | letter | none | normal | no | 1 | a stem with an arm that rises to the left
+U+10931 | 𐤱 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | like the digit 8
+U+10932 | 𐤲 | letter | none | normal | no | 1 | a cross like a plus sign
+U+10933 | 𐤳 | letter | none | normal | no | 1 | a stem crossed by two bars, at the top and the middle
+U+10934 | 𐤴 | letter | none | normal | no | 1 | a stem crossed by three bars, at the top, the middle and the foot
+U+10935 | 𐤵 | letter | none | normal | no | 1 | like Latin M with spread legs
+U+10936 | 𐤶 | letter | none | normal | no | 1 | a stem with two arms that rise from its middle
+U+10937 | 𐤷 | letter | none | normal | no | 1 | a stem whose top runs into a zigzag on both sides
+U+10938 | 𐤸 | letter | none | normal | no | 1 | a curving stroke like Latin S turned round, with a small arch at its left
+U+10939 | 𐤹 | letter | none | normal | no | 1 | an arrow that points up
+U+1093F | 𐤿 | letter | middle middle | normal | no | 1 | a small triangle that points left, a mark between texts

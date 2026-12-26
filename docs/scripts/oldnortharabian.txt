@@ -1,0 +1,45 @@
+OLDNORTHARABIAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Old North Arabian letters are made of leaning strokes, rings and gates, as tall as capitals, written from right to left. They were cut into rock in many styles; Unicode shows one of them. The last three signs are numbers.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10A80 | 𐪀 | letter | none | normal | no | 1 | a falling stroke that bends down into a stem, with a short stroke hanging from its middle
+U+10A81 | 𐪁 | letter | none | normal | no | 1 | a leaning stem whose top bends over into a hook at the right
+U+10A82 | 𐪂 | letter | none | normal | no | 1 | an arrow head on a stem, with long arms that reach the line
+U+10A83 | 𐪃 | letter | none | normal | no | 1 | a tall arch with bowed legs
+U+10A84 | 𐪄 | letter | middle/top middle | normal | no | 1 | a ring on a stem, with a short stroke that rises at its right
+U+10A85 | 𐪅 | letter | middle left/middle, middle middle/right | normal | no | 1 | a large ring with an upright stroke through it
+U+10A86 | 𐪆 | letter | none | normal | no | 1 | a zigzag of four strokes, like the digit 3 with sharp corners
+U+10A87 | 𐪇 | letter | none | normal | no | 1 | a bow like a closing bracket
+U+10A88 | 𐪈 | letter | none | normal | no | 1 | a gate whose legs lean inward
+U+10A89 | 𐪉 | letter | none | normal | no | 1 | like Latin X
+U+10A8A | 𐪊 | letter | none | normal | no | 1 | a gate whose legs lean inward, with a short stem on its roof
+U+10A8B | 𐪋 | letter | none | normal | no | 1 | a gate whose legs lean inward, with a short stroke that rises from its left corner
+U+10A8C | 𐪌 | letter | none | normal | no | 1 | like Latin Z with a leaning middle
+U+10A8D | 𐪍 | letter | none | normal | no | 1 | a hook like the digit 7 on two spread legs
+U+10A8E | 𐪎 | letter | middle/top middle | normal | no | 1 | a ring on three legs
+U+10A8F | 𐪏 | letter | middle/top middle | normal | no | 1 | a ring with seven rays, like a sun
+U+10A90 | 𐪐 | letter | none | normal | no | 1 | a wide arch with feet that turn inward
+U+10A91 | 𐪑 | letter | none | normal | no | 1 | a gate whose legs lean inward, with two short stems on its roof
+U+10A92 | 𐪒 | letter | middle middle | normal | no | 1 | a ring in the middle of the height
+U+10A93 | 𐪓 | letter | middle left/middle, middle middle/right | normal | no | 1 | a box with an upright stroke in its middle
+U+10A94 | 𐪔 | letter | middle middle | normal | no | 1 | a closed bow with a notch at its left, like a bean
+U+10A95 | 𐪕 | letter | middle left | normal | no | 2 | a small triangle that points right, in front of a bow like a closing bracket
+U+10A96 | 𐪖 | letter | none | normal | no | 1 | a gate with an arm that falls from its left corner
+U+10A97 | 𐪗 | letter | none | normal | no | 1 | a falling bow with three short teeth hanging from it at the left, like a comb
+U+10A98 | 𐪘 | letter | none | normal | no | 1 | like Latin H whose legs lean inward
+U+10A99 | 𐪙 | letter | none | normal | no | 1 | like Latin H whose legs lean inward, with a third stroke that stands on its bar
+U+10A9A | 𐪚 | letter | top middle | normal | no | 1 | a small ring on a stem
+U+10A9B | 𐪛 | letter | middle/top middle | normal | no | 1 | a small ring on a stem, with two strokes like horns
+U+10A9C | 𐪜 | letter | none | normal | no | 1 | a leaning hook with a tail to the lower left, and a small leg at its right
+U+10A9D | 𐪝 | letter | none | normal | no | 1 | a plain stem, the number one
+U+10A9E | 𐪞 | letter | middle middle | normal | no | 1 | a small diamond, the number ten
+U+10A9F | 𐪟 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | two small diamonds, one on the other, the number twenty
