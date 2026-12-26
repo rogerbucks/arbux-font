@@ -5,7 +5,7 @@ Narrow, even shapes of stems, boxes and small rings. Drawn with tools/alphabet.p
 from alphabet import alphabet, table
 
 SCRIPT = dict(tag="sarb", lang="xsa-Sarb", name="Old South Arabian", rtl=True)
-GALLERY = ("Middle East", "Sabaean and other old languages of Yemen", "𐩯𐩨𐩱")
+GALLERY = ("Middle East", "Sabaean and other old languages of Yemen", "𐩪𐩨𐩱")
 FORMS, NOTES = table("""
 10A60 / G M .05 1.00 L .05 .84 C .05 .70 .12 .63 .27 .63 C .42 .63 .48 .70 .48 .84 L .48 1.00 M .27 .63 L .27 .00 / a round cup on a stem
 10A61 / G M .31 .00 L .31 .94 L .02 .78 / a stem whose top falls away to the left
