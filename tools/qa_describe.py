@@ -158,7 +158,9 @@ def check_simple(script, path, wght=None, opsz=16):
         top, bottom = (y0 - ys.min() / k) / H, (y0 - ys.max() / k) / H
         if where == "letter":
             spots = [] if loops == "none" else [s.strip() for s in loops.split(",")]
-            if loops[0].isdigit():                          # Chinese: how many, not where
+            if loops == "any":
+                pass
+            elif loops[0].isdigit():                        # Chinese: how many, not where
                 if str(len(found)) not in loops.split("/"):
                     say(f"{len(found)} loops, wanted {loops}")
             elif not fits(spots, found):
@@ -168,11 +170,13 @@ def check_simple(script, path, wght=None, opsz=16):
             if below == "yes" and bottom > -0.08 or below == "no" and bottom < -0.08:
                 say(f"lowest point {bottom:.2f}, wanted below the line: {below}")
         else:
-            if str(len(found)) not in loops.split("/"):
+            if loops != "any" and str(len(found)) not in loops.split("/"):
                 say(f"{len(found)} loops, wanted {loops}")
             if where == "above" and bottom < 0.9 or where == "below" and top > qa.config(script).get("under", 0.02):   # signs may stand under a hook, beside the letter
                 say(f"not {where} the letter ({bottom:.2f} to {top:.2f})")
-        if str(n) not in parts.split("/"):
+            if where == "above and below" and not bottom < 0 < 0.9 < top:
+                say(f"not above and below the letter ({bottom:.2f} to {top:.2f})")
+        if parts != "any" and str(n) not in parts.split("/"):
             say(f"{n} parts, wanted {parts}")
     return out, seen
 

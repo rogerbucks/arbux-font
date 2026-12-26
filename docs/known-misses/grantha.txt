@@ -1,3 +1,0 @@
-# Grantha: checks not passed yet. check | most misses allowed | reason
-description | 12 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-asia.md. Light 2: 𑍋 𑍌; Regular 2: 𑍋 𑍌; Regular tiny text 3: 𑍋 𑍌 𑍧; ExtraBold 5: 𑍋 𑍌 𑍧 𑍫 𑍱
-zoom | 9 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-asia.md. 

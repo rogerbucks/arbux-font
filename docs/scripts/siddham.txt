@@ -67,8 +67,8 @@ U+115B4 | ◌𑖴 | below | 0 | small | yes | 1 | the vowel r: a bow below that 
 U+115B5 | ◌𑖵 | below | 0 | small | yes | 1 | the long vowel r: two bows below that open to the right, like the letter E
 U+115B8 | 𑖸 | letter | none | normal | no | 1 | the vowel e: a small curl before the top of the letter
 U+115B9 | 𑖹 | letter | none | tall | no | 2 | the vowel ai: two small curls before the top of the letter
-U+115BA | 𑖺 | letter | none | normal | no | 18 | the vowel o: a small curl before the letter and a bent stroke after it
-U+115BB | 𑖻 | letter | none | tall | no | 19 | the vowel au: two small curls before the letter and a bent stroke after it
+U+115BA | 𑖺 | letter | none | normal | no | 2 | the vowel o: a small curl before the letter and a bent stroke after it
+U+115BB | 𑖻 | letter | none | tall | no | 3 | the vowel au: two small curls before the letter and a bent stroke after it
 U+115BC | ◌𑖼 | above | 0 | small | no | 2 | the nasal sign: a cup above with a dot over it
 U+115BD | ◌𑖽 | above | 0 | small | no | 1 | a dot above
 U+115BE | 𑖾 | letter | none | normal | no | 2 | two dots, one above the other, after a letter

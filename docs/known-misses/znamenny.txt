@@ -1,0 +1,2 @@
+# Znamenny: checks not passed yet. check | most misses allowed | reason
+signs | 59 | Looked at one by one beside the published font and the Unicode chart, 2026-12-26: the same signs, with separate thick dots where the published font lets them touch the stroke, and plain letters without feet. 18 are drawn alike in Unicode too. More in docs/overseas/chant-and-numbers.md. 126 of 185 nearest to their own published sign (68.1%), 149 in the first five; median likeness 0.79 LOOK

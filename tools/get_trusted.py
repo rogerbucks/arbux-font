@@ -5,7 +5,7 @@
 GitHub runs this before tools/check_script.py. Published fonts are only measured, never copied, and never committed.
 A font that is neither a system package nor on npm as @fontsource/<name> needs a line in SOURCES.
 """
-import concurrent.futures, glob, io, os, subprocess, sys, tarfile, tempfile, urllib.request, zipfile
+import concurrent.futures, glob, io, os, subprocess, sys, tarfile, tempfile, time, urllib.request, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fontTools.ttLib import TTFont
 import qa_script as qa
@@ -45,6 +45,18 @@ APT = {"dejavu": "fonts-dejavu", "freefont": "fonts-freefont-ttf", "noto": "font
 SKIP = ("latin", "latin-ext", "cyrillic", "cyrillic-ext", "greek", "greek-ext", "vietnamese", "math", "symbols")
 
 
+def download(url):
+    """The file, trying again after a pause: a busy server should not fail a check."""
+    for wait in (5, 15, 30, None):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                return r.read()
+        except OSError as e:
+            if wait is None or getattr(e, "code", 503) in (403, 404):
+                raise
+            time.sleep(wait)
+
+
 def package(path):
     """The system package that holds a font file."""
     d = os.path.normpath(path).split("/")[5]                 # /usr/share/fonts/truetype/<folder>/...
@@ -68,7 +80,7 @@ def get(name, letters):
     if name in PACKAGED:
         f = TTFont(PACKAGED[name][1], fontNumber=0)
     elif name in SOURCES:
-        url, _, inside = SOURCES[name].partition("!"); data = urllib.request.urlopen(url, timeout=60).read()
+        url, _, inside = SOURCES[name].partition("!"); data = download(url)
         f = TTFont(io.BytesIO(zipfile.ZipFile(io.BytesIO(data)).read(inside) if inside else data))
     else:
         f = from_npm(name, letters)
@@ -108,7 +120,7 @@ def main(scripts):
         n = os.path.basename(p)
         if not os.path.exists(p):
             try:
-                url, _, number = (FILES.get(n) or NOTO.format(n.removesuffix("-Regular.ttf"))).partition("#"); data = urllib.request.urlopen(url, timeout=60).read()
+                url, _, number = (FILES.get(n) or NOTO.format(n.removesuffix("-Regular.ttf"))).partition("#"); data = download(url)
             except OSError as e:
                 print(f"could not fetch {n}: {e}", file=sys.stderr); continue
             with tempfile.NamedTemporaryFile() as t:

@@ -1,6 +1,2 @@
 # Tibetan: checks not passed yet. check | most misses allowed | reason
-reading | 82.8 | Listed 2026-12-26, when these checks began; more in docs/overseas/burmese-khmer-tibetan.md. at 12, 16, 40px 72.9, 80.6, 82.8 (published fonts [18.3, 15.0, 13.6]); most often +>ྲ 36  ུ>- 36  ྱ>- 32  ྲ>- 29  ྒ>ྐ 19  ི>ེ 18
-shape | 8 | Listed 2026-12-26, when these checks began; more in docs/overseas/burmese-khmer-tibetan.md. ཁ ག ཅ ཆ ཉ ཟ ཧ ཨ (published fonts: [3, 4, 0])
-text | 15 | Listed 2026-12-26, when these checks began; more in docs/overseas/burmese-khmer-tibetan.md. marks touch: ཟློའི ལུུག
-description | 214 | Listed 2026-12-26, when these checks began; more in docs/overseas/burmese-khmer-tibetan.md. Regular 42: ༀ ༁ ༂ ༃ ༅ ༈ ༒ ༕ ༗ ༜ ༧ ༹ and more
-zoom | 27 | Listed 2026-12-26, when these checks began; more in docs/overseas/burmese-khmer-tibetan.md. 
+reading | 51.0 | 45, 36 and 51 at 12, 16 and 40px against a limit of 47.6 at 40px; it was 73, 81 and 83 before the letters were redrawn. Only one published font (Noto Serif Tibetan) counts, because the recogniser learned from the other two. It is drawn with a pen, thick and thin, and Arbux has even strokes. No published font with even strokes was found to compare with. Most often lost: the vowel u and the small ya below. A native reader should judge these first.

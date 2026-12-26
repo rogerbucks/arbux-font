@@ -1,0 +1,2 @@
+# Ottoman Siyaq: checks not passed yet. check | most misses allowed | reason
+signs | 16 | Looked at one by one beside the published font and the Unicode chart, 2026-12-26: the same signs in the forms of the Unicode chart. The published font uses other forms of the heads for 5, 8 and 1ED2F. More in docs/overseas/chant-and-numbers.md. 45 of 61 nearest to their own published sign (73.8%), 59 in the first five; median likeness 0.79 LOOK

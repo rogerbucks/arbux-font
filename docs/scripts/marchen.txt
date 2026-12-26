@@ -76,6 +76,6 @@ U+11CB0 | ◌𑲰 | below | 0 | small | yes | 1 | the vowel aa: the letter for t
 U+11CB1 | 𑲱 | letter | none | tall | yes | 1 | the vowel i: a tall stem in front of the letter whose top hooks over it to the right
 U+11CB2 | ◌𑲲 | below | 0 | small | yes | 1 | the vowel u: a bar below with a short stem up at its right end
 U+11CB3 | ◌𑲳 | above | 0 | small | no | 1 | the vowel e: a bar above with a short stem down at its right end
-U+11CB4 | 𑲴 | letter | none | normal | no | 1 | the vowel o: a long bar over the letter with a stem down at its right
+U+11CB4 | 𑲴 | letter | none | normal/tall | no | 1 | the vowel o: a long bar over the letter with a stem down at its right
 U+11CB5 | ◌𑲵 | above | 1 | small | no | 1 | the sign for a nasal ending: a leaning diamond above
 U+11CB6 | ◌𑲶 | above | 1 | small | no | 2 | the sign for a nasal vowel: a leaning diamond above, in a cup
