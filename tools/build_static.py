@@ -1,4 +1,4 @@
-"""Static fonts from the variable fonts: every named weight, upright and italic, Sans and Mono.
+"""Static fonts from the variable fonts: every named weight, upright and italic, Sans, Mono and Easy Read.
 
 Overlaps are removed (static renderers expect it), then each font is hinted with ttfautohint
 for crisp small sizes on Windows / low-DPI screens. Output: TTF, WOFF2 and OTF in build/var/static/.
@@ -22,6 +22,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib.removeOverlaps import removeOverlaps
+import build_easy
 import build_var as bv
 import webfonts
 from qa_separation import raster
@@ -126,6 +127,11 @@ OUT = f"{bv.OUT}/static"
 WEIGHTS = [(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")]
 
 
+def weights(fam):
+    """The named weights of a family: Easy Read has fewer (see build_easy.py)."""
+    return [(v, n) for v, n in WEIGHTS if fam != "ArbuxEasyRead" or v in build_easy.NAMED]
+
+
 def style_name(w, italic):
     return (("Italic" if w == "Regular" else w + "Italic") if italic else w)
 
@@ -172,7 +178,7 @@ def instance(fam, italic, wv, wn, win):
                                  updateFontNames=False)
     remove_overlaps(st)
     fit_win_metrics(st, win)
-    famname = fam.replace("Arbux", "Arbux ")
+    famname = {"ArbuxEasyRead": "Arbux Easy Read"}.get(fam, fam.replace("Arbux", "Arbux "))
     sty = style_name(wn, italic).replace("Italic", " Italic").strip() if wn != "Regular" or italic else "Regular"
     rib = wn in ("Regular", "Bold")
     name = st["name"]
@@ -207,11 +213,11 @@ def instance(fam, italic, wv, wn, win):
 def main():
     os.makedirs(OUT, exist_ok=True)
     jobs = []
-    for fam in ("ArbuxSans", "ArbuxMono"):
+    for fam in ("ArbuxSans", "ArbuxMono", "ArbuxEasyRead"):
         srcs = {i: f"{bv.OUT}/unslimmed/{fam}{'-Italic' if i else ''}[opsz,wght].ttf" for i in (False, True)}
         srcs = {i: p for i, p in srcs.items() if os.path.exists(p)}
         win = family_win(srcs.values())
-        jobs += [(fam, i, wv, wn, win) for i in srcs for wv, wn in WEIGHTS]
+        jobs += [(fam, i, wv, wn, win) for i in srcs for wv, wn in weights(fam)]
     with Pool() as pool:
         made = pool.starmap(instance, jobs, chunksize=1)
     micro = f"{OUT}/ArbuxMicro-Regular"          # from build_micro.py

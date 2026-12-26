@@ -51,7 +51,9 @@ def known():
         for line in open(KNOWN_FILE):
             body = line.partition("#")[0].split()
             if len(body) == 3:
-                out.setdefault((body[1], body[0]), set()).update(int(x) for x in body[2].split(","))
+                names = [body[0]] + ([body[0][:-5] + ".easy"] if body[0].endswith(".ss02") else [])      # Easy Read's a: same accents, plus a tail
+                for n in names:
+                    out.setdefault((body[1], n), set()).update(int(x) for x in body[2].split(","))
     return out
 
 
@@ -196,7 +198,8 @@ def check(font_path, sizes, names=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--fonts", nargs="*", default=sorted(glob.glob(f"{ROOT}/build/var/unslimmed/*.ttf")))
+    ap.add_argument("--fonts", nargs="*", default=sorted(p for p in glob.glob(f"{ROOT}/build/var/unslimmed/*.ttf") if "EasyRead" not in p),
+                    help="default: Sans and Mono. Easy Read has the shapes of Sans")
     ap.add_argument("--sizes", default=",".join(map(str, SIZES)))
     ap.add_argument("--glyphs", default="")
     ap.add_argument("--write-known", action="store_true", help="append every new problem glyph to the known list")

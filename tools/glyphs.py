@@ -199,9 +199,13 @@ def g_q(P):
 @glyph("a", 0x61)
 def g_a(P):
     k = m(P)
-    if P.a_form == "single":
-        rx = P.nw * 0.52; xs = 2 * rx
-        return [S(xs, k["X"]).L(xs, k["B"]), bowl_left(P, xs, k["X"], k["B"], rx)], "R", "S"
+    if P.a_form in ("single", "tail"):
+        rx = P.nw * 0.52; xs = 2 * rx; st = S(xs, k["X"])
+        if P.a_form == "tail":                # Easy Read: the foot of its d, so that a is never taken for o
+            foot_tail(st, xs, None, P.nw * 0.26, P)
+        else:
+            st.L(xs, k["B"])
+        return [st, bowl_left(P, xs, k["X"], k["B"], rx)], "R", "D" if P.a_form == "tail" else "S"
     b = getattr(P, "bold", 0.0)
     sa = P.nw * 0.90
     ya = P.xh * (0.58 + 0.03 * b)        # heavy strokes: lift the top arch to give the bowl room

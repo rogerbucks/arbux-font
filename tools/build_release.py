@@ -17,14 +17,14 @@ sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 import build_var as bv
-from build_static import WEIGHTS, style_name
+from build_static import style_name, weights
 from webfonts import GROUPS, PARTS, parts, release_css
 
 ROOT, OUT = bv.ROOT, f"{bv.ROOT}/build/release"
 VERSION = f"{bv.VERSION:.3f}"
 REPO = "rogerbucks/arbux-font"
-VARIABLE = [f"{f}{i}[opsz,wght]" for f in ("ArbuxSans", "ArbuxMono") for i in ("", "-Italic")]
-STATIC = [f"{f}-{style_name(w, i)}" for f in ("ArbuxSans", "ArbuxMono") for i in (False, True) for _, w in WEIGHTS]
+VARIABLE = [f"{f}{i}[opsz,wght]" for f in ("ArbuxSans", "ArbuxMono", "ArbuxEasyRead") for i in ("", "-Italic")]
+STATIC = [f"{f}-{style_name(w, i)}" for f in ("ArbuxSans", "ArbuxMono", "ArbuxEasyRead") for i in (False, True) for _, w in weights(f)]
 STATIC.append("ArbuxMicro-Regular")
 COLOUR = "ArbuxColour-Regular"
 INSTALL = f"""Arbux {VERSION}
@@ -57,7 +57,7 @@ def check(path):
     ps = next((ps[:-len(p) - 1] for p in PARTS if "[" in base and ps.endswith("-" + p)), ps)      # parts of the same font
     if "[" in base and "-" not in ps:
         ps += "-Regular"
-    family = {"ArbuxSans": "Arbux Sans", "ArbuxMono": "Arbux Mono", "ArbuxMicro": "Arbux Micro", "ArbuxColour": "Arbux Colour"}[ps.split("-")[0]]
+    family = {"ArbuxSans": "Arbux Sans", "ArbuxMono": "Arbux Mono", "ArbuxMicro": "Arbux Micro", "ArbuxEasyRead": "Arbux Easy Read", "ArbuxColour": "Arbux Colour"}[ps.split("-")[0]]
     want = {3: f"{VERSION};ARBX;{ps}", 5: f"Version {VERSION}", 6: ps, 14: "https://openfontlicense.org"}
     bad += [f"{base}: name {i} is {name(i)!r}, expected {v!r}" for i, v in want.items() if name(i) != v]
     if (name(16) or name(1)) != family:
@@ -102,6 +102,7 @@ To use them:
   2. Link one stylesheet:   <link rel="stylesheet" href="arbux/arbux.css">
   3. Use the fonts:         body {{ font-family: "Arbux Sans", sans-serif; }}
                             code {{ font-family: "Arbux Mono", monospace; }}
+     For dyslexic readers and children, use "Arbux Easy Read" in place of "Arbux Sans".
      For Arbux's own colour emoji, name that font first:   body {{ font-family: "Arbux Colour", "Arbux Sans", sans-serif; }}
 
 You don't need to pick files. Each font is stored in groups of characters, and a browser downloads only the groups a page uses.
@@ -151,7 +152,7 @@ def main(argv=None):
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(OUT)
     pack("TTF", ttf, INSTALL.format(
-        what="Arbux Sans and Arbux Mono, plus Arbux Micro, a pixel font for crisp 8px text, and Arbux Colour, every emoji in colour.",
+        what="Arbux Sans, Arbux Mono and Arbux Easy Read, plus Arbux Micro, a pixel font for crisp 8px text, and Arbux Colour, every emoji in colour.",
         which="Install one folder, not both, because the fonts share the same names:\n"
               "  variable/  every weight and size in one file per style. Best for current apps.\n"
               "  static/    one file per weight. For apps that don't support variable fonts. Arbux Micro is here.\n"
@@ -171,10 +172,11 @@ def main(argv=None):
     open(f"{OUT}/notes.md", "w").write(f"""An original font family built to be easy to read, on screens, in long text and at any zoom level.
 
 - **Arbux Sans** and **Arbux Mono**, upright and italic, in seven weights that adjust themselves from tiny to large text.
+- **Arbux Easy Read**, for dyslexic readers, children and schools: Arbux Sans with letters that are not mirror images, a simple a that can't be taken for o, and more room between letters and words. Pick it by name, no settings needed.
 - **Arbux Micro**, a pixel font for crisp 8px text.
 - **Arbux Colour**, every Unicode 18 emoji in flat colours with an outline, skin tones and flags included. It is a separate font, so nothing changes unless you use it.
 - Every Latin, Greek and Cyrillic letter in Unicode, plus maths, arrows, music and other symbols.
-- Optional letter shapes for dyslexic readers (`ss01`) and children (`ss02`), and a style that shows hidden characters (`ss03`).
+- In Arbux Sans and Mono, optional letter shapes for dyslexic readers (`ss01`) and children (`ss02`), and a style that shows hidden characters (`ss03`).
 
 ## What is new in {VERSION}
 

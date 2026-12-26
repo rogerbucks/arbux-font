@@ -69,6 +69,7 @@ Arbux Colour is a separate font, so nothing changes unless you ask for it: `font
 |---|---|
 | Arbux Sans, Arbux Sans Italic | Variable fonts, weight 200–800 and optical size 5–72 |
 | Arbux Mono, Arbux Mono Italic | Same design in one fixed width for code |
+| Arbux Easy Read, Arbux Easy Read Italic | For dyslexic readers, children and schools: Arbux Sans with b d p q that are not mirror images, a simple a with a small tail that keeps it apart from o, and more room between letters and words. Pick it by name, no settings needed |
 | Arbux Micro | Pixel font for crisp 8px text |
 | Arbux Colour | All 3,963 emoji of Unicode 18, skin tones and flags included, and mahjong tiles, dominoes, playing cards and Chinese chess pieces, in flat colours (COLR version 0) |
 
