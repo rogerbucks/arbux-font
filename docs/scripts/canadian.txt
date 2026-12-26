@@ -1,0 +1,739 @@
+CANADIAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Syllabics are plain shapes: triangles, wedges, bowls, hooks, corners and rings on stems. The same shape turned or mirrored is the same consonant with another vowel, so which way a sign faces matters most. A dot above makes the vowel long, a dot beside the sign adds the sound w. Small raised signs are consonants that end a syllable.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1400 | ᐀ | letter | none | normal | no | 2 | two short bars one above the other, a hyphen like =
+U+1401 | ᐁ | letter | middle/top middle | normal | no | 1 | a triangle pointing down
+U+1402 | ᐂ | letter | over middle, bottom/middle middle | tall | no | 2 | a triangle pointing up, with a small ring above
+U+1403 | ᐃ | letter | bottom/middle middle | normal | no | 1 | a triangle pointing up
+U+1404 | ᐄ | letter | bottom/middle middle | tall | no | 2 | a triangle pointing up, with a dot above
+U+1405 | ᐅ | letter | middle left/middle | normal | no | 1 | a triangle pointing right
+U+1406 | ᐆ | letter | middle left/middle | tall | no | 2 | a triangle pointing right, with a dot above
+U+1407 | ᐇ | letter | middle left/middle | tall | no | 3 | a triangle pointing right, with two dots side by side above
+U+1408 | ᐈ | letter | middle left/middle | normal | no | 2 | a triangle pointing right, with a short stem inside
+U+1409 | ᐉ | letter | middle left/middle | normal | no | 2 | a triangle pointing right, with a dot inside
+U+140A | ᐊ | letter | middle middle/right | normal | no | 1 | a triangle pointing left
+U+140B | ᐋ | letter | middle middle/right | tall | no | 2 | a triangle pointing left, with a dot above
+U+140C | ᐌ | letter | middle/top middle | normal | no | 2 | a triangle pointing down, with a dot before it
+U+140D | ᐍ | letter | middle/top middle | normal | no | 2 | a triangle pointing down, with a dot after it
+U+140E | ᐎ | letter | bottom/middle middle | normal | no | 2 | a triangle pointing up, with a dot before it
+U+140F | ᐏ | letter | bottom/middle middle | normal | no | 2 | a triangle pointing up, with a dot after it
+U+1410 | ᐐ | letter | bottom/middle middle | tall | no | 3 | a triangle pointing up, with a dot above and a dot before it
+U+1411 | ᐑ | letter | bottom/middle middle | tall | no | 3 | a triangle pointing up, with a dot above and a dot after it
+U+1412 | ᐒ | letter | middle middle | normal | no | 2 | a triangle pointing right, with a dot before it
+U+1413 | ᐓ | letter | middle left/middle | normal | no | 2 | a triangle pointing right, with a dot after it
+U+1414 | ᐔ | letter | middle middle | tall | no | 3 | a triangle pointing right, with a dot above and a dot before it
+U+1415 | ᐕ | letter | middle left/middle | tall | no | 3 | a triangle pointing right, with a dot above and a dot after it
+U+1416 | ᐖ | letter | middle left/middle | tall | no | 3 | a triangle pointing right, with two dots above, one higher than the other
+U+1417 | ᐗ | letter | middle middle/right | normal | no | 2 | a triangle pointing left, with a dot before it
+U+1418 | ᐘ | letter | middle middle | normal | no | 2 | a triangle pointing left, with a dot after it
+U+1419 | ᐙ | letter | middle middle/right | tall | no | 3 | a triangle pointing left, with a dot above and a dot before it
+U+141A | ᐚ | letter | middle middle | tall | no | 3 | a triangle pointing left, with a dot above and a dot after it
+U+141B | ᐛ | letter | middle middle/right | tall | no | 3 | a triangle pointing left, with two dots above, one higher than the other
+U+141C | ᐜ | letter | none | normal | no | 1 | a small round w, raised
+U+141D | ᐝ | letter | top right, middle/top left | normal | no | 2 | two small rings, the second higher
+U+141E | ᐞ | letter | middle/top middle | normal | no | 1 | a small triangle pointing up, raised
+U+141F | ᐟ | letter | none | normal | no | 1 | a short slant leaning right, raised
+U+1420 | ᐠ | letter | none | normal | no | 1 | a short slant leaning left, raised
+U+1421 | ᐡ | letter | none | normal | no | 1 | a small cup, raised
+U+1422 | ᐢ | letter | none | normal | no | 1 | a small arch, raised
+U+1423 | ᐣ | letter | none | normal | no | 1 | a small bowl open on the left, raised
+U+1424 | ᐤ | letter | top middle | normal | no | 1 | a small ring, raised
+U+1425 | ᐥ | letter | none | normal | no | 2 | two short slants side by side, raised
+U+1426 | ᐦ | letter | none | normal | no | 2 | two short stems side by side, raised
+U+1427 | ᐧ | letter | none | normal | no | 1 | a dot at middle height
+U+1428 | ᐨ | letter | none | normal | no | 1 | a short bar, raised
+U+1429 | ᐩ | letter | none | normal | no | 1 | a small plus, raised
+U+142A | ᐪ | letter | none | normal | no | 1 | a small T, raised
+U+142B | ᐫ | letter | middle/top left/middle | normal | no | 2 | a triangle pointing down, then a short slant leaning left, raised
+U+142C | ᐬ | letter | bottom/middle middle | normal | no | 2 | a triangle pointing up, then a short slant leaning left, raised
+U+142D | ᐭ | letter | middle left/middle | normal | no | 2 | a triangle pointing right, then a short slant leaning left, raised
+U+142E | ᐮ | letter | middle middle | normal | no | 2 | a triangle pointing left, then a short slant leaning left, raised
+U+142F | ᐯ | letter | none | normal | no | 1 | an open wedge pointing down, like V
+U+1430 | ᐰ | letter | over middle | tall | no | 2 | an open wedge pointing up, like V upside down, with a small ring above
+U+1431 | ᐱ | letter | none | normal | no | 1 | an open wedge pointing up, like V upside down
+U+1432 | ᐲ | letter | none | tall | no | 2 | an open wedge pointing up, like V upside down, with a dot above
+U+1433 | ᐳ | letter | none | normal | no | 1 | an open wedge pointing right
+U+1434 | ᐴ | letter | none | tall | no | 2 | an open wedge pointing right, with a dot above
+U+1435 | ᐵ | letter | none | tall | no | 3 | an open wedge pointing right, with two dots side by side above
+U+1436 | ᐶ | letter | none | normal | no | 2 | an open wedge pointing right, with a short stem inside
+U+1437 | ᐷ | letter | none | normal | no | 2 | an open wedge pointing right, with a dot inside
+U+1438 | ᐸ | letter | none | normal | no | 1 | an open wedge pointing left
+U+1439 | ᐹ | letter | none | tall | no | 2 | an open wedge pointing left, with a dot above
+U+143A | ᐺ | letter | none | normal | no | 2 | an open wedge pointing down, like V, with a dot before it
+U+143B | ᐻ | letter | none | normal | no | 2 | an open wedge pointing down, like V, with a dot after it
+U+143C | ᐼ | letter | none | normal | no | 2 | an open wedge pointing up, like V upside down, with a dot before it
+U+143D | ᐽ | letter | none | normal | no | 2 | an open wedge pointing up, like V upside down, with a dot after it
+U+143E | ᐾ | letter | none | tall | no | 3 | an open wedge pointing up, like V upside down, with a dot above and a dot before it
+U+143F | ᐿ | letter | none | tall | no | 3 | an open wedge pointing up, like V upside down, with a dot above and a dot after it
+U+1440 | ᑀ | letter | none | normal | no | 2 | an open wedge pointing right, with a dot before it
+U+1441 | ᑁ | letter | none | normal | no | 2 | an open wedge pointing right, with a dot after it
+U+1442 | ᑂ | letter | none | tall | no | 3 | an open wedge pointing right, with a dot above and a dot before it
+U+1443 | ᑃ | letter | none | tall | no | 3 | an open wedge pointing right, with a dot above and a dot after it
+U+1444 | ᑄ | letter | none | normal | no | 2 | an open wedge pointing left, with a dot before it
+U+1445 | ᑅ | letter | none | normal | no | 2 | an open wedge pointing left, with a dot after it
+U+1446 | ᑆ | letter | none | tall | no | 3 | an open wedge pointing left, with a dot above and a dot before it
+U+1447 | ᑇ | letter | none | tall | no | 3 | an open wedge pointing left, with a dot above and a dot after it
+U+1448 | ᑈ | letter | none | tall | no | 3 | an open wedge pointing left, with two dots above, one higher than the other
+U+1449 | ᑉ | letter | none | normal | no | 1 | a small wedge pointing left, raised
+U+144A | ᑊ | letter | none | normal | no | 1 | a short stem, raised, like a straight apostrophe
+U+144B | ᑋ | letter | none | normal | no | 1 | a small h at middle height
+U+144C | ᑌ | letter | none | normal | no | 1 | a tall cup open at the top, like U
+U+144D | ᑍ | letter | over middle | tall | no | 2 | a tall arch open at the foot, with a small ring above
+U+144E | ᑎ | letter | none | normal | no | 1 | a tall arch open at the foot
+U+144F | ᑏ | letter | none | tall | no | 2 | a tall arch open at the foot, with a dot above
+U+1450 | ᑐ | letter | none | normal | no | 1 | a bowl open on the left, like C mirrored
+U+1451 | ᑑ | letter | none | tall | no | 2 | a bowl open on the left, like C mirrored, with a dot above
+U+1452 | ᑒ | letter | none | tall | no | 3 | a bowl open on the left, like C mirrored, with two dots side by side above
+U+1453 | ᑓ | letter | none | normal | no | 2 | a bowl open on the left, like C mirrored, with a short stem inside
+U+1454 | ᑔ | letter | none | normal | no | 2 | a bowl open on the left, like C mirrored, with a dot inside
+U+1455 | ᑕ | letter | none | normal | no | 1 | a bowl open on the right, like C
+U+1456 | ᑖ | letter | none | tall | no | 2 | a bowl open on the right, like C, with a dot above
+U+1457 | ᑗ | letter | none | normal | no | 2 | a tall cup open at the top, like U, with a dot before it
+U+1458 | ᑘ | letter | none | normal | no | 2 | a tall cup open at the top, like U, with a dot after it
+U+1459 | ᑙ | letter | none | normal | no | 2 | a tall arch open at the foot, with a dot before it
+U+145A | ᑚ | letter | none | normal | no | 2 | a tall arch open at the foot, with a dot after it
+U+145B | ᑛ | letter | none | tall | no | 3 | a tall arch open at the foot, with a dot above and a dot before it
+U+145C | ᑜ | letter | none | tall | no | 3 | a tall arch open at the foot, with a dot above and a dot after it
+U+145D | ᑝ | letter | none | normal | no | 2 | a bowl open on the left, like C mirrored, with a dot before it
+U+145E | ᑞ | letter | none | normal | no | 2 | a bowl open on the left, like C mirrored, with a dot after it
+U+145F | ᑟ | letter | none | tall | no | 3 | a bowl open on the left, like C mirrored, with a dot above and a dot before it
+U+1460 | ᑠ | letter | none | tall | no | 3 | a bowl open on the left, like C mirrored, with a dot above and a dot after it
+U+1461 | ᑡ | letter | none | normal | no | 2 | a bowl open on the right, like C, with a dot before it
+U+1462 | ᑢ | letter | none | normal | no | 2 | a bowl open on the right, like C, with a dot after it
+U+1463 | ᑣ | letter | none | tall | no | 3 | a bowl open on the right, like C, with a dot above and a dot before it
+U+1464 | ᑤ | letter | none | tall | no | 3 | a bowl open on the right, like C, with a dot above and a dot after it
+U+1465 | ᑥ | letter | none | normal | no | 3 | a bowl open on the right, like C, with two dots before it, one above the other
+U+1466 | ᑦ | letter | none | normal | no | 1 | a small c, raised
+U+1467 | ᑧ | letter | none | normal | no | 2 | a tall cup open at the top, like U, then a short raised stem
+U+1468 | ᑨ | letter | none | normal | no | 2 | a tall arch open at the foot, then a short raised stem
+U+1469 | ᑩ | letter | none | normal | no | 2 | a bowl open on the left, like C mirrored, then a short raised stem
+U+146A | ᑪ | letter | none | normal | no | 2 | a bowl open on the right, like C, then a short raised stem
+U+146B | ᑫ | letter | middle/top middle | normal | no | 1 | a ring at the top left of a stem, like q raised
+U+146C | ᑬ | letter | over middle, middle/top middle | tall | no | 2 | a ring at the top right of a stem, like P, with a small ring above
+U+146D | ᑭ | letter | middle/top middle | normal | no | 1 | a ring at the top right of a stem, like P
+U+146E | ᑮ | letter | middle/top middle | tall | no | 2 | a ring at the top right of a stem, like P, with a dot above
+U+146F | ᑯ | letter | bottom/middle middle | normal | no | 1 | a ring at the foot left of a stem, like d
+U+1470 | ᑰ | letter | bottom/middle middle | tall | no | 2 | a ring at the foot left of a stem, like d, with a dot above
+U+1471 | ᑱ | letter | bottom/middle left/middle | tall | no | 3 | a ring at the foot left of a stem, like d, with two dots side by side above
+U+1472 | ᑲ | letter | bottom/middle middle | normal | no | 1 | a ring at the foot right of a stem, like b
+U+1473 | ᑳ | letter | bottom/middle middle | tall | no | 2 | a ring at the foot right of a stem, like b, with a dot above
+U+1474 | ᑴ | letter | middle/top middle/right | normal | no | 2 | a ring at the top left of a stem, like q raised, with a dot before it
+U+1475 | ᑵ | letter | middle/top left/middle | normal | no | 2 | a ring at the top left of a stem, like q raised, with a dot after it
+U+1476 | ᑶ | letter | middle/top middle/right | normal | no | 2 | a ring at the top right of a stem, like P, with a dot before it
+U+1477 | ᑷ | letter | middle/top left/middle | normal | no | 2 | a ring at the top right of a stem, like P, with a dot after it
+U+1478 | ᑸ | letter | middle/top middle/right | tall | no | 3 | a ring at the top right of a stem, like P, with a dot above and a dot before it
+U+1479 | ᑹ | letter | middle/top left/middle | tall | no | 3 | a ring at the top right of a stem, like P, with a dot above and a dot after it
+U+147A | ᑺ | letter | bottom/middle middle/right | normal | no | 2 | a ring at the foot left of a stem, like d, with a dot before it
+U+147B | ᑻ | letter | bottom/middle left/middle | normal | no | 2 | a ring at the foot left of a stem, like d, with a dot after it
+U+147C | ᑼ | letter | bottom/middle middle/right | tall | no | 3 | a ring at the foot left of a stem, like d, with a dot above and a dot before it
+U+147D | ᑽ | letter | bottom/middle left/middle | tall | no | 3 | a ring at the foot left of a stem, like d, with a dot above and a dot after it
+U+147E | ᑾ | letter | bottom/middle middle/right | normal | no | 2 | a ring at the foot right of a stem, like b, with a dot before it
+U+147F | ᑿ | letter | bottom/middle left/middle | normal | no | 2 | a ring at the foot right of a stem, like b, with a dot after it
+U+1480 | ᒀ | letter | bottom/middle middle/right | tall | no | 3 | a ring at the foot right of a stem, like b, with a dot above and a dot before it
+U+1481 | ᒁ | letter | bottom/middle left/middle | tall | no | 3 | a ring at the foot right of a stem, like b, with a dot above and a dot after it
+U+1482 | ᒂ | letter | bottom/middle middle/right | normal | no | 3 | a ring at the foot right of a stem, like b, with two dots before it, one above the other
+U+1483 | ᒃ | letter | middle/top middle | normal | no | 1 | a small ring at the right of a stem, like b, raised
+U+1484 | ᒄ | letter | middle/top middle | normal | no | 1 | a small ring at the left of a stem, like d, raised
+U+1485 | ᒅ | letter | middle/top left/middle | normal | no | 2 | a ring at the top left of a stem, like q raised, then a short raised stem
+U+1486 | ᒆ | letter | middle/top left/middle | normal | no | 2 | a ring at the top right of a stem, like P, then a short raised stem
+U+1487 | ᒇ | letter | bottom/middle left/middle | normal | no | 2 | a ring at the foot left of a stem, like d, then a short raised stem
+U+1488 | ᒈ | letter | bottom/middle left/middle | normal | no | 2 | a ring at the foot right of a stem, like b, then a short raised stem
+U+1489 | ᒉ | letter | none | normal | no | 1 | a tall hook: a stem on the right with an arch to the left at the top
+U+148A | ᒊ | letter | over middle | tall | no | 2 | a stem on the left with an arch to the right at the top, with a small ring above
+U+148B | ᒋ | letter | none | normal | no | 1 | a stem on the left with an arch to the right at the top
+U+148C | ᒌ | letter | none | tall | no | 2 | a stem on the left with an arch to the right at the top, with a dot above
+U+148D | ᒍ | letter | none | normal | no | 1 | a stem on the right with a hook to the left at the foot, like J
+U+148E | ᒎ | letter | none | tall | no | 2 | a stem on the right with a hook to the left at the foot, like J, with a dot above
+U+148F | ᒏ | letter | none | tall | no | 3 | a stem on the right with a hook to the left at the foot, like J, with two dots side by side above
+U+1490 | ᒐ | letter | none | normal | no | 1 | a stem on the left with a hook to the right at the foot
+U+1491 | ᒑ | letter | none | tall | no | 2 | a stem on the left with a hook to the right at the foot, with a dot above
+U+1492 | ᒒ | letter | none | normal | no | 2 | a tall hook: a stem on the right with an arch to the left at the top, with a dot before it
+U+1493 | ᒓ | letter | none | normal | no | 2 | a tall hook: a stem on the right with an arch to the left at the top, with a dot after it
+U+1494 | ᒔ | letter | none | normal | no | 2 | a stem on the left with an arch to the right at the top, with a dot before it
+U+1495 | ᒕ | letter | none | normal | no | 2 | a stem on the left with an arch to the right at the top, with a dot after it
+U+1496 | ᒖ | letter | none | tall | no | 3 | a stem on the left with an arch to the right at the top, with a dot above and a dot before it
+U+1497 | ᒗ | letter | none | tall | no | 3 | a stem on the left with an arch to the right at the top, with a dot above and a dot after it
+U+1498 | ᒘ | letter | none | normal | no | 2 | a stem on the right with a hook to the left at the foot, like J, with a dot before it
+U+1499 | ᒙ | letter | none | normal | no | 2 | a stem on the right with a hook to the left at the foot, like J, with a dot after it
+U+149A | ᒚ | letter | none | tall | no | 3 | a stem on the right with a hook to the left at the foot, like J, with a dot above and a dot before it
+U+149B | ᒛ | letter | none | tall | no | 3 | a stem on the right with a hook to the left at the foot, like J, with a dot above and a dot after it
+U+149C | ᒜ | letter | none | normal | no | 2 | a stem on the left with a hook to the right at the foot, with a dot before it
+U+149D | ᒝ | letter | none | normal | no | 2 | a stem on the left with a hook to the right at the foot, with a dot after it
+U+149E | ᒞ | letter | none | tall | no | 3 | a stem on the left with a hook to the right at the foot, with a dot above and a dot before it
+U+149F | ᒟ | letter | none | tall | no | 3 | a stem on the left with a hook to the right at the foot, with a dot above and a dot after it
+U+14A0 | ᒠ | letter | none | normal | no | 3 | a stem on the left with a hook to the right at the foot, with two dots before it, one above the other
+U+14A1 | ᒡ | letter | none | normal | no | 1 | a small hook like J mirrored, raised
+U+14A2 | ᒢ | letter | none | normal | no | 1 | a small J, raised
+U+14A3 | ᒣ | letter | none | normal | no | 1 | a square corner at the top right
+U+14A4 | ᒤ | letter | over middle | tall | no | 2 | a square corner at the top left, with a small ring above
+U+14A5 | ᒥ | letter | none | normal | no | 1 | a square corner at the top left
+U+14A6 | ᒦ | letter | none | tall | no | 2 | a square corner at the top left, with a dot above
+U+14A7 | ᒧ | letter | none | normal | no | 1 | a square corner at the foot right, like L mirrored
+U+14A8 | ᒨ | letter | none | tall | no | 2 | a square corner at the foot right, like L mirrored, with a dot above
+U+14A9 | ᒩ | letter | none | tall | no | 3 | a square corner at the foot right, like L mirrored, with two dots side by side above
+U+14AA | ᒪ | letter | none | normal | no | 1 | a square corner at the foot left, like L
+U+14AB | ᒫ | letter | none | tall | no | 2 | a square corner at the foot left, like L, with a dot above
+U+14AC | ᒬ | letter | none | normal | no | 2 | a square corner at the top right, with a dot before it
+U+14AD | ᒭ | letter | none | normal | no | 2 | a square corner at the top right, with a dot after it
+U+14AE | ᒮ | letter | none | normal | no | 2 | a square corner at the top left, with a dot before it
+U+14AF | ᒯ | letter | none | normal | no | 2 | a square corner at the top left, with a dot after it
+U+14B0 | ᒰ | letter | none | tall | no | 3 | a square corner at the top left, with a dot above and a dot before it
+U+14B1 | ᒱ | letter | none | tall | no | 3 | a square corner at the top left, with a dot above and a dot after it
+U+14B2 | ᒲ | letter | none | normal | no | 2 | a square corner at the foot right, like L mirrored, with a dot before it
+U+14B3 | ᒳ | letter | none | normal | no | 2 | a square corner at the foot right, like L mirrored, with a dot after it
+U+14B4 | ᒴ | letter | none | tall | no | 3 | a square corner at the foot right, like L mirrored, with a dot above and a dot before it
+U+14B5 | ᒵ | letter | none | tall | no | 3 | a square corner at the foot right, like L mirrored, with a dot above and a dot after it
+U+14B6 | ᒶ | letter | none | normal | no | 2 | a square corner at the foot left, like L, with a dot before it
+U+14B7 | ᒷ | letter | none | normal | no | 2 | a square corner at the foot left, like L, with a dot after it
+U+14B8 | ᒸ | letter | none | tall | no | 3 | a square corner at the foot left, like L, with a dot above and a dot before it
+U+14B9 | ᒹ | letter | none | tall | no | 3 | a square corner at the foot left, like L, with a dot above and a dot after it
+U+14BA | ᒺ | letter | none | normal | no | 3 | a square corner at the foot left, like L, with two dots before it, one above the other
+U+14BB | ᒻ | letter | none | normal | no | 1 | a small L, raised
+U+14BC | ᒼ | letter | none | normal | no | 1 | a small c with straight ends, raised
+U+14BD | ᒽ | letter | none | normal | no | 1 | a small L mirrored, raised
+U+14BE | ᒾ | letter | none | normal | no | 1 | a small 2, raised
+U+14BF | ᒿ | letter | none | normal | no | 1 | a figure 2
+U+14C0 | ᓀ | letter | bottom/middle middle/right | normal | no | 1 | a ring hanging from a long bar that runs left
+U+14C1 | ᓁ | letter | top/over middle, bottom/middle left/middle | normal/tall | no | 2 | a ring hanging from a long bar that runs right, with a small ring above
+U+14C2 | ᓂ | letter | bottom/middle left/middle | normal | no | 1 | a ring hanging from a long bar that runs right
+U+14C3 | ᓃ | letter | bottom/middle left/middle | normal | no | 2 | a ring hanging from a long bar that runs right, with a dot above
+U+14C4 | ᓄ | letter | bottom/middle middle/right | normal | no | 1 | a ring standing on a long bar that runs left
+U+14C5 | ᓅ | letter | bottom/middle middle/right | normal | no | 2 | a ring standing on a long bar that runs left, with a dot above
+U+14C6 | ᓆ | letter | bottom/middle middle/right | normal | no | 3 | a ring standing on a long bar that runs left, with two dots side by side above
+U+14C7 | ᓇ | letter | bottom/middle left/middle | normal | no | 1 | a ring standing on a long bar that runs right
+U+14C8 | ᓈ | letter | bottom/middle left/middle | normal | no | 2 | a ring standing on a long bar that runs right, with a dot above
+U+14C9 | ᓉ | letter | bottom/middle middle/right | normal | no | 2 | a ring hanging from a long bar that runs left, with a dot before it
+U+14CA | ᓊ | letter | bottom/middle middle | normal | no | 2 | a ring hanging from a long bar that runs left, with a dot after it
+U+14CB | ᓋ | letter | bottom/middle middle | normal | no | 2 | a ring standing on a long bar that runs right, with a dot before it
+U+14CC | ᓌ | letter | bottom/middle left/middle | normal | no | 2 | a ring standing on a long bar that runs right, with a dot after it
+U+14CD | ᓍ | letter | bottom/middle middle | normal | no | 3 | a ring standing on a long bar that runs right, with a dot above and a dot before it
+U+14CE | ᓎ | letter | bottom/middle left/middle | normal | no | 3 | a ring standing on a long bar that runs right, with a dot above and a dot after it
+U+14CF | ᓏ | letter | bottom/middle left/middle | normal | no | 3 | a ring standing on a long bar that runs right, with two dots side by side above
+U+14D0 | ᓐ | letter | top left/middle | normal | no | 1 | a small ring on a bar that runs right, raised
+U+14D1 | ᓑ | letter | none | normal | no | 1 | a small cup at middle height
+U+14D2 | ᓒ | letter | top middle/right | normal | no | 1 | a small ring on a bar that runs left, raised
+U+14D3 | ᓓ | letter | none | normal | no | 1 | a bowl open on the left, its top arm long
+U+14D4 | ᓔ | letter | top/over middle | normal/tall | no | 2 | a bowl open on the right, its top arm long, with a small ring above
+U+14D5 | ᓕ | letter | none | normal | no | 1 | a bowl open on the right, its top arm long
+U+14D6 | ᓖ | letter | none | normal | no | 2 | a bowl open on the right, its top arm long, with a dot above
+U+14D7 | ᓗ | letter | none | normal | no | 1 | a bowl open on the left, its lower arm long
+U+14D8 | ᓘ | letter | none | normal | no | 2 | a bowl open on the left, its lower arm long, with a dot above
+U+14D9 | ᓙ | letter | none | normal | no | 3 | a bowl open on the left, its lower arm long, with two dots side by side above
+U+14DA | ᓚ | letter | none | normal | no | 1 | a bowl open on the right, its lower arm long
+U+14DB | ᓛ | letter | none | normal | no | 2 | a bowl open on the right, its lower arm long, with a dot above
+U+14DC | ᓜ | letter | none | normal | no | 2 | a bowl open on the left, its top arm long, with a dot before it
+U+14DD | ᓝ | letter | none | normal | no | 2 | a bowl open on the left, its top arm long, with a dot after it
+U+14DE | ᓞ | letter | none | normal | no | 2 | a bowl open on the right, its top arm long, with a dot before it
+U+14DF | ᓟ | letter | none | normal | no | 2 | a bowl open on the right, its top arm long, with a dot after it
+U+14E0 | ᓠ | letter | none | normal | no | 3 | a bowl open on the right, its top arm long, with a dot above and a dot before it
+U+14E1 | ᓡ | letter | none | normal | no | 3 | a bowl open on the right, its top arm long, with a dot above and a dot after it
+U+14E2 | ᓢ | letter | none | normal | no | 2 | a bowl open on the left, its lower arm long, with a dot before it
+U+14E3 | ᓣ | letter | none | normal | no | 2 | a bowl open on the left, its lower arm long, with a dot after it
+U+14E4 | ᓤ | letter | none | normal | no | 3 | a bowl open on the left, its lower arm long, with a dot above and a dot before it
+U+14E5 | ᓥ | letter | none | normal | no | 3 | a bowl open on the left, its lower arm long, with a dot above and a dot after it
+U+14E6 | ᓦ | letter | none | normal | no | 2 | a bowl open on the right, its lower arm long, with a dot before it
+U+14E7 | ᓧ | letter | none | normal | no | 2 | a bowl open on the right, its lower arm long, with a dot after it
+U+14E8 | ᓨ | letter | none | normal | no | 3 | a bowl open on the right, its lower arm long, with a dot above and a dot before it
+U+14E9 | ᓩ | letter | none | normal | no | 3 | a bowl open on the right, its lower arm long, with a dot above and a dot after it
+U+14EA | ᓪ | letter | none | normal | no | 1 | a small bowl open on the right with a long lower arm, raised
+U+14EB | ᓫ | letter | none | normal | no | 1 | a small zigzag like 3 turned, points on the left, raised
+U+14EC | ᓬ | letter | none | normal | no | 1 | a tall zigzag, points on the left
+U+14ED | ᓭ | letter | none | normal | no | 1 | a curve from the top left down into a short stem at the foot right
+U+14EE | ᓮ | letter | over right | tall | no | 2 | a curve from the top right down into a short stem at the foot left, with a small ring above
+U+14EF | ᓯ | letter | none | normal | no | 1 | a curve from the top right down into a short stem at the foot left
+U+14F0 | ᓰ | letter | none | tall | no | 2 | a curve from the top right down into a short stem at the foot left, with a dot above
+U+14F1 | ᓱ | letter | none | normal | no | 1 | a short stem at the top right that steps into a curve down to the left
+U+14F2 | ᓲ | letter | none | tall | no | 2 | a short stem at the top right that steps into a curve down to the left, with a dot above
+U+14F3 | ᓳ | letter | none | tall | no | 3 | a short stem at the top right that steps into a curve down to the left, with two dots side by side above
+U+14F4 | ᓴ | letter | none | normal | no | 1 | a short stem at the top left that steps into a curve down to the right
+U+14F5 | ᓵ | letter | none | tall | no | 2 | a short stem at the top left that steps into a curve down to the right, with a dot above
+U+14F6 | ᓶ | letter | none | normal | no | 2 | a curve from the top left down into a short stem at the foot right, with a dot before it
+U+14F7 | ᓷ | letter | none | normal | no | 2 | a curve from the top left down into a short stem at the foot right, with a dot after it
+U+14F8 | ᓸ | letter | none | normal | no | 2 | a curve from the top right down into a short stem at the foot left, with a dot before it
+U+14F9 | ᓹ | letter | none | normal | no | 2 | a curve from the top right down into a short stem at the foot left, with a dot after it
+U+14FA | ᓺ | letter | none | tall | no | 3 | a curve from the top right down into a short stem at the foot left, with a dot above and a dot before it
+U+14FB | ᓻ | letter | none | tall | no | 3 | a curve from the top right down into a short stem at the foot left, with a dot above and a dot after it
+U+14FC | ᓼ | letter | none | normal | no | 2 | a short stem at the top right that steps into a curve down to the left, with a dot before it
+U+14FD | ᓽ | letter | none | normal | no | 2 | a short stem at the top right that steps into a curve down to the left, with a dot after it
+U+14FE | ᓾ | letter | none | tall | no | 3 | a short stem at the top right that steps into a curve down to the left, with a dot above and a dot before it
+U+14FF | ᓿ | letter | none | tall | no | 3 | a short stem at the top right that steps into a curve down to the left, with a dot above and a dot after it
+U+1500 | ᔀ | letter | none | normal | no | 2 | a short stem at the top left that steps into a curve down to the right, with a dot before it
+U+1501 | ᔁ | letter | none | normal | no | 2 | a short stem at the top left that steps into a curve down to the right, with a dot after it
+U+1502 | ᔂ | letter | none | tall | no | 3 | a short stem at the top left that steps into a curve down to the right, with a dot above and a dot before it
+U+1503 | ᔃ | letter | none | tall | no | 3 | a short stem at the top left that steps into a curve down to the right, with a dot above and a dot after it
+U+1504 | ᔄ | letter | none | normal | no | 3 | a short stem at the top left that steps into a curve down to the right, with two dots before it, one above the other
+U+1505 | ᔅ | letter | none | normal | no | 1 | a small step into a curve to the right, raised
+U+1506 | ᔆ | letter | none | normal | no | 1 | a small s at middle height
+U+1507 | ᔇ | letter | none | normal | no | 1 | a small step into a curve to the left, raised
+U+1508 | ᔈ | letter | none | normal | no | 1 | a small curve down into a bar to the right, raised
+U+1509 | ᔉ | letter | middle middle/right | normal | no | 1 | a small step to the right ending in a ring
+U+150A | ᔊ | letter | middle left/middle | normal | no | 1 | a small step to the left ending in a ring
+U+150B | ᔋ | letter | none | tall | no | 3 | a small step into a curve, a dot above it and a dot below it
+U+150C | ᔌ | letter | none | tall | no | 4 | an open wedge pointing left, with a small step and two dots above it
+U+150D | ᔍ | letter | none | tall | no | 4 | a small step with a dot above and below, then a bowl open on the right, like C
+U+150E | ᔎ | letter | bottom/middle middle/right | tall | no | 4 | a small step with a dot above and below, then a ring at the foot right of a stem, like b
+U+150F | ᔏ | letter | none | tall | no | 4 | a small step with a dot above and below, then a stem on the left with a hook to the right at the foot
+U+1510 | ᔐ | letter | none | normal | no | 1 | a tall upright wave, hook at the top left and cup at the foot right
+U+1511 | ᔑ | letter | none | normal | no | 1 | a tall upright wave, hook at the top right and cup at the foot left
+U+1512 | ᔒ | letter | none | tall | no | 2 | a tall upright wave, hook at the top right and cup at the foot left, with a dot above
+U+1513 | ᔓ | letter | none | normal | no | 1 | a wide wave lying on its side, like S turned
+U+1514 | ᔔ | letter | none | normal | no | 2 | a wide wave lying on its side, like S turned, with a dot above
+U+1515 | ᔕ | letter | none | normal | no | 1 | a wide wave lying on its side, like S
+U+1516 | ᔖ | letter | none | normal | no | 2 | a wide wave lying on its side, like S, with a dot above
+U+1517 | ᔗ | letter | none | normal | no | 2 | a tall upright wave, hook at the top left and cup at the foot right, with a dot before it
+U+1518 | ᔘ | letter | none | normal | no | 2 | a tall upright wave, hook at the top left and cup at the foot right, with a dot after it
+U+1519 | ᔙ | letter | none | normal | no | 2 | a tall upright wave, hook at the top right and cup at the foot left, with a dot before it
+U+151A | ᔚ | letter | none | normal | no | 2 | a tall upright wave, hook at the top right and cup at the foot left, with a dot after it
+U+151B | ᔛ | letter | none | tall | no | 3 | a tall upright wave, hook at the top right and cup at the foot left, with a dot above and a dot before it
+U+151C | ᔜ | letter | none | tall | no | 3 | a tall upright wave, hook at the top right and cup at the foot left, with a dot above and a dot after it
+U+151D | ᔝ | letter | none | normal | no | 2 | a wide wave lying on its side, like S turned, with a dot before it
+U+151E | ᔞ | letter | none | normal | no | 2 | a wide wave lying on its side, like S turned, with a dot after it
+U+151F | ᔟ | letter | none | normal | no | 3 | a wide wave lying on its side, like S turned, with a dot above and a dot before it
+U+1520 | ᔠ | letter | none | normal | no | 3 | a wide wave lying on its side, like S turned, with a dot above and a dot after it
+U+1521 | ᔡ | letter | none | normal | no | 2 | a wide wave lying on its side, like S, with a dot before it
+U+1522 | ᔢ | letter | none | normal | no | 2 | a wide wave lying on its side, like S, with a dot after it
+U+1523 | ᔣ | letter | none | normal | no | 3 | a wide wave lying on its side, like S, with a dot above and a dot before it
+U+1524 | ᔤ | letter | none | normal | no | 3 | a wide wave lying on its side, like S, with a dot above and a dot after it
+U+1525 | ᔥ | letter | none | normal | no | 1 | a small slanting S, raised
+U+1526 | ᔦ | letter | none | normal | no | 1 | a slant down to the left, a bar back to the right and a short stem down
+U+1527 | ᔧ | letter | over left | tall | no | 2 | a slant down to the right, a bar back to the left and a short stem down, with a small ring above
+U+1528 | ᔨ | letter | none | normal | no | 1 | a slant down to the right, a bar back to the left and a short stem down
+U+1529 | ᔩ | letter | none | tall | no | 2 | a slant down to the right, a bar back to the left and a short stem down, with a dot above
+U+152A | ᔪ | letter | none | normal | no | 1 | a short stem, a bar to the left and a slant down to the right
+U+152B | ᔫ | letter | none | tall | no | 2 | a short stem, a bar to the left and a slant down to the right, with a dot above
+U+152C | ᔬ | letter | none | tall | no | 3 | a short stem, a bar to the left and a slant down to the right, with two dots side by side above
+U+152D | ᔭ | letter | none | normal | no | 1 | a short stem, a bar to the right and a slant down to the left
+U+152E | ᔮ | letter | none | tall | no | 2 | a short stem, a bar to the right and a slant down to the left, with a dot above
+U+152F | ᔯ | letter | none | normal | no | 2 | a slant down to the left, a bar back to the right and a short stem down, with a dot before it
+U+1530 | ᔰ | letter | none | normal | no | 2 | a slant down to the left, a bar back to the right and a short stem down, with a dot after it
+U+1531 | ᔱ | letter | none | normal | no | 2 | a slant down to the right, a bar back to the left and a short stem down, with a dot before it
+U+1532 | ᔲ | letter | none | normal | no | 2 | a slant down to the right, a bar back to the left and a short stem down, with a dot after it
+U+1533 | ᔳ | letter | none | tall | no | 3 | a slant down to the right, a bar back to the left and a short stem down, with a dot above and a dot before it
+U+1534 | ᔴ | letter | none | tall | no | 3 | a slant down to the right, a bar back to the left and a short stem down, with a dot above and a dot after it
+U+1535 | ᔵ | letter | none | normal | no | 2 | a short stem, a bar to the left and a slant down to the right, with a dot before it
+U+1536 | ᔶ | letter | none | normal | no | 2 | a short stem, a bar to the left and a slant down to the right, with a dot after it
+U+1537 | ᔷ | letter | none | tall | no | 3 | a short stem, a bar to the left and a slant down to the right, with a dot above and a dot before it
+U+1538 | ᔸ | letter | none | tall | no | 3 | a short stem, a bar to the left and a slant down to the right, with a dot above and a dot after it
+U+1539 | ᔹ | letter | none | normal | no | 2 | a short stem, a bar to the right and a slant down to the left, with a dot before it
+U+153A | ᔺ | letter | none | normal | no | 2 | a short stem, a bar to the right and a slant down to the left, with a dot after it
+U+153B | ᔻ | letter | none | tall | no | 3 | a short stem, a bar to the right and a slant down to the left, with a dot above and a dot before it
+U+153C | ᔼ | letter | none | tall | no | 3 | a short stem, a bar to the right and a slant down to the left, with a dot above and a dot after it
+U+153D | ᔽ | letter | none | normal | no | 3 | a short stem, a bar to the right and a slant down to the left, with two dots before it, one above the other
+U+153E | ᔾ | letter | none | normal | no | 1 | a small step, a bar to the right and a slant back down, raised
+U+153F | ᔿ | letter | none | normal | no | 1 | a small pointed M, raised
+U+1540 | ᕀ | letter | none | normal | no | 1 | a small plus at middle height
+U+1541 | ᕁ | letter | none | normal | no | 1 | a small x at middle height
+U+1542 | ᕂ | letter | none | normal | no | 1 | a cup with a bar at its right rim
+U+1543 | ᕃ | letter | none | normal | no | 1 | a cup with a bar at its left rim
+U+1544 | ᕄ | letter | none | normal | no | 1 | an arch with a bar at its left foot
+U+1545 | ᕅ | letter | top/over left/middle | normal/tall | no | 2 | an arch with a bar at its right foot, with a small ring above
+U+1546 | ᕆ | letter | none | normal | no | 1 | an arch with a bar at its right foot
+U+1547 | ᕇ | letter | none | normal | no | 2 | an arch with a bar at its right foot, with a dot above
+U+1548 | ᕈ | letter | none | normal | no | 1 | a bowl open on the left over a short stem
+U+1549 | ᕉ | letter | none | tall | no | 2 | a bowl open on the left over a short stem, with a dot above
+U+154A | ᕊ | letter | none | normal | no | 1 | a short stem over a bowl open on the left
+U+154B | ᕋ | letter | none | normal | no | 1 | a bowl open on the right over a short stem
+U+154C | ᕌ | letter | none | tall | no | 2 | a bowl open on the right over a short stem, with a dot above
+U+154D | ᕍ | letter | none | normal | no | 1 | a short stem over a bowl open on the right
+U+154E | ᕎ | letter | none | tall | no | 3 | a bowl open on the right over a short stem, with a dot above and a dot before it
+U+154F | ᕏ | letter | none | tall | no | 3 | a bowl open on the right over a short stem, with a dot above and a dot after it
+U+1550 | ᕐ | letter | none | normal | no | 1 | a small bowl over a short stem, raised
+U+1551 | ᕑ | letter | none | normal | no | 1 | a small zigzag, points on the right, raised
+U+1552 | ᕒ | letter | none | normal | no | 1 | a tall zigzag, points on the right
+U+1553 | ᕓ | letter | top left/middle | normal | no | 1 | a V with a ring at the top of its left arm
+U+1554 | ᕔ | letter | over middle, bottom/middle left/middle | tall | no | 2 | a wedge pointing up with a ring at the foot of its left arm, with a small ring above
+U+1555 | ᕕ | letter | bottom/middle left/middle | normal | no | 1 | a wedge pointing up with a ring at the foot of its left arm
+U+1556 | ᕖ | letter | bottom/middle left/middle | tall | no | 2 | a wedge pointing up with a ring at the foot of its left arm, with a dot above
+U+1557 | ᕗ | letter | top left/middle | normal | no | 1 | a wedge pointing right with a ring in its top arm
+U+1558 | ᕘ | letter | top left/middle | tall | no | 2 | a wedge pointing right with a ring in its top arm, with a dot above
+U+1559 | ᕙ | letter | top middle/right | normal | no | 1 | a wedge pointing left with a ring in its top arm
+U+155A | ᕚ | letter | top middle/right | tall | no | 2 | a wedge pointing left with a ring in its top arm, with a dot above
+U+155B | ᕛ | letter | top right | tall | no | 3 | a wedge pointing left with a ring in its top arm, with a dot above and a dot before it
+U+155C | ᕜ | letter | top middle/right | tall | no | 3 | a wedge pointing left with a ring in its top arm, with a dot above and a dot after it
+U+155D | ᕝ | letter | top middle/right | normal | no | 1 | a small wedge pointing left with a ring in its top arm, raised
+U+155E | ᕞ | letter | middle/top left/middle | normal | no | 1 | a U with a ring at the top left
+U+155F | ᕟ | letter | middle/top middle/right | normal | no | 1 | a U with a ring at the top right
+U+1560 | ᕠ | letter | bottom/middle left/middle | normal | no | 1 | an arch with a ring at the foot left
+U+1561 | ᕡ | letter | bottom/middle middle/right | normal | no | 1 | an arch with a ring at the foot right
+U+1562 | ᕢ | letter | bottom/middle left/middle | tall | no | 2 | an arch with a ring at the foot left, with a dot above
+U+1563 | ᕣ | letter | bottom/middle middle/right | tall | no | 2 | an arch with a ring at the foot right, with a dot above
+U+1564 | ᕤ | letter | middle/top left/middle | normal | no | 1 | a bowl open on the left with a ring at the top
+U+1565 | ᕥ | letter | middle/top left/middle | tall | no | 2 | a bowl open on the left with a ring at the top, with a dot above
+U+1566 | ᕦ | letter | middle/top middle/right | normal | no | 1 | a bowl open on the right with a ring at the top
+U+1567 | ᕧ | letter | middle/top middle/right | tall | no | 2 | a bowl open on the right with a ring at the top, with a dot above
+U+1568 | ᕨ | letter | middle/top middle/right | tall | no | 3 | a bowl open on the right with a ring at the top, with a dot above and a dot before it
+U+1569 | ᕩ | letter | middle/top middle | tall | no | 3 | a bowl open on the right with a ring at the top, with a dot above and a dot after it
+U+156A | ᕪ | letter | top middle/right | normal | no | 1 | a small bowl with a ring at the top, raised
+U+156B | ᕫ | letter | none | normal | no | 2 | a U with a short stem hanging inside it
+U+156C | ᕬ | letter | none | normal | no | 2 | an arch with a short stem standing inside it
+U+156D | ᕭ | letter | none | normal | no | 2 | a bowl open on the left with a bar inside it
+U+156E | ᕮ | letter | none | normal | no | 2 | a bowl open on the right with a bar inside it
+U+156F | ᕯ | letter | none | normal | no | 2 | two small six-armed stars
+U+1570 | ᕰ | letter | none | normal | no | 2 | a U with a smaller cup inside it
+U+1571 | ᕱ | letter | none | normal | no | 2 | an arch with a smaller arch inside it
+U+1572 | ᕲ | letter | none | normal | no | 2 | a bowl open on the left with a smaller one inside it
+U+1573 | ᕳ | letter | none | normal | no | 2 | a bowl open on the right with a smaller one inside it
+U+1574 | ᕴ | letter | middle/top left/middle | normal | no | 1 | a ring at the top left of a stem, a tick up to the right at its foot
+U+1575 | ᕵ | letter | middle/top middle/right | normal | no | 1 | a ring at the top right of a stem, a tick up to the left at its foot
+U+1576 | ᕶ | letter | middle/top middle/right | tall | no | 2 | a ring at the top right of a stem, a tick up to the left at its foot, with a dot above
+U+1577 | ᕷ | letter | bottom/middle left/middle | normal | no | 1 | a ring at the foot left of a stem, a tick down to the right at its top
+U+1578 | ᕸ | letter | bottom/middle left/middle | tall | no | 2 | a ring at the foot left of a stem, a tick down to the right at its top, with a dot above
+U+1579 | ᕹ | letter | bottom/middle middle/right | normal | no | 1 | a ring at the foot right of a stem, a tick down to the left at its top
+U+157A | ᕺ | letter | bottom/middle middle/right | tall | no | 2 | a ring at the foot right of a stem, a tick down to the left at its top, with a dot above
+U+157B | ᕻ | letter | middle/top middle/right | normal | no | 1 | a small b with a tick at the top left, raised
+U+157C | ᕼ | letter | none | normal | no | 1 | an H
+U+157D | ᕽ | letter | none | normal | no | 1 | a small x, raised
+U+157E | ᕾ | letter | over middle/right, middle/top middle/right | tall | no | 3 | a small raised bowl over a short stem, then a ring at the top right of a stem, like P, with a small ring above
+U+157F | ᕿ | letter | middle/top middle/right | normal | no | 2 | a small raised bowl over a short stem, then a ring at the top right of a stem, like P
+U+1580 | ᖀ | letter | middle/top middle/right | tall | no | 3 | a small raised bowl over a short stem, then a ring at the top right of a stem, like P, with a dot above
+U+1581 | ᖁ | letter | bottom/middle middle/right | normal | no | 2 | a small raised bowl over a short stem, then a ring at the foot left of a stem, like d
+U+1582 | ᖂ | letter | bottom/middle middle/right | tall | no | 3 | a small raised bowl over a short stem, then a ring at the foot left of a stem, like d, with a dot above
+U+1583 | ᖃ | letter | bottom/middle middle/right | normal | no | 2 | a small raised bowl over a short stem, then a ring at the foot right of a stem, like b
+U+1584 | ᖄ | letter | bottom/middle middle/right | tall | no | 3 | a small raised bowl over a short stem, then a ring at the foot right of a stem, like b, with a dot above
+U+1585 | ᖅ | letter | middle/top right | normal | no | 2 | a small raised bowl over a short stem, then a small ring at the right of a stem, like b, raised
+U+1586 | ᖆ | letter | middle/top middle | normal | no | 1 | an R mirrored
+U+1587 | ᖇ | letter | middle/top middle | normal | no | 1 | a round R with a ring and a leg
+U+1588 | ᖈ | letter | bottom/middle middle | normal | no | 1 | an R turned upside down
+U+1589 | ᖉ | letter | bottom/middle middle | normal | no | 1 | an R upside down and mirrored
+U+158A | ᖊ | letter | none | normal | no | 1 | a stem with an arch to the left at the top and a tick up to the right at the foot
+U+158B | ᖋ | letter | none | normal | no | 1 | a stem with an arch to the right at the top and a tick up to the left at the foot
+U+158C | ᖌ | letter | none | normal | no | 1 | a stem with a hook to the left at the foot and a tick down to the right at the top
+U+158D | ᖍ | letter | none | normal | no | 1 | a stem with a hook to the right at the foot and a tick down to the left at the top
+U+158E | ᖎ | letter | over right, top left | tall | no | 3 | a small ring on a stepped bar, then a stem on the left with an arch to the right at the top, with a small ring above
+U+158F | ᖏ | letter | top left | normal | no | 2 | a small ring on a stepped bar, then a stem on the left with an arch to the right at the top
+U+1590 | ᖐ | letter | top left | tall | no | 3 | a small ring on a stepped bar, then a stem on the left with an arch to the right at the top, with a dot above
+U+1591 | ᖑ | letter | top left | normal | no | 2 | a small ring on a stepped bar, then a stem on the right with a hook to the left at the foot, like J
+U+1592 | ᖒ | letter | top left | tall | no | 3 | a small ring on a stepped bar, then a stem on the right with a hook to the left at the foot, like J, with a dot above
+U+1593 | ᖓ | letter | top left | normal | no | 2 | a small ring on a stepped bar, then a stem on the left with a hook to the right at the foot
+U+1594 | ᖔ | letter | top left | tall | no | 3 | a small ring on a stepped bar, then a stem on the left with a hook to the right at the foot, with a dot above
+U+1595 | ᖕ | letter | top left | normal | no | 1 | a small ring on a bar that steps down into a cup, raised
+U+1596 | ᖖ | letter | top left, top middle | normal | no | 1 | two small rings on a bar that steps down into a cup, raised
+U+1597 | ᖗ | letter | none | normal | no | 1 | a stem with an open curl at the top left
+U+1598 | ᖘ | letter | none | normal | no | 1 | a stem with an open curl at the top right
+U+1599 | ᖙ | letter | none | normal | no | 1 | a stem with an open curl at the foot left
+U+159A | ᖚ | letter | none | normal | no | 1 | a stem with an open curl at the foot right
+U+159B | ᖛ | letter | bottom/middle middle/right | normal | no | 2 | a ring hanging from a long bar that runs left, a second bar above
+U+159C | ᖜ | letter | bottom/middle left/middle | normal | no | 2 | a ring hanging from a long bar that runs right, a second bar above
+U+159D | ᖝ | letter | bottom/middle middle/right | normal | no | 2 | a ring standing on a long bar that runs left, a second bar above
+U+159E | ᖞ | letter | bottom/middle left/middle | normal | no | 2 | a ring standing on a long bar that runs right, a second bar above
+U+159F | ᖟ | letter | top left/middle | tall | no | 2 | a small ring on a bar that runs right under a second bar, raised
+U+15A0 | ᖠ | letter | none | normal | no | 1 | a bowl open on the right, its top arm long and a slant rising back from its end
+U+15A1 | ᖡ | letter | none | tall | no | 2 | a bowl open on the right, its top arm long and a slant rising back from its end, with a dot above
+U+15A2 | ᖢ | letter | none | normal | yes | 1 | a bowl open on the left, its lower arm long and a slant down from its end
+U+15A3 | ᖣ | letter | none | normal | yes | 2 | a bowl open on the left, its lower arm long and a slant down from its end, with a dot above
+U+15A4 | ᖤ | letter | none | normal | yes | 1 | a bowl open on the right, its lower arm long and a slant down from its end
+U+15A5 | ᖥ | letter | none | normal | yes | 2 | a bowl open on the right, its lower arm long and a slant down from its end, with a dot above
+U+15A6 | ᖦ | letter | none | normal | no | 1 | a small bowl open on the right with a slant down from its lower arm, raised
+U+15A7 | ᖧ | letter | none | normal | no | 1 | a slant down to the left, a bar to the right and a short stem crossed by a bar
+U+15A8 | ᖨ | letter | none | normal | no | 1 | a slant down to the right, a bar to the left and a short stem crossed by a bar
+U+15A9 | ᖩ | letter | none | tall | no | 2 | a slant down to the right, a bar to the left and a short stem crossed by a bar, with a dot above
+U+15AA | ᖪ | letter | none | normal | no | 1 | a short stem crossed by a bar, then a bar to the left and a slant down to the right
+U+15AB | ᖫ | letter | none | tall | no | 2 | a short stem crossed by a bar, then a bar to the left and a slant down to the right, with a dot above
+U+15AC | ᖬ | letter | none | normal | no | 1 | a short stem crossed by a bar, then a bar to the right and a slant down to the left
+U+15AD | ᖭ | letter | none | tall | no | 2 | a short stem crossed by a bar, then a bar to the right and a slant down to the left, with a dot above
+U+15AE | ᖮ | letter | none | normal | no | 1 | a small stem crossed by a bar, then a slant, raised
+U+15AF | ᖯ | letter | bottom/middle middle | normal | no | 1 | a stem with a ring at the foot right, like b
+U+15B0 | ᖰ | letter | none | normal | no | 1 | a stem with a filled disc at the top right
+U+15B1 | ᖱ | letter | none | normal | no | 1 | a stem with a filled disc at the foot left
+U+15B2 | ᖲ | letter | none | normal | no | 1 | a stem with a filled disc at the foot right
+U+15B3 | ᖳ | letter | none | normal | no | 1 | a stem with a filled disc at the top left
+U+15B4 | ᖴ | letter | none | normal | no | 1 | a stem with two bars to the right, like F
+U+15B5 | ᖵ | letter | none | normal | no | 1 | a stem with two bars to the left, like F turned half round
+U+15B6 | ᖶ | letter | none | normal | no | 1 | a stem with two bars to the right, like F upside down
+U+15B7 | ᖷ | letter | none | normal | no | 1 | a stem with two bars to the left, like F mirrored
+U+15B8 | ᖸ | letter | none | normal | no | 1 | a stem on the left with a small cup at the top right
+U+15B9 | ᖹ | letter | none | normal | no | 1 | a stem on the right with a small arch at the foot left
+U+15BA | ᖺ | letter | none | normal | no | 1 | a stem on the left with a small arch at the foot right, like h
+U+15BB | ᖻ | letter | none | normal | no | 1 | a stem on the right with a small cup at the top left
+U+15BC | ᖼ | letter | none | normal | no | 1 | a stem on the left with a V at the top right
+U+15BD | ᖽ | letter | none | normal | no | 1 | a stem on the right with a wedge at the foot left
+U+15BE | ᖾ | letter | none | normal | no | 1 | a stem on the left with a wedge at the foot right
+U+15BF | ᖿ | letter | none | normal | no | 1 | a stem on the right with a V at the top left
+U+15C0 | ᗀ | letter | none | normal | no | 1 | a stem on the right, an arch at its left that falls to the foot of the stem
+U+15C1 | ᗁ | letter | none | normal | no | 1 | a stem on the left, an arch at its right that falls to the foot of the stem
+U+15C2 | ᗂ | letter | none | normal | no | 1 | a stem on the right, a cup at its left that rises to the top of the stem
+U+15C3 | ᗃ | letter | none | normal | no | 1 | a stem on the left, a cup at its right that rises to the top of the stem
+U+15C4 | ᗄ | letter | bottom/middle middle | normal | no | 1 | an A upside down: a V with a bar across
+U+15C5 | ᗅ | letter | middle/top middle | normal | no | 1 | an A with a pointed top and a bar
+U+15C6 | ᗆ | letter | middle middle/right | normal | no | 1 | a wedge pointing right with a stem across it
+U+15C7 | ᗇ | letter | middle middle/right | normal | no | 2 | a wedge pointing right with a stem across it, with a short stem inside
+U+15C8 | ᗈ | letter | middle middle/right | normal | no | 2 | a wedge pointing right with a stem across it, with a dot inside
+U+15C9 | ᗉ | letter | middle left/middle | normal | no | 1 | a wedge pointing left with a stem across it
+U+15CA | ᗊ | letter | middle/top middle | normal | no | 1 | a V closed by a bar near the top
+U+15CB | ᗋ | letter | bottom/middle middle | normal | no | 1 | a wedge pointing up closed by a bar near the foot
+U+15CC | ᗌ | letter | middle middle | normal | no | 1 | a wedge pointing right closed by a stem near its mouth
+U+15CD | ᗍ | letter | middle middle | normal | no | 2 | a wedge pointing right closed by a stem near its mouth, with a short stem inside
+U+15CE | ᗎ | letter | middle middle | normal | no | 2 | a wedge pointing right closed by a stem near its mouth, with a dot inside
+U+15CF | ᗏ | letter | middle middle | normal | no | 1 | a wedge pointing left closed by a stem near its mouth
+U+15D0 | ᗐ | letter | none | normal | no | 1 | a V with a stem down its middle
+U+15D1 | ᗑ | letter | none | normal | no | 1 | a wedge pointing up with a stem down its middle
+U+15D2 | ᗒ | letter | none | normal | no | 1 | a wedge pointing right with a bar through its middle, like an arrow
+U+15D3 | ᗓ | letter | none | normal | no | 1 | a wedge pointing right with a bar through its middle, like an arrow, with a short stem crossing its bar
+U+15D4 | ᗔ | letter | none | normal | no | 1 | a wedge pointing right with a bar through its middle, like an arrow, with a filled disc on its bar
+U+15D5 | ᗕ | letter | none | normal | no | 1 | a wedge pointing left with a bar through its middle, like an arrow
+U+15D6 | ᗖ | letter | middle left/middle, middle middle/right | normal | no | 1 | a V with a stem down its middle and a bar across
+U+15D7 | ᗗ | letter | middle left/middle, middle middle/right | normal | no | 1 | a wedge pointing up with a stem down its middle and a bar across
+U+15D8 | ᗘ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | an arrow wedge pointing right with a stem across it
+U+15D9 | ᗙ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | an arrow wedge pointing right with a stem across it, with a short stem crossing its bar
+U+15DA | ᗚ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | an arrow wedge pointing right with a stem across it, with a filled disc on its bar
+U+15DB | ᗛ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | an arrow wedge pointing left with a stem across it
+U+15DC | ᗜ | letter | middle middle | normal | no | 1 | a U closed by a bar on top
+U+15DD | ᗝ | letter | middle middle | normal | no | 1 | an arch closed by a bar at the foot
+U+15DE | ᗞ | letter | middle middle | normal | no | 1 | a closed bowl with its straight side on the left, like D
+U+15DF | ᗟ | letter | middle middle | normal | no | 2 | a closed bowl with its straight side on the left, like D, with a short stem inside
+U+15E0 | ᗠ | letter | middle middle | normal | no | 2 | a closed bowl with its straight side on the left, like D, with a dot inside
+U+15E1 | ᗡ | letter | middle middle | normal | no | 1 | a closed bowl with its straight side on the right, like D mirrored
+U+15E2 | ᗢ | letter | bottom/middle middle | normal | no | 1 | a U closed on top by a notch pointing down
+U+15E3 | ᗣ | letter | middle/top middle | normal | no | 1 | an arch closed at the foot by a notch pointing up
+U+15E4 | ᗤ | letter | middle middle | normal | no | 1 | a D whose straight side is notched inward
+U+15E5 | ᗥ | letter | middle middle | normal | no | 2 | a D whose straight side is notched inward, with a short stem inside
+U+15E6 | ᗦ | letter | middle middle | normal | no | 2 | a D whose straight side is notched inward, with a dot inside
+U+15E7 | ᗧ | letter | middle middle | normal | no | 1 | a mirrored D whose straight side is notched inward
+U+15E8 | ᗨ | letter | bottom/middle middle | normal | no | 1 | a U closed by a bar just below its top
+U+15E9 | ᗩ | letter | middle/top middle | normal | no | 1 | an arch closed by a bar just above its foot
+U+15EA | ᗪ | letter | middle middle | normal | no | 1 | a D whose stem stands in from the ends of its arms
+U+15EB | ᗫ | letter | middle middle | normal | no | 2 | a D whose stem stands in from the ends of its arms, with a short stem inside
+U+15EC | ᗬ | letter | middle middle | normal | no | 2 | a D whose stem stands in from the ends of its arms, with a dot inside
+U+15ED | ᗭ | letter | middle middle | normal | no | 1 | a mirrored D whose stem stands in from the ends of its arms
+U+15EE | ᗮ | letter | none | normal | no | 1 | a small T upside down at the foot
+U+15EF | ᗯ | letter | none | normal | no | 1 | two cups side by side, like a round W
+U+15F0 | ᗰ | letter | none | normal | no | 1 | two arches side by side, like a round M
+U+15F1 | ᗱ | letter | none | normal | no | 1 | two bowls one above the other, open on the left, like 3
+U+15F2 | ᗲ | letter | none | normal | no | 1 | two bowls one above the other, open on the left, like 3, with a short stem crossing its bar
+U+15F3 | ᗳ | letter | none | normal | no | 1 | two bowls one above the other, open on the left, like 3, with a filled disc on its bar
+U+15F4 | ᗴ | letter | none | normal | no | 1 | two bowls one above the other, open on the right, like a round E
+U+15F5 | ᗵ | letter | middle left/middle, middle middle/right | normal | no | 1 | two cups side by side closed by a bar on top
+U+15F6 | ᗶ | letter | middle left/middle, middle middle/right | normal | no | 1 | two arches side by side closed by a bar at the foot
+U+15F7 | ᗷ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | two bowls closed by a stem on the left, like B
+U+15F8 | ᗸ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | two bowls closed by a stem on the left, like B, with a short stem crossing its bar
+U+15F9 | ᗹ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | two bowls closed by a stem on the left, like B, with a filled disc on its bar
+U+15FA | ᗺ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | two bowls closed by a stem on the right, like B mirrored
+U+15FB | ᗻ | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | two cups side by side closed on top by a notch pointing down
+U+15FC | ᗼ | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | two arches side by side closed at the foot by a notch pointing up
+U+15FD | ᗽ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a B whose stem is notched inward
+U+15FE | ᗾ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a B whose stem is notched inward, with a short stem crossing its bar
+U+15FF | ᗿ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a B whose stem is notched inward, with a filled disc on its bar
+U+1600 | ᘀ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a mirrored B whose stem is notched inward
+U+1601 | ᘁ | letter | none | normal | no | 1 | a small v at middle height
+U+1602 | ᘂ | letter | none | normal | no | 1 | a cup with a tall left side and a short right side
+U+1603 | ᘃ | letter | none | normal | no | 1 | an arch with a tall right side and a short left side
+U+1604 | ᘄ | letter | none | normal | no | 1 | a bowl open on the left, its top arm longer
+U+1605 | ᘅ | letter | none | normal | no | 2 | a bowl open on the left, its top arm longer, with a short stem inside
+U+1606 | ᘆ | letter | none | normal | no | 2 | a bowl open on the left, its top arm longer, with a dot inside
+U+1607 | ᘇ | letter | none | normal | no | 1 | a bowl open on the right, its lower arm longer
+U+1608 | ᘈ | letter | none | normal | no | 1 | two cups side by side, only the left side tall
+U+1609 | ᘉ | letter | none | normal | no | 1 | two arches side by side, only the right side tall
+U+160A | ᘊ | letter | none | normal | no | 1 | two bowls open on the left, the top arm longest
+U+160B | ᘋ | letter | none | normal | no | 1 | two bowls open on the left, the top arm longest, with a short stem crossing its bar
+U+160C | ᘌ | letter | none | normal | no | 1 | two bowls open on the left, the top arm longest, with a filled disc on its bar
+U+160D | ᘍ | letter | none | normal | no | 1 | two bowls open on the right, the lower arm longest
+U+160E | ᘎ | letter | none | normal | no | 1 | a tall left side that rounds the foot and curls inward from the right
+U+160F | ᘏ | letter | none | normal | no | 1 | a tall right side that rounds the top and curls inward from the left
+U+1610 | ᘐ | letter | none | normal | no | 1 | a top arm that rounds the right side and curls inward from the left
+U+1611 | ᘑ | letter | none | normal | no | 1 | a top arm that rounds the right side and curls inward from the left, with a short stem at the end of its curl
+U+1612 | ᘒ | letter | none | normal | no | 1 | a top arm that rounds the right side and curls inward from the left, with a filled disc at the end of its curl
+U+1613 | ᘓ | letter | none | normal | no | 1 | a lower arm that rounds the left side and curls inward from the right
+U+1614 | ᘔ | letter | none | normal | no | 1 | a bar on top, a round left side and a curl inward from the right
+U+1615 | ᘕ | letter | none | normal | no | 1 | a bar on top, a round right side and a curl inward from the left
+U+1616 | ᘖ | letter | none | normal | no | 1 | a bar at the foot, a round right side and a curl inward from the left
+U+1617 | ᘗ | letter | none | normal | no | 1 | a stem on the left, a large bowl from its foot over the top and round, curling inward
+U+1618 | ᘘ | letter | none | normal | no | 1 | a stem on the left, a large bowl from its foot over the top and round, curling inward, with a short stem at the end of its curl
+U+1619 | ᘙ | letter | none | normal | no | 1 | a stem on the left, a large bowl from its foot over the top and round, curling inward, with a filled disc at the end of its curl
+U+161A | ᘚ | letter | none | normal | no | 1 | a stem on the left, a large bowl from its top round the foot, curling inward
+U+161B | ᘛ | letter | none | normal | no | 1 | a stem on the right, a large bowl from its top round the foot, curling inward
+U+161C | ᘜ | letter | none | normal | no | 1 | a large curl with a slanting tick at the top left
+U+161D | ᘝ | letter | none | normal | no | 1 | a large curl with a slanting tick at the foot right
+U+161E | ᘞ | letter | none | normal | no | 1 | a large bowl curling inward, a slanting tick at the top left
+U+161F | ᘟ | letter | none | normal | no | 1 | a large bowl curling inward, a slanting tick at the top left, with a short stem at the end of its curl
+U+1620 | ᘠ | letter | none | normal | no | 1 | a large bowl curling inward, a slanting tick at the top left, with a filled disc at the end of its curl
+U+1621 | ᘡ | letter | none | normal | no | 1 | a large bowl curling inward, a slanting tick at the foot right
+U+1622 | ᘢ | letter | none | normal | no | 1 | a cup with a bar at its top left
+U+1623 | ᘣ | letter | none | normal | no | 1 | an arch with a bar at its foot right
+U+1624 | ᘤ | letter | none | normal | no | 1 | a bowl open on the left with a short stem at its top left
+U+1625 | ᘥ | letter | none | normal | no | 2 | a bowl open on the left with a short stem at its top left, with a short stem inside
+U+1626 | ᘦ | letter | none | normal | no | 2 | a bowl open on the left with a short stem at its top left, with a dot inside
+U+1627 | ᘧ | letter | none | normal | no | 1 | a bowl open on the right with a short stem at its foot right
+U+1628 | ᘨ | letter | none | normal | no | 1 | a cup with a tall left side, its right side ending in a bar with a tick
+U+1629 | ᘩ | letter | none | normal | yes/no | 1 | an arch with a tall left side, its right side ending in a bar with a tick
+U+162A | ᘪ | letter | none | normal | no | 1 | a bowl open on the left with a stem under a small bar at its top left
+U+162B | ᘫ | letter | none | normal | no | 2 | a bowl open on the left with a stem under a small bar at its top left, with a short stem inside
+U+162C | ᘬ | letter | none | normal | no | 2 | a bowl open on the left with a stem under a small bar at its top left, with a dot inside
+U+162D | ᘭ | letter | none | normal | no | 1 | a bowl open on the right with a stem under a small bar at its top right
+U+162E | ᘮ | letter | none | normal | no | 1 | a ring open at the top with a bar at each end
+U+162F | ᘯ | letter | none | normal | no | 1 | a ring open at the foot with a bar at each end
+U+1630 | ᘰ | letter | none | normal | no | 1 | a ring open on the left with a short stem at each end
+U+1631 | ᘱ | letter | none | normal | no | 2 | a ring open on the left with a short stem at each end, with a short stem inside
+U+1632 | ᘲ | letter | none | normal | no | 2 | a ring open on the left with a short stem at each end, with a dot inside
+U+1633 | ᘳ | letter | none | normal | no | 1 | a ring open on the right with a short stem at each end
+U+1634 | ᘴ | letter | none | normal | no | 1 | a ring open at the top with a bar at each end, a tick on the right one
+U+1635 | ᘵ | letter | none | normal | yes/no | 1 | a ring open at the foot with a bar at each end, a tick on the left one
+U+1636 | ᘶ | letter | none | normal | no | 1 | a ring open on the left with a short stem at each end, a bar on the upper one
+U+1637 | ᘷ | letter | none | normal | no | 2 | a ring open on the left with a short stem at each end, a bar on the upper one, with a short stem inside
+U+1638 | ᘸ | letter | none | normal | no | 2 | a ring open on the left with a short stem at each end, a bar on the upper one, with a dot inside
+U+1639 | ᘹ | letter | none | normal | no | 1 | a ring open on the right with a short stem at each end, a bar on the upper one
+U+163A | ᘺ | letter | none | normal | no | 1 | two cups with a bar at each end, a tick on the right one
+U+163B | ᘻ | letter | none | normal | yes/no | 1 | two arches with a bar at each end, a tick on the right one
+U+163C | ᘼ | letter | none | normal | no | 1 | two bowls open on the left with a short stem at each end, a bar on the upper one
+U+163D | ᘽ | letter | none | normal | no | 2 | two bowls open on the left with a short stem at each end, a bar on the upper one, with a short stem inside
+U+163E | ᘾ | letter | none | normal | no | 2 | two bowls open on the left with a short stem at each end, a bar on the upper one, with a dot inside
+U+163F | ᘿ | letter | none | normal | no | 1 | two bowls open on the right with a short stem at each end, a bar on the upper one
+U+1640 | ᙀ | letter | none | normal | no | 1 | a cup whose sides curl outward at the top
+U+1641 | ᙁ | letter | none | normal | no | 1 | an arch whose sides curl outward at the foot
+U+1642 | ᙂ | letter | none | normal | no | 1 | a bowl open on the left, its arms curling outward
+U+1643 | ᙃ | letter | none | normal | no | 2 | a bowl open on the left, its arms curling outward, with a short stem inside
+U+1644 | ᙄ | letter | none | normal | no | 2 | a bowl open on the left, its arms curling outward, with a dot inside
+U+1645 | ᙅ | letter | none | normal | no | 1 | a bowl open on the right, its arms curling outward
+U+1646 | ᙆ | letter | none | normal | no | 1 | a small z at middle height
+U+1647 | ᙇ | letter | middle/top middle/right, bottom/middle left/middle | normal | no | 1 | a small z with a stem through it
+U+1648 | ᙈ | letter | none | normal | no | 2 | a curled cup with a small T hanging inside it
+U+1649 | ᙉ | letter | none | normal | no | 2 | a curled arch with a small T standing inside it
+U+164A | ᙊ | letter | none | normal | no | 2 | a curled bowl open on the left with a small T lying in its mouth
+U+164B | ᙋ | letter | none | normal | no | 3 | a curled bowl open on the left with a small T lying in its mouth, with a short stem inside
+U+164C | ᙌ | letter | none | normal | no | 3 | a curled bowl open on the left with a small T lying in its mouth, with a dot inside
+U+164D | ᙍ | letter | none | normal | no | 2 | a curled bowl open on the right with a small T lying in its mouth
+U+164E | ᙎ | letter | none | normal | no | 1 | two cups whose outer sides curl outward
+U+164F | ᙏ | letter | none | normal | no | 1 | two arches whose outer sides curl outward
+U+1650 | ᙐ | letter | none | normal | no | 1 | two bowls open on the left, their arms curling outward
+U+1651 | ᙑ | letter | none | normal | no | 1 | two bowls open on the left, their arms curling outward, with a short stem crossing its bar
+U+1652 | ᙒ | letter | none | normal | no | 1 | two bowls open on the left, their arms curling outward, with a filled disc on its bar
+U+1653 | ᙓ | letter | none | normal | no | 1 | two bowls open on the right, their arms curling outward
+U+1654 | ᙔ | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | two curled cups with a bar across
+U+1655 | ᙕ | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | two curled arches with a bar across
+U+1656 | ᙖ | letter | middle/top middle/right, bottom/middle middle/right | normal | no | 1 | two curled bowls open on the left with a stem across
+U+1657 | ᙗ | letter | middle/top middle/right, bottom/middle middle/right | normal | no | 1 | two curled bowls open on the left with a stem across, with a short stem crossing its bar
+U+1658 | ᙘ | letter | middle/top middle/right, bottom/middle middle/right | normal | no | 1 | two curled bowls open on the left with a stem across, with a filled disc on its bar
+U+1659 | ᙙ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | two curled bowls open on the right with a stem across
+U+165A | ᙚ | letter | middle/top left/middle, bottom/middle middle/right | normal | no | 1 | a small s with a stem through it, like $
+U+165B | ᙛ | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | two curled cups with a bar across and a bar at the top of the middle stem
+U+165C | ᙜ | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | two curled arches with a bar across and a bar at the foot of the middle stem
+U+165D | ᙝ | letter | middle/top middle/right, bottom/middle middle/right | normal | no | 1 | two curled bowls open on the left with a stem across and a short stem at the middle arm
+U+165E | ᙞ | letter | middle/top middle/right, bottom/middle middle/right | normal | no | 1 | two curled bowls open on the left with a stem across and a short stem at the middle arm, with a short stem crossing its bar
+U+165F | ᙟ | letter | middle/top middle/right, bottom/middle middle/right | normal | no | 1 | two curled bowls open on the left with a stem across and a short stem at the middle arm, with a filled disc on its bar
+U+1660 | ᙠ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | two curled bowls open on the right with a stem across and a short stem at the middle arm
+U+1661 | ᙡ | letter | none | normal | no | 1 | two curled cups with a bar at the top of the middle stem
+U+1662 | ᙢ | letter | none | normal | no | 1 | two curled arches with a bar at the foot of the middle stem
+U+1663 | ᙣ | letter | none | normal | no | 1 | two curled bowls open on the left with a short stem at the middle arm
+U+1664 | ᙤ | letter | none | normal | no | 1 | two curled bowls open on the left with a short stem at the middle arm, with a short stem crossing its bar
+U+1665 | ᙥ | letter | none | normal | no | 1 | two curled bowls open on the left with a short stem at the middle arm, with a filled disc on its bar
+U+1666 | ᙦ | letter | none | normal | no | 1 | two curled bowls open on the right with a short stem at the middle arm
+U+1667 | ᙧ | letter | bottom/middle middle/right, bottom/middle left/middle | normal | no | 1 | two curled cups with a notch pointing down and a bar on the middle stem
+U+1668 | ᙨ | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | two curled arches with a notch pointing up and a bar on the middle stem
+U+1669 | ᙩ | letter | middle/top middle/right, bottom/middle middle/right | normal | no | 1 | two curled bowls open on the left with a notch and a short stem at the middle arm
+U+166A | ᙪ | letter | middle/top middle/right, bottom/middle middle/right | normal | no | 1 | two curled bowls open on the left with a notch and a short stem at the middle arm, with a short stem crossing its bar
+U+166B | ᙫ | letter | middle/top middle/right, bottom/middle middle/right | normal | no | 1 | two curled bowls open on the left with a notch and a short stem at the middle arm, with a filled disc on its bar
+U+166C | ᙬ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | two curled bowls open on the right with a notch and a short stem at the middle arm
+U+166D | ᙭ | letter | none | normal | no | 1 | a tall X, a sign put after a topic
+U+166E | ᙮ | letter | none | normal | no | 1 | a small x on the line, a full stop
+U+166F | ᙯ | letter | middle/top middle/right | normal | no | 2 | a small raised bowl over a short stem, then a ring at the top left of a stem, like q raised
+U+1670 | ᙰ | letter | top left | normal | no | 2 | a small ring on a stepped bar, then a tall hook: a stem on the right with an arch to the left at the top
+U+1671 | ᙱ | letter | top left, top left/middle | normal | no | 2 | two small rings on a stepped bar, then a stem on the left with an arch to the right at the top
+U+1672 | ᙲ | letter | top left, top left/middle | tall | no | 3 | two small rings on a stepped bar, then a stem on the left with an arch to the right at the top, with a dot above
+U+1673 | ᙳ | letter | top left, top left/middle | normal | no | 2 | two small rings on a stepped bar, then a stem on the right with a hook to the left at the foot, like J
+U+1674 | ᙴ | letter | top left, top left/middle | tall | no | 3 | two small rings on a stepped bar, then a stem on the right with a hook to the left at the foot, like J, with a dot above
+U+1675 | ᙵ | letter | top left, top left/middle | normal | no | 2 | two small rings on a stepped bar, then a stem on the left with a hook to the right at the foot
+U+1676 | ᙶ | letter | top left, top left/middle | tall | no | 3 | two small rings on a stepped bar, then a stem on the left with a hook to the right at the foot, with a dot above
+U+1677 | ᙷ | letter | none | normal | no | 2 | a slant down to the left, a bar to the right and a short stem crossed by a bar, with a dot after it
+U+1678 | ᙸ | letter | none | normal | no | 2 | a slant down to the right, a bar to the left and a short stem crossed by a bar, with a dot after it
+U+1679 | ᙹ | letter | none | tall | no | 3 | a slant down to the right, a bar to the left and a short stem crossed by a bar, with a dot above and a dot after it
+U+167A | ᙺ | letter | none | normal | no | 2 | a short stem crossed by a bar, then a bar to the left and a slant down to the right, with a dot after it
+U+167B | ᙻ | letter | none | tall | no | 3 | a short stem crossed by a bar, then a bar to the left and a slant down to the right, with a dot above and a dot after it
+U+167C | ᙼ | letter | none | normal | no | 2 | a short stem crossed by a bar, then a bar to the right and a slant down to the left, with a dot after it
+U+167D | ᙽ | letter | none | tall | no | 3 | a short stem crossed by a bar, then a bar to the right and a slant down to the left, with a dot above and a dot after it
+U+167E | ᙾ | letter | none | normal | no | 1 | two short bars crossed by a short stem, raised
+U+167F | ᙿ | letter | none | normal | no | 2 | two short bars, raised
+U+18B0 | ᢰ | letter | over left, middle left/middle | tall | no | 2 | a triangle pointing right, with a small ring above
+U+18B1 | ᢱ | letter | over right, middle middle/right | tall | no | 2 | a triangle pointing left, with a small ring above
+U+18B2 | ᢲ | letter | over middle, middle middle/right | tall | no | 3 | a triangle pointing left, with a small ring and a dot above
+U+18B3 | ᢳ | letter | over right, middle middle/right | tall | no | 3 | a triangle pointing left, with a small ring above and a dot before it
+U+18B4 | ᢴ | letter | over left | tall | no | 2 | an open wedge pointing right, with a small ring above
+U+18B5 | ᢵ | letter | over right | tall | no | 2 | an open wedge pointing left, with a small ring above
+U+18B6 | ᢶ | letter | over left | tall | no | 3 | an open wedge pointing right, with a small ring above and a dot before it
+U+18B7 | ᢷ | letter | over middle/right | tall | no | 2 | a bowl open on the right, like C, with a small ring above
+U+18B8 | ᢸ | letter | over left, bottom/middle middle | tall | no | 2 | a ring at the foot right of a stem, like b, with a small ring above
+U+18B9 | ᢹ | letter | over left/middle, bottom/middle middle/right | tall | no | 3 | a ring at the foot right of a stem, like b, with a small ring above and a dot before it
+U+18BA | ᢺ | letter | over left | tall | no | 2 | a square corner at the foot left, like L, with a small ring above
+U+18BB | ᢻ | letter | top/over middle/right, bottom/middle middle/right | normal/tall | no | 2 | a ring standing on a long bar that runs left, with a small ring above
+U+18BC | ᢼ | letter | top/over left/middle, bottom/middle left/middle | normal/tall | no | 2 | a ring standing on a long bar that runs right, with a small ring above
+U+18BD | ᢽ | letter | top/over left/middle | normal/tall | no | 2 | a bowl open on the right, its lower arm long, with a small ring above
+U+18BE | ᢾ | letter | over right | tall | no | 2 | a short stem at the top right that steps into a curve down to the left, with a small ring above
+U+18BF | ᢿ | letter | over left | tall | no | 2 | a short stem at the top left that steps into a curve down to the right, with a small ring above
+U+18C0 | ᣀ | letter | top/over middle | normal/tall | no | 2 | a wide wave lying on its side, like S turned, with a small ring above
+U+18C1 | ᣁ | letter | top/over middle | normal/tall | no | 2 | a wide wave lying on its side, like S, with a small ring above
+U+18C2 | ᣂ | letter | top/over middle/right | normal/tall | no | 3 | a wide wave lying on its side, like S turned, with a small ring above and a dot before it
+U+18C3 | ᣃ | letter | over right | tall | no | 2 | a short stem, a bar to the left and a slant down to the right, with a small ring above
+U+18C4 | ᣄ | letter | over left | tall | no | 2 | a short stem, a bar to the right and a slant down to the left, with a small ring above
+U+18C5 | ᣅ | letter | over middle/right | tall | no | 2 | a bowl open on the right over a short stem, with a small ring above
+U+18C6 | ᣆ | letter | bottom/middle middle | normal | no | 2 | a ring hanging from a long bar that runs right, with a dot before it
+U+18C7 | ᣇ | letter | bottom/middle left/middle | normal | no | 2 | a ring hanging from a long bar that runs right, with a dot after it
+U+18C8 | ᣈ | letter | bottom/middle middle | normal | no | 3 | a ring hanging from a long bar that runs right, with a dot above and a dot before it
+U+18C9 | ᣉ | letter | bottom/middle left/middle | normal | no | 3 | a ring hanging from a long bar that runs right, with a dot above and a dot after it
+U+18CA | ᣊ | letter | bottom/middle middle/right | normal | no | 2 | a ring standing on a long bar that runs left, with a dot before it
+U+18CB | ᣋ | letter | bottom/middle middle | normal | no | 2 | a ring standing on a long bar that runs left, with a dot after it
+U+18CC | ᣌ | letter | bottom/middle middle/right | normal | no | 3 | a ring standing on a long bar that runs left, with a dot above and a dot before it
+U+18CD | ᣍ | letter | bottom/middle middle | normal | no | 3 | a ring standing on a long bar that runs left, with a dot above and a dot after it
+U+18CE | ᣎ | letter | none | normal | no | 2 | a cup with a bar at its left rim, with a dot before it
+U+18CF | ᣏ | letter | none | normal | no | 2 | an arch with a bar at its right foot, with a dot before it
+U+18D0 | ᣐ | letter | none | normal | no | 3 | an arch with a bar at its right foot, with a dot above and a dot before it
+U+18D1 | ᣑ | letter | none | normal | no | 2 | a bowl open on the left over a short stem, with a dot before it
+U+18D2 | ᣒ | letter | none | tall | no | 3 | a bowl open on the left over a short stem, with a dot above and a dot before it
+U+18D3 | ᣓ | letter | none | normal | no | 2 | a bowl open on the right over a short stem, with a dot before it
+U+18D4 | ᣔ | letter | none | normal | no | 1 | a small wedge pointing up, raised
+U+18D5 | ᣕ | letter | none | normal | no | 1 | a small arch, raised
+U+18D6 | ᣖ | letter | top middle | normal | no | 1 | a small p, raised
+U+18D7 | ᣗ | letter | none | normal | no | 1 | a small hook like r, raised
+U+18D8 | ᣘ | letter | none | normal | no | 1 | a small square corner, raised
+U+18D9 | ᣙ | letter | top left/middle | normal | no | 1 | a small ring under a bar that runs right, raised
+U+18DA | ᣚ | letter | none | normal | no | 1 | a small curve into a short stem, raised
+U+18DB | ᣛ | letter | none | normal | no | 1 | a small upright wave, raised
+U+18DC | ᣜ | letter | middle/top middle/right | normal | no | 2 | a small triangle pointing up, raised, with a dot before it
+U+18DD | ᣝ | letter | middle/top left/middle | normal | no | 2 | a small triangle pointing up, raised, with a dot after it
+U+18DE | ᣞ | letter | over middle | tall | no | 1 | a small ring above the letters
+U+18DF | ᣟ | letter | none | tall | no | 1 | a dot above the letters
+U+18E0 | ᣠ | letter | none | normal | no | 2 | a cup with a bar at its left rim, with a dot after it
+U+18E1 | ᣡ | letter | none | tall | no | 2 | a short stem over a bowl open on the left, with a dot above
+U+18E2 | ᣢ | letter | none | tall | no | 2 | a short stem over a bowl open on the right, with a dot above
+U+18E3 | ᣣ | letter | middle/top left | normal | no | 2 | a U with a ring at the top left, with a dot after it
+U+18E4 | ᣤ | letter | middle/top middle | normal | no | 2 | a bowl open on the right with a ring at the top, with a dot after it
+U+18E5 | ᣥ | letter | none | normal | no | 3 | a U with a short stem hanging inside it, with a dot after it
+U+18E6 | ᣦ | letter | none | tall | no | 3 | a bowl open on the left with a bar inside it, with a dot above
+U+18E7 | ᣧ | letter | none | tall | no | 3 | a bowl open on the right with a bar inside it, with a dot above
+U+18E8 | ᣨ | letter | middle/top left/middle | normal | no | 2 | an R mirrored, with a dot after it
+U+18E9 | ᣩ | letter | bottom/middle middle | tall | no | 2 | an R turned upside down, with a dot above
+U+18EA | ᣪ | letter | none | normal | no | 2 | a stem with an open curl at the top left, with a dot after it
+U+18EB | ᣫ | letter | none | tall | no | 2 | a stem with an open curl at the foot left, with a dot above
+U+18EC | ᣬ | letter | none | tall | no | 2 | a stem on the right, a cup at its left that rises to the top of the stem, with a dot above
+U+18ED | ᣭ | letter | none | normal | no | 2 | two cups side by side, like a round W, with a dot after it
+U+18EE | ᣮ | letter | none | tall | no | 2 | two bowls one above the other, open on the left, like 3, with a dot above
+U+18EF | ᣯ | letter | none | tall | no | 2 | two bowls one above the other, open on the right, like a round E, with a dot above
+U+18F0 | ᣰ | letter | none | normal | no | 2 | two bowls one above the other, open on the right, like a round E, with a dot after it
+U+18F1 | ᣱ | letter | none | tall | no | 2 | a bar on top, a round right side and a curl inward from the left, with a dot above
+U+18F2 | ᣲ | letter | none | normal | no | 2 | a stem on the right, a large bowl from its top round the foot, curling inward, with a dot after it
+U+18F3 | ᣳ | letter | none | normal | no | 1 | a short stem, raised
+U+18F4 | ᣴ | letter | none | normal | no | 1 | a small r, raised
+U+18F5 | ᣵ | letter | none | normal | no | 1 | a small s with straight ends at middle height
+U+11AB0 | 𑪰 | letter | none | normal | no | 1 | a curve from the top right down into a short stem at the foot left crossed by a bar
+U+11AB1 | 𑪱 | letter | none | tall | no | 2 | a curve from the top right down into a short stem at the foot left crossed by a bar, with a dot above
+U+11AB2 | 𑪲 | letter | none | normal | no | 1 | a short stem crossed by a bar that steps into a curve down to the left
+U+11AB3 | 𑪳 | letter | none | tall | no | 2 | a short stem crossed by a bar that steps into a curve down to the left, with a dot above
+U+11AB4 | 𑪴 | letter | none | normal | no | 1 | a short stem crossed by a bar that steps into a curve down to the right
+U+11AB5 | 𑪵 | letter | none | tall | no | 2 | a short stem crossed by a bar that steps into a curve down to the right, with a dot above
+U+11AB6 | 𑪶 | letter | none | normal | no | 1 | a curve down into a short stem at the foot left, a tick at the top right
+U+11AB7 | 𑪷 | letter | none | tall | no | 2 | a curve down into a short stem at the foot left, a tick at the top right, with a dot above
+U+11AB8 | 𑪸 | letter | none | normal | no | 1 | a short stem that steps into a curve down to the left, a tick at the foot
+U+11AB9 | 𑪹 | letter | none | tall | no | 2 | a short stem that steps into a curve down to the left, a tick at the foot, with a dot above
+U+11ABA | 𑪺 | letter | none | normal | no | 1 | a short stem that steps into a curve down to the right, a tick at the foot
+U+11ABB | 𑪻 | letter | none | tall | no | 2 | a short stem that steps into a curve down to the right, a tick at the foot, with a dot above
+U+11ABC | 𑪼 | letter | none | normal | no | 1 | a tall Z
+U+11ABD | 𑪽 | letter | none | normal | no | 1 | a Z mirrored
+U+11ABE | 𑪾 | letter | none | normal | no | 1 | a tall N
+U+11ABF | 𑪿 | letter | none | normal | no | 1 | an N mirrored
