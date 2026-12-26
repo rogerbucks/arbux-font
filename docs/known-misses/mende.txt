@@ -1,2 +1,0 @@
-# Mende Kikakui: checks not passed yet. check | most misses allowed | reason
-reading | 29.1 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. at 12, 16, 40px 29.1, 24.3, 19.4 (published fonts [14.6, 14.6, 14.6]); most often 𞢨>𞢹 6  𞣇>𞠢 6  𞣊>𞡤 6  𞣏>𞡅 6  𞡢>𞠇 2  𞢩>𞡉 2  𞢃>𞡷 2

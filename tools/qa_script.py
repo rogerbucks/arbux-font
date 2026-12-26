@@ -434,7 +434,7 @@ def compare(L, mine, others, rivals=None, holes=False, near=1.0, same=()):
             why.append(f"parts/holes {t}, trusted {dict(votes)}")
         d = {m: np.median(v) for m in (rivals(l) if rivals else L) if (v := [apart(fa[p[m]], f[m].ravel()[at]) for p, f in zip(spots, F) if m in p and len(p[m])])}
         best = min(d, key=d.get)
-        if best != l and d[best] < d[l] * near and frozenset((l, best)) not in same:
+        if l in d and best != l and d[best] < d[l] * near and frozenset((l, best)) not in same:
             why.append(f"closest to {best} ({d[best]:.2f}), itself {d[l]:.2f}")
         if why:
             out[l] = "; ".join(why)

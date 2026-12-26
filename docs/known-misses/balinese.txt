@@ -1,4 +1,2 @@
 # Balinese: checks not passed yet. check | most misses allowed | reason
-text | 153 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. mark touches letter: ᬛ᭄ᬥᬨ ᬽᬰᬱᬻ ᬛ᭄ᬋᬝ ᬜ᭄ᬌᬢ ᬝ᭄ᬍᬧ ᬛᬹ
-description | 30 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. Light 5: ᬼ ᬽ ᭀ ᭁ; Regular 5: ᬼ ᬽ ᭀ ᭁ; Regular tiny text 5: ᬼ ᬽ ᭀ ᭁ; ExtraBold 15: ᬅ ᬝ ᬞ ᬷ ᬼ ᬽ ᭀ ᭁ ᭃ ᭧ ᭻
-zoom | 2 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. 
+description | 30 | TODO why. Light 5: ᬼ ᬽ ᭀ ᭁ; Regular 5: ᬼ ᬽ ᭀ ᭁ; Regular tiny text 5: ᬼ ᬽ ᭀ ᭁ; ExtraBold 15: ᬅ ᬝ ᬞ ᬷ ᬼ ᬽ ᭀ ᭁ ᭃ ᭧ ᭻
