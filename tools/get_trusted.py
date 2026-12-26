@@ -17,6 +17,7 @@ LENT = RAW + "Bry10022/Lentariso/69de4103d0548f25714c43615abce9fc8790868f/TTFs/L
 REL = "https://github.com/notofonts/{0}/releases/download/{1}-v1.000/{1}-v1.000.zip!{1}/hinted/ttf/{1}-Regular.ttf"      # a file inside a zip
 SOURCES = {                 # name after "npm/" in a script's settings: address, fixed to one version
     "lentariso": LENT,
+    "mallige-unicode": RAW + "TantryTuluFonts/mallige_unicode/be241ec0735e019d500b7d812664218a4ec0879b/Mallige_Unicode_v2.ttf",
     "noto-sans-gurung-khema": REL.format("gurung-khema", "NotoSansGurungKhema"),
     "noto-serif-ol-onal": REL.format("ol-onal", "NotoSerifOlOnal"),
     "noto-sans-cjk-jp": CJK + "Japanese/NotoSansCJKjp-Regular.otf",
