@@ -9,7 +9,7 @@ A930 / G M .05 .06 L .43 .94 L .58 .56 M .32 .56 L .45 .24 / a leaning stem with
 A931 / G M .06 .06 L .43 .94 L .58 .56 / a leaning stem with a tick down from its top
 A932 / G M .06 .06 L .42 .94 L .77 .06 L 1.14 .94 M .39 .06 L .79 .94 / a zigzag like Latin N crossed by another leaning stroke
 A933 / G M .05 .06 L .42 .94 L .57 .55 L .43 .24 L .29 .62 / a leaning stem with a diamond at its top right
-A934 / G M .05 .06 L .42 .94 L .58 .56 M .30 .64 L .42 .29 L .48 .46 L .58 .21 / a leaning stem with a tick down from its top and a small zigzag from its middle
+A934 / G M .05 .06 L .42 .94 L .58 .56 e 0+2 M .30 .64 L .42 .29 L .48 .46 L .58 .21 / a leaning stem with a tick down from its top and a small zigzag from its middle
 A935 / G M .05 .06 L .42 .94 L .50 .06 L .93 .94 L 1.01 .06 / like a leaning Latin M
 A936 / G W .8 M .06 .43 L .20 .06 L .57 .94 / a tick mark
 A937 / G M .06 .06 L .44 .94 / one leaning stroke
@@ -41,7 +41,7 @@ MARKS_ = {
     0xA94D: ("bot", "M -.14 -.03 L -.14 -.2 M .08 -.03 L .08 -.2", "a vowel sign: two short uprights below"),
     0xA94E: ("bot", "M .0 -.03 L .0 -.2 M .22 -.03 L .22 -.2", "a vowel sign: two short uprights below, at the right"),
     0xA94F: ("left", "M -.2 .06 L -.1 .28", "the sign for a final ng: a short leaning stroke at the upper left"),
-    0xA950: ("left", "M -.39 .06 L -.29 .28 M -.2 .06 L -.1 .28", "the sign for a final n: two short leaning strokes at the upper left"),
+    0xA950: ("left", "W 0.9 M -.39 .06 L -.29 .28 M -.2 .06 L -.1 .28", "the sign for a final n: two short leaning strokes at the upper left"),
     0xA951: ("top", "M -.16 .25 L 0 .03 L .16 .25", "the sign for a final r: a small V above"),
     0xA953: ("top", "O 0 .15 .12 .12", "the sign that takes the vowel away: a ring above"),
 }

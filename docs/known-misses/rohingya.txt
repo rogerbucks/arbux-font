@@ -1,2 +1,0 @@
-# Hanifi Rohingya: checks not passed yet. check | most misses allowed | reason
-description | 1 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. ExtraBold 1: 𐴡

@@ -6,8 +6,9 @@ tools/qa_describe.py checks a font against this file.
 HOW TO READ IT
 Tangsa letters look like handwriting, with tall loops and round bowls, and are as tall as capitals. Tones and vowels are letters of their own.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
-"?" after a loop means it is optional: styles differ. A slash means either is right.
+"any" means styles differ too much to say. "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+Corrected by hand, because measuring gives a wrong answer there (reasons: CORRECTIONS in tools/script_tangsa.py): U+16A9E
 
 CHARACTERS
 code | character | where | loops | height | below | parts | description
@@ -57,7 +58,7 @@ U+16A9A | 𖪚 | letter | top right, middle left, middle/top middle | normal | n
 U+16A9B | 𖪛 | letter | top right, middle left/middle | normal | no | 1 | a tall ring joined to a bowl with a small loop at its top
 U+16A9C | 𖪜 | letter | bottom/middle middle | normal | no | 1 | like the Greek letter omega with a loop in its middle
 U+16A9D | 𖪝 | letter | middle/top left/middle, middle/top right | normal | no | 1 | a stem and two tall loops with a tail, like handwriting
-U+16A9E | 𖪞 | letter | bottom/middle middle | normal | no | 1 | a cup with two small loops at the top, on a stem whose foot turns back to the left
+U+16A9E | 𖪞 | letter | top left/middle?, top middle/right?, bottom/middle middle | normal | no | 1 | a cup with two small loops at the top, on a stem whose foot turns back to the left
 U+16A9F | 𖪟 | letter | none | normal | no | 1 | a stem with a cup at the upper left and an arch at the lower right
 U+16AA0 | 𖪠 | letter | bottom middle/right | normal | no | 1 | a big arch whose right leg ends in a loop
 U+16AA1 | 𖪡 | letter | middle/top middle/right | normal | no | 1 | a leaning hooked stem and a bowl that ends in a loop with a bar

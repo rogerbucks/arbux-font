@@ -1,3 +1,0 @@
-# Tai Viet: checks not passed yet. check | most misses allowed | reason
-shape | 1 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. ꪈ (published fonts: [0, 0])
-description | 4 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. Regular 1: ꫞; Regular tiny text 1: ꫞; ExtraBold 2: ꫞

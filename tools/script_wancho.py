@@ -36,7 +36,7 @@ FORMS, NOTES = table(f"""
 1E2D5 / G {O} / a short bar at the left that steps up into an arch with a long right leg
 1E2D6 / G {O} D.46 .62 1.3-7 / the same as 𞋕 with a dot inside the arch
 1E2D7 / G {RA} / a hook at the top on a stem, and a wave to the left along the foot
-1E2D8 / G M.17 .66 C.08 .64 .04 .70 .04 .78 C.04 .90 .14 .94 .27 .94 C.44 .94 .54 .90 .74 .87 C.44 .80 .22 .62 .22 .36 C.22 .16 .32 .06 .49 .06 C.63 .06 .70 .14 .70 .23 C.70 .33 .63 .38 .51 .35 / a hook at the upper left, a point at the upper right, and a round foot that curls inside
+1E2D8 / G M .17 .66 C .08 .64 .04 .70 .04 .78 C .04 .90 .14 .94 .27 .94 C .44 .94 .54 .90 .74 .87 C .44 .80 .22 .62 .22 .36 C .22 .16 .32 .06 .49 .06 C .63 .06 .70 .14 .70 .23 C .70 .33 .63 .38 .51 .35 b 0+2 / a hook at the upper left, a point at the upper right, and a round foot that curls inside
 1E2D9 / G M.06 .06 L.44 .94 L.84 .10 C.76 .06 .70 .06 .65 .06 C.55 .06 .50 .12 .50 .21 C.50 .37 .68 .45 .94 .46 / a peak with a small loop on its right leg and an arm to the right
 1E2DA / G M.32 .63 C.13 .63 .06 .71 .06 .79 C.06 .89 .16 .94 .32 .94 C.49 .94 .59 .86 .59 .74 L.59 .06 M.04 .20 C.06 .35 .14 .42 .27 .42 C.44 .42 .56 .30 .59 .06 / a hook at the top on a stem, and a low arch at the left of its foot
 1E2DB / G M.28 .66 C.12 .66 .06 .72 .06 .80 C.06 .90 .14 .94 .29 .94 C.44 .94 .54 .88 .54 .76 L.54 .22 O.72 .22 .18 .16 M.54 .38 C.47 .16 .20 -.02 .04 .15 / a hook at the top, a stem with a ring at the right of its foot, and a curve to the lower left
@@ -48,29 +48,29 @@ FORMS, NOTES = table(f"""
 1E2E1 / G {RA} D.24 .37 1.3-7 / the same as 𞋗 with a dot at the left
 1E2E2 / G M.04 .82 L.66 .94 C.58 .76 .45 .42 .23 .42 C.12 .42 .06 .46 .06 .53 C.06 .61 .15 .65 .28 .64 C.56 .62 .70 .48 .70 .32 C.70 .14 .53 .06 .36 .06 C.25 .06 .16 .08 .08 .13 / a slanting bar at the top, a small loop at the left, and a big round stroke at the right
 1E2E3 / G {SIX} / like the digit 6 with a tail that turns to the left at the foot
-1E2E4 / G {SIX} D.58 .72  1.2-7 / the same as 𞋣 with a dot inside its top
+1E2E4 / G {SIX} D .60 .73 1.1-10 / the same as 𞋣 with a dot inside its top
 1E2E5 / G M.06 .17 C.16 .08 .26 .06 .37 .06 C.60 .06 .72 .22 .72 .52 C.72 .82 .58 .94 .39 .94 C.18 .94 .06 .82 .06 .66 C.06 .52 .14 .43 .28 .43 C.40 .43 .47 .47 .50 .53 / like the digit 9 with an open bowl
 1E2E6 / G W.85 M.76 .06 C.58 .36 .40 .60 .40 .82 C.40 .90 .33 .94 .24 .94 C.13 .94 .06 .88 .06 .80 C.06 .69 .20 .65 .35 .65 C.55 .65 .64 .75 .66 .94 M.24 .06 L.06 .49 L.60 .30 / a small loop at the top left with an arm to the upper right and a leg to the lower right, and a slanting line at the lower left tied to the leg
 1E2E7 / G M.26 .68 C.11 .68 .06 .74 .06 .81 C.06 .90 .16 .94 .29 .94 C.44 .94 .52 .88 .52 .76 L.52 .20 C.52 .11 .43 .06 .32 .06 C.19 .06 .11 .11 .11 .19 C.11 .28 .22 .32 .34 .32 L.74 .32 / a hook at the top on a stem whose foot loops round to the left and ends in a bar that crosses it
 1E2E8 / G M.22 .92 L.98 .50 L.44 .42 C.18 .38 .06 .26 .06 .16 C.06 .09 .12 .06 .19 .06 C.34 .06 .42 .20 .72 .94 / like a fish: two strokes that meet in a point at the right, crossed by a slanting stroke from a loop at the lower left
-1E2E9 / G M.25 .94 C.10 .92 .06 .85 .06 .79 C.06 .69 .18 .65 .36 .65 C.57 .65 .72 .71 .72 .81 C.72 .90 .64 .94 .55 .94 C.43 .94 .38 .86 .38 .76 L.38 .28 C.38 .12 .47 .06 .60 .06 C.75 .06 .82 .12 .82 .21 C.82 .30 .74 .34 .62 .31 / a stem with a ring at the right of its top and a hook at the left, its foot curling up at the right
+1E2E9 / G M .25 .94 C .10 .92 .06 .85 .06 .79 C .06 .69 .18 .65 .36 .65 C .57 .65 .72 .71 .72 .81 C .72 .90 .64 .94 .55 .94 C .43 .94 .38 .86 .38 .76 L .38 .28 C .38 .12 .47 .06 .60 .06 C .75 .06 .82 .12 .82 .21 C .82 .30 .74 .34 .62 .31 b 0+1 / a stem with a ring at the right of its top and a hook at the left, its foot curling up at the right
 1E2EA / G {SPIRAL} D.62 .52 1.3-7 / the same as 𞋞 with a dot in its middle
 1E2EB / G M.66 .94 L.36 .32 C.28 .12 .22 .06 .15 .06 C.08 .06 .05 .11 .05 .17 C.05 .29 .16 .38 .33 .38 C.52 .38 .66 .28 .66 .06 / a slanting stroke from the upper right that loops at the lower left and arches over to the right
 1E2F0 / G O.39 .5 .33 .44 / the digit 0: a tall ring
 1E2F1 / G M.06 .72 C.06 .88 .14 .94 .25 .94 C.38 .94 .43 .88 .43 .76 L.43 .06 / the digit 1: a stem that hooks over to the left at the top
 1E2F2 / G O.32 .74 .26 .20 M.68 .94 C.72 .34 .58 .06 .31 .06 C.20 .06 .11 .10 .05 .18 M.32 .54 C.50 .54 .62 .62 .67 .74 / the digit 2: a ring at the top left inside a long curve, like the digit 9
 1E2F3 / G M.06 .72 C.08 .88 .16 .94 .29 .94 C.48 .94 .56 .80 .56 .50 C.56 .20 .62 .08 .80 .06 M.56 .50 C.56 .20 .45 .06 .28 .06 C.13 .06 .05 .16 .07 .32 / the digit 3: like Latin a with a round open top and an open bowl
-1E2F4 / G M.16 .80 L.66 .94 C.54 .60 .48 .06 .22 .06 C.10 .06 .05 .12 .05 .20 C.05 .29 .14 .34 .30 .31 / the digit 4: a bar at the top, a slanting stroke, and a hook at the foot
+1E2F4 / G M .16 .80 L .66 .94 C .54 .60 .48 .06 .22 .06 C .10 .06 .05 .12 .05 .20 C .05 .29 .14 .34 .30 .31 e 0+1 / the digit 4: a bar at the top, a slanting stroke, and a hook at the foot
 1E2F5 / G M.40 .94 L.40 .06 C.62 .06 .72 .14 .72 .27 C.72 .41 .60 .48 .40 .48 C.18 .48 .07 .41 .07 .27 C.07 .16 .12 .11 .20 .08 / the digit 5: a stem with a bowl at the right of its foot and a hook at the left
 1E2F6 / G M.05 .80 C.10 .90 .18 .94 .29 .94 C.46 .94 .55 .84 .55 .70 C.55 .53 .44 .45 .22 .44 L.22 .06 / the digit 6: like a question mark without its dot
 1E2F7 / G M.04 .94 L.24 .94 L.24 .06 L.66 .94 / the digit 7: a flag, an upright and a slanting line that meet at the foot
-1E2F8 / G M.52 .94 L.52 .06 L.05 .56 L.72 .56 / the digit 8: like the digit 4 standing on a point
+1E2F8 / G W 0.9 M.52 .94 L.52 .06 L.05 .56 L.72 .56 / the digit 8: like the digit 4 standing on a point
 1E2F9 / G M.16 .94 C.36 .96 .42 .86 .34 .74 C.27 .64 .16 .56 .04 .48 C.24 .50 .34 .52 .44 .58 C.54 .63 .62 .66 .78 .66 O.46 .29 .20 .23 / the digit 9: a hook at the top, a ring at the foot, and a stroke between them that runs up to the right
 1E2FF / G W.85 M.80 .89 C.70 .93 .62 .94 .54 .94 C.31 .94 .20 .83 .20 .69 C.20 .52 .31 .46 .48 .46 C.68 .46 .79 .52 .79 .60 C.79 .68 .70 .73 .60 .71 C.42 .68 .44 .40 .38 .22 C.32 .04 .18 .00 .04 .07 M.06 .32 L.74 .32 / a C at the top that curls inside, with a tail that drops from the curl, crossed by a bar: the sign for money
 """)
 MARKS_ = {0x1E2EC: ("top", "D.0 .07", "a dot above the letter: a tone"), 0x1E2ED: ("top", "D-.11 .07 D.11 .07", "two dots above the letter: a tone"),
           0x1E2EE: ("top", "M.05 .20 C-.03 .16 -.05 .08 -.04 .01", "a short tick above the letter: a tone"),
-          0x1E2EF: ("top", "M-.05 .20 C-.13 .16 -.15 .08 -.14 .01 M.16 .20 C.08 .16 .06 .08 .07 .01", "two short ticks above the letter: a tone")}
+          0x1E2EF: ("top", "M -.05 .20 C -.13 .16 -.15 .08 -.14 .01 b 0+1 M .16 .20 C .08 .16 .06 .08 .07 .01", "two short ticks above the letter: a tone")}
 ABOUT = "Wancho letters stand on the line and look handwritten. A dot inside or beside a letter makes another letter. Four tones are marks above the letter."
 alphabet(globals(), FORMS, words=NOTES, marks=MARKS_, bold=0.72, arms=(0x1E2C6,))
 QA = dict(

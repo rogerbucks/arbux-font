@@ -72,54 +72,54 @@ All of these are **for review**:
 
 | Script | Characters | Check 2, Regular, per 1,000 at 12, 16, 40px (middle trusted font) | Known weak spots |
 |---|---|---|---|
-| Cherokee, 2026-12-25 | 172, both cases | reading: 0.6, 0.0, 1.1 (0.8, 0.3, 0.0) | ExtraBold: hooks close up in 23 forms, nearly all small letters |
+| Cherokee, 2026-12-25 | 172, both cases | reading: 0.6, 0.0, 1.1 (0.8, 0.3, 0.0) | None found |
 | Lisu, 2026-12-25 | 49 | matching: 16, 41, 24 (61, 61, 61) | None found. Many letters are Latin capitals turned round |
-| Osage, 2026-12-25 | 72, both cases | matching: 28, 28, 0 (one font) | ExtraBold: 3 small letters close up. The accents that Osage puts over vowels are not in the preview yet |
-| Deseret, 2026-12-25 | 80, both cases | matching: 163, 175, 150 (388, 425, 400) | ExtraBold: the bar inside 𐐧 touches its ring |
-| Shavian, 2026-12-25 | 48 | matching: 0, 0, 0 (one font) | ExtraBold: 𐑸 and 𐑹 close up |
-| Ol Chiki, 2026-12-25 | 48 | matching: 0, 0, 0 (0, 0, 0) | ExtraBold: 8 letters close up, ᱫ most |
-| Tifinagh, 2026-12-25 | 59, with the Tuareg letters | matching: 295, 277, 281 (402, 384, 393) | ExtraBold: the two rings of ⵓ touch. The joined pairs of Tuareg writing are not in the preview yet |
+| Osage, 2026-12-25 | 72, both cases | matching: 28, 28, 0 (one font) | The accents that Osage puts over vowels are not in the preview yet |
+| Deseret, 2026-12-25 | 80, both cases | matching: 175, 188, 162 (388, 425, 400) | None found |
+| Shavian, 2026-12-25 | 48 | matching: 0, 0, 0 (one font) | None found |
+| Ol Chiki, 2026-12-25 | 48 | matching: 0, 0, 0 (0, 0, 0) | None found |
+| Tifinagh, 2026-12-25 | 59, with the Tuareg letters | matching: 235, 196, 201 (402, 384, 393) | The joined pairs of Tuareg writing are not in the preview yet |
 | Osmanya, 2026-12-25 | 40 | matching: 125, 75, 100 (150, 138, 125) | ExtraBold: 𐒁, 𐒋 and 𐒎 are dense |
-| Sora Sompeng, 2026-12-25 | 35 | matching: 29, 29, 29 (one font) | ExtraBold: small rings close up in 5 letters. 𑃶 and 𑃹 look alike |
-| Mro, 2026-12-25 | 43 | matching: 24, 24, 24 (0, 0, 0) | 𖩀 is matched with 𖩉. ExtraBold: 𖩞 closes up |
-| Wancho, 2026-12-25 | 59, with four tones | matching: 18, 18, 18 (one font) | ExtraBold: 5 forms differ from the description. Letters that differ only by a dot are close at small sizes |
+| Sora Sompeng, 2026-12-25 | 35 | matching: 57, 29, 29 (one font) | 𑃶 and 𑃹 look alike |
+| Mro, 2026-12-25 | 43 | matching: 24, 24, 24 (0, 0, 0) | 𖩀 is matched with 𖩉 |
+| Wancho, 2026-12-25 | 59, with four tones | matching: 18, 18, 18 (one font) | Letters that differ only by a dot are close at small sizes |
 | Toto, 2026-12-25 | 31, with the rising tone | matching: 33, 33, 33 (one font) | None found |
-| Bassa Vah, 2026-12-25 | 36, with five tones | matching: 0, 0, 0 (0, 0, 0) | ExtraBold: some tone marks touch the vowel they stand in (𖫨, 𖫫, 𖫭) |
-| Nag Mundari, 2026-12-25 | 42, with four marks | matching: 0, 0, 0 (one font) | ExtraBold: 1 form closes up |
+| Bassa Vah, 2026-12-25 | 36, with five tones | matching: 0, 0, 0 (0, 0, 0) | None found |
+| Nag Mundari, 2026-12-25 | 42, with four marks | matching: 0, 0, 0 (one font) | None found |
 | Elbasan, 2026-12-25 | 40 | matching: 0, 0, 0 (0, 0, 0) | None found. Historic script, so scholars rather than native readers |
-| Warang Citi, 2026-12-25 | 84, both cases | matching: 0, 12, 0 (0, 0, 0) | The sacred sign om is simpler than in print. ExtraBold: 6 forms close up |
-| Sunuwar, 2026-12-25 | 44 | matching: 0, 0, 0 (one font) | ExtraBold: 1 form closes up |
+| Warang Citi, 2026-12-25 | 84, both cases | matching: 0, 12, 0 (0, 0, 0) | The sacred sign om is simpler than in print |
+| Sunuwar, 2026-12-25 | 44 | matching: 0, 0, 0 (one font) | None found |
 | Pau Cin Hau, 2026-12-25 | 57, with 20 tone signs | matching: 0, 0, 0 (0, 0, 0) | None found |
-| Vai, 2026-12-25 | 300 signs | reading by letter shape: 3, 3, 0 (0, 0, 0) | ꔢ and the question mark ꘏ close up in tiny text. ExtraBold: 35 of the densest signs lose a gap or a ring |
+| Vai, 2026-12-25 | 300 signs | reading by letter shape: 3, 3, 0 (0, 0, 0) | Dense: ExtraBold keeps every gap by taking on less weight in about 30 signs |
 | Thaana, 2026-12-25 | 50, with 11 vowel signs | matching: 423, 449, 474 (756, 782, 808) | Trusted fonts slant and shape the letters so differently that matching says little: a reader's view matters most here |
 | N'Ko, 2026-12-25 | 62, with 10 signs | matching: 39, 10, 10 (29, 19, 19) | Letters join along the line. The tone signs are narrower than in print, so that they stay apart over ߊ |
-| Adlam, 2026-12-25 | 88, both cases, with 7 signs | matching: 0, 0, 0 (0, 0, 0) | Letters join along the line. ExtraBold: 14 dense forms close a gap |
-| Hanifi Rohingya, 2026-12-25 | 50, with 4 signs | matching: 22, 22, 22 (0, 0, 0) | Letters join along the line. Zoomed in, the foot of some joined letters shows a dent of a few thousandths of an em. ExtraBold: 𐴡 shows a second ring |
-| New Tai Lue, 2026-12-26 | 83 | matching: 349, 337, 331 (458, 476, 500) | The two trusted fonts draw the letters differently, so matching says little. The tails of ᦄ and ᦗ close to a small ring at some weights. ExtraBold: 6 forms close up |
-| Tai Viet, 2026-12-26 | 72, with 9 signs | matching: 0, 0, 16 (0, 0, 0) | The small letters inside the opening sign ꫞ touch in bold. ꪈ closes one small loop |
+| Adlam, 2026-12-25 | 88, both cases, with 7 signs | matching: 0, 0, 0 (0, 0, 0) | Letters join along the line |
+| Hanifi Rohingya, 2026-12-25 | 50, with 4 signs | matching: 22, 22, 22 (0, 0, 0) | Letters join along the line. Zoomed in, the foot of some joined letters shows a dent of a few thousandths of an em |
+| New Tai Lue, 2026-12-26 | 83 | matching: 325, 313, 307 (458, 476, 500) | The two trusted fonts draw the letters differently, so matching says little |
+| Tai Viet, 2026-12-26 | 72, with 9 signs | matching: 0, 0, 16 (0, 0, 0) | The opening sign ꫞ is a small picture with 13 pieces, crowded below 16px |
 | Sundanese, 2026-12-26 | 72, with 16 signs | matching: 18, 0, 0 (0, 0, 0) | ExtraBold: ᮅ looks close to the digit ᮳, and ᳂ to ᳁, at small sizes |
-| Limbu, 2026-12-26 | 68, with 24 signs | matching: 0, 0, 0 (0, 0, 0) | The upper sign of ᤥ and ᤦ sits at a fixed place, so over narrow letters it is not quite in the middle. ExtraBold: ᤗ shows a small ring |
-| Meetei Mayek, 2026-12-26 | 79, with 17 signs | matching: 0, 0, 0 (0, 0, 0) | Check 3: the dot of the opening sign ꫲ joins the bowl under it in one size. ExtraBold: ten forms close up, seven of them digits with curls |
-| Lepcha, 2026-12-26 | 74, with 22 signs | matching: 0, 0, 0 (0, 0, 0) | ExtraBold: ᰢ shows a small third ring |
-| Cham, 2026-12-26 | 83, with 19 signs | matching: 38, 38, 30 (30, 30, 30) | Two digits have the shape of a letter in every font. Check 3: five letters with small rings (ꨀ ꨅ ꨠ ꨡ ꨥ) close one gap more than Noto. ExtraBold: twelve dense forms close up. Signs below stand under the hook at the end of a letter, further to the right on letters with a tail |
-| Mandaic, 2026-12-26 | 29, with 3 signs; the letters join | matching: 38, 38, 38 (0, 0, 0) | Check 3: the double ring ࡞ has a thicker stroke than Noto's |
-| Batak, 2026-12-26 | 56, with 14 signs | matching: 12, 12, 12 (12, 12, 12) | Check 3: the bar of ᯊ is cut off in the comparison picture because it stands so high; ᯼ joins two of its gaps |
+| Limbu, 2026-12-26 | 68, with 24 signs | matching: 0, 0, 0 (0, 0, 0) | The upper sign of ᤥ and ᤦ sits at a fixed place, so over narrow letters it is not quite in the middle |
+| Meetei Mayek, 2026-12-26 | 79, with 17 signs | matching: 0, 0, 0 (0, 0, 0) | None found |
+| Lepcha, 2026-12-26 | 74, with 22 signs | matching: 0, 0, 0 (0, 0, 0) | None found |
+| Cham, 2026-12-26 | 83, with 19 signs | matching: 0, 0, 0 (30, 30, 30) | Two digits have the shape of a letter in every font. Signs below stand under the hook at the end of a letter, further to the right on letters with a tail |
+| Mandaic, 2026-12-26 | 29, with 3 signs; the letters join | matching: 0, 0, 0 (0, 0, 0) | None found |
+| Batak, 2026-12-26 | 56, with 14 signs | matching: 12, 12, 12 (12, 12, 12) | None found |
 | Yezidi, 2026-12-26 | 47, with 2 signs | matching: 122, 44, 67 (0, 0, 0), **not passed** | The only font to compare with is drawn with a broad pen, ours has an even stroke. The letters it names differ from their neighbour by one dot or bar (𐺝 𐺞, 𐺣 𐺚). Check 3 finds the right letter for all 45. A native reader should look at these first |
-| Tangsa, 2026-12-26 | 89 | matching: 0, 0, 0 (one font) | ExtraBold: 15 dense forms gain or lose a small ring. 𖪎, 𖪞 and 𖪼 close a curl that Noto leaves open |
-| Pahawh Hmong, 2026-12-26 | 127, with 7 signs | matching: 0, 0, 0 (0, 0, 0) | Check 3 misses by one letter, **not passed**: the clan signs 𖭽 and 𖮋 differ only by a small triangle, and ours come out equally close. ExtraBold: 18 dense forms close up |
+| Tangsa, 2026-12-26 | 89 | matching: 0, 0, 0 (one font) | None found |
+| Pahawh Hmong, 2026-12-26 | 127, with 7 signs | matching: 0, 0, 0 (0, 0, 0) | The clan signs 𖭽 and 𖮋 differ only by a small triangle |
 | Nyiakeng Puachue Hmong, 2026-12-26 | 71, with 7 signs | matching: 16, 0, 0 (0, 0, 0) | ExtraBold: nine curls close up |
 | Syloti Nagri, 2026-12-26 | 45, with 9 signs | matching: 0, 28, 0 (0, 0, 0) | Letters hang from a line that joins them, as in Bengali. No joined letters (conjuncts) are drawn: the joining sign shows above, as the published font does for all but a few pairs |
-| Saurashtra, 2026-12-26 | 82, with 20 signs | matching: 0, 0, 0 (0, 0, 0) | ExtraBold: 29 of the 82 forms, dense and full of small rings, gain or lose one. A second vertical bar touches a vowel sign only in text that never occurs |
-| Gunjala Gondi, 2026-12-26 | 63, with 12 signs | matching: 0, 0, 0 (0, 0, 0) | Check 3 misses by two letters, **not passed**: 𑵧 and 𑵪 come out as close to 𑵨 and 𑵫, which differ by one more curl. In a joined pair the first letter loses the top of its right stem. ExtraBold: 14 forms gain or lose a small ring |
+| Saurashtra, 2026-12-26 | 82, with 20 signs | matching: 0, 0, 0 (0, 0, 0) | A second vertical bar touches a vowel sign only in text that never occurs |
+| Gunjala Gondi, 2026-12-26 | 63, with 12 signs | matching: 0, 0, 0 (0, 0, 0) | In a joined pair the first letter loses the top of its right stem |
 | Masaram Gondi, 2026-12-26 | 75, with 17 signs | matching: 0, 18, 0 (0, 0, 0) | Vowel signs stand on the bar of the letter. In a joined pair the first letter loses that bar |
-| Chakma, 2026-12-26 | 71, with 19 signs | matching: 10, 10, 10 (0, 0, 0) | 𑅇 is close to 𑄝 in small text; they differ by one bar. In a joined pair the second letter stands small below; ya, ra and wa have forms of their own there |
-| Todhri, 2026-12-26 | 52 | matching: 39, 58, 39 (one font, a serif) | 𐗉 and 𐗤 are a stem and a ring with a dot above, which the matching test mixes up with the same letters without the dot. Only one design to compare with, and it has thick and thin strokes. ExtraBold: six forms close a small ring |
-| Medefaidrin, 2026-12-25 | 91, with 32 capital and small letters and 20 digits | matching: 0, 0, 0 (0, 0, 0) | Only one design to compare with, so ours follows its skeleton closely. ExtraBold: ten dense letters gain or lose a small ring, and the digit sixteen or the exclamation mark sits a little close to a comma or capital |
-| Tai Le, 2026-12-25 | 35 | matching: 0, 0, 0 (0, 0, 0) | ExtraBold: the bar and curve of ᥧ touch |
+| Chakma, 2026-12-26 | 71, with 19 signs | matching: 0, 0, 0 (0, 0, 0) | 𑅇 is close to 𑄝 in small text; they differ by one bar. In a joined pair the second letter stands small below; ya, ra and wa have forms of their own there |
+| Todhri, 2026-12-26 | 52 | matching: 0, 19, 0 (one font, a serif) | 𐗉 and 𐗤 are a stem and a ring with a dot above, which the matching test mixes up with the same letters without the dot. Only one design to compare with, and it has thick and thin strokes |
+| Medefaidrin, 2026-12-25 | 91, with 32 capital and small letters and 20 digits | matching: 0, 0, 0 (0, 0, 0) | Only one design to compare with, so ours follows its skeleton closely |
+| Tai Le, 2026-12-25 | 35 | matching: 0, 0, 0 (0, 0, 0) | None found |
 | Kayah Li, 2026-12-25 | 47, and the full stop | matching: 0, 0, 0 (0, 0, 0) | Check 4: tone signs under a letter with a tail pass the line. The tones only follow vowels, which have no tail. ExtraBold: ꤍ looks like ꤀ |
 | Rejang, 2026-12-25 | 37 | matching: 21, 21, 21 (42, 42, 42) | Check 4: in ExtraBold tiny text the signs at the upper left touch ꤶ, ꤸ, ꤽ and ꥁ. The two trusted fonts draw ꤽ differently; ours follows the newer one |
-| Buginese, 2026-12-25 | 30 | matching: 0, 0, 0 (0, 0, 0) | ExtraBold: the two halves of ᨌ touch |
-| Tagalog (Baybayin), 2026-12-25 | 23, and 2 punctuation marks | matching: 48, 48, 48 (95, 95, 95) | The two newest letters, ᜍ and ᜟ, are hard to compare: few fonts have them |
+| Buginese, 2026-12-25 | 30 | matching: 0, 0, 0 (0, 0, 0) | None found |
+| Tagalog (Baybayin), 2026-12-25 | 23, and 2 punctuation marks | matching: 0, 0, 0 (95, 95, 95) | The two newest letters, ᜍ and ᜟ, are hard to compare: few fonts have them |
 | Hanunoo, 2026-12-25 | 21, and 2 punctuation marks | matching: 0, 0, 0 (0, 0, 0) | The sign that takes the vowel away stands after its letter; in print it reaches under it |
 | Buhid, 2026-12-25 | 20 | matching: 0, 0, 0 (0, 0, 0) | None found |
 | Tagbanwa, 2026-12-25 | 18 | matching: 0, 0, 0 (0, 0, 0) | None found |
@@ -130,6 +130,19 @@ The zoom check came with Thai. Run on the earlier scripts (2026-12-25) it marked
 the ring of middle م and the slanting stroke of ج ح خ in Arabic (its S-bend had been flattened), the bar of ㅋ in Korean, and tails and joints in the rest.
 What is left are corners in bold and joints of two strokes, looked at and listed with a reason in `ACCEPTED` in each script's module. The Hebrew page that
 readers are testing still shows the first version.
+
+## The bold round
+On 2026-12-26 the checks still marked about 600 forms in 58 of the scripts above, nearly all in ExtraBold: a loose end ran into its neighbour and closed a gap, or two
+pieces ran together. What changed:
+- **About 360 letters redrawn.** `e` and `b` in `tools/alphabet.py` pull a loose end back, only in bold where that is enough. The densest letters take on less weight, or got more room.
+- **Two wrong shapes put right:** New Tai Lue ᦄ had its lower curl the wrong way round, and Balinese ᬽ lacked the loop above.
+- **Sinhala's old numbers** 8, 10, 30, 50, 70, 100 and 1,000 keep their gaps, and so does ඹ in bold.
+- **Bassa Vah's tone marks** are thinner, as in print, so they no longer touch their vowel.
+- **Description files** of ten scripts were wrong where the published font misleads: it fills in a loop, or shows a dotted circle. `CORRECTIONS` in each module gives the reason.
+- **Check 3** cut off the tops of tall letters in six scripts. They get more room (`pad`), which also tells 𖭽 from 𖮋 and 𑵧 from 𑵨.
+
+Only Yezidi's reading test is still on the list of known misses. When a check passes, look as well: pulling back an end that stands on another stroke breaks the
+letter, and the count of rings can still be right.
 
 When readers approve a script, it joins the main fonts with a row in `GROUPS` in `tools/webfonts.py`, limits in `PART_LIMIT_KB` in
 `tools/qa_optimise.py` and a block in `tools/make_test_page.py`. Its marks go in its own web file. These scripts have no italic: list

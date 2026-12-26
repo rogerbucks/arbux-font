@@ -55,7 +55,7 @@ FORMS, NOTES = table("""
 7F8 / G M .06 .06 L .47 .06 D .27 .60 / a bar on the line with a dot above it: the comma
 7F9 / G M .07 .79 L .47 .79 D .27 .42 D .27 .06 / a bar with two dots below it, one under the other: the exclamation mark
 7FA / G M .17 .06 L .52 .06 J .17 .06 .52 .06 / a bar on the line that makes a join longer
-7FE / G M .40 1.14 v .23 1.34 h .06 1.14 L .06 .78 L .80 .78 L .80 1.14 C .80 1.29 .74 1.39 .60 1.39 C .49 1.39 .40 1.32 .40 1.14 L .40 .06 M .24 .38 L .56 .38 / two arches on a bar, on a stem that is crossed lower down
+7FE / G M .40 1.10 v .23 1.27 h .06 1.10 L .06 .78 L .80 .78 L .80 1.10 C .80 1.22 .74 1.30 .60 1.30 C .49 1.30 .40 1.24 .40 1.10 L .40 .06 M .24 .38 L .56 .38 / two arches on a bar, on a stem that is crossed lower down
 7FF / G M .13 1.00 L .13 .06 L .34 .06 h .58 .30 v .34 .55 L .13 .55 M .01 .79 L .38 .79 / like Latin b with a bar across its stem
 """)
 MARKS_ = {

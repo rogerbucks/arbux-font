@@ -14,6 +14,7 @@ stroke. x is 0 at the left edge, in units of K.q (about 0.88 of the height).
     O x y rx ry      a ring
     F x y x y ...    a solid shape with straight sides, whose edge is these points
     D x y [r]        a dot (r: size against the normal dot)
+    e n, b n         the stroke just drawn stops n short of its end (e) or starts n late (b), in letter heights: e 0+2 only gives way in bold, where a loose end would run into its neighbour
     =NAME x y [s]    a letter of Arbux Sans, moved by x, y and scaled by s sideways
     ~NAME |NAME ^NAME   the same letter turned half round, mirrored left to right, or flipped upside down
     J x y x y        where the next letter joins at the left and the letter before at the right: a bar runs from here to the edge (joining scripts)
@@ -100,9 +101,34 @@ def smooth(pts, first=None, last=None):
     return out
 
 
+def shorten(path, late, early):
+    """The same path, starting `late` units further on and ending `early` units sooner. Only its first and last piece change, so every weight keeps the same pieces."""
+    part = lambda a, b, t: tuple(p + (q - p) * t for p, q in zip(a, b)); rows = [(v, [(q.x(), q.y()) for q in pts]) for v, pts in path]; out = skia.Path()
+
+    def split(p, t):                                       # de Casteljau: the piece before t and the piece after it
+        left, right = [p[0]], [p[-1]]
+        while len(p) > 1:
+            p = [part(a, b, t) for a, b in zip(p, p[1:])]; left.append(p[0]); right.append(p[-1])
+        return left, right[::-1]
+
+    def at(p, far):                                        # where on the piece its length reaches `far`, at most 0.8 of the way
+        q = [split(p, i / 100)[0][-1] for i in range(101)]; run = np.cumsum([0] + [abs(complex(*b) - complex(*a)) for a, b in zip(q, q[1:])]); return min(0.8, float(np.interp(far, run, np.linspace(0, 1, 101))))
+    draws = [i for i, (v, _) in enumerate(rows) if v in (skia.Path.kLine_Verb, skia.Path.kQuad_Verb, skia.Path.kCubic_Verb)]
+    if late > 0:
+        i = draws[0]; rows[i] = (rows[i][0], split(rows[i][1], at(rows[i][1], late))[1]); rows[0] = (rows[0][0], [rows[i][1][0]])
+    if early > 0:
+        i = draws[-1]; rows[i] = (rows[i][0], split(rows[i][1][::-1], at(rows[i][1][::-1], early))[1][::-1])
+    for v, q in rows:
+        if v == skia.Path.kMove_Verb: out.moveTo(*q[0])
+        elif v == skia.Path.kLine_Verb: out.lineTo(*q[1])
+        elif v == skia.Path.kQuad_Verb: out.quadTo(*q[1], *q[2])
+        elif v == skia.Path.kCubic_Verb: out.cubicTo(*q[1], *q[2], *q[3])
+    return out
+
+
 def draw(k, text, ease=1.0):
     """The strokes of a letter written in the commands above. ease: the share of the bold weight kept by every letter."""
-    out, s, share, way = [], None, 1.0, None; toks = re.findall(r"[=~|^][A-Za-z]+|[A-Za-z]|-?[\d.]+(?:[+-][\d.]+(?=\s|$))?", text); i = 0; cur = (0, 0); n = 0
+    out, s, share, way = [], None, 1.0, None; toks = re.findall(r"[=~|^][A-Za-z]+|[A-Za-z]|-?[\d.]+(?:[+-][\d.]+(?=\s|$))?", text); i = 0; cur = (0, 0); n = 0; cuts = []
 
     def take(c):
         nonlocal i
@@ -147,6 +173,8 @@ def draw(k, text, ease=1.0):
             v = take(6); s.C(*at(*v[:2]), *at(*v[2:4]), *at(*v[4:])); cur = (v[4], v[5])
         elif cmd == "Z":
             s.p.close()
+        elif cmd in "be":
+            v, = take(1); cuts.append((s, cmd, max(0, v) * k.h))
         elif cmd == "O":
             x, y, rx, ry = take(4); o = ring(k.x(x), k.y(y), rx * k.q, ry * k.h, k.P.n); lean = getattr(k, "lean", 0) * k.q / k.h
             if lean:
@@ -162,6 +190,8 @@ def draw(k, text, ease=1.0):
             x, y = take(2) if more() else (0, 0); sx = take(1)[0] if more() else 1; out += latin(k.P, k, cmd, x, y, sx)
         else:
             raise ValueError(f"{cmd} in {text}")
+    for s, end, far in cuts:
+        s.p = shorten(s.p, far * (end == "b"), far * (end == "e"))
     share *= ease
     if share < 1:
         for s in out:

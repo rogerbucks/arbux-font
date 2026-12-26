@@ -6,9 +6,10 @@ tools/qa_describe.py checks a font against this file.
 HOW TO READ IT
 Balinese letters are round bowls and arches as tall as capitals, and many begin with a small hook at the upper left. Vowel signs stand above, below, before or after the letter. Not listed, because no published font has them yet: U+1B4E and U+1B4F, a comma and a full stop turned upside down, and U+1B7F, a short panti. Their shapes are a guess from their names.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
-"?" after a loop means it is optional: styles differ. A slash means either is right.
+"any" means styles differ too much to say. "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
 Measured on one font only, because hardly any font has them: U+1B7D U+1B7E
+Corrected by hand, because measuring gives a wrong answer there (reasons: CORRECTIONS in tools/script_balinese.py): U+1B3C U+1B3D U+1B40 U+1B41
 
 CHARACTERS
 code | character | where | loops | height | below | parts | description
@@ -72,12 +73,12 @@ U+1B38 | ◌ᬸ | below | 1 | small | yes | 1 | the vowel sign u: the letter's l
 U+1B39 | ◌ᬹ | below | 0 | small | yes | 1 | the vowel sign uu: a wave that falls below the letter
 U+1B3A | ◌ᬺ | below | 0 | small | yes | 1 | the vowel sign r: a large bowl below the letter with a small stroke inside
 U+1B3B | ᬻ | letter | none | normal | yes | 2/18 | the vowel sign long r: a large bowl below the letter with a small stroke inside, and a large bow after it
-U+1B3C | ◌ᬼ | below | 0 | small | yes | 2/19 | the vowel sign l: a double hook below the letter, and with it the flat loop of the vowel eu above
-U+1B3D | ᬽ | letter | none | tall | yes | 3/20 | the vowel sign long l: a double hook below the letter, and a large bow after it
+U+1B3C | ◌ᬼ | above and below | 0 | small | yes | 2 | the vowel sign l: a double hook below the letter, and with it the flat loop of the vowel eu above
+U+1B3D | ᬽ | letter | none | tall | yes | 3 | the vowel sign long l: a double hook below the letter, and a large bow after it
 U+1B3E | ᬾ | letter | none | normal | yes | 1 | the vowel sign e: a small hook and an arch whose stroke runs far below the line; it is drawn before its letter
 U+1B3F | ᬿ | letter | none | tall | yes | 2 | the vowel sign ai: a small hook and an arch whose stroke runs far below the line, with a small wave above; it is drawn before its letter
-U+1B40 | ᭀ | letter | none | normal | yes | 18 | the vowel sign o: a small hook and an arch that runs far below the line, before the letter, and a large bow after it
-U+1B41 | ᭁ | letter | none | tall | yes | 19 | the vowel sign au: a small hook and an arch that runs far below the line with a small wave above, before the letter, and a large bow after it
+U+1B40 | ᭀ | letter | none | normal | yes | 2 | the vowel sign o: a small hook and an arch that runs far below the line, before the letter, and a large bow after it
+U+1B41 | ᭁ | letter | none | tall | yes | 3 | the vowel sign au: a small hook and an arch that runs far below the line with a small wave above, before the letter, and a large bow after it
 U+1B42 | ◌ᭂ | above | 0 | small | no | 1/2 | the vowel sign eu: a flat loop above with a small hook at its left foot
 U+1B43 | ᭃ | letter | none | tall | no | 2/3 | the vowel sign long eu: a flat loop with a hook above the letter, and a large bow after it
 U+1B44 | ᭄ | letter | none | tall | yes | 1 | the sign that takes the vowel away: an arch above the letter whose stroke runs far below the line at the right

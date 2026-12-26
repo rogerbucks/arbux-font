@@ -1,2 +1,0 @@
-# Sora Sompeng: checks not passed yet. check | most misses allowed | reason
-description | 7 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. Regular 2: 𑃑 𑃘; ExtraBold 5: 𑃑 𑃘 𑃝 𑃠 𑃡

@@ -1,2 +1,0 @@
-# New Tai Lue: checks not passed yet. check | most misses allowed | reason
-description | 8 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. Regular 2: ᦄ ᦗ; ExtraBold 6: ᦁ ᦄ ᦗ ᦚ ᦜ

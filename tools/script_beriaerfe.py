@@ -14,13 +14,13 @@ FORMS, NOTES = table("""
 16EA4 / G M .79 .94 L .79 -.15 L .58 -.15 C .23 -.15 .06 .00 .06 .40 C .06 .79 .23 .94 .58 .94 Z D .45 .40 / like D in a mirror, with a dot inside
 16EA5 / G M .02 -.03 C .53 .14 .96 .36 .96 .65 C .96 .86 .75 .97 .51 .97 C .26 .97 .06 .86 .06 .65 C .06 .36 .50 .14 1.02 -.03 M .51 .17 L .51 -.20 / a big loop that crosses below, with a short stem
 16EA6 / G M .05 -.20 L .05 .94 L .81 .94 L .81 -.20 / two stems joined at the top
-16EA7 / G M .33 .98 C .15 .93 .06 .75 .06 .53 C .06 .32 .17 .18 .32 .18 C .59 .18 .80 .50 .89 .85 M .89 1.00 L .89 -.16 M .70 .13 L 1.07 .13 M .64 -.16 L 1.13 -.16 / a cup that swings up to a stem with a crossbar and a foot
+16EA7 / G M .33 .98 C .15 .93 .06 .75 .06 .53 C .06 .32 .17 .18 .32 .18 C .59 .18 .80 .50 .89 .85 M .89 1.00 L .89 -.16 M .70 .13 L 1.07 .13 b 0+1 M .64 -.16 L 1.13 -.16 / a cup that swings up to a stem with a crossbar and a foot
 16EA8 / G M .03 -.21 C .31 .05 .49 .42 .49 .74 C .49 .88 .43 .96 .32 .96 C .21 .96 .15 .88 .15 .75 C .15 .42 .56 .02 .92 -.16 L .92 .95 L 1.17 .95 / a tall loop, then a stem with a short bar to the right at the top
 16EA9 / G M .24 .95 L .74 .95 M .49 .95 L .49 .43 C .75 .43 .90 .31 .90 .13 C .90 -.06 .75 -.18 .51 -.18 C .26 -.18 .09 -.06 .05 .14 / a stem with a bar at the top over a big hook to the left
 16EAA / G M .11 .95 L .47 .95 M .29 .95 L .29 -.16 M -.00 -.16 L .59 -.16 / a stem with a short bar at the top and a longer one at the foot
 16EAB / G M 1.00 .97 C .42 .78 .17 .40 .05 -.21 M .66 .80 L .96 .28 / a big bow with a short branch
 16EAC / G M .22 .95 L .74 .95 M .47 .95 L .47 -.18 O .47 .13 .42 .32 / a wide ring at the foot of a stem with a bar at the top
-16EAD / G M .05 -.00 L .05 .95 L .24 .95 C .40 .95 .49 .88 .49 .77 C .49 .64 .40 .57 .24 .57 L .05 .57 M .24 .57 C .55 .57 .74 .45 .74 .24 C .74 .04 .56 -.16 .31 -.16 M .21 -.16 L .78 -.16 / like B, open at the foot, with a bar below
+16EAD / G W 0.9 M .05 -.00 L .05 .95 L .24 .95 C .40 .95 .49 .88 .49 .77 C .49 .64 .40 .57 .24 .57 L .05 .57 M .24 .57 C .55 .57 .74 .45 .74 .24 C .74 .04 .56 -.16 .31 -.16 M .21 -.16 L .78 -.16 / like B, open at the foot, with a bar below
 16EAE / G M .30 -.16 L .05 -.16 L .43 .95 L .81 -.16 L 1.06 -.16 M .43 .95 L .90 .95 / a tall peak with feet to the right and a bar to the right at the top
 16EAF / G M -.00 -.16 L .25 -.16 L .64 .79 L 1.03 -.16 L .78 -.16 M .28 .87 L 1.01 .87 M .64 1.02 L .64 .76 / a tall peak with two feet to the left and a cross at the top
 16EB0 / G M .05 .98 L .57 -.16 L 1.08 .98 M .57 1.00 L .57 .57 M .28 .52 C .47 .58 .67 .58 .86 .52 M .32 -.16 L .82 -.16 / like V on a bar, with a curved bar and a short stem inside

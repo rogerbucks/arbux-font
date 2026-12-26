@@ -17,17 +17,17 @@ Earlier smaller scripts are listed in `docs/overseas-scripts.md`.
 | Script | Characters | Check 2, Regular, per 1,000 at 12, 16, 40px | Known weak spots |
 |---|---|---|---|
 | Vithkuqi, 2026-12-26 | 70, both cases | matching: 57, 29, 14 | 𐖡 is sometimes matched with 𐕺 and 𐕱 with 𐖀, near pairs in the script. Capitals and small letters of a few pairs differ only in size |
-| Garay, 2026-12-26 | 69, both cases, with 5 signs | matching: 0, 0, 0 | 10 of 64 letters differ in parts or closed spaces from the published font |
+| Garay, 2026-12-26 | 69, both cases, with 5 signs | matching: 0, 0, 0 | None found |
 | Kirat Rai, 2026-12-26 | 58 | matching: 0, 0, 0 | The vowels 𖵨, 𖵩 and 𖵪 are shown as two or three signs in a row, as Unicode defines them, so checks 2 and 3 look at those signs instead |
 | Ol Onal, 2026-12-26 | 44, with 2 signs | matching: 0, 24, 0 | Many letters have strokes inside a bowl: in ExtraBold these come close to the bowl |
-| Tolong Siki, 2026-12-26 | 54 | matching: 37, 19, 19 | The digit one and the sign 𑷚 look the same, as in the published font |
+| Tolong Siki, 2026-12-26 | 54 | matching: 18, 0, 0 | The digit one and the sign 𑷚 look the same, as in the published font |
 | Beria Erfe, 2026-12-26 | 50, both cases | matching: 0, 0, 0 | Capitals run a little below the line, as in the published font |
 | Gurung Khema, 2026-12-26 | 58, with 15 signs | matching: 25, 25, 0 | Several letters in ExtraBold are close to a neighbour in the script. The signs for u, o and au stack two lines over the headline, as Unicode defines them, and rise high |
-| Tai Yo, 2026-12-26 | 55, with 5 signs | matching: 0, 0, 0 | Written from left to right here; people write it from top to bottom, which is not built. Even strokes in place of the brush strokes of the published font. 𞛬 closes its small hook in ExtraBold |
+| Tai Yo, 2026-12-26 | 55, with 5 signs | matching: 0, 0, 0 | Written from left to right here; people write it from top to bottom, which is not built. Even strokes in place of the brush strokes of the published font |
 | Newa, 2026-12-26 | 97, with signs | matching: 0, 0, 0 | In a joined pair the second letter stands small below the first; Noto squeezes both into one line instead. Ra before a letter is a hook above. The six breathy letters keep the joining sign, as in Noto. Small letters are dense in ExtraBold |
 | Javanese, 2026-12-26 | 91, and 47 consonants for below another one | matching: 0, 0, 0 | Several digits look the same as a letter in the script itself (꧑ and ꦒ, ꧒ and ꦊ, ꧙ and ꦪ). A letter below ꦐ, ꦘ, ꦡ or ꦛ stands a little to the right of its middle |
-| Balinese, 2026-12-26 | 127, and 44 consonants for below another one | matching: 290, 274, 290, with little to learn from it: the two published fonts score 484 on one another | ᭎, ᭏ and ᭿ were drawn from their names alone. Gaps close in seven ExtraBold letters |
+| Balinese, 2026-12-26 | 127, and 44 consonants for below another one | matching: 258, 241, 263, with little to learn from it: the two published fonts score 484 on one another | ᭎, ᭏ and ᭿ were drawn from their names alone |
 | Tai Tham, 2026-12-26 | 127, with signs and consonants below | matching: 0, 0, 0 | Tall stacks can leave the line's space. Small letters below another one are dense in ExtraBold |
-| Syriac, 2026-12-26 | 88, with 28 signs | matching: 10, 31, 10 (published fonts 21) | Eastern and western forms are not separate styles yet. The eleven letters for Malayalam have estimated proportions, and no published font to compare with was found. The mark ܏ is left out of checks 2 and 3: programs stretch it over a word |
+| Syriac, 2026-12-26 | 88, with 28 signs | matching: 31, 31, 31 (published fonts 21) | Eastern and western forms are not separate styles yet. The eleven letters for Malayalam have estimated proportions, and no published font to compare with was found. The mark ܏ is left out of checks 2 and 3: programs stretch it over a word |
 | Miao, 2026-12-26 | 149, with signs | matching: 0, 0, 0 | The small tone letters are easily taken for one another in ExtraBold at small sizes. Two vowels below a letter sit a little off its middle |
 | Mende Kikakui, 2026-12-26 | 213, with 7 signs | matching: 5, 0, 0 | 𞢨 is matched with 𞢹 at 12px. The digits 𞣇, 𞣊 and 𞣏 have the shape of a letter in the published fonts too |

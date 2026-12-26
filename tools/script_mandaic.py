@@ -30,7 +30,7 @@ FORMS, NOTES = table("""
 856 / G M .50 .62 C .31 .44 .13 .23 .13 .15 C .13 .06 .19 .06 .27 .06 L 1.38 .06 M 1.25 .62 C 1.08 .46 .88 .27 .88 .17 C .88 .06 .94 .06 1.04 .06 J 1.35 .06 1.38 .06 / two slanting strokes on one bar
 857 / G M .50 .62 C .31 .44 .13 .23 .13 .15 C .13 .06 .19 .06 .27 .06 L 1.15 .06 M .96 .62 C 1.12 .25 1.29 -.29 1.46 -.69 C 1.71 -.42 1.98 -.13 2.04 .06 L 1.73 .06 C 1.60 .06 1.58 .13 1.58 .19 C 1.58 .29 1.75 .46 1.94 .62 J 2.04 .06 2.04 .06 / a slanting stroke on a bar, joined to a deep v below the line and a second slanting stroke
 858 / G M .71 .63 C .42 .46 .13 .23 .13 .13 C .13 .06 .38 -.00 .71 -.00 C .38 -.16 .12 -.33 .12 -.47 C .12 -.56 .42 -.66 .71 -.73 J .71 .06 .71 .06 / like the digit 3 turned round, going below the line
-85E / G O .58 .33 .52 .52 O .58 .33 .23 .23 / a sign that divides text: a ring inside a ring
+85E / G W .3 O .43 .12 .37 .37 O .43 .12 .155 .155 / a sign that divides text: a ring inside a ring
 """)
 MARKS_ = {
     0x859: ("bot", "D -.17 -.1 D .17 -.1", "the sign for a foreign sound: two dots below"),
@@ -44,7 +44,7 @@ METRICS = (1010, -480)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [c for c in _l if c.isalpha()]; _words += " " + " ".join("".join(l + _m[(i * 3 + j) % len(_m)] for j, l in enumerate(_c[i:i + 3])) for i in range(0, 25, 2))
-QA = dict(
+QA = dict(pad=48,
     code="Mand", ocr=None, letters=[c for c in _l if c not in "ꥒᨙᨚ᜕᜴ߺᮂᮡᮦᮧ᮪ᤣᤤᤥᤦᤩᤫᤰᤱᤳᤴᤵᤶᤷᤸꯣꯤꯦꯧ꯬ꫫꫮꫯꫵᰤᰥᰦᰧᰨᰩᰪᰫᰴᰵꨯꨰꨳꨴꩍᯧᯪᯫᯬᯮ᯲᯳"], words=_words, ref="ࡃ", marks=_m, joined=False,
     trusted=["npm/noto-sans-mandaic", "noto/NotoSansMandaic-Regular.ttf"], pointed=_words, room=(-800, 1330))
 ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ࡌࡏࡗ", "where two strokes meet": "ࡕ"}      # looked at zoomed in (qa_zoom.py)

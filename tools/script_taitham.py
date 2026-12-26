@@ -119,7 +119,7 @@ MARKS_ = {
     0x1A62: ("top", "M -.26 .13 L .26 .36", "the vowel sign mai sat: a short bar above that rises to the right"),
     0x1A65: ("top", "W .7 M .14 .09 C .20 .15 .22 .20 .22 .28 C .22 .42 .14 .49 .00 .49 C -.13 .49 -.22 .40 -.22 .20 O -.11 .19 .11 .10", "the vowel sign i: a small arch above with a ring at its left end"),
     0x1A66: ("top", "M -.14 .07 C -.22 .12 -.25 .19 -.25 .28 C -.25 .39 -.17 .47 -.03 .47 C .11 .47 .18 .41 .18 .32 C .18 .25 .11 .22 .11 .17 C .11 .12 .17 .10 .27 .10", "the vowel sign ii: a small arch above whose right end waves outward"),
-    0x1A67: ("top", "W .6 M .14 .09 C .20 .15 .22 .20 .22 .28 C .22 .42 .14 .49 .00 .49 C -.13 .49 -.22 .40 -.22 .20 O -.12 .19 .10 .10 D .10 .32 .5", "the vowel sign ue: a small arch above with a ring at its left end and a dot inside"),
+    0x1A67: ("top", "W .35 M .14 .09 C .20 .15 .22 .20 .22 .28 C .22 .42 .14 .49 .00 .49 C -.13 .49 -.22 .40 -.22 .20 O -.12 .19 .10 .10 D .11 .33 .45-4", "the vowel sign ue: a small arch above with a ring at its left end and a dot inside"),
     0x1A68: ("top", "M -.21 .09 C -.26 .14 -.28 .18 -.28 .25 C -.28 .36 -.22 .43 -.11 .43 C .00 .43 .07 .36 .07 .25 C .07 .18 .04 .14 -.02 .09 M .05 .32 C .06 .39 .11 .43 .16 .43 C .25 .43 .28 .35 .28 .25 C .28 .18 .26 .14 .22 .09", "the vowel sign uue: two small joined arches above"),
     0x1A69: ("bot", "M -.13 -.13 L -.13 -.40 C -.13 -.61 -.03 -.71 .11 -.71 L .20 -.70", "the vowel sign u: a short stem below that hooks to the right"),
     0x1A6A: ("bot", "M -.19 -.13 L -.19 -.72 M .06 -.13 L .06 -.40 C .06 -.61 .16 -.71 .30 -.71 L .40 -.70", "the vowel sign uu: two short stems below, the right one hooked to the right"),

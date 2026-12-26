@@ -9,7 +9,7 @@ GALLERY = ("South Asia", None, None)
 FORMS, NOTES = table("""
 11DB0 / G M .34 .41 C .51 .41 .59 .49 .59 .67 C .59 .82 .50 .93 .32 .93 L .23 .93 L .23 .00 M .36 .41 L -.00 .41 / like P, with a bar that runs out to the left
 11DB1 / G W .85 M .36 .58 C .15 .52 .06 .63 .06 .76 C .06 .87 .13 .93 .21 .93 C .31 .93 .34 .87 .36 .78 L .48 .06 L .77 1.00 / like V, with a small ring at its upper left
-11DB2 / G W .7 M .03 .86 C .08 .93 .15 .94 .22 .94 C .32 .94 .37 .89 .37 .82 C .37 .70 .26 .62 .09 .57 C .31 .59 .45 .49 .45 .32 C .45 .16 .36 .06 .23 .06 C .12 .06 .05 .14 .05 .22 C .05 .35 .18 .44 .31 .52 L .67 .82 / like the digit 3 whose foot closes in a ring, with an arm to the upper right
+11DB2 / G W .45 M .03 .86 C .08 .93 .15 .94 .22 .94 C .32 .94 .37 .89 .37 .82 C .37 .72 .26 .65 .09 .59 C .31 .60 .45 .49 .45 .32 C .45 .16 .36 .06 .23 .06 C .12 .06 .05 .14 .05 .22 C .05 .35 .18 .44 .31 .52 L .68 .80 / like the digit 3 whose foot closes in a ring, with an arm to the upper right
 11DB3 / G M .03 .76 C .08 .89 .14 .93 .22 .93 C .37 .93 .45 .79 .45 .62 C .45 .36 .37 .06 .20 .06 C .10 .06 .05 .13 .05 .22 C .05 .41 .26 .63 .43 .76 L .72 .95 / like a ribbon: a hook that crosses itself in a tall loop, with an arm to the upper right
 11DB4 / G M .03 .77 C .05 .89 .13 .95 .21 .95 C .34 .95 .40 .87 .40 .76 L .40 .00 / a stem with a hook to the left at the top
 11DB5 / G M -.00 .93 L .62 .93 L .62 .00 M .25 .93 L .25 .00 / two stems under one bar, like the Greek letter pi
@@ -50,7 +50,7 @@ FORMS, NOTES = table("""
 11DD8 / G W .7 M .13 .97 C .04 .75 .07 .55 .26 .55 C .43 .55 .50 .73 .47 .97 C .45 .70 .55 .52 .72 .52 C .89 .52 1.04 .64 1.04 .79 C 1.04 .89 .97 .94 .88 .94 C .78 .94 .72 .86 .72 .75 C .72 .59 1.05 .46 1.05 .27 C 1.05 .14 .93 .06 .75 .06 C .59 .06 .48 .13 .43 .27 / two small cups, the second one loops at the upper right and falls to a hook
 11DD9 / G D .10 .70 1.15 D .10 .28 1.15 / two dots, one above the other
 11DDA / G M .08 1.00 L .08 .00 / a plain stem
-11DDB / G W .75 M -.00 .97 L .26 .97 C .36 .97 .38 .90 .38 .80 L .38 .26 C .38 .12 .32 .06 .23 .06 C .12 .06 .06 .14 .06 .25 C .06 .47 .36 .69 .48 .90 C .56 1.01 .66 .98 .66 .83 L .66 .26 C .66 .12 .71 .06 .80 .06 C .89 .06 .95 .12 .95 .26 L .95 .82 C .95 .94 .89 .99 .78 .99 / a bar that turns into a tall loop, an arch and a narrow cup
+11DDB / G W .75 M -.00 .97 L .26 .97 C .36 .97 .38 .90 .38 .80 L .38 .26 C .38 .12 .32 .06 .23 .06 C .12 .06 .06 .14 .06 .25 C .06 .47 .36 .69 .48 .90 C .56 1.01 .66 .98 .66 .83 L .66 .26 C .66 .12 .71 .06 .80 .06 C .89 .06 .95 .12 .95 .26 L .95 .82 C .95 .94 .89 .99 .78 .99 e 0+1 / a bar that turns into a tall loop, an arch and a narrow cup
 11DE0 / G O .38 .50 .32 .44 / the digit zero: a tall ring
 11DE1 / G M .08 1.00 L .08 .00 / the digit one: a plain stem
 11DE2 / G M .50 .36 C .48 .17 .42 .06 .26 .06 C .13 .06 .06 .15 .06 .26 C .06 .42 .18 .48 .31 .53 C .43 .58 .50 .66 .50 .75 C .50 .86 .42 .94 .28 .94 C .15 .94 .07 .86 .07 .75 C .07 .61 .18 .55 .26 .52 / the digit two: like 8 with its lower ring open at the right

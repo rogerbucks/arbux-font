@@ -1,2 +1,0 @@
-# Gurung Khema: checks not passed yet. check | most misses allowed | reason
-description | 23 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. Light 8: 𖄈 𖄉 𖄊 𖄏 𖄗 𖄘 𖄝; Regular 8: 𖄈 𖄉 𖄊 𖄏 𖄗 𖄘 𖄝; Regular tiny text 6: 𖄈 𖄉 𖄊 𖄘 𖄝; ExtraBold 1: 𖄱

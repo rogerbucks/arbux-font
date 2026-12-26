@@ -6,8 +6,9 @@ tools/qa_describe.py checks a font against this file.
 HOW TO READ IT
 Vithkuqi has capitals and small letters. Letters stand on the line; some rise higher and some have a tail below the line.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
-"?" after a loop means it is optional: styles differ. A slash means either is right.
+"any" means styles differ too much to say. "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+Corrected by hand, because measuring gives a wrong answer there (reasons: CORRECTIONS in tools/script_vithkuqi.py): U+10575 U+10576 U+1059C U+1059D
 
 CHARACTERS
 code | character | where | loops | height | below | parts | description
@@ -16,8 +17,8 @@ U+10571 | 𐕱 | letter | bottom/middle left | normal | yes | 1 | like Latin h w
 U+10572 | 𐕲 | letter | middle middle | normal | no | 1 | a tall curve open at the right with a ring inside
 U+10573 | 𐕳 | letter | none | normal | yes | 1 | like the digit 2 with a tail below the line
 U+10574 | 𐕴 | letter | bottom/middle middle | normal | no | 1 | a wide bowl with a loop inside, ending in a hook above
-U+10575 | 𐕵 | letter | none | normal | no | 1 | like Latin t whose foot runs into a small loop
-U+10576 | 𐕶 | letter | none | normal | no | 1 | like Latin L whose foot runs into a small loop
+U+10575 | 𐕵 | letter | bottom/middle middle/right | normal | no | 1 | like Latin t whose foot runs into a small loop
+U+10576 | 𐕶 | letter | bottom/middle middle/right | normal | no | 1 | like Latin L whose foot runs into a small loop
 U+10577 | 𐕷 | letter | bottom/middle left/middle | normal | no | 1 | a tall loop that crosses over into an arch
 U+10578 | 𐕸 | letter | middle/top middle/right | normal | no | 1 | like a handwritten capital e, with a small wave at the left
 U+10579 | 𐕹 | letter | middle/top middle | normal | no | 1 | like Latin u whose right side loops over into a second stem
@@ -51,8 +52,8 @@ U+10598 | 𐖘 | letter | bottom/middle left | normal | no | 1 | like Latin h wi
 U+10599 | 𐖙 | letter | middle middle | normal | no | 1 | a tall curve open at the right with a ring inside
 U+1059A | 𐖚 | letter | none | normal | yes | 1 | like a small digit 2 with a tail below the line
 U+1059B | 𐖛 | letter | bottom/middle middle | normal | no | 1 | a wide bowl with a loop inside, ending in a hook above
-U+1059C | 𐖜 | letter | none | normal | no | 1 | like Latin t whose foot runs into a small loop
-U+1059D | 𐖝 | letter | none | normal | no | 1 | a tall stem whose foot runs into a small loop
+U+1059C | 𐖜 | letter | bottom/middle middle/right | normal | no | 1 | like Latin t whose foot runs into a small loop
+U+1059D | 𐖝 | letter | bottom/middle middle/right | normal | no | 1 | a tall stem whose foot runs into a small loop
 U+1059E | 𐖞 | letter | bottom/middle left/middle | normal | no | 1 | a small loop that crosses over into an arch
 U+1059F | 𐖟 | letter | middle middle/right | normal | no | 1 | like a small handwritten e, with a small wave at the left
 U+105A0 | 𐖠 | letter | bottom/middle middle | normal | no | 1 | a wave from the left that loops over into a stem at the right

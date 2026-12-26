@@ -6,8 +6,9 @@ tools/qa_describe.py checks a font against this file.
 HOW TO READ IT
 Tai Yo letters are wavy strokes with hooks and loops, as tall as capitals; many rise a little over them or go a little below the line. People write the script from top to bottom; here it runs from left to right.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
-"?" after a loop means it is optional: styles differ. A slash means either is right.
+"any" means styles differ too much to say. "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+Corrected by hand, because measuring gives a wrong answer there (reasons: CORRECTIONS in tools/script_taiyo.py): U+1E6D4
 
 CHARACTERS
 code | character | where | loops | height | below | parts | description
@@ -31,7 +32,7 @@ U+1E6D0 | 𞛐 | letter | none | tall | yes | 1 | a hook that swings over to the
 U+1E6D1 | 𞛑 | letter | bottom right | tall | yes | 1 | a falling stroke with a loop at its foot, joined to a small arch at the left
 U+1E6D2 | 𞛒 | letter | none | normal | yes | 1 | a wave that falls at the left to a small arch
 U+1E6D3 | 𞛓 | letter | middle/top left/middle | tall | yes/no | 1 | a bow to the right that loops in its middle
-U+1E6D4 | 𞛔 | letter | top left/middle, middle left/middle | tall | yes | 1 | a bow to the right that loops twice
+U+1E6D4 | 𞛔 | letter | top left/middle, middle left/middle, middle/top middle/right? | tall | yes | 1 | a bow to the right that loops twice
 U+1E6D5 | 𞛕 | letter | top left, middle/top middle, bottom left | tall | yes | 1 | two crossing strokes with a loop at each left end, and a stem through them
 U+1E6D6 | 𞛖 | letter | none | tall | yes | 1 | a hook joined to a shape like the digit 3, then a small arch at the left
 U+1E6D7 | 𞛗 | letter | none | tall | yes | 1 | a tall wavy stroke with a hook at each end

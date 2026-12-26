@@ -6,8 +6,9 @@ tools/qa_describe.py checks a font against this file.
 HOW TO READ IT
 Warang Citi has capital and small letters. The capitals are angular; most small letters are rounder and some have another shape.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
-"?" after a loop means it is optional: styles differ. A slash means either is right.
+"any" means styles differ too much to say. "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+Corrected by hand, because measuring gives a wrong answer there (reasons: CORRECTIONS in tools/script_warangciti.py): U+118FF
 
 CHARACTERS
 code | character | where | loops | height | below | parts | description
@@ -94,4 +95,4 @@ U+118EF | 𑣯 | letter | middle/top left, middle/top right, middle/top middle, 
 U+118F0 | 𑣰 | letter | middle right | normal | no | 1 | the number 70: like the digit 2 whose foot rises into a tall loop at the right
 U+118F1 | 𑣱 | letter | none | normal | no | 1 | the number 80: a short upright and a round stroke that sweeps down to the left
 U+118F2 | 𑣲 | letter | none | normal | no | 1 | the number 90: like Latin C with a small arch at the end of its top
-U+118FF | 𑣿 | letter | none | tall | yes/no | 1 | the sacred sign om: a heart-shaped leaf on a stalk that reaches into it, with a smaller curl inside
+U+118FF | 𑣿 | letter | bottom/middle middle? | tall | yes/no | 1 | the sacred sign om: a heart-shaped leaf on a stalk that reaches into it, with a smaller curl inside
