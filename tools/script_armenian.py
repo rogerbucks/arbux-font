@@ -525,7 +525,7 @@ letter(0x558, 0.6)(raised(eh)); letter(0x58B, 0.6)(raised(ini)); letter(0x58C, 0
 @fine
 def halfring(P):
     r = P.xh * 0.14 + P.w * 0.3; cy = P.cap - P.w - r
-    return [S(*glyphs._se(0, cy, r * 0.8, r, math.radians(80), 2)).arc(0, cy, r * 0.8, r, 80, 280, join=False)]
+    return [S(*glyphs._se(0, cy, r * 0.8, r, math.radians(105), 2)).arc(0, cy, r * 0.8, r, 105, 255, join=False)]
 
 
 letter(0x55A, 0.6)(lambda P: G["quoteright"][1](P)[0])
@@ -553,7 +553,7 @@ def comma_(P): h = P.xh * 0.22; y = P.cap - P.w * 0.6; return [S(0, y).L(h * 0.7
 def question(P):
     r = P.xh * 0.19 + P.w * 0.45; y = P.cap - P.w - r * 0.25
     s = S(0, y - r * 0.95).C(0, y + r * 0.1, r * 0.35, y + r * 0.42, r * 1.1, y + r * 0.42)
-    return [s.C(r * 1.95, y + r * 0.42, r * 2.25, y - r * 0.15, r * 2.1, y - r * 0.5).C(r * 1.95, y - r * 0.98, r * 1.15, y - r * 0.98, r * 1.12, y - r * 0.42)]
+    return [s.C(r * 1.95, y + r * 0.42, r * 2.25, y - r * 0.15, r * 2.1, y - r * 0.5).C(r * 1.95, y - r * 0.98, r * 1.35, y - r * 1.0, r * 1.02, y - r * 0.68)]
 
 
 @letter(0x55F, 0.5)
@@ -569,7 +569,7 @@ letter(0x589, 0.7)(lambda P: G["colon"][1](P)[0])
 @letter(0x58A, 0.8)
 def hyphen(P):
     w = P.nw * 0.62; y = P.xh * 0.52
-    return [S(0, y).C(w * 0.10, y - P.xh * 0.10, w * 0.55, y - P.xh * 0.10, w, y - P.xh * 0.035)]
+    return [S(0, y).C(w * 0.22, y - P.xh * 0.08, w * 0.55, y - P.xh * 0.10, w, y - P.xh * 0.035)]
 
 
 def eternity(P, turn):
@@ -578,7 +578,7 @@ def eternity(P, turn):
     for i in range(8):
         t = i * 45; cx, cy = R + r * math.cos(math.radians(t)), R + r * math.sin(math.radians(t))
         s = S(R, R); a0 = t + 180
-        s.arc(cx, cy, r, r, a0, a0 + turn * 235, join=False); s.wf = min(1.0, (30 + 0.10 * P.W) / P.W); out.append(s)
+        s.arc(cx, cy, r, r, a0, a0 + turn * 221, join=False); s.wf = min(1.0, (30 + 0.10 * P.W) / P.W); out.append(s)
     return out
 
 
@@ -589,3 +589,5 @@ letter(0x58D, 0.8)(lambda P: eternity(P, 1)); letter(0x58E, 0.8)(lambda P: etern
 def dram(P):
     a = k(P); g = max(a.c * 0.17, P.W + P.xh * 0.10) / 2; y = a.c * 0.36
     return [uhump(P, 0, a.w, a.c * 0.56, a.B, ry=a.c * 0.29), foot(a.w * 0.62, a.w + a.f, y + g), foot(a.w * 0.62, a.w + a.f, y - g)]
+
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "չջՃ", "where two strokes meet": "ծշԾՇՋ՚"}      # looked at zoomed in (qa_zoom.py)

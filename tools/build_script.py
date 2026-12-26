@@ -22,8 +22,6 @@ from scipy.ndimage import maximum_filter1d, minimum_filter1d
 from spacing import SCALE, _prof_arrays, optical_sidebearings, auto_kern
 
 OUT = f"{bv.ROOT}/build/scripts"
-# Drawn before varstroke.BENDS. They keep their curves until their next round of drawing (docs/overseas-scripts.md, "Zoomed in")
-FLAT_BENDS = {f"script_{s}" for s in ("hebrew", "armenian", "georgian", "korean", "arabic")}
 TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang", "arabic": "arab", "thai": "thai", "lao": "lao ", "hindi": "dev2", "bengali": "bng2", "punjabi": "gur2", "gujarati": "gjr2", "odia": "ory2", "tamil": "tml2", "telugu": "tel2", "kannada": "knd2", "malayalam": "mlm2", "sinhala": "sinh", "cherokee": "cher",
         "lisu": "lisu", "osage": "osge", "deseret": "dsrt", "shavian": "shaw", "olchiki": "olck", "tifinagh": "tfng",
         "osmanya": "osma", "sorasompeng": "sora", "mro": "mroo", "wancho": "wcho",
@@ -52,7 +50,7 @@ def params(wght, opsz):
 
 def outline(mod, name, st, p, wght, opsz):
     R = (bv.CORNER_W if wght > 400 else bv.WGHT[400]) + bv.WADD[opsz]
-    vs.BENDS = mod.__name__ not in FLAT_BENDS; vs.LEANING = getattr(mod, "LEANING", 0)
+    vs.BENDS = True; vs.LEANING = getattr(mod, "LEANING", 0)
     return vs.planned((mod.__name__, name), st, p.W, regular=R)
 
 

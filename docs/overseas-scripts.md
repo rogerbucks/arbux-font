@@ -114,10 +114,12 @@ All of these are **for review**:
 | Buhid, 2026-12-25 | 20 | matching: 0, 0, 0 (0, 0, 0) | None found |
 | Tagbanwa, 2026-12-25 | 18 | matching: 0, 0, 0 (0, 0, 0) | None found |
 
-## Zoomed in: still to do
-The zoom check came with Thai. Run on the earlier scripts (2026-12-25) it marks 8 drawings in Hebrew, 14 in Armenian, 32 in Georgian,
-132 in Korean and 252 in Arabic. Most are small steps at the corner of a Z-like shape in ExtraBold; in Arabic the line also shows inside the ring of middle م.
-Nothing there changes how a letter reads. They get redrawn together in a later round. Until then `FLAT_BENDS` in `build_script.py` keeps them as merged.
+## Zoomed in: the clean-up round
+The zoom check came with Thai. Run on the earlier scripts (2026-12-25) it marked 8 drawings in Hebrew, 14 in Armenian, 32 in Georgian,
+132 in Korean and 252 in Arabic, and later 23 in Kayah Li, Sundanese and Rejang. Cleaned up on 2026-12-26: curled tips in Georgian and Armenian,
+the ring of middle م and the slanting stroke of ج ح خ in Arabic (its S-bend had been flattened), the bar of ㅋ in Korean, and tails and joints in the rest.
+What is left are corners in bold and joints of two strokes, looked at and listed with a reason in `ACCEPTED` in each script's module. The Hebrew page that
+readers are testing still shows the first version.
 
 When readers approve a script, it joins the main fonts with a row in `GROUPS` in `tools/webfonts.py`, limits in `PART_LIMIT_KB` in
 `tools/qa_optimise.py` and a block in `tools/make_test_page.py`. Its marks go in its own web file. These scripts have no italic: list

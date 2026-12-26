@@ -233,7 +233,8 @@ def meem(k, r, l):
     if l:
         cx = k.u * 0.30 + rr + k.more * 0.1; cy = b + rr - (k.P.xh * 0.12 if r else 0); st = [ring(cx, cy, rr, rr)]
         if r:
-            xr = cx + rr + k.u * 0.28; st += [S(xr, b).L(cx + rr * 0.9, b), S(cx - rr * 0.9, b).L(0, b)]
+            e = (rr ** 2 - (cy - b) ** 2) ** 0.5      # where the line meets the middle of the ring's stroke
+            xr = cx + rr + k.u * 0.28; st += [S(xr, b).L(cx + e, b), S(cx - e, b).L(0, b)]
         else:
             st.append(S(cx, b).L(0, b))
         return G(st, xl, xr, above=(cx, cy + rr), below=(cx, cy - rr))
@@ -276,7 +277,7 @@ def hah(k, r, l):
     b = k.b; x = k.P.xh
     if l:
         q = k.u * 0.98 + k.more * 0.5; t = b + x * 0.62 - k.W; R = q + k.u * 0.22 if r else None; xa = k.u * 0.20
-        arm = S(xa, t - x * 0.05).C(xa + q * 0.12, t + x * 0.02, xa + q * 0.24, t + x * 0.01, xa + q * 0.36, t - x * 0.07).C(xa + q * 0.48, t - x * 0.15, q * 0.86, b + (t - b) * 0.24, q, b)
+        arm = S(xa, t - x * 0.05).C(xa + q * 0.12, t + x * 0.02, xa + q * 0.24, t + x * 0.01, xa + q * 0.36, t - x * 0.07).C(xa + q * 0.48, t - x * 0.15, q * 0.86, b + (t - b) * 0.24, q - (0 if r else k.w * 0.35), b + (0 if r else k.w * 0.3))      # alone at the right it stops inside the corner
         return G([arm, S(R or q, b).L(0, b)], xl=0, xr=R, above=(q * 0.42, t), below=(q * 0.50, b), inside=(q * 0.50, b))
     q = k.u * 1.10 + k.more * 0.6; xa = q * 0.10
     if r:
