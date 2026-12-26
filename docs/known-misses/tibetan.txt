@@ -1,2 +1,0 @@
-# Tibetan: checks not passed yet. check | most misses allowed | reason
-reading | 51.0 | 45, 36 and 51 at 12, 16 and 40px against a limit of 47.6 at 40px; it was 73, 81 and 83 before the letters were redrawn. Only one published font (Noto Serif Tibetan) counts, because the recogniser learned from the other two. It is drawn with a pen, thick and thin, and Arbux has even strokes. No published font with even strokes was found to compare with. Most often lost: the vowel u and the small ya below. A native reader should judge these first.
