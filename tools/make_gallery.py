@@ -49,6 +49,8 @@ WHERE = {
 ELSEWHERE = "Not sorted yet"
 CLOSER = {"burmese": "South-east Asia", "khmer": "South-east Asia", "tibetan": "East Asia"}      # their modules only say "Asia"
 SEAT = {"signwriting": "\U0001D9FF", "duployan": "\U0001BC03", "chinesemarks": "\U00016FF2"}      # the sign that carries the marks: a head for the parts of a face, a level line for the mark that crosses it
+HEADING = {"duployan": "\U0001BC08\U0001BC3B\U0001BC29\U0001BC1A \U0001BC02\U0001BC11\U0001BC0B\U0001BC08"}      # test letters that show more than the first four would: here, how they join
+LEFT = bs.RTL | {"cypriot", "meroitic", "indicsiyaq", "ottomansiyaq"}      # written from right to left; Unicode, and so the browser, turns the last four round though their modules don't say so
 DOWN = {"mongolian", "phagspa"}      # written from top to bottom, in lines from left to right
 PLACE = {s: (r, *v) for r, d in WHERE.items() for s, v in d.items()}
 
@@ -172,7 +174,7 @@ def data(script, path, r):
     texts = PASSAGES.get(script); real = bool(texts)
     lang = reader.SCRIPTS[script]["lang"] if script in reader.SCRIPTS else reader.SMALL.get(script, "und")
     letters = c["letters"]; base = SEAT[script] if script in SEAT else "\u25cc" if 0x25CC in cmap else c.get("ref") or letters[1]
-    return main, dict(lang=lang, dir="rtl" if script in bs.RTL else "ltr", base=base, real=real, texts=texts or [["Sample letters", lang, sample(c["pointed"])]],
+    return main, dict(lang=lang, dir="rtl" if script in LEFT else "ltr", base=base, real=real, texts=texts or [["Sample letters", lang, sample(c["pointed"])]],
                       blocks=sorted(([b, g] for b, g in groups.items()), key=lambda b: -len(b[1])), marks=[u for u in shown if unicodedata.category(chr(u))[0] == "M"],
                       more=[[p[1], p[4]] for k, p in parts.items() if k not in SAID], alike=[p[4] for k, p in parts.items() if k == "alike"],
                       cmap=ranges(cmap), checks=checks(script, r), reading=r["reading"], weak=r["weak"], notes=[n for n in r["notes"] if n not in r["weak"] and n != r["reading"]])
@@ -205,7 +207,7 @@ def woff2(path):
 
 def one(job):
     """The page data and font of one script, and its card in the list."""
-    s, path, name, r, links = job; region, _, word = place(s); rtl = s in bs.RTL
+    s, path, name, r, links = job; region, _, word = place(s); rtl = s in LEFT
     if region not in WHERE:
         print(f"Note: {s} is listed under '{region}', which is not in WHERE")
     listed = {"reading": "Reading", "signs": "Matching", "shape": "Shapes", "text": "Real text", "description": "Description", "zoom": "Zoomed in", "complete": "Missing"}
@@ -213,7 +215,7 @@ def one(job):
     if word and not pic:
         print(f"Note: the font can't show the word for {s}")
     if not pic:
-        word = "".join(qa.config(s)["letters"][:4]); pic = picture(path, word, rtl, s in DOWN)
+        word = HEADING.get(s) or "".join(qa.config(s)["letters"][:4]); pic = picture(path, word, rtl, s in DOWN)
     told = {k: d.pop(k) for k in ("checks", "reading", "weak", "notes")}; d["word"] = word; d.update({"down": True} if s in DOWN else {}); d["font"] = woff2(path); json.dump(d, open(f"{OUT}/scripts/{s}.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
     test = links.get(s) or (f"{links['small']}#{s}" if s in links.get("on small", ()) else "")
     return code, dict(key=s, name=name, region=region, about=about(s), count=int(re.match(r"[\d,]+", r["count"])[0].replace(",", "")), box=pic[0], path=pic[1], look=[c[0] for c in told["checks"] if c[1] == "look"], test=test), told
