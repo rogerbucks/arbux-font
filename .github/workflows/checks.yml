@@ -210,6 +210,9 @@ jobs:
       - *python
       - *install
       - run: python tools/build_all.py
+      - name: Are there new emoji?
+        run: python tools/emoji_list.py --newer
+        continue-on-error: true         # a warning, and unicode.org may be out of reach
 
   gate:
     name: Font checks

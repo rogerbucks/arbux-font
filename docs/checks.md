@@ -11,7 +11,7 @@ sums up the rest. Make that one required in the repository settings.
 | Size, spacing and quality limits (`qa_optimise.py`) | Same | Yes |
 | Font Bakery, Sans and Mono | Same | Yes, on FAIL or ERROR |
 | Single-weight and Micro fonts build | Same | Yes |
-| Colour emoji: all 3,944, and the playing cards, are there, in colour, each as one picture (`qa_colour.py`), and Font Bakery | Same | Yes |
+| Colour emoji: all 3,963, and the game tiles, playing cards and Chinese chess pieces, are there, in colour, each as one picture (`qa_colour.py`), and Font Bakery | Same | Yes |
 | Nothing hidden, swapped or altered (`qa_integrity.py`): keyboard characters show their own shapes, no default letter changes, no unexpected text or data, and the web fonts in `fonts/` match the drawings | Same | Yes |
 | README pictures and facts match the fonts in `fonts/` (`make_readme.py --check`) | Same | Yes |
 | Overseas scripts: build, all their checks, and the font in `preview/` matches the drawings (`check_script.py`) | For each script the change touches | Yes, for misses not in `docs/known-misses/` |
@@ -24,6 +24,10 @@ sums up the rest. Make that one required in the repository settings.
   therefore needs `tools/build_all.py` and the rebuilt `fonts/` in the same pull request.
 - Tool versions are pinned in `.github/constraints.txt`.
 - No fixed waits (`sleep`) in tests, and speed tests count operations, not seconds.
+
+## New emoji
+`tools/colour_emoji.txt` is the list Arbux Colour must cover, and names its Unicode version. The nightly run warns when unicode.org has emoji it lacks.
+`python3 tools/emoji_list.py --update` fetches the new list; `qa_colour.py` then fails and names each new emoji until it is drawn.
 
 ## Overseas scripts
 `tools/changed_scripts.py` picks the scripts. A script is checked when its drawing, description, known misses, preview font or a file its drawing

@@ -42,14 +42,14 @@ def wanted():
     return out
 
 
-def cards():
-    """The playing cards, which are not emoji (apart from the joker 🃏, which is): {code points: (group, name)}."""
-    return {(u,): ("cards", unicodedata.name(chr(u)).lower()) for u in range(0x1F0A0, 0x1F0F6) if unicodedata.name(chr(u), "") and (u,) not in wanted()}
+def games():
+    """Game tiles, playing cards and Chinese chess, which are not emoji (apart from 🀄 and 🃏, which are): {code points: (group, name)}."""
+    return {(u,): ("games", unicodedata.name(chr(u)).lower()) for u in (*range(0x1F000, 0x1F0F6), *range(0x1FA60, 0x1FA6E)) if unicodedata.name(chr(u), "") and (u,) not in wanted()}
 
 
 def web_codes():
     """The characters web/arbux.css lets a browser take from Arbux Colour."""
-    return {VS16, *(c for code in {**wanted(), **cards()} for c in code)} - NOT_ON_WEB
+    return {VS16, *(c for code in {**wanted(), **games()} for c in code)} - NOT_ON_WEB
 
 
 def drawings():

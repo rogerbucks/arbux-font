@@ -164,8 +164,8 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - 💡 **Claude, 2026-12-24:** music and tiles keep one weight and stay upright in italics. A note written as head, stem and flag is drawn
   as one note. Alchemy signs and full-width letters get bolder and lean like text.
 - 💡 **Claude, 2026-12-24:** a full-width character is one em wide in Sans and exactly two cells in Mono, so columns stay in line.
-- 💡 **Claude, 2026-12-24:** the tiles are drawn in one colour for now. Their drawings name each part (frame, sign, dots) in `LAYERS` of
-  `tools/more_tiles.py`, so colour can be added later without drawing them again.
+- 💡 **Claude, 2026-12-24:** the tiles are drawn in one colour in Sans and Mono. Their drawings name each part (frame, sign, dots) in `LAYERS` of
+  `tools/more_tiles.py`, which Arbux Colour paints.
 - 💡 **Claude:** the mathematical alphabets mean something by their weight and slant, so each looks the same in every font: they never
   get bolder or lean. Arbux has no serifs, so its "sans-serif" maths letters share the plain maths drawings. Script letters are one flowing line,
   black letter is a broad pen, and double-struck letters double their main stroke.
@@ -181,8 +181,15 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 
 - ✅ **Roger, 2026-12-24:** colour symbols are welcome. The choice was **every emoji, in style A**: an outline in the text colour with flat colours
   inside. All are Arbux originals. This replaces the decision of 2026-12-21 to leave colour emoji to the device.
-- 💡 **Claude:** it is a separate font, so Sans and Mono keep their approved one-colour symbols and their size. All 3,944 emoji of Unicode 17 are
-  in: 1,914 pictures and 2,030 skin-tone versions. Signs that Arbux Sans has keep that drawing, with colour added.
+- 💡 **Claude:** it is a separate font, so Sans and Mono keep their approved one-colour symbols and their size. All 3,963 emoji of Unicode 18 are
+  in: 1,923 pictures and 2,040 skin-tone versions. Signs that Arbux Sans has keep that drawing, with colour added.
+- ✅ **Roger, 2026-12-26:** mahjong tiles and dominoes have colour too.
+- 💡 **Claude:** the circles tiles have the colours of a real mahjong set. Domino pips have one colour for each number: 1 red, 2 green, 3 blue,
+  4 brown, 5 purple, 6 dark. The number of pips says the same, so nothing depends on seeing the colour. The red dragon 🀄 lost its green
+  frame and grew to match the other tiles.
+- ✅ **Roger, 2026-12-26:** check Unicode for any other characters that should have colour.
+- 💡 **Claude, 2026-12-26:** outside emoji and the game sets, Unicode names colours only for the 14 Chinese chess pieces (U+1FA60 to 1FA6D), so
+  they are in too: cream with a red character, or dark with a white one. The two sides also differ without colour (`tools/more_xiangqi.py`).
 - ✅ **Roger, 2026-12-25:** the playing cards have colour. Hearts and diamonds are red, spades and clubs dark, and tarot trumps have a gold
   star. In Sans and Mono they stay in one colour.
 - 💡 **Claude, 2026-12-25:** coloured cards, 🃏 included, are as high as a capital letter, so that the ranks read in a line of text.
@@ -196,7 +203,8 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - 💡 **Claude:** territories without a widely used flag of their own show the flag they fly officially, such as France's for Réunion.
 - 💡 **Claude, on web pages:** name Arbux Colour before Arbux Sans. The other way round, Sans draws the signs it has in one colour, and a flag
   as two boxed letters. Keycaps such as 1️⃣ come from the device, because the font must not take over ordinary digits.
-- The drawings are in `tools/colour_*.py`, the list of emoji in `tools/colour_emoji.txt`, and the checks in `tools/qa_colour.py`.
+- The drawings are in `tools/colour_*.py`, the list of emoji in `tools/colour_emoji.txt` (from unicode.org, by
+  `tools/emoji_list.py`), and the checks in `tools/qa_colour.py`.
 
 ## 8. Files and use
 

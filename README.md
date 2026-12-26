@@ -70,7 +70,7 @@ Arbux Colour is a separate font, so nothing changes unless you ask for it: `font
 | Arbux Sans, Arbux Sans Italic | Variable fonts, weight 200–800 and optical size 5–72 |
 | Arbux Mono, Arbux Mono Italic | Same design in one fixed width for code |
 | Arbux Micro | Pixel font for crisp 8px text |
-| Arbux Colour | All 3,944 emoji of Unicode 17, skin tones and flags included, and the playing cards, in flat colours (COLR version 0) |
+| Arbux Colour | All 3,963 emoji of Unicode 18, skin tones and flags included, and mahjong tiles, dominoes, playing cards and Chinese chess pieces, in flat colours (COLR version 0) |
 
 **Coverage:** the Latin, Greek and Cyrillic letters of Unicode, modern, historic and phonetic, with combining accents that
 sit on any letter; punctuation and currency; maths, with its script, black-letter and double-struck alphabets; arrows,
