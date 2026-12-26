@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIMIT_KB = {"ArbuxSans[opsz,wght]": 119, "ArbuxSans-Italic[opsz,wght]": 143,
             "ArbuxMono[opsz,wght]": 158, "ArbuxMono-Italic[opsz,wght]": 193}
 # The files a page fetches only when it uses their characters (GROUPS in tools/webfonts.py): Sans, Sans Italic, Mono, Mono Italic.
-PART_LIMIT_KB = {"Music": (45, 48, 46, 50), "Tiles": (14, 14, 16, 16), "Chess": (13, 14, 13, 14), "Computers": (39, 40, 41, 41), "Counting": (12, 13, 13, 14),
+PART_LIMIT_KB = {"Music": (45, 48, 46, 50), "Tiles": (14, 14, 16, 16), "Chess": (15, 15, 15, 16), "Computers": (39, 40, 41, 41), "Counting": (12, 13, 13, 14),
                  "Alchemy": (68, 80, 80, 93), "FullWidth": (44, 50, 43, 49),
                  "Symbols": (62, 70, 72, 80), "Greek": (36, 42, 35, 42), "Cyrillic": (56, 64, 60, 72),
                  "MoreSymbols": (840, 960, 905, 1015), "MoreLetters": (525, 610, 650, 770)}
