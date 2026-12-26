@@ -20,7 +20,7 @@ stroke. x is 0 at the left edge, in units of K.q (about 0.88 of the height).
     (r ...) (i ...)  only when the letter joins at the right; only when it does not. (l ...) (n ...): the same for the left
 G at the start: x and y are read off a grid instead, where 1 is the letter's full height with its strokes (a stroke is 0.12 thick, so y runs .06 to .94).
 A number can carry its change in bold: .5+2 is 0.5, and 0.5 + 0.002 per unit of extra stroke. W .8 at the start: dense letters keep 80% of the
-stroke that bold adds. I .15 after G: the letter leans, .15 to the right at its top.
+stroke that bold adds. T .5 at the start: a sign that reaches half a capital's height under or over the letter before it. I .15 after G: the letter leans, .15 to the right at its top.
 """
 import cmath, copy, re
 import numpy as np
@@ -113,6 +113,8 @@ def draw(k, text, ease=1.0):
             k.lean, = take(1)
         elif cmd == "W":
             share, = take(1)
+        elif cmd == "T":
+            take(1)
         elif cmd == "M":
             cur = tuple(take(2)); s = S(*at(*cur)); out.append(s)
         elif cmd in "Ll":
@@ -214,8 +216,9 @@ def alphabet(module, forms, small=None, words=None, spread=(1.25, 1.18), ease=0.
                 st, n, xl, xr = bodies[name](P); return st, dict(places(name, P, st[:n]), xl=xl, xr=xr)
             letters[name] = (u if not end else None, form)
     signs = {f"uni{u:04X}": (u, side, lambda P, t=text: draw(Mark(P), t, 0.8)) for u, (side, text, _) in (marks or {}).items()}
+    tuck = {u: float(m[1]) for u, t in forms.items() for m in [re.search(r"\bT ([\d.]+)", t)] if m}
     module.update(
-        LETTERS=letters, MARKS=signs, COMPOSED={}, SIDES={}, KERNED=[*forms, *little], height=lambda P: P.xh, anchors=lambda name, P, st, given: places(name, P, st, (inside or {}).get(code[name])) if marks else {},
+        LETTERS=letters, MARKS=signs, COMPOSED={}, SIDES={}, KERNED=[u for u in (*forms, *little) if u not in tuck], TUCK={f"uni{u:04X}": v for u, v in tuck.items()}, height=lambda P: P.xh, anchors=lambda name, P, st, given: places(name, P, st, (inside or {}).get(code[name])) if marks else {},
         zone=lambda name, P: (((-depth * P.cap, P.cap * high), spread[0]) if code[name] not in little else ((-depth * size(P), size(P)), spread[1])),
         kerned=lambda a, b: a not in arms and (pairs(a, b) if pairs else b in little or a not in little))      # no capital follows a small letter
     if bodies:                                              # letters that join: their forms are chosen by the font as you type

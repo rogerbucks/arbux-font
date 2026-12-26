@@ -1,0 +1,81 @@
+LIMBU: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Most Limbu letters hang from a short bar and are as tall as capitals. Vowel signs stand above, below or after the letter. Small letters after a syllable close it.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1900 | ᤀ | letter | middle middle/right | normal | no | 1 | the letter that carries a vowel: a zigzag under a bar, with a tall stem at the right
+U+1901 | ᤁ | letter | none | normal | no | 1 | like Latin Z
+U+1902 | ᤂ | letter | middle left/middle | normal | no | 1 | like the Greek letter alpha under a bar
+U+1903 | ᤃ | letter | bottom/middle middle | normal | no | 1 | like the digit 8 open at the top, with a bar at its upper left
+U+1904 | ᤄ | letter | middle/top middle | normal | no | 1 | a stem at the right under a bar, with a deep cup hanging at its left
+U+1905 | ᤅ | letter | top right | normal | no | 2 | like the digit 3 whose foot rises to a tall left side, with a small ring at the upper right
+U+1906 | ᤆ | letter | bottom/middle left | normal | no | 2 | a bow with a small ring at its foot, and a stem at the right
+U+1907 | ᤇ | letter | none | normal | no | 1 | like Latin C under a bar, with a small Z inside
+U+1908 | ᤈ | letter | none | normal | no | 2 | a stem at the right under a bar, with a curl at its left
+U+1909 | ᤉ | letter | none | normal | yes | 1 | like the digit 3 turned round, whose foot turns back into a tail below the line
+U+190A | ᤊ | letter | bottom/middle left/middle | normal | no | 1 | a stem under a bar that curls into a ring, whose end crosses a short stroke at the right
+U+190B | ᤋ | letter | none | normal | no | 1 | like the digit 3
+U+190C | ᤌ | letter | bottom/middle left/middle | normal | no | 1 | a stem under a bar that curls into a ring, whose end turns down at the right
+U+190D | ᤍ | letter | none | normal | no | 1 | like the digit 5 under a bent bar
+U+190E | ᤎ | letter | none | normal | no | 1 | like the digit 3 turned round under a bar, whose foot rises to a tall right side
+U+190F | ᤏ | letter | none | normal | no | 1 | like Latin Z with a short bar in its middle
+U+1910 | ᤐ | letter | none | normal | no | 1 | like the Greek letter omega
+U+1911 | ᤑ | letter | middle middle/right | normal | no | 1 | like the infinity sign, open at the left
+U+1912 | ᤒ | letter | bottom/middle right | normal | no | 1 | like Latin C under a bar, with a small ring at its right end
+U+1913 | ᤓ | letter | middle/top left/middle | normal | no | 1 | a round loop open at its foot that runs into a tall stem at the right
+U+1914 | ᤔ | letter | middle middle/right | normal | no | 1 | a stem at the right under a bar, with a pointed box at its left
+U+1915 | ᤕ | letter | bottom left/middle | normal | no | 1 | like the digit 3 whose foot makes a loop
+U+1916 | ᤖ | letter | none | normal | no | 1 | a bar at the top over a long slanting stroke with a second leg
+U+1917 | ᤗ | letter | none | normal | no | 1 | a cup under a bent bar, with a stem at the right
+U+1918 | ᤘ | letter | none | normal | no | 1 | a slanting stroke, a cup and a tall stem
+U+1919 | ᤙ | letter | none | normal | no | 1 | like Latin U with a bar to the right at its top
+U+191A | ᤚ | letter | middle/top middle | normal | no | 1 | like Latin q
+U+191B | ᤛ | letter | middle/top left/middle | normal | no | 1 | a bowl and a stem hanging from one bar
+U+191C | ᤜ | letter | none | normal | no | 1 | like Latin C whose top turns back into its middle
+U+191D | ᤝ | letter | none | normal | no | 1 | like Latin h under a bar
+U+191E | ᤞ | letter | bottom left/middle | normal | yes | 1 | a stem under a bar that steps to the right and ends in a small loop, with a tail below the line
+U+1920 | ◌ᤠ | above | 1 | small | no | 1 | the vowel a: a small ring above on a short bar
+U+1921 | ◌ᤡ | above | 0 | small | no | 1 | the vowel i: a small arch above with a foot to the right
+U+1922 | ◌ᤢ | below | 1 | small | yes | 1 | the vowel u: a small ring below with a tail that rises to the right
+U+1923 | ᤣ | letter | top middle | normal | no | 1 | the vowel ee: like the digit 9, after the letter
+U+1924 | ᤤ | letter | top left, top middle/right | normal | no | 2 | the vowel ai: two digits 9 side by side, after the letter
+U+1925 | ᤥ | letter | over left, top right | tall | no | 2 | the vowel oo: the sign for a above the letter, and a digit 9 after it
+U+1926 | ᤦ | letter | over left, top middle/right, top right | tall | no | 3 | the vowel au: the sign for a above the letter, and two digits 9 after it
+U+1927 | ◌ᤧ | above | 0 | small | no | 1 | the short vowel e: a falling stroke above
+U+1928 | ◌ᤨ | above | 0 | small | no | 1 | the short vowel o: a small V above with a curl at its left
+U+1929 | ᤩ | letter | none | normal | no | 1 | a y after a consonant: a small wave at the foot of the letter
+U+192A | ◌ᤪ | below | 0 | small | yes | 1 | an r after a consonant: a small roof below
+U+192B | ᤫ | letter | none | normal | no | 1 | a w after a consonant: a small wave and a stem at the foot
+U+1930 | ᤰ | letter | none | normal | no | 1 | a final k: a small Latin C under a bar, in the upper half
+U+1931 | ᤱ | letter | bottom middle | normal | no | 1 | a final ng: a small ring at the foot
+U+1932 | ◌ᤲ | below | 1 | small | yes | 1 | a nasal sound: a small ring below
+U+1933 | ᤳ | letter | none | normal | yes | 1 | a final t: a small arch below the line, after the letter
+U+1934 | ᤴ | letter | middle/top middle/right | normal | no | 1 | a final n: a small bowl that ends in a ring, in the upper half
+U+1935 | ᤵ | letter | none | normal | no | 1 | a final p: a small cup and a stem at the right
+U+1936 | ᤶ | letter | middle/top middle/right | normal | no | 1 | a final m: a stem with a small bowl at each side of its top
+U+1937 | ᤷ | letter | none | normal | yes | 1 | a final r: a short slanting stroke below the line, after the letter
+U+1938 | ᤸ | letter | none | normal | no | 1 | a final l: a small Latin u in the upper half
+U+1939 | ◌᤹ | below | 0 | small | yes | 1 | the sign that makes a vowel long: a short slanting stroke below at the right
+U+193A | ◌᤺ | above | 0 | small | no | 2 | the sign for a glottal stop: two dots above
+U+193B | ◌᤻ | below | 0 | small | yes | 1 | the sign that ends a syllable: a bar below
+U+1940 | ᥀ | letter | bottom/middle middle/right | normal | no | 1 | the sign for lo: like the digit 6 with a small ring
+U+1944 | ᥄ | letter | none | tall | yes | 2 | the exclamation mark: a tall hook over a dot
+U+1945 | ᥅ | letter | none | tall | yes | 2 | the question mark: a tall Y with a hook over a dot
+U+1946 | ᥆ | letter | middle middle | normal | no | 1 | the digit zero: a ring
+U+1947 | ᥇ | letter | bottom middle/right | normal | no | 1 | the digit one: a tall stem that ends in a small ring
+U+1948 | ᥈ | letter | none | normal | no | 1 | the digit two: like the Greek letter lambda
+U+1949 | ᥉ | letter | none | normal | no | 1 | the digit three: like Latin S
+U+194A | ᥊ | letter | none | normal | no | 1 | the digit four: like Latin X
+U+194B | ᥋ | letter | top middle/right, bottom middle/right | normal | no | 1 | the digit five: like Latin C with a ring at each end
+U+194C | ᥌ | letter | bottom/middle middle/right | normal | yes | 1 | the digit six: like Latin C with a ring at its right end and a tail below
+U+194D | ᥍ | letter | bottom/middle middle | normal | no | 1 | the digit seven: like the digit 8, open at its top
+U+194E | ᥎ | letter | none | normal | no | 1 | the digit eight: like Latin V
+U+194F | ᥏ | letter | top left/middle | normal | no | 1 | the digit nine: a small triangle and a long stem hanging from one bar

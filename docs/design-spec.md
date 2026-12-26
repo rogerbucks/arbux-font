@@ -128,7 +128,7 @@ small print values. None of them has been tested with readers. Sizes are at 100%
   fonts, until native readers approve it. Hebrew was first, then Armenian, Georgian, Korean, Arabic, Thai, Lao, Hindi, Bengali,
   Punjabi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam, Sinhala, Cherokee, Lisu, Osage, Deseret, Shavian, Ol Chiki, Tifinagh,
   Osmanya, Sora Sompeng, Mro, Wancho, Toto, Bassa Vah, Nag Mundari, Elbasan, Warang Citi, Sunuwar, Pau Cin Hau, Vai, Thaana, N'Ko, Adlam,
-  Hanifi Rohingya, Medefaidrin, Tai Le, Kayah Li, Rejang, Buginese, Tagalog, Hanunoo, Buhid and Tagbanwa.
+  Hanifi Rohingya, New Tai Lue, Tai Viet, Sundanese, Limbu, Meetei Mayek, Medefaidrin, Tai Le, Kayah Li, Rejang, Buginese, Tagalog, Hanunoo, Buhid and Tagbanwa.
   Checks and status: `overseas-scripts.md`.
 - ✅ **Roger, 2026-12-25:** every script in Unicode ("Fully unicode"), one after another. A plain text file beside each new
   script says what each character must look like, and the font is checked against it (`scripts/`).
