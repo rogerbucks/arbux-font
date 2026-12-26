@@ -2069,7 +2069,7 @@
 3DE64 / W 0.48 M 31.8 25 L 31.8 75.4 C 31.8 81.5 36.8 86.4 42.8 86.4 L 56.6 86.4 C 62.6 86.4 67.6 81.5 67.6 75.4 L 67.6 25 / 𠙴: a deep open cup
 3DE66 / W 0.48 <p311> / 㚎: a stem with two pairs of falling arms over a deep cup
 3DE69 / W 0.48 <p312> / 血: a dish holding a bar
-3DE7C / W 0.48 M 50 26 L 50 77 / 丶: a single upright stroke
+3DE7C / F 50 20 41 48 37.4 66 62.6 66 59 48 Q 50 66 12.6 13 / 丶: a solid drop, pointed at the top
 3DE7D / W 0.48 <p313> / 主: a flame stroke in an open cup, on a stem with two bars
 3DE80 / W 0.48 <p314> / 丹: two splayed posts joined by two bars, a short bar between
 3DE81 / W 0.48 M 27.7 15.5 C 30 18.5 31.7 21.7 33 25 C 34.8 29.7 35.1 35 35.5 40 C 35.9 45 35.4 50 35.3 55 C 35.1 61 33.2 67.3 34.5 73 C 35.3 76.4 36.1 80.9 38.5 83 C 41.1 85.3 46.2 85.3 50 85.3 C 53.8 85.3 58.9 85.3 61.5 83 C 63.9 80.9 64.7 76.4 65.5 73 C 66.8 67.3 64.9 61 64.7 55 C 64.6 50 64.1 45 64.5 40 C 64.9 35 65.2 29.7 67 25 C 68.3 21.7 70 18.5 72.3 15.5 M 35.5 48 L 64.5 48 O 50 65.5 1.5 1.5 / 𠁿: a tall flaring cup with a bar and a dot inside
