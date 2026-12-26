@@ -1,0 +1,21 @@
+INDICNUMBERS: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+Upright strokes are quarters, slanted strokes are sixteenths.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+A830 | ꠰ | 13 | 101 | north indic fraction one quarter
+U+A831 | ꠱ | 45 | 101 | north indic fraction one half
+U+A832 | ꠲ | 77 | 101 | north indic fraction three quarters
+U+A833 | ꠳ | 259 | 34 | north indic fraction one sixteenth
+U+A834 | ꠴ | 133 | 66 | north indic fraction one eighth
+U+A835 | ꠵ | 90 | 99 | north indic fraction three sixteenths
+U+A836 | ꠶ | 107 | 50 | north indic quarter mark
+U+A837 | ꠷ | 82 | 88 | north indic placeholder mark
+U+A838 | ꠸ | 49 | 134 | north indic rupee mark
+U+A839 | ꠹ | 57 | 142 | north indic quantity mark

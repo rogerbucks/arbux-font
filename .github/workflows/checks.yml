@@ -176,6 +176,21 @@ jobs:
       - name: ${{ matrix.name }}
         run: ${{ matrix.run }}
 
+  # Always: a new Unicode character, or one that a change dropped, must be drawn or be on the list of known gaps.
+  coverage:
+    name: Characters in no Arbux font
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - *checkout
+      - *python
+      - run: pip install -q fonttools brotli
+      - run: python tools/qa_coverage.py
+      - name: Is there a newer Unicode?
+        if: github.event_name == 'schedule'
+        run: python tools/qa_coverage.py --newer
+        continue-on-error: true         # unicode.org may be out of reach
+
   # Each overseas script that the change touches: built, tested, and compared with its font in preview/.
   # Known misses are listed in docs/known-misses/. Anything else blocks. More: docs/checks.md
   scripts:
@@ -214,7 +229,7 @@ jobs:
   gate:
     name: Font checks
     if: always()
-    needs: [quick, build, test, scripts]
+    needs: [quick, build, test, scripts, coverage]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -226,9 +241,10 @@ jobs:
           TEST: ${{ needs.test.result }}
           LIST: ${{ needs.quick.outputs.scripts }}
           SCRIPTS: ${{ needs.scripts.result }}
+          COVERAGE: ${{ needs.coverage.result }}
         run: |
-          echo "quick=$QUICK fonts=$FONTS build=$BUILD test=$TEST scripts=$SCRIPTS $LIST"
-          [ "$QUICK" = success ] || exit 1
+          echo "quick=$QUICK fonts=$FONTS build=$BUILD test=$TEST scripts=$SCRIPTS $LIST coverage=$COVERAGE"
+          [ "$QUICK" = success ] && [ "$COVERAGE" = success ] || exit 1
           [ "$SCRIPTS" = success ] || { [ "$SCRIPTS" = skipped ] && [ "$LIST" = '[]' ]; } || exit 1
           if [ "$FONTS" = false ]; then echo "No font files changed, so the font tests were not needed."; exit 0; fi
           [ "$BUILD" = success ] && [ "$TEST" = success ]
