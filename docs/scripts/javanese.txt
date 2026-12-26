@@ -1,0 +1,104 @@
+JAVANESE: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Javanese letters are rows of tall arches, joined by bowls along the line, as tall as capitals. Vowel signs stand above, below, before or after the letter, and many run far below the line.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+A980 | ◌ꦀ | above | 1 | small | no | 1 | the sign for a final m: a bowl above with a pointed arch in it
+U+A981 | ◌ꦁ | above | 0 | small | no | 1 | the sign for a final ng: a small dot above with a tail that rises to the right
+U+A982 | ◌ꦂ | above | 0 | small | no | 1 | the sign for a final r: a long rising stroke above
+U+A983 | ꦃ | letter | middle/top left/middle | normal | yes | 1 | the sign for a final h: a loop like a small 2 with a long tail far below the line
+U+A984 | ꦄ | letter | middle/top right | tall | no | 2 | a tall bow around a shape like the digit 3, then a wave with an arch and a small crossing stroke
+U+A985 | ꦅ | letter | none | normal | yes | 2 | an arch, then a small arrow under a small hook, and a second arch; a step hangs below the line
+U+A986 | ꦆ | letter | none | normal | yes | 2 | an arch, a small arrow under a small hook, and two more arches; a step hangs below the line
+U+A987 | ꦇ | letter | none | normal | yes | 3 | an arch, a small arrow under a small hook, and two more arches; a small wave hangs free below the line
+U+A988 | ꦈ | letter | none | normal | yes | 2 | an arch, a small arrow under a small hook, and an arch whose stem runs far below the line into a leaning wave
+U+A989 | ꦉ | letter | none | normal | yes | 1 | two arches joined along the line; a step hangs below the line
+U+A98A | ꦊ | letter | under middle | normal | yes | 2 | an arch, a small arrow under a small hook, and an arch whose stem runs down into a large loop that crosses it
+U+A98B | ꦋ | letter | under middle | normal | yes | 2 | an arch, a small arrow under a small hook, and an arch whose stem runs down into a large loop that ends in a shape like the digit 3
+U+A98C | ꦌ | letter | top middle | normal | yes | 1 | a leaning loop at the top, with a long foot that falls below the line at the right
+U+A98D | ꦍ | letter | top middle | tall | yes | 2 | a leaning loop with a long foot, and a small wave above it
+U+A98E | ꦎ | letter | none | normal | yes | 1 | an arch and an arch with a flat top, whose stem runs far below the line into a leaning wave
+U+A98F | ꦏ | letter | bottom middle | normal | no | 1 | an arch, then a stem with a bowl at its foot, joined to the first arch by a bar, and two more arches
+U+A990 | ꦐ | letter | bottom middle | normal | yes | 1 | an arch, a stem with a bowl joined to it by a bar, and two more arches; a step hangs below the line
+U+A991 | ꦑ | letter | bottom middle | normal | no | 1 | an arch, a stem with a bowl joined to it by a bar, and an arch that turns up again at the line into a long rising stroke
+U+A992 | ꦒ | letter | none | normal | no | 1 | a small open hook at the upper left and three arches with three stems
+U+A993 | ꦓ | letter | none | normal | no | 1 | two arches, then two small bowls side by side on the line, and an arch with a flat top
+U+A994 | ꦔ | letter | none | normal | no | 2 | an arch, then a small arrow under a small hook, and a second arch
+U+A995 | ꦕ | letter | bottom left/middle | normal | no | 1 | a wide arch whose stem ends in a small ring, from which a stroke crosses down into a bowl, and an arch with a flat top
+U+A996 | ꦖ | letter | none | normal | no | 1 | a long row of narrow bowls and arches that ends in a shape like the digit 3
+U+A997 | ꦗ | letter | middle/top middle/right | normal | no | 1 | an arch joined along the line to a shape like a K with a flat top
+U+A998 | ꦘ | letter | middle/top middle/right | normal | yes | 1 | an arch joined along the line to a shape like a K with a flat top; a step hangs below the line
+U+A999 | ꦙ | letter | over right | tall | yes | 2 | an arch, a small arrow under a small hook, and an arch that runs into a deep bowl below the line and up again at the right to a small loop above the letter
+U+A99A | ꦚ | letter | none | normal | no | 2 | an arch, a small arrow under a small hook, and three more arches
+U+A99B | ꦛ | letter | bottom middle | normal | yes | 2 | an arch, then a small loop on the line with a tail below it, under a small hook, and a second arch
+U+A99C | ꦜ | letter | bottom middle | normal | no | 2 | an arch, then a small ring on the line, under a small hook, and a second arch
+U+A99D | ꦝ | letter | none | normal | no | 1 | an arch, two small bowls side by side on the line, and a second arch
+U+A99E | ꦞ | letter | none | normal | no | 1 | an arch and two small bowls side by side on the line; the last stem ends in a short curve to the left at the top
+U+A99F | ꦟ | letter | none | normal | no | 1 | a small open hook at the upper left and four arches with four stems
+U+A9A0 | ꦠ | letter | none | normal | no | 1 | an arch joined along the line to a shape like an S, and two more stems with an arch between them
+U+A9A1 | ꦡ | letter | none | normal | yes | 1 | an arch and an arch with a flat top; a small hook crosses the line between them
+U+A9A2 | ꦢ | letter | bottom middle/right | normal | no | 1 | a flat-topped arch, then a stroke that rises from the line into a small ring at the foot of a second arch
+U+A9A3 | ꦣ | letter | none | normal | no | 1 | an arch, two small bowls side by side on the line, and an arch with a flat top
+U+A9A4 | ꦤ | letter | bottom middle/right | normal | no | 1 | an arch, then a stem with a bowl at its foot, joined to the first arch by a bar, and a second arch
+U+A9A5 | ꦥ | letter | none | normal | no | 1 | two arches joined along the line
+U+A9A6 | ꦦ | letter | middle/top middle/right | normal | no | 1 | an arch, two small bowls on the line, and a loop at the top whose stroke crosses its own stem and comes down at the right
+U+A9A7 | ꦧ | letter | none | normal | no | 2 | an arch, a small arrow under a small hook, and two more arches
+U+A9A8 | ꦨ | letter | bottom/middle middle | normal | no | 1 | a shape like a 2 with a barb at its top, a stem with a second barb at the upper right, and a bar across the middle
+U+A9A9 | ꦩ | letter | none | normal | no | 1 | a flat-topped arch, then a shape like a mirrored 3 joined along the line to a second arch
+U+A9AA | ꦪ | letter | none | normal | no | 1 | three arches joined by two bowls along the line
+U+A9AB | ꦫ | letter | none | normal | no | 1 | a shape like a 2 with a barb at its top, joined along the line to an arch
+U+A9AC | ꦬ | letter | over right | tall | no | 1 | a small open hook, four arches, and a stem that rises at the right to a small loop above the letter
+U+A9AD | ꦭ | letter | none | normal | no | 1 | two arches, joined along the line to a third
+U+A9AE | ꦮ | letter | none | normal | no | 1 | an arch joined along the line to an arch with a flat top
+U+A9AF | ꦯ | letter | middle/top middle, middle/top right | normal | no | 1 | a small open hook at the upper left and three arches, with a bar across the stems
+U+A9B0 | ꦰ | letter | middle/top right | normal | no | 1 | two arches joined along the line, with a small crossing stroke through the middle
+U+A9B1 | ꦱ | letter | bottom left/middle | normal | no | 1 | a wide arch whose stem ends in a small ring, from which a stroke crosses down into a bowl, and a second arch
+U+A9B2 | ꦲ | letter | none | normal | no | 1 | two arches joined along the line, and a third arch
+U+A9B3 | ◌꦳ | above | 0 | small | no | 3 | the sign for foreign sounds: three dots above
+U+A9B4 | ꦴ | letter | none | normal | no | 1 | the vowel sign aa: like a digit 2 whose foot turns up at the right
+U+A9B5 | ꦵ | letter | none | normal | no | 1 | the vowel sign o: a bow that opens to the left with its foot turned in
+U+A9B6 | ◌ꦶ | above | 1 | small | no | 1 | the vowel sign i: a small leaning drop above
+U+A9B7 | ◌ꦷ | above | 1 | small | no | 1 | the vowel sign ii: a leaning drop above with a small curl inside
+U+A9B8 | ◌ꦸ | below | 0 | small | yes | 1 | the vowel sign u: the letter's last stem runs far below the line and turns up again at the right
+U+A9B9 | ◌ꦹ | below | 2 | small | yes | 1 | the vowel sign uu: the letter's last stem runs far below the line, turns up at the right and ends in a hook that crosses it
+U+A9BA | ꦺ | letter | none | normal | yes | 1 | the vowel sign e: two arches whose last stem runs far below the line and ends in a foot; it is drawn before its letter
+U+A9BB | ꦻ | letter | none | tall | yes | 2 | the vowel sign ai: two arches whose last stem runs far below the line, with a small wave above; it is drawn before its letter
+U+A9BC | ◌ꦼ | above | 0 | small | no | 1 | the vowel sign eu: a large ring above that is open at the bottom
+U+A9BD | ◌ꦽ | below | 1 | small | yes | 1 | the vowel sign re: a shape like the digit 3 below the letter that ends in a small loop
+U+A9BE | ◌ꦾ | below | 0 | small | yes | 1 | the sign for y after a consonant: a large bowl below the letter that rises at its right into a tall narrow arch with a foot
+U+A9BF | ꦿ | letter | none | tall | yes | 1 | the sign for r after a consonant: a long bow at the left of the letter that swings round below it
+U+A9C0 | ꧀ | letter | none | normal | yes | 1 | the sign that takes the vowel away: a hook far below the letter, and a tall narrow arch at its right with a foot
+U+A9C1 | ꧁ | letter | none | tall | yes | 6 | an ornament that opens a title: five long curls with round ends, spreading to the left from a dot
+U+A9C2 | ꧂ | letter | none | tall | yes | 6 | an ornament that closes a title: five long curls with round ends, spreading to the right from a dot
+U+A9C3 | ꧃ | letter | bottom/middle middle/right, bottom right, under middle/right | normal | yes | 3 | an ornament that opens a letter to an older person: a large bow below the line that starts under it, with tall narrow arches at the right, a letter inside and a long curl below it
+U+A9C4 | ꧄ | letter | bottom/middle middle/right, bottom right, under middle/right | normal | yes | 3 | an ornament that opens a letter between equals: a large bow that starts at the letter's top, with tall narrow arches at the right, a letter inside and a long curl below it
+U+A9C5 | ꧅ | letter | bottom/middle middle/right, bottom right, under middle/right | tall | yes | 3 | an ornament that opens a letter to a younger person: a large bow that starts above the letter, with tall narrow arches at the right, a letter inside and a long curl below it
+U+A9C6 | ꧆ | letter | middle middle | normal | no | 1 | a mark in ornaments between verses: a ring
+U+A9C7 | ꧇ | letter | none | normal | no | 2 | a colon: two small dots with tails, one above the other
+U+A9C8 | ꧈ | letter | none | normal | no | 1 | a comma: a slanting stroke with a foot to the left
+U+A9C9 | ꧉ | letter | none | normal | no | 1 | a full stop: two slanting strokes on one foot
+U+A9CA | ꧊ | letter | none | normal | yes | 1 | a stroke that opens text: an upright that runs far below the line and ends in a foot
+U+A9CB | ꧋ | letter | none | normal | yes | 2 | a stroke that opens a new text: two uprights that run far below the line, each with a foot
+U+A9CC | ꧌ | letter | none | tall | yes | 2 | a mark that opens a letter to an older person: an upright that runs far below the line, with a small wave above it
+U+A9CD | ꧍ | letter | none | tall | yes | 2 | a mark that opens a letter to a younger person: a tall upright with a hook at its top and a small wave below it
+U+A9CF | ꧏ | letter | none | normal | no | 1 | the sign that repeats a word: like a mirrored digit 7
+U+A9D0 | ꧐ | letter | middle middle | normal | no | 1 | the digit 0: a ring
+U+A9D1 | ꧑ | letter | none | normal | no | 1 | the digit 1: a small open hook at the upper left and three arches, the same shape as the letter ga
+U+A9D2 | ꧒ | letter | under middle | normal | yes | 2 | the digit 2: an arch, a small arrow under a small hook, and an arch whose stem runs down into a large loop that crosses it
+U+A9D3 | ꧓ | letter | none | normal | yes | 2 | the digit 3: an arch, a small arrow under a small hook, and an arch that runs into a deep bowl below the line, up again into a tall narrow arch and down to a foot
+U+A9D4 | ꧔ | letter | none | tall | no | 1 | the digit 4: a tall bow around a shape like the digit 3
+U+A9D5 | ꧕ | letter | none | tall | yes | 1 | the digit 5: a shape like the digit 3 inside a bow that runs over it and far below the line at the right
+U+A9D6 | ꧖ | letter | top middle | normal | yes | 1 | the digit 6: a leaning loop at the top, with a long foot that falls below the line at the right
+U+A9D7 | ꧗ | letter | none | normal | no | 1 | the digit 7: two arches, joined along the line to a third, the same shape as the letter la
+U+A9D8 | ꧘ | letter | middle/top middle/right | normal | no | 1 | the digit 8: an arch, two small bowls on the line, and a loop at the top whose stroke crosses its own stem
+U+A9D9 | ꧙ | letter | none | normal | no | 1 | the digit 9: three arches joined by two bowls along the line, the same shape as the letter ya
+U+A9DE | ꧞ | letter | bottom/middle middle | normal | no | 1 | a mark for a name or verse: a drop
+U+A9DF | ꧟ | letter | none | normal | no | 1 | a mark for a name or verse: two arches

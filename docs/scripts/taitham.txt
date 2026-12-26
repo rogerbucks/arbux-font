@@ -1,0 +1,140 @@
+TAITHAM: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Tai Tham letters stand on the line and are as tall as capitals; some have tall hooks above or loops below. Signs sit above, below, before or after the letter, and a consonant can hang small below another one.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1A20 | ᨠ | letter | none | normal | no | 1 | the letter ka: an arch open at the foot, joined to a bow open at the lower left
+U+1A21 | ᨡ | letter | bottom/middle left/middle | normal | no | 1 | the letter high kha: a bow open at the left whose foot loops over itself and ends in a tail
+U+1A22 | ᨢ | letter | bottom/middle left/middle | tall | no | 1 | the letter high kxa: a bow whose foot loops over itself, with a tall stem at the left that hooks to the right at the top
+U+1A23 | ᨣ | letter | none | normal | no | 1 | the letter low ka: an arch open at the foot
+U+1A24 | ᨤ | letter | none | tall | no | 1 | the letter low kxa: an arch open at the foot, with a tall stem at the left that hooks to the right at the top
+U+1A25 | ᨥ | letter | none | normal | no | 1 | the letter low kha: a double curl over a wave with an arm up, joined to a bow open at the upper left
+U+1A26 | ᨦ | letter | none | normal | no | 1 | the letter nga: a big bow whose left side bends inward, with a small arch inside at the foot
+U+1A27 | ᨧ | letter | middle middle | normal | no | 1 | the letter high ca: a round bow whose left side bends inward to a short bar
+U+1A28 | ᨨ | letter | none | tall | no | 1 | the letter high cha: a bow open at the left joined to a round bowl whose right side sweeps up and back to a tall hook
+U+1A29 | ᨩ | letter | none | normal | no | 1 | the letter low ca: a bow open at the foot whose right side bends inward to a short bar
+U+1A2A | ᨪ | letter | none | tall | no | 1 | the letter low sa: the letter low ca with a tall stem at the left that hooks to the right at the top
+U+1A2B | ᨫ | letter | middle left/middle | tall | no | 1 | the letter low cha: a round bow with a short bar inside, joined to a round bowl whose right side sweeps up and back to a tall hook
+U+1A2C | ᨬ | letter | none | normal | yes | 1 | the letter nya: two joined bows open at the left, with a stem down to a long flat hook below
+U+1A2D | ᨭ | letter | none | normal | no | 1 | the letter rata: a shape like a reversed 3 whose foot waves on to a tall arm at the right
+U+1A2E | ᨮ | letter | none | normal | yes | 1 | the letter high ratha: a shape like a reversed 3 whose foot turns up to an arm, with a stem down to a loop open at the right
+U+1A2F | ᨯ | letter | none | normal | yes | 1 | the letter da: a bow open at the left that runs to a point at the lower left, then a tail to the right
+U+1A30 | ᨰ | letter | none | normal | no | 1 | the letter low ratha: a double curl over a wave that ends in a tall arm at the right
+U+1A31 | ᨱ | letter | none | normal | no | 1 | the letter rana: two round arches joined by a small bowl at the foot
+U+1A32 | ᨲ | letter | middle left/middle | normal | no | 1 | the letter high ta: a ring joined to a bow open at the lower left
+U+1A33 | ᨳ | letter | none | normal | no | 1 | the letter high tha: a big bow whose left side bends inward, with a wave at the foot inside
+U+1A34 | ᨴ | letter | none | normal | no | 1 | the letter low ta: a tall arm at the left into a bowl whose right side is like a 3
+U+1A35 | ᨵ | letter | middle middle | normal | no | 1 | the letter low tha: a ring whose foot bends up to a point in the middle
+U+1A36 | ᨶ | letter | none | normal | yes | 1 | the letter na: a round arch whose left side runs to a point, then a tail to the lower right
+U+1A37 | ᨷ | letter | none | normal | no | 1 | the letter ba: a bowl open at the top whose ends lean inward
+U+1A38 | ᨸ | letter | none | tall | no | 1 | the letter high pa: a bowl whose right side rises high and hooks to the right
+U+1A39 | ᨹ | letter | middle/top middle/right | normal | no | 1 | the letter high pha: a shape like a reversed 3 whose foot waves on to a tall narrow loop
+U+1A3A | ᨺ | letter | none | tall | no | 1 | the letter high fa: a round bow wrapped over a reversed 3, with a tall stem at the left that hooks to the right
+U+1A3B | ᨻ | letter | none | normal | no | 1 | the letter low pa: a double arch open at the foot, with a point in the middle of the top
+U+1A3C | ᨼ | letter | none | tall | no | 1 | the letter low fa: a double arch open at the foot, with a tall stem at the left that hooks to the right
+U+1A3D | ᨽ | letter | none | normal | no | 1 | the letter low pha: a bow open at the left joined to a bow open at the lower left
+U+1A3E | ᨾ | letter | none | normal | no | 1 | the letter ma: a bowl open at the top with a short stroke across its lower right
+U+1A3F | ᨿ | letter | none | normal | no | 1 | the letter low ya: a bowl open at the top joined to a bow open at the upper left
+U+1A40 | ᩀ | letter | none | tall | no | 1 | the letter high ya: a shape like a reversed 3 whose foot turns up to a tall stem that hooks to the right
+U+1A41 | ᩁ | letter | none | normal | no | 1 | the letter ra: a big bow whose top folds back into a curl open at the left
+U+1A42 | ᩂ | letter | none | normal | yes | 1 | the vowel letter ru: a double arch whose right side runs far down to a loop with a short stroke across it
+U+1A43 | ᩃ | letter | none | normal | no | 1 | the letter la: two bows joined by a long slanting stroke down to the right
+U+1A44 | ᩄ | letter | none | normal | yes | 1 | the vowel letter lu: a bow open at the left over a second one below the line that ends in a loop with a short stroke across it
+U+1A45 | ᩅ | letter | middle middle | normal | no | 1 | the letter wa: a ring
+U+1A46 | ᩆ | letter | none | normal | no | 1 | the letter high sha: an arch open at the foot with a short stroke across its upper right
+U+1A47 | ᩇ | letter | none | normal | yes/no | 1 | the letter high ssa: two joined bows open at the left, with a short stroke across the lower right
+U+1A48 | ᩈ | letter | none | normal | no | 1 | the letter high sa: two joined bows, open at the left and at the upper left
+U+1A49 | ᩉ | letter | none | normal | no | 1 | the letter high ha: two bows joined by a long slanting stroke up to the right
+U+1A4A | ᩊ | letter | none | normal | yes | 1 | the letter lla: the letter nga with a stem down at the left to a loop below
+U+1A4B | ᩋ | letter | none | normal | yes | 1 | the letter a: a bow open at the left joined to a bow that runs to a point and a tail
+U+1A4C | ᩌ | letter | none | normal | yes | 1 | the letter low ha: the letter high ha with a stem down to a loop below that opens at the right
+U+1A4D | ᩍ | letter | none | normal | yes | 2 | the vowel letter i: a double arch, with a big bow and a small arch inside it below the line
+U+1A4E | ᩎ | letter | none | tall | yes | 2 | the vowel letter ii: a double arch, with a flat loop above, a long stem at the right and a bow with a small arch below
+U+1A4F | ᩏ | letter | none | normal | yes | 1 | the vowel letter u: a bow open at the left with a stem down to a hook that turns right
+U+1A50 | ᩐ | letter | none | tall | yes | 1 | the vowel letter uu: the letter u with a tall stem above that hooks to the right
+U+1A51 | ᩑ | letter | none | normal | yes | 1 | the vowel letter ee: a bow whose left side runs down to a hook that turns right
+U+1A52 | ᩒ | letter | none | tall | yes | 2 | the vowel letter oo: a tall stem hooked at both ends, then the letter a
+U+1A53 | ᩓ | letter | none | tall | no | 1 | the letter lae: a bow joined by a slanting stroke to a tall stem that hooks to the right at the top
+U+1A54 | ᩔ | letter | none | normal | no | 1 | the letter great sa: three joined bows
+U+1A55 | ᩕ | letter | none | tall | yes | 1 | the sign for r in the middle, put before the letter: a very tall stem hooked to the right at both ends
+U+1A56 | ◌ᩖ | below | 0 | small | yes | 1 | the sign for l in the middle: a long wave below that curls at both ends
+U+1A57 | ᩗ | letter | none | normal | yes | 1 | the sign la tang lai: a stem after the letter that runs into a wave under it, with a short stroke across
+U+1A58 | ◌ᩘ | above | 0 | small | no | 1 | the sign mai kang lai, a final ng: a small reversed 3 above
+U+1A59 | ◌ᩙ | above | 0 | small | no | 1 | the sign for a final ng: a small bow above with a smaller arch inside
+U+1A5A | ◌ᩚ | above | 0 | small | no | 1 | the sign for a low pa: a small double arch above
+U+1A5B | ◌ᩛ | below | 0 | small | yes | 1 | the sign for a high ratha or low pa: a flat loop below with a short stem up at the right
+U+1A5C | ◌ᩜ | below | 0 | small | yes | 1 | the sign for m: a small bowl below, open at the top, with a short stroke across its lower right
+U+1A5D | ◌ᩝ | below | 0 | small | yes | 1 | the sign for b: a small bowl below, open at the top
+U+1A5E | ◌ᩞ | below | 0 | small | yes | 1 | the sign for s: two small joined bows below
+U+1A60 | ◌᩠ | below | 0 | small | yes | 1 | the sign that puts the next letter below, shown as a small cross when no letter follows
+U+1A61 | ᩡ | letter | middle/top left/middle, bottom left/middle | normal | no | 2 | the vowel sign a: two small rings, one above the other, each with an arch over to the right
+U+1A62 | ◌ᩢ | above | 0 | small | no | 1 | the vowel sign mai sat: a short bar above that rises to the right
+U+1A63 | ᩣ | letter | none | normal | no | 1 | the vowel sign aa: a bow open at the left
+U+1A64 | ᩤ | letter | none | tall | no | 1 | the tall vowel sign aa: a tall stem whose top arches over to the left
+U+1A65 | ◌ᩥ | above | 1 | small | no | 1 | the vowel sign i: a small arch above with a ring at its left end
+U+1A66 | ◌ᩦ | above | 0 | small | no | 1 | the vowel sign ii: a small arch above whose right end waves outward
+U+1A67 | ◌ᩧ | above | 1 | small | no | 2 | the vowel sign ue: a small arch above with a ring at its left end and a dot inside
+U+1A68 | ◌ᩨ | above | 0 | small | no | 1 | the vowel sign uue: two small joined arches above
+U+1A69 | ◌ᩩ | below | 0 | small | yes | 1 | the vowel sign u: a short stem below that hooks to the right
+U+1A6A | ◌ᩪ | below | 0 | small | yes | 2 | the vowel sign uu: two short stems below, the right one hooked to the right
+U+1A6B | ◌ᩫ | above | 1 | small | no | 1 | the vowel sign o: a small ring above with a tail down to the right
+U+1A6C | ◌ᩬ | below | 0 | small | yes | 1 | the vowel sign oa below: a wave of two small bowls
+U+1A6D | ᩭ | letter | none | tall | yes | 1 | the vowel sign oy: a long stem hooked to the right at the top and to the left at the foot
+U+1A6E | ᩮ | letter | bottom middle/right | normal | no | 1 | the vowel sign e, put before the letter: a bow open at the right with a narrow loop at the foot
+U+1A6F | ᩯ | letter | bottom left/middle, bottom right | normal | no | 2 | the vowel sign ae, put before the letter: the vowel sign e twice
+U+1A70 | ᩰ | letter | none | tall | no | 1 | the vowel sign oo, put before the letter: a bow open at the right with a second one on top of it
+U+1A71 | ᩱ | letter | none | tall | no | 1 | the vowel sign ai, put before the letter: a bow open at the right with a long arm up to the left
+U+1A72 | ᩲ | letter | none | tall | no | 1 | the vowel sign thin ai, put before the letter: a bow open at the right with a tall stem that arches over to the left
+U+1A73 | ◌ᩳ | above | 0 | small | no | 1 | the vowel sign oa above: a small tent with curved sides
+U+1A74 | ◌ᩴ | above | 1 | small | no | 1 | the sign mai kang, a final m: a small ring above
+U+1A75 | ◌᩵ | above | 0 | small | no | 1 | the first tone sign: a short upright stroke above
+U+1A76 | ◌᩶ | above | 0 | small | no | 1 | the second tone sign: a short stem above with a long arm up to the right
+U+1A77 | ◌᩷ | above | 0 | small | no | 1 | the third tone sign: a small roof above
+U+1A78 | ◌᩸ | above | 0 | small | no | 1 | the fourth tone sign: a small hook above that turns left
+U+1A79 | ◌᩹ | above | 0 | small | no | 1 | the fifth tone sign: a small shape like a z above
+U+1A7A | ◌᩺ | above | 0 | small | no | 1 | the sign ra haam, a silent letter: a small letter ra above
+U+1A7B | ◌᩻ | above | 0 | small | no | 1 | the sign mai sam, a repeat: a very small arch above, open at the right
+U+1A7C | ◌᩼ | above | 0 | small | no | 1 | the sign karan in Khuen, a silent letter: a small wave above with a curl at its foot
+U+1A7F | ◌᩿ | below | 0 | small | yes | 1 | the secret-writing dot: a dot below
+U+1A80 | ᪀ | letter | middle middle | normal | no | 1 | the everyday digit 0: a ring
+U+1A81 | ᪁ | letter | top left/middle | normal | no | 1 | the everyday digit 1: a big bow open at the lower left with a narrow loop at its upper end
+U+1A82 | ᪂ | letter | top middle | normal | yes | 1 | the everyday digit 2: a narrow loop on a long stem that hooks to the left at the foot
+U+1A83 | ᪃ | letter | top left/middle | normal | yes | 1 | the everyday digit 3: the digit 1 with a slanting tail down to the right
+U+1A84 | ᪄ | letter | top middle/right | normal | yes | 1 | the everyday digit 4: the digit 3 turned around, with a slanting tail down to the left
+U+1A85 | ᪅ | letter | bottom/middle left/middle | normal | yes | 1 | the everyday digit 5: an arch with a narrow loop at its left end and a long right side that hooks to the left
+U+1A86 | ᪆ | letter | middle/top middle/right | tall | no | 1 | the everyday digit 6: a tall bow open at the right with a narrow loop inside
+U+1A87 | ᪇ | letter | middle left | normal | yes | 1 | the everyday digit 7: an arch with a narrow loop at its left end and a long right side that hooks to the right
+U+1A88 | ᪈ | letter | bottom/middle left/middle | normal | no | 1 | the everyday digit 8: a big arch with a narrow loop at its left end
+U+1A89 | ᪉ | letter | bottom/middle middle/right | normal | yes | 1 | the everyday digit 9: a tall bow open at the right with a narrow loop inside that points down
+U+1A90 | ᪐ | letter | middle middle | normal | no | 1 | the temple digit 0: a ring
+U+1A91 | ᪑ | letter | bottom/middle left | normal | no | 1 | the temple digit 1: an arch with a narrow loop at its left end and an arm up at the right
+U+1A92 | ᪒ | letter | bottom middle | tall | no | 1 | the temple digit 2: a tall stem that hooks to the right at the top, with a narrow loop at the foot
+U+1A93 | ᪓ | letter | top left | tall | no | 1 | the temple digit 3: a bow with a narrow loop at its upper end, joined to a bowl whose right side sweeps up and back to a tall hook
+U+1A94 | ᪔ | letter | top middle/right, under middle/right | normal | yes | 1 | the temple digit 4: a tall arm at the left into a shape like a 3 with a curled top, with a stem down to a loop below
+U+1A95 | ᪕ | letter | top middle/right | tall | no | 1 | the temple digit 5: a tall arm that rises to the right at the left of a shape like a 3 with a curled top
+U+1A96 | ᪖ | letter | top left | tall | no | 1 | the temple digit 6: a reversed 3 with a curled top whose foot waves on to a tall stem that hooks to the right
+U+1A97 | ᪗ | letter | top left/middle | normal | no | 1 | the temple digit 7: a reversed 3 with a curled top whose foot waves on to an arm at the right
+U+1A98 | ᪘ | letter | middle/top left, under left/middle, under right | normal | yes | 1 | the temple digit 8: a double arch with a curl at the left and a long right side down to a flat boat shape below
+U+1A99 | ᪙ | letter | bottom left/middle | normal | no | 1 | the temple digit 9: two bows joined by a slanting stroke down to the right, with a narrow loop at the left foot
+U+1AA0 | ᪠ | letter | middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal/tall | no | 1 | the sign wiang, for a town: a ring with a cross inside
+U+1AA1 | ᪡ | letter | middle/top left/middle, bottom/middle left/middle, bottom/middle middle/right | normal/tall | no | 1 | the sign wiangwaak: a ring with a cross inside, whose upper right quarter is missing
+U+1AA2 | ᪢ | letter | none | tall | no | 2 | the sign sawan, for heaven: two joined bows, open at the left and at the upper left, under a small wave with a curl
+U+1AA3 | ᪣ | letter | over middle, middle/top left, middle/top middle, middle/top right, bottom/under middle | tall | yes | 17 | the sign keow, a jewel: five small rings in a cross, with three short strokes between each two arms
+U+1AA4 | ᪤ | letter | none | normal/tall | no | 1 | the sign hoy: a spiral that ends in a flat foot to the right
+U+1AA5 | ᪥ | letter | middle/top middle | normal/tall | no | 13 | the sign dokmai, a flower: a ring with four petals and two short strokes between each two petals
+U+1AA6 | ᪦ | letter | none | tall | yes | 1 | the sign for a turned rana: two tall bows open at the left, joined by a small loop between them
+U+1AA7 | ᪧ | letter | none | normal | yes | 1 | the sign that repeats a word: a double arch whose right side runs down and hooks to the left
+U+1AA8 | ᪨ | letter | none | normal/tall | no | 1 | the sign kaan, a short stop: a tall upright stroke
+U+1AA9 | ᪩ | letter | none | normal/tall | no | 2 | the sign kaankuu, a full stop: two tall upright strokes
+U+1AAA | ᪪ | letter | none | normal/tall | no | 1 | the sign satkaan: a bow open at the top right, tied to a tall upright stroke
+U+1AAB | ᪫ | letter | none | normal/tall | no | 2 | the sign satkaankuu: a bow open at the top right, tied to two tall upright strokes
+U+1AAC | ᪬ | letter | none | tall | no | 1 | the sign hang: three joined bows that climb to the right
+U+1AAD | ᪭ | letter | top left/middle | normal | yes | 1 | the sign caang, for an elephant: a curl over a deep bowl open at the top

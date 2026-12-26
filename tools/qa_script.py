@@ -486,7 +486,7 @@ def _look_job(job): return _look(job)
 
 
 def real_text(cfg, path, n, script=None):
-    attached = ()
+    attached = getattr(__import__(f"script_{script}"), "ATTACHED", set()) if script else set()      # signs that run on from their letter's stem
     TT = TTFont(path); marks = {g for g, k in TT["GDEF"].table.GlyphClassDef.classDefs.items() if k == 3} if "GDEF" in TT and TT["GDEF"].table.GlyphClassDef else set()
     bad = collections.Counter(); ex = {}
     heb = cfg["code"] == "Hebr"; rtl = script in bs.RTL; combos, L = [], cfg["letters"][::max(1, len(cfg["letters"]) // 76)]
@@ -525,7 +525,7 @@ def real_text(cfg, path, n, script=None):
             if cfg.get("midline"):                         # Ogham: the line runs through the letters on purpose. Look at the strokes above and below it
                 q = bs.params(w, o); y = q.W / 2 + (cfg["midline"] - 0.06) / 0.88 * (q.cap - q.W); h = 0.62 * q.W; band = skia.Path().addRect(skia.Rect.MakeLTRB(-9e3, y - h, 9e3, y + h))
                 ink = [(m, simple(skia.Op(p, band, skia.kDifference_PathOp) or skia.Path()), g) for m, p, g in ink]
-            solid = [i for i, x in enumerate(ink) if not x[0]]; joins = {(i, j) for i, j in zip(solid, solid[1:]) if f.names[ink[j][2]].endswith(JOINED + (".low",)) or f.names[ink[i][2]].endswith((".half", "eyelash"))}      # these two are one stroke
+            solid = [i for i, x in enumerate(ink) if not x[0]]; joins = {(i, j) for i, j in zip(solid, solid[1:]) if f.names[ink[j][2]].endswith(JOINED + (".low",)) or cfg.get("ltr") and f.names[ink[i][2]].endswith(JOINED) or f.names[ink[i][2]].endswith((".half", "eyelash"))}      # these two are one stroke
             if t in near and not joins:                           # two letters: their ink must stay clearly apart
                 gap = min_gap(ink[0][1], ink[1][1])
                 if gap < (30 if cfg.get("hanging") else 45):
@@ -539,7 +539,7 @@ def real_text(cfg, path, n, script=None):
                         continue                               # one stroke, or a sign that hangs on its letter's stem
                     if skia.Rect.Intersects(b, pb.computeTightBounds()):
                         q = skia.Op(pa, pb, skia.kIntersect_PathOp)
-                        hung = mb and ma and j == i + 1 and cfg.get("hanging") and {f.names[ga], f.names[gb]} <= attached      # a sign on the foot of a low letter: only the joint may meet
+                        hung = mb and ma and j == i + 1 and attached and ({f.names[ga], f.names[gb]} <= attached if cfg.get("hanging") else {f.names[ga], f.names[gb]} & attached)      # a sign on the foot of a low letter: only the joint may meet
                         if q and not q.isEmpty() and q.computeTightBounds().width() * q.computeTightBounds().height() > (170 ** 2 if hung else 60):
                             note("mark touches letter" if ma != mb else "marks touch" if ma else "letters touch")
         return bad, ex

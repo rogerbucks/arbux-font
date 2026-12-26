@@ -131,6 +131,19 @@ def fits(spots, found):
     must = [s for s in spots if not s.endswith("?")]; n = len(found)
     if not len(must) <= n <= len(spots):
         return False
+    if n > 7:                                              # trying every order would take hours: pair them up instead
+        def pairs(a, b, near):
+            taken = {}
+
+            def seat(i, tried):
+                for j in range(len(b)):
+                    if j not in tried and near(a[i], b[j]):
+                        tried.add(j)
+                        if j not in taken or seat(taken[j], tried):
+                            taken[j] = i; return True
+                return False
+            return all(seat(i, set()) for i in range(len(a)))
+        return pairs(found, spots, lambda f, s: place(s, *f)) and pairs(must, found, lambda s, f: place(s, *f))
     return any(all(place(s, *f) for s, f in zip(p, found)) and all(m in p for m in must) for p in permutations(spots, n))
 
 
