@@ -139,6 +139,7 @@ MARKS_ = {
 }
 ABOUT = "Tai Tham letters stand on the line and are as tall as capitals; some have tall hooks above or loops below. Signs sit above, below, before or after the letter, and a consonant can hang small below another one."
 alphabet(globals(), FORMS, words=NOTES, bold=0.7, depth=0.35, marks=MARKS_, pairs=lambda a, b: False)
+LETTERS, MARKS, TUCK, zone, anchors = (globals()[k] for k in ("LETTERS", "MARKS", "TUCK", "zone", "anchors"))  # alphabet() makes these
 
 
 def _low(text):

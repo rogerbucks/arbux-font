@@ -109,6 +109,7 @@ MARKS_ = {
 }
 ABOUT = "Newa letters hang from a line that runs along the top of the whole word, and are as tall as capitals. About ten letters, the digits and the punctuation have no line. Vowel signs sit above, below, before or after the letter."
 alphabet(globals(), FORMS, words=NOTES, bold=0.68, high=0.98, depth=0.35, marks=MARKS_, pairs=lambda a, b: False, always=tuple(u for u, t in FORMS.items() if "J " in t))
+LETTERS = globals()["LETTERS"]  # alphabet() makes this
 
 
 def _over(f, before):

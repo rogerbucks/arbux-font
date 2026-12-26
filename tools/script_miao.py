@@ -163,6 +163,7 @@ MARKS_ = {
 }
 ABOUT = "Miao (Pollard) letters are plain shapes as tall as capitals. Vowels are small signs that follow the letter. How high the vowel stands shows the tone."
 alphabet(globals(), FORMS, words=NOTES, bold=0.8, depth=0.35, marks=MARKS_, pairs=lambda a, b: False)
+LETTERS, MARKS, zone, anchors = (globals()[k] for k in ("LETTERS", "MARKS", "zone", "anchors"))  # alphabet() makes these
 METRICS = (1510, -560)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))

@@ -195,12 +195,13 @@ SUBS = {
 }
 ABOUT = "Balinese letters are round bowls and arches as tall as capitals, and many begin with a small hook at the upper left. Vowel signs stand above, below, before or after the letter. Not listed, because no published font has them yet: U+1B4E and U+1B4F, a comma and a full stop turned upside down, and U+1B7F, a short panti. Their shapes are a guess from their names."
 alphabet(globals(), FORMS, words=NOTES, bold=0.80, depth=0.35, marks=MARKS_, pairs=lambda a, b: False)
+WORDS = globals()["WORDS"]  # alphabet() makes this
 UNSEEN = (0x1B4E, 0x1B4F, 0x1B7F)                           # new in Unicode 16; in no published font, so there is nothing to check them against
 WORDS = {u: w for u, w in WORDS.items() if u not in UNSEEN}
 STEMS = ({f"uni{u:04X}.below" for u in (0x1B13, 0x1B15, 0x1B17, 0x1B18, 0x1B22, 0x1B25, 0x1B2A, 0x1B30, 0x1B33, 0x1B45, 0x1B47)}, -.92)      # these end in a stem, and at this height
 _side = {u: (3.08, 3.26) for u in (0x1B0B, 0x1B27, 0x1B31, 0x1B32, 0x1B48, 0x1B4A)}
 stack(globals(), 0x1B44, SUBS, LOW, wide=(*_side, 0x1B0C, 0x1B1B, 0x1B28, 0x1B2C, 0x1B46, 0x1B4B), beside={**_side, 0x1B0C: (3.26, 3.4), 0x1B28: (3.1, 3.1)})
-FEATURES = "feature ccmp {\n sub uni1B3C by uni1B3C uni1B42;\n} ccmp;\n" + FEATURES      # the vowel sign l has one part below and one above
+FEATURES = "feature ccmp {\n sub uni1B3C by uni1B3C uni1B42;\n} ccmp;\n" + globals()["FEATURES"]      # the vowel sign l has one part below and one above
 # These run on from the letter's last stem on purpose
 ATTACHED = {"uni1B38", "uni1B38.low"} | {f"uni{u:04X}.below" for u in (0x1B23, 0x1B26, 0x1B2F, 0x1B32, 0x1B49)}
 METRICS = (1410, -1210)
