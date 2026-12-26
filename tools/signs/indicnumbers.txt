@@ -1,0 +1,11 @@
+# Common Indic number forms, U+A830-A839. Drawn by hand; edit here.
+A830 / M 5 4 L 5 96 / north indic fraction one quarter
+A831 / M 5 4 L 5 96 M 33 4 L 33 96 / north indic fraction one half
+A832 / M 5 4 L 5 96 M 33 4 L 33 96 M 61 4 L 61 96 / north indic fraction three quarters
+A833 / M 4 60 L 68 40 / north indic fraction one sixteenth
+A834 / M 4 46 L 68 26 M 4 74 L 68 54 / north indic fraction one eighth
+A835 / M 4 32 L 68 12 M 4 60 L 68 40 M 4 88 L 68 68 / north indic fraction three sixteenths
+A836 / O 24 50 20 20 / north indic quarter mark
+A837 / O 23 73 19 19 M 9 60 C 24 42 50 24 74 4 / north indic placeholder mark
+A838 / M 66 -4 C 84 56 66 112 4 100 / north indic rupee mark
+A839 / M 84 0 C 60 -8 46 14 56 34 C 66 54 84 60 72 84 C 58 106 24 110 4 98 / north indic quantity mark

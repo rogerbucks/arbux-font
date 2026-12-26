@@ -60,8 +60,8 @@ U+1162D | 𑘭 | letter | bottom/middle middle, middle/top middle/right | normal
 U+1162E | 𑘮 | letter | middle middle | normal | no | 1 | a slanting stroke from the line that bends into a deep bowl whose right side is a stem
 U+1162F | 𑘯 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | two rings side by side that hang from the line on a short stem between them
 U+11630 | 𑘰 | letter | none | normal | no | 1 | the vowel sign aa, after the letter: a straight stem that hangs from the line
-U+11631 | 𑘱 | letter | none | tall | no | 1 | the vowel sign i, after the letter: a stem whose top goes up through the line and over to the left in an arch
-U+11632 | 𑘲 | letter | bottom/middle middle/right | tall | no | 1 | the vowel sign ii, after the letter: an arch above the line that comes back over the letter, and a stem that ends in a narrow loop
+U+11631 | 𑘱 | letter | top/over left/middle? | tall | no | 1 | the vowel sign i, after the letter: a stem whose top goes up through the line and over to the left in an arch
+U+11632 | 𑘲 | letter | top/over left/middle?, bottom/middle middle/right | tall | no | 1 | the vowel sign ii, after the letter: an arch above the line that comes back over the letter, and a stem that ends in a narrow loop
 U+11633 | ◌𑘳 | below | 0 | small | yes | 1 | the vowel u: a hook below that swings to the left
 U+11634 | ◌𑘴 | below | 0 | small | yes | 1 | the vowel uu: a hook below, open at the lower right, whose top runs down to the right
 U+11635 | ◌𑘵 | below | 0 | small | yes | 1 | the vowel vocalic r: a small bowl below, open at the right

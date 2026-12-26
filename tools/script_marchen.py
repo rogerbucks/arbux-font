@@ -85,6 +85,7 @@ _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0x11C72, 0x11C90)]; _words += " " + " ".join(l + _m[(i * 7 + j) % len(_m)] for i, l in enumerate(_c) for j in range(4))
 QA = dict(
+    own_box=True,      # the published font sets its letters a little off the baseline, so the letters' own height is compared
     code="Marc", ocr=None, letters=[c for c in _l if c not in "𑲩𑲱𑲴"], words=_words, ref="𑱲", marks=_m, joined=False,
     trusted=["npm/noto-sans-marchen"], pointed=_words, room=(-1500, 1530))
 ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𑲄𑲤", "where two strokes meet": "𑲏"}      # looked at zoomed in (qa_zoom.py)

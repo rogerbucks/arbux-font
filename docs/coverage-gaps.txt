@@ -11,20 +11,13 @@
 3248-324F | to draw | Enclosed CJK Letters and Months. Missing symbols and letters, being drawn from 2026-12-26
 4DC0-4DFF | to draw | Yijing Hexagram Symbols. Missing symbols and letters, being drawn from 2026-12-26
 A7CB-A7CF A7D2 A7D4 A7DA-A7DD A7E2 A7F1 | to draw | Latin Extended-D. Missing symbols and letters, being drawn from 2026-12-26
-A830-A839 | to draw | Common Indic Number Forms. Missing symbols and letters, being drawn from 2026-12-26
 AB6C-AB6D | to draw | Latin Extended-E. Missing symbols and letters, being drawn from 2026-12-26
 FE50-FE52 FE54-FE66 FE68-FE6B | to draw | Small Form Variants. Missing symbols and letters, being drawn from 2026-12-26
 FFFC-FFFD | to draw | Specials. Missing symbols and letters, being drawn from 2026-12-26
 10190-1019C | to draw | Ancient Symbols. Missing symbols and letters, being drawn from 2026-12-26
-102E0-102FB | to draw | Coptic Epact Numbers. Missing symbols and letters, being drawn from 2026-12-26
 107BB-107BF | to draw | Latin Extended-F. Missing symbols and letters, being drawn from 2026-12-26
-16FE2-16FE3 16FF0-16FF6 | to draw | Ideographic Symbols and Punctuation. Missing symbols and letters, being drawn from 2026-12-26
-1B123-1B128 | to draw | Kana Extended-A. Old Japanese letters, being drawn
-1B168 | to draw | Small Kana Extension. Old Japanese letters, being drawn
 1CC00-1CCFC 1CD00-1CEB3 1CEBA-1CEBF | to draw | Symbols for Legacy Computing Supplement. Missing symbols and letters, being drawn from 2026-12-26
 1CEC0-1CED0 1CED2-1CED4 1CEDD-1CEFD | to draw | Miscellaneous Symbols Supplement. Missing symbols and letters, being drawn from 2026-12-26
-1CF00-1CF2D 1CF30-1CF46 1CF50-1CFC3 | to draw | Znamenny Musical Notation. Missing symbols and letters, being drawn from 2026-12-26
-1D000-1D0F5 | to draw | Byzantine Musical Symbols. Missing symbols and letters, being drawn from 2026-12-26
 1D127-1D128 1D1EB-1D1FF | to draw | Musical Symbols. Missing symbols and letters, being drawn from 2026-12-26
 1D250-1D281 | to draw | Musical Symbols Supplement. Missing symbols and letters, being drawn from 2026-12-26
 1D2C0-1D2D3 | to draw | Kaktovik Numerals. Missing symbols and letters, being drawn from 2026-12-26
@@ -33,8 +26,6 @@ FFFC-FFFD | to draw | Specials. Missing symbols and letters, being drawn from 20
 1D6A6 | to draw | Mathematical Alphanumeric Symbols. Missing symbols and letters, being drawn from 2026-12-26
 1DB00-1DB1C | to draw | Miscellaneous Symbols and Arrows Extended. Missing symbols and letters, being drawn from 2026-12-26
 1DF1F-1DF24 1DF2B-1DF81 1DF90-1DF96 1DFCD-1DFFF | to draw | Latin Extended-G. Missing symbols and letters, being drawn from 2026-12-26
-1EC71-1ECB4 | to draw | Indic Siyaq Numbers. Missing symbols and letters, being drawn from 2026-12-26
-1ED01-1ED3D | to draw | Ottoman Siyaq Numbers. Missing symbols and letters, being drawn from 2026-12-26
 1F1AE | to draw | Enclosed Alphanumeric Supplement. Missing symbols and letters, being drawn from 2026-12-26
 1F322-1F323 1F394-1F395 1F398 1F39C-1F39D 1F3F1-1F3F2 1F3F6 1F4FE 1F53E-1F548 1F54F 1F568-1F56E 1F571-1F572 1F57B-1F586 1F588-1F589 1F58E-1F58F 1F591-1F594 1F597-1F5A3 1F5A6-1F5A7 1F5A9-1F5B0 1F5B3-1F5BB 1F5BD-1F5C1 1F5C5-1F5D0 1F5D4-1F5DB 1F5DF-1F5E0 1F5E2 1F5E4-1F5E7 1F5E9-1F5EE 1F5F0-1F5F2 1F5F4-1F5F9 | to draw | Miscellaneous Symbols and Pictographs. Missing symbols and letters, being drawn from 2026-12-26
 1F6C6-1F6CA 1F6D3-1F6D4 1F6D9 1F6E6-1F6E8 1F6EA 1F6F1-1F6F2 | to draw | Transport and Map Symbols. Missing symbols and letters, being drawn from 2026-12-26

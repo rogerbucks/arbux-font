@@ -1,0 +1,72 @@
+OTTOMANSIYAQ: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+The numbers are shortened Arabic words. Tens begin with a small hook at the left, thousands have a tall arch.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+1ED01 | 𞴁 | 15 | 100 | number one
+U+1ED02 | 𞴂 | 57 | 100 | number two
+U+1ED03 | 𞴃 | 99 | 100 | number three
+U+1ED04 | 𞴄 | 157 | 78 | number four
+U+1ED05 | 𞴅 | 224 | 51 | number five
+U+1ED06 | 𞴆 | 273 | 28 | number six
+U+1ED07 | 𞴇 | 116 | 78 | number seven
+U+1ED08 | 𞴈 | 162 | 53 | number eight
+U+1ED09 | 𞴉 | 142 | 75 | number nine
+U+1ED0A | 𞴊 | 234 | 58 | number ten
+U+1ED0B | 𞴋 | 252 | 63 | number twenty
+U+1ED0C | 𞴌 | 249 | 56 | number thirty
+U+1ED0D | 𞴍 | 229 | 78 | number forty
+U+1ED0E | 𞴎 | 282 | 52 | number fifty
+U+1ED0F | 𞴏 | 210 | 52 | number sixty
+U+1ED10 | 𞴐 | 188 | 78 | number seventy
+U+1ED11 | 𞴑 | 167 | 56 | number eighty
+U+1ED12 | 𞴒 | 200 | 81 | number ninety
+U+1ED13 | 𞴓 | 95 | 100 | number one hundred
+U+1ED14 | 𞴔 | 160 | 101 | number two hundred
+U+1ED15 | 𞴕 | 86 | 100 | number three hundred
+U+1ED16 | 𞴖 | 82 | 179 | number four hundred
+U+1ED17 | 𞴗 | 101 | 146 | number five hundred
+U+1ED18 | 𞴘 | 111 | 100 | number six hundred
+U+1ED19 | 𞴙 | 77 | 179 | number seven hundred
+U+1ED1A | 𞴚 | 67 | 146 | number eight hundred
+U+1ED1B | 𞴛 | 72 | 179 | number nine hundred
+U+1ED1C | 𞴜 | 176 | 100 | number one thousand
+U+1ED1D | 𞴝 | 104 | 145 | number two thousand
+U+1ED1E | 𞴞 | 267 | 101 | number three thousand
+U+1ED1F | 𞴟 | 226 | 138 | number four thousand
+U+1ED20 | 𞴠 | 270 | 101 | number five thousand
+U+1ED21 | 𞴡 | 239 | 101 | number six thousand
+U+1ED22 | 𞴢 | 275 | 101 | number seven thousand
+U+1ED23 | 𞴣 | 197 | 134 | number eight thousand
+U+1ED24 | 𞴤 | 274 | 101 | number nine thousand
+U+1ED25 | 𞴥 | 155 | 100 | number ten thousand
+U+1ED26 | 𞴦 | 175 | 108 | number twenty thousand
+U+1ED27 | 𞴧 | 159 | 100 | number thirty thousand
+U+1ED28 | 𞴨 | 199 | 100 | number forty thousand
+U+1ED29 | 𞴩 | 161 | 100 | number fifty thousand
+U+1ED2A | 𞴪 | 114 | 100 | number sixty thousand
+U+1ED2B | 𞴫 | 167 | 100 | number seventy thousand
+U+1ED2C | 𞴬 | 116 | 100 | number eighty thousand
+U+1ED2D | 𞴭 | 180 | 100 | number ninety thousand
+U+1ED2E | 𞴮 | 154 | 81 | marratan
+U+1ED2F | 𞴯 | 151 | 56 | alternate number two
+U+1ED30 | 𞴰 | 94 | 100 | alternate number three
+U+1ED31 | 𞴱 | 164 | 100 | alternate number four
+U+1ED32 | 𞴲 | 119 | 100 | alternate number five
+U+1ED33 | 𞴳 | 84 | 100 | alternate number six
+U+1ED34 | 𞴴 | 87 | 137 | alternate number seven
+U+1ED35 | 𞴵 | 80 | 133 | alternate number eight
+U+1ED36 | 𞴶 | 130 | 100 | alternate number nine
+U+1ED37 | 𞴷 | 105 | 100 | alternate number ten
+U+1ED38 | 𞴸 | 82 | 179 | alternate number four hundred
+U+1ED39 | 𞴹 | 84 | 146 | alternate number six hundred
+U+1ED3A | 𞴺 | 150 | 139 | alternate number two thousand
+U+1ED3B | 𞴻 | 262 | 101 | alternate number ten thousand
+U+1ED3C | 𞴼 | 50 | 89 | fraction one half
+U+1ED3D | 𞴽 | 66 | 82 | fraction one sixth

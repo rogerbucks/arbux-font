@@ -42,7 +42,7 @@ FORMS, NOTES = table("""
 10A30 / G A .38 .94 .36 .05 M .10 .97 C .17 .92 .18 .85 .18 .77 C .18 .67 .12 .59 .05 .55 C .17 .52 .31 .52 .45 .52 M .62 .98 C .51 .65 .42 .35 .36 .03 / like the digit 4 with a small bent stroke instead of its slanted arm
 10A31 / G A .29 .94 .27 .05 M .15 .56 C .08 .63 .06 .69 .06 .75 C .06 .88 .15 .94 .28 .94 C .45 .94 .54 .85 .54 .73 C .54 .46 .11 .38 .11 .16 C .11 .08 .17 .03 .27 .03 C .35 .03 .42 .05 .48 .08 / like the digit 2 with a hook at its top
 10A32 / G A .28 .94 .34 .05 M .13 .56 C .08 .62 .06 .68 .06 .75 C .06 .87 .15 .94 .28 .94 C .46 .94 .54 .82 .54 .65 C .54 .44 .45 .23 .34 .05 M .70 .98 C .63 .77 .58 .62 .51 .39 M .52 .49 C .73 .46 .85 .37 .85 .22 C .85 .15 .82 .08 .77 .02 / an arch that starts with a hook at the left and comes down as a leaning stem, with a bent arm to the right and a second stroke that rises to the upper right
-10A33 / G A .31 .88 .45 .05 M .20 .98 C .09 .73 .05 .54 .05 .46 C .05 .35 .12 .32 .23 .32 C .35 .32 .46 .34 .58 .38 M .27 .72 C .34 .74 .38 .75 .45 .75 C .58 .75 .62 .67 .62 .58 C .62 .38 .55 .19 .45 .01 / a leaning stroke that turns into a bar to the right, and a hook over it that comes down as a stem
+10A33 / G W .7 A .31 .88 .45 .05 M .20 .98 C .09 .73 .05 .54 .05 .46 C .05 .35 .12 .32 .23 .32 C .35 .32 .46 .34 .58 .38 M .27 .72 C .34 .74 .38 .75 .45 .75 C .58 .75 .62 .67 .62 .58 C .62 .38 .55 .19 .45 .01 / a leaning stroke that turns into a bar to the right, and a hook over it that comes down as a stem
 10A34 / G A .38 .88 .10 .05 M .03 .75 C .27 .75 .46 .85 .60 .95 L .10 .01 / like the digit 7 with a bent bar
 10A35 / G A .32 .94 .25 .05 M .02 .88 C .14 .93 .23 .94 .32 .94 C .48 .94 .54 .86 .54 .73 C .54 .48 .40 .23 .25 .02 M .51 .43 C .73 .42 .81 .52 .81 .64 C .81 .73 .78 .79 .79 .87 C .79 .91 .81 .95 .82 .98 / like the digit 7 with a rounded corner, with a small arm at the right that turns up
 10A40 / G M .31 .97 C .26 .65 .17 .31 .06 .03 / the number 1: one leaning stroke
@@ -58,8 +58,8 @@ FORMS, NOTES = table("""
 10A51 / G W .5 O .18 .58 .13 .13 / a small ring at half height
 10A52 / G O .30 .54 .25 .24 / a ring at half height
 10A53 / G M .79 .88 C .69 .93 .58 .94 .46 .94 C .19 .94 .06 .77 .06 .52 C .06 .23 .19 .06 .48 .06 C .62 .06 .75 .08 .88 .13 M .06 .52 C .38 .58 .69 .56 .95 .52 / a big half ring open to the right with a bar from its middle, like the letter E
-10A54 / G W .4 O .46 .52 .44 .41 M .25 .72 C .34 .78 .45 .77 .46 .63 C .47 .51 .43 .38 .48 .31 C .55 .24 .65 .29 .70 .36 M .23 .25 C .18 .38 .19 .51 .34 .52 C .50 .54 .65 .55 .90 .55 / a lucky sign: a ring that holds a cross with four bent arms
-10A55 / G W .4 O .37 .94 .12 .12 O .80 .91 .12 .12 O .10 .55 .12 .12 O .55 .54 .12 .12 O .98 .50 .12 .12 O .23 .18 .12 .12 O .67 .15 .12 .12 / a lotus: six small rings around a seventh
+10A54 / G W .1 O .46 .52 .44 .41 M .25 .72 C .34 .78 .45 .77 .46 .63 C .47 .51 .43 .38 .48 .31 C .55 .24 .65 .29 .70 .36 M .20 .20 C .18 .38 .19 .51 .34 .52 C .50 .54 .65 .55 .90 .55 / a lucky sign: a ring that holds a cross with four bent arms
+10A55 / G W .1 O .37 .94 .12 .12 O .80 .91 .12 .12 O .10 .55 .12 .12 O .55 .54 .12 .12 O .98 .50 .12 .12 O .23 .18 .12 .12 O .67 .15 .12 .12 / a lotus: six small rings around a seventh
 10A56 / G M .30 .97 C .25 .65 .17 .31 .06 .03 / one leaning stroke
 10A57 / G M .28 .97 C .24 .65 .15 .31 .05 .03 M .52 .97 C .48 .65 .39 .31 .28 .03 / two leaning strokes side by side
 10A58 / G M .05 .56 C .15 .63 .32 .65 .42 .58 C .52 .51 .62 .51 .71 .58 C .81 .65 .92 .63 1.00 .58 C 1.09 .52 1.23 .54 1.36 .60 M .02 .30 C .12 .37 .29 .39 .39 .32 C .49 .25 .58 .25 .68 .32 C .78 .39 .89 .37 .97 .32 C 1.06 .25 1.20 .28 1.33 .34 / two wavy lines, one over the other
@@ -155,4 +155,4 @@ QA = dict(
     code="Khar", ocr=None, letters=[c for c in _l if c not in ""], words=_words, ref="𐨐", marks=_m, joined=False,
     trusted=["npm/noto-sans-kharoshthi"], pointed=_words, room=(-800, 1530), under=0.7, touch="[𐨁𐨂𐨃𐨅𐨆𐨌𐨎𐨹𐨿]")
 GALLERY = ("Central Asia", None, None)
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𐩆𐨯", "where two strokes meet": "𐨲𐩇"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𐩆𐨯", "where two strokes meet": "𐨲𐩇", "small second and joined letters: a corner or a curl where two strokes meet, looked at one by one": "uni10A2F_uni10A3F_uni10A24".split()}      # looked at zoomed in (qa_zoom.py)
