@@ -8,6 +8,7 @@ A script with many characters can say how to split them for its readers: READER 
 """
 import base64, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
+from fontTools.ttLib import TTFont
 import build_script as bs
 
 GENESIS = "בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ׃ וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹהִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם׃"
@@ -340,10 +341,17 @@ def small_parts(script):
     return parts
 
 
+def line(script):
+    """Line height that keeps letters with long tails, such as Balinese, out of the row below."""
+    g = TTFont(f"{bs.OUT}/{bs.family(script).replace(' ', '')}[opsz,wght].ttf"); hh, box, up = g["hhea"], g["glyf"], g["head"].unitsPerEm; used = [box[n] for n in set(g.getBestCmap().values())]
+    over = max(hh.descent - min(getattr(b, "yMin", 0) for b in used), max(getattr(b, "yMax", 0) for b in used) - hh.ascent)
+    return round(max(1.3, (hh.ascent - hh.descent + 2 * over) / up), 2)
+
+
 def small(scripts=SMALL, out="small", title="the smaller scripts"):
     """One page for several scripts: the page for one script, with a list at the top. The address ends in #cherokee and so on."""
     b64 = lambda p: base64.b64encode(open(p, "rb").read()).decode(); font = lambda s: f"{bs.OUT}/{bs.family(s).replace(' ', '')}[opsz,wght].woff2"
-    every = {s: dict(name=name(s), lang=l, dir="rtl" if s in bs.RTL else "ltr", version="1", parts=small_parts(s)) for s, l in scripts.items()}
+    every = {s: dict(name=name(s), lang=l, dir="rtl" if s in bs.RTL else "ltr", version="1", line=line(s), parts=small_parts(s)) for s, l in scripts.items()}
     page = PAGE % dict(name="SCRIPT", latin=b64(f"{bs.bv.ROOT}/fonts/variable/ArbuxSans[opsz,wght].woff2"), font="FONT", lang="LANG", dir="DIR", own="", version="VERSION", parts="PARTS")
 
     def swap(a, b):
@@ -355,12 +363,13 @@ def small(scripts=SMALL, out="small", title="the smaller scripts"):
     swap("Does this SCRIPT look right?", 'Does this <span class="nm"></span> look right?'); swap("someone who reads SCRIPT?", 'someone who reads <span class="nm"></span>?')
     swap("const parts=PARTS, KEY='arbux-reader-SCRIPT',", f"const ALL={json.dumps(every, ensure_ascii=False)};let key=ALL[location.hash.slice(1)]?location.hash.slice(1):Object.keys(ALL)[0],now=ALL[key];const")
     swap("(KEY)", "('arbux-reader-'+now.name)"); swap("(KEY,", "('arbux-reader-'+now.name,")
-    swap("$('parts').innerHTML=parts.map(", "const draw=()=>{now=ALL[key];document.body.style.setProperty('--new','Arbux-'+key);for(const n of document.querySelectorAll('.nm'))n.textContent=now.name;$('pick').value=key;$('parts').innerHTML=now.parts.map(")
+    swap("$('parts').innerHTML=parts.map(", "const draw=()=>{now=ALL[key];document.body.style.setProperty('--new','Arbux-'+key);document.body.style.setProperty('--line-height',now.line);for(const n of document.querySelectorAll('.nm'))n.textContent=now.name;$('pick').value=key;$('parts').innerHTML=now.parts.map(")
     swap('lang="LANG" dir="DIR"', 'lang="${now.lang}" dir="${now.dir}"'); swap("</section>`).join('');", "</section>`).join('')};")
     swap("'SCRIPT reader test, preview VERSION'", "now.name+' reader test, preview '+now.version"); swap("of parts)", "of now.parts)")
     swap("const start=d=>{", "$('pick').innerHTML=Object.keys(ALL).map(k=>`<option value=\"${k}\">${ALL[k].name}</option>`).join('');$('pick').addEventListener('change',e=>{key=e.target.value;st={bad:{},f:{}};draw();start()});draw();\nconst start=d=>{")
     swap("hot.snapshot(()=>st)", "hot.snapshot(()=>({...st,key}))"); swap("const s=d&&d.bad?d:load();", "if(d&&ALL[d.key]){key=d.key;draw()}const s=d&&d.bad?d:load();")
     swap("header p{", "header select{background:#fff;color:#14172b;max-width:20em}header p{")
+    swap(".big button{font-size:56px;line-height:1.3;", ".big button{font-size:56px;line-height:var(--line-height);"); swap(".mid button{font-size:40px;line-height:1.3;", ".mid button{font-size:40px;line-height:var(--line-height);")
     if out != "small":
         swap('Does this <span class="nm"></span> look right?', 'Do these <span class="nm"></span> letters look right?'); swap("It takes about five minutes.", "There are many signs, so do only the parts you read.")
         swap("</title>", f'</title><meta name="claude:search" content="A test page for people who read {title}. They tap letters or words that look wrong in the Arbux preview fonts, answer three short questions and copy the result to send back.">')
