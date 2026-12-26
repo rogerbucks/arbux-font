@@ -542,6 +542,8 @@ _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3),
 _words += " " + " ".join(l + chr(m) for l in _l[::9] for m in MARKS_)
 # The first article of the Universal Declaration of Human Rights in Amharic
 _article = "የሰው፡ልጅ፡ሁሉ፡ሲወለድ፡ነጻና፡በክብርና፡በመብትም፡እኩልነት፡ያለው፡ነው። የተፈጥሮ፡ማስተዋልና፡ሕሊና፡ስላለው፡አንዱ፡ሌላውን፡በወንድማማችነት፡መንፈስ፡መመልከት፡ይገባዋል።"
+READER = {"The main letters": [c for c in _l if c <= "ፚ"], "Letters for other languages": [c for c in _l if c > "፼"],
+          "Punctuation, numbers and signs": [chr(u) for u in FORMS if 0x135B <= u <= 0x137C] + ["በ" + chr(u) for u in MARKS_]}      # how the reader test splits them (make_reader_page.py)
 QA = dict(
     code="Ethi", ocr="amh", again=True, letters=_l, words="tesseract:amh", ref="በ", marks=[chr(u) for u in MARKS_], joined=False,
     trusted=["npm/noto-sans-ethiopic", "npm/noto-serif-ethiopic"], pointed=_article + " " + _words, room=(-560, 1500))
