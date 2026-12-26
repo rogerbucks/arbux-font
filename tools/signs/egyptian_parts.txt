@@ -56,22 +56,22 @@
 13B69 / W .7 <parts_ram_t 3 32> <parts_ram_t 101 32 -1 1> <parts_ram_t 3 79> <parts_ram_t 101 79 -1 1> M 26 49 C 44 50 60 97 78 95 M 78 49 C 60 50 44 97 26 95 / four rams' heads on necks that cross in the middle
 1313E / W .85 <parts_ram_s 9 -11 .55 .55> <parts_wave_s 3 3 .64 .8> M 36 42 L 36 82 <parts_fork 36 97> / a ram's head with wavy horns on a forked staff
 130FE / M 14 97 C 4 92 2 84 8 78 L 23 62 L 41 62 C 48 72 51 84 48 97 Z M 23 62 C 23 54 19 49 11 46 M 41 62 C 41 54 44 50 50 46 M 47 72 C 50 62 58 59 61 62 C 62 70 56 76 49 78 D 24 77 / the head of an ox with short horns curving outwards
-13B6A / <parts_ox_b> M 24 60 C 24 44 16 42 4 34 M 38 54 C 38 46 48 42 53 33 M 28 90 L 34 97 / the head of an ox with spread horns and a short beard
+13B6A / N 0.4 <parts_ox_b> M 24 60 C 24 44 16 42 4 34 M 38 54 C 38 46 48 42 53 33 M 28 90 L 34 97 / the head of an ox with spread horns and a short beard
 13100 / M 22 54 C 28 46 36 42 46 41 C 62 40 76 32 93 18 C 82 44 80 70 88 97 C 78 84 66 74 54 78 C 46 82 48 97 34 97 C 18 97 20 74 22 54 Z M 23 52 C 12 50 6 42 8 30 M 42 42 C 34 34 32 26 36 15 D 35 64 / the head of a bull lowered to attack
 13B6B / M 26 48 C 36 40 54 40 64 48 C 70 62 63 70 60 80 C 64 97 26 97 30 80 C 27 70 20 62 26 48 M 30 80 C 38 74 52 74 60 80 D 37 62 .8 D 53 62 .8 M 26 48 C 18 44 14 38 13 30 M 64 48 C 72 44 76 38 77 30 M 25 62 C 14 70 5 66 3 58 C 10 52 18 54 24 57 M 65 62 C 76 70 85 66 87 58 C 80 52 72 54 66 57 / the head of an ox seen from the front
 13B6C / W .85 M 32 56 C 38 50 50 50 56 56 L 82 62 L 76 78 L 64 97 L 54 82 C 46 84 40 86 34 92 C 26 98 16 96 17 86 L 27 70 C 28 64 29 60 32 56 M 32 56 C 18 58 8 52 3 40 M 50 52 C 58 38 54 32 50 26 M 32 56 C 40 46 24 34 20 22 C 18 12 12 10 5 14 M 56 56 L 64 46 L 58 62 D 40 64 .9 / a bull's head lowered to attack with a cobra between its horns
-13B6D / <parts_ox 7 -26> M 14 63 C -2 72 2 90 18 97 / an ox head with a line hanging down from its mouth
-13B6E / <parts_ox 0 -26> M 16 43 C 24 60 18 80 12 97 / an ox head with a rope around its nose
-13B6F / W .9 <parts_ox 0 -15 .85 .85> M 21 62 L 24 79 M 41 48 L 60 62 C 52 70 46 76 42 84 M 24 79 L 10 85 C 2 89 3 97 12 97 L 60 97 C 60 88 56 84 48 84 L 28 84 / the front part of an ox with its leg folded under it
+13B6D / W 0.93 N 0.2 <parts_ox 7 -26> M 14 63 C -2 72 2 90 18 97 / an ox head with a line hanging down from its mouth
+13B6E / W 0.93 N 0.2 <parts_ox 0 -26> M 16 43 C 24 60 18 80 12 97 / an ox head with a rope around its nose
+13B6F / W 0.77 N 0.2 <parts_ox 0 -15 .85 .85> M 21 62 L 24 79 M 41 48 L 60 62 C 52 70 46 76 42 84 M 24 79 L 10 85 C 2 89 3 97 12 97 L 60 97 C 60 88 56 84 48 84 L 28 84 / the front part of an ox with its leg folded under it
 13B70 / W .85 <parts_ox 0 28 .75 .75> M 36 80 L 64 83 L 77 78 L 90 91 M 36 91 L 66 94 L 76 89 L 82 97 L 95 97 L 90 91 / an ox head joined to a foreleg with the hoof behind
 130FF / <parts_cow> M 44 69 C 48 56 60 52 70 56 C 70 68 60 77 48 77 / the head of a cow without horns, one ear behind
-13B71 / <parts_ox_b 0 2> M 28 92 L 33 98 / a hornless cow head with an ear and a short beard
+13B71 / N 0.4 <parts_ox_b 0 2> M 28 92 L 33 98 / a hornless cow head with an ear and a short beard
 13B72 / <parts_cow> / a plain rounded cow head without horns or ears
 13B73 / <parts_cow 50 0> <parts_cow 49 0 -1 1> / two plain cow heads standing nose to nose
 :parts_calf = M 24 60 C 18 58 6 62 4 56 C 4 50 12 40 22 42 C 30 44 32 50 32 56 L 50 58 M 14 41 L 5 30 M 24 42 L 30 30 D 16 51 .6 M 24 60 C 28 68 27 74 28 81
 13B74 / W .85 <parts_calf> <parts_calf 100 0 -1 1> M 36 62 L 36 80 L 64 80 L 64 62 M 28 81 C 26 88 26 94 20 97 M 36 80 C 34 88 38 94 42 97 M 72 81 C 74 88 74 94 80 97 M 64 80 C 66 88 62 94 58 97 / the front parts of two oxen standing, joined back to back
 13B75 / W .85 <parts_calf 0 14> <parts_calf 100 14 -1 1> M 4 97 C 20 98 28 97 28 88 M 96 97 C 80 98 72 97 72 88 M 28 95 L 72 95 M 38 76 L 38 90 M 62 76 L 62 90 / the front parts of two oxen lying down, joined back to back
-13B76 / <parts_jackal> M 18 84 C 40 74 62 66 72 54 C 80 42 70 32 62 44 C 54 58 44 78 31 97 / a jackal's head with a rope looped round its neck
+13B76 / W 0.8 N 0.2 <parts_jackal> M 18 84 C 40 74 62 66 72 54 C 80 42 70 32 62 44 C 54 58 44 78 31 97 / a jackal's head with a rope looped round its neck
 13B77 / <parts_jackal 75 0 -1 1> M 3 72 L 77 72 / a jackal's head looking back over a level line
 13B78 / <parts_jackal_n> M 44 62 L 60 66 C 72 62 82 58 85 48 C 74 42 66 52 60 66 L 80 82 M 60 66 L 70 92 / a jackal's head with a string tied in a bow round its neck
 13B79 / <parts_jackal_n 70 0 -1 1> M 3 78 C 14 62 26 66 40 66 C 52 72 60 70 60 62 C 58 54 48 58 40 66 C 26 70 14 76 6 88 / a jackal's head looking back with a band of string round its neck
@@ -83,14 +83,14 @@
 13B7E / <parts_jackal_c> / a jackal's head set in a small cup-like base
 :parts_hands = M 58 74 L 14 65 L 9 34 L 3 24 M 9 34 L 14 22 M 26 67 L 24 38 L 20 28 M 24 38 L 30 27
 13B7F / W .85 <parts_jackal_c 34 5 .95 .95> <parts_hands 4 0> / a jackal's head on a base, raising two arms in front
-13B80 / W .85 <parts_jackal_c 36 0> M 72 62 L 40 61 L 22 28 L 15 24 M 22 28 L 20 17 M 63 74 L 30 72 L 10 34 L 3 30 M 10 34 L 7 20 / a jackal's head on a base with two arms stretched up in front
+13B80 / W .85 N 0.4 <parts_jackal_c 36 0> M 72 62 L 40 61 L 22 28 L 15 24 M 22 28 L 20 17 M 63 74 L 30 72 L 10 34 L 3 30 M 10 34 L 7 20 / a jackal's head on a base with two arms stretched up in front
 1310A / M 9 24 L 24 24 L 28 4 L 34 18 L 41 4 L 41 30 C 40 34 36 34 32 34 L 9 34 C 1 33 1 25 9 24 Z M 30 34 L 30 97 / a dog-like head with tall ears on a straight neck
 13B81 / <parts_seth> M 27 44 L 27 84 <parts_fork 27 97> D 22 23 .5 / a dog-like head on a stick with a forked end
 13109 / <parts_long_h> M 41 42 L 41 97 L 31 97 L 31 43 / the head and long neck of a horned animal
-13B83 / <parts_long_h> M 41 42 L 41 85 M 31 43 L 31 85 <parts_fork 36 97> M 12 91 L 58 91 / a horned head on a long forked neck, crossed by a line near the foot
+13B83 / N 0.8 <parts_long_h> M 41 42 L 41 85 M 31 43 L 31 85 <parts_fork 36 97> M 12 91 L 58 91 / a horned head on a long forked neck, crossed by a line near the foot
 13B82 / <parts_long_h> M 41 42 L 41 85 M 31 43 L 31 85 <parts_fork 36 97> / a horned head on a long neck with a forked end
-13108 / M 6 28 C 12 14 34 10 34 24 L 34 38 L 8 38 C 2 36 3 32 6 28 M 14 17 L 6 4 M 27 15 L 35 4 M 34 23 C 38 14 42 14 42 20 C 41 25 38 28 34 29 D 18 27 .8 M 22 38 L 22 97 M 9 87 L 35 87 / a horned animal's head on a thin neck with a cross line
-13B84 / M 14 26 C 20 22 28 22 34 26 C 36 34 28 40 28 50 L 20 50 C 20 40 12 34 14 26 M 17 25 C 18 14 14 10 9 4 M 31 25 C 30 14 34 10 39 4 M 14 28 L 3 21 L 7 31 L 15 33 M 34 28 L 45 21 L 41 31 L 33 33 M 24 50 L 24 97 / the head of a horned animal seen from the front on a pole
+13108 / N 0.4 M 6 28 C 12 14 34 10 34 24 L 34 38 L 8 38 C 2 36 3 32 6 28 M 14 17 L 6 4 M 27 15 L 35 4 M 34 23 C 38 14 42 14 42 20 C 41 25 38 28 34 29 D 18 27 .8 M 22 38 L 22 97 M 9 87 L 35 87 / a horned animal's head on a thin neck with a cross line
+13B84 / W 0.93 N 0.2 M 14 26 C 20 22 28 22 34 26 C 36 34 28 40 28 50 L 20 50 C 20 40 12 34 14 26 M 17 25 C 18 14 14 10 9 4 M 31 25 C 30 14 34 10 39 4 M 14 28 L 3 21 L 7 31 L 15 33 M 34 28 L 45 21 L 41 31 L 33 33 M 24 50 L 24 97 / the head of a horned animal seen from the front on a pole
 13B85 / <parts_seth> M 27 44 L 27 97 D 22 23 .5 / a dog-like head with a short neck on top of a stick
 13B86 / <parts_seth 11 0 1.12 1.12> <parts_walk 40 50 1.05 1.05> D 35 25 .6 / a dog-like head set on two walking legs
 13B87 / <parts_ant> <parts_horns_ant> / the head of an antelope with long horns sweeping backwards
@@ -105,7 +105,7 @@
 13B8E / <parts_ant_f> <parts_horns_gaz> / the head of a gazelle with short upright horns
 13101 / M 62 36 C 50 32 42 32 34 42 C 26 50 14 44 6 52 C 0 62 4 78 16 80 C 28 86 40 84 50 82 L 54 97 L 96 97 C 96 66 88 44 74 36 M 60 37 C 56 24 74 20 74 30 C 74 38 66 42 60 37 M 8 72 C 18 72 28 72 36 66 D 42 50 D 13 57 .6 / the big blunt head of a hippopotamus
 13B8F / M 4 82 C 2 70 14 68 26 67 C 38 54 62 52 78 62 L 97 72 L 88 80 L 92 97 C 74 88 50 90 32 92 C 14 97 6 92 4 82 Z M 5 81 L 22 82 O 62 74 9 5 D 34 75 / a simplified low head of a hippopotamus
-13107 / M 26 70 C 26 61 16 70 7 67 C -1 63 1 53 4 48 L 12 43 C 16 33 22 31 28 31 C 28 18 45 18 45 34 C 55 44 58 62 58 97 L 26 97 L 26 70 D 20 51 .8 D 43 58 .7 D 41 78 .7 / the head and neck of a spotted leopard
+13107 / M 28 64 C 26 56 20 62 12 62 C 4 60 2 52 4 44 C 10 38 16 30 24 26 C 26 14 38 14 40 26 C 54 34 60 54 60 97 L 26 97 L 28 64 D 20 40 .9 M 4 48 L 14 50 D 44 48 .7 D 46 66 .7 D 38 80 .7 / the head and neck of a spotted leopard
 13B90 / M 30 72 C 34 66 32 61 27 63 C 19 66 9 62 6 56 L 14 53 M 6 56 C 2 48 6 44 12 40 C 20 30 32 22 46 19 C 64 18 76 32 76 56 L 76 97 L 63 97 C 63 72 41 72 41 97 L 21 97 C 20 86 24 80 30 72 M 46 19 C 58 22 58 34 48 38 D 28 40 / the head of a lion or lioness with its forelegs
 13102 / <parts_lion> / the front part of a lion lying down with its paw stretched out
 13B91 / W .8 <parts_lion 0 20 .8 .8> O 67 37 6 6 M 58 30 L 58 11 C 50 11 50 3 58 3 C 64 3 66 6 67 12 L 67 31 M 76 30 L 76 11 C 84 11 84 3 76 3 C 70 3 68 6 67 12 M 49 43 L 85 43 M 49 43 C 44 38 52 34 47 28 M 85 43 C 90 38 82 34 87 28 / the front part of a lying lion wearing plumes, horns, cobras and sun discs
@@ -117,14 +117,14 @@
 13B96 / W .85 <parts_lion 14 6 .94 .94> M 4 81 L 22 81 L 19 91 M 4 81 L 7 97 L 24 97 / the front part of a lying lion holding a small cup
 13B97 / W .85 <parts_sdonkey> <parts_sear2> <parts_sledge_leg> <parts_sledge> / a sledge with the front part of a donkey and one leg
 13B98 / W .85 <parts_sdonkey> <parts_sledge_leg> <parts_sledge> / a sledge with a one-eared donkey front and one leg
-13B99 / W .85 <parts_shorse> M 29 81 L 12 81 L 4 97 M 29 85 L 18 88 <parts_sledge> / a sledge with the front part of a horse and one leg
-13B9A / W .85 <parts_shorse> <parts_sledge_leg> <parts_sledge> M 60 67 L 60 55 L 86 55 L 86 67 / a sledge with the front part of a horse and a block on top
-13B9B / W .85 <parts_shorse> <parts_sledge_leg> M 20 83 L 16 97 <parts_sledge> / a sledge with the front part of a horse and two legs
+13B99 / W 0.79 N 0.2 <parts_shorse> M 29 81 L 12 81 L 4 97 M 29 85 L 18 88 <parts_sledge> / a sledge with the front part of a horse and one leg
+13B9A / W 0.79 N 0.2 <parts_shorse> <parts_sledge_leg> <parts_sledge> M 60 67 L 60 55 L 86 55 L 86 67 / a sledge with the front part of a horse and a block on top
+13B9B / W 0.79 N 0.2 <parts_shorse> <parts_sledge_leg> M 20 83 L 16 97 <parts_sledge> / a sledge with the front part of a horse and two legs
 13B9C / W .85 <parts_sdonkey 7 -6> <parts_sear2 7 -6> <parts_sledge 7 -6> M 36 79 L 20 63 L 4 74 M 36 79 L 18 84 L 30 97 / a sledge with a donkey front, one leg raised and one bent
-13B9D / W .85 <parts_shorse 0 12> <parts_sledge 0 12> / a sledge with the head of a horse and no legs
-13B9E / W .85 <parts_shorse 0 5> M 29 90 L 36 95 <parts_sledge 7 10> M 68 77 L 68 62 L 93 62 L 93 77 M 48 72 L 48 77 / a sledge with the head of a horse and a block on top
+13B9D / W 0.79 N 0.2 <parts_shorse 0 12> <parts_sledge 0 12> / a sledge with the head of a horse and no legs
+13B9E / W 0.79 N 0.2 <parts_shorse 0 5> M 29 90 L 36 95 <parts_sledge 7 10> M 68 77 L 68 62 L 93 62 L 93 77 M 48 72 L 48 77 / a sledge with the head of a horse and a block on top
 13B9F / W .85 <parts_sdonkey 0 12> <parts_sledge 0 12> / a sledge with the head of a one-eared donkey and no legs
-13BA0 / W .85 <parts_shorse 0 12> <parts_sledge 0 12> M 55 79 L 55 71 M 69 79 L 69 71 M 83 79 L 83 71 M 94 79 L 94 71 / a sledge with a horse's head and rungs rising above the rail
+13BA0 / W 0.79 N 0.2 <parts_shorse 0 12> <parts_sledge 0 12> M 55 79 L 55 71 M 69 79 L 69 71 M 83 79 L 83 71 M 94 79 L 94 71 / a sledge with a horse's head and rungs rising above the rail
 13BA1 / W .9 M 4 87 C 22 90 30 76 34 62 C 36 44 46 30 64 28 M 4 97 C 26 100 36 88 45 77 C 58 74 64 78 64 97 L 96 97 C 96 74 94 54 84 44 M 55 67 C 40 74 26 66 17 56 M 63 44 C 66 14 88 14 84 44 C 82 60 76 72 72 70 C 66 68 66 58 63 44 D 52 52 .8 / the head of an elephant with its trunk, tusk and large ear
 13BA2 / M 38 76 C 28 72 24 78 12 76 C 4 74 3 68 5 64 C 14 60 20 52 30 51 L 39 30 L 46 51 L 54 31 L 56 54 C 60 60 66 66 73 69 C 62 74 54 84 50 97 C 46 88 44 80 38 76 D 26 62 / the head of a hyena with pointed ears
 13BA3 / M 55 80 L 14 74 C 2 72 2 58 14 56 C 28 52 34 36 52 34 C 62 33 70 38 76 46 L 97 38 C 98 50 90 58 78 60 C 82 74 86 86 94 97 L 60 90 Z D 42 54 / the head of an animal with its ears laid backwards
@@ -153,8 +153,8 @@
 13BAF / M 9 57 L 106 57 L 106 88 C 106 98 98 99 92 94 C 68 74 40 74 10 69 C 2 67 2 57 9 57 / a broad tusk hanging down at one end
 13BB0 / M 3 41 L 84 41 C 118 42 116 80 94 97 C 102 76 104 55 82 55 L 3 55 Z / a long level tusk whose tip curves down
 13BB1 / M 4 3 C 22 3 30 12 30 30 L 30 97 L 17 97 L 17 30 C 17 16 13 8 4 3 / an upright tusk whose tip curves forwards
-13BB2 / M 12 97 C 2 97 2 87 12 87 L 60 87 C 76 86 82 70 80 52 C 79 40 82 33 88 33 C 97 33 97 48 97 62 C 97 86 90 97 74 97 Z M 8 87 L 11 75 L 20 87 L 24 75 L 33 87 L 37 75 L 46 87 L 50 75 L 59 87 L 65 73 L 73 82 / the lower jaw of an animal with a row of pointed teeth
-13112 / M 12 97 C 2 97 2 87 12 87 L 58 87 C 76 86 80 74 80 60 L 97 60 C 97 84 92 97 74 97 Z M 82 60 L 82 48 L 95 48 L 95 60 M 8 87 L 11 75 L 20 87 L 24 75 L 33 87 L 37 75 L 46 87 / the lower jawbone of an ox with a few teeth in front
+13BB2 / N 0.6 M 12 97 C 2 97 2 87 12 87 L 60 87 C 76 86 82 70 80 52 C 79 40 82 33 88 33 C 97 33 97 48 97 62 C 97 86 90 97 74 97 Z M 8 87 L 11 75 L 20 87 L 24 75 L 33 87 L 37 75 L 46 87 L 50 75 L 59 87 L 65 73 L 73 82 / the lower jaw of an animal with a row of pointed teeth
+13112 / N 0.6 M 12 97 C 2 97 2 87 12 87 L 58 87 C 76 86 80 74 80 60 L 97 60 C 97 84 92 97 74 97 Z M 82 60 L 82 48 L 95 48 L 95 60 M 8 87 L 11 75 L 20 87 L 24 75 L 33 87 L 37 75 L 46 87 / the lower jawbone of an ox with a few teeth in front
 13113 / M 8 30 L 5 41 C 30 42 48 38 68 38 C 86 40 86 76 97 97 M 72 39 L 96 47 / a tongue with a short stroke at the back
 13BB3 / M 8 30 L 5 41 C 30 42 48 38 68 38 C 86 40 86 76 97 97 M 77 43 L 87 24 / a tongue with the stroke at the back pointing up
 13BB4 / M 8 30 L 5 41 C 30 42 48 38 68 38 C 86 40 86 76 97 97 / a tongue without a stroke at the back
@@ -172,7 +172,7 @@
 13415 / M 4 97 C 2 87 10 87 18 86 C 46 80 62 46 84 23 L 97 20 L 97 46 L 56 80 L 30 97 Z / a slanting leg, thick at the top, with its foot in front
 13117 / M 4 97 L 30 68 C 34 64 40 66 48 72 L 92 66 C 97 74 97 84 92 92 L 48 87 L 36 80 L 18 97 Z M 92 66 L 79 79 L 92 92 / the foreleg of an ox lying level, hoof in front
 13118 / <13117 101 0 -1 1> / the foreleg of an ox lying level, hoof behind
-13BBA / W .8 <p_head_lion 20 44 .85 .85> M 36 34 C 40 42 40 48 38 54 C 34 66 38 78 28 88 L 20 97 L 4 97 L 18 80 C 24 70 20 60 20 44 O 28 12 9 9 / a leg with a lion's head and the sun disc on top
+13BBA / W .8 N 0.8 <p_head_lion 20 44 .85 .85> M 36 34 C 40 42 40 48 38 54 C 34 66 38 78 28 88 L 20 97 L 4 97 L 18 80 C 24 70 20 60 20 44 O 28 12 9 9 / a leg with a lion's head and the sun disc on top
 13BBB / M 4 80 C 18 60 28 55 44 56 L 90 55 C 102 58 102 97 90 97 C 70 88 48 87 26 97 C 18 92 10 88 4 80 M 96 62 L 80 76 L 96 90 / the thigh of an ox lying level
 13BBC / M 28 12 C 28 0 45 0 45 13 C 45 30 47 48 41 60 L 30 84 L 27 90 L 22 97 L 4 97 L 17 83 C 38 56 30 50 28 12 M 17 83 L 30 84 / the leg and hoof of an ox, bent at the ankle
 13BBD / M 15 24 L 30 24 C 28 46 33 64 30 84 L 27 90 L 22 97 L 4 97 L 17 83 C 24 62 16 44 15 24 M 17 83 L 30 84 M 15 3 L 29 15 M 29 3 L 15 15 / the leg and hoof of an ox with a small cross above
@@ -205,7 +205,7 @@
 13BCC / <1311C> <parts_arrow 45 21> / a cow's skin with an arrow about to hit it
 13BCD / <1311C 20 0> <parts_arrow 4 21 1.4 1> / a cow's skin with a feathered arrow right through it
 13BCE / W .8 M 57 27 L 18 27 C 1 27 1 47 14 50 C 28 54 40 48 56 54 C 74 60 88 70 97 78 L 80 81 C 60 90 40 84 32 70 C 28 60 22 54 14 50 M 57 27 L 71 14 C 75 22 75 32 71 40 L 57 27 M 54 84 L 52 97 L 42 97 M 69 84 L 69 97 L 59 97 M 20 86 L 20 18 L 6 4 L 34 4 L 20 18 M 9 86 L 31 86 L 27 97 L 13 97 Z / a bird whose head is a flower on a stem, round a flower in a vase
-13BCF / W .85 M 17 16 L 17 84 M 7 84 L 27 84 L 24 97 L 10 97 Z M 5 22 C 8 14 29 18 29 28 C 29 38 6 36 6 46 C 6 56 34 54 35 77 M 17 57 C 8 60 5 68 4 77 / the skin of a goat wrapped round a pole in a pot
+13BCF / W .85 N 0.8 M 18 2 L 18 84 M 8 84 L 28 84 L 25 97 L 11 97 Z M 18 6 C 26 4 28 12 20 14 M 18 14 C 30 14 26 34 34 48 C 40 58 38 66 38 74 M 18 22 C 24 30 24 46 26 56 L 38 66 M 18 50 C 12 58 8 64 4 66 L 6 72 L 18 64 L 26 56 / the skin of a goat wrapped round a pole in a pot
 1311E / M 5 47 C 5 38 14 40 22 42 C 40 34 64 36 96 42 C 96 52 84 54 74 54 C 54 58 36 56 22 52 C 14 54 5 56 5 47 M 22 42 L 17 27 M 22 52 L 16 66 M 74 54 C 81 66 80 84 81 97 L 92 97 M 87 52 C 93 62 94 74 98 86 / a skin bag for water, tied at the neck, legs hanging
 13BD0 / M 4 53 L 4 67 L 20 63 C 40 76 70 74 82 60 C 90 50 90 44 93 36 M 4 53 L 20 57 C 40 44 70 46 82 60 C 92 72 92 86 99 97 / a water skin with an open neck and two loose ends
 13BD1 / M 80 80 C 62 97 40 97 22 86 C 12 90 4 90 4 81 C 4 72 12 72 22 76 C 40 65 62 64 80 80 L 98 97 M 80 80 C 78 64 84 56 94 58 C 103 66 92 74 80 80 / a water skin with a loop at the back
@@ -224,7 +224,7 @@
 13BD7 / <parts_heart 8 -24> M 16 3 L 54 3 C 63 3 66 7 66 16 L 66 84 C 66 93 63 97 54 97 L 16 97 C 7 97 4 93 4 84 L 4 16 C 4 7 7 3 16 3 / a heart inside a tall rounded ring
 :parts_band = M 34 34 C 0 34 -2 97 17 97 C 36 97 16 60 34 57
 13BD8 / O 50 52 16 24 M 42 30 L 36 19 L 64 19 L 58 30 <parts_band> <parts_band 100 0 -1 1> / a heart with a loop hanging down on either side
-13BD9 / O 54 82 11 15 M 48 69 L 44 62 L 64 62 L 60 69 M 43 78 C 28 72 20 86 4 84 C 16 97 28 88 43 89 M 65 78 C 80 72 88 86 104 84 C 92 97 80 88 65 89 / a heart with a wavy band stretched out on either side
+13BD9 / N 0.2 O 54 82 11 15 M 48 69 L 44 62 L 64 62 L 60 69 M 43 78 C 28 72 20 86 4 84 C 16 97 28 88 43 89 M 65 78 C 80 72 88 86 104 84 C 92 97 80 88 65 89 / a heart with a wavy band stretched out on either side
 13BDA / O 50 71 13 24 M 4 95 C 24 82 0 14 50 14 C 100 14 76 82 96 95 C 82 99 75 88 75 68 C 75 26 25 26 25 68 C 25 88 18 99 4 95 / an oval under a broad band that turns outwards at the ends
 13BDB / W .85 O 50 50 33 33 <parts_heart 25 -20 .92 .94> M 38 19 L 26 4 L 74 4 L 62 19 M 38 81 L 26 97 L 74 97 L 62 81 M 19 38 L 4 26 L 4 74 L 19 62 M 81 38 L 96 26 L 96 74 L 81 62 / a heart inside a round brazier
 13BDC / O 46 50 16 25 M 38 28 L 32 16 L 60 16 L 54 28 M 32 16 C 0 12 -2 66 25 97 C 14 74 18 58 30 55 M 60 16 C 92 12 94 66 67 97 C 78 74 74 58 62 55 / a heart with two bands hanging down from the top

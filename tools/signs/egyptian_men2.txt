@@ -86,7 +86,7 @@
 :men2_16 = <men2_pris> <men2_pris 118 0 -1 1> M 47 42 L 56 60 L 54 76 M 71 42 L 62 60 L 64 76 M 48 60 L 70 60
 :men2_minirun = <p_head_bald 14 58 .55 .55> M 14 58 C 16 66 14 72 12 78 L 4 97 L -2 97 M 20 58 C 25 64 22 72 22 78 L 30 97 L 24 97 M 12 78 L 22 78 M 22 63 L 34 74
 :men2_17 = <men2_h_foreign 30 28 0.89 0.89>  <p_body_kneel> M 34 3 L 34 -2 M 14 -10 C 24 -20 46 -20 56 -10 L 48 -2 C 42 -7 28 -7 21 -2 Z M 31 37 L 4 50 C -8 56 -14 40.6 -4 39.7 C 4 39.7 4 50 2 66 M 4 50 L 4 30.5 M -2 28.8 L 10 28.8
-:men2_mini = O 15 56 7 7 M 15 63 L 18 82 L 6 89 C 2 94 6 97 10 97 L 26 97 M 18 82 L 24 97
+:men2_mini = O 16 53 6 6 M 14 59 C 12 66 15 74 14 80 M 20 59 C 26 62 28 72 27 80 L 10 86 C 2 88 -2 96 4 97 L 24 97 C 34 97 34 90 27 80 M 14 80 L 6 86
 :men2_18 = <p_head_man 30 28 0.89 0.89>  <men2_dance> M 31 37 L 22 46 L -8 46 <p_arm_up_back 50 34>
 :men2_19 = <p_head_man 30 28 0.89 0.89>  <men2_cross> M 31 37 L 22 46 L -8 46 <p_arm_up_back 50 34>
 :men2_20 = <p_head_double 30 28 0.89 0.89 14>  <men2_child> M 31 37 C 20 42.4 10 40.6 0 38.8 <p_arm_hang 47 37><men2_sist -2 45.1 1.25 1.2> M 4 39.7 C 4 64 16 88.2 46 88.2
@@ -215,42 +215,44 @@
 :men2_131 = <p_head_man 24 36 1 1 -12> M 24 36 C 28 46 32 50 32 58 M 34 34 C 46 36 50 46 50 58 L 32 58 L 30 76 L 52 76 L 50 58 M 34 76 L 34 97 L 25 97 M 48 76 L 48 97 L 39 97 M 26 44 L 10 56 L 8 67 M 46 42 L 60 54 L 62 67
 :men2_132 = <p_man>
 :men2_facef = M -8 -2 C -11 -2 -11 -6 -10 -8 L -13 -11 L -9 -17 C -9 -25 -3 -28 4 -28 M -7 -3 C -7 6 -10 10 -16 10
+:p_body_child_w = M 40 28 C 41 36 32 40 34 48 L 38 60 L 22 86 L 14 97 L 28 97 L 46 68 L 46 97 L 60 97 L 58 62 C 56 54 60 46 58 38 C 56 32 52 30 48 29 M 58 38 C 68 48 70 58 66 70
+:men2_stand_open = M 38 36 L 40 54 L 34 78 L 62 78 L 56 54 L 58 36 M 40 54 L 56 54 M 40 78 L 38 97 L 28 97 M 56 78 L 58 97 L 46 97
 13597 / W .75 <p_man_stand 46.64 0 -0.88 1> <p_man_stand 58.08 0 0.88 1> M 19.36 37 L 49.28 47 M 85.36 37 L 55.44 47 M 45.76 58 L 59.84 21.8 M 58.96 58 L 44.88 21.8 / two men facing each other and crossing sticks
 13044 / W .75 <p_man_stand 0 0 0.88 1> M 27.28 37 C 22.88 46 14.08 49 2.64 49 M 41.36 37 L 58.08 35.4 L 65.12 13.7 M 49.28 7.5 L 77.44 18.2 / standing man with one arm forward, a stick raised behind him
 13598 / W .75 <p_man_stand 0 0 0.88 1> M 27.28 37 L 21.12 51 L 3.52 51 <men2_star 5.28 35.4 0.88 1> M 41.36 37 L 58.08 35.4 L 65.12 13.7 M 49.28 7.5 L 77.44 18.2 / standing man with a star on his hand, a stick raised behind him
 13599 / W .75 <p_man_stand 0 0 0.88 1> M 27.28 37 L 7.04 39.7 M 27.28 47 L 7.04 49 M 7.04 60 L 7.04 35.4 C 7.04 28 -5.28 28 -4.4 20.9 C -3.52 14.6 5.28 17.3 5.28 11.9 O 5.28 7.5 4.4 5 / standing man holding a curved sword with a sun disc on top
 1359A / W .75 <p_man_stand 0 14.55 0.748 0.85> M 22.88 45.8 L 12.32 56.9 L 1.76 53 <men2_shield -17.6 66.9 0.66 0.75 14> M 35.2 45.8 L 54.56 42.5 L 60.72 17 M 73.92 22.4 L 44.88 10 O 38.72 8 6.16 5 / standing man with a slanted shield, swinging a mace over his head
-1301D / W .75 <p_man_stand 12.32 0 0.88 1> <p_arm_hang 56.32 34 0.88 1> M 38.72 37 L 22.88 50 L 7.04 43 M 8.8 48 L 6.16 38 C 5.28 28 7.92 20 12.32 14 / man leaning forward with a curved stick
+1301D / W .75 <p_head_man 48 28 .85 .85 -4> M 48 29 L 42 36 L 44 54 L 36 78 L 64 78 L 64 54 L 66 36 C 64 30 60 30 57 27 M 44 54 L 64 54 M 42 78 L 38 97 L 28 97 M 60 78 L 62 97 L 50 97 M 42 38 L 28 50 L 14 44 M 18 50 C 6 46 2 34 6 22 M 66 38 L 78 54 L 76 72 / man leaning forward with a curved stick
 1359B / W .75 <p_man_open>  <men2_shield -20 54> M 31 37 L 4 39.7 <men2_arm_in 47 37> / man on one knee with a shield
 1359C / W .75 <p_man_open> M 31 37 L 16 46 L 3 40.6 <men2_mace 1 48 1 1 8>  <men2_mace 36 56 1 1.15 44> / man on one knee holding two maces
 1359D / W .75 <men2_1 0 6.79 0.93 0.93> / foreign man on one knee with leaves on his head and a spear on his shoulder
 1359E / W .75 <p_head_man 30 29> O 36 51 21 21 <men2_stand_low> M 31 74 L 32 72 M 44 74 L 43 71 M 15 46 L 5 42 M 15 57 L 5 58 / standing man wrapped in a round cloak, hands sticking out
 1359F / W .75 <p_head_man 30 31> M 30 31 C 16 34 14 46 14 62 L 58 62 C 58 46 55 34 40 31 M 27 62 L 27 76 L 49 76 L 49 62 <men2_stand_low 1 0> / standing man with a cape over his arms
-135A0 / W .75 <p_man_stand 0 0 0.88 1> <men2_shield -17.6 54 0.88 1> M 27.28 37 L 3.52 39.7 M 22.88 68 L 68.64 12.8 <men2_arm_in 41.36 37 0.88 1> / standing man with a shield and a long stick
+135A0 / W .75 N 0.8 <p_man_stand 0 0 0.88 1> <men2_shield -17.6 54 0.88 1> M 27.28 37 L 3.52 39.7 M 22.88 68 L 68.64 12.8 <men2_arm_in 41.36 37 0.88 1> / standing man with a shield and a long stick
 135A1 / W .75 <p_head_man 28.2 28 0.8366 0.89> <p_body_dress 0 0 0.94 1> <men2_peanut -3.76 42.4 0.94 1> M 29.14 37 L 5.64 41.5 <men2_spear 16.92 80.6 0.94 1.05 42> <men2_arm_in 47 34 0.94 1> / foreign man in a long robe with a waisted shield and a spear
-135A2 / W .75 <men2_2 0 4.85 0.836 0.95> <men2_shield -17.6 52.3 0.836 0.95> M 26.4 40.2 L 2.64 40.2 M 39.6 40.2 C 49.28 44.7 51.04 52.3 49.28 59.3 M 5.28 59.3 L 59.84 59.3 / foreign man in a pointed hat with a shield and a sword
-135A3 / W .75 <p_man_stand 0 0 0.88 1> M 1.76 18.2 C -14.08 28.8 -14.08 58 1.76 70.5 L 33.44 42.4 L 1.76 18.2 M 33.44 42.4 L -19.36 42.4 M -13.2 37 L -19.36 42.4 L -13.2 48 M 41.36 37 L 56.32 44.2 L 33.44 42.4 M 28.16 48 L 12.32 55 L -9.68 51 / standing man drawing a bow
+135A2 / W .75 N 0.2 <men2_2 0 4.85 0.836 0.95> <men2_shield -17.6 52.3 0.836 0.95> M 26.4 40.2 L 2.64 40.2 M 39.6 40.2 C 49.28 44.7 51.04 52.3 49.28 59.3 M 5.28 59.3 L 59.84 59.3 / foreign man in a pointed hat with a shield and a sword
+135A3 / W .75 N 0.2 <p_man_stand 0 0 0.88 1> M 1.76 18.2 C -14.08 28.8 -14.08 58 1.76 70.5 L 33.44 42.4 L 1.76 18.2 M 33.44 42.4 L -19.36 42.4 M -13.2 37 L -19.36 42.4 L -13.2 48 M 41.36 37 L 56.32 44.2 L 33.44 42.4 M 28.16 48 L 12.32 55 L -9.68 51 / standing man drawing a bow
 135A4 / W .75 <men2_3 0 18.4 0.6642 0.81> M -2.46 97 L -2.46 12 M -7.38 21.9 L -2.46 12 L 2.46 21.9 M 32.8 23.7 L 59.04 31.7 / king running in the red crown with a spear and a stick
-135A5 / W .75 <men2_4_o 0 17.54 0.82 0.82>  <p_feather 27.9 20 .7 .65 25> / man on one knee with a feather on his head, one arm raised
+135A5 / W .75 <p_head_man 46 40 .75 .75> M 47 41 C 50 48 44 54 48 62 L 50 72 M 56 39 C 66 42 64 56 64 66 L 66 80 M 50 72 L 26 58 C 20 56 18 60 20 66 L 14 88 L 4 97 L 24 97 L 30 72 M 66 80 L 32 97 L 70 97 M 66 80 L 70 97 M 47 46 L 28 56 L 16 38 L 8 34 M 16 38 L 17 28 M 63 44 L 74 58 L 54 58 M 54 20 L 56 8 C 58 0 68 2 66 8 C 64 14 60 18 54 20 / man on one knee with a feather on his head, one arm raised
 1300E / W .75 <men2_5 0 17.54 0.82 0.82>  <p_feather 27.9 20 .7 .65 25> / soldier on one knee with a feather on his head, a bow and a stick
 135A6 / W .75 <men2_5_o 0 17.54 0.82 0.82>  <p_feather 27.9 20 .7 .65 30>  <p_feather 27.9 20 -.7 .65 -30> / soldier on one knee with two feathers, a bow and a stick
 135A7 / W .75 <men2_6_o 0 17.54 0.82 0.82> M 27.9 20 L 27.9 10 C 27.9 3 35.9 3 35.9 9 M 27.9 14 L 20.9 14 / soldier on one knee with a palm rib on his head, a bow and arrows
 135A8 / W .75 <men2_7_o 0 17.54 0.82 0.82>  <p_feather 27.9 20 .7 .65 30>  <p_feather 27.9 20 -.7 .65 -30> / soldier on one knee with two feathers, a bow and arrows pointing up
-135A9 / W .75 <men2_8_o 0 17.54 0.82 0.82>  <p_feather 27.9 20 .7 .65 30>  <p_feather 27.9 20 -.7 .65 -30> / soldier on one knee with two feathers, an arrow pointing down and a bow
+135A9 / W 0.65 N 0.2 <men2_8_o 0 17.54 0.82 0.82>  <p_feather 27.9 20 .7 .65 30>  <p_feather 27.9 20 -.7 .65 -30> / soldier on one knee with two feathers, an arrow pointing down and a bow
 135AA / W .75 <p_man_open>  <men2_shield -20 54> M 31 37 L 4 39.7 <men2_mace 36 56 1 1.15 44> / man on one knee with a shield and a mace on his shoulder
-135AB / W .75 <p_man_open> M -2 12.8 C -12 25.3 2 32.1 -4 42.4 C 2 54 -12 62 -2 80.6 M 40 46 L -18 42.4 M -11 37 L -18 42.4 L -11 48 M 31 37 L 14 52 L -4 50 <men2_arm_in 47 37 1 .6> / man on one knee aiming an arrow, the bow without a string
+135AB / W .75 N 0.6 <p_man_open> M -2 12.8 C -12 25.3 2 32.1 -4 42.4 C 2 54 -12 62 -2 80.6 M 40 46 L -18 42.4 M -11 37 L -18 42.4 L -11 48 M 31 37 L 14 52 L -4 50 <men2_arm_in 47 37 1 .6> / man on one knee aiming an arrow, the bow without a string
 135AC / W .75 <p_man_open> M 2 18.2 C -16 28.8 -16 58 2 70.5 L 38 42.4 L 2 18.2 M 38 42.4 L -22 42.4 M -15 37 L -22 42.4 L -15 48 M 47 37 L 66 33.7 L 38 42.4 M 32 48 L 14 52 L -11 51 / man on one knee drawing a bow
 135AD / W .75 <p_head_man 30 28 0.89 0.89>  <p_body_kneel> M 31 37 C 24 44.2 10 42.4 -3 42.4 <men2_bow -4 42.4 1.1 1.1> M 38 56 L 62 16.4 M 38 56 L 70 21.8 M 38 56 L 77 28.8 / kneeling man with a bow and arrows
 135AE / W .75 <p_man_open> M 31 37 L 0 42.4 M 0 52 L 0 5.7 M -6 13.7 L 0 5.7 L 6 13.7 M 2 48 L -14 9.2 M 0 52 L 16 11 <men2_bow 58 44.2 1 1 42> / man on one knee with a bunch of arrows and a bow
 1300F / W .75 <p_head_man 30 28 0.89 0.89>  <p_body_kneel>  <men2_bound 50 34> / kneeling prisoner, arms tied behind his back
 135AF / W .75 <p_head_man 30 28 0.89 0.89>  <p_body_kneel>  <men2_bound 50 34> M 21 11 C 14 0 2 7.5 1 30.5 / kneeling prisoner with blood flowing from his head
 135B0 / W .75 <p_head_man 30 28 0.89 0.89>  <p_body_kneel>  <men2_bound 50 34> D 12 25.3 0.7 D 6 32.9 0.7 D 2 41.5 0.7 D -1 51 0.7 D -3 61 0.7 D -4 71.8 0.7 D -5 84.4 0.7 / kneeling prisoner with blood dripping from his face
-135B1 / W .75 <p_head_man 28.2 28 0.8366 0.89> <p_body_kneel 0 0 0.94 1> <p_arm_hang 47 34 0.94 1> M 29.14 38.8 L 13.16 52 L 7.52 68 <p_knife 1.88 21.8 -0.94 1.15 147> / kneeling man with a knife across his arm
+135B1 / W .75 <p_head_man 46 27 .85 .85> M 47 28 C 50 36 44 42 46 50 L 48 66 M 56 27 C 66 30 66 46 64 58 L 66 76 M 48 66 L 28 78 C 20 84 20 97 30 97 L 64 97 L 72 90 M 66 76 L 34 88 M 66 76 L 64 97 M 64 34 L 76 50 L 72 66 M 46 38 L 34 54 L 30 72 M 40 60 L 8 14 L 4 36 L 24 50 L 14 26 / kneeling man with a knife across his arm
 135B2 / W .75 <p_head_man 28.2 28 0.8366 0.89> <p_body_kneel 0 0 0.94 1> <p_arm_hang 47 34 0.94 1> <p_arm_raised 27.26 34 0.94 1> M 40.42 28.8 C 60.16 23.5 71.44 42.4 73.32 78.1 / kneeling man, one hand raised, a rope hanging from his neck
 135B3 / W .75 <p_head_man 30 28 0.89 0.89>  <p_body_kneel>  <men2_bound 50 34>  <p_knife -4 13.7 -1 .95 128> / kneeling prisoner with a knife at his chest
 135B4 / W .75 <p_man_open>  <men2_bound 47 37> D 23 35.4 0.7 D 14 39.7 0.7 D 7 46 0.7 D 2 54 0.7 D -2 63 0.7 D -5 73 0.7 D -7 84.4 0.7 / prisoner on one knee with blood dripping from his chest
 135B5 / W .75 <men2_h_foreign 30 28 0.89 0.89>  <men2_legsout -16 0>  <men2_bound 50 34> M 31 37 C 10 42.4 0 33.7 0 18.2 M -7 7.5 L 7 7.5 L 0 18.2 Z / foreign prisoner on one knee with a rope at his neck
-135B6 / W .75 <men2_h_foreign 30 28 0.89 0.89>  <men2_legsout -16 0>  <men2_bound 50 34> / bearded foreign prisoner on one knee, arms tied behind him
+135B6 / W .75 N 0.4 M 38 34 C 30 32 28 12 38 5 C 48 0 60 6 60 16 L 58 26 C 56 34 50 38 46 38 L 36 44 C 32 42 32 38 38 34 M 46 38 C 44 48 38 54 36 62 L 48 72 M 58 28 C 64 40 60 58 64 70 M 36 62 L 22 54 L 10 88 L 3 97 L 16 97 L 24 74 M 48 72 L 32 86 L 40 97 L 76 97 L 64 70 L 48 72 M 62 44 L 76 60 M 76 60 C 84 44 94 54 80 62 M 76 60 C 94 64 92 76 78 66 M 76 60 L 70 78 M 80 62 L 84 80 D 44 16 .7 / bearded foreign prisoner on one knee, arms tied behind him
 135B7 / W .75 <men2_h_foreign 14 28 0.89 0.89>  <men2_truss> / bearded prisoner with hands and feet tied together behind him
 135B8 / W .75 <men2_trussn 0 -24.25 1.25 1.25> / headless prisoner with hands and feet tied together behind him
 135B9 / W .75 <men2_trussn 0 -19.4 1.2 1.2>  <p_knife -17 10.8 -0.9 0.9 125> / headless prisoner tied hand to foot, a knife in his chest
@@ -274,7 +276,7 @@
 135CB / W .75 <p_man_stand 0 0 0.88 1> <men2_tied 41.36 37 0.88 1> <men2_fork 64.24 0 0.88 1> / standing prisoner tied to a forked post
 135CC / W .75 <p_head_man 28 32 1 1 -15> M 28 32 C 34 44 44 50 50 58 L 38 72 L 42 97 L 31 97 M 38 30 C 52 32 66 42 68 54 C 70 62 66 66 63 69 L 76 84 L 70 97 L 61 97 M 50 97 L 42 97 M 50 97 L 50 76 L 57 68 L 65 85 L 61 97 M 50 58 L 68 54 <men2_sash 68 52 .9 .9> M 33 41 L -4 46 M 38 48 L 22 56 L -4 56 <men2_axe -4 66 1 1.2> / crouching man with a sash striking his own head with an axe
 135CD / W .75 <p_man_open 14 0> M 44 37 L 30 40 L 12 12 M 46 45 L 24 50 L 4 18 <men2_axe 0 14 .9 .9 42> / man on one knee striking his own head with an axe
-13011 / W .75 <men2_11 0 15.52 0.84 0.84>  <men2_axe -14 35.9 1 1 42> M 26 45.9 L 6 44.3 L -6 27.8 M 27 54 L 0 54 L -14 35.9 / man on one knee with a sash, striking his head with an axe
+13011 / W .75 <p_head_man 48 36 .8 .8> M 48 37 C 52 44 44 50 48 58 L 52 70 M 57 35 C 72 38 74 54 70 66 L 70 78 M 52 70 L 34 66 C 26 66 26 74 32 80 L 38 97 L 26 97 M 70 78 L 38 84 M 70 78 L 46 90 L 58 97 L 82 97 L 70 78 M 48 46 L 34 50 L 26 30 M 66 48 L 50 56 L 38 40 M 14 46 L 34 16 L 52 14 M 34 16 L 24 4 L 2 24 L 18 40 M 70 60 L 78 54 L 80 66 L 70 62 / man on one knee with a sash, striking his head with an axe
 135CE / W .75 <men2_12 0 15.52 0.84 0.84>  <men2_axe 0 35.9 1 1 42> M 40 45.9 L 20 44.3 L 8 27.8 M 41 54 L 14 54 L 0 35.9 / crouching man with a sash, striking his head with an axe
 135CF / W .75 <men2_13 0 15.52 0.7896 0.84> <men2_axe -13.16 35.9 0.94 1 42> M 24.44 45.9 L 5.64 44.3 L -5.64 27.8 M 25.38 54 L 0 54 L -13.16 35.9 / kneeling man striking his own head with an axe
 135D0 / W .75 <men2_stoop> M 42 50 L 38 60 L -12 60 M 48 51 L 42 70 L -12 70 <men2_axe -12 80 1 1.35> / man bent double, striking his head with an axe
@@ -283,24 +285,24 @@
 135D2 / W .75 <p_man> M 31 37 L -6 40.6 M 32 48 L 14 52 L -6 49 M -6 60 L -8 14.6 C -8 5.7 2 3.9 6 7.5 / man on one knee holding a curved axe in front of him
 135D3 / W .75 <men2_14 0 0> / collapsing man with a sash, striking his head with an axe
 135D4 / W .75 <men2_h_foreign 30 28 0.89 0.89>  <p_body_stand>  <men2_bound 50 34> / bearded foreign prisoner standing, arms tied behind him
-135D5 / W .75 <p_man_stand>  <men2_bound 47 37> / standing prisoner, arms tied behind his back
+135D5 / W .75 <p_head_man 32 28 .85 .85> <p_body_stand -4 0 .92 1> M 44 38 L 70 56 M 46 48 L 70 48 M 70 52 C 80 36 90 44 78 54 M 70 52 C 90 52 90 66 74 58 M 70 52 L 66 70 M 72 54 L 78 72 / standing prisoner, arms tied behind his back
 135D6 / W .75 <men2_15 0 17.54 0.82 0.82>  <p_feather 27.9 20 .7 .6> / standing prisoner with a feather on his head, arms tied behind him
-135D7 / W .75 <men2_16 0 9.7 0.792 0.9> / two foreign prisoners standing back to back, tied together
+135D7 / W .75 N 0.2 <men2_16 0 9.7 0.792 0.9> / two foreign prisoners standing back to back, tied together
 135D8 / W .75 <p_head_man 35.2 28 -0.7832 0.89> <p_body_stand 0 0 0.88 1> M 27.28 37 L 12.32 42.4 L 5.28 68 M 27.28 44.2 L 17.6 50 L 12.32 70.5 M 10.56 47 C 7.04 33.7 -3.52 30.5 -3.52 37 C -2.64 44.2 5.28 47 10.56 47 L 0 54 / standing prisoner looking back, hands tied in front
-135D9 / W .75 <men2_minirun 0 0 0.82 1> <p_head_man 59.04 28 0.7298 0.89> <p_uraeus 50.84 12.8 0.738 0.9> <p_body_stride 34.44 0 0.82 1> M 59.86 37 L 42.64 40.6 L 34.44 50 M 72.98 37 L 83.64 52 L 62.32 56 L 41 75.6 L 27.88 68 / king running behind a small bound prisoner on a rope
+135D9 / W .75 N 0.8 <men2_minirun 0 0 0.82 1> <p_head_man 59.04 28 0.7298 0.89> <p_uraeus 50.84 12.8 0.738 0.9> <p_body_stride 34.44 0 0.82 1> M 59.86 37 L 42.64 40.6 L 34.44 50 M 72.98 37 L 83.64 52 L 62.32 56 L 41 75.6 L 27.88 68 / king running behind a small bound prisoner on a rope
 135DA / W .75 <men2_17 0 15.52 0.7896 0.84> / kneeling foreigner with a fan-shaped headdress and a rope at his neck
 135DB / W .75 <p_head_man 18 30 1 1 -45> M 25 23 C 38 12 52 14 60 20 C 76 26 82 34 96 40 L 90 54 M 18 30 C 26 34 32 30 42 32 C 54 36 60 42 78 54 L 72 68 M 62 45 L 72 30 M 28 34 L 22 48 L 8 62 M 36 32 L 34 50 L 22 64 M 42 97 L 42 32 M 52 97 L 52 36 M 42 97 L 52 97 / limp prisoner hanging over a post
 135DC / W .75 <men2_mini> <men2_mini 33 0> <men2_mini 66 0> M 7 67 L 82 67 M 16 70 L 3 72 L -2 55 M 50 72 L 59 80 L 52 87 M 82 70 L 70 76 L 62 64 M 83 72 L 94 80 / three men kneeling in a row, joined at the neck by a rope
-135DD / W .75 <men2_mini> <men2_mini 36 0> <men2_mini 72 0> M -2 58 L 4 67 L 88 67 M 16 72 L 28 85 M 52 72 L 64 85 M 88 72 L 100 85 / three bound prisoners kneeling in a row, joined by a rope
+135DD / W .75 <men2_mini 4 0> <men2_mini 36 0> <men2_mini 68 0> M 20 66 L 84 66 M 30 66 L 34 84 M 62 66 L 66 84 M 94 66 L 98 84 / three bound prisoners kneeling in a row, joined by a rope
 135DE / W .75 <p_head_man 30 28 0.89 0.89>  <men2_dance>  <p_arm_up_back 50 34>  <p_arm_up 29 34> / naked man dancing on one leg, both arms raised
 135DF / W .75 <p_head_man 30 28 0.89 0.89>  <men2_dance>  <p_arm_up_back 50 34> M 31 37 L 2 56 / naked man dancing on one leg, one arm down, one raised
 135E0 / W .75 <p_head_man 30 28 0.89 0.89>  <men2_dance>  <p_arm_up_back 50 34>  <men2_arm_front 29 34 1 .8> / man dancing on one leg, one arm across his body, one raised
 13024 / W .75 <p_head_man 30 28 0.89 0.89>  <men2_cross>  <p_arm_up_back 50 34>  <men2_arm_front 29 34 1 .6> / dancing man with crossed legs, one arm raised behind
-135E1 / W .75 <p_head_man 30 28 0.89 0.89>  <men2_kick>  <p_arm_hang 50 34> M 31 37 L 14 42.4 L -2 32.1 / naked man kicking one leg forward, one arm raised in front
-135E2 / W .75 <p_head_man 30 28 0.89 0.89>  <men2_kick>  <p_arm_up_back 50 34> M 31 37 L -4 44.2 / naked man kicking one leg forward, one arm raised behind
+135E1 / W .75 <p_head_man 52 26 .85 .85> M 52 27 C 54 36 48 44 50 52 L 26 58 L 12 72 L 4 74 L 10 82 L 34 72 L 52 70 M 60 26 C 70 32 66 46 68 56 C 70 70 64 82 66 97 L 52 97 L 54 70 M 52 36 L 34 46 L 18 32 L 10 32 M 67 34 C 78 44 76 54 78 68 / naked man kicking one leg forward, one arm raised in front
+135E2 / W .75 <p_head_man 52 26 .85 .85> M 52 27 C 54 36 48 44 50 52 L 26 58 L 12 72 L 4 74 L 10 82 L 34 72 L 52 70 M 60 26 C 70 32 66 46 68 56 C 70 70 64 82 66 97 L 52 97 L 54 70 M 52 36 L 34 44 L 22 40 M 67 34 L 82 38 L 88 18 L 86 10 / naked man kicking one leg forward, one arm raised behind
 13025 / W .75 <p_head_man 30 28 0.89 0.89>  <men2_cross>  <p_arm_up 29 34>  <men2_arm_in 50 34 1 .5> / dancing man with crossed legs, one arm raised in front
 135E3 / W .75 <p_head_man 30 28 0.89 0.89>  <men2_crouch>  <p_arm_up_back 50 34> M 31 37 L 22 47 L -4 45.1 / dancing man with bent knees, one arm forward, one raised
-135E4 / W .75 <p_man_stand 0 0 0.88 1> <p_arm_up_back 41.36 37 0.88 1> <men2_arm_front 27.28 37 0.88 0.6> / standing man, one arm across his body, one raised behind
+135E4 / W .75 N 0.6 <p_man_stand 0 0 0.88 1> <p_arm_up_back 41.36 37 0.88 1> <men2_arm_front 27.28 37 0.88 0.6> / standing man, one arm across his body, one raised behind
 135E5 / W .75 <p_head_man 30 28 0.89 0.89>  <men2_dance>  <p_arm_up 29 34>  <p_arm_hang 50 34> / naked man dancing on one leg, one arm raised in front
 135E6 / W .75 <p_head_man 30 28 0.89 0.89>  <men2_crouch> M 47 37 L 66 42.4 L 82 30.5 M 31 37 L -4 49 / dancing man with bent knees, arms stretched down and back
 135E7 / W .75 <p_head_man 30 28 0.89 0.89>  <men2_run>  <p_arm_up_back 50 34> M 31 37 L 2 56 / naked man striding, one arm down, one raised behind
@@ -308,25 +310,25 @@
 135E9 / W .75 <men2_18 0 11.64 0.88 0.88> M -7 64.7 L -7 43.7 C -6 8 20 3 38 3 C 52 3 60 14 64 30.1 / man dancing on one leg with a rope swung over his head
 135EA / W .75 <men2_19 0 11.64 0.88 0.88> D -6 42.1 0.7 D -3 31.9 0.7 D 3 22.1 0.7 D 11 13 0.7 D 21 6 0.7 D 33 3 0.7 D 45 5 0.7 D 55 12 0.7 / dancing man with crossed legs, a dotted arc from hand to hand
 1304B / W .75 <p_man_stand 0 0 0.88 1> M 27.28 37 C 17.6 42.4 8.8 40.6 0 38.8 <p_arm_hang 41.36 37 0.88 1> <men2_sist2 0 42.4 0.88 1> / standing man shaking a sistrum
-135EB / W .75 <men2_h_lock 30 28 0.89 0.89>  <men2_child> M 31 37 C 20 42.4 10 40.6 0 38.8 <p_arm_hang 50 34><men2_sist 0 44.2> / naked child with a side lock shaking a barred sistrum
+135EB / W .75 N 0.2 <p_head_man 46 28 .9 .9> <p_body_child_w 6 0> M 42 42 L 26 40 L 14 36 <men2_sist 13 40 .95 1> / naked child with a side lock shaking a barred sistrum
 135EC / W .75 <men2_h_lock 30 28 0.89 0.89>  <men2_child> M 31 37 C 20 42.4 10 40.6 0 38.8 <men2_sist2 0 44.2> M 32 48 L 8 60 / naked child with a side lock and a large sistrum, other hand forward
 135ED / W .75 <men2_20 0 19.73 0.8 0.8> / child in the double crown with a barred sistrum on a long cord
 135EE / W .75 <men2_h_lock 30 28 0.89 0.89>  <men2_child> M 31 37 C 20 42.4 10 40.6 0 38.8 <men2_sist 0 44.2> M 47 37 C 54 42.4 57 52 56 60 <men2_menat 58 70.5> / child with a side lock, a barred sistrum and a bead necklace
-135EF / W .75 <men2_21 0 18.4 0.81 0.81> / king in the red crown holding a flat sceptre
-135F0 / W .75 <men2_22 0 19.73 0.8 0.8> / child in the double crown with a barred sistrum and a bead necklace
-135F1 / W .75 <p_man_stand 0 0 0.88 1> M 27.28 37 C 17.6 42.4 8.8 40.6 0 38.8 <men2_sist 0 44.2 0.88 1> M 28.16 48 L 12.32 56 L 5.28 54 <men2_menat -4.4 60 0.88 1> / standing man with a barred sistrum and a bead necklace
-135F2 / W .75 <men2_h_lock 30 28 0.89 0.89>  <men2_child> M 31 37 C 20 42.4 10 40.6 0 38.8 <men2_sist 0 44.2> M 32 48 L 14 56 L 6 54 <men2_menat -5 60> / child with a side lock holding out a barred sistrum and a bead necklace
-135F3 / W .75 <men2_h_lock 30 28 0.89 0.89>  <men2_child> M 31 37 C 20 42.4 10 40.6 0 38.8 <men2_sist2 0 44.2> M 32 48 L 14 56 L 6 54 <men2_menat -5 60> / child with a side lock holding out a sistrum and a bead necklace
+135EF / W .75 N 0.2 <men2_21 0 18.4 0.81 0.81> / king in the red crown holding a flat sceptre
+135F0 / W .75 <p_head_double 46 37 .7 .7> M 47 38 C 48 46 42 52 46 60 L 40 78 L 34 97 L 24 97 M 55 37 C 64 42 62 54 60 64 L 62 97 L 50 97 L 51 72 L 42 97 M 46 44 L 30 48 L 14 38 M 14 50 L 14 28 L 6 24 L 4 10 L 24 10 L 22 24 L 14 28 M 14 28 L 14 10 M 60 46 L 70 60 L 70 70 M 66 74 C 64 66 82 62 84 74 C 84 88 66 90 66 78 C 68 74 76 74 76 80 / child in the double crown with a barred sistrum and a bead necklace
+135F1 / W .75 N 0.8 <p_man_stand 0 0 0.88 1> M 27.28 37 C 17.6 42.4 8.8 40.6 0 38.8 <men2_sist 0 44.2 0.88 1> M 28.16 48 L 12.32 56 L 5.28 54 <men2_menat -4.4 60 0.88 1> / standing man with a barred sistrum and a bead necklace
+135F2 / W .75 N 0.4 <p_head_man 46 28 .9 .9> <p_body_child_w 6 0> M 42 42 L 26 40 L 14 36 <men2_sist 13 40 .95 1> M 46 52 L 30 60 L 18 54 C 4 50 -2 70 10 72 C 20 72 20 62 12 62 / child with a side lock holding out a barred sistrum and a bead necklace
+135F3 / W .75 <men2_h_lock 48 28 .85 .85> M 48 30 C 48 40 44 48 46 58 L 40 76 L 34 97 L 24 97 M 58 28 C 66 32 64 50 62 62 L 64 97 L 52 97 L 53 70 L 42 97 M 47 36 L 32 42 L 16 36 M 16 46 L 16 28 L 8 22 L 6 6 L 26 6 L 24 22 L 16 28 M 16 28 L 16 6 M 46 50 L 34 58 L 24 56 M 24 56 C 20 46 4 48 4 60 C 4 74 26 74 24 58 C 22 54 12 52 12 60 / child with a side lock holding out a sistrum and a bead necklace
 135F4 / W .75 <men2_23 0 16.31 0.7304 0.83> / king in the white crown with a sistrum, a crook and a flail
 135F5 / W .75 <men2_h_lock 30 28 0.89 0.89>  <men2_child> M 31 37 C 20 42.4 10 40.6 0 38.8 <p_arm_hang 50 34><men2_sist2 0 44.2> M 4 39.7 C 4 64 16 88.2 46 88.2 / child with a side lock and a sistrum on a long cord
 135F6 / W .75 <men2_24 0 19.73 0.8 0.8> / child in the double crown holding out a sistrum and a bead necklace
 135F7 / W .75 <men2_25 0 19.73 0.8 0.8> / child in the double crown shaking a sistrum
 135F8 / W .75 <men2_26 0 15.52 0.84 0.84>  <men2_hmhm 28.6 18 .95 .8> / child in a triple crown shaking a sistrum
-135F9 / W .75 <men2_27 0 15.52 0.84 0.84>  <men2_hmhm 28.6 18 .95 .8> / child in a triple crown with a barred sistrum and a bead necklace
-135FA / W .75 <men2_28 0 15.52 0.84 0.84>  <men2_hmhm 28.6 18 .95 .8> / child in a triple crown holding out a barred sistrum and a bead necklace
-135FB / W .65 <p_head_man 62.04 28 0.8366 0.89> <p_body_dress 33.84 0 0.94 1> M 5.64 8 C 28.2 10 47 26 52.64 60 L 39.48 62 C 15.04 54 5.64 32 5.64 8 M 15.04 11 L 16.92 45 M 24.44 15 L 26.32 55 M 33.84 22 L 35.72 61 M 62.98 37 L 48.88 47 L 24.44 38 M 63.92 48 L 47 54 / standing man playing a large harp
-135FC / W .75 <p_man> M 14 14.6 L -20 46 C -2 52 14 35.4 14 14.6 M 4 24.4 L 3 40.6 M -8 34.5 L -8 45.1 M 31 37 L 18 52 L 4 42.4 M 32 48 L 22 48 L 10 35.4 / seated man playing a curved harp
-135FD / W .75 <p_man> M 31 37 L 14 44.2 L 0 30.5 <men2_sist2 -2 33.7 .9 .9 25> M 47 37 L 60 54 L 48 60 M 44 35.4 L 60 11 / seated man with a raised sistrum and a stick behind him
+135F9 / W .75 <p_head_bald 40 38 .7 .7> M 50 18 C 58 20 58 30 52 36 M 40 39 C 40 46 36 52 38 60 L 32 78 L 26 97 L 16 97 M 50 38 C 58 42 56 56 54 66 L 56 97 L 44 97 L 45 72 L 34 97 M 38 46 C 30 48 20 44 14 42 L 10 38 M 10 46 L 10 36 M 3 36 L 17 36 M 5 36 L 5 14 L 15 14 L 15 36 M 5 21 L 15 21 M 5 28 L 15 28 <gods1_hmhm 44 21 .65 .7> M 54 46 L 64 60 L 66 70 M 60 72 C 60 64 76 62 76 74 C 76 86 60 88 60 78 C 62 74 68 74 68 78 / child in a triple crown with a barred sistrum and a bead necklace
+135FA / W .75 N 0.4 <p_head_bald 48 36 .75 .75> M 58 16 C 66 18 66 28 60 34 M 48 38 C 48 46 44 52 46 60 L 40 78 L 34 97 L 24 97 M 58 36 C 66 40 64 54 62 64 L 64 97 L 52 97 L 53 72 L 42 97 M 47 42 L 32 46 L 16 40 M 16 48 L 16 34 M 8 34 L 24 34 M 16 34 L 16 10 M 8 30 C 6 12 26 12 24 30 M 7 22 L 25 22 <gods1_hmhm 52 20 .7 .7> M 46 54 L 34 62 L 24 60 M 24 60 C 20 52 6 54 6 64 C 6 76 26 76 24 62 C 22 60 14 58 14 64 / child in a triple crown holding out a barred sistrum and a bead necklace
+135FB / W .65 <p_head_man 66 27 .8 .8> M 66 28 C 68 36 58 42 60 52 L 66 60 L 58 86 L 48 97 L 60 97 L 68 86 L 66 97 L 82 97 L 80 66 C 78 56 80 44 80 36 C 78 30 76 28 74 27 M 3 10 C 30 8 52 24 60 40 M 3 10 L 6 56 L 56 60 L 60 52 M 16 11 L 18 56 M 28 15 L 30 57 M 40 22 L 42 58 M 64 40 L 48 50 L 34 40 M 78 44 L 66 56 L 48 56 / standing man playing a large harp
+135FC / W .75 N 0.8 <p_man> M 14 14.6 L -20 46 C -2 52 14 35.4 14 14.6 M 4 24.4 L 3 40.6 M -8 34.5 L -8 45.1 M 31 37 L 18 52 L 4 42.4 M 32 48 L 22 48 L 10 35.4 / seated man playing a curved harp
+135FD / W .75 N 0.4 <p_man> M 31 37 L 14 44.2 L 0 30.5 <men2_sist2 -2 33.7 .9 .9 25> M 47 37 L 60 54 L 48 60 M 44 35.4 L 60 11 / seated man with a raised sistrum and a stick behind him
 135FE / W .75 <p_man> M 18 24.4 L 62 90.7 M 31 37 L 14 56 L 38 51 M 47 37 L 64 58 L 46 63 / seated man playing a long flute
 135FF / W .75 <p_head_man 30 31> M 30 31 L 30 52 M 40 31 C 47 33 47 42 46 52 O 38 63 30 11 M 31 42 L 15 46 L 10 58 M 47 42 L 61 46 L 66 58 M 28 74 L 28 97 L 19 97 M 47 74 L 47 97 L 38 97 / standing man with an oval drum at his waist
 13600 / W .75 <p_man_stand 0 0 0.88 1> <p_arm_hang 41.36 37 0.88 1> M 27.28 37 L 12.32 44.2 L 0 30.5 M -7.04 28.8 L 3.52 32.1 O -5.28 15.5 7.92 9 / standing man holding up a small round drum
@@ -334,38 +336,38 @@
 13602 / W .75 <p_man_stand 0 0 0.88 1> O -5.28 21.8 12.32 14 M 27.28 37 L 15.84 44.2 L 5.28 28.8 M 28.16 48 L 14.08 54 L -3.52 52 / standing man beating a raised round drum
 13603 / W .75 <p_man_stand 0 0 0.88 1> O -1.76 68 7.92 9 M 4.4 62 L 66.88 7.5 M 27.28 37 L 10.56 40.6 L 3.52 54 M 41.36 37 L 58.08 38.8 L 59.84 13.7 / standing man playing a long-necked lute
 1302C / W .75 M 55 74 C 42 74 34 80 34 84 L 32 97 L 24 97 M 18 97 L 10 97 L 17 76 C 10 62 16 54 15 46 L 4 51 C -2 46 3 41 7 37 L 13 30 L 14 21 L 20 29 C 28 36 24 48 32 56 C 40 62 48 62 55 62 M 24 97 L 26 82 L 18 97 M 55 74 C 68 74 76 80 76 84 L 78 97 L 86 97 M 92 97 L 100 97 L 93 76 C 100 62 94 54 95 46 L 106 51 C 112 46 107 41 103 37 L 97 30 L 96 21 L 90 29 C 82 36 86 48 78 56 C 70 62 62 62 55 62 M 86 97 L 84 82 L 92 97 <p_head_bald 51 28 .8 .8> M 51 28 L 46 62 M 59 28 L 64 62 M 50 36 L 38 44 L 27 38 M 60 36 L 72 44 L 83 38 M 46 50 L 64 50 M 44 74 L 44 90 M 66 74 L 66 90 D 12 39 .6 D 98 39 .6 / man standing on two animals back to back, holding their heads
-1302B / W .7 <p_man_stand 4.4 3 0.792 0.9> M 28.16 36 L 12.32 44 L 0 26 M 44 36 L 59.84 44 L 72.16 26 M 36.08 97 C 3.52 97 -15.84 62 -10.56 20 C -12.32 6 1.76 4 0.88 14 L 0 26 M 36.08 97 C 68.64 97 88 62 82.72 20 C 84.48 6 70.4 4 71.28 14 L 72.16 26 / man holding the long necks of two beasts joined under his feet
+1302B / W .7 <p_head_man 46 28 .75 .75> M 46 29 L 38 34 L 41 52 L 36 72 L 64 72 L 59 52 L 62 34 L 54 28 M 41 52 L 59 52 M 42 72 L 40 88 L 32 88 M 59 72 L 60 88 L 50 88 M 38 34 L 28 46 L 12 30 M 62 34 L 72 46 L 88 30 M 50 97 C 18 97 6 66 10 14 C 0 20 -4 14 2 8 C 8 2 18 4 18 14 C 14 60 24 86 50 88 M 50 97 C 82 97 94 66 90 14 C 100 20 104 14 98 8 C 92 2 82 4 82 14 C 86 60 76 86 50 88 / man holding the long necks of two beasts joined under his feet
 13604 / W .7 <p_man_stand 5.28 3 0.7568 0.86> M 28.16 35 L 12.32 43 L 0 26 M 44 35 L 59.84 43 L 72.16 26 M 54.56 97 C 7.04 92 -15.84 62 -10.56 20 C -12.32 6 1.76 4 0.88 14 L 0 26 M 17.6 97 C 65.12 92 88 62 82.72 20 C 84.48 6 70.4 4 71.28 14 L 72.16 26 / man holding the long necks of two beasts that cross under his feet
 13605 / W .75 <men2_32 0 13.58 0.7568 0.86> <men2_dog 44 0 0.88 1> / man with a staff leading a hunting dog on a leash
 13606 / W .75 <men2_33 0 13.58 0.86 0.86>  <men2_dog 54 0> / seated man with a throwing stick, holding a dog on a leash
-13607 / W .75 <men2_horse> <men2_34 40 8 0.64 0.64> / man riding a horse
-13608 / W .75 <men2_horse> <men2_35 40 8 0.64 0.64> / rider holding up a dagger above his horse
+13607 / W .75 N 0.2 <men2_horse> <men2_34 40 8 0.64 0.64> / man riding a horse
+13608 / W .75 N 0.6 <men2_horse> <men2_35 40 8 0.64 0.64> / rider holding up a dagger above his horse
 13609 / W .75 M 24 42 L 23 31 L 30 41 C 36 48 36 58 44 62 L 66 62 M 24 42 L 5 59 C 4 67 12 66 22 60 C 20 68 22 74 25 80 L 16 97 M 27 97 L 35 80 L 74 80 L 82 97 M 85 42 L 86 31 L 79 41 C 73 48 73 58 66 62 M 85 42 L 104 59 C 105 67 97 66 87 60 C 89 68 87 74 84 80 L 93 97 D 20 50 .6 D 89 50 .6 <men2_36 35 20 0.62 0.62> / man riding a horse with a head at both ends
 1360A / W .75 <men2_gallop 26 1 0.86 0.86 16> <men2_37 46 3 0.6 0.6> / rider on a rearing horse, a stick in his hand
 1360B / W .75 <men2_gallop 8 6 0.93 0.93 3> <men2_38 38 8 0.62 0.62> / rider on a galloping horse, swinging a stick
 1360C / W .7 <men2_span> M 23 38 L 25 30 L 30 38 C 38 44 42 50 52 52 M 32 74 L 36 84 L 34 95 M 40 74 L 46 97 M 58 78 L 62 97 <p_head_man 82 45 .55 .55> M 82 45 L 82 66 M 88 45 C 92 48 92 56 92 66 M 82 50 L 60 56 L 30 60 M 82 52 L 70 50 L 58 34 M 74 66 L 100 66 L 98 78 M 74 66 L 74 76 L 58 72 M 74 76 L 82 78 O 90 86 11 11 M 79 86 L 101 86 M 90 75 L 90 97 / man in a chariot drawn by a team of horses
 1360D / W .75 <men2_bull_lie 0 0>  <men2_39 30 4.04 0.68 0.68> M 33 65 L 33 7.8 M 28 54.9 L 33 65 L 38 54.9 / man with a spear standing on a lying bull
-1360E / W .7 <men2_bull 0 3>  <men2_40 34 3.41 0.47 0.47> / man with a staff standing on a bull
+1360E / W .7 N 0.4 <men2_bull 0 3>  <men2_40 34 3.41 0.47 0.47> / man with a staff standing on a bull
 1360F / W .75 <men2_bull_lie> <p_head_man 50 29 0.85 0.85> M 50 29 C 52 42 48 52 44 60 L 32 62 L 30 70 M 58 29 C 66 32 66 44 68 70 M 56 70 L 58 60 L 44 60 M 51 38 L 28 50 M 64 38 C 74 48 74 58 72 66 / man with a knee on a lying bull, grasping its horn
 13610 / W .65 <men2_bull 0 38.8 0.6 0.6> <men2_minix 60 0> M 66 66 L 54 62 L 50 48 M 72 66 L 80 78 <men2_minix 92 0> M 98 66 L 86 78 M 88 72 L 66 97 L 50 84 L 34 72 / ploughing team: oxen, a driver with a stick and a man at the plough
 13611 / W .65 <men2_bull 0 19.4 0.8 0.8> <men2_41 0 13.5 0.5 0.5> <men2_suncobra 17 14.5 .62 .6> / child with a sun disc sitting between the horns of a bull
-13612 / W .7 <men2_bull_lie 0 0> <men2_42 2 19.68 0.56 0.56> / child sitting between the horns of a lying bull
+13612 / W .7 N 0.8 <men2_bull_lie 0 0> <men2_42 2 19.68 0.56 0.56> / child sitting between the horns of a lying bull
 13613 / W .75 <men2_bull_lie> <men2_44 28 2.1 0.7 0.7> <p_flail 58 46 -.75 .75> M 31 68 L 31 14 M 31 40 C 14 30 14 18 22 20 C 28 24 28 40 20 62 / king in the red crown standing on a lying bull that he holds on a rope
 13614 / W .7 <men2_eleph> <men2_45 44 4.65 0.55 0.55> / child sitting on an elephant, hand to its mouth
 13615 / W .75 <men2_hippo 0 0 0.88 1> <men2_46 80.08 27.16 0.6336 0.72> / man holding a hippopotamus by the tail
-13616 / W .7 <men2_hippo 0 8.2 0.8008 0.91> <men2_39 22.88 2.65 0.484 0.55> M 24.64 53.5 L 24.64 5.8 / man with a staff standing on a hippopotamus
+13616 / W .7 N 0.4 <men2_hippo 0 8.2 0.8008 0.91> <men2_39 22.88 2.65 0.484 0.55> M 24.64 53.5 L 24.64 5.8 / man with a staff standing on a hippopotamus
 13617 / W .75 <men2_pig 0 0 0.88 1> <men2_46 72.16 31.04 0.5984 0.68> / man holding a pig by the tail
 13618 / W .75 <men2_lion> <men2_47 32 14 0.7 0.7> M 42 80 L 42 97 L 36 97 M 52 80 L 52 97 L 46 97 / man standing behind a lion
 13619 / W .75 M 4 56 L 18 48 L 19 37 L 27 48 C 30 56 34 60 42 60 L 74 60 C 88 58 92 48 84 42 M 4 56 C 5 63 14 62 21 62 L 24 76 L 18 97 M 32 97 L 34 76 L 64 76 L 60 88 L 64 97 M 78 60 C 80 76 74 80 78 97 D 18 55 .7 <p_head_man 48 31> M 48 31 L 48 60 M 58 31 C 65 33 66 46 66 60 M 49 42 C 38 44 38 52 38 60 M 65 42 C 76 44 77 52 77 60 M 44 76 L 44 97 M 54 76 L 54 97 / man standing behind a hunting dog
-1361A / W .75 <p_head_man 26.4 28 0.7832 0.89> <p_body_stand 0 0 0.88 1> M 31.68 68 C 29.92 78.1 35.2 80.6 35.2 88.2 M 41.36 37 L 51.04 56 M 27.28 37 C 17.6 42.4 15.84 56 17.6 73 <men2_48 1.76 0 0.88 1> / man in a leopard skin holding hands with a standing baboon
-1361B / W .75 <p_man_stand 0 0 0.88 1> M 27.28 37 L 12.32 54 M 35.2 46 L 19.36 62 M 24.64 68 L -26.4 9.2 L -26.4 56 <men2_fish -10.56 73 0.924 1.05 30> / man fishing with a rod, a fish on the line
+1361A / W .7 N 0.05 <p_head_man 22 25 .82 .82> M 22 26 L 12 32 L 14 48 L 6 74 L 42 74 L 36 48 L 38 32 L 31 25 M 12 32 L 4 52 L 5 66 M 38 32 L 48 48 L 60 54 M 22 74 C 18 84 28 84 26 74 M 14 74 L 14 97 L 5 97 M 34 74 L 34 97 L 25 97 M 80 36 L 66 36 C 58 36 58 26 64 24 L 72 20 C 78 8 98 8 100 22 C 102 32 92 38 80 36 C 76 30 78 24 72 20 M 80 37 C 76 46 80 54 74 62 L 64 74 L 70 97 L 60 97 M 98 30 C 106 42 102 54 100 64 L 88 78 L 94 97 L 84 97 M 78 46 L 68 56 L 60 54 M 74 64 L 88 70 M 100 60 C 112 62 104 76 110 88 / man in a leopard skin holding hands with a standing baboon
+1361B / W .75 N 0.6 <p_man_stand 0 0 0.88 1> M 27.28 37 L 12.32 54 M 35.2 46 L 19.36 62 M 24.64 68 L -26.4 9.2 L -26.4 56 <men2_fish -10.56 73 0.924 1.05 30> / man fishing with a rod, a fish on the line
 1361C / W .75 <men2_4 36 -3.5 0.84 0.84> M 0 55.3 C 30 82 90 82 120 55.3 L 126 65.4 C 94 92 26 92 -6 65.4 L 0 55.3 M 0 97 L 120 97 / man on one knee in a boat, one hand raised
-13014 / W .75 <p_head_bald 46 28 0.89 0.89>  <men2_sit3>  <p_arm_mouth 45 34>  <p_arm_hang 66 34> / sitting child with dangling feet, hand to its mouth
-1361D / W .75 <men2_h_lock 46 28 0.89 0.89>  <men2_sit3>  <p_arm_mouth 45 34>  <p_arm_hang 66 34> / sitting child with a side lock, hand to its mouth
+13014 / W .75 <p_head_bald 40 28 1 1> M 40 30 C 42 38 40 48 36 54 L 24 58 C 18 62 18 70 14 78 L 6 92 L 2 97 L 14 97 L 24 76 L 28 97 L 38 97 L 34 72 M 50 28 C 58 34 56 50 56 60 C 56 70 46 72 34 72 M 40 38 L 26 44 L 32 28 M 55 38 C 62 46 62 56 64 64 / sitting child with dangling feet, hand to its mouth
+1361D / W .75 <men2_h_lock 38 26 .8 .8> M 38 27 C 40 36 38 46 34 54 L 24 58 C 18 62 18 70 14 78 L 6 92 L 2 97 L 14 97 L 24 76 L 28 97 L 38 97 L 34 72 M 47 26 C 56 32 54 50 54 60 C 54 70 44 72 34 72 M 38 36 L 26 42 L 32 26 M 53 36 C 60 44 60 54 62 64 / sitting child with a side lock, hand to its mouth
 13015 / W .75 <p_head_man 43.24 28 0.8366 0.89> <men2_sit2 0 0 0.94 1> <p_arm_hang 62.04 34 0.94 1> M 44.18 37 C 33.84 44.2 22.56 44.2 9.4 42.4 / sitting child, one arm stretched forward
 1361E / W .75 <p_head_man 43.24 28 0.8366 0.89> <men2_sit2 0 0 0.94 1> <p_arm_hang 62.04 34 0.94 1> M 44.18 37 L 26.32 44.2 L 13.16 30.5 M 13.16 30.5 L 5.64 25.3 M 13.16 30.5 L 13.16 20.9 / sitting child with one hand raised
 1361F / W .75 <p_head_man 43.24 28 0.8366 0.89> <men2_sit2 0 0 0.94 1> <p_arm_hang 62.04 34 0.94 1> M 44.18 37 L 26.32 44.2 L 11.28 30.5 <p_knife 11.28 32.1 0.94 0.9 14> / sitting child holding up a knife
-13620 / W .75 <p_head_man 43.24 28 0.8366 0.89> <men2_sit2 0 0 0.94 1> <p_arm_hang 62.04 34 0.94 1> M 44.18 37 C 33.84 44.2 22.56 44.2 7.52 40.6 <men2_sist 7.52 46 0.94 1 -10> / sitting child holding a barred sistrum
+13620 / W .75 N 0.2 <p_head_man 44 28 .85 .85> M 45 30 C 46 38 40 44 42 54 L 44 62 L 26 64 L 22 88 L 14 97 L 28 97 L 36 78 L 58 76 C 66 74 64 52 62 40 C 60 32 57 30 54 29 M 44 44 L 30 48 L 14 46 <men2_sist 13 40 .95 1> M 63 42 C 72 52 72 60 72 72 M 40 72 L 34 97 L 28 97 / sitting child holding a barred sistrum
 13621 / W .75 <p_head_man 46 28 0.89 0.89>  <p_body_sit>  <p_arm_hang 66 34> M 47 37 L 28 44.2 L 12 30.5 <p_pot 8 28.8> / sitting child holding up a round pot
 13622 / W .75 <p_head_man 56.4 28 0.8366 0.89> <men2_sit2 13.16 0 0.94 1> <p_arm_hang 75.2 34 0.94 1> M 57.34 37 L -13.16 40.6 <p_papyrus -13.16 85.7 0.94 1.7> M -13.16 83.1 C -20.68 66 -29.14 64 -29.14 78.1 M -13.16 83.1 C -5.64 66 2.82 64 2.82 78.1 M -31.96 85.7 L 1.88 85.7 L 1.88 97 L -31.96 97 Z / sitting child holding the stem of a papyrus clump
 13623 / W .75 <p_head_man 43.24 28 0.8366 0.89> <men2_sit2 0 0 0.94 1> <p_arm_hang 62.04 34 0.94 1> M 44.18 37 L 3.76 35.4 M -5.64 20 C 11.28 50 37.6 80.6 75.2 94.5 L 78.96 84.4 C 52.64 73 20.68 48 -5.64 20 / child sitting on a long horn, holding its tip
@@ -390,21 +392,21 @@
 13635 / W .75 <men2_h_coif 46 33> M 46 33 C 47 44 48 52 48 58 M 56 33 C 64 38 66 56 64 76 C 62 88 58 97 52 97 L 26 78 L 12 90 L 12 97 L -4 97 M 48 66 L 26 66 L -2 88 M 47 44 L 26 44 L 32 30 M 48 56 L 12 57 <p_crook 12 62 -1 1> / royal child wrapped in cloth with a crook, hand to its mouth
 13636 / W .75 <p_head_man 46 28 0.89 0.89>  <p_body_sit>  <p_arm_mouth 45 34>  <p_arm_hang 66 34> / sitting child, one leg seen, hand to its mouth
 13637 / W .7 <men2_56 18 2 0.66 0.66> M 14 66 L 62 66 M 38 66 C 30 76 30 86 38 94 C 46 86 46 76 38 66 M 38 94 C 22 90 12 82 10 66 C 18 66 24 70 30 76 M 38 94 C 54 90 64 82 66 66 C 58 66 52 70 46 76 M 38 94 C 14 97 4 92 0 78 M 38 94 C 62 97 72 92 76 78 / child sitting on an open lotus flower, hand to its mouth
-13638 / W .75 <p_head_bald 30 28 0.89 0.89>  <men2_child>  <p_arm_mouth 29 34>  <p_arm_hang 50 34> / standing naked child, hand to its mouth
-13639 / W .75 <p_head_bald 30 28 0.89 0.89>  <men2_child>  <p_arm_mouth 29 34>  <p_arm_hang 50 34> M 11 41.5 C -2 58 2 83.1 38 85.7 / standing naked child, hand to its mouth, a cord down to its foot
+13638 / W .75 <p_head_man 44 28 .9 .9> <p_body_child_w 0 0> M 34 42 L 20 50 L 30 28 / standing naked child, hand to its mouth
+13639 / W .75 <p_head_bald 36 26 1 1> M 38 28 C 38 36 34 46 36 56 L 28 76 L 20 97 L 10 97 M 47 27 C 56 30 54 44 53 56 L 56 97 L 44 97 L 45 66 L 32 97 L 24 97 M 36 36 L 22 46 L 28 28 M 22 46 C 6 58 4 78 14 92 M 53 34 L 64 48 L 66 66 / standing naked child, hand to its mouth, a cord down to its foot
 1363A / W .75 <men2_57 0 1.94 0.98 0.98> / sitting child with both arms raised to the sides
 1363B / W .75 <p_head_man 46 28 .89 .89> M 46 28 C 46 40 50 46 46 54 L 22 58 L 14 91 L 2 97 L 24 97 L 32 72 L 58 70 C 70 66 66 44 63 34 C 62 30 57 31 56 28 M 48 37 L 28 46 L 20 18 M 20 18 L 14 10 M 20 18 L 23 9 M 47 46 L 20 52 L 9 28 M 9 28 L 2 20 M 9 28 L 11 18 / sitting child raising both hands in praise
 1363C / W .75 <men2_49 5.64 17.46 0.7708 0.82> D -5.64 90.7 0.7 D -5.64 75.6 0.7 D -4.7 63.1 0.7 D -3.76 51.5 0.7 D -1.88 41.3 0.7 D 0.94 30.7 0.7 D 5.64 20.9 0.7 D 12.22 12 0.7 D 21.62 6 0.7 D 32.9 4 0.7 D 44.18 4 0.7 D 54.52 7 0.7 D 62.04 14 0.7 D 66.74 23.6 0.7 D 69.56 34.3 0.7 D 71.44 44.6 0.7 D 72.38 55.1 0.7 D 73.32 67.1 0.7 D 73.32 78.1 0.7 D 73.32 90.7 0.7 / sitting child, hand to its mouth, under a dotted arch
-1304C / W .75 <p_head_man 28 31> M 26 33 C 6 36 4 52 12 66 M 38 32 C 60 34 64 52 52 68 M 20 46 C 22 56 20 62 18 68 M 44 46 C 42 56 46 62 48 70 M 18 68 L 50 68 L 48 82 L 16 82 Z M 18 82 L 14 97 L 4 97 M 14 97 L 24 97 L 30 82 M 34 82 L 34 97 L 48 97 L 46 82 / dwarf standing with hanging arms
-1363D / W .75 <p_head_man 28 31> M 26 33 C 6 36 4 52 12 66 M 38 32 C 60 34 64 52 52 68 M 20 46 C 22 56 20 62 18 68 M 44 46 C 42 56 46 62 48 70 M 18 68 C 14 80 18 86 14 97 L 4 97 M 14 97 L 24 97 C 26 88 30 82 32 78 C 34 86 34 90 34 97 L 48 97 C 48 86 54 82 48 70 / naked dwarf standing with hanging arms
+1304C / W .75 <p_head_man 46 30 1 1> M 46 32 C 28 34 26 46 32 56 C 30 60 32 64 30 68 M 57 31 C 76 34 72 48 74 60 L 66 72 M 42 44 C 44 50 40 56 40 60 L 64 60 M 62 46 L 64 60 C 58 72 54 80 48 80 C 42 76 38 68 40 60 M 40 68 L 34 80 L 38 97 L 26 97 M 64 60 L 60 80 L 60 97 L 48 97 L 50 80 / dwarf standing with hanging arms
+1363D / W .75 <p_head_man 46 30 1 1> M 46 32 C 28 34 26 46 32 56 C 30 60 32 64 30 68 M 57 31 C 76 34 72 48 74 60 L 66 72 M 42 44 C 44 54 38 60 42 68 L 34 78 L 40 84 L 32 97 L 22 97 M 62 46 C 60 56 66 62 60 76 L 58 97 L 44 97 L 48 82 L 52 74 M 32 97 L 38 97 / naked dwarf standing with hanging arms
 1363E / W .75 <p_head_king 46 28 0.89 0.89>  <p_body_chair>  <men2_arms2 45 34> / bearded man on a chair, both arms stretched forward
-1363F / W .75 <p_head_king 46 28 0.89 0.89>  <p_body_chair> M 58 40.6 L 44 48 L 18 48 <men2_arm_front 47 33.7 1 .4> / bearded man on a chair, one arm across his chest, one forward
+1363F / W .75 N 0.8 <p_head_king 46 28 0.89 0.89>  <p_body_chair> M 58 40.6 L 44 48 L 18 48 <men2_arm_front 47 33.7 1 .4> / bearded man on a chair, one arm across his chest, one forward
 13640 / W .75 <p_head_king 40.48 28 0.7832 0.89> <p_body_throne 0 0 0.88 1> <men2_arms2 39.6 34 0.88 1> / bearded man on a throne, both arms stretched forward
-1303C / W .75 <p_head_ball 46 28 .85>  <p_body_chair>  <men2_arms2 45 34>  <p_flail 23 52> / bearded man on a chair holding a flail
+1303C / W .75 N 0.4 <p_head_ball 48 27 .82>  <p_body_chair> M 46 40 L 22 46 M 46 50 L 22 54 M 22 58 L 13 14 L 2 44 L 11 47 L 13 14 / bearded man on a chair holding a flail
 13641 / W .75 <p_head_god 40.48 28 0.7832 0.89> <p_body_throne_w 0 0 0.88 1> <men2_arms2 41.36 37 0.88 1> <p_flail 20.24 52 0.88 1> / god on a throne holding a flail
 13642 / W .75 <men2_58 0 0.29 0.792 0.9> M -29.92 88 L 59.84 88 L 59.84 97 L -29.92 97 Z / god on a throne with a flail behind a falcon-headed spear
 13643 / W .75 <p_head_king 40.48 28 0.7832 0.89> <p_body_throne 0 0 0.88 1> <p_flail 17.6 55 0.836 0.95 -18> <p_crook 17.6 55 -0.748 0.85 -4> / bearded man on a throne, a flail and a crook on his knee
-13644 / W .75 <p_head_king 46 28 0.89 0.89>  <p_body_chair> M 47 37 L 21 41.5 M 47 48 L 20 48 <p_flail 20 55 .95 .95 -18>  <p_crook 20 55 -.85 .85 -4> / bearded man on a chair holding a flail and a crook
+13644 / W .75 <p_head_king 46 28 .85 .85>  <p_body_chair> M 46 38 L 22 44 M 46 50 L 20 50 M 20 54 L 13 12 L 2 40 L 10 43 L 13 12 M 20 54 L 26 20 C 27 12 34 12 34 18 / bearded man on a chair holding a flail and a crook
 13645 / W .75 <p_head_god 40.48 28 0.7832 0.89> <p_body_throne_w 0 0 0.88 1> <men2_arms2 41.36 37 0.88 1> <p_sceptre 18.48 54 0.88 1.1> / god on a throne holding an animal-headed sceptre
 13646 / W .75 <p_head_god 40.48 28 0.7832 0.89> <p_body_throne_w 0 0 0.88 1> <men2_arms2 41.36 37 0.88 1> <men2_ankh_side 3.52 39.7 -0.88 1> / god on a throne holding an ankh out in front
 13647 / W .75 <men2_59 0 0.29 0.792 0.9> M -19.36 88 L 59.84 88 L 59.84 97 L -19.36 97 Z / god on a throne holding a long sceptre and two ankhs
@@ -424,34 +426,34 @@
 13652 / W .75 <men2_h_long 37 31> <men2_cloak_l> / seated wrapped god without a beard
 1302F / W .75 <men2_68 0 2.91 0.97 0.97> / seated wrapped king with a cobra on his brow
 13653 / W .75 <men2_69 0 2.91 0.97 0.97> / seated wrapped god with a cobra on his brow
-1302E / W .75 <p_god 0 0 0.94 1> <p_sceptre 10.34 50 0.94 1> / seated wrapped god with a long wig, holding an animal-headed sceptre
+1302E / W .75 <p_god> <p_sceptre 11 52 1 1.2> / seated wrapped god with a long wig, holding an animal-headed sceptre
 13654 / W .75 <men2_h_long 37 31> <men2_cloak_l> <p_sceptre 11 50 1 1> / seated wrapped god without a beard, holding an animal-headed sceptre
 13655 / W .75 <p_god 0 0 0.94 1> <p_flail 10.34 50 0.94 1> / seated wrapped god with a long wig, holding a flail
 13656 / W .75 <p_head_woman 37 31> <men2_b_king 37 31> <p_body_cloak_w> <p_flail 11 50 1 1> / seated wrapped king with a long wig, holding a flail
 13030 / W .75 <men2_68 0 2.91 0.97 0.97> <p_flail 10.7 51.4 1 1> / seated wrapped king with a cobra on his brow, holding a flail
-13657 / W .75 <men2_h_long 37 31> <men2_cloak_l> <p_crook 11 50 1 1> / seated wrapped god without a beard, holding a crook that opens forward
+13657 / W .75 <p_head_woman_s 40 32 1 1.05> M 40 34 C 40 48 40 60 34 76 M 12 62 L 12 22 C 12 12 24 12 22 20 M 34 76 L 16 56 C 8 54 8 60 10 66 C 14 80 12 88 6 97 L 66 97 C 60 84 60 70 60 56 / seated wrapped god without a beard, holding a crook that opens forward
 13658 / W .75 <p_god 0 0 0.94 1> <p_crook 10.34 50 -0.846 1 -14> / seated wrapped god with a long wig, holding a crook that opens towards him
 13659 / W .75 <men2_68 0 2.91 0.97 0.97> <p_crook 10.7 51.4 1 1 -18> / seated wrapped king with a cobra on his brow, holding a slanted crook
 1365A / W .75 <p_god 0 0 0.94 1> <p_flail 10.34 50 0.893 0.95 -15> <p_crook 10.34 50 -0.752 0.85 -8> / seated wrapped god with a long wig, holding a flail and a crook
 13031 / W .75 <men2_68 0 2.91 0.97 0.97> <p_flail 10.7 51.4 0.95 0.95 -15> <p_crook 10.7 51.4 -0.8 0.85 -8> / seated wrapped king with a cobra on his brow, holding a flail and a crook
-1365B / W .75 <p_god 0 0 0.94 1> <p_ankh 10.34 50 0.94 1 -24> / seated wrapped god with a long wig, holding a slanted ankh
+1365B / W .75 <p_god> M 14 62 L 8 42 M -1 45 L 17 39 M 8 42 C -2 34 -2 26 4 24 C 10 22 14 32 8 42 / seated wrapped god with a long wig, holding a slanted ankh
 1365C / W .75 <men2_68 0 2.91 0.97 0.97> <p_ankh 10.7 51.4 1 1 -24> / seated wrapped king with a cobra on his brow, holding a slanted ankh
-1365D / W .75 <p_god 0 0 0.94 1> <p_knife 10.34 50 0.94 1.05 -8> / seated wrapped god with a long wig, holding a knife
+1365D / W .75 <p_head_god_c 38 30 1 1> <p_body_cloak_w 2 0 1.02 1> <p_knife 11 54 .9 1.5> / seated wrapped god with a long wig, holding a knife
 1365E / W .75 <p_god 0 0 0.94 1> <men2_sekhem 10.34 50 0.94 1> / seated wrapped god with a long wig, holding a flat sceptre
 1365F / W .75 <p_god 0 0 0.94 1> <men2_club 10.34 50 0.94 1 -4> / seated wrapped god with a long wig, holding a club
 13660 / W .75 <men2_68 0 2.91 0.97 0.97> <men2_sedge 10.7 51.4 0.95 1 -10> / seated wrapped king with a cobra on his brow, holding a sedge plant
-13661 / W .75 <p_head_man 37 31> <men2_b_god 37 31> <p_body_cloak> O 11 39 9 11 M 2 37 L 20 37 M 4 31 L 1 22 M 18 31 L 21 22 M 2 41 L -5 45 M 20 41 L 26 44 / seated wrapped man with a curved beard, holding a scarab beetle
+13661 / W .75 N 0.2 <p_head_god_c 42 30 1 1> <p_body_cloak_w 6 0 1 1> O 14 30 9 11 M 6 26 L 22 26 M 14 26 L 14 41 M 9 20 C 9 12 19 12 19 20 M 6 24 L 2 16 L 6 8 M 22 24 L 26 16 L 22 8 M 6 34 L 0 40 M 22 34 L 28 40 M 14 41 L 14 56 / seated wrapped man with a curved beard, holding a scarab beetle
 13662 / W .75 <p_man_stand 0 0 0.88 1> M 27.28 37 L 15.84 46 L 1.76 41.5 <p_arm_hang 41.36 37 0.88 1> <p_crook 1.76 97 0.88 2.05> / standing man with a tall crook
 13663 / W .75 <men2_79 0 -0.54 0.7216 0.82> M -5.28 79 L 47.52 79 M 26.4 79 L 26.4 97 M 14.08 79 C 15.84 97 36.96 97 35.2 79 / man with a tall crook standing on a carrying pole
-13664 / W .75 <p_man_stand 0 0 0.88 1> M 27.28 37 L 15.84 46 L 1.76 41.5 M 41.36 37 C 49.28 42.4 51.92 50 51.04 57 M 61.6 57 L 13.2 57 L 8.8 85.7 L 18.48 85.7 L 13.2 57 <p_crook 1.76 97 0.88 2.05> / standing man with a tall crook and a flail
+13664 / W .75 <p_head_man 46 27 .85 .85> M 46 28 L 36 34 L 40 52 L 34 76 L 64 76 L 60 52 L 64 34 L 55 27 M 40 52 L 60 52 M 40 76 L 38 97 L 28 97 M 58 76 L 60 97 L 48 97 M 36 34 L 26 48 L 12 44 M 14 97 L 14 34 C 14 26 4 26 6 34 M 64 34 L 74 50 L 62 62 L 26 62 M 76 62 L 62 62 M 26 62 L 18 86 L 32 86 Z / standing man with a tall crook and a flail
 13665 / W .75 <men2_80 0 1.94 0.9212 0.98> / king with a long wig and cobra, a stick against his shoulder
 13666 / W .75 <p_man_stand 0 0 0.88 1> M 27.28 37 L 15.84 46 L 1.76 41.5 <p_arm_hang 41.36 37 0.88 1> <p_sceptre_long 1.76 97 0.88 1> / standing man with a long animal-headed sceptre
-13667 / W .75 <men2_81 0 17.46 0.7708 0.82> <men2_suncobra 26.23 19.9 0.846 0.9> <p_sceptre_long 0 97 0.94 1> / standing god with a sun disc and a long animal-headed sceptre
+13667 / W .75 N 0.8 <men2_81 0 17.46 0.7708 0.82> <men2_suncobra 26.23 19.9 0.846 0.9> <p_sceptre_long 0 97 0.94 1> / standing god with a sun disc and a long animal-headed sceptre
 13668 / W .75 <men2_82 0 1.94 0.9212 0.98> / king with a long wig and cobra, a slanted staff and a cloth
 13669 / W .75 <p_man_stand 0 0 0.88 1> M 27.28 37 L 15.84 46 L 1.76 41.5 M 41.36 37 C 49.28 42.4 51.92 50 51.04 57 M 61.6 57 L 13.2 57 L 8.8 85.7 L 18.48 85.7 L 13.2 57 M 1.76 97 L 1.76 22.6 / standing man with a staff and a flail
 1366A / W .75 <men2_83 0 1.94 0.9212 0.98> / king with a long wig and cobra, a tall crook and a flail
 1304A / W .75 O 32 17 12 14 M 22 26 L 24 46 M 43 26 C 52 44 50 58 46 68 L 50 97 L 38 97 M 3 4 C 6 22 14 38 20 54 M 0 62 L 36 56 M 0 72 L 24 68 M 0 82 L 46 72 M 28 78 L 26 97 L 12 97 M 26 46 L 42 44 / very old, plain form of a standing man with a stick
-1301B / W .75 <men2_84 0 1.94 0.8624 0.98> / king with a cobra on his brow, a tall staff and a mace
+1301B / W .75 N 0.2 <p_head_man 48 28 .85 .85> <p_body_stand 13 0 .92 1> M 40 18 C 32 20 30 10 37 8 M 48 37 L 36 46 L 18 40 M 18 14 L 10 97 M 62 37 C 74 44 74 56 70 66 M 16 66 L 88 66 O 21 66 6 5 / king with a cobra on his brow, a tall staff and a mace
 1366B / W .75 <men2_85 0 1.94 0.8624 0.98> / king with a headband and cobra and a tall staff
 1366C / W .75 <p_head_man 28.2 28 0.8366 0.89> <p_body_dress 0 0 0.94 1> <p_arm_hang 47 34 0.94 1> M 29.14 37 L 16.92 50 L 4.7 46 M 8.46 58 L -3.76 25.3 M -10.34 28 L 2.82 23.5 M -10.34 28 C -18.8 21.8 -22.56 11 -22.56 3.9 C -13.16 2 0 11 2.82 23.5 / man in a long kilt holding a fan
 1366D / W .75 <men2_86 0 2.91 0.8536 0.97> / statue of a king standing with one arm down in front
@@ -471,11 +473,11 @@
 13678 / W .75 <men2_70 0 16.31 0.83 0.83> <p_sceptre 9.2 57.9 0.88 0.88 -9> / seated wrapped king in the white crown with a cobra, holding an animal-headed sceptre
 13679 / W .75 <men2_72 0 16.31 0.83 0.83> <p_flail 9.2 57.9 0.84 0.84 -15> <p_crook 9.2 57.9 -0.7 0.75 -8> / seated wrapped god in the white crown, holding a flail and a crook
 1367A / W .75 <men2_74 0 16.31 0.83 0.83> <p_flail 9.2 57.9 0.84 0.84 -15> <p_crook 9.2 57.9 -0.7 0.75 -8> / seated wrapped god in the white crown with a cobra, holding a flail and a crook
-1367B / W .75 <men2_70 0 16.31 0.83 0.83> <p_flail 9.2 57.9 0.84 0.84 -26> <men2_mace 9.2 57.9 0.88 0.88 -4> / seated wrapped king in the white crown with a cobra, holding a flail and a mace
+1367B / W .75 <p_head_white 44 42 .8 .82> <p_body_cloak 8 18 .95 .82> M 20 64 L 28 28 O 29 20 6 7 M 20 64 L 12 18 L 2 54 L 12 58 L 12 18 M 42 36 L 36 48 / seated wrapped king in the white crown with a cobra, holding a flail and a mace
 1367C / W .75 <men2_70 0 16.31 0.83 0.83> <men2_sedge 9.2 57.9 0.84 0.88 -10> / seated wrapped king in the white crown with a cobra, holding a sedge plant
 1367D / W .75 <men2_70 0 16.31 0.83 0.83> <men2_club 9.2 57.9 0.88 0.88 -13> / seated wrapped king in the white crown with a cobra, holding a club
 1367E / W .75 <men2_72 0 16.31 0.83 0.83> M -3.8 57.9 L -3.8 27.9 L 14.2 27.9 L 14.2 57.9 Z M 5.2 57.9 L 5.2 17.9 / seated wrapped god in the white crown, holding a column
-1367F / W .75 <men2_71 0 16.31 0.83 0.83> <men2_67 9.15 57.9 1 1 -16> / seated wrapped king in the white crown, holding a white crown
+1367F / W .75 <p_head_white 42 40 .8 .85> <p_body_cloak 4 16 .95 .83> M 12 62 C 4 50 2 42 8 34 C 12 28 18 26 22 20 C 26 24 22 32 22 38 C 22 48 18 56 20 60 Z M 40 34 L 34 46 / seated wrapped king in the white crown, holding a white crown
 13680 / W .75 <men2_88 0 16.31 0.83 0.83> / god in the white crown crouching with knees up, holding a flail
 13681 / W .75 <men2_89 0 16.31 0.83 0.83> / god in the white crown sitting on a throne
 13682 / W .75 <men2_90 0 16.31 0.83 0.83> / king in the white crown on a throne, a flail on his knee
@@ -485,13 +487,13 @@
 13686 / W .75 <men2_93 0 16.31 0.83 0.83>  <men2_flower 1 97> / king in the white crown with a tall flowering papyrus and a flail
 13687 / W .75 <men2_94 0 16.31 0.83 0.83>  <men2_flower 1 97> / king in the white crown with a tall flowering papyrus
 13688 / W .75 <men2_93 0 16.31 0.83 0.83>  <p_sceptre_long 1 97> / king in the white crown with a long sceptre and a flail
-13689 / W .75 <men2_96 0 0.29 0.9 0.9> M -16 88 L 36 88 L 36 97 L -16 97 Z / mummy-shaped god in the white crown on a base, with a long sceptre and an ankh
+13689 / W .75 <p_crown_white 40 24 .85 .75> M 31 22 C 27 24 30 28 34 28 L 33 36 L 24 42 M 45 28 C 54 38 48 56 50 72 L 50 97 L 26 97 L 36 86 C 38 72 36 58 34 48 M 44 40 L 34 50 L 20 47 M 40 56 L 20 57 M 14 22 L 14 88 L 8 97 M 14 88 L 20 97 <p_ankh 14 26 .8 .8 -48> D 34 20 .6 / mummy-shaped god in the white crown, holding a long forked staff topped by a slanting ankh
 13035 / W .75 <men2_75 0 18.4 0.81 0.81> / seated wrapped god in the red crown
 1368A / W .75 <men2_76 0 18.4 0.81 0.81> / seated wrapped king in the red crown
 1368B / W .75 <men2_76 0 18.4 0.81 0.81> <p_flail 8.9 58.9 0.88 0.88> / seated wrapped king in the red crown, holding a flail
 13037 / W .75 <men2_75 0 18.4 0.81 0.81> <p_flail 8.9 58.9 0.88 0.88> / seated wrapped god in the red crown, holding a flail
 13036 / W .75 <men2_76 0 18.4 0.81 0.81> <p_sceptre 8.9 58.9 0.88 0.88> / seated wrapped king in the red crown, holding an animal-headed sceptre
-1368C / W .75 <men2_76 0 18.4 0.81 0.81> <p_flail 8.9 58.9 0.84 0.84 -15> <p_crook 8.9 58.9 -0.7 0.75 -8> / seated wrapped king in the red crown, holding a flail and a crook
+1368C / W .75 <p_head_red 44 45 .8 .82 12> M 38 40 L 35 50 <p_body_cloak 8 18 .95 .82>M 19 64 L 12 26 L 2 56 L 12 60 L 12 26 M 19 64 L 24 32 C 26 24 34 26 32 34 / seated wrapped king in the red crown, holding a flail and a crook
 1368D / W .75 <men2_76 0 18.4 0.81 0.81> <p_crook 8.9 58.9 -0.79 0.88 -14> / seated wrapped king in the red crown, holding a crook that opens towards him
 1368E / W .75 <men2_76 0 18.4 0.81 0.81> <p_crook 8.9 58.9 0.88 0.88> / seated wrapped king in the red crown, holding a crook that opens forward
 1368F / W .75 <men2_76 0 18.4 0.81 0.81> <p_ankh 8.9 58.9 0.79 0.88 -8> / seated wrapped king in the red crown, holding an upright ankh
@@ -504,32 +506,32 @@
 13696 / W .75 <men2_102 0 18.4 0.81 0.81> / king running in the red crown with a document case
 13042 / W .75 <men2_103 0 18.4 0.81 0.81> / king in the red crown offering a loaf on a mat
 13697 / W .75 <men2_104_o 0 18.4 0.81 0.81> / king in the red crown on one knee, offering a loaf on a mat
-13698 / W .75 <men2_77 0 19.73 0.8 0.8> / seated wrapped king in the double crown
-13699 / W .75 <men2_78 0 19.73 0.8 0.8> / seated wrapped god in the double crown
+13698 / W .75 <p_head_double 40 45 .8 .82 12> M 32 40 L 29 50 <p_body_cloak 2 18 .95 .82> / seated wrapped king in the double crown
+13699 / W .75 <p_head_double 40 45 .8 .82 12> M 32 40 C 32 46 30 49 24 49 <p_body_cloak 2 18 .95 .82> / seated wrapped god in the double crown
 1369A / W .75 <men2_77 0 19.73 0.8 0.8> <p_ankh 8.8 59.6 0.88 0.88 -24> / seated wrapped king in the double crown, holding a slanted ankh
 1306D / W .75 <men2_78 0 19.73 0.8 0.8> <p_ankh 8.8 59.6 0.88 0.88 -24> / seated wrapped god in the double crown, holding a slanted ankh
-1369B / W .75 <men2_77 0 19.73 0.8 0.8> <p_flail 8.8 59.6 0.84 0.84 -15> <p_crook 8.8 59.6 -0.7 0.75 -8> / seated wrapped king in the double crown, holding a flail and a crook
+1369B / W .75 <p_head_double 46 45 .8 .82 12> M 38 40 L 35 50 <p_body_cloak 8 18 .95 .82>M 19 64 L 12 26 L 2 56 L 12 60 L 12 26 M 19 64 L 24 32 C 26 24 34 26 32 34 / seated wrapped king in the double crown, holding a flail and a crook
 1369C / W .75 <men2_77 0 19.73 0.8 0.8> <men2_club 8.8 59.6 0.88 0.88 -4> / seated wrapped king in the double crown, holding a club
 1369D / W .75 <men2_78 0 19.73 0.8 0.8> <p_crook 8.8 59.6 -0.79 0.88 -14> / seated wrapped god in the double crown, holding a crook that opens towards him
-1369E / W .75 <men2_78 0 19.73 0.8 0.8> <p_flail 8.8 59.6 0.88 0.88> / seated wrapped god in the double crown, holding a flail
-1369F / W .75 <men2_77 0 19.73 0.8 0.8> <p_sceptre 8.8 59.6 0.88 0.88> / seated wrapped king in the double crown, holding an animal-headed sceptre
+1369E / W .75 <p_head_double 48 45 .8 .82 12> M 40 40 L 37 50 <p_body_cloak 10 18 .95 .82> M 21 64 L 15 24 L 3 56 L 14 60 L 15 24 / seated wrapped god in the double crown, holding a flail
+1369F / W .75 <p_head_double 40 45 .8 .82 12> M 32 40 L 29 50 <p_body_cloak 2 18 .95 .82> <p_sceptre 8 64 1 1.05> / seated wrapped king in the double crown, holding an animal-headed sceptre
 136A0 / W .75 <men2_78 0 19.73 0.8 0.8> <p_sceptre 8.8 59.6 0.88 0.88> / seated wrapped god in the double crown, holding an animal-headed sceptre
 136A1 / W .75 <men2_105 0 19.73 0.8 0.8> / king in the double crown on a throne holding a flail
 136A2 / W .75 <men2_106 0 19.73 0.8 0.8>  <p_sceptre_long 1 96.9> / king in the double crown with a long sceptre and a flail
 136A3 / W .75 <men2_107 0 0.29 0.9 0.9> M -28 88 L 60 88 L 60 97 L -28 97 Z / king in the blue crown kneeling at a covered jar stand
 136A4 / W .75 <p_head_blue 34 73 .85 .85> <p_uraeus 25 57 .7 .7> M 34 73 L 36 80 L 10 80 M 42 73 C 54 70 64 76 74 82 L 98 78 M 36 80 C 44 88 50 80 58 80 L 46 88 L 98 88 L 98 78 M 0 88 L 102 88 L 102 97 L 0 97 Z M -2 64 L 12 64 L 9 76 L 9 88 M -2 64 L 1 76 L 1 88 M 0 64 C 0 54 10 54 10 64 / king in the blue crown lying on a base, offering incense
-136A5 / W .75 <men2_108 0 22.31 0.7238 0.77> <men2_plumes 24.63 24.6 0.8648 0.85> M -4.7 97 L 3.76 34.8 / man with plumes on ram horns and a slanted staff
-136A6 / W .75 <men2_109 0 22.31 0.7238 0.77> <men2_plumes 24.63 24.6 0.8648 0.85> <p_crook 0.94 97 0.94 1.95> / man with plumes on ram horns, a tall crook and a flail
-136A7 / W .75 <men2_109 0 22.31 0.7238 0.77> <men2_plumes 24.63 24.6 0.8648 0.85> M -4.7 97 L 3.76 34.8 / man with plumes on ram horns, a slanted staff and a flail
-136A8 / W .75 <men2_108 0 22.31 0.7238 0.77> <men2_plumes 24.63 24.6 0.8648 0.85> <p_sceptre_long 0.94 97 0.94 0.92> / man with plumes on ram horns and a long animal-headed sceptre
-136A9 / W .75 <men2_110 0 22.31 0.7238 0.77> <men2_plumes 24.63 24.6 0.8648 0.85> M -4.7 97 L 3.76 34.8 / man with plumes on ram horns, a slanted staff and a mace
-136AA / W .75 <men2_108 0 22.31 0.7238 0.77> <men2_plumes 24.63 24.6 0.8648 0.85> <p_crook 0.94 97 0.94 1.95> / man with plumes on ram horns and a tall crook
-136AB / W .75 <men2_111 0 22.31 0.7238 0.77> <men2_plumes 24.63 24.6 0.8648 0.85> M 0.94 73.4 L 0.94 33 / man with plumes on ram horns, a short upright stick and a level one
-136AC / W .7 <men2_112 11.28 0 0.752 0.8> M -13.16 78 L 60.16 78 M 35.72 78 L 35.72 97 M 22.56 78 L 35.72 90 M -13.16 78 C -13.16 66 0 66 1.88 78 C 3.76 90 -9.4 90 -13.16 84 / man with plumes and a tall crook standing on a carrying pole
-136AD / W .7 <men2_113 7.52 0 0.799 0.85> M -3.76 82 L 56.4 82 M 28.2 82 L 28.2 97 M 15.04 82 C 16.92 97 39.48 97 41.36 82 M -3.76 82 C -9.4 82 -9.4 76 -7.52 74 / man with plumes and a slanted staff standing on a carrying pole
+136A5 / W .75 N 0.6 <men2_108 0 22.31 0.7238 0.77> <men2_plumes 24.63 24.6 0.8648 0.85> M -4.7 97 L 3.76 34.8 / man with plumes on ram horns and a slanted staff
+136A6 / W .75 N 0.6 <men2_109 0 22.31 0.7238 0.77> <men2_plumes 24.63 24.6 0.8648 0.85> <p_crook 0.94 97 0.94 1.95> / man with plumes on ram horns, a tall crook and a flail
+136A7 / W .75 N 0.6 <men2_109 0 22.31 0.7238 0.77> <men2_plumes 24.63 24.6 0.8648 0.85> M -4.7 97 L 3.76 34.8 / man with plumes on ram horns, a slanted staff and a flail
+136A8 / W .75 N 0.6 <men2_108 0 22.31 0.7238 0.77> <men2_plumes 24.63 24.6 0.8648 0.85> <p_sceptre_long 0.94 97 0.94 0.92> / man with plumes on ram horns and a long animal-headed sceptre
+136A9 / W .75 N 0.4 <men2_110 0 22.31 0.7238 0.77> <men2_plumes 24.63 24.6 0.8648 0.85> M -4.7 97 L 3.76 34.8 / man with plumes on ram horns, a slanted staff and a mace
+136AA / W .75 N 0.6 <men2_108 0 22.31 0.7238 0.77> <men2_plumes 24.63 24.6 0.8648 0.85> <p_crook 0.94 97 0.94 1.95> / man with plumes on ram horns and a tall crook
+136AB / W .75 N 0.6 <men2_111 0 22.31 0.7238 0.77> <men2_plumes 24.63 24.6 0.8648 0.85> M 0.94 73.4 L 0.94 33 / man with plumes on ram horns, a short upright stick and a level one
+136AC / W 0.65 N 0.2 <men2_112 11.28 0 0.752 0.8> M -13.16 78 L 60.16 78 M 35.72 78 L 35.72 97 M 22.56 78 L 35.72 90 M -13.16 78 C -13.16 66 0 66 1.88 78 C 3.76 90 -9.4 90 -13.16 84 / man with plumes and a tall crook standing on a carrying pole
+136AD / W 0.65 N 0.05 <men2_113 7.52 0 0.799 0.85> M -3.76 82 L 56.4 82 M 28.2 82 L 28.2 97 M 15.04 82 C 16.92 97 39.48 97 41.36 82 M -3.76 82 C -9.4 82 -9.4 76 -7.52 74 / man with plumes and a slanted staff standing on a carrying pole
 136AE / W .75 <men2_114 0 19.4 0.752 0.8> <p_feather 30.83 21.8 0.752 0.65> <p_sceptre 8.27 59.4 0.846 0.9> / seated wrapped god with a feather on his head, holding an animal-headed sceptre
-136AF / W .75 <men2_75 0 18.4 0.81 0.81> M 14 19 C 20 24 26 19 33 19 C 42 19 50 25 57 19 <p_sceptre 8.9 58.9 .85 .85> / seated wrapped god in a crown on ram horns, holding an animal-headed sceptre
-1303D / W .75 <p_head_ball 30 28 .85>  <p_body_lap>  <men2_arms2 29 34>  <p_flail 6 56> / bearded man sitting on his heels, holding a flail
+136AF / W .75 <p_head_man 38 48 .8 .75> M 32 42 L 29 52 <p_body_cloak 4 27 .9 .72> M 14 20 C 20 26 26 20 34 22 C 44 24 50 26 58 18 M 28 32 L 26 20 L 44 20 L 56 2 L 62 4 L 52 34 M 34 20 C 30 14 26 16 26 10 C 28 4 34 8 32 12 <p_sceptre 7 66 .9 1> / seated wrapped god in a crown on ram horns, holding an animal-headed sceptre
+1303D / W .75 <p_head_ball 44 27 .82 .82> M 44 28 C 46 36 36 38 36 46 L 38 66 M 58 33 C 66 44 62 62 66 78 M 38 66 L 12 78 C 2 82 2 97 12 97 L 72 97 C 82 96 80 84 66 78 L 30 84 M 37 46 L 20 58 M 38 58 L 20 68 M 22 74 L 12 30 L 2 58 L 12 64 L 12 30 / bearded man sitting on his heels, holding a flail
 136B0 / W .75 <men2_115 0 1.94 0.8624 0.98> / kneeling king with a long wig and cobra, holding a flail
 136B1 / W .75 <p_head_woman 30 28 0.89 0.89>  <men2_b_king 30 28>  <p_body_kneel_w>  <p_flail 14 78.1> / kneeling bearded man, a flail on his knees
 136B2 / W .75 <p_head_woman 30 28 0.89 0.89>  <men2_b_king 30 28>  <p_body_kneel_w>  <p_ankh 12 79.3 1 1 -8> / kneeling bearded man, an ankh on his knees
@@ -541,7 +543,7 @@
 136B7 / W .75 <p_head_god 18.04 25 0.656 0.8> <p_body_mummy_w 0 0 0.82 1> M 18.86 37 L -8.2 41.4 M 18.86 50.1 L -8.2 52.3 / standing mummy with both arms stretched forward
 1303F / W .75 <p_head_man 31 84 -0.8 0.8 -90> <p_body_lying> M 31 91 L 31 94 <men2_b_god 31 84 -0.8 0.8 -90> / mummy lying on its back
 13040 / W .75 <men2_118 0 -38> M 0 60 L 100 60 M 0 60 L 0 69 L 100 69 L 100 60 M 6 69 C 14 80 4 84 8 97 M 94 69 C 88 80 97 84 93 97 / mummy lying on a bed
-136B8 / W .7 <men2_118 18 -9 0.62 0.62> M 14 54 L 92 54 M 16 63 L 90 63 M 14 54 C 18 44 14 36 6 38 C -2 40 -2 50 4 52 C 6 60 12 60 8 72 C 4 80 8 86 4 90 L 0 97 L 10 97 M 92 54 L 90 63 C 84 74 96 80 90 88 L 86 97 L 96 97 M 92 54 C 98 40 102 24 88 24 C 82 24 80 27 78 31 / mummy lying on a lion-shaped bed
+136B8 / W .7 N 0.6 <men2_118 18 -9 0.62 0.62> M 14 54 L 92 54 M 16 63 L 90 63 M 14 54 C 18 44 14 36 6 38 C -2 40 -2 50 4 52 C 6 60 12 60 8 72 C 4 80 8 86 4 90 L 0 97 L 10 97 M 92 54 L 90 63 C 84 74 96 80 90 88 L 86 97 L 96 97 M 92 54 C 98 40 102 24 88 24 C 82 24 80 27 78 31 / mummy lying on a lion-shaped bed
 136B9 / W .75 <men2_82 0 0.29 0.846 0.9> M -11.28 88 L 67.68 88 L 67.68 97 L -11.28 97 Z / statue of a king with a staff and a cloth, on a base
 136BA / W .75 <men2_120 0 0.29 0.9 0.9> M 0 88 L 50 88 L 50 97 L 0 97 Z / plain statue of a standing person against a pillar
 136BB / W .75 <p_head_woman 46 31> M 46 31 C 46 42 46 46 38 47 L 18 47 C 8 47 10 56 13 64 C 17 78 16 88 4 97 L 62 97 L 62 53 / block statue of a seated man wrapped in a cloak
@@ -556,11 +558,11 @@
 136C4 / W .75 <men2_bedlion> <p_head_man 26 34 -0.85 0.85 -90> M 26 26 C 36 20 46 20 52 22 L 52 40 C 42 45 34 45 27 43 M 52 22 L 72 16 L 96 30 M 52 40 L 74 32 L 88 44 M 34 22 L 48 9 L 74 9 M 36 42 L 50 48 L 70 47 / man lying on a bed on his back with his knees bent
 136C5 / W .75 <men2_bedlion> <p_head_man 30 24 1 1 -90> M 30 24 L 52 27 L 52 9 C 46 7 38 9 30 14 M 52 9 L 74 8 L 74 28 L 52 27 M 74 12 L 96 11 L 96 18 M 74 24 L 96 28 L 95 36 M 38 26 L 34 44 L 8 46 M 36 10 L 50 0 L 68 0 / man lying face down above a bed
 136C6 / W .75 <men2_bedlion> <men2_bedtail> <p_head_man 28 40 .62 .62> M 28 40 C 30 46 34 47 40 47 L 78 47 M 34 40 C 44 34 60 40 80 40 L 80 47 M 30 45 L 8 45 / naked man lying face down on a lion-legged bed
-136C7 / W .75 <men2_bedlion> <men2_bedtail> <p_head_king 28 40 .62 .62> <p_uraeus 23 30 .6 .6> M 28 40 C 30 46 34 47 40 47 L 80 47 L 82 38 M 34 40 C 44 34 60 42 82 38 / king as a mummy, head raised, on a lion-legged bed
+136C7 / W .75 M 6 52 L 88 52 M 10 62 L 86 62 M 6 52 C 4 62 16 70 10 80 L 4 97 L 16 97 L 20 76 L 18 62 M 88 52 L 86 62 L 82 78 L 90 97 L 100 97 L 94 76 C 100 66 98 58 88 52 M 88 52 C 98 46 102 26 88 26 L 70 28 L 70 34 L 86 34 M 4 42 L 6 32 C 10 26 24 26 28 34 C 42 36 60 42 80 40 L 80 48 L 28 48 C 20 46 12 48 4 42 M 4 42 L 0 46 D 10 36 .6 / king as a mummy, head raised, on a lion-legged bed
 136C8 / W .75 <men2_126 2 -19> M 0 82 L 100 82 M 0 82 L -2 68 M 0 82 L 6 97 L 14 97 L 18 82 M 84 82 L 88 97 L 96 97 L 100 82 / mummy without a beard lying on a low bed
 136C9 / W .75 <men2_127 0 1.94 0.8624 0.98> M -29.92 35.7 L -3.52 35.7 C -5.28 54.1 -10.56 68.1 -8.8 97 L -24.64 97 C -22.88 68.1 -28.16 54.1 -29.92 35.7 M -22.88 35.7 L -22.88 30.8 M -10.56 35.7 L -10.56 30.8 / kneeling king offering a tall ointment jar
-136CA / W .75 <men2_128 0 1.94 0.8624 0.98> / kneeling king holding out a cup
-136CB / W .75 <men2_129 0 1.94 0.98 0.98> / king on one knee with both hands raised in praise
+136CA / W .75 <p_head_woman 56 26 .85 .85> M 48 8 L 42 2 M 58 26 C 60 34 52 38 54 46 L 62 62 M 71 43 C 78 58 80 70 88 80 M 62 62 L 36 80 C 26 88 30 97 38 97 L 58 97 L 88 80 L 97 94 L 86 97 L 58 97 M 56 42 L 42 58 L 24 66 M 4 58 L 22 58 L 26 68 L 12 70 Z / kneeling king holding out a cup
+136CB / W .75 <p_head_woman 46 28 .85 .85> M 36 12 L 30 6 M 48 28 C 50 36 42 40 44 48 L 48 68 M 62 45 C 66 56 64 68 66 80 M 48 68 L 28 58 C 20 56 20 62 22 68 L 18 88 L 6 97 L 28 97 L 32 76 M 66 80 L 18 90 M 66 80 L 34 97 L 72 97 L 66 80 M 46 40 L 30 48 L 18 32 L 10 26 M 18 32 L 20 20 M 46 52 L 24 58 L 10 42 L 2 36 M 10 42 L 12 32 / king on one knee with both hands raised in praise
 136CC / W .75 <men2_130 0 1.94 0.8624 0.98> <p_ankh -8.8 97 0.88 2.4> <p_sceptre_long 72.16 97 0.88 1> / king on one knee between a tall ankh and a long sceptre
 136CD / W .75 <p_man_stand 46.64 0 -0.88 1> <p_man_stand 58.08 0 0.88 1> M 19.36 37 L 29.92 48 L 42.24 44.2 M 85.36 37 L 74.8 48 L 62.48 44.2 M 42.24 20 C 52.8 27.1 65.12 42.4 62.48 48 C 59.84 64 44.88 64 42.24 48 C 39.6 42.4 51.04 27.1 61.6 20 / two men holding a looped cord between them
 136CE / W .75 <men2_131 0 0> <men2_131 60 0> M -6 97 L -4 67 L 126 67 L 128 97 / two bent men pulling a rope

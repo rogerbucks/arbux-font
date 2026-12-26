@@ -80,15 +80,15 @@
 # the same for LONG heads. T = 46 31, front shoulder 47 42, back shoulder 69 47
 :p_body_sit_w = M 46 28 C 45 37 46 44 42 50 L 20 55 L 17 74 L 10 97 L 1 97 M 58 47 C 60 52 60 58 58 64 L 34 68 L 34 80 L 26 97 L 15 97
 # chair for p_body_sit, same dx dy
-:p_chair = M 27.84 74.04 L 67.2 74.04 M 34.56 74.04 L 34.56 96.12 M 63.36 74.04 L 63.36 96.12 M 67.2 74.04 L 69.12 58.68
+:p_chair = M 32 70 L 72 70 M 38 70 C 34 80 42 88 36 97 L 31 97 M 66 70 C 62 80 74 88 68 97 L 63 97 M 72 70 L 75 48
 # block throne for p_body_sit, same dx dy
 :p_throne = M 34 74 L 34 97 L 70 97 L 70 62 M 63 74 L 70 74 M 52 97 L 52 86 L 70 86
 # person on a chair. T = 46 31, front shoulder 47 42, back shoulder 63 42
-:p_body_chair = <p_body_sit>  <p_chair 0 0>
+:p_body_chair = <p_body_sit2>  <p_chair>
 # person on a block throne. T = 46 31, front shoulder 47 42, back shoulder 63 42
 :p_body_throne = <p_body_sit2> <p_throne2>
 # person on a chair for LONG heads. T = 46 31, front shoulder 47 42, back shoulder 69 47
-:p_body_chair_w = <p_body_sit_w>  <p_chair 0 0>
+:p_body_chair_w = <p_body_sit2_w>  <p_chair>
 # person on a block throne for LONG heads. T = 46 31, front shoulder 47 42, back shoulder 69 47
 :p_body_throne_w = <p_body_sit2_w> <p_throne2>
 # bent old man, x 22 to 54, for SHORT heads. T = 22 40, front shoulder 26 50, back shoulder 45 45; head top 12
@@ -184,7 +184,7 @@
 # seated woman, knees up, wrapped. Top 41 3, knee 11 50
 :p_woman = <p_head_woman 37 31> <p_body_cloak_f>
 # seated god, knees up, wrapped. Top 41 3, knee 11 50
-:p_god = <p_head_god 37 31> <p_body_cloak_w>
+:p_god = <p_head_god_c 38 30> <p_body_cloak_w 2 0>
 # seated man with one knee up. Top 34 3
 :p_man = <p_head_man 30 28 0.89 0.89>  <p_body_knee>
 # standing man. Top 34 3

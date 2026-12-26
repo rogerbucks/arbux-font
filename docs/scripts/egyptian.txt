@@ -627,7 +627,7 @@ U+13266 | 𓉦 | 100 | 103 | a forearm lying across a spiked palace wall
 U+13267 | 𓉧 | 100 | 103 | an enclosure wall with rows of battlement strokes and an inner wall
 U+13268 | 𓉨 | 101 | 82 | the corner of a wall with rows of battlement strokes
 U+13269 | 𓉩 | 100 | 103 | a cup above a loaf inside an enclosure with corner blocks
-U+1326A | 𓉪 | 150 | 68 | a broad hall with cobras on top facing both ways
+U+1326A | 𓉪 | 150 | 68 | a broad hall with a row of cobras on top
 U+1326B | 𓉫 | 126 | 81 | a hall open below with a row of cobras on top
 U+1326C | 𓉬 | 83 | 103 | a side view of a shrine with a sloping roof
 U+1326D | 𓉭 | 100 | 103 | an old shrine with a sloping roof and poles in front
@@ -1095,8 +1095,8 @@ U+1343A | 𓐺 | 100 | 100 | insert at the top: a dashed box with a small square
 U+1343B | 𓐻 | 100 | 100 | insert at the foot: a dashed box with a small square under an open one
 U+1343C | 𓐼 | 59 | 100 | begin a name ring: a dashed box with the round end and an arrow into it
 U+1343D | 𓐽 | 59 | 100 | end a name ring: a dashed box with the round end and an arrow into it
-U+1343E | 𓐾 | 59 | 100 | begin a walled ring: a dashed box with a wall and an arrow into it
-U+1343F | 𓐿 | 59 | 100 | end a walled ring: a dashed box with a wall and an arrow into it
+U+1343E | 𓐾 | 59 | 100 | begin a walled ring: a dashed box with a wall in it and an arrow pointing in
+U+1343F | 𓐿 | 59 | 100 | end a walled ring: a dashed box with a wall in it and an arrow pointing in
 U+13440 | 𓑀 | 100 | 100 | mirror the sign: a dashed box with an arrow to both sides
 U+13441 | 𓑁 | 100 | 100 | full blank: a dashed box with the letters FB
 U+13442 | 𓑂 | 100 | 100 | half blank: a dashed box with the letters HB
@@ -1672,7 +1672,7 @@ U+13685 | 𓚅 | 88 | 103 | standing king in the white crown with a tall crook a
 U+13686 | 𓚆 | 70 | 103 | king in the white crown with a tall flowering papyrus and a flail
 U+13687 | 𓚇 | 64 | 103 | king in the white crown with a tall flowering papyrus
 U+13688 | 𓚈 | 67 | 103 | king in the white crown with a long sceptre and a flail
-U+13689 | 𓚉 | 68 | 103 | mummy-shaped god in the white crown on a base, with a long sceptre and an ankh
+U+13689 | 𓚉 | 68 | 103 | mummy-shaped god in the white crown, holding a long forked staff topped by a slanting ankh
 U+1368A | 𓚊 | 66 | 103 | seated wrapped king in the red crown
 U+1368B | 𓚋 | 87 | 103 | seated wrapped king in the red crown, holding a flail
 U+1368C | 𓚌 | 93 | 103 | seated wrapped king in the red crown, holding a flail and a crook
@@ -2813,7 +2813,7 @@ U+13AFA | 𓫺 | 63 | 103 | a baboon with the red crown holding out its hand
 U+13AFB | 𓫻 | 53 | 103 | a baboon with the red crown and its hands on its knees
 U+13AFC | 𓫼 | 52 | 95 | a baboon with the white crown and its hands on its knees
 U+13AFD | 𓫽 | 49 | 95 | a baboon with the moon disc and crescent on its head
-U+13AFE | 𓫾 | 49 | 103 | a baboon with a rearing cobra on its head
+U+13AFE | 𓫾 | 49 | 103 | a baboon with two rearing cobras on its head
 U+13AFF | 𓫿 | 81 | 103 | a baboon sitting and holding a spiral
 U+13B00 | 𓬀 | 69 | 103 | a baboon standing on its hind legs with both arms raised
 U+13B01 | 𓬁 | 69 | 103 | a monkey standing on its hind legs with both arms raised

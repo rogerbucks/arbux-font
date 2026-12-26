@@ -179,7 +179,7 @@
 1398C / W .9 <body_eye 0 -42> <body_falcon> / the eye of a falcon god with its markings and an upright line at the back
 13080 / <body_eye 0 -42> M 4 27 C 22 13 46 14 95 38 M 28 54 C 29 62 26 66 28 73 L 33 97 L 41 97 L 41 55 C 53 66 64 90 80 90 C 97 90 97 70 85 71 C 77 72 78 80 82 81 / the eye of a falcon god with its markings
 1398D / W .9 <body_eye0 0 -42> <body_falcon> / the eye of a falcon god without a pupil, with its markings
-1398E / W .75 O 50 50 47 47 <body_eye 20 -6 .64 .64> <body_falcon 20 21 .64 .64> / the eye of a falcon god inside a circle
+1398E / W .75 N 0.4 O 50 50 47 47 <body_eye 20 -6 .64 .64> <body_falcon 20 21 .64 .64> / the eye of a falcon god inside a circle
 13081 / M 3 73 C 18 69 32 62 44 50 C 35 66 37 84 51 97 C 34 86 18 78 3 73 Z / the front part of the white of an eye
 13082 / O 26 74 23 23 / the round pupil of an eye
 1398F / O 13 87 10 10 O 44 87 10 10 / two rings for the pupils of the eyes
@@ -203,7 +203,7 @@
 13996 / <body_lips> / a mouth seen from the side
 1308E / M 3 97 C 30 70 70 70 97 97 Z M 28 83.5 L 28 97 M 39 79 L 39 97 M 50 77 L 50 97 M 61 79 L 61 97 M 72 83.5 L 72 97 / an upper lip with a row of teeth
 13997 / <body_lip> / an upper lip with the teeth as a half circle
-1308F / <body_teeth> <body_teeth 0 151 1 -1> / two lips with pointed teeth
+1308F / N 0.8 <body_teeth> <body_teeth 0 151 1 -1> / two lips with pointed teeth
 13998 / <body_lip 0 -42> <body_lip 0 168 1 -1> / two lips with the teeth as half circles
 13999 / <body_mouth 26 11 .8 .8> D 4 96 0.8 D 8 86 0.8 D 14 77 0.8 D 22 69 0.8 D 32 63 0.8 D 43 59 0.8 / a mouth with a dotted line sloping down in front
 1399A / <body_mouth 22 8.8 .8 .8> M 3 97 C 4 80 10 62 32 59 / a mouth with a curved line sloping down in front
@@ -255,7 +255,7 @@
 139BC / M 3 32 C 3 16 35 16 35 32 L 35 70 C 35 86 3 86 3 70 Z M 6 24 L 32 78 M 32 24 L 6 78 M 19 51 L 58 56 L 70 22 L 92 52 L 76 88 M 3 94 L 88 87 M 14 87 L 3 94 L 15 99 D 76 88 1.3 / two arms, one holding an oval shield with a cross, the other a spear
 139BD / M 14 18 L 14 84 M 14 18 C 3 24 1 42 6 51 C 1 60 3 78 14 84 M 14 51 L 42 48 L 60 14 L 92 50 L 62 78 M 42 58 L 82 97 D 62 78 1.3 / two arms, one holding a bow, the other a stick
 139BE / O 11 54 8 7.5 M 17.5 58.5 L 48 77 M 34 69 L 60 58 L 74 26 L 94 52 L 74 87 M 36 38 L 82 97 D 34 69 1.3 D 74 87 1.3 / two arms, one holding a mace, the other a stick
-139BF / M 11 67 C 0 44 4 26 11 10 C 18 26 22 44 11 67 L 5 82 L 17 82 L 11 67 L 46 66 L 62 32 L 84 62 L 52 90 <body_sekhem 54 97 1 1.45 -20> D 52 91 1.3 / two arms, one holding a wand, the other a sceptre
+139BF / N 0.8 M 11 67 C 0 44 4 26 11 10 C 18 26 22 44 11 67 L 5 82 L 17 82 L 11 67 L 46 66 L 62 32 L 84 62 L 52 90 <body_sekhem 54 97 1 1.45 -20> D 52 91 1.3 / two arms, one holding a wand, the other a sceptre
 139C0 / M 24 30 L 24 80 C -4 80 -4 30 24 30 Z M 24 60 L 62 64 L 74 28 L 90 76 L 50 88 M 50 97 L 50 46 O 50 38 7.5 8 D 50 88 1.3 / two arms, one holding a round shield from the side, the other an upright mace
 139C1 / M 24 38 L 24 97 M 24 38 C 14 44 12 58 16 67 C 12 78 14 92 24 97 M 3 48 L 75 71 M 14 45 L 3 48 L 11 57 M 24 70 L 48 73 L 57 42 C 64 34 80 34 86 42 L 99 72 L 75 71 M 62 52 L 62 88 L 81 88 L 81 52 / the body of a man drawing a bow with an arrow
 139C2 / M 22 93 C 42 96 40 77 51 77 C 62 77 60 96 80 93 <body_handD 22 93> <body_handD 80 93 -1 1> / two arms spread to the sides, the palms down
@@ -263,8 +263,8 @@
 1309D / <body_foreU> / a forearm with the palm of the hand up
 139C3 / M 22 92 L 36 92 C 46 92 42 76 50 76 C 57 76 56 88 61 97 <body_handU 22 92> / a forearm with the palm up, the upper arm a small bend
 139C4 / <body_armout> / a forearm with the hand angled down
-1309E / M 15 45 L 3 84 L 27 84 Z M 15 65 L 10 84 M 15 65 L 20 84 <body_foreH> / a forearm with the hand holding a tall pointed loaf
-139C5 / M 15 45 L 3 84 L 27 84 Z M 15 65 L 10 84 M 15 65 L 20 84 <body_foreH> M 62 94 L 62 71 L 75 71 L 75 94 / two overlapping forearms with the hands holding a tall pointed loaf
+1309E / N 0.8 M 15 45 L 3 84 L 27 84 Z M 15 65 L 10 84 M 15 65 L 20 84 <body_foreH> / a forearm with the hand holding a tall pointed loaf
+139C5 / N 0.8 M 15 45 L 3 84 L 27 84 Z M 15 65 L 10 84 M 15 65 L 20 84 <body_foreH> M 62 94 L 62 71 L 75 71 L 75 94 / two overlapping forearms with the hands holding a tall pointed loaf
 1309F / M 5 84 L 5 68 C 5 55 26 55 26 68 L 26 84 Z <body_foreH> / a forearm with the hand holding a rounded loaf
 139C6 / <body_egg 17 62 .62 .63 -15> <body_foreH> / a forearm with the hand holding an egg
 130A0 / <p_pot 17 84 1.2 1.2> <body_foreH> / a forearm with the hand holding a round pot
@@ -280,7 +280,7 @@
 139CB / M 3 62 L 37 62 L 29 84 L 11 84 Z <body_foreH> / a forearm with the hand holding a wide cup
 139CC / <body_ka -1 24 .7 .62> <body_foreH> / a forearm with the hand holding two small raised arms
 139CD / M 6 58 L 6 84 M 17 58 L 17 84 M 28 58 L 28 84 <body_foreH> / a forearm with the hand holding three upright strokes
-139CE / W .85 O 17 44 12 12 M 9 53 L 3 84 L 31 84 L 25 53 M 9 53 L 31 84 M 25 53 L 3 84 <body_foreH> / a forearm with the hand holding the sun on a butcher block
+139CE / W .85 N 0.4 O 17 44 12 12 M 9 53 L 3 84 L 31 84 L 25 53 M 9 53 L 31 84 M 25 53 L 3 84 <body_foreH> / a forearm with the hand holding the sun on a butcher block
 139CF / O 17 30 11 11 D 8 51 0.6 D 17 53 0.6 D 26 51 0.6 D 6 63 0.6 D 17 65 0.6 D 28 63 0.6 D 4 75 0.6 D 17 77 0.6 D 30 75 0.6 <body_foreH 0 1> / a forearm with the hand holding the sun with three beams of light
 139D0 / <body_foreF> <body_tail> <p_feather 12 77.5 1.1 1.7 -5> / a forearm with the hand holding a feather
 139D1 / <p_feather 9 84 1.25 2> <body_foreH> / a forearm with the palm up and a feather standing on the hand
@@ -300,13 +300,13 @@
 139DF / W .8 M 88 86 C 98 86 98 97 88 97 C 60 97 46 96 38 88 C 30 80 24 66 14 52 C 10 48 7 46 5 38 L 14 40 C 12 34 8 30 3 26 C 14 27 22 34 24 45 C 32 58 38 72 46 80 C 52 86 64 86 88 86 / an arm with the upper arm level and the open hand raised
 139E0 / W .8 M 88 86 C 98 86 98 97 88 97 C 60 97 46 96 38 88 C 32 80 28 72 22 62 C 12 62 4 60 3 50 L 16 53 L 12 44 C 20 45 28 47 31 53 C 36 62 40 72 46 80 C 52 86 64 86 88 86 / an arm with the upper arm level and the hand flat, palm up
 139E1 / W .8 <body_bentF 12 -6> M 28 90.5 L 30 97 <p_flail 25 75.5 .8 .85> / a bent arm holding a flail
-130A6 / W .8 <body_bentF 0 -6> M 16 90.5 L 18 97 M 14 75.5 C 1 62 0 40 8 40 C 18 40 23 60 14 75.5 / a bent arm holding a short wand
+130A6 / W .8 M 97 40 C 92 32 80 34 80 44 C 78 54 70 66 60 70 C 48 74 36 74 28 76 C 18 78 12 82 16 88 C 20 92 28 88 36 87 C 60 88 76 80 84 68 L 97 40 M 16 88 L 12 97 M 24 76 C 12 66 4 52 6 42 C 14 42 22 56 28 70 / a bent arm holding a short wand
 139E2 / W .8 <body_bentF 0 -14> M 14 67.5 C 5 52 9 34 14 20 C 19 34 23 52 14 67.5 M 10 82 L 6 97 L 22 97 L 18 82 / a bent arm holding a tall upright wand
 139E3 / W .8 <body_bentF 0 -14> M 14 67.5 C 2 48 3 28 13 28 C 24 28 26 48 14 67.5 M 11 82 L 8 97 M 17 82 L 20 97 / a bent arm holding a rounded wand with two tails
 139E4 / W .8 <body_bentF 0 -6> M 16 90.5 L 18 97 M 14 75.5 L 10 62 C 0 56 2 40 10 40 C 20 40 19 56 10 62 / a bent arm holding a small round wand on a stem
 139E5 / W .8 <body_bentF 0 -14> M 16 67.5 C 3 54 0 30 9 28 C 20 27 21 48 16 67.5 M 13 82.5 L 13 97 L 23 97 L 17 82 / a bent arm holding a leaning wand with a wide foot
 139E6 / W .8 <body_bentF 0 -6> M 16 90.5 L 18 97 <body_sekhem 13 75.5 1 .9 -14> / a bent arm holding a sceptre
-139E7 / W .8 <body_bentF 0 -6> M 16 90.5 L 18 97 <p_feather 13 75.5 1.1 1.7 -5> / a bent arm holding a feather
+139E7 / W .8 M 97 40 C 92 32 80 34 80 44 C 78 54 70 66 60 70 C 48 74 36 74 28 76 C 18 78 12 82 16 88 C 20 92 28 88 36 87 C 60 88 76 80 84 68 L 97 40 M 16 88 L 12 97 M 28 76 L 26 50 C 28 40 24 28 14 26 C 2 28 4 38 10 42 C 18 46 16 52 12 56 L 18 80 / a bent arm holding a feather
 139E8 / W .8 <body_bentF 0 -8> O 14 66 6 7.5 O 14 51 6 7.5 O 14 36 6 7.5 M 11 88 L 8 97 M 17 88 L 20 97 / a bent arm holding a twisted wick with three loops
 130C8 / W .8 <body_bentF 0 -4> M 3 97 L 35 63 / a bent arm with a pen slanting over the fist
 139E9 / W .8 <body_bentH 0 2> M 17 28 L 3 79 L 31 79 Z M 17 54 L 11 79 M 17 54 L 23 79 / a bent arm with the hand holding a tall pointed loaf
@@ -319,7 +319,7 @@
 139F0 / W .8 <body_vee -4 3> M 33 63 C 26 52 14 50 3 52 L 16 60 L 11 65 L 24 71 M 45 46 C 50 60 60 71 68 78 M 36 53 C 41 62 45 69 52 80 M 45 46 C 39 34 28 32 17 34 L 29 42 L 25 47 L 36 53 / two arms bent like a V with open hands
 139F1 / W .8 <body_pair> M 10 55.5 C -1 42 1 26 10 26 C 21 26 22 42 10 55.5 / two arms held together, holding a looped wand
 139F2 / W .8 <body_pair> M 10 55.5 L 10 48 C 1 48 2 40 4 32 C 6 22 8 18 11 15 C 16 20 20 32 21 42 C 19 47 14 48 10 48 / two arms held together, holding a broad wand
-139F3 / W .8 <body_pair> M 9 55 L -4 47 L 9 38 Z M -1 45 L -19 24 C -24 17 -16 11 -11 17 L 4 40 / two arms held together, holding a long fan
+139F3 / W .8 M 97 18 C 92 10 82 14 82 22 L 76 54 C 62 62 50 62 34 56 L 24 52 M 97 18 L 90 62 C 78 74 56 76 36 70 M 34 56 C 26 56 26 66 36 70 L 44 74 M 76 54 L 72 62 C 60 72 46 80 32 78 M 88 64 C 76 80 52 92 36 90 M 32 78 C 22 78 22 90 36 90 M 26 90 L 22 97 M 24 52 L 4 24 C -2 16 6 8 12 16 L 32 44 M 18 60 L 34 46 / two arms held together, holding a long fan
 139F4 / W .8 <body_pair> M 9 55.5 C 3 46 3 38 9 28 / two arms held together, holding a stick
 139F5 / W .8 <body_pair> O 10 48 6 7.5 O 10 33 6 7.5 O 10 18 6 7.5 M 12 92.5 L 9 97 / two arms held together, holding a twisted wick with three loops
 139F6 / W .8 <body_half> <body_half 108 0 -1 1> M 37 97 L 64 44 M 71 97 L 44 44 / two bent arms facing each other, their sticks crossing

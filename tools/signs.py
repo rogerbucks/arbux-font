@@ -15,6 +15,7 @@ A sign stands in a box 100 high. x runs to the right from 0, y runs DOWN from 0 
                         to the right and up and down (18 24 if left out)
     E I X V   G 6       only in the solid pictures of more_drawn.py: see there
     W .8                at the start: every stroke of this sign at .8 of its width. In a piece it counts for the whole sign too; of several pieces the thinnest one counts
+    N .6                at the start: a crowded sign, which takes only .6 of the extra weight in bold, so that its small gaps stay open. In pieces the least one counts
 :name = drawing         a piece, used as <name>, <name dx dy>, <name dx dy sx sy> or <name dx dy sx sy turn>: scaled, then turned clockwise by degrees, both round
                         0 0, then moved. A minus scale mirrors. A CODE is a piece too: <12000 30 0 .5 .5>. Strokes keep their width whatever the scale.
 """
@@ -72,6 +73,7 @@ def parts(text, pieces, depth=0):
             cur = None; continue
         v = nums()
         if c == "W": share = v[0]
+        elif c == "N": out.append(("N", [], v[0]))
         elif c == "M": out.append(("M", two(v[:2]), None)); cur = tuple(v[:2]); way = None; v = v[2:]; c = "L" if v else c
         elif c == "Z": out.append(("Z", [], None))
         elif c == "O": out.append(("O", [(v[0], v[1])], (v[2], v[3] if len(v) > 3 else v[2], 0)))
@@ -111,6 +113,7 @@ def parts(text, pieces, depth=0):
                     out.append(("C", two(q), None)); way = (q[4] - q[2], q[5] - q[3])
                 cur = pts[-1]
     share *= min([e for q, _, e in out if q == "W"], default=1); out = [x for x in out if x[0] != "W"]         # the thinnest piece sets the width of the whole sign
+    crowded = [e for q, _, e in out if q == "N"]; out = [("N", [], min(crowded)), *(x for x in out if x[0] != "N")] if crowded else out
     return out if share == 1 else [("W", [], share), *out]
 
 
@@ -125,7 +128,7 @@ def load_once(script): return load(script)
 def strokes(P, prims, high=1.0, width=(1.0, 1.0), wide=1.0, drop=0):
     """The sign as strokes. width: the stroke at Regular and the share of the extra weight in bold, both against Arbux Sans.
     drop: how far the foot of the box, y = 100, hangs below the line."""
-    H = P.cap * high * (1 - drop / 100); w = width[0] * 72 + width[1] * (P.W - 72); out = []; s = None; q = P.cap * high / 100
+    H = P.cap * high * (1 - drop / 100); extra = next((e for c, _, e in prims if c == "N"), 1); w = width[0] * 72 + width[1] * extra * (P.W - 72); out = []; s = None; q = P.cap * high / 100
     for c, _, e in prims:
         if c == "W": w *= e
     X = lambda p: (p[0] * q * wide, H - p[1] * q)
