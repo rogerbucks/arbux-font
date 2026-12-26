@@ -210,6 +210,7 @@ footer{color:var(--mute);font-size:14px}
 <span role="group" aria-label="Typographic features" style="display:flex;flex-wrap:wrap;gap:4px 16px">
 <label><input type="checkbox" class="fea" value="ss01"> Dyslexia b d p q (ss01)</label>
 <label><input type="checkbox" class="fea" value="ss02"> Single-storey a (ss02)</label>
+<label><input type="checkbox" class="fea" value="ss03"> Show hidden characters (ss03)</label>
 <label><input type="checkbox" class="fea" value="tnum"> Tabular figures</label>
 <label><input type="checkbox" class="fea" value="case"> Capital punctuation</label>
 <label><input type="checkbox" class="fea" value="dlig"> fi fl ligatures (dlig, opt-in)</label>
@@ -234,6 +235,7 @@ footer{color:var(--mute);font-size:14px}
 <div class="feat" id="feat">
 <div class="frow"><span class="lab">Dyslexia letters <code>ss01</code></span><span>bad dog, quip pod: bdpq</span><span style="font-feature-settings:'ss01'">bad dog, quip pod: bdpq</span></div>
 <div class="frow"><span class="lab">Single-storey a <code>ss02</code></span><span>a cat ate an apple, ä á</span><span style="font-feature-settings:'ss02'">a cat ate an apple, ä á</span></div>
+<div class="frow"><span class="lab">Hidden characters <code>ss03</code></span><span>pay&#x200B;pal.com, pay&#x202E;maS&#x202C;</span><span style="font-feature-settings:'ss03'">pay&#x200B;pal.com, pay&#x202E;maS&#x202C;</span></div>
 <div class="frow"><span class="lab">Ligatures <code>dlig</code> (opt-in)</span><span>fifty flowers in the office</span><span style="font-feature-settings:'dlig'">fifty flowers in the office</span></div>
 <div class="frow"><span class="lab">Fractions <code>frac</code></span><span>1/2 3/4 15/32 cup</span><span style="font-feature-settings:'frac'">1/2 3/4 15/32 cup</span></div>
 <div class="frow"><span class="lab">Superscript <code>sups</code> / inferior <code>sinf</code></span><span>x2 + y3, H2O, CO2</span><span>x<span style="font-feature-settings:'sups'">2</span> + y<span style="font-feature-settings:'sups'">3</span>, H<span style="font-feature-settings:'sinf'">2</span>O, CO<span style="font-feature-settings:'sinf'">2</span></span></div>

@@ -154,7 +154,7 @@ def compare(before, after, step):
             runs = []
             for f in (a, b):
                 buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties()
-                hb.shape(f, buf, {t: i % 2 == 0 for t in ("liga", "dlig", "frac", "ss01", "ss02", "tnum", "sups", "case")})
+                hb.shape(f, buf, {t: i % 2 == 0 for t in ("liga", "dlig", "frac", "ss01", "ss02", "ss03", "tnum", "sups", "case")})
                 runs.append([(g.codepoint, g.cluster, p.x_advance, p.x_offset, p.y_offset)
                              for g, p in zip(buf.glyph_infos, buf.glyph_positions)])
             shaped += runs[0] != runs[1]

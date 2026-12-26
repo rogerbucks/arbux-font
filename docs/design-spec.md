@@ -60,7 +60,12 @@ them is wrong: fix it or ask Roger.
 |---|---|---|
 | `ss01` | d gets a tail and q a flick, so b/d and p/q aren't mirror images | Dyslexic readers |
 | `ss02` | Simpler, single-storey a | Children |
+| `ss03` | Shows a small frame for each hidden character: spaces with no width, joiners, direction marks, soft hyphens, tags and variation selectors (✅ Roger, 2026-12-26) | Spotting hidden text, which an AI can read |
 | `dlig` | Joins f to i or l. Sans only. Off by default, so the i keeps its dot (💡 Claude) | Display text |
+
+`ss03` only helps people. An app must still remove or flag hidden characters before it gives text to an AI. It must stay off by default,
+because emoji and some scripts need these characters out of sight. On web pages it misses tags and selectors that follow a character outside
+the everyday file, such as a Greek letter. The Hangul fillers are not covered, because Korean fonts need them.
 
 `ss01` changes shapes only. It doesn't add spacing, although `research.md` says it does.
 
@@ -242,6 +247,7 @@ separate-parts test.
 | Open gaps stay open in bold | `tools/qa_separation.py`, same run (💡 Claude, 2026-12-23). A slit of background too narrow for the gap minimum may not grow longer than 2.5 minimums in ExtraBold unless Regular already has one nearly as long. Corners make short wedges and don't count. `tools/fit_bold.py` applies the same rule when it picks the bold stroke for the wide coverage | Bars of = ≠ € ŧ, ™, @ and ¶ keep a clear gap in bold | 🟡 = ≠ € ŧ ™ @ ¶ fixed (bars move apart with weight; ™ @ ¶ thicken a third as fast past Medium). About 220 rarer characters listed, mostly breve cups at 36 to 72px and small figures at 8 to 11px |
 | Smooth rounds at every weight | By eye at 400, 500, 600, 700 and 800, plus a scan of 964 common characters for notches that appear only between Regular and ExtraBold (💡 Claude, 2026-12-24) | No kinks or dents in curves | ✅ Squarish rounds (0 and other superellipse curves) were kinked where they cross the centre lines; curve handles are now capped at 0.4 of the chord (`tools/skeleton.py`) |
 | Look-alike pairs pulled apart | `tools/qa_confusables.py` at 11, 16 and 32px | Roger picked all four (2026-12-24) | ✅ e's bar lower in bold (a/e); Sans 8's top bowl narrower in bold (8/B); Mono 0 narrower with a longer slash that may touch the ring (O/0); Mono 1 longer flag (I/1). Small copies (superscripts, enclosed) listed in qa_separation_known.txt |
+| Nothing hidden, swapped or altered | `tools/qa_integrity.py`: characters show their own shapes, nothing changes a letter by default, the files hold no unexpected text or data, and `fonts/` matches a fresh build | No findings | ✅ Runs on every pull request |
 | Font standards | Font Bakery `check-universal` | 0 failures | ✅ 0, reported by the build |
 | Spacing by eye | Kerning page, plus "Reading", "Handgloves", "Dvořák" and "1,048" | Roger is happy | ⏳ Waiting for Roger |
 | Optimisation | `tools/qa_optimise.py` | Meets `optimisation-standard.md` | ✅ All rules pass, reported by the build |

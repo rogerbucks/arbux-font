@@ -10,7 +10,7 @@ An original, open font family built to be easy to read: on screens, in long text
 <!-- facts:start (written by tools/make_readme.py) -->
 | Version | Characters | Weights | Web font sizes |
 |---|---|---|---|
-| 0.200 | 8,293 | 200 to 800, plus italics | Sans 110 KB · Sans Italic 132 KB · Mono 146 KB · Mono Italic 179 KB |
+| 0.200 | 8,293 | 200 to 800, plus italics | Sans 112 KB · Sans Italic 134 KB · Mono 149 KB · Mono Italic 181 KB |
 <!-- facts:end -->
 
 ## Letters you can't mix up
@@ -80,7 +80,8 @@ full-width letters.
 **Web fonts** are easy to add: copy one folder and link one stylesheet, `arbux.css`. Each font is stored in groups (everyday Latin
 characters, symbols, Greek, Cyrillic, music, tiles and so on), and a browser downloads only the groups a page uses.
 
-**Features:** `ss01` dyslexia-friendly b d p q (not mirror images), `ss02` single-storey a, `dlig` fi fl (opt-in, so the i keeps its dot),
+**Features:** `ss01` dyslexia-friendly b d p q (not mirror images), `ss02` single-storey a, `ss03` shows hidden
+characters (invisible spaces, direction marks, tags), `dlig` fi fl (opt-in, so the i keeps its dot),
 `tnum`/`pnum` figures, `frac`, `sups`, `subs`/`sinf`, `numr`/`dnom`, `case` punctuation, kerning.
 
 ## How it is made

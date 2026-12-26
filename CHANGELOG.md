@@ -5,6 +5,10 @@ What changed in each release. `tools/build_release.py` copies the section for th
 ## 0.300
 
 - **Playing cards:** all 82, with four suits, jokers, the card back and the tarot trumps, in Arbux Sans and Arbux Mono. Arbux Colour has them in colour.
+- **Show hidden characters:** a new optional style, `ss03`, puts a small frame where text has invisible characters. People can't see those, but an AI reads them.
+- **Lighter pages with emoji or invisible characters:** a joined emoji or a direction mark no longer makes a page download the 430 KB file of rare letters.
+- **Fixed:** the box-drawing line ─ was blank in Arbux Micro.
+- **Safer downloads:** once published, a release can no longer be changed, and GitHub checks that the web fonts match the drawings.
 
 ## 0.200
 
