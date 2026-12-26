@@ -72,7 +72,7 @@ def fill(module, table, seats, K, pieces=None, light=0.62):
             for tok in re.sub(r"\bW [\d.]+ ?", "", arcs(expand(pieces.get(n) or table[n][2]))).split():
                 if tok.isalpha():
                     c, i = tok, 0; o.append(tok); continue
-                a = float(tok); o.append(tok if c in "W" or c in "DR" and i > 1 else f"{a * (abs(sx) if i % 2 == 0 else abs(sy)):g}" if c == "O" and i > 1 else f"{round(dx + sx * a if i % 2 == 0 else dy + sy * a, 6):g}"); i += 1
+                a = 0 if c in "WDR" and (c == "W" or i > 1) else float(tok); o.append(tok if c in "W" or c in "DR" and i > 1 else f"{a * (abs(sx) if i % 2 == 0 else abs(sy)):g}" if c == "O" and i > 1 else f"{round(dx + sx * a if i % 2 == 0 else dy + sy * a, 6):g}"); i += 1
             return " ".join(o)
         return arcs(re.sub(r"<([^>]*)>", one, t))
 
