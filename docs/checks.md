@@ -35,6 +35,10 @@ sums up the rest. Make that one required in the repository settings.
 `docs/coverage-gaps.txt` is the open list of known gaps: `codes | to draw, or left out | why`. Take a line out once its characters are drawn.
 `tools/unicode.txt` holds the Unicode version that counts. The nightly run says when unicode.org has a newer one; `qa_coverage.py --update` fetches it.
 
+## New emoji
+`tools/colour_emoji.txt` is the list Arbux Colour must cover, and names its Unicode version. The nightly run warns when unicode.org has emoji it lacks.
+`python3 tools/emoji_list.py --update` fetches the new list; `qa_colour.py` then fails and names each new emoji until it is drawn.
+
 ## Overseas scripts
 `tools/changed_scripts.py` picks the scripts. A script is checked when its drawing, description, known misses, preview font or a file its drawing
 uses has changed. When a file shared by many scripts changes, a sample of eight is checked, one for each way of building; the weekly run does the rest.

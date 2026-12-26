@@ -449,6 +449,11 @@ def mark_fea(base_anchor, mark_box, P, mark_dx, slant=lambda x, y: x):
     return "\n".join(L) + "\n"
 
 
+def mark_classes(font):
+    """The marks over two letters have no anchor, so the feature code does not call them marks: this does."""
+    font["GDEF"].table.GlyphClassDef.classDefs.update({n: 3 for n in DOUBLE if n in font.getReverseGlyphMap()})
+
+
 def ccmp_fea(have):
     """i and j lose their dot under an accent above."""
     tops = [n for n, c in sorted(MARKS.items()) if c == "top" and n in have and n not in DOUBLE]

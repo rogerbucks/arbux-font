@@ -818,6 +818,13 @@ import more_enclosed  # noqa: E402,F401  (circled and squared letters, control p
 import more_music     # noqa: E402,F401  (musical notation)
 import more_cards     # noqa: E402,F401  (playing cards)
 import more_fullwidth  # noqa: E402,F401  (full-width letters and signs)
+import more_dialect   # noqa: E402,F401  (letters and accents that Unicode added late)
+import more_drawn     # noqa: E402,F401  (signs and pictures written as lines of text, tools/signs/extra_*.txt)
+import more_signs     # noqa: E402,F401  (new currency signs, small forms and other signs that Unicode added late)
+import more_counting  # noqa: E402,F401  (hexagrams, counting rods, tally marks)
+import more_computers # noqa: E402,F401  (old computers: octants, separated blocks, large type pieces, pictures)
+import more_chess     # noqa: E402,F401  (chess pieces turned round, half black, fairy chess)
+import more_notation  # noqa: E402,F401  (later signs of modern music)
 import features  # noqa: E402  (alternates for stylistic sets, tabular figures, case forms; GSUB code)
 extras.load_bold_caps()
 

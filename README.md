@@ -10,7 +10,7 @@ An original, open font family built to be easy to read: on screens, in long text
 <!-- facts:start (written by tools/make_readme.py) -->
 | Version | Characters | Weights | Web font sizes |
 |---|---|---|---|
-| 0.300 | 8,293 | 200 to 800, plus italics | Sans 113 KB · Sans Italic 134 KB · Mono 149 KB · Mono Italic 181 KB |
+| 0.300 | 9,954 | 200 to 800, plus italics | Sans 113 KB · Sans Italic 134 KB · Mono 149 KB · Mono Italic 181 KB |
 <!-- facts:end -->
 
 ## Letters you can't mix up
@@ -74,8 +74,8 @@ Arbux Colour is a separate font, so nothing changes unless you ask for it: `font
 
 **Coverage:** the Latin, Greek and Cyrillic letters of Unicode, modern, historic and phonetic, with combining accents that
 sit on any letter; punctuation and currency; maths, with its script, black-letter and double-struck alphabets; arrows,
-shapes, box drawing, braille, technical signs and one-colour pictographs; music, mahjong tiles, dominoes and playing cards, alchemy signs, and
-full-width letters.
+shapes, box drawing, braille, technical signs and one-colour pictographs; music, mahjong tiles, dominoes and playing cards, chess, alchemy
+signs, counting rods and old numbers, the block pictures of old computers, and full-width letters.
 
 **Web fonts** are easy to add: copy one folder and link one stylesheet, `arbux.css`. Each font is stored in groups (everyday Latin
 characters, symbols, Greek, Cyrillic, music, tiles and so on), and a browser downloads only the groups a page uses.

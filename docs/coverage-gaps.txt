@@ -1,40 +1,5 @@
 # Characters that no Arbux font has, on purpose or for now: codes | to draw, or left out | why.
 # tools/qa_coverage.py reads this in every build and fails when a missing character is not listed here. Take a line out once its characters are drawn.
-0E3F | to draw | Thai. Missing symbols and letters, being drawn from 2026-12-26
-1ACF-1AF0 | to draw | Combining Diacritical Marks Extended. Missing symbols and letters, being drawn from 2026-12-26
-1C89-1C8A | to draw | Cyrillic Extended-C. Missing symbols and letters, being drawn from 2026-12-26
-208F 209D-209F | to draw | Superscripts and Subscripts. Missing symbols and letters, being drawn from 2026-12-26
-20C1-20C4 | to draw | Currency Symbols. Missing symbols and letters, being drawn from 2026-12-26
-2427-2429 | to draw | Control Pictures. Missing symbols and letters, being drawn from 2026-12-26
-2B96 | to draw | Miscellaneous Symbols and Arrows. Missing symbols and letters, being drawn from 2026-12-26
-2E60-2E63 | to draw | Supplemental Punctuation. Missing symbols and letters, being drawn from 2026-12-26
-3248-324F | to draw | Enclosed CJK Letters and Months. Missing symbols and letters, being drawn from 2026-12-26
-4DC0-4DFF | to draw | Yijing Hexagram Symbols. Missing symbols and letters, being drawn from 2026-12-26
-A7CB-A7CF A7D2 A7D4 A7DA-A7DD A7E2 A7F1 | to draw | Latin Extended-D. Missing symbols and letters, being drawn from 2026-12-26
-AB6C-AB6D | to draw | Latin Extended-E. Missing symbols and letters, being drawn from 2026-12-26
-FE50-FE52 FE54-FE66 FE68-FE6B | to draw | Small Form Variants. Missing symbols and letters, being drawn from 2026-12-26
-FFFC-FFFD | to draw | Specials. Missing symbols and letters, being drawn from 2026-12-26
-10190-1019C | to draw | Ancient Symbols. Missing symbols and letters, being drawn from 2026-12-26
-107BB-107BF | to draw | Latin Extended-F. Missing symbols and letters, being drawn from 2026-12-26
-1CC00-1CCFC 1CD00-1CEB3 1CEBA-1CEBF | to draw | Symbols for Legacy Computing Supplement. Missing symbols and letters, being drawn from 2026-12-26
-1CEC0-1CED0 1CED2-1CED4 1CEDD-1CEFD | to draw | Miscellaneous Symbols Supplement. Missing symbols and letters, being drawn from 2026-12-26
-1D127-1D128 1D1EB-1D1FF | to draw | Musical Symbols. Missing symbols and letters, being drawn from 2026-12-26
-1D250-1D281 | to draw | Musical Symbols Supplement. Missing symbols and letters, being drawn from 2026-12-26
-1D2C0-1D2D3 | to draw | Kaktovik Numerals. Missing symbols and letters, being drawn from 2026-12-26
-1D300-1D356 | to draw | Tai Xuan Jing Symbols. Missing symbols and letters, being drawn from 2026-12-26
-1D360-1D378 | to draw | Counting Rod Numerals. Missing symbols and letters, being drawn from 2026-12-26
-1D6A6 | to draw | Mathematical Alphanumeric Symbols. Missing symbols and letters, being drawn from 2026-12-26
-1DB00-1DB1C | to draw | Miscellaneous Symbols and Arrows Extended. Missing symbols and letters, being drawn from 2026-12-26
-1DF1F-1DF24 1DF2B-1DF81 1DF90-1DF96 1DFCD-1DFFF | to draw | Latin Extended-G. Missing symbols and letters, being drawn from 2026-12-26
-1F1AE | to draw | Enclosed Alphanumeric Supplement. Missing symbols and letters, being drawn from 2026-12-26
-1F322-1F323 1F394-1F395 1F398 1F39C-1F39D 1F3F1-1F3F2 1F3F6 1F4FE 1F53E-1F548 1F54F 1F568-1F56E 1F571-1F572 1F57B-1F586 1F588-1F589 1F58E-1F58F 1F591-1F594 1F597-1F5A3 1F5A6-1F5A7 1F5A9-1F5B0 1F5B3-1F5BB 1F5BD-1F5C1 1F5C5-1F5D0 1F5D4-1F5DB 1F5DF-1F5E0 1F5E2 1F5E4-1F5E7 1F5E9-1F5EE 1F5F0-1F5F2 1F5F4-1F5F9 | to draw | Miscellaneous Symbols and Pictographs. Missing symbols and letters, being drawn from 2026-12-26
-1F6C6-1F6CA 1F6D3-1F6D4 1F6E6-1F6E8 1F6EA 1F6F1-1F6F2 | to draw | Transport and Map Symbols. Missing symbols and letters, being drawn from 2026-12-26
-1F777-1F77A | to draw | Alchemical Symbols. Missing symbols and letters, being drawn from 2026-12-26
-1F7DA-1F7DB 1F7F1-1F7FF | to draw | Geometric Shapes Extended. Missing symbols and letters, being drawn from 2026-12-26
-1F8B2-1F8BB 1F8C0-1F8C1 1F8D0-1F8D8 | to draw | Supplemental Arrows-C. Missing symbols and letters, being drawn from 2026-12-26
-1F900-1F90B 1F93B 1F946 | to draw | Supplemental Symbols and Pictographs. Missing symbols and letters, being drawn from 2026-12-26
-1FA00-1FA57 | to draw | Chess Symbols. Missing symbols and letters, being drawn from 2026-12-26
-1FBCB-1FBEF 1FBFA | to draw | Symbols for Legacy Computing. Missing symbols and letters, being drawn from 2026-12-26
 20000-2A6DF | to draw | CJK Unified Ideographs Extension B. Rare Chinese, asked for by Roger on 2026-12-26
 2A700-2B73F | to draw | CJK Unified Ideographs Extension C. Rare Chinese, asked for by Roger on 2026-12-26
 2B740-2B81E | to draw | CJK Unified Ideographs Extension D. Rare Chinese, asked for by Roger on 2026-12-26
