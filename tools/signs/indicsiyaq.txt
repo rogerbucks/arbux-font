@@ -1,0 +1,88 @@
+# Indic Siyaq numbers, U+1EC71-1ECB4. Drawn by hand; edit here. The base line is y = 66. A head starts where the base line meets it.
+:ain = M 24 41 C 8 36 2 52 13 56 L 27 53 C 22 64 12 66 0 66
+:nain = M 0 66 L 24 66 M 11 66 L 11 50 <ain 22 0>
+:bb = M 0 66 L 18 66 C 28 66 32 60 33 49 M 12 66 L 12 49
+:ll = M 0 66 C 8 66 10 60 10 52 L 10 24 M 10 54 C 12 68 29 68 29 52 L 29 20
+:loop = M 0 66 C 12 66 17 60 17 48 O 9 47 8 8
+:llw = <loop> M 16 55 C 24 57 27 50 27 44 L 27 16 M 27 44 C 28 60 46 60 46 44 L 46 14
+:hah = M 0 66 C 14 66 25 57 36 49 C 25 48 19 40 11 46 L 4 58
+:mw = <loop> M 16 55 C 26 57 26 41 34 41 C 41 41 41 51 38 60
+:lam = M 0 66 C 11 66 13 60 13 50 L 13 16
+:lw = <loop> M 16 55 C 28 57 32 46 32 36 L 32 16
+:tmo = M 0 66 L 7 66 C 12 65 13 58 13 50 C 13 68 23 76 31 62 C 36 54 44 55 48 65
+:wv = M 0 66 C 8 66 14 59 22 61 C 36 66 46 60 48 47
+:ay = M 0 66 L 24 66 M 11 66 C -2 56 2 48 12 48 C 24 48 23 57 11 66
+:mm = M 0 66 C 9 66 10 50 18 50 C 25 50 25 59 22 69
+:rise = M 0 66 L 14 66 M 4 66 C 5 56 9 52 16 52
+:tail = M 1 77 C 10 64 18 63 26 66
+:ten = M 28 66 C 30 42 24 36 15 36 C 1 36 0 54 4 60 C 9 67 18 66 28 66
+:kaf = M 0 62 C 11 62 14 54 14 44 L 14 26 C 16 10 36 8 50 -4 M 14 46 C 16 62 34 62 35 46 L 35 18
+:ha = M 0 65 C 10 66 11 46 20 48 C 28 50 23 60 20 66 C 15 78 8 95 16 95 C 23 93 19 85 17 80
+1EC71 / <ain 58 0> M 58 66 L 14 66 C 5 66 4 72 3 92 M 52 66 L 52 48 O 31 56 9 10 / number one
+1EC72 / <ain 58 0> M 58 66 L 14 66 C 5 66 4 58 4 46 L 4 12 M 52 66 L 52 48 O 31 56 9 10 / number two
+1EC73 / M 92 62 L 86 66 L 13 66 C 0 66 0 54 12 50 C 23 46 27 42 31 34 C 36 44 46 42 50 30 / number three
+1EC74 / <tail> <llw 26 0> / number four
+1EC75 / <tail> <hah 26 0> / number five
+1EC76 / M 86 62 L 80 66 L 13 66 C 0 66 0 54 12 50 C 25 46 31 40 31 24 / number six
+1EC77 / <tail> <mw 26 0> / number seven
+1EC78 / M 92 62 L 86 66 L 13 66 C 0 66 0 54 12 50 C 23 46 30 40 30 24 C 32 42 43 42 49 34 C 57 21 67 21 73 34 / number eight
+1EC79 / <tail> <lw 26 0> / number nine
+1EC7A / <ten> M 28 66 L 78 66 <ain 78 0> / number ten
+1EC7B / <ten> M 28 66 L 78 66 <nain 78 0> / number twenty
+1EC7C / <ten> M 28 66 L 78 66 <bb 78 0> / number thirty
+1EC7D / <ten> M 28 66 L 78 66 <llw 78 0> / number forty
+1EC7E / <ten> M 28 66 L 78 66 <hah 78 0> / number fifty
+1EC7F / <ten> M 28 66 L 98 66 C 104 66 108 64 111 61 / number sixty
+1EC80 / <ten> M 28 66 L 78 66 <mw 78 0> / number seventy
+1EC81 / <ten> M 28 66 L 78 66 <lam 78 0> / number eighty
+1EC82 / <ten> M 28 66 L 78 66 <lw 78 0> / number ninety
+1EC83 / M 4 12 L 4 59 C 4 76 20 74 19 60 / number one hundred
+1EC84 / <tail> M 26 66 C 36 68 38 58 38 48 L 38 22 C 38 6 56 6 56 22 L 56 59 C 56 76 72 74 71 58 / number two hundred
+1EC85 / M 4 12 L 4 59 C 4 76 20 74 19 60 M 19 60 C 9 60 9 50 14 45 C 20 39 25 41 29 46 C 34 51 41 45 43 34 / number three hundred
+1EC86 / M 4 12 L 4 54 C 4 64 7 66 14 66 L 22 66 <ain 22 0> M 65 12 L 61 64 / number four hundred
+1EC87 / M 4 12 L 4 59 C 4 76 20 74 19 60 M 19 60 C 9 60 9 48 18 47 C 24 47 28 52 34 52 <hah 34 -14> / number five hundred
+1EC88 / M 4 12 L 4 59 C 4 76 20 74 19 60 M 19 60 C 9 60 9 46 18 44 C 30 41 40 51 54 48 C 68 45 77 40 83 31 / number six hundred
+1EC89 / M 4 12 L 4 60 C 4 75 20 73 24 62 C 27 54 34 56 40 64 M 34 57 L 34 14 / number seven hundred
+1EC8A / M 4 8 L 4 32 C 4 41 10 43 16 40 L 16 58 C 16 76 39 76 40 54 L 40 12 / number eight hundred
+1EC8B / M 4 12 L 4 60 C 4 75 20 73 24 62 C 27 54 34 56 40 64 M 34 57 L 34 14 C 35 32 53 32 53 12 / number nine hundred
+1EC8C / M 2 66 L 80 66 C 91 66 94 60 94 50 L 94 20 M 111 20 L 108 66 / number one thousand
+1EC8D / M 2 66 L 80 66 <rise 80 0> <ain 96 -14> M 138 14 L 134 64 / number two thousand
+1EC8E / M 2 66 L 80 66 <rise 80 0> <bb 94 -14> / number three thousand
+1EC8F / M 2 66 L 80 66 <rise 80 0> <ay 94 -14> <ll 116 -14> / number four thousand
+1EC90 / M 2 66 L 80 66 <rise 80 0> <hah 94 -14> / number five thousand
+1EC91 / M 2 66 L 80 66 <rise 80 0> <wv 94 -14> / number six thousand
+1EC92 / M 2 66 L 80 66 <rise 80 0> <ay 94 -14> <mm 116 -14> / number seven thousand
+1EC93 / M 2 66 L 80 66 <rise 80 0> <tmo 90 -14> / number eight thousand
+1EC94 / M 2 66 L 80 66 <rise 80 0> <ay 94 -14> <lam 116 -14> / number nine thousand
+1EC95 / M 2 66 L 96 66 <ain 96 0> / number ten thousand
+1EC96 / M 2 66 L 96 66 <nain 96 0> / number twenty thousand
+1EC97 / M 2 66 L 96 66 <bb 96 0> / number thirty thousand
+1EC98 / M 2 66 L 96 66 <llw 96 0> / number forty thousand
+1EC99 / M 2 66 L 96 66 <hah 96 0> / number fifty thousand
+1EC9A / M 2 66 L 112 66 C 118 66 122 64 125 61 / number sixty thousand
+1EC9B / M 2 66 L 96 66 <mw 96 0> / number seventy thousand
+1EC9C / M 2 66 L 96 66 <lam 96 0> / number eighty thousand
+1EC9D / M 2 66 L 96 66 <lw 96 0> / number ninety thousand
+1EC9E / <tail> M 26 66 L 28 65 <ha 27 0> M 50 62 L 52 62 <kaf 50 0> / number lakh
+1EC9F / M 4 50 C -3 78 26 80 27 46 D 15 50 .8 M 40 12 L 40 54 C 40 66 46 66 52 65 <ha 50 0> M 73 62 L 75 62 <kaf 73 0> / number lakhan
+1ECA0 / M 2 66 L 28 66 C 40 66 46 64 50 62 <kaf 50 0> / lakh mark
+1ECA1 / M 104 -6 C 90 6 75 4 74 22 L 73 42 C 73 52 63 50 57 62 C 51 74 44 77 30 78 O 41 42 8 8 M 49 42 C 50 60 38 66 24 69 M 25 36 C 25 55 14 62 2 66 / number karor
+1ECA2 / M 4 46 C -4 74 24 76 25 38 M 41 12 L 37 56 M 60 36 C 60 55 49 62 38 66 O 76 42 8 8 M 84 42 C 85 60 73 66 59 69 M 139 -6 C 125 6 110 4 109 22 L 108 42 C 108 52 98 50 92 62 C 86 74 79 77 65 78 / number karoran
+1ECA3 / <tail> M 26 66 C 40 70 48 62 48 50 L 48 8 / number prefixed one
+1ECA4 / M 2 66 L 56 66 <ain 56 0> / number prefixed two
+1ECA5 / M 2 66 L 56 66 <bb 56 0> / number prefixed three
+1ECA6 / M 2 66 L 56 66 <llw 56 0> / number prefixed four
+1ECA7 / M 2 66 L 56 66 <hah 56 0> / number prefixed five
+1ECA8 / M 2 66 L 70 66 C 77 66 81 64 84 61 / number prefixed six
+1ECA9 / M 2 66 L 56 66 <mw 56 0> / number prefixed seven
+1ECAA / M 2 66 L 56 66 <tmo 56 0> / number prefixed eight
+1ECAB / M 2 66 L 56 66 <lw 56 0> / number prefixed nine
+1ECAC / M 4 26 C -1 50 15 54 19 36 C 19 54 37 52 36 22 / placeholder
+1ECAD / M 2 48 L 38 48 / fraction one quarter
+1ECAE / F 11 36 22 47 11 58 0 47 / fraction one half
+1ECAF / M 2 54 L 38 54 F 20 20 31 31 20 42 9 31 / fraction three quarters
+1ECB0 / M 2 84 L 36 38 / rupee mark
+1ECB1 / <tail> M 26 66 L 34 66 <ain 34 0> / number alternate one
+1ECB2 / M 4 12 L 4 54 C 4 64 8 66 16 66 <ain 16 0> / number alternate two
+1ECB3 / M 2 66 L 96 66 <rise 96 0> <ain 112 -14> / number alternate ten thousand
+1ECB4 / M 2 66 L 28 66 C 54 66 66 62 66 44 L 66 16 M 66 46 C 68 66 86 66 87 46 L 87 16 M 42 46 L 12 90 / alternate lakh mark

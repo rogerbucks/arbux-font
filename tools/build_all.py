@@ -54,6 +54,9 @@ if __name__ == "__main__":
     build_colour.main()                     # after copy_woff2: signs that Arbux Sans has keep its drawing
     if not qa_colour.main():
         sys.exit("the colour emoji test failed")
+    import qa_coverage                      # which characters are in no Arbux font yet: build/qa/coverage.md
+    if qa_coverage.main():
+        sys.exit("characters are missing that docs/coverage-gaps.txt does not list")
     import qa_integrity
     if qa_integrity.main([]):
         sys.exit("the integrity check failed")

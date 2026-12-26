@@ -48,7 +48,7 @@ WHERE = {
 }
 ELSEWHERE = "Not sorted yet"
 CLOSER = {"burmese": "South-east Asia", "khmer": "South-east Asia", "tibetan": "East Asia"}      # their modules only say "Asia"
-SEAT = {"signwriting": "\U0001D9FF", "duployan": "\U0001BC03"}      # the sign that carries the marks: a head for the parts of a face, a level line for the mark that crosses it
+SEAT = {"signwriting": "\U0001D9FF", "duployan": "\U0001BC03", "chinesemarks": "\U00016FF2"}      # the sign that carries the marks: a head for the parts of a face, a level line for the mark that crosses it
 HEADING = {"duployan": "\U0001BC08\U0001BC3B\U0001BC29\U0001BC1A \U0001BC02\U0001BC11\U0001BC0B\U0001BC08"}      # test letters that show more than the first four would: here, how they join
 DOWN = {"mongolian", "phagspa"}      # written from top to bottom, in lines from left to right
 PLACE = {s: (r, *v) for r, d in WHERE.items() for s, v in d.items()}

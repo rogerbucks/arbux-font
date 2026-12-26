@@ -1,0 +1,257 @@
+BYZANTINE: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+The signs are strokes, commas, hooks and dots, and some short Greek letters. Small signs are drawn larger than in the Unicode chart.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+1D000 | 𝀀 | 114 | 134 | psili
+U+1D001 | 𝀁 | 114 | 134 | daseia
+U+1D002 | 𝀂 | 249 | 103 | perispomeni
+U+1D003 | 𝀃 | 124 | 272 | oxeia ekfonitikon
+U+1D004 | 𝀄 | 137 | 288 | oxeia dipli
+U+1D005 | 𝀅 | 103 | 257 | vareia ekfonitikon
+U+1D006 | 𝀆 | 137 | 257 | vareia dipli
+U+1D007 | 𝀇 | 205 | 135 | kathisti
+U+1D008 | 𝀈 | 426 | 116 | syrmatiki
+U+1D009 | 𝀉 | 244 | 189 | paraklitiki
+U+1D00A | 𝀊 | 49 | 210 | ypokrisis
+U+1D00B | 𝀋 | 43 | 360 | ypokrisis dipli
+U+1D00C | 𝀌 | 151 | 257 | kremasti
+U+1D00D | 𝀍 | 88 | 305 | apeso ekfonitikon
+U+1D00E | 𝀎 | 105 | 252 | exo ekfonitikon
+U+1D00F | 𝀏 | 192 | 159 | teleia
+U+1D010 | 𝀐 | 231 | 110 | kentimata
+U+1D011 | 𝀑 | 126 | 170 | apostrofos
+U+1D012 | 𝀒 | 175 | 194 | apostrofos dipli
+U+1D013 | 𝀓 | 313 | 152 | synevma
+U+1D014 | 𝀔 | 116 | 194 | thita
+U+1D015 | 𝀕 | 129 | 182 | oligon archaion
+U+1D016 | 𝀖 | 133 | 132 | gorgon archaion
+U+1D017 | 𝀗 | 67 | 219 | psilon
+U+1D018 | 𝀘 | 145 | 119 | chamilon
+U+1D019 | 𝀙 | 152 | 170 | vathy
+U+1D01A | 𝀚 | 695 | 36 | ison archaion
+U+1D01B | 𝀛 | 98 | 66 | kentima archaion
+U+1D01C | 𝀜 | 138 | 113 | kentimata archaion
+U+1D01D | 𝀝 | 415 | 50 | saximata
+U+1D01E | 𝀞 | 163 | 178 | parichon
+U+1D01F | 𝀟 | 94 | 246 | stavros apodexia
+U+1D020 | 𝀠 | 133 | 163 | oxeiai archaion
+U+1D021 | 𝀡 | 140 | 229 | vareiai archaion
+U+1D022 | 𝀢 | 302 | 99 | apoderma archaion
+U+1D023 | 𝀣 | 319 | 102 | apothema
+U+1D024 | 𝀤 | 136 | 107 | klasma
+U+1D025 | 𝀥 | 205 | 176 | revma
+U+1D026 | 𝀦 | 81 | 263 | piasma archaion
+U+1D027 | 𝀧 | 271 | 145 | tinagma
+U+1D028 | 𝀨 | 173 | 274 | anatrichisma
+U+1D029 | 𝀩 | 157 | 263 | seisma
+U+1D02A | 𝀪 | 280 | 161 | synagma archaion
+U+1D02B | 𝀫 | 242 | 235 | synagma meta stavrou
+U+1D02C | 𝀬 | 150 | 289 | oyranisma archaion
+U+1D02D | 𝀭 | 207 | 206 | thema
+U+1D02E | 𝀮 | 154 | 302 | lemoi
+U+1D02F | 𝀯 | 121 | 307 | dyo
+U+1D030 | 𝀰 | 120 | 211 | tria
+U+1D031 | 𝀱 | 163 | 231 | tessera
+U+1D032 | 𝀲 | 130 | 444 | kratimata
+U+1D033 | 𝀳 | 258 | 166 | apeso exo neo
+U+1D034 | 𝀴 | 132 | 353 | fthora archaion
+U+1D035 | 𝀵 | 131 | 310 | imifthora
+U+1D036 | 𝀶 | 90 | 341 | tromikon archaion
+U+1D037 | 𝀷 | 122 | 346 | katava tromikon
+U+1D038 | 𝀸 | 59 | 401 | pelaston
+U+1D039 | 𝀹 | 35 | 338 | psifiston
+U+1D03A | 𝀺 | 91 | 306 | kontevma
+U+1D03B | 𝀻 | 210 | 271 | chorevma archaion
+U+1D03C | 𝀼 | 279 | 97 | rapisma
+U+1D03D | 𝀽 | 157 | 368 | parakalesma archaion
+U+1D03E | 𝀾 | 154 | 252 | paraklitiki archaion
+U+1D03F | 𝀿 | 138 | 313 | ichadin
+U+1D040 | 𝁀 | 246 | 126 | nana
+U+1D041 | 𝁁 | 150 | 236 | petasma
+U+1D042 | 𝁂 | 86 | 283 | kontevma allo
+U+1D043 | 𝁃 | 271 | 212 | tromikon allo
+U+1D044 | 𝁄 | 220 | 165 | straggismata
+U+1D045 | 𝁅 | 200 | 245 | gronthismata
+U+1D046 | 𝁆 | 439 | 64 | ison neo
+U+1D047 | 𝁇 | 840 | 33 | oligon neo
+U+1D048 | 𝁈 | 535 | 52 | oxeia neo
+U+1D049 | 𝁉 | 376 | 77 | petasti
+U+1D04A | 𝁊 | 327 | 89 | koufisma
+U+1D04B | 𝁋 | 482 | 84 | petastokoufisma
+U+1D04C | 𝁌 | 421 | 96 | kratimokoufisma
+U+1D04D | 𝁍 | 231 | 107 | pelaston neo
+U+1D04E | 𝁎 | 209 | 68 | kentimata neo ano
+U+1D04F | 𝁏 | 115 | 68 | kentima neo ano
+U+1D050 | 𝁐 | 151 | 145 | ypsili
+U+1D051 | 𝁑 | 257 | 73 | apostrofos neo
+U+1D052 | 𝁒 | 275 | 85 | apostrofoi syndesmos neo
+U+1D053 | 𝁓 | 128 | 78 | yporroi
+U+1D054 | 𝁔 | 223 | 88 | kratimoyporroon
+U+1D055 | 𝁕 | 311 | 92 | elafron
+U+1D056 | 𝁖 | 239 | 115 | chamili
+U+1D057 | 𝁗 | 228 | 51 | mikron ison
+U+1D058 | 𝁘 | 148 | 147 | vareia neo
+U+1D059 | 𝁙 | 193 | 112 | piasma neo
+U+1D05A | 𝁚 | 538 | 55 | psifiston neo
+U+1D05B | 𝁛 | 800 | 44 | omalon
+U+1D05C | 𝁜 | 458 | 63 | antikenoma
+U+1D05D | 𝁝 | 541 | 53 | lygisma
+U+1D05E | 𝁞 | 774 | 42 | paraklitiki neo
+U+1D05F | 𝁟 | 95 | 182 | parakalesma neo
+U+1D060 | 𝁠 | 622 | 65 | eteron parakalesma
+U+1D061 | 𝁡 | 645 | 61 | kylisma
+U+1D062 | 𝁢 | 655 | 53 | antikenokylisma
+U+1D063 | 𝁣 | 86 | 145 | tromikon neo
+U+1D064 | 𝁤 | 228 | 114 | ekstrepton
+U+1D065 | 𝁥 | 364 | 99 | synagma neo
+U+1D066 | 𝁦 | 632 | 39 | syrma
+U+1D067 | 𝁧 | 170 | 101 | chorevma neo
+U+1D068 | 𝁨 | 328 | 78 | epegerma
+U+1D069 | 𝁩 | 172 | 127 | seisma neo
+U+1D06A | 𝁪 | 412 | 80 | xiron klasma
+U+1D06B | 𝁫 | 140 | 165 | tromikopsifiston
+U+1D06C | 𝁬 | 264 | 135 | psifistolygisma
+U+1D06D | 𝁭 | 243 | 146 | tromikolygisma
+U+1D06E | 𝁮 | 276 | 146 | tromikoparakalesma
+U+1D06F | 𝁯 | 249 | 131 | psifistoparakalesma
+U+1D070 | 𝁰 | 214 | 172 | tromikosynagma
+U+1D071 | 𝁱 | 251 | 147 | psifistosynagma
+U+1D072 | 𝁲 | 299 | 97 | gorgosyntheton
+U+1D073 | 𝁳 | 232 | 133 | argosyntheton
+U+1D074 | 𝁴 | 271 | 123 | eteron argosyntheton
+U+1D075 | 𝁵 | 493 | 119 | oyranisma neo
+U+1D076 | 𝁶 | 272 | 100 | thematismos eso
+U+1D077 | 𝁷 | 283 | 95 | thematismos exo
+U+1D078 | 𝁸 | 335 | 95 | thema aploun
+U+1D079 | 𝁹 | 295 | 122 | thes kai apothes
+U+1D07A | 𝁺 | 35 | 176 | katavasma
+U+1D07B | 𝁻 | 400 | 84 | endofonon
+U+1D07C | 𝁼 | 351 | 70 | yfen kato
+U+1D07D | 𝁽 | 317 | 69 | yfen ano
+U+1D07E | 𝁾 | 388 | 51 | stavros
+U+1D07F | 𝁿 | 324 | 39 | klasma ano
+U+1D080 | 𝂀 | 169 | 53 | dipli archaion
+U+1D081 | 𝂁 | 172 | 120 | kratima archaion
+U+1D082 | 𝂂 | 398 | 72 | kratima allo
+U+1D083 | 𝂃 | 418 | 41 | kratima neo
+U+1D084 | 𝂄 | 557 | 38 | apoderma neo
+U+1D085 | 𝂅 | 114 | 34 | apli
+U+1D086 | 𝂆 | 276 | 34 | dipli
+U+1D087 | 𝂇 | 437 | 34 | tripli
+U+1D088 | 𝂈 | 598 | 34 | tetrapli
+U+1D089 | 𝂉 | 203 | 54 | koronis
+U+1D08A | 𝂊 | 147 | 147 | leimma enos chronou
+U+1D08B | 𝂋 | 147 | 147 | leimma dyo chronon
+U+1D08C | 𝂌 | 147 | 147 | leimma trion chronon
+U+1D08D | 𝂍 | 183 | 147 | leimma tessaron chronon
+U+1D08E | 𝂎 | 116 | 187 | leimma imiseos chronou
+U+1D08F | 𝂏 | 292 | 36 | gorgon neo ano
+U+1D090 | 𝂐 | 351 | 40 | gorgon parestigmenon aristera
+U+1D091 | 𝂑 | 351 | 40 | gorgon parestigmenon dexia
+U+1D092 | 𝂒 | 255 | 63 | digorgon
+U+1D093 | 𝂓 | 307 | 63 | digorgon parestigmenon aristera kato
+U+1D094 | 𝂔 | 230 | 70 | digorgon parestigmenon aristera ano
+U+1D095 | 𝂕 | 273 | 70 | digorgon parestigmenon dexia
+U+1D096 | 𝂖 | 240 | 90 | trigorgon
+U+1D097 | 𝂗 | 292 | 36 | argon
+U+1D098 | 𝂘 | 166 | 63 | imidiargon
+U+1D099 | 𝂙 | 255 | 63 | diargon
+U+1D09A | 𝂚 | 118 | 152 | agogi poli argi
+U+1D09B | 𝂛 | 84 | 152 | agogi argoteri
+U+1D09C | 𝂜 | 103 | 125 | agogi argi
+U+1D09D | 𝂝 | 176 | 125 | agogi metria
+U+1D09E | 𝂞 | 109 | 131 | agogi mesi
+U+1D09F | 𝂟 | 100 | 125 | agogi gorgi
+U+1D0A0 | 𝂠 | 119 | 152 | agogi gorgoteri
+U+1D0A1 | 𝂡 | 132 | 179 | agogi poli gorgi
+U+1D0A2 | 𝂢 | 304 | 74 | martyria protos ichos
+U+1D0A3 | 𝂣 | 86 | 164 | martyria alli protos ichos
+U+1D0A4 | 𝂤 | 305 | 70 | martyria deyteros ichos
+U+1D0A5 | 𝂥 | 304 | 52 | martyria alli deyteros ichos
+U+1D0A6 | 𝂦 | 225 | 118 | martyria tritos ichos
+U+1D0A7 | 𝂧 | 222 | 75 | martyria trifonias
+U+1D0A8 | 𝂨 | 100 | 126 | martyria tetartos ichos
+U+1D0A9 | 𝂩 | 151 | 88 | martyria tetartos legetos ichos
+U+1D0AA | 𝂪 | 279 | 96 | martyria legetos ichos
+U+1D0AB | 𝂫 | 81 | 159 | martyria plagios ichos
+U+1D0AC | 𝂬 | 412 | 34 | isakia telous ichimatos
+U+1D0AD | 𝂭 | 227 | 34 | apostrofoi telous ichimatos
+U+1D0AE | 𝂮 | 106 | 119 | fanerosis tetrafonias
+U+1D0AF | 𝂯 | 274 | 55 | fanerosis monofonias
+U+1D0B0 | 𝂰 | 330 | 52 | fanerosis difonias
+U+1D0B1 | 𝂱 | 216 | 95 | martyria varys ichos
+U+1D0B2 | 𝂲 | 125 | 195 | martyria protovarys ichos
+U+1D0B3 | 𝂳 | 168 | 162 | martyria plagios tetartos ichos
+U+1D0B4 | 𝂴 | 118 | 93 | gorthmikon n aploun
+U+1D0B5 | 𝂵 | 102 | 109 | gorthmikon n diploun
+U+1D0B6 | 𝂶 | 95 | 126 | enarxis kai fthora vou
+U+1D0B7 | 𝂷 | 209 | 136 | imifonon
+U+1D0B8 | 𝂸 | 162 | 176 | imifthoron
+U+1D0B9 | 𝂹 | 121 | 81 | fthora archaion deyterou ichou
+U+1D0BA | 𝂺 | 84 | 81 | fthora diatoniki pa
+U+1D0BB | 𝂻 | 60 | 114 | fthora diatoniki nana
+U+1D0BC | 𝂼 | 309 | 92 | fthora naos ichos
+U+1D0BD | 𝂽 | 95 | 107 | fthora diatoniki di
+U+1D0BE | 𝂾 | 106 | 106 | fthora skliron diatonon di
+U+1D0BF | 𝂿 | 84 | 81 | fthora diatoniki ke
+U+1D0C0 | 𝃀 | 90 | 133 | fthora diatoniki zo
+U+1D0C1 | 𝃁 | 115 | 89 | fthora diatoniki ni kato
+U+1D0C2 | 𝃂 | 86 | 118 | fthora diatoniki ni ano
+U+1D0C3 | 𝃃 | 265 | 69 | fthora malakon chroma difonias
+U+1D0C4 | 𝃄 | 106 | 106 | fthora malakon chroma monofonias
+U+1D0C5 | 𝃅 | 240 | 98 | fhtora skliron chroma vasis
+U+1D0C6 | 𝃆 | 240 | 98 | fthora skliron chroma synafi
+U+1D0C7 | 𝃇 | 95 | 98 | fthora nenano
+U+1D0C8 | 𝃈 | 106 | 106 | chroa zygos
+U+1D0C9 | 𝃉 | 118 | 99 | chroa kliton
+U+1D0CA | 𝃊 | 272 | 100 | chroa spathi
+U+1D0CB | 𝃋 | 119 | 82 | fthora i yfesis tetartimorion
+U+1D0CC | 𝃌 | 143 | 104 | fthora enarmonios antifonia
+U+1D0CD | 𝃍 | 119 | 82 | yfesis tritimorion
+U+1D0CE | 𝃎 | 89 | 95 | diesis tritimorion
+U+1D0CF | 𝃏 | 89 | 95 | diesis tetartimorion
+U+1D0D0 | 𝃐 | 114 | 78 | diesis apli dyo dodekata
+U+1D0D1 | 𝃑 | 114 | 78 | diesis monogrammos tessera dodekata
+U+1D0D2 | 𝃒 | 119 | 88 | diesis digrammos ex dodekata
+U+1D0D3 | 𝃓 | 119 | 99 | diesis trigrammos okto dodekata
+U+1D0D4 | 𝃔 | 121 | 77 | yfesis apli dyo dodekata
+U+1D0D5 | 𝃕 | 115 | 77 | yfesis monogrammos tessera dodekata
+U+1D0D6 | 𝃖 | 118 | 89 | yfesis digrammos ex dodekata
+U+1D0D7 | 𝃗 | 118 | 101 | yfesis trigrammos okto dodekata
+U+1D0D8 | 𝃘 | 75 | 90 | geniki diesis
+U+1D0D9 | 𝃙 | 75 | 90 | geniki yfesis
+U+1D0DA | 𝃚 | 31 | 52 | diastoli apli mikri
+U+1D0DB | 𝃛 | 15 | 109 | diastoli apli megali
+U+1D0DC | 𝃜 | 77 | 52 | diastoli dipli
+U+1D0DD | 𝃝 | 139 | 77 | diastoli theseos
+U+1D0DE | 𝃞 | 140 | 48 | simansis theseos
+U+1D0DF | 𝃟 | 81 | 84 | simansis theseos disimou
+U+1D0E0 | 𝃠 | 81 | 84 | simansis theseos trisimou
+U+1D0E1 | 𝃡 | 90 | 84 | simansis theseos tetrasimou
+U+1D0E2 | 𝃢 | 52 | 53 | simansis arseos
+U+1D0E3 | 𝃣 | 32 | 88 | simansis arseos disimou
+U+1D0E4 | 𝃤 | 58 | 88 | simansis arseos trisimou
+U+1D0E5 | 𝃥 | 92 | 88 | simansis arseos tetrasimou
+U+1D0E6 | 𝃦 | 184 | 68 | digramma gg
+U+1D0E7 | 𝃧 | 145 | 83 | diftoggos ou
+U+1D0E8 | 𝃨 | 157 | 75 | stigma
+U+1D0E9 | 𝃩 | 231 | 56 | arktiko pa
+U+1D0EA | 𝃪 | 61 | 99 | arktiko vou
+U+1D0EB | 𝃫 | 218 | 49 | arktiko ga
+U+1D0EC | 𝃬 | 136 | 73 | arktiko di
+U+1D0ED | 𝃭 | 102 | 68 | arktiko ke
+U+1D0EE | 𝃮 | 154 | 63 | arktiko zo
+U+1D0EF | 𝃯 | 130 | 64 | arktiko ni
+U+1D0F0 | 𝃰 | 213 | 66 | kentimata neo meso
+U+1D0F1 | 𝃱 | 117 | 66 | kentima neo meso
+U+1D0F2 | 𝃲 | 209 | 68 | kentimata neo kato
+U+1D0F3 | 𝃳 | 118 | 66 | kentima neo kato
+U+1D0F4 | 𝃴 | 313 | 40 | klasma kato
+U+1D0F5 | 𝃵 | 292 | 36 | gorgon neo kato

@@ -1,0 +1,213 @@
+# Znamenny notation, U+1CF00-1CFC3. Drawn by hand from these pieces; edit here.
+:hk = M 2 -3 C 18 -26 40 -50 58 -61 C 67 -65 71 -58 69 -46
+:hl = M 2 -3 C 26 -34 58 -66 82 -79 C 92 -83 96 -76 95 -64
+:st = M 1 -3 L 8 -60
+:ft = <st> M 1 -2 C 5 -11 12 -17 21 -20
+:d = F 0 0 2 -17 16 -25 14 -9
+:e = F 0 -30 12 -16 11 0 -1 -14
+:a = M 0 0 C 0 -24 17 -26 16 -6 C 16 2 14 8 13 14
+:ae = M 0 0 C 1 -24 17 -26 14 0
+:n = M 0 0 C 1 -38 2 -52 13 -52 C 24 -52 21 -30 20 -6
+:u = M 1 -20 C -3 6 15 8 18 -23
+:x = M 24 -58 L 50 -34 M 41 -68 L 33 -24
+:tt = M 25 -74 L 21 -40 M 41 -78 L 37 -56
+:t1 = M 34 -76 L 30 -50
+:k = M 1 -2 C 4 -14 11 -19 20 -21 M 13 -43 L 6 20
+:sk = M 0 -4 C 3 -11 8 -15 17 -17 M 12 -29 L 6 14
+:bl = F 1 0 0 -26 10 -42 11 -20
+:s = M 7 28 C 8 50 26 56 21 76 C 18 94 -2 92 3 72
+:barb = M 3 32 L 12 50 M 0 57 L 12 54
+:G = M 1 26 L 1 0 L 17 0
+:N = M 1 0 L 1 26 M 18 0 L 18 26 M 1 13 L 18 13
+:C = M 1 0 L 1 26 L 23 26 L 15 40 M 17 0 L 17 26
+:P = M 1 26 L 1 0 L 19 0 L 19 26
+:B = M 4 0 L 4 26 M 19 0 L 19 26 M 0 0 L 23 0 M 0 26 L 23 26
+:M = M 0 26 C 5 22 9 8 12 0 L 17 24 L 27 0 L 30 26
+:S = M 18 4 C 10 -4 1 2 1 13 C 1 24 10 30 18 22
+:kr = M 0 18 L 24 0 M 7 1 L 18 18
+:qq = M -4 12 C -6 6 -3 2 1 0 M 10 12 C 8 6 11 2 15 0
+1CF00 / <G -19 8> <kr -39 45> / mark gorazdo nizko s kryzhem on left
+1CF01 / <N -21 8> <kr -41 45> / mark nizko s kryzhem on left
+1CF02 / <C -25 8> / mark tsata on left
+1CF03 / <G -19 8> / mark gorazdo nizko on left
+1CF04 / <N -21 8> / mark nizko on left
+1CF05 / D -4 20 .9 / mark sredne on left
+1CF06 / <M -32 8> / mark malo povyshe on left
+1CF07 / <P -22 8> / mark povyshe on left
+1CF08 / <B -25 8> / mark vysoko on left
+1CF09 / <M -32 8> D -17 -8 .8 / mark malo povyshe s khokhlom on left
+1CF0A / <P -22 8> D -12 -8 .8 / mark povyshe s khokhlom on left
+1CF0B / <B -25 8> D -14 -8 .8 / mark vysoko s khokhlom on left
+1CF0C / <G 16 8> <kr -4 45> / mark gorazdo nizko s kryzhem on right
+1CF0D / <N 16 8> <kr -4 45> / mark nizko s kryzhem on right
+1CF0E / <C 4 8> / mark tsata on right
+1CF0F / <G 4 8> / mark gorazdo nizko on right
+1CF10 / <N 4 8> / mark nizko on right
+1CF11 / D 4 20 .9 / mark sredne on right
+1CF12 / <M 4 8> / mark malo povyshe on right
+1CF13 / <P 4 8> / mark povyshe on right
+1CF14 / <B 4 8> / mark vysoko on right
+1CF15 / <M 4 8> D 19 -8 .8 / mark malo povyshe s khokhlom on right
+1CF16 / <P 4 8> D 14 -8 .8 / mark povyshe s khokhlom on right
+1CF17 / <B 4 8> D 16 -8 .8 / mark vysoko s khokhlom on right
+1CF18 / <C -25 8> <kr -45 45> / mark tsata s kryzhem
+1CF19 / <M -32 8> <kr -52 45> / mark malo povyshe s kryzhem
+1CF1A / <S -60 8> <M -32 8> / mark stranno malo povyshe
+1CF1B / <P -22 8> <kr -42 45> / mark povyshe s kryzhem
+1CF1C / <P -50 8> <S -21 8> / mark povyshe stranno
+1CF1D / <B -25 8> <kr -45 45> / mark vysoko s kryzhem
+1CF1E / <M -60 8> <S -21 8> / mark malo povyshe stranno
+1CF1F / <G -51 8> <B -25 8> / mark gorazdo vysoko
+1CF20 / M -3 11 C -12 4 -21 10 -14 18 C -8 24 -2 26 -4 32 C -8 40 -18 36 -21 31 / mark zelo
+1CF21 / O -12 21 10 13 / mark on
+1CF22 / M -24 44 C -22 20 -18 8 -9 8 C 2 8 -2 30 -14 28 C -18 27 -20 25 -20 22 / mark ravno
+1CF23 / M -44 4 L 14 4 / mark tikhaya
+1CF24 / M -28 78 C -44 74 -30 46 -14 39 C -2 35 -4 50 -10 58 C -18 70 -14 78 -8 77 C 2 75 -2 60 -11 63 / mark borzaya
+1CF25 / M 3 -1 C -4 2 -4 9 4 10 C 11 10 18 7 22 2 C 14 16 -4 30 -8 44 / mark udarka
+1CF26 / M 10 2 C 8 26 28 24 32 -8 / mark podvertka
+1CF27 / M -26 98 C -18 94 -14 84 -9 74 L -6 98 O 14 87 10 12 / mark lomka
+1CF28 / <qq -5 4> / mark kupnaya
+1CF29 / <qq -5 84> / mark kachka
+1CF2A / M 4 18 C 12 2 28 8 22 20 C 18 28 12 30 6 30 C 24 27 34 44 20 53 C 12 58 2 56 -6 55 / mark zevok
+1CF2B / M -20 98 L 18 98 M -2 80 C -4 90 -8 94 -14 98 / mark skoba
+1CF2C / M -3 98 C -5 90 -1 85 5 82 / mark razseka
+1CF2D / <kr -28 42> / mark kryzh on left
+1CF30 / <d -8 98> / tonal range mark mrachno
+1CF31 / <d -18 99> <d 1 85> / tonal range mark svetlo
+1CF32 / <d -28 103> <d -9 89> <d 10 75> / tonal range mark tresvetlo
+1CF33 / <d 2 38> / mark zaderzhka
+1CF34 / <d -18 46> / mark demestvenny zaderzhka
+1CF35 / M 10 0 L 5 34 / mark otsechka
+1CF36 / <u -9 26> / mark podchashie
+1CF37 / <u -9 24> M 0 24 L -2 44 / mark podchashie with vertical stroke
+1CF38 / <u -9 96> / mark chashka
+1CF39 / <u -10 98> <e -5 78> / mark chashka polnaya
+1CF3A / M -16 98 C -14 62 18 62 13 92 / mark oblachko
+1CF3B / M 1 4 C -3 38 27 38 26 0 M 15 -2 L 12 28 / mark sorochya nozhka
+1CF3C / F 1 42 18 52 18 66 1 56 / mark tochka
+1CF3D / F 1 34 18 44 18 58 1 48 F 1 60 18 70 18 84 1 74 / mark dvoetochie
+1CF3E / M 8 58 L 3 94 / attaching vertical omet
+1CF3F / <a 4 36> / mark curved omet
+1CF40 / <sk 4 62> / mark kryzh
+1CF41 / M -36 2 L -18 2 / lower tonal range indicator
+1CF42 / F -14 62 -1 66 -1 80 -14 76 / priznak modifier level-2
+1CF43 / F -14 14 -1 18 -1 32 -14 28 / priznak modifier level-3
+1CF44 / F 0 26 2 13 14 6 12 18 / priznak modifier direction flip
+1CF45 / <kr -28 76> / priznak modifier kryzh
+1CF46 / F -20 2 -9 3 3 16 -8 16 / priznak modifier rog
+1CF50 / <hk 1 90> <st 1 90> / kryuk
+1CF51 / <hk 1 90> <st 1 90> M 38 58 L 33 92 / kryuk tikhy
+1CF52 / <hk 5 90> M 6 87 L 12 40 C 14 33 18 31 23 30 M 0 66 C 2 59 5 56 9 54 / paraklit
+1CF53 / <hk 1 90> <st 1 90> <tt 1 90> / dva v chelnu
+1CF54 / <hk 1 90> <st 1 90> <x 1 90> / klyuch
+1CF55 / <hk 10 90> <st 10 90> <barb> / zanozhek
+1CF56 / <ft 1 90> / stopitsa
+1CF57 / <ft 1 90> <d 27 72> / stopitsa s ochkom
+1CF58 / <ft 1 90> <d 27 72> <d 45 62> / perevodka
+1CF59 / <ft 1 90> <d 27 72> <d 45 62> <d 63 52> / perevodka nepostoyannaya
+1CF5A / <ft 10 90> <barb> / stopitsa with sorochya nozhka
+1CF5B / <ft 1 90> <a 28 60> / chelyustka
+1CF5C / M 1 36 C 22 36 24 62 20 92 / palka
+1CF5D / <n 1 97> / zapyataya
+1CF5E / <n 1 97> <e 18 40> <e 36 58> / golubchik borzy
+1CF5F / <n 1 97> M 33 44 L 28 84 <d 40 66> / golubchik tikhy
+1CF60 / <n 1 97> <d 29 73> / golubchik mrachny
+1CF61 / <n 1 97> <d 29 73> <d 47 62> / golubchik svetly
+1CF62 / <n 1 97> <d 29 73> <d 47 62> <d 65 52> / golubchik tresvetly
+1CF63 / <n 1 97>  <hk 29 63> / vrakhiya prostaya
+1CF64 / <n 1 97> <d 29 73> <hk 47 62> / vrakhiya mrachnaya
+1CF65 / <n 1 97> <d 29 73> <d 47 62> <hk 65 52> / vrakhiya svetlaya
+1CF66 / <n 1 97> <d 29 73> <d 47 62> <d 65 52> <hk 83 42> / vrakhiya tresvetlaya
+1CF67 / <n 1 97>  <hk 29 63> <x 29 63> / vrakhiya klyuchevaya prostaya
+1CF68 / <n 1 97> <d 29 73> <hk 47 62> <x 47 62> / vrakhiya klyuchevaya mrachnaya
+1CF69 / <n 1 97> <d 29 73> <d 47 62> <hk 65 52> <x 65 52> / vrakhiya klyuchevaya svetlaya
+1CF6A / <n 1 97> <d 29 73> <d 47 62> <d 65 52> <hk 83 42> <x 83 42> / vrakhiya klyuchevaya tresvetlaya
+1CF6B / <a 1 90> <a 24 86> / double zapyataya
+1CF6C / M 1 92 C 12 78 24 66 29 71 C 32 76 26 84 21 92 M 46 46 C 34 55 37 66 44 66 C 52 66 56 58 61 50 / reversed chelyustka
+1CF6D / <ae 1 93> <ae 23 91> M 24 36 C 46 36 49 62 45 92 / derbitsa
+1CF6E / <ae 1 93> <ae 23 91> <s 48 -2> / khamilo
+1CF6F / <s 2 0> / chashka
+1CF70 / <hk 0 90> <u 36 84> / podchashie
+1CF71 / <hk 0 90> <d 32 88> / skameytsa mrachnaya
+1CF72 / <hk 0 90> <d 25 92> <d 43 75> / skameytsa svetlaya
+1CF73 / <hk 0 90> <d 17 101> <d 35 85> <d 53 69> / skameytsa tresvetlaya
+1CF74 / <hk 0 90> <st 0 90> <d 27 91> <d 44 75> / skameytsa tikhaya
+1CF75 / <hk 0 90> <x 0 90> / demestvenny klyuch
+1CF76 / <hk 0 90> <x 0 90> <d 25 97> <d 53 75> / skameytsa klyuchevaya svetlaya
+1CF77 / <hk 0 90> <x 0 90> <d 13 107> <d 31 93> <d 54 75> / skameytsa klyuchenepostoyannaya
+1CF78 / <hk 0 90> <st 0 90> <x 0 90> <d 25 97> <d 53 75> / skameytsa klyuchevaya tikhaya
+1CF79 / <hk 0 90> <tt 0 90> / skameytsa dvoechelnaya prostaya
+1CF7A / <hk 0 90> <tt 0 90> <d 25 92> <d 43 75> / skameytsa dvoechelnaya svetlaya
+1CF7B / <hk 0 90> <tt 0 90> <d 17 101> <d 35 85> <d 53 69> / skameytsa dvoechelnaya nepostoyannaya
+1CF7C / <hl 0 90> <tt 0 90> <x 24 71> <d 25 92> <d 43 75> / skameytsa dvoechelnaya klyuchevaya
+1CF7D / <e 1 90> <e 20 90> / slozhitie
+1CF7E / <e 1 92> <e 20 92> M 14 54 C 14 28 40 28 40 54 C 40 66 39 76 37 84 / slozhitie s zapyatoy
+1CF7F / <e 1 63> <e 24 63> <e 16 96> / slozhitie zakrytoe
+1CF80 / <e 1 58> <e 27 58> <sk 9 90> / slozhitie s kryzhem
+1CF81 / <k 1 71> / kryzh
+1CF82 / M 2 40 C 2 20 20 20 19 34 L 17 48 M 4 68 C 5 57 12 52 24 50 M 10 66 C 5 98 23 98 27 72 / rog
+1CF83 / M 13 24 C 31 46 31 72 13 94 C -5 72 -5 46 13 24 Z M 1 62 L 25 56 / fita
+1CF84 / M 26 87 C 8 96 0 74 3 62 C 6 38 34 38 47 62 C 60 38 86 38 90 62 C 92 82 84 92 74 87 / kobyla
+1CF85 / F 0 15 20 27 20 42 0 30 F 0 43 20 55 20 70 0 58 F 0 71 20 83 20 98 0 86 / zmeytsa
+1CF86 / <d 0 94> <d 8 62> / statya
+1CF87 / <d 0 94> <d 8 62> <a 25 80> / statya s zapyatoy
+1CF88 / <d 0 94> <d 8 62> <sk 24 86> / statya s kryzhem
+1CF89 / <d 0 94> <d 8 62> <a 25 80> <sk 50 86> / statya s zapyatoy i kryzhem
+1CF8A / <d 0 94> <d 8 62> <sk 24 86> <a 52 80> / statya s kryzhem i zapyatoy
+1CF8B / <d 0 94> <d 8 62> <e 28 94> / statya zakrytaya
+1CF8C / <d 0 94> <d 8 62> <e 28 94> <a 50 80> / statya zakrytaya s zapyatoy
+1CF8D / <d 0 94> <d 8 62> M 30 42 C 28 18 48 18 47 32 C 46 50 37 66 38 80 C 39 96 54 92 55 72 / statya s rogom
+1CF8E / <d 0 94> <d 8 62> <a 25 80> <a 50 80> / statya s dvumya zapyatymi
+1CF8F / <d 0 94> <d 8 62> <a 25 82> <u 52 88> / statya s zapyatoy i podchashiem
+1CF90 / <d 0 94> <d 8 62> <u 25 90> / polkulizmy
+1CF91 / <d 0 94> <d 8 62> <d 33 48> <d 57 35> / statya nepostoyannaya
+1CF92 / <d 0 107> <d 8 75> <hk 23 90> / strela prostaya
+1CF93 / <d 0 107> <d 8 75> <hk 23 90> M 61 58 L 56 92 / strela mrachnotikhaya
+1CF94 / <d 0 107> <d 8 75> <hk 23 90> <sk 54 96> / strela kryzhevaya
+1CF95 / <d 0 107> <d 8 75> <hk 23 90> <d 47 94> / strela polupovodnaya
+1CF96 / <d 0 107> <d 8 75> <hk 23 90> <d 46 95> <d 64 79> / strela povodnaya
+1CF97 / <d 0 107> <d 8 75> <hk 23 90> <d 38 103> <d 56 88> <d 74 72> / strela nepostoyannaya
+1CF98 / <d 0 107> <d 8 75> <hk 23 90> <x 23 90> <d 46 98> <d 75 75> / strela klyuchepovodnaya
+1CF99 / <d 0 107> <d 8 75> <hk 23 90> <x 23 90> <d 35 108> <d 53 94> <d 75 75> / strela klyuchenepostoyannaya
+1CF9A / <d 0 107> <d 8 75> <hk 23 90> <t1 23 90> / strela tikhaya putnaya
+1CF9B / <d 0 107> <d 8 75> <hk 23 90> <tt 23 90> / strela dvoechelnaya
+1CF9C / <d 0 107> <d 8 75> <hk 23 90> <tt 23 90> <sk 54 96> / strela dvoechelnokryzhevaya
+1CF9D / <d 0 107> <d 8 75> <hk 23 90> <tt 23 90> <d 46 95> <d 64 79> / strela dvoechelnopovodnaya
+1CF9E / <d 0 107> <d 8 75> <hl 23 90> <tt 23 90> <x 47 71> / strela dvoechelnaya klyuchevaya
+1CF9F / <d 0 107> <d 8 75> <hl 23 90> <tt 23 90> <x 47 71> <d 46 95> <d 64 79> / strela dvoechelnopovodnaya klyuchevaya
+1CFA0 / <a 1 85> <hk 23 90> / strela gromnaya with single zapyataya
+1CFA1 / <a 1 95> <e 8 62> <e 27 84> <hk 32 60> / strela gromopovodnaya with single zapyataya
+1CFA2 / <a 1 91> <a 25 91> <hk 48 90> / strela gromnaya
+1CFA3 / <a 1 91> <a 25 91> <hk 48 90> <d 72 93> <d 90 77> / strela gromopovodnaya
+1CFA4 / <a 1 95> <a 25 95> <e 32 62> <e 51 84> <hk 56 60> / strela gromopovodnaya with double zapyataya
+1CFA5 / <a 1 91> <sk 24 90> <hk 48 90> / strela gromokryzhevaya
+1CFA6 / <a 1 91> <sk 24 90> <hk 48 90> <d 72 93> <d 90 77> / strela gromokryzhevaya povodnaya
+1CFA7 / <bl 0 90> <hk 18 90> / mechik
+1CFA8 / <bl 0 90> <hk 18 90> <d 42 93> <d 60 77> / mechik povodny
+1CFA9 / <bl 0 90> <hk 18 90> <x 18 90> / mechik klyuchevoy
+1CFAA / <bl 0 90> <hk 18 90> <x 18 90> <d 42 98> <d 71 75> / mechik klyuchepovodny
+1CFAB / <bl 0 90> <hk 18 90> <x 18 90> <d 30 108> <d 49 93> <d 71 75> / mechik klyuchenepostoyanny
+1CFAC / <bl 0 90> <bl 18 90> <hk 36 90> / strela tryasoglasnaya
+1CFAD / <bl 0 90> <bl 18 90> <hk 36 90> <d 60 93> <d 78 77> / strela tryasopovodnaya
+1CFAE / <bl 0 90> <bl 18 90> <hk 36 90> <sk 68 96> / strela tryasostrelnaya
+1CFAF / <ft 1 90> <hk 30 70> / osoka
+1CFB0 / <ft 1 90> <d 28 72> <d 46 62> <hk 64 52> / osoka svetlaya
+1CFB1 / <ft 1 90> <d 28 72> <d 46 62> <d 64 52> <hk 82 42> / osoka tresvetlaya
+1CFB2 / <ft 1 90> <d 28 72> <d 46 62> <hk 64 52> <st 64 52> / osoka kryukovaya svetlaya
+1CFB3 / <ft 1 90> <d 28 72> <d 46 62> <hk 64 52> <x 64 52> / osoka klyuchevaya svetlaya
+1CFB4 / <ft 1 90> <d 28 72> <d 46 62> <d 64 52> <hk 82 42> <x 82 42> / osoka klyuchevaya nepostoyannaya
+1CFB5 / <d 0 107> <d 8 75> <hk 30 90> <st 30 90> / strela kryukovaya
+1CFB6 / <d 0 107> <d 8 75> <hk 30 90> <st 30 90> <d 56 93> <d 74 77> / strela kryukovaya povodnaya
+1CFB7 / <a 1 87> <hk 25 90> <st 25 90> / strela kryukovaya gromnaya with single zapyataya
+1CFB8 / <a 1 95> <e 8 62> <e 27 84> <hk 34 58> <st 34 58> / strela kryukovaya gromopovodnaya with single zapyataya
+1CFB9 / <a 1 91> <a 25 91> <hk 49 90> <st 49 90> / strela kryukovaya gromnaya
+1CFBA / <a 1 91> <a 25 91> <hk 49 90> <st 49 90> <d 75 93> <d 93 77> / strela kryukovaya gromopovodnaya
+1CFBB / <a 1 95> <a 25 95> <e 32 62> <e 51 84> <hk 58 58> <st 58 58> / strela kryukovaya gromopovodnaya with double zapyataya
+1CFBC / <a 1 91> <sk 24 90> <hk 49 90> <st 49 90> / strela kryukovaya gromokryzhevaya
+1CFBD / <a 1 91> <sk 24 90> <hk 49 90> <st 49 90> <d 75 93> <d 93 77> / strela kryukovaya gromokryzhevaya povodnaya
+1CFBE / <bl 0 90> <bl 18 90> <hk 37 90> <st 37 90> / strela kryukovaya tryaska
+1CFBF / M 14 70 C -2 70 0 92 13 86 C 27 78 44 54 58 51 C 73 49 72 68 59 71 / kufisma
+1CFC0 / M 2 67 C 24 50 48 52 58 62 C 68 70 70 78 72 88 / oblako
+1CFC1 / M 20 24 C 34 46 34 72 20 96 C 6 72 6 46 20 24 Z M 0 72 C 1 64 4 60 9 58 M 31 62 C 37 60 40 54 41 46 / duda
+1CFC2 / M 10 26 L 1 92 M 33 28 L 25 94 M 8 40 L 31 54 M 4 66 L 28 80 / nemka
+1CFC3 / <hk 1 90> M 2 87 L 9 16 F 8 12 25 24 23 38 7 27 / pauk

@@ -1,0 +1,39 @@
+COPTICNUMBERS: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+The numbers are small letters written fast in one line. A stroke below a number makes it a thousand.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+102E0 | 𐋠 | 136 | 60 | thousands mark
+U+102E1 | 𐋡 | 104 | 69 | digit one
+U+102E2 | 𐋢 | 251 | 51 | digit two
+U+102E3 | 𐋣 | 246 | 85 | digit three
+U+102E4 | 𐋤 | 75 | 108 | digit four
+U+102E5 | 𐋥 | 70 | 96 | digit five
+U+102E6 | 𐋦 | 112 | 123 | digit six
+U+102E7 | 𐋧 | 51 | 107 | digit seven
+U+102E8 | 𐋨 | 53 | 127 | digit eight
+U+102E9 | 𐋩 | 61 | 127 | digit nine
+U+102EA | 𐋪 | 43 | 96 | number ten
+U+102EB | 𐋫 | 117 | 92 | number twenty
+U+102EC | 𐋬 | 81 | 100 | number thirty
+U+102ED | 𐋭 | 131 | 87 | number forty
+U+102EE | 𐋮 | 109 | 103 | number fifty
+U+102EF | 𐋯 | 110 | 83 | number sixty
+U+102F0 | 𐋰 | 81 | 87 | number seventy
+U+102F1 | 𐋱 | 110 | 128 | number eighty
+U+102F2 | 𐋲 | 138 | 117 | number ninety
+U+102F3 | 𐋳 | 128 | 90 | number one hundred
+U+102F4 | 𐋴 | 155 | 100 | number two hundred
+U+102F5 | 𐋵 | 118 | 80 | number three hundred
+U+102F6 | 𐋶 | 113 | 80 | number four hundred
+U+102F7 | 𐋷 | 108 | 105 | number five hundred
+U+102F8 | 𐋸 | 97 | 115 | number six hundred
+U+102F9 | 𐋹 | 88 | 116 | number seven hundred
+U+102FA | 𐋺 | 113 | 106 | number eight hundred
+U+102FB | 𐋻 | 94 | 108 | number nine hundred
