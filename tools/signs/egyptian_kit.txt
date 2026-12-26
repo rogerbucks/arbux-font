@@ -12,15 +12,15 @@
 # bald or shaven man, also a child, SHORT, 28 high
 :p_head_bald = M 0 0 C 0 -4 -4 -2 -8 -2 C -11 -2 -11 -6 -10 -8 L -13 -11 L -9 -17 C -9 -25 -3 -28 4 -28 S 13 -20 12 -8 10 0 D -1 -14 .7
 # man with a short wig and a straight beard, SHORT, 28 high
-:p_head_king = <p_head_man> M -7 -3 L -10 10
+:p_head_king = <p_head_man> M -4 -9 L -9 4
 # woman with long hair, LONG, 28 high
-:p_head_woman = M 0 0 C 0 -4 -4 -2 -8 -2 C -11 -2 -11 -6 -10 -8 L -13 -11 L -9 -17 C -9 -25 -3 -28 4 -28 S 18 -20 23 -4 23 10 L 23 22 L 10 22 L 10 -4 S 9 -10 6 -14 D -2 -12 .7
+:p_head_woman = M 0 0 C 2 -4 1 -9 -4 -9 L -8 -11 L -6 -19 C -4 -25 1 -28 6 -28 S 20 -22 22 -6 L 23 20 L 12 20 L 11 -4 C 10 -9 8 -10 9 -14 C 8 -19 2 -20 -5 -20 D -1 -14 .7
 # god with a long wig and a curved beard, LONG, 28 high
-:p_head_god = <p_head_woman> M -7 -3 C -7 6 -10 10 -16 10
+:p_head_god = <p_head_woman> M -4 -9 C -4 1 -9 5 -16 4
 # the same with less detail: use it when the figure is scaled below .82
 :p_head_woman_s = M 0 0 C 2 -4 1 -9 -4 -9 L -8 -11 L -6 -19 C -4 -25 1 -28 6 -28 S 20 -22 22 -6 L 22 22 L 11 22 L 11 -2 C 11 -8 7 -9 9 -13 C 8 -18 2 -19 -5 -20 D -1 -13 .7
 # the god with less detail: use it when the figure is scaled below .82
-:p_head_god_s = <p_head_woman_s> M -7 -2 C -8 6 -11 9 -17 8
+:p_head_god_s = <p_head_woman_s> M -4 -9 C -4 1 -9 5 -16 4
 # falcon, LONG, 28 high
 :p_head_falcon = M -6 -5 L -13 -10 L -24 -18 C -14 -26 -6 -28 4 -28 C 17 -28 20 -18 20 4 L 20 17 L 14 17 M -6 -5 C -8 2 -10 8 -11 17 L -4 17 M 6 -28 C 8 -15 3 -9 -6 -5 D -7 -21 .8
 # jackal, ears up, LONG, 29 high
@@ -72,9 +72,9 @@
 # the same for LONG heads. T = 30 31, front shoulder 31 42, back shoulder 53 47
 :p_body_dress_w = M 28 30 C 36 40 33 50 31 60 L 27 87 L 50 83 C 51 68 47 58 45 47 M 28 87 L 27 97 L 16 97 M 50 83 L 49 97 L 38 97
 # standing mummy or wrapped god (Ptah, Osiris), x 8 to 40. T = 22 31, front shoulder 23 42, back shoulder 39 42
-:p_body_mummy = M 22 31 C 17 44 22 60 21 82 C 21 88 14 90 8 97 L 40 97 M 32 31 C 39 34 40 46 40 58 L 40 97 
+:p_body_mummy = M 22 25 C 17 38 21 54 24 72 C 25 86 22 90 10 97 L 37 97 M 31 25 C 38 28 39 42 38 54 L 37 97
 # the same for LONG heads. T = 22 31, front shoulder 23 42, back shoulder 45 47
-:p_body_mummy_w = M 22 31 C 17 44 22 60 21 82 C 21 88 14 90 8 97 L 40 97 M 38 53 L 40 97 
+:p_body_mummy_w = M 22 25 C 17 38 21 54 24 72 C 25 86 22 90 10 97 L 37 97 M 38 37 C 40 56 38 74 37 97
 # person sitting on nothing (a chair or lap can be added), 64 wide; knee at 16 63, lap y 62, seat y 74. T = 46 31, front shoulder 47 42, back shoulder 63 42
 :p_body_sit = M 46 28 C 45 37 48 46 46 56 L 24 56 C 15 56 14 60 13 65 L 8 97 M 56 28 C 63 29.6 64 40.6 64 52 L 63 68 M 63 68 L 29 68 L 23 97 L 2 97
 # the same for LONG heads. T = 46 31, front shoulder 47 42, back shoulder 69 47
@@ -182,7 +182,7 @@
 
 # Whole figures, ready made, without arms
 # seated woman, knees up, wrapped. Top 41 3, knee 11 50
-:p_woman = <p_head_woman 37 31> <p_body_cloak_w>
+:p_woman = <p_head_woman 37 31> <p_body_cloak_f>
 # seated god, knees up, wrapped. Top 41 3, knee 11 50
 :p_god = <p_head_god 37 31> <p_body_cloak_w>
 # seated man with one knee up. Top 34 3
@@ -192,10 +192,21 @@
 # standing woman. Top 34 3
 :p_woman_stand = <p_head_woman 30 28 0.89 0.89>  <p_body_dress_w>
 # woman sitting with both knees down. Top 34 3
-:p_woman_lap = <p_head_woman 30 28 0.89 0.89>  <p_body_lap_w>
+:p_woman_lap = <p_head_woman 30 28 0.89 0.89>  <p_body_lap_f>
 # standing god. Top 34 3
 :p_god_stand = <p_head_god 30 28 0.89 0.89>  <p_body_stand_w>
 # wrapped god for ANIMAL heads (falcon, jackal, ram, cow), whose wig ends on a round shoulder. T = 37 31, knee at 10 58
 :p_body_cloak_a = M 31 81 C 32 60 28 40 41 40 C 53 40 51 54 51 62 C 51 76 50 84 48 92 L 60 97 M 31 81 C 25 72 17 58 10 58 C 2 58 5 68 8 74 C 13 84 12 90 9 93 L 2 97 L 60 97
 # god with a long wig hanging behind the back and a curved beard, for p_body_cloak_w
 :p_head_god_c = M 3 0 C -6 2 -11 -2 -11 -10 C -11 -22 -4 -28 5 -28 C 17 -28 23 -14 23 4 L 23 36 L 16 36 M -6 -20 C 4 -20 9 -16 9 -11 C 8 -7 3 -8 5 -5 C 13 -1 16 8 16 24 M -8 -3 C -9 4 -12 8 -18 8 D -3 -13 .7
+# man on one knee with the back foot on its toes, as soldiers and prisoners kneel
+:p_man_open = <p_head_man 30 28 0.89 0.89> <men2_legsout -16 0>
+:men2_4_o = <p_man_open>  <p_arm_raised 31 37>  <men2_arm_in 47 37>
+:men2_5_o = <p_man_open> M 31 37 C 24 44.2 10 42.4 -3 42.4 <men2_bow -4 42.4 1.1 1.1> M 34 60 L 72 21.8
+:men2_6_o = <p_man_open> M 31 37 C 24 44.2 10 42.4 -3 42.4 <men2_bow -4 42.4 1.1 1.1> M 38 56 L 62 16.4 M 38 56 L 70 21.8 M 38 56 L 77 28.8
+:men2_7_o = <p_man_open> M 31 37 C 24 44.2 10 42.4 -3 42.4 <men2_bow -4 42.4 1.1 1.1>  <men2_arrow 38 58 1 1.1 30>  <men2_arrow 38 58 1 1.1 52>
+:men2_8_o = <p_man_open> M 31 37 C 20 42.4 10 38.8 -2 35.4 M -3 12.8 L -3 73 M -9 64 L -3 73 L 3 64 M -10 11 L 4 11 M -10 20 L 4 20 <men2_bow 58 38.8 1 .9 42>
+:men2_104_o = <men2_h_red_king 30 28 0.89 0.89>  <men2_legsout -16 0> M 31 37 L 18 48 L 8 42.4 <men2_loafmat -4 42.4>
+# the same two for women, with a bust. Lap: T = 30 28. Cloak: T = 37 31
+:p_body_lap_f = M 30 28 C 33 38 25 42 25 48 C 25 53 33 53 33 60 L 32 69 M 46 46 C 49 60 53 80 55 96 M 32 69 L 9 85 C 3 90 5 97 11 96 L 50 74 M 11 96 L 62 97
+:p_body_cloak_f = M 37 31 C 40 41 32 44 31 50 C 31 55 38 55 37 62 L 31 76 C 25 70 18 55 11 55 C 4 55 5 64 7 70 C 10 81 9 89 4 97 L 60 97 M 53 53 C 54 74 54 88 60 97

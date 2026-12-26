@@ -116,8 +116,8 @@ All of these are **for review**:
 | Todhri, 2026-12-26 | 52 | matching: 0, 19, 0 (one font, a serif) | 𐗉 and 𐗤 are a stem and a ring with a dot above, which the matching test mixes up with the same letters without the dot. Only one design to compare with, and it has thick and thin strokes |
 | Medefaidrin, 2026-12-25 | 91, with 32 capital and small letters and 20 digits | matching: 0, 0, 0 (0, 0, 0) | Only one design to compare with, so ours follows its skeleton closely |
 | Tai Le, 2026-12-25 | 35 | matching: 0, 0, 0 (0, 0, 0) | None found |
-| Kayah Li, 2026-12-25 | 47, and the full stop | matching: 0, 0, 0 (0, 0, 0) | Check 4: tone signs under a letter with a tail pass the line. The tones only follow vowels, which have no tail. ExtraBold: ꤍ looks like ꤀ |
-| Rejang, 2026-12-25 | 37 | matching: 21, 21, 21 (42, 42, 42) | Check 4: in ExtraBold tiny text the signs at the upper left touch ꤶ, ꤸ, ꤽ and ꥁ. The two trusted fonts draw ꤽ differently; ours follows the newer one |
+| Kayah Li, 2026-12-25 | 47, and the full stop | matching: 0, 0, 0 (0, 0, 0) | Tone signs under a letter with a tail sit lower than the usual line. The tones only follow vowels, which have no tail |
+| Rejang, 2026-12-25 | 37 | matching: 21, 21, 21 (42, 42, 42) | The two trusted fonts draw ꤽ differently; ours follows the newer one |
 | Buginese, 2026-12-25 | 30 | matching: 0, 0, 0 (0, 0, 0) | None found |
 | Tagalog (Baybayin), 2026-12-25 | 23, and 2 punctuation marks | matching: 0, 0, 0 (95, 95, 95) | The two newest letters, ᜍ and ᜟ, are hard to compare: few fonts have them |
 | Hanunoo, 2026-12-25 | 21, and 2 punctuation marks | matching: 0, 0, 0 (0, 0, 0) | The sign that takes the vowel away stands after its letter; in print it reaches under it |
@@ -140,6 +140,9 @@ pieces ran together. What changed:
 - **Bassa Vah's tone marks** are thinner, as in print, so they no longer touch their vowel.
 - **Description files** of ten scripts were wrong where the published font misleads: it fills in a loop, or shows a dotted circle. `CORRECTIONS` in each module gives the reason.
 - **Check 3** cut off the tops of tall letters in six scripts. They get more room (`pad`), which also tells 𖭽 from 𖮋 and 𑵧 from 𑵨.
+- **Kayah Li** ꤍ ꤑ ꤕ ꤞ ꤢ open wider in ExtraBold. They looked like the digit ꤀.
+- **Smooth ends between Regular and ExtraBold.** An end that is pulled back may turn at most 20 degrees (`FACE` in `tools/alphabet.py`). More left a rough end at SemiBold.
+  The zoom check looks only at the main weights, so look at weight 600 too.
 
 Only Yezidi's reading test is still on the list of known misses. When a check passes, look as well: pulling back an end that stands on another stroke breaks the
 letter, and the count of rings can still be right.
@@ -317,8 +320,7 @@ no-vowel sign in a way of their own, and 13 pairs of letters join. 107 KB. Check
 - **Reading:** Regular misreads 7.2, 3.3 and 3.8 letters per 1,000 at 12, 16 and 40px. Four trusted fonts have 19.0, 2.6 and 7.3 in the middle.
   16px is above the middle but inside the limit of 5.6. One of the four is an old font (lklug) that the recogniser reads badly.
 - **Shape:** 4 of 59 letters stand out. The trusted fonts have 6 to 17.
-- **Description:** `docs/scripts/sinhala.txt` covers 691 letters, letters with signs and joined forms. **Not all match.** At Regular one old number (fifty)
-  differs; at the smallest size four old numbers; at ExtraBold seven old numbers and the small loop of ඹ, which closes.
+- **Description:** `docs/scripts/sinhala.txt` covers 691 letters, letters with signs and joined forms. All match, since the bold round of 2026-12-26.
 - **What helped most:** measuring where the sign i sits on each letter in the trusted fonts (misreads 50 to 15 per 1,000), a joined ra as wide as its letter (15 to 7),
   and a u sign that starts at the end of the foot line of ල and ද.
 - **Weak spots:** bold is dense: ExtraBold misreads 31 per 1,000 at 16px (හ as ඟ, ග as ඟ, a dropped i or no-vowel sign). Light misreads 11 at 40px. The old numbers

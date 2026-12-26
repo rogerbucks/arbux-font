@@ -143,7 +143,7 @@
 13264 / <build_shrine 0 0>W .8 M 27 47 C 28 34 54 34 55 47 C 55 60 49 67 41 71 C 33 67 27 60 27 47 M 27 46 C 20 40 16 42 17 47 C 18 53 23 54 28 54 M 55 46 C 62 40 66 42 65 47 C 64 53 59 54 54 54 D 35 49 .8 D 47 49 .8 M 37 60 L 45 60 M 41 71 L 41 82 / a face with cow ears and a beard inside a shrine
 13F9D / <build_uraeus 10 20>M 10 20 L 17 18<build_shrine 13 0> / a shrine with a cobra at the front of its sloping roof
 13F9E / <build_uraeus 10 20>M 10 20 L 17 18<build_shrine 13 0>M 21 31 L 9 31 9 88 20 88M 9 88 L 3 97 16 97 / a shrine with a cobra and a narrow front porch
-13F9F / W .7<build_shrine 0 0 0.86 1><p_head_bald 43 52.4 .52 .52> <p_body_mummy 31.6 36.2 .52 .52> <p_sceptre_long 23 87 .6 .56>M 43 59 L 23 61 M 44 67 L 23 69 / a mummy-shaped god holding a sceptre inside a shrine
+13F9F / W .7<build_shrine 0 1.04 0.86 1><p_head_bald 43 49.29 0.416 0.416> <p_body_mummy 31.6 36.2 .52 .52> <p_sceptre_long 23 86.64 .6 .56>M 43 59 L 23 61 M 44 67 L 23 69 / a mummy-shaped god holding a sceptre inside a shrine
 13FA0 / M 3 12 C 26 12 28 3 41 3 C 56 3 58 12 79 12 L 76 22 L 5 22 Z M 5 22 L 17 22 C 15 26 14 28 14 33 L 8 33 C 8 28 7 26 5 22 M 11 33 L 11 97 M 26 97 L 26 33 L 64 33 L 64 97 M 3 97 L 79 97 / a shrine with a wavy roof and one column in front
 13FA1 / M 35 23 C 34 18 32 15 27 14 L 79 14 C 74 15 72 18 71 23 ZM 35 23 L 32 88 M 71 23 L 74 88M 9 88 L 75 88 80 97 3 97 ZM 18 88 L 18 3 79 3M 37 3 L 37 14 M 48 3 L 48 14 M 59 3 L 59 14 M 70 3 L 70 14 / a shrine front with a pole and a rail joined by strokes
 13FA2 / M 35 23 C 34 18 32 15 27 14 L 77 14 C 72 15 70 18 69 23 ZM 35 23 L 32 88 M 69 23 L 72 88M 9 88 L 73 88 78 97 3 97 ZM 18 88 L 18 3 77 3M 37 3 L 37 14 M 67 3 L 67 14 / a shrine front with a pole and a rail on two strokes

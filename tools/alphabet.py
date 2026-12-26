@@ -27,7 +27,7 @@ A number can carry its change in bold: .5+2 is 0.5, and 0.5 + 0.002 per unit of 
 stroke that bold adds. T .5 at the start: a sign that reaches half a capital's height under or over the letter before it (a second number: over the letter after it).
 A x y x y anywhere: signs above sit on the first point and signs below under the second (the last A counts), not over and under the middle of the letter. I .15 after G: the letter leans, .15 to the right at its top.
 """
-import cmath, copy, re
+import cmath, copy, math, re
 import numpy as np
 import skia
 from glyphs import G
@@ -101,6 +101,9 @@ def smooth(pts, first=None, last=None):
     return out
 
 
+FACE = 20        # degrees, see aim() in shorten()
+
+
 def shorten(path, late, early):
     """The same path, starting `late` units further on and ending `early` units sooner. Only its first and last piece change, so every weight keeps the same pieces."""
     part = lambda a, b, t: tuple(p + (q - p) * t for p, q in zip(a, b)); rows = [(v, [(q.x(), q.y()) for q in pts]) for v, pts in path]; out = skia.Path()
@@ -113,11 +116,17 @@ def shorten(path, late, early):
 
     def at(p, far):                                        # where on the piece its length reaches `far`, at most 0.8 of the way
         q = [split(p, i / 100)[0][-1] for i in range(101)]; run = np.cumsum([0] + [abs(complex(*b) - complex(*a)) for a, b in zip(q, q[1:])]); return min(0.8, float(np.interp(far, run, np.linspace(0, 1, 101))))
+
+    def aim(p, was):                                       # the end p[-1] may face at most FACE degrees away from where it faced before the cut: more leaves a rough end between Regular and ExtraBold
+        ang = lambda a, b: math.atan2(b[1] - a[1], b[0] - a[0]); now = ang(p[-2], p[-1]); off = math.remainder(now - ang(*was), 2 * math.pi)
+        if len(p) == 4 and abs(off) > math.radians(FACE):
+            d = now - off + math.copysign(math.radians(FACE), off); far = math.dist(p[-2], p[-1]); p = [*p[:2], (p[3][0] - far * math.cos(d), p[3][1] - far * math.sin(d)), p[3]]
+        return p
     draws = [i for i, (v, _) in enumerate(rows) if v in (skia.Path.kLine_Verb, skia.Path.kQuad_Verb, skia.Path.kCubic_Verb)]
     if late > 0:
-        i = draws[0]; rows[i] = (rows[i][0], split(rows[i][1], at(rows[i][1], late))[1]); rows[0] = (rows[0][0], [rows[i][1][0]])
+        i = draws[0]; q = rows[i][1]; rows[i] = (rows[i][0], aim(split(q, at(q, late))[1][::-1], (q[1], q[0]))[::-1]); rows[0] = (rows[0][0], [rows[i][1][0]])
     if early > 0:
-        i = draws[-1]; rows[i] = (rows[i][0], split(rows[i][1][::-1], at(rows[i][1][::-1], early))[1][::-1])
+        i = draws[-1]; q = rows[i][1]; rows[i] = (rows[i][0], aim(split(q[::-1], at(q[::-1], early))[1][::-1], (q[-2], q[-1])))
     for v, q in rows:
         if v == skia.Path.kMove_Verb: out.moveTo(*q[0])
         elif v == skia.Path.kLine_Verb: out.lineTo(*q[1])

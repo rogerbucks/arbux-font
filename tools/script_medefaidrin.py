@@ -30,7 +30,7 @@ CAPITALS, CAP_NOTES = table("""
 16E56 / G M .50 .91 S .30 .98 .17 .80 .12 .49 .04 .25 S .35 .25 .59 .43 S .55 .05 .41 -.25 .04 -.26 / a tall stroke that hooks right at the top and ends in a bar, and from the bar a stroke that turns left below the line
 16E57 / G M .01 .22 S .13 .06 .42 .06 .75 .31 .69 .74 .42 .93 .20 .94 L .14 .60 L .46 .42 M .18 .81 L .49 .65 / a big round stroke like Latin D open at the left, with two short slanting strokes inside at the upper left
 16E58 / G M .45 .31 L .45 .06 L .06 .06 L .06 .91 S .63 1.00 1.09 .85 1.20 .45 .98 .06 .79 .11 .73 .30 M .58 1.17 L .58 .57 / a square U at the left and a big round stroke at the right that curls in at the foot, under one roof with a short upright through it
-16E59 / G M .48 .73 L .36 .06 S .25 .58 .05 .88 S .18 .81 .48 .93 .80 .93 1.04 .67 .93 .36 .68 .31 .58 .49 b 0+1 e 0+2 / like Latin P: a narrow wedge at the left and a bowl that curls in at the right
+16E59 / G M .48 .73 L .36 .06 S .25 .58 .05 .88 S .18 .81 .48 .93 .80 .93 1.04 .67 .93 .36 .68 .31 .57 .44 b 0+1 e 0+1.1 / like Latin P: a narrow wedge at the left and a bowl that curls in at the right
 16E5A / G W 0.45 M .51 .67 S .46 .91 .26 .94 .06 .78 .13 .45 .42 .06 L .55 .39 L .68 .06 S .97 .45 .98 .78 .75 .94 .56 .85 .51 .67 b 0+1 M .41 .53 L .66 .53 e 0.06+3 / a heart with a dip at the top, an open wedge at its foot and a short bar inside
 16E5B / G M .08 .62 S .12 .89 .36 .94 .68 .78 .72 .49 .58 .16 .29 .06 .06 .29 / like Latin C facing left
 16E5C / G M .64 .71 S .58 .93 .34 .94 .07 .82 .07 .58 .28 .36 .37 .06 L .40 .45 L .81 .45 S .69 .29 .72 .11 .89 .06 / a round hook that ends in a point on the line, a bar from it to the right, and a short stem that turns right at the foot
