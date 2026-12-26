@@ -1,0 +1,40 @@
+GOTHIC: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Gothic letters are as tall as capitals and look like Greek and Latin ones. Some have a stem that rises above the others or goes below the line.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10330 | 𐌰 | letter | none | normal | yes | 1 | a long slanting stroke with a leg at the left that goes below the line
+U+10331 | 𐌱 | letter | none | normal | no | 1 | like Latin B whose top is open
+U+10332 | 𐌲 | letter | none | normal | no | 1 | like the Greek capital gamma
+U+10333 | 𐌳 | letter | none | normal | no | 1 | a bowl open at the upper left, with a long slanting stroke at its right
+U+10334 | 𐌴 | letter | none | normal | no | 1 | like the round Greek epsilon
+U+10335 | 𐌵 | letter | none | normal | no | 1 | like Latin U with a stem at the right
+U+10336 | 𐌶 | letter | none | normal | no | 1 | like Latin Z
+U+10337 | 𐌷 | letter | none | tall | no | 1 | like Latin h with a wide arch
+U+10338 | 𐌸 | letter | none | tall | yes | 1 | like the Greek capital psi, with a long stem
+U+10339 | 𐌹 | letter | none | normal | no | 1 | a plain stem
+U+1033A | 𐌺 | letter | none | normal | no | 1 | like Latin K whose upper arm is curved
+U+1033B | 𐌻 | letter | none | normal | no | 1 | like the Greek small lambda
+U+1033C | 𐌼 | letter | none | normal | no | 1 | like Latin M whose middle is a round cup
+U+1033D | 𐌽 | letter | none | normal | no | 1 | like Latin N
+U+1033E | 𐌾 | letter | none | normal | yes | 1 | like Latin G with a tail below the line
+U+1033F | 𐌿 | letter | none | normal | no | 1 | like Latin n: a stem and a wide arch
+U+10340 | 𐍀 | letter | none | normal | no | 1 | like the Greek capital pi
+U+10341 | 𐍁 | letter | none | normal | yes | 1 | like Latin u with a long right stem that goes below the line
+U+10342 | 𐍂 | letter | none | normal | yes | 1 | like Latin R whose top is open, with a stem that goes below the line
+U+10343 | 𐍃 | letter | none | normal | no | 1 | like Latin S
+U+10344 | 𐍄 | letter | none | normal | no | 1 | like Latin T
+U+10345 | 𐍅 | letter | none | normal | yes | 1 | like Latin Y with a stem that goes below the line
+U+10346 | 𐍆 | letter | none | tall | yes | 1 | like Latin F with a long stem
+U+10347 | 𐍇 | letter | none | normal | no | 1 | like Latin X
+U+10348 | 𐍈 | letter | middle middle | normal | no | 2 | a ring with a dot inside
+U+10349 | 𐍉 | letter | middle/top middle | normal | yes | 1 | a bow like a ribbon with a flat top, whose legs cross
+U+1034A | 𐍊 | letter | none | normal | yes | 1 | an arrow that points up, with a long stem, the number nine hundred

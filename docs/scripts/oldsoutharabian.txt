@@ -1,0 +1,45 @@
+OLDSOUTHARABIAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Old South Arabian letters are narrow and even, made of stems, boxes and small rings, as tall as capitals, written from right to left. The Ethiopic script grew out of this one. The last three signs are for numbers.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10A60 | 𐩠 | letter | none | normal | no | 1 | a round cup on a stem
+U+10A61 | 𐩡 | letter | none | normal | no | 1 | a stem whose top falls away to the left
+U+10A62 | 𐩢 | letter | none | normal | no | 1 | a round cup on a stem that goes up through it
+U+10A63 | 𐩣 | letter | middle/top middle/right, bottom/middle middle/right | normal | no | 1 | a stem with two triangles at its left, one above the other
+U+10A64 | 𐩤 | letter | middle middle | normal | no | 1 | a small ring with a stem above and below it
+U+10A65 | 𐩥 | letter | middle left/middle, middle middle/right | normal | no | 1 | a ring with an upright bar inside
+U+10A66 | 𐩦 | letter | none | normal | no | 1 | a zigzag of four strokes, like the digit 3 with sharp corners
+U+10A67 | 𐩧 | letter | none | normal | no | 1 | a bow like a closing bracket
+U+10A68 | 𐩨 | letter | none | normal | no | 1 | a narrow gate
+U+10A69 | 𐩩 | letter | none | normal | no | 1 | a narrow letter X
+U+10A6A | 𐩪 | letter | none | normal | no | 1 | a narrow gate with a stem on its roof
+U+10A6B | 𐩫 | letter | none | normal | no | 1 | a narrow gate with a stem that leans to the right from its left corner
+U+10A6C | 𐩬 | letter | none | normal | no | 1 | a stem with a step to the right in its middle
+U+10A6D | 𐩭 | letter | none | normal | no | 1 | a round cup on a stem that steps to the right
+U+10A6E | 𐩮 | letter | top middle | normal | no | 1 | a small ring on a stem that stands in an arch
+U+10A6F | 𐩯 | letter | middle middle | normal | no | 1 | two strokes that cross twice, with a diamond in the middle
+U+10A70 | 𐩰 | letter | middle middle | normal | no | 1 | a tall diamond
+U+10A71 | 𐩱 | letter | none | normal | no | 1 | a narrow gate with a stepped stem on its roof
+U+10A72 | 𐩲 | letter | middle middle | normal | no | 1 | a small ring in the middle of the height
+U+10A73 | 𐩳 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a tall box with a bar across its middle
+U+10A74 | 𐩴 | letter | none | normal | no | 1 | like the digit 7 with an upright stem
+U+10A75 | 𐩵 | letter | middle middle | normal | no | 1 | a stem with a triangle at its left whose point touches it
+U+10A76 | 𐩶 | letter | none | normal | no | 1 | a narrow gate with an arm that falls from its left corner
+U+10A77 | 𐩷 | letter | middle left/middle, middle middle/right | normal | no | 1 | a tall box with an upright stroke in its middle
+U+10A78 | 𐩸 | letter | top middle, bottom middle | normal | no | 1 | two tall triangles that meet at their points, like an hourglass
+U+10A79 | 𐩹 | letter | middle middle | normal | no | 1 | a ladder with two steps
+U+10A7A | 𐩺 | letter | top middle | normal | no | 1 | a small ring on a stem
+U+10A7B | 𐩻 | letter | top middle, bottom middle | normal | no | 1 | two small rings joined by a stem
+U+10A7C | 𐩼 | letter | top left/middle | normal | no | 1 | a small ring on a stem, with a second leg that leaves it at the right
+U+10A7D | 𐩽 | letter | none | normal | no | 1 | a plain stem, the number one
+U+10A7E | 𐩾 | letter | middle/top middle/right | normal | no | 1 | a stem with a triangle at the left of its top, the number fifty
+U+10A7F | 𐩿 | letter | top middle, middle/top middle, bottom/middle middle, bottom middle | normal | no | 1 | a tall ladder of four rooms, the sign on both sides of a number

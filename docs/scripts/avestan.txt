@@ -1,0 +1,74 @@
+AVESTAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Avestan runs from right to left. Its letters are flowing strokes of cups and loops. Many have long wavy tails below the line and some rise high.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10B00 | 𐬀 | letter | none | normal | no | 1 | a bar that turns up into a stem, joined to a cup
+U+10B01 | 𐬁 | letter | none | normal | no | 1 | a bar that turns up into a stem, joined to two cups
+U+10B02 | 𐬂 | letter | none | normal | yes | 1 | like the Greek small epsilon, whose middle bar runs on into a stem and a cup
+U+10B03 | 𐬃 | letter | none | normal | yes | 1 | like the Greek small epsilon, whose middle bar runs on into a stem and two cups
+U+10B04 | 𐬄 | letter | none | normal | yes | 1 | a bow open at the left beside a stem whose top runs right into a wave
+U+10B05 | 𐬅 | letter | none | normal | yes | 1 | a stem with a cup at its right, crossed near its foot by a long bar with a hook at the left
+U+10B06 | 𐬆 | letter | none | normal | yes | 1 | like the Greek small epsilon
+U+10B07 | 𐬇 | letter | none | normal | yes | 1 | like the Greek small epsilon with a short stem below
+U+10B08 | 𐬈 | letter | none | normal | yes | 1 | a stem and a deep bowl, joined by a small cup at the top
+U+10B09 | 𐬉 | letter | none | normal | yes | 1 | a stem and a bowl joined by a small cup, with a wavy tail that runs to the right below
+U+10B0A | 𐬊 | letter | none | normal | no | 1 | a long wavy stroke that falls to the right and turns back into a bar at the foot
+U+10B0B | 𐬋 | letter | none | normal | yes | 1 | a long wavy stroke that turns back into a bar, with a short stem below
+U+10B0C | 𐬌 | letter | none | normal | no | 1 | a small stem whose foot turns to the left
+U+10B0D | 𐬍 | letter | none | normal | yes | 1 | a small stem whose foot turns to the left, with a short stem below
+U+10B0E | 𐬎 | letter | none | normal | yes | 1 | a bow open at the left
+U+10B0F | 𐬏 | letter | none | normal | yes | 1 | a wide hook that comes back to the left, with a short stem below
+U+10B10 | 𐬐 | letter | middle/top middle | normal | yes | 1 | like a tall digit 9 that goes below the line
+U+10B11 | 𐬑 | letter | none | tall | yes | 1 | a round bowl with a tall wavy left side, and a small cup at its right
+U+10B12 | 𐬒 | letter | none | normal | yes | 1 | like Latin w with a wavy tail that runs to the right below
+U+10B13 | 𐬓 | letter | none | normal | yes | 1 | like Latin w on a long left stem
+U+10B14 | 𐬔 | letter | none | normal | yes | 1 | a long bow whose top runs right into a wave
+U+10B15 | 𐬕 | letter | none | normal | yes | 1 | a hooked stroke on a bar whose right end turns up into a tall stem
+U+10B16 | 𐬖 | letter | middle/top left/middle | normal | yes | 1 | a loop at the top that winds down into a wave to the right
+U+10B17 | 𐬗 | letter | none | normal | yes | 1 | like the Greek small mu
+U+10B18 | 𐬘 | letter | none | normal | yes | 1 | like the Greek small mu with a long wavy tail to the right
+U+10B19 | 𐬙 | letter | middle/top middle/right | normal | no | 1 | a flat loop at the right that runs into a bow at the left, like a small fish
+U+10B1A | 𐬚 | letter | none | tall | yes | 1 | a round bowl with a tall wavy left side
+U+10B1B | 𐬛 | letter | middle/top right | normal | yes | 1 | like the digit 9 with a long bar to the left below the line
+U+10B1C | 𐬜 | letter | none | tall | yes | 1 | a tall hook that winds down into a wave to the right
+U+10B1D | 𐬝 | letter | middle/top middle/right | normal | yes | 1 | a flat loop at the right like a small fish, with a long wavy tail below
+U+10B1E | 𐬞 | letter | middle/top left/middle | normal | yes | 1 | like Latin e whose foot swings round into a stem at the right
+U+10B1F | 𐬟 | letter | middle/top left/middle | tall | yes | 1 | like Latin e whose foot swings round into a tall hook over the letter
+U+10B20 | 𐬠 | letter | none | normal | yes | 1 | a wavy stem that turns into a long bar to the left below the line
+U+10B21 | 𐬡 | letter | middle/top left | tall | yes | 1 | like Latin e joined to two cups, the last one with a tall wavy end
+U+10B22 | 𐬢 | letter | none | normal | yes | 1 | like the digit 3
+U+10B23 | 𐬣 | letter | none | normal | yes | 1 | a bar that turns up into the left side of a deep bowl with a wavy right side
+U+10B24 | 𐬤 | letter | none | normal | yes | 1 | like the digit 3 with a short stem below
+U+10B25 | 𐬥 | letter | none | normal | yes | 1 | a plain stem
+U+10B26 | 𐬦 | letter | none | tall | yes | 1 | a very tall wavy stem
+U+10B27 | 𐬧 | letter | none | normal | yes | 1 | a stem with two cups at its right, crossed near its foot by a long bar with a hook at the left
+U+10B28 | 𐬨 | letter | middle/top middle | tall | no | 1 | like the digit 6, whose ring ends in a bar to the left
+U+10B29 | 𐬩 | letter | middle/top middle | tall | yes | 1 | like the digit 6, whose ring ends in a bar to the left, with a small hook below
+U+10B2A | 𐬪 | letter | none | normal | yes | 1 | like a wide Latin C with a small hook at its left
+U+10B2B | 𐬫 | letter | none | normal | yes | 1 | a leaning stem, two small cups and a deep bowl, joined at the top
+U+10B2C | 𐬬 | letter | none | tall | yes | 1 | a round bowl with a tall left side, on a short stem
+U+10B2D | 𐬭 | letter | none | tall | no | 1 | a tall stem with a hook at its upper left
+U+10B2E | 𐬮 | letter | top middle/right | tall | yes | 1 | a very tall stem hooked to the left at both ends, with a ring at its right
+U+10B2F | 𐬯 | letter | none | normal | yes | 1 | a hooked stroke on a bar whose right end turns up into a bow
+U+10B30 | 𐬰 | letter | none | tall | yes | 1 | a very tall wavy stem that leans to the right
+U+10B31 | 𐬱 | letter | none | normal | yes | 1 | a small bar with a stem, a small cup and a deep bowl, joined at the top
+U+10B32 | 𐬲 | letter | middle/top left | normal | yes | 1 | like Latin e joined to two deep cups
+U+10B33 | 𐬳 | letter | middle/top left | normal | yes | 1 | like the digit 9 joined to a small cup and a deep bowl
+U+10B34 | 𐬴 | letter | none | normal | yes | 1 | two small cups and a deep bowl on a stem that runs into a long bar below, with a short bar inside
+U+10B35 | 𐬵 | letter | middle/top left | normal | yes | 1 | like Latin e joined to a deep cup and a small one
+U+10B39 | 𐬹 | letter | top middle | normal | no | 1 | a small ring at the top, the sign for a shortened word
+U+10B3A | 𐬺 | letter | none | normal | no | 3 | three small dots: two above and one below
+U+10B3B | 𐬻 | letter | none | normal/tall | yes/no | 3 | three dots: two above and one below
+U+10B3C | 𐬼 | letter | none | tall | yes | 3 | three large dots: two above and one below
+U+10B3D | 𐬽 | letter | none | tall | yes | 3 | three large dots: one above and two below
+U+10B3E | 𐬾 | letter | over left, over right, bottom/under middle | tall | yes | 3 | three rings: two above and one below
+U+10B3F | 𐬿 | letter | over middle, bottom/under left, bottom/under right | tall | yes | 3 | three rings: one above and two below

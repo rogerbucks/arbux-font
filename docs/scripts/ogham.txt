@@ -1,0 +1,42 @@
+OGHAM: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Ogham letters are one to five strokes on a line that runs through the whole text at half height. Strokes go below the line, above it or across it, and short ones for vowels just cross it.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1680 |   | letter | none | normal | no | 1 | the space between words: a plain piece of the line
+U+1681 | ᚁ | letter | none | normal | yes | 1 | one stroke below the line
+U+1682 | ᚂ | letter | none | normal | yes | 1 | two strokes below the line
+U+1683 | ᚃ | letter | none | normal | yes | 1 | three strokes below the line
+U+1684 | ᚄ | letter | none | normal | yes | 1 | four strokes below the line
+U+1685 | ᚅ | letter | none | normal | yes | 1 | five strokes below the line
+U+1686 | ᚆ | letter | none | normal | no | 1 | one stroke above the line
+U+1687 | ᚇ | letter | none | normal | no | 1 | two strokes above the line
+U+1688 | ᚈ | letter | none | normal | no | 1 | three strokes above the line
+U+1689 | ᚉ | letter | none | normal | no | 1 | four strokes above the line
+U+168A | ᚊ | letter | none | normal | no | 1 | five strokes above the line
+U+168B | ᚋ | letter | none | normal | yes | 1 | one stroke that slants across the line
+U+168C | ᚌ | letter | none | normal | yes | 1 | two strokes that slant across the line
+U+168D | ᚍ | letter | none | normal | yes | 1 | three strokes that slant across the line
+U+168E | ᚎ | letter | none | normal | yes | 1 | four strokes that slant across the line
+U+168F | ᚏ | letter | none | normal | yes | 1 | five strokes that slant across the line
+U+1690 | ᚐ | letter | none | normal | no | 1 | one short stroke across the line
+U+1691 | ᚑ | letter | none | normal | no | 1 | two short strokes across the line
+U+1692 | ᚒ | letter | none | normal | no | 1 | three short strokes across the line
+U+1693 | ᚓ | letter | none | normal | no | 1 | four short strokes across the line
+U+1694 | ᚔ | letter | none | normal | no | 1 | five short strokes across the line
+U+1695 | ᚕ | letter | none | normal | yes | 1 | a cross like Latin X on the line
+U+1696 | ᚖ | letter | middle/top middle, bottom/middle middle | normal | yes | 1 | a diamond on the line
+U+1697 | ᚗ | letter | none | normal | yes | 1 | a square spiral below the line
+U+1698 | ᚘ | letter | bottom/middle left/middle, bottom/middle middle, bottom/middle middle/right, bottom middle | normal | yes | 1 | a lattice of two crosses below the line
+U+1699 | ᚙ | letter | over left/middle, over middle, over middle/right, top/over left/middle, top/over middle, top/over middle/right, middle/top left/middle, middle/top middle, middle/top middle/right, middle left/middle, middle middle, middle middle/right | tall | no | 1 | a grid of four stems and four bars above the line
+U+169A | ᚚ | letter | none | normal | no | 2 | a bar under the line, apart from it
+U+169B | ᚛ | letter | none | normal | yes | 1 | the feather that opens a text: an angle that points right, where the line starts
+U+169C | ᚜ | letter | none | normal | yes | 1 | the feather that closes a text: an angle that points left, where the line ends

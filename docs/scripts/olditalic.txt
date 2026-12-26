@@ -1,0 +1,52 @@
+OLDITALIC: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Old Italic letters are the parents of the Latin alphabet: straight strokes, pointed bowls and rings, as tall as capitals. In old texts the lines often run from right to left and the letters are turned round; Unicode gives the left-to-right shapes. The last four before the newest letters are numbers.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10300 | 𐌀 | letter | middle/top left/middle | normal | no | 1 | like Latin A with a straight stem at the left, a bowed right side and a slanting bar that rises from the foot
+U+10301 | 𐌁 | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | like Latin B with pointed bowls
+U+10302 | 𐌂 | letter | none | normal | no | 1 | like Latin C
+U+10303 | 𐌃 | letter | middle left/middle | normal | no | 1 | like Latin D with a pointed bowl
+U+10304 | 𐌄 | letter | none | normal | no | 1 | like Latin E whose bars slope down to the right
+U+10305 | 𐌅 | letter | none | normal | no | 1 | like Latin F whose bars slope down to the right
+U+10306 | 𐌆 | letter | none | normal | no | 1 | a stem crossed by two bars that slope down to the right
+U+10307 | 𐌇 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a square with a bar across its middle
+U+10308 | 𐌈 | letter | middle/top middle, middle middle/right, middle left, bottom/middle middle | normal | no | 1 | a ring with a cross like Latin X inside
+U+10309 | 𐌉 | letter | none | normal | no | 1 | a plain stem
+U+1030A | 𐌊 | letter | none | normal | no | 1 | like Latin K
+U+1030B | 𐌋 | letter | none | normal | no | 1 | like Latin L whose foot rises to the right
+U+1030C | 𐌌 | letter | none | normal | no | 1 | like Latin M that stands on a long left leg
+U+1030D | 𐌍 | letter | none | normal | no | 1 | like Latin N that stands on a long left leg
+U+1030E | 𐌎 | letter | middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a square with a cross inside, like a window
+U+1030F | 𐌏 | letter | middle middle | normal | no | 1 | a ring
+U+10310 | 𐌐 | letter | none | normal | no | 1 | a gate whose right leg is short
+U+10311 | 𐌑 | letter | none | normal | no | 1 | like Latin M
+U+10312 | 𐌒 | letter | middle/top middle | normal | yes/no | 1 | a ring on a short stem
+U+10313 | 𐌓 | letter | middle/top middle | normal | no | 1 | like Latin P with a long pointed bowl
+U+10314 | 𐌔 | letter | none | normal | no | 1 | like Latin S
+U+10315 | 𐌕 | letter | none | normal | no | 1 | a stem crossed by a bar that rises to the right
+U+10316 | 𐌖 | letter | none | normal | no | 1 | like Latin V
+U+10317 | 𐌗 | letter | none | normal | no | 1 | like Latin X
+U+10318 | 𐌘 | letter | middle/top left/middle, middle/top middle/right | normal | yes/no | 1 | a ring with a stem through it that goes on below
+U+10319 | 𐌙 | letter | none | normal | no | 1 | a stem with two arms that rise from its middle
+U+1031A | 𐌚 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | like the digit 8
+U+1031B | 𐌛 | letter | middle/top middle | normal | no | 1 | like Latin P with a pointed bowl
+U+1031C | 𐌜 | letter | bottom/middle middle | normal | no | 1 | a stem with a pointed bowl at its foot, like Latin b
+U+1031D | 𐌝 | letter | none | normal | no | 1 | a stem with a short bar at its left
+U+1031E | 𐌞 | letter | none | normal | no | 2 | like Latin V with a dot inside its top
+U+1031F | 𐌟 | letter | none | normal | no | 1 | a stem with a cross like Latin X over it
+U+10320 | 𐌠 | letter | none | normal | no | 1 | a plain stem, the number one
+U+10321 | 𐌡 | letter | none | normal | no | 1 | like Latin V turned over, the number five
+U+10322 | 𐌢 | letter | none | normal | no | 1 | like Latin X, the number ten
+U+10323 | 𐌣 | letter | none | normal | no | 1 | an arrow that points up, the number fifty
+U+1032D | 𐌭 | letter | none | normal | no | 1 | an angle that points left, like Latin K without its stem
+U+1032E | 𐌮 | letter | none | normal | no | 1 | an arrow that points up, with long arms
+U+1032F | 𐌯 | letter | top left/middle, middle left/middle, bottom left/middle | normal | no | 1 | like Latin B with three bowls

@@ -1,0 +1,44 @@
+ARAMAIC: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Imperial Aramaic letters are bowed pen strokes, open at the top, about as tall as capitals, written from right to left. Several have a tail below the line. The last nine signs are a section sign and numbers.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10840 | 𐡀 | letter | none | normal | no | 1 | like Latin N with bowed sides, the left one short
+U+10841 | 𐡁 | letter | none | normal | no | 1 | a cup whose right side runs down in a wide curve to the left, with a long foot
+U+10842 | 𐡂 | letter | none | normal | no | 1 | two bowed legs that meet in a point at the top
+U+10843 | 𐡃 | letter | none | normal | no | 1 | a cup whose right side is a long stem, like the digit 4 with a round corner
+U+10844 | 𐡄 | letter | none | normal | no | 1 | a slanting roof on two bowed legs, the left one shorter
+U+10845 | 𐡅 | letter | none | normal | no | 1 | like the digit 7 with a round shoulder
+U+10846 | 𐡆 | letter | none | normal | no | 1 | a plain stem, a little bowed
+U+10847 | 𐡇 | letter | none | normal | no | 1 | two bowed legs under a hollow roof
+U+10848 | 𐡈 | letter | none | normal | no | 1 | a tall bowl, open at the top, whose right side turns inward
+U+10849 | 𐡉 | letter | none | normal | no | 1 | a small roof at the top
+U+1084A | 𐡊 | letter | none | normal | yes | 1 | a cup whose right side runs down below the line and turns to the left
+U+1084B | 𐡋 | letter | none | normal | yes/no | 1 | a tall leaning stem with a wide foot whose right end turns down
+U+1084C | 𐡌 | letter | none | normal/tall | yes | 1 | a bar with a leaning stroke across its left end and a long leg at its right
+U+1084D | 𐡍 | letter | none | normal | yes | 1 | a zigzag stroke, like Latin S with a flat middle
+U+1084E | 𐡎 | letter | none | normal | yes | 1 | a zigzag like the digit 3, whose lower side runs down in a wide curve to the left
+U+1084F | 𐡏 | letter | none | normal | no | 1 | a small cup at the top
+U+10850 | 𐡐 | letter | none | normal | no | 1 | a small roof whose right side runs down to the left in a bow
+U+10851 | 𐡑 | letter | none | normal | yes | 1 | a bowed stem with a cup at its upper right
+U+10852 | 𐡒 | letter | middle/top middle | normal | yes | 1 | like Latin P with a bowed stem
+U+10853 | 𐡓 | letter | none | normal | yes | 1 | a cup whose right side runs down in a long stem below the line
+U+10854 | 𐡔 | letter | none | normal | no | 1 | like Latin V with bowed sides and a short stroke inside at the left
+U+10855 | 𐡕 | letter | none | normal | yes | 1 | like Latin n with bowed legs, the left one long
+U+10857 | 𐡗 | letter | none | normal | no | 1 | a stem with a second arm at its top, crossed by a bar, the sign that divides a text
+U+10858 | 𐡘 | letter | none | normal | no | 1 | a bowed stroke, the number one
+U+10859 | 𐡙 | letter | none | normal | no | 2 | two bowed strokes that lean together, the number two
+U+1085A | 𐡚 | letter | none | normal | no | 3 | three bowed strokes that lean together at the foot, the number three
+U+1085B | 𐡛 | letter | none | normal | no | 1 | a level bar whose right end turns down, the number ten
+U+1085C | 𐡜 | letter | none | normal | no | 1 | two level bars, one below the other, whose right ends turn down, the number twenty
+U+1085D | 𐡝 | letter | none | normal | no | 2 | a level bar whose left end turns up and right end turns down, with a dot below, the number one hundred
+U+1085E | 𐡞 | letter | none | tall | no | 1 | like Latin X with curling ends, the number one thousand
+U+1085F | 𐡟 | letter | none | normal | no | 2 | two level bars whose right ends turn down, the upper one turned up at the left, with a short bar between them, the number ten thousand
