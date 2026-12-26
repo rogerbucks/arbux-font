@@ -4,7 +4,7 @@
 
 | Script | Characters | Check 2, Regular, per 1,000 at 12, 16, 40px (middle trusted font) | Known weak spots |
 |---|---|---|---|
-| Kana, 2026-12-26 | 542 | reading: 26, 15, 15 (22, 16, 14) | 45 of 512 forms differ from the description in Regular, none of them a wrong letter |
+| Kana, 2026-12-26 | 549 | reading: 26, 15, 15 (22, 16, 14) | 45 of 512 forms differ from the description in Regular, none of them a wrong letter |
 | Bopomofo, 2026-12-26 | 80 | matching: passed | Six forms differ from the description: three reach a little lower, three close a small ring |
 | Ethiopic, 2026-12-26 | 523 | reading: 4.9, 1.2, 3.2 (Noto Sans: 2.3, 0.3, 2.3) | In bold, እ is read as አ. The ቨ row sits close to the ሸ row in shape, so readers should look at it. ExtraBold: crowded signs look lighter than their neighbours |
 | Canadian syllabics, 2026-12-26 | 726 | matching: 15, 21, 17 (one font) | Light: the dots beside a sign are thin at small sizes, 44 to 145 per 1,000 in the matching test. ExtraBold: 81 to 142 |

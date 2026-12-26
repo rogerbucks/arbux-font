@@ -101,11 +101,11 @@ def checks(script, r):
     fail = lambda n: re.search(rf"Check {n}\b[^.]*not passed", said)
     rows = [["Every character is there", *look(no(1), "Passed", "Some are missing")],
             ["A computer can read it", *(["wait", "Not tested"] if r["reading"].lower().startswith("none") else look(fail2 or care, "Passed", "Not passed" if fail2 else "Passed, but a weak test"))],
-            ["Shapes match trusted fonts", *look(no(3), "Passed", "Not passed" if fail(3) else "Passed, with a remark")],
+            ["Shapes match trusted fonts", *(["wait", "No published font to compare with"] if "No published font has these codes" in said else look(no(3), "Passed", "Not passed" if fail(3) else "Passed, with a remark"))],
             ["Real text joins and stacks", *look(no(4), "Passed", "Not passed" if fail(4) else "Passed, with a remark")],
             ["Matches its description", *(["wait", "No description written yet"] if not os.path.exists(f"{bs.bv.ROOT}/docs/scripts/{script}.txt") else
                                           look(re.search(r"not all match|differ\b[^.]*from the description", said, re.I), "Passed", "Some forms differ"))],
-            ["Clean when zoomed in", *(["wait", "Small dents, to be redrawn"] if re.search(r"zoom faults? left", said, re.I) else ["ok", "Passed"])],
+            ["Clean when zoomed in", *(["wait", "Small dents, to be redrawn"] if re.search(r"zoom faults? left|\bzoom: [^.]*not passed", said, re.I) else ["ok", "Passed"])],
             ["Native readers approve", "wait", "Waiting for readers"]]
     missed = misses(script); worse = dict(complete=(0, "look", "Some are missing"), reading=(1, "look", "Not passed"), signs=(1, "look", "Not passed"), shape=(2, "look", "Not passed"),
                                           text=(3, "look", "Not passed"), description=(4, "look", "Some forms differ"), zoom=(5, "wait", "Small dents, to be redrawn"))
@@ -147,6 +147,11 @@ def picture(path, word, rtl, down=False):
     xs, ys = zip(*box); return [f"{min(xs)} {min(ys)} {max(xs) - min(xs)} {max(ys) - min(ys)}", "".join(d)]
 
 
+def sample(text, most=600):
+    """The first words of the test letters. A large script has thousands, which the page would repeat at every size; all of them are in the list of letters."""
+    return text if len(text) <= most else text[:most].rsplit(" ", 1)[0]
+
+
 def unseen(u):
     """Marks that never show anything: they only pick a form or join signs, so they are not letters to look at."""
     return u == 0x034F or 0xFE00 <= u <= 0xFE0F or 0xE0000 <= u <= 0xE0FFF
@@ -167,7 +172,7 @@ def data(script, path, r):
     texts = PASSAGES.get(script); real = bool(texts)
     lang = reader.SCRIPTS[script]["lang"] if script in reader.SCRIPTS else reader.SMALL.get(script, "und")
     letters = c["letters"]; base = SEAT[script] if script in SEAT else "\u25cc" if 0x25CC in cmap else c.get("ref") or letters[1]
-    return main, dict(lang=lang, dir="rtl" if script in bs.RTL else "ltr", base=base, real=real, texts=texts or [["Sample letters", lang, c["pointed"]]],
+    return main, dict(lang=lang, dir="rtl" if script in bs.RTL else "ltr", base=base, real=real, texts=texts or [["Sample letters", lang, sample(c["pointed"])]],
                       blocks=sorted(([b, g] for b, g in groups.items()), key=lambda b: -len(b[1])), marks=[u for u in shown if unicodedata.category(chr(u))[0] == "M"],
                       more=[[p[1], p[4]] for k, p in parts.items() if k not in SAID], alike=[p[4] for k, p in parts.items() if k == "alike"],
                       cmap=ranges(cmap), checks=checks(script, r), reading=r["reading"], weak=r["weak"], notes=[n for n in r["notes"] if n not in r["weak"] and n != r["reading"]])

@@ -4,7 +4,7 @@ The words say what the picture shows. Width and height were measured on a publis
 tools/qa_signs.py checks the font against this file.
 
 HOW TO READ IT
-Jurchen characters look like simple Chinese characters. Each fills one square box, with level bars and upright stems. Handwritten books differ in small strokes.
+Jurchen characters look like simple Chinese characters. Each fills one square box, with level bars and upright stems. Handwritten books differ in small strokes. The last 51 are the radicals the characters are sorted by: parts, smaller than a whole character.
 Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
 
 SIGNS
@@ -923,3 +923,54 @@ U+1918E | 𙆎 | 124 | 107 | a wide roof with a short sweep at each side of its 
 U+1918F | 𙆏 | not measured | not measured | a wide roof with a short sweep at each side of its point, over a stem crossed by two bars, with a dot
 U+19190 | 𙆐 | not measured | not measured | a wide roof with a short sweep at each side of its point, over a small box with a long stem through it
 U+19191 | 𙆑 | 130 | 109 | a wide roof with a dot at each side of its point, over a stem crossed by a short bar and standing in a dish, with a dot at the right
+U+191A0 | 𙆠 | not measured | not measured | radical 1: one level bar
+U+191A1 | 𙆡 | not measured | not measured | radical 2: a bar that turns into a long left sweep
+U+191A2 | 𙆢 | not measured | not measured | radical 3: a bar that turns into a left sweep, with a right sweep from its middle
+U+191A3 | 𙆣 | not measured | not measured | radical 4: a bar crossed by a long stem
+U+191A4 | 𙆤 | not measured | not measured | radical 5: a bar crossed by a long left sweep
+U+191A5 | 𙆥 | not measured | not measured | radical 6: a short bar with a left sweep from its left end
+U+191A6 | 𙆦 | not measured | not measured | radical 7: two bars joined at the right
+U+191A7 | 𙆧 | not measured | not measured | radical 8: a bar that turns back down to the left and out into a lower bar, with a short stroke at its right end
+U+191A8 | 𙆨 | not measured | not measured | radical 9: two bars, the lower one longer, crossed by a long stem
+U+191A9 | 𙆩 | not measured | not measured | radical 10: a short bar over a long one, and a stem from the short bar down through the long one
+U+191AA | 𙆪 | not measured | not measured | radical 11: a stem crossed by a short bar and standing on a long one
+U+191AB | 𙆫 | not measured | not measured | radical 12: a short bar crossed by a left sweep, with a right sweep from the crossing
+U+191AC | 𙆬 | not measured | not measured | radical 13: a bar crossed by a left sweep, and a right sweep that crosses it lower down
+U+191AD | 𙆭 | not measured | not measured | radical 14: three bars on one stem, the lowest much longer
+U+191AE | 𙆮 | not measured | not measured | radical 15: a small sign of a bar, a stem with a short arm to the right, a short stem at the left and a base bar
+U+191AF | 𙆯 | not measured | not measured | radical 16: a bar crossed by a hooked stem, with a left and a right sweep from the crossing
+U+191B0 | 𙆰 | not measured | not measured | radical 17: one long stem with a small hook to the left at its foot
+U+191B1 | 𙆱 | not measured | not measured | radical 18: a long hooked stem with a dot at its right
+U+191B2 | 𙆲 | not measured | not measured | radical 19: a short stem beside a long hooked one
+U+191B3 | 𙆳 | not measured | not measured | radical 20: a bar crossed by two short strokes that lean towards each other
+U+191B4 | 𙆴 | not measured | not measured | radical 21: a small cross at the left, and a short left sweep with an arm to the right
+U+191B5 | 𙆵 | not measured | not measured | radical 22: four short strokes in a row, leaning towards the middle
+U+191B6 | 𙆶 | not measured | not measured | radical 23: a tall frame open at the foot, its right side hooked
+U+191B7 | 𙆷 | not measured | not measured | radical 24: a flat cover, a bar with a short stroke down at the left and a small hook at the right
+U+191B8 | 𙆸 | not measured | not measured | radical 25: a stem between a dot and a short left sweep
+U+191B9 | 𙆹 | not measured | not measured | radical 26: three short stems on a base bar, the middle one tallest
+U+191BA | 𙆺 | not measured | not measured | radical 27: a small wide box
+U+191BB | 𙆻 | not measured | not measured | radical 28: a small upright box with a short bar inside that stops before the right side
+U+191BC | 𙆼 | not measured | not measured | radical 29: a wide box with a long stem through its middle
+U+191BD | 𙆽 | not measured | not measured | radical 30: a small box with a stem and a bar inside, the bar stopping before the right side
+U+191BE | 𙆾 | not measured | not measured | radical 31: a short sweep falling to the left, high up
+U+191BF | 𙆿 | not measured | not measured | radical 32: a long sweep falling to the left
+U+191C0 | 𙇀 | not measured | not measured | radical 33: a short left sweep with an arm to the right from its middle
+U+191C1 | 𙇁 | not measured | not measured | radical 34: a short stroke down that turns into a bar to the right
+U+191C2 | 𙇂 | not measured | not measured | radical 35: a short left sweep with a stem below it
+U+191C3 | 𙇃 | not measured | not measured | radical 36: a short left sweep crossed by a bent stem, with a long tick up to the right at its foot
+U+191C4 | 𙇄 | not measured | not measured | radical 37: a tall stem with a bar and a left sweep on its left side
+U+191C5 | 𙇅 | not measured | not measured | radical 38: a short sweep at the top that turns into a long left sweep
+U+191C6 | 𙇆 | not measured | not measured | radical 39: a wide roof of a left and a right sweep
+U+191C7 | 𙇇 | not measured | not measured | radical 40: a left sweep and a right sweep that cross
+U+191C8 | 𙇈 | not measured | not measured | radical 41: a short bar that turns into a left sweep, crossed by a right sweep from its left end
+U+191C9 | 𙇉 | not measured | not measured | radical 42: a short left sweep over a bar that turns into a long one, crossed by a right sweep
+U+191CA | 𙇊 | not measured | not measured | radical 43: a slanting stroke that turns into a bar, closed by a short stroke at its right end
+U+191CB | 𙇋 | not measured | not measured | radical 44: a short left sweep over a stem with a dot at each side
+U+191CC | 𙇌 | not measured | not measured | radical 45: a tall narrow frame with two bars inside, its left side sweeping out and its right side hooked
+U+191CD | 𙇍 | not measured | not measured | radical 46: a long stem that turns into a bowl to the right and ends with a tick up
+U+191CE | 𙇎 | not measured | not measured | radical 47: a stem that turns into a bowl, crossed by a short left sweep
+U+191CF | 𙇏 | not measured | not measured | radical 48: a stem that turns into a bowl, with a dot inside
+U+191D0 | 𙇐 | not measured | not measured | radical 49: one dot, high up
+U+191D1 | 𙇑 | not measured | not measured | radical 50: a dot and a short left sweep, side by side
+U+191D2 | 𙇒 | not measured | not measured | radical 51: a left and a right sweep, with a dot at the left and a short sweep at the right
