@@ -278,7 +278,7 @@ def main():
             if v * 2 > has[k[0]]:
                 print(f"  U+{k[0]:04X} {k[1]}, {k[2]}: {v} of {has[k[0]]} fonts: {collections.Counter(why[k]).most_common(1)[0][0]}")
         return 0
-    path = next((a for a in sys.argv[2:] if not a.startswith("-")), None) or f"{qa.bs.OUT}/{qa.bs.family(script).replace(' ', '')}[opsz,wght].ttf"; bad = []
+    path = next((a for a in sys.argv[2:] if not a.startswith("-")), None) or qa.bs.font_path(script); bad = []
     for w, o in ((400, 16), (800, 16), (200, 16), (400, 5)) if "fvar" in TTFont(path) else ((None, 16),):
         r, n = check(script, path, w, o); bad += r
         print(f"{w or ''} {n} forms checked against the description: " + ("all right" if not r else f"{len(r)} differ"))
