@@ -1,0 +1,179 @@
+# Linear A signs, part A (10600-106AF). How to read a line: tools/signs.py
+10600 / M 3 3 L 3 97 M 3 49 L 48 49 / ab001: an upright with one arm to the right at mid height
+10601 / M 35 3 L 35 97 M 3 49 L 67 49 / ab002: a plain upright cross
+10602 / M 35 3 L 35 97 M 3 36 L 67 36 M 3 61 L 67 61 / ab003: an upright crossed by two level bars
+10603 / M 33 3 L 33 97 M 3 10 L 33 40 L 63 10 M 3 32 L 33 62 L 63 32 M 3 54 L 33 84 L 63 54 / ab004: a branch: an upright with three pairs of rising twigs
+10604 / M 3 3 L 55 3 M 29 3 L 29 97 M 10 36 L 48 36 / ab005: an upright under a long bar, with a shorter bar below
+10605 / M 3 3 L 55 3 D 29 23 1.1 M 29 44 L 29 97 / ab006: a level bar, a dot below it, and a short upright
+10606 / M 6 3 L 56 3 M 3 18 L 3 40 M 31 18 L 31 40 M 59 18 L 59 40 M 31 53 L 31 97 / ab007: a level bar over three short strokes, with an upright below
+10607 / M 3 3 L 3 46 M 57 3 L 57 46 M 3 24 L 57 24 M 30 24 L 30 97 / ab008: two short uprights joined by a bar that stands on a post
+10608 / M 3 3 L 3 97 M 3 36 L 58 36 L 58 3 M 31 3 L 31 36 / ab009: an upright with a two pronged fork held out to the right
+10609 / M 3 97 C 3 50 14 3 46 3 L 55 3 M 41 3 L 41 65 M 10 52 L 55 52 / ab010: a tall curved arm with an upright and a bar hung inside it
+1060A / M 60 3 L 4 27 L 42 42 L 42 97 / ab011: a bent arm: out to the left, back, and then down
+1060B / M 33 97 L 33 28 C 33 12 26 3 17 3 C 8 3 3 8 3 15 C 3 24 11 30 23 30 L 65 30 C 77 30 85 23 85 14 C 85 7 80 3 74 3 C 66 3 62 11 62 23 L 62 45 M 49 57 L 76 51 M 52 70 L 79 64 / ab013: two leaning loops joined by a bar, one on a post, the other over two slanting strokes
+1060C / O 34 18 16 16 M 3 18 L 18 18 M 50 18 L 65 18 M 34 34 L 34 86 M 9 97 L 59 97 / ab016: a ring with two side arms on a post, above a separate ground line
+1060D / O 22 18 15.5 15.5 M 3 41 L 41 41 M 22 33.5 L 22 97 / ab017: a ring on a post with a cross bar just below it
+1060E / M 4 31 L 29 3 L 54 31 M 29 3 L 29 97 M 14 49 L 45 49 / ab020: an arrow that points up, with a bar across its shaft
+1060F / M 57 97 L 57 3 L 30 3 C 12 3 3 12 3 26 C 3 40 12 49 30 49 L 81 49 / ab021: sheep: a post with a round loop to its left and a bar that crosses it
+10610 / M 57 97 L 57 49 M 95 97 L 57 3 L 30 3 C 12 3 3 12 3 26 C 3 40 12 49 30 49 L 75 49 M 57 3 L 20 97 / ab021f: ewe: the sheep sign with two spread legs beside its post
+10611 / M 57 97 L 57 3 L 30 3 C 12 3 3 12 3 26 C 3 40 12 49 30 49 L 81 49 M 31 66 L 81 66 M 31 83 L 81 83 / ab021m: ram: the sheep sign with two more bars across its post
+:lineara_a_goat = M 3 36 L 35 3 L 60 30 L 84 3 L 110 31 M 84 3 L 84 97 M 73 33 L 58 56
+10612 / <lineara_a_goat> / ab022: goat: two peaked horns in a zigzag, a post, and a beard stroke
+10613 / <lineara_a_goat> M 95 33 L 110 56 / ab022f: she goat: the goat sign with a second slanting stroke on the right
+10614 / <lineara_a_goat> M 64 65 L 104 65 M 64 82 L 104 82 / ab022m: he goat: the goat sign with two bars across its post
+:lineara_a_ox = M 33 97 L 33 28 C 33 12 26 3 17 3 C 8 3 3 8 3 15 C 3 24 11 30 23 30 L 71 30 M 44 3 L 56 24
+10615 / <lineara_a_ox> / ab023: ox: a leaning loop on a post, a bar, and an ear stroke
+10616 / <lineara_a_ox> M 8 56 L 58 56 M 8 75 L 58 75 / ab023m: bull: the ox sign with two bars across its post
+10617 / M 3 3 L 55 3 M 29 3 L 29 97 M 10 49 L 48 49 M 3 97 L 55 97 / ab024: an upright with long bars at top and foot and a short one between
+10618 / M 16 3 C 7 7 3 13 3 20 C 3 31 11 38 22 38 C 34 38 41 32 41 22 C 41 32 48 38 60 38 C 71 38 79 31 79 20 C 79 13 75 7 66 3 M 41 22 L 41 97 / ab026: two round horns that curl inwards on a post
+10619 / M 3 3 C 3 28 15 40 38 40 C 61 40 73 28 73 3 M 38 3 L 38 97 / ab027: a trident: a round fork with a central post
+1061A / M 5 3 L 12 40 M 36 3 L 36 40 M 67 3 L 60 40 L 29 40 C 14 40 8 44 8 51 C 8 58 14 62 29 62 L 61 62 M 36 62 L 36 97 / ab028: a hand with three raised fingers, a thumb curled below and a wrist
+1061B / M 5 3 L 12 40 M 23 3 L 29 40 M 49 3 L 43 40 M 68 3 L 60 40 L 29 40 C 14 40 8 44 8 51 C 8 58 14 62 29 62 L 81 62 L 81 24 M 72 24 L 91 24 M 72 50 L 91 50 M 36 62 L 36 97 / a028b: a hand with four raised fingers, joined to a small barred post
+1061C / M 4 3 L 21 97 M 39 3 L 39 97 M 74 3 L 57 97 M 5 97 L 73 97 M 5 64 L 28 60 M 28 74 L 50 74 M 50 60 L 73 64 / ab029: three stalks that rise from one ground line, each with a cross bar
+1061D / M 3 13 L 89 13 M 46 13 L 46 97 M 11 3 L 31 23 M 31 3 L 11 23 M 61 3 L 81 23 M 81 3 L 61 23 / ab030: figs: a bar on a post with a small cross at each end
+1061E / M 4 3 L 40 48 L 76 3 M 40 48 L 40 97 / ab031: a fork: two arms that open upwards from a post
+1061F / M 67 7 C 61 4 55 3 48 3 C 20 3 3 22 3 50 C 3 78 20 97 48 97 C 55 97 61 96 67 93 / ab034: a tall crescent, open to the right
+10620 / M 4 97 L 41 3 L 78 97 / ab037: two legs that meet in a point at the top
+10621 / M 4 97 L 41 3 L 78 97 M 16 32 L 66 32 M 4 63 L 34 63 M 48 63 L 78 63 / ab038: a point on two legs with one bar across both and a bar on each
+10622 / M 35 3 L 35 97 M 7 25 L 63 25 M 35 29 C 14 37 4 63 4 97 L 66 97 C 66 63 56 37 35 29 / ab039: a bell shaped dome over a ground line, with a cross on its axis
+10623 / M 55 3 C 20 3 3 45 3 97 L 55 97 Z M 31 15 L 31 97 M 8 55 L 55 55 / ab040: a quarter dome divided by an upright and a level bar
+10624 / M 29 3 L 29 97 M 15 25 C 7 32 3 40 4 49 L 54 49 C 55 40 51 32 43 25 / ab041: a post through a low cup whose sides curl inwards
+10625 / M 37 3 L 37 97 M 3 49 L 71 49 M 5 6 L 69 92 M 69 6 L 5 92 / ab044: a star of eight rays
+10626 / M 41 3 L 3 49 L 79 49 Z M 7 15 L 19 27 M 75 15 L 63 27 M 11 49 L 11 97 M 41 49 L 41 97 M 71 49 L 71 97 / ab045: a gabled house on three posts, with a short stroke on each roof slope
+10627 / M 52 3 L 5 97 L 20 97 M 11 3 L 57 97 L 71 97 / ab046: two crossed poles, each with a foot to the right
+10628 / M 4 3 L 56 97 M 56 3 L 4 97 O 30 50 21 21 / ab047: two crossed strokes with a ring over the crossing
+10629 / W .75 M 5 3 L 5 24 M 17.5 3 L 17.5 24 M 30 3 L 30 24 M 42.5 3 L 42.5 24 M 66.5 3 L 66.5 24 M 79 3 L 79 24 M 91.5 3 L 91.5 24 M 104 3 L 104 24 M 3 38 L 40 38 C 62 52 73 70 73 97 M 106 38 L 69 38 C 47 52 36 70 36 97 / ab048: two groups of four short strokes above two arms that cross and bend down
+1062A / W .85 M 3 8 S 23 3 45 9 67 3 87 8 M 16 24 L 16 97 M 45 24 L 45 97 M 74 24 L 74 97 M 8 45 L 24 45 M 37 45 L 53 45 M 66 45 L 82 45 M 8 97 L 24 97 M 37 97 L 53 97 M 66 97 L 82 97 / ab049: three small barred posts under a wavy line
+1062B / M 28 9 C 34 4 39 3 45 3 C 55 3 61 9 61 17 C 61 25 57 30 49 35 L 21 51 C 13 56 11 61 11 69 L 11 97 M 3 97 L 19 97 M 35 43 L 39 97 M 29 97 L 47 97 M 52 33 L 63 97 M 56 97 L 73 97 / ab050: a wading creature: a hooked neck and three legs with flat feet
+1062C / M 3 8 C 9 4 14 3 20 3 C 33 3 39 11 39 30 L 39 97 M 39 41 L 99 41 M 71 3 L 71 41 L 51 97 M 71 41 L 91 97 / ab051: a hooked staff holding a cross bar, with a stick man beside it
+1062D / M 7 16 C 12 7 19 3 28 3 C 41 3 49 11 49 23 C 49 35 43 46 32 59 L 4 97 L 51 97 O 21 51 10 10 / ab053: a swan necked hook with a flat foot and a small ring at its bend
+1062E / M 3 97 L 3 3 L 67 3 L 67 97 M 3 52 L 67 52 M 35 52 L 35 97 / ab054: a tall frame with a bar half way and a post below it
+1062F / M 3 3 L 3 97 M 51 3 L 51 97 M 3 35 L 51 35 M 3 64 L 51 64 / ab055: a ladder with two rungs
+10630 / M 3 3 L 3 97 M 51 3 L 51 97 M 3 25 L 51 25 M 3 50 L 51 50 M 3 75 L 51 75 / ab056: a ladder with three rungs
+10631 / B 3 3 52 97 M 3 24 L 52 24 M 3 76 L 52 76 / ab057: a closed tall box with a rung near the top and one near the foot
+10632 / M 28 40 L 58 40 L 58 3 L 3 3 L 3 97 L 58 97 / ab058: a squared spiral that is open to the right
+10633 / M 48 21 L 56 3 L 3 3 L 3 97 L 56 97 L 48 79 / ab059: a square bracket whose two ends turn inwards
+10634 / M 3 3 L 3 97 L 58 97 L 58 80 C 45 82 38 74 39 64 C 40 52 53 44 65 50 / ab060: an upright with a foot that rises into a round hook
+10635 / M 3 97 L 3 3 L 35 3 L 35 46 L 65 46 L 65 97 Z M 3 44 C 32 44 32 77 3 77 M 46 3 C 73 3 73 36 48 36 / ab061: a stepped block with a round bulge inside and another beside it
+10636 / M 3 3 L 3 97 C 3 66 18 50 41 50 C 57 50 66 60 66 75 M 44 50 L 44 83 M 29 83 L 53 83 / ab065: an upright with an arch springing from it and a small stand under the arch
+10637 / M 3 3 L 71 3 L 61 50 L 13 50 Z M 37 50 L 37 97 D 24 19 .7 D 50 19 .7 D 37 34 .7 / ab066: a flaring vessel on a post, with three dots inside
+10638 / M 9 3 L 40 97 M 3 33 L 37 3 M 15 21 L 71 21 L 46 97 M 27 53 L 60 53 M 23 97 L 63 97 / ab067: a pointed jar on a foot, with a bar inside and a cross stroke at its lip
+10639 / M 35 3 L 35 97 M 35 97 L 4 46 L 66 46 L 35 97 M 3 97 L 67 97 / ab069: a triangle that points down on a ground line, cut by a tall post
+1063A / M 23 18 C 23 50 25 75 30 97 L 32 97 C 37 75 39 50 39 18 M 23 41 C 10 38 3 31 3 22 C 3 10 14 3 31 3 C 48 3 59 10 59 22 C 59 31 52 38 39 41 / ab070: a bow of ribbon: a round loop above two long tails
+1063B / M 3 3 L 3 88 C 5 94 11 97 19 97 C 40 97 55 82 55 60 C 55 49 52 39 45 31 M 20 41 C 15 58 15 72 23 72 C 28 72 30 70 33 66 D 37 47 .7 / ab073: a tall upright that swings round into a bowl, with a hook and a dot inside
+1063C / M 13 3 C 6 18 3 34 3 49 C 3 80 16 97 36 97 C 55 97 69 88 74 71 M 5 34 C 31 29 31 58 4 53 M 34 30 L 56 21 M 36 43 L 59 43 M 34 56 L 56 65 / ab074: an open curve with a bulge inside and three rays to its right
+1063D / M 14 3 C 30 1 40 8 40 22 C 40 45 4 57 4 81 C 4 92 11 97 25 97 M 49 3 C 65 1 75 8 75 22 C 75 45 39 57 39 81 C 39 92 46 97 60 97 / ab076: two snaking curves side by side
+1063E / O 45 49 42 42 M 45 7 L 45 91 M 3 49 L 87 49 / ab077: a wheel: a ring with a cross inside
+1063F / O 45 49 42 42 D 28 38 .9 D 62 38 .9 D 45 66 .9 / ab078: a ring with three dots inside
+10640 / M 49 3 C 63 3 72 12 72 33 C 72 62 62 97 49 97 C 36 97 26 62 26 33 C 26 12 35 3 49 3 Z M 49 20 L 49 57 M 3 14 L 27 22 M 3 29 L 26 37 M 3 44 L 28 52 M 95 14 L 71 22 M 95 29 L 72 37 M 95 44 L 70 52 / ab079: an oval body with three short legs on each side and a stroke within
+10641 / M 46 24 L 8 97 L 84 97 Z M 4 34 L 26 53 L 26 53 M 88 34 L 66 53 / ab080: a triangle on the ground with a raised arm on each side
+10642 / M 4 3 L 34 31 L 4 60 M 21 44 L 38 78 L 4 97 / ab081: two angles that point right, one hanging from the other
+10643 / W .85 M 5 32 L 5 73 M 16 5 C 36 10 37 36 17 42 M 20 57 C 40 67 35 94 13 95 M 42 11 L 62 3 M 44 23 L 65 23 M 42 35 L 62 43 M 42 66 L 62 58 M 44 78 L 65 78 M 42 90 L 62 98 / ab082: two half rings, each with three rays, beside a short upright
+10644 / M 4 70 L 4 20 C 4 6 24 6 24 20 L 24 33 L 56 43 C 72 48 72 70 54 70 Z D 23 48 .8 / ab085: a boot shaped animal head with a single dot for an eye
+10645 / M 4 43 C 16 70 36 82 60 82 C 80 82 98 76 105 66 L 105 50 L 60 50 C 42 50 30 54 19 64 L 45 32 M 77 50 L 77 80 / ab086: a boat or fish shape with a raised prow, a slanting stroke and a bar near the stern
+10646 / M 3 97 L 3 3 C 22 1 34 6 34 18 C 34 25 31 30 25 34 C 40 47 36 58 30 68 C 24 78 23 88 28 96 / ab087: a post with a wavy ribbon hanging from its top
+10647 / M 33 3 L 33 30 L 5 97 L 21 97 M 33 30 L 62 97 L 74 97 M 23 56 L 44 56 M 16 73 L 51 73 M 33 30 L 7 11 L 3 11 L 3 48 L 7 48 Z / a100-102: a man: a stick figure with spread legs, two bars, and a triangle at the shoulder
+10648 / M 53 3 L 53 37 M 9 20 L 97 20 M 25 29 L 4 97 L 46 97 Z M 81 29 L 60 97 L 102 97 Z / ab118: scales: a beam on a short post with two triangular pans below
+10649 / M 3 3 L 55 3 M 29 3 L 29 97 O 29 28 18 18 / ab120: wheat: a post under a level bar, with a ring round its upper part
+1064A / M 3 3 L 55 3 M 3 25 L 55 25 M 29 25 L 29 97 M 12 25 C 7 43 13 56 29 56 C 45 56 51 43 46 25 / a120b: wheat: a post under two level bars, with a round cup below the second
+1064B / O 11 16 8 8 O 39 11 8 8 O 67 16 8 8 M 39 27 L 39 97 M 16 32 L 30 47 M 62 32 L 48 47 / ab122: olives: three small rings above a post with two branches
+1064C / M 48 3 L 24 34 L 24 97 L 71 97 L 71 34 Z M 24 34 L 71 34 M 24 76 L 71 76 M 24 70 C 10 74 3 67 3 60 C 3 52 10 46 24 50 / ab123: a tall box with a pointed roof, two inner bars and a round handle at the left
+1064D / M 72 3 L 3 3 L 3 97 M 3 39 L 69 39 L 69 97 M 37 39 L 37 97 M 13 88 L 27 76 M 46 82 L 60 70 / ab131a: wine: a frame open at the top right, with three legs and two slanting strokes
+1064E / M 72 3 L 3 3 L 3 97 M 3 39 L 69 39 L 69 97 / ab131b: wine: a frame open at the top right, on two legs
+1064F / M 78 3 L 3 3 L 3 97 M 3 39 L 87 39 L 87 97 M 37 39 L 37 97 M 69 39 L 69 97 M 22 -17 L 42 3 L 62 -17 / a131c: wine: a frame open at the top right, on four legs, with a forked stroke above
+10650 / B 3 3 70 97 M 3 32 C 31 32 31 66 3 66 M 70 32 C 42 32 42 66 70 66 / ab164: a square box with a half ring inside each of its sides
+10651 / M 3 3 L 55 3 M 29 3 L 29 97 M 3 97 L 55 97 M 14 30 L 44 30 M 14 69 L 44 69 / ab171: an upright with long bars at both ends and two short bars between
+10652 / M 3 3 L 26 3 C 22 22 32 28 45 26 C 50 25 52 22 54 20 L 63 34 C 48 36 42 47 42 60 C 42 76 52 86 68 86 L 3 97 Z / ab180: a cut hide or cloth: straight on the left, deeply notched on the right
+10653 / M 49 97 L 49 3 L 3 3 L 3 97 L 67 97 L 100 46 L 3 46 / ab188: a tall box crossed by a bar that runs out to a slanting side
+10654 / M 4 60 C 2 30 20 10 43 10 C 66 10 83 30 82 60 Z M 4 60 C 5 82 14 97 27 97 C 41 97 49 82 49 60 / ab191: a mushroom like dome with a smaller bowl hanging from its left half
+10655 / M 67 97 L 67 3 L 52 3 C 38 3 32 14 32 26 C 32 38 38 49 52 49 L 67 49 M 67 54 L 5 105 / a301: a post with a round loop to its left and a long leg slanting down
+10656 / M 22 5 L 57 25 L 9 97 M 14 25 L 41 41 M 4 45 L 30 61 / a302: a leaning staff with three parallel strokes to its left
+10657 / D 8 25 1.1 M 8 44 L 8 97 M 25 11 L 45 3 M 27 24 L 49 24 M 25 37 L 45 46 / a303: a dot over a short post, with three rays to its right
+10658 / M 4 31 L 31 3 L 58 31 M 31 3 L 31 97 / a304: a plain tall arrow that points up
+10659 / M 48 3 L 48 16 M 48 3 L 4 29 L 46 50 L 4 71 L 48 97 L 48 84 / a305: a zigzag like a letter sigma, with turned ends
+1065A / W .85 M 34 13 C 29 5 24 3 19 3 C 9 3 4 10 4 17 C 4 25 10 32 19 32 C 26 32 31 28 35 21 D 48 17 .7 M 60 10 L 69 3 M 60 24 L 69 32 M 42 36 C 28 53 21 73 21 97 M 54 36 C 68 53 75 73 75 97 / a306: two bowed legs under an open loop, a dot and two small strokes
+1065B / M 34 3 L 34 97 M 10 21 L 58 21 M 28 21 C 14 40 4 65 4 97 M 40 21 C 54 40 64 65 64 97 M 11 62 L 57 62 / a307: a post with two bowed legs beside it, crossed by two bars
+1065C / M 72 13 L 4 51 L 72 90 Z M 4 51 L 72 51 / a308: a triangle that points left, split by a level bar
+1065D / O 45 49 42 42 / a309a: a plain large ring
+1065E / O 47 39 41 41 M 3 97 C 27 75 67 75 91 97 / a309b: a large ring resting on a low arch
+1065F / O 45 49 42 42 O 45 49 16 16 / a309c: a small ring inside a large one
+10660 / M 70 4 C 30 -3 3 20 3 50 C 3 80 30 103 70 96 L 65 74 C 42 79 25 70 25 50 C 25 30 42 21 65 26 Z M 17 21 L 32 32 M 17 79 L 32 68 / a310: a thick crescent open to the right, divided by two short strokes
+10661 / M 24 53 C 38 45 48 53 48 64 C 48 75 40 81 29 81 C 12 81 3 66 3 48 C 3 20 26 3 55 3 C 84 3 107 20 107 48 C 107 66 98 81 81 81 C 70 81 62 75 62 64 C 62 53 72 45 86 53 / a311: a wide arch whose two ends curl inwards
+10662 / M 36 3 L 4 72 L 68 72 Z M 36 72 L 36 97 M 14 97 L 58 97 / a312: a tall triangle on a short post with a foot
+10663 / M 10 32 L 51 71 M 38 29 C 28 20 16 22 9 30 C 1 39 0 48 9 58 / a313a: a slanting stroke with an arch at its upper left end
+10664 / M 3 48 L 57 48 M 41 28 C 52 29 57 38 57 48 C 57 59 52 67 41 68 / a313b: a level stroke with an arch at its right end
+10665 / M 4 24 L 42 65 M 46 37 C 53 48 52 57 43 65 C 36 72 25 74 17 66 / a313c: a slanting stroke with an arch at its lower right end
+10666 / W .9 M 5 3 C 21 3 32 11 31 26 C 30 47 4 56 4 78 C 4 92 13 97 24 97 L 40 97 C 47 76 88 58 86 24 C 85 10 77 1 64 -3 M 35 0 C 52 2 62 10 60 26 C 57 49 25 66 25 97 / a314: three snaking lines that flow down to one foot
+10667 / M 44 3 L 9 70 C -3 90 12 98 20 97 C 32 96 40 88 46 77 M 8 30 L 42 51 / a315: a hook: a leaning shaft that curls up at the foot, with one cross stroke
+10668 / W .85 M 3 25 L 58 25 M 10 25 L 10 97 M 23 14 L 36 3 M 45 14 L 58 3 M 23 39 L 38 52 M 45 39 L 60 52 / a316: a post with an arm to the right, and two pairs of slanting strokes
+10669 / M 37 3 L 37 97 B 3 26 70 55 / a317: a wide box threaded on a tall upright
+1066A / M 4 97 L 64 3 L 9 3 L 69 97 / a318: two crossed poles joined by a bar at the top
+1066B / M 3 3 L 55 3 M 29 3 L 29 97 M 3 97 L 55 97 / a319: an upright with a long bar at each end
+1066C / O 35 25 27 22 M 24 45 L 4 97 M 46 45 L 66 97 / a320: a ring on two spread legs
+1066D / W .8 M 54 3 C 76 3 87 16 87 31 C 87 45 81 52 74 52 L 34 52 C 27 52 21 45 21 31 C 21 16 32 3 54 3 Z M 4 13 L 4 26 M 4 19.5 L 39 19.5 M 4 32 L 4 45 M 4 38 L 39 38 M 104 13 L 104 26 M 104 19.5 L 69 19.5 M 104 32 L 104 45 M 104 38 L 69 38 M 54 14 L 54 22 M 54 36 L 54 97 M 35 97 L 73 97 / a321: a rounded frame on a footed post, with two barred pegs through each side
+1066E / O 50 70 47 26 M 25 47 C 32 28 33 3 54 3 C 76 3 78 22 75 47 / a322: a bag or loaf: a wide oval with a round top on it
+1066F / M 34 3 L 34 97 M 34 26 C 13 34 4 62 4 97 L 64 97 C 64 62 55 34 34 26 / a323: a pointed dome split by a tall upright
+10670 / M 8 16 C 20 3 28 3 32 4 C 45 6 46 19 40 33 L 5 97 M 86 21 L 56 81 M 39 37 L 78 37 M 24 65 L 63 65 / a324: a leaning ladder with two rungs, one side ending in a hook
+10671 / O 30 28 27 27 M 30 55 L 30 97 M 10 97 L 50 97 / a325: a large ring on a short footed post
+10672 / O 30 28 27 27 M 30 1 L 30 97 / a326: a large ring split by the tall post it stands on
+10673 / M 3 3 L 3 97 B 3 23 73 78 M 38 23 L 38 78 M 3 41 L 73 41 M 3 60 L 73 60 / a327: a post that carries a grid of two columns and three rows
+10674 / M 41 3 L 41 97 M 28 3 L 54 3 M 5 31 L 20 17 M 12 24 L 33 47 M 77 31 L 62 17 M 70 24 L 49 47 / a328: a barred post with a small slanting barred peg on each side
+10675 / O 21 18 17 17 M 21 35 L 21 97 M 36 10 L 63 3 M 36 26 L 63 33 / a329: a ring on a post, with two strokes that spread to the right
+10676 / M 5 20 L 69 77 L 137 77 L 104 50 L 132 23 L 69 23 L 5 80 M 69 23 L 69 77 / a330: a fish: a crossed tail at the left and a body notched at the right
+10677 / B 3 3 71 97 M 37 3 L 37 97 M 3 51 L 71 51 D 20 27 .8 D 54 27 .8 D 20 75 .8 D 54 75 .8 / a331: a box in four panes with a dot in each
+10678 / M 16 5 L 52 24 L 5 97 M 5 30 L 34 47 / a332: a leaning staff with two parallel strokes to its left
+10679 / O 37 28 26 26 M 5 -4 L 18.6 9.6 M 69 -4 L 55.4 9.6 M 12 60 L 62 60 M 37 54 L 37 97 / a333: a ring with two short horns, on a post with a cross bar
+1067A / M 16 17 C 26 5 34 2 41 3 C 52 5 54 16 49 29 L 17 97 M 3 97 L 40 97 M 50 9 L 66 -4 M 51 28 L 70 19 M 30 34 L 14 50 L 66 50 / a334: a leaning hooked staff with a foot, a bar, and two strokes at the head
+1067B / W .85 M 4 25 L 4 3 L 70 3 L 70 25 D 26 21 .7 D 48 21 .7 D 16 38 .7 D 37 38 .7 D 58 38 .7 D 10 55 .7 D 31 55 .7 D 52 55 .7 M 5 72 L 9 97 L 52 97 M 40 72 L 35 97 / a335: a sieve like vessel: an open top, rows of dots, and an open foot
+1067C / M 17 97 C 10 66 12 24 42 23 C 57 23 64 32 67 44 C 85 41 97 48 97 59 C 97 70 84 74 64 73 L 64 97 Z O 12 19 9 11 O 32 12 9 10 D 45 44 .9 M 83 59 L 97 59 / a336: the head of an animal with two round ears, an eye and a snout
+1067D / M 6 17 C 12 5 20 3 28 3 C 41 3 48 11 48 23 C 48 45 7 62 5 97 M 42 43 L 4 43 L 4 62 L 59 62 / a337: a swan necked hook with a low box across its shaft
+1067E / M 31 3 L 68 3 L 68 97 L 4 97 C 10 81 20 69 31 57 Z / a338: a boot or lower leg seen from the side
+1067F / M 5 3 L 36 55 C 46 74 42 97 27 97 C 12 97 8 74 18 55 L 49 3 / a339: a loop of cord that hangs down, its two ends crossed at the top
+10680 / M 9 17 C 27 -2 56 -2 74 16 M 4 67 C 8 98 45 107 69 90 M 45 35 L 109 35 L 109 64 L 45 64 / a340: two curved arms, above and below, with a square bracket between
+10681 / M 62 56 C 40 36 4 40 4 64 C 4 94 56 90 80 74 C 104 56 134 56 132 76 C 130 92 104 97 76 97 M 64 70 L 68 34 C 70 14 100 14 100 34 L 96 60 / a341: a snaking loop with a tall round hump rising behind it
+10682 / W .85 M 20 53 C 21 27 33 3 43 3 C 53 3 66 27 67 53 M 10 55 L 30 55 M 58 55 L 78 55 M 8 71 L 3 97 M 20 71 L 20 97 M 32 71 L 37 97 M 56 71 L 51 97 M 68 71 L 68 97 M 80 71 L 85 97 / a342: a tall arch whose two feet each rest on three short strokes
+10683 / M 12 97 L 46 58 C 61 36 57 15 39 15 C 21 15 17 36 32 58 L 66 97 M 3 3 L 27 22 M 75 3 L 51 22 M 17 3 L 4 17 M 61 3 L 74 17 / a343: a loop of cord with crossed ends and a small cross on each side at the top
+10684 / W .85 M 4 33 C 11 18 20 17 29 23 C 40 29 45 16 56 17 C 64 19 66 27 76 25 C 88 20 98 13 107 33 M 90 -1 L 90 20 M 80 7 L 101 7 M 12 42 L 12 97 M 98 42 L 98 97 M 12 49 L 98 49 M 3 97 L 30 97 M 81 97 L 108 97 M 24 92 C 24 68 30 50 39 50 C 48 50 55 68 55 93 C 55 68 62 50 71 50 C 80 50 86 68 86 92 / a344: a frame with two arches inside, under a wavy line with a small cross
+10685 / O 31 28 26 26 M 4 3 L 58 55 M 58 3 L 4 55 M 31 54 L 31 97 M 31 82 L 51 82 / a345: a ring crossed by two strokes, on a post with one side peg
+10686 / M 3 3 L 3 97 L 55 97 L 55 49 M 3 58 L 55 58 / a346: a chair: a tall back, a seat, and a box below
+10687 / O 30 33 27 24 M 6 3 L 30 33 L 54 3 M 30 57 L 30 97 M 56 23 L 77 23 M 56 37 L 77 37 / a347: a ring on a post, with a forked stroke at the top and two bars at the right
+10688 / M 58 18 L 28 44 C 18 56 30 68 44 60 L 74 44 M 26 58 L 8 78 C 0 92 10 98 20 96 M 44 4 C 60 0 66 10 66 24 M 46 46 L 72 28 C 84 22 90 30 89 40 / a348: a running shape: a bent body, a curled foot and two hooked arms
+10689 / M 47 15 C 41 5 33 3 24 3 C 11 3 4 11 4 21 C 4 43 38 40 38 57 L 17 75 L 25 97 / a349: a round hook that runs down into a zigzag tail
+1068A / M 46 3 L 46 19 M 32 28 L 67 28 M 17 97 C 17 62 34 39 46 39 C 58 39 75 62 75 97 M 26 34 C 15 45 8 58 5 74 / a350: a tall arch under a bar and a short stroke, with a curved stroke at the left
+1068B / M 26 3 C 11 6 4 17 4 31 C 4 58 42 58 42 80 C 42 91 38 96 28 97 M 20 34 L 51 30 M 22 76 L 16 88 / a351: a long S curve with one stroke in each of its bays
+1068C / M 26 3 L 26 19 M 3 28 L 49 28 C 42 45 5 65 5 97 M 3 28 C 10 45 47 65 47 97 / a352: an hourglass on two bowed legs, with a bar and a short stroke on top
+1068D / M 18 19 L 4 77 L 101 77 Z M 65 51 L 59 77 / a353: a long low triangle with a short stroke across its narrow end
+1068E / M 17 3 L 70 3 M 43 3 L 43 97 M 43 44 L 71 44 M 71 29 L 71 61 D 4 66 .8 M 18 58 L 31 51 / a354: a barred post with a small barred peg at the right, a dot and a stroke at the left
+1068F / M 4 3 L 37 40 L 69 3 M 37 40 L 37 97 M 60 13 L 75 29 M 68 36 L 82 21 / a355: a forked post with a small barred peg on its right arm
+10690 / M 4 3 L 4 42 L 46 37 C 27 45 21 73 21 97 L 66 97 C 66 50 44 12 4 3 Z / a356: a sail like curve with two inner sides and a level foot
+10691 / M 10 97 L 14 36 C 15 27 20 23 28 23 L 54 23 C 62 23 66 28 67 36 L 71 97 L 42 80 Z M 15 3 C 28 3 34 11 34 23 M 14 38 C 28 57 54 61 77 51 M 3 69 L 34 69 D 48 39 .8 / a357: a masked head: a square crown with a plume, an eye, and a curved band
+10692 / M 32 3 L 32 97 M 3 3 L 51 55 L 32 76 / a358: a post crossed by a slanting stroke that bends back to it
+10693 / M 78 9 L 46 9 C 17 9 4 27 4 52 C 4 78 17 97 46 97 L 78 97 L 78 82 M 63 3 L 63 17 M 13 24 L 39 55 L 16 84 / a359: a wide crescent open to the right, with an angle inside and marks at both ends
+10694 / B 3 33 75 69 M 39 33 L 39 69 / a360: a wide low box split by an upright
+10695 / M 3 3 C 16 10 23 21 23 41 L 71 41 C 71 21 78 10 91 3 M 47 41 L 47 97 M 30 97 L 64 97 M 33 3 C 40 11 42 17 42 23 L 52 23 C 52 17 54 11 61 3 / a361: a footed cup with two flaring sides and a small cup above
+10696 / O 40 50 19 17 M 17 3 L 28 36 M 40 3 L 40 33 M 63 3 L 52 36 M 3 57 L 22 57 M 40 67 L 40 97 M 25 80 L 55 80 M 21 97 L 59 97 / a362: a ring with three rays above, a handle at the left and a barred foot
+10697 / M 31 3 L 31 97 M 15 3 L 47 3 M 15 97 L 47 97 M 71 32 C 50 38 36 29 22 29 C 10 29 3 34 3 40 C 3 47 10 52 22 52 C 36 52 50 43 71 49 M 68 20 C 79 32 79 49 68 61 / a363: a barred post with a fish shaped loop laid across it
+10698 / W .9 M 4 11 C 12 3 17 3 23 3 C 35 3 41 10 40 24 C 40 45 34 68 33 97 M 72 13 L 17 37 L 72 61 D 58 37 .7 M 76 3 C 103 22 103 54 77 73 / a364: a hooked staff crossed by an angle, with a dot and a curve at the right
+10699 / M 4 35 C 8 14 20 3 37 3 C 54 3 66 14 70 35 M 37 3 L 37 97 L 62 87 M 37 82 L 59 72 / a365: an umbrella like arch on a post with two slanting strokes at the foot
+1069A / M 33 3 L 24 22 M 51 3 L 60 22 M 4 43 C 16 20 28 37 42 36 C 56 37 68 20 80 43 M 4 62 C 16 39 28 56 42 55 C 56 56 68 39 80 62 M 21 66 L 14 97 M 63 66 L 70 97 / a366: two wavy lines, with two strokes above and two below that spread
+1069B / W .9 M 60 3 C 41 10 27 28 27 52 C 27 72 37 97 46 97 C 56 95 71 73 71 48 C 71 36 70 27 67 18 M 27 48 L 71 48 M 19 31 L 4 31 L 4 59 M 82 31 C 91 22 102 29 102 40 L 102 59 / a367: a pointed oval with a bar inside and a small bent arm on each side
+1069C / M 19 51 C 9 48 4 38 4 28 C 4 13 15 3 30 3 C 45 3 56 13 56 28 C 56 38 51 48 41 51 M 30 43 L 30 97 D 20 26 .7 D 40 26 .7 / a368: a round face with two eyes, open below, on a tall post
+1069D / W .85 M 18 4 L 40 6 C 64 8 64 32 54 48 C 42 66 14 74 5 97 M 16 46 L 62 90 M 34 36 L 76 74 M 26 84 L 20 97 M 40 86 L 36 97 / a369: a creature: a curved neck and body crossed by two long limbs, with two small strokes
+1069E / M 3 97 L 3 3 L 51 3 L 51 52 L 3 52 / a370: a flag: a square on the upper part of a tall post
+1069F / M 37 3 L 79 3 M 57 3 L 57 97 M 4 74 C 28 104 86 104 111 74 M 21 55 L 49 73 M 94 55 L 66 73 M 41 21 L 35 38 M 79 33 L 112 33 / a371: a ship: a curved hull, a barred mast, two stays and two loose strokes
+106A0 / M 4 28 L 67 28 L 35 97 Z M 6 97 L 64 97 / a400-vas: vessel: a pointed cup on a level foot
+106A1 / M 13 28 L 76 28 L 51 97 L 37 97 Z M 21 97 L 68 97 M 3 62 L 25 62 M 64 62 L 86 62 / a401-vas: vessel: a narrow cup on a foot, with a level handle on each side
+106A2 / M 4 28 L 72 28 L 56 97 L 20 97 Z / a402-vas: vessel: a plain bucket that narrows to the foot
+106A3 / M 4 14 L 72 14 L 57 78 L 19 78 Z M 19 78 L 19 97 L 57 97 L 57 78 / a403-vas: vessel: a tall bucket on a square stand
+106A4 / M 14 28 L 82 28 L 66 97 L 30 97 Z M 18 50 C 8 47 3 52 3 59 C 3 66 9 70 23 67 / a404-vas: vessel: a bucket with a round handle at the left
+106A5 / M 14 28 L 82 28 L 66 97 L 30 97 Z M 18 50 C 8 47 3 52 3 59 C 3 66 9 70 23 67 M 78 50 C 88 47 93 52 93 59 C 93 66 87 70 73 67 / a405-vas: vessel: a bucket with a round handle on each side
+106A6 / M 20 33 L 90 33 L 73 97 L 37 97 Z M 20 33 C 25 14 38 3 55 3 C 72 3 85 14 90 33 M 26 19 C 10 14 3 20 3 26 C 3 34 10 36 20 34 M 84 19 C 100 14 107 20 107 26 C 107 34 100 36 90 34 / a406-vas: vessel: a bucket with a domed lid and a round handle on each side
+106A7 / M 4 29 L 71 29 L 56 97 L 19 97 Z M 5 29 C 0 17 5 10 12 10 C 20 10 23 17 20 29 M 70 29 C 75 17 70 10 63 10 C 55 10 52 17 55 29 / a407-vas: vessel: a bucket with two round handles standing on its rim
+106A8 / M 38 97 L 49 62 L 92 3 L 4 3 L 49 62 M 15 97 C 17 78 26 64 38 52 M 81 97 C 78 78 70 64 60 52 M 17 23 C 7 23 3 28 3 34 C 3 43 12 44 25 40 M 79 23 C 89 23 93 28 93 34 C 93 43 84 44 71 40 / a408-vas: vessel: a pointed bowl on three legs with a round handle on each side
+106A9 / M 4 3 L 85 3 C 85 35 68 52 44.5 52 C 21 52 4 35 4 3 Z M 44.5 52 L 44.5 97 M 31 50 C 18 62 12 78 12 97 M 58 50 C 71 62 77 78 77 97 / a409-vas: vessel: a round bowl on three legs
+106AA / M 4 19 L 86 19 C 85 42 68 54 45 54 C 22 54 5 42 4 19 Z M 45 54 L 45 97 M 31 52 C 18 63 12 79 12 97 M 59 52 C 72 63 78 79 78 97 M 4 19 C 1 7 6 3 12 3 C 20 3 22 10 19 19 M 86 19 C 89 7 84 3 78 3 C 70 3 68 10 71 19 / a410-vas: vessel: a round bowl on three legs, with two round handles on its rim
+106AB / M 23 3 L 104 3 C 104 35 87 52 63.5 52 C 40 52 23 35 23 3 Z M 63.5 52 L 63.5 97 M 50 50 C 37 62 31 78 31 97 M 77 50 C 90 62 96 78 96 97 M 3 21 L 26 21 M 101 21 L 124 21 / a411-vas: vessel: a round bowl on three legs, with a level handle on each side
+106AC / W .9 M 17 3 L 58 3 L 48 33 C 62 37 70 47 70 58 C 70 74 53 76 53 97 L 24 97 C 24 76 6 74 6 58 C 6 47 14 37 28 33 Z M 20 11 C 7 8 2 14 2 22 C 2 31 11 35 27 31 / a412-vas: vessel: a round jug with a flaring neck and one handle
+106AD / M 24 3 L 97 3 M 26 3 C 14 40 42 65 42 97 L 69 97 C 69 65 97 40 85 3 M 24 8 C 9 4 3 9 3 15 C 3 23 11 26 23 23 / a413-vas: vessel: a tall jar with sloping shoulders and one handle at the rim
+106AE / M 23 29 L 88 29 M 26 29 C 27 47 13 50 13 66 C 13 80 24 85 37 97 L 63 97 C 76 85 86 80 86 66 C 86 50 73 47 73 29 M 26 33 C 10 28 3 34 3 40 C 3 48 11 51 22 47 / a414-vas: vessel: a squat round pot with a wide rim and one handle
+106AF / M 5 3 L 76 3 M 18 3 C 21 23 4 27 4 41 C 4 54 19 80 32 97 L 50 97 C 63 80 78 54 78 41 C 78 27 61 23 63 3 / a415-vas: vessel: a storage jar with a wide rim, broad shoulders and a narrow foot

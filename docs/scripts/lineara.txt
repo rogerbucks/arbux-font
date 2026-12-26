@@ -1,0 +1,352 @@
+LINEARA: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+Linear A signs are line drawings scratched into clay: syllables, goods and measures.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+10600 | 𐘀 | 50 | 99 | ab001: an upright with one arm to the right at mid height
+U+10601 | 𐘁 | 69 | 99 | ab002: a plain upright cross
+U+10602 | 𐘂 | 69 | 99 | ab003: an upright crossed by two level bars
+U+10603 | 𐘃 | 68 | 99 | ab004: a branch: an upright with three pairs of rising twigs
+U+10604 | 𐘄 | 57 | 99 | ab005: an upright under a long bar, with a shorter bar below
+U+10605 | 𐘅 | 57 | 99 | ab006: a level bar, a dot below it, and a short upright
+U+10606 | 𐘆 | 62 | 99 | ab007: a level bar over three short strokes, with an upright below
+U+10607 | 𐘇 | 62 | 99 | ab008: two short uprights joined by a bar that stands on a post
+U+10608 | 𐘈 | 62 | 99 | ab009: an upright with a two pronged fork held out to the right
+U+10609 | 𐘉 | 57 | 99 | ab010: a tall curved arm with an upright and a bar hung inside it
+U+1060A | 𐘊 | 62 | 102 | ab011: a bent arm: out to the left, back, and then down
+U+1060B | 𐘋 | 87 | 101 | ab013: two leaning loops joined by a bar, one on a post, the other over two slanting strokes
+U+1060C | 𐘌 | 67 | 101 | ab016: a ring with two side arms on a post, above a separate ground line
+U+1060D | 𐘍 | 43 | 101 | ab017: a ring on a post with a cross bar just below it
+U+1060E | 𐘎 | 59 | 100 | ab020: an arrow that points up, with a bar across its shaft
+U+1060F | 𐘏 | 84 | 99 | ab021: sheep: a post with a round loop to its left and a bar that crosses it
+U+10610 | 𐘐 | 98 | 100 | ab021f: ewe: the sheep sign with two spread legs beside its post
+U+10611 | 𐘑 | 84 | 99 | ab021m: ram: the sheep sign with two more bars across its post
+U+10612 | 𐘒 | 113 | 100 | ab022: goat: two peaked horns in a zigzag, a post, and a beard stroke
+U+10613 | 𐘓 | 113 | 100 | ab022f: she goat: the goat sign with a second slanting stroke on the right
+U+10614 | 𐘔 | 113 | 100 | ab022m: he goat: the goat sign with two bars across its post
+U+10615 | 𐘕 | 71 | 102 | ab023: ox: a leaning loop on a post, a bar, and an ear stroke
+U+10616 | 𐘖 | 71 | 102 | ab023m: bull: the ox sign with two bars across its post
+U+10617 | 𐘗 | 57 | 99 | ab024: an upright with long bars at top and foot and a short one between
+U+10618 | 𐘘 | 81 | 102 | ab026: two round horns that curl inwards on a post
+U+10619 | 𐘙 | 79 | 99 | ab027: a trident: a round fork with a central post
+U+1061A | 𐘚 | 71 | 99 | ab028: a hand with three raised fingers, a thumb curled below and a wrist
+U+1061B | 𐘛 | 93 | 99 | a028b: a hand with four raised fingers, joined to a small barred post
+U+1061C | 𐘜 | 79 | 99 | ab029: three stalks that rise from one ground line, each with a cross bar
+U+1061D | 𐘝 | 87 | 104 | ab030: figs: a bar on a post with a small cross at each end
+U+1061E | 𐘞 | 77 | 102 | ab031: a fork: two arms that open upwards from a post
+U+1061F | 𐘟 | 68 | 103 | ab034: a tall crescent, open to the right
+U+10620 | 𐘠 | 81 | 100 | ab037: two legs that meet in a point at the top
+U+10621 | 𐘡 | 81 | 100 | ab038: a point on two legs with one bar across both and a bar on each
+U+10622 | 𐘢 | 69 | 99 | ab039: a bell shaped dome over a ground line, with a cross on its axis
+U+10623 | 𐘣 | 59 | 99 | ab040: a quarter dome divided by an upright and a level bar
+U+10624 | 𐘤 | 58 | 99 | ab041: a post through a low cup whose sides curl inwards
+U+10625 | 𐘥 | 74 | 99 | ab044: a star of eight rays
+U+10626 | 𐘦 | 82 | 100 | ab045: a gabled house on three posts, with a short stroke on each roof slope
+U+10627 | 𐘧 | 71 | 100 | ab046: two crossed poles, each with a foot to the right
+U+10628 | 𐘨 | 58 | 102 | ab047: two crossed strokes with a ring over the crossing
+U+10629 | 𐘩 | 110 | 99 | ab048: two groups of four short strokes above two arms that cross and bend down
+U+1062A | 𐘪 | 83 | 109 | ab049: three small barred posts under a wavy line
+U+1062B | 𐘫 | 73 | 101 | ab050: a wading creature: a hooked neck and three legs with flat feet
+U+1062C | 𐘬 | 99 | 102 | ab051: a hooked staff holding a cross bar, with a stick man beside it
+U+1062D | 𐘭 | 52 | 101 | ab053: a swan necked hook with a flat foot and a small ring at its bend
+U+1062E | 𐘮 | 71 | 99 | ab054: a tall frame with a bar half way and a post below it
+U+1062F | 𐘯 | 56 | 99 | ab055: a ladder with two rungs
+U+10630 | 𐘰 | 56 | 99 | ab056: a ladder with three rungs
+U+10631 | 𐘱 | 56 | 99 | ab057: a closed tall box with a rung near the top and one near the foot
+U+10632 | 𐘲 | 62 | 99 | ab058: a squared spiral that is open to the right
+U+10633 | 𐘳 | 61 | 99 | ab059: a square bracket whose two ends turn inwards
+U+10634 | 𐘴 | 67 | 99 | ab060: an upright with a foot that rises into a round hook
+U+10635 | 𐘵 | 69 | 100 | ab061: a stepped block with a round bulge inside and another beside it
+U+10636 | 𐘶 | 70 | 99 | ab065: an upright with an arch springing from it and a small stand under the arch
+U+10637 | 𐘷 | 74 | 99 | ab066: a flaring vessel on a post, with three dots inside
+U+10638 | 𐘸 | 72 | 100 | ab067: a pointed jar on a foot, with a bar inside and a cross stroke at its lip
+U+10639 | 𐘹 | 70 | 99 | ab069: a triangle that points down on a ground line, cut by a tall post
+U+1063A | 𐘺 | 62 | 101 | ab070: a bow of ribbon: a round loop above two long tails
+U+1063B | 𐘻 | 57 | 101 | ab073: a tall upright that swings round into a bowl, with a hook and a dot inside
+U+1063C | 𐘼 | 76 | 101 | ab074: an open curve with a bulge inside and three rays to its right
+U+1063D | 𐘽 | 77 | 103 | ab076: two snaking curves side by side
+U+1063E | 𐘾 | 100 | 91 | ab077: a wheel: a ring with a cross inside
+U+1063F | 𐘿 | 100 | 91 | ab078: a ring with three dots inside
+U+10640 | 𐙀 | 95 | 103 | ab079: an oval body with three short legs on each side and a stroke within
+U+10641 | 𐙁 | 120 | 78 | ab080: a triangle on the ground with a raised arm on each side
+U+10642 | 𐙂 | 40 | 103 | ab081: two angles that point right, one hanging from the other
+U+10643 | 𐙃 | 61 | 103 | ab082: two half rings, each with three rays, beside a short upright
+U+10644 | 𐙄 | 105 | 68 | ab085: a boot shaped animal head with a single dot for an eye
+U+10645 | 𐙅 | 190 | 56 | ab086: a boat or fish shape with a raised prow, a slanting stroke and a bar near the stern
+U+10646 | 𐙆 | 39 | 101 | ab087: a post with a wavy ribbon hanging from its top
+U+10647 | 𐙇 | 76 | 99 | a100-102: a man: a stick figure with spread legs, two bars, and a triangle at the shoulder
+U+10648 | 𐙈 | 107 | 99 | ab118: scales: a beam on a short post with two triangular pans below
+U+10649 | 𐙉 | 57 | 99 | ab120: wheat: a post under a level bar, with a ring round its upper part
+U+1064A | 𐙊 | 57 | 99 | a120b: wheat: a post under two level bars, with a round cup below the second
+U+1064B | 𐙋 | 76 | 101 | ab122: olives: three small rings above a post with two branches
+U+1064C | 𐙌 | 74 | 101 | ab123: a tall box with a pointed roof, two inner bars and a round handle at the left
+U+1064D | 𐙍 | 74 | 99 | ab131a: wine: a frame open at the top right, with three legs and two slanting strokes
+U+1064E | 𐙎 | 74 | 99 | ab131b: wine: a frame open at the top right, on two legs
+U+1064F | 𐙏 | 76 | 119 | a131c: wine: a frame open at the top right, on four legs, with a forked stroke above
+U+10650 | 𐙐 | 74 | 99 | ab164: a square box with a half ring inside each of its sides
+U+10651 | 𐙑 | 57 | 99 | ab171: an upright with long bars at both ends and two short bars between
+U+10652 | 𐙒 | 69 | 99 | ab180: a cut hide or cloth: straight on the left, deeply notched on the right
+U+10653 | 𐙓 | 101 | 99 | ab188: a tall box crossed by a bar that runs out to a slanting side
+U+10654 | 𐙔 | 91 | 95 | ab191: a mushroom like dome with a smaller bowl hanging from its left half
+U+10655 | 𐙕 | 65 | 109 | a301: a post with a round loop to its left and a long leg slanting down
+U+10656 | 𐙖 | 60 | 100 | a302: a leaning staff with three parallel strokes to its left
+U+10657 | 𐙗 | 46 | 101 | a303: a dot over a short post, with three rays to its right
+U+10658 | 𐙘 | 59 | 100 | a304: a plain tall arrow that points up
+U+10659 | 𐙙 | 50 | 103 | a305: a zigzag like a letter sigma, with turned ends
+U+1065A | 𐙚 | 76 | 101 | a306: two bowed legs under an open loop, a dot and two small strokes
+U+1065B | 𐙛 | 68 | 99 | a307: a post with two bowed legs beside it, crossed by two bars
+U+1065C | 𐙜 | 92 | 81 | a308: a triangle that points left, split by a level bar
+U+1065D | 𐙝 | 100 | 91 | a309a: a plain large ring
+U+1065E | 𐙞 | 88 | 107 | a309b: a large ring resting on a low arch
+U+1065F | 𐙟 | 100 | 91 | a309c: a small ring inside a large one
+U+10660 | 𐙠 | 71 | 103 | a310: a thick crescent open to the right, divided by two short strokes
+U+10661 | 𐙡 | 128 | 85 | a311: a wide arch whose two ends curl inwards
+U+10662 | 𐙢 | 69 | 101 | a312: a tall triangle on a short post with a foot
+U+10663 | 𐙣 | 101 | 52 | a313a: a slanting stroke with an arch at its upper left end
+U+10664 | 𐙤 | 131 | 46 | a313b: a level stroke with an arch at its right end
+U+10665 | 𐙥 | 101 | 52 | a313c: a slanting stroke with an arch at its lower right end
+U+10666 | 𐙦 | 83 | 106 | a314: three snaking lines that flow down to one foot
+U+10667 | 𐙧 | 48 | 103 | a315: a hook: a leaning shaft that curls up at the foot, with one cross stroke
+U+10668 | 𐙨 | 61 | 102 | a316: a post with an arm to the right, and two pairs of slanting strokes
+U+10669 | 𐙩 | 74 | 99 | a317: a wide box threaded on a tall upright
+U+1066A | 𐙪 | 72 | 100 | a318: two crossed poles joined by a bar at the top
+U+1066B | 𐙫 | 57 | 99 | a319: an upright with a long bar at each end
+U+1066C | 𐙬 | 69 | 102 | a320: a ring on two spread legs
+U+1066D | 𐙭 | 106 | 101 | a321: a rounded frame on a footed post, with two barred pegs through each side
+U+1066E | 𐙮 | 96 | 103 | a322: a bag or loaf: a wide oval with a round top on it
+U+1066F | 𐙯 | 68 | 99 | a323: a pointed dome split by a tall upright
+U+10670 | 𐙰 | 87 | 103 | a324: a leaning ladder with two rungs, one side ending in a hook
+U+10671 | 𐙱 | 58 | 101 | a325: a large ring on a short footed post
+U+10672 | 𐙲 | 58 | 101 | a326: a large ring split by the tall post it stands on
+U+10673 | 𐙳 | 76 | 99 | a327: a post that carries a grid of two columns and three rows
+U+10674 | 𐙴 | 82 | 99 | a328: a barred post with a small slanting barred peg on each side
+U+10675 | 𐙵 | 63 | 101 | a329: a ring on a post, with two strokes that spread to the right
+U+10676 | 𐙶 | 212 | 67 | a330: a fish: a crossed tail at the left and a body notched at the right
+U+10677 | 𐙷 | 74 | 99 | a331: a box in four panes with a dot in each
+U+10678 | 𐙸 | 55 | 100 | a332: a leaning staff with two parallel strokes to its left
+U+10679 | 𐙹 | 72 | 102 | a333: a ring with two short horns, on a post with a cross bar
+U+1067A | 𐙺 | 67 | 106 | a334: a leaning hooked staff with a foot, a bar, and two strokes at the head
+U+1067B | 𐙻 | 75 | 99 | a335: a sieve like vessel: an open top, rows of dots, and an open foot
+U+1067C | 𐙼 | 99 | 107 | a336: the head of an animal with two round ears, an eye and a snout
+U+1067D | 𐙽 | 58 | 101 | a337: a swan necked hook with a low box across its shaft
+U+1067E | 𐙾 | 73 | 99 | a338: a boot or lower leg seen from the side
+U+1067F | 𐙿 | 51 | 104 | a339: a loop of cord that hangs down, its two ends crossed at the top
+U+10680 | 𐚀 | 109 | 103 | a340: two curved arms, above and below, with a square bracket between
+U+10681 | 𐚁 | 153 | 88 | a341: a snaking loop with a tall round hump rising behind it
+U+10682 | 𐚂 | 86 | 101 | a342: a tall arch whose two feet each rest on three short strokes
+U+10683 | 𐚃 | 77 | 100 | a343: a loop of cord with crossed ends and a small cross on each side at the top
+U+10684 | 𐚄 | 108 | 102 | a344: a frame with two arches inside, under a wavy line with a small cross
+U+10685 | 𐚅 | 61 | 101 | a345: a ring crossed by two strokes, on a post with one side peg
+U+10686 | 𐚆 | 59 | 99 | a346: a chair: a tall back, a seat, and a box below
+U+10687 | 𐚇 | 77 | 101 | a347: a ring on a post, with a forked stroke at the top and two bars at the right
+U+10688 | 𐚈 | 89 | 102 | a348: a running shape: a bent body, a curled foot and two hooked arms
+U+10689 | 𐚉 | 47 | 102 | a349: a round hook that runs down into a zigzag tail
+U+1068A | 𐚊 | 80 | 99 | a350: a tall arch under a bar and a short stroke, with a curved stroke at the left
+U+1068B | 𐚋 | 51 | 102 | a351: a long S curve with one stroke in each of its bays
+U+1068C | 𐚌 | 51 | 99 | a352: an hourglass on two bowed legs, with a bar and a short stroke on top
+U+1068D | 𐚍 | 164 | 64 | a353: a long low triangle with a short stroke across its narrow end
+U+1068E | 𐚎 | 76 | 99 | a354: a barred post with a small barred peg at the right, a dot and a stroke at the left
+U+1068F | 𐚏 | 82 | 102 | a355: a forked post with a small barred peg on its right arm
+U+10690 | 𐚐 | 69 | 101 | a356: a sail like curve with two inner sides and a level foot
+U+10691 | 𐚑 | 80 | 100 | a357: a masked head: a square crown with a plume, an eye, and a curved band
+U+10692 | 𐚒 | 54 | 100 | a358: a post crossed by a slanting stroke that bends back to it
+U+10693 | 𐚓 | 81 | 101 | a359: a wide crescent open to the right, with an angle inside and marks at both ends
+U+10694 | 𐚔 | 180 | 43 | a360: a wide low box split by an upright
+U+10695 | 𐚕 | 90 | 102 | a361: a footed cup with two flaring sides and a small cup above
+U+10696 | 𐚖 | 67 | 101 | a362: a ring with three rays above, a handle at the left and a barred foot
+U+10697 | 𐚗 | 80 | 99 | a363: a barred post with a fish shaped loop laid across it
+U+10698 | 𐚘 | 95 | 101 | a364: a hooked staff crossed by an angle, with a dot and a curve at the right
+U+10699 | 𐚙 | 71 | 103 | a365: an umbrella like arch on a post with two slanting strokes at the foot
+U+1069A | 𐚚 | 82 | 102 | a366: two wavy lines, with two strokes above and two below that spread
+U+1069B | 𐚛 | 95 | 104 | a367: a pointed oval with a bar inside and a small bent arm on each side
+U+1069C | 𐚜 | 58 | 101 | a368: a round face with two eyes, open below, on a tall post
+U+1069D | 𐚝 | 73 | 101 | a369: a creature: a curved neck and body crossed by two long limbs, with two small strokes
+U+1069E | 𐚞 | 55 | 99 | a370: a flag: a square on the upper part of a tall post
+U+1069F | 𐚟 | 113 | 101 | a371: a ship: a curved hull, a barred mast, two stays and two loose strokes
+U+106A0 | 𐚠 | 94 | 74 | a400-vas: vessel: a pointed cup on a level foot
+U+106A1 | 𐚡 | 119 | 74 | a401-vas: vessel: a narrow cup on a foot, with a level handle on each side
+U+106A2 | 𐚢 | 101 | 74 | a402-vas: vessel: a plain bucket that narrows to the foot
+U+106A3 | 𐚣 | 84 | 89 | a403-vas: vessel: a tall bucket on a square stand
+U+106A4 | 𐚤 | 115 | 74 | a404-vas: vessel: a bucket with a round handle at the left
+U+106A5 | 𐚥 | 130 | 74 | a405-vas: vessel: a bucket with a round handle on each side
+U+106A6 | 𐚦 | 107 | 101 | a406-vas: vessel: a bucket with a domed lid and a round handle on each side
+U+106A7 | 𐚧 | 81 | 92 | a407-vas: vessel: a bucket with two round handles standing on its rim
+U+106A8 | 𐚨 | 95 | 101 | a408-vas: vessel: a pointed bowl on three legs with a round handle on each side
+U+106A9 | 𐚩 | 90 | 99 | a409-vas: vessel: a round bowl on three legs
+U+106AA | 𐚪 | 87 | 102 | a410-vas: vessel: a round bowl on three legs, with two round handles on its rim
+U+106AB | 𐚫 | 127 | 99 | a411-vas: vessel: a round bowl on three legs, with a level handle on each side
+U+106AC | 𐚬 | 72 | 99 | a412-vas: vessel: a round jug with a flaring neck and one handle
+U+106AD | 𐚭 | 99 | 99 | a413-vas: vessel: a tall jar with sloping shoulders and one handle at the rim
+U+106AE | 𐚮 | 121 | 74 | a414-vas: vessel: a squat round pot with a wide rim and one handle
+U+106AF | 𐚯 | 82 | 99 | a415-vas: vessel: a storage jar with a wide rim, broad shoulders and a narrow foot
+U+106B0 | 𐚰 | 82 | 99 | a416-vas: a wide jar with an arch drawn on its belly
+U+106B1 | 𐚱 | 102 | 101 | a417-vas: a basket with two round ears and a woven lattice
+U+106B2 | 𐚲 | 85 | 103 | a418-vas: an animal head vessel with a horn, an ear, an eye and a broad muzzle
+U+106B3 | 𐚳 | 56 | 99 | a501: a post with a rising arm, and a small cross below it
+U+106B4 | 𐚴 | 83 | 99 | a502: a post with a two-toothed comb on top and a bowl and a bar below
+U+106B5 | 𐚵 | 66 | 109 | a503: a reversed R tied by a slanting bar to a short post
+U+106B6 | 𐚶 | 89 | 99 | a504: a tall cross with a smaller cross joined at its lower right
+U+106B7 | 𐚷 | 90 | 99 | a505: a post with three bars, the lowest ending in a small cross
+U+106B8 | 𐚸 | 92 | 101 | a506: a bar over three short strokes and a post, with a dotted disc beside it
+U+106B9 | 𐚹 | 65 | 99 | a508: a goblet on a foot with three stalks standing in it
+U+106BA | 𐚺 | 100 | 101 | a509: a goblet with two stalks, its rim running into a long-legged beast
+U+106BB | 𐚻 | 100 | 101 | a510: a goblet whose rim runs into a long-legged beast
+U+106BC | 𐚼 | 135 | 101 | a511: a goblet joined to a long-legged beast, with a trident beside it
+U+106BD | 𐚽 | 66 | 99 | a512: a post with a loop on top and an anchor below
+U+106BE | 𐚾 | 112 | 102 | a513: a wavy roof over a post with two bars, a stroke and a zigzag
+U+106BF | 𐚿 | 85 | 99 | a515: a post with a two-toothed comb above and two curls below
+U+106C0 | 𐛀 | 71 | 99 | a516: a fork crossed by a ring, over a loop and a post
+U+106C1 | 𐛁 | 87 | 109 | a520: a three-pronged fork on a loop, beside a reversed R
+U+106C2 | 𐛂 | 74 | 104 | a521: a looped post with two loose strokes and a zigzag
+U+106C3 | 𐛃 | 68 | 101 | a523: a bracket on a post with two spreading legs
+U+106C4 | 𐛄 | 120 | 99 | a524: a small roof shape beside a jar with one handle
+U+106C5 | 𐛅 | 82 | 99 | a525: an arch crossed by bars with a string of six dots above
+U+106C6 | 𐛆 | 80 | 101 | a526: an arch crossed by bars with a wheel on top
+U+106C7 | 𐛇 | 89 | 101 | a527: a slanting comb over a barred quarter dome
+U+106C8 | 𐛈 | 62 | 99 | a528: a bar and three short strokes over an anchor
+U+106C9 | 𐛉 | 84 | 99 | a529: a post with a two-toothed comb above and an anchor below
+U+106CA | 𐛊 | 98 | 101 | a530: two loops on one bar, an anchor below and two dashes
+U+106CB | 𐛋 | 115 | 101 | a531: two loops, an anchor and two dashes with a small footed cup
+U+106CC | 𐛌 | 74 | 99 | a532: a pot with three dots standing on an anchor
+U+106CD | 𐛍 | 87 | 102 | a534: a crook joined to a striding figure over a string of six dots
+U+106CE | 𐛎 | 70 | 100 | a535: a zigzag above a low table with three legs
+U+106CF | 𐛏 | 71 | 99 | a536: a doorway with a small footed triangle inside
+U+106D0 | 𐛐 | 99 | 101 | a537: a dotted disc over a long rail with three posts
+U+106D1 | 𐛑 | 56 | 99 | a538: two curls above a box with three layers
+U+106D2 | 𐛒 | 55 | 101 | a539: a wheel on top of a box with three layers
+U+106D3 | 𐛓 | 98 | 102 | a540: a square spiral joined to a big hook with two dashes
+U+106D4 | 𐛔 | 67 | 101 | a541: an angle holding a wheel and an open curl
+U+106D5 | 𐛕 | 127 | 101 | a542: a barred post, a box on a pole and a dotted disc
+U+106D6 | 𐛖 | 71 | 102 | a545: a looped post joined to a small cup, with loose strokes
+U+106D7 | 𐛗 | 70 | 99 | a547: a cross standing in a cone on a flat foot
+U+106D8 | 𐛘 | 77 | 99 | a548: a post beside a dome with a bar across it
+U+106D9 | 𐛙 | 76 | 101 | a549: a dome beside a post, with six dots sloping down over it
+U+106DA | 𐛚 | 76 | 101 | a550: a barred dome with two curls on a stem above
+U+106DB | 𐛛 | 76 | 100 | a551: a barred dome with a small fork and loop on top
+U+106DC | 𐛜 | 76 | 101 | a552: a barred dome with a wheel above it
+U+106DD | 𐛝 | 92 | 109 | a553: a deep hook round a curl and a dot, beside a reversed R
+U+106DE | 𐛞 | 61 | 101 | a554: a tall bracket standing on a large wheel
+U+106DF | 𐛟 | 104 | 101 | a555: a barred ring on a post with two bars, beside a dotted disc
+U+106E0 | 𐛠 | 97 | 83 | a556: a triangle with two raised arms over a string of dots
+U+106E1 | 𐛡 | 76 | 99 | a557: a triangle with raised arms under a bracket on a stem
+U+106E2 | 𐛢 | 76 | 99 | a559: a triangle with raised arms and two curls on a stem
+U+106E3 | 𐛣 | 59 | 99 | a563: two triangles with raised arms, one above the other
+U+106E4 | 𐛤 | 74 | 89 | a564: a zigzag above a string of six dots
+U+106E5 | 𐛥 | 110 | 99 | a565: a boat with a raised prow, and a small barred box above
+U+106E6 | 𐛦 | 126 | 90 | a566: a boat with a raised prow and a stepped cabin
+U+106E7 | 𐛧 | 97 | 99 | a568: a standing figure like a ladder, with a flag and a wheel on a rod
+U+106E8 | 𐛨 | 131 | 99 | a569: a ladder-like figure with a flag, joined by a rod to an arched frame
+U+106E9 | 𐛩 | 98 | 102 | a570: a ladder-like figure with a flag, carrying a bow behind it
+U+106EA | 𐛪 | 82 | 99 | a571: a ladder-like figure with a flag, holding a bow straight out
+U+106EB | 𐛫 | 85 | 99 | a572: a ladder-like figure with a flag, holding a bow tilted down
+U+106EC | 𐛬 | 57 | 99 | a573: a barred ring on a post with one short arm
+U+106ED | 𐛭 | 57 | 99 | a574: a barred ring on a post with two bars below
+U+106EE | 𐛮 | 102 | 100 | a575: a barred ring on a post beside a looped, three-legged frame
+U+106EF | 𐛯 | 106 | 99 | a576: a barred ring on a post beside a zigzag branch with two bars
+U+106F0 | 𐛰 | 88 | 99 | a577: a barred ring on a post beside a ladder
+U+106F1 | 𐛱 | 91 | 101 | a578: a barred ring on a post beside a dotted disc
+U+106F2 | 𐛲 | 74 | 102 | a579: a barred ring on a post beside a zigzag
+U+106F3 | 𐛳 | 80 | 99 | a580: a barred ring on a post beside a small cross
+U+106F4 | 𐛴 | 80 | 99 | a581: a barred ring on a post beside a hooked stroke
+U+106F5 | 𐛵 | 82 | 99 | a582: a barred ring on a post beside a crossed hook
+U+106F6 | 𐛶 | 85 | 101 | a583: a barred ring on a post beside a hook with two legs
+U+106F7 | 𐛷 | 102 | 99 | a584: a barred ring on a post beside a half ring with two dashes and a T
+U+106F8 | 𐛸 | 90 | 99 | a585: a barred ring on a post beside a half ring with two dashes
+U+106F9 | 𐛹 | 98 | 99 | a586: a barred ring on a post beside two half rings, each with three dashes
+U+106FA | 𐛺 | 76 | 101 | a587: a cone holding a stalk, two leaves and three round flowers
+U+106FB | 𐛻 | 74 | 99 | a588: a high frame with an ear of corn hanging inside
+U+106FC | 𐛼 | 82 | 99 | a589: a high frame on three posts with a forked sprout inside
+U+106FD | 𐛽 | 119 | 99 | a591: a high frame with two strokes inside and a small gate beside it
+U+106FE | 𐛾 | 103 | 99 | a592: a high frame with two strokes inside, joined to a small gate
+U+106FF | 𐛿 | 73 | 100 | a594: a three-legged table with a small angle and curl above
+U+10700 | 𐜀 | 73 | 100 | a595: a three-legged table with a post and a curl standing on it
+U+10701 | 𐜁 | 72 | 101 | a596: a three-legged table with a wheel on top
+U+10702 | 𐜂 | 97 | 99 | a598: a high frame with a barred quarter dome at its foot
+U+10703 | 𐜃 | 101 | 99 | a600: a stretched hide with a sprout on it, and a cross beside it
+U+10704 | 𐜄 | 106 | 99 | a601: a stretched hide with a sprout on it, and a barred wedge beside it
+U+10705 | 𐜅 | 101 | 99 | a602: a stretched hide with a cross beside it
+U+10706 | 𐜆 | 106 | 99 | a603: a stretched hide with a barred wedge beside it
+U+10707 | 𐜇 | 88 | 101 | a604: a stepped box with a zigzag above its lower part
+U+10708 | 𐜈 | 79 | 101 | a606: a reversed R with a pair of spirals under its leg
+U+10709 | 𐜉 | 75 | 101 | a608: a hook with two dashes beside a bar over short strokes
+U+1070A | 𐜊 | 60 | 101 | a609: a hook with two dashes crossed by a bar with closed ends
+U+1070B | 𐜋 | 71 | 101 | a610: a hook with two dashes beside a small cross
+U+1070C | 𐜌 | 94 | 102 | a611: a curled head on a long curved neck, with loose strokes round it
+U+1070D | 𐜍 | 55 | 101 | a612: a hook with two dashes, crossed by two bars, on a short foot
+U+1070E | 𐜎 | 80 | 101 | a613: an arch crossed by bars with a hook and two dashes on top
+U+1070F | 𐜏 | 52 | 101 | a614: a hook like a figure two with two dashes and a small ring
+U+10710 | 𐜐 | 65 | 101 | a615: a hook like a figure two with two dashes and an open box
+U+10711 | 𐜑 | 58 | 101 | a616: a hook like a figure two with two dashes and a small curl
+U+10712 | 𐜒 | 92 | 101 | a617: a hook with two dashes beside a footed cup
+U+10713 | 𐜓 | 94 | 101 | a618: a large footed cup with a small hook and dashes on its rim
+U+10714 | 𐜔 | 79 | 99 | a619: a footed cup with a small hook, and a barred curve above
+U+10715 | 𐜕 | 78 | 101 | a620: a footed cup with a small hook, and a looped post above
+U+10716 | 𐜖 | 64 | 101 | a621: a hook with two dashes standing in a cone on a foot
+U+10717 | 𐜗 | 78 | 103 | a622: a hook with two dashes running into a cup with a dot
+U+10718 | 𐜘 | 87 | 103 | a623: a hook with two dashes on a dotted disc, beside a bar over strokes
+U+10719 | 𐜙 | 66 | 101 | a624: a dot on a post with three rays, and a small figure two
+U+1071A | 𐜚 | 66 | 101 | a626: a dot on a post with three rays, and a small hook
+U+1071B | 𐜛 | 62 | 101 | a627: a dot on a post with three rays, and a small T
+U+1071C | 𐜜 | 80 | 102 | a628: an arrow on a layered box, over a string of six dots
+U+1071D | 𐜝 | 59 | 100 | a629: an upward arrow with two bars across its shaft
+U+1071E | 𐜞 | 85 | 103 | a634: a slanting stroke with a hand-like curl, running into a cup with a dot
+U+1071F | 𐜟 | 91 | 109 | a637: an arched frame with a cross on top, beside a reversed R
+U+10720 | 𐜠 | 119 | 99 | a638: two arched frames with cross bars, side by side
+U+10721 | 𐜡 | 109 | 99 | a640: a box on a pole beside a small footed cup
+U+10722 | 𐜢 | 79 | 103 | a642: a crossed stand with a stem, under a string of six dots
+U+10723 | 𐜣 | 119 | 99 | a643: a pair of scales with triangular pans and a short arm on top
+U+10724 | 𐜤 | 114 | 103 | a644: a crossing of strokes with a fork above and a heart-shaped end at the right
+U+10725 | 𐜥 | 49 | 99 | a645: a small barred box above a hook crossed by an angle
+U+10726 | 𐜦 | 138 | 103 | a646: a long coiling snake shape with a small roofed frame above
+U+10727 | 𐜧 | 69 | 101 | a648: a deep cone on a foot with a small hook on its rim
+U+10728 | 𐜨 | 89 | 99 | a649: a footed cup with two side bars, under a string of six dots
+U+10729 | 𐜩 | 90 | 101 | a651: a footed cup with side bars and two curls on a stem
+U+1072A | 𐜪 | 91 | 100 | a652: a footed cup with side bars, and a small angle and curl above
+U+1072B | 𐜫 | 90 | 101 | a653: a footed cup with side bars and an arrow rising from it
+U+1072C | 𐜬 | 132 | 74 | a654: a pail with one handle and a T-shaped mark on its side
+U+1072D | 𐜭 | 111 | 87 | a655: a pail with two handles and a branching mark on its side
+U+1072E | 𐜮 | 107 | 101 | a656: a lidded pail with two handles and a star on it
+U+1072F | 𐜯 | 99 | 99 | a657: a wide box with two ears and a bracket on a stem
+U+10730 | 𐜰 | 72 | 99 | a658: a one-handled jar with a hooked mark on its belly
+U+10731 | 𐜱 | 72 | 99 | a659: a one-handled jar with a crossed hook on its belly
+U+10732 | 𐜲 | 99 | 99 | a660: a tall one-handled jar with a square spiral on it
+U+10733 | 𐜳 | 121 | 74 | a661: a round one-handled bowl with a ring of eight dots
+U+10734 | 𐜴 | 82 | 99 | a662: an open round jar with a crossed hook inside, under six dots
+U+10735 | 𐜵 | 149 | 101 | a663: an eared basket with a lattice, beside a half ring with two dashes
+U+10736 | 𐜶 | 121 | 103 | a664: an animal head vessel with a horn, beside a half ring with two dashes
+U+10740 | 𐝀 | 41 | 99 | a701 a: a post with two bars across the middle
+U+10741 | 𐝁 | 41 | 99 | a702 b: a post with one bar across the middle
+U+10742 | 𐝂 | 51 | 103 | a703 d: a tall reversed S
+U+10743 | 𐝃 | 50 | 101 | a704 e: a tall stroke with a hooked top
+U+10744 | 𐝄 | 52 | 101 | a705 f: a tall hooked stroke with a bar across it
+U+10745 | 𐝅 | 60 | 102 | a706 h: a tall hooked stroke with a second leg
+U+10746 | 𐝆 | 74 | 101 | a707 j: a slanting stroke with a flat foot, like an open angle
+U+10747 | 𐝇 | 64 | 99 | a708 k: a tall T
+U+10748 | 𐝈 | 69 | 99 | a709 l: a large half ring closed by a post at the right
+U+10749 | 𐝉 | 103 | 99 | a709-2 l2: a large half ring with two dashes at the right
+U+1074A | 𐝊 | 103 | 99 | a709-3 l3: a large half ring with three dashes at the right
+U+1074B | 𐝋 | 103 | 99 | a709-4 l4: a large half ring with four dashes at the right
+U+1074C | 𐝌 | 103 | 99 | a709-6 l6: a large half ring with six dashes at the right
+U+1074D | 𐝍 | 78 | 99 | a710 w: two posts joined by one long bar near the top
+U+1074E | 𐝎 | 78 | 99 | a711 x: two posts crossed by two long bars
+U+1074F | 𐝏 | 40 | 99 | a712 y: a post with a pointed flag at the top right
+U+10750 | 𐝐 | 55 | 99 | a713 omega: a post with a rising stroke from its foot, and a dash
+U+10751 | 𐝑 | 89 | 99 | a714 abb: a post with two bars and two small crosses at the right
+U+10752 | 𐝒 | 220 | 39 | a715 bb: two small crosses side by side
+U+10753 | 𐝓 | 26 | 103 | a717 dd: two small reversed S shapes, one above the other
+U+10754 | 𐝔 | 135 | 101 | a726 eyyy: a tall hooked stroke, then three flagged posts getting smaller
+U+10755 | 𐝕 | 41 | 103 | a732 je: two open angles, one above the other, back to back
+U+10760 | 𐝠 | 60 | 101 | a800: an ear of corn on a stem above a closed bar
+U+10761 | 𐝡 | 76 | 99 | a801: a doorway on three legs with a small comb inside
+U+10762 | 𐝢 | 67 | 99 | a802: a curl at the left running along the foot into a tall post
+U+10763 | 𐝣 | 72 | 101 | a803: a three-legged table with a small hook and a post on top
+U+10764 | 𐝤 | 71 | 99 | a804: a stretched hide with a small sprout on it
+U+10765 | 𐝥 | 62 | 105 | a805: an R with a round bowl and a long slanting leg
+U+10766 | 𐝦 | 68 | 102 | a806: a post under a long bar with four short strokes round it, and a low bar
+U+10767 | 𐝧 | 60 | 104 | a807: a post under a long bar with four short strokes and a small reversed S

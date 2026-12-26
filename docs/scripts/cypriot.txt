@@ -1,0 +1,66 @@
+CYPRIOT: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+Cypriot signs are syllables made of straight and curved strokes.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+10800 | 𐠀 | 93 | 99 | a: a star of six arms, one line upright and two crossing it
+U+10801 | 𐠁 | 93 | 99 | e: a star of six arms with a seventh arm level to the right
+U+10802 | 𐠂 | 78 | 100 | i: an upright line standing in a cross of four slanting arms
+U+10803 | 𐠃 | 82 | 100 | o: two open angles, one below the other, standing on a level line
+U+10804 | 𐠄 | 109 | 99 | u: an upright post with two bent branches drooping at their ends
+U+10805 | 𐠅 | 61 | 100 | ja: a tall drop, round at the top and pointed at the foot
+U+10808 | 𐠈 | 244 | 52 | jo: a wide zigzag like a W with a short line under its right part
+U+1080A | 𐠊 | 78 | 100 | ka: an arrow that points up and stands on a level line
+U+1080B | 𐠋 | 63 | 102 | ke: a slanting line hooked at the top, with a short and a long bar
+U+1080C | 𐠌 | 83 | 99 | ki: a branching post between two short level lines
+U+1080D | 𐠍 | 79 | 99 | ko: a tall gate with a flat top and legs that spread
+U+1080E | 𐠎 | 78 | 100 | ku: a cross with a middle leg below and a small open angle above
+U+1080F | 𐠏 | 191 | 52 | la: a zigzag of three strokes that stands on a short line
+U+10810 | 𐠐 | 58 | 101 | le: two loops, one above the other, like a figure eight
+U+10811 | 𐠑 | 70 | 100 | li: a slanting line that meets a level line, with another line below
+U+10812 | 𐠒 | 68 | 99 | lo: a plain cross, its level bar a little above the middle
+U+10813 | 𐠓 | 94 | 101 | lu: a tall arch with a small cup standing inside it
+U+10814 | 𐠔 | 99 | 101 | ma: two angles back to back with a small open angle between their tops
+U+10815 | 𐠕 | 99 | 102 | me: a large cross with a small hook under the crossing
+U+10816 | 𐠖 | 230 | 52 | mi: a wide zigzag like an M that stands on a short line
+U+10817 | 𐠗 | 157 | 64 | mo: a wide oval parted by an upright line
+U+10818 | 𐠘 | 105 | 84 | mu: a large cross with a short upright line at each side
+U+10819 | 𐠙 | 68 | 99 | na: a level line above a tall T
+U+1081A | 𐠚 | 65 | 103 | ne: a wavy upright line between two straight upright lines
+U+1081B | 𐠛 | 79 | 101 | ni: a slanting hooked line with two short bars, standing on a level line
+U+1081C | 𐠜 | 88 | 102 | no: two slanting lines side by side, bent over at the top
+U+1081D | 𐠝 | 65 | 101 | nu: an angle pointing right at two short upright lines
+U+1081E | 𐠞 | 68 | 99 | pa: an upright line crossed by two level bars
+U+1081F | 𐠟 | 32 | 103 | pe: one wavy upright line
+U+10820 | 𐠠 | 82 | 100 | pi: two open angles, one below the other
+U+10821 | 𐠡 | 56 | 101 | po: an open loop at the top with a slanting leg
+U+10822 | 𐠢 | 155 | 67 | pu: a plant of three stalks, the outer two bent in, on a level line
+U+10823 | 𐠣 | 82 | 100 | ra: a tall drop that stands with its point on a level line
+U+10824 | 𐠤 | 94 | 100 | re: a wide roof over two short upright lines
+U+10825 | 𐠥 | 84 | 101 | ri: a slanting line hooked at both ends, with a short bar between
+U+10826 | 𐠦 | 66 | 103 | ro: a loop of ribbon whose two ends cross below
+U+10827 | 𐠧 | 85 | 111 | ru: two arcs back to back with a short slanting line between their feet
+U+10828 | 𐠨 | 77 | 99 | sa: one tall angle like a V
+U+10829 | 𐠩 | 67 | 99 | se: a tall post with a comb of two teeth at its upper right
+U+1082A | 𐠪 | 94 | 100 | si: a wide roof over a small hook and a level line
+U+1082B | 𐠫 | 82 | 100 | so: two open angles, one below the other, above two level lines
+U+1082C | 𐠬 | 105 | 101 | su: an arc beside a small figure with arms out and legs spread
+U+1082D | 𐠭 | 53 | 99 | ta: an upright line with a short bar out to the right
+U+1082E | 𐠮 | 79 | 99 | te: an arrow that points down at a level line
+U+1082F | 𐠯 | 78 | 100 | ti: an arrow that points up
+U+10830 | 𐠰 | 68 | 99 | to: an upright line with a long bar on top and a short bar lower
+U+10831 | 𐠱 | 72 | 99 | tu: a slanting line with two bars, and two short upright lines below
+U+10832 | 𐠲 | 97 | 102 | wa: two angles back to back with a small roof between their feet
+U+10833 | 𐠳 | 68 | 99 | we: an upright line between two level lines, like an I
+U+10834 | 𐠴 | 100 | 99 | wi: two angles back to back with a short upright line between their tops
+U+10835 | 𐠵 | 94 | 100 | wo: a wide roof over a line that hooks to the left
+U+10837 | 𐠷 | 83 | 101 | xa: two arcs back to back
+U+10838 | 𐠸 | 67 | 101 | xe: an arc beside an upright line with a bar to the left
+U+1083C | 𐠼 | 99 | 101 | za: two angles back to back with two short slanting lines between their tops
+U+1083F | 𐠿 | 65 | 103 | zo: two wavy upright lines side by side

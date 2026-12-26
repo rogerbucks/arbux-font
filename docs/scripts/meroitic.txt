@@ -1,0 +1,43 @@
+MEROITIC: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+Meroitic hieroglyphs are letters drawn as pictures: people, animals, plants and tools.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+10980 | 𐦀 | 69 | 118 | a: a kneeling man, one arm raised and the other hanging down
+U+10981 | 𐦁 | 38 | 116 | e: an upright ostrich feather with a curled tip
+U+10982 | 𐦂 | 70 | 116 | i: a standing man, one arm raised and the other hanging down
+U+10983 | 𐦃 | 87 | 119 | o: the head of an ox with curved horns, looking left
+U+10984 | 𐦄 | 67 | 116 | ya: two upright reed leaves side by side
+U+10985 | 𐦅 | 56 | 116 | wa: a rope hung over in a bend, with a knotted loop at its end
+U+10986 | 𐦆 | 139 | 103 | ba: a standing ram with level wavy horns, looking left
+U+10987 | 𐦇 | 66 | 114 | ba-2: a tall post with a foot line and a slanting line across
+U+10988 | 𐦈 | 179 | 67 | pa: a long rounded mat parted into six fields
+U+10989 | 𐦉 | 91 | 124 | ma: an owl standing, its face turned to us
+U+1098A | 𐦊 | 168 | 68 | na: two zigzag water lines, one above the other
+U+1098B | 𐦋 | 527 | 28 | na-2: one long zigzag water line
+U+1098C | 𐦌 | 93 | 116 | ne: two tall plants with bent tops and two pairs of leaves each
+U+1098D | 𐦍 | 78 | 107 | ne-2: two leafy fronds that curve back to back
+U+1098E | 𐦎 | 297 | 39 | ra: a dot beside a long low box
+U+1098F | 𐦏 | 210 | 53 | ra-2: a long low box with a level line inside
+U+10990 | 𐦐 | 207 | 95 | la: a lion lying down with its paws stretched forward
+U+10991 | 𐦑 | 261 | 60 | kha: a long pointed oval with a level line inside
+U+10992 | 𐦒 | 90 | 99 | hha: a wide pot with a narrow neck and a flat rim
+U+10993 | 𐦓 | 126 | 112 | sa: a field with three tall flowers and two buds between them
+U+10994 | 𐦔 | 311 | 52 | sa-2: a long level bolt crossed by two short upright lines
+U+10995 | 𐦕 | 108 | 86 | se: a square frame whose lines run on past the corners
+U+10996 | 𐦖 | 105 | 116 | ka: a goose standing, looking left
+U+10997 | 𐦗 | 55 | 103 | qa: a tall slim hill with a rounded top
+U+10998 | 𐦘 | 159 | 83 | ta: a tether folded in two, with a ring at each end
+U+10999 | 𐦙 | 493 | 39 | ta-2: a very long flat loop with round ends
+U+1099A | 𐦚 | 111 | 89 | te: the plan of a courtyard under a level line
+U+1099B | 𐦛 | 120 | 68 | te-2: the plan of a courtyard, open on one side and turned inwards
+U+1099C | 𐦜 | 169 | 71 | to: a broad knife blade that points up to the right
+U+1099D | 𐦝 | 132 | 93 | da: the eye of Horus with its brow, tear line and curl
+U+1099E | 𐦞 | 61 | 101 | vidj: an ankh, a cross with a loop on top
+U+1099F | 𐦟 | 93 | 109 | vidj-2: a flower cross with a loop on top and three spreading arms
