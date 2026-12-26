@@ -190,14 +190,14 @@ def sign_script(module, script, high=1.0, width=(1.0, 1.0), wide=1.0, side=0.8, 
 
 def square_script(module, script, width=(1.0, .58), join=False):
     """The same for a script of square characters, as in Chinese: all 1000 wide, a box 880 high and wide that reaches 158 below the line. No kerning.
-    join: stroke ends that just miss another stroke are moved onto it (tools/joins.py)."""
+    join: stroke ends that just miss another stroke are moved onto it, and ends that touch one without meeting it are cut back (tools/joins.py)."""
     signs, _ = load_once(script)
 
     def draw(P, u):
         out = strokes(P, _opened(script, u), high=880 / P.cap, width=width)
         if join:
-            from joins import meet
-            out = meet(out)
+            from joins import clear, joined, meet
+            thin = next((e for c, _, e in _opened(script, u) if c == "W"), 1); out = meet(clear(meet(out), 72 * width[0] * thin, [(x * 8.8, 880 - y * 8.8) for x, y in joined(script).get(u, ())]))
         for s in out:
             s.p.offset(60, -158)
         return out
