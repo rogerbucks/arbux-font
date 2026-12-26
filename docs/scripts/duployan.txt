@@ -1,0 +1,154 @@
+DUPLOYAN: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+Duployan is a shorthand: letters are dots, lines, arcs and circles, and their size and direction tell them apart.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+1BC00 | 𛰀 | 100 | 27 | letter h
+U+1BC01 | 𛰁 | 37 | 80 | letter x
+U+1BC02 | 𛰂 | 12 | 154 | letter p
+U+1BC03 | 𛰃 | 814 | 19 | letter t
+U+1BC04 | 𛰄 | 63 | 154 | letter f
+U+1BC05 | 𛰅 | 63 | 154 | letter k
+U+1BC06 | 𛰆 | 100 | 154 | letter l
+U+1BC07 | 𛰇 | 7 | 289 | letter b
+U+1BC08 | 𛰈 | 1529 | 19 | letter d
+U+1BC09 | 𛰉 | 61 | 289 | letter v
+U+1BC0A | 𛰊 | 61 | 289 | letter g
+U+1BC0B | 𛰋 | 100 | 289 | letter r
+U+1BC0C | 𛰌 | 4 | 424 | letter p n
+U+1BC0D | 𛰍 | 2243 | 19 | letter d s
+U+1BC0E | 𛰎 | 60 | 424 | letter f n
+U+1BC0F | 𛰏 | 60 | 424 | letter k m
+U+1BC10 | 𛰐 | 100 | 424 | letter r s
+U+1BC11 | 𛰑 | not measured | not measured | letter th
+U+1BC12 | 𛰒 | not measured | not measured | letter sloan dh
+U+1BC13 | 𛰓 | not measured | not measured | letter dh
+U+1BC14 | 𛰔 | not measured | not measured | letter kk
+U+1BC15 | 𛰕 | not measured | not measured | letter sloan j
+U+1BC16 | 𛰖 | not measured | not measured | letter hl
+U+1BC17 | 𛰗 | not measured | not measured | letter lh
+U+1BC18 | 𛰘 | not measured | not measured | letter rh
+U+1BC19 | 𛰙 | 47 | 214 | letter m
+U+1BC1A | 𛰚 | 47 | 214 | letter n
+U+1BC1B | 𛰛 | 214 | 100 | letter j
+U+1BC1C | 𛰜 | 214 | 100 | letter s
+U+1BC1D | 𛰝 | not measured | not measured | letter m n
+U+1BC1E | 𛰞 | not measured | not measured | letter n m
+U+1BC1F | 𛰟 | not measured | not measured | letter j m
+U+1BC20 | 𛰠 | not measured | not measured | letter s j
+U+1BC21 | 𛰡 | not measured | not measured | letter m with dot
+U+1BC22 | 𛰢 | not measured | not measured | letter n with dot
+U+1BC23 | 𛰣 | not measured | not measured | letter j with dot
+U+1BC24 | 𛰤 | not measured | not measured | letter j with dots inside and above
+U+1BC25 | 𛰥 | not measured | not measured | letter s with dot
+U+1BC26 | 𛰦 | not measured | not measured | letter s with dot below
+U+1BC27 | 𛰧 | 31 | 408 | letter m s
+U+1BC28 | 𛰨 | 31 | 408 | letter n s
+U+1BC29 | 𛰩 | 321 | 127 | letter j s
+U+1BC2A | 𛰪 | 321 | 127 | letter s s
+U+1BC2B | 𛰫 | not measured | not measured | letter m n s
+U+1BC2C | 𛰬 | not measured | not measured | letter n m s
+U+1BC2D | 𛰭 | not measured | not measured | letter j m s
+U+1BC2E | 𛰮 | not measured | not measured | letter s j s
+U+1BC2F | 𛰯 | not measured | not measured | letter j s with dot
+U+1BC30 | 𛰰 | 85 | 214 | letter j n
+U+1BC31 | 𛰱 | 51 | 408 | letter j n s
+U+1BC32 | 𛰲 | 100 | 127 | letter s t
+U+1BC33 | 𛰳 | 100 | 181 | letter s t r
+U+1BC34 | 𛰴 | 100 | 127 | letter s p
+U+1BC35 | 𛰵 | 100 | 181 | letter s p r
+U+1BC36 | 𛰶 | 100 | 127 | letter t s
+U+1BC37 | 𛰷 | 100 | 181 | letter t r s
+U+1BC38 | 𛰸 | 100 | 127 | letter w
+U+1BC39 | 𛰹 | not measured | not measured | letter wh
+U+1BC3A | 𛰺 | 100 | 181 | letter w r
+U+1BC3B | 𛰻 | 100 | 127 | letter s n
+U+1BC3C | 𛰼 | 100 | 181 | letter s m
+U+1BC3D | 𛰽 | 100 | 127 | letter k r s
+U+1BC3E | 𛰾 | 100 | 181 | letter g r s
+U+1BC3F | 𛰿 | 100 | 127 | letter s k
+U+1BC40 | 𛱀 | 100 | 181 | letter s k r
+U+1BC41 | 𛱁 | 100 | 73 | letter a
+U+1BC42 | 𛱂 | not measured | not measured | letter sloan ow
+U+1BC43 | 𛱃 | 100 | 86 | letter oa
+U+1BC44 | 𛱄 | 100 | 100 | letter o
+U+1BC45 | 𛱅 | 100 | 114 | letter aou
+U+1BC46 | 𛱆 | 63 | 73 | letter i
+U+1BC47 | 𛱇 | 159 | 46 | letter e
+U+1BC48 | 𛱈 | 63 | 73 | letter ie
+U+1BC49 | 𛱉 | 63 | 73 | letter short i
+U+1BC4A | 𛱊 | 159 | 46 | letter ui
+U+1BC4B | 𛱋 | 159 | 46 | letter ee
+U+1BC4C | 𛱌 | not measured | not measured | letter sloan eh
+U+1BC4D | 𛱍 | not measured | not measured | letter romanian i
+U+1BC4E | 𛱎 | not measured | not measured | letter sloan ee
+U+1BC4F | 𛱏 | 67 | 86 | letter long i
+U+1BC50 | 𛱐 | 128 | 156 | letter ye
+U+1BC51 | 𛱑 | 100 | 100 | letter u
+U+1BC52 | 𛱒 | 100 | 100 | letter eu
+U+1BC53 | 𛱓 | not measured | not measured | letter xw
+U+1BC54 | 𛱔 | 100 | 100 | letter u n
+U+1BC55 | 𛱕 | 100 | 136 | letter long u
+U+1BC56 | 𛱖 | not measured | not measured | letter romanian u
+U+1BC57 | 𛱗 | 100 | 140 | letter uh
+U+1BC58 | 𛱘 | not measured | not measured | letter sloan u
+U+1BC59 | 𛱙 | not measured | not measured | letter ooh
+U+1BC5A | 𛱚 | not measured | not measured | letter ow
+U+1BC5B | 𛱛 | 100 | 100 | letter ou
+U+1BC5C | 𛱜 | 100 | 127 | letter wa
+U+1BC5D | 𛱝 | 100 | 127 | letter wo
+U+1BC5E | 𛱞 | 100 | 127 | letter wi
+U+1BC5F | 𛱟 | 100 | 127 | letter wei
+U+1BC60 | 𛱠 | not measured | not measured | letter wow
+U+1BC61 | 𛱡 | 100 | 62 | letter nasal u
+U+1BC62 | 𛱢 | 100 | 62 | letter nasal o
+U+1BC63 | 𛱣 | 100 | 62 | letter nasal i
+U+1BC64 | 𛱤 | 100 | 62 | letter nasal a
+U+1BC65 | 𛱥 | 100 | 62 | letter pernin an
+U+1BC66 | 𛱦 | 100 | 62 | letter pernin am
+U+1BC67 | 𛱧 | not measured | not measured | letter sloan en
+U+1BC68 | 𛱨 | not measured | not measured | letter sloan an
+U+1BC69 | 𛱩 | not measured | not measured | letter sloan on
+U+1BC6A | 𛱪 | 100 | 62 | letter vocalic m
+U+1BC70 | 𛱰 | 1529 | 19 | affix left horizontal secant
+U+1BC71 | 𛱱 | 1529 | 19 | affix mid horizontal secant
+U+1BC72 | 𛱲 | 1529 | 19 | affix right horizontal secant
+U+1BC73 | 𛱳 | 7 | 289 | affix low vertical secant
+U+1BC74 | 𛱴 | 7 | 289 | affix mid vertical secant
+U+1BC75 | 𛱵 | 7 | 289 | affix high vertical secant
+U+1BC76 | 𛱶 | 64 | 136 | affix attached secant
+U+1BC77 | 𛱷 | 86 | 122 | affix attached left-to-right secant
+U+1BC78 | 𛱸 | 36 | 53 | affix attached tangent
+U+1BC79 | 𛱹 | 47 | 214 | affix attached tail
+U+1BC7A | 𛱺 | 159 | 46 | affix attached e hook
+U+1BC7B | 𛱻 | not measured | not measured | affix attached i hook
+U+1BC7C | 𛱼 | 159 | 46 | affix attached tangent hook
+U+1BC80 | 𛲀 | 100 | 67 | affix high acute
+U+1BC81 | 𛲁 | 100 | 67 | affix high tight acute
+U+1BC82 | 𛲂 | 100 | 67 | affix high grave
+U+1BC83 | 𛲃 | 225 | 66 | affix high long grave
+U+1BC84 | 𛲄 | 100 | 26 | affix high dot
+U+1BC85 | 𛲅 | 100 | 73 | affix high circle
+U+1BC86 | 𛲆 | 457 | 19 | affix high line
+U+1BC87 | 𛲇 | 258 | 48 | affix high wave
+U+1BC88 | 𛲈 | 22 | 86 | affix high vertical
+U+1BC90 | 𛲐 | 100 | 67 | affix low acute
+U+1BC91 | 𛲑 | 100 | 67 | affix low tight acute
+U+1BC92 | 𛲒 | 100 | 67 | affix low grave
+U+1BC93 | 𛲓 | 225 | 66 | affix low long grave
+U+1BC94 | 𛲔 | 100 | 26 | affix low dot
+U+1BC95 | 𛲕 | 100 | 73 | affix low circle
+U+1BC96 | 𛲖 | 457 | 19 | affix low line
+U+1BC97 | 𛲗 | 258 | 48 | affix low wave
+U+1BC98 | 𛲘 | 22 | 86 | affix low vertical
+U+1BC99 | 𛲙 | 111 | 66 | affix low arrow
+U+1BC9C | 𛲜 | 100 | 154 | sign o with cross
+U+1BC9D | 𛲝 | 100 | 259 | thick letter selector
+U+1BC9E | 𛲞 | 421 | 19 | double mark
+U+1BC9F | 𛲟 | 229 | 67 | punctuation chinook full stop

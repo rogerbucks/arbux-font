@@ -481,4 +481,9 @@ U+18CD2 | 𘳒 | letter | none | normal | yes | 3 | a bent stroke like a nose, o
 U+18CD3 | 𘳓 | letter | none | normal | yes | 1 | two long strokes that cross at the lower middle
 U+18CD4 | 𘳔 | letter | none | normal | yes | 2 | two strokes that cross with a short stroke below, and a tall stem at the right
 U+18CD5 | 𘳕 | letter | none | normal | yes | 2 | two long strokes that cross at the lower middle, with a short stroke at each side
+U+18CD6 | 𘳖 | letter | none | normal | yes | 2 | a stem crossed by two bars, and at the right a tall stem that turns along the foot with a hook up (this line was written by hand from the Unicode chart: no trusted font has the sign)
+U+18CD7 | 𘳗 | letter | none | normal | yes | 1 | a bar that turns down at the right, a stem through it, and a left sweep from the stem (this line was written by hand from the Unicode chart: no trusted font has the sign)
+U+18CD8 | 𘳘 | letter | top middle | normal | yes | 4 | a box on a long bar, over a hooked stem with a stroke at each side, like the sign for small (this line was written by hand from the Unicode chart: no trusted font has the sign)
+U+18CD9 | 𘳙 | letter | none | normal | yes | 4 | a short bar, a long bar, and two long strokes that cross below it, with a short stroke at each side (this line was written by hand from the Unicode chart: no trusted font has the sign)
+U+18CDA | 𘳚 | letter | none | normal | yes | 2 | a bar crossed by a stem that turns up at its foot, with a falling stroke at the right (this line was written by hand from the Unicode chart: no trusted font has the sign)
 U+18CFF | 𘳿 | letter | middle middle | normal | no | 1 | a large empty square (this line was written by hand from a picture: no trusted font has the sign)

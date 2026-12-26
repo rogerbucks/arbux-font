@@ -8,8 +8,9 @@ Original open font family: Arbux Sans, Mono and Micro. Main target: a zooming ap
 ## Commands
 - Install if missing: `uv pip install --system --break-system-packages -r requirements.txt`. skia also needs the system package `libegl1`.
 - Full build: `python3 tools/build_all.py`. It takes about 10 minutes, so run it in the background.
-- Release: `docs/releases.md`. Pushing a `v*` tag publishes, so only do it when Roger asks.
+- Release: `docs/releases.md`. A draft can be made any time; publish it only when Roger asks. Never push a `v*` tag.
 - Look-alike letters: `python3 tools/qa_confusables.py [font file]`, on Sans and on Mono. The full build doesn't include it.
+- Hidden, swapped or altered characters: `python3 tools/qa_integrity.py`. It fails if `fonts/` differs from what `tools/` builds.
 - Font Bakery: `fontbakery check-universal`, with Sans and Mono in separate runs. A mixed run fails on family names.
 
 ## Gotchas

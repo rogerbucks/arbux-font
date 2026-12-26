@@ -1,0 +1,683 @@
+SIGNWRITING: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+SignWriting shows how a signer moves: hand shapes, contacts, arrows for movement, a head with the parts of a face, and the body.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+1D800 | 𝠀 | 50 | 132 | hand fist index
+U+1D801 | 𝠁 | 53 | 125 | hand circle index
+U+1D802 | 𝠂 | 53 | 132 | hand cup index
+U+1D803 | 𝠃 | 63 | 132 | hand oval index
+U+1D804 | 𝠄 | 74 | 132 | hand hinge index
+U+1D805 | 𝠅 | 74 | 132 | hand angle index
+U+1D806 | 𝠆 | 57 | 115 | hand fist index bent
+U+1D807 | 𝠇 | 57 | 115 | hand circle index bent
+U+1D808 | 𝠈 | 57 | 115 | hand fist thumb under index bent
+U+1D809 | 𝠉 | 78 | 84 | hand fist index raised knuckle
+U+1D80A | 𝠊 | 58 | 114 | hand fist index cupped
+U+1D80B | 𝠋 | 69 | 108 | hand fist index hinged
+U+1D80C | 𝠌 | 80 | 92 | hand fist index hinged low
+U+1D80D | 𝠍 | 66 | 112 | hand circle index hinge
+U+1D80E | 𝠎 | 50 | 132 | hand fist index middle
+U+1D80F | 𝠏 | 50 | 132 | hand circle index middle
+U+1D810 | 𝠐 | 54 | 121 | hand fist index middle bent
+U+1D811 | 𝠑 | 78 | 84 | hand fist index middle raised knuckles
+U+1D812 | 𝠒 | 81 | 102 | hand fist index middle hinged
+U+1D813 | 𝠓 | 53 | 125 | hand fist index up middle hinged
+U+1D814 | 𝠔 | 56 | 131 | hand fist index hinged middle up
+U+1D815 | 𝠕 | 50 | 132 | hand fist index middle conjoined
+U+1D816 | 𝠖 | 50 | 132 | hand fist index middle conjoined index bent
+U+1D817 | 𝠗 | 50 | 132 | hand fist index middle conjoined middle bent
+U+1D818 | 𝠘 | 58 | 114 | hand fist index middle conjoined cupped
+U+1D819 | 𝠙 | 67 | 118 | hand fist index middle conjoined hinged
+U+1D81A | 𝠚 | 50 | 132 | hand fist index middle crossed
+U+1D81B | 𝠛 | 50 | 132 | hand circle index middle crossed
+U+1D81C | 𝠜 | 53 | 125 | hand fist middle bent over index
+U+1D81D | 𝠝 | 50 | 132 | hand fist index bent over middle
+U+1D81E | 𝠞 | 71 | 132 | hand fist index middle thumb
+U+1D81F | 𝠟 | 71 | 132 | hand circle index middle thumb
+U+1D820 | 𝠠 | 70 | 132 | hand fist index middle straight thumb bent
+U+1D821 | 𝠡 | 83 | 121 | hand fist index middle bent thumb straight
+U+1D822 | 𝠢 | 76 | 121 | hand fist index middle thumb bent
+U+1D823 | 𝠣 | 92 | 102 | hand fist index middle hinged spread thumb side
+U+1D824 | 𝠤 | 71 | 132 | hand fist index up middle hinged thumb side
+U+1D825 | 𝠥 | 62 | 132 | hand fist index up middle hinged thumb conjoined
+U+1D826 | 𝠦 | 71 | 132 | hand fist index hinged middle up thumb side
+U+1D827 | 𝠧 | 50 | 132 | hand fist index middle up spread thumb forward
+U+1D828 | 𝠨 | 100 | 101 | hand fist index middle thumb cupped
+U+1D829 | 𝠩 | 106 | 96 | hand fist index middle thumb circled
+U+1D82A | 𝠪 | 113 | 96 | hand fist index middle thumb hooked
+U+1D82B | 𝠫 | 200 | 66 | hand fist index middle thumb hinged
+U+1D82C | 𝠬 | 159 | 83 | hand fist thumb between index middle straight
+U+1D82D | 𝠭 | 71 | 132 | hand fist index middle conjoined thumb side
+U+1D82E | 𝠮 | 62 | 132 | hand fist index middle conjoined thumb side conjoined
+U+1D82F | 𝠯 | 70 | 132 | hand fist index middle conjoined thumb side bent
+U+1D830 | 𝠰 | 61 | 132 | hand fist middle thumb hooked index up
+U+1D831 | 𝠱 | 69 | 132 | hand fist index thumb hooked middle up
+U+1D832 | 𝠲 | 91 | 118 | hand fist index middle conjoined hinged thumb side
+U+1D833 | 𝠳 | 71 | 132 | hand fist index middle crossed thumb side
+U+1D834 | 𝠴 | 50 | 132 | hand fist index middle conjoined thumb forward
+U+1D835 | 𝠵 | 153 | 66 | hand fist index middle conjoined cupped thumb forward
+U+1D836 | 𝠶 | 77 | 132 | hand fist middle thumb cupped index up
+U+1D837 | 𝠷 | 85 | 132 | hand fist index thumb cupped middle up
+U+1D838 | 𝠸 | 78 | 132 | hand fist middle thumb circled index up
+U+1D839 | 𝠹 | 93 | 111 | hand fist middle thumb circled index hinged
+U+1D83A | 𝠺 | 78 | 132 | hand fist index thumb angled out middle up
+U+1D83B | 𝠻 | 84 | 131 | hand fist index thumb angled in middle up
+U+1D83C | 𝠼 | 78 | 132 | hand fist index thumb circled middle up
+U+1D83D | 𝠽 | 200 | 66 | hand fist index middle thumb conjoined hinged
+U+1D83E | 𝠾 | 159 | 83 | hand fist index middle thumb angled out
+U+1D83F | 𝠿 | 200 | 66 | hand fist index middle thumb angled
+U+1D840 | 𝡀 | 100 | 132 | hand fist middle thumb angled out index up
+U+1D841 | 𝡁 | 150 | 88 | hand fist middle thumb angled out index crossed
+U+1D842 | 𝡂 | 100 | 132 | hand fist middle thumb angled index up
+U+1D843 | 𝡃 | 125 | 106 | hand fist index thumb hooked middle hinged
+U+1D844 | 𝡄 | 64 | 140 | hand flat four fingers
+U+1D845 | 𝡅 | 73 | 137 | hand flat four fingers bent
+U+1D846 | 𝡆 | 60 | 138 | hand flat four fingers hinged
+U+1D847 | 𝡇 | 52 | 113 | hand flat four fingers conjoined
+U+1D848 | 𝡈 | 52 | 113 | hand flat four fingers conjoined split
+U+1D849 | 𝡉 | 87 | 73 | hand claw four fingers conjoined
+U+1D84A | 𝡊 | 100 | 66 | hand fist four fingers conjoined bent
+U+1D84B | 𝡋 | 87 | 73 | hand hinge four fingers conjoined
+U+1D84C | 𝡌 | 81 | 140 | hand flat five fingers spread
+U+1D84D | 𝡍 | 151 | 78 | hand flat heel five fingers spread
+U+1D84E | 𝡎 | 86 | 144 | hand flat five fingers spread four bent
+U+1D84F | 𝡏 | 172 | 70 | hand flat heel five fingers spread four bent
+U+1D850 | 𝡐 | 87 | 144 | hand flat five fingers spread bent
+U+1D851 | 𝡑 | 171 | 70 | hand flat heel five fingers spread bent
+U+1D852 | 𝡒 | 64 | 140 | hand flat five fingers spread thumb forward
+U+1D853 | 𝡓 | 61 | 109 | hand cup five fingers spread
+U+1D854 | 𝡔 | 61 | 109 | hand cup five fingers spread open
+U+1D855 | 𝡕 | 59 | 116 | hand hinge five fingers spread open
+U+1D856 | 𝡖 | 64 | 104 | hand oval five fingers spread
+U+1D857 | 𝡗 | 60 | 138 | hand flat five fingers spread hinged
+U+1D858 | 𝡘 | 85 | 138 | hand flat five fingers spread hinged thumb side
+U+1D859 | 𝡙 | 60 | 138 | hand flat five fingers spread hinged no thumb
+U+1D85A | 𝡚 | 52 | 113 | hand flat
+U+1D85B | 𝡛 | 52 | 113 | hand flat between palm facings
+U+1D85C | 𝡜 | 192 | 40 | hand flat heel
+U+1D85D | 𝡝 | 77 | 113 | hand flat thumb side
+U+1D85E | 𝡞 | 244 | 43 | hand flat heel thumb side
+U+1D85F | 𝡟 | 77 | 113 | hand flat thumb bent
+U+1D860 | 𝡠 | 52 | 113 | hand flat thumb forward
+U+1D861 | 𝡡 | 76 | 123 | hand flat split index thumb side
+U+1D862 | 𝡢 | 52 | 113 | hand flat split centre
+U+1D863 | 𝡣 | 77 | 113 | hand flat split centre thumb side
+U+1D864 | 𝡤 | 77 | 113 | hand flat split centre thumb side bent
+U+1D865 | 𝡥 | 82 | 113 | hand flat split little
+U+1D866 | 𝡦 | 90 | 73 | hand claw
+U+1D867 | 𝡧 | 128 | 73 | hand claw thumb side
+U+1D868 | 𝡨 | 90 | 73 | hand claw no thumb
+U+1D869 | 𝡩 | 93 | 73 | hand claw thumb forward
+U+1D86A | 𝡪 | 116 | 73 | hand hook curlicue
+U+1D86B | 𝡫 | 90 | 73 | hand hook
+U+1D86C | 𝡬 | 90 | 89 | hand cup open
+U+1D86D | 𝡭 | 96 | 73 | hand cup
+U+1D86E | 𝡮 | 116 | 86 | hand cup open thumb side
+U+1D86F | 𝡯 | 133 | 73 | hand cup thumb side
+U+1D870 | 𝡰 | 84 | 86 | hand cup open no thumb
+U+1D871 | 𝡱 | 96 | 73 | hand cup no thumb
+U+1D872 | 𝡲 | 84 | 86 | hand cup open thumb forward
+U+1D873 | 𝡳 | 96 | 73 | hand cup thumb forward
+U+1D874 | 𝡴 | 130 | 72 | hand curlicue open
+U+1D875 | 𝡵 | 113 | 72 | hand curlicue
+U+1D876 | 𝡶 | 100 | 66 | hand circle
+U+1D877 | 𝡷 | 126 | 66 | hand oval
+U+1D878 | 𝡸 | 168 | 66 | hand oval thumb side
+U+1D879 | 𝡹 | 126 | 66 | hand oval no thumb
+U+1D87A | 𝡺 | 126 | 66 | hand oval thumb forward
+U+1D87B | 𝡻 | 50 | 122 | hand hinge open
+U+1D87C | 𝡼 | 73 | 94 | hand hinge open thumb forward
+U+1D87D | 𝡽 | 149 | 66 | hand hinge
+U+1D87E | 𝡾 | 149 | 66 | hand hinge small
+U+1D87F | 𝡿 | 56 | 131 | hand hinge open thumb side
+U+1D880 | 𝢀 | 191 | 66 | hand hinge thumb side
+U+1D881 | 𝢁 | 47 | 131 | hand hinge open no thumb
+U+1D882 | 𝢂 | 149 | 66 | hand hinge no thumb
+U+1D883 | 𝢃 | 118 | 83 | hand hinge thumb side touching index
+U+1D884 | 𝢄 | 120 | 83 | hand hinge thumb between middle ring
+U+1D885 | 𝢅 | 149 | 66 | hand angle
+U+1D886 | 𝢆 | 50 | 132 | hand fist index middle ring
+U+1D887 | 𝢇 | 50 | 132 | hand circle index middle ring
+U+1D888 | 𝢈 | 64 | 132 | hand hinge index middle ring
+U+1D889 | 𝢉 | 67 | 132 | hand angle index middle ring
+U+1D88A | 𝢊 | 73 | 132 | hand hinge little
+U+1D88B | 𝢋 | 66 | 125 | hand fist index middle ring bent
+U+1D88C | 𝢌 | 50 | 132 | hand fist index middle ring conjoined
+U+1D88D | 𝢍 | 78 | 118 | hand hinge index middle ring conjoined
+U+1D88E | 𝢎 | 71 | 132 | hand fist little down
+U+1D88F | 𝢏 | 61 | 132 | hand fist little down ripple straight
+U+1D890 | 𝢐 | 80 | 132 | hand fist little down ripple curved
+U+1D891 | 𝢑 | 97 | 106 | hand fist little down others circled
+U+1D892 | 𝢒 | 98 | 91 | hand fist little up
+U+1D893 | 𝢓 | 98 | 91 | hand fist thumb under little up
+U+1D894 | 𝢔 | 98 | 91 | hand circle little up
+U+1D895 | 𝢕 | 91 | 91 | hand oval little up
+U+1D896 | 𝢖 | 108 | 91 | hand angle little up
+U+1D897 | 𝢗 | 101 | 76 | hand fist little raised knuckle
+U+1D898 | 𝢘 | 89 | 90 | hand fist little bent
+U+1D899 | 𝢙 | 103 | 90 | hand fist little touches thumb
+U+1D89A | 𝢚 | 131 | 90 | hand fist little thumb
+U+1D89B | 𝢛 | 134 | 94 | hand hinge little thumb
+U+1D89C | 𝢜 | 89 | 132 | hand fist little index thumb
+U+1D89D | 𝢝 | 95 | 132 | hand hinge little index thumb
+U+1D89E | 𝢞 | 147 | 90 | hand angle little index thumb index thumb out
+U+1D89F | 𝢟 | 147 | 90 | hand angle little index thumb index thumb
+U+1D8A0 | 𝢠 | 68 | 132 | hand fist little index
+U+1D8A1 | 𝢡 | 67 | 125 | hand circle little index
+U+1D8A2 | 𝢢 | 74 | 132 | hand hinge little index
+U+1D8A3 | 𝢣 | 75 | 132 | hand angle little index
+U+1D8A4 | 𝢤 | 68 | 132 | hand fist index middle little
+U+1D8A5 | 𝢥 | 64 | 132 | hand circle index middle little
+U+1D8A6 | 𝢦 | 52 | 132 | hand hinge index middle little
+U+1D8A7 | 𝢧 | 73 | 132 | hand hinge ring
+U+1D8A8 | 𝢨 | 54 | 132 | hand angle index middle little
+U+1D8A9 | 𝢩 | 68 | 132 | hand fist index middle cross little
+U+1D8AA | 𝢪 | 64 | 132 | hand circle index middle cross little
+U+1D8AB | 𝢫 | 89 | 132 | hand fist ring down
+U+1D8AC | 𝢬 | 147 | 106 | hand hinge ring down index thumb hook middle
+U+1D8AD | 𝢭 | 174 | 90 | hand angle ring down middle thumb index cross
+U+1D8AE | 𝢮 | 68 | 98 | hand fist ring up
+U+1D8AF | 𝢯 | 78 | 84 | hand fist ring raised knuckle
+U+1D8B0 | 𝢰 | 80 | 113 | hand fist ring little
+U+1D8B1 | 𝢱 | 79 | 108 | hand circle ring little
+U+1D8B2 | 𝢲 | 74 | 113 | hand oval ring little
+U+1D8B3 | 𝢳 | 87 | 113 | hand angle ring little
+U+1D8B4 | 𝢴 | 50 | 132 | hand fist ring middle
+U+1D8B5 | 𝢵 | 50 | 132 | hand fist ring middle conjoined
+U+1D8B6 | 𝢶 | 78 | 84 | hand fist ring middle raised knuckles
+U+1D8B7 | 𝢷 | 50 | 132 | hand fist ring index
+U+1D8B8 | 𝢸 | 96 | 98 | hand fist ring thumb
+U+1D8B9 | 𝢹 | 68 | 97 | hand hook ring thumb
+U+1D8BA | 𝢺 | 68 | 132 | hand fist index ring little
+U+1D8BB | 𝢻 | 67 | 125 | hand circle index ring little
+U+1D8BC | 𝢼 | 68 | 125 | hand curlicue index ring little on
+U+1D8BD | 𝢽 | 54 | 132 | hand hook index ring little out
+U+1D8BE | 𝢾 | 54 | 132 | hand hook index ring little in
+U+1D8BF | 𝢿 | 54 | 132 | hand hook index ring little under
+U+1D8C0 | 𝣀 | 53 | 132 | hand cup index ring little
+U+1D8C1 | 𝣁 | 75 | 132 | hand hinge index ring little
+U+1D8C2 | 𝣂 | 75 | 132 | hand angle index ring little out
+U+1D8C3 | 𝣃 | 75 | 132 | hand angle index ring little
+U+1D8C4 | 𝣄 | 89 | 132 | hand fist middle down
+U+1D8C5 | 𝣅 | 96 | 132 | hand hinge middle
+U+1D8C6 | 𝣆 | 50 | 132 | hand fist middle up
+U+1D8C7 | 𝣇 | 50 | 132 | hand circle middle up
+U+1D8C8 | 𝣈 | 78 | 84 | hand fist middle raised knuckle
+U+1D8C9 | 𝣉 | 71 | 132 | hand fist middle up thumb side
+U+1D8CA | 𝣊 | 62 | 106 | hand hook middle thumb
+U+1D8CB | 𝣋 | 89 | 132 | hand fist middle thumb little
+U+1D8CC | 𝣌 | 68 | 132 | hand fist middle little
+U+1D8CD | 𝣍 | 68 | 132 | hand fist middle ring little
+U+1D8CE | 𝣎 | 64 | 132 | hand circle middle ring little
+U+1D8CF | 𝣏 | 65 | 132 | hand curlicue middle ring little on
+U+1D8D0 | 𝣐 | 63 | 132 | hand cup middle ring little
+U+1D8D1 | 𝣑 | 75 | 132 | hand hinge middle ring little
+U+1D8D2 | 𝣒 | 75 | 132 | hand angle middle ring little out
+U+1D8D3 | 𝣓 | 74 | 132 | hand angle middle ring little in
+U+1D8D4 | 𝣔 | 75 | 132 | hand angle middle ring little
+U+1D8D5 | 𝣕 | 77 | 125 | hand circle middle ring little bent
+U+1D8D6 | 𝣖 | 50 | 132 | hand claw middle ring little conjoined
+U+1D8D7 | 𝣗 | 64 | 132 | hand claw middle ring little conjoined side
+U+1D8D8 | 𝣘 | 54 | 132 | hand hook middle ring little conjoined out
+U+1D8D9 | 𝣙 | 54 | 132 | hand hook middle ring little conjoined in
+U+1D8DA | 𝣚 | 54 | 132 | hand hook middle ring little conjoined
+U+1D8DB | 𝣛 | 96 | 132 | hand hinge index hinged
+U+1D8DC | 𝣜 | 77 | 132 | hand fist index thumb side
+U+1D8DD | 𝣝 | 95 | 132 | hand hinge index thumb side
+U+1D8DE | 𝣞 | 71 | 132 | hand fist index thumb side thumb diagonal
+U+1D8DF | 𝣟 | 62 | 132 | hand fist index thumb side thumb conjoined
+U+1D8E0 | 𝣠 | 71 | 132 | hand fist index thumb side thumb bent
+U+1D8E1 | 𝣡 | 88 | 115 | hand fist index thumb side index bent
+U+1D8E2 | 𝣢 | 80 | 115 | hand fist index thumb side both bent
+U+1D8E3 | 𝣣 | 94 | 108 | hand fist index thumb side index hinge
+U+1D8E4 | 𝣤 | 50 | 132 | hand fist index thumb forward index straight
+U+1D8E5 | 𝣥 | 57 | 115 | hand fist index thumb forward index bent
+U+1D8E6 | 𝣦 | 93 | 106 | hand fist index thumb hook
+U+1D8E7 | 𝣧 | 138 | 86 | hand fist index thumb curlicue
+U+1D8E8 | 𝣨 | 115 | 92 | hand fist index thumb curve thumb inside
+U+1D8E9 | 𝣩 | 69 | 107 | hand claw index thumb curve thumb inside
+U+1D8EA | 𝣪 | 120 | 86 | hand fist index thumb curve thumb under
+U+1D8EB | 𝣫 | 120 | 86 | hand fist index thumb circle
+U+1D8EC | 𝣬 | 124 | 82 | hand cup index thumb
+U+1D8ED | 𝣭 | 137 | 82 | hand cup index thumb open
+U+1D8EE | 𝣮 | 110 | 94 | hand hinge index thumb open
+U+1D8EF | 𝣯 | 200 | 66 | hand hinge index thumb large
+U+1D8F0 | 𝣰 | 200 | 66 | hand hinge index thumb
+U+1D8F1 | 𝣱 | 200 | 66 | hand hinge index thumb small
+U+1D8F2 | 𝣲 | 163 | 81 | hand angle index thumb out
+U+1D8F3 | 𝣳 | 168 | 78 | hand angle index thumb in
+U+1D8F4 | 𝣴 | 200 | 66 | hand angle index thumb
+U+1D8F5 | 𝣵 | 153 | 66 | hand fist thumb
+U+1D8F6 | 𝣶 | 197 | 48 | hand fist thumb heel
+U+1D8F7 | 𝣷 | 126 | 66 | hand fist thumb side diagonal
+U+1D8F8 | 𝣸 | 125 | 66 | hand fist thumb side conjoined
+U+1D8F9 | 𝣹 | 142 | 66 | hand fist thumb side bent
+U+1D8FA | 𝣺 | 100 | 66 | hand fist thumb forward
+U+1D8FB | 𝣻 | 81 | 82 | hand fist thumb between index middle
+U+1D8FC | 𝣼 | 81 | 82 | hand fist thumb between middle ring
+U+1D8FD | 𝣽 | 81 | 82 | hand fist thumb between ring little
+U+1D8FE | 𝣾 | 79 | 83 | hand fist thumb under two fingers
+U+1D8FF | 𝣿 | 79 | 83 | hand fist thumb over two fingers
+U+1D900 | 𝤀 | 83 | 79 | hand fist thumb under three fingers
+U+1D901 | 𝤁 | 100 | 66 | hand fist thumb under four fingers
+U+1D902 | 𝤂 | 91 | 84 | hand fist thumb over four raised knuckles
+U+1D903 | 𝤃 | 100 | 66 | hand fist
+U+1D904 | 𝤄 | 138 | 48 | hand fist heel
+U+1D905 | 𝤅 | 95 | 47 | touch single
+U+1D906 | 𝤆 | 206 | 47 | touch multiple
+U+1D907 | 𝤇 | 123 | 62 | touch between
+U+1D908 | 𝤈 | 98 | 44 | grasp single
+U+1D909 | 𝤉 | 214 | 44 | grasp multiple
+U+1D90A | 𝤊 | 120 | 62 | grasp between
+U+1D90B | 𝤋 | 100 | 50 | strike single
+U+1D90C | 𝤌 | 215 | 50 | strike multiple
+U+1D90D | 𝤍 | 124 | 62 | strike between
+U+1D90E | 𝤎 | 100 | 51 | brush single
+U+1D90F | 𝤏 | 215 | 51 | brush multiple
+U+1D910 | 𝤐 | 132 | 62 | brush between
+U+1D911 | 𝤑 | 94 | 55 | rub single
+U+1D912 | 𝤒 | 201 | 55 | rub multiple
+U+1D913 | 𝤓 | 131 | 62 | rub between
+U+1D914 | 𝤔 | 314 | 20 | surface symbols
+U+1D915 | 𝤕 | 175 | 36 | surface between
+U+1D916 | 𝤖 | 100 | 35 | squeeze large single
+U+1D917 | 𝤗 | 100 | 26 | squeeze small single
+U+1D918 | 𝤘 | 223 | 35 | squeeze large multiple
+U+1D919 | 𝤙 | 230 | 26 | squeeze small multiple
+U+1D91A | 𝤚 | 60 | 95 | squeeze sequential
+U+1D91B | 𝤛 | 100 | 35 | flick large single
+U+1D91C | 𝤜 | 100 | 26 | flick small single
+U+1D91D | 𝤝 | 223 | 35 | flick large multiple
+U+1D91E | 𝤞 | 230 | 26 | flick small multiple
+U+1D91F | 𝤟 | 60 | 95 | flick sequential
+U+1D920 | 𝤠 | 301 | 48 | squeeze flick alternating
+U+1D921 | 𝤡 | 166 | 33 | movement hinge up down large
+U+1D922 | 𝤢 | 178 | 24 | movement hinge up down small
+U+1D923 | 𝤣 | 66 | 111 | movement hinge up sequential
+U+1D924 | 𝤤 | 66 | 111 | movement hinge down sequential
+U+1D925 | 𝤥 | 98 | 55 | movement hinge up down alternating large
+U+1D926 | 𝤦 | 123 | 35 | movement hinge up down alternating small
+U+1D927 | 𝤧 | 134 | 43 | movement hinge side to side scissors
+U+1D928 | 𝤨 | 98 | 43 | movement wallplane finger contact
+U+1D929 | 𝤩 | 98 | 43 | movement floorplane finger contact
+U+1D92A | 𝤪 | 89 | 55 | movement wallplane single straight small
+U+1D92B | 𝤫 | 51 | 121 | movement wallplane single straight medium
+U+1D92C | 𝤬 | 41 | 152 | movement wallplane single straight large
+U+1D92D | 𝤭 | 36 | 172 | movement wallplane single straight largest
+U+1D92E | 𝤮 | 75 | 71 | movement wallplane single wrist flex
+U+1D92F | 𝤯 | 166 | 55 | movement wallplane double straight
+U+1D930 | 𝤰 | 135 | 71 | movement wallplane double wrist flex
+U+1D931 | 𝤱 | 156 | 59 | movement wallplane double alternating
+U+1D932 | 𝤲 | 135 | 71 | movement wallplane double alternating wrist flex
+U+1D933 | 𝤳 | 100 | 121 | movement wallplane cross
+U+1D934 | 𝤴 | 243 | 55 | movement wallplane triple straight movement
+U+1D935 | 𝤵 | 195 | 71 | movement wallplane triple wrist flex
+U+1D936 | 𝤶 | 227 | 59 | movement wallplane triple alternating
+U+1D937 | 𝤷 | 195 | 71 | movement wallplane triple alternating wrist flex
+U+1D938 | 𝤸 | 67 | 98 | movement wallplane bend small
+U+1D939 | 𝤹 | 62 | 129 | movement wallplane bend medium
+U+1D93A | 𝤺 | 57 | 162 | movement wallplane bend large
+U+1D93B | 𝤻 | 90 | 83 | movement wallplane corner small
+U+1D93C | 𝤼 | 85 | 106 | movement wallplane corner medium
+U+1D93D | 𝤽 | 81 | 130 | movement wallplane corner large
+U+1D93E | 𝤾 | 94 | 115 | movement wallplane corner rotation
+U+1D93F | 𝤿 | 65 | 114 | movement wallplane check small
+U+1D940 | 𝥀 | 68 | 140 | movement wallplane check medium
+U+1D941 | 𝥁 | 67 | 157 | movement wallplane check large
+U+1D942 | 𝥂 | 107 | 86 | movement wallplane box small
+U+1D943 | 𝥃 | 104 | 106 | movement wallplane box medium
+U+1D944 | 𝥄 | 97 | 129 | movement wallplane box large
+U+1D945 | 𝥅 | 58 | 115 | movement wallplane zigzag small
+U+1D946 | 𝥆 | 60 | 144 | movement wallplane zigzag medium
+U+1D947 | 𝥇 | 64 | 155 | movement wallplane zigzag large
+U+1D948 | 𝥈 | 62 | 88 | movement wallplane peaks small
+U+1D949 | 𝥉 | 59 | 130 | movement wallplane peaks medium
+U+1D94A | 𝥊 | 49 | 162 | movement wallplane peaks large
+U+1D94B | 𝥋 | 85 | 106 | travel wallplane rotation wallplane single
+U+1D94C | 𝥌 | 62 | 144 | travel wallplane rotation wallplane double
+U+1D94D | 𝥍 | 66 | 144 | travel wallplane rotation wallplane alternating
+U+1D94E | 𝥎 | 81 | 106 | travel wallplane rotation floorplane single
+U+1D94F | 𝥏 | 60 | 144 | travel wallplane rotation floorplane double
+U+1D950 | 𝥐 | 67 | 144 | travel wallplane rotation floorplane alternating
+U+1D951 | 𝥑 | 53 | 144 | travel wallplane shaking
+U+1D952 | 𝥒 | 74 | 122 | travel wallplane arm spiral single
+U+1D953 | 𝥓 | 59 | 152 | travel wallplane arm spiral double
+U+1D954 | 𝥔 | 52 | 172 | travel wallplane arm spiral triple
+U+1D955 | 𝥕 | 74 | 89 | movement diagonal away small
+U+1D956 | 𝥖 | 54 | 121 | movement diagonal away medium
+U+1D957 | 𝥗 | 44 | 152 | movement diagonal away large
+U+1D958 | 𝥘 | 38 | 172 | movement diagonal away largest
+U+1D959 | 𝥙 | 55 | 89 | movement diagonal towards small
+U+1D95A | 𝥚 | 51 | 121 | movement diagonal towards medium
+U+1D95B | 𝥛 | 41 | 152 | movement diagonal towards large
+U+1D95C | 𝥜 | 36 | 172 | movement diagonal towards largest
+U+1D95D | 𝥝 | 53 | 92 | movement diagonal between away small
+U+1D95E | 𝥞 | 51 | 122 | movement diagonal between away medium
+U+1D95F | 𝥟 | 41 | 152 | movement diagonal between away large
+U+1D960 | 𝥠 | 36 | 173 | movement diagonal between away largest
+U+1D961 | 𝥡 | 55 | 89 | movement diagonal between towards small
+U+1D962 | 𝥢 | 51 | 121 | movement diagonal between towards medium
+U+1D963 | 𝥣 | 41 | 152 | movement diagonal between towards large
+U+1D964 | 𝥤 | 36 | 172 | movement diagonal between towards largest
+U+1D965 | 𝥥 | 89 | 55 | movement floorplane single straight small
+U+1D966 | 𝥦 | 51 | 121 | movement floorplane single straight medium
+U+1D967 | 𝥧 | 41 | 152 | movement floorplane single straight large
+U+1D968 | 𝥨 | 36 | 172 | movement floorplane single straight largest
+U+1D969 | 𝥩 | 75 | 71 | movement floorplane single wrist flex
+U+1D96A | 𝥪 | 166 | 55 | movement floorplane double straight
+U+1D96B | 𝥫 | 137 | 70 | movement floorplane double wrist flex
+U+1D96C | 𝥬 | 156 | 59 | movement floorplane double alternating
+U+1D96D | 𝥭 | 131 | 73 | movement floorplane double alternating wrist flex
+U+1D96E | 𝥮 | 100 | 121 | movement floorplane cross
+U+1D96F | 𝥯 | 243 | 55 | movement floorplane triple straight movement
+U+1D970 | 𝥰 | 195 | 71 | movement floorplane triple wrist flex
+U+1D971 | 𝥱 | 228 | 59 | movement floorplane triple alternating movement
+U+1D972 | 𝥲 | 190 | 73 | movement floorplane triple alternating wrist flex
+U+1D973 | 𝥳 | 58 | 128 | movement floorplane bend
+U+1D974 | 𝥴 | 97 | 76 | movement floorplane corner small
+U+1D975 | 𝥵 | 98 | 93 | movement floorplane corner medium
+U+1D976 | 𝥶 | 98 | 109 | movement floorplane corner large
+U+1D977 | 𝥷 | 79 | 87 | movement floorplane check
+U+1D978 | 𝥸 | 112 | 72 | movement floorplane box small
+U+1D979 | 𝥹 | 102 | 99 | movement floorplane box medium
+U+1D97A | 𝥺 | 107 | 113 | movement floorplane box large
+U+1D97B | 𝥻 | 49 | 114 | movement floorplane zigzag small
+U+1D97C | 𝥼 | 52 | 144 | movement floorplane zigzag medium
+U+1D97D | 𝥽 | 56 | 155 | movement floorplane zigzag large
+U+1D97E | 𝥾 | 75 | 113 | movement floorplane peaks small
+U+1D97F | 𝥿 | 82 | 134 | movement floorplane peaks medium
+U+1D980 | 𝦀 | 89 | 155 | movement floorplane peaks large
+U+1D981 | 𝦁 | 81 | 106 | travel floorplane rotation floorplane single
+U+1D982 | 𝦂 | 60 | 144 | travel floorplane rotation floorplane double
+U+1D983 | 𝦃 | 67 | 144 | travel floorplane rotation floorplane alternating
+U+1D984 | 𝦄 | 85 | 106 | travel floorplane rotation wallplane single
+U+1D985 | 𝦅 | 62 | 144 | travel floorplane rotation wallplane double
+U+1D986 | 𝦆 | 66 | 144 | travel floorplane rotation wallplane alternating
+U+1D987 | 𝦇 | 48 | 144 | travel floorplane shaking
+U+1D988 | 𝦈 | 60 | 80 | movement wallplane curve quarter small
+U+1D989 | 𝦉 | 56 | 105 | movement wallplane curve quarter medium
+U+1D98A | 𝦊 | 51 | 123 | movement wallplane curve quarter large
+U+1D98B | 𝦋 | 51 | 165 | movement wallplane curve quarter largest
+U+1D98C | 𝦌 | 68 | 102 | movement wallplane curve half circle small
+U+1D98D | 𝦍 | 66 | 139 | movement wallplane curve half circle medium
+U+1D98E | 𝦎 | 64 | 159 | movement wallplane curve half circle large
+U+1D98F | 𝦏 | 62 | 178 | movement wallplane curve half circle largest
+U+1D990 | 𝦐 | 88 | 102 | movement wallplane curve three quarter circle small
+U+1D991 | 𝦑 | 87 | 139 | movement wallplane curve three quarter circle medium
+U+1D992 | 𝦒 | 42 | 118 | movement wallplane hump small
+U+1D993 | 𝦓 | 36 | 158 | movement wallplane hump medium
+U+1D994 | 𝦔 | 34 | 182 | movement wallplane hump large
+U+1D995 | 𝦕 | 41 | 111 | movement wallplane loop small
+U+1D996 | 𝦖 | 42 | 136 | movement wallplane loop medium
+U+1D997 | 𝦗 | 39 | 183 | movement wallplane loop large
+U+1D998 | 𝦘 | 29 | 160 | movement wallplane loop small double
+U+1D999 | 𝦙 | 44 | 112 | movement wallplane wave curve double small
+U+1D99A | 𝦚 | 36 | 157 | movement wallplane wave curve double medium
+U+1D99B | 𝦛 | 35 | 176 | movement wallplane wave curve double large
+U+1D99C | 𝦜 | 45 | 140 | movement wallplane wave curve triple small
+U+1D99D | 𝦝 | 46 | 171 | movement wallplane wave curve triple medium
+U+1D99E | 𝦞 | 61 | 171 | movement wallplane wave curve triple large
+U+1D99F | 𝦟 | 54 | 128 | movement wallplane curve then straight
+U+1D9A0 | 𝦠 | 81 | 91 | movement wallplane curved cross small
+U+1D9A1 | 𝦡 | 77 | 127 | movement wallplane curved cross medium
+U+1D9A2 | 𝦢 | 63 | 117 | rotation wallplane single
+U+1D9A3 | 𝦣 | 63 | 117 | rotation wallplane double
+U+1D9A4 | 𝦤 | 67 | 117 | rotation wallplane alternate
+U+1D9A5 | 𝦥 | 69 | 115 | movement wallplane shaking
+U+1D9A6 | 𝦦 | 79 | 80 | movement wallplane curve hitting front wall
+U+1D9A7 | 𝦧 | 51 | 122 | movement wallplane hump hitting front wall
+U+1D9A8 | 𝦨 | 43 | 183 | movement wallplane loop hitting front wall
+U+1D9A9 | 𝦩 | 56 | 112 | movement wallplane wave hitting front wall
+U+1D9AA | 𝦪 | 116 | 75 | rotation wallplane single hitting front wall
+U+1D9AB | 𝦫 | 182 | 75 | rotation wallplane double hitting front wall
+U+1D9AC | 𝦬 | 169 | 80 | rotation wallplane alternating hitting front wall
+U+1D9AD | 𝦭 | 60 | 80 | movement wallplane curve hitting chest
+U+1D9AE | 𝦮 | 42 | 122 | movement wallplane hump hitting chest
+U+1D9AF | 𝦯 | 41 | 183 | movement wallplane loop hitting chest
+U+1D9B0 | 𝦰 | 48 | 157 | movement wallplane wave hitting chest
+U+1D9B1 | 𝦱 | 116 | 75 | rotation wallplane single hitting chest
+U+1D9B2 | 𝦲 | 182 | 75 | rotation wallplane double hitting chest
+U+1D9B3 | 𝦳 | 169 | 80 | rotation wallplane alternating hitting chest
+U+1D9B4 | 𝦴 | 59 | 140 | movement wallplane wave diagonal path small
+U+1D9B5 | 𝦵 | 56 | 171 | movement wallplane wave diagonal path medium
+U+1D9B6 | 𝦶 | 74 | 171 | movement wallplane wave diagonal path large
+U+1D9B7 | 𝦷 | 72 | 100 | movement floorplane curve hitting ceiling small
+U+1D9B8 | 𝦸 | 85 | 114 | movement floorplane curve hitting ceiling large
+U+1D9B9 | 𝦹 | 97 | 105 | movement floorplane hump hitting ceiling small double
+U+1D9BA | 𝦺 | 106 | 118 | movement floorplane hump hitting ceiling large double
+U+1D9BB | 𝦻 | 96 | 137 | movement floorplane hump hitting ceiling small triple
+U+1D9BC | 𝦼 | 106 | 142 | movement floorplane hump hitting ceiling large triple
+U+1D9BD | 𝦽 | 81 | 106 | movement floorplane loop hitting ceiling small single
+U+1D9BE | 𝦾 | 77 | 125 | movement floorplane loop hitting ceiling large single
+U+1D9BF | 𝦿 | 64 | 135 | movement floorplane loop hitting ceiling small double
+U+1D9C0 | 𝧀 | 64 | 149 | movement floorplane loop hitting ceiling large double
+U+1D9C1 | 𝧁 | 76 | 122 | movement floorplane wave hitting ceiling small
+U+1D9C2 | 𝧂 | 89 | 150 | movement floorplane wave hitting ceiling large
+U+1D9C3 | 𝧃 | 91 | 100 | rotation floorplane single hitting ceiling
+U+1D9C4 | 𝧄 | 155 | 100 | rotation floorplane double hitting ceiling
+U+1D9C5 | 𝧅 | 141 | 108 | rotation floorplane alternating hitting ceiling
+U+1D9C6 | 𝧆 | 67 | 109 | movement floorplane curve hitting floor small
+U+1D9C7 | 𝧇 | 69 | 125 | movement floorplane curve hitting floor large
+U+1D9C8 | 𝧈 | 102 | 102 | movement floorplane hump hitting floor small double
+U+1D9C9 | 𝧉 | 98 | 119 | movement floorplane hump hitting floor large double
+U+1D9CA | 𝧊 | 99 | 136 | movement floorplane hump hitting floor triple small triple
+U+1D9CB | 𝧋 | 95 | 155 | movement floorplane hump hitting floor triple large triple
+U+1D9CC | 𝧌 | 70 | 106 | movement floorplane loop hitting floor small single
+U+1D9CD | 𝧍 | 69 | 125 | movement floorplane loop hitting floor large single
+U+1D9CE | 𝧎 | 60 | 135 | movement floorplane loop hitting floor small double
+U+1D9CF | 𝧏 | 58 | 149 | movement floorplane loop hitting floor large double
+U+1D9D0 | 𝧐 | 81 | 108 | movement floorplane wave hitting floor small
+U+1D9D1 | 𝧑 | 92 | 149 | movement floorplane wave hitting floor large
+U+1D9D2 | 𝧒 | 111 | 101 | rotation floorplane single hitting floor
+U+1D9D3 | 𝧓 | 167 | 101 | rotation floorplane double hitting floor
+U+1D9D4 | 𝧔 | 180 | 101 | rotation floorplane alternating hitting floor
+U+1D9D5 | 𝧕 | 245 | 34 | movement floorplane curve small
+U+1D9D6 | 𝧖 | 251 | 44 | movement floorplane curve medium
+U+1D9D7 | 𝧗 | 295 | 48 | movement floorplane curve large
+U+1D9D8 | 𝧘 | 324 | 53 | movement floorplane curve largest
+U+1D9D9 | 𝧙 | 176 | 82 | movement floorplane curve combined
+U+1D9DA | 𝧚 | 346 | 44 | movement floorplane hump small
+U+1D9DB | 𝧛 | 333 | 46 | movement floorplane loop small
+U+1D9DC | 𝧜 | 343 | 49 | movement floorplane wave snake
+U+1D9DD | 𝧝 | 292 | 49 | movement floorplane wave small
+U+1D9DE | 𝧞 | 232 | 72 | movement floorplane wave large
+U+1D9DF | 𝧟 | 108 | 77 | rotation floorplane single
+U+1D9E0 | 𝧠 | 70 | 118 | rotation floorplane double
+U+1D9E1 | 𝧡 | 74 | 118 | rotation floorplane alternating
+U+1D9E2 | 𝧢 | 75 | 115 | movement floorplane shaking parallel
+U+1D9E3 | 𝧣 | 88 | 102 | movement wallplane arm circle small single
+U+1D9E4 | 𝧤 | 87 | 139 | movement wallplane arm circle medium single
+U+1D9E5 | 𝧥 | 89 | 101 | movement wallplane arm circle small double
+U+1D9E6 | 𝧦 | 87 | 139 | movement wallplane arm circle medium double
+U+1D9E7 | 𝧧 | 60 | 100 | movement floorplane arm circle hitting wall small single
+U+1D9E8 | 𝧨 | 47 | 127 | movement floorplane arm circle hitting wall medium single
+U+1D9E9 | 𝧩 | 37 | 160 | movement floorplane arm circle hitting wall large single
+U+1D9EA | 𝧪 | 60 | 100 | movement floorplane arm circle hitting wall small double
+U+1D9EB | 𝧫 | 47 | 127 | movement floorplane arm circle hitting wall medium double
+U+1D9EC | 𝧬 | 37 | 160 | movement floorplane arm circle hitting wall large double
+U+1D9ED | 𝧭 | 87 | 96 | movement wallplane wrist circle front single
+U+1D9EE | 𝧮 | 96 | 96 | movement wallplane wrist circle front double
+U+1D9EF | 𝧯 | 88 | 80 | movement floorplane wrist circle hitting wall single
+U+1D9F0 | 𝧰 | 98 | 80 | movement floorplane wrist circle hitting wall double
+U+1D9F1 | 𝧱 | 96 | 73 | movement wallplane finger circles single
+U+1D9F2 | 𝧲 | 96 | 73 | movement wallplane finger circles double
+U+1D9F3 | 𝧳 | 44 | 100 | movement floorplane finger circles hitting wall single
+U+1D9F4 | 𝧴 | 44 | 100 | movement floorplane finger circles hitting wall double
+U+1D9F5 | 𝧵 | 200 | 25 | dynamic arrowhead small
+U+1D9F6 | 𝧶 | 200 | 31 | dynamic arrowhead large
+U+1D9F7 | 𝧷 | 171 | 30 | dynamic fast
+U+1D9F8 | 𝧸 | 322 | 46 | dynamic slow
+U+1D9F9 | 𝧹 | 288 | 16 | dynamic tense
+U+1D9FA | 𝧺 | 191 | 24 | dynamic relaxed
+U+1D9FB | 𝧻 | 248 | 26 | dynamic simultaneous
+U+1D9FC | 𝧼 | 136 | 47 | dynamic simultaneous alternating
+U+1D9FD | 𝧽 | 370 | 26 | dynamic every other time
+U+1D9FE | 𝧾 | 108 | 60 | dynamic gradual
+U+1D9FF | 𝧿 | 100 | 150 | head
+U+1DA00 | 𝨀 | 225 | 27 | head rim
+U+1DA01 | 𝨁 | 90 | 26 | head movement wallplane straight
+U+1DA02 | 𝨂 | 100 | 29 | head movement wallplane tilt
+U+1DA03 | 𝨃 | 90 | 26 | head movement floorplane straight
+U+1DA04 | 𝨄 | 266 | 33 | head movement wallplane curve
+U+1DA05 | 𝨅 | 328 | 26 | head movement floorplane curve
+U+1DA06 | 𝨆 | 227 | 44 | head movement circle
+U+1DA07 | 𝨇 | 98 | 42 | face direction position nose forward tilting
+U+1DA08 | 𝨈 | 500 | 15 | face direction position nose up or down
+U+1DA09 | 𝨉 | 500 | 15 | face direction position nose up or down tilting
+U+1DA0A | 𝨊 | 234 | 42 | eyebrows straight up
+U+1DA0B | 𝨋 | 528 | 20 | eyebrows straight neutral
+U+1DA0C | 𝨌 | 234 | 42 | eyebrows straight down
+U+1DA0D | 𝨍 | 310 | 35 | dreamy eyebrows neutral down
+U+1DA0E | 𝨎 | 310 | 35 | dreamy eyebrows down neutral
+U+1DA0F | 𝨏 | 310 | 35 | dreamy eyebrows up neutral
+U+1DA10 | 𝨐 | 310 | 35 | dreamy eyebrows neutral up
+U+1DA11 | 𝨑 | 789 | 7 | forehead neutral
+U+1DA12 | 𝨒 | 206 | 47 | forehead contact
+U+1DA13 | 𝨓 | 321 | 21 | forehead wrinkled
+U+1DA14 | 𝨔 | 528 | 19 | eyes open
+U+1DA15 | 𝨕 | 1509 | 7 | eyes squeezed
+U+1DA16 | 𝨖 | 528 | 19 | eyes closed
+U+1DA17 | 𝨗 | 299 | 40 | eye blink single
+U+1DA18 | 𝨘 | 251 | 40 | eye blink multiple
+U+1DA19 | 𝨙 | 377 | 26 | eyes half open
+U+1DA1A | 𝨚 | 242 | 38 | eyes wide open
+U+1DA1B | 𝨛 | 377 | 26 | eyes half closed
+U+1DA1C | 𝨜 | 263 | 38 | eyes widening movement
+U+1DA1D | 𝨝 | 284 | 38 | eye wink
+U+1DA1E | 𝨞 | 332 | 32 | eyelashes up
+U+1DA1F | 𝨟 | 332 | 32 | eyelashes down
+U+1DA20 | 𝨠 | 199 | 54 | eyelashes fluttering
+U+1DA21 | 𝨡 | 214 | 46 | eyegaze wallplane straight
+U+1DA22 | 𝨢 | 397 | 26 | eyegaze wallplane straight double
+U+1DA23 | 𝨣 | 384 | 28 | eyegaze wallplane straight alternating
+U+1DA24 | 𝨤 | 214 | 46 | eyegaze floorplane straight
+U+1DA25 | 𝨥 | 412 | 26 | eyegaze floorplane straight double
+U+1DA26 | 𝨦 | 238 | 34 | eyegaze floorplane straight alternating
+U+1DA27 | 𝨧 | 479 | 19 | eyegaze wallplane curved
+U+1DA28 | 𝨨 | 431 | 18 | eyegaze floorplane curved
+U+1DA29 | 𝨩 | 244 | 38 | eyegaze wallplane circling
+U+1DA2A | 𝨪 | 205 | 71 | cheeks puffed
+U+1DA2B | 𝨫 | 207 | 72 | cheeks neutral
+U+1DA2C | 𝨬 | 292 | 51 | cheeks sucked
+U+1DA2D | 𝨭 | 728 | 16 | tense cheeks high
+U+1DA2E | 𝨮 | 728 | 16 | tense cheeks middle
+U+1DA2F | 𝨯 | 693 | 16 | tense cheeks low
+U+1DA30 | 𝨰 | 309 | 60 | ears
+U+1DA31 | 𝨱 | 15 | 52 | nose neutral
+U+1DA32 | 𝨲 | 86 | 52 | nose contact
+U+1DA33 | 𝨳 | 66 | 52 | nose wrinkles
+U+1DA34 | 𝨴 | 95 | 65 | nose wiggles
+U+1DA35 | 𝨵 | 270 | 69 | air blowing out
+U+1DA36 | 𝨶 | 270 | 69 | air sucking in
+U+1DA37 | 𝨷 | 119 | 56 | air blow small rotations
+U+1DA38 | 𝨸 | 119 | 56 | air suck small rotations
+U+1DA39 | 𝨹 | 65 | 82 | breath inhale
+U+1DA3A | 𝨺 | 65 | 82 | breath exhale
+U+1DA3B | 𝨻 | 800 | 7 | mouth closed neutral
+U+1DA3C | 𝨼 | 280 | 35 | mouth closed forward
+U+1DA3D | 𝨽 | 195 | 50 | mouth closed contact
+U+1DA3E | 𝨾 | 321 | 18 | mouth smile
+U+1DA3F | 𝨿 | 251 | 35 | mouth smile wrinkled
+U+1DA40 | 𝩀 | 280 | 26 | mouth smile open
+U+1DA41 | 𝩁 | 321 | 18 | mouth frown
+U+1DA42 | 𝩂 | 251 | 35 | mouth frown wrinkled
+U+1DA43 | 𝩃 | 280 | 26 | mouth frown open
+U+1DA44 | 𝩄 | 108 | 35 | mouth open circle
+U+1DA45 | 𝩅 | 212 | 41 | mouth open forward
+U+1DA46 | 𝩆 | 105 | 57 | mouth open wrinkled
+U+1DA47 | 𝩇 | 182 | 28 | mouth open oval
+U+1DA48 | 𝩈 | 251 | 35 | mouth open oval wrinkled
+U+1DA49 | 𝩉 | 55 | 52 | mouth open oval yawn
+U+1DA4A | 𝩊 | 183 | 26 | mouth open rectangle
+U+1DA4B | 𝩋 | 133 | 53 | mouth open rectangle wrinkled
+U+1DA4C | 𝩌 | 55 | 48 | mouth open rectangle yawn
+U+1DA4D | 𝩍 | 100 | 26 | mouth kiss
+U+1DA4E | 𝩎 | 239 | 36 | mouth kiss forward
+U+1DA4F | 𝩏 | 105 | 57 | mouth kiss wrinkled
+U+1DA50 | 𝩐 | 288 | 16 | mouth tense
+U+1DA51 | 𝩑 | 239 | 36 | mouth tense forward
+U+1DA52 | 𝩒 | 239 | 36 | mouth tense sucked
+U+1DA53 | 𝩓 | 197 | 29 | lips pressed together
+U+1DA54 | 𝩔 | 486 | 13 | lip lower over upper
+U+1DA55 | 𝩕 | 486 | 13 | lip upper over lower
+U+1DA56 | 𝩖 | 452 | 23 | mouth corners
+U+1DA57 | 𝩗 | 218 | 35 | mouth wrinkles single
+U+1DA58 | 𝩘 | 261 | 35 | mouth wrinkles double
+U+1DA59 | 𝩙 | 75 | 58 | tongue sticking out far
+U+1DA5A | 𝩚 | 252 | 24 | tongue licking lips
+U+1DA5B | 𝩛 | 252 | 24 | tongue tip between lips
+U+1DA5C | 𝩜 | 100 | 43 | tongue tip touching inside mouth
+U+1DA5D | 𝩝 | 100 | 43 | tongue inside mouth relaxed
+U+1DA5E | 𝩞 | 69 | 85 | tongue moves against cheek
+U+1DA5F | 𝩟 | 100 | 43 | tongue centre sticking out
+U+1DA60 | 𝩠 | 100 | 43 | tongue centre inside mouth
+U+1DA61 | 𝩡 | 200 | 35 | teeth
+U+1DA62 | 𝩢 | 263 | 44 | teeth movement
+U+1DA63 | 𝩣 | 172 | 40 | teeth on tongue
+U+1DA64 | 𝩤 | 233 | 49 | teeth on tongue movement
+U+1DA65 | 𝩥 | 203 | 26 | teeth on lips
+U+1DA66 | 𝩦 | 272 | 39 | teeth on lips movement
+U+1DA67 | 𝩧 | 280 | 24 | teeth bite lips
+U+1DA68 | 𝩨 | 376 | 45 | movement wallplane jaw
+U+1DA69 | 𝩩 | 376 | 45 | movement floorplane jaw
+U+1DA6A | 𝩪 | 160 | 48 | neck
+U+1DA6B | 𝩫 | 103 | 175 | hair
+U+1DA6C | 𝩬 | 100 | 189 | excitement
+U+1DA6D | 𝩭 | 815 | 17 | shoulder hip spine
+U+1DA6E | 𝩮 | 318 | 56 | shoulder hip positions
+U+1DA6F | 𝩯 | 410 | 34 | wallplane shoulder hip move
+U+1DA70 | 𝩰 | 404 | 34 | floorplane shoulder hip move
+U+1DA71 | 𝩱 | 357 | 38 | shoulder tilting from waist
+U+1DA72 | 𝩲 | 191 | 74 | torso wallplane straight stretch
+U+1DA73 | 𝩳 | 222 | 64 | torso wallplane curved bend
+U+1DA74 | 𝩴 | 248 | 57 | torso floorplane twisting
+U+1DA75 | 𝩵 | 52 | 27 | upper body tilting from hip joints
+U+1DA76 | 𝩶 | 100 | 96 | limb combination
+U+1DA77 | 𝩷 | 8 | 94 | limb length 1
+U+1DA78 | 𝩸 | 7 | 121 | limb length 2
+U+1DA79 | 𝩹 | 5 | 151 | limb length 3
+U+1DA7A | 𝩺 | 4 | 181 | limb length 4
+U+1DA7B | 𝩻 | 13 | 60 | limb length 5
+U+1DA7C | 𝩼 | 18 | 45 | limb length 6
+U+1DA7D | 𝩽 | 26 | 30 | limb length 7
+U+1DA7E | 𝩾 | 57 | 61 | finger
+U+1DA7F | 𝩿 | 100 | 179 | location wallplane space
+U+1DA80 | 𝪀 | 100 | 179 | location floorplane space
+U+1DA81 | 𝪁 | 113 | 136 | location height
+U+1DA82 | 𝪂 | 60 | 154 | location width
+U+1DA83 | 𝪃 | 212 | 80 | location depth
+U+1DA84 | 𝪄 | 285 | 15 | location head neck
+U+1DA85 | 𝪅 | 58 | 158 | location torso
+U+1DA86 | 𝪆 | 70 | 159 | location limbs digits
+U+1DA87 | 𝪇 | 565 | 32 | comma
+U+1DA88 | 𝪈 | 582 | 31 | full stop
+U+1DA89 | 𝪉 | 417 | 43 | semicolon
+U+1DA8A | 𝪊 | 384 | 47 | colon
+U+1DA8B | 𝪋 | 382 | 48 | parenthesis
+U+1DA9B | 𝪛 | 100 | 175 | fill modifier 2
+U+1DA9C | 𝪜 | 100 | 175 | fill modifier 3
+U+1DA9D | 𝪝 | 100 | 175 | fill modifier 4
+U+1DA9E | 𝪞 | 100 | 175 | fill modifier 5
+U+1DA9F | 𝪟 | 100 | 175 | fill modifier 6
+U+1DAA1 | 𝪡 | 100 | 175 | rotation modifier 2
+U+1DAA2 | 𝪢 | 100 | 175 | rotation modifier 3
+U+1DAA3 | 𝪣 | 100 | 175 | rotation modifier 4
+U+1DAA4 | 𝪤 | 100 | 175 | rotation modifier 5
+U+1DAA5 | 𝪥 | 100 | 175 | rotation modifier 6
+U+1DAA6 | 𝪦 | 100 | 175 | rotation modifier 7
+U+1DAA7 | 𝪧 | 100 | 175 | rotation modifier 8
+U+1DAA8 | 𝪨 | 100 | 175 | rotation modifier 9
+U+1DAA9 | 𝪩 | 100 | 175 | rotation modifier 10
+U+1DAAA | 𝪪 | 100 | 175 | rotation modifier 11
+U+1DAAB | 𝪫 | 100 | 175 | rotation modifier 12
+U+1DAAC | 𝪬 | 100 | 175 | rotation modifier 13
+U+1DAAD | 𝪭 | 100 | 175 | rotation modifier 14
+U+1DAAE | 𝪮 | 100 | 175 | rotation modifier 15
+U+1DAAF | 𝪯 | 100 | 175 | rotation modifier 16

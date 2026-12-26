@@ -479,6 +479,11 @@ FORMS, NOTES = table("""
 18CD3 / W .85 M 46 9 L 26 60 M 26 60 S 47 68 70 78 90 91 M 75 32 C 63.8 52.8 38.7 81.1 9 95 / two long strokes that cross at the lower middle
 18CD4 / W .63 M 39 10 L 23 51 M 23 51 S 41 61 55 70 66 85 M 59 30 C 51.9 46.5 35.9 69 17 80 M 10 69 C 15.6 72.7 21.5 81.7 24 92 M 83 9 L 83 93 / two strokes that cross with a short stroke below, and a tall stem at the right
 18CD5 / W .50 M 51 9 L 34 61 M 34 61 S 51 68 68 78 81 91 M 71 26 C 61.1 48.8 39.1 79.8 13 95 M 25 37 C 23 44.9 18.4 55.7 13 61 M 71 43 C 73.9 49.9 80.3 59.4 88 64 / two long strokes that cross at the lower middle, with a short stroke at each side
+18CD6 / W .85 M 8 26 L 50 26 M 8 52 L 50 52 M 31 9 L 31 92 M 68 9 R 68 90 9 R 94 90 7 L 94 72 / a stem crossed by two bars, and at the right a tall stem that turns along the foot with a hook up
+18CD7 / W .85 M 7 34 L 88 34 L 88 92 M 48 9 L 48 92 M 46 40 C 40 55 26 70 7 80 / a bar that turns down at the right, a stem through it, and a left sweep from the stem
+18CD8 / W .75 M 28 38 L 28 12 L 72 12 L 72 38 M 6 38 L 94 38 M 50 52 L 50 83 C 50 88.4 46.4 92 41 92 L 34 92 M 29 58 C 24 69 17 78 8 85 M 69 58 C 77 65 85 74 91 84 / a box on a long bar, over a hooked stem with a stroke at each side, like the sign for small
+18CD9 / W .60 M 22 11 L 78 11 M 7 35 L 93 35 M 48 22 C 45 38 40 50 32 61 C 50 67 68 78 80 92 M 67 46 C 58 65 42 83 16 93 M 20 52 C 19 60 15 67 9 73 M 78 50 C 81 57 86 63 93 68 / a short bar, a long bar, and two long strokes that cross below it, with a short stroke at each side
+18CDA / W .85 M 7 38 L 86 38 M 40 9 C 38 38 32 62 30 90 L 56 76 M 66 56 C 74 64 84 76 90 90 / a bar crossed by a stem that turns up at its foot, with a falling stroke at the right
 18CFF / W .85 M 11 11 L 11 89 L 89 89 M 11 11 L 89 11 L 89 89 / a large empty square
 """)
 ABOUT = "Khitan small script signs look like simple Chinese characters. Every sign fills the same square box, as high as a capital and reaching a little below the line, with strokes of even width."
@@ -496,7 +501,8 @@ class Box(K):
 LETTERS = {f"uni{u:04X}": (u, lambda P, t=t: (draw(Box(P), t), {})) for u, t in FORMS.items()}
 JOINERS = (0x16FE4,)                                        # the filler: invisible, it only steers the grouping of signs
 MARKS, COMPOSED, SIDES, KERNED = {}, {}, {}, []
-WORDS = {u: w for u, w in zip(FORMS, NOTES.split("\n")) if u != 0x18CFF}      # 18CFF is in no trusted font: its line in docs/scripts/khitan.txt is written by hand
+UNSEEN = {*range(0x18CD6, 0x18CDB), 0x18CFF}      # in no trusted font: drawn from the Unicode chart, and their lines in docs/scripts/khitan.txt are written by hand
+WORDS = {u: w for u, w in zip(FORMS, NOTES.split("\n")) if u not in UNSEEN}
 METRICS = (950, -250)
 
 
@@ -507,6 +513,6 @@ def advance(name): return ADVANCE
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 QA = dict(
-    code="Kits", ocr=None, letters=[c for c in _l if ord(c) != 0x18CFF], words=_words, ref="\U00018B94", marks=[], joined=False,      # 18CFF is in no trusted font
+    code="Kits", ocr=None, letters=[c for c in _l if ord(c) not in UNSEEN], words=_words, ref="\U00018B94", marks=[], joined=False,
     trusted=["npm/noto-serif-khitan-small-script"], pointed=_words)
 ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𘬅𘬈𘬉𘬊𘬕𘬱𘬲𘬴𘬻𘬼𘬽𘭑𘭕𘭖𘭛𘭡𘭰𘭳𘭵𘭺𘮅𘮆𘮈𘮌𘮍𘮎𘮏𘮟𘮣𘮤𘮨𘯄𘯅𘯖𘯛𘯜𘯝𘯞𘯟𘯠𘯡𘯢𘯣𘯤𘯭𘯮𘯰𘯱𘯴𘯵𘯶𘯷𘯸𘰅𘰆𘰇𘰊𘰍𘰛𘰜𘰝𘰞𘰟𘰠𘰢𘰪𘰻𘱉𘱊𘱗𘱘𘱙𘱚𘱜𘱝𘱣𘱮𘱶𘱿𘲀𘲁𘲂𘲃𘲄𘲅𘲆𘲇𘲈𘲊𘲋𘲌𘲍𘲎𘲓𘲕𘲖𘲗𘲘𘲚𘲛𘲜𘲝𘲞𘲟𘲣𘲤𘲥𘲧𘲨𘲩𘲹𘲺𘲽𘲾𘲿𘳊𘳍𘳏𘳐𘳔", "where two strokes meet": "𘭐𘭒𘭯𘱆𘱋𘱬𘱭𘱰𘲙𘳑𘳒"}      # looked at zoomed in (qa_zoom.py)

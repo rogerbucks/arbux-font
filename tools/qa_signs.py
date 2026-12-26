@@ -64,7 +64,7 @@ def write(script, cfg, words, pub):
     about = importlib.import_module(f"script_{script}").ABOUT; ref = np.median([size(p)[1] / m for p, m in pub.values()]) if pub else 1
     L = [f"{script.upper()}: WHAT EACH SIGN MUST LOOK LIKE", "", "The words say what the picture shows. Width and height were measured on a published font, never on our drawings.", "tools/qa_signs.py checks the font against this file.", "",
          "HOW TO READ IT", about, "Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.", "", "SIGNS", "code | sign | wide | high | description"]
-    for u in codes(cfg):
+    for u in (u for u in codes(cfg) if u in words):          # check 1 names the ones that are missing
         w, h = size(pub[u][0]) if u in pub else (0, 0); L.append(f"U+{u:04X} | {chr(u)} | {f'{100 * w / h:.0f} | {100 * h / pub[u][1] / ref:.0f}' if h else 'not measured | not measured'} | {words[u]}")
     open(f"{ROOT}/docs/scripts/{script}.txt", "w").write("\n".join(L) + "\n")
 
@@ -94,6 +94,8 @@ def main():
     for w in F:
         for u in have:
             g = F[w].hb.get_nominal_glyph(u); p = F[w].path(g).computeTightBounds(); adv = F[w].hb.get_glyph_h_advance(g)
+            if not adv and "seat" in cfg:                       # a sign laid over another: where it lands on that one
+                b = q.hb.Buffer(); b.add_str(cfg["seat"] + chr(u)); b.guess_segment_properties(); q.hb.shape(F[w].hb, b); p.offset(0, b.glyph_positions[-1].y_offset)
             if p.bottom() > up or p.top() < low: cut[u] = max(cut.get(u, 0), round(max(p.bottom() - up, low - p.top())))
             if adv and min(p.left(), adv - p.right()) < 12: tight[u] = 1
     print("3 room:", "PASS" if not cut and not tight else f"cut off (units): {' '.join(f'{u:04X}:{v}' for u, v in list(cut.items())[:None if full else 24])} ; too near the next sign: {say(list(tight))}")

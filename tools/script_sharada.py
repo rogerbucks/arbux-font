@@ -86,9 +86,9 @@ FORMS, NOTES = table("""
 111DD / G M .09 .99 C .25 .68 .00 .66 .07 .45 C .12 .29 .31 .18 .48 .02 / a wavy stroke that ends in a long foot to the lower right
 111DE / G M .05 .62 C .11 .77 .17 .80 .25 .80 C .38 .80 .40 .64 .55 .64 C .63 .64 .68 .69 .72 .82 M .05 .28 C .11 .42 .17 .45 .25 .45 C .38 .45 .40 .29 .55 .29 C .63 .29 .68 .34 .72 .46 / two waves, one above the other
 111DF / G M .05 .55 L .32 .80 L .60 .55 M .05 .23 L .32 .48 L .60 .23 / two roofs, one above the other
-11B61 / G T .17 M .90 .66 L 1.21 .66 M .82 .94 L 1.15 .94 M 1.04 .94 L 1.04 .38 / the vowel sign ooe, after the letter: a short stem that hangs from a bar at the top, with a cross stroke
-11B65 / G T .4 M .82 .94 L 1.15 .94 M .63 1.28 C .85 1.31 1.04 1.18 1.04 .94 L 1.04 .38 M .90 .66 L 1.21 .66 / the vowel sign short o, after the letter: a hook above that comes down into a short stem with a bar and a cross stroke
-11B67 / G T .8 M .82 .94 L 1.15 .94 M 1.04 .94 L 1.04 .60 M .43 1.38 C .48 1.11 .72 1.11 .77 1.38 / the vowel sign candra o, after the letter: a cup above the letter, and a short stem that hangs from a bar at the top
+11B61 / G T .5 M .82 .94 L 1.30 .94 M 1.06 1.30 L 1.06 .58 / the vowel sign ooe, after the letter: a plus sign at the height of the letter's top
+11B65 / G T .5 M .82 .94 L 1.30 .94 M .70 1.32 C .92 1.32 1.06 1.18 1.06 .94 L 1.06 .62 / the vowel sign short o, after the letter: a hook above that comes down through a bar at the height of the letter's top
+11B67 / G T .5 M .82 .94 L 1.30 .94 M 1.06 .94 L 1.06 .60 M .82 1.44 C .88 1.16 1.24 1.16 1.30 1.44 / the vowel sign candra o, after the letter: a cup above a short stem that hangs from a bar at the height of the letter's top
 """)
 MARKS_ = {
     0x11180: ("top", "M -.24 .08 C -.24 .46 .24 .46 .24 .08 D 0 .12 1-2", "the nasal sign: an arch above with a dot under it"),
@@ -107,7 +107,7 @@ MARKS_ = {
     0x111CB: ("top", "M .24 .05 L .24 .34", "the vowel modifier mark: a short upright above at the right"),
     0x111CC: ("bot", "M -.18 -.06 L .15 -.33", "the extra short vowel mark: a falling stroke below"),
     0x111CF: ("top", "M -.24 .38 C -.24 .0 .24 .0 .24 .38 D 0 .34 1-2", "the inverted nasal sign: a cup above with a dot in it"),
-    0x11B60: ("top", "M -.18 .2 L .18 .2 M 0 .04 L 0 .38", "the vowel sign oe: a small cross above"),
+    0x11B60: ("top", "M 0 .06 L 0 .42", "the vowel sign oe: a short upright stroke above"),
     0x11B62: ("bot", "M -.22 -.05 C -.16 -.36 .16 -.36 .22 -.05", "the vowel sign ue: a cup below"),
     0x11B63: ("bot", "M -.22 -.05 C -.16 -.3 .16 -.3 .22 -.05 M -.22 -.37 C -.16 -.62 .16 -.62 .22 -.37", "the vowel sign uue: two cups below, one under the other"),
     0x11B64: ("top", "M -.2 .36 C .02 .38 .16 .24 .18 .04", "the vowel sign short e: a hook above, whose right end comes down"),
