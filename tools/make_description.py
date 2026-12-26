@@ -83,7 +83,7 @@ def main(script):
                 sys.exit(f"U+{u:04X} is in none of the trusted fonts")
         *f, n = got if len(got) == 5 else (*got, 1); side = marks.get(u)
         if side:                                            # a mark: how many loops, and which side of the letter
-            f = [str(0 if f[0] == "none" else f[0].count(",") + 1), "small", "yes" if side in ("bot", "low") else "no", f[3]]
+            f = [str(0 if f[0] == "none" else f[0].count(",") + 1), "small", "yes" if side in ("bot", "low", "foot") else "no", f[3]]
         one += [f"U+{u:04X}"] * (n == 1 and len(fonts) > 1); rows.append(" | ".join([f"U+{u:04X}", "\u25cc" + c if side else c, dict(top="above", bot="below", low="below", mid="inside", left="left", right="right").get(side, "letter"), *f, words]))
     note = "" if not one else f"Measured on one font only{", or on pictures of the code chart" if hasattr(mod, "FACTS") else ""}, because hardly any font has them: {' '.join(one) if len(one) < 60 else f'{len(one)} characters, {one[0]} to {one[-1]}'}\n"
     note += "" if not alone else f"In no published font we have, so not measured and not listed: {' '.join(alone)}\n"
