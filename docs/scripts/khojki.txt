@@ -1,0 +1,79 @@
+KHOJKI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Khojki letters are soft curves that stand on the line and are about as tall as capitals, without a line along the top. Vowel signs stand above, below or after the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+Measured on one font only, because hardly any font has them: U+11241
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11200 | 𑈀 | letter | none | normal | no | 1 | a long bar whose right end turns down and joins an arch that leans to the right
+U+11201 | 𑈁 | letter | none | normal | no | 2 | the letter a with a curved upright after it
+U+11202 | 𑈂 | letter | none | tall | yes | 3/4 | two dots over a cup whose right end turns in, and a tall curved stem at the right
+U+11203 | 𑈃 | letter | middle left/middle | normal/tall | yes/no | 2 | like the digit 6 with a big bow round it from the right
+U+11204 | 𑈄 | letter | none | tall | yes/no | 1 | a cup joined to a tall stem that bends to the right at the top and at the foot
+U+11205 | 𑈅 | letter | none | tall | no | 3 | the letter a with two curved arms above that fall to the right
+U+11206 | 𑈆 | letter | bottom/middle left/middle | tall | no | 1 | like the digit 6 with a long arm to the upper right
+U+11207 | 𑈇 | letter | none | tall | no | 4 | the letter a with two curved arms above and a curved upright after it
+U+11208 | 𑈈 | letter | none | normal | yes/no | 1 | a short bar that meets a leaning arch, whose right side turns back in a slanting stroke with a wavy tail to the lower right
+U+11209 | 𑈉 | letter | none | normal | no | 1 | a cup joined to a leaning stem at the right, with a short stroke inside it
+U+1120A | 𑈊 | letter | none | normal | no | 2 | like the digit 5 with its bowl closed up at the left, and a curved stem after it
+U+1120B | 𑈋 | letter | none | normal | yes/no | 2 | the letter ga whose stem is crossed at the foot by a long rising stroke
+U+1120C | 𑈌 | letter | none | normal | no | 1 | two bows open at the right under a bar, whose foot runs up into an arch
+U+1120D | 𑈍 | letter | none | normal | no | 3 | like the digit 3 with two dots after it, one above the other
+U+1120E | 𑈎 | letter | none | normal | no | 1 | a bowl open at the left under a bar that meets a curved stem at the right
+U+1120F | 𑈏 | letter | middle right | normal | yes/no | 1 | like the digit 2 whose foot runs into a loop with a tail to the right
+U+11210 | 𑈐 | letter | none | normal | no | 1 | like the digit 3 whose top runs on into an arch at the right
+U+11211 | 𑈑 | letter | none | normal | no | 1 | like the digit 2 whose foot rises into an arch, with a short stroke on top
+U+11213 | 𑈓 | letter | none | normal | yes/no | 3 | a hook with a wavy leg to the lower right, and two dots after it, one above the other
+U+11214 | 𑈔 | letter | none | normal | no | 1 | a flat top that turns back into a bow open at the right
+U+11215 | 𑈕 | letter | bottom/middle middle | normal | no | 1 | a flat top that turns back into a ring below
+U+11216 | 𑈖 | letter | none | tall | yes/no | 1 | a long curved stem at the left with three arches to its right, one after the other
+U+11217 | 𑈗 | letter | middle/top right | normal | no | 1 | like the digit 2 whose foot goes up at the right and round into a ring
+U+11218 | 𑈘 | letter | none | tall | yes/no | 1 | a long curved stem at the left with two arches to its right
+U+11219 | 𑈙 | letter | none | normal | no | 1 | like Latin n with a flick at the upper left
+U+1121A | 𑈚 | letter | none | normal | no | 1 | two cups side by side like Latin w, with a long right stem that has a foot to the right
+U+1121B | 𑈛 | letter | middle/top left? | normal | yes/no | 1 | a wide arch whose left end curls in, with a wavy leg to the lower right
+U+1121C | 𑈜 | letter | none | normal | yes/no | 1 | two bows open at the right under a bar
+U+1121D | 𑈝 | letter | none | normal | no | 1 | like the digit 2 whose foot rises into an arch
+U+1121E | 𑈞 | letter | middle left/middle | normal | no | 1 | a ring joined by a short stroke to a leaning stem
+U+1121F | 𑈟 | letter | none | normal | no | 1 | a cup joined to a stem with a foot to the right
+U+11220 | 𑈠 | letter | none | normal | yes/no | 1 | a cup whose right side runs down to the left, with a wavy leg to the lower right
+U+11221 | 𑈡 | letter | none | normal | no | 1 | a short bar that turns down, joined to two arches, like Latin m
+U+11222 | 𑈢 | letter | middle/top left/middle | normal | no | 1 | a loop with a leg, joined by a bar to a curved stem
+U+11223 | 𑈣 | letter | none | normal | no | 1 | like the digit 5 with its bowl closed up at the left, joined by a bar to a curved stem
+U+11224 | 𑈤 | letter | bottom/middle left/middle | normal | no | 1 | a short bar that runs down into a loop, over and into an arch at the right
+U+11225 | 𑈥 | letter | middle left, middle middle/right | normal | no | 3 | two rings side by side and a curved stem after them
+U+11226 | 𑈦 | letter | none | tall | yes/no | 1 | a long curved stem that runs to the lower right, with an arm to the upper right
+U+11227 | 𑈧 | letter | none | normal | no | 1 | like the digit 2 whose foot meets a curved stem at the right
+U+11228 | 𑈨 | letter | middle middle? | normal | no | 1 | a flat loop on the left of a curved stem
+U+11229 | 𑈩 | letter | none | normal | no | 2 | a long curved stroke at the left, and a cup joined to a stem with a foot to the right
+U+1122A | 𑈪 | letter | none | normal | yes/no | 1 | a flat top that turns back and down onto a small arch
+U+1122B | 𑈫 | letter | bottom/middle left/middle, bottom/middle middle/right? | normal | no | 1 | two rings side by side that touch, with a short curved stem on top
+U+1122C | 𑈬 | letter | none | normal | no | 1 | the vowel sign aa, after the letter: a curved upright
+U+1122D | 𑈭 | letter | none | tall | no | 1 | the vowel sign i, after the letter: a tall leaning stem that bends to the right at the top
+U+1122E | 𑈮 | letter | none | tall | yes/no | 1 | the vowel sign ii, after the letter: a tall wavy stem that bends to the left at the top and to the right at the foot
+U+1122F | ◌𑈯 | below | 0 | small | yes | 1 | the vowel u: a shallow cup below
+U+11230 | ◌𑈰 | above | 0 | small | no | 1 | the vowel e: a curved arm above that falls to the right
+U+11231 | ◌𑈱 | above | 0 | small | no | 2 | the vowel ai: two curved arms above that fall to the right
+U+11232 | 𑈲 | letter | none | tall | no | 2 | the vowel sign o, after the letter: a curved upright, and a curved arm above the letter
+U+11233 | 𑈳 | letter | none | tall | no | 3 | the vowel sign au, after the letter: a curved upright, and two curved arms above the letter
+U+11234 | ◌𑈴 | above | 0 | small | no | 1 | the nasal sign: a dot above
+U+11235 | 𑈵 | letter | none | normal | yes/no | 1 | the sign that takes the vowel away, after the letter: a leaning stroke
+U+11236 | ◌𑈶 | above | 0 | small | no | 3 | a sign for borrowed sounds: three dots above in a triangle
+U+11237 | ◌𑈷 | above | 0 | small | no | 1 | the sign for a doubled consonant: like a small Latin w above
+U+11238 | 𑈸 | letter | none | normal | no | 1 | the full stop: a wavy upright with a foot to the right
+U+11239 | 𑈹 | letter | none | normal | no | 2 | the double full stop: two wavy uprights
+U+1123A | 𑈺 | letter | none | normal | no | 2 | the sign between words: two dots, one above the other
+U+1123B | 𑈻 | letter | none | normal | no | 1 | the section mark: a long bar whose left end turns up
+U+1123C | 𑈼 | letter | none | normal | no | 2 | the double section mark: two long bars whose left ends turn up
+U+1123D | 𑈽 | letter | bottom middle | normal | no | 1 | the abbreviation sign: a small ring on the line
+U+1123E | ◌𑈾 | above | 0 | small | no | 1 | the sign for no vowel in Arabic words: a small hook above, open at the lower left
+U+1123F | 𑈿 | letter | middle/top left | normal | yes/no | 1 | a ring that runs into a leaning arch, whose right side turns back in a slanting stroke with a wavy tail
+U+11240 | 𑉀 | letter | none | normal | no | 3 | two dots over a cup whose right end turns in
+U+11241 | ◌𑉁 | below | 0 | small | yes | 1 | the vowel sign for vocalic r: a small letter like Latin c below

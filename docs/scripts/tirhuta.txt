@@ -1,0 +1,95 @@
+TIRHUTA: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Tirhuta letters are as tall as capitals and hang from a line along the top of the word, which breaks at some letters. Vowel signs stand above, below, before or after the letter. A second consonant stands small under the first.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11480 | 𑒀 | letter | none | tall | yes/no | 1 | the opening sign anji: a tall leaning stroke with a big hook at its top and a small bow at its right
+U+11481 | 𑒁 | letter | none | normal | no | 1 | the vowel a: a hook over a small bow, joined at the foot to a stem under a short line
+U+11482 | 𑒂 | letter | none | normal/tall | no | 1 | the vowel aa: like the vowel a with a second stem
+U+11483 | 𑒃 | letter | none | normal/tall | no | 1 | the vowel i: a wide bowl that curls inside, arches over and runs into a stem at the right
+U+11484 | 𑒄 | letter | none | normal/tall | no | 1 | the vowel ii: like the vowel i with a second bowl below the first
+U+11485 | 𑒅 | letter | none | tall | no | 2 | the vowel u: a big bowl with a hook inside that hangs from a cup with a dot above
+U+11486 | 𑒆 | letter | none | tall | no | 2 | the vowel uu: like the vowel u with a second bowl below the first
+U+11487 | 𑒇 | letter | top left/middle, bottom/middle left/middle | normal/tall | no | 1 | the vowel r: a stem with two peaks at its left, tied by a slanting stroke to a second stem that ends in a hook
+U+11488 | 𑒈 | letter | top left/middle, bottom/middle left/middle | normal/tall | yes | 1 | the long vowel r: like the vowel r with two hooks at the foot, one below the other
+U+11489 | 𑒉 | letter | none | normal | yes | 1 | the vowel l: a round hook at the left of a stem under the line, with a second hook at the foot
+U+1148A | 𑒊 | letter | none | normal | yes | 1 | the long vowel l: like the vowel l with two hooks at the foot
+U+1148B | 𑒋 | letter | none | normal | no | 1 | the vowel e: a flat bowl that ends in a tall stem, which arches back over a curl
+U+1148C | 𑒌 | letter | none | tall | no | 1 | the vowel ai: like the vowel e with a tail that swings over the top from the right
+U+1148D | 𑒍 | letter | none | normal | no | 1 | the vowel o: a wide bowl whose right side runs up into a shape like the digit 3
+U+1148E | 𑒎 | letter | none | tall | no | 1 | the vowel au: like the vowel o with a tail that swings over the top from the right
+U+1148F | 𑒏 | letter | middle left/middle | normal | no | 1 | the letter ka: a stem under the line with a peak at its left and a round hook at its right
+U+11490 | 𑒐 | letter | none | normal/tall | no | 1 | the letter kha: a wavy stroke with a curl at its top, joined at the foot to a tall stem
+U+11491 | 𑒑 | letter | none | normal/tall | no | 1 | the letter ga: a tall stem with an arch at its left that turns back into a small hook
+U+11492 | 𑒒 | letter | middle/top middle | normal | no | 1 | the letter gha: a curl and a peak below the line at the left of a stem
+U+11493 | 𑒓 | letter | top middle | normal/tall | no | 1 | the letter nga: a big bowl with a hook inside that hangs from a ring
+U+11494 | 𑒔 | letter | bottom/middle middle | normal | no | 1 | the letter ca: a big ring like a leaf that hangs from the line at the left
+U+11495 | 𑒕 | letter | middle/top middle | normal | yes | 1 | the letter cha: a small ring that hangs from the line, with a bowl and a hook below
+U+11496 | 𑒖 | letter | none | normal | no | 1 | the letter ja: a bowl that curls up inside to the line, then a peak and a curved stem at the right
+U+11497 | 𑒗 | letter | none | normal | no | 1 | the letter jha: two stems under the line, each with a slanting stroke that runs into its foot from the left
+U+11498 | 𑒘 | letter | middle/top right | normal | no | 1 | the letter nya: like the vowel e with a bow like the digit 3 at the right of its stem
+U+11499 | 𑒙 | letter | none | tall | no | 1 | the letter tta: a big open bowl with a curl that rises at the left, and a tail that rises above the line at the right
+U+1149A | 𑒚 | letter | bottom/middle middle | tall | no | 1 | the letter ttha: a big round leaf below the line whose left stroke crosses the line and rises above it
+U+1149B | 𑒛 | letter | none | normal | no | 1 | the letter dda: a big bowl with a hook inside that hangs from the line
+U+1149C | 𑒜 | letter | none | normal | no | 1 | the letter ddha: a stem from the line that swings into a big open bowl
+U+1149D | 𑒝 | letter | none | normal | no | 1 | the letter nna: two arches at the left of a stem, the first ending in a hook
+U+1149E | 𑒞 | letter | none | normal | no | 2 | the letter ta: a wide bowl below the line that curls inside
+U+1149F | 𑒟 | letter | none | normal/tall | no | 1 | the letter tha: a hook like the digit 2 whose foot runs into a tall stem
+U+114A0 | 𑒠 | letter | none | normal | no | 1 | the letter da: a short stem from the line, a rising stroke, and a curved stem down at the right
+U+114A1 | 𑒡 | letter | middle middle | normal | no | 1 | the letter dha: a stem with a peak at its left, and a small hook on top of the peak
+U+114A2 | 𑒢 | letter | none | normal | no | 1 | the letter na: a stem under the line with a curved stroke at its left that starts in a heavy dot
+U+114A3 | 𑒣 | letter | top left/middle | normal/tall | no | 1 | the letter pa: a tall stem with an arch at its left; inside it a hook and a slanting stroke
+U+114A4 | 𑒤 | letter | none | normal | no | 2 | the letter pha: a stem with a hook like the digit 2 at its left and an open bow at its right, under a line of its own
+U+114A5 | 𑒥 | letter | middle middle | tall | no | 3 | the letter ba: a stem under the line with a peak at its left, a dot below it and a small cup above the line
+U+114A6 | 𑒦 | letter | none | normal | no | 2 | the letter bha: a wide bowl below the line that ends inside in a wave
+U+114A7 | 𑒧 | letter | middle/top middle | normal | no | 1 | the letter ma: a curved stroke that falls from the line to a heavy dot, and runs on into the foot of a stem
+U+114A8 | 𑒨 | letter | middle/top middle | normal | no | 1 | the letter ya: a zigzag at the left of a stem under the line
+U+114A9 | 𑒩 | letter | middle middle | normal | no | 1 | the letter ra: a stem under the line with a peak at its left, like a triangle
+U+114AA | 𑒪 | letter | none | normal | no | 1 | the letter la: a round hook at the left of a stem under the line
+U+114AB | 𑒫 | letter | middle middle | normal | no | 2 | the letter va: like the letter ra with a dot below at the left
+U+114AC | 𑒬 | letter | none | tall | no | 1 | the letter sha: two bows back to back beside a stem, whose top swings over to the left above the line
+U+114AD | 𑒭 | letter | top middle, bottom/middle middle | normal | no | 1 | the letter ssa: a peak at the left of a stem, with a slanting stroke from the line across its top
+U+114AE | 𑒮 | letter | top middle | normal | no | 1 | the letter sa: a falling curve that meets a wave at the left of a stem under the line
+U+114AF | 𑒯 | letter | none | normal | yes | 1 | the letter ha: a big curl below the line whose tail runs down to the right
+U+114B0 | 𑒰 | letter | none | normal/tall | no | 1 | the vowel aa: a tall stem under a short line
+U+114B1 | 𑒱 | letter | none | tall | no | 1 | the vowel i: a stem before the letter with a big arch that swings over the letter
+U+114B2 | 𑒲 | letter | none | tall | no | 1 | the vowel ii: a stem after the letter with a big arch that swings back over the letter
+U+114B3 | ◌𑒳 | below | 0 | small | yes | 1 | the vowel u: a small sign below like the digit 2 with a long foot
+U+114B4 | ◌𑒴 | below | 0 | small | yes | 1 | the vowel uu: a hook below that opens to the right and ends in a long wave
+U+114B5 | ◌𑒵 | below | 0 | small | yes | 1 | the vowel r: a small hook below that opens to the right
+U+114B6 | ◌𑒶 | below | 0 | small | yes | 1 | the long vowel r: two small hooks below, one under the other
+U+114B7 | ◌𑒷 | below | 0 | small | yes | 1 | the vowel l: a short stem below with a round hook at its left and a small hook at its foot
+U+114B8 | ◌𑒸 | below | 0 | small | yes | 1 | the long vowel l: a short stem below with a round hook at its left and two small hooks at its foot
+U+114B9 | 𑒹 | letter | none | normal | no | 1 | the vowel e: an open curve before the letter that hangs from the line
+U+114BA | ◌𑒺 | above | 0 | small | no | 1 | the short vowel e: a tail above that swings from the line to the left and up
+U+114BB | 𑒻 | letter | none | tall | no | 1 | the vowel ai: like the vowel e with a tail above the line
+U+114BC | 𑒼 | letter | none | normal/tall | no | 1 | the vowel o: an open curve before the letter and a tall stem after it
+U+114BD | 𑒽 | letter | none | tall | no | 1 | the short vowel o: a stem after the letter whose top swings over the letter to the left
+U+114BE | 𑒾 | letter | none | tall | no | 1 | the vowel au: an open curve before the letter, and after it a stem whose top swings over to the left
+U+114BF | ◌𑒿 | above | 0 | small | no | 2 | the sign for a nasal vowel: a cup above with a dot inside
+U+114C0 | ◌𑓀 | above | 1 | small | no | 1 | the sign for a nasal ending: a ring above
+U+114C1 | 𑓁 | letter | top middle, bottom middle | normal | no | 2 | the sign for a final h: two rings, one above the other
+U+114C2 | ◌𑓂 | below | 0 | small | yes | 1 | the sign that takes the vowel away: a short stroke below that falls to the right
+U+114C3 | ◌𑓃 | below | 0 | small | yes | 1 | the nukta, for foreign sounds: a dot below
+U+114C4 | 𑓄 | letter | none | normal | yes/no | 1 | the sign for a dropped a: a short line with a stem over a shape like the digit 2 with a long tail
+U+114C5 | 𑓅 | letter | none | tall | no | 2 | the sign gvang: like a letter W with a dot above its middle
+U+114C6 | 𑓆 | letter | middle middle | normal | no | 1 | the sign for a shortened word: a small ring at half height
+U+114C7 | 𑓇 | letter | none | tall | no | 3 | the sign om: a wide bowl with a shape like the digit 3, a curl at its right, and a wave with a dot above
+U+114D0 | 𑓐 | letter | middle middle | normal | no | 1 | the digit 0: a ring
+U+114D1 | 𑓑 | letter | none | normal | no | 1 | the digit 1: a slanting stroke like an s with a hook at its foot
+U+114D2 | 𑓒 | letter | none | normal | no | 1 | the digit 2: a bow open to the left with a tail that falls to the right
+U+114D3 | 𑓓 | letter | none | normal | yes | 1 | the digit 3: two bows open to the left with a tail that falls to the right
+U+114D4 | 𑓔 | letter | bottom/middle middle | normal | no | 1 | the digit 4: like a Latin 8 that is open at the top
+U+114D5 | 𑓕 | letter | none | normal | no | 1 | the digit 5: a bowl that curls inside and arches over to a long right leg
+U+114D6 | 𑓖 | letter | none | normal | no | 1 | the digit 6: a big bowl with a hook inside whose stem turns left at the top
+U+114D7 | 𑓗 | letter | none | normal | no | 1 | the digit 7: an arch with a curl at its left and a long right leg with a foot
+U+114D8 | 𑓘 | letter | bottom/middle left/middle | normal | no | 1 | the digit 8: a stem and a bar that cross, joined by a bow at the lower left
+U+114D9 | 𑓙 | letter | none | normal | no | 1 | the digit 9: a wavy stem that turns left at the foot into a small open curl

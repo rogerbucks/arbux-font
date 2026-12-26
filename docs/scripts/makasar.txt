@@ -1,0 +1,38 @@
+MAKASAR: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Makasar letters are hills, valleys and loops, about as tall as capitals. The vowels i and u are a dot above and a dot below; e stands before its letter and o after it.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11EE0 | 𑻠 | letter | middle/top middle/right | normal | no | 2 | the letter ka: a rising wave that ends in a tall slanting ring, with a short bow under its right side
+U+11EE1 | 𑻡 | letter | none | normal | no | 2 | the letter ga: two hills side by side over one hill
+U+11EE2 | 𑻢 | letter | none | normal | no | 2 | the letter nga: a hill at the left and a valley at the right, one over the other
+U+11EE3 | 𑻣 | letter | none | normal/tall | no | 1 | the letter pa: a hill whose right foot turns up in a tall stem with a bar to the right at its top
+U+11EE4 | 𑻤 | letter | none | normal | no | 2 | the letter ba: two hills side by side over a valley
+U+11EE5 | 𑻥 | letter | bottom/middle middle | normal | no | 2 | the letter ma: two hills side by side over a small triangle
+U+11EE6 | 𑻦 | letter | bottom right | normal | no | 1 | the letter ta: a hill whose right foot ends in a small loop
+U+11EE7 | 𑻧 | letter | none | normal/tall | no | 1 | the letter da: a bowl with a flat foot, whose left side curls in and whose right side goes over in an arch
+U+11EE8 | 𑻨 | letter | none | normal | no | 1 | the letter na: one large hill
+U+11EE9 | 𑻩 | letter | bottom left, bottom right | normal | no | 1 | the letter ca: a hill with a small loop at each foot
+U+11EEA | 𑻪 | letter | bottom/middle middle | normal | no | 1 | the letter ja: two hills joined by a loop that hangs below
+U+11EEB | 𑻫 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | the letter nya: three hills joined by two loops that hang below
+U+11EEC | 𑻬 | letter | top middle/right | normal | no | 2 | the letter ya: a rising wave that ends in a ring with two hills on top, with a short bow under its right side
+U+11EED | 𑻭 | letter | none | normal | no | 2 | the letter ra: a stem with a bow to the right at its top and a second bow at its foot
+U+11EEE | 𑻮 | letter | none | normal/tall | no | 1 | the letter la: a flat foot whose right side rises and goes over in an arch
+U+11EEF | 𑻯 | letter | none | normal/tall | no | 1 | the letter wa: a bowl with a flat foot, both sides of which go over outwards in arches
+U+11EF0 | 𑻰 | letter | none | normal | no | 1 | the letter sa: two arches, one over the other
+U+11EF1 | 𑻱 | letter | none | normal | no | 1 | the letter a: two arches, one over the other, on a flat foot
+U+11EF2 | 𑻲 | letter | none | normal | no | 1 | the angka, which repeats a consonant: a stem with a bow to the right at its top
+U+11EF3 | ◌𑻳 | above | 0 | small | no | 1 | the vowel i: a dot above
+U+11EF4 | ◌𑻴 | below | 0 | small | yes | 1 | the vowel u: a dot below
+U+11EF5 | 𑻵 | letter | none | normal | no | 1 | the vowel e, before the letter: a stem with a short bar to the right at its top
+U+11EF6 | 𑻶 | letter | none | normal | no | 1 | the vowel o, after the letter: a stem with a short bar to the left at its top
+U+11EF7 | 𑻷 | letter | none | normal | no | 3 | the mark at the end of a part of a sentence: three dots, one above the other
+U+11EF8 | 𑻸 | letter | none | normal | no | 6 | the mark at the end of a text: six dots in a triangle that points to the right

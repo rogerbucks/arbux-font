@@ -5,6 +5,7 @@
 The plain words are ABOUT and WORDS in tools/script_<name>.py. Loops, height, depth and parts are measured on the trusted fonts in QA, never on Arbux.
 """
 import importlib, os, sys
+from functools import lru_cache
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
 from fontTools.ttLib import TTFont
@@ -39,24 +40,29 @@ def spot(x, y):
     return "/".join(row) + " " + "/".join(col)
 
 
-def facts(c, fonts, ref):
+@lru_cache(None)
+def face(path, ref):
+    f = qa.Face(path); k = 0.30 * 1000 / f.upem; a, _, y0 = qd.ink(f, f.shape(ref)[0], k); return f, k, y0 - np.nonzero(a.any(1))[0].min() / k
+
+
+def facts(c, fonts, ref, count=False):
     """What the published fonts agree on for one character."""
     seen = []
     for path in fonts:
         if ord(c) not in fonts[path]:
             continue
-        f = qa.Face(path); k = 0.30 * 1000 / f.upem; a, _, y0 = qd.ink(f, f.shape(ref)[0], k); H = y0 - np.nonzero(a.any(1))[0].min() / k
+        f, k, H = face(path, ref)
         got = qd.ink(f, [(f.hb.get_nominal_glyph(ord(c)), 0, 0, 0)], k)
         if got:
             a, _, y0 = got; ys, xs = np.nonzero(a); seen.append((qd.rings(a, xs, y0, k, H), qd.pieces(a), (y0 - ys.max() / k) / H, (y0 - ys.min() / k) / H))
     if not seen:
         return None
-    base = max((s[0] for s in seen), key=len); group = [[p] for p in base]; hits = [0] * len(base)
-    for rings, *_ in seen:                                  # the same loop in every font
+    many = "/".join(map(str, sorted({len(s[0]) for s in seen}))); base = [] if count else max((s[0] for s in seen), key=len); group = [[p] for p in base]; hits = [0] * len(base)
+    for rings, *_ in seen if not count else ():                                  # the same loop in every font
         left = list(range(len(base)))
         for x, y in rings:
             j = min(left, key=lambda j: (base[j][0] - x) ** 2 + (base[j][1] - y) ** 2); left.remove(j); hits[j] += 1; group[j].append((x, y))
-    loops = ", ".join(spot(*np.median(np.array(g), 0)) + ("" if h == len(seen) else "?") for g, h in zip(group, hits)) or "none"
+    loops = ", ".join(spot(*np.median(np.array(g), 0)) + ("" if h == len(seen) else "?") for g, h in zip(group, hits)) or (many if count else "none")
     low = [s[2] for s in seen]; high = [s[3] for s in seen]
     below = "yes" if max(low) < -.10 else "no" if min(low) > -.06 else "yes/no"; height = "tall" if min(high) > 1.13 else "normal" if max(high) < 1.10 else "normal/tall"
     return loops, height, below, "/".join(map(str, sorted({s[1] for s in seen}))), len(seen)
@@ -65,17 +71,20 @@ def facts(c, fonts, ref):
 def main(script):
     mod = importlib.import_module(f"script_{script}"); cfg = qa.config(script); fonts = {p: set(TTFont(p).getBestCmap()) for p in cfg["trusted"]}; rows, one, alone = [], [], []; marks = {u: c for u, c, _ in mod.MARKS.values()}
     for u, words in sorted(mod.WORDS.items()):
-        c = chr(u); got = facts(c, fonts, cfg["ref"]) or getattr(mod, "FACTS", {}).get(u)
+        c = chr(u); got = facts(c, fonts, cfg["ref"], getattr(mod, "COUNT_ONLY", False)) or getattr(mod, "FACTS", {}).get(u)
         if got is None and any(u in f for f in fonts.values()):   # the trusted fonts show nothing: a sign that only joins two letters
             got = ("none", "normal", "yes", "1", 0)
         if got is None and getattr(mod, "UNSEEN_OK", False):
             alone.append(f"U+{u:04X}"); continue
         if got is None:
-            sys.exit(f"U+{u:04X} is in none of the trusted fonts")
+            import glob                                        # no published font has it: measured on our own drawing, and the words say so
+            own = [p for p in glob.glob(f"{bs.bv.ROOT}/build/scripts/Arbux*Preview*.ttf") if bs.family(script).replace(" ", "") + "[" in p]; got = facts(c, {p: set(TTFont(p).getBestCmap()) for p in own}, cfg["ref"]); words += " (in no published font we have: drawn from its name, and measured on our drawing)"
+            if got is None:
+                sys.exit(f"U+{u:04X} is in none of the trusted fonts")
         *f, n = got if len(got) == 5 else (*got, 1); side = marks.get(u)
         if side:                                            # a mark: how many loops, and which side of the letter
-            f = [str(0 if f[0] == "none" else f[0].count(",") + 1), "small", "yes" if side == "bot" else "no", f[3]]
-        one += [f"U+{u:04X}"] * (n == 1 and len(fonts) > 1); rows.append(" | ".join([f"U+{u:04X}", "\u25cc" + c if side else c, dict(top="above", bot="below", mid="inside", left="left", right="right").get(side, "letter"), *f, words]))
+            f = [str(0 if f[0] == "none" else f[0].count(",") + 1), "small", "yes" if side in ("bot", "low") else "no", f[3]]
+        one += [f"U+{u:04X}"] * (n == 1 and len(fonts) > 1); rows.append(" | ".join([f"U+{u:04X}", "\u25cc" + c if side else c, dict(top="above", bot="below", low="below", mid="inside", left="left", right="right").get(side, "letter"), *f, words]))
     note = "" if not one else f"Measured on one font only{", or on pictures of the code chart" if hasattr(mod, "FACTS") else ""}, because hardly any font has them: {' '.join(one) if len(one) < 60 else f'{len(one)} characters, {one[0]} to {one[-1]}'}\n"
     note += "" if not alone else f"In no published font we have, so not measured and not listed: {' '.join(alone)}\n"
     out = f"{bs.bv.ROOT}/docs/scripts/{script}.txt"; n = len(fonts)

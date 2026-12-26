@@ -1,0 +1,86 @@
+DIVESAKURU: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+Not measured: no published font has these 23, so they were drawn from related scripts (Grantha, old Sinhala, Malayalam), without a reference, and their facts below only say what was meant: U+11901 U+11903 U+11905 U+1190D U+1190F U+11911 U+11912 U+11913 U+11915 U+1192A U+1193B U+1193C U+11941 U+11950 U+11951 U+11952 U+11953 U+11954 U+11955 U+11956 U+11957 U+11958 U+11959
+
+HOW TO READ IT
+Dives Akuru letters are wide and flowing, and many go below the line. Many start from a dot. Vowel signs stand before or after the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11900 | 𑤀 | letter | middle/top right | tall | no | 1 | a small arch that starts from a dot and has a sloping foot, then a very wide high arch that ends in a loop open at the top
+U+11901 | 𑤁 | letter | bottom/middle middle/right | tall | yes | 2 | the letter a with a big bow round its right side
+U+11902 | 𑤂 | letter | none | normal | yes | 1 | like the digit 3 that starts from a dot, with a long foot that runs far to the left and curls up
+U+11903 | 𑤃 | letter | none | normal | yes | 2 | the letter i with a big bow round its right side
+U+11904 | 𑤄 | letter | none | normal | yes | 1 | a small open curl joined to a long stem that leans, goes far below the line and ends in a foot to the right
+U+11905 | 𑤅 | letter | under left/middle | normal | yes | 1 | the letter u with a small loop at the left of its stem
+U+11906 | 𑤆 | letter | middle/top middle, bottom/middle left/middle | normal | no | 1 | a small open curl joined to an arch over a crossed loop, whose tail rises high at the right
+U+11909 | 𑤉 | letter | bottom/middle right, middle/top left/middle, bottom/middle left/middle | normal | yes | 1 | the letter e whose tail runs into a big bow that comes back under it
+U+1190C | 𑤌 | letter | bottom middle, middle/top left, middle middle | normal | yes | 1 | a flat arch over a small ring, wrapped by a big bow that runs under both to the left
+U+1190D | 𑤍 | letter | none | tall | no | 1 | an arch that starts from a dot, whose foot runs to the right and up into a tall stem
+U+1190E | 𑤎 | letter | bottom middle | tall | yes | 1 | a tall stem that runs into a small cup, wrapped by a bow that runs under it to the left
+U+1190F | 𑤏 | letter | none | normal | no | 1 | an arch that starts from a dot, whose foot runs into two cups side by side
+U+11910 | 𑤐 | letter | none | tall | no | 1 | like a small digit 3 that starts from a dot, high above the line
+U+11911 | 𑤑 | letter | none | normal | no | 1 | a bow with a curl inside its top, on a long bar along the line that rises at its right end
+U+11912 | 𑤒 | letter | bottom/middle right | normal | no | 1 | a bow with a curl inside its top, on a long bar along the line that ends in a narrow arch
+U+11913 | 𑤓 | letter | none | normal | yes | 2 | two arches, the left one with a dot in it, whose right side runs under them and back in a wave to the right
+U+11915 | 𑤕 | letter | middle/top middle/right, bottom middle/right, bottom/middle middle/right | normal | yes | 1 | a small arch that starts from a dot, joined to a figure like the digit 8 that a big bow wraps from below
+U+11916 | 𑤖 | letter | none | tall | no | 1 | like Latin S turned round, whose two ends both curl in
+U+11918 | 𑤘 | letter | none | normal | yes | 1 | a small open curl joined to a big S, whose foot makes a bowl and a tail that rises at the right
+U+11919 | 𑤙 | letter | bottom/middle middle/right | tall | no | 1 | like the digit 3 that starts from a dot, whose foot makes a ring at the right and a tail that rises
+U+1191A | 𑤚 | letter | none | normal | yes | 1 | an arch that starts from a dot, then a small cup, wrapped by a bow that runs under them to the left
+U+1191B | 𑤛 | letter | middle/top left/middle, bottom middle, bottom/middle middle | normal | yes | 1 | a figure like the digit 8, wrapped by a big bow that runs under it to the left
+U+1191C | 𑤜 | letter | under middle/right | normal | yes | 1 | a wide bowl below the line, with a ring at its right end
+U+1191D | 𑤝 | letter | none | tall | yes | 1 | a tall stem that runs into an arch and then a bow, whose foot runs to the left and curls up
+U+1191E | 𑤞 | letter | bottom/middle middle/right | normal | no | 1 | an arch that starts from a dot, whose foot makes a ring at the right and a tail that rises
+U+1191F | 𑤟 | letter | none | normal | yes | 1 | a low arch that runs into a big bow, whose foot runs to the left and curls up
+U+11920 | 𑤠 | letter | none | normal | no | 1 | an arch that starts from a dot, whose long foot runs to the right and rises to a curl
+U+11921 | 𑤡 | letter | bottom middle/right | normal | yes | 1 | an arch that starts from a dot, whose long foot rises to a second arch, which runs back under it to the left
+U+11922 | 𑤢 | letter | none | normal | no | 1 | a wide arch that starts low from a dot, whose foot runs to the right and curls up
+U+11923 | 𑤣 | letter | bottom middle/right | normal | yes | 1 | a wide arch that starts low from a dot, whose foot rises to a second arch, which runs back under it to the left
+U+11924 | 𑤤 | letter | none | normal | yes | 1 | like the digit 2 that starts from a dot, whose foot runs far to the right and curls back
+U+11925 | 𑤥 | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | a flat arch over a crossed loop, whose tail rises high at the right
+U+11926 | 𑤦 | letter | bottom/middle middle | normal | no | 1 | a big bowl that ends in a ring, with a tail that rises at the right
+U+11927 | 𑤧 | letter | bottom/middle middle | normal | no | 1 | a ring whose top runs out into a bar to the left
+U+11928 | 𑤨 | letter | middle/top left/middle | normal | no | 1 | a big bowl whose left side curls into a ring, with a tail that rises at the right
+U+11929 | 𑤩 | letter | none | normal | yes | 1 | a small open curl joined to a big S, whose foot runs far to the right and curls back
+U+1192A | 𑤪 | letter | none | normal | no | 1 | two cups under a bar, the second one with a tail that rises at the right
+U+1192B | 𑤫 | letter | top right, bottom/middle right | normal/tall | yes | 1 | an arch that starts from a dot, whose foot runs into a figure like the digit 8
+U+1192C | 𑤬 | letter | none | tall | yes | 1 | like the Greek letter epsilon, whose foot holds a small bowl with a long tail that rises at the right
+U+1192D | 𑤭 | letter | none | normal | yes | 1 | a low arch, a high arch and a small cup, wrapped by a bow that runs under them to the left
+U+1192E | 𑤮 | letter | none | normal | yes | 1 | like the digit 3 that starts from a dot, whose foot goes below the line, runs far to the right and curls back
+U+1192F | 𑤯 | letter | over middle | tall | no | 1 | a ring whose tail slants down to the left, turns back into a bowl and ends in a tail that rises at the right
+U+11930 | 𑤰 | letter | none | tall | yes | 1 | the vowel sign aa: a big high bow after the letter, whose foot runs to the left below the line and curls up
+U+11931 | 𑤱 | letter | none | normal | yes | 1 | the vowel sign i: a bow after the letter, as high as the letter, whose foot runs to the left below the line and curls up
+U+11932 | 𑤲 | letter | none | normal | yes | 1 | the vowel sign ii: like the digit 3 after the letter, whose foot runs to the left below the line and curls up
+U+11933 | 𑤳 | letter | none | normal | yes | 1 | the vowel sign u: a long leaning stem after the letter that goes far below the line and ends in a foot to the right
+U+11934 | 𑤴 | letter | under left | normal | yes | 1 | the vowel sign uu: the sign u with a small loop at the left of its stem
+U+11935 | 𑤵 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | the vowel sign e, before the letter: like the digit 8 whose right side is one big bow
+U+11937 | 𑤷 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | the vowel sign ai, before the letter: the sign e twice
+U+11938 | 𑤸 | letter | middle/top left, bottom/middle left | tall | yes | 2 | the vowel sign o: the sign e before the letter and the sign aa after it
+U+1193B | ◌𑤻 | above | 1 | small | no | 1 | the nasal sign: a small ring above
+U+1193C | ◌𑤼 | above | 0 | small | no | 2 | the sign candrabindu: a small cup above with a dot in it
+U+1193D | 𑤽 | letter | none | tall | no | 1 | the sign halanta, which takes the vowel away: a long rising stroke high after the letter, with a small hook at its top
+U+1193E | ◌𑤾 | below | 0 | small | yes | 1 | the sign that joins two consonants, shown as a plus below because the joined forms are not drawn yet
+U+1193F | ◌𑤿 | above | 0 | small | no | 1 | the nasal sign before a letter: like a small digit 3 above it
+U+11940 | 𑥀 | letter | none | normal | yes/no | 1 | the sign for ya after a consonant: like Latin v that leans to the right, with a hook at each top end
+U+11941 | 𑥁 | letter | none | normal | no | 1 | the sign for r at the start of a cluster: like a narrow Latin S turned round
+U+11942 | 𑥂 | letter | none | tall | yes | 1 | the sign for r after a consonant: a very big bow like Latin C, with a hook at each end
+U+11943 | ◌𑥃 | below | 0 | small | yes | 1 | a sign for borrowed sounds: a dot below
+U+11944 | 𑥄 | letter | none | normal | no | 2 | the double danda, which ends a section: two short stems
+U+11945 | 𑥅 | letter | none | tall | yes | 1 | a sign that fills a gap in a line: like the digit 3 with a dot at each end
+U+11946 | 𑥆 | letter | none | normal | no | 1 | the sign that ends a text: a level bar
+U+11950 | 𑥐 | letter | bottom/middle middle | normal | no | 1 | the digit 0: a ring
+U+11951 | 𑥑 | letter | none | normal | no | 1 | the digit 1: a wide arch whose left end curls in
+U+11952 | 𑥒 | letter | none | normal | no | 1 | the digit 2: like Latin 2 with a long foot
+U+11953 | 𑥓 | letter | none | normal | no | 1 | the digit 3: two arches with a long foot to the right
+U+11954 | 𑥔 | letter | bottom middle | normal | no | 1 | the digit 4: a loop whose two arms cross and rise
+U+11955 | 𑥕 | letter | none | normal | no | 1 | the digit 5: a cup that runs into an arch
+U+11956 | 𑥖 | letter | none | normal | no | 1 | the digit 6: like Latin 6 whose bowl curls in
+U+11957 | 𑥗 | letter | bottom left | normal | no | 1 | the digit 7: an arch with a ring at its left foot
+U+11958 | 𑥘 | letter | none | normal | no | 1 | the digit 8: like Latin v with a hook at its right top
+U+11959 | 𑥙 | letter | bottom middle/right | normal | no | 1 | the digit 9: a hook whose foot ends in a ring

@@ -1,0 +1,81 @@
+TAKRI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Takri letters stand on the line and are as tall as capitals. Some have a bar along the top, but the bars do not join. Vowel signs stand above, below, before or after the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11680 | 𑚀 | letter | none | normal | no | 1 | a bar along the top; from its left part hangs a stroke that swings into a leaning S lying on its side, ending in a long right leg
+U+11681 | 𑚁 | letter | none | tall | no | 2 | the letter a with a stroke above the bar that leans to the right
+U+11682 | 𑚂 | letter | none | tall | no | 2 | a tall open curve like Latin C whose foot curls up inside, with a dot over the curl
+U+11683 | 𑚃 | letter | none | tall | no | 3 | the letter i with two dots, one above the other
+U+11684 | 𑚄 | letter | none | tall | no | 1 | a tall open curve like Latin C whose foot turns up inside into a digit 3
+U+11685 | 𑚅 | letter | over middle/right | tall | no | 1 | the letter u with a loop at the top, crossed by a short stroke from the upper left
+U+11686 | 𑚆 | letter | none | normal | no | 1 | like the digit 2 with a round foot
+U+11687 | 𑚇 | letter | none | tall | no | 2 | the letter e with a bar above it
+U+11688 | 𑚈 | letter | none | tall | no | 2 | the letter a with two small arches side by side above the bar
+U+11689 | 𑚉 | letter | none | tall | no | 3 | the letter a with two rows of two small arches above the bar
+U+1168A | 𑚊 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | two drop-shaped loops side by side, joined by an arch, with a stroke out to each upper corner, like the horns of a ram
+U+1168B | 𑚋 | letter | bottom/middle middle | normal | no | 1 | a round cup with a bar across it, closed at the right by a stem with a small tail
+U+1168C | 𑚌 | letter | bottom/middle left/middle | normal | no | 1 | a bar along the top with a stem at the right and, at the left, a stroke that ends in a drop-shaped loop
+U+1168D | 𑚍 | letter | none | normal | no | 1 | like a round Latin w whose right arm turns over into a long stem down at the right
+U+1168E | 𑚎 | letter | none | normal | no | 2 | like the digit 3 with a dot at its upper right
+U+1168F | 𑚏 | letter | middle middle/right, bottom left | normal | no | 1 | a bar along the top with a stem at each end; a small ring at the foot of the left stem runs on into a cup up to the right stem
+U+11690 | 𑚐 | letter | middle/top middle/right, bottom/middle middle/right | normal | no | 1 | a small digit 2 at the left whose foot runs as a bar through a leaning figure of eight, with a leg down to the left
+U+11691 | 𑚑 | letter | none | normal | no | 1 | like the digit 3 with an arch from its middle down to the right
+U+11692 | 𑚒 | letter | none | normal | no | 1 | a small hook on top of a big bow that opens to the left
+U+11693 | 𑚓 | letter | none | normal | no | 2 | a bar along the top with a long stem at the right; at the left a stroke with a knob runs into an arch, and a dot stands between
+U+11694 | 𑚔 | letter | none | normal | no | 1 | a short bar that turns down into a big round letter like Latin C
+U+11695 | 𑚕 | letter | bottom/middle middle | normal | no | 1 | like the digit 8 whose top ring is open at the left
+U+11696 | 𑚖 | letter | bottom middle | normal | no | 1 | like the digit 3 whose foot closes into a flat ring
+U+11697 | 𑚗 | letter | bottom/middle right, bottom left | normal | no | 1 | a short bar that turns down into a stem with a small ring at its foot, which runs on into a second ring open like the digit 9 turned over
+U+11698 | 𑚘 | letter | bottom left/middle | normal | no | 1 | two arches at the top, whose right side swings down into a flat ring at the foot, crossed by a tail to the lower right
+U+11699 | 𑚙 | letter | none | normal | no | 1 | like the digit 3
+U+1169A | 𑚚 | letter | middle/top middle, bottom/middle left/middle | normal | no | 1 | a bar along the top with a long stem at the right, and a cup at the left with a slanting stroke across it
+U+1169B | 𑚛 | letter | bottom left | normal | no | 1 | a short bar that turns down into a stem with a small ring at its foot, which runs on into a cup up to a right stem
+U+1169C | 𑚜 | letter | middle middle | normal | no | 1 | a bar along the top with a round cup hanging from it
+U+1169D | 𑚝 | letter | none | normal | no | 1 | a short bar that turns down into a stem with a knob, which runs into an arch with a long right leg
+U+1169E | 𑚞 | letter | none | normal | no | 1 | a round cup closed at the right by a stem with a small tail
+U+1169F | 𑚟 | letter | bottom middle/right | normal | no | 1 | a hook at the top that swings down to a small ring at the foot
+U+116A0 | 𑚠 | letter | none | normal | no | 1 | like the letter pa with a low right stem: a round cup and a short stem with a small tail
+U+116A1 | 𑚡 | letter | middle middle | normal | no | 1 | like the digit 3 with a small ring in the middle
+U+116A2 | 𑚢 | letter | bottom/middle left/middle | normal | no | 1 | a long loop at the left, with a stroke from the upper left, that goes on into an arch with a tail at the foot
+U+116A3 | 𑚣 | letter | middle/top middle | normal | no | 1 | a bar along the top with a long stem at the right and a round cup at the left
+U+116A4 | 𑚤 | letter | bottom/middle middle | normal | no | 1 | a drop-shaped loop with a stroke out to the upper left
+U+116A5 | 𑚥 | letter | none | normal | no | 2 | a bar along the top, and under it two arches side by side whose feet turn in toward each other
+U+116A6 | 𑚦 | letter | none | normal | no | 1 | a hook at the top that runs into a round cup, closed at the right by a short stem with a small tail
+U+116A7 | 𑚧 | letter | middle/top left/middle | normal | yes/no | 1 | a bar along the top that turns down into a long stem with a small tail; under it at the left a letter like the digit 9 with a knob and a tail at its foot
+U+116A8 | 𑚨 | letter | bottom/middle left/middle | normal | no | 1 | a bar along the top, and under it a long loop at the left that goes on into an arch with a tail at the foot
+U+116A9 | 𑚩 | letter | none | normal | no | 1 | like the digit 3 whose foot swings up to the left
+U+116AA | 𑚪 | letter | none | normal | yes | 1 | like the digit 3 with a small knob at the left foot, and two short tails below the line
+U+116AB | ◌𑚫 | above | 0 | small | no | 1 | the sign for a nasal sound: a dot above
+U+116AC | 𑚬 | letter | none | normal | no | 2 | two dots, one above the other
+U+116AD | ◌𑚭 | above | 0 | small | no | 1 | the vowel sign aa: a stroke above at the right that leans to the right
+U+116AE | 𑚮 | letter | none | tall | yes | 1 | the vowel sign i, before the letter: a long stem whose top bends over to the right in a big arch above the letter
+U+116AF | 𑚯 | letter | none | tall | yes | 1 | the vowel sign ii, after the letter: a long stem whose top bends over to the left in a big arch above the letter
+U+116B0 | ◌𑚰 | below | 0 | small | yes | 1 | the vowel sign u: a shallow cup below
+U+116B1 | ◌𑚱 | below | 0 | small | yes | 2 | the vowel sign uu: two shallow cups below
+U+116B2 | ◌𑚲 | above | 0 | small | no | 1 | the vowel sign e: a bar above
+U+116B3 | ◌𑚳 | above | 0 | small | no | 2 | the vowel sign ai: two bars above
+U+116B4 | ◌𑚴 | above | 0 | small | no | 1 | the vowel sign o: two small arches side by side above
+U+116B5 | ◌𑚵 | above | 0 | small | no | 2 | the vowel sign au: two rows of two small arches above
+U+116B6 | ◌𑚶 | above | 0 | small | no | 1 | the sign that takes the vowel away: a stroke above that falls to the right
+U+116B7 | ◌𑚷 | below | 0 | small | yes | 1 | a dot below
+U+116B8 | 𑚸 | letter | middle/top middle/right | normal | no | 1 | a bar along the top with three stems; the two at the right are joined by a cup
+U+116B9 | 𑚹 | letter | none | normal | no | 1 | a thick dot at half height
+U+116C0 | 𑛀 | letter | none | normal | no | 1 | a thick dot at half height, for zero
+U+116C1 | 𑛁 | letter | bottom left/middle | normal | no | 1 | a tall arch whose left foot curls into a ring inside
+U+116C2 | 𑛂 | letter | none | normal | no | 1 | like the digit 3 whose foot swings up to the left
+U+116C3 | 𑛃 | letter | bottom left/middle | normal | yes | 1 | like the digit 3 whose foot closes into a ring crossed by a short tail
+U+116C4 | 𑛄 | letter | bottom/middle middle | normal | no | 1 | a ring at the foot whose two sides cross above it and go up like open arms
+U+116C5 | 𑛅 | letter | none | normal | no | 1 | like the digit 4 with a round cup
+U+116C6 | 𑛆 | letter | middle/top middle | normal | no | 1 | a loop at the top whose ends cross, one going to the lower left and one down to the lower right
+U+116C7 | 𑛇 | letter | middle/top middle | normal | no | 1 | like the digit 9 with a straight stem
+U+116C8 | 𑛈 | letter | none | normal | no | 1 | like Latin S
+U+116C9 | 𑛉 | letter | bottom middle/right | normal | no | 1 | like the digit 6 with a small ring inside its foot

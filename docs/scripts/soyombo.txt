@@ -1,0 +1,96 @@
+SOYOMBO: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Every Soyombo letter hangs from a frame: a solid triangle at the top that points down, and a long stem at the right. What tells the letters apart stands under the triangle, beside the stem. The second letter of a group stands under the first, smaller and without its triangle, on the same stem. Small signs for the end of a syllable stand at the foot of the stem.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11A50 | 𑩐 | letter | none | normal | yes/no | 3 | the letter a, which carries the vowels: a wave and under it a bowl that curls in at the right
+U+11A51 | ◌𑩑 | above | 0 | small | no | 1 | the vowel i: an arch above
+U+11A52 | ◌𑩒 | below | 0 | small | yes | 1 | the vowel ue: at the foot of the stem, a wave to the left that curls in
+U+11A53 | ◌𑩓 | below | 0 | small | yes | 1 | the vowel u: at the foot of the stem, a bar to the left with a barb up at its right end
+U+11A54 | ◌𑩔 | above | 0 | small | no | 1 | the vowel e: a bar above that turns down at the right
+U+11A55 | ◌𑩕 | above | 0 | small | no | 1 | the vowel o: a bar above with a short stem under its middle
+U+11A56 | ◌𑩖 | above | 0 | small | no | 1 | the vowel oe: a small brace above that points down
+U+11A57 | 𑩗 | letter | none | normal | no | 1 | the second part of the vowel ai, after the letter: a zigzag with a tail to the right
+U+11A58 | 𑩘 | letter | none | normal | no | 1 | the second part of the vowel au, after the letter: like the digit 3 with a tail to the right
+U+11A59 | ◌𑩙 | below | 0 | small | yes | 1 | the vowel vocalic r: at the foot of the stem, two small bowls side by side, open at the top
+U+11A5A | ◌𑩚 | below | 0 | small | yes | 1 | the vowel vocalic l: at the foot of the stem, two small arches side by side
+U+11A5B | ◌𑩛 | below | 0 | small | yes | 1 | the sign that makes a vowel long: a short stroke from the foot of the stem down to the right
+U+11A5C | 𑩜 | letter | none | normal | yes/no | 1 | the letter ka: a short stem and a longer one joined by a bar, and a bowl to the left of the short stem
+U+11A5D | 𑩝 | letter | none | normal | yes/no | 1 | the letter kha: a short stem and a longer one joined by a bar, and a hook to the left of the short stem that opens downwards
+U+11A5E | 𑩞 | letter | none | normal | yes/no | 1 | the letter ga: a short stem and a longer one on a bar that ends at the left in a half disc
+U+11A5F | 𑩟 | letter | none | normal | yes/no | 1 | the letter gha: a short stem and a longer one on a bar that ends at the left in a bow open to the left
+U+11A60 | 𑩠 | letter | none | normal | yes/no | 1 | the letter nga: a short stem and a longer one on a bar that ends at the left in a solid block
+U+11A61 | 𑩡 | letter | none | normal | yes/no | 1 | the letter ca: a square hook that stands on its point, open at the left
+U+11A62 | 𑩢 | letter | middle middle | normal | yes/no | 1 | the letter cha: a small square on its point, whose sides cross at the left
+U+11A63 | 𑩣 | letter | none | normal | yes/no | 1 | the letter ja: a square hook with its point at the top, open at the left
+U+11A64 | 𑩤 | letter | none | normal | yes/no | 1 | the letter jha: a square hook with its point at the top, whose left end goes up again
+U+11A65 | 𑩥 | letter | none | normal | yes/no | 1 | the letter nya: a square coil that stands on its point
+U+11A66 | 𑩦 | letter | none | normal | yes/no | 1 | the letter tta: a short stem and a longer one side by side; the short one has two barbs to the left
+U+11A67 | 𑩧 | letter | none | normal | yes/no | 1 | the letter ttha: a short stem and a longer one side by side; the short one has two barbs to the left and one to the right
+U+11A68 | 𑩨 | letter | none | normal | yes/no | 1 | the letter dda: a short stem and a longer one side by side; the short one has a barb to the left
+U+11A69 | 𑩩 | letter | none | normal | yes/no | 1 | the letter ddha: a short stem and a longer one side by side; the short one has a small bowl and a barb to the left
+U+11A6A | 𑩪 | letter | middle/top middle/right | normal | yes/no | 1 | the letter nna: a short stem and a longer one joined by a bar, with a barb to the left
+U+11A6B | 𑩫 | letter | none | normal | yes/no | 1 | the letter ta: an arch that curls in at the left
+U+11A6C | 𑩬 | letter | middle/top left/middle | normal | yes/no | 2 | the letter tha: a ring on a short stem that stands on a bar
+U+11A6D | 𑩭 | letter | none | normal | yes/no | 1 | the letter da: a bowl open to the right between two short stems
+U+11A6E | 𑩮 | letter | none | normal | yes/no | 1 | the letter dha: a short stem with a small bowl to the left, whose foot curls round to the right
+U+11A6F | 𑩯 | letter | bottom/middle left/middle | normal | yes/no | 1 | the letter na: a round bowl on a short stem, joined to the long stem by a bar
+U+11A70 | 𑩰 | letter | none | normal | yes/no | 1 | the letter pa: a bowl that curls in at its top and runs on to the stem
+U+11A71 | 𑩱 | letter | none | normal | yes/no | 2 | the letter pha: a wave, and under it a bowl that curls in at its top and runs on to the stem
+U+11A72 | 𑩲 | letter | none | normal | yes/no | 2 | the letter ba: a drop that is open at its upper right
+U+11A73 | 𑩳 | letter | none | normal | yes/no | 3 | the letter bha: a wave, and under it a drop that is open at its upper right
+U+11A74 | 𑩴 | letter | bottom/middle middle | normal | no | 3 | the letter ma: a wave, and under it a ring
+U+11A75 | 𑩵 | letter | middle left/middle | normal | yes/no | 1 | the letter tsa: a small square on its point
+U+11A76 | 𑩶 | letter | middle left/middle, middle middle | normal | yes/no | 1 | the letter tsha: a small square on its point with an upright through it
+U+11A77 | 𑩷 | letter | middle/top left/middle, bottom/middle left/middle | normal | yes/no | 1 | the letter dza: a small square on its point with a bar through it
+U+11A78 | 𑩸 | letter | none | normal | yes/no | 3 | the letter zha: a wave, and under it an arch
+U+11A79 | 𑩹 | letter | none | normal | yes/no | 2 | the letter za: a wave that stands on a short stem and a bar
+U+11A7A | 𑩺 | letter | none | normal | yes/no | 2 | the small letter a: like a small digit 9
+U+11A7B | 𑩻 | letter | bottom/middle middle | normal | yes/no | 3 | the letter ya: a wave, and under it a box with a round top
+U+11A7C | 𑩼 | letter | bottom/middle middle | normal | yes/no | 2 | the letter ra: a wave, and under it a triangle
+U+11A7D | 𑩽 | letter | none | normal | yes/no | 2 | the letter la: a wave on a short stem that stands on an arch
+U+11A7E | 𑩾 | letter | middle left/middle | normal | no | 2 | the letter va: a ring
+U+11A7F | 𑩿 | letter | middle/top middle/right | normal | yes/no | 1 | the letter sha: a cross of two slanting strokes that reach the stem
+U+11A80 | 𑪀 | letter | middle/top middle/right | normal | yes/no | 1 | the letter ssa: a cross of two slanting strokes that reach the stem, whose left foot is a round hook
+U+11A81 | 𑪁 | letter | top middle/right | normal | yes/no | 1 | the letter sa: a slanting stroke to the stem, and a round hook to its left
+U+11A82 | 𑪂 | letter | none | normal | yes/no | 1 | the letter ha: a roof between a short stem and a longer one, with a small hook on the short stem
+U+11A83 | 𑪃 | letter | none | normal | yes/no | 1 | the letter kssa: like dha, but a bar joins the short stem to the longer one
+U+11A84 | 𑪄 | letter | top/over middle, top middle | normal | no | 1 | the sign jihvamuliya, over the next letter: a flat hourglass on its side
+U+11A85 | 𑪅 | letter | none | normal | no | 1 | the sign upadhmaniya, over the next letter: two small arches, like Latin m
+U+11A86 | 𑪆 | letter | none | normal | no | 1 | the letter ra at the start of a group: a small solid triangle that points to the right, high up
+U+11A87 | 𑪇 | letter | none | normal | no | 1 | the letter la at the start of a group: a short bar high up
+U+11A88 | 𑪈 | letter | none | normal | no | 1 | the letter sha at the start of a group: a small corner high up
+U+11A89 | 𑪉 | letter | none | normal | no | 1 | the letter sa at the start of a group: a small solid triangle that points to the left, high up
+U+11A8A | ◌𑪊 | below | 0 | small | yes | 1 | a final g: at the foot of the stem, a hook to the left that opens upwards
+U+11A8B | ◌𑪋 | below | 0 | small | yes | 1 | a final k: at the foot of the stem, a hook to the left that opens downwards
+U+11A8C | ◌𑪌 | below | 0 | small | yes | 1 | a final ng: at the foot of the stem, a bar to the left that ends in a short upright
+U+11A8D | ◌𑪍 | below | 0 | small | yes | 1 | a final d: at the foot of the stem, an arch to the left that curls in below
+U+11A8E | ◌𑪎 | below | 1 | small | yes | 1 | a final n: at the foot of the stem, a small bowl to the left, joined by a bar
+U+11A8F | ◌𑪏 | below | 0 | small | yes | 1 | a final b: at the foot of the stem, a bowl to the left that curls in above
+U+11A90 | ◌𑪐 | below | 1 | small | yes | 1 | a final m: at the foot of the stem, a small ring to its left
+U+11A91 | ◌𑪑 | below | 0 | small | yes | 1 | a final r: at the foot of the stem, a small angle to the left
+U+11A92 | ◌𑪒 | below | 0 | small | yes | 1 | a final l: at the foot of the stem, a small letter H that lies on its side
+U+11A93 | ◌𑪓 | below | 0 | small | yes | 1 | a final sh: at the foot of the stem, a small cross of two slanting strokes
+U+11A94 | ◌𑪔 | below | 0 | small | yes | 1 | a final s: at the foot of the stem, a hook to the left that opens upwards, on a short slanting stroke
+U+11A95 | ◌𑪕 | below | 0 | small | yes | 1 | a final small a: a very short stroke on the right side of the stem
+U+11A96 | ◌𑪖 | above | 1 | small | no | 1 | a nasal sound: a ring above
+U+11A97 | 𑪗 | letter | middle/top middle, bottom middle | normal | yes/no | 1 | the sign for a final h, after the letter: a solid triangle and two small squares on their points, one under the other
+U+11A98 | ◌𑪘 | above | 0 | small | no | 1 | the sign for a doubled consonant: a second solid triangle above
+U+11A99 | ◌𑪙 | below | 0 | small | yes | 1 | the sign that puts the next letter under this one: a cross below when no letter follows
+U+11A9A | 𑪚 | letter | none | normal | no | 1 | the mark between syllables: a solid triangle high up that points down
+U+11A9B | 𑪛 | letter | none | normal | yes/no | 1 | the shad, which ends a part of a text: one upright
+U+11A9C | 𑪜 | letter | none | normal | yes/no | 2 | the double shad, which ends a text: two uprights
+U+11A9D | 𑪝 | letter | none | normal | no | 1 | a mark at the end of a text: a wavy line like the digit 3 with a tail
+U+11A9E | 𑪞 | letter | middle/top middle, bottom/middle middle | tall | no | 11 | the sign that starts a text, the Soyombo symbol: a flame of three tongues, the sun, the moon, a triangle, a bar, two drops that make a disc, a bar and a triangle, between two pillars
+U+11A9F | 𑪟 | letter | middle/top middle, bottom/middle middle | tall | no | 11 | the Soyombo symbol with a flame of one tongue: flame, sun, moon, triangle, bar, disc of two drops, bar and triangle between two pillars
+U+11AA0 | 𑪠 | letter | middle/top middle, bottom/middle middle | tall | no | 10 | the Soyombo symbol without a flame: sun, moon, triangle, bar, disc of two drops, bar and triangle between two pillars
+U+11AA1 | 𑪡 | letter | top middle, middle/top middle, bottom middle, bottom/middle left/middle, bottom/middle middle/right, bottom left/middle, bottom middle/right, bottom middle, bottom middle, bottom/under left/middle, bottom/under middle/right | tall | no | 3 | an end mark: a tall jewel on a lotus between two pillars
+U+11AA2 | 𑪢 | letter | top/over middle, top middle, middle/top middle, bottom middle, bottom left/middle, bottom middle/right, bottom left/middle, bottom middle/right, bottom middle | normal/tall | no | 4 | an end mark: a pointed shell with two bands on a lotus between two pillars

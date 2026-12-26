@@ -1,0 +1,118 @@
+SHARADA: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Most Sharada letters have a bar along the top, but the bars of neighbours do not join; letters are as tall as capitals. Vowel signs stand above, below, before or after the letter, and a second consonant stands small below the first.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+The signs U+11B60 to U+11B67 are in none of the trusted fonts: their numbers here are measured on the Arbux drawing itself, so the check proves nothing about their shape. U+11B60 and U+11B67 were drawn without any picture.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11180 | ◌𑆀 | above | 0 | small | no | 2 | the nasal sign: an arch above with a dot under it
+U+11181 | ◌𑆁 | above | 0 | small | no | 1 | the sign for ng: a dot above
+U+11182 | 𑆂 | letter | none | normal | no | 2 | two dots, one above the other
+U+11183 | 𑆃 | letter | middle/top middle | normal | no | 1 | a bar along the top with a long stem at the right and a round cup at the left; two short legs fall from the cup to the lower left
+U+11184 | 𑆄 | letter | middle/top middle | normal | yes | 1 | the letter a with a hook at the foot of its stem that turns to the left below the line
+U+11185 | 𑆅 | letter | none | normal | no | 2 | a wave above a big curve that swings to the right and curls up inside
+U+11186 | 𑆆 | letter | none | tall | no | 3 | like Latin J with a bar along the top and two dots above it
+U+11187 | 𑆇 | letter | none | normal | no | 1 | like the digit 3 with a flat top, whose foot swings up far to the left
+U+11188 | 𑆈 | letter | none | normal | yes | 1 | the letter u with a hook at its right side that falls below the line
+U+11189 | 𑆉 | letter | none | normal | no | 1 | a bar along the top with a stem that turns at the foot into a small cup to the right
+U+1118A | 𑆊 | letter | none | normal | no | 1 | a bar along the top with a stem that turns at the foot into a small cup to the right, and a short hook under the bar
+U+1118B | 𑆋 | letter | none | normal | no | 1 | a bar along the top with a long stem at the left, and a shape like the digit 2 that hangs from the bar
+U+1118C | 𑆌 | letter | top right | normal | no | 1 | a bar along the top with a long stem at the left, a shape like the digit 2 that hangs from the bar, and a small ring under the bar at the right
+U+1118D | 𑆍 | letter | middle/top middle | normal | no | 1 | a bar along the top with a long stem at the left and a short one at the right, joined by a slanting stroke like Latin N
+U+1118E | 𑆎 | letter | middle/top middle | tall | no | 2 | the letter e with a bar above it
+U+1118F | 𑆏 | letter | middle/top middle | normal | no | 1 | a bar along the top with a long stem at the left; from the bar hangs a digit 3 whose foot swings up to the stem
+U+11190 | 𑆐 | letter | middle/top middle, top right | normal | no | 1 | the letter o with a small ring under the bar at the right
+U+11191 | 𑆑 | letter | middle left/middle, bottom/middle middle/right | normal | no | 1 | a bar along the top with a stem in the middle and a ring on each side of it
+U+11192 | 𑆒 | letter | middle/top middle/right | normal | no | 1 | a bar along the top with a stem at each side, and a round cup joined to the right stem
+U+11193 | 𑆓 | letter | none | normal | no | 1 | a bar along the top with a long stem at the right and a shorter one at the left that ends in a knob
+U+11194 | 𑆔 | letter | none | normal | no | 1 | like a round Latin w closed at the right by a long stem
+U+11195 | 𑆕 | letter | none | normal | no | 1 | a bar along the top that turns down at the right, with a stem at the left that bends into a long foot to the right
+U+11196 | 𑆖 | letter | middle/top middle | normal | no | 1 | a bar along the top with a box under it, and a knob at the foot of the left stem
+U+11197 | 𑆗 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a bar along the top with a short stem that comes down between two rings
+U+11198 | 𑆘 | letter | none | normal | no | 1 | a bar along the top with three legs: two short straight ones, and a long one at the left that bends to the right
+U+11199 | 𑆙 | letter | middle middle/right | normal | no | 1 | a bar along the top with a short stem at the left that ends in a knob, and a deep cup at the right
+U+1119A | 𑆚 | letter | none | normal | no | 1 | a bar along the top with a long stem at the left; at the right a short stem with a knob, from which a big hook swings down
+U+1119B | 𑆛 | letter | none | normal | no | 1 | a bar along the top with a stem that turns at the foot into a cup to the right, and a short stem at the right
+U+1119C | 𑆜 | letter | middle middle | normal | no | 1 | a big ring
+U+1119D | 𑆝 | letter | none | normal | no | 1 | a bar along the top with a stroke that turns back into a big hook, like the digit 5
+U+1119E | 𑆞 | letter | middle right | normal | no | 1 | a bar along the top with a stem that ends in a knob, and a bar from it into a loop with a leg
+U+1119F | 𑆟 | letter | none | normal | no | 1 | two low arches joined to a long stem at the right
+U+111A0 | 𑆠 | letter | none | normal | no | 1 | a short bar along the top, and under it a digit 3 whose foot swings up far to the left
+U+111A1 | 𑆡 | letter | top middle, bottom/middle middle | normal | no | 1 | a bar along the top with a long stem at the right and a round cup at the left, crossed by a bar
+U+111A2 | 𑆢 | letter | bottom left | normal | no | 1 | a bar along the top with a stem that ends in a small ring, which runs on into an open cup to the right
+U+111A3 | 𑆣 | letter | middle middle | normal | no | 1 | a bar along the top with a deep cup hanging from it
+U+111A4 | 𑆤 | letter | none | normal | no | 1 | a bar along the top with a stem near its right end, and a second bar from the stem to the left
+U+111A5 | 𑆥 | letter | middle/top middle | normal | no | 1 | a bar along the top with a long stem at the right and a round cup at the left
+U+111A6 | 𑆦 | letter | bottom/middle middle/right | normal | no | 1 | a bar along the top; from it a big curve swings down to a point at the foot and turns up into a ring at the right
+U+111A7 | 𑆧 | letter | bottom/middle left/middle | normal | no | 1 | a bar along the top with a stem that ends in a big ring at the left
+U+111A8 | 𑆨 | letter | none | normal | no | 1 | a bar along the top with a short stem that ends in a knob, from which a big bow swings round to the lower left
+U+111A9 | 𑆩 | letter | none | normal | no | 1 | a curved stroke at the left that ends in a knob, joined by a bar to a long stem at the right
+U+111AA | 𑆪 | letter | middle/top middle | normal | no | 1 | a bar along the top with a long stem at the right; at the left a shape like the digit 3 turned round
+U+111AB | 𑆫 | letter | none | normal | no | 1 | a bar along the top with a stem that ends in a knob
+U+111AC | 𑆬 | letter | none | normal | no | 1 | a bar along the top with a long stem at the right, and two arches from it to the left, the last one with a long foot that turns in
+U+111AD | 𑆭 | letter | top middle/right | normal | no | 1 | a bar along the top with a short stem that ends in a knob, from which a hook swings to the lower left, and a small ring under the bar at the right
+U+111AE | 𑆮 | letter | bottom/middle middle | normal | no | 1 | a bar along the top with a long stem at the right and a ring at the left of it
+U+111AF | 𑆯 | letter | middle/top middle | normal | no | 1 | a bar along the top with a long stem at the right, and a shorter one at the left that ends in a knob, joined by a bar
+U+111B0 | 𑆰 | letter | bottom/middle left/middle | normal | no | 1 | a long stem at the right and a round cup at the left, crossed by a slanting stroke
+U+111B1 | 𑆱 | letter | none | normal | no | 1 | a stem at the left that ends in a knob, joined by a bar to a long stem at the right; the top is open between them
+U+111B2 | 𑆲 | letter | none | normal | no | 1 | a bar along the top, and under it a curve open at the right with a second hook at its foot
+U+111B3 | 𑆳 | letter | none | normal | no | 1 | the vowel sign aa, after the letter: a short stem that hangs from a bar at the top
+U+111B4 | 𑆴 | letter | none | tall | no | 1 | the vowel sign i, before the letter: a long stem with a bar, whose top bends over to the right in an arch above the letter
+U+111B5 | 𑆵 | letter | none | tall | no | 1 | the vowel sign ii, after the letter: a long stem with a bar, whose top bends over to the left in an arch above the letter
+U+111B6 | ◌𑆶 | below | 0 | small | yes | 1 | the vowel sign u: a short stem below that ends in a knob
+U+111B7 | ◌𑆷 | below | 0 | small | yes | 1 | the vowel sign uu: a short stem below with a foot to the left
+U+111B8 | ◌𑆸 | below | 0 | small | yes | 1 | the vowel sign vocalic r: a small cup below, with a longer left side
+U+111B9 | ◌𑆹 | below | 0 | small | yes | 1 | the vowel sign vocalic rr: two small cups side by side below, like Latin w
+U+111BA | ◌𑆺 | below | 0 | small | yes | 1 | the vowel sign vocalic l: the letter vocalic l, small below
+U+111BB | ◌𑆻 | below | 1 | small | yes | 1 | the vowel sign vocalic ll: the letter vocalic ll, small below
+U+111BC | ◌𑆼 | above | 0 | small | no | 1 | the vowel sign e: a bar above
+U+111BD | ◌𑆽 | above | 0 | small | no | 2 | the vowel sign ai: two bars above
+U+111BE | ◌𑆾 | above | 0 | small | no | 1 | the vowel sign o: a wave of two arches above
+U+111BF | 𑆿 | letter | none | tall | no | 1 | the vowel sign au, after the letter: a wave of two arches above the letter that ends in a short stem with a bar
+U+111C0 | 𑇀 | letter | none | tall | no | 1 | the sign that takes the vowel away, after the letter: a long stem with a bar to the left
+U+111C1 | 𑇁 | letter | none | normal | yes | 1 | like a small Latin S that hangs below the line
+U+111C2 | 𑇂 | letter | over middle | tall | no | 1 | a small sign above the letter that follows it in the text: a short bar with a stem at the right and a ring at the left
+U+111C3 | 𑇃 | letter | over middle | tall | no | 1 | a small sign above the letter that follows it in the text: a flat bar closed by two low arches
+U+111C4 | 𑇄 | letter | middle/top middle | tall | no | 3 | the letter o with an arch above it and a dot under the arch
+U+111C5 | 𑇅 | letter | none | normal | no | 1 | a single upright
+U+111C6 | 𑇆 | letter | none | normal | no | 2 | two uprights side by side
+U+111C7 | 𑇇 | letter | none | normal | no | 1 | a thick dot at half height
+U+111C8 | 𑇈 | letter | none | normal | yes | 1 | a short upright below the line
+U+111C9 | ◌𑇉 | below | 0 | small | yes | 1 | the sandhi mark: like a small Latin S below
+U+111CA | ◌𑇊 | below | 0 | small | yes | 1 | a dot below
+U+111CB | ◌𑇋 | above | 0 | small | no | 1 | the vowel modifier mark: a short upright above at the right
+U+111CC | ◌𑇌 | below | 0 | small | yes | 1 | the extra short vowel mark: a falling stroke below
+U+111CD | 𑇍 | letter | none | tall | yes | 9 | a star of dots: a thick dot in the middle, four dots around it each with a ray, and four small dots between the rays
+U+111CE | 𑇎 | letter | none | normal | no | 1 | the old vowel sign e, before the letter: a short stem that hangs from a bar at the top
+U+111CF | ◌𑇏 | above | 0 | small | no | 2 | the inverted nasal sign: a cup above with a dot in it
+U+111D0 | 𑇐 | letter | none | normal | no | 1 | a big thick dot, for zero
+U+111D1 | 𑇑 | letter | middle middle | normal | no | 1 | a ring, for one
+U+111D2 | 𑇒 | letter | none | normal | no | 1 | like the digit 3 whose top turns in at the left
+U+111D3 | 𑇓 | letter | none | tall | no | 1 | like the digit 3 with a third curve on top
+U+111D4 | 𑇔 | letter | none | normal | no | 1 | two bars to the right from a stem that ends in a knob, the upper bar along the top
+U+111D5 | 𑇕 | letter | none | normal | no | 1 | like the digit 4 with a round cup
+U+111D6 | 𑇖 | letter | none | normal | no | 1 | a long curve like Latin S whose foot swings back to the left and turns up
+U+111D7 | 𑇗 | letter | none | normal | no | 1 | a tall hook open at the left, with a long right leg
+U+111D8 | 𑇘 | letter | none | normal | no | 1 | like the digit 3 with a bar along the top
+U+111D9 | 𑇙 | letter | middle/top middle/right | normal | no | 1 | a long curve from the upper left that swings round under and over into a ring inside
+U+111DA | 𑇚 | letter | none | normal | no | 1 | a bar with a hook at its left end, two short stems, and an open curve at its right end
+U+111DB | 𑇛 | letter | none | normal | no | 1 | a long curve from the upper left that swings round under and over into an open curl
+U+111DC | 𑇜 | letter | none | normal | no | 1 | a bar at the height of the top line
+U+111DD | 𑇝 | letter | none | normal | no | 1 | a wavy stroke that ends in a long foot to the lower right
+U+111DE | 𑇞 | letter | none | normal | no | 2 | two waves, one above the other
+U+111DF | 𑇟 | letter | none | normal | no | 2 | two roofs, one above the other
+U+11B60 | ◌𑭠 | above | 0 | small | no | 1 | the vowel sign oe: a small cross above
+U+11B61 | 𑭡 | letter | none | normal | no | 1 | the vowel sign ooe, after the letter: a short stem that hangs from a bar at the top, with a cross stroke
+U+11B62 | ◌𑭢 | below | 0 | small | yes | 1 | the vowel sign ue: a cup below
+U+11B63 | ◌𑭣 | below | 0 | small | yes | 2 | the vowel sign uue: two cups below, one under the other
+U+11B64 | ◌𑭤 | above | 0 | small | no | 1 | the vowel sign short e: a hook above, whose right end comes down
+U+11B65 | 𑭥 | letter | none | tall | no | 1 | the vowel sign short o, after the letter: a hook above that comes down into a short stem with a bar and a cross stroke
+U+11B66 | ◌𑭦 | above | 0 | small | no | 1 | the vowel sign candra e: a cup above
+U+11B67 | 𑭧 | letter | none | tall | no | 2 | the vowel sign candra o, after the letter: a cup above the letter, and a short stem that hangs from a bar at the top

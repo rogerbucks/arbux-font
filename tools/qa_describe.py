@@ -127,24 +127,14 @@ def place(spot, x, y, slack=0.06):
 
 def fits(spots, found):
     """Every loop found has a place of its own, and every place that is not optional has a loop."""
-    from itertools import permutations
-    must = [s for s in spots if not s.endswith("?")]; n = len(found)
-    if not len(must) <= n <= len(spots):
+    from scipy.optimize import linear_sum_assignment
+    must = [not s.endswith("?") for s in spots]; n = len(found)
+    if not sum(must) <= n <= len(spots):
         return False
-    if n > 7:                                              # trying every order would take hours: pair them up instead
-        def pairs(a, b, near):
-            taken = {}
-
-            def seat(i, tried):
-                for j in range(len(b)):
-                    if j not in tried and near(a[i], b[j]):
-                        tried.add(j)
-                        if j not in taken or seat(taken[j], tried):
-                            taken[j] = i; return True
-                return False
-            return all(seat(i, set()) for i in range(len(a)))
-        return pairs(found, spots, lambda f, s: place(s, *f)) and pairs(must, found, lambda s, f: place(s, *f))
-    return any(all(place(s, *f) for s, f in zip(p, found)) and all(m in p for m in must) for p in permutations(spots, n))
+    if not n:
+        return True
+    cost = np.array([[(0 if m else 1) if place(s, *f) else 1000 for s, m in zip(spots, must)] for f in found]); i, j = linear_sum_assignment(cost)
+    return cost[i, j].max() < 1000 and sum(must[q] for q in j) == sum(must)
 
 
 def check_simple(script, path, wght=None, opsz=16):
@@ -168,7 +158,10 @@ def check_simple(script, path, wght=None, opsz=16):
         top, bottom = (y0 - ys.min() / k) / H, (y0 - ys.max() / k) / H
         if where == "letter":
             spots = [] if loops == "none" else [s.strip() for s in loops.split(",")]
-            if not fits(spots, found):
+            if loops[0].isdigit():                          # Chinese: how many, not where
+                if str(len(found)) not in loops.split("/"):
+                    say(f"{len(found)} loops, wanted {loops}")
+            elif not fits(spots, found):
                 say(f"loops at {' '.join(f'({x:.2f}, {y:.2f})' for x, y in found) or 'none'}, wanted {loops}")
             if height == "normal" and top > 1.13 or height == "tall" and top < 1.10:
                 say(f"height {top:.2f}, wanted {height}")

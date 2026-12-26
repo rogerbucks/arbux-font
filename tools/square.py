@@ -125,7 +125,7 @@ def thinned(st, W, floor=0.42, spread=1.22, gap=GAP, full=None, even=False):
     for i, (s, _) in enumerate(lines):
         v = np.sort(near[own == i]); best.append(min(W, float(v[int(len(v) * 0.2)]) * (1 - gap)))
     if even:                                                # Chinese: one tight spot must not make the whole character light, or a line of text looks spotted
-        k = np.argsort(best); share = np.cumsum([len(lines[i][1]) for i in k]) / len(A); common = max(best[k[int(np.searchsorted(share, 0.3))]], 0.45 * W + 22); low = min(W * 0.94, common)
+        k = np.argsort(best); share = np.cumsum([len(lines[i][1]) for i in k]) / len(A); common = max(best[k[int(np.searchsorted(share, 0.3))]], 0.5 * W + 22); low = min(W * (0.94 - 0.0021 * max(0, W - 72)), common)
         for (s, _), b in zip(lines, best):
             s.wf = min(1.0, max(low * 0.82, min(b, low * 1.08)) / full)
         spread = 1.0
