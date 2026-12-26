@@ -128,7 +128,7 @@ def build(only=None):
     bad = [d for d in done if len(d) == 2]
     if bad:
         sys.exit("could not draw:\n" + "\n".join(f"  {ch}  {why}" for ch, why in bad))
-    glyphs = {".notdef": glyph([(("M", (60, 0)), ("L", (60, 700)), ("L", (440, 700)), ("L", (440, 0)))]), "space": glyph([])}
+    glyphs = {".notdef": bv.missing_box(), "space": glyph([])}
     widths = {".notdef": 500, "space": 300}; cmap = {0x20: "space", ZWJ: "zwj", VS16: "vs16"}; plain = {}; colr = {}; stored = {}
     for n in ("zwj", "vs16"):
         glyphs[n] = glyph([]); widths[n] = 0

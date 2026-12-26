@@ -173,6 +173,7 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - 💡 **Claude:** coloured circles and squares (🟥 🟦 🟩) are drawn in one colour with the hatching that heralds use: red upright lines,
   blue level lines, green and purple slanted lines, yellow dots, orange dots and lines, brown crossed lines.
 - 💡 **Claude, 2026-12-23:** ♥ and ❤ are now smooth curves. The old ones were made of short straight pieces.
+- 💡 **Claude, 2026-12-26:** a character that a font doesn't have shows as a hollow box. It was meant to be one, but was drawn as a solid block up to 0.200.
 - 💡 **Claude:** Arbux Micro keeps its first set. The new characters are too detailed for a five-pixel letter.
 - 💡 **Claude:** a dense new character thickens less than its neighbours in bold, so its gaps stay open
   (`tools/fit_bold.py`). Box, block and braille characters have one fixed width in every font and never lean, so they join up.

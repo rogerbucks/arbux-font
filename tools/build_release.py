@@ -174,7 +174,7 @@ def main(argv=None):
 - **Arbux Micro**, a pixel font for crisp 8px text.
 - **Arbux Colour**, every Unicode 18 emoji in flat colours with an outline, skin tones and flags included. It is a separate font, so nothing changes unless you use it.
 - Every Latin, Greek and Cyrillic letter in Unicode, plus maths, arrows, music and other symbols.
-- Optional letter shapes for dyslexic readers (`ss01`) and children (`ss02`).
+- Optional letter shapes for dyslexic readers (`ss01`) and children (`ss02`), and a style that shows hidden characters (`ss03`).
 
 ## What is new in {VERSION}
 
@@ -198,6 +198,7 @@ This is an early version, so letter shapes and spacing may still change before 1
 - In ExtraBold (800), small gaps get very narrow or close up in about 1,100 characters, mostly rare letters and symbols.
 - The emoji have only been tested in Chrome's engine so far, not in Safari, Word or on a phone. Apps that can't show colour fonts draw them in one colour.
 - On web pages, keycap emoji such as 1️⃣ come from the reader's device.
+- The style that shows hidden characters (`ss03`) has only been tested in Chrome's engine. On web pages it misses some of them after a letter outside the everyday file, such as a Greek one.
 
 Licence: SIL Open Font License 1.1. [See the font in use](https://github.com/{REPO}/tree/v{VERSION}#readme).
 """)

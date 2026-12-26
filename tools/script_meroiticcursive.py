@@ -21,7 +21,7 @@ FORMS, NOTES = table("""
 109AB / G M .11 .82 C .03 .50 .05 .35 .23 .35 C .42 .35 .48 .56 .52 .82 C .45 .50 .49 .35 .66 .35 C .85 .35 .89 .56 .93 .82 / like Latin w
 109AC / G M .18 .92 L .05 .55 L .37 .57 L .07 -.02 / a flash of lightning
 109AD / G M .86 .70 C .58 .62 .31 .64 .05 .66 C .06 .35 .11 .13 .32 .07 C .55 .02 .75 .08 1.00 .16 / a square bowl open at the right
-109AE / G M .24 1.07 C .34 .90 .43 .79 .55 .73 C .37 .72 .29 .64 .29 .50 C .29 .33 .42 .19 .58 .14 C .37 .10 .28 -.13 .01 -.17 / a wavy stroke with two points to the right
+109AE / G M .24 1.03 C .34 .90 .43 .79 .55 .73 C .37 .72 .29 .64 .29 .50 C .29 .33 .42 .19 .58 .14 C .37 .10 .28 -.13 .01 -.17 / a wavy stroke with two points to the right
 109AF / G M .22 .94 C .46 .93 .60 .85 .60 .73 C .60 .62 .49 .56 .32 .54 C .48 .52 .55 .44 .55 .33 C .55 .12 .34 -.04 .01 -.12 / like the digit 3
 109B0 / G M .43 .55 C .35 .54 .26 .53 .18 .53 C .09 .53 .05 .56 .05 .64 C .05 .75 .09 .92 .17 .95 C .28 .98 .40 .98 .55 .97 L .35 .00 / like the digit 9 with square corners
 109B1 / G M .05 .76 C .08 .42 .14 .21 .20 .05 C .43 .16 .60 .50 .73 1.07 M .96 .98 L .74 .00 M 1.28 .98 L 1.05 .00 / like Latin v with two leaning strokes at its right
@@ -34,17 +34,17 @@ FORMS, NOTES = table("""
 109BC / G D .08 .89 1.25 D .56 .89 1.25 D 1.04 .89 1.25 D 1.52 .89 1.25 D 1.99 .89 1.25 D 1.04 .49 1.25 D 1.52 .49 1.25 D 1.99 .49 1.25 D 1.04 .09 1.25 D 1.52 .09 1.25 D 1.99 .09 1.25 / the fraction eleven twelfths: eleven dots, a row of five over two rows of three
 109BD / G W .4 M .02 1.43 C .05 1.05 .55 1.05 .58 1.43 D .30 1.42 .9 / the fraction one half: a small cup above with a dot in it
 109BE / G M .08 1.07 C .17 .65 .17 .30 .04 -.02 M .40 1.08 C .52 .98 .52 .87 .49 .79 C .45 .67 .34 .62 .17 .63 / the sign for man: like Latin p with an open bowl
-109BF / G M .01 .90 C .15 1.02 .28 1.12 .44 1.21 M .22 .87 L .22 .00 M .66 .55 C .51 .41 .51 .27 .51 .25 C .52 .12 .63 .05 .75 .05 C 1.00 .05 1.22 .27 1.22 .39 C 1.20 .45 1.06 .43 .83 .42 / the sign for the god Amun: a stem under a slanting bar, beside a round curl
+109BF / G M .01 .90 C .15 1.02 .28 1.12 .44 1.21 M .22 .87-1.5 L .22 .00 M .66 .55 C .51 .41 .51 .27 .51 .25 C .52 .12 .63 .05 .75 .05 C 1.00 .05 1.22 .27 1.22 .39 C 1.20 .45 1.06 .43 .83 .42 / the sign for the god Amun: a stem under a slanting bar, beside a round curl
 109C0 / G M .05 1.07 L .05 -.01 / the number one: a plain stem
 109C1 / G M .05 1.07 L .05 -.01 M .33 1.07 L .33 -.01 / the number two: two stems
 109C2 / G M .05 1.07 L .05 -.01 M .33 1.07 L .33 -.01 M .61 1.07 L .61 -.01 / the number three: three stems
 109C3 / G M .05 1.07 L .05 -.01 M .33 1.07 L .33 -.01 M .61 1.07 L .61 -.01 M .88 1.07 L .88 -.01 / the number four: four stems
 109C4 / G M .02 .95 C .17 1.05 .26 1.04 .31 1.03 C .43 .99 .44 .88 .42 .79 C .38 .67 .28 .62 .22 .58 L .69 -.01 / the number five: a hook on a stroke that falls to the right
-109C5 / G M .02 .74 L .35 .92 M .04 .53 L .51 .75 M .63 .56 L .15 .33 C .48 .35 .80 .18 1.10 -.05 / the number six: three slanting strokes over a tail to the right
+109C5 / G W .7 M .02 .78 L .35 .96 M .04 .55 L .51 .77 M .63 .56 L .15 .33 C .48 .35 .80 .18 1.10 -.05 / the number six: three slanting strokes over a tail to the right
 109C6 / G M .02 .20 C .26 .39 .48 .59 .61 .84 M .51 .62 C .66 .65 .74 .59 .74 .48 C .74 .36 .66 .30 .55 .28 L 1.89 .05 / the number seven: a slanting stroke with a small bow and a long tail to the right
 109C7 / G M .02 .10 L .51 .61 C .58 .68 .61 .76 .60 .88 M .23 -.02 L .74 .50 C .83 .61 .85 .72 .83 .88 / the number eight: two slanting strokes, bent up at the top
 109C8 / G M .02 1.01 C .23 1.05 .35 1.01 .35 .85 C .35 .72 .25 .67 .05 .68 L .05 -.02 / the number nine: like Latin P with an open bowl
-109C9 / G M .01 .35 L 1.91 .48 L 1.55 -.02 / the number ten: a long bar that turns back down to the left
+109C9 / G M .01 .35 L 1.91 .48 L 1.55 .03 / the number ten: a long bar that turns back down to the left
 109CA / G M .01 .35 L 2.02 .49 M 1.14 .42 L .79 -.02 / the number twenty: a long bar with a short slanting stroke below
 109CB / G M .02 .92 L 1.28 -.12 M 1.12 .86 L .02 .00 / the number thirty: a wide letter X
 109CC / G M .01 .05 L 2.28 .05 M .78 .42 C .98 .38 1.06 .24 1.06 .05 M 1.50 .42 C 1.31 .38 1.23 .24 1.23 .05 / the number forty: a long bar with two small sprouts that curl apart
@@ -74,7 +74,7 @@ FORMS, NOTES = table("""
 109E6 / G M .02 .76 C .22 .85 .45 .85 .45 .66 C .45 .48 .28 .45 .13 .35 L .13 .05 L 1.95 .05 M .55 .04 L .55 -.35 M .83 .04 L .83 -.35 M 1.11 .04 L 1.11 -.35 / the number thirty thousand: a hook on a stem over a long bar, with three short strokes below
 109E7 / G M .02 .76 C .22 .85 .45 .85 .45 .66 C .45 .48 .28 .45 .13 .35 L .13 .05 L 1.95 .05 M .55 .04 L .55 -.35 M .83 .04 L .83 -.35 M 1.11 .04 L 1.11 -.35 M 1.38 .04 L 1.38 -.35 / the number forty thousand: a hook on a stem over a long bar, with four short strokes below
 109E8 / G W .45 M .02 .76 C .22 .85 .45 .85 .45 .66 C .45 .48 .28 .45 .13 .35 L .13 .05 L 1.95 .05 M .46 -.20 C .53 -.14 .73 -.13 .71 -.28 C .70 -.36 .62 -.40 .54 -.42 L 1.17 -.54 / the number fifty thousand: a hook on a stem over a long bar, with a small number five below
-109E9 / G W .45 M .02 .76 C .22 .85 .45 .85 .45 .66 C .45 .48 .28 .45 .13 .35 L .13 .05 L 1.95 .05 M .38 -.33 L .63 -.11 M .49 -.49 L .78 -.24 M .93 -.35 L .60 -.64 C .87 -.59 1.04 -.61 1.25 -.65 / the number sixty thousand: a hook on a stem over a long bar, with a small number six below
+109E9 / G W .45 M .02 .76 C .22 .85 .45 .85 .45 .66 C .45 .48 .28 .45 .13 .35 L .13 .05 L 1.95 .05 M .36 -.36 L .61 -.14 M .49 -.54 L .78 -.29 M .95 -.38 L .62 -.69 C .89 -.64 1.06 -.66 1.27 -.70 / the number sixty thousand: a hook on a stem over a long bar, with a small number six below
 109EA / G W .45 M .02 .76 C .22 .85 .45 .85 .45 .66 C .45 .48 .28 .45 .13 .35 L .13 .05 L 1.95 .05 M .26 -.55 C .43 -.40 .58 -.27 .65 -.11 M .58 -.23 C .81 -.21 .83 -.31 .79 -.41 C .76 -.50 .68 -.52 .59 -.53 L 1.25 -.65 / the number seventy thousand: a hook on a stem over a long bar, with a small number seven below
 109EB / G W .45 M .02 .76 C .22 .85 .45 .85 .45 .66 C .45 .48 .28 .45 .13 .35 L .13 .05 L 1.95 .05 M .35 -.55 L .59 -.32 C .65 -.26 .66 -.21 .65 -.13 M .56 -.66 L .81 -.42 C .89 -.32 .89 -.24 .88 -.13 / the number eighty thousand: a hook on a stem over a long bar, with a small number eight below
 109EC / G W .45 M .02 .76 C .22 .85 .45 .85 .45 .66 C .45 .48 .28 .45 .13 .35 L .13 .05 L 1.95 .05 M .49 -.15 C .64 -.11 .69 -.17 .68 -.25 C .67 -.36 .61 -.37 .48 -.36 L .48 -.67 / the number ninety thousand: a hook on a stem over a long bar, with a small number nine below

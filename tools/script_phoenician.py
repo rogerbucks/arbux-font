@@ -15,7 +15,7 @@ FORMS, NOTES = table("""
 10905 / G M .09 .97 C .00 .79 .08 .68 .26 .68 C .43 .68 .52 .79 .62 .98 M .49 .73 C .48 .42 .54 .18 .68 .04 / like Latin Y with a cup at its left arm
 10906 / G M .00 .86 L .36 .95 C .33 .65 .32 .35 .35 .05 L .71 .14 / like Latin Z with an upright middle
 10907 / G M .06 .96 C .09 .65 .10 .35 .11 .11 L .64 .23 M .12 .77 L .59 .89 C .62 .62 .64 .31 .63 .00 M .14 .45 L .62 .56 / a ladder with two rooms between leaning sides; the left side rises at the top and the right side goes down
-10908 / G W .55 O .46 .50 .40 .45 M .45 .76 L .46 .25 M .20 .49 L .72 .54 / a tall ring with a small cross inside
+10908 / G W .55 O .46 .50 .40 .45 M .45 .76-.6 L .46 .25+.6 M .20+.6 .49 L .72-.6 .54 / a tall ring with a small cross inside
 10909 / G M .00 .85 L .47 .95 L .23 .20 L .68 .30 M .01 .52 L .31 .58 / like Latin Z with a short bar at the left of its middle
 1090A / G M .05 .96 L .48 .62 M .67 .99 C .56 .69 .43 .35 .35 .00 M .01 .35 L .45 .55 / a leaning stem that two strokes reach from the left, like Latin K turned round
 1090B / G M .45 .93 C .27 .62 .12 .31 .06 .05 C .23 .05 .42 .08 .59 .13 / like Latin L with a leaning stem

@@ -15,7 +15,7 @@ FORMS, NOTES = table("""
 10AC5 / G N M .42 .21 C .58 .35 .45 .45 .08 .44 C .08 .21 .29 -.01 .53 -.17 J .32 .06 .37 .06 / a small flag on a slanting stroke
 10AC6 / G M .05 .98 C .23 .96 .30 .89 .47 .89 L 1.66 .89 M 1.66 1.00 C 1.62 .57 1.77 .43 1.75 -.03 M 1.66 .89 C 1.12 .42 .75 .06 .35 .06 C .20 .06 .12 .06 .06 .20 / a bar joined at the right to a bent stroke, with a long curve below it that swings to the left
 10AC7 / G N M .23 .06 C .05 .18 .08 .56 .29 .56 C .49 .56 .64 .22 .71 -.09 J .64 .06 .64 .06 / like a comma turned over: a small hook on a slanting stroke
-10AC8 / G M .19 .02 C .05 .17 .07 .58 .25 .58 C .44 .58 .60 .28 .70 -.10 D .25 1.04 1.15 D .40 -.37 1.15 / a small hook on a slanting stroke, with a dot above and a dot below
+10AC8 / G M .19 .02 C .05 .17 .07 .58 .25 .58 C .44 .58 .60 .28 .70 -.10 D .25 1.16 1.15 D .40 -.37 1.15 / a small hook on a slanting stroke, with a dot above and a dot below
 10AC9 / G N M .42 .70 C .37 .82 .08 .84 .08 .62 C .08 .25 .56 .06 .65 -.37 J .48 .06 .48 .06 / a wave that hangs from a small hook and goes below the line
 10ACA / G N M .53 .70 C .48 .81 .19 .84 .19 .62 C .19 .25 .66 .02 .75 -.37 D .12 1.18 1.15 D .49 1.18 1.15 J .58 .06 .58 .06 / a wave that hangs from a small hook and goes below the line, with two dots above
 10ACB / G M .64 1.39 L .45 1.40 C .55 1.04 .84 .43 .84 .26 C .84 .10 .68 .06 .47 .06 C .23 .06 .10 .15 .10 .37 C .10 .53 .15 .63 .28 .73 / a tall stroke that swings round into an open bowl at the left
@@ -23,9 +23,9 @@ FORMS, NOTES = table("""
 10ACD / G M .20 .97 L 1.20 .06 C 1.16 .38 1.03 .63 1.07 1.00 M .48 .66 C .48 .23 .37 .06 .24 .06 (n C .16 .06 .11 .06 .07 .16 ) J .24 .06 1.20 .06 / like Latin N with a curved leg at the left
 10ACE / G N M .19 .67 C .42 .67 .56 .76 .56 .93 C .56 1.07 .48 1.14 .37 1.14 C .16 1.14 .09 .93 .09 .70 C .09 .22 .32 -.21 .61 -.21 C .74 -.21 .79 -.11 .79 -.00 C .79 .13 .71 .20 .61 .20 C .45 .20 .32 .10 .25 .02 J .77 .06 .77 .06 / a tall curve with a ring at its top and a second ring at its foot
 10ACF / G N M .11 .30 C .16 .53 .19 .71 .40 .71 C .61 .71 .77 .47 .77 .28 C .77 .10 .69 .06 .53 .06 L .08 .06 J .61 .06 .61 .06 / like Latin D without its stem: a hook over a short bar
-10AD0 / G N M 1.65 .19 C 1.48 .19 1.43 .27 1.43 .34 C 1.43 .46 1.51 .49 1.60 .49 C 1.77 .49 1.90 .17 2.02 -.23 R 2.05 -.31 .05 L .08 -.31 J 1.92 .06 1.92 .06 / a small hook that runs down to a long bar below the line
-10AD1 / G N M 1.65 .19 C 1.48 .19 1.43 .27 1.43 .34 C 1.43 .46 1.51 .49 1.60 .49 C 1.77 .49 1.90 .17 2.02 -.23 R 2.05 -.31 .05 L .08 -.31 D 1.28 .87 1.15 J 1.92 .06 1.92 .06 / a small hook that runs down to a long bar below the line, with a dot above
-10AD2 / G N M 1.65 .19 C 1.48 .19 1.43 .27 1.43 .34 C 1.43 .46 1.51 .48 1.60 .48 C 1.77 .48 1.90 .17 2.02 -.23 R 2.05 -.31 .05 L .08 -.31 D 1.18 .88 1.15 D 1.56 .88 1.15 J 1.92 .06 1.92 .06 / a small hook that runs down to a long bar below the line, with two dots above
+10AD0 / G N M 1.60-1 .19 C 1.48 .19 1.43 .27 1.43 .34 C 1.43 .46 1.51 .49 1.60 .49 C 1.77 .49 1.90 .17 2.02 -.23 R 2.05 -.31 .05 L .08 -.31 J 1.92 .06 1.92 .06 / a small hook that runs down to a long bar below the line
+10AD1 / G N M 1.60-1 .19 C 1.48 .19 1.43 .27 1.43 .34 C 1.43 .46 1.51 .49 1.60 .49 C 1.77 .49 1.90 .17 2.02 -.23 R 2.05 -.31 .05 L .08 -.31 D 1.28 .87 1.15 J 1.92 .06 1.92 .06 / a small hook that runs down to a long bar below the line, with a dot above
+10AD2 / G N M 1.60-1 .19 C 1.48 .19 1.43 .27 1.43 .34 C 1.43 .46 1.51 .48 1.60 .48 C 1.77 .48 1.90 .17 2.02 -.23 R 2.05 -.31 .05 L .08 -.31 D 1.18 .88 1.15 D 1.56 .88 1.15 J 1.92 .06 1.92 .06 / a small hook that runs down to a long bar below the line, with two dots above
 10AD3 / G M 1.48 .06 C 1.24 .36 1.16 1.15 .69 1.15 C .48 1.15 .40 .98 .40 .81 C .40 .40 .77 .16 1.19 .06 M 1.48 .06 (n L .08 .06 ) (l L .45 .06 ) J .45 .06 1.48 .06 / a tall slanting loop on a bar
 10AD4 / G M 1.36 1.12 L 1.16 1.13 R 1.53 .06 .1 (n L .08 .06 ) (l L 1.06 .06 ) J 1.06 .06 1.53 .06 / a slanting stroke with a long bar to the left at its foot
 10AD5 / G M .89 1.12 L .71 1.13 L 1.07 .06 M 1.35 1.12 L 1.18 1.13 R 1.52 .06 .1 (n L .08 .06 ) (l L .58 .06 ) J .58 .06 1.52 .06 / two slanting strokes on a long bar
@@ -33,7 +33,7 @@ FORMS, NOTES = table("""
 10AD7 / G M .40 .55 C .33 .63 .09 .69 .09 .47 C .09 .18 .44 .06 .44 -.18 C .44 -.32 .35 -.32 .23 -.30 J .25 .06 .38 .06 / a wave that hangs from a small hook and goes a little below the line
 10AD8 / G M 1.85 .06 C 1.75 .34 1.57 .69 1.30 .69 C 1.15 .69 1.07 .58 1.07 .45 C 1.07 .23 1.32 .10 1.70 .06 M 2.40 .06 C 2.30 .31 2.17 .55 1.98 .55 C 1.85 .55 1.75 .47 1.69 .37 M 2.40 .06 (n L .06 .06 ) (l L 1.00 .06 ) J 1.00 .06 2.40 .06 / two slanting loops side by side on a long bar
 10AD9 / G M 1.12 .77 C 1.02 .85 .85 .85 .85 .74 C .85 .53 1.25 .34 1.68 .06 (i L 1.86 -.02 ) M 1.68 .06 (n L .06 .06 ) (l L .81 .06 ) J .81 .06 1.68 .06 / a slanting stroke with a hook at its top, that comes down to the right on a long bar
-10ADA / G M 1.12 .77 C 1.02 .85 .85 .85 .85 .74 C .85 .53 1.25 .34 1.68 .06 (i L 1.86 -.02 ) M 1.68 .06 (n L .06 .06 ) (l L .81 .06 ) D .64 1.17 1.15 D 1.01 1.17 1.15 J .81 .06 1.68 .06 / a slanting stroke with a hook at its top, that comes down to the right on a long bar, with two dots above
+10ADA / G M 1.12 .77 C 1.02 .85 .85 .85 .85 .74 C .85 .53 1.25 .34 1.68 .06 (i L 1.86 -.02 ) M 1.68 .06 (n L .06 .06 ) (l L .81 .06 ) D .63-.8 1.17 1.15 D 1.02+.8 1.17 1.15 J .81 .06 1.68 .06 / a slanting stroke with a hook at its top, that comes down to the right on a long bar, with two dots above
 10ADB / G M 1.76 .06 C 1.65 .37 1.50 .69 1.26 .69 C 1.12 .69 1.06 .59 1.06 .47 C 1.06 .23 1.32 .10 1.57 .06 M 1.76 .06 (n L .06 .06 ) (l L .97 .06 ) J .97 .06 1.76 .06 / a slanting loop on a long bar
 10ADC / G M 1.76 .06 C 1.65 .37 1.50 .69 1.26 .69 C 1.12 .69 1.06 .59 1.06 .47 C 1.06 .23 1.32 .10 1.57 .06 M 1.76 .06 (n L .06 .06 ) (l L .97 .06 ) D 1.16 1.05 1.15 J .97 .06 1.76 .06 / a slanting loop on a long bar, with a dot above
 10ADD / G N M .21 .06 C .07 .02 .03 -.43 .53 -.43 C .80 -.43 .95 -.26 .95 .02 C .95 .34 .85 .63 .33 .90 C .55 .63 .88 .53 1.40 .53 M 1.43 .97 C 1.38 .63 1.43 .42 1.51 .30 (i C 1.60 .20 1.68 .15 1.71 -.02 ) (r C 1.59 .15 1.65 .06 1.75 .06 ) J 1.73 .06 1.73 .06 / a sagging bar with a bent stroke at its right, and a big hook below the line at its left
@@ -50,8 +50,8 @@ FORMS, NOTES = table("""
 10AEE / G M 1.56 .06 C 1.45 .37 1.30 .69 1.05 .69 C .93 .69 .85 .59 .85 .47 C .85 .23 1.12 .10 1.38 .06 M 1.56 .06 (n L .07 .06 ) (l L .78 .06 ) J .78 .06 1.56 .06 / the number twenty: a slanting loop on a bar
 10AEF / G N M .05 .80 C .23 .39 .28 -.03 .28 -.58 M .09 .73 C .28 .53 .44 .54 .60 .54 C .80 .54 .93 .63 1.06 .80 M .96 .63 C 1.07 .45 1.07 .39 1.07 .34 C 1.07 .12 .95 .06 .78 .06 C .53 .06 .33 .23 .21 .47 J .88 .06 .88 .06 / the number one hundred: a closed bowl under a sagging bar, on a long leg that goes below the line
 10AF0 / G D .94 .62 1.15 M .94 1.61 L .94 1.12 M .80 .94 C .88 1.09 1.00 1.09 1.07 .94 M .94 -.34 L .94 .12 M .80 .30 C .88 .15 1.00 .15 1.07 .30 M .01 .62 L .47 .62 M .64 .77 C .50 .69 .50 .55 .64 .47 M 1.86 .62 L 1.40 .62 M 1.24 .77 C 1.38 .69 1.38 .55 1.24 .47 / a star: a dot with four arms, each ending in a small bracket round the dot
-10AF1 / G D .76 .54 1.2 M .60 .90 C .50 1.36 1.02 1.36 .93 .90 M .60 .18 C .50 -.26 1.02 -.26 .93 .18 M .42 .71 C .00 .82 .00 .26 .42 .37 M 1.10 .71 C 1.52 .82 1.52 .26 1.10 .37 / a flower: a dot with four petals like horseshoes
-10AF2 / G O .45 .47 .36 .45 O 1.38 .47 .40 .45 D .45 .47 .9 D 1.39 .47 .9 / two rings that touch, each with a dot inside
+10AF1 / G W .5 D .76 .54 1.2-2 M .60 .90 C .50 1.36 1.02 1.36 .93 .90 M .60 .18 C .50 -.26 1.02 -.26 .93 .18 M .42 .71 C .00 .82 .00 .26 .42 .37 M 1.10 .71 C 1.52 .82 1.52 .26 1.10 .37 / a flower: a dot with four petals like horseshoes
+10AF2 / G O .45 .47 .43 .45 O 1.35 .47 .43 .45 D .45 .47 .9 D 1.35 .47 .9 / two rings that touch, each with a dot inside
 10AF3 / G O .50 .49 .41 .45 D .50 .49 1.15 / a ring with a dot inside
 10AF4 / G D .17 .53 1.2 / a dot at middle height
 10AF5 / G D .16 .77 1.2 D .16 .12 1.2 / two dots, one over the other

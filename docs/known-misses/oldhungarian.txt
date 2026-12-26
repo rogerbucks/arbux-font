@@ -1,2 +1,0 @@
-# Old Hungarian: checks not passed yet. check | most misses allowed | reason
-description | 200 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-alphabets.md. Light 50: 𐲀 𐲁 𐲂 𐲃 𐲄 𐲅 𐲆 𐲇 𐲈 𐲉 𐲊 𐲋 and more; Regular 50: 𐲀 𐲁 𐲂 𐲃 𐲄 𐲅 𐲆 𐲇 𐲈 𐲉 𐲊 𐲋 and more; Regular tiny text 50: 𐲀 𐲁 𐲂 𐲃 𐲄 𐲅 𐲆 𐲇 𐲈 𐲉 𐲊 𐲋 and more; ExtraBold 50: 𐲀 𐲁 𐲂 𐲃 𐲄 𐲅 𐲆 𐲇 𐲈 𐲉 𐲊 𐲋 and more

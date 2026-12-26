@@ -31,9 +31,9 @@ FORMS, NOTES = table("""
 10295 / G M .06 .00 L .06 .94 L .28 .94 C .48 .94 .58 .85 .58 .70 C .58 .53 .46 .45 .28 .45 L .06 .45 / like Latin P
 10296 / G M .41 .97 C .15 .85 .07 .76 .07 .67 C .07 .52 .35 .48 .35 .33 C .35 .22 .25 .12 .03 .03 / like Latin S
 10297 / G M .00 .95 L .75 .95 M .38 .95 L .38 .00 / like Latin T
-10298 / G W .8 M .03 .97 L .28 .68 L .50 .95 L .73 .68 L .97 .97 M .50 .67 L .50 .00 / a zigzag like Latin W standing on a stem
+10298 / G W .8 M .03 .97 L .28 .68 L .50 .95 L .73 .68 L .97 .97 M .50 .67-2.5 L .50 .00 / a zigzag like Latin W standing on a stem
 10299 / G W .7 M .05 1.00 L .43 .06 L .80 1.00 M .31 1.00 L .55 .36 M .52 1.00 L .65 .62 / like Latin V with two short strokes inside that lean the same way as its left side
-1029A / G W .7 M .03 .97 L .28 .68 L .66 .98 M .38 .98 L .77 .68 L 1.01 .97 M .52 .67 L .52 .00 / two small angles that cross, over a stem
+1029A / G W .7 M .03 .97 L .28 .68 L .66 .98 M .38 .98 L .77 .68 L 1.01 .97 M .52 .67-3 L .52 .00 / two small angles that cross, over a stem
 1029B / G M .38 1.00 L .38 .00 M .00 .51 L .75 .51 / a cross like a plus sign
 1029C / G M .05 1.00 L .42 .06 L .79 1.00 M .42 1.00 L .42 .12 / like Latin V with an upright stroke in its middle
 """)

@@ -65,8 +65,9 @@ FORMS, NOTES = table("""
 10CFE / G W .7 M .67 .71 L .05 .06 M .06 .71 L .68 .06 M .37 .71 L .37 .06 / like a small letter X with an upright through it, the number one hundred
 10CFF / G W .5 M .67 .71 L .05 .06 M .06 .71 L .68 .06 M .37 .71 L .37 .06 M .73 .37 L .00 .37 / like a small letter X with an upright and a level bar through it, the number one thousand
 """)
-ABOUT = "Old Hungarian runs from right to left. The strokes are straight and the bars slope down to the left, as they were cut into wood. Capitals and small letters have the same shape; the small ones are smaller. Six signs are numbers.\nIn the published font the capitals drop below the line. In Arbux they stand on it, like Latin capitals, so both are allowed here."
+ABOUT = "Old Hungarian runs from right to left. The strokes are straight and the bars slope down to the left, as they were cut into wood. Capitals and small letters have the same shape; the small ones are smaller. Six signs are numbers.\nIn the published font the capitals drop below the line. The Unicode code chart stands them on the line, beside the small letters, and so does Arbux, so both are allowed here."
 alphabet(globals(), FORMS, words=NOTES, small={u: u + 0x40 for u in FORMS if u < 0x10CFA}, bold=0.85, ease=0.6, depth=0.35, pairs=lambda a, b: False)
+STANDS = range(0x10C80, 0x10CB3)                            # the capitals: on the line in the Unicode chart, below it in the published font (see ABOUT)
 METRICS = (1010, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
