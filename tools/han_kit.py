@@ -197,4 +197,4 @@ def sets():
 def checks(n, chars, words):
     """The settings of tools/qa_script.py for font n: `words` are lines of real text in these characters."""
     return dict(code="Hani", ocr="chi_sim" if n == 1 else None, letters=list(chars), wanted=sets()[str(n)], ref="口", joined=False, marks=[], rivals=rivals(chars), room=(-260, 1010), words="tesseract:chi_sim" if n == 1 else words,
-                trusted=["npm/noto-sans-cjk-sc", "npm/noto-sans-cjk-jp", "npm/wqy-microhei"], pointed=words, strokes=True)
+                trusted=["npm/noto-sans-cjk-sc", "npm/noto-sans-cjk-jp", "npm/wqy-microhei"], pointed=words, strokes=True, charts=n > 5)

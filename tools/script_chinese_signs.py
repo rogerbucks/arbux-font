@@ -56,6 +56,7 @@ h 54 4,0 4,100; 4,58 c10,24 50,22 50,56 L 50,100
 i 12 6,32 6,100; d 6,6
 k 50 4,0 4,100; 46,32 4,72; 20,58 50,100
 l 14 4,0 4,86 q4,100 16,100
+ℓ 42 2,74 c24,62 38,34 38,16 c38,-5 16,-5 16,24 L 16,78 q16,106 40,88
 m 82 4,32 4,100; 4,54 c10,24 41,22 41,54 L 41,100; 41,54 c47,24 78,22 78,54 L 78,100
 n 54 4,32 4,100; 4,56 c10,24 50,22 50,56 L 50,100
 o 56 28,31 c62,31 62,100 28,100 c-6,100 -6,31 28,31 z
@@ -165,6 +166,8 @@ def sign(u):
         return [s for i, x in enumerate(t) for s in han(x, (3 + 48 * (i % 2), 3 + 48 * (i // 2), 49 + 48 * (i % 2), 49 + 48 * (i // 2)))], f"{t}, two above two"
     if len(t) == 2 and ord(t[0]) > 0x3000:
         return han(t[0], (1, 4, 50, 96)) + han(t[1], (50, 4, 99, 96)), f"{t[0]} and {t[1]} side by side, narrow"
+    if 0x3395 <= u <= 0x3398:                                # the litre has a letter of its own in these signs
+        t = t.replace("l", "ℓ")
     up = t[-1] if t[-1] in "23" and u != 0x3377 or u in (0x3378, 0x3379) else ""
     return latin(t[:-1] if up else t, cap, up), f"the letters {t[:-1] if up else t} side by side" + (f" and a small raised {up}" if up else "")
 

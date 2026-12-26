@@ -42,9 +42,9 @@ SAME.update({chr(u): unicodedata.normalize("NFD", chr(u)) for u in range(0x2F800
 LEFT = {"⿰示": "⿰礻", "⿰食": "⿰飠"}                      # the list writes some left-hand forms as the full character
 
 # Parts that split around another one, named by the parts they really stand in
-SPLIT = [("⿸攸(.)", "⿲亻丨⿱夂\\1"), ("⿸𭤨(.)", "⿰方⿱𠂉\\1"), ("⿸䧹(.)", "⿸广⿱⿰亻隹\\1"), ("⿸雁(.)", "⿸厂⿱⿰亻隹\\1"), ("⿸厌(.)", "⿸厂⿱犬\\1"), ("⿴衣(.)", "⿳亠\\1𧘇"),
+SPLIT = [("(?<=.)⿼コ一", "彐"), ("⿸攸(.)", "⿲亻丨⿱夂\\1"), ("⿸𭤨(.)", "⿰方⿱𠂉\\1"), ("⿸䧹(.)", "⿸广⿱⿰亻隹\\1"), ("⿸雁(.)", "⿸厂⿱⿰亻隹\\1"), ("⿸厌(.)", "⿸厂⿱犬\\1"), ("⿴衣(.)", "⿳亠\\1𧘇"),
          ("⿴辡(.)", "⿲辛\\1辛"), ("⿴行(.)", "⿲彳\\1亍"), ("⿹頃(.)", "⿰⿱匕\\1頁"), ("⿹顷(.)", "⿰⿱匕\\1页"),
-         ("⿱鹿(.)$", "⿸鹿\\1"), ("⿰光(.)", "⿺光\\1"), ("⿰瓜(.)", "⿺瓜\\1")]
+         ("⿱鹿(.)$", "⿸鹿\\1"), ("⿰光(.)", "⿺光\\1"), ("⿰瓜(.)", "⿺瓜\\1"), ("⿰鼠(.)", "⿺鼠\\1"), ("⿰麦(.)", "⿺麦\\1"), ("⿰麥(.)", "⿺麥\\1"), ("⿺⿱甶儿(.)", "⿺鬼\\1")]
 
 
 @lru_cache(None)
@@ -355,7 +355,7 @@ def place(c):
 
 def everything(chars):
     from multiprocessing import get_context
-    with get_context("fork").Pool() as pool:
+    with get_context("fork").Pool(maxtasksperchild=25) as pool:
         return pool.map(place, sorted(chars), chunksize=20)
 
 

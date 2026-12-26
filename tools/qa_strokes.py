@@ -5,9 +5,10 @@ for nearly every character. So the middle of every stroke is compared with the p
 don't have, and a stroke of theirs that we lack. A character is named when a stretch of LONG or more has nothing within FAR, in every published font that has
 the character. The published fonts are held against each other in the same way, and ours may have no more than the middle one of them.
 
-    python3 tools/qa_strokes.py chinese_14          # the same against Unicode's charts, for the rare characters that hardly any font has
+Hardly any font has the rare characters (charts=True in the QA). They are compared with Unicode's own charts, which tools/han_charts.py reads, and the yardstick is how
+often two national forms of one character in the chart differ.
 
-That one is run by hand, because it needs the charts that tools/han_charts.py reads. Its results are in docs/overseas/japanese-chinese.md.
+    python3 tools/qa_strokes.py chinese_14          # the same check with every character it names
 """
 import glob, os, sys
 import numpy as np
@@ -43,6 +44,8 @@ def _job(c):
 
 
 def check(cfg, path):
+    if cfg.get("charts"):
+        return against_charts(cfg, path)
     from multiprocessing import get_context
     global _faces
     _faces = [qa.Face(path, 400, 16)] + [qa.Face(f) for f in cfg["trusted"]]
@@ -62,27 +65,26 @@ def _chart_job(c):
     return c, min((pair(ours, f, 100 / N) for f in forms), default=None) if ours is not None else None, pair(forms[0], forms[1], step) if len(forms) > 1 else None
 
 
-def against_charts(script):
-    """[(character, how much of it differs from every form in Unicode's chart)], the worst first."""
+def against_charts(cfg, path, names=150):
+    """The same against the national forms in Unicode's charts. A character passes when it is like one of them."""
     from multiprocessing import get_context
     global _faces, _forms
-    cfg = qa.config(script); path = qa.bs.font_path(script); _faces, _forms, want = [qa.Face(path, 400, 16)], {}, set(cfg["letters"])
+    _faces, _forms, want = [qa.Face(path, 400, 16)], {}, {ord(c) for c in cfg["letters"]}
     for f in sorted(glob.glob(f"{qa.bs.bv.ROOT}/build/charts/*_middle.npz")):
-        z = np.load(f); code = z["code"].tolist()
-        if not want & set(map(chr, (code[0], code[-1], *code))):
-            continue
-        q, at = z["q"], z["at"]
-        for i, u in enumerate(code):
-            if chr(u) in want:
-                _forms.setdefault(chr(u), []).append(q[at[i]:at[i + 1], :2].astype(float))
+        z = np.load(f); code = z["code"]; mine = [i for i, u in enumerate(code.tolist()) if u in want]
+        if mine:
+            q, at = z["q"], z["at"]
+            for i in mine:
+                _forms.setdefault(chr(code[i]), []).append(q[at[i]:at[i + 1], :2].astype(float))
     with get_context("fork").Pool() as pool:
         R = pool.map(_chart_job, cfg["letters"], chunksize=40)
-    ours = sorted(((c, v) for c, v, _ in R if v is not None), key=lambda x: -x[1]); two = [v for _, _, v in R if v is not None]; bad = sum(v >= LONG for _, v in ours)
-    print(f"{script}: {len(ours)} of {len(cfg['letters'])} characters compared with Unicode's chart: {bad} differ ({1000 * bad / max(1, len(ours)):.0f} in 1,000)")
-    print(f"  two national forms in the chart against each other: {sum(v >= LONG for v in two)} of {len(two)} differ")
-    print("  " + " ".join(f"{c}{v:.0f}" for c, v in ours[:300] if v >= LONG))
-    return ours
+    ours = sorted(((c, v) for c, v, _ in R if v is not None and v >= LONG), key=lambda x: -x[1]); two = [v for _, _, v in R if v is not None]; seen = sum(v is not None for _, v, _ in R); far = sum(v >= LONG for v in two)
+    if seen < len(cfg["letters"]):
+        print(f"{len(cfg['letters']) - seen} characters have no chart here: run python3 tools/han_charts.py first"); return ours, True
+    print(f"400 {seen} characters compared with Unicode's charts, stroke by stroke: {len(ours)} differ\n  " + " ".join(f"{c}{v:.0f}" for c, v in ours[:names]))
+    print(f"  two national forms in the chart against each other: {far} of {len(two)}")
+    return ours, bool(len(ours) / seen > far / max(1, len(two)))
 
 
 if __name__ == "__main__":
-    against_charts(sys.argv[1])
+    against_charts(qa.config(sys.argv[1]), qa.bs.font_path(sys.argv[1]), 9999)

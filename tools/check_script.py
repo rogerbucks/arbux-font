@@ -55,7 +55,7 @@ def facts(check, out):
     some = lambda cs: " ".join(list(dict.fromkeys(cs))[:12]) + (" and more" if len(set(cs)) > 12 else ""); say = []
     if check == "description":
         if "stroke by stroke" in out:
-            r = re.search(r"differ\n  (.*)\n  published fonts against each other: (.*)", out); say.append(f"strokes missing or out of place: {some(re.findall(r'([^ 0-9])[0-9]+', r[1]))} (published fonts: {r[2]})")
+            r = re.search(r"differ\n  (.*)\n  (published fonts|two national forms).* against each other: (.*)", out); say.append(f"strokes missing or out of place: {some(re.findall(r'([^ 0-9])[0-9]+', r[1]))} ({r[2]}: {r[3]})")
         for w, name in (("200", "Light"), ("400", "Regular"), ("800", "ExtraBold")):
             for i, part in enumerate(re.findall(rf"^{w} .*?: (\d+) differ\n((?:  U[+].*\n)*)", out, re.M)):
                 say.append(f"{name}{' tiny text' if i else ''} {part[0]}: {some([chr(int(u, 16)) for u in re.findall(r'^  U[+]([0-9A-F]+)', part[1], re.M)])}")

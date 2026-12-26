@@ -1,6 +1,7 @@
 """Reads the Chinese charts of Unicode, so that tools/han_fit.py can measure where the parts of a rare character stand.
 
-    python3 tools/han_charts.py            # fetches the charts of all blocks from extension B on into build/charts/ and writes one .npz for each
+    python3 tools/han_charts.py                 # fetches the charts of all blocks from extension B on into build/charts/ and writes two .npz for each
+    python3 tools/han_charts.py chinese_14      # only what the checks of that script need, as GitHub does. Nothing happens when the files are there
 
 Hardly any published font has these characters. The charts show each one in up to eight national forms, in book type (Song, Ming). We only measure
 them: every stroke in the font comes from our own drawings in tools/han/parts*.txt. build/ is never committed.
@@ -24,12 +25,12 @@ LABEL = re.compile(r"[A-Z][A-Z0-9]{0,5}-[0-9A-Z.]+")
 def page(job):
     """[(code, name of the source, picture)] of some pages."""
     import pypdfium2 as pdfium
-    block, first, last = job; pdf = f"{OUT}/U{block}.pdf"; doc = pdfium.PdfDocument(pdf); out = []
+    block, first, last, want = job; pdf = f"{OUT}/U{block}.pdf"; doc = pdfium.PdfDocument(pdf); out = []
     text = subprocess.run(["pdftotext", "-f", str(first), "-l", str(last), "-bbox", pdf, "-"], capture_output=True, text=True).stdout.split("<page ")[1:]
     for n, t in zip(range(first, last + 1), text):
         words = [(float(a), float(b), float(c), float(d), w) for a, b, c, d, w in re.findall(r'xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)<', t)]
         codes = [(x0, y0, int(w, 16)) for x0, y0, x1, y1, w in words if y0 > 60 and y1 - y0 > 9 and re.fullmatch("[23][0-9A-F]{4}", w) and int(block, 16) <= int(w, 16) <= BLOCKS[block]]
-        if not codes:
+        if not codes or want and not want & {c for _, _, c in codes}:
             continue
         left = sorted({round(x) for x, _, _ in codes}); im = doc[n - 1].render(scale=SCALE, grayscale=True).to_numpy().squeeze()
         for x0, y0, x1, y1, w in sorted(words, key=lambda v: (round(v[1]), v[0])):
@@ -37,22 +38,35 @@ def page(job):
                 continue
             mid = (x0 + x1) / 2; col = max((x for x in left if x < mid), default=None)
             above = [(y, c) for x, y, c in codes if col is not None and abs(x - col) < 2 and y < y0]
-            if above:
+            if above and (not want or max(above)[1] in want):
                 a, b = round((mid - 12) * SCALE), round((y0 - 25.8) * SCALE); g = im[b:b + HIGH, a:a + WIDE]
                 if g.shape == (HIGH, WIDE):
                     out.append((max(above)[1], w.split("-")[0], 255 - g))
     return out
 
 
-def main():
-    os.makedirs(OUT, exist_ok=True)
+def forms(chars):
+    """{character: [picture of each of its forms, 0 to 255, moved to the middle of the square]}, for the look-alike check in tools/qa_script.py."""
+    out = {}
     for b, end in BLOCKS.items():
+        if any(int(b, 16) <= ord(c) <= end for c in chars) and os.path.exists(f"{OUT}/{b}.npz"):
+            z = np.load(f"{OUT}/{b}.npz"); code, form, mid = z["code"], z["form"], z["mid"]
+            for i in np.flatnonzero(np.isin(code, [ord(c) for c in chars])):
+                dx, dy = np.round(mid[i] - (WIDE / 2, HIGH / 2)).astype(int); out.setdefault(chr(code[i]), []).append(np.roll(form[i], (-dy, -dx), (0, 1)))
+    return out
+
+
+def main(script=None):
+    os.makedirs(OUT, exist_ok=True); want = {ord(c) for c in __import__(f"script_{script}").CHARS} if script else set()
+    for b, end in BLOCKS.items():
+        if script and (os.path.exists(f"{OUT}/{b}_middle.npz") or not any(int(b, 16) <= u <= end for u in want)):
+            continue
         pdf = f"{OUT}/U{b}.pdf"
         if not os.path.exists(pdf):
             urllib.request.urlretrieve(URL.format(b), pdf)
         n = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", pdf], capture_output=True, text=True).stdout)[1])
         with get_context("spawn").Pool() as pool:
-            got = [g for r in pool.map(page, [(b, i, min(i + 7, n)) for i in range(1, n + 1, 8)], chunksize=1) for g in r]
+            got = [g for r in pool.map(page, [(b, i, min(i + 7, n), want) for i in range(1, n + 1, 8)], chunksize=1) for g in r]
         seen, keep = {}, []
         for g in got:
             seen[g[0]] = seen.get(g[0], 0) + 1
@@ -73,4 +87,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:2])

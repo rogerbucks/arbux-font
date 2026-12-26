@@ -105,6 +105,8 @@ def needs(script):
         apt.update({"aspell", f"aspell-{w[7:]}"})
     elif "/hunspell/" in w:
         apt.add("hunspell-" + os.path.basename(w).split(".")[0].split("_")[0])
+    if cfg.get("charts"):                                  # pdftotext
+        apt.add("poppler-utils")
     return apt, npm, noto
 
 
@@ -136,6 +138,9 @@ def main(scripts):
                 r.result()
             except Exception as e:                          # the check that needs it says so
                 print(f"could not fetch {n}: {type(e).__name__} {str(e)[:120]}", file=sys.stderr)
+    for s in scripts:                                       # rare Chinese is compared with Unicode's own charts
+        if qa.config(s).get("charts"):
+            subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "han_charts.py"), s])
     gone = sorted({os.path.basename(p) for s in scripts for p in (lambda c: c.get("every_trusted", c["trusted"]))(qa.config(s)) if not os.path.exists(p)})
     print("fetched: " + ("everything" if not gone else "all but " + ", ".join(gone)))
     return bool(gone)

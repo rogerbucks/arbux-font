@@ -53,4 +53,6 @@ unicodedata2==18.0.0
 urllib3==2.8.1
 vharfbuzz==0.3.1
 zopfli==0.4.3
+scikit-image==0.26.0
+pypdfium2==5.15.2
 ruff==0.17.8
