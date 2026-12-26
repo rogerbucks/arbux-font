@@ -48,6 +48,7 @@ WHERE = {
 }
 ELSEWHERE = "Not sorted yet"
 CLOSER = {"burmese": "South-east Asia", "khmer": "South-east Asia", "tibetan": "East Asia"}      # their modules only say "Asia"
+DOWN = {"mongolian", "phagspa"}      # written from top to bottom, in lines from left to right
 PLACE = {s: (r, *v) for r, d in WHERE.items() for s, v in d.items()}
 
 
@@ -92,7 +93,7 @@ def checks(script, r):
             ["Shapes match trusted fonts", *look(no(3), "Passed", "Not passed" if fail(3) else "Passed, with a remark")],
             ["Real text joins and stacks", *look(no(4), "Passed", "Not passed" if fail(4) else "Passed, with a remark")],
             ["Matches its description", *(["wait", "No description written yet"] if not os.path.exists(f"{bs.bv.ROOT}/docs/scripts/{script}.txt") else
-                                          look(re.search(r"not all match|differ from the description", said, re.I), "Passed", "Some forms differ"))],
+                                          look(re.search(r"not all match|differ\b[^.]*from the description", said, re.I), "Passed", "Some forms differ"))],
             ["Clean when zoomed in", *(["wait", "Small dents, to be redrawn"] if f"script_{script}" in bs.FLAT_BENDS else ["ok", "Passed"])],
             ["Native readers approve", "wait", "Waiting for readers"]]
 
@@ -109,7 +110,7 @@ def described(script):
     return out
 
 
-def picture(path, word, rtl):
+def picture(path, word, rtl, down=False):
     """The word as an SVG path, so that the list of scripts needs no fonts. None if the font can't show all of it."""
     font = hb.Font(hb.Face(hb.Blob.from_file_path(path))); font.set_variations({"wght": WEIGHT, "opsz": 72})
     buf = hb.Buffer(); buf.add_str(word); buf.guess_segment_properties()
@@ -124,6 +125,8 @@ def picture(path, word, rtl):
     pen.set_quadratic_to_func(lambda a, b, e, f, _: to("Q", a, b, e, f)); pen.set_cubic_to_func(lambda a, b, e, f, g, h, _: to("C", a, b, e, f, g, h)); pen.set_close_path_func(lambda _: d.append("Z"))
     for g, pos in zip(buf.glyph_infos, buf.glyph_positions):
         font.draw_glyph(g.codepoint, pen); x += pos.x_advance
+    if down:                                                # a quarter turn to the right: the font holds these letters on their side
+        turn = lambda m: f"{-int(m[2])} {m[1]}"; d = [re.sub(r"(-?\d+) (-?\d+)", turn, c) for c in d]; box = [(-y, x) for x, y in box]
     xs, ys = zip(*box); return [f"{min(xs)} {min(ys)} {max(xs) - min(xs)} {max(ys) - min(ys)}", "".join(d)]
 
 
@@ -178,12 +181,12 @@ def one(job):
     s, path, name, r, links = job; region, _, word = place(s); rtl = s in bs.RTL
     if region not in WHERE:
         print(f"Note: {s} is listed under '{region}', which is not in WHERE")
-    code, d = data(s, path, r); pic = picture(path, word, rtl) if word else None
+    code, d = data(s, path, r); pic = picture(path, word, rtl, s in DOWN) if word else None
     if word and not pic:
         print(f"Note: the font can't show the word for {s}")
     if not pic:
-        word = "".join(qa.config(s)["letters"][:4]); pic = picture(path, word, rtl)
-    d["word"] = word; d["font"] = woff2(path); json.dump(d, open(f"{OUT}/scripts/{s}.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+        word = "".join(qa.config(s)["letters"][:4]); pic = picture(path, word, rtl, s in DOWN)
+    d["word"] = word; d.update({"down": True} if s in DOWN else {}); d["font"] = woff2(path); json.dump(d, open(f"{OUT}/scripts/{s}.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
     test = links.get(s) or (f"{links['small']}#{s}" if s in links.get("on small", ()) else "")
     return code, dict(key=s, name=name, region=region, about=about(s), count=int(re.match(r"[\d,]+", r["count"])[0].replace(",", "")), box=pic[0], path=pic[1], look=[c[0] for c in d["checks"] if c[1] == "look"], test=test)
 

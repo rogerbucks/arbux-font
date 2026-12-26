@@ -52,6 +52,10 @@ ul{padding-inline-start:20px;max-width:75ch}li+li{margin-top:6px}ol.checks li+li
 #info{position:fixed;inset:auto 0 57px;z-index:1;background:var(--panel);border-top:1px solid var(--line);padding-block:12px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
 #info .big{font-size:76px;line-height:1.5;min-width:90px;text-align:center}#info .words{flex:1 1 200px}#info b{font-weight:650}
 #wait{padding-block:32px}
+/* scripts written from top to bottom */
+.down #hero,.down #box,.down .sizes p,.down .weights p,.down .pairs span,.down .grid button,.down #info .big{writing-mode:vertical-lr}
+.down #hero{font-size:clamp(56px,10vw,104px);overflow:visible}.down #box{height:380px;field-sizing:fixed;margin:12px 0 8px}.down .sizes p,.down .weights p{height:240px;overflow-x:auto;overflow-y:hidden;white-space:normal}.down .weights p{font-size:30px;padding-block:8px}
+.down #info .big{font-size:52px;min-width:0}
 </style></head><body>
 <div id="home">
 <header id="top" class="wide"><div><h1>Arbux script gallery</h1><p class="soft" id="sum"></p></div><input id="find" type="search" placeholder="Find a script, language or place" aria-label="Find a script, language or place"></header>
@@ -137,7 +141,7 @@ const open=async k=>{
   $('wait').hidden=false;$('wait').textContent=`Loading the ${c.name} letters…`;
   let got;try{got=await get(k)}catch{if(mine===turn)$('wait').innerHTML='The letters did not load. Check the connection, then <button class="quiet" id="again">Try again</button>',$('again').onclick=()=>open(k);return}
   if(mine!==turn)return;
-  d=got;block=0;shown=STEP;lang=0;$('one').style.setProperty('--f',`"S-${k}"`);$('hero').textContent=d.word;$('hero').dir=d.dir;$('hero').lang=d.lang;fit();
+  d=got;$('one').classList.toggle('down',!!d.down);block=0;shown=STEP;lang=0;$('one').style.setProperty('--f',`"S-${k}"`);$('hero').textContent=d.word;$('hero').dir=d.dir;$('hero').lang=d.lang;fit();
   $('wait').hidden=true;$('body').hidden=false;
   $('said').textContent=d.real?'“All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.” Type over it to try your own.':'These are test letters, not all real words, so judge the shapes and not the meaning. Type over them to try your own.';
   drawText();drawGrid();
