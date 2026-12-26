@@ -17,10 +17,15 @@ class Made:
 
     def put(self, name, advance, base=None, turn=((1, 0), (0, 1)), at=(0, 0)):
         """A glyph with this name: base with its points (x, y) moved to x * turn[0] + y * turn[1] + at, or a blank."""
-        g = Glyph(); g.numberOfContours = -1 if base else 0
-        if base:
-            c = GlyphComponent(); c.glyphName = base; c.x, c.y = map(round, at); c.flags = 0x0002 | 0x1000; g.components = [c]      # the move isn't scaled
+        self.join(name, advance, [(base, turn, at)] if base else [])
+
+    def join(self, name, advance, pieces):
+        """A glyph of several (base, turn, at)."""
+        g = Glyph(); g.numberOfContours = -1 if pieces else 0; g.components = []
+        for base, turn, at in pieces:
+            c = GlyphComponent(); c.glyphName = base; c.x, c.y = map(round, at); c.flags = 0x0002 | 0x1000; g.components.append(c)      # the move isn't scaled
             if turn != ((1, 0), (0, 1)): c.transform = [list(turn[0]), list(turn[1])]
+        if not pieces: del g.components
         self.order.append(name); self.new.append(name); self.glyf.glyphs[name] = g; self.font["gvar"].variations[name] = []; self.font["hmtx"].metrics[name] = (advance, 0)
 
     def close(self):

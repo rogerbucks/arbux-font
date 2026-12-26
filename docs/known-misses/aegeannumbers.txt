@@ -1,2 +1,0 @@
-# Aegean Numbers: checks not passed yet. check | most misses allowed | reason
-signs | 7 | Listed 2026-12-26, when these checks began; more in docs/overseas/ancient-signs.md. 50 of 57 nearest to their own published sign (87.7%), 57 in the first five; median likeness 0.96 LOOK
