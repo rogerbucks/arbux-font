@@ -77,6 +77,7 @@ MARKS_ = {
 }
 ABOUT = "Ahom letters stand on the line and are as tall as capitals; most start with a small hook at the upper left. Most vowel signs stand above or below the right end of the letter."
 alphabet(globals(), FORMS, words=NOTES, bold=0.66, high=0.92, depth=0.35, marks=MARKS_, pairs=lambda a, b: False)
+LETTERS, MARKS, TUCK, anchors, zone = globals()["LETTERS"], globals()["MARKS"], globals()["TUCK"], globals()["anchors"], globals()["zone"]      # made by alphabet() above
 MARKS["uni11728.u"] = (None, "bot", lambda P: draw(Mark(P), "O 0 -.24 .2 .2 M 0 -.44 L 0 -.6 C 0 -.75 .08 -.81 .21 -.81 C .29 -.81 .35 -.79 .41 -.76", 0.8))      # o and u together: the hook hangs from the ring
 FEATURES = "feature rlig {\n sub uni11728 uni11724 by uni11728.u;\n sub uni11724 uni11728 by uni11728.u;\n} rlig;\nfeature pref {\n sub uni1171E by uni1171E.pre;\n} pref;\n"
 LETTERS["uni1171E.pre"] = (None, LETTERS["uni1171E"][1]); TUCK["uni1171E.pre"] = TUCK["uni1171E"]; _z, _a = zone, anchors      # the r typed after a consonant moves before it

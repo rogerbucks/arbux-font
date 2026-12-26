@@ -95,6 +95,7 @@ MARKS_ = {
 }
 ABOUT = "Every Soyombo letter hangs from a frame: a solid triangle at the top that points down, and a long stem at the right. What tells the letters apart stands under the triangle, beside the stem. The second letter of a group stands under the first, smaller and without its triangle, on the same stem. Small signs for the end of a syllable stand at the foot of the stem."
 alphabet(globals(), FORMS, words=NOTES, bold=0.6, high=0.95, depth=0.35, marks=MARKS_, pairs=lambda a, b: False, stack=(0x11A99, [*range(0x11A5C, 0x11A84)], 0.6, {u: re.sub(r"F( -?[\d.]+)+ ", "", FORMS[u], count=1) for u in range(0x11A5C, 0x11A84)}))
+FEATURES, LETTERS, MARKS = globals()["FEATURES"], globals()["LETTERS"], globals()["MARKS"]      # made by alphabet() above
 GALLERY = ("Central Asia", None, None)
 import re
 from alphabet import Grid, K, draw, places

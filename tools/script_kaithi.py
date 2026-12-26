@@ -80,6 +80,7 @@ MARKS_ = {
 }
 ABOUT = "Kaithi letters stand on the line and are as tall as capitals, without a line along the top. Many end in an upright at the right. Vowel signs stand above, below, before or after the letter."
 alphabet(globals(), FORMS, words=NOTES, bold=0.8, high=0.95, depth=0.35, marks=MARKS_, pairs=lambda a, b: False, stack=(0x110B9, [0x110A9], 0.55, {0x110A9: "M 0 0 L .75 .62"}))
+FEATURES, LETTERS, MARKS, TUCK, anchors, zone = globals()["FEATURES"], globals()["LETTERS"], globals()["MARKS"], globals()["TUCK"], globals()["anchors"], globals()["zone"]      # made by alphabet() above
 GALLERY = ("South Asia", None, "𑂍𑂶𑂟𑂲")
 METRICS = (1410, -560)
 # Joined letters. A letter with an upright at its right loses it before another letter; r before a letter is a curl above it, and r after a letter is a slanting stroke at its foot.

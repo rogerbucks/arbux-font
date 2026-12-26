@@ -65,6 +65,7 @@ A877 / G M .06 .94 L .06 .06 M .36 .94 L .36 .06 / the double shad, which ends a
 """)
 ABOUT = "Phags-pa is written in columns from top to bottom, and the columns run from left to right. A font holds the letters turned a quarter turn to the left, as they are described here: the app turns the whole line. Neighbouring letters join along the top, and a few along the foot or in the middle."
 alphabet(globals(), FORMS, words=NOTES, bold=0.68, high=0.98, depth=0.35)
+BARE, LETTERS = globals()["BARE"], globals()["LETTERS"]      # made by alphabet() above
 GALLERY = ("East Asia", None, "ꡏꡡꡃ ꡣꡡꡙ")
 # Letters join along the top. O joins in the middle on both sides, and _LOW join the next letter in the middle or along the foot. Beside those, a neighbour loses
 # its own bar and its ink meets their bar: forms with "m" (meets) at that side. This script runs from left to right, so the first letter of a word joins at its right.

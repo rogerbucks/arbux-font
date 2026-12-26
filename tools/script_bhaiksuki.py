@@ -109,6 +109,7 @@ MARKS_ = {
 }
 ABOUT = "Bhaiksuki letters carry a solid triangle, the head, on top of a stem or half a triangle at the upper right, and are as tall as capitals. Some vowel signs change the head, others hang below. In a group of consonants the second letter stands small under the first, without its head."
 alphabet(globals(), FORMS, words=NOTES, bold=0.85, depth=0.35, marks=MARKS_, stack=(0x11C3F, [u for u in FORMS if 0x11C0E <= u <= 0x11C2E], 0.6, {**{u: __import__("re").sub(r"F (?:-?[\d.]+ ?){6}", "", FORMS[u]) for u in FORMS if 0x11C0E <= u <= 0x11C2E}, 0x11C27: "G M .50 .94 C .52 .74 .10 .78 .08 .52 C .10 .12 .78 .02 1.14 .40", 0x11C28: "G M .94 .94 C .94 .60 .76 .42 .56 .42 C .26 .42 .10 .66 .06 .94"}), pairs=lambda a, b: False)
+COMPOSED, FEATURES, LETTERS, MARKS, anchors, zone = globals()["COMPOSED"], globals()["FEATURES"], globals()["LETTERS"], globals()["MARKS"], globals()["anchors"], globals()["zone"]      # made by alphabet() above
 METRICS = (1610, -660)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))

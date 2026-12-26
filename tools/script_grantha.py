@@ -98,6 +98,7 @@ MARKS_ = {
 }
 ABOUT = "Grantha letters are as tall as capitals and many begin with a tall curl. Vowel signs stand before, after or above the letter. Consonants that meet without a vowel stand under one another."
 alphabet(globals(), FORMS, words=NOTES, bold=0.68, high=0.95, depth=0.35, marks=MARKS_, pairs=lambda a, b: False, stack=(0x1134D, [0x11315, 0x11316, 0x11317, 0x11318, 0x11319, 0x1131A, 0x1131B, 0x1131C, 0x1131D, 0x1131E, 0x1131F, 0x11320, 0x11321, 0x11322, 0x11323, 0x11324, 0x11325, 0x11326, 0x11327, 0x11328, 0x1132A, 0x1132B, 0x1132C, 0x1132D, 0x1132E, 0x11332, 0x11333, 0x11335, 0x11336, 0x11337, 0x11338, 0x11339], 0.62))
+FEATURES, LETTERS, TUCK, anchors, zone = globals()["FEATURES"], globals()["LETTERS"], globals()["TUCK"], globals()["anchors"], globals()["zone"]      # made by alphabet() above
 METRICS = (1660, -1010)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))

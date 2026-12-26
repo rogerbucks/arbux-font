@@ -77,6 +77,7 @@ MARKS_ = {
 }
 ABOUT = "Nandinagari letters have a line of their own along the top, most have a stem at the right, and they are as tall as capitals. Vowel signs stand above, below, before or after the letter."
 alphabet(globals(), FORMS, words=NOTES, bold=0.68, high=0.98, depth=0.35, marks=MARKS_, pairs=lambda a, b: False, stack=(0x119E0, list(range(0x119AE, 0x119D1)), 0.55))
+FEATURES, MARKS, anchors = globals()["FEATURES"], globals()["MARKS"], globals()["anchors"]      # made by alphabet() above
 ATTACHED = {"uni119D4", "uni119D5", "uni119D6", "uni119D7", "uni119DA", "uni119DB", "uni119E0"}      # these grow out of the letter
 MARKS["uni119C8.reph"] = (None, "top", lambda P: draw(Mark(P), "M 0 -.14 L 0 .14 C 0 .35 .1 .44 .25 .44 C .31 .44 .35 .43 .39 .42", 0.8))      # r before another consonant: a hook that rises from the line
 FEATURES += "feature rphf {\n sub uni119C8 uni119E0 by uni119C8.reph;\n} rphf;\n"

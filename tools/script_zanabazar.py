@@ -83,6 +83,7 @@ MARKS_ = {
 }
 ABOUT = "Zanabazar Square letters are made of level and upright bars and fill a square as tall as a capital. Vowel signs stand above or below the letter, and some join its right side. The second letter of a group stands under the first; here it is drawn smaller."
 alphabet(globals(), FORMS, words=NOTES, bold=0.72, high=0.95, depth=0.35, marks=MARKS_, pairs=lambda a, b: False, stack=(0x11A47, [*range(0x11A0B, 0x11A33)], 0.62))
+FEATURES, LETTERS = globals()["FEATURES"], globals()["LETTERS"]      # made by alphabet() above
 GALLERY = ("Central Asia", None, None)
 import re
 from alphabet import Grid, K, draw, places

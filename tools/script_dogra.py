@@ -73,6 +73,7 @@ MARKS_ = {
 }
 ABOUT = "Most Dogra letters stand under a short bar of their own and are as tall as capitals. Vowel signs stand above, below or beside the letter."
 alphabet(globals(), FORMS, words=NOTES, bold=0.68, high=0.98, depth=0.35, marks=MARKS_, pairs=lambda a, b: False)
+LETTERS, anchors, zone = globals()["LETTERS"], globals()["anchors"], globals()["zone"]      # made by alphabet() above
 
 # letters that join into one shape of their own: the letters as typed, and the drawing
 LIGS_ = {

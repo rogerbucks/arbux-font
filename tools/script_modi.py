@@ -91,6 +91,7 @@ MARKS_ = {
 }
 ABOUT = "Modi letters hang from a line that runs along the top of the whole word, and are as tall as capitals. Vowel signs stand above, below or after the letter."
 alphabet(globals(), FORMS, words=NOTES, bold=0.68, high=0.98, depth=0.35, marks=MARKS_, pairs=lambda a, b: False, always=tuple(u for u, t in FORMS.items() if "J " in t), stack=(0x1163F, [0x11628], 0.55, {0x11628: "G M .56 .56 L .06 .06"}))
+FEATURES, MARKS = globals()["FEATURES"], globals()["MARKS"]      # made by alphabet() above
 ATTACHED = {"uni11639", "uni1163A", "uni11628.reph"}             # these rise out of the line
 def mark_code(at, box, p):                                  # a small letter below takes the seat of the signs below
     import sys, build_script

@@ -127,6 +127,7 @@ MARKS_ = {
 }
 ABOUT = "Brahmi letters are plain lines, rings and bowls, as tall as capitals. Vowel signs are short bars that run out of the letter’s own strokes. In a group of consonants the second letter stands small under the first."
 alphabet(globals(), FORMS, words=NOTES, bold=0.85, depth=0.35, marks=MARKS_, stack=(0x11046, [*range(0x11013, 0x11038)], 0.55), pairs=lambda a, b: False)
+FEATURES, LETTERS, MARKS, anchors = globals()["FEATURES"], globals()["LETTERS"], globals()["MARKS"], globals()["anchors"]      # made by alphabet() above
 METRICS = (1310, -560)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))

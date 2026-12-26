@@ -82,6 +82,7 @@ MARKS_ = {
 INSIDE = {0x10A11: (0.48, .56), 0x10A12: (0.2, .56), 0x10A13: (0.2, .56), 0x10A15: (0.1, .56), 0x10A16: (0.3, .56), 0x10A17: (0.2, .56), 0x10A19: (0.56, .56), 0x10A1A: (0.2, .56), 0x10A1B: (0.37, .56), 0x10A1C: (0.3, .56), 0x10A1D: (0.06, .56), 0x10A1E: (0.33, .56), 0x10A1F: (0.4, .56), 0x10A20: (0.18, .56), 0x10A21: (0.6, .56), 0x10A22: (0.27, .56), 0x10A24: (0.65, .56), 0x10A25: (0.65, .56), 0x10A26: (0.17, .56), 0x10A27: (0.06, .56), 0x10A28: (0.43, .56), 0x10A29: (0.7, .56), 0x10A2A: (0.28, .56), 0x10A2B: (0.26, .56), 0x10A2C: (0.3, .56), 0x10A2D: (0.58, .56), 0x10A2E: (0.23, .56), 0x10A2F: (0.18, .56), 0x10A30: (0.4, .56), 0x10A32: (0.3, .56), 0x10A33: (0.5, .56), 0x10A34: (0.22, .56), 0x10A35: (0.2, .56), 0x10A10: (0.32, .56)}      # where the vowel i crosses each letter
 ABOUT = "Kharoshthi runs from right to left. Its letters are leaning strokes with hooks and bows and are as tall as capitals. Vowel signs are short strokes across, over or at the foot of the letter."
 alphabet(globals(), FORMS, words=NOTES, bold=0.8, high=0.95, depth=0.35, marks=MARKS_, inside=INSIDE, stack=(0x10A3F, [0x10A28, 0x10A29, 0x10A2A, 0x10A2B, 0x10A2C], 0.5), pairs=lambda a, b: False)
+LETTERS, MARKS, anchors, zone = globals()["LETTERS"], globals()["MARKS"], globals()["anchors"], globals()["zone"]      # made by alphabet() above
 
 # letters that join into one shape of their own: the letters as typed, and the drawing
 LIGS_ = {

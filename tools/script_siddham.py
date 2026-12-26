@@ -103,6 +103,7 @@ MARKS_ = {
 }
 ABOUT = "Most Siddham letters stand under a short bent bar of their own and are a little taller than capitals with their tails. Vowel signs stand above, below or beside the letter. The section marks are ornaments with thinner strokes."
 alphabet(globals(), FORMS, words=NOTES, bold=0.6, high=0.98, depth=0.35, marks=MARKS_, stack=(0x115BF, range(0x1158E, 0x115AF), 0.55), pairs=lambda a, b: False)
+LETTERS, MARKS = globals()["LETTERS"], globals()["MARKS"]      # made by alphabet() above
 from alphabet import Mark
 LOW_ = {      # these two change their shape under another letter
     0x115A8: "M .18 .06 L .18 -.32 L -.24 -.1",
