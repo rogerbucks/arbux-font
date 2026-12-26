@@ -27,7 +27,11 @@ SOURCES = {                 # name after "npm/" in a script's settings: address,
     "tolong-siki": R12A + "uni11db0tolongsiki-webfont.woff2",
     "wolof-garay": R12A + "wolofgaraysansserif-webfont.woff2",
 }
-FILES = {"NewGardiner.ttf": RAW + "nederhof/newgardiner/ada0a764a520923ed05bc4a3198b043a0010661c/fonts/NewGardiner.ttf"}       # name after "noto/"
+JURC = RAW + "harjitmoe/jurchen-fonts/19c4c73a481555078a20b2ae6a255c35f39f0283/dist/Jurchen.ttc#"               # a collection: # and the font's number
+FILES = {                   # file name of a font named by its path in a script's settings, in no system package
+    "NewGardiner.ttf": RAW + "nederhof/newgardiner/ada0a764a520923ed05bc4a3198b043a0010661c/fonts/NewGardiner.ttf",
+    "JurchenBerlin.ttf": JURC + "0", "JurchenBeijing.ttf": JURC + "1", "JurchenTianyige.ttf": JURC + "2", "JurchenToyoBunko.ttf": JURC + "3",
+}
 PACKAGED = {"wqy-microhei": ("fonts-wqy-microhei", "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc")}      # a collection: its first font
 NOTO = RAW + "notofonts/notofonts.github.io/main/fonts/{0}/hinted/ttf/{0}-Regular.ttf"                     # Noto fonts newer than the system package
 APT = {"dejavu": "fonts-dejavu", "freefont": "fonts-freefont-ttf", "noto": "fonts-noto-core", "nanum": "fonts-nanum", "tlwg": "fonts-thai-tlwg-ttf",
@@ -77,7 +81,7 @@ def needs(script):
             if n in PACKAGED:
                 apt.add(PACKAGED[n][0])
         else:
-            apt.update(package(p).split()); noto += [p] if "/noto/" in p else []
+            own = os.path.basename(p) in FILES; apt.update(() if own else package(p).split()); noto += [p] if own or "/noto/" in p else []
     if cfg.get("ocr"):
         apt.update({"tesseract-ocr", *(f"tesseract-ocr-{l.replace('_', '-')}" for l in cfg["ocr"].lower().split("+"))})
     w = cfg.get("words", "")
@@ -101,11 +105,15 @@ def main(scripts):
         n = os.path.basename(p)
         if not os.path.exists(p):
             try:
-                data = urllib.request.urlopen(FILES.get(n) or NOTO.format(n.removesuffix("-Regular.ttf")), timeout=60).read()
+                url, _, number = (FILES.get(n) or NOTO.format(n.removesuffix("-Regular.ttf"))).partition("#"); data = urllib.request.urlopen(url, timeout=60).read()
             except OSError as e:
                 print(f"could not fetch {n}: {e}", file=sys.stderr); continue
             with tempfile.NamedTemporaryFile() as t:
-                t.write(data); t.flush(); subprocess.run([*([] if os.geteuid() == 0 else ["sudo"]), "install", "-Dm644", t.name, p], check=True)
+                if number:
+                    TTFont(io.BytesIO(data), fontNumber=int(number)).save(t.name)
+                else:
+                    t.write(data); t.flush()
+                subprocess.run([*([] if os.geteuid() == 0 else ["sudo"]), "install", "-Dm644", t.name, p], check=True)
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
         for n, r in [(n, pool.submit(get, n, l)) for n, l in npm.items()]:
             try:
