@@ -166,6 +166,12 @@ def mark_code(mod, at, box, p, rtl):
         L.append(f" lookup BESIDE_{s} {{\n  lookupflag MarkAttachmentType [{' '.join(names)}];")
         L += [f"  pos mark {n} {pt(box[n][0 if rtl else 2], 0)} mark @{s}_beside;" for n in names]
         L.append(f" }} BESIDE_{s};")
+    lows = [n for n, (_, c, _) in mod.MARKS.items() if c == "low"]      # small letters below: the next one, or a sign below, goes under them
+    if lows:
+        names = lows + [n for n, (_, c, _) in mod.MARKS.items() if c == "bot"]
+        L.append(f" lookup UNDER {{\n  lookupflag UseMarkFilteringSet [{' '.join(names)}];")
+        L += [f"  pos mark {n} " + " ".join(f"{pt(0, box[n][1] - gap)} mark @{c}" for c in ("low", "bot") if c in cls) + ";" for n in lows]
+        L.append(" } UNDER;")
     return "\n".join(L + ["} mkmk;"]) + "\n"
 
 
