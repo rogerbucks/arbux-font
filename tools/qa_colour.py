@@ -1,16 +1,18 @@
 """Check Arbux Colour (build/colour, from tools/build_colour.py). Exit code 1 if any rule fails.
 
-  1 every emoji of the Unicode list, and every playing card, is drawn in colour, as one character, with and without the hidden U+FE0F
+  1 every emoji of the Unicode list, and every game tile, playing card and Chinese chess piece, is drawn in colour, as one character, with and without the hidden U+FE0F
   2 U+FE0E (text style) gives the one-colour drawing
   3 no two emoji look the same, except those that should
   4 details stay in the em box, and the web file within its size limit
+  5 the emoji list is from the same Unicode version as tools/unicode.txt, the list of all characters
 """
-import os, sys
+import os, re, sys
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
-from build_colour import OUT, ROOT, TONES, VS15, VS16, cards, wanted, web_codes
+from build_colour import OUT, ROOT, TONES, VS15, VS16, games, wanted, web_codes
+from emoji_list import version
 
-LIMIT_KB = 580           # everything in one file: 1,914 emoji, 2,030 skin-tone versions and 81 playing cards
+LIMIT_KB = 600           # everything in one file: 1,923 emoji, 2,040 skin-tone versions, 143 game tiles, 81 playing cards and 14 chess pieces
 FRANCE = "BL CP FR GF GP MF NC PM RE WF YT"
 SAME = [FRANCE.split(), ["NO", "BV", "SJ"], ["AU", "HM"], ["US", "UM"], ["IO", "DG"], ["NL", "BQ"], ["ES", "EA"], ["ID", "MC"], ["RO", "TD"]]     # flags that are, or look, the same
 FAMILY = {(0x1F46A,), (0x1F468, 0x200D, 0x1F469, 0x200D, 0x1F466)}
@@ -26,7 +28,7 @@ def main():
         return [names[i.codepoint] for i in buf.glyph_infos]
 
     seen = {}
-    for code, (_, name) in {**wanted(), **cards()}.items():
+    for code, (_, name) in {**wanted(), **games()}.items():
         spelled = [c for x in code for c in ((x, VS16) if x in FULL else (x,))]
         first = shape(code)
         for form in (code, (*code, VS16), spelled):
@@ -53,10 +55,15 @@ def main():
     lost = web_codes() - set(font.getBestCmap())
     if lost:
         bad.append(f"{len(lost)} characters of web/arbux.css are not in the font")
+    if os.path.exists(f"{ROOT}/tools/unicode.txt"):
+        with open(f"{ROOT}/tools/unicode.txt", encoding="utf-8") as f:
+            current = re.search(r"Unicode (\d+\.\d+)", f.readline())[1]
+        if current != version():
+            bad.append(f"the emoji list is from Unicode {version()}, tools/unicode.txt from {current}: run tools/emoji_list.py --update")
     kb = os.path.getsize(path[:-4] + ".woff2") / 1000
     if kb > LIMIT_KB:
         bad.append(f"web file {kb:.0f} KB (limit {LIMIT_KB})")
-    print("\n".join(bad[:60])); print(f"colour: {len(wanted())} emoji and {len(cards())} cards checked, web file {kb:.0f} KB (limit {LIMIT_KB}), {len(bad)} problems")
+    print("\n".join(bad[:60])); print(f"colour: {len(wanted())} emoji and {len(games())} tiles, cards and chess pieces checked, web file {kb:.0f} KB (limit {LIMIT_KB}), {len(bad)} problems")
     return not bad
 
 

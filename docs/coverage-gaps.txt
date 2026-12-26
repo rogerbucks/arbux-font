@@ -28,13 +28,12 @@ FFFC-FFFD | to draw | Specials. Missing symbols and letters, being drawn from 20
 1DF1F-1DF24 1DF2B-1DF81 1DF90-1DF96 1DFCD-1DFFF | to draw | Latin Extended-G. Missing symbols and letters, being drawn from 2026-12-26
 1F1AE | to draw | Enclosed Alphanumeric Supplement. Missing symbols and letters, being drawn from 2026-12-26
 1F322-1F323 1F394-1F395 1F398 1F39C-1F39D 1F3F1-1F3F2 1F3F6 1F4FE 1F53E-1F548 1F54F 1F568-1F56E 1F571-1F572 1F57B-1F586 1F588-1F589 1F58E-1F58F 1F591-1F594 1F597-1F5A3 1F5A6-1F5A7 1F5A9-1F5B0 1F5B3-1F5BB 1F5BD-1F5C1 1F5C5-1F5D0 1F5D4-1F5DB 1F5DF-1F5E0 1F5E2 1F5E4-1F5E7 1F5E9-1F5EE 1F5F0-1F5F2 1F5F4-1F5F9 | to draw | Miscellaneous Symbols and Pictographs. Missing symbols and letters, being drawn from 2026-12-26
-1F6C6-1F6CA 1F6D3-1F6D4 1F6D9 1F6E6-1F6E8 1F6EA 1F6F1-1F6F2 | to draw | Transport and Map Symbols. Missing symbols and letters, being drawn from 2026-12-26
+1F6C6-1F6CA 1F6D3-1F6D4 1F6E6-1F6E8 1F6EA 1F6F1-1F6F2 | to draw | Transport and Map Symbols. Missing symbols and letters, being drawn from 2026-12-26
 1F777-1F77A | to draw | Alchemical Symbols. Missing symbols and letters, being drawn from 2026-12-26
 1F7DA-1F7DB 1F7F1-1F7FF | to draw | Geometric Shapes Extended. Missing symbols and letters, being drawn from 2026-12-26
 1F8B2-1F8BB 1F8C0-1F8C1 1F8D0-1F8D8 | to draw | Supplemental Arrows-C. Missing symbols and letters, being drawn from 2026-12-26
 1F900-1F90B 1F93B 1F946 | to draw | Supplemental Symbols and Pictographs. Missing symbols and letters, being drawn from 2026-12-26
-1FA00-1FA57 1FA60-1FA6D | to draw | Chess Symbols. Missing symbols and letters, being drawn from 2026-12-26
-1FA8B-1FA8D 1FACC 1FADD 1FAEB 1FAF9-1FAFA | to draw | Symbols and Pictographs Extended-A. Missing symbols and letters, being drawn from 2026-12-26
+1FA00-1FA57 | to draw | Chess Symbols. Missing symbols and letters, being drawn from 2026-12-26
 1FBCB-1FBEF 1FBFA | to draw | Symbols for Legacy Computing. Missing symbols and letters, being drawn from 2026-12-26
 20000-2A6DF | to draw | CJK Unified Ideographs Extension B. Rare Chinese, asked for by Roger on 2026-12-26
 2A700-2B73F | to draw | CJK Unified Ideographs Extension C. Rare Chinese, asked for by Roger on 2026-12-26
