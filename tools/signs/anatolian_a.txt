@@ -1,0 +1,251 @@
+# Anatolian hieroglyphs 14400-144C1: people, hands, animals, birds, plants. How to read a line: tools/signs.py
+:anatolian_a_head = M 40 54 L 24 54 C 12 54 11 46 11 40 L 3 34 L 11 22 C 11 8 22 3 33 3 C 48 3 54 14 54 26 C 54 38 48 40 53 46 C 60 56 48 60 40 54 M 11 21 L 53 21 D 21 32 .8
+:anatolian_a_bust = M 86 54 C 98 84 72 100 50 100 C 30 100 26 88 24 74 C 22 62 4 62 4 50 L 16 50 C 30 50 40 62 42 78 C 44 66 50 60 58 55
+:anatolian_a_vol = M 46 2 C 18 2 3 12 3 26 C 3 42 27 42 26 28 C 25 19 15 20 15 29 C 17 18 28 13 46 13 C 64 13 75 18 77 29 C 77 20 67 19 66 28 C 65 42 89 42 89 26 C 89 12 74 2 46 2 Z
+:anatolian_a_title = B 3 0 15 44 M 58 1 L 58 13 C 36 11 36 33 58 31 L 58 43 C 16 47 16 -3 58 1 Z
+:anatolian_a_cone = M 28 0 L 3 97 L 53 97 Z M 28 0 L 28 97 M 10 70 L 46 70
+:anatolian_a_jar = M 26 10 C 19 2 11 2 4 4 L 12 20 C 2 36 12 54 26 65 C 40 54 50 36 40 20 L 48 4 C 41 2 33 2 26 10 M 21 28 L 21 42 M 31 28 L 31 42
+:anatolian_a_foot = M 12 0 L 12 6 L 2 14 L 20 14 L 20 0
+:anatolian_a_face = M 44 -8 L 7 27 C 2 33 8 37 15 37 L 15 45 L 10 51 L 15 57 C 13 68 20 72 29 72 L 29 100 L 51 100 L 51 2 C 51 -6 48 -8 44 -8 M 27 13 L 39 13 D 32 24 .9
+:anatolian_a_arm = M 14 22 C 26 14 34 26 38 38 L 48 64 L 62 38 C 72 20 97 24 97 44 C 97 54 90 62 84 68 L 58 93 C 46 104 34 100 31 88 L 25 58 C 21 46 4 48 4 37 L 14 31 Z
+:anatolian_a_arch = M 0 0 C 0 -14 14 -14 14 0
+:anatolian_a_fist = M 44 40 L 20 40 C 4 40 4 24 20 24 L 46 24 C 58 24 60 44 72 44 L 146 44 L 146 78 L 72 78 C 60 78 58 84 46 84 L 18 84 C 8 84 3 80 3 72 L 3 50 C 3 44 8 40 14 40 M 3 51 L 30 51 M 3 62 L 30 62 M 3 73 L 30 73 M 44 40 L 44 66 M 82 44 L 82 78 M 94 44 L 94 78
+:anatolian_a_flat = M 137 52 L 98 52 C 82 52 76 36 56 36 L 14 36 C 0 36 0 51 14 51 L 44 51 C 57 51 57 62 44 62 L 42 62 C 28 62 28 75 42 75 L 76 75 C 86 75 88 82 98 82 L 137 82 Z M 104 52 L 104 82 M 116 52 L 116 82
+:anatolian_a_open = M 146 48 L 86 48 C 72 48 70 30 52 30 L 36 30 C 24 30 24 44 36 44 L 18 44 C -2 44 -2 85 18 85 L 62 85 C 74 85 76 80 86 80 L 146 80 Z M 36 44 L 50 44 C 56 44 58 54 64 60 M 5 54 L 38 54 M 3 65 L 38 65 M 5 76 L 38 76 M 92 48 L 92 80 M 104 48 L 104 80
+:anatolian_a_hang = M 6 -18 L 42 -18 L 42 26 C 42 44 62 54 62 70 C 62 82 50 80 47 66 L 47 96 C 47 112 14 112 14 96 L 14 56 L 6 26 Z M 7 14 L 42 14 M 6 26 L 42 26 M 25 76 L 25 100 M 36 76 L 36 100
+:anatolian_a_pairarm = M 5 54 C 2 84 30 100 54 100 C 76 100 100 74 112 52 C 116 42 102 36 98 46 C 88 64 72 80 60 80 C 48 80 40 70 38 56
+14400 / <anatolian_a_head 34 0> M 86 54 C 98 84 72 100 46 100 C 16 98 4 76 6 56 C 8 42 12 30 22 30 C 32 30 32 42 25 46 C 20 58 26 76 40 78 C 50 76 50 62 58 55 / a001: head in profile with one hand raised to the mouth, meaning I
+14401 / <anatolian_a_head 22 -42 .75> M 34 2 L 60 2 L 58 30 L 36 30 Z M 36 30 C 34 52 26 70 18 84 L 76 84 C 68 70 60 52 58 30 M 34 4 L 8 16 L 14 -14 M 60 4 L 78 20 L 60 24 <anatolian_a_foot 20 84> <anatolian_a_foot 46 84> / a002: standing woman in a long skirt, one hand raised to the mouth
+14402 / <anatolian_a_head 28 -42 .75> M 40 2 L 68 2 C 78 26 72 62 82 84 L 28 84 C 38 62 36 26 40 2 M 40 6 L 12 20 M 66 24 L 46 28 M 46 40 L 62 84 M 12 -32 L 12 98 <anatolian_a_foot 30 84> <anatolian_a_foot 56 84> / a003: standing man in a long robe holding an upright staff
+14403 / M 34 -14 L 58 -46 L 66 -14 Z M 38 -14 L 32 -5 L 38 0 L 38 8 L 62 8 L 62 -14 D 46 -4 .7 M 42 8 L 42 49 L 64 49 L 64 8 M 42 24 L 24 34 L 6 8 M 64 24 L 86 12 L 78 -20 <anatolian_a_arch 39 60> <anatolian_a_arch 53 60> M 32 60 L 74 60 <anatolian_a_arch 32 72> <anatolian_a_arch 46 72> <anatolian_a_arch 60 72> M 25 72 L 81 72 <anatolian_a_arch 25 84> <anatolian_a_arch 39 84> <anatolian_a_arch 53 84> <anatolian_a_arch 67 84> M 25 84 L 81 84 <anatolian_a_foot 28 84> <anatolian_a_foot 54 84> / a004: mountain god with pointed hat, raised arms and a skirt of scales
+14404 / O 36 28 15 17 D 36 33 .9 M 22 20 L 6 24 C 6 12 24 3 36 3 C 48 3 54 16 50 26 M 27 42 L 6 48 C 2 58 10 60 26 58 L 24 76 L 12 97 L 30 97 L 38 78 L 44 97 L 62 97 L 50 76 L 48 58 L 70 48 C 74 38 60 38 46 42 / a005: small dancing figure with spread arms and a round open mouth
+14405 / <anatolian_a_head 34 0> <anatolian_a_bust> M 4 50 C 0 38 14 34 16 50 / a006: head in profile with one arm stretched out forwards
+14406 / <anatolian_a_head 34 0> <anatolian_a_bust> O 17 37 13 11 D 13 37 .6 D 22 37 .6 / a007: person in profile raising a round loaf of bread to the mouth
+14407 / <anatolian_a_head 34 0> <anatolian_a_bust> M 3 32 L 33 32 C 33 55 3 55 3 32 / a008: person in profile raising a drinking bowl to the mouth
+14408 / <anatolian_a_head 58 0 -1 1> <anatolian_a_pairarm> <anatolian_a_head 134 0> <anatolian_a_pairarm 192 0 -1 1> / a009: two people face to face, embracing with crossed arms
+14409 / M 74 98 L 42 98 C 22 98 19 88 19 74 L 4 62 L 19 40 C 19 14 40 3 60 3 C 90 3 100 24 100 48 C 100 70 90 72 98 84 C 110 104 86 106 74 98 M 19 38 L 99 38 M 62 38 C 82 58 58 74 74 98 D 36 56 1.3 M 19 78 L 32 78 / a010: large head in profile with hair rolled at the neck
+1440A / M 60 95 C 50 98 46 98 42 98 C 22 98 19 88 19 74 L 4 62 L 19 40 C 19 14 40 3 60 3 C 90 3 104 24 104 48 C 104 70 96 72 102 84 C 110 104 80 106 60 95 M 43 36 L 60 18 L 77 36 M 60 18 L 60 60 O 38 43 8.5 O 82 43 8.5 O 60 69 8.5 / a010a: large head in profile with three ringed stalks inside
+1440B / M 20 28 L 27 -19 L 68 -19 L 76 28 M 12 28 L 83 28 M 20 28 L 20 44 L 5 60 L 18 65 L 18 82 C 18 92 26 92 38 92 L 38 100 M 74 28 L 74 100 M 54 44 C 63 48 63 58 54 62 D 33 48 1.2 / a011: head in profile wearing a tall flat-topped hat
+1440C / <anatolian_a_head 1 -25> <anatolian_a_jar 6 38> / a012: head in profile above a heart-shaped jar
+1440D / M 48 66 L 34 60 L 40 42 L 56 38 C 62 18 78 10 96 10 C 122 10 135 30 135 54 C 135 80 118 97 94 97 L 62 97 C 52 97 48 92 48 82 O 27 74 24 8.5 O 108 40 8 M 116 40 L 116 50 L 106 62 / a013: animal-like head with a tongue or loaf at the mouth
+1440E / <anatolian_a_head 26 -26> O 24 20 12 7 M 44 28 L 44 88 C 44 98 50 98 58 98 L 76 98 C 88 98 88 80 76 80 C 66 80 66 74 66 66 L 66 32 / a014: head with a loaf at the mouth, set on a leg
+1440F / M 14 34 L 44 -5 C 52 -10 56 0 58 12 C 62 36 78 52 97 60 C 97 84 84 94 76 98 C 64 94 52 82 52 66 L 52 34 Z M 14 34 L 14 44 L 4 58 L 15 63 L 15 84 C 15 96 30 96 40 96 L 66 92 D 30 50 1.1 M 15 77 L 28 77 / a015: head in profile wearing a tall pointed hood
+14410 / <1440F> <anatolian_a_vol 1 -29> / a016: hooded head beneath a pair of volutes, a royal title
+14411 / <anatolian_a_cone> / a017: tall narrow cone with a central line and a crossbar
+14412 / <anatolian_a_cone 18 0> <anatolian_a_vol 0 -29> / a018: tall cone beneath a pair of volutes, meaning great king
+:anatolian_a_line = M 40 -4 L 7 27 C 2 33 8 37 15 37 L 15 45 L 10 51 L 15 57 C 13 68 20 72 29 72 L 29 100
+14413 / <anatolian_a_line> / a019: outline of a face in profile, forehead to neck
+14414 / <anatolian_a_line> M 29 15 L 41 15 D 34 26 .9 M 18 16 L 18 -34 C 18 -46 32 -46 32 -28 / a020: face in profile with an eye and a hooked horn on the forehead
+14415 / <anatolian_a_face> <anatolian_a_jar 60 8 1.03 1.15> / a021: face in profile beside a heart-shaped jar
+14416 / <anatolian_a_face 13 0> M 23 51 L 12 51 C 0 53 0 64 10 64 C 18 64 22 60 27 57 / a022: face in profile with the tongue put out
+14417 / <anatolian_a_face 58 0 -1 1> <anatolian_a_face 95 0> O 76 31 13 B 54 78 64 114 B 74 78 84 114 B 94 78 104 114 / a023: two facing faces with a ring and three bars between them
+14418 / <anatolian_a_face 58 0 -1 1> <anatolian_a_face 96 0> M 62 14 L 92 14 C 88 34 86 38 90 48 C 96 60 95 74 94 88 L 60 88 C 59 74 58 60 64 48 C 68 38 66 34 62 14 M 59 70 L 95 70 / a024: two facing faces with a tall vase between them
+14419 / M 3 66 C 32 24 98 24 127 66 C 98 108 32 108 3 66 Z M 28 66 C 46 46 84 46 102 66 C 84 86 46 86 28 66 Z / a025: wide open eye, one almond shape inside another
+1441A / M 100 4 L 58 20 C 28 34 4 62 4 84 C 4 102 34 104 40 86 C 44 72 56 70 68 60 C 82 48 80 30 100 4 Z O 56 42 8 / a026: long pointed ear or muzzle with one round hole
+1441B / <1441A 0 0 .7> M 68 50 C 72 36 56 38 57 50 C 58 64 72 70 60 97 L 92 97 C 80 70 94 64 95 50 C 96 38 80 36 84 50 / a026a: pointed ear or muzzle above a pair of curled uprights
+:anatolian_a_cuff = M 53 55 L 77 75 M 60 43 L 87 65
+1441C / <anatolian_a_arm> <anatolian_a_cuff> M 4 -2 L 50 -2 C 50 28 4 28 4 -2 / a027: bent arm with a bracelet, the hand holding a bowl
+1441D / <anatolian_a_arm 24 0> M 56 22 L 70 0 L 60 -6 L 42 20 M 30 46 L 18 66 M 40 52 L 28 72 M 13 63 L 33 75 L 4 106 Z / a028: bent arm with the hand grasping a spear
+1441E / M 40 40 L 18 40 C 0 40 0 24 18 24 L 50 24 C 68 24 64 42 82 42 L 138 42 M 12 40 L 12 66 C 12 74 18 76 26 76 L 96 76 C 118 76 130 84 138 98 M 40 40 L 40 60 M 36 76 L 54 114 L 72 76 / a029: long fist laid on a rounded blade
+:anatolian_a_up = M 24 98 L 24 34 C 24 22 4 18 4 4 L 4 -30 C 4 -44 18 -44 18 -30 L 18 0 L 18 -32 C 18 -44 54 -44 54 -32 L 54 98 Z M 30 -36 L 30 -8 M 42 -36 L 42 -8 M 24 36 L 54 36 M 24 48 L 54 48
+1441F / <anatolian_a_up> <anatolian_a_up 176 0 -1 1> M 54 -26 L 122 -6 M 122 -26 L 54 -6 M 88 -4 C 72 30 98 40 82 97 L 96 97 C 112 44 88 30 88 -4 / a030: two raised hands with a crossed cord and a wavy band between
+:anatolian_a_raised = M 100 44 L 46 98 L 14 70 L 62 28 M 62 28 C 74 18 66 6 60 -2 L 40 -30 C 28 -36 24 -26 30 -18 M 30 -18 L 16 -20 L 6 -2 L 14 18 L 36 30 L 46 43 M 16 -20 L 34 2 M 6 -2 L 24 14
+14420 / <anatolian_a_raised> <anatolian_a_raised 146 0 -1 1> / a031: two crossed forearms with the hands raised
+14421 / <anatolian_a_arm> <anatolian_a_cuff> / a032: bent arm with the elbow down and a bracelet
+14422 / <14421> M 24 -26 L 42 -8 L 24 10 L 6 -8 Z / a033: bent arm with a bracelet and a diamond above the hand
+14423 / M 58 92 L 6 24 C -2 10 14 -2 24 10 C 24 -6 38 -4 44 4 L 90 64 L 94 40 C 98 24 118 28 116 42 L 112 78 C 108 104 74 108 58 92 M 24 10 L 72 72 C 80 82 92 76 90 64 M 51 13 C 56 -6 82 0 78 18 C 76 28 70 30 65 31 M 16 37 C -2 44 2 64 18 64 C 28 64 32 60 33 59 / a034: open hand pointing up, two rounded lumps beside the fingers
+14424 / M 3 7 L 48 82 C 62 102 90 100 90 82 C 90 70 78 64 78 52 C 78 40 90 40 92 50 M 25 0 L 70 75 / a035: hand drawn as slanting lines with a hooked thumb
+14425 / <14424> M 46 35 L 76 2 C 86 -8 98 0 88 12 / a036: hand of slanting lines with a hooked thumb and hooked finger
+14426 / M 14 66 L 4 38 C 0 24 16 20 20 34 L 30 58 L 26 22 C 26 8 42 8 42 22 L 46 56 L 112 34 C 128 30 134 46 120 52 L 84 68 C 74 98 28 108 14 66 Z / a037: open hand with two fingers raised and one stretched out
+14427 / M 76 101 L 62 61 L 14 61 C 0 61 0 42 14 42 L 52 42 L 32 16 C 28 2 42 -2 50 6 L 80 38 C 92 56 84 78 76 101 Z / a038: hand with finger and thumb apart, on a tapering arm
+14428 / <anatolian_a_fist> / a039: clenched fist and forearm with a bracelet
+14429 / <anatolian_a_fist> M 38 84 L 38 130 L 52 130 L 52 83 / a039a: clenched fist with a bracelet holding an upright pole
+1442A / M 142 40 L 60 50 C 48 50 48 28 38 28 L 10 32 C 3 34 4 40 5 44 L 12 78 C 14 86 20 86 28 84 L 112 74 C 140 74 142 88 134 104 / a040: plain forearm ending in a square stump
+1442B / M 152 94 L 152 58 L 100 34 C 84 26 62 26 50 34 L 8 58 C 0 66 4 78 16 78 L 46 64 L 50 90 C 54 102 68 98 66 86 C 64 70 78 64 92 66 Z M 14 66 L 38 53 M 102 35 L 96 68 M 114 40 L 108 74 / a041: hand reaching down with a bracelet on the wrist
+1442C / M 18 54 C 26 46 38 54 34 64 C 28 80 4 72 4 54 C 4 36 20 26 40 26 C 70 26 96 40 116 60 M 18 54 C 34 40 52 44 60 58 C 70 72 74 86 76 101 M 35 60 C 42 72 42 86 40 101 / a041a: hand drawn as one curling line and two falling lines
+1442D / <anatolian_a_hang> <anatolian_a_hang 144 0 -1 1> / a042: two hands hanging down side by side with bracelets
+1442E / <anatolian_a_hang> / a043: hand hanging down with a bracelet on the wrist
+1442F / M 14 38 L 124 38 C 138 38 138 56 124 56 L 96 56 C 82 56 82 74 96 74 L 122 80 C 138 84 132 102 118 98 L 80 86 L 18 86 C 2 86 2 70 18 70 L 40 70 C 54 70 54 54 40 54 L 14 54 C 0 54 0 38 14 38 Z / a044: two open hands joined back to back, pointing left and right
+14430 / <anatolian_a_flat> <anatolian_a_title 14 -23> <anatolian_a_title 38 90> / a045: flat hand between two pairs of bar and crescent
+14431 / <anatolian_a_flat> O 47 6 15 17 O 81 101 15 16 / a045a: flat hand with one ring above and one below
+14432 / <anatolian_a_flat> <anatolian_a_cone 14 -38 .85 .64> <anatolian_a_title 42 92> / a046: flat hand under a cone, with bar and crescent below
+14433 / <anatolian_a_flat> <anatolian_a_cone 14 -38 .85 .64> O 81 101 15 16 / a046a: flat hand under a cone, with a ring below
+14434 / <anatolian_a_flat> <anatolian_a_vol 14 -14> O 81 101 15 16 / a046b: flat hand under volutes, with a ring below
+14435 / <anatolian_a_flat> M 50 75 L 50 132 L 63 132 L 63 75 / a047: flat hand resting on an upright post
+14436 / M 114 68 L 72 34 C 62 24 58 20 48 20 L 16 20 C 2 20 2 34 16 34 L 40 34 L 40 50 L 16 50 C 4 50 3 42 8 34 M 40 50 C 66 52 88 74 110 104 M 28 50 L 28 60 O 21 68 7 8 O 35 68 7 8 / a048: hand and arm with a small two-lobed object below
+14437 / <anatolian_a_flat> M 34 -4 L 42 36 M 76 -4 L 70 38 M 42 75 C 44 94 52 108 60 118 C 70 108 76 94 78 75 / a049: flat hand laid across a broad dagger
+14438 / <anatolian_a_fist 0 13> M 14 -16 L 22 37 M 36 -16 L 36 37 M 58 -16 L 50 37 / a050: clenched fist holding a bundle of three upright stalks
+14439 / <anatolian_a_fist 0 -20> M 38 74 L 19 130 L 57 130 Z M 33 102 L 43 102 M 31 116 L 45 116 / a051: clenched fist above a pointed blade with short bars inside
+:anatolian_a_dagger = M 4 0 L 24 0 L 21 16 L 28 30 L 28 58 L 14 90 L 0 58 L 0 30 L 7 16 Z M 0 46 L 28 46 M 0 58 L 28 58
+1443A / <anatolian_a_open 0 -52> <anatolian_a_dagger 68 40> / a052: open hand with a bracelet above a hanging dagger
+1443B / M 46 32 C 44 22 36 22 28 22 L 14 22 C 0 22 0 8 14 8 L 52 8 C 68 8 68 26 84 26 L 145 26 L 145 68 L 84 56 L 30 52 C 18 50 18 36 20 22 M 30 8 L 30 -2 L 22 -12 L 62 -12 L 54 -2 L 54 8 M 28 52 C 30 76 36 90 45 100 C 56 90 62 76 62 54 / a053: closed hand gripping a broad dagger, blade downwards
+:anatolian_a_veil = M 3 0 C 48 6 54 60 38 100 C 40 70 26 46 3 38 M 6 20 C 24 24 34 36 39 52
+1443C / <anatolian_a_veil> <anatolian_a_veil 104 0 -1 1> / a054: two mirrored hands curving down, back to back
+1443D / M 112 38 L 84 38 C 70 38 68 30 56 34 L 14 34 C 0 36 2 48 14 48 L 36 52 M 60 48 L 14 84 C 2 94 14 106 24 98 L 70 62 C 80 50 70 40 60 48 M 58 72 C 70 80 78 62 92 60 L 112 60 / a055: hand grasping a slanting club
+1443E / M 152 42 L 94 42 C 78 42 72 27 54 27 L 16 27 C 0 27 0 42 16 42 L 46 42 C 26 52 20 68 26 88 L 44 88 C 40 74 48 66 62 66 L 110 66 C 130 66 142 76 152 90 / a056: hand pointing forwards with the thumb bent down
+1443F / M 14 -18 L 44 -4 C 64 6 64 36 44 44 C 48 66 44 82 34 94 C 28 102 14 98 18 86 C 24 76 28 66 28 56 C 12 50 10 36 22 28 C 4 18 4 0 14 -18 Z M 22 4 L 44 22 / a057: bent arm folded over with the hand at the top
+14440 / <1443F> M 46 -3 L 58 -24 C 66 -36 82 -30 80 -14 / a058: bent folded arm with a curled stalk in the hand
+14441 / <anatolian_a_open> / a059: open hand and forearm with a bracelet, fingers forwards
+14442 / M 3 31 L 44 31 C 62 31 60 48 76 48 L 130 48 M 3 86 L 50 86 C 60 86 64 78 76 78 L 130 78 M 3 45 L 30 45 M 3 58 L 30 58 M 3 71 L 30 71 M 76 48 L 76 78 M 88 48 L 88 78 / a060: open hand and arm left open at both ends
+14443 / <anatolian_a_open 0 -32> M 48 62 L 66 62 L 66 78 C 78 82 78 94 68 98 L 58 128 L 50 98 Z M 34 112 C 46 112 46 128 34 128 M 84 112 C 72 112 72 128 84 128 / a061: open hand above a leg-like shape with two small crescents
+14444 / <anatolian_a_open> M 54 85 L 54 132 L 68 132 L 68 85 / a062: open hand with a bracelet resting on an upright post
+14445 / M 38 24 C 36 34 30 42 22 42 C -4 44 -4 86 22 86 L 48 86 C 60 86 62 78 76 78 L 142 78 M 22 42 L 48 42 C 60 42 62 48 76 48 L 142 48 M 76 48 L 76 78 M 88 48 L 88 78 / a063: closed rounded hand and arm with a bracelet, thumb up
+14446 / M 28 45 L 104 45 C 120 45 120 59 104 59 L 32 59 L 24 80 L 120 80 C 136 80 136 94 120 94 L 14 94 C 2 94 2 90 6 82 L 20 48 C 22 44 24 45 28 45 Z / a064: angular open hand with two long level bars
+14447 / M 28 120 L 28 74 C 28 58 4 52 4 34 C 4 22 18 22 20 34 L 24 44 L 24 6 C 24 -12 60 -12 60 6 L 60 120 Z M 36 -5 L 36 26 M 48 -5 L 48 26 M 28 80 L 60 80 M 28 92 L 60 92 / a065: raised open hand and forearm with a bracelet
+14448 / M 8 120 L 8 70 C 2 50 6 14 12 2 C 18 -10 30 -4 28 8 L 26 42 C 28 26 44 24 44 38 C 44 54 32 60 32 72 L 32 120 Z M 8 80 L 32 80 M 8 92 L 32 92 / a066: raised mitten-shaped hand, thumb to the right, with a bracelet
+14449 / M 4 0 L 14 22 L 4 36 C 26 48 28 80 10 100 M 36 0 L 28 16 L 26 38 M 28 16 L 80 92 M 34 62 L 49 52 M 38 76 L 53 66 / a066a: partial arm of loose lines with two short strokes
+:anatolian_a_fork = M 46 34 L 8 66 C -2 76 8 86 20 76 L 44 54 L 22 92 C 16 106 30 110 38 98 L 60 56 L 80 34 C 86 22 74 14 64 26 L 72 12 C 76 -2 62 -6 56 6 Z
+1444A / <anatolian_a_fork> <anatolian_a_fork 172 0 -1 1> / a066b: two mirrored arms, each forked at the hand and the foot
+:anatolian_a_forkbar = M 42 2 L 4 88 C 2 98 12 100 16 90 L 26 68 L 12 100 C 12 112 22 112 26 102 L 40 58 L 52 58 C 64 56 62 42 50 42 L 42 42 L 54 8 C 58 -6 46 -8 42 2 Z M 37 13 L 22 10 C 14 6 18 -3 26 -1 L 42 2 M 53 11 L 64 15 C 70 22 64 28 56 25 L 48 23
+1444B / <anatolian_a_forkbar> <anatolian_a_forkbar 140 0 -1 1> / a066c: two mirrored forked arms, each with a bar across the top
+1444C / M 24 60 L 5 32 C 0 18 18 16 24 28 L 40 58 L 54 58 L 44 34 C 40 18 56 16 62 28 L 72 54 C 74 58 78 59 84 59 L 122 59 C 134 59 134 74 122 74 L 70 74 L 70 92 C 70 104 56 104 56 92 L 52 74 L 44 74 C 32 74 28 68 24 60 Z / a067: long arm with a two-pronged hand and one short leg
+1444D / <anatolian_a_flat 0 122 1 -1> M 50 86 L 50 124 L 63 124 L 63 86 / a068: upturned flat hand resting on an upright post
+1444E / M 122 94 C 110 76 100 75 90 75 L 14 75 C 0 75 0 50 14 50 L 38 50 L 38 30 L 62 30 L 62 50 L 110 50 / a069: fist drawn as plain bars with a square knob on top
+1444F / M 23 -4 L 42 22 L 42 46 C 42 58 28 58 28 46 L 28 24 L 23 16 L 14 26 L 14 46 C 14 56 26 62 26 74 C 26 90 22 100 13 100 C 2 100 4 90 10 80 C 16 66 3 60 3 46 L 3 22 Z / a070: bent finger hook with a peaked top, long side left
+14450 / <1444F 45 0 -1 1> / a071: bent finger hook with a peaked top, long side right
+:anatolian_a_cup = M 43 98 L 20 98 L 20 62 C 20 48 4 46 4 28 L 4 8 C 4 -2 15 -2 15 8 C 15 -4 26 -4 26 8 L 26 22 L 36 34 L 30 50 L 30 86 L 43 86 M 15 8 L 15 24
+14451 / <anatolian_a_cup> <anatolian_a_cup 86 0 -1 1> / a072: two raised hands joined below into one cup
+:anatolian_a_strap = M 27 66 L 11 52 L 3 66 L 23 86 M 7 59 L 25 76
+14452 / M 28 62 L 50 62 L 54 98 L 22 98 Z M 28 62 L 28 49 C 18 49 18 34 28 34 C 18 34 18 19 28 19 C 18 8 28 1 38 1 C 60 1 60 22 54 38 L 50 62 M 28 19 L 42 19 M 28 34 L 42 34 M 28 49 L 42 49 <anatolian_a_strap> <anatolian_a_strap 77 0 -1 1> / a073: upright fist on a cuff with bands tied at both sides
+14453 / M 24 58 L 24 38 L 12 38 C 0 38 0 16 12 16 L 24 16 C 16 4 28 1 34 1 C 56 2 52 26 46 40 L 44 58 L 50 98 L 14 98 Z M 3 27 L 30 27 M 24 16 L 34 16 M 28 60 L 38 60 M 27 73 L 39 73 M 26 86 L 40 86 / a074: upright fist with a finger pointing left, bars on the wrist
+14454 / M 104 94 L 104 52 C 104 24 86 8 58 8 L 12 8 C 0 8 0 24 12 24 L 58 24 C 72 24 72 40 58 40 L 12 40 C 0 40 0 56 12 56 L 50 56 C 62 56 62 70 62 84 C 62 96 78 96 78 84 L 78 70 C 88 74 88 84 88 94 C 88 102 104 102 104 94 Z / a075: drooping hand with two long fingers pointing left
+14455 / M 3 44 L 10 15 L 34 21 L 27 50 Z M 7 29 L 30 35 M 34 21 L 64 28 C 78 32 76 46 74 56 L 70 76 C 66 88 54 84 56 72 L 58 50 L 46 48 L 46 84 C 46 100 30 100 30 84 L 27 50 / a076: hand drooping from a banded cuff, two fingers down
+14456 / M 3 0 C 48 4 74 44 60 100 C 62 54 34 26 3 22 M 61 28 C 68 28 74 24 80 19 M 66 51 C 84 52 96 58 107 68 O 42 48 9 12 / a077: curving tapered arm with a loop and two short branches
+14457 / M 3 24 L 13 -2 L 29 4 L 19 30 Z M 29 4 L 54 22 L 78 80 C 82 96 64 100 58 88 L 42 48 M 58 88 C 60 104 42 104 40 92 L 32 52 M 40 92 C 38 104 20 104 20 90 L 19 30 / a078: limp hand hanging from a cuff, three long fingers
+14458 / O 33 58 30 41 / a079: plain upright oval
+:anatolian_a_rays = M 32 5 C 26 4 20 0 14 -5 M 32 20 C 26 19 20 15 14 10
+14459 / M 32 0 L 70 0 L 70 52 L 82 98 L 58 98 L 51 56 L 28 98 L 4 98 L 20 84 L 32 52 Z <anatolian_a_rays> <anatolian_a_rays 102 0 -1 1> / a080: striding legs with two short lines at each side of the waist
+:anatolian_a_boot = M 80 33 L 50 33 L 50 58 C 50 72 38 71 18 71 C -2 71 -2 98 20 98 L 84 98 L 80 70 Z M 65 33 L 65 58
+:anatolian_a_tall = M 32 2 L 66 2 L 62 60 L 66 98 L 20 98 C 2 98 2 78 16 78 L 26 78 C 38 78 38 66 38 54 Z M 33 14 L 65 14
+:anatolian_a_leg = M 4 42 L 86 42 C 98 42 97 50 97 58 L 97 90 C 97 102 80 102 80 90 L 80 82 C 80 72 74 72 66 72 L 4 72 Z
+1445A / <anatolian_a_boot> M 50 46 C 44 38 38 33 30 30 M 50 61 C 44 52 36 47 28 45 M 80 48 C 86 40 92 36 100 34 M 80 63 C 86 55 92 51 102 48 M 82 86 C 92 88 98 96 106 105 / a081: ankle boot with short lines around it like wings
+1445B / <anatolian_a_tall> / a082: tall boot with a band at the top
+1445C / <anatolian_a_tall 5 0> M 3 25 L 28 25 L 28 40 L 42 40 M 3 42 L 16 42 L 16 57 L 43 57 M 69 40 L 87 40 L 87 57 L 107 57 M 68 57 L 76 57 L 76 73 L 107 73 / a083: tall boot with stepped lines crossing behind it
+1445D / <anatolian_a_leg> M 16 42 L 16 72 / a084: leg lying level with the foot turned down, banded top
+1445E / <anatolian_a_leg> M 4 42 L 4 30 C 4 20 10 19 18 19 L 58 19 C 74 19 72 34 66 42 / a085: leg lying level with a second shape resting on it
+1445F / <anatolian_a_tall> <1445D 6 -82> / a086: tall boot beneath a leg lying level
+14460 / <anatolian_a_leg> M 4 42 L 4 26 C 4 16 12 14 22 14 L 102 14 C 116 14 116 24 116 34 L 116 68 C 116 78 108 80 97 80 / a087: two legs lying level, one behind the other
+14461 / M 97 65 L 97 97 L 16 97 C 4 97 4 90 4 80 L 4 48 C 4 34 22 34 22 48 L 22 56 C 22 65 28 65 36 65 Z / a088: leg lying level with the foot turned up
+14462 / M 92 64 L 92 97 L 22 91 L 14 64 Z M 3 40 C 10 46 12 54 14 64 M 80 64 L 80 96 / a089: lower leg lying level, open at one end
+14463 / <anatolian_a_boot> / a090: ankle boot pointing left with a seam, meaning walk
+:anatolian_a_ladder = M 3 54 L 60 10 M 12 66 L 69 22 M 14 45 L 23 57 M 26 36 L 35 48 M 38 27 L 47 39 M 50 18 L 59 30
+14464 / <anatolian_a_boot 17 0> <anatolian_a_ladder -1 -5> / a091: ankle boot pointing left with a slanting ladder
+14466 / <anatolian_a_boot 87 0 -1 1> / a093: ankle boot pointing right with a seam
+14467 / <anatolian_a_boot 87 0 -1 1> <anatolian_a_ladder 105 -5 -1 1> / a094: ankle boot pointing right with a slanting ladder
+:anatolian_a_shoe = M 6 50 L 32 50 L 32 68 C 32 78 40 78 54 78 C 76 78 76 98 54 98 L 4 98 L 6 74 Z
+14468 / <anatolian_a_shoe> <anatolian_a_shoe 0 -58> / a095: two boots pointing right, one above the other
+14469 / <anatolian_a_shoe> <anatolian_a_shoe 154 0 -1 1> / a096: two boots with their toes facing each other
+14465 / <14464> O 41 117 13 D 41 117 .6 O 83 117 13 D 83 117 .6 / a092: ankle boot with a ladder above and two wheels below
+1446A / M 74 8 C 48 10 38 22 34 40 L 10 48 C 0 54 10 76 20 78 C 32 78 34 66 46 66 C 58 70 50 84 32 84 C 24 94 44 104 60 102 C 74 100 80 96 86 90 O 104 45 26 52 M 118 2 C 126 -8 144 6 128 26 O 52 32 7 D 98 16 .8 D 106 36 .8 D 106 56 .8 D 102 76 .8 / a097: head of a lion or leopard, mouth open, spotted mane
+:anatolian_a_lionbody = M 58 14 L 112 16 C 130 18 130 34 128 44 C 126 58 138 66 128 80 L 124 97 L 106 97 L 114 82 C 112 70 104 66 100 56 L 60 58 L 54 97 L 34 97 L 42 84 L 36 34
+:anatolian_a_lionhead = M 36 34 C 22 38 12 34 12 26 L 22 20 L 4 16 L 4 6 L 14 2 C 16 -8 26 -12 34 -10 C 42 -18 52 -8 46 0 C 50 10 48 20 40 26 D 24 5 .7
+1446B / <anatolian_a_lionbody> <anatolian_a_lionhead> M 46 0 L 58 14 M 124 20 C 150 16 154 -14 124 -14 / a097a: walking lion with its tail curled over the back
+1446C / M 104 62 C 94 52 90 32 82 22 L 76 -8 L 64 16 L 52 -8 L 48 20 C 42 42 22 54 6 70 C 0 80 8 94 20 92 C 38 82 52 76 68 80 C 80 82 88 90 98 98 D 58 42 1.1 M 10 88 L 28 74 / a098: donkey head and neck with two tall ears
+1446D / M 62 14 C 52 4 42 0 34 0 L 28 -10 L 20 6 L 3 22 C 2 34 14 38 26 34 L 42 40 M 58 10 L 38 38 M 70 16 L 50 44 M 70 16 L 128 18 C 150 18 144 2 132 -6 C 140 -18 158 0 154 22 C 150 42 162 58 154 76 L 152 97 L 134 97 L 142 82 L 134 58 L 78 60 L 72 97 L 54 97 L 60 82 L 50 44 M 42 40 L 46 80 L 32 92 L 48 92 D 24 16 .8 / a098a: standing dog with a collar and a raised tail
+1446E / M 32 14 L 30 -4 L 42 8 L 48 -8 L 60 10 C 80 32 94 62 100 97 L 48 97 L 48 72 C 38 74 36 92 20 92 C 6 92 2 80 6 70 C 18 52 20 32 32 14 M 48 72 C 60 68 66 58 68 46 D 38 36 M 11 88 L 22 78 M 68 21 L 82 20 M 79 38 L 93 37 M 88 56 L 102 55 M 94 74 L 108 73 / a099: horse head and neck with a short bristling mane
+1446F / M 26 38 C 12 24 12 4 22 2 C 32 4 34 18 36 30 C 38 12 56 -4 68 2 C 76 14 56 30 50 42 C 58 58 48 68 38 74 C 30 82 30 98 18 98 C 4 98 2 88 8 78 C 16 64 12 52 26 38 M 8 78 L 32 84 D 30 54 / a100: donkey head hanging down, one long ear
+14470 / M 20 -2 L 20 22 C 4 34 4 46 4 60 L 4 80 C 4 92 12 98 24 98 L 38 98 C 52 98 58 90 58 78 L 58 56 M 31 56 L 31 98 M 56 2 C 42 10 42 26 60 32 / a100a: rounded pouch-like animal muzzle drawn with loose lines
+:anatolian_a_ass = M 44 34 L 10 78 C 0 92 8 106 24 104 L 52 94 C 70 88 80 76 80 58 M 69 81 L 102 102 M 44 34 C 24 28 10 12 12 -6 C 34 0 48 14 50 30 M 32 2 C 46 0 58 10 62 24 L 112 44 M 73 28 L 81 12 M 89 35 L 97 19 M 105 41 L 113 25 D 42 56
+14471 / <anatolian_a_ass> M 40 95 C 36 114 66 114 62 87 / a101: donkey head with a bristling mane and a round bell below
+14472 / <anatolian_a_ass> / a101a: donkey head with long ears and a bristling mane
+14473 / M 94 44 L 36 84 C 24 94 34 106 48 100 L 76 92 C 96 90 102 78 102 62 C 116 68 130 62 136 48 L 94 44 M 84 50 C 76 32 50 38 8 20 M 52 34 L 46 8 M 30 28 L 22 2 M 94 44 C 104 22 130 18 178 12 M 124 20 L 134 -6 M 152 16 L 162 -10 D 78 68 1.1 M 36 94 L 50 90 / a102: stag head with two broad branching antlers
+:anatolian_a_beast = M 46 36 L 108 36 C 124 38 126 54 122 68 L 118 97 L 100 97 L 108 80 L 96 66 L 58 66 L 54 97 L 36 97 L 42 80 C 42 60 34 50 30 34
+14474 / <anatolian_a_beast> M 30 34 L 14 38 C 6 34 6 26 12 22 L 26 12 L 40 12 C 38 22 42 30 46 36 M 26 12 L 10 -16 M 21 3 L 4 4 M 15 -7 L 24 -20 M 40 12 L 58 -18 M 46 2 L 64 6 M 53 -9 L 70 -10 M 123 54 L 129 68 D 24 24 .6 / a102a: standing stag with branching antlers
+14475 / M 8 98 C 24 88 32 76 32 62 L 4 46 L 4 34 L 30 42 L 6 4 L 12 -6 L 32 20 L 40 4 L 50 8 C 44 30 52 44 50 62 C 48 82 30 98 16 103 Z / a103: single stag antler with short branches
+14476 / M 44 46 L 10 80 C 0 92 8 104 22 102 L 52 94 C 64 92 68 84 68 72 L 68 62 C 80 66 88 60 92 50 L 66 46 Z M 44 46 C 44 10 66 -4 100 -4 C 98 8 70 14 66 46 M 46 28 L 68 33 M 54 12 L 77 18 D 48 66 1.1 M 10 92 L 24 90 / a104: gazelle head with one long ringed horn swept back
+14477 / M 24 96 L 16 96 C 0 96 0 81 16 81 C 0 81 0 66 16 66 C 0 66 0 51 16 51 C 0 51 0 36 16 36 L 30 40 L 86 40 M 16 81 L 24 81 M 16 66 L 24 66 M 16 51 L 24 51 M 38 40 L 38 98 L 70 98 L 70 40 M 54 40 L 54 82 / a104a: scalloped edge beside a square flap under a level line
+:anatolian_a_goathead = M 26 34 L 12 40 L 14 28 C 2 28 2 18 8 14 L 18 4 C 16 -28 54 -30 58 0 C 44 -12 32 -8 32 8 C 30 20 36 28 40 36 D 18 16 .6
+14478 / <anatolian_a_goathead> <anatolian_a_beast 0 0 .84 1> M 26 34 L 25 34 / a104b: standing wild goat with one large curved horn
+14479 / <anatolian_a_goathead 0 24> M 40 60 L 98 60 C 110 62 104 78 112 88 L 112 98 L 62 98 C 52 98 52 88 62 88 L 86 88 C 82 80 76 78 76 70 M 26 58 L 24 72 L 8 76 C 2 82 6 88 14 86 L 26 84 L 14 98 L 32 98 L 40 88 L 54 88 / a104c: wild goat with a large curved horn, lying down
+:anatolian_a_oxface = M 30 30 L 26 54 L 8 78 C 0 92 8 104 24 104 C 36 104 42 96 56 96 L 74 96 C 90 96 94 88 94 74 L 94 30 M 94 38 C 104 30 116 32 124 38 C 118 52 104 56 94 52
+:anatolian_a_ox = M 94 30 C 118 28 118 4 102 -6 C 102 12 84 16 62 16 C 40 16 22 12 22 -6 C 6 4 6 28 30 30 <anatolian_a_oxface>
+1447A / <anatolian_a_ox> M 30 30 L 94 30 D 46 50 1.2 M 9 90 L 24 90 / a105: ox head in profile with two curved horns
+1447B / M 90 0 C 72 30 20 24 20 62 C 20 76 28 84 38 86 M 77 18 C 76 36 88 44 82 56 C 80 64 74 66 66 68 M 3 56 C 4 76 6 90 13 100 / a105a: ox head reduced to a few open curves
+:anatolian_a_bullhead = M 4 -2 C 0 24 40 24 34 -4 M 10 14 C 2 32 10 42 22 40 L 29 34 M 32 12 L 43 36 D 19 27 .7
+:anatolian_a_bull = <anatolian_a_beast 4 0 .84 1> <anatolian_a_bullhead> M 107 42 C 118 52 110 64 114 76 D 114 78 1
+1447C / <anatolian_a_bull> / a105b: standing bull with crescent horns and a tufted tail
+1447D / M 3 68 C 22 110 110 110 130 68 M 20 87 L 28 76 M 42 97 L 47 85 M 66 100 L 66 87 M 90 97 L 85 85 M 112 87 L 104 76 M 60 22 L 66 -6 L 78 12 L 100 12 L 90 34 M 60 22 L 24 60 C 16 74 28 80 40 72 L 62 60 L 92 56 D 60 38 1.1 / a106: animal head lying over a bowl-shaped arc with teeth
+1447E / <anatolian_a_ox> M 34 58 L 34 80 M 46 58 L 46 80 M 58 58 L 58 80 M 70 58 L 70 80 / a107: ox head marked with four upright strokes
+1447F / <1447B> M 34 58 L 45 73 M 44 51 L 55 66 M 54 44 L 65 59 M 64 37 L 75 52 / a107a: ox head of open curves with four slanting strokes
+14480 / <anatolian_a_ox 0 0 .72> M 15 81 L 23 104 M 28 81 L 36 104 M 52 81 L 44 104 M 65 81 L 57 104 / a107b: ox head with four slanting strokes below
+14481 / <anatolian_a_beast -2 0> <anatolian_a_bullhead> M 119 42 C 130 52 122 64 126 76 D 126 78 1 M 63 77 L 63 98 M 72 77 L 72 98 M 81 77 L 81 98 M 90 77 L 90 98 / a107c: standing bull with short strokes under the belly
+14482 / M 6 0 C 12 42 76 20 76 58 L 76 98 L 46 98 L 46 66 C 44 48 -6 52 6 0 Z / a108: horn or tusk with a square root
+14483 / <anatolian_a_oxface> M 30 30 C 38 30 42 26 42 16 L 72 16 C 72 26 80 30 94 30 D 46 50 1.2 M 9 90 L 24 90 / a109: calf head in profile without horns
+14484 / M 60 22 L 42 26 L 8 68 L 8 84 C 8 94 14 98 24 98 L 66 98 C 80 98 84 90 84 74 M 8 70 L 28 82 L 28 98 M 92 -2 L 78 18 C 48 18 50 74 82 74 C 114 74 114 28 88 28 C 70 28 70 56 88 54 D 40 50 1.1 / a110: ram head with a large curled horn
+14485 / M 68 100 C 70 72 48 70 16 78 L 4 60 L 44 20 C 54 8 68 2 80 2 C 102 2 102 48 80 48 C 72 48 66 46 64 40 / a110a: ram head outlined in one line, horn curling round
+14486 / M 24 34 C 24 22 22 12 16 9 L 4 8 L 4 -2 C 10 -20 40 -24 46 -6 C 50 6 40 12 32 6 M 46 -2 L 54 36 M 54 36 L 90 36 C 104 38 106 54 104 68 L 100 97 L 84 97 L 92 82 L 82 68 L 48 68 L 44 97 L 28 97 L 34 82 C 34 60 26 50 24 34 D 18 -3 .6 M 35 31 L 40 25 L 45 31 M 42 49 L 47 43 L 52 49 M 56 49 L 61 43 L 66 49 M 70 49 L 75 43 L 80 49 M 49 61 L 54 55 L 59 61 M 63 61 L 68 55 L 73 61 M 103 50 C 112 60 108 76 110 90 / a110b: standing ram with a woolly fleece
+14487 / M 40 20 C 14 20 4 44 4 62 C 4 80 30 82 44 74 Z M 34 20 L 34 4 C 34 -8 47 -8 47 4 L 47 14 M 47 4 C 47 -8 61 -8 61 4 L 74 74 C 90 90 82 102 66 102 C 48 102 44 90 44 74 M 54 32 L 66 32 M 57 48 L 69 48 M 59 64 L 71 64 D 26 42 M 8 74 L 20 66 / a111: sheep head on a long woolly neck
+14488 / M 62 22 L 62 4 C 62 -8 78 -8 78 4 L 78 16 M 78 4 C 78 -8 94 -8 94 4 L 94 46 C 94 62 84 68 70 68 L 40 84 C 22 94 10 76 26 62 L 62 22 M 24 80 L 8 90 C 0 98 8 106 18 100 L 40 84 D 68 40 1.2 / a112: animal head with two round ears and a loaf in the mouth
+14489 / M 23 42 L 42 64 L 23 84 L 4 64 Z M 23 42 C 36 24 24 16 32 -3 M 34 54 C 64 42 44 18 74 0 M 5 88 C 15 88 15 101 5 101 M 43 88 C 33 88 33 101 43 101 / a113: diamond hanging from two wavy lines with small crescents below
+1448A / M 36 46 L 24 22 L 50 34 L 66 34 L 92 24 C 92 42 78 48 74 56 L 74 74 C 74 88 66 90 56 91 L 22 102 C 6 104 2 88 8 80 Z M 58 34 L 58 -8 C 58 -24 80 -24 80 -8 M 12 92 L 24 84 D 48 54 1 / a114: animal head with a crook standing upon it
+1448B / M 24 20 L 18 -12 C 16 -28 36 -28 36 -10 L 36 10 M 36 -10 C 36 -28 56 -28 54 -10 L 50 22 C 64 36 60 56 66 66 C 72 76 72 84 72 98 L 28 98 L 28 66 L 14 66 C 0 64 2 50 8 44 C 16 38 24 32 24 20 M 28 66 L 40 62 D 30 38 1 / a115: hare head and shoulders with two upright ears
+1448C / M 18 28 C 6 10 10 -10 18 -10 C 28 -10 28 14 26 28 M 34 32 C 38 12 48 -2 56 0 C 66 6 52 26 44 44 M 26 28 L 18 28 C 2 32 0 58 14 60 L 26 60 L 18 84 L 4 90 L 4 98 L 26 98 L 36 78 L 68 78 L 76 90 L 94 98 C 104 94 96 84 92 74 C 104 62 100 44 84 44 L 44 44 L 34 32 M 26 28 L 34 32 D 18 44 .9 / a115a: running hare with two long ears
+1448D / M 38 40 C 22 20 26 -4 36 -20 C 50 -4 52 20 44 38 C 48 14 58 -2 76 -12 C 82 8 74 30 56 44 C 60 72 44 92 22 98 C 12 100 4 98 4 88 C 4 70 14 50 38 40 M 4 86 L 18 88 D 30 62 / a116: hare head turned down with two pointed ears
+1448E / M 42 100 L 42 70 L 16 70 C -1 70 -1 44 16 44 L 26 36 L 26 8 C 26 -6 41 -6 41 8 L 41 30 M 41 8 C 41 -6 56 -6 56 8 L 56 36 C 78 44 82 66 84 100 D 38 50 1.2 M 3 57 L 18 57 / a117: animal head and long neck with two rounded ears
+1448F / M 24 38 L 16 10 C 16 -6 30 -4 34 24 C 34 0 50 0 50 38 M 24 38 C 10 48 2 58 5 68 C 10 80 30 80 42 72 M 50 38 L 118 38 C 140 38 156 44 156 58 C 154 68 148 68 142 68 L 138 97 L 118 97 L 128 82 L 126 68 L 66 70 L 66 97 L 48 97 L 54 84 L 52 72 L 42 72 M 42 72 L 42 84 L 28 94 L 44 94 M 114 69 L 112 84 L 98 94 L 114 94 D 26 56 .9 M 8 73 L 18 66 / a118: heavy walking animal with two upright ears
+14490 / M 38 9 L 38 -10 C 38 -24 51 -24 51 -10 L 51 8 M 51 -10 C 51 -24 65 -24 65 -10 L 65 8 L 14 8 C 0 8 0 27 14 27 L 38 27 L 20 100 M 65 8 L 78 100 M 6 27 C 6 50 14 62 30 66 M 20 27 C 20 40 24 46 33 49 M 9 48 L 24 42 / a119: hare-eared figure bending over a toothed curve
+14491 / M 8 30 L 24 14 L 44 20 L 44 44 L 60 66 L 96 90 L 88 100 L 52 82 L 36 70 L 20 100 L 6 100 L 22 60 L 22 38 Z M 24 14 C 22 2 14 -2 6 4 M 38 18 C 36 4 42 -2 52 -2 M 44 44 L 118 44 C 118 60 104 66 60 66 M 64 55 L 110 55 D 29 27 .7 / a120: forepart of a horned winged animal, legs apart
+14492 / <anatolian_a_lionhead 72 0 -1 1> M 32 26 L 24 34 L 26 56 M 26 56 L 36 62 L 38 84 L 28 97 L 48 97 L 54 60 L 100 58 L 112 74 L 108 86 L 98 97 L 120 97 L 126 76 C 118 58 130 40 118 24 L 78 24 M 118 24 C 142 24 128 4 146 -4 M 66 30 C 90 14 108 -6 122 -34 C 134 -8 122 16 100 24 M 28 62 L 22 80 L 6 93 L 24 93 M 92 64 L 90 80 L 74 93 L 92 93 M 26 0 C 18 10 24 20 24 34 / a121: winged lion walking, head turned to look back
+14493 / O 30 20 16 M 20 7 L 20 -14 C 20 -24 30 -24 30 -14 L 30 4 M 30 -14 C 30 -24 40 -24 40 -14 L 40 7 M 21 33 L 4 62 L 4 74 L 46 74 L 46 90 C 46 100 60 100 60 90 L 60 74 L 84 74 C 92 74 92 62 84 62 L 56 62 L 39 33 M 31 46 L 42 63 L 20 63 Z D 25 18 .8 / a122: hare-headed figure with a triangle on the body
+14494 / M 14 6 C 14 -28 58 -28 58 2 L 56 98 L 42 98 L 42 58 C 42 42 28 42 28 58 L 28 98 L 14 98 L 14 44 C 14 26 36 24 36 6 Z M 36 6 L 36 -17 M 36 -7 L 56 -7 M 36 6 L 58 6 D 24 -7 .8 / a123: sphinx-like standing figure with a striped headdress
+14495 / M 4 46 L 18 20 L 30 32 L 94 32 C 108 32 108 46 98 54 L 98 97 L 84 97 L 84 64 L 26 64 L 26 97 L 12 97 L 12 54 Z / a124: standing four-legged animal, plain outline
+14496 / M 40 2 L 88 2 L 74 44 L 110 56 C 122 60 116 76 104 73 L 62 62 L 44 82 L 36 98 L 4 98 L 14 80 L 44 48 Z / a125: animal foreleg and foot with a stretched spur behind
+14497 / M 44 0 L 78 0 L 74 44 L 56 78 L 34 82 L 26 106 L 4 106 L 12 82 L 44 52 Z M 9 92 L 30 94 / a125a: animal leg with a hoof at the foot
+14498 / M 26 34 C 26 -10 76 -10 76 34 L 108 62 L 72 60 L 54 44 L 40 84 C 32 102 4 100 4 80 C 4 64 26 60 26 34 M 76 34 L 54 44 M 65 40 L 90 61 / a126: bent leg with a tail of feathers behind
+:anatolian_a_eagle = O 42 10 9 M 34 8 L 23 14 M 40 19 L 40 32 L 22 28 L 6 4 C -6 40 6 62 34 62 L 30 84 L 20 98 L 42 98 L 47 72 L 50 102 L 55 102
+14499 / <anatolian_a_eagle> <anatolian_a_eagle 110 0 -1 1> / a127: eagle facing us with two heads and spread wings
+:anatolian_a_birdhead = M 3 20 L 22 10 C 28 -4 54 -2 54 20 L 54 32 M 3 20 L 21 26 D 36 15
+:anatolian_a_bird = <anatolian_a_birdhead> M 54 32 L 100 82 C 108 94 96 102 86 94 L 66 84 C 32 90 12 60 21 26 M 40 40 C 38 60 54 68 78 74 M 36 80 L 36 97 L 24 97 M 54 86 L 54 97 L 42 97
+1449A / <anatolian_a_bird> / a128: standing bird with folded wing, facing left
+1449B / O 31 57 27 O 32 14 15 M 19 6 L 4 15 L 18 21 M 21 82 L 14 98 L 48 98 L 41 82 M 13 50 L 20 50 M 28 50 L 35 50 M 43 50 L 50 50 M 13 65 L 20 65 M 28 65 L 35 65 M 43 65 L 50 65 D 32 13 .8 / a129: bird-shaped vase with rows of dashes on the body
+1449C / <anatolian_a_birdhead> M 54 32 C 74 20 84 2 98 -14 C 114 8 108 36 86 46 C 50 60 62 86 104 94 C 82 106 60 96 46 86 C 24 78 14 56 21 26 M 66 26 L 104 4 M 72 40 L 106 20 M 30 80 L 30 97 L 18 97 M 46 86 L 46 97 L 36 97 / a130: standing bird with one wing raised
+1449D / O 40 5 13 D 38 4 .6 M 28 0 L 8 7 L 29 13 M 32 16 C 6 30 6 60 34 74 L 54 118 C 64 92 60 76 44 60 C 84 62 112 36 116 -4 C 98 14 76 20 49 16 M 48 40 C 72 42 88 36 102 20 / a131: flying bird with one wing stretched out behind
+1449E / <anatolian_a_bird 20 0> M 40 34 C 24 38 12 30 8 14 C -2 36 10 58 40 58 / a132: standing bird holding a crescent before its breast
+1449F / M 22 0 L 40 -10 C 46 -28 76 -24 74 0 L 74 14 C 92 40 70 48 52 48 C 18 48 2 28 6 -2 L 20 12 L 41 10 Z M 9 20 L 21 14 M 16 33 L 30 24 M 28 42 L 42 33 D 58 -8 .9 M 44 48 L 38 72 L 76 72 L 70 46 M 48 72 L 42 88 L 28 98 L 48 98 L 58 72 L 64 86 L 54 98 L 74 98 L 74 72 / a133: bird-headed man in a short skirt with a raised wing
+144A0 / M 38 48 L 38 84 C 38 102 66 102 66 84 L 66 22 C 66 -2 28 -2 28 22 C 28 38 46 40 46 24 M 38 48 C 24 44 14 34 8 20 M 38 64 C 22 60 10 52 3 40 M 66 56 L 104 82 / a134: rounded upright body with wavy lines trailing at both sides
+144A1 / M 3 20 L 22 10 C 28 -4 50 -4 50 18 C 50 40 52 58 72 60 M 3 20 L 21 26 C 26 44 14 54 18 70 C 22 84 40 88 52 102 / a135: bird head and neck in open outline
+:anatolian_a_plume = M 30 36 L 30 26 C 30 14 24 14 14 12 C 2 10 4 -2 16 -1 C 34 0 40 12 40 36
+144A2 / <anatolian_a_plume> <anatolian_a_plume 82 0 -1 1> M 70 100 L 70 48 C 70 38 64 36 56 36 L 14 36 L 4 50 L 14 66 L 6 80 L 12 98 L 24 98 L 20 80 L 30 64 L 22 50 L 54 50 L 54 100 / a135a: two plumes above a bending pair of legs
+144A3 / M 36 22 C 48 -8 94 -4 94 32 L 98 74 C 98 88 82 88 80 74 L 72 46 M 36 22 C 56 14 72 28 72 46 C 70 80 44 100 8 102 L 4 66 C 26 58 34 42 36 22 M 6 78 C 34 68 46 46 48 20 M 7 90 C 42 78 58 54 61 26 / a136: folded wing with long feathers
+144A4 / O 16 38 13 D 16 38 .6 M 25 28 L 44 -12 C 50 -26 68 -18 62 -4 L 34 58 M 47 34 L 62 0 C 68 -10 84 -4 78 8 L 54 56 L 34 58 M 18 51 L 18 66 L 8 92 L 22 80 L 26 104 L 32 80 L 40 86 L 42 58 / a137: fly or locust seen aslant with two long wings
+144A5 / M 4 70 C 36 34 84 36 112 62 L 144 42 L 134 70 L 144 98 L 112 78 C 84 104 36 106 4 70 M 56 44 L 78 28 L 90 48 M 56 96 L 78 112 L 90 92 D 27 66 1.2 M 48 56 L 54 65 L 48 74 L 54 83 M 66 56 L 72 65 L 66 74 L 72 83 M 84 56 L 90 65 L 84 74 L 90 83 / a138: fish with fins and wavy scales, facing left
+144A6 / M 3 68 L 26 60 L 33 76 L 10 84 Z M 30 73 L 60 72 L 60 87 L 72 80 L 78 96 L 96 74 L 106 92 C 114 70 130 76 142 74 C 164 74 160 54 180 46 / a139: small square with a long jagged line trailing from it
+144A7 / M 160 96 L 130 96 C 110 96 98 78 82 78 C 62 78 52 100 26 100 C -6 100 -4 52 28 52 C 44 52 44 66 30 66 C 14 66 14 86 28 86 C 46 86 58 64 82 64 C 104 64 114 82 132 82 L 160 82 C 174 82 174 96 160 96 Z / a140: snake or worm with a curled head
+144A8 / O 12 37 9 O 12 55 9 O 12 73 9 M 12 82 C 10 94 16 100 25 104 / a141: three rings in a column with a short tail
+144A9 / M 4 98 L 22 58 L 32 66 L 64 54 C 82 48 80 66 76 80 L 97 84 L 106 58 L 90 66 L 97 46 L 120 46 L 110 94 L 62 88 L 64 68 L 32 80 L 36 94 Z / a142: angular creature with a hooked end
+144AA / M 16 44 C 24 66 34 74 42 70 C 46 66 42 52 54 52 C 64 54 60 69 84 69 L 140 69 M 3 52 C 16 84 30 100 44 98 C 58 96 48 74 60 76 C 70 78 68 88 84 88 L 140 88 / a143: two parallel lines rising at the left, a hump between
+144AB / M 14 92 L 14 80 C 14 70 28 66 22 56 C 10 40 28 34 26 26 C 24 18 18 20 18 26 C 16 36 2 34 4 22 C 8 4 40 4 40 26 C 40 40 30 42 36 52 C 46 68 28 72 28 84 L 28 92 C 28 101 14 101 14 92 Z / a144: seahorse or worm, upright with a curled head
+144AC / M 8 44 C 8 22 4 8 14 -6 L 28 8 L 40 -2 L 46 14 L 62 8 L 62 26 L 78 28 L 70 44 L 82 54 L 68 62 C 66 88 52 106 34 108 L 30 98 C 46 92 50 84 46 72 C 36 78 32 94 20 100 C 12 84 38 62 36 42 C 28 28 20 44 8 44 Z / a145: creature with a spiky back, curled forwards
+144AD / M 12 98 L 12 64 L 24 54 L 9 46 L 9 34 L 24 26 L 6 16 C 6 -2 42 -2 48 14 L 38 26 L 52 38 L 40 50 L 54 62 L 42 70 L 54 98 L 42 98 L 33 78 L 24 98 Z / a146: upright creature with wavy sides and two legs
+144AE / M 44.9 41.3 C 41.7 26.5 46.4 11.2 61.4 6.1 C 74.5 20.2 65.8 31.3 62.1 45.0 C 75.3 37.4 91.2 37.1 100.7 49.8 C 91.4 66.6 78.2 61.8 64.0 62.5 C 75.3 72.6 80.4 87.7 71.3 100.7 C 52.5 97.0 53.0 82.9 47.9 69.7 C 41.7 83.5 29.0 93.1 13.8 88.5 C 11.5 69.4 25.0 65.5 36.1 56.6 C 21.0 55.0 8.0 45.9 7.7 30.0 C 25.1 21.9 33.0 33.6 44.9 41.3 Z / a147: whirling shape with several curling arms
+:anatolian_a_h1 = M 34 0 C 24 0 26 12 24 24 L 12 12 L 6 30 L 18 40 L 6 52 L 18 62 L 12 72 L 24 82 L 24 98 L 34 98
+144AF / <anatolian_a_h1> <anatolian_a_h1 68 0 -1 1> / a148: plant or sprout with jagged paired leaves
+:anatolian_a_h2 = M 52 -14 L 40 4 L 46 22 L 30 8 L 25 22 L 46 44 L 14 24 L 10 40 L 46 68 L 4 46 C 2 72 22 90 46 90 L 46 99 L 52 99
+144B0 / <anatolian_a_h2> <anatolian_a_h2 104 0 -1 1> / a149: broad leaf deeply cut into long lobes
+144B1 / M 33 0 L 33 100 M 12 12 C 6 30 16 42 33 42 M 44 18 C 60 32 52 54 33 56 M 12 54 C -6 66 10 82 33 84 M 54 54 C 72 66 56 82 33 84 / a150: upright stem with four curved branches
+:anatolian_a_h3 = M 33 0 C 18 0 14 12 20 22 C 4 22 4 42 16 46 C -1 48 -1 70 14 72 C 4 84 14 90 22 84 L 18 98 L 33 98 M 24 98 L 33 80
+144B2 / <anatolian_a_h3> <anatolian_a_h3 66 0 -1 1> / a151: leafy tree with a scalloped outline
+:anatolian_a_h4 = M 33 0 C 18 0 16 18 26 26 C 14 14 0 22 2 34 C 4 46 18 46 24 38 L 24 48 C 6 58 10 72 20 78 L 8 98 L 33 98
+144B3 / <anatolian_a_h4> <anatolian_a_h4 66 0 -1 1> M 33 74 L 43 88 L 23 88 Z / a152: three-lobed flower on a waisted base with a triangle
+144B4 / O 42 14 10 O 13 45 10 O 71 45 10 M 42 24 L 42 100 M 21 51 L 42 62 L 63 51 / a153: stem with three round fruits on branches
+144B5 / O 21 31 15 M 14 17 C 12 -6 30 -6 28 17 M 14 17 C 2 4 -4 18 7 25 M 28 17 C 40 4 46 18 35 25 M 16 46 L 16 88 L 9 98 L 33 98 L 26 88 L 26 46 / a154: round flower head with three petals on a tall stem
+144B6 / O 36 72 10 M 14 54 L 6 34 L 26 42 L 36 26 L 46 42 L 66 34 L 58 54 C 76 84 56 100 36 100 C 16 100 -4 84 14 54 / a155: round fruit with three points at the top, a ring inside
+:anatolian_a_st = M 37 45 L 30 45 C 20 45 28 29 17 29 C 8 29 8 37 13 41 M 37 67 L 28 67 C 16 67 24 51 13 51 C 4 51 4 59 9 63 M 37 98 L 20 98 L 20 86 C 20 69 3 71 5 84 M 30 12 C 20 4 16 20 29 22
+144B7 / O 37 18 8 M 31 12 C 28 -6 46 -6 43 12 M 37 26 L 37 98 <anatolian_a_st> <anatolian_a_st 74 0 -1 1> / a156: stepped plant with curled branches and a flower on top
+:anatolian_a_h5 = M 31 0 C 2 0 -2 28 14 28 L 24 22 L 10 50 L 22 52 L 12 76 L 24 78 L 28 99 L 31 99
+144B8 / <anatolian_a_h5> <anatolian_a_h5 62 0 -1 1> / a157: hanging flower in three tiers with a short point
+:anatolian_a_h6 = M 42 14 L 34 26 L 18 8 C 10 26 22 42 36 42 L 36 56 C 26 56 16 50 12 40 C 8 58 20 70 36 72 L 36 80 C 26 80 18 76 14 68 L 4 72 C 2 90 12 98 26 98 L 42 98
+144B9 / <anatolian_a_h6> <anatolian_a_h6 84 0 -1 1> / a158: plant with paired lobes rising from a broad base
+144BA / <anatolian_a_vol 3 20 .84 .72> <anatolian_a_vol 9 52 .7 .72> M 9 3 L 25 -20 M 25 3 L 41 -20 M 41 3 L 57 -20 M 57 3 L 73 -20 M 22 7 L 26 21 M 60 7 L 56 21 M 34 30 L 37 53 M 48 30 L 45 53 M 29 62 L 41 100 L 52 62 / a159: two pairs of volutes on a point with slanting strokes above
+:anatolian_a_lr = O 14 -10 11 O 14 14 11 O 14 38 11
+144BB / <anatolian_a_lr> <anatolian_a_lr 64 0 -1 1> D 32 2 .8 D 32 26 .8 D 32 50 .8 M 21 48 L 21 88 C 21 102 43 102 43 88 L 43 48 / a160: ear of grain, rows of curls on a stalk
+144BC / M 34 28 C 8 28 16 4 4 -12 C 0 -26 18 -26 19 -12 L 22 2 C 24 14 44 14 46 2 L 49 -12 C 50 -26 68 -26 64 -12 C 52 4 60 28 34 28 M 22 2 C 20 -10 34 -10 34 0 C 34 -10 48 -10 46 2 M 34 0 L 34 11 M 26 28 L 26 92 C 26 101 42 101 42 92 L 42 28 M 26 44 L 16 44 L 16 68 L 26 68 M 16 56 L 26 56 M 42 44 L 52 44 L 52 68 L 42 68 M 42 56 L 52 56 / a161: post with a horned top and tied bands
+144BD / M 18 -12 C 18 -22 34 -22 34 -12 L 34 98 L 18 98 Z M 18 2 L 3 -13 M 34 2 L 49 -13 M 18 25 L 3 10 M 34 25 L 49 10 M 18 48 L 3 33 M 34 48 L 49 33 M 18 71 L 3 56 M 34 71 L 49 56 M 18 94 L 3 79 M 34 94 L 49 79 / a162: tall trunk with short slanting twigs at both sides
+144BE / M 36 76 L 36 14 C 36 1 52 1 52 14 L 52 76 C 76 70 72 40 68 18 L 64 0 L 82 0 L 82 20 C 96 74 78 98 44 98 C 10 98 -8 74 6 20 L 6 0 L 24 0 L 20 18 C 16 40 12 70 36 76 / a163: horseshoe-shaped vessel with an upright bar inside
+:anatolian_a_petal = M 34 55 C 30 40 20 26 4 24 C 16 32 20 44 20 55
+:anatolian_a_petals = <anatolian_a_petal> <anatolian_a_petal 84 0 -1 1> M 34 55 L 34 38 C 34 24 50 24 50 38 L 50 55
+144BF / B 3 55 81 68 <anatolian_a_petals> <anatolian_a_petals 0 123 1 -1> / a164: bundle of leaves tied across the middle
+:anatolian_a_side = M 20 24 L 20 98 M 20 24 C 37 46 37 76 20 98 M 20 42 L 6 36 M 20 54 L 4 48 M 20 84 L 6 78 M 20 96 L 4 90 M 15 13 L 7 3 M 24 5 L 16 -5
+144C0 / M 33 -2 L 10 17 L 20 24 L 33 11 L 46 24 L 56 17 Z <anatolian_a_side> <anatolian_a_side 66 0 -1 1> M 20 98 L 46 98 / a165: tied sheaf with a peaked top and short twigs
+:anatolian_a_bow = M 14 22 C 40 42 40 78 14 98 M 3 52 L 32 52 M 3 71 L 32 71
+144C1 / M 45 20 L 45 100 <anatolian_a_bow> <anatolian_a_bow 90 0 -1 1> / a166: upright line between two bows, each crossed by two lines

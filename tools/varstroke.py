@@ -182,7 +182,7 @@ def _pieces(seg):
     if seg[0] == "L":
         return 0
     a = _turn_deg(seg)
-    if BENDS and a < 110 and _s_bend(seg):
+    if _decide(bool(BENDS and a < 110 and _s_bend(seg))):
         return _decide(4)
     return _decide(1 if a < 50 else 2 if a < 110 else 4)
 
@@ -676,9 +676,13 @@ def draw(cs, pen, dx=0, nd=0):
 
 
 def union(cs):
-    pp = pathops.Path()
-    draw(cs, pp.getPen(), nd=3)
-    return pathops.simplify(pp, clockwise=True)
+    for nd in (3, 1, 0):                                    # the joining now and then fails on a many-stroke picture: rounded a little differently it works
+        pp = pathops.Path()
+        draw(cs, pp.getPen(), nd=nd)
+        try:
+            return pathops.simplify(pp, clockwise=True)
+        except pathops.PathOpsError:
+            if not nd: raise
 
 
 def bounds(cs):

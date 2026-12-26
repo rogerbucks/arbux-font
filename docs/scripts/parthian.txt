@@ -1,0 +1,43 @@
+PARTHIAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Inscriptional Parthian runs from right to left. Its letters are flat bars that bend down to the left, round bows and plain stems, as tall as capitals; some rise higher or go below the line. The last eight characters are numbers.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10B40 | 𐭀 | letter | none | normal | no | 1 | a stem at the right on a long bar, with a leaning stroke at its left
+U+10B41 | 𐭁 | letter | none | normal | no | 1 | a wide bow open at the left, with a wave in its top and a long foot
+U+10B42 | 𐭂 | letter | none | normal | no | 1 | a cup whose right side runs back down to the left in a long bow
+U+10B43 | 𐭃 | letter | none | normal | yes | 2 | a hooked bar whose right end bends down to the left, with a small arch below
+U+10B44 | 𐭄 | letter | bottom/middle left/middle | normal | no | 1 | two stems joined by a bar, the left one with a loop at its foot
+U+10B45 | 𐭅 | letter | none | normal | no | 1 | a wide round hook, open at the left
+U+10B46 | 𐭆 | letter | none | normal | no | 1 | a narrow wavy stroke like Latin s
+U+10B47 | 𐭇 | letter | none | normal | no | 1 | a tall peak with two hollow sides, joined to a stem at the right
+U+10B48 | 𐭈 | letter | none | normal | no | 2 | two hooked bars side by side, each bending down to the left
+U+10B49 | 𐭉 | letter | none | normal | no | 1 | a stem whose foot bends to the left
+U+10B4A | 𐭊 | letter | none | normal | no | 1 | a hooked bar whose right end bends down into a long foot to the left
+U+10B4B | 𐭋 | letter | none | tall | no | 1 | a bow open at the left with a tall stem on top
+U+10B4C | 𐭌 | letter | none | tall | no | 1 | a hooked bar with a tall curved stroke through it and a leg at the right
+U+10B4D | 𐭍 | letter | none | normal | yes | 1 | a stem that goes below the line and turns into a long bar to the left
+U+10B4E | 𐭎 | letter | none | normal | no | 1 | a flat gate whose legs bend to the left
+U+10B4F | 𐭏 | letter | none | normal | no | 1 | a bow open at the left, with a small hook at its top left
+U+10B50 | 𐭐 | letter | none | tall | no | 1 | a tall peak: a leg that bends to the left, and a bow down the right side
+U+10B51 | 𐭑 | letter | none | normal | yes | 1 | a cup joined to a long leaning stroke that ends in a bar to the left below the line
+U+10B52 | 𐭒 | letter | none | normal | no | 1 | a hooked bar with two legs that bend to the left
+U+10B53 | 𐭓 | letter | none | normal | no | 1 | a hooked bar whose right end bends down to the left
+U+10B54 | 𐭔 | letter | none | normal | yes | 1 | a hooked stem with two arms that rise to the right
+U+10B55 | 𐭕 | letter | none | tall | no | 1 | like Latin h with leaning legs
+U+10B58 | 𐭘 | letter | none | tall | no | 1 | the number one: a tall stem whose foot bends to the left
+U+10B59 | 𐭙 | letter | none | tall | no | 2 | the number two: two tall stems whose feet bend to the left
+U+10B5A | 𐭚 | letter | none | tall | no | 3 | the number three: three tall stems whose feet bend to the left
+U+10B5B | 𐭛 | letter | none | tall | no | 4 | the number four: four tall stems whose feet bend to the left
+U+10B5C | 𐭜 | letter | none | normal | no | 1 | the number ten: a cup whose left side runs down in a long bow to the right
+U+10B5D | 𐭝 | letter | middle/top middle/right | normal | no | 1 | the number twenty: like the digit 9 with a long flat foot
+U+10B5E | 𐭞 | letter | none | tall | no | 1 | the number one hundred: a long winding stroke over a bar
+U+10B5F | 𐭟 | letter | none | tall | no | 1 | the number one thousand: a bow open at the left with a short stem on top

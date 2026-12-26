@@ -1,0 +1,594 @@
+ANATOLIAN: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+Anatolian hieroglyphs are pictures of people, animals, buildings and tools, and plain line signs for syllables.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+14400 | 𔐀 | 88 | 108 | a001: head in profile with one hand raised to the mouth, meaning I
+U+14401 | 𔐁 | 57 | 144 | a002: standing woman in a long skirt, one hand raised to the mouth
+U+14402 | 𔐂 | 60 | 144 | a003: standing man in a long robe holding an upright staff
+U+14403 | 𔐃 | 60 | 147 | a004: mountain god with pointed hat, raised arms and a skirt of scales
+U+14404 | 𔐄 | 74 | 103 | a005: small dancing figure with spread arms and a round open mouth
+U+14405 | 𔐅 | 88 | 109 | a006: head in profile with one arm stretched out forwards
+U+14406 | 𔐆 | 87 | 109 | a007: person in profile raising a round loaf of bread to the mouth
+U+14407 | 𔐇 | 87 | 109 | a008: person in profile raising a drinking bowl to the mouth
+U+14408 | 𔐈 | 175 | 109 | a009: two people face to face, embracing with crossed arms
+U+14409 | 𔐉 | 104 | 106 | a010: large head in profile with hair rolled at the neck
+U+1440A | 𔐊 | 104 | 106 | a010a: large head in profile with three ringed stalks inside
+U+1440B | 𔐋 | 62 | 125 | a011: head in profile wearing a tall flat-topped hat
+U+1440C | 𔐌 | 47 | 132 | a012: head in profile above a heart-shaped jar
+U+1440D | 𔐍 | 147 | 93 | a013: animal-like head with a tongue or loaf at the mouth
+U+1440E | 𔐎 | 68 | 125 | a014: head with a loaf at the mouth, set on a leg
+U+1440F | 𔐏 | 88 | 114 | a015: head in profile wearing a tall pointed hood
+U+14410 | 𔐐 | 76 | 134 | a016: hooded head beneath a pair of volutes, a royal title
+U+14411 | 𔐑 | 55 | 103 | a017: tall narrow cone with a central line and a crossbar
+U+14412 | 𔐒 | 71 | 130 | a018: tall cone beneath a pair of volutes, meaning great king
+U+14413 | 𔐓 | 33 | 111 | a019: outline of a face in profile, forehead to neck
+U+14414 | 𔐔 | 28 | 147 | a020: face in profile with an eye and a hooked horn on the forehead
+U+14415 | 𔐕 | 96 | 116 | a021: face in profile beside a heart-shaped jar
+U+14416 | 𔐖 | 61 | 116 | a022: face in profile with the tongue put out
+U+14417 | 𔐗 | 119 | 126 | a023: two facing faces with a ring and three bars between them
+U+14418 | 𔐘 | 129 | 116 | a024: two facing faces with a tall vase between them
+U+14419 | 𔐙 | 193 | 67 | a025: wide open eye, one almond shape inside another
+U+1441A | 𔐚 | 92 | 104 | a026: long pointed ear or muzzle with one round hole
+U+1441B | 𔐛 | 92 | 103 | a026a: pointed ear or muzzle above a pair of curled uprights
+U+1441C | 𔐜 | 102 | 97 | a027: bent arm with a bracelet, the hand holding a bowl
+U+1441D | 𔐝 | 116 | 104 | a028: bent arm with the hand grasping a spear
+U+1441E | 𔐞 | 139 | 103 | a029: long fist laid on a rounded blade
+U+1441F | 𔐟 | 125 | 144 | a030: two raised hands with a crossed cord and a wavy band between
+U+14420 | 𔐠 | 105 | 139 | a031: two crossed forearms with the hands raised
+U+14421 | 𔐡 | 116 | 84 | a032: bent arm with the elbow down and a bracelet
+U+14422 | 𔐢 | 76 | 128 | a033: bent arm with a bracelet and a diamond above the hand
+U+14423 | 𔐣 | 111 | 106 | a034: open hand pointing up, two rounded lumps beside the fingers
+U+14424 | 𔐤 | 87 | 104 | a035: hand drawn as slanting lines with a hooked thumb
+U+14425 | 𔐥 | 85 | 110 | a036: hand of slanting lines with a hooked thumb and hooked finger
+U+14426 | 𔐦 | 143 | 92 | a037: open hand with two fingers raised and one stretched out
+U+14427 | 𔐧 | 90 | 103 | a038: hand with finger and thumb apart, on a tapering arm
+U+14428 | 𔐨 | 218 | 68 | a039: clenched fist and forearm with a bracelet
+U+14429 | 𔐩 | 133 | 112 | a039a: clenched fist with a bracelet holding an upright pole
+U+1442A | 𔐪 | 181 | 80 | a040: plain forearm ending in a square stump
+U+1442B | 𔐫 | 213 | 75 | a041: hand reaching down with a bracelet on the wrist
+U+1442C | 𔐬 | 155 | 77 | a041a: hand drawn as one curling line and two falling lines
+U+1442D | 𔐭 | 109 | 134 | a042: two hands hanging down side by side with bracelets
+U+1442E | 𔐮 | 50 | 134 | a043: hand hanging down with a bracelet on the wrist
+U+1442F | 𔐯 | 208 | 67 | a044: two open hands joined back to back, pointing left and right
+U+14430 | 𔐰 | 90 | 155 | a045: flat hand between two pairs of bar and crescent
+U+14431 | 𔐱 | 107 | 131 | a045a: flat hand with one ring above and one below
+U+14432 | 𔐲 | 79 | 176 | a046: flat hand under a cone, with bar and crescent below
+U+14433 | 𔐳 | 87 | 160 | a046a: flat hand under a cone, with a ring below
+U+14434 | 𔐴 | 107 | 130 | a046b: flat hand under volutes, with a ring below
+U+14435 | 𔐵 | 147 | 94 | a047: flat hand resting on an upright post
+U+14436 | 𔐶 | 133 | 89 | a048: hand and arm with a small two-lobed object below
+U+14437 | 𔐷 | 112 | 124 | a049: flat hand laid across a broad dagger
+U+14438 | 𔐸 | 126 | 118 | a050: clenched fist holding a bundle of three upright stalks
+U+14439 | 𔐹 | 116 | 128 | a051: clenched fist above a pointed blade with short bars inside
+U+1443A | 𔐺 | 100 | 152 | a052: open hand with a bracelet above a hanging dagger
+U+1443B | 𔐻 | 127 | 116 | a053: closed hand gripping a broad dagger, blade downwards
+U+1443C | 𔐼 | 97 | 105 | a054: two mirrored hands curving down, back to back
+U+1443D | 𔐽 | 161 | 70 | a055: hand grasping a slanting club
+U+1443E | 𔐾 | 222 | 70 | a056: hand pointing forwards with the thumb bent down
+U+1443F | 𔐿 | 52 | 127 | a057: bent arm folded over with the hand at the top
+U+14440 | 𔑀 | 63 | 132 | a058: bent folded arm with a curled stalk in the hand
+U+14441 | 𔑁 | 245 | 62 | a059: open hand and forearm with a bracelet, fingers forwards
+U+14442 | 𔑂 | 217 | 61 | a060: open hand and arm left open at both ends
+U+14443 | 𔑃 | 113 | 135 | a061: open hand above a leg-like shape with two small crescents
+U+14444 | 𔑄 | 145 | 105 | a062: open hand with a bracelet resting on an upright post
+U+14445 | 𔑅 | 215 | 67 | a063: closed rounded hand and arm with a bracelet, thumb up
+U+14446 | 𔑆 | 236 | 57 | a064: angular open hand with two long level bars
+U+14447 | 𔑇 | 47 | 137 | a065: raised open hand and forearm with a bracelet
+U+14448 | 𔑈 | 35 | 137 | a066: raised mitten-shaped hand, thumb to the right, with a bracelet
+U+14449 | 𔑉 | 81 | 104 | a066a: partial arm of loose lines with two short strokes
+U+1444A | 𔑊 | 158 | 112 | a066b: two mirrored arms, each forked at the hand and the foot
+U+1444B | 𔑋 | 117 | 119 | a066c: two mirrored forked arms, each with a bar across the top
+U+1444C | 𔑌 | 158 | 85 | a067: long arm with a two-pronged hand and one short leg
+U+1444D | 𔑍 | 147 | 92 | a068: upturned flat hand resting on an upright post
+U+1444E | 𔑎 | 186 | 68 | a069: fist drawn as plain bars with a square knob on top
+U+1444F | 𔑏 | 41 | 109 | a070: bent finger hook with a peaked top, long side left
+U+14450 | 𔑐 | 41 | 109 | a071: bent finger hook with a peaked top, long side right
+U+14451 | 𔑑 | 86 | 103 | a072: two raised hands joined below into one cup
+U+14452 | 𔑒 | 75 | 103 | a073: upright fist on a cuff with bands tied at both sides
+U+14453 | 𔑓 | 51 | 103 | a074: upright fist with a finger pointing left, bars on the wrist
+U+14454 | 𔑔 | 113 | 94 | a075: drooping hand with two long fingers pointing left
+U+14455 | 𔑕 | 93 | 87 | a076: hand drooping from a banded cuff, two fingers down
+U+14456 | 𔑖 | 105 | 104 | a077: curving tapered arm with a loop and two short branches
+U+14457 | 𔑗 | 75 | 107 | a078: limp hand hanging from a cuff, three long fingers
+U+14458 | 𔑘 | 75 | 87 | a079: plain upright oval
+U+14459 | 𔑙 | 83 | 107 | a080: striding legs with two short lines at each side of the waist
+U+1445A | 𔑚 | 137 | 79 | a081: ankle boot with short lines around it like wings
+U+1445B | 𔑛 | 67 | 102 | a082: tall boot with a band at the top
+U+1445C | 𔑜 | 106 | 102 | a083: tall boot with stepped lines crossing behind it
+U+1445D | 𔑝 | 154 | 66 | a084: leg lying level with the foot turned down, banded top
+U+1445E | 𔑞 | 116 | 88 | a085: leg lying level with a second shape resting on it
+U+1445F | 𔑟 | 75 | 145 | a086: tall boot beneath a leg lying level
+U+14460 | 𔑠 | 128 | 93 | a087: two legs lying level, one behind the other
+U+14461 | 𔑡 | 154 | 66 | a088: leg lying level with the foot turned up
+U+14462 | 𔑢 | 158 | 61 | a089: lower leg lying level, open at one end
+U+14463 | 𔑣 | 125 | 69 | a090: ankle boot pointing left with a seam, meaning walk
+U+14464 | 𔑤 | 111 | 91 | a091: ankle boot pointing left with a slanting ladder
+U+14465 | 𔑥 | 83 | 121 | a092: ankle boot with a ladder above and two wheels below
+U+14466 | 𔑦 | 125 | 69 | a093: ankle boot pointing right with a seam
+U+14467 | 𔑧 | 111 | 91 | a094: ankle boot pointing right with a slanting ladder
+U+14468 | 𔑨 | 65 | 112 | a095: two boots pointing right, one above the other
+U+14469 | 𔑩 | 285 | 53 | a096: two boots with their toes facing each other
+U+1446A | 𔑪 | 112 | 120 | a097: head of a lion or leopard, mouth open, spotted mane
+U+1446B | 𔑫 | 123 | 125 | a097a: walking lion with its tail curled over the back
+U+1446C | 𔑬 | 94 | 116 | a098: donkey head and neck with two tall ears
+U+1446D | 𔑭 | 142 | 114 | a098a: standing dog with a collar and a raised tail
+U+1446E | 𔑮 | 95 | 114 | a099: horse head and neck with a short bristling mane
+U+1446F | 𔑯 | 68 | 107 | a100: donkey head hanging down, one long ear
+U+14470 | 𔑰 | 62 | 103 | a100a: rounded pouch-like animal muzzle drawn with loose lines
+U+14471 | 𔑱 | 103 | 116 | a101: donkey head with a bristling mane and a round bell below
+U+14472 | 𔑲 | 103 | 116 | a101a: donkey head with long ears and a bristling mane
+U+14473 | 𔑳 | 153 | 120 | a102: stag head with two broad branching antlers
+U+14474 | 𔑴 | 106 | 122 | a102a: standing stag with branching antlers
+U+14475 | 𔑵 | 48 | 109 | a103: single stag antler with short branches
+U+14476 | 𔑶 | 96 | 110 | a104: gazelle head with one long ringed horn swept back
+U+14477 | 𔑷 | 132 | 66 | a104a: scalloped edge beside a square flap under a level line
+U+14478 | 𔑸 | 82 | 126 | a104b: standing wild goat with one large curved horn
+U+14479 | 𔑹 | 114 | 100 | a104c: wild goat with a large curved horn, lying down
+U+1447A | 𔑺 | 103 | 117 | a105: ox head in profile with two curved horns
+U+1447B | 𔑻 | 91 | 104 | a105a: ox head reduced to a few open curves
+U+1447C | 𔑼 | 111 | 107 | a105b: standing bull with crescent horns and a tufted tail
+U+1447D | 𔑽 | 123 | 108 | a106: animal head lying over a bowl-shaped arc with teeth
+U+1447E | 𔑾 | 103 | 117 | a107: ox head marked with four upright strokes
+U+1447F | 𔑿 | 91 | 104 | a107a: ox head of open curves with four slanting strokes
+U+14480 | 𔒀 | 77 | 112 | a107b: ox head with four slanting strokes below
+U+14481 | 𔒁 | 111 | 107 | a107c: standing bull with short strokes under the belly
+U+14482 | 𔒂 | 78 | 101 | a108: horn or tusk with a square root
+U+14483 | 𔒃 | 127 | 93 | a109: calf head in profile without horns
+U+14484 | 𔒄 | 105 | 105 | a110: ram head with a large curled horn
+U+14485 | 𔒅 | 100 | 100 | a110a: ram head outlined in one line, horn curling round
+U+14486 | 𔒆 | 91 | 122 | a110b: standing ram with a woolly fleece
+U+14487 | 𔒇 | 81 | 107 | a111: sheep head on a long woolly neck
+U+14488 | 𔒈 | 102 | 101 | a112: animal head with two round ears and a loaf in the mouth
+U+14489 | 𔒉 | 73 | 103 | a113: diamond hanging from two wavy lines with small crescents below
+U+1448A | 𔒊 | 72 | 126 | a114: animal head with a crook standing upon it
+U+1448B | 𔒋 | 59 | 123 | a115: hare head and shoulders with two upright ears
+U+1448C | 𔒌 | 92 | 113 | a115a: running hare with two long ears
+U+1448D | 𔒍 | 61 | 124 | a116: hare head turned down with two pointed ears
+U+1448E | 𔒎 | 88 | 99 | a117: animal head and long neck with two rounded ears
+U+1448F | 𔒏 | 173 | 91 | a118: heavy walking animal with two upright ears
+U+14490 | 𔒐 | 65 | 124 | a119: hare-eared figure bending over a toothed curve
+U+14491 | 𔒑 | 120 | 104 | a120: forepart of a horned winged animal, legs apart
+U+14492 | 𔒒 | 108 | 136 | a121: winged lion walking, head turned to look back
+U+14493 | 𔒓 | 72 | 124 | a122: hare-headed figure with a triangle on the body
+U+14494 | 𔒔 | 51 | 123 | a123: sphinx-like standing figure with a striped headdress
+U+14495 | 𔒕 | 126 | 85 | a124: standing four-legged animal, plain outline
+U+14496 | 𔒖 | 114 | 103 | a125: animal foreleg and foot with a stretched spur behind
+U+14497 | 𔒗 | 71 | 113 | a125a: animal leg with a hoof at the foot
+U+14498 | 𔒘 | 106 | 103 | a126: bent leg with a tail of feathers behind
+U+14499 | 𔒙 | 99 | 109 | a127: eagle facing us with two heads and spread wings
+U+1449A | 𔒚 | 103 | 104 | a128: standing bird with folded wing, facing left
+U+1449B | 𔒛 | 55 | 108 | a129: bird-shaped vase with rows of dashes on the body
+U+1449C | 𔒜 | 91 | 118 | a130: standing bird with one wing raised
+U+1449D | 𔒝 | 91 | 129 | a131: flying bird with one wing stretched out behind
+U+1449E | 𔒞 | 121 | 104 | a132: standing bird holding a crescent before its breast
+U+1449F | 𔒟 | 67 | 123 | a133: bird-headed man in a short skirt with a raised wing
+U+144A0 | 𔒠 | 107 | 97 | a134: rounded upright body with wavy lines trailing at both sides
+U+144A1 | 𔒡 | 68 | 106 | a135: bird head and neck in open outline
+U+144A2 | 𔒢 | 74 | 103 | a135a: two plumes above a bending pair of legs
+U+144A3 | 𔒣 | 95 | 106 | a136: folded wing with long feathers
+U+144A4 | 𔒤 | 63 | 129 | a137: fly or locust seen aslant with two long wings
+U+144A5 | 𔒥 | 174 | 83 | a138: fish with fins and wavy scales, facing left
+U+144A6 | 𔒦 | 334 | 55 | a139: small square with a long jagged line trailing from it
+U+144A7 | 𔒧 | 331 | 52 | a140: snake or worm with a curled head
+U+144A8 | 𔒨 | 31 | 79 | a141: three rings in a column with a short tail
+U+144A9 | 𔒩 | 219 | 56 | a142: angular creature with a hooked end
+U+144AA | 𔒪 | 244 | 58 | a143: two parallel lines rising at the left, a hump between
+U+144AB | 𔒫 | 45 | 94 | a144: seahorse or worm, upright with a curled head
+U+144AC | 𔒬 | 65 | 122 | a145: creature with a spiky back, curled forwards
+U+144AD | 𔒭 | 57 | 99 | a146: upright creature with wavy sides and two legs
+U+144AE | 𔒮 | 105 | 93 | a147: whirling shape with several curling arms
+U+144AF | 𔒯 | 66 | 103 | a148: plant or sprout with jagged paired leaves
+U+144B0 | 𔒰 | 89 | 118 | a149: broad leaf deeply cut into long lobes
+U+144B1 | 𔒱 | 64 | 100 | a150: upright stem with four curved branches
+U+144B2 | 𔒲 | 63 | 103 | a151: leafy tree with a scalloped outline
+U+144B3 | 𔒳 | 64 | 103 | a152: three-lobed flower on a waisted base with a triangle
+U+144B4 | 𔒴 | 83 | 97 | a153: stem with three round fruits on branches
+U+144B5 | 𔒵 | 38 | 103 | a154: round flower head with three petals on a tall stem
+U+144B6 | 𔒶 | 95 | 74 | a155: round fruit with three points at the top, a ring inside
+U+144B7 | 𔒷 | 70 | 103 | a156: stepped plant with curled branches and a flower on top
+U+144B8 | 𔒸 | 58 | 104 | a157: hanging flower in three tiers with a short point
+U+144B9 | 𔒹 | 87 | 96 | a158: plant with paired lobes rising from a broad base
+U+144BA | 𔒺 | 65 | 124 | a159: two pairs of volutes on a point with slanting strokes above
+U+144BB | 𔒻 | 46 | 123 | a160: ear of grain, rows of curls on a stalk
+U+144BC | 𔒼 | 56 | 123 | a161: post with a horned top and tied bands
+U+144BD | 𔒽 | 41 | 121 | a162: tall trunk with short slanting twigs at both sides
+U+144BE | 𔒾 | 84 | 104 | a163: horseshoe-shaped vessel with an upright bar inside
+U+144BF | 𔒿 | 105 | 79 | a164: bundle of leaves tied across the middle
+U+144C0 | 𔓀 | 62 | 108 | a165: tied sheaf with a peaked top and short twigs
+U+144C1 | 𔓁 | 115 | 79 | a166: upright line between two bows, each crossed by two lines
+U+144C2 | 𔓂 | 112 | 103 | a167: rounded gate with an inner doorway of bars and blocks standing out all round
+U+144C3 | 𔓃 | 59 | 123 | a168: tree with a round drooping crown and a trunk that widens at the foot
+U+144C4 | 𔓄 | 22 | 106 | a169: tall narrow box crossed by three bars
+U+144C5 | 𔓅 | 71 | 123 | a170: plant stem opening into two side leaves and a striped bud
+U+144C6 | 𔓆 | 49 | 123 | a171: plant post with a bud on top, two pairs of side shoots and two inner lines
+U+144C7 | 𔓇 | 97 | 103 | a172: curved branch with three twigs on its upper side
+U+144C8 | 𔓈 | 34 | 113 | a173: long shaft ending in a leaf shaped blade, with a small loop near the top
+U+144C9 | 𔓉 | 103 | 92 | a174: lily flower with an upright middle petal, two side petals and two stamens
+U+144CA | 𔓊 | 177 | 51 | a175: lying tongue with a band across and a notched root at the right
+U+144CB | 𔓋 | 88 | 104 | a176: two lying tongues, one above the other, pointing opposite ways
+U+144CC | 𔓌 | 86 | 105 | a177: lying tongue with an upright peg passing behind it
+U+144CD | 𔓍 | 93 | 98 | a178: lying tongue on a slanting handle with two cross strokes at its foot
+U+144CE | 𔓎 | 75 | 73 | a179: rounded head shape with two eye spots and two legs at the foot
+U+144CF | 𔓏 | 75 | 73 | a180: upright oval split by a zigzag crack
+U+144D0 | 𔓐 | 126 | 73 | a181: rounded loaf shape with six dots inside
+U+144D1 | 𔓑 | 250 | 59 | a182: wide bowl with a line inside and a row of short strokes under it
+U+144D2 | 𔓒 | 241 | 59 | a183: domed loaf with a flat foot, cut by five lines
+U+144D3 | 𔓓 | 161 | 69 | a184: thick crescent bowl with a small disc above it
+U+144D4 | 𔓔 | 161 | 69 | a185: thick crescent bowl with a small triangle above it
+U+144D5 | 𔓕 | 97 | 97 | a186: star with four points
+U+144D6 | 𔓖 | 106 | 77 | a187: two three pronged crescents standing back to back
+U+144D7 | 𔓗 | 104 | 63 | a188: ring with a jagged edge like a sun
+U+144D8 | 𔓘 | 98 | 77 | a189: rosette flower with six petals round a middle ring
+U+144D9 | 𔓙 | 243 | 75 | a190: winged sun disc with a fan shaped tail
+U+144DA | 𔓚 | 73 | 124 | a191: long upright oval with a middle line and three lobes on each side
+U+144DB | 𔓛 | 110 | 92 | a192: upright post with two pairs of bent arms
+U+144DC | 𔓜 | 112 | 82 | a193: round bodied pot with a short neck and a wide opening cut in the foot
+U+144DD | 𔓝 | 92 | 124 | a194: omega shaped curl of hair crowned with a fan of petals
+U+144DE | 𔓞 | 120 | 95 | a195: omega shaped curl with both ends turned up
+U+144DF | 𔓟 | 53 | 101 | a196: upright post opening out at the top with a middle line
+U+144E0 | 𔓠 | 81 | 101 | a197: open topped post with a loop at the left and a spike at the right
+U+144E1 | 𔓡 | 43 | 100 | a198: three upright wavy lines side by side
+U+144E2 | 𔓢 | 121 | 93 | a199: block shaped doorway between two horns that curve outward
+U+144E3 | 𔓣 | 206 | 61 | a200: doorway between two bending horns with a tassel hanging from each
+U+144E4 | 𔓤 | 287 | 58 | a201: wide stepped block with a doorway in the foot
+U+144E5 | 𔓥 | 106 | 85 | a202: fist with the arm to the right and a knob on top
+U+144E6 | 𔓦 | 143 | 63 | a202a: fist with the arm to the right and a knob inside it
+U+144E7 | 𔓧 | 93 | 99 | a202b: closed fist under an oval that holds small strokes
+U+144E8 | 𔓨 | 253 | 58 | a203: large lying block with a small lug at each end
+U+144E9 | 𔓩 | 275 | 63 | a204: upright block between two sloping double arms
+U+144EA | 𔓪 | 85 | 72 | a205: box holding a post whose top curls to both sides
+U+144EB | 𔓫 | 123 | 72 | a206: box holding two upright arrows
+U+144EC | 𔓬 | 95 | 104 | a207: pair of long legs joined at the top with double loops at the sides
+U+144ED | 𔓭 | 98 | 108 | a207a: two lions back to back with a pointed peak between them
+U+144EE | 𔓮 | 50 | 103 | a208: tall tapering pillar with a loop at each side
+U+144EF | 𔓯 | 32 | 94 | a209: tall arch open at the foot
+U+144F0 | 𔓰 | 74 | 94 | a209a: tall arch with a slanting stroke at the right
+U+144F1 | 𔓱 | 47 | 101 | a210: tall arch standing on two slanting strokes
+U+144F2 | 𔓲 | 50 | 103 | a211: tall tapering arch with one loop at the left and two at the right
+U+144F3 | 𔓳 | 176 | 72 | a212: stepped band with a middle line running along it
+U+144F4 | 𔓴 | 180 | 70 | a213: double line stepping down to the right with a hook below
+U+144F5 | 𔓵 | 112 | 79 | a214: open stepped shape ending in a hook at the right
+U+144F6 | 𔓶 | 126 | 73 | a215: rounded stone with two wavy strokes inside
+U+144F7 | 𔓷 | 126 | 73 | a215a: rounded stone divided by an upright line
+U+144F8 | 𔓸 | 50 | 94 | a216: upright body with lumps at the top right and a column of short strokes
+U+144F9 | 𔓹 | 46 | 108 | a216a: upright body with lumps standing on a ring, with a middle line
+U+144FA | 𔓺 | 74 | 100 | a217: open upright case with a bump at the right, between two small hooks
+U+144FB | 𔓻 | 53 | 104 | a218: club with a bump at the right, between two small hooks
+U+144FC | 𔓼 | 66 | 101 | a219: upright band with four loops at its sides, turning into a coil at the foot
+U+144FD | 𔓽 | 35 | 107 | a220: two tipped upright shape with two bands and a bump at the right
+U+144FE | 𔓾 | 91 | 92 | a221: two bent bands, a small one inside a large one
+U+144FF | 𔓿 | 104 | 99 | a222: two curved bands with a row of slanting strokes at the left
+U+14500 | 𔔀 | 85 | 94 | a223: two curved lines, one inside the other, like a bend in a road
+U+14501 | 𔔁 | 92 | 111 | a224: three slanting lines crossed by three others
+U+14502 | 𔔂 | 55 | 103 | a225: tall pointed peak with four short strokes inside
+U+14503 | 𔔃 | 40 | 123 | a226: pointed peak under a disc filled with crossing lines
+U+14504 | 𔔄 | 55 | 122 | a227: pointed peak above a foot or shoe, joined by a slanting stroke
+U+14505 | 𔔅 | 95 | 103 | a227a: pointed peak with a loop at the left and a spike at the right
+U+14506 | 𔔆 | 99 | 103 | a228: two pointed peaks side by side with short strokes inside
+U+14507 | 𔔇 | 84 | 121 | a229: two pointed peaks with a small diamond above the gap
+U+14508 | 𔔈 | 99 | 103 | a230: two pointed peaks on a double base line
+U+14509 | 𔔉 | 143 | 103 | a231: three pointed peaks on a double base line with short strokes inside
+U+1450A | 𔔊 | 88 | 103 | a232: three narrow rounded peaks tied together by two level lines
+U+1450B | 𔔋 | 116 | 103 | a233: four narrow rounded peaks standing side by side
+U+1450C | 𔔌 | 76 | 123 | a234: fortress wall with three rounded towers, the middle one tallest, and two slots
+U+1450D | 𔔍 | 113 | 83 | a235: fortress wall with three equal rounded towers and two level lines
+U+1450E | 𔔎 | 129 | 73 | a236: wall topped by four round battlements with two level lines
+U+1450F | 𔔏 | 87 | 118 | a237: city gate with three round towers, an arched doorway and hatched side walls
+U+14510 | 𔔐 | 89 | 100 | a238: gate frame with a crossed panel over an arched doorway
+U+14511 | 𔔑 | 89 | 100 | a239: block notched at top and foot with a lying box in the middle
+U+14512 | 𔔒 | 162 | 72 | a240: wide building with a flat roof band and a row of columns
+U+14513 | 𔔓 | 116 | 100 | a241: building with columns whose upper corners curl round two dots
+U+14514 | 𔔔 | 162 | 72 | a242: wide box holding a comb of three teeth over two short posts
+U+14515 | 𔔕 | 109 | 73 | a243: low seat with a tall rounded back and a slanting band
+U+14516 | 𔔖 | 186 | 58 | a244: stepped block, high at the left and low at the right, with a cross line
+U+14517 | 𔔗 | 105 | 103 | a245: stepped block standing on an upright post
+U+14518 | 𔔘 | 54 | 147 | a246: stepped block above an upright hand with a wrist band
+U+14519 | 𔔙 | 98 | 78 | a247: square block with a half round bite in each side
+U+1451A | 𔔚 | 66 | 117 | a248: square block with half round sides standing on a post
+U+1451B | 𔔛 | 64 | 123 | a249: square block under an oval that holds two upright lines and two small loops
+U+1451C | 𔔜 | 85 | 109 | a250: square block under a wide band whose ends curl inward
+U+1451D | 𔔝 | 69 | 123 | a251: tall block with half round bites above and a panel of upright bars below
+U+1451E | 𔔞 | 98 | 78 | a252: square block with half round bites, crossed by a slanting ladder
+U+1451F | 𔔟 | 98 | 78 | a253: square block crossed by a slanting ladder
+U+14520 | 𔔠 | 146 | 60 | a254: leaning four sided block crossed by two slanting lines
+U+14521 | 𔔡 | 98 | 78 | a255: square with hollow sides and a ring in the middle
+U+14522 | 𔔢 | 98 | 78 | a256: square inside a larger square
+U+14523 | 𔔣 | 83 | 78 | a257: upright square with two level lines inside
+U+14524 | 𔔤 | 98 | 65 | a258: plain square block
+U+14525 | 𔔥 | 43 | 100 | a259: tall narrow box with three smaller boxes inside
+U+14526 | 𔔦 | 83 | 78 | a260: upright square with three short level lines inside
+U+14527 | 𔔧 | 63 | 92 | a261: tall block with a square shoulder standing out at the right
+U+14528 | 𔔨 | 85 | 92 | a262: tall double frame with a bolt passing through its right side
+U+14529 | 𔔩 | 160 | 58 | a263: wide block with a narrower foot
+U+1452A | 𔔪 | 177 | 67 | a264: stepped altar in double outline with an upright and a level line inside
+U+1452B | 𔔫 | 64 | 125 | a265: pot with a rolled rim holding a stem that opens like horns
+U+1452C | 𔔬 | 64 | 115 | a266: foot or low boot resting on a tall stand
+U+1452D | 𔔭 | 73 | 100 | a267: stepped block holding three rings that hang from one point
+U+1452E | 𔔮 | 73 | 100 | a267a: stepped block in double outline
+U+1452F | 𔔯 | 79 | 101 | a268: three rings hanging on cords from one point
+U+14530 | 𔔰 | 95 | 91 | a269: deep bowl holding an arrow and a bean shape with two strokes
+U+14531 | 𔔱 | 90 | 87 | a270: spear head with a hooked tip on a slanting shaft
+U+14532 | 𔔲 | 102 | 81 | a271: half round double frame with a bar passing out to the right
+U+14533 | 𔔳 | 62 | 104 | a272: helmet or horn shape with a dotted round foot curling up at the right
+U+14534 | 𔔴 | 44 | 103 | a273: upright post with a side bump, its right edge wavy
+U+14535 | 𔔵 | 31 | 123 | a274: wavy edged post under a ring with four dots
+U+14536 | 𔔶 | 100 | 103 | a275: two carved posts facing each other with a dotted ring between them
+U+14537 | 𔔷 | 110 | 99 | a276: two bent arms leaning together with a ring between their tops
+U+14538 | 𔔸 | 63 | 144 | a277: narrow waisted vessel with a dot, standing over a lying tongue
+U+14539 | 𔔹 | 110 | 104 | a278: broad knife blade with a notch and a dot near the handle
+U+1453A | 𔔺 | 77 | 98 | a279: two long narrow cones meeting in one point, the lower one striped
+U+1453B | 𔔻 | 53 | 120 | a280: mace with two round heads, one above the other, each holding a ring
+U+1453C | 𔔼 | 146 | 82 | a281: hammer with a square head and a bent handle
+U+1453D | 𔔽 | 125 | 96 | a282: tool with an oval head and a bent handle
+U+1453E | 𔔾 | 107 | 124 | a283: curved axe with a slanting handle, drawn in double outline
+U+1453F | 𔔿 | 75 | 102 | a284: axe with a curved blade and a slanting handle
+U+14540 | 𔕀 | 80 | 124 | a285: hammer with a broad head holding a ring, and three small boxes along the handle
+U+14541 | 𔕁 | 76 | 109 | a286: axe with a hooked blade at the left and a tall handle
+U+14542 | 𔕂 | 85 | 103 | a287: pair of crossed bent bars like open tongs
+U+14543 | 𔕃 | 121 | 91 | a288: wagon with a raised curved front and two spoked wheels
+U+14544 | 𔕄 | 106 | 97 | a289: shovel shaped tool with a hooked blade and a bundled handle
+U+14545 | 𔕅 | 56 | 123 | a289a: tall leaning four sided shape drawn in nested outlines
+U+14546 | 𔕆 | 149 | 77 | a290: wheel with four wedge shaped openings and a slanting stroke at the right
+U+14547 | 𔕇 | 100 | 77 | a291: wheel crossed by two slanting lines with a dot in each quarter
+U+14548 | 𔕈 | 100 | 77 | a292: wheel with four wedge shaped openings between its spokes
+U+14549 | 𔕉 | 55 | 123 | a293: tall stand with a face like top and a foot at the bottom
+U+1454A | 𔕊 | 139 | 74 | a294: folding table with a wide top and crossed legs
+U+1454B | 𔕋 | 173 | 94 | a294a: folding table under a long cloth with hanging ends
+U+1454C | 𔕌 | 77 | 112 | a295: folding table under branches, short upright strokes and a row of slanting strokes
+U+1454D | 𔕍 | 104 | 126 | a296: laid table with a pointed peak and two small loops on top
+U+1454E | 𔕎 | 104 | 126 | a297: laid table with a pair of round lobed shapes back to back on top
+U+1454F | 𔕏 | 55 | 124 | a298: chair with a tall leaning back, two square openings and three legs
+U+14550 | 𔕐 | 54 | 123 | a299: tall double band stepping to the left on its way down
+U+14551 | 𔕑 | 35 | 124 | a299a: two lines stepping down to the left over two slanting strokes
+U+14552 | 𔕒 | 202 | 71 | a300: low throne or bench whose feet curl into rounds
+U+14553 | 𔕓 | 157 | 72 | a301: couch with a raised round end, a cushion and short legs
+U+14554 | 𔕔 | 76 | 63 | a302: two bent strokes that cross near the foot
+U+14555 | 𔕕 | 103 | 100 | a303: box with a waisted top and two dark openings, standing on one foot
+U+14556 | 𔕖 | 69 | 94 | a304: looped cross with a ring at the top and short level arms
+U+14557 | 𔕗 | 78 | 92 | a305: post with a square head, level arms and a rounded collar
+U+14558 | 𔕘 | 74 | 103 | a306: three slim jars on hooks, tied together by a level line
+U+14559 | 𔕙 | 202 | 79 | a307: wide level bar with a pointed cloth in the middle and two rounded ones beside it
+U+1455A | 𔕚 | 108 | 82 | a308: pointed cup standing in a wide round bowl
+U+1455B | 𔕛 | 69 | 100 | a309: upright cross in outline with a long foot
+U+1455C | 𔕜 | 71 | 124 | a309a: two crossed arrows with their points at the top
+U+1455D | 𔕝 | 116 | 71 | a310: broad cross in outline with a thin cross inside
+U+1455E | 𔕞 | 92 | 103 | a311: post with a wide scrolled top like a mushroom
+U+1455F | 𔕟 | 222 | 57 | a312: long pointed blade lying to the right with a small loop at its back
+U+14560 | 𔕠 | 145 | 67 | a313: round nosed shape lying to the right with a small loop and dot at its back
+U+14561 | 𔕡 | 53 | 100 | a314: tall box with an inner line and three round bumps at the right
+U+14562 | 𔕢 | 92 | 100 | a315: tall box with small bumps and a flaring spout propped at the right
+U+14563 | 𔕣 | 135 | 87 | a316: wide crossed box with a dot in each quarter and a hooked tail
+U+14564 | 𔕤 | 135 | 87 | a317: wide box with one slanting line and a hooked tail
+U+14565 | 𔕥 | 74 | 86 | a318: cross in outline with a rounded head and short round arms
+U+14566 | 𔕦 | 94 | 98 | a319: pointed double arch whose feet spread outward
+U+14567 | 𔕧 | 87 | 106 | a320: pointed oval seed with an inner oval and box, and small hands at the shoulders
+U+14568 | 𔕨 | 96 | 93 | a321: arrow shaped post in double outline with a paddle at the right
+U+14569 | 𔕩 | 216 | 66 | a322: bow shaped bundle with three bands in the middle and striped ends
+U+1456A | 𔕪 | 217 | 73 | a323: bow shaped bundle with a lying triangle in each end
+U+1456B | 𔕫 | 58 | 124 | a324: upright bow shaped hide with two pairs of short lines
+U+1456C | 𔕬 | 181 | 74 | a325: lying bow or cushion shape with two pairs of upright bands
+U+1456D | 𔕭 | 68 | 123 | a326: tall post with two hanging sleeves that are hatched inside
+U+1456E | 𔕮 | 56 | 82 | a327: jar with a wide neck and a banded foot
+U+1456F | 𔕯 | 92 | 82 | a328: jug with a long spout to the right and a banded side
+U+14570 | 𔕰 | 48 | 123 | a329: mushroom shaped stand with a flaring foot and a small dark triangle
+U+14571 | 𔕱 | 57 | 100 | a329a: slim post under a pointed top whose ends curl inward
+U+14572 | 𔕲 | 140 | 115 | a330: hand and sleeve holding three rings that hang from one point
+U+14573 | 𔕳 | 83 | 92 | a331: upright oval holding three rings that hang from one point
+U+14574 | 𔕴 | 138 | 123 | a332a: winged post with a round loop at the top and a row of small boxes across
+U+14575 | 𔕵 | 50 | 113 | a332b: double post under a curled pointed top, over two slanting strokes
+U+14576 | 𔕶 | 53 | 106 | a332c: double post under a curled pointed top
+U+14577 | 𔕷 | 109 | 75 | a333: broad pot with a rolled rim and two short strokes inside
+U+14578 | 𔕸 | 109 | 75 | a334: broad pot with a small loop at each side of the rim and two short strokes
+U+14579 | 𔕹 | 152 | 74 | a335: round pot with a wide rim, crossed by a slanting ladder
+U+1457A | 𔕺 | 32 | 113 | a336: slim pointed jar with a ring on top
+U+1457B | 𔕻 | 44 | 83 | a336a: slim pointed jar with two short strokes inside
+U+1457C | 𔕼 | 30 | 119 | a336b: slim pointed jar with strokes inside, hanging from a hook
+U+1457D | 𔕽 | 33 | 108 | a336c: slim pointed jar with strokes inside, over two slanting strokes
+U+1457E | 𔕾 | 80 | 79 | a337: pointed jar with a wide drooping rim and two short strokes
+U+1457F | 𔕿 | 36 | 91 | a338: slim pointed jar crossed by a slanting band
+U+14580 | 𔖀 | 50 | 93 | a339: pointed jar with a drop shape inside
+U+14581 | 𔖁 | 124 | 108 | a340: two crossed pointed jars with a ring at each side
+U+14582 | 𔖂 | 105 | 74 | a341: round pot with a wide rolled rim, a pointed foot and two short strokes
+U+14583 | 𔖃 | 95 | 74 | a342: round pot with looped handles, a pointed foot and two short strokes
+U+14584 | 𔖄 | 71 | 110 | a343: a horned animal head seen from the front, with a wide muzzle
+U+14585 | 𔖅 | 89 | 73 | a344: a small jar inside a larger open pot with wavy rim
+U+14586 | 𔖆 | 75 | 94 | a345: a pointed jug with one big handle and two slanting bands
+U+14587 | 𔖇 | 88 | 83 | a346: a round-bellied jug on a foot with a ring handle
+U+14588 | 𔖈 | 86 | 74 | a347: a tall flaring vessel with two ear handles and two strokes
+U+14589 | 𔖉 | 171 | 63 | a348: a deep bowl with two curled handles, striped inside
+U+1458A | 𔖊 | 151 | 63 | a349: a boat-shaped bowl with a raised lip at the right and three strokes
+U+1458B | 𔖋 | 67 | 123 | a350: a bowl over a curled canopy on a wavy stem
+U+1458C | 𔖌 | 128 | 71 | a351: a square chest split down the middle, with a round ear on each side
+U+1458D | 𔖍 | 60 | 103 | a352: a hooded head on a waisted stand
+U+1458E | 𔖎 | 64 | 92 | a353: a tall vase with a flaring neck and two bands
+U+1458F | 𔖏 | 49 | 92 | a354: a slim waisted jug on a foot with a small loop handle
+U+14590 | 𔖐 | 62 | 100 | a355: a tall frame inside a frame with a round handle at the right
+U+14591 | 𔖑 | 44 | 124 | a356: a goblet on a tall stem standing in a round double base
+U+14592 | 𔖒 | 38 | 123 | a357: a cup with a dotted ball in it, on a stem with a side twig
+U+14593 | 𔖓 | 213 | 59 | a358: a pointed wedge-like block with a knob on top and a banded end
+U+14594 | 𔖔 | 204 | 58 | a359: a long block with a knob on top and a banded end
+U+14595 | 𔖕 | 131 | 90 | a359a: a long block with a knob on top and a banded end, on a post
+U+14596 | 𔖖 | 115 | 100 | a360: an oval crossed by an upright band, with a half round on each side
+U+14597 | 𔖗 | 129 | 72 | a361: an open fan of five rounded leaves
+U+14598 | 𔖘 | 179 | 62 | a362: a loaf-like bundle tied round by three bands
+U+14599 | 𔖙 | 216 | 43 | a363: a wide arch with both ends curled inward, drawn double
+U+1459A | 𔖚 | 300 | 37 | a364: a wide low arch with a small spiral at each end
+U+1459B | 𔖛 | 290 | 38 | a364a: a wide low arch with spiral ends over three strokes
+U+1459C | 𔖜 | 160 | 61 | a365: a double mushroom-like cap on two double legs
+U+1459D | 𔖝 | 152 | 94 | a366: an upright block pierced by a bar, forked and drooping at the right
+U+1459E | 𔖞 | 189 | 71 | a367: a leaning block with a loop at the left and a pointed bundle at the right
+U+1459F | 𔖟 | 62 | 98 | a368: a curved horn or boot shape with three small rings
+U+145A0 | 𔖠 | 57 | 111 | a368a: two curved shapes one above the other with two pairs of rings
+U+145A1 | 𔖡 | 96 | 100 | a369: the sign of life: a loop over two arms and two flaring legs
+U+145A2 | 𔖢 | 85 | 93 | a370: a plain tall triangle
+U+145A3 | 𔖣 | 76 | 105 | a371: a waisted figure with two legs around a smaller vessel
+U+145A4 | 𔖤 | 111 | 101 | a371a: a waisted body on two leaf-shaped legs, with a tail at the right
+U+145A5 | 𔖥 | 54 | 103 | a372: a staff curling over into a spiral, on a tall frame
+U+145A6 | 𔖦 | 83 | 100 | a373: a fist of three fingers holding a bent double staff
+U+145A7 | 𔖧 | 47 | 107 | a374: a hand with thumb and forearm standing upright
+U+145A8 | 𔖨 | 43 | 105 | a375: a wavy outline like a veiled head, open at the foot
+U+145A9 | 𔖩 | 54 | 73 | a376: an upright arrow with two drooping arms and a small tip leaning left
+U+145AA | 𔖪 | 39 | 102 | a377: an upright arrow with drooping arms over two slanting strokes
+U+145AB | 𔖫 | 39 | 103 | a378: a crook: a staff with a bent-over top
+U+145AC | 𔖬 | 124 | 75 | a379: a thick bowl with a crook standing in it
+U+145AD | 𔖭 | 30 | 58 | a380: a short upright bar in outline
+U+145AE | 𔖮 | 25 | 71 | a381: a middling upright bar in outline
+U+145AF | 𔖯 | 46 | 123 | a381a: an upright bar and an open half ring over a longer bar
+U+145B0 | 𔖰 | 17 | 100 | a382: a tall upright bar in outline
+U+145B1 | 𔖱 | 59 | 61 | a383 ra or ri: one stroke slanting down to the right
+U+145B2 | 𔖲 | 75 | 68 | a383a: a slanting bar in outline
+U+145B3 | 𔖳 | 40 | 58 | a384: two upright strokes
+U+145B4 | 𔖴 | 76 | 70 | a385: two slanting strokes side by side
+U+145B5 | 𔖵 | 147 | 71 | a386: an upright block beside a stepped block
+U+145B6 | 𔖶 | 116 | 58 | a386a: a short upright bar and an open half ring
+U+145B7 | 𔖷 | 52 | 126 | a387: a bar and an open half ring, twice, one pair above the other
+U+145B8 | 𔖸 | 73 | 58 | a388: three upright strokes
+U+145B9 | 𔖹 | 168 | 58 | a389: three upright strokes with a level line running from the last
+U+145BA | 𔖺 | 62 | 100 | a390: a three-pronged comb in outline
+U+145BB | 𔖻 | 107 | 58 | a391: four upright strokes
+U+145BC | 𔖼 | 67 | 79 | a392: five strokes, three over two
+U+145BD | 𔖽 | 240 | 58 | a393 eight: eight upright strokes
+U+145BE | 𔖾 | 251 | 68 | a394: a leaning row of eight bars hanging from a line
+U+145BF | 𔖿 | 43 | 123 | a395: nine strokes in three rows of three
+U+145C0 | 𔗀 | 179 | 79 | a396: seventeen strokes, ten over seven
+U+145C1 | 𔗁 | 2233 | 4 | a397: one long level line at the foot
+U+145C2 | 𔗂 | 377 | 24 | a398: a long low bar in outline
+U+145C3 | 𔗃 | 93 | 102 | a399: a cross with thick arms, its upper arms hooked together
+U+145C4 | 𔗄 | 79 | 97 | a400: a curved boot or horn shape in outline
+U+145C5 | 𔗅 | 81 | 71 | a401: two arrow bands pointing left
+U+145C6 | 𔗆 | 100 | 77 | a402: a ring within a ring
+U+145C7 | 𔗇 | 62 | 123 | a403: a round shield with rings, standing on two legs
+U+145C8 | 𔗈 | 107 | 59 | a404: three rings, two over one
+U+145C9 | 𔗉 | 107 | 59 | a405: four rings in a square
+U+145CA | 𔗊 | 77 | 81 | a406: an upright figure eight with two strokes in each half
+U+145CB | 𔗋 | 114 | 76 | a407: a deep open bowl drawn with one line
+U+145CC | 𔗌 | 48 | 80 | a408: an upright leaf or seed with its point down
+U+145CD | 𔗍 | 61 | 80 | a409: a leaf with its point down, crossed by a slanting band
+U+145CE | 𔗎 | 81 | 58 | a410 begin logogram mark: an open half ring, bulging right, that opens a word sign
+U+145CF | 𔗏 | 81 | 58 | a410a end logogram mark: an open half ring, bulging left, that closes a word sign
+U+145D0 | 𔗐 | 82 | 58 | a411: a half round line open to the right
+U+145D1 | 𔗑 | 100 | 77 | a412: a ring crossed by a slanting ladder band
+U+145D2 | 𔗒 | 134 | 76 | a413: a big arch with round curled ends joined by a level line
+U+145D3 | 𔗓 | 120 | 78 | a414: a horseshoe arch with pointed feet
+U+145D4 | 𔗔 | 148 | 76 | a415: a wide dome open below, its feet turned in to two slanting strokes
+U+145D5 | 𔗕 | 84 | 103 | a416: a pointed roof on four posts
+U+145D6 | 𔗖 | 75 | 109 | a417: a tall triangle crossed by a slanting ladder band
+U+145D7 | 𔗗 | 57 | 109 | a418: a tall cone with a small triangle in it and leaves at the top
+U+145D8 | 𔗘 | 99 | 75 | a419: a plain diamond
+U+145D9 | 𔗙 | 99 | 75 | a420: a diamond with a small ring in the middle
+U+145DA | 𔗚 | 62 | 87 | a421: a tall diamond with a small ring in the middle
+U+145DB | 𔗛 | 52 | 124 | a422: a ring within a ring on top of a diamond
+U+145DC | 𔗜 | 100 | 104 | a423: a large diamond with an upright band and a half ring at each side
+U+145DD | 𔗝 | 74 | 107 | a424: two diamonds joined one above the other, two strokes in each
+U+145DE | 𔗞 | 121 | 71 | a425: a square basin, narrower at the foot
+U+145DF | 𔗟 | 97 | 58 | a426: a plain square
+U+145E0 | 𔗠 | 98 | 78 | a427: a square holding nine small rings
+U+145E1 | 𔗡 | 66 | 117 | a428: a square board with nine small rings on a post
+U+145E2 | 𔗢 | 121 | 103 | a429: nine rings in a square net, joined by straight and crossing lines
+U+145E3 | 𔗣 | 121 | 58 | a430: a block with a doorway cut in its foot
+U+145E4 | 𔗤 | 145 | 71 | a431: a long block on three legs
+U+145E5 | 𔗥 | 137 | 71 | a432: a basin-like block ending in three points
+U+145E6 | 𔗦 | 49 | 90 | a433: an upright line with a jagged profile, like a face, at the right
+U+145E7 | 𔗧 | 124 | 87 | a434: a full bag shape with a line down it and a raised lobe at the right
+U+145E8 | 𔗨 | 49 | 95 | a435: an upright double spiral, like a letter S
+U+145E9 | 𔗩 | 52 | 94 | a436: a wavy hood with spreading feet over an upright stroke
+U+145EA | 𔗪 | 98 | 72 | a437: two deep loops open at the top, joined by a level bar
+U+145EB | 𔗫 | 83 | 85 | a438: a loop of rope with crossed ends at the top
+U+145EC | 𔗬 | 90 | 88 | a439: a bent upright stroke between two rings
+U+145ED | 𔗭 | 103 | 83 | a440: a tall cone with a small triangle pointing at it from each side
+U+145EE | 𔗮 | 97 | 104 | a441: an upright post with horns at its foot and a small triangle at each side
+U+145EF | 𔗯 | 94 | 104 | a442: an upright post with two upturned horns at its foot
+U+145F0 | 𔗰 | 65 | 100 | a443: two bowed uprights with two chevrons up above and two down below
+U+145F1 | 𔗱 | 135 | 73 | a444: an open basket shape with a ring on each side
+U+145F2 | 𔗲 | 86 | 80 | a445: an upright oval with an ear on each side
+U+145F3 | 𔗳 | 56 | 103 | a446: two wavy uprights with three pairs of short strokes between
+U+145F4 | 𔗴 | 69 | 94 | a447: a pot-like body with two arms curling in at the top
+U+145F5 | 𔗵 | 46 | 103 | a448: a ring-topped post standing in a wavy-sided vessel
+U+145F6 | 𔗶 | 42 | 107 | a449: a star flower standing in a striped pot
+U+145F7 | 𔗷 | 32 | 94 | a450: a blade-like loop with a straight right side and a wavy left one
+U+145F8 | 𔗸 | 62 | 94 | a450a: a blade-like loop with a short stroke at the right
+U+145F9 | 𔗹 | 79 | 104 | a451: a thick arch with an upright leaf passing through it
+U+145FA | 𔗺 | 125 | 100 | a452: a hat-like shape with wide sagging brim, drawn double
+U+145FB | 𔗻 | 51 | 125 | a453: a three-lobed leaf over a nested arch
+U+145FC | 𔗼 | 82 | 103 | a454: a pointed arch within a pointed arch, with a flame inside
+U+145FD | 𔗽 | 67 | 105 | a455: an arch with a stroke rising from its top and one standing inside
+U+145FE | 𔗾 | 62 | 103 | a456: two wavy lines like rising smoke with three strokes below
+U+145FF | 𔗿 | 81 | 102 | a457: a stand with a wide top and an arch, on slanting striped ground
+U+14600 | 𔘀 | 72 | 100 | a457a: a stand with a block top and two spreading legs
+U+14601 | 𔘁 | 98 | 105 | a458: a bird-like cap with a sweeping tail, on a post
+U+14602 | 𔘂 | 83 | 86 | a459: a gabled roof on three posts, with a stroke on its peak
+U+14603 | 𔘃 | 62 | 123 | a460: a curled helmet shape with a round boss, on a short handle
+U+14604 | 𔘄 | 84 | 103 | a461: a sloping block with a curled-over top, drawn double
+U+14605 | 𔘅 | 42 | 103 | a462: a rounded head on a block with a double band
+U+14606 | 𔘆 | 84 | 103 | a463: an oval crossed by a double line, on a double post with a pointed spur
+U+14607 | 𔘇 | 56 | 100 | a464: an upright with two cross arms and two pairs of strokes
+U+14608 | 𔘈 | 67 | 100 | a465: an upright with three stubby arms on each side and a line down the middle
+U+14609 | 𔘉 | 74 | 100 | a466: a block with a pointed ear at each side, a triangle and a dot
+U+1460A | 𔘊 | 43 | 103 | a467: an upright knobbed post with two lines down the middle
+U+1460B | 𔘋 | 64 | 103 | a468: an animal face with two tall round ears and small ears below
+U+1460C | 𔘌 | 75 | 104 | a469: an animal face with two wide-spread square ears and a long nose
+U+1460D | 𔘍 | 76 | 85 | a470: a lying bar over two upright blocks
+U+1460E | 𔘎 | 57 | 100 | a471: a forked cup on a stem, with a half ring at each side of the foot
+U+1460F | 𔘏 | 42 | 103 | a472: a bent twig with one leaf
+U+14610 | 𔘐 | 79 | 106 | a473: an ox head with two pointed horns, the muzzle in three folds
+U+14611 | 𔘑 | 76 | 107 | a474: a stretched hide with raised arms and a double belt
+U+14612 | 𔘒 | 101 | 92 | a475: a rosette of six round lobes with a woven net in the middle
+U+14613 | 𔘓 | 110 | 71 | a476: a heart shape with its upper ends curled in
+U+14614 | 𔘔 | 61 | 98 | a477: two flames side by side on a block
+U+14615 | 𔘕 | 63 | 130 | a478: two flames rising from a curled canopy on a wavy stem
+U+14616 | 𔘖 | 69 | 103 | a479: two raised fingers or feet side by side with a band
+U+14617 | 𔘗 | 31 | 103 | a480: a flag-like leaf with two lobes on an upright stroke
+U+14618 | 𔘘 | 106 | 85 | a481: two leaves with two lobes each, points down
+U+14619 | 𔘙 | 48 | 101 | a482: a hanging cone with level bands under a bar
+U+1461A | 𔘚 | 233 | 65 | a483: a wide eye-like boat shape with a crown and three openings
+U+1461B | 𔘛 | 138 | 78 | a484: a block with a round-ended peg at the right
+U+1461C | 𔘜 | 80 | 100 | a485: a rounded arrowhead pointing right with two strokes above and below
+U+1461D | 𔘝 | 275 | 68 | a486: a wavy arch like a serpent: thick block end at the left, pointed tail at the right
+U+1461E | 𔘞 | 247 | 54 | a487: a limb-like shape with a knobbed joint at the right
+U+1461F | 𔘟 | 98 | 78 | a488: a leaf with veins on a stem between two outward curls
+U+14620 | 𔘠 | 150 | 78 | a489: a broad pointed hood on a stem, its ends curling out
+U+14621 | 𔘡 | 120 | 72 | a490: a chariot-like box with a diagonal on two open wheels
+U+14622 | 𔘢 | 149 | 62 | a491: a shallow hook with two long strokes spreading to the right
+U+14623 | 𔘣 | 101 | 72 | a492: an upright between two zigzag lines
+U+14624 | 𔘤 | 70 | 72 | a493: two arches side by side with a stroke in each
+U+14625 | 𔘥 | 77 | 86 | a494: a twisted rope standing up from a flat base
+U+14626 | 𔘦 | 43 | 109 | a495: a spearhead with a triangle and a long slot inside
+U+14627 | 𔘧 | 58 | 124 | a496: an upright post with two pairs of loops, on two curved legs
+U+14628 | 𔘨 | 213 | 69 | a497: a long rounded club-like shape split lengthwise
+U+14629 | 𔘩 | 114 | 96 | a501: a bird-like head with open beak at the left and a crest at the right
+U+1462A | 𔘪 | 107 | 72 | a502: a half round shape with two wedge openings
+U+1462B | 𔘫 | 154 | 63 | a503: a block with a doorway and a looped tail at the right
+U+1462C | 𔘬 | 74 | 137 | a504: a horse-like head with bridle, on a thick neck
+U+1462D | 𔘭 | 44 | 103 | a505: a long bar held between two shorter ones
+U+1462E | 𔘮 | 163 | 92 | a506: a deep ladle with a bent-over handle at the right
+U+1462F | 𔘯 | 64 | 107 | a507: a mushroom-topped body with a ragged foot
+U+14630 | 𔘰 | 65 | 103 | a508: a crested helmet-like shape on a stem
+U+14631 | 𔘱 | 50 | 93 | a509: a pointed jar with a spoon standing in it
+U+14632 | 𔘲 | 68 | 100 | a510: a tapering jar with a net panel above a plain panel
+U+14633 | 𔘳 | 78 | 126 | a511: a tall wavy-sided vase with horned rim, rays and four dots
+U+14634 | 𔘴 | 68 | 100 | a512: a tapering jar with lines and a three-legged table drawn inside
+U+14635 | 𔘵 | 96 | 104 | a513: a ring-headed post with a half round blade at the right
+U+14636 | 𔘶 | 49 | 106 | a514: a club, thick at the top and pointed at the foot
+U+14637 | 𔘷 | 62 | 123 | a515: three rings within one another on a short post
+U+14638 | 𔘸 | 48 | 90 | a516: a boot-like block with a notched front and two short lines
+U+14639 | 𔘹 | 68 | 92 | a517: a forked trunk with four rays at the top and a spur at the left
+U+1463A | 𔘺 | 68 | 83 | a518: a thick hook curling over to the left
+U+1463B | 𔘻 | 59 | 103 | a519: a figure-like body with two raised arms and a waist
+U+1463C | 𔘼 | 67 | 103 | a520: a three-pronged fork on a handle
+U+1463D | 𔘽 | 67 | 123 | a521: a hand holding a curved stick
+U+1463E | 𔘾 | 54 | 103 | a522: a two-pronged fork on a handle
+U+1463F | 𔘿 | 80 | 103 | a523: two crossed bars with feet, a small diamond where they cross
+U+14640 | 𔙀 | 114 | 107 | a524: a head in profile with long hair and a pair of horns
+U+14641 | 𔙁 | 114 | 101 | a525: a block-shaped top over a wide volute with two spirals
+U+14642 | 𔙂 | 74 | 133 | a526: a many-ringed wheel on slanting legs above scattered dots
+U+14643 | 𔙃 | 163 | 115 | a527: a bristling boar running to the left, a net pattern on its side
+U+14644 | 𔙄 | 225 | 85 | a528: a bent thick pipe-like shape with a hooked end at the right
+U+14645 | 𔙅 | 186 | 62 | a529: a rounded animal head with a band and two hooked strokes at the right
+U+14646 | 𔙆 | 120 | 77 | a530: a bow-like band with a rounded loop above and below

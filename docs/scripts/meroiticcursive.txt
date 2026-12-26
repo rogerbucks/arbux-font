@@ -1,0 +1,103 @@
+MEROITICCURSIVE: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Meroitic Cursive runs from right to left. Its letters are quick leaning pen strokes and hooks, about as tall as capitals. The numbers from one hundred up are long bars with small numbers over or under them, and the twelfths are groups of dots.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+109A0 | 𐦠 | letter | none | normal | yes | 2 | like the digits 5 and 2 side by side
+U+109A1 | 𐦡 | letter | none | normal | no | 1 | like Latin S or the digit 5
+U+109A2 | 𐦢 | letter | none | tall | yes | 1 | like the digit 4
+U+109A3 | 𐦣 | letter | none | normal | no | 1 | a leaning stroke
+U+109A4 | 𐦤 | letter | none | normal | no | 3 | three leaning strokes
+U+109A5 | 𐦥 | letter | bottom/middle middle | normal/tall | no | 1 | like Latin b with a bent top: a ring below a short hook
+U+109A6 | 𐦦 | letter | none | normal | no | 1 | like Latin v whose right side is a wavy stroke
+U+109A7 | 𐦧 | letter | none | normal | yes | 1 | a zigzag like the digit 3 turned round, with a foot to the right
+U+109A8 | 𐦨 | letter | none | normal | yes | 1 | a long bow down to the left, with a short bar at its left
+U+109A9 | 𐦩 | letter | none | normal | yes | 1 | like the German letter ß with a foot to the right
+U+109AA | 𐦪 | letter | top middle | normal | yes | 1 | two crossing legs under a small triangle, like a ribbon
+U+109AB | 𐦫 | letter | none | normal | no | 1 | like Latin w
+U+109AC | 𐦬 | letter | none | normal | no | 1 | a flash of lightning
+U+109AD | 𐦭 | letter | none | normal | no | 1 | a square bowl open at the right
+U+109AE | 𐦮 | letter | none | normal | yes | 1 | a wavy stroke with two points to the right
+U+109AF | 𐦯 | letter | none | normal | yes | 1 | like the digit 3
+U+109B0 | 𐦰 | letter | middle/top middle | normal | no | 1 | like the digit 9 with square corners
+U+109B1 | 𐦱 | letter | none | normal | no | 3 | like Latin v with two leaning strokes at its right
+U+109B2 | 𐦲 | letter | none | normal | yes | 1 | like the digit 3 with a foot to the right
+U+109B3 | 𐦳 | letter | none | normal | yes | 2 | a leaning stroke beside a long bow with a short bar at its left
+U+109B4 | 𐦴 | letter | none | normal | yes | 2 | a hooked stroke that swings to the left below the line, with a dot inside
+U+109B5 | 𐦵 | letter | none | normal | yes | 2 | a leaning stroke beside a zigzag with a bar across it
+U+109B6 | 𐦶 | letter | none | normal | yes | 2 | a wide bowl open at the right, with a dot below
+U+109B7 | 𐦷 | letter | top middle | normal | no | 1 | two crossing legs under a small triangle, the right one turned up
+U+109BC | 𐦼 | letter | none | normal | no | 11 | the fraction eleven twelfths: eleven dots, a row of five over two rows of three
+U+109BD | 𐦽 | letter | none | tall | no | 2 | the fraction one half: a small cup above with a dot in it
+U+109BE | 𐦾 | letter | none | normal/tall | no | 1 | the sign for man: like Latin p with an open bowl
+U+109BF | 𐦿 | letter | none | tall | no | 3 | the sign for the god Amun: a stem under a slanting bar, beside a round curl
+U+109C0 | 𐧀 | letter | none | normal | no | 1 | the number one: a plain stem
+U+109C1 | 𐧁 | letter | none | normal | no | 2 | the number two: two stems
+U+109C2 | 𐧂 | letter | none | normal | no | 3 | the number three: three stems
+U+109C3 | 𐧃 | letter | none | normal | no | 4 | the number four: four stems
+U+109C4 | 𐧄 | letter | none | normal | no | 1 | the number five: a hook on a stroke that falls to the right
+U+109C5 | 𐧅 | letter | none | normal | yes/no | 3 | the number six: three slanting strokes over a tail to the right
+U+109C6 | 𐧆 | letter | none | normal | no | 1 | the number seven: a slanting stroke with a small bow and a long tail to the right
+U+109C7 | 𐧇 | letter | none | normal | no | 2 | the number eight: two slanting strokes, bent up at the top
+U+109C8 | 𐧈 | letter | none | normal | no | 1 | the number nine: like Latin P with an open bowl
+U+109C9 | 𐧉 | letter | none | normal | no | 1 | the number ten: a long bar that turns back down to the left
+U+109CA | 𐧊 | letter | none | normal | no | 1 | the number twenty: a long bar with a short slanting stroke below
+U+109CB | 𐧋 | letter | none | normal | yes | 1 | the number thirty: a wide letter X
+U+109CC | 𐧌 | letter | none | normal | no | 1 | the number forty: a long bar with two small sprouts that curl apart
+U+109CD | 𐧍 | letter | none | normal | yes | 1 | the number fifty: like the digit 3 with a long tail that turns back
+U+109CE | 𐧎 | letter | none | normal | yes | 2 | the number sixty: a long bar that turns up at the right, beside a small angle
+U+109CF | 𐧏 | letter | none | normal | yes | 1 | the number seventy: a long bar that curls back over itself, with a short leg
+U+109D2 | 𐧒 | letter | none | normal | yes/no | 1 | the number one hundred: a long bar that turns up at the right
+U+109D3 | 𐧓 | letter | none | normal | yes/no | 1 | the number two hundred: a long bar that turns up at the right, with one small cup beside the turn
+U+109D4 | 𐧔 | letter | none | normal | yes/no | 1 | the number three hundred: a long bar that turns up at the right, with two small cups beside the turn
+U+109D5 | 𐧕 | letter | none | normal | yes/no | 1 | the number four hundred: a long bar that turns up at the right, with three small cups beside the turn
+U+109D6 | 𐧖 | letter | none | normal | yes/no | 2 | the number five hundred: a long bar that turns up at the right, with a small number five over it
+U+109D7 | 𐧗 | letter | none | normal | yes/no | 4 | the number six hundred: a long bar that turns up at the right, with a small number six over it
+U+109D8 | 𐧘 | letter | none | normal | yes/no | 2 | the number seven hundred: a long bar that turns up at the right, with a small number seven over it
+U+109D9 | 𐧙 | letter | none | normal | yes/no | 3 | the number eight hundred: a long bar that turns up at the right, with a small number eight over it
+U+109DA | 𐧚 | letter | none | normal | yes/no | 2 | the number nine hundred: a long bar that turns up at the right, with a small number nine over it
+U+109DB | 𐧛 | letter | none | normal | yes | 1 | the number one thousand: a long bar whose right end winds up like the digit 3, with one short stroke below
+U+109DC | 𐧜 | letter | none | normal | yes | 1 | the number two thousand: a long bar whose right end winds up like the digit 3, with two short strokes below
+U+109DD | 𐧝 | letter | none | normal | yes | 1 | the number three thousand: a long bar whose right end winds up like the digit 3, with three short strokes below
+U+109DE | 𐧞 | letter | none | normal | yes | 1 | the number four thousand: a long bar whose right end winds up like the digit 3, with four short strokes below
+U+109DF | 𐧟 | letter | none | normal | yes | 2 | the number five thousand: a long bar whose right end winds up like the digit 3, with a small number five below
+U+109E0 | 𐧠 | letter | none | normal | yes | 4 | the number six thousand: a long bar whose right end winds up like the digit 3, with a small number six below
+U+109E1 | 𐧡 | letter | none | normal | yes | 2 | the number seven thousand: a long bar whose right end winds up like the digit 3, with a small number seven below
+U+109E2 | 𐧢 | letter | none | normal | yes | 3 | the number eight thousand: a long bar whose right end winds up like the digit 3, with a small number eight below
+U+109E3 | 𐧣 | letter | none | normal | yes | 2 | the number nine thousand: a long bar whose right end winds up like the digit 3, with a small number nine below
+U+109E4 | 𐧤 | letter | none | normal | yes | 1 | the number ten thousand: a hook on a stem over a long bar, with one short stroke below
+U+109E5 | 𐧥 | letter | none | normal | yes | 1 | the number twenty thousand: a hook on a stem over a long bar, with two short strokes below
+U+109E6 | 𐧦 | letter | none | normal | yes | 1 | the number thirty thousand: a hook on a stem over a long bar, with three short strokes below
+U+109E7 | 𐧧 | letter | none | normal | yes | 1 | the number forty thousand: a hook on a stem over a long bar, with four short strokes below
+U+109E8 | 𐧨 | letter | none | normal | yes | 2 | the number fifty thousand: a hook on a stem over a long bar, with a small number five below
+U+109E9 | 𐧩 | letter | none | normal | yes | 4 | the number sixty thousand: a hook on a stem over a long bar, with a small number six below
+U+109EA | 𐧪 | letter | none | normal | yes | 2 | the number seventy thousand: a hook on a stem over a long bar, with a small number seven below
+U+109EB | 𐧫 | letter | none | normal | yes | 3 | the number eighty thousand: a hook on a stem over a long bar, with a small number eight below
+U+109EC | 𐧬 | letter | none | normal | yes | 2 | the number ninety thousand: a hook on a stem over a long bar, with a small number nine below
+U+109ED | 𐧭 | letter | none | normal | yes | 1 | the number one hundred thousand: a zigzag over a long bar, with one short stroke below
+U+109EE | 𐧮 | letter | none | normal | yes | 1 | the number two hundred thousand: a zigzag over a long bar, with two short strokes below
+U+109EF | 𐧯 | letter | none | normal | yes | 1 | the number three hundred thousand: a zigzag over a long bar, with three short strokes below
+U+109F0 | 𐧰 | letter | none | normal | yes | 1 | the number four hundred thousand: a zigzag over a long bar, with four short strokes below
+U+109F1 | 𐧱 | letter | none | normal | yes | 2 | the number five hundred thousand: a zigzag over a long bar, with a small number five below
+U+109F2 | 𐧲 | letter | none | normal | yes | 4 | the number six hundred thousand: a zigzag over a long bar, with a small number six below
+U+109F3 | 𐧳 | letter | none | normal | yes | 2 | the number seven hundred thousand: a zigzag over a long bar, with a small number seven below
+U+109F4 | 𐧴 | letter | none | normal | yes | 3 | the number eight hundred thousand: a zigzag over a long bar, with a small number eight below
+U+109F5 | 𐧵 | letter | none | normal | yes | 2 | the number nine hundred thousand: a zigzag over a long bar, with a small number nine below
+U+109F6 | 𐧶 | letter | none | normal | no | 1 | the fraction one twelfth: one dot
+U+109F7 | 𐧷 | letter | none | normal | no | 2 | the fraction two twelfths: two dots
+U+109F8 | 𐧸 | letter | none | normal | no | 3 | the fraction three twelfths: three dots
+U+109F9 | 𐧹 | letter | none | normal | no | 4 | the fraction four twelfths: four dots
+U+109FA | 𐧺 | letter | none | normal | no | 5 | the fraction five twelfths: five dots
+U+109FB | 𐧻 | letter | none | normal | no | 6 | the fraction six twelfths: six dots
+U+109FC | 𐧼 | letter | none | normal | no | 7 | the fraction seven twelfths: seven dots
+U+109FD | 𐧽 | letter | none | normal | no | 8 | the fraction eight twelfths: eight dots
+U+109FE | 𐧾 | letter | none | normal | no | 9 | the fraction nine twelfths: nine dots
+U+109FF | 𐧿 | letter | none | tall | no | 10 | the fraction ten twelfths: ten dots

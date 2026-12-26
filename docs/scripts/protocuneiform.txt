@@ -1,0 +1,322 @@
+PROTOCUNEIFORM: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+These numbers were pressed with a round stylus: long and round marks, in rows.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+12550 | 𒕐 | not measured | not measured | one n01: a long cup mark lying on its side
+U+12551 | 𒕑 | not measured | not measured | two n01: a long cup mark lying on its side, two times
+U+12552 | 𒕒 | not measured | not measured | three n01: a long cup mark lying on its side, three times
+U+12553 | 𒕓 | not measured | not measured | four n01: a long cup mark lying on its side, four times
+U+12554 | 𒕔 | not measured | not measured | five n01: a long cup mark lying on its side, five times
+U+12555 | 𒕕 | not measured | not measured | six n01: a long cup mark lying on its side, six times
+U+12556 | 𒕖 | not measured | not measured | seven n01: a long cup mark lying on its side, seven times
+U+12557 | 𒕗 | not measured | not measured | eight n01: a long cup mark lying on its side, eight times
+U+12558 | 𒕘 | not measured | not measured | nine n01: a long cup mark lying on its side, nine times
+U+12559 | 𒕙 | not measured | not measured | one n08: a short cup mark, open end up
+U+1255A | 𒕚 | not measured | not measured | two n08: a short cup mark, open end up, two times
+U+1255B | 𒕛 | not measured | not measured | three n08: a short cup mark, open end up, three times
+U+1255C | 𒕜 | not measured | not measured | four n08: a short cup mark, open end up, four times
+U+1255D | 𒕝 | not measured | not measured | five n08: a short cup mark, open end up, five times
+U+1255E | 𒕞 | not measured | not measured | six n08: a short cup mark, open end up, six times
+U+1255F | 𒕟 | not measured | not measured | seven n08: a short cup mark, open end up, seven times
+U+12560 | 𒕠 | not measured | not measured | eight n08: a short cup mark, open end up, eight times
+U+12561 | 𒕡 | not measured | not measured | nine n08: a short cup mark, open end up, nine times
+U+12562 | 𒕢 | not measured | not measured | one n14: a round mark
+U+12563 | 𒕣 | not measured | not measured | two n14: a round mark, two times
+U+12564 | 𒕤 | not measured | not measured | three n14: a round mark, three times
+U+12565 | 𒕥 | not measured | not measured | four n14: a round mark, four times
+U+12566 | 𒕦 | not measured | not measured | five n14: a round mark, five times
+U+12567 | 𒕧 | not measured | not measured | six n14: a round mark, six times
+U+12568 | 𒕨 | not measured | not measured | seven n14: a round mark, seven times
+U+12569 | 𒕩 | not measured | not measured | eight n14: a round mark, eight times
+U+1256A | 𒕪 | not measured | not measured | nine n14: a round mark, nine times
+U+1256B | 𒕫 | not measured | not measured | one n34: a big cup mark lying on its side
+U+1256C | 𒕬 | not measured | not measured | two n34: a big cup mark lying on its side, two times
+U+1256D | 𒕭 | not measured | not measured | three n34: a big cup mark lying on its side, three times
+U+1256E | 𒕮 | not measured | not measured | four n34: a big cup mark lying on its side, four times
+U+1256F | 𒕯 | not measured | not measured | five n34: a big cup mark lying on its side, five times
+U+12570 | 𒕰 | not measured | not measured | six n34: a big cup mark lying on its side, six times
+U+12571 | 𒕱 | not measured | not measured | seven n34: a big cup mark lying on its side, seven times
+U+12572 | 𒕲 | not measured | not measured | eight n34: a big cup mark lying on its side, eight times
+U+12573 | 𒕳 | not measured | not measured | nine n34: a big cup mark lying on its side, nine times
+U+12574 | 𒕴 | not measured | not measured | one n48: a big cup mark with a round mark in it
+U+12575 | 𒕵 | not measured | not measured | two n48: a big cup mark with a round mark in it, two times
+U+12576 | 𒕶 | not measured | not measured | three n48: a big cup mark with a round mark in it, three times
+U+12577 | 𒕷 | not measured | not measured | four n48: a big cup mark with a round mark in it, four times
+U+12578 | 𒕸 | not measured | not measured | five n48: a big cup mark with a round mark in it, five times
+U+12579 | 𒕹 | not measured | not measured | one n45: a big round mark
+U+1257A | 𒕺 | not measured | not measured | two n45: a big round mark, two times
+U+1257B | 𒕻 | not measured | not measured | three n45: a big round mark, three times
+U+1257C | 𒕼 | not measured | not measured | four n45: a big round mark, four times
+U+1257D | 𒕽 | not measured | not measured | five n45: a big round mark, five times
+U+1257E | 𒕾 | not measured | not measured | six n45: a big round mark, six times
+U+1257F | 𒕿 | not measured | not measured | seven n45: a big round mark, seven times
+U+12580 | 𒖀 | not measured | not measured | eight n45: a big round mark, eight times
+U+12581 | 𒖁 | not measured | not measured | nine n45: a big round mark, nine times
+U+12582 | 𒖂 | not measured | not measured | one n50: a big round mark with a ring in it
+U+12583 | 𒖃 | not measured | not measured | two n50: a big round mark with a ring in it, two times
+U+12584 | 𒖄 | not measured | not measured | three n50: a big round mark with a ring in it, three times
+U+12585 | 𒖅 | not measured | not measured | four n50: a big round mark with a ring in it, four times
+U+12586 | 𒖆 | not measured | not measured | five n50: a big round mark with a ring in it, five times
+U+12587 | 𒖇 | not measured | not measured | one eighth iku curved: a short cup mark crossed by a slanting stroke
+U+12588 | 𒖈 | not measured | not measured | one eighth iku curved variant form: a short cup mark crossed by a falling stroke
+U+12589 | 𒖉 | not measured | not measured | one n01 reversed: a long cup mark lying on its side, open end to the right
+U+1258A | 𒖊 | not measured | not measured | one quarter iku curved variant form: a short cup mark that slants down to the right
+U+1258B | 𒖋 | not measured | not measured | one half iku curved variant form: a short cup mark that slants up to the right
+U+1258C | 𒖌 | not measured | not measured | one n22: a long cup mark with a round mark over it
+U+1258D | 𒖍 | not measured | not measured | two n22: a long cup mark with a round mark over it, two times
+U+1258E | 𒖎 | not measured | not measured | one buru curved: a round mark crossed by four strokes
+U+1258F | 𒖏 | not measured | not measured | two buru curved: a round mark crossed by four strokes, two times
+U+12590 | 𒖐 | not measured | not measured | three buru curved: a round mark crossed by four strokes, three times
+U+12591 | 𒖑 | not measured | not measured | four buru curved: a round mark crossed by four strokes, four times
+U+12592 | 𒖒 | not measured | not measured | five buru curved: a round mark crossed by four strokes, five times
+U+12593 | 𒖓 | not measured | not measured | one ban2 curved: an upright cup mark crossed by a bar
+U+12594 | 𒖔 | not measured | not measured | two ban2 curved: an upright cup mark crossed by a bar, two times
+U+12595 | 𒖕 | not measured | not measured | three ban2 curved: an upright cup mark crossed by a bar, three times
+U+12596 | 𒖖 | not measured | not measured | four ban2 curved: an upright cup mark crossed by a bar, four times
+U+12597 | 𒖗 | not measured | not measured | five ban2 curved: an upright cup mark crossed by a bar, five times
+U+12598 | 𒖘 | not measured | not measured | ninda2 times she plus one ash curved: a frame with an ear of grain and one long mark
+U+12599 | 𒖙 | not measured | not measured | ninda2 times she plus two ash curved: a frame with an ear of grain and two long marks
+U+1259A | 𒖚 | not measured | not measured | one n51: two half round marks back to back
+U+1259B | 𒖛 | not measured | not measured | two n51: two half round marks back to back, two times
+U+1259C | 𒖜 | not measured | not measured | three n51: two half round marks back to back, three times
+U+1259D | 𒖝 | not measured | not measured | four n51: two half round marks back to back, four times
+U+1259E | 𒖞 | not measured | not measured | five n51: two half round marks back to back, five times
+U+1259F | 𒖟 | not measured | not measured | six n51: two half round marks back to back, six times
+U+125A0 | 𒖠 | not measured | not measured | seven n51: two half round marks back to back, seven times
+U+125A1 | 𒖡 | not measured | not measured | eight n51: two half round marks back to back, eight times
+U+125A2 | 𒖢 | not measured | not measured | nine n51: two half round marks back to back, nine times
+U+125A3 | 𒖣 | not measured | not measured | one n54: two half round marks with a round mark between them
+U+125A4 | 𒖤 | not measured | not measured | two n54: two half round marks with a round mark between them, two times
+U+125A5 | 𒖥 | not measured | not measured | three n54: two half round marks with a round mark between them, three times
+U+125A6 | 𒖦 | not measured | not measured | four n54: two half round marks with a round mark between them, four times
+U+125A7 | 𒖧 | not measured | not measured | five n54: two half round marks with a round mark between them, five times
+U+125A8 | 𒖨 | not measured | not measured | one n56: a big round mark with two half round marks in it
+U+125A9 | 𒖩 | not measured | not measured | two n56: a big round mark with two half round marks in it, two times
+U+125AA | 𒖪 | not measured | not measured | one n24: two short cup marks, tip to tip
+U+125AB | 𒖫 | not measured | not measured | one n26: three cup marks in a ring, open ends out
+U+125AC | 𒖬 | not measured | not measured | one n28: four cup marks in a ring, open ends out
+U+125AD | 𒖭 | not measured | not measured | one n29a: five cup marks in a ring, open ends out
+U+125AE | 𒖮 | not measured | not measured | one n29b: five cup marks around a small mark
+U+125AF | 𒖯 | not measured | not measured | one n30a: six cup marks in a ring, open ends out
+U+125B0 | 𒖰 | not measured | not measured | one n30c: six cup marks around a round mark
+U+125B1 | 𒖱 | not measured | not measured | one n30d: seven cup marks around a small mark
+U+125B2 | 𒖲 | not measured | not measured | one n30e: seven cup marks around a round mark
+U+125B3 | 𒖳 | not measured | not measured | one n31: eight cup marks around a round mark
+U+125B4 | 𒖴 | not measured | not measured | one n32: nine cup marks around a round mark
+U+125B5 | 𒖵 | not measured | not measured | one n33: ten cup marks around a round mark
+U+125B6 | 𒖶 | not measured | not measured | one n39a: a wide half round mark, flat side up
+U+125B7 | 𒖷 | not measured | not measured | two n39a: a wide half round mark, flat side up, two times
+U+125B8 | 𒖸 | not measured | not measured | three n39a: a wide half round mark, flat side up, three times
+U+125B9 | 𒖹 | not measured | not measured | four n39a: a wide half round mark, flat side up, four times
+U+125BA | 𒖺 | not measured | not measured | one n39b: a wide half round mark, flat side down
+U+125BB | 𒖻 | not measured | not measured | two n39b: a wide half round mark, flat side down, two times
+U+125BC | 𒖼 | not measured | not measured | three n39b: a wide half round mark, flat side down, three times
+U+125BD | 𒖽 | not measured | not measured | four n39b: a wide half round mark, flat side down, four times
+U+125BE | 𒖾 | not measured | not measured | one n02: a long cup mark with a stroke along it
+U+125BF | 𒖿 | not measured | not measured | two n02: a long cup mark with a stroke along it, two times
+U+125C0 | 𒗀 | not measured | not measured | three n02: a long cup mark with a stroke along it, three times
+U+125C1 | 𒗁 | not measured | not measured | four n02: a long cup mark with a stroke along it, four times
+U+125C2 | 𒗂 | not measured | not measured | five n02: a long cup mark with a stroke along it, five times
+U+125C3 | 𒗃 | not measured | not measured | six n02: a long cup mark with a stroke along it, six times
+U+125C4 | 𒗄 | not measured | not measured | seven n02: a long cup mark with a stroke along it, seven times
+U+125C5 | 𒗅 | not measured | not measured | eight n02: a long cup mark with a stroke along it, eight times
+U+125C6 | 𒗆 | not measured | not measured | nine n02: a long cup mark with a stroke along it, nine times
+U+125C7 | 𒗇 | not measured | not measured | one n15: a round mark with a stroke in it
+U+125C8 | 𒗈 | not measured | not measured | two n15: a round mark with a stroke in it, two times
+U+125C9 | 𒗉 | not measured | not measured | three n15: a round mark with a stroke in it, three times
+U+125CA | 𒗊 | not measured | not measured | four n15: a round mark with a stroke in it, four times
+U+125CB | 𒗋 | not measured | not measured | five n15: a round mark with a stroke in it, five times
+U+125CC | 𒗌 | not measured | not measured | one n35: a big cup mark with a stroke along it
+U+125CD | 𒗍 | not measured | not measured | two n35: a big cup mark with a stroke along it, two times
+U+125CE | 𒗎 | not measured | not measured | three n35: a big cup mark with a stroke along it, three times
+U+125CF | 𒗏 | not measured | not measured | four n35: a big cup mark with a stroke along it, four times
+U+125D0 | 𒗐 | not measured | not measured | five n35: a big cup mark with a stroke along it, five times
+U+125D1 | 𒗑 | not measured | not measured | one n06: a long cup mark with strokes along it
+U+125D2 | 𒗒 | not measured | not measured | two n06: a long cup mark with strokes along it, two times
+U+125D3 | 𒗓 | not measured | not measured | three n06: a long cup mark with strokes along it, three times
+U+125D4 | 𒗔 | not measured | not measured | four n06: a long cup mark with strokes along it, four times
+U+125D5 | 𒗕 | not measured | not measured | five n06: a long cup mark with strokes along it, five times
+U+125D6 | 𒗖 | not measured | not measured | six n06: a long cup mark with strokes along it, six times
+U+125D7 | 𒗗 | not measured | not measured | seven n06: a long cup mark with strokes along it, seven times
+U+125D8 | 𒗘 | not measured | not measured | eight n06: a long cup mark with strokes along it, eight times
+U+125D9 | 𒗙 | not measured | not measured | nine n06: a long cup mark with strokes along it, nine times
+U+125DA | 𒗚 | not measured | not measured | one n21: a round mark with strokes across it
+U+125DB | 𒗛 | not measured | not measured | two n21: a round mark with strokes across it, two times
+U+125DC | 𒗜 | not measured | not measured | three n21: a round mark with strokes across it, three times
+U+125DD | 𒗝 | not measured | not measured | four n21: a round mark with strokes across it, four times
+U+125DE | 𒗞 | not measured | not measured | five n21: a round mark with strokes across it, five times
+U+125DF | 𒗟 | not measured | not measured | one n38: a big cup mark with strokes along it
+U+125E0 | 𒗠 | not measured | not measured | one n52: two half round marks back to back with upright strokes
+U+125E1 | 𒗡 | not measured | not measured | two n52: two half round marks back to back with upright strokes, two times
+U+125E2 | 𒗢 | not measured | not measured | three n52: two half round marks back to back with upright strokes, three times
+U+125E3 | 𒗣 | not measured | not measured | four n52: two half round marks back to back with upright strokes, four times
+U+125E4 | 𒗤 | not measured | not measured | five n52: two half round marks back to back with upright strokes, five times
+U+125E5 | 𒗥 | not measured | not measured | six n52: two half round marks back to back with upright strokes, six times
+U+125E6 | 𒗦 | not measured | not measured | seven n52: two half round marks back to back with upright strokes, seven times
+U+125E7 | 𒗧 | not measured | not measured | eight n52: two half round marks back to back with upright strokes, eight times
+U+125E8 | 𒗨 | not measured | not measured | nine n52: two half round marks back to back with upright strokes, nine times
+U+125E9 | 𒗩 | not measured | not measured | one n60: two half round marks with a round mark and upright strokes
+U+125EA | 𒗪 | not measured | not measured | one n24a: two short cup marks with a slanting stroke
+U+125EB | 𒗫 | not measured | not measured | one n40: a half round mark with a slanting stroke
+U+125EC | 𒗬 | not measured | not measured | two n40: a half round mark with a slanting stroke, two times
+U+125ED | 𒗭 | not measured | not measured | three n40: a half round mark with a slanting stroke, three times
+U+125EE | 𒗮 | not measured | not measured | four n40: a half round mark with a slanting stroke, four times
+U+125EF | 𒗯 | not measured | not measured | one n03: a long cup mark with a slanting stroke
+U+125F0 | 𒗰 | not measured | not measured | two n03: a long cup mark with a slanting stroke, two times
+U+125F1 | 𒗱 | not measured | not measured | three n03: a long cup mark with a slanting stroke, three times
+U+125F2 | 𒗲 | not measured | not measured | four n03: a long cup mark with a slanting stroke, four times
+U+125F3 | 𒗳 | not measured | not measured | five n03: a long cup mark with a slanting stroke, five times
+U+125F4 | 𒗴 | not measured | not measured | one n18: a round mark with a slanting stroke
+U+125F5 | 𒗵 | not measured | not measured | two n18: a round mark with a slanting stroke, two times
+U+125F6 | 𒗶 | not measured | not measured | three n18: a round mark with a slanting stroke, three times
+U+125F7 | 𒗷 | not measured | not measured | four n18: a round mark with a slanting stroke, four times
+U+125F8 | 𒗸 | not measured | not measured | five n18: a round mark with a slanting stroke, five times
+U+125F9 | 𒗹 | not measured | not measured | six n18: a round mark with a slanting stroke, six times
+U+125FA | 𒗺 | not measured | not measured | seven n18: a round mark with a slanting stroke, seven times
+U+125FB | 𒗻 | not measured | not measured | eight n18: a round mark with a slanting stroke, eight times
+U+125FC | 𒗼 | not measured | not measured | nine n18: a round mark with a slanting stroke, nine times
+U+125FD | 𒗽 | not measured | not measured | one n45a: a big round mark with a slanting stroke
+U+125FE | 𒗾 | not measured | not measured | one n24b: two short cup marks with two strokes at each end
+U+125FF | 𒗿 | not measured | not measured | one n26b: three cup marks in a ring with two strokes above and below
+U+12600 | 𒘀 | not measured | not measured | one n28b: four cup marks in a ring with two strokes above and below
+U+12601 | 𒘁 | not measured | not measured | one n29ab: five cup marks in a ring with two strokes above and below
+U+12602 | 𒘂 | not measured | not measured | one n41: a half round mark with two strokes above and below
+U+12603 | 𒘃 | not measured | not measured | two n41: a half round mark with two strokes above and below, two times
+U+12604 | 𒘄 | not measured | not measured | three n41: a half round mark with two strokes above and below, three times
+U+12605 | 𒘅 | not measured | not measured | four n41: a half round mark with two strokes above and below, four times
+U+12606 | 𒘆 | not measured | not measured | one n04: a long cup mark with two strokes at each end
+U+12607 | 𒘇 | not measured | not measured | two n04: a long cup mark with two strokes at each end, two times
+U+12608 | 𒘈 | not measured | not measured | three n04: a long cup mark with two strokes at each end, three times
+U+12609 | 𒘉 | not measured | not measured | four n04: a long cup mark with two strokes at each end, four times
+U+1260A | 𒘊 | not measured | not measured | five n04: a long cup mark with two strokes at each end, five times
+U+1260B | 𒘋 | not measured | not measured | one n19: a round mark with two strokes at each side
+U+1260C | 𒘌 | not measured | not measured | two n19: a round mark with two strokes at each side, two times
+U+1260D | 𒘍 | not measured | not measured | three n19: a round mark with two strokes at each side, three times
+U+1260E | 𒘎 | not measured | not measured | four n19: a round mark with two strokes at each side, four times
+U+1260F | 𒘏 | not measured | not measured | five n19: a round mark with two strokes at each side, five times
+U+12610 | 𒘐 | not measured | not measured | six n19: a round mark with two strokes at each side, six times
+U+12611 | 𒘑 | not measured | not measured | seven n19: a round mark with two strokes at each side, seven times
+U+12612 | 𒘒 | not measured | not measured | eight n19: a round mark with two strokes at each side, eight times
+U+12613 | 𒘓 | not measured | not measured | nine n19: a round mark with two strokes at each side, nine times
+U+12614 | 𒘔 | not measured | not measured | one n46: a big round mark with two strokes at each side
+U+12615 | 𒘕 | not measured | not measured | two n46: a big round mark with two strokes at each side, two times
+U+12616 | 𒘖 | not measured | not measured | one n36: a big cup mark with two strokes at each end
+U+12617 | 𒘗 | not measured | not measured | two n36: a big cup mark with two strokes at each end, two times
+U+12618 | 𒘘 | not measured | not measured | three n36: a big cup mark with two strokes at each end, three times
+U+12619 | 𒘙 | not measured | not measured | four n36: a big cup mark with two strokes at each end, four times
+U+1261A | 𒘚 | not measured | not measured | five n36: a big cup mark with two strokes at each end, five times
+U+1261B | 𒘛 | not measured | not measured | six n36: a big cup mark with two strokes at each end, six times
+U+1261C | 𒘜 | not measured | not measured | seven n36: a big cup mark with two strokes at each end, seven times
+U+1261D | 𒘝 | not measured | not measured | eight n36: a big cup mark with two strokes at each end, eight times
+U+1261E | 𒘞 | not measured | not measured | nine n36: a big cup mark with two strokes at each end, nine times
+U+1261F | 𒘟 | not measured | not measured | one n49: a big cup mark with a round mark and two strokes at each end
+U+12620 | 𒘠 | not measured | not measured | two n49: a big cup mark with a round mark and two strokes at each end, two times
+U+12621 | 𒘡 | not measured | not measured | three n49: a big cup mark with a round mark and two strokes at each end, three times
+U+12622 | 𒘢 | not measured | not measured | four n49: a big cup mark with a round mark and two strokes at each end, four times
+U+12623 | 𒘣 | not measured | not measured | one n25: two short cup marks and small wedges around it
+U+12624 | 𒘤 | not measured | not measured | one n27: three cup marks in a ring and small wedges around it
+U+12625 | 𒘥 | not measured | not measured | one n28c: four cup marks in a ring and small wedges around it
+U+12626 | 𒘦 | not measured | not measured | one n29ac: five cup marks in a ring and small wedges around it
+U+12627 | 𒘧 | not measured | not measured | one n30ac: six cup marks in a ring and small wedges around it
+U+12628 | 𒘨 | not measured | not measured | one n30cc: six cup marks around a round mark and small wedges around it
+U+12629 | 𒘩 | not measured | not measured | one n42a: a wide half round mark, flat side up, and small wedges around it
+U+1262A | 𒘪 | not measured | not measured | two n42a: a wide half round mark, flat side up, and small wedges around it, two times
+U+1262B | 𒘫 | not measured | not measured | three n42a: a wide half round mark, flat side up, and small wedges around it, three times
+U+1262C | 𒘬 | not measured | not measured | four n42a: a wide half round mark, flat side up, and small wedges around it, four times
+U+1262D | 𒘭 | not measured | not measured | one n42b: a wide half round mark, flat side down, and small wedges around it
+U+1262E | 𒘮 | not measured | not measured | two n42b: a wide half round mark, flat side down, and small wedges around it, two times
+U+1262F | 𒘯 | not measured | not measured | three n42b: a wide half round mark, flat side down, and small wedges around it, three times
+U+12630 | 𒘰 | not measured | not measured | four n42b: a wide half round mark, flat side down, and small wedges around it, four times
+U+12631 | 𒘱 | not measured | not measured | one n05: a long cup mark and small wedges around it
+U+12632 | 𒘲 | not measured | not measured | two n05: a long cup mark and small wedges around it, two times
+U+12633 | 𒘳 | not measured | not measured | three n05: a long cup mark and small wedges around it, three times
+U+12634 | 𒘴 | not measured | not measured | four n05: a long cup mark and small wedges around it, four times
+U+12635 | 𒘵 | not measured | not measured | five n05: a long cup mark and small wedges around it, five times
+U+12636 | 𒘶 | not measured | not measured | one n20: a round mark and small wedges around it
+U+12637 | 𒘷 | not measured | not measured | two n20: a round mark and small wedges around it, two times
+U+12638 | 𒘸 | not measured | not measured | three n20: a round mark and small wedges around it, three times
+U+12639 | 𒘹 | not measured | not measured | four n20: a round mark and small wedges around it, four times
+U+1263A | 𒘺 | not measured | not measured | five n20: a round mark and small wedges around it, five times
+U+1263B | 𒘻 | not measured | not measured | six n20: a round mark and small wedges around it, six times
+U+1263C | 𒘼 | not measured | not measured | seven n20: a round mark and small wedges around it, seven times
+U+1263D | 𒘽 | not measured | not measured | eight n20: a round mark and small wedges around it, eight times
+U+1263E | 𒘾 | not measured | not measured | nine n20: a round mark and small wedges around it, nine times
+U+1263F | 𒘿 | not measured | not measured | one n47: a big round mark and small wedges around it
+U+12640 | 𒙀 | not measured | not measured | two n47: a big round mark and small wedges around it, two times
+U+12641 | 𒙁 | not measured | not measured | one n37: a big cup mark and small wedges around it
+U+12642 | 𒙂 | not measured | not measured | two n37: a big cup mark and small wedges around it, two times
+U+12643 | 𒙃 | not measured | not measured | one n09: a long upright cup mark with three bars across it
+U+12644 | 𒙄 | not measured | not measured | one n11: a long upright cup mark with five bars across it
+U+12645 | 𒙅 | not measured | not measured | one n12: a long upright cup mark with six bars across it
+U+12646 | 𒙆 | not measured | not measured | one n07a: a long cup mark with an ear of grain that turns up
+U+12647 | 𒙇 | not measured | not measured | two n07a: a long cup mark with an ear of grain that turns up, two times
+U+12648 | 𒙈 | not measured | not measured | three n07a: a long cup mark with an ear of grain that turns up, three times
+U+12649 | 𒙉 | not measured | not measured | one n07b: a long cup mark with an ear of grain that turns down
+U+1264A | 𒙊 | not measured | not measured | two n07b: a long cup mark with an ear of grain that turns down, two times
+U+1264B | 𒙋 | not measured | not measured | three n07b: a long cup mark with an ear of grain that turns down, three times
+U+1264C | 𒙌 | not measured | not measured | one n01 flat: a box with a dark left end
+U+1264D | 𒙍 | not measured | not measured | two n01 flat: a box with a dark left end, two times
+U+1264E | 𒙎 | not measured | not measured | three n01 flat: a box with a dark left end, three times
+U+1264F | 𒙏 | not measured | not measured | four n01 flat: a box with a dark left end, four times
+U+12650 | 𒙐 | not measured | not measured | five n01 flat: a box with a dark left end, five times
+U+12651 | 𒙑 | not measured | not measured | six n01 flat: a box with a dark left end, six times
+U+12652 | 𒙒 | not measured | not measured | seven n01 flat: a box with a dark left end, seven times
+U+12653 | 𒙓 | not measured | not measured | eight n01 flat: a box with a dark left end, eight times
+U+12654 | 𒙔 | not measured | not measured | nine n01 flat: a box with a dark left end, nine times
+U+12655 | 𒙕 | not measured | not measured | one n08 flat: an upright box with a dark top
+U+12656 | 𒙖 | not measured | not measured | one n14 flat: a dark block
+U+12657 | 𒙗 | not measured | not measured | two n14 flat: a dark block, two times
+U+12658 | 𒙘 | not measured | not measured | three n14 flat: a dark block, three times
+U+12659 | 𒙙 | not measured | not measured | four n14 flat: a dark block, four times
+U+1265A | 𒙚 | not measured | not measured | five n14 flat: a dark block, five times
+U+1265B | 𒙛 | not measured | not measured | six n14 flat: a dark block, six times
+U+1265C | 𒙜 | not measured | not measured | seven n14 flat: a dark block, seven times
+U+1265D | 𒙝 | not measured | not measured | eight n14 flat: a dark block, eight times
+U+1265E | 𒙞 | not measured | not measured | nine n14 flat: a dark block, nine times
+U+1265F | 𒙟 | not measured | not measured | one n34 flat: a big box with a dark left end
+U+12660 | 𒙠 | not measured | not measured | two n34 flat: a big box with a dark left end, two times
+U+12661 | 𒙡 | not measured | not measured | three n34 flat: a big box with a dark left end, three times
+U+12662 | 𒙢 | not measured | not measured | four n34 flat: a big box with a dark left end, four times
+U+12663 | 𒙣 | not measured | not measured | five n34 flat: a big box with a dark left end, five times
+U+12664 | 𒙤 | not measured | not measured | six n34 flat: a big box with a dark left end, six times
+U+12665 | 𒙥 | not measured | not measured | seven n34 flat: a big box with a dark left end, seven times
+U+12666 | 𒙦 | not measured | not measured | eight n34 flat: a big box with a dark left end, eight times
+U+12667 | 𒙧 | not measured | not measured | nine n34 flat: a big box with a dark left end, nine times
+U+12668 | 𒙨 | not measured | not measured | one n45 flat: a big dark block
+U+12669 | 𒙩 | not measured | not measured | two n45 flat: a big dark block, two times
+U+1266A | 𒙪 | not measured | not measured | one n22 flat: a box with a dark block at each end
+U+1266B | 𒙫 | not measured | not measured | two n22 flat: a box with a dark block at each end, two times
+U+1266C | 𒙬 | not measured | not measured | one n51 flat: two boxes, one above the other, dark at top and foot
+U+1266D | 𒙭 | not measured | not measured | two n51 flat: two boxes, one above the other, dark at top and foot, two times
+U+1266E | 𒙮 | not measured | not measured | three n51 flat: two boxes, one above the other, dark at top and foot, three times
+U+1266F | 𒙯 | not measured | not measured | four n51 flat: two boxes, one above the other, dark at top and foot, four times
+U+12670 | 𒙰 | not measured | not measured | five n51 flat: two boxes, one above the other, dark at top and foot, five times
+U+12671 | 𒙱 | not measured | not measured | six n51 flat: two boxes, one above the other, dark at top and foot, six times
+U+12672 | 𒙲 | not measured | not measured | seven n51 flat: two boxes, one above the other, dark at top and foot, seven times
+U+12673 | 𒙳 | not measured | not measured | eight n51 flat: two boxes, one above the other, dark at top and foot, eight times
+U+12674 | 𒙴 | not measured | not measured | nine n51 flat: two boxes, one above the other, dark at top and foot, nine times
+U+12675 | 𒙵 | not measured | not measured | one n34 flat tenu: a big box with a dark end, turned
+U+12676 | 𒙶 | not measured | not measured | one n04 flat: a box with two strokes at each end
+U+12677 | 𒙷 | not measured | not measured | two n04 flat: a box with two strokes at each end, two times
+U+12678 | 𒙸 | not measured | not measured | three n04 flat: a box with two strokes at each end, three times
+U+12679 | 𒙹 | not measured | not measured | four n04 flat: a box with two strokes at each end, four times
+U+1267A | 𒙺 | not measured | not measured | five n04 flat: a box with two strokes at each end, five times
+U+1267B | 𒙻 | not measured | not measured | one n19 flat: a dark block with two strokes at each side
+U+1267C | 𒙼 | not measured | not measured | two n19 flat: a dark block with two strokes at each side, two times
+U+1267D | 𒙽 | not measured | not measured | three n19 flat: a dark block with two strokes at each side, three times
+U+1267E | 𒙾 | not measured | not measured | four n19 flat: a dark block with two strokes at each side, four times
+U+1267F | 𒙿 | not measured | not measured | five n19 flat: a dark block with two strokes at each side, five times
+U+12680 | 𒚀 | not measured | not measured | six n19 flat: a dark block with two strokes at each side, six times
+U+12681 | 𒚁 | not measured | not measured | seven n19 flat: a dark block with two strokes at each side, seven times
+U+12682 | 𒚂 | not measured | not measured | eight n19 flat: a dark block with two strokes at each side, eight times
+U+12683 | 𒚃 | not measured | not measured | nine n19 flat: a dark block with two strokes at each side, nine times
+U+12684 | 𒚄 | not measured | not measured | one n46 flat: a big dark block with two strokes at each side
+U+12685 | 𒚅 | not measured | not measured | two n46 flat: a big dark block with two strokes at each side, two times
+U+12686 | 𒚆 | not measured | not measured | one n36 flat: a big box with two strokes at each end

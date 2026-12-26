@@ -17,6 +17,7 @@ stroke. x is 0 at the left edge, in units of K.q (about 0.88 of the height).
     =NAME x y [s]    a letter of Arbux Sans, moved by x, y and scaled by s sideways
     ~NAME |NAME ^NAME   the same letter turned half round, mirrored left to right, or flipped upside down
     J x y x y        where the next letter joins at the left and the letter before at the right: a bar runs from here to the edge (joining scripts)
+    N, Y before J    nothing joins this letter at the left (N) or at the right (Y)
     E before J       the bar is drawn whole and ends at the letter's edges: letters that hang from a line along the top
     (r ...) (i ...)  only when the letter joins at the right; only when it does not. (l ...) (n ...): the same for the left
 G at the start: x and y are read off a grid instead, where 1 is the letter's full height with its strokes (a stroke is 0.12 thick, so y runs .06 to .94).
@@ -117,7 +118,7 @@ def draw(k, text, ease=1.0):
             share, = take(1)
         elif cmd == "T":
             take(2 if toks[i + 1] != "M" and re.match(r"[\d.]", toks[i + 1]) else 1)
-        elif cmd in "EN":
+        elif cmd in "ENY":
             pass
         elif cmd == "A":
             take(4)
@@ -179,6 +180,8 @@ def joined(k, text, right, left, ease):
         own[0].wf = (k.P.W - (1 - ease) * k.up) / k.P.W
     if re.search(r"\bN\b", text):                             # a letter that starts left of its line: nothing joins it there
         left = False
+    if re.search(r"\bY\b", text):                             # the same at the right: the sign that ends an Ogham line
+        right = False
     b = [s.p.computeTightBounds() for s in own if not isinstance(s, Dot)]; room = 0.02 * k.P.cap if re.search(r"\bE\b", text) else (REACH + 0.06) * k.P.cap + max(0, 0.18 * k.P.cap - max(r.right() for r in b) + min(r.left() for r in b)) / 2; xl = min(r.left() for r in b) - room if left else None; xr = max(r.right() for r in b) + room if right else None
     for x, y, to in ((v[0], v[1], xl), (v[-2], v[-1], xr)):
         if to is not None:

@@ -1,0 +1,42 @@
+PSALTERPAHLAVI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Psalter Pahlavi is written from right to left. Neighbouring letters join along the line; nine letters never join to the left. Some letters have a long tail below the line.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10B80 | 𐮀 | letter | none | normal | no | 1 | like Latin u on a line, with its left stem shorter
+U+10B81 | 𐮁 | letter | none | tall | yes | 1 | a tall stem that swings round into a long bar to the left below the line
+U+10B82 | 𐮂 | letter | none | normal/tall | no | 1 | like Latin J on the line
+U+10B83 | 𐮃 | letter | middle/top right | normal | yes | 1 | like the digit 9 with a long tail to the left below the line
+U+10B84 | 𐮄 | letter | none | tall | yes | 1 | an open bowl on the left of a tall stem
+U+10B85 | 𐮅 | letter | none | normal | no | 1 | like Latin L with a round corner
+U+10B86 | 𐮆 | letter | none | normal | no | 1 | like Latin S turned round
+U+10B87 | 𐮇 | letter | none | normal | yes/no | 1 | a sharp peak followed by a cup whose right end curls in
+U+10B88 | 𐮈 | letter | none | normal | no | 1 | an arch; joined at the left, a hook over a short bar
+U+10B89 | 𐮉 | letter | middle left | normal | yes | 1 | a slanting loop on a long bar that runs to the right below the line
+U+10B8A | 𐮊 | letter | none | tall | no | 1 | like the digit 5 without its bar, tall; joined at the left, like Latin J
+U+10B8B | 𐮋 | letter | under middle | tall | yes | 1 | a tall stem crossed by a bar, with a triangle below the line at its right
+U+10B8C | 𐮌 | letter | none | normal | yes | 1 | a tall stem that swings round to the right below the line
+U+10B8D | 𐮍 | letter | none | normal | no | 1 | two hooks side by side
+U+10B8E | 𐮎 | letter | middle middle | normal | no | 1 | a ring on a bar
+U+10B8F | 𐮏 | letter | none | normal | yes | 1 | a sharp peak and a cup, over a bar that runs to the right below the line
+U+10B90 | 𐮐 | letter | none | normal/tall | no | 1 | two hooks side by side on a line that ends at the right
+U+10B91 | 𐮑 | letter | bottom/middle middle | normal | no | 1 | a stem with a wide loop at its right
+U+10B99 | 𐮙 | letter | over middle, bottom middle | tall | no | 4 | four dots like a diamond: rings above and below, solid at the sides
+U+10B9A | 𐮚 | letter | middle/top left, middle/top right | tall | no | 4 | four dots like a diamond: solid above and below, rings at the sides
+U+10B9B | 𐮛 | letter | over middle, middle/top left, middle/top right, bottom middle | tall | no | 5 | four rings with a cross like Latin X between them
+U+10B9C | 𐮜 | letter | over middle, middle/top left, middle/top right, bottom middle | tall | no | 5 | four rings like a diamond with a dot in their middle
+U+10BA9 | 𐮩 | letter | none | normal | no | 1 | the number one: like Latin J; joined, a long slanting stem
+U+10BAA | 𐮪 | letter | none | normal | yes | 1 | the number two: a long slanting stem and a short one on a bar
+U+10BAB | 𐮫 | letter | none | normal | yes | 1 | the number three: a long slanting stem and two short ones on a bar
+U+10BAC | 𐮬 | letter | none | normal | yes | 1 | the number four: a long slanting stem and three short ones on a bar
+U+10BAD | 𐮭 | letter | none | tall | no | 1 | the number ten: a tall slanting stem over a hook
+U+10BAE | 𐮮 | letter | none | normal | no | 1 | the number twenty: a hook that opens to the left
+U+10BAF | 𐮯 | letter | middle/top right | normal | yes | 3 | the number one hundred: three parts, a zigzag, a hook and a shape like the digit 9 with a long tail

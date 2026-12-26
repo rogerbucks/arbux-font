@@ -126,7 +126,7 @@ def picture(path, word, rtl):
 def data(script, path, r):
     """Everything the page of one script shows."""
     c = qa.config(script); cmap = sorted(TTFont(path, lazy=True).getBestCmap()); words = described(script)
-    main = collections.Counter(ucd.script(u) for u in map(chr, cmap)); main = next(s for s, _ in main.most_common() if s not in DECLARATION)
+    main = collections.Counter(ucd.script(u) for u in map(chr, cmap)); main = next((s for s, _ in main.most_common() if s not in DECLARATION), "Zyyy")       # Zyyy: signs that belong to no one script
     shown = [u for u in cmap if unicodedata.category(chr(u)) not in ("Zs", "Cf", "Cc") and u != 0x25CC and (u > 0x24F or main == "Latn")]
     groups = collections.defaultdict(list)
     for u in shown:

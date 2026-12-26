@@ -1,0 +1,41 @@
+CHORASMIAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Chorasmian is written from right to left. Neighbouring letters join along the line and some change their shape when they do. Many letters never join to the left, and a few never join.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10FB0 | 𐾰 | letter | none | normal | no | 1 | a bar with a short upright at its right end; joined, a peak on the line with a long arm up
+U+10FB1 | 𐾱 | letter | none | normal | no | 1 | a tiny peak with a long arm up, above the line
+U+10FB2 | 𐾲 | letter | none | normal | no | 1 | a bow that opens to the left; joined at the right, a slanting stroke on a bar
+U+10FB3 | 𐾳 | letter | none | normal | no | 1 | like the digit 7
+U+10FB4 | 𐾴 | letter | none | normal | no | 1 | like the digit 4 without its corner: a small arm on a leaning stroke
+U+10FB5 | 𐾵 | letter | none | normal | yes | 1 | an angle that points to the right
+U+10FB6 | 𐾶 | letter | none | normal | yes/no | 1 | a plain stem that bows a little
+U+10FB7 | 𐾷 | letter | none | normal | no | 1 | a small hook that opens to the left, above the line
+U+10FB8 | 𐾸 | letter | none | normal | no | 1 | a stem with a bent top
+U+10FB9 | 𐾹 | letter | none | normal | no | 1 | a gate: two legs under a bar that sticks out at the left
+U+10FBA | 𐾺 | letter | none | normal | yes/no | 1 | a plain bow, like a closing bracket
+U+10FBB | 𐾻 | letter | none | normal | yes | 1 | like the digit 7 with a long tail; joined at the left, like Latin y
+U+10FBC | 𐾼 | letter | none | tall | no | 1 | a long stroke that turns back to a bar on the line
+U+10FBD | 𐾽 | letter | none | tall | yes | 1 | a long stem crossed by a bar whose right end comes down and curls in
+U+10FBE | 𐾾 | letter | none | normal | yes | 1 | a long plain stem; joined at the left, a stem with a foot
+U+10FBF | 𐾿 | letter | none | tall | no | 1 | a short stem with a bow at its right that turns back to a bar on the line
+U+10FC0 | 𐿀 | letter | none | normal | yes/no | 1 | like Latin y with a straight tail
+U+10FC1 | 𐿁 | letter | none | normal | yes | 1 | a bow that opens to the left; joined at the left, a stem on a bar
+U+10FC2 | 𐿂 | letter | none | normal | yes/no | 1 | a small arm on a leaning stroke
+U+10FC3 | 𐿃 | letter | none | normal | yes | 1 | a long stem with two leaning arms on a bar at its right
+U+10FC4 | 𐿄 | letter | middle left/middle, middle middle/right | normal | no | 1 | two rings side by side under one bar
+U+10FC5 | 𐿅 | letter | none | normal | no | 1 | the number one: a plain stem that bows a little
+U+10FC6 | 𐿆 | letter | none | normal | no | 2 | the number two: two stems
+U+10FC7 | 𐿇 | letter | none | normal | no | 3 | the number three: three stems
+U+10FC8 | 𐿈 | letter | none | normal | no | 4 | the number four: four stems
+U+10FC9 | 𐿉 | letter | none | tall | no | 1 | the number ten: a bow that opens to the left; joined, an angle that points to the right
+U+10FCA | 𐿊 | letter | none | tall | yes | 1 | the number twenty: two bows, one over the other, like the digit 3
+U+10FCB | 𐿋 | letter | none | tall | yes | 2 | the number one hundred: like the digit 3 with a big lower bow and a dot inside it

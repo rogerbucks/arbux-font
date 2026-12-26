@@ -1,0 +1,36 @@
+ELYMAIC: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Elymaic letters are round pen strokes, lower than capitals, written from right to left. Several have a deep tail below the line. One sign is two letters joined.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10FE0 | 𐿠 | letter | bottom/middle middle | normal | no | 1 | two round arches side by side on a bar, with a short stem between them
+U+10FE1 | 𐿡 | letter | none | normal | no | 1 | like Latin Z whose top is a cup
+U+10FE2 | 𐿢 | letter | none | normal | no | 1 | a bent stem with an arch at its left foot, like Latin lambda with a round leg
+U+10FE3 | 𐿣 | letter | none | normal | yes | 1 | a cup on a short stem, over a hook like the digit 5 below the line
+U+10FE4 | 𐿤 | letter | middle/top left/middle | normal | no | 1 | like the digit 9 joined by a bar to a leaning stem
+U+10FE5 | 𐿥 | letter | none | normal | no | 1 | a square bow open at the left, like Latin C turned round
+U+10FE6 | 𐿦 | letter | none | normal | no | 1 | like Latin S turned round, with a small head
+U+10FE7 | 𐿧 | letter | none | normal | no | 1 | a stem whose foot turns to the left, with a cup at its right
+U+10FE8 | 𐿨 | letter | none | normal | no | 1 | a wide cup with a bar on top of each side; the left side is higher
+U+10FE9 | 𐿩 | letter | none | normal | no | 1 | a short stem at the top of the line
+U+10FEA | 𐿪 | letter | none | normal | yes | 1 | a cup whose right side runs down below the line and turns up at the left
+U+10FEB | 𐿫 | letter | none | normal | no | 1 | a tall stem whose foot turns to the left
+U+10FEC | 𐿬 | letter | none | normal | no | 1 | like Latin X with curved strokes
+U+10FED | 𐿭 | letter | none | normal | yes | 1 | a stem that goes below the line and turns up at the left
+U+10FEE | 𐿮 | letter | bottom/middle middle/right | normal | yes | 1 | like Latin p whose stem goes below the line and turns to the left
+U+10FEF | 𐿯 | letter | none | normal | no | 1 | like Latin Y: a curved stroke from the upper right to the lower left, with a left arm
+U+10FF0 | 𐿰 | letter | none | normal | yes | 1 | a hook at the top left of a stem that goes below the line and turns up at the left
+U+10FF1 | 𐿱 | letter | none | normal | yes | 1 | a stem that goes below the line and turns up at the left, joined by a bar to a letter like Latin C
+U+10FF2 | 𐿲 | letter | none | normal | yes | 1 | like Latin T with a leaning stem that goes below the line
+U+10FF3 | 𐿳 | letter | none | normal | no | 1 | a cup over a second cup that is open at the left, like Latin y
+U+10FF4 | 𐿴 | letter | none | normal | no | 1 | like Latin m with a flat top; the left foot turns to the left
+U+10FF5 | 𐿵 | letter | none | normal | no | 1 | like Latin H, leaning; the left foot turns to the left
+U+10FF6 | 𐿶 | letter | none | normal | no | 1 | a wide cup whose right side bends twice and ends in a small head
