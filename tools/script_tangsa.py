@@ -6,7 +6,7 @@ from alphabet import alphabet, table
 
 FORMS, NOTES = table("""
 16A70 / G M .44 .99 L .44 .25 C .44 .13 .35 .05 .25 .05 C .13 .05 .05 .14 .05 .25 C .05 .38 .13 .45 .25 .45 C .34 .45 .40 .42 .44 .37 / like Latin d
-16A71 / G M .16 .65 S .05 .79 .27 .95 .49 .77 .32 .56 .06 .27 .28 .05 .49 .27 .29 .52 b 0+1 / like the digit 8, open at the upper left
+16A71 / G M .13 .68 S .05 .81 .27 .95 .49 .77 .32 .56 .06 .27 .28 .05 .49 .27 .29 .52 b 0+.7 / like the digit 8, open at the upper left
 16A72 / G M .52 .93 C .23 .99 .05 .77 .05 .48 C .05 .21 .22 .05 .45 .05 C .72 .05 .87 .35 .87 .61 C .87 .81 .78 .95 .66 .95 C .54 .95 .47 .84 .47 .68 C .47 .42 .62 .25 .88 .02 / a big round bowl whose right side is a tall loop with a tail
 16A73 / G M .46 .58 C .23 .52 .05 .58 .05 .75 C .05 .88 .14 .95 .26 .95 C .40 .95 .46 .87 .46 .73 L .46 .19 C .46 .08 .40 .05 .32 .05 C .18 .07 .05 .15 .05 .22 C .05 .35 .31 .41 .63 .34 / like a handwritten g: a ring at the top, a loop at the foot and a tail to the right
 16A74 / G M .05 .99 L .05 .21 C .05 .10 .10 .05 .16 .05 C .25 .05 .29 .12 .29 .18 C .29 .09 .34 .05 .40 .05 C .45 .05 .48 .08 .51 .10 / a tall stem with a small wave at its foot
@@ -102,7 +102,7 @@ _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3),
 QA = dict(
     code="Tnsa", ocr=None, letters=[c for c in _l if c not in "ꥒᨙᨚ᜕᜴ߺᮂᮡᮦᮧ᮪ᤣᤤᤥᤦᤩᤫᤰᤱᤳᤴᤵᤶᤷᤸꯣꯤꯦꯧ꯬ꫫꫮꫯꫵᰤᰥᰦᰧᰨᰩᰪᰫᰴᰵꨯꨰꨳꨴꩍᯧᯪᯫᯬᯮ᯲᯳ꠣꠤꠧꢀꢁꢴꢵꢷꢸꢹꢺꢻꢼꢽꢾꢿꣀꣁꣂꣃ"], words=_words, ref="𖪈",
     trusted=["npm/noto-sans-tangsa"], pointed=_words)
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𖩸𖪐𖪱𖫁", "where two strokes meet": "𖪎𖪪𖪫𖪻𖫉"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"the end of the small upper curl, in bold": "𖩱", "a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𖩸𖪐𖪱𖫁", "where two strokes meet": "𖪎𖪪𖪫𖪻𖫉"}      # looked at zoomed in (qa_zoom.py)
 CORRECTIONS = {                                             # the description file: where measuring the published font gives a wrong answer
     0x16A9E: {"loops": "top left/middle?, top middle/right?, bottom/middle middle"},      # the two small loops at the top are filled in solid in the one published font
 }
