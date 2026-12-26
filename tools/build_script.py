@@ -75,7 +75,7 @@ def reference(mod, wght):
             l, r = (max(v, p.sb * 0.45) for v in optical_sidebearings(pp, z[0], p.sb * z[1], 0.16 * (z[0][1] - z[0][0])))
         l, r = (v - t * p.cap for v, t in zip((l, r), getattr(mod, "TUCK", {}).get(n, (0, 0))))      # a sign that reaches under or over its neighbours
         met[n] = (round(l + x1 - x0 + r), round(l), x1 - x0); shapes[n] = (pp, round(l - x0), met[n][0])
-    kern = auto_kern(shapes, p, [n for n, (u, _) in mod.LETTERS.items() if u in mod.KERNED], factor=0.5, minimum=12)
+    kern = {} if not mod.KERNED else auto_kern(shapes, p, [n for n, (u, _) in mod.LETTERS.items() if u in mod.KERNED], factor=0.5, minimum=12)
     ok = getattr(mod, "kerned", lambda a, b: True); u = lambda n: mod.LETTERS[n][0]
     return met, {k: v for k, v in kern.items() if k[0] in shapes and k[1] in shapes and ok(u(k[0]), u(k[1]))}      # auto_kern adds Arbux Sans's own pairs
 

@@ -1,0 +1,60 @@
+# Cypriot syllabary. How to read a line: tools/signs.py
+:cypriot_arc = M 3 4 C 40 22 40 78 3 96
+:cypriot_wave = M 18 4 L 7 28 S 9 43 23 51 s 28 66 l 14 96
+:cypriot_roof = M 4 55 L 46 5 L 88 55
+:cypriot_side = M 6 13 L 38 50 L 6 96
+10800 / M 46 4 L 46 96 M 5 18 L 87 82 M 87 18 L 5 82 / a: a star of six arms, one line upright and two crossing it
+10801 / <10800> M 46 50 L 87 50 / e: a star of six arms with a seventh arm level to the right
+10802 / M 5 33 L 39 65 L 73 33 M 39 4 L 39 65 M 5 96 L 39 65 L 73 96 / i: an upright line standing in a cross of four slanting arms
+10803 / M 5 5 L 40 43 L 75 5 M 5 43 L 40 80 L 75 43 M 40 80 L 40 95 M 9 95 L 71 95 / o: two open angles, one below the other, standing on a level line
+10804 / M 4 29 L 27 6 L 53 32 L 79 6 L 102 29 M 53 32 L 53 97 / u: an upright post with two bent branches drooping at their ends
+10805 / M 32 97 C 0 62 -10 4 32 4 C 74 4 64 62 32 97 Z / ja: a tall drop, round at the top and pointed at the foot
+10808 / M 4 30 L 34 66 L 64 30 L 94 72 L 124 30 M 68 73 L 120 73 / jo: a wide zigzag like a W with a short line under its right part
+1080A / M 4 39 L 39 5 L 74 39 M 39 5 L 39 95 M 8 95 L 70 95 / ka: an arrow that points up and stands on a level line
+1080B / M 38 5 L 54 17 s 58 32 l 8 97 M 21 27 L 45 46 M 4 49 L 57 88 / ke: a slanting line hooked at the top, with a short and a long bar
+1080C / M 13 5 L 53 5 M 4 21 L 33 47 L 60 21 L 80 40 M 33 47 L 33 95 M 13 95 L 53 95 / ki: a branching post between two short level lines
+1080D / M 4 97 L 17 6 L 61 6 L 74 97 / ko: a tall gate with a flat top and legs that spread
+1080E / M 23 5 L 40 21 L 57 5 M 5 16 L 40 47 L 75 16 M 5 80 L 40 47 L 75 80 M 40 47 L 40 97 / ku: a cross with a middle leg below and a small open angle above
+1080F / M 4 30 L 40 72 L 74 30 L 97 52 M 13 73 L 67 73 / la: a zigzag of three strokes that stands on a short line
+10810 / M 30 49 C 64 36 60 4 30 4 C 0 4 -4 36 30 49 C 70 64.3 64 97 30 97 C -4 97 -10 64.3 30 49 Z / le: two loops, one above the other, like a figure eight
+10811 / M 55 4 L 5 72 L 70 72 M 4 95 L 70 95 / li: a slanting line that meets a level line, with another line below
+10812 / M 34 3 L 34 97 M 3 45 L 65 45 / lo: a plain cross, its level bar a little above the middle
+10813 / M 5 97 C 5 40 12 5 47 5 C 82 5 89 40 89 97 M 31 58 C 31 86 35 95 47 95 C 59 95 63 86 63 58 / lu: a tall arch with a small cup standing inside it
+10814 / M 9 13 L 34 50 L 4 96 M 91 13 L 66 50 L 96 96 M 32 4 L 50 32 L 68 4 / ma: two angles back to back with a small open angle between their tops
+10815 / M 9 4 L 95 96 M 91 4 L 5 96 M 50 69 L 50 80 v 65 94 L 70 94 / me: a large cross with a small hook under the crossing
+10816 / M 4 52 L 27 28 L 60 72 L 93 28 L 116 52 M 34 73 L 86 73 / mi: a wide zigzag like an M that stands on a short line
+10817 / O 50 48 46 30 M 50 18 L 50 78 / mo: a wide oval parted by an upright line
+10818 / M 7 11 L 81 87 M 81 11 L 7 87 M 6 36 L 6 62 M 82 36 L 82 62 / mu: a large cross with a short upright line at each side
+10819 / M 3 5 L 67 5 M 3 32 L 67 32 M 35 32 L 35 97 / na: a level line above a tall T
+1081A / <cypriot_wave 20 0> M 5 22 L 5 78 M 71 22 L 71 78 / ne: a wavy upright line between two straight upright lines
+1081B / M 45 5 L 64 19 s 68 34 l 18 95 M 25 29 L 51 52 M 5 56 L 29 78 M 3 95 L 79 95 / ni: a slanting hooked line with two short bars, standing on a level line
+1081C / M 7 5 L 24 13 s 33 27 l 5 91 M 24 97 L 49 38 s 65 29 l 88 38 / no: two slanting lines side by side, bent over at the top
+1081D / M 5 5 L 42 50 L 5 96 M 64 3 L 64 38 M 64 62 L 64 97 / nu: an angle pointing right at two short upright lines
+1081E / M 34 3 L 34 97 M 3 31 L 65 31 M 3 60 L 65 60 / pa: an upright line crossed by two level bars
+1081F / <cypriot_wave> / pe: one wavy upright line
+10820 / M 5 4 L 42 45 L 79 4 M 5 55 L 42 96 L 79 55 / pi: two open angles, one below the other
+10821 / M 53 17 S 27 5 5 27 32 54 L 13 97 / po: an open loop at the top with a slanting leg
+10822 / M 26 20 L 5 38 L 52 76 L 99 38 L 78 20 M 52 36 L 52 76 M 19 77 L 85 77 / pu: a plant of three stalks, the outer two bent in, on a level line
+10823 / M 42 95 C 12 62 2 5 42 5 C 82 5 72 62 42 95 M 3 95 L 81 95 / ra: a tall drop that stands with its point on a level line
+10824 / <cypriot_roof> M 32 48 L 32 97 M 60 48 L 60 97 / re: a wide roof over two short upright lines
+10825 / M 59 5 L 78 19 s 80 34 l 31 95 L 5 74 M 32 38 L 57 60 / ri: a slanting line hooked at both ends, with a short bar between
+10826 / M 4 96 C 34 78 58 52 58 28 C 58 12 48 5 34 5 C 20 5 10 12 10 28 C 10 52 34 78 64 96 / ro: a loop of ribbon whose two ends cross below
+10827 / <cypriot_arc> <cypriot_arc 101 0 -1 1> M 48 72 L 66 101 / ru: two arcs back to back with a short slanting line between their feet
+10828 / M 4 4 L 38 96 L 72 4 / sa: one tall angle like a V
+10829 / M 5 3 L 5 97 M 5 33 L 63 33 L 63 3 M 34 3 L 34 33 / se: a tall post with a comb of two teeth at its upper right
+1082A / <cypriot_roof> M 47 36 L 47 54 v 65 71 L 78 71 M 14 95 L 78 95 / si: a wide roof over a small hook and a level line
+1082B / M 5 4 L 41 42 L 77 4 M 5 34 L 41 74 L 77 34 M 9 78 L 73 78 M 9 96 L 73 96 / so: two open angles, one below the other, above two level lines
+1082C / <cypriot_arc> M 73 3 L 73 42 L 53 97 M 73 42 L 94 97 M 42 40 L 104 40 / su: an arc beside a small figure with arms out and legs spread
+1082D / M 5 3 L 5 97 M 5 45 L 51 45 / ta: an upright line with a short bar out to the right
+1082E / M 4 51 L 39 87 L 74 51 M 39 3 L 39 95 M 8 95 L 70 95 / te: an arrow that points down at a level line
+1082F / M 4 40 L 39 5 L 74 40 M 39 5 L 39 97 / ti: an arrow that points up
+10830 / M 3 5 L 66 5 M 26 5 L 26 97 M 26 38 L 59 38 / to: an upright line with a long bar on top and a short bar lower
+10831 / M 3 5 L 71 5 M 27 5 L 13 97 M 22 38 L 71 38 M 45 57 L 45 90 M 66 57 L 66 97 / tu: a slanting line with two bars, and two short upright lines below
+10832 / M 7 4 L 38 50 L 4 96 M 91 4 L 60 50 L 94 96 M 31 96 L 49 68 L 67 96 / wa: two angles back to back with a small roof between their feet
+10833 / M 3 5 L 67 5 M 35 5 L 35 95 M 3 95 L 67 95 / we: an upright line between two level lines, like an I
+10834 / M 12 13 L 38 50 L 4 96 M 86 13 L 60 50 L 94 96 M 49 3 L 49 30 / wi: two angles back to back with a short upright line between their tops
+10835 / <cypriot_roof> M 47 36 L 47 66 v 20 95 L 8 95 / wo: a wide roof over a line that hooks to the left
+10837 / <cypriot_arc> <cypriot_arc 86 0 -1 1> / xa: two arcs back to back
+10838 / <cypriot_arc 38 0 -1 1> M 65 3 L 65 97 M 30 45 L 65 45 / xe: an arc beside an upright line with a bar to the left
+1083C / W .85 M 12 13 L 38 50 L 4 96 M 94 13 L 68 50 L 102 96 M 40 10 L 52 26 M 57 2 L 69 18 / za: two angles back to back with two short slanting lines between their tops
+1083F / <cypriot_wave> <cypriot_wave 34 0> / zo: two wavy upright lines side by side

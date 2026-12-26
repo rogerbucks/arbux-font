@@ -1,0 +1,57 @@
+PHAISTOS: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+The signs of the Phaistos Disc are small pictures: people, animals, plants and tools.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+101D0 | 𐇐 | 96 | 113 | pedestrian: a man walking with long strides, looking left
+U+101D1 | 𐇑 | 80 | 103 | plumed head: a head in profile with a crest of upright feathers
+U+101D2 | 𐇒 | 74 | 80 | tattooed head: a bald head in profile with a ring on the cheek
+U+101D3 | 𐇓 | 56 | 109 | captive: a standing man with his arms tied behind his back
+U+101D4 | 𐇔 | 54 | 108 | child: a small bare figure with hanging arms, looking left
+U+101D5 | 𐇕 | 53 | 107 | woman: a standing woman with long hair and a flounced skirt
+U+101D6 | 𐇖 | 72 | 71 | helmet: a bell-shaped cap with a small knob on top
+U+101D7 | 𐇗 | 83 | 82 | gauntlet: a gloved hand with spread fingers and a banded wrist
+U+101D8 | 𐇘 | 57 | 92 | tiara: a tall pointed cap with a flap at the side
+U+101D9 | 𐇙 | 27 | 120 | arrow: a feathered arrow standing upright
+U+101DA | 𐇚 | 33 | 94 | bow: a strung bow standing upright, with three tufts
+U+101DB | 𐇛 | 99 | 80 | shield: a round shield with seven bosses
+U+101DC | 𐇜 | 27 | 97 | club: an upright club with knobs along both sides
+U+101DD | 𐇝 | 57 | 104 | manacles: an upright bar with two rounded loops at its right
+U+101DE | 𐇞 | 75 | 95 | mattock: an upright blade with a wide edge, on a level handle
+U+101DF | 𐇟 | 38 | 94 | saw: a long tapering blade with a curled grip on top
+U+101E0 | 𐇠 | 40 | 94 | lid: a pointed oval lid seen from the side, with a knob
+U+101E1 | 𐇡 | 70 | 114 | boomerang: a bent flat stick that points left
+U+101E2 | 𐇢 | 69 | 103 | carpentry plane: a long slanting bar with a shorter arm, like a Y
+U+101E3 | 𐇣 | 59 | 106 | dolium: a large storage jar with slanting bands
+U+101E4 | 𐇤 | 75 | 108 | comb: a double comb with teeth above and below
+U+101E5 | 𐇥 | 51 | 106 | sling: a folded strap with two hanging ends
+U+101E6 | 𐇦 | 25 | 106 | column: a slim pillar with a square block on top
+U+101E7 | 𐇧 | 99 | 92 | beehive: a domed hut on three posts and two broad floors
+U+101E8 | 𐇨 | 57 | 112 | ship: a ship standing on end, its prow bent over at the top
+U+101E9 | 𐇩 | 30 | 107 | horn: a tall wavy horn with a flat foot
+U+101EA | 𐇪 | 69 | 107 | hide: a stretched animal skin with four short legs and a stub of tail
+U+101EB | 𐇫 | 60 | 94 | bull's leg: the lower leg of a bull with its hoof
+U+101EC | 𐇬 | 92 | 71 | cat: the head of a cat with one pointed ear, looking left
+U+101ED | 𐇭 | 139 | 59 | ram: the head of a ram with a curled horn, looking left
+U+101EE | 𐇮 | 83 | 97 | eagle: an eagle in flight with its prey hanging below
+U+101EF | 𐇯 | 80 | 90 | dove: a dove standing, looking left
+U+101F0 | 𐇰 | 41 | 110 | tunny: a fish standing upright, its head at the top
+U+101F1 | 𐇱 | 81 | 89 | bee: a bee seen from above, with folded wings and curled feelers
+U+101F2 | 𐇲 | 55 | 109 | plane tree: a small tree with five large leaves
+U+101F3 | 𐇳 | 54 | 108 | vine: a trunk that forks into two leafy branches
+U+101F4 | 𐇴 | 35 | 107 | papyrus: a tall stem with small leaves and a fan-shaped head
+U+101F5 | 𐇵 | 94 | 83 | rosette: a round flower with petals about a small ring
+U+101F6 | 𐇶 | 44 | 107 | lily: a flower on a stem with three pointed petals
+U+101F7 | 𐇷 | 65 | 90 | ox back: a hide with round shoulders and a line down the middle
+U+101F8 | 𐇸 | 44 | 90 | flute: an upright bone pipe with a slit
+U+101F9 | 𐇹 | 47 | 112 | grater: a curved plate with a toothed edge, full of small holes
+U+101FA | 𐇺 | 126 | 78 | strainer: a triangle standing on its point, full of small holes
+U+101FB | 𐇻 | 78 | 95 | small axe: an axe head with flared corners and a round hole
+U+101FC | 𐇼 | 39 | 103 | wavy band: an upright wavy ribbon with a line along its middle
+U+101FD | 𐇽 | 54 | 36 | combining oblique stroke: a short slanting stroke below a sign, which marks the end of a word

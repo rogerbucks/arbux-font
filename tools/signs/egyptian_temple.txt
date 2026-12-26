@@ -1,0 +1,253 @@
+# Egyptian signs: temple furniture and emblems (Gardiner R), strokes and geometric figures (Z). How to read a line: tools/signs.py
+:temple_tray = M 3 40 L 97 40 C 96 48 92 51 86 51 L 14 51 C 8 51 4 48 3 40 Z M 45 51 C 45 70 44 84 41 97 L 59 97 C 56 84 55 70 55 51
+:temple_smoke = M 0 0 C -5 -6 3 -11 -2 -17 C -4 -19 -6 -20 -9 -21
+:temple_flame = M -5 0 C -9 -14 -4 -24 -13 -34 C 4 -31 17 -12 6 0
+:temple_stem = M -5 0 C -5 30 -7 52 -13 70 L 13 70 C 7 52 5 30 5 0
+:temple_lowtable = M 3 97 L 18 49 L 82 49 L 97 97 M 11 72 L 89 72
+:temple_conetable = M 3 52 L 88 52 M 13 52 C 15 66 9 84 5 97 M 10 74 L 88 74 M 49 52 L 49 74 M 71 52 C 85 50 78 24 89 22 C 96 22 92 38 98 43 L 88 43 L 88 97
+:temple_splaytable = M 7 50 L 93 50 M 13 50 L 4 97 M 87 50 L 96 97 M 9 72 L 91 72 M 71 50 C 80.3 48 77 24 88 24 L 88 50
+:temple_basin = M -29 38 L -29 8 C -14 -4 -16 27 0 27 C 16 27 14 -4 29 8 L 29 38 Z
+140CF / <temple_tray> / a flat offering table on one leg
+132AF / <temple_tray> O 15 22 9 18 M 42 16 C 37 26 41 34 43 40 M 56 16 C 61 26 57 34 55 40 M 36 16 L 62 16 M 43 16 L 40 3 L 58 3 L 55 16 O 83 25 14 14 / bread, a jar and a round loaf on a one-legged table
+132B1 / M 3 14 L 77 14 C 68 26 56 32 40 32 C 24 32 12 26 3 14 Z M 34 32 C 34 62 28 80 16 97 L 64 97 C 52 80 46 62 46 32 D 24 4 .8 D 40 4 .8 D 56 4 .8 / three round offerings on a bowl with a tall flaring foot
+140D0 / O 10 10 7 7 O 28 10 7 7 O 46 10 7 7 O 64 10 7 7 M 3 17 L 71 17 C 68 30 54 38 37 38 C 20 38 6 30 3 17 Z M 32 38 L 32 80 C 32 90 24 86 17 97 L 57 97 C 50 86 42 90 42 80 L 42 38 / four round offerings on a bowl-shaped table with one leg
+140D1 / O 14 10 7 7 O 37 10 7 7 O 60 10 7 7 B 3 17 71 27 M 18 27 L 30 42 L 44 42 L 56 27 M 30 42 L 22 97 L 52 97 L 44 42 / three round loaves on a table with a broad single leg
+140D2 / O 20 51 10 10 O 53 51 10 10 O 86 51 10 10 B 3 61 103 72 M 24 72 L 41 97 L 65 97 L 82 72 / three round loaves on a table with a tapering foot
+132B0 / <temple_tray> M 15 40 C 15 22 14 10 6 3 M 33 40 C 33 22 32 10 24 3 M 51 40 C 51 22 50 10 42 3 M 69 40 C 69 22 68 10 60 3 M 87 40 C 87 22 86 10 78 3 / a one-legged table with five upright slices of bread
+140D3 / M 3 34 L 3 8 C 12 0 12 24 30 24 C 48 24 48 0 57 8 L 57 34 Z D 20 7 .8 D 30 11 .8 D 40 7 .8 M 5 34 L 10 45 M 55 34 L 50 45 M 6 45 L 54 45 M 10 45 L 10 87 M 50 45 L 50 87 B 5 87 55 97 / three pellets in the hollow top of a square altar
+140D4 / B 3 70 107 81 M 22 81 L 22 97 L 33 97 L 33 81 M 77 81 L 77 97 L 88 97 L 88 81 / a long low table on two short legs
+140D5 / W .8 M 3 97 L 3 58 L 91 58 L 91 97 M 3 84 L 91 84 M 16 84 L 38 58 M 78 84 L 56 58 M 10 15 L 28 15 M 14 15 C 4 26 8 38 12 48 L 26 48 C 30 38 34 26 24 15 M 66 15 L 84 15 M 70 15 C 60 26 64 38 68 48 L 82 48 C 86 38 90 26 80 15 M 7 26 L 3 32 M 33 26 L 36 31 M 63 26 L 59 31 M 87 26 L 91 32 M 40 3 L 54 3 M 43 3 C 43 14 34 20 42 40 C 44 48 42 52 38 58 M 51 3 C 51 14 60 20 52 40 C 50 48 52 52 56 58 / a tall jug between two jars on a braced table
+132B3 / <temple_lowtable> / an empty table with sloping legs and a crossbar
+132B2 / M 3 97 C 8 70 8 63 18 63 L 82 63 C 92 63 92 70 97 97 M 6 81 L 94 81 O 23 50 13 13 M 42 3 L 60 3 M 51 3 L 51 11.4 C 39 21 42 36 47 63 M 51 11.4 C 63 21 60 36 55 63 O 80 46 9 17 / a round loaf, a water jar and bread on a low table
+132B4 / <temple_lowtable> M 35 49 L 35 34 M 50 49 L 50 34 M 65 49 L 65 34 / a table with a crossbar and three short upright offerings
+140D6 / M 16 97 L 16 46 L 84 46 L 84 97 Z M 16 71 L 3 71 L 3 31 L 97 31 L 97 71 L 84 71 O 17 19 12 12 M 10 4 L 24 4 O 50 19 12 12 M 43 4 L 57 4 O 83 19 12 12 M 76 4 L 90 4 / three round pots on a table shaped like a gateway
+140D7 / O 11 31 7 7 O 30 31 7 7 O 49 31 7 7 O 68 31 7 7 B 3 38 102 48 M 13 48 L 5 97 M 92 48 L 100 97 M 11 64 L 94 64 M 78 38 C 87.3 36 84 11 95 11 L 95 38 / four round loaves and a cone on a wide table
+140D8 / M 3 97 L 13 27 L 77 27 L 87 97 Z M 8 62 L 82 62 M 45 27 L 45 97 O 16 20 7 7 O 33 20 7 7 O 50 20 7 7 O 67 20 7 7 M 75 27 C 86 24 79 4 92 4 L 92 41 L 79 41 / four round loaves on a block with a cross, a cone behind
+140D9 / M 5 27 L 74 27 M 10 27 C 15 31 17 36 18 43 M 70 27 C 65 31 63 36 62 43 M 13 43 L 67 43 M 18 43 L 9 87 M 62 43 L 71 87 B 3 87 77 97 O 14 19 7 7 M 26 27 C 27.8 16.8 30.2 10 32 10 C 33.8 10 36.2 16.8 38 27 O 48 19 7 7 M 56 27 C 65.3 25 62 3 73 3 L 73 27 / loaves and a cone on an altar with a moulded top
+140DA / W .8 M 3 38 L 82 38 M 3 38 L 12 48 L 86 48 M 12 48 L 12 87 M 86 48 L 86 87 M 25 87 L 25 60 L 73 60 L 73 87 M 38 87 L 38 72 L 60 72 L 60 87 B 3 87 97 97 O 14 30 7 7 O 38 30 7 7 O 62 30 7 7 M 74 38 C 88 34 80 4 93 4 L 93 48 L 86 48 / three round loaves and a cone on a panelled altar
+140DB / <temple_conetable> / a carved table with a cone standing at the back
+140DC / <temple_conetable> O 11 45 7 7 O 29 45 7 7 O 47 45 7 7 O 65 45 7 7 / four round loaves on a carved table with a cone
+140DD / <temple_splaytable> M 50 50 L 50 72 O 20 42 8 8 O 40 42 8 8 O 60 42 8 8 / three round loaves and a cone on a braced table
+140DE / <temple_splaytable> M 50 50 L 50 72 O 19 42 8 8 O 61 42 8 8 M 31 50 C 33.7 35 37.3 25 40 25 C 42.7 25 46.3 35 49 50 / a conical loaf between two round loaves on a table
+140DF / O 17 32 7 7 O 38 32 7 7 O 59 32 7 7 O 28 11 7 7 O 50 11 7 7 O 72 11 7 7 M 3 39 L 99 39 M 11 39 C 13 60 8 80 4 97 M 8 72 L 99 72 M 55 39 L 55 72 M 74 39 C 92 36 84 4 98 4 C 106 6 101 24 108 32 L 99 32 L 99 97 / two rows of round loaves and a cone on a table
+140E0 / O 13 52 9 9 O 35 52 9 9 O 57 52 9 9 M 3 97 L 3 61 L 89 61 M 3 85 L 89 85 M 46 61 L 46 85 M 68 61 C 86 59 78 32 90 31 C 97 32 93 47 99 53 L 89 53 L 89 97 / three round loaves and a cone on a box table
+140E1 / W .75 <temple_splaytable 0 0 1> M 50 50 L 50 72 M 8 50 C 10.4 38 13.6 30 16 30 C 18.4 30 21.6 38 24 50 O 28 19 13 5 O 33 42 5 7 O 49 34 5 15 M 60 37 L 74 37 L 71 50 L 63 50 Z D 61 26 .9 D 71 26 .9 / a heap of bread, meat, a cup and cakes on a table
+140E2 / <temple_splaytable> M 30 50 L 30 72 M 50 50 L 50 72 M 70 50 L 70 72 W 1 O 11 43.5 6 6 O 25 43.5 6 6 O 39 43.5 6 6 O 53 43.5 6 6 O 67 43.5 6 6 / five round loaves and a cone on a many-barred table
+140E3 / M 3 34 L 3 97 M 93 3 L 93 97 M 3 34 L 93 34 M 3 85 L 93 85 M 3 34 L 93 85 M 93 34 L 3 85 O 26 26 8 8 O 62 26 8 8 / two round loaves on a stand with crossed braces
+140E4 / M 3 3 L 3 97 M 93 3 L 93 97 M 3 45 L 93 45 M 3 85 L 93 85 M 25 45 L 25 85 M 48 45 L 48 85 M 71 45 L 71 85 M 24 5 C 17.7 13.8 15 24.8 15 33.6 C 15 49 33 49 33 33.6 C 33 24.8 30.3 13.8 24 5 Z M 48 5 C 41.7 13.8 39 24.8 39 33.6 C 39 49 57 49 57 33.6 C 57 24.8 54.3 13.8 48 5 Z M 72 5 C 65.7 13.8 63 24.8 63 33.6 C 63 49 81 49 81 33.6 C 81 24.8 78.3 13.8 72 5 Z / three pointed loaves on a stand between two tall posts
+140E5 / W .8 M 3 97 L 3 69 L 60 69 L 60 50 L 98 50 L 98 97 M 3 86 L 98 86 M 5 21 L 17 21 M 11 21 L 11 27.7 C 2 35.4 5 47.4 7 69 M 11 27.7 C 20 35.4 17 47.4 15 69 M 24 21 L 36 21 M 30 21 L 30 27.7 C 21 35.4 24 47.4 26 69 M 30 27.7 C 39 35.4 36 47.4 34 69 M 43 21 L 55 21 M 49 21 L 49 27.7 C 40 35.4 43 47.4 45 69 M 49 27.7 C 58 35.4 55 47.4 53 69 M 63 3 L 75 3 M 69 3 L 69 9.6 C 60 17.1 63 28.9 65 50 M 69 9.6 C 78 17.1 75 28.9 73 50 M 82 3 L 94 3 M 88 3 L 88 9.6 C 79 17.1 82 28.9 84 50 M 88 9.6 C 97 17.1 94 28.9 92 50 / five tall water jars on a stand with two levels
+140E6 / W .75 M 7 50 L 93 50 M 13 50 L 4 97 M 87 50 L 96 97 M 10 64 L 90 64 O 11 37 5 12 O 53 37 5 12 O 32 27 10 5 D 27 41 1 D 38 41 1 M 60 50 C 62.4 36.8 65.6 28 68 28 C 70.4 28 73.6 36.8 76 50 M 75 50 C 82.7 48 79.9 22 89 22 L 89 50 M 20 5 C 40 2 60 6 74 16 C 56 16 38 17 20 15 M 20 10 L 40 10 / loaves, cones and a lettuce heaped on an offering table
+140E7 / M 3 4 L 41 4 C 38 15 30 14 28 25 L 16 25 C 14 14 6 15 3 4 Z M 16 25 C 17 55 15 78 9 97 L 35 97 C 29 78 27 55 28 25 / a tall altar with one leg and a bowl on top
+140E8 / M 14 20 C 8 14 14 9 5 3 M 6 20 L 22 20 L 20 30 L 8 30 Z M 0 30 L 28 30 C 26 40 20 40 19 48 L 9 48 C 8 40 2 40 0 30 Z M 9 48 C 10 70 8 86 4 97 L 24 97 C 20 86 18 70 19 48 / a smoking cup on a tall one-legged altar
+140E9 / M 13 19 L 13 4 L 31 4 L 31 19 M 3 19 L 41 19 L 28 38 L 16 38 Z M 16 38 C 17 66 14 82 5 97 L 39 97 C 30 82 27 66 28 38 / a square loaf on a tall altar with a wide top
+140EA / <temple_smoke 13 23> <temple_smoke 24 23> <temple_smoke 35 23> M 6 23 L 40 23 C 38 34 30 34 29 43 L 17 43 C 16 34 8 34 6 23 Z M 23 43 L 23 87 M 7 97 C 10 90 16 87 23 87 C 30 87 36 90 39 97 Z / three wisps of smoke rising from a tall altar
+140EB / <temple_smoke 13 24> <temple_smoke 29 24> <temple_smoke 45 24> <temple_smoke 61 24> M 3 24 L 69 24 C 64 36 52 41 36 41 C 20 41 8 36 3 24 Z M 31 41 C 32 66 30 82 26 97 L 46 97 C 42 82 40 66 41 41 / four wisps of smoke rising from a bowl on a stand
+140EC / <temple_basin 23 0 .7 .75> <temple_stem 23 28.5 .95 .98> / a tall altar with a hollow top like a valley
+140ED / <temple_basin 26 2 .8> <temple_stem 26 32.4 1 .92> M 26 23 C 20 16 28 10 20 3 / smoke rising from a tall altar with a hollow top
+140EE / <temple_basin 32 0> <temple_stem 32 38 1 .843> M 32 27 C 26 21 36 17 30 10 D 21 5 .7 D 43 5 .7 / a flame between two incense pellets on a tall altar
+140EF / W .85 M 3 50 L 3 22 C 14 18 20 40 49 40 C 78 40 84 18 95 22 L 95 50 Z <temple_stem 49 50 1 .67> M 45 40 C 35 26 42 12 33 3 C 54 5 66 28 53 40 O 25 25 5 5 O 72 25 5 5 M 10 13 L 26 5 M 88 13 L 72 5 / a flame, pellets and slanting sticks on a wide altar
+140F0 / M 3 43 L 3 18 C 14 14 20 33 39 33 C 58 33 64 14 75 18 L 75 43 Z M 35 33 C 27 20 33 10 25 3 C 44 5 54 22 43 33 O 12 8 5 5 O 66 8 5 5 M 30 43 L 30 87 M 48 43 L 48 87 B 8 87 70 97 / a flame between two pellets on a broad altar with a base
+140F1 / M 3 14 C 3 46 53 46 53 14 M 28 38 L 28 87 M 12 97 C 15 90 21 87 28 87 C 35 87 41 90 44 97 Z D 15 18 .7 D 28 15 .7 D 41 18 .7 D 21 27 .7 D 35 27 .7 / a deep bowl of incense pellets on a tall foot
+132B5 / B 3 86 97 97 M 50 56 C 42.3 62 39 69.5 39 75.5 C 39 86 61 86 61 75.5 C 61 69.5 57.7 62 50 56 Z M 40 74 L 60 74 / a loaf of bread standing on a reed mat
+140F2 / B 3 87 107 97 M 47 70 L 47 52 L 63 52 L 63 70 M 40 70 L 70 70 L 55 87 Z / a small altar with a square loaf on a long mat
+132B6 / M 3 97 C 6 80 14 76 24 76 C 38 76 42 66 57 67 C 74 68 82 72 97 69 L 97 84 C 82 81 74 86 57 86 C 42 86 38 76 24 76 / a censer lying level, with a bent end at the front
+140F3 / M 3 97 C 6 62 28 46 60 41 C 76 46 88 56 97 66 C 86 72 74 78 64 84 C 52 76 40 72 28 66 C 16 74 15 84 14 97 Z / a diamond-shaped censer with its front end bent down
+132B7 / M 3 57 L 15 60 L 15 68 L 3 71 Z M 15 60 C 28 56 34 42 50 42 C 66 42 72 56 84 60 L 84 68 C 72 72 66 86 50 86 C 34 86 28 72 15 68 M 44 43 L 44 85 M 56 43 L 56 85 M 84 63 C 96 65 95 82 96 97 / an oval censer with a band, its strap hanging at the back
+140F4 / M 15 3 L 31 3 L 29 16 L 17 16 Z M 15 97 L 31 97 L 29 84 L 17 84 Z M 17 16 C -2 34 -2 66 17 84 M 29 16 C 48 34 48 66 29 84 M 3 50 L 43 50 / an upright oval censer with a rim at each end
+140F5 / W .85 M 84 85 L 26 85 C 18 79 8 83 3 88 C 9 97 16 96 26 96 L 84 96 M 84 82 L 84 96 L 105 96 L 105 82 <p_head_falcon 84.5 64.4 .8> M 46 73 L 65 73 L 62 85 M 46 73 L 49 85 / an arm-shaped censer with a cup and a falcon head end
+140F6 / W .8 M 84 85 L 26 85 C 18 79 8 83 3 88 C 9 97 16 96 26 96 L 84 96 M 84 82 L 84 96 L 105 96 L 105 82 <p_head_falcon 84.5 64.4 .8> M 5 66 L 23 66 L 20 82 L 8 82 Z <temple_smoke 15 66> D 5 57 .8 D 23 57 .8 M 42 85 L 42 74 L 60 74 L 60 85 O 90 33 9 9 / a falcon-headed arm censer with smoke, crowned by the sun
+140F7 / W .75 M 102 85 L 26 85 C 18 79 8 83 3 88 C 9 97 16 96 26 96 L 102 96 M 102 82 L 102 96 L 123 96 L 123 82 <p_head_falcon 102.5 64.4 .8> M 5 66 L 23 66 L 20 82 L 8 82 Z <temple_smoke 15 66> O 108 33 9 9 <p_body_heels 42 15.2 .72> <p_head_king 63.6 37.5 .72> <p_arm_down 64.3 45.4 .72> <p_arm_down 72 50 .72> / a kneeling king on a falcon-headed arm censer
+140F8 / W .75 M 114 85 L 26 85 C 18 79 8 83 3 88 C 9 97 16 96 26 96 L 114 96 M 114 82 L 114 96 L 135 96 L 135 82 <p_head_falcon 114.5 64.4 .8> M 5 66 L 23 66 L 20 82 L 8 82 Z <temple_smoke 15 66> O 120 33 9 9 <p_head_king 50 50 .72 .72 -35> M 57 46 C 72 40 92 42 96 58 C 97 68 90 74 84 76 L 104 85 M 50 50 C 58 60 66 62 76 60 C 74 70 70 78 66 85 L 84 85 M 55 56 L 32 80 / a king crouching low on a falcon-headed arm censer
+132B8 / M 3 58 L 45 58 L 36 97 L 12 97 Z M 19 58 C 18 44 15 34 9 23 C 24 28 33 42 34 58 / a bowl of burning incense with a flame
+140F9 / M 3 70 L 45 70 L 36 97 L 12 97 Z M 29 70 C 12 58 28 46 9 30 O 9 61 6 6 O 39 61 6 6 / a bowl with two incense pellets and rising smoke
+140FA / M 5 66 L 55 66 L 44 97 L 16 97 Z M 13 66 C 13 58 10 53 3 50 M 26 66 C 26 58 23 53 16 50 M 39 66 C 39 58 36 53 29 50 M 52 66 C 52 58 49 53 42 50 / a bowl with four flames leaning to the left
+140FB / M 3 74 L 97 74 C 86 90 70 97 50 97 C 30 97 14 90 3 74 Z M 42 74 C 42 58 22 50 25 22 C 48 32 40 46 52 56 C 58 61 60 68 60 74 / a wide bowl with one tall flame
+:temple_flag = M 0 0 L -35 3 L -35 14 L 0 22
+:temple_block = M -15 28 L -10 0 L 10 0 L 15 28 Z M -10 0 C -3 10 -3 18 -7 28 M 10 0 C 3 10 3 18 7 28
+:temple_blockcup = M -20 0 L 20 0 M -15 0 C -13 14 -16 22 -19 30 C -8 36 8 36 19 30 C 16 22 13 14 15 0
+:temple_slope = M 0 0 L 0 -26 C -9 -30 -14 -10 -22 0 Z
+:temple_valley = M 0 36 L 0 4 C 12 -6 14 8 18 15 C 24 27 38 27 44 15 C 48 8 50 -6 62 4 L 62 36 Z
+:temple_hills = M 0 20 L 0 3 C 8 -5 10 9 16 9 C 23 9 24 0 31 0 C 38 0 39 9 46 9 C 52 9 54 -5 62 3 L 62 20 Z
+:temple_djed = M 3 5 L 37 5 M 3 15 L 37 15 M 3 25 L 37 25 M 3 35 L 37 35 M 11 5 L 11 35 C 13 60 12 80 7 97 L 33 97 C 28 80 27 60 29 35 L 29 5
+:temple_leanfeather = <bird_feather 0 0 1 1 -24>
+132B9 / <temple_flag 38 3 1> M 38 3 L 38 97 / a cloth flag on a pole, the emblem of a god
+140FC / <temple_flag 33 3 0.86> M 33 3 L 33 97 <temple_flag 65 3 0.86> M 65 3 L 65 97 <temple_flag 97 3 0.86> M 97 3 L 97 97 / three cloth flags on poles in a row
+140FD / <temple_flag 33 3 0.86> M 33 3 L 33 69 <temple_flag 65 3 0.86> M 65 3 L 65 69 <temple_flag 97 3 0.86> M 97 3 L 97 69 M 3 69 L 97 69 C 88 90 70 97 50 97 C 30 97 12 90 3 69 / three cloth flags on poles standing in a basket
+140FE / W .7 M 13 97 L 13 64 L 3 65 L 3 71 L 13 75 M 27 97 L 27 64 L 17 65 L 17 71 L 27 75 M 41 97 L 41 64 L 31 65 L 31 71 L 41 75 M 55 97 L 55 64 L 45 65 L 45 71 L 55 75 M 69 97 L 69 64 L 59 65 L 59 71 L 69 75 M 83 97 L 83 64 L 73 65 L 73 71 L 83 75 M 97 97 L 97 64 L 87 65 L 87 71 L 97 75 M 111 97 L 111 64 L 101 65 L 101 71 L 111 75 M 125 97 L 125 64 L 115 65 L 115 71 L 125 75 / nine small cloth flags on poles in a row
+140FF / <temple_flag 38 3 1> M 38 3 L 38 97 <bird_cobra 17 97 1 1.1> / a rearing cobra at the foot of a flag pole
+:temple_stdlow = M 3 81 L 97 81 L 97 97 L 73 81
+14100 / <temple_flag 33 3 0.86> M 33 3 L 33 81 <bird_cobra 13 80 .95 1.15> <temple_flag 65 3 0.86> M 65 3 L 65 81 <bird_cobra 45 80 .95 1.15> <temple_flag 97 3 0.86> M 97 3 L 97 81 <bird_cobra 77 80 .95 1.15> <temple_stdlow> / three flags, each with a rearing cobra, on a standard
+14101 / <temple_flag 38 3 1> M 38 3 L 38 81 <bird_cobra 17 80 1 1.15> M 3 81 L 97 81 L 97 97 L 73 81 M 72 4 L 72 32 M 55 45 L 55 70 M 89 45 L 89 70 / a flag with a cobra and three strokes on a standard
+14102 / <temple_flag 38 3 1> M 38 3 L 38 81 <bird_cobra 17 80 1 1.15> M 3 81 L 72 81 L 72 97 L 48 81 / a flag with a rearing cobra on a carrying standard
+14103 / <temple_flag 38 3 1> M 38 3 L 38 85 M 20 97 L 56 97 C 54 80 22 80 20 97 Z M 30 86 L 22 71 M 46 86 L 54 71 / a flag pole on a round base with two pegs
+132BA / <temple_flag 38 3 1> M 38 3 L 38 69 O 38 83 9 14 M 34 70 L 24 57 L 17 65 L 30 76 / a flag pole standing on a tied linen bag
+14104 / <temple_flag 38 3 1> M 38 3 L 38 79 O 38 88 9 9 / a cloth flag on a pole with a ring at its foot
+14105 / <temple_flag 38 3 1> M 38 3 L 38 96 <temple_blockcup 38 63> / a flag pole through a block with a rounded bottom
+14106 / <temple_flag 40 3 1> M 40 3 L 40 87 M 14 87 L 20 55 L 60 55 L 66 87 B 3 87 77 97 / a flag pole through a broad block on a base
+132BC / W .85 <temple_flag 38 3 1> M 38 3 L 38 69 <temple_block 38 69> / a flag pole standing on a butcher's block
+14107 / <temple_flag 38 3 1> M 38 3 L 38 97 M 16 97 L 21 71 L 55 71 L 60 97 Z / a flag pole through a low butcher's block
+14108 / <temple_flag 65 3 1> M 65 3 L 65 86 <temple_leanfeather 24 65> M 24 65 L 65 65 M 24 65 L 17 86 M 43 65 L 43 86 M 76 86 L 14 86 C 10 86 6 84 4 81 C 1 92 7 97 14 97 L 76 97 Z / a flag and a feather on a sledge with a block
+14109 / <temple_flag 70 3 1> M 70 3 L 70 87 <bird_feather 26 87 1.3 1.75 -17> M 54 87 L 58 55 L 82 55 L 86 87 B 3 87 95 97 / a flag on a block, a tall feather leaning in front
+1410A / W .8 <temple_flag 58 3 1> M 58 3 L 58 60 <temple_block 58 60 1 .96> <bird_feather 22 87 1 1.35 -17> <temple_slope 98 87 .9> B 18 87 98 97 / a flag on a block between a feather and a hill
+1410B / W .8 <temple_flag 42 3 1> M 42 3 L 42 87 <temple_slope 5 87 -1 1> <temple_block 64 60 .95 .96> B 5 87 82 97 / a flag between a hill slope and a butcher's block
+1410C / W .8 <temple_flag 72 3 1> M 72 3 L 72 87 <bird_feather 22 87 1 1.35 -17> <temple_block 46 60 .95 .96> <temple_slope 100 87> B 18 87 100 97 / a feather, a block, a flag and a hill on a base
+1410D / W .8 <temple_flag 50 3 1> M 50 3 L 50 87 <temple_block 20 60 1 .96> <bird_feather 19 60 .8 .85 -20> <temple_slope 82 87> <bird_feather 80 60 -.8 .85 20> B 5 87 82 97 / a flag between a block and a hill, each with a feather
+1410E / M 3 97 L 3 60 C 16 52 18 82 28 82 C 38 82 38 59 50 59 C 62 59 62 82 72 82 C 82 82 84 52 97 60 L 97 97 Z <temple_flag 97 3 .95> M 97 3 L 97 60 <bird_feather 5 57 1 1.25> M 31 29 L 69 29 M 36 29 C 38 42 36 48 34 55 C 44 60 56 60 66 55 C 64 48 62 42 64 29 M 50 29 L 50 58 / a feather, a block and a flag on three hills
+1410F / W .85 <bird_feather 21 62 1 1.35 -17> M 5 62 L 37 62 M 10 62 L 7 80 M 21 62 L 21 80 M 32 62 L 36 80 <temple_flag 80 3> M 80 3 L 80 86 M 4 78 C 2 92 10 97 22 97 L 104 97 L 101 58 L 90 58 L 88 86 L 22 86 C 12 87 8 84 4 78 / a feather on a stool and a flag on a sledge
+132BB / W .85 <temple_flag 50 3 1> M 50 3 L 50 97 <temple_block 19 69> <temple_slope 82 97> M 4 97 L 82 97 / a flag between a butcher's block and a hill slope
+14110 / W .8 <temple_flag 98 3 1> M 98 3 L 98 87 <temple_block 20 60 1 .96> <bird_feather 19 60 .8 .85 -20> <temple_hills 42 60 .75 .9> M 54 47 L 76 47 C 75 33 55 33 54 47 Z B 5 87 98 97 / a feather, a block, a loaf over hills and a flag
+:temple_stdcurl = M 14 67 C 7 67 3 62 3 54 C 3 40 17 40 15 52 C 14 58 12 62 16 67 L 97 67 M 53 67 L 53 97 M 35 67 C 48 90 70 98 67 67
+14111 / <temple_flag 42 6 .72 .8> M 42 6 L 42 67 <temple_flag 78 6 .72 .8> M 78 6 L 78 67 <temple_stdcurl> / two flags on a standard with a curl and a loop
+132BD / W .9 <temple_djed> / the djed pillar, a bundle of stalks with four crossbars
+14112 / W .75 B 3 3 97 22 M 12 16 L 21 9 L 30 16 L 39 9 L 48 16 L 57 9 L 66 16 L 75 9 L 84 16 <temple_djed 33 27.1 .85 .72> M 5 32 L 9 27 L 15 34 L 17 74 L 40 74 M 95 32 L 91 27 L 85 34 L 83 74 L 60 74 / arms round a djed pillar, holding up water in a frame
+14113 / W .85 O 20 15 12 12 D 20 15 .8 <temple_djed 0 24.3 1 .75> / a djed pillar with the sun disc on top
+14114 / W .8 <bird_feather 25 24 .65 .55> <bird_feather 15 24 -.65 .55> <bird_ramhorns 20 28 .8 .8> <temple_djed 0 28.2 1 .71> / a djed pillar crowned with ram horns and two feathers
+14115 / M 3 67 L 87 67 M 45 67 L 45 97 M 18 67 C 28 89 62 89 72 67 / a short standard with a cord looped under the bar
+14116 / W .9 M 50 37 L 50 97 M 3 97 L 97 97 M 3 97 L 50 57 L 97 97 M 24 97 L 50 74 L 76 97 / a pole held upright by ropes on both sides
+14117 / <temple_stdcurl 0 -25> M 53 72 L 53 97 / a carrying standard with a curled front and a loop
+14118 / M 3 81 L 80 81 L 80 97 L 55 81 / a low carrying standard with its post at the back
+14119 / <14118> O 40 53 27 27 O 40 53 16 16 / a round mirror on a low carrying standard
+1411A / M 3 20 L 12 20 L 12 97 L 3 97 Z M 12 43 L 104 43 L 104 54 L 12 54 M 12 76 L 37 54 / a carrying standard with its post at the front
+132BE / M 23 45 C 16 30 3 34 3 45 C 3 57 17 60 23 45 L 97 45 M 64 45 L 64 97 M 41 45 L 64 68 / a carrying standard with a loop at the front
+1411B / M 72 97 L 72 14 L 3 14 L 7 26 L 22 26 L 26 14 M 38 14 C 48 2 80 0 87 14 C 92 26 96 40 91 50 C 87 58 81 52 80 44 C 78 32 76 24 72 20 M 80 46 C 86 66 84 72 72 62 / a cloth with two hanging bands on a standard
+1411C / W .85 M 3 29 C 6 26 8 27 10 29 C 28 46 60 46 78 17 C 80 13 86 14 85 19 C 66 60 28 62 4 34 C 2 32 2 30 3 29 Z M 44 52 L 44 97 M 26 47 C 40 78 66 80 60 47 M 14 12 L 32 12 C 31 0 15 0 14 12 Z O 29 25 5 8 M 54 19 L 54 5 M 54 19 L 67 14 M 54 19 L 62 31 M 54 19 L 46 31 M 54 19 L 41 14 / a loaf, an egg and a star on a crescent moon standard
+1411D / M 82 97 L 82 29 L 14 29 C 7 29 3 24 3 16 C 3 2 17 2 15 14 C 14 20 12 24 16 29 M 22 29 L 26 41 L 41 41 L 45 29 M 55 29 C 40 16 42 5 58 5 C 78 5 93 16 93 30 L 93 64 L 82 64 / an unknown bent object on a carrying standard
+1411E / W .85 M 20 45 L 60 45 C 80 45 82 56 82 68 C 82 80 86 90 91 97 C 90 84 98 70 90 54 C 84 38 70 35 56 35 L 32 35 C 28 32 34 20 22 20 C 14 20 10 24 9 28 C 14 30 20 27 20 32 C 21 36 18 40 20 45 M 44 45 L 44 87 <bird_feather 45 35 .8 .8> <temple_slope 75 87> B 3 87 75 97 / a cobra with a feather on a pole beside a hill
+:temple_cap = M -14 0 L 14 0 C 11 -13 -11 -13 -14 0 Z
+:temple_fcap = <bird_feather 0 38 .85 .95 -14> <temple_cap 0 48>
+:temple_loop = M 0 0 C -8 9 -12 14 -12 20 C -12 32 12 32 12 20 C 12 14 8 9 0 0
+:temple_legs = M 0 0 L -12 12 M 0 0 L 12 12
+1411F / <temple_fcap 17 0> M 17 48 L 17 97 / a feather leaning on a pole with a round top
+14120 / <temple_fcap 34 0> M 34 48 L 34 85 <temple_valley 3 61> / a feather on a round-topped pole between two mountains
+14121 / <temple_fcap 17 0> M 17 48 L 17 97 <temple_legs 17 49> / a feather on a round-topped pole with two slanting stays
+14122 / <temple_fcap 34 0> M 34 48 L 34 85 <temple_valley 3 61> <temple_loop 34 48> / a feather on a looped pole between two mountains
+14123 / <temple_fcap 27 0> M 27 48 L 27 82 M 27 48 C 2 66 16 82 27 68 C 38 82 52 66 27 48 <temple_hills 3 81 .77 .8> / a feather on a pole with two loops above three hills
+14124 / <temple_fcap 34 0> M 34 48 L 34 77 <temple_legs 34 49> <temple_hills 3 77> / a feather on a pole with stays above three hills
+132C0 / <temple_fcap 17 0> M 10 48 L 10 97 M 25 48 L 25 73 / a feather on a round-topped pole with a short stroke beside it
+14125 / <temple_fcap 27 0> M 24 48 L 24 78 M 36 48 L 36 67 <temple_hills 3 81 .77 .8> / a feather on a pole with a short stroke above three hills
+14126 / <temple_fcap 17 11> M 17 59 L 17 97 <temple_loop 17 59> / a feather on a round-topped pole with a loop
+:temple_spear = M -26 41 L -26 19 C -16 14 -16 33 0 33 C 16 33 16 14 26 19 L 26 41 Z M 0 3 C -8 8 -9 17 -9 22 C -9 27 -5 33 0 33 C 5 33 9 27 9 22 C 9 17 8 8 0 3 Z
+14127 / W .85 <bird_feather 17 25 .7 .6 -14> <temple_cap 17 34 .9 .8> M 17 34 L 17 62 <temple_spear 63 0 .75 .7> M 63 28.7 L 63 62 M 3 62 L 84 62 M 40 62 L 40 97 M 24 62 C 30 86 50 86 56 62 / a feather pole and a spear pole on a looped standard
+14128 / <temple_spear 29 0> M 29 41 L 29 97 / a spear point in a cup on a pole
+14129 / <temple_spear 34 0> M 34 41 L 34 85 <temple_valley 3 61> / a spear standard rising between two mountains
+1412A / <temple_spear 29 0> M 29 41 L 29 97 M 29 41 L 11 67 M 29 41 L 47 67 / a spear standard with two long slanting stays
+132C1 / M 25 3 L 37 3 C 43 14 42 28 36 38 L 26 38 C 20 28 19 14 25 3 Z M 3 47 L 59 47 O 10 37 7 7 O 52 37 7 7 M 31 38 L 31 97 <temple_loop 31 47 1 .95> / a spear standard with two rings and a loop
+1412B / <temple_spear 29 0> M 29 41 L 29 97 <temple_loop 29 41> / a spear point in a cup on a looped pole
+1412C / <temple_spear 34 0> M 34 41 L 34 85 <temple_loop 34 41 1 .8> <temple_valley 3 61> / a looped spear standard rising between two mountains
+1412D / <temple_spear 34 0> M 34 41 L 34 77 <temple_loop 34 41 1 1> <temple_hills 3 77> D 17 8 .8 D 51 8 .8 / a looped spear standard with two dots above three hills
+:temple_petals = M 0 0 C -26 14 -24 32 -14 28 C -8 26 -3 12 0 0 C 3 12 8 26 14 28 C 24 32 26 14 0 0
+1412E / M 27 3 C 20 9.2 17 17 17 23.2 C 17 34 37 34 37 23.2 C 37 17 34 9.2 27 3 Z B 3 34 51 44 M 27 44 L 27 97 <temple_petals 27 44> / a spear point on a crossbar with two hanging bows
+132CE / O 24 15 9 12 M 3 18 L 45 39 M 45 18 L 3 39 O 24 41 9 13 M 24 54 L 24 97 M 30 32 C 38 39 40 48 40 60 / an emblem on a pole tied with crossed ribbons
+1412F / <temple_spear 29 0> M 29 41 L 29 97 M 29 66 C 40 74 46 66 43 58 L 37 41 M 43 60 C 54 72 60 64 56 56 L 50 41 / a spear standard with two cloth bands behind the pole
+14130 / M 27 3 C 20.7 9.2 18 17 18 23.2 C 18 34 36 34 36 23.2 C 36 17 33.3 9.2 27 3 Z B 3 34 51 44 M 27 44 L 27 97 <temple_petals 27 44> O 9 26 6 6 O 45 26 6 6 / a spear point between two rings with hanging bows
+14131 / M 29 3 C 22.7 9 20 16.5 20 22.5 C 20 33 38 33 38 22.5 C 38 16.5 35.3 9 29 3 Z M 3 34 L 55 34 M 29 34 L 29 97 O 10 26 6 6 O 48 26 6 6 M 10 34 C 24 56 46 66 48 48 C 49 42 45 38 41 34 / a spear standard with two rings and a loop bent backwards
+14132 / <temple_spear 29 0> M 29 41 L 29 97 M 29 66 C 40 74 46 66 43 58 L 37 41 M 43 60 C 54 72 60 64 56 56 L 50 41 D 6 7 .9 D 52 7 .9 / a spear standard with two dots and two cloth bands
+14133 / <bird_feather 40 28 0.75 0.65> <bird_feather 30 28 -0.75 0.65> M 16 28 L 54 28 C 52 36 44 34 44 40 C 44 46 40 48 35 48 C 30 48 26 46 26 40 C 26 34 18 36 16 28 Z M 35 48 L 35 97 M 35 62 L 19 38 L 4 62 L 14 66 L 19 38 / two feathers on a flower standard with a hanging cloth
+14134 / <bird_feather 25 26 0.75 0.6> <bird_feather 15 26 -0.75 0.6> M 5 26 L 35 26 C 32 32 26 32 26 36 M 5 26 C 8 32 14 32 14 36 M 14 36 L 26 36 C 32 46 23 52 29 65 L 11 65 C 17 52 8 46 14 36 M 20 65 L 20 97 M 28 39 C 38 36 40 50 40 62 L 40 97 / two feathers on a vase-shaped standard with a long strap
+:temple_wig = M -14 30 L -14 14 C -14 -5 14 -5 14 14 L 14 30 Z
+14135 / <bird_feather 29 24 0.75 0.55> <bird_feather 19 24 -0.75 0.55> <bird_ramhorns 24 28 1 1> <temple_wig 24 32 .8 .85> M 24 57.5 L 24 97 / a wig on a pole crowned with horns and two feathers
+14136 / <bird_feather 26 40 0.95 0.95> <bird_feather 14 40 -0.95 0.95> M 3 40 L 37 40 <temple_wig 20 40> M 20 70 L 20 97 / a wig on a pole with a bar and two feathers
+14137 / W .85 <bird_feather 58 29 0.85 0.65> <bird_feather 48 29 -0.85 0.65> <bird_ramhorns 53 33 1 1> <temple_wig 53 36.5 1 1> M 3 59 C 4 65 7 67 13 67 L 97 67 M 53 67 L 53 97 M 35 67 C 48 90 70 98 67 67 / a wig with horns and feathers on a looped standard
+:temple_grid = M 0 0 L 60 0 M 0 9.5 L 60 9.5 M 0 19 L 60 19 M 10 0 L 10 19 M 30 0 L 30 19 M 50 0 L 50 19
+132C5 / W .8 <bird_feather 38 29 0.8 0.66> <bird_feather 28 29 -0.8 0.66> M 8 29 L 58 29 <temple_wig 33 33 .95 .95> M 20 45 L 46 45 M 46 45 C 48 34 60 34 58 41 C 57 46 50 46 46 45 L 58 61 M 33 61.5 L 33 78 <temple_grid 3 78> / a feathered wig on a pole above a grid of irrigated land
+:temple_plumewig = M -14 48 L -12 14 C -11 0 0 0 0 14 L 0 34 M 0 14 C 0 0 11 0 12 14 L 14 48 <temple_wig 0 34>
+:temple_snakewig = <temple_plumewig> <bird_cobra -35 60> M 14 51 C 36 48 26 74 37 92 C 20 80 26 62 14 61
+14138 / <temple_snakewig 42 0> M 42 64 L 42 97 / a plumed wig on a pole with a cobra
+14139 / W .85 <bird_feather 43 25 0.75 0.58> <bird_feather 33 25 -0.75 0.58> <bird_ramhorns 38 29 .95 1> <temple_wig 38 33 .9 .9> M 38 60 L 38 97 <bird_cobra 3.4 57 1 1> M 50.6 46 C 70 44 62 66 72 86 C 56 74 62 56 50.6 56 / a wig with horns and feathers on a pole with a cobra
+1413A / W .85 <temple_snakewig 38 1 .9 .88> M 38 57 L 38 92 M 3 97 L 3 73 C 18 66 16 92 38 92 C 62 92 62 66 77 73 L 77 97 Z / a plumed wig with a cobra between two mountains
+1413B / W .85 <temple_snakewig 38 1 .9 .8> M 38 52 L 38 77 <temple_hills 7 77> / a plumed wig with a cobra above three hills
+:temple_nome = M 21 56 C 15 44 3 47 3 56 C 3 65 15 68 21 56 L 92 56 M 50 56 L 50 78 M 38 56 C 44 70 61 72 61 56 M 6 78 L 90 78 M 6 87.5 L 90 87.5 M 6 97 L 90 97 M 16.5 78 L 16.5 97 M 37.5 78 L 37.5 97 M 58.5 78 L 58.5 97 M 79.5 78 L 79.5 97
+1413C / W .75 <temple_snakewig 50 1 .75 .57> M 50 37.5 L 50 56 <temple_nome> / a plumed wig with a cobra on a standard over irrigated land
+:temple_plumes = M 0 0 L 0 -26 C 0 -39 -13 -39 -13 -24 C -13 -14 -14 -8 -16 0 M 0 -26 C 0 -39 13 -39 13 -24 C 13 -14 14 -8 16 0
+:temple_lotus = <temple_plumes 0 0 1 .7> M -18 0 L 18 0 L 0 18 Z
+132C2 / <temple_lotus 21 26> M 21 44 L 21 97 M 21 46 C 10 40 4 48 5 54 C 7 62 18 56 21 46 L 34 50 M 21 46 L 31 62 / two tall plumes on a papyrus stem tied with a ribbon
+132C3 / <temple_lotus 21 26> M 21 44 L 21 97 / a lotus flower standard with two tall plumes
+1413D / <temple_plumewig 17 0 1 1.1> M 17 70 L 17 97 / two tall plumes on a wig on a pole
+132C4 / <temple_plumewig 17 0 1 1.17> M 3 54 L 31 54 M 31 54 C 34 40 50 38 48 48 C 46 55 38 55 31 54 L 39 70 M 31 54 L 49 68 M 17 75 L 17 97 / a wig with two plumes and a ribbon on a pole
+:temple_menat = M -4 0 L 4 0 L 6 17 L -6 17 Z
+1413E / W .85 <temple_plumes 38 46 1.1 1.17> M 20 46 L 56 46 C 54 54 47 52 47 58 C 47 63 43 65 38 65 C 33 65 29 63 29 58 C 29 52 22 54 20 46 M 38 65 L 38 97 M 54 37 C 62 36 67 38 67 46 <temple_menat 67 46> M 22 37 C 14 36 9 38 9 46 <temple_menat 9 46> M 38 65 C 48 64 53 66 53 73 <temple_menat 53 73> M 38 65 C 28 64 23 66 23 73 <temple_menat 23 73> / a plumed flower standard with four hanging counterweights
+1413F / W .85 <temple_plumes 38 46 1.1 1.17> M 20 46 L 56 46 C 54 54 47 52 47 58 C 47 63 43 65 38 65 C 33 65 29 63 29 58 C 29 52 22 54 20 46 M 38 65 L 38 97 M 54 37 C 62 36 67 38 67 46 <temple_menat 67 46> M 22 37 C 14 36 9 38 9 46 <temple_menat 9 46> / a plumed flower standard with two hanging counterweights
+14140 / M 21 38 L 21 9 C 21 1 10 1 10 9 L 10 38 M 21 9 C 21 1 32 1 32 9 L 32 38 M 3 38 L 39 38 C 37 47 29 44 28 50 C 27 55 15 55 14 50 C 13 44 5 47 3 38 Z M 21 54 L 21 97 M 32 26 C 44 25 49 28 49 36 <temple_menat 49 36> / a plumed flower standard with one hanging counterweight
+:temple_seth = M 0 28 C 3 15 11 6 24 0 M 9 11 L 20 20
+:temple_fork = M -7 14 C -13 7 -8 0 0 0 C 8 0 13 7 7 14
+132C6 / <temple_seth 3 3> <bird_feather 20 23 .85 .72 48> M 20 23 L 20 83 M 23 23 L 20 23 C 32 30 32 42 22 52 <temple_fork 20 83> / a sceptre with an animal head, a feather and a ribbon
+14141 / <temple_seth 3 3> <bird_feather 20 23 .85 .72 48> M 23 23 L 20 23 L 20 83 <temple_fork 20 83> / a sceptre with an animal head and a feather
+14142 / <temple_seth 3 3> <bird_feather 20 23 .85 .72 48> M 23 23 L 20 23 L 20 69 M 20 23 C 34 32 36 46 28 47 C 23 47 23 40 20 32 O 20 83 14 14 M 10 73 L 30 93 M 30 73 L 10 93 / a feathered animal-headed sceptre on a village crossroads
+13239 / W .75 <temple_seth 33 3 .85 .7> <bird_feather 50 17 .7 .55 48> M 50 17 L 50 48 M 52 17 L 50 17 C 59 21 59 28 52 33 M 44 56 C 41 48 46 46 50 46 C 54 46 59 48 56 56 <temple_nome> / an animal-headed sceptre on a standard over irrigated land
+14143 / W .85 M 28 28 L 28 64 M 28 28 C 28 18 28 12 26 3 C 18 12 16 18 28 28 C 18 24 12 34 16 40 C 22 38 26 34 28 28 <bird_feather 28 28 .8 .75 45> M 28 28 C 40 28 42 36 36 42 M 3 75 L 62 75 M 8 75 L 12 84 L 24 84 L 28 75 O 28 69 5 5 M 54 75 L 54 97 M 36 75 L 54 90 / a feathered animal-headed sceptre on a carrying standard
+132C8 / W .8 <bird_plumes 24 23 1 .7> M 3 38 C 10 28 14 23 24 23 C 34 23 38 28 45 38 O 24 49 6.5 6.5 M 24 42.5 L 24 30 M 28.6 44.4 L 37.4 35.6 M 30.5 49 L 43 49 M 28.6 53.6 L 37.4 62.4 M 19.4 53.6 L 10.6 62.4 M 17.5 49 L 5 49 M 19.4 44.4 L 10.6 35.6 M 24 55.5 L 24 97 / a star-shaped flower under turned-down horns and two plumes
+132C7 / M 3 50 C 10 38 8 16 22 13 C 28 11 32 8 33 3 C 34 8 38 11 44 13 C 58 16 56 38 63 50 O 33 39 7 7 M 33 32 L 33 19 M 37.9 34.1 L 47.1 24.9 M 40 39 L 53 39 M 37.9 43.9 L 47.1 53.1 M 28.1 43.9 L 18.9 53.1 M 26 39 L 13 39 M 28.1 34.1 L 18.9 24.9 M 33 46 L 33 97 / a star-shaped flower on a stem under turned-down horns
+14144 / W .85 M 3 87 C 14 78 12 48 34 46 C 37 45 38 43 38 40 L 52 40 C 52 43 53 45 56 46 C 78 48 76 78 87 87 C 74 88 68 78 66 70 C 63 62 54 58 45 57 C 36 58 27 62 24 70 C 22 78 16 88 3 87 Z O 45 80 6 6 M 45 74 L 45 66 M 51 80 L 61 80 M 39 80 L 29 80 M 49 84 L 56 95 M 41 84 L 34 95 M 41 75.5 L 36 69 M 49 75.5 L 54 69 / a star-shaped flower enclosed by broad turned-down horns
+14145 / W .8 M 3 87.5 C 10 82 18 79 26 78 C 21 84 21 91 26 97 C 18 96 10 93 3 87.5 Z M 32 87.5 C 39 82 47 79 55 78 C 50 84 50 91 55 97 C 47 96 39 93 32 87.5 Z O 71 87.5 9.5 9.5 M 110 87.5 C 103 82 95 79 87 78 C 92 84 92 91 87 97 C 95 96 103 93 110 87.5 Z M 139 87.5 C 132 82 124 79 116 78 C 121 84 121 91 116 97 C 124 96 132 93 139 87.5 Z / a ring between arrow-shaped fossil points on both sides
+:temple_bolts = M -11 -6 C -24 -8 -40 -5 -48 0 C -40 5 -24 8 -11 6 Z M 11 -6 C 24 -8 40 -5 48 0 C 40 5 24 8 11 6 Z
+132CA / W .85 O 55 86 9 9 M 32 74 L 32 97 M 43 74 L 43 97 M 67 74 L 67 97 M 78 74 L 78 97 M 43 79 C 28 77 10 78 3 86 C 10 94 28 95 43 93 M 67 79 C 82 77 100 78 107 86 C 100 94 82 95 67 93 / two fossil bolts bound on both sides of a ring
+132C9 / <temple_bolts 51 91> O 51 91 5 5.5 / two pointed fossil bolts with a ring between them
+14146 / <bird_feather 54 78 1 1.45 -20> O 57 89 8 8 M 49 87 L 46 79 C 30 80 10 80 3 89 C 10 98 30 97 46 98 L 49 91 M 65 87 L 68 79 C 84 80 104 80 111 89 C 104 98 84 97 68 98 L 65 91 / a leaning feather on a ring between two fossil bolts
+1323E / W .75 <bird_feather 50 31 .75 .72> <temple_bolts 50 42 .92 .9> O 50 42 4.5 5 <temple_nome> / a feather and fossil bolts on a standard over irrigated land
+14147 / M 16 63 C 8 63 3 58 3 52 C 3 38 15 40 14 48 C 13 54 11 58 16 63 L 106 63 M 14 63 L 17 73 L 29 73 L 32 63 M 74 63 L 74 97 M 46 63 L 74 76 <temple_bolts 67 51 .86 .9> O 67 51 4.5 5 / two fossil bolts on a carrying standard with a curled front
+132CB / M 3 65 C 5 78 10 81 14 81 C 20 80 20 71 28 71 L 74 71 C 82 71 82 80 88 81 C 92 81 97 78 99 65 M 3 97 C 5 84 10 81 14 81 C 20 82 20 91 28 91 L 74 91 C 82 91 82 82 88 81 C 92 81 97 84 99 97 / two bows strung together and tied at both ends
+132CC / M 20 22 L 66 22 L 66 78 L 20 78 Z M 20 41 L 66 22 M 20 41 L 66 41 M 20 60 L 66 41 M 20 60 L 66 60 M 20 78 L 66 60 M 20 22 C 20 12 12 13 3 11 L 3 3 C 20 2 30 8 30 22 M 66 22 C 66 12 74 13 83 11 L 83 3 C 66 2 56 8 56 22 M 20 78 C 20 88 12 87 3 89 L 3 97 C 20 98 30 92 30 78 M 66 78 C 66 88 74 87 83 89 L 83 97 C 66 98 56 92 56 78 / two bows bound upright in a package with slanting cords
+14148 / M 3 3 L 41 3 C 34 22 28 36 28 50 C 28 64 34 78 41 97 L 3 97 C 10 78 16 64 16 50 C 16 36 10 22 3 3 Z / an upright document holder shaped like an hourglass
+:temple_bat = O 0 37 13 14 D -5 34 .55 D 5 34 .55 M -4 43 L 4 43 M -12 32 C -22 24 -29 30 -29 36 C -29 44 -18 44 -13 39 M 12 32 C 22 24 29 30 29 36 C 29 44 18 44 13 39 M -8 26 C -14 18 -24 14 -20 6 C -17 0 -6 2 -8 9 M 8 26 C 14 18 24 14 20 6 C 17 0 6 2 8 9
+132CF / <temple_bat 32 0> M 26 50 C 18 62 21 76 20 86 C 26 88 26 92 28 97 L 36 97 C 38 92 38 88 44 86 C 43 76 46 62 38 50 / an emblem with a human face, cow ears and curling horns
+1323C / W .7 O 50 23 11 9.5 D 46 21 .6 D 54 21 .6 M 47 27 L 53 27 M 40 19 C 32 13 25 17 25 21 C 25 27 34 27 39 24 M 60 19 C 68 13 75 17 75 21 C 75 27 66 27 61 24 M 44 15 C 38 11 32 9 36 4 C 40 2 44 4 44 7 M 56 15 C 62 11 68 9 64 4 C 60 2 56 4 56 7 M 46 32 C 40 38 43 44 42 51 L 50 56 L 58 51 C 57 44 60 38 54 32 <temple_nome> / a cow-eared face emblem on a standard over irrigated land
+14149 / M 12 58 L 5 97 L 39 97 L 32 58 L 22 66 Z M 22 66 L 22 53 M 22 53 C 16 53 18 46 13 40 C 10 28 16 24 22 24 C 28 24 34 28 31 40 C 26 46 28 53 22 53 D 18 35 .6 D 26 35 .6 M 17 25 C 16 14 12 8 7 3 M 27 25 C 28 14 32 8 37 3 M 13 32 C 6 32 3 26 3 20 C 9 20 13 24 14 29 M 31 32 C 38 32 41 26 41 20 C 35 20 31 24 30 29 / a horned goat head seen from the front on a stand
+1414A / M 38 60 C 30 48 3 50 3 74 C 3 100 44 100 66 94 C 76 91 80 84 70 84 C 54 85 28 88 27 72 C 26 62 32 60 38 60 Z / a thick curved shape like a breaking wave
+1414B / M 3 14 C 3 -1 23 -1 23 14 C 23 38 20 60 18 86 L 8 86 C 6 60 3 38 3 14 Z M 1 86 L 25 86 M 13 86 L 13 97 / a tall narrow paddle shape with a short handle
+1414C / M 11 21 L 83 21 C 93 21 93 36 83 36 L 70 36 C 71 62 76 78 85 97 L 9 97 C 18 78 23 62 24 36 L 11 36 C 1 36 1 21 11 21 Z / a pedestal with a rounded top slab and flaring foot
+133E4 / M 3 65 L 3 97 / one short upright stroke standing low
+133EA / M 3 3 L 3 27 M 3 38 L 3 62 M 3 73 L 3 97 / three upright strokes one above the other
+133EF / M 3 41 C 34 50 22 84 52 97 / a long slanting stroke with a double curve
+133F0 / M 3 69 L 22 97 / one short stroke slanting down to the right
+133ED / M 3 69 L 22 97 M 24 69 L 43 97 / two slanting strokes side by side
+133EE / M 3 65 L 3 97 M 50 65 L 50 97 / two upright strokes set well apart
+133E5 / M 3 65 L 3 97 M 49 65 L 49 97 M 95 65 L 95 97 / three upright strokes set well apart
+133E7 / O 13 86.5 10.5 10.5 O 50 86.5 10.5 10.5 O 87 86.5 10.5 10.5 / three rings in a row
+133EC / O 13 13.5 10.5 10.5 O 13 50 10.5 10.5 O 13 86.5 10.5 10.5 / three rings one above the other
+133E8 / M 32 21 L 32 53 M 3 65 L 3 97 M 61 65 L 61 97 / three upright strokes, one above two
+133E9 / M 3 21 L 3 53 M 61 21 L 61 53 M 32 65 L 32 97 / three upright strokes, two above one
+143E7 / M 3 69 L 22 97 M 39 69 L 58 97 M 75 69 L 94 97 / three slanting strokes in a row
+133E6 / M 3 65 L 3 97 M 32 65 L 32 97 M 61 65 L 61 97 / three upright strokes in a row
+133EB / M 3 3 L 37 3 M 3 50 L 37 50 M 3 97 L 37 97 / three level strokes one above the other
+133F9 / M 3 65 C 5 86 10 92 27 97 / a short slanting stroke with one curve
+133FA / M 3 61 L 3 97 / one upright stroke, the number one
+133FB / M 3 61 L 3 97 M 32 61 L 32 97 / two upright strokes, the number two
+133FC / M 3 61 L 3 97 M 32 61 L 32 97 M 61 61 L 61 97 / three upright strokes, the number three
+133FD / M 3 61 L 3 97 M 33 61 L 33 97 M 63 61 L 63 97 M 93 61 L 93 97 / four upright strokes, the number four
+133FE / M 3 13 L 3 49 M 32 13 L 32 49 M 61 13 L 61 49 M 17.5 61 L 17.5 97 M 46.5 61 L 46.5 97 / five upright strokes, three above two
+133FF / M 3 13 L 3 49 M 32 13 L 32 49 M 61 13 L 61 49 M 3 61 L 3 97 M 32 61 L 32 97 M 61 61 L 61 97 / six upright strokes, three above three
+13400 / M 3 13 L 3 49 M 33 13 L 33 49 M 63 13 L 63 49 M 93 13 L 93 49 M 18 61 L 18 97 M 48 61 L 48 97 M 78 61 L 78 97 / seven upright strokes, four above three
+13401 / M 3 13 L 3 49 M 33 13 L 33 49 M 63 13 L 63 49 M 93 13 L 93 49 M 3 61 L 3 97 M 33 61 L 33 97 M 63 61 L 63 97 M 93 61 L 93 97 / eight upright strokes, four above four
+13402 / M 3 3 L 3 27 M 26 3 L 26 27 M 49 3 L 49 27 M 3 38 L 3 62 M 26 38 L 26 62 M 49 38 L 49 62 M 3 73 L 3 97 M 26 73 L 26 97 M 49 73 L 49 97 / nine upright strokes in three rows of three
+13403 / M 3 61 L 3 97 M 26 61 L 26 97 M 49 61 L 49 97 M 72 61 L 72 97 M 95 61 L 95 97 / five upright strokes in a row
+143E8 / M 3 5 L 41 5 M 3 28 L 41 28 M 3 51 L 41 51 M 3 74 L 41 74 M 3 97 L 41 97 / five level strokes one above the other
+13404 / M 3 97 L 41 97 / one level stroke lying at the foot
+13405 / M 3 66 L 41 66 M 3 97 L 41 97 / two level strokes one above the other
+13406 / M 3 35 L 41 35 M 3 66 L 41 66 M 3 97 L 41 97 / three level strokes one above the other
+13407 / M 3 4 L 41 4 M 3 35 L 41 35 M 3 66 L 41 66 M 3 97 L 41 97 / four level strokes one above the other
+13408 / M 3 35 L 39 35 M 3 66 L 39 66 M 3 97 L 39 97 M 51 50.5 L 87 50.5 M 51 81.5 L 87 81.5 / five level strokes, three beside two
+13409 / M 3 35 L 39 35 M 3 66 L 39 66 M 3 97 L 39 97 M 51 35 L 87 35 M 51 66 L 87 66 M 51 97 L 87 97 / six level strokes, three beside three
+1340A / M 3 4 L 39 4 M 3 35 L 39 35 M 3 66 L 39 66 M 3 97 L 39 97 M 51 19.5 L 87 19.5 M 51 50.5 L 87 50.5 M 51 81.5 L 87 81.5 / seven level strokes, four beside three
+1340B / M 3 4 L 39 4 M 3 35 L 39 35 M 3 66 L 39 66 M 3 97 L 39 97 M 51 4 L 87 4 M 51 35 L 87 35 M 51 66 L 87 66 M 51 97 L 87 97 / eight level strokes, four beside four
+1340C / M 3 49 L 27 49 M 3 73 L 27 73 M 3 97 L 27 97 M 39 49 L 63 49 M 39 73 L 63 73 M 39 97 L 63 97 M 75 49 L 99 49 M 75 73 L 99 73 M 75 97 L 99 97 / nine level strokes in three columns of three
+133F4 / M 3 51 L 47 97 M 47 51 L 3 97 / two slanting strokes crossing in the middle
+133F5 / M 9 46 L 86 86 L 80 97 L 3 57 Z M 80 46 L 86 57 L 58.1 71.5 M 80 46 L 44.5 64.4 M 9 97 L 3 86 L 30.9 71.5 M 9 97 L 44.5 78.6 / two wide crossed planks, one lying over the other
+133F6 / B 24 3 36 97 M 24 44 L 3 44 L 3 56 L 24 56 M 36 44 L 57 44 L 57 56 L 36 56 / a tall plank crossing a short level plank in the middle
+143E9 / B 24 39 36 97 M 24 62 L 3 62 L 3 74 L 24 74 M 36 62 L 57 62 L 57 74 L 36 74 / two planks of the same length crossing in the middle
+143EA / B 24 3 36 97 M 24 22 L 3 22 L 3 34 L 24 34 M 36 22 L 57 22 L 57 34 L 36 34 / a tall plank crossing a short level plank near the top
+143EB / B 3 3 97 97 / a large square with four equal sides
+143EC / M 3 3 L 27 3 L 15 97 Z / a tall narrow triangle with its point at the foot
+143ED / M 3 3 L 74 84 L 52 97 Z / a long narrow triangle with its point at the upper left
+133F8 / O 26 74 23 23 / a plain circle standing on the line
+133F3 / M 17 67 L 83 67 C 101 67 101 97 83 97 L 17 97 C -1 97 -1 67 17 67 Z / a long level oval with rounded ends
+143EE / M 5 69 L 33 97 L 3 97 / a slanting stroke meeting a level stroke at the back
+143EF / B 19 3 55 97 M 3 54 L 19 54 M 55 54 L 71 54 / an upright tablet with a short bar on each side
+143F0 / M 3 3 L 97 97 M 28 60 L 60 28 / a long slanting line crossed by a short one
+143F1 / M 3 41 L 3 97 L 61 97 L 61 41 / a square box open at the top
+143F2 / M 3 11 L 97 11 L 3 97 C 28 90 36 83 50 83 C 72 83 82 108 97 92 / a zigzag line ending in a wave along the foot
+133F1 / M 3 49 L 90 75 L 97 64 M 90 75 C 94 81 96 88 97 97 / a slanting stroke with a forked end at the right
+133F2 / M 17 65 C 16 74 29 74 29 61 C 29 44 3 44 3 66 C 3 82 14 90 24 97 / a spiral that winds outward and ends below
+143F3 / F 34.8 95.6 32.9 97.8 30 99.3 26.4 99.9 22.3 99.7 18 98.6 13.7 96.7 9.8 94.1 6.5 91 4.1 87.7 2.7 84.4 2.4 81.2 3.2 78.4 5.1 76.2 8 74.7 11.6 74.1 15.7 74.3 20 75.4 24.3 77.3 28.2 79.9 31.5 83 33.9 86.3 35.3 89.6 35.6 92.8 / a solid slanting oval dot
+143F4 / M 5 85 L 96 85 M 5 85 L 16 97 / a level line with a short downward stroke at the front
+143F5 / M 3 85 L 46 85 M 3 85 L 11 97 M 72 97 C 98 98 74 78 98 84 / a hooked level line followed by a small curl
+143F6 / F 36 82 35.4 86.4 33.7 90.5 31 94 27.5 96.7 23.4 98.4 19 99 14.6 98.4 10.5 96.7 7 94 4.3 90.5 2.6 86.4 2 82 2.6 77.6 4.3 73.5 7 70 10.5 67.3 14.6 65.6 19 65 23.4 65.6 27.5 67.3 31 70 33.7 73.5 35.4 77.6 / a large solid dot marking the end of a verse
