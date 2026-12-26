@@ -388,7 +388,7 @@ def features(met, k):
     return "\n".join(l for l in L if l) + "\n"
 
 
-_mark_code = mark_code
+_mark_code = globals()["mark_code"]
 
 
 def mark_code(at, box, p):
