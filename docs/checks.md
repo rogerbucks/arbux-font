@@ -17,6 +17,7 @@ sums up the rest. Make that one required in the repository settings.
 | Nothing hidden, swapped or altered (`qa_integrity.py`): keyboard characters show their own shapes, no default letter changes, no unexpected text or data, and the web fonts in `fonts/` match the drawings | Same | Yes |
 | README pictures and facts match the fonts in `fonts/` (`make_readme.py --check`) | Same | Yes |
 | Overseas scripts: build, all their checks, and the font in `preview/` matches the drawings (`check_script.py`) | For each script the change touches | Yes, for misses not in `docs/known-misses/` |
+| Stroke width (`qa_weight.py`): each script as dark as English by eye, and no character much paler or heavier than its own script. `python3 tools/qa_weight.py` measures every preview font in about 2 minutes | For each script the change touches | No, it only warns |
 | Look-alike letters (`qa_confusables.py`) | Same | Not yet, it only warns |
 
 - The full `tools/build_all.py` runs nightly on `main`, once this workflow is on `main`.
