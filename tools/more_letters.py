@@ -426,8 +426,15 @@ low(0x272, "O", "S", lambda P: B("n", P) + [lefthook(P, 0)])
 low(0x273, "S", "O", lambda P: B("n", P) + [retro(P, P.nw)])
 low(0x274, "S", "S", sc("N"))
 low(0x276, "R", "O", sc("OE"))
-low(0x277, "R", "R", lambda P: (lambda st: st + [S(P.nw * 0.06, m(P)["X"]).C(P.nw * 0.35, m(P)["X"] + P.ov, P.nw * 0.60, P.xh * 0.90, P.nw * 0.84, P.xh * 0.52),
-                                                 S(P.nw * 1.62, m(P)["X"]).C(P.nw * 1.33, m(P)["X"] + P.ov, P.nw * 1.08, P.xh * 0.90, P.nw * 0.84, P.xh * 0.52)])(B(0x3C9, P)))
+
+
+def heart_o(P, h, w):
+    """An omega turned over and closed: round below, two arches above, a short stem between them."""
+    t = h - P.w + P.ov; y = h * 0.60
+    return [S(w / 2, h * 0.42).L(w / 2, y).C(w / 2, t, 0, t, 0, h * 0.46).C(0, h * 0.18, w * 0.18, P.w - P.ov, w / 2, P.w - P.ov).C(w * 0.82, P.w - P.ov, w, h * 0.18, w, h * 0.46).C(w, t, w / 2, t, w / 2, y)]
+
+
+low(0x277, "R", "R", lambda P: turn(heart_o(P, P.xh, P.nw * 1.30), P.xh))
 add(0x278, "R", "R", lambda P: [ring(P.nw * 0.56, P.xh / 2, P.nw * 0.56, m(P)["ry"], P.n), S(P.nw * 0.56, m(P)["A"]).L(P.nw * 0.56, m(P)["D"]),
                                                           S(P.nw * 0.34, m(P)["A"]).L(P.nw * 0.78, m(P)["A"]), S(P.nw * 0.34, m(P)["D"]).L(P.nw * 0.78, m(P)["D"])])
 low(0x279, "O", "S", turned("r"))

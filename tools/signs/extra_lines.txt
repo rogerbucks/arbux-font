@@ -1,0 +1,88 @@
+# Line signs that Unicode added late or that were still missing. Notation: signs.py; how they are used: more_drawn.py
+:st = M -15 0 L 15 0 M -7.5 -13 L 7.5 13 M 7.5 -13 L -7.5 13
+:st8 = M -19 0 L 19 0 M 0 -19 L 0 19 M -13.5 -13.5 L 13.5 13.5 M -13.5 13.5 L 13.5 -13.5
+# currency
+20C1 / M 36 0 L 36 74 C 36 80 33 83 28 84 L 0 90 M 60 7 L 60 72 L 90 65 M 2 62 L 90 42 M 56 99 L 88 92 / riyal
+20C2 / M 0 82 C 6 96 16 92 28 84 L 104 18 M 32 40 L 70 62 M 56 22 L 92 44 / rufiyaa
+20C4 / M 78 24 C 72 8 62 0 50 0 C 30 0 20 16 20 34 C 20 62 48 76 66 100 M 0 52 L 80 52 M 0 100 L 80 100 / rial
+# punctuation
+2E60 / M 4 10 C 6 -3 52 -4 52 11 C 52 24 12 22 12 34 C 12 45 47 41 47 52 C 47 61 28 59 28 67 D 28 98 / wiggly exclamation mark
+# Roman weights and coins
+10190 / M 0 38 L 62 38 M 0 64 L 62 64 / two level strokes
+10191 / M 0 50 L 62 50 / one level stroke
+10192 / M 70 20 C 60 0 44 -4 34 6 C 24 18 44 34 38 58 C 34 76 20 92 2 92 M 2 92 C 20 74 34 84 44 92 C 56 102 70 98 78 78 / semuncia
+10195 / M 0 18 C 16 38 16 62 0 82 M 28 18 C 44 38 44 62 28 82 / two bows
+1019A / M 44 0 L 20 100 M 0 42 L 66 42 / slanted stroke with a bar
+1019B / M 0 6 L 60 24 L 0 96 / centurial
+# asteroid and alchemy signs
+1F777 / W .85 M 0 32 C 0 8 40 8 40 34 C 40 8 80 8 80 32 M 40 34 L 40 56 M 8 56 L 72 56 L 72 100 L 8 100 Z / altar with fire
+1F778 / W .85 M 16 38 L 0 52 C 4 20 26 0 50 0 C 74 0 96 20 100 52 L 84 38 M 50 0 L 50 72 M 28 62 L 72 62 O 50 86 14 14 / scales turned to an anchor
+1F779 / W .8 M 0 28 C 2 0 38 2 34 24 C 30 42 6 38 6 58 C 6 76 28 76 34 62 C 40 46 60 50 56 68 C 52 84 30 80 26 100 <st 70 18> / snake and star
+1F77A / W .72 M 0 14 C 2 -4 24 -4 24 14 C 24 36 10 40 10 66 C 10 112 90 112 90 66 C 90 40 76 36 76 14 C 76 -4 98 -4 100 14 M 25 20 L 75 20 M 14 76 L 86 76 M 38 20 L 38 76 M 62 20 L 62 76 / lyre
+1CEC0 / W .7 M 14 0 L 70 0 C 58 20 76 34 70 50 C 64 66 20 66 14 50 C 8 34 26 20 14 0 M 42 62 L 42 100 M 20 82 L 64 82 / cup
+1CEC1 / W .7 M 0 88 C -4 -14 104 -14 100 88 Z <st 50 54> / rainbow and star
+1CEC2 / W .7 M 28 100 L 28 34 C 28 -8 80 -10 84 22 O 70 26 14 14 M 0 16 C 16 16 28 22 28 44 M 0 76 L 56 76 M 28 76 C 28 60 40 52 56 52 / flower
+1CEC3 / W .62 M 0 70 C 26 38 74 38 100 70 C 74 102 26 102 0 70 O 50 70 19 19 D 50 70 1.25 <st 50 12> / eye and star
+1CEC4 / W .7 <st 26 12> M 6 100 C 56 74 48 48 26 34 C 4 48 -4 74 46 100 / fish and star
+1CEC5 / W .62 M 45 100 L 45 32 <st8 45 78> M 45 0 C 34 12 34 22 45 32 C 56 22 56 12 45 0 M 45 40 C 42 24 22 18 4 22 C 10 38 28 44 45 40 C 48 24 68 18 86 22 C 80 38 62 44 45 40 / palm and star
+1CEC6 / W .7 <st 40 12> M 0 34 C 2 50 24 50 26 36 C 28 48 52 48 54 36 C 56 50 78 50 80 34 M 14 46 L 14 70 C 14 94 66 94 66 70 L 66 46 M 40 88 L 40 100 / buckle and star
+1CEC7 / W .7 <st 18 14> M 110 14 C 60 14 64 60 62 60 C 66 84 110 84 110 52 M 62 62 C 40 74 48 40 32 38 C 20 38 18 50 20 54 L 2 54 L 12 60 L 6 68 L 18 68 L 16 80 L 28 78 L 32 98 / dove and star
+1CEC8 / W .7 <st 40 13> M 40 44 C 34 26 0 30 0 52 C 0 74 30 80 40 100 C 50 80 80 74 80 52 C 80 30 46 26 40 44 / heart and star
+1CEC9 / W .7 <st 54 12> M 4 100 C -10 60 14 54 42 56 C 60 34 104 20 100 100 Z / wing and star
+1CECA / W .7 M 0 40 C 6 0 34 10 48 24 C 66 44 90 44 92 18 M 72 2 C 90 0 92 8 92 18 C 92 6 98 0 114 2 <st 24 82> / dolphin and star
+1CECB / W .7 M 50 0 L 50 100 M 24 18 L 76 18 <st8 50 74 1.25> / dagger over star
+1CECC / W .62 <st 40 12> O 40 66 34 34 M 40 32 L 40 100 M 6 66 L 74 66 M 16 42 L 64 90 M 64 42 L 16 90 / wheel and star
+1CECD / W .7 M 50 22 C 30 6 0 20 0 54 C 0 84 18 104 40 100 C 46 98 54 98 60 100 C 82 104 100 84 100 54 C 100 20 70 6 50 22 C 48 12 54 4 62 -4 <st 50 60 1.3> / pomegranate and star
+1CECE / W .66 M 34 100 L 34 0 M 14 22 L 34 0 L 54 22 M 0 100 L 84 16 L 84 62 <st8 84 82 .85> / whip and spear
+1CECF / W .7 M 10 16 C -14 58 10 100 50 100 C 90 100 114 58 90 16 C 92 86 8 86 10 16 <st 50 28 1.5> / crab claws and star
+1CED0 / W .7 M 0 100 L 0 0 L 26 0 L 38 24 L 14 24 L 26 0 O 26 30 11 9 M 56 20 L 100 4 M 56 28 L 104 28 M 56 36 L 100 52 / lighthouse
+1CED2 / O 14 20 14 14 O 80 20 14 14 O 47 80 14 14 / three rings
+1CED3 / W .8 M 0 0 C 54 0 54 52 14 74 M 0 0 C 26 14 28 48 0 74 L 84 74 M 58 46 L 58 100 / moon and Jupiter
+1CED4 / W .8 M 0 20 L 76 20 L 76 62 L 0 62 Z O 38 22 20 20 M 38 62 L 38 100 M 14 82 L 62 82 / salt of tartar
+# maths
+1CEDD / M 0 38 L 12 26 L 34 100 L 56 38 L 78 100 L 112 0 / two roots
+1CEDE / W .9 M 0 38 L 12 26 L 34 100 L 56 38 L 78 100 L 100 38 L 122 100 L 156 0 / three roots
+1CEDF / W .8 M 0 38 L 12 26 L 34 100 L 56 38 L 78 100 L 100 38 L 122 100 L 144 38 L 166 100 L 200 0 / four roots
+1CEF0 / O 42 50 26 26 M 0 50 L 84 50 / ring with a bar
+1CEF1 / M 0 58 C 0 86 44 86 44 58 / bow, open above
+1CEF2 / M 0 34 C 0 6 44 6 44 34 / bow, open below
+1CEF3 / M 0 34 C 0 6 44 6 44 34 M 0 66 C 0 94 44 94 44 66 / two bows
+1CEF4 / M 0 0 L 0 100 M 0 0 C 0 32 42 32 42 0 / stroke with a bow
+1CEF5 / M 22 0 C -8 0 -8 42 22 42 L 22 100 / stroke with a hook
+1CEF6 / W .85 M 50 84 L 0 34 C 26 8 74 8 100 34 Z M 0 34 L 100 34 / sector with a chord
+1CEF7 / W .8 M 50 88 L 0 36 C 26 8 74 8 100 36 Z M 17 54 C 36 34 64 34 83 54 / sector with two arcs
+1CEF8 / W .75 M 50 88 L 4 42 L 96 42 Z D 6 24 .7 D 27 12 .7 D 50 8 .7 D 73 12 .7 D 94 24 .7 / sector with a dotted arc
+1CEF9 / W .72 M 84 16 L 0 84 L 90 84 M 44 48 C 52 58 54 72 52 84 M 64 32 C 76 48 80 66 78 84 / angle with two arcs
+1CEFA / W .9 M 84 16 L 0 84 L 90 84 M 54 40 C 44 60 54 76 72 84 / angle with an inward arc
+1CEFB / W .72 M 84 16 L 0 84 L 90 84 M 42 50 C 34 66 40 78 50 84 M 66 30 C 54 54 62 74 80 84 / angle with two inward arcs
+1CEFC / M 0 10 L 28 90 L 56 10 / angle that opens up
+1CEFD / M 0 80 C 24 10 64 10 88 80 / hyperbola
+1DB00 / M 0 100 L 0 40 L 54 40 L 54 100 / open box
+1DB01 / W .9 M 0 100 L 0 40 L 84 40 L 84 100 M 26 40 L 26 100 M 58 40 L 58 100 / open box with two strokes
+1DB03 / M 0 100 L 0 30 L 52 30 L 52 66 / open box, longer at the left
+1DB04 / M 0 66 L 0 30 L 52 30 L 52 100 / open box, longer at the right
+1DB07 / M 0 78 L 0 0 L 42 0 L 42 32 M 22 66 L 22 42 L 66 42 L 66 100 / two open boxes
+1DB08 / M 46 28 L 0 28 L 0 72 L 104 72 / box open at the right
+1DB09 / M 58 28 L 104 28 L 104 72 L 0 72 / box open at the left
+1DB0A / M 0 30 L 100 30 M 0 70 L 52 70 / long line over a short one
+1DB0B / M 0 30 L 52 30 M 0 70 L 100 70 / short line over a long one
+1DB0C / M 0 28 L 100 28 L 100 70 M 30 28 L 30 70 L 130 70 / two joined lines
+1DB0D / M 0 8 C 0 24 6 28 18 28 L 100 28 L 100 70 M 30 28 L 30 70 L 130 70 / two joined lines, bent end
+1DB0E / M 0 18 L 100 18 L 100 82 C 100 106 72 104 70 92 M 30 18 L 30 60 L 130 60 / two joined lines, hooked
+1DB0F / M 0 -2 C 0 14 6 18 18 18 L 100 18 L 100 82 C 100 106 72 104 70 92 M 30 18 L 30 60 L 130 60 / two joined lines, bent and hooked
+1DB10 / M 0 32 C 16 14 36 22 52 50 C 70 82 106 82 106 50 C 106 18 70 18 52 50 C 36 78 16 86 0 68 / open infinity
+1DB11 / M 34 58 C 26 66 0 62 0 36 C 0 8 36 8 52 34 C 66 58 100 58 100 34 C 100 10 68 10 54 34 C 42 56 36 98 70 92 / loops
+1DB12 / <1DB11> M 52 0 L 52 104 / loops with a stroke
+1DB13 / M 4 4 C -6 22 14 36 30 54 C 50 78 48 100 30 100 C 12 100 10 78 30 54 C 46 36 66 22 56 4 / loop, open above
+1DB14 / <1DB13 60 100 1 1 180> / loop, open below
+1DB15 / <1DB13 22 0> M 0 66 L 104 66 / loop with a bar
+1DB16 / <1DB13 22 0> M 0 66 L 104 66 M 52 0 L 52 100 / loop with a cross
+1DB17 / M 0 0 L 0 84 M 120 0 L 120 84 M 24 46 C 14 26 28 8 46 16 C 64 26 58 54 80 56 C 98 56 104 32 90 16 M 16 84 L 104 84 / lazy S in a frame
+1DB18 / M 2 36 C -4 10 22 -8 42 12 C 58 28 86 46 92 20 C 94 10 88 4 80 4 M 2 64 C -4 90 22 108 42 88 C 58 72 86 54 92 80 C 94 90 88 96 80 96 / two lazy S
+1DB19 / <1DB19h> <1DB19h 104 0 -1 1> / two joined S
+:1DB19h = M 52 36 C 52 8 40 -2 28 0 C 12 2 10 22 22 40 C 36 60 46 76 36 92 C 26 106 0 100 2 80 C 4 68 14 68 18 76
+1DB1A / M 0 62 C 10 14 24 24 34 50 C 44 78 58 78 66 50 C 74 22 90 22 100 50 C 110 78 126 82 132 38 / wave
+1DB1B / M 14 76 C 2 72 -4 50 6 32 C 18 14 38 26 52 50 C 66 74 86 86 98 68 C 108 50 102 28 90 24 M 52 0 L 52 100 / lazy S with a stroke
+1DB1C / M 58 10 C 50 -8 28 -2 30 24 C 32 46 34 54 32 78 C 30 104 6 106 0 90 M 6 48 L 58 48 / facit
+2B96 / M 40 30 C 24 4 0 6 0 28 C 0 50 24 52 40 30 C 56 4 80 6 80 28 C 80 50 56 52 40 30 M 0 72 L 80 72 M 0 100 L 80 100 / infinity over equals
+2E61 / <2E60 52 128 1 1 180> / the same, turned

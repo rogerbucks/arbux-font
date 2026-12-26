@@ -2,7 +2,7 @@
 
 As in the Unicode charts, a red piece is a ring with a solid character, and a black piece is a solid disc with the character cut out.
 So the two sides differ without colour too: the horse and the chariot have the same character on both. Arbux Colour paints the
-parts that layers() names. Sans and Mono do not have the pieces yet: glyph() is their one-colour outline.
+parts that layers() names. glyph() is the one-colour outline for Sans and Mono, put into them by more_chess.py.
 """
 from more_tiles import HAN, han
 from solid import disc, ringed

@@ -171,7 +171,7 @@ def master(wght, opsz, italic=False):
     fb.setupHead(unitsPerEm=1000, macStyle=2 if italic else 0)
     fea = features.gsub_fea(GLYPH_ORDER, mono=True) + mm.ccmp_fea(GLYPH_ORDER) + mm.note_fea(GLYPH_ORDER)
     fea += mm.mark_fea(anchors, mark_box, p, mm.default_dx("", CELL), bv.slant_x(p) if italic else lambda x, y: x)
-    addOpenTypeFeaturesFromString(fb.font, fea)
+    addOpenTypeFeaturesFromString(fb.font, fea); mm.mark_classes(fb.font)
     FEA[(italic, wght, opsz)] = fea
     path = f"{bv.OUT}/masters/ArbuxMono{'-Italic' if italic else ''}-wght{wght}-opsz{opsz}.ttf"
     os.makedirs(os.path.dirname(path), exist_ok=True)

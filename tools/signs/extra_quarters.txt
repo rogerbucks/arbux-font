@@ -1,0 +1,12 @@
+# Pictures two cells wide and two high. The code is that of the first quarter; the others follow it: upper left, upper right, lower left, lower right.
+# The upper and lower halves of the faces are characters of their own: only the half that the code stands for is used.
+:ring = G 5 M 50 2.5 C 18 2.5 2.5 18 2.5 50 C 2.5 82 18 97.5 50 97.5 C 82 97.5 97.5 82 97.5 50 C 97.5 18 82 2.5 50 2.5 Z Q 50 50 3.5 5
+1CCA6 / <ring> O 34 29 7 5 O 66 29 7 5 / face with open eyes
+1CCA8 / <ring> M 26 30 L 42 30 M 58 30 L 74 30 / face with closed eyes
+1CCAA / <ring> M 33 63 C 34 82 66 82 67 63 / smile
+1CCAC / <ring> M 32 72 L 68 72 / straight mouth
+1CCAE / <ring> O 50 71 16 7 / open mouth
+1CCB0 / <ring> M 33 80 C 34 62 66 62 67 80 / turned-down mouth
+1CCB2 / G 5 B 3 2 97 80 M 24 13 L 66 13 C 74 13 76 15 76 22 L 76 60 C 76 67 74 69 66 69 L 22 69 C 14 69 12 67 12 60 L 12 22 C 12 15 14 13 22 13 Z Q 87 16 3.6 2.4 Q 87 25 3.6 2.4 Q 87 34 3.6 2.4 F 12 80 30 80 25 99 17 99 F 70 80 88 80 83 99 75 99 / television
+1CCB6 / G 5 B 3 18 97 97 M 3 46 L 97 46 M 13 32 L 76 32 Q 88 32 3.6 2.4 D 14 55 .8 D 26 55 .8 D 38 55 .8 D 50 55 .8 D 62 55 .8 D 74 55 .8 D 86 55 .8 D 18 65 .8 D 30 65 .8 D 42 65 .8 D 54 65 .8 D 66 65 .8 D 78 65 .8 D 14 75 .8 D 26 75 .8 D 38 75 .8 D 50 75 .8 D 62 75 .8 D 74 75 .8 D 86 75 .8 M 28 86 L 72 86 / microcomputer
+1CCD2 / F 40 14 44 5 56 5 60 14 60 27 40 27 E F 43 15 57 15 57 18 43 18 I G 4 M 50 6 C 52 0 62 0 70 5 F 30 30 70 30 66 62 34 62 F 36 64 47 64 46 94 34 94 F 53 64 64 64 66 94 54 94 F 28 92 47 92 47 98 28 98 F 53 92 72 92 72 98 53 98 G 7 M 70 33 L 84 52 G 4 M 85 4 L 85 98 F 79 48 91 48 91 51 79 51 E F 2 32 42 32 42 56 22 76 2 56 I F 6 34 38 34 38 55 22 71 6 55 E F 20 38 24 38 24 64 20 64 F 10 47 34 47 34 50 10 50 / standing knight with shield and lance

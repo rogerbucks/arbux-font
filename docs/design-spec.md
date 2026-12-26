@@ -160,7 +160,15 @@ small print values. None of them has been tested with readers. Sizes are at 100%
   all. They share the web file of the game tiles.
 - 💡 **Claude, 2026-12-25:** a card shows a large number or letter above a large suit, because rows of pips and portraits close up at text
   size. The knight is C, for cavalier. A trump has a star below its number, and the fool is the star alone.
-- 💡 **Claude, not included in Sans and Mono:** emoji pictures (🌍 🚗), which Arbux Colour has, and Byzantine music.
+- ✅ **Roger, 2026-12-26:** complete all the missing characters.
+- **Batch 6, 2026-12-26:** 1,661 characters: the pictures of old home computers, chess in every turn and colour, Chinese chess, the newest letters of phonetics and
+  dialects, counting rods and other old number signs, note heads and pauses, Chinese hexagrams, new currency signs, and the pictographs left over from
+  earlier batches. 9,954 characters in all. Chess, old computers and counting signs have web files of their own.
+- 💡 **Claude, 2026-12-26:** the blocks of old computers fill their cell to the edge, so that pictures made of them join up. Chess pieces turn as a whole:
+  the drawing is the same in all directions.
+- 💡 **Claude, 2026-12-26:** dots inside a sign grow a third as fast as its lines in bold, so that they stay clear of them.
+- 💡 **Claude, not included in Sans and Mono:** emoji pictures (🌍 🚗), which Arbux Colour has, and the sets that are preview fonts of their own, such as
+  Byzantine music, Znamenny chant and Siyaq numbers.
 - 💡 **Claude, 2026-12-24:** music and tiles keep one weight and stay upright in italics. A note written as head, stem and flag is drawn
   as one note. Alchemy signs and full-width letters get bolder and lean like text.
 - 💡 **Claude, 2026-12-24:** a full-width character is one em wide in Sans and exactly two cells in Mono, so columns stay in line.
@@ -221,8 +229,8 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger, 2026-12-24:** split the web files so that a page downloads only the characters it uses, in sensible groups. The person using
   them copies one folder and links one stylesheet, `arbux.css`.
 - 💡 **Claude, 2026-12-24:** the groups are listed in `tools/webfonts.py`. The everyday file has every common Latin letter, figures,
-  punctuation, the usual accents and a few signs such as → and ✓. **Symbols**, **Greek**, **Cyrillic**, **Music**, **Tiles**,
-  **Alchemy**, **FullWidth**, **MoreSymbols** and **MoreLetters** are separate. The everyday Sans file went from 188 KB to 113 KB. Vietnamese and Central European letters stay
+  punctuation, the usual accents and a few signs such as → and ✓. **Symbols**, **Greek**, **Cyrillic**, **Music**, **Tiles**, **Chess**,
+  **Computers**, **Counting**, **Alchemy**, **FullWidth**, **MoreSymbols** and **MoreLetters** are separate. The everyday Sans file went from 188 KB to 113 KB. Vietnamese and Central European letters stay
   in the everyday file, because a browser can't adjust the space between letters from two files (T and ế). For the same
   reason Greek and Cyrillic letters no longer tuck in next to a full stop or comma on web pages. Every file with letters has the usual
   accents, because a browser draws a letter and its accent from one file. The installable fonts hold everything in one file.
