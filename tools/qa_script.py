@@ -268,10 +268,10 @@ def distance(a, b):
 
 
 def ocr(cfg, face, words, px, zoom):
-    """Misread letters per 1,000, and what they were read as. zoom: how much the page is enlarged before reading (below 0: one line only)."""
+    """Misread letters per 1,000, and what they were read as. zoom: how much the page is enlarged before reading (below 0: one line only). cfg "leading": line height for every font, for scripts with deep stacks."""
     alone, zoom = zoom < 0, abs(zoom)
     lines = [" ".join(words[i:i + 7]) for i in range(0, len(words), 7)]
-    W, lh = int(max(face.shape(l)[1] for l in lines) * px / face.upem + px * 4), int(px * 1.8)
+    W, lh = int(max(face.shape(l)[1] for l in lines) * px / face.upem + px * 4), int(px * cfg.get("leading", 1.8))
     s = skia.Surface(W, lh * len(lines) + lh); c = s.getCanvas(); c.clear(skia.ColorWHITE)
     for i, l in enumerate(lines):
         face.draw(c, l, W - px * 2, lh * (i + 1), px)
@@ -511,7 +511,7 @@ def real_text(cfg, path, n, script=None):
         for t in words[part::4]:
             run, _ = f.shape(t); cl = [c for _, c, _, _ in run]
             meets = cfg.get("touch") and re.search(cfg["touch"], t)
-            note = lambda k: k in ("letters touch", "mark touches letter") and meets or (bad.update([k]), ex.setdefault(k, []).append((t, w, o)))
+            note = lambda k: k in ("letters touch", "mark touches letter", *cfg.get("joins", ())) and meets or (bad.update([k]), ex.setdefault(k, []).append((t, w, o)))
             if any(g == 0 for g, *_ in run):
                 note("missing glyph")
             if cl != sorted(cl, reverse=rtl):
@@ -525,8 +525,9 @@ def real_text(cfg, path, n, script=None):
             if cfg.get("midline"):                         # Ogham: the line runs through the letters on purpose. Look at the strokes above and below it
                 q = bs.params(w, o); y = q.W / 2 + (cfg["midline"] - 0.06) / 0.88 * (q.cap - q.W); h = 0.62 * q.W; band = skia.Path().addRect(skia.Rect.MakeLTRB(-9e3, y - h, 9e3, y + h))
                 ink = [(m, simple(skia.Op(p, band, skia.kDifference_PathOp) or skia.Path()), g) for m, p, g in ink]
-            solid = [i for i, x in enumerate(ink) if not x[0]]; joins = {(i, j) for i, j in zip(solid, solid[1:]) if f.names[ink[j][2]].endswith(JOINED + (".low",)) or cfg.get("ltr") and f.names[ink[i][2]].endswith(JOINED) or f.names[ink[i][2]].endswith((".half", "eyelash"))}      # these two are one stroke
-            if t in near and not joins:                           # two letters: their ink must stay clearly apart
+            solid = [i for i, x in enumerate(ink) if not x[0]]; joins = {(i, j) for i, j in zip(solid, solid[1:]) if f.names[ink[j][2]].endswith(JOINED + (".low",)) or cfg.get("ltr") and f.names[ink[i][2]].endswith(JOINED) or f.names[ink[i][2]].endswith((".half", "eyelash")) or "joins" in cfg and cfg["joins"](f.names[ink[i][2]], f.names[ink[j][2]])}      # these two are one stroke
+            joins |= {(i, k) for i, j, k in zip(solid, solid[1:], solid[2:]) if f.names[ink[j][2]] == "conn" and {(i, j), (j, k)} <= joins}      # a plain piece of line between two joined letters
+            if t in near and not joins and len(ink) > 1:                           # two letters: their ink must stay clearly apart
                 gap = min_gap(ink[0][1], ink[1][1])
                 if gap < (30 if cfg.get("hanging") else 45):
                     note("letters closer than 45 units")

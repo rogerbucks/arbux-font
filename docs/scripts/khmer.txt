@@ -1,0 +1,158 @@
+KHMER: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 4 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Khmer letters stand on the line under a flag, a bar or a peaked top, and what is at the top and at the foot tells them apart. Vowel signs stand above, below, before, after or round the letter. A second consonant stands small below the first, or below and up its right side.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1780 | ក | letter | none | normal | no | 2 | ka: a bar over an arch
+U+1781 | ខ | letter | middle/top left? | normal | no | 1 | kha: a curl and a curve that sweeps back over an open bowl
+U+1782 | គ | letter | none | normal | no | 2 | ko: a bar over an arch, with a hook inside at the left foot
+U+1783 | ឃ | letter | top left? | normal | no | 1 | kho: two bowls side by side, the second and third stems with a flag
+U+1784 | ង | letter | top middle/right?, middle left? | normal/tall | no | 1 | ngo: a tall stem that curves to a dot, over a frame whose foot is a peak
+U+1785 | ច | letter | middle/top right | normal | no | 1 | ca: a roof, and a bowl whose right side ends in a small ring
+U+1786 | ឆ | letter | middle/top middle/right, bottom left? | normal | no | 1 | cha: a roof, a stem, and a wave at the foot that rises to a small ring
+U+1787 | ជ | letter | none | normal/tall | no | 1 | co: a roof turned up at the right, over a frame whose foot is a peak
+U+1788 | ឈ | letter | bottom left | normal | no | 1 | cho: an arch with a ring at its left foot, then two bowls with flags
+U+1789 | ញ | letter | bottom left | normal | yes | 2 | nyo: an arch with a peaked top and a ring at its left foot, a second arch, and a wavy tail below that is dropped when a letter stands there
+U+178A | ដ | letter | top left? | normal/tall | no | 2 | da: a bar turned up at both ends, over a frame whose foot is a peak
+U+178B | ឋ | letter | top left? | normal/tall | no | 1 | ttha: a bowl whose right stem ends in a flag that turns up
+U+178C | ឌ | letter | middle/top left? | normal | yes/no | 1 | do: a curve with a peaked top that sweeps back, and a stem at the right foot
+U+178D | ឍ | letter | bottom left, bottom left/middle? | normal | no | 1 | ttho: an arch with a peaked top and a ring at its foot, then a bowl with a flag
+U+178E | ណ | letter | bottom left | normal | no | 1 | nno: two arches joined at the foot by a peak, with a ring at the left foot
+U+178F | ត | letter | bottom left/middle | normal | no | 2 | ta: a bar over an arch with a ring at its left foot
+U+1790 | ថ | letter | middle/top right | normal/tall | no | 1 | tha: the letter ca with its roof turned up at the right
+U+1791 | ទ | letter | middle/top middle/right?, middle right? | normal | no | 1 | to: a curve that ends in a dot at the right, over an open bowl
+U+1792 | ធ | letter | middle/top right | normal | no | 1 | tho: a roof over a frame whose foot is a peak and whose right side ends in a small ring
+U+1793 | ន | letter | middle/top middle/right? | normal | no | 1 | no: a curve like an S whose foot rolls back in a wave to a short stem at the left
+U+1794 | ប | letter | none | normal | no | 1 | ba: a bowl with a flag on both stems
+U+1795 | ផ | letter | middle/top right | normal/tall | no | 1 | pha: the letter tho with its roof turned up at the right
+U+1796 | ព | letter | bottom left/middle | normal | no | 1 | po: an arch with a peaked top and a ring at its left foot
+U+1797 | ភ | letter | bottom left? | normal | no | 2 | pho: a bar over an arch whose left foot curls out
+U+1798 | ម | letter | bottom/middle middle | normal | no | 1 | mo: the letter ba with a bar across
+U+1799 | យ | letter | top left? | normal | no | 1 | yo: two bowls side by side
+U+179A | រ | letter | bottom left/middle | normal | no | 1 | ro: a stem with a flag and a ring at its left foot
+U+179B | ល | letter | bottom left | normal | no | 1 | lo: an arch with a ring at its left foot, then a bowl with a flag
+U+179C | វ | letter | bottom left/middle | normal/tall | no | 1 | vo: the letter ro with its flag turned up
+U+179D | ឝ | letter | none | normal | no | 2 | sha: the letter ko with a short bar across its right stem
+U+179E | ឞ | letter | none | normal | no | 1 | sso: the letter ba with a short bar across its right stem
+U+179F | ស | letter | bottom left | normal | no | 1 | sa: a bar over an arch with a ring at its left foot, then a bowl with a flag
+U+17A0 | ហ | letter | none | normal | no | 1 | ha: a bowl with a flag that rises into an arch
+U+17A1 | ឡ | letter | middle/top left/middle?, bottom/middle middle? | normal | yes | 2 | la: the letter to, and a stem with a flag that runs below the line into a peak
+U+17A2 | អ | letter | bottom left?, bottom right? | normal | no | 1 | qa: two stems with flags and feet, joined by a bar
+U+17A3 | ឣ | letter | bottom left?, bottom middle/right? | normal | no | 1 | the old vowel aq: like the letter qa
+U+17A4 | ឤ | letter | bottom left?, bottom middle? | normal | no | 1 | the old vowel aa: the letter qa joined to the sign aa
+U+17A5 | ឥ | letter | bottom left/middle | normal/tall | no | 2 | the vowel i: the letter ta with a roof turned up at the right
+U+17A6 | ឦ | letter | bottom left, under left? | tall | yes | 2 | the vowel ii: an arch with a ring at its left foot, and a long stroke that runs round it from above to below
+U+17A7 | ឧ | letter | middle/top left? | normal | yes/no | 1 | the vowel u: like the letter kha with a stem at the right foot
+U+17A8 | ឨ | letter | middle/top left/middle? | tall | yes/no | 2 | the vowel uk: the vowel u with a bar above
+U+17A9 | ឩ | letter | middle/top left? | normal | yes/no | 2 | the vowel uu: the vowel u with a second short stem
+U+17AA | ឪ | letter | middle/top left/middle? | tall | yes/no | 2 | the vowel uuv: the vowel u under a roof turned up at the right
+U+17AB | ឫ | letter | none | normal | yes | 2 | the vowel ry: the letter ba with a hook below
+U+17AC | ឬ | letter | none | normal | yes | 2 | the vowel ryy: the vowel ry whose hook has a tail to the right
+U+17AD | ឭ | letter | bottom left/middle | normal | yes | 2 | the vowel ly: the letter po with a hook below
+U+17AE | ឮ | letter | bottom left | normal | yes | 2 | the vowel lyy: the vowel ly whose hook has a tail to the right
+U+17AF | ឯ | letter | middle left? | normal/tall | no | 1 | the vowel e: a tall stem that bends into a frame whose foot is a peak
+U+17B0 | ឰ | letter | bottom left/middle, under middle/right?, under left/middle | normal | yes | 1 | the vowel ai: the letter po on a small double loop below the line
+U+17B1 | ឱ | letter | middle/top left/middle? | tall | yes/no | 2 | the vowel oo: the vowel u under a roof turned down at the right
+U+17B2 | ឲ | letter | none | normal | no | 1 | the second vowel oo: a round bowl open at the right, with an angle inside
+U+17B3 | ឳ | letter | middle/top left/middle? | tall | yes/no | 2 | the vowel au: the vowel oo with a small hook on its roof
+U+17B6 | ា | letter | none | normal | no | 1 | the vowel sign aa: a stem after the letter, with an arm to the left at its top
+U+17B7 | ◌ិ | above | 1 | small | no | 1 | the vowel sign i: a flat arch on a bar, above
+U+17B8 | ◌ី | above | 1 | small | no | 1 | the vowel sign ii: the sign i with a stem up at its right
+U+17B9 | ◌ឹ | above | 2 | small | no | 1 | the vowel sign y: the sign i with a small ring at its right
+U+17BA | ◌ឺ | above | 1 | small | no | 1 | the vowel sign yy: the sign i with two stems up
+U+17BB | ◌ុ | below | 0 | small | yes | 1 | the vowel sign u: a short stem below with an arm to the left
+U+17BC | ◌ូ | below | 0 | small | yes | 1 | the vowel sign uu: a small cup below
+U+17BD | ◌ួ | below | 0 | small | yes | 1 | the vowel sign ua: a small frame below whose foot is a peak
+U+17BE | ◌ើ | above | 2 | small | no | 1/14 | the vowel sign oe: the sign e before the letter and the sign ii above it
+U+17BF | ឿ | letter | over middle/right, bottom left? | tall | yes | 1/14 | the vowel sign ya: the sign e before the letter, and a long stroke that runs round its right side from two stems above to a hook below
+U+17C0 | ៀ | letter | bottom left? | tall | yes | 1/14 | the vowel sign ie: the sign e before the letter, and a long stroke that runs round its right side from one stem above to a hook below
+U+17C1 | េ | letter | bottom middle/right? | normal | no | 1 | the vowel sign e: before the letter, a stem with a flag and a foot
+U+17C2 | ែ | letter | bottom middle/right? | tall | no | 2 | the vowel sign ae: the sign e with a curl above
+U+17C3 | ៃ | letter | bottom middle/right? | tall | no | 2 | the vowel sign ai: the sign e with a small ring on a stem above
+U+17C4 | ោ | letter | bottom left? | normal | no | 1/14 | the vowel sign oo: the sign e before the letter and the sign aa after it
+U+17C5 | ៅ | letter | bottom left? | tall | no | 1/14/15 | the vowel sign au: the sign e before the letter, and after it the sign aa with a hook above
+U+17C6 | ◌ំ | above | 1 | small | no | 1 | the nikahit: a small ring above
+U+17C7 | ះ | letter | top middle, bottom middle | normal | no | 2 | the reahmuk: two small rings after the letter, one over the other
+U+17C8 | ៈ | letter | none | normal | no | 2 | the yuukaleapintu: two dots after the letter, one over the other
+U+17C9 | ◌៉ | above | 0 | small | no | 2 | the muusikatoan: two short strokes above
+U+17CA | ◌៊ | above | 0 | small | no | 1 | the triisap: a bar above that dips in the middle
+U+17CB | ◌់ | above | 0 | small | no | 1 | the bantoc: a short stroke above
+U+17CC | ◌៌ | above | 0 | small | no | 1 | the robat: a low arch above with a stroke up to the right
+U+17CD | ◌៍ | above | 0 | small | no | 1 | the toandakhiat: a hook above whose end rises to the right
+U+17CE | ◌៎ | above | 0 | small | no | 1 | the kakabat: a small cross above
+U+17CF | ◌៏ | above | 0 | small | no | 1 | the ahsda: a small arch above with a peaked foot and a stroke up at the right
+U+17D0 | ◌័ | above | 0 | small | no | 1 | the samyok sannya: a curl above whose end rises to the right
+U+17D1 | ◌៑ | above | 0 | small | no | 1 | the viriam: a bar above
+U+17D2 | ◌្ | below | 0 | small | yes | 1 | the coeng, the sign that puts the next letter below: a small cross, seen only where it can't do so
+U+17D3 | ◌៓ | above | 1 | small | no | 1 | the bathamasat: a flat ring above
+U+17D4 | ។ | letter | none | normal | no | 1 | the khan, the full stop: a stem with a curl to the left at its top
+U+17D5 | ៕ | letter | none | normal | no | 2 | the bariyoosan, the end of a text: the full stop and a second stem
+U+17D6 | ៖ | letter | top middle, bottom middle | normal | no | 3 | the camnuc pii kuuh, a colon: a bar between two small rings
+U+17D7 | ៗ | letter | none | normal | yes/no | 1 | the lek too, the sign for a repeated word: like a small m on a long stem that hooks to the left below the line
+U+17D8 | ៘ | letter | bottom left/middle | normal | no | 3 | the beyyal, and so on: the letter lo between two full stops
+U+17D9 | ៙ | letter | middle middle, middle middle | normal | no | 2 | the phnaek muan, the start of a text: a ring inside a ring
+U+17DA | ៚ | letter | middle/top left/middle?, middle/top middle?, middle/top middle/right?, bottom/middle right?, bottom/middle middle/right?, bottom/middle middle? | normal | no | 1/3 | the koomuut, the end of a text: a curl whose tail runs up and down to the right in falling waves
+U+17DB | ៛ | letter | bottom left/middle | normal | no | 1 | the riel sign: the letter ro with a bar across
+U+17DC | ៜ | letter | none | normal/tall | no | 1 | the avakrahasanya, for a dropped vowel: a tall S with a curl at its foot
+U+17DD | ◌៝ | above | 0 | small | no | 1 | the atthacan: a low arch above
+U+17E0 | ០ | letter | middle middle | normal | no | 1 | the digit zero: a ring
+U+17E1 | ១ | letter | none | normal | no | 1 | the digit one: a curl that starts inside and runs round to the lower left
+U+17E2 | ២ | letter | middle middle? | normal/tall | no | 1 | the digit two: a tall stem and a bowl whose right side ends in a small peaked top
+U+17E3 | ៣ | letter | bottom left? | normal | no | 1 | the digit three: two arches, with a foot at the left
+U+17E4 | ៤ | letter | middle right? | normal/tall | no | 1 | the digit four: a tall stem that turns along the line and back up to a short arm
+U+17E5 | ៥ | letter | top left/middle?, bottom/middle right? | normal/tall | no | 1 | the digit five: a dot, an arm that turns up, and below it a bowl like the digit four
+U+17E6 | ៦ | letter | none | normal/tall | no | 1 | the digit six: a short stem at the upper left, and a curve that runs round to the inside
+U+17E7 | ៧ | letter | bottom left? | normal/tall | no | 1 | the digit seven: an arch with a peaked top that turns up at the right into a tall stem
+U+17E8 | ៨ | letter | bottom/middle middle/right? | normal/tall | no | 1 | the digit eight: an arch turned up at the right, on a frame whose foot is a peak
+U+17E9 | ៩ | letter | bottom right? | normal/tall | no | 1 | the digit nine: two curves open at the right, one over the other, with a stem up at the right
+U+17F0 | ៰ | letter | bottom/middle middle | normal | no | 1 | the lek attak zero: a small ring
+U+17F1 | ៱ | letter | none | normal | no | 1 | the lek attak one: a small peak
+U+17F2 | ៲ | letter | none | normal | no | 1 | the lek attak two: a short stem
+U+17F3 | ៳ | letter | none | normal | no | 1 | the lek attak three: two small peaks
+U+17F4 | ៴ | letter | none | normal | no | 1 | the lek attak four: a small V
+U+17F5 | ៵ | letter | bottom middle | normal | no | 1 | the lek attak five: a small loop with two arms up
+U+17F6 | ៶ | letter | none | normal | no | 1 | the lek attak six: a short stroke that falls to the right
+U+17F7 | ៷ | letter | none | normal | no | 1 | the lek attak seven: a small N
+U+17F8 | ៸ | letter | none | normal | no | 1 | the lek attak eight: a short stroke that rises to the right
+U+17F9 | ៹ | letter | none | normal | yes | 1 | the lek attak nine: a small angle whose foot curls round below the line
+U+19E0 | ᧠ | letter | top/over middle, under middle/right? | tall | yes | 2 | the lunar date waxing zero: the digit zero over the digit eight
+U+19E1 | ᧡ | letter | none | tall | yes | 2 | the lunar date waxing 1: the number 1 over a sign like a full stop
+U+19E2 | ᧢ | letter | top/over middle? | tall | yes | 2 | the lunar date waxing 2: the number 2 over a sign like a full stop
+U+19E3 | ᧣ | letter | middle/top left? | tall | yes | 2 | the lunar date waxing 3: the number 3 over a sign like a full stop
+U+19E4 | ᧤ | letter | top/over right? | tall | yes | 2 | the lunar date waxing 4: the number 4 over a sign like a full stop
+U+19E5 | ᧥ | letter | over left/middle?, top/over right? | tall | yes | 2 | the lunar date waxing 5: the number 5 over a sign like a full stop
+U+19E6 | ᧦ | letter | none | tall | yes | 2 | the lunar date waxing 6: the number 6 over a sign like a full stop
+U+19E7 | ᧧ | letter | middle/top left? | tall | yes | 2 | the lunar date waxing 7: the number 7 over a sign like a full stop
+U+19E8 | ᧨ | letter | top/over middle/right? | tall | yes | 2 | the lunar date waxing 8: the number 8 over a sign like a full stop
+U+19E9 | ᧩ | letter | middle/top right? | tall | yes | 2 | the lunar date waxing 9: the number 9 over a sign like a full stop
+U+19EA | ᧪ | letter | over right | tall | yes | 3 | the lunar date waxing 10: the number 10 over a sign like a full stop
+U+19EB | ᧫ | letter | none | tall | yes | 3 | the lunar date waxing 11: the number 11 over a sign like a full stop
+U+19EC | ᧬ | letter | top/over right? | tall | yes | 3 | the lunar date waxing 12: the number 12 over a sign like a full stop
+U+19ED | ᧭ | letter | middle/top middle/right? | tall | yes | 3 | the lunar date waxing 13: the number 13 over a sign like a full stop
+U+19EE | ᧮ | letter | top/over right? | tall | yes | 3 | the lunar date waxing 14: the number 14 over a sign like a full stop
+U+19EF | ᧯ | letter | over middle/right?, top/over right? | tall | yes | 3 | the lunar date waxing 15: the number 15 over a sign like a full stop
+U+19F0 | ᧰ | letter | top/over middle/right?, under middle/right? | tall | yes | 2 | the lunar date waning zero: the digit eight over the digit eight
+U+19F1 | ᧱ | letter | none | tall | yes | 2 | the lunar date waning 1: the number 1 under a sign like a full stop
+U+19F2 | ᧲ | letter | under middle? | tall | yes | 2 | the lunar date waning 2: the number 2 under a sign like a full stop
+U+19F3 | ᧳ | letter | under left? | tall | yes | 2 | the lunar date waning 3: the number 3 under a sign like a full stop
+U+19F4 | ᧴ | letter | under right? | tall | yes | 2 | the lunar date waning 4: the number 4 under a sign like a full stop
+U+19F5 | ᧵ | letter | bottom left/middle?, under right? | tall | yes | 2 | the lunar date waning 5: the number 5 under a sign like a full stop
+U+19F6 | ᧶ | letter | none | tall | yes | 2 | the lunar date waning 6: the number 6 under a sign like a full stop
+U+19F7 | ᧷ | letter | under left? | tall | yes | 2 | the lunar date waning 7: the number 7 under a sign like a full stop
+U+19F8 | ᧸ | letter | under middle/right? | tall | yes | 2 | the lunar date waning 8: the number 8 under a sign like a full stop
+U+19F9 | ᧹ | letter | under right? | tall | yes | 2 | the lunar date waning 9: the number 9 under a sign like a full stop
+U+19FA | ᧺ | letter | bottom/under right | tall | yes | 3 | the lunar date waning 10: the number 10 under a sign like a full stop
+U+19FB | ᧻ | letter | none | tall | yes | 3 | the lunar date waning 11: the number 11 under a sign like a full stop
+U+19FC | ᧼ | letter | under right? | tall | yes | 3 | the lunar date waning 12: the number 12 under a sign like a full stop
+U+19FD | ᧽ | letter | under middle/right? | tall | yes | 3 | the lunar date waning 13: the number 13 under a sign like a full stop
+U+19FE | ᧾ | letter | under right? | tall | yes | 3 | the lunar date waning 14: the number 14 under a sign like a full stop
+U+19FF | ᧿ | letter | bottom middle/right?, under right? | tall | yes | 3 | the lunar date waning 15: the number 15 under a sign like a full stop
+U+25CC | ◌ | letter | none | normal | no | 12/13/16 | the dotted circle that holds a sign with no letter
