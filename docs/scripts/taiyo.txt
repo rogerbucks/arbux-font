@@ -1,0 +1,68 @@
+TAIYO: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Tai Yo letters are wavy strokes with hooks and loops, as tall as capitals; many rise a little over them or go a little below the line. People write the script from top to bottom; here it runs from left to right.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1E6C0 | 𞛀 | letter | none | normal | yes | 1 | a tall wavy stroke with a branch to the right
+U+1E6C1 | 𞛁 | letter | none | tall | yes/no | 1 | three bows, one above the other, smaller to the foot
+U+1E6C2 | 𞛂 | letter | none | normal | yes | 1 | an arch and a cup in one wave
+U+1E6C3 | 𞛃 | letter | none | normal | yes | 1 | an arch and a cup in one wave, with a hook at the left foot
+U+1E6C4 | 𞛄 | letter | none | normal | no | 1 | a low, wide m
+U+1E6C5 | 𞛅 | letter | none | normal | yes | 1 | a wavy stem with a wide arch to the right
+U+1E6C6 | 𞛆 | letter | none | normal | yes | 1 | a bar that turns down to a point, then a small arch to the left
+U+1E6C7 | 𞛇 | letter | none | tall | yes | 1 | a wide arch crossed by a stem
+U+1E6C8 | 𞛈 | letter | middle/top right, bottom middle/right | normal | yes | 1 | a wavy stem joined over the top to a shape like B
+U+1E6C9 | 𞛉 | letter | bottom right | tall | yes | 1 | a tall hook with a loop at its foot, joined to a small arch at the left
+U+1E6CA | 𞛊 | letter | top/over left, bottom right | tall | yes | 1 | a falling stroke with a loop at the top left and one at the lower right
+U+1E6CB | 𞛋 | letter | bottom middle/right | tall | yes/no | 1 | like the digit 6
+U+1E6CC | 𞛌 | letter | bottom/middle middle/right | normal | yes/no | 1 | a wide arch whose right end curls in as a tall ring
+U+1E6CD | 𞛍 | letter | none | tall | yes | 1 | a tall shape like the digit 3 that runs on to a small arch at the left
+U+1E6CE | 𞛎 | letter | none | normal | yes | 1 | a stem with a wide cup from its top to the right
+U+1E6CF | 𞛏 | letter | bottom right | tall | yes | 1 | a tall wavy stroke with a loop at its foot, joined to a small arch at the left
+U+1E6D0 | 𞛐 | letter | none | tall | yes | 1 | a hook that swings over to the right, turns down to a point and back to a small arch
+U+1E6D1 | 𞛑 | letter | bottom right | tall | yes | 1 | a falling stroke with a loop at its foot, joined to a small arch at the left
+U+1E6D2 | 𞛒 | letter | none | normal | yes | 1 | a wave that falls at the left to a small arch
+U+1E6D3 | 𞛓 | letter | middle/top left/middle | tall | yes/no | 1 | a bow to the right that loops in its middle
+U+1E6D4 | 𞛔 | letter | top left/middle, middle left/middle | tall | yes | 1 | a bow to the right that loops twice
+U+1E6D5 | 𞛕 | letter | top left, middle/top middle, bottom left | tall | yes | 1 | two crossing strokes with a loop at each left end, and a stem through them
+U+1E6D6 | 𞛖 | letter | none | tall | yes | 1 | a hook joined to a shape like the digit 3, then a small arch at the left
+U+1E6D7 | 𞛗 | letter | none | tall | yes | 1 | a tall wavy stroke with a hook at each end
+U+1E6D8 | 𞛘 | letter | none | normal | yes | 1 | a cup, an arch and a small cup in one wave
+U+1E6D9 | 𞛙 | letter | none | normal | yes | 1 | an arch with a hook at each foot
+U+1E6DA | 𞛚 | letter | middle/top left/middle | normal | yes | 1 | a tall loop joined at the foot to a hook at the right
+U+1E6DB | 𞛛 | letter | none | normal | yes | 1 | a wavy stem, an arch and a cup in one stroke
+U+1E6DC | 𞛜 | letter | none | tall | yes | 1 | a tall bow that opens to the left
+U+1E6DD | 𞛝 | letter | none | tall | yes | 1 | a tall wavy stroke with a branch to the right that ends in a small cup
+U+1E6DE | 𞛞 | letter | none | tall | yes | 1 | two bows, one above the other, over an arch with hooked feet
+U+1E6E0 | 𞛠 | letter | none | normal | yes | 1 | a wide arch
+U+1E6E1 | 𞛡 | letter | bottom/middle middle/right | tall | yes | 1 | a falling stroke with a loop at the right, over a small hook
+U+1E6E2 | 𞛢 | letter | none | tall | no | 1 | a tall bow that rises over the letters
+U+1E6E3 | ◌𞛣 | above | 0 | small | no | 1 | a tall bow above
+U+1E6E4 | 𞛤 | letter | none | tall | yes | 1 | a tall shape like the digit 3
+U+1E6E5 | 𞛥 | letter | none | normal | yes/no | 2 | two bows side by side
+U+1E6E6 | ◌𞛦 | above | 0 | small | no | 1 | a slightly bent bar above
+U+1E6E7 | 𞛧 | letter | none | tall | no | 1 | a tall stroke with three waves
+U+1E6E8 | 𞛨 | letter | none | normal | yes | 1 | a wide cup
+U+1E6E9 | 𞛩 | letter | none | normal | yes/no | 1 | a cross with bent arms
+U+1E6EA | 𞛪 | letter | none | tall | no | 1 | a falling stroke with a hook to the left at its foot
+U+1E6EB | 𞛫 | letter | none | tall | yes | 1 | a tall hook over an arch with hooked feet
+U+1E6EC | 𞛬 | letter | bottom/middle middle | normal | yes | 1 | a tall leaning ring with a small hook inside its top
+U+1E6ED | 𞛭 | letter | none | normal | yes/no | 1 | a cup and an arch in one wave
+U+1E6EE | ◌𞛮 | above | 0 | small | no | 1 | a small cross above
+U+1E6EF | ◌𞛯 | above | 0 | small | no | 1 | two small bows above, one over the other
+U+1E6F0 | 𞛰 | letter | middle/top middle/right, bottom middle/right | tall | yes | 1 | a tall wavy stroke with two loops at the right and a small arch at the left
+U+1E6F1 | 𞛱 | letter | bottom middle | normal/tall | yes/no | 1 | a wave whose foot loops round to the right
+U+1E6F2 | 𞛲 | letter | none | tall | yes/no | 1 | two wavy stems with a bar across them
+U+1E6F3 | 𞛳 | letter | top left, bottom/middle left/middle, bottom/middle middle | tall | yes | 1 | an arch whose left side curls in as a loop, with a stem through it
+U+1E6F4 | 𞛴 | letter | middle middle/right | tall | yes | 1 | a hook that swings over to the right and turns back to a small arch, with a stem through it
+U+1E6F5 | ◌𞛵 | above | 0 | small | no | 1 | a wide arch above
+U+1E6FE | 𞛾 | letter | middle/top middle, middle/top middle | tall | no | 2 | a tall ring inside a bigger ring
+U+1E6FF | 𞛿 | letter | bottom middle/right | tall | yes/no | 1 | a wavy stem joined over the top to a loop that crosses itself

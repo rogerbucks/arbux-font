@@ -1,0 +1,83 @@
+VITHKUQI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Vithkuqi has capitals and small letters. Letters stand on the line; some rise higher and some have a tail below the line.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10570 | 𐕰 | letter | middle/top middle | normal | no | 1 | a tall bowl whose right side loops over and crosses down into a small hook
+U+10571 | 𐕱 | letter | bottom/middle left | normal | yes | 1 | like Latin h with a loop at the lower left and a long tail below the line
+U+10572 | 𐕲 | letter | middle middle | normal | no | 1 | a tall curve open at the right with a ring inside
+U+10573 | 𐕳 | letter | none | normal | yes | 1 | like the digit 2 with a tail below the line
+U+10574 | 𐕴 | letter | bottom/middle middle | normal | no | 1 | a wide bowl with a loop inside, ending in a hook above
+U+10575 | 𐕵 | letter | none | normal | no | 1 | like Latin t whose foot runs into a small loop
+U+10576 | 𐕶 | letter | none | normal | no | 1 | like Latin L whose foot runs into a small loop
+U+10577 | 𐕷 | letter | bottom/middle left/middle | normal | no | 1 | a tall loop that crosses over into an arch
+U+10578 | 𐕸 | letter | middle/top middle/right | normal | no | 1 | like a handwritten capital e, with a small wave at the left
+U+10579 | 𐕹 | letter | middle/top middle | normal | no | 1 | like Latin u whose right side loops over into a second stem
+U+1057A | 𐕺 | letter | middle/top left/middle | normal | no | 1 | a loop over a wide hook with a wave along the line
+U+1057C | 𐕼 | letter | middle/top middle/right | normal | no | 1 | a tall loop on two legs, like a ribbon
+U+1057D | 𐕽 | letter | none | normal | yes | 1 | a letter like q joined to a letter like C
+U+1057E | 𐕾 | letter | none | normal | no | 1 | a pointed top over a bowl that opens to the left
+U+1057F | 𐕿 | letter | none | tall | no | 2 | a pointed top over a bowl that opens to the left, with a small s above
+U+10580 | 𐖀 | letter | bottom/middle left | normal | yes | 1 | like Latin h with a bar, a loop at the lower left and a long tail below the line
+U+10581 | 𐖁 | letter | bottom/middle middle/right | normal | no | 1 | like Latin C with a curl at the top and a loop at the foot
+U+10582 | 𐖂 | letter | top right | normal | no | 1 | like Latin V with a wave along the top that ends in a small loop
+U+10583 | 𐖃 | letter | none | normal | no | 1 | like Latin V with a hook at the upper right
+U+10584 | 𐖄 | letter | middle/top left | normal | no | 1 | a big bowl that opens to the left, with a small loop and a hook at the top
+U+10585 | 𐖅 | letter | middle/top middle | normal | yes | 1 | a tall loop like a handwritten l with a tail below the line
+U+10586 | 𐖆 | letter | bottom/middle left/middle | normal | yes | 1 | a tall loop that crosses over into an arch with a tail below the line
+U+10587 | 𐖇 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | like Latin O with a loop inside its top that runs out to the right
+U+10588 | 𐖈 | letter | middle middle, bottom left/middle | normal | no | 1 | like the digit 3 with a loop at its waist and another at its foot
+U+10589 | 𐖉 | letter | bottom/middle middle/right | normal | no | 2 | like Latin C with a curl at the top and a loop at the foot, with a slanting stroke at the upper right
+U+1058A | 𐖊 | letter | none | normal | no | 1 | like Latin U whose right side curls inward, with a taller stem at the left
+U+1058C | 𐖌 | letter | none | normal | no | 1 | like Latin U whose right side curls inward
+U+1058D | 𐖍 | letter | none | normal | no | 2 | like Latin U whose right side curls inward, with a bar above
+U+1058E | 𐖎 | letter | bottom/middle middle | normal | yes | 1 | a long stem with a wave at the upper left, a loop at the left and a hook at the right
+U+1058F | 𐖏 | letter | middle/top middle/right | normal | no | 1 | a tall loop like a handwritten l
+U+10590 | 𐖐 | letter | none | normal | no | 1 | like Latin V with a small hook at the upper right
+U+10591 | 𐖑 | letter | under right | normal | yes | 1 | like Latin U with a long right stem that loops back under the letter
+U+10592 | 𐖒 | letter | bottom/under left/middle | normal | yes | 1 | like the digit 8 with an open top and a hook at the right, going below the line
+U+10594 | 𐖔 | letter | none | normal/tall | no | 2 | like Latin V with a small hook at the upper right and a breve above
+U+10595 | 𐖕 | letter | none | normal | no | 1 | two tall curves hooked into each other
+U+10597 | 𐖗 | letter | middle middle | normal | no | 1 | a small bowl whose right side loops over and crosses down into a small hook
+U+10598 | 𐖘 | letter | bottom/middle left | normal | no | 1 | like Latin h with a loop at the lower left
+U+10599 | 𐖙 | letter | middle middle | normal | no | 1 | a tall curve open at the right with a ring inside
+U+1059A | 𐖚 | letter | none | normal | yes | 1 | like a small digit 2 with a tail below the line
+U+1059B | 𐖛 | letter | bottom/middle middle | normal | no | 1 | a wide bowl with a loop inside, ending in a hook above
+U+1059C | 𐖜 | letter | none | normal | no | 1 | like Latin t whose foot runs into a small loop
+U+1059D | 𐖝 | letter | none | normal | no | 1 | a tall stem whose foot runs into a small loop
+U+1059E | 𐖞 | letter | bottom/middle left/middle | normal | no | 1 | a small loop that crosses over into an arch
+U+1059F | 𐖟 | letter | middle middle/right | normal | no | 1 | like a small handwritten e, with a small wave at the left
+U+105A0 | 𐖠 | letter | bottom/middle middle | normal | no | 1 | a wave from the left that loops over into a stem at the right
+U+105A1 | 𐖡 | letter | middle/top left/middle | normal | no | 1 | a loop over a wide hook with a wave along the line
+U+105A3 | 𐖣 | letter | middle/top middle | normal | no | 1 | a tall loop on two legs, like a ribbon
+U+105A4 | 𐖤 | letter | none | normal | yes | 1 | a letter like q joined to a letter like c
+U+105A5 | 𐖥 | letter | none | normal | no | 2 | like Latin i with a slanting stroke at the left
+U+105A6 | 𐖦 | letter | none | tall | no | 3 | like Latin i with a slanting stroke at the left and a small s above the dot
+U+105A7 | 𐖧 | letter | bottom/middle left | normal | no | 1 | like Latin h with a bar and a loop at the lower left
+U+105A8 | 𐖨 | letter | bottom middle/right | normal | no | 1 | like Latin c with a curl at the top and a loop at the foot
+U+105A9 | 𐖩 | letter | top right | normal | no | 1 | like Latin v with a wave along the top that ends in a small loop
+U+105AA | 𐖪 | letter | none | normal | no | 1 | like Latin v with a hook at the upper right
+U+105AB | 𐖫 | letter | middle left | normal | no | 1 | a bowl that opens to the left, with a small loop and a hook at the top
+U+105AC | 𐖬 | letter | none | normal | yes | 1 | a short stem that steps to the right and goes below the line
+U+105AD | 𐖭 | letter | bottom/middle left/middle | normal | yes | 1 | a small loop that crosses over into an arch with a tail below the line
+U+105AE | 𐖮 | letter | bottom/middle middle | normal | no | 1 | like Latin o
+U+105AF | 𐖯 | letter | middle left/middle, bottom left/middle | normal | no | 1 | like the digit 3 with a loop at its waist and another at its foot
+U+105B0 | 𐖰 | letter | bottom middle/right | normal | no | 2 | like Latin c with a curl at the top and a loop at the foot, with a slanting stroke at the upper right
+U+105B1 | 𐖱 | letter | none | normal | no | 1 | like Latin u whose right side curls inward, with a taller stem at the left
+U+105B3 | 𐖳 | letter | none | normal | no | 1 | like Latin u whose right side curls inward
+U+105B4 | 𐖴 | letter | none | normal | no | 2 | like Latin u whose right side curls inward, with a bar above
+U+105B5 | 𐖵 | letter | bottom/middle left/middle | normal | yes | 1 | a long stem with a loop at the left and a hook at the right
+U+105B6 | 𐖶 | letter | middle/top middle/right | normal | no | 1 | a tall loop like a handwritten l
+U+105B7 | 𐖷 | letter | none | normal | no | 1 | like Latin v with a small hook at the upper right
+U+105B8 | 𐖸 | letter | under right | normal | yes | 1 | like Latin u with a long right stem that loops back under the letter
+U+105B9 | 𐖹 | letter | bottom/under left/middle | normal | yes | 1 | like the digit 8 with an open top and a hook at the right, going below the line
+U+105BB | 𐖻 | letter | none | normal | no | 2 | like Latin v with a small hook at the upper right and a breve above
+U+105BC | 𐖼 | letter | none | normal | no | 1 | two small curves hooked into each other

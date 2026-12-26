@@ -1,0 +1,57 @@
+OLONAL: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Ol Onal letters stand on the line and are as tall as capitals. Two marks are dots, one above and one below.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1E5D0 | 𞗐 | letter | top left/middle, bottom/middle left/middle | normal | no | 1 | a tall ring with a loop inside its top that runs up to a stem at the right
+U+1E5D1 | 𞗑 | letter | bottom/middle middle | normal/tall | no | 1 | a big bow that closes at the lower left, with a long slanting stroke inside that rises to the upper right
+U+1E5D2 | 𞗒 | letter | middle/top middle, bottom/middle left/middle | normal | no | 1 | a tall ring with a hook and a stem inside, and a slanting tick across its upper right
+U+1E5D3 | 𞗓 | letter | none | normal | no | 2 | a big bow with a hook at the left and two short leaning strokes inside
+U+1E5D4 | 𞗔 | letter | none | normal | no | 1 | a big bow with two small arches inside, like a letter m
+U+1E5D5 | 𞗕 | letter | none | normal | no | 1 | a hook at the top that turns back into a wide curve open at the right
+U+1E5D6 | 𞗖 | letter | top left/middle, bottom/middle left/middle | normal | no | 2 | a tall ring with a loop inside its top that runs up to a stem, and a second stem at the right
+U+1E5D7 | 𞗗 | letter | top middle | normal | no | 1 | a double bowl whose right side loops at the top and runs up to a stem
+U+1E5D8 | 𞗘 | letter | none | normal | no | 1 | like the at sign, with a square arch inside
+U+1E5D9 | 𞗙 | letter | none | normal | no | 1 | like the at sign, with a slanting stroke inside and a tick across its lower left
+U+1E5DA | 𞗚 | letter | none | normal | no | 1 | a wide curve open at the right with a stem at its upper right, and a bar with a short stem at the top left
+U+1E5DB | 𞗛 | letter | top middle, bottom/middle left/middle | normal | no | 1 | a tall ring with a loop across its top, and a step down at the right
+U+1E5DC | 𞗜 | letter | none | normal | no | 1 | a big bow with a hook and a short stem inside, and a slanting tick across its upper right
+U+1E5DD | 𞗝 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a tall ring with a letter V hanging in it
+U+1E5DE | 𞗞 | letter | none | normal | no | 1 | like the at sign, with a roof inside
+U+1E5DF | 𞗟 | letter | none | normal | no | 1 | a big curve open at the right whose foot turns up into a shape like the digit 3
+U+1E5E0 | 𞗠 | letter | none | normal | no | 1 | a double bowl with a wave at the left, whose right side swings over the top, with a tick across it
+U+1E5E1 | 𞗡 | letter | middle/top left/middle | normal | no | 1 | a loop at the top that runs up to a stem at the right, over a roof on the line
+U+1E5E2 | 𞗢 | letter | none | normal | no | 1 | a big bow open at the lower left, with a hook inside and a slanting tick across its upper right
+U+1E5E3 | 𞗣 | letter | none | normal | no | 1 | a double bowl whose left side runs up to a stem with a bar at the top
+U+1E5E4 | 𞗤 | letter | none | normal | no | 1 | a big bow whose foot turns up into a square step at the left
+U+1E5E5 | 𞗥 | letter | none | normal | no | 1 | a double bowl open at the top, with a flat bar in the middle
+U+1E5E6 | 𞗦 | letter | top middle | normal | no | 1 | a big bow with a loop at the top, whose foot turns up into a square step at the left
+U+1E5E7 | 𞗧 | letter | none | normal | no | 1 | a big curve open at the right with a letter V at its top
+U+1E5E8 | 𞗨 | letter | bottom middle/right | normal | yes | 1 | like the at sign, with a slanting stroke inside and a small loop at the foot
+U+1E5E9 | 𞗩 | letter | none | normal | no | 1 | a hook at the top that turns back into a wide curve open at the right, with a slanting tick across its upper right
+U+1E5EA | 𞗪 | letter | none | normal | no | 1 | a big bow with a shape like the digit 2 inside
+U+1E5EB | 𞗫 | letter | none | normal | no | 1 | a double bowl whose left side runs up into a hook, with a slanting tick across it
+U+1E5EC | 𞗬 | letter | bottom/middle left/middle | normal | no | 1 | a big bow that closes at the lower left, with a slanting stroke inside that rises to a stem at the right
+U+1E5ED | 𞗭 | letter | none | normal | no | 1 | a big bow whose foot turns up into a letter V inside
+U+1E5EE | ◌𞗮 | above | 0 | small | no | 1 | a dot above
+U+1E5EF | ◌𞗯 | below | 0 | small | yes | 1 | a dot below
+U+1E5F0 | 𞗰 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | like a small digit 8
+U+1E5F1 | 𞗱 | letter | middle middle | normal | no | 1 | like the digit 0
+U+1E5F2 | 𞗲 | letter | middle/top middle/right | normal | no | 1 | a stem whose foot turns up into a loop like a handwritten letter e
+U+1E5F3 | 𞗳 | letter | none | normal | no | 1 | like the digit 2
+U+1E5F4 | 𞗴 | letter | none | normal | no | 1 | like the digit 3 turned round, with a flat top
+U+1E5F5 | 𞗵 | letter | bottom/middle middle | normal | no | 1 | a tall loop on two crossing arms, the left one curling in
+U+1E5F6 | 𞗶 | letter | middle/top middle, bottom/middle middle/right | normal | no | 1 | like Latin S with a slanting stroke through it
+U+1E5F7 | 𞗷 | letter | none | normal | no | 1 | like the digit 2 whose top curls in
+U+1E5F8 | 𞗸 | letter | middle/top left/middle | normal | no | 1 | like the digit 2 with a ring for a top
+U+1E5F9 | 𞗹 | letter | bottom/middle middle/right | normal | no | 1 | a bar with a slanting stem whose foot curls round into a ring
+U+1E5FA | 𞗺 | letter | middle/top middle | normal | no | 1 | like the digit 9
+U+1E5FF | 𞗿 | letter | middle middle | normal | no | 1 | a small ring in the middle

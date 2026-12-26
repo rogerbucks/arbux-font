@@ -1,0 +1,162 @@
+MIAO: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Miao (Pollard) letters are plain shapes as tall as capitals. Vowels are small signs that follow the letter. How high the vowel stands shows the tone.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+16F00 | 𖼀 | letter | none | normal | no | 1 | a stem with a foot to the left
+U+16F01 | 𖼁 | letter | middle middle/right | normal | no | 1 | a stem with a foot to the left, and a half ring on the left side of its stem
+U+16F02 | 𖼂 | letter | none | normal | no | 1 | a stem on a foot that is longer on the left
+U+16F03 | 𖼃 | letter | bottom left/middle | normal | no | 1 | a stem with a foot to the left that ends in a ring
+U+16F04 | 𖼄 | letter | none | normal | no | 1 | like the letter C turned round, with flat ends
+U+16F05 | 𖼅 | letter | middle middle/right | normal | no | 1 | like the letter C turned round, with a ring inside that touches the bow
+U+16F06 | 𖼆 | letter | none | normal | no | 1 | a wide arch, lower than the other letters
+U+16F07 | 𖼇 | letter | none | normal | no | 1 | a stem with a bar at the top to the right
+U+16F08 | 𖼈 | letter | none | normal | no | 1 | like the letter V
+U+16F09 | 𖼉 | letter | middle left | normal | no | 1 | like the letter V, with a half ring on the left side
+U+16F0A | 𖼊 | letter | none | normal | no | 1 | like the letter T
+U+16F0B | 𖼋 | letter | middle left/middle | normal | no | 1 | like the letter T, with a half ring on the left side of its stem
+U+16F0C | 𖼌 | letter | none | normal | no | 1 | like the letter T with a short drop at the right end of the bar
+U+16F0D | 𖼍 | letter | none | normal | no | 1 | like the letter I with a wide bar on top and a narrow one below
+U+16F0E | 𖼎 | letter | none | normal | no | 1 | like the letter T with a foot to the right
+U+16F0F | 𖼏 | letter | middle left/middle | normal | no | 1 | like the letter T with a foot to the right, and a half ring on the left side of its stem
+U+16F10 | 𖼐 | letter | none | normal | no | 1 | like the letter C with flat ends
+U+16F11 | 𖼑 | letter | middle left | normal | no | 1 | like the letter C with flat ends, and a half ring on the left side
+U+16F12 | 𖼒 | letter | none | normal | no | 1 | like the letter C whose top bar runs on to the left
+U+16F13 | 𖼓 | letter | none | normal | no | 1 | a wide bowl, lower than the other letters
+U+16F14 | 𖼔 | letter | top middle/right | normal | no | 1 | like the letter C whose top end curls into a ring
+U+16F15 | 𖼕 | letter | top right, middle left | normal | no | 1 | like the letter C whose top end curls into a ring, and a half ring on the left side
+U+16F16 | 𖼖 | letter | none | normal | no | 1 | like the letter L
+U+16F17 | 𖼗 | letter | middle left | normal | no | 1 | like the letter L, with a half ring on the left side of its stem
+U+16F18 | 𖼘 | letter | bottom middle/right | normal | no | 1 | like the letter L whose foot ends in a ring
+U+16F19 | 𖼙 | letter | middle left, bottom middle/right | normal | no | 1 | like the letter L whose foot ends in a ring, and a half ring on the left side of its stem
+U+16F1A | 𖼚 | letter | bottom/middle middle | normal | no | 1 | a triangle that stands on its base
+U+16F1B | 𖼛 | letter | bottom/middle middle, middle left | normal | no | 1 | a triangle that stands on its base, with a half ring on the left side
+U+16F1C | 𖼜 | letter | middle/top middle, bottom middle | normal | no | 1 | a triangle that stands on its base, with a bar inside
+U+16F1D | 𖼝 | letter | middle/top middle, middle left, bottom middle | normal | no | 1 | a triangle that stands on its base, with a bar inside and a half ring on the left side
+U+16F1E | 𖼞 | letter | none | normal | no | 1 | a square bracket open on the left
+U+16F1F | 𖼟 | letter | middle middle/right | normal | no | 1 | a square bracket open on the left, with a half ring on the left side of its stem
+U+16F20 | 𖼠 | letter | none | normal | no | 1 | a square bracket open on the left, whose top bar runs on to the right
+U+16F21 | 𖼡 | letter | none | normal | no | 1 | like the letter T with a foot to the left
+U+16F22 | 𖼢 | letter | middle left/middle | normal | no | 1 | like the letter T with a foot to the left, and a half ring on the left side of its stem
+U+16F23 | 𖼣 | letter | bottom middle/right | normal | no | 1 | like the letter C whose foot curls into a ring
+U+16F24 | 𖼤 | letter | middle left, bottom right | normal | no | 1 | like the letter C whose foot curls into a ring, and a half ring on the left side
+U+16F25 | 𖼥 | letter | middle/top right | normal | no | 1 | a wide bowl whose right end curls into a ring, lower than the other letters
+U+16F26 | 𖼦 | letter | none | normal | no | 1 | a stem with a bar at the top to the left
+U+16F27 | 𖼧 | letter | top left/middle | normal | no | 1 | a stem with a bar at the top to the left that ends in a ring
+U+16F28 | 𖼨 | letter | none | normal | no | 1 | a plain stem
+U+16F29 | 𖼩 | letter | middle middle | normal | no | 1 | a stem with a half ring on its left side
+U+16F2A | 𖼪 | letter | none | normal | no | 1 | like the digit 1: a stem on a wide foot, with a bar at the top to the left
+U+16F2B | 𖼫 | letter | middle left/middle | normal | no | 1 | a stem on a wide foot, with a bar at the top to the left and a half ring on the left side of its stem
+U+16F2C | 𖼬 | letter | none | normal | no | 1 | like the digit 3 turned round
+U+16F2D | 𖼭 | letter | middle left | normal | no | 1 | like the digit 3 turned round, with a half ring on the left side
+U+16F2E | 𖼮 | letter | none | normal | no | 1 | a square bracket open on the right
+U+16F2F | 𖼯 | letter | middle left | normal | no | 1 | a square bracket open on the right, with a half ring on the left side of its stem
+U+16F30 | 𖼰 | letter | none | normal | no | 1 | a square bracket open on the right, whose top bar runs on to the left
+U+16F31 | 𖼱 | letter | none | normal | no | 1 | a square bracket open on the right, with a short drop at the end of the top bar
+U+16F32 | 𖼲 | letter | none | normal | no | 1 | a stem on a wide foot, with a bar at the top to the right
+U+16F33 | 𖼳 | letter | none | normal | no | 1 | like the letter J
+U+16F34 | 𖼴 | letter | none | normal | no | 1 | like the digit 7 with a bent stem
+U+16F35 | 𖼵 | letter | middle/top left/middle | normal | no | 1 | like the letter R
+U+16F36 | 𖼶 | letter | middle/top middle, middle left | normal | no | 1 | like the letter R, with a half ring on the left side of its stem
+U+16F37 | 𖼷 | letter | none | normal | no | 1 | a cross with a long stem and the bar above the middle
+U+16F38 | 𖼸 | letter | bottom/middle left/middle | normal | no | 1 | a cross with a long stem and the bar above the middle, and a half ring below the bar on the left
+U+16F39 | 𖼹 | letter | none | normal | no | 1 | like the small letter t with a square foot to the right
+U+16F3A | 𖼺 | letter | none | normal | no | 1 | like the letter S
+U+16F3B | 𖼻 | letter | none | normal | no | 1 | like the digit 3 with a flat top
+U+16F3C | 𖼼 | letter | middle/top middle/right | normal | no | 1 | like the digit 3 with a flat top, and a half ring on the right side
+U+16F3D | 𖼽 | letter | none | normal | no | 1 | like the letter V upside down
+U+16F3E | 𖼾 | letter | middle left | normal | no | 1 | like the letter V upside down, with a half ring on the left side
+U+16F3F | 𖼿 | letter | none | normal | no | 1 | an open angle that points to the right
+U+16F40 | 𖽀 | letter | middle/top middle | normal | no | 1 | like the letter A
+U+16F41 | 𖽁 | letter | middle/top middle, middle left | normal | no | 1 | like the letter A, with a half ring on the left side
+U+16F42 | 𖽂 | letter | none | normal | no | 1 | like the letter U
+U+16F43 | 𖽃 | letter | none | normal | no | 1 | like the letter Y
+U+16F44 | 𖽄 | letter | middle left/middle | normal | no | 1 | like the letter Y, with a half ring on the left side
+U+16F45 | 𖽅 | letter | middle/top middle/right, bottom left/middle | normal | no | 1 | a stem with a foot to the left that ends in a ring, and a half ring on the left side of its stem
+U+16F46 | 𖽆 | letter | middle middle/right | normal | no | 1 | like the letter J, with a half ring on the left side of its stem
+U+16F47 | 𖽇 | letter | middle left/middle | normal | no | 1 | a stem on a wide foot, with a bar at the top to the right and a half ring on the left side of its stem
+U+16F48 | 𖽈 | letter | none | normal/tall | no | 1 | like the letter T, with a short upright that crosses the left end of the bar
+U+16F49 | 𖽉 | letter | none | normal | no | 1 | a stem crossed near the top by a wide bar, with a short upright at the left end of the bar
+U+16F4A | 𖽊 | letter | none | normal/tall | no | 1 | like the letter T with a foot to the right, and a short upright that crosses the left end of the bar
+U+16F4F | ◌𖽏 | left | 0 | small | no | 1 | a short upright at the lower left of the letter
+U+16F50 | 𖽐 | letter | none | normal | no | 1 | like the letter C, narrow, with short flat ends
+U+16F51 | 𖽑 | letter | none | normal | no | 1 | a small sign after the letter: a comma level with the tops of the letters
+U+16F52 | 𖽒 | letter | none | normal | no | 1 | a small sign after the letter: a comma turned round, level with the tops of the letters
+U+16F53 | 𖽓 | letter | none | normal | no | 1 | a small sign after the letter: a comma on the line
+U+16F54 | 𖽔 | letter | none | normal | no | 1 | a small sign after the letter: a bar on the line
+U+16F55 | 𖽕 | letter | none | normal | no | 1 | a small sign after the letter: a small letter u with a bar at its left tip
+U+16F56 | 𖽖 | letter | bottom middle | normal | no | 1 | a small sign after the letter: a small letter u with a bar across the middle
+U+16F57 | 𖽗 | letter | none | normal | no | 1 | a small sign after the letter: a bar with a hook under it, open to the right
+U+16F58 | 𖽘 | letter | bottom middle/right | normal | no | 1 | a small sign after the letter: a bar with a ring under it
+U+16F59 | 𖽙 | letter | bottom middle | normal | no | 1 | a small sign after the letter: a ring
+U+16F5A | 𖽚 | letter | bottom left/middle | normal | no | 1 | a small sign after the letter: a ring with a bar at the top to the right
+U+16F5B | 𖽛 | letter | bottom middle | normal | no | 1 | a small sign after the letter: a ring with a short stem on top
+U+16F5C | 𖽜 | letter | none | normal | no | 1 | a small sign after the letter: a stem that turns into a hook, open on the left
+U+16F5D | 𖽝 | letter | none | normal | no | 1 | a small sign after the letter: like the letter C with flat ends
+U+16F5E | 𖽞 | letter | none | normal | no | 1 | a small sign after the letter: like the digit 3 turned round
+U+16F5F | 𖽟 | letter | bottom middle/right | normal | no | 1 | a small sign after the letter: like the digit 3 turned round, with a ring at the end
+U+16F60 | 𖽠 | letter | none | normal | no | 1 | a small sign after the letter: a bow open on the right, with a short stem below
+U+16F61 | 𖽡 | letter | none | normal | no | 1 | a small sign after the letter: a small arch
+U+16F62 | 𖽢 | letter | none | normal | no | 1 | a small sign after the letter: a small arch with a foot to the right
+U+16F63 | 𖽣 | letter | none | normal | yes | 1 | a small sign after the letter: a small arch with a foot to the right, and a hook below the line
+U+16F64 | 𖽤 | letter | under middle/right | normal | yes | 1 | a small sign after the letter: a small arch with a foot to the right, and a ring below the line
+U+16F65 | 𖽥 | letter | bottom middle/right | normal | no | 1 | a small sign after the letter: a small arch that ends in a ring
+U+16F66 | 𖽦 | letter | none | normal | no | 2 | a small sign after the letter: two bars, one above the other
+U+16F67 | 𖽧 | letter | none | normal | no | 1 | a small sign after the letter: like the small letter m
+U+16F68 | 𖽨 | letter | none | normal | no | 1 | a small sign after the letter: a wave: a small arch that runs into a small bowl
+U+16F69 | 𖽩 | letter | bottom/under middle/right | normal | yes | 1 | a small sign after the letter: a small arch whose right leg ends in a ring on the line
+U+16F6A | 𖽪 | letter | none | normal | no | 1 | a small sign after the letter: like the small letter u without a foot
+U+16F6B | 𖽫 | letter | none | normal | no | 1 | a small sign after the letter: like the small letter u with a bar at the top to the right
+U+16F6C | 𖽬 | letter | none | normal | no | 1 | a small sign after the letter: like the small letter u with a bar at the top to the right, and a hook under the bar
+U+16F6D | 𖽭 | letter | bottom right | normal | no | 1 | a small sign after the letter: like the small letter u with a bar at the top to the right, and a ring under the bar
+U+16F6E | 𖽮 | letter | none | normal | no | 1 | a small sign after the letter: like the small letter w with round bowls
+U+16F6F | 𖽯 | letter | none | normal | no | 1 | a small sign after the letter: like the small letter w with round bowls, whose last tip is short
+U+16F70 | 𖽰 | letter | bottom middle/right | normal | no | 1 | a small sign after the letter: like the small letter u joined to a ring
+U+16F71 | 𖽱 | letter | none | normal | no | 1 | a small sign after the letter: like the letter C turned round, with flat ends
+U+16F72 | 𖽲 | letter | bottom/middle middle | normal | no | 1 | a small sign after the letter: like the digit 9
+U+16F73 | 𖽳 | letter | none | normal | no | 1 | a small sign after the letter: a bow open on the left, with a short stem below
+U+16F74 | 𖽴 | letter | none | normal | no | 1 | a small sign after the letter: a stem that turns into a hook, open on the right
+U+16F75 | 𖽵 | letter | none | normal | no | 1 | a small sign after the letter: a short stem with a bar at the top to the left
+U+16F76 | 𖽶 | letter | none | normal | no | 1 | a small sign after the letter: a small arch whose left side is short
+U+16F77 | 𖽷 | letter | none | normal | no | 1 | a small sign after the letter: a short stem with a bar at the top to the right
+U+16F78 | 𖽸 | letter | none | normal | no | 1 | a small sign after the letter: a small arch whose right side is short
+U+16F79 | 𖽹 | letter | none | normal | no | 1 | a small sign after the letter: a short stem
+U+16F7A | 𖽺 | letter | none | normal | no | 1 | a small sign after the letter: a small bowl whose right side is short
+U+16F7B | 𖽻 | letter | none | normal | no | 2 | a small sign after the letter: two short stems
+U+16F7C | 𖽼 | letter | bottom middle | normal | yes | 1 | a small sign after the letter: like the small letter q
+U+16F7D | 𖽽 | letter | none | normal | no | 1 | a small sign after the letter: like the digit 6 whose ring is open at the top
+U+16F7E | 𖽾 | letter | bottom middle | normal | no | 1 | a small sign after the letter: like the digit 6
+U+16F7F | 𖽿 | letter | bottom/middle middle | normal | no | 1 | a small sign after the letter: like the letter P
+U+16F80 | 𖾀 | letter | none | normal | no | 3 | a small sign after the letter: like the small letter u with two dots above
+U+16F81 | 𖾁 | letter | none | normal | no | 1 | a small sign after the letter: like the small letter e whose bar is short
+U+16F82 | 𖾂 | letter | none | normal | no | 1 | a small sign after the letter: like the letter L
+U+16F83 | 𖾃 | letter | none | normal | no | 1 | a small sign after the letter: like the letter V
+U+16F84 | 𖾄 | letter | none | normal | no | 1 | a small sign after the letter: like the letter V upside down
+U+16F85 | 𖾅 | letter | bottom middle | normal | no | 1 | a small sign after the letter: like the small letter b with a flat foot
+U+16F86 | 𖾆 | letter | none | normal | no | 1 | a small sign after the letter: like the digit 4 with a round bowl
+U+16F87 | 𖾇 | letter | none | normal | no | 1 | a small sign after the letter: a wave: a small bowl that runs into a small arch
+U+16F8F | ◌𖾏 | right | 0 | small | no | 33 | sets the vowel beside the letter; shown alone, a square with a dot on the right
+U+16F90 | ◌𖾐 | right | 0 | small | no | 33 | sets the vowel high beside the letter; shown alone, a square with a dot at the top right
+U+16F91 | ◌𖾑 | right | 0 | small | no | 33 | sets the vowel above the letter; shown alone, a square with a dot above
+U+16F92 | ◌𖾒 | right | 0 | small | no | 33 | sets the vowel below the letter; shown alone, a square with a dot below
+U+16F93 | 𖾓 | letter | none | normal | no | 1 | a small tone letter on the line: like the letter T
+U+16F94 | 𖾔 | letter | none | normal | no | 1 | a small tone letter on the line: like the digit 3 with a flat top
+U+16F95 | 𖾕 | letter | none | normal | no | 1 | a small tone letter on the line: like the letter M
+U+16F96 | 𖾖 | letter | none | normal | no | 1 | a small tone letter on the line: a short stem with a bar at the top to the right
+U+16F97 | 𖾗 | letter | none | normal | no | 1 | a small tone letter on the line: like the letter S
+U+16F98 | 𖾘 | letter | none | normal | no | 1 | a small tone letter on the line: like the letter L
+U+16F99 | 𖾙 | letter | none | normal | no | 1 | a small tone letter on the line: like the small letter t
+U+16F9A | 𖾚 | letter | none | normal | no | 1 | a small tone letter on the line: a wave: a small arch that runs into a small bowl, with leaning ends
+U+16F9B | 𖾛 | letter | none | normal | no | 1 | a small tone letter on the line: like the small letter m with leaning ends
+U+16F9C | 𖾜 | letter | bottom middle | normal | no | 1 | a small tone letter on the line: a ring with a tail that rises to the left, and a short bar to the right
+U+16F9D | 𖾝 | letter | bottom/middle middle | normal | no | 1 | a small tone letter on the line: a ring with a tail that falls to the right
+U+16F9E | 𖾞 | letter | bottom/middle middle | normal | no | 1 | a small tone letter on the line: a loop whose ends cross below
+U+16F9F | 𖾟 | letter | none | normal | no | 1 | a small tone letter on the line: like the small letter w with round bowls and leaning ends
