@@ -88,7 +88,7 @@ behind the name (門w), and `tools/han_fit.py` takes them by itself. A missing o
 |---|---|---|---|
 | 1 Complete | 5,009 of 5,009 | 5,260 of 5,260 | 1,238 of 1,238 |
 | 2 Reading | **Not passed.** Regular misreads 48, 21 and 17 per 1,000 at 12, 16 and 40px (it was 90, 24 and 18); the middle trusted font 37, 18 and 18, and WenQuanYi 47, 18 and 18 | No word list to read | Pass, against three published fonts |
-| 3 Shape | Pass: 8 look more like another character than like themselves (it was 61); trusted fonts 11, 17 and 41 | Pass: 44 (it was 153); trusted fonts 43, 53 and 119 | Pass: 120 differ in loops or pieces from the published fonts, which differ from each other in 130, 8 and 120 |
+| 3 Shape | Pass: 8 look more like another character than like themselves (it was 61); trusted fonts 11, 17 and 41 | Pass: 46 (it was 153); trusted fonts 43, 53 and 119 | Pass: 120 differ in loops or pieces from the published fonts, which differ from each other in 130, 8 and 120 |
 | 4 Real text | Pass | Pass | Pass |
 | Strokes | Pass: 3 have a stroke out of place; trusted fonts 1, 18 and 3 | Pass: 6; trusted fonts 3, 22 and 22 | Pass: 23, mostly raised reading marks, which are small in ours and full size in the published fonts |
 | Zoomed in | **Not passed.** 943 have a tiny step where two strokes meet (it was 2,775) | **Not passed.** 1,489 (it was 3,498) | **Not passed.** 195 (it was 559) |
@@ -105,10 +105,10 @@ old texts and dialect words.
 | Check | Chinese 3 | Chinese 4 | Chinese 5 |
 |---|---|---|---|
 | 1 Complete | 5,361 of 5,361 | 5,362 of 5,362 | 6,592 of 6,592 |
-| 3 Shape | Pass: 43 look more like another character than like themselves (it was 145); trusted fonts 44, 27 and 177 | Pass: 57 (it was 254); trusted fonts 77, 82 and 227 | Pass: 7 (it was 91); the two trusted fonts that have the block, both by one maker, 8 and 4 |
+| 3 Shape | Pass: 43 look more like another character than like themselves (it was 145); trusted fonts 44, 27 and 177 | Pass: 51 (it was 254); trusted fonts 77, 82 and 227 | Pass: 7 (it was 91); the two trusted fonts that have the block, both by one maker, 8 and 4 |
 | 4 Real text | Pass | Pass | Pass |
-| Strokes | Pass: 4 have a stroke out of place; trusted fonts 0, 5 and 42 | Pass: 15; trusted fonts 0, 26 and 20 | **Not passed:** 26 have a stroke out of place (it was 59); the two trusted fonts, both by one maker, 5 and 5 |
-| Zoomed in | **Not passed.** 1,342 have a tiny step where two strokes meet (it was 3,253) | **Not passed.** ZOOM4 (it was 3,886) | **Not passed.** 1,986 (it was 4,515) |
+| Strokes | Pass: 4 have a stroke out of place; trusted fonts 0, 5 and 42 | Pass: 11; trusted fonts 0, 26 and 20 | **Not passed:** 26 have a stroke out of place (it was 59); the two trusted fonts, both by one maker, 5 and 5 |
+| Zoomed in | **Not passed.** 1,342 have a tiny step where two strokes meet (it was 3,253) | **Not passed.** 1,780 (it was 3,886) | **Not passed.** 1,986 (it was 4,515) |
 
 The 330 characters of each rare set that stood furthest from the trusted fonts were looked at, and about 45 of them drawn again.
 
