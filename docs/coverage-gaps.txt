@@ -19,7 +19,6 @@ FFFC-FFFD | to draw | Specials. Missing symbols and letters, being drawn from 20
 102E0-102FB | to draw | Coptic Epact Numbers. Missing symbols and letters, being drawn from 2026-12-26
 107BB-107BF | to draw | Latin Extended-F. Missing symbols and letters, being drawn from 2026-12-26
 16FE2-16FE3 16FF0-16FF6 | to draw | Ideographic Symbols and Punctuation. Missing symbols and letters, being drawn from 2026-12-26
-191A0-191D2 | to draw | Jurchen Radicals. Jurchen radicals, being drawn
 1B123-1B128 | to draw | Kana Extended-A. Old Japanese letters, being drawn
 1B168 | to draw | Small Kana Extension. Old Japanese letters, being drawn
 1CC00-1CCFC 1CD00-1CEB3 1CEBA-1CEBF | to draw | Symbols for Legacy Computing Supplement. Missing symbols and letters, being drawn from 2026-12-26
