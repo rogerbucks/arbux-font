@@ -125,16 +125,20 @@ def _inside(x, y, c):
     return r
 
 
+def _run(n): return _job(n)
+
+
 def main(script, picture=None):
     mod = importlib.import_module(f"script_{script}"); rows = []
     known = {**KNOWN.get(script, {}), **{f"uni{ord(c):04X}": why for why, cs in getattr(mod, "ACCEPTED", {}).items() for c in cs}}
     code = {n: v[0] for n, v in {**mod.LETTERS, **mod.MARKS}.items()}
     known.update({n: known[n.split(".")[0]] for n in code if n.rstrip("0123456789").endswith((".fina", ".medi", ".init", ".isol", ".bow", ".vert")) and n.split(".")[0] in known})      # the joined and the vertical forms of a letter
-    for n in code:
-        for w, o in WEIGHTS:
-            bad, path = letter(mod, n, w, o)
-            if bad:
-                rows.append((n, w, o, bad, path))
+    global _job
+    _job = lambda n: [(n, w, o, bad) for w, o in sizes for bad in [letter(mod, n, w, o)[0]] if bad]
+    sizes = list(dict.fromkeys((w, o if len(getattr(mod, "SIZES", (1, 2))) > 1 else 16) for w, o in WEIGHTS))      # a font without sizes is the same at every size
+    from multiprocessing import get_context
+    with get_context("fork").Pool() as pool:
+        rows = [(n, w, o, bad, None) for r in pool.map(_run, code, chunksize=20) for n, w, o, bad in r]
     new = [r for r in rows if r[0] not in known]
     for n in dict.fromkeys(r[0] for r in new):
         print(f"{n} {chr(code[n]) if code[n] else ''}  " + "  ".join(f"{w}/{o}: " + ", ".join(f"{k} {t} at {q[0]:.0f},{q[1]:.0f}" for k, q, t in bad[:3]) for m, w, o, bad, _ in new if m == n))
@@ -143,8 +147,9 @@ def main(script, picture=None):
         for r in new:
             if r[0] not in seen or len(r[3]) > len(seen[r[0]][3]):
                 seen[r[0]] = r
-        cell = 260; cols = 8; k = 0.21; s = skia.Surface(cell * cols, cell * -(-len(seen) // cols)); c = s.getCanvas(); c.clear(skia.ColorWHITE)
-        for i, (n, w, o, bad, path) in enumerate(seen.values()):
+        cell = 260; cols = 8; k = 0.21; s = skia.Surface(cell * cols, cell * -(-min(400, len(seen)) // cols)); c = s.getCanvas(); c.clear(skia.ColorWHITE)
+        for i, (n, w, o, bad, _) in enumerate(list(seen.values())[:400]):
+            path = letter(mod, n, w, o)[1]
             c.save(); c.translate(i % cols * cell + 60, i // cols * cell + 200); c.scale(k, -k); c.drawPath(path, skia.Paint(AntiAlias=True))
             for kind, q, _ in bad:
                 c.drawCircle(*q, 42, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=9, Color=0xffe02020 if kind == "dent" else 0xff2060e0))

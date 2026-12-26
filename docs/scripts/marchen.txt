@@ -1,0 +1,81 @@
+MARCHEN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Marchen letters are built from square bars and stems and are as tall as capitals. A second consonant stands under the first, and has a code point of its own. Vowel signs stand below, above or beside the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11C70 | 𑱰 | letter | none | normal | no | 1 | the head sign: a tall open box with a cross of bent bars inside
+U+11C71 | 𑱱 | letter | top middle, bottom/middle middle | normal | no | 2 | the sign that ends a sentence: two flat boxes, one over the other
+U+11C72 | 𑱲 | letter | none | normal | no | 1 | the letter ka: a top bar with a long right stem, a middle stem, and a short left stem that arches over to the middle one
+U+11C73 | 𑱳 | letter | none | normal | no | 1 | the letter kha: two bars joined in the middle, a left stem, and an inner stem that swings out to the lower right
+U+11C74 | 𑱴 | letter | none | normal | no | 1 | the letter ga: a top bar with a long right stem; inside, a square hook like a C that stands on a leaning stroke with a curved foot
+U+11C75 | 𑱵 | letter | none | normal | no | 1 | the letter nga: two bars joined in the middle, and a left stem that swings out to the lower right
+U+11C76 | 𑱶 | letter | none | normal | no | 1 | the letter ca: a top bar with a very long right stem; inside, a second bar with a left stem and a bent foot that swings to the lower right
+U+11C77 | 𑱷 | letter | none | normal | no | 1 | the letter cha: two bars joined in the middle, a left stem, and at the right a square hook on a leaning stroke with a curved foot
+U+11C78 | 𑱸 | letter | none | normal | no | 1 | the letter ja: a square zigzag from a top bar, ending in a left stem, with a leaning stroke and a curved foot below
+U+11C79 | 𑱹 | letter | none | normal | no | 1 | the letter nya: a top bar with a long right stem; inside, a cross of bent bars
+U+11C7A | 𑱺 | letter | none | normal | no | 1 | the letter ta: a top bar with a long right stem; inside, a square S-shape with a short stem at the right and a hook at the foot
+U+11C7B | 𑱻 | letter | none | normal | no | 1 | the letter tha: a top bar whose right stem turns in along the foot and up again, with a short left stem joined to it
+U+11C7C | 𑱼 | letter | none | normal | no | 1 | the letter da: a top bar with a long right stem; at the left a square S-shape whose foot swings to the lower right
+U+11C7D | 𑱽 | letter | none | normal | no | 1 | the letter na: a middle stem with four bars at its left; the second bar runs on to a right stem
+U+11C7E | 𑱾 | letter | none | normal | no | 1 | the letter pa: a left stem and a square hook that meet in a bar, a short stem and a foot bar below, and a long right stem
+U+11C7F | 𑱿 | letter | middle/top left/middle | normal | no | 1 | the letter pha: a top bar with a long right stem; inside, a flat box, a short stem and a foot bar
+U+11C80 | 𑲀 | letter | bottom/middle left/middle | normal | no | 1 | the letter ba: a top bar with a long right stem; inside, a bar over a short stem and a flat box
+U+11C81 | 𑲁 | letter | none | normal | no | 1 | the letter ma: a top bar with a long right stem; inside, a square S-shape
+U+11C82 | 𑲂 | letter | none | normal | no | 1 | the letter tsa: a top bar with a long left stem; inside, a square hook like a C that stands on a short stem with an arched foot
+U+11C83 | 𑲃 | letter | none | normal | no | 1 | the letter tsha: two bars joined in the middle, a right stem, and at the left a square hook on a short stem with an arched foot
+U+11C84 | 𑲄 | letter | none | normal | no | 1 | the letter dza: a top bar with a long left stem; inside, a square S-shape whose foot rises to the left
+U+11C85 | 𑲅 | letter | top middle/right, bottom/middle left/middle | normal | no | 1 | the letter wa: two long bars with a right stem, and a flat box below at the left that hangs from an inner stem
+U+11C86 | 𑲆 | letter | none | normal | no | 1 | the letter zha: two bars joined in the middle, a left stem, and a bent foot that swings to the lower right
+U+11C87 | 𑲇 | letter | none | normal | no | 1 | the letter za: a top bar with a long right stem; inside, a square bend with a left stem and a small foot
+U+11C88 | 𑲈 | letter | none | normal | no | 1 | the letter for the small a: two long bars with a right stem, a middle stem, and a short left stem that arches over to it
+U+11C89 | 𑲉 | letter | none | normal | no | 1 | the letter ya: a square S-shape that ends in a right stem, with a small hook below at the left
+U+11C8A | 𑲊 | letter | none | normal | no | 1 | the letter ra: a long left stem and a top bar that bends back into a hook, which swings to the lower right
+U+11C8B | 𑲋 | letter | none | normal | no | 1 | the letter la: a short left stem, a square hook that opens to the left, and a top bar with a right stem
+U+11C8C | 𑲌 | letter | none | normal | no | 1 | the letter sha: a top bar with a long right stem; inside, a square hook open to the left that stands on a short stem with an arched foot
+U+11C8D | 𑲍 | letter | none | normal | no | 1 | the letter sa: a top bar bent into a second bar with a right stem, and a bent left stem below
+U+11C8E | 𑲎 | letter | none | normal | no | 1 | the letter ha: a top bar bent into a second bar with a right stem, and a hook to the left below
+U+11C8F | 𑲏 | letter | none | normal | no | 2 | the letter a: a long top bar with a right stem over a round bowl with a small hook inside, and a leaning stroke joined to a stem
+U+11C92 | ◌𑲒 | below | 0 | small | yes | 1 | a small ka under another letter: a top bar with a long right stem, a middle stem, and a short left stem that arches over to the middle one
+U+11C93 | ◌𑲓 | below | 0 | small | yes | 1 | a small kha under another letter: two bars joined in the middle, a left stem, and an inner stem that swings out to the lower right
+U+11C94 | ◌𑲔 | below | 0 | small | yes | 1 | a small ga under another letter: a top bar with a long right stem; inside, a square hook like a C that stands on a leaning stroke with a curved foot
+U+11C95 | ◌𑲕 | below | 0 | small | yes | 1 | a small nga under another letter: two bars joined in the middle, and a left stem that swings out to the lower right
+U+11C96 | ◌𑲖 | below | 0 | small | yes | 1 | a small ca under another letter: a top bar with a very long right stem; inside, a second bar with a left stem and a bent foot that swings to the lower right
+U+11C97 | ◌𑲗 | below | 0 | small | yes | 1 | a small cha under another letter: two bars joined in the middle, a left stem, and at the right a square hook on a leaning stroke with a curved foot
+U+11C98 | ◌𑲘 | below | 0 | small | yes | 1 | a small ja under another letter: a square zigzag from a top bar, ending in a left stem, with a leaning stroke and a curved foot below
+U+11C99 | ◌𑲙 | below | 0 | small | yes | 1 | a small nya under another letter: a top bar with a long right stem; inside, a cross of bent bars
+U+11C9A | ◌𑲚 | below | 0 | small | yes | 1 | a small ta under another letter: a top bar with a long right stem; inside, a square S-shape with a short stem at the right and a hook at the foot
+U+11C9B | ◌𑲛 | below | 0 | small | yes | 1 | a small tha under another letter: a top bar whose right stem turns in along the foot and up again, with a short left stem joined to it
+U+11C9C | ◌𑲜 | below | 0 | small | yes | 1 | a small da under another letter: a top bar with a long right stem; at the left a square S-shape whose foot swings to the lower right
+U+11C9D | ◌𑲝 | below | 0 | small | yes | 1 | a small na under another letter: a middle stem with four bars at its left; the second bar runs on to a right stem
+U+11C9E | ◌𑲞 | below | 0 | small | yes | 1 | a small pa under another letter: a left stem and a square hook that meet in a bar, a short stem and a foot bar below, and a long right stem
+U+11C9F | ◌𑲟 | below | 1 | small | yes | 1 | a small pha under another letter: a top bar with a long right stem; inside, a flat box, a short stem and a foot bar
+U+11CA0 | ◌𑲠 | below | 1 | small | yes | 1 | a small ba under another letter: a top bar with a long right stem; inside, a bar over a short stem and a flat box
+U+11CA1 | ◌𑲡 | below | 0 | small | yes | 1 | a small ma under another letter: a top bar with a long right stem; inside, a square S-shape
+U+11CA2 | ◌𑲢 | below | 0 | small | yes | 1 | a small tsa under another letter: a top bar with a long left stem; inside, a square hook like a C that stands on a short stem with an arched foot
+U+11CA3 | ◌𑲣 | below | 0 | small | yes | 1 | a small tsha under another letter: two bars joined in the middle, a right stem, and at the left a square hook on a short stem with an arched foot
+U+11CA4 | ◌𑲤 | below | 0 | small | yes | 1 | a small dza under another letter: a top bar with a long left stem; inside, a square S-shape whose foot rises to the left
+U+11CA5 | ◌𑲥 | below | 1 | small | yes | 1 | a small wa under another letter: a flat box with a short stem up at its right
+U+11CA6 | ◌𑲦 | below | 0 | small | yes | 1 | a small zha under another letter: two bars joined in the middle, a left stem, and a bent foot that swings to the lower right
+U+11CA7 | ◌𑲧 | below | 0 | small | yes | 1 | a small za under another letter: a top bar with a long right stem; inside, a square bend with a left stem and a small foot
+U+11CA9 | 𑲩 | letter | none | normal | yes | 1 | a small ya after another letter: like a tall letter J with a bar at its upper left, at the right of the letter
+U+11CAA | ◌𑲪 | below | 0 | small | yes | 1 | a small ra under another letter: a bar with a step down to the right and a short stem up at its right end
+U+11CAB | ◌𑲫 | below | 0 | small | yes | 1 | a small la under another letter: a short left stem, a square hook that opens to the left, and a top bar with a right stem
+U+11CAC | ◌𑲬 | below | 0 | small | yes | 1 | a small sha under another letter: a top bar with a long right stem; inside, a square hook open to the left that stands on a short stem with an arched foot
+U+11CAD | ◌𑲭 | below | 0 | small | yes | 1 | a small sa under another letter: a top bar bent into a second bar with a right stem, and a bent left stem below
+U+11CAE | ◌𑲮 | below | 0 | small | yes | 1 | a small ha under another letter: a top bar bent into a second bar with a right stem, and a hook to the left below
+U+11CAF | ◌𑲯 | below | 0 | small | yes | 2 | a small a under another letter: a long top bar with a right stem over a round bowl with a small hook inside, and a leaning stroke joined to a stem
+U+11CB0 | ◌𑲰 | below | 0 | small | yes | 1 | the vowel aa: the letter for the small a, small, under the letter
+U+11CB1 | 𑲱 | letter | none | tall | yes | 1 | the vowel i: a tall stem in front of the letter whose top hooks over it to the right
+U+11CB2 | ◌𑲲 | below | 0 | small | yes | 1 | the vowel u: a bar below with a short stem up at its right end
+U+11CB3 | ◌𑲳 | above | 0 | small | no | 1 | the vowel e: a bar above with a short stem down at its right end
+U+11CB4 | 𑲴 | letter | none | normal | no | 1 | the vowel o: a long bar over the letter with a stem down at its right
+U+11CB5 | ◌𑲵 | above | 1 | small | no | 1 | the sign for a nasal ending: a leaning diamond above
+U+11CB6 | ◌𑲶 | above | 1 | small | no | 2 | the sign for a nasal vowel: a leaning diamond above, in a cup

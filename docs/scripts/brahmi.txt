@@ -1,0 +1,128 @@
+BRAHMI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Brahmi letters are plain lines, rings and bowls, as tall as capitals. Vowel signs are short bars that run out of the letter’s own strokes. In a group of consonants the second letter stands small under the first.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11000 | 𑀀 | letter | none | normal | no | 1 | the nasal sign candrabindu: a dot after the letter, at the upper right
+U+11001 | ◌𑀁 | above | 0 | small | no | 1 | the nasal sign anusvara: a dot above
+U+11002 | 𑀂 | letter | none | normal | no | 2 | the sign for a final h: two dots after the letter, one above the other
+U+11003 | 𑀃 | letter | middle/top middle, bottom middle | normal | no | 1 | an hourglass: two triangles that meet at their points
+U+11004 | 𑀄 | letter | middle/top middle, bottom/middle left/middle, bottom/middle middle/right, bottom middle | normal | no | 1 | a ring with a cross like Latin X inside
+U+11005 | 𑀅 | letter | none | normal | no | 1 | a stem with a bracket like a small K turned round at its left
+U+11006 | 𑀆 | letter | none | normal | no | 1 | the letter a with a short bar to the right of its stem
+U+11007 | 𑀇 | letter | none | normal | no | 3 | three dots in a triangle that points to the right
+U+11008 | 𑀈 | letter | none | normal | no | 3 | a stem with a dot at each side
+U+11009 | 𑀉 | letter | none | normal | no | 1 | like Latin capital L
+U+1100A | 𑀊 | letter | none | normal | no | 1 | like Latin capital L with a second bar above its foot
+U+1100B | 𑀋 | letter | none | normal | no | 1 | like Latin X, a little lower than the other letters
+U+1100C | 𑀌 | letter | none | normal | no | 1 | like Latin X whose right foot turns up in a hook
+U+1100D | 𑀍 | letter | none | normal | no | 1 | like the digit 2 with a round foot that turns up
+U+1100E | 𑀎 | letter | none | normal | no | 1 | like the digit 2 with a round foot that turns up, and a short stroke at the right of its middle
+U+1100F | 𑀏 | letter | bottom/middle middle | normal | no | 1 | a tall triangle
+U+11010 | 𑀐 | letter | bottom/middle middle | normal | no | 1 | a tall triangle with a bar to the left from its top
+U+11011 | 𑀑 | letter | none | normal | no | 1 | a stem with a bar to the left at its top and a bar to the right at its foot
+U+11012 | 𑀒 | letter | none | normal | no | 1 | a stem with a bar to the left at its top and two bars to the right at its foot
+U+11013 | 𑀓 | letter | none | normal | no | 1 | a cross
+U+11014 | 𑀔 | letter | none | normal | no | 1 | a stem that bends over to the left at the top and ends in a hook
+U+11015 | 𑀕 | letter | none | normal | no | 1 | like Latin capital A without its bar
+U+11016 | 𑀖 | letter | none | normal | no | 1 | a tall stem that runs into a bowl with a short stem in it
+U+11017 | 𑀗 | letter | none | normal | no | 1 | a square bracket open to the right
+U+11018 | 𑀘 | letter | bottom/middle middle | normal | no | 1 | a stem with a round room at the left of its foot, like Latin d
+U+11019 | 𑀙 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a ring crossed by a stem that rises above it
+U+1101A | 𑀚 | letter | none | normal | no | 1 | like Latin capital E with round corners
+U+1101B | 𑀛 | letter | none | normal | no | 1 | a stem with a cup at its right that rises to the top
+U+1101C | 𑀜 | letter | none | normal | no | 1 | like Latin h with a bar to the left at its top
+U+1101D | 𑀝 | letter | none | normal | no | 1 | like Latin capital C
+U+1101E | 𑀞 | letter | middle middle | normal | no | 1 | a large ring
+U+1101F | 𑀟 | letter | none | normal | no | 1 | a step: a stem down, a bar to the left and a second stem down
+U+11020 | 𑀠 | letter | none | normal | no | 1 | a stem that runs into a spiral at its foot
+U+11021 | 𑀡 | letter | none | normal | no | 1 | like Latin capital I with bars at the top and the foot
+U+11022 | 𑀢 | letter | none | normal | no | 1 | like Latin Y upside down
+U+11023 | 𑀣 | letter | middle middle | normal | no | 2 | a large ring with a dot in it
+U+11024 | 𑀤 | letter | none | normal | no | 1 | a stem that swells to the right in a half ring in its middle
+U+11025 | 𑀥 | letter | middle middle | normal | no | 1 | like Latin capital D
+U+11026 | 𑀦 | letter | none | normal | no | 1 | like Latin capital T upside down
+U+11027 | 𑀧 | letter | none | normal | no | 1 | like Latin U with a short right side
+U+11028 | 𑀨 | letter | none | normal | no | 1 | like Latin U whose right side curls in to the left
+U+11029 | 𑀩 | letter | middle middle | normal | no | 1 | a square
+U+1102A | 𑀪 | letter | none | normal | no | 1 | two legs under a bar, whose right end rises to the top
+U+1102B | 𑀫 | letter | bottom/middle middle | normal | no | 1 | a ring with two horns that cross over it, like the digit 8 open at the top
+U+1102C | 𑀬 | letter | none | normal | no | 1 | a tall stem between two bowls, like an anchor
+U+1102D | 𑀭 | letter | none | normal | no | 1 | a plain stem
+U+1102E | 𑀮 | letter | none | normal | no | 1 | like Latin J whose left end turns out to the left
+U+1102F | 𑀯 | letter | bottom/middle middle | normal | no | 1 | a ring under a stem
+U+11030 | 𑀰 | letter | none | normal | no | 1 | an arrow that points up: a tall roof with a stem in its middle
+U+11031 | 𑀱 | letter | none | normal | no | 1 | like Latin U with a short right side, and a slanting bar across it
+U+11032 | 𑀲 | letter | none | normal | no | 1 | a tall stem with an arch at its left and a bowl at its right
+U+11033 | 𑀳 | letter | none | normal | no | 1 | like Latin U whose short right side turns out to the right
+U+11034 | 𑀴 | letter | none | normal | no | 1 | a step: a stem down, a bar to the left and a second stem down that ends in a dot
+U+11035 | 𑀵 | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | a ring crossed by a stem, whose foot steps down to the left
+U+11036 | 𑀶 | letter | none | normal | no | 1 | a stem with a hook at its top and an arch at its left
+U+11037 | 𑀷 | letter | none | normal | no | 1 | a stem on a bar, which bends over to the right in a hook
+U+11038 | ◌𑀸 | right | 0 | small | no | 1 | the vowel aa: a short bar to the right from the top of the letter
+U+11039 | ◌𑀹 | right | 0 | small | no | 1 | the vowel aa of Bhattiprolu: a short bar to the right from the top of the letter, whose end turns down
+U+1103A | ◌𑀺 | right | 0 | small | no | 1 | the vowel i: a short bar to the right from the top of the letter, whose end turns up
+U+1103B | ◌𑀻 | right | 0 | small | no | 1 | the vowel ii: a short bar to the right from the top of the letter, with two short strokes up
+U+1103C | ◌𑀼 | right | 0 | small | no | 1 | the vowel u: a short bar to the right from the foot of the letter, or a short stroke down
+U+1103D | ◌𑀽 | right | 0 | small | no | 2 | the vowel uu: two short bars to the right from the foot of the letter, or two short strokes down
+U+1103E | ◌𑀾 | left | 0 | small | no | 1 | the vowel vocalic r: a short bar to the left from the foot of the letter
+U+1103F | ◌𑀿 | left | 0 | small | no | 2 | the vowel vocalic rr: two short bars to the left from the foot of the letter
+U+11040 | ◌𑁀 | below | 0 | small | yes | 1 | the vowel vocalic l: a small lying letter S below
+U+11041 | ◌𑁁 | below | 0 | small | yes | 1 | the vowel vocalic ll: a small lying letter S below with a short stroke at its middle
+U+11042 | ◌𑁂 | left | 0 | small | no | 1 | the vowel e: a short bar to the left from the letter
+U+11043 | ◌𑁃 | left | 0 | small | no | 2 | the vowel ai: two short bars to the left from the letter
+U+11044 | ◌𑁄 | left | 0 | small | no | 1/2 | the vowel o: a short bar to the left and one to the right
+U+11045 | ◌𑁅 | left | 0 | small | no | 2/3 | the vowel au: two short bars to the left and one to the right
+U+11046 | ◌𑁆 | above | 0 | small | no | 1 | the sign that takes the vowel away: a bar above; before another consonant that one stands small below instead
+U+11047 | 𑁇 | letter | none | tall | no | 1 | the mark at the end of a part of a sentence: a tall stem
+U+11048 | 𑁈 | letter | none | tall | no | 2 | the mark at the end of a sentence: two tall stems
+U+11049 | 𑁉 | letter | none | normal | no | 1 | a mark: a short bar
+U+1104A | 𑁊 | letter | none | normal | no | 2 | a mark: two short bars, one above the other
+U+1104B | 𑁋 | letter | none | normal | no | 1 | a mark: a long bar
+U+1104C | 𑁌 | letter | none | normal | no | 1 | a mark: a crescent open to the left, crossed by a long bar
+U+1104D | 𑁍 | letter | middle middle | normal/tall | yes | 2/7 | a mark: a lotus flower with eight petals
+U+11052 | 𑁒 | letter | none | normal | no | 1 | the number one: a bar
+U+11053 | 𑁓 | letter | none | normal | no | 2 | the number two: two bars, one above the other
+U+11054 | 𑁔 | letter | none | normal | no | 3 | the number three: three bars, one above the other
+U+11055 | 𑁕 | letter | none | normal | no | 1 | the number four: a cross
+U+11056 | 𑁖 | letter | none | normal | no | 1 | the number five: like Latin h
+U+11057 | 𑁗 | letter | none | normal | no | 1 | the number six: like the digit 3 turned round
+U+11058 | 𑁘 | letter | none | normal | no | 1 | the number seven: a hook over a long slanting tail
+U+11059 | 𑁙 | letter | none | normal | no | 1 | the number eight: a cup whose right side runs down into a slanting tail
+U+1105A | 𑁚 | letter | none | normal | no | 1 | the number nine: like the digit 7 with a round shoulder
+U+1105B | 𑁛 | letter | bottom/middle left/middle | normal | no | 1 | the number ten: a wide ring with a half ring open to the right at its right side
+U+1105C | 𑁜 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | the number twenty: a ring with a bar across it
+U+1105D | 𑁝 | letter | none | normal | yes | 1 | the number thirty: a bar over a long wave that runs down to the left
+U+1105E | 𑁞 | letter | none | normal | yes | 1 | the number forty: a slanting stroke between an arm at the upper left and a tail at the lower right
+U+1105F | 𑁟 | letter | none | normal | yes | 1 | the number fifty: a bar whose right end runs down into a deep hook to the left
+U+11060 | 𑁠 | letter | none | normal | no | 1 | the number sixty: a stem with a bar to the left from its middle
+U+11061 | 𑁡 | letter | none | normal | yes | 1 | the number seventy: a slanting stroke with an arm at the upper left and a tail at the lower right
+U+11062 | 𑁢 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | the number eighty: a wide ring with a stem across it
+U+11063 | 𑁣 | letter | middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | the number ninety: a ring with a cross in it
+U+11064 | 𑁤 | letter | none | normal | no | 1 | the number one hundred: two arches, whose right side runs down into a long slanting tail
+U+11065 | 𑁥 | letter | top middle/right | normal | no | 1 | the number one thousand: like the digit 9
+U+11066 | 𑁦 | letter | none | normal | no | 1 | the digit zero: a dot
+U+11067 | 𑁧 | letter | none | normal | no | 1 | the digit one: a long wave that falls to the right
+U+11068 | 𑁨 | letter | none | normal | no | 1 | the digit two: an arch over a long tail to the right
+U+11069 | 𑁩 | letter | none | normal | no | 1 | the digit three: two small arches over a long tail to the right
+U+1106A | 𑁪 | letter | bottom/middle left/middle | normal | no | 1 | the digit four: a long wave that falls to the right, with a ring under it
+U+1106B | 𑁫 | letter | none | normal | no | 1 | the digit five: a small cup joined to a long stroke that falls to the right
+U+1106C | 𑁬 | letter | none | normal | no | 1 | the digit six: a long stroke that runs down into a round hook to the left
+U+1106D | 𑁭 | letter | none | normal | no | 1 | the digit seven: a curl that runs over into a long stem at the right
+U+1106E | 𑁮 | letter | none | normal | no | 1 | the digit eight: a bar over a half ring that is open to the right
+U+1106F | 𑁯 | letter | none | normal | no | 1 | the digit nine: a small spiral that runs over into a stem at the right
+U+11070 | ◌𑁰 | right | 0 | small | no | 1 | the old Tamil sign that takes the vowel away: a dot at the upper right
+U+11071 | 𑁱 | letter | middle left/middle | normal | no | 2 | a triangle that points to the right, with a dot in it
+U+11072 | 𑁲 | letter | none | normal | no | 2 | a dot, then a stem with a bar to the left at its top and a bar to the right at its foot
+U+11073 | ◌𑁳 | left | 0 | small | no | 2 | the short vowel e of old Tamil: a dot and a short bar to the left
+U+11074 | ◌𑁴 | left | 0 | small | no | 2/3 | the short vowel o of old Tamil: a dot and a short bar to the left, and a short bar to the right
+U+11075 | 𑁵 | letter | none | normal | no | 1 | like Latin J whose left end turns out to the left, with an arch at its right
+U+1107F | 𑁿 | letter | none | normal | no | 5 | the sign that joins two numbers, shown alone: the four corners of a square with a short bar in it

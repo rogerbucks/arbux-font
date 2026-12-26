@@ -1,0 +1,52 @@
+MAHAJANI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Mahajani letters have no line along the top and are as tall as capitals; many have a short stem or tail that leans. Vowels are letters, and one dot stands below.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11150 | 𑅐 | letter | none | normal | no | 1 | three arches in a row, like a round Latin m with one more curve at the left, standing in the upper part of the letter height
+U+11151 | 𑅑 | letter | bottom/middle middle | normal | no | 1 | like the digit 6 with a straight leaning top
+U+11152 | 𑅒 | letter | none | normal | no | 1 | a big curve open at the right whose foot turns inside into a small digit 3
+U+11153 | 𑅓 | letter | none | normal | no | 1 | a stroke rising from the lower left into a cup that leans, with a long right arm
+U+11154 | 𑅔 | letter | none | normal | no | 1 | the letter a, three arches in a row, with a stroke that comes down on it from the upper left
+U+11155 | 𑅕 | letter | none | normal | no | 1 | like the digit 3
+U+11156 | 𑅖 | letter | none | normal | no | 1 | like Latin C whose foot rises at the right, with a short tail down to the left
+U+11157 | 𑅗 | letter | none | normal | no | 2 | a hook open at the left, and a curved stroke like a closing bracket after it
+U+11158 | 𑅘 | letter | none | normal | no | 1 | two hooks one above the other at the left, whose foot swings up into a stem with a tail to the lower right
+U+11159 | 𑅙 | letter | none | normal | no | 1 | a short rise, a deep valley and a long right leg
+U+1115A | 𑅚 | letter | middle/top middle/right | normal | yes/no | 1 | two hooks one above the other at the left, whose foot swings up into a loop that ends in a curl at the lower right
+U+1115B | 𑅛 | letter | middle/top middle | normal | no | 1 | like the digit 9 with a tail that swings to the lower left
+U+1115C | 𑅜 | letter | middle/top right | normal | yes | 1 | the letter cha without the curl: two hooks at the left, a tail to the lower left, and a loop whose stroke ends at the lower right
+U+1115D | 𑅝 | letter | none | normal | no | 1 | a small hook on top of a big curve that is open at the left
+U+1115E | 𑅞 | letter | none | normal | no | 1 | a stroke from the upper left that meets a round letter like Latin C
+U+1115F | 𑅟 | letter | bottom/middle middle | normal | no | 1 | like Greek delta: a ring with a hook on top
+U+11160 | 𑅠 | letter | none | normal | no | 1 | like a slim Latin s turned round at the foot
+U+11161 | 𑅡 | letter | middle/top right | normal | no | 1 | a stroke from the upper left into a deep cup, whose right side ends in an inner loop
+U+11162 | 𑅢 | letter | none | normal | no | 3 | three uprights side by side
+U+11163 | 𑅣 | letter | none | normal | no | 1 | like the digit 2 whose foot is a wave
+U+11164 | 𑅤 | letter | middle left | normal | no | 1 | a small loop at the left that goes on into two arches
+U+11165 | 𑅥 | letter | none | normal | no | 1 | like the digit 3 turned round, with a longer foot
+U+11166 | 𑅦 | letter | none | normal | no | 1 | a hook at the left and an open curve at the right, crossed by a long stroke rising to the right
+U+11167 | 𑅧 | letter | bottom/middle left/middle | normal | no | 1 | a ring at the left with a big arch from it over to the right
+U+11168 | 𑅨 | letter | none | normal | no | 1 | like Latin N drawn by hand, with a long right leg that curves out
+U+11169 | 𑅩 | letter | middle left | normal | no | 1 | a loop at the left with a stroke from the upper left, going on into two arches
+U+1116A | 𑅪 | letter | none | normal | no | 2 | the letter la, like Latin N drawn by hand, with a dot under it
+U+1116B | 𑅫 | letter | middle/top middle | normal | no | 1 | like a tall Latin e
+U+1116C | 𑅬 | letter | none | normal | no | 1 | like a Latin n with a stroke from the upper left
+U+1116D | 𑅭 | letter | none | normal | no | 1 | a hook open at the left
+U+1116E | 𑅮 | letter | none | normal | no | 1 | two arches that meet in the middle and curl in at the feet
+U+1116F | 𑅯 | letter | none | normal | yes | 2 | like Latin U with a tail to the lower right and a dot below
+U+11170 | 𑅰 | letter | none | normal | no | 1 | like Latin s with a long rising top
+U+11171 | 𑅱 | letter | none | normal | no | 2 | two short strokes, one above the other, that rise to the right
+U+11172 | 𑅲 | letter | middle middle/right | normal | no | 2 | a slim curve like Latin s turned round at the foot, with a ring after it
+U+11173 | ◌𑅳 | below | 0 | small | yes | 1 | a dot below
+U+11174 | 𑅴 | letter | none | normal | no | 1 | a dot at half height
+U+11175 | 𑅵 | letter | none | normal | no | 1 | a long stroke that turns up at the foot, like a tick
+U+11176 | 𑅶 | letter | middle/top left | normal | no | 1 | a loop at the left that goes on into three arches, the last one swinging round into a big curve below

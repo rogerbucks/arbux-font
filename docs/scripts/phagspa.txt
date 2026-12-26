@@ -1,0 +1,69 @@
+PHAGSPA: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Phags-pa is written in columns from top to bottom, and the columns run from left to right. A font holds the letters turned a quarter turn to the left, as they are described here: the app turns the whole line. Neighbouring letters join along the top, and a few along the foot or in the middle.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+A840 | ꡀ | letter | none | normal | yes/no | 1 | the letter ka: a stem with three arms to the right, and a short leg under the lowest arm, which bends down
+U+A841 | ꡁ | letter | middle/top middle/right | normal | yes/no | 1 | the letter kha: a stem and a foot like Latin L, joined by a short bar to a box at the upper right
+U+A842 | ꡂ | letter | bottom/middle middle/right | normal | yes/no | 1 | the letter ga: a stem with a bar at its top, joined by a short bar to a box at the lower right
+U+A843 | ꡃ | letter | none | normal | yes/no | 1 | the letter nga: a square arch that runs on into a square cup, whose right side is bent inwards
+U+A844 | ꡄ | letter | middle middle/right | normal | yes/no | 1 | the letter ca: a stem and a tall box side by side under one bar; the right side of the box is bent inwards
+U+A845 | ꡅ | letter | middle/top middle/right, bottom middle/right | normal | yes/no | 1 | the letter cha: a stem joined by a bar to a tall box, and the bar runs on through the box
+U+A846 | ꡆ | letter | none | normal | yes/no | 1 | the letter ja: three uprights on one foot, open at the top; the right one is bent inwards
+U+A847 | ꡇ | letter | none | normal | yes/no | 1 | the letter nya: like Latin E without its middle arm, with a small letter L that hangs from the top bar
+U+A848 | ꡈ | letter | none | normal | yes/no | 1 | the letter ta: a stem with two arms to the right, in the middle and at the foot, and a hook on the middle arm that opens to the right
+U+A849 | ꡉ | letter | middle left/middle, middle middle/right | normal | yes/no | 1 | the letter tha: two bays side by side under one bar, each closed below by a curve that falls to the right
+U+A84A | ꡊ | letter | none | normal | yes/no | 1 | the letter da: a stem joined near its foot by a curve to a second stem that is bent inwards
+U+A84B | ꡋ | letter | bottom/middle middle/right | normal | yes/no | 1 | the letter na: a stem and a bar that turns back down into a loop
+U+A84C | ꡌ | letter | none | normal | yes/no | 1 | the letter pa: a bar at the top that turns down at the right, along the foot, up again and over to the left into a leg
+U+A84D | ꡍ | letter | middle/top middle | normal | yes/no | 1 | the letter pha: a stem and a bar at the top that turns down at the right, along the foot, up again and back to the stem
+U+A84E | ꡎ | letter | middle/top middle | normal | yes | 1 | the letter ba: a stem and a bar at the top that turns down at the right, round a bowl and back to the stem
+U+A84F | ꡏ | letter | bottom/middle middle/right | normal | yes/no | 1 | the letter ma: a bar at the top that turns back down into a loop, whose end crosses it and runs left into a leg
+U+A850 | ꡐ | letter | middle/top left/middle | normal | yes/no | 1 | the letter tsa: a stem and a bar at the top, from which a round coil hangs that is also joined to the stem
+U+A851 | ꡑ | letter | none | normal | yes/no | 1 | the letter tsha: a stem, and at its right a letter like the digit 5 under one bar
+U+A852 | ꡒ | letter | middle/top left/middle | normal | yes/no | 1 | the letter dza: two stems under a bar, with a shorter stem between them that is joined to the right one above and to the left one below
+U+A853 | ꡓ | letter | middle/top middle/right | normal | yes/no | 1 | the letter wa: a stem with a foot like Latin L, joined to a short stem with a leaf at its right
+U+A854 | ꡔ | letter | middle middle/right | normal | yes/no | 1 | the letter zha: a stem with a foot like Latin L, and a loop that hangs from the bar at its top
+U+A855 | ꡕ | letter | none | normal | yes/no | 1 | the letter za: three legs under one bar; the right one is bent inwards
+U+A856 | ꡖ | letter | none | normal | yes/no | 1 | the small letter a: a stem with a foot, and a bar at the top that steps down into a square cup
+U+A857 | ꡗ | letter | none | normal | yes/no | 1 | the letter ya: like the digit 3 with a straight top bar, and its other two arms are straight too
+U+A858 | ꡘ | letter | none | normal | yes/no | 1 | the letter ra: like Latin H whose right side is bent inwards
+U+A859 | ꡙ | letter | none | normal | yes/no | 1 | the letter la: a bar at the top that turns down at the right, back to the left in a step, and down into a stem with a foot
+U+A85A | ꡚ | letter | none | normal | yes/no | 1 | the letter sha: a bar at the top, a stem at its left that turns along the foot and up into a square arch
+U+A85B | ꡛ | letter | none | normal | yes/no | 1 | the letter sa: a bar at the top that turns back down to a short stem, and a leaning cup at its right
+U+A85C | ꡜ | letter | none | normal | yes/no | 1 | the letter ha: a stem joined near its foot to a leaning letter like S, whose top ends in a small hook
+U+A85D | ꡝ | letter | none | normal | yes/no | 1 | the letter a: a bar at the top that turns back down to a short stem, and a bowl below like the lower half of the digit 3
+U+A85E | ꡞ | letter | none | normal | yes/no | 1 | the vowel i: a bar at the top that turns back down into an open loop, and a stem at its left when no letter stands before it
+U+A85F | ꡟ | letter | none | normal | yes/no | 1 | the vowel u: a round coil, joined to a stem at its left when no letter stands before it; after a letter it is smaller and stands under a bar
+U+A860 | ꡠ | letter | none | normal | yes/no | 1 | the vowel e: a stem with a bar at its top and a slanting stroke that rises from its foot, and a second stem at its left when no letter stands before it
+U+A861 | ꡡ | letter | none | normal | yes/no | 1 | the vowel o: like Latin K; after a letter it has no stem and stands on a bar in the middle of the height
+U+A862 | ꡢ | letter | middle/top left/middle | normal | yes/no | 1 | the letter qa: a stem with a foot and a bar at the top that turns back down, round to the stem
+U+A863 | ꡣ | letter | middle/top left/middle, middle/top middle/right | normal | yes/no | 1 | the letter xa: a stem with a foot, and two short bays side by side under the bar at its top
+U+A864 | ꡤ | letter | middle/top middle/right | normal | yes/no | 1 | the letter fa: a stem joined near its foot to a leaning letter like S, which runs on into a narrow wedge that points down
+U+A865 | ꡥ | letter | bottom left/middle | normal | yes/no | 1 | the letter gga: a stem with a bar at its top, and a foot that turns back up and round to the stem
+U+A866 | ꡦ | letter | none | normal | yes/no | 1 | the vowel ee: a narrow square cup whose right side is bent inwards
+U+A867 | ꡧ | letter | middle/top middle | normal | yes/no | 1 | the second letter wa: a narrow triangle that points down
+U+A868 | ꡨ | letter | none | normal | yes/no | 1 | the second letter ya: a narrow cup with a pointed foot at the left
+U+A869 | ꡩ | letter | none | normal | yes/no | 1 | the letter tta: a stem with two arms to the right, at its top and in the middle, and a hook under the middle arm that opens to the right
+U+A86A | ꡪ | letter | bottom/middle middle/right, bottom/middle left/middle | normal | yes/no | 1 | the letter ttha: two bays side by side on one foot, each closed above by a curve that rises to the right
+U+A86B | ꡫ | letter | none | normal | yes/no | 1 | the letter dda: a stem joined near its top by a curve to a second stem that is bent inwards
+U+A86C | ꡬ | letter | middle/top middle/right | normal | yes/no | 1 | the letter nna: a stem and a foot that turns back up into a loop
+U+A86D | ꡭ | letter | none | normal | yes/no | 1 | the letter ya in its second shape: like the digit 3 with a straight top bar, and its other two arms curve at their ends
+U+A86E | ꡮ | letter | none | normal | yes/no | 1 | the letter sha in its second shape: a bar at the top, a stem at its left whose foot slants up into a square arch
+U+A86F | ꡯ | letter | none | normal | yes/no | 1 | the letter ha in its second shape: a stem joined near its foot to a leaning letter like S, whose top falls to the right
+U+A870 | ꡰ | letter | middle/top right | normal | yes/no | 1 | the letter fa in its second shape: a stem joined near its foot to a leaning letter like S, then a small arch, then a narrow wedge that points down
+U+A871 | ꡱ | letter | none | normal | yes/no | 1 | the second letter ra: like the digit 7
+U+A872 | ꡲ | letter | none | normal | yes/no | 1 | the first letter ra: a stem with a short bar to the right in the middle
+U+A873 | ꡳ | letter | none | normal | yes/no | 2 | the sign for a nasal sound: a drop that points to the left, inside a bow that opens to the left
+U+A874 | ꡴ | letter | none | normal | yes/no | 2 | a sign at the start of a text: like the digit 9, with a bow at its right
+U+A875 | ꡵ | letter | none | normal | yes/no | 2 | a double sign at the start of a text: two hooks one above the other, like the digit 3, with two bows at the right
+U+A876 | ꡶ | letter | none | normal | yes/no | 1 | the shad, which ends a part of a text: one upright
+U+A877 | ꡷ | letter | none | normal | yes/no | 2 | the double shad, which ends a text: two uprights

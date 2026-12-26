@@ -1,0 +1,51 @@
+MULTANI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Multani letters are as tall as capitals and stand side by side without joining. The script has no vowel signs, so consonants are written alone.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11280 | 𑊀 | letter | none | tall | no | 1 | like a Latin n, with a tall arm that rises from its shoulder and bends to the right
+U+11281 | 𑊁 | letter | none | tall | no | 1 | like the digit 6 whose bowl stays open
+U+11282 | 𑊂 | letter | none | tall | no | 1 | a tall open curve whose foot turns up into a small digit 3 inside
+U+11283 | 𑊃 | letter | none | normal | no | 1 | an arch that stays above the line
+U+11284 | 𑊄 | letter | none | normal | no | 1 | like the digit 2 with a round dot at its foot
+U+11285 | 𑊅 | letter | none | normal | no | 1 | a stem under a short bar, whose foot spreads into a long hook to the left and a short one to the right
+U+11286 | 𑊆 | letter | none | normal | no | 2 | a small bow open at the left, and a stem whose foot turns to the right
+U+11288 | 𑊈 | letter | none | normal | no | 1 | two cups side by side, the right one on a stem whose foot turns to the right
+U+1128A | 𑊊 | letter | none | normal | no | 1 | a long leaning S whose foot curls up at the left
+U+1128B | 𑊋 | letter | bottom/middle middle | tall | no | 3 | a loop whose two arms cross and rise, with two short slanting strokes between the arms
+U+1128C | 𑊌 | letter | none | normal | no | 1 | like the digit 3 with a stem at its upper right, whose foot turns to the right
+U+1128D | 𑊍 | letter | bottom/middle middle/right | normal | yes/no | 1 | like the digit 2 with a round dot at its foot, joined to a loop whose two arms cross
+U+1128F | 𑊏 | letter | none | normal | no | 1 | like the digit 3 with a round dot at its foot, and a short stem at its upper right
+U+11290 | 𑊐 | letter | none | normal | no | 1 | a bar with a big curve like Latin C hanging from it
+U+11291 | 𑊑 | letter | bottom/middle middle/right | normal | no | 1 | like the digit 6 with a small ring at its foot
+U+11292 | 𑊒 | letter | none | normal | no | 1 | a long leaning S with a pointed foot at the left
+U+11293 | 𑊓 | letter | none | normal | no | 1 | a big bow open at the left, with two slanting strokes inside
+U+11294 | 𑊔 | letter | middle/top right | normal | no | 1 | a stem with a hook at its top left, whose foot runs up into a tall ring
+U+11295 | 𑊕 | letter | none | normal | no | 3 | three stems side by side whose feet turn to the right, the first one shorter
+U+11296 | 𑊖 | letter | none | normal | no | 1 | like the digit 3
+U+11297 | 𑊗 | letter | none | normal | no | 1 | a bowl that opens to the right with two long arms, a hook at its upper left and a small tail below
+U+11298 | 𑊘 | letter | none | normal | no | 1 | two arches one after the other, stepping down to the right, the second with a long foot that curls up
+U+11299 | 𑊙 | letter | none | normal | no | 1 | a box open at the upper right, under a bar, with a tail at its lower right
+U+1129A | 𑊚 | letter | none | normal | no | 1 | a big bow open at the left, with one slanting stroke inside
+U+1129B | 𑊛 | letter | none | normal | no | 1 | a cup on a stem whose foot turns to the right, like the digit 4 with a round bowl
+U+1129C | 𑊜 | letter | none | normal | no | 1 | a cup whose left side bends over at the top, on a stem whose foot turns to the right
+U+1129D | 𑊝 | letter | none | normal | no | 1 | like the Greek letter epsilon, joined at its foot to a tall stem whose foot turns to the right
+U+1129F | 𑊟 | letter | none | normal | no | 1 | like the digit 3 with a dot at the end of its middle stroke
+U+112A0 | 𑊠 | letter | none | normal | no | 1 | like Latin n with a hook at its top left and a foot that turns to the right
+U+112A1 | 𑊡 | letter | middle/top middle | normal | no | 1 | like the digit 8 whose right side is a tall stem that closes it, with a foot that turns to the right
+U+112A2 | 𑊢 | letter | bottom/middle middle | normal | no | 1 | a loop whose two arms cross and rise
+U+112A3 | 𑊣 | letter | none | normal | no | 1 | a big bow open at the left, crossed by a long slanting stroke
+U+112A4 | 𑊤 | letter | none | normal | no | 1 | like the Greek letter epsilon with a long foot
+U+112A5 | 𑊥 | letter | none | normal | no | 1 | two arches one after the other, stepping down to the right, with a long stroke that rises from where they meet
+U+112A6 | 𑊦 | letter | none | normal | no | 1 | like Latin S
+U+112A7 | 𑊧 | letter | none | normal | no | 1 | two arches one after the other, stepping down to the right, with a tail from the second that curls up at the right
+U+112A8 | 𑊨 | letter | none | normal | no | 1 | like the digit 3 with a small arch at its middle right
+U+112A9 | 𑊩 | letter | none | normal | no | 2 | a sign that ends a section: two dots, the lower one a little to the right

@@ -1,0 +1,99 @@
+GRANTHA: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Grantha letters are as tall as capitals and many begin with a tall curl. Vowel signs stand before, after or above the letter. Consonants that meet without a vowel stand under one another.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11300 | ◌𑌀 | above | 1 | small | no | 1 | the nasal sign: a small ring above
+U+11301 | ◌𑌁 | above | 0 | small | no | 2 | the sign candrabindu: a small cup above with a dot in it
+U+11302 | 𑌂 | letter | bottom/middle middle | normal | no | 1 | the nasal sign: a ring after the letter, low
+U+11303 | 𑌃 | letter | top middle, bottom middle | normal | no | 2 | the sign for a final h: two rings after the letter, one above the other
+U+11305 | 𑌅 | letter | middle/top left/middle, bottom/middle left/middle, bottom/middle right | normal | no | 1 | a box with a bar to the right over a wide ring, joined by a bar to a small cup at the right
+U+11306 | 𑌆 | letter | middle/top left/middle, bottom/middle left/middle, bottom/middle middle/right | normal | yes | 1 | the letter a with a long tail that sweeps round below it to the left
+U+11307 | 𑌇 | letter | middle/top left | normal | no | 1 | two arches with a small ring in the left one, whose right side runs under them and back into a foot to the right
+U+11308 | 𑌈 | letter | middle middle/right, middle left, middle right | normal | no | 3 | a stem and a cup that hang from a bar, with a small ring at each side
+U+11309 | 𑌉 | letter | middle/top left | normal | no | 1 | like the digit 2 with a ring inside its top and a very long foot
+U+1130A | 𑌊 | letter | middle/top left, middle middle | normal | no | 2 | the letter u whose long foot carries a small curl and two stems under a bar
+U+1130B | 𑌋 | letter | top left, top right, bottom middle | normal | yes | 1 | two small curls over a wide bow, which runs into two round feet
+U+1130C | 𑌌 | letter | middle middle/right, bottom/middle left | normal | no | 1 | a tall curl with a ring at its foot, then a stem and a cup that hang from a bar
+U+1130F | 𑌏 | letter | bottom/middle middle/right, bottom/middle left | normal | no | 1 | a tall curl with a ring at its foot, a second arch, a loop, and a stem under a bar
+U+11310 | 𑌐 | letter | bottom/middle right, bottom/middle left, bottom/middle left/middle | tall | no | 2 | a very tall arch with a ring at its left foot, followed by the letter ee
+U+11313 | 𑌓 | letter | bottom/middle left | normal | yes | 1 | a tall curl with a ring at its foot, whose right side ends in a bar with a short stem below
+U+11314 | 𑌔 | letter | bottom/middle left, bottom/middle middle | normal | yes | 2 | the letter oo followed by a curl and two stems under a bar
+U+11315 | 𑌕 | letter | middle/top left/middle, bottom/middle left/middle, bottom/middle right | normal | no | 1 | a box with a bar to the right over two round feet, with a ring at the right
+U+11316 | 𑌖 | letter | bottom/middle left | normal | no | 1 | a tall curl with a ring at its foot, whose right side turns back and then runs along the line to a stem
+U+11317 | 𑌗 | letter | none | normal | yes | 1 | a cup that runs into an arch, whose right side sweeps below to the left and down
+U+11318 | 𑌘 | letter | bottom/middle left | normal | no | 1 | a tall curl with a ring at its foot, joined along the line to two stems
+U+11319 | 𑌙 | letter | middle/top left | normal | yes | 1 | the letter i with a short stem below its foot
+U+1131A | 𑌚 | letter | middle/top left | normal | no | 1 | a bow with a ring inside its top, on a long bar along the line that ends in a stem
+U+1131B | 𑌛 | letter | middle/top left, middle right | normal | no | 1 | a bow with a ring inside its top, on a long bar along the line that ends in a narrow arch
+U+1131C | 𑌜 | letter | middle/top left | normal | yes | 1 | two arches with a small ring in the left one, whose right side runs under them and back in a wave to the right
+U+1131D | 𑌝 | letter | bottom/middle left/middle | normal | no | 1 | a stem under a bar, a second stem with a small box at its foot, and a big bowl open at the top
+U+1131E | 𑌞 | letter | middle/top middle/right, middle/top left, bottom/middle middle | normal | yes | 1 | a small ring with an arch, joined to a box over a wide ring, whose right side sweeps round below to the left
+U+1131F | 𑌟 | letter | none | normal | yes | 1 | like Latin L with a long foot and a short stem below it
+U+11320 | 𑌠 | letter | middle middle | normal | no | 1 | a big ring
+U+11321 | 𑌡 | letter | top left | normal | no | 1 | like the digit 2 with a ring inside its top, whose foot makes two bowls and rises into a tall right side
+U+11322 | 𑌢 | letter | top middle/right, top left | normal | no | 1 | like the letter dda, with a second small ring at the top of its right side
+U+11323 | 𑌣 | letter | bottom/middle middle/right, bottom/middle left/middle, bottom/middle left | normal | no | 1 | a tall curl with a ring at its foot, two loops that hang from arches, and a stem under a bar
+U+11324 | 𑌤 | letter | middle/top left/middle, bottom/middle left/middle | normal | yes | 1 | a box with a bar to the right over a wide ring, whose right side sweeps below to the left and down
+U+11325 | 𑌥 | letter | middle/top right | normal | yes | 1 | a cup joined to a deeper bowl, whose right side ends in a ring at the top
+U+11326 | 𑌦 | letter | middle/top left/middle | normal | yes | 1 | like the digit 2 with a ring inside its top and a short stem below its foot
+U+11327 | 𑌧 | letter | none | normal | yes | 1 | a cup joined to a deeper bowl, whose right side curls in at the top
+U+11328 | 𑌨 | letter | none | normal | yes | 1 | two stems under a bar, the second one with an arch whose right side sweeps below to the left and down
+U+1132A | 𑌪 | letter | bottom/middle left | normal | no | 1 | a tall curl with a ring at its foot, joined by a long bar along the line to a stem
+U+1132B | 𑌫 | letter | middle right, bottom/middle left | normal | no | 1 | a tall curl with a ring at its foot, joined by a bar along the line to a narrow arch
+U+1132C | 𑌬 | letter | bottom/middle left | normal | no | 1 | a tall curl with a ring at its foot, a second arch, and a stem joined to it along the line
+U+1132D | 𑌭 | letter | bottom/middle left | normal | yes | 1 | a tall curl with a ring at its foot, a cup and an arch, whose right side sweeps below to the left and down
+U+1132E | 𑌮 | letter | top left/middle | normal | yes | 1 | like the digit 2 with a ring inside its top and a round foot that comes up at the right
+U+1132F | 𑌯 | letter | none | normal | no | 1 | a round cup joined to a square cup
+U+11330 | 𑌰 | letter | middle middle | normal | no | 1 | a stem and a cup that hang from a bar
+U+11332 | 𑌲 | letter | none | tall | yes | 1 | two small bowls inside a big spiral, whose end rises high at the right
+U+11333 | 𑌳 | letter | bottom/middle left | normal | no | 1 | a tall curl with a ring at its foot, and a second arch that turns back into a foot to the right
+U+11335 | 𑌵 | letter | bottom/middle left | normal | no | 1 | a tall curl with a ring at its foot, joined by a short bar along the line to a stem
+U+11336 | 𑌶 | letter | middle middle/right | normal | no | 1 | two cups side by side, the right one hanging from a bar
+U+11337 | 𑌷 | letter | middle/top middle/right, bottom/middle left, bottom/middle right | normal | yes | 1 | a tall curl with a ring at its foot, joined to a loop whose long leg goes down across the line
+U+11338 | 𑌸 | letter | bottom/middle left | normal | no | 1 | a tall curl with a ring at its foot, a narrow arch, and a bowl whose right side curls in at the top
+U+11339 | 𑌹 | letter | bottom/middle left | normal | yes | 1 | a tall curl with a ring at its foot and two arches, whose right side sweeps below to the left and down
+U+1133B | ◌𑌻 | below | 0 | small | yes | 1 | a sign for borrowed sounds: a dot below
+U+1133C | ◌𑌼 | below | 0 | small | yes | 2 | a sign for borrowed sounds: two dots below
+U+1133D | 𑌽 | letter | none | normal | yes | 1 | the avagraha: a zigzag like a flash of lightning
+U+1133E | 𑌾 | letter | none | normal | no | 1 | the vowel sign aa: two stems under a bar
+U+1133F | 𑌿 | letter | none | tall | no | 1 | the vowel sign i: a tall stem after the letter, whose top bends over the letter and curls in
+U+11340 | ◌𑍀 | above | 1 | small | no | 1 | the vowel sign ii: a stroke above that bends to the right and ends in a small ring
+U+11341 | 𑍁 | letter | middle/top right | normal | no | 1 | the vowel sign u: a bar at the top with a ring hanging from its right end
+U+11342 | 𑍂 | letter | middle/top middle | tall | no | 1 | the vowel sign uu: a bar at the top that curls up into a big bow open at the left
+U+11343 | 𑍃 | letter | under left/middle | normal | yes | 1 | the vowel sign vocalic r: a stem under a bar, that goes far down and ends in a ring at the left
+U+11344 | 𑍄 | letter | under left/middle | normal | yes | 1 | the vowel sign vocalic rr: a stem under a bar, that goes far down and ends in a double loop at the left
+U+11347 | 𑍇 | letter | bottom/middle middle | tall | no | 1 | the vowel sign ee, before the letter: a very tall arch with a ring at its left foot
+U+11348 | 𑍈 | letter | bottom/middle left, bottom/middle right | tall | no | 2 | the vowel sign ai, before the letter: two very tall arches with rings at their left feet
+U+1134B | 𑍋 | letter | bottom/middle left | tall | no | 14 | the vowel sign oo: the sign ee before the letter and the sign aa after it
+U+1134C | 𑍌 | letter | bottom/middle left, bottom/middle middle/right | tall | no | 14 | the vowel sign au: the sign ee before the letter, and a curl with two stems under a bar after it
+U+1134D | ◌𑍍 | above | 0 | small | no | 1 | the sign that takes the vowel away: like a small Greek letter epsilon above, with a long top
+U+11350 | 𑍐 | letter | middle middle/right, middle/top left, under left/middle | tall | yes | 1 | the sacred syllable om: the letter oo, whose foot curls into a loop below and a long stroke that rises through the letter
+U+11357 | 𑍗 | letter | bottom/middle left | normal | no | 1 | the sign that makes the vowel au: a tall curl with a ring at its foot, and two stems under a bar
+U+1135D | 𑍝 | letter | none | tall | yes | 1 | the sign for a drawn-out vowel: a stack of small curves open at the right, with a tail up at the top
+U+1135E | 𑍞 | letter | middle/top middle | normal | no | 2 | a sign of Vedic chant: a wide bowl with a ring over it
+U+1135F | 𑍟 | letter | top middle | normal | yes | 3 | a sign of Vedic chant: two wide bowls, one in the other, with a ring over them
+U+11360 | 𑍠 | letter | top left, top middle, bottom left/middle | normal | yes | 2 | the letter vocalic r followed by a sign like the digit 3
+U+11361 | 𑍡 | letter | middle middle, bottom/middle left | normal | yes | 2 | the letter vocalic l followed by a sign like the digit 3
+U+11362 | 𑍢 | letter | middle middle/right, bottom/middle left | normal | no | 1 | the vowel sign vocalic l: the same shape as the letter vocalic l
+U+11363 | 𑍣 | letter | middle middle/right, bottom/middle left | tall | yes | 1 | the vowel sign vocalic ll: the letter vocalic l, whose cup runs up into a big loop that sweeps round below to the left
+U+11366 | ◌𑍦 | above | 1 | small | no | 1 | a small digit 0 above: a ring
+U+11367 | ◌𑍧 | above | 2 | small | no | 1 | a small digit 1 above: a box with a bar to the right over a ring, with a hook at the right
+U+11368 | ◌𑍨 | above | 1 | small | no | 1 | a small digit 2 above: a ring with a foot to the right
+U+11369 | ◌𑍩 | above | 0 | small | no | 1 | a small digit 3 above: two stems under a bar, with an arch on a foot
+U+1136A | ◌𑍪 | above | 2 | small | no | 1 | a small digit 4 above: a box over a ring, with a bar to the right that ends in a short stem
+U+1136B | ◌𑍫 | above | 0 | small | no | 1 | a small digit 5 above: two stems under a bar inside a big round curve
+U+1136C | ◌𑍬 | above | 2 | small | no | 1 | a small digit 6 above: a box over a ring, with a bar to the right on two stems
+U+11370 | ◌𑍰 | above | 3 | small | no | 1 | a small letter a above
+U+11371 | ◌𑍱 | above | 3 | small | no | 1 | a small letter ka above
+U+11372 | ◌𑍲 | above | 0 | small | no | 1 | a small letter na above
+U+11373 | ◌𑍳 | above | 1 | small | no | 1 | a small letter va above with the vowel sign i
+U+11374 | ◌𑍴 | above | 0 | small | no | 1 | a small letter pa above: a square cup
