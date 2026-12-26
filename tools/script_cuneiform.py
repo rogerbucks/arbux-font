@@ -7,7 +7,7 @@ from signs import samples, sign_script
 SCRIPT = dict(tag="xsux")
 GALLERY = ("Middle East", "Sumerian, Akkadian, Hittite and other languages of the ancient Middle East", None)
 METRICS = (1240, -400)
-OPT = dict(high=1.2, width=(0.56, 0.28))
+OPT = dict(high=1.2, width=(0.56, 0.2))
 FORMS = sign_script(globals(), "cuneiform", side=0.8, **OPT)
 ABOUT = "Cuneiform signs are groups of wedges pressed into clay: upright, lying, slanting and hooked. Many signs hold another sign inside."
 _l, _words = samples(FORMS)
