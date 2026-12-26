@@ -226,3 +226,11 @@ def finish(path, woff2):
 
 
 FEATURES = joining_rules()
+
+ACCEPTED = {"small knobs drawn on purpose": ["uni0876", "uni0876.fina", "uni0876.lig", "uni0879", "uni06DD", "u10ED0"], "where two strokes meet, inside a small phrase": ["uniFBC3", "uniFBC5",
+            "uniFBC6", "uniFBC7", "uniFBC8", "uniFBC9", "uniFBCA", "uniFBCC", "uniFBCD", "uniFBCE", "uniFBCF", "uniFBD1", "uniFBD2", "uniFD40", "uniFD44", "uniFD46", "uniFD47", "uniFD48", "uniFD49",
+            "uniFD4A", "uniFD4C", "uniFD4D", "uniFD4F", "uniFD90", "uniFD91", "uniFDC8", "uniFDCB", "uniFDCC", "uniFDCD", "uniFDCE", "uniFDCF", "uniFDFB", "uniFDFE", "uniFDFF", "u10ED1", "u10ED2",
+            "u10ED3", "u10ED6", "uni0898", "uni08DA", "uni08DB", "uni08DD", "uni08DF", "uni0899", "uni089A", "u10EFD"], "where two strokes meet": ["uni06C1.medi", "uni06C2.medi", "uni06C5",
+            "uni06C5.fina", "uni0874.fina", "uni0875.fina", "uni0877.lig", "uni087D.fina", "uni0880.fina", "uni0881.lig", "uni088E", "uni08AA", "uni08AA.fina", "uni08AC", "uni08AC.fina", "uni060F",
+            "uni0890", "uni08C9", "u10ECA", "u10E60", "u10E6E", "u10E71", "u10E76", "uni0662", "uni0663", "uni0666", "u1EE82", "u1EE87", "u1EE97", "uni0883", "uni0612", "uni06D9", "uni06DA",
+            "uni06E1", "uni08CA", "uni08E5", "uni08EC", "uni08FB", "uni08FC", "uni08EF", "u10EF2"]}      # looked at zoomed in (qa_zoom.py)

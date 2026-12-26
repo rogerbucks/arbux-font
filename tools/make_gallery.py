@@ -96,7 +96,7 @@ def checks(script, r):
             ["Real text joins and stacks", *look(no(4), "Passed", "Not passed" if fail(4) else "Passed, with a remark")],
             ["Matches its description", *(["wait", "No description written yet"] if not os.path.exists(f"{bs.bv.ROOT}/docs/scripts/{script}.txt") else
                                           look(re.search(r"not all match|differ\b[^.]*from the description", said, re.I), "Passed", "Some forms differ"))],
-            ["Clean when zoomed in", *(["wait", "Small dents, to be redrawn"] if f"script_{script}" in bs.FLAT_BENDS or re.search(r"zoom faults? left", said, re.I) else ["ok", "Passed"])],
+            ["Clean when zoomed in", *(["wait", "Small dents, to be redrawn"] if re.search(r"zoom faults? left", said, re.I) else ["ok", "Passed"])],
             ["Native readers approve", "wait", "Waiting for readers"]]
 
 

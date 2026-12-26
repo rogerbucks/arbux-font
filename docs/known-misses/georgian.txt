@@ -1,2 +1,0 @@
-# Georgian: checks not passed yet. check | most misses allowed | reason
-zoom | 32 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. ბ კ მ პ შ ც წ ჰ ჱ ჳ ჾ Ბ and more

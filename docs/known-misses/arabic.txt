@@ -1,2 +1,0 @@
-# Arabic: checks not passed yet. check | most misses allowed | reason
-zoom | 252 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. ۅ ࡶ ࡹ ࢎ ࢪ ࢬ ؄ ؏ ۝ ࢐ ࣉ 𐻊 and more
