@@ -3,7 +3,8 @@
     python3 tools/make_gallery.py --fonts build/scripts --links links.json      # everything goes in build/gallery/
 
 --fonts takes one or more folders of preview fonts; the first folder that has a script wins. Scripts without a font are left out.
---links is a JSON file {script: address of its reader test}, with "small" for the page that the smaller scripts share.
+--links is a JSON file {script: address of its reader test}, with "small" for the page that
+the smaller scripts share and "on small" for the list of scripts that are on it now.
 Everything else is read from the repo: characters and their descriptions (docs/scripts/), results and weak spots
 (docs/overseas-scripts.md and docs/overseas/), sample words (make_reader_page.py). A new script says where it belongs with GALLERY in its module, or a line in WHERE. How to publish: docs/overseas-scripts.md.
 """
@@ -167,7 +168,7 @@ def about(script):
 
 def woff2(path):
     """The font as text, to go in the script's own file: one file a script keeps the number to publish small."""
-    f = TTFont(path); f.flavor = "woff2"; b = io.BytesIO(); f.save(b); return base64.b64encode(b.getvalue()).decode()
+    f = TTFont(path, recalcTimestamp=False); f.flavor = "woff2"; b = io.BytesIO(); f.save(b); return base64.b64encode(b.getvalue()).decode()
 
 
 def one(job):
@@ -181,7 +182,7 @@ def one(job):
     if not pic:
         word = "".join(qa.config(s)["letters"][:4]); pic = picture(path, word, rtl)
     d["word"] = word; d["font"] = woff2(path); json.dump(d, open(f"{OUT}/scripts/{s}.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
-    test = links.get(s) or (f"{links['small']}#{s}" if s in reader.SMALL and "small" in links else "")
+    test = links.get(s) or (f"{links['small']}#{s}" if s in links.get("on small", ()) else "")
     return code, dict(key=s, name=name, region=region, about=about(s), count=int(re.match(r"[\d,]+", r["count"])[0].replace(",", "")), box=pic[0], path=pic[1], look=[c[0] for c in d["checks"] if c[1] == "look"], test=test)
 
 
