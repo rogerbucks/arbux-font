@@ -12,13 +12,14 @@ sums up the rest. Make that one required in the repository settings.
 | Font Bakery, Sans and Mono | Same | Yes, on FAIL or ERROR |
 | Single-weight and Micro fonts build | Same | Yes |
 | Colour emoji: all 3,944, and the playing cards, are there, in colour, each as one picture (`qa_colour.py`), and Font Bakery | Same | Yes |
+| Nothing hidden, swapped or altered (`qa_integrity.py`): keyboard characters show their own shapes, no default letter changes, no unexpected text or data, and the web fonts in `fonts/` match the drawings | Same | Yes |
 | README pictures and facts match the fonts in `fonts/` (`make_readme.py --check`) | Same | Yes |
 | Look-alike letters (`qa_confusables.py`) | Same | Not yet, it only warns |
 
 - The full `tools/build_all.py` runs nightly on `main`, once this workflow is on `main`.
 - Font Bakery's `fontdata_namecheck` is left out because it depends on an outside website.
-- The checks rebuild the fonts from `tools/`. Apart from the README check, they do not test the files committed in `fonts/`, so rebuild and commit
-  those with `tools/build_all.py` before a release.
+- The checks rebuild the fonts from `tools/` and compare them with the files in `fonts/`. A change to how Sans, Mono, Micro or Colour is drawn
+  therefore needs `tools/build_all.py` and the rebuilt `fonts/` in the same pull request.
 - Tool versions are pinned in `.github/constraints.txt`.
 - No fixed waits (`sleep`) in tests, and speed tests count operations, not seconds.
 

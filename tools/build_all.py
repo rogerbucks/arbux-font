@@ -54,6 +54,9 @@ if __name__ == "__main__":
     build_colour.main()                     # after copy_woff2: signs that Arbux Sans has keep its drawing
     if not qa_colour.main():
         sys.exit("the colour emoji test failed")
+    import qa_integrity
+    if qa_integrity.main([]):
+        sys.exit("the integrity check failed")
     import make_readme, build_obsidian
     make_readme.main()                      # the README's pictures and facts, drawn from the new fonts
     build_obsidian.main() if hasattr(build_obsidian, "main") else None
