@@ -27,9 +27,9 @@ FLAT_BENDS = {f"script_{s}" for s in ("hebrew", "armenian", "georgian", "korean"
 TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang", "arabic": "arab", "thai": "thai", "lao": "lao ", "hindi": "dev2", "bengali": "bng2", "punjabi": "gur2", "gujarati": "gjr2", "odia": "ory2", "tamil": "tml2", "telugu": "tel2", "kannada": "knd2", "malayalam": "mlm2", "sinhala": "sinh", "cherokee": "cher",
         "lisu": "lisu", "osage": "osge", "deseret": "dsrt", "shavian": "shaw", "olchiki": "olck", "tifinagh": "tfng",
         "osmanya": "osma", "sorasompeng": "sora", "mro": "mroo", "wancho": "wcho",
-        "toto": "toto", "bassavah": "bass", "nagmundari": "nagm", "elbasan": "elba", "warangciti": "wara", "sunuwar": "sunu", "paucinhau": "pauc", "medefaidrin": "medf", "taile": "tale", "kayahli": "kali", "rejang": "rjng", "buginese": "bugi", "tagalog": "tglg", "hanunoo": "hano", "buhid": "buhd", "tagbanwa": "tagb", "vai": "vaii", "thaana": "thaa", "nko": "nko ", "adlam": "adlm", "rohingya": "rohg"}
+        "toto": "toto", "bassavah": "bass", "nagmundari": "nagm", "elbasan": "elba", "warangciti": "wara", "sunuwar": "sunu", "paucinhau": "pauc", "medefaidrin": "medf", "taile": "tale", "kayahli": "kali", "rejang": "rjng", "buginese": "bugi", "tagalog": "tglg", "hanunoo": "hano", "buhid": "buhd", "tagbanwa": "tagb", "vai": "vaii", "thaana": "thaa", "nko": "nko ", "adlam": "adlm", "rohingya": "rohg", "newtailue": "talu", "taiviet": "tavt", "sundanese": "sund", "limbu": "limb", "meeteimayek": "mtei"}
 RTL = {"hebrew", "arabic", "thaana", "nko", "adlam", "rohingya"}
-NAMES = {"olchiki": "Ol Chiki", "sorasompeng": "Sora Sompeng", "bassavah": "Bassa Vah", "nagmundari": "Nag Mundari", "warangciti": "Warang Citi", "paucinhau": "Pau Cin Hau", "taile": "Tai Le", "kayahli": "Kayah Li", "nko": "NKo", "rohingya": "Hanifi Rohingya"}      # where the script's name is more than one word
+NAMES = {"olchiki": "Ol Chiki", "sorasompeng": "Sora Sompeng", "bassavah": "Bassa Vah", "nagmundari": "Nag Mundari", "warangciti": "Warang Citi", "paucinhau": "Pau Cin Hau", "taile": "Tai Le", "kayahli": "Kayah Li", "nko": "NKo", "rohingya": "Hanifi Rohingya", "newtailue": "New Tai Lue", "taiviet": "Tai Viet", "meeteimayek": "Meetei Mayek"}      # where the script's name is more than one word
 SPACE = 0.92               # word space in n-widths, as in Arbux Sans
 
 
@@ -42,7 +42,7 @@ def params(wght, opsz):
 
 def outline(mod, name, st, p, wght, opsz):
     R = (bv.CORNER_W if wght > 400 else bv.WGHT[400]) + bv.WADD[opsz]
-    vs.BENDS = mod.__name__ not in FLAT_BENDS
+    vs.BENDS = mod.__name__ not in FLAT_BENDS; vs.LEANING = getattr(mod, "LEANING", 0)
     return vs.planned((mod.__name__, name), st, p.W, regular=R)
 
 
@@ -63,6 +63,7 @@ def reference(mod, wght):
         l = r = p.sb * mod.SIDES[n] if z is None else 0
         if z:
             l, r = (max(v, p.sb * 0.45) for v in optical_sidebearings(pp, z[0], p.sb * z[1], 0.16 * (z[0][1] - z[0][0])))
+        l -= getattr(mod, "TUCK", {}).get(n, 0) * p.cap     # a sign that reaches under the letter before it
         met[n] = (round(l + x1 - x0 + r), round(l), x1 - x0); shapes[n] = (pp, round(l - x0), met[n][0])
     kern = auto_kern(shapes, p, [n for n, (u, _) in mod.LETTERS.items() if u in mod.KERNED], factor=0.5, minimum=12)
     ok = getattr(mod, "kerned", lambda a, b: True); u = lambda n: mod.LETTERS[n][0]

@@ -236,6 +236,7 @@ def _cap_slim(center, n_from, r):
 ROUND, SQUARE, LEVEL, FLAT, MITER = "round", "square", "level", "flat", "miter"
 BURIED = 28          # units: an end this close to another stroke's centre line is hidden inside it
 FLAT_FROM = 70       # corners turning more than this get a flat tip (v, A, accents) instead of a pointed one,
+LEANING = 0          # letters built of leaning stems: a level stroke meets them in a pointed corner up to this turn
 MITER_MAX = 100      # except arrowheads, which stay pointed up to here
 LEVEL_DEG = 57       # long straight strokes within this angle of upright are cut level (x, A, V feet)
 TRIM_DEG = 65        # flatter ones up to here are cut square, but no taller than a round end (Q tail); so are
@@ -337,7 +338,7 @@ def _classify(runs, solid, tan):
             kinds = (ROUND, ROUND)
         elif all(axis):
             kinds = (SQUARE, SQUARE)
-        elif turn <= (MITER_MAX if head else FLAT_FROM):
+        elif turn <= (MITER_MAX if head else LEANING if any(axis) else FLAT_FROM) or turn <= FLAT_FROM:
             kinds = (MITER, MITER)
         elif any(axis):                                     # N, z, 1: the upright or level stroke makes the corner
             kinds = tuple(SQUARE if x else ROUND for x in axis)

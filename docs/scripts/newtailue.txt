@@ -1,0 +1,96 @@
+NEWTAILUE: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+New Tai Lue letters are round and stand on the line at small-letter height. Many have a tail below the line, and some rise far above it. Vowel signs stand beside their letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1980 | ᦀ | letter | none | normal | yes | 1 | two round bows side by side, the second with a hook below the line
+U+1981 | ᦁ | letter | none | tall | yes | 2 | two round bows side by side, the second with a hook below the line, and a small roof above
+U+1982 | ᦂ | letter | none | normal | no | 1 | two round bowls, open at the foot, that meet in the middle of the top
+U+1983 | ᦃ | letter | bottom/middle middle | normal | yes | 1 | a bow that loops at its foot and ends in a hook below the line
+U+1984 | ᦄ | letter | none | normal | yes | 2 | a slanting double curve, like an S on its side, with a flat curl below
+U+1985 | ᦅ | letter | none | normal | no | 1 | a round arch, nearly closed at its foot
+U+1986 | ᦆ | letter | none | tall | no | 1 | a round arch, nearly closed at its foot, whose left side rises tall and bends to the right
+U+1987 | ᦇ | letter | none | normal | yes | 1 | a tall arch with a small wave inside its foot and a tail that sweeps left below the line
+U+1988 | ᦈ | letter | middle middle | normal | no | 1 | a round letter whose left side is pinched in to the middle
+U+1989 | ᦉ | letter | none | normal | no | 1 | a bow joined to a round bowl that is open at its upper left
+U+198A | ᦊ | letter | none | tall | no | 1 | like the Greek epsilon, joined to a tall stem that bends to the right at its top
+U+198B | ᦋ | letter | none | normal | yes | 1 | a round arch, nearly closed at its foot, with a hook below the line
+U+198C | ᦌ | letter | none | tall | yes | 1 | a round arch with a tall left side that bends to the right, and a hook below the line
+U+198D | ᦍ | letter | none | normal | no | 1 | two round bowls, open at the top, that meet in the middle of the foot
+U+198E | ᦎ | letter | middle left/middle | normal | no | 1 | a ring joined to a bow at its right
+U+198F | ᦏ | letter | none | normal | yes | 1 | like the Greek epsilon under an arch whose right side sweeps left below the line
+U+1990 | ᦐ | letter | none | normal | yes | 1 | a slanting double curve with a small hook below that ends at the left
+U+1991 | ᦑ | letter | none | tall | no | 1 | like the digit 3, whose foot goes round to a tall left side that bends to the right
+U+1992 | ᦒ | letter | middle middle | normal | no | 1 | a wide round letter whose foot is pinched up to the middle
+U+1993 | ᦓ | letter | none | normal | yes | 1 | like Latin c with a hook below the line
+U+1994 | ᦔ | letter | none | tall | no | 1 | a cup whose right side rises tall and bends to the right
+U+1995 | ᦕ | letter | middle/top middle/right | normal | no | 1 | like the Greek epsilon, joined to a tall loop that ends at the right
+U+1996 | ᦖ | letter | none | normal | yes | 1 | a slanting double curve with a small hook below that ends at the right
+U+1997 | ᦗ | letter | none | normal | yes | 1 | two round bowls that meet in the middle of the top, with a tail that curls up below
+U+1998 | ᦘ | letter | none | normal | no | 1 | two round bows side by side
+U+1999 | ᦙ | letter | bottom middle | normal | yes | 1 | a round cup, nearly closed at the top, crossed by an arch that ends in a hook below the line
+U+199A | ᦚ | letter | none | tall | no | 1 | like the Greek epsilon, whose right side rises tall and ends in a flat curl above
+U+199B | ᦛ | letter | under middle | normal | yes | 2 | a slanting double curve with a flat ring below
+U+199C | ᦜ | letter | none | normal | yes | 1/2 | a slanting double curve whose right side runs into a wave below
+U+199D | ᦝ | letter | none | tall | no | 1 | two round bowls that meet in the middle of the top, the left side rising tall
+U+199E | ᦞ | letter | middle middle | normal | no | 1 | a ring, like Latin o
+U+199F | ᦟ | letter | none | normal | no | 1 | a slanting double curve that falls to the right, like an S on its side
+U+19A0 | ᦠ | letter | none | normal | no | 1 | a slanting double curve that rises to the right, like an S on its side
+U+19A1 | ᦡ | letter | none | normal | yes | 1 | like the digit 3 with its lower half below the line
+U+19A2 | ᦢ | letter | none | normal | no | 1 | a round cup, nearly closed at the top
+U+19A3 | ᦣ | letter | none | normal | yes | 1 | like Latin s under an arch whose right side sweeps left below the line
+U+19A4 | ᦤ | letter | none | tall | yes | 2 | like the digit 3 with its lower half below the line, and a small roof above
+U+19A5 | ᦥ | letter | none | tall | no | 2 | a round cup, nearly closed at the top, with a small roof above
+U+19A6 | ᦦ | letter | under middle | normal | yes | 2 | two round bowls that meet in the middle of the top, with a flat ring below
+U+19A7 | ᦧ | letter | bottom/middle middle, under middle | normal | yes | 2 | a bow that loops at its foot, with a flat ring below
+U+19A8 | ᦨ | letter | under middle | normal | yes | 2 | a round arch, nearly closed at its foot, with a flat ring below
+U+19A9 | ᦩ | letter | under middle | tall | yes | 2 | a round arch with a tall left side that bends to the right, and a flat ring below
+U+19AA | ᦪ | letter | under middle | normal | yes | 2 | a bow joined to a round bowl that is open at its upper left, with a flat ring below
+U+19AB | ᦫ | letter | under left/middle | tall | yes | 2 | a round arch with a tall left side that bends to the right, a hook below the line and a flat ring inside it
+U+19B0 | ᦰ | letter | none | normal | no | 2 | two waves, one above the other
+U+19B1 | ᦱ | letter | none | normal | no | 1 | like Latin c turned round
+U+19B2 | ᦲ | letter | over middle, middle middle | tall | no | 1 | a tall narrow ring crossed by an arch
+U+19B3 | ᦳ | letter | none | normal | yes | 1 | like Latin c turned round, with a tail that sweeps right below the line
+U+19B4 | ᦴ | letter | none | normal | yes | 1 | like Latin u with a tail that bends to the right below the line
+U+19B5 | ᦵ | letter | none | normal | no | 1 | a round arch whose right leg turns out at its foot
+U+19B6 | ᦶ | letter | none | normal | no | 2 | two round arches side by side, each with a right leg that turns out at its foot
+U+19B7 | ᦷ | letter | none | tall | no | 1 | a tall Greek epsilon
+U+19B8 | ᦸ | letter | middle/top middle | normal | no | 1 | a tall loop, like a ribbon
+U+19B9 | ᦹ | letter | over left/middle, over middle/right, middle middle | tall | no | 1 | a tall narrow ring crossed by an arch, with an upright in its top half
+U+19BA | ᦺ | letter | none | tall | no | 1 | like Latin c with a tall stroke from its upper end that bends to the left
+U+19BB | ᦻ | letter | none | normal | yes | 1 | like Latin c turned round, with a deep narrow cup below the line at its right
+U+19BC | ᦼ | letter | none | normal | yes | 1 | like Latin u, with a deep narrow cup below the line at its right
+U+19BD | ᦽ | letter | middle left/middle | normal | yes | 1 | a ring, with a deep narrow cup below the line at its right
+U+19BE | ᦾ | letter | middle/top left/middle | tall | no | 1 | a tall loop, like a ribbon, joined to a taller stem that bends to the right
+U+19BF | ᦿ | letter | over left, over middle, middle left/middle | tall | yes | 1 | a tall narrow ring crossed by an arch, with an upright in its top half and a deep narrow cup below the line at its right
+U+19C0 | ᧀ | letter | over left/middle, middle left/middle | tall | yes | 1 | a tall narrow ring crossed by an arch, with a deep narrow cup below the line at its right
+U+19C1 | ᧁ | letter | middle middle, under middle/right | normal | yes | 1 | a ring with a tail that ends in a small ring below the line
+U+19C2 | ᧂ | letter | under middle/right | normal | yes | 1 | a tall arch with a small wave inside its foot and a tail that ends in a small ring below the line
+U+19C3 | ᧃ | letter | under middle/right | normal | yes | 1 | like Latin c with a hook that ends in a small ring below the line
+U+19C4 | ᧄ | letter | bottom middle, under middle/right | normal | yes | 1 | a round cup, nearly closed at the top, crossed by an arch that ends in a small ring below the line
+U+19C5 | ᧅ | letter | under right | normal | yes | 1 | two round bowls that meet in the middle of the top, with a tail that ends in a small ring below the line
+U+19C6 | ᧆ | letter | under middle/right | normal | yes | 1 | like the digit 3 with its lower half below the line, ending in a small ring
+U+19C7 | ᧇ | letter | under middle/right | normal | yes | 1 | a round cup, nearly closed at the top, with a tail that ends in a small ring below the line
+U+19C8 | ᧈ | letter | bottom/middle middle | normal | no | 1 | like the digit 6
+U+19C9 | ᧉ | letter | middle/top middle | normal | no | 1 | like Latin e with a round eye
+U+19D0 | ᧐ | letter | middle middle | normal | no | 1 | the digit zero: a ring
+U+19D1 | ᧑ | letter | none | normal | no | 1 | the digit one: like Latin c turned round
+U+19D2 | ᧒ | letter | none | normal | yes | 1 | the digit two: a tall stem that bends to the left at its top and sweeps left below the line
+U+19D3 | ᧓ | letter | none | normal | yes | 1 | the digit three: like Latin c turned round, with a tail that sweeps right below the line
+U+19D4 | ᧔ | letter | none | normal | yes | 1 | the digit four: like Latin c with a tail that sweeps left below the line
+U+19D5 | ᧕ | letter | none | normal | yes | 1 | the digit five: two arches, the last leg sweeping left below the line
+U+19D6 | ᧖ | letter | none | tall | no | 1 | the digit six: like Latin s, whose foot goes round to a tall left side
+U+19D7 | ᧗ | letter | none | normal | yes | 1 | the digit seven: two arches, the last leg bending to the right below the line
+U+19D8 | ᧘ | letter | none | normal | no | 1 | the digit eight: a pointed roof
+U+19D9 | ᧙ | letter | none | normal | yes | 1 | the digit nine: a curl at the top of a long curve that sweeps right below the line
+U+19DA | ᧚ | letter | none | tall | no | 1 | a second form of the digit one: like Latin c with a tall slanting stroke at its upper right
+U+19DE | ᧞ | letter | none | tall | no | 1 | a wave that ends in a tall stroke bending to the right
+U+19DF | ᧟ | letter | under middle | tall | yes | 2 | a wave that ends in a tall stroke bending to the right, with a flat ring below

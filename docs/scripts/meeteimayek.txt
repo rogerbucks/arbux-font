@@ -1,0 +1,92 @@
+MEETEIMAYEK: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Most Meetei Mayek letters hang from a short bar and are as tall as capitals. Many are named after parts of the body. Vowel signs stand above, below or beside the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+AAE0 | ꫠ | letter | none | normal | no | 1 | an old letter: a tall bow open at the left, with a wave along its foot
+U+AAE1 | ꫡ | letter | none | normal | no | 1 | an old letter: a deep curve under a bar, open at the right
+U+AAE2 | ꫢ | letter | none | normal | no | 1 | an old letter: two waves with curled tops, joined by a bar
+U+AAE3 | ꫣ | letter | none | normal | no | 1 | an old letter: a leaning stem with an arch at its left and a cup at its right
+U+AAE4 | ꫤ | letter | bottom/middle left, bottom/middle middle/right | normal | no | 1 | an old letter: two tall loops and a stem, all joined at the top
+U+AAE5 | ꫥ | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | an old letter: a box that hangs from a bar by a stem through its middle
+U+AAE6 | ꫦ | letter | middle middle | normal | no | 1 | an old letter: a wide round shape, open at its foot, with a loop inside its top
+U+AAE7 | ꫧ | letter | bottom/middle middle | normal | no | 1 | an old letter: a wide arch with a loop inside
+U+AAE8 | ꫨ | letter | none | normal | no | 2 | an old letter: a stem under a bar, with a hook at its right
+U+AAE9 | ꫩ | letter | top left/middle, top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | an old letter: two tall loops hanging from a bar by crossing strokes
+U+AAEA | ꫪ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | an old letter: a tall arch with a bar at its middle and its foot
+U+AAEB | ꫫ | letter | over middle | tall | no | 1 | the vowel ii: a tall stem with a loop at its top, before the letter
+U+AAEC | ◌ꫬ | below | 0 | small | yes | 1 | the vowel uu: a small bowl below with a stem in its middle
+U+AAED | ◌ꫭ | above | 1 | small | no | 1 | the vowel aai: a small ring above with a stroke that rises to the left
+U+AAEE | ꫮ | letter | over middle | tall | no | 1 | the vowel au: a tall stem with a loop at its top and a tick at its right, before the letter
+U+AAEF | ꫯ | letter | over middle | tall | no | 1 | the vowel aau: a tall stem with a loop at its top and a tick at its left, after the letter
+U+AAF0 | ꫰ | letter | none | normal | no | 1 | the comma: a tall stem
+U+AAF1 | ꫱ | letter | none | normal | no | 2 | the question mark: two shallow bows, one above the other, back to back
+U+AAF2 | ꫲ | letter | none | tall | no | 3 | the sign that opens a text: like the digit 3 turned round, under a small bowl with a dot
+U+AAF3 | ꫳ | letter | middle/top middle | normal | no | 1 | the sign for a repeated word: a loop on two crossing legs
+U+AAF4 | ꫴ | letter | none | normal | no | 1 | the sign for a repeated word: a small bow with a leg to the right
+U+AAF5 | ꫵ | letter | top middle | normal | no | 1 | the sign for a final h: a ring on a stem, after the letter
+U+AAF6 | ◌꫶ | below | 0 | small | yes | 1 | the sign that joins two consonants: a plus below
+U+ABC0 | ꯀ | letter | middle/top left, middle/top middle, top middle/right, bottom/middle middle/right, bottom/middle middle, bottom left/middle | normal | no | 1 | a wide box of three rooms under a bar, crossed by a rising stroke
+U+ABC1 | ꯁ | letter | none | normal | no | 1 | a wide round shape, open at its foot, with a short stem inside its top
+U+ABC2 | ꯂ | letter | none | normal | no | 1 | like Latin C hanging from a bar by a short stem at the right
+U+ABC3 | ꯃ | letter | middle/top left/middle | normal | no | 1 | two stems under a bar, crossed by a second bar with a small curl at its end
+U+ABC4 | ꯄ | letter | none | normal | no | 1 | two stems between two bows that face each other, under a bar
+U+ABC5 | ꯅ | letter | none | normal | no | 1 | like Latin C under a bar, with a short slanting stroke inside
+U+ABC6 | ꯆ | letter | middle/top middle | normal | no | 1 | two bows back to back under a bar, joined by a bar across the middle
+U+ABC7 | ꯇ | letter | middle/top right | normal | no | 1 | a bow under a bar that runs into a loop at the right
+U+ABC8 | ꯈ | letter | none | normal | no | 1 | a bow under a bar, with an arch at its right
+U+ABC9 | ꯉ | letter | middle middle, middle right | normal | no | 1 | a box of two rooms under a bar, whose foot runs into a small bow at the left
+U+ABCA | ꯊ | letter | none | normal | no | 1 | a stem under a bar that ends in two curls, like an anchor
+U+ABCB | ꯋ | letter | none | normal | no | 1 | two bows back to back under a bar, the right one with a short slanting stroke
+U+ABCC | ꯌ | letter | none | normal | no | 1 | a round bowl under a bar, open at its foot, with two spreading legs
+U+ABCD | ꯍ | letter | none | normal | no | 2 | a long rising wave that ends in a curl, under a bar
+U+ABCE | ꯎ | letter | middle/top right | normal | no | 1 | a bowl under a bar that ends in a loop, over a small letter m
+U+ABCF | ꯏ | letter | none | normal | no | 1 | a bow under a bar, with a second bow at its right
+U+ABD0 | ꯐ | letter | none | normal | no | 1 | a bow under a bar, with two waves at its right
+U+ABD1 | ꯑ | letter | middle/top left/middle, middle middle | normal | no | 1 | like Latin C under a bar, crossed by two stems
+U+ABD2 | ꯒ | letter | none | normal | no | 1 | two stems under a bar, with a small hook at the right
+U+ABD3 | ꯓ | letter | none | normal | no | 1 | a zigzag under a bar, with a small Latin c hanging from its foot
+U+ABD4 | ꯔ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | a tall arch with a bar at its middle and its foot, and a hook at the right
+U+ABD5 | ꯕ | letter | top middle, bottom/middle middle | normal | no | 1 | a tall loop hanging from a bar by two crossing strokes
+U+ABD6 | ꯖ | letter | none | normal | no | 1 | a bar that turns back into a deep curve, open at the right
+U+ABD7 | ꯗ | letter | bottom/middle left/middle | normal | no | 1 | a loop under a bar, whose stroke runs on into a bow at the right
+U+ABD8 | ꯘ | letter | bottom/middle left/middle | normal | no | 1 | a stem under a bar that ends in a loop, with a small Latin c at the right
+U+ABD9 | ꯙ | letter | none | normal | no | 1 | a stem under a bar, with a small cup at its left foot
+U+ABDA | ꯚ | letter | none | normal | no | 1 | a stem under a bar, with a small hook at its left
+U+ABDB | ꯛ | letter | middle left/middle, middle middle | normal | no | 1 | a box of two rooms under a bar, with a short stem at the right
+U+ABDC | ꯜ | letter | none | normal | no | 1 | a stem under a bar, with a curve that falls to it from the left
+U+ABDD | ꯝ | letter | middle/top left/middle | normal | no | 1 | two stems under a bar, crossed by a second bar in the middle
+U+ABDE | ꯞ | letter | none | normal | no | 1 | a stem between two bows back to back, under a bar
+U+ABDF | ꯟ | letter | none | normal | no | 1 | two Latin letters C, one inside the other, under a bar, with a short slanting stroke at the right
+U+ABE0 | ꯠ | letter | bottom/middle middle/right | normal | no | 1 | a slanting stroke that turns into a loop, whose end rises to the right
+U+ABE1 | ꯡ | letter | middle left/middle, middle middle/right | normal | no | 1 | a box of two rooms under a bar
+U+ABE2 | ꯢ | letter | none | normal | no | 1 | a bow under a bar, with a curl at its right
+U+ABE3 | ꯣ | letter | top middle | tall | no | 1 | the vowel o: a small ring with a stroke that rises to the left, after the letter
+U+ABE4 | ꯤ | letter | over middle | tall | no | 1 | the vowel i: a tall stem with a loop at its top, after the letter
+U+ABE5 | ◌ꯥ | above | 0 | small | no | 1 | the vowel e: a falling stroke above
+U+ABE6 | ꯦ | letter | top middle | normal | no | 1 | the vowel aa: a small ring, after the letter
+U+ABE7 | ꯧ | letter | over middle/right | tall | no | 1 | the vowel ou: a small curl with a hook, after the letter
+U+ABE8 | ◌ꯨ | below | 0 | small | yes | 1 | the vowel u: a small arch below with a stem in its middle
+U+ABE9 | ◌ꯩ | above | 1 | small | no | 1 | the vowel ei: a small curl above on a short stem
+U+ABEA | ◌ꯪ | above | 1 | small | no | 1 | the nasal sign: a small ring above with a tail
+U+ABEB | ꯫ | letter | none | normal | no | 2 | the full stop: two tall stems
+U+ABEC | ꯬ | letter | none | normal | no | 1 | the sign for a heavy tone: a dot after the letter
+U+ABED | ◌꯭ | below | 0 | small | yes | 1 | the sign that ends a syllable: a bar below
+U+ABF0 | ꯰ | letter | middle middle | normal | no | 1 | the digit zero: a ring
+U+ABF1 | ꯱ | letter | none | normal | no | 1 | the digit one: like Latin S whose top curls in
+U+ABF2 | ꯲ | letter | bottom middle | normal | no | 1 | the digit two: like Latin S whose top curls in and whose foot makes a loop
+U+ABF3 | ꯳ | letter | bottom left/middle, bottom middle/right | normal | no | 1 | the digit three: like Latin S whose top curls in and whose foot makes two loops
+U+ABF4 | ꯴ | letter | none | normal | no | 1 | the digit four: like Latin S turned round, with a large curl at its foot
+U+ABF5 | ꯵ | letter | middle middle | normal | no | 1 | the digit five: a wide bowl that curls in and ends in a stem
+U+ABF6 | ꯶ | letter | middle middle | normal | no | 1 | the digit six: a wide bowl that curls in and ends in a stem, with a tick up to the right
+U+ABF7 | ꯷ | letter | top right, bottom left/middle | normal | no | 1 | the digit seven: two tall curls side by side, joined by a rising stroke with a loop at each end
+U+ABF8 | ꯸ | letter | middle middle | normal | no | 1 | the digit eight: a wide bowl that curls in and ends in a stem with a hook to the left
+U+ABF9 | ꯹ | letter | middle/top middle, bottom left/middle | normal | no | 1 | the digit nine: a wide bowl that curls in and ends in a stem with a loop at its foot, crossed by a bar

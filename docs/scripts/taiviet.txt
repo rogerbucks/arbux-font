@@ -1,0 +1,85 @@
+TAIVIET: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Tai Viet letters look like flowing handwriting on small-letter height. Some have stems that rise far above, and some have long tails below the line. Some vowel signs stand above or below the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+AA80 | ꪀ | letter | none | normal | no | 1 | like Latin n in handwriting
+U+AA81 | ꪁ | letter | middle/top left/middle | normal | no | 1 | an arch crossed by a slanting stroke that rises from its left foot
+U+AA82 | ꪂ | letter | none | tall | yes | 1 | an arch joined to a tall stem, with a small hook below the line
+U+AA83 | ꪃ | letter | none | normal | yes | 1 | like Latin W joined to the digit 3, whose tail sweeps left below the line
+U+AA84 | ꪄ | letter | bottom right | tall | no | 1 | an arch joined to a tall stem with a small loop at its foot
+U+AA85 | ꪅ | letter | none | normal | yes | 1 | like the digit 3 with a tail that sweeps left below the line
+U+AA86 | ꪆ | letter | none | normal | yes | 1 | a large curl with a tail that sweeps left below the line
+U+AA87 | ꪇ | letter | middle/top left/middle | normal | yes | 1 | a large bow with a tail that sweeps left below the line, crossed by a slanting stroke
+U+AA88 | ꪈ | letter | top/over right, bottom right | tall | no | 1 | like Latin u joined to an arch and a tall stem with a small loop at its foot and at its top
+U+AA89 | ꪉ | letter | none | tall | no | 1 | like the digit 6 with an open curl
+U+AA8A | ꪊ | letter | bottom middle/right | tall | no | 1 | a deep cup with a small loop at its right foot, whose right side rises far above
+U+AA8B | ꪋ | letter | none | normal | yes | 1 | a round bowl open at its lower right, with a long tail that sweeps right below the line
+U+AA8C | ꪌ | letter | bottom middle/right | tall | no | 1 | a deep cup with a small loop at its right foot, whose right side rises into a tall hook
+U+AA8D | ꪍ | letter | none | tall | yes | 1 | a deep cup with a small hook below the line, whose right side rises into a tall hook
+U+AA8E | ꪎ | letter | none | normal | no | 1 | like Latin x in handwriting
+U+AA8F | ꪏ | letter | bottom middle/right | tall | no | 1 | an arch joined to a very tall stem with a small loop at its foot
+U+AA90 | ꪐ | letter | none | normal | yes | 1 | like Latin u joined to an arch and a tail that sweeps left below the line
+U+AA91 | ꪑ | letter | none | normal | yes | 1 | like Latin m in handwriting, whose last leg sweeps left below the line
+U+AA92 | ꪒ | letter | none | normal | no | 1 | a round arch whose left leg curls in
+U+AA93 | ꪓ | letter | bottom middle | normal | yes | 1 | a deep cup and an arch joined by a small loop, with a tail that sweeps right below the line
+U+AA94 | ꪔ | letter | none | normal | no | 1 | like Latin m in handwriting, with a short middle leg
+U+AA95 | ꪕ | letter | none | normal | no | 1 | a deep cup joined to a round arch
+U+AA96 | ꪖ | letter | none | normal | yes | 1 | a round bowl open at its lower right, whose right side sweeps right below the line
+U+AA97 | ꪗ | letter | none | normal | yes | 1 | like Latin y in handwriting
+U+AA98 | ꪘ | letter | bottom right | tall | no | 1 | like Latin u joined to an arch and a tall stem with a small loop at its foot
+U+AA99 | ꪙ | letter | bottom right | tall | no | 1 | a deep cup with a small loop at its right foot and a tall right side
+U+AA9A | ꪚ | letter | none | tall | no | 1 | like Latin V with a taller right side
+U+AA9B | ꪛ | letter | none | tall | no | 1 | like Latin W with one more V, and a taller right side
+U+AA9C | ꪜ | letter | none | tall | no | 1 | like Latin V, whose right side runs on far above
+U+AA9D | ꪝ | letter | none | tall | no | 1 | like Latin W, whose right side runs on far above
+U+AA9E | ꪞ | letter | middle/top left/middle, bottom middle/right | tall | no | 1 | a deep cup under a pointed roof, with a small loop at its right foot, whose right side rises into a tall hook
+U+AA9F | ꪟ | letter | none | tall | yes | 1 | like Latin W with a small hook below the line, whose right side runs on far above
+U+AAA0 | ꪠ | letter | middle/top left/middle, bottom middle/right | tall | no | 1 | a deep cup under a pointed roof, with a small loop at its right foot and a tall right side
+U+AAA1 | ꪡ | letter | bottom middle/right | tall | no | 1 | like Latin V joined to a very tall stem with a small loop at its foot
+U+AAA2 | ꪢ | letter | bottom middle | tall | no | 1 | like Latin u joined to a bow with a small loop at its foot and a tall stem
+U+AAA3 | ꪣ | letter | bottom left | tall | no | 1 | a stem with a small loop at its foot that runs on into a tall stem
+U+AAA4 | ꪤ | letter | top left/middle | tall | no | 1 | like Latin V under a pointed roof, whose right side runs on far above
+U+AAA5 | ꪥ | letter | top middle | tall | no | 1 | like Latin V under a pointed roof
+U+AAA6 | ꪦ | letter | top left | normal | no | 1 | an arch with a small loop at its upper left
+U+AAA7 | ꪧ | letter | top left, bottom right | normal | yes | 1 | an arch with a small loop at its upper left and another at its right foot
+U+AAA8 | ꪨ | letter | none | normal | yes | 1 | like Latin u joined to an arch, whose last leg sweeps right below the line
+U+AAA9 | ꪩ | letter | none | normal | no | 1 | like Latin y with a curling left arm
+U+AAAA | ꪪ | letter | none | normal | no | 1 | like Latin u joined to an arch and a bow
+U+AAAB | ꪫ | letter | none | normal | no | 1 | a large bow, open at the left
+U+AAAC | ꪬ | letter | none | normal | no | 1 | like Latin u joined to an arch
+U+AAAD | ꪭ | letter | none | normal | no | 1 | a deep cup joined to a bow at its right
+U+AAAE | ꪮ | letter | middle/top middle | normal | no | 1 | a round bowl that is open at the left, with a loop in its top half
+U+AAAF | ꪯ | letter | middle/top left/middle | normal | yes | 1 | a round bowl with a loop in its top half, whose stroke runs on into a tail below the line
+U+AAB0 | ◌ꪰ | above | 0 | small | no | 1 | a vowel sign: a small cup above whose right side runs on
+U+AAB1 | ꪱ | letter | none | normal | no | 1 | the vowel aa: a single stem
+U+AAB2 | ◌ꪲ | above | 0 | small | no | 1 | a vowel sign: a small roof above
+U+AAB3 | ◌ꪳ | above | 1 | small | no | 1 | a vowel sign: a small loop above with two tails
+U+AAB4 | ◌ꪴ | below | 0 | small | yes | 1 | a vowel sign: a small hook below
+U+AAB5 | ꪵ | letter | none | normal/tall | no | 2 | the vowel e: two tall ticks side by side
+U+AAB6 | ꪶ | letter | bottom middle | tall | no | 1 | the vowel o: a tall stem that leans right, with a loop at its foot
+U+AAB7 | ◌ꪷ | above | 0 | small | no | 1 | a vowel sign: a rising bar above
+U+AAB8 | ◌ꪸ | above | 0 | small | no | 1 | a vowel sign: a rising bar above, crossed by a short stroke
+U+AAB9 | ꪹ | letter | none | normal/tall | no | 1 | the vowel uea: a tall tick
+U+AABA | ꪺ | letter | none | tall | no | 1 | the vowel ua: a tall hook on a stem
+U+AABB | ꪻ | letter | over left/middle | tall | no | 1 | the vowel aue: a tall stem with a loop at its top
+U+AABC | ꪼ | letter | none | tall | no | 1 | the vowel ay: a stem with a tall wide hook at its top
+U+AABD | ꪽ | letter | bottom right | tall | no | 1 | the ending an: a deep cup with a small loop at its right foot, whose right side is crossed at the top
+U+AABE | ◌ꪾ | above | 0 | small | no | 3 | the ending am: three short bars above, one over the other
+U+AABF | ◌꪿ | above | 0 | small | no | 1 | a tone sign: a small leaning stroke above with a hook at its top
+U+AAC0 | ꫀ | letter | middle/top middle | normal | no | 1 | a tone letter: like Latin e in handwriting
+U+AAC1 | ◌꫁ | above | 0 | small | no | 1 | a tone sign: like a small digit 2 above
+U+AAC2 | ꫂ | letter | top middle | normal | yes | 1 | a tone letter: a loop with a tail that sweeps left below the line
+U+AADB | ꫛ | letter | middle/top left/middle, bottom/middle middle/right | tall | no | 1 | the word for person: an arch joined to a tall stem, crossed by a long rising stroke
+U+AADC | ꫜ | letter | none | tall | no | 1 | the number one: an arch joined to a tall stem
+U+AADD | ꫝ | letter | middle/top middle, bottom right | tall | no | 1 | the sign for a repeated word: an arch crossed by a long stroke that loops at its right foot
+U+AADE | ꫞ | letter | middle/top middle/right | tall | yes | 13 | the sign that opens a story: small letters between two scalloped borders
+U+AADF | ꫟ | letter | middle/top middle/right, bottom/middle left/middle, bottom middle/right | tall | no | 1 | the sign that closes a story: a wide zigzag crossed by a stem that rises into a tall hook

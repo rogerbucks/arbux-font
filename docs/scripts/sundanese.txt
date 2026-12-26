@@ -1,0 +1,85 @@
+SUNDANESE: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Sundanese letters are leaning strokes with square corners, as tall as capitals. Vowel signs stand above, below or beside the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1B80 | ◌ᮀ | above | 1 | small | no | 1 | the sign for a final ng: a small ring above
+U+1B81 | ◌ᮁ | above | 0 | small | no | 1 | the sign for a final r: a small zigzag above
+U+1B82 | ᮂ | letter | none | normal | no | 2 | the sign for a final h: two short leaning strokes after the letter
+U+1B83 | ᮃ | letter | none | normal | no | 1 | like the digit 3, whose foot goes round to a tall left side
+U+1B84 | ᮄ | letter | none | normal | no | 1 | a slanting stem with a bar at its top and its foot, the lower one turning up
+U+1B85 | ᮅ | letter | none | normal | no | 1 | a slanting Z whose foot runs into a small hook at the right
+U+1B86 | ᮆ | letter | none | normal | no | 1 | like the digit 3, whose foot goes round to a tall left side, with a small curl at the right
+U+1B87 | ᮇ | letter | top left/middle | normal | no | 1 | a slanting Z with a closed corner at the top and a small arch at the right of its foot
+U+1B88 | ᮈ | letter | none | normal | no | 1 | like Latin S with a deep foot that rises at the left
+U+1B89 | ᮉ | letter | none | normal | no | 2 | like the digit 3, whose foot goes round to a tall left side, with a small V above it
+U+1B8A | ᮊ | letter | none | normal | no | 2 | two slanting stems side by side, each with a bar to the left at its top
+U+1B8B | ᮋ | letter | none | normal | no | 1 | three slanting legs under one bar
+U+1B8C | ᮌ | letter | none | normal | no | 1 | a slanting Z whose foot turns up and back to the left
+U+1B8D | ᮍ | letter | none | normal | no | 1 | a slanting Z whose foot turns up to the left
+U+1B8E | ᮎ | letter | bottom left | normal | no | 1 | a stem with a bar at its top and a loop at its foot that runs on into a second stem
+U+1B8F | ᮏ | letter | none | normal | no | 2 | a slanting stem with a bar at its top, whose foot runs into a small peak, with one more stroke at the right
+U+1B90 | ᮐ | letter | none | normal | no | 1 | a slanting Z with a small arch at the right of its foot
+U+1B91 | ᮑ | letter | none | normal | no | 1 | a slanting Z joined to a slanting N with a bar at its top
+U+1B92 | ᮒ | letter | none | normal | no | 1 | a short Z joined to a tall stem, with a short stem hanging from a bar at the right
+U+1B93 | ᮓ | letter | none | normal | no | 1 | a slanting stem with a bar at its top, whose foot runs into a small peak
+U+1B94 | ᮔ | letter | none | normal | no | 1 | a slanting Z
+U+1B95 | ᮕ | letter | none | normal | no | 1 | a slanting Z joined to a second stem with a bar to the left at its top
+U+1B96 | ᮖ | letter | none | normal | no | 1 | a slanting Z joined to a second stem
+U+1B97 | ᮗ | letter | none | normal | no | 1 | like a slanting square U
+U+1B98 | ᮘ | letter | none | normal | no | 1 | a slanting stem with a bar at its top, joined to a slanting N with a bar at its top
+U+1B99 | ᮙ | letter | none | normal | no | 1 | a slanting stem with a bar at its top, whose foot turns up and to the left
+U+1B9A | ᮚ | letter | none | normal | no | 1 | a short Z joined to a tall stem, with a V at its right
+U+1B9B | ᮛ | letter | none | normal | no | 2 | three bars, a slanting stem hanging from the middle one
+U+1B9C | ᮜ | letter | none | normal | no | 1 | a slanting arch joined to a slanting U
+U+1B9D | ᮝ | letter | none | normal | no | 1 | like a slanting square G
+U+1B9E | ᮞ | letter | none | normal | no | 2 | two slanting stems side by side, each with a bar at its top and one across its middle
+U+1B9F | ᮟ | letter | middle/top middle | normal | no | 1 | two slanting stems joined by a bar at the top and one across the middle
+U+1BA0 | ᮠ | letter | none | normal | no | 1 | a short Z joined to a tall slanting arch
+U+1BA1 | ᮡ | letter | none | normal | yes | 1 | the sign for y after a consonant: a low bar whose right end rises beside the letter
+U+1BA2 | ◌ᮢ | below | 0 | small | yes | 1 | the sign for r after a consonant: a wave below
+U+1BA3 | ◌ᮣ | below | 0 | small | yes | 1 | the sign for l after a consonant: a small zigzag below
+U+1BA4 | ◌ᮤ | above | 0 | small | no | 1 | the vowel i: a small hook above
+U+1BA5 | ◌ᮥ | below | 0 | small | yes | 1 | the vowel u: a small stem below with a bar at its top
+U+1BA6 | ᮦ | letter | none | normal | no | 1 | the vowel e: a small Z with a short bar in its middle, before the letter
+U+1BA7 | ᮧ | letter | none | normal | no | 1 | the vowel o: a small Z with a short bar in its middle, after the letter
+U+1BA8 | ◌ᮨ | above | 0 | small | no | 1 | the vowel e as in begin: a small V above
+U+1BA9 | ◌ᮩ | above | 0 | small | no | 1 | the vowel eu: a small V above with one more stroke inside
+U+1BAA | ᮪ | letter | none | normal | yes | 1 | the sign that takes the vowel away: a small letter like the digit 3 with a tail, after the letter
+U+1BAB | ◌᮫ | inside | 0 | small | no | 1 | the sign that joins two consonants: a small plus at the right
+U+1BAC | ◌ᮬ | below | 0 | small | yes | 1 | the sign for m after a consonant: a small open bowl below
+U+1BAD | ◌ᮭ | below | 0 | small | yes | 2 | the sign for w after a consonant: two small Zs below
+U+1BAE | ᮮ | letter | none | normal | no | 1 | two slanting stems under one bar, joined to a slanting N at the right
+U+1BAF | ᮯ | letter | middle/top left/middle | normal | no | 1 | two slanting stems joined by two bars, whose lower bar runs into a tall stem with a V at its right
+U+1BB0 | ᮰ | letter | middle middle | normal | no | 1 | the digit zero: a ring
+U+1BB1 | ᮱ | letter | none | normal | no | 1 | the digit one: like a slanting G under a bar with turned-down ends
+U+1BB2 | ᮲ | letter | none | normal | no | 1 | the digit two: a slanting Z with a short bar in its middle and a foot that turns up
+U+1BB3 | ᮳ | letter | none | normal | no | 1 | the digit three: a slanting Z whose foot runs into a small hook at the right
+U+1BB4 | ᮴ | letter | none | normal | no | 1 | the digit four: a slanting stem with a bar at its top and a bar across its middle
+U+1BB5 | ᮵ | letter | none | normal | no | 1 | the digit five: two leaning stems on one bar, each with a small bar at its top
+U+1BB6 | ᮶ | letter | none | normal | no | 1 | the digit six: a slanting stem with a small bar at its top, whose foot runs into a small hook at the right
+U+1BB7 | ᮷ | letter | none | normal | no | 1 | the digit seven: a slanting zigzag of three stems
+U+1BB8 | ᮸ | letter | bottom left | normal | no | 1 | the digit eight: a stem with a loop at its foot that runs on into a second stem, each with a bar at its top
+U+1BB9 | ᮹ | letter | none | normal | no | 1 | the digit nine: a slanting stem under a bar with turned-down ends, whose foot runs into a small hook at the right
+U+1BBA | ᮺ | letter | none | normal | no | 1 | a slanting stem with two bars to the left at its top
+U+1BBB | ᮻ | letter | none | normal | no | 2 | two leaning stems joined at the foot, each with a bar to the left at its top, and a second bar below
+U+1BBC | ᮼ | letter | under middle | normal | yes | 2 | a slanting stem whose foot runs into a small peak, joined by a tall stem with a loop below the line
+U+1BBD | ᮽ | letter | none | normal | no | 1 | two slanting stems on one bar, each with a hook at its top, one to the left and one to the right
+U+1BBE | ᮾ | letter | none | normal | no | 3 | two slanting stems on one bar, each with a bar at its top and a small stem at its left
+U+1BBF | ᮿ | letter | none | normal | no | 4 | a slanting stem with a bar at its top and three more bars at its left
+U+1CC0 | ᳀ | letter | middle middle, middle middle | tall | yes | 2 | a sun: a ring with a ring inside it and four forked rays
+U+1CC1 | ᳁ | letter | middle/top middle, middle left, middle middle/right, bottom/middle middle | normal | no | 1 | a ring crossed by an X
+U+1CC2 | ᳂ | letter | middle/top middle, middle middle, bottom/middle middle | normal | no | 1 | a ring with a curve inside its top and another inside its foot
+U+1CC3 | ᳃ | letter | middle middle | normal | no | 1 | a ring
+U+1CC4 | ᳄ | letter | under middle | normal | yes | 10 | a slanting stem whose foot runs into a small peak, a stack of bars, a tall stem with a loop below the line and one more stack of bars
+U+1CC5 | ᳅ | letter | none | normal | no | 5 | a slanting stem with a bar at its top and a stack of four short bars at its right
+U+1CC6 | ᳆ | letter | none | normal | no | 5 | a slanting stem whose foot runs into a small peak, with a stack of four bars at its right
+U+1CC7 | ᳇ | letter | none | normal | no | 9 | a slanting stem joined to a slanting N, between two stacks of four short bars
