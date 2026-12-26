@@ -1,2 +1,0 @@
-# Tangut: checks not passed yet. check | most misses allowed | reason
-signs | 1279 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-asia.md. 5635 of 6914 nearest to their own published sign (81.5%), 6286 in the first five; median likeness 0.88 LOOK
