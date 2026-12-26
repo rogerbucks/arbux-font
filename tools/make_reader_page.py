@@ -301,7 +301,7 @@ SMALL = {"cherokee": "chr", "lisu": "lis", "osage": "osa", "deseret": "en-Dsrt",
          "osmanya": "so-Osma", "sorasompeng": "srb", "mro": "mro", "wancho": "nnp", "toto": "txo", "bassavah": "bsq", "nagmundari": "unr",
          "elbasan": "sq-Elba", "warangciti": "hoc", "sunuwar": "suz", "paucinhau": "ctd-Pauc", "vai": "vai", "thaana": "dv", "nko": "nqo", "adlam": "ff-Adlm", "rohingya": "rhg-Rohg", "newtailue": "khb-Talu", "taiviet": "blt-Tavt", "sundanese": "su-Sund", "limbu": "lif-Limb", "meeteimayek": "mni-Mtei", "lepcha": "lep-Lepc", "cham": "cja-Cham", "mandaic": "mid-Mand", "batak": "btk-Batk", "yezidi": "kmr-Yezi", "tangsa": "nst-Tnsa", "pahawh": "hmn-Hmng", "nyiakeng": "hmn-Hmnp", "sylotinagri": "syl-Sylo", "saurashtra": "saz", "gunjala": "gon-Gong", "masaram": "gon-Gonm", "chakma": "ccp", "todhri": "sq-Todr",
          "medefaidrin": "mis-Medf", "taile": "tdd",
-         "kayahli": "eky", "rejang": "rej", "buginese": "bug", "tagalog": "tl-Tglg", "hanunoo": "hnn", "buhid": "bku", "tagbanwa": "tbw"}
+         "kayahli": "eky", "rejang": "rej", "buginese": "bug", "tagalog": "tl-Tglg", "hanunoo": "hnn", "buhid": "bku", "tagbanwa": "tbw"} | bs.LANGS
 
 
 def alike(script, c, n=12):
