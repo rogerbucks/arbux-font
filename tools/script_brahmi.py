@@ -225,4 +225,4 @@ _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in SEATS]; _words += " " + " "
 QA = dict(
     code="Brah", ocr=None, letters=[c for c in _l if c not in "𑀀𑀂"], words=_words, ref="𑀓", marks=_m, joined=False,
     trusted=["npm/noto-sans-brahmi"], pointed=_words, room=(-900, 1600), touch="[𑀸-𑁅𑁳𑁴𑁿]", bases=[chr(u) for u in SEATS])
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𑀃𑀏𑀐𑁞𑁱", "where two strokes meet": "𑁡𑀠"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𑀃𑀏𑀐𑁞𑁱", "where two strokes meet": "𑁡𑀠", "small second and joined letters: a corner or a curl where two strokes meet, looked at one by one": "uni11020.low".split()}      # looked at zoomed in (qa_zoom.py)

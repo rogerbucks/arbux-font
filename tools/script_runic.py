@@ -8,9 +8,9 @@ SCRIPT = dict(tag="runr", lang="non-Runr")
 GALLERY = ("Europe and the Caucasus", "Old Norse, Old English and other Germanic languages", "ᚠᚢᚦᚨᚱᚲ")
 FORMS, NOTES = table("""
 16A0 / G M .06 .00 L .06 1.00 M .06 .67 C .28 .67 .42 .79 .42 1.00 M .06 .41 C .48 .41 .73 .64 .73 1.00 / a stem with two arms at the right that curve upwards
-16A1 / G M .06 .00 L .06 1.00 M .06 .65 C .28 .65 .46 .78 .46 1.00 M .06 .41 C .49 .41 .76 .64 .76 1.00 D .25 .92 1.25-6 / a stem with two arms at the right that curve upwards, and a dot inside
+16A1 / G M .06 .00 L .06 1.00 M .06 .65 C .28 .65 .46 .78 .46 1.00 M .06 .41 C .49 .41 .76 .64 .76 1.00 D .25 .92 1.25-9 / a stem with two arms at the right that curve upwards, and a dot inside
 16A2 / G M .06 .00 L .06 .94 L .15 .94 C .48 .94 .63 .75 .63 .48 L .63 .00 / like Latin n: a stem and an arch
-16A3 / G M .06 .00 L .06 .94 L .14 .94 L .63 .00 M .30 .00 L .30 .28 / a stem and a slanting leg, with a short stroke between their feet
+16A3 / G M .06 .00 L .06 .94 L .14 .94 L .66+.6 .00 M .31+.3 .00 L .31+.3 .28-.8 / a stem and a slanting leg, with a short stroke between their feet
 16A4 / G M .06 .00 L .06 .94 L .15 .94 C .48 .94 .63 .75 .63 .48 L .63 .00 D .35 .45 / like Latin n with a dot inside
 16A5 / G M .06 .00 L .06 .94 L .15 .94 C .48 .94 .63 .75 .63 .48 L .63 .00 M .06 .55 C .26 .55 .35 .44 .35 .25 L .35 .00 / like Latin n with a smaller arch inside
 16A6 / G M .06 .00 L .06 1.00 M .06 .82 C .35 .81 .48 .70 .48 .50 C .48 .30 .35 .20 .06 .18 / a stem with a bowl at its middle
@@ -42,7 +42,7 @@ FORMS, NOTES = table("""
 16C0 / G M .30 1.00 L .30 .00 M .02 .67 L .58 .35 D .30 .52 2.3-7 / a stem with a big dot, crossed by a bar that slopes down to the right
 16C1 / G M .06 1.00 L .06 .00 / a plain stem
 16C2 / G M .13 1.00 L .13 .00 D .13 .52 2.3-7 / a stem with a big dot at its middle
-16C3 / G W .5 M .22 .95 L .04 .78 L .17 .58 M .28 .77 L .42 .58 L .26 .38 / two small angles that lie into each other
+16C3 / G W .5 M .22 .95 L .04 .78 L .17 .58 M .31+.6 .77 L .46+.6 .58 L .29+.6 .38 / two small angles that lie into each other
 16C4 / G M .27 1.00 L .27 .00 M .27 .76 L .54 .52 L .27 .27 L .00 .52 L .27 .76 / a stem through a diamond
 16C5 / G M .31 1.00 L .31 .00 M .02 .37 L .59 .67 / a stem crossed by a bar that rises to the right
 16C6 / G M .31 1.00 L .31 .00 M .02 .37 L .31 .52 / a stem with a short arm at the left that slopes down
@@ -60,7 +60,7 @@ FORMS, NOTES = table("""
 16D2 / G M .06 .00 L .06 1.00 M .06 .98 L .48 .74 L .09 .50 L .48 .26 L .06 .02 / like Latin B with pointed bowls
 16D3 / G M .06 .00 L .06 1.00 M .06 .66 L .35 .81 M .06 .43 L .35 .58 / a stem with two short arms at the right that rise
 16D4 / G M .06 .94 L .22 .94 C .40 .94 .48 .85 .48 .74 C .48 .62 .38 .53 .20 .53 L .06 .53 M .20 .53 C .40 .53 .49 .42 .49 .29 C .49 .15 .38 .06 .20 .06 L .06 .06 M .06 .00 L .06 1.00 D .27 .74 .8 D .27 .29 .8 / like Latin B with a dot in each bowl
-16D5 / G M .06 .00 L .06 1.00 M .49 1.00 L .13 .50 L .51 .00 / like Latin K whose angle stands apart from its stem
+16D5 / G M .06 .00 L .06 1.00 M .49 1.00 L .10 .50 L .51 .00 / like Latin K whose angle stands apart from its stem
 16D6 / G M .06 .00 L .06 .97 L .38 .75 L .69 .97 L .69 .00 / like Latin M with a flat middle
 16D7 / G M .06 .00 L .06 1.00 M .72 .00 L .72 1.00 M .06 .97 L .72 .39 M .72 .97 L .06 .39 / two stems with a cross between their upper halves
 16D8 / G M .45 1.00 L .45 .00 M .07 1.00 C .10 .78 .25 .68 .45 .68 C .65 .68 .79 .78 .82 1.00 / a stem with two arms that curve upwards
@@ -90,7 +90,7 @@ FORMS, NOTES = table("""
 16F0 / G O .35 .50 .29 .25 M .35 1.00 L .35 .00 / a stem through a ring, the number nineteen
 16F1 / G M .06 1.00 L .06 .00 M .06 .43 L .28 .53 L .51 .00 / like Latin h with a pointed arch
 16F2 / G M .06 .00 L .06 .66 L .44 .37 L .44 1.00 / two stems joined by a stroke that slopes down to the right
-16F3 / G M .27 .98 L .27 .00 M .27 .98 L .48 .77 L .27 .55 L .05 .77 L .27 .98 / a stem with a diamond at its top
+16F3 / G M .27 .98 L .27 .00 M .27 .98 L .50+1 .77 L .27 .53-.5 L .04-1 .77 L .27 .98 / a stem with a diamond at its top
 16F4 / G M .15 1.00 L .15 .29 M .52 .71 L .52 .00 M .02 .38 L .66 .63 / two short stems, the left one higher, crossed by a bar that rises to the right
 16F5 / G M .26 .99 L .05 .83 L .22 .67 L .05 .50 L .22 .33 L .05 .17 L .26 .01 / a tall zigzag of six short strokes
 16F6 / G M .07 1.00 L .50 .00 M .05 .32 L .52 .67 / a leaning stem crossed by a bar that rises to the right

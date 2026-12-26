@@ -4,7 +4,7 @@ The plain words say how each character is built. Loops, height, depth and parts 
 tools/qa_describe.py checks a font against this file.
 
 HOW TO READ IT
-Glagolitic letters are built from loops, cups and small boxes with rounded corners. Nearly every small letter has the shape of its capital, a little smaller. Small letters above others are signs for shortened words. The rounded and the square style of old books differ; this is the square one, made simple. The two letters U+2C2F and U+2C5F (caudate chrivi: a square cup with a tail below that turns to the right) are left out of this list, because no published outline font has them to measure. They were drawn from the bitmap font Unifont and need a comparison with the Unicode chart.
+Glagolitic letters are built from loops, cups and small boxes with rounded corners. Nearly every small letter has the shape of its capital, a little smaller. Small letters above others are signs for shortened words. The rounded and the square style of old books differ; this is the square one, made simple. No published outline font has the two letters U+2C2F and U+2C5F (caudate chrivi), so their facts were read from the Unicode code chart, version 18, whose shape they follow.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
 "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
@@ -58,6 +58,7 @@ U+2C2B | Ⱛ | letter | top left/middle, middle left/middle, bottom left/middle 
 U+2C2C | Ⱜ | letter | none | normal | no | 1 | a stem with a short bar to the left at its top
 U+2C2D | Ⱝ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | a triangle that points right at a stem, with a bar through its middle
 U+2C2E | Ⱞ | letter | none | normal | no | 1 | a wide arch with curled feet and a stem in its middle
+U+2C2F | Ⱟ | letter | under left/middle | normal | yes | 1 | a square cup on a short stem that ends in a small ring below the line, with a bar to the right
 U+2C30 | ⰰ | letter | none | normal | no | 1 | the small letter: the same shape as Ⰰ, smaller
 U+2C31 | ⰱ | letter | none | normal | no | 1 | the small letter: the same shape as Ⰱ, smaller
 U+2C32 | ⰲ | letter | bottom/middle left, bottom/middle right | normal | no | 1 | the small letter: the same shape as Ⰲ, smaller
@@ -105,6 +106,7 @@ U+2C5B | ⱛ | letter | middle/top left/middle, bottom/middle left/middle, botto
 U+2C5C | ⱜ | letter | none | normal | no | 1 | the small letter: the same shape as Ⱜ, smaller
 U+2C5D | ⱝ | letter | middle left/middle, bottom/middle left/middle | normal | no | 1 | the small letter: the same shape as Ⱝ, smaller
 U+2C5E | ⱞ | letter | none | normal | no | 1 | the small letter: the same shape as Ⱞ, smaller
+U+2C5F | ⱟ | letter | under left/middle | normal | yes | 1 | the small letter: the same shape as Ⱟ, smaller
 U+1E000 | ◌𞀀 | above | 0 | small | no | 1 | the small letter ⰰ above: a gate with a stem that rises from its middle
 U+1E001 | ◌𞀁 | above | 0 | small | no | 1 | the small letter ⰱ above: two short stems on a rising bar, held by a tall angle like Latin L
 U+1E002 | ◌𞀂 | above | 2 | small | no | 1 | the small letter ⰲ above: two tall boxes joined by a bar along the foot
