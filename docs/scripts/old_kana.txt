@@ -1,0 +1,299 @@
+OLD KANA: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Hentaigana are the other ways to write a hiragana sound, dropped by schools in 1900. Each is a Chinese character worn down by fast writing, and fills a square.
+One sound can have up to eleven forms, and one form can stand for two sounds.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1B002 | 𛀂 | letter | middle middle, bottom/middle middle, bottom/middle left | normal | no | 1 | an old way to write a, form 1
+U+1B003 | 𛀃 | letter | middle/top left, middle/top middle | normal | no | 1 | an old way to write a, form 2
+U+1B004 | 𛀄 | letter | bottom/middle middle | normal | no | 3 | an old way to write a, form 3
+U+1B005 | 𛀅 | letter | none | normal | no | 2 | an old way to write a, form WO
+U+1B006 | 𛀆 | letter | none | normal | no | 1 | an old way to write i, form 1
+U+1B007 | 𛀇 | letter | middle/top right | normal | no | 3 | an old way to write i, form 2
+U+1B008 | 𛀈 | letter | none | normal | no | 3 | an old way to write i, form 3
+U+1B009 | 𛀉 | letter | middle middle/right, middle left, bottom/middle middle, bottom/middle left/middle | normal | no | 1 | an old way to write i, form 4
+U+1B00A | 𛀊 | letter | bottom left/middle | normal | no | 2 | an old way to write u, form 1
+U+1B00B | 𛀋 | letter | none | normal | yes/no | 3 | an old way to write u, form 2
+U+1B00C | 𛀌 | letter | middle left, bottom/middle middle | normal | no | 1 | an old way to write u, form 3
+U+1B00D | 𛀍 | letter | middle/top left | normal | no | 1 | an old way to write u, form 4
+U+1B00E | 𛀎 | letter | none | normal | no | 2 | an old way to write u, form 5
+U+1B00F | 𛀏 | letter | top left/middle, middle/top left/middle, middle/top middle, middle/top left | normal | no | 1 | an old way to write e, form 2
+U+1B010 | 𛀐 | letter | middle right, bottom/middle left, bottom middle/right | normal | no | 1 | an old way to write e, form 3
+U+1B011 | 𛀑 | letter | none | normal | no | 2 | an old way to write e, form 4
+U+1B012 | 𛀒 | letter | none | normal | no | 1 | an old way to write e, form 5
+U+1B013 | 𛀓 | letter | bottom/middle middle, bottom/middle left | normal | no | 2 | an old way to write e, form 6
+U+1B014 | 𛀔 | letter | bottom left | normal | no | 3 | an old way to write o, form 1
+U+1B015 | 𛀕 | letter | bottom left | normal | no | 3 | an old way to write o, form 2
+U+1B016 | 𛀖 | letter | none | normal | no | 2 | an old way to write o, form 3
+U+1B017 | 𛀗 | letter | middle middle | normal | no | 2 | an old way to write ka, form 1
+U+1B018 | 𛀘 | letter | none | normal | no | 2 | an old way to write ka, form 2
+U+1B019 | 𛀙 | letter | middle left/middle | normal | no | 2 | an old way to write ka, form 3
+U+1B01A | 𛀚 | letter | none | normal | yes/no | 1 | an old way to write ka, form 4
+U+1B01B | 𛀛 | letter | none | normal | no | 3 | an old way to write ka, form 5
+U+1B01C | 𛀜 | letter | none | normal | no | 2 | an old way to write ka, form 6
+U+1B01D | 𛀝 | letter | top/over left/middle, bottom/middle left/middle | normal | no | 2 | an old way to write ka, form 7
+U+1B01E | 𛀞 | letter | none | normal | no | 2 | an old way to write ka, form 8
+U+1B01F | 𛀟 | letter | none | normal | no | 3 | an old way to write ka, form 9
+U+1B020 | 𛀠 | letter | middle/top middle/right, middle/top left/middle, bottom middle | normal | no | 1 | an old way to write ka, form 10
+U+1B021 | 𛀡 | letter | bottom left/middle | normal | no | 2 | an old way to write ka, form 11
+U+1B022 | 𛀢 | letter | none | normal | no | 3 | an old way to write ka, form KE
+U+1B023 | 𛀣 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 2 | an old way to write ki, form 1
+U+1B024 | 𛀤 | letter | bottom/middle middle | normal | no | 3 | an old way to write ki, form 2
+U+1B025 | 𛀥 | letter | top middle/right, middle/top middle/right, middle/top left/middle, bottom/middle right, bottom middle/right | normal | no | 1 | an old way to write ki, form 3
+U+1B026 | 𛀦 | letter | top middle/right, bottom left/middle | normal | no | 1 | an old way to write ki, form 4
+U+1B027 | 𛀧 | letter | none | normal | no | 1 | an old way to write ki, form 5
+U+1B028 | 𛀨 | letter | bottom/middle left | normal | no | 2 | an old way to write ki, form 6
+U+1B029 | 𛀩 | letter | none | normal | no | 2 | an old way to write ki, form 7
+U+1B02A | 𛀪 | letter | top left/middle | normal | no | 1 | an old way to write ki, form 8
+U+1B02B | 𛀫 | letter | none | normal | no | 1 | an old way to write ku, form 1
+U+1B02C | 𛀬 | letter | none | normal | yes/no | 1 | an old way to write ku, form 2
+U+1B02D | 𛀭 | letter | bottom/middle left | normal | no | 1 | an old way to write ku, form 3
+U+1B02E | 𛀮 | letter | none | normal | no | 3 | an old way to write ku, form 4
+U+1B02F | 𛀯 | letter | middle/top middle/right | normal | yes/no | 2 | an old way to write ku, form 5
+U+1B030 | 𛀰 | letter | middle/top middle | normal | no | 1 | an old way to write ku, form 6
+U+1B031 | 𛀱 | letter | top left, bottom/middle left/middle, bottom middle/right | normal | no | 2 | an old way to write ku, form 7
+U+1B032 | 𛀲 | letter | middle/top left | normal | yes/no | 1 | an old way to write ke, form 1
+U+1B033 | 𛀳 | letter | none | normal | yes/no | 1 | an old way to write ke, form 2
+U+1B034 | 𛀴 | letter | middle/top middle, bottom/middle middle/right, bottom/middle middle | normal | yes/no | 2 | an old way to write ke, form 3
+U+1B035 | 𛀵 | letter | middle/top middle/right, bottom/middle middle/right, bottom left/middle | normal | yes/no | 3 | an old way to write ke, form 4
+U+1B036 | 𛀶 | letter | top right | normal | yes/no | 3 | an old way to write ke, form 5
+U+1B037 | 𛀷 | letter | none | normal | no | 1 | an old way to write ke, form 6
+U+1B038 | 𛀸 | letter | none | normal | no | 2 | an old way to write ko, form 1
+U+1B039 | 𛀹 | letter | bottom/middle middle | normal | yes/no | 2 | an old way to write ko, form 2
+U+1B03A | 𛀺 | letter | bottom middle | normal | no | 2 | an old way to write ko, form 3
+U+1B03B | 𛀻 | letter | none | normal | no | 3 | an old way to write ko, form KI
+U+1B03C | 𛀼 | letter | none | normal | no | 2 | an old way to write sa, form 1
+U+1B03D | 𛀽 | letter | none | normal | no | 3 | an old way to write sa, form 2
+U+1B03E | 𛀾 | letter | none | normal | no | 2 | an old way to write sa, form 3
+U+1B03F | 𛀿 | letter | none | normal | no | 2 | an old way to write sa, form 4
+U+1B040 | 𛁀 | letter | middle/top middle | normal | no | 3 | an old way to write sa, form 5
+U+1B041 | 𛁁 | letter | bottom/middle left, bottom middle | normal | no | 1 | an old way to write sa, form 6
+U+1B042 | 𛁂 | letter | middle left, bottom/middle left | normal | yes/no | 1 | an old way to write sa, form 7
+U+1B043 | 𛁃 | letter | middle/top middle | normal | no | 2 | an old way to write sa, form 8
+U+1B044 | 𛁄 | letter | none | normal | yes/no | 2 | an old way to write si, form 1
+U+1B045 | 𛁅 | letter | none | normal | yes/no | 1 | an old way to write si, form 2
+U+1B046 | 𛁆 | letter | bottom/middle left/middle | normal | yes | 1 | an old way to write si, form 3
+U+1B047 | 𛁇 | letter | none | normal | no | 2 | an old way to write si, form 4
+U+1B048 | 𛁈 | letter | none | normal | no | 1 | an old way to write si, form 5
+U+1B049 | 𛁉 | letter | top middle/right, bottom/middle left | normal | no | 2 | an old way to write si, form 6
+U+1B04A | 𛁊 | letter | none | normal | no | 3 | an old way to write su, form 1
+U+1B04B | 𛁋 | letter | middle/top middle, bottom/middle middle | normal | yes/no | 1 | an old way to write su, form 2
+U+1B04C | 𛁌 | letter | bottom left, bottom left/middle, bottom middle/right | normal | no | 3 | an old way to write su, form 3
+U+1B04D | 𛁍 | letter | middle left/middle, bottom/middle left | normal | no | 1 | an old way to write su, form 4
+U+1B04E | 𛁎 | letter | middle/top middle, middle/top right | normal | yes/no | 1 | an old way to write su, form 5
+U+1B04F | 𛁏 | letter | middle left | normal | no | 1 | an old way to write su, form 6
+U+1B050 | 𛁐 | letter | none | normal | no | 2 | an old way to write su, form 7
+U+1B051 | 𛁑 | letter | none | normal | no | 1 | an old way to write su, form 8
+U+1B052 | 𛁒 | letter | top middle | normal | no | 1 | an old way to write se, form 1
+U+1B053 | 𛁓 | letter | none | normal | no | 1 | an old way to write se, form 2
+U+1B054 | 𛁔 | letter | none | normal | no | 1 | an old way to write se, form 3
+U+1B055 | 𛁕 | letter | middle/top middle/right, middle/top left, middle left | normal | no | 1 | an old way to write se, form 4
+U+1B056 | 𛁖 | letter | none | normal | yes/no | 1 | an old way to write se, form 5
+U+1B057 | 𛁗 | letter | none | normal | no | 3 | an old way to write so, form 1
+U+1B058 | 𛁘 | letter | none | normal | no | 2 | an old way to write so, form 2
+U+1B059 | 𛁙 | letter | bottom middle | normal | no | 2 | an old way to write so, form 3
+U+1B05A | 𛁚 | letter | none | normal | yes/no | 1 | an old way to write so, form 4
+U+1B05B | 𛁛 | letter | top right, middle right, middle left/middle | normal | no | 1 | an old way to write so, form 5
+U+1B05C | 𛁜 | letter | bottom/middle right, bottom/middle middle/right, bottom left | normal | yes/no | 2 | an old way to write so, form 6
+U+1B05D | 𛁝 | letter | bottom left/middle | normal | no | 2 | an old way to write so, form 7
+U+1B05E | 𛁞 | letter | bottom/middle middle | normal | no | 3 | an old way to write ta, form 1
+U+1B05F | 𛁟 | letter | bottom/middle middle, bottom/middle left/middle, bottom left, bottom middle | normal | no | 1 | an old way to write ta, form 2
+U+1B060 | 𛁠 | letter | none | normal | no | 1 | an old way to write ta, form 3
+U+1B061 | 𛁡 | letter | none | normal | yes/no | 5 | an old way to write ta, form 4
+U+1B062 | 𛁢 | letter | none | normal | no | 1 | an old way to write ti, form 1
+U+1B063 | 𛁣 | letter | top left/middle | normal | no | 1 | an old way to write ti, form 2
+U+1B064 | 𛁤 | letter | top/over left/middle, bottom middle | normal | no | 2 | an old way to write ti, form 3
+U+1B065 | 𛁥 | letter | none | normal | no | 1 | an old way to write ti, form 4
+U+1B066 | 𛁦 | letter | none | normal | no | 1 | an old way to write ti, form 5
+U+1B067 | 𛁧 | letter | middle left, bottom middle/right | normal | no | 1 | an old way to write ti, form 6
+U+1B068 | 𛁨 | letter | top middle/right, middle middle/right, bottom/middle left/middle | normal | no | 2 | an old way to write ti, form 7
+U+1B069 | 𛁩 | letter | none | normal | no | 1 | an old way to write tu, form 1
+U+1B06A | 𛁪 | letter | none | normal | no | 1 | an old way to write tu, form 2
+U+1B06B | 𛁫 | letter | bottom/middle middle/right, bottom/middle middle | normal | no | 2 | an old way to write tu, form 3
+U+1B06C | 𛁬 | letter | none | normal | no | 1 | an old way to write tu, form 4
+U+1B06D | 𛁭 | letter | none | normal | no | 2 | an old way to write tu, form TO
+U+1B06E | 𛁮 | letter | bottom left/middle | normal | yes | 3 | an old way to write te, form 1
+U+1B06F | 𛁯 | letter | none | normal | no | 2 | an old way to write te, form 2
+U+1B070 | 𛁰 | letter | bottom middle/right | normal | no | 2 | an old way to write te, form 3
+U+1B071 | 𛁱 | letter | none | normal | no | 2 | an old way to write te, form 4
+U+1B072 | 𛁲 | letter | none | normal | no | 1 | an old way to write te, form 5
+U+1B073 | 𛁳 | letter | none | normal | no | 1 | an old way to write te, form 6
+U+1B074 | 𛁴 | letter | middle left/middle, bottom/middle left/middle, bottom middle, bottom/middle left | normal | yes | 2 | an old way to write te, form 7
+U+1B075 | 𛁵 | letter | none | normal | no | 1 | an old way to write te, form 8
+U+1B076 | 𛁶 | letter | bottom/middle left, bottom middle/right | normal | yes/no | 1 | an old way to write te, form 9
+U+1B077 | 𛁷 | letter | none | normal | no | 1 | an old way to write to, form 1
+U+1B078 | 𛁸 | letter | middle/top middle/right, bottom middle | normal | no | 2 | an old way to write to, form 2
+U+1B079 | 𛁹 | letter | none | normal | no | 3 | an old way to write to, form 3
+U+1B07A | 𛁺 | letter | middle left | normal | no | 2 | an old way to write to, form 4
+U+1B07B | 𛁻 | letter | middle/top left/middle | normal | no | 2 | an old way to write to, form 5
+U+1B07C | 𛁼 | letter | none | normal | no | 2 | an old way to write to, form 6
+U+1B07D | 𛁽 | letter | none | normal | no | 3 | an old way to write to, form RA
+U+1B07E | 𛁾 | letter | middle middle, bottom/middle left/middle | normal | yes/no | 1 | an old way to write na, form 1
+U+1B07F | 𛁿 | letter | none | normal | no | 1 | an old way to write na, form 2
+U+1B080 | 𛂀 | letter | none | normal | no | 4 | an old way to write na, form 3
+U+1B081 | 𛂁 | letter | none | normal | no | 3 | an old way to write na, form 4
+U+1B082 | 𛂂 | letter | bottom/middle left/middle | normal | no | 1 | an old way to write na, form 5
+U+1B083 | 𛂃 | letter | top/over middle, middle/top middle/right, bottom/middle left/middle, bottom/middle left/middle | normal | no | 1 | an old way to write na, form 6
+U+1B084 | 𛂄 | letter | bottom/middle left/middle, bottom/middle left | normal | no | 1 | an old way to write na, form 7
+U+1B085 | 𛂅 | letter | bottom/middle left/middle | normal | no | 1 | an old way to write na, form 8
+U+1B086 | 𛂆 | letter | top right, middle middle/right | normal | no | 3 | an old way to write na, form 9
+U+1B087 | 𛂇 | letter | middle/top left/middle, bottom/middle left/middle, bottom/middle middle, bottom/middle left | normal | no | 1 | an old way to write ni, form 1
+U+1B088 | 𛂈 | letter | none | normal | no | 2 | an old way to write ni, form 2
+U+1B089 | 𛂉 | letter | none | normal | no | 3 | an old way to write ni, form 3
+U+1B08A | 𛂊 | letter | none | normal | no | 1 | an old way to write ni, form 4
+U+1B08B | 𛂋 | letter | none | normal | no | 3 | an old way to write ni, form 5
+U+1B08C | 𛂌 | letter | bottom left/middle | normal | no | 1 | an old way to write ni, form 6
+U+1B08D | 𛂍 | letter | none | normal | yes/no | 1 | an old way to write ni, form 7
+U+1B08E | 𛂎 | letter | bottom/middle middle | normal | yes | 1 | an old way to write ni, form TE
+U+1B08F | 𛂏 | letter | top left/middle, middle/top left, middle/top middle/right | normal | yes/no | 2 | an old way to write nu, form 1
+U+1B090 | 𛂐 | letter | middle/top left/middle, bottom/middle left, bottom/middle middle/right | normal | yes/no | 1 | an old way to write nu, form 2
+U+1B091 | 𛂑 | letter | middle/top middle/right, top left/middle, middle/top left, middle middle | normal | no | 1 | an old way to write nu, form 3
+U+1B092 | 𛂒 | letter | bottom/middle left/middle, middle middle, bottom/middle middle | normal | no | 1 | an old way to write ne, form 1
+U+1B093 | 𛂓 | letter | middle middle, bottom/middle left/middle | normal | no | 1 | an old way to write ne, form 2
+U+1B094 | 𛂔 | letter | bottom/middle left/middle | normal | no | 1 | an old way to write ne, form 3
+U+1B095 | 𛂕 | letter | bottom/middle left/middle | normal | no | 1 | an old way to write ne, form 4
+U+1B096 | 𛂖 | letter | bottom/middle left | normal | no | 1 | an old way to write ne, form 5
+U+1B097 | 𛂗 | letter | bottom/middle left/middle | normal | no | 5 | an old way to write ne, form 6
+U+1B098 | 𛂘 | letter | bottom/middle left/middle | normal | no | 1 | an old way to write ne, form KO
+U+1B099 | 𛂙 | letter | none | normal | no | 1 | an old way to write no, form 1
+U+1B09A | 𛂚 | letter | none | normal | no | 1 | an old way to write no, form 2
+U+1B09B | 𛂛 | letter | top middle/right, bottom/middle left | normal | no | 1 | an old way to write no, form 3
+U+1B09C | 𛂜 | letter | top middle/right, bottom/middle left | normal | no | 1 | an old way to write no, form 4
+U+1B09D | 𛂝 | letter | none | normal | yes/no | 1 | an old way to write no, form 5
+U+1B09E | 𛂞 | letter | none | normal | no | 1 | an old way to write ha, form 1
+U+1B09F | 𛂟 | letter | middle/top middle/right, bottom/middle left/middle | normal | no | 3 | an old way to write ha, form 2
+U+1B0A0 | 𛂠 | letter | middle/top middle, bottom/middle left/middle, bottom left | normal | no | 3 | an old way to write ha, form 3
+U+1B0A1 | 𛂡 | letter | bottom middle | normal | no | 2 | an old way to write ha, form 4
+U+1B0A2 | 𛂢 | letter | middle/top left/middle | normal | no | 1 | an old way to write ha, form 5
+U+1B0A3 | 𛂣 | letter | middle/top middle/right, middle/top middle | normal | no | 1 | an old way to write ha, form 6
+U+1B0A4 | 𛂤 | letter | bottom middle | normal | no | 1 | an old way to write ha, form 7
+U+1B0A5 | 𛂥 | letter | none | normal | no | 2 | an old way to write ha, form 8
+U+1B0A6 | 𛂦 | letter | none | normal | no | 1 | an old way to write ha, form 9
+U+1B0A7 | 𛂧 | letter | bottom/middle middle, bottom/middle left/middle | normal | no | 4 | an old way to write ha, form 10
+U+1B0A8 | 𛂨 | letter | bottom/middle left/middle | normal | no | 1 | an old way to write ha, form 11
+U+1B0A9 | 𛂩 | letter | none | normal | no | 2 | an old way to write hi, form 1
+U+1B0AA | 𛂪 | letter | bottom middle/right | normal | no | 1 | an old way to write hi, form 2
+U+1B0AB | 𛂫 | letter | top middle/right | normal | no | 1 | an old way to write hi, form 3
+U+1B0AC | 𛂬 | letter | middle/top right, middle middle/right | normal | no | 2 | an old way to write hi, form 4
+U+1B0AD | 𛂭 | letter | none | normal | no | 2 | an old way to write hi, form 5
+U+1B0AE | 𛂮 | letter | top middle/right, middle right, bottom left | normal | no | 1 | an old way to write hi, form 6
+U+1B0AF | 𛂯 | letter | none | normal | no | 3 | an old way to write hi, form 7
+U+1B0B0 | 𛂰 | letter | none | normal | no | 1 | an old way to write hu, form 1
+U+1B0B1 | 𛂱 | letter | middle/top middle/right, middle left/middle, bottom/middle middle, bottom/middle left, bottom left/middle, bottom/middle middle, bottom middle/right | normal | no | 1 | an old way to write hu, form 2
+U+1B0B2 | 𛂲 | letter | middle/top left/middle, middle/top middle, bottom/middle right, bottom/middle middle | normal | yes/no | 1 | an old way to write hu, form 3
+U+1B0B3 | 𛂳 | letter | top/over middle/right | normal | no | 2 | an old way to write he, form 1
+U+1B0B4 | 𛂴 | letter | middle/top middle/right, middle left/middle, middle middle | normal | yes/no | 3 | an old way to write he, form 2
+U+1B0B5 | 𛂵 | letter | top left/middle, top left/middle, middle/top left/middle, bottom/middle middle | normal | no | 3 | an old way to write he, form 3
+U+1B0B6 | 𛂶 | letter | bottom/middle middle, bottom/middle left/middle, bottom/middle left | normal | no | 2 | an old way to write he, form 4
+U+1B0B7 | 𛂷 | letter | bottom/middle middle | normal | no | 1 | an old way to write he, form 5
+U+1B0B8 | 𛂸 | letter | middle/top middle | normal | no | 3 | an old way to write he, form 6
+U+1B0B9 | 𛂹 | letter | none | normal | no | 1 | an old way to write he, form 7
+U+1B0BA | 𛂺 | letter | middle/top middle/right | normal | no | 5 | an old way to write ho, form 1
+U+1B0BB | 𛂻 | letter | middle/top right, bottom/middle middle, bottom/middle middle/right | normal | no | 2 | an old way to write ho, form 2
+U+1B0BC | 𛂼 | letter | bottom/middle left | normal | no | 2 | an old way to write ho, form 3
+U+1B0BD | 𛂽 | letter | top/over middle, middle/top middle, middle middle, bottom/middle left/middle | normal | no | 1 | an old way to write ho, form 4
+U+1B0BE | 𛂾 | letter | middle/top left/middle | normal | no | 4 | an old way to write ho, form 5
+U+1B0BF | 𛂿 | letter | middle/top left/middle, bottom/middle left/middle, bottom/middle left/middle | normal | no | 2 | an old way to write ho, form 6
+U+1B0C0 | 𛃀 | letter | middle/top middle | normal | no | 2 | an old way to write ho, form 7
+U+1B0C1 | 𛃁 | letter | top middle, middle/top left/middle, middle/top middle/right | normal | no | 1 | an old way to write ho, form 8
+U+1B0C2 | 𛃂 | letter | none | normal | yes/no | 1 | an old way to write ma, form 1
+U+1B0C3 | 𛃃 | letter | top middle/right | normal | no | 3 | an old way to write ma, form 2
+U+1B0C4 | 𛃄 | letter | top middle, middle/top right, middle/top middle, bottom left/middle | normal | no | 1 | an old way to write ma, form 3
+U+1B0C5 | 𛃅 | letter | top/over middle/right, bottom/middle middle, bottom/middle middle, bottom left/middle, bottom middle/right | normal | no | 1 | an old way to write ma, form 4
+U+1B0C6 | 𛃆 | letter | middle/top middle, bottom/middle left, bottom/middle left/middle, bottom middle | normal | no | 1 | an old way to write ma, form 5
+U+1B0C7 | 𛃇 | letter | middle middle | normal | no | 4 | an old way to write ma, form 6
+U+1B0C8 | 𛃈 | letter | middle left/middle, bottom/middle middle/right, bottom/middle middle, bottom left/middle, bottom middle/right | normal | no | 2 | an old way to write ma, form 7
+U+1B0C9 | 𛃉 | letter | none | normal | no | 2 | an old way to write mi, form 1
+U+1B0CA | 𛃊 | letter | middle/top left/middle, bottom/middle middle | normal | no | 2 | an old way to write mi, form 2
+U+1B0CB | 𛃋 | letter | middle/top middle | normal | no | 1 | an old way to write mi, form 3
+U+1B0CC | 𛃌 | letter | bottom/middle left | normal | no | 1 | an old way to write mi, form 4
+U+1B0CD | 𛃍 | letter | bottom/middle left | normal | no | 1 | an old way to write mi, form 5
+U+1B0CE | 𛃎 | letter | none | normal | no | 1 | an old way to write mi, form 6
+U+1B0CF | 𛃏 | letter | none | normal | no | 2 | an old way to write mi, form 7
+U+1B0D0 | 𛃐 | letter | middle left | normal | no | 2 | an old way to write mu, form 1
+U+1B0D1 | 𛃑 | letter | middle/top middle | normal | no | 1 | an old way to write mu, form 2
+U+1B0D2 | 𛃒 | letter | bottom/middle left/middle | normal | no | 2 | an old way to write mu, form 3
+U+1B0D3 | 𛃓 | letter | bottom/middle middle, bottom left | normal | yes/no | 2 | an old way to write mu, form 4
+U+1B0D4 | 𛃔 | letter | middle/top middle/right | normal | no | 1 | an old way to write me, form 1
+U+1B0D5 | 𛃕 | letter | bottom/middle middle | normal | no | 1 | an old way to write me, form 2
+U+1B0D6 | 𛃖 | letter | bottom left/middle | normal | no | 2 | an old way to write me, form MA
+U+1B0D7 | 𛃗 | letter | bottom/middle left/middle | normal | no | 1 | an old way to write mo, form 1
+U+1B0D8 | 𛃘 | letter | middle left | normal | no | 1 | an old way to write mo, form 2
+U+1B0D9 | 𛃙 | letter | middle left/middle | normal | no | 2 | an old way to write mo, form 3
+U+1B0DA | 𛃚 | letter | bottom/middle left/middle | normal | yes | 1 | an old way to write mo, form 4
+U+1B0DB | 𛃛 | letter | top/over left/middle | normal | no | 2 | an old way to write mo, form 5
+U+1B0DC | 𛃜 | letter | middle middle | normal | no | 1 | an old way to write mo, form 6
+U+1B0DD | 𛃝 | letter | top middle, middle right, middle middle | normal | yes/no | 1 | an old way to write ya, form 1
+U+1B0DE | 𛃞 | letter | none | normal | yes/no | 1 | an old way to write ya, form 2
+U+1B0DF | 𛃟 | letter | bottom/middle left/middle | normal | no | 1 | an old way to write ya, form 3
+U+1B0E0 | 𛃠 | letter | bottom/middle middle/right, bottom left | normal | yes/no | 2 | an old way to write ya, form 4
+U+1B0E1 | 𛃡 | letter | bottom left | normal | no | 1 | an old way to write ya, form 5
+U+1B0E2 | 𛃢 | letter | top left, middle/top middle/right, middle left, bottom/middle middle/right, bottom/middle left/middle | normal | no | 1 | an old way to write ya, form YO
+U+1B0E3 | 𛃣 | letter | bottom/middle left/middle, bottom middle/right | normal | no | 2 | an old way to write yu, form 1
+U+1B0E4 | 𛃤 | letter | middle middle/right, bottom/middle middle | normal | yes/no | 1 | an old way to write yu, form 2
+U+1B0E5 | 𛃥 | letter | top middle, bottom/middle middle/right | normal | no | 1 | an old way to write yu, form 3
+U+1B0E6 | 𛃦 | letter | bottom/middle left, bottom/middle middle/right | normal | no | 2 | an old way to write yu, form 4
+U+1B0E7 | 𛃧 | letter | top middle/right | normal | no | 2 | an old way to write yo, form 1
+U+1B0E8 | 𛃨 | letter | bottom/middle left/middle, bottom/middle middle, bottom middle | normal | yes/no | 1 | an old way to write yo, form 2
+U+1B0E9 | 𛃩 | letter | none | normal | no | 1 | an old way to write yo, form 3
+U+1B0EA | 𛃪 | letter | bottom left/middle | normal | no | 1 | an old way to write yo, form 4
+U+1B0EB | 𛃫 | letter | none | normal | no | 1 | an old way to write yo, form 5
+U+1B0EC | 𛃬 | letter | bottom/middle middle/right, bottom/middle middle/right | normal | no | 2 | an old way to write yo, form 6
+U+1B0ED | 𛃭 | letter | bottom/middle middle/right, bottom left | normal | no | 1 | an old way to write ra, form 1
+U+1B0EE | 𛃮 | letter | none | normal | no | 2 | an old way to write ra, form 2
+U+1B0EF | 𛃯 | letter | none | normal | no | 1 | an old way to write ra, form 3
+U+1B0F0 | 𛃰 | letter | none | normal | no | 1 | an old way to write ra, form 4
+U+1B0F1 | 𛃱 | letter | bottom/middle left/middle | normal | no | 1 | an old way to write ri, form 1
+U+1B0F2 | 𛃲 | letter | middle left, bottom/middle left/middle | normal | no | 1 | an old way to write ri, form 2
+U+1B0F3 | 𛃳 | letter | middle/top middle, bottom left/middle | normal | no | 1 | an old way to write ri, form 3
+U+1B0F4 | 𛃴 | letter | middle/top left, middle left | normal | no | 3 | an old way to write ri, form 4
+U+1B0F5 | 𛃵 | letter | middle left, bottom/middle middle/right | normal | no | 1 | an old way to write ri, form 5
+U+1B0F6 | 𛃶 | letter | bottom/middle left/middle | normal | no | 1 | an old way to write ri, form 6
+U+1B0F7 | 𛃷 | letter | bottom/middle middle/right, bottom left/middle | normal | no | 2 | an old way to write ri, form 7
+U+1B0F8 | 𛃸 | letter | top middle/right | normal | no | 4 | an old way to write ru, form 1
+U+1B0F9 | 𛃹 | letter | bottom/middle middle, bottom left, bottom/middle left/middle, bottom middle | normal | no | 2 | an old way to write ru, form 2
+U+1B0FA | 𛃺 | letter | bottom left/middle | normal | no | 2 | an old way to write ru, form 3
+U+1B0FB | 𛃻 | letter | bottom middle | normal | no | 1 | an old way to write ru, form 4
+U+1B0FC | 𛃼 | letter | none | normal | no | 3 | an old way to write ru, form 5
+U+1B0FD | 𛃽 | letter | top/over left/middle, middle/top left/middle, bottom left | normal | no | 1 | an old way to write ru, form 6
+U+1B0FE | 𛃾 | letter | bottom/middle left | normal | no | 3 | an old way to write re, form 1
+U+1B0FF | 𛃿 | letter | bottom/middle left | normal | yes/no | 2 | an old way to write re, form 2
+U+1B100 | 𛄀 | letter | none | normal | no | 2 | an old way to write re, form 3
+U+1B101 | 𛄁 | letter | none | normal | no | 1 | an old way to write re, form 4
+U+1B102 | 𛄂 | letter | none | normal | yes/no | 1 | an old way to write ro, form 1
+U+1B103 | 𛄃 | letter | none | normal | no | 1 | an old way to write ro, form 2
+U+1B104 | 𛄄 | letter | bottom/middle middle, bottom/middle left | normal | no | 3 | an old way to write ro, form 3
+U+1B105 | 𛄅 | letter | bottom/middle middle/right, bottom/middle left, bottom middle | normal | no | 4 | an old way to write ro, form 4
+U+1B106 | 𛄆 | letter | bottom/middle middle | normal | no | 2 | an old way to write ro, form 5
+U+1B107 | 𛄇 | letter | bottom middle | normal | no | 3 | an old way to write ro, form 6
+U+1B108 | 𛄈 | letter | top middle/right, bottom/middle middle/right, bottom middle | normal | no | 2 | an old way to write wa, form 1
+U+1B109 | 𛄉 | letter | bottom/middle left/middle | normal | no | 1 | an old way to write wa, form 2
+U+1B10A | 𛄊 | letter | none | normal | no | 1 | an old way to write wa, form 3
+U+1B10B | 𛄋 | letter | middle left/middle | normal | no | 1 | an old way to write wa, form 4
+U+1B10C | 𛄌 | letter | none | normal | no | 1 | an old way to write wa, form 5
+U+1B10D | 𛄍 | letter | middle/top middle | normal | yes/no | 1 | an old way to write wi, form 1
+U+1B10E | 𛄎 | letter | none | normal | yes/no | 1 | an old way to write wi, form 2
+U+1B10F | 𛄏 | letter | none | normal | no | 1 | an old way to write wi, form 3
+U+1B110 | 𛄐 | letter | middle/top left/middle, bottom middle | normal | no | 1 | an old way to write wi, form 4
+U+1B111 | 𛄑 | letter | none | normal | no | 2 | an old way to write wi, form 5
+U+1B112 | 𛄒 | letter | top/over middle, middle/top middle/right, middle/top left/middle, middle/top left/middle, middle middle, middle left | normal | no | 1 | an old way to write we, form 1
+U+1B113 | 𛄓 | letter | bottom/middle left/middle, bottom/middle middle | normal | no | 3 | an old way to write we, form 2
+U+1B114 | 𛄔 | letter | middle/top middle/right | normal | yes/no | 4 | an old way to write we, form 3
+U+1B115 | 𛄕 | letter | middle middle, bottom/middle middle, bottom/middle left | normal | no | 2 | an old way to write we, form 4
+U+1B116 | 𛄖 | letter | bottom left/middle | normal | no | 2 | an old way to write wo, form 1
+U+1B117 | 𛄗 | letter | none | normal | yes/no | 2 | an old way to write wo, form 2
+U+1B118 | 𛄘 | letter | bottom/middle middle/right, bottom/middle left/middle | normal | no | 2 | an old way to write wo, form 3
+U+1B119 | 𛄙 | letter | bottom/middle left | normal | no | 1 | an old way to write wo, form 4
+U+1B11A | 𛄚 | letter | none | normal | no | 2 | an old way to write wo, form 5
+U+1B11B | 𛄛 | letter | none | normal | no | 1 | an old way to write wo, form 6
+U+1B11C | 𛄜 | letter | top left/middle | normal | no | 1 | an old way to write wo, form 7
+U+1B11D | 𛄝 | letter | middle/top middle/right | normal | no | 2 | an old way to write n or mu or mo, form 1
+U+1B11E | 𛄞 | letter | none | normal | no | 1 | an old way to write n or mu or mo, form 2

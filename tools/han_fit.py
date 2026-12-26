@@ -255,8 +255,15 @@ def holds(c, parts, deep=0):
     return c in parts or c not in PARTS and deep < 9 and any(holds(x, parts, deep + 1) for x in {x for s in compositions(c)[:2] for x in s} - set(OPS) - {c})
 
 
+def mouth(c, L):
+    """口 on the left always stands at one height. Its short sides say little about where it ends, so the search sometimes stretches it."""
+    if L and made(c).startswith("⿰口") and L[0][0] == "口" and L[0][1][3] > 0.72:
+        x, _, w, _ = L[0][1]; L = [("口", (max(x, 7.0) if w > 0.33 else x, 7.8, min(w, 0.3), 0.69)), *L[1:]]
+    return L
+
+
 def main(n, only=""):
-    R = everything(c for c in han_kit.sets()[n] if not only or holds(c, only)); bad = [c for c, L, _ in R if L is None]
+    R = [(c, mouth(c, L), d) for c, L, d in everything(c for c in han_kit.sets()[n] if not only or holds(c, only))]; bad = [c for c, L, _ in R if L is None]
     old = f"{han_kit.HERE}/layout_{n}.txt"; new = {c for c, L, _ in R if L}
     keep = [line for line in open(old, encoding="utf8") if line[0] != "#" and line[0] not in new] if only else []
     with open(old, "w", encoding="utf8") as f:
