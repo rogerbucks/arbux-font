@@ -8,7 +8,7 @@
 
 # Heads
 # man with a short wig, SHORT, 28 high
-:p_head_man = M 0 0 C 0 -4 -4 -2 -8 -2 C -11 -2 -11 -6 -10 -8 L -13 -11 L -9 -17 C -9 -25 -3 -28 4 -28 S 16 -21 18 -8 L 10 -7 L 10 0 D -1 -13 .7
+:p_head_man = M 0 0 C 2 -4 1 -9 -4 -9 L -8 -11 L -6 -19 C -4 -25 1 -28 6 -28 S 18 -21 16 -9 L 12 0 M -4 -20 C 5 -22 9 -19 9 -13 C 9 -9 12 -9 16 -9 D -1 -14 .7
 # bald or shaven man, also a child, SHORT, 28 high
 :p_head_bald = M 0 0 C 0 -4 -4 -2 -8 -2 C -11 -2 -11 -6 -10 -8 L -13 -11 L -9 -17 C -9 -25 -3 -28 4 -28 S 13 -20 12 -8 10 0 D -1 -14 .7
 # man with a short wig and a straight beard, SHORT, 28 high
@@ -18,7 +18,7 @@
 # god with a long wig and a curved beard, LONG, 28 high
 :p_head_god = <p_head_woman> M -7 -3 C -7 6 -10 10 -16 10
 # the same with less detail: use it when the figure is scaled below .82
-:p_head_woman_s = M 0 0 C 0 -4 -4 -2 -8 -2 C -11 -2 -11 -6 -10 -8 L -13 -11 L -9 -17 C -9 -25 -3 -28 4 -28 S 18 -20 24 -4 24 10 L 24 22 L 10 22 L 10 0 D -1 -12 .7
+:p_head_woman_s = M 0 0 C 2 -4 1 -9 -4 -9 L -8 -11 L -6 -19 C -4 -25 1 -28 6 -28 S 20 -22 22 -6 L 22 22 L 11 22 L 11 -2 C 11 -8 7 -9 9 -13 C 8 -18 2 -19 -5 -20 D -1 -13 .7
 # the god with less detail: use it when the figure is scaled below .82
 :p_head_god_s = <p_head_woman_s> M -7 -2 C -8 6 -11 9 -17 8
 # falcon, LONG, 28 high
@@ -44,53 +44,53 @@
 # the same for LONG heads. T = 37 31, front shoulder 38 42, back shoulder 60 47
 :p_body_cloak_w = M 37 31 C 38 48 37 62 31 73 C 25 68 19 50 11 50 C 4 50 5 60 7 68 C 9 80 8 88 4 97 L 60 97 M 53 53 C 54 74 54 88 60 97 
 # man sitting on one heel with the other knee up, 55 wide; raised knee at 18 60. T = 30 31, front shoulder 31 42, back shoulder 47 42
-:p_body_knee = M 30 31 C 32 46 34 60 34 76 M 40 31 C 47 33 48 44 48 56 L 48 97 M 34 76 L 21 61 C 18 58 16 60 15 64 L 11 90 L 48 74 M 11 90 L 9 97 L 55 97
+:p_body_knee = M 30 28 C 32 40.6 34 54 34 70.5 M 40 28 C 47 29.6 48 38.8 48 50 L 48 97 M 34 70.5 L 21 55 C 18 52 16 54 15 58 L 11 88.2 L 48 68 M 11 88.2 L 9 97 L 55 97
 # the same for LONG heads. T = 30 31, front shoulder 31 42, back shoulder 53 47
-:p_body_knee_w = M 30 31 C 32 46 34 60 34 76 M 46 53 L 48 97 M 34 76 L 21 61 C 18 58 16 60 15 64 L 11 90 L 48 74 M 11 90 L 9 97 L 55 97
+:p_body_knee_w = M 30 28 C 32 40.6 34 54 34 70.5 M 46 47 L 48 97 M 34 70.5 L 21 55 C 18 52 16 54 15 58 L 11 88.2 L 48 68 M 11 88.2 L 9 97 L 55 97
 # man kneeling on both knees, toes under him, 57 wide; knees at 5 91. T = 30 31, front shoulder 31 42, back shoulder 47 42
-:p_body_kneel = M 30 31 C 32 46 34 58 33 74 M 40 31 C 47 33 48 44 48 56 L 48 68 M 48 68 L 10 85 C 2 90 4 97 11 97 L 48 97 L 57 91 M 48 68 L 48 97
+:p_body_kneel = M 30 28 C 32 40.6 34 52 33 68 M 40 28 C 47 29.6 48 38.8 48 50 L 48 62 M 48 62 L 10 81.9 C 2 88.2 4 97 11 97 L 48 97 L 57 89.4 M 48 62 L 48 97
 # the same for LONG heads. T = 30 31, front shoulder 31 42, back shoulder 53 47
-:p_body_kneel_w = M 30 31 C 32 46 34 58 33 74 M 46 53 L 48 68 M 48 68 L 10 85 C 2 90 4 97 11 97 L 48 97 L 57 91 M 48 68 L 48 97
+:p_body_kneel_w = M 30 28 C 32 40.6 34 52 33 68 M 46 47 L 48 62 M 48 62 L 10 81.9 C 2 88.2 4 97 11 97 L 48 97 L 57 89.4 M 48 62 L 48 97
 # man sitting back on his heels, thighs level, 55 wide; lap at y 68. T = 30 31, front shoulder 31 42, back shoulder 47 42
-:p_body_heels = M 30 31 C 32 44 33 56 32 68 M 40 31 C 47 33 48 44 48 56 L 48 83 M 32 68 L 12 70 C 2 71 2 83 12 83 L 48 83 M 10 83 C 6 97 10 97 16 97 L 50 97 C 57 97 57 86 48 83
+:p_body_heels = M 30 28 C 32 38.8 33 50 32 62 M 40 28 C 47 29.6 48 38.8 48 50 L 48 79.3 M 32 62 L 12 64 C 2 65 2 79.3 12 79.3 L 48 79.3 M 10 79.3 C 6 97 10 97 16 97 L 50 97 C 57 97 57 83.1 48 79.3
 # the same for LONG heads. T = 30 31, front shoulder 31 42, back shoulder 53 47
-:p_body_heels_w = M 30 31 C 32 44 33 56 32 68 M 46 53 L 48 83 M 32 68 L 12 70 C 2 71 2 83 12 83 L 48 83 M 10 83 C 6 97 10 97 16 97 L 50 97 C 57 97 57 86 48 83
+:p_body_heels_w = M 30 28 C 32 38.8 33 50 32 62 M 46 47 L 48 79.3 M 32 62 L 12 64 C 2 65 2 79.3 12 79.3 L 48 79.3 M 10 79.3 C 6 97 10 97 16 97 L 50 97 C 57 97 57 83.1 48 79.3
 # woman in a long dress sitting with both knees down, 56 wide; knees at 5 88, lap at 20 76. T = 30 31, front shoulder 31 42, back shoulder 47 42
-:p_body_lap = M 30 31 C 29 46 32 58 31 73 M 40 31 C 47 33 48 44 48 56 L 48 97 M 31 73 C 20 76 5 80 4 89 C 4 95 8 97 14 97 L 56 97
+:p_body_lap = M 30 28 C 29 40.6 32 52 31 67 M 40 28 C 47 29.6 48 38.8 48 50 L 48 97 M 31 67 C 20 70.5 5 75.6 4 86.9 C 4 94.5 8 97 14 97 L 56 97
 # the same for LONG heads. T = 30 31, front shoulder 31 42, back shoulder 53 47
-:p_body_lap_w = M 30 31 C 29 46 32 58 31 73 M 46 53 C 47 74 49 86 48 97 M 31 73 C 20 76 5 80 4 89 C 4 95 8 97 14 97 L 56 97
+:p_body_lap_w = M 30 28 C 29 40.6 32 52 31 67 M 46 47 C 47 68 49 83.1 48 97 M 31 67 C 20 70.5 5 75.6 4 86.9 C 4 94.5 8 97 14 97 L 56 97
 # standing man in a kilt, x 21 to 49. T = 30 31, front shoulder 31 42, back shoulder 47 42
-:p_body_stand = M 30 31 L 30 52 M 40 31 C 47 33 47 42 46 52 M 46 52 L 30 52 L 26 74 L 49 74 L 46 52 M 31 74 L 30 97 L 21 97 M 44 74 L 44 97 L 35 97
+:p_body_stand = M 30 28 L 30 46 M 40 28 C 47 29.6 47 37 46 46 M 46 46 L 30 46 L 26 68 L 49 68 L 46 46 M 31 68 L 30 97 L 21 97 M 44 68 L 44 97 L 35 97
 # the same for LONG heads. T = 30 31, front shoulder 31 42, back shoulder 53 47
-:p_body_stand_w = M 30 31 L 30 52 M 46 53 C 46 52 46 52 46 52 M 46 52 L 30 52 L 26 74 L 49 74 L 46 52 M 31 74 L 30 97 L 21 97 M 44 74 L 44 97 L 35 97
+:p_body_stand_w = M 30 28 L 30 46 M 46 47 C 46 46 46 46 46 46 M 46 46 L 30 46 L 26 68 L 49 68 L 46 46 M 31 68 L 30 97 L 21 97 M 44 68 L 44 97 L 35 97
 # striding man in a kilt, x 9 to 55. T = 30 31, front shoulder 31 42, back shoulder 47 42
-:p_body_stride = M 30 31 L 30 52 M 40 31 C 47 33 47 42 46 52 M 46 52 L 30 52 L 25 73 L 50 73 L 46 52 M 29 73 L 18 97 L 9 97 M 46 73 L 55 97 L 46 97
+:p_body_stride = M 30 28 L 30 46 M 40 28 C 47 29.6 47 37 46 46 M 46 46 L 30 46 L 25 67 L 50 67 L 46 46 M 29 67 L 18 97 L 9 97 M 46 67 L 55 97 L 46 97
 # the same for LONG heads. T = 30 31, front shoulder 31 42, back shoulder 53 47
-:p_body_stride_w = M 30 31 L 30 52 M 46 53 C 46 52 46 52 46 52 M 46 52 L 30 52 L 25 73 L 50 73 L 46 52 M 29 73 L 18 97 L 9 97 M 46 73 L 55 97 L 46 97
+:p_body_stride_w = M 30 28 L 30 46 M 46 47 C 46 46 46 46 46 46 M 46 46 L 30 46 L 25 67 L 50 67 L 46 46 M 29 67 L 18 97 L 9 97 M 46 67 L 55 97 L 46 97
 # standing woman in a long dress, x 22 to 50. T = 30 31, front shoulder 31 42, back shoulder 47 42
-:p_body_dress = M 30 31 C 27 46 33 52 31 62 L 28 87 M 40 31 C 47 33 47 44 47 54 L 50 87 M 28 87 L 50 87 M 32 87 L 32 97 L 22 97 M 46 87 L 46 97 L 37 97
+:p_body_dress = M 30 28 C 27 40.6 33 46 31 56 L 28 84.4 M 40 28 C 47 29.6 47 38.8 47 48 L 50 84.4 M 28 84.4 L 50 84.4 M 32 84.4 L 32 97 L 22 97 M 46 84.4 L 46 97 L 37 97
 # the same for LONG heads. T = 30 31, front shoulder 31 42, back shoulder 53 47
-:p_body_dress_w = M 30 31 C 27 46 33 52 31 62 L 28 87 M 46 53 L 50 87 M 28 87 L 50 87 M 32 87 L 32 97 L 22 97 M 46 87 L 46 97 L 37 97
+:p_body_dress_w = M 30 28 C 27 40.6 33 46 31 56 L 28 84.4 M 46 47 L 50 84.4 M 28 84.4 L 50 84.4 M 32 84.4 L 32 97 L 22 97 M 46 84.4 L 46 97 L 37 97
 # standing mummy or wrapped god (Ptah, Osiris), x 8 to 40. T = 22 31, front shoulder 23 42, back shoulder 39 42
 :p_body_mummy = M 22 31 C 17 44 22 60 21 82 C 21 88 14 90 8 97 L 40 97 M 32 31 C 39 34 40 46 40 58 L 40 97 
 # the same for LONG heads. T = 22 31, front shoulder 23 42, back shoulder 45 47
 :p_body_mummy_w = M 22 31 C 17 44 22 60 21 82 C 21 88 14 90 8 97 L 40 97 M 38 53 L 40 97 
 # person sitting on nothing (a chair or lap can be added), 64 wide; knee at 16 63, lap y 62, seat y 74. T = 46 31, front shoulder 47 42, back shoulder 63 42
-:p_body_sit = M 46 31 C 45 42 48 52 46 62 L 24 62 C 15 62 14 66 13 71 L 8 97 M 56 31 C 63 33 64 46 64 58 L 63 74 M 63 74 L 29 74 L 23 97 L 2 97
+:p_body_sit = M 46 28 C 45 37 48 46 46 56 L 24 56 C 15 56 14 60 13 65 L 8 97 M 56 28 C 63 29.6 64 40.6 64 52 L 63 68 M 63 68 L 29 68 L 23 97 L 2 97
 # the same for LONG heads. T = 46 31, front shoulder 47 42, back shoulder 69 47
-:p_body_sit_w = M 46 31 C 45 42 48 52 46 62 L 24 62 C 15 62 14 66 13 71 L 8 97 M 62 53 C 62 60 64 66 63 74 M 63 74 L 29 74 L 23 97 L 2 97
+:p_body_sit_w = M 46 28 C 45 37 48 46 46 56 L 24 56 C 15 56 14 60 13 65 L 8 97 M 62 47 C 62 54 64 60 63 68 M 63 68 L 29 68 L 23 97 L 2 97
 # chair for p_body_sit, same dx dy
 :p_chair = M 29 74 L 70 74 M 36 74 L 36 97 M 66 74 L 66 97 M 70 74 L 72 58
 # block throne for p_body_sit, same dx dy
 :p_throne = M 34 74 L 34 97 L 70 97 L 70 62 M 63 74 L 70 74 M 52 97 L 52 86 L 70 86
 # person on a chair. T = 46 31, front shoulder 47 42, back shoulder 63 42
-:p_body_chair = <p_body_sit> <p_chair>
+:p_body_chair = <p_body_sit>  <p_chair 0 0>
 # person on a block throne. T = 46 31, front shoulder 47 42, back shoulder 63 42
-:p_body_throne = <p_body_sit> <p_throne>
+:p_body_throne = <p_body_sit>  <p_throne 0 0>
 # person on a chair for LONG heads. T = 46 31, front shoulder 47 42, back shoulder 69 47
-:p_body_chair_w = <p_body_sit_w> <p_chair>
+:p_body_chair_w = <p_body_sit_w>  <p_chair 0 0>
 # person on a block throne for LONG heads. T = 46 31, front shoulder 47 42, back shoulder 69 47
-:p_body_throne_w = <p_body_sit_w> <p_throne>
+:p_body_throne_w = <p_body_sit_w>  <p_throne 0 0>
 # bent old man, x 22 to 54, for SHORT heads. T = 22 40, front shoulder 26 50, back shoulder 45 45; head top 12
 :p_body_old = M 22 40 C 26 50 32 54 34 60 M 32 40 C 44 38 52 48 52 60 L 34 60 L 32 78 L 54 78 L 52 60 M 37 78 L 36 97 L 27 97 M 50 78 L 50 97 L 41 97
 # man bowing deeply, back level, x 24 to 65. Head turned: <p_head_man 24 46 1 1 -90>, arms hang from 30 49
@@ -186,12 +186,12 @@
 # seated god, knees up, wrapped. Top 41 3, knee 11 50
 :p_god = <p_head_god 37 31> <p_body_cloak_w>
 # seated man with one knee up. Top 34 3
-:p_man = <p_head_man 30 31> <p_body_knee>
+:p_man = <p_head_man 30 28 0.89 0.89>  <p_body_knee>
 # standing man. Top 34 3
-:p_man_stand = <p_head_man 30 31> <p_body_stand>
+:p_man_stand = <p_head_man 30 28 0.89 0.89>  <p_body_stand>
 # standing woman. Top 34 3
-:p_woman_stand = <p_head_woman 30 31> <p_body_dress_w>
+:p_woman_stand = <p_head_woman 30 28 0.89 0.89>  <p_body_dress_w>
 # woman sitting with both knees down. Top 34 3
-:p_woman_lap = <p_head_woman 30 31> <p_body_lap_w>
+:p_woman_lap = <p_head_woman 30 28 0.89 0.89>  <p_body_lap_w>
 # standing god. Top 34 3
-:p_god_stand = <p_head_god 30 31> <p_body_stand_w>
+:p_god_stand = <p_head_god 30 28 0.89 0.89>  <p_body_stand_w>

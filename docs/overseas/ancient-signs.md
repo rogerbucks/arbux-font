@@ -4,7 +4,11 @@
 - Drawings: lines of text in `tools/signs/`, read by `tools/signs.py`. Descriptions: `docs/scripts/`.
 - No text recogniser reads these scripts, so `tools/qa_signs.py` replaces checks 1 to 4. It asks if every sign is there, if each sign looks more like its own published sign
   than like any other, if signs are cut off or touch, and if holes stay open in ExtraBold.
-- "Own sign nearest" below 90% counts as not passed. For Egyptian this comes mostly from the drawing style: our people sit upright.
+- "Own sign nearest" below 90% counts as not passed.
+- Egyptian does not pass. On 2026-12-26 the people and gods got one new set of proportions, the same for every sign: smaller heads with a hair line, shoulders and waist higher, longer legs.
+  Before, shoulders and waist sat about a tenth of the height too low. Eight signs in a wrong pose were drawn again (U+13023, U+130E7, U+135BB, U+135C4 to U+135C7, U+13F42).
+  123 signs were gained and 29 lost. Most of the signs still missed are people, gods and mammals that differ from each other in one detail. The other groups showed no fault they share, so the rest has to be redrawn sign by sign.
+  A trial that stretched each sign by itself until it scored best reached 92%. It was not used: it tunes the drawing to the published shape and to the check, so the pass would prove nothing.
 - Cuneiform, Ugaritic and Old Persian were corrected on 2026-12-26. The heads of the wedges were too small: a long wedge is pressed in deeper and has a larger head, about a tenth of its length to each side.
   The frames were too wide and the signs inside them too small or in the wrong place. The width of each frame and the place and size of what stands inside were measured on the published font; the wedges themselves are ours.
   About 100 of the least alike signs in Egyptian and 130 in cuneiform were looked at beside the published ones, and all showed the right picture.
@@ -42,4 +46,4 @@ Egyptian signs in real text (2026-12-26). The layout codes U+13430 to U+13455 an
 | Cuneiform, 2026-12-26 | 1,246 | matching: own sign nearest for 1,116 of 1,234 | Twelve new numbers (U+1246F, U+12475 to U+1247F) are drawn from the name alone. Signs inside signs are small, so they need large text: 39 signs close a hole in ExtraBold. A few small signs cross the edge of their frame |
 | Early Cuneiform, 2026-12-26 | 311 | matching: not tested, because no published font has these numbers | Drawn from their names and from pictures in a public sign list (CDLI). U+12587 to U+1258B, U+1258E to U+12599 are drawn from the name alone: compare them with the Unicode chart. 27 signs close a hole in ExtraBold |
 | Anatolian Hiero, 2026-12-26 | 583 | matching: own sign nearest for 572 of 583 | Some plain shapes are still fairly close to the published arrangement. U+14473 is simpler than its description |
-| Egyptian Hiero, 2026-12-26 | 5,105, with 38 layout signs | matching: own sign nearest for 3,327 of 5,105, **not passed** | Stacks, name rings and damage marks work, with the limits above. About 150 signs have no published description and were read from a picture alone. 255 signs close a hole in ExtraBold. U+13748, U+1314B, U+13869, U+1392A, U+13D49 and U+13DA9 are simplified |
+| Egyptian Hiero, 2026-12-26 | 5,105, with 38 layout signs | matching: own sign nearest for 3,434 of 5,105, **not passed** | Stacks, name rings and damage marks work, with the limits above. About 150 signs have no published description and were read from a picture alone. 253 signs close a hole in ExtraBold. U+13748, U+1314B, U+13869, U+1392A, U+13D49 and U+13DA9 are simplified |
