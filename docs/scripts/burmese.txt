@@ -6,7 +6,7 @@ tools/qa_describe.py checks a font against this file.
 HOW TO READ IT
 Burmese letters are rings and bowls that stand on the line. Many are open at one side, and which side is open tells them apart. Vowel signs stand above, below, before or after the letter, and a second consonant stands small below the first.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
-"?" after a loop means it is optional: styles differ. A slash means either is right.
+"any" means styles differ too much to say. "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
 Measured on one font only, or on pictures of the code chart, because hardly any font has them: U+116D0 U+116D1 U+116D2 U+116D3 U+116D4 U+116D5 U+116D6 U+116D7 U+116D8 U+116D9 U+116DA U+116DB U+116DC U+116DD U+116DE U+116DF U+116E0 U+116E1 U+116E2 U+116E3
 
@@ -54,7 +54,7 @@ U+1026 | ဦ | letter | over middle, over middle | tall | yes | 2 | the vowel uu
 U+1027 | ဧ | letter | top middle/right, bottom middle | normal | no | 1 | the vowel e: a ring open at the right with two bows inside
 U+1028 | ဨ | letter | none | normal | yes | 1 | the Mon vowel e: a long curl that begins inside its own arch and has a hook below the line
 U+1029 | ဩ | letter | none | tall | yes | 1/2 | the vowel o: the letter sa in a tall frame that is open at the right
-U+102A | ဪ | letter | bottom/middle left | tall | yes | 3/4 | the vowel au: the sign e, then the letter sa in a tall frame, with a small open ring above
+U+102A | ဪ | letter | bottom/middle left | tall | yes | 3/4 | the vowel au: the sign e, then the letter sa in a tall frame, then the sign aa with a small open ring above
 U+102B | ါ | letter | none | tall | no | 1 | the vowel sign aa in its tall form: a tall stem after the letter, hooked to the left at its top
 U+102C | ာ | letter | none | normal | no | 1 | the vowel sign aa: a bowl after the letter, open at the left
 U+102D | ◌ိ | above | 1 | small | no | 1 | the vowel sign i: a ring above the letter
@@ -172,7 +172,7 @@ U+109C | ႜ | letter | top left/middle?, bottom left/middle? | normal | no | 2 
 U+109D | ◌ႝ | above | 0 | small | no | 1 | the Aiton vowel sign ai: a hook above that comes down at the right
 U+109E | ႞ | letter | over left/middle | tall | yes | 2 | the Shan symbol one: a long stem with a bar left at its top and right at its foot, and a small ring above
 U+109F | ႟ | letter | bottom/middle left/middle? | tall | yes | 1 | the Shan exclamation: an arch whose right side turns under the line and up into a tall hooked stem
-U+25CC | ◌ | letter | none | normal | yes/no | 16 | the dotted circle that holds a sign with no letter
+U+25CC | ◌ | letter | none | normal | yes/no | any | the dotted circle that holds a sign with no letter
 U+A9E0 | ꧠ | letter | middle/top left, bottom left/middle | normal | no | 1 | Shan gha: a small ring at the upper left, a round right side, and an inner bow below
 U+A9E1 | ꧡ | letter | middle/top left | normal | no | 1 | Shan cha: a bowl with a bow inside high up, then a bowl open at the upper left
 U+A9E2 | ꧢ | letter | middle/top right | normal | no | 1 | Shan jha: a bowl open at the left, then a bowl with a leaf inside at the upper right
