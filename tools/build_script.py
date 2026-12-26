@@ -202,7 +202,7 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
             add(n, st, dx, round(dx + (given["xr"] if given["xr"] is not None else x1 + r - tight / 2 - (adv_tight - tight))))
             if u is not None:
                 cmap[u] = n
-            at[n] = {c: (given[c][0] + dx, given[c][1]) for c in ("top", "bot") if c in given}
+            given = dict(given, low=given.get("low", given["bot"])) if "bot" in given else given; at[n] = {c: (given[c][0] + dx, given[c][1]) for c in ("top", "bot", "low") if c in given}
             continue
         if hasattr(mod, "features"):                        # a headline: laid over the whole advance, so that neighbours run into one another
             cs, st, _ = hanging_body(mod, n, p, wght, opsz); x0, _, x1, _ = vs.bounds(cs); k = mod.K(p); l, r, _ = met[n]

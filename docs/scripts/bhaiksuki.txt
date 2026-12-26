@@ -1,0 +1,110 @@
+BHAIKSUKI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Bhaiksuki letters carry a solid triangle, the head, on top of a stem or half a triangle at the upper right, and are as tall as capitals. Some vowel signs change the head, others hang below. In a group of consonants the second letter stands small under the first, without its head.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11C00 | 𑰀 | letter | middle/top middle | normal | no | 1 | the letter a: two heads over a stem at the right, a short stem and a bar at the left, and a wave that runs out to the left at the foot
+U+11C01 | 𑰁 | letter | middle/top middle, bottom middle | normal | yes | 1 | the letter aa: like the letter a, but its foot is a loop with a tail that turns back to the left
+U+11C02 | 𑰂 | letter | none | normal | no | 3 | the letter i: a hook and a head on top, over two half rings back to back
+U+11C03 | 𑰃 | letter | none | normal | yes | 3 | the letter ii: a head over a stem that runs out in a wave to the left, with a half ring at each side
+U+11C04 | 𑰄 | letter | none | normal | no | 1 | the letter u: a head over a short neck and a deep bowl that is open at the left, like the digit 3
+U+11C05 | 𑰅 | letter | none | normal | yes | 1 | the letter uu: like the letter u, with a small hooked tail below
+U+11C06 | 𑰆 | letter | none | normal | no | 1 | the letter vocalic r: a deep bowl whose left side rises to the top, with a head at the right
+U+11C07 | 𑰇 | letter | none | normal | yes | 1 | the letter vocalic rr: like vocalic r, with a second larger bowl around it at the left
+U+11C08 | 𑰈 | letter | none | normal | no | 1 | the letter vocalic l: like the digit 2 with a hook at its top left
+U+11C0A | 𑰊 | letter | none | normal | no | 1 | the letter e: a head over a deep stroke that runs up at the left in a hook
+U+11C0B | 𑰋 | letter | none | normal | no | 1 | the letter ai: a hook at the upper left over a deep stroke that ends under a head at the right
+U+11C0C | 𑰌 | letter | none | normal | no | 1 | the letter o: like the digit 3, with half a head at its right
+U+11C0D | 𑰍 | letter | none | normal | yes | 1 | the letter au: like the digit 3, with half a head at its right and a small hooked tail below
+U+11C0E | 𑰎 | letter | none | normal | yes | 1 | the letter ka: a head over a bowl that is open at the left, with a tail that runs down at the right
+U+11C0F | 𑰏 | letter | bottom/middle middle/right | normal | no | 1 | the letter kha: an open bow on top of a slanting ring
+U+11C10 | 𑰐 | letter | none | normal | no | 1 | the letter ga: a hook at the top left that runs down to the right and turns back at the foot, with half a head at the right
+U+11C11 | 𑰑 | letter | bottom/middle middle | normal | no | 1 | the letter gha: two heads joined below by a deep wavy stroke
+U+11C12 | 𑰒 | letter | none | normal | no | 1 | the letter nga: a head over a zigzag, and a small roof with half a head at the right
+U+11C13 | 𑰓 | letter | bottom/middle middle | normal | no | 1 | the letter ca: a head over a slanting ring
+U+11C14 | 𑰔 | letter | bottom/middle middle/right, bottom/middle left/middle | normal | no | 1 | the letter cha: a head over two rings side by side
+U+11C15 | 𑰕 | letter | none | normal | no | 1 | the letter ja: two heads, over a small forked stroke at the left and a stem that hooks back at the right
+U+11C16 | 𑰖 | letter | none | normal | yes | 1 | the letter jha: a head over a shallow bowl with a small hooked tail below
+U+11C17 | 𑰗 | letter | none | normal | no | 1 | the letter nya: a hook that runs down into a bowl, and a head on a stem at the right
+U+11C18 | 𑰘 | letter | none | normal | no | 1 | the letter tta: two arches side by side, with half a head at the right
+U+11C19 | 𑰙 | letter | middle/top left/middle | normal | no | 1 | the letter ttha: a ring with half a head at the right
+U+11C1A | 𑰚 | letter | none | normal | no | 1 | the letter dda: a head over a zigzag with a round foot
+U+11C1B | 𑰛 | letter | none | normal | no | 1 | the letter ddha: a head over a bowl whose right side turns in
+U+11C1C | 𑰜 | letter | none | normal | no | 1 | the letter nna: like the digit 3, with a small roof and half a head at the right
+U+11C1D | 𑰝 | letter | none | normal | no | 1 | the letter ta: a head over a hook that runs down to the right and turns back at the foot
+U+11C1E | 𑰞 | letter | bottom/middle left/middle | normal | no | 1 | the letter tha: a hook at the top left over a ring, with half a head at the right
+U+11C1F | 𑰟 | letter | none | normal | no | 1 | the letter da: a head over a bowl that is open at the right
+U+11C20 | 𑰠 | letter | bottom/middle left/middle | normal | no | 1 | the letter dha: a tall slanting ring with half a head at the right
+U+11C21 | 𑰡 | letter | none | normal | no | 1 | the letter na: a head over a half ring that is open at the left
+U+11C22 | 𑰢 | letter | none | normal | no | 1 | the letter pa: a deep bowl with a round bracket at the left and a head at the right
+U+11C23 | 𑰣 | letter | none | normal | no | 1 | the letter pha: a head at the left over a deep wavy stroke
+U+11C24 | 𑰤 | letter | bottom/middle middle | normal | no | 1 | the letter ba: two heads joined below by a deep bowl
+U+11C25 | 𑰥 | letter | bottom/middle middle | normal | yes | 1 | the letter bha: a head over a small ring with a tail that runs down at the right
+U+11C26 | 𑰦 | letter | middle/top middle, bottom/middle left/middle | normal | no | 1 | the letter ma: two heads, over a ring at the left and a small bowl at the right
+U+11C27 | 𑰧 | letter | bottom/middle middle/right | normal/tall | no | 1 | the letter ya: a deep bowl between two heads, with a second bowl at the left that rises above them
+U+11C28 | 𑰨 | letter | none | normal | no | 1 | the letter ra: a head over a bowl that is open at the left
+U+11C29 | 𑰩 | letter | none | normal | no | 1 | the letter la: like the digit 2 with a pointed top, and half a head at the right
+U+11C2A | 𑰪 | letter | bottom/middle middle | normal | no | 1 | the letter va: a head over a ring
+U+11C2B | 𑰫 | letter | none | normal | no | 2 | the letter sha: a wide arch with a small hook inside it and half a head at the right
+U+11C2C | 𑰬 | letter | bottom/middle middle | normal | no | 1 | the letter ssa: two heads joined below by a deep bowl whose right side turns in
+U+11C2D | 𑰭 | letter | bottom/middle middle/right, bottom/middle left/middle | normal | no | 1 | the letter sa: two heads, over a small ring at the left and a deep bowl at the right
+U+11C2E | 𑰮 | letter | none | normal | no | 1 | the letter ha: a head over a zigzag
+U+11C2F | 𑰯 | letter | none | normal | no | 1 | the vowel aa, after the letter: a head whose right side runs down in a small hook
+U+11C30 | ◌𑰰 | top | 1 | small | no | 1 | the vowel i: an open triangle instead of the solid head
+U+11C31 | ◌𑰱 | top | 1 | small | no | 1 | the vowel ii: an open triangle instead of the solid head, with a second roof over it
+U+11C32 | ◌𑰲 | bottom | 0 | small | no | 1 | the vowel u: a wave below that runs out to the left
+U+11C33 | ◌𑰳 | bottom | 0 | small | no | 1 | the vowel uu: two waves below, one over the other
+U+11C34 | ◌𑰴 | bottom | 0 | small | no | 1 | the vowel vocalic r: a bowl below
+U+11C35 | ◌𑰵 | bottom | 0 | small | no | 1 | the vowel vocalic rr: two bowls below, one in the other
+U+11C36 | ◌𑰶 | below | 0 | small | yes | 1 | the vowel vocalic l: like a small digit 2 below
+U+11C38 | ◌𑰸 | top | 0 | small | no | 1 | the vowel e: a hook instead of the head, with half a head at its right
+U+11C39 | ◌𑰹 | top | 0 | small | no | 1/2 | the vowel ai: a hook with a roof over it instead of the head, with half a head at its right
+U+11C3A | ◌𑰺 | top | 0 | small | no | 1/2 | the vowel o: a hook instead of the head, with half a head at its right whose side runs down in a small hook
+U+11C3B | ◌𑰻 | top | 0 | small | no | 1/3 | the vowel au: a hook with a roof over it instead of the head, with half a head at its right whose side runs down in a small hook
+U+11C3C | ◌𑰼 | above | 1 | small | no | 2 | the nasal sign candrabindu: a ring in a cup, above
+U+11C3D | ◌𑰽 | above | 1 | small | no | 1 | the nasal sign anusvara: a ring above
+U+11C3E | 𑰾 | letter | top middle, bottom middle | normal | no | 2 | the sign for a final h: two rings after the letter, one above the other
+U+11C3F | ◌𑰿 | below | 0 | small | yes | 1 | the sign that takes the vowel away: a small bent stroke below; before another consonant that one stands small below instead
+U+11C40 | 𑱀 | letter | none | normal | no | 1 | the avagraha, for a letter a that is left out: like the digit 9 turned round with a slanting tail
+U+11C41 | 𑱁 | letter | none | normal | no | 1 | the mark at the end of a part of a sentence: a slightly bent stem
+U+11C42 | 𑱂 | letter | none | normal | no | 2 | the mark at the end of a sentence: two slightly bent stems
+U+11C43 | 𑱃 | letter | none | normal | no | 1 | the mark between words: a short stem at the top
+U+11C44 | 𑱄 | letter | none | normal | no | 3 | a mark that fills a gap: three short slanting strokes
+U+11C45 | 𑱅 | letter | none | normal | no | 3 | a mark that fills a gap: a roof, a short bar and a cup
+U+11C50 | 𑱐 | letter | middle/top middle | normal | no | 1 | the digit zero: a ring
+U+11C51 | 𑱑 | letter | none | normal | no | 1 | the digit one: a bent stem that falls to the right
+U+11C52 | 𑱒 | letter | none | normal | no | 1 | the digit two: a bent stroke that points to the left
+U+11C53 | 𑱓 | letter | none | normal | yes | 1 | the digit three: like the digit 3 with a long tail that falls to the right
+U+11C54 | 𑱔 | letter | none | normal | no | 1 | the digit four: like the digit 9 turned round with a bent tail
+U+11C55 | 𑱕 | letter | none | normal | no | 1 | the digit five: a tall roof whose left side ends in a small hook
+U+11C56 | 𑱖 | letter | none | normal | no | 1 | the digit six: like Latin S
+U+11C57 | 𑱗 | letter | none | normal | yes | 1 | the digit seven: like the digit 9 with a tail below the line
+U+11C58 | 𑱘 | letter | none | normal | no | 1 | the digit eight: a point at the left with a long arm to the right
+U+11C59 | 𑱙 | letter | none | normal | no | 1 | the digit nine: a wide bow to the right over a point to the left
+U+11C5A | 𑱚 | letter | none | normal | no | 1 | the number one: a hook at the top left that runs down to the right and turns back at the foot
+U+11C5B | 𑱛 | letter | none | normal | no | 1 | the number two: like the digit 3
+U+11C5C | 𑱜 | letter | none | normal | no | 1 | the number three: like the digit 3 with four teeth at the left
+U+11C5D | 𑱝 | letter | none | normal | yes/no | 1 | the number four: a head over a stem with three waves at the left and a tail at the right
+U+11C5E | 𑱞 | letter | none | normal | no | 1 | the number five: a head over a zigzag, with a wave at the left and a round foot
+U+11C5F | 𑱟 | letter | middle middle/right | normal | no | 1 | the number six: a triangle with a second roof over it, on a stem that runs out in a wave to the left
+U+11C60 | 𑱠 | letter | none | normal | no | 1 | the number seven: a hook whose foot runs out in a wave to the left, with half a head at the right
+U+11C61 | 𑱡 | letter | none | normal | no | 1 | the number eight: a long wave with two arches at the right and half a head
+U+11C62 | 𑱢 | letter | none | normal | no | 1 | the number nine: a spiral with a small digit 3 in it, whose outer end runs out in a wave to the left
+U+11C63 | 𑱣 | letter | middle middle/right | normal | yes | 1 | the number ten: a spiral that ends in a small letter S over a ring, whose outer end runs out in a long wave to the left
+U+11C64 | 𑱤 | letter | bottom/middle left/middle | normal | no | 1 | the number twenty: a tall slanting ring with half a head at the right, like the letter dha
+U+11C65 | 𑱥 | letter | none | normal | no | 1 | the number thirty: like the digit 2 with a hook at its top left, and half a head at the right
+U+11C66 | 𑱦 | letter | none | normal | no | 1 | the number forty: a head whose stem crosses a long slanting stroke, like Latin X with hooks
+U+11C67 | 𑱧 | letter | none | normal | no | 1 | the number fifty: a head over a bowl that turns in at the right, with a small roof and half a head
+U+11C68 | 𑱨 | letter | none | normal | no | 1 | the number sixty: a head over a stem that runs out in a wave to the left, with a bowl at its left that rises to the top
+U+11C69 | 𑱩 | letter | bottom left/middle | normal | no | 1 | the number seventy: two strokes that cross, one of them under a head, over a small loop at the foot
+U+11C6A | 𑱪 | letter | bottom/middle middle/right | normal | no | 1 | the number eighty: two heads joined below by a deep bowl, with a second bowl at the left that rises to the top
+U+11C6B | 𑱫 | letter | middle/top middle/right | normal | no | 1 | the number ninety: two heads over a row of bowls, with a curl to the left and one to the right at the foot
+U+11C6C | 𑱬 | letter | middle left/middle, bottom/middle middle | normal | no | 1 | the sign that makes a number a hundred: a hook that runs down into a crossing stroke, a head on a stem at the right and a small loop at the foot

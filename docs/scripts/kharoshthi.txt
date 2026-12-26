@@ -1,0 +1,81 @@
+KHAROSHTHI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Kharoshthi runs from right to left. Its letters are leaning strokes with hooks and bows and are as tall as capitals. Vowel signs are short strokes across, over or at the foot of the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10A00 | 𐨀 | letter | none | normal | no | 1 | like a question mark without its dot: an arch that starts with a hook at the left and comes down as a leaning stem
+U+10A01 | ◌𐨁 | inside | 0 | small | no | 1 | the vowel i: a long leaning stroke across the letter
+U+10A02 | ◌𐨂 | below | 1 | small | yes | 1 | the vowel u: a small ring at the left of the foot
+U+10A03 | ◌𐨃 | below | 0 | small | yes | 1 | the vowel r: a small S across the foot
+U+10A05 | ◌𐨅 | above | 0 | small | no | 1 | the vowel e: a short leaning stroke above
+U+10A06 | ◌𐨆 | below | 0 | small | yes | 1 | the vowel o: a short rising stroke at the left of the stem
+U+10A0C | ◌𐨌 | right | 0 | small | no | 1 | the sign for a long vowel: a small hook at the lower right
+U+10A0D | ◌𐨍 | below | 2 | small | yes | 1 | a sign below: two rings that touch, like a lying digit 8
+U+10A0E | ◌𐨎 | below | 0 | small | yes | 1 | the nasal sign: a bow from the foot that sweeps to the left
+U+10A0F | ◌𐨏 | above | 0 | small | no | 2 | a breath after the vowel: two dots above
+U+10A10 | 𐨐 | letter | none | normal | no | 1 | an arch that starts with a hook at the left and comes down as a leaning stem, with a bent arm to the right from its middle
+U+10A11 | 𐨑 | letter | none | normal | no | 1 | like a digit 5 without its bar: a bow open to the right, then a small bend and a short tail
+U+10A12 | 𐨒 | letter | middle/top middle/right | normal | no | 1 | like the Greek letter phi in handwriting: a cup whose right end loops back and comes down as a stem
+U+10A13 | 𐨓 | letter | middle/top middle/right | normal | no | 1 | like the Greek letter phi in handwriting, with a small bent arm at the right of its stem
+U+10A15 | 𐨕 | letter | none | normal | no | 1 | a small cup on top of a shape like the lower half of the digit 3
+U+10A16 | 𐨖 | letter | none | normal | no | 1 | a small cup on top of a leaning stem, with a big arch across the stem
+U+10A17 | 𐨗 | letter | none | normal | no | 1 | like the letter y
+U+10A19 | 𐨙 | letter | none | normal | no | 1 | a leaning stem with an arm to the right that turns up and ends in a small hook
+U+10A1A | 𐨚 | letter | none | normal | no | 1 | like the letter Z with bent bars
+U+10A1B | 𐨛 | letter | none | normal | no | 1 | like the digit 7 with a rounded corner and a bar to the left from its middle
+U+10A1C | 𐨜 | letter | none | normal | no | 1 | like the digit 4 with a rounded bowl: a leaning stem and a cup at its left
+U+10A1D | 𐨝 | letter | none | normal | no | 1 | a leaning letter T
+U+10A1E | 𐨞 | letter | none | normal | no | 1 | a stem with a short stroke that falls to the right from its top
+U+10A1F | 𐨟 | letter | none | normal | no | 1 | like the digit 5 without its bar: a small hook, a level stroke and a big bow that ends at the lower left
+U+10A20 | 𐨠 | letter | none | normal | no | 1 | a leaning cross with a slightly bent bar
+U+10A21 | 𐨡 | letter | none | normal | no | 1 | like the letter S
+U+10A22 | 𐨢 | letter | none | normal | no | 1 | like the digit 3
+U+10A23 | 𐨣 | letter | none | normal | no | 1 | a small bow open to the right that runs on into a leaning tail
+U+10A24 | 𐨤 | letter | none | normal | no | 1 | like a leaning letter h: a stem with a bent arm at the right
+U+10A25 | 𐨥 | letter | none | normal | no | 1 | a leaning stem crossed by an arch that comes down at the right
+U+10A26 | 𐨦 | letter | none | normal | no | 1 | a small cup that runs on into an arch and comes down as a leaning stem
+U+10A27 | 𐨧 | letter | none | normal | no | 1 | a leaning letter T with a bent arm at the right of its stem
+U+10A28 | 𐨨 | letter | none | normal | no | 1 | a wide cup that floats high above the line
+U+10A29 | 𐨩 | letter | none | normal | no | 1 | a tall peak: two legs that meet at the top
+U+10A2A | 𐨪 | letter | none | normal | no | 1 | a short stem, a level stroke and a tail that falls to the lower left, like the letter S with corners
+U+10A2B | 𐨫 | letter | none | normal | no | 1 | a leaning stem with an arm to the left
+U+10A2C | 𐨬 | letter | none | normal | no | 1 | like the digit 7 with a rounded corner
+U+10A2D | 𐨭 | letter | none | normal | no | 1 | a gate: two leaning stems joined by a bar on top
+U+10A2E | 𐨮 | letter | none | normal | no | 1 | a big arch with a leaning stem that comes down from its middle
+U+10A2F | 𐨯 | letter | none | normal | no | 1 | like the letter P with an open bowl: a bow at the upper right and a bent tail from its lower end
+U+10A30 | 𐨰 | letter | none | normal | no | 1 | like the digit 4 with a small bent stroke instead of its slanted arm
+U+10A31 | 𐨱 | letter | none | normal | no | 1 | like the digit 2 with a hook at its top
+U+10A32 | 𐨲 | letter | none | normal | no | 1 | an arch that starts with a hook at the left and comes down as a leaning stem, with a bent arm to the right and a second stroke that rises to the upper right
+U+10A33 | 𐨳 | letter | none | normal | no | 1 | a leaning stroke that turns into a bar to the right, and a hook over it that comes down as a stem
+U+10A34 | 𐨴 | letter | none | normal | no | 1 | like the digit 7 with a bent bar
+U+10A35 | 𐨵 | letter | none | normal | no | 1 | like the digit 7 with a rounded corner, with a small arm at the right that turns up
+U+10A38 | ◌𐨸 | above | 0 | small | no | 1 | a bar above that changes the letter
+U+10A39 | ◌𐨹 | below | 0 | small | yes | 1 | a small bent stroke to the right from the foot, which changes the letter
+U+10A3A | ◌𐨺 | below | 0 | small | yes | 1 | a dot below that changes the letter
+U+10A3F | ◌𐨿 | below | 0 | small | yes | 1 | the sign that joins two letters: a small cross below, seen when no joined form is drawn
+U+10A40 | 𐩀 | letter | none | normal | no | 1 | the number 1: one leaning stroke
+U+10A41 | 𐩁 | letter | none | normal | no | 1 | the number 2: a leaning stroke with a cup at its right, like the Greek letter mu
+U+10A42 | 𐩂 | letter | none | normal | no | 1 | the number 3: a leaning stroke with two cups at its right
+U+10A43 | 𐩃 | letter | none | normal | no | 1 | the number 4: a cross like the letter X
+U+10A44 | 𐩄 | letter | none | normal | no | 1 | the number 10: an arch that comes down at the right and ends at the lower left
+U+10A45 | 𐩅 | letter | none | normal | no | 1 | the number 20: like the digit 3
+U+10A46 | 𐩆 | letter | none | normal | no | 1 | the number 100: a leaning stem with a short stroke back to the left from its top
+U+10A47 | 𐩇 | letter | middle/top left/middle | normal | no | 1 | the number 1000: a ring with a tail that ends in a bar on the line, and an arm to the right that turns up
+U+10A48 | 𐩈 | letter | none | normal | no | 1 | one half: a leaning stroke with a second stroke that falls to the left from its middle
+U+10A50 | 𐩐 | letter | none | normal | no | 1 | a dot high up
+U+10A51 | 𐩑 | letter | middle/top middle | normal | no | 1 | a small ring at half height
+U+10A52 | 𐩒 | letter | middle middle | normal | no | 1 | a ring at half height
+U+10A53 | 𐩓 | letter | none | normal | no | 1 | a big half ring open to the right with a bar from its middle, like the letter E
+U+10A54 | 𐩔 | letter | middle/top left/middle, bottom/middle middle | normal | no | 1 | a lucky sign: a ring that holds a cross with four bent arms
+U+10A55 | 𐩕 | letter | top left/middle, top middle/right, middle left, middle middle, middle right, bottom left/middle, bottom middle/right | normal | no | 7 | a lotus: six small rings around a seventh
+U+10A56 | 𐩖 | letter | none | normal | no | 1 | one leaning stroke
+U+10A57 | 𐩗 | letter | none | normal | no | 2 | two leaning strokes side by side
+U+10A58 | 𐩘 | letter | none | normal | no | 2 | two wavy lines, one over the other

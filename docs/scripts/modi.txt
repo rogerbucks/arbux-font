@@ -1,0 +1,92 @@
+MODI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Modi letters hang from a line that runs along the top of the whole word, and are as tall as capitals. Vowel signs stand above, below or after the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11600 | 𑘀 | letter | middle middle/right | normal | no | 1 | like the digit 3 with a tail to the left, joined below to a bowl whose right side is a stem from the line
+U+11601 | 𑘁 | letter | middle middle, middle/top left/middle | normal | no | 1 | a small ring that runs down into a bowl, and a curved stem at the right that crosses the end of the bowl
+U+11602 | 𑘂 | letter | middle middle | tall | no | 1 | a letter like Latin E with round bowls, whose foot rises at the right and goes up through the line
+U+11603 | 𑘃 | letter | middle middle | tall | no | 1 | the letter i whose right side ends above the line in a hook to the right
+U+11604 | 𑘄 | letter | top/over middle | tall | no | 1 | a high arch through the line, whose left foot turns in and up in a hook
+U+11605 | 𑘅 | letter | top/over middle, bottom/middle middle/right | tall | no | 1 | the letter u whose right foot turns back up in a narrow loop
+U+11606 | 𑘆 | letter | middle/top middle, middle/top middle/right | normal | no | 1 | a stem with two arms at its left like the sign <, joined at its right to a stroke that loops under the line and runs down
+U+11607 | 𑘇 | letter | middle/top middle, middle/top middle/right, bottom/middle right | normal | no | 1 | the letter vocalic r with a small ring at the right
+U+11608 | 𑘈 | letter | none | normal | no | 1 | like a round Latin m whose right side runs down into a hook, hanging from the line on a short stem
+U+11609 | 𑘉 | letter | none | normal | yes | 1 | the letter vocalic l with a second hook at its foot
+U+1160A | 𑘊 | letter | middle middle/right | tall | no | 1 | the letter a with a curved stroke that rises from its stem to the left above the line
+U+1160B | 𑘋 | letter | middle middle/right | tall | no | 1 | the letter a with a bent stroke that rises from its stem and turns left in a shallow bowl
+U+1160C | 𑘌 | letter | middle middle, middle/top left/middle | tall | no | 1 | the letter aa with a curved stroke that rises from its stem to the left above the line
+U+1160D | 𑘍 | letter | middle middle, middle/top left/middle | tall | no | 1 | the letter aa with a bent stroke that rises from its stem and turns left in a shallow bowl
+U+1160E | 𑘎 | letter | middle/top middle, bottom right | normal | no | 1 | a bent stem at the left, an arch from its foot, and a stem at the right that ends in a small loop
+U+1160F | 𑘏 | letter | middle middle | tall | no | 1 | a curl above the line that runs down into two bowls like Latin E, whose foot rises at the right to the line
+U+11610 | 𑘐 | letter | bottom/middle left/middle | normal | no | 1 | a curved stem that ends in a ring, and a straight stem at the right
+U+11611 | 𑘑 | letter | middle/top middle | normal | no | 1 | two small bowls like Latin E, joined to a straight stem at the right
+U+11612 | 𑘒 | letter | none | normal | no | 2 | like Latin S that hangs from the line, with a dot at its right
+U+11613 | 𑘓 | letter | none | normal | no | 1 | like the digit 3 that hangs from the line, with a wavy tail to the left
+U+11614 | 𑘔 | letter | middle middle, top middle/right | normal | no | 1 | two bowls like Latin E, whose foot rises at the right and ends in a small ring under the line
+U+11615 | 𑘕 | letter | top middle/right, middle/top left/middle, bottom middle | normal | no | 1 | a loop like the Greek letter gamma, whose left arm ends in a small ring
+U+11616 | 𑘖 | letter | middle/top middle, bottom right, bottom left | normal | no | 1 | like Latin S that ends in a small ring, joined to a stem that ends in a small loop
+U+11617 | 𑘗 | letter | bottom right | normal | no | 1 | a round bow open at the left, joined to a stem that ends in a small loop
+U+11618 | 𑘘 | letter | none | normal | no | 1 | a ring open at the top, whose right side is a stem from the line
+U+11619 | 𑘙 | letter | none | normal | no | 2 | the letter tta with a dot in its ring
+U+1161A | 𑘚 | letter | none | normal | no | 1 | like Latin S that hangs from the line
+U+1161B | 𑘛 | letter | bottom/middle middle/right | normal | no | 1 | a stroke from the line down into a bowl that turns in to a ring
+U+1161C | 𑘜 | letter | middle left/middle | normal | no | 1 | a deep bowl whose right side turns in like the digit 3, and a straight stem at the right
+U+1161D | 𑘝 | letter | none | normal | no | 1 | a stem with a bow at its left, open at the foot
+U+1161E | 𑘞 | letter | middle middle/right, middle/top left | normal | no | 1 | a small ring that runs down into a small bowl and then a bigger one, whose right side rises to the line
+U+1161F | 𑘟 | letter | middle middle | normal | no | 1 | two bowls like Latin E, whose foot rises at the right to the line
+U+11620 | 𑘠 | letter | middle middle, top left/middle | normal | no | 1 | a small ring at the top of two bowls, whose foot rises at the right to the line
+U+11621 | 𑘡 | letter | bottom middle | normal | no | 1 | a loop like the Greek letter gamma, whose left arm ends in a drop
+U+11622 | 𑘢 | letter | middle middle | normal | no | 1 | two bowls side by side like a round Latin w that hangs from the line
+U+11623 | 𑘣 | letter | top left/middle, middle/top middle, bottom right | normal | no | 1 | a small bowl joined to a stem, an arch from its foot, and a stem at the right that ends in a small loop
+U+11624 | 𑘤 | letter | middle middle | normal | no | 1 | two bowls like Latin E, whose foot runs into a straight stem at the right
+U+11625 | 𑘥 | letter | middle/top middle/right, middle/top left/middle | normal | no | 1 | like Latin P turned round, joined by a bar to a straight stem at the right
+U+11626 | 𑘦 | letter | middle/top middle, bottom right | normal | no | 1 | a stem at the left, an arch from its foot, and a stem at the right that ends in a small loop
+U+11627 | 𑘧 | letter | middle middle, middle/top left/middle | normal | no | 1 | a small ring at the top left of a deep bowl whose right side is a stem from the line
+U+11628 | 𑘨 | letter | none | normal | no | 1 | a stem that runs down into a bowl open at the left, like Latin J
+U+11629 | 𑘩 | letter | middle/top middle, bottom middle | normal | no | 1 | like the digit 8 whose top is open and hangs from the line
+U+1162A | 𑘪 | letter | middle middle | normal | no | 1 | a deep bowl, and a curved stem at the right that crosses the end of the bowl
+U+1162B | 𑘫 | letter | none | normal | no | 1 | a letter like the digit 2 on a short stem, and a straight stem at the right
+U+1162C | 𑘬 | letter | top middle/right, middle left/middle | normal | no | 1 | a bowl joined to a straight stem at the right, with a slanting stroke across it
+U+1162D | 𑘭 | letter | bottom/middle middle, middle/top middle/right | normal | no | 1 | a deep bowl whose right side rises and ends in a small ring under the line
+U+1162E | 𑘮 | letter | middle middle | normal | no | 1 | a slanting stroke from the line that bends into a deep bowl whose right side is a stem
+U+1162F | 𑘯 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | two rings side by side that hang from the line on a short stem between them
+U+11630 | 𑘰 | letter | none | normal | no | 1 | the vowel sign aa, after the letter: a straight stem that hangs from the line
+U+11631 | 𑘱 | letter | none | tall | no | 1 | the vowel sign i, after the letter: a stem whose top goes up through the line and over to the left in an arch
+U+11632 | 𑘲 | letter | bottom/middle middle/right | tall | no | 1 | the vowel sign ii, after the letter: an arch above the line that comes back over the letter, and a stem that ends in a narrow loop
+U+11633 | ◌𑘳 | below | 0 | small | yes | 1 | the vowel u: a hook below that swings to the left
+U+11634 | ◌𑘴 | below | 0 | small | yes | 1 | the vowel uu: a hook below, open at the lower right, whose top runs down to the right
+U+11635 | ◌𑘵 | below | 0 | small | yes | 1 | the vowel vocalic r: a small bowl below, open at the right
+U+11636 | ◌𑘶 | below | 0 | small | yes | 1 | the vowel vocalic rr: two small bowls below, one under the other, open at the right
+U+11637 | ◌𑘷 | below | 0 | small | yes | 1 | the vowel vocalic l: like a small round Latin m below whose right side runs down into a hook
+U+11638 | ◌𑘸 | below | 0 | small | yes | 1 | the vowel vocalic ll: like a small round Latin m below whose right side runs down into two hooks
+U+11639 | ◌𑘹 | above | 0 | small | no | 1 | the vowel e: a curved stroke that rises from the line to the left
+U+1163A | ◌𑘺 | above | 0 | small | no | 1 | the vowel ai: a bent stroke that rises from the line and turns left in a shallow bowl
+U+1163B | 𑘻 | letter | none | tall | no | 1 | the vowel sign o, after the letter: a stem with a curved stroke that rises from it to the left above the line
+U+1163C | 𑘼 | letter | none | tall | no | 1 | the vowel sign au, after the letter: a stem with a bent stroke that rises from it and turns left in a shallow bowl
+U+1163D | ◌𑘽 | above | 0 | small | no | 1 | the nasal sign: a dot above the line
+U+1163E | 𑘾 | letter | none | normal | no | 2 | the sign for a final h, after the letter: two dots, one above the other
+U+1163F | ◌𑘿 | below | 0 | small | yes | 1 | the sign that takes the vowel away: a short stroke below that slants down to the right
+U+11640 | ◌𑙀 | above | 0 | small | no | 1 | the sign for a foreign short vowel: a small cup above the line
+U+11641 | 𑙁 | letter | none | normal | no | 1 | the full stop: a stem
+U+11642 | 𑙂 | letter | none | normal | no | 2 | the mark at the end of a section: two stems
+U+11643 | 𑙃 | letter | bottom middle | normal | no | 1 | the sign for a shortened word: a small ring on the line
+U+11644 | 𑙄 | letter | none | normal | no | 1 | the sign huva: a stem with a hook to the left at its foot, like Latin J
+U+11650 | 𑙐 | letter | middle middle | normal | no | 1 | the digit 0: a ring
+U+11651 | 𑙑 | letter | middle/top middle | normal | no | 1 | the digit 1: like the digit 9 whose stem ends in a hook to the right
+U+11652 | 𑙒 | letter | none | normal | yes | 1 | the digit 2: a bow open at the left, with a foot that slants down to the right
+U+11653 | 𑙓 | letter | none | normal | no | 1 | the digit 3: like the digit 3
+U+11654 | 𑙔 | letter | bottom/middle middle | normal | no | 1 | the digit 4: a loop whose ends cross and open upwards
+U+11655 | 𑙕 | letter | none | normal | no | 1 | the digit 5: a wavy bar with a bowl open at the right below it
+U+11656 | 𑙖 | letter | none | normal | no | 1 | the digit 6: like the digit 3 turned round
+U+11657 | 𑙗 | letter | middle/top middle/right | normal | no | 1 | the digit 7: a deep bowl whose right side rises and ends in a small ring
+U+11658 | 𑙘 | letter | none | normal | no | 1 | the digit 8: a slanting stroke with a foot to the right, like a leaning Latin L
+U+11659 | 𑙙 | letter | middle/top left/middle | normal | no | 1 | the digit 9: a small ring that runs down into a bowl open at the top right
