@@ -3,14 +3,16 @@
 
   1 complete   every code of the script (QA codes in tools/script_<name>.py) has a drawing, and no two drawings are the same
   2 matching   each sign, brought to one size (as it is, and stretched to a square: some of ours are wider), is compared with every published sign of the script: is its own the nearest?
+               by_strokes=True in the script's QA: compared by the direction and order of the strokes, where the published signs are written with a brush and ours are not
   3 room       nothing is cut off above or below, and signs keep their distance, at Light, Regular and ExtraBold
   4 bold       holes that are open in Regular and closed in ExtraBold
+  6 text       where a script's module has text_test(face): signs that turn, fill, join or stack do so in real text
   5 words      docs/scripts/<name>.txt: how wide each sign is for its height, against the published sign
 Usage: python3 tools/qa_signs.py script [--list]     --write first makes docs/scripts/<name>.txt from the plain words in tools/signs/ and the published fonts
 """
 import glob, os, sys
 import numpy as np, skia
-from scipy.ndimage import gaussian_filter, label, sum_labels
+from scipy.ndimage import gaussian_filter, label, sobel, sum_labels, zoom
 from fontTools.ttLib import TTFont
 import qa_script as q
 import signs
@@ -39,6 +41,29 @@ def vector(path, stretch=False):
         v = gaussian_filter(v, r, mode="constant");              # blurred, so that a line a little to the side still counts
         v = v - v.mean(); out.append(v.ravel() / (np.linalg.norm(v) or 1))
     return np.concatenate(out) / 3 ** .5
+
+
+def strokes(path):
+    """What two drawings of different styles are compared by: which way the strokes run, and where. A brush letter and one with even strokes have the same strokes in the same
+    order across the box, but not the same weight or spacing. So each drawing is spread until its strokes are evenly far apart, and only the directions of its edges are kept
+    (the usual way to read handwritten Chinese characters)."""
+    a = raster(path, 128); ys, xs = np.nonzero(a > .4); a = zoom(a[ys.min():ys.max() + 1, xs.min():xs.max() + 1], 96 / max(np.ptp(ys) + 1, np.ptp(xs) + 1), order=1); a = np.pad(a > .43, 3).astype(float)
+    f = gaussian_filter(a, 1.3); gx, gy = sobel(f, 1), sobel(f, 0); m = np.hypot(gx, gy); y, x = np.nonzero(m > .05 * m.max()); way = np.arctan2(gy, gx)[y, x] % np.pi / np.pi * 8; k = way.astype(int)
+
+    def spread(ax):                                        # where each row or column comes to stand, 0 to 15: seven tenths by the strokes it crosses, three tenths as it was
+        n = a.shape[1 - ax]; d = gaussian_filter(np.abs(np.diff(a, axis=1 - ax, append=0)), 1.5).sum(ax) + .02; c = np.cumsum(.7 * d / d.sum() + .3 / n); return (c - c[0]) / (c[-1] - c[0]) * 15
+    X, Y = spread(0)[x], spread(1)[y]; i, j = X.astype(int).clip(0, 14), Y.astype(int).clip(0, 14); out = np.zeros((8, 16, 16))
+    for dk, u in ((k % 8, 1 - way + k), ((k + 1) % 8, way - k)):
+        for dj in (0, 1):
+            for di in (0, 1):
+                np.add.at(out, (dk, j + dj, i + di), m[y, x] * u * np.abs(1 - dj - Y + j) * np.abs(1 - di - X + i))
+    return np.sqrt(gaussian_filter(out, (0, 1, 1), mode="constant")).ravel()
+
+
+def likeness(ours, theirs):
+    """How alike every pair of drawings is, by strokes(): what all signs share is taken out first. Also the published signs among themselves."""
+    A, B = (np.array([strokes(p) for p in ps], np.float32) for ps in (ours, theirs)); A, B = A - A.mean(0), B - B.mean(0)
+    A, B = (v / np.linalg.norm(v, axis=1, keepdims=True) for v in (A, B)); return A @ B.T, B @ B.T
 
 
 def holes(path, n=220):
@@ -86,10 +111,10 @@ def main():
     ref = [u for u in have if u in pub]
     if ref:
         R, T = (np.array([vector(pub[u][0], z) for u in ref], np.float32) for z in (False, True)); own = {u: i for i, u in enumerate(have)}; k = [own[u] for u in ref]
-        C = np.maximum(V[k] @ R.T, Z[k] @ T.T); me = C.diagonal(); rank = (C > me[:, None] + 1e-6).sum(1)
-        twin = R @ R.T > .97                                # signs that Unicode shows (nearly) alike don't count against one another
+        lines = cfg.get("by_strokes"); C, alike = likeness([at(400, u) for u in ref], [pub[u][0] for u in ref]) if lines else (np.maximum(V[k] @ R.T, Z[k] @ T.T), R @ R.T); me = C.diagonal()
+        twin = alike > .97                                # signs that Unicode shows (nearly) alike don't count against one another
         a, b = (np.log([max(size(p)) for p in ps]) for ps in ([at(400, u) for u in ref], [pub[u][0] for u in ref])); a, b = a[:, None] - a[None], b[:, None] - b[None]
-        kin = (R @ R.T > .88) & (abs(b) > .08) & (a * b > 0) & (abs(a) > .08); sized = int(((C > me[:, None] + 1e-6) & kin & ~twin).any(1).sum()); twin |= kin      # one shape in two sizes: the pictures here are all of one size, so ours must differ in size the same way round
+        kin = (alike > (2 if lines else .88)) & (abs(b) > .08) & (a * b > 0) & (abs(a) > .08); sized = int(((C > me[:, None] + 1e-6) & kin & ~twin).any(1).sum()); twin |= kin      # one shape in two sizes: the pictures here are all of one size, so ours must differ in size the same way round
         near = ((C > me[:, None] + 1e-6) & ~twin).sum(1)
         bad = [f"{u:04X}>{ref[int(np.argmax(np.where(twin[i], -1, C[i])))]:04X}" for i, u in enumerate(ref) if near[i]]; far = [u for i, u in enumerate(ref) if near[i] > 4]
         print(f"2 matching: {sum(near == 0)} of {len(ref)} nearest to their own published sign ({100 * np.mean(near == 0):.1f}%), {sum(near < 5)} in the first five; median likeness {np.median(me):.2f}", "PASS" if np.mean(near == 0) > .9 else "LOOK")
@@ -109,6 +134,9 @@ def main():
     print("3 room:", "PASS" if not cut and not tight else f"cut off (units): {' '.join(f'{u:04X}:{v}' for u, v in list(cut.items())[:None if full else 24])} ; too near the next sign: {say(list(tight))}")
     h = [(u, holes(at(400, u)), holes(at(800, u))) for u in have]; shut = [u for u, a, z in h if z < a]; much = [u for u, a, z in h if a - z > max(1, .34 * a)]
     print(f"4 bold: {len(have) - len(shut)} of {len(have)} keep every hole open; {len(much)} lose more than a third:", say(much) or "none")
+    import importlib
+    if test := getattr(importlib.import_module(f"script_{script}"), "text_test", None):
+        n, wrong = test(F[400]); print(f"6 text: {n - len(wrong)} of {n} set as they should", "PASS" if not wrong else "LOOK " + " ".join(wrong if full else wrong[:24]))
 
 
 if __name__ == "__main__":

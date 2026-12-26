@@ -98,8 +98,8 @@ FORMS, NOTES = table("""
 16F5B / G O .22 .2 .17 .155 M .22 .355 L .22 .52 / a small sign after the letter: a ring with a short stem on top
 16F5C / G M .05 .54 L .05 .31 L .25 .31 h .42 .18 v .25 .045 L .05 .045 / a small sign after the letter: a stem that turns into a hook, open on the left
 16F5D / G M .42 .36 L .22 .36 h .05 .2 v .22 .045 L .42 .045 / a small sign after the letter: like the letter C with flat ends
-16F5E / G M .37 .43 C .34 .48 .29 .5 .22 .5 h .07 .39 v .21 .28 L .3 .28 M .21 .28 h .05 .16 v .22 .045 C .3 .045 .36 .07 .39 .12 / a small sign after the letter: like the digit 3 turned round
-16F5F / G M .37 .43 C .34 .48 .29 .5 .22 .5 h .07 .39 v .21 .28 L .3 .28 M .21 .28 h .05 .16 v .22 .045 C .32 .045 .38 .08 .43 .15 O .58 .175 .15 .13 / a small sign after the letter: like the digit 3 turned round, with a ring at the end
+16F5E / G M .37 .43 C .34 .48 .29 .5 .22 .5 h .07 .39 v .21 .28 L .3 .28 e 0.06+0 M .21 .28 h .05 .16 v .22 .045 C .3 .045 .36 .07 .39 .12 / a small sign after the letter: like the digit 3 turned round
+16F5F / G M .37 .43 C .34 .48 .29 .5 .22 .5 h .07 .39 v .21 .28 L .3 .28 e 0.06+0 M .21 .28 h .05 .16 v .22 .045 C .32 .045 .38 .08 .43 .15 O .58 .175 .15 .13 / a small sign after the letter: like the digit 3 turned round, with a ring at the end
 16F60 / G M .42 .5 L .22 .5 h .05 .36 v .22 .22 L .39 .22 L .39 .045 / a small sign after the letter: a bow open on the right, with a short stem below
 16F61 / G M .05 .045 L .05 .23 v .21 .4 h .37 .23 L .37 .045 / a small sign after the letter: a small arch
 16F62 / G M .05 .045 L .05 .23 v .21 .4 h .37 .23 L .37 .045 L .62 .045 / a small sign after the letter: a small arch with a foot to the right
@@ -133,7 +133,7 @@ FORMS, NOTES = table("""
 16F7E / G M .27 .48 C .12 .42 .05 .32 .05 .17 O .23 .17 .18 .125 / a small sign after the letter: like the digit 6
 16F7F / G M .05 .045 L .05 .5 L .25 .5 h .42 .36 v .25 .22 L .05 .22 / a small sign after the letter: like the letter P
 16F80 / G M .05 .4 L .05 .215 v .21 .045 h .37 .215 L .37 .4 D .08 .57+.5 .85 D .34 .57+.5 .85 / a small sign after the letter: like the small letter u with two dots above
-16F81 / G M .42 .13 C .36 .07 .3 .045 .23 .045 h .05 .22 v .23 .4 C .42 .4 .44 .26 .28 .21 / a small sign after the letter: like the small letter e whose bar is short
+16F81 / G M .42 .13 C .36 .07 .3 .045 .23 .045 h .05 .22 v .23 .4 C .42 .4 .44 .26 .28 .21 e 0+3 / a small sign after the letter: like the small letter e whose bar is short
 16F82 / G M .05 .4 L .05 .045 L .36 .045 / a small sign after the letter: like the letter L
 16F83 / G M .05 .4 L .23 .045 L .41 .4 / a small sign after the letter: like the letter V
 16F84 / G M .05 .045 L .23 .4 L .41 .045 / a small sign after the letter: like the letter V upside down
@@ -144,7 +144,7 @@ FORMS, NOTES = table("""
 16F94 / G W .85 M .065 .335 L .245 .335 L .14 .21 L .165 .21 h .28 .125 v .160 .045 C .11 .045 .075 .06 .05 .09 / a small tone letter on the line: like the digit 3 with a flat top
 16F95 / G M .049 .045 L .049 .33 L .19 .18 L .33 .33 L .33 .045 / a small tone letter on the line: like the letter M
 16F96 / G M .049 .045 L .049 .33 L .235 .33 / a small tone letter on the line: a short stem with a bar at the top to the right
-16F97 / G W .85 M .265 .295 C .245 .33 .21 .345 .165 .345 C .035 .345 .03 .225 .165 .195 C .315 .165 .30 .035 .155 .035 C .108 .035 .07 .055 .049 .09 / a small tone letter on the line: like the letter S
+16F97 / G W .85 M .265 .295 C .245 .33 .21 .345 .165 .345 C .035 .345 .03 .225 .165 .195 C .315 .165 .30 .035 .155 .035 C .108 .035 .07 .055 .049 .09 b 0+1 / a small tone letter on the line: like the letter S
 16F98 / G M .049 .33 L .049 .045 L .245 .045 / a small tone letter on the line: like the letter L
 16F99 / G W .85 M .130 .355 L .130 .13 C .130 .07 .16 .035 .205 .035 C .235 .035 .255 .04 .27 .055 M .049 .235 L .245 .235 / a small tone letter on the line: like the small letter t
 16F9A / G M 0.093 0.076 C 0.032 0.181 0.032 0.357 0.181 0.357 h 0.313 0.225 L 0.313 0.177 v 0.445 0.045 C 0.595 0.045 0.595 0.225 0.533 0.331 / a small tone letter on the line: a wave: a small arch that runs into a small bowl, with leaning ends
@@ -219,4 +219,10 @@ _words = " ".join(_c[i] + _s[i * 7 % len(_s)] + _c[(i * 11 + 5) % len(_c)] + _s[
 QA = dict(pad=64,
     code="Plrd", ocr=None, letters=[c for c in _l if c not in "𖽑𖽒𖽓𖽔𖽕𖽖𖽗𖽘𖽙𖽚𖽛𖽜𖽝𖽞𖽟𖽠𖽡𖽢𖽣𖽤𖽥𖽦𖽧𖽨𖽩𖽪𖽫𖽬𖽭𖽮𖽯𖽰𖽱𖽲𖽳𖽴𖽵𖽶𖽷𖽸𖽹𖽺𖽻𖽼𖽽𖽾𖽿𖾀𖾁𖾂𖾃𖾄𖾅𖾆𖾇"], words=_words, ref="𖼞", marks=_m, joined=False,
     trusted=["npm/noto-sans-miao", "noto/NotoSansMiao-Regular.ttf"], pointed=_words, room=(-900, 1830))
-ACCEPTED = {"a tight inner bend in bold": "𖾗", "a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𖼚𖼛𖼜𖼝𖼻𖽑𖽒𖽓𖾔𖾕𖾙"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"a tight inner bend in bold": "𖾗", "a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𖼚𖼛𖼜𖼝𖼻𖽑𖽒𖽓𖾔𖾕𖾙", "where two strokes meet": "𖾁", "where two strokes meet in a joined form": ["uni16F81.mid", "uni16F81.high", "uni16F81.top", "uni16F81.bot"]}      # looked at zoomed in (qa_zoom.py)
+CORRECTIONS = {                                             # the description file: where measuring the published font gives a wrong answer
+    0x16F8F: {"loops": "1", "parts": "2"},      # the published font shows only a dashed box for this sign, which has no shape of its own
+    0x16F90: {"loops": "1", "parts": "2"},      # the published font shows only a dashed box for this sign, which has no shape of its own
+    0x16F91: {"loops": "1", "parts": "2"},      # the published font shows only a dashed box for this sign, which has no shape of its own
+    0x16F92: {"loops": "1", "parts": "2"},      # the published font shows only a dashed box for this sign, which has no shape of its own
+}

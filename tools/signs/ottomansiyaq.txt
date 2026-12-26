@@ -1,0 +1,79 @@
+# Ottoman Siyaq numbers, U+1ED01-1ED3D. Drawn by hand; edit here. The base line is y = 70. A head starts where the base line meets it.
+:ain = M 0 70 C 16 70 32 64 38 51 L 23 55 C 8 54 8 35 24 35 C 29 35 32 38 33 42
+:seen = M 0 70 C 12 70 16 64 17 51 C 18 75 48 75 49 46
+:arb = M 0 70 C 12 70 19 62 19 50 O 10 42 9 9 M 18 52 C 28 54 36 48 37 33 L 38 60 C 39 76 57 78 57 66 L 56 32
+:ha = M 0 70 L 40 70 L 19 44 L 3 68
+:end = M 0 70 C 16 71 32 62 37 49
+:sab = M 0 70 C 12 70 19 62 19 50 O 10 42 9 9 M 18 52 C 28 54 34 48 36 41 M 36 28 L 38 78
+:tham = M 0 70 C 16 74 30 66 30 48 C 30 34 19 33 17 44
+:tis = M 0 70 C 14 70 23 64 23 52 O 14 46 9 9 M 21 58 C 38 60 44 46 43 28
+:thm = M 0 66 L 14 62 C 14 78 24 94 29 86 C 31 70 42 57 58 51
+:ay = M 0 70 C -18 56 -10 47 0 47 C 12 47 18 57 0 70
+:ten = M 2 52 L 36 45 L 34 58 C 33 68 40 70 50 70
+:myr = M 20 18 C 14 42 50 42 45 18 M 25 36 C 28 48 4 48 4 60 C 4 71 18 70 36 70 L 58 70
+:alf = M 2 50 L 26 45 C 20 68 28 71 37 71 C 50 71 60 65 60 53 O 51 48 9 9 M 57 63 C 74 71 78 60 78 46 L 79 24 C 80 8 98 8 98 24 L 98 58 C 98 68 102 70 109 70
+:hk = M 14 -4 L 14 18 C 14 28 30 25 30 34 C 30 44 4 34 4 50 C 4 60 12 60 20 60
+:hkl = M 14 6 L 14 28 C 14 38 30 35 30 44 C 30 54 4 44 4 60 C 4 70 12 70 20 70
+:left = M 4 20 L 4 60 C 4 68 7 70 15 70
+:leaf = M 0 70 C 2 60 6 52 14 51 C 26 50 28 70 16 70 L 0 70
+1ED01 / M 6 22 L 3 72 / number one
+1ED02 / M 4 26 L 4 60 C 4 76 31 76 31 60 L 31 26 / number two
+1ED03 / M 15 24 L 15 46 C 14 54 3 56 4 64 C 4 73 16 71 26 71 C 38 71 46 69 50 62 M 15 38 C 17 52 40 52 40 24 / number three
+1ED04 / M 2 72 C 20 72 31 62 30 49 O 21 41 9 9 M 29 51 C 39 53 46 46 47 30 L 48 60 C 49 76 67 78 67 66 L 66 28 / number four
+1ED05 / M 2 74 C 12 70 20 69 30 69 L 66 66 L 46 40 L 31 67 / number five
+1ED06 / M 3 66 C 24 72 46 64 56 47 / number six
+1ED07 / M 2 72 C 20 72 31 62 30 49 O 21 41 9 9 M 29 51 C 38 53 44 48 47 40 M 47 24 L 49 76 / number seven
+1ED08 / M 3 50 L 28 44 C 28 60 36 86 42 78 C 44 60 54 44 70 34 / number eight
+1ED09 / M 2 72 C 20 72 31 62 30 49 O 21 41 9 9 M 29 50 C 46 52 50 38 49 16 / number nine
+1ED0A / <ten> <ain 50 0> / number ten
+1ED0B / <ten> M 50 70 C 62 70 68 62 70 50 M 64 84 C 84 80 102 66 109 53 L 94 57 C 79 54 79 36 95 36 C 100 36 103 39 104 43 / number twenty
+1ED0C / <ten> <seen 50 0> / number thirty
+1ED0D / <ten> <arb 50 0> / number forty
+1ED0E / <ten> <ha 50 0> / number fifty
+1ED0F / <ten> <end 50 0> / number sixty
+1ED10 / <ten> <sab 50 0> / number seventy
+1ED11 / <ten> <tham 50 0> / number eighty
+1ED12 / <ten> <tis 50 0> / number ninety
+1ED13 / <left> M 15 70 L 16 70 <leaf 16 0> / number one hundred
+1ED14 / M 2 72 C 28 72 26 46 29 32 C 32 14 50 16 50 32 L 48 60 C 48 68 50 70 56 70 <leaf 56 0> / number two hundred
+1ED15 / <left> M 15 70 L 42 70 M 28 70 L 30 42 C 32 26 41 26 41 40 C 41 58 62 56 64 30 / number three hundred
+1ED16 / <hk> M 20 60 L 74 60 C 76 78 38 92 38 76 C 38 62 48 50 49 30 C 50 48 66 48 68 32 C 70 48 88 46 88 12 / number four hundred
+1ED17 / <hkl> M 20 70 L 34 70 <ha 34 0> / number five hundred
+1ED18 / <left> M 15 70 L 38 70 M 26 70 L 27 46 C 29 32 41 32 42 46 C 46 60 72 56 88 38 / number six hundred
+1ED19 / <hk> M 20 60 L 70 60 C 72 78 38 92 38 76 C 38 62 46 50 46 28 C 50 44 66 46 78 38 M 80 16 L 86 84 / number seven hundred
+1ED1A / <hkl> M 20 70 L 34 70 C 54 70 60 56 57 32 / number eight hundred
+1ED1B / <hk> M 20 60 L 74 60 C 76 78 38 92 38 76 C 38 62 48 50 49 30 C 51 50 76 50 74 22 / number nine hundred
+1ED1C / M 2 50 L 26 45 C 20 68 28 71 37 71 C 50 71 60 65 60 53 O 51 48 9 9 M 57 63 C 74 71 80 56 82 18 M 101 18 L 97 64 / number one thousand
+1ED1D / M 30 8 L 28 38 L 6 38 M 28 38 C 22 46 4 48 4 60 C 4 71 12 70 20 70 L 84 68 M 104 24 L 100 70 / number two thousand
+1ED1E / <alf> <seen 109 0> / number three thousand
+1ED1F / <alf> <arb 109 0> / number four thousand
+1ED20 / <alf> <ha 109 0> / number five thousand
+1ED21 / <alf> <end 109 0> / number six thousand
+1ED22 / <alf> <sab 109 0> / number seven thousand
+1ED23 / <alf> <thm 109 0> / number eight thousand
+1ED24 / <alf> <tis 109 0> / number nine thousand
+1ED25 / <myr> <ain 58 0> / number ten thousand
+1ED26 / <myr> M 58 70 C 70 69 76 62 78 50 M 70 84 C 90 80 108 66 115 53 L 100 57 C 85 54 85 36 101 36 C 106 36 109 39 110 43 / number twenty thousand
+1ED27 / <myr> <seen 58 0> / number thirty thousand
+1ED28 / <myr> <arb 58 0> / number forty thousand
+1ED29 / <myr> <ha 58 0> / number fifty thousand
+1ED2A / <myr> <end 58 0> / number sixty thousand
+1ED2B / <myr> <sab 58 0> / number seventy thousand
+1ED2C / <myr> <tham 58 0> / number eighty thousand
+1ED2D / <myr> <tis 58 0> / number ninety thousand
+1ED2E / M 3 78 C 24 78 26 62 35 50 C 37 34 58 36 56 50 C 53 62 40 56 35 50 / marratan
+1ED2F / M 42 30 C 28 24 12 32 18 44 C 22 52 36 46 42 53 C 46 66 26 72 3 67 / alternate number two
+1ED30 / M 4 24 L 4 60 C 4 76 30 76 30 60 L 30 24 M 30 60 C 30 76 56 76 56 60 L 56 24 / alternate number three
+1ED31 / <left> M 15 70 L 78 70 C 90 70 95 66 95 54 L 95 18 M 71 70 L 71 50 <ay 42 0> / alternate number four
+1ED32 / <left> M 15 70 L 22 70 <ha 22 0> / alternate number five
+1ED33 / <left> M 15 70 L 20 70 <end 20 0> / alternate number six
+1ED34 / <left> M 15 70 L 62 70 C 72 70 74 60 75 46 L 79 82 <ay 42 0> / alternate number seven
+1ED35 / M 4 18 L 4 50 C 4 62 14 60 22 60 L 37 56 C 36 72 44 92 50 84 C 52 66 62 52 76 44 / alternate number eight
+1ED36 / <left> M 15 70 L 60 70 C 76 70 78 58 76 36 <ay 42 0> / alternate number nine
+1ED37 / <left> M 15 70 L 20 70 <ain 20 0> / alternate number ten
+1ED38 / <hk> M 20 60 L 62 60 C 66 78 36 92 36 76 C 36 58 48 42 66 32 M 84 18 L 79 68 / alternate number four hundred
+1ED39 / <hkl> M 20 70 L 76 70 / alternate number six hundred
+1ED3A / M 11 46 C -6 70 12 90 32 84 C 46 78 42 70 35 64 C 34 52 46 52 50 62 M 48 64 C 58 70 70 64 70 53 O 61 47 9 9 M 68 62 C 82 68 88 54 89 18 M 108 18 L 104 64 / alternate number two thousand
+1ED3B / <alf> <ain 109 0> / alternate number ten thousand
+1ED3C / M 27 30 C 10 24 0 42 7 50 C 16 58 28 46 27 30 L 24 84 / fraction one half
+1ED3D / M 3 48 L 30 24 M 3 74 L 30 50 / fraction one sixth

@@ -1,2 +1,0 @@
-# Wancho: checks not passed yet. check | most misses allowed | reason
-description | 5 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. ExtraBold 5: 𞋘 𞋤 𞋩 𞋯 𞋴

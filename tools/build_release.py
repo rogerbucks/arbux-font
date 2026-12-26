@@ -172,7 +172,7 @@ def main(argv=None):
 
 - **Arbux Sans** and **Arbux Mono**, upright and italic, in seven weights that adjust themselves from tiny to large text.
 - **Arbux Micro**, a pixel font for crisp 8px text.
-- **Arbux Colour**, every Unicode 17 emoji in flat colours with an outline, skin tones and flags included. It is a separate font, so nothing changes unless you use it.
+- **Arbux Colour**, every Unicode 18 emoji in flat colours with an outline, skin tones and flags included. It is a separate font, so nothing changes unless you use it.
 - Every Latin, Greek and Cyrillic letter in Unicode, plus maths, arrows, music and other symbols.
 - Optional letter shapes for dyslexic readers (`ss01`) and children (`ss02`), and a style that shows hidden characters (`ss03`).
 

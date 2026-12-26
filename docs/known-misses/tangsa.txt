@@ -1,2 +1,0 @@
-# Tangsa: checks not passed yet. check | most misses allowed | reason
-description | 21 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. Light 2: 𖪎 𖪞; Regular 2: 𖪎 𖪞; Regular tiny text 2: 𖪞 𖪽; ExtraBold 15: 𖩱 𖩻 𖪑 𖪚 𖪞 𖪥 𖪨 𖪵 𖪻 𖪼 𖪽 𖪾

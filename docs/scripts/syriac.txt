@@ -6,9 +6,10 @@ tools/qa_describe.py checks a font against this file.
 HOW TO READ IT
 Syriac letters stand on a bar that runs along the line and join their neighbours there, from right to left. Most are a little over half as tall as the tall ones, and some go far below the line. Vowel signs and dots stand above or below a letter.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
-"?" after a loop means it is optional: styles differ. A slash means either is right.
+"any" means styles differ too much to say. "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
 Measured on one font only, because hardly any font has them: U+0860 U+0861 U+0862 U+0863 U+0864 U+0865 U+0866 U+0867 U+0868 U+0869 U+086A
+Corrected by hand, because measuring gives a wrong answer there (reasons: CORRECTIONS in tools/script_syriac.py): U+070F U+0732
 
 CHARACTERS
 code | character | where | loops | height | below | parts | description
@@ -26,7 +27,7 @@ U+070A | ܊ | letter | none | normal | no | 3 | a sign for a shortened word: a b
 U+070B | ܋ | letter | none | normal | no | 2 | a sign that marks a passage: a high bar with a dot under it
 U+070C | ܌ | letter | none | normal | no | 1 | a sign that ends a marked passage: an arrow that points down to the right
 U+070D | ܍ | letter | none | normal | no | 5 | a sign that marks an added passage: a cross with four dots
-U+070F | ܏ | letter | none | normal | yes | 1 | the sign for shortened words and numbers: a high bar with three dots on it (it doesn't stretch over the letters yet)
+U+070F | ܏ | letter | none | normal | yes/no | 1 | the sign for shortened words and numbers: a high bar with three dots on it (it doesn't stretch over the letters yet)
 U+0710 | ܐ | letter | none | normal | no | 1 | like a reversed K whose left stem is short: a point at the left, an arm that rises to the right and a leg that comes down to the line
 U+0711 | ◌ܑ | above | 0 | small | no | 1 | a small alaph above
 U+0712 | ܒ | letter | none | normal | no | 1 | like a square C turned round, open at the left, with a long bar along the line
@@ -61,7 +62,7 @@ U+072E | ܮ | letter | none | normal | yes | 1 | like gamal, with a small hook a
 U+072F | ܯ | letter | none | normal | yes | 3 | like a 7: a bar and a stem, with two dots aslant under the bar, one of them below the line
 U+0730 | ◌ܰ | above | 1 | small | no | 1 | the vowel a: a small triangle on two legs, leaning, above
 U+0731 | ◌ܱ | below | 1 | small | yes | 1 | the vowel a: a small triangle on two legs, leaning, below
-U+0732 | ◌ܲ | above | 0 | small | no | 2 | the vowel a: a short slanting stroke above and another below
+U+0732 | ◌ܲ | above and below | 0 | small | no | 2 | the vowel a: a short slanting stroke above and another below
 U+0733 | ◌ܳ | above | 1 | small | no | 1 | the vowel aa: a small loop with a tail, above
 U+0734 | ◌ܴ | below | 1 | small | yes | 1 | the vowel aa: a small loop with a tail, below
 U+0735 | ◌ܵ | above | 0 | small | no | 2 | the vowel aa: two short slanting strokes above, one over the other

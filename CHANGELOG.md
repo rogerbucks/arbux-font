@@ -2,6 +2,12 @@
 
 What changed in each release. `tools/build_release.py` copies the section for the version being released into its notes, and stops if there isn't one.
 
+## Next release
+
+- **1,661 more characters in Arbux Sans and Arbux Mono:** the pictures of old home computers, chess in every turn and colour, Chinese chess, the newest letters of phonetics and dialects, counting rods and other old number signs, note heads and pauses, Chinese hexagrams, new currency signs, and the last pictographs. Arbux now has every visible character of Unicode 18 except rare Chinese, in these fonts, in Arbux Colour or in a preview font.
+- **More colour in Arbux Colour:** mahjong tiles, dominoes and Chinese chess pieces.
+- **The new emoji of Unicode 18:** lighthouse, meteor, eraser, net, monarch butterfly, pickle, cracking face and two sideways thumbs, in every skin tone.
+
 ## 0.300
 
 - **Playing cards:** all 82, with four suits, jokers, the card back and the tarot trumps, in Arbux Sans and Arbux Mono. Arbux Colour has them in colour.

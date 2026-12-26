@@ -6,9 +6,10 @@ tools/qa_describe.py checks a font against this file.
 HOW TO READ IT
 Chakma letters are round and wide, a little taller than capitals. Vowel signs stand above, below, before or after the letter.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
-"?" after a loop means it is optional: styles differ. A slash means either is right.
+"any" means styles differ too much to say. "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
 Measured on one font only, because hardly any font has them: U+11147
+Corrected by hand, because measuring gives a wrong answer there (reasons: CORRECTIONS in tools/script_chakma.py): U+1112E U+1112F
 
 CHARACTERS
 code | character | where | loops | height | below | parts | description
@@ -58,8 +59,8 @@ U+1112A | ◌𑄪 | below | 0 | small | yes | 1 | the vowel u: a small letter li
 U+1112B | ◌𑄫 | below | 0 | small | yes | 2 | the vowel uu: a stem and a small letter like Latin L below
 U+1112C | 𑄬 | letter | bottom middle/right | normal | no | 1 | the vowel sign e, before the letter: like the digit 6
 U+1112D | ◌𑄭 | above | 0 | small | no | 1 | the vowel ai: a long bar above that turns down at the right
-U+1112E | ◌𑄮 | inside | 1 | small | no | 14 | the vowel o: a leaning stroke above and a ring below
-U+1112F | ◌𑄯 | inside | 1 | small | no | 15 | the vowel au: a leaning stroke above and a ring with a dot below
+U+1112E | ◌𑄮 | inside | 1 | small | no | 2 | the vowel o: a leaning stroke above and a ring below
+U+1112F | ◌𑄯 | inside | 1 | small | no | 3 | the vowel au: a leaning stroke above and a ring with a dot below
 U+11130 | ◌𑄰 | above | 0 | small | no | 2 | the vowel oi: a long bar above that turns down at the right, and a second leaning stroke
 U+11131 | ◌𑄱 | below | 1 | small | yes | 1 | the second part of the vowel o: a ring below
 U+11132 | ◌𑄲 | below | 1 | small | yes | 2 | the second part of the vowel au: a ring below with a dot in it

@@ -160,12 +160,20 @@ small print values. None of them has been tested with readers. Sizes are at 100%
   all. They share the web file of the game tiles.
 - 💡 **Claude, 2026-12-25:** a card shows a large number or letter above a large suit, because rows of pips and portraits close up at text
   size. The knight is C, for cavalier. A trump has a star below its number, and the fool is the star alone.
-- 💡 **Claude, not included in Sans and Mono:** emoji pictures (🌍 🚗), which Arbux Colour has, and Byzantine music.
+- ✅ **Roger, 2026-12-26:** complete all the missing characters.
+- **Batch 6, 2026-12-26:** 1,661 characters: the pictures of old home computers, chess in every turn and colour, Chinese chess, the newest letters of phonetics and
+  dialects, counting rods and other old number signs, note heads and pauses, Chinese hexagrams, new currency signs, and the pictographs left over from
+  earlier batches. 9,954 characters in all. Chess, old computers and counting signs have web files of their own.
+- 💡 **Claude, 2026-12-26:** the blocks of old computers fill their cell to the edge, so that pictures made of them join up. Chess pieces turn as a whole:
+  the drawing is the same in all directions.
+- 💡 **Claude, 2026-12-26:** dots inside a sign grow a third as fast as its lines in bold, so that they stay clear of them.
+- 💡 **Claude, not included in Sans and Mono:** emoji pictures (🌍 🚗), which Arbux Colour has, and the sets that are preview fonts of their own, such as
+  Byzantine music, Znamenny chant and Siyaq numbers.
 - 💡 **Claude, 2026-12-24:** music and tiles keep one weight and stay upright in italics. A note written as head, stem and flag is drawn
   as one note. Alchemy signs and full-width letters get bolder and lean like text.
 - 💡 **Claude, 2026-12-24:** a full-width character is one em wide in Sans and exactly two cells in Mono, so columns stay in line.
-- 💡 **Claude, 2026-12-24:** the tiles are drawn in one colour for now. Their drawings name each part (frame, sign, dots) in `LAYERS` of
-  `tools/more_tiles.py`, so colour can be added later without drawing them again.
+- 💡 **Claude, 2026-12-24:** the tiles are drawn in one colour in Sans and Mono. Their drawings name each part (frame, sign, dots) in `LAYERS` of
+  `tools/more_tiles.py`, which Arbux Colour paints.
 - 💡 **Claude:** the mathematical alphabets mean something by their weight and slant, so each looks the same in every font: they never
   get bolder or lean. Arbux has no serifs, so its "sans-serif" maths letters share the plain maths drawings. Script letters are one flowing line,
   black letter is a broad pen, and double-struck letters double their main stroke.
@@ -182,8 +190,15 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 
 - ✅ **Roger, 2026-12-24:** colour symbols are welcome. The choice was **every emoji, in style A**: an outline in the text colour with flat colours
   inside. All are Arbux originals. This replaces the decision of 2026-12-21 to leave colour emoji to the device.
-- 💡 **Claude:** it is a separate font, so Sans and Mono keep their approved one-colour symbols and their size. All 3,944 emoji of Unicode 17 are
-  in: 1,914 pictures and 2,030 skin-tone versions. Signs that Arbux Sans has keep that drawing, with colour added.
+- 💡 **Claude:** it is a separate font, so Sans and Mono keep their approved one-colour symbols and their size. All 3,963 emoji of Unicode 18 are
+  in: 1,923 pictures and 2,040 skin-tone versions. Signs that Arbux Sans has keep that drawing, with colour added.
+- ✅ **Roger, 2026-12-26:** mahjong tiles and dominoes have colour too.
+- 💡 **Claude:** the circles tiles have the colours of a real mahjong set. Domino pips have one colour for each number: 1 red, 2 green, 3 blue,
+  4 brown, 5 purple, 6 dark. The number of pips says the same, so nothing depends on seeing the colour. The red dragon 🀄 lost its green
+  frame and grew to match the other tiles.
+- ✅ **Roger, 2026-12-26:** check Unicode for any other characters that should have colour.
+- 💡 **Claude, 2026-12-26:** outside emoji and the game sets, Unicode names colours only for the 14 Chinese chess pieces (U+1FA60 to 1FA6D), so
+  they are in too: cream with a red character, or dark with a white one. The two sides also differ without colour (`tools/more_xiangqi.py`).
 - ✅ **Roger, 2026-12-25:** the playing cards have colour. Hearts and diamonds are red, spades and clubs dark, and tarot trumps have a gold
   star. In Sans and Mono they stay in one colour.
 - 💡 **Claude, 2026-12-25:** coloured cards, 🃏 included, are as high as a capital letter, so that the ranks read in a line of text.
@@ -197,7 +212,8 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - 💡 **Claude:** territories without a widely used flag of their own show the flag they fly officially, such as France's for Réunion.
 - 💡 **Claude, on web pages:** name Arbux Colour before Arbux Sans. The other way round, Sans draws the signs it has in one colour, and a flag
   as two boxed letters. Keycaps such as 1️⃣ come from the device, because the font must not take over ordinary digits.
-- The drawings are in `tools/colour_*.py`, the list of emoji in `tools/colour_emoji.txt`, and the checks in `tools/qa_colour.py`.
+- The drawings are in `tools/colour_*.py`, the list of emoji in `tools/colour_emoji.txt` (from unicode.org, by
+  `tools/emoji_list.py`), and the checks in `tools/qa_colour.py`.
 
 ## 8. Files and use
 
@@ -213,8 +229,8 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger, 2026-12-24:** split the web files so that a page downloads only the characters it uses, in sensible groups. The person using
   them copies one folder and links one stylesheet, `arbux.css`.
 - 💡 **Claude, 2026-12-24:** the groups are listed in `tools/webfonts.py`. The everyday file has every common Latin letter, figures,
-  punctuation, the usual accents and a few signs such as → and ✓. **Symbols**, **Greek**, **Cyrillic**, **Music**, **Tiles**,
-  **Alchemy**, **FullWidth**, **MoreSymbols** and **MoreLetters** are separate. The everyday Sans file went from 188 KB to 113 KB. Vietnamese and Central European letters stay
+  punctuation, the usual accents and a few signs such as → and ✓. **Symbols**, **Greek**, **Cyrillic**, **Music**, **Tiles**, **Chess**,
+  **Computers**, **Counting**, **Alchemy**, **FullWidth**, **MoreSymbols** and **MoreLetters** are separate. The everyday Sans file went from 188 KB to 113 KB. Vietnamese and Central European letters stay
   in the everyday file, because a browser can't adjust the space between letters from two files (T and ế). For the same
   reason Greek and Cyrillic letters no longer tuck in next to a full stop or comma on web pages. Every file with letters has the usual
   accents, because a browser draws a letter and its accent from one file. The installable fonts hold everything in one file.

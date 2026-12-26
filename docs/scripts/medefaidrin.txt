@@ -6,8 +6,9 @@ tools/qa_describe.py checks a font against this file.
 HOW TO READ IT
 Medefaidrin letters stand on the line. Capitals are as tall as Latin capitals; the small letters have shapes of their own. The digits go up to nineteen.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
-"?" after a loop means it is optional: styles differ. A slash means either is right.
+"any" means styles differ too much to say. "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+Corrected by hand, because measuring gives a wrong answer there (reasons: CORRECTIONS in tools/script_medefaidrin.py): U+16E4E
 
 CHARACTERS
 code | character | where | loops | height | below | parts | description
@@ -25,7 +26,7 @@ U+16E4A | 𖹊 | letter | none | normal | no | 1 | like Latin S with two short u
 U+16E4B | 𖹋 | letter | none | tall | no | 1 | like Latin S with a short upright through its top
 U+16E4C | 𖹌 | letter | middle/top middle | normal | no | 1 | a big curve open at the lower left, with a round arch inside it
 U+16E4D | 𖹍 | letter | none | normal | no | 1 | two curving stems side by side, both turning left at the foot, joined by a wavy top, with a bar out from the first to the left
-U+16E4E | 𖹎 | letter | middle middle | normal | no | 1 | a steep triangle open at the left, crossed by a slanting stroke at the top, with a hook to the left at its foot
+U+16E4E | 𖹎 | letter | middle middle, top/over middle? | normal | no | 1 | a steep triangle open at the left, crossed by a slanting stroke at the top, with a hook to the left at its foot
 U+16E4F | 𖹏 | letter | none | normal | no | 1 | like Latin E: a wavy top bar, a middle bar that crosses the stem and ends in a hook, and a round foot
 U+16E50 | 𖹐 | letter | bottom/middle left/middle | normal | no | 1 | a hooked stroke that meets a triangle at its foot, joined to a second stem that turns left at the foot
 U+16E51 | 𖹑 | letter | middle/top middle | normal | no | 1 | like the digit 4 on top of a round hook

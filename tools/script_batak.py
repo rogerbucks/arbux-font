@@ -43,8 +43,8 @@ FORMS, NOTES = table("""
 1BE3 / G O 1.01 .54 .94 .51 D 1.01 .54 1.5-3 / mba: a wide ring with a dot in its middle
 1BE4 / G M .09 .95 C .57 1.12 1.36 1.12 1.81 .97 M .50 .50 C .78 .54 1.10 .54 1.36 .50 M .70 .06 L 1.17 .06 / the vowel i: three bars, the widest at the top
 1BE5 / G M .70 .99 C .85 .96 1.01 .96 1.17 .99 M .50 .57 C .74 .52 1.11 .52 1.37 .57 M .07 .18 C .58 .01 1.38 .01 1.80 .18 / the vowel u: three bars, the widest at the foot
-1BFC / G W .7 M .41 1.74 C .12 1.71 .05 1.58 .05 1.48 C .05 1.27 .50 1.16 .99 .88 C 1.50 .60 1.95 .52 1.95 .25 C 1.95 .12 1.84 .05 1.59 .01 M 1.59 1.74 C 1.88 1.71 1.95 1.58 1.95 1.48 C 1.95 1.27 1.50 1.16 .99 .88 C .50 .60 .05 .52 .05 .25 C .05 .12 .16 .05 .41 .01 M .05 .88 C .05 1.08 .28 1.08 .50 1.18 C .65 1.29 .78 1.46 .99 1.46 C 1.21 1.46 1.33 1.29 1.50 1.18 C 1.72 1.08 1.95 1.08 1.95 .88 C 1.95 .69 1.72 .69 1.50 .59 C 1.33 .48 1.21 .31 .99 .31 C .78 .31 .65 .48 .50 .59 C .28 .69 .05 .69 .05 .88 Z / a sign that starts a text: three strands plaited together
-1BFD / G W .8 M 1.03 1.75 C 1.46 1.49 1.46 1.16 1.03 .88 C .61 .61 .61 .28 1.03 .01 C 1.46 .28 1.46 .61 1.03 .88 C .61 1.16 .61 1.49 1.03 1.75 Z M .08 .88 C .37 1.31 .74 1.31 1.03 .88 C 1.33 .46 1.70 .46 1.99 .88 C 1.70 1.31 1.33 1.31 1.03 .88 C .74 .46 .37 .46 .08 .88 Z / a sign that divides text: a flower with four leaves
+1BFC / G W .7 M .41 1.72 C .12 1.71 .05 1.58 .05 1.48 C .05 1.27 .50 1.16 .99 .88 C 1.50 .60 1.95 .52 1.95 .25 C 1.95 .12 1.84 .05 1.59 .01 M 1.59 1.74 C 1.88 1.71 1.95 1.58 1.95 1.48 C 1.95 1.27 1.50 1.16 .99 .88 C .50 .60 .05 .52 .05 .25 C .05 .12 .16 .05 .41 .01 M .05 .88 C .05 1.08 .28 1.08 .50 1.18 C .65 1.29 .78 1.36 .99 1.36 C 1.21 1.36 1.33 1.29 1.50 1.18 C 1.72 1.08 1.95 1.08 1.95 .88 C 1.95 .69 1.72 .69 1.50 .59 C 1.33 .48 1.21 .31 .99 .31 C .78 .31 .65 .48 .50 .59 C .28 .69 .05 .69 .05 .88 Z / a sign that starts a text: three strands plaited together
+1BFD / G W .8 M 1.03 1.75 C 1.46 1.49 1.46 1.16 1.03 .88 C .61 .61 .61 .25 1.03 -.06 C 1.46 .25 1.46 .61 1.03 .88 C .61 1.16 .61 1.49 1.03 1.75 Z M .08 .88 C .37 1.31 .74 1.31 1.03 .88 C 1.33 .46 1.70 .46 1.99 .88 C 1.70 1.31 1.33 1.31 1.03 .88 C .74 .46 .37 .46 .08 .88 Z / a sign that divides text: a flower with four leaves
 1BFE / G W .8 M .38 1.74 C .14 1.61 .05 1.34 .14 1.08 C .22 .81 .37 .70 .37 .44 C .37 .23 .27 .10 .12 .05 M .87 1.74 C .63 1.61 .54 1.34 .63 1.08 C .71 .81 .86 .70 .86 .44 C .86 .23 .75 .10 .61 .05 M 1.36 1.74 C 1.12 1.61 1.03 1.34 1.12 1.08 C 1.20 .81 1.35 .70 1.35 .44 C 1.35 .23 1.24 .10 1.09 .05 / a sign that ends a part of a text: three tall waves side by side
 1BFF / G M .09 1.74 C .66 1.66 .83 1.29 .83 .88 C .83 .48 .66 .12 .09 .05 / a sign that ends a text: a tall round bracket that opens to the left
 1BE7 / G M 1.41 .81 C 1.59 .73 1.75 .58 1.84 .45 C 1.75 .33 1.59 .18 1.41 .09 / the vowel e: a small sign that points to the right, after the letter
@@ -70,7 +70,7 @@ METRICS = (1310, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _words += " " + " ".join(l + m for l in _l[:38] if l != "᜕" for m in _m)
-QA = dict(
+QA = dict(pad=48,
     code="Batk", ocr=None, letters=[c for c in _l if c not in "ꥒᨙᨚ᜕᜴ߺᮂᮡᮦᮧ᮪ᤣᤤᤥᤦᤩᤫᤰᤱᤳᤴᤵᤶᤷᤸꯣꯤꯦꯧ꯬ꫫꫮꫯꫵᰤᰥᰦᰧᰨᰩᰪᰫᰴᰵꨯꨰꨳꨴꩍᯧᯪᯫᯬᯮ᯲᯳"], words=_words, ref="ᯆ", marks=_m, joined=False,
     trusted=["npm/noto-sans-batak", "noto/NotoSansBatak-Regular.ttf"], pointed=_words, room=(-560, 1700))
 ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ᯡ", "where two strokes meet": "ᯚ"}      # looked at zoomed in (qa_zoom.py)

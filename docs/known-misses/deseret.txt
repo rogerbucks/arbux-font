@@ -1,2 +1,0 @@
-# Deseret: checks not passed yet. check | most misses allowed | reason
-description | 3 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. ExtraBold 3: 𐐧 𐐷 𐑏

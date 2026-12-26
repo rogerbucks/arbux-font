@@ -31,7 +31,7 @@ FORMS, NOTES = table("""
 10E97 / G M .44 .57 C .48 .40 .47 .24 .47 .06 L .03 .06 / like Latin L turned to the left
 10E98 / G M .02 .41 L .67 .41 M .02 .19 L .67 .19 M .23 .57 L .23 .05 M .47 .57 L .47 .05 / two stems crossed by two bars
 10E99 / G M .06 .57 L .06 .06 L .51 .06 / like Latin L
-10E9A / G M .04 .58 L .34 .33 L .05 .02 D .32 .05 / a sign that points to the right, with a dot at its lower right
+10E9A / G W 0.5 M .04 .58 L .34 .33 L .05 .02 D .32 .05 / a sign that points to the right, with a dot at its lower right
 10E9B / G M .35 .58 L .03 -.09 M .59 .58 L .20 -.23 / two leaning strokes side by side
 10E9C / G M .03 .06 L .58 .06 M .31 .06 L .31 -.36 / a bar on the line with a short stem below it
 10E9D / G M .44 .59 C .13 .51 .06 .48 .06 .42 C .06 .34 .21 .29 .39 .21 C .13 .12 .06 .08 .06 .01 C .06 -.09 .25 -.18 .43 -.33 / like the digit 3 turned round, going below the line

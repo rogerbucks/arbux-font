@@ -203,7 +203,7 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
     fea = features.gsub_fea(GLYPH_ORDER) + kern_fea({pr: ref["kerns"].get(pr, 0) + extra.get(pr, 0) for pr in kern_pairs})
     fea += mm.ccmp_fea(GLYPH_ORDER) + mm.note_fea(GLYPH_ORDER) + mm.mark_fea({n: (*a, dxs[n]) for n, a in anchors.items()}, mark_box, p, mark_dx,
                                                   slant_x(p) if italic else lambda x, y: x)
-    addOpenTypeFeaturesFromString(fb.font, fea)
+    addOpenTypeFeaturesFromString(fb.font, fea); mm.mark_classes(fb.font)
     FEA[(italic, wght, opsz)] = fea
     fb.setupHead(unitsPerEm=1000, macStyle=2 if italic else 0)
     path = f"{OUT}/masters/ArbuxSans{'-Italic' if italic else ''}-wght{wght}-opsz{opsz}.ttf"

@@ -1,2 +1,0 @@
-# SignWriting: checks not passed yet. check | most misses allowed | reason
-signs | 71 | Listed 2026-12-26, when these checks began; more in docs/overseas/signwriting-duployan.md. 601 of 672 nearest to their own published sign (89.4%), 661 in the first five; median likeness 0.95 LOOK

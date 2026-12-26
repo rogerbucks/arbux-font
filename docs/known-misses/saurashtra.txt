@@ -1,2 +1,0 @@
-# Saurashtra: checks not passed yet. check | most misses allowed | reason
-description | 35 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. Regular 6: ꢢ ꢣ ꢲ ꢿ ꣁ ꣂ; ExtraBold 29: ꢂ ꢃ ꢆ ꢈ ꢉ ꢍ ꢎ ꢓ ꢖ ꢗ ꢘ ꢚ and more

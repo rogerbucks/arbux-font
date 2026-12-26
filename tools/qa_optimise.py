@@ -22,9 +22,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIMIT_KB = {"ArbuxSans[opsz,wght]": 119, "ArbuxSans-Italic[opsz,wght]": 143,
             "ArbuxMono[opsz,wght]": 158, "ArbuxMono-Italic[opsz,wght]": 193}
 # The files a page fetches only when it uses their characters (GROUPS in tools/webfonts.py): Sans, Sans Italic, Mono, Mono Italic.
-PART_LIMIT_KB = {"Music": (18, 18, 19, 19), "Tiles": (14, 14, 16, 16), "Alchemy": (68, 80, 80, 93), "FullWidth": (39, 44, 38, 43),
+PART_LIMIT_KB = {"Music": (45, 48, 46, 50), "Tiles": (14, 14, 16, 16), "Chess": (15, 15, 15, 16), "Computers": (39, 40, 41, 41), "Counting": (12, 13, 13, 14),
+                 "Alchemy": (68, 80, 80, 93), "FullWidth": (44, 50, 43, 49),
                  "Symbols": (62, 70, 72, 80), "Greek": (36, 42, 35, 42), "Cyrillic": (56, 64, 60, 72),
-                 "MoreSymbols": (790, 905, 860, 965), "MoreLetters": (450, 530, 565, 675)}
+                 "MoreSymbols": (840, 960, 905, 1015), "MoreLetters": (525, 610, 650, 770)}
 MAX_REPEATED = 0.10      # share of stored outline pieces that are copies of another one
 MAX_POINTS = 35         # outline points stored per everyday character (flat bold ends need two more per end than round ones)
 MAX_POINTS_ALL = 48     # the same for the whole font: script, black-letter and picture symbols need more points than letters

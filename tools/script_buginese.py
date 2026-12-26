@@ -17,7 +17,7 @@ FORMS, NOTES = table("""
 1A09 / G M .05 .76 R .74 -.02 .25 L 1.56 .75 D .76 .68 1.4-4 / a wide valley with a dot above it
 1A0A / G M .05 .05 R .88 .80 .25 L 1.56 .05 D .86 .12 1.4-4 / a wide hill with a dot below it
 1A0B / G M .06 .05 R .70 .63 .22 R 1.28 -.01 .25 R 1.69 .36 .25 L 1.06 1.07 M .47 .05 R .70 .26 .12 L .92 .03 / a hill, a valley and a long arm that leans back, with a small hill under the first
-1A0C / G W .7 M .05 .07 R .88 .82 .25 L 1.31 .35 M .83 .44 R 1.26 -.04 .25 R 1.70 .36 .25 L 1.06 1.07 / a hill and a valley side by side that reach into each other, the valley's right arm leaning back
+1A0C / G W 0.6 M .05 .07 R .88 .82 .25 L 1.31 .35 M .83 .44 R 1.26 -.04 .25 R 1.70 .36 .25 L 1.06 1.07 / a hill and a valley side by side that reach into each other, the valley's right arm leaning back
 1A0D / G M .05 .07 R .87 .81 .25 L 1.27 .41 R .82 -.00 .25 L .61 .24 / a hill whose right side turns back inward at a corner and ends in a hook
 1A0E / G W .7 M .05 .29 R .62 .80 .22 R 1.06 .27 .12 R 1.57 .80 .22 L 2.06 .29 M .73 .34 R 1.06 -.03 .22 L 1.43 .32 / two hills with a small valley below the middle
 1A0F / G M .05 .07 R .87 .81 .25 L 1.56 .07 M .73 .07 R 1.56 .81 .25 L 2.24 .07 / two crossing hills
@@ -31,7 +31,7 @@ FORMS, NOTES = table("""
 1A19 / G M .43 .84 R .01 .47 .15 L .53 -.03 / a vowel sign before the letter: an angle that points left
 1A1A / G M .07 .43 R .42 .78 .15 L 1.11 .05 / a vowel sign after the letter: a hill with a long right side
 1A1E / G D .11 .80 1.6-4 D .39 .46 1.6-4 D .67 .12 1.6-4 / the mark for a pause: three dots that step down to the right
-1A1F / G W .6 M .06 .58 R .42 .90 .15 L .74 .58 M .41 1.07 L .41 .80 M .06 .41 R .36 .09 .15 L .74 .41 M .36 .15 L .36 -.08 / the mark for the end of a section: a hill over a valley, each with a short upright
+1A1F / G W .6 M .06 .58 R .42 .90 .15 L .74 .58 b 0+1 e 0+1 M .41 1.07 L .41 .80 M .06 .41 R .36 .09 .15 L .74 .41 M .36 .15 L .36 -.08 / the mark for the end of a section: a hill over a valley, each with a short upright
 """)
 MARKS_ = {
     0x1A17: ("top", "D 0 .08 1.3-4", "a vowel sign: a dot above"),

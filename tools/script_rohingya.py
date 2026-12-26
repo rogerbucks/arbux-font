@@ -38,7 +38,7 @@ FORMS, NOTES = table("""
 10D1E / G M .32 .39 L .32 .29 C .32 .11 .22 .06 .06 .06 M .32 -.13 C .32 -.23 .26 -.26 .20 -.26 L .10 -.26 J .06 .06 .16 .06 / a short stem that bends to the left, with a hook below that opens to the left
 10D1F / G M .06 .06 C .25 .06 .32 .13 .32 .29 L .32 .39 M .32 .29 C .32 .11 .42 .06 .53 .06 C .71 .06 .76 .15 .76 .29 L .76 .39 J .06 .06 .55 .06 / two low cups in a row
 10D20 / G M .32 .39 L .32 .29 C .32 .11 .21 .06 .06 .06 M .28 -.13 C .28 -.23 .34 -.26 .41 -.26 L .52 -.26 J .06 .06 .16 .06 / a short stem that bends to the left, with a hook below that opens to the right
-10D21 / G M .06 .06 L .44 .06 C .55 .06 .60 .14 .60 .21 C .60 .34 .50 .38 .37 .38 M .44 .39 C .52 .43 .55 .50 .55 .56 C .55 .65 .48 .68 .41 .68 C .30 .68 .24 .63 .24 .50 L .24 .06 J .06 .06 .44 .06 / like a small German ß on a bar
+10D21 / G M .06 .06 L .44 .06 C .55 .06 .60 .14 .60 .21 C .60 .34 .50 .38 .37 .38 e 0+1 M .44 .39 C .52 .43 .55 .50 .55 .56 C .55 .65 .48 .68 .41 .68 C .30 .68 .24 .63 .24 .50 L .24 .06 J .06 .06 .44 .06 / like a small German ß on a bar
 10D22 / G M .32 .39 L .32 .29 C .32 .11 .21 .06 .06 .06 J .06 .06 .16 .06 / a short stem that bends to the left
 10D23 / G M .32 .39 L .32 .29 C .32 .11 .22 .06 .07 .06 D .31 .66 J .07 .06 .16 .06 / a short stem that bends to the left, with a dot above
 10D30 / G O .30 .50 .24 .44 / a tall ring: the digit zero
@@ -67,4 +67,4 @@ _m = [chr(u) for u in MARKS_]; _c = [c for c in _l if c.isalpha()]; _words += " 
 QA = dict(
     code="Rohg", ocr=None, letters=[c for c in _l if c not in "ꥒᨙᨚ᜕᜴ߺ"], words=_words, ref="𐴓", marks=_m, joined=False,
     trusted=["npm/noto-sans-hanifi-rohingya", "noto/NotoSansHanifiRohingya-Regular.ttf"], pointed=_words, room=(-400, 1330))
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𐴈𐴒𐴳𐴹𐴜𐴦", "where two strokes meet": "𐴀𐴅𐴆𐴔𐴝𐴷𐴁𐴂𐴃𐴄𐴉𐴌𐴓𐴘𐴛𐴥"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𐴈𐴒𐴳𐴹𐴜𐴦", "where two strokes meet": "𐴀𐴅𐴆𐴔𐴝𐴷𐴁𐴂𐴃𐴄𐴉𐴌𐴓𐴘𐴛𐴥𐴡", "where two strokes meet in a joined form": ["uni10D21.fina", "uni10D21.medi", "uni10D21.init"]}      # looked at zoomed in (qa_zoom.py)

@@ -1,0 +1,12 @@
+# Characters that no Arbux font has, on purpose or for now: codes | to draw, or left out | why.
+# tools/qa_coverage.py reads this in every build and fails when a missing character is not listed here. Take a line out once its characters are drawn.
+20000-2A6DF | to draw | CJK Unified Ideographs Extension B. Rare Chinese, asked for by Roger on 2026-12-26
+2A700-2B73F | to draw | CJK Unified Ideographs Extension C. Rare Chinese, asked for by Roger on 2026-12-26
+2B740-2B81E | to draw | CJK Unified Ideographs Extension D. Rare Chinese, asked for by Roger on 2026-12-26
+2B820-2CEAD | to draw | CJK Unified Ideographs Extension E. Rare Chinese, asked for by Roger on 2026-12-26
+2CEB0-2EBE0 | to draw | CJK Unified Ideographs Extension F. Rare Chinese, asked for by Roger on 2026-12-26
+2EBF0-2EE5D | to draw | CJK Unified Ideographs Extension I. Rare Chinese, asked for by Roger on 2026-12-26
+2F800-2FA1D | to draw | CJK Compatibility Ideographs Supplement. Rare Chinese, asked for by Roger on 2026-12-26
+30000-3134A | to draw | CJK Unified Ideographs Extension G. Rare Chinese, asked for by Roger on 2026-12-26
+31350-323AF | to draw | CJK Unified Ideographs Extension H. Rare Chinese, asked for by Roger on 2026-12-26
+323B0-33479 | to draw | CJK Unified Ideographs Extension J. Rare Chinese, asked for by Roger on 2026-12-26

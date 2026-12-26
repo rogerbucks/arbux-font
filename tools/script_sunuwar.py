@@ -20,7 +20,7 @@ FORMS, NOTES = table("""
 11BCC / G M.54 .94 L.06 .50 L.54 .06 / an arrow head that points to the left
 11BCD / G W.85 M.02 .94 C.20 .94 .37 .80 .37 .58 C.37 .44 .33 .38 .27 .38 C.18 .38 .15 .44 .15 .54 C.15 .82 .30 .94 .45 .94 C.60 .94 .68 .84 .68 .70 C.68 .48 .52 .36 .52 .20 C.52 .10 .58 .06 .66 .06 C.70 .06 .74 .08 .77 .11 / a flag that loops round and goes on as an arch with a hooked right foot
 11BCE / G M.47 .94 L.47 .40 C.47 .16 .32 .07 .02 .06 M.22 .44 L.70 .68 / a stem whose foot turns to the left, crossed by a slanting bar
-11BCF / G M.06 .94 L.40 .06 L.73 .94 M.38 .63 L.84 .63 / like Latin V with a bar across its right side
+11BCF / G M .06 .94 L .40 .06 L .73 .94 M .38 .63 L .84 .63 b 0+1 / like Latin V with a bar across its right side
 11BD0 / G M.32 .94 L.32 .28 M.04 .06 C.14 .22 .32 .28 .60 .28 / a stem standing on a curve that rises from the lower left
 11BD1 / G O.36 .5 .30 .44 / like Latin O
 11BD2 / G M.02 .94 L.54 .94 L.10 .06 M.08 .49 L.54 .49 / like the digit 7 with a bar through its stem

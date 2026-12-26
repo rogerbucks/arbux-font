@@ -145,6 +145,8 @@ def check_simple(script, path, wght=None, opsz=16):
         if cp not in cover:
             say("missing"); continue
         base = f.shape(carrier_of(script))[0]; run = [(f.hb.get_nominal_glyph(cp), 0, 0, 0)] if where == "letter" else (lambda whole: whole[:-len(base)] if script in RTL else whole[len(base):])(f.shape(carrier_of(script) + c)[0])
+        if where != "letter" and cp != 0x25CC:              # text software puts a dotted circle under a sign that can't stand there: it isn't part of the sign
+            run = [r for r in run if r[0] != f.hb.get_nominal_glyph(0x25CC)]
         got = ink(f, run, k)
         if got is None:
             say("nothing drawn"); continue

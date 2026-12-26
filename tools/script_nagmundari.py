@@ -27,7 +27,7 @@ FORMS, NOTES = table("""
 1E4E3 / G O.40 .75 .24 .20 M.02 .53 L.78 .53 O.40 .28 .32 .22 / like the digit 8 with a bar through its waist
 1E4E4 / G M.62 .87 C.54 .92 .44 .94 .35 .94 C.17 .94 .07 .86 .07 .74 C.07 .60 .18 .52 .34 .52 L.46 .52 M.34 .52 C.16 .52 .06 .42 .06 .29 C.06 .14 .18 .06 .36 .06 C.50 .06 .60 .10 .70 .19 / like the digit 3 turned around
 1E4E5 / G M.06 .94 L.06 .34 C.06 .14 .14 .06 .28 .06 C.42 .06 .49 .14 .49 .32 L.49 .70 C.49 .86 .56 .94 .68 .94 C.80 .94 .86 .86 .86 .70 L.86 .06 / a cup and an arch side by side, sharing the middle stem
-1E4E6 / G W.9 M.02 .34 L.28 .48 C.18 .22 .24 .06 .38 .06 C.50 .06 .57 .14 .57 .28 L.57 .40 M.57 .28 C.57 .14 .64 .06 .74 .06 C.90 .06 .96 .26 .96 .50 C.96 .76 .90 .94 .74 .94 C.62 .94 .56 .86 .56 .76 C.56 .60 .68 .50 .96 .50 / a tick at the left, two small cups along the foot, and a loop at the upper right
+1E4E6 / G W .9 M .02 .34 L .28 .48 C .18 .22 .24 .06 .38 .06 C .50 .06 .57 .14 .57 .28 L .57 .40 e 0+1 M .57 .28 C .57 .14 .64 .06 .74 .06 C .90 .06 .96 .26 .96 .50 C .96 .76 .90 .94 .74 .94 C .62 .94 .56 .86 .56 .76 C .56 .60 .68 .50 .96 .50 / a tick at the left, two small cups along the foot, and a loop at the upper right
 1E4E7 / G M.04 .94 L.36 .58 C.44 .46 .45 .36 .45 .28 C.45 .14 .38 .06 .26 .06 C.14 .06 .06 .15 .06 .32 C.06 .64 .28 .94 .50 .94 C.64 .94 .72 .86 .72 .66 L.72 .06 / an arch whose left leg loops at the foot and crosses itself to the upper left
 1E4E8 / G M.02 .94 L.14 .94 L.47 .06 L.80 .94 L.92 .94 / like Latin V with a short bar out from each end
 1E4E9 / G M.02 .94 L.26 .94 C.18 .82 .15 .72 .15 .62 C.15 .44 .26 .33 .42 .33 C.56 .33 .68 .42 .68 .60 M.68 .94 L.68 .06 / a stem at the right, joined to a cup with a short bar at its upper left

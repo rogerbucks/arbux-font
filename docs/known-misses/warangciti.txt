@@ -1,2 +1,0 @@
-# Warang Citi: checks not passed yet. check | most misses allowed | reason
-description | 8 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. Regular 1: 𑣿; Regular tiny text 1: 𑣿; ExtraBold 6: 𑢪 𑣚 𑣞 𑣫 𑣯 𑣿

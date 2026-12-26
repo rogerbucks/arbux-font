@@ -28,7 +28,7 @@ FORMS, NOTES = table("""
 1914 / G M .04 .94 L .89 .94 L .89 .04 C .73 .21 .44 .32 .11 .33 L .75 .94 / a stem at the right under a bar, with a pointed box at its left
 1915 / G M .04 .94 L .73 .94 L .39 .60 C .69 .66 .83 .53 .83 .39 C .83 .16 .59 .06 .32 .06 C .14 .06 .06 .12 .06 .21 C .06 .32 .16 .37 .28 .37 C .52 .37 .69 .14 .91 .04 / like the digit 3 whose foot makes a loop
 1916 / G M .04 .94 L .87 .94 C .55 .67 .30 .44 .07 .04 M .47 .51 L .92 .04 / a bar at the top over a long slanting stroke with a second leg
-1917 / G W 0.85 M .76 .53 C .67 .48 .55 .44 .41 .44 C .11 .44 .02 .71 .09 .97 C .36 .83 .67 .83 .91 .97 L .91 .04 / a cup under a bent bar, with a stem at the right
+1917 / G W 0.85 M .76 .53 C .67 .48 .55 .44 .41 .44 C .11 .44 .02 .71 .09 .97 C .36 .83 .67 .83 .91 .97 L .91 .04 b 0+1 / a cup under a bent bar, with a stem at the right
 1918 / G M .02 .32 L .39 .94 L .39 .52 C .39 .39 .48 .34 .59 .34 C .73 .34 .83 .39 .94 .48 M .94 .98 L .94 .04 / a slanting stroke, a cup and a tall stem
 1919 / G M .07 .98 L .07 .39 C .07 .16 .16 .06 .32 .06 C .52 .06 .59 .20 .59 .41 L .59 .94 L .91 .94 / like Latin U with a bar to the right at its top
 191A / G M .64 .98 L .64 .04 M .64 .78 C .59 .89 .50 .94 .39 .94 C .18 .94 .06 .82 .06 .62 C .06 .44 .16 .36 .30 .36 C .46 .36 .59 .43 .64 .57 / like Latin q

@@ -1,0 +1,37 @@
+# Pictures of old home computers that fill the cell from top to bottom, so that one can stand on another: 100 is the width, and also the height.
+1CC0A / G 9 M 60 -5 L 25 25 L 75 75 L 40 105 / resistor, upright
+1CC14 / G 9 M 50 -5 L 50 38 M 6 38 L 94 38 M 6 62 L 94 62 M 50 62 L 50 105 / capacitor, upright
+1CC5A / F 16 0 64 0 64 34 16 34 F 38 32 62 32 100 64 100 101 0 101 0 64 E F 14 10 40 10 40 20 14 20 F 14 88 40 88 40 62 52 62 52 101 14 101 / robot, top, left
+1CC5B / F 26 0 74 0 74 34 26 34 F 38 32 62 32 100 64 100 101 0 101 0 64 E F 38 9 62 9 62 20 38 20 F 24 68 38 68 38 90 24 90 F 62 68 76 68 76 90 62 90 / robot, top, front
+1CC5C / <1CC5A 100 0 -1 1> / robot, top, right
+1CC5D / F 12 -1 88 -1 88 22 12 22 F 28 20 40 20 40 100 12 100 12 92 28 92 F 64 20 76 20 76 100 48 100 48 92 64 92 / robot, bottom, left
+1CC5E / F 12 -1 88 -1 88 22 12 22 F 28 20 40 20 40 100 12 100 12 92 28 92 F 60 20 72 20 72 92 88 92 88 100 60 100 / robot, bottom, front
+1CC5F / <1CC5D 100 0 -1 1> / robot, bottom, right
+1CC84 / G 10 M 10 -5 L 10 105 M 90 -5 L 90 105 M 10 12.5 L 90 12.5 M 10 37.5 L 90 37.5 M 10 62.5 L 90 62.5 M 10 87.5 L 90 87.5 / ladder
+1CC90 / G 9 M 50 -5 L 50 105 M 28 12.5 L 72 12.5 M 28 37.5 L 72 37.5 M 28 62.5 L 72 62.5 M 28 87.5 L 72 87.5 / line with four ticks
+:top = Q 50 26 20 11.5
+:trunk = F 28 47 72 47 72 101 28 101
+1CDE6 / <top> <trunk> G 16 M 30 51 C 8 53 2 74 14 106 M 70 51 C 92 53 98 74 86 106 / person, top
+1CDE7 / F 20 -1 80 -1 78 14 22 14 F 24 12 46 12 24 101 1 101 F 54 12 76 12 99 101 76 101 / person, bottom
+1CDE8 / <top> G 3 M 26 102 C 14 74 22 47 44 47 L 56 47 C 70 48 70 60 74 76 L 74 102 Z X G 14 M 62 62 C 66 80 78 88 92 89 / runner, right, top, first picture
+1CDE9 / G 21 M 42 -6 L 80 26 L 58 54 L 56 106 G 18 M 40 -4 L 42 48 L 20 84 / runner, right, bottom, first picture
+1CDEA / <top> <trunk> G 15 M 34 51 C 10 53 4 76 18 106 M 68 53 L 78 90 L 92 60 / runner, right, top, second picture
+1CDEB / G 21 M 50 -4 L 88 18 L 88 62 G 21 M 46 -6 L 48 30 L 12 62 / runner, right, bottom, second picture
+1CDEC / <1CDE8 100 0 -1 1> / runner, left, top, first picture
+1CDED / <1CDE9 100 0 -1 1> / runner, left, bottom, first picture
+1CDEE / <1CDEA 100 0 -1 1> / runner, left, top, second picture
+1CDEF / <1CDEB 100 0 -1 1> / runner, left, bottom, second picture
+1CDF0 / <top> G 3 M 1 102 C 1 60 6 48 26 47 L 74 47 C 94 48 99 60 99 102 Z X / runner, front, top
+1CDF1 / F 10 -1 84 -1 84 28 60 28 60 101 34 101 34 28 10 28 / runner, front, bottom, first picture
+1CDF2 / F 2 -1 98 -1 98 8 76 8 76 60 24 60 24 8 2 8 / runner, front, bottom, second picture
+1CDF3 / <1CDF1 100 0 -1 1> / runner, front, bottom, third picture
+1CDF4 / F 24 -1 76 -1 76 101 24 101 / runner, front, bottom, fourth picture
+1CDF6 / G 9 M 28 8 L 72 8 C 94 8 94 30 72 30 L 28 30 C 6 30 6 8 28 8 Z Q 40 19 7 3.8 F 24 48 76 48 76 101 24 101 F 0 38 13 38 13 62 26 62 26 70 0 70 F 74 58 100 58 100 101 87 101 87 66 74 66 / robot, top, first picture
+1CDF7 / G 9 <1CDF6 100 0 -1 1> / robot, top, second picture
+1CE01 / G 9 O 50 0 45.5 23.5 O 50 100 45.5 23.5 / two half circles, top and bottom
+1CE03 / F 0 0 100 0 100 50 82 50 82 9.5 18 9.5 18 50 0 50 / heavy square, upper half
+1CE04 / <1CE03 0 100 1 -1> / heavy square, lower half
+1CE07 / F 0 13 50 0 50 26 / small triangle at the top left
+1CEB3 / F 0 80 92 100 0 100 / flat triangle at the foot
+1CC46 / Q 6 4 5.5 2.8 Q 50 5 5.5 2.8 Q 78 9 5.5 2.8 Q 20 18 5.5 2.8 Q 92 24 5.5 2.8 Q 60 28 5.5 2.8 Q 6 34 5.5 2.8 Q 36 40 5.5 2.8 Q 78 45 5.5 2.8 Q 16 54 5.5 2.8 Q 54 58 5.5 2.8 Q 92 64 5.5 2.8 Q 30 70 5.5 2.8 Q 68 76 5.5 2.8 Q 6 82 5.5 2.8 Q 44 88 5.5 2.8 Q 86 92 5.5 2.8 Q 22 96 5.5 2.8 / speckles, first picture
+1CC47 / <1CC46 100 100 1 1 180> / speckles, second picture

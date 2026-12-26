@@ -1,3 +1,0 @@
-# Vai: checks not passed yet. check | most misses allowed | reason
-shape | 1 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. ꔢ (published fonts: [0, 0])
-description | 39 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. Light 2: ꔚ ꕩ; Regular 2: ꔢ ꘏; ExtraBold 35: ꔁ ꔔ ꔛ ꔢ ꔣ ꔨ ꔩ ꔭ ꕆ ꕇ ꕉ ꕩ and more

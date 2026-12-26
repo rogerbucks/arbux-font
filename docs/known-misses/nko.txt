@@ -1,2 +1,0 @@
-# NKo: checks not passed yet. check | most misses allowed | reason
-description | 3 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. Light 1: ߾; Regular 1: ߾; Regular tiny text 1: ߾

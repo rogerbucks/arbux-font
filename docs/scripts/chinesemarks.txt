@@ -1,0 +1,20 @@
+CHINESEMARKS: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+The two reading marks stand to the right of a character.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+16FE2 | 𖿢 | not measured | not measured | old chinese hook mark
+U+16FE3 | 𖿣 | not measured | not measured | old chinese iteration mark
+U+16FF0 | 𖿰 | not measured | not measured | vietnamese alternate reading mark ca
+U+16FF1 | 𖿱 | not measured | not measured | vietnamese alternate reading mark nhay
+U+16FF2 | 𖿲 | not measured | not measured | chinese small simplified er
+U+16FF3 | 𖿳 | not measured | not measured | chinese small traditional er
+U+16FF4 | 𖿴 | not measured | not measured | yangqin sign slow one beat
+U+16FF5 | 𖿵 | not measured | not measured | yangqin sign slow three half beats
+U+16FF6 | 𖿶 | not measured | not measured | yangqin sign slow two beats

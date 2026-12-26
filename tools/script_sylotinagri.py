@@ -7,7 +7,7 @@ from alphabet import alphabet, table
 FORMS, NOTES = table("""
 A800 / G M .00 .95 L 1.22 .95 E J .00 .95 1.22 .95 M .12 .17 C .18 .04 .28 .02 .38 .12 C .57 .28 .88 .70 1.06 .93 M 1.06 .95 L 1.06 .00 / the vowel a: a stem with a long stroke that falls to the left and curls up
 A801 / G M .00 .95 L .80 .95 E J .00 .95 .80 .95 M .25 .95 L .25 .59 M .25 .59 C .32 .70 .42 .73 .49 .73 C .58 .73 .62 .67 .62 .59 C .62 .42 .38 .38 .14 .35 M .15 .35 C .35 .32 .54 .18 .65 .02 / the vowel i: a hanging hook with a bent tail, like the Hindi letter i
-A803 / G W .8 M .00 .95 L 1.09 .95 E J .00 .95 1.09 .95 M .38 .93 C .20 .84 .14 .67 .14 .48 C .14 .21 .31 .05 .57 .05 C .82 .05 .94 .15 .94 .30 C .94 .44 .85 .48 .62 .45 M .62 .45 C .75 .50 .80 .58 .80 .65 C .80 .73 .75 .77 .66 .77 C .55 .77 .51 .70 .51 .60 / the vowel u: a big round bowl that ends in a shape like the digit 3
+A803 / G W .8 M .00 .95 L 1.09 .95 E J .00 .95 1.09 .95 M .38 .93 C .20 .84 .14 .67 .14 .48 C .14 .21 .31 .05 .57 .05 C .82 .05 .94 .15 .94 .30 C .94 .44 .85 .48 .62 .45 M .62 .45 C .75 .50 .80 .58 .80 .65 C .80 .73 .75 .77 .66 .77 C .55 .77 .51 .70 .51 .60 e 0+1 / the vowel u: a big round bowl that ends in a shape like the digit 3
 A804 / G M .00 .95 L .87 .95 E J .00 .95 .87 .95 M .21 .95 L .21 .27 C .21 .12 .26 .05 .37 .05 C .48 .05 .54 .07 .58 .10 M .21 .39 C .55 .39 .68 .50 .68 .88 C .68 1.19 .55 1.33 .25 1.33 / the vowel e: a stem with a curved foot, and a stroke that rises above the bar
 A805 / G M .00 .95 L .92 .95 E J .00 .95 .92 .95 M .72 .95 L .72 .00 M .72 .58 C .66 .70 .54 .73 .45 .73 C .26 .73 .17 .64 .17 .48 C .17 .32 .28 .25 .45 .25 C .57 .25 .66 .27 .72 .36 D .22 .07 1 / the vowel o: a stem with a ring at its left and a dot below the ring
 A807 / G M .00 .95 L 1.35 .95 E J .00 .95 1.35 .95 M .21 .95 L .21 .16 C .38 .44 .69 .76 1.20 .93 M .68 .95 L .68 .00 M 1.18 .95 L 1.18 .00 / the letter ko: two stems and a short one, joined by a long rising stroke
@@ -35,10 +35,10 @@ A81D / G M .00 .95 L 1.01 .95 E J .00 .95 1.01 .95 M .82 .95 L .82 .00 M .12 .93
 A81E / G M .00 .95 L 1.00 .95 E J .00 .95 1.00 .95 M .82 .95 L .82 .00 M .15 .45 C .22 .36 .31 .36 .40 .44 C .52 .56 .63 .76 .80 .93 / the letter ro: a stem with a short stroke that falls to the left and curls up
 A81F / G M .00 .95 L 1.00 .95 E J .00 .95 1.00 .95 M .82 .95 L .82 .00 M .13 .46 C .20 .38 .29 .38 .38 .45 C .51 .58 .62 .76 .78 .93 M .64 .41 C .51 .32 .46 .22 .46 .15 C .46 .05 .51 -.02 .58 -.06 / the letter lo: like ro with a small curved stroke below
 A820 / G M .00 .95 L .95 .95 E J .00 .95 .95 .95 M .21 .95 L .21 .25 C .29 .47 .49 .58 .74 .62 C .77 .55 .75 .45 .75 .39 C .75 .12 .65 -.07 .42 -.22 / the letter rro: a short stem that turns up and falls in a long curve below the line
-A821 / G M .00 .95 L 1.15 .95 E J .00 .95 1.15 .95 M .97 .95 L .97 .00 M .12 .69 C .18 .78 .28 .78 .35 .78 C .46 .76 .52 .70 .52 .61 C .52 .44 .34 .36 .12 .34 M .14 .34 C .34 .30 .48 .15 .54 -.02 M .52 .55 C .65 .68 .80 .79 .97 .88 / the letter so: like the Hindi digit 2, joined by a rising stroke to a stem
+A821 / G W 0.6 M .00 .95 L 1.15 .95 E J .00 .95 1.15 .95 M .97 .95 L .97 .00 M .12 .69 C .18 .78 .28 .75 .35 .75 C .46 .74 .52 .70 .52 .61 C .52 .44 .34 .36 .12 .34 M .14 .34 C .34 .30 .48 .16 .54 .02 M .52 .55 C .65 .68 .80 .79 .97 .88 / the letter so: like the Hindi digit 2, joined by a rising stroke to a stem
 A822 / G W .8 M .00 .95 L 1.20 .95 E J .00 .95 1.20 .95 M .18 .95 L .18 .14 C .32 .44 .60 .70 1.00 .88 M 1.02 .95 L 1.02 .00 M .83 .44 C .71 .33 .66 .22 .66 .13 C .66 .02 .72 -.04 .85 -.07 / the letter ho: like po with a small curved stroke below
 A823 / G M .78 .95 L 1.23 .95 E J .78 .95 1.23 .95 M 1.04 .95 L 1.04 .00 / the vowel aa: a stem under a bar
-A824 / G T .2 M .78 .95 L 1.20 .95 E J .78 .95 1.20 .95 M 1.01 .00 L 1.01 1.04 C 1.01 1.25 .95 1.36 .83 1.36 C .72 1.36 .65 1.27 .58 1.09 / the vowel i: a stem whose top curls to the left above the bar
+A824 / G T .2 M .78 .95 L 1.20 .95 E J .78 .95 1.20 .95 M 1.01 .00 L 1.01 1.04 C 1.01 1.25 .95 1.36 .83 1.36 C .72 1.36 .65 1.27 .58 1.09 e 0+1 / the vowel i: a stem whose top curls to the left above the bar
 A827 / G T .2 M .78 .95 L 1.20 .95 E J .78 .95 1.20 .95 M 1.01 .00 L 1.01 .99 C .92 1.15 .80 1.27 .63 1.35 / the vowel oo: a stem whose top bends to the left above the bar
 A828 / G W .45 O .17 .55 .12 .11 / a verse mark: one ring
 A829 / G W .45 O .17 .67 .12 .11 O .17 .26 .12 .11 / a verse mark: two rings, one above the other
@@ -46,7 +46,7 @@ A82A / G W .45 O .17 .67 .12 .11 O .60 .67 .12 .11 O .38 .31 .12 .11 / a verse m
 A82B / G W .45 O .17 .68 .12 .11 O .58 .68 .12 .11 O .17 .28 .12 .11 O .58 .28 .12 .11 / a verse mark: four rings
 """)
 MARKS_ = {
-    0xA802: ("top", "M -.3 .34 L -.08 .08 M -.04 .38 L .13 .08", "the second half of a double vowel: two falling strokes above"),
+    0xA802: ("top", "M -.3 .34 L -.08 .08 e 0+2 M -.04 .38 L .13 .08", "the second half of a double vowel: two falling strokes above"),
     0xA806: ("top", "M -.21 .05 L 0 .25 L .21 .05", "the sign that takes the vowel away: a roof above"),
     0xA80B: ("top", "O 0 .19 .13 .13", "a final ng: a ring above"),
     0xA825: ("bot", "M .02 -.06 C .3 -.03 .3 -.35 .02 -.36 C -.1 -.36 -.18 -.35 -.28 -.32", "the vowel u: a hook below"),

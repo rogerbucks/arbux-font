@@ -7,7 +7,7 @@ HOW TO READ IT
 Mongolian is written down the page. This font is drawn lying on its side, so "up" and "below" here are right and left on the page. The letters hang on a line, the
 spine, and join along it. Each letter has a shape for the start, the middle and the end of a word; the shape alone is described here.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
-"?" after a loop means it is optional: styles differ. A slash means either is right.
+"any" means styles differ too much to say. "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
 
 CHARACTERS
@@ -37,9 +37,9 @@ U+1820 | ᠠ | letter | none | tall | no | 1 | an opening stroke that hooks at t
 U+1821 | ᠡ | letter | none | normal | yes | 1 | an opening stroke that hooks at the top and comes down, then a tail that swings down
 U+1822 | ᠢ | letter | none | normal | no | 1 | an opening stroke that hooks at the top and comes down, then a tall arch open below
 U+1823 | ᠣ | letter | bottom/middle right | normal | no | 1 | an opening stroke that hooks at the top and comes down, then a round loop under the line
-U+1824 | ᠤ | letter | bottom/middle middle/right | normal | no | 1 | an opening stroke that hooks at the top and comes down, then a round loop under the line
+U+1824 | ᠤ | letter | bottom/middle right | normal | no | 1 | an opening stroke that hooks at the top and comes down, then a round loop under the line
 U+1825 | ᠥ | letter | bottom/middle middle | normal | no | 1 | an opening stroke that hooks at the top and comes down, then a round loop under the line, then a small curl down at the end
-U+1826 | ᠦ | letter | bottom/middle middle | normal | yes/no | 1 | an opening stroke that hooks at the top and comes down, then a round loop under the line, then a small curl down at the end
+U+1826 | ᠦ | letter | bottom/middle middle | normal | no | 1 | an opening stroke that hooks at the top and comes down, then a round loop under the line, then a small curl down at the end
 U+1827 | ᠧ | letter | none | normal | yes | 1 | an opening stroke that hooks at the top and comes down, then a long slanting stroke with an upturned foot, then a small curl down at the end
 U+1828 | ᠨ | letter | none | normal | yes | 2 | an opening stroke that hooks at the top and comes down, then a short slanting dot
 U+1829 | ᠩ | letter | none | normal | no | 1 | a short tooth, then an arch open below
@@ -75,12 +75,12 @@ U+1846 | ᡆ | letter | bottom/middle right | normal | no | 1 | an opening strok
 U+1847 | ᡇ | letter | bottom/middle middle/right | normal | yes | 1 | an opening stroke that hooks at the top and comes down, then a loop under the line with a tall arch over it, then a short slanting stroke below
 U+1848 | ᡈ | letter | bottom/middle right | normal | no | 1 | an opening stroke that hooks at the top and comes down, then a box under the line, then a short slanting stroke above
 U+1849 | ᡉ | letter | bottom/middle middle/right | normal | no | 1 | an opening stroke that hooks at the top and comes down, then a loop under the line with a tall arch over it
-U+184A | ᡊ | letter | none | normal | yes | 2 | a short tooth, then an arch open below
+U+184A | ᡊ | letter | none | normal | no | 1 | a short tooth, then an arch open below
 U+184B | ᡋ | letter | bottom/middle left/middle | normal | no | 1 | a loop under the line with a tall arch over it
 U+184C | ᡌ | letter | bottom/middle left | normal | no | 1 | an upright with a foot and an arch
 U+184D | ᡍ | letter | none | normal | yes | 3 | an opening stroke that hooks at the top and comes down, then a short tooth, then a short slanting dot, twice
 U+184E | ᡎ | letter | under middle | normal | yes | 2 | an opening stroke that hooks at the top and comes down, then a short tooth, then a small ring
-U+184F | ᡏ | letter | none | normal | no | 1 | an opening stroke that hooks at the top and comes down, then a flag to the right on top
+U+184F | ᡏ | letter | none | normal/tall | no | 1 | an opening stroke that hooks at the top and comes down, then a flag to the right on top
 U+1850 | ᡐ | letter | middle/top left/middle | normal | no | 1 | a pointed drop above the line
 U+1851 | ᡑ | letter | bottom/middle left/middle | normal | yes | 1 | a slanting box under the line
 U+1852 | ᡒ | letter | bottom/under left/middle | normal | yes | 1 | a stem that sweeps to a small ring
@@ -94,20 +94,20 @@ U+1859 | ᡙ | letter | none | normal | yes | 1 | an opening stroke that hooks a
 U+185A | ᡚ | letter | bottom/middle left/middle | normal | yes | 1 | a large loop and an arch that crosses the line to a foot
 U+185B | ᡛ | letter | middle/top left/middle | normal | yes | 1 | a small box on the line over a long hook
 U+185C | ᡜ | letter | none | normal | yes | 1 | a stem with two bars to the left
-U+185D | ᡝ | letter | none | normal | no | 1 | an opening stroke that hooks at the top and comes down, then a tail that swings down
-U+185E | ᡞ | letter | none | normal | yes/no | 1 | an opening stroke that hooks at the top and comes down, then a tall arch open below
+U+185D | ᡝ | letter | none | normal | yes | 1 | an opening stroke that hooks at the top and comes down, then a tail that swings down
+U+185E | ᡞ | letter | none | normal | no | 1 | an opening stroke that hooks at the top and comes down, then a tall arch open below
 U+185F | ᡟ | letter | none | normal | no | 1 | a short tooth, then a small V on top
 U+1860 | ᡠ | letter | bottom/middle right | normal | no | 2 | an opening stroke that hooks at the top and comes down, then a round loop under the line, then a short slanting dot
-U+1861 | ᡡ | letter | bottom/middle left | normal | yes/no | 1 | an opening stroke that hooks at the top and comes down, then a round loop under the line, then a small curl down at the end
-U+1862 | ᡢ | letter | none | normal | yes | 2 | a short tooth, then an arch open below
+U+1861 | ᡡ | letter | bottom/middle middle | normal | no | 1 | an opening stroke that hooks at the top and comes down, then a round loop under the line, then a small curl down at the end
+U+1862 | ᡢ | letter | none | normal | no | 1 | a short tooth, then an arch open below
 U+1863 | ᡣ | letter | none | normal | no | 1 | a tall arch on two legs
 U+1864 | ᡤ | letter | none | normal | no | 2 | a tall arch on two legs, then a short slanting dot
 U+1865 | ᡥ | letter | top right | normal | no | 2 | a tall arch on two legs, then a small ring
 U+1866 | ᡦ | letter | bottom/middle left/middle | normal | no | 1 | a loop with a double arch over it
 U+1867 | ᡧ | letter | none | normal | no | 2 | a sharp peak, then a slanting dash
-U+1868 | ᡨ | letter | middle/top left/middle | normal | no | 1 | a loop on the line and a stem below
+U+1868 | ᡨ | letter | top left/middle | normal | no | 1 | a loop on the line and a stem below
 U+1869 | ᡩ | letter | top left/middle | normal | no | 2 | a loop on the line and a stem below, then a short slanting dot
-U+186A | ᡪ | letter | none | normal | no | 1 | a long slanting stroke
+U+186A | ᡪ | letter | none | normal | yes/no | 1 | a long slanting stroke
 U+186B | ᡫ | letter | none | normal | yes/no | 1 | a tall stem through the line with an upturned foot
 U+186C | ᡬ | letter | none | tall | no | 2 | a tall arch with a leg inside, then a short slanting dot
 U+186D | ᡭ | letter | over middle | tall | no | 2 | a tall arch with a leg inside, then a small ring
@@ -117,10 +117,10 @@ U+1870 | ᡰ | letter | none | normal | no | 1 | an upright through the line
 U+1871 | ᡱ | letter | top middle | normal | no | 2 | a short stem with a bar to the left, then a small ring
 U+1872 | ᡲ | letter | top left/middle | normal | yes/no | 2 | a long slanting stroke, then a small ring
 U+1873 | ᡳ | letter | none | normal | no | 1 | an opening stroke that hooks at the top and comes down, then a tall arch open below
-U+1874 | ᡴ | letter | none | tall | yes | 3 | a tall arch on two legs
+U+1874 | ᡴ | letter | none | normal | no | 1 | a tall arch on two legs
 U+1875 | ᡵ | letter | none | normal | yes/no | 1 | a slanting stroke with two feet
 U+1876 | ᡶ | letter | none | normal | yes/no | 1 | a tall stem through the line with an upturned foot
-U+1877 | ᡷ | letter | top left/middle | normal | no | 2 | a long slanting stroke, then a small ring
+U+1877 | ᡷ | letter | top left/middle | normal | yes/no | 2 | a long slanting stroke, then a small ring
 U+1878 | ᡸ | letter | none | normal | no | 3 | a short stem with a bar to the left, then a short slanting dot, twice
 U+1880 | ᢀ | letter | middle/top left/middle | normal | no | 2 | a ring with a large bow to its right
 U+1881 | ᢁ | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | two rings side by side
@@ -169,8 +169,8 @@ U+11660 | 𑙠 | letter | none | normal | yes | 2 | the opening hook with one bo
 U+11661 | 𑙡 | letter | none | normal | no | 1 | the opening hook lying down
 U+11662 | 𑙢 | letter | none | normal | yes | 2 | two opening hooks, one on the other, with two bows
 U+11663 | 𑙣 | letter | none | normal | yes | 2 | three opening hooks, one on the other, with three bows
-U+11664 | 𑙤 | letter | none | normal | yes | 3 | the opening hook with two bows, over two curls and a tick
-U+11665 | 𑙥 | letter | none | normal | no | 2 | the lying hook with a bow, over three rows of curls
+U+11664 | 𑙤 | letter | none | normal | yes | 3 | the opening hook with two bows
+U+11665 | 𑙥 | letter | none | normal | no | 2 | the lying hook with a bow
 U+11666 | 𑙦 | letter | none | normal | no | 3 | the lying hook with two bows
 U+11667 | 𑙧 | letter | none | normal | yes | 1 | the opening hook upside down
 U+11668 | 𑙨 | letter | none | normal | yes | 3 | the opening hook upside down with two bows

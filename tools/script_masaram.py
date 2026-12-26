@@ -42,7 +42,7 @@ FORMS, NOTES = table("""
 11D23 / G M .22 .66 C .12 .66 .06 .72 .06 .81 C .06 .89 .12 .95 .22 .95 C .32 .95 .38 .88 .38 .77 C .38 .59 .28 .48 .28 .32 C .28 .13 .38 .05 .58 .05 C .77 .05 .85 .15 .85 .30 L .85 .50 L 1.36 .50 M .22 .66 C .31 .66 .37 .70 .38 .79 / a ring that runs down into a bowl, whose right side turns into a bar
 11D24 / G M .36 .00 L .36 .88 C .36 .98 .29 1.02 .20 1.02 C .11 1.02 .06 .97 .06 .88 C .06 .79 .12 .74 .23 .74 L .65 .74 M .36 .50 L 1.02 .50 / a stem that ends at the top in a small loop with a bar to the right, and a longer bar below it
 11D25 / G M .54 .05 C .25 .16 .06 .35 .06 .61 C .06 .84 .18 .95 .38 .95 C .58 .95 .68 .84 .68 .65 L .68 .50 L 1.18 .50 / a big hook like Latin C that leans back, whose right end turns into a bar
-11D26 / G M .35 .95 C .15 .95 .06 .76 .06 .50 C .06 .24 .15 .05 .35 .05 M .50 .95 C .69 .95 .78 .76 .78 .50 C .78 .24 .69 .05 .50 .05 M .78 .50 L 1.29 .50 D .42 .50 1.1 / two halves of a ring with a dot between them, and a bar to the right
+11D26 / G M .35 .95 C .15 .95 .06 .76 .06 .50 C .06 .24 .15 .05 .35 .05 b 0+1 e 0+1 M .50 .95 C .69 .95 .78 .76 .78 .50 C .78 .24 .69 .05 .50 .05 M .78 .50 L 1.29 .50 D .42 .50 1.1 / two halves of a ring with a dot between them, and a bar to the right
 11D27 / G M .07 .00 L .07 .64 C .07 .85 .17 .95 .36 .95 C .55 .95 .66 .85 .66 .64 L .66 .00 M .66 .50 L 1.20 .50 / an arch with a bar to the right
 11D28 / G O .33 .73 .25 .22 O .33 .28 .28 .23 M .57 .67 C .62 .71 .66 .72 .71 .72 C .86 .72 .92 .62 .92 .49 C .92 .35 .86 .27 .71 .27 L .61 .27 M .92 .50 L 1.42 .50 / like the digit 8 with a third bowl at its right, and a bar to the right
 11D29 / G M .07 1.00 L .44 .04 L .78 1.00 M .62 .50 L 1.21 .50 / like Latin V with a bar to the right
@@ -62,8 +62,8 @@ FORMS, NOTES = table("""
 11D36 / G T .44 M .36 .50 L 1.15 .50 M .66 .50 L .66 .25 C .66 .12 .71 .07 .80 .07 C .89 .07 .94 .12 .94 .25 L .94 .50 / the vowel sign vocalic r: a deep cup that hangs from the bar of the letter
 11D3A / G T .44 M .37 .50 L .88 .50 M .65 1.00 L .65 .50 / the vowel sign e: a stem on the bar of the letter
 11D3C / G T .44 M .37 .50 L 1.12 .50 M .64 1.00 L .64 .50 M .90 1.00 L .90 .50 / the vowel sign ai: two stems on the bar of the letter
-11D3D / G T .44 M .38 .50 L .86 .50 M .38 .74 L .86 .74 M .62 1.08 L .62 .74 / the vowel sign o: a second bar over the bar of the letter, with a short stem on it
-11D3F / G T .44 M .39 .50 L 1.06 .50 M .39 .74 L 1.06 .74 M .62 1.08 L .62 .74 M .86 1.08 L .86 .74 / the vowel sign au: a second bar over the bar of the letter, with two short stems on it
+11D3D / G T .44 M .38 .50 L .86 .50 M .38 .74 L .86 .74 M .62 1.05 L .62 .74 / the vowel sign o: a second bar over the bar of the letter, with a short stem on it
+11D3F / G T .44 M .39 .50 L 1.06 .50 M .39 .74 L 1.06 .74 M .62 1.05 L .62 .74 M .86 1.05 L .86 .74 / the vowel sign au: a second bar over the bar of the letter, with two short stems on it
 11D40 / G D .97 .78 1.1 / the nasal sign: a dot after the letter, at the top
 11D41 / G D .64 .78 1.1 D .94 .78 1.1 / the sign for a final h: two dots side by side after the letter, at the top
 11D43 / G M .55 .92 C .55 .79 .62 .74 .72 .74 C .85 .74 .91 .80 .91 .92 / the sign candra: a small cup after the letter, at the top
@@ -113,7 +113,7 @@ halves(globals(), 0x11D45, """
 11D23 / G M .22 .66 C .12 .66 .06 .72 .06 .81 C .06 .89 .12 .95 .22 .95 C .32 .95 .38 .88 .38 .77 C .38 .59 .28 .48 .28 .32 C .28 .13 .38 .05 .58 .05 C .77 .05 .85 .15 .85 .30 L .85 .50 M .22 .66 C .31 .66 .37 .70 .38 .79 / without its bar to the right
 11D24 / G M .36 .00 L .36 .88 C .36 .98 .29 1.02 .20 1.02 C .11 1.02 .06 .97 .06 .88 C .06 .79 .12 .74 .23 .74 L .65 .74 / without its bar to the right
 11D25 / G M .54 .05 C .25 .16 .06 .35 .06 .61 C .06 .84 .18 .95 .38 .95 C .58 .95 .68 .84 .68 .65 L .68 .50 / without its bar to the right
-11D26 / G M .35 .95 C .15 .95 .06 .76 .06 .50 C .06 .24 .15 .05 .35 .05 M .50 .95 C .69 .95 .78 .76 .78 .50 C .78 .24 .69 .05 .50 .05 D .42 .50 1.1 / without its bar to the right
+11D26 / G M .35 .95 C .15 .95 .06 .76 .06 .50 C .06 .24 .15 .05 .35 .05 b 0+1 e 0+1 M .50 .95 C .69 .95 .78 .76 .78 .50 C .78 .24 .69 .05 .50 .05 D .42 .50 1.1 / without its bar to the right
 11D27 / G M .07 .00 L .07 .64 C .07 .85 .17 .95 .36 .95 C .55 .95 .66 .85 .66 .64 L .66 .00 / without its bar to the right
 11D28 / G O .33 .73 .25 .22 O .33 .28 .28 .23 M .57 .67 C .62 .71 .66 .72 .71 .72 C .86 .72 .92 .62 .92 .49 C .92 .35 .86 .27 .71 .27 L .61 .27 / without its bar to the right
 11D29 / G M .07 1.00 L .44 .04 L .78 1.00 / without its bar to the right

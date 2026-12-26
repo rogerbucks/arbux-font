@@ -11,8 +11,9 @@ A sign stands in a box 100 high. x runs to the right from 0, y runs DOWN from 0 
     B x y x y           a rectangle, from corner to corner
     Q x y rx [ry]       a solid ellipse     H x y x y b   a solid half-moon: straight from point to point, its belly b deep to the left of that way
     q and f             the same as Q and F, but taken away from what is under them; what reaches outside stays black
-    w x y x y           a wedge: its head at the first point, its tail at the second     k x y dx dy     a hook wedge: its point, and how far its two arms reach
+    w x y x y           a wedge: its head at the first point, its tail at the second; t: a short one pressed in deep, with a wide head     k x y dx dy     a hook wedge: its point, and how far its two arms reach
                         to the right and up and down (18 24 if left out)
+    E I X V   G 6       only in the solid pictures of more_drawn.py: see there
     W .8                at the start: every stroke of this sign at .8 of its width. In a piece it counts for the whole sign too; of several pieces the thinnest one counts
 :name = drawing         a piece, used as <name>, <name dx dy>, <name dx dy sx sy> or <name dx dy sx sy turn>: scaled, then turned clockwise by degrees, both round
                         0 0, then moved. A minus scale mirrors. A CODE is a piece too: <12000 30 0 .5 .5>. Strokes keep their width whatever the scale.
@@ -83,8 +84,10 @@ def parts(text, pieces, depth=0):
             a, b, d, e, g = v; m = math.hypot(d - a, e - b); out.append(("Q", [(a, b), ((a + d) / 2 + (e - b) / m * 2 * g, (b + e) / 2 - (d - a) / m * 2 * g), (d, e)], False))
         elif c == "f": out.append(("F", two(v), True))
         elif c == "B": out += [("M", [(v[0], v[1])], None), ("L", [(v[2], v[1])], None), ("L", [(v[2], v[3])], None), ("L", [(v[0], v[3])], None), ("Z", [], None)]
-        elif c == "w": assert len(v) == 4, f"w needs 4 numbers: {text}"; out.append(("w", two(v), None))
+        elif c in "wt": assert len(v) == 4, f"{c} needs 4 numbers: {text}"; out.append((c, two(v), None))
         elif c == "k": a, b = v[2:4] if len(v) > 2 else (18, 24); out.append(("k", [(v[0], v[1]), (v[0] + a, v[1] - b), (v[0] + a, v[1] + b)], None))
+        elif c in "EIXV": out.append((c, [], None))
+        elif c == "G": out.append(("G", [], v[0]))
         elif c not in "LlCSshv": raise ValueError(f"{c} in {text}")
         if c in "LlCSshv" and v:
             assert cur, f"{c} without M in {text}"
@@ -143,33 +146,43 @@ def strokes(P, prims, high=1.0, width=(1.0, 1.0), wide=1.0, drop=0):
         elif c == "F": out.append(Fill(pts, hole=bool(e)))
         elif c == "Q":
             g = Fill(pts[:2], hole=e); g.p = skia.Path(); g.p.moveTo(*pts[0]); [g.p.quadTo(*pts[j], *pts[j + 1]) for j in range(1, len(pts) - 1, 2)]; g.p.close(); out.append(g)
-        elif c == "w":
-            (x, y), (x1, y1) = pts; d = math.hypot(x1 - x, y1 - y) or 1; ux, uy = (x1 - x) / d, (y1 - y) / d; a = 1.15 * w + 14; b = min(1.5 * w + 18, d * .8)      # half the head's width, and its length
+        elif c in "wt":
+            (x, y), (x1, y1) = pts; d = math.hypot(x1 - x, y1 - y) or 1; ux, uy = (x1 - x) / d, (y1 - y) / d; a = max(.8 * w, min(.11 * d + .4 * w, 105)); b = min(max(1.5 * w, .7 * d), .85 * d)      # half the head's width, and its length: a long wedge was pressed in deeper, so it has a larger head
+            if c == "t": a, b = min(.3 * d, 130), .9 * d
             out.append(Fill([(x - uy * a, y + ux * a), (x + ux * b, y + uy * b), (x + uy * a, y - ux * a)])); s = new(S(x + ux * b * .3, y + uy * b * .3)); s.L(x1, y1); s.wf *= .8
         elif c == "k":
             (x, y), *arms = pts; n = []
             for x1, y1 in arms:
-                d = math.hypot(x1 - x, y1 - y) or 1; k = min(2.6 * w, .75 * d) / d; n.append((x + (x1 - x) * k, y + (y1 - y) * k))
+                d = math.hypot(x1 - x, y1 - y) or 1; k = min(max(2 * w, .6 * d), .8 * d) / d; n.append((x + (x1 - x) * k, y + (y1 - y) * k))
             out.append(Fill([(x, y), n[0], n[1]])); s = new(S(*arms[0])); s.L(x, y); s.L(*arms[1]); s.wf *= .85
     return out
 
 
-def _down(s, d): s.p.offset(0, -d); return s
+def _down(s, d):
+    if isinstance(s, Dot):
+        s.y -= d
+    else:
+        s.p.offset(0, -d)
+    return s
 
 
-def sign_script(module, script, high=1.0, width=(1.0, 1.0), wide=1.0, side=0.8, sides=None, under=(), over=(), drop=0):
+def sign_script(module, script, high=1.0, width=(1.0, 1.0), wide=1.0, side=0.8, sides=None, under=(), over=(), top=(), left=(), right=(), drop=0):
     """Everything build_script.py needs, from the lines in tools/signs/. side: the space beside each sign, against a letter's. sides: {code: its own}.
     under: the codes that sit below the sign before them, drawn around x = 0 with y = 0 at the top.
-    over: the codes laid over the sign before them, drawn around x = 0, y = 50, which meets the middle of that sign."""
+    over: the codes laid over the sign before them, drawn around x = 0, y = 50, which meets the middle of that sign.
+    top, left, right: the codes above and beside the sign before them. Above: drawn around x = 0 with y = 100 at the foot. Beside: x = 0 is the side of that
+    sign and y = 50 its middle."""
     signs, _ = load_once(script); down = lambda P: -.04 * P.cap * high
     def seats(name, P, st, given):                          # below the middle of the sign, from its lowest point; and the middle itself
         import varstroke as vs
-        x0, y0, x1, y1 = vs.bounds(vs.slim_contours(st, P.W)); return {"bot": ((x0 + x1) / 2, y0 + down(P)), "mid": ((x0 + x1) / 2, (y0 + y1) / 2)}
-    draw = lambda P, u: strokes(P, _opened(script, u), high, width, wide, drop); marks = {*under, *over}
+        x0, y0, x1, y1 = vs.bounds(vs.slim_contours(st, P.W)); x, y, gap = (x0 + x1) / 2, (y0 + y1) / 2, down(P)
+        return {"bot": (x, y0 + gap), "mid": (x, y), "top": (x, y1 - gap), "left": (x0 + gap, y), "right": (x1 - gap, y)}
+    draw = lambda P, u: strokes(P, _opened(script, u), high, width, wide, drop); marks = {*under, *over, *top, *left, *right}
     module.update(
         LETTERS={f"uni{u:04X}": (u, lambda P, u=u: (draw(P, u), {})) for u in sorted(signs) if u not in marks},
         MARKS={f"uni{u:04X}": (u, "bot", lambda P, u=u: [_down(t, P.cap * high * (1 - drop / 100)) for t in draw(P, u)]) for u in under}
-        | {f"uni{u:04X}": (u, "mid", lambda P, u=u: [_down(t, P.cap * high * (.5 - drop / 100)) for t in draw(P, u)]) for u in over},
+        | {f"uni{u:04X}": (u, k, lambda P, u=u: [_down(t, P.cap * high * (.5 - drop / 100)) for t in draw(P, u)]) for k, us in (("mid", over), ("left", left), ("right", right)) for u in us}
+        | {f"uni{u:04X}": (u, "top", lambda P, u=u: [_down(t, -P.cap * high * drop / 100) for t in draw(P, u)]) for u in top},
         COMPOSED={}, SIDES={f"uni{u:04X}": (sides or {}).get(u, side) for u in signs if u not in marks}, KERNED=[], height=lambda P: P.cap * high, anchors=seats if marks else lambda *a: {},
         zone=lambda name, P: None, WORDS={u: w for u, (_, w) in sorted(signs.items())}, FORMS=dict.fromkeys(sorted(signs)))
     return module["FORMS"]

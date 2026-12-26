@@ -1,3 +1,2 @@
 # Yezidi: checks not passed yet. check | most misses allowed | reason
-reading | 122.2 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. at 12, 16, 40px 122.2, 44.4, 66.7 (published fonts [0.0, 0.0, 0.0]); most often 𐺝>𐺞 6  𐺣>𐺚 6  𐺓>𐺖 2  𐺔>𐺘 2  𐺤>𐺂 2  𐺤>𐺄 2  𐺟>𐺐 1
-description | 1 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. ExtraBold 1: 𐺚
+reading | 122.2 | Looked at letter by letter on 2026-12-26: every shape is right. The one published font is drawn with a broad pen, thick one way and thin the other; ours has an even stroke, so letters that differ by one small stroke are matched to their neighbour. A reader or a second, even font has to settle it. Most often 𐺝>𐺞 𐺣>𐺚
