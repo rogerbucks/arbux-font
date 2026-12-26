@@ -1,0 +1,4 @@
+# Bassa Vah: checks not passed yet. check | most misses allowed | reason
+text | 11 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. mark touches letter: 𖫫𖫱 𖫭𖫴 𖫫𖫴 𖫨𖫴 𖫠𖫨𖫴𖫡
+description | 1 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. ExtraBold 1: 𖫕
+zoom | 1 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. 𖫱

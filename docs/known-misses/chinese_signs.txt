@@ -1,0 +1,5 @@
+# Chinese signs: checks not passed yet. check | most misses allowed | reason
+reading | 468.6 | Listed 2026-12-26, when these checks began; more in docs/overseas/japanese-chinese.md. at 12, 16, 40px 468.6, 403.1, 387.4 (published fonts [47.6, 47.6, 47.6]); most often ㆓>㆘ 3  ㆔>㆘ 3  ㆜>㆘ 3  ㆝>㆘ 3  ㉟>㊱ 3  ㊃>㊑ 3  ㊓>㊒ 3  ㊗>㊒ 3
+zoom | 559 | Listed 2026-12-26, when these checks began; more in docs/overseas/japanese-chinese.md. ⺁ ⺂ ⺅ ⺈ ⺑ ⺔ ⺠ ⺤ ⺥ ⺧ ⺨ ⺪ and more
+shape | 182 | Listed 2026-12-26, when these checks began; more in docs/overseas/japanese-chinese.md. ㆒ ㆓ ㆔ ㆕ ㆖ ㆗ ㆙ ㆚ ㆛ ㆜ ㆝ ㆞ and more (published fonts: [0])
+description | 3197 | Listed 2026-12-26, when these checks began; more in docs/overseas/japanese-chinese.md. Light 583: ⺐ ⺛ ⺜ ⺢ ⺥ ⺪ ⺭ ⺱ ⺳ ⺴ ⺵ ⺶ and more; Regular 721: ⺐ ⺗ ⺛ ⺜ ⺢ ⺤ ⺥ ⺪ ⺭ ⺯ ⺱ ⺳ and more; Regular tiny text 721: ⺐ ⺗ ⺛ ⺜ ⺢ ⺤ ⺥ ⺪ ⺭ ⺯ ⺱ ⺳ and more; ExtraBold 1172: ⺏ ⺐ ⺖ ⺗ ⺛ ⺜ ⺟ ⺡ ⺢ ⺤ ⺥ ⺦ and more

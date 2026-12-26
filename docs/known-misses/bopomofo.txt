@@ -1,0 +1,3 @@
+# Bopomofo: checks not passed yet. check | most misses allowed | reason
+shape | 4 | Listed 2026-12-26, when these checks began; more in docs/overseas/japanese-chinese.md. ㄛ ㄪ ㄫ ㄬ (published fonts: [6, 2, 2])
+description | 20 | Listed 2026-12-26, when these checks began; more in docs/overseas/japanese-chinese.md. Light 2: ㄘ ㄯ; Regular 3: ㄬ ㄯ ㆮ; Regular tiny text 6: ㄬ ㄯ ㆮ ㆱ ㆵ; ExtraBold 9: ㄆ ㄬ ㄮ ㄯ ㆥ ㆮ ㆱ ㆵ

@@ -1,0 +1,2 @@
+# Todhri: checks not passed yet. check | most misses allowed | reason
+description | 6 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. ExtraBold 6: 𐗋 𐗎 𐗏 𐗩 𐗬 𐗲

@@ -1,0 +1,3 @@
+# Batak: checks not passed yet. check | most misses allowed | reason
+shape | 2 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. ᯊ ᯼ (published fonts: [0, 1])
+description | 6 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. Light 2: ᯼ ᯽; Regular 2: ᯼ ᯽; Regular tiny text 1: ᯽; ExtraBold 1: ᯽

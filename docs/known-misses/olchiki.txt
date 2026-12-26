@@ -1,0 +1,2 @@
+# Ol Chiki: checks not passed yet. check | most misses allowed | reason
+description | 12 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. Light 2: ᱱ ᱲ; Regular 1: ᱚ; ExtraBold 9: ᱗ ᱚ ᱝ ᱟ ᱫ ᱭ ᱷ

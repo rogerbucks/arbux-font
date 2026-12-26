@@ -1,0 +1,2 @@
+# Mayan Numerals: checks not passed yet. check | most misses allowed | reason
+signs | 3 | Listed 2026-12-26, when these checks began; more in docs/overseas/ancient-signs.md. 17 of 20 nearest to their own published sign (85.0%), 20 in the first five; median likeness 0.96 LOOK

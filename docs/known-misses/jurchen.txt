@@ -1,0 +1,2 @@
+# Jurchen: checks not passed yet. check | most misses allowed | reason
+signs | 659 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-asia.md. 55 of 714 nearest to their own published sign (7.7%), 146 in the first five; median likeness 0.56 LOOK

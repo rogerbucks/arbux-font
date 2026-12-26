@@ -1,0 +1,4 @@
+# Chinese 2: checks not passed yet. check | most misses allowed | reason
+shape | 153 | Listed 2026-12-26, when these checks began; more in docs/overseas/japanese-chinese.md. 僭>僣 冑>胄 冩>寫 厮>廝 啷>唧 嗇>啬 嗉>嗦 嘤>嚶 壢>瀝 媵>賸 媼>媪 寶>寳 and more (published fonts: 44 of 5260, 53 of 5260, 119 of 5260)
+description | 30116 | Listed 2026-12-26, when these checks began; more in docs/overseas/japanese-chinese.md. Light 5320: 丕 丱 丼 乕 亂 亅 亊 亟 亵 仡 仭 伛 and more; Regular 7155: 丕 丱 丼 乕 亂 亅 亊 亟 亵 仞 仡 仭 and more; Regular tiny text 7155: 丕 丱 丼 乕 亂 亅 亊 亟 亵 仞 仡 仭 and more; ExtraBold 10486: 丕 丬 丱 丼 乕 亂 亅 亊 亟 亳 亵 亶 and more
+zoom | 3498 | Listed 2026-12-26, when these checks began; more in docs/overseas/japanese-chinese.md. 丐 丗 丟 丱 丼 乇 亂 亟 亳 亵 亻 仂 and more

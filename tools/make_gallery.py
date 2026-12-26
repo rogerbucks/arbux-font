@@ -48,6 +48,7 @@ WHERE = {
 }
 ELSEWHERE = "Not sorted yet"
 CLOSER = {"burmese": "South-east Asia", "khmer": "South-east Asia", "tibetan": "East Asia"}      # their modules only say "Asia"
+SEAT = {"signwriting": "\U0001D9FF", "duployan": "\U0001BC03"}      # the sign that carries the marks: a head for the parts of a face, a level line for the mark that crosses it
 DOWN = {"mongolian", "phagspa"}      # written from top to bottom, in lines from left to right
 PLACE = {s: (r, *v) for r, d in WHERE.items() for s, v in d.items()}
 
@@ -85,7 +86,7 @@ def results():
 
 def checks(script, r):
     """The checks as [name, state, words]. The state is ok, look (passed with a remark, or not passed) or wait."""
-    said = " ".join([r["reading"], *r["notes"]]); no = lambda n: re.search(rf"Check {n}\b(?! finds the right)", said)
+    said = re.sub(r"Checks (\d) and (\d)\b([^.:]*not passed)", r"Check \1\3. Check \2\3", " ".join([r["reading"], *r["notes"]])); no = lambda n: re.search(rf"Check {n}\b(?! finds the right)", said)
     look = lambda bad, good, words: ["look", words] if bad else ["ok", good]
     fail2 = "not passed" in r["reading"]; care = "read this with care" in r["reading"]
     fail = lambda n: re.search(rf"Check {n}\b[^.]*not passed", said)
@@ -145,7 +146,7 @@ def data(script, path, r):
     parts = {p[0]: p for p in reader.SCRIPTS.get(script, dict(parts=[]))["parts"]}
     texts = PASSAGES.get(script); real = bool(texts)
     lang = reader.SCRIPTS[script]["lang"] if script in reader.SCRIPTS else reader.SMALL.get(script, "und")
-    letters = c["letters"]; base = "\u25cc" if 0x25CC in cmap else c.get("ref") or letters[1]
+    letters = c["letters"]; base = SEAT[script] if script in SEAT else "\u25cc" if 0x25CC in cmap else c.get("ref") or letters[1]
     return main, dict(lang=lang, dir="rtl" if script in bs.RTL else "ltr", base=base, real=real, texts=texts or [["Sample letters", lang, c["pointed"]]],
                       blocks=sorted(([b, g] for b, g in groups.items()), key=lambda b: -len(b[1])), marks=[u for u in shown if unicodedata.category(chr(u))[0] == "M"],
                       more=[[p[1], p[4]] for k, p in parts.items() if k not in SAID], alike=[p[4] for k, p in parts.items() if k == "alike"],

@@ -178,7 +178,10 @@ def config(script):
         return SCRIPTS[script]
     import importlib
     c = dict(importlib.import_module(f"script_{script}").QA)
-    c["trusted"] = [NPM + f[4:] + ".ttf" if f.startswith("npm/") else FREE + f for f in c["trusted"]]
+    every = [NPM + f[4:] + ".ttf" if f.startswith("npm/") else FREE + f for f in c["trusted"]]; here = [f for f in every if os.path.exists(f)]
+    c["every_trusted"] = every; c["trusted"] = here or every         # compare with the fonts that could be fetched; with none, the check stops
+    if here and here != every:
+        print("not compared with, because the font is not here:", ", ".join(os.path.basename(f) for f in every if f not in here), file=sys.stderr)
     return c
 
 
@@ -431,7 +434,7 @@ def compare(L, mine, others, rivals=None, holes=False, near=1.0, same=()):
             why.append(f"parts/holes {t}, trusted {dict(votes)}")
         d = {m: np.median(v) for m in (rivals(l) if rivals else L) if (v := [apart(fa[p[m]], f[m].ravel()[at]) for p, f in zip(spots, F) if m in p and len(p[m])])}
         best = min(d, key=d.get)
-        if best != l and d[best] < d[l] * near and frozenset((l, best)) not in same:
+        if l in d and best != l and d[best] < d[l] * near and frozenset((l, best)) not in same:
             why.append(f"closest to {best} ({d[best]:.2f}), itself {d[l]:.2f}")
         if why:
             out[l] = "; ".join(why)

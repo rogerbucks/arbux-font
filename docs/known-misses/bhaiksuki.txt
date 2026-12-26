@@ -1,0 +1,3 @@
+# Bhaiksuki: checks not passed yet. check | most misses allowed | reason
+description | 11 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-asia.md. Regular 1: 𑱬; Regular tiny text 1: 𑱬; ExtraBold 9: 𑰃 𑰈 𑰋 𑰶 𑱢 𑱣 𑱥 𑱦 𑱫
+zoom | 20 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-asia.md. 

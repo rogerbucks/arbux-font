@@ -1,0 +1,2 @@
+# Ol Onal: checks not passed yet. check | most misses allowed | reason
+description | 24 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. Light 1: 𞗶; Regular 3: 𞗙 𞗫 𞗶; Regular tiny text 6: 𞗙 𞗨 𞗩 𞗪 𞗫 𞗶; ExtraBold 14: 𞗒 𞗓 𞗙 𞗜 𞗞 𞗢 𞗣 𞗨 𞗩 𞗪 𞗫 𞗭 and more
