@@ -426,4 +426,4 @@
 13A32 / W .8 M 3 78 C 28 64 56 64 81 78 M 10 95 C 32 85 52 85 74 95 M 8 64 L 19 97 M 21.6 59 L 28.2 97 M 35.2 56 L 37.4 97 M 48.8 56 L 46.6 97 M 62.4 59 L 55.8 97 M 76 64 L 65 97 / a windpipe drawn as a fan of ribs with two curved bands
 13A33 / M 17 26 C 1 36 -1 53 13 62 C -1 71 1 88 17 97 M 33 26 C 49 36 51 53 37 62 C 51 71 49 88 33 97 / two wavy brackets facing each other like a 3 and its mirror
 13A34 / W .9 M 3 60 L 10.2 68 L 17.4 60 L 24.6 68 L 31.8 60 L 39 68 L 46.2 60 L 53.4 68 L 60.6 60 L 67.8 68 L 75 60 M 3 97 L 10.2 89 L 17.4 97 L 24.6 89 L 31.8 97 L 39 89 L 46.2 97 L 53.4 89 L 60.6 97 L 67.8 89 L 75 97 M 3 60 L 3 97 M 75 60 L 75 97 / a windpipe as a box with toothed edges above and below
-13A35 / W .75 O 50 50 47 47 <p_head_bald 53 32 .7 .7> <p_body_sit 21 10.3 .7 .7> M 54 40 L 38 45 L 42 31 M 65 40 C 72 46 74 54 71 66 / a seated child with a hand to the mouth inside a ring
+13A35 / W .75 O 50 45.8 47 47 <p_head_bald 53 29.9 0.623 0.623>  <p_body_sit 21 10.3 .7 .7> M 54 36.5 L 38 41 L 42 29 M 65 36.5 C 72 41.9 74 49.8 71 62.8 / a seated child with a hand to the mouth inside a ring
