@@ -77,7 +77,7 @@ U+1143E | ◌𑐾 | above | 0 | small | no | 1 | the vowel e: a double wave abov
 U+1143F | ◌𑐿 | above | 0 | small | no | 1 | the vowel ai: a double wave above whose right end curls up and back
 U+11440 | 𑑀 | letter | none | normal | no | 1 | the vowel o: a double wave above the letter and a stem after it
 U+11441 | 𑑁 | letter | none | tall | no | 1 | the vowel au: a double wave above the letter whose end curls up, and a stem after the letter
-U+11442 | ◌𑑂 | below | 0 | small | yes | 1 | the sign that takes the vowel away: a slanting stroke below; it also joins two letters, whose joined forms are not drawn yet
+U+11442 | ◌𑑂 | below | 0 | small | yes | 1 | the sign that takes the vowel away: a slanting stroke below; before another letter it joins the two, and the second one stands small below the first
 U+11443 | ◌𑑃 | above | 0 | small | no | 2 | the nasal sign: a crescent above with a small hook on it
 U+11444 | ◌𑑄 | above | 1 | small | no | 1 | the sign for a final m: a ring above
 U+11445 | 𑑅 | letter | top middle, bottom middle | normal | no | 1 | the sign for a breath at the end: a figure eight after the letter

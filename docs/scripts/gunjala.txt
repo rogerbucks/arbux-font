@@ -62,7 +62,7 @@ U+11D93 | 𑶓 | letter | over left, bottom middle/right | tall | no | 1 | the v
 U+11D94 | 𑶔 | letter | over left, over middle, bottom right | tall | no | 1 | the vowel sign au, after the letter: the sign aa with a curl of two rings that rises from its stem above the line
 U+11D95 | ◌𑶕 | above | 0 | small | no | 1 | the nasal sign: a dot above the line
 U+11D96 | 𑶖 | letter | none | normal | no | 3 | the sign for a final h, after the letter: two dots under the line, one above the other
-U+11D97 | ◌𑶗 | below | 0 | small | yes | 1 | the sign that joins two letters, shown as a small cross below because the joined forms are not drawn yet
+U+11D97 | ◌𑶗 | below | 0 | small | yes | 1 | the sign that joins two letters: a small cross below, seen only when no letter follows it
 U+11D98 | 𑶘 | letter | none | tall | no | 2 | the holy sign om: the bowls of the letter a without the line, with a cup and a dot on its stem
 U+11DA0 | 𑶠 | letter | middle middle | normal | no | 1 | the digit 0: a tall ring
 U+11DA1 | 𑶡 | letter | bottom/middle middle | normal | no | 1 | the digit 1: a ring at the foot of a stem, like Latin d

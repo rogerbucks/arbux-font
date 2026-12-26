@@ -73,7 +73,7 @@ U+11D41 | 𑵁 | letter | none | normal | no | 2 | the sign for a final h: two d
 U+11D42 | ◌𑵂 | below | 0 | small | yes | 1 | the dot below that changes a letter for borrowed sounds
 U+11D43 | 𑵃 | letter | none | normal | no | 1 | the sign candra: a small cup after the letter, at the top
 U+11D44 | 𑵄 | letter | none | normal | no | 1 | the sign that takes the vowel away: a short slanting stroke under the bar of the letter
-U+11D45 | ◌𑵅 | below | 0 | small | yes | 1 | the sign that joins two letters, shown as a small cross below because the joined forms are not drawn yet
+U+11D45 | ◌𑵅 | below | 0 | small | yes | 1 | the sign that joins two letters: a small cross below, seen only when no letter follows it
 U+11D46 | 𑵆 | letter | middle/top middle/right | normal | no | 1 | the sign for r before a letter: a small arch that stands on the bar of the letter
 U+11D47 | 𑵇 | letter | none | normal | no | 1 | the sign for r after a letter: a stem that hangs from the bar of the letter
 U+11D50 | 𑵐 | letter | middle middle | normal | no | 1 | the digit 0: a tall ring

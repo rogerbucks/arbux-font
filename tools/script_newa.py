@@ -2,7 +2,9 @@
 
 Letters that hang from a line along the top. Drawn with tools/alphabet.py. What every character must look like: docs/scripts/newa.txt.
 """
-from alphabet import alphabet, table
+import re
+
+from alphabet import Mark, alphabet, draw, table
 
 SCRIPT = dict(tag="newa", lang="new-Newa")
 GALLERY = ("South Asia", "Newar, in the Kathmandu Valley of Nepal", "𑐣𑐾𑐰𑐵𑐮")
@@ -101,15 +103,20 @@ MARKS_ = {
     0x1143D: ("bot", "M -.14 -.08 C -.08 0 .06 0 .06 -.1 C .06 -.2 -.07 -.2 -.07 -.29 C -.07 -.36 .04 -.35 .2 -.33 M .02 -.34 C -.07 -.38 -.07 -.43 -.07 -.47 C -.07 -.57 .04 -.59 .1 -.59 C .16 -.59 .2 -.58 .25 -.57", "the long vowel li: a double curve below with a second hook at its foot"),
     0x1143E: ("top", "M -.5 .24 C -.4 .08 -.1 .08 0 .23 C .1 .08 .4 .08 .5 .24", "the vowel e: a double wave above"),
     0x1143F: ("top", "M -.5 .24 C -.4 .08 -.1 .08 0 .23 C .08 .11 .2 .11 .28 .11 C .42 .11 .5 .19 .5 .3 C .5 .42 .4 .46 .3 .46 C .18 .46 .14 .4 .04 .44 C -.06 .48 -.1 .56 -.14 .62", "the vowel ai: a double wave above whose right end curls up and back"),
-    0x11442: ("bot", "M -.2 -.03 L .2 -.4", "the sign that takes the vowel away: a slanting stroke below; it also joins two letters, whose joined forms are not drawn yet"),
+    0x11442: ("bot", "M -.2 -.03 L .2 -.4", "the sign that takes the vowel away: a slanting stroke below; before another letter it joins the two, and the second one stands small below the first"),
     0x11443: ("top", "W .85 M -.28 .24 C -.17 .06 .17 .06 .28 .24 M -.02 .62 L -.02 .54 C .08 .54 .13 .49 .13 .43 C .13 .36 .07 .33 0 .33 C -.06 .33 -.1 .35 -.13 .38", "the nasal sign: a crescent above with a small hook on it"),
     0x11444: ("top", "O 0 .18 .12 .12", "the sign for a final m: a ring above"),
     0x11446: ("bot", "D 0 -.14 1.4", "the dot below that changes the sound of a letter"),
     0x1145E: ("top", "M .17 .6 L -.09 .42 C .04 .4 .12 .36 .12 .27 C .12 .16 0 .13 -.14 .19 M .02 .16 L .16 .04", "a sign that two words run together: a small angle and hook with a tail, above"),
 }
 ABOUT = "Newa letters hang from a line that runs along the top of the whole word, and are as tall as capitals. About ten letters, the digits and the punctuation have no line. Vowel signs sit above, below, before or after the letter."
-alphabet(globals(), FORMS, words=NOTES, bold=0.68, high=0.98, depth=0.35, marks=MARKS_, pairs=lambda a, b: False, always=tuple(u for u, t in FORMS.items() if "J " in t))
-LETTERS = globals()["LETTERS"]  # alphabet() makes this
+_low = [u for u in range(0x1140E, 0x11435) if u not in (0x11413, 0x11419, 0x11424, 0x1142A, 0x1142D, 0x1142F)]      # the breathy letters keep the sign: their own second part fills the space below
+_bare = {u: re.sub(r" M \S+ \S+ L \S+ \S+ E J \S+ \S+ \S+ \S+", "", FORMS[u]) for u in _low}      # small letters lose their piece of the line
+alphabet(globals(), FORMS, words=NOTES, bold=0.68, high=0.98, depth=0.35, marks=MARKS_, pairs=lambda a, b: False, always=tuple(u for u, t in FORMS.items() if "J " in t), stack=(0x11442, _low, 0.6, _bare))
+FEATURES, LETTERS, MARKS = globals()["FEATURES"], globals()["LETTERS"], globals()["MARKS"]  # alphabet() makes these
+MARKS["uni11430.reph"] = (None, "top", lambda P: draw(Mark(P), "M .02 -.02 C -.13 .06 -.18 .14 -.18 .24 C -.18 .36 -.09 .42 .02 .42 C .11 .42 .17 .38 .22 .32", 0.8))      # ra before another letter: a hook above it
+_all = " ".join(f"uni{u:04X}" for u in range(0x1140E, 0x11435)); _first = " ".join(f"uni{u:04X}" for u in (*_low, 0x11446)) + " " + " ".join(f"uni{u:04X}.low" for u in _low)
+FEATURES = f"feature rphf {{\n sub uni11430' uni11442' [{_all}] by uni11430.reph;\n}} rphf;\n" + re.sub(r"sub (\S+) (\S+) by", rf"sub [{_first}] \1' \2' by", FEATURES)
 
 
 def _over(f, before):
@@ -125,7 +132,8 @@ METRICS = (1410, -620)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0x1140E, 0x11435)]; _words += " " + " ".join(l + m for l in _c for m in (*_m, "\U00011435", "\U00011436", "\U00011437", "\U00011440", "\U00011441", "\U00011445"))
+_words += " " + " ".join(a + "\U00011442" + _c[(i + 7) % len(_c)] for i, a in enumerate(_c))
 QA = dict(pad=48,
     code="Newa", ocr=None, letters=[c for c in _l if c not in "𑐵𑐶𑐷𑑀𑑁𑑅"], words=_words, ref="𑐎", marks=_m, joined=False,
     trusted=["npm/noto-sans-newa", "noto/NotoSansNewa-Regular.ttf"], pointed=_words, room=(-1050, 1830), hanging=True)
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𑐆𑐇𑐗𑑀𑑊", "where two strokes meet": "𑐘𑐙𑐡𑐦𑐪𑐲𑑒𑑓𑑖𑑟𑐽"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𑐆𑐇𑐗𑑀𑑊", "where two strokes meet": "𑐘𑐙𑐡𑐦𑐪𑐲𑑒𑑓𑑖𑑟𑐽", "where two strokes meet in a joined form": ["uni11412.low", "uni11415.low", "uni11418.low", "uni11426.low", "uni11432.low"]}      # looked at zoomed in (qa_zoom.py)
