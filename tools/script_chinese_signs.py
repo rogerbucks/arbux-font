@@ -172,6 +172,7 @@ def sign(u):
 
 WANT = [*HOW, *range(0x3190, 0x31A0), *range(0x3220, 0x3248), *range(0x3250, 0x3260), *range(0x327F, 0x32D0), 0x32FF, *range(0x3358, 0x3400), *range(0x1F210, 0x1F213), *range(0x1F214, 0x1F23C),
         *range(0x1F240, 0x1F249), 0x1F250, 0x1F251, *range(0x1F260, 0x1F266)]
+LETTERS, WORDS = {}, {}
 han_kit.fill(globals(), "signs")                           # radicals, strokes, compatibility characters
 for u in WANT:
     s, w = sign(u); n = 1 if s[0] in (RING, SQUARE) else len(s) if u in HOW else 0; border, inside = "; ".join(s[:n]), "; ".join(s[n:])
