@@ -1,0 +1,140 @@
+PAHAWH: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Pahawh Hmong letters are plain stems, bars and arches, many ending in a small ring, and are as tall as capitals. Tone signs stand above the vowel.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+16B00 | 𖬀 | letter | top middle/right | normal | no | 1 | like Latin V whose right arm ends in a small ring
+U+16B01 | 𖬁 | letter | bottom/middle middle | normal | no | 1 | a square ring at the foot of a stem, under a bar to the left
+U+16B02 | 𖬂 | letter | bottom right | normal | no | 1 | like Latin A without its bar, its right leg ending in a small ring
+U+16B03 | 𖬃 | letter | bottom left, bottom right | normal | no | 1 | like Latin N with a loop at its left foot and a small ring at its right foot
+U+16B04 | 𖬄 | letter | bottom middle/right | normal | no | 1 | a round arch whose right leg ends in a small ring
+U+16B05 | 𖬅 | letter | bottom/middle middle/right, bottom left | normal | no | 1 | a round arch with a small ring at its left foot and a tall loop at its right
+U+16B06 | 𖬆 | letter | none | normal | no | 1 | like Latin U whose right side runs over a bar into a stem
+U+16B07 | 𖬇 | letter | none | normal | no | 1 | like Latin n with its arch at the left
+U+16B08 | 𖬈 | letter | top left/middle | normal | no | 1 | like Latin U with a small ring at its upper left
+U+16B09 | 𖬉 | letter | bottom middle/right | normal | no | 1 | like Latin H whose right foot ends in a small ring
+U+16B0A | 𖬊 | letter | none | normal | no | 1 | like Latin H with a round arch for its bar
+U+16B0B | 𖬋 | letter | top left/middle | normal | no | 1 | like Latin U with a small ring at the top, then an arch
+U+16B0C | 𖬌 | letter | none | normal | no | 1 | like Latin U with a short bar at its left side
+U+16B0D | 𖬍 | letter | top left | normal | no | 1 | like Latin W with a small ring at its upper left
+U+16B0E | 𖬎 | letter | bottom right | normal | no | 1 | two stems under a bar, the right one ending in a small ring
+U+16B0F | 𖬏 | letter | top middle/right | normal | no | 1 | like Latin W with a small ring at its upper right
+U+16B10 | 𖬐 | letter | none | normal | no | 1 | a stem and a bar that runs down into a letter like Latin U
+U+16B11 | 𖬑 | letter | none | normal | no | 1 | like Latin W with three upright stems
+U+16B12 | 𖬒 | letter | middle left/middle | normal | no | 1 | a tall ring under a bar that ends in a stem at the right
+U+16B13 | 𖬓 | letter | top left/middle | normal | no | 1 | like Latin U with a loop at its upper right that runs into a stem
+U+16B14 | 𖬔 | letter | none | normal | no | 1 | like Latin U with a wavy foot
+U+16B15 | 𖬕 | letter | bottom left | normal | no | 1 | like Latin A without its bar, its left leg ending in a small ring
+U+16B16 | 𖬖 | letter | bottom/middle middle | normal | no | 1 | like the digit 8 with square shoulders, open at the left
+U+16B17 | 𖬗 | letter | top right | normal | no | 1 | like Latin U with a small ring at its upper right
+U+16B18 | 𖬘 | letter | none | normal | no | 1 | a stem under a bar, its foot curving up to the right
+U+16B19 | 𖬙 | letter | none | normal | no | 1 | two stems joined by a bar at the top, the left one hooked to the left
+U+16B1A | 𖬚 | letter | bottom/middle middle/right | normal | no | 2 | a stem beside a letter like the digit 8, open at the left
+U+16B1B | 𖬛 | letter | top right | normal | no | 2 | a stem beside a letter like Latin U with a small ring
+U+16B1C | 𖬜 | letter | none | normal | no | 1 | like Latin C with a bar across its upper end
+U+16B1D | 𖬝 | letter | none | normal | no | 1 | like Latin K
+U+16B1E | 𖬞 | letter | none | normal | no | 1 | a stem and a bar at the foot that runs up into an arch
+U+16B1F | 𖬟 | letter | top right | normal | no | 1 | two stems under a bar that ends in a small ring
+U+16B20 | 𖬠 | letter | none | normal | no | 1 | like Latin U whose right side has two bars like Latin F
+U+16B21 | 𖬡 | letter | bottom/middle middle | normal | no | 1 | like Latin U with a bar across it
+U+16B22 | 𖬢 | letter | none | normal | no | 1 | like Latin n
+U+16B23 | 𖬣 | letter | none | normal | no | 1 | like Latin E
+U+16B24 | 𖬤 | letter | top right | normal | no | 1 | like Latin W with a small ring at its upper right
+U+16B25 | 𖬥 | letter | none | normal | no | 1 | like the digit 4 with an open top
+U+16B26 | 𖬦 | letter | top right | normal | no | 1 | like Latin n with a small ring at its upper right
+U+16B27 | 𖬧 | letter | none | normal | no | 1 | like the digit 3 without its middle, joined by a bar to a stem
+U+16B28 | 𖬨 | letter | none | normal | no | 1 | like Latin h turned round under a square arch that is open at the left
+U+16B29 | 𖬩 | letter | bottom left, bottom right | normal | no | 1 | like Latin H with a small ring at each foot
+U+16B2A | 𖬪 | letter | none | normal | no | 1 | like Latin m on capital height
+U+16B2B | 𖬫 | letter | none | normal | no | 1 | like Latin M
+U+16B2C | 𖬬 | letter | none | normal | no | 1 | like Latin U with a bar at its upper right
+U+16B2D | 𖬭 | letter | none | normal | no | 1 | a bar over a letter like Latin U with a short right side
+U+16B2E | 𖬮 | letter | bottom/middle middle | normal | no | 1 | like Latin A with a low bar
+U+16B2F | 𖬯 | letter | middle middle | normal | no | 1 | like Latin A turned upside down
+U+16B30 | ◌𖬰 | above | 0 | small | no | 1 | a tone sign: a dot above
+U+16B31 | ◌𖬱 | above | 0 | small | no | 1 | a tone sign: a solid triangle above that points down
+U+16B32 | ◌𖬲 | above | 0 | small | no | 1 | a tone sign: a bar above
+U+16B33 | ◌𖬳 | above | 0 | small | no | 1 | a tone sign: a roof above
+U+16B34 | ◌𖬴 | above | 0 | small | no | 2 | a tone sign: a bar above with a dot over it
+U+16B35 | ◌𖬵 | above | 0 | small | no | 1 | a tone sign: a bar above with a short stem on it
+U+16B36 | ◌𖬶 | above | 0 | small | no | 2 | a tone sign: two dots above
+U+16B37 | 𖬷 | letter | none | normal | no | 2 | two stems that bend outwards at the foot, joined by a cup, with a dot below
+U+16B38 | 𖬸 | letter | none | normal | no | 2 | like Latin T standing in a letter like Latin U
+U+16B39 | 𖬹 | letter | none | normal | no | 1 | like a small Latin D without its stem, crossed by a slanting stroke
+U+16B3A | 𖬺 | letter | top left/middle, bottom/middle middle/right | normal | no | 1 | a loop at the top that crosses into a big loop at the right, with an X at the left
+U+16B3B | 𖬻 | letter | middle/top middle, bottom middle | normal | no | 3 | like the digit 8 with a dot in each ring
+U+16B3C | 𖬼 | letter | middle middle, bottom/middle middle | normal | no | 1 | like Latin E with a round back, turned round against a stem
+U+16B3D | 𖬽 | letter | none | normal | no | 3 | like the digit 7 with a dot at each side
+U+16B3E | 𖬾 | letter | none | normal | no | 1 | like Latin C with a stem down at its right
+U+16B3F | 𖬿 | letter | none | normal | no | 3 | like Latin L with a dot at each side
+U+16B40 | 𖭀 | letter | none | normal | no | 3 | three dots: two at the left and one at the right
+U+16B41 | 𖭁 | letter | none | normal | no | 1 | like the digit 1
+U+16B42 | 𖭂 | letter | none | normal | yes/no | 1 | two letters like the digit 7, one inside the other
+U+16B43 | 𖭃 | letter | none | normal | no | 1 | a stem hooked to the left, crossed by a cup, with a bar at the right
+U+16B44 | 𖭄 | letter | none | normal | no | 3 | like Latin T with a dot at each side
+U+16B45 | 𖭅 | letter | none | tall | yes | 1 | a square spiral on an arrow that points down
+U+16B50 | 𖭐 | letter | none | normal | no | 1 | the digit 0: a plain stem
+U+16B51 | 𖭑 | letter | none | normal | no | 1 | the digit 1: like the Cyrillic letter che
+U+16B52 | 𖭒 | letter | none | normal | no | 1 | the digit 2: a square letter like the digit 3 with a waist
+U+16B53 | 𖭓 | letter | none | normal | no | 1 | the digit 3: two arches joined at the foot
+U+16B54 | 𖭔 | letter | bottom/middle middle | normal | no | 1 | the digit 4: a square ring on a stem, with a bar at the top left and one at the right
+U+16B55 | 𖭕 | letter | none | normal | no | 1 | the digit 5: like the digit 3 with a short stem in its middle
+U+16B56 | 𖭖 | letter | none | normal | no | 1 | the digit 6: like Latin C with a stem at its upper end
+U+16B57 | 𖭗 | letter | top middle/right | normal | no | 1 | the digit 7: like Latin K whose upper arm ends in a small ring
+U+16B58 | 𖭘 | letter | bottom middle/right | normal | no | 1 | the digit 8: like Latin K whose lower leg ends in a small ring
+U+16B59 | 𖭙 | letter | none | normal | no | 1 | the digit 9: like Latin K
+U+16B5B | 𖭛 | letter | middle/top middle | normal | no | 1 | the sign for tens: two cups with a narrow arch and a bar between them
+U+16B5C | 𖭜 | letter | top right, bottom left | normal | no | 1 | the sign for hundreds: two stems joined by a slanting stroke with a loop at each end
+U+16B5D | 𖭝 | letter | none | normal | no | 1 | the sign for ten thousands: two tall brackets back to back, joined by a bar
+U+16B5E | 𖭞 | letter | none | normal | no | 1 | the sign for millions: a bracket joined to a hooked stem by a low bar
+U+16B5F | 𖭟 | letter | none | normal | no | 1 | the sign for hundred millions: like Latin V with a slanting bar across each arm
+U+16B60 | 𖭠 | letter | top left/middle | normal | no | 1 | the sign for ten thousand millions: like Latin N turned round, with a small ring at its upper left
+U+16B61 | 𖭡 | letter | none | normal | no | 3 | the sign for million millions: two stems and a letter like Latin F
+U+16B63 | 𖭣 | letter | none | normal | no | 1 | a hooked stem on a foot bar, with a slanting stroke at the upper left
+U+16B64 | 𖭤 | letter | none | normal | no | 1 | like the digit 5 on a short stem
+U+16B65 | 𖭥 | letter | none | tall | no | 2 | two crossing letters like Latin V, with a dot above
+U+16B66 | 𖭦 | letter | none | normal | no | 1 | an arch on a short stem under a bar
+U+16B67 | 𖭧 | letter | middle middle/right | normal | no | 1 | like the Cyrillic letter yu
+U+16B68 | 𖭨 | letter | none | normal | no | 1 | like Latin I with bars, with a slanting stroke at the upper right
+U+16B69 | 𖭩 | letter | none | normal | no | 1 | an arrow that points up, on a foot bar
+U+16B6A | 𖭪 | letter | none | tall | no | 2 | an arrow that points down from a bar, with a dot above
+U+16B6B | 𖭫 | letter | none | tall | no | 2 | like Latin T with a dot above
+U+16B6C | 𖭬 | letter | none | normal | yes | 2 | like Latin T turned upside down, with a dot below
+U+16B6D | 𖭭 | letter | none | normal | no | 1 | a stem with a rising stroke, then a letter like the digit 1
+U+16B6E | 𖭮 | letter | none | normal | no | 1 | a stem with a rising stroke, then a letter like the digit 1 with a foot to the right
+U+16B6F | 𖭯 | letter | none | normal | no | 1 | like Latin L
+U+16B70 | 𖭰 | letter | none | normal | no | 1 | a stem with a bar at its right, like Latin T lying down
+U+16B71 | 𖭱 | letter | none | normal | no | 1 | a stem with a bar at its left, like Latin T lying down
+U+16B72 | 𖭲 | letter | none | normal | no | 3 | a stem and two bars, like an equals sign beside it
+U+16B73 | 𖭳 | letter | none | normal | no | 1 | a stem with hooked bars at both sides
+U+16B74 | 𖭴 | letter | none | normal | no | 1 | a stem with a rising stroke that crosses a letter like Latin C
+U+16B75 | 𖭵 | letter | none | normal | no | 1 | a tall bracket crossed by a bar that turns down at the right
+U+16B76 | 𖭶 | letter | bottom middle/right | normal | no | 1 | like Latin H whose right side is hooked at the top and ends in a small ring
+U+16B77 | 𖭷 | letter | none | normal | no | 1 | two brackets back to back, joined by a bar with a stem below
+U+16B7D | 𖭽 | letter | none | tall | no | 4 | two square brackets with a cup between them, and a bar above
+U+16B7E | 𖭾 | letter | top left/middle, middle left/middle | normal | no | 1 | a ladder of two stems and three bars, with a bent foot at the right
+U+16B7F | 𖭿 | letter | none | normal | no | 2 | like two letters K back to back
+U+16B80 | 𖮀 | letter | none | normal | no | 3 | two square brackets that hold a small letter like Latin E with a round back
+U+16B81 | 𖮁 | letter | top middle, middle middle | normal | no | 1 | a tower of crossing slanting strokes with a pointed top
+U+16B82 | 𖮂 | letter | none | tall | no | 3 | two square brackets with a cup between them, and two short stems above
+U+16B83 | 𖮃 | letter | none | normal | no | 3 | two stems with feet that point outwards, under a round roof
+U+16B84 | 𖮄 | letter | none | normal | no | 1 | two tall stems crossed by a bar that turns up at the left and down at the right
+U+16B85 | 𖮅 | letter | none | normal | no | 3 | four stems in two pairs under a round roof
+U+16B86 | 𖮆 | letter | middle/top middle | normal | no | 1 | crossing slanting strokes with a pointed top, on a stem with a bar
+U+16B87 | 𖮇 | letter | top right | normal | no | 1 | like the digit 1 joined by a slanting stroke to a looped stem
+U+16B88 | 𖮈 | letter | none | tall | no | 2 | three stems under a bar, with a bar above
+U+16B89 | 𖮉 | letter | middle left/middle, middle middle/right | normal | no | 1 | three stems between two bars, with a short bar at each side
+U+16B8A | 𖮊 | letter | none | normal | no | 3 | two square brackets with a cup between them
+U+16B8B | 𖮋 | letter | none | tall | no | 4 | two square brackets with a cup between them, and a bar and a triangle above
+U+16B8C | 𖮌 | letter | top middle | normal | no | 3 | crossing strokes with a pointed top over two half arrows that point down
+U+16B8D | 𖮍 | letter | none | tall | no | 2 | like Latin H whose arms turn outwards, with a bar above
+U+16B8E | 𖮎 | letter | none | tall | no | 2 | like Latin H whose arms turn outwards, with a bar and a triangle above
+U+16B8F | 𖮏 | letter | none | normal | no | 1 | like Latin Y leaning over, crossed by two bars

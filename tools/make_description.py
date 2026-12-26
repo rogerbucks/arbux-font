@@ -66,6 +66,8 @@ def main(script):
     mod = importlib.import_module(f"script_{script}"); cfg = qa.config(script); fonts = {p: set(TTFont(p).getBestCmap()) for p in cfg["trusted"]}; rows, one = [], []; marks = {u: c for u, c, _ in mod.MARKS.values()}
     for u, words in sorted(mod.WORDS.items()):
         c = chr(u); got = facts(c, fonts, cfg["ref"])
+        if got is None and any(u in f for f in fonts.values()):   # the trusted fonts show nothing: a sign that only joins two letters
+            got = ("none", "normal", "yes", "1", 0)
         if got is None:
             sys.exit(f"U+{u:04X} is in none of the trusted fonts")
         *f, n = got; side = marks.get(u)

@@ -88,6 +88,6 @@ _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _words += " " + " ".join(l + m for l in _l[:30] if l != "᜕" for m in _m)
 QA = dict(
-    code="Sund", ocr=None, letters=[c for c in _l if c not in "ꥒᨙᨚ᜕᜴ߺᮂᮡᮦᮧ᮪ᤣᤤᤥᤦᤩᤫᤰᤱᤳᤴᤵᤶᤷᤸꯣꯤꯦꯧ꯬ꫫꫮꫯꫵ"], words=_words, ref="ᮓ", marks=_m, joined=False,
-    trusted=["npm/noto-sans-sundanese", "noto/NotoSansSundanese-Regular.ttf"], pointed=_words, room=(-800, 1330))
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ᮃᮅᮆᮉ᮳᮶᮹", "where two strokes meet": "ᮮ"}      # looked at zoomed in (qa_zoom.py)
+    code="Sund", ocr=None, letters=[c for c in _l if c not in "ꥒᨙᨚ᜕᜴ߺᮂᮡᮦᮧ᮪ᤣᤤᤥᤦᤩᤫᤰᤱᤳᤴᤵᤶᤷᤸꯣꯤꯦꯧ꯬ꫫꫮꫯꫵᰤᰥᰦᰧᰨᰩᰪᰫᰴᰵꨯꨰꨳꨴꩍᯧᯪᯫᯬᯮ᯲᯳ꠣꠤꠧꢀꢁꢴꢵꢷꢸꢹꢺꢻꢼꢽꢾꢿꣀꣁꣂꣃ"], words=_words, ref="ᮓ", marks=_m, joined=False,
+    trusted=["npm/noto-sans-sundanese", "noto/NotoSansSundanese-Regular.ttf"], pointed=_words, room=(-800, 1330), touch="᳄ᮡ|᮪ᮡ")
+ACCEPTED = {}

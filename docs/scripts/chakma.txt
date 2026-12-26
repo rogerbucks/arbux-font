@@ -1,0 +1,85 @@
+CHAKMA: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Chakma letters are round and wide, a little taller than capitals. Vowel signs stand above, below, before or after the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+Measured on one font only, because hardly any font has them: U+11147
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11100 | ◌𑄀 | above | 0 | small | no | 2 | the nasal sign: a cup above with a dot in it
+U+11101 | ◌𑄁 | above | 0 | small | no | 1 | the sign for ng: a dot above
+U+11102 | ◌𑄂 | above | 0 | small | no | 2 | the sign for a final h: two dots above
+U+11103 | 𑄃 | letter | none | normal | no | 1 | two rings side by side, the left one open at the left and the right one open at the foot
+U+11104 | 𑄄 | letter | bottom/middle left/middle | normal | no | 1 | a hook with a ring at its foot, joined to a stem that leans to the right at the top
+U+11105 | 𑄅 | letter | none | normal | no | 1 | like the digit 2 with a round foot that comes up at the right
+U+11106 | 𑄆 | letter | bottom/middle left/middle | normal | no | 1 | a big arch whose foot turns back into an arch with a ring
+U+11107 | 𑄇 | letter | none | normal | no | 1 | two arches with a short middle stem
+U+11108 | 𑄈 | letter | bottom middle/right | normal | no | 1 | an arch whose right foot ends in a ring
+U+11109 | 𑄉 | letter | none | normal | no | 1 | a big ring open at the foot
+U+1110A | 𑄊 | letter | none | normal | no | 1 | a letter like the digit 2 whose foot runs into two bowls
+U+1110B | 𑄋 | letter | none | normal | no | 1 | like the Greek letter epsilon
+U+1110C | 𑄌 | letter | none | normal | no | 1 | like the digit 2 whose foot curves up into a tall right side
+U+1110D | 𑄍 | letter | bottom left | normal | no | 1 | a hook with a ring at its foot that runs into a bowl
+U+1110E | 𑄎 | letter | middle/top left/middle, middle middle/right | normal | no | 1 | a ring at the upper left that runs over into a second ring, and a bowl below
+U+1110F | 𑄏 | letter | none | normal | no | 1 | like the digit 2 whose foot curves up into a right side with a cup on top
+U+11110 | 𑄐 | letter | none | normal | no | 1 | like the digit 2 with a round foot, and a cup that branches off to the right
+U+11111 | 𑄑 | letter | middle left/middle | normal | no | 1 | a ring with a long stroke over the top, joined to a letter like Latin z
+U+11112 | 𑄒 | letter | middle left/middle, bottom right | normal | no | 1 | a ring with a long stroke over the top, joined to a hook that ends in a ring
+U+11113 | 𑄓 | letter | none | normal | no | 1 | like the digit 2
+U+11114 | 𑄔 | letter | top right | normal | no | 1 | like the digit 2 whose foot curves up into a ring at the upper right
+U+11115 | 𑄕 | letter | none | normal | no | 1 | two arches joined by a deep narrow cup
+U+11116 | 𑄖 | letter | middle left/middle | normal | no | 1 | two rings side by side, the right one open at the foot
+U+11117 | 𑄗 | letter | middle left/middle, middle middle/right | normal | no | 1 | two rings side by side
+U+11118 | 𑄘 | letter | none | normal | no | 1 | a ring open at the left
+U+11119 | 𑄙 | letter | middle/top middle | normal | no | 1 | a ring with two points at the foot and a hollow between them
+U+1111A | 𑄚 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | two arches that cross in the middle, with a wide ring over their inner feet
+U+1111B | 𑄛 | letter | none | normal | no | 1 | a big ring open at the top
+U+1111C | 𑄜 | letter | top middle/right | normal | no | 1 | a deep bowl whose right side ends in a ring at the top
+U+1111D | 𑄝 | letter | middle middle | normal | no | 1 | a ring with two points at the top and a hollow between them
+U+1111E | 𑄞 | letter | none | normal | no | 1 | a ring open at the left, with two hooks at its right
+U+1111F | 𑄟 | letter | bottom/middle middle | normal | no | 1 | two bowls that cross in the middle and form a small ring
+U+11120 | 𑄠 | letter | none | normal | no | 1 | like the Greek letter omega in small letters
+U+11121 | 𑄡 | letter | none | normal | no | 1 | like Latin S with an arch that branches off to the right
+U+11122 | 𑄢 | letter | middle left/middle | normal | no | 1 | a ring with two hooks at its right
+U+11123 | 𑄣 | letter | none | normal | no | 1 | an arch that runs down into a bowl, a big lying S
+U+11124 | 𑄤 | letter | middle middle | normal | no | 1 | a ring
+U+11125 | 𑄥 | letter | none | normal | no | 1 | two rings side by side, the left one open at the left and the right one open at the top
+U+11126 | 𑄦 | letter | none | normal | no | 1 | a bowl that runs up into an arch
+U+11127 | ◌𑄧 | above | 0 | small | no | 1 | the vowel a: a stroke above that leans to the right
+U+11128 | ◌𑄨 | above | 1 | small | no | 1 | the vowel i: a ring above
+U+11129 | ◌𑄩 | above | 1 | small | no | 2 | the vowel ii: a ring above with a dot in it
+U+1112A | ◌𑄪 | below | 0 | small | yes | 1 | the vowel u: a small letter like Latin L below
+U+1112B | ◌𑄫 | below | 0 | small | yes | 2 | the vowel uu: a stem and a small letter like Latin L below
+U+1112C | 𑄬 | letter | bottom middle/right | normal | no | 1 | the vowel sign e, before the letter: like the digit 6
+U+1112D | ◌𑄭 | above | 0 | small | no | 1 | the vowel ai: a long bar above that turns down at the right
+U+1112E | ◌𑄮 | inside | 1 | small | no | 14 | the vowel o: a leaning stroke above and a ring below
+U+1112F | ◌𑄯 | inside | 1 | small | no | 15 | the vowel au: a leaning stroke above and a ring with a dot below
+U+11130 | ◌𑄰 | above | 0 | small | no | 2 | the vowel oi: a long bar above that turns down at the right, and a second leaning stroke
+U+11131 | ◌𑄱 | below | 1 | small | yes | 1 | the second part of the vowel o: a ring below
+U+11132 | ◌𑄲 | below | 1 | small | yes | 2 | the second part of the vowel au: a ring below with a dot in it
+U+11133 | ◌𑄳 | below | 0 | small | yes | 1 | the sign that joins two letters: a cross below
+U+11134 | ◌𑄴 | above | 0 | small | no | 1 | the sign that takes the vowel away: a bar above
+U+11136 | 𑄶 | letter | middle/top middle | tall | no | 1 | the digit 0: a tall ring
+U+11137 | 𑄷 | letter | bottom/middle middle | tall | no | 1 | the digit 1: a loop whose ends cross at the top
+U+11138 | 𑄸 | letter | none | tall | yes | 1 | the digit 2: like the digit 2 with a foot that slants down
+U+11139 | 𑄹 | letter | middle/top middle/right | tall | no | 1 | the digit 3: a bowl whose right side turns in to a small ring
+U+1113A | 𑄺 | letter | top middle | tall | no | 1 | the digit 4: like Latin e that leans
+U+1113B | 𑄻 | letter | middle/top middle | tall | no | 1 | the digit 5: a bow open at the left, whose foot runs up in a zigzag
+U+1113C | 𑄼 | letter | top middle, bottom/middle left/middle | tall | no | 1 | the digit 6: like the sign & with a foot to the right
+U+1113D | 𑄽 | letter | top middle | tall | no | 1 | the digit 7: like the digit 9
+U+1113E | 𑄾 | letter | none | tall | no | 1 | the digit 8: like the digit 6 with a hook at the right
+U+1113F | 𑄿 | letter | middle/top left/middle, middle/top middle/right, bottom/middle middle/right | tall | no | 1 | the digit 9: a tall ring joined by two bars to a loop with a foot to the right
+U+11140 | 𑅀 | letter | top middle, middle/top left, middle/top right, bottom middle | tall | no | 4 | the mark for a section: four small rings
+U+11141 | 𑅁 | letter | none | normal | no | 1 | the full stop: a stem
+U+11142 | 𑅂 | letter | none | normal | no | 2 | the mark at the end of a section: two stems
+U+11143 | 𑅃 | letter | none | tall | no | 1 | the question mark: a stem with a bowl at the right of its middle
+U+11144 | 𑅄 | letter | middle left/middle, middle/top middle/right, bottom/middle middle/right | normal | yes/no | 1 | a ring joined by two strokes to a letter like the sign &
+U+11145 | 𑅅 | letter | none | normal | no | 1 | the vowel sign aa, after the letter: a stem with a hook to the left at the top and a foot to the right
+U+11146 | 𑅆 | letter | middle left/middle | tall | no | 1 | the vowel sign ei, after the letter: a hook with a ring at its foot, joined to a stem that leans to the right at the top
+U+11147 | 𑅇 | letter | middle/top middle, bottom middle | normal | no | 1 | a ring with two points at the top, and a bar across it

@@ -34,9 +34,9 @@ A95F / G W .6 O .42 .49 .19 .19 M .46 .72 S .48 .83 .61 .87 M .61 .63 S .72 .71 
 MARKS_ = {
     0xA947: ("left", "D -.06 .1", "a vowel sign: a dot at the upper left"),
     0xA948: ("bot", "D -.12 -.1", "a vowel sign: a dot below, at the left"),
-    0xA949: ("left", "M -.07 .24 L -.07 .0", "a vowel sign: a short upright at the upper left"),
+    0xA949: ("left", "M -.08 .27 L -.08 .07", "a vowel sign: a short upright at the upper left"),
     0xA94A: ("top", "M -.16 .03 L 0 .25 L .16 .03", "a vowel sign: a roof above"),
-    0xA94B: ("left", "M -.07 .24 L -.07 .0 D .04 -.72", "a vowel sign: a short upright at the upper left and a dot below"),
+    0xA94B: ("left", "M -.08 .27 L -.08 .07 D .03 -.78", "a vowel sign: a short upright at the upper left and a dot below"),
     0xA94C: ("bot", "M -.1 -.03 v .1 -.2", "a vowel sign: a hook below that turns right"),
     0xA94D: ("bot", "M -.14 -.03 L -.14 -.2 M .08 -.03 L .08 -.2", "a vowel sign: two short uprights below"),
     0xA94E: ("bot", "M .0 -.03 L .0 -.2 M .22 -.03 L .22 -.2", "a vowel sign: two short uprights below, at the right"),
@@ -51,6 +51,6 @@ _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _words += " " + " ".join(_l[i] + _m[(i + j) % 12] for i in range(23) for j in range(12))
 QA = dict(
-    code="Rjng", ocr=None, letters=[c for c in _l if c not in "ꥒᨙᨚ᜕᜴"], words=_words, ref="ꤷ", marks=_m, joined=False,
+    code="Rjng", ocr=None, letters=[c for c in _l if c not in "ꥒᨙᨚ᜕᜴ߺᮂᮡᮦᮧ᮪ᤣᤤᤥᤦᤩᤫᤰᤱᤳᤴᤵᤶᤷᤸꯣꯤꯦꯧ꯬ꫫꫮꫯꫵᰤᰥᰦᰧᰨᰩᰪᰫᰴᰵꨯꨰꨳꨴꩍᯧᯪᯫᯬᯮ᯲᯳ꠣꠤꠧꢀꢁꢴꢵꢷꢸꢹꢺꢻꢼꢽꢾꢿꣀꣁꣂꣃ"], words=_words, ref="ꤷ", marks=_m, joined=False,
     trusted=["npm/noto-sans-rejang", "noto/NotoSansRejang-Regular.ttf"], pointed=_words)
-ACCEPTED = {"where two strokes meet": "ꤰꤼ꥟"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {}

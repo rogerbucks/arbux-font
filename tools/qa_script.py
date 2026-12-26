@@ -498,7 +498,7 @@ def real_text(cfg, path, n, script=None):
         import script_sinhala; attached = script_sinhala.ATTACHED
     if cfg.get("hanging"):
         import importlib
-        mod = importlib.import_module(f"script_{script}"); attached = mod.ATTACHED; under = {(w, o): mod.height(bs.params(w, o)) * 0.80 for w in (200, 400, 800) for o in (5, 16)}
+        mod = importlib.import_module(f"script_{script}"); attached = getattr(mod, "ATTACHED", set()); under = {(w, o): getattr(mod, "height", lambda p: p.CAP)(bs.params(w, o)) * 0.80 for w in (200, 400, 800) for o in (5, 16)}
     slab = lambda top: skia.Path().addRect(skia.Rect.MakeLTRB(-9e3, -3e3, 9e3, top))
     for w, o in ((200, 16), (400, 16), (400, 5), (800, 16), (800, 5)):
         f = Face(path, w, o)

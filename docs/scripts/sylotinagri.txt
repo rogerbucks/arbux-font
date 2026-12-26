@@ -1,0 +1,58 @@
+SYLOTINAGRI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Syloti Nagri letters hang from a line that runs along the top of the whole word, and are as tall as capitals.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+A800 | ꠀ | letter | none | normal | no | 1 | the vowel a: a stem with a long stroke that falls to the left and curls up
+U+A801 | ꠁ | letter | none | normal | no | 1 | the vowel i: a hanging hook with a bent tail, like the Hindi letter i
+U+A802 | ◌ꠂ | above | 0 | small | no | 2 | the second half of a double vowel: two falling strokes above
+U+A803 | ꠃ | letter | none | normal | no | 1 | the vowel u: a big round bowl that ends in a shape like the digit 3
+U+A804 | ꠄ | letter | middle/top middle | tall | no | 1 | the vowel e: a stem with a curved foot, and a stroke that rises above the bar
+U+A805 | ꠅ | letter | middle middle | normal | no | 2 | the vowel o: a stem with a ring at its left and a dot below the ring
+U+A806 | ◌꠆ | above | 0 | small | no | 1 | the sign that takes the vowel away: a roof above
+U+A807 | ꠇ | letter | middle/top left/middle, top middle/right | normal | no | 1 | the letter ko: two stems and a short one, joined by a long rising stroke
+U+A808 | ꠈ | letter | top left/middle, top middle/right | normal | no | 1 | the letter kho: two short stems with rising strokes, then a long stem
+U+A809 | ꠉ | letter | bottom/middle left/middle | normal | no | 1 | the letter go: a hanging loop and a stem
+U+A80A | ꠊ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | the letter gho: a stem with two pointed loops at its left
+U+A80B | ◌ꠋ | above | 1 | small | no | 1 | a final ng: a ring above
+U+A80C | ꠌ | letter | middle middle | normal | no | 1 | the letter co: a stem with one pointed loop at its left
+U+A80D | ꠍ | letter | bottom middle/right | normal | yes | 1 | the letter cho: a short stem, a rising stroke and a stem that ends in a loop with a tail below the line
+U+A80E | ꠎ | letter | middle/top middle | normal | no | 1 | the letter jo: a round bowl that curls in, joined to a stem
+U+A80F | ꠏ | letter | none | normal | no | 2 | the letter jho: a short stem, a rising stroke and a hanging bowl, with one more curved stroke at the right
+U+A810 | ꠐ | letter | none | normal | no | 1 | the letter tto: like the digit 2 with an open bowl at its foot
+U+A811 | ꠑ | letter | none | normal | no | 1 | the letter ttho: a stem whose foot rises into a hook
+U+A812 | ꠒ | letter | none | normal | no | 1 | the letter ddo: a short stem that turns up and round into a big open bowl
+U+A813 | ꠓ | letter | none | normal | no | 1 | the letter ddho: a stem whose foot rises into a curl
+U+A814 | ꠔ | letter | none | normal | no | 1 | the letter to: a stem with a curved arm at its left that bends down
+U+A815 | ꠕ | letter | none | normal | no | 1 | the letter tho: a curled rising stroke, then a second one, against a stem
+U+A816 | ꠖ | letter | none | normal | yes | 1 | the letter do: a short stem, a rising stroke and a stem with a hook below the line
+U+A817 | ꠗ | letter | top middle | normal | no | 1 | the letter dho: a small hanging cup, a rising stroke and a stem
+U+A818 | ꠘ | letter | bottom/middle left/middle | normal | no | 1 | the letter no: a stem with a long curved stroke at its left that ends in a loop
+U+A819 | ꠙ | letter | middle/top left/middle | normal | no | 1 | the letter po: a stem, a long rising stroke and a second stem
+U+A81A | ꠚ | letter | middle/top left/middle, middle right | normal | no | 1 | the letter pho: like po with a small letter like the digit 2 at its right
+U+A81B | ꠛ | letter | middle middle | normal | no | 1 | the letter bo: a stem with a ring at its left
+U+A81C | ꠜ | letter | bottom/middle left/middle | normal | no | 1 | the letter bho: a stem with a curved stroke at its left whose loop crosses it and ends in a bar
+U+A81D | ꠝ | letter | top middle, bottom/middle left/middle | normal | no | 1 | the letter mo: a stem and a loop whose two ends cross
+U+A81E | ꠞ | letter | none | normal | no | 1 | the letter ro: a stem with a short stroke that falls to the left and curls up
+U+A81F | ꠟ | letter | none | normal | yes/no | 2 | the letter lo: like ro with a small curved stroke below
+U+A820 | ꠠ | letter | none | normal | yes | 1 | the letter rro: a short stem that turns up and falls in a long curve below the line
+U+A821 | ꠡ | letter | none | normal | no | 1 | the letter so: like the Hindi digit 2, joined by a rising stroke to a stem
+U+A822 | ꠢ | letter | middle/top left/middle | normal | yes | 2 | the letter ho: like po with a small curved stroke below
+U+A823 | ꠣ | letter | none | normal | no | 1 | the vowel aa: a stem under a bar
+U+A824 | ꠤ | letter | none | tall | no | 1 | the vowel i: a stem whose top curls to the left above the bar
+U+A825 | ◌ꠥ | below | 0 | small | yes | 1 | the vowel u: a hook below
+U+A826 | ◌ꠦ | above | 0 | small | no | 1 | the vowel e: a falling stroke above at the left
+U+A827 | ꠧ | letter | none | tall | no | 1 | the vowel oo: a stem whose top bends to the left above the bar
+U+A828 | ꠨ | letter | middle/top middle | normal | no | 1 | a verse mark: one ring
+U+A829 | ꠩ | letter | middle/top middle, bottom/middle middle | normal | no | 2 | a verse mark: two rings, one above the other
+U+A82A | ꠪ | letter | middle/top left, middle/top right, bottom/middle middle | normal | no | 3 | a verse mark: three rings
+U+A82B | ꠫ | letter | middle/top left, middle/top right, bottom/middle left, bottom/middle right | normal | no | 4 | a verse mark: four rings
+U+A82C | ◌꠬ | below | 0 | small | yes | 1 | the other sign that takes the vowel away: a falling stroke below
