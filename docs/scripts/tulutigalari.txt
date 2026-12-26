@@ -1,0 +1,95 @@
+TULUTIGALARI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Tulu-Tigalari letters stand on the line: round arches and bowls, many with a ring at one end. Vowel signs stand before, after, over or under the letter. A second consonant stands small below the first; r and y sweep round below from its right foot. An r that comes first becomes a short stem above.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+Measured on one font only, because hardly any font has them: U+11380 U+113D0 U+113D1 U+113D2 U+113D3
+In no published font we have, so not measured and not listed: U+25CC
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11380 | 𑎀 | letter | bottom/middle middle, bottom/middle right | normal | no | 1 | the vowel a: a small arch whose end turns into a bar, and an arched m with a ring at each foot
+U+11381 | 𑎁 | letter | bottom/middle middle, bottom/middle right | normal | yes | 1 | the vowel aa: the vowel a with a stroke that sweeps round below to the left
+U+11382 | 𑎂 | letter | middle/top left | normal | yes/no | 1 | the vowel i: an m with a ring at its left foot, whose right side turns into a long foot
+U+11383 | 𑎃 | letter | middle/top left | normal | yes/no | 1/2 | the vowel ii: the vowel i with a small m above its foot, whose tail falls through the foot
+U+11384 | 𑎄 | letter | middle/top left | normal | yes/no | 1 | the vowel u: a nine whose stem turns into a long foot
+U+11385 | 𑎅 | letter | middle/top left, under middle/right | normal | yes | 1 | the vowel uu: the vowel u with a small ring under its foot
+U+11386 | 𑎆 | letter | middle/top left, middle/top right, bottom middle | normal | yes | 1 | the vowel vocalic r: two rings above and one below, drawn in one stroke that crosses itself
+U+11387 | 𑎇 | letter | middle/top left, middle/top middle/right, bottom middle, under middle | normal | yes | 1 | the vowel vocalic rr: the vowel vocalic r with a fourth ring at the right foot
+U+11388 | 𑎈 | letter | bottom/middle left, bottom/middle right | normal | no | 1 | the vowel vocalic l: an m with a ring at each foot
+U+11389 | 𑎉 | letter | bottom/middle left, bottom/middle middle/right | normal | yes | 1 | the vowel vocalic ll: the vowel vocalic l with a stroke that sweeps round below to the left
+U+1138B | 𑎋 | letter | middle middle/right | normal | no | 1 | the vowel ee: an arch that runs into a small bowl and then into two arches that cross
+U+1138E | 𑎎 | letter | middle/top left, middle right | normal | yes/no | 2 | the vowel ai: the sign ee and the vowel ee
+U+11390 | 𑎐 | letter | bottom/middle left/middle | normal | yes | 1 | the vowel oo: a ring under a flat roof, whose right end falls to a hook like the letter da
+U+11391 | 𑎑 | letter | bottom/middle left | normal | yes | 2 | the vowel au: the vowel oo with a small m on a long tail
+U+11392 | 𑎒 | letter | bottom/middle middle | normal | no | 1 | ka: two arches that cross, and between them a round bowl with a notch in its foot
+U+11393 | 𑎓 | letter | bottom/middle left | normal | no | 1 | kha: a ring under a flat roof, then a foot and a stem
+U+11394 | 𑎔 | letter | none | normal | no | 1 | ga: a bowl that runs into an arch, like a wave
+U+11395 | 𑎕 | letter | middle/top middle/right | normal | no | 1 | gha: an arch, a base with a tall loop on it, and a side that rises at the right
+U+11396 | 𑎖 | letter | bottom/middle left, bottom/middle right? | normal | yes | 1 | nga: an m with a ring at its left foot, whose right side falls to a hook like the letter da
+U+11397 | 𑎗 | letter | middle/top left | normal | no | 1 | ca: a curve with a ring at its top left, then a long foot and a stem
+U+11398 | 𑎘 | letter | bottom/middle left, bottom/middle right | normal | no | 1 | cha: two arches joined by a small bowl, with a ring at each foot
+U+11399 | 𑎙 | letter | bottom/middle left, bottom/middle right | normal | no | 1 | ja: an m, a small bowl and an arch, with a ring at each foot
+U+1139A | 𑎚 | letter | bottom/middle left/middle | normal/tall | no | 1 | jha: an arch that curls into a wide ring with a notch in its top, and a stroke that rises at the right
+U+1139B | 𑎛 | letter | bottom/middle middle/right, bottom/middle left | normal | yes/no | 1 | nya: an arch with a ring at its foot, and two arches that cross
+U+1139C | 𑎜 | letter | none | normal | yes/no | 1 | tta: a stem, a bar and a lower stem, like steps
+U+1139D | 𑎝 | letter | middle middle, middle middle? | normal | no | 2 | ttha: a ring with a dot in it
+U+1139E | 𑎞 | letter | none | normal | no | 1 | dda: an arch and then a w open at the top
+U+1139F | 𑎟 | letter | middle/top right | normal | no | 1 | ddha: the letter dda whose right side ends in a ring at the top
+U+113A0 | 𑎠 | letter | bottom/middle left | normal | no | 1 | nna: three arches with a ring at the left foot
+U+113A1 | 𑎡 | letter | bottom/middle middle | normal | no | 1 | ta: two arches that cross, with a narrow ring between them
+U+113A2 | 𑎢 | letter | middle/top middle/right | normal | no | 1 | tha: a stem and a long foot that curls up into a ring at the top right
+U+113A3 | 𑎣 | letter | none | normal | yes | 1 | da: a curve to the right that turns back, and a hook that falls below the line
+U+113A4 | 𑎤 | letter | none | normal | no | 1 | dha: a round w
+U+113A5 | 𑎥 | letter | none | normal | no | 1 | na: a round m
+U+113A6 | 𑎦 | letter | none | normal | no | 1 | pa: an arch, then a long foot and a stem
+U+113A7 | 𑎧 | letter | middle/top right | normal | no | 1 | pha: an arch, then a long foot that curls up into a ring at the top right
+U+113A8 | 𑎨 | letter | bottom/middle left | normal | no | 1 | ba: an m with a ring at its left foot, then a long foot and a stem
+U+113A9 | 𑎩 | letter | none | normal | no | 1 | bha: two arches joined by a flat foot
+U+113AA | 𑎪 | letter | bottom/middle middle/right? | normal | no | 1 | ma: a shape like 2 whose foot curves back up to its neck
+U+113AB | 𑎫 | letter | bottom/middle left/middle | normal | no | 1 | ya: an arch that curls into a ring at its foot, and a stroke that crosses it and rises at the right
+U+113AC | 𑎬 | letter | bottom/middle middle/right | normal | no | 1 | ra: an arch that curls into a ring at the right foot
+U+113AD | 𑎭 | letter | middle/top left/middle | normal | no | 1 | la: a bowl with a ring at its top left
+U+113AE | 𑎮 | letter | none | normal | no | 1 | va: an arch that runs into a bowl
+U+113AF | 𑎯 | letter | bottom/middle right | normal | no | 1 | sha: a bowl that runs into an arch with a ring at its right foot
+U+113B0 | 𑎰 | letter | middle/top middle/right, bottom/middle right | normal | yes | 1 | ssa: an arch and a long foot that turns up and back into a ring, whose stem falls through the foot
+U+113B1 | 𑎱 | letter | none | normal | no | 1 | sa: an m that runs into a small bowl with a tall right side
+U+113B2 | 𑎲 | letter | none | normal | no | 1 | ha: two arches joined by a small bowl
+U+113B3 | 𑎳 | letter | top left | normal | yes/no | 1 | lla: a curl with a ring at its top left that winds down like an S into a long foot
+U+113B4 | 𑎴 | letter | middle/top left, middle/top right | normal/tall | no | 1/2 | rra: a round w with a ring at each top end, and a short stem above its middle
+U+113B5 | 𑎵 | letter | middle/top right, middle/top left | normal | no | 1 | llla: a wide bowl with a ring at each top end
+U+113B7 | 𑎷 | letter | none | normal | no | 1 | the avagraha, for a dropped a: like an S with a flat top
+U+113B8 | 𑎸 | letter | none | normal/tall | no | 1 | the vowel sign aa: a stem after the letter with a hook to the left at its top
+U+113B9 | 𑎹 | letter | none | tall | no | 1 | the vowel sign i: an arch over the letter that falls to a stem at its right
+U+113BA | 𑎺 | letter | over left | tall | no | 1 | the vowel sign ii: the sign i with a ring at its left end
+U+113BB | ◌𑎻 | letter | 1 | small | yes | 1 | the vowel sign u: a small ring under the right foot of the letter
+U+113BC | ◌𑎼 | letter | 2 | small | yes | 1 | the vowel sign uu: a small ring inside a bigger one, under the right foot of the letter
+U+113BD | ◌𑎽 | letter | 1 | small | yes | 1 | the vowel sign vocalic r: a stroke that falls from the right foot and curls into a ring at the left
+U+113BE | ◌𑎾 | letter | 2 | small | yes | 1 | the vowel sign vocalic rr: the sign vocalic r with a second ring below the first
+U+113BF | ◌𑎿 | below | 2 | small | yes | 1 | the vowel sign vocalic l: the vowel vocalic l, small below the letter
+U+113C0 | ◌𑏀 | below | 2 | small | yes | 1 | the vowel sign vocalic ll: the vowel vocalic ll, small below the letter
+U+113C2 | 𑏂 | letter | middle/top middle | normal | yes/no | 1 | the vowel sign ee: before the letter, like the digit nine
+U+113C5 | 𑏅 | letter | middle/top left, middle/top middle/right | normal | yes/no | 2 | the vowel sign ai: two signs ee before the letter
+U+113C7 | 𑏇 | letter | middle/top left | normal | yes/no | 2 | the vowel sign oo: the sign ee before the letter and the sign aa after it
+U+113C8 | 𑏈 | letter | middle/top left | normal | yes | 2 | the vowel sign au: the sign ee before the letter and the au length mark after it
+U+113C9 | 𑏉 | letter | none | normal | yes/no | 1 | the au length mark: a small m whose right side falls into a long tail
+U+113CA | 𑏊 | letter | none | normal | no | 1 | the candra anunasika, a nasal sign: a cup after the letter
+U+113CC | 𑏌 | letter | bottom/middle middle | normal | no | 1 | the anusvara, a nasal sign: a small ring after the letter
+U+113CD | 𑏍 | letter | middle/top middle, bottom/middle middle | normal/tall | no | 2 | the visarga, for a final h: two small rings after the letter, one over the other
+U+113CE | ◌𑏎 | above | 0 | small | no | 1 | the virama, for a letter with no vowel: a small cup above
+U+113CF | 𑏏 | letter | bottom/middle middle/right | tall | no | 1 | the looped virama: a stroke from the top of the letter that falls into a loop and rises to the right
+U+113D0 | ◌𑏐 | below | 0 | small | yes | 2 | the conjoiner, which joins the next letter: a small plus below, seen only where it can't do so
+U+113D1 | ◌𑏑 | above | 0 | small | no | 1 | the repha, an r before the letter: a short stem above
+U+113D2 | ◌𑏒 | below | 0 | small | yes | 1 | the gemination mark, for a doubled letter: a small arch below
+U+113D3 | 𑏓 | letter | none | normal | yes | 1 | the pluta, for an extra long vowel: like the top of a 2 that turns back and falls to the right
+U+113D4 | 𑏔 | letter | none | normal/tall | yes/no | 1 | the danda, the end of a phrase: an upright line
+U+113D5 | 𑏕 | letter | none | tall | yes/no | 2 | the double danda, the end of a verse: two upright lines
+U+113D7 | 𑏗 | letter | bottom/middle middle, bottom/middle left/middle? | normal | yes | 1 | the om pushpika, an ornament between verses: a ring under a flat roof, whose right end winds round below and back to the ring
+U+113D8 | 𑏘 | letter | over middle, bottom/middle middle/right | tall | yes/no | 1 | the shrii pushpika, an ornament between verses: the letter sha inside a big ring with a small loop at its top
+U+113E1 | ◌𑏡 | above | 0 | small | no | 1 | the svarita, a Vedic tone mark: a stroke above that rises to the right
+U+113E2 | ◌𑏢 | below | 0 | small | yes | 1 | the anudatta, a Vedic tone mark: small steps below
