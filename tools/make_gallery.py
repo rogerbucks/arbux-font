@@ -90,7 +90,7 @@ def checks(script, r):
     fail2 = "not passed" in r["reading"]; care = "read this with care" in r["reading"]
     fail = lambda n: re.search(rf"Check {n}\b[^.]*not passed", said)
     return [["Every character is there", *look(no(1), "Passed", "Some are missing")],
-            ["A computer can read it", *look(fail2 or care, "Passed", "Not passed" if fail2 else "Passed, but a weak test")],
+            ["A computer can read it", *(["wait", "Not tested"] if r["reading"].lower().startswith("none") else look(fail2 or care, "Passed", "Not passed" if fail2 else "Passed, but a weak test"))],
             ["Shapes match trusted fonts", *look(no(3), "Passed", "Not passed" if fail(3) else "Passed, with a remark")],
             ["Real text joins and stacks", *look(no(4), "Passed", "Not passed" if fail(4) else "Passed, with a remark")],
             ["Matches its description", *(["wait", "No description written yet"] if not os.path.exists(f"{bs.bv.ROOT}/docs/scripts/{script}.txt") else
@@ -204,8 +204,8 @@ def to_do(drawn):
         s = ucd.script(chr(u))
         if s not in DECLARATION:
             every[s].append(u)
-    part = {"Hani": "most Chinese characters", "Hira": "old Japanese kana"}
-    return sorted(part.get(s) or ucd.script_name(s).replace("_", " ") for s, us in every.items() if len(have.intersection(us)) < len(us) / 2)
+    every.pop("Hani")                                       # Roger, 2026-12-26: Chinese stops at the 27,584 characters drawn
+    return sorted(ucd.script_name(s).replace("_", " ") for s, us in every.items() if len(have.intersection(us)) < len(us) / 2)
 
 
 def main():
