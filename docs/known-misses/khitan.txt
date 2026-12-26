@@ -1,0 +1,3 @@
+# Khitan Small: checks not passed yet. check | most misses allowed | reason
+complete | 5 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-asia.md. 
+description | 542 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-asia.md. Light 90: 𘬆 𘬒 𘬛 𘬟 𘬪 𘬬 𘬮 𘬴 𘬵 𘭔 𘭝 𘭦 and more; Regular 45: 𘬍 𘬏 𘬐 𘬠 𘬤 𘬪 𘬬 𘬮 𘬴 𘭊 𘭡 𘭮 and more; Regular tiny text 121: 𘬉 𘬋 𘬍 𘬏 𘬐 𘬛 𘬟 𘬠 𘬢 𘬤 𘬦 𘬪 and more; ExtraBold 286: 𘬉 𘬋 𘬌 𘬍 𘬎 𘬏 𘬐 𘬑 𘬒 𘬕 𘬖 𘬚 and more

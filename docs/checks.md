@@ -29,7 +29,7 @@ sums up the rest. Make that one required in the repository settings.
 uses has changed. When a file shared by many scripts changes, a sample of seven is checked, one for each way of building; the weekly run does the rest.
 
 `docs/known-misses/<script>.txt` lists what a script does not pass yet, one line for each check: `check | most misses allowed | reason`.
-A listed miss shows as a yellow warning on the pull request. It blocks when it gets worse than its number. An unlisted miss always blocks.
+A listed miss shows as a yellow warning on the pull request. It blocks when it gets worse than its number (for reading, by more than a tenth and one letter, because results differ a little between computers). An unlisted miss always blocks.
 
 Published fonts to compare with are fetched by `tools/get_trusted.py`. A font that is neither a system package nor on npm needs a line in `SOURCES` there.
 If one can't be fetched, its check does not run, and that blocks unless the script's file says `not run` in place of a number.

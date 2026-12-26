@@ -9,12 +9,12 @@ A miss blocks unless it is listed. A listed miss blocks when it gets worse than 
 import concurrent.futures, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_script as bs
+import qa_script as qa
 from fontTools.ttLib import TTFont
 
 ROOT = bs.bv.ROOT; PREVIEW = f"{ROOT}/preview"; KNOWN = f"{ROOT}/docs/known-misses"
 WHAT = {"complete": "characters missing", "reading": "letters misread per 1,000 (worst of three sizes)", "shape": "letters that stand out", "text": "faults in words and pairs",
         "description": "forms that differ from the description", "zoom": "drawings with a fault when zoomed in", "signs": "signs with a fault"}
-MARGIN = {"reading": 1.1}       # the recogniser differs a little between computers
 
 
 def commands(script):
@@ -44,7 +44,7 @@ def misses(check, code, out):
     if check == "reading":
         return max(float(x) for x in re.search(r"^  Arbux 400\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)", out, re.M).groups())
     if check == "shape":
-        return n(r"standing out: Arbux (\d+)")[0]
+        return n(r"(?:standing out: |\n  )Arbux (\d+)(?:,| of \d+,) each trusted")[0]
     if check == "text":
         return sum(int(x) for x in re.findall(r"': (\d+)", re.search(r"^4 real text.*", out, re.M)[0])) or 1
     return sum(n(r"description: (\d+) differ")) if check == "description" else n(r"(\d+) with a fault")[0]
@@ -58,7 +58,7 @@ def facts(check, out):
             for i, part in enumerate(re.findall(rf"^{w} .*?: (\d+) differ\n((?:  U[+].*\n)*)", out, re.M)):
                 say.append(f"{name}{' tiny text' if i else ''} {part[0]}: {some([chr(int(u, 16)) for u in re.findall(r'^  U[+]([0-9A-F]+)', part[1], re.M)])}")
     elif check == "shape":
-        r = re.search(r"each trusted font against the rest (\[.*?\])", out); say.append(f"{some(re.findall(r'^  (\S+) [A-Z].*: ', out, re.M))} (published fonts: {r[1] if r else '?'})")
+        r = re.search(r"each trusted font against the rest (.*)", out); say.append(f"{some(re.findall(r'^  (\S+) [A-Z].*: ', out, re.M) or re.findall(r'(\S>\S)', out))} (published fonts: {r[1] if r else '?'})")
     elif check == "text":
         for kind, ex in re.findall(r"^  ([a-z][^:\n]+): (.*)", out.split("4 real text")[-1], re.M):
             say.append(f"{kind}: {some(re.findall(r'(\S+) [(]', ex)[:6])}")
@@ -70,6 +70,11 @@ def facts(check, out):
     elif check == "signs":
         say += [x[:220] for x in re.findall(r"^(?:1 complete|2 matching|3 room): (.*)", out, re.M) if "PASS" not in x]
     return "; ".join(say)
+
+
+def limit(script, check, most):
+    """The recogniser and the drawing of small letters differ a little between computers, so reading may be a tenth and one letter worse than listed."""
+    return most * 1.1 + 1000 / len(qa.config(script)["letters"]) if check == "reading" and most else most
 
 
 def known(script):
@@ -108,8 +113,8 @@ def main():
         found = "did not run" if n is None else f"{n:g} {WHAT[check]}"
         if n == 0:
             rows.append((check, "✅ Pass", "" if not why else "No longer missed: remove its line from docs/known-misses/"))
-        elif (float("inf") if n is None else n) <= most * MARGIN.get(check, 1):
-            rows.append((check, "🟡 Known miss", f"{found}. {why}")); print(f"::warning title={script}, {check}, known miss::{found}. {why}")
+        elif (float("inf") if n is None else n) <= limit(script, check, most):
+            rows.append((check, "🟡 Known miss", f"{found}. {why}")); print(f"::warning title={script}, {check}, known miss::{found}. Listed in docs/known-misses/{script}.txt")      # no letters here: GitHub's runner cuts a long line in the middle of a rare one and stops
         else:
             new[check] = n; rows.append((check, "❌ New miss", found + (f", more than the {most:g} listed" if why else ""))); print(f"::error title={script}, {check}::{found}, not listed in docs/known-misses/{script}.txt")
     font = bs.font_path(script); saved = preview_path(script)

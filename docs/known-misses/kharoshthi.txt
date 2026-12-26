@@ -1,0 +1,3 @@
+# Kharoshthi: checks not passed yet. check | most misses allowed | reason
+description | 4 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-asia.md. Light 1: 𐩔; ExtraBold 3: 𐨳 𐩔 𐩕
+zoom | 1 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-asia.md. 

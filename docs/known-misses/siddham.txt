@@ -1,0 +1,3 @@
+# Siddham: checks not passed yet. check | most misses allowed | reason
+description | 24 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-asia.md. Light 5: 𑖒 𑖺 𑖻 𑗊 𑗋; Regular 3: 𑖺 𑖻 𑗊; Regular tiny text 3: 𑖺 𑖻 𑗊; ExtraBold 13: 𑖃 𑖆 𑖑 𑖖 𑖦 𑖬 𑖹 𑖺 𑖻 𑗊 𑗒 𑗕 and more
+zoom | 20 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-asia.md. 

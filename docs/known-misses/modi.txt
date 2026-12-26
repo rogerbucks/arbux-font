@@ -1,0 +1,2 @@
+# Modi: checks not passed yet. check | most misses allowed | reason
+description | 9 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-asia.md. Light 3: 𑘇 𑘱 𑘲; Regular 2: 𑘱 𑘲; Regular tiny text 2: 𑘱 𑘲; ExtraBold 2: 𑘱 𑘲
