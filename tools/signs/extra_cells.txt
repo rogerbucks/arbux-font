@@ -1,0 +1,146 @@
+# Pictures of old home computers, as wide as the cell and as high as they are wide. Notation: signs.py, more_drawn.py, more_computers.py
+# What reaches outside the box at the left or right is cut off, so that a line runs on into the next cell.
+1CC00 / G 11 M 24 6 L 24 32 M 76 6 L 76 32 M 24 19 L 76 19 M 12 68 L 12 94 M 88 68 L 88 94 M 12 81 L 88 81 M 50 19 L 50 81 / go-kart, up
+1CC01 / G 11 <1CC00 100 0 1 1 90> / go-kart, right
+1CC02 / G 9 O 12 50 8 8 M 20 50 L 68 50 M 42 18 L 42 82 M 94 22 L 66 50 L 94 78 / stick figure, left
+1CC03 / G 9 <1CC02 100 0 -1 1> / stick figure, right
+1CC04 / G 9 <1CC02 0 100 1 1 -90> / stick figure, down
+1CC08 / G 9 M 50 0 L 50 100 M 6 2 L 50 54 L 94 2 / antenna
+1CC09 / G 9 M -10 60 L 25 25 L 75 75 L 110 40 / resistor
+1CC0B / G 9 M -6 54 C 26 54 28 12 64 12 C 82 12 96 18 106 26 M 106 20 C 66 28 64 78 106 86 / coil, left
+1CC0C / G 9 M -6 26 C 4 18 18 12 36 12 L 64 12 C 82 12 96 18 106 26 M -6 20 C 34 28 36 78 -6 86 M 106 20 C 66 28 64 78 106 86 / coil, middle
+1CC0D / G 9 <1CC0B 100 0 -1 1> / coil, right
+1CC0E / G 9 M 86 12 L 86 88 L 20 50 Z M 18 6 L 18 94 M -6 50 L 18 50 M 86 50 L 106 50 / diode, left
+1CC0F / G 9 <1CC0E 100 0 -1 1> / diode, right
+1CC10 / G 9 M 16 4 L 16 96 M 92 4 L 18 48 L 74 84 F 98 100 62 94 84 64 / transistor
+1CC11 / G 9 M 16 4 L 16 96 M 92 4 L 50 30 M 18 52 L 92 96 F 22 46 60 46 40 16 / transistor
+1CC12 / G 9 M 6 6 L 50 50 L 6 94 M 50 50 L 106 50 / receptacle
+1CC13 / G 9 M -6 50 L 32 50 M 32 10 L 32 90 M 68 10 L 68 90 M 68 50 L 106 50 / capacitor
+1CC15 / G 9 M 6 6 C 50 6 80 22 94 50 C 80 78 50 94 6 94 C 26 66 26 34 6 6 Z / logic gate or
+1CC16 / G 9 M 6 6 L 50 6 C 110 6 110 94 50 94 L 6 94 Z / logic gate and
+1CC17 / G 9 M -6 8 L 82 8 O 82 21 12 12 M -6 92 L 82 92 O 82 79 12 12 / two inverted inputs
+1CC18 / G 9 O 15 50 10 10 M 25 50 L 106 50 / inverted output
+1CC19 / G 9 M -6 50 L 46 50 M 46 10 L 94 50 L 46 90 Z / buffer
+1CC1A / G 9 M -6 50 L 14 50 O 28 50 12 12 M 48 10 L 94 50 L 48 90 Z / buffer with inverted input
+# toys, invaders, rockets, robots
+1CC48 / G 9 M 58 52 L 24 14 C 10 22 5 36 5 52 Z F 0 50 100 50 98 62 90 72 78 76 22 76 10 72 2 62 / cradle, left
+1CC49 / G 9 <1CC48 100 0 -1 1> / cradle, right
+:sauc = M 4 28 C 18 -8 82 -8 96 28 C 82 38 18 38 4 28 Z X E F 24 12 42 12 42 24 24 24 F 58 12 76 12 76 24 58 24 I
+1CC4A / G 3 <sauc> G 9 M 20 44 L 6 76 M 41 46 L 35 84 M 59 46 L 65 84 M 80 44 L 94 76 / flying saucer with beams
+1CC4B / G 3 <sauc 0 30> / flying saucer
+:alien = M 2 36 C 2 10 26 2 50 2 C 74 2 98 10 98 36 C 98 52 80 62 50 62 C 20 62 2 52 2 36 Z X E Q 32 22 7 Q 68 22 7 F 36 40 64 40 64 52 36 52 I
+1CC4C / G 3 <alien> G 10 M 34 58 L 8 94 M 66 58 L 92 94 / alien, jaws open
+1CC4D / G 3 <alien> G 10 M 34 58 L 34 95 L 18 95 M 66 58 L 66 95 L 82 95 / alien, jaws closed
+:eyes = E Q 36 32 7 Q 64 32 7 Q 50 54 7 I
+1CC4E / G 3 M 50 2 C 66 14 92 30 94 42 C 96 54 78 58 78 70 C 78 84 88 92 98 97 C 78 100 58 94 50 80 C 42 94 22 100 2 97 C 12 92 22 84 22 70 C 22 58 4 54 6 42 C 8 30 34 14 50 2 Z X <eyes> / squid, tentacles open
+1CC4F / G 3 M 50 2 C 70 16 94 34 94 48 C 94 64 76 80 58 98 L 50 76 L 42 98 C 24 80 6 64 6 48 C 6 34 30 16 50 2 Z X <eyes> / squid, tentacles closed
+1CC50 / G 3 M 14 62 C 10 32 28 24 50 24 C 72 24 90 32 86 62 Z X E Q 36 44 7 Q 64 44 7 I G 9 M 30 28 C 28 8 16 4 6 16 M 72 26 L 94 5 M 30 60 L 30 82 L 48 82 M 66 60 L 66 82 L 84 82 / crab
+1CC51 / G 3 <1CC50 100 0 -1 1> G 9 / crab, the other way
+1CC52 / Q 50 32 16 18 G 9 M 50 32 C 40 4 8 8 6 46 M 50 32 C 60 4 92 8 94 46 M 46 44 C 6 52 8 90 38 88 M 54 44 C 94 52 92 90 62 88 / spider, crouching
+1CC53 / Q 50 50 13 19 G 9 M 50 44 C 44 10 34 12 28 30 C 22 46 6 30 6 5 M 50 44 C 56 10 66 12 72 30 C 78 46 94 30 94 5 M 48 58 C 40 80 24 92 5 94 M 52 58 C 60 80 76 92 95 94 / spider, spread
+:head = Q 50 30 48 21 E Q 20 30 9 7 Q 80 30 9 7 I D 20 30 .6 D 80 30 .6 F 22 0 32 0 42 12 30 14 F 78 0 68 0 58 12 70 14
+1CC54 / <head> G 10 M 36 46 L 36 94 L 8 94 M 64 46 L 64 94 L 92 94 / monster, first step
+1CC55 / <head> G 10 M 42 46 C 38 78 24 92 6 94 M 58 46 C 62 78 76 92 94 94 / monster, second step
+1CC56 / F 2 50 22 33 72 33 100 3 100 30 84 50 100 70 100 97 72 67 22 67 / rocket ship, left
+1CC57 / <1CC56 100 0 1 1 90> / rocket ship, up
+1CC58 / <1CC56 100 0 -1 1> / rocket ship, right
+1CC59 / <1CC56 0 100 1 1 -90> / rocket ship, down
+1CC60 / Q 44 50 33 27 F 62 40 80 22 90 22 90 78 80 78 62 60 / bomb, left
+1CC61 / <1CC60 100 6 1 1 90> / bomb, up
+1CC62 / <1CC60 100 0 -1 1> / bomb, right
+1CC63 / <1CC60 0 94 1 1 -90> / bomb, down
+1CC64 / Q 14 27 14 12 Q 32 18 16 Q 52 14 16 13 Q 72 19 15 Q 87 28 13 11 F 14 20 88 20 80 38 20 38 Q 46 44 8 Q 53 54 7 Q 55 64 7 Q 50 73 7 Q 46 83 7 Q 51 93 7 / mushroom cloud
+1CC65 / F 0 24 100 24 100 76 74 76 74 38 0 38 F 14 12 26 12 26 28 14 28 G 7 M 53 36 C 53 56 62 62 78 62 / gun, left
+1CC66 / <1CC67 0 100 1 1 -90> G 7 / gun, up
+1CC67 / <1CC65 100 0 -1 1> G 7 / gun, right
+1CC68 / <1CC67 100 0 1 1 90> G 7 / gun, down
+1CC6B / Q 50 50 50 f 50 50 -10 -10 -10 110 / disc without its left quarter
+1CC6C / Q 50 50 50 f 50 50 -10 -10 110 -10 / disc without its top quarter
+1CC6D / Q 50 50 50 f 50 50 110 -10 110 110 / disc without its right quarter
+1CC6E / Q 50 50 50 f 50 50 -10 110 110 110 / disc without its bottom quarter
+1CC6F / Q 50 50 34 E Q 39 42 4.5 Q 61 42 4.5 F 37 62 63 62 63 68 37 68 / black face
+:closed = Q 49 50 49 F 88 26 101 26 101 74 88 74 E Q 42 19 7 I
+1CC74 / <closed> / snake head, left, mouth closed
+1CC75 / <1CC76 0 100 1 1 -90> / the same, up
+1CC76 / <closed 100 0 -1 1> / the same, right
+1CC77 / <1CC76 100 0 1 1 90> / the same, down
+1CC70 / <closed> f 52 50 -10 20 -10 80 / snake head, left, mouth open
+1CC71 / <1CC72 0 100 1 1 -90> / the same, up
+1CC72 / <1CC70 100 0 -1 1> / the same, right
+1CC73 / <1CC72 100 0 1 1 90> / the same, down
+1CC78 / G 1 M 101 0 L 50 0 C -16 0 -16 100 50 100 L 101 100 L 101 87 C 34 87 34 13 101 13 Z X / energy wave, left
+1CC79 / G 1 <1CC78 100 0 1 1 90> X / energy wave, up
+1CC7A / G 1 <1CC78 100 0 -1 1> X / energy wave, right
+1CC7B / G 1 <1CC78 0 100 1 1 -90> X / energy wave, down
+1CC7C / G 10 M 5 5 L 5 95 L 95 95 L 95 5 L 27 5 L 27 73 L 73 73 L 73 27 L 49 27 L 49 52 / square spiral
+1CC7D / G 10 <1CC7C 100 0 1 1 90> / square spiral
+1CC7E / G 10 <1CC7C 100 100 1 1 180> / square spiral
+1CC7F / G 10 <1CC7C 0 100 1 1 -90> / square spiral
+1CC81 / <1CC80 100 0 1 1 90> / the same, up
+1CC82 / <1CC80 100 0 -1 1> / the same, right
+1CC83 / <1CC80 0 100 1 1 -90> / the same, down
+1CC85 / G 10 M -6 14 L 106 14 M -6 86 L 106 86 M 12 14 L 12 86 M 37 14 L 37 86 M 63 14 L 63 86 M 88 14 L 88 86 / ladder, level
+1CC86 / G 9 M 5 52 L 5 95 L 92 95 Z / pointer, lower left
+1CC87 / G 9 <1CC86 100 0 -1 1> / pointer, lower right
+1CC88 / G 10 O 17 50 12 12 O 83 50 12 12 / two rings
+1CC89 / G 9 M 6 6 L 32 32 M 32 6 L 6 32 M 68 6 L 94 32 M 94 6 L 68 32 M 6 68 L 32 94 M 32 68 L 6 94 M 68 68 L 94 94 M 94 68 L 68 94 / four small crosses
+1CC8A / G 9 M 5 38 L 38 5 M 62 5 L 95 38 M 5 62 L 38 95 M 95 62 L 62 95 / four corner lines
+1CC8B / F 0 0 38 0 0 38 F 62 0 100 0 100 38 F 0 62 38 100 0 100 F 100 62 100 100 62 100 / four corner triangles
+1CC8C / G 9 B 5 5 95 95 M 73 8 L 36 45 M 92 73 L 55 36 M 27 92 L 64 55 M 8 27 L 45 64 / aperture
+1CC91 / G 9 M -6 50 L 106 50 M 12 32 L 12 68 M 37 32 L 37 68 M 63 32 L 63 68 M 88 32 L 88 68 / line with four ticks
+1CC92 / G 2 M 1 50 C 14 22 40 16 56 34 C 70 48 84 46 99 22 L 99 78 C 84 54 70 52 56 66 C 40 84 14 78 1 50 Z X E Q 28 40 6 / fish, left
+1CC93 / G 2 <1CC92 100 0 -1 1> / fish, right
+1CC94 / G 2 <1CC92> F -8 49 36 57 0 72 / fish, left, mouth open
+1CC95 / G 2 <1CC94 100 0 -1 1> / fish, right, mouth open
+1CC96 / Q 38 48 27 26 F 14 38 14 60 6 50 F 58 42 84 58 84 40 80 48 58 66 F 78 50 96 36 96 66 G 9 M 34 40 L 34 6 C 68 0 68 34 44 52 E Q 22 38 6 I G 6 M 38 72 L 42 92 F 24 100 30 90 40 87 50 90 58 100 / flapping bird
+:car = F 0 32 100 32 100 70 0 70 F 0 1 36 1 36 21 0 21 F 64 1 100 1 100 21 64 21 F 0 79 36 79 36 99 0 99 F 64 79 100 79 100 99 64 99 F 14 20 24 20 24 80 14 80 F 76 20 86 20 86 80 76 80
+1CC97 / <car> f 10 44 38 44 38 58 10 58 / racing car, left
+1CC98 / <1CC97 100 0 1 1 90> / racing car, up
+1CC99 / <1CC97 100 0 -1 1> / racing car, right
+1CC9A / <1CC97 0 100 1 1 -90> / racing car, down
+1CC9B / <car> / racing car, level
+1CC9C / <car 100 0 1 1 90> / racing car, upright
+1CC9D / F 30 10 70 10 70 90 30 90 F 1 0 21 0 21 36 1 36 F 79 0 99 0 99 36 79 36 F 1 64 21 64 21 100 1 100 F 79 64 99 64 99 100 79 100 F 20 13 80 13 80 22 20 22 F 20 78 80 78 80 87 20 87 / go-kart, upright
+1CC9E / F 0 24 78 24 78 50 30 50 30 36 0 36 G 3 M 26 50 L 88 50 C 103 50 101 64 95 71 L 84 84 L 30 84 L 18 71 C 10 62 12 50 26 50 Z X E F 44 61 70 61 66 73 48 73 / tank, left
+1CC9F / G 3 <1CC9E 100 0 -1 1> / tank, right
+1CCA0 / F 0 50 52 50 101 0 101 100 0 100 / rocket booster, left
+1CCA1 / <1CCA0 100 0 -1 1> / rocket booster, right
+1CCA2 / F 0 50 101 50 101 100 0 100 F 66 52 101 16 101 33 82 52 E F 25 62 75 62 75 88 25 88 / roller coaster car, left
+1CCA3 / <1CCA2 100 0 -1 1> / roller coaster car, right
+1CCA4 / G 2 M 102 51 L 36 51 C 14 53 1 68 1 77 C 1 88 14 99 36 99 L 102 99 Z X G 12 M 106 6 C 72 6 56 28 56 54 / flying saucer, left half
+1CCA5 / G 2 <1CCA4 100 0 -1 1> / flying saucer, right half
+1CCFA / Q 15 28 14 10 G 12 M 14 26 C 28 16 36 24 36 40 L 36 74 C 36 92 56 92 56 74 L 56 40 C 56 24 76 24 76 40 L 76 72 C 76 92 94 92 94 76 F 88 78 100 78 98 58 / snake
+1CCFB / G 3 M 2 62 C 12 40 30 34 50 34 C 70 34 88 40 98 62 C 88 68 70 66 50 66 C 30 66 12 68 2 62 Z X G 9 M 25 40 C 25 8 75 8 75 40 O 33 70 10 10 O 67 70 10 10 / flying saucer
+1CCFC / G 9 M 50 6 C 36 6 38 24 36 44 C 34 60 6 62 6 80 C 8 96 28 89 34 89 C 42 89 44 94 50 94 C 56 94 58 89 66 89 C 72 89 92 96 94 80 C 94 62 66 60 64 44 C 62 24 64 6 50 6 Z / nose
+1CDF5 / F 36 2 64 2 94 38 6 38 F 25 36 75 36 75 62 62 98 38 98 25 62 E F 39 26 61 26 61 60 39 60 I G 10 M 27 52 L 7 64 L 7 95 L 22 95 M 73 52 L 93 64 L 93 95 L 78 95 / moon lander
+:plane = Q 50 16 6 14 F 44 16 56 16 56 38 92 62 92 72 56 60 54 82 68 92 68 98 50 94 32 98 32 92 46 82 44 60 8 72 8 62 44 38
+1CDF8 / <plane 0 100 1 -1> / airplane, down
+1CDF9 / <plane 0 100 1 1 -90> / airplane, left
+1CDFA / <plane 22 40 .56 .56> / small airplane, up
+1CDFB / G 13 O 50 50 34 20 Q 50 20 12 Q 13 37 12 Q 87 37 12 Q 26 74 12 Q 74 74 12 / frog, up
+1CDFC / G 13 <1CDFB 0 100 1 -1> / frog, down
+1CDFD / Q 44 18 7 Q 32 30 7 Q 58 30 7 Q 70 30 7 Q 32 42 7 Q 46 42 7 Q 58 42 7 Q 82 42 7 Q 20 55 7 Q 46 55 7 Q 58 55 7 Q 70 55 7 Q 32 68 7 Q 46 68 7 Q 70 68 7 Q 70 81 7 / explosion, first picture
+1CDFE / Q 20 8 6 Q 44 6 6 Q 66 8 6 Q 90 6 6 Q 6 20 6 Q 20 20 6 Q 66 20 6 Q 32 32 6 Q 44 32 6 Q 78 32 6 Q 92 32 6 Q 8 46 6 Q 32 46 6 Q 60 46 6 Q 72 46 6 Q 20 58 6 Q 44 58 6 Q 92 58 6 Q 8 70 6 Q 32 70 6 Q 56 70 6 Q 78 82 6 Q 92 82 6 Q 20 92 6 Q 44 94 6 Q 68 92 6 / explosion, second picture
+1CDFF / Q 56 7 6 Q 93 7 6 Q 32 20 6 Q 68 32 6 Q 7 45 6 Q 44 45 6 Q 93 57 6 Q 30 70 6 Q 58 70 6 Q 80 92 6 / explosion, third picture
+1CE00 / G 9 O 0 50 45.5 45.5 O 100 50 45.5 45.5 / two half circles, back to back
+1CE02 / F 0 78 100 78 100 88 0 88 G 10 M 30 26 L 42 62 M 70 26 L 58 62 M 8 56 L 22 70 M 92 56 L 78 70 / explosion on the horizon
+1CE05 / F 0 0 100 0 100 100 0 100 f 17 17 83 17 83 83 17 83 F 39 39 61 39 61 61 39 61 / heavy square with a dot
+1CE06 / G 9 B 35 14 65 86 M 8 50 L 92 50 / upright box with a bar
+1CE08 / G 9 M 8 6 L 92 6 L 50 56 Z M 50 56 L 50 98 / funnel
+1CE0B / G 13 O 104 50 95 43 / left half of an ellipse
+1CE0C / G 13 O -4 50 95 43 / right half of an ellipse
+1CEB0 / G 7 M -4 58 L 8 44 L 22 58 L 36 44 L 50 58 L 64 44 L 78 58 L 92 44 L 104 58 / zigzag
+1CEB1 / G 8.5 M 40 52 C 8 36 22 6 50 6 C 78 6 92 36 60 52 L 72 94 L 28 94 Z / keyhole
+1CEB2 / G 7 M 24 38 L 4 58 L 4 78 L 22 96 L 78 96 L 96 78 L 96 58 L 76 38 M 4 76 L 24 68 L 76 68 L 96 76 M 32 4 L 68 4 C 75 4 76 6 76 12 L 76 60 C 76 66 74 68 68 68 L 32 68 C 26 68 24 66 24 60 L 24 12 C 24 6 26 4 32 4 Z V G 3.5 M 30 70 L 54 94 M 44 70 L 68 94 M 58 70 L 80 92 M 70 70 L 46 94 M 56 70 L 32 94 M 42 70 L 20 92 / old computer with an upright screen
+1CEBA / G 10 M 8 5 L 92 5 C 92 62 72 64 50 64 C 28 64 8 62 8 5 Z M 50 64 L 50 95 M 12 95 L 88 95 / fragile
+1CEBB / G 11 B 6 6 94 94 F 24 24 36 24 36 36 24 36 F 44 24 56 24 56 36 44 36 F 64 24 76 24 76 36 64 36 F 24 46 36 46 36 58 24 58 F 44 46 56 46 56 58 44 58 F 64 46 76 46 76 58 64 58 F 24 68 36 68 36 80 24 80 F 44 68 56 68 56 94 44 94 F 64 68 76 68 76 80 64 80 / office building
+1CEBC / Q 16 40 16 Q 84 40 16 Q 32 22 17 Q 68 22 17 Q 50 16 16 F 20 24 80 24 80 42 20 42 G 11 M 50 34 L 50 95 G 8 M 50 66 L 22 44 M 50 66 L 78 44 / tree
+1CEBD / G 3 M 50 28 C 30 14 2 26 2 58 C 2 84 20 102 38 97 C 46 95 54 95 62 97 C 80 102 98 84 98 58 C 98 26 70 14 50 28 Z X G 8.5 M 50 28 C 50 14 56 6 66 3 / apple
+1CEBE / Q 28 70 28 G 8.5 M 32 46 C 44 24 60 12 80 4 / cherry
+1CEBF / G 9 M 50 32 C 34 20 8 28 8 48 C 8 70 30 90 50 96 C 70 90 92 70 92 48 C 92 28 66 20 50 32 Z M 50 30 C 50 16 58 8 66 4 Q 34 44 4.5 Q 66 44 4.5 Q 24 56 4.5 Q 42 56 4.5 Q 58 56 4.5 Q 76 56 4.5 Q 33 68 4.5 Q 50 68 4.5 Q 67 68 4.5 Q 50 80 4.5 / strawberry
+1FBCB / F 0 24 24 0 50 26 76 0 100 24 74 50 100 76 76 100 50 74 24 100 0 76 26 50 E F 13 24 24 13 50 39 76 13 87 24 61 50 87 76 76 87 50 61 24 87 13 76 39 50 / white cross
+1FBCC / F 58 10 92 10 92 21 69 21 69 45 92 45 92 56 58 56 / small raised bracket
+1FBCD / F 38 34 50 20 62 34 62 62 50 48 38 62 / small chevron, up
+1CC69 / G 9 M 74 50 L 90 50 M 67 67 L 78.3 78.3 M 50 74 L 50 90 M 33 67 L 21.7 78.3 M 26 50 L 10 50 M 33 33 L 21.7 21.7 M 50 26 L 50 10 M 67 33 L 78.3 21.7 / eight rays inward
+1CC6A / G 9 M 83 50 L 96 50 M 73.3 73.3 L 82.5 82.5 M 50 83 L 50 96 M 26.7 73.3 L 17.5 82.5 M 17 50 L 4 50 M 26.7 26.7 L 17.5 17.5 M 50 17 L 50 4 M 73.3 26.7 L 82.5 17.5 / eight rays outward
+1CC80 / F 10 45 19 41 19 59 10 55 F 28 36 37 32 37 68 28 64 F 46 27 55 23 55 77 46 73 F 64 18 73 14 73 86 64 82 F 82 9 91 5 91 95 82 91 / striped triangle

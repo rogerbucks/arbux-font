@@ -32,8 +32,8 @@ def between(*spans):
     return {u for a, b in spans for u in range(a, b)}
 
 
-SYMBOLS = between((0x2010, 0x2070), (0x20A0, 0x2150), (0x2190, 0x2C00), (0x2E00, 0x2E80), (0x3000, 0x3040), (0x10140, 0x101B0),
-                  (0x1D200, 0x1D250), (0x1D400, 0x1D800), (0x1F000, 0x1FC00))
+SYMBOLS = between((0x2010, 0x2070), (0x20A0, 0x2150), (0x2190, 0x2C00), (0x2E00, 0x2E80), (0x3000, 0x3040), (0x3200, 0x3300), (0xFFFC, 0xFFFE), (0x10140, 0x101B0),
+                  (0x1CEC0, 0x1CF00), (0x1D200, 0x1D250), (0x1D400, 0x1D800), (0x1F000, 0x1FC00))
 EVERYDAY_SYMBOLS = set(map(ord, "™−←↑→↓✓≤≥≈≠"))          # so common that they should not cost a page a second file
 GREEK = between((0x370, 0x3E2), (0x3F0, 0x400), (0x1F00, 0x2000))
 CYRILLIC = between((0x400, 0x530))
@@ -48,10 +48,13 @@ HIDDEN = {0x34F, 0x61C, *range(0x200B, 0x2010), *range(0x2028, 0x202F), *range(0
 # "early" groups are part of the first character set and "late" ones of the wide Unicode coverage. An "own" group is a subject
 # or a script by itself: it takes all of its characters.
 GROUPS = [
-    ("Music", "modern, old, chant and Kievan musical notation", "own", between((0x1D100, 0x1D1EB))),
+    ("Music", "modern, old, chant and Kievan musical notation", "own", between((0x1D100, 0x1D282))),
     ("Tiles", "mahjong tiles, dominoes and playing cards", "own", between((0x1F000, 0x1F100))),
+    ("Chess", "chess pieces turned to every side, half black, and of fairy chess", "own", between((0x1FA00, 0x1FA70))),
+    ("Computers", "block graphics and pictures of old computers", "own", between((0x1CC00, 0x1CEC0), (0x1FB00, 0x1FC00))),
+    ("Counting", "hexagrams, tetragrams, counting rods and tally marks", "own", between((0x4DC0, 0x4E00), (0x1D2C0, 0x1D380))),
     ("Alchemy", "alchemical signs", "own", between((0x1F700, 0x1F780))),
-    ("FullWidth", "full-width letters, figures and punctuation", "own", between((0x3000, 0x3001), (0xFF01, 0xFFF0))),
+    ("FullWidth", "full-width letters, figures and punctuation, and small forms", "own", between((0x3000, 0x3001), (0xFE50, 0xFE70), (0xFF01, 0xFFF0))),
     ("Symbols", "arrows, ticks, stars, circled numbers, fractions and maths signs", "early", between((0x2100, 0x2C00)) - EVERYDAY_SYMBOLS),
     ("Greek", "modern Greek letters", "early", GREEK),
     ("Cyrillic", "modern Cyrillic letters", "early", CYRILLIC),

@@ -3717,7 +3717,7 @@ U+3DE78 | 𽹸 | not measured | not measured | 𧗛: in its modern form 𥪴 abo
 U+3DE79 | 𽹹 | not measured | not measured | 䘓: in its modern form left 血 and right 臽
 U+3DE7A | 𽹺 | not measured | not measured | 𥁋: parts 大, 血
 U+3DE7B | 𽹻 | not measured | not measured | 衊: in its modern form left 血 and right 蔑
-U+3DE7C | 𽹼 | not measured | not measured | 丶: a single upright stroke
+U+3DE7C | 𽹼 | not measured | not measured | 丶: a solid drop, pointed at the top
 U+3DE7D | 𽹽 | not measured | not measured | 主: a flame stroke in an open cup, on a stem with two bars
 U+3DE7E | 𽹾 | not measured | not measured | 咅: in its modern form 立 above 口
 U+3DE7F | 𽹿 | not measured | not measured | 㰯: in its modern form left 豆 and right 欠
