@@ -630,6 +630,12 @@ def real_text(cfg, path, n, script=None):
                 top = under[w, o]; ink = [(m, (p if m else simple(skia.Op(p, slab(top), skia.kIntersect_PathOp) or skia.Path())), g) for m, p, g in ink]
             if cfg.get("midline"):                         # Ogham: the line runs through the letters on purpose. Look at the strokes above and below it
                 q = bs.params(w, o); y = q.W / 2 + (cfg["midline"] - 0.06) / 0.88 * (q.cap - q.W); h = 0.62 * q.W; band = skia.Path().addRect(skia.Rect.MakeLTRB(-9e3, y - h, 9e3, y + h))
+                whole = skia.Path()
+                for _, i, _ in ink:
+                    whole = skia.Op(whole, i, skia.kUnion_PathOp) or whole
+                b = whole.computeTightBounds(); line = skia.Path().addRect(skia.Rect.MakeLTRB(b.left() + 60, y - 3, b.right() - 60, y + 3)); gap = skia.Op(line, whole, skia.kDifference_PathOp)
+                if not re.search(cfg.get("line_ends", "$^"), t) and gap and not gap.isEmpty():      # and at the line itself: it must run on without a break
+                    note("broken line")
                 ink = [(m, simple(skia.Op(p, band, skia.kDifference_PathOp) or skia.Path()), g) for m, p, g in ink]
             solid = [i for i, x in enumerate(ink) if not x[0]]; joins = {(i, j) for i, j in zip(solid, solid[1:]) if f.names[ink[j][2]].endswith(JOINED + (".low",)) or cfg.get("ltr") and f.names[ink[i][2]].endswith(JOINED) or f.names[ink[i][2]].endswith((".half", "eyelash")) or "joins" in cfg and cfg["joins"](f.names[ink[i][2]], f.names[ink[j][2]])}      # these two are one stroke
             joins |= {(i, k) for i, j, k in zip(solid, solid[1:], solid[2:]) if f.names[ink[j][2]] == "conn" and {(i, j), (j, k)} <= joins}      # a plain piece of line between two joined letters

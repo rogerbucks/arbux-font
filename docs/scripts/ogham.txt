@@ -6,7 +6,7 @@ tools/qa_describe.py checks a font against this file.
 HOW TO READ IT
 Ogham letters are one to five strokes on a line that runs through the whole text at half height. Strokes go below the line, above it or across it, and short ones for vowels just cross it.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
-"?" after a loop means it is optional: styles differ. A slash means either is right.
+"any" means styles differ too much to say. "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
 
 CHARACTERS

@@ -8,41 +8,41 @@ SCRIPT = dict(tag="ogam", lang="sga-Ogam")
 GALLERY = ("Europe and the Caucasus", "Early Irish", "ᚑᚌᚐᚋ")
 FORMS, NOTES = table("""
 1680 / G M .00 .43 L .38 .43 J .00 .43 .38 .43 / the space between words: a plain piece of the line
-1681 / G M 0.23 .43 L 0.23 -.14 J .23 .43 .23 .43 / one stroke below the line
-1682 / G M 0.23 .43 L 0.23 -.14 M 0.452+0.35 .43 L 0.452+0.35 -.14 M .23 .43 L 0.452+0.35 .43 J .23 .43 0.452 .43 / two strokes below the line
-1683 / G M 0.23 .43 L 0.23 -.14 M 0.452+0.35 .43 L 0.452+0.35 -.14 M 0.674+0.70 .43 L 0.674+0.70 -.14 M .23 .43 L 0.674+0.70 .43 J .23 .43 0.674 .43 / three strokes below the line
-1684 / G M 0.23 .43 L 0.23 -.14 M 0.452+0.35 .43 L 0.452+0.35 -.14 M 0.674+0.70 .43 L 0.674+0.70 -.14 M 0.896+1.05 .43 L 0.896+1.05 -.14 M .23 .43 L 0.896+1.05 .43 J .23 .43 0.896 .43 / four strokes below the line
-1685 / G M 0.23 .43 L 0.23 -.14 M 0.452+0.35 .43 L 0.452+0.35 -.14 M 0.674+0.70 .43 L 0.674+0.70 -.14 M 0.896+1.05 .43 L 0.896+1.05 -.14 M 1.118+1.40 .43 L 1.118+1.40 -.14 M .23 .43 L 1.118+1.40 .43 J .23 .43 1.118 .43 / five strokes below the line
-1686 / G M 0.23 1.00 L 0.23 .43 J .23 .43 .23 .43 / one stroke above the line
-1687 / G M 0.23 1.00 L 0.23 .43 M 0.452+0.35 1.00 L 0.452+0.35 .43 M .23 .43 L 0.452+0.35 .43 J .23 .43 0.452 .43 / two strokes above the line
-1688 / G M 0.23 1.00 L 0.23 .43 M 0.452+0.35 1.00 L 0.452+0.35 .43 M 0.674+0.70 1.00 L 0.674+0.70 .43 M .23 .43 L 0.674+0.70 .43 J .23 .43 0.674 .43 / three strokes above the line
-1689 / G M 0.23 1.00 L 0.23 .43 M 0.452+0.35 1.00 L 0.452+0.35 .43 M 0.674+0.70 1.00 L 0.674+0.70 .43 M 0.896+1.05 1.00 L 0.896+1.05 .43 M .23 .43 L 0.896+1.05 .43 J .23 .43 0.896 .43 / four strokes above the line
-168A / G M 0.23 1.00 L 0.23 .43 M 0.452+0.35 1.00 L 0.452+0.35 .43 M 0.674+0.70 1.00 L 0.674+0.70 .43 M 0.896+1.05 1.00 L 0.896+1.05 .43 M 1.118+1.40 1.00 L 1.118+1.40 .43 M .23 .43 L 1.118+1.40 .43 J .23 .43 1.118 .43 / five strokes above the line
-168B / G M 0.35 1.00 L 0.11 -.14 J .23 .43 .23 .43 / one stroke that slants across the line
-168C / G M 0.35 1.00 L 0.11 -.14 M 0.572+0.35 1.00 L 0.332+0.35 -.14 M .23 .43 L 0.452+0.35 .43 J .23 .43 0.452 .43 / two strokes that slant across the line
-168D / G M 0.35 1.00 L 0.11 -.14 M 0.572+0.35 1.00 L 0.332+0.35 -.14 M 0.794+0.70 1.00 L 0.554+0.70 -.14 M .23 .43 L 0.674+0.70 .43 J .23 .43 0.674 .43 / three strokes that slant across the line
-168E / G M 0.35 1.00 L 0.11 -.14 M 0.572+0.35 1.00 L 0.332+0.35 -.14 M 0.794+0.70 1.00 L 0.554+0.70 -.14 M 1.016+1.05 1.00 L 0.776+1.05 -.14 M .23 .43 L 0.896+1.05 .43 J .23 .43 0.896 .43 / four strokes that slant across the line
-168F / G M 0.35 1.00 L 0.11 -.14 M 0.572+0.35 1.00 L 0.332+0.35 -.14 M 0.794+0.70 1.00 L 0.554+0.70 -.14 M 1.016+1.05 1.00 L 0.776+1.05 -.14 M 1.238+1.40 1.00 L 0.998+1.40 -.14 M .23 .43 L 1.118+1.40 .43 J .23 .43 1.118 .43 / five strokes that slant across the line
-1690 / G M 0.23 .61 L 0.23 .25 J .23 .43 .23 .43 / one short stroke across the line
-1691 / G M 0.23 .61 L 0.23 .25 M 0.452+0.35 .61 L 0.452+0.35 .25 M .23 .43 L 0.452+0.35 .43 J .23 .43 0.452 .43 / two short strokes across the line
-1692 / G M 0.23 .61 L 0.23 .25 M 0.452+0.35 .61 L 0.452+0.35 .25 M 0.674+0.70 .61 L 0.674+0.70 .25 M .23 .43 L 0.674+0.70 .43 J .23 .43 0.674 .43 / three short strokes across the line
-1693 / G M 0.23 .61 L 0.23 .25 M 0.452+0.35 .61 L 0.452+0.35 .25 M 0.674+0.70 .61 L 0.674+0.70 .25 M 0.896+1.05 .61 L 0.896+1.05 .25 M .23 .43 L 0.896+1.05 .43 J .23 .43 0.896 .43 / four short strokes across the line
-1694 / G M 0.23 .61 L 0.23 .25 M 0.452+0.35 .61 L 0.452+0.35 .25 M 0.674+0.70 .61 L 0.674+0.70 .25 M 0.896+1.05 .61 L 0.896+1.05 .25 M 1.118+1.40 .61 L 1.118+1.40 .25 M .23 .43 L 1.118+1.40 .43 J .23 .43 1.118 .43 / five short strokes across the line
+1681 / G M 0.23 0.43 L 0.23 -0.14 J .23 .43 0.230 .43 0.040 0.420 / one stroke below the line
+1682 / G M 0.23 0.43 L 0.23 -0.14 M 0.449 0.43 L 0.449 -0.14 M .23 .43 L 0.449 .43 J .23 .43 0.449 .43 0.040 0.639 / two strokes below the line
+1683 / G M 0.23 0.43 L 0.23 -0.14 M 0.449 0.43 L 0.449 -0.14 M 0.668 0.43 L 0.668 -0.14 M .23 .43 L 0.668 .43 J .23 .43 0.668 .43 0.040 0.858 / three strokes below the line
+1684 / G M 0.23 0.43 L 0.23 -0.14 M 0.449 0.43 L 0.449 -0.14 M 0.668 0.43 L 0.668 -0.14 M 0.887 0.43 L 0.887 -0.14 M .23 .43 L 0.887 .43 J .23 .43 0.887 .43 0.040 1.077 / four strokes below the line
+1685 / G M 0.23 0.43 L 0.23 -0.14 M 0.449 0.43 L 0.449 -0.14 M 0.668 0.43 L 0.668 -0.14 M 0.887 0.43 L 0.887 -0.14 M 1.106 0.43 L 1.106 -0.14 M .23 .43 L 1.106 .43 J .23 .43 1.106 .43 0.040 1.296 / five strokes below the line
+1686 / G M 0.23 1.00 L 0.23 0.43 J .23 .43 0.230 .43 0.040 0.420 / one stroke above the line
+1687 / G M 0.23 1.00 L 0.23 0.43 M 0.449 1.00 L 0.449 0.43 M .23 .43 L 0.449 .43 J .23 .43 0.449 .43 0.040 0.639 / two strokes above the line
+1688 / G M 0.23 1.00 L 0.23 0.43 M 0.449 1.00 L 0.449 0.43 M 0.668 1.00 L 0.668 0.43 M .23 .43 L 0.668 .43 J .23 .43 0.668 .43 0.040 0.858 / three strokes above the line
+1689 / G M 0.23 1.00 L 0.23 0.43 M 0.449 1.00 L 0.449 0.43 M 0.668 1.00 L 0.668 0.43 M 0.887 1.00 L 0.887 0.43 M .23 .43 L 0.887 .43 J .23 .43 0.887 .43 0.040 1.077 / four strokes above the line
+168A / G M 0.23 1.00 L 0.23 0.43 M 0.449 1.00 L 0.449 0.43 M 0.668 1.00 L 0.668 0.43 M 0.887 1.00 L 0.887 0.43 M 1.106 1.00 L 1.106 0.43 M .23 .43 L 1.106 .43 J .23 .43 1.106 .43 0.040 1.296 / five strokes above the line
+168B / G M 0.33 1.00 L 0.13 -0.14 J .23 .43 0.230 .43 0.025 0.435 / one stroke that slants across the line
+168C / G M 0.33 1.00 L 0.13 -0.14 M 0.549 1.00 L 0.349 -0.14 M .23 .43 L 0.449 .43 J .23 .43 0.449 .43 0.025 0.654 / two strokes that slant across the line
+168D / G M 0.33 1.00 L 0.13 -0.14 M 0.549 1.00 L 0.349 -0.14 M 0.768 1.00 L 0.568 -0.14 M .23 .43 L 0.668 .43 J .23 .43 0.668 .43 0.025 0.873 / three strokes that slant across the line
+168E / G M 0.33 1.00 L 0.13 -0.14 M 0.549 1.00 L 0.349 -0.14 M 0.768 1.00 L 0.568 -0.14 M 0.987 1.00 L 0.787 -0.14 M .23 .43 L 0.887 .43 J .23 .43 0.887 .43 0.025 1.092 / four strokes that slant across the line
+168F / G M 0.33 1.00 L 0.13 -0.14 M 0.549 1.00 L 0.349 -0.14 M 0.768 1.00 L 0.568 -0.14 M 0.987 1.00 L 0.787 -0.14 M 1.206 1.00 L 1.006 -0.14 M .23 .43 L 1.106 .43 J .23 .43 1.106 .43 0.025 1.311 / five strokes that slant across the line
+1690 / G M 0.23 0.59 L 0.23 0.27 J .23 .43 0.230 .43 0.040 0.420 / one short stroke across the line
+1691 / G M 0.23 0.59 L 0.23 0.27 M 0.449 0.59 L 0.449 0.27 M .23 .43 L 0.449 .43 J .23 .43 0.449 .43 0.040 0.639 / two short strokes across the line
+1692 / G M 0.23 0.59 L 0.23 0.27 M 0.449 0.59 L 0.449 0.27 M 0.668 0.59 L 0.668 0.27 M .23 .43 L 0.668 .43 J .23 .43 0.668 .43 0.040 0.858 / three short strokes across the line
+1693 / G M 0.23 0.59 L 0.23 0.27 M 0.449 0.59 L 0.449 0.27 M 0.668 0.59 L 0.668 0.27 M 0.887 0.59 L 0.887 0.27 M .23 .43 L 0.887 .43 J .23 .43 0.887 .43 0.040 1.077 / four short strokes across the line
+1694 / G M 0.23 0.59 L 0.23 0.27 M 0.449 0.59 L 0.449 0.27 M 0.668 0.59 L 0.668 0.27 M 0.887 0.59 L 0.887 0.27 M 1.106 0.59 L 1.106 0.27 M .23 .43 L 1.106 .43 J .23 .43 1.106 .43 0.040 1.296 / five short strokes across the line
 1695 / G M .05 1.00 L .42 -.14 M .42 1.00 L .05 -.14 J .23 .43 .23 .43 / a cross like Latin X on the line
 1696 / G M .34 .96 L .05 .43 L .34 -.10 L .63 .43 L .34 .96 M .05 .43 L .63 .43 J .05 .43 .63 .43 / a diamond on the line
-1697 / G M .17 .43 L .68 .43 M .17 .43 L .17 -.11 L .68 -.11 L .68 .18 L .46 .18 J .17 .43 .68 .43 / a square spiral below the line
-1698 / G W .5 M .03 .43 L .63 -.14 M .25 .43 L .85 -.14 M .63 .43 L .03 -.14 M .85 .43 L .25 -.14 M .03 .43 L .85 .43 J .03 .43 .85 .43 / a lattice of two crosses below the line
-1699 / G W .5 M .15 1.48 L .15 .43 M .42 1.48 L .42 .43 M .68 1.48 L .68 .43 M .94 1.48 L .94 .43 M .03 1.37 L 1.06 1.37 M .03 1.15 L 1.06 1.15 M .03 .92 L 1.06 .92 M .03 .70 L 1.06 .70 M .15 .43 L .94 .43 J .15 .43 .94 .43 / a grid of four stems and four bars above the line
+1697 / G W 0.6 M 0.17 .43 L 0.62 .43 M 0.17 .43 L 0.17 -.11 L 0.62 -.11 L 0.62 0.19 L 0.43 0.19 E J 0.17 .43 0.62 .43 0.00 0.81 / a square spiral below the line
+1698 / G W 0.3 M 0.05 .43 L 0.82 .43 M 0.05 .43 L 0.61 -.14 M 0.26 .43 L 0.82 -.14 M 0.61 .43 L 0.05 -.14 M 0.82 .43 L 0.26 -.14 E J 0.05 .43 0.82 .43 -0.14 1.01 / a lattice of two crosses below the line
+1699 / G W .5 M .15 .43 L .94 .43 M .15 1.48 L .15 .43 M .42 1.48 L .42 .43 M .68 1.48 L .68 .43 M .94 1.48 L .94 .43 M .03 1.37 L 1.06 1.37 M .03 1.15 L 1.06 1.15 M .03 .92 L 1.06 .92 M .03 .70 L 1.06 .70 E J .15 .43 .94 .43 -0.15 1.24 / a grid of four stems and four bars above the line
 169A / G M .12 .20 L .71 .20 M .12 .43 L .71 .43 J .12 .43 .71 .43 / a bar under the line, apart from it
-169B / G M .06 1.00 L .42 .43 L .06 -.14 J .42 .43 .42 .43 N / the feather that opens a text: an angle that points right, where the line starts
-169C / G M .42 1.00 L .06 .43 L .42 -.14 J .06 .43 .06 .43 Y / the feather that closes a text: an angle that points left, where the line ends
+169B / G T -.06 M .06 1.00 L .42 .43 L .06 -.14 J .42 .43 .42 .43 N / the feather that opens a text: an angle that points right, where the line starts
+169C / G T 0 -.06 M .42 1.00 L .06 .43 L .42 -.14 J .06 .43 .06 .43 Y / the feather that closes a text: an angle that points left, where the line ends
 """)
 ABOUT = "Ogham letters are one to five strokes on a line that runs through the whole text at half height. Strokes go below the line, above it or across it, and short ones for vowels just cross it."
-alphabet(globals(), FORMS, words=NOTES, bold=0.62, depth=0.35, pairs=lambda a, b: False, always=tuple(u for u, t in FORMS.items() if "J " in t))
+alphabet(globals(), FORMS, words=NOTES, bold=0.5, depth=0.35, pairs=lambda a, b: False, always=tuple(u for u, t in FORMS.items() if "J " in t))
 METRICS = (1360, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 QA = dict(
     code="Ogam", ocr=None, letters=[c for c in _l if c not in " "], words=_words, ref="ᚏ",
-    trusted=["npm/noto-sans-ogham"], pointed=_words, room=(-560, 1530), midline=0.43)
+    trusted=["npm/noto-sans-ogham"], pointed=_words, room=(-560, 1530), midline=0.43, line_ends="[\u169b\u169c]")
 ACCEPTED = {}

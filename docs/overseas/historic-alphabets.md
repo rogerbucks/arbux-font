@@ -12,7 +12,7 @@ Check 2 compares with one published font for each script unless the row says oth
 | Script | Characters | Check 2, Regular, per 1,000 at 12, 16, 40px | Known weak spots |
 |---|---|---|---|
 | Old Italic, 2026-12-26 | 39 | matching: 51, 51, 51 | The numbers 𐌠 and 𐌢 have the shape of the letters 𐌉 and 𐌗, so they are matched with each other |
-| Ogham, 2026-12-26 | 29 | matching: 36, 36, 36 | Letters differ only in their number of strokes, which stand as far apart as in the Unicode chart. In ExtraBold they stand a little wider, to keep them countable, so matching rises to 464 there. Check 4 leaves out the line that runs through every letter |
+| Ogham, 2026-12-26 | 29 | matching: 36, 36, 36 | Letters differ only in their number of strokes. The strokes keep the same distance in every weight, and the twenty stroke letters have the same room at each side, as in the Unicode chart. The line runs through a text without a break and is equally thick in every letter |
 | Runic, 2026-12-26 | 86 | matching: 46, 12, 12 | ᛂ and ᛡ look the same as another rune, so they are left out of the matching. No kerning |
 | Gothic, 2026-12-26 | 27 | matching: 0, 0, 0 | None found |
 | Old Permic, 2026-12-26 | 43, with 5 signs | matching: 0, 0, 0 | No kerning |
