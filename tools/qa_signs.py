@@ -5,6 +5,7 @@
   2 matching   each sign, brought to one size (as it is, and stretched to a square: some of ours are wider), is compared with every published sign of the script: is its own the nearest?
   3 room       nothing is cut off above or below, and signs keep their distance, at Light, Regular and ExtraBold
   4 bold       holes that are open in Regular and closed in ExtraBold
+  6 text       where a script's module has text_test(face): signs that turn, fill, join or stack do so in real text
   5 words      docs/scripts/<name>.txt: how wide each sign is for its height, against the published sign
 Usage: python3 tools/qa_signs.py script [--list]     --write first makes docs/scripts/<name>.txt from the plain words in tools/signs/ and the published fonts
 """
@@ -109,6 +110,9 @@ def main():
     print("3 room:", "PASS" if not cut and not tight else f"cut off (units): {' '.join(f'{u:04X}:{v}' for u, v in list(cut.items())[:None if full else 24])} ; too near the next sign: {say(list(tight))}")
     h = [(u, holes(at(400, u)), holes(at(800, u))) for u in have]; shut = [u for u, a, z in h if z < a]; much = [u for u, a, z in h if a - z > max(1, .34 * a)]
     print(f"4 bold: {len(have) - len(shut)} of {len(have)} keep every hole open; {len(much)} lose more than a third:", say(much) or "none")
+    import importlib
+    if test := getattr(importlib.import_module(f"script_{script}"), "text_test", None):
+        n, wrong = test(F[400]); print(f"6 text: {n - len(wrong)} of {n} set as they should", "PASS" if not wrong else "LOOK " + " ".join(wrong if full else wrong[:24]))
 
 
 if __name__ == "__main__":

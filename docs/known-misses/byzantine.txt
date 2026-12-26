@@ -1,0 +1,2 @@
+# Byzantine Music: checks not passed yet. check | most misses allowed | reason
+signs | 59 | Looked at one by one beside the published font and the Unicode chart, 2026-12-26: the same signs with an even line, where the published font has very thin and very thick parts and flatter shapes. More in docs/overseas/chant-and-numbers.md. 187 of 246 nearest to their own published sign (76.0%), 235 in the first five; median likeness 0.82 LOOK

@@ -1,0 +1,196 @@
+ZNAMENNY: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+The signs are strokes, hooks and short thick dots, in many combinations. Small letters and marks beside a sign give the pitch.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+1CF00 | 𜼀 | 83 | 70 | mark gorazdo nizko s kryzhem on left
+U+1CF01 | 𜼁 | 96 | 69 | mark nizko s kryzhem on left
+U+1CF02 | 𜼂 | 78 | 52 | mark tsata on left
+U+1CF03 | 𜼃 | 101 | 32 | mark gorazdo nizko on left
+U+1CF04 | 𜼄 | 117 | 31 | mark nizko on left
+U+1CF05 | 𜼅 | 100 | 13 | mark sredne on left
+U+1CF06 | 𜼆 | 182 | 32 | mark malo povyshe on left
+U+1CF07 | 𜼇 | 119 | 32 | mark povyshe on left
+U+1CF08 | 𜼈 | 121 | 32 | mark vysoko on left
+U+1CF09 | 𜼉 | 125 | 47 | mark malo povyshe s khokhlom on left
+U+1CF0A | 𜼊 | 82 | 46 | mark povyshe s khokhlom on left
+U+1CF0B | 𜼋 | 83 | 46 | mark vysoko s khokhlom on left
+U+1CF0C | 𜼌 | 83 | 70 | mark gorazdo nizko s kryzhem on right
+U+1CF0D | 𜼍 | 96 | 69 | mark nizko s kryzhem on right
+U+1CF0E | 𜼎 | 78 | 52 | mark tsata on right
+U+1CF0F | 𜼏 | 101 | 32 | mark gorazdo nizko on right
+U+1CF10 | 𜼐 | 117 | 31 | mark nizko on right
+U+1CF11 | 𜼑 | 100 | 13 | mark sredne on right
+U+1CF12 | 𜼒 | 182 | 32 | mark malo povyshe on right
+U+1CF13 | 𜼓 | 119 | 32 | mark povyshe on right
+U+1CF14 | 𜼔 | 121 | 32 | mark vysoko on right
+U+1CF15 | 𜼕 | 125 | 47 | mark malo povyshe s khokhlom on right
+U+1CF16 | 𜼖 | 82 | 46 | mark povyshe s khokhlom on right
+U+1CF17 | 𜼗 | 83 | 46 | mark vysoko s khokhlom on right
+U+1CF18 | 𜼘 | 88 | 74 | mark tsata s kryzhem
+U+1CF19 | 𜼙 | 98 | 74 | mark malo povyshe s kryzhem
+U+1CF1A | 𜼚 | 257 | 32 | mark stranno malo povyshe
+U+1CF1B | 𜼛 | 90 | 74 | mark povyshe s kryzhem
+U+1CF1C | 𜼜 | 205 | 32 | mark povyshe stranno
+U+1CF1D | 𜼝 | 90 | 74 | mark vysoko s kryzhem
+U+1CF1E | 𜼞 | 262 | 32 | mark malo povyshe stranno
+U+1CF1F | 𜼟 | 248 | 32 | mark gorazdo vysoko
+U+1CF20 | 𜼠 | 75 | 32 | mark zelo
+U+1CF21 | 𜼡 | 83 | 32 | mark on
+U+1CF22 | 𜼢 | 88 | 34 | mark ravno
+U+1CF23 | 𜼣 | 2273 | 4 | mark tikhaya
+U+1CF24 | 𜼤 | 145 | 32 | mark borzaya
+U+1CF25 | 𜼥 | 94 | 52 | mark udarka
+U+1CF26 | 𜼦 | 100 | 33 | mark podvertka
+U+1CF27 | 𜼧 | 196 | 32 | mark lomka
+U+1CF28 | 𜼨 | 120 | 19 | mark kupnaya
+U+1CF29 | 𜼩 | 120 | 19 | mark kachka
+U+1CF2A | 𜼪 | 83 | 32 | mark zevok
+U+1CF2B | 𜼫 | 168 | 24 | mark skoba
+U+1CF2C | 𜼬 | 60 | 19 | mark razseka
+U+1CF2D | 𜼭 | 112 | 34 | mark kryzh on left
+U+1CF30 | 𜼰 | 56 | 34 | tonal range mark mrachno
+U+1CF31 | 𜼱 | 78 | 57 | tonal range mark svetlo
+U+1CF32 | 𜼲 | 88 | 80 | tonal range mark tresvetlo
+U+1CF33 | 𜼳 | 56 | 34 | mark zaderzhka
+U+1CF34 | 𜼴 | 56 | 34 | mark demestvenny zaderzhka
+U+1CF35 | 𜼵 | 17 | 61 | mark otsechka
+U+1CF36 | 𜼶 | 81 | 40 | mark podchashie
+U+1CF37 | 𜼷 | 34 | 96 | mark podchashie with vertical stroke
+U+1CF38 | 𜼸 | 81 | 40 | mark chashka
+U+1CF39 | 𜼹 | 157 | 45 | mark chashka polnaya
+U+1CF3A | 𜼺 | 81 | 40 | mark oblachko
+U+1CF3B | 𜼻 | 80 | 40 | mark sorochya nozhka
+U+1CF3C | 𜼼 | 82 | 32 | mark tochka
+U+1CF3D | 𜼽 | 42 | 68 | mark dvoetochie
+U+1CF3E | 𜼾 | 17 | 61 | attaching vertical omet
+U+1CF3F | 𜼿 | 60 | 55 | mark curved omet
+U+1CF40 | 𜽀 | 43 | 61 | mark kryzh
+U+1CF41 | 𜽁 | 358 | 9 | lower tonal range indicator
+U+1CF42 | 𜽂 | 111 | 102 | priznak modifier level-2
+U+1CF43 | 𜽃 | 84 | 122 | priznak modifier level-3
+U+1CF44 | 𜽄 | 82 | 124 | priznak modifier direction flip
+U+1CF45 | 𜽅 | 140 | 102 | priznak modifier kryzh
+U+1CF46 | 𜽆 | 89 | 114 | priznak modifier rog
+U+1CF50 | 𜽐 | 104 | 109 | kryuk
+U+1CF51 | 𜽑 | 104 | 109 | kryuk tikhy
+U+1CF52 | 𜽒 | 107 | 109 | paraklit
+U+1CF53 | 𜽓 | 98 | 115 | dva v chelnu
+U+1CF54 | 𜽔 | 104 | 109 | klyuch
+U+1CF55 | 𜽕 | 116 | 109 | zanozhek
+U+1CF56 | 𜽖 | 27 | 93 | stopitsa
+U+1CF57 | 𜽗 | 55 | 93 | stopitsa s ochkom
+U+1CF58 | 𜽘 | 87 | 93 | perevodka
+U+1CF59 | 𜽙 | 80 | 93 | perevodka nepostoyannaya
+U+1CF5A | 𜽚 | 42 | 93 | stopitsa with sorochya nozhka
+U+1CF5B | 𜽛 | 68 | 93 | chelyustka
+U+1CF5C | 𜽜 | 41 | 102 | palka
+U+1CF5D | 𜽝 | 52 | 70 | zapyataya
+U+1CF5E | 𜽞 | 49 | 117 | golubchik borzy
+U+1CF5F | 𜽟 | 97 | 87 | golubchik tikhy
+U+1CF60 | 𜽠 | 62 | 77 | golubchik mrachny
+U+1CF61 | 𜽡 | 51 | 92 | golubchik svetly
+U+1CF62 | 𜽢 | 63 | 108 | golubchik tresvetly
+U+1CF63 | 𜽣 | 99 | 132 | vrakhiya prostaya
+U+1CF64 | 𜽤 | 128 | 130 | vrakhiya mrachnaya
+U+1CF65 | 𜽥 | 131 | 146 | vrakhiya svetlaya
+U+1CF66 | 𜽦 | 133 | 162 | vrakhiya tresvetlaya
+U+1CF67 | 𜽧 | 98 | 133 | vrakhiya klyuchevaya prostaya
+U+1CF68 | 𜽨 | 127 | 131 | vrakhiya klyuchevaya mrachnaya
+U+1CF69 | 𜽩 | 130 | 147 | vrakhiya klyuchevaya svetlaya
+U+1CF6A | 𜽪 | 132 | 162 | vrakhiya klyuchevaya tresvetlaya
+U+1CF6B | 𜽫 | 114 | 63 | double zapyataya
+U+1CF6C | 𜽬 | 117 | 114 | reversed chelyustka
+U+1CF6D | 𜽭 | 77 | 116 | derbitsa
+U+1CF6E | 𜽮 | 76 | 152 | khamilo
+U+1CF6F | 𜽯 | 36 | 101 | chashka
+U+1CF70 | 𜽰 | 104 | 109 | podchashie
+U+1CF71 | 𜽱 | 104 | 109 | skameytsa mrachnaya
+U+1CF72 | 𜽲 | 103 | 110 | skameytsa svetlaya
+U+1CF73 | 𜽳 | 96 | 118 | skameytsa tresvetlaya
+U+1CF74 | 𜽴 | 103 | 110 | skameytsa tikhaya
+U+1CF75 | 𜽵 | 104 | 109 | demestvenny klyuch
+U+1CF76 | 𜽶 | 111 | 110 | skameytsa klyuchevaya svetlaya
+U+1CF77 | 𜽷 | 113 | 135 | skameytsa klyuchenepostoyannaya
+U+1CF78 | 𜽸 | 111 | 110 | skameytsa klyuchevaya tikhaya
+U+1CF79 | 𜽹 | 98 | 115 | skameytsa dvoechelnaya prostaya
+U+1CF7A | 𜽺 | 111 | 116 | skameytsa dvoechelnaya svetlaya
+U+1CF7B | 𜽻 | 113 | 124 | skameytsa dvoechelnaya nepostoyannaya
+U+1CF7C | 𜽼 | 112 | 146 | skameytsa dvoechelnaya klyuchevaya
+U+1CF7D | 𜽽 | 122 | 36 | slozhitie
+U+1CF7E | 𜽾 | 70 | 83 | slozhitie s zapyatoy
+U+1CF7F | 𜽿 | 60 | 81 | slozhitie zakrytoe
+U+1CF80 | 𜾀 | 48 | 100 | slozhitie s kryzhem
+U+1CF81 | 𜾁 | 35 | 100 | kryzh
+U+1CF82 | 𜾂 | 37 | 110 | rog
+U+1CF83 | 𜾃 | 30 | 108 | fita
+U+1CF84 | 𜾄 | 166 | 71 | kobyla
+U+1CF85 | 𜾅 | 38 | 110 | zmeytsa
+U+1CF86 | 𜾆 | 42 | 84 | statya
+U+1CF87 | 𜾇 | 69 | 86 | statya s zapyatoy
+U+1CF88 | 𜾈 | 75 | 84 | statya s kryzhem
+U+1CF89 | 𜾉 | 109 | 86 | statya s zapyatoy i kryzhem
+U+1CF8A | 𜾊 | 109 | 86 | statya s kryzhem i zapyatoy
+U+1CF8B | 𜾋 | 73 | 84 | statya zakrytaya
+U+1CF8C | 𜾌 | 106 | 86 | statya zakrytaya s zapyatoy
+U+1CF8D | 𜾍 | 77 | 112 | statya s rogom
+U+1CF8E | 𜾎 | 111 | 86 | statya s dvumya zapyatymi
+U+1CF8F | 𜾏 | 120 | 91 | statya s zapyatoy i podchashiem
+U+1CF90 | 𜾐 | 87 | 84 | polkulizmy
+U+1CF91 | 𜾑 | 90 | 123 | statya nepostoyannaya
+U+1CF92 | 𜾒 | 116 | 129 | strela prostaya
+U+1CF93 | 𜾓 | 116 | 129 | strela mrachnotikhaya
+U+1CF94 | 𜾔 | 116 | 129 | strela kryzhevaya
+U+1CF95 | 𜾕 | 116 | 129 | strela polupovodnaya
+U+1CF96 | 𜾖 | 116 | 129 | strela povodnaya
+U+1CF97 | 𜾗 | 116 | 129 | strela nepostoyannaya
+U+1CF98 | 𜾘 | 116 | 129 | strela klyuchepovodnaya
+U+1CF99 | 𜾙 | 113 | 135 | strela klyuchenepostoyannaya
+U+1CF9A | 𜾚 | 112 | 132 | strela tikhaya putnaya
+U+1CF9B | 𜾛 | 109 | 136 | strela dvoechelnaya
+U+1CF9C | 𜾜 | 109 | 136 | strela dvoechelnokryzhevaya
+U+1CF9D | 𜾝 | 109 | 136 | strela dvoechelnopovodnaya
+U+1CF9E | 𜾞 | 111 | 165 | strela dvoechelnaya klyuchevaya
+U+1CF9F | 𜾟 | 111 | 165 | strela dvoechelnopovodnaya klyuchevaya
+U+1CFA0 | 𜾠 | 119 | 128 | strela gromnaya with single zapyataya
+U+1CFA1 | 𜾡 | 94 | 160 | strela gromopovodnaya with single zapyataya
+U+1CFA2 | 𜾢 | 133 | 136 | strela gromnaya
+U+1CFA3 | 𜾣 | 133 | 136 | strela gromopovodnaya
+U+1CFA4 | 𜾤 | 111 | 166 | strela gromopovodnaya with double zapyataya
+U+1CFA5 | 𜾥 | 133 | 136 | strela gromokryzhevaya
+U+1CFA6 | 𜾦 | 133 | 136 | strela gromokryzhevaya povodnaya
+U+1CFA7 | 𜾧 | 124 | 111 | mechik
+U+1CFA8 | 𜾨 | 124 | 111 | mechik povodny
+U+1CFA9 | 𜾩 | 124 | 111 | mechik klyuchevoy
+U+1CFAA | 𜾪 | 91 | 151 | mechik klyuchepovodny
+U+1CFAB | 𜾫 | 91 | 151 | mechik klyuchenepostoyanny
+U+1CFAC | 𜾬 | 146 | 111 | strela tryasoglasnaya
+U+1CFAD | 𜾭 | 146 | 111 | strela tryasopovodnaya
+U+1CFAE | 𜾮 | 128 | 126 | strela tryasostrelnaya
+U+1CFAF | 𜾯 | 116 | 117 | osoka
+U+1CFB0 | 𜾰 | 137 | 151 | osoka svetlaya
+U+1CFB1 | 𜾱 | 154 | 146 | osoka tresvetlaya
+U+1CFB2 | 𜾲 | 130 | 146 | osoka kryukovaya svetlaya
+U+1CFB3 | 𜾳 | 127 | 150 | osoka klyuchevaya svetlaya
+U+1CFB4 | 𜾴 | 152 | 150 | osoka klyuchevaya nepostoyannaya
+U+1CFB5 | 𜾵 | 122 | 129 | strela kryukovaya
+U+1CFB6 | 𜾶 | 122 | 129 | strela kryukovaya povodnaya
+U+1CFB7 | 𜾷 | 112 | 130 | strela kryukovaya gromnaya with single zapyataya
+U+1CFB8 | 𜾸 | 94 | 160 | strela kryukovaya gromopovodnaya with single zapyataya
+U+1CFB9 | 𜾹 | 133 | 136 | strela kryukovaya gromnaya
+U+1CFBA | 𜾺 | 133 | 136 | strela kryukovaya gromopovodnaya
+U+1CFBB | 𜾻 | 111 | 166 | strela kryukovaya gromopovodnaya with double zapyataya
+U+1CFBC | 𜾼 | 133 | 136 | strela kryukovaya gromokryzhevaya
+U+1CFBD | 𜾽 | 133 | 136 | strela kryukovaya gromokryzhevaya povodnaya
+U+1CFBE | 𜾾 | 146 | 111 | strela kryukovaya tryaska
+U+1CFBF | 𜾿 | 200 | 53 | kufisma
+U+1CFC0 | 𜿀 | 224 | 51 | oblako
+U+1CFC1 | 𜿁 | 44 | 108 | duda
+U+1CFC2 | 𜿂 | 48 | 101 | nemka
+U+1CFC3 | 𜿃 | 102 | 111 | pauk
