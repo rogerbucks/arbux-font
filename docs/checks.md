@@ -27,7 +27,7 @@ sums up the rest. Make that one required in the repository settings.
 
 ## Overseas scripts
 `tools/changed_scripts.py` picks the scripts. A script is checked when its drawing, description, known misses, preview font or a file its drawing
-uses has changed. When a file shared by many scripts changes, a sample of seven is checked, one for each way of building; the weekly run does the rest.
+uses has changed. When a file shared by many scripts changes, a sample of eight is checked, one for each way of building; the weekly run does the rest.
 
 `docs/known-misses/<script>.txt` lists what a script does not pass yet, one line for each check: `check | most misses allowed | reason`.
 A listed miss shows as a yellow warning on the pull request. It blocks when it gets worse than its number (for reading, by more than a tenth and one letter, because results differ a little between computers). An unlisted miss always blocks.
