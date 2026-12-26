@@ -9,7 +9,7 @@ Loops are closed rings, given as height and side: "bottom left" is a ring at the
 "any" means styles differ too much to say. "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
 Measured on one font only, because hardly any font has them: U+0F8C U+0F8D U+0F8E U+0F8F U+0FD9 U+0FDA
-Corrected by hand, because measuring gives a wrong answer there (reasons: CORRECTIONS in tools/script_tibetan.py): U+0F43 U+0F4D U+0F52 U+0F57 U+0F5C U+0F69 U+0F73 U+0F75 U+0F76 U+0F77 U+0F78 U+0F79 U+0F81 U+0F93 U+0F9D U+0FA2 U+0FA7 U+0FAC U+0FB9 U+0FC4 U+0FC5 U+0FC6 U+0FC7 U+0FC8
+Corrected by hand, because measuring gives a wrong answer there (reasons: CORRECTIONS in tools/script_tibetan.py): U+0F43 U+0F4D U+0F52 U+0F57 U+0F5C U+0F69 U+0F73 U+0F74 U+0F75 U+0F76 U+0F77 U+0F78 U+0F79 U+0F81 U+0F93 U+0F9D U+0FA2 U+0FA7 U+0FAC U+0FB9 U+0FC4 U+0FC5 U+0FC6 U+0FC7 U+0FC8
 
 CHARACTERS
 code | character | where | loops | height | below | parts | description
@@ -124,7 +124,7 @@ U+0F6C | ཬ | letter | none | normal | no | 1 | rra: the letter ra turned round
 U+0F71 | ◌ཱ | below | 0 | small | yes | 1/9 | the vowel sign aa: the small a below
 U+0F72 | ◌ི | above | 0 | small | no | 1 | the vowel sign i: a hook above that falls to the right
 U+0F73 | ◌ཱི | above and below | 0 | small | yes | 2/10 | the vowel sign ii: the sign i above and the small a below
-U+0F74 | ◌ུ | below | 0 | small | yes | 1 | the vowel sign u: a sweep below that curls up at the right
+U+0F74 | ◌ུ | below | 0 | small | yes | 1 | the vowel sign u: a sweep below that curls up at the right, into the leg of its letter
 U+0F75 | ◌ཱུ | below | 0 | small | yes | 1/2 | the vowel sign uu: the small a below, and the sign u under it
 U+0F76 | ◌ྲྀ | above and below | 0 | small | yes | 2/10 | the vowel sign vocalic r: the small ra below and the turned sign i above
 U+0F77 | ◌ཷ | above and below | 0 | small | yes | 2/3 | the vowel sign vocalic rr: the small ra and the small a below, and the turned sign i above

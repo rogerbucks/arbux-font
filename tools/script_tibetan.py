@@ -66,17 +66,28 @@ tail = lambda art: re.sub(r"([\d.-]+) (-\.\d+)\b", lambda m: f"{m[1]} {float(m[2
 
 LOWFOOT = (0xF41, 0xF4B, 0xF4C, 0xF4E, 0xF5A, 0xF5F, 0xF64, 0xF65, 0xF6B, 0xF6C)     # letters that end low at the left or in the middle: the vowel u stands a little lower
 STEM = {0xF40: .84, 0xF41: .80, 0xF42: .84, 0xF50: .78, 0xF51: .80, 0xF54: .80, 0xF55: .80, 0xF56: .80, 0xF58: .86, 0xF5D: .90, 0xF5F: .76, 0xF61: .88, 0xF63: .88, 0xF64: .84, 0xF66: .86, 0xF68: 1.02}      # where the right upright stands: the upright of ra, ya and wa below goes on from it
+LEG = {**STEM}      # where the leg ends that runs on into the vowel u. The other letters have none: under them the u stands alone (0F74.free)
+LEGY = {0xF40: .06, 0xF41: .12, 0xF42: .06, 0xF64: .06}       # these legs end a little higher
+TAILS = {0xF49: ("C .58 .55 .66 .41 .66 .23 C .66 .06 .62 -.10 .58 -.26", .58), 0xF4F: ("C .55 .57 .65 .43 .65 .26 C .65 .06 .63 -.10 .60 -.26", .60), 0xF51: ("C .82 .24 .80 .02 .80 -.26", .80),
+         0xF53: ("C .80 .10 .82 -.06 .83 -.26", .83), 0xF5E: ("C .86 .18 .90 -.04 .91 -.26", .91), 0xF67: ("C .65 .61 .73 .47 .73 .29 C .73 .08 .69 -.10 .65 -.26", .65)}      # letters whose tail runs down into the vowel u (form .u): the end of the drawing, and where it ends
 TIGHT = (0xF45, 0xF59, 0xF5E, 0xF60, 0xF63, 0xF68)      # letters with a narrow opening: their strokes grow less in bold
 rows = []
 for u, (long, short, words) in L_.items():
-    w = wide(long) + .06; key = f"t={w / 2 - (.20 if u in (0xF59, 0xF5A, 0xF5B) else -.08 if u == 0xF60 else 0):.2f} b={w / 2 + .08:.2f},{-.05 if u in LOWFOOT else .05:.2f} m={STEM.get(u, w / 2 + .36) - .36:.2f} f={w - .10:.2f}" + (f" r={w - .02:.2f}" if u in (0xF59, 0xF5A, 0xF5B) else ""); dense = "W .4 " if u in (0xF5E, 0xF60) else "W .6 " if u in TIGHT else "W .8 "
+    w = wide(long) + .06; key = f"t={w / 2 - (.20 if u in (0xF59, 0xF5A, 0xF5B) else -.08 if u == 0xF60 else 0):.2f} b={w / 2 + .08:.2f},{-.05 if u in LOWFOOT else .05:.2f} m={STEM.get(u, w / 2 + .36) - .36:.2f} f={w - .10:.2f}" + (f" r={w - .02:.2f}" if u in (0xF59, 0xF5A, 0xF5B) else "") + (f" leg={LEG[u] - .36:.2f},{LEGY.get(u, 0) - .07:.2f}" if u in LEG else ""); dense = "W .4 " if u in (0xF5E, 0xF60) else "W .6 " if u in TIGHT else "W .8 "
     rows.append(f"{u:04X} / {key} / {dense}{long} / {words}")
     if short != "-": rows.append(f"{u:04X}.alt / {key} / {dense}{short} / -")
+    under = f" leg={(LEG[u] - w / 2) * .92 - .36:.2f},{-.79 + LEGY.get(u, 0) * .8:.2f}" if u in LEG else ""
     s = u + 0x50; tall = short != "-"
     if s in (0xFAD, 0xFB1, 0xFB2): s = {0xFAD: 0xFBA, 0xFB1: 0xFBB, 0xFB2: 0xFBC}[s]
+    if u in TAILS:
+        end, x = TAILS[u]; art = long[:[m.start() for m in re.finditer("C ", long)][-end.count("C ")]] + end
+        rows.append(f"{u:04X}.u / {key} leg={x - .36:.2f},-.40 / {dense}{art} / -"); rows.append(f"{s:04X}.u / k=mid nb=0,-.86 leg={(x - w / 2) * .92 - .36:.2f},-1.08 / W {.5 if u in TIGHT else .7} {below(art, w)} / -")
+    if u == 0xF41:                                         # under kha the vowel u starts below its left stroke, which makes room
+        art = short.replace("L .06 .16", "L .06 .36"); assert art != short
+        rows.append(f"{u:04X}.u / {key} / {art} / -"); rows.append(f"{s:04X}.u / k=mid nb=0,-.86{under} / W .7 {below(art, w)} / -")
     if u in (0xF6A, 0xF6B, 0xF6C): continue
-    rows.append(f"{s:04X} / k=mid nm={(STEM.get(u, w / 2 + .39) - w / 2) * .92 - .36:.2f},-.84 nb=0,-.86 / W {.5 if u in TIGHT else .7} {below(tail(long) if tall else long, w)} / the letter {words.split(':')[0]} set below another letter{', in full' if s >= 0xFBA else ''}")
-    if tall: rows.append(f"{s:04X}.alt / k=mid nm={(STEM.get(u, w / 2 + .39) - w / 2) * .92 - .36:.2f},-.84 nb=0,-.86 / W {.5 if u in TIGHT else .7} {below(short, w)} / -")
+    rows.append(f"{s:04X} / k=mid nm={(STEM.get(u, w / 2 + .39) - w / 2) * .92 - .36:.2f},-.84 nb=0,-.86{under} / W {.5 if u in TIGHT else .7} {below(tail(long) if tall else long, w)} / the letter {words.split(':')[0]} set below another letter{', in full' if s >= 0xFBA else ''}")
+    if tall: rows.append(f"{s:04X}.alt / k=mid nm={(STEM.get(u, w / 2 + .39) - w / 2) * .92 - .36:.2f},-.84 nb=0,-.86{under} / W {.5 if u in TIGHT else .7} {below(short, w)} / -")
 # The breathy letters are a letter with ha below, ksha is ka with ssa below
 for u, a, b, words in ((0xF43, 0xF42, 0xF67, "gha: the letter ga with ha below"), (0xF4D, 0xF4C, 0xF67, "ddha: the letter dda with ha below"), (0xF52, 0xF51, 0xF67, "dha: the letter da with ha below"), (0xF57, 0xF56, 0xF67, "bha: the letter ba with ha below"),
                        (0xF5C, 0xF5B, 0xF67, "dzha: the letter dza with ha below"), (0xF69, 0xF40, 0xF65, "kssa: the letter ka with ssa below")):
@@ -90,7 +101,7 @@ P = {
     "flag": "M 0 .94 L .04 1.12 C .14 1.13 .22 1.18 .26 1.30", "i": "M -.19 1.31 C -.25 1.18 -.50 1.20 -.50 1.38 C -.50 1.51 -.38 1.57 -.25 1.57 C -.04 1.57 .11 1.36 .24 1.16", "ii": "M .19 1.31 C .25 1.18 .50 1.20 .50 1.38 C .50 1.51 .38 1.57 .25 1.57 C .04 1.57 -.11 1.36 -.24 1.16",
     "e": "M -.44 1.48 C -.16 1.48 .08 1.34 .24 1.16", "o": "M -.45 1.50 C -.26 1.48 -.10 1.34 .02 1.14 C .04 1.36 .15 1.42 .28 1.45 C .39 1.48 .46 1.54 .48 1.64", "moon": "M -.28 1.30 C -.20 1.12 .20 1.12 .28 1.30", "drop": "M .02 1.74 C .12 1.62 .10 1.48 0 1.48 C -.08 1.48 -.12 1.52 -.11 1.58",
     "curl": "M .04 1.14 C .30 1.00 .46 .40 .90 .40 C 1.12 .40 1.22 .53 1.22 .68 C 1.22 .85 1.12 .94 .99 .94 C .87 .94 .79 .86 .79 .76 C .79 .65 .90 .61 .99 .66", "wave": "M .04 .84 C .30 .72 .46 .15 .90 .15 C 1.08 .15 1.18 .24 1.26 .36",
-    "u": "M -.46 0 C -.30 -.10 -.12 -.54 .16 -.54 C .34 -.54 .44 -.43 .44 -.29 C .44 -.14 .34 -.03 .18 -.07", "slash": "M .04 .16 L .60 .74 C .74 .86 .90 .74 .90 .56 C .90 .46 .86 .38 .80 .32", "nada": "<0F60>",
+    "u": "M -.46 -.02 C -.30 -.12 -.12 -.58 .16 -.58 C .36 -.58 .50 -.47 .50 -.32 C .50 -.18 .40 -.11 .25 -.15 L .25 -.08", "uleg": "M -.34 .02 C -.20 -.08 -.02 -.52 .22 -.52 C .44 -.52 .57 -.42 .57 -.27 C .57 -.13 .48 -.06 .36 -.10 L .36 .16", "slash": "M .04 .16 L .60 .74 C .74 .86 .90 .74 .90 .56 C .90 .46 .86 .38 .80 .32", "nada": "<0F60>",
     "letter": "M .08 .70 C .14 .88 .28 .94 .40 .94 C .56 .94 .64 .86 .64 .74 C .64 .60 .44 .52 .20 .48 C .48 .54 .66 .40 .76 .18 M .18 .14 C .44 .20 .66 .10 .78 -.14", "thunder": "M .32 .74 L .32 1.06 M .08 .84 C .18 1.00 .46 1.00 .56 .84", "bell": "O .42 .80 .08 .08 M .42 .90 L .42 1.06 M .20 .94 C .30 1.04 .54 1.04 .64 .94",
     "om": "M .26 .94 L .74 .94 M .28 .94 C .13 .90 .07 .78 .09 .66 C .10 .56 .16 .50 .24 .46 M .68 .94 C .74 .74 .68 .62 .56 .52 M .40 .52 C .70 .52 .90 .34 .94 .12 M .06 .30 C .34 .16 .44 -.22 .74 -.22 C .94 -.22 1.04 -.12 1.04 .02 C 1.04 .16 .90 .20 .78 .12 <moon .48 0> <drop .48 0>",
     "ring2": "O .20 .84 .16 .18 O .20 .28 .16 .18", "loop": "O .21 .40 .15 .17", "cross": "M .06 .22 L .36 .58 M .06 .58 L .36 .22",
@@ -169,7 +180,8 @@ TABLE = stacked.rows("\n".join(rows) + """
 0F71 / k=bot nb=0,-.82 / W .5 """ + below(L_[0xF60][0], .94) + """ / the vowel sign aa: the small a below
 0F72 / k=top nt=0,.46 / W .6 M -.19-.3 1.31+.6 C -.25-.3 1.18+.2 -.50-.8 1.20+.1 -.50-.8 1.38+.7 C -.50-.8 1.51+1.3 -.38-.6 1.57+1.4 -.25-.3 1.57+1.4 C -.04 1.57+1.4 .11 1.36+.7 .24 1.16 / the vowel sign i: a hook above that falls to the right
 0F73 / k=bot / W .5 """ + below(L_[0xF60][0], .94) + """ <i> / the vowel sign ii: the sign i above and the small a below
-0F74 / k=bot nb=0,-.72 / <u> / the vowel sign u: a sweep below that curls up at the right
+0F74 / k=leg nb=0,-.72 / <uleg> / the vowel sign u: a sweep below that curls up at the right, into the leg of its letter
+0F74.free / k=bot nb=0,-.72 / <u> / -
 0F75 / k=bot / W .5 """ + below(L_[0xF60][0], .94) + """ <u 0 -.82> / the vowel sign uu: the small a below, and the sign u under it
 0F76 / k=bot / W .7 <0FB2> <ii> / the vowel sign vocalic r: the small ra below and the turned sign i above
 0F77 / k=bot / W .6 <0FB2> <0F71 0 -.50> <ii> / the vowel sign vocalic rr: the small ra and the small a below, and the turned sign i above
@@ -197,9 +209,9 @@ TABLE = stacked.rows("\n".join(rows) + """
 0F8D / k=mid nm=0,-.62 nb=0,-.58 / W .5 M -.36 -.04 L .36 -.04 M -.36 -.50 L .36 -.50 M -.28 -.04 L .28 -.50 M .28 -.04 L -.28 -.50 / the head letter for ka and kha set below: a cross between two bars
 0F8E / k=mid nm=0,-.62 nb=0,-.58 / W .8 <0F89 -.45 -.95 .95 .95> / the head letter for pa and pha set below: two arches
 0F8F / k=mid nm=0,-.62 nb=0,-.58 / W .8 <0F8C -.45 -.95 .95 .95> / the head letter with two bowls set below
-0FAD / k=mid nm=0,-.48 nb=0,-.62 / W .3 M .36 .14 L .36 -.52 M .36 -.04 L -.12 -.27 L .36 -.44 / the small wa below: a triangle on a short stem
-0FB1 / k=mid nm=0,-.56 nb=0,-.64 / W .7 M -.50 -.02 C -.34 -.12 -.14 -.15 0 -.15 C .18 -.15 .36 -.12 .36 0 L .36 .14 M -.50 -.02 C -.40 -.32 -.18 -.50 .06 -.50 C .30 -.50 .46 -.32 .58 -.08 / the small ya below: two bowls, one in the other
-0FB2 / k=mid nm=0,-.42 nb=0,-.50 / M -.46 -.04 C -.36 0 -.26 0 -.16 -.01 C .06 -.04 .24 -.16 .36 -.38 L .36 .14 / the small ra below: a stroke that falls to a short upright at the right
+0FAD / k=mid leg=0,-.55 nm=0,-.48 nb=0,-.62 / W .3 M .36 .14 L .36 -.52 M .36 -.04 L -.12 -.27 L .36 -.44 / the small wa below: a triangle on a short stem
+0FB1 / k=mid leg=0,-.67 nm=0,-.64 nb=0,-.70 / W .7 M -.44 -.06 C -.30 -.14 -.14 -.17 -.02 -.17 C .16 -.17 .28 -.12 .36 0 L .36 .14 M -.44 -.06 C -.36 -.40 -.16 -.62 .06 -.62 C .30 -.62 .46 -.44 .56 -.22 / the small ya below: two bowls, one in the other
+0FB2 / k=mid leg=0,-.48 nm=0,-.42 nb=0,-.50 / M -.46 -.04 C -.36 0 -.26 0 -.16 -.01 C .06 -.04 .24 -.16 .36 -.38 L .36 .14 / the small ra below: a stroke that falls to a short upright at the right
 0FBE / - / M .06 .94 L .94 .06 M .06 .06 L .94 .94 / the ku ru kha: a large cross
 0FBF / - / W .2 M .06 .94 L .94 .06 M .06 .06 L .94 .94 D .50 .94 1.1-7 D .50 .06 1.1-7 D .06 .50 1.1-7 D .94 .50 1.1-7 / the ku ru kha with a dot in each corner
 0FC0 / - / O .50 .50 .44 .36 / the sign of a heavy beat: a wide ring
@@ -234,13 +246,16 @@ TABLE = stacked.rows("\n".join(rows) + """
 
 def seats(name, keys, width):
     """Signs sit over and under the middle; the small flag at the end of the bar."""
-    x = (width + .06) / 2; f = stacked.point(keys["f"]) if "f" in keys else (width - .10, 0); return dict(top=(x, 0), bot=(x, 0), mid=(x, 0), flag=f)
+    x = (width + .06) / 2; f = stacked.point(keys["f"]) if "f" in keys else (width - .10, 0); return dict(top=(x, 0), bot=(x, 0), mid=(x, 0), flag=f, leg=stacked.point(keys.get("leg", f"{x - .36:.2f},0")))
 
 
 stacked.fill(globals(), TABLE, seats, K, P)
+for _x, _r in TABLE.items():                               # what a second letter offers to the vowel u
+    if "leg" in _r[1] and _r[1].get("k"): NEXT[stacked.glyph(_x)]["leg"] = stacked.point(_r[1]["leg"])
 ABOUT = """Tibetan letters hang from short bars at the top. Many have a long tail below the line. A second or third consonant stands below the first, in the same shape, and the tail above it is cut short. Vowel signs stand above or below the whole stack, and a dot at the top of the line parts the syllables."""
 # Where the measured description is wrong for this design, the right value and why
 CORRECTIONS = {
+    0x0F74: dict(where="below", loops="0", height="small", below="yes"),      # measured as a letter, because it has a seat of its own (leg)
     **{u: dict(where="above and below") for u in (0x0F73, 0x0F76, 0x0F77, 0x0F78, 0x0F79, 0x0F81)},      # signs of two halves, one over and one under the letter; the measuring only knows signs on one side
     **{u + d: dict(parts="1/2") for u in (0x0F43, 0x0F4D, 0x0F52, 0x0F57, 0x0F5C, 0x0F69) for d in (0, 0x50)},      # one letter on another: published fonts differ, letter by letter, in whether the two join
     0x0F93: dict(loops="any", parts="1/2"),      # the same: where the stems reach the bar of the letter under them, the gap between them closes
@@ -250,14 +265,17 @@ CORRECTIONS = {
 n = stacked.glyph
 B = lambda names: "[" + " ".join(n(x) for x in names) + "]"
 KIND = {x: r[1].get("k") for x, r in TABLE.items()}
-UNDER = [x for x in TABLE if KIND[x] in ("mid", "bot")]; OVER = [x for x in TABLE if KIND[x] in ("top", "flag")]
+UNDER = [x for x in TABLE if KIND[x] in ("mid", "bot", "leg")]; OVER = [x for x in TABLE if KIND[x] in ("top", "flag")]
+ATTACHED = {"uni0F74"}                                     # the vowel u runs on from the leg of its own letter, as in the published fonts; it may touch no other letter
+NOLEG = [x for x in TABLE if (TABLE[x][1].get("k") in ("mid", None) or x in ("0F71", "0F74", "0F74.free")) and "leg" not in TABLE[x][1]]
 SHORT = [x[:-4] for x in TABLE if x.endswith(".alt") and x != "0F62.alt"]
 FULL = ("0F71", "0F99", "0F99.alt", "0FAD", "0FB1", "0FB2", "0FB3")                       # what stands below the full shape of ra; all other letters take the short one
 
 
 def features(met, k):
     split = {"0F73": "0F71 0F72", "0F75": "0F71 0F74", "0F76": "0FB2 0F80", "0F77": "0FB2 0F71 0F80", "0F78": "0FB3 0F80", "0F79": "0FB3 0F71 0F80", "0F81": "0F71 0F80"}; over = B(OVER)
-    L = ["feature ccmp {", *(f" sub {n(a)} by {' '.join(n(x) for x in b.split())};" for a, b in split.items()), "} ccmp;", "feature blws {", " lookup SHORT {", *(f"  sub {n(x)}' {c}{B(UNDER)} by {n(x + '.alt')};" for x in SHORT for c in ("", over + " ")), " } SHORT;", " lookup RA {", f"  sub {n('0F62')}' {B([x for x in UNDER if KIND[x] == 'mid' and x not in FULL])} by {n('0F62.alt')};", " } RA;", "} blws;"]
+    L = ["feature ccmp {", *(f" sub {n(a)} by {' '.join(n(x) for x in b.split())};" for a, b in split.items()), "} ccmp;", "feature blws {", " lookup TAIL {", *(f"  sub {n(x[:-2])}' {n('0F74')} by {n(x)};" for x in TABLE if x.endswith(".u")), " } TAIL;", " lookup SHORT {", *(f"  sub {n(x)}' {c}{B(UNDER)} by {n(x + '.alt')};" for x in SHORT for c in ("", over + " ")), " } SHORT;", " lookup RA {", f"  sub {n('0F62')}' {B([x for x in UNDER if KIND[x] == 'mid' and x not in FULL])} by {n('0F62.alt')};", " } RA;",
+          " lookup ALONE {", f"  sub {B(NOLEG)} {n('0F74')}' by {n('0F74.free')};", " } ALONE;", "} blws;"]
     return "\n".join(L) + "\n"
 
 
@@ -271,4 +289,4 @@ QA = dict(
     # The start of the Universal Declaration of Human Rights in Tibetan, and syllables with stacks of every kind
     pointed="འགྲོ་བ་མིའི་རིགས་རྒྱུད་ཡོངས་ལ་སྐྱེས་ཙམ་ཉིད་ནས་ཆེ་མཐོངས་དང༌། ཐོབ་ཐངགི་རང་དབང་འདྲ་མཉམ་དུ་ཡོད་ལ། ཁོང་ཚོར་རང་བྱུང་གི་བློ་རྩལ་དང་བསམ་ཚུལ་བཟང་པོ་འདོན་པའི་འོས་བབས་ཀྱང་ཡོད། "
             "བོད་ཡིག བཀྲ་ཤིས་བདེ་ལེགས། རྫོང་ཁ འབྲུག་ཡུལ བསྒྲུབས རྒྱལ་པོ སྤྱན་རས་གཟིགས ཧཱུྃ༔ པདྨེ་ ཨོཾ་མ་ཎི་ གྲྭ་ཚང ལྷ་ས སྔགས རྗེ རྙིང་མ བརྒྱད ༡༢༣༤༥༦༧༨༩༠ ། ༎ ཀྵ གྷ དྷ བྷ ཌྷ ཛྷ ཧྲཱིཿ")
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ཀཁགཊཋཏཐཔཕབམཝཟལསཧཨཫགྷཌྷདྷབྷཛྷༀ༕༨༱࿄࿈ྐྑྒྔྗྚྛྜྟྠྡྤྥྦྨྫྯླྶྷྸྒྷྜྷྡྷྦྷྫྷྲྀླྀཹྲ", "the inner end of a tight hook": ["uni0F77", "uni0F80", "uni0F81"], "where two strokes meet": "༁ཝཡཤཥཀྵ༂༃༈༒༪༬༰༲ྋ࿂ྺྻྴྵྐྵྂ", "a bar or a foot that ends on an upright, as in the full letters": ["uni0F40.alt", "uni0F41.alt", "uni0F42.alt", "uni0F4A.alt", "uni0F4B.alt", "uni0F4F.alt", "uni0F50.alt", "uni0F5D.alt", "uni0F64.alt", "uni0F65.alt", "uni0F67.alt", "uni0F6B.alt", "uni0F90.alt", "uni0F91.alt", "uni0F92.alt", "uni0F9A.alt", "uni0F9B.alt", "uni0F9C.alt", "uni0F9F.alt", "uni0FA0.alt", "uni0FA1.alt", "uni0FBA.alt", "uni0FB4.alt", "uni0FB5.alt"]}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ཀཁགཊཋཏཐཔཕབམཝཟལསཧཨཫགྷཌྷདྷབྷཛྷༀ༕༨༱࿄࿈ྐྑྒྔྗྚྛྜྟྠྡྤྥྦྨྫྯླྶྷྸྒྷྜྷྡྷྦྷྫྷྲྀླྀཹྲ", "the inner end of a tight hook": ["uni0F77", "uni0F80", "uni0F81"], "where two strokes meet": "༁ཝཡཤཥཀྵ༂༃༈༒༪༬༰༲ྋ࿂ྺྻྴྵྐྵྂ", "a bar or a foot that ends on an upright, as in the full letters": ["uni0F40.alt", "uni0F41.alt", "uni0F42.alt", "uni0F4A.alt", "uni0F4B.alt", "uni0F4F.alt", "uni0F41.u", "uni0F91.u", "uni0F4F.u", "uni0F67.u", "uni0F9F.u", "uni0FA1.u", "uni0F50.alt", "uni0F5D.alt", "uni0F64.alt", "uni0F65.alt", "uni0F67.alt", "uni0F6B.alt", "uni0F90.alt", "uni0F91.alt", "uni0F92.alt", "uni0F9A.alt", "uni0F9B.alt", "uni0F9C.alt", "uni0F9F.alt", "uni0FA0.alt", "uni0FA1.alt", "uni0FBA.alt", "uni0FB4.alt", "uni0FB5.alt"]}      # looked at zoomed in (qa_zoom.py)
