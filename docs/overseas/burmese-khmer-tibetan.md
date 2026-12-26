@@ -1,13 +1,15 @@
 # Burmese, Khmer and Tibetan
 **For review, 2026-12-26.** All three are Arbux originals, drawn with the shared engine `tools/stacked.py` (letters with signs and second letters stacked above, below and beside them). They stay outside the main fonts until native readers approve them.
 
-| Script | Characters | Covers | File |
-|---|---|---|---|
-| Burmese (Myanmar) | 243 of 243 | Burmese, Shan, Karen, Mon, Kayah, Aiton, Phake, Pali and the Pa'o numbers | 126 KB |
-| Khmer | 146 of 146 | Khmer, old vowels, fortune-telling numbers and the 32 lunar dates | 77 KB |
-| Tibetan | 207 of 207 | Tibetan, Dzongkha, Ladakhi, Sanskrit in Tibetan letters, religious and astrological signs | 114 KB |
+Burmese covers Shan, Karen, Mon, Kayah, Aiton, Phake, Pali and the Pa'o numbers too. Khmer includes the fortune-telling numbers and the 32 lunar dates. Tibetan covers Dzongkha, Ladakhi, Sanskrit in Tibetan letters, and religious and astrological signs. Files: 126, 77 and 114 KB.
 
-## Check results
+| Script | Characters | Check 2, Regular, per 1,000 at 12, 16, 40px | Known weak spots |
+|---|---|---|---|
+| Burmese, 2026-12-26 | 243 | reading: 7.5, 5.4, 15.5 (middle comparison font 6.2, 4.7, 3.1), **not passed** | Check 2 not passed: the 40px size is over the limit, where the recogniser drops whole lines at random. In ExtraBold the dot below in ည့် touches slightly. The Pa'o numbers are in no comparison font, so their height is a guess. Some forms differ from the description: 4 differences in Regular, 15 in ExtraBold |
+| Khmer, 2026-12-26 | 146 | reading: 46.6, 39.3, 41.5 (middle comparison font 45.1, 36.8, 25.6), **not passed** | Check 2 not passed: the 40px size is over the limit. Check 4 not passed: some signs touch, mostly in ExtraBold, and ឡ្តុ hangs below the line. Small rings close up in ExtraBold, so many letters differ from the description there |
+| Tibetan, 2026-12-26 | 207 | reading: 72.9, 80.6, 82.8 (middle comparison font 18.3, 15.0, 13.6), **not passed** | Check 2 not passed at any size: the small ra and ya below and the vowel u are lost most often. Check 3 not passed: 8 of 37 letters stand out. The comparison fonts are pen-style and Arbux has even strokes, which may explain part of this. ཟློ and doubled signs touch. In ExtraBold i and e are mixed up at 12px and dense signs fill in. Some forms differ from the description: 38 differences in Regular, mostly religious signs |
+
+## Check results in detail
 Reading is misread letters per 1,000 at 12, 16 and 40px. Lower is better.
 
 | Check | Burmese | Khmer | Tibetan |
