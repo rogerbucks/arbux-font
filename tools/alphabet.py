@@ -19,7 +19,8 @@ stroke. x is 0 at the left edge, in units of K.q (about 0.88 of the height).
     J x y x y        where the next letter joins at the left and the letter before at the right: a bar runs from here to the edge (joining scripts)
     N, Y before J    nothing joins this letter at the left (N) or at the right (Y)
     E before J       the bar is drawn whole and ends at the letter's edges: letters that hang from a line along the top
-    (r ...) (i ...)  only when the letter joins at the right; only when it does not. (l ...) (n ...): the same for the left
+    Q before J       the bar at the right ends close to its join: letters with a leg that runs on under the letter before
+    (r ...) (i ...)  only when the letter joins at the right; only when it does not. (l ...) (n ...): the same for the left; (a ...) joined at neither side; (f ...) at the right alone; (g ...) at the left alone; (m ...) at both
 G at the start: x and y are read off a grid instead, where 1 is the letter's full height with its strokes (a stroke is 0.12 thick, so y runs .06 to .94).
 A number can carry its change in bold: .5+2 is 0.5, and 0.5 + 0.002 per unit of extra stroke. W .8 at the start: dense letters keep 80% of the
 stroke that bold adds. T .5 at the start: a sign that reaches half a capital's height under or over the letter before it (a second number: over the letter after it).
@@ -118,7 +119,7 @@ def draw(k, text, ease=1.0):
             share, = take(1)
         elif cmd == "T":
             take(2 if toks[i + 1] != "M" and re.match(r"[\d.]", toks[i + 1]) else 1)
-        elif cmd in "ENY":
+        elif cmd in "ENYQ":
             pass
         elif cmd == "A":
             take(4)
@@ -174,7 +175,7 @@ REACH = 0.11                                               # how far a joining b
 
 def joined(k, text, right, left, ease):
     """A letter that joins at these sides: (its strokes, how many of them are the letter itself, the joined edges at the left and right)."""
-    text = re.sub(r"\(([rinl]) ([^)]*)\)", lambda m: m[2] if {"r": right, "i": not right, "l": left, "n": not left}[m[1]] else "", text)
+    text = re.sub(r"\(([rinlafgm]) ([^)]*)\)", lambda m: m[2] if {"r": right, "i": not right, "l": left, "n": not left, "a": not right and not left, "f": right and not left, "g": left and not right, "m": left and right}[m[1]] else "", text)
     m = re.search(r"J ([-\d.]+) ([-\d.]+)(?: ([-\d.]+) ([-\d.]+))?", text); own = draw(k, text.replace(m[0], ""), ease); n = len(own); g = Grid(k); v = [float(x) for x in m.groups() if x]
     if re.search(r"\bE\b", text):                             # the line along the top is as thick in every letter
         own[0].wf = (k.P.W - (1 - ease) * k.up) / k.P.W
@@ -183,6 +184,8 @@ def joined(k, text, right, left, ease):
     if re.search(r"\bY\b", text):                             # the same at the right: the sign that ends an Ogham line
         right = False
     b = [s.p.computeTightBounds() for s in own if not isinstance(s, Dot)]; room = 0.02 * k.P.cap if re.search(r"\bE\b", text) else (REACH + 0.06) * k.P.cap + max(0, 0.18 * k.P.cap - max(r.right() for r in b) + min(r.left() for r in b)) / 2; xl = min(r.left() for r in b) - room if left else None; xr = max(r.right() for r in b) + room if right else None
+    if right and re.search(r"\bQ\b", text):                   # a leg that runs under the letter before: the bar ends close to its join
+        xr = g.x(v[-2]) + room
     for x, y, to in ((v[0], v[1], xl), (v[-2], v[-1], xr)):
         if to is not None:
             s = S(g.x(x), g.y(y)); s.L(to, g.y(y)); s.wf = own[0].wf if not isinstance(own[0], Dot) else 1; own.append(s)
@@ -218,12 +221,12 @@ def lowered(P, st):
     return st
 
 
-def alphabet(module, forms, small=None, words=None, spread=(1.25, 1.18), ease=0.66, depth=0, arms=(), pairs=None, bold=1.0, own=None, marks=None, high=1.0, wide=1.0, inside=None, always=(), stack=None):
+def alphabet(module, forms, small=None, words=None, spread=(1.25, 1.18), ease=0.66, depth=0, arms=(), pairs=None, bold=1.0, own=None, marks=None, high=1.0, wide=1.0, inside=None, always=(), stack=None, ltr=False):
     """Everything build_script.py needs from a script module, made from {code point: letter in the commands above}.
 
     small: {capital: small letter}, where the small letters are the capitals at a smaller size. high, wide: the letters' height and width, where 1 is a Latin capital. own: {capital: (letter, words)}, small letters with a shape of their own. words: one line for each form, in the same order.
     spread: side space of full-height and small letters. ease: the share of the bold weight kept by small letters. depth: how far below the line
-    a letter counts for its spacing. marks: {code: ("top", "bot", "mid", "left" or "right", drawing, words)}, drawn around x 0 (1 = letter height), y 0 at the letter's edge. inside: {code: (x, y)}, see places(). bold: the share of the bold weight kept by full-height letters. arms: letters that never kern with the next one. pairs: kern(a, b), if not every pair of letters. A letter with J in its drawing joins its neighbours in right-to-left text; always: joining bars that have no free form.
+    a letter counts for its spacing. marks: {code: ("top", "bot", "mid", "left" or "right", drawing, words)}, drawn around x 0 (1 = letter height), y 0 at the letter's edge. inside: {code: (x, y)}, see places(). bold: the share of the bold weight kept by full-height letters. arms: letters that never kern with the next one. pairs: kern(a, b), if not every pair of letters. A letter with J in its drawing joins its neighbours in right-to-left text, or with ltr in left-to-right text (Mongolian, lying down); always: joining bars that have no free form.
     stack: (joining sign, letters, size): a letter after the joining sign stands small under the letter before it, as in most scripts that come from Brahmi. A fourth item {code: letter in the commands above} gives
     small letters a shape of their own."""
     small = small or {}; own = own or {}; little = {v: k for k, v in small.items()}; letters = {}
@@ -235,6 +238,7 @@ def alphabet(module, forms, small=None, words=None, spread=(1.25, 1.18), ease=0.
     bodies, code = {}, {n: u for n, (u, _) in letters.items()}
     for u, text in forms.items():
         for end, (r, l) in dict([("", (False, False)), (".fina", (True, False)), (".medi", (True, True)), (".init", (False, True))]).items() if "J " in text else ():
+            r, l = (l, r) if ltr else (r, l)
             if end and u in always:
                 continue
             name = f"uni{u:04X}{end}"; r, l = (True, True) if u in always else (r, l); code[name] = u; bodies[name] = lambda P, t=text, r=r, l=l: joined(K(P, P.cap * high, wide), t, r, l, bold)

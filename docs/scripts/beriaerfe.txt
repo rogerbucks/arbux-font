@@ -1,0 +1,63 @@
+BERIAERFE: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Beria Erfe has capitals and small letters, which often differ in shape. Small letters stand on the line; capitals are as tall and run a little below it.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+16EA0 | 𖺠 | letter | middle/top middle | normal | yes | 1 | a cross closed at the top by a bar
+U+16EA1 | 𖺡 | letter | bottom/middle middle | normal | yes | 1 | like V, with a curved bar and a short stem inside
+U+16EA2 | 𖺢 | letter | none | normal | yes | 1 | a square hook, open at the left
+U+16EA3 | 𖺣 | letter | none | normal | yes | 1 | like C on a short stem with a foot
+U+16EA4 | 𖺤 | letter | bottom/middle middle | normal | yes | 2 | like D in a mirror, with a dot inside
+U+16EA5 | 𖺥 | letter | middle/top middle | normal | yes | 1 | a big loop that crosses below, with a short stem
+U+16EA6 | 𖺦 | letter | none | normal | yes | 1 | two stems joined at the top
+U+16EA7 | 𖺧 | letter | none | normal | yes | 1 | a cup that swings up to a stem with a crossbar and a foot
+U+16EA8 | 𖺨 | letter | middle/top left/middle | normal | yes | 1 | a tall loop, then a stem with a short bar to the right at the top
+U+16EA9 | 𖺩 | letter | none | normal | yes | 1 | a stem with a bar at the top over a big hook to the left
+U+16EAA | 𖺪 | letter | none | normal | yes | 1 | a stem with a short bar at the top and a longer one at the foot
+U+16EAB | 𖺫 | letter | none | normal | yes | 1 | a big bow with a short branch
+U+16EAC | 𖺬 | letter | bottom left/middle, bottom middle/right | normal | yes | 1 | a wide ring at the foot of a stem with a bar at the top
+U+16EAD | 𖺭 | letter | top left/middle | normal | yes | 1 | like B, open at the foot, with a bar below
+U+16EAE | 𖺮 | letter | none | normal | yes | 1 | a tall peak with feet to the right and a bar to the right at the top
+U+16EAF | 𖺯 | letter | none | normal | yes | 1 | a tall peak with two feet to the left and a cross at the top
+U+16EB0 | 𖺰 | letter | bottom/middle middle | normal | yes | 1 | like V on a bar, with a curved bar and a short stem inside
+U+16EB1 | 𖺱 | letter | none | normal | yes | 1 | a three-pronged fork on a foot
+U+16EB2 | 𖺲 | letter | none | normal | yes | 1 | a three-pronged fork whose stem bends to the left
+U+16EB3 | 𖺳 | letter | none | normal | yes | 1 | a stem that bends to the left, with two bars across it
+U+16EB4 | 𖺴 | letter | none | normal | yes | 1 | a stem that bends to the left, with three bars across it
+U+16EB5 | 𖺵 | letter | none | normal | yes | 1 | like y, with a bar to the right at the foot
+U+16EB6 | 𖺶 | letter | bottom middle/right | normal | yes | 1 | like b, with a short bar to the left at the top
+U+16EB7 | 𖺷 | letter | none | normal | yes | 1 | three strokes that meet on a bar
+U+16EB8 | 𖺸 | letter | middle/top middle, bottom middle | normal | yes | 1 | like 8 with a bar through its middle
+U+16EBB | 𖺻 | letter | top middle | normal | no | 1 | a cross closed at the top by a bar
+U+16EBC | 𖺼 | letter | none | normal | no | 1 | like h turned round, with a bar to the left at the top
+U+16EBD | 𖺽 | letter | none | normal | no | 1 | a square hook, open at the left
+U+16EBE | 𖺾 | letter | none | normal | no | 1 | like C over a leaning stem with a foot
+U+16EBF | 𖺿 | letter | none | normal | no | 1 | like D without its stem
+U+16EC0 | 𖻀 | letter | middle/top middle | normal | no | 1 | a big loop that crosses below, with a short stem
+U+16EC1 | 𖻁 | letter | none | normal | no | 1 | two stems joined at the top
+U+16EC2 | 𖻂 | letter | none | normal | no | 2 | a bow with a branch to the right and a dot below it
+U+16EC3 | 𖻃 | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | two tall loops side by side
+U+16EC4 | 𖻄 | letter | none | normal | no | 1 | a leaning stroke over a bow that opens to the left
+U+16EC5 | 𖻅 | letter | none | normal | no | 1 | a stem on a bar
+U+16EC6 | 𖻆 | letter | none | normal | no | 1 | a big bow with a short branch
+U+16EC7 | 𖻇 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a wide ring at the foot of a stem with a bar at the top
+U+16EC8 | 𖻈 | letter | top left/middle | normal | no | 1 | like B, whose foot curls up inside
+U+16EC9 | 𖻉 | letter | none | normal | no | 1 | a stem with a bar at the top and an arch whose foot curls up inside
+U+16ECA | 𖻊 | letter | none | normal | no | 1 | a tall peak with two feet to the left
+U+16ECB | 𖻋 | letter | bottom/middle left/middle | normal | no | 1 | like a square letter a on a bar
+U+16ECC | 𖻌 | letter | none | normal | no | 1 | three stems on a bar
+U+16ECD | 𖻍 | letter | none | normal | no | 1 | a three-pronged fork whose stem bends to the left
+U+16ECE | 𖻎 | letter | none | normal | no | 1 | a stem that bends to the left, with two bars across it
+U+16ECF | 𖻏 | letter | none | normal | no | 1 | a stem that bends to the left, with three bars across it
+U+16ED0 | 𖻐 | letter | none | normal | no | 1 | like y, with a bar to the right at the foot
+U+16ED1 | 𖻑 | letter | bottom/middle middle/right | normal | no | 1 | like b, with a short bar to the left at the top
+U+16ED2 | 𖻒 | letter | none | normal | no | 1 | two bows back to back with a stem at the top
+U+16ED3 | 𖻓 | letter | top middle, bottom middle | normal | no | 1 | like 8 with a long end at the left and one at the right

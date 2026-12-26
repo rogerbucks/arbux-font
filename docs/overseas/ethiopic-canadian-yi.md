@@ -11,7 +11,7 @@
 | 3 Shape against trusted fonts | ✅ 505 of 520 | ✅ 720 of 726 | ✅ 1,114 of 1,220 |
 | 4 Words: nothing touches | ✅ | ✅ | ✅ |
 | Against its description file, four weights and sizes | ✅ | ✅ | ✅ |
-| 5 Native readers | Not yet | Not yet | Not yet |
+| 5 Native readers | Not yet, test page ready | Not yet, test page ready | Not yet, test page ready |
 | Web file | 131 KB | 112 KB | 423 KB |
 
 - **Reading:** a text recogniser reads Amharic. None knows the other two, so each sign is matched against every sign of a trusted font.
@@ -34,3 +34,5 @@
 - **Font Bakery:** the long preview name fails, and `descent` for Ethiopic and Yi, which have almost nothing below the line. Both go away inside the main fonts.
 - **Zoomed in:** 94 Ethiopic, 79 Canadian and 659 Yi drawings have a small notch, nearly all where a slanted stroke meets a stem in ExtraBold, drawn like the corners of
   Arbux Sans's Z, N and M. Looked at and accepted.
+- **Reader test:** `python3 tools/make_reader_page.py ethiopic,canadian,yi` makes one page for the three. `READER` in each module splits it, so that someone who reads
+  Inuktitut never has to judge Carrier signs. The sample words for Canadian syllabics and Yi are mostly made up, and the page says so.
