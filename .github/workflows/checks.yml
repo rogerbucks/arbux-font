@@ -9,7 +9,12 @@ on:
     branches: [main, design-directions]
   schedule:
     - cron: "0 16 * * *"        # 2 am Brisbane. GitHub runs schedules from the default branch only
+    - cron: "30 17 * * 6"       # Sunday 3:30 am Brisbane: every overseas script, and nothing else
   workflow_dispatch:
+    inputs:
+      scripts:
+        description: "Overseas scripts to check: all, or names such as hebrew thai. Empty for none"
+        default: ""
 
 permissions:
   contents: read
@@ -29,6 +34,7 @@ jobs:
     timeout-minutes: 10
     outputs:
       fonts: ${{ steps.scope.outputs.fonts }}
+      scripts: ${{ steps.scope.outputs.scripts }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -56,13 +62,24 @@ jobs:
         id: scope
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
+          WEEKLY: ${{ github.event.schedule == '30 17 * * 6' }}
+          ASKED: ${{ inputs.scripts }}
         run: |
-          fonts=true
+          fonts=true; scripts='[]'
+          if [ "$WEEKLY" = true ] || [ "$ASKED" = all ]; then
+            scripts=$(python tools/changed_scripts.py --all)
+            fonts=false
+          elif [ -n "$ASKED" ]; then
+            fonts=false
+            scripts=$(jq -cn --arg s "$ASKED" '$s | split(" ") | map(select(. != ""))')
+          fi
           if [ -n "$BASE" ]; then
             changed=$(git diff --name-only "$BASE...HEAD")
             grep -qE '^(tools/|fonts/|requirements\.txt|\.github/)' <<<"$changed" || fonts=false
+            scripts=$(python tools/changed_scripts.py "$BASE")
           fi
           echo "fonts=$fonts" | tee -a "$GITHUB_OUTPUT"
+          echo "scripts=$scripts" | tee -a "$GITHUB_OUTPUT"
 
   build:
     name: Build the fonts
@@ -157,9 +174,33 @@ jobs:
       - name: ${{ matrix.name }}
         run: ${{ matrix.run }}
 
+  # Each overseas script that the change touches: built, tested, and compared with its font in preview/.
+  # Known misses are listed in docs/known-misses/. Anything else blocks. More: docs/checks.md
+  scripts:
+    name: Script ${{ matrix.script }}
+    needs: quick
+    if: needs.quick.outputs.scripts != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 10           # leaves room for other pull requests
+      matrix:
+        script: ${{ fromJSON(needs.quick.outputs.scripts) }}
+    env:
+      SCRIPT: ${{ matrix.script }}
+    steps:
+      - *checkout
+      - *python
+      - *install
+      - name: Get published fonts to compare with
+        run: python tools/get_trusted.py "$SCRIPT" || true      # a check that misses its font says so and fails
+      - name: Build and check
+        run: python tools/check_script.py "$SCRIPT"
+
   full:
     name: Full nightly build
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event.schedule == '0 16 * * *' || github.event_name == 'workflow_dispatch' && inputs.scripts == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -171,7 +212,7 @@ jobs:
   gate:
     name: Font checks
     if: always()
-    needs: [quick, build, test]
+    needs: [quick, build, test, scripts]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -181,8 +222,11 @@ jobs:
           FONTS: ${{ needs.quick.outputs.fonts }}
           BUILD: ${{ needs.build.result }}
           TEST: ${{ needs.test.result }}
+          LIST: ${{ needs.quick.outputs.scripts }}
+          SCRIPTS: ${{ needs.scripts.result }}
         run: |
-          echo "quick=$QUICK fonts=$FONTS build=$BUILD test=$TEST"
+          echo "quick=$QUICK fonts=$FONTS build=$BUILD test=$TEST scripts=$SCRIPTS $LIST"
           [ "$QUICK" = success ] || exit 1
+          [ "$SCRIPTS" = success ] || { [ "$SCRIPTS" = skipped ] && [ "$LIST" = '[]' ]; } || exit 1
           if [ "$FONTS" = false ]; then echo "No font files changed, so the font tests were not needed."; exit 0; fi
           [ "$BUILD" = success ] && [ "$TEST" = success ]
