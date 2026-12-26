@@ -15,7 +15,7 @@ FORMS, NOTES = table("""
 10FE5 / G M .08 .74 L .32 .74 C .51 .74 .57 .67 .55 .48 C .54 .18 .46 .06 .25 .06 L .00 .06 / a square bow open at the left, like Latin C turned round
 10FE6 / G M .58 .75 C .40 .75 .35 .67 .37 .55 C .40 .38 .46 .30 .45 .21 C .43 .02 .20 .04 .02 .09 / like Latin S turned round, with a small head
 10FE7 / G M .40 .79 L .36 .30 C .34 .05 .20 -.01 .02 .09 M .37 .44 C .66 .42 .78 .50 .80 .79 / a stem whose foot turns to the left, with a cup at its right
-10FE8 / G W .7 M .00 .74 L .38 .74 M .19 .74 L .14 .07 C .54 .04 .71 .13 .71 .39 L .71 .59 M .51 .60 L .89 .60 / a wide cup with a bar on top of each side; the left side is higher
+10FE8 / G W .55 M .00 .74 L .34 .74 M .17 .74 L .14 .07 C .54 .04 .71 .13 .71 .39 L .71 .59 M .54 .60 L .89 .60 / a wide cup with a bar on top of each side; the left side is higher
 10FE9 / G M .09 .79 C .10 .67 .09 .58 .07 .47 / a short stem at the top of the line
 10FEA / G M .14 .79 C .12 .53 .18 .44 .35 .44 C .46 .44 .54 .48 .58 .53 M .64 .79 C .54 .50 .62 .32 .60 .07 C .57 -.42 .06 -.50 .06 -.08 / a cup whose right side runs down below the line and turns up at the left
 10FEB / G M .41 1.00 L .35 .38 C .32 .05 .20 -.01 .02 .09 / a tall stem whose foot turns to the left
