@@ -3,10 +3,14 @@ All **for review**: they wait for native readers. How the checks work: `../overs
 
 | Script | Characters | Check 2, Regular, per 1,000 at 12, 16, 40px | Known weak spots |
 |---|---|---|---|
-| Kana, 2026-12-26 | 542 | reading: 26, 15, 15 (22, 16, 14) | Check 1: six very new old-style letters and the 286 hentaigana are missing. Check 3, shapes, **not passed**: 14 letters stand out against 13. ビ and ピ are the pair mixed up most at 12px |
+| Kana, 2026-12-26 | 542 | reading: 26, 15, 15 (22, 16, 14) | Check 1: six very new old-style letters are missing. Check 3, shapes, **not passed**: 14 letters stand out against 13. ビ and ピ are the pair mixed up most at 12px |
 | Bopomofo, 2026-12-26 | 80 | matching: passed | Check 3, shapes, **not passed**: four letters stand out against 2. The small rings of the Minnan letters nearly close in bold |
-| Chinese 1, 2026-12-26 | 5,009 | reading: 91, 25, 18 (37, 18, 18), **not passed** | Small text trails the trusted fonts; at 40px it is level. Check 3, shapes, **not passed**. Bold is dense where a character has many strokes |
+| Chinese 1, 2026-12-26 | 5,009 | reading: 90, 24, 18 (37, 18, 18), **not passed** | Small text trails the trusted fonts; at 40px it is level. Check 3, shapes, **not passed**. Bold is dense where a character has many strokes |
 | Chinese 2, 2026-12-26 | 5,260 | none: no word list uses mainly these characters | Check 3, shapes, **not passed**. The most crowded traditional characters close up in bold |
+| Chinese 3, 2026-12-26 | 5,361 | none: no word list uses these characters | Check 3, shapes, **not passed**. Rare characters, looked at less than Chinese 1 and 2 |
+| Chinese 4, 2026-12-26 | 5,362 | none: no word list uses these characters | Check 3, shapes, **not passed**. 16 characters are in no published font we can reach, so their parts stand where we think best |
+| Chinese 5, 2026-12-26 | 6,592 | none: no word list uses these characters | Check 3, shapes, **not passed**. Extension A: 10 characters are in no published font we can reach |
+| Old Kana, 2026-12-26 | 285 | matching: 11, 0, 0, passed (one trusted font) | Check 3, shapes, **not passed**. The brush's thick and thin is left out, so tight loops close in bold |
 | Chinese signs, 2026-12-26 | 1,238 | matching: 469, 403, 387, **not passed** (one trusted font) | Everything inside a ring is matched by its ring first. Half-size signs crowd in bold. The figures and letters in units are narrow |
 
 ## Kana: 542 characters
@@ -15,7 +19,7 @@ and the forms for vertical text. Every letter fills a square of one em, drawn as
 
 | Check | Result |
 |---|---|
-| 1 Complete | 321 of 327. Missing: 1B124 to 1B128 and 1B168, six very new old-style letters that no font or chart we can reach shows. 1B123 is left out for the same reason. The 286 hentaigana (1B002 to 1B11E) are still to draw |
+| 1 Complete | 321 of 327. Missing: 1B124 to 1B128 and 1B168, six very new old-style letters that no font or chart we can reach shows. 1B123 is left out for the same reason. The 285 hentaigana (1B002 to 1B11E) have their own font, Old Kana |
 | 2 Reading | Pass. Regular misreads 26, 15 and 15 letters per 1,000 at 12, 16 and 40px; the middle trusted font 22, 16 and 14 |
 | 3 Shape | Just misses: 14 letters stand out, 11 to 16 in the four trusted fonts (middle 13). Most are pairs that differ only in the voicing mark, or ヘ against へ |
 | 4 Real text | Pass: 22,069 words and pairs |
@@ -23,6 +27,19 @@ and the forms for vertical text. Every letter fills a square of one em, drawn as
 | Zoomed in | 63 letters accepted after looking: sharp corners in bold, and joints |
 
 Weak spots: ヘ and へ look the same, as they do in every font. ビ and ピ, バ and パ are the pairs a recogniser mixes up most at 12px. The squared words are dense in bold.
+
+## Old Kana: 285 characters
+Hentaigana, the other ways to write a hiragana sound that schools dropped in 1900. They live on in family names, old books and shop signs. They are a font of
+their own, so that a page of modern Japanese does not load them. Drawn as centre lines of one thickness (`tools/hentaigana_shapes.py`); a letter with more line in it is a little thinner.
+
+| Check | Result |
+|---|---|
+| 1 Complete | 285 of 285 |
+| 2 Matching | Pass. No text recogniser knows these letters, so each was matched with one published brush font: Regular 11, 0 and 0 mix-ups per 1,000 at 12, 16 and 40px. ExtraBold is weak: 105, 77 and 39 |
+| 3 Shape | **Not passed:** 96 stand out, nearly all in the number of loops: an even line closes or opens other loops than a brush does. Only one font to compare with |
+| 4 Real text | Pass |
+| Description | **Not passed:** 160 differences, the same reason |
+| Zoomed in | 85 accepted after looking: small notches where strokes cross at a narrow angle |
 
 ## Bopomofo: 80 characters
 All letters for Mandarin, Minnan and Hakka, and two tone marks.
@@ -43,23 +60,25 @@ Weak spots: the small rings of the Minnan letters nearly close in bold.
 |---|---|
 | Chinese 1 | The characters met most: level 1 of the Chinese standard GB 2312 and of the Japanese standard JIS X 0208 |
 | Chinese 2 | The rest of both standards and of Big5 level 1, the everyday set of Taiwan. Most traditional forms are here |
+| Chinese 3, 4 | The rest of the main block, 4E00 to 9FFF |
+| Chinese 5 | Extension A, 3400 to 4DBF |
 | Chinese signs | Ringed, squared and bracketed characters, units, months, days, hours, radicals, strokes, signs that describe a character, compatibility characters |
 
 **How they are made.** About 650 parts are drawn by us as centre lines (`tools/han/parts*.txt`). A published list says which parts a character is made of
 (`github.com/yi-bai/ids`, MIT licence, notice in `tools/han/LICENSE-ids.txt`). `tools/han_fit.py` measures where each part stands in three published fonts
 (Noto Sans CJK for China and for Japan, WenQuanYi Micro Hei) and takes the average. No outline is copied. `tools/han_kit.py` turns the result into a font.
-Three fonts, because one file with every character would be too large. Each has one drawing for all sizes, and the full range of weights.
+Six fonts, because one file with every character would be too large. Each has one drawing for all sizes, and the full range of weights.
 
 **To redraw a character or a part:** change it in `tools/han/parts*.txt`, run `python3 tools/han_fit.py 1 <parts>` (and 2, signs), then build.
 
 | Check | Chinese 1 | Chinese 2 | Signs |
 |---|---|---|---|
 | 1 Complete | 5,009 of 5,009 | 5,260 of 5,260 | 1,238 of 1,238 |
-| 2 Reading | **Not passed.** Regular misreads 91, 25 and 18 per 1,000 at 12, 16 and 40px; the middle trusted font 37, 18 and 18 | No word list to read | **Not passed**, see the table above |
-| 3 Shape | **Not passed.** 62 look more like another character than like themselves; trusted fonts 13, 17 and 45. Nearly all are pairs such as 増 and 增 or 抗 and 杭 | **Not passed.** 157; trusted fonts 44, 53 and 119 | Not used: one trusted font |
+| 2 Reading | **Not passed.** Regular misreads 90, 24 and 18 per 1,000 at 12, 16 and 40px; the middle trusted font 37, 18 and 18 | No word list to read | **Not passed**, see the table above |
+| 3 Shape | **Not passed.** 61 look more like another character than like themselves; trusted fonts 13, 17 and 45. Nearly all are pairs such as 増 and 增 or 抗 and 杭 | **Not passed.** 153; trusted fonts 44, 53 and 119 | Not used: one trusted font |
 | 4 Real text | Pass | Pass | Pass |
-| Description | **Not passed:** 5,419 differences in Regular, in the number of loops, pieces or height. Fonts differ in which strokes touch, so this test says little about Chinese | **Not passed:** 7,154 differences, the same reason | **Not passed:** 721 of them |
-| Zoomed in | **Not passed.** 2,776 have small notches where strokes meet at a sharp corner | **Not passed.** 3,497, the same | **Not passed.** 559, the same. About 50 looked at, all readable |
+| Description | **Not passed:** 5,410 differences in Regular, in the number of loops, pieces or height. Fonts differ in which strokes touch, so this test says little about Chinese | **Not passed:** 7,155 differences, the same reason | **Not passed:** 721 of them |
+| Zoomed in | **Not passed.** 2,775 have small notches where strokes meet at a sharp corner | **Not passed.** 3,498, the same | **Not passed.** 559, the same. About 50 looked at, all readable |
 | Font Bakery | Only the long preview name | Only the long preview name | Only the long preview name |
 
 Every character of Chinese 1 and 2 was looked at once beside a trusted font, and those furthest from it a second time.
@@ -67,4 +86,17 @@ Every character of Chinese 1 and 2 was looked at once beside a trusted font, and
 **Shapes that differ by country.** Unicode gives China, Taiwan, Japan and Korea one code for many characters that they write slightly differently, such as 骨 or 直.
 Arbux has one form of each: the one nearest to the three measured fonts. A reader in one country will see some characters in the neighbour's form.
 
-**Still to come:** the 10,723 rare characters of the main block, 6,592 of extension A, the hentaigana. Extension B and later (about 86,000) are not started.
+**The rare sets.** Chinese 3 and 4 are the rest of the main block of Unicode (4E00 to 9FFF), Chinese 5 is extension A (3400 to 4DBF). They hold names of people and places,
+old texts and dialect words.
+
+| Check | Chinese 3 | Chinese 4 | Chinese 5 |
+|---|---|---|---|
+| 1 Complete | 5,361 of 5,361 | 5,362 of 5,362 | 6,592 of 6,592 |
+| 3 Shape | **Not passed.** 145 look more like another character than like themselves; trusted fonts 43, 25 and 181 | **Not passed.** 254; trusted fonts 75, 82 and 226 | **Not passed.** 91; the two trusted fonts that have the block 8 and 4 |
+| 4 Real text | Pass | Pass | Pass |
+| Description | **Not passed:** 6,815 differences in Regular, for the same reason as above | **Not passed:** 8,235 | **Not passed:** 10,866 |
+| Zoomed in | **Not passed.** 3,253 have small notches where strokes meet | **Not passed.** 3,886 | **Not passed.** 4,515 |
+
+The 330 characters of each rare set that stood furthest from the trusted fonts were looked at, and about 45 of them drawn again.
+
+**Not drawn, by choice.** Roger decided on 2026-12-26 to stop at these 27,584 characters. The rarest ones, extension B and later (about 75,000), show in the device's own font.
