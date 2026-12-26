@@ -1,0 +1,67 @@
+TOLONGSIKI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Tolong Siki letters stand on the line and are as tall as capitals. A ring added to the end of a letter makes the breathy sound of the same letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11DB0 | 𑶰 | letter | middle/top middle/right | normal | no | 1 | like P, with a bar that runs out to the left
+U+11DB1 | 𑶱 | letter | top left | normal | no | 1 | like V, with a small ring at its upper left
+U+11DB2 | 𑶲 | letter | bottom/middle left/middle | normal | no | 1 | like the digit 3 whose foot closes in a ring, with an arm to the upper right
+U+11DB3 | 𑶳 | letter | bottom/middle left/middle | normal | no | 1 | like a ribbon: a hook that crosses itself in a tall loop, with an arm to the upper right
+U+11DB4 | 𑶴 | letter | none | normal | no | 1 | a stem with a hook to the left at the top
+U+11DB5 | 𑶵 | letter | none | normal | no | 1 | two stems under one bar, like the Greek letter pi
+U+11DB6 | 𑶶 | letter | none | normal | no | 1 | a round cup, open at the top
+U+11DB7 | 𑶷 | letter | middle/top middle/right | normal | no | 1 | a round cup whose right end curls in as a ring
+U+11DB8 | 𑶸 | letter | middle/top left/middle | normal | no | 1 | a round cup whose left end curls in as a ring
+U+11DB9 | 𑶹 | letter | middle/top left, middle/top middle/right | normal | no | 1 | a round cup with a ring at both ends
+U+11DBA | 𑶺 | letter | middle/top left | normal | no | 1 | like a round w whose left end curls in as a ring
+U+11DBB | 𑶻 | letter | bottom/middle left/middle | normal | no | 1 | a wide arch whose left end curls in as a ring
+U+11DBC | 𑶼 | letter | bottom/middle middle/right, bottom/middle left | normal | no | 1 | a wide arch with a ring at both ends
+U+11DBD | 𑶽 | letter | bottom/middle left | normal | no | 1 | two leaning bows with a small ring at the lower left
+U+11DBE | 𑶾 | letter | top middle/right, bottom/middle left | normal | no | 1 | two leaning bows with a ring at the lower left and one at the upper right
+U+11DBF | 𑶿 | letter | middle/top left | normal | no | 1 | a long wave that starts in a ring at the upper left
+U+11DC0 | 𑷀 | letter | bottom/middle middle/right | normal | no | 1 | a wide arch whose right end curls up inside to a stem with a crossbar
+U+11DC1 | 𑷁 | letter | bottom/middle middle/right, bottom/middle left | normal | no | 1 | a wide arch with a ring at its left end and a stem with a crossbar inside at the right
+U+11DC2 | 𑷂 | letter | bottom/middle left/middle | normal | no | 1 | a wide arch whose left end curls up inside to a stem with a crossbar
+U+11DC3 | 𑷃 | letter | bottom/middle left, bottom/middle right | normal | no | 1 | a wide arch with a ring at its right end and a stem with a crossbar inside at the left
+U+11DC4 | 𑷄 | letter | top left | normal | no | 1 | a leaning wave that starts in a ring at the upper left
+U+11DC5 | 𑷅 | letter | none | normal | no | 1 | a wide arch whose left end turns in to a small letter like Latin T
+U+11DC6 | 𑷆 | letter | bottom/middle right | normal | no | 1 | a wide arch with a ring at its right end, whose left end turns in to a small letter like Latin T
+U+11DC7 | 𑷇 | letter | none | normal | no | 1 | a wide arch whose left end swings up inside and drops in a stem
+U+11DC8 | 𑷈 | letter | bottom/middle right | normal | no | 1 | a wide arch with a ring at its right end, whose left end swings up inside and drops in a stem
+U+11DC9 | 𑷉 | letter | bottom/middle left | normal | no | 1 | a round m with a ring at its left foot
+U+11DCA | 𑷊 | letter | none | normal | no | 1 | a leaning wave of a cup and an arch
+U+11DCB | 𑷋 | letter | bottom/middle right | normal | no | 1 | a leaning wave whose right foot curls in as a ring
+U+11DCC | 𑷌 | letter | none | normal | no | 1 | a round w
+U+11DCD | 𑷍 | letter | middle/top right | normal | no | 1 | a round w whose right end curls in as a ring
+U+11DCE | 𑷎 | letter | bottom/middle left | normal | no | 1 | an arch and a cup, with a ring at the left foot
+U+11DCF | 𑷏 | letter | none | normal | no | 1 | a leaning stroke over a bow that opens to the left, like the digit 5 without its bar
+U+11DD0 | 𑷐 | letter | bottom/middle left/middle | normal | no | 1 | a bow that crosses itself in a ring at the foot and swings over in an arch
+U+11DD1 | 𑷑 | letter | none | normal | no | 1 | a stem joined to a shape like the digit 3
+U+11DD2 | 𑷒 | letter | bottom/middle left | normal | no | 1 | a half ring closed by a stem, joined over the top to a shape like the digit 3
+U+11DD3 | 𑷓 | letter | bottom/middle left/middle | normal | no | 1 | an arch with a ring at its left foot
+U+11DD4 | 𑷔 | letter | none | normal | no | 1 | a round cup whose right end curls in to a small crossbar
+U+11DD5 | 𑷕 | letter | bottom/middle middle/right | normal | no | 1 | like h, whose right foot curls in as a ring
+U+11DD6 | 𑷖 | letter | none | normal | no | 1 | a round m with feet that turn in
+U+11DD7 | 𑷗 | letter | middle/top middle/right | normal | no | 1 | a small cup that loops at the upper right and falls to a hook
+U+11DD8 | 𑷘 | letter | top right | normal | no | 1 | two small cups, the second one loops at the upper right and falls to a hook
+U+11DD9 | 𑷙 | letter | none | normal | no | 2 | two dots, one above the other
+U+11DDA | 𑷚 | letter | none | normal | no | 1 | a plain stem
+U+11DDB | 𑷛 | letter | bottom/middle left | normal | no | 1 | a bar that turns into a tall loop, an arch and a narrow cup
+U+11DE0 | 𑷠 | letter | middle middle | normal | no | 1 | the digit zero: a tall ring
+U+11DE1 | 𑷡 | letter | none | normal | no | 1 | the digit one: a plain stem
+U+11DE2 | 𑷢 | letter | middle/top middle | normal | no | 1 | the digit two: like 8 with its lower ring open at the right
+U+11DE3 | 𑷣 | letter | bottom/middle middle | normal | no | 1 | the digit three: like 8 with its upper ring open at the right
+U+11DE4 | 𑷤 | letter | bottom/middle middle | normal | no | 1 | the digit four: like 8 with its upper ring open at the left
+U+11DE5 | 𑷥 | letter | middle/top middle | normal | no | 1 | the digit five: a ring at the upper right, crossed by a stroke, over a hook
+U+11DE6 | 𑷦 | letter | middle/top middle | normal | no | 1 | the digit six: like a turned digit 3 with a small ring in its middle
+U+11DE7 | 𑷧 | letter | bottom/middle middle/right | normal | no | 1 | the digit seven: like 6
+U+11DE8 | 𑷨 | letter | bottom/middle left/middle | normal | no | 1 | the digit eight: like 6 in a mirror
+U+11DE9 | 𑷩 | letter | middle/top middle/right | normal | no | 1 | the digit nine: a ring with a tail that swings under it to the right
