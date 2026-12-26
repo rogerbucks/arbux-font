@@ -5,7 +5,7 @@
 --fonts takes one or more folders of preview fonts; the first folder that has a script wins. Scripts without a font are left out.
 --links is a JSON file {script: address of its reader test}, with "small" for the page that the smaller scripts share.
 Everything else is read from the repo: characters and their descriptions (docs/scripts/), results and weak spots
-(docs/overseas-scripts.md), sample words (make_reader_page.py). A new script needs one line in WHERE. How to publish: docs/overseas-scripts.md.
+(docs/overseas-scripts.md), sample words (make_reader_page.py). A new script says where it belongs with GALLERY in its module, or a line in WHERE. How to publish: docs/overseas-scripts.md.
 """
 import argparse, base64, collections, glob, importlib, io, json, multiprocessing, os, re, shutil, sys, unicodedata
 sys.path.insert(0, os.path.dirname(__file__))
@@ -46,6 +46,13 @@ WHERE = {
 }
 ELSEWHERE = "Not sorted yet"
 PLACE = {s: (r, *v) for r, d in WHERE.items() for s, v in d.items()}
+
+
+def place(script):
+    """(part of the world, languages or None, a real word or None), from the script's own module first: GALLERY = ("Africa", None, "ꕙꔤ")."""
+    return getattr(importlib.import_module(f"script_{script}"), "GALLERY", None) or PLACE.get(script, (ELSEWHERE, None, None))
+
+
 PASSAGES = json.load(open(f"{HERE}/gallery_passages.json", encoding="utf8"))      # Article 1 of the Universal Declaration of Human Rights
 PASSAGES["odia"] = [["Odia", "or", reader.OD]]
 SAID = {"letters", "bold", "alike", "text", "small", "mixed", "caps", "capsbold", "rest"}      # reader-test parts that the gallery shows in another way
@@ -149,7 +156,7 @@ def ranges(cps):
 
 def about(script):
     """The languages, from the first line of the script's module when WHERE has none."""
-    told = PLACE.get(script, (0, None))[1]
+    told = place(script)[1]
     if told:
         return told
     line = importlib.import_module(f"script_{script}").__doc__.split("\n")[0]
@@ -164,9 +171,9 @@ def woff2(path):
 
 def one(job):
     """The page data and font of one script, and its card in the list."""
-    s, path, name, r, links = job; region, _, word = PLACE.get(s, (ELSEWHERE, None, None)); rtl = s in bs.RTL
-    if s not in PLACE:
-        print(f"Note: {s} is not in WHERE, so it is listed under '{ELSEWHERE}'")
+    s, path, name, r, links = job; region, _, word = place(s); rtl = s in bs.RTL
+    if region not in WHERE:
+        region = ELSEWHERE; print(f"Note: {s} has no part of the world that WHERE knows, so it is listed under '{ELSEWHERE}'")
     code, d = data(s, path, r); pic = picture(path, word, rtl) if word else None
     if word and not pic:
         print(f"Note: the font can't show the word for {s}")
