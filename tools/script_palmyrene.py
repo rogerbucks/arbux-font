@@ -5,7 +5,7 @@ Round pen strokes with curling feet. Drawn with tools/alphabet.py. What every ch
 from alphabet import alphabet, table
 
 SCRIPT = dict(tag="palm", lang="arc-Palm", rtl=True)
-GALLERY = ("Middle East", "Aramaic of Palmyra, in Syria", "𐡕𐡃𐡌𐡅𐡓")
+GALLERY = ("Middle East", "Aramaic of Palmyra, in Syria", "𐡶𐡣𐡬𐡥𐡴")
 FORMS, NOTES = table("""
 10860 / G M .10 .78 C .31 .47 .54 .22 .77 .04 M .22 .62 C .02 .41 .02 .10 .18 .10 C .28 .10 .31 .13 .33 .18 M .62 .78 C .61 .62 .55 .50 .46 .38 / like Hebrew alef: a falling stroke, a curl at its left and a short arm at its upper right
 10861 / G M .17 .78 C .22 .70 .28 .70 .35 .70 C .46 .70 .51 .76 .58 .76 C .64 .73 .70 .27 .70 .13 C .70 .05 .62 .05 .51 .05 L .05 .07 / a square gate open at the left, with a hollow top and a long foot
