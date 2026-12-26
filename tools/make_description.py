@@ -71,11 +71,14 @@ def main(script):
         if got is None and getattr(mod, "UNSEEN_OK", False):
             alone.append(f"U+{u:04X}"); continue
         if got is None:
-            sys.exit(f"U+{u:04X} is in none of the trusted fonts")
+            import glob                                        # no published font has it: measured on our own drawing, and the words say so
+            own = [p for p in glob.glob(f"{bs.bv.ROOT}/build/scripts/Arbux*Preview*.ttf") if bs.family(script).replace(" ", "") + "[" in p]; got = facts(c, {p: set(TTFont(p).getBestCmap()) for p in own}, cfg["ref"]); words += " (in no published font we have: drawn from its name, and measured on our drawing)"
+            if got is None:
+                sys.exit(f"U+{u:04X} is in none of the trusted fonts")
         *f, n = got if len(got) == 5 else (*got, 1); side = marks.get(u)
         if side:                                            # a mark: how many loops, and which side of the letter
-            f = [str(0 if f[0] == "none" else f[0].count(",") + 1), "small", "yes" if side == "bot" else "no", f[3]]
-        one += [f"U+{u:04X}"] * (n == 1 and len(fonts) > 1); rows.append(" | ".join([f"U+{u:04X}", "\u25cc" + c if side else c, dict(top="above", bot="below", mid="inside", left="left", right="right").get(side, "letter"), *f, words]))
+            f = [str(0 if f[0] == "none" else f[0].count(",") + 1), "small", "yes" if side in ("bot", "low") else "no", f[3]]
+        one += [f"U+{u:04X}"] * (n == 1 and len(fonts) > 1); rows.append(" | ".join([f"U+{u:04X}", "\u25cc" + c if side else c, dict(top="above", bot="below", low="below", mid="inside", left="left", right="right").get(side, "letter"), *f, words]))
     note = "" if not one else f"Measured on one font only{", or on pictures of the code chart" if hasattr(mod, "FACTS") else ""}, because hardly any font has them: {' '.join(one) if len(one) < 60 else f'{len(one)} characters, {one[0]} to {one[-1]}'}\n"
     note += "" if not alone else f"In no published font we have, so not measured and not listed: {' '.join(alone)}\n"
     out = f"{bs.bv.ROOT}/docs/scripts/{script}.txt"; n = len(fonts)

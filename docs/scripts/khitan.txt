@@ -1,0 +1,484 @@
+KHITAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Khitan small script signs look like simple Chinese characters. Every sign fills the same square box, as high as a capital and reaching a little below the line, with strokes of even width.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+18B00 | 𘬀 | letter | none | normal | yes/no | 2 | two short falling strokes, one above the other
+U+18B01 | 𘬁 | letter | none | normal | no | 1 | one long level bar
+U+18B02 | 𘬂 | letter | none | normal | yes | 1 | a long bar with a hooked stem under its middle
+U+18B03 | 𘬃 | letter | none | normal | yes | 1 | two bars crossed by a stem that goes on down
+U+18B04 | 𘬄 | letter | none | normal | yes | 1 | three bars joined by a stem, the lowest longest
+U+18B05 | 𘬅 | letter | none | normal | yes | 1 | three bars joined by a stem, the lowest turning back at the right end
+U+18B06 | 𘬆 | letter | none | normal | yes | 1 | a bar with a long left sweep, a second bar that turns down in a hook, and a short stroke inside
+U+18B07 | 𘬇 | letter | none | normal | yes | 2 | a bar with a hooked stem, a short stroke at the upper left and two legs that spread
+U+18B08 | 𘬈 | letter | none | normal | yes | 2 | a bar with a hooked stem, a bent stroke at the left and a crossed sweep at the right
+U+18B09 | 𘬉 | letter | none | normal | yes | 3 | a bar with a hooked stem, side strokes like the sign for water, and a short stroke at the upper right
+U+18B0A | 𘬊 | letter | middle middle/right | normal | yes | 2 | a bar with a hooked stem, a left sweep, and a bent stroke with a leg at the right
+U+18B0B | 𘬋 | letter | none | normal | yes | 3 | a bar, a longer bar under it, a stem through both and two short strokes between them that lean in
+U+18B0C | 𘬌 | letter | none | normal | yes | 3 | three bars joined by a stem, with a short stroke at each side
+U+18B0D | 𘬍 | letter | none | normal | yes | 4 | three bars joined by a stem, one short stroke at the left and two at the right
+U+18B0E | 𘬎 | letter | none | normal | yes | 6 | a bar, two pairs of spreading strokes, and a short stem on a bar
+U+18B0F | 𘬏 | letter | none | normal | yes | 3 | a bar, two leaning strokes, a long bar and two wide legs
+U+18B10 | 𘬐 | letter | none | normal | yes | 3 | two bars with a long left sweep through them, two leaning strokes between and a right leg
+U+18B11 | 𘬑 | letter | none | normal | yes | 2 | three bars with a long left sweep through them and a falling stroke at the lower right
+U+18B12 | 𘬒 | letter | none | normal | yes | 1 | a bar over a hooked frame, with a sweep to the left through it and a right leg
+U+18B13 | 𘬓 | letter | bottom/middle middle/right, bottom/middle left/middle | normal | yes | 1 | a bar on top, a wide box, and a stem through both down to a long bar
+U+18B14 | 𘬔 | letter | none | normal | yes | 3 | a bar with a long stem and a spreading stroke at each side
+U+18B15 | 𘬕 | letter | none | normal | yes | 3 | a bar with a long stem between two bent strokes like the number 3
+U+18B16 | 𘬖 | letter | none | normal | yes | 1 | a bar with a long stem, a second bar that turns down in a hook, and two short legs beside the stem
+U+18B17 | 𘬗 | letter | none | normal | yes | 1 | a bar over a hooked frame with a long stem through the middle
+U+18B18 | 𘬘 | letter | none | normal | yes | 1 | a bar over a hooked frame, a long stem through it and one bar inside
+U+18B19 | 𘬙 | letter | none | normal | yes | 1 | a bar over a hooked frame, a long stem through it and two bars inside
+U+18B1A | 𘬚 | letter | none | normal | yes | 1 | a bar over a hooked frame, a long stem through it and a short leg at each side inside
+U+18B1B | 𘬛 | letter | none | normal | yes | 1 | a bar over a hooked frame, with a left sweep from the bar and a short stroke inside
+U+18B1C | 𘬜 | letter | none | normal | yes | 1 | a bar, a short leaning stroke, and a hooked frame
+U+18B1D | 𘬝 | letter | none | normal | yes | 2 | a bar, a short leaning stroke, and a hooked frame with one falling stroke inside
+U+18B1E | 𘬞 | letter | none | normal | yes | 2 | a bar, a short leaning stroke, and a hooked frame with a small T inside
+U+18B1F | 𘬟 | letter | none | normal | yes | 2 | a bar with a long left sweep, a frame open at the left, and a stem crossed by two bars
+U+18B20 | 𘬠 | letter | none | normal | yes | 2 | a bar, two short strokes that lean in, and a hooked frame with a falling stroke inside
+U+18B21 | 𘬡 | letter | none | normal | yes | 1 | a bar, a short leaning stroke, and a hooked frame with two stems inside
+U+18B22 | 𘬢 | letter | bottom/middle middle/right, bottom middle, bottom left/middle | normal | yes | 1 | a bar, two short strokes, and a wide box with two stems inside
+U+18B23 | 𘬣 | letter | none | normal | yes | 1 | two bars and a stem through them that bends right along the foot and turns up
+U+18B24 | 𘬤 | letter | none | normal | yes | 2 | two bars and a stem through them that bends right and turns up, with a short stroke at the upper right
+U+18B25 | 𘬥 | letter | none | normal | yes | 1 | a rising bar, a long right sweep that turns up at its end, and a left sweep across it
+U+18B26 | 𘬦 | letter | none | normal | yes | 1 | two rising bars, a long right sweep that turns up at its end, and a left sweep across it
+U+18B27 | 𘬧 | letter | none | normal | yes | 2 | two rising bars, a right sweep that turns up, a left sweep across it and a short stroke at the upper right
+U+18B28 | 𘬨 | letter | none | normal | yes | 3 | two bars, a stem that bends into a hooked stroke, and a short stroke at each side below
+U+18B29 | 𘬩 | letter | none | normal | yes | 1 | two bars and two long legs that spread from them
+U+18B2A | 𘬪 | letter | none | normal | yes | 2 | two bars with a pair of wide legs, and a smaller pair of legs below
+U+18B2B | 𘬫 | letter | none | normal | yes | 3 | two bars with a pair of wide legs, a smaller pair below and a short stroke at the upper right
+U+18B2C | 𘬬 | letter | none | normal | yes | 3 | two bars with two long legs, and a small upturned T between them
+U+18B2D | 𘬭 | letter | none | normal | yes | 2 | at the left a stem between bars with a rising foot, at the right a stem that bends to the right and a leaning stroke
+U+18B2E | 𘬮 | letter | none | normal | yes | 1 | four bars joined by a stem, the lowest longest
+U+18B2F | 𘬯 | letter | none | normal | yes | 3 | a bar over a left sweep and a stem that bends to the right, crossed by a short bar
+U+18B30 | 𘬰 | letter | middle/top middle | normal | yes | 1 | two bars crossed by a left sweep and by a stem that bends to the right
+U+18B31 | 𘬱 | letter | none | normal | yes | 3 | a bar, a left sweep, and a stem on a bar with a short bar across it
+U+18B32 | 𘬲 | letter | none | normal | yes | 1 | a bar with a long left sweep and a second stroke that turns down in a hook
+U+18B33 | 𘬳 | letter | none | normal | yes | 3 | a bar, a wide hooked stroke, and a left sweep crossed by a short bar
+U+18B34 | 𘬴 | letter | none | normal | yes | 2 | two bars and a hooked stem, with side strokes like the sign for water
+U+18B35 | 𘬵 | letter | none | normal | yes | 1 | three bars with a long left sweep through them, two short strokes between and a right leg
+U+18B36 | 𘬶 | letter | none | normal | yes | 1 | a bar and a longer stem that cross, like a plus sign
+U+18B37 | 𘬷 | letter | none | normal | yes | 2 | a bar and a stem that cross, with a short stroke at the upper right and one at the lower right
+U+18B38 | 𘬸 | letter | none | normal | yes | 1 | a tall stem crossed by a bar, standing on a foot that turns up at the left
+U+18B39 | 𘬹 | letter | none | normal | yes | 1 | a tall stem crossed by a bar, standing in an open box
+U+18B3A | 𘬺 | letter | none | normal | yes | 1 | a tall stem crossed by a bar and by an open box
+U+18B3B | 𘬻 | letter | none | normal | yes | 1 | a stem crossed by a bar, over a box that is open at the right
+U+18B3C | 𘬼 | letter | none | normal | yes | 1 | a bar and a short stem that bends into a left sweep, crossed by a right leg
+U+18B3D | 𘬽 | letter | none | normal | yes | 1 | a stem crossed by a bar, standing on a hooked frame
+U+18B3E | 𘬾 | letter | none | normal | yes | 2 | a stem crossed by a bar, standing on a hooked frame with a falling stroke inside
+U+18B3F | 𘬿 | letter | none | normal | yes | 1 | a stem crossed by two bars, with a short upright between them at the left
+U+18B40 | 𘭀 | letter | none | normal | yes | 1 | a stem crossed by a bar and by a hooked frame
+U+18B41 | 𘭁 | letter | none | normal | yes | 1 | a bar and a frame with a long left sweep through both and a right leg
+U+18B42 | 𘭂 | letter | none | normal | yes | 2 | a stem crossed by a bar, standing on a long bar, with a short stroke at each side
+U+18B43 | 𘭃 | letter | bottom middle/right, bottom left/middle | normal | yes | 1 | a stem crossed by a bar, over a wide box on a long bar
+U+18B44 | 𘭄 | letter | bottom/middle middle/right, bottom/middle left/middle | normal | yes | 1 | a stem that passes through a bar and a wide box down to a long bar
+U+18B45 | 𘭅 | letter | none | normal | yes | 3 | a stem crossed by a bar and standing on a long bar, with a pair of legs at each side
+U+18B46 | 𘭆 | letter | none | normal | yes | 1 | a cross with two legs that spread, like the sign for tree
+U+18B47 | 𘭇 | letter | none | normal | yes | 1 | a cross with two spreading legs, standing on a short bar
+U+18B48 | 𘭈 | letter | none | normal | yes | 1 | a cross with two spreading legs, and two short bars below
+U+18B49 | 𘭉 | letter | none | normal | yes | 1 | a bar crossed by a stem and two long legs, the stem on a short bar
+U+18B4A | 𘭊 | letter | none | normal | yes | 2 | two bars with a long left sweep through them, two spreading legs and a falling stroke
+U+18B4B | 𘭋 | letter | none | normal | yes | 2 | a cross with two spreading legs, and a tall stem at the right
+U+18B4C | 𘭌 | letter | bottom middle | normal | yes | 1 | a cross with two spreading legs over a wide box
+U+18B4D | 𘭍 | letter | none | normal | yes | 2 | a bar and a tall hooked stem, with two short bars joined at the right
+U+18B4E | 𘭎 | letter | bottom/middle left/middle | normal | yes | 2 | a bar and a tall hooked stem, with a small box at the left
+U+18B4F | 𘭏 | letter | bottom/middle middle | normal | yes | 2 | two stems crossed by a bar, standing on a long bar, with a short stroke at each side
+U+18B50 | 𘭐 | letter | bottom/middle middle/right | normal | yes | 2 | a bar and a tall hooked stem, a left sweep and a bent stroke with a leg at the right
+U+18B51 | 𘭑 | letter | none | normal | yes | 2 | a bar, a left sweep, and a stem that bends into a sweep, crossed by a right leg
+U+18B52 | 𘭒 | letter | bottom/middle middle/right | normal | yes | 1 | a bar crossed by a tall hooked stem and a left sweep, and a bent stroke with a leg at the right
+U+18B53 | 𘭓 | letter | none | normal | yes | 2 | two stems crossed by a bar, with four short strokes in the corners
+U+18B54 | 𘭔 | letter | none | normal | yes | 1 | a stem crossed by a short bar, standing on a long bar
+U+18B55 | 𘭕 | letter | none | normal | yes | 1 | a stem crossed by a short bar, standing on a long bar that turns back at the right end
+U+18B56 | 𘭖 | letter | none | normal | yes | 2 | at the left a cross on a bent sweep, at the right a stem that bends to the right with a short stroke
+U+18B57 | 𘭗 | letter | none | normal | yes | 3 | a stem crossed by a bar, on a long bar with two spreading legs below
+U+18B58 | 𘭘 | letter | none | normal | yes | 4 | a stem crossed by a bar, on a long bar with three short strokes below
+U+18B59 | 𘭙 | letter | none | normal | yes | 5 | a stem crossed by a bar, on a long bar with four short strokes below
+U+18B5A | 𘭚 | letter | none | normal | yes | 3 | a stem crossed by a bar, over a long bar that turns down in a hook, with two short legs
+U+18B5B | 𘭛 | letter | none | normal | yes | 1 | a stem crossed by a bar, on a long bar with a left sweep and a hooked stroke below
+U+18B5C | 𘭜 | letter | none | normal | yes | 1 | a stem crossed by a bar, on a long bar crossed by two uprights
+U+18B5D | 𘭝 | letter | none | normal | yes | 1 | a tall stem crossed by two bars, standing on a long bar
+U+18B5E | 𘭞 | letter | none | normal | yes | 2 | at the left a cross with a rising foot, at the right a tall stem that bends to the right
+U+18B5F | 𘭟 | letter | none | normal | yes | 2 | a cross with a rising foot, and a tall stem that bends to the right with a short stroke on it
+U+18B60 | 𘭠 | letter | none | normal | yes | 2 | a cross with a rising foot, and a tall stem that bends to the right with two short bars on it
+U+18B61 | 𘭡 | letter | none | normal | yes | 3 | a cross with a rising foot, and a stem that bends to the right around a short stroke and a small bent hook
+U+18B62 | 𘭢 | letter | none | normal | yes | 1 | two stems crossed by one long bar, the left with a rising foot, the right one bending to the right
+U+18B63 | 𘭣 | letter | bottom/middle middle | normal | yes | 1 | two stems crossed by a long bar and joined by a short bar near the foot
+U+18B64 | 𘭤 | letter | middle/top middle | normal | yes | 1 | two short stems crossed by a long bar, over a hooked stroke with a stem
+U+18B65 | 𘭥 | letter | none | normal | yes | 1 | a long bar crossed by a stem and by a left sweep, with a short leg at the right
+U+18B66 | 𘭦 | letter | none | normal | yes | 1 | a long bar crossed by a stem and a long left sweep with a right leg
+U+18B67 | 𘭧 | letter | bottom/middle middle | normal | yes | 1 | a long bar crossed by a stem and a long left sweep, with a right leg from the stem across the sweep
+U+18B68 | 𘭨 | letter | bottom/middle middle | normal | yes | 1 | a long bar crossed by a stem and a long left sweep, with a right leg across it and a short stroke above that
+U+18B69 | 𘭩 | letter | bottom/middle middle | normal | yes | 1 | two stems crossed by a long bar, standing on a long wavy foot
+U+18B6A | 𘭪 | letter | none | normal | yes | 2 | a bar crossed by a long left sweep, and a stem crossed by a short bar at the lower right
+U+18B6B | 𘭫 | letter | none | normal | yes | 3 | a bar crossed by a long left sweep, a stem crossed by a short bar, and a short stroke at the right
+U+18B6C | 𘭬 | letter | none | normal | yes | 2 | a bar crossed by a long left sweep, and two legs at the lower right
+U+18B6D | 𘭭 | letter | none | normal | yes | 3 | a bar crossed by a long left sweep, two legs at the lower right and a short stroke beside them
+U+18B6E | 𘭮 | letter | none | normal | yes | 3 | a bar crossed by a long left sweep, and two short strokes on a bar
+U+18B6F | 𘭯 | letter | bottom/middle middle | normal | yes | 1 | a bar crossed by a long left sweep, a bent stroke and a long right leg
+U+18B70 | 𘭰 | letter | none | normal | yes | 1 | two bars with a long left sweep through them, the lower bar turning down in a hook
+U+18B71 | 𘭱 | letter | none | normal | yes | 1 | two bars with a long left sweep through them, the lower bar turning down and along the foot
+U+18B72 | 𘭲 | letter | none | normal | yes | 1 | a long bar crossed by a left sweep and a stem
+U+18B73 | 𘭳 | letter | none | normal | yes | 1 | a bar crossed by a left sweep and by a stem that bends into a hooked stroke
+U+18B74 | 𘭴 | letter | none | normal | yes | 1 | a bar crossed by a long left sweep, with a stem that bends to the right under it
+U+18B75 | 𘭵 | letter | none | normal | yes | 1 | a bar and a hooked stroke with a turned-up left end, crossed by a long left sweep
+U+18B76 | 𘭶 | letter | none | normal | yes | 1 | a bar with a long left sweep and a long right leg, like the sign for big
+U+18B77 | 𘭷 | letter | none | normal | yes | 1 | the sign like big, with a short stroke between its legs
+U+18B78 | 𘭸 | letter | none | normal | yes | 2 | a bar with two spreading legs, and a smaller pair of legs below
+U+18B79 | 𘭹 | letter | none | normal | yes | 2 | a bar crossed by two long legs, with a smaller pair of legs between them
+U+18B7A | 𘭺 | letter | none | normal | yes | 2 | a bar with two spreading legs, over a hooked stroke with a left sweep through it
+U+18B7B | 𘭻 | letter | none | normal | yes | 2 | a bar with two long legs, and a small upturned T between them
+U+18B7C | 𘭼 | letter | none | normal | yes | 2 | a bar crossed by two long legs, with a small upturned T between them
+U+18B7D | 𘭽 | letter | none | normal | yes | 2 | a bar with two long legs, and between them a bent stroke like a small nose
+U+18B7E | 𘭾 | letter | bottom middle | normal | yes | 1 | a bar with two spreading legs over a wide box
+U+18B7F | 𘭿 | letter | none | normal | yes | 1 | a bar with two spreading legs, over a stem in an open box
+U+18B80 | 𘮀 | letter | none | normal | yes | 2 | a sign like big standing in the corner of a stem and a long foot
+U+18B81 | 𘮁 | letter | none | normal | yes | 2 | a sign like big, with a short stroke at each side of its middle
+U+18B82 | 𘮂 | letter | none | normal | yes | 2 | a sign like big, with a small pair of legs at each side
+U+18B83 | 𘮃 | letter | none | normal | yes | 1 | a bar with a long left sweep, crossed by a long right leg
+U+18B84 | 𘮄 | letter | none | normal | yes | 2 | a bar with a long left sweep crossed by a long right leg, and a short stroke at the right
+U+18B85 | 𘮅 | letter | none | normal | yes | 1 | a bar crossed by a slanting stem that bends into a hooked stroke
+U+18B86 | 𘮆 | letter | none | normal | yes | 1 | a bar crossed by a slanting stem that bends into a hooked stroke, with a left sweep through that
+U+18B87 | 𘮇 | letter | none | normal | yes | 3 | a bar crossed by a stem that bends into a hooked stroke, with a short stroke at each side
+U+18B88 | 𘮈 | letter | none | normal | yes | 2 | a bar crossed by a stem that bends into a wide hooked stroke, with a short bar under it
+U+18B89 | 𘮉 | letter | none | normal | yes | 3 | a bar crossed by a stem that bends into a wide hooked stroke, with two short strokes inside
+U+18B8A | 𘮊 | letter | none | normal | yes | 1 | a long bar crossed by two stems, each bending into a hooked stroke
+U+18B8B | 𘮋 | letter | none | normal | yes | 2 | at the left a hooked stroke through a bar, at the right a stem that bends to the right with a short stroke
+U+18B8C | 𘮌 | letter | none | normal | yes | 1 | a slanting stem that bends into a hooked stroke, with a bar from its upper part
+U+18B8D | 𘮍 | letter | none | normal | yes | 2 | a stem that bends into a hooked stroke, with a bar from its upper part and a shorter bar below
+U+18B8E | 𘮎 | letter | none | normal | yes | 1 | a stem that bends into a hooked stroke, with a bar from its upper part and a small cross inside
+U+18B8F | 𘮏 | letter | none | normal | yes | 1 | a bar crossed by a slanting stem that bends into a long left sweep, with a leg at the right
+U+18B90 | 𘮐 | letter | bottom/middle middle | normal | yes | 1 | a bar crossed by two strokes that cross again below, like the sign for woman
+U+18B91 | 𘮑 | letter | middle/top middle | normal | yes | 2 | a sign like woman, with a pair of legs below it
+U+18B92 | 𘮒 | letter | bottom/middle middle | normal | yes | 3 | a sign like woman, with a short stroke at each side
+U+18B93 | 𘮓 | letter | none | normal | yes | 3 | a bar crossed by a stem that bends to the right along the foot, with two short strokes under the bar
+U+18B94 | 𘮔 | letter | none | normal | yes | 1 | one tall stem
+U+18B95 | 𘮕 | letter | none | normal | yes | 2 | two stems on a long bar, with a short stroke at the left
+U+18B96 | 𘮖 | letter | none | normal | yes | 2 | a short stem and a tall hooked stem
+U+18B97 | 𘮗 | letter | none | normal | yes | 3 | two tall stems with a rising stroke through the left one and short strokes in the corners
+U+18B98 | 𘮘 | letter | none | normal | yes | 2 | two stems on a long bar, with one short stroke at the left and two at the right
+U+18B99 | 𘮙 | letter | none | normal | yes | 3 | two tall stems, with a rising stroke and a short stroke at the left and three bars at the right
+U+18B9A | 𘮚 | letter | none | normal | yes | 2 | two tall stems with three short bars at each side, the lowest left one rising
+U+18B9B | 𘮛 | letter | none | normal | yes | 4 | the water sign and a stem at the left, and a bent sweep crossed by a leg at the right
+U+18B9C | 𘮜 | letter | none | normal | yes | 1 | a tall stem on a long bar
+U+18B9D | 𘮝 | letter | none | normal | yes | 1 | a tall stem in a wide open box
+U+18B9E | 𘮞 | letter | none | normal | yes | 2 | a tall stem in a wide open box, with a short stroke at the upper right
+U+18B9F | 𘮟 | letter | none | normal | yes | 1 | a tall stem on a long bar, crossed by a bar that hangs down at both ends
+U+18BA0 | 𘮠 | letter | none | normal | yes | 1 | a tall stem crossed by a rising bar, between a short upright and a hooked stem
+U+18BA1 | 𘮡 | letter | none | normal | yes | 3 | a stem in an open box, on two spreading legs
+U+18BA2 | 𘮢 | letter | none | normal | yes | 1 | a stem through two open boxes, one above the other
+U+18BA3 | 𘮣 | letter | middle middle/right | normal | yes | 2 | a tall hooked stem, with a left sweep and a bent stroke and leg at the right
+U+18BA4 | 𘮤 | letter | none | normal | yes | 2 | a short stem with side strokes like the sign for water, over a long bent sweep
+U+18BA5 | 𘮥 | letter | none | normal | yes | 3 | a long left sweep with side strokes like the sign for water, a bar and a falling stroke
+U+18BA6 | 𘮦 | letter | none | normal | yes | 3 | a tall hooked stem with a spreading stroke at each side, like the sign for small
+U+18BA7 | 𘮧 | letter | none | normal | yes | 2 | a tall stem on a long bar, with a short stroke at each side
+U+18BA8 | 𘮨 | letter | none | normal | yes | 2 | a tall stem with a short stroke at each side, on a long bar that turns back at the right end
+U+18BA9 | 𘮩 | letter | none | normal | yes | 5 | a stem and two short strokes above a long bar, and two spreading legs below
+U+18BAA | 𘮪 | letter | none | normal | yes | 2 | a stem with a short stroke at each side, in a wide open box
+U+18BAB | 𘮫 | letter | none | normal | yes | 4 | a stem between two short strokes, on a hooked frame with a falling stroke inside
+U+18BAC | 𘮬 | letter | none | normal | yes | 3 | a stem between two short strokes on a long bar, with a left sweep and a hooked frame below
+U+18BAD | 𘮭 | letter | none | normal | yes | 1 | a tall hooked frame
+U+18BAE | 𘮮 | letter | none | normal | yes | 2 | a tall hooked frame with a falling stroke inside
+U+18BAF | 𘮯 | letter | none | normal | yes | 2 | a tall hooked frame with a cross inside
+U+18BB0 | 𘮰 | letter | none | normal | yes | 3 | a tall hooked frame with a bar and a small T inside
+U+18BB1 | 𘮱 | letter | none | normal | yes | 2 | a tall hooked frame with a small tree inside
+U+18BB2 | 𘮲 | letter | none | normal | yes | 2 | a tall hooked frame with two pairs of legs inside, one above the other
+U+18BB3 | 𘮳 | letter | none | normal | yes | 2 | a tall hooked frame with a bent stroke inside that points to the left
+U+18BB4 | 𘮴 | letter | none | normal | yes | 2 | a tall hooked frame with a bent stroke like a small nose inside
+U+18BB5 | 𘮵 | letter | none | normal | yes | 5 | a tall hooked frame with four short strokes around its middle
+U+18BB6 | 𘮶 | letter | bottom/middle middle | normal | yes | 2 | a tall closed box with a cross on a bar inside
+U+18BB7 | 𘮷 | letter | middle/top middle | normal | yes | 1 | a tall hooked frame cut by a long bar, with a short stem inside
+U+18BB8 | 𘮸 | letter | none | normal | yes | 2 | a tall hooked frame with one short bar inside
+U+18BB9 | 𘮹 | letter | none | normal | yes | 1 | a tall hooked frame with two bars from its left side
+U+18BBA | 𘮺 | letter | middle/top middle | normal | yes | 1 | a tall hooked frame cut by a long bar
+U+18BBB | 𘮻 | letter | middle/top middle | normal | yes | 1 | a tall frame with a left sweep and a hook, cut by a long bar, with two bars inside
+U+18BBC | 𘮼 | letter | middle/top middle, bottom/middle middle | normal | yes | 1 | a tall hooked frame cut by two long bars
+U+18BBD | 𘮽 | letter | middle/top middle | normal | yes | 2 | a tall hooked frame cut by a long bar, with a falling stroke inside
+U+18BBE | 𘮾 | letter | middle/top middle | normal | yes | 1 | a tall hooked frame cut by a long bar, with a short stroke at the right
+U+18BBF | 𘮿 | letter | middle/top left/middle | normal | yes | 1 | a tall hooked frame cut by a long bar, with a sweep across its right side
+U+18BC0 | 𘯀 | letter | middle middle | normal | yes | 2 | a tall narrow hooked frame cut by a long bar, with a short stroke at the left and a sweep at the right
+U+18BC1 | 𘯁 | letter | middle/top middle | normal | yes | 1 | a tall narrow hooked frame cut by a long bar, with a leg at each side
+U+18BC2 | 𘯂 | letter | bottom/middle middle | normal | yes | 1 | a tall closed box with two bars from its left side
+U+18BC3 | 𘯃 | letter | bottom/middle middle | normal | yes | 1 | a tall frame with a left sweep and a hook, with a small box inside
+U+18BC4 | 𘯄 | letter | middle/top middle/right, middle/top middle, middle/top left/middle | normal | yes | 1 | a wide box with two stems inside, over two long legs that cross
+U+18BC5 | 𘯅 | letter | middle/top right, middle/top middle, middle/top left | normal | yes | 1 | a wide box with two stems inside, over a bent and hooked stroke
+U+18BC6 | 𘯆 | letter | none | normal | yes | 1 | a hooked frame with two tall stems through its top
+U+18BC7 | 𘯇 | letter | none | normal | yes | 1 | a hooked frame with a tall stem through its middle
+U+18BC8 | 𘯈 | letter | bottom middle/right, bottom left/middle | normal | yes | 1 | a wide box on a long bar, with a tall stem through it
+U+18BC9 | 𘯉 | letter | bottom/middle middle/right, bottom/middle left/middle | normal | yes | 1 | a wide box on a long bar, with a tall stem through both
+U+18BCA | 𘯊 | letter | bottom/middle middle/right, bottom/middle left/middle | normal | yes | 1 | a wide box with a tall stem through it, down to a long bar
+U+18BCB | 𘯋 | letter | middle middle/right, middle left/middle | normal | yes | 4 | a wide box on a long bar with a stem through it, and three short strokes below
+U+18BCC | 𘯌 | letter | bottom/middle middle/right, bottom/middle left/middle | normal | yes | 1 | a tall box with a stem through its top and a short bar across it
+U+18BCD | 𘯍 | letter | bottom/middle middle/right, bottom left/middle | normal | yes | 1 | a tall box on a long bar, with a stem through its top and a short bar across it
+U+18BCE | 𘯎 | letter | none | normal | yes | 1 | a hooked frame with a tall stem through it and a leg at each side inside
+U+18BCF | 𘯏 | letter | bottom/middle middle | normal | yes/no | 1 | a wide empty box
+U+18BD0 | 𘯐 | letter | bottom/middle right, bottom/middle left | normal | yes | 3 | a tall stem on a long bar, with a small box at each side
+U+18BD1 | 𘯑 | letter | bottom/middle middle/right, bottom/middle left/middle | normal | yes | 1 | a wide box, with a tall stem through it that bends to the right along the foot
+U+18BD2 | 𘯒 | letter | bottom/middle left/middle | normal | yes | 2 | a long left sweep over a rising foot with a stem through it and a stroke at the right
+U+18BD3 | 𘯓 | letter | none | normal | yes | 2 | a falling top stroke over two bars and a stem, with two short strokes between the bars
+U+18BD4 | 𘯔 | letter | bottom/middle middle/right, bottom/middle left/middle | normal | yes | 1 | a falling top stroke with a stem from it through a wide box
+U+18BD5 | 𘯕 | letter | bottom/middle middle/right | normal | yes | 1 | a left sweep over a tall box with a bar inside, like the sign for white
+U+18BD6 | 𘯖 | letter | none | normal | yes | 1 | a falling top stroke with a left sweep, a stroke that bends to the right, and a long right leg
+U+18BD7 | 𘯗 | letter | none | normal | yes | 2 | a left sweep with a wide hooked stroke from it and a falling stroke inside
+U+18BD8 | 𘯘 | letter | none | normal | yes | 2 | a left sweep with a wide hooked stroke from it and a rising stroke inside
+U+18BD9 | 𘯙 | letter | none | normal | yes | 1 | a left sweep and a bent stroke over a stem that bends to the right, with two bars inside
+U+18BDA | 𘯚 | letter | none | normal | yes | 2 | a left sweep and a bent stroke over a stem that bends to the right, with two bars inside and a short stroke at the right
+U+18BDB | 𘯛 | letter | none | normal | yes | 1 | a wide hooked stroke with a short sweep at its left end and a long left sweep through it
+U+18BDC | 𘯜 | letter | none | normal | yes | 1 | a left sweep with a bent bar from it, and two spreading legs below, like the sign for lack
+U+18BDD | 𘯝 | letter | none | normal | yes | 2 | a sloping top stroke over a stem with a rising foot, and a long right leg with a stroke across it
+U+18BDE | 𘯞 | letter | none | normal | yes | 1 | a left sweep with a bent stroke that turns into a longer left sweep, and a right leg
+U+18BDF | 𘯟 | letter | none | normal | yes | 1 | a left sweep with a bent stroke that turns into a longer left sweep, crossed by a right leg
+U+18BE0 | 𘯠 | letter | none | normal | yes | 2 | a left sweep with a bent stroke that turns into a longer left sweep, crossed by a right leg, and a short stroke at the right
+U+18BE1 | 𘯡 | letter | middle/top middle | normal | yes | 2 | two sweeps that cross over a small pair of legs
+U+18BE2 | 𘯢 | letter | middle/top middle, bottom/under middle | normal | yes | 1 | two sweeps that cross over a small box
+U+18BE3 | 𘯣 | letter | middle left/middle | normal | yes | 2 | two sweeps and a leg like the sign for evening, with a tall stem at the right
+U+18BE4 | 𘯤 | letter | none | normal | yes | 2 | two left sweeps with a leg and a stem below, and a tall stem at the right
+U+18BE5 | 𘯥 | letter | none | normal | yes | 1 | a frame whose left side sweeps out and whose right side bends along the foot and turns up
+U+18BE6 | 𘯦 | letter | none | normal | yes | 2 | a left sweep and a tall stem that bends to the right and turns up
+U+18BE7 | 𘯧 | letter | none | normal | yes | 1 | a tall stem that bends to the right along the foot and turns up
+U+18BE8 | 𘯨 | letter | none | normal | yes | 1 | a frame with a swept left side and a bent right side, and a sweep across the right side
+U+18BE9 | 𘯩 | letter | none | normal | yes | 2 | a frame with a swept left side and a bent right side, a sweep across it and a short stroke at the left
+U+18BEA | 𘯪 | letter | none | normal | yes | 1 | a frame with a swept left side and a bent right side, and a short stroke inside
+U+18BEB | 𘯫 | letter | none | normal | yes | 1 | a frame with a swept left side and a bent right side, a short stroke inside and one at the right
+U+18BEC | 𘯬 | letter | none | normal | yes | 1 | a frame with a swept left side and a bent right side that carries two bars
+U+18BED | 𘯭 | letter | none | normal | yes | 1 | a frame with a swept left side and a bent right side that carries three bars
+U+18BEE | 𘯮 | letter | none | normal | yes | 1 | a bar that turns down in a long curve with an upturned tail, and a stem with a rising foot at the left
+U+18BEF | 𘯯 | letter | none | normal | yes | 2 | a low arch with swept and bent sides over a pair of wide legs
+U+18BF0 | 𘯰 | letter | middle/top middle | normal | yes | 1 | a wide frame with a swept left side and a curved right side, and a cross inside
+U+18BF1 | 𘯱 | letter | none | normal | yes | 1 | a wide frame with a swept left side and a curved right side, and a bent stroke with two legs inside
+U+18BF2 | 𘯲 | letter | middle/top middle | normal | yes | 1 | a low arch with swept and bent sides over three bars joined by a stem
+U+18BF3 | 𘯳 | letter | middle/top middle | normal | yes | 2 | a low arch with swept and bent sides over three bars joined by a stem, with a short stroke at the right
+U+18BF4 | 𘯴 | letter | none | normal | yes | 1 | a bar that turns down twice into a hook, with a long left sweep under it
+U+18BF5 | 𘯵 | letter | none | normal | yes | 1 | a bar that turns down twice into a hook, with a long left sweep and a short stroke from it
+U+18BF6 | 𘯶 | letter | middle middle | normal | yes | 1 | a bar that turns down twice into a left sweep, with a second sweep and a long right leg
+U+18BF7 | 𘯷 | letter | middle middle | normal | yes | 2 | a bar that turns down twice into a left sweep, with a second sweep, a long right leg and a short stroke at the right
+U+18BF8 | 𘯸 | letter | middle/top middle, bottom/middle middle | normal | yes | 1 | a bar that turns down twice into a left sweep, with a second sweep and a right leg, cut by a long bar
+U+18BF9 | 𘯹 | letter | none | normal | yes | 5 | three tall upright strokes, the left one swept, with a short stroke in each gap
+U+18BFA | 𘯺 | letter | none | normal | yes | 1 | a bar that turns down in a hook, with a long left sweep through it and two short strokes on the sweep
+U+18BFB | 𘯻 | letter | none | normal | yes | 2 | a hooked stroke with a left sweep through it and two short strokes, and a tall stem at the right
+U+18BFC | 𘯼 | letter | none | normal | yes | 1 | a long left sweep crossed by a bar that turns down and along the foot, like the sign for nine
+U+18BFD | 𘯽 | letter | none | normal | yes | 1 | the sign like nine, with a short stroke across the sweep
+U+18BFE | 𘯾 | letter | none | normal | yes | 1 | the sign like nine, with a second sweep across its right side
+U+18BFF | 𘯿 | letter | none | normal | yes | 2 | the sign like nine, with a short stroke at the upper left
+U+18C00 | 𘰀 | letter | none | normal | yes | 2 | the sign like nine over a small upturned T
+U+18C01 | 𘰁 | letter | none | normal | yes | 1 | a left sweep with a bar from its middle, a longer bar and a stem through it
+U+18C02 | 𘰂 | letter | none | normal | yes | 1 | a left sweep and three bars joined by a stem
+U+18C03 | 𘰃 | letter | none | normal | yes | 1 | a left sweep and three bars crossed by a tall stem
+U+18C04 | 𘰄 | letter | none | normal | yes | 3 | a left sweep, two bars and a hooked stem with a short stroke at each side
+U+18C05 | 𘰅 | letter | none | normal | yes | 2 | a left sweep with a bar from it, over a bent sweep with a right leg
+U+18C06 | 𘰆 | letter | none | normal | yes | 4 | a left sweep with a bar from it, over a curved stroke with an upturned tail and two legs
+U+18C07 | 𘰇 | letter | none | normal | yes | 1 | a left sweep with a long bar from it, over a second sweep and a hooked stroke
+U+18C08 | 𘰈 | letter | none | normal | yes | 1 | a left sweep with a bar from it, over a hooked stroke with a left sweep through it
+U+18C09 | 𘰉 | letter | none | normal | yes | 2 | a left sweep with a bar from it, over a hooked stroke with two crossed strokes inside
+U+18C0A | 𘰊 | letter | none | normal | yes | 1 | a left sweep and a bar, over a hooked stroke, with a long sweep through both
+U+18C0B | 𘰋 | letter | none | normal | yes | 1 | a left sweep and a bar with a long sweep through it, and a stroke that turns down and along the foot
+U+18C0C | 𘰌 | letter | none | normal | yes | 1 | a left sweep with a bar from it, over a long bar with two wide legs
+U+18C0D | 𘰍 | letter | none | normal | yes | 1 | a left sweep with a bar from it, over a bar that turns back at its end and two wide legs
+U+18C0E | 𘰎 | letter | middle/top left/middle | normal | yes | 1 | a left sweep with a bar from it, over a frame with a long sweep through it and a right leg
+U+18C0F | 𘰏 | letter | none | normal | yes | 2 | a left sweep with a bar from it, over a long bar with wide legs and two short strokes
+U+18C10 | 𘰐 | letter | none | normal | yes | 1 | a left sweep with a bar, crossed by a stem that bends into a sweep, with a long right leg across it
+U+18C11 | 𘰑 | letter | none | normal | yes | 2 | a left sweep with a bar, crossed by a stem that bends into a sweep, with a long right leg and a short stroke at the right
+U+18C12 | 𘰒 | letter | none | normal | yes | 1 | a left sweep with a bar from it, over a hooked stem with a leg at each side
+U+18C13 | 𘰓 | letter | none | normal | yes | 3 | a left sweep on a stem, and at the right two bars with a hooked stem
+U+18C14 | 𘰔 | letter | none | normal | yes | 2 | a left sweep on a stem, and at the right a bar with two long legs
+U+18C15 | 𘰕 | letter | none | normal | yes | 3 | a left sweep on a stem, and at the right a bar with two long legs and a short stroke above
+U+18C16 | 𘰖 | letter | none | normal | yes | 2 | a left sweep on a stem, and at the right a tall stem crossed by a bar on a shorter bar
+U+18C17 | 𘰗 | letter | none | normal | yes | 3 | a left sweep on a stem, a tall stem crossed by a bar on a shorter bar, and a short stroke at the upper right
+U+18C18 | 𘰘 | letter | none | normal | yes | 3 | a left sweep on a stem, a bar with a tall hooked stem through it and a short stroke
+U+18C19 | 𘰙 | letter | bottom/middle middle/right | normal | yes | 2 | a left sweep on a stem, and at the right a stem through a bar that turns down to a longer bar
+U+18C1A | 𘰚 | letter | none | normal | yes | 4 | a left sweep on a stem, and at the right a stem through two bars over a pair of legs
+U+18C1B | 𘰛 | letter | none | normal | yes | 2 | a left sweep on a stem, and at the right a bent sweep with a right leg
+U+18C1C | 𘰜 | letter | none | normal | yes | 2 | a left sweep on a stem, and at the right a bar that turns back over a hooked stem
+U+18C1D | 𘰝 | letter | none | normal | yes | 3 | a left sweep on a stem, a bar that turns down twice into a hook, and a short stroke
+U+18C1E | 𘰞 | letter | none | normal | yes | 2 | a left sweep on a stem, and at the right a bent sweep crossed by a leg
+U+18C1F | 𘰟 | letter | none | normal | yes | 3 | a left sweep on a stem, a bent sweep crossed by a leg, and a short stroke at the right
+U+18C20 | 𘰠 | letter | none | normal | yes | 2 | a left sweep on a stem, and a bar that turns down twice into a sweep, crossed by a right leg
+U+18C21 | 𘰡 | letter | none | normal | yes | 2 | a left sweep on a stem, and a frame whose left side sweeps out and whose right side bends along the foot
+U+18C22 | 𘰢 | letter | none | normal | yes | 2 | a left sweep on a stem, and a bar that turns down twice into a hook with a sweep under it
+U+18C23 | 𘰣 | letter | none | normal | yes | 2 | a left sweep on a stem, and a tall stem that bends to the right and turns up
+U+18C24 | 𘰤 | letter | none | normal | yes | 2 | a left sweep on a stem, and a tall stem that bends to the right with a short sweep on it
+U+18C25 | 𘰥 | letter | none | normal | yes | 2 | a left sweep on a stem, and a tall stem that bends to the right with two short strokes on it
+U+18C26 | 𘰦 | letter | none | normal | yes | 2 | a left sweep on a stem, and a wide bar that turns down in a hook
+U+18C27 | 𘰧 | letter | none | normal | yes | 2 | a left sweep on a stem, and a wide hooked stroke with a stem and a bar inside
+U+18C28 | 𘰨 | letter | none | normal | yes | 2 | two long legs that lean together, like the number eight
+U+18C29 | 𘰩 | letter | none | normal | yes | 3 | two long legs over a bar with a hooked stem
+U+18C2A | 𘰪 | letter | none | normal | yes | 4 | two long legs over a bar with a hooked stem and a short stroke
+U+18C2B | 𘰫 | letter | none | normal | yes | 3 | two long legs over two bars with a stem through the lower one
+U+18C2C | 𘰬 | letter | none | normal | yes | 3 | two long legs over a left sweep and a stem
+U+18C2D | 𘰭 | letter | none | normal | yes | 3 | two long legs over a bent stroke like a small nose
+U+18C2E | 𘰮 | letter | none | normal | yes | 3 | two long legs over a smaller pair of legs
+U+18C2F | 𘰯 | letter | none | normal | yes | 3 | two legs over a rising bar and a stem that bends to the right, like the sign for change
+U+18C30 | 𘰰 | letter | none | normal | yes | 4 | two legs over a rising bar and a stem that bends to the right, with a short stroke at the right
+U+18C31 | 𘰱 | letter | none | normal | yes | 3 | a tall stem on a long bar, crossed by a short bar, with a short stroke at each side
+U+18C32 | 𘰲 | letter | none | normal | yes | 3 | two legs over a bar with a small pair of wide legs
+U+18C33 | 𘰳 | letter | none | normal | yes | 2 | two legs over a bent stroke, a long bar and a hooked stem
+U+18C34 | 𘰴 | letter | none | normal | yes | 4 | two short strokes over two spreading legs, with a small upturned T below
+U+18C35 | 𘰵 | letter | none | normal | yes | 3 | two legs, two bars and a tall stem through them
+U+18C36 | 𘰶 | letter | none | normal | yes | 3 | two legs, and a tall stem through two bars on a long bar
+U+18C37 | 𘰷 | letter | none | normal | yes | 2 | a roof of two spreading legs over a cross
+U+18C38 | 𘰸 | letter | none | normal | yes | 2 | a roof of two spreading legs over a stem and two bars, like the sign for king
+U+18C39 | 𘰹 | letter | none | normal | yes | 4 | a roof of two spreading legs over a bar and a hooked stem, with a short stroke at each side
+U+18C3A | 𘰺 | letter | none | normal | yes | 2 | a roof of two spreading legs over a bent stroke and a falling stroke
+U+18C3B | 𘰻 | letter | none | normal | yes | 2 | a roof of two spreading legs over a hooked stroke with a left sweep through it
+U+18C3C | 𘰼 | letter | none | normal | yes | 2 | a roof of two spreading legs over a smaller pair of legs
+U+18C3D | 𘰽 | letter | none | normal | yes | 2 | a roof of two spreading legs over a small upturned T
+U+18C3E | 𘰾 | letter | none | normal | yes | 2 | a roof of two spreading legs over two stems on a bar
+U+18C3F | 𘰿 | letter | none | normal | yes | 2 | a roof of two spreading legs over a stem in an open box
+U+18C40 | 𘱀 | letter | none | normal | yes | 3 | a roof of two spreading legs over a stem on a bar, with a short stroke at each side
+U+18C41 | 𘱁 | letter | none | normal | yes | 3 | a roof of two spreading legs over a stem crossed by a long bar, with two short strokes
+U+18C42 | 𘱂 | letter | none | normal | yes | 3 | a roof of two spreading legs over a sign like fire
+U+18C43 | 𘱃 | letter | none | normal | yes | 3 | a roof of two spreading legs over two falling strokes
+U+18C44 | 𘱄 | letter | none | normal | yes | 2 | a tall stem with a pair of legs at each side
+U+18C45 | 𘱅 | letter | none | normal | yes | 2 | a tall stem on a long bar, with a pair of legs at each side
+U+18C46 | 𘱆 | letter | none | normal | yes | 2 | two wide legs with a smaller pair of legs at each side
+U+18C47 | 𘱇 | letter | none | normal | yes | 2 | two wide legs with a smaller pair of legs at each side and a short stroke between them
+U+18C48 | 𘱈 | letter | none | normal | yes | 2 | wide legs with a small pair of legs at each side and another pair below
+U+18C49 | 𘱉 | letter | none | normal | yes | 2 | wide legs with a small pair of legs at each side, over a hooked stroke with a sweep through it
+U+18C4A | 𘱊 | letter | none | normal | yes | 2 | two strokes that cross below, like the sign for woman, with a small pair of legs at each side
+U+18C4B | 𘱋 | letter | none | normal | yes | 3 | the sign for water without its hook, over a pair of legs
+U+18C4C | 𘱌 | letter | none | normal | yes | 1 | a long left sweep and a long right leg that cross
+U+18C4D | 𘱍 | letter | none | normal | yes | 2 | a long left sweep and a long right leg that cross, with a short stroke at the right
+U+18C4E | 𘱎 | letter | none | normal | yes | 3 | a long left sweep and a long right leg that cross, with a short stroke above and one at the right
+U+18C4F | 𘱏 | letter | none | normal | yes | 2 | two strokes that cross, over two bars joined by a stem
+U+18C50 | 𘱐 | letter | none | normal | yes | 2 | two strokes that cross, over a small pair of legs
+U+18C51 | 𘱑 | letter | none | normal | yes | 2 | two strokes that cross, over a small upturned T
+U+18C52 | 𘱒 | letter | none | normal | yes | 2 | a short stroke on a bar, over two long legs that cross, like the sign for writing
+U+18C53 | 𘱓 | letter | none | normal | yes | 2 | a short stroke on a bar, over two long legs that cross, and a short stroke at the right
+U+18C54 | 𘱔 | letter | none | normal | yes | 1 | a short stroke over three bars joined by a stem, like the sign for master
+U+18C55 | 𘱕 | letter | none | normal | yes | 3 | a short stroke on a bar, with a left sweep and a hooked stem below and a short stroke at each side
+U+18C56 | 𘱖 | letter | none | normal | yes | 2 | a short stroke over a rising bar, with a right sweep that turns up and a left sweep across it
+U+18C57 | 𘱗 | letter | none | normal | yes | 3 | a short stroke on a bar that turns back at its end, over two spreading legs
+U+18C58 | 𘱘 | letter | none | normal | yes | 3 | a short stroke on a wide roof with turned-down ends, over two spreading legs
+U+18C59 | 𘱙 | letter | none | normal | yes | 4 | a short stroke and a bent bar, over a hooked stem with a short stroke at each side
+U+18C5A | 𘱚 | letter | none | normal | yes | 2 | a short stroke over a frame with a swept left side and a right side that bends along the foot
+U+18C5B | 𘱛 | letter | none | normal | yes | 2 | a short stroke, a long rising stroke and a tall hooked stem
+U+18C5C | 𘱜 | letter | none | normal | yes | 3 | a left sweep with a short stroke, and at the right a bar that turns back over a hooked stem
+U+18C5D | 𘱝 | letter | none | normal | yes | 3 | a short stroke over a stem with a rising foot, and at the right a stem that bends into a sweep
+U+18C5E | 𘱞 | letter | none | normal | yes | 4 | a short stroke over a bent stroke and stem, and at the right a hooked stroke with a short stroke inside
+U+18C5F | 𘱟 | letter | none | normal | yes | 3 | the water sign at the left, and at the right a tall stem crossed by a bar
+U+18C60 | 𘱠 | letter | none | normal | yes | 5 | the water sign at the left, and at the right a bar over a hooked frame with short strokes
+U+18C61 | 𘱡 | letter | none | normal | yes | 4 | the water sign at the left, and at the right a bar with sweeps and legs that cross
+U+18C62 | 𘱢 | letter | bottom/middle middle/right | normal | yes | 4 | the water sign at the left, and at the right a bar over a tall box with two bars inside
+U+18C63 | 𘱣 | letter | middle/top middle/right | normal | yes | 2 | a long left sweep through two bent bars, the lower one hooked, with a short stroke above and one inside
+U+18C64 | 𘱤 | letter | none | normal | yes | 2 | two short strokes on a long bar, over two wide legs
+U+18C65 | 𘱥 | letter | none | normal | yes | 4 | two spreading strokes above two spreading legs
+U+18C66 | 𘱦 | letter | none | normal | yes | 5 | two short strokes over two pairs of spreading legs
+U+18C67 | 𘱧 | letter | none | normal | yes | 2 | two spreading strokes over a tall hooked frame with two bars from its left side
+U+18C68 | 𘱨 | letter | bottom middle/right, bottom left/middle | normal | yes | 2 | two spreading strokes over a wide box with a cross inside
+U+18C69 | 𘱩 | letter | bottom/middle middle | normal | yes | 3 | two spreading strokes over a tall box with a cross on a bar inside
+U+18C6A | 𘱪 | letter | none | normal | yes | 2 | two wide legs with a short stroke at each side, like the sign for fire
+U+18C6B | 𘱫 | letter | none | normal | yes | 2 | two wide legs with a short stroke at each side, and a third between the legs
+U+18C6C | 𘱬 | letter | none | normal | yes | 4 | a sign like fire over two falling strokes
+U+18C6D | 𘱭 | letter | none | normal | yes | 3 | a sign like fire over a small pair of legs
+U+18C6E | 𘱮 | letter | none | normal | yes | 3 | a sign like fire over a hooked stroke with a left sweep through it
+U+18C6F | 𘱯 | letter | none | normal | yes | 3 | a sign like fire over a bent stroke like a small nose
+U+18C70 | 𘱰 | letter | none | normal | yes | 3 | a sign like fire over a small upturned T
+U+18C71 | 𘱱 | letter | none | normal | yes | 3 | a sign like fire over a cross
+U+18C72 | 𘱲 | letter | none | normal | yes | 2 | a sign like fire over a stem in an open box
+U+18C73 | 𘱳 | letter | bottom middle | normal | yes | 2 | a sign like fire over a small box
+U+18C74 | 𘱴 | letter | none | normal | yes | 3 | a slanting stem that bends into a long left sweep with a right leg, and a short stroke at each side
+U+18C75 | 𘱵 | letter | none | normal | yes | 3 | a hooked stem crossed by a bar, with a stroke in each corner, like the sign for rice
+U+18C76 | 𘱶 | letter | none | normal | yes | 3 | a stem with two bars, the lower one turning back, and a short stroke at each side above
+U+18C77 | 𘱷 | letter | none | normal | yes | 6 | a stem through three bars with two short strokes above and four below
+U+18C78 | 𘱸 | letter | none | normal | yes | 4 | a stem that bends into a wide hooked stroke with a short bar below, and a short stroke at each side
+U+18C79 | 𘱹 | letter | none | normal | yes | 3 | a slanting stem that bends into a hooked stroke, cut by a long bar, and a short stroke at each side
+U+18C7A | 𘱺 | letter | none | normal | yes | 3 | a sign like big with a short stroke at each side above its bar
+U+18C7B | 𘱻 | letter | none | normal | yes | 4 | a sign like big with two short strokes above its bar and one below
+U+18C7C | 𘱼 | letter | none | normal | yes | 3 | a sign like big, with a short stroke at the left and a small pair of legs at the right above its bar
+U+18C7D | 𘱽 | letter | none | normal | yes | 2 | a stem through a long bar and a hooked frame, with two short strokes above
+U+18C7E | 𘱾 | letter | none | normal | no | 3 | three strokes that spread, like the sign for small
+U+18C7F | 𘱿 | letter | none | normal | yes | 2 | a wide roof with turned-down ends over a sign like big
+U+18C80 | 𘲀 | letter | none | normal | yes | 2 | a wide roof with turned-down ends over a stem crossed by a long bar
+U+18C81 | 𘲁 | letter | none | normal | yes | 4 | a wide roof with turned-down ends over a long bar with a hooked stem and two short strokes
+U+18C82 | 𘲂 | letter | none | normal | yes | 2 | a wide roof with turned-down ends over a rising bar and a stem that bends to the right
+U+18C83 | 𘲃 | letter | none | normal | yes | 3 | a wide roof with turned-down ends over a rising bar and a stem that bends to the right, with a short stroke
+U+18C84 | 𘲄 | letter | middle/top middle | normal | yes | 1 | a low box on a long bar, over a left sweep and a stem with a rising foot
+U+18C85 | 𘲅 | letter | middle/top middle | normal | yes | 2 | a low box on a long bar, over a left sweep, a stem with a rising foot and a short stroke
+U+18C86 | 𘲆 | letter | none | normal | yes | 3 | a wide roof with turned-down ends over two spreading legs
+U+18C87 | 𘲇 | letter | none | normal | yes | 2 | a wide roof with turned-down ends over two long legs that cross
+U+18C88 | 𘲈 | letter | none | normal | yes | 4 | a wide roof with turned-down ends over two spreading legs and a small upturned T
+U+18C89 | 𘲉 | letter | none | normal | yes | 2 | a small roof with turned-down ends over a hooked frame with a cross inside
+U+18C8A | 𘲊 | letter | none | normal | yes | 2 | a wide roof with turned-down ends over a hooked stroke with a short bar below
+U+18C8B | 𘲋 | letter | none | normal | yes | 2 | a wide roof with turned-down ends over two bars and a stem
+U+18C8C | 𘲌 | letter | none | normal | yes | 3 | a bar that turns back at its right end, over two spreading legs
+U+18C8D | 𘲍 | letter | none | normal | yes | 1 | a bar that turns back at its right end, over two bars joined by a stem
+U+18C8E | 𘲎 | letter | none | normal | yes | 1 | a sign like big whose bar turns back at its right end
+U+18C8F | 𘲏 | letter | none | normal | yes | 2 | a tall hooked stem crossed by a bar that turns back, with a left sweep and a long right leg
+U+18C90 | 𘲐 | letter | bottom/middle middle/right | normal | yes | 1 | a tall stem through a bar that turns down to a longer bar
+U+18C91 | 𘲑 | letter | middle/top middle/right, bottom left/middle | normal | yes | 1 | a tall stem through a stroke that zigzags, with a falling stroke at the right
+U+18C92 | 𘲒 | letter | middle middle/right | normal | yes | 1 | a bar that turns down to a longer bar, with a long left sweep through both and a right leg
+U+18C93 | 𘲓 | letter | middle/top middle | normal | yes | 1 | a bent bar and a longer bar, with a slanting stem through them that bends into a hooked stroke
+U+18C94 | 𘲔 | letter | none | normal | yes | 1 | a short bar that turns down as a stem, and a taller stem, on a long bar
+U+18C95 | 𘲕 | letter | none | normal | yes | 2 | a bent sweep with a short leg, over a sign like big
+U+18C96 | 𘲖 | letter | none | normal | yes | 1 | a bent sweep over two bars joined by a stem
+U+18C97 | 𘲗 | letter | none | normal | yes | 1 | a bent sweep with a hooked stroke from its middle
+U+18C98 | 𘲘 | letter | none | normal | yes | 2 | a bent sweep crossed by a stem, with a short leg at the right
+U+18C99 | 𘲙 | letter | none | normal | yes | 2 | a bent sweep on a stem with a rising foot, and at the right a bar over a bent stroke like a small nose
+U+18C9A | 𘲚 | letter | bottom/middle middle | normal | yes | 1 | two bent sweeps, one above the other, with a long right leg across the lower one
+U+18C9B | 𘲛 | letter | none | normal | yes | 1 | a bent sweep crossed by a long right leg, like the sign for again
+U+18C9C | 𘲜 | letter | none | normal | yes | 1 | a bent sweep crossed by a long right leg, with a short stroke at the right
+U+18C9D | 𘲝 | letter | none | normal | yes | 2 | a bent sweep crossed by a long right leg, over a small upturned T
+U+18C9E | 𘲞 | letter | none | normal | yes | 2 | a bent sweep crossed by a long right leg, with a short stroke at the right, over a small upturned T
+U+18C9F | 𘲟 | letter | bottom middle | normal | yes | 3 | a bent sweep crossed by a long right leg, with a short stroke at each side, over a small box
+U+18CA0 | 𘲠 | letter | none | normal | yes | 1 | a bar that turns down in a hook, with a second bar inside
+U+18CA1 | 𘲡 | letter | none | normal | yes | 1 | a bar that turns down in a hook, with a long left sweep from it, like the sign for knife
+U+18CA2 | 𘲢 | letter | middle/top middle/right | normal | yes | 1 | a bar that turns down in a hook, with a long left sweep and a second bar
+U+18CA3 | 𘲣 | letter | none | normal | yes | 1 | a bar that turns down in a hook, with a stem, a short bar and a bent sweep inside
+U+18CA4 | 𘲤 | letter | none | normal | yes | 1 | a bar that turns down in a hook, with a long left sweep through it, like the sign for strength
+U+18CA5 | 𘲥 | letter | bottom/middle middle/right | normal | yes | 1 | a hooked stroke with a left sweep through it, crossed by a right leg
+U+18CA6 | 𘲦 | letter | none | normal | yes | 1 | a hooked stroke with a stem through it and a short leg at each side of the stem
+U+18CA7 | 𘲧 | letter | middle/top middle | normal | yes | 1 | a flat box with a long left sweep from it, over a cross
+U+18CA8 | 𘲨 | letter | middle/top middle | normal | yes | 2 | a flat box with a long left sweep from it, over a cross, with a short stroke at the right
+U+18CA9 | 𘲩 | letter | middle/top middle | normal | yes | 1 | a flat box with a long left sweep from it, over two bars joined by a stem
+U+18CAA | 𘲪 | letter | none | normal | yes | 1 | a stroke that zigzags twice and ends in a long left sweep, with a right leg
+U+18CAB | 𘲫 | letter | none | normal | yes | 1 | a stroke that zigzags twice and ends in a long left sweep, crossed by a long right leg
+U+18CAC | 𘲬 | letter | none | normal | yes | 1 | a bar that turns back and runs down into a hooked stem
+U+18CAD | 𘲭 | letter | none | normal | yes | 2 | two hooked stems side by side, each with a bar that turns back over it
+U+18CAE | 𘲮 | letter | none | normal | yes | 2 | a stroke that turns down twice into a hook, with a bar at the left
+U+18CAF | 𘲯 | letter | none | normal | yes | 4 | a stroke that turns down twice into a hook, over three short strokes
+U+18CB0 | 𘲰 | letter | none | normal | yes | 1 | a bar that turns back over a hooked stem crossed by a long bar, like the sign for child
+U+18CB1 | 𘲱 | letter | none | normal | yes | 1 | the sign like child, joined by a rising bar to a tall stem at the right
+U+18CB2 | 𘲲 | letter | none | normal | yes | 3 | a stroke that zigzags into a left sweep, a short stroke, and a tall stem at the right
+U+18CB3 | 𘲳 | letter | none | normal | yes | 3 | the sign like child at the left, and at the right a stroke that turns down twice into a hook with a short stroke
+U+18CB4 | 𘲴 | letter | none | normal | yes | 3 | the sign like child at the left, and at the right a hooked stroke with a short stroke inside
+U+18CB5 | 𘲵 | letter | none | normal | yes | 3 | a bar that turns back over a hooked stem, with a spreading stroke at each side
+U+18CB6 | 𘲶 | letter | none | normal | yes | 1 | a bar that turns back in a long slanting stroke and then runs along the foot and up, like the sign for second
+U+18CB7 | 𘲷 | letter | none | normal | yes | 1 | the same bent stroke with a short bar across its middle
+U+18CB8 | 𘲸 | letter | none | normal | yes | 2 | a bar that turns down in a curve with an upturned tail, over a cross
+U+18CB9 | 𘲹 | letter | none | normal | yes | 2 | a bar that turns down in a curve with an upturned tail, over a bar with a hooked stem
+U+18CBA | 𘲺 | letter | none | normal | yes | 2 | a bar that turns down in a curve with an upturned tail, over a sign like big
+U+18CBB | 𘲻 | letter | none | normal | yes | 2 | a bar that turns down in a curve with an upturned tail, over a stem and two bars
+U+18CBC | 𘲼 | letter | none | normal | yes | 1 | a bar that turns down in a curve with an upturned tail, with a long left sweep through it and a right leg
+U+18CBD | 𘲽 | letter | none | normal | yes | 1 | a bar that turns down in a curve with an upturned tail, with a hooked stem and two legs through it
+U+18CBE | 𘲾 | letter | none | normal | yes | 2 | a bar that turns down in a curve with an upturned tail, with a stem through it on a long bar and two short strokes
+U+18CBF | 𘲿 | letter | none | normal | yes | 3 | a bar that turns down in a curve with an upturned tail, over two spreading legs
+U+18CC0 | 𘳀 | letter | none | normal | no | 1 | a slanting stem that turns into a long foot
+U+18CC1 | 𘳁 | letter | none | normal | yes | 2 | a bar with a turned-up left end, over a longer bar with a left sweep
+U+18CC2 | 𘳂 | letter | none | normal | yes | 1 | a bar with a turned-up left end, crossed by a tall stem with a rising stroke from its left
+U+18CC3 | 𘳃 | letter | none | normal | yes | 1 | a bar with a turned-up left end, crossed by a tall stem on a long bar
+U+18CC4 | 𘳄 | letter | none | normal | yes | 3 | a bar with a turned-up left end, over two spreading legs
+U+18CC5 | 𘳅 | letter | none | normal | yes | 1 | a bar with a turned-up left end, with two wide legs through it
+U+18CC6 | 𘳆 | letter | none | normal | yes | 2 | a bar with a turned-up left end, crossed by two long legs, with a short stroke at the right
+U+18CC7 | 𘳇 | letter | none | normal | yes | 1 | a bar with a turned-up left end, crossed by a hooked stem with two legs
+U+18CC8 | 𘳈 | letter | none | normal | yes | 1 | a bar with a turned-up left end, crossed by a stem that bends into a hooked stroke
+U+18CC9 | 𘳉 | letter | none | normal | yes | 2 | a bar with a turned-up left end, crossed by a stem that bends into a hooked stroke, with a short bar below
+U+18CCA | 𘳊 | letter | none | normal | yes | 1 | a bent stroke that turns into a long left sweep, with a right leg
+U+18CCB | 𘳋 | letter | none | normal | yes | 1 | a tall stem that bends into a wide hooked stroke
+U+18CCC | 𘳌 | letter | none | normal | yes | 1 | a large bent stroke like a nose, with a stroke that closes it at the right
+U+18CCD | 𘳍 | letter | none | normal | yes | 1 | two bent strokes one below the other, with a stroke that closes the lower one, like the sign for silk
+U+18CCE | 𘳎 | letter | none | normal | yes | 2 | a small bent stroke like a nose, over a cross with a short stroke at the left
+U+18CCF | 𘳏 | letter | none | normal | yes | 3 | a bent stroke like a nose, over three bars joined by a stem with a short stroke at each side
+U+18CD0 | 𘳐 | letter | bottom/middle middle/right, bottom left/middle | normal | yes | 1 | a bent stroke like a nose, over a stroke that zigzags with a stem through it
+U+18CD1 | 𘳑 | letter | none | normal | yes | 4 | a bent stroke like a nose, over two legs and a hooked stem with a bar and short strokes
+U+18CD2 | 𘳒 | letter | none | normal | yes | 3 | a bent stroke like a nose, over two legs and a smaller bent stroke of the same shape
+U+18CD3 | 𘳓 | letter | none | normal | yes | 1 | two long strokes that cross at the lower middle
+U+18CD4 | 𘳔 | letter | none | normal | yes | 2 | two strokes that cross with a short stroke below, and a tall stem at the right
+U+18CD5 | 𘳕 | letter | none | normal | yes | 2 | two long strokes that cross at the lower middle, with a short stroke at each side
+U+18CFF | 𘳿 | letter | middle middle | normal | no | 1 | a large empty square (this line was written by hand from a picture: no trusted font has the sign)

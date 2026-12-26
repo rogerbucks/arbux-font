@@ -1,0 +1,73 @@
+DOGRA: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Most Dogra letters stand under a short bar of their own and are as tall as capitals. Vowel signs stand above, below or beside the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11800 | 𑠀 | letter | none | normal | no | 1 | a bar on top; a stem at the left with a solid blob at its foot, and a line from the foot that dips and rises into an arch whose right leg ends in a small tail
+U+11801 | 𑠁 | letter | none | normal/tall | no | 1 | the letter a, whose top bar runs on at the right into a small V with a tall right arm
+U+11802 | 𑠂 | letter | middle/top middle | tall | no | 1 | like the digit 6, rising far above the other letters
+U+11803 | 𑠃 | letter | middle/top middle | tall | no | 3 | like the digit 6, rising far above the other letters, with two dots under it
+U+11804 | 𑠄 | letter | none | normal | no | 1 | like the digit 3 under a bar, whose lower bowl sweeps far to the left and up
+U+11805 | 𑠅 | letter | none | normal | no | 1 | like the digit 3 under a bar, whose lower bowl sweeps far to the left and up; an arm leaves its middle to the right and bends down as a leg
+U+11806 | 𑠆 | letter | none | tall | no | 1 | a deep cup with a short bar at the top left; its right side rises far above the other letters and bends to the right
+U+11807 | 𑠇 | letter | none | tall | no | 2 | a deep cup with a short bar at the top left and a second bar over it; its right side rises far above the other letters and bends to the right
+U+11808 | 𑠈 | letter | none | tall | no | 2 | like the digit 3 under a bar, whose lower bowl sweeps far to the left and up, with a small roof above
+U+11809 | 𑠉 | letter | none | tall | no | 2 | like the digit 3 under a bar, whose lower bowl sweeps far to the left and up, with a small zigzag of two peaks above
+U+1180A | 𑠊 | letter | middle left/middle | normal | no | 1 | a bar on top; from its right a stroke comes down, makes a big ring at the left and crosses itself to end at the lower right
+U+1180B | 𑠋 | letter | middle/top middle/right, middle left/middle | normal | no | 1 | a cup at the left that runs on into an arch at the right, both crossed by one line that falls to the right
+U+1180C | 𑠌 | letter | none | normal | no | 1 | two stems under a bar; the left one ends in a solid blob
+U+1180D | 𑠍 | letter | none | normal | no | 1 | like a rounded w open at the top, with a short bar on the left arm and one on the right arm, which runs down as a stem
+U+1180E | 𑠎 | letter | none | normal | no | 2 | a bow open to the left with a leg that falls to the right, a line from it that dips and rises to the upper right, and a dot at the right
+U+1180F | 𑠏 | letter | middle/top middle | normal | no | 1 | a square cup closed by a bar on top, with a solid blob at the lower left
+U+11810 | 𑠐 | letter | middle left/middle | normal | no | 1 | a bar on top and a stem that curls into a ring at the left; an arm to the right bends down as a leg
+U+11811 | 𑠑 | letter | none | normal | no | 1 | a bar on top and a stroke that bends to the lower left, with two wavy legs at the right
+U+11812 | 𑠒 | letter | middle middle/right | normal | no | 1 | a stem with a solid blob at its foot and a deep cup, side by side under one bar
+U+11813 | 𑠓 | letter | none | normal | no | 1 | a stem and a shape like a small letter h, side by side under one bar
+U+11814 | 𑠔 | letter | none | normal | no | 1 | a bar on top, a short stem, and a big round bow open to the right
+U+11815 | 𑠕 | letter | bottom/middle middle | normal | no | 2 | a big ring under a bar, not touching it
+U+11816 | 𑠖 | letter | middle left/middle, bottom middle/right | normal | no | 1 | a bar on top and a stem that curls into a ring at the left; an arm to the right falls and curls into a second, lower ring
+U+11817 | 𑠗 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a bar on top and a stem that stands between two rings low down
+U+11818 | 𑠘 | letter | none | normal | no | 2 | two arches side by side with a rising stroke at the right, over a long bar
+U+11819 | 𑠙 | letter | none | normal | no | 1 | like the digit 3 with a flat bar on top
+U+1181A | 𑠚 | letter | top left/middle, middle/top middle | normal | no | 1 | a bar on top, a tall stem at the right, and at the left a small closed cup over a wide bowl that reaches the stem
+U+1181B | 𑠛 | letter | bottom/middle left/middle | normal | no | 1 | a bar on top and a stem that curls into a ring at the lower left; a line from it falls to the right and turns up like a tick
+U+1181C | 𑠜 | letter | none | normal | no | 1 | a stem at the right with a short bar on top; at the left a zigzag that starts in a solid blob and ends in a bowl that reaches the stem
+U+1181D | 𑠝 | letter | none | normal | no | 1 | a short bar, a stroke that bends to the lower left, and a wavy leg
+U+1181E | 𑠞 | letter | none | normal | no | 1 | a cup that runs on into an arch at the right, with a short bar at the top left and a small tail at the end
+U+1181F | 𑠟 | letter | bottom/middle middle/right | normal | no | 1 | a bar on top, a short stem, and a big round bow whose end curls into a small ring inside
+U+11820 | 𑠠 | letter | bottom/middle left/middle | normal | yes | 1 | a bar on top, a short stem and a round bow that ends in a solid blob at the right; a long line falls to the right through the bow and the blob, below the line
+U+11821 | 𑠡 | letter | middle/top middle | normal | no | 1 | a bar on top; a stroke comes down from it, makes a ring at the left, crosses itself and ends in a bow that sweeps to the lower left
+U+11822 | 𑠢 | letter | none | normal | no | 1 | a short bar and a stem at the left with a round foot; a big arch rises from the foot and comes down at the right to a small tail
+U+11823 | 𑠣 | letter | middle/top middle | normal | no | 1 | a bar on top and a stem at the right; at the left a stroke that bends in and out into a bowl that reaches the stem
+U+11824 | 𑠤 | letter | none | normal | no | 1 | a short bar, a stem that bends to the left, and a leg that falls to the right
+U+11825 | 𑠥 | letter | none | normal | no | 2 | two arches side by side under a bar, not touching it; the right one ends in a leg with a small tail
+U+11826 | 𑠦 | letter | none | normal | yes | 1 | a bar on top, a short stem and a round bow that ends in a solid blob at the right, with a short leg below the line
+U+11827 | 𑠧 | letter | top left/middle | normal | no | 1 | a bar on top and a stem at the right; at the left a small closed bow over a line that ends in a solid blob, and a leg that falls to the right
+U+11828 | 𑠨 | letter | middle/top middle | normal | no | 1 | two stems, each with a short bar on top, joined by a line that falls to the right and by a level bar; the left stem ends in a solid blob
+U+11829 | 𑠩 | letter | none | normal | no | 1 | a bar on top; from its left end a stroke comes down to a round foot, and an arch rises from there and comes down at the right to a small tail
+U+1182A | 𑠪 | letter | bottom left/middle | normal | no | 1 | like the digit 3 under a bar, whose lower bowl curls back into a flat ring
+U+1182B | 𑠫 | letter | none | normal | yes | 1 | like the digit 3 under a bar, with a small bow at its foot that opens to the right and a short leg beside it
+U+1182C | 𑠬 | letter | none | normal/tall | no | 1 | a sign after a letter: the bar runs on into a small V with a tall right arm
+U+1182D | 𑠭 | letter | none | tall | no | 1 | a sign before a letter: a stem under a bar, whose top bends over to the right
+U+1182E | 𑠮 | letter | none | tall | no | 1 | a sign after a letter: a stem under a bar, whose top bends over to the left and curls down towards the bar
+U+1182F | ◌𑠯 | below | 0 | small | yes | 1 | the vowel u: a hook below, open at the upper left
+U+11830 | ◌𑠰 | below | 0 | small | yes | 1 | the vowel uu: a hook below, open at the lower right
+U+11831 | ◌𑠱 | below | 0 | small | yes | 1 | the vowel r: a small hook below, like the letter J turned round
+U+11832 | ◌𑠲 | below | 0 | small | yes | 1 | the long vowel r: a small hook below with a second hook under it
+U+11833 | ◌𑠳 | above | 0 | small | no | 1 | the vowel e: a bar above
+U+11834 | ◌𑠴 | above | 0 | small | no | 2 | the vowel ai: two bars above
+U+11835 | ◌𑠵 | above | 0 | small | no | 1 | the vowel o: a small roof above
+U+11836 | ◌𑠶 | above | 0 | small | no | 1 | the vowel au: a small zigzag of two peaks above
+U+11837 | ◌𑠷 | above | 0 | small | no | 1 | the nasal sign: a dot above
+U+11838 | 𑠸 | letter | none | normal | no | 2 | two dots, one above the other
+U+11839 | ◌𑠹 | below | 0 | small | yes | 1 | the sign that takes the vowel away: a curved stroke below that falls to the right
+U+1183A | ◌𑠺 | below | 0 | small | yes | 1 | the dot below that changes a letter
+U+1183B | 𑠻 | letter | middle middle | normal | no | 1 | a small ring at half height

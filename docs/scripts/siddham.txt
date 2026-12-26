@@ -1,0 +1,105 @@
+SIDDHAM: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Most Siddham letters stand under a short bent bar of their own and are a little taller than capitals with their tails. Vowel signs stand above, below or beside the letter. The section marks are ornaments with thinner strokes.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11580 | 𑖀 | letter | none | normal | yes | 1 | a head bar over a shape like the digit 3, joined by an arm to a stem at the right that ends in a small hook to the left and a slanting foot
+U+11581 | 𑖁 | letter | none | normal | yes | 1 | the letter a with a bent stroke at the upper right of its stem
+U+11582 | 𑖂 | letter | top left, top right | normal | yes/no | 3 | two rings side by side over a curl that sweeps to the lower left
+U+11583 | 𑖃 | letter | top left, top right | normal | yes | 3 | two rings side by side over an arch with a small tail at the right
+U+11584 | 𑖄 | letter | none | normal | no | 1 | like the digit 3 under a head bar, whose lower bowl sweeps far to the upper left
+U+11585 | 𑖅 | letter | none | normal | no | 1 | like the digit 3 under a head bar, whose lower bowl sweeps far to the upper left, with a small bent arm at the right
+U+11586 | 𑖆 | letter | none | normal | yes | 1 | a stem under a head bar with a hook to the left and a slanting foot; an arm to the left, and an arm to the right that carries a curl
+U+11587 | 𑖇 | letter | none | normal | yes | 1 | a stem under a head bar that curls down at its left end, with a hook to the left and a slanting foot; an arm to the left, and an arm to the right that carries a curl
+U+11588 | 𑖈 | letter | none | normal | yes | 1 | like a question mark without its dot
+U+11589 | 𑖉 | letter | none | normal | yes | 1 | like a question mark without its dot, with a small bent arm at the right
+U+1158A | 𑖊 | letter | none | normal | no | 1 | a triangle that stands on its point; its top bar curls down at the left and leaves the corner open
+U+1158B | 𑖋 | letter | none | tall | no | 1 | a triangle that stands on its point, open at the left corner, with a small curl on top
+U+1158C | 𑖌 | letter | none | normal | no | 1 | like the digit 3 whose top bar curls down at the left and whose lower bowl sweeps far to the upper left
+U+1158D | 𑖍 | letter | none | normal | no | 1 | like the digit 3 whose top bar curls down at the left and whose lower bowl sweeps far to the upper left, with a small bent arm at the right
+U+1158E | 𑖎 | letter | bottom/middle left/middle | normal | yes | 1 | a head bar and a stem; at the left a closed triangle, at the right an arch that comes down to a small tail
+U+1158F | 𑖏 | letter | middle middle/right | normal | yes/no | 1 | a wavy top bar; at its left end a zigzag that ends in a bow, at the right a stem with a closed bow at its left
+U+11590 | 𑖐 | letter | none | normal | yes/no | 1 | a wavy top bar; at its left end a zigzag that ends in a bow, at the right a stem with a small tail
+U+11591 | 𑖑 | letter | none | normal | yes | 1 | two cups side by side, the right one a little lower, with a head bar at the left and a stem at the right that ends in a small tail
+U+11592 | 𑖒 | letter | none | normal | yes/no | 1 | a head bar over a shape like the sign for less-than, with a small bent stroke at the upper right
+U+11593 | 𑖓 | letter | bottom/middle middle | normal | yes | 1 | a head bar over a closed triangle that points to the left; its right side is a stem with a small tail
+U+11594 | 𑖔 | letter | bottom/middle middle/right, bottom/middle left/middle | normal | yes | 1 | a head bar and a stem with a ring at each side
+U+11595 | 𑖕 | letter | none | normal | yes/no | 1 | a head bar over a shape like the sign for less-than with a second slanting leg, and a small bent stroke at the upper right
+U+11596 | 𑖖 | letter | none | normal | yes | 1 | a stem under a head bar with a hook to the left and a slanting foot; an arm to the right carries a curl
+U+11597 | 𑖗 | letter | none | normal | yes | 1 | a stem under a head bar that curls down at its left end, with a hook to the left and a slanting foot; an arm to the right carries a curl
+U+11598 | 𑖘 | letter | none | normal | no | 1 | a head bar over a big bow open to the right, with a small bent stroke at the upper right
+U+11599 | 𑖙 | letter | bottom/middle middle | normal | no | 1 | a head bar, a short stem and a big ring
+U+1159A | 𑖚 | letter | none | normal | yes | 1 | a head bar with a stroke that slants from its right end to the lower left, and a stem from it with a hook to the left and a slanting foot
+U+1159B | 𑖛 | letter | none | normal | no | 1 | a head bar with a stroke that slants from its right end to the lower left and turns back into an arch, which ends in a curl
+U+1159C | 𑖜 | letter | none | normal | yes | 1 | like the letter m with a long tail at the right
+U+1159D | 𑖝 | letter | none | normal | yes | 1 | a head bar with a stroke that slants from its right end to the lower left, and a wavy leg from the middle of it
+U+1159E | 𑖞 | letter | middle/top middle, bottom middle | normal | yes | 1 | like the letter B turned round: a stem with a small tail and two bows at its left
+U+1159F | 𑖟 | letter | none | normal | yes | 1 | a head bar over a stroke that zigzags to the left and back, and a bow open to the right that ends in a tail
+U+115A0 | 𑖠 | letter | middle middle | normal | yes | 1 | a stem with a small tail and one big closed bow at its left
+U+115A1 | 𑖡 | letter | none | normal | yes | 1 | a head bar and a stem with a small tail; at the left a bent arm that ends in a short cross stroke
+U+115A2 | 𑖢 | letter | none | normal | yes | 1 | a cup with a head bar at the left and a stem at the right that ends in a small tail
+U+115A3 | 𑖣 | letter | none | normal | no | 1 | a head bar over a bow open to the right that runs into an arch, which ends in a curl
+U+115A4 | 𑖤 | letter | bottom/middle left/middle | normal | yes | 1 | a head bar over a closed bow; its right side is a stem with a small tail
+U+115A5 | 𑖥 | letter | none | normal | yes | 1 | a head bar with a slanting stroke from its right end, a small hook to the left, and an arch below whose right leg ends in a tail
+U+115A6 | 𑖦 | letter | none | normal | yes/no | 1 | a head bar, a stroke that bends down to a short arm at the left, and a slanting line to a stem at the right with a small tail
+U+115A7 | 𑖧 | letter | none | normal | yes | 1 | a head bar and a short stem that bends to the left into a wide bowl, which reaches a stem at the right with a small tail
+U+115A8 | 𑖨 | letter | none | normal | yes | 1 | a head bar and a stem with a hook to the left and a slanting foot
+U+115A9 | 𑖩 | letter | none | normal | yes | 1 | a head bar and a short stem that turns to the left into a big curl, whose end sweeps under the letter to the right
+U+115AA | 𑖪 | letter | bottom/middle left/middle | normal | yes | 1 | a head bar over a closed bow that points to the left; its right side is a stem with a small tail
+U+115AB | 𑖫 | letter | none | normal | yes/no | 1 | a small zigzag at the left under an arch, and a stroke that rises from the arch to the upper right, with a stem below it that ends in a small tail
+U+115AC | 𑖬 | letter | none | normal | yes | 1 | a cup with a head bar at the left and a slanting stroke inside, and a stem at the right that ends in a small tail
+U+115AD | 𑖭 | letter | none | normal | yes | 1 | a head bar with a slanting stroke from its right end, a small hook to the left and a bow open to the right below; an arm joins it to a stem at the right with a small tail
+U+115AE | 𑖮 | letter | none | normal | yes | 1 | a head bar over a stroke that zigzags to the left and back into an arch, whose right leg ends in a tail
+U+115AF | 𑖯 | letter | none | normal | no | 1 | the vowel aa: a bent stroke after the top of the letter
+U+115B0 | 𑖰 | letter | none | tall | yes | 1 | the vowel i: a tall bow before the letter that bends over it at the top
+U+115B1 | 𑖱 | letter | none | tall | yes | 1 | the vowel ii: a tall stem after the letter, bent to the left at the top
+U+115B2 | ◌𑖲 | below | 0 | small | yes | 1 | the vowel u: a curl below that sweeps to the upper left
+U+115B3 | ◌𑖳 | below | 0 | small | yes | 1 | the vowel uu: a curl below that sweeps to the upper left, with a small bent arm at the right
+U+115B4 | ◌𑖴 | below | 0 | small | yes | 1 | the vowel r: a bow below that opens to the right
+U+115B5 | ◌𑖵 | below | 0 | small | yes | 1 | the long vowel r: two bows below that open to the right, like the letter E
+U+115B8 | 𑖸 | letter | none | normal | no | 1 | the vowel e: a small curl before the top of the letter
+U+115B9 | 𑖹 | letter | none | tall | no | 2 | the vowel ai: two small curls before the top of the letter
+U+115BA | 𑖺 | letter | none | normal | no | 18 | the vowel o: a small curl before the letter and a bent stroke after it
+U+115BB | 𑖻 | letter | none | tall | no | 19 | the vowel au: two small curls before the letter and a bent stroke after it
+U+115BC | ◌𑖼 | above | 0 | small | no | 2 | the nasal sign: a cup above with a dot over it
+U+115BD | ◌𑖽 | above | 0 | small | no | 1 | a dot above
+U+115BE | 𑖾 | letter | none | normal | no | 2 | two dots, one above the other, after a letter
+U+115BF | ◌𑖿 | below | 0 | small | yes | 1 | the sign that takes the vowel away: a curved stroke below that falls to the right
+U+115C0 | ◌𑗀 | below | 0 | small | yes | 1 | the dot below that changes a letter
+U+115C1 | 𑗁 | letter | none | normal | no | 1 | the sign that opens a text: a long stroke that falls from the upper left and rolls into a spiral at the right
+U+115C2 | 𑗂 | letter | none | normal | no | 1 | a small angle that points to the left
+U+115C3 | 𑗃 | letter | none | normal | no | 1 | a small angle that points to the left, joined to a small bow
+U+115C4 | 𑗄 | letter | none | normal | no | 1 | a dot above half height
+U+115C5 | 𑗅 | letter | none | normal/tall | yes | 1 | a tall bar that goes below the line
+U+115C6 | 𑗆 | letter | none | normal | no | 1 | like the digit 2
+U+115C7 | 𑗇 | letter | none | normal | no | 1 | a wavy stroke with an arch that ends in a curl, crossed by a stem that turns to the right at the foot
+U+115C8 | 𑗈 | letter | none | normal | no | 1 | like the digit 2 with square corners and a round foot
+U+115C9 | 𑗉 | letter | none | normal | no | 6 | two tall bars with two dots at each side
+U+115CA | 𑗊 | letter | bottom/middle middle | normal | yes | 9 | a section mark: a ring with four rays that end in tridents, and four U shapes with a stroke inside
+U+115CB | 𑗋 | letter | bottom/middle middle | normal | yes | 9 | a section mark: a ring with four rays that end in tridents, and four crescents with a dot
+U+115CC | 𑗌 | letter | bottom/middle middle | normal | yes/no | 9 | a section mark: a ring with four rays and four crescents with a dot
+U+115CD | 𑗍 | letter | bottom/middle middle | normal | yes | 13 | a section mark: a ring with four rays and four double crescents with a dot
+U+115CE | 𑗎 | letter | middle middle | normal/tall | yes | 17 | a section mark: a ring with four rays and four triple crescents with a dot
+U+115CF | 𑗏 | letter | bottom/middle middle, bottom/middle middle | normal | no | 2 | a section mark: two rings, one inside the other
+U+115D0 | 𑗐 | letter | bottom/middle middle, bottom/middle middle | normal | yes/no | 2 | a section mark: two rings, one inside the other, with four rays
+U+115D1 | 𑗑 | letter | bottom/middle middle | normal | yes | 7 | a section mark: a ring with two crescents and a dot above it and below it
+U+115D2 | 𑗒 | letter | bottom/middle middle | tall | yes | 9 | a section mark: a ring with three crescents and a dot above it and below it
+U+115D3 | 𑗓 | letter | bottom/middle middle | tall | yes | 11 | a section mark: a ring with four crescents and a dot above it and below it
+U+115D4 | 𑗔 | letter | bottom/middle middle | tall | yes | 17 | a section mark: a ring with seven crescents and a dot above it and below it
+U+115D5 | 𑗕 | letter | top middle, bottom/middle middle, bottom/middle left, bottom/middle right, bottom/under middle | normal | yes | 9 | a section mark: a ring with four smaller rings around it and four rays
+U+115D6 | 𑗖 | letter | top middle, bottom/middle left, bottom/middle middle, bottom/middle right, bottom/under middle | normal/tall | yes | 7 | a section mark: five rings in a cross, the top and bottom ones each in a U shape
+U+115D7 | 𑗗 | letter | top left, top middle, top right, bottom/middle left, bottom/middle middle, bottom/middle right, bottom/under left, bottom/under middle, bottom/under right | normal/tall | yes | 13 | a section mark: nine rings in a square, the four at the sides each in a U shape
+U+115D8 | 𑗘 | letter | top middle, bottom left, bottom right | normal | no | 3 | three rings: one above two
+U+115D9 | 𑗙 | letter | middle left, middle right | normal | yes | 3 | a head bar and a stem between two rings; below it a bow that sweeps to the upper left
+U+115DA | 𑗚 | letter | middle left, middle right | normal | yes | 3 | a head bar and a stem between two rings, with a hook to the left and a slanting foot
+U+115DB | 𑗛 | letter | none | normal | no | 1 | a head bar and a short stem that bends to the left, then a bow at the right that sweeps to the upper left
+U+115DC | ◌𑗜 | below | 0 | small | yes | 1 | another form of the vowel u: a small stem below with a hook to the left and a slanting foot
+U+115DD | ◌𑗝 | below | 0 | small | yes | 1 | another form of the vowel uu: a curl below with a long tail to the lower right

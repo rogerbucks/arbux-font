@@ -1,0 +1,85 @@
+ZANABAZAR: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Zanabazar Square letters are made of level and upright bars and fill a square as tall as a capital. Vowel signs stand above or below the letter, and some join its right side. The second letter of a group stands under the first; here it is drawn smaller.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11A00 | 𑨀 | letter | none | normal | no | 1 | the letter a, which carries the vowels: a square wave of two cups with an arch between them
+U+11A01 | ◌𑨁 | above | 0 | small | no | 1 | the vowel i: an arch above
+U+11A02 | ◌𑨂 | below | 0 | small | yes | 1 | the vowel ue: a bowl below
+U+11A03 | ◌𑨃 | below | 0 | small | yes | 1 | the vowel u: a bar below, joined to the right side of the letter
+U+11A04 | ◌𑨄 | above | 0 | small | no | 1 | the vowel e: a bar above, joined to the right side of the letter
+U+11A05 | ◌𑨅 | above | 0 | small | no | 1 | the vowel oe: a bar above, joined to the middle of the letter
+U+11A06 | ◌𑨆 | above | 0 | small | no | 1 | the vowel o: a bar above with a notch in its middle
+U+11A07 | ◌𑨇 | above | 0 | small | no | 1 | the second part of the vowel ai: a short stem on the right side of the letter that turns to the right
+U+11A08 | ◌𑨈 | above | 0 | small | no | 1 | the second part of the vowel au: a short stem on the left side of the letter that turns to the left
+U+11A09 | ◌𑨉 | above | 0 | small | no | 1 | the vowel i turned round: an arch above
+U+11A0A | ◌𑨊 | below | 0 | small | yes | 1 | the sign that makes a vowel long: a short stroke from the foot of the right side down to the right
+U+11A0B | 𑨋 | letter | none | normal | no | 1 | the letter ka: a bar with two legs, in the middle and at the right; the middle one turns left at its foot and up again
+U+11A0C | 𑨌 | letter | middle middle/right | normal | no | 1 | the letter kha: three uprights under a bar; the two at the right are closed at the foot
+U+11A0D | 𑨍 | letter | middle left/middle | normal | no | 1 | the letter ga: three uprights under a bar; the two at the left are closed at the foot
+U+11A0E | 𑨎 | letter | bottom/middle left/middle | normal | no | 1 | the letter gha: a bar with two legs, and a small box at the lower left
+U+11A0F | 𑨏 | letter | none | normal | no | 1 | the letter nga: like a square digit 2
+U+11A10 | 𑨐 | letter | middle middle/right | normal | no | 1 | the letter ca: a tall box at the right, whose top and foot run on to the left
+U+11A11 | 𑨑 | letter | middle left/middle, middle middle/right | normal | no | 1 | the letter cha: a box with an upright through its middle
+U+11A12 | 𑨒 | letter | none | normal | no | 1 | the letter ja: like Latin E
+U+11A13 | 𑨓 | letter | none | normal | no | 1 | the letter nya: a stem at the right with two bars to the left; the lower one turns down and back in at the foot
+U+11A14 | 𑨔 | letter | none | normal | no | 1 | the letter tta: like Latin F whose lower arm turns back down on a slant
+U+11A15 | 𑨕 | letter | top middle, bottom middle | normal | no | 1 | the letter ttha: an hourglass
+U+11A16 | 𑨖 | letter | none | normal | no | 1 | the letter dda: like Latin Z turned round
+U+11A17 | 𑨗 | letter | none | normal | no | 1 | the letter ddha: like Latin Z turned round, whose top bar turns down at the right
+U+11A18 | 𑨘 | letter | bottom/middle middle/right | normal | no | 1 | the letter nna: a stem at the right with a bar at its top and a triangle that points to the left
+U+11A19 | 𑨙 | letter | none | normal | no | 1 | the letter ta: like Latin F whose lower arm turns down at the right
+U+11A1A | 𑨚 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | the letter tha: a box with a bar across its middle
+U+11A1B | 𑨛 | letter | none | normal | no | 1 | the letter da: like a square Latin S
+U+11A1C | 𑨜 | letter | none | normal | no | 1 | the letter dha: like Latin F with a hook under its lower arm that opens to the right
+U+11A1D | 𑨝 | letter | bottom/middle left/middle | normal | no | 1 | the letter na: a stem at the right with two bars to the left, and a small box under the lower one
+U+11A1E | 𑨞 | letter | none | normal | no | 1 | the letter pa: a square cup, like Latin U
+U+11A1F | 𑨟 | letter | middle middle/right | normal | no | 1 | the letter pha: three uprights on a foot; the two at the right are closed at the top
+U+11A20 | 𑨠 | letter | middle middle | normal | no | 1 | the letter ba: a box
+U+11A21 | 𑨡 | letter | middle middle/right | normal | no | 1 | the letter bha: a box whose left side bends inwards like a bow
+U+11A22 | 𑨢 | letter | middle left/middle | normal | no | 1 | the letter ma: three uprights on a foot; the two at the left are closed at the top
+U+11A23 | 𑨣 | letter | middle middle | tall | no | 1 | the letter tsa: like ca, with a small flag that rises from its upper right corner
+U+11A24 | 𑨤 | letter | middle left, middle middle | tall | no | 1 | the letter tsha: like cha, with a small flag that rises from its upper right corner
+U+11A25 | 𑨥 | letter | none | tall | no | 1 | the letter dza: like Latin E with a small flag that rises from its upper right end
+U+11A26 | 𑨦 | letter | none | tall | no | 1 | the letter dzha: like Latin E whose middle arm ends in a small letter C, with a small flag that rises from its upper right end
+U+11A27 | 𑨧 | letter | bottom/middle middle/right | normal | no | 1 | the letter zha: a square arch with a round bowl in it, on the right leg
+U+11A28 | 𑨨 | letter | none | normal | no | 1 | the letter za: like Latin E turned round
+U+11A29 | 𑨩 | letter | none | normal | no | 1 | the small letter a: a stem with a bar at its top that runs on into a small square digit 2
+U+11A2A | 𑨪 | letter | none | normal | no | 1 | the letter ya: three uprights on a foot, like a square Latin W
+U+11A2B | 𑨫 | letter | none | normal | no | 1 | the letter ra: a bar on a short stem, on a square arch
+U+11A2C | 𑨬 | letter | none | normal | no | 1 | the letter la: a square wave, an arch and then a cup
+U+11A2D | 𑨭 | letter | bottom/middle middle/right | normal | no | 1 | the letter va: a stem with a bar at its top, from which a ring hangs on a short stem
+U+11A2E | 𑨮 | letter | middle middle/right | normal | no | 1 | the letter sha: a stem joined by a short bar to a tall box at its right
+U+11A2F | 𑨯 | letter | middle left/middle | normal | no | 1 | the letter ssa: a tall box joined by a short bar to a stem at its right
+U+11A30 | 𑨰 | letter | none | normal | no | 1 | the letter sa: like Latin N
+U+11A31 | 𑨱 | letter | none | normal | no | 1 | the letter ha: a bar at the top, a stem at its left that turns along the foot and up into a small arch
+U+11A32 | 𑨲 | letter | none | normal | no | 1 | the letter kssa: a bar at the top with a long leg at the right, and a leg in the middle that turns like the digit 2
+U+11A33 | ◌𑨳 | below | 0 | small | yes | 1 | the sign for the last consonant of a syllable: a solid diamond below
+U+11A34 | ◌𑨴 | below | 0 | small | yes | 1 | the sign that takes the vowel away: a low arch below that falls to the right
+U+11A35 | ◌𑨵 | above | 1 | small | no | 2 | a nasal sound: a bowl above with a ring over it
+U+11A36 | ◌𑨶 | above | 1 | small | no | 3 | a nasal sound: a bowl above with a ring and a flame over it
+U+11A37 | ◌𑨷 | above | 0 | small | no | 2 | a nasal sound: a bowl above with a flame over it
+U+11A38 | ◌𑨸 | above | 1 | small | no | 1 | a nasal sound: a ring above
+U+11A39 | 𑨹 | letter | middle/top middle, bottom/middle middle | normal | no | 2 | the sign for a final h, after the letter: two rings, one above the other
+U+11A3A | 𑨺 | letter | none | normal | no | 1 | the letter ra at the start of a group: a bar at the top with a short stem under its middle
+U+11A3B | ◌𑨻 | below | 0 | small | yes | 1 | a ya at the end of a group: two small bowls below
+U+11A3C | ◌𑨼 | below | 0 | small | yes | 1 | a ra at the end of a group: a low arch below, joined to the right side of the letter
+U+11A3D | ◌𑨽 | below | 0 | small | yes | 1 | a la at the end of a group: a wave below, joined to the right side of the letter
+U+11A3E | ◌𑨾 | below | 1 | small | yes | 1 | a va at the end of a group: a triangle below that points to the left, joined to the right side of the letter
+U+11A3F | 𑨿 | letter | none | normal | no | 1 | a sign at the start of a text: a square coil that ends in the middle
+U+11A40 | 𑩀 | letter | none | normal | no | 1 | the second part of the sign at the start of a text: a square hook with a foot to the left
+U+11A41 | 𑩁 | letter | none | normal | no | 1 | the mark between syllables: a dot high up
+U+11A42 | 𑩂 | letter | none | normal | no | 1 | the shad, which ends a part of a text: one upright
+U+11A43 | 𑩃 | letter | none | normal | no | 2 | the double shad, which ends a text: two uprights
+U+11A44 | 𑩄 | letter | top/over middle, bottom middle | tall | yes/no | 3 | the sign that ends a chapter: a bar between two flat boxes
+U+11A45 | 𑩅 | letter | none | normal | yes | 2 | a sign at the start of a text: a square coil on a bar
+U+11A46 | 𑩆 | letter | none | normal | yes | 2 | the second part of a sign at the start of a text: a square hook with a foot to the left, on a bar
+U+11A47 | ◌𑩇 | below | 0 | small | yes | 1 | the sign that puts the next letter under this one: a cross below when no letter follows

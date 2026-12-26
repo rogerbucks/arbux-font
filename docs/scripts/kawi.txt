@@ -1,0 +1,100 @@
+KAWI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Kawi letters are made of square arches and bowls with round corners and are as tall as capitals. A second consonant stands small under the first. Vowel signs stand above, below, before or after the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11F00 | ◌𑼀 | above | 0 | small | no | 2 | the sign for a nasal vowel: a cup above with a dot inside
+U+11F01 | ◌𑼁 | above | 0 | small | no | 1 | the sign for a nasal ending: a small bent stroke above
+U+11F02 | ◌𑼂 | above | 0 | small | no | 1 | an r before another letter: a wavy stroke above, like a lying letter s
+U+11F03 | 𑼃 | letter | top middle, bottom middle | normal | no | 2 | the sign for a final h: two rings, one above the other
+U+11F04 | 𑼄 | letter | none | normal | no | 1 | the vowel a: a shape like the digit 3 tied by a bar to a stem with a short line on top
+U+11F05 | 𑼅 | letter | none | normal | no | 1 | the vowel aa: like the vowel a with a second stem at the right
+U+11F06 | 𑼆 | letter | none | normal | yes | 2 | the vowel i: two arches like a letter m, with a curl like the digit 9 lying below
+U+11F07 | 𑼇 | letter | none | tall | yes | 2 | the vowel ii: like the vowel i inside a tall curve that starts high at the left and runs round below into the curl
+U+11F08 | 𑼈 | letter | none | normal | yes | 1 | the vowel u: a hook with a point at the right that swings back below the line into a wave
+U+11F09 | 𑼉 | letter | none | tall | yes | 2 | the vowel uu: like the vowel u with a big hook that swings over its top and curls in at the right
+U+11F0A | 𑼊 | letter | none | normal | yes | 2 | the vowel r: a square bowl with a short line on each side, and a curl like a lying digit 9 below
+U+11F0B | 𑼋 | letter | none | tall | yes | 2 | the long vowel r: a square bowl inside a tall curve that starts high at the left and runs round below into a curl
+U+11F0C | 𑼌 | letter | under middle | normal | yes | 1 | the vowel l: two arches like a letter m whose right stem runs down into a big loop below the line
+U+11F0D | 𑼍 | letter | under middle | normal | yes | 1 | the long vowel l: two arches like a letter m whose right stem runs down into a loop inside a wide bowl
+U+11F0E | 𑼎 | letter | none | normal | yes | 1 | the vowel e: a big arch with a small wave inside, whose left side runs down into a curved tail below the line
+U+11F0F | 𑼏 | letter | none | normal | yes | 1 | the vowel ai: two arches like a letter m whose right stem swings back below the line into a round letter w
+U+11F10 | 𑼐 | letter | none | normal | yes | 1 | the vowel o: two arches like a letter m whose right stem swings back below the line into a wave
+U+11F12 | 𑼒 | letter | none | normal | no | 2 | the letter ka: a wide square arch with a hook at its left foot and a short bent stem inside
+U+11F13 | 𑼓 | letter | middle middle/right | normal | no | 1 | the letter kha: a square arch with a hook at its left foot, whose right half is a closed narrow ring
+U+11F14 | 𑼔 | letter | none | normal | no | 1 | the letter ga: a square arch with a hook at its left foot
+U+11F15 | 𑼕 | letter | none | normal | no | 1 | the letter gha: a narrow arch that runs on into two square bowls, each with a short line on its right side
+U+11F16 | 𑼖 | letter | none | normal | no | 1 | the letter nga: two arches on top of a square foot that runs to the right
+U+11F17 | 𑼗 | letter | none | normal | no | 1 | the letter ca: like the digit 5 whose foot runs to the left into the stem
+U+11F18 | 𑼘 | letter | bottom/middle left/middle | normal | no | 1 | the letter cha: like the digit 5 whose stem runs down into a loop at the left
+U+11F19 | 𑼙 | letter | none | normal | no | 2 | the letter ja: a square letter c with a bar inside
+U+11F1A | 𑼚 | letter | none | normal | no | 1 | the letter jha: two arches like a letter m that run on into a bowl with a short line on its right side
+U+11F1B | 𑼛 | letter | none | normal | no | 1 | the letter nya: three arches in a row, the first with a hook at its left foot
+U+11F1C | 𑼜 | letter | none | normal | no | 1 | the letter tta: a square letter c
+U+11F1D | 𑼝 | letter | bottom middle/right | normal | no | 1 | the letter ttha: a square letter c with a small ring on its foot at the right
+U+11F1E | 𑼞 | letter | none | normal | no | 1 | the letter dda: a square top over a shape like a round letter w, open at the right
+U+11F1F | 𑼟 | letter | middle right | normal | no | 1 | the letter ddha: a square top over a shape like a round letter w that ends in a small ring at the right
+U+11F20 | 𑼠 | letter | none | normal | no | 1 | the letter nna: an arch, a bowl and an arch in one wavy line of square bends
+U+11F21 | 𑼡 | letter | middle left/middle | normal | no | 1 | the letter ta: a closed narrow ring at the left whose top runs on into an arch
+U+11F22 | 𑼢 | letter | none | normal | no | 2 | the letter tha: a square ring that is open at the upper right, with a short bar inside
+U+11F23 | 𑼣 | letter | none | normal | no | 1 | the letter da: a square letter c whose foot ends in a wave
+U+11F24 | 𑼤 | letter | middle middle | normal | no | 1 | the letter dha: a wide closed ring with a point that rises into it from the foot
+U+11F25 | 𑼥 | letter | none | normal | no | 1 | the letter na: a square top over a stem with an arch at its right, like a letter h
+U+11F26 | 𑼦 | letter | none | normal | no | 1 | the letter pa: a square bowl with a short line on each side
+U+11F27 | 𑼧 | letter | top right | normal | no | 1 | the letter pha: a shape like a round letter w that ends in a small ring at the upper right
+U+11F28 | 𑼨 | letter | middle middle | normal | no | 1 | the letter ba: a wide closed ring with a point that drops into it from the top
+U+11F29 | 𑼩 | letter | none | normal | no | 2 | the letter bha: a stem with a square top, and a second bent stem at its right
+U+11F2A | 𑼪 | letter | none | normal | no | 1 | the letter ma: a shape like a turned digit 3 whose foot runs into a stem with a short line on top
+U+11F2B | 𑼫 | letter | none | normal | no | 1 | the letter ya: two bowls with a stem between them, a curl at the upper left and a short line at the upper right
+U+11F2C | 𑼬 | letter | none | normal | no | 1 | the letter ra: a narrow zigzag of square bends
+U+11F2D | 𑼭 | letter | none | normal | no | 1 | the letter la: a narrow arch that runs on into a square bowl with a short line on its right side
+U+11F2E | 𑼮 | letter | none | normal | no | 1 | the letter va: a square ring that is open at the upper right
+U+11F2F | 𑼯 | letter | none | normal | no | 1 | the letter sha: a square arch with a bar inside that joins the right stem
+U+11F30 | 𑼰 | letter | none | normal | no | 1 | the letter ssa: a square bowl with a short line on each side and a bar inside that joins the right stem
+U+11F31 | 𑼱 | letter | none | normal | no | 1 | the letter sa: a bowl with a short line on each side, whose left stem has a foot to the left
+U+11F32 | 𑼲 | letter | none | normal | no | 1 | the letter ha: a square bowl that runs on into a square arch at the right
+U+11F33 | 𑼳 | letter | none | normal | yes | 3 | the letter jnya: like the letter ja with a curl like a lying digit 9 below
+U+11F34 | 𑼴 | letter | none | normal | no | 1 | the vowel aa: a stem after the letter whose top bends to the left
+U+11F35 | 𑼵 | letter | none | tall | no | 1 | another form of the vowel aa: a tall stem after the letter whose top bends to the left
+U+11F36 | ◌𑼶 | above | 1 | small | no | 1 | the vowel i: a wide ring above
+U+11F37 | ◌𑼷 | above | 1 | small | no | 2 | the vowel ii: a wide ring above with a short bar inside
+U+11F38 | ◌𑼸 | below | 0 | small | yes | 1 | the vowel u: a stem below that bends to the left at its foot
+U+11F39 | ◌𑼹 | below | 0 | small | yes | 2 | the vowel uu: a stem below that bends to the left at its foot, with a small hook at its left
+U+11F3A | ◌𑼺 | below | 0 | small | yes | 1 | the vowel r: a wide bowl below that curls in at the left
+U+11F3E | 𑼾 | letter | none | normal | no | 1 | the vowel e: a tall narrow letter c before the letter, with its foot curling in
+U+11F3F | 𑼿 | letter | none | tall | no | 2 | the vowel ai: like the vowel e with a curl like a lying digit 9 above
+U+11F40 | ◌𑽀 | above | 0 | small | no | 1 | the vowel eu: a wide curl above, open to the right
+U+11F41 | 𑽁 | letter | none | tall | yes | 1 | the sign that takes the vowel away: a very tall stem after the letter that bends to the left at the top and at the foot
+U+11F42 | ◌𑽂 | below | 0 | small | yes | 1 | the sign that joins two letters: a cross below
+U+11F43 | 𑽃 | letter | none | normal | yes | 1 | the sign that ends a phrase: a long stem with a short line on top and a tail that bends to the left
+U+11F44 | 𑽄 | letter | none | normal | yes | 1 | the sign that ends a sentence: two long stems under one short line, with tails that bend to the left
+U+11F45 | 𑽅 | letter | none | normal | yes | 3 | a sign that starts a text: two arches with a long bowl and a small hook below, and a long stem at the right
+U+11F46 | 𑽆 | letter | none | tall | yes | 4 | a sign that ends a text: like the sign that starts one, with a wide curl above
+U+11F47 | 𑽇 | letter | none | normal | no | 5 | a flower that ends a text: a dot with eight short petals round it
+U+11F48 | 𑽈 | letter | none | normal | no | 1 | a punctuation sign like the digit 3
+U+11F49 | 𑽉 | letter | none | normal | no | 1 | a punctuation sign: a small bent stroke at the top
+U+11F4A | 𑽊 | letter | none | normal | no | 2 | a punctuation sign: two small bent strokes, one at the top and one at the foot
+U+11F4B | 𑽋 | letter | none | normal | no | 3 | a punctuation sign: three small bent strokes, one above the other
+U+11F4C | 𑽌 | letter | middle middle | normal | no | 1 | a punctuation sign: a big ring
+U+11F4D | 𑽍 | letter | middle middle | normal | no | 2 | a punctuation sign: a big ring with a bar inside
+U+11F4E | 𑽎 | letter | none | normal | no | 1 | a punctuation sign: a big spiral that curls in at the left
+U+11F4F | 𑽏 | letter | none | normal | no | 1 | a sign that fills a line: a big spiral that runs on to the right into a zigzag and a level tail
+U+11F50 | 𑽐 | letter | middle middle | normal | no | 1 | the digit 0: a ring
+U+11F51 | 𑽑 | letter | none | normal | no | 1 | the digit 1: a big spiral open at the foot, whose left end curls in
+U+11F52 | 𑽒 | letter | none | normal | yes | 1 | the digit 2: a big arch with a curl at its left and a long right stem that ends below the line in a wide bowl
+U+11F53 | 𑽓 | letter | none | normal | yes | 2 | the digit 3: like the digit 1 with a bowl open to the left below it
+U+11F54 | 𑽔 | letter | none | normal | no | 1 | the digit 4: like the Latin digit 3
+U+11F55 | 𑽕 | letter | none | tall | no | 2 | the digit 5: like the Latin digit 3 with a wide curl above
+U+11F56 | 𑽖 | letter | none | normal | yes | 1 | the digit 6: an arch that curls in at the right, with a wavy foot that ends in a tail
+U+11F57 | 𑽗 | letter | none | tall | no | 2 | the digit 7: a narrow arch that runs on into a square bowl, with a wide curl above
+U+11F58 | 𑽘 | letter | none | tall | no | 2 | the digit 8: a square bowl with a wide curl above
+U+11F59 | 𑽙 | letter | none | tall | no | 2 | the digit 9: a round letter w with a wide curl above
+U+11F5A | ◌𑽚 | above | 0 | small | no | 3 | the nukta, for foreign sounds: three dots above (in no published font we have: drawn from its name, and measured on our drawing)
