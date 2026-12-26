@@ -70,7 +70,7 @@ def results():
     docs = f"{bs.bv.ROOT}/docs"; text = "\n\n".join(open(f, encoding="utf8").read() for f in [f"{docs}/overseas-scripts.md", *sorted(glob.glob(f"{docs}/overseas/*.md"))]); out = {}
     for name, count, reading, weak in re.findall(r"^\| ([^|\n]+?), 20\d\d-\d\d-\d\d \| ([^|\n]+) \| ([^|\n]+) \| ([^|\n]+) \|$", text, re.M):
         weak = plain(weak); out[name] = dict(count=plain(count), reading=plain(reading).capitalize(), weak=[] if weak.startswith("None found") else [weak], notes=[] if weak in ("None found", "None found.") else [weak])
-    for name, body in re.findall(r"^\*\*([^*\n]+?): for review, [^*]*\*\*(.*?)(?=^\*\*[^*\n]+: for review|^## |\Z)", text, re.M | re.S):
+    for name, body in re.findall(r"^\*\*([^*\n]+?): for review, [^*]*\*\*(.*?)(?=^\*\*[^*\n]+: for review|^##? |\Z)", text, re.M | re.S):
         points = [plain(b) for b in re.findall(r"^- (.*?)(?=^- |\n\n|\Z)", body, re.M | re.S)]
         first = lambda w: next((p for p in points if p.startswith(w)), "")
         weak = [p for p in points if re.search(r"weak|not all match|closer than|look-alike|easy to swap|no reading or shape check|not tested|names? alone|less evidence|with care", p, re.I)]
@@ -85,7 +85,7 @@ def checks(script, r):
     look = lambda bad, good, words: ["look", words] if bad else ["ok", good]
     fail2 = "not passed" in r["reading"]; care = "read this with care" in r["reading"]
     fail3 = re.search(r"Check 3[^.]*not passed", said)
-    return [["Every character is there", "ok", "Passed"],
+    return [["Every character is there", *look(no(1), "Passed", "Some are missing")],
             ["A computer can read it", *look(fail2 or care, "Passed", "Not passed" if fail2 else "Passed, but a weak test")],
             ["Shapes match trusted fonts", *look(no(3), "Passed", "Not passed" if fail3 else "Passed, with a remark")],
             ["Real text joins and stacks", *look(no(4), "Passed", "Passed, with a remark")],
@@ -207,7 +207,7 @@ def main():
     for s in bs.TAGS:
         fam = bs.family(s); short = fam[6:-8]; file = fam.replace(" ", "")
         path = next((p for d in a.fonts for p in (f"{d}/{file}[opsz,wght].ttf", f"{d}/{file}.ttf") if os.path.exists(p)), None)
-        found = res.get(key(short)) or res.get(s) or next((v for k, v in res.items() if k.startswith(key(short)) or all(key(w) in k for w in short.split())), None)
+        found = res.get(key(short)) or res.get(s) or next((v for v in res.values() if all(any(key(n).startswith(key(w)) for n in v[0].split()) for w in short.split())), None)      # "Inscr Pahlavi" is Inscriptional Pahlavi
         if not path or not found:
             left.append(f"{s} ({'no font' if not path else 'no results in docs/'})"); continue
         jobs.append((s, path, *found, links))
