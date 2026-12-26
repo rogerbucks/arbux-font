@@ -104,7 +104,7 @@ All of these are **for review**:
 | Cham, 2026-12-26 | 83, with 19 signs | matching: 0, 0, 0 (30, 30, 30) | Two digits have the shape of a letter in every font. Signs below stand under the hook at the end of a letter, further to the right on letters with a tail |
 | Mandaic, 2026-12-26 | 29, with 3 signs; the letters join | matching: 0, 0, 0 (0, 0, 0) | None found |
 | Batak, 2026-12-26 | 56, with 14 signs | matching: 12, 12, 12 (12, 12, 12) | None found |
-| Yezidi, 2026-12-26 | 47, with 2 signs | matching: 122, 44, 67 (0, 0, 0), **not passed** | The only font to compare with is drawn with a broad pen, ours has an even stroke. The letters it names differ from their neighbour by one dot or bar (𐺝 𐺞, 𐺣 𐺚). Check 3 finds the right letter for all 45. A native reader should look at these first |
+| Yezidi, 2026-12-26 | 47, with 2 signs | matching: 111, 89, 111 (0, 0, 0), **not passed** | Compared with the Unicode chart; eight letters and both signs redrawn, eight more adjusted. The reading test still names 5 of 45 letters (𐺔 𐺝 𐺟 𐺣 𐺤). The only font to compare with, in two versions, is drawn with a broad pen; ours has an even stroke. For information, not a pass: by direction of strokes instead of pixels Regular finds every letter, and measured against the chart ours is misread less often than that font (333 against 556 per 1,000 at 12px). Check 3 finds the right letter for all 45. A native reader should look at the five first |
 | Tangsa, 2026-12-26 | 89 | matching: 0, 0, 0 (one font) | None found |
 | Pahawh Hmong, 2026-12-26 | 127, with 7 signs | matching: 0, 0, 0 (0, 0, 0) | The clan signs 𖭽 and 𖮋 differ only by a small triangle |
 | Nyiakeng Puachue Hmong, 2026-12-26 | 71, with 7 signs | matching: 16, 0, 0 (0, 0, 0) | ExtraBold: nine curls close up |
