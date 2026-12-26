@@ -147,7 +147,7 @@ def _low(text):
     def form(P):
         size = 0.6
         for _ in range(2):
-            st = draw(K(P, P.cap * size), text, 0.55); b = [s.p.computeTightBounds() for s in st]; x0, x1 = min(r.left() for r in b), max(r.right() for r in b); y0, y1 = min(r.top() for r in b), max(r.bottom() for r in b)
+            st = draw(K(P, P.cap * size), text, 0.3); b = [s.p.computeTightBounds() for s in st]; x0, x1 = min(r.left() for r in b), max(r.right() for r in b); y0, y1 = min(r.top() for r in b), max(r.bottom() for r in b)
             size = min(size, size * 0.8 * P.cap / (y1 - y0))
         for s in st:
             s.p.offset(-(x0 + x1) / 2, -y1 - P.W * 0.45); s.wf *= 0.85
@@ -184,4 +184,4 @@ _words += " " + " ".join(l + m for l in _c for m in (*_m, *_s)) + " " + " ".join
 QA = dict(pad=64,
     code="Lana", ocr=None, letters=[c for c in _l if c not in "ᩕᩗᩡᩣᩤᩭᩮᩯᩰᩱᩲ"], words=_words, ref="ᨣ", marks=_m, joined=False,
     trusted=["npm/noto-sans-tai-tham", "noto/NotoSansTaiTham-Regular.ttf"], pointed=_words, room=(-1500, 2300))
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ᨢᨬᨺᩎᩏᩐ᪑᪭᩶ᨰᨳᨾ", "where two strokes meet": "ᨮᨲᩡ᪔᪬ᩨ"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"where two strokes of a small letter below another one meet": ["uni1A25.low", "uni1A2C.low", "uni1A2E.low", "uni1A30.low", "uni1A33.low", "uni1A3E.low"], "a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ᨢᨬᨺᩎᩏᩐ᪑᪭᩶ᨰᨳᨾ", "where two strokes meet": "ᨮᨲᩡ᪔᪬ᩨ"}      # looked at zoomed in (qa_zoom.py)

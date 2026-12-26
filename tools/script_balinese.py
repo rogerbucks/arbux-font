@@ -218,4 +218,4 @@ _words += " " + " ".join(_c[i] + _p[(i + j) % len(_p)] + _c[(i * 5 + j) % len(_c
 QA = dict(pad=64,
     code="Bali", ocr=None, letters=[c for c in _l if c not in "\u1b04\u1b35\u1b3b\u1b3d\u1b3e\u1b3f\u1b40\u1b41\u1b43\u1b44"], words=_words, ref="\u1b13", marks=_v, joined=False, bases=_c,
     trusted=["npm/noto-sans-balinese", "npm/noto-serif-balinese"], pointed=_words, under=1, as_published=True, room=(-1500, 1700))
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ᬉᬊᬾᬿᭀᭁ᭢", "where two strokes meet": "ᬨᬻ᭝ᬺᬍᬘ"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"where two strokes of a small letter below another one meet": ["uni1B0D.below", "uni1B18.below"], "a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ᬉᬊᬾᬿᭀᭁ᭢", "where two strokes meet": "ᬨᬻ᭝ᬺᬍᬘ"}      # looked at zoomed in (qa_zoom.py)

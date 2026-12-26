@@ -219,4 +219,4 @@ _words = " ".join(_c[i] + _s[i * 7 % len(_s)] + _c[(i * 11 + 5) % len(_c)] + _s[
 QA = dict(pad=64,
     code="Plrd", ocr=None, letters=[c for c in _l if c not in "𖽑𖽒𖽓𖽔𖽕𖽖𖽗𖽘𖽙𖽚𖽛𖽜𖽝𖽞𖽟𖽠𖽡𖽢𖽣𖽤𖽥𖽦𖽧𖽨𖽩𖽪𖽫𖽬𖽭𖽮𖽯𖽰𖽱𖽲𖽳𖽴𖽵𖽶𖽷𖽸𖽹𖽺𖽻𖽼𖽽𖽾𖽿𖾀𖾁𖾂𖾃𖾄𖾅𖾆𖾇"], words=_words, ref="𖼞", marks=_m, joined=False,
     trusted=["npm/noto-sans-miao", "noto/NotoSansMiao-Regular.ttf"], pointed=_words, room=(-900, 1830))
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𖼚𖼛𖼜𖼝𖼻𖽑𖽒𖽓𖾔𖾕𖾙"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"a tight inner bend in bold": "𖾗", "a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𖼚𖼛𖼜𖼝𖼻𖽑𖽒𖽓𖾔𖾕𖾙"}      # looked at zoomed in (qa_zoom.py)

@@ -8,7 +8,7 @@ SCRIPT = dict(tag="vith", lang="sq-Vith")
 GALLERY = ("Europe and the Caucasus", None, None)
 FORMS, NOTES = table("""
 10570 / G M .33 .93 C .12 .92 .07 .71 .07 .48 C .07 .21 .17 .06 .37 .06 C .58 .06 .70 .29 .70 .60 C .70 .83 .62 .94 .52 .94 C .43 .94 .39 .87 .39 .79 C .39 .60 .58 .54 .71 .46 C .85 .38 .91 .31 .91 .19 C .91 .09 .85 .05 .74 .09 / a tall bowl whose right side loops over and crosses down into a small hook
-10571 / G M .53 .88 C .51 .93 .45 .95 .39 .95 C .27 .95 .22 .84 .22 .65 L .22 .32 C .22 .18 .18 .15 .13 .15 C .07 .15 .04 .21 .04 .29 C .04 .47 .17 .57 .35 .57 C .53 .57 .60 .47 .60 .31 L .60 -.17 C .60 -.27 .65 -.32 .77 -.32 / like Latin h with a loop at the lower left and a long tail below the line
+10571 / G M .53 .88 C .51 .93 .45 .95 .39 .95 C .27 .95 .22 .84 .22 .65 L .22 .32 C .22 .18 .18 .15 .13 .15 C .07 .15 .04 .21 .04 .29 C .04 .45 .16 .56 .35 .56 C .53 .56 .60 .46 .60 .31 L .60 -.17 C .60 -.27 .65 -.32 .77 -.32 / like Latin h with a loop at the lower left and a long tail below the line
 10572 / G M .40 .87 C .37 .94 .31 .95 .25 .95 C .10 .95 .06 .81 .06 .62 L .06 .27 C .06 .12 .12 .05 .32 .05 O .23 .54 .17 .16 / a tall curve open at the right with a ring inside
 10573 / G W 0.75 M .25 .69 C .15 .65 .06 .71 .06 .81 C .06 .90 .13 .94 .23 .94 C .37 .94 .43 .87 .43 .75 C .43 .58 .27 .46 .13 .38 L .43 .38 C .25 .19 .13 .02 .13 -.12 C .13 -.24 .21 -.31 .40 -.30 / like the digit 2 with a tail below the line
 10574 / G M .33 .93 C .12 .90 .07 .69 .07 .46 C .07 .19 .15 .06 .37 .06 C .60 .06 .73 .25 .73 .46 C .73 .61 .68 .67 .60 .67 C .50 .67 .45 .56 .45 .40 C .45 .19 .56 .06 .71 .06 C .90 .06 1.02 .21 1.02 .42 C 1.02 .62 .90 .73 .77 .81 C .65 .88 .62 .94 .62 1.00 C .62 1.09 .69 1.12 .75 1.12 C .85 1.12 .87 1.06 .88 1.00 / a wide bowl with a loop inside, ending in a hook above
@@ -86,4 +86,4 @@ _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3),
 QA = dict(
     code="Vith", ocr=None, letters=[c for c in _l if c not in ""], words=_words, ref="𐖊",
     trusted=["npm/noto-serif-vithkuqi"], pointed=_words, room=(-560, 1330))
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𐕳𐖚𐖨𐖰𐖷𐖻", "where two strokes meet": "𐕽𐖎𐖒𐖕𐖤𐖩𐖼"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𐕳𐖚𐖨𐖰𐖷𐖻", "where two strokes meet": "𐕱𐕽𐖎𐖒𐖕𐖤𐖩𐖼"}      # looked at zoomed in (qa_zoom.py)

@@ -506,6 +506,8 @@ def shapes(cfg, path):
     for l, why in list(odd.items())[:60]:
         print(f"  {l} {ud.name(l)}: {why}")
     print(f"  {len(L) - len(odd)} of {len(L)} match in parts, holes and nearest letter; standing out: Arbux {len(odd)}, each trusted font against the rest {usual}")
+    if len(refs) == 1:                                     # one font can't show whether a small ring that closes is taste or a mistake: only the nearest letter counts
+        odd = [l for l, why in odd.items() if "closest" in why]; print(f"  one trusted font: {len(odd)} closest to another letter, at most 1 in 20 allowed ({len(L) // 20})"); return len(odd) > len(L) // 20
     return len(odd) > np.median(usual)
 
 

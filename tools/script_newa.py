@@ -86,7 +86,7 @@ FORMS, NOTES = table("""
 11458 / G M .02 .76 L .72 1.01 M .28 .85 C .42 .62 .15 .50 .15 .25 C .15 .10 .23 .05 .37 .05 C .55 .05 .69 .19 .82 .40 / the digit 8: a leaning bar with a curve below it that ends in a bowl open at the right
 11459 / G M .18 1.02 C .50 .91 .62 .81 .62 .64 C .62 .52 .55 .47 .46 .47 C .32 .47 .28 .58 .30 .72 C .13 .72 .06 .62 .06 .52 C .06 .27 .27 .10 .63 -.05 / the digit 9: a curl at the middle with a tail down to the right
 1145A / G M .05 .59 C .12 .42 .22 .28 .36 .20 M .05 .22 C .12 .05 .22 -.08 .36 -.17 / a double comma: two short strokes that lean down to the right, one above the other
-1145B / G D .42 .20 2-6 M .46 .13 C .32 .04 .06 .10 .06 .41 C .06 .59 .17 .70 .34 .70 C .62 .70 .67 .20 .88 .20 C 1.06 .20 1.05 .56 1.26 .56 C 1.43 .56 1.44 .24 1.62 .24 C 1.78 .24 1.82 .40 1.99 .47 / a sign for a name to add: a curl with a blob that runs into a long wave
+1145B / G T 0 -.06 D .42 .20 2-6 M .46 .13 C .32 .04 .06 .10 .06 .41 C .06 .59 .17 .70 .34 .70 C .62 .70 .67 .20 .88 .20 C 1.06 .20 1.05 .56 1.26 .56 C 1.43 .56 1.44 .24 1.62 .24 C 1.78 .24 1.82 .40 1.99 .47 / a sign for a name to add: a curl with a blob that runs into a long wave
 1145D / G M -2.10 .98 L -1.76 .60 L -1.42 .98 M -2.10 .02 L -1.76 .40 L -1.42 .02 D -1.76 .98 1.4-3 D -1.76 .02 1.4-3 / a sign to add words: two angles that meet tip to tip, with a dot in each
 1145F / G M .13 .98 C .00 .73 .06 .44 .42 .44 C .65 .44 .77 .54 .84 .68 D .43 .74 1.7-4 M .32 .44 L .32 .02 M .32 .07 C .38 .15 .46 .19 .55 .19 C .69 .19 .81 .08 .95 .02 / a letter for the Vedic nasal: a bowl with a dot inside, on a stem with a wave at the foot
 11460 / G M .02 .95 L .82 .95 M .02 .05 L .85 .05 M .11 .95 L .76 .05 M .73 .95 L .11 .05 / the breath before ka: an hourglass shape
