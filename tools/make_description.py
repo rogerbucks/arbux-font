@@ -52,15 +52,16 @@ def heavier(a, by):
     return ndimage.distance_transform_edt(~a) <= by if by > 0 else ndimage.distance_transform_edt(a) > -by
 
 
-def facts(c, fonts, ref, count=False, picture=0):
+def facts(c, fonts, ref, count=False, picture=0, typed=False):
     """What the published fonts agree on for one character. picture (PICTURES in a script's module): small pictures full of tiny gaps are also measured
-    with the published strokes this many units wider and narrower on each side. A gap or a join that comes and goes with that is a matter of stroke weight, not of the sign."""
+    with the published strokes this many units wider and narrower on each side. A gap or a join that comes and goes with that is a matter of stroke weight, not of the sign.
+    typed (AS_TYPED in a script's module): measure what the published font shows when the letter is typed, because its glyph for the bare code is another form."""
     seen = []
     for path in fonts:
         if ord(c) not in fonts[path]:
             continue
         f, k, H = face(path, ref)
-        got = qd.ink(f, [(f.hb.get_nominal_glyph(ord(c)), 0, 0, 0)], k)
+        circle = f.hb.get_nominal_glyph(0x25CC); got = qd.ink(f, [r for r in f.shape(c)[0] if r[0] != circle] if typed and c != "\u25cc" else [(f.hb.get_nominal_glyph(ord(c)), 0, 0, 0)], k)
         if got:
             a, _, y0 = got; ys, xs = np.nonzero(a); more = [(b, y0 + 8 / k) for by in (-picture, -picture / 2, picture / 2, picture) if by and (b := heavier(a, by * k)).any()]
             seen += [(qd.rings(b, np.nonzero(b)[1], y, k, H), qd.pieces(b), (y0 - ys.max() / k) / H, (y0 - ys.min() / k) / H) for b, y in more]; seen.append((qd.rings(a, xs, y0, k, H), qd.pieces(a), (y0 - ys.max() / k) / H, (y0 - ys.min() / k) / H))
@@ -80,7 +81,7 @@ def facts(c, fonts, ref, count=False, picture=0):
 def main(script):
     mod = importlib.import_module(f"script_{script}"); cfg = qa.config(script); fonts = {p: set(TTFont(p).getBestCmap()) for p in cfg["trusted"]}; rows, one, alone = [], [], []; marks = {u: c for u, c, _ in mod.MARKS.values()}
     for u, words in sorted(mod.WORDS.items()):
-        c = chr(u); got = facts(c, fonts, cfg["ref"], getattr(mod, "COUNT_ONLY", False), getattr(mod, "PICTURES", {}).get(u, 0)) or getattr(mod, "FACTS", {}).get(u)
+        c = chr(u); got = facts(c, fonts, cfg["ref"], getattr(mod, "COUNT_ONLY", False), getattr(mod, "PICTURES", {}).get(u, 0), getattr(mod, "AS_TYPED", False)) or getattr(mod, "FACTS", {}).get(u)
         if got is None and any(u in f for f in fonts.values()):   # the trusted fonts show nothing: a sign that only joins two letters
             got = ("none", "normal", "yes", "1", 0)
         if got is None and getattr(mod, "UNSEEN_OK", False):
