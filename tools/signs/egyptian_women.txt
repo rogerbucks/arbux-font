@@ -117,8 +117,8 @@
 1372C / W .75 <w_small 24 24.2 .75 .75> M 52 27 L 45 8 C 43 2 51 1 53 7 L 57 27 M 58 27 L 60 8 C 61 1 69 3 68 9 L 62 28 <w_droop 32 62 1 1> / seated woman with two plumes on her head, holding a drooping flower
 1372D / W .75 <w_small_stand 22 29.1 .7 .7>  <w_isis 45.8 31 .75 .75> M 44 54.6 L 10 63.8 M 10 97 L 10 40.8 L 3 30 L 18 30 L 10 40.8 M 59 58.1 C 67 60.8 68 67.8 66 72.8 L 25 72.8 L 19 95.7 L 31 95.7 L 25 72.8 / standing goddess with horns and plumes, holding a papyrus staff and a flail
 1372E / W .75 <p_woman_stand 7 4.9 .95 .95>  <p_uraeus 29 13.3 .85 .85>  <p_arm_down 37 40.2>  <p_papyrus_long 13 97 1 1.04>  <p_arm_hang 57 43.8> / standing woman with a cobra on her brow, holding a tall papyrus stem
-1372F / W .75 <p_head_white 34 39.7 0.739 0.739>  <p_body_dress 9 16.5 .83 .83> M 35 47.8 L 13 65 <p_papyrus_long 13 97 1 1.04> M 48 46.9 C 57 50.5 60 57 60 63 <p_ankh 60 97 .9 .9> / standing woman in the white crown, holding a tall papyrus stem and an ankh
-13730 / W .75 <p_head_red 32.6 40.4 0.73 0.73>  <p_body_dress 8 17.5 .82 .82> M 33 47.9 C 20 51.5 16 63.1 18 80.6 M 46 47.9 C 59 51.5 62 63.1 60 80.6 / standing woman in the red crown, arms hanging at her sides
+1372F / W .75 <p_head_white 34 39.7 0.739 0.739 14>  <p_body_dress 9 16.5 .83 .83> M 35 47.8 L 13 65 <p_papyrus_long 13 97 1 1.04> M 48 46.9 C 57 50.5 60 57 60 63 <p_ankh 60 97 .9 .9> / standing woman in the white crown, holding a tall papyrus stem and an ankh
+13730 / W .75 <p_head_red 32.6 40.4 0.73 0.73 14>  <p_body_dress 8 17.5 .82 .82> M 33 47.9 C 20 51.5 16 63.1 18 80.6 M 46 47.9 C 59 51.5 62 63.1 60 80.6 / standing woman in the red crown, arms hanging at her sides
 13731 / W .75 <p_woman_stand 16 0> M 47 37 L 33 44.2 L 24 27.1 M 47 47 L 24 54 L 10 30.5 O 17 17.3 14 14 M 7 8.4 L 27 26.2 M 27 8.4 L 7 26.2 / standing woman holding up the round sign for a village crossroads
 13732 / W .75 <p_woman_stand 16 0> M 47 37 L 33 44.2 L 24 27.1 M 47 47 L 24 54 L 10 30.5 O 17 17.3 14 14 / standing woman holding up a round tambourine
 13733 / W .75 <p_woman_stand 14 0> M 45 37 L 31 44.2 L 21 32.1 M 45 47 L 21 55 L 5 37 O 13 13.7 11 11 / standing woman a round tambourine floating above her hands
@@ -138,8 +138,8 @@
 13054 / W .75 <p_woman_lap 3 0>  <w_child 18 51 1.05 1.05> M 34 37 C 27 42.4 30 54 20 62 <p_arm_hang 56 41.5> / woman sitting with both knees down, nursing a child on her lap
 1373D / W .75 <p_woman_lap 26 0>  <w_child 16 35.4 1.1 1.1> M 57 37.9 C 48 54 24 56 3 56 M 58 53 C 48 67 28 67 12 67 / woman sitting with both knees down, holding a child up on her arms
 1373E / W .75 <p_woman_lap 14 0>  <w_child 29 51 1.05 1.05> M 45 37 C 38 42.4 41 54 31 62 M 17 56 L 3 62 <w_fold 67 41.5 -1 1.2> / woman sitting with both knees down, arms spread, nursing a child on her lap
-1373F / W .75 <p_head_red 28.6 40.4 0.73 0.73>  <p_body_lap 4 17.5 0.82 0.82>  <w_child 15 61.1 .9 .9> M 29 48.8 C 24 53.3 26 61.1 18 69.1 <p_arm_hang 43 47.9 .9 .8> / woman sitting with both knees down, in the red crown, nursing a child on her lap
-13740 / W .75 <p_head_white 28.9 39.7 0.739 0.739>  <p_body_lap 4 16.5 0.83 0.83>  <w_child 15 61 .9 .9> M 29 48.7 C 24 53.2 26 61 18 69 <p_arm_hang 43 47.8 .9 .8> / woman sitting with both knees down, in the white crown, nursing a child on her lap
+1373F / W .75 <p_head_red 28.6 40.4 0.73 0.73 14>  <p_body_lap 4 17.5 0.82 0.82>  <w_child 15 61.1 .9 .9> M 29 48.8 C 24 53.3 26 61.1 18 69.1 <p_arm_hang 43 47.9 .9 .8> / woman sitting with both knees down, in the red crown, nursing a child on her lap
+13740 / W .75 <p_head_white 28.9 39.7 0.739 0.739 14>  <p_body_lap 4 16.5 0.83 0.83>  <w_child 15 61 .9 .9> M 29 48.7 C 24 53.2 26 61 18 69 <p_arm_hang 43 47.8 .9 .8> / woman sitting with both knees down, in the white crown, nursing a child on her lap
 13056 / W .75 <w_throne_woman 0 0>  <w_child 21 35.4 1.1 1.1> M 47 37 L 23 40.6 M 47 47 L 23 50 / woman sitting on a block throne, holding a child on her lap
 13741 / W .75 <w_throne_small 3 13.6 .86 .86>  <p_cup 46 16>  <p_uraeus 37 22.3 .8 .8>  <w_child 20 45.7 .95 .95> M 43 45.7 L 22 49.3 M 43 54.8 L 22 57.8 / queen on a throne with a low flat crown and cobra, a child on her lap
 13742 / W .75 <w_sit_woman 0 0>  <w_child 21 35.4 1.1 1.1> M 47 37 L 23 40.6 M 47 47 L 23 50 / woman sitting on nothing, holding a child on her lap
