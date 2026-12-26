@@ -482,6 +482,9 @@ def squares(path, limit=25):
     return not bad
 
 
+def _look_job(job): return _look(job)
+
+
 def real_text(cfg, path, n, script=None):
     attached = ()
     TT = TTFont(path); marks = {g for g, k in TT["GDEF"].table.GlyphClassDef.classDefs.items() if k == 3} if "GDEF" in TT and TT["GDEF"].table.GlyphClassDef else set()
@@ -503,9 +506,9 @@ def real_text(cfg, path, n, script=None):
         import importlib
         mod = importlib.import_module(f"script_{script}"); attached = getattr(mod, "ATTACHED", set()); under = {(w, o): getattr(mod, "height", lambda p: p.CAP)(bs.params(w, o)) * 0.80 for w in (200, 400, 800) for o in (5, 16)}
     slab = lambda top: skia.Path().addRect(skia.Rect.MakeLTRB(-9e3, -3e3, 9e3, top))
-    for w, o in ((200, 16), (400, 16), (400, 5), (800, 16), (800, 5)):
-        f = Face(path, w, o)
-        for t in words:
+    def look(job):                                          # one weight and size, a quarter of the words
+        (w, o), part = job; bad = collections.Counter(); ex = {}; f = Face(path, w, o)
+        for t in words[part::4]:
             run, _ = f.shape(t); cl = [c for _, c, _, _ in run]
             meets = cfg.get("touch") and re.search(cfg["touch"], t)
             note = lambda k: k in ("letters touch", "mark touches letter") and meets or (bad.update([k]), ex.setdefault(k, []).append((t, w, o)))
@@ -540,6 +543,15 @@ def real_text(cfg, path, n, script=None):
                         hung = mb and ma and j == i + 1 and cfg.get("hanging") and {f.names[ga], f.names[gb]} <= attached      # a sign on the foot of a low letter: only the joint may meet
                         if q and not q.isEmpty() and q.computeTightBounds().width() * q.computeTightBounds().height() > (170 ** 2 if hung else 60):
                             note("mark touches letter" if ma != mb else "marks touch" if ma else "letters touch")
+        return bad, ex
+    global _look
+    _look = look
+    from multiprocessing import get_context
+    with get_context("fork").Pool() as pool:
+        for b, e in pool.imap(_look_job, [(wo, k) for wo in ((200, 16), (400, 16), (400, 5), (800, 16), (800, 5)) for k in range(4)], chunksize=1):
+            bad.update(b)
+            for k, v in e.items():
+                ex.setdefault(k, []).extend(v)
     print(f"4 real text: {len(words)} words and letter-and-point pairs, 5 weights and sizes:", "PASS" if not bad else dict(bad))
     for k, v in ex.items():
         print(f"  {k}: " + "  ".join(f"{t} ({' '.join('%04X' % ord(c) for c in t)}) {w}/{o}" for t, w, o in v[:14]))
@@ -549,7 +561,7 @@ def real_text(cfg, path, n, script=None):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("script"); ap.add_argument("--quick", action="store_true")
     ap.add_argument("--only", type=int, choices=(1, 2, 3, 4)); a = ap.parse_args()
-    cfg = config(a.script); path = f"{bs.OUT}/{bs.family(a.script).replace(' ', '')}[opsz,wght].ttf"; n = 140 if a.quick else 700
+    cfg = config(a.script); path = bs.font_path(a.script); n = 140 if a.quick else 700
     checks = {1: lambda: complete(cfg, path), 2: lambda: reading(a.script, cfg, path, n), 3: lambda: not shapes(cfg, path), 4: lambda: real_text(cfg, path, n, a.script)}
     r = {k: f() for k, f in checks.items() if a.only in (None, k)}
     print("RESULT: " + (f"check {a.only or '1 to 4'}: pass" if all(r.values()) else "needs a look: check " + ", ".join(str(k) for k, x in r.items() if not x)))
