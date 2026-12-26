@@ -6,7 +6,7 @@ A consonant without its vowel puts the next one below or beside it (pasangan): S
 import copy
 import re
 import skia
-from alphabet import Dot, K, alphabet, draw, table
+from alphabet import Dot, Grid, K, alphabet, draw, table
 
 SCRIPT = dict(tag="java", lang="jv-Java")
 GALLERY = ("Islands of Asia", None, "ꦗꦮ")
@@ -24,7 +24,7 @@ A98C / G M .40 .66 C .68 .66 .85 .72 .85 .83 C .85 .94 .71 .97 .55 .88 C .31 .72
 A98D / G M .40 .66 C .68 .66 .85 .72 .85 .83 C .85 .94 .71 .97 .55 .88 C .31 .72 .07 .38 .07 .18 C .07 .03 .22 .06 .37 .10 L .68 .18 C 1.02 .28 1.11 .20 1.25 -.11 M .67 1.68 C .55 1.72 .43 1.68 .43 1.58 C .43 1.43 .68 1.47 .68 1.31 C .68 1.22 .58 1.16 .49 1.10 / a leaning loop with a long foot, and a small wave above it
 A98E / G A 1.25 .94 1.46 .06 M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .26 v .70 .06 L .91 .06 h 1.12 .28 L 1.12 .60 C 1.12 .82 .98 .92 .78 .94 M .78 .94 L 1.25 .94 h 1.46 .68 L 1.46 .23 C 1.46 -.31 .17 -.38 .17 -1.25 C .17 -1.48 .37 -1.51 .54 -1.31 L .85 -.91 C 1.00 -.69 1.29 -.65 1.41 -.91 C 1.49 -1.08 1.55 -1.26 1.62 -1.45 / an arch and an arch with a flat top, whose stem runs far below the line into a leaning wave
 A98F / G A 1.72 .94 1.92 .06 M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .06 M .50 .41 L .97 .41 h 1.13 .24 v .98 .06 h .84 .24 L .84 .60 v 1.17 .94 h 1.50 .65 L 1.50 .06 M 1.50 .68 v 1.72 .94 h 1.92 .68 L 1.92 .06 / an arch, then a stem with a bowl at its foot, joined to the first arch by a bar, and two more arches
-A990 / G M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .06 M .50 .41 L .97 .41 h 1.13 .24 v .98 .06 h .84 .24 L .84 .60 v 1.17 .94 h 1.50 .65 L 1.50 .06 M 1.50 .68 v 1.72 .94 h 1.92 .68 L 1.92 .06 M .93 .06 R .86 -.23 .08 L 1.12 -.23 h 1.35 -.49 / an arch, a stem with a bowl joined to it by a bar, and two more arches; a step hangs below the line
+A990 / G A 1.72 .94 1.92 .06 M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .06 M .50 .41 L .97 .41 h 1.13 .24 v .98 .06 h .84 .24 L .84 .60 v 1.17 .94 h 1.50 .65 L 1.50 .06 M 1.50 .68 v 1.72 .94 h 1.92 .68 L 1.92 .06 M .93 .06 R .86 -.23 .08 L 1.12 -.23 h 1.35 -.49 / an arch, a stem with a bowl joined to it by a bar, and two more arches; a step hangs below the line
 A991 / G A 1.17 .94 1.50 .06 M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .06 M .50 .41 L .97 .41 h 1.13 .24 v .98 .06 h .84 .24 L .84 .60 v 1.17 .94 h 1.50 .65 L 1.50 .31 C 1.50 0 1.74 -.03 1.83 .31 L 1.92 .63 C 1.98 .83 2.08 .91 2.20 .93 / an arch, a stem with a bowl joined to it by a bar, and an arch that turns up again at the line into a long rising stroke
 A992 / G A 1.26 .94 1.47 .06 M .28 .49 C .14 .52 .07 .60 .07 .72 v .28 .94 h .50 .68 L .50 .06 M .50 .68 v .75 .94 h .98 .68 L .98 .06 M .98 .68 v 1.23 .94 h 1.47 .68 L 1.47 .06 / a small open hook at the upper left and three arches with three stems
 A993 / G A 1.79 .94 2.00 .06 M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .06 M .50 .68 v .72 .94 h .92 .68 L .92 .25 v 1.11 .06 h 1.28 .23 L 1.28 .32 M 1.28 .23 v 1.46 .06 h 1.65 .25 L 1.65 .60 C 1.65 .82 1.52 .92 1.32 .94 M 1.32 .94 L 1.80 .94 h 2.00 .68 L 2.00 .06 / two arches, then two small bowls side by side on the line, and an arch with a flat top
@@ -32,16 +32,16 @@ A994 / G A 1.27 .94 1.48 .06 M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28
 A995 / G A 1.39 .94 1.60 .06 M .22 .08 C .12 .11 .07 .17 .07 .31 L .07 .65 v .37 .94 h .70 .63 L .70 .23 v .56 .06 h .44 .22 C .44 .42 .65 .45 .78 .32 L 1.00 .15 C 1.14 .03 1.25 .06 1.25 .28 L 1.25 .63 C 1.25 .82 1.12 .92 .92 .94 M .92 .94 L 1.40 .94 h 1.60 .68 L 1.60 .06 / a wide arch whose stem ends in a small ring, from which a stroke crosses down into a bowl, and an arch with a flat top
 A996 / G A 2.23 .94 2.51 .06 M .28 .93 C .14 .91 .07 .83 .07 .69 L .07 .26 v .30 .06 h .51 .26 L .51 .69 v .67 .94 h .83 .69 L .83 .26 v 1.00 .06 h 1.18 .26 L 1.18 .69 v 1.34 .94 h 1.50 .69 L 1.50 .26 v 1.67 .06 h 1.84 .26 L 1.84 .63 v 2.16 .94 C 2.50 .94 2.50 .48 2.08 .48 C 2.52 .48 2.52 .06 2.25 .06 C 2.13 .06 2.06 .11 2.02 .18 / a long row of narrow bowls and arches that ends in a shape like the digit 3
 A997 / G A 1.29 .94 1.50 .06 M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .26 v .69 .06 L 1.15 .06 C .91 .17 .82 .32 .82 .52 C .82 .80 .95 .92 1.17 .92 R 1.52 .92 .08 L .86 .51 M .85 .41 L 1.18 .41 h 1.50 .14 L 1.50 .06 / an arch joined along the line to a shape like a K with a flat top
-A998 / G M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .26 v .69 .06 L 1.15 .06 C .91 .17 .82 .32 .82 .52 C .82 .80 .95 .92 1.17 .92 R 1.52 .92 .08 L .86 .51 M .85 .41 L 1.18 .41 h 1.50 .14 L 1.50 .06 M .72 .06 R .65 -.23 .08 L .91 -.23 h 1.14 -.49 / an arch joined along the line to a shape like a K with a flat top; a step hangs below the line
+A998 / G A 1.00 .94 1.50 .06 M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .26 v .69 .06 L 1.15 .06 C .91 .17 .82 .32 .82 .52 C .82 .80 .95 .92 1.17 .92 R 1.52 .92 .08 L .86 .51 M .85 .41 L 1.18 .41 h 1.50 .14 L 1.50 .06 M .72 .06 R .65 -.23 .08 L .91 -.23 h 1.14 -.49 / an arch joined along the line to a shape like a K with a flat top; a step hangs below the line
 A999 / G A .77 .94 1.48 .06 M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .26 v .69 .06 R 1.06 .06 .08 L .82 .38 M .93 .61 C .82 .64 .76 .69 .76 .78 v .93 .94 h 1.10 .75 M 1.10 .75 v 1.29 .94 h 1.48 .68 L 1.48 .25 C 1.48 -.31 .57 -.14 .57 -.94 v 1.17 -1.44 h 1.81 -.92 L 1.81 .94 C 1.81 1.20 1.74 1.37 1.62 1.37 C 1.46 1.37 1.43 1.18 1.55 1.09 C 1.63 1.03 1.71 1.01 1.80 .98 / an arch, a small arrow under a small hook, and an arch that runs into a deep bowl below the line and up again at the right to a small loop above the letter
 A99A / G A 2.12 .94 2.32 .06 M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .26 v .69 .06 R 1.06 .06 .08 L .82 .38 M .93 .61 C .82 .64 .76 .69 .76 .78 v .93 .94 h 1.10 .75 M 1.10 .75 v 1.29 .94 h 1.48 .68 L 1.48 .06 M 1.48 .68 v 1.69 .94 h 1.90 .68 L 1.90 .06 M 1.90 .68 v 2.12 .94 h 2.32 .68 L 2.32 .06 / an arch, a small arrow under a small hook, and three more arches
-A99B / G A 1.27 .94 1.48 .06 M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .25 v .63 .06 C .86 .06 1.05 .18 1.05 .31 C 1.05 .45 .74 .45 .74 0 C .74 -.15 .80 -.18 .89 -.18 C .97 -.18 1.05 -.15 1.11 -.11 M .93 .61 C .82 .64 .76 .69 .76 .78 v .93 .94 h 1.10 .75 M 1.10 .75 v 1.29 .94 h 1.48 .68 L 1.48 .06 / an arch, then a small loop on the line with a tail below it, under a small hook, and a second arch
+A99B / G A 1.27 .94 1.48 -.05 M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .25 v .63 .06 C .86 .06 1.05 .18 1.05 .31 C 1.05 .45 .74 .45 .74 0 C .74 -.10 .80 -.13 .89 -.13 C .97 -.13 1.05 -.10 1.11 -.06 M .93 .61 C .82 .64 .76 .69 .76 .78 v .93 .94 h 1.10 .75 M 1.10 .75 v 1.29 .94 h 1.48 .68 L 1.48 .06 / an arch, then a small loop on the line with a tail below it, under a small hook, and a second arch
 A99C / G A 1.27 .94 1.48 .06 M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .25 v .63 .06 C .88 .06 1.05 .18 1.05 .31 C 1.05 .45 .75 .45 .75 .09 M .93 .61 C .82 .64 .76 .69 .76 .78 v .93 .94 h 1.10 .75 M 1.10 .75 v 1.29 .94 h 1.48 .68 L 1.48 .06 / an arch, then a small ring on the line, under a small hook, and a second arch
 A99D / G A 1.44 .94 1.65 .06 M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .25 v .68 .06 h .86 .23 L .86 .32 M .86 .23 v 1.05 .06 h 1.23 .25 L 1.23 .68 v 1.44 .94 h 1.65 .68 L 1.65 .06 / an arch, two small bowls side by side on the line, and a second arch
 A99E / G A .83 .94 1.22 .06 M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .25 v .68 .06 h .86 .23 L .86 .32 M .86 .23 v 1.05 .06 h 1.22 .25 L 1.22 .68 C 1.22 .81 1.15 .89 1.05 .93 / an arch and two small bowls side by side on the line; the last stem ends in a short curve to the left at the top
 A99F / G A 1.72 .94 1.93 .06 M .28 .49 C .14 .52 .07 .60 .07 .72 v .28 .94 h .50 .68 L .50 .06 M .50 .68 v .75 .94 h .98 .68 L .98 .06 M .98 .68 v 1.22 .94 h 1.45 .68 L 1.45 .06 M 1.45 .68 v 1.69 .94 h 1.93 .68 L 1.93 .06 / a small open hook at the upper left and four arches with four stems
 A9A0 / G A 1.65 .94 1.85 .06 M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .26 v .71 .06 L .96 .06 h 1.17 .26 C 1.17 .54 .75 .48 .75 .75 v .98 .94 L 1.22 .94 h 1.42 .68 L 1.42 .06 M 1.42 .68 v 1.65 .94 h 1.85 .68 L 1.85 .06 / an arch joined along the line to a shape like an S, and two more stems with an arch between them
-A9A1 / G M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .26 v .70 .06 L .91 .06 h 1.12 .28 L 1.12 .60 C 1.12 .82 .98 .92 .78 .94 M .78 .94 L 1.25 .94 h 1.46 .68 L 1.46 .06 M .68 .42 C .83 .40 .86 .29 .82 .17 C .75 .02 .71 -.18 .86 -.18 C .94 -.18 1.02 -.15 1.06 -.12 / an arch and an arch with a flat top; a small hook crosses the line between them
+A9A1 / G A .95 .94 1.46 .06 M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .26 v .70 .06 L .91 .06 h 1.12 .28 L 1.12 .60 C 1.12 .82 .98 .92 .78 .94 M .78 .94 L 1.25 .94 h 1.46 .68 L 1.46 .06 M .68 .42 C .83 .40 .86 .29 .82 .17 C .75 .02 .71 -.18 .86 -.18 C .94 -.18 1.02 -.15 1.06 -.12 / an arch and an arch with a flat top; a small hook crosses the line between them
 A9A2 / G A 1.43 .94 1.64 .06 M .22 .08 C .12 .11 .07 .17 .07 .31 L .07 .68 v .28 .94 L .75 .94 C .55 .92 .42 .83 .42 .60 L .42 .28 C .42 .05 .57 .08 .69 .15 L .94 .32 C 1.05 .41 1.25 .42 1.25 .23 v 1.12 .06 h .98 .25 L .98 .62 v 1.32 .94 h 1.64 .63 L 1.64 .06 / a flat-topped arch, then a stroke that rises from the line into a small ring at the foot of a second arch
 A9A3 / G A 1.36 .94 1.57 .06 M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .25 v .68 .06 h .86 .23 L .86 .32 M .86 .23 v 1.05 .06 h 1.22 .25 L 1.22 .60 C 1.22 .82 1.10 .92 .91 .94 M .91 .94 L 1.37 .94 h 1.57 .68 L 1.57 .06 / an arch, two small bowls side by side on the line, and an arch with a flat top
 A9A4 / G A 1.29 .94 1.50 .06 M .28 .07 C .14 .09 .07 .17 .07 .31 L .07 .68 v .28 .94 h .50 .68 L .50 .06 M .50 .41 L .97 .41 h 1.13 .24 v .98 .06 h .84 .24 L .84 .60 v 1.17 .94 h 1.50 .65 L 1.50 .06 / an arch, then a stem with a bowl at its foot, joined to the first arch by a bar, and a second arch
@@ -172,18 +172,20 @@ STEMMED = {
 ABOUT = "Javanese letters are rows of tall arches, joined by bowls along the line, as tall as capitals. Vowel signs stand above, below, before or after the letter, and many run far below the line."
 
 
-def stack(module, virama, subs, low, stemmed={}, wide=(), beside={}, before={}, bold=0.80, high=1.0):
+def stack(module, virama, subs, low, stemmed={}, wide=(), beside={}, before={}, edge={}, aside=(), other={}, deep=(), bold=0.80, high=1.0):
     """Adds the consonants that stand below another one, chosen when `virama` stands between two letters, and rules to place them.
 
     subs: {code: (x of the stem above, drawing on the letters' grid)}. low: {code of a sign below: its shorter drawing under such a consonant}.
     stemmed: another drawing for some of subs, when a sign follows below. wide: signs below that also reach past the right side of the letter: the next letter makes room.
-    beside: {code: (x for signs above, x for signs below)}: those of subs that stand on the line beside the letter and carry its signs. before: {code: (drawing under a narrow letter, under a wide letter, the wide letters)}: signs that the font moves in front of the letter and that swing round below it."""
+    beside: {code: (x for signs above, x for signs below)}: those of subs that stand on the line beside the letter and carry its signs. before: {code: (drawing under a narrow letter, under a wide letter, the wide letters)}: signs that the font moves in front of the letter and that swing round below it.
+    edge: {letter: (x of its last stem, x of its right side)}, for letters that go on to the right of the stem: what stands beside them, and the consonants in aside, move out. deep: letters too deep for a sign to swing under.
+    other: {letter: [(ending, drawing, what follows)]}: another drawing of a letter, in front of some signs or consonants below. The drawing brings its own places for them (A) and side space (T)."""
     marks, letters = module["MARKS"], module["LETTERS"]; name = "uni{:04X}".format; below = {}
 
     def under(P, x, text):
-        k = K(P, P.cap * high); g = k.q * 1.27 * (x - .06); st = draw(k, "G " + text, bold); m = skia.Matrix(); m.setTranslate(-g, P.xh * 0.12)
+        k = K(P, P.cap * high); g = k.q * 1.27 * (x - .06); st = draw(k, "G " + text, bold); m = skia.Matrix(); d = P.xh * 0.12 - 0.4 * max(0, P.W - 90); m.setTranslate(-g, d)
         for s in st:
-            if isinstance(s, Dot): s.x -= g; s.y += P.xh * 0.12
+            if isinstance(s, Dot): s.x -= g; s.y += d
             else: s.p.transform(m)
         return st
     for u, (x, text) in subs.items():
@@ -196,7 +198,19 @@ def stack(module, virama, subs, low, stemmed={}, wide=(), beside={}, before={}, 
         for end, text in ((".far", None), (".pre", narrow), (".prew", broad)):
             letters[name(u) + end] = (None, letters[name(u)][1] if text is None else lambda P, t="G " + text: (draw(K(P, P.cap * high), t, bold), {}))
             module["TUCK"][name(u) + end] = module["TUCK"].get(name(u), (0, 0)) if text is None else tuple(float(v) for v in re.search(r"T ([\d.]+) ([\d.]+)", text).groups())
-    seat = module["anchors"]; module["anchors"] = lambda n, P, st, given: seat(n[:7], P, st, given)
+    places = {}
+    for u, forms in other.items():
+        for end, text, _ in forms:
+            n = name(u) + end; letters[n] = (None, lambda P, t="G " + text: (draw(K(P, P.cap * high), t, bold), {}))
+            places[n] = [float(v) for v in re.search(r"A (\S+) (\S+) (\S+) (\S+)", text).groups()]; module["TUCK"][n] = tuple(float(v) for v in re.search(r"T (\S+) (\S+)", text).groups())
+    seat = module["anchors"]
+
+    def anchors(n, P, st, given):
+        out = seat(n[:7], P, st, given)
+        if n in places:
+            a, b, c, d = places[n]; g = Grid(K(P, P.cap * high)); far = P.W / 2 + P.xh * 0.12; out = {**out, "top": (g.x(a), g.y(b) + far), "bot": (g.x(c), g.y(d) - far)}
+        return out
+    module["anchors"] = anchors
     zone = module["zone"]; module["zone"] = lambda n, P: zone(n[:7], P)
     group = " ".join(n for u, n in below.items() if u not in beside); hosts = " ".join(name(u) for u in subs)
     module["FEATURES"] = ("feature pref {\n" + "".join(f" sub {name(u)} by {name(u)}.pre;\n" for u in before) + "} pref;\n" if before else "") + "feature blwf {\n" + "".join(
@@ -207,8 +221,12 @@ def stack(module, virama, subs, low, stemmed={}, wide=(), beside={}, before={}, 
     for u, (_, _, broad) in before.items():                 # with a consonant or a sign below, it does not reach under the letter
         under_it = f"[{group} {' '.join(name(v) for v in low)}]"
         module["FEATURES"] += (f"lookup FAR {{\n sub {name(u)}.pre by {name(u)}.far;\n}} FAR;\nlookup BROAD {{\n sub {name(u)}.pre by {name(u)}.prew;\n}} BROAD;\nfeature psts {{\n"
-                               f" sub {name(u)}.pre' lookup FAR [{hosts}] {under_it};\n sub {name(u)}.pre' lookup FAR [{hosts}] [{' '.join(n for n, m in marks.items() if m[1] == 'top')}] {under_it};\n"
+                               + (f" sub {name(u)}.pre' lookup FAR [{' '.join(name(v) for v in deep)}];\n" if deep else "") + f" sub {name(u)}.pre' lookup FAR [{hosts}] {under_it};\n sub {name(u)}.pre' lookup FAR [{hosts}] [{' '.join(n for n, m in marks.items() if m[1] == 'top')}] {under_it};\n"
                                f" sub {name(u)}.pre' lookup BROAD [{' '.join(name(v) for v in broad)}];\n}} psts;\n")
+
+    for u, forms in other.items():
+        for i, (end, _, after) in enumerate(forms):
+            module["FEATURES"] += f"lookup OTHER{u:04X}{i} {{\n sub {name(u)} by {name(u)}{end};\n}} OTHER{u:04X}{i};\nfeature psts {{\n sub {name(u)}' lookup OTHER{u:04X}{i} [{' '.join(after)}];\n}} psts;\n"
 
     def mark_code(at, box, p):
         gap = round(p.xh * 0.075); L = []; pt = lambda x, y: f"<anchor {round(x)} {round(y)}>"; kinds = {n: c for n, (_, c, _) in marks.items()}
@@ -217,7 +235,11 @@ def stack(module, virama, subs, low, stemmed={}, wide=(), beside={}, before={}, 
             L.append(f"markClass {n} {pt(box[n][0] - gap, 0) if c == 'top' else pt(0, 0)} @{c}_next;")
         reach = {n: box[n][2] - p.W / 2 for n in kinds if n in [below.get(u) for u in wide] + [name(u) for u in wide] + [name(u) + ".low" for u in wide]}
         L.append("feature dist {\n" + "".join(f" pos {n} <0 0 {max(0, round(v))} 0>;\n" for n, v in reach.items()) + "} dist;" if reach else "")
-        L += ["feature mark {\n lookup MARKS {"] + [f"  pos base {n} " + " ".join(f"{pt(*a[c])} mark @{c}" for c in sorted(set(kinds.values()))) + ";" for n, a in at.items()] + [" } MARKS;\n} mark;", "feature mkmk {"]
+        L += ["feature mark {\n lookup MARKS {"] + [f"  pos base {n} " + " ".join(f"{pt(*a[c])} mark @{c}" for c in sorted(set(kinds.values()))) + ";" for n, a in at.items()] + [" } MARKS;"]
+        if beside:                                          # what stands on the line beside a letter starts at the letter's right side
+            g = Grid(K(p, p.cap * high)); out = [(name(u), at[name(u)]["bot"], g.x(b) - g.x(a)) for u, (a, b) in edge.items()]
+            L += [f"markClass {below[u]} {pt(0, 0)} @side;" for u in (*beside, *aside)] + [" lookup SIDE {"] + [f"  pos base {n} {pt(x + d, y)} mark @side;" for n, (x, y), d in out] + [" } SIDE;"] if out else []
+        L += ["} mark;", "feature mkmk {"]
         tops = [n for n, c in kinds.items() if c == "top"]; bots = [n for n, c in kinds.items() if c == "bot"]; stems = module["STEMS"]
         L += [f" lookup TOPS {{\n  lookupflag MarkAttachmentType [{' '.join(tops)}];"] + [f"  pos mark {n} {pt(box[n][2], 0)} mark @top_next;" for n in tops] + [" } TOPS;"] if tops else []
         if bots:                                            # under a stem that ends in the air, a sign goes on from it; under anything else, it stands clear
@@ -235,7 +257,7 @@ if __name__ != "script_balinese":
     alphabet(globals(), FORMS, words=NOTES, bold=0.80, depth=0.35, marks=MARKS_, pairs=lambda a, b: False)
     STEMS = ({f"uni{u:04X}.below" for u in (0xA984, 0xA985, 0xA986, 0xA987, 0xA992, 0xA993, 0xA994, 0xA99E, 0xA99F, 0xA9A3, 0xA9A7, 0xA9A8, 0xA9AA, 0xA9AB, 0xA9AF)} | {f"uni{u:04X}.stem" for u in STEMMED}, -.92)      # these end in a stem, and at this height
     stack(globals(), 0xA9C0, SUBS, LOW, STEMMED, wide=(0xA989, 0xA999, 0xA99A, 0xA9A5, 0xA9A6, 0xA9B0, 0xA9B1, 0xA9B2, 0xA9BE),
-          beside={0xA989: (2.82, 3.02), 0xA9A5: (2.82, 3.02), 0xA9A6: (3.08, 3.35), 0xA9B0: (2.86, 3.07), 0xA9B1: (2.82, 3.02), 0xA9B2: (3.24, 3.45)}, before={0xA9BF: ("T .01 1.74 M .43 1.33 C .18 .96 .08 .62 .08 .12 C .08 -.40 .50 -.66 1.15 -.66 L 1.69 -.66 C 2.02 -.66 2.14 -.58 2.14 -.44 C 2.14 -.31 2.02 -.26 1.84 -.26", "T .01 2.15 M .43 1.33 C .18 .96 .08 .62 .08 .12 C .08 -.40 .50 -.66 1.15 -.66 L 2.10 -.66 C 2.43 -.66 2.55 -.58 2.55 -.44 C 2.55 -.31 2.43 -.26 2.25 -.26",
+          beside={0xA989: (2.82, 3.02), 0xA9A5: (2.82, 3.02), 0xA9A6: (3.08, 3.35), 0xA9B0: (2.86, 3.07), 0xA9B1: (2.82, 3.02), 0xA9B2: (3.24, 3.45)}, edge={0xA999: (1.48, 1.81), 0xA991: (1.50, 2.20), 0xA9AC: (1.94, 2.11)}, deep=(0xA98A,), before={0xA9BF: ("T .01 1.74 M .43 1.33 C .18 .96 .08 .62 .08 .12 C .08 -.40 .50 -.66 1.15 -.66 L 1.69 -.66 C 2.02 -.66 2.14 -.58 2.14 -.44 C 2.14 -.31 2.02 -.26 1.84 -.26", "T .01 2.15 M .43 1.33 C .18 .96 .08 .62 .08 .12 C .08 -.40 .50 -.66 1.15 -.66 L 2.10 -.66 C 2.43 -.66 2.55 -.58 2.55 -.44 C 2.55 -.31 2.43 -.26 2.25 -.26",
                           (0xA98F, 0xA990, 0xA991, 0xA993, 0xA996, 0xA999, 0xA99A, 0xA99F, 0xA9A0, 0xA9A7, 0xA9AA, 0xA9AC, 0xA9AD, 0xA9B1, 0xA9B2))})
 # These run on from the letter's last stem on purpose
 ATTACHED = {f"uni{u:04X}{e}" for u in (0xA9B8, 0xA9B9, 0xA9BD, 0xA9BE) for e in ("", ".low")} | {f"uni{u:04X}.below" for u in (0xA99A, 0xA9A1, 0xA9A4, 0xA9AE, 0xA9B0)}
@@ -246,5 +268,5 @@ _m = [chr(u) for u in MARKS_]; _p = ["\ua9c0" + chr(u) for u in SUBS]
 _words += " " + " ".join(_c[i] + _p[(i + j) % len(_p)] + _c[(i * 5 + j) % len(_c)] for i in range(len(_c)) for j in (3, 14, 25, 36)) + " " + " ".join(_c[i] + _m[(i + j) % len(_m)] + _c[(i * 7 + j) % len(_c)] for i in range(len(_c)) for j in (0, 4, 8))
 QA = dict(
     code="Java", ocr=None, letters=[c for c in _l if c not in "\ua983\ua9b4\ua9b5\ua9ba\ua9bb\ua9bf\ua9c0"], words=_words, ref="\ua98f", marks=_m, joined=False, bases=_c,
-    trusted=["npm/noto-sans-javanese", "noto/NotoSansJavanese-Regular.ttf"], pointed=_words, under=1, room=(-1500, 1700))
+    trusted=["npm/noto-sans-javanese", "noto/NotoSansJavanese-Regular.ttf"], pointed=_words, under=1, as_published=True, room=(-1500, 1700))
 ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ꦗꦘꦴ", "where two strokes meet": "꧁꧂꧇ꦁ"}      # looked at zoomed in (qa_zoom.py)

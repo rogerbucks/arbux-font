@@ -131,6 +131,7 @@ def joined_reference(mod, wght):
             side[key] = pp, [max(v, p.sb * 0.45) for v in optical_sidebearings(pp, z, p.sb * f, 0.16 * p.xh)]
         pp, (l, r) = side[key]; full = vs.bounds(outline(mod, n, st, p, wght, 16)); b = pp.bounds
         l, r = max(l, 26 + b[0] - full[0]), max(r, 26 + full[2] - b[2])      # wide signs keep their own room
+        l, r = (v + max(0, -t) * p.cap for v, t in zip((l, r), getattr(mod, "TUCK", {}).get(n, (0, 0))))      # a letter that asks for more room
         met[n] = (0 if given["xl"] is not None else l, 0 if given["xr"] is not None else r)
         g = mod.kern_group(n)
         if g:

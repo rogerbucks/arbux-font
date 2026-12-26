@@ -118,7 +118,7 @@ def draw(k, text, ease=1.0):
         elif cmd == "W":
             share, = take(1)
         elif cmd == "T":
-            take(2 if toks[i + 1] != "M" and re.match(r"[\d.]", toks[i + 1]) else 1)
+            take(2 if toks[i + 1] != "M" and re.match(r"-?[\d.]", toks[i + 1]) else 1)
         elif cmd in "ENYQ":
             pass
         elif cmd == "A":
@@ -233,7 +233,7 @@ def alphabet(module, forms, small=None, words=None, spread=(1.25, 1.18), ease=0.
                 st, n, xl, xr = bodies[name](P); return st, dict(seated(name, P, st[:n]), xl=xl, xr=xr)
             letters[name] = (u if not end else None, form)
     signs = {f"uni{u:04X}": (u, side, lambda P, t=text: draw(Mark(P), t, 0.8)) for u, (side, text, _) in (marks or {}).items()}
-    tuck = {u: (float(m[1]), float(m[2] or 0)) for u, t in forms.items() for m in [re.search(r"\bT ([\d.]+)(?: ([\d.]+))?", t)] if m}
+    tuck = {u: (float(m[1]), float(m[2] or 0)) for u, t in forms.items() for m in [re.search(r"\bT (-?[\d.]+)(?: (-?[\d.]+))?", t)] if m}
     seats = {u: [float(v) for v in m.groups()] for u, t in forms.items() for m in re.finditer(r"(?:^|\s)A" + r" (-?[\d.]+)" * 4, t)}      # the last one counts
 
     def seated(name, P, st):

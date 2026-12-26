@@ -485,6 +485,22 @@ def squares(path, limit=25):
 def _look_job(job): return _look(job)
 
 
+def crossing(path, words):
+    """The words in which a published font also draws one letter or sign through another."""
+    f = Face(path); k = 1000 / f.upem; out = set()
+    for t in set(words):
+        ink = []
+        for g, _, x, y in f.shape(t)[0]:
+            m = skia.Matrix(); m.setScale(k, k); m.preTranslate(x, y); p = skia.Path(f.path(g)); p.transform(m); ink.append(simple(p))
+        for i, a in enumerate(ink):
+            for b in ink[i + 1:]:
+                if skia.Rect.Intersects(a.computeTightBounds(), b.computeTightBounds()):
+                    q = skia.Op(a, b, skia.kIntersect_PathOp)
+                    if q and not q.isEmpty() and q.computeTightBounds().width() * q.computeTightBounds().height() > 60 ** 2:      # a whole crossing, not the foot of a stem
+                        out.add(t)
+    return out
+
+
 def real_text(cfg, path, n, script=None):
     attached = getattr(__import__(f"script_{script}"), "ATTACHED", set()) if script else set()      # signs that run on from their letter's stem
     TT = TTFont(path); marks = {g for g, k in TT["GDEF"].table.GlyphClassDef.classDefs.items() if k == 3} if "GDEF" in TT and TT["GDEF"].table.GlyphClassDef else set()
@@ -505,12 +521,13 @@ def real_text(cfg, path, n, script=None):
     if cfg.get("hanging"):
         import importlib
         mod = importlib.import_module(f"script_{script}"); attached = getattr(mod, "ATTACHED", set()); under = {(w, o): getattr(mod, "height", lambda p: p.CAP)(bs.params(w, o)) * 0.80 for w in (200, 400, 800) for o in (5, 16)}
+    cross = crossing(cfg["trusted"][0], words) if cfg.get("as_published") else set()      # scripts whose deep letters run through what stands below them, in published fonts too
     slab = lambda top: skia.Path().addRect(skia.Rect.MakeLTRB(-9e3, -3e3, 9e3, top))
     def look(job):                                          # one weight and size, a quarter of the words
         (w, o), part = job; bad = collections.Counter(); ex = {}; f = Face(path, w, o)
         for t in words[part::4]:
             run, _ = f.shape(t); cl = [c for _, c, _, _ in run]
-            meets = cfg.get("touch") and re.search(cfg["touch"], t)
+            meets = cfg.get("touch") and re.search(cfg["touch"], t) or t in cross
             note = lambda k: k in ("letters touch", "mark touches letter", *cfg.get("joins", ())) and meets or (bad.update([k]), ex.setdefault(k, []).append((t, w, o)))
             if any(g == 0 for g, *_ in run):
                 note("missing glyph")
@@ -552,6 +569,8 @@ def real_text(cfg, path, n, script=None):
             bad.update(b)
             for k, v in e.items():
                 ex.setdefault(k, []).extend(v)
+    if cross:
+        print(f"  {len(cross)} words left out of the touching check: a published font also draws one part through another there")
     print(f"4 real text: {len(words)} words and letter-and-point pairs, 5 weights and sizes:", "PASS" if not bad else dict(bad))
     for k, v in ex.items():
         print(f"  {k}: " + "  ".join(f"{t} ({' '.join('%04X' % ord(c) for c in t)}) {w}/{o}" for t, w, o in v[:14]))

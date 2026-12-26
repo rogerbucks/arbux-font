@@ -72,7 +72,7 @@ MARKS_ = {
     0x711: ("top", "M .26 .44 C .14 .3 0 .25 -.12 .25 L -.24 .25 L -.2 .03 M -.06 .25 C .08 .25 .08 .08 .22 .03", "a small alaph above"),
     0x730: ("top", "M -.18 .02 L .22 .38 M .13 .3 L -.2 .36 L -.14 .06", "the vowel a: a small triangle on two legs, leaning, above"),
     0x731: ("bot", "M -.22 -.38 L .18 -.02 M -.13 -.3 L .2 -.36 L .14 -.06", "the vowel a: a small triangle on two legs, leaning, below"),
-    0x732: ("top", "M -.04 .04 L .04 .2 M -.04 -1.38 L .04 -1.22", "the vowel a: a short slanting stroke above and another below"),
+    0x732: ("top", "M -.04 .04 L .04 .2", "the vowel a: a short slanting stroke above and another below"),
     0x733: ("top", "M -.2 .02 C 0 .1 .16 .22 .15 .34 C .13 .47 -.12 .46 -.14 .3 C -.15 .19 -.07 .14 .02 .13", "the vowel aa: a small loop with a tail, above"),
     0x734: ("bot", "M .2 -.02 C 0 -.1 -.16 -.22 -.15 -.34 C -.13 -.47 .12 -.46 .14 -.3 C .15 -.19 .07 -.14 -.02 -.13", "the vowel aa: a small loop with a tail, below"),
     0x735: ("top", "M -.1 .24 L 0 .4 M 0 .03 L .1 .19", "the vowel aa: two short slanting strokes above, one over the other"),
@@ -100,6 +100,8 @@ MARKS_ = {
 }
 ABOUT = "Syriac letters stand on a bar that runs along the line and join their neighbours there, from right to left. Most are a little over half as tall as the tall ones, and some go far below the line. Vowel signs and dots stand above or below a letter."
 alphabet(globals(), FORMS, words=NOTES, bold=0.72, high=1.0, depth=0.35, marks=MARKS_, pairs=lambda a, b: False)
+MARKS = globals()["MARKS"]; MARKS["uni0732.low"] = (None, "bot", MARKS["uni073C"][2])      # the stroke below: set at the foot of each letter
+FEATURES = "feature ccmp {\n sub uni0732 by uni0732 uni0732.low;\n} ccmp;\n" + globals()["FEATURES"]
 LEANING = 140                                              # see varstroke.py
 METRICS = (1210, -610)
 _l = [chr(u) for u in FORMS]
