@@ -718,6 +718,7 @@ STROKES = {
     (68, 108): "𖠮𖡀𖡈𖢆𖢌𖢙𖢛𖢿𖣈𖤄𖤔𖤢𖤰𖥍𖥚𖥤𖥬𖥳𖦁𖦒𖦸𖧚𖧦𖧵𖧸𖧻𖨍𖨚𖨡𖨮",
     (68, 112): "𖠕𖠗𖠘𖠢𖠴𖠶𖠹𖡁𖡇𖡌𖡏𖡔𖡣𖡩𖡪𖡬𖡮𖡰𖡲𖡻𖡼𖡿𖢇𖢈𖢉𖢊𖢜𖢟𖢧𖣃𖣄𖣇𖣌𖣎𖣒𖣗𖣚𖣣𖣤𖣬𖣯𖣷𖣻𖤂𖤃𖤏𖤠𖤦𖤩𖤮𖤱𖤳𖤵𖤷𖤺𖤽𖤾𖥁𖥆𖥌𖥏𖥑𖥒𖥔𖥣𖥦𖥩𖥭𖥰𖥱𖥲𖥴𖥵𖥷𖥸𖥹𖥻𖦀𖦃𖦆𖦇𖦉𖦌𖦏𖦐𖦑𖦓𖦗𖦛𖦝𖦟𖦡𖦣𖦤𖦥𖦧𖦨𖦩𖦪𖦲𖦴𖦵𖦷𖦼𖧁𖧈𖧉𖧋𖧌𖧍𖧓𖧔𖧖𖧗𖧠𖧡𖧣𖧥𖧧𖧬𖧯𖧳𖧷𖧹𖧾𖨂𖨃𖨄𖨅𖨆𖨇𖨈𖨉𖨋𖨎𖨏𖨑𖨒𖨓𖨔𖨕𖨖𖨗𖨙𖨛𖨜𖨟𖨠𖨢𖨣𖨦𖨨𖨪𖨬𖨯𖨲𖨳𖨴𖨶𖨷𖨸",
 }
+LETTERS, TUCK = (globals()[n] for n in ("LETTERS", "TUCK"))      # made by alphabet()
 for (_a, _b), _signs in STROKES.items():
     for _c in _signs:
         _n = f"uni{ord(_c):04X}"; LETTERS[_n] = (ord(_c), _picture(LETTERS[_n][1], _a, _b))
