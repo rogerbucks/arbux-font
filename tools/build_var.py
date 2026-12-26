@@ -314,7 +314,7 @@ def add_avar(vf):
     vf["avar"] = av
 
 
-def add_stat(vf, italic):
+def add_stat(vf, italic, sizes=True):
     from fontTools.otlLib.builder import buildStatTable
     wn = [(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")]
     axes = [
@@ -325,6 +325,8 @@ def add_stat(vf, italic):
         dict(tag="ital", name="Italic", values=[dict(value=1, name="Italic")] if italic else
              [dict(value=0, name="Roman", flags=2, linkedValue=1)]),
     ]
+    if not sizes:                                           # a font with one drawing for every size
+        axes = [a for a in axes if a["tag"] != "opsz"]
     buildStatTable(vf, axes, elidedFallbackName=2)
 
 

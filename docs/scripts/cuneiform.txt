@@ -1,0 +1,1257 @@
+CUNEIFORM: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+Cuneiform signs are groups of wedges pressed into clay: upright, lying, slanting and hooked. Many signs hold another sign inside.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+12000 | 𒀀 | 62 | 89 | a: a tall upright wedge, then two short upright ones, one above the other
+U+12001 | 𒀁 | 105 | 89 | a times a: the sign a with a inside
+U+12002 | 𒀂 | 107 | 89 | a times bad: the sign a with bad inside
+U+12003 | 𒀃 | 123 | 89 | a times gan2 tenu: the sign a with gan2 tenu inside
+U+12004 | 𒀄 | 133 | 89 | a times ha: the sign a with ha inside
+U+12005 | 𒀅 | 116 | 89 | a times igi: the sign a with igi inside
+U+12006 | 𒀆 | 140 | 89 | a times lagar gunu: the sign a with lagar gunu inside
+U+12007 | 𒀇 | 167 | 89 | a times mush: the sign a with mush inside
+U+12008 | 𒀈 | 147 | 89 | a times sag: the sign a with sag inside
+U+12009 | 𒀉 | 129 | 93 | a2: a frame of wedges with a ladder of short ones at the left and six small hooks inside
+U+1200A | 𒀊 | 147 | 89 | ab: two lying wedges that open out to an upright one
+U+1200B | 𒀋 | 147 | 89 | ab times ash2: the sign ab with ash2 inside
+U+1200C | 𒀌 | 147 | 89 | ab times dun3 gunu: the sign ab with dun3 gunu inside
+U+1200D | 𒀍 | 155 | 89 | ab times gal: the sign ab with gal inside
+U+1200E | 𒀎 | 147 | 89 | ab times gan2 tenu: the sign ab with gan2 tenu inside
+U+1200F | 𒀏 | 147 | 89 | ab times ha: the sign ab with ha inside
+U+12010 | 𒀐 | 147 | 89 | ab times igi gunu: the sign ab with igi gunu inside
+U+12011 | 𒀑 | 147 | 89 | ab times imin: the sign ab with imin inside
+U+12012 | 𒀒 | 147 | 89 | ab times lagab: the sign ab with lagab inside
+U+12013 | 𒀓 | 147 | 89 | ab times shesh: the sign ab with shesh inside
+U+12014 | 𒀔 | 147 | 89 | ab times u plus u plus u: the sign ab with three nested hooks inside
+U+12015 | 𒀕 | 147 | 89 | ab gunu: the sign ab with four small slanting wedges inside
+U+12016 | 𒀖 | 150 | 109 | ab2: a big hook and two long slanting wedges that meet in a point
+U+12017 | 𒀗 | 177 | 110 | ab2 times balag: the pointed frame ab2 with balag inside
+U+12018 | 𒀘 | 149 | 109 | ab2 times gan2 tenu: the pointed frame ab2 with gan2 tenu inside
+U+12019 | 𒀙 | 140 | 116 | ab2 times me plus en: the pointed frame ab2 with me and en inside
+U+1201A | 𒀚 | 149 | 109 | ab2 times sha3: the pointed frame ab2 with sha3 inside
+U+1201B | 𒀛 | 149 | 109 | ab2 times tak4: the pointed frame ab2 with tak4 inside
+U+1201C | 𒀜 | 147 | 89 | ad: lying wedges with a cross between them before an upright one, two small upright ones at the lower left
+U+1201D | 𒀝 | 187 | 89 | ak: a backward hook, four rows of two lying wedges, an upright one and a lying one
+U+1201E | 𒀞 | 171 | 97 | ak times erin2: the sign ak with erin2 inside
+U+1201F | 𒀟 | 171 | 97 | ak times shita plus gish: the sign ak with shita and gish inside
+U+12020 | 𒀠 | 159 | 90 | al: crossed small wedges, two upright ones, a pointed frame and a tall upright one
+U+12021 | 𒀡 | 159 | 90 | al times al: the pointed frame al with al inside
+U+12022 | 𒀢 | 159 | 90 | al times dim2: the pointed frame al with dim2 inside
+U+12023 | 𒀣 | 159 | 90 | al times gish: the pointed frame al with gish inside
+U+12024 | 𒀤 | 159 | 90 | al times ha: the pointed frame al with ha inside
+U+12025 | 𒀥 | 159 | 90 | al times kad3: the pointed frame al with kad3 inside
+U+12026 | 𒀦 | 159 | 90 | al times ki: the pointed frame al with ki inside
+U+12027 | 𒀧 | 159 | 90 | al times she: the pointed frame al with she inside
+U+12028 | 𒀨 | 159 | 90 | al times ush: the pointed frame al with ush inside
+U+12029 | 𒀩 | 180 | 94 | alan: a long body of hooks and lying wedges with two upright wedges, four little hooks at the right end
+U+1202A | 𒀪 | 87 | 100 | aleph: four slanting wedges in a diamond with a lying wedge inside
+U+1202B | 𒀫 | 124 | 107 | amar: two hooks, two long lying wedges and two more hooks at their tails
+U+1202C | 𒀬 | 124 | 107 | amar times she: the sign amar with she inside
+U+1202D | 𒀭 | 100 | 89 | an: a star of four wedges crossing in the middle
+U+1202E | 𒀮 | 52 | 124 | an over an: two signs an, one above the other
+U+1202F | 𒀯 | 102 | 124 | an three times: three stars of wedges, two stacked and one beside them
+U+12030 | 𒀰 | 284 | 127 | an plus naga opposing an plus naga: a star and the sign naga, face to face with the same pair turned round
+U+12031 | 𒀱 | 100 | 235 | an plus naga squared: four arms round a crossing, each with small hooks and a star at its end
+U+12032 | 𒀲 | 168 | 104 | anshe: a diamond with a cross, two combs of short wedges, and long slanting wedges with two strokes across
+U+12033 | 𒀳 | 163 | 90 | apin: a backward hook, a comb of short lying wedges, two long ones and an upright one
+U+12034 | 𒀴 | 151 | 89 | arad: a lying wedge, a pointed frame with two upright wedges across it, a hook and an upright wedge
+U+12035 | 𒀵 | 151 | 89 | arad times kur: the sign arad with kur inside
+U+12036 | 𒀶 | 88 | 89 | arkab: two slanting wedges that open out to an upright one
+U+12037 | 𒀷 | 210 | 75 | asal2: nested angles, crossing wedges on an upright one, two lying wedges with small strokes, and a cross
+U+12038 | 𒀸 | 392 | 23 | ash: one lying wedge
+U+12039 | 𒀹 | 100 | 72 | ash zida tenu: one wedge that slants down to the right
+U+1203A | 𒀺 | 100 | 72 | ash kaba tenu: one wedge that slants up to the left, its head at the foot
+U+1203B | 𒀻 | 203 | 109 | ash over ash tug2 over tug2 tug2 over tug2 pap: two lying wedges, four small boxes with lines inside, and a cross
+U+1203C | 𒀼 | 115 | 78 | ash over ash over ash: three lying wedges, one above the other
+U+1203D | 𒀽 | 96 | 115 | ash over ash over ash crossing ash over ash over ash: three slanting wedges crossed by three others
+U+1203E | 𒀾 | 102 | 93 | ash2: four lying wedges crossed by an upright one
+U+1203F | 𒀿 | 142 | 94 | ashgab: a long lying wedge crossed by five upright ones, with a small upright wedge at the left and a slanting one at the right
+U+12040 | 𒁀 | 94 | 89 | ba: two wedges that open out to an upright one, and a short lying wedge across it
+U+12041 | 𒁁 | 195 | 59 | bad: a lying wedge and a hook
+U+12042 | 𒁂 | 93 | 143 | bag3: two rows of four slanting wedges, pointing up at the top and down at the foot
+U+12043 | 𒁃 | 241 | 133 | bahar2: a comb of lying wedges, crossing slanting ones, and a diamond with a ladder of short wedges inside
+U+12044 | 𒁄 | 175 | 89 | bal: two lying wedges, a hook, an upright wedge, a lying one and two small hooks
+U+12045 | 𒁅 | 92 | 136 | bal over bal: two signs bal, one above the other
+U+12046 | 𒁆 | 152 | 117 | balag: a large cross of slanting wedges with pairs of small hooks above and below, short wedges at both sides
+U+12047 | 𒁇 | 93 | 90 | bar: an upright wedge that stands on a lying one
+U+12048 | 𒁈 | 104 | 110 | bara2: a square with four short wedges across each side and a cross in the middle
+U+12049 | 𒁉 | 161 | 111 | bi: two long lying wedges that end in a point, two small upright wedges across the lower one and two in the point
+U+1204A | 𒁊 | 161 | 111 | bi times a: the sign bi with a inside
+U+1204B | 𒁋 | 161 | 111 | bi times gar: the sign bi with gar inside
+U+1204C | 𒁌 | 161 | 111 | bi times igi gunu: the sign bi with igi gunu inside
+U+1204D | 𒁍 | 201 | 81 | bu: two crossing wedges, a pointed pair and a long lying wedge
+U+1204E | 𒁎 | 221 | 106 | bu over bu ab: two signs bu, one above the other, before the sign ab
+U+1204F | 𒁏 | 295 | 106 | bu over bu un: two signs bu, one above the other, before the sign un
+U+12050 | 𒁐 | 98 | 122 | bu crossing bu: two signs bu that cross, with a large hook and an upright wedge
+U+12051 | 𒁑 | 122 | 112 | bulug: an upright wedge on a hook, with a slanting wedge, lying ones and a hook at the right
+U+12052 | 𒁒 | 63 | 143 | bulug over bulug: two signs bulug, one above the other
+U+12053 | 𒁓 | 101 | 101 | bur: six short lying wedges, an upright one, and two slanting ones that make a point
+U+12054 | 𒁔 | 178 | 83 | bur2: a lying wedge, a pointed frame with two upright ones, a long lying wedge and two small hooks
+U+12055 | 𒁕 | 135 | 90 | da: a comb of short lying wedges, a long one on top, a lying one with a hook, and an upright one
+U+12056 | 𒁖 | 115 | 101 | dag: four upright and four lying wedges like steps in a corner, closed by a point at the right
+U+12057 | 𒁗 | 234 | 109 | dag kisim5 times a plus mash: the wide fish-shaped frame dag kisim5 with a and mash inside
+U+12058 | 𒁘 | 234 | 109 | dag kisim5 times amar: the wide fish-shaped frame dag kisim5 with amar inside
+U+12059 | 𒁙 | 234 | 109 | dag kisim5 times balag: the wide fish-shaped frame dag kisim5 with balag inside
+U+1205A | 𒁚 | 234 | 109 | dag kisim5 times bi: the wide fish-shaped frame dag kisim5 with bi inside
+U+1205B | 𒁛 | 234 | 109 | dag kisim5 times ga: the wide fish-shaped frame dag kisim5 with ga inside
+U+1205C | 𒁜 | 237 | 109 | dag kisim5 times ga plus mash: the wide fish-shaped frame dag kisim5 with ga and mash inside
+U+1205D | 𒁝 | 237 | 109 | dag kisim5 times gi: the wide fish-shaped frame dag kisim5 with gi inside
+U+1205E | 𒁞 | 234 | 109 | dag kisim5 times gir2: the wide fish-shaped frame dag kisim5 with gir2 inside
+U+1205F | 𒁟 | 234 | 109 | dag kisim5 times gud: the wide fish-shaped frame dag kisim5 with gud inside
+U+12060 | 𒁠 | 234 | 109 | dag kisim5 times ha: the wide fish-shaped frame dag kisim5 with ha inside
+U+12061 | 𒁡 | 234 | 109 | dag kisim5 times ir: the wide fish-shaped frame dag kisim5 with ir inside
+U+12062 | 𒁢 | 234 | 109 | dag kisim5 times ir plus lu: the wide fish-shaped frame dag kisim5 with ir and lu inside
+U+12063 | 𒁣 | 234 | 109 | dag kisim5 times kak: the wide fish-shaped frame dag kisim5 with kak inside
+U+12064 | 𒁤 | 234 | 109 | dag kisim5 times la: the wide fish-shaped frame dag kisim5 with la inside
+U+12065 | 𒁥 | 234 | 109 | dag kisim5 times lu: the wide fish-shaped frame dag kisim5 with lu inside
+U+12066 | 𒁦 | 234 | 109 | dag kisim5 times lu plus mash2: the wide fish-shaped frame dag kisim5 with lu and mash2 inside
+U+12067 | 𒁧 | 234 | 109 | dag kisim5 times lum: the wide fish-shaped frame dag kisim5 with lum inside
+U+12068 | 𒁨 | 234 | 109 | dag kisim5 times ne: the wide fish-shaped frame dag kisim5 with ne inside
+U+12069 | 𒁩 | 234 | 109 | dag kisim5 times pap plus pap: the wide fish-shaped frame dag kisim5 with pap and pap inside
+U+1206A | 𒁪 | 234 | 109 | dag kisim5 times si: the wide fish-shaped frame dag kisim5 with si inside
+U+1206B | 𒁫 | 234 | 109 | dag kisim5 times tak4: the wide fish-shaped frame dag kisim5 with tak4 inside
+U+1206C | 𒁬 | 234 | 109 | dag kisim5 times u2 plus gir2: the wide fish-shaped frame dag kisim5 with u2 and gir2 inside
+U+1206D | 𒁭 | 234 | 109 | dag kisim5 times ush: the wide fish-shaped frame dag kisim5 with ush inside
+U+1206E | 𒁮 | 144 | 114 | dam: a pointed frame with a lying wedge inside, two upright wedges, lying ones and a hook
+U+1206F | 𒁯 | 116 | 98 | dar: two upright wedges with six lying ones between them and a slanting one across
+U+12070 | 𒁰 | 151 | 122 | dara3: two hooks crossed by eight slanting wedges, a comb of short ones and a long point
+U+12071 | 𒁱 | 100 | 109 | dara4: two upright wedges with eight lying ones between them and two slanting ones that cross
+U+12072 | 𒁲 | 102 | 112 | di: a diamond of four wedges with two lying wedges inside
+U+12073 | 𒁳 | 98 | 83 | dib: a square of four wedges, inside it an upright wedge across two lying ones
+U+12074 | 𒁴 | 170 | 101 | dim: a lying wedge, two upright ones, a large cross of slanting ones and a point
+U+12075 | 𒁵 | 170 | 101 | dim times she: the sign dim with she inside
+U+12076 | 𒁶 | 141 | 90 | dim2: a frame of long wedges with a zigzag of short ones at the lower left
+U+12077 | 𒁷 | 82 | 134 | din: two hooks and two long slanting wedges that meet in a point
+U+12078 | 𒁸 | 230 | 106 | din kaskal u gunu dish: the signs din and kaskal, a large hook with four lying wedges, and an upright wedge
+U+12079 | 𒁹 | 25 | 89 | dish: one upright wedge
+U+1207A | 𒁺 | 143 | 89 | du: a lying wedge with a hook over two lying ones, before an upright wedge
+U+1207B | 𒁻 | 77 | 167 | du over du: two signs du, one above the other
+U+1207C | 𒁼 | 143 | 89 | du gunu: the sign du with four small lying wedges at the right
+U+1207D | 𒁽 | 113 | 113 | du sheshig: the sign du with two small hooks above and two below
+U+1207E | 𒁾 | 152 | 107 | dub: a long box of wedges with five upright ones inside, and lying ones crossed by two small ones at the left
+U+1207F | 𒁿 | 152 | 107 | dub times esh2: the sign dub with esh2 inside
+U+12080 | 𒂀 | 173 | 128 | dub2: lying wedges with two hooks, a large point, and a comb of six lying wedges on two upright ones
+U+12081 | 𒂁 | 131 | 128 | dug: a lying wedge crossed by four small ones, an upright wedge, and a large point with upright ones inside
+U+12082 | 𒂂 | 246 | 92 | dugud: a large hook, four rows of two lying wedges and one more lying wedge
+U+12083 | 𒂃 | 128 | 111 | duh: two lying wedges, each with a row of four nested hooks
+U+12084 | 𒂄 | 116 | 92 | dun: a zigzag of slanting wedges, then two lying wedges, the upper crossed by four small ones, and an upright one
+U+12085 | 𒂅 | 145 | 93 | dun3: a long lying wedge on top, two upright ones on a lying one, a third lying one and an upright one
+U+12086 | 𒂆 | 145 | 93 | dun3 gunu: the sign dun3 with four small upright wedges
+U+12087 | 𒂇 | 160 | 93 | dun3 gunu gunu: the sign dun3 with four small upright wedges and four lying ones at the left
+U+12088 | 𒂈 | 128 | 117 | dun4: a frame of long wedges with four upright ones across it, short lying ones at the left and small hooks above and below
+U+12089 | 𒂉 | 98 | 83 | dur2: a square of four wedges with a lying one inside
+U+1208A | 𒂊 | 85 | 102 | e: four lying wedges crossed by an upright one, closed at the right by a point of two slanting ones
+U+1208B | 𒂋 | 85 | 102 | e times pap: the sign e with pap inside
+U+1208C | 𒂌 | 95 | 153 | e over e nun over nun: two signs e beside two signs nun, each pair one above the other
+U+1208D | 𒂍 | 119 | 92 | e2: four upright and four lying wedges like steps in a corner, and an upright one at the right
+U+1208E | 𒂎 | 106 | 103 | e2 times a plus ha plus da: the stepped sign e2 with a, ha and da inside
+U+1208F | 𒂏 | 106 | 103 | e2 times gar: the stepped sign e2 with gar inside
+U+12090 | 𒂐 | 113 | 103 | e2 times mi: the stepped sign e2 with mi inside
+U+12091 | 𒂑 | 105 | 104 | e2 times sal: the stepped sign e2 with sal inside
+U+12092 | 𒂒 | 106 | 103 | e2 times she: the stepped sign e2 with she inside
+U+12093 | 𒂓 | 106 | 103 | e2 times u: the stepped sign e2 with u inside
+U+12094 | 𒂔 | 184 | 101 | edin: steps of small wedges, two upright ones, a large cross, and a point with a ladder inside
+U+12095 | 𒂕 | 201 | 101 | egir: lying wedges with hooks, the lower one crossed by four small ones, then a long frame with slanting wedges and a comb
+U+12096 | 𒂖 | 128 | 113 | el: a pointed frame with a lying wedge inside, two lying wedges, one crossed by an upright one, and an upright one
+U+12097 | 𒂗 | 104 | 94 | en: a lying wedge with a small upright one below, two upright ones with short lying ones between them, and two hooks at the foot
+U+12098 | 𒂘 | 105 | 94 | en times gan2: the sign en with gan2 inside
+U+12099 | 𒂙 | 113 | 94 | en times gan2 tenu: the sign en with gan2 tenu inside
+U+1209A | 𒂚 | 104 | 94 | en times me: the sign en with me inside
+U+1209B | 𒂛 | 92 | 126 | en crossing en: two slanting signs en that cross
+U+1209C | 𒂜 | 212 | 94 | en opposing en: two signs en face to face, the second turned upside down
+U+1209D | 𒂝 | 123 | 163 | en squared: four signs en that turn round a middle
+U+1209E | 𒂞 | 171 | 113 | eren: a grid of lying wedges on two upright ones, a lying wedge crossed by four upright ones, all on a long lying one
+U+1209F | 𒂟 | 60 | 83 | erin2: four short slanting wedges in a zigzag
+U+120A0 | 𒂠 | 89 | 100 | esh2: a frame of long wedges with five short lying ones inside
+U+120A1 | 𒂡 | 138 | 108 | ezen: a tall frame in the middle with a smaller open frame at each side
+U+120A2 | 𒂢 | 138 | 108 | ezen times a: the tall frame ezen with a inside
+U+120A3 | 𒂣 | 138 | 108 | ezen times a plus lal: the tall frame ezen with a and lal inside
+U+120A4 | 𒂤 | 138 | 108 | ezen times a plus lal times lal: the tall frame ezen with a and lal and lal inside
+U+120A5 | 𒂥 | 138 | 108 | ezen times an: the tall frame ezen with an inside
+U+120A6 | 𒂦 | 138 | 108 | ezen times bad: the tall frame ezen with bad inside
+U+120A7 | 𒂧 | 138 | 108 | ezen times dun3 gunu: the tall frame ezen with dun3 gunu inside
+U+120A8 | 𒂨 | 138 | 108 | ezen times dun3 gunu gunu: the tall frame ezen with dun3 gunu gunu inside
+U+120A9 | 𒂩 | 138 | 108 | ezen times ha: the tall frame ezen with ha inside
+U+120AA | 𒂪 | 138 | 108 | ezen times ha gunu: the tall frame ezen with ha gunu inside
+U+120AB | 𒂫 | 138 | 108 | ezen times igi gunu: the tall frame ezen with igi gunu inside
+U+120AC | 𒂬 | 138 | 108 | ezen times kaskal: the tall frame ezen with kaskal inside
+U+120AD | 𒂭 | 111 | 117 | ezen times kaskal squared: four small frames ezen in a cross, each with crossed lines inside
+U+120AE | 𒂮 | 138 | 108 | ezen times ku3: the tall frame ezen with ku3 inside
+U+120AF | 𒂯 | 138 | 108 | ezen times la: the tall frame ezen with la inside
+U+120B0 | 𒂰 | 138 | 108 | ezen times lal times lal: the tall frame ezen with lal and lal inside
+U+120B1 | 𒂱 | 138 | 108 | ezen times li: the tall frame ezen with li inside
+U+120B2 | 𒂲 | 138 | 108 | ezen times lu: the tall frame ezen with lu inside
+U+120B3 | 𒂳 | 138 | 108 | ezen times u2: the tall frame ezen with u2 inside
+U+120B4 | 𒂴 | 138 | 108 | ezen times ud: the tall frame ezen with ud inside
+U+120B5 | 𒂵 | 152 | 108 | ga: six lying wedges between two upright ones, and a point with three upright wedges inside
+U+120B6 | 𒂶 | 152 | 108 | ga gunu: the sign ga with four small upright wedges across its lines
+U+120B7 | 𒂷 | 116 | 114 | ga2: a large open box: two long lying wedges and an upright one, the lower crossed by two small ones
+U+120B8 | 𒂸 | 116 | 114 | ga2 times a plus da plus ha: the open box ga2 with a, da and ha inside
+U+120B9 | 𒂹 | 116 | 114 | ga2 times a plus ha: the open box ga2 with a and ha inside
+U+120BA | 𒂺 | 116 | 114 | ga2 times a plus igi: the open box ga2 with a and igi inside
+U+120BB | 𒂻 | 116 | 114 | ga2 times ab2 tenu plus tab: the open box ga2 with ab2 tenu and tab inside
+U+120BC | 𒂼 | 116 | 114 | ga2 times an: the open box ga2 with an inside
+U+120BD | 𒂽 | 116 | 114 | ga2 times ash: the open box ga2 with ash inside
+U+120BE | 𒂾 | 121 | 114 | ga2 times ash2 plus gal: the open box ga2 with ash2 and gal inside
+U+120BF | 𒂿 | 116 | 114 | ga2 times bad: the open box ga2 with bad inside
+U+120C0 | 𒃀 | 116 | 114 | ga2 times bar plus ra: the open box ga2 with bar and ra inside
+U+120C1 | 𒃁 | 116 | 114 | ga2 times bur: the open box ga2 with bur inside
+U+120C2 | 𒃂 | 116 | 114 | ga2 times bur plus ra: the open box ga2 with bur and ra inside
+U+120C3 | 𒃃 | 116 | 114 | ga2 times da: the open box ga2 with da inside
+U+120C4 | 𒃄 | 116 | 114 | ga2 times di: the open box ga2 with di inside
+U+120C5 | 𒃅 | 116 | 114 | ga2 times dim times she: the open box ga2 with dim and she inside
+U+120C6 | 𒃆 | 116 | 114 | ga2 times dub: the open box ga2 with dub inside
+U+120C7 | 𒃇 | 116 | 114 | ga2 times el: the open box ga2 with el inside
+U+120C8 | 𒃈 | 116 | 114 | ga2 times el plus la: the open box ga2 with el and la inside
+U+120C9 | 𒃉 | 116 | 114 | ga2 times en: the open box ga2 with en inside
+U+120CA | 𒃊 | 127 | 114 | ga2 times en times gan2 tenu: the open box ga2 with en and gan2 tenu inside
+U+120CB | 𒃋 | 116 | 114 | ga2 times gan2 tenu: the open box ga2 with gan2 tenu inside
+U+120CC | 𒃌 | 116 | 114 | ga2 times gar: the open box ga2 with gar inside
+U+120CD | 𒃍 | 116 | 114 | ga2 times gi: the open box ga2 with gi inside
+U+120CE | 𒃎 | 116 | 114 | ga2 times gi4: the open box ga2 with gi4 inside
+U+120CF | 𒃏 | 116 | 114 | ga2 times gi4 plus a: the open box ga2 with gi4 and a inside
+U+120D0 | 𒃐 | 116 | 114 | ga2 times gir2 plus su: the open box ga2 with gir2 and su inside
+U+120D1 | 𒃑 | 116 | 114 | ga2 times ha plus lu plus esh2: the open box ga2 with ha, lu and esh2 inside
+U+120D2 | 𒃒 | 116 | 114 | ga2 times hal: the open box ga2 with hal inside
+U+120D3 | 𒃓 | 116 | 114 | ga2 times hal plus la: the open box ga2 with hal and la inside
+U+120D4 | 𒃔 | 116 | 114 | ga2 times hi plus li: the open box ga2 with hi and li inside
+U+120D5 | 𒃕 | 116 | 114 | ga2 times hub2: the open box ga2 with hub2 inside
+U+120D6 | 𒃖 | 116 | 114 | ga2 times igi gunu: the open box ga2 with igi gunu inside
+U+120D7 | 𒃗 | 119 | 114 | ga2 times ish plus hu plus ash: the open box ga2 with ish, hu and ash inside
+U+120D8 | 𒃘 | 116 | 114 | ga2 times kak: the open box ga2 with kak inside
+U+120D9 | 𒃙 | 116 | 114 | ga2 times kaskal: the open box ga2 with kaskal inside
+U+120DA | 𒃚 | 116 | 114 | ga2 times kid: the open box ga2 with kid inside
+U+120DB | 𒃛 | 116 | 114 | ga2 times kid plus lal: the open box ga2 with kid and lal inside
+U+120DC | 𒃜 | 116 | 114 | ga2 times ku3 plus an: the open box ga2 with ku3 and an inside
+U+120DD | 𒃝 | 116 | 114 | ga2 times la: the open box ga2 with la inside
+U+120DE | 𒃞 | 116 | 114 | ga2 times me plus en: the open box ga2 with me and en inside
+U+120DF | 𒃟 | 116 | 114 | ga2 times mi: the open box ga2 with mi inside
+U+120E0 | 𒃠 | 116 | 114 | ga2 times nun: the open box ga2 with nun inside
+U+120E1 | 𒃡 | 116 | 114 | ga2 times nun over nun: the open box ga2 with nun over nun inside
+U+120E2 | 𒃢 | 116 | 114 | ga2 times pa: the open box ga2 with pa inside
+U+120E3 | 𒃣 | 116 | 114 | ga2 times sal: the open box ga2 with sal inside
+U+120E4 | 𒃤 | 116 | 114 | ga2 times sar: the open box ga2 with sar inside
+U+120E5 | 𒃥 | 116 | 114 | ga2 times she: the open box ga2 with she inside
+U+120E6 | 𒃦 | 125 | 114 | ga2 times she plus tur: the box sign ga2 with she and tur inside
+U+120E7 | 𒃧 | 116 | 114 | ga2 times shid: the box sign ga2 with shid inside
+U+120E8 | 𒃨 | 116 | 114 | ga2 times sum: the box sign ga2 with sum inside
+U+120E9 | 𒃩 | 116 | 114 | ga2 times tak4: the box sign ga2 with tak4 inside
+U+120EA | 𒃪 | 116 | 114 | ga2 times u: the box sign ga2 with u inside
+U+120EB | 𒃫 | 116 | 114 | ga2 times ud: the box sign ga2 with ud inside
+U+120EC | 𒃬 | 116 | 114 | ga2 times ud plus du: the box sign ga2 with ud and du inside
+U+120ED | 𒃭 | 66 | 132 | ga2 over ga2: two signs ga2 one above the other
+U+120EE | 𒃮 | 128 | 111 | gaba: two lying wedges, each with a row of four nested hooks
+U+120EF | 𒃯 | 79 | 174 | gaba crossing gaba: two signs gaba that cross each other
+U+120F0 | 𒃰 | 96 | 89 | gad: two wedges that open out and cross an upright one
+U+120F1 | 𒃱 | 89 | 124 | gad over gad gar over gar: two signs gad one above the other, then two signs gar one above the other
+U+120F2 | 𒃲 | 129 | 110 | gal: four lying wedges, a tall upright one and one more lying wedge
+U+120F3 | 𒃳 | 153 | 124 | gal gad over gad gar over gar: the sign gal, then two signs gad one above the other, then two signs gar one above the other
+U+120F4 | 𒃴 | 184 | 109 | galam: two lying wedges, an upright one, a long point and a hook
+U+120F5 | 𒃵 | 101 | 79 | gam: two slanting wedges in a row, going down to the right
+U+120F6 | 𒃶 | 140 | 142 | gan: lying wedges and two upright ones, a very large cross, and smaller crosses with small upright wedges at its ends
+U+120F7 | 𒃷 | 119 | 97 | gan2: two lying wedges before an upright one, the lower crossed by five small ones
+U+120F8 | 𒃸 | 93 | 116 | gan2 tenu: the sign gan2 turned to a slant
+U+120F9 | 𒃹 | 63 | 124 | gan2 over gan2: two signs gan2 one above the other
+U+120FA | 𒃺 | 104 | 176 | gan2 crossing gan2: two signs gan2 that cross each other
+U+120FB | 𒃻 | 90 | 89 | gar: a tall, a middle and a short upright wedge, joined by a slanting one from the right
+U+120FC | 𒃼 | 123 | 134 | gar3: four lying wedges, a large hook and a large point
+U+120FD | 𒃽 | 48 | 126 | gashan: a large hook with three slanting wedges on each arm
+U+120FE | 𒃾 | 129 | 134 | geshtin: two lying wedges with hooks, the lower crossed by two small ones, and a large point
+U+120FF | 𒃿 | 129 | 134 | geshtin times kur: the sign geshtin with kur inside
+U+12100 | 𒄀 | 149 | 94 | gi: a long lying wedge crossed by two upright ones, with four slanting ones above its tail and two below
+U+12101 | 𒄁 | 171 | 94 | gi times e: the sign gi with e inside
+U+12102 | 𒄂 | 149 | 94 | gi times u: the sign gi with u inside
+U+12103 | 𒄃 | 100 | 138 | gi crossing gi: two signs gi that cross each other
+U+12104 | 𒄄 | 195 | 94 | gi4: four short lying wedges, then a long one crossed by two upright ones, with slanting ones above and below its tail
+U+12105 | 𒄅 | 102 | 144 | gi4 over gi4: two signs gi4 one above the other
+U+12106 | 𒄆 | 96 | 143 | gi4 crossing gi4: two signs gi4 that cross each other
+U+12107 | 𒄇 | 158 | 120 | gidim: a slanting wedge with upright ones on it, and four lying wedges crossed by small ones before an upright one
+U+12108 | 𒄈 | 130 | 125 | gir2: a long lying wedge crossed by two slanting ones, a small upright one and a large point
+U+12109 | 𒄉 | 130 | 125 | gir2 gunu: the sign gir2 with extra small wedges
+U+1210A | 𒄊 | 165 | 129 | gir3: an open frame with a lying wedge inside, two upright ones with a comb between them, and a long point
+U+1210B | 𒄋 | 165 | 129 | gir3 times a plus igi: the donkey head sign gir3 with a and igi inside
+U+1210C | 𒄌 | 165 | 129 | gir3 times gan2 tenu: the donkey head sign gir3 with slanted gan2 inside
+U+1210D | 𒄍 | 165 | 129 | gir3 times igi: the donkey head sign gir3 with igi inside
+U+1210E | 𒄎 | 168 | 129 | gir3 times lu plus igi: the donkey head sign gir3 with lu and igi inside
+U+1210F | 𒄏 | 165 | 129 | gir3 times pa: the donkey head sign gir3 with pa inside
+U+12110 | 𒄐 | 171 | 120 | gisal: two lying wedges and an upright one, a large point, and two lying wedges and an upright one again
+U+12111 | 𒄑 | 76 | 89 | gish: two lying wedges before an upright one
+U+12112 | 𒄒 | 106 | 124 | gish crossing gish: two signs gish that cross each other
+U+12113 | 𒄓 | 76 | 89 | gish times bad: the sign gish with bad inside
+U+12114 | 𒄔 | 76 | 89 | gish times tak4: the sign gish with tak4 inside
+U+12115 | 𒄕 | 108 | 95 | gish tenu: three slanting wedges, the sign gish turned on its side
+U+12116 | 𒄖 | 162 | 105 | gu: a long point with two upright wedges inside, a lying wedge and two small hooks
+U+12117 | 𒄗 | 86 | 145 | gu crossing gu: two signs gu that cross each other
+U+12118 | 𒄘 | 147 | 106 | gu2: lying wedges, small upright ones, and a diamond with an upright wedge inside
+U+12119 | 𒄙 | 148 | 107 | gu2 times kak: the sign gu2 with kak inside
+U+1211A | 𒄚 | 148 | 107 | gu2 times kak times igi gunu: the sign gu2 with kak holding igi gunu inside
+U+1211B | 𒄛 | 148 | 107 | gu2 times nun: the sign gu2 with nun inside
+U+1211C | 𒄜 | 141 | 111 | gu2 times sal plus tug2: the sign gu2 with sal and tug2 inside
+U+1211D | 𒄝 | 156 | 100 | gu2 gunu: the sign gu2 with extra small wedges
+U+1211E | 𒄞 | 133 | 100 | gud: two lying wedges, an upright one and a point
+U+1211F | 𒄟 | 133 | 100 | gud times a plus kur: the sign gud with a and kur inside
+U+12120 | 𒄠 | 130 | 120 | gud times kur: the sign gud with kur inside
+U+12121 | 𒄡 | 262 | 111 | gud over gud lugal: two signs gud one above the other, then the sign lugal
+U+12122 | 𒄢 | 191 | 92 | gul: a large hook, two lying wedges with an upright one, and a box with a hook inside
+U+12123 | 𒄣 | 124 | 122 | gum: two short lying wedges with small hooks, then two long ones with large hooks
+U+12124 | 𒄤 | 124 | 122 | gum times she: the sign gum with she inside
+U+12125 | 𒄥 | 130 | 89 | gur: two long lying wedges crossed by two tall upright ones
+U+12126 | 𒄦 | 324 | 95 | gur7: steps of upright and lying wedges, a cross and a point with a small ladder, then a lying wedge crossed by four upright ones and a hook
+U+12127 | 𒄧 | 118 | 113 | gurun: two lying wedges, two upright ones, two hooks at the foot and two at the right
+U+12128 | 𒄨 | 139 | 89 | gurush: two long lying wedges crossed by an upright one, closed by an upright one at each side
+U+12129 | 𒄩 | 97 | 89 | ha: two columns of two upright wedges, each with a hook at its right
+U+1212A | 𒄪 | 99 | 104 | ha tenu: the sign ha turned to a slant
+U+1212B | 𒄫 | 132 | 89 | ha gunu: the sign ha with extra small wedges
+U+1212C | 𒄬 | 157 | 57 | hal: a long lying wedge crossed by two slanting ones
+U+1212D | 𒄭 | 88 | 100 | hi: a diamond of four wedges
+U+1212E | 𒄮 | 88 | 100 | hi times ash: the diamond sign hi with ash inside
+U+1212F | 𒄯 | 88 | 100 | hi times ash2: the diamond sign hi with ash2 inside
+U+12130 | 𒄰 | 88 | 100 | hi times bad: the diamond sign hi with bad inside
+U+12131 | 𒄱 | 88 | 100 | hi times dish: the diamond sign hi with dish inside
+U+12132 | 𒄲 | 88 | 100 | hi times gad: the diamond sign hi with gad inside
+U+12133 | 𒄳 | 88 | 100 | hi times kin: the diamond sign hi with kin inside
+U+12134 | 𒄴 | 88 | 100 | hi times nun: the diamond sign hi with nun inside
+U+12135 | 𒄵 | 88 | 100 | hi times she: the diamond sign hi with she inside
+U+12136 | 𒄶 | 88 | 100 | hi times u: the diamond sign hi with u inside
+U+12137 | 𒄷 | 116 | 96 | hu: a lying wedge across two upright ones, with a hook below between them
+U+12138 | 𒄸 | 148 | 96 | hub2: two uprights, two slanting wedges meeting in a hook, and a tall upright
+U+12139 | 𒄹 | 148 | 96 | hub2 times an: the sign hub2 with an inside
+U+1213A | 𒄺 | 148 | 96 | hub2 times hal: the sign hub2 with hal inside
+U+1213B | 𒄻 | 144 | 98 | hub2 times kaskal: the sign hub2 with kaskal inside
+U+1213C | 𒄼 | 144 | 98 | hub2 times lish: the sign hub2 with lish inside
+U+1213D | 𒄽 | 135 | 105 | hub2 times ud: the sign hub2 with ud inside
+U+1213E | 𒄾 | 114 | 113 | hul2: two uprights joined by four rows of lying wedges, a hook at the foot
+U+1213F | 𒄿 | 131 | 86 | i: three lying wedges, then two more set between them
+U+12140 | 𒅀 | 176 | 89 | i a: the five lying wedges of i beside one tall and two short uprights
+U+12141 | 𒅁 | 118 | 103 | ib: a box of long wedges with four short uprights across a lying one
+U+12142 | 𒅂 | 390 | 32 | idim: two lying wedges pointing opposite ways, one above the other
+U+12143 | 𒅃 | 257 | 101 | idim over idim bur: two signs idim one above the other, then the sign bur
+U+12144 | 𒅄 | 102 | 170 | idim over idim squared: four signs idim in pairs set around a middle point
+U+12145 | 𒅅 | 126 | 148 | ig: a door of three uprights and five lying wedges on a long base, with a hook above it and one below
+U+12146 | 𒅆 | 112 | 89 | igi: the eye, a hook, an upright and a lying wedge
+U+12147 | 𒅇 | 187 | 91 | igi dib: the eye beside a box with a small upright crossing two lying wedges
+U+12148 | 𒅈 | 229 | 99 | igi ri: the eye, then a long lying wedge across three uprights, with a hook
+U+12149 | 𒅉 | 153 | 150 | igi over igi shir over shir ud over ud: two signs igi one above the other, then two signs shir one above the other, then two signs ud one above the other
+U+1214A | 𒅊 | 130 | 89 | igi gunu: the eye sign igi with extra lying wedges
+U+1214B | 𒅋 | 222 | 135 | il: two hooked rows with short uprights, then two long wedges meeting, with small hooks on them
+U+1214C | 𒅌 | 222 | 135 | il times gan2 tenu: the sign il with slanted gan2 inside
+U+1214D | 𒅍 | 231 | 90 | il2: a comb of lying wedges, a pointed shape with short uprights, then three tall uprights
+U+1214E | 𒅎 | 150 | 117 | im: a diamond of wedges with a long tail wedge, one upright inside and two at the lower left
+U+1214F | 𒅏 | 150 | 117 | im times tak4: the sign im with tak4 inside
+U+12150 | 𒅐 | 104 | 130 | im crossing im: two signs im that cross each other
+U+12151 | 𒅑 | 223 | 134 | im opposing im: two signs im face to face
+U+12152 | 𒅒 | 97 | 181 | im squared: four signs im set around a middle point
+U+12153 | 𒅓 | 103 | 113 | imin: seven upright wedges, four above three
+U+12154 | 𒅔 | 178 | 85 | in: nine small hooks, then two long wedges meeting at the right over two uprights
+U+12155 | 𒅕 | 117 | 85 | ir: two long wedges meeting at the right, with three short uprights
+U+12156 | 𒅖 | 110 | 89 | ish: four lying wedges against a tall upright, with a hook and a short upright on them
+U+12157 | 𒅗 | 193 | 89 | ka: the head sign, with four short slanting wedges at the mouth
+U+12158 | 𒅘 | 193 | 89 | ka times a: the head sign ka with a inside
+U+12159 | 𒅙 | 193 | 89 | ka times ad: the head sign ka with ad inside
+U+1215A | 𒅚 | 193 | 89 | ka times ad plus ku3: the head sign ka with ad and ku3 inside
+U+1215B | 𒅛 | 193 | 89 | ka times ash2: the head sign ka with ash2 inside
+U+1215C | 𒅜 | 193 | 89 | ka times bad: the head sign ka with bad inside
+U+1215D | 𒅝 | 193 | 89 | ka times balag: the head sign ka with balag inside
+U+1215E | 𒅞 | 193 | 89 | ka times bar: the head sign ka with bar inside
+U+1215F | 𒅟 | 193 | 89 | ka times bi: the head sign ka with bi inside
+U+12160 | 𒅠 | 193 | 89 | ka times erin2: the head sign ka with erin2 inside
+U+12161 | 𒅡 | 193 | 89 | ka times esh2: the head sign ka with esh2 inside
+U+12162 | 𒅢 | 193 | 89 | ka times ga: the head sign ka with ga inside
+U+12163 | 𒅣 | 197 | 89 | ka times gal: the head sign ka with gal inside
+U+12164 | 𒅤 | 185 | 93 | ka times gan2 tenu: the head sign ka with slanted gan2 inside
+U+12165 | 𒅥 | 193 | 89 | ka times gar: the head sign ka with gar inside
+U+12166 | 𒅦 | 198 | 89 | ka times gar plus sha3 plus a: the head sign ka with gar and sha3 and a inside
+U+12167 | 𒅧 | 193 | 89 | ka times gi: the head sign ka with gi inside
+U+12168 | 𒅨 | 193 | 89 | ka times gir2: the head sign ka with gir2 inside
+U+12169 | 𒅩 | 193 | 89 | ka times gish plus sar: the head sign ka with gish and sar inside
+U+1216A | 𒅪 | 193 | 89 | ka times gish crossing gish: the head sign ka with two crossed gish inside
+U+1216B | 𒅫 | 193 | 89 | ka times gu: the head sign ka with gu inside
+U+1216C | 𒅬 | 239 | 89 | ka times gur7: the head sign ka with gur7 inside
+U+1216D | 𒅭 | 193 | 89 | ka times igi: the head sign ka with igi inside
+U+1216E | 𒅮 | 193 | 89 | ka times im: the head sign ka with im inside
+U+1216F | 𒅯 | 193 | 89 | ka times kak: the head sign ka with kak inside
+U+12170 | 𒅰 | 193 | 89 | ka times ki: the head sign ka with ki inside
+U+12171 | 𒅱 | 193 | 89 | ka times kid: the head sign ka with kid inside
+U+12172 | 𒅲 | 196 | 89 | ka times li: the head sign ka with li inside
+U+12173 | 𒅳 | 193 | 89 | ka times lu: the head sign ka with lu inside
+U+12174 | 𒅴 | 193 | 89 | ka times me: the head sign ka with me inside
+U+12175 | 𒅵 | 193 | 89 | ka times me plus du: the head sign ka with me and du inside
+U+12176 | 𒅶 | 193 | 89 | ka times me plus gi: the head sign ka with me and gi inside
+U+12177 | 𒅷 | 193 | 89 | ka times me plus te: the head sign ka with me and te inside
+U+12178 | 𒅸 | 193 | 89 | ka times mi: the head sign ka with mi inside
+U+12179 | 𒅹 | 193 | 89 | ka times mi plus nunuz: the head sign ka with mi and nunuz inside
+U+1217A | 𒅺 | 193 | 89 | ka times ne: the head sign ka with ne inside
+U+1217B | 𒅻 | 193 | 89 | ka times nun: the head sign ka with nun inside
+U+1217C | 𒅼 | 193 | 89 | ka times pi: the head sign ka with pi inside
+U+1217D | 𒅽 | 191 | 90 | ka times ru: the head sign ka with ru inside
+U+1217E | 𒅾 | 193 | 89 | ka times sa: the head sign ka with sa inside
+U+1217F | 𒅿 | 193 | 89 | ka times sar: the head sign ka with sar inside
+U+12180 | 𒆀 | 193 | 89 | ka times sha: the head sign ka with sha inside
+U+12181 | 𒆁 | 193 | 89 | ka times she: the head sign ka with she inside
+U+12182 | 𒆂 | 193 | 89 | ka times shid: the head sign ka with shid inside
+U+12183 | 𒆃 | 193 | 89 | ka times shu: the head sign ka with shu inside
+U+12184 | 𒆄 | 193 | 89 | ka times sig: the head sign ka with sig inside
+U+12185 | 𒆅 | 193 | 89 | ka times suhur: the head sign ka with suhur inside
+U+12186 | 𒆆 | 193 | 89 | ka times tar: the head sign ka with tar inside
+U+12187 | 𒆇 | 193 | 89 | ka times u: the head sign ka with u inside
+U+12188 | 𒆈 | 193 | 89 | ka times u2: the head sign ka with u2 inside
+U+12189 | 𒆉 | 193 | 89 | ka times ud: the head sign ka with ud inside
+U+1218A | 𒆊 | 193 | 89 | ka times umum times pa: the head sign ka with umum holding pa inside
+U+1218B | 𒆋 | 193 | 89 | ka times ush: the head sign ka with ush inside
+U+1218C | 𒆌 | 193 | 89 | ka times zi: the head sign ka with zi inside
+U+1218D | 𒆍 | 123 | 96 | ka2: a gate of nested uprights and lying wedges, small hooks above and below
+U+1218E | 𒆎 | 95 | 107 | ka2 crossing ka2: two signs ka2 that cross each other
+U+1218F | 𒆏 | 153 | 92 | kab: a comb of lying wedges on an upright, then a hooked wedge and a tall upright on a base
+U+12190 | 𒆐 | 54 | 116 | kad2: a slanting and a lying wedge against an upright, a hook at the foot
+U+12191 | 𒆑 | 93 | 116 | kad3: a slanting and a lying wedge against three uprights, each with a hook at the foot
+U+12192 | 𒆒 | 196 | 97 | kad4: a comb of lying wedges, then two crossing slanting wedges with an upright and a lying one
+U+12193 | 𒆓 | 183 | 106 | kad5: the crossing wedges of kad4 with five small slanting ones and hooks along one arm
+U+12194 | 𒆔 | 98 | 134 | kad5 over kad5: two signs kad5 one above the other
+U+12195 | 𒆕 | 129 | 99 | kak: a peg, two long wedges meeting at the right and an upright
+U+12196 | 𒆖 | 129 | 99 | kak times igi gunu: the sign kak with igi gunu inside
+U+12197 | 𒆗 | 133 | 97 | kal: two lying wedges crossed by an upright, closed by wedges at both sides
+U+12198 | 𒆘 | 133 | 97 | kal times bad: the sign kal with bad inside
+U+12199 | 𒆙 | 99 | 138 | kal crossing kal: two signs kal that cross each other
+U+1219A | 𒆚 | 116 | 116 | kam2: six parallel slanting wedges falling to the right
+U+1219B | 𒆛 | 263 | 92 | kam4: a hooked lying wedge, a half round, four long wedges and two small crosses
+U+1219C | 𒆜 | 95 | 114 | kaskal: a crossroads, two pairs of slanting wedges crossing
+U+1219D | 𒆝 | 118 | 133 | kaskal lagab times u over lagab times u: crossing roads, then two square boxes with a hook in each
+U+1219E | 𒆞 | 97 | 141 | kaskal over kaskal lagab times u over lagab times u: two crossing roads, then two square boxes with a hook in each
+U+1219F | 𒆟 | 145 | 124 | kesh2: a tall ladder of lying wedges with a small fence on each side
+U+121A0 | 𒆠 | 105 | 109 | ki: a diamond with four lying wedges inside
+U+121A1 | 𒆡 | 105 | 109 | ki times bad: the sign ki with bad inside
+U+121A2 | 𒆢 | 105 | 109 | ki times u: the sign ki with u inside
+U+121A3 | 𒆣 | 105 | 109 | ki times ud: the sign ki with ud inside
+U+121A4 | 𒆤 | 133 | 89 | kid: four lying wedges against an upright, crossed by four short uprights
+U+121A5 | 𒆥 | 165 | 112 | kin: a frame of uprights and five lying wedges, a hook, and a long rising base
+U+121A6 | 𒆦 | 133 | 89 | kisal: four lying wedges against a tall upright
+U+121A7 | 𒆧 | 154 | 112 | kish: a horned head built of crossing wedges, short lying ones and a long pointed snout
+U+121A8 | 𒆨 | 158 | 109 | kisim5: a large hook opening into two long wedges that meet in a second hook
+U+121A9 | 𒆩 | 82 | 138 | kisim5 over kisim5: two signs kisim5 one above the other
+U+121AA | 𒆪 | 81 | 89 | ku: a box of wedges with one short lying wedge inside
+U+121AB | 𒆫 | 108 | 132 | ku over hi times ash2 ku over hi times ash2: twice a small box above a diamond with crossed wedges inside
+U+121AC | 𒆬 | 74 | 145 | ku3: two tilted boxes joined at a corner, each hatched with short slanting wedges
+U+121AD | 𒆭 | 152 | 89 | ku4: two rows of five hooks, then five lying wedges against an upright
+U+121AE | 𒆮 | 117 | 117 | ku4, second form: two rows of five hooks, then a round basket full of lying wedges
+U+121AF | 𒆯 | 147 | 89 | ku7: two lying wedges running into two spreading ones, closed by two uprights
+U+121B0 | 𒆰 | 259 | 69 | kul: a lying wedge ending in a hook, then another ending in two hooks
+U+121B1 | 𒆱 | 243 | 73 | kul gunu: the sign kul with extra small wedges
+U+121B2 | 𒆲 | 147 | 100 | kun: a crossed lying wedge, then a diamond with four short uprights
+U+121B3 | 𒆳 | 100 | 73 | kur: three mountains, short slanting wedges set in a triangle
+U+121B4 | 𒆴 | 205 | 73 | kur opposing kur: two signs kur face to face
+U+121B5 | 𒆵 | 101 | 112 | kushu2: three wedges running together into a hook, between two uprights
+U+121B6 | 𒆶 | 165 | 112 | kwu318: three wedges running to a point, then a box of four uprights with a notched end
+U+121B7 | 𒆷 | 128 | 104 | la: a box of uprights and lying wedges, open at the lower left
+U+121B8 | 𒆸 | 95 | 89 | lagab: an open square box of four wedges
+U+121B9 | 𒆹 | 95 | 89 | lagab times a: the square box sign lagab with a inside
+U+121BA | 𒆺 | 95 | 89 | lagab times a plus da plus ha: the square box sign lagab with a and da and ha inside
+U+121BB | 𒆻 | 95 | 89 | lagab times a plus gar: the square box sign lagab with a and gar inside
+U+121BC | 𒆼 | 95 | 89 | lagab times a plus lal: the square box sign lagab with a and lal inside
+U+121BD | 𒆽 | 95 | 89 | lagab times al: the square box sign lagab with al inside
+U+121BE | 𒆾 | 95 | 89 | lagab times an: the square box sign lagab with an inside
+U+121BF | 𒆿 | 95 | 89 | lagab times ash zida tenu: the square box sign lagab with one slanting wedge inside
+U+121C0 | 𒇀 | 95 | 89 | lagab times bad: the square box sign lagab with bad inside
+U+121C1 | 𒇁 | 95 | 89 | lagab times bi: the square box sign lagab with bi inside
+U+121C2 | 𒇂 | 95 | 89 | lagab times dar: the square box sign lagab with dar inside
+U+121C3 | 𒇃 | 95 | 89 | lagab times en: the square box sign lagab with en inside
+U+121C4 | 𒇄 | 95 | 89 | lagab times ga: the square box sign lagab with ga inside
+U+121C5 | 𒇅 | 95 | 89 | lagab times gar: the square box sign lagab with gar inside
+U+121C6 | 𒇆 | 95 | 89 | lagab times gud: the square box sign lagab with gud inside
+U+121C7 | 𒇇 | 95 | 89 | lagab times gud plus gud: the square box sign lagab with gud and gud inside
+U+121C8 | 𒇈 | 95 | 89 | lagab times ha: the square box sign lagab with ha inside
+U+121C9 | 𒇉 | 95 | 89 | lagab times hal: the square box sign lagab with hal inside
+U+121CA | 𒇊 | 95 | 89 | lagab times hi times nun: the square box sign lagab with hi holding nun inside
+U+121CB | 𒇋 | 95 | 89 | lagab times igi gunu: the square box sign lagab with igi gunu inside
+U+121CC | 𒇌 | 100 | 89 | lagab times im: the square box sign lagab with im inside
+U+121CD | 𒇍 | 99 | 89 | lagab times im plus ha: the square box sign lagab with im and ha inside
+U+121CE | 𒇎 | 95 | 89 | lagab times im plus lu: the square box sign lagab with im and lu inside
+U+121CF | 𒇏 | 95 | 89 | lagab times ki: the square box sign lagab with ki inside
+U+121D0 | 𒇐 | 95 | 89 | lagab times kin: the square box sign lagab with kin inside
+U+121D1 | 𒇑 | 95 | 89 | lagab times ku3: the square box sign lagab with ku3 inside
+U+121D2 | 𒇒 | 95 | 89 | lagab times kul: the square box sign lagab with kul inside
+U+121D3 | 𒇓 | 102 | 89 | lagab times kul plus hi plus a: the square box sign lagab with kul and hi and a inside
+U+121D4 | 𒇔 | 95 | 89 | lagab times lagab: the square box sign lagab with lagab inside
+U+121D5 | 𒇕 | 95 | 89 | lagab times lish: the square box sign lagab with lish inside
+U+121D6 | 𒇖 | 95 | 89 | lagab times lu: the square box sign lagab with lu inside
+U+121D7 | 𒇗 | 95 | 89 | lagab times lul: the square box sign lagab with lul inside
+U+121D8 | 𒇘 | 95 | 89 | lagab times me: the square box sign lagab with me inside
+U+121D9 | 𒇙 | 95 | 89 | lagab times me plus en: the square box sign lagab with me and en inside
+U+121DA | 𒇚 | 95 | 89 | lagab times mush: the square box sign lagab with mush inside
+U+121DB | 𒇛 | 95 | 89 | lagab times ne: the square box sign lagab with ne inside
+U+121DC | 𒇜 | 95 | 89 | lagab times she plus sum: the square box sign lagab with she and sum inside
+U+121DD | 𒇝 | 97 | 89 | lagab times shita plus gish plus erin2: the square box sign lagab with shita and gish and erin2 inside
+U+121DE | 𒇞 | 95 | 89 | lagab times shita plus gish tenu: the square box sign lagab with shita and slanted gish inside
+U+121DF | 𒇟 | 95 | 89 | lagab times shu2: the square box sign lagab with shu2 inside
+U+121E0 | 𒇠 | 95 | 89 | lagab times shu2 plus shu2: the square box sign lagab with shu2 and shu2 inside
+U+121E1 | 𒇡 | 95 | 89 | lagab times sum: the square box sign lagab with sum inside
+U+121E2 | 𒇢 | 95 | 89 | lagab times tag: the square box sign lagab with tag inside
+U+121E3 | 𒇣 | 95 | 89 | lagab times tak4: the square box sign lagab with tak4 inside
+U+121E4 | 𒇤 | 146 | 89 | lagab times te plus a plus su plus na: the square box sign lagab with te and a and su and na inside
+U+121E5 | 𒇥 | 95 | 89 | lagab times u: the square box sign lagab with u inside
+U+121E6 | 𒇦 | 95 | 89 | lagab times u plus a: the square box sign lagab with u and a inside
+U+121E7 | 𒇧 | 95 | 89 | lagab times u plus u plus u: the square box sign lagab with u and u and u inside
+U+121E8 | 𒇨 | 105 | 89 | lagab times u2 plus ash: the square box sign lagab with u2 and ash inside
+U+121E9 | 𒇩 | 95 | 89 | lagab times ud: the square box sign lagab with ud inside
+U+121EA | 𒇪 | 95 | 89 | lagab times ush: the square box sign lagab with ush inside
+U+121EB | 𒇫 | 102 | 130 | lagab squared: four signs lagab set around a middle point
+U+121EC | 𒇬 | 97 | 97 | lagar: two wedges spreading to a tall upright, a short upright across the lower one
+U+121ED | 𒇭 | 97 | 97 | lagar times she: the sign lagar with she inside
+U+121EE | 𒇮 | 97 | 97 | lagar times she plus sum: the sign lagar with she and sum inside
+U+121EF | 𒇯 | 97 | 97 | lagar gunu: the sign lagar with extra small wedges
+U+121F0 | 𒇰 | 120 | 111 | lagar gunu over lagar gunu she: two signs lagar with slanting wedges, one above the other, then hooks
+U+121F1 | 𒇱 | 199 | 89 | lahshu: a diamond with a small crossed sign inside, then a hooked wedge with four uprights
+U+121F2 | 𒇲 | 82 | 91 | lal: an upright wedge and a lying one at its top right
+U+121F3 | 𒇳 | 82 | 91 | lal times lal: the sign lal with lal inside
+U+121F4 | 𒇴 | 110 | 95 | lam: two falling and two rising wedges crossed by four uprights, against a tall upright
+U+121F5 | 𒇵 | 110 | 95 | lam times kur: the sign lam with kur inside
+U+121F6 | 𒇶 | 110 | 95 | lam times kur plus ru: the sign lam with kur and ru inside
+U+121F7 | 𒇷 | 201 | 89 | li: two rows of five hooks, a comb of lying wedges, then two crossing wedges and an upright
+U+121F8 | 𒇸 | 170 | 106 | lil: two hooked rows inside two long wedges that meet in a large hook
+U+121F9 | 𒇹 | 120 | 66 | limmu2: four lying wedges in two rows of two
+U+121FA | 𒇺 | 44 | 105 | lish: a short slanting wedge at the head of an upright
+U+121FB | 𒇻 | 95 | 89 | lu: a square box with a small cross of wedges inside
+U+121FC | 𒇼 | 95 | 89 | lu times bad: the sign lu with bad inside
+U+121FD | 𒇽 | 159 | 93 | lu2: a man, two long wedges meeting at the right, with uprights and slanting wedges on the left
+U+121FE | 𒇾 | 165 | 93 | lu2 times al: the man sign lu2 with al inside
+U+121FF | 𒇿 | 159 | 93 | lu2 times bad: the man sign lu2 with bad inside
+U+12200 | 𒈀 | 159 | 93 | lu2 times esh2: the man sign lu2 with esh2 inside
+U+12201 | 𒈁 | 159 | 93 | lu2 times esh2 tenu: the man sign lu2 with slanted esh2 inside
+U+12202 | 𒈂 | 159 | 93 | lu2 times gan2 tenu: the man sign lu2 with slanted gan2 inside
+U+12203 | 𒈃 | 159 | 93 | lu2 times hi times bad: the man sign lu2 with hi holding bad inside
+U+12204 | 𒈄 | 157 | 94 | lu2 times im: the man sign lu2 with im inside
+U+12205 | 𒈅 | 159 | 93 | lu2 times kad2: the man sign lu2 with kad2 inside
+U+12206 | 𒈆 | 159 | 93 | lu2 times kad3: the man sign lu2 with kad3 inside
+U+12207 | 𒈇 | 159 | 93 | lu2 times kad3 plus ash: the man sign lu2 with kad3 and ash inside
+U+12208 | 𒈈 | 159 | 93 | lu2 times ki: the man sign lu2 with ki inside
+U+12209 | 𒈉 | 197 | 93 | lu2 times la plus ash: the man sign lu2 with la and ash inside
+U+1220A | 𒈊 | 159 | 93 | lu2 times lagab: the man sign lu2 with lagab inside
+U+1220B | 𒈋 | 159 | 93 | lu2 times me plus en: the man sign lu2 with me and en inside
+U+1220C | 𒈌 | 163 | 93 | lu2 times ne: the man sign lu2 with ne inside
+U+1220D | 𒈍 | 159 | 93 | lu2 times nu: the man sign lu2 with nu inside
+U+1220E | 𒈎 | 197 | 93 | lu2 times si plus ash: the man sign lu2 with si and ash inside
+U+1220F | 𒈏 | 176 | 97 | lu2 times sik2 plus bu: the man sign lu2 with sik2 and bu inside
+U+12210 | 𒈐 | 157 | 94 | lu2 times tug2: the man sign lu2 with tug2 inside
+U+12211 | 𒈑 | 119 | 116 | lu2 tenu: the sign lu2 turned to a slant
+U+12212 | 𒈒 | 108 | 114 | lu2 crossing lu2: two signs lu2 that cross each other
+U+12213 | 𒈓 | 214 | 115 | lu2 opposing lu2: two signs lu2 face to face
+U+12214 | 𒈔 | 98 | 141 | lu2 squared: four signs lu2 set around a middle point
+U+12215 | 𒈕 | 148 | 100 | lu2 sheshig: the sign lu2 with extra small hooks
+U+12216 | 𒈖 | 124 | 90 | lu3: a box whose two uprights are each crossed by four lying wedges
+U+12217 | 𒈗 | 238 | 93 | lugal: the great man, a comb of lying wedges joined to the sign for man
+U+12218 | 𒈘 | 129 | 132 | lugal over lugal: two signs lugal one above the other
+U+12219 | 𒈙 | 364 | 111 | lugal opposing lugal: two signs lugal face to face
+U+1221A | 𒈚 | 222 | 100 | lugal sheshig: the sign lugal with extra small hooks
+U+1221B | 𒈛 | 112 | 84 | luh: four lying wedges against four tall uprights
+U+1221C | 𒈜 | 133 | 161 | lul: a small crossed diamond, an upright and two long wedges meeting, with short slanting wedges below
+U+1221D | 𒈝 | 246 | 92 | lum: four zigzag lines of wedges running side by side
+U+1221E | 𒈞 | 140 | 114 | lum over lum: two signs lum one above the other
+U+1221F | 𒈟 | 165 | 133 | lum over lum gar over gar: two signs lum one above the other, then two signs gar one above the other
+U+12220 | 𒈠 | 137 | 88 | ma: two uprights on a base, each with a lying wedge at its left
+U+12221 | 𒈡 | 137 | 88 | ma times tak4: the sign ma with tak4 inside
+U+12222 | 𒈢 | 137 | 88 | ma gunu: the sign ma with four short lying wedges at its left
+U+12223 | 𒈣 | 88 | 101 | ma2: a boat, two lying wedges crossed by short uprights, closed by a tall upright
+U+12224 | 𒈤 | 152 | 113 | mah: an open body of wedges closing to a point at the right, a small cross on top
+U+12225 | 𒈥 | 151 | 89 | mar: two lying wedges, two tall uprights and a lying wedge at the right
+U+12226 | 𒈦 | 100 | 89 | mash: a cross of one lying and one upright wedge
+U+12227 | 𒈧 | 165 | 100 | mash2: a cross of wedges joined to a diamond
+U+12228 | 𒈨 | 76 | 89 | me: an upright wedge with a lying one at its right
+U+12229 | 𒈩 | 144 | 97 | mes: a comb of uprights in a long box, two lying wedges and an upright at the left
+U+1222A | 𒈪 | 187 | 92 | mi: a large hook and two columns of four lying wedges
+U+1222B | 𒈫 | 50 | 89 | min: two tall uprights
+U+1222C | 𒈬 | 126 | 100 | mu: a long lying wedge with two hooks and one hook above, and the same below
+U+1222D | 𒈭 | 70 | 135 | mu over mu: the sign mu twice, one above the other
+U+1222E | 𒈮 | 101 | 99 | mug: two long wedges meeting at the right over two short uprights, a lying wedge at the left
+U+1222F | 𒈯 | 101 | 99 | mug gunu: the sign mug with its lying wedge drawn out to the point
+U+12230 | 𒈰 | 164 | 136 | munsub: a box with a small star, then a diamond with crossed wedges, fringed with hooks
+U+12231 | 𒈱 | 246 | 92 | murgu2: two zigzag lines of wedges running side by side
+U+12232 | 𒈲 | 246 | 81 | mush: a snake, a crossed head, then a long body with four short uprights and a hooked tail
+U+12233 | 𒈳 | 246 | 81 | mush times a: the sign mush with a inside
+U+12234 | 𒈴 | 246 | 81 | mush times kur: the sign mush with kur inside
+U+12235 | 𒈵 | 246 | 81 | mush times za: the sign mush with za inside
+U+12236 | 𒈶 | 118 | 123 | mush over mush: the sign mush twice, one above the other
+U+12237 | 𒈷 | 118 | 123 | mush over mush times a plus na: the sign mush twice, one above the other, with a and na between them
+U+12238 | 𒈸 | 100 | 137 | mush crossing mush: two signs mush laid across each other
+U+12239 | 𒈹 | 130 | 91 | mush3: a long lying wedge across two uprights and two wedges meeting below
+U+1223A | 𒈺 | 120 | 98 | mush3 times a: the sign mush3 with a inside
+U+1223B | 𒈻 | 124 | 98 | mush3 times a plus di: the sign mush3 with a and di inside
+U+1223C | 𒈼 | 129 | 91 | mush3 times di: the sign mush3 with di inside
+U+1223D | 𒈽 | 132 | 89 | mush3 gunu: two upright wedges with a ladder of short ones between them, a hook and a last upright one
+U+1223E | 𒈾 | 125 | 89 | na: a diamond with four lying wedges inside and one lying wedge before it
+U+1223F | 𒈿 | 153 | 90 | na2: nested hooks opening into a long body with a ladder inside and small hooks at the end
+U+12240 | 𒉀 | 130 | 97 | naga: two hooks, two stacks of five small arrowheads, two wedges meeting, and a short upright below
+U+12241 | 𒉁 | 130 | 97 | naga inverted: the sign naga standing on its head
+U+12242 | 𒉂 | 130 | 97 | naga times shu tenu: the sign naga with a slanting shu in its open end
+U+12243 | 𒉃 | 196 | 110 | naga opposing naga: the sign naga and the same sign upside down, point to point
+U+12244 | 𒉄 | 216 | 92 | nagar: two crossing wedges over two short uprights, a tall upright, then a hooked lying wedge
+U+12245 | 𒉅 | 119 | 98 | nam nutillu: two rows of upright wedges on a long lying one, with a hook and a last tall wedge
+U+12246 | 𒉆 | 134 | 116 | nam: a long wedge across three uprights with hooks at their feet, then six hooks
+U+12247 | 𒉇 | 81 | 89 | nam2: a square box with two lying wedges inside
+U+12248 | 𒉈 | 173 | 94 | ne: a lying wedge above short slanting ones, then two lying wedges and an upright
+U+12249 | 𒉉 | 173 | 94 | ne times a: the sign ne with a inside
+U+1224A | 𒉊 | 173 | 94 | ne times ud: the sign ne with ud inside
+U+1224B | 𒉋 | 168 | 99 | ne sheshig: the sign ne with two small hooks on each of its last lying wedges
+U+1224C | 𒉌 | 112 | 109 | ni: two long wedges meeting at the right, crossed by two uprights
+U+1224D | 𒉍 | 119 | 109 | ni times e: the sign ni with e inside
+U+1224E | 𒉎 | 138 | 124 | ni2: a diamond of wedges, then a lying wedge across two tall uprights
+U+1224F | 𒉏 | 175 | 109 | nim: a large hook opening into two long wedges that meet in a second hook, and an upright
+U+12250 | 𒉐 | 175 | 109 | nim times gan2 tenu: the sign nim with gan2 tenu inside
+U+12251 | 𒉑 | 175 | 109 | nim times gar plus gan2 tenu: the sign nim with gar and gan2 tenu inside
+U+12252 | 𒉒 | 165 | 92 | ninda2: a vessel, two hooked wedges opening between two long lying ones
+U+12253 | 𒉓 | 165 | 92 | ninda2 times an: the sign ninda2 with an inside
+U+12254 | 𒉔 | 165 | 92 | ninda2 times ash: the sign ninda2 with ash inside
+U+12255 | 𒉕 | 165 | 92 | ninda2 times ash plus ash: the sign ninda2 with ash and ash inside
+U+12256 | 𒉖 | 165 | 92 | ninda2 times gud: the sign ninda2 with gud inside
+U+12257 | 𒉗 | 165 | 92 | ninda2 times me plus gan2 tenu: the sign ninda2 with me and gan2 tenu inside
+U+12258 | 𒉘 | 165 | 92 | ninda2 times ne: the sign ninda2 with ne inside
+U+12259 | 𒉙 | 165 | 92 | ninda2 times nun: the sign ninda2 with nun inside
+U+1225A | 𒉚 | 165 | 92 | ninda2 times she: the sign ninda2 with she inside
+U+1225B | 𒉛 | 254 | 92 | ninda2 times she plus a an: the sign ninda2 with she and a inside, then a star of four wedges
+U+1225C | 𒉜 | 165 | 92 | ninda2 times she plus ash: the sign ninda2 with she and ash inside
+U+1225D | 𒉝 | 193 | 92 | ninda2 times she plus ash plus ash: the sign ninda2 with she and ash and ash inside
+U+1225E | 𒉞 | 165 | 92 | ninda2 times u2 plus ash: the sign ninda2 with u2 and ash inside
+U+1225F | 𒉟 | 165 | 92 | ninda2 times ush: the sign ninda2 with ush inside
+U+12260 | 𒉠 | 146 | 92 | nisag: four lying wedges, then a widening shape full of uprights
+U+12261 | 𒉡 | 121 | 74 | nu: a cross of wedges with a rising wedge below
+U+12262 | 𒉢 | 162 | 100 | nu11: a diamond with a slanting ladder inside and a lying wedge at each side
+U+12263 | 𒉣 | 132 | 88 | nun: a lying wedge across four short uprights, against a tall upright
+U+12264 | 𒉤 | 197 | 100 | nun lagar times gar: the sign nun lagar with gar inside
+U+12265 | 𒉥 | 197 | 100 | nun lagar times mash: the sign nun lagar with mash inside
+U+12266 | 𒉦 | 197 | 100 | nun lagar times sal: the sign nun lagar with sal inside
+U+12267 | 𒉧 | 108 | 137 | nun lagar times sal over nun lagar times sal: nun lagar with sal inside, twice, one above the other
+U+12268 | 𒉨 | 202 | 99 | nun lagar times ush: the sign nun lagar with ush inside
+U+12269 | 𒉩 | 122 | 105 | nun tenu: the sign nun leaning over
+U+1226A | 𒉪 | 76 | 112 | nun over nun: the sign nun twice, one above the other
+U+1226B | 𒉫 | 95 | 132 | nun crossing nun: two signs nun laid across each other
+U+1226C | 𒉬 | 117 | 130 | nun crossing nun lagar over lagar: a leaning nun above a level one, then two signs lagar one above the other
+U+1226D | 𒉭 | 45 | 141 | nunuz: two small diamonds one above the other, an upright in each
+U+1226E | 𒉮 | 143 | 141 | nunuz ab2 times ashgab: the sign nunuz ab2 with ashgab inside
+U+1226F | 𒉯 | 151 | 141 | nunuz ab2 times bi: the sign nunuz ab2 with bi inside
+U+12270 | 𒉰 | 148 | 141 | nunuz ab2 times dug: the sign nunuz ab2 with dug inside
+U+12271 | 𒉱 | 148 | 141 | nunuz ab2 times gud: the sign nunuz ab2 with gud inside
+U+12272 | 𒉲 | 148 | 141 | nunuz ab2 times igi gunu: the sign nunuz ab2 with igi gunu inside
+U+12273 | 𒉳 | 148 | 141 | nunuz ab2 times kad3: the sign nunuz ab2 with kad3 inside
+U+12274 | 𒉴 | 148 | 141 | nunuz ab2 times la: the sign nunuz ab2 with la inside
+U+12275 | 𒉵 | 147 | 141 | nunuz ab2 times ne: the sign nunuz ab2 with ne inside
+U+12276 | 𒉶 | 147 | 141 | nunuz ab2 times sila3: the sign nunuz ab2 with sila3 inside
+U+12277 | 𒉷 | 148 | 141 | nunuz ab2 times u2: the sign nunuz ab2 with u2 inside
+U+12278 | 𒉸 | 153 | 141 | nunuz kisim5 times bi: the sign nunuz kisim5 with bi inside
+U+12279 | 𒉹 | 177 | 141 | nunuz kisim5 times bi u: the sign nunuz kisim5 with bi inside, then a tall hook
+U+1227A | 𒉺 | 115 | 89 | pa: an upright wedge across two lying ones
+U+1227B | 𒉻 | 122 | 92 | pad: a large hook, two uprights inside and a wedge rising to the right
+U+1227C | 𒉼 | 232 | 66 | pan: a zigzag of four slanting wedges
+U+1227D | 𒉽 | 94 | 77 | pap: two slanting wedges crossing
+U+1227E | 𒉾 | 127 | 98 | pesh2: a small box, a pointed head beside it, and a few short crossing wedges below
+U+1227F | 𒉿 | 99 | 93 | pi: two hooks one above the other, an upright and a lying wedge
+U+12280 | 𒊀 | 99 | 93 | pi times a: the sign pi with a inside
+U+12281 | 𒊁 | 106 | 93 | pi times ab: the sign pi with ab inside
+U+12282 | 𒊂 | 126 | 93 | pi times bi: the sign pi with bi inside
+U+12283 | 𒊃 | 140 | 93 | pi times bu: the sign pi with bu inside
+U+12284 | 𒊄 | 109 | 93 | pi times e: the sign pi with e inside
+U+12285 | 𒊅 | 108 | 93 | pi times i: the sign pi with i inside
+U+12286 | 𒊆 | 110 | 98 | pi times ib: the sign pi with ib inside
+U+12287 | 𒊇 | 99 | 93 | pi times u: the sign pi with u inside
+U+12288 | 𒊈 | 113 | 93 | pi times u2: the sign pi with u2 inside
+U+12289 | 𒊉 | 88 | 129 | pi crossing pi: slanting and lying wedges at two uprights, then two long wedges that cross
+U+1228A | 𒊊 | 156 | 122 | pirig: a lion head built of long wedges, with a row of short uprights and a ladder of short lying ones
+U+1228B | 𒊋 | 154 | 124 | pirig times kal: the sign pirig with kal inside
+U+1228C | 𒊌 | 151 | 126 | pirig times ud: the sign pirig with ud inside
+U+1228D | 𒊍 | 156 | 122 | pirig times za: the sign pirig with za inside
+U+1228E | 𒊎 | 285 | 98 | pirig opposing pirig: the sign pirig and the same sign upside down, point to point
+U+1228F | 𒊏 | 125 | 89 | ra: a frame of lying wedges and uprights stepped into one another
+U+12290 | 𒊐 | 205 | 94 | rab: a stack of lying wedges in two rows with one upright crossing the lower row
+U+12291 | 𒊑 | 132 | 89 | ri: a long lying wedge across three uprights, with a hook under it
+U+12292 | 𒊒 | 85 | 94 | ru: two angles of slanting wedges between two lying ones
+U+12293 | 𒊓 | 124 | 89 | sa: four uprights stepping down, each with a lying wedge at its top
+U+12294 | 𒊔 | 159 | 89 | sag nutillu: the sign sag without its small inner wedge
+U+12295 | 𒊕 | 159 | 89 | sag: a head, two wedges spreading to an upright, then a box closed by a tall upright
+U+12296 | 𒊖 | 159 | 89 | sag times a: the sign sag with a inside
+U+12297 | 𒊗 | 159 | 89 | sag times du: the sign sag with du inside
+U+12298 | 𒊘 | 159 | 89 | sag times dub: the sign sag with dub inside
+U+12299 | 𒊙 | 159 | 89 | sag times ha: the sign sag with ha inside
+U+1229A | 𒊚 | 159 | 89 | sag times kak: the sign sag with kak inside
+U+1229B | 𒊛 | 159 | 89 | sag times kur: the sign sag with kur inside
+U+1229C | 𒊜 | 162 | 89 | sag times lum: the sign sag with lum inside
+U+1229D | 𒊝 | 163 | 89 | sag times mi: the sign sag with mi inside
+U+1229E | 𒊞 | 159 | 89 | sag times nun: the sign sag with nun inside
+U+1229F | 𒊟 | 159 | 89 | sag times sal: the sign sag with sal inside
+U+122A0 | 𒊠 | 159 | 89 | sag times shid: the sign sag with shid inside
+U+122A1 | 𒊡 | 159 | 89 | sag times tab: the sign sag with tab inside
+U+122A2 | 𒊢 | 159 | 89 | sag times u2: the sign sag with u2 inside
+U+122A3 | 𒊣 | 159 | 89 | sag times ub: the sign sag with ub inside
+U+122A4 | 𒊤 | 159 | 89 | sag times um: the sign sag with um inside
+U+122A5 | 𒊥 | 159 | 89 | sag times ur: the sign sag with ur inside
+U+122A6 | 𒊦 | 159 | 89 | sag times ush: the sign sag with ush inside
+U+122A7 | 𒊧 | 82 | 121 | sag over sag: the sign sag twice, one above the other
+U+122A8 | 𒊨 | 159 | 89 | sag gunu: the sign sag with a row of small upright wedges in its pointed end
+U+122A9 | 𒊩 | 53 | 99 | sal: three wedges running to a point from one upright
+U+122AA | 𒊪 | 136 | 99 | sal lagab times ash2: the sign sal, then lagab with ash2 inside
+U+122AB | 𒊫 | 189 | 90 | sanga2: a comb crossed by an upright, a pointed middle, then five tall uprights with spreading wedges, long wedges above and below
+U+122AC | 𒊬 | 151 | 89 | sar: nine small hooks and an empty square box
+U+122AD | 𒊭 | 129 | 89 | sha: a comb of lying wedges, two crossing slanting wedges and a tall upright
+U+122AE | 𒊮 | 103 | 111 | sha3: a diamond with a small cross of slanting wedges inside
+U+122AF | 𒊯 | 103 | 111 | sha3 times a: the sign sha3 with a inside
+U+122B0 | 𒊰 | 103 | 111 | sha3 times bad: the sign sha3 with bad inside
+U+122B1 | 𒊱 | 103 | 111 | sha3 times gish: the sign sha3 with gish inside
+U+122B2 | 𒊲 | 103 | 111 | sha3 times ne: the sign sha3 with ne inside
+U+122B3 | 𒊳 | 103 | 111 | sha3 times shu2: the sign sha3 with shu2 inside
+U+122B4 | 𒊴 | 103 | 111 | sha3 times tur: the sign sha3 with tur inside
+U+122B5 | 𒊵 | 103 | 111 | sha3 times u: the sign sha3 with u inside
+U+122B6 | 𒊶 | 103 | 111 | sha3 times u plus a: the sign sha3 with u and a inside
+U+122B7 | 𒊷 | 199 | 104 | sha6: uprights and lying wedges stepped into one another, two hooks, then a fence of uprights
+U+122B8 | 𒊸 | 219 | 79 | shab6: lying wedges in three columns, two, then three, then one
+U+122B9 | 𒊹 | 100 | 84 | shar2: a large solid disc
+U+122BA | 𒊺 | 95 | 78 | she: an ear of grain, two rows of five hooks
+U+122BB | 𒊻 | 186 | 95 | she hu: two rows of five hooks, then a lying wedge across two uprights with a hook below
+U+122BC | 𒊼 | 128 | 120 | she over she gad over gad gar over gar: four rows of small hooks, then two signs gad and two signs gar, one above the other
+U+122BD | 𒊽 | 172 | 120 | she over she tab over tab gar over gar: four rows of small hooks, four long lying wedges, then two signs gar one above the other
+U+122BE | 𒊾 | 163 | 128 | sheg9: small hooks and crossed wedges in front of a long pointed head
+U+122BF | 𒊿 | 156 | 95 | shen: two pairs of lying wedges crossed by short uprights, then a box with three uprights
+U+122C0 | 𒋀 | 147 | 100 | shesh: a long lying wedge with two small tents on it, one in the other, and two hooks at the end
+U+122C1 | 𒋁 | 168 | 95 | shesh2: a box with a comb of lying wedges, then a long low box full of short uprights
+U+122C2 | 𒋂 | 98 | 89 | sheshlam: a slanting and a lying wedge against four uprights in two rows
+U+122C3 | 𒋃 | 115 | 112 | shid: four lying wedges against a tall upright, crossed by two short uprights
+U+122C4 | 𒋄 | 115 | 112 | shid times a: the sign shid with a inside
+U+122C5 | 𒋅 | 116 | 112 | shid times im: the sign shid with im inside
+U+122C6 | 𒋆 | 201 | 110 | shim: a long vessel of wedges coming to a hooked point, with six uprights in it, then a tall upright
+U+122C7 | 𒋇 | 201 | 110 | shim times a: the sign shim with a inside
+U+122C8 | 𒋈 | 201 | 110 | shim times bal: the sign shim with bal inside
+U+122C9 | 𒋉 | 200 | 110 | shim times bulug: the sign shim with bulug inside
+U+122CA | 𒋊 | 177 | 125 | shim times din: the sign shim with din inside
+U+122CB | 𒋋 | 201 | 110 | shim times gar: the sign shim with gar inside
+U+122CC | 𒋌 | 201 | 110 | shim times igi: the sign shim with igi inside
+U+122CD | 𒋍 | 201 | 110 | shim times igi gunu: the sign shim with igi gunu inside
+U+122CE | 𒋎 | 197 | 112 | shim times kushu2: the sign shim with kushu2 inside
+U+122CF | 𒋏 | 198 | 112 | shim times lul: the sign shim with lul inside
+U+122D0 | 𒋐 | 192 | 115 | shim times mug: the sign shim with mug inside
+U+122D1 | 𒋑 | 192 | 115 | shim times sal: the sign shim with sal inside
+U+122D2 | 𒋒 | 177 | 95 | shinig: two spreading wedges on an upright, two stacks of small arrowheads, then two wedges meeting
+U+122D3 | 𒋓 | 145 | 100 | shir: a diamond with a lying wedge at each side
+U+122D4 | 𒋔 | 100 | 108 | shir tenu: a square of wedges set on its corner with a slanting ladder inside
+U+122D5 | 𒋕 | 117 | 133 | shir over shir bur over bur: two signs shir, one above the other, then two signs bur
+U+122D6 | 𒋖 | 95 | 108 | shita: two wedges meeting at a tall upright, a short upright across them
+U+122D7 | 𒋗 | 97 | 91 | shu: a hand, five lying wedges against an upright
+U+122D8 | 𒋘 | 54 | 135 | shu over inverted shu: the sign shu above the same sign upside down
+U+122D9 | 𒋙 | 32 | 91 | shu2: a hook across the foot of an upright
+U+122DA | 𒋚 | 137 | 129 | shubur: a fence of four uprights in a box, with slanting wedges to its left and below
+U+122DB | 𒋛 | 103 | 95 | si: two lying wedges against a tall upright, a short upright between them
+U+122DC | 𒋜 | 103 | 95 | si gunu: the sign si with four short lying wedges in its frame
+U+122DD | 𒋝 | 84 | 123 | sig: a loose diamond of four slanting wedges
+U+122DE | 𒋞 | 190 | 119 | sig4: two zigzag lines of wedges, two short wedges on the upper and two under the lower
+U+122DF | 𒋟 | 121 | 133 | sig4 over sig4 shu2: the sign sig4 twice, one above the other, then an upright wedge with a hook
+U+122E0 | 𒋠 | 85 | 100 | sik2: a box holding a comb of lying wedges crossed by an upright and a slanting wedge
+U+122E1 | 𒋡 | 72 | 92 | sila3: two wedges meeting at a tall upright
+U+122E2 | 𒋢 | 103 | 100 | su: two lying wedges crossed by four uprights, between two spreading ones, against a tall upright
+U+122E3 | 𒋣 | 55 | 130 | su over su: the sign su twice, one above the other
+U+122E4 | 𒋤 | 220 | 81 | sud: a crossed head and a long body with four short uprights
+U+122E5 | 𒋥 | 150 | 89 | sud2: two tall uprights with a lying wedge at each side
+U+122E6 | 𒋦 | 120 | 143 | suhur: a fish, three hooks for the tail, then a long narrowing body crossed by eight uprights and closed by a hook
+U+122E7 | 𒋧 | 121 | 92 | sum: three stacks of three arrowheads pointing up and one more below
+U+122E8 | 𒋨 | 120 | 143 | sumash: a fish, two hooks for the tail, then a narrowing body crossed by eight uprights and closed by a hook
+U+122E9 | 𒋩 | 134 | 91 | sur: a lying wedge, three uprights of falling length and a wedge rising to the right
+U+122EA | 𒋪 | 163 | 104 | sur9: a fence of four uprights, a notched end, and short slanting wedges at the right
+U+122EB | 𒋫 | 118 | 106 | ta: two lying wedges, two crossing slanting wedges and a tall upright
+U+122EC | 𒋬 | 149 | 89 | ta, second form: a hooked lying wedge over a plain one, then three tall uprights
+U+122ED | 𒋭 | 118 | 106 | ta times hi: the sign ta with hi inside
+U+122EE | 𒋮 | 134 | 106 | ta times mi: the sign ta with mi inside
+U+122EF | 𒋯 | 118 | 106 | ta gunu: the sign ta filled with upright wedges
+U+122F0 | 𒋰 | 186 | 48 | tab: two long lying wedges
+U+122F1 | 𒋱 | 156 | 111 | tab over tab ni over ni dish over dish: the signs tab, ni and dish, each twice, one above the other
+U+122F2 | 𒋲 | 102 | 163 | tab squared: pairs of wedges that point at an empty middle from all four sides
+U+122F3 | 𒋳 | 174 | 100 | tag: two lying wedges with two uprights, a large cross, and a point holding four small uprights
+U+122F4 | 𒋴 | 174 | 100 | tag times bi: the sign tag with bi inside
+U+122F5 | 𒋵 | 174 | 100 | tag times gud: the sign tag with gud inside
+U+122F6 | 𒋶 | 174 | 100 | tag times she: the sign tag with she inside
+U+122F7 | 𒋷 | 174 | 100 | tag times shu: the sign tag with shu inside
+U+122F8 | 𒋸 | 174 | 100 | tag times tug2: the sign tag with tug2 inside
+U+122F9 | 𒋹 | 174 | 100 | tag times ud: the sign tag with ud inside
+U+122FA | 𒋺 | 116 | 87 | tak4: a row of uprights over a lying wedge, a slanting wedge at the right
+U+122FB | 𒋻 | 67 | 109 | tar: a slanting wedge on an upright and a second one beside it
+U+122FC | 𒋼 | 100 | 100 | te: a diamond with a short upright inside, against a tall upright
+U+122FD | 𒋽 | 100 | 100 | te gunu: the sign te with four lying wedges across its inner wedge
+U+122FE | 𒋾 | 173 | 89 | ti: two hooked lying wedges with a tall upright between
+U+122FF | 𒋿 | 178 | 89 | ti tenu: the sign ti leaning over
+U+12300 | 𒌀 | 206 | 46 | til: a lying wedge crossed by a slanting one near its end
+U+12301 | 𒌁 | 179 | 89 | tir: two rows of five hooks, then two rows of lying wedges crossed by short uprights
+U+12302 | 𒌂 | 179 | 89 | tir times tak4: the sign tir with tak4 inside
+U+12303 | 𒌃 | 97 | 110 | tir over tir: the sign tir twice, one above the other, in four rows
+U+12304 | 𒌄 | 183 | 110 | tir over tir gad over gad gar over gar: four rows of small hooks and uprights, then two signs gad and two signs gar
+U+12305 | 𒌅 | 193 | 89 | tu: two rows of five hooks, then spreading and crossing wedges against a tall upright
+U+12306 | 𒌆 | 95 | 89 | tug2: a square box with two lying wedges inside
+U+12307 | 𒌇 | 102 | 96 | tuk: two uprights and two slanting wedges meeting at the right
+U+12308 | 𒌈 | 213 | 89 | tum: two hooked rows with short uprights, then a box holding two slanting wedges
+U+12309 | 𒌉 | 116 | 116 | tur: an upright, four slanting wedges and two lying ones at the right
+U+1230A | 𒌊 | 71 | 152 | tur over tur za over za: the sign tur twice, one above the other, then a column of za twice
+U+1230B | 𒌋 | 49 | 92 | u: one large hook
+U+1230C | 𒌌 | 176 | 100 | u gud: a large hook, two lying wedges, and a point closed by an upright
+U+1230D | 𒌍 | 97 | 92 | u u u: three large hooks side by side
+U+1230E | 𒌎 | 109 | 120 | u over u pa over pa gar over gar: the signs u, pa and gar, each twice, one above the other
+U+1230F | 𒌏 | 91 | 120 | u over u sur over sur: the signs u and sur, each twice, one above the other
+U+12310 | 𒌐 | 57 | 120 | u over u u reversed over u reversed: two hooks one above the other and two more that face them
+U+12311 | 𒌑 | 121 | 73 | u2: two lying wedges crossed by four uprights
+U+12312 | 𒌒 | 80 | 109 | ub: a diamond with a short upright in its lower half
+U+12313 | 𒌓 | 80 | 111 | ud: the sun, four wedges set in a half open ring
+U+12314 | 𒌔 | 183 | 117 | ud kushu2: the sun beside three wedges running into a hook between two uprights
+U+12315 | 𒌕 | 80 | 111 | ud times bad: the sign ud with bad inside
+U+12316 | 𒌖 | 80 | 111 | ud times mi: the sign ud with mi inside
+U+12317 | 𒌗 | 81 | 111 | ud times u plus u plus u: the sign ud with three hooks inside
+U+12318 | 𒌘 | 122 | 111 | ud times u plus u plus u gunu: three hooks inside the sign ud, four lying wedges at its left
+U+12319 | 𒌙 | 122 | 111 | ud gunu: the sign ud with four lying wedges at its left
+U+1231A | 𒌚 | 80 | 111 | ud sheshig: the sign ud with small hooks on its two long wedges
+U+1231B | 𒌛 | 80 | 111 | ud sheshig times bad: the sign ud with bad inside and small hooks on its two long wedges
+U+1231C | 𒌜 | 134 | 113 | udug: three uprights with hooks at the foot, two lying wedges with a hook, and an upright
+U+1231D | 𒌝 | 141 | 89 | um: two lying wedges, then a box with four uprights inside
+U+1231E | 𒌞 | 141 | 89 | um times lagab: the sign um with lagab inside
+U+1231F | 𒌟 | 141 | 89 | um times me plus da: the sign um with me and da inside
+U+12320 | 𒌠 | 141 | 89 | um times sha3: the sign um with sha3 inside
+U+12321 | 𒌡 | 141 | 89 | um times u: the sign um with u inside
+U+12322 | 𒌢 | 251 | 89 | umbin: a head shape, then two stepped lines of wedges with small uprights between them, and an upright
+U+12323 | 𒌣 | 174 | 111 | umum: a comb of lying wedges against an upright, two more, then the sun sign
+U+12324 | 𒌤 | 174 | 111 | umum times kaskal: the sign umum with kaskal inside
+U+12325 | 𒌥 | 174 | 111 | umum times pa: the sign umum with pa inside
+U+12326 | 𒌦 | 224 | 110 | un: four lying wedges crossed by an upright, a bent edge, then four uprights on a line and another bent edge
+U+12327 | 𒌧 | 224 | 110 | un gunu: the sign un with four more upright wedges in its first part
+U+12328 | 𒌨 | 133 | 100 | ur: a dog, a long base with two tall uprights and a small stepped pair between
+U+12329 | 𒌩 | 94 | 152 | ur crossing ur: two signs ur laid across each other
+U+1232A | 𒌪 | 122 | 109 | ur sheshig: the sign ur with two small hooks on each of its lying wedges
+U+1232B | 𒌫 | 178 | 93 | ur2: two stepped lines of wedges between a short upright at each end
+U+1232C | 𒌬 | 178 | 93 | ur2 times a plus ha: the sign ur2 with a and ha inside
+U+1232D | 𒌭 | 178 | 93 | ur2 times a plus na: the sign ur2 with a and na inside
+U+1232E | 𒌮 | 178 | 93 | ur2 times al: the sign ur2 with al inside
+U+1232F | 𒌯 | 178 | 93 | ur2 times ha: the sign ur2 with ha inside
+U+12330 | 𒌰 | 178 | 93 | ur2 times nun: the sign ur2 with nun inside
+U+12331 | 𒌱 | 178 | 93 | ur2 times u2: the sign ur2 with u2 inside
+U+12332 | 𒌲 | 182 | 93 | ur2 times u2 plus ash: the sign ur2 with u2 and ash inside
+U+12333 | 𒌳 | 185 | 93 | ur2 times u2 plus bi: the sign ur2 with u2 and bi inside
+U+12334 | 𒌴 | 120 | 94 | ur4: four uprights standing on a rising wedge that meets a falling one
+U+12335 | 𒌵 | 68 | 159 | uri: the same group twice, a comb of lying wedges, short uprights and a rising wedge
+U+12336 | 𒌶 | 149 | 92 | uri3: a long lying wedge with a small tent on it and two hooks at the end
+U+12337 | 𒌷 | 107 | 116 | uru: a city, a box of wedges crossed by an upright, with a short lying wedge on top
+U+12338 | 𒌸 | 113 | 116 | uru times a: the sign uru with a inside
+U+12339 | 𒌹 | 113 | 116 | uru times ashgab: the sign uru with ashgab inside
+U+1233A | 𒌺 | 113 | 116 | uru times bar: the sign uru with bar inside
+U+1233B | 𒌻 | 113 | 116 | uru times dun: the sign uru with dun inside
+U+1233C | 𒌼 | 113 | 116 | uru times ga: the sign uru with ga inside
+U+1233D | 𒌽 | 113 | 116 | uru times gal: the sign uru with gal inside
+U+1233E | 𒌾 | 113 | 116 | uru times gan2 tenu: the sign uru with gan2 tenu inside
+U+1233F | 𒌿 | 113 | 116 | uru times gar: the sign uru with gar inside
+U+12340 | 𒍀 | 119 | 116 | uru times gu: the sign uru with gu inside
+U+12341 | 𒍁 | 113 | 116 | uru times ha: the sign uru with ha inside
+U+12342 | 𒍂 | 113 | 116 | uru times igi: the sign uru with igi inside
+U+12343 | 𒍃 | 124 | 116 | uru times im: the sign uru with im inside
+U+12344 | 𒍄 | 113 | 116 | uru times ish: the sign uru with ish inside
+U+12345 | 𒍅 | 113 | 116 | uru times ki: the sign uru with ki inside
+U+12346 | 𒍆 | 120 | 116 | uru times lum: the sign uru with lum inside
+U+12347 | 𒍇 | 107 | 116 | uru times min: the sign uru with min inside
+U+12348 | 𒍈 | 113 | 116 | uru times pa: the sign uru with pa inside
+U+12349 | 𒍉 | 113 | 116 | uru times she: the sign uru with she inside
+U+1234A | 𒍊 | 113 | 116 | uru times sig4: the sign uru with sig4 inside
+U+1234B | 𒍋 | 113 | 116 | uru times tu: the sign uru with tu inside
+U+1234C | 𒍌 | 116 | 116 | uru times u plus gud: the sign uru with u and gud inside
+U+1234D | 𒍍 | 113 | 116 | uru times ud: the sign uru with ud inside
+U+1234E | 𒍎 | 113 | 116 | uru times uruda: the sign uru with uruda inside
+U+1234F | 𒍏 | 167 | 91 | uruda: copper, two boxes of wedges side by side
+U+12350 | 𒍐 | 167 | 91 | uruda times u: the sign uruda with u inside
+U+12351 | 𒍑 | 117 | 108 | ush: a long lying wedge to an upright, below it a hooked wedge crossed by two uprights
+U+12352 | 𒍒 | 117 | 108 | ush times a: the sign ush with a inside
+U+12353 | 𒍓 | 117 | 108 | ush times ku: the sign ush with ku inside
+U+12354 | 𒍔 | 117 | 108 | ush times kur: the sign ush with kur inside
+U+12355 | 𒍕 | 117 | 108 | ush times tak4: the sign ush with tak4 inside
+U+12356 | 𒍖 | 161 | 130 | ushx: a box with a small star, then a diamond with crossed wedges, one small hook above and below
+U+12357 | 𒍗 | 197 | 48 | ush2: a lying wedge ending in a hook
+U+12358 | 𒍘 | 201 | 100 | ushumx: a pointed head with two uprights inside, then a hooked lying wedge
+U+12359 | 𒍙 | 237 | 109 | utuki: a small cross, two long wedges meeting over three uprights, then a crossed and hooked wedge
+U+1235A | 𒍚 | 166 | 86 | uz3: a fence of four uprights between two lying wedges, with a notched end
+U+1235B | 𒍛 | 179 | 86 | uz3 times kaskal: the sign uz3 with kaskal inside
+U+1235C | 𒍜 | 212 | 131 | uzu: a diamond with a cross in it, then a long fish body with uprights inside, fringed with small hooks
+U+1235D | 𒍝 | 62 | 89 | za: four short uprights in two rows of two
+U+1235E | 𒍞 | 101 | 95 | za tenu: four slanting wedges, two behind two
+U+1235F | 𒍟 | 104 | 122 | za squared times kur: the sign za squared with kur inside
+U+12360 | 𒍠 | 125 | 101 | zag: a comb of lying wedges, then a waisted box with four uprights inside
+U+12361 | 𒍡 | 145 | 92 | zamx: a lying wedge with a small slanting one, then two hooks and a point
+U+12362 | 𒍢 | 185 | 106 | ze2: two lying wedges running into two spreading ones, with a small crossed sign inside and a tall upright
+U+12363 | 𒍣 | 161 | 83 | zi: a long lying wedge across two uprights, with a row of five hooks above and below
+U+12364 | 𒍤 | 86 | 113 | zi over zi: the sign zi twice, one above the other
+U+12365 | 𒍥 | 80 | 109 | zi3: a leaning box full of lying wedges
+U+12366 | 𒍦 | 101 | 77 | zib: four short slanting wedges climbing to the right
+U+12367 | 𒍧 | 101 | 77 | zib kaba tenu: a slanting stair of four short wedges
+U+12368 | 𒍨 | 176 | 99 | zig: two lying wedges with a hook, then three hooks between two long lying wedges
+U+12369 | 𒍩 | 105 | 102 | ziz2: four long lying wedges crossed by a bent slanting one
+U+1236A | 𒍪 | 103 | 100 | zu: a lying wedge crossed by four uprights, between two spreading ones, against a tall upright
+U+1236B | 𒍫 | 202 | 96 | zu5: a small box of uprights joined to a larger one, long lying wedges reaching to the right
+U+1236C | 𒍬 | 202 | 96 | zu5 times a: the sign zu5 with a inside
+U+1236D | 𒍭 | 100 | 111 | zubur: three long slanting wedges with their heads at the lower right
+U+1236E | 𒍮 | 96 | 112 | zum: three wedges running to a point, then two pairs of wedges spreading to the right
+U+1236F | 𒍯 | 189 | 92 | kap elamite: two uprights, four stepped lying wedges, a hook and two uprights in a line
+U+12370 | 𒍰 | 147 | 89 | ab times nun: the sign ab with nun inside
+U+12371 | 𒍱 | 150 | 109 | ab2 times a: the sign ab2 with a inside
+U+12372 | 𒍲 | 124 | 107 | amar times kug: the sign amar with kug inside
+U+12373 | 𒍳 | 234 | 109 | dag kisim5 times u2 plus mash: the sign dag kisim5 with u2 and mash inside
+U+12374 | 𒍴 | 151 | 103 | dag3: two long lying wedges, the lower crossed by two uprights, then two slanting wedges and two uprights
+U+12375 | 𒍵 | 118 | 92 | dish plus shu: an upright wedge joined to the sign shu
+U+12376 | 𒍶 | 152 | 107 | dub times she: the sign dub with she inside
+U+12377 | 𒍷 | 161 | 108 | ezen times gud: the sign ezen with gud inside
+U+12378 | 𒍸 | 161 | 108 | ezen times she: the sign ezen with she inside
+U+12379 | 𒍹 | 158 | 114 | ga2 times an plus kak plus a: the sign ga2 with an and kak and a inside
+U+1237A | 𒍺 | 116 | 114 | ga2 times ash2: the sign ga2 with ash2 inside
+U+1237B | 𒍻 | 100 | 72 | ge22: one long wedge rising to the right
+U+1237C | 𒍼 | 173 | 122 | gig: a hook and two columns of lying wedges, then two small diamonds
+U+1237D | 𒍽 | 175 | 122 | hush: a horned head, an upright with a comb of lying wedges, and two long wedges meeting at the right
+U+1237E | 𒍾 | 197 | 89 | ka times anshe: the sign ka with anshe inside
+U+1237F | 𒍿 | 193 | 89 | ka times ash3: the sign ka with ash3 inside
+U+12380 | 𒎀 | 193 | 89 | ka times gish: the sign ka with gish inside
+U+12381 | 𒎁 | 193 | 89 | ka times gud: the sign ka with gud inside
+U+12382 | 𒎂 | 193 | 89 | ka times hi times ash2: the sign ka with hi and ash2 inside
+U+12383 | 𒎃 | 197 | 89 | ka times lum: the sign ka with lum inside
+U+12384 | 𒎄 | 193 | 89 | ka times pa: the sign ka with pa inside
+U+12385 | 𒎅 | 197 | 89 | ka times shul: the sign ka with shul inside
+U+12386 | 𒎆 | 197 | 89 | ka times tu: the sign ka with tu inside
+U+12387 | 𒎇 | 197 | 89 | ka times ur2: the sign ka with ur2 inside
+U+12388 | 𒎈 | 107 | 89 | lagab times gi: the sign lagab with gi inside
+U+12389 | 𒎉 | 159 | 115 | lu2 sheshig times bad: the sign lu2 with bad inside and pairs of small wedges at three corners
+U+1238A | 𒎊 | 188 | 93 | lu2 times esh2 plus lal: the sign lu2 with esh2 and lal inside
+U+1238B | 𒎋 | 159 | 93 | lu2 times shu: the sign lu2 with shu inside
+U+1238C | 𒎌 | 140 | 89 | mesh: an upright, a lying wedge and three large hooks
+U+1238D | 𒎍 | 115 | 103 | mush3 times za: the sign mush3 with za inside
+U+1238E | 𒎎 | 164 | 93 | na4: two wedges meeting over two uprights, then the four wedges of the sun sign
+U+1238F | 𒎏 | 141 | 92 | nin: three wedges running to a point, then a box with two lying wedges inside
+U+12390 | 𒎐 | 127 | 92 | nin9: three wedges running to a point, then a box with one lying wedge inside
+U+12391 | 𒎑 | 165 | 92 | ninda2 times bal: the sign ninda2 with bal inside
+U+12392 | 𒎒 | 165 | 92 | ninda2 times gi: the sign ninda2 with gi inside
+U+12393 | 𒎓 | 62 | 162 | nu11 turned a quarter: a diamond with a slanting ladder inside and an upright above and below
+U+12394 | 𒎔 | 251 | 96 | pesh2, second form: a large hook, uprights with three lying wedges, then a stepped group with short uprights
+U+12395 | 𒎕 | 67 | 79 | pir2: two short slanting wedges and two uprights in a line
+U+12396 | 𒎖 | 159 | 89 | sag times igi gunu: the sign sag with igi gunu inside
+U+12397 | 𒎗 | 113 | 85 | ti2: four short slanting wedges in a stepped group
+U+12398 | 𒎘 | 141 | 89 | um times me: the sign um with me inside
+U+12399 | 𒎙 | 83 | 92 | u u: two large hooks side by side
+U+12400 | 𒐀 | 318 | 25 | two ash: two short lying wedges in one row
+U+12401 | 𒐁 | 472 | 25 | three ash: three short lying wedges in one row
+U+12402 | 𒐂 | 154 | 51 | four ash: four short lying wedges in two rows
+U+12403 | 𒐃 | 229 | 51 | five ash: five short lying wedges in two rows
+U+12404 | 𒐄 | 229 | 51 | six ash: six short lying wedges in two rows
+U+12405 | 𒐅 | 304 | 51 | seven ash: seven short lying wedges in two rows
+U+12406 | 𒐆 | 304 | 51 | eight ash: eight short lying wedges in two rows
+U+12407 | 𒐇 | 379 | 51 | nine ash: nine short lying wedges in two rows
+U+12408 | 𒐈 | 86 | 89 | three dish: three tall upright wedges side by side
+U+12409 | 𒐉 | 57 | 89 | four dish: two rows of two upright wedges
+U+1240A | 𒐊 | 86 | 89 | five dish: three upright wedges over two
+U+1240B | 𒐋 | 86 | 89 | six dish: two rows of three upright wedges
+U+1240C | 𒐌 | 116 | 89 | seven dish: four upright wedges over three
+U+1240D | 𒐍 | 116 | 89 | eight dish: two rows of four upright wedges
+U+1240E | 𒐎 | 145 | 89 | nine dish: two rows of four upright wedges and a tall one at the right
+U+1240F | 𒐏 | 59 | 89 | four u: four hook wedges in two rows
+U+12410 | 𒐐 | 84 | 89 | five u: five hook wedges in two rows
+U+12411 | 𒐑 | 84 | 89 | six u: six hook wedges in two rows
+U+12412 | 𒐒 | 109 | 89 | seven u: seven hook wedges in two rows
+U+12413 | 𒐓 | 109 | 89 | eight u: eight hook wedges in two rows
+U+12414 | 𒐔 | 135 | 89 | nine u: nine hook wedges in two rows
+U+12415 | 𒐕 | 35 | 107 | one gesh2: one big upright wedge with a wide head
+U+12416 | 𒐖 | 65 | 107 | two gesh2: two big upright wedges with a wide head
+U+12417 | 𒐗 | 94 | 107 | three gesh2: three big upright wedges with a wide head
+U+12418 | 𒐘 | 65 | 107 | four gesh2: four big upright wedges with a wide head, in two rows
+U+12419 | 𒐙 | 94 | 107 | five gesh2: five big upright wedges with a wide head, in two rows
+U+1241A | 𒐚 | 94 | 107 | six gesh2: six big upright wedges with a wide head, in two rows
+U+1241B | 𒐛 | 124 | 107 | seven gesh2: seven big upright wedges with a wide head, in two rows
+U+1241C | 𒐜 | 124 | 107 | eight gesh2: eight big upright wedges with a wide head, in two rows
+U+1241D | 𒐝 | 153 | 107 | nine gesh2: nine big upright wedges with a wide head, in two rows
+U+1241E | 𒐞 | 49 | 107 | one geshu: one big upright wedge, each crossed by a hook
+U+1241F | 𒐟 | 88 | 107 | two geshu: two big upright wedges, each crossed by a hook
+U+12420 | 𒐠 | 128 | 107 | three geshu: three big upright wedges, each crossed by a hook
+U+12421 | 𒐡 | 67 | 107 | four geshu: four big upright wedges, each crossed by a hook
+U+12422 | 𒐢 | 96 | 107 | five geshu: five big upright wedges, each crossed by a hook
+U+12423 | 𒐣 | 191 | 100 | two shar2: two diamonds of four wedges in a row
+U+12424 | 𒐤 | 283 | 100 | three shar2: three diamonds of four wedges in a row
+U+12425 | 𒐥 | 97 | 197 | three shar2: three diamonds of four wedges in two rows
+U+12426 | 𒐦 | 97 | 197 | four shar2: four diamonds of four wedges in two rows
+U+12427 | 𒐧 | 143 | 197 | five shar2: five diamonds of four wedges in two rows
+U+12428 | 𒐨 | 143 | 197 | six shar2: six diamonds of four wedges in two rows
+U+12429 | 𒐩 | 190 | 197 | seven shar2: seven diamonds of four wedges in two rows
+U+1242A | 𒐪 | 190 | 197 | eight shar2: eight diamonds of four wedges in two rows
+U+1242B | 𒐫 | 237 | 197 | nine shar2: nine diamonds of four wedges in two rows
+U+1242C | 𒐬 | 98 | 100 | one sharu: one diamond of four wedges, a hook inside
+U+1242D | 𒐭 | 191 | 100 | two sharu: two diamonds of four wedges, a hook inside each
+U+1242E | 𒐮 | 283 | 100 | three sharu: three diamonds of four wedges, a hook inside each
+U+1242F | 𒐯 | 97 | 197 | three sharu: three diamonds of four wedges, a hook inside each
+U+12430 | 𒐰 | 97 | 197 | four sharu: four diamonds of four wedges, a hook inside each
+U+12431 | 𒐱 | 143 | 197 | five sharu: five diamonds of four wedges, a hook inside each
+U+12432 | 𒐲 | 89 | 108 | shar2 times gal plus dish: a diamond with the sign gal and an upright wedge inside
+U+12433 | 𒐳 | 89 | 108 | shar2 times gal plus min: a diamond with the sign gal and two upright wedges inside
+U+12434 | 𒐴 | 49 | 99 | one buru: one big hook, two short wedges across each arm
+U+12435 | 𒐵 | 89 | 99 | two buru: two big hooks, two short wedges across each arm
+U+12436 | 𒐶 | 128 | 99 | three buru: three big hooks, two short wedges across each arm
+U+12437 | 𒐷 | 47 | 188 | three buru: three big hooks, two short wedges across each arm
+U+12438 | 𒐸 | 47 | 188 | four buru: four big hooks, two short wedges across each arm
+U+12439 | 𒐹 | 67 | 188 | five buru: five big hooks, two short wedges across each arm
+U+1243A | 𒐺 | 116 | 77 | esh16: three long lying wedges, one below the other
+U+1243B | 𒐻 | 148 | 53 | esh21: two short lying wedges over one
+U+1243C | 𒐼 | 86 | 89 | limmu: three upright wedges over one
+U+1243D | 𒐽 | 127 | 77 | limmu4: three rows of lying wedges, two in the first row
+U+1243E | 𒐾 | 86 | 89 | limmu a: two upright wedges over one, and a tall one at the right
+U+1243F | 𒐿 | 86 | 89 | limmu b: one upright wedge over another, and two tall ones at the right
+U+12440 | 𒑀 | 116 | 77 | ash9: three rows of two lying wedges
+U+12441 | 𒑁 | 171 | 77 | imin3: three rows of lying wedges, three in the first row and two in the others
+U+12442 | 𒑂 | 72 | 106 | imin a: two rows of three upright wedges over one
+U+12443 | 𒑃 | 116 | 89 | imin b: two rows of three upright wedges and a tall one at the right
+U+12444 | 𒑄 | 73 | 106 | ussu: two rows of three upright wedges over two
+U+12445 | 𒑅 | 174 | 77 | ussu3: three rows of two lying wedges, two more at the right
+U+12446 | 𒑆 | 73 | 106 | ilimmu: three rows of three upright wedges
+U+12447 | 𒑇 | 151 | 77 | ilimmu3: three rows of three lying wedges
+U+12448 | 𒑈 | 100 | 84 | ilimmu4: three slanting wedges in a row that falls to the right
+U+12449 | 𒑉 | 24 | 105 | ilimmu a: three short upright wedges, one below the other
+U+1244A | 𒑊 | 120 | 39 | two ash tenu: two slanting wedges side by side
+U+1244B | 𒑋 | 107 | 53 | three ash tenu: three slanting wedges side by side
+U+1244C | 𒑌 | 139 | 57 | four ash tenu: two rows of two slanting wedges
+U+1244D | 𒑍 | 131 | 65 | five ash tenu: slanting wedges, three and then two
+U+1244E | 𒑎 | 126 | 71 | six ash tenu: two groups of three slanting wedges
+U+1244F | 𒑏 | 100 | 89 | one ban2: a lying and an upright wedge that cross
+U+12450 | 𒑐 | 100 | 89 | two ban2: two lying wedges crossed by an upright wedge
+U+12451 | 𒑑 | 78 | 89 | three ban2: three lying wedges crossed by an upright wedge
+U+12452 | 𒑒 | 90 | 89 | four ban2: three lying wedges crossed by an upright wedge, a hook at the right
+U+12453 | 𒑓 | 75 | 89 | four ban2: four lying wedges crossed by an upright wedge
+U+12454 | 𒑔 | 93 | 89 | five ban2: three lying wedges crossed by an upright wedge, two hooks at the right
+U+12455 | 𒑕 | 75 | 89 | five ban2: five lying wedges crossed by an upright wedge
+U+12456 | 𒑖 | 28 | 89 | nigidamin: two upright wedges, one below the other
+U+12457 | 𒑗 | 57 | 89 | nigidaesh: two upright wedges, one below the other, and a tall one at the right
+U+12458 | 𒑘 | 163 | 46 | one eshe3: a lying wedge and a hook at its tail
+U+12459 | 𒑙 | 88 | 85 | two eshe3: two rows of a lying wedge with a hook at its tail
+U+1245A | 𒑚 | 100 | 98 | one third: a slanting wedge under a leaning and an upright one
+U+1245B | 𒑛 | 100 | 98 | two thirds: a slanting wedge under a leaning, a short and a tall upright one
+U+1245C | 𒑜 | 100 | 98 | five sixths: a slanting wedge under a leaning, a short and two stacked upright ones
+U+1245D | 𒑝 | 81 | 84 | one third: an upright wedge over a hook, a round cup mark at the right
+U+1245E | 𒑞 | 84 | 84 | two thirds: an upright wedge over a hook, two round cup marks at the right
+U+1245F | 𒑟 | 66 | 101 | one eighth ash: an upright wedge crossed low by a slanting one
+U+12460 | 𒑠 | 100 | 73 | one quarter ash: one slanting wedge with its head at the upper right
+U+12461 | 𒑡 | 162 | 90 | one sixth: three stepped lying wedges, a short slanting wedge before each
+U+12462 | 𒑢 | 187 | 67 | one quarter: two stepped lying wedges, a short slanting wedge before each
+U+12463 | 𒑣 | 60 | 96 | one quarter gur: a leaning wedge over a roof of two
+U+12464 | 𒑤 | 59 | 103 | one half gur: a leaning wedge over two roofs of two
+U+12465 | 𒑥 | 121 | 89 | elamite one third: four lying wedges between two tall upright ones
+U+12466 | 𒑦 | 150 | 89 | elamite two thirds: two upright wedges, four lying ones and another upright one
+U+12467 | 𒑧 | 91 | 95 | elamite forty: three lying wedges, a hook at the tail of the first
+U+12468 | 𒑨 | 79 | 110 | elamite fifty: three lying wedges, hooks at the tails of the first and last
+U+12469 | 𒑩 | 60 | 98 | four u: three hooks that climb to the right and a big one below
+U+1246A | 𒑪 | 72 | 98 | five u: three hooks that climb to the right and two bigger ones beside them
+U+1246B | 𒑫 | 86 | 87 | six u: two slanting rows of three hooks
+U+1246C | 𒑬 | 66 | 100 | seven u: two slanting rows of three hooks and a big one below
+U+1246D | 𒑭 | 77 | 99 | eight u: two slanting rows of three hooks and two bigger ones below
+U+1246E | 𒑮 | 89 | 87 | nine u: three slanting rows of three hooks
+U+1246F | 𒑯 | not measured | not measured | seven ash tenu: slanting wedges, three and then four
+U+12470 | 𒑰 | 28 | 89 | Old Assyrian word divider: one tall upright wedge
+U+12471 | 𒑱 | 33 | 89 | vertical colon: two hooks, one below the other
+U+12472 | 𒑲 | 100 | 59 | diagonal colon: two slanting wedges in a row that falls to the right
+U+12473 | 𒑳 | 100 | 84 | diagonal tricolon: three slanting wedges in a row that falls to the right
+U+12474 | 𒑴 | 100 | 109 | diagonal quadcolon: four slanting wedges in a row that falls to the right
+U+12475 | 𒑵 | not measured | not measured | eight ash tenu: two groups of four slanting wedges
+U+12476 | 𒑶 | not measured | not measured | nine ash tenu: three groups of three slanting wedges
+U+12477 | 𒑷 | not measured | not measured | ash times one dish tenu: a long lying wedge crossed by one slanting wedge
+U+12478 | 𒑸 | not measured | not measured | ash times two dish tenu: a long lying wedge crossed by two slanting wedges
+U+12479 | 𒑹 | not measured | not measured | ash times three dish tenu: a long lying wedge crossed by three slanting wedges
+U+1247A | 𒑺 | not measured | not measured | ash times four dish tenu: a long lying wedge crossed by four slanting wedges
+U+1247B | 𒑻 | not measured | not measured | ash times five dish tenu: a long lying wedge crossed by five slanting wedges
+U+1247C | 𒑼 | not measured | not measured | ash times six dish tenu: a long lying wedge crossed by six slanting wedges
+U+1247D | 𒑽 | not measured | not measured | ash times seven dish tenu: a long lying wedge crossed by seven slanting wedges
+U+1247E | 𒑾 | not measured | not measured | ash times eight dish tenu: a long lying wedge crossed by eight slanting wedges
+U+1247F | 𒑿 | not measured | not measured | ash times nine dish tenu: a long lying wedge crossed by nine slanting wedges
+U+12480 | 𒒀 | 147 | 89 | ab times nun tenu: a window frame that opens to the right, inside it a slanting wedge crossed by three others
+U+12481 | 𒒁 | 147 | 89 | ab times shu2: a window frame that opens to the right, inside it two short crossing wedges
+U+12482 | 𒒂 | 188 | 89 | ad times esh2: a row of lying wedges with uprights, and a rope shape before a tall upright
+U+12483 | 𒒃 | 136 | 85 | bad times dish tenu: a lying wedge crossed by a slanting one, a hook at the right
+U+12484 | 𒒄 | 241 | 133 | bahar2 times ab2: a comb and a large crossed shape, inside it a hook and two wedges that meet
+U+12485 | 𒒅 | 241 | 133 | bahar2 times ni: a comb and a large crossed shape, inside it a slanting ladder and a small pointed pot
+U+12486 | 𒒆 | 241 | 133 | bahar2 times za: a comb and a large crossed shape, inside it four short upright wedges
+U+12487 | 𒒇 | 183 | 106 | bu over bu times na2: two rows of crossed wedges with long tails, and a small bed between them
+U+12488 | 𒒈 | 135 | 90 | da times tak4: an arm shape with a fence of five wedges, a small rack inside
+U+12489 | 𒒉 | 115 | 101 | dag times kur: a stepped frame closed by an angle at the right, three short wedges inside
+U+1248A | 𒒊 | 170 | 101 | dim times igi: a mast with a crossed diamond, inside it a hook, an upright and a lying wedge
+U+1248B | 𒒋 | 170 | 101 | dim times u u u: a mast with a crossed diamond, inside it three hooks
+U+1248C | 𒒌 | 141 | 90 | dim2 times ud: a bent frame with a small sun shape inside
+U+1248D | 𒒍 | 149 | 129 | dug times anshe: a pointed pot lying on its side, inside it a donkey head: a small crossed diamond, combs and two meeting wedges
+U+1248E | 𒒎 | 160 | 136 | dug times ash: a pointed pot lying on its side, inside it a lying wedge that runs out at the point, and an upright across the lower edge
+U+1248F | 𒒏 | 145 | 132 | dug times ash at left: a pointed pot lying on its side, inside it a lying wedge through the neck, and an upright across the lower edge
+U+12490 | 𒒐 | 149 | 129 | dug times din: a pointed pot lying on its side, inside it two hooks and two wedges that meet
+U+12491 | 𒒑 | 149 | 129 | dug times dun: a pointed pot lying on its side, inside it a branching group and a comb
+U+12492 | 𒒒 | 149 | 129 | dug times erin2: a pointed pot lying on its side, inside it four short slanting wedges in a zigzag
+U+12493 | 𒒓 | 149 | 129 | dug times ga: a pointed pot lying on its side, inside it a milk jar: lying wedges closed by a point
+U+12494 | 𒒔 | 149 | 129 | dug times gi: a pointed pot lying on its side, inside it a reed: a lying wedge crossed by uprights and small leaves
+U+12495 | 𒒕 | 149 | 129 | dug times gir2 gunu: a pointed pot lying on its side, inside it a dagger: crossed wedges and a point
+U+12496 | 𒒖 | 149 | 129 | dug times gish: a pointed pot lying on its side, inside it two uprights joined by two lying wedges
+U+12497 | 𒒗 | 149 | 129 | dug times ha: a pointed pot lying on its side, inside it a fish sign of four short uprights and two hooks
+U+12498 | 𒒘 | 149 | 129 | dug times hi: a pointed pot lying on its side, inside it a diamond
+U+12499 | 𒒙 | 149 | 129 | dug times igi gunu: a pointed pot lying on its side, inside it a hook over four lying wedges, an upright and a lying wedge
+U+1249A | 𒒚 | 149 | 129 | dug times kaskal: a pointed pot lying on its side, inside it crossing roads: two pairs of crossing wedges
+U+1249B | 𒒛 | 149 | 129 | dug times kur: a pointed pot lying on its side, inside it three short slanting wedges
+U+1249C | 𒒜 | 149 | 129 | dug times kushu2: a pointed pot lying on its side, inside it a water creature: three wedges that meet a hook, and an upright
+U+1249D | 𒒝 | 171 | 128 | dug times kushu2 plus kaskal: a pointed pot lying on its side, inside it a water creature sign and crossing roads
+U+1249E | 𒒞 | 171 | 128 | dug times lak-020: a pointed pot lying on its side, inside it two long crossing lines with twigs and a small fork
+U+1249F | 𒒟 | 149 | 129 | dug times lam: a pointed pot lying on its side, inside it two long slanting wedges crossed by others, with uprights
+U+124A0 | 𒒠 | 149 | 129 | dug times lam times kur: a pointed pot lying on its side, inside it slanting wedges with uprights, and three short wedges
+U+124A1 | 𒒡 | 149 | 129 | dug times luh plus gish: a pointed pot lying on its side, inside it a comb with four uprights, and two uprights joined by lying wedges
+U+124A2 | 𒒢 | 149 | 129 | dug times mash: a pointed pot lying on its side, inside it a lying and an upright wedge that cross
+U+124A3 | 𒒣 | 149 | 129 | dug times mes: a pointed pot lying on its side, inside it two joined boxes, the second filled with uprights
+U+124A4 | 𒒤 | 149 | 129 | dug times mi: a pointed pot lying on its side, inside it a hook and two columns of four lying wedges
+U+124A5 | 𒒥 | 149 | 129 | dug times ni: a pointed pot lying on its side, inside it two meeting wedges, the lower crossed by two uprights
+U+124A6 | 𒒦 | 149 | 129 | dug times pi: a pointed pot lying on its side, inside it two hooks, an upright and a lying wedge
+U+124A7 | 𒒧 | 149 | 129 | dug times she: a pointed pot lying on its side, inside it an ear of barley: two rows of five hooks
+U+124A8 | 𒒨 | 149 | 129 | dug times si gunu: a pointed pot lying on its side, inside it a horn shape with short lying wedges
+U+124A9 | 𒒩 | 116 | 94 | e2 times kur: a stepped house frame, inside it three short slanting wedges
+U+124AA | 𒒪 | 115 | 96 | e2 times pap: a stepped house frame, inside it two crossing wedges
+U+124AB | 𒒫 | 187 | 94 | erin2 x: a zigzag group, a kite, a ladder and a pointed flag
+U+124AC | 𒒬 | 101 | 102 | esh2 crossing esh2: two rope ladders that cross
+U+124AD | 𒒭 | 199 | 109 | ezen sheshig times ash: a box with arms at both sides and short strokes across its edges, inside it a lying wedge
+U+124AE | 𒒮 | 199 | 109 | ezen sheshig times hi: a box with arms at both sides and short strokes across its edges, inside it a diamond
+U+124AF | 𒒯 | 199 | 109 | ezen sheshig times igi gunu: a box with arms at both sides and short strokes across its edges, inside it a hook over four lying wedges, an upright and a lying wedge
+U+124B0 | 𒒰 | 199 | 109 | ezen sheshig times la: a box with arms at both sides and short strokes across its edges, inside it a small comb and a ladder
+U+124B1 | 𒒱 | 199 | 109 | ezen sheshig times lal: a box with arms at both sides and short strokes across its edges, inside it an upright wedge and a lying one at its head
+U+124B2 | 𒒲 | 199 | 109 | ezen sheshig times me: a box with arms at both sides and short strokes across its edges, inside it an upright wedge and a lying one at its middle
+U+124B3 | 𒒳 | 199 | 109 | ezen sheshig times mes: a box with arms at both sides and short strokes across its edges, inside it two joined boxes, the second filled with uprights
+U+124B4 | 𒒴 | 199 | 109 | ezen sheshig times su: a box with arms at both sides and short strokes across its edges, inside it a net of two lying wedges and four uprights
+U+124B5 | 𒒵 | 199 | 109 | ezen times su: a box with arms at both sides, inside it a net of two lying wedges and four uprights
+U+124B6 | 𒒶 | 215 | 109 | ga2 times bahar2: a long box, inside it a comb and a large crossed shape
+U+124B7 | 𒒷 | 167 | 109 | ga2 times dim gunu: a long box, inside it a mast with a hatched diamond
+U+124B8 | 𒒸 | 167 | 109 | ga2 times dug times igi gunu: a long box, inside it a pointed pot that holds a hook, four lying wedges and an upright
+U+124B9 | 𒒹 | 167 | 109 | ga2 times dug times kaskal: a long box, inside it a pointed pot that holds crossing wedges
+U+124BA | 𒒺 | 167 | 109 | ga2 times eren: a long box, inside it a cedar: a ladder and a comb on a long lying wedge
+U+124BB | 𒒻 | 167 | 109 | ga2 times ga: a long box, inside it a milk jar: lying wedges closed by a point
+U+124BC | 𒒼 | 167 | 109 | ga2 times gar plus di: a long box, inside it a bowl shape, and a diamond with two lying wedges
+U+124BD | 𒒽 | 215 | 109 | ga2 times gar plus ne: a long box, inside it a bowl shape, and a brazier of short wedges
+U+124BE | 𒒾 | 167 | 109 | ga2 times ha plus a: a long box, inside it a fish sign and a water sign of upright wedges
+U+124BF | 𒒿 | 167 | 109 | ga2 times kushu2 plus kaskal: a long box, inside it a water creature sign and crossing roads
+U+124C0 | 𒓀 | 136 | 109 | ga2 times lam: a long box, inside it two long slanting wedges crossed by others, with uprights
+U+124C1 | 𒓁 | 136 | 109 | ga2 times lam times kur: a long box, inside it slanting wedges with uprights, and three short wedges
+U+124C2 | 𒓂 | 167 | 109 | ga2 times luh: a long box, inside it a comb with four tall uprights
+U+124C3 | 𒓃 | 215 | 109 | ga2 times mush: a long box, inside it a snake: crossed wedges and a tail that ends in a hook
+U+124C4 | 𒓄 | 167 | 109 | ga2 times ne: a long box, inside it a brazier of short slanting and lying wedges
+U+124C5 | 𒓅 | 136 | 109 | ga2 times ne plus e2: a long box, inside it a small brazier above a small house
+U+124C6 | 𒓆 | 136 | 109 | ga2 times ne plus gi: a long box, inside it a small brazier above a small reed
+U+124C7 | 𒓇 | 167 | 109 | ga2 times shim: a long box, inside it a perfume jar: lying wedges with uprights, a point and a hook
+U+124C8 | 𒓈 | 136 | 109 | ga2 times ziz2: a long box, inside it four lying wedges crossed by a slanting one
+U+124C9 | 𒓉 | 114 | 110 | gaba rotated ninety degrees: two tall uprights with four slanting wedges on each outer side
+U+124CA | 𒓊 | 129 | 134 | geshtin times u: a vine: two forked stems, a large point, a hook inside
+U+124CB | 𒓋 | 146 | 130 | gish times gish crossing gish: a wood sign with two more wood signs crossed over it
+U+124CC | 𒓌 | 147 | 106 | gu2 times igi gunu: a neck shape with a diamond that holds a hook, lying wedges and an upright
+U+124CD | 𒓍 | 233 | 94 | gud plus gish times tak4: an ox head, then a box with a small rack inside
+U+124CE | 𒓎 | 163 | 122 | ha tenu gunu: a fish shape filled with upright lines, a fin on each side
+U+124CF | 𒓏 | 43 | 144 | hi times ash over hi times ash: two diamonds one above the other, a lying wedge in each
+U+124D0 | 𒓐 | 191 | 92 | ka times bu: a head with a square mouth, inside it a long reed of crossed wedges
+U+124D1 | 𒓑 | 191 | 92 | ka times ka: a head with a square mouth, inside it a small copy of the same head
+U+124D2 | 𒓒 | 191 | 92 | ka times u u u: a head with a square mouth, inside it three hooks
+U+124D3 | 𒓓 | 191 | 92 | ka times ur: a head with a square mouth, inside it a dog: a low box with a wedge inside
+U+124D4 | 𒓔 | 95 | 89 | lagab times zu over zu: a box with two small nets inside, one above the other
+U+124D5 | 𒓕 | 242 | 48 | lak-003: a short lying wedge before a very big one
+U+124D6 | 𒓖 | 302 | 57 | lak-021: a big lying wedge through two rings, crossing wedges at the end
+U+124D7 | 𒓗 | 162 | 147 | lak-025: two long rows with slanting ladders and two diamonds between them
+U+124D8 | 𒓘 | 110 | 109 | lak-030: a hatched fan before a tall upright, a small point inside
+U+124D9 | 𒓙 | 99 | 121 | lak-050: a hatched point between two uprights, a lying wedge through it
+U+124DA | 𒓚 | 90 | 130 | lak-051: a point with short lying wedges before a big upright
+U+124DB | 𒓛 | 237 | 98 | lak-062: a frame, crossed wedges and a bound bundle at the right
+U+124DC | 𒓜 | 104 | 174 | lak-079 over lak-079 gunu: two rows with a ladder between them, each ending in a triangle with a star
+U+124DD | 𒓝 | 164 | 143 | lak-080: a fence of upright lines behind a long lying wedge, two uprights at the right
+U+124DE | 𒓞 | 74 | 180 | lak-081 over lak-081: two rows of a big wedge that enters a hatched box
+U+124DF | 𒓟 | 194 | 51 | lak-092: two lying wedges before a big one
+U+124E0 | 𒓠 | 61 | 178 | lak-130: a standing figure: two bars above, uprights, and a ladder for legs
+U+124E1 | 𒓡 | 139 | 123 | lak-142: a net: a hatched slanting box with a handle at the lower left
+U+124E2 | 𒓢 | 101 | 211 | lak-210: a long band of hooks crossed by an upright band of hooks
+U+124E3 | 𒓣 | 135 | 153 | lak-219: three small twigs, then a hatched fish shape with a forked tail
+U+124E4 | 𒓤 | 257 | 89 | lak-220: two rows of hooks, then three lying wedges, two of them with combs
+U+124E5 | 𒓥 | 95 | 170 | lak-225: a fish with fins above and below and a forked tail
+U+124E6 | 𒓦 | 225 | 103 | lak-228: a comb, then a fish with a hook for a tail and wedges inside
+U+124E7 | 𒓧 | 133 | 75 | lak-238: a big lying wedge crossed by two slanting lines
+U+124E8 | 𒓨 | 137 | 109 | lak-265: small wedges at the left and an open box at the right
+U+124E9 | 𒓩 | 115 | 135 | lak-266: a dense group of uprights and lying wedges in steps
+U+124EA | 𒓪 | 158 | 162 | lak-343: a bird or fish with a head, a long body and two feathered wings
+U+124EB | 𒓫 | 102 | 179 | lak-347: a fish filled with upright lines, one fin above and one below
+U+124EC | 𒓬 | 131 | 179 | lak-348: a fish filled with upright lines, two fins on each side and a double tail
+U+124ED | 𒓭 | 118 | 142 | lak-383: two small points, a ladder and a large open point with an upright
+U+124EE | 𒓮 | 167 | 89 | lak-384: a hook, four lying wedges and a point that crosses before an upright
+U+124EF | 𒓯 | 223 | 78 | lak-390: two slanting wedges, four lying ones and a very big lying wedge
+U+124F0 | 𒓰 | 236 | 109 | lak-441: a diamond with a crossed sign inside, then a long crossed wedge with a hook
+U+124F1 | 𒓱 | 121 | 161 | lak-449: a long pointed shape with folded wings at the left
+U+124F2 | 𒓲 | 121 | 161 | lak-449 times gu: a long pointed shape with folded wings at the left, inside it a small pointed shape with a forked tail
+U+124F3 | 𒓳 | 121 | 161 | lak-449 times igi: a long pointed shape with folded wings at the left, inside it a hook, an upright and a lying wedge
+U+124F4 | 𒓴 | 121 | 161 | lak-449 times pap plus lu3: a long pointed shape with folded wings at the left, inside it crossing wedges and a net of short lying wedges
+U+124F5 | 𒓵 | 121 | 161 | lak-449 times pap plus pap plus lu3: a long pointed shape with folded wings at the left, inside it two pairs of crossing wedges and a net of short lying wedges
+U+124F6 | 𒓶 | 121 | 161 | lak-449 times u2 plus ba: a long pointed shape with folded wings at the left, inside it a plant sign of crossed wedges, and a small open shape
+U+124F7 | 𒓷 | 178 | 119 | lak-450: a bent bow, a ring with rays and a large point
+U+124F8 | 𒓸 | 97 | 121 | lak-457: a star: a ring with eleven wedges round it
+U+124F9 | 𒓹 | 120 | 151 | lak-470: two uprights and a slanting wedge, then a comb crossed by an upright
+U+124FA | 𒓺 | 203 | 94 | lak-483: a long box with a zigzag in its upper edge
+U+124FB | 𒓻 | 187 | 100 | lak-490: a ring between two uprights, four wedges run to the corners
+U+124FC | 𒓼 | 220 | 100 | lak-492: a bundle of long lines tied in the middle between two uprights
+U+124FD | 𒓽 | 79 | 151 | lak-493: a ring with four rays between two lying wedges, a zigzag at the right
+U+124FE | 𒓾 | 216 | 104 | lak-495: wedges with their heads at the right, two forks and a comb
+U+124FF | 𒓿 | 188 | 127 | lak-550: a large pointed pot with four short uprights and one tall upright inside
+U+12500 | 𒔀 | 170 | 110 | lak-608: a box filled with a square grid, with two lying wedges before it
+U+12501 | 𒔁 | 146 | 161 | lak-617: a box with arms at the sides and small stands above and below
+U+12502 | 𒔂 | 146 | 161 | lak-617 times ash: a box with arms at the sides and small stands above and below, inside it a lying wedge
+U+12503 | 𒔃 | 146 | 161 | lak-617 times bad: a box with arms at the sides and small stands above and below, inside it a lying wedge with a hook at its tail
+U+12504 | 𒔄 | 146 | 161 | lak-617 times dun3 gunu gunu: a box with arms at the sides and small stands above and below, inside it small ladders and a comb
+U+12505 | 𒔅 | 146 | 161 | lak-617 times ku3: a box with arms at the sides and small stands above and below, inside it a bent band with short strokes, a precious metal sign
+U+12506 | 𒔆 | 146 | 161 | lak-617 times la: a box with arms at the sides and small stands above and below, inside it a small comb and a ladder
+U+12507 | 𒔇 | 146 | 161 | lak-617 times tar: a box with arms at the sides and small stands above and below, inside it two slanting wedges and an upright
+U+12508 | 𒔈 | 146 | 161 | lak-617 times te: a box with arms at the sides and small stands above and below, inside it a diamond with an upright inside and one behind it
+U+12509 | 𒔉 | 146 | 161 | lak-617 times u2: a box with arms at the sides and small stands above and below, inside it a plant sign: two lying wedges crossed by four uprights
+U+1250A | 𒔊 | 146 | 161 | lak-617 times ud: a box with arms at the sides and small stands above and below, inside it a sun shape of four wedges
+U+1250B | 𒔋 | 146 | 161 | lak-617 times uruda: a box with arms at the sides and small stands above and below, inside it two joined boxes
+U+1250C | 𒔌 | 159 | 106 | lak-636: a box that narrows to the right with a half moon inside
+U+1250D | 𒔍 | 172 | 108 | lak-648: an open box on legs with a lying wedge above it
+U+1250E | 𒔎 | 167 | 109 | lak-648 times dub: a box with three lying wedges at the left, inside it a tablet: a small and a large box with uprights
+U+1250F | 𒔏 | 167 | 109 | lak-648 times ga: a box with three lying wedges at the left, inside it a milk jar: lying wedges closed by a point
+U+12510 | 𒔐 | 167 | 109 | lak-648 times igi: a box with three lying wedges at the left, inside it a hook, an upright and a lying wedge
+U+12511 | 𒔑 | 167 | 109 | lak-648 times igi gunu: a box with three lying wedges at the left, inside it a hook over four lying wedges, an upright and a lying wedge
+U+12512 | 𒔒 | 167 | 109 | lak-648 times ni: a box with three lying wedges at the left, inside it two meeting wedges, the lower crossed by two uprights
+U+12513 | 𒔓 | 167 | 109 | lak-648 times pap plus pap plus lu3: a box with three lying wedges at the left, inside it two pairs of crossing wedges above a net
+U+12514 | 𒔔 | 248 | 109 | lak-648 times shesh plus ki: a box with three lying wedges at the left, inside it a bird sign with a forked end, and a diamond with four lying wedges
+U+12515 | 𒔕 | 167 | 109 | lak-648 times ud: a box with three lying wedges at the left, inside it a sun shape of four wedges
+U+12516 | 𒔖 | 167 | 109 | lak-648 times uruda: a box with three lying wedges at the left, inside it two joined boxes
+U+12517 | 𒔗 | 119 | 116 | lak-724: a box with two lying wedges inside, a slanting wedge across each
+U+12518 | 𒔘 | 269 | 106 | lak-749: a fence, crossed wedges and a second small fence at the right
+U+12519 | 𒔙 | 215 | 115 | lu2 gunu times ash: a man lying down with six short uprights below, a lying wedge inside
+U+1251A | 𒔚 | 193 | 128 | lu2 times dish: a man lying down, inside it a tall upright through the back
+U+1251B | 𒔛 | 201 | 123 | lu2 times hal: a man lying down, inside it a star of three crossing wedges on the back
+U+1251C | 𒔜 | 201 | 123 | lu2 times pap: a man lying down, inside it two crossing wedges on the back
+U+1251D | 𒔝 | 214 | 132 | lu2 times pap plus pap plus lu3: a man lying down with two pairs of crossing wedges and a net inside
+U+1251E | 𒔞 | 208 | 123 | lu2 times tak4: a man lying down, inside it a rack of uprights on the back
+U+1251F | 𒔟 | 231 | 92 | mi plus za7: a large hook, two columns of four lying wedges, two round cup marks
+U+12520 | 𒔠 | 118 | 123 | mush over mush times ga: two snakes one above the other, a milk jar between them
+U+12521 | 𒔡 | 118 | 123 | mush over mush times kak: two snakes one above the other, a small peg between them
+U+12522 | 𒔢 | 174 | 103 | ninda2 times dim gunu: two long lying wedges with a forked pair at the left, inside it a mast with a hatched diamond
+U+12523 | 𒔣 | 165 | 103 | ninda2 times gish: two long lying wedges with a forked pair at the left, inside it two uprights joined by two lying wedges
+U+12524 | 𒔤 | 165 | 103 | ninda2 times gul: two long lying wedges with a forked pair at the left, inside it a hook, then two joined boxes with a hook inside
+U+12525 | 𒔥 | 165 | 103 | ninda2 times hi: two long lying wedges with a forked pair at the left, inside it a diamond
+U+12526 | 𒔦 | 165 | 103 | ninda2 times kesh2: two long lying wedges with a forked pair at the left, inside it a ladder between two small combs
+U+12527 | 𒔧 | 165 | 103 | ninda2 times lak-050: two long lying wedges with a forked pair at the left, inside it a hatched point between two uprights
+U+12528 | 𒔨 | 165 | 103 | ninda2 times mash: two long lying wedges with a forked pair at the left, inside it a lying and an upright wedge that cross
+U+12529 | 𒔩 | 165 | 103 | ninda2 times pap plus pap: two long lying wedges with a forked pair at the left, inside it two pairs of crossing wedges
+U+1252A | 𒔪 | 165 | 103 | ninda2 times u: two long lying wedges with a forked pair at the left, inside it a large hook
+U+1252B | 𒔫 | 165 | 103 | ninda2 times u plus u: two long lying wedges with a forked pair at the left, inside it two large hooks
+U+1252C | 𒔬 | 165 | 103 | ninda2 times uruda: two long lying wedges with a forked pair at the left, inside it two joined boxes
+U+1252D | 𒔭 | 164 | 89 | sag gunu times ha: a head filled with uprights, a fish sign in its neck
+U+1252E | 𒔮 | 163 | 89 | sag times en: a head with a square neck, inside it a small ladder on a lying wedge, with hooks
+U+1252F | 𒔯 | 159 | 89 | sag times she at left: a head filled with two rows of small hooks
+U+12530 | 𒔰 | 163 | 89 | sag times tak4: a head with a square neck, inside it a rack of uprights
+U+12531 | 𒔱 | 103 | 205 | sha6 tenu: a slanting tree sign: two groups of parallel wedges at an angle
+U+12532 | 𒔲 | 47 | 158 | she over she: four rows of five hooks, two ears of barley
+U+12533 | 𒔳 | 227 | 96 | she plus hub2: an ear of barley, then two uprights, a point and a hook before a tall upright
+U+12534 | 𒔴 | 166 | 89 | she plus nam2: an ear of barley, then a box with two lying wedges inside
+U+12535 | 𒔵 | 233 | 89 | she plus sar: an ear of barley, nine small hooks and an open box
+U+12536 | 𒔶 | 170 | 129 | shu2 plus dug times ni: an upright with a hook, then a pointed pot with a small one inside
+U+12537 | 𒔷 | 203 | 99 | shu2 plus e2 times an: an upright with a hook, a star, and a stepped house frame
+U+12538 | 𒔸 | 161 | 100 | si times tak4: a horn shape: an open box with a small rack on it
+U+12539 | 𒔹 | 262 | 89 | tak4 plus sag: a rack of uprights, then a head with a square neck
+U+1253A | 𒔺 | 145 | 132 | tum times gan2 tenu: two forked legs, then a slanting ladder across lying wedges
+U+1253B | 𒔻 | 197 | 97 | tum times three dish: two forked legs, then three uprights across lying wedges
+U+1253C | 𒔼 | 178 | 93 | ur2 inverted: a bent leg that climbs to the right between two uprights standing on their heads
+U+1253D | 𒔽 | 178 | 93 | ur2 times ud: a bent leg that falls to the right, a small sun shape inside
+U+1253E | 𒔾 | 155 | 115 | uru times dara3: a tall box open at the left, inside it a goat: two hooks with short strokes, a ladder and a point
+U+1253F | 𒔿 | 155 | 115 | uru times lak-668: a tall box open at the left, inside it two small hatched boxes side by side
+U+12540 | 𒕀 | 155 | 115 | uru times lu3: a tall box open at the left, inside it a net: two groups of four lying wedges with uprights
+U+12541 | 𒕁 | 45 | 79 | za7: two round cup marks, one above the other
+U+12542 | 𒕂 | 180 | 107 | zu over zu plus sar: two small nets one above the other, nine small hooks and an open box
+U+12543 | 𒕃 | 222 | 96 | zu5 times three dish tenu: teeth: a long mouth filled with uprights and three slanting wedges

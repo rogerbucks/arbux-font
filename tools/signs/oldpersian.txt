@@ -1,0 +1,51 @@
+# Old Persian signs. How to read a line: tools/signs.py
+103A0 / w 4 12 88 12 w 14 28 14 97 w 45 28 45 97 w 76 28 76 97 / sign a: a long lying wedge over three upright ones
+103A1 / w 4 12 40 12 w 43 12 86 12 w 24 28 24 97 w 62 28 62 97 / sign i: two lying wedges in a row over two upright ones
+103A2 / k 4 53 38 44 w 58 12 102 12 w 66 28 66 97 w 96 28 96 97 / sign u: a hook, then a lying wedge over two upright ones
+103A3 / w 12 4 12 97 w 32 28 78 28 w 32 72 78 72 / sign ka: an upright wedge and two lying ones at the right
+103A4 / k 4 53 38 44 w 66 4 66 97 / sign ku: a hook and an upright wedge
+103A5 / k 4 53 38 44 w 64 4 64 97 w 94 4 94 97 w 110 50 146 50 / sign ga: a hook, two upright wedges and a lying one
+103A6 / k 4 53 38 44 w 54 20 82 20 w 84 20 116 20 w 54 50 116 50 w 54 80 116 80 / sign gu: a hook, then two short lying wedges over two longer ones
+103A7 / k 4 53 38 44 k 36 53 38 44 w 98 4 98 97 w 128 4 128 97 / sign xa: two hooks and two upright wedges
+103A8 / w 4 12 56 12 w 14 28 14 97 w 44 28 44 97 w 62 40 94 40 / sign ca: a lying wedge over two upright ones, and a short lying one at the right
+103A9 / w 4 50 34 50 w 50 4 50 97 k 68 53 38 44 / sign ja: a lying wedge, an upright one and a hook
+103AA / w 4 53 32 53 k 38 53 38 44 w 88 20 120 20 w 88 50 120 50 w 88 80 120 80 / sign ji: a lying wedge, a hook, and three lying wedges at the right
+103AB / w 4 34 32 34 w 4 64 32 64 w 46 4 46 97 w 72 30 72 97 w 98 4 98 97 / sign ta: two lying wedges, then a tall, a shorter and a tall upright wedge
+103AC / w 12 4 12 97 w 41 4 41 97 w 70 4 70 97 w 86 48 120 48 / sign tu: three upright wedges and a lying one
+103AD / w 4 12 62 12 w 18 28 18 97 w 48 28 48 97 / sign da: a lying wedge over two upright ones
+103AE / w 4 20 34 20 w 4 50 34 50 w 4 80 34 80 w 50 4 50 97 w 80 4 80 97 / sign di: three short lying wedges, then two upright ones
+103AF / k 4 53 38 44 w 54 24 98 24 w 64 50 96 50 w 54 76 98 76 w 114 4 114 97 / sign du: a hook, three lying wedges and an upright one
+103B0 / w 12 4 12 97 k 30 53 38 44 w 90 4 90 97 / sign tha: an upright wedge, a hook and an upright wedge
+103B1 / w 4 10 96 10 w 26 33 96 33 w 4 56 96 56 w 34 70 34 98 w 66 70 66 98 / sign pa: three lying wedges, one below the other, over two short upright ones
+103B2 / w 4 35 52 35 w 4 65 52 65 w 68 4 68 97 / sign ba: two lying wedges and an upright one
+103B3 / w 12 4 12 97 k 30 53 38 44 k 62 53 38 44 / sign fa: an upright wedge and two hooks
+103B4 / w 4 28 54 28 w 4 78 54 78 k 46 53 38 44 / sign na: two lying wedges and a hook
+103B5 / k 4 53 38 44 k 36 53 38 44 w 84 35 118 35 w 84 68 118 68 / sign nu: two hooks and two lying wedges
+103B6 / w 4 50 34 50 w 50 4 50 97 w 76 30 76 97 w 102 4 102 97 / sign ma: a short lying wedge, then a tall, a shorter and a tall upright wedge
+103B7 / w 12 4 12 97 k 30 53 38 44 w 76 36 110 36 w 76 68 110 68 / sign mi: an upright wedge, a hook and two lying wedges
+103B8 / w 4 28 58 28 w 18 53 42 53 w 4 78 58 78 k 50 53 38 44 w 98 53 130 53 / sign mu: two lying wedges, a short one between them, a hook and a lying wedge
+103B9 / w 12 4 12 97 k 30 53 38 44 w 76 52 110 52 / sign ya: an upright wedge, a hook and a lying wedge
+103BA / w 4 52 30 52 w 46 4 46 97 w 64 24 112 24 w 78 50 124 50 w 64 76 112 76 / sign va: a lying wedge, an upright one, and three lying wedges with the middle one further right
+103BB / w 47 3 47 44 w 4 34 92 34 w 30 54 30 98 w 66 54 66 98 / sign vi: an upright wedge that crosses a lying one, over two short upright wedges
+103BC / w 4 22 56 22 w 16 50 56 50 w 4 78 56 78 w 72 4 72 97 / sign ra: three lying wedges, the middle one shorter, and an upright one
+103BD / w 4 53 36 53 k 42 53 38 44 k 74 53 38 44 / sign ru: a lying wedge and two hooks
+103BE / w 18 24 66 24 w 4 50 54 50 w 18 76 66 76 w 82 4 82 97 / sign la: three lying wedges with the middle one further left, and an upright wedge
+103BF / w 12 4 12 97 w 30 24 82 24 w 44 50 94 50 w 30 76 82 76 / sign sa: an upright wedge and three lying ones with the middle one further right
+103C0 / w 12 4 12 97 w 30 50 56 50 w 58 50 84 50 w 100 4 100 97 / sign za: two short lying wedges in a row between two upright ones
+103C1 / w 4 12 96 12 k 4 64 36 33 k 44 64 36 33 / sign sha: a long lying wedge over two hooks
+103C2 / w 4 10 62 10 w 4 36 62 36 w 18 54 18 98 w 48 54 48 98 / sign ssa: two lying wedges over two upright ones
+103C3 / k 4 53 38 44 w 50 34 80 34 w 50 70 80 70 k 78 53 38 44 / sign ha: two hooks with two short lying wedges between them
+103C8 / w 4 30 34 30 w 36 30 72 30 w 4 70 34 70 w 36 70 72 70 w 88 4 88 97 k 106 53 38 44 / sign auramazdaa: the god Ahuramazda: two rows of two lying wedges, an upright one and a hook
+103C9 / w 34 12 62 12 w 64 12 100 12 w 4 37 32 37 w 34 37 62 37 w 64 37 100 37 w 4 62 32 62 w 34 62 62 62 w 64 62 100 62 w 34 87 62 87 w 64 87 100 87 w 116 4 116 97 / sign auramazdaa-2: the god Ahuramazda: four rows of short lying wedges and an upright one
+103CA / w 34 12 62 12 w 64 12 100 12 w 4 37 32 37 w 34 37 62 37 w 64 37 100 37 w 4 62 32 62 w 34 62 62 62 w 64 62 100 62 w 34 87 62 87 w 64 87 100 87 w 116 4 116 97 k 134 53 38 44 / sign auramazdaaha: of Ahuramazda: four rows of short lying wedges, an upright one and a hook
+103CB / w 4 38 38 38 w 4 68 38 68 k 42 53 38 44 w 106 4 106 97 k 124 53 38 44 / sign xshaayathiya: king: two lying wedges, a hook, an upright wedge and a hook
+103CC / k 4 26 24 22 k 34 26 24 22 k 4 78 24 22 k 34 78 24 22 w 76 4 76 97 / sign dahyaaush: country: four small hooks in a square and an upright wedge
+103CD / k 4 26 24 22 k 34 26 24 22 k 4 78 24 22 k 34 78 24 22 w 76 4 76 97 w 106 4 106 97 / sign dahyaaush-2: country: four small hooks in a square and two upright wedges
+103CE / w 4 53 34 53 w 36 53 72 53 k 78 53 38 44 k 110 53 38 44 / sign baga: god: two lying wedges in a row and two hooks
+103CF / w 8 12 36 12 w 38 12 66 12 w 68 12 104 12 k 4 66 30 32 k 38 66 30 32 k 72 66 30 32 / sign buumish: earth: three lying wedges in a row over three hooks
+103D0 / w 14 12 58 90 / word divider: one wedge that falls to the right
+103D1 / w 12 4 12 97 / number one: an upright wedge
+103D2 / w 12 3 12 44 w 12 50 12 97 / number two: two short upright wedges, one below the other
+103D3 / k 4 53 38 44 / number ten: a hook
+103D4 / k 4 26 24 22 k 4 78 24 22 / number twenty: two small hooks, one below the other
+103D5 / w 4 14 34 14 w 70 14 40 14 w 37 28 37 97 / number hundred: two lying wedges that point at each other over an upright one

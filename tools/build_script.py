@@ -75,7 +75,7 @@ def reference(mod, wght):
             l, r = (max(v, p.sb * 0.45) for v in optical_sidebearings(pp, z[0], p.sb * z[1], 0.16 * (z[0][1] - z[0][0])))
         l, r = (v - t * p.cap for v, t in zip((l, r), getattr(mod, "TUCK", {}).get(n, (0, 0))))      # a sign that reaches under or over its neighbours
         met[n] = (round(l + x1 - x0 + r), round(l), x1 - x0); shapes[n] = (pp, round(l - x0), met[n][0])
-    kern = auto_kern(shapes, p, [n for n, (u, _) in mod.LETTERS.items() if u in mod.KERNED], factor=0.5, minimum=12)
+    kern = {} if not mod.KERNED else auto_kern(shapes, p, [n for n, (u, _) in mod.LETTERS.items() if u in mod.KERNED], factor=0.5, minimum=12)
     ok = getattr(mod, "kerned", lambda a, b: True); u = lambda n: mod.LETTERS[n][0]
     return met, {k: v for k, v in kern.items() if k[0] in shapes and k[1] in shapes and ok(u(k[0]), u(k[1]))}      # auto_kern adds Arbux Sans's own pairs
 
@@ -186,7 +186,10 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
     def add(n, st, dx, adv):
         cs = outline(mod, n, st, p, wght, opsz); pen = TTGlyphPen(None); vs.draw(cs, pen, dx=dx, nd=5)
         raw[(wght, opsz)][n] = (list(pen.points), list(pen.endPts), list(pen.types))
-        g = pen.glyph(); g.flags[0] |= 0x40; glyphs[n] = g; metrics[n] = (adv, 0)
+        g = pen.glyph(); glyphs[n] = g
+        if st:                                              # a blank, such as the full-width space, has no points
+            g.flags[0] |= 0x40
+        metrics[n] = (adv, 0)
 
     for n in sorted(mod.LETTERS, key=lambda n: n in mod.COMPOSED):
         u, fn = mod.LETTERS[n]; st, given = fn(p)
@@ -261,6 +264,12 @@ def family(script):
     return f"Arbux {NAMES.get(script, script.title())} Preview"
 
 
+def font_path(script):
+    """Where the font of a script goes: a font with one drawing for every size has no size in its name."""
+    one = re.search(r"^SIZES = \(16,\)", open(f"{os.path.dirname(os.path.abspath(__file__))}/script_{script}.py", encoding="utf8").read(), re.M)
+    return f"{OUT}/{family(script).replace(' ', '')}[{'wght' if one else 'opsz,wght'}].ttf"
+
+
 def _run(wo): return _job(wo)
 
 
@@ -272,9 +281,10 @@ def main(script):
         mod.RULES = mod.features(refs[400][0], mod.K(params(400, 16)))
     pairs = sorted(set().union(*(k for _, k in refs.values())))
     raw, ds = {}, DesignSpaceDocument()
-    for tag, name, lo, df, hi in [("wght", "Weight", 200, 400, 800), ("opsz", "Optical size", 5, 16, 72)]:
+    sizes = getattr(mod, "SIZES", list(bv.OPSZ))            # (16,): one drawing for every size, for the very large Chinese fonts
+    for tag, name, lo, df, hi in [("wght", "Weight", 200, 400, 800), ("opsz", "Optical size", 5, 16, 72)][:1 + (len(sizes) > 1)]:
         a = AxisDescriptor(); a.tag, a.name, a.minimum, a.default, a.maximum = tag, name, lo, df, hi; ds.addAxis(a)
-    where = [(w, o) for w in bv.WGHT for o in bv.OPSZ]; paths = [master(script, mod, *where[0], refs[where[0][0]], pairs, raw)]
+    where = [(w, o) for w in bv.WGHT for o in sizes]; paths = [master(script, mod, *where[0], refs[where[0][0]], pairs, raw)]
     global _job                                             # the first master settles every stroke's plan; the others follow it, side by side
     _job = lambda wo: (lambda r: (master(script, mod, *wo, refs[wo[0]], pairs, r), r))({})
     with multiprocessing.get_context("fork").Pool(min(4, os.cpu_count())) as pool:
@@ -282,12 +292,14 @@ def main(script):
             paths.append(path); raw.update(r)
     for (w, o), path in zip(where, paths):
         s = SourceDescriptor(); s.path = path
-        s.location = {"Weight": w, "Optical size": o}; ds.addSource(s)
+        s.location = {"Weight": w, "Optical size": o} if len(sizes) > 1 else {"Weight": w}; ds.addSource(s)
     for w, sty in ((200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")):
-        i = InstanceDescriptor(); i.familyName, i.styleName, i.location = family(script), sty, {"Weight": w, "Optical size": 16}; ds.addInstance(i)
+        i = InstanceDescriptor(); i.familyName, i.styleName, i.location = family(script), sty, {"Weight": w, "Optical size": 16} if len(sizes) > 1 else {"Weight": w}; ds.addInstance(i)
     vf, _, _ = varLib.build(ds)
-    bv.add_avar(vf); bv.add_stat(vf, False); bv.finalize(vf, family(script), "Regular")
-    base = f"{OUT}/{family(script).replace(' ', '')}[opsz,wght]"
+    if len(sizes) > 1:
+        bv.add_avar(vf)
+    bv.add_stat(vf, False, len(sizes) > 1); bv.finalize(vf, family(script), "Regular")
+    base = font_path(script)[:-4]
     os.makedirs(f"{OUT}/unslimmed", exist_ok=True)
     un = f"{OUT}/unslimmed/{os.path.basename(base)}.ttf"; vf.save(un)
     size, info = slim.slim(un, raw, f"{OUT}/masters/{script}-wght%d-opsz%d.ttf", base + ".woff2", base + ".ttf")

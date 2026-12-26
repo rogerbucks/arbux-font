@@ -1,0 +1,32 @@
+# Ugaritic letters. How to read a line: tools/signs.py
+10380 / w 4 50 34 50 w 36 50 92 50 / alpa: two wedges lying in a row
+10381 / w 22 4 22 50 w 54 4 54 50 w 4 62 36 62 w 38 62 92 62 / beta: two upright wedges standing on two lying wedges in a row
+10382 / w 12 4 12 97 / gamla: one tall upright wedge
+10383 / w 12 3 12 30 w 12 35 12 62 w 12 67 12 97 / kha: three short upright wedges, one below the other
+10384 / w 20 4 20 50 w 52 4 52 50 w 84 4 84 50 w 4 62 34 62 w 36 62 66 62 w 68 62 122 62 / delta: three upright wedges standing on three lying wedges in a row
+10385 / w 4 18 97 18 w 4 50 97 50 w 4 82 97 82 / ho: three long lying wedges, one below the other
+10386 / w 4 34 46 34 w 4 66 46 66 w 50 50 82 50 w 84 50 128 50 / wo: two lying wedges, then two more in a row between them
+10387 / w 12 3 12 36 w 12 42 12 97 / zeta: two upright wedges, one below the other
+10388 / w 4 42 58 42 w 48 3 48 78 k 62 42 40 38 k 36 86 24 18 / hota: a lying and an upright wedge that cross, a hook at the right and a small hook below
+10389 / w 4 50 60 50 w 48 3 48 97 k 64 50 40 46 / tet: a lying and an upright wedge that cross, and a hook at the right
+1038A / w 12 3 12 30 w 12 35 12 62 w 12 67 12 97 w 44 3 44 30 w 44 35 44 62 w 44 67 44 97 / yod: two columns of three short upright wedges
+1038B / w 4 34 46 34 w 4 66 46 66 w 50 50 126 50 / kaf: two lying wedges, then a long one between them
+1038C / k 4 50 40 46 w 62 4 62 97 w 92 10 76 72 / shin: a hook, a tall upright wedge and a shorter leaning one
+1038D / w 12 4 12 97 w 43 4 43 97 w 74 4 74 97 / lamda: three tall upright wedges side by side
+1038E / w 4 20 58 20 w 70 4 70 97 / mem: a lying wedge at the top, then a tall upright one
+1038F / k 4 50 42 46 w 76 10 50 92 / dhal: a hook closed at the right by a leaning wedge
+10390 / w 4 50 34 50 w 36 50 66 50 w 68 50 124 50 / nun: three lying wedges in a row
+10391 / w 4 34 90 34 w 4 66 90 66 k 88 50 40 46 / zu: two long lying wedges, one below the other, and a hook at the right
+10392 / w 12 3 12 42 w 42 3 42 42 w 27 48 27 97 / samka: two short upright wedges and a longer one below them in the middle
+10393 / k 4 50 40 46 / ain: one hook
+10394 / w 4 34 97 34 w 4 66 97 66 / pu: two long lying wedges, one below the other
+10395 / w 12 4 12 97 w 43 4 43 97 / sade: two tall upright wedges side by side
+10396 / w 4 50 56 50 k 62 50 40 46 / qopa: a lying wedge and a hook at the right
+10397 / w 4 34 46 34 w 48 34 90 34 w 4 66 46 66 w 48 66 90 66 w 94 50 140 50 / rasha: two rows of two lying wedges, then one more between them
+10398 / w 34 4 34 97 k 4 50 48 36 / thanna: a hook crossed by a tall upright wedge
+10399 / w 4 46 97 46 w 28 84 90 28 / ghain: a long lying wedge crossed by one that rises to the right
+1039A / w 4 50 97 50 / to: one long lying wedge
+1039B / w 4 10 97 10 w 4 38 97 38 w 4 66 97 66 w 24 76 24 104 / i: three long lying wedges and a small upright one below at the left
+1039C / w 20 4 20 50 w 52 4 52 50 w 84 4 84 50 w 4 62 104 62 / u: three upright wedges standing on one long lying wedge
+1039D / k 4 17 17 14 k 4 50 17 14 k 4 83 17 14 w 42 4 42 97 k 62 17 17 14 k 62 50 17 14 k 62 83 17 14 / ssu: a tall upright wedge with three small hooks on each side
+1039F / w 12 34 12 72 / the word divider: one small upright wedge

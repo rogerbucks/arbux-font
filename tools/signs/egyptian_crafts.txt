@@ -1,0 +1,248 @@
+# Egyptian hieroglyphs of farming, crafts and trades. How to read a line: tools/signs.py
+# Sickles, hoes
+:craft_sickle = M 49 33 L 49 3 L 59 3 L 59 29 C 67 36 77 40 88 41 C 82 62 48 92 11 97 C 2 98 1 91 8 87 C 30 75 54 64 63 50 L 49 33
+:craft_sickle_low = M 62 52 L 62 33 L 72 33 L 72 48 C 80 54 88 57 97 58 C 90 80 64 97 34 97 C 22 97 12 95 3 91 C 30 91 60 86 75 67 L 62 52
+:craft_platform = M 3 57 L 62 57 L 62 45 L 13 45 C 7 45 4 50 3 57 Z
+13333 / <craft_sickle> / sickle with an upright handle and a long curved blade
+13334 / <craft_sickle_low> / sickle with a short handle and a flat curved blade
+13335 / W .85 <craft_sickle 10 0> M 3 49 C 16 30 38 30 64 49 C 44 58 18 60 3 49 D 31 45 1.1 / eye above the blade of a sickle
+13337 / W .85 <craft_sickle_low 2 0> <craft_platform 0 14 .93 1> / platform with a sloping front above the blade of a flat sickle
+13336 / W .85 <craft_sickle 10 0> <craft_platform 0 0> / platform with a sloping front above the blade of a sickle
+1428F / W .85 <craft_sickle_low 0 -23 .9 .8> M 46 55 C 42 70 34 82 29 89 L 14 97 L 38 97 C 46 84 52 74 55 66 C 62 76 66 84 65 90 L 51 97 L 75 97 C 78 80 72 64 63 52 / sickle on top of two walking legs
+13338 / M 3 6 L 60 52 M 9 3 C 10 48 24 62 51 97 M 35 28 L 16 53 / hoe at an angle, its two parts joined by a rope
+13339 / M 16 3 C 2 34 2 52 16 97 M 11 3 L 40 63 M 29 33 L 3 47 / hoe standing upright, its two parts joined by a rope
+1333A / <13339 43 0 -1 1> / hoe standing upright and turned round, with a rope
+1333B / M 3 54 L 81 54 M 6 48 C 28 72 40 86 97 97 M 44 50 L 45 86 / hoe lying level, its two parts joined by a rope
+14290 / M 16 4 L 69 46 M 22 3 C 22 46 40 58 59 86 M 46 24 L 28 47 B 3 86 97 97 / hoe with a rope, on top of a strip of land
+1333C / M 80 52 L 3 52 C 28 74 46 86 97 97 / hoe lying level, without a rope
+14291 / M 86 57 L 30 3 C 32 46 40 60 57 86 B 3 86 97 97 / hoe without a rope, on top of a strip of land
+14292 / M 16 4 L 69 46 M 22 3 C 22 46 40 58 59 73 M 46 24 L 28 47 B 3 73 97 84 D 32 95 .9 D 50 95 .9 D 68 95 .9 / hoe with a rope on a strip of land with three grains of sand
+14293 / M 57 57 L 3 3 C 4 38 8 50 17 66 O 18 82 15 15 / hoe without a rope, on top of a circle
+14294 / M 3 56 C 30 86 56 92 97 95 M 3 95 C 30 68 56 58 97 55 M 74 75 C 62 64 64 53 74 53 C 84 53 86 64 74 75 C 62 86 64 97 74 97 C 84 97 86 86 74 75 / hoe with its two parts crossing in front and tied behind with a rope
+# Grain measures
+:craft_grain = M -3 -4 L 3 4
+:craft_barrel = M 3 41 C 20 34 40 34 57 41 L 57 68 C 40 75 20 75 3 68 Z M 30 36 L 30 73
+1333E / <craft_grain 7 92> <craft_grain 11 78> <craft_grain 17 64> <craft_grain 25 51> <craft_barrel 36 0> <craft_grain 42 20> <craft_grain 66 20> <craft_grain 90 20> / grain pouring from a barrel measure, with three grains above it
+1333D / <craft_grain 7 92> <craft_grain 11 78> <craft_grain 17 64> <craft_grain 25 51> <craft_barrel 36 0> / grain pouring from a barrel-shaped measure
+1333F / <craft_grain 7 92> <craft_grain 12 79> <craft_grain 20 67> <craft_barrel 30 28 .88 .92> M 56 61 L 56 28 C 56 20 68 20 67 11 C 66 1 50 1 48 14 / grain pouring from a barrel measure with a crook on top
+13340 / <craft_grain 7 92> <craft_grain 12 79> <craft_grain 20 67> <craft_barrel 30 28 .88 .92> M 50 61 C 52 38 48 26 48 13 C 49 5 54 3 62 3 L 62 61 M 62 14 L 55 12 / grain pouring from a barrel measure with a finger on top
+14295 / M 3 57 C 20 48 45 48 62 57 L 62 90 C 45 99 20 99 3 90 Z M 32.5 50 L 32.5 97 / barrel-shaped grain measure
+14296 / D 57 5 0.65 D 41 10 0.65 D 28 19 0.65 D 18 33 0.65 D 11 48 0.65 D 7 63 0.65 D 5 79 0.65 D 4 96 0.65 D 58 19 0.65 D 44 25 0.65 D 33 36 0.65 D 26 50 0.65 D 21 65 0.65 D 19 80 0.65 D 18 96 0.65 D 58 33 0.65 D 44 44 0.65 D 37 60 0.65 D 33 78 0.65 D 32 96 0.65 M 69 3 L 69 36 C 90 37 97 32 97 19.5 C 97 7 90 2 69 3 / three lines of grain pouring from a half-round vessel on its side
+14297 / D 56 17 0.8 D 41 20 0.8 D 28 27 0.8 D 18 38 0.8 D 11 52 0.8 D 7 66 0.8 D 5 81 0.8 D 4 96 0.8 M 65 3 L 65 36 C 86 37 93 32 93 19.5 C 93 7 86 2 65 3 / a line of grain pouring from a half-round vessel on its side
+14298 / M 14 90 L 97 90 O 8 90 5.5 7 M 53 90 L 53 73 M 57 90 L 72 72 / level stick with a bulb in front, an upright line and a slanting stroke on it
+14299 / M 97 84 L 9 84 C 3 84 3 97 9 97 C 14 97 14 90 14 84 M 53 84 L 53 66 M 55 84 C 60 72 68 64 74 73 / level stick with a hanging bulb in front, an upright line and a hooked stroke on it
+1429A / M 97 84 L 9 84 C 3 84 3 97 9 97 C 14 97 14 90 14 84 M 37 84 L 37 68 L 72 68 L 72 84 M 78 84 L 90 66 / level stick with a hanging bulb in front, a box and a slanting stroke on it
+1429B / M 90 87 L 3 87 L 3 97 L 97 97 C 109 95 108 78 98 78 C 91 78 88 86 95 88 M 36 87 L 36 73 L 48 73 L 48 87 M 53 87 C 68 84 80 80 80 72 C 80 63 68 63 69 72 / level measure with a curled end behind, a small box and a curl on it
+13361 / M 14 3 L 14 80 L 3 97 M 14 80 L 25 97 / pole with a forked foot for holding down snakes
+# Ploughs
+:craft_plough = O 9.5 30 6.5 6.5 M 14.5 34.5 L 90 94 C 74 99 54 98 38 95 M 66 75.5 L 57 96 M 76 83 C 78 70 82 60 88 52 M 87 91 C 88 78 92 68 97 59
+1429D / M 77 17 C 94 16 97 28 86 36 L 10 94 C 26 99 46 98 62 95 M 34 76 L 43 96 M 24 83 C 22 70 18 60 12 52 M 13 91 C 12 78 8 68 3 59 / plough facing right, its long beam bent over at the top
+1429C / M 3 26 L 15 35 M 14.5 34.5 L 90 94 C 74 99 54 98 38 95 M 66 75.5 L 57 96 M 76 83 C 78 70 82 60 88 52 M 87 91 C 88 78 92 68 97 59 / plough with two handles, without a bulb at the front of the long beam
+1429E / W .9 <13342> O 84 57 5.5 5.5 M 84 62.5 L 84 82 / plough of two joined branches with a peg
+13342 / M 30 77 C 20 72 14 63 8 63 C 1 65 4 72 10 75 L 24 84 L 3 97 C 34 88 62 88 90 97 C 97 98 99 89 92 87 C 76 80 58 84 42 81 L 30 77 L 92 64 L 95 72 L 44 81 M 24 84 L 3 85 / two branches of wood joined at one end
+1429F / W .85 M 3 57 C 48 58 70 70 91 97 M 3 90 L 97 90 M 7 35 L 17 57 M 20 36 L 30 59 M 44 70 L 44 83 M 64 79 L 64 83 O 44 63 6 7 O 64 72 6 7 O 44 90 6 7 O 64 90 6 7 / plough with two upright bars tied between its beam and its sole
+142A0 / W .85 M 8 3 L 90 97 M 16 13 C 4 27 6 41 13 41 C 21 41 21 28 16 13 M 3 97 C 40 96 70 82 83 59 M 3 97 C 50 100 82 92 93 66 / plough with a loop of rope hanging from its long beam
+13341 / <craft_plough> / plough with a crossbar and two handles
+142A1 / M 3 4 C 20 40 48 66 83 89 C 62 99 38 100 14 94 M 69 79 L 80 64 M 79 86 L 90 71 / plough without a crossbar, with two short handles
+142A2 / M 69 72 L 3 72 C 24 50 50 40 88 41 M 74 78 L 84 70 M 81 88 L 91 80 M 88 97 L 97 90 / hoe with a line of grain falling behind it
+# Sledges
+:craft_runner = M 3 53 C 8 64 13 71 24 71 L 97 71 M 3 72 C 10 81 14 86 26 86 L 97 86 M 19 70 C 8 80 2 88 5 94 C 9 100 20 97 24 86
+13343 / <craft_runner> M 40 71 L 40 86 M 62 71 L 62 86 M 84 71 L 84 86 / sledge with a rope at the front
+142A3 / <craft_runner> M 40 71 L 40 86 M 62 71 L 62 86 M 84 71 L 84 86 M 46 52 L 55 71 M 73 52 L 64 71 / sledge with a rope at the front and two ties on top
+142A4 / M 97 50 L 28 50 C 10 50 3 60 3 76 C 3 92 10 97 16 97 C 24 95 20 73 34 73 L 97 73 M 40 50 L 40 73 M 62 50 L 62 73 M 84 50 L 84 73 M 3 26 L 17 51 M 16 24 L 32 50 / sledge with a broad loop at the front and two slanting lines on it
+:craft_jackal = M 35 88 C 26 84 29 72 25 66 C 22 61 14 62 6 61 C 2 59 3 54 8 53 L 22 47 L 25 31 L 32 42 L 39 31 C 43 44 37 52 38 62 C 39 70 41 76 48 76 L 97 76 M 35 88 L 97 88 D 24 54 .6 M 28 79 C 19 86 16 97 24 97 C 30 97 32 94 34 88
+:craft_jackal_high = <craft_jackal 0 -4>
+13344 / <craft_jackal> M 53 76 L 53 65 L 82 65 L 82 76 M 60 76 L 60 88 M 78 76 L 78 88 / sledge with a jackal head at the front and a box on it
+142A5 / W .9 M 30 88 C 22 78 24 60 22 46 C 14 46 8 44 4 41 C 2 38 6 36 10 35 L 20 31 L 21 20 L 25 29 L 31 21 C 33 32 30 40 29 48 C 30 62 32 72 44 72 L 100 72 M 30 88 L 100 88 M 56 72 L 56 88 M 84 72 L 84 88 M 24 72 C 18 84 16 97 23 97 C 28 97 29 94 31 88 D 21 38 .6 / sledge with a jackal head on a long neck at the front
+142A6 / <craft_jackal 0 -3 1 1> M 56 73 L 56 60 C 56 48 80 48 80 60 L 80 73 / sledge with a jackal head at the front and a round-topped object on it
+142A7 / W .8 <craft_runner> M 40 71 L 40 86 M 62 71 L 62 86 M 84 71 L 84 86 M 28 3 L 28 71 M 86 3 L 86 71 M 28 23 L 86 23 M 28 22 C 38 0 76 0 86 22 M 28 39 L 86 39 M 28 55 L 86 55 M 47 23 L 47 71 M 67 23 L 67 71 / coffin with a rounded lid and block pattern on a sledge
+142A8 / <craft_runner> M 40 71 L 40 86 M 62 71 L 62 86 M 84 71 L 84 86 O 57 49 21 21 O 57 49 6 6 / sun disc on top of a sledge
+# Picks, adzes
+13346 / W .9 B 3 72 92 97 M 3 72 L 16 85 L 79 85 L 92 72 M 3 97 L 16 85 M 92 97 L 79 85 M 30 72 L 13 18 L 97 43 L 94 53 L 27 33 L 40 72 / pick digging a rectangular pool with sloping sides
+13345 / M 36 85 L 8 34 L 69 44 L 67 54 L 27 47 L 48 85 B 3 85 85 97 / pick digging a rectangular pool, its handle slanting down
+142A9 / B 3 76 97 97 M 45 36 L 72 54 L 60 76 / pick digging a rectangular pool, its handle rising to the front
+142AA / M 3 97 L 3 74 L 97 74 L 97 97 L 84 87 L 16 87 L 3 97 M 73 35 L 46 53 L 57 74 / pick digging a sky-shaped pool, its handle rising to the back
+13347 / M 3 61 L 3 41 L 27 41 C 27 88 74 74 88 88 L 97 97 / adze with a curved handle
+142AB / M 3 62 L 3 51 L 13 51 L 13 41 L 36 41 C 36 88 78 74 90 88 L 97 97 / adze with a stepped blade at the front
+142AC / M 14 60 L 3 60 L 14 91 M 14 92 L 14 41 L 32 41 C 32 88 76 74 89 88 L 97 97 / adze with a triangular blade at the front
+13348 / M 9 97 L 3 75 C 36 72 36 88 97 87 / adze with a nearly straight handle
+142AD / W .85 M 3 71 L 34 71 C 58 71 62 84 90 84 L 114 84 C 122 84 122 95 114 95 L 88 95 C 60 95 54 82 36 82 M 3 71 L 9 84 M 10 83 L 16 97 M 22 82 L 28 97 M 34 82 L 40 97 M 9 83 L 36 82 / adze with a level handle and three blades
+13349 / M 11 84 L 11 76 C 16 76 15 65 18 65 L 26 65 C 34 65 28 78 44 79 C 76 80 82 80 97 97 F 2 82 11 89 20 82 20 97 2 97 / adze with a blade at the front, cutting a piece of wood
+142AE / M 13 51 L 13 41 L 23 41 L 23 30 L 41 30 C 45 86 84 48 97 97 M 3 50 L 3 68 L 24 68 L 24 50 C 20 63 7 63 3 50 / adze cutting a piece of wood, its handle reaching below the wood
+142AF / W .85 M 3 37 L 27 37 L 20 97 L 10 97 Z M 26 46 L 42 46 M 25 58 L 42 58 M 23 70 L 42 70 M 22 82 L 42 82 M 42 97 L 42 30 L 97 91 L 91 97 L 53 55 L 53 97 Z / adze with a broad blade tied on by four level lines
+142B0 / W .85 M 16 86 L 16 3 L 24 3 L 24 22 L 35 22 L 35 46 M 16 34 L 35 34 M 16 46 L 58 46 C 78 46 72 92 97 95 M 16 50 L 3 50 L 16 86 M 3 85 L 3 97 L 30 97 L 30 85  / adze with a triangular blade and a bound handle, cutting a piece of wood
+# Chisels, pins, drills: the stem stands at x 0
+:craft_dome = M -18 32 C -18 8 18 8 18 32 Z
+:craft_cone = M -14 34 C -10 20 -7 3 0 3 C 7 3 10 20 14 34 Z
+:craft_cap = M 0 46 C -8 49 -18 50 -18 38 C -18 25 -10 19 0 19 C 10 19 18 25 18 38 C 18 50 8 49 0 46
+:craft_curl = M -13 20 C -27 18 -32 3 -23 3 C -17 3 -15 6 -16 10
+:craft_peg = M 0 14 L 0 3
+:craft_ring = O 0 87.5 9.5 9.5
+:craft_ringbar = O 0 86 10 11 M -16 86 L 16 86
+:craft_fork = M -7 97 C -12 84 -7 78 0 78 C 7 78 12 84 7 97
+:craft_forkbar = M -8 97 L -8 90 C -8 84 -3 82 0 79 C 3 82 8 84 8 90 L 8 97 M -16 89 L 16 89
+:craft_bar = M -13 77 L 13 77
+:craft_block = B -28 77 28 97
+:craft_blade = M 0 48 C -10 72 -10 97 0 97 C 10 97 10 72 0 48
+:craft_leaf = M 0 3 C -12 28 -11 66 0 79 C 11 66 12 28 0 3
+142B1 / M 15 3 L 31 3 M 23 3 L 23 14 M 23 14 C 9 14 19 40 4 41 C 1 48 5 48 13 48 L 33 48 C 41 48 45 48 42 41 C 27 40 37 14 23 14 <craft_blade 23 0> / chisel with a bell-shaped handle and a rounded blade
+1334A / M 3 71 L 10 44 C 13 36 23 36 26 44 L 33 71 Z M 18 71 C 10 82 11 88 14 97 L 22 97 C 25 88 26 82 18 71 / chisel with a cone-shaped handle and a short blade
+142B2 / <craft_peg 21 0> <craft_dome 21 0> M 18 32 C 17 60 11 97 21 97 C 31 97 25 60 24 32 / chisel with a half-round handle and a long blade
+13350 / B 3 3 23 45 M 13 45 L 13 78 <craft_ring 13 0> / bead drill with a rectangular handle and a round bit
+142B3 / M 19 3 L 43 3 L 43 38 L 31 45 L 19 38 Z M 31 45 L 31 77 <craft_block 31 0> / bead drill with a pointed handle, standing on a block
+142B4 / M 3 24 L 27 24 L 27 59 L 15 66 L 3 59 Z M 15 66 L 15 97 / bead drill with a pointed handle
+142B5 / M 20 3 L 42 3 L 36 25 M 20 3 L 26 25 O 31 31 11 6 M 31 37 L 31 77 <craft_block 31 0> / bead drill with a handle like a chess pawn upside down, on a block
+142B6 / M 16 44 C 1 44 1 30 8 17 L 16 3 L 24 17 C 31 30 31 44 16 44 M 16 44 L 16 97 / bead drill with a drop-shaped handle
+142B7 / M 3 3 L 37 3 M 3 38 L 37 38 O 20 20.5 16 17.5 M 20 38 L 20 97 / pin with a round head between two level lines
+142B8 / M 7 3 L 29 3 L 22 11 M 7 3 L 14 11 C 0 14 6 30 10 38 L 3 47 L 33 47 L 26 38 C 30 30 36 14 22 11 L 14 11 M 18 47 L 18 97 / pin with an oval head and a triangle on top
+1334B / M 3 3 L 23 3 M 3 37 L 23 37 M 3 3 C 11 12 1 18 5 25 L 3 37 M 23 3 C 15 12 25 18 21 25 L 23 37 M 13 37 C 3 58 9 80 8 97 L 18 97 C 17 80 23 58 13 37 / pin with a waved head between two level lines and a long blade
+142B9 / M 17 3 L 37 3 M 19 3 C 27 12 16 12 16 20 C 16 36 19 46 27 46 C 35 46 38 36 38 20 C 38 12 27 12 35 3 M 3 46 L 51 46 C 41 65 13 65 3 46 M 22 60 L 18 97 L 36 97 L 32 60 / pin that looks like a vase on a table
+142BA / M 19 14 L 8 3 L 30 3 L 19 14 O 19 30 16 16 M 19 46 L 19 97 / pin with a round head and a triangle on top
+1334C / M 3 3 L 25 3 M 3 31 L 25 31 M 14 3 C 2 6 4 20 14 31 C 24 20 26 6 14 3 M 14 31 C 4 54 4 97 14 97 C 24 97 24 54 14 31 / wide pin with an oval head between two level lines
+142BB / M 11 3 L 35 3 C 57 16 31 54 29 92 C 28 98 18 98 17 92 C 15 54 -11 16 11 3 / drill with a wide handle that narrows into the bit
+142BC / W .9 M 19 36 C 20 26 20 14 27 14 L 37 14 C 44 14 44 26 45 36 Z <craft_peg 32 0> M 20 27 C 2 22 1 3 9 3 C 15 3 16 9 13 13 M 32 36 L 32 75 <craft_ringbar 32 0> / drill with a cone-shaped handle, a curl at the front and a round bit
+142BD / W .9 <craft_cone 19 0> <craft_curl 20 4 -1 1> M 19 34 L 19 79 <craft_forkbar 19 0> / drill with a cone-shaped handle, a curl at the back and a forked bit
+142BE / W .9 <craft_dome 31 0> <craft_curl 31 0> M 23 77 C 7 74 4 56 12 56 C 19 56 19 63 16 66 M 31 32 L 31 77 <craft_bar 31 0> <craft_ring 31 0> / drill with a half-round handle, two curls at the front and a round bit
+142BF / <craft_dome 31 0> M 31 14 C 29 2 37 1 45 6 M 31 32 L 31 77 <craft_block 31 0> / drill with a half-round handle and a curl on top, standing on a block
+142C0 / <craft_dome 21 -11> M 21 21 L 21 77 <craft_bar 21 0> <craft_ring 21 0> / drill with a half-round handle and a round bit under a level line
+142C1 / <craft_dome 21 0> <craft_peg 21 0> M 21 32 L 21 78 <craft_ring 21 0> / drill with a half-round handle, a peg on top and a round bit
+142C2 / <craft_dome 21 0> <craft_peg 21 0> M 21 32 L 21 78 <craft_fork 21 0> / drill with a half-round handle, a peg on top and a forked bit
+142C3 / <craft_dome 21 0> <craft_peg 21 0> M 21 32 L 21 77 <craft_bar 21 0> <craft_ring 21 0> / drill with a peg on its half-round handle and a round bit under a line
+142C4 / <craft_dome 31 0> <craft_peg 31 0> <craft_curl 31 0> M 31 32 L 31 78 <craft_fork 31 0> / drill with a peg and a curl on its half-round handle and a forked bit
+142C6 / <craft_cone 33 0> M 5 34 L 61 34 M 13 34 C 0 24 1 13 7 13 C 13 13 13 18 10 21 M 53 34 C 66 24 65 13 59 13 C 53 13 53 18 56 21 M 33 34 L 33 78 <craft_fork 33 0> / drill with a cone-shaped handle, a curl on each side and a forked bit
+142C5 / <craft_dome 31 0> <craft_peg 31 0> <craft_curl 31 0> M 31 32 L 31 77 <craft_bar 31 0> <craft_fork 31 0> / drill with a peg and a curl on its handle and a forked bit under a line
+142C7 / <craft_dome 31 0> <craft_peg 31 0> <craft_curl 31 0> M 31 32 L 31 77 <craft_bar 31 0> <craft_ring 31 0> / drill with a peg and a curl on its handle and a round bit under a line
+142C8 / <craft_dome 21 0> M 18 14 L 7 3 M 24 14 L 35 3 M 21 32 L 21 78 <craft_fork 21 0> / drill with two lines in a V on its handle and a forked bit
+142C9 / W .9 <craft_dome 21 12> M 21 26 C 17 14 17 3 23 3 C 30 3 24 12 28 14 C 29 18 25 18 22 19 M 32 44 L 32 66 M 21 44 L 21 79 <craft_forkbar 21 0> / drill with a feather on its half-round handle, a side stroke and a forked bit
+142CA / <craft_cap 21 0> M 21 19 C 10 14 12 5 21 3 M 21 46 L 21 79 <craft_forkbar 21 0> / drill with a rounded handle, a bent stroke on top and a forked bit
+1334E / W .9 M 26 18 C 12 18 3 26 3 34 C 3 44 20 44 26 38 M 11 23 L 19 41 M 26 18 C 40 18 49 26 49 34 C 49 44 32 44 26 38 M 41 23 L 33 41 M 26 18 C 34 16 39 10 41 3 M 26 18 L 26 79 <craft_forkbar 26 0> / stoneworker's drill weighted at the top with two tied stones
+142CB / O 25 23 10 11 M 11 12 L 39 12 M 15 27 C 7 26 4 20 3 14 M 25 34 L 25 75 <craft_ringbar 25 0> / drill with a round handle under a level line and a round bit
+142CC / <craft_cap 21 -7> M 21 12 C 29 12 34 9 37 3 M 21 39 L 21 79 <craft_forkbar 21 0> / drill with a rounded handle, a slanting stroke at the back and a forked bit
+142CD / <craft_cap 33 0> M 33 19 C 25 15 21 9 20 3 M 33 46 L 33 60 L 19 60 L 19 75 <craft_ringbar 19 0> / stoneworker's drill with two square bends in its stem
+142CE / M 19 3 C 33 8 49 14 49 24 C 49 40 17 40 17 24 C 17 14 33 8 47 3 M 33 36 L 33 54 L 19 54 L 19 75 <craft_ringbar 19 0> / stoneworker's drill with crossed ties on top and two square bends in its stem
+142CF / W .9 M 6 39 L 32 39 L 26 33 C 35 24 26 16 26 12 L 12 12 C 12 16 3 24 12 33 Z M 19 12 L 19 3 M 12 12 C 3 13 2 4 8 3 M 26 12 C 35 13 36 4 30 3 M 19 39 L 19 78 <craft_fork 19 0> / drill with a vase-shaped handle, two curls and a peg, and a forked bit
+142D0 / W .9 <craft_dome 22 -2> M 14 15 L 6 4 M 27 13 C 28 4 35 1 39 5 C 43 9 38 15 32 17 M 6 71 L 38 71 M 6 97 L 38 97 O 22 84 12 13 M 22 30 L 22 71 / drill with a tick and a loop on its handle, a round bit between two lines
+1334D / M 4 32 C 7 17 31 17 34 32 Z M 19 21 C 27 14 26 10 24 3 M 9 32 L 9 53 M 19 32 L 19 75 <craft_ringbar 19 0> / drill with a low handle, a bent stroke on top, a side stroke and a barred bit
+1334F / M 10 3 L 28 3 L 32 25 L 6 25 Z M 19 25 L 19 75 <craft_ringbar 19 0> / drill with a tapering handle and a round bit crossed by a line
+142D1 / M 3 9 L 3 34 L 37 34 L 37 9 M 20 34 L 20 75 <craft_ringbar 20 0> / drill with a handle like an open box and a round bit
+142D2 / B 5 16 33 38 M 20 16 C 20 12 14 11 14 7 C 14 2 23 2 23 7 M 30 38 L 30 54 M 19 38 L 19 75 <craft_ringbar 19 0> / drill with a square handle, a curl on top, a side stroke and a round bit
+142D3 / B 4 18 34 52 M 20 18 C 20 10 17 5 12 3 M 19 52 L 19 79 <craft_forkbar 19 0> / drill with a square handle, a curved line on top and a forked bit
+142D4 / B 3 15 37 41 M 3 28 L 37 28 O 20 9 5 6 M 20 41 L 20 75 <craft_ringbar 20 0> / drill with a banded square handle, a loop on top and a round bit
+142D5 / B 3 16 31 38 O 17 9.5 5 6.5 M 17 38 L 17 77 <craft_bar 17 0> <craft_fork 17 0> / drill with a square handle, a loop on top and a forked bit
+142D6 / M 3 26 L 33 26 M 18 26 C 28 12 25 3 19 3 C 14 3 12 7 11 11 M 18 26 L 18 77 <craft_bar 18 0> <craft_ring 18 0> / drill with a level line and a hook for a handle, and a bit under a line
+142D7 / M 3 17 L 33 17 O 18 10 7 7 M 18 17 L 18 77 <craft_bar 18 0> <craft_ring 18 0> / drill with a level line and a ring for a handle, and a round bit
+# Fire drills, kilns, pestles
+:craft_wood = M -16 81 L -16 97 L 16 97 L 16 81 L 0 87 Z
+13351 / <craft_leaf 19 0> <craft_wood 19 0> / fire drill standing in a notched piece of wood
+13352 / <craft_leaf 19 0 1 1.06> B 3 86 35 97 / fire drill standing on top of a piece of wood
+13353 / <craft_leaf 43 0> <craft_wood 43 0> M 24 32 C 24 22 20 17 14 17 C 6 17 3 24 3 31 C 3 52 34 50 44 53 C 56 55 62 60 68 65 / spiral line behind a fire drill in a piece of wood
+142D8 / M 3 97 C 19 80 8 72 10 57 C 11 44 20 39 31 39 C 43 39 54 48 54 60 C 54 88 34 97 3 97 M 10 57 L 54 57 / potter's kiln with a round lid, its foot curving forwards
+13354 / M 9 55 C 14 34 38 34 43 55 Z M 9 55 C 11 68 12 78 11 88 L 3 97 L 40 97 L 43 55 / potter's kiln with a round lid
+142D9 / M 35 3 L 97 3 C 97 58 66 97 20 97 C 4 97 -4 90 10 82 C 32 70 38 60 35 3 / potter's kiln without a lid, its foot curving forwards
+:craft_pestle = M 3 4 C 12 3 18 7 20 18 C 19 42 10 56 11 76 C 12 91 30 91 31 76 C 32 56 23 42 20 18
+13356 / <craft_pestle 1 0> M 3 86 C 14 101 30 101 41 86 / pestle in a round-bottomed mortar
+142DA / <craft_pestle 1 0> M 3 86 L 9 97 L 35 97 L 41 86 / pestle in a mortar with corners
+142DB / <craft_pestle 0 0 1 .91> M 5 81 L 5 97 L 37 97 L 37 81 L 21 88 Z / pestle in a flat-bottomed mortar
+142DC / <craft_pestle 1 0> M 3 86 C 14 101 30 101 41 86 M 19 40 L 3 34 L 14 58 / pestle with a pointed handle at the front, in a round mortar
+13357 / M 3 5 C 14 1 24 5 24 15 L 24 86 C 24 101 9 101 9 86 C 9 74 11 64 5 54 C 1 45 9 40 11 48 C 12 55 17 56 24 56 / pestle with a handle at the front
+13358 / <craft_pestle 0 0 1 1.115> / pestle
+142DD / <craft_pestle 0 0 1 1.115> M 5 78 L 37 78 / pestle crossed by a short line near the bottom
+# Spindles, razors, small tools
+:craft_spindle = M 10 7 L 26 7 M 18 3 L 18 17 M 3 27 L 33 27 M 5 27 C 5 14 31 14 31 27 C 30 40 22 46 18 55 C 14 46 6 40 5 27
+13359 / <craft_spindle> M 18 55 L 18 97 / spindle
+142DE / M 3 13 C 3 0 22 0 22 13 Z M 12.5 13 L 12.5 23 M 3 23 L 22 23 L 19 82 L 12.5 97 L 6 82 Z / spindle like a dagger with a pointed tip
+1335A / W .85 <craft_spindle 25 0 1 1> M 43 55 L 43 63 M 43 75 L 43 97 M 97 70 L 74 70 C 62 67 54 61 43 63 C 32 65 26 50 14 50 C 2 50 1 62 11 62 C 24 62 30 77 43 75 C 54 73 60 76 74 74 M 9 50 L 4 41 M 16 50 L 21 41 / horned viper in front of a spindle
+1335B / M 10 3 C 0 3 3 20 5 34 C 8 58 7 80 4 97 L 18 97 C 15 80 14 58 17 34 C 19 20 21 3 10 3 / club used by washermen for beating laundry
+1335C / M 3 45 C 20 34 34 42 54 41 C 64 40 68 37 73 37 C 82 48 82 62 73 68 C 60 68 58 64 40 64 C 24 64 14 62 3 60 Z M 28 54 C 27 80 36 88 47 97 / razor with a curved handle
+142DF / M 3 87 L 35 87 M 35 77 L 88 77 C 100 77 100 97 88 97 L 35 97 Z / razor with a straight handle at the front
+142E0 / W .9 M 3 33 L 47 33 L 47 90 C 47 96 44 97 40 97 L 10 97 C 6 97 3 96 3 90 Z M 3 65 L 47 65 M 5 62 L 45 36 M 5 94 L 45 68 M 13 17 L 13 33 M 37 17 L 37 33 O 13 10 7 7 O 37 10 7 7 / two razors in a pouch, handles upwards
+142E1 / M 14 3 L 24 3 C 23 48 22 72 35 92 C 26 99 12 99 3 92 C 16 72 15 48 14 3 / razor with a broad blade at the foot
+# Balances
+:craft_heart = M -4 0 L 4 0 L 8 6 C 7 13 4 18 0 18 C -4 18 -7 13 -8 6 Z M -8 6 L -11 5 M 8 6 L 11 5
+:craft_pans = M 9 13 L 91 13 M 15 13 L 6 58 M 15 13 L 24 58 M 3 58 L 27 58 M 85 13 L 76 58 M 85 13 L 94 58 M 73 58 L 97 58
+142E2 / <craft_pans> M 50 3 L 50 97 M 36 97 L 64 97 / balance with two pans on a pole
+:craft_column = M -14 90 L -11 20 L 0 29 L 11 20 L 14 90 M 0 3 L 0 90 M -18 90 L 18 90
+142E3 / W .75 M 36 88 L 39 20 L 50 29 L 61 20 L 64 88 B 32 88 68 97 M 50 15 L 50 88 O 50 9 6 6 M 44 9 L 17 9 C 11 9 11 14 11 28 L 4 83 M 11 28 L 18 83 M 56 9 L 83 9 C 89 9 89 14 89 28 L 82 83 M 89 28 L 96 83 O 11 87 8 8 O 89 87 8 8 M 73 9 L 73 34 <craft_heart 73 34 .7 .9> / balance on a column, with a heart-shaped plummet
+1335D / <craft_pans> M 50 3 L 50 97 M 50 4 L 65 6 M 61 6 L 61 26 D 61 30 1.2 M 36 97 L 64 97 M 36 97 C 40 86 38 82 39 77 C 41 69 59 69 61 77 C 62 82 60 86 64 97 / balance on a splayed foot, with a plummet
+142E4 / W .9 M 11 18 C 30 21 70 21 89 18 L 89 31 L 11 31 Z M 14 31 L 3 85 L 27 85 Z M 86 31 L 73 85 L 97 85 Z M 3 85 C 3 101 27 101 27 85 M 73 85 C 73 101 97 101 97 85 M 45 20 C 45 14 40 14 40 9 C 40 1 60 1 60 9 C 60 14 55 14 55 20 M 45 31 C 45 34 40 34 40 39 C 40 46 60 46 60 39 C 60 34 55 34 55 31 / balance held in the hand, without a pole
+142E5 / M 3 97 L 3 87 L 23 87 L 23 33 L 33 33 L 33 3 L 45 3 L 45 97 Z M 33 33 C 22 26 17 16 16 3 / pole of a balance, shaped like a seat
+142E6 / W .9 M 28 97 L 28 87 L 37 87 L 37 28 L 52 28 L 52 3 L 64 3 L 64 97 Z M 52 17 L 9 17 C 1 17 1 5 9 5 C 13 5 14 8 15 11 L 38 3 L 46 17 / pole of a balance shaped like a seat, its beam like a feather
+142E7 / W .9 M 41 97 L 41 87 L 50 87 L 50 28 L 65 28 L 65 3 L 77 3 L 77 97 Z M 61 17 L 18 17 C 10 17 10 5 18 5 C 22 5 23 8 24 11 L 47 3 L 55 17 M 50 17 L 65 17 M 21 17 L 21 34 O 21 44 10 10 M 12 40 L 4 40 L 4 48 L 12 48 M 30 40 L 38 40 L 38 48 L 30 48 / pole of a balance shaped like a seat, with a round plummet under its feather beam
+142E8 / W .9 M 13 97 L 13 87 L 32 87 L 32 33 L 43 33 L 43 3 L 54 3 L 54 97 Z M 3 3 C 3 13 7 16 15 16 L 43 16 M 14 16 L 14 44 <craft_heart 14 44> / pole of a balance shaped like a seat, a heart-shaped plummet on its beam
+142E9 / W .9 M 19 97 L 19 87 L 38 87 L 38 33 L 49 33 L 49 3 L 60 3 L 60 97 Z M 49 33 C 42 4 13 0 14 26 L 14 61 <craft_heart 14 61> / pole of a balance shaped like a seat, a heart-shaped plummet on a curved line
+142EA / W .9 M 24 88 L 27 20 L 38 29 L 49 20 L 52 88 B 20 88 56 97 M 38 3 L 38 88 M 3 3 C 3 13 7 16 15 16 L 38 16 / pole of a balance on a column, with a bent beam
+142EB / W .85 M 28 88 L 31 20 L 42 29 L 53 20 L 56 88 B 24 88 60 97 M 42 3 L 42 88 M 3 3 C 3 13 7 16 15 16 L 42 16 M 14 16 L 14 42 <craft_heart 14 42> / pole of a balance on a column, with a heart-shaped plummet
+142EC / M 42 3 L 42 97 L 3 97 C 18 84 18 70 18 53 M 10 3 C 9 20 18 25 42 25 / pole of a balance drawn as simple lines
+1335F / M 30 3 L 50 20 L 50 97 L 3 97 M 26 53 L 26 97 / pole of a balance in a handwritten form
+142ED / M 3 3 L 3 22 L 19 22 M 19 3 L 19 97 / pole of a balance with a square hook at the front
+142EE / M 3 3 C 3 13 7 16 15 16 L 33 16 M 33 3 L 33 97 / pole of a balance with a curved hook at the front
+142EF / M 9 15 L 33 15 M 33 3 L 33 97 M 14 15 L 14 38 <craft_heart 14 38> / pole with a heart-shaped plummet hanging from a short bar
+142F0 / M 3 3 C 3 13 7 16 15 16 L 33 16 M 33 3 L 33 97 M 20 97 L 46 97 / pole of a balance with a curved hook and a level base
+1335E / M 5 4 C 5 16 10 19 18 22 M 18 3 L 18 97 M 3 97 L 33 97 M 3 97 C 8 86 5 82 6 77 C 8 68 28 68 30 77 C 31 82 28 86 33 97 / pole of a balance on a splayed foot
+142F1 / M 3 3 C 3 13 7 16 15 16 L 36 16 M 36 3 L 36 97 M 16 97 L 56 97 M 18 97 C 23 90 26 84 28 74 L 44 74 C 46 84 49 90 54 97 M 14 16 L 14 40 <craft_heart 14 40> / pole of a balance on a splayed foot, with a heart-shaped plummet
+142F2 / M 48 17 L 9 17 C 1 17 1 5 9 5 C 13 5 14 8 15 11 L 38 3 L 46 17 M 48 3 L 48 97 M 28 97 L 68 97 M 30 97 C 35 90 38 84 40 74 L 56 74 C 58 84 61 90 66 97 / pole of a balance on a splayed foot, its beam like a level feather
+# Star instruments, levels
+142F3 / M 3 18 L 24 18 C 10 56 44 56 64 24 L 77 3 L 97 3 L 97 57 L 3 57 Z M 14 18 L 14 79 <craft_heart 14 79> / star instrument with a hollowed top and a plummet hanging below
+142F4 / M 3 59 L 21 59 C 12 98 50 92 64 64 L 77 42 L 97 42 L 97 97 L 3 97 Z / star instrument with a hollowed top
+142F5 / B 3 49 42 68 M 42 61 L 108 61 L 108 34 C 106 26 101 32 98 38 C 90 51 86 51 76 51 L 42 51 M 21 68 L 21 79 <craft_heart 21 79> / star instrument with a block, a rising handle and a heart-shaped plummet
+142F6 / B 3 54 97 66 M 17 54 L 17 21 L 39 21 L 39 54 M 28 21 L 28 79 <craft_heart 28 79> / star instrument with a block on a long base and a heart-shaped plummet
+142F7 / B 3 54 97 66 M 16 54 L 16 28 C 16 18 28 18 28 28 L 28 79 M 28 28 C 28 18 40 18 40 28 L 40 54 <craft_heart 28 79> / star instrument with two upright ovals on a long base and a plummet
+142F8 / W .7 B 3 67 97 77 M 7 67 L 7 5 L 20 5 C 28 34 36 56 55 67 M 58 12 L 97 12 M 60 12 L 64 21 L 91 21 L 95 12 M 64 21 L 60 67 M 91 21 L 95 67 M 69 67 L 70 32 L 85 32 L 86 67 M 77.5 12 L 77.5 80 O 77.5 7 4.5 5 <craft_heart 77.5 80 .95 .95> / star instrument with a shrine and a sandy slope on a long base, and a plummet
+142F9 / M 3 69 L 50 3 L 97 69 M 14 54 L 86 54 M 50 3 L 50 77 <craft_heart 50 77 1.15 1.11> / builder's level shaped like the letter A, with a plummet
+142FA / M 3 92 L 50 27 L 97 92 M 50 27 L 50 73 <craft_heart 50 73 1.35 1.33> / builder's level of two beams, with a plummet
+# Potter's wheels
+:craft_wheel_tall = M 0 -60 L 26 -60 C 26 -52 21 -54 19 -44 L 7 -44 C 5 -54 0 -52 0 -60 M 8 -44 L 8 -9 M 18 -44 L 18 -9 M 1 0 C 1 -7 6 -9 8 -9 L 18 -9 C 20 -9 25 -7 25 0 Z
+142FB / <craft_wheel_tall 3 97> M 11 37 C 3 24 3 17 7 17 C 14 17 21 26 23 37 / tall potter's wheel with a leaning lump of clay on top
+142FC / W .75 <craft_wheel_tall 8 97> <p_head_bald 16 33> M 16 33 L 16 37 M 26 33 L 26 37 / human head on top of a tall potter's wheel
+142FD / M 3 23 L 97 23 C 97 36 90 39 82 39 L 18 39 C 10 39 3 36 3 23 M 45 39 C 44 62 40 80 32 97 L 68 97 C 60 80 56 62 55 39 O 50 13 10 10 / potter's wheel with a lump of clay on top
+142FE / M 3 48 L 97 48 C 97 60 90 64 82 64 L 18 64 C 10 64 3 60 3 48 M 45 64 L 32 97 L 68 97 L 55 64 M 36 3 L 64 3 C 58 16 66 16 66 29 C 66 40 63 48 58 48 M 36 3 C 42 16 34 16 34 29 C 34 40 37 48 42 48 / jar with a broad rim on top of a low potter's wheel
+142FF / M 3 21 L 97 21 C 70 56 30 56 3 21 M 40 46 L 40 97 M 60 46 L 60 97 M 25 97 L 75 97 / potter's wheel like a basket on a narrow stand
+14300 / M 3 23 L 97 23 C 84 56 16 56 3 23 M 44 48 C 46 90 28 84 17 92 L 17 97 L 83 97 L 83 92 C 72 84 54 90 56 48 / potter's wheel with a round bowl and a spreading foot
+# Wine presses, warps
+:craft_mast = M -11 3 L -14 53 C -10 62 0 62 0 73 L 0 87 M 11 3 L 14 53 C 10 62 0 62 0 73 M -11 11 L 11 11 M -12 25 L 12 25 M -13 39 L 13 39 M -14 53 L 14 53
+:craft_prongs = M -11 3 L -13 41 L 0 51 M 11 3 L 13 41 L 0 51
+:craft_base = B 3 87 97 97
+:craft_knot = M 0 0 C 0 -17 18 -19 19 -9 C 19 -2 9 0 0 0 L 14 8 M 0 0 L 4 17
+:craft_sack = M 0 0 C -13 16 -10 26 0 26 C 10 26 13 16 0 0 L -8 -8 M 0 0 L 8 -8
+14305 / W .8 M 3 8 L 3 50 L 25 50 L 25 8 M 3 22 L 25 22 M 3 36 L 25 36 M 56 8 L 56 50 L 78 50 L 78 8 M 56 22 L 78 22 M 56 36 L 78 36 M 14 50 L 14 86 M 67 50 L 67 86 M 14 60 L 67 60 M 14 72 L 67 72 M 33 72 L 33 86 M 48 72 L 48 86 B 3 86 78 97 / wine press of two ladder-shaped posts with crossbars on a base
+:craft_flask = M -5 24 L -5 3 L 5 3 L 5 24 M -10 30 C -9 22 9 22 10 30 C 6 31 5 32 0 38 C -5 32 -6 31 -10 30 M 0 38 L 0 87
+14301 / W .8 <craft_flask 13 0> <craft_flask 77 0> M 13 41 L 77 41 M 13 52 L 77 52 M 34 52 L 34 74 M 45 52 L 45 74 M 56 52 L 56 74 M 31 74 L 59 74 L 55 87 M 31 74 L 35 87 B 3 87 87 97 <craft_knot 77 46 .9 .9> / wine press with a vat hanging by three lines between two fancy posts
+14302 / W .85 M 9 3 L 9 38 M 25 3 L 25 38 M 3 38 L 30 38 M 17 38 L 17 87 M 75 3 L 75 38 M 91 3 L 91 38 M 70 38 L 97 38 M 83 38 L 83 87 M 25 19 L 75 19 M 25 30 L 75 30 M 39 30 L 39 72 M 50 30 L 50 72 M 61 30 L 61 72 M 34 72 L 66 72 L 60 87 M 34 72 L 40 87 <craft_base> / wine press with a vat hanging by three lines from a double crossbar
+14303 / M 3 3 L 3 31 L 23 31 L 23 3 M 13 31 L 13 97 M 77 3 L 77 31 L 97 31 L 97 3 M 87 31 L 87 97 M 23 31 C 36 44 64 44 77 31 M 41 40 L 31 83 M 50 41 L 50 83 M 59 40 L 69 83 M 31 83 L 69 83 C 66 102 34 102 31 83 / wine press with a basket hanging by three lines from a curved line
+14304 / M 8 3 L 8 30 M 28 3 L 28 30 M 3 30 L 33 30 M 18 30 L 18 97 M 72 3 L 72 30 M 92 3 L 92 30 M 67 30 L 97 30 M 82 30 L 82 97 M 3 43 L 97 43 D 41 56 1 D 41 73 1 D 41 90 1 D 59 56 1 D 59 73 1 D 59 90 1 / wine press with two lines of three drops falling between the posts
+14306 / W .8 <craft_mast 17 0> <craft_mast 83 0> <craft_base> M 29 25 L 71 25 M 30 39 L 70 39 M 34 66 L 66 66 L 63 87 M 34 66 L 37 87 / wine press of two ladder-shaped posts with a wide cup between them
+14307 / W .8 <craft_mast 17 0> <craft_mast 83 0> <craft_base> M 29 25 L 71 25 <craft_sack 50 25> M 34 66 L 66 66 L 63 87 M 34 66 L 37 87 / wine press with a tied sack hanging above a wide cup
+:craft_ufork = M -10 8 L -10 39 L 0 48 L 10 39 L 10 8 M 0 48 L 0 97
+14308 / <craft_ufork 13 0> <craft_ufork 87 0> M 3 71 L 97 71 M 3 83 L 97 83 M 39 71 L 36 50 L 64 50 L 61 71 / wine press of two forked posts with a wide cup on two crossbars
+14309 / W .9 <craft_prongs 16 0> <craft_prongs 72 0> M 16 51 L 16 86 M 72 51 L 72 86 M 16 53 L 72 53 <craft_sack 44 53 .85 .9> B 3 86 85 97 / wine press with a tied sack between two forked posts on a base
+1430A / W .9 <craft_prongs 16 0> <craft_prongs 72 0> M 16 51 L 16 97 M 72 51 L 72 97 M 16 53 L 72 53 <craft_sack 44 53 .85 .9> / wine press with a tied sack between two forked posts
+1430B / W .8 <craft_mast 17 0 1 .85> <craft_mast 83 0 1 .85> M 17 70 L 17 87 M 83 70 L 83 87 M 17 66 L 83 66 <craft_knot 83 66 .95 .95> <craft_base> / wine press of two ladder-shaped posts joined by a line with a knot
+1430C / W .9 <craft_prongs 16 0> <craft_prongs 72 0> M 16 51 L 16 86 M 72 51 L 72 86 M 16 62 L 72 62 <craft_knot 72 62 .95 .95> B 3 86 85 97 / wine press of two forked posts joined by a bar with a knot
+1430D / M 3 8 L 3 52 L 13 62 L 23 52 L 23 8 M 13 62 L 13 97 M 77 8 L 77 52 L 87 62 L 97 52 L 97 8 M 87 62 L 87 97 M 3 21 L 97 21 M 3 33 L 97 33 / wine press of two forked posts with two crossbars near the top
+1430E / W .8 <craft_mast 17 0> <craft_mast 95 0> B 6 87 106 97 M 28 11 C 42 0 70 0 84 11 C 70 22 42 22 28 11 D 43 29 0.85 D 43 41 0.85 D 43 53 0.85 D 43 65 0.85 D 43 77 0.85 D 56 29 0.85 D 56 41 0.85 D 56 53 0.85 D 56 65 0.85 D 56 77 0.85 D 69 29 0.85 D 69 41 0.85 D 69 53 0.85 D 69 65 0.85 D 69 77 0.85 / wine press with a rolled cloth between ladder-shaped posts and falling drops
+13425 / M 9 38 L 20 97 L 31 38 M 69 38 L 80 97 L 91 38 M 14 46 L 86 46 C 100 46 100 63 86 63 L 14 63 C 0 63 0 46 14 46 / warp stretched between two forked poles
+1430F / W .9 M 3 20 L 16 68 C 24 82 20 90 16 97 C 12 90 8 82 16 68 L 28 20 M 72 20 L 84 68 C 92 82 88 90 84 97 C 80 90 76 82 84 68 L 97 20 M 3 22 L 97 22 M 7 34 L 93 34 M 10 46 L 90 46 / warp of three threads stretched between two forked poles
+14310 / M 3 66 L 28 66 L 22 97 L 9 97 Z M 53 66 L 78 66 L 72 97 L 59 97 Z M 27 72 L 54 72 M 25 82 L 56 82 M 23 92 L 58 92 M 77 72 C 85 71 88 75 87 80 M 75 83 C 86 82 91 88 96 97 / warp stretched between two wide cups, with loose ties at the back
+14311 / M 3 74 L 39 74 L 30 97 L 12 97 Z M 71 74 L 107 74 L 98 97 L 80 97 Z M 37 80 L 73 80 M 33 91 L 77 91 / warp of two threads stretched between two wide cups
+13426 / M 3 57 C 7 63 11 54 15 56 C 19 54 23 63 28 57 C 28 74 26 86 23 93 C 20 98 11 98 8 93 C 5 86 3 74 3 57 M 72 57 C 76 63 80 54 84 56 C 88 54 92 63 97 57 C 97 74 95 86 92 93 C 89 98 80 98 77 93 C 74 86 72 74 72 57 M 28 64 L 72 64 M 27 75 L 73 75 M 26 86 L 74 86 / warp stretched between two cups with ticks on their rims
+14312 / W .8 M 9 3 C 15 34 15 66 9 97 M 20 3 C 23 34 23 66 20 97 M 32 3 C 29 34 29 66 32 97 M 43 3 C 37 34 37 66 43 97 M 12 21 L 40 21 M 12 79 L 40 79 M 57 3 C 63 34 63 66 57 97 M 68 3 C 71 34 71 66 68 97 M 80 3 C 77 34 77 66 80 97 M 91 3 C 85 34 85 66 91 97 M 60 21 L 88 21 M 60 79 L 88 79 M 38 40 L 62 40 M 38 60 L 62 60 M 13 40 C 0 40 0 60 13 60 M 87 40 C 100 40 100 60 87 60 / two fringed pieces of cloth held together by a loop
+# Other tools
+14313 / W .8 O 40.5 59.5 37.5 37.5 M 3.1 61.7 L 38.3 96.9 M 3.1 57.3 L 38.3 22.1 M 6.0 44.8 L 55.2 94.0 M 6.0 74.2 L 55.2 25.0 M 14.0 33.0 L 67.0 86.0 M 14.0 86.0 L 67.0 33.0 M 25.8 25.0 L 75.0 74.2 M 25.8 94.0 L 75.0 44.8 M 42.7 22.1 L 77.9 57.3 M 42.7 96.9 L 77.9 61.7 / round sieve with a net of crossed threads
+14314 / W .75 M 9 43 L 92 43 C 97 43 98 44 98 49 L 98 91 C 98 96 97 97 92 97 L 9 97 C 4 97 3 96 3 91 L 3 49 C 3 44 4 43 9 43 B 13 53 88 87 M 13.0 71.8 L 28.2 87.0 M 13.0 53.0 L 47.0 87.0 M 31.8 53.0 L 65.8 87.0 M 31.8 53.0 L 13.0 71.8 M 50.5 53.0 L 84.5 87.0 M 50.5 53.0 L 16.5 87.0 M 69.2 53.0 L 88.0 71.8 M 69.2 53.0 L 35.2 87.0 M 88.0 53.0 L 54.0 87.0 M 88.0 71.8 L 72.8 87.0 / rectangular cage with netted sides
+14315 / M 3 61 L 97 61 C 92 109 8 109 3 61 / half-round cauldron
+13355 / M 14 51 L 3 63 L 14 75 L 3 86 L 14 97 M 14 75 L 97 75 / baker's rake, or two crossed clappers
+13429 / M 22 36 L 22 97 M 22 15 C 13 20 13 31 22 36 C 31 31 31 20 22 15 L 17 3 L 27 3 L 22 15 M 15 25.5 L 3 20 L 3 31 Z M 29 25.5 L 41 20 L 41 31 Z / milling tool, a long stick under a circle with three triangles
+14316 / M 3 11 C 18 0 46 0 61 11 C 46 22 18 22 3 11 M 32 3 L 32 97 / milling tool, a long stick through a pointed oval
+14317 / M 3 3 L 3 21 M 49 3 L 49 21 M 3 8 C 16 1 36 1 49 8 M 3 16 C 16 23 36 23 49 16 M 26 3 L 26 97 / milling tool, a long stick through an oval between two short lines
+14318 / M 3 3 L 3 21 L 49 21 L 49 3 M 3 21 C 8 -3 44 -3 49 21 M 26 21 L 26 97 / milling tool, a long stick under a half circle between two short lines
+13360 / M 16 14 C 17 -1 43 -1 44 14 Z M 30 14 L 30 38 M 30 38 C 14 38 11 44 13 54 L 20 97 L 40 97 L 47 54 C 49 44 46 38 30 38 M 13 50 L 3 50 M 15 64 L 3 64 M 47 50 L 57 50 M 45 64 L 57 64 / plummet of a balance
+14319 / M 21 61 L 3 79 L 21 97 L 39 79 Z M 21 61 L 21 20 C 21 -3 58 -3 58 22 C 58 62 58 76 78 80 / diamond-shaped plummet with its string curving down behind
+1431A / M 40 50 L 75 17 L 84 26 L 48 62 M 3 82 C 20 62 28 54 40 50 C 50 49 51 53 48 62 C 44 74 34 82 19 97 M 11 90 L 40 60 / broom
+1431B / M 10 12 L 2 25 L 16 30 L 13 46 L 29 46 L 31 62 L 46 57 L 48 72 L 63 67 L 65 83 L 80 79 L 97 97 C 95 48 50 48 10 12 / saw with a toothed curved blade
+1431C / B 3 3 14 97 / upright of a ladder
+1342A / M 13 40 L 13 3 L 23 3 L 23 97 L 13 97 L 13 59 L 3 40 L 13 40 / bricklayer's tool with a triangle at the front, flat on top
+1431D / M 19 41 L 19 3 L 30 3 L 30 97 L 19 97 L 19 59 L 3 50 L 19 41 / bricklayer's tool with a pointed triangle at the front
+1342B / B 10 3 21 97 F 10 44 5 45 3 48 3 52 5 55 10 56 / bricklayer's tool with a round knob at the front
+:craft_trowel = M 71 85 C 78 70 82 61 92 60 C 99 60 99 67 92 71 C 83 76 82 84 79 97 L 3 97 C 5 90 8 85 14 85 Z
+13413 / <craft_trowel> / flat tool with a handle curving up at the back
+13414 / <craft_trowel 100 0 -1 1> / flat tool with a handle curving up at the front

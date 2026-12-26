@@ -1,0 +1,197 @@
+# Egyptian figures: the pieces for people and gods. How to read a line: tools/signs.py
+# All look LEFT. A head has its throat (front of the neck) at 0 0; a body lists its throat T. Set <p_head_x Tx Ty> on the body and they join.
+# Two sorts of head: SHORT (man, bald, cap; the neck is open from 0 0 to 10 0) goes on p_body_x; LONG (hair or wig hanging to 23 22) goes on p_body_x_w, whose back starts under the hair.
+# Heads that wear a crown already (p_head_white, _red, _double, _blue) are SHORT and taller: use s = .83 (blue .9), neck at the scaled T, all in one <...> each.
+# Top of every plain head: T + (4 -28). Crowns stand there. To make room for a crown of height h, scale the whole figure towards the ground: <p_x dx 97*(1-s) s s> with s = (94-h)/94, then the crown at the scaled top, itself at about .8 so that the person stays large.
+# Start EVERY sign that has a person with W .75 (once, at the start; pieces have none): the figures are drawn for that width.
+# Front shoulder of every body: T + (1 11). Back shoulder: T + (17 11) on p_body_x, T + (23 16) on p_body_x_w. Arms start there.
+
+# Heads
+# man with a short wig, SHORT, 28 high
+:p_head_man = M 0 0 C 0 -4 -4 -2 -8 -2 C -11 -2 -11 -6 -10 -8 L -13 -11 L -9 -17 C -9 -25 -3 -28 4 -28 S 16 -21 18 -8 L 10 -7 L 10 0 D -1 -13 .7
+# bald or shaven man, also a child, SHORT, 28 high
+:p_head_bald = M 0 0 C 0 -4 -4 -2 -8 -2 C -11 -2 -11 -6 -10 -8 L -13 -11 L -9 -17 C -9 -25 -3 -28 4 -28 S 13 -20 12 -8 10 0 D -1 -14 .7
+# man with a short wig and a straight beard, SHORT, 28 high
+:p_head_king = <p_head_man> M -7 -3 L -10 10
+# woman with long hair, LONG, 28 high
+:p_head_woman = M 0 0 C 0 -4 -4 -2 -8 -2 C -11 -2 -11 -6 -10 -8 L -13 -11 L -9 -17 C -9 -25 -3 -28 4 -28 S 18 -20 23 -4 23 10 L 23 22 L 10 22 L 10 -4 S 9 -10 6 -14 D -2 -12 .7
+# god with a long wig and a curved beard, LONG, 28 high
+:p_head_god = <p_head_woman> M -7 -3 C -7 6 -10 10 -16 10
+# the same with less detail: use it when the figure is scaled below .82
+:p_head_woman_s = M 0 0 C 0 -4 -4 -2 -8 -2 C -11 -2 -11 -6 -10 -8 L -13 -11 L -9 -17 C -9 -25 -3 -28 4 -28 S 18 -20 24 -4 24 10 L 24 22 L 10 22 L 10 0 D -1 -12 .7
+# the god with less detail: use it when the figure is scaled below .82
+:p_head_god_s = <p_head_woman_s> M -7 -2 C -8 6 -11 9 -17 8
+# falcon, LONG, 28 high
+:p_head_falcon = M 0 0 C 0 -6 -6 -6 -9 -8 L -15 -4 C -16 -12 -11 -20 -6 -24 S 4 -28 17 -20 23 -4 23 10 L 23 22 L 10 22 L 10 -4 D -2 -16 .8
+# jackal, ears up, LONG, 29 high
+:p_head_jackal = M 0 0 C 0 -6 -10 -4 -22 -4 C -26 -5 -25 -10 -21 -11 L -6 -16 L -2 -29 L 5 -18 L 12 -29 L 16 -16 S 23 -4 23 10 L 23 22 L 10 22 L 10 -4 D -3 -10 .6
+# ibis with a long bent beak, LONG, 28 high
+:p_head_ibis = M 0 0 C 0 -6 -5 -6 -7 -11 C -10 -20 -4 -28 4 -28 S 17 -20 23 -4 23 10 L 23 22 L 10 22 L 10 -4 M -8 -17 C -16 -15 -20 -5 -19 8 D 0 -17 .7
+# ram with long wavy horns, LONG, 30 high (horns from -20 to 28)
+:p_head_ram = M 0 0 C 0 -6 -6 -2 -14 0 C -21 1 -22 -6 -18 -9 C -13 -13 -10 -20 0 -20 S 17 -16 23 -4 23 10 L 23 22 L 10 22 L 10 -4 M -20 -28 C -12 -34 -6 -22 4 -28 C 12 -34 20 -22 28 -28 D -3 -11 .7
+# lion, lioness or cat with a round ear, LONG, 28 high
+:p_head_lion = M 0 0 C 0 -5 -6 0 -11 -2 C -16 -4 -15 -10 -13 -13 L -8 -16 C -6 -22 -2 -23 1 -23 C 1 -30 11 -30 11 -21 S 18 -15 23 -4 23 10 L 23 22 L 10 22 L 10 -4 D -3 -11 .7
+# cow with horns, LONG, 30 high
+:p_head_cow = M 0 0 C 0 -6 -6 -1 -14 1 C -21 2 -22 -6 -18 -9 C -13 -13 -10 -18 0 -18 S 17 -15 23 -4 23 10 L 23 22 L 10 22 L 10 -4 M -3 -18 C -17 -19 -17 -27 -12 -31 M 7 -18 C 21 -19 21 -27 16 -31 D -3 -9 .7
+# crocodile with a long flat snout, LONG, 22 high
+:p_head_crocodile = M 0 0 C 0 -4 -14 -2 -27 -2 C -33 -3 -33 -12 -27 -12 L -10 -13 C -9 -21 -2 -22 3 -21 S 17 -17 23 -4 23 10 L 23 22 L 10 22 L 10 -4 D -2 -12 .7
+# snake, LONG, 24 high
+:p_head_snake = M 0 0 C 0 -7 -8 -6 -13 -7 C -20 -9 -17 -17 -11 -19 C -4 -23 4 -25 10 -21 S 19 -14 23 -4 23 10 L 23 22 L 10 22 L 10 -4 D -4 -14 .7
+
+# Bodies, feet on 97. Each without arms and head
+# person wrapped in a cloak, sitting with both knees up (the usual god and seated woman), 60 wide; knee at 11 50. T = 37 31, front shoulder 38 42, back shoulder 54 42
+:p_body_cloak = M 37 31 C 38 48 37 62 31 73 C 25 68 19 50 11 50 C 4 50 5 60 7 68 C 9 80 8 88 4 97 L 60 97 M 47 31 C 54 33 55 48 54 62 C 53 80 54 90 60 97 
+# the same for LONG heads. T = 37 31, front shoulder 38 42, back shoulder 60 47
+:p_body_cloak_w = M 37 31 C 38 48 37 62 31 73 C 25 68 19 50 11 50 C 4 50 5 60 7 68 C 9 80 8 88 4 97 L 60 97 M 53 53 C 54 74 54 88 60 97 
+# man sitting on one heel with the other knee up, 55 wide; raised knee at 18 60. T = 30 31, front shoulder 31 42, back shoulder 47 42
+:p_body_knee = M 30 31 C 32 46 34 60 34 76 M 40 31 C 47 33 48 44 48 56 L 48 97 M 34 76 L 21 61 C 18 58 16 60 15 64 L 11 90 L 48 74 M 11 90 L 9 97 L 55 97
+# the same for LONG heads. T = 30 31, front shoulder 31 42, back shoulder 53 47
+:p_body_knee_w = M 30 31 C 32 46 34 60 34 76 M 46 53 L 48 97 M 34 76 L 21 61 C 18 58 16 60 15 64 L 11 90 L 48 74 M 11 90 L 9 97 L 55 97
+# man kneeling on both knees, toes under him, 57 wide; knees at 5 91. T = 30 31, front shoulder 31 42, back shoulder 47 42
+:p_body_kneel = M 30 31 C 32 46 34 58 33 74 M 40 31 C 47 33 48 44 48 56 L 48 68 M 48 68 L 10 85 C 2 90 4 97 11 97 L 48 97 L 57 91 M 48 68 L 48 97
+# the same for LONG heads. T = 30 31, front shoulder 31 42, back shoulder 53 47
+:p_body_kneel_w = M 30 31 C 32 46 34 58 33 74 M 46 53 L 48 68 M 48 68 L 10 85 C 2 90 4 97 11 97 L 48 97 L 57 91 M 48 68 L 48 97
+# man sitting back on his heels, thighs level, 55 wide; lap at y 68. T = 30 31, front shoulder 31 42, back shoulder 47 42
+:p_body_heels = M 30 31 C 32 44 33 56 32 68 M 40 31 C 47 33 48 44 48 56 L 48 83 M 32 68 L 12 70 C 2 71 2 83 12 83 L 48 83 M 10 83 C 6 97 10 97 16 97 L 50 97 C 57 97 57 86 48 83
+# the same for LONG heads. T = 30 31, front shoulder 31 42, back shoulder 53 47
+:p_body_heels_w = M 30 31 C 32 44 33 56 32 68 M 46 53 L 48 83 M 32 68 L 12 70 C 2 71 2 83 12 83 L 48 83 M 10 83 C 6 97 10 97 16 97 L 50 97 C 57 97 57 86 48 83
+# woman in a long dress sitting with both knees down, 56 wide; knees at 5 88, lap at 20 76. T = 30 31, front shoulder 31 42, back shoulder 47 42
+:p_body_lap = M 30 31 C 29 46 32 58 31 73 M 40 31 C 47 33 48 44 48 56 L 48 97 M 31 73 C 20 76 5 80 4 89 C 4 95 8 97 14 97 L 56 97
+# the same for LONG heads. T = 30 31, front shoulder 31 42, back shoulder 53 47
+:p_body_lap_w = M 30 31 C 29 46 32 58 31 73 M 46 53 C 47 74 49 86 48 97 M 31 73 C 20 76 5 80 4 89 C 4 95 8 97 14 97 L 56 97
+# standing man in a kilt, x 21 to 49. T = 30 31, front shoulder 31 42, back shoulder 47 42
+:p_body_stand = M 30 31 L 30 52 M 40 31 C 47 33 47 42 46 52 M 46 52 L 30 52 L 26 74 L 49 74 L 46 52 M 31 74 L 30 97 L 21 97 M 44 74 L 44 97 L 35 97
+# the same for LONG heads. T = 30 31, front shoulder 31 42, back shoulder 53 47
+:p_body_stand_w = M 30 31 L 30 52 M 46 53 C 46 52 46 52 46 52 M 46 52 L 30 52 L 26 74 L 49 74 L 46 52 M 31 74 L 30 97 L 21 97 M 44 74 L 44 97 L 35 97
+# striding man in a kilt, x 9 to 55. T = 30 31, front shoulder 31 42, back shoulder 47 42
+:p_body_stride = M 30 31 L 30 52 M 40 31 C 47 33 47 42 46 52 M 46 52 L 30 52 L 25 73 L 50 73 L 46 52 M 29 73 L 18 97 L 9 97 M 46 73 L 55 97 L 46 97
+# the same for LONG heads. T = 30 31, front shoulder 31 42, back shoulder 53 47
+:p_body_stride_w = M 30 31 L 30 52 M 46 53 C 46 52 46 52 46 52 M 46 52 L 30 52 L 25 73 L 50 73 L 46 52 M 29 73 L 18 97 L 9 97 M 46 73 L 55 97 L 46 97
+# standing woman in a long dress, x 22 to 50. T = 30 31, front shoulder 31 42, back shoulder 47 42
+:p_body_dress = M 30 31 C 27 46 33 52 31 62 L 28 87 M 40 31 C 47 33 47 44 47 54 L 50 87 M 28 87 L 50 87 M 32 87 L 32 97 L 22 97 M 46 87 L 46 97 L 37 97
+# the same for LONG heads. T = 30 31, front shoulder 31 42, back shoulder 53 47
+:p_body_dress_w = M 30 31 C 27 46 33 52 31 62 L 28 87 M 46 53 L 50 87 M 28 87 L 50 87 M 32 87 L 32 97 L 22 97 M 46 87 L 46 97 L 37 97
+# standing mummy or wrapped god (Ptah, Osiris), x 8 to 40. T = 22 31, front shoulder 23 42, back shoulder 39 42
+:p_body_mummy = M 22 31 C 17 44 22 60 21 82 C 21 88 14 90 8 97 L 40 97 M 32 31 C 39 34 40 46 40 58 L 40 97 
+# the same for LONG heads. T = 22 31, front shoulder 23 42, back shoulder 45 47
+:p_body_mummy_w = M 22 31 C 17 44 22 60 21 82 C 21 88 14 90 8 97 L 40 97 M 38 53 L 40 97 
+# person sitting on nothing (a chair or lap can be added), 64 wide; knee at 16 63, lap y 62, seat y 74. T = 46 31, front shoulder 47 42, back shoulder 63 42
+:p_body_sit = M 46 31 C 45 42 48 52 46 62 L 24 62 C 15 62 14 66 13 71 L 8 97 M 56 31 C 63 33 64 46 64 58 L 63 74 M 63 74 L 29 74 L 23 97 L 2 97
+# the same for LONG heads. T = 46 31, front shoulder 47 42, back shoulder 69 47
+:p_body_sit_w = M 46 31 C 45 42 48 52 46 62 L 24 62 C 15 62 14 66 13 71 L 8 97 M 62 53 C 62 60 64 66 63 74 M 63 74 L 29 74 L 23 97 L 2 97
+# chair for p_body_sit, same dx dy
+:p_chair = M 29 74 L 70 74 M 36 74 L 36 97 M 66 74 L 66 97 M 70 74 L 72 58
+# block throne for p_body_sit, same dx dy
+:p_throne = M 34 74 L 34 97 L 70 97 L 70 62 M 63 74 L 70 74 M 52 97 L 52 86 L 70 86
+# person on a chair. T = 46 31, front shoulder 47 42, back shoulder 63 42
+:p_body_chair = <p_body_sit> <p_chair>
+# person on a block throne. T = 46 31, front shoulder 47 42, back shoulder 63 42
+:p_body_throne = <p_body_sit> <p_throne>
+# person on a chair for LONG heads. T = 46 31, front shoulder 47 42, back shoulder 69 47
+:p_body_chair_w = <p_body_sit_w> <p_chair>
+# person on a block throne for LONG heads. T = 46 31, front shoulder 47 42, back shoulder 69 47
+:p_body_throne_w = <p_body_sit_w> <p_throne>
+# bent old man, x 22 to 54, for SHORT heads. T = 22 40, front shoulder 26 50, back shoulder 45 45; head top 12
+:p_body_old = M 22 40 C 26 50 32 54 34 60 M 32 40 C 44 38 52 48 52 60 L 34 60 L 32 78 L 54 78 L 52 60 M 37 78 L 36 97 L 27 97 M 50 78 L 50 97 L 41 97
+# man bowing deeply, back level, x 24 to 65. Head turned: <p_head_man 24 46 1 1 -90>, arms hang from 30 49
+:p_body_bow = M 24 46 L 46 58 L 44 74 M 24 36 C 44 34 64 40 63 56 L 65 74 L 42 74 L 46 58 M 47 74 L 46 97 L 37 97 M 60 74 L 60 97 L 51 97
+# man falling or lying on his front, level, x 30 to 97. Head turned: <p_head_man 30 66 1 1 -90> (its top at x 2), arms hang from 38 67
+:p_body_fall = M 30 66 L 52 68 L 52 50 C 46 48 38 50 30 56 M 52 50 L 74 48 L 74 70 L 52 68 M 74 53 L 97 51 L 97 58 M 74 65 L 97 67 L 97 74
+# person or mummy lying on the back, face up, on the ground, x 31 to 96. Head: <p_head_man 31 84 -1 1 -90> (its top at x 3)
+:p_body_lying = M 31 84 C 45 76 62 82 86 83 L 90 72 C 97 72 97 80 96 97 L 40 97 C 36 97 34 95 31 94
+
+# Arms: the shoulder at 0 0. Front arms go left; turn, scale or mirror (sx -1) them freely
+# raised in front, open hand, 29 wide, hand at -22 -6
+:p_arm_raised = M 0 0 L -11 15 L -22 -6 M -22 -6 L -29 -13 M -22 -6 L -20 -16
+# stretched forward, nearly level, hand at -30 7
+:p_arm_forward = M 0 0 C -5 9 -10 9 -30 7
+# stretched forward and down (a hand on a staff), hand at -24 24
+:p_arm_down = M 0 0 C -4 10 -12 16 -24 24
+# hanging beside the body at the back, hand at 9 42. In front: sx -1
+:p_arm_hang = M 0 0 C 9 8 12 22 9 42
+# hand to the mouth, elbow at -21 6
+:p_arm_mouth = M 0 0 L -21 6 L -15 -14
+# bent, holding a stick or anything upright, hand at -22 10
+:p_arm_stick = M 0 0 L -8 17 L -22 10
+# both raised in front in praise, 34 wide, from the front shoulder
+:p_arms_praise = M 0 0 L -12 11 L -21 -8 L -20 -16 M 1 12 L -22 20 L -34 -2 L -34 -11
+# raised behind (both sides raised: with p_arm_up), hand at 25 -15
+:p_arm_up_back = M 0 0 L 15 7 L 25 -15
+# the same in front, hand at -25 -15
+:p_arm_up = M 0 0 L -15 7 L -25 -15
+# behind the back or hand on the hip: elbow at 14 17, hand at 0 25
+:p_arm_back = M 0 0 L 14 17 L 0 25
+# held across the chest, hand at -16 7
+:p_arm_chest = M 5 11 C -2 14 -8 13 -16 7
+
+# Things held: the lower end or the grip at 0 0, standing up from there. Taller or shorter: change sy
+# long staff, 72 high, foot at 0 0
+:p_stick = M 0 0 L 0 -72
+# short sceptre with an animal head, to stand on a knee, 48 high
+:p_sceptre = M 0 0 L 0 -36 C 1 -42 -2 -46 -8 -44 M 0 -38 L 3 -48
+# long sceptre with animal head and forked foot, 84 high, foot at 0 0
+:p_sceptre_long = M -6 0 L 0 -8 L 6 0 M 0 -8 L 0 -70 C 1 -76 -3 -80 -10 -77 M 0 -72 L 4 -84
+# flail held forward, 42 high, 28 wide, grip at 0 0
+:p_flail = M 0 0 L -12 -42 L -28 -8 L -16 -4 L -12 -42
+# crook, 44 high; tall: sy 2
+:p_crook = M 0 0 L 0 -36 C 0 -47 -12 -47 -12 -38
+# ankh (sandal strap), 32 high, 18 wide, foot at 0 0. On a knee: turn -20
+:p_ankh = M 0 0 L 0 -14 M -9 -14 L 9 -14 M 0 -14 C -10 -24 -8 -32 0 -32 C 8 -32 10 -24 0 -14
+# ankh hanging from a hand: its loop at 0 0
+:p_ankh_hang = <p_ankh 0 32>
+# papyrus stem or flower, 43 high, foot at 0 0
+:p_papyrus = M 0 0 L 0 -30 L -10 -43 L 10 -43 L 0 -30
+# the same of a person's height, 90 high
+:p_papyrus_long = M 0 0 L 0 -76 L -10 -90 L 10 -90 L 0 -76
+# knife, 38 high, grip at 0 0
+:p_knife = M 0 0 L 0 -38 C -15 -30 -15 -18 0 -10
+# round pot with a rim, 21 high, stands on 0 0
+:p_pot = O 0 -9 9 9 M -6 -21 L 6 -21
+# cup, also the low flat crown of a queen, 13 high, 24 wide, stands on 0 0
+:p_cup = M -7 0 L -12 -13 L 12 -13 L 7 0 Z
+# basket or bowl, 13 high, 32 wide, stands on 0 0
+:p_basket = M -16 -13 L 16 -13 C 16 4 -16 4 -16 -13
+
+# Things worn: 0 0 is the top of the head, T + (4 -28)
+# white crown, 30 high
+:p_crown_white = M -11 7 C -8 -8 -4 -12 -3 -22 C -4 -32 7 -32 6 -22 C 7 -12 13 -8 12 9
+# red crown with its curl, 30 high
+:p_crown_red = M -11 6 L -13 -8 L 5 -8 L 13 -30 L 20 -28 L 13 9 M -2 -8 C -2 -16 -13 -16 -12 -23 C -11 -29 -4 -27 -5 -22
+# double crown, 34 high
+:p_crown_double = M -11 6 L -13 -8 L 5 -8 L 15 -34 L 21 -32 L 13 9 M -8 -8 C -8 -16 -5 -20 -5 -26 C -5 -35 5 -34 5 -26 L 6 -12
+# blue crown, a round helmet, 17 high
+:p_crown_blue = M -10 6 C -18 -8 -10 -18 2 -17 C 16 -17 21 -6 13 8
+# head in the white crown, SHORT, 47 high, neck at 0 0
+:p_head_white = M 0 0 C 0 -4 -4 -2 -8 -2 C -11 -2 -11 -6 -10 -8 L -13 -11 L -10 -18 C -8 -28 0 -32 1 -41 C 1 -50 11 -50 11 -41 C 11 -32 18 -24 17 -7 L 10 -7 L 10 0 M -10 -18 L 16 -18 D -1 -11 .7
+# head in the red crown, SHORT, 50 high, neck at 0 0
+:p_head_red = M 0 0 C 0 -4 -4 -2 -8 -2 C -11 -2 -11 -6 -10 -8 L -13 -11 L -10 -18 L -13 -31 L 5 -31 L 14 -50 L 21 -49 L 17 -7 L 10 -7 L 10 0 M -10 -18 L 18 -18 M -1 -31 C -1 -40 -12 -38 -12 -45 C -11 -51 -4 -50 -4 -45 D -1 -11 .7
+# head in the double crown, SHORT, 52 high, neck at 0 0
+:p_head_double = M 0 0 C 0 -4 -4 -2 -8 -2 C -11 -2 -11 -6 -10 -8 L -13 -11 L -10 -18 L -13 -31 L 5 -31 L 16 -52 L 23 -51 L 17 -7 L 10 -7 L 10 0 M -10 -18 L 18 -18 M -9 -31 C -7 -38 -5 -40 -5 -46 C -5 -54 5 -54 5 -46 L 6 -33 D -1 -11 .7
+# head in the blue crown, SHORT, 38 high, neck at 0 0
+:p_head_blue = M 0 0 C 0 -4 -4 -2 -8 -2 C -11 -2 -11 -6 -10 -8 L -13 -11 L -10 -18 C -20 -30 -8 -39 4 -38 C 20 -37 22 -20 17 -7 L 10 -7 L 10 0 M -10 -18 C 0 -20 8 -18 17 -7 D -1 -10 .7
+# sun disc, 22 high
+:p_sun = O 0 -11 11 11
+# ostrich feather, 31 high; leaning: turn
+:p_feather = M 0 0 L 0 -25 C 0 -33 12 -33 11 -25 C 10 -18 8 -10 0 -6
+# two tall feathers, 31 high, 22 wide
+:p_feathers = M 0 0 L -11 -2 L -11 -26 C -11 -33 0 -33 0 -26 L 0 0 L 11 -2 L 11 -26 C 11 -33 0 -33 0 -26
+# cow horns with the sun disc, 28 high, 34 wide
+:p_horns_sun = M -5 0 C -20 -6 -19 -20 -15 -28 M 5 0 C 20 -6 19 -20 15 -28 M -5 0 L 5 0 O 0 -16 8 8
+# cobra on the forehead, 12 high; stands on the brow, T + (-7 -21)
+:p_uraeus = M 0 0 C -9 2 -9 -4 -6 -6 C -2 -9 -6 -14 -11 -11
+
+# Whole figures, ready made, without arms
+# seated woman, knees up, wrapped. Top 41 3, knee 11 50
+:p_woman = <p_head_woman 37 31> <p_body_cloak_w>
+# seated god, knees up, wrapped. Top 41 3, knee 11 50
+:p_god = <p_head_god 37 31> <p_body_cloak_w>
+# seated man with one knee up. Top 34 3
+:p_man = <p_head_man 30 31> <p_body_knee>
+# standing man. Top 34 3
+:p_man_stand = <p_head_man 30 31> <p_body_stand>
+# standing woman. Top 34 3
+:p_woman_stand = <p_head_woman 30 31> <p_body_dress_w>
+# woman sitting with both knees down. Top 34 3
+:p_woman_lap = <p_head_woman 30 31> <p_body_lap_w>
+# standing god. Top 34 3
+:p_god_stand = <p_head_god 30 31> <p_body_stand_w>

@@ -1,0 +1,429 @@
+# Egyptian hieroglyphs: parts of the human body (Gardiner D) and a few unclassified signs (Aa). How to read a line: tools/signs.py
+:body_egg = M 0 -34 C 12 -34 21 -12 21 5 C 21 22 12 33 0 33 C -12 33 -21 22 -21 5 C -21 -12 -12 -34 0 -34 Z
+:body_head = <p_head_man 0 -4> M 0 -4 L 0 0 L 10 0 L 10 -4 M -9 -21 L 1 -21 C 2 -16 5 -12 10 -11
+:body_head_open = M 0 0 L 0 -4 C 0 -8 -3 -6 -7 -6 C -10 -6 -11 -8 -10 -10 L -4 -11.5 L -11 -14 L -14 -17 L -9 -22 C -8 -29 -3 -32 4 -32 S 16 -25 18 -12 L 10 -11 L 10 0 Z M -9 -21 L 1 -21 C 2 -16 5 -12 10 -11 D -2 -17 .7
+:body_sekhem = M 0 0 L 0 -18 M -9 -18 L 9 -18 M -5 -18 L -6 -34 C -5 -42 5 -42 6 -34 L 5 -18
+:body_strand = M 0 0 C 8 5 3 20 3 27 C 3 44 19 44 18 31 C 17 26 13 26 11 29
+:body_eye0 = M 3 92 C 14 82 22 73 38 73 C 56 73 74 86 95 91 C 78 91 58 97 40 97 C 26 97 16 94 3 92 Z
+:body_eye = <body_eye0> M 28 75 C 22 82 23 91 29 96 M 48 75 C 54 82 53 91 47 96
+:body_canal = M 3 0 L 97 0 M 3 23 L 97 23 M 9 0 C 17 6 17 17 9 23 M 91 0 C 83 6 83 17 91 23
+:body_armsup = <p_head_man 43 88> M 43 88 C 43 93 38 92 36 97 L 62 97 C 60 92 53 93 53 88 M 36 97 L 6 97 L 8 70 M 8 70 L 5.1 63.6 M 8 70 L 12.1 64.3 M 62 97 L 90 97 L 88 70 M 88 70 L 84.2 64.1 M 88 70 L 91.2 63.8 
+:body_eyes2 = <body_eye 1.6 24.2 .48 .75> <body_eye 98.4 24.2 -.48 .75>
+:body_paint = M 19 78 L 11 68 C 28 54 60 56 81 73 L 76 84
+:body_ripple = M 19 78 S 11 66 20 58 29 65 38 58 47 65 56 58 65 65 74 58 82 67 L 76 84
+:body_ticks = M 10 69 L 18 79 M 81 73 L 75 83.5
+:body_lid = M 3 92 C 22 97 34 97 46 97 C 64 97 78 92 95 92
+:body_brow = M 3 81 C 14 70 24 62 40 62 C 58 62 74 74 95 80
+:body_eyelid = <body_eye 0 -11> <body_lid>
+:body_tears = M 0 0 L -7 16.6 L 7 16.6 Z M 0 16.6 L -7 33.2 L 7 33.2 Z M 0 33.2 L -7 49.8 L 7 49.8 Z
+:body_falcon = M 3 20 C 24 8 54 12 95 25 L 95 97 M 3 20 C 10 27 12 34 9 44 M 95 57 L 82 64 L 95 73 M 21 53 L 21 97 C 13 90 15 78 4 65 C 11 67 15 62 13 52 M 29 54 C 46 70 62 97 77 97 C 89 97 88 80 78 83
+:body_drop = M 23 16 L 23 97 C 9 94 15 70 4 46 C 10 38 12 30 13 20 C 14 16 18 16 23 16 Z
+:body_mouth = M 3 84 C 32 66 66 66 95 84 C 66 102 32 102 3 84 Z
+:body_lips = M 14 72 C 8 64 2 52 6 47 C 14 50 18 62 30 63 C 44 64 50 66 50 72 C 50 78 44 81 30 82 C 18 83 12 95 6 97 C 2 92 8 80 14 72 Z
+:body_lip = M 3 87 C 34 65 66 65 97 87 C 98 93 95 93 92 91 C 66 79 34 79 8 91 C 5 93 2 93 3 87 Z M 28 84.5 C 34 101 66 101 72 84.5
+:body_teeth = M 3 70 C 30 48 70 48 97 70 M 26 59 L 32 69 L 37.5 55 M 44 54 L 50 67 L 56 54 M 62.5 55 L 68 69 L 74 59
+:body_breast = M 3 50 L 55 50 C 54 72 51 84 36 88 L 34 97 L 24 97 L 22 88 C 7 84 4 72 3 50 Z
+:body_hand = M 0 0 C -5 -4 -5 -10 -4 -16 M 0 0 C 5 -3 6 -7 6 -11
+:body_ka = M 10 41 C 13 60 11 78 11 97 L 69 97 C 69 78 67 60 70 41 <body_hand 10 41> <body_hand 70 41 -1 1>
+:body_stand = M 3 57 L 80 57 M 50 57 L 50 97 M 30 57 L 50 77 M 5 57 C 5 40 20 40 20 57 C 20 67 11 69 8 65
+:body_club = M -7 0 C -5 -20 -4 -34 -7 -50 C -9 -72 9 -72 7 -50 C 4 -34 5 -20 7 0 Z
+:body_down = M 20 86 L 5 42 L 21 10 C 25 3 39 3 43 10 L 59 42 L 44 86 <body_hand 20 86 -0.7 .7 180> <body_hand 44 86 0.7 .7 180>
+:body_apart = M 22 86 L 5 42 L 27 4 M 55 4 L 77 42 L 60 86 <body_hand 22 86 -0.7 .7 180> <body_hand 60 86 0.7 .7 180>
+:body_handU = M 0 0 C -8 4 -15 2 -19 -5 M 0 0 C -2 -5 -5 -9 -10 -10
+:body_handD = M 0 0 C -8 -7 -16 -3 -19 5 M 0 0 C -2 4 -5 6 -9 7
+:body_handH = M 24 94 C 14 98 7 96 3 91
+:body_stub = M 84 94 L 84 71 L 97 71 L 97 94 L 22 94
+:body_foreU = <body_stub> <body_handU 22 94>
+:body_foreD = <body_stub 0 -4> <body_handD 22 90>
+:body_foreH = <body_stub> <body_handH>
+:body_foreF = <body_stub 0 -9> O 14 85 8 7.5
+:body_tail = M 16 92.5 L 18 97
+:body_armout = M 97 76 L 94 28 L 82 28 L 78 65 L 20 65 C 10 65 5 71 7 76 L 17 76 C 9 83 2 87 3 93 C 5 100 17 98 21 90 L 30 76 Z
+:body_upper = M 22 84 C 40 86 58 84 66 80 C 74 72 80 60 84 54 C 90 46 100 52 96 60 C 90 72 82 86 72 93 C 60 97 40 96 22 94
+:body_bentU = <body_upper> M 22 84 C 19 84 16 80 11 78 L 15 87 L 3 86 C 4 96 14 95 22 94
+:body_bentD = <body_upper> M 22 84 C 14 80 5 84 3 95 L 14 89 L 12 98 C 17 98 19 94 22 94
+:body_bentF = <body_upper> O 14 89 9 7.5
+:body_bentH = <body_upper> M 22 84 L 3 87 C 4 96 14 95 22 94
+:body_vee = M 37 60 C 44 74 58 80 66 81 C 74 76 80 70 86 63 C 94 56 101 64 96 71 C 88 82 80 92 70 94 C 56 92 40 82 28 68
+:body_veeF = <body_vee> O 28 60 9 8
+:body_pair = <body_upper 0 -4> O 14 85 9 7.5 O 10 63 8 7.5 M 17.5 59.5 C 40 62 60 64 77 60 M 17 67.5 C 36 71 54 72 70 71 M 16 92.5 L 18 97
+:body_half = M 35 84 L 20 84 C 15 82 14 74 13 66 C 12 60 3 60 3 68 C 3 84 8 93 16 93 L 35 93 O 41 88.5 7.5 7.5
+:body_grip = M 18 0 C 16 -12 30 -11 42 -11 C 60 -11 70 2 84 1 L 97 -2 L 97 19 C 84 17 80 25 70 25 L 12 25 C 0 25 0 0 12 0 L 58 0
+:body_finger = M 21 3 C 9 2 3 12 4 22 C 6 44 8 62 5 90 C 5 99 18 99 18 91 C 18 70 22 46 19 28 C 18 20 25 12 21 3 Z M 18.5 25 C 11 19 11 10 14 3.5
+:body_fing = M 19 3 C 8 2 3 14 4 24 C 6 46 6 64 4 97 L 17 97 C 17 70 21 46 18 28 C 17 18 23 12 19 3 Z
+:body_phal = M 9 65 C 22 63 40 65 78 66 C 92 69 97 82 97 91 C 95 99 88 98 86 89 C 83 99 74 98 75 86 C 76 80 74 78 70 78 L 26 78 C 12 78 3 75 3 70 C 3 67 5 65 9 65 Z
+:body_bowl = M 5 46 C -7 114 71 114 59 46
+:body_curla = M 31 97 L 31 17 C 31 -1 3 -1 3 14 C 3 28 23 27 22 15 C 21 10 14 10 13 14
+:body_curlb = M 31 78 L 31 17 C 31 -1 3 -1 3 14 C 3 28 23 27 22 15 C 21 10 14 10 13 14
+:body_legs = M 4 97 L 19 97 L 46 45 C 55 52 63 66 67 78 L 65 97 L 47 97
+:body_post = M 0 3 L 0 78 M 0 7 L -19 7 M 0 18 L -19 18
+:body_barb = <body_post> M 0 76 L -18 60 L 0 60
+:body_barbc = <body_barb> M 0 60 C -14 52 -26 34 -15 30 C -7 28 -6 35 -7 39
+:body_barba = <body_post> M 0 78 L -22 58 M 0 78 L -11 50
+:body_barb2 = <body_barb> M -13 60 L -21 44 M -3 60 L -11 44
+
+13412 / M 20 52 L 3 92 L 17 97 L 20 52 L 50 87 L 80 52 L 83 97 L 97 92 L 80 52 M 43 97 C 43 83 57 83 57 97 Z / two pieces of cloth strung together on a thread
+143F7 / M 3 83 L 97 83 M 50 67 L 48 97 / a long level line crossed in the middle by a short upright line
+13131 / M 3 15 L 14 3 L 26 17 L 38 3 L 49 15 M 26 17 L 26 97 / a tall post with two pointed peaks on top
+13427 / M 32 3 L 48 3 L 40 97 Z M 35.5 44 C 24 44 12 50 3 62 C 14 57 26 56 36.5 56 M 44.5 44 C 56 44 68 50 77 62 C 66 57 54 56 43.5 56 / a thin triangle pointing down over a crescent moon
+143F8 / M 3 28 C 14 -5 62 -5 73 28 C 62 10 14 10 3 28 Z M 38 14.5 L 38 97 / a crescent moon on top of an upright line
+13428 / M 34 9 C 34 1 46 1 46 9 L 46 91 C 46 99 34 99 34 91 Z M 34 47 C 16 44 15 26 14 9 C 14 1 3 1 3 9 C 3 36 8 56 34 60 / a post with a hook at the front for binding an enemy
+143F9 / M 38 81 C 26 82 14 80 3 72 L 3 98 C 14 91 26 90 38 91 M 38 72 C 60 84 84 84 106 72 L 106 98 C 84 90 60 90 38 98 Z / two bow-tie shapes lying in a row, each narrow in the middle
+143FA / <body_egg 24 50 1 -1 5> <body_egg 61 64 1 1 5> / two upright ovals joined along their long sides
+13076 / <body_head 28 97 1.7> M 16 86 L 11 97 / the head of a man from the side with a short beard
+1392D / W .75 <p_head_woman 17 73 1.08> M 17 73 L 17 96.8 L 28 96.8 / the head of a woman with long hair, from the side
+1392E / M 8 58 C 12 45 24 38 37 38 C 50 38 58 46 61 58 M 8 58 L 62 58 C 67 70 67 86 62 97 L 30 97 L 30 84 M 8 58 L 3 71 L 8 74 C 6 82 5 97 16 95 C 25 93 25 84 38 78 L 40 58 O 68 50 6 6 M 62 58 C 69 62 74 70 77 79 D 20 68 .8 / the head of a foreign man with a tied headband and a bushy beard
+1392F / <body_head_open 28 97 1.8> / the head of a man from the side with the mouth open
+13930 / <body_head 66 64 1.85> M 47 48 C 22 54 6 68 3 97 / the head of a man with a line running down from the mouth
+13931 / <body_head 25 97 1.65> M 31 44 L 31 16 C 31 0 11 -1 9 11 C 8 22 20 22 21 14 M 31 16 C 31 0 51 -1 53 11 C 54 22 42 22 41 14 / the head of a man with the womb of a cow on top
+13932 / W .75 <p_horns_sun 18 20 .68 .6> <p_head_woman_s 15 39 .7> M 15 39 L 15 54.4 L 32 54.4 M 29 30 L 37 27 M 23 54.4 L 23 97 M 14 97 C 14 85 32 85 32 97 / a goddess head with horns and sun disc on a staff with a forked end
+13933 / W .75 <p_horns_sun 18 20 .68 .6> <p_head_woman_s 15 39 .7> M 15 39 L 15 54.4 L 32 54.4 M 29 30 L 37 27 M 23 54.4 L 23 97 / a goddess head with horns and sun disc on a straight staff
+13934 / <body_head 25 97 1.6> M 3 4 C 4 30 12 38 24 44 L 40 44 C 52 38 60 30 61 4 C 54 18 48 28 37 32 L 27 32 C 16 28 10 18 3 4 Z / the head of a man with ox horns on top
+13077 / M 13 52 C 12 40 20 38 30 38 C 40 38 48 40 47 52 C 48 68 42 84 30 84 C 18 84 12 68 13 52 Z M 13 53 C 2 46 1 66 15 68 M 47 53 C 58 46 59 66 45 68 D 23 58 .9 D 37 58 .9 M 24 72 L 36 72 M 24 83 L 24 97 L 36 97 L 36 83 / the face of a man seen from the front
+13935 / M 20 48 C 38 39 62 39 80 48 C 84 72 66 97 50 97 C 34 97 16 72 20 48 Z M 20 47 C 14 41 8 43 3 43 C 2 58 10 66 22 63 M 80 47 C 86 41 92 43 97 43 C 98 58 90 66 78 63 D 36 62 1 D 64 62 1 M 28 54 C 33 50 39 50 44 54 M 56 54 C 61 50 67 50 72 54 M 50 58 L 45 75 L 55 75 M 40 85 C 46 89 54 89 60 85 / the face of a goddess from the front with the ears of an ox
+13936 / M 13 68 C 6 34 18 18 50 18 C 82 18 94 34 87 68 M 13 68 C -1 74 0 97 17 97 C 34 97 32 75 19 77 C 13 78 13 86 18 87 M 87 68 C 101 74 100 97 83 97 C 66 97 68 75 81 77 C 87 78 87 86 82 87 M 32 46 C 38 30 62 30 68 46 C 70 68 62 90 50 90 C 38 90 30 68 32 46 Z D 42 52 .9 D 58 52 .9 M 50 54 L 50 66 M 43 76 L 57 76 / the face of a goddess from the front, her hair in two curling locks
+13937 / W .75 <p_head_man 53 65> M 53 65 C 53 70 48 69 46 74 L 72 74 C 70 69 63 70 63 65 M 46 74 L 24 74 L 8 54 M 8 54 L 1.5 51.3 M 8 54 L 7.1 47.1 M 72 74 L 80 92 L 58 96 M 58 96 L 52.6 100.4 M 58 96 L 51.5 93.5 / the head of a man with one arm raised in front and one hand below the head
+13938 / W .75 <p_head_man 53 65> M 53 65 C 53 70 48 69 46 74 L 72 74 C 70 69 63 70 63 65 M 46 74 L 24 74 L 6 52 D 6 52 1.3 M 72 74 L 80 92 L 54 96 D 54 96 1.3 / the head of a man with one arm raised, both hands held as fists
+13939 / W .75 <p_head_man 53 41> M 53 41 C 53 46 48 45 46 50 L 72 50 C 70 45 63 46 63 41 M 46 50 L 24 50 L 8 32 M 8 32 L 1.4 29.6 M 8 32 L 6.8 25.1 M 72 50 L 78 68 L 76 90 M 76 90 L 78.8 96.4 M 76 90 L 71.8 95.6 / the head of a man with one arm raised in front, the other hanging
+1393A / W .75 <p_head_woman 50 38> M 50 38 C 50 46 47 50 42 60 L 73 60 M 42 60 L 20 60 L 8 45 M 8 45 L 1.5 42.3 M 8 45 L 7.1 38.1 M 73 60 L 80 72 L 78 90 M 78 90 L 80.7 96.5 M 78 90 L 73.7 95.5 / the head of a woman with one arm raised in front, the other hanging
+1393B / W .75 <p_head_man 42 32> M 42 32 C 42 37 37 36 35 41 L 61 41 C 59 36 52 37 52 32 M 35 41 L 4 59 L 20 26 M 20 26 L 19.7 19 M 20 26 L 25.9 22.2 M 61 41 L 74 62 L 70 90 M 70 90 L 72.5 96.6 M 70 90 L 65.5 95.4 / the head of a man with a hand up to the face, the other arm hanging
+1393C / W .75 <p_head_man 44 41> M 44 41 C 44 46 39 45 37 50 L 63 50 C 61 45 54 46 54 41 M 37 50 L 4 80 L 18 40 M 18 40 L 16.9 33.1 M 18 40 L 23.4 35.6 M 63 50 L 74 82 L 34 94 M 34 94 L 29.1 99 M 34 94 L 27.2 92.2 / the head of a man with a raised hand and the other hand held below
+1393D / W .75 <p_head_man 41 42> M 41 42 C 41 47 36 46 34 51 L 60 51 C 58 46 51 47 51 42 M 34 51 L 4 51 L 20 37 M 20 37 L 22.4 30.4 M 20 37 L 26.9 35.8 M 60 51 L 67 68 L 65 90 M 65 90 L 67.8 96.4 M 65 90 L 60.8 95.6 / the head of a man with a hand to the mouth, the other arm hanging
+1393E / W .75 <p_head_man 43 88> M 43 88 C 43 93 38 92 36 97 L 62 97 C 60 92 53 93 53 88 M 36 97 L 4 97 L 21 83 M 21 83 L 23.6 76.5 M 21 83 L 27.9 82 / the head of a man with one arm, the hand to the mouth
+1393F / W .75 <p_head_bald 41 42> M 41 42 C 41 47 36 46 34 51 L 60 51 C 58 46 51 47 51 42 M 34 51 L 4 51 L 20 37 M 20 37 L 22.4 30.4 M 20 37 L 26.9 35.8 M 60 51 L 67 68 L 65 90 M 65 90 L 67.8 96.4 M 65 90 L 60.8 95.6 M 52 20 C 61 20 64 30 66 41 / the head of a child with a sidelock, a hand to the mouth
+13940 / W .75 <p_head_man 23 43> M 23 43 C 23 48 18 47 16 52 L 42 52 C 40 47 33 48 33 43 M 16 52 L 6 68 L 5 90 M 5 90 L 8.1 96.3 M 5 90 L 1.1 95.8 M 42 52 L 50 71 L 26 72 M 26 72 L 20 75.6 M 26 72 L 19.9 68.6 / the head of a man, one arm hanging in front, a hand below the head
+13941 / W .75 <p_head_man 23 43> M 23 43 C 23 48 18 47 16 52 L 42 52 C 40 47 33 48 33 43 M 16 52 L 6 68 L 5 90 M 5 90 L 8.1 96.3 M 5 90 L 1.1 95.8 M 42 52 L 52 68 L 53 90 M 53 90 L 56.6 96 M 53 90 L 49.6 96.1 / the head of a man with both arms hanging down
+13942 / W .75 <p_head_man 48 88> M 48 88 C 48 93 43 92 41 97 L 67 97 C 65 92 58 93 58 88 M 41 97 L 8 97 L 6 68 M 6 68 L 2.2 62.1 M 6 68 L 9.2 61.8 M 23 97 L 22 68 M 22 68 L 18.4 62 M 22 68 L 25.5 61.9 / the head of a man with both forearms held up in front
+13943 / W .75 <p_head_man 54 51> M 54 51 C 54 56 49 55 47 60 L 73 60 C 71 55 64 56 64 51 M 47 60 L 36 80 L 10 84 M 10 84 L 4.4 88.3 M 10 84 L 3.5 81.3 M 36 80 L 16 95 M 16 95 L 13.1 101.4 M 16 95 L 9 95.7 / the head of a man with both arms stretched forward and down
+13944 / W .75 <p_head_man 64 83> M 64 83 C 64 88 59 87 57 92 L 83 92 C 81 87 74 88 74 83 M 57 92 L 24 97 L 18 68 L 3 61 / the head of a man, one arm raised in front with a flat hand
+13945 / W .75 <p_head_man 16 77> M 16 77 C 16 82 11 81 9 86 L 35 86 C 33 81 26 82 26 77 M 35 86 L 74 97 L 77 62 M 77 62 L 74.2 55.6 M 77 62 L 81.2 56.4 / the head of a man with one arm raised behind
+13946 / W .75 <p_head_man 16 77> M 16 77 C 16 82 11 81 9 86 L 35 86 C 33 81 26 82 26 77 M 35 86 L 80 97 L 83 62 M 83 62 L 80.2 55.6 M 83 62 L 87.2 56.4 M 58 91.8 L 61 58 M 61 58 L 58.2 51.6 M 61 58 L 65.2 52.4 / the head of a man with two arms raised behind
+13947 / W .75 <p_head_man 78 55> M 78 55 C 78 60 73 59 71 64 L 97 64 C 95 59 88 60 88 55 M 71 64 L 50 84 L 4 84 M 50 84 L 44 96 L 4 96 / the head of a man with two arms stretched low in front
+13948 / W .75 <body_armsup> / the head of a man between two raised arms
+13949 / W .75 <p_head_god 41 75> M 41 75 C 41 83 38 87 33 97 L 64 97 M 33 97 L 6 97 L 8 70 M 8 70 L 5.1 63.6 M 8 70 L 12.1 64.3 M 64 97 L 90 97 L 88 70 M 88 70 L 84.2 64.1 M 88 70 L 91.2 63.8 / the head of a man with beard and headcloth between two raised arms
+1394A / W .75 <body_armsup 0 155 1 -1> / the head of a man between two raised arms, all upside down
+1394B / W .75 M 3 97 L 93 97 <p_head_man 46 45 -1 1> M 46 45 C 46 50 58 50 70 48 M 36 45 L 42 73 L 28 97 M 42 73 L 70 48 L 88 40 L 90 14 M 90 14 L 87.1 7.6 M 90 14 L 94.1 8.3 / the head of a man looking back, leaning on one arm, the other raised
+1394C / W .75 <p_head_man 45 43> M 45 43 C 45 48 40 47 38 52 L 64 52 C 62 47 55 48 55 43 M 38 52 L 26 60 L 8 73 M 64 52 L 72 62 L 90 73 <body_canal 0 74> D 8 54 0.6 D 14 38 0.6 D 24 24 0.6 D 76 24 0.6 D 86 38 0.6 D 93 54 0.6 / the head and arms of a swimmer on a canal with a few drops
+1394D / W .75 <p_head_man 48 49> M 48 49 C 48 54 43 53 41 58 L 67 58 C 65 53 58 54 58 49 M 41 58 L 26 67 L 4 65 M 67 58 L 82 52 L 95 66 <body_canal 0 74> D 5 53 0.9 D 10 40 0.9 D 17 29 0.9 D 27 19 0.9 D 39 12 0.9 D 52 9 0.9 D 65 11 0.9 D 77 18 0.9 D 87 28 0.9 / the head and arms of a swimmer on a canal under an arc of drops
+1394E / W .75 <p_head_man 52 32> M 52 32 C 52 37 47 36 45 41 L 71 41 C 69 36 62 37 62 32 M 45 41 L 38 64 L 4 68 M 71 41 L 80 62 L 76 90 M 76 90 L 78.5 96.6 M 76 90 L 71.5 95.4 M 40 25 C 20 28 9 46 9 67 / the head of a man, a line from the mouth down to the hand
+1394F / W .75 <p_head_man 64 43> M 64 43 C 64 48 59 47 57 52 L 83 52 C 81 47 74 48 74 43 M 57 52 L 35 58 L 10 47 D 10 47 1.3 M 83 52 L 88 68 L 85 90 M 85 90 L 87.5 96.5 M 85 90 L 80.6 95.4 M 3 90 L 15 18 / the head of a man with one arm forward holding a stick
+13950 / W .75 <p_head_man 60 43> M 60 43 C 60 48 55 47 53 52 L 79 52 C 77 47 70 48 70 43 M 53 52 L 30 58 L 5 46 M 79 52 L 84 68 L 82 90 M 82 90 L 84.8 96.4 M 82 90 L 77.8 95.6 <p_feather 5 52> / the head of a man with one hand holding a feather
+13951 / W .75 <p_head_man 62 31> M 62 31 C 62 36 57 35 55 40 L 81 40 C 79 35 72 36 72 31 M 55 40 L 35 46 L 12 36 M 81 40 L 88 56 L 86 76 <body_sekhem 12 44> M 86 76 L 76 87 M 86 76 L 96 87 M 71 87 L 101 87 C 97 100 75 100 71 87 Z / the head of a man holding a sceptre, a basket hanging from the other hand
+13952 / W .75 <p_head_man 64 43> M 64 43 C 64 48 59 47 57 52 L 83 52 C 81 47 74 48 74 43 M 57 52 L 36 58 L 8 46 M 83 52 L 88 68 L 86 90 M 86 90 L 88.8 96.4 M 86 90 L 81.8 95.6 <p_feather 8 50> M 8 50 L 11 56 O 14 61 6 5.5 O 23 72 6 5.5 O 32 83 6 5.5 M 36 87 L 46 95 / the head of a man holding a feather and three skins with a tail
+13953 / W .75 <p_head_man 56 32> M 56 32 C 56 37 51 36 49 41 L 75 41 C 73 36 66 37 66 32 M 49 41 L 30 57 L 14 39 M 75 41 L 82 62 L 78 90 M 78 90 L 80.5 96.6 M 78 90 L 73.5 95.4 M 14 8 L 14 70 M 14 8 C 3 12 1 32 6 39 C 1 46 3 66 14 70 / the head of a man with one hand holding a bow
+13954 / W .75 <p_head_man 68 37> M 68 37 C 68 42 63 41 61 46 L 87 46 C 85 41 78 42 78 37 M 61 46 L 45 52 L 19 42 D 19 42 1.3 M 87 46 L 92 60 L 90 88 M 90 88 L 92.9 94.4 M 90 88 L 85.9 93.7 M 20 33 L 13 79 M 3 97 C 3 74 23 74 23 97 / the head of a man holding a forked pole for catching snakes
+13955 / W .75 <p_head_god 54 31> M 54 31 C 54 39 51 43 46 53 L 77 53 M 46 53 L 32 60 L 12 46 M 77 53 L 86 68 <p_sceptre_long 12 90> <p_ankh_hang 86 68 .9> / the head of a man with a long beard holding a sceptre and an ankh
+13956 / W .75 <p_head_man 64 37> M 64 37 C 64 42 59 41 57 46 L 83 46 C 81 41 74 42 74 37 M 57 46 L 20 46 L 42 32 M 42 32 L 45.4 25.9 M 42 32 L 49 31.9 M 83 46 L 90 62 L 88 89 M 88 89 L 90.9 95.4 M 88 89 L 83.9 94.7 D 43 19 0.9 D 33 22 0.9 D 24 28 0.9 D 16 35 0.9 D 9 43 0.9 D 3 52 0.9 / the head of a man, a hand to the mouth, drops falling from the mouth
+13957 / W .75 <p_head_man 42 45> M 42 45 C 42 50 37 49 35 54 L 61 54 C 59 49 52 50 52 45 M 35 54 L 4 42 L 32 14 M 61 54 L 68 70 L 66 90 M 66 90 L 68.7 96.4 M 66 90 L 61.8 95.6 <p_cup 46 16.5> / the head of a man steadying a cup on his head
+13958 / W .75 <p_head_man 28 43> M 28 43 C 28 48 23 47 21 52 L 47 52 C 45 47 38 48 38 43 M 21 52 L 6 70 L 5 90 M 5 90 L 8 96.3 M 5 90 L 1 95.8 M 47 52 L 70 52 L 75 22 D 75 22 1.3 M 55 9 L 95 35 / the head of a man, one arm hanging, the other swinging a stick behind
+13959 / W .75 <p_head_man 28 69> M 28 69 C 28 74 23 73 21 78 L 47 78 C 45 73 38 74 38 69 M 21 78 L 4 96 L 38 96 M 38 96 L 44.1 92.6 M 38 96 L 44 99.7 M 47 78 L 70 77 L 75 50 D 75 50 1.3 M 55 37 L 95 63 / the head of a man, a hand below the head, the other swinging a stick
+1395A / W .75 <p_head_man 56 59> M 56 59 C 56 64 51 63 49 68 L 75 68 C 73 63 66 64 66 59 M 49 68 L 38 82 L 26 86 M 75 68 L 84 73 L 94 56 M 94 56 L 94.2 49 M 94 56 L 100.2 52.7 M 42 86 L 9 86 C 1 86 1 96 9 96 L 28 96 C 30 102 46 100 42 86 / the head of a man holding a phallus, the other arm raised behind
+1395B / W .75 <p_head_man 52 75> M 52 75 C 52 80 47 79 45 84 L 71 84 C 69 79 62 80 62 75 M 45 84 L 32 96 L 4 97 M 71 84 L 88 84 L 90 64 M 90 64 L 87.3 57.6 M 90 64 L 94.2 58.4 D 7 84 0.9 D 11 71 0.9 D 19 59 0.9 D 29 49 0.9 D 41 42 0.9 D 54 39 0.9 D 67 41 0.9 D 79 46 0.9 / the head of a man, a dotted line running between his two hands
+1395C / W .75 <p_head_man 52 42> M 52 42 C 52 50 46 58 52 68 L 48 88 L 24 80 M 62 42 C 66 48 86 52 98 62 L 88 22 M 62 42 L 74 54 M 3 97 L 101 11 / the head of a man holding a long pole aslant with both hands
+1395D / W .75 <p_head_man 42 51> M 42 51 C 42 56 37 55 35 60 L 61 60 C 59 55 52 56 52 51 M 35 60 L 5 85 D 5 85 1.3 M 61 60 L 80 60 L 85 32 D 85 32 1.3 M 3 97 L 10 58 M 65 19 L 103 44 / the head of a man with a stick in each hand
+1395E / W .75 <p_head_man 56 76> M 56 76 C 56 81 51 80 49 85 L 75 85 C 73 80 66 81 66 76 M 49 85 L 30 96 L 6 85 M 6 97 L 6 78 C -1 60 2 47 11 47 C 20 47 20 60 6 78 / the head of a man with one hand holding a club
+1395F / W .75 <p_head_man 63 81> M 63 81 C 63 86 58 85 56 90 L 82 90 C 80 85 73 86 73 81 M 56 90 L 30 97 L 3 74 M 3 72 L 49 72 C 42 87 12 87 3 72 / the head of a man drinking from a bowl held in front of him
+13960 / W .75 <p_head_man 66 63> M 66 63 C 66 68 61 67 59 72 L 85 72 C 83 67 76 68 76 63 M 59 72 L 48 88 L 23 88 D 23 88 1.3 M 23 97 L 23 44 M 23 44 L 17 32 L 29 32 Z M 23 66 L 9 56 M 9 56 L 3 44 L 15 44 Z M 23 66 L 37 56 M 37 56 L 31 44 L 43 44 Z / the head of a man holding a bunch of three papyrus flowers
+13961 / W .75 <p_head_man 68 47> M 68 47 C 68 52 63 51 61 56 L 87 56 C 85 51 78 52 78 47 M 61 56 L 44 70 L 6 60 D 6 60 1.3 M 61 56 L 46 86 L 6 76 D 6 76 1.3 M 6 97 L 6 42 C 6 34 12 31 19 31 / the head of a man holding a crooked staff with both hands
+13962 / W .75 <p_head_man 60 63> M 60 63 C 60 68 55 67 53 72 L 79 72 C 77 67 70 68 70 63 M 53 72 L 42 91 L 6 91 D 6 91 1.3 M 42 91 L 15 66 D 15 66 1.3 M 3 97 L 23 44 / the head of a man holding a stick with both hands
+13963 / W .75 <p_head_man 62 55> M 62 55 C 62 60 57 59 55 64 L 81 64 C 79 59 72 60 72 55 M 55 64 L 42 79 L 17 78 D 17 78 1.3 M 42 79 L 17 58 D 17 58 1.3 M 9 30 C 17 30 17 38 17 46 L 17 88 M 3 83 C 4 101 30 101 31 83 / the head of a man pounding with a pestle in a mortar
+13964 / W .75 <p_head_man 54 71> M 54 71 C 54 76 49 75 47 80 L 73 80 C 71 75 64 76 64 71 M 47 80 L 33 97 L 12 79 D 12 79 1.3 M 33 97 L 30 76 D 30 76 1.3 M 3 80 L 103 65 M 80 68 C 77 86 80 97 90 97 C 100 97 101 82 97 66 / the head of a man carrying a stick with a bundle over his shoulder
+13965 / W .75 <p_head_man 66 43> M 66 43 C 66 48 61 47 59 52 L 85 52 C 83 47 76 48 76 43 M 59 52 L 36 52 L 20 66 M 85 52 L 72 82 L 36 82 M 36 82 L 29.9 85.4 M 36 82 L 30 78.3 M 10 88 C 4 64 28 64 22 88 M 3 88 L 29 88 M 16 88 L 16 97 M 8 97 L 24 97 / the head of a man shaping clay on a potters wheel
+13966 / W .75 <p_head_man 74 55> M 74 55 C 74 60 69 59 67 64 L 93 64 C 91 59 84 60 84 55 M 67 64 L 54 68 L 42 46 M 42 46 L 36.1 42.2 M 42 46 L 42.4 39 M 93 64 L 84 84 L 42 83 M 42 83 L 35.8 86.2 M 42 83 L 36.1 79.2 B 11 34 27 97 M 3 34 L 11 34 M 27 34 L 35 34 M 3 46.6 L 11 46.6 M 27 46.6 L 35 46.6 M 3 59.2 L 11 59.2 M 27 59.2 L 35 59.2 M 3 71.8 L 11 71.8 M 27 71.8 L 35 71.8 M 3 84.4 L 11 84.4 M 27 84.4 L 35 84.4 M 3 97 L 11 97 M 27 97 L 35 97 / the head of a man with both hands on a wall with battlements
+13967 / W .75 <p_head_man 62 53> M 62 53 C 62 58 57 57 55 62 L 81 62 C 79 57 72 58 72 53 M 55 62 L 52 82 L 24 76 D 24 76 1.3 M 81 62 L 74 84 L 40 59 D 40 59 1.3 O 9 91 6 6 M 13 86.5 L 51 46 / the head of a man blowing through a pipe with a round end
+13968 / W .75 <p_head_man 76 31> M 76 31 C 76 36 71 35 69 40 L 95 40 C 93 35 86 36 86 31 M 69 40 L 54 66 L 20 86 M 95 40 L 82 74 L 48 86 B 3 87 78 97 M 10 87 S 8 77 13 68 9 58 15 48 19 38 28 34 34 24 M 34 18 L 34 30 M 34 24 C 38 15 56 15 58 23 C 56 31 38 32 34 24 / the head of a man with both hands at a tray, smoke rising to a pot
+13969 / W .75 <p_head_man 20 51> M 20 51 C 20 56 15 55 13 60 L 39 60 C 37 55 30 56 30 51 M 13 60 L 4 75 L 22 86 D 22 86 1.3 M 39 60 L 50 74 L 27 75 D 27 75 1.3 M 17 97 L 47 34 / the head of a man with a stick aslant over his back shoulder
+1396A / M 12 47 C 20 48 21 36 13 36 C 0 36 -1 57 14 57 L 73 57 <body_strand 21 57> <body_strand 47 57> <body_strand 73 57> / a lock of hair with three strands, the ends curled
+13078 / M 95 95 C 84 66 82 46 58 46 L 3 46 L 3 57 L 50 57 C 66 60 70 80 78 97 M 34 57 C 52 60 54 80 61 97 / a lock of hair with three strands bending down
+1396B / M 12 47 C 20 48 21 36 13 36 C 0 36 -1 57 14 57 L 73 57 <body_strand 21 57> <body_strand 47 57> <body_strand 73 57> M 60 82 L 102 40 M 66 76 L 95 68 L 93 49 / a lock of hair with three curled strands cut by a knife
+1396C / W .85 M 10 47 C 17 48 18 39 11 39 C 1 39 1 54 11 54 L 60 54 M 17 54 S 20 60 14 66 20 72 14 78 17 84 C 15 101 30 101 26 91 M 38 54 S 41 60 35 66 41 72 35 78 38 84 C 36 101 51 101 47 91 M 59 54 S 62 60 56 66 62 72 56 78 59 84 C 57 101 72 101 68 91 M 60 54 C 78 54 78 70 78 86 C 78 100 93 99 90 89 / a lock of hair with wavy strands, the ends curled
+1396D / M 3 57 C 5 25 60 25 64 57 Z <body_strand 15 57> <body_strand 39 57> <body_strand 63 57> / half a circle of hair with three curled strands towards the back
+1396E / W .8 M 7 17 L 93 17 C 98 17 98 28 93 28 L 7 28 C 2 28 2 17 7 17 Z M 64 28 S 66.5 36.6 61.5 45.2 66.5 53.8 61.5 62.4 66.5 71 61.5 79.6 66.5 88.2 64 96.8 M 74.5 28 S 77 36.6 72 45.2 77 53.8 72 62.4 77 71 72 79.6 77 88.2 74.5 96.8 M 85 28 S 87.5 36.6 82.5 45.2 87.5 53.8 82.5 62.4 87.5 71 82.5 79.6 87.5 88.2 85 96.8 M 95 28 S 97.5 36.6 92.5 45.2 97.5 53.8 92.5 62.4 97.5 71 92.5 79.6 97.5 88.2 95 96.8 / a long band of hair with four wavy strands
+1396F / W .85 B 19 45 97 79 M 3 45 L 19 45 M 3 53.5 L 19 53.5 M 3 62 L 19 62 M 3 70.5 L 19 70.5 M 3 79 L 19 79 M 19 79 L 19 97 M 29 79 L 29 97 M 39 79 L 39 97 / a block of hair with three strands below and a short fringe in front
+13970 / M 3 57 C 5 25 56 25 60 57 Z <body_strand 4 57> <body_strand 28 57> <body_strand 52 57> / half a circle of hair with three curled strands, left, middle and right
+13971 / M 3 48 C 30 32 64 32 92 48 C 64 64 30 64 3 48 Z <body_strand 33 59 1 .92> <body_strand 57 58.5 1 .93> <body_strand 80 54 1 1.05> / an oval lock of hair with three curled strands
+130C7 / M 20 47 C 15 41 3 48 3 37 C 3 25 33 22 33 46 C 33 62 21 72 23 82 C 25 88 28 82 32 86 C 36 97 10 102 10 84 C 10 70 22 57 20 47 Z / the curling sidelock of a child
+13972 / O 26 22 10 10 O 26 43 10 11 M 26 54 C 13 54 13 72 26 80 C 39 72 39 54 26 54 M 26 80 L 3 97 / a braided lock of hair with three links and a tail
+13079 / <body_eye> / an eye
+13973 / W .85 <body_eyes2> / two eyes seen from the front
+13974 / <body_eye0> / an eye without a pupil
+13975 / <body_eye 0 -50> M 25 46 L 14 97 L 64 97 L 53 46 M 27 46.5 C 36 64 36 74 27 97 M 51 46.5 C 42 64 42 74 51 97 / an eye on top of a butcher block
+1307B / <body_eye> <body_paint> / an eye with a band of paint above it
+13976 / <body_eye> <body_ripple> / an eye with a rippled band of paint above it
+1307A / <body_eye> <body_ticks> / an eye with two short strokes of paint above it
+13977 / <body_eye 0 -11> M 3 92 C 22 97 34 97 46 97 C 64 97 78 92 95 92 M 34 62 C 33 54 29 49 21 47 M 42 62 C 43 54 47 49 55 47 / an eye with a line below it and two curved lines above
+13978 / <body_eye0> M 10 69 L 18 79 M 38 73 L 39 59 M 68 65 L 61 79 / an eye without a pupil, with three strokes of paint above it
+13979 / <body_eye> M 9 86 L 4 73 M 18 79 L 13 64 M 28 74.5 L 25 59 M 38 73 L 38 57 M 49 74 L 53 59 M 60 77.5 L 66 63 M 71 82 L 78 68 M 82 87 L 90 74 / an eye with many short strokes of paint above it
+1397A / <body_eye> <body_brow> / an eye with an eyebrow above it
+1397B / W .85 <body_eyes2> M 3 84 C 12 66 32 67 46 83 M 97 84 C 88 66 68 67 54 83 / two eyes seen from the front with their eyebrows
+1397C / <body_eye0 0 -11> <body_lid> / a closed eye with a line below it
+1397D / <1397A 0 159 1 -1> / an eye with its eyebrow, upside down
+1307C / <body_eyelid> / an eye with a painted lower lid
+1397E / <body_eyelid> <body_ticks 0 -11> / an eye with a painted lower lid and two strokes of paint above
+1397F / <body_eye0> M 18 79 C 30 89 50 89 63 78 / a half closed eye
+13980 / <body_eyelid> <body_paint 0 -11> / an eye with a painted lower lid and a band of paint above
+1307D / M 13 56 L 101 56 C 110 68.3 110 84.7 101 97 L 13 97 C 1 84.7 1 68.3 13 56 Z <body_eye 14 8.4 .88 .8> / an eye inside a long oval
+13981 / M 13 47 L 101 47 C 110 62 110 82 101 97 L 13 97 C 1 82 1 62 13 47 Z <1397A 14 8.4 .88 .8> / an eye with an eyebrow inside a long oval
+13982 / M 13 43 L 101 43 C 110 59.2 110 80.8 101 97 L 13 97 C 1 80.8 1 59.2 13 43 Z <1307B 14 8.4 .88 .8> / an eye with a band of paint above it inside a long oval
+1307E / M 13 47 L 101 47 C 110 62 110 82 101 97 L 13 97 C 1 82 1 62 13 47 Z <body_eyelid 14 8.4 .88 .8> / an eye with a painted lower lid inside a long oval
+13983 / M 13 47 L 101 47 C 110 62 110 82 101 97 L 13 97 C 1 82 1 62 13 47 Z <1397A 14 135.6 .88 -.8> / an upside-down eye with its eyebrow inside a long oval
+13984 / M 13 47 L 101 47 C 110 62 110 82 101 97 L 13 97 C 1 82 1 62 13 47 Z <1397A 100 135.6 -.88 -.8> / an eye with its eyebrow turned half round inside a long oval
+13985 / <body_eye 0 -14> M 23 80.5 L 20 97 M 65 80 L 69 97 / an eye with two upright lines below it
+1307F / <body_eye 0 -29> M 28 67 L 17 97 M 39 68 L 39 97 M 50 67.5 L 62 97 / an eye with three lines of tears below it
+13986 / <body_eye 0 -50> <body_ticks 0 -50> M 26 45.5 L 9 97 M 39 47 L 39 97 M 54 46 L 70 97 / an eye with two strokes of paint above and three long lines below
+13987 / <body_eye 0 -50> <body_paint 0 -50> M 26 45.5 L 9 97 M 39 47 L 39 97 M 54 46 L 70 97 / an eye with a band of paint above and three long lines below
+13988 / <body_eye 0 -50> <body_ripple 0 -50> M 26 45.5 L 9 97 M 39 47 L 39 97 M 54 46 L 70 97 / an eye with a rippled band of paint above and three long lines below
+13989 / W .85 <body_eye 0 -50> <body_tears 24 46 1 1 16> <body_tears 45 47> <body_tears 67 45 1 1 -16> / an eye with three strings of triangles spreading below it
+1398A / W .85 <body_eye 0 -50> <body_paint 0 -50> <body_tears 19 45 1 1.03> <body_tears 49 47> <body_tears 79 44 1 1.05> / an eye with a band of paint above and three strings of triangles below
+1398B / W .85 <body_eye 0 -50> <body_ripple 0 -50> <body_tears 19 45 1 1.03> <body_tears 49 47> <body_tears 79 44 1 1.05> / an eye with a rippled band above and three strings of triangles below
+1398C / W .9 <body_eye 0 -42> <body_falcon> / the eye of a falcon god with its markings and an upright line at the back
+13080 / <body_eye 0 -42> M 4 27 C 22 13 46 14 95 38 M 28 54 C 29 62 26 66 28 73 L 33 97 L 41 97 L 41 55 C 53 66 64 90 80 90 C 97 90 97 70 85 71 C 77 72 78 80 82 81 / the eye of a falcon god with its markings
+1398D / W .9 <body_eye0 0 -42> <body_falcon> / the eye of a falcon god without a pupil, with its markings
+1398E / W .75 O 50 50 47 47 <body_eye 20 -6 .64 .64> <body_falcon 20 21 .64 .64> / the eye of a falcon god inside a circle
+13081 / M 3 73 C 18 69 32 62 44 50 C 35 66 37 84 51 97 C 34 86 18 78 3 73 Z / the front part of the white of an eye
+13082 / O 26 74 23 23 / the round pupil of an eye
+1398F / O 13 87 10 10 O 44 87 10 10 / two rings for the pupils of the eyes
+13083 / M 3 94 C 9 80 26 80 42 85 C 60 91 76 97 97 97 / an eyebrow
+13084 / M 9 53 C 24 65 24 84 3 97 C 36 93 66 86 97 77 C 66 68 36 62 9 53 Z / the back part of the white of an eye
+13085 / M 3 58 C 25 76 50 97 76 97 C 98 97 98 73 86 75 C 78 77 80 86 85 86 / the curling lower mark of a falcon eye
+13086 / <body_drop> / the upright lower mark of a falcon eye
+13087 / <body_drop> M 23 16 C 38 50 54 97 78 97 C 98 97 98 74 87 76 C 79 78 81 87 86 87 / both lower marks of a falcon eye, one upright and one curling
+13088 / M 22 97 C 34 91 57 72 55 52 C 53 36 36 34 26 38 C 13 43 13 56 21 60 C 28 64 27 70 19 72 C 9 75 1 84 6 92 C 9 98 16 99 22 97 Z M 27 50 C 34 45 44 49 42 59 C 40 68 34 74 27 80 / a human ear
+13990 / M 4 26 C 12 10 26 8 36 8 C 58 8 74 26 74 48 C 74 74 52 97 28 97 C 48 76 56 60 50 46 C 44 36 30 38 24 44 C 22 34 14 28 4 26 Z / the curved outer piece of a human ear
+13089 / M 36 22 L 68 22 C 80 48 82 64 80 84 C 79 94 74 97 64 97 L 10 97 C 2 97 2 88 8 80 C 22 62 28 44 36 22 Z M 37 51 C 45 43 58 43 67 51 C 58 59 45 59 37 51 Z M 41 35 C 48 32 58 32 64 35 M 24 97 L 24 84 / the nose, eye and cheek of a face
+1308A / M 64 25 C 48 26 40 32 36 45 C 30 58 14 76 4 86 C 2 94 10 97 22 97 C 40 98 40 84 27 85 M 36 45 C 50 46 62 50 76 57 M 31 66 C 40 58 58 60 69 69 C 58 76 38 77 31 66 Z / the nose, eye and cheek of a face in flowing lines
+13991 / M 4 76 C 10 62 16 50 28 50 C 42 50 48 62 47 72 C 46 88 34 97 22 97 C 13 97 12 90 12 78 Z M 12 87 L 24 87 D 25 66 .9 / a round face from the side with nose, eye and mouth
+13992 / M 3 40 L 3 76 C 14 76 18 68 20 63 L 29 58 L 20 53 C 18 47 14 40 3 40 Z M 66 97 C 64 82 54 77 38 76 L 36 67 L 42 60 L 35 55 L 36 45 L 27 43 C 34 30 38 3 62 3 C 86 3 98 24 90 46 C 82 66 80 80 90 97 Z D 46 34 .9 / the head of a person from the side with a breast at the mouth
+13993 / M 42 3 C 39 18 33 28 28 37 L 40 39 C 34 44 42 48 42 53 C 34 58 42 62 38 69 C 56 72 70 74 73 97 M 42 53 C 20 52 4 66 3 97 / a face from the side in one line, a line curving from the mouth
+1308B / <body_mouth> / a mouth
+1308C / <body_mouth 0 -13> M 34 83 L 34 97 M 64 83 L 64 97 / a mouth with two upright lines below it
+13994 / <body_mouth 0 -14> M 49 83.5 L 49 97 / a mouth with one upright line below it
+13995 / <body_mouth 0 -44> M 37 52.5 L 37 97 M 61 52.3 L 61 78 / a mouth with two lines below it, the first one longer
+1308D / <body_mouth 0 -26> M 31 69.5 L 31 86 M 49 71.5 L 49 97 M 67 69.5 L 67 86 / a mouth with three upright lines below it
+13996 / <body_lips> / a mouth seen from the side
+1308E / M 3 97 C 30 70 70 70 97 97 Z M 28 83.5 L 28 97 M 39 79 L 39 97 M 50 77 L 50 97 M 61 79 L 61 97 M 72 83.5 L 72 97 / an upper lip with a row of teeth
+13997 / <body_lip> / an upper lip with the teeth as a half circle
+1308F / <body_teeth> <body_teeth 0 151 1 -1> / two lips with pointed teeth
+13998 / <body_lip 0 -42> <body_lip 0 168 1 -1> / two lips with the teeth as half circles
+13999 / <body_mouth 26 11 .8 .8> D 4 96 0.8 D 8 86 0.8 D 14 77 0.8 D 22 69 0.8 D 32 63 0.8 D 43 59 0.8 / a mouth with a dotted line sloping down in front
+1399A / <body_mouth 22 8.8 .8 .8> M 3 97 C 4 80 10 62 32 59 / a mouth with a curved line sloping down in front
+1399B / <body_mouth 24 11 .8 .8> M 26.4 78.2 C 14 80 7 86 3 97 / a mouth with a line sloping down from its corner
+1399C / <body_lips 46 24 .77 .77> M 56.8 79.4 L 24 79.4 C 8 79.4 4 86 3 97 / a mouth seen from the side with a line running down from the lips
+13090 / M 41 38 L 76 57 L 41 76 Z M 41 57 L 62 57 M 41 57 S 31 59 24 65 18 73 10 78 7 87 3 97 / a mouth seen from the side with a wavy line running down
+1399D / <body_lips 41 6 .77 .77> D 40 61 0.9 D 29 63 0.9 D 19 68 0.9 D 11 76 0.9 D 6 86 0.9 D 4 96 0.9 / a mouth seen from the side with a dotted line running down
+1399E / M 29 82 C 31 60 29 30 27 3 L 42 3 C 40 40 43 62 40 84 C 35 101 3 102 4 82 C 5 66 28 66 29 82 C 28 90 16 90 17 81 / a long beard with a curled end
+13092 / <body_breast> / a human breast
+13091 / <body_breast 0 24.2 1 .75> / a human breast, lower than the other sign
+1399F / M 80 68 C 85 60 86 54 86 39 L 50 39 C 52 58 34 64 8 78 C 0 84 4 97 14 97 C 34 94 56 80 70 80 C 76 84 65 92 72 97 L 82 96 C 88 86 84 74 80 68 C 60 69 40 78 20 85 / the lower half of a person sitting on the heels
+13093 / <body_ka> / two arms raised side by side, the palms facing each other
+139A0 / M 12 43 L 12 97 L 68 97 L 68 43 O 12 34 9 9 O 68 34 9 9 / two raised arms with rings for hands
+139A1 / M 10 41 C 13 60 11 78 11 97 L 33 97 M 47 97 L 69 97 C 69 78 67 60 70 41 <body_hand 10 41> <body_hand 70 41 -1 1> / two raised arms that do not join
+13094 / W .9 <body_stand> <body_ka 25 -13 .62 .62> / two raised arms on a standard for carrying holy signs
+13095 / <body_ka -13 61 .62 .62 -90> M 47 36 C 60 36 60 44 61 97 / two arms stretched forward on their side, a line bending down behind
+139A2 / <body_ka 0 -13 .62 .62> M 12 47 C 20 62 18 80 5 97 L 45 97 C 32 80 30 62 38 47 / two raised arms on a base like a torso
+139A3 / W .85 <body_stand> <body_ka 16 -13 .85 .62> M 50 47 L 50 10 C 50 3 44 3 39 5 M 50 38 L 40 30 M 50 38 L 60 30 / two raised arms with a sedge plant between them on a standard
+139A4 / W .9 M 12 68 L 88 68 C 100 68 100 97 88 97 L 12 97 C 0 97 0 68 12 68 Z M 17 82.5 C 38 74 62 74 83 82.5 C 62 91 38 91 17 82.5 Z M 28 68 L 27 42 <body_hand 27 42> M 72 68 L 73 42 <body_hand 73 42 -1 1> M 50 30 L 50 46 / a roll of bread with two forearms rising from it and an upright stroke
+139A5 / M 12 76 L 88 76 C 100 76 100 97 88 97 L 12 97 C 0 97 0 76 12 76 Z <body_ka 25 6 .62 .62> / two raised arms on top of a plain roll of bread
+13097 / <body_ka 0 19.4 1 .8> <body_club 40 85 1 1.23> / two raised arms with a washing club between them
+13098 / <body_down> / two arms lowered in a ring with the elbows out
+139A6 / M 7 86 L 9 15 C 10 0 36 0 37 15 L 39 86 <body_hand 7 86 -0.7 .7 180> <body_hand 39 86 0.7 .7 180> / two straight arms hanging side by side, the palms facing each other
+139A7 / M 7 86 L 20 48 L 20 14 C 21 0 41 0 42 14 L 42 48 L 55 86 <body_hand 7 86 0.7 .7 197> <body_hand 55 86 -0.7 .7 163> / two lowered arms with the elbows in and the hands turned out
+139A8 / M 20 86 L 5 42 L 25 4 L 36 10 L 47 4 L 67 42 L 52 86 <body_hand 20 86 0.7 .7 180> <body_hand 52 86 -0.7 .7 180> / two lowered arms with the elbows out and a dip between the shoulders
+139A9 / M 7 86 L 9 15 C 10 0 36 0 37 15 L 39 86 <body_hand 7 86 0.7 .7 180> <body_hand 39 86 -0.7 .7 180> / two straight arms hanging side by side, the palms turned out
+13096 / <body_down 0 0 1.25 .78> <body_club 40 97 1 1.2> / two lowered arms with a washing club between them
+139AA / M 22 86 L 5 42 L 27 4 L 41 10 L 55 4 L 77 42 L 60 86 <body_hand 22 86 -0.7 .7 180> <body_hand 60 86 0.7 .7 180> B 33 82 49 97 / two lowered arms with a small stool between the hands
+139AB / M 22 86 L 5 42 L 27 4 L 41 10 L 55 4 L 77 42 L 60 86 <body_hand 22 86 -0.7 .7 180> <body_hand 60 86 0.7 .7 180> D 41 24 1 D 41 38 1 D 41 52 1 D 41 66 1 D 41 80 1 D 41 94 1 / two lowered arms with an upright row of dots between them
+139AC / <body_apart> / two lowered arms that do not join
+139AD / <body_apart> M 35 18 L 47 23 M 35 30 L 47 35 M 35 42 L 47 47 M 35 54 L 47 59 M 35 66 L 47 71 M 35 78 L 47 83 M 35 90 L 47 95 / two lowered arms with a row of short slanting strokes between them
+139AE / <body_apart 0 5 1 .8> <body_club 41 97 1 1> / two lowered arms that do not join, a washing club between them
+139AF / M 5 4 L 29 42 L 43 42 L 67 4 M 29 42 L 9 86 M 43 42 L 63 86 <body_hand 9 86 -0.7 .7 197> <body_hand 63 86 0.7 .7 163> / two arms crossing like an X, joined by a short bar
+13099 / M 33 7 C 48 10 62 4 76 4 C 80 22 80 34 92 50 C 70 48 48 34 33 7 Z M 53 33 C 50 48 40 51 20 51 M 66 42 C 66 56 60 64 53 70 M 3 41 L 80 86 C 82 79 94 86 98 96 C 90 100 78 95 80 86 D 20 51 1.3 D 53 70 1.3 / two arms rowing with an oar below a cover
+139B0 / <body_mouth 0 -67.5> M 50 30 L 50 46 L 24 53 M 74 26 L 78 50 L 62 75.5 M 3 41 L 80 86 M 80 86 C 78 100 97 102 97 90 C 96 80 86 84 80 86 D 24 53 1.3 D 62 75.5 1.3 / two arms rowing with an oar below a mouth
+139B1 / M 7 8 L 17 80 C 4 86 6 97 18 97 C 30 97 30 86 17 80 M 92 5 L 66 38 L 10 28 M 66 38 L 13 50 D 10 28 1.3 D 13 50 1.3 / two arms holding an upright oar, the upper arms together
+139B2 / M 14 34 C -1 54 -1 78 14 97 C 28 78 28 54 14 34 Z M 92 33 L 68 64 L 24 55 M 68 64 L 24 77 D 24 55 1.3 D 24 77 1.3 / two arms holding an oar with a broad pointed blade
+139B3 / W .9 M 62 28 L 100 28 M 68 28 C 68 40 62 48 64 55 C 74 61 88 61 98 55 C 100 48 94 40 94 28 M 81 37 L 74 49 L 88 49 Z M 78 59.5 L 72 71 L 58 77 M 91 58 L 86 76 L 72 88 M 3 37 L 50 76 C 50 92 62 98 73 97 C 76 88 68 76 50 76 / two arms holding an oar by its blade below a jar stand
+139B4 / M 14 26 C 22 17 36 17 43 26 L 57 46 L 80 35 M 14 26 L 4 62 L 43 69 M 21 40 L 21 65 M 37 40 L 37 68 M 90 25 L 38 76 C 26 78 18 88 16 97 C 30 97 38 90 38 76 D 80 35 1.3 D 43 70 1.3 / the body of a man rowing with both arms on an oar
+139B5 / <body_foreU 0 -53> M 7 28 L 18 69 M 8 72 L 28 66 L 41 91 L 22 97 Z M 18 69 L 31.5 94 / a forearm with the palm up and an oar slanting back below the hand
+139B6 / <body_foreU 30 -50> M 46 32 L 24.5 70.5 M 16 66 L 33 75 L 20 97 L 3 88 Z M 24.5 70.5 L 11.5 92.5 / a forearm with the palm up and an oar slanting forward below the hand
+139B7 / M 3 20 C 3 3 34 3 34 20 L 34 97 L 3 97 Z M 34 48 L 58 46 L 70 8 L 90 46 L 92 84 L 60 84 O 52 84 8 7.5 / two arms, one holding a shield with a round top, the other a mace
+1309B / M 3 10 L 34 10 C 30 36 30 70 34 97 L 3 97 C 7 70 7 36 3 10 Z M 31.2 48 L 58 46 L 70 8 L 90 46 L 92 84 L 60 84 O 52 84 8 7.5 / two arms, one holding a shield with curved sides, the other a mace
+139B8 / M 9 15 C 9 3 28 3 28 15 L 34 97 L 3 97 Z M 30.5 48 L 58 46 L 70 8 L 90 46 L 86 96 L 58 78 O 50 74 8 7.5 / two arms, one holding a tapering shield, the other a mace pointing up
+139B9 / M 9 15 C 9 3 28 3 28 15 L 34 97 L 3 97 Z M 30.5 48 L 58 46 L 70 8 L 90 46 L 92 84 L 60 84 O 52 84 8 7.5 / two arms, one holding a tapering shield, the other a level mace
+1309A / M 4 88 L 4 40 C 4 20 10 10 22 10 C 36 10 36 27 27 30 C 22 32 22 36 22 42 L 22 88 C 22 100 4 100 4 88 Z M 22 48 L 54 46 L 68 8 L 90 46 L 92 84 L 32 84 M 34 84 C 37 71 48 71 51 84 / two arms, one holding a shield seen from the side, the other a mace
+139BA / M 4 88 L 4 40 C 4 20 10 10 22 10 C 36 10 36 27 27 30 C 22 32 22 36 22 42 L 22 88 C 22 100 4 100 4 88 Z M 22 48 L 54 46 L 68 8 L 90 46 L 92 84 L 53 84 O 45 82 8 7.5 M 37 82 L 31 82 C 31 102 60 102 60 84 / two arms, one holding a shield from the side, the other a mace with a blade
+139BB / M 3 36 C 3 16 28 16 28 36 L 28 78 L 3 78 Z M 28 55 L 52 54 L 68 26 L 100 50 L 78 80 M 62 62 L 92 97 D 78 80 1.3 / two arms, one holding a shield with a round top, the other a stick
+139BC / M 3 32 C 3 16 35 16 35 32 L 35 70 C 35 86 3 86 3 70 Z M 6 24 L 32 78 M 32 24 L 6 78 M 19 51 L 58 56 L 70 22 L 92 52 L 76 88 M 3 94 L 88 87 M 14 87 L 3 94 L 15 99 D 76 88 1.3 / two arms, one holding an oval shield with a cross, the other a spear
+139BD / M 14 18 L 14 84 M 14 18 C 3 24 1 42 6 51 C 1 60 3 78 14 84 M 14 51 L 42 48 L 60 14 L 92 50 L 62 78 M 42 58 L 82 97 D 62 78 1.3 / two arms, one holding a bow, the other a stick
+139BE / O 11 54 8 7.5 M 17.5 58.5 L 48 77 M 34 69 L 60 58 L 74 26 L 94 52 L 74 87 M 36 38 L 82 97 D 34 69 1.3 D 74 87 1.3 / two arms, one holding a mace, the other a stick
+139BF / M 11 67 C 0 44 4 26 11 10 C 18 26 22 44 11 67 L 5 82 L 17 82 L 11 67 L 46 66 L 62 32 L 84 62 L 52 90 <body_sekhem 54 97 1 1.45 -20> D 52 91 1.3 / two arms, one holding a wand, the other a sceptre
+139C0 / M 24 30 L 24 80 C -4 80 -4 30 24 30 Z M 24 60 L 62 64 L 74 28 L 90 76 L 50 88 M 50 97 L 50 46 O 50 38 7.5 8 D 50 88 1.3 / two arms, one holding a round shield from the side, the other an upright mace
+139C1 / M 24 38 L 24 97 M 24 38 C 14 44 12 58 16 67 C 12 78 14 92 24 97 M 3 48 L 75 71 M 14 45 L 3 48 L 11 57 M 24 70 L 48 73 L 57 42 C 64 34 80 34 86 42 L 99 72 L 75 71 M 62 52 L 62 88 L 81 88 L 81 52 / the body of a man drawing a bow with an arrow
+139C2 / M 22 93 C 42 96 40 77 51 77 C 62 77 60 96 80 93 <body_handD 22 93> <body_handD 80 93 -1 1> / two arms spread to the sides, the palms down
+1309C / M 22 93 C 42 96 40 77 51 77 C 62 77 60 96 80 93 <body_handU 22 93> <body_handU 80 93 -1 1> / two arms spread to the sides, the palms up
+1309D / <body_foreU> / a forearm with the palm of the hand up
+139C3 / M 22 92 L 36 92 C 46 92 42 76 50 76 C 57 76 56 88 61 97 <body_handU 22 92> / a forearm with the palm up, the upper arm a small bend
+139C4 / <body_armout> / a forearm with the hand angled down
+1309E / M 15 45 L 3 84 L 27 84 Z M 15 65 L 10 84 M 15 65 L 20 84 <body_foreH> / a forearm with the hand holding a tall pointed loaf
+139C5 / M 15 45 L 3 84 L 27 84 Z M 15 65 L 10 84 M 15 65 L 20 84 <body_foreH> M 62 94 L 62 71 L 75 71 L 75 94 / two overlapping forearms with the hands holding a tall pointed loaf
+1309F / M 5 84 L 5 68 C 5 55 26 55 26 68 L 26 84 Z <body_foreH> / a forearm with the hand holding a rounded loaf
+139C6 / <body_egg 17 62 .62 .63 -15> <body_foreH> / a forearm with the hand holding an egg
+130A0 / <p_pot 17 84 1.2 1.2> <body_foreH> / a forearm with the hand holding a round pot
+130A1 / <body_foreF> <body_tail> M 12 77.5 C 8 70 8 64 12 55 / a forearm with the hand holding a stick
+139C7 / <body_foreF 0 4> / a forearm with the hand held as a fist
+130A5 / <body_foreF> <body_tail> <body_sekhem 14 77.5 1 .9 -10> / a forearm with the hand holding a sceptre
+139C8 / <body_foreF 0 -20> O 14 85 9 12 M 10 58.5 C 10 51 8 47 3 44 M 18 58.5 C 18 51 21 47 27 44 / a forearm with the hand holding a looped cord, its ends up
+130A2 / <body_handD 22 90> M 22 90 L 96 90 C 95 78 84 60 76 65 C 69 70 80 80 83 90 / a forearm with the palm down, the upper arm bent forward
+139C9 / M 22 91 L 36 91 C 46 91 42 76 50 76 C 57 76 57 86 62 97 <body_handD 22 91> / a forearm with the palm down, the upper arm a small bend
+130A3 / <body_foreD> / a forearm with the palm of the hand down
+139CA / O 12 89 8 7.5 M 20 89 L 56 89 C 72 89 66 62 77 62 C 88 62 84 82 92 97 / a forearm with the hand as a fist, the upper arm a tall bend
+130A4 / <body_foreF 12> <body_tail 12> <p_flail 25 77.5 .8 .85> / a forearm with the hand holding a flail
+139CB / M 3 62 L 37 62 L 29 84 L 11 84 Z <body_foreH> / a forearm with the hand holding a wide cup
+139CC / <body_ka -1 24 .7 .62> <body_foreH> / a forearm with the hand holding two small raised arms
+139CD / M 6 58 L 6 84 M 17 58 L 17 84 M 28 58 L 28 84 <body_foreH> / a forearm with the hand holding three upright strokes
+139CE / W .85 O 17 44 12 12 M 9 53 L 3 84 L 31 84 L 25 53 M 9 53 L 31 84 M 25 53 L 3 84 <body_foreH> / a forearm with the hand holding the sun on a butcher block
+139CF / O 17 30 11 11 D 8 51 0.6 D 17 53 0.6 D 26 51 0.6 D 6 63 0.6 D 17 65 0.6 D 28 63 0.6 D 4 75 0.6 D 17 77 0.6 D 30 75 0.6 <body_foreH 0 1> / a forearm with the hand holding the sun with three beams of light
+139D0 / <body_foreF> <body_tail> <p_feather 12 77.5 1.1 1.7 -5> / a forearm with the hand holding a feather
+139D1 / <p_feather 9 84 1.25 2> <body_foreH> / a forearm with the palm up and a feather standing on the hand
+139D2 / <body_foreF> <body_tail> <p_feather 16 77.5 -1.1 1.2> / a forearm with the hand holding a short feather that turns forward
+139D3 / <body_foreF 8> <body_tail 8> M 25 78 L 4 22 L 7 73 Z / a forearm with the hand holding a knife with a pointed blade
+139D4 / <body_foreF> <body_tail> M 14 77.5 L 14 63 L 4 48 L 24 48 L 14 63 <p_feather 14 48 1.1 1.4> / a forearm with the hand holding a staff with a feather on top
+139D5 / <body_foreU 16 -20> M 32 64 C 14 58 3 70 3 97 / a forearm with the palm up, a line running down from the hand
+139D6 / <body_armout 9 0> M 3 82 C 4 64 14 54 38 54 / a forearm with the hand angled down, a curved line over the hand
+139D7 / <body_foreH> M 9 86 L 5 74 L 15 77 L 13 65 L 23 68 L 21 56 L 31 59 L 29 47 L 39 50 / a forearm with the palm up, a wavy line running down into the hand
+139D8 / <body_foreF 5 -13> M 3 97 L 39 22 M 31.5 37.5 L 27 22 / a forearm with the hand holding a slanting forked stick
+139D9 / <body_foreD 0 -24> M 3 79 L 33 79 L 26 97 L 10 97 Z / a forearm with the palm down over a wide cup
+139DA / <body_foreF> <body_tail> M 14 77.5 L 14 49 M 25 32 C 18 20 3 25 3 36 C 3 52 21 53 26 42 L 16 37 Z / a forearm with the hand holding a lotus leaf on its stem
+139DB / W .8 <body_bentU 0 2> / a bent arm with the palm up
+139DC / W .8 <body_bentU 14 -26> D 13 66 0.8 D 8 73 0.8 D 5 81 0.8 D 3.5 89 0.8 D 3 97 0.8 / a bent arm with the palm up, a dotted line falling from the hand
+139DD / W .8 <body_bentD 0 -1> / a bent arm with the palm down
+139DE / W .8 M 52 88 L 12 64 C 5 58 3 44 3 20 C 3 10 14 10 14 20 L 14 48 C 15 56 24 61 56 80 O 60 89 9 8.5 / an arm bent at the elbow, the fist pointing back
+139DF / W .8 M 88 86 C 98 86 98 97 88 97 C 60 97 46 96 38 88 C 30 80 24 66 14 52 C 10 48 7 46 5 38 L 14 40 C 12 34 8 30 3 26 C 14 27 22 34 24 45 C 32 58 38 72 46 80 C 52 86 64 86 88 86 / an arm with the upper arm level and the open hand raised
+139E0 / W .8 M 88 86 C 98 86 98 97 88 97 C 60 97 46 96 38 88 C 32 80 28 72 22 62 C 12 62 4 60 3 50 L 16 53 L 12 44 C 20 45 28 47 31 53 C 36 62 40 72 46 80 C 52 86 64 86 88 86 / an arm with the upper arm level and the hand flat, palm up
+139E1 / W .8 <body_bentF 12 -6> M 28 90.5 L 30 97 <p_flail 25 75.5 .8 .85> / a bent arm holding a flail
+130A6 / W .8 <body_bentF 0 -6> M 16 90.5 L 18 97 M 14 75.5 C 1 62 0 40 8 40 C 18 40 23 60 14 75.5 / a bent arm holding a short wand
+139E2 / W .8 <body_bentF 0 -14> M 14 67.5 C 5 52 9 34 14 20 C 19 34 23 52 14 67.5 M 10 82 L 6 97 L 22 97 L 18 82 / a bent arm holding a tall upright wand
+139E3 / W .8 <body_bentF 0 -14> M 14 67.5 C 2 48 3 28 13 28 C 24 28 26 48 14 67.5 M 11 82 L 8 97 M 17 82 L 20 97 / a bent arm holding a rounded wand with two tails
+139E4 / W .8 <body_bentF 0 -6> M 16 90.5 L 18 97 M 14 75.5 L 10 62 C 0 56 2 40 10 40 C 20 40 19 56 10 62 / a bent arm holding a small round wand on a stem
+139E5 / W .8 <body_bentF 0 -14> M 16 67.5 C 3 54 0 30 9 28 C 20 27 21 48 16 67.5 M 13 82.5 L 13 97 L 23 97 L 17 82 / a bent arm holding a leaning wand with a wide foot
+139E6 / W .8 <body_bentF 0 -6> M 16 90.5 L 18 97 <body_sekhem 13 75.5 1 .9 -14> / a bent arm holding a sceptre
+139E7 / W .8 <body_bentF 0 -6> M 16 90.5 L 18 97 <p_feather 13 75.5 1.1 1.7 -5> / a bent arm holding a feather
+139E8 / W .8 <body_bentF 0 -8> O 14 66 6 7.5 O 14 51 6 7.5 O 14 36 6 7.5 M 11 88 L 8 97 M 17 88 L 20 97 / a bent arm holding a twisted wick with three loops
+130C8 / W .8 <body_bentF 0 -4> M 3 97 L 35 63 / a bent arm with a pen slanting over the fist
+139E9 / W .8 <body_bentH 0 2> M 17 28 L 3 79 L 31 79 Z M 17 54 L 11 79 M 17 54 L 23 79 / a bent arm with the hand holding a tall pointed loaf
+139EA / W .8 <body_bentF 0 -6> M 16 90.5 L 18 97 M 20 77 L 21 40 C 20 30 11 29 8 36 L 3 48 C 3 55 9 54 11 50 L 9 77 M 13 31 C 16 20 20 12 28 4 M 20 35 C 24 26 29 20 36 15 D 13 41 .8 / a bent arm holding the neck and head of a gazelle
+139EB / W .8 <body_bentF 8 -6> M 24 90.5 L 26 97 M 25 76 L 4 20 L 7 70 Z / a bent arm holding a knife with a pointed blade
+139EC / W .8 <body_veeF 0 3> M 3 97 L 22 69 M 34 57 L 43 45 / an arm bent like a V holding a stick
+139ED / W .8 <body_veeF 0 3> M 5 96 L 22 69 M 34 57 L 47 38 L 43 20 M 47 38 L 55 22 M 47 38 L 64 32 / an arm bent like a V holding a brush
+139EE / W .8 <body_vee 22 -28> M 59 32 C 50 23 36 25 28 37 L 41 37 L 50 40 M 10 40 L 10 97 M 41 37 L 41 97 M 10 58 L 41 58 M 3 97 L 48 97 / an arm bent like a V with the hand on top of a wall
+139EF / W .8 <body_veeF -14 -9> M 14 43 L 14 5 M 14 59 L 14 84 M 4 97 C 1 80 27 80 24 97 / an arm bent like a V holding a forked pole for catching snakes
+139F0 / W .8 <body_vee -4 3> M 33 63 C 26 52 14 50 3 52 L 16 60 L 11 65 L 24 71 M 45 46 C 50 60 60 71 68 78 M 36 53 C 41 62 45 69 52 80 M 45 46 C 39 34 28 32 17 34 L 29 42 L 25 47 L 36 53 / two arms bent like a V with open hands
+139F1 / W .8 <body_pair> M 10 55.5 C -1 42 1 26 10 26 C 21 26 22 42 10 55.5 / two arms held together, holding a looped wand
+139F2 / W .8 <body_pair> M 10 55.5 L 10 48 C 1 48 2 40 4 32 C 6 22 8 18 11 15 C 16 20 20 32 21 42 C 19 47 14 48 10 48 / two arms held together, holding a broad wand
+139F3 / W .8 <body_pair> M 10 55.5 L 3 44 L 19 44 Z M 6 44 L 6 18 C 6 10 16 10 16 18 L 16 44 / two arms held together, holding a long fan
+139F4 / W .8 <body_pair> M 9 55.5 C 3 46 3 38 9 28 / two arms held together, holding a stick
+139F5 / W .8 <body_pair> O 10 48 6 7.5 O 10 33 6 7.5 O 10 18 6 7.5 M 12 92.5 L 9 97 / two arms held together, holding a twisted wick with three loops
+139F6 / W .8 <body_half> <body_half 108 0 -1 1> M 37 97 L 64 44 M 71 97 L 44 44 / two bent arms facing each other, their sticks crossing
+130A7 / M 60 76 L 10 76 C 1 78 1 97 12 97 L 88 94 C 98 93 98 78 92 77 C 78 76 66 65 52 64 C 40 63 30 66 20 64 C 20 71 21 76 26 76 / a human hand
+139F7 / W .8 M 36 71 L 14 71 C 7 71 7 80 14 80 L 42 80 M 14 80 L 9 80 C 2 80 2 88.5 9 88.5 L 42 88.5 M 13 88.5 C 7 89 9 97 17 97 L 72 97 C 84 95 90 90 97 94 L 97 70 C 88 74 80 67 72 62 C 56 61 40 65 28 61 C 28 67 30 71 36 71 / a human hand with the fingers shown
+139F8 / <130A7 16 0 .83 .85> D 24 51 0.9 D 13 58 0.9 D 6 69 0.9 D 4 82 0.9 D 4 95 0.9 / a human hand with a line of dots falling from the thumb
+130A8 / <130A7 16 -10 .83 .85> M 33 45 C 14 36 3 44 3 58 L 3 97 / a human hand with a line running down from the thumb
+139F9 / W .85 <130A7> M 77 97 C 52 76 34 56 36 40 C 38 24 63 24 62 41 C 61 52 47 52 49 42 / a human hand with a spiral drawn over it
+130A9 / M 3 76 C 14 82 26 84 42 85 C 54 86 64 85 62 79 C 60 73 44 79 34 66 C 46 61 58 62 68 70 C 78 77 84 75 94 75 C 99 78 99 88 94 90 C 78 91 72 97 56 97 C 34 97 10 94 5 88 C 1 84 1 79 3 76 Z / a hand with the palm curved up and the thumb on top
+139FA / W .8 M 3 60 C 14 69 28 74 44 75 C 60 76 72 74 70 67 C 68 60 44 70 34 57 C 48 50 66 49 76 57 C 84 63 90 66 97 67 L 97 87 C 82 92 70 97 54 97 C 32 96 6 92 3 60 Z M 6 74 C 18 81 30 84 44 84.5 M 14 86 C 24 90 32 91 42 91.5 / a hand with the palm curved up, the thumb on top, the fingers shown
+130C6 / <130A9 0 159 1 -1> / a hand with the palm curved down and the thumb below
+139FB / <130A9 16 2 .83 .85> D 26 49 0.9 D 14 52 0.9 D 6 62 0.9 D 4 74 0.9 D 4 85 0.9 D 4 96 0.9 / a hand with the palm curved up, a line of dots falling from it
+139FC / W .85 M 76 37 C 60 42 48 34 36 36 C 24 41 14 50 3 60 C 7 69 20 63 31 51 M 22 60 L 4 85 C 3 93 11 94 14 88 L 27 68 M 14 88 C 13 97 21 98 25 92 L 37 73 M 25 92 C 25 100 34 98 38 91 L 55 72 C 59 62 66 60 76 61 L 76 37 / a hand pointing down with the fingers shown
+139FD / W .8 M 3 46 S 10 42 17 47 24 42 31 47 38 43 M 27 56 C 20 50 14 52 10 58 L 3 64 C 3 71 10 71 14 68 C 22 69 26 64 27 56 Z M 24 65 C 34 76 52 77 72 72 M 36 82 C 50 88 70 88 80 80 C 86 75 92 74 97 74 L 97 90 C 84 97 70 97 60 97 C 44 97 37 91 36 82 Z M 97 74 C 86 70 78 60 64 61 C 64 68 74 72 85 77 / a hand holding a snake with the head of a ram
+139FE / <body_egg 34 59 .7 .78 -58> M 3 74 C 14 85 40 91 60 85 C 72 80 84 75 96 74 L 96 90 C 80 92 72 97 56 97 C 34 97 4 94 3 74 Z M 82 76.5 C 80 65 72 62 62 63 / a hand holding an egg
+139FF / O 36 76 32 10 M 24 66.7 C 18 65 18 56 28 56 L 56 56 C 72 57 84 68 97 71 L 97 91 C 86 92 76 97 60 97 L 34 97 C 24 97 18 95 22 85 / a hand holding an oval between fingers and thumb of the same length
+130AB / O 34 72 26 12 M 28 60.3 C 24 56 26 50 28 47 C 46 53 56 45 70 55 C 78 61 86 65 96 66 L 96 92 C 84 93 76 97 56 97 C 30 97 4 94 4 84 C 4 78 7 77 10 76.6 / a hand holding an oval
+130AA / M 14 72 L 66 73 C 76 75 82 79 93 79 C 98 81 98 92 93 94 C 82 94 76 97 66 97 L 14 97 C 1 97 1 72 14 72 Z / a human hand without a thumb
+130AC / M 37 62 C 28 66 20 66 14 64 C 8 62 4 58 4 53 L 44 54 C 58 56 60 71 74 71 L 80 72 L 78 94 C 60 96 40 97 24 97 C 10 97 14 78 14 64 / a hand held as a fist with the thumb on top
+13A00 / <body_grip 0 65> M 38 54 C 20 28 22 3 38 3 C 54 3 56 28 38 54 M 32 90 L 28 97 M 44 90 L 48 97 / a fist holding a folded piece of cloth
+13A01 / <body_grip 0 50> M 32 39 L 32 3 L 44 3 L 44 39 M 32 75 L 32 97 L 44 97 L 44 75 / a fist holding an upright stick
+13A02 / <body_grip 0 60> M 32 49 L 32 37 L 44 37 L 44 49 M 32 85 L 32 97 L 44 97 L 44 85 / a fist holding a short upright stick
+13A03 / <body_grip 0 26> M 32 15 L 26 3 M 44 15 L 50 3 M 38 51 C 20 74 22 97 38 97 C 54 97 56 74 38 51 / a fist holding a looped cord, its two ends up
+13A04 / <body_grip 0 50> M 38 39 L 25 20 L 51 20 Z M 38 75 L 25 97 L 51 97 Z / a fist holding a document case shaped like an hourglass
+130AD / <body_finger> / an upright finger
+13A05 / M 3 54 C 24 69 44 67 62 70 C 80 74 88 84 97 97 L 68 97 C 56 84 44 87 28 86 C 12 84 4 72 3 54 Z M 5 66 C 14 76 25 77 29 66 / the end of a finger, lying level
+130B7 / M 4 84 C 2 94 8 97 16 96 C 28 94 32 90 46 90 C 62 90 78 92 91 92 C 99 92 98 80 92 80 C 74 80 58 75 42 76 C 28 78 18 85 4 84 Z M 22 82.5 C 23 89 18 93 11 91 / a finger lying level
+130AE / <body_finger 0> <body_finger 27> / two upright fingers in a row
+130AF / <body_finger 0> <body_finger 27> <body_finger 54> / three upright fingers in a row
+130B0 / <body_finger 0> <body_finger 27> <body_finger 54> <body_finger 81> / four upright fingers in a row
+130B1 / W .8 <body_fing 0 1.6 0.85 0.46> <body_fing 22 1.6 0.85 0.46> <body_fing 44 1.6 0.85 0.46> <body_fing 11 52.4 0.85 0.46> <body_fing 33 52.4 0.85 0.46> / five upright fingers in two rows
+130B2 / W .8 <body_fing 0 1.6 0.85 0.46> <body_fing 22 1.6 0.85 0.46> <body_fing 44 1.6 0.85 0.46> <body_fing 0 52.4 0.85 0.46> <body_fing 22 52.4 0.85 0.46> <body_fing 44 52.4 0.85 0.46> / six upright fingers in two rows
+130B3 / W .8 <body_fing 0 1.6 0.85 0.46> <body_fing 22 1.6 0.85 0.46> <body_fing 44 1.6 0.85 0.46> <body_fing 66 1.6 0.85 0.46> <body_fing 11 52.4 0.85 0.46> <body_fing 33 52.4 0.85 0.46> <body_fing 55 52.4 0.85 0.46> / seven upright fingers in two rows
+130B4 / W .8 <body_fing 0 1.6 0.85 0.46> <body_fing 22 1.6 0.85 0.46> <body_fing 44 1.6 0.85 0.46> <body_fing 66 1.6 0.85 0.46> <body_fing 0 52.4 0.85 0.46> <body_fing 22 52.4 0.85 0.46> <body_fing 44 52.4 0.85 0.46> <body_fing 66 52.4 0.85 0.46> / eight upright fingers in two rows
+130B5 / W .8 <body_fing 0 2.1 0.85 0.285> <body_fing 22 2.1 0.85 0.285> <body_fing 44 2.1 0.85 0.285> <body_fing 0 35.8 0.85 0.285> <body_fing 22 35.8 0.85 0.285> <body_fing 44 35.8 0.85 0.285> <body_fing 0 69.4 0.85 0.285> <body_fing 22 69.4 0.85 0.285> <body_fing 44 69.4 0.85 0.285> / nine upright fingers in three rows
+130B6 / W .9 <body_finger 0 0> <body_finger 25 0> <body_finger 50 0> <body_finger 75 0> <body_finger 100 0> / five upright fingers in a row
+13A06 / W .9 <body_stand 0 3> <body_finger 24 1 .8 .6> <body_finger 58 1 .8 .6> / two upright fingers on a standard for carrying holy signs
+130B8 / <body_phal> / a phallus with a scrotum
+13A07 / W .9 <body_bowl> M 4 55 L 60.5 55 <body_phal 16 0 .84 1> / a phallus with its tip in a vulva
+130BA / <body_phal 11 0 .9 1> M 14 69 C 4 69 3 75 3 97 / a phallus with a line of liquid running from it
+13A08 / <body_phal 32 -26 .68 1> M 34 43 C 20 43 17 54 17 79 M 3 79 L 31 79 L 24 97 L 10 97 Z / a phallus with liquid pouring into a wide cup
+13A09 / <body_phal 34 -34 .68 1> M 36 35 C 21 35 18 48 18 75 M 4 68 C -1 107 37 107 32 68 M 3.5 75 L 32.5 75 / a phallus with liquid pouring into a vulva
+13A0A / M 3 37 C 18 52 4 70 11 88 C 18 100 37 98 35 84 C 33 74 28 68 20 60 M 3 37 L 48 67 C 60 84 46 95 34 88 / a scrotum with two testicles, hanging aslant
+13A0B / M 37 19 C 50 19 54 32 50 44 C 44 66 38 86 28 94 C 12 102 -2 90 6 76 C 14 66 36 50 51 36 / a single testicle
+13A0C / M 16 40 L 58 40 L 50 50 C 64 58 74 68 72 82 C 70 98 47 102 37 88 C 27 102 5 98 3 82 C 2 68 12 58 24 50 Z / a scrotum with two testicles, seen from the front
+13A0D / <body_bowl> M 4 55 L 60.5 55 M 15 91 L 32 77 L 49 91 / a vulva with a small triangle at the bottom
+13A0E / <body_bowl> M 4.5 54 C 6 69 28 69 32 50 C 36 69 58 69 59.8 54 / a vulva with the top line made of two half circles
+13A0F / M 3 51 L 61 51 C 63 86 57 97 32 97 C 6 97 1 86 3 51 Z M 25 51 L 12 19 M 32 51 L 32 19 M 39 51 L 52 19 / a well with three lines rising from the top
+13A10 / <body_curla> <body_curla 78 0 -1 1> / the womb of a cow as two upright lines with curls on top
+13130 / <body_curla> M 31 17 C 31 -1 59 -1 59 14 C 59 28 39 27 40 15 C 41 10 48 10 49 14 / the womb of a cow, a post with two curls on top
+13A11 / <body_curlb> <body_curlb 78 0 -1 1> M 16 97 C 16 70 62 70 62 97 Z / the womb of a cow with two curls standing on a half circle
+130BB / <body_legs> / two walking legs
+130BD / <body_legs 71 0 -1 1> / two legs walking backwards
+13A12 / M 4 97 L 19 97 L 46 45 C 56 56 66 70 77 82 L 61 97 / two walking legs, the back foot on its toes
+13A13 / M 57 55 L 57 33 C 36 34 18 42 4 53 L 57 78 L 57 97 / two walking legs turned forward on their side
+13A14 / M 6 97 L 42 86 L 26 44 L 36 34 L 78 87 L 92 79 L 50 28 C 38 14 16 20 14 38 C 13 52 20 66 24 81 L 3 89 Z M 68 50 L 77 40 L 85 48 L 76 59.5 / two walking legs in the handwritten form
+13A15 / M 4 97 L 22 95 C 26 72 36 48 50 38 C 64 48 74 72 78 95 L 96 97 / two legs spread apart with the toes turned out
+13A16 / <body_legs 0 142 1 -1> / two walking legs upside down
+13A17 / <body_mouth 0 -52.5> <body_legs 3> / two walking legs below a mouth
+13A18 / <body_legs> M 23 45 C 23 14 69 14 69 45 Z / two walking legs below a half round loaf
+130BC / <body_legs> M 33.5 69 L 17 47 C 25 37 18 27 3 34 / two walking legs with a hook on the front leg
+130BE / M 4 93 C 10 88 26 91 30 84 C 36 70 33 56 34 38 C 35 26 46 16 55 9 L 66 18 C 56 28 47 34 47 42 C 45 60 49 76 48 97 L 8 97 C 4 97 3 95 4 93 Z / a leg with a bent knee
+13A19 / M 3 97 C 7 87 26 92 29 82 C 32 66 20 52 20 40 C 20 26 28 15 42 15 L 64 17 L 67 33 L 38 33 C 34 44 48 76 46 97 Z / a leg with a bent knee, the thigh level
+130BF / M 3 28 C 20 48 44 68 62 66 C 80 64 82 80 90 88 C 97 90 98 80 94 72 C 88 58 76 55 64 51 Z M 43 43 C 44 30 58 18 64 9 L 75 18 C 64 26 57 34 56 48 M 44 62 C 46 76 44 86 36 90 C 26 92 12 88 10 97 L 58 97 L 57 66 / a leg with a bent knee crossed by a rounded knife
+13A1A / M 78 55 L 3 24 L 47 58 L 57 46 M 24 32.7 C 26 20 34 15 44 15 L 68 17 L 72 34 L 46 35 L 41 39.5 M 24 40 C 30 56 35 70 32 82 C 26 91 10 87 8 97 L 51 97 C 52 80 47 66 42 54 / a leg with a bent knee crossed by a pointed knife
+13A1B / <130BE> M 14 3 L 42 21.5 M 24 9.5 L 38 4 L 47 16 M 55 29 L 75 56 L 47.5 38 / a leg with a bent knee on a pointed knife, its blade up
+13A1C / <130BE> M 32 3 L 43 20.5 M 37.5 11.5 L 25 20 L 35 31 M 57 27 L 77 62 L 47.5 38 / a leg with a bent knee on a pointed knife, its blade down
+130C0 / M 35 3 L 47 3 L 48 90 C 48 95 48 97 44 97 L 8 97 C 2 96 3 91 14 89 C 28 87 35 84 35 72 Z / a foot and lower leg
+13A1D / <130C0 52 11.6 1 .88> D 5 96 0.9 D 8 81 0.9 D 14 66 0.9 D 23 52 0.9 D 34 38 0.9 D 47 26 0.9 D 62 16 0.9 D 78 8 0.9 / a foot and lower leg with a dotted line falling in front
+13A1E / <130C0 0 11.6 1 .88> D 40 3 0.9 D 55 6 0.9 D 67 14 0.9 D 77 25 0.9 D 84 39 0.9 D 89 54 0.9 D 93 69 0.9 D 96 84 0.9 D 97 97 0.9 / a foot and lower leg with a dotted line falling behind
+130C2 / <130C0 26 23.3 1 .76> M 38 7 L 46 13 C 54 0 78 0 78 14 C 78 29 54 29 46 18 L 38 24 Z M 38 15.5 S 28 17 20 24 20 34 13 44 15 54 8 64 11 74 5 84 7 97 / a foot and lower leg with a vase on top, water pouring from it
+13A1F / <130C0 53 18.4 1 .81> M 3 84 L 50 84 M 3 97 L 50 97 M 12 84 L 12 97 M 41 84 L 41 97 O 94 12 10 9 M 84 12 L 77 6 L 77 18 Z M 77 12 S 64 15 56 24 47 32 43 42 34 50 33 60 25 68 24 84 / a foot with a vase on top, water pouring onto a canal
+130C1 / <130C0 19> M 54 52 L 22 52 <body_handU 22 52> M 66.5 52 L 97 52 L 97 30 L 84 30 L 84 52 / a forearm drawn over a foot and lower leg
+13A20 / <130C0 -9 38.8 1 .6> M 32 3 C 22 14 23 22 32 30 C 41 22 42 14 32 3 Z B 20 30 44 40.6 / a fire drill standing on a foot and lower leg
+130C3 / W .8 M 16 71 L 16 17 L 26 17 L 26 71 M 16 26 C 4 28 1 42 7 44 C 12 45 16 39 16 32 M 46 71 L 46 17 L 56 17 L 56 71 M 46 26 C 34 28 31 42 37 44 C 42 45 46 39 46 32 M 76 71 L 76 17 L 86 17 L 86 71 M 76 26 C 64 28 61 42 67 44 C 72 45 76 39 76 32 B 3 71 92 82 M 92 72 C 106 72 115 84 110 95 C 105 100 101 92 99 87 C 97 83 95 82 92 82 M 16 82 L 16 91 L 26 91 L 26 82 M 46 82 L 46 91 L 56 91 L 56 82 M 76 82 L 76 91 L 86 91 L 86 82 / three toes in a row on a base, the ovals at the left
+130C4 / W .8 M 8 71 L 8 17 L 18 17 L 18 71 M 18 26 C 30 28 33 42 27 44 C 22 45 18 39 18 32 M 38 71 L 38 17 L 48 17 L 48 71 M 48 26 C 60 28 63 42 57 44 C 52 45 48 39 48 32 M 68 71 L 68 17 L 78 17 L 78 71 M 78 26 C 90 28 93 42 87 44 C 82 45 78 39 78 32 B 3 71 88 82 M 88 72 C 102 72 111 84 106 95 C 101 100 97 92 95 87 C 93 83 91 82 88 82 / three toes in a row on a base, the ovals at the right
+130C5 / M 24 79 L 24 21 L 4 21 L 4 32 L 24 34 M 66 79 L 66 21 L 46 21 L 46 32 L 66 34 M 20 79 L 74 79 C 88 80 90 92 84 97 C 77 99 76 88 74 79 / two toes like flags on poles, on a base with a loop
+13A21 / M 35 88 L 35 7 L 5 9 L 5 24 L 35 26 M 82 88 L 82 7 L 52 9 L 52 24 L 82 26 M 35 38 L 82 38 L 35 60 M 4 72 C 12 70 16 88 28 88 L 97 88 L 97 97 L 24 97 C 10 97 1 84 4 72 Z / two toes like flags on poles, joined by two lines, on an elephant tusk
+13A22 / W .85 <body_barbc 36> <body_barbc 77> M 3 97 L 16 88 L 97 88 L 97 78 L 3 78 Z / two toes like harpoon heads with curls on the left part of the sky
+13A23 / W .85 <body_barbc 36> <body_barbc 77> M 3 78 L 97 78 L 97 97 L 84 88 L 3 88 Z / two toes like harpoon heads with curls on the right part of the sky
+13A24 / W .85 <body_barba 36> <body_barba 77> M 3 78 L 97 78 L 97 97 L 84 88 L 3 88 Z / two toes like harpoon heads with two slanting strokes on the right part of the sky
+13A25 / W .85 <body_barbc 36> <body_barbc 77> B 3 78 82 88 M 82 78 C 94 80 100 90 97 97 C 88 98 85 94 82 88 / two toes like harpoon heads with curls on a base with a loop
+13A26 / W .85 <body_barb 36> <body_barb 77> M 3 78 L 88 78 C 102 80 102 97 94 97 C 87 97 91 86 88 78 / two toes like harpoon heads with plain points on a base with a loop
+13A27 / W .85 <body_barb 36> <body_barb 77> M 3 78 L 97 78 L 97 97 L 84 88 L 3 88 Z / two toes like harpoon heads with plain points on the right part of the sky
+13A28 / W .85 <body_barb2 36> <body_barb2 77> M 3 78 L 97 78 L 97 97 L 84 88 L 3 88 Z / two toes like harpoon heads with strokes over the points on the right part of the sky
+13A29 / W .85 <body_barba 36> <body_barba 77> M 3 97 L 16 88 L 84 88 L 97 97 L 97 78 L 3 78 Z M 56 38 L 56 27 M 56 38 L 66.5 34.6 M 56 38 L 62.5 46.9 M 56 38 L 49.5 46.9 M 56 38 L 45.5 34.6 / two toes like harpoon heads on the sky with a star between them
+13A2A / W .85 <body_barbc 36> <body_barbc 77> M 3 78 L 95 78 L 95 97 M 78 78 L 95 90 / two toes like harpoon heads with curls on a standard
+13A2B / W .8 <body_barb 26> <body_barb 60> <body_barb 94> M 3 78 L 103 78 L 103 97 L 90 88 L 3 88 Z / three toes like harpoon heads with plain points on the right part of the sky
+13A2C / W .8 <body_barbc 26> <body_barbc 60> <body_barbc 94> M 3 78 L 103 78 L 103 97 L 90 88 L 3 88 Z / three toes like harpoon heads with curls on the right part of the sky
+13A2D / W .85 <body_barbc 36> <body_barbc 77> M 3 78 L 88 78 C 82 103 10 103 3 78 Z M 88 78 C 100 80 102 95 94 95 C 88 95 86 89 84 85 / two harpoon heads with curls on a basket with a handle
+13A2E / W .85 <body_barb 36> <body_barb 77> M 3 78 L 88 78 C 82 103 10 103 3 78 Z M 88 78 C 100 80 102 95 94 95 C 88 95 86 89 84 85 / two harpoon heads with plain points on a basket with a handle
+13A2F / W .85 <body_barbc 37 0 1 .9> <body_barbc 78 0 1 .9> M 3 84 C 3 68 14 68 22 78 C 44 64 66 66 90 76 L 80 91 C 58 81 40 86 24 91 C 10 94 3 92 3 84 Z M 80 91 L 97 97 / two harpoon heads with curls on a feather bent forward
+13A30 / M 3 80 C 4 66 24 60 36 60 C 52 62 56 70 70 69 C 84 65 104 66 104 81 C 104 95 88 96 74 91 C 56 92 44 97 32 97 C 16 97 3 92 3 80 Z / the sole of a foot
+13A31 / M 3 75 C 24 84 40 76 66 74 L 66 97 C 48 92 36 97 24 97 C 8 97 2 90 3 75 Z M 4 85 L 21 88 L 25 79 / a toe lying level with its nail
+130C9 / O 15 85 12 12 / one ring, low on the line
+130CA / O 15 49 12 12 O 15 85 12 12 / two rings, one above the other
+130CB / O 15 53 12 12 O 51 53 12 12 O 33 85 12 12 / three rings in rows
+130CC / O 15 49 12 12 O 51 49 12 12 O 15 85 12 12 O 51 85 12 12 / four rings in rows
+130CD / O 15 53 12 12 O 51 53 12 12 O 87 53 12 12 O 33 85 12 12 O 69 85 12 12 / five rings in rows
+130CE / O 15 49 12 12 O 51 49 12 12 O 87 49 12 12 O 15 85 12 12 O 51 85 12 12 O 87 85 12 12 / six rings in rows
+130CF / O 13 63 10 10 O 41 63 10 10 O 69 63 10 10 O 97 63 10 10 O 27 87 10 10 O 55 87 10 10 O 83 87 10 10 / seven rings in two rows
+130D0 / O 13 60 10 10 O 41 60 10 10 O 69 60 10 10 O 97 60 10 10 O 13 87 10 10 O 41 87 10 10 O 69 87 10 10 O 97 87 10 10 / eight rings in two rows
+130D1 / O 15 15 12 12 O 51 15 12 12 O 87 15 12 12 O 15 50 12 12 O 51 50 12 12 O 87 50 12 12 O 15 85 12 12 O 51 85 12 12 O 87 85 12 12 / nine rings in three rows
+13A32 / W .8 M 3 78 C 28 64 56 64 81 78 M 10 95 C 32 85 52 85 74 95 M 8 64 L 19 97 M 21.6 59 L 28.2 97 M 35.2 56 L 37.4 97 M 48.8 56 L 46.6 97 M 62.4 59 L 55.8 97 M 76 64 L 65 97 / a windpipe drawn as a fan of ribs with two curved bands
+13A33 / M 17 26 C 1 36 -1 53 13 62 C -1 71 1 88 17 97 M 33 26 C 49 36 51 53 37 62 C 51 71 49 88 33 97 / two wavy brackets facing each other like a 3 and its mirror
+13A34 / W .9 M 3 60 L 10.2 68 L 17.4 60 L 24.6 68 L 31.8 60 L 39 68 L 46.2 60 L 53.4 68 L 60.6 60 L 67.8 68 L 75 60 M 3 97 L 10.2 89 L 17.4 97 L 24.6 89 L 31.8 97 L 39 89 L 46.2 97 L 53.4 89 L 60.6 97 L 67.8 89 L 75 97 M 3 60 L 3 97 M 75 60 L 75 97 / a windpipe as a box with toothed edges above and below
+13A35 / W .75 O 50 50 47 47 <p_head_bald 53 32 .7 .7> <p_body_sit 21 10.3 .7 .7> M 54 40 L 38 45 L 42 31 M 65 40 C 72 46 74 54 71 66 / a seated child with a hand to the mouth inside a ring
