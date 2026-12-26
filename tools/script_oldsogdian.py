@@ -7,16 +7,16 @@ from alphabet import alphabet, table
 SCRIPT = dict(tag="sogo", lang="sog-Sogo", name="Old Sogdian", rtl=True)
 GALLERY = ("Central Asia", "Sogdian, in its oldest letters", None)
 FORMS, NOTES = table("""
-10F00 / G M .14 1.00 C .31 .57 .62 .23 1.01 .06 L .00 .06 M 1.02 .98 L .55 .49 / like Latin X without its lower left arm, on a bar
-10F01 / G M .62 1.00 C .80 .57 1.11 .23 1.49 .06 L .00 .06 M 1.50 .98 L 1.04 .49 / like Latin X without its lower left arm, on a long bar
+10F00 / G M .14 1.00 C .31 .57 .62 .23 1.01 .06 L .00 .06 M 1.02 .98 L .50 .44 / like Latin X without its lower left arm, on a bar
+10F01 / G M .62 1.00 C .80 .57 1.11 .23 1.49 .06 L .00 .06 M 1.50 .98 L .99 .44 / like Latin X without its lower left arm, on a long bar
 10F02 / G M .17 1.02 C .15 .77 .25 .59 .44 .59 L .84 .59 M .84 1.02 C .88 .50 .82 .06 .38 .06 L .00 .06 / a small cup whose right side runs down to a bar on the line
 10F03 / G M .72 1.02 C .70 .77 .80 .59 .99 .59 L 1.39 .59 M 1.39 1.02 C 1.43 .50 1.40 .06 .94 .06 L .00 .06 / a small cup whose right side runs down to a long bar on the line
-10F04 / G M .09 -.03 L .09 .93 L 1.09 .02 C .95 .37 .97 .88 1.29 .97 / like Latin N whose right stem bends
-10F05 / G M .01 .88 C .19 .98 .53 .98 .54 .74 L .54 .46 M .05 .33 L 1.01 .58 M 1.01 1.02 L 1.01 -.03 / a small arch on a slanting bar that ends at a stem on the right
+10F04 / G M .09 .03 L .09 .93 L 1.09 .02 C .95 .37 .97 .88 1.29 .97 / like Latin N whose right stem bends
+10F05 / G M .01 .88 C .19 .98 .53 .98 .54 .74 L .54 .46 M .05 .33 L 1.01 .58 M 1.01 1.02 L 1.01 .03 / a small arch on a slanting bar that ends at a stem on the right
 10F06 / G M .96 .58 L .50 .58 C .19 .58 .10 .37 .09 .06 L 1.45 .06 C 1.60 .06 1.60 .17 1.55 .31 L 1.32 1.00 / a low hoop at the left on a long bar that turns up at the right
 10F07 / G M .05 .81 C .19 .97 .35 .96 .40 .96 C .62 .96 .78 .80 .78 .53 C .78 .23 .56 .06 .33 .06 L .12 .06 / a bow that opens to the left
 10F08 / G M .19 1.02 L .19 .37 C .19 .17 .12 .06 -.01 .06 / like Latin J
-10F09 / G M .25 1.05 C .38 .70 .40 .12 .00 .02 M .28 .97 L 1.21 .06 M 1.23 1.02 L 1.23 -.03 / like Latin N with a second bent leg at its upper left
+10F09 / G M .25 1.05 C .38 .70 .40 .12 .00 .02 M .28 .97 L 1.23 .03 L 1.23 1.02 / like Latin N with a second bent leg at its upper left
 10F0A / G M .49 1.00 L .12 .47 C .50 .50 .70 .47 .70 .26 C .70 .06 .53 -.06 .38 -.14 / a small zigzag like the digit 5
 10F0B / G M .39 1.02 C .42 .66 .62 .45 1.00 .46 M 1.16 1.02 C 1.00 .23 .69 -.32 .19 -.32 L .00 -.32 / like Latin y
 10F0C / G M .33 1.83 L .86 .30 C .91 .15 .88 .06 .72 .06 L .00 .06 / a tall slanting stroke that turns back to a bar on the line
@@ -46,7 +46,7 @@ FORMS, NOTES = table("""
 10F24 / G W .5 M .12 1.64 C .57 1.52 .78 1.41 .78 1.25 C .78 1.09 .62 1.04 .50 1.04 L .07 1.04 M .50 1.04 C .72 1.01 .79 .90 .79 .80 C .79 .63 .68 .55 .50 .55 L .05 .55 M .50 .55 C .72 .53 .80 .42 .80 .28 C .80 .12 .68 .06 .50 .06 L .00 .06 / the number thirty: three bows, one over the other
 10F25 / G M .23 -.37 C .00 -.09 .00 .54 .62 .54 C 1.12 .54 1.75 .06 2.12 .06 C 2.35 .06 2.41 .17 2.41 .43 L 2.40 1.02 M .94 .50 L .94 1.28 L 1.70 .53 C 1.57 .88 1.65 1.25 1.88 1.30 / the number one hundred: a long wave with a small letter like Latin N on it
 10F26 / G M .09 -.42 L .65 .66 C .78 .90 .88 .97 .97 .97 C 1.12 .97 1.18 .77 1.18 .57 C 1.18 .26 1.00 .06 .72 .06 / the fraction one half: a long slanting stroke that turns round into a bow
-10F27 / G M .00 .96 L .97 .96 C 1.06 .50 1.25 .02 1.65 .02 C 1.90 .02 2.05 .20 2.05 .41 C 2.05 .63 1.90 .74 1.73 .74 C 1.55 .74 1.45 .66 1.40 .50 M .65 .96 L .65 -.03 / two letters in one: a bar with a stem below it, joined to a bow that curls up at the right
+10F27 / G M .00 .96 L .97 .96 C 1.06 .50 1.25 .02 1.65 .02 C 1.90 .02 2.05 .20 2.05 .41 C 2.05 .63 1.90 .74 1.73 .74 C 1.55 .74 1.45 .66 1.40 .50 M .65 .96 L .65 .03 / two letters in one: a bar with a stem below it, joined to a bow that curls up at the right
 """)
 ABOUT = "Old Sogdian is written from right to left. The letters stand apart. Some letters have a second form with a long bar or tail for the end of a word."
 alphabet(globals(), FORMS, words=NOTES, bold=0.78, high=0.88, depth=0.35, pairs=lambda a, b: False)

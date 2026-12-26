@@ -43,10 +43,10 @@ FORMS, NOTES = table("""
 2CC2 / G W .5 M .32 .96 C .14 .84 .06 .67 .06 .48 C .06 .21 .20 .05 .38 .05 C .55 .05 .64 .16 .64 .35 L .64 .97 M .64 .35 C .64 .16 .72 .05 .88 .05 C 1.08 .05 1.22 .22 1.22 .48 C 1.22 .68 1.12 .85 .95 .98 M 1.22 .48 C 1.22 .04 1.02 -.21 .71 -.21 C .65 -.21 .60 -.20 .58 -.19 M .63 1.61 L .63 1.20 M .34 1.31 L .92 1.31 D .38 1.53 .75 D .88 1.53 .75 / a round W with a tail to the left, and above it a small cross with two dots
 2CC4 / G M .03 .94 L .63 .94 L .25 .57 C .51 .57 .63 .47 .63 .32 C .63 .13 .51 .05 .31 .05 C .18 .05 .09 .07 .02 .11 / like the digit 3 with a flat top
 2CC6 / G M .05 .00 L .52 1.00 / one stroke that leans to the right
-2CC8 / G M .10 .59 C .02 .81 .15 .96 .34 .96 C .52 .96 .63 .85 .63 .67 C .63 .39 .42 .27 .08 .20 C .11 .02 .26 -.08 .48 -.08 C .55 -.08 .62 -.07 .66 -.05 M .24 .45 L .71 .45 / like the digit 2 with a round foot and a short bar across its middle
+2CC8 / G W .8 M .10 .62 C .02 .81 .15 .96 .34 .96 C .52 .96 .63 .85 .63 .67 C .63 .39 .42 .27 .08 .20 C .11 .02 .26 -.12 .48 -.12 C .55 -.12 .62 -.11 .66 -.09 M .30+1 .45 L .71 .45 / like the digit 2 with a round foot and a short bar across its middle
 2CCA / G M .32 .45 C .17 .47 .06 .55 .06 .70 C .06 .85 .17 .96 .34 .96 C .52 .96 .62 .82 .62 .59 C .62 .25 .42 .05 .08 .05 / like the digit 9 whose bowl stays open
 2CCC / G M .03 .87 C .12 .94 .22 .96 .32 .96 C .51 .96 .62 .88 .62 .75 C .62 .61 .51 .52 .28 .52 L .12 .52 M .28 .52 C .52 .52 .64 .45 .64 .29 C .64 .12 .51 .04 .29 .04 C .17 .04 .08 .06 .02 .09 / like the digit 3
-2CCE / G M .06 -.22 L .33 .94 L .48 .94 C .66 .94 .75 .84 .75 .70 C .75 .53 .63 .45 .46 .45 L .35 .45 / like Latin P with a long leaning stem and an open bowl
+2CCE / G M .06 -.22 L .33 .94 L .48 .94 C .66 .94 .75 .84 .75 .70 C .75 .53 .63 .45 .46 .45 L .36+1.5 .45 / like Latin P with a long leaning stem and an open bowl
 2CD0 / G M .06 1.00 L .06 .06 L .56 .06 / like Latin L
 2CD2 / G M .61 .96 C .26 .96 .06 .75 .06 .41 C .06 .16 .18 .04 .36 .04 C .52 .04 .62 .15 .62 .28 C .62 .45 .51 .55 .34 .55 / like the digit 6 whose bowl stays open
 2CD4 / G M .25 -.23 L .25 .73 L .06 .73 C .06 .88 .20 .96 .42 .95 / a long stem with a small hook over its top
@@ -93,7 +93,7 @@ OWN_, OWNW_ = table("""
 2CC4 / G M .03 .93 L .78 .93 L .26 .44 C .60 .44 .76 .30 .76 .08 C .76 -.15 .58 -.26 .32 -.26 C .18 -.26 .09 -.23 .00 -.20 / like the digit 3 with a flat top and its foot below the line
 2CCA / G M .46 .21 C .22 .23 .08 .34 .08 .57 C .08 .80 .24 .94 .44 .94 C .70 .94 .82 .74 .82 .46 C .82 -.06 .59 -.36 .10 -.36 / like the digit 9 with an open bowl and its foot below the line
 2CCC / G M .05 .83 C .18 .91 .29 .94 .41 .94 C .63 .94 .76 .84 .76 .69 C .76 .50 .61 .39 .38 .39 L .18 .39 M .38 .39 C .63 .39 .75 .26 .75 .07 C .75 -.17 .58 -.27 .35 -.27 C .21 -.27 .09 -.24 .01 -.20 / like the digit 3 with its foot below the line
-2CCE / G M .08 -.44 L .40 .91 L .57 .91 C .81 .91 .92 .80 .92 .63 C .92 .43 .77 .31 .57 .31 L .44 .31 / like Latin p with a long leaning stem and an open bowl
+2CCE / G M .08 -.44 L .40 .91 L .57 .91 C .81 .91 .92 .80 .92 .63 C .92 .43 .77 .31 .57 .31 L .46+1.5 .31 / like Latin p with a long leaning stem and an open bowl
 2CD2 / G M .79 1.30 C .32 1.29 .08 1.00 .08 .51 C .08 .21 .22 .06 .43 .06 C .66 .06 .80 .21 .80 .43 C .80 .63 .66 .74 .43 .76 / like the digit 6 with an open bowl, taller than its neighbours
 2CD4 / G M .34 -.44 L .34 .66 L .09 .66 C .09 .83 .24 .95 .51 .93 / like the capital, with a longer stem
 2CDC / G M .85 1.26 C .71 1.33 .62 1.35 .52 1.35 C .34 1.35 .24 1.26 .24 1.15 C .24 .83 .84 .80 .84 .45 C .84 .19 .68 .07 .47 .07 C .22 .07 .08 .20 .08 .43 C .08 .66 .25 .79 .48 .80 / the Greek small delta, taller than its neighbours
@@ -102,7 +102,7 @@ OWN_, OWNW_ = table("""
 3E4 / G M .46 .93 C .22 .93 .08 .78 .08 .52 C .08 .26 .24 .11 .47 .11 C .62 .11 .73 .15 .82 .21 M .82 1.01 L .82 -.45 / like Latin q with a bowl open at the top
 3EC / G O .46 .45 .39 .39 M .08 .45 C .08 .82 .23 .92 .55 .99 C .80 1.05 .95 1.09 1.09 1.19 / a ring with a long flag at the top that sweeps to the right
 3EE / G M .49 1.24 L .49 -.26 M .08 .77 C .08 .88 .14 .92 .26 .92 L .72 .92 C .86 .92 .94 .88 .94 .77 / a cross that rises high and goes below the line, with a bar turned down at both ends
-2CF2 / G M .08 .87 L .08 .38 C .08 .15 .18 .07 .38 .07 C .65 .07 .81 .24 .81 .52 C .81 .81 .63 .94 .31 .94 C .32 1.07 .41 1.12 .41 1.24 C .41 1.32 .35 1.37 .23 1.37 / a round pot, open at the upper left, with a small curl on top
+2CF2 / G M .08 .87 L .08 .38 C .08 .15 .18 .07 .38 .07 C .65 .07 .81 .24 .81 .52 C .81 .81 .63 .94 .31 .94 C .32 1.07 .41 1.12 .41 1.20 C .41 1.28 .35 1.33 .23 1.33 / a round pot, open at the upper left, with a small curl on top
 """)
 OWN = {u: (t, "the small letter: " + w) for (u, t), w in zip(OWN_.items(), OWNW_.split("\n"))}
 SMALL_ = {u: u + 1 for u in FORMS if u < 0x2CE4 or u in (0x2CEB, 0x2CED, 0x2CF2)}

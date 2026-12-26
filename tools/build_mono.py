@@ -96,10 +96,7 @@ def master(wght, opsz, italic=False):
         wp["xh"] = bv.MONO_OPSZ[opsz]["xh"] + (wp["xh"] - bv.AIRYK["xh"])
     p = P(**dict(bv.AIRYK, **dict(bv.MONO_OPSZ[opsz], **wp), W=W, zero="slash", mono_room=CELL * (1 - 2 * MIN_SIDE), **(bv.ITALIC if italic else {})))
     glyphs, metrics, cmap = {}, {}, {0x20: "space"}
-    nd = TTGlyphPen(None)
-    for (x0, y0, x1, y1) in [(50, 0, 450, 700), (100, 50, 400, 650)]:
-        nd.moveTo((x0, y0)); nd.lineTo((x0, y1)); nd.lineTo((x1, y1)); nd.lineTo((x1, y0)); nd.closePath()
-    glyphs[".notdef"] = nd.glyph(); metrics[".notdef"] = (CELL, 50)
+    glyphs[".notdef"] = bv.missing_box(); metrics[".notdef"] = (CELL, 50)
     glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (CELL, 0)
     anchors, mark_box = {}, {}
     takes_accents = set(mm.bases())

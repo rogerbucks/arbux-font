@@ -15,9 +15,11 @@ R12A = RAW + "r12a/shared/cd5cf183dd05d05425b3cf4c16b5283e1d919b76/webfonts/"
 CJK = RAW + "notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/OTF/"
 LENT = RAW + "Bry10022/Lentariso/69de4103d0548f25714c43615abce9fc8790868f/TTFs/Lentariso-Re.ttf"
 REL = "https://github.com/notofonts/{0}/releases/download/{1}-v1.000/{1}-v1.000.zip!{1}/hinted/ttf/{1}-Regular.ttf"      # a file inside a zip
+NOW = RAW + "notofonts/notofonts.github.io/fd17544827d0f0b9bb0c4c062f157bc2b324eea2/fonts/{0}/hinted/ttf/{0}-Regular.ttf"      # Noto fonts as they are now: the system package is from 2020
 SOURCES = {                 # name after "npm/" in a script's settings: address, fixed to one version
     "lentariso": LENT,
     "mallige-unicode": RAW + "TantryTuluFonts/mallige_unicode/be241ec0735e019d500b7d812664218a4ec0879b/Mallige_Unicode_v2.ttf",
+    "noto-sans-duployan": NOW.format("NotoSansDuployan"),       # the package shows arrows beside the letters, and its letters do not join
     "noto-sans-gurung-khema": REL.format("gurung-khema", "NotoSansGurungKhema"),
     "noto-serif-hentaigana": RAW + "notofonts/notofonts.github.io/fd17544827d0f0b9bb0c4c062f157bc2b324eea2/fonts/NotoSerifHentaigana/hinted/ttf/NotoSerifHentaigana-Regular.ttf",
     "noto-serif-ol-onal": REL.format("ol-onal", "NotoSerifOlOnal"),

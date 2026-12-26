@@ -29,10 +29,10 @@ U+10F7E | 𐽾 | letter | none | tall | no | 1 | two teeth on a bar
 U+10F7F | 𐽿 | letter | none | normal | yes | 1 | like Latin N that sinks below the line, with a long tail to the left
 U+10F80 | 𐾀 | letter | middle/top right | tall | no | 1 | a tooth and an arch at the right end of a long bar; joined at the left, like Latin b
 U+10F81 | 𐾁 | letter | none | tall | yes | 1 | a cup with a tail below the line that turns to the right; joined at the left, a tooth with that tail
-U+10F82 | ◌𐾂 | above | 0 | small | no | 1 | a dot above
-U+10F83 | ◌𐾃 | below | 0 | small | yes | 1 | a dot below
-U+10F84 | ◌𐾄 | above | 0 | small | no | 2 | two dots above
-U+10F85 | ◌𐾅 | below | 0 | small | yes | 2 | two dots below
+U+10F82 | ◌𐾂 | above | 0 | small | no | 1 | a dot above, drawn as a short slanting stroke
+U+10F83 | ◌𐾃 | below | 0 | small | yes | 1 | a dot below, drawn as a short slanting stroke
+U+10F84 | ◌𐾄 | above | 0 | small | no | 2 | two dots above, drawn as short slanting strokes
+U+10F85 | ◌𐾅 | below | 0 | small | yes | 2 | two dots below, drawn as short slanting strokes
 U+10F86 | 𐾆 | letter | none | tall | no | 1 | a slanting stroke
 U+10F87 | 𐾇 | letter | none | tall | no | 2 | two slanting strokes
 U+10F88 | 𐾈 | letter | none | normal | no | 2 | two dots side by side
