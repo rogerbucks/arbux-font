@@ -268,10 +268,10 @@ def distance(a, b):
 
 
 def ocr(cfg, face, words, px, zoom):
-    """Misread letters per 1,000, and what they were read as. zoom: how much the page is enlarged before reading (below 0: one line only)."""
+    """Misread letters per 1,000, and what they were read as. zoom: how much the page is enlarged before reading (below 0: one line only). cfg "leading": line height for every font, for scripts with deep stacks."""
     alone, zoom = zoom < 0, abs(zoom)
     lines = [" ".join(words[i:i + 7]) for i in range(0, len(words), 7)]
-    W, lh = int(max(face.shape(l)[1] for l in lines) * px / face.upem + px * 4), int(px * 1.8)
+    W, lh = int(max(face.shape(l)[1] for l in lines) * px / face.upem + px * 4), int(px * cfg.get("leading", 1.8))
     s = skia.Surface(W, lh * len(lines) + lh); c = s.getCanvas(); c.clear(skia.ColorWHITE)
     for i, l in enumerate(lines):
         face.draw(c, l, W - px * 2, lh * (i + 1), px)
@@ -511,7 +511,7 @@ def real_text(cfg, path, n, script=None):
         for t in words[part::4]:
             run, _ = f.shape(t); cl = [c for _, c, _, _ in run]
             meets = cfg.get("touch") and re.search(cfg["touch"], t)
-            note = lambda k: k in ("letters touch", "mark touches letter") and meets or (bad.update([k]), ex.setdefault(k, []).append((t, w, o)))
+            note = lambda k: k in ("letters touch", "mark touches letter", *cfg.get("joins", ())) and meets or (bad.update([k]), ex.setdefault(k, []).append((t, w, o)))
             if any(g == 0 for g, *_ in run):
                 note("missing glyph")
             if cl != sorted(cl, reverse=rtl):

@@ -1,0 +1,68 @@
+AEGEANNUMBERS: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+Aegean numbers are built from uprights (ones), bars (tens), rings (hundreds) and rings with rays (thousands).
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+10100 | 𐄀 | 30 | 34 | word separator: a short low upright
+U+10101 | 𐄁 | 100 | 22 | word separator: a dot
+U+10102 | 𐄂 | 100 | 73 | check mark: a big cross
+U+10107 | 𐄇 | 24 | 43 | one: one short upright
+U+10108 | 𐄈 | 78 | 43 | two: two short uprights
+U+10109 | 𐄉 | 132 | 43 | three: three short uprights
+U+1010A | 𐄊 | 34 | 100 | four: four short uprights
+U+1010B | 𐄋 | 57 | 100 | five: five short uprights
+U+1010C | 𐄌 | 57 | 100 | six: six short uprights
+U+1010D | 𐄍 | 81 | 100 | seven: seven short uprights
+U+1010E | 𐄎 | 81 | 100 | eight: eight short uprights
+U+1010F | 𐄏 | 57 | 100 | nine: nine short uprights
+U+10110 | 𐄐 | 492 | 9 | ten: one level bar
+U+10111 | 𐄑 | 111 | 41 | twenty: two level bars
+U+10112 | 𐄒 | 63 | 73 | thirty: three level bars
+U+10113 | 𐄓 | 250 | 41 | forty: four level bars
+U+10114 | 𐄔 | 141 | 73 | fifty: five level bars
+U+10115 | 𐄕 | 141 | 73 | sixty: six level bars
+U+10116 | 𐄖 | 98 | 105 | seventy: seven level bars
+U+10117 | 𐄗 | 98 | 105 | eighty: eight level bars
+U+10118 | 𐄘 | 151 | 73 | ninety: nine level bars
+U+10119 | 𐄙 | 103 | 55 | one hundred: one ring
+U+1011A | 𐄚 | 236 | 30 | two hundred: two rings
+U+1011B | 𐄛 | 28 | 110 | three hundred: three rings
+U+1011C | 𐄜 | 102 | 70 | four hundred: four rings
+U+1011D | 𐄝 | 65 | 110 | five hundred: five rings
+U+1011E | 𐄞 | 65 | 110 | six hundred: six rings
+U+1011F | 𐄟 | 48 | 127 | seven hundred: seven rings
+U+10120 | 𐄠 | 48 | 127 | eight hundred: eight rings
+U+10121 | 𐄡 | 103 | 93 | nine hundred: nine rings
+U+10122 | 𐄢 | 100 | 102 | one thousand: one ring with four rays
+U+10123 | 𐄣 | 195 | 49 | two thousand: two rings with four rays
+U+10124 | 𐄤 | 40 | 133 | three thousand: three rings with four rays
+U+10125 | 𐄥 | 105 | 91 | four thousand: four rings with four rays
+U+10126 | 𐄦 | 72 | 133 | five thousand: five rings with four rays
+U+10127 | 𐄧 | 72 | 133 | six thousand: six rings with four rays
+U+10128 | 𐄨 | 56 | 144 | seven thousand: seven rings with four rays
+U+10129 | 𐄩 | 56 | 144 | eight thousand: eight rings with four rays
+U+1012A | 𐄪 | 106 | 110 | nine thousand: nine rings with four rays
+U+1012B | 𐄫 | 100 | 102 | one ten thousand: one ring with four rays and a mark inside
+U+1012C | 𐄬 | 195 | 49 | two ten thousand: two rings with four rays and a mark inside
+U+1012D | 𐄭 | 40 | 133 | three ten thousand: three rings with four rays and a mark inside
+U+1012E | 𐄮 | 105 | 91 | four ten thousand: four rings with four rays and a mark inside
+U+1012F | 𐄯 | 72 | 133 | five ten thousand: five rings with four rays and a mark inside
+U+10130 | 𐄰 | 72 | 133 | six ten thousand: six rings with four rays and a mark inside
+U+10131 | 𐄱 | 56 | 144 | seven ten thousand: seven rings with four rays and a mark inside
+U+10132 | 𐄲 | 56 | 144 | eight ten thousand: eight rings with four rays and a mark inside
+U+10133 | 𐄳 | 106 | 110 | nine ten thousand: nine rings with four rays and a mark inside
+U+10137 | 𐄷 | 76 | 125 | weight base unit: a pair of scales
+U+10138 | 𐄸 | 38 | 80 | weight first subunit: two small letters S, one above the other
+U+10139 | 𐄹 | 84 | 118 | weight second subunit: two uprights crossed by two bars
+U+1013A | 𐄺 | 47 | 121 | weight third subunit: a loop like the digit 8 with a dot in each half
+U+1013B | 𐄻 | 46 | 119 | weight fourth subunit: a hook on a crossed stem
+U+1013C | 𐄼 | 46 | 118 | dry measure first subunit: a stem under a bar
+U+1013D | 𐄽 | 60 | 121 | liquid measure first subunit: a stem with an arrow to the left
+U+1013E | 𐄾 | 44 | 118 | measure second subunit: a stem with an open wing at the left
+U+1013F | 𐄿 | 242 | 51 | measure third subunit: a cup with a ring handle

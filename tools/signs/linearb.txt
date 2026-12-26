@@ -1,0 +1,234 @@
+# Linear B syllables, symbols and ideograms. How to read a line: tools/signs.py
+:linearb_zig = M 3 34 L 10 3 L 24 36 L 38 3 L 52 36 L 66 3 L 73 34
+10000 / M 3 3 L 3 56 M 59 3 L 59 56 M 3 28 L 59 28 M 31 28 L 31 97 / syllable a (b008): a crossbar between two short posts on a long central stem
+10001 / M 4 97 C 8 50 20 3 36 3 C 52 3 64 50 68 97 M 12 28 L 60 28 M 13 49 L 59 49 / syllable e (b038): a tall arch with two crossbars
+10002 / M 33 3 L 33 97 M 4 3 L 23 49 M 62 3 L 43 49 M 13 49 L 53 49 / syllable i (b028): a stem with two slanting arms standing on a crossbar
+10003 / M 3 3 L 18 3 C 32 3 30 42 58 42 L 58 97 L 3 97 Z M 41 16 C 48 6 61 7 61 17 C 61 22 58 26 54 30 / syllable o (b061): a tall box with a scooped corner and a small hook above it
+10004 / M 4 97 L 4 34 C 4 12 14 3 38 4 M 4 36 L 46 36 M 27 4 L 34 51 / syllable u (b010): a post bending over at the top, with a crossbar and a slanting stroke
+10005 / M 3 3 L 3 97 M 3 46 L 40 46 / syllable da (b001): an upright with a bar to the right
+10006 / <linearb_zig> M 14 47 L 62 47 C 46 60 28 74 13 97 M 14 47 C 30 60 48 74 63 97 / syllable de (b045): a zigzag crown over a bar with two crossing legs
+10007 / M 3 4 L 59 4 M 4 17 L 4 47 M 31 17 L 31 47 M 58 17 L 58 47 M 31 59 L 31 97 / syllable di (b007): a top bar with three short uprights below and one more under the middle
+10008 / M 26 3 C 18 14 4 16 4 26 C 4 36 24 36 24 54 L 24 97 M 37 8 C 49 7 55 15 47 23 C 39 31 39 39 53 39 / syllable do (b014): a stem with a bent top and a small wavy stroke beside it
+10009 / M 5 3 C 8 12 7 20 6 28 L 62 28 C 61 20 60 12 63 3 M 14 28 C 17 58 -3 68 11 97 M 34 28 C 37 58 21 72 35 97 M 54 28 C 55 58 56 76 66 97 / syllable du (b051): a bar with two short horns above and three wavy legs below
+1000A / B 3 3 53 97 M 3 28 L 53 28 M 3 72 L 53 72 / syllable ja (b057): a tall box with two crossbars
+1000B / M 6 3 L 70 97 M 70 3 L 6 97 M 9 24 L 4 50 M 67 24 L 72 50 / syllable je (b046): a tall cross with a short stroke at each side
+1000D / M 60 4 L 4 4 L 4 33 C 10 14 32 16 32 34 C 32 48 17 52 17 66 C 17 78 23 88 30 97 / syllable jo (b036): a top bar whose left end drops into a long wavy tail
+1000E / M 3 5 C 20 1 27 8 27 24 L 27 97 M 27 47 L 102 47 L 102 97 M 52 47 L 52 97 M 77 27 L 77 97 / syllable ju (b065): a hooked post joined to a comb of three legs, the middle one taller
+1000F / O 43 50 40 40 M 43 10 L 43 90 M 3 50 L 83 50 / syllable ka (b077): a wheel with four spokes
+10010 / <linearb_zig> M 9 47 L 67 47 M 38 47 C 34 64 24 78 16 97 M 38 47 C 42 64 52 78 60 97 M 38 80 L 38 97 / syllable ke (b044): a zigzag crown over a bar with two spread legs and a short stroke
+10011 / O 14 13 11 M 9 43 L 43 9 M 29 28 L 74 28 L 50 95 Z M 32 96 L 68 96 / syllable ki (b067): a tall cup on a foot with a round handle at the upper left
+10012 / M 20 48 C -4 46 -4 3 32 3 C 68 3 68 46 44 48 M 22 18 C 23 50 22 97 32 97 C 42 97 41 50 42 18 / syllable ko (b070): a mushroom cap around a long narrow loop
+10013 / M 16 3 C 53 20 53 80 18 97 M 17 35 C 4 35 -1 54 14 56 C 28 58 38 49 52 50 C 68 51 70 62 60 68 L 60 76 M 60 88 L 60 97 / syllable ku (b081): a bow with a long wavy stroke across it, ending in a hook and a short stroke
+10014 / M 8 3 L 36 50 L 64 3 M 36 50 L 36 97 M 8 3 C 3 28 3 52 11 74 M 64 3 C 69 28 69 52 61 74 M 21 73 C 3 70 1 91 18 94 M 51 73 C 69 70 71 91 54 94 / syllable ma (b080): a cat-like face: a y stem with long sides and two curled ends
+10015 / M 3 5 C 28 0 39 8 39 28 L 39 97 M 39 28 C 38 0 68 -4 62 18 C 54 36 66 42 86 34 M 11 5 L 18 50 M 15 36 L 39 36 M 70 24 L 67 48 M 81 23 L 78 47 / syllable me (b013): a stem with a barred arch at the left and a long curling arm at the right
+10016 / M 3 4 C 11 5 12 10 12 18 L 12 97 L 60 32 C 63 24 44 18 59 3 / syllable mi (b073): a narrow v with a hooked left arm and a wavy right arm
+10017 / M 17 3 C 40 12 40 42 16 38 C 11 37 7 34 4 30 M 11 17 L 34 30 C 46 38 46 50 46 62 L 46 97 M 34 30 C 44 28 53 23 60 17 / syllable mo (b015): a bent stem crossed by a round claw, with an arm to the right
+10018 / M 24 97 L 24 24 C 24 -2 4 -2 4 14 C 4 24 12 28 24 28 L 63 28 M 80 4 L 63 4 L 63 55 M 51 55 L 75 55 / syllable mu (b023): a looped post joined by a bar to a smaller footed post
+10019 / M 3 4 L 50 4 M 3 20 L 50 20 M 10 34 L 26 63 L 42 34 M 26 63 L 26 97 / syllable na (b006): two bars above a forked stem
+1001A / M 24 4 L 48 4 M 36 4 L 36 97 M 3 4 C 20 1 6 14 6 24 C 6 38 30 38 36 27 C 42 38 66 38 66 24 C 66 14 52 1 69 4 / syllable ne (b024): a stem with a short top bar and a wavy arm at each side
+1001B / M 35 97 L 35 54 L 6 3 M 35 54 L 64 3 M 27 3 L 3 38 M 43 3 L 67 38 / syllable ni (b030): a forked stem with a stroke across each arm
+1001C / M 4 3 L 11 63 L 61 63 L 68 3 M 25 3 L 28 63 M 47 3 L 44 63 M 18 97 C 24 82 30 68 36 65 C 42 68 48 82 54 97 M 29 95 L 43 95 M 86 45 C 64 44 74 56 80 62 C 86 70 82 76 70 74 / syllable no (b052): a glove shape: four fingers on a bar, two legs and a small wavy stroke
+1001D / M 3 3 L 3 97 M 53 3 L 53 97 M 17 40 C 17 22 39 22 39 40 M 17 54 C 17 72 39 72 39 54 / syllable nu (b055): two uprights with a split ring between them
+1001E / M 25 3 L 25 97 M 3 33 L 47 33 M 3 58 L 47 58 / syllable pa (b003): an upright with two crossbars
+1001F / M 36 19 L 8 3 C 3 30 3 70 8 97 L 36 81 M 5 36 C 34 32 34 68 5 64 / syllable pe (b072): an upright with a slanting stroke at each end and a half ring in the middle
+10020 / M 4 97 C 8 50 20 3 36 3 C 52 3 64 50 68 97 M 9 28 L 63 28 M 36 28 L 36 97 M 22 96 L 50 96 / syllable pi (b039): a tall arch with a crossbar and a footed stem inside
+10021 / M 3 3 L 3 48 M 3 16 L 55 16 M 3 36 L 42 36 L 42 97 / syllable po (b011): a short upright with two bars, the lower one turning down into a leg
+10022 / M 44 6 C 62 0 74 6 71 20 C 66 38 12 28 10 96 M 38 39 C 36 60 40 78 44 96 M 56 34 C 58 58 68 78 72 96 M 3 96 L 19 96 M 34 96 L 53 96 M 63 96 L 81 96 / syllable pu (b050): a curved back with a hooked neck and three footed legs
+10023 / O 32 18 12 16 M 32 34 L 32 97 M 22 8 C -4 2 -4 34 22 28 M 42 8 C 68 2 68 34 42 28 / syllable qa (b016): a ring on a stem with a round ear at each side
+10024 / O 43 50 40 40 M 23 38 L 35 38 M 51 38 L 63 38 M 23 62 L 35 62 M 51 62 L 63 62 / syllable qe (b078): a ring with four short bars inside
+10025 / M 3 4 L 84 4 M 12 4 C 11 24 20 30 32 27 C 46 22 54 6 76 30 M 55 31 L 55 97 / syllable qi (b021): a top bar with a wave hanging from it and a stem below
+10026 / M 10 3 L 10 28 M 3 28 L 21 28 M 43 3 L 43 28 M 32 28 L 50 28 M 12 42 L 41 42 M 26 42 L 26 97 / syllable qo (b032): two small footed strokes above a t shape
+10028 / M 3 3 L 3 97 L 60 97 M 21 67 C 28 58 42 58 42 69 C 42 74 38 78 34 82 / syllable ra (b060): a tall corner with a small hook inside
+10029 / M 3 3 C 3 26 13 40 31 40 C 49 40 59 26 59 3 M 31 3 L 31 97 / syllable re (b027): a trident with a long stem
+1002A / M 18 4 C 34 0 42 10 40 24 C 38 36 32 39 28 41 C 20 36 16 30 18 23 C 20 17 26 15 32 15 M 3 41 L 57 41 M 14 97 C 18 72 22 50 28 41 C 34 50 38 72 42 97 / syllable ri (b053): a figure with a curled head, level arms and two legs
+1002B / M 25 3 L 25 97 M 3 46 L 47 46 / syllable ro (b002): a plain cross with a long upright
+1002C / M 11 3 C -14 36 28 44 38 23 C 48 44 90 36 65 3 M 38 23 L 38 97 / syllable ru (b026): a stem with two arms curling up like horns
+1002D / M 4 3 C 22 20 33 40 33 58 L 33 97 M 62 3 C 44 20 33 40 33 58 M 14 14 C 16 28 9 38 6 50 M 52 14 C 50 28 57 38 60 50 / syllable sa (b031): a forked stem with a hanging stroke at each arm
+1002E / M 3 3 L 3 97 M 3 36 L 58 36 M 20 3 L 20 24 M 37 3 L 37 24 M 54 3 L 54 24 / syllable se (b009): an upright with a bar and three short strokes above it
+1002F / M 36 3 L 36 97 M 16 24 L 4 97 M 56 24 L 68 97 M 12 45 L 60 45 M 23 78 L 49 78 / syllable si (b041): a central post between two slanting ones, with two crossbars
+10030 / M 3 3 L 3 48 M 3 14 L 22 14 M 3 36 L 22 36 M 29 3 C 34 14 50 16 50 26 C 50 36 30 36 30 54 L 30 97 / syllable so (b012): a small f shape beside a stem with a bent top
+10031 / M 49 40 L 49 4 L 3 4 L 3 96 L 50 96 M 3 28 L 49 28 / syllable su (b058): a tall open box with a shelf near the top
+10032 / M 4 3 C 8 34 8 66 4 97 M 7 16 L 48 16 M 50 3 L 46 31 M 7 84 L 48 84 M 46 69 L 50 97 / syllable ta (b059): a chair-like post with two bars that end in short uprights
+10033 / M 31 3 L 31 97 M 3 28 L 18 28 M 44 28 L 59 28 M 3 47 L 18 47 M 44 47 L 59 47 M 3 66 L 18 66 M 44 66 L 59 66 / syllable te (b004): an upright with three short bars at each side
+10034 / M 4 97 C 8 50 20 3 36 3 C 52 3 64 50 68 97 M 36 34 L 36 86 / syllable ti (b037): a tall arch with a short upright inside
+10035 / M 3 4 L 46 4 M 3 28 L 46 28 M 24 4 L 24 97 / syllable to (b005): a stem with two bars at the top
+10036 / M 60 5 C 42 1 37 10 37 28 L 37 97 M 37 34 C 30 20 3 26 4 52 C 5 72 34 78 37 97 C 40 78 69 72 70 52 C 71 26 44 20 37 34 / syllable tu (b069): a heart-shaped leaf with a midrib and a bent stalk
+10037 / M 3 97 L 3 4 L 57 4 L 57 97 M 3 28 L 57 28 M 30 28 L 30 97 / syllable wa (b054): a gate with a crossbar and a middle post
+10038 / M 5 23 C 12 -4 50 -4 49 24 C 48 48 4 50 4 76 C 4 104 44 102 51 74 / syllable we (b075): a large s turned the other way
+10039 / M 62 3 C 26 28 6 54 4 97 M 46 16 C 46 52 54 80 66 97 M 22 56 L 43 56 M 32 56 L 32 96 M 18 96 L 47 96 / syllable wi (b040): a leaning tent shape with a small footed post inside
+1003A / M 8 20 L 38 20 M 17 20 L 4 97 M 29 20 L 42 97 M 47 3 C 60 2 62 18 50 21 C 64 24 62 42 48 40 / syllable wo (b042): a barred pair of legs with two small bumps at the right
+1003C / O 28 21 11 18 M 3 41 L 55 41 M 28 39 L 28 97 / syllable za (b017): a ring on a cross, like an ankh
+1003D / M 3 3 L 3 74 C 3 90 10 96 24 96 L 55 96 M 3 23 C 32 18 32 62 3 58 M 34 20 L 55 20 M 34 39 L 55 39 M 34 58 L 55 58 / syllable ze (b074): a post with a half ring, a curved foot and three short bars
+1003F / M 36 3 L 36 97 M 4 47 L 36 3 L 68 47 M 15 62 L 57 62 / syllable zo (b020): an upward arrow with a crossbar
+10040 / M 17 4 L 75 4 M 46 4 L 46 97 M 4 17 C 3 40 30 40 29 17 M 63 17 C 62 40 89 40 88 17 / syllable a2 (b025): a t shape with a small cup hanging at each side
+10041 / M 4 3 C 14 18 -4 35 18 35 L 59 35 M 23 9 L 23 23 M 39 9 L 39 23 M 55 9 L 55 23 M 25 35 L 12 97 M 40 35 L 54 97 / syllable a3 (b043): a two-legged tray with a raised side and three short strokes
+10042 / M 23 97 L 23 24 C 23 -3 4 -3 4 9 C 4 24 26 23 44 26 C 58 29 64 36 81 34 C 78 50 74 55 62 54 L 23 51 D 42 38 .8 / syllable au (b085): a pig's head with an ear and an eye on a post
+10043 / M 29 97 L 29 18 M 51 97 L 51 18 M 29 44 C 4 38 6 3 40 3 C 74 3 76 38 51 44 M 29 77 L 51 77 M 29 95 L 51 95 M 3 57 C 26 54 0 78 14 82 C 20 84 26 80 29 77 M 77 57 C 54 54 80 78 66 82 C 60 84 54 80 51 77 / syllable dwe (b071): a mushroom cap on two posts with a wavy arm at each side
+:linearb_legs = M 5 20 L 35 20 M 14 20 L 4 96 L 38 96 L 26 20
+:linearb_bump = M 0 4 C 12 3 12 18 2 20 C 13 22 12 36 0 36
+10044 / <linearb_legs> <linearb_legs 128 0 -1 1> <linearb_bump 46 0> <linearb_bump 82 0 -1 1> / syllable dwo (b090): two closed pairs of legs facing each other with small bumps between
+10045 / M 4 3 L 4 22 L 28 22 C 36 48 58 70 61 97 M 16 3 L 16 22 M 28 3 L 28 22 M 78 3 L 78 22 L 54 22 C 46 48 24 70 21 97 M 66 3 L 66 22 M 54 3 L 54 22 / syllable nwa (b048): two crossed arms, each ending in a three-toothed comb
+10046 / M 40 3 L 40 97 M 25 12 L 55 12 M 13 3 L 21 62 M 67 3 L 59 62 M 3 33 L 30 29 M 77 33 L 50 29 M 11 62 L 69 62 / syllable pu2 (b029): three crosses standing on a bar with a stem below
+10047 / M 58 4 L 58 97 L 3 97 L 3 4 C 28 -2 14 42 31 42 C 48 42 33 -2 58 4 / syllable pte (b062): a tall box whose top dips down in a deep pocket
+10048 / M 34 3 C 28 16 14 16 14 28 C 14 40 34 38 30 54 L 18 97 M 59 3 C 53 16 39 16 39 28 C 39 40 59 38 55 54 L 43 97 M 3 28 L 67 28 / syllable ra2 (b076): two bent stems joined by a crossbar
+10049 / M 6 3 C 16 16 2 20 5 30 C 10 48 52 48 57 30 C 60 20 46 16 56 3 M 31 43 L 31 97 M 20 32 L 31 13 L 42 32 M 3 56 L 18 56 M 44 56 L 59 56 M 3 72 L 18 72 M 44 72 L 59 72 M 3 88 L 18 88 M 44 88 L 59 88 / syllable ra3 (b033): a horned bowl on a stem, a small tent inside and three bars at each side
+1004A / M 37 3 L 37 97 M 20 28 L 54 28 M 17 38 C 26 56 4 48 4 66 C 4 86 26 92 37 97 C 48 92 70 86 70 66 C 70 48 48 56 57 38 / syllable ro2 (b068): an anchor-like stem with a crossbar and two curved sides
+1004B / M 4 4 L 68 4 L 56 96 L 36 73 L 16 96 Z M 21 19 L 21 33 M 36 19 L 36 33 M 51 19 L 51 33 M 28 46 L 28 60 M 44 46 L 44 60 / syllable ta2 (b066): a tapering cloth with a notched foot and five short strokes
+1004C / M 3 3 C 50 -4 52 46 14 48 C 56 48 60 97 3 97 Z / syllable twe (b087): a tall upright with two bows, like a letter b
+1004D / M 4 58 L 44 3 L 84 58 M 17 42 L 28 97 L 44 77 L 60 97 L 71 42 M 34 33 L 54 33 M 31 48 L 57 48 M 31 63 L 57 63 / syllable two (b091): a house shape with a notched foot and three bars inside
+10050 / O 28 33 13 15 M 28 3 L 28 18 M 12 3 L 18 21 M 44 3 L 38 21 M 28 48 L 28 97 M 3 62 L 42 62 L 57 46 M 42 62 L 57 78 / symbol b018: a ring with three rays on a stem, and a bar with a forked end
+10051 / O 28 21 11 18 M 3 41 L 55 41 M 28 39 C 18 50 16 74 13 96 L 43 96 C 40 74 38 50 28 39 / symbol b019: a ring over a bar with a closed skirt below
+10052 / M 3 21 L 24 3 L 46 21 M 55 3 L 55 97 M 55 4 C 76 3 68 28 90 28 / symbol b022: a small peak beside a post with a wavy flag
+10053 / O 24 48 20 18 M 50 3 C 12 20 12 78 50 97 / symbol b034: a tall bow crossed by a ring
+10054 / O 38 37 21 27 M 5 3 C 32 26 56 60 71 97 M 71 3 C 44 26 20 60 5 97 / symbol b047: a ring with two long strokes crossing through it
+10055 / M 11 16 C 16 -2 46 -2 48 16 C 50 -2 80 -2 85 16 M 22 25 L 11 94 M 5 69 L 23 72 M 3 95 L 20 97 M 48 25 L 48 96 M 38 71 L 58 71 M 38 96 L 58 96 M 74 25 L 85 94 M 91 69 L 73 72 M 93 95 L 76 97 / symbol b049: a double arch over three posts, each with a crossbar and a foot
+10056 / M 3 3 L 3 97 M 55 3 L 55 97 M 18 28 L 40 28 M 18 47 L 40 47 M 18 66 L 40 66 / symbol b056: two uprights with three short bars between them
+:linearb_flag = M 3 4 C 22 2 14 28 32 28
+10057 / <linearb_flag> <linearb_flag 31 0> <linearb_flag 62 0> M 3 16 L 3 96 L 65 96 M 34 4 L 34 96 M 65 4 L 65 96 M 3 63 L 65 63 / symbol b063: three posts with wavy flags, joined by two bars
+10058 / M 25 4 L 3 4 L 3 96 L 25 96 M 61 4 L 83 4 L 83 96 L 61 96 M 17 28 L 69 28 L 17 72 L 69 72 L 17 28 / symbol b064: an hourglass shape between two square brackets
+10059 / M 28 20 C 42 8 92 60 80 76 C 66 94 8 36 28 20 Z M 60 17 L 76 3 M 74 31 L 90 16 M 87 44 L 102 30 M 4 70 L 19 56 M 17 83 L 32 69 M 30 97 L 46 83 / symbol b079: a slanting oval with three short strokes at each side
+1005A / M 3 3 C 50 14 44 48 12 48 C 54 48 48 90 3 97 M 49 4 C 74 4 58 16 54 22 C 48 30 56 34 66 32 M 49 42 C 74 42 58 54 54 60 C 48 68 56 72 66 70 / symbol b082: two large bows with two small wavy strokes at the right
+1005B / M 5 3 L 20 17 L 5 32 M 73 3 L 58 17 L 73 32 M 20 17 L 58 17 M 30 17 L 30 57 M 48 17 L 48 57 M 3 57 L 52 57 C 68 57 73 66 73 80 L 73 97 M 27 74 L 46 74 C 55 74 58 80 58 88 L 58 97 / symbol b083: a forked bar on two posts over two bars that bend down
+1005C / M 3 3 L 3 96 L 68 96 L 97 60 M 3 53 L 26 71 L 88 71 M 26 71 L 26 96 / symbol b086: a ship-like hull with a tall post at the left
+1005D / M 23 4 L 65 4 M 44 4 L 44 40 M 16 85 L 16 40 L 72 40 L 72 85 M 44 40 C 44 72 26 90 3 95 M 44 40 C 44 72 62 90 85 95 / symbol b089: a t shape on a box whose sides end in two sweeping legs
+:linearb_ear = M 0 0 C -13 -8 -10 -20 -3 -25 C 10 -20 13 -8 0 0
+:linearb_tuft = M 0 0 C -13 3 -18 -14 -2 -14
+:linearb_head = M 66 46 C 60 62 70 80 80 97 M 66 19 C 90 24 114 46 132 67 C 138 78 124 88 114 80 L 103 71 C 92 77 78 75 69 69 D 82 41 .8 <linearb_ear 38 27> <linearb_ear 62 19>
+:linearb_neck = M 14 97 C 16 58 26 18 66 19
+:linearb_gown = M 28 28 C 18 44 10 70 6 97 M 28 28 C 38 44 46 70 50 97
+:linearb_ram = M 3 4 L 84 4 M 12 4 C 11 24 20 30 32 27 C 46 22 54 6 76 30
+:linearb_goat = M 3 21 L 24 3 L 46 21 M 60 4 C 80 3 74 28 92 28
+:linearb_pig = M 23 60 L 23 24 C 23 -3 4 -3 4 9 C 4 24 26 23 44 26 C 58 29 64 36 81 34 C 78 50 74 55 62 54 L 23 51 D 42 38 .8
+:linearb_cow = M 24 28 C 24 -2 4 -2 4 14 C 4 24 12 28 24 28 L 63 28 M 80 4 L 63 4 L 63 55 M 51 55 L 75 55
+10080 / M 28 3 L 28 28 M 3 28 L 55 28 <linearb_gown> / ideogram man (b100): a standing figure: a stem, a bar for arms and two legs
+10081 / M 36 3 C 18 0 18 20 36 18 M 3 28 L 55 28 <linearb_gown> M 6 96 L 50 96 D 4 43 .55 D 52 43 .55 / ideogram woman (b102): a figure in a long skirt with a half ring head and two dots
+10082 / M 43 97 L 14 97 C 14 60 28 24 64 24 C 80 24 88 36 102 40 C 120 44 118 60 104 62 C 90 64 74 74 54 64 C 58 74 62 84 62 97 M 33 38 C 22 28 8 30 9 36 C 12 48 24 48 30 44 M 30 32 C 14 20 2 10 10 -4 M 17 19 L 23 9 M 47 27 C 62 18 76 6 66 -10 M 59 17 L 53 5 M 45 26 L 41 14 D 64 40 .9 / ideogram deer (b104): a deer's head with branching antlers, an ear and an eye
+10083 / <linearb_neck> M 14 97 L 62 97 <linearb_head> <linearb_tuft 25 45> <linearb_tuft 19 66> <linearb_tuft 15 87> / ideogram equid (b105): a horse's head with two ears, an eye and three tufts of mane
+10084 / <linearb_neck> M 14 97 L 46 97 C 38 82 38 64 44 48 <linearb_head> <linearb_tuft 25 45> / ideogram mare (b105f): a horse's head and neck on two legs joined at the foot
+10085 / <linearb_neck> <linearb_head> <linearb_tuft 28 40> M 2 55 L 42 65 M -2 74 L 38 84 / ideogram stallion (b105m): a horse's head with two slanting bars across the neck
+10086 / <linearb_ram> M 34 97 C 40 60 46 33 55 33 C 64 33 70 60 76 97 / ideogram ewe (b106f): the sheep sign with a tall arch for its stem
+10087 / <linearb_ram> M 55 35 L 55 97 M 35 51 L 75 51 M 35 70 L 75 70 / ideogram ram (b106m): the sheep sign with two crossbars on its stem
+10088 / <linearb_goat> M 38 97 C 44 56 50 22 58 22 C 66 22 72 56 78 97 / ideogram she-goat (b107f): the goat sign, a peak and a wavy flag, over a tall arch
+10089 / <linearb_goat 0 0> M 60 4 L 60 97 M 39 51 L 80 51 M 39 70 L 80 70 / ideogram he-goat (b107m): the goat sign, a peak and a wavy flag, with two crossbars on its stem
+1008A / <linearb_pig> M 4 97 C 8 76 14 60 23 60 C 32 60 38 76 42 97 / ideogram sow (b108f): a pig's head with an eye, over two spread legs
+1008B / <linearb_pig> M 23 60 L 23 97 M 3 70 L 43 70 M 3 86 L 43 86 / ideogram boar (b108m): a pig's head with an eye, on a stem with two crossbars
+1008C / <linearb_cow> M 5 97 C 10 60 16 34 24 28 C 32 34 38 60 43 97 / ideogram cow (b109f): the cattle sign, a loop joined to a footed post, over two spread legs
+1008D / <linearb_cow> M 24 28 L 24 97 M 7 49 L 40 49 M 7 68 L 40 68 / ideogram bull (b109m): the cattle sign, a loop joined to a footed post, with two crossbars
+1008E / M 15 4 L 67 4 M 3 49 L 79 49 M 41 4 L 41 97 M 29 4 C 28 24 12 24 12 49 M 53 4 C 54 24 70 24 70 49 / ideogram wheat (b120): a stem with two bars and a curved stroke at each side
+1008F / M 3 3 C 3 22 8 30 26 30 L 48 30 M 18 4 L 40 4 C 46 4 48 6 48 12 L 48 97 / ideogram barley (b121): a post bending left at the top, with a curved arm below
+10090 / M 12 41 C 2 41 4 30 4 16 C 4 -1 18 -1 18 14 C 18 34 32 34 32 16 C 32 -1 46 -1 46 14 C 46 34 60 34 60 16 C 60 -1 74 -1 74 16 C 74 54 43 44 43 66 L 43 97 / ideogram olive (b122): a wavy crown of three loops on a stem
+10091 / M 24 97 L 24 28 L 47 4 L 70 28 L 70 97 Z M 24 30 L 70 30 M 24 58 L 70 58 M 24 45 C 0 44 3 56 12 61 C 20 66 18 78 4 78 / ideogram spice (b123): a house shape with two crossbars and a wavy stroke at the left
+10092 / M 3 97 L 3 56 C 3 30 25 34 25 14 L 25 3 M 3 47 L 20 47 C 36 47 40 38 40 19 / ideogram cyperus (b125): a bent stem with a second arm curving up at the right
+10093 / O 28 75 24 22 M 4 75 L 52 75 M 32 4 L 6 4 L 6 30 L 28 30 L 28 97 / monogram kapo (b127): a small stepped sign standing on a wheel with four spokes
+10094 / W .82 M 26 -14 L 36 -3 L 26 8 L 16 -3 Z O 26 19 11 11 M 3 36 L 43 36 M 7 36 L 7 55 L 26 55 M 26 30 L 26 97 O 26 78 19 19 M 7 78 L 45 78 / monogram kanako (b128): a lozenge and a ring over a barred stem that ends in a wheel
+10095 / M 3 3 C 12 30 32 18 38 14 C 44 10 50 11 58 11 L 58 97 M 3 24 C 12 50 32 40 38 35 C 44 30 50 32 58 32 M 58 18 C 88 12 86 50 58 49 / ideogram oil (b130): a post with a round bow at the right and two wavy streamers at the left
+10096 / M 3 97 L 3 4 L 66 4 M 3 28 L 66 28 L 66 97 M 34 28 L 34 97 M 14 44 L 24 54 M 14 72 L 24 82 M 45 53 L 55 63 M 45 81 L 55 91 / ideogram wine (b131): a trellis of three posts with four short slanting strokes
+10097 / M 36 97 L 36 -10 C 56 -14 58 12 38 13 M 12 13 L 60 13 M 24 13 C -2 14 -2 42 24 41 C 32 38 32 26 28 13 M 48 13 C 74 14 74 42 48 41 C 40 38 40 26 44 13 M 24 41 C -4 58 10 80 28 95 M 48 41 C 76 58 62 80 44 95 M 18 96 L 54 96 / ideogram b132: a round jar on a foot with two looped handles and a bowed stem
+10098 / M 31 -6 L 31 31 M 20 7 L 42 7 M 20 20 L 42 20 M 15 32 C 17 46 24 54 31 56 C 38 54 45 46 47 32 M 15 57 L 47 57 M 3 45 L 3 67 M 59 45 L 59 67 M 31 69 L 31 97 / monogram arepa (b133): a double cross over a cup on a bar, with short strokes around
+10099 / W .82 M 3 4 L 42 4 L 48 18 L 57 4 C 74 0 78 10 68 18 C 54 28 60 42 70 39 C 78 37 80 32 80 26 M 20 4 L 20 41 M 48 18 L 48 78 M 48 32 C 26 34 26 66 48 70 M 36 78 L 60 78 M 48 78 L 38 97 M 48 78 L 58 97 / monogram meri (b135): a stem with a half ring, a t shape at the left and a wavy stroke at the right
+1009A / M 3 -2 L 3 97 M 44 3 L 44 64 M 3 21 L 44 21 M 3 45 L 44 45 / ideogram bronze (b140): a tall and a shorter upright joined by two bars
+1009B / M 3 4 C 24 2 18 22 35 40 C 50 56 58 76 65 97 M 67 4 C 46 2 52 22 35 40 C 20 56 12 76 5 97 M 21 4 L 49 4 M 30 4 L 30 17 M 41 4 L 41 17 M 14 31 C 2 34 2 52 14 57 M 56 31 C 68 34 68 52 56 57 / ideogram gold (b141): two crossed curved strokes with a comb above and a half ring at each side
+1009C / O 50 63 34 M 33 34 C 18 42 4 28 4 15 C 4 -1 22 0 32 10 C 40 18 40 28 33 34 M 32 52 L 43 52 M 57 52 L 68 52 M 32 74 L 43 74 M 57 74 L 68 74 / ideogram b142: a ring with four short bars inside and a small oval at the upper left
+1009D / W .82 M 41 3 L 41 79 M 20 3 C 24 20 58 20 62 3 M 4 62 L 4 20 L 18 3 M 10 12 L 23 22 L 23 54 M 78 62 L 78 20 L 64 3 M 72 12 L 59 22 L 59 54 M 30 65 C 12 62 12 88 30 85 M 52 65 C 70 62 70 88 52 85 M 22 96 L 60 96 / ideogram wool (b145): a stem with a cup, a forked post and a half ring at each side, over a bar
+1009E / M 4 97 L 4 3 L 12 7 C 14 38 50 38 52 7 L 60 3 L 60 97 M 4 83 L 60 83 M 32 83 L 32 97 M 22 46 C 26 36 42 42 38 51 C 34 60 24 56 24 65 C 25 75 38 74 42 66 / ideogram b146: a cloth with a scooped top, a small s inside and a fringe
+1009F / M 3 20 C 8 -2 34 -4 42 12 C 44 16 46 17 58 17 M 72 3 L 85 17 L 96 17 M 26 14 L 26 96 L 58 96 M 68 14 L 68 97 M 38 66 L 38 76 C 38 81 41 82 53 82 / ideogram b150: a tall open frame with a curved stroke and a hook above and a small corner inside
+100A0 / M 102 97 L 102 72 C 100 24 26 20 5 70 C -4 0 124 -20 130 78 L 130 97 M 97 97 L 137 97 <linearb_ear 104 23 .8 .8 20> <linearb_ear 119 40 .8 .8 50> <linearb_ear 128 58 .8 .8 72> / ideogram horn (b151): a great curved horn on a bar, with three buds along its back
+:linearb_hide = M 5 3 C 28 14 66 14 89 3 C 66 24 72 48 84 62 L 47 95 L 10 62 C 22 48 28 24 5 3 Z
+100A1 / <linearb_hide> M 28 42 L 66 42 M 28 65 L 66 65 M 32 42 L 32 65 M 47 42 L 47 65 M 62 42 L 62 65 M 36 39 L 54 23 / ideogram b152: a hide with a small grid inside
+100A2 / M 37 -14 L 71 17 C 54 34 54 50 71 66 L 37 97 L 3 66 C 20 50 20 34 3 17 Z O 37 19 9 9 M 28 22 C 29 40 32 50 37 58 C 42 50 45 40 46 22 M 37 58 L 37 77 / ideogram b153: a pointed hide with a ring on a tapering stem inside
+100A3 / M 24 -2 C 40 6 66 6 82 -2 M 31 5 L 4 35 M 75 5 L 102 35 M 14 27 C 26 38 24 58 8 61 M 92 27 C 80 38 82 58 98 61 M 24 65 L 36 65 C 44 65 45 68 45 76 L 45 97 M 82 65 L 70 65 C 62 65 61 68 61 76 L 61 97 / ideogram b154: an open hide outline in six parts, with two bent legs below
+100A4 / M 47 4 L 34 4 C 30 4 28 6 28 10 L 28 97 M 20 22 C 4 20 -4 38 28 56 M 36 22 C 52 20 60 38 28 56 M 11 64 L 45 64 M 20 75 C 6 74 4 86 26 97 M 36 75 C 50 74 52 86 30 97 / monogram turo2 (b156): a bent stem with two pairs of curled arms and a crossbar
+100A5 / W .82 M 64 3 C 50 11 44 16 44 25 C 18 40 40 48 20 67 M 44 25 C 70 40 48 48 68 67 M 34 42 L 44 60 L 54 42 M 44 60 L 44 72 M 31 73 L 56 73 M 25 86 C 20 74 4 76 4 87 C 4 98 24 100 36 92 C 50 82 56 80 66 80 C 88 80 86 98 72 98 C 66 98 62 95 62 90 / ideogram b157: a tied bundle with a small stem inside, over a long wave with curled ends
+100A6 / M 88 3 C 68 14 68 22 68 42 M 4 96 C 4 66 20 44 40 44 L 96 44 C 116 44 132 66 132 96 Z M 68 42 C 54 50 52 56 52 75 M 68 42 C 82 50 84 56 84 75 M 68 58 L 68 75 / ideogram b158: a round sack with a tied neck and three strokes hanging inside
+100A7 / M 3 97 L 3 4 L 65 4 L 65 97 M 3 79 L 65 79 / ideogram cloth (b159): a tall cloth with a bar near the foot
+100A8 / B 3 4 84 96 M 66 4 L 66 96 M 17 18 L 35 38 L 53 18 M 35 38 L 35 84 / ideogram b160: a framed cloth with a side band and a forked stem inside
+100A9 / M 3 4 C 14 3 15 6 15 14 L 15 97 M 15 31 C 36 28 36 56 15 53 M 69 3 L 69 97 M 46 3 C 50 24 58 40 69 41 C 80 40 88 24 92 3 M 69 41 C 48 50 34 70 29 97 M 69 41 L 88 37 L 104 30 M 88 37 L 104 47 / ideogram b161: a many-armed stem with a forked arm, beside a post with a half ring
+100AA / O 20 12 10 10 O 62 12 10 10 M 5 96 C 9 60 22 22 34 22 L 48 22 C 60 22 73 60 77 96 Z M 18 43 L 64 43 M 11 61 L 71 61 M 8 79 L 74 79 / ideogram garment (b162): a banded tunic with a ring at each shoulder
+100AB / M 26 0 C 42 9 66 9 82 0 M 43 6 L 54 -12 L 65 6 M 16 8 L 29 22 L 16 36 L 3 22 Z M 92 8 L 105 22 L 92 36 L 79 22 Z M 24 96 C 25 78 35 70 35 56 L 35 42 C 35 20 73 20 73 42 L 73 56 C 73 70 83 78 84 96 Z M 35 43 L 73 43 M 34 61 L 74 61 M 27 78 L 81 78 / ideogram armour (b163): a banded body armour with a helmet above and a lozenge at each shoulder
+100AC / M 3 97 L 3 4 L 65 4 L 65 97 M 3 84 L 65 84 M 34 84 L 34 97 M 18 4 C 18 28 50 28 50 4 M 3 31 C 28 28 28 66 3 63 M 65 31 C 40 28 40 66 65 63 / ideogram b164: a fringed cloth with a half ring on each of three sides
+100AD / M 4 41 L 36 10 M 114 10 L 146 41 M 4 67 L 36 97 M 146 67 L 114 97 M 26 20 C 48 46 102 46 124 20 M 26 88 C 48 62 102 62 124 88 M 19 27 C 32 42 32 66 19 81 M 131 27 C 118 42 118 66 131 81 / ideogram b165: a wide hide with curved sides and a bar across each corner
+100AE / M 4 4 C 40 22 94 22 130 4 C 114 32 114 68 130 97 C 94 79 40 79 4 97 C 20 68 20 32 4 4 Z / ideogram b166: a wide hide with four hollow sides and pointed corners
+100AF / M 80 35 C 60 35 44 34 34 24 C 28 16 20 10 12 13 C 0 18 4 32 12 36 C 28 46 28 58 12 68 C 4 72 0 86 12 90 C 20 93 28 86 34 79 C 44 69 60 68 80 68 C 100 68 116 69 126 79 C 132 86 140 93 148 90 C 160 86 156 72 148 68 C 132 58 132 46 148 36 C 156 32 160 18 148 13 C 140 10 132 16 126 24 C 116 34 100 35 80 35 Z / ideogram b167: an ingot like a stretched hide, with four rounded corners
+100B0 / M 4 96 L 4 56 L 24 56 L 122 34 L 145 34 L 145 96 Z M 24 56 L 24 96 M 124 34 L 124 96 / ideogram b168: a long sloping block, higher at the right, with a post near each end
+:linearb_post = O 20 3 15 15 M 14 17 C 15 32 6 34 6 44 L 6 96 L 36 96 L 36 44 C 36 34 26 32 27 17
+100B1 / <linearb_post> <linearb_post 134 0> M 25 17 L 149 17 / ideogram b169: a bed: two posts with round heads joined by a high bar
+100B2 / W .82 M 27 3 L 27 24 C 27 36 4 40 4 62 C 4 80 18 90 36 90 C 54 90 68 80 68 64 C 68 46 44 40 40 52 C 36 62 54 56 50 66 C 46 80 22 80 22 60 C 22 44 43 40 43 24 L 43 3 / ideogram b170: a coiled tube with an open double end at the top
+100B3 / M 3 4 L 55 4 M 3 96 L 55 96 M 29 4 L 29 96 M 12 27 L 46 27 M 12 69 L 46 69 / ideogram b171: a post with four bars, the outer two longer
+100B4 / O 72 63 34 M 41 45 C 18 50 -2 34 7 5 C 34 8 46 22 41 45 / ideogram b172: a ring with a leaf at the upper left
+100B5 / M 58 4 C -14 4 -14 96 58 96 M 30 11 L 30 89 / ideogram month (b173): a half moon with an upright across it
+:linearb_shoot = M 3 21 L 34 21 L 58 51 L 58 86 M 3 38 L 26 38 L 43 59 L 43 96 M 18 3 L 18 58
+100B6 / <linearb_shoot> <linearb_shoot 146 0 -1 1> M 34 96 L 112 96 M 63 17 C 68 4 84 10 80 21 C 76 29 64 25 65 34 C 66 43 80 42 84 33 / ideogram b174: two pairs of bent shoots with crossbars on one base and a small s between
+100B7 / M 56 76 L 56 49 L 14 7 M 56 49 L 98 7 M 4 26 L 23 46 M 31 0 L 50 19 M 108 26 L 89 46 M 81 0 L 62 19 M 13.5 36 L 40.5 9.5 M 98.5 36 L 71.5 9.5 M 56 76 L 76 96 L 36 96 Z / ideogram tree (b176): a tree with two barred branches on a stem with a small triangular foot
+100B8 / M 3 26 L 97 26 M 50 24 L 31 3 M 50 24 L 69 3 M 14 26 L 14 97 M 38 26 L 38 97 M 62 26 L 62 97 M 86 26 L 86 97 / ideogram b177: a bar on four legs with a v on top
+100B9 / M 66 36 L 66 3 M 50 19 L 66 3 L 82 19 M 25 97 L 25 36 L 108 36 L 108 97 M 4 97 L 4 80 C 4 73 7 71 13 71 L 120 71 C 126 71 129 73 129 80 L 129 97 / ideogram b178: a frame with an upward arrow on top and a lower bar with bent ends
+100BA / M 28 3 L 4 27 L 4 96 L 102 96 L 102 27 L 78 3 M 42 14 L 22 34 L 22 96 M 64 14 L 84 34 L 84 96 M 4 44 L 102 44 M 4 68 L 102 68 / ideogram b179: a fence of two double posts leaning inwards, joined by two bars
+100BB / M 3 96 L 3 4 L 10 4 C 22 4 20 22 46 23 C 22 34 26 64 50 67 C 38 74 40 88 51 96 Z / ideogram b180: a tall flat shape with a scalloped right side
+100BC / M 14 3 C 24 14 34 25 50 32 L 50 86 C 50 93 47 96 41 96 L 13 96 C 7 96 4 93 4 86 L 4 57 C 26 44 42 28 58 3 / ideogram b181: a sack with a crossed, open neck
+100BD / M 18 4 L 40 4 C 54 4 60 18 66 18 C 72 18 78 4 92 4 L 112 4 M 22 77 C -12 74 -2 26 66 18 C 134 26 144 74 108 77 B 22 44 108 96 / ideogram b182: a box held by a large loop that is tied in a bow above
+100BE / M 13 3 L 33 22 L 53 3 M 33 22 L 33 52 M 4 34 L 62 34 C 62 62 54 80 40 96 M 4 34 C 4 62 12 80 26 96 M 9 96 L 57 96 / ideogram b183: a deep bowl on a foot with a forked stem standing in it
+100BF / D 3 5 .5 D 3 20 .5 D 3 35 .5 D 3 50 .5 D 3 65 .5 D 3 80 .5 D 3 95 .5 M 18 3 C 42 10 74 18 74 24 C 74 30 42 38 18 45 M 18 68 C 36 56 56 54 76 53 C 64 62 56 78 49 97 M 76 53 C 90 62 98 78 104 97 M 27 52 L 48 72 M 98 78 C 84 58 96 40 120 43 C 126 66 116 76 98 78 / ideogram b184: a column of dots, a long loop, and a leafed two-legged shape
+100C0 / B 13 4 34 34 M 13 19 L 34 19 B 102 4 122 34 M 34 19 L 122 19 M 34 34 L 102 34 M 24 34 L 24 74 M 102 34 L 102 74 M 122 34 L 122 74 B 4 74 42 96 M 23 74 L 23 96 B 83 74 140 96 M 102 74 L 102 96 M 122 74 L 122 96 / ideogram b185: a frame of double bars on two divided box feet
+100C1 / B 3 4 84 96 O 43 28 9 11 M 17 34 C 30 44 56 44 70 34 M 22 39 L 22 53 M 65 39 L 65 53 M 43 48 C 34 55 28 68 24 82 M 43 48 C 52 55 58 68 62 82 M 43 68 L 43 81 / ideogram b189: a frame with the sign ri, a ring, a bar and two legs, inside
+100C2 / M 8 97 C 12 50 22 3 40 3 C 58 3 68 50 72 97 M 7 28 L 32 28 M 48 28 L 73 28 M 6 47 L 32 47 M 48 47 L 74 47 M 3 66 L 29 66 M 51 66 L 77 66 / ideogram b190: a tall arch with three short bars across each side
+100C3 / M 4 61 L 78 61 C 78 34 66 4 50 4 L 32 4 C 16 4 4 34 4 61 Z M 47 61 C 47 86 54 96 70 96 L 70 61 / ideogram helmet (b191): a round helmet with a cheek piece below
+100C4 / M 27 97 L 27 44 L 124 44 L 124 97 M 27 79 L 124 79 M 27 63 C -4 66 -4 42 27 44 M 124 63 C 155 66 155 42 124 44 / ideogram footstool (b220): a stool with two bars and a round handle at each side
+100C5 / M 10 19 L 60 19 C 60 42 64 50 82 50 L 137 50 L 137 96 L 27 96 L 27 19 M 27 61 C -4 58 -4 85 27 82 M 137 61 C 168 58 168 85 137 82 M 53 66 C 53 80 72 80 72 67 C 72 80 91 80 91 67 C 91 80 110 80 110 66 / ideogram bathtub (b225): a bathtub with a high back, a handle at each end and waves inside
+100C6 / M 3 9 L 163 60 C 190 48 212 54 210 80 C 180 92 164 86 163 60 / ideogram spear (b230): a long slanting spear with a leaf-shaped head
+100C7 / M 3 45 L 92 45 M 12 30 L 27 45 L 12 60 M 32 30 L 47 45 L 32 60 / ideogram arrow (b231): a level arrow shaft with a double feather
+100C8 / M 3 45 L 119 45 M 68 4 L 116 4 C 116 20 98 30 98 46 C 98 58 106 66 112 74 C 106 84 100 90 92 97 C 84 90 78 84 72 74 C 78 66 86 58 86 46 C 86 30 68 20 68 4 Z / ideogram b232: a double axe: a long level handle through a waisted blade
+100C9 / M 26 3 C 12 4 4 50 4 73 L 48 73 C 48 50 40 4 26 3 Z M 26 3 L 26 96 M 11 96 L 41 96 / ideogram sword (b233): a sword blade pointing up, with a midrib and a barred grip
+100CA / M 3 3 L 3 97 M 3 19 C 32 34 32 64 3 80 / ideogram b234: an upright with a flat bow at the right
+100CB / M 26 97 C 12 96 4 50 4 27 L 48 27 C 48 50 40 96 26 97 Z M 26 97 L 26 4 M 11 4 L 41 4 / ideogram b236: a dagger pointing down, with a midrib and a barred grip
+:linearb_wave = M 14 0 C 2 5 13 19 0 21
+:linearb_team = M 88 44 L 97 60 L 107 43 L 118 58 L 128 42 L 138 56 L 147 40 M 97 60 L 97 86 M 118 58 L 118 80 M 138 56 L 138 76 M 180 8 C 201 14 201 42 180 49 C 201 56 201 86 180 93 <linearb_wave 163 16> <linearb_wave 202 16> <linearb_wave 161 66> <linearb_wave 200 66>
+:linearb_car = M 35 28 L 28 28 C -4 28 -4 76 28 76 L 35 76 M 4 52 L 35 52 M 35 28 L 106 28 L 180 49 M 35 28 L 35 80 M 82 28 L 82 80
+100CC / W .85 <linearb_car> M 82 80 L 180 49 <linearb_team> M 43 80 L 79 80 M 61 62 L 61 98 O 61 80 18 18 / ideogram wheeled chariot (b240): a chariot with a four-spoked wheel, a long pole, a yoke and reins
+100CD / W .85 <linearb_car> M 35 80 L 82 80 L 180 49 <linearb_team> M 35 48 L 48 48 C 51 48 53 50 53 54 L 53 80 / ideogram chariot (b241): a chariot body without wheels, with a long pole, a yoke and reins
+100CE / M 3 96 L 92 96 C 120 68 168 50 228 36 M 19 96 L 19 33 L 79 33 L 79 96 M 19 54 L 30 54 C 34 54 36 56 36 60 L 36 96 / ideogram chariot frame (b242): a chariot frame: a box with a small door and a long rising pole
+100CF / O 43 50 40 40 M 43 25 L 43 75 M 18 50 L 68 50 M 33 11 C 33 30 53 30 53 11 M 33 89 C 33 70 53 70 53 89 M 4 40 C 23 40 23 60 4 60 M 82 40 C 63 40 63 60 82 60 / ideogram wheel (b243): a wheel with four spokes that end in half rings at the rim
+100D0 / W .85 M 20 4 L 86 4 M 53 4 L 53 97 M 23 4 L 23 16 C 23 28 5 32 5 46 L 5 60 M 38 4 L 38 20 C 38 30 21 36 21 48 L 21 62 M 83 4 L 83 16 C 83 28 101 32 101 46 L 101 60 M 68 4 L 68 20 C 68 30 85 36 85 48 L 85 62 M 53 66 L 23 45 M 53 48 L 34 34 M 53 66 L 83 45 M 53 48 L 72 34 / ideogram b245: a stem with two pairs of branches under a comb of bent hanging strokes
+100D1 / B 4 33 103 68 / ideogram b246: a long low box
+100D2 / M 4 3 L 4 96 L 62 96 L 62 3 M 4 5 L 12 8 C 14 42 52 42 54 8 L 62 5 M 18 58 L 18 49 L 48 49 L 48 58 M 33 49 L 33 86 M 23 67 L 43 67 / monogram dipte (b247): a cloth with a scooped top and a small barred stem inside
+100D3 / W .85 O 25 16 17 17 M 3 41 L 25 60 L 47 41 M 25 60 L 25 97 M 3 58 L 17 41 M 47 58 L 33 41 / ideogram b248: a ring over a forked stem with a stroke across each arm
+100D4 / M 4 40 C 4 72 28 96 64 96 C 100 96 124 72 124 40 M 16 73 L 112 73 / ideogram b249: a wide deep bowl with a bar across it
+100D5 / D 5 7 .5 D 8 22 .5 D 12 37 .5 D 17 52 .5 D 24 67 .5 D 34 81 .5 D 48 90 .5 D 65 95 .5 D 82 97 .5 D 101 97 .5 M 26 18 L 74 18 L 89 4 M 74 18 L 74 53 L 41 53 M 74 30 L 90 30 C 106 30 106 50 90 50 L 74 50 M 82 82 L 82 62 C 82 46 100 46 100 62 L 100 82 / ideogram b251: a curved row of dots beside a bent frame with a half ring and a small arch
+100D6 / D 5 96 .5 D 9 79 .5 D 16 62 .5 D 24 47 .5 D 37 34 .5 D 55 25 .5 D 71 19 .5 D 86 13 .5 D 101 5 .5 M 59 79 C 32 64 34 34 82 34 C 126 34 126 66 102 75 M 79 45 L 79 96 M 63 96 L 94 96 D 62 59 .5 D 95 59 .5 / ideogram b252: a curved row of dots over a cap on a footed stem with two dots
+100D7 / M 82 34 C 74 24 66 17 50 17 C 28 17 17 32 17 51 C 17 70 28 85 50 85 C 66 85 74 78 82 70 C 90 64 98 72 95 80 C 86 92 72 98 50 98 C 20 98 3 78 3 51 C 3 24 20 4 50 4 C 72 4 86 14 93 28 C 97 38 88 42 82 34 Z / ideogram b253: a thick open ring with rounded ends, open at the right
+100D8 / M 3 45 L 153 45 M 120 21 C 134 25 144 34 153 45 C 144 56 134 65 120 69 / ideogram dart (b254): a long level dart with a curved point
+100D9 / M 7 12 L 91 12 L 91 85 M 12 25 L 4 53 L 4 82 L 75 82 L 75 28 L 30 28 L 23 67 L 75 67 / ideogram b255: a square spiral of nested frames
+100DA / M 4 3 C 14 26 26 64 40 81 L 84 90 M 41 38 C 34 46 38 49 46 51 L 158 85 M 97 96 L 190 96 / ideogram b256: a long bent post, a slanting hooked pole and a level bar
+100DB / M 75 4 L 4 4 L 4 96 L 102 96 L 102 26 M 70 1 L 109 1 L 109 25 L 4 25 M 22 25 L 22 96 M 85 25 L 85 96 / ideogram b257: a chest with a lid, a side box and two inner posts
+100DC / M 25 0 C 40 14 72 14 87 0 M 25 0 C 42 8 40 34 21 35 M 87 0 C 70 8 72 34 91 35 M 4 35 L 21 35 M 4 22 L 4 54 M 108 35 L 91 35 M 108 22 L 108 54 M 21 35 C 28 60 22 82 6 98 C 32 80 80 80 106 98 C 90 82 84 60 91 35 M 42 72 L 42 51 L 70 51 L 70 72 M 56 51 L 56 72 M 48 47 L 66 29 / ideogram b258: a hide with a barred knob at each side and a small comb inside
+100DD / M 4 16 L 4 54 C 4 84 24 97 52 97 C 80 97 100 84 100 54 L 100 16 M 52 16 L 52 97 M 52 53 L 17 82 M 52 53 L 87 82 / ideogram b259: a deep bowl with a tall post in the middle and two slanting struts
+100DE / M 21 42 L 127 42 C 126 62 102 78 74 78 C 46 78 22 62 21 42 M 22 42 C -4 40 -2 66 29 61 M 126 42 C 152 40 150 66 119 61 / vessel b155: a shallow bowl with a round handle at each side
+100DF / M 27 42 L 27 15 L 8 15 L 8 54 M 109 42 L 109 15 L 130 15 L 130 54 M 20 42 L 118 42 C 126 42 135 52 135 58 C 135 66 126 68 118 68 L 90 68 C 84 68 82 70 82 82 M 20 42 C 12 42 3 52 3 58 C 3 66 12 68 20 68 L 48 68 C 54 68 56 70 56 82 M 47 82 L 91 82 / vessel b200: a flat pan on a small foot with a square handle at each side
+100E0 / O 10 -3 7 9 O 100 -3 7 9 M 10 6 L 10 18 C 10 44 30 58 55 58 C 80 58 100 44 100 18 L 100 6 M 10 12 L 100 12 O 25 59 7 8 O 85 59 7 8 M 25 67 L 25 97 M 85 67 L 85 97 O 55 67 7 9 M 55 76 L 55 97 / vessel b201: a round tripod cauldron with two ring handles and three looped legs
+:linearb_jar = M 23 4 L 23 20 C 23 27 4 26 4 48 C 4 72 18 88 26 94 C 30 97 50 97 54 94 C 62 88 76 72 76 48 C 76 26 57 27 57 20 L 57 4
+100E1 / <linearb_jar> M 16 4 L 64 4 / vessel b202: a rounded jar with a wide neck and no handles
+100E2 / M 34 4 C 40 16 38 24 29 27 C 12 34 18 78 42 94 C 47 97 63 97 68 94 C 92 78 98 34 81 27 C 72 24 70 16 76 4 M 28 4 L 82 4 M 29 27 C 10 34 0 22 5 13 C 12 2 26 10 18 30 M 81 27 C 100 34 110 22 105 13 C 98 2 84 10 92 30 / vessel b203: a rounded jar with a wide neck and a ring handle at each shoulder
+:linearb_ewer = M 32 4 L 32 25 C 6 32 10 52 18 62 C 26 72 27 84 28 96 L 48 96 C 49 84 50 72 58 62 C 66 52 70 32 46 25 L 46 4
+:linearb_lug = M 56 4 L 18 4 C -2 4 0 14 20 30
+100E3 / <linearb_ewer 7 0> <linearb_lug 7 0> M 20 34 L 3 44 / vessel b204: a slim jug with a neck, a high handle and a short spout at the left
+100E4 / <linearb_ewer> <linearb_lug> / vessel b205: a slim jug with a narrow neck and one high handle
+100E5 / <linearb_ewer 6 0> <linearb_lug 6 0> M 20 32 C 0 32 0 52 18 51 M 63 29 C 86 28 86 50 71 50 / vessel b206: a slim jug with a high handle and a smaller ring at each side
+100E6 / O 41 50 37 23 M 22 4 L 60 4 C 84 4 82 14 60 31 M 60 4 L 22 4 C -2 4 0 14 22 31 M 30 4 L 35 28 M 52 4 L 47 28 M 15 67 L 10 78 L 10 97 M 67 67 L 72 78 L 72 97 M 34 73 L 41 97 L 48 73 / vessel b207: a round jar on three legs with a handle at each side of its neck
+100E7 / M 3 49 C 10 58 14 59 22 59 L 70 59 C 78 59 82 58 89 49 M 19 59 C 22 68 22 76 17 84 C 30 82 34 86 40 96 L 53 96 C 58 86 62 82 76 84 C 70 76 70 68 74 59 / vessel b208: a low bowl with turned-up rims on a narrow foot
+100E8 / <linearb_ewer -1 0> M 26 4 L 18 4 C -2 4 0 14 20 30 M 26 4 L 50 4 L 58 4 C 78 4 76 14 56 30 / vessel b209: a slim jar with a narrow neck and two high handles
+100E9 / M 31 4 L 31 18 C 31 28 12 24 12 46 C 12 74 18 86 24 92 C 28 97 54 97 58 92 C 64 86 72 74 72 46 C 72 24 51 28 51 18 L 51 4 M 41 4 L 20 4 C 0 4 0 14 18 29 M 41 4 L 62 4 C 82 4 82 14 65 29 M 71 53 C 90 52 102 46 102 30 L 90 30 C 86 30 88 42 78 44 / vessel b210: a jar with two high handles and a spout at the right
+100EA / M 31 4 L 127 4 M 40 4 L 46 20 C 22 26 24 72 48 92 C 54 97 104 97 110 92 C 134 72 136 26 112 20 L 118 4 M 43 16 L 18 16 C -2 16 0 42 30 41 M 115 16 L 140 16 C 160 16 158 42 128 41 M 63 29 L 63 66 M 63 37 L 95 37 M 63 61 L 85 61 L 85 96 / vessel b211: a round jar with two handles and the sign po, a barred post with a leg, inside
+100EB / M 16 25 L 86 25 M 20 25 L 20 40 C 24 60 42 74 42 96 M 82 25 L 82 40 C 78 60 60 74 60 96 M 28 96 L 74 96 M 21 45 C -4 42 -2 72 32 65 M 81 45 C 106 42 104 72 70 65 / vessel b212: a tall cup on a foot with a round handle at each side
+100EC / M 4 53 L 116 53 C 104 78 86 90 60 90 C 34 90 16 78 4 53 Z / vessel b213: a wide shallow bowl without handles
+100ED / M 38 4 L 98 4 M 38 4 L 38 18 C 10 26 24 46 34 60 C 44 74 48 84 51 96 L 85 96 C 88 84 92 74 102 60 C 112 46 126 26 98 18 L 98 4 M 38 14 C 30 17 24 17 16 17 C 0 17 0 -2 16 -2 C 28 -2 34 -1 38 4 M 98 14 C 106 17 112 17 120 17 C 136 17 136 -2 120 -2 C 108 -2 102 -1 98 4 / vessel b214: a wide jar that narrows to its foot, with an oval handle at each side
+100EE / M 24 28 L 85 28 M 24 34 L 48 60 L 48 78 L 40 90 L 40 96 L 69 96 L 69 90 L 61 78 L 61 60 L 85 34 M 24 34 C 10 46 0 36 4 28 C 8 20 22 18 24 34 M 85 34 C 99 46 109 36 105 28 C 101 20 87 18 85 34 / vessel b215: a stemmed goblet with a ring handle at each side
+100EF / M 3 4 L 60 4 M 8 4 C 11 12 11 20 11 36 L 32 58 L 52 36 C 52 20 52 12 55 4 M 32 58 L 32 77 M 32 77 L 16 92 L 16 96 L 48 96 L 48 92 Z / vessel b216: a stemmed goblet without handles, on a pointed foot
+100F0 / M 12 4 L 54 4 M 22 4 L 22 36 C 22 50 4 50 4 72 C 4 86 12 94 18 96 M 44 4 L 44 36 C 44 50 62 50 62 72 C 62 86 54 94 48 96 M 22 30 L 44 30 M 8 96 L 58 96 / vessel b217: a flask with a round body and a long banded neck
+100F1 / M 32 4 L 130 4 M 40 4 C 52 32 57 62 57 96 L 105 96 C 105 62 112 32 122 4 M 4 13 L 4 25 C 4 31 7 32 12 32 L 48 32 M 4 71 L 4 58 C 4 52 7 51 12 51 L 53 51 M 14 32 L 14 51 M 32 32 L 32 51 / vessel b218: a tall bucket with a barred handle at the left
+100F2 / B 4 58 88 96 O 12 38 8 20 O 80 38 8 20 / vessel b219: a low box with two tall loops standing on it
+100F3 / M 3 68 C 20 72 24 62 16 54 C 4 44 2 28 18 28 C 34 28 36 40 31 46 C 28 54 32 57 40 57 L 159 57 M 40 57 C 46 68 44 78 34 86 C 38 92 42 92 50 92 L 74 92 C 80 92 82 94 84 97 L 100 97 C 102 94 104 92 110 92 L 134 92 C 142 92 146 92 150 86 C 140 78 138 68 144 57 / vessel b221: a wide flat pan with a curled handle at the left
+100F4 / M 3 3 L 90 3 M 4 3 L 4 38 C 4 64 22 84 32 93 C 36 97 57 97 61 93 C 71 84 89 64 89 38 L 89 3 / vessel b222: a deep pointed bowl without handles
+100F5 / W .85 O 53 -7 9 9 M 42 18 L 60 0 L 85 0 L 97 -12 M 64 0 C 70 14 58 18 58 30 C 58 38 64 44 73 50 C 82 44 88 38 88 30 C 88 18 76 14 82 0 M 73 50 L 63 62 M 73 50 L 83 62 M 37 50 L 108 50 L 90 70 M 37 50 L 56 70 B 24 70 120 96 M 24 77 L 4 77 M 24 89 L 4 89 M 4 69 L 4 97 M 120 77 L 141 77 M 120 89 L 141 89 M 141 69 L 141 97 M 114 -10 L 129 -10 L 129 16 L 149 16 L 149 30 L 114 30 Z / vessel b226: a small jug standing on a barred chest, with a thick corner shape beside it
+100F6 / M 62 -10 C 50 8 34 22 27 40 C 23 60 14 80 4 97 M 80 -10 C 68 10 52 22 47 40 C 44 62 36 80 26 97 L 108 97 L 108 82 C 108 74 128 78 128 64 M 56 19 L 102 19 C 126 21 142 38 146 52 C 148 60 144 65 138 67 M 24 62 L 41 62 D 84 45 1 / vessel b227: a head-shaped cup with long swept-back horns, a round eye and a blunt muzzle
+100F7 / M 3 56 L 101 56 M 39 56 C 48 72 56 80 70 80 C 84 80 92 72 99 56 / vessel b228: a shallow pan with a long level handle at the left
+100F8 / M 4 21 C 6 -4 31 -4 31 22 L 31 73 L 89 73 C 86 90 78 97 60 97 C 42 97 31 90 31 73 / vessel b229: a ladle: a round bowl with a tall hooked handle
+100F9 / M 7 12 C 26 34 40 66 46 96 L 58 96 C 64 66 74 40 88 24 C 96 10 110 14 104 26 C 100 34 92 38 81 39 M 20 25 L 87 25 M 104 18 C 112 6 124 10 125 19 M 17 45 C -2 44 0 68 22 66 M 83 54 C 86 42 100 46 99 56 C 98 66 90 66 80 66 / vessel b250: a tall pointed cup with curled handles and a looped spout
+100FA / O 24 31 20 20 M 38 46 C 34 60 24 66 13 75 M 76 57 L 54 57 C 38 57 38 69 46 77 C 51 83 54 83 60 83 L 69 83 D 108 19 .5 D 98 33 .5 D 92 49 .5 D 88 66 .5 D 84 81 .5 D 80 96 .5 / vessel b305: a ring with a tail, a small open bowl and a curved row of dots

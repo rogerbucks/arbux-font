@@ -1,0 +1,21 @@
+# Mayan numbers
+1D2E0 / O 62 70 58 28 M 8 60 C 35 84 89 84 116 60 M 32 47 L 32 73 M 62 42 L 62 78 M 92 47 L 92 73 / zero: a shell
+1D2E1 / Q 13 88 10 / one dot
+1D2E2 / Q 13 88 10 Q 61 88 10 / two dots
+1D2E3 / Q 13 88 10 Q 53 88 10 Q 93 88 10 / three dots
+1D2E4 / Q 13 88 10 Q 43 88 10 Q 73 88 10 Q 103 88 10 / four dots
+1D2E5 / F 4 97 4 84 116 84 116 97 / one bar
+1D2E6 / F 4 97 4 84 116 84 116 97 Q 60 64 10 / one dot over one bar
+1D2E7 / F 4 97 4 84 116 84 116 97 Q 36 64 10 Q 84 64 10 / two dots over one bar
+1D2E8 / F 4 97 4 84 116 84 116 97 Q 20 64 10 Q 60 64 10 Q 100 64 10 / three dots over one bar
+1D2E9 / F 4 97 4 84 116 84 116 97 Q 15 64 10 Q 45 64 10 Q 75 64 10 Q 105 64 10 / four dots over one bar
+1D2EA / F 4 97 4 84 116 84 116 97 F 4 73 4 60 116 60 116 73 / two bars
+1D2EB / F 4 97 4 84 116 84 116 97 F 4 73 4 60 116 60 116 73 Q 60 40 10 / one dot over two bars
+1D2EC / F 4 97 4 84 116 84 116 97 F 4 73 4 60 116 60 116 73 Q 36 40 10 Q 84 40 10 / two dots over two bars
+1D2ED / F 4 97 4 84 116 84 116 97 F 4 73 4 60 116 60 116 73 Q 20 40 10 Q 60 40 10 Q 100 40 10 / three dots over two bars
+1D2EE / F 4 97 4 84 116 84 116 97 F 4 73 4 60 116 60 116 73 Q 15 40 10 Q 45 40 10 Q 75 40 10 Q 105 40 10 / four dots over two bars
+1D2EF / F 4 97 4 84 116 84 116 97 F 4 73 4 60 116 60 116 73 F 4 49 4 36 116 36 116 49 / three bars
+1D2F0 / F 4 97 4 84 116 84 116 97 F 4 73 4 60 116 60 116 73 F 4 49 4 36 116 36 116 49 Q 60 16 10 / one dot over three bars
+1D2F1 / F 4 97 4 84 116 84 116 97 F 4 73 4 60 116 60 116 73 F 4 49 4 36 116 36 116 49 Q 36 16 10 Q 84 16 10 / two dots over three bars
+1D2F2 / F 4 97 4 84 116 84 116 97 F 4 73 4 60 116 60 116 73 F 4 49 4 36 116 36 116 49 Q 20 16 10 Q 60 16 10 Q 100 16 10 / three dots over three bars
+1D2F3 / F 4 97 4 84 116 84 116 97 F 4 73 4 60 116 60 116 73 F 4 49 4 36 116 36 116 49 Q 15 16 10 Q 45 16 10 Q 75 16 10 Q 105 16 10 / four dots over three bars

@@ -1,0 +1,222 @@
+LINEARB: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+Linear B signs are line drawings scratched into clay: syllables, and pictures of people, animals and goods.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+10000 | 𐀀 | 62 | 100 | syllable a (b008): a crossbar between two short posts on a long central stem
+U+10001 | 𐀁 | 71 | 101 | syllable e (b038): a tall arch with two crossbars
+U+10002 | 𐀂 | 64 | 101 | syllable i (b028): a stem with two slanting arms standing on a crossbar
+U+10003 | 𐀃 | 64 | 100 | syllable o (b061): a tall box with a scooped corner and a small hook above it
+U+10004 | 𐀄 | 48 | 100 | syllable u (b010): a post bending over at the top, with a crossbar and a slanting stroke
+U+10005 | 𐀅 | 40 | 100 | syllable da (b001): an upright with a bar to the right
+U+10006 | 𐀆 | 73 | 103 | syllable de (b045): a zigzag crown over a bar with two crossing legs
+U+10007 | 𐀇 | 62 | 100 | syllable di (b007): a top bar with three short uprights below and one more under the middle
+U+10008 | 𐀈 | 49 | 101 | syllable do (b014): a stem with a bent top and a small wavy stroke beside it
+U+10009 | 𐀉 | 68 | 102 | syllable du (b051): a bar with two short horns above and three wavy legs below
+U+1000A | 𐀊 | 56 | 100 | syllable ja (b057): a tall box with two crossbars
+U+1000B | 𐀋 | 74 | 103 | syllable je (b046): a tall cross with a short stroke at each side
+U+1000D | 𐀍 | 62 | 100 | syllable jo (b036): a top bar whose left end drops into a long wavy tail
+U+1000E | 𐀎 | 106 | 100 | syllable ju (b065): a hooked post joined to a comb of three legs, the middle one taller
+U+1000F | 𐀏 | 100 | 86 | syllable ka (b077): a wheel with four spokes
+U+10010 | 𐀐 | 73 | 104 | syllable ke (b044): a zigzag crown over a bar with two spread legs and a short stroke
+U+10011 | 𐀑 | 74 | 101 | syllable ki (b067): a tall cup on a foot with a round handle at the upper left
+U+10012 | 𐀒 | 62 | 102 | syllable ko (b070): a mushroom cap around a long narrow loop
+U+10013 | 𐀓 | 68 | 103 | syllable ku (b081): a bow with a long wavy stroke across it, ending in a hook and a short stroke
+U+10014 | 𐀔 | 68 | 101 | syllable ma (b080): a cat-like face: a y stem with long sides and two curled ends
+U+10015 | 𐀕 | 88 | 100 | syllable me (b013): a stem with a barred arch at the left and a long curling arm at the right
+U+10016 | 𐀖 | 63 | 101 | syllable mi (b073): a narrow v with a hooked left arm and a wavy right arm
+U+10017 | 𐀗 | 63 | 100 | syllable mo (b015): a bent stem crossed by a round claw, with an arm to the right
+U+10018 | 𐀘 | 80 | 101 | syllable mu (b023): a looped post joined by a bar to a smaller footed post
+U+10019 | 𐀙 | 52 | 100 | syllable na (b006): two bars above a forked stem
+U+1001A | 𐀚 | 72 | 101 | syllable ne (b024): a stem with a short top bar and a wavy arm at each side
+U+1001B | 𐀛 | 67 | 101 | syllable ni (b030): a forked stem with a stroke across each arm
+U+1001C | 𐀜 | 89 | 100 | syllable no (b052): a glove shape: four fingers on a bar, two legs and a small wavy stroke
+U+1001D | 𐀝 | 56 | 100 | syllable nu (b055): two uprights with a split ring between them
+U+1001E | 𐀞 | 47 | 100 | syllable pa (b003): an upright with two crossbars
+U+1001F | 𐀟 | 37 | 102 | syllable pe (b072): an upright with a slanting stroke at each end and a half ring in the middle
+U+10020 | 𐀠 | 71 | 101 | syllable pi (b039): a tall arch with a crossbar and a footed stem inside
+U+10021 | 𐀡 | 56 | 100 | syllable po (b011): a short upright with two bars, the lower one turning down into a leg
+U+10022 | 𐀢 | 82 | 100 | syllable pu (b050): a curved back with a hooked neck and three footed legs
+U+10023 | 𐀣 | 63 | 101 | syllable qa (b016): a ring on a stem with a round ear at each side
+U+10024 | 𐀤 | 100 | 86 | syllable qe (b078): a ring with four short bars inside
+U+10025 | 𐀥 | 84 | 99 | syllable qi (b021): a top bar with a wave hanging from it and a stem below
+U+10026 | 𐀦 | 54 | 100 | syllable qo (b032): two small footed strokes above a t shape
+U+10028 | 𐀨 | 60 | 100 | syllable ra (b060): a tall corner with a small hook inside
+U+10029 | 𐀩 | 62 | 100 | syllable re (b027): a trident with a long stem
+U+1002A | 𐀪 | 56 | 101 | syllable ri (b053): a figure with a curled head, level arms and two legs
+U+1002B | 𐀫 | 47 | 100 | syllable ro (b002): a plain cross with a long upright
+U+1002C | 𐀬 | 75 | 101 | syllable ru (b026): a stem with two arms curling up like horns
+U+1002D | 𐀭 | 65 | 101 | syllable sa (b031): a forked stem with a hanging stroke at each arm
+U+1002E | 𐀮 | 58 | 100 | syllable se (b009): an upright with a bar and three short strokes above it
+U+1002F | 𐀯 | 71 | 101 | syllable si (b041): a central post between two slanting ones, with two crossbars
+U+10030 | 𐀰 | 53 | 101 | syllable so (b012): a small f shape beside a stem with a bent top
+U+10031 | 𐀱 | 51 | 100 | syllable su (b058): a tall open box with a shelf near the top
+U+10032 | 𐀲 | 53 | 102 | syllable ta (b059): a chair-like post with two bars that end in short uprights
+U+10033 | 𐀳 | 62 | 100 | syllable te (b004): an upright with three short bars at each side
+U+10034 | 𐀴 | 71 | 101 | syllable ti (b037): a tall arch with a short upright inside
+U+10035 | 𐀵 | 47 | 100 | syllable to (b005): a stem with two bars at the top
+U+10036 | 𐀶 | 74 | 100 | syllable tu (b069): a heart-shaped leaf with a midrib and a bent stalk
+U+10037 | 𐀷 | 59 | 100 | syllable wa (b054): a gate with a crossbar and a middle post
+U+10038 | 𐀸 | 54 | 102 | syllable we (b075): a large s turned the other way
+U+10039 | 𐀹 | 67 | 102 | syllable wi (b040): a leaning tent shape with a small footed post inside
+U+1003A | 𐀺 | 58 | 101 | syllable wo (b042): a barred pair of legs with two small bumps at the right
+U+1003C | 𐀼 | 56 | 101 | syllable za (b017): a ring on a cross, like an ankh
+U+1003D | 𐀽 | 55 | 100 | syllable ze (b074): a post with a half ring, a curved foot and three short bars
+U+1003F | 𐀿 | 71 | 101 | syllable zo (b020): an upward arrow with a crossbar
+U+10040 | 𐁀 | 91 | 100 | syllable a2 (b025): a t shape with a small cup hanging at each side
+U+10041 | 𐁁 | 58 | 102 | syllable a3 (b043): a two-legged tray with a raised side and three short strokes
+U+10042 | 𐁂 | 82 | 101 | syllable au (b085): a pig's head with an ear and an eye on a post
+U+10043 | 𐁃 | 77 | 101 | syllable dwe (b071): a mushroom cap on two posts with a wavy arm at each side
+U+10044 | 𐁄 | 108 | 101 | syllable dwo (b090): two closed pairs of legs facing each other with small bumps between
+U+10045 | 𐁅 | 80 | 100 | syllable nwa (b048): two crossed arms, each ending in a three-toothed comb
+U+10046 | 𐁆 | 80 | 100 | syllable pu2 (b029): three crosses standing on a bar with a stem below
+U+10047 | 𐁇 | 62 | 100 | syllable pte (b062): a tall box whose top dips down in a deep pocket
+U+10048 | 𐁈 | 66 | 102 | syllable ra2 (b076): two bent stems joined by a crossbar
+U+10049 | 𐁉 | 63 | 101 | syllable ra3 (b033): a horned bowl on a stem, a small tent inside and three bars at each side
+U+1004A | 𐁊 | 74 | 101 | syllable ro2 (b068): an anchor-like stem with a crossbar and two curved sides
+U+1004B | 𐁋 | 72 | 100 | syllable ta2 (b066): a tapering cloth with a notched foot and five short strokes
+U+1004C | 𐁌 | 44 | 100 | syllable twe (b087): a tall upright with two bows, like a letter b
+U+1004D | 𐁍 | 87 | 101 | syllable two (b091): a house shape with a notched foot and three bars inside
+U+10050 | 𐁐 | 59 | 100 | symbol b018: a ring with three rays on a stem, and a bar with a forked end
+U+10051 | 𐁑 | 56 | 101 | symbol b019: a ring over a bar with a closed skirt below
+U+10052 | 𐁒 | 92 | 100 | symbol b022: a small peak beside a post with a wavy flag
+U+10053 | 𐁓 | 51 | 103 | symbol b034: a tall bow crossed by a ring
+U+10054 | 𐁔 | 73 | 103 | symbol b047: a ring with two long strokes crossing through it
+U+10055 | 𐁕 | 95 | 101 | symbol b049: a double arch over three posts, each with a crossbar and a foot
+U+10056 | 𐁖 | 60 | 100 | symbol b056: two uprights with three short bars between them
+U+10057 | 𐁗 | 93 | 100 | symbol b063: three posts with wavy flags, joined by two bars
+U+10058 | 𐁘 | 88 | 100 | symbol b064: an hourglass shape between two square brackets
+U+10059 | 𐁙 | 103 | 102 | symbol b079: a slanting oval with three short strokes at each side
+U+1005A | 𐁚 | 66 | 102 | symbol b082: two large bows with two small wavy strokes at the right
+U+1005B | 𐁛 | 76 | 101 | symbol b083: a forked bar on two posts over two bars that bend down
+U+1005C | 𐁜 | 101 | 100 | symbol b086: a ship-like hull with a tall post at the left
+U+1005D | 𐁝 | 87 | 101 | symbol b089: a t shape on a box whose sides end in two sweeping legs
+U+10080 | 𐂀 | 57 | 99 | ideogram man (b100): a standing figure: a stem, a bar for arms and two legs
+U+10081 | 𐂁 | 56 | 101 | ideogram woman (b102): a figure in a long skirt with a half ring head and two dots
+U+10082 | 𐂂 | 104 | 116 | ideogram deer (b104): a deer's head with branching antlers, an ear and an eye
+U+10083 | 𐂃 | 137 | 102 | ideogram equid (b105): a horse's head with two ears, an eye and three tufts of mane
+U+10084 | 𐂄 | 125 | 102 | ideogram mare (b105f): a horse's head and neck on two legs joined at the foot
+U+10085 | 𐂅 | 140 | 102 | ideogram stallion (b105m): a horse's head with two slanting bars across the neck
+U+10086 | 𐂆 | 84 | 99 | ideogram ewe (b106f): the sheep sign with a tall arch for its stem
+U+10087 | 𐂇 | 84 | 99 | ideogram ram (b106m): the sheep sign with two crossbars on its stem
+U+10088 | 𐂈 | 92 | 100 | ideogram she-goat (b107f): the goat sign, a peak and a wavy flag, over a tall arch
+U+10089 | 𐂉 | 92 | 100 | ideogram he-goat (b107m): the goat sign, a peak and a wavy flag, with two crossbars on its stem
+U+1008A | 𐂊 | 82 | 101 | ideogram sow (b108f): a pig's head with an eye, over two spread legs
+U+1008B | 𐂋 | 82 | 101 | ideogram boar (b108m): a pig's head with an eye, on a stem with two crossbars
+U+1008C | 𐂌 | 80 | 101 | ideogram cow (b109f): the cattle sign, a loop joined to a footed post, over two spread legs
+U+1008D | 𐂍 | 80 | 101 | ideogram bull (b109m): the cattle sign, a loop joined to a footed post, with two crossbars
+U+1008E | 𐂎 | 81 | 100 | ideogram wheat (b120): a stem with two bars and a curved stroke at each side
+U+1008F | 𐂏 | 54 | 100 | ideogram barley (b121): a post bending left at the top, with a curved arm below
+U+10090 | 𐂐 | 76 | 102 | ideogram olive (b122): a wavy crown of three loops on a stem
+U+10091 | 𐂑 | 74 | 101 | ideogram spice (b123): a house shape with two crossbars and a wavy stroke at the left
+U+10092 | 𐂒 | 45 | 100 | ideogram cyperus (b125): a bent stem with a second arm curving up at the right
+U+10093 | 𐂓 | 54 | 102 | monogram kapo (b127): a small stepped sign standing on a wheel with four spokes
+U+10094 | 𐂔 | 36 | 130 | monogram kanako (b128): a lozenge and a ring over a barred stem that ends in a wheel
+U+10095 | 𐂕 | 84 | 100 | ideogram oil (b130): a post with a round bow at the right and two wavy streamers at the left
+U+10096 | 𐂖 | 69 | 100 | ideogram wine (b131): a trellis of three posts with four short slanting strokes
+U+10097 | 𐂗 | 62 | 117 | ideogram b132: a round jar on a foot with two looped handles and a bowed stem
+U+10098 | 𐂘 | 57 | 108 | monogram arepa (b133): a double cross over a cup on a bar, with short strokes around
+U+10099 | 𐂙 | 84 | 101 | monogram meri (b135): a stem with a half ring, a t shape at the left and a wavy stroke at the right
+U+1009A | 𐂚 | 46 | 105 | ideogram bronze (b140): a tall and a shorter upright joined by two bars
+U+1009B | 𐂛 | 69 | 100 | ideogram gold (b141): two crossed curved strokes with a comb above and a half ring at each side
+U+1009C | 𐂜 | 88 | 101 | ideogram b142: a ring with four short bars inside and a small oval at the upper left
+U+1009D | 𐂝 | 80 | 101 | ideogram wool (b145): a stem with a cup, a forked post and a half ring at each side, over a bar
+U+1009E | 𐂞 | 66 | 100 | ideogram b146: a cloth with a scooped top, a small s inside and a fringe
+U+1009F | 𐂟 | 95 | 101 | ideogram b150: a tall open frame with a curved stroke and a hook above and a small corner inside
+U+100A0 | 𐂠 | 149 | 98 | ideogram horn (b151): a great curved horn on a bar, with three buds along its back
+U+100A1 | 𐂡 | 92 | 102 | ideogram b152: a hide with a small grid inside
+U+100A2 | 𐂢 | 62 | 122 | ideogram b153: a pointed hide with a ring on a tapering stem inside
+U+100A3 | 𐂣 | 99 | 105 | ideogram b154: an open hide outline in six parts, with two bent legs below
+U+100A4 | 𐂤 | 56 | 100 | monogram turo2 (b156): a bent stem with two pairs of curled arms and a crossbar
+U+100A5 | 𐂥 | 83 | 103 | ideogram b157: a tied bundle with a small stem inside, over a long wave with curled ends
+U+100A6 | 𐂦 | 131 | 103 | ideogram b158: a round sack with a tied neck and three strokes hanging inside
+U+100A7 | 𐂧 | 69 | 100 | ideogram cloth (b159): a tall cloth with a bar near the foot
+U+100A8 | 𐂨 | 88 | 100 | ideogram b160: a framed cloth with a side band and a forked stem inside
+U+100A9 | 𐂩 | 107 | 100 | ideogram b161: a many-armed stem with a forked arm, beside a post with a half ring
+U+100AA | 𐂪 | 81 | 102 | ideogram garment (b162): a banded tunic with a ring at each shoulder
+U+100AB | 𐂫 | 93 | 115 | ideogram armour (b163): a banded body armour with a helmet above and a lozenge at each shoulder
+U+100AC | 𐂬 | 69 | 100 | ideogram b164: a fringed cloth with a half ring on each of three sides
+U+100AD | 𐂭 | 159 | 94 | ideogram b165: a wide hide with curved sides and a bar across each corner
+U+100AE | 𐂮 | 136 | 101 | ideogram b166: a wide hide with four hollow sides and pointed corners
+U+100AF | 𐂯 | 184 | 87 | ideogram b167: an ingot like a stretched hide, with four rounded corners
+U+100B0 | 𐂰 | 211 | 70 | ideogram b168: a long sloping block, higher at the right, with a post near each end
+U+100B1 | 𐂱 | 142 | 122 | ideogram b169: a bed: two posts with round heads joined by a high bar
+U+100B2 | 𐂲 | 75 | 94 | ideogram b170: a coiled tube with an open double end at the top
+U+100B3 | 𐂳 | 56 | 100 | ideogram b171: a post with four bars, the outer two longer
+U+100B4 | 𐂴 | 110 | 99 | ideogram b172: a ring with a leaf at the upper left
+U+100B5 | 𐂵 | 59 | 101 | ideogram month (b173): a half moon with an upright across it
+U+100B6 | 𐂶 | 146 | 100 | ideogram b174: two pairs of bent shoots with crossbars on one base and a small s between
+U+100B7 | 𐂷 | 108 | 103 | ideogram tree (b176): a tree with two barred branches on a stem with a small triangular foot
+U+100B8 | 𐂸 | 96 | 101 | ideogram b177: a bar on four legs with a v on top
+U+100B9 | 𐂹 | 129 | 103 | ideogram b178: a frame with an upward arrow on top and a lower bar with bent ends
+U+100BA | 𐂺 | 103 | 102 | ideogram b179: a fence of two double posts leaning inwards, joined by two bars
+U+100BB | 𐂻 | 54 | 100 | ideogram b180: a tall flat shape with a scalloped right side
+U+100BC | 𐂼 | 60 | 102 | ideogram b181: a sack with a crossed, open neck
+U+100BD | 𐂽 | 130 | 100 | ideogram b182: a box held by a large loop that is tied in a bow above
+U+100BE | 𐂾 | 65 | 102 | ideogram b183: a deep bowl on a foot with a forked stem standing in it
+U+100BF | 𐂿 | 123 | 101 | ideogram b184: a column of dots, a long loop, and a leafed two-legged shape
+U+100C0 | 𐃀 | 141 | 100 | ideogram b185: a frame of double bars on two divided box feet
+U+100C1 | 𐃁 | 88 | 100 | ideogram b189: a frame with the sign ri, a ring, a bar and two legs, inside
+U+100C2 | 𐃂 | 78 | 101 | ideogram b190: a tall arch with three short bars across each side
+U+100C3 | 𐃃 | 80 | 100 | ideogram helmet (b191): a round helmet with a cheek piece below
+U+100C4 | 𐃄 | 251 | 60 | ideogram footstool (b220): a stool with two bars and a round handle at each side
+U+100C5 | 𐃅 | 192 | 85 | ideogram bathtub (b225): a bathtub with a high back, a handle at each end and waves inside
+U+100C6 | 𐃆 | 260 | 82 | ideogram spear (b230): a long slanting spear with a leaf-shaped head
+U+100C7 | 𐃇 | 255 | 36 | ideogram arrow (b231): a level arrow shaft with a double feather
+U+100C8 | 𐃈 | 115 | 103 | ideogram b232: a double axe: a long level handle through a waisted blade
+U+100C9 | 𐃉 | 51 | 100 | ideogram sword (b233): a sword blade pointing up, with a midrib and a barred grip
+U+100CA | 𐃊 | 28 | 100 | ideogram b234: an upright with a flat bow at the right
+U+100CB | 𐃋 | 51 | 100 | ideogram b236: a dagger pointing down, with a midrib and a barred grip
+U+100CC | 𐃌 | 224 | 97 | ideogram wheeled chariot (b240): a chariot with a four-spoked wheel, a long pole, a yoke and reins
+U+100CD | 𐃍 | 233 | 94 | ideogram chariot (b241): a chariot body without wheels, with a long pole, a yoke and reins
+U+100CE | 𐃎 | 323 | 71 | ideogram chariot frame (b242): a chariot frame: a box with a small door and a long rising pole
+U+100CF | 𐃏 | 100 | 86 | ideogram wheel (b243): a wheel with four spokes that end in half rings at the rim
+U+100D0 | 𐃐 | 105 | 100 | ideogram b245: a stem with two pairs of branches under a comb of bent hanging strokes
+U+100D1 | 𐃑 | 246 | 43 | ideogram b246: a long low box
+U+100D2 | 𐃒 | 66 | 100 | monogram dipte (b247): a cloth with a scooped top and a small barred stem inside
+U+100D3 | 𐃓 | 49 | 104 | ideogram b248: a ring over a forked stem with a stroke across each arm
+U+100D4 | 𐃔 | 211 | 60 | ideogram b249: a wide deep bowl with a bar across it
+U+100D5 | 𐃕 | 106 | 100 | ideogram b251: a curved row of dots beside a bent frame with a half ring and a small arch
+U+100D6 | 𐃖 | 118 | 101 | ideogram b252: a curved row of dots over a cap on a footed stem with two dots
+U+100D7 | 𐃗 | 95 | 103 | ideogram b253: a thick open ring with rounded ends, open at the right
+U+100D8 | 𐃘 | 282 | 55 | ideogram dart (b254): a long level dart with a curved point
+U+100D9 | 𐃙 | 120 | 78 | ideogram b255: a square spiral of nested frames
+U+100DA | 𐃚 | 192 | 100 | ideogram b256: a long bent post, a slanting hooked pole and a level bar
+U+100DB | 𐃛 | 109 | 103 | ideogram b257: a chest with a lid, a side box and two inner posts
+U+100DC | 𐃜 | 105 | 105 | ideogram b258: a hide with a barred knob at each side and a small comb inside
+U+100DD | 𐃝 | 121 | 86 | ideogram b259: a deep bowl with a tall post in the middle and two slanting struts
+U+100DE | 𐃞 | 336 | 44 | vessel b155: a shallow bowl with a round handle at each side
+U+100DF | 𐃟 | 183 | 75 | vessel b200: a flat pan on a small foot with a square handle at each side
+U+100E0 | 𐃠 | 95 | 116 | vessel b201: a round tripod cauldron with two ring handles and three looped legs
+U+100E1 | 𐃡 | 80 | 100 | vessel b202: a rounded jar with a wide neck and no handles
+U+100E2 | 𐃢 | 106 | 100 | vessel b203: a rounded jar with a wide neck and a ring handle at each shoulder
+U+100E3 | 𐃣 | 74 | 100 | vessel b204: a slim jug with a neck, a high handle and a short spout at the left
+U+100E4 | 𐃤 | 68 | 100 | vessel b205: a slim jug with a narrow neck and one high handle
+U+100E5 | 𐃥 | 85 | 100 | vessel b206: a slim jug with a high handle and a smaller ring at each side
+U+100E6 | 𐃦 | 84 | 100 | vessel b207: a round jar on three legs with a handle at each side of its neck
+U+100E7 | 𐃧 | 176 | 53 | vessel b208: a low bowl with turned-up rims on a narrow foot
+U+100E8 | 𐃨 | 75 | 100 | vessel b209: a slim jar with a narrow neck and two high handles
+U+100E9 | 𐃩 | 105 | 100 | vessel b210: a jar with two high handles and a spout at the right
+U+100EA | 𐃪 | 158 | 100 | vessel b211: a round jar with two handles and the sign po, a barred post with a leg, inside
+U+100EB | 𐃫 | 130 | 79 | vessel b212: a tall cup on a foot with a round handle at each side
+U+100EC | 𐃬 | 269 | 44 | vessel b213: a wide shallow bowl without handles
+U+100ED | 𐃭 | 129 | 106 | vessel b214: a wide jar that narrows to its foot, with an oval handle at each side
+U+100EE | 𐃮 | 134 | 81 | vessel b215: a stemmed goblet with a ring handle at each side
+U+100EF | 𐃯 | 62 | 100 | vessel b216: a stemmed goblet without handles, on a pointed foot
+U+100F0 | 𐃰 | 66 | 100 | vessel b217: a flask with a round body and a long banded neck
+U+100F1 | 𐃱 | 133 | 100 | vessel b218: a tall bucket with a barred handle at the left
+U+100F2 | 𐃲 | 111 | 82 | vessel b219: a low box with two tall loops standing on it
+U+100F3 | 𐃳 | 213 | 75 | vessel b221: a wide flat pan with a curled handle at the left
+U+100F4 | 𐃴 | 93 | 100 | vessel b222: a deep pointed bowl without handles
+U+100F5 | 𐃵 | 130 | 117 | vessel b226: a small jug standing on a barred chest, with a thick corner shape beside it
+U+100F6 | 𐃶 | 126 | 120 | vessel b227: a head-shaped cup with long swept-back horns, a round eye and a blunt muzzle
+U+100F7 | 𐃷 | 322 | 32 | vessel b228: a shallow pan with a long level handle at the left
+U+100F8 | 𐃸 | 89 | 102 | vessel b229: a ladle: a round bowl with a tall hooked handle
+U+100F9 | 𐃹 | 139 | 92 | vessel b250: a tall pointed cup with curled handles and a looped spout
+U+100FA | 𐃺 | 121 | 93 | vessel b305: a ring with a tail, a small open bowl and a curved row of dots

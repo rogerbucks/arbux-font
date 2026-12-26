@@ -1,0 +1,110 @@
+CYPROMINOAN: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+Cypro-Minoan signs are simple line drawings pressed into clay.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+12F90 | 𒾐 | 47 | 99 | cm001: an upright line between two level lines, like an I
+U+12F91 | 𒾑 | 48 | 99 | cm002: an I shape with a short upright line at each side
+U+12F92 | 𒾒 | 40 | 99 | cm004: an upright line with a short bar out to the right
+U+12F93 | 𒾓 | 47 | 99 | cm005: a plain cross with a tall upright line
+U+12F94 | 𒾔 | 47 | 99 | cm006: an upright line crossed by two level bars
+U+12F95 | 𒾕 | 47 | 99 | cm007: an upright line crossed by three level bars
+U+12F96 | 𒾖 | 47 | 99 | cm008: a tall T with a second bar below the first
+U+12F97 | 𒾗 | 54 | 99 | cm009: a curved line that turns into a level line, with another line below
+U+12F98 | 𒾘 | 47 | 100 | cm010: a post with a drooping branch at the top, a bar and a foot line
+U+12F99 | 𒾙 | 33 | 102 | cm011: one upright zigzag line of three strokes
+U+12F9A | 𒾚 | 35 | 100 | cm012: an upright line with a flag down to the left, like a 1
+U+12F9B | 𒾛 | 66 | 103 | cm012b: a long slanting line with a branch down to the right
+U+12F9C | 𒾜 | 67 | 101 | cm013: a branching slanting line that hangs from a level bar
+U+12F9D | 𒾝 | 56 | 100 | cm015: a tall empty diamond
+U+12F9E | 𒾞 | 76 | 102 | cm017: an angle pointing right at two short spreading lines
+U+12F9F | 𒾟 | 95 | 99 | cm019: a rising zigzag with a foot at the start and a bar at the end
+U+12FA0 | 𒾠 | 71 | 100 | cm021: a tall round arch
+U+12FA1 | 𒾡 | 71 | 100 | cm023: a tall arch over one upright line
+U+12FA2 | 𒾢 | 71 | 100 | cm024: a tall arch over two short upright lines, one below the other
+U+12FA3 | 𒾣 | 71 | 100 | cm025: a tall arch with a cross inside whose bar reaches both sides
+U+12FA4 | 𒾤 | 68 | 100 | cm026: an arch split by a post that stands on a short line
+U+12FA5 | 𒾥 | 68 | 100 | cm027: an arch split by a post and a bar, standing on a short line
+U+12FA6 | 𒾦 | 56 | 99 | cm028: a low arch over a long upright line, like an umbrella
+U+12FA7 | 𒾧 | 58 | 99 | cm029: an arch with a short upright line on its top
+U+12FA8 | 𒾨 | 58 | 99 | cm030: an open arch with a short upright line in the gap and one inside
+U+12FA9 | 𒾩 | 83 | 100 | cm033: two pointed roofs, the small one inside the large
+U+12FAA | 𒾪 | 51 | 102 | cm034: a long slanting line with a short upright line at each side
+U+12FAB | 𒾫 | 71 | 102 | cm035: an upright zigzag between four short upright lines
+U+12FAC | 𒾬 | 62 | 101 | cm036: a long upright line among four short ones, with two spreading lines below
+U+12FAD | 𒾭 | 64 | 99 | cm037: a box open at the top with a middle post and a gap in each side
+U+12FAE | 𒾮 | 85 | 100 | cm038: a slim arch between four upright lines
+U+12FAF | 𒾯 | 86 | 102 | cm039: two angles back to back with a short upright line at each side
+U+12FB0 | 𒾰 | 97 | 99 | cm040: a broken ring with four rays, like a sun
+U+12FB1 | 𒾱 | 76 | 100 | cm041: an arch on two feet with a post inside and a bent branch on top
+U+12FB2 | 𒾲 | 76 | 99 | cm044: a post with a comb of two teeth at its right
+U+12FB3 | 𒾳 | 77 | 103 | cm046: a bent line beside a small gate with a short line above it
+U+12FB4 | 𒾴 | 83 | 101 | cm047: a table with three legs and a slanting line up at the left
+U+12FB5 | 𒾵 | 59 | 103 | cm049: two pairs of slanting lines, one above the other, closing downwards
+U+12FB6 | 𒾶 | 95 | 100 | cm050: a slim arch between two slanting lines
+U+12FB7 | 𒾷 | 94 | 101 | cm051: two long slanting lines over a small arch
+U+12FB8 | 𒾸 | 74 | 101 | cm052: two slanting lines over two short upright lines
+U+12FB9 | 𒾹 | 73 | 101 | cm053: a W over two short upright lines
+U+12FBA | 𒾺 | 88 | 101 | cm054: three long lines, the last one bent over, above two short ones
+U+12FBB | 𒾻 | 74 | 99 | cm055: four short upright lines in steps over a small arch
+U+12FBC | 𒾼 | 84 | 101 | cm056: an upright line between two slanting lines
+U+12FBD | 𒾽 | 67 | 99 | cm058: a stem that carries a wide open box
+U+12FBE | 𒾾 | 67 | 99 | cm059: an open vessel with two curving sides and a flat foot
+U+12FBF | 𒾿 | 79 | 101 | cm060: an open bowl above a level line
+U+12FC0 | 𒿀 | 81 | 99 | cm061: an open bowl with a short upright line above it
+U+12FC1 | 𒿁 | 81 | 99 | cm062: an open bowl on a long foot line with an upright line inside
+U+12FC2 | 𒿂 | 95 | 99 | cm063: an open bowl on a foot line, one rim bent over, an upright line inside
+U+12FC3 | 𒿃 | 81 | 99 | cm064: an open bowl with two short upright lines above it
+U+12FC4 | 𒿄 | 106 | 101 | cm066: a bowl with a pointed peak inside and one rim bent over
+U+12FC5 | 𒿅 | 86 | 99 | cm067: a low bowl with two short lines above it and a level line below
+U+12FC6 | 𒿆 | 67 | 99 | cm068: a ladder with two rungs
+U+12FC7 | 𒿇 | 67 | 99 | cm069: a tall box split by one level bar
+U+12FC8 | 𒿈 | 90 | 99 | cm070: a tall box split by a bar, with a line falling from its corner
+U+12FC9 | 𒿉 | 106 | 99 | cm071: a tall split box between two short upright lines
+U+12FCA | 𒿊 | 67 | 99 | cm072: a tall box split by two level bars
+U+12FCB | 𒿋 | 94 | 99 | cm073: a wide box parted into six small boxes
+U+12FCC | 𒿌 | 71 | 100 | cm074: a beehive shape with a flat foot and two level bars
+U+12FCD | 𒿍 | 85 | 99 | cm075: a closed bucket, wide at the top
+U+12FCE | 𒿎 | 85 | 99 | cm075b: a closed bucket with a cross inside
+U+12FCF | 𒿏 | 100 | 99 | cm076: two square boxes that touch at one corner
+U+12FD0 | 𒿐 | 87 | 101 | cm078: a table with a wide top and two spreading legs
+U+12FD1 | 𒿑 | 82 | 99 | cm079: a slim arch and an upright line under one long bar
+U+12FD2 | 𒿒 | 74 | 99 | cm080: a slim arch beside an upright line
+U+12FD3 | 𒿓 | 97 | 99 | cm081: two slim arches side by side
+U+12FD4 | 𒿔 | 68 | 103 | cm082: a slanting line with a branch up to the left, like a Y
+U+12FD5 | 𒿕 | 68 | 103 | cm083: a Y shape with a short upright line between its arms
+U+12FD6 | 𒿖 | 68 | 103 | cm084: a Y shape with two short upright lines between its arms
+U+12FD7 | 𒿗 | 68 | 99 | cm085: a flat box on two legs with a short upright line below
+U+12FD8 | 𒿘 | 89 | 101 | cm086: a slanting line beside a stalk with three twigs and a foot
+U+12FD9 | 𒿙 | 85 | 101 | cm087: a Y shape with a foot to the left and one arm bent over
+U+12FDA | 𒿚 | 93 | 101 | cm088: a Y shape with a foot and a bent arm that ends in a bar
+U+12FDB | 𒿛 | 69 | 99 | cm089: a wide corner with a small closed arch inside it
+U+12FDC | 𒿜 | 69 | 99 | cm090: a wide corner with a small arch over a dot inside it
+U+12FDD | 𒿝 | 89 | 101 | cm091: two tall stalks bent outwards at the top, on a level line
+U+12FDE | 𒿞 | 91 | 101 | cm092: two tall stalks on a level line, with one bar left and two right
+U+12FDF | 𒿟 | 67 | 100 | cm094: a curling stalk between two slanting lines
+U+12FE0 | 𒿠 | 68 | 99 | cm095: a square sign board on a post
+U+12FE1 | 𒿡 | 69 | 101 | cm096: a bar with two end stops above a T with the same end stops
+U+12FE2 | 𒿢 | 67 | 99 | cm097: a square gate with a level bar halfway
+U+12FE3 | 𒿣 | 80 | 101 | cm098: two pairs of short slanting lines over a post on a foot line
+U+12FE4 | 𒿤 | 70 | 100 | cm099: a stem that carries an open box with an arch inside
+U+12FE5 | 𒿥 | 96 | 100 | cm100: a stem with an open box and an arch inside, the rims bent out
+U+12FE6 | 𒿦 | 71 | 99 | cm101: a stem that carries an open box with a short line inside
+U+12FE7 | 𒿧 | 97 | 102 | cm102: a body with four limbs, a middle leg and a short line above
+U+12FE8 | 𒿨 | 97 | 102 | cm103: two angles back to back with a short upright line above and below
+U+12FE9 | 𒿩 | 97 | 102 | cm104: a body with four limbs and a short upright line above
+U+12FEA | 𒿪 | 50 | 101 | cm105: a slim arch crossed by a bar, between two short arcs
+U+12FEB | 𒿫 | 97 | 102 | cm107: a body with four limbs and a small roof above
+U+12FEC | 𒿬 | 97 | 102 | cm108: a body with four limbs and two small roofs above
+U+12FED | 𒿭 | 105 | 102 | cm109: two angles back to back with two short upright lines between their feet
+U+12FEE | 𒿮 | 97 | 102 | cm110: a body with four limbs, a small roof above and a line below
+U+12FEF | 𒿯 | 97 | 102 | cm112: a body with four limbs and three twigs along one arm
+U+12FF0 | 𒿰 | 71 | 100 | cm114: a pointed shield parted by an upright line and two bars
+U+12FF1 | 𒿱 | 38 | 103 | cm301: an upright zigzag line with a short upright line beside it
+U+12FF2 | 𒿲 | 25 | 103 | cm302: one steep upright zigzag line

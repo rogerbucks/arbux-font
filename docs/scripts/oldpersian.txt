@@ -1,0 +1,61 @@
+OLDPERSIAN: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+Old Persian signs are groups of wedges cut into stone: upright, lying and hooked. Each wedge has a solid head and a thin tail.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+103A0 | 𐎠 | 90 | 99 | sign a: a long lying wedge over three upright ones
+U+103A1 | 𐎡 | 86 | 99 | sign i: two lying wedges in a row over two upright ones
+U+103A2 | 𐎢 | 102 | 101 | sign u: a hook, then a lying wedge over two upright ones
+U+103A3 | 𐎣 | 77 | 97 | sign ka: an upright wedge and two lying ones at the right
+U+103A4 | 𐎤 | 79 | 100 | sign ku: a hook and an upright wedge
+U+103A5 | 𐎥 | 143 | 100 | sign ga: a hook, two upright wedges and a lying one
+U+103A6 | 𐎦 | 109 | 100 | sign gu: a hook, then two short lying wedges over two longer ones
+U+103A7 | 𐎧 | 134 | 100 | sign xa: two hooks and two upright wedges
+U+103A8 | 𐎨 | 89 | 99 | sign ca: a lying wedge over two upright ones, and a short lying one at the right
+U+103A9 | 𐎩 | 106 | 100 | sign ja: a lying wedge, an upright one and a hook
+U+103AA | 𐎪 | 109 | 100 | sign ji: a lying wedge, a hook, and three lying wedges at the right
+U+103AB | 𐎫 | 103 | 97 | sign ta: two lying wedges, then a tall, a shorter and a tall upright wedge
+U+103AC | 𐎬 | 115 | 97 | sign tu: three upright wedges and a lying one
+U+103AD | 𐎭 | 61 | 99 | sign da: a lying wedge over two upright ones
+U+103AE | 𐎮 | 92 | 97 | sign di: three short lying wedges, then two upright ones
+U+103AF | 𐎯 | 121 | 100 | sign du: a hook, three lying wedges and an upright one
+U+103B0 | 𐎰 | 94 | 100 | sign tha: an upright wedge, a hook and an upright wedge
+U+103B1 | 𐎱 | 94 | 100 | sign pa: three lying wedges, one below the other, over two short upright ones
+U+103B2 | 𐎲 | 79 | 97 | sign ba: two lying wedges and an upright one
+U+103B3 | 𐎳 | 101 | 100 | sign fa: an upright wedge and two hooks
+U+103B4 | 𐎴 | 87 | 100 | sign na: two lying wedges and a hook
+U+103B5 | 𐎵 | 110 | 100 | sign nu: two hooks and two lying wedges
+U+103B6 | 𐎶 | 107 | 97 | sign ma: a short lying wedge, then a tall, a shorter and a tall upright wedge
+U+103B7 | 𐎷 | 99 | 100 | sign mi: an upright wedge, a hook and two lying wedges
+U+103B8 | 𐎸 | 106 | 100 | sign mu: two lying wedges, a short one between them, a hook and a lying wedge
+U+103B9 | 𐎹 | 96 | 100 | sign ya: an upright wedge, a hook and a lying wedge
+U+103BA | 𐎺 | 126 | 97 | sign va: a lying wedge, an upright one, and three lying wedges with the middle one further right
+U+103BB | 𐎻 | 89 | 102 | sign vi: an upright wedge that crosses a lying one, over two short upright wedges
+U+103BC | 𐎼 | 83 | 97 | sign ra: three lying wedges, the middle one shorter, and an upright one
+U+103BD | 𐎽 | 117 | 100 | sign ru: a lying wedge and two hooks
+U+103BE | 𐎾 | 92 | 97 | sign la: three lying wedges with the middle one further left, and an upright wedge
+U+103BF | 𐎿 | 97 | 97 | sign sa: an upright wedge and three lying ones with the middle one further right
+U+103C0 | 𐏀 | 109 | 97 | sign za: two short lying wedges in a row between two upright ones
+U+103C1 | 𐏁 | 97 | 99 | sign sha: a long lying wedge over two hooks
+U+103C2 | 𐏂 | 59 | 101 | sign ssa: two lying wedges over two upright ones
+U+103C3 | 𐏃 | 121 | 100 | sign ha: two hooks with two short lying wedges between them
+U+103C8 | 𐏈 | 138 | 100 | sign auramazdaa: the god Ahuramazda: two rows of two lying wedges, an upright one and a hook
+U+103C9 | 𐏉 | 119 | 101 | sign auramazdaa-2: the god Ahuramazda: four rows of short lying wedges and an upright one
+U+103CA | 𐏊 | 162 | 103 | sign auramazdaaha: of Ahuramazda: four rows of short lying wedges, an upright one and a hook
+U+103CB | 𐏋 | 156 | 100 | sign xshaayathiya: king: two lying wedges, a hook, an upright wedge and a hook
+U+103CC | 𐏌 | 81 | 105 | sign dahyaaush: country: four small hooks in a square and an upright wedge
+U+103CD | 𐏍 | 109 | 105 | sign dahyaaush-2: country: four small hooks in a square and two upright wedges
+U+103CE | 𐏎 | 153 | 100 | sign baga: god: two lying wedges in a row and two hooks
+U+103CF | 𐏏 | 105 | 100 | sign buumish: earth: three lying wedges in a row over three hooks
+U+103D0 | 𐏐 | 76 | 87 | word divider: one wedge that falls to the right
+U+103D1 | 𐏑 | 25 | 97 | number one: an upright wedge
+U+103D2 | 𐏒 | 25 | 98 | number two: two short upright wedges, one below the other
+U+103D3 | 𐏓 | 53 | 100 | number ten: a hook
+U+103D4 | 𐏔 | 30 | 105 | number twenty: two small hooks, one below the other
+U+103D5 | 𐏕 | 72 | 98 | number hundred: two lying wedges that point at each other over an upright one

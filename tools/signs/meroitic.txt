@@ -1,0 +1,38 @@
+# Meroitic hieroglyphs. How to read a line: tools/signs.py
+:meroitic_top = O 45 3 11 M 5 -7 C 8 10 18 20 34 19 L 56 19 C 74 20 77 32 74 48
+:meroitic_reed = M 30 97 L 30 -8 C 12 0 5 30 5 60 L 30 76
+:meroitic_sprout = M 5 2 C 8 -11 30 -12 30 12 L 30 97 M 9 48 S 20 41 30 46 40 41 51 48 M 9 67 S 20 60 30 65 40 60 51 67
+:meroitic_frond = M 16 97 C 42 70 42 30 12 2 M 27 20 C 20 30 12 32 4 28 M 34 40 C 26 50 15 52 6 47 M 34 60 C 27 69 17 72 8 67
+:meroitic_flower = M 5 -7 L 33 -7 L 19 11 Z M 19 11 L 19 75
+10980 / <meroitic_top> M 35 19 L 36 66 M 56 19 L 56 95 L 80 95 M 56 66 L 18 66 L 18 95 L 5 95 / a: a kneeling man, one arm raised and the other hanging down
+10981 / M 5 97 L 5 10 C 5 -12 36 -12 36 8 L 30 22 L 42 58 L 5 84 / e: an upright ostrich feather with a curled tip
+10982 / <meroitic_top> M 34 19 L 37 58 L 53 58 L 56 19 M 38 58 C 34 78 26 86 18 95 L 5 95 M 52 58 L 60 95 L 46 95 / i: a standing man, one arm raised and the other hanging down
+10983 / M 34 -6 C 22 26 44 30 62 30 C 80 30 102 26 90 -6 M 44 28 C 30 46 14 58 8 72 C 2 88 14 98 28 94 L 56 90 C 74 84 80 64 80 28 M 80 46 C 92 48 102 42 106 32 L 82 29 D 50 52 .9 D 22 80 .5 / o: the head of an ox with curved horns, looking left
+10984 / <meroitic_reed> <meroitic_reed 44 0> / ya: two upright reed leaves side by side
+10985 / M 60 97 L 60 14 C 60 -12 20 -12 20 14 L 20 27 C 40 46 40 73 20 73 C 0 73 0 46 20 27 M 5 12 L 20 27 L 35 12 / wa: a rope hung over in a bend, with a knotted loop at its end
+10986 / M 4 4 C 18 9 24 -6 34 8 C 44 -6 50 9 64 4 M 34 8 C 24 10 12 18 8 26 C 6 36 18 38 30 34 M 34 8 C 46 24 66 28 90 28 C 118 26 132 34 128 52 C 126 64 116 68 104 68 L 52 68 C 36 68 36 50 30 34 M 46 68 L 46 95 L 35 95 M 64 68 L 64 95 L 53 95 M 100 68 L 100 95 L 89 95 M 119 65 L 119 95 L 108 95 M 129 42 C 140 46 140 58 138 68 / ba: a standing ram with level wavy horns, looking left
+10987 / M 62 -7 L 62 94 L 5 94 L 73 56 / ba-2: a tall post with a foot line and a slanting line across
+10988 / M 32 36 L 90 36 C 108 36 116 50 116 65 C 116 80 108 94 90 94 L 32 94 C 14 94 5 80 5 65 C 5 50 14 36 32 36 Z M 5 65 L 116 65 M 47 36 L 47 94 M 74 36 L 74 94 / pa: a long rounded mat parted into six fields
+10989 / M 8 14 C 8 -12 50 -12 50 14 C 50 28 66 36 76 53 L 102 97 L 82 97 C 66 80 62 78 40 78 C 14 76 8 44 8 14 Z D 20 9 .7 D 38 9 .7 F 24.5 19 33.5 19 29 29 M 42 38 C 44 56 56 64 72 66 M 30 77 L 30 96 L 16 96 M 54 78 L 54 96 L 41 96 / ma: an owl standing, its face turned to us
+1098A / M 5 59 L 23 40 L 41 59 L 59 40 L 77 59 L 95 40 L 113 59 M 5 97 L 23 78 L 41 97 L 59 78 L 77 97 L 95 78 L 113 97 / na: two zigzag water lines, one above the other
+1098B / M 5 79 L 23 60 L 41 79 L 59 60 L 77 79 L 95 60 L 113 79 L 131 60 L 149 79 / na-2: one long zigzag water line
+1098C / <meroitic_sprout> <meroitic_sprout 55 0> / ne: two tall plants with bent tops and two pairs of leaves each
+1098D / <meroitic_frond> <meroitic_frond 90 0 -1 1> / ne-2: two leafy fronds that curve back to back
+1098E / D 8 80 1.4 B 32 64 114 95 / ra: a dot beside a long low box
+1098F / B 5 50 108 95 M 26 72.5 L 87 72.5 / ra-2: a long low box with a level line inside
+10990 / M 16 82 L 44 82 C 58 80 66 66 60 52 C 44 58 24 52 26 40 C 28 30 38 26 44 18 C 46 6 60 6 62 17 C 76 20 80 32 90 44 C 112 50 134 44 156 44 C 186 44 196 62 192 80 C 190 90 182 95 170 95 L 128 95 M 4 95 L 70 95 C 86 94 90 84 88 68 M 81 91 C 104 96 124 90 147 80 M 170 95 C 140 92 138 62 164 64 M 178 49 C 180 34 190 28 200 32 D 45 36 .7 / la: a lion lying down with its paws stretched forward
+10991 / M 5 71 C 40 36 114 36 150 71 C 114 106 40 106 5 71 Z M 46 71 L 109 71 / kha: a long pointed oval with a level line inside
+10992 / M 8 5 L 80 5 C 80 18 62 16 62 28 C 62 38 84 38 84 50 C 84 66 70 78 62 95 L 26 95 C 18 78 4 66 4 50 C 4 38 26 38 26 28 C 26 16 8 18 8 5 Z / hha: a wide pot with a narrow neck and a flat rim
+10993 / B 7 75 135 95 <meroitic_flower> <meroitic_flower 52 0> <meroitic_flower 104 0> M 28 75 L 45 54 L 62 75 M 80 75 L 97 54 L 114 75 / sa: a field with three tall flowers and two buds between them
+10994 / M 4 73 L 156 73 M 66 52 L 66 97 M 94 52 L 94 97 / sa-2: a long level bolt crossed by two short upright lines
+10995 / M 4 29 L 88 29 M 4 85 L 88 85 M 20 18 L 20 97 M 72 18 L 72 97 / se: a square frame whose lines run on past the corners
+10996 / O 28 2 10 M 18 3 L 4 9 M 36 8 C 46 26 16 26 16 50 C 16 70 40 76 62 76 C 88 76 106 66 120 50 C 96 52 78 44 66 36 C 56 28 46 25 33 26 M 42 46 C 52 62 74 64 90 58 M 44 74 L 42 95 L 28 95 M 66 76 L 68 95 L 54 95 / ka: a goose standing, looking left
+10997 / M 5 95 L 22 8 C 24 -4 34 -4 36 8 L 54 95 Z / qa: a tall slim hill with a rounded top
+10998 / O 15 35 10 O 15 89 10 M 25 35 L 96 35 C 134 35 134 89 96 89 L 25 89 M 96 35 L 72 62 L 96 89 / ta: a tether folded in two, with a ring at each end
+10999 / M 24 43 L 170 43 C 194 43 194 74 170 74 L 24 74 C 0 74 0 43 24 43 Z / ta-2: a very long flat loop with round ends
+1099A / M 7 15 L 91 15 M 5 97 L 5 35 L 94 35 L 94 95 L 45 95 L 45 60 / te: the plan of a courtyard under a level line
+1099B / M 78 35 L 5 35 L 5 95 L 75 95 L 75 62 L 40 62 / te-2: the plan of a courtyard, open on one side and turned inwards
+1099C / M 5 62 C 60 62 84 52 116 32 C 110 64 64 96 30 96 L 5 96 Z / to: a broad knife blade that points up to the right
+1099D / M 4 44 C 30 14 66 14 96 44 C 66 72 30 72 4 44 Z D 50 43 1.6 M 8 22 C 30 -4 76 -6 118 22 M 96 44 L 119 44 M 40 65 L 34 97 M 54 65 C 58 92 92 104 104 88 C 110 76 94 70 90 82 / da: the eye of Horus with its brow, tear line and curl
+1099E / M 31 52 C 4 24 12 3 31 3 C 50 3 58 24 31 52 M 4 52 L 58 52 M 31 52 L 31 97 / vidj: an ankh, a cross with a loop on top
+1099F / O 50 45 9 M 45 37 C 20 -14 80 -14 55 37 M 42 41 L 5 22 L 5 68 L 42 49 M 58 41 L 95 22 L 95 68 L 58 49 M 46 53 L 28 94 L 72 94 L 54 53 / vidj-2: a flower cross with a loop on top and three spreading arms

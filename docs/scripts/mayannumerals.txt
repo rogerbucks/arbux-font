@@ -1,0 +1,31 @@
+MAYANNUMERALS: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+Mayan numbers count ones as dots and fives as bars, from zero (a shell) to nineteen.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+1D2E0 | 𝋠 | 190 | 115 | zero: a shell
+U+1D2E1 | 𝋡 | 100 | 41 | one dot
+U+1D2E2 | 𝋢 | 558 | 41 | two dots
+U+1D2E3 | 𝋣 | 558 | 41 | three dots
+U+1D2E4 | 𝋤 | 558 | 41 | four dots
+U+1D2E5 | 𝋥 | 843 | 29 | one bar
+U+1D2E6 | 𝋦 | 283 | 85 | one dot over one bar
+U+1D2E7 | 𝋧 | 283 | 85 | two dots over one bar
+U+1D2E8 | 𝋨 | 283 | 85 | three dots over one bar
+U+1D2E9 | 𝋩 | 283 | 85 | four dots over one bar
+U+1D2EA | 𝋪 | 314 | 76 | two bars
+U+1D2EB | 𝋫 | 181 | 133 | one dot over two bars
+U+1D2EC | 𝋬 | 181 | 133 | two dots over two bars
+U+1D2ED | 𝋭 | 181 | 133 | three dots over two bars
+U+1D2EE | 𝋮 | 181 | 133 | four dots over two bars
+U+1D2EF | 𝋯 | 193 | 124 | three bars
+U+1D2F0 | 𝋰 | 133 | 181 | one dot over three bars
+U+1D2F1 | 𝋱 | 133 | 181 | two dots over three bars
+U+1D2F2 | 𝋲 | 133 | 181 | three dots over three bars
+U+1D2F3 | 𝋳 | 133 | 181 | four dots over three bars
