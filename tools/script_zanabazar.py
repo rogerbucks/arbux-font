@@ -82,7 +82,7 @@ MARKS_ = {
     0x11A47: ("bot", "M -.16 -.2 L .16 -.2 M 0 -.04 L 0 -.36", "the sign that puts the next letter under this one: a cross below when no letter follows"),
 }
 ABOUT = "Zanabazar Square letters are made of level and upright bars and fill a square as tall as a capital. Vowel signs stand above or below the letter, and some join its right side. The second letter of a group stands under the first; here it is drawn smaller."
-alphabet(globals(), FORMS, words=NOTES, bold=0.72, high=0.95, depth=0.35, marks=MARKS_, pairs=lambda a, b: False, stack=(0x11A47, [*range(0x11A0B, 0x11A33)], 0.62))
+alphabet(globals(), FORMS, words=NOTES, low=0.3, bold=0.72, high=0.95, depth=0.35, marks=MARKS_, pairs=lambda a, b: False, stack=(0x11A47, [*range(0x11A0B, 0x11A33)], 0.62))
 FEATURES, LETTERS = globals()["FEATURES"], globals()["LETTERS"]      # made by alphabet() above
 GALLERY = ("Central Asia", None, None)
 import re
@@ -129,4 +129,4 @@ _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in (0x11A00, *range(0x11A0B, 0
 QA = dict(
     code="Zanb", ocr=None, letters=[c for c in _l if c not in "𑨹𑨺"], words=_words, ref="𑨠", marks=_m, joined=False,
     trusted=["npm/noto-sans-zanabazar-square"], pointed=_words, room=(-1200, 2100), touch="[𑨃𑨄𑨅𑨇𑨈𑨊𑨼𑨽𑨾]", under=0.16)
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𑨔𑨕𑨖𑨗𑨘𑨡𑨰𑨼𑨾", "where two strokes meet": "𑨥𑨦"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𑨔𑨕𑨖𑨗𑨘𑨡𑨰𑨼𑨾", "where two strokes meet": "𑨥𑨦", "small second and joined letters: a corner or a curl where two strokes meet, looked at one by one": "uni11A14.ra uni11A15.ra uni11A16.ra uni11A21.ra uni11A30.ra uni11A14.low uni11A15.low uni11A16.low uni11A17.low uni11A21.low uni11A25.low uni11A26.low uni11A30.low".split()}      # looked at zoomed in (qa_zoom.py)

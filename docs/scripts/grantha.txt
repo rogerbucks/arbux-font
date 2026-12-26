@@ -73,8 +73,8 @@ U+11343 | 𑍃 | letter | under left/middle | normal | yes | 1 | the vowel sign 
 U+11344 | 𑍄 | letter | under left/middle | normal | yes | 1 | the vowel sign vocalic rr: a stem under a bar, that goes far down and ends in a double loop at the left
 U+11347 | 𑍇 | letter | bottom/middle middle | tall | no | 1 | the vowel sign ee, before the letter: a very tall arch with a ring at its left foot
 U+11348 | 𑍈 | letter | bottom/middle left, bottom/middle right | tall | no | 2 | the vowel sign ai, before the letter: two very tall arches with rings at their left feet
-U+1134B | 𑍋 | letter | bottom/middle left | tall | no | 14 | the vowel sign oo: the sign ee before the letter and the sign aa after it
-U+1134C | 𑍌 | letter | bottom/middle left, bottom/middle middle/right | tall | no | 14 | the vowel sign au: the sign ee before the letter, and a curl with two stems under a bar after it
+U+1134B | 𑍋 | letter | bottom/middle left | tall | no | 2 | the vowel sign oo: the sign ee before the letter and the sign aa after it
+U+1134C | 𑍌 | letter | bottom/middle left, bottom/middle middle/right | tall | no | 2 | the vowel sign au: the sign ee before the letter, and a curl with two stems under a bar after it
 U+1134D | ◌𑍍 | above | 0 | small | no | 1 | the sign that takes the vowel away: like a small Greek letter epsilon above, with a long top
 U+11350 | 𑍐 | letter | middle middle/right, middle/top left, under left/middle | tall | yes | 1 | the sacred syllable om: the letter oo, whose foot curls into a loop below and a long stroke that rises through the letter
 U+11357 | 𑍗 | letter | bottom/middle left | normal | no | 1 | the sign that makes the vowel au: a tall curl with a ring at its foot, and two stems under a bar

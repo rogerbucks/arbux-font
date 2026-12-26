@@ -40,7 +40,7 @@ FORMS, NOTES = table("""
 119C0 / G M .60 .62 C .60 .82 .50 .94 .32 .94 C .15 .94 .07 .82 .07 .68 C .07 .58 .14 .52 .22 .52 C .30 .52 .35 .58 .35 .65 C .35 .74 .29 .79 .22 .79 C .15 .79 .10 .76 .08 .72 M .60 .62 C .60 .82 .69 .94 .83 .94 C 1.00 .94 1.05 .82 1.05 .65 L 1.05 .06 A .85 1.00 1.05 .00 / a small ring at the left that runs into two arches, the right one with a long stem
 119C1 / G M .06 .94 L .75 .94 L .75 .06 M .75 .55 C .42 .55 .08 .52 .08 .28 C .08 .18 .15 .12 .25 .12 C .35 .12 .41 .18 .41 .28 C .41 .38 .35 .46 .27 .52 A .75 1.00 .75 .00 / a ring at the end of a bar, joined to a stem at the right, under a line
 119C2 / G M .72 .06 L .72 .94 L .06 .94 L .06 .77 C .06 .52 .17 .41 .40 .41 C .54 .41 .65 .46 .72 .55 A .72 1.00 .72 .00 / a bowl that hangs from the line, joined to a stem at the right
-119C3 / G M .72 .06 L .72 .94 L .06 .94 L .06 .77 C .06 .52 .17 .41 .40 .41 C .54 .41 .65 .46 .72 .55 M .72 .92 C .78 .98 .86 1.00 .94 1.00 C 1.10 1.00 1.18 .92 1.18 .80 C 1.18 .65 1.06 .56 .88 .53 C 1.12 .53 1.18 .44 1.18 .28 L 1.18 .06 A .81 1.00 .72 .00 / the letter pa joined to a letter like Latin R without its stem
+119C3 / G W .6 M .72 .06 L .72 .94 L .06 .94 L .06 .77 C .06 .52 .17 .41 .40 .41 C .54 .41 .65 .46 .72 .55 M .72 .92 C .78 .98 .86 1.00 .94 1.00 C 1.10 1.00 1.18 .92 1.18 .80 C 1.18 .65 1.06 .56 .88 .53 C 1.12 .53 1.18 .44 1.18 .28 L 1.18 .06 A .81 1.00 .72 .00 / the letter pa joined to a letter like Latin R without its stem
 119C4 / G M .06 .94 L .74 .94 L .74 .06 M .74 .59 C .65 .65 .54 .68 .41 .68 C .22 .68 .09 .59 .09 .43 C .09 .28 .22 .18 .40 .18 C .54 .18 .65 .23 .74 .29 M .22 .62 L .59 .25 A .74 1.00 .74 .00 / a bowl with a slanting stroke across it, joined to a stem at the right, under a line
 119C5 / G M .06 .94 L .75 .94 L .75 .06 M .75 .55 L .12 .55 L .12 .06 A .75 1.00 .75 .00 / a stem under a line, joined by a bar in its middle to a short stem at the left
 119C6 / G M .08 .94 L .82 .94 L .82 .06 M .35 .94 C .38 .65 .41 .50 .41 .35 C .41 .19 .35 .12 .23 .12 C .12 .12 .06 .20 .06 .30 C .06 .44 .19 .50 .42 .50 L .82 .50 A .82 1.00 .82 .00 / a curved stem that ends in a ring, joined by a bar to a stem at the right, under a line
@@ -76,7 +76,7 @@ MARKS_ = {
     0x119E0: ("bot", "M 0 .18 L 0 -.06 C 0 -.17 -.08 -.2 -.22 -.2 C .02 -.2 .06 -.36 .2 -.48", "the sign that takes the vowel away: a stroke that runs down from the stem, with a small angle at the left and a leg to the right"),
 }
 ABOUT = "Nandinagari letters have a line of their own along the top, most have a stem at the right, and they are as tall as capitals. Vowel signs stand above, below, before or after the letter."
-alphabet(globals(), FORMS, words=NOTES, bold=0.68, high=0.98, depth=0.35, marks=MARKS_, pairs=lambda a, b: False, stack=(0x119E0, list(range(0x119AE, 0x119D1)), 0.55))
+alphabet(globals(), FORMS, words=NOTES, low=0.3, bold=0.68, high=0.98, depth=0.35, marks=MARKS_, pairs=lambda a, b: False, stack=(0x119E0, list(range(0x119AE, 0x119D1)), 0.55))
 FEATURES, MARKS, anchors = globals()["FEATURES"], globals()["MARKS"], globals()["anchors"]      # made by alphabet() above
 ATTACHED = {"uni119D4", "uni119D5", "uni119D6", "uni119D7", "uni119DA", "uni119DB", "uni119E0"}      # these grow out of the letter
 MARKS["uni119C8.reph"] = (None, "top", lambda P: draw(Mark(P), "M 0 -.14 L 0 .14 C 0 .35 .1 .44 .25 .44 C .31 .44 .35 .43 .39 .42", 0.8))      # r before another consonant: a hook that rises from the line
@@ -93,6 +93,7 @@ _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0x119AE, 0x119D1)]; _words += " " + " ".join(l + m for l in _c for m in _m)
 QA = dict(
+    under=0.13,      # five signs below start inside the stem they grow out of, so that no gap shows
     code="Nand", ocr=None, letters=[c for c in _l if c not in "𑧑𑧒𑧓𑧜𑧝𑧞𑧟𑧤𑧣"], words=_words, ref="𑧂", marks=_m, joined=False,
     trusted=["npm/noto-sans-nandinagari"], pointed=_words, room=(-1300, 1830), hanging=True, bases=[chr(u) for u in range(0x119AE, 0x119D1)], touch="[𑧑𑧓𑧜𑧝𑧤]")
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𑦥𑦪𑦫𑦲𑧚𑧛", "where two strokes meet": "𑦢𑦣𑦷𑧁𑧗"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𑦥𑦪𑦫𑦲𑧚𑧛", "where two strokes meet": "𑦢𑦣𑦷𑧁𑧗", "small second and joined letters: a corner or a curl where two strokes meet, looked at one by one": "uni119B2.low uni119B7.low uni119C1.low uni119DA.reph uni119DB.reph".split()}      # looked at zoomed in (qa_zoom.py)
