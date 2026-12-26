@@ -5,7 +5,7 @@ The columns are explained in [overseas-scripts.md](../overseas-scripts.md).
 
 | Script, date | Characters | Reading and matching checks | Known weak spots |
 |---|---|---|---|
-| Mongolian, 2026-12-26 | 168 (Mongolian, Todo, Sibe, Manchu and the letters for Sanskrit and Tibetan), drawn as 472 shapes for the start, middle and end of a word | matching: 82, 36, 36, so the 12-pixel size is over the limit of 48 (one font to compare with) | Several rare letters differ only by a small tick, and blur into each other at 12 pixels: ᡘ and ᠺ, ᢋ and ᡜ. The stacked opening ornaments 𑙢 to 𑙥 are dense in ExtraBold. 26 of 166 differ from the description in Regular, 36 in ExtraBold |
+| Mongolian, 2026-12-26 | 168 (Mongolian, Todo, Sibe, Manchu and the letters for Sanskrit and Tibetan), drawn as 472 shapes for the start, middle and end of a word | matching: 82, 36, 36. Check 2 not passed: the 12-pixel size is over the limit of 48 (one font to compare with) | Several rare letters differ only by a small tick, and blur into each other at 12 pixels: ᡘ and ᠺ, ᢋ and ᡜ. The stacked opening ornaments 𑙢 to 𑙥 are dense in ExtraBold. 26 of 166 differ from the description in Regular, 36 in ExtraBold |
 
 How it is written: down the page, in columns that run from left to right. The font is drawn lying on its side, and a browser turns it with `writing-mode: vertical-lr`. Without that setting the words lie on their side.
 
