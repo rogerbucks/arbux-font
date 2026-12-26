@@ -185,7 +185,8 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
     glyphs[".notdef"] = nd.glyph(); metrics[".notdef"] = (500, 50)
     glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (int(params(wght, 16).nw * getattr(mod, "SPACE", SPACE)) - adv_tight if met else 300, 0)
     for u in getattr(mod, "JOINERS", ()):                   # invisible characters that the font rules look for
-        n = f"uni{u:04X}"; glyphs[n] = TTGlyphPen(None).glyph(); metrics[n] = (0, 0); cmap[u] = n
+        n = u if isinstance(u, str) else f"uni{u:04X}"; glyphs[n] = TTGlyphPen(None).glyph(); metrics[n] = (0, 0)      # a name instead of a code: only the rules put it in
+        if n != u: cmap[u] = n
     raw[(wght, opsz)] = {}
 
     def add(n, st, dx, adv):
@@ -234,7 +235,7 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
         if u is not None:
             cmap[u] = n
     fb = FontBuilder(1000, isTTF=True)
-    fb.setupGlyphOrder([".notdef", "space", *(f"uni{u:04X}" for u in getattr(mod, "JOINERS", ())), *sorted(mod.LETTERS), *sorted(mod.MARKS)])
+    fb.setupGlyphOrder([".notdef", "space", *(u if isinstance(u, str) else f"uni{u:04X}" for u in getattr(mod, "JOINERS", ())), *sorted(mod.LETTERS), *sorted(mod.MARKS)])
     fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs)
     for n, g in glyphs.items():
         g.recalcBounds(fb.font["glyf"])
