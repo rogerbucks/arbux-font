@@ -35,6 +35,7 @@ How the checks work: `docs/overseas-scripts.md`. What each character must look l
 | Siddham, 2026-12-26 | 92 | matching: 54, 40, 54 | Second letters stand small below, not fused as in print; dense ones nearly fill in ExtraBold (20 zoom faults left). Special vowel forms are not drawn. Description: three forms differ in Regular, two of them only because the published font shows a dotted circle. Some forms differ from the description file |
 | Soyombo, 2026-12-26 | 83 | matching: 250, 196, 196, **not passed** | Some forms differ from the description file. Vowel signs include a piece of stem, and the three national symbols and two end marks are simpler than in print. Second letters hang small on the stem. ExtraBold is dense; 49 zoom faults left, on small and joined forms |
 | Takri, 2026-12-26 | 68 | matching: 36, 0, 18 | Joined ya and ra are drawn; side ha and tra are not. The vowel pairs i/ii and o/au are close |
+| Small Seal, 2026-12-26 | 11,328 | matching: 77% nearest to its own picture in the Unicode chart, 88% in the first five, **not passed** | No published font has these codes yet, so the chart is the only thing to compare with. About 2,000 building blocks are drawn by hand; a program puts the characters together from them. Every combined character was looked at beside the chart, and about 6,500 were put right by hand. The chart also shows forms from other editions of the dictionary; ours follows the first one. Neighbouring parts touch in some characters where the chart leaves a gap. ExtraBold: 339 lose a small gap, 71 of them more than a third. Zoom: 3,287 show a small dent, mostly where two strokes or parts meet; **not passed**. One drawing for every text size, because four would make a 44 MB file |
 | Tangut, 2026-12-26 | 7,061 | matching: 82% nearest, 91% in the first five, **not passed** | 883 components drawn by hand; a program puts 6,178 characters together from them, in boxes measured on the published font. Many characters differ from a neighbour in one stroke. 147 are in no font we compare with. In ExtraBold 68 lose a small gap |
 | Tirhuta, 2026-12-26 | 82 | matching: 16, 16, 16 | About 65 special joined shapes are not drawn: stacks stand there. 21 zoom faults left, on small second letters |
 | Zanabazar Square, 2026-12-26 | 72 | matching: 0, 0, 0 | Second letters are smaller than in print. First ra stands on its letter, except on four wide ones. 14 zoom faults left, on small forms |
@@ -46,6 +47,10 @@ overwrites them, so compare with git before you keep a new file. For those chara
 
 ## Tangut and Jurchen
 Drawings: `tools/signs/tangut_parts.txt` (components), `tangut_a.txt`, `tangut_b.txt`, `jurchen.txt`. Edit a component and every character that uses it changes. Check with `tools/qa_signs.py`. The Tangut build takes about 8 minutes.
+
+## Small Seal
+Drawings: `tools/signs/seal_parts.txt` (building blocks and characters that are one block), `seal_a.txt` to `seal_c.txt` (characters put together from them). Edit a block and every character that uses it changes. Check with `tools/qa_signs.py seal`. The build takes about 7 minutes.
+The words in `docs/scripts/seal.txt` start with the modern Chinese character. "In its modern form left A and right B" describes that modern character: the seal form can differ.
 
 Published fonts to compare with: `tools/get_trusted.sh noto-sans-brahmi brahmi noto-sans-bhaiksuki bhaiksuki noto-serif-makasar makasar` and so on, with the names under `trusted` in each module's `QA`.
 Font Bakery: only the known preview faults (long names, `descent` for five scripts with little below the line, PANOSE for Khitan, a name lookup that needs a network this build lacks).

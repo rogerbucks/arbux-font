@@ -72,7 +72,7 @@ def write(script, cfg, words, pub):
 def main():
     script = sys.argv[1]; cfg = q.config(script); full = "--list" in sys.argv
     import build_script as b
-    path = f"{b.OUT}/{b.family(script).replace(' ', '')}[opsz,wght].ttf"; want = codes(cfg); drawn, _ = signs.load(script); words = {u: w for u, (_, w) in drawn.items()}; pub = published(cfg)
+    path = b.font_path(script); want = codes(cfg); drawn, _ = signs.load(script); words = {u: w for u, (_, w) in drawn.items()}; pub = published(cfg)
     if "--write" in sys.argv: write(script, cfg, words, pub)
     say = lambda us: " ".join(f"{u:04X}" for u in (us if full else us[:24])) + ("" if full or len(us) <= 24 else f" and {len(us) - 24} more")
     font = TTFont(path); cm = font.getBestCmap(); miss = [u for u in want if u not in cm or u not in words]
