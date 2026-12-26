@@ -158,7 +158,7 @@
 142E0 / W .9 M 3 33 L 47 33 L 47 90 C 47 96 44 97 40 97 L 10 97 C 6 97 3 96 3 90 Z M 3 65 L 47 65 M 5 62 L 45 36 M 5 94 L 45 68 M 13 17 L 13 33 M 37 17 L 37 33 O 13 10 7 7 O 37 10 7 7 / two razors in a pouch, handles upwards
 142E1 / M 14 3 L 24 3 C 23 48 22 72 35 92 C 26 99 12 99 3 92 C 16 72 15 48 14 3 / razor with a broad blade at the foot
 # Balances
-:craft_heart = M -4 0 L 4 0 L 8 6 C 7 13 4 18 0 18 C -4 18 -7 13 -8 6 Z M -8 6 L -11 5 M 8 6 L 11 5
+:craft_heart = M -2.02 0 L 5.02 0 L 8.54 5.28 C 7.66 11.44 5.02 15.84 1.5 15.84 C -2.02 15.84 -4.66 11.44 -5.54 5.28 Z M -5.54 5.28 L -8.18 4.4 M 8.54 5.28 L 11.18 4.4
 :craft_pans = M 9 13 L 91 13 M 15 13 L 6 58 M 15 13 L 24 58 M 3 58 L 27 58 M 85 13 L 76 58 M 85 13 L 94 58 M 73 58 L 97 58
 142E2 / <craft_pans> M 50 3 L 50 97 M 36 97 L 64 97 / balance with two pans on a pole
 :craft_column = M -14 90 L -11 20 L 0 29 L 11 20 L 14 90 M 0 3 L 0 90 M -18 90 L 18 90

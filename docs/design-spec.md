@@ -1,6 +1,6 @@
 # Arbux design spec
 
-The reference for every change to Arbux Sans, Arbux Mono and Arbux Micro. If the fonts and this page disagree, one of
+The reference for every change to Arbux Sans, Arbux Mono, Arbux Easy Read, Arbux Joined and Arbux Micro. If the fonts and this page disagree, one of
 them is wrong: fix it or ask Roger.
 
 **Last updated:** 22 December 2026, against fonts at commit `c8855b9`.
@@ -67,7 +67,41 @@ them is wrong: fix it or ask Roger.
 because emoji and some scripts need these characters out of sight. On web pages it misses tags and selectors that follow a character outside
 the everyday file, such as a Greek letter. The Hangul fillers are not covered, because Korean fonts need them.
 
-`ss01` changes shapes only. It doesn't add spacing, although `research.md` says it does.
+`ss01` changes shapes only. Arbux Easy Read has the same shapes with more spacing.
+
+### Arbux Easy Read
+
+✅ **Roger, 2026-12-26:** a font of its own for dyslexic readers, children and schools, because many apps don't offer the switches above.
+It covers small print too, with letters that are not joined and roomier spacing.
+
+- 💡 **Claude:** it is Arbux Sans with `ss01` and `ss02` always on and a small tail on the a, made from the finished Sans by `tools/build_easy.py`. A change to Sans reaches it by itself.
+- 💡 **Claude, 2026-12-26:** the simple a ends in the same small tail as its d. Without it, a and o differ very little in bold and in small print.
+  Roger can still choose the plain a: take `easy` out of `tools/build_easy.py`. `ss02` in Sans keeps the plain a.
+- 💡 **Claude:** each letter gets 3% of the text size more room, at every size, and a word space 19%. The gap between words is then three times the gap between
+  letters (it is 2.4 times in Sans). Text runs about 12% wider. Sans is already spaced more widely than dyslexia guides ask for, so the extra goes
+  mostly to the word spaces. No reader has tested the amounts yet.
+- 💡 **Claude:** small sizes get the taller, slightly heavier small-size letters of Sans, plus the extra room. Apps that can't use variable fonts, and the
+  single-weight files, keep the normal shapes at small sizes.
+- 💡 **Claude:** it has the first character set: Latin, modern Greek and Cyrillic, and common symbols. Phonetic letters stay out, because there the simple a (ɑ)
+  is a letter of its own.
+- 💡 **Claude:** font menus list Light, Regular, Medium and Bold, each with an italic. The names of the other weights would be too long for Word on Windows,
+  which then swaps accented letters for another font. Web pages can still use every weight from 200 to 800.
+
+### Arbux Joined
+
+✅ **Roger, 2026-12-26:** a separate joined-up font for about 16px and up, with simple joins, generous spacing and the clear b d p q. Small print stays unjoined.
+
+- ✅ **Roger, 2026-12-26:** flowing school handwriting. The letters are drawn to join naturally, with a slight slant and smooth strokes. This replaces a first version that added thin joins to the letters of Arbux Sans.
+- ✅ **Roger, 2026-12-26:** the roomiest of three spacings.
+- ✅ **Roger:** the joined r wasn't clear, so r doesn't join to the next letter.
+- 💡 **Claude:** the slant is 7°. A stroke gets a little thinner on its way up to the right, as a pen does (`THIN` in `tools/build_joined.py`). Stroke ends are round in every weight.
+- 💡 **Claude:** b g j p q s y don't join onwards either, as in many school styles. Letters that end on the baseline don't join to x and z, because the join would run along their own strokes.
+- 💡 **Claude:** o v w f join from the top and the rest from the baseline. tt shares one bar. Capitals stand alone, and a is the simple one.
+- 💡 **Claude:** there is no separate italic, because the font already slants.
+- 💡 **Claude:** Latin letters with their accents, and common symbols. Greek and Cyrillic are left out. Cyrillic has joined handwriting of its own and may follow.
+- 💡 **Claude:** ď ľ ť and ơ don't join onwards, because their mark stands where the join would run. ß þ ð ŋ are joined to from the left only. Rare letters such as æ and œ stand alone.
+- 💡 **Claude:** it changes with weight but not with size, because it isn't meant for small text.
+- No reader has tested it yet. Extra letter spacing set in an app or on a web page pulls the joins apart, or turns them off.
 
 ## 4. Weight
 

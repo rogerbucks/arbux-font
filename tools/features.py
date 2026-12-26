@@ -28,7 +28,7 @@ from skeleton import Dot, S
 FIG = extras.FIG
 KERN_LIKE = {}          # alternate glyph -> glyph whose kerning class it joins
 TNUM = {}               # tabular figure -> proportional figure
-SETS = {"ss01": {}, "ss02": {}}
+SETS = {"ss01": {}, "ss02": {}, "easy": {}}      # easy: the a with a tail, only for Arbux Easy Read (build_easy.py). No feature reaches it
 CASE = {}
 
 
@@ -55,7 +55,7 @@ def _probe():
     return P(W=66, nw=364, capw=418, xh=560, n=1.95, arch_ya=0.55, arch_t0=180, zero="plain")
 
 
-ALT_OPTIONS = {"ss01": dict(spurs=True), "ss02": dict(a_form="single")}
+ALT_OPTIONS = {"ss01": dict(spurs=True), "ss02": dict(a_form="single"), "easy": dict(a_form="tail")}
 
 
 def _make_sets():
@@ -74,6 +74,8 @@ def _make_sets():
         # bases first, so composites can sit on their alternate base
         changed.sort(key=lambda n: n in accents.COMPOSITE)
         for n in changed:
+            if tag == "easy" and n not in ("a", "uni0430") and accents.COMPOSITE.get(n) not in SETS[tag]:
+                continue                                       # æ, ª, ⓐ … have no room for a tail
             alt = f"{n}.{tag}"
             G[alt] = (None, _variant(G[n][1], over))
             SETS[tag][n] = alt

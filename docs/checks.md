@@ -10,12 +10,14 @@ sums up the rest. Make that one required in the repository settings.
 | Build of the four variable fonts | When `tools/`, `fonts/`, `requirements.txt` or `.github/` change | Yes |
 | Gaps and counters in bold (`qa_separation.py`) | Same | Yes, for problems not in `qa_separation_known.txt` |
 | Size, spacing and quality limits (`qa_optimise.py`) | Same | Yes |
-| Font Bakery, Sans and Mono | Same | Yes, on FAIL or ERROR |
+| Font Bakery, Sans, Mono, Easy Read and Joined | Same | Yes, on FAIL or ERROR |
+| Joined letters connect, and breaks stay apart (`qa_joined.py`) | Same | Yes |
 | Single-weight and Micro fonts build | Same | Yes |
 | Colour emoji: all 3,963, and the game tiles, playing cards and Chinese chess pieces, are there, in colour, each as one picture (`qa_colour.py`), and Font Bakery | Same | Yes |
 | Nothing hidden, swapped or altered (`qa_integrity.py`): keyboard characters show their own shapes, no default letter changes, no unexpected text or data, and the web fonts in `fonts/` match the drawings | Same | Yes |
 | README pictures and facts match the fonts in `fonts/` (`make_readme.py --check`) | Same | Yes |
 | Overseas scripts: build, all their checks, and the font in `preview/` matches the drawings (`check_script.py`) | For each script the change touches | Yes, for misses not in `docs/known-misses/` |
+| Stroke width (`qa_weight.py`): each script as dark as English by eye, and no character much paler or heavier than its own script. `python3 tools/qa_weight.py` measures every preview font in about 2 minutes | For each script the change touches | No, it only warns |
 | Look-alike letters (`qa_confusables.py`) | Same | Not yet, it only warns |
 
 - The full `tools/build_all.py` runs nightly on `main`, once this workflow is on `main`.

@@ -12,6 +12,6 @@ SIZES = (16,)                                              # one drawing for eve
 SCRIPT = dict(tag="seal", lang="lzh-Seal", name="Small Seal")
 GALLERY = ("East Asia", None, None)
 ABOUT = "Small seal characters are tall and narrow, with even strokes and round curves; left and right halves often mirror each other. Each stands in a square box. The words name the modern Chinese character first, then the building blocks by their modern forms."
-FORMS = square_script(globals(), "seal", width=(1.0, .46))      # less extra weight in bold than the other square scripts: up to 30 strokes share one square
+FORMS = square_script(globals(), "seal", width=(1.0, .46), join=True)      # less extra weight in bold than the other square scripts: up to 30 strokes share one square
 _l, _words = samples(FORMS)
 QA = dict(code="Seal", codes="3D000-3FC3F", scale=(0, 1000), ocr=None, letters=_l, words=_words, ref=_l[0], trusted=[], pointed=_words, room=(-400, 1200))

@@ -1,5 +1,5 @@
 # Arbux
-Original open font family: Arbux Sans, Mono and Micro. Main target: a zooming app.
+Original open font family: Arbux Sans, Mono, Easy Read, Joined and Micro. Main target: a zooming app.
 
 ## Where decisions live
 - Design: `docs/design-spec.md`. Only Roger changes rows marked Roger. Update it in the same pull request as any font change.
@@ -15,6 +15,8 @@ Original open font family: Arbux Sans, Mono and Micro. Main target: a zooming ap
 - Font Bakery: `fontbakery check-universal`, with Sans and Mono in separate runs. A mixed run fails on family names.
 
 ## Gotchas
+- Arbux Easy Read has no drawings of its own: `tools/build_easy.py` makes it from the finished Sans, so rebuild it after any change to Sans.
+- Arbux Joined draws its own small letters in `tools/build_joined.py`. Its capitals and signs come from the skeletons of Sans, and their spacing from the masters of Sans. Rebuild it after any change to Sans, then run `python3 tools/qa_joined.py`.
 - `fonts/` and `preview/` are build output. Edit `tools/` and rebuild. If fonts conflict in a merge, rebuild instead of picking a side.
 - Don't change an arc's angular span between weights. It breaks the variable font. Change radii or positions.
 - In `tools/symbols.py`, don't put a helper function directly after an `@sym` line. The decorator registers the helper instead of the symbol.

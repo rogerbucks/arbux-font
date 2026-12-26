@@ -1,2 +1,2 @@
 # Egyptian Hiero: checks not passed yet. check | most misses allowed | reason
-signs | 1270 | Figures redrawn 2026-12-26 (was 1507). People, gods and mammals that differ in one detail still have to be redrawn one by one; more in docs/overseas/ancient-signs.md. 3267 of 4537 nearest to their own published sign (72.0%), 3848 in the first five; median likeness 0.91 LOOK
+signs | 1177 | Figures redrawn twice on 2026-12-26 (1507 at first, then 1270). What is left are mostly signs that differ from a neighbour in one small detail. Two published fonts, measured the same way, agree on 56% of signs; more in docs/overseas/ancient-signs.md. 3360 of 4537 nearest to their own published sign (74.1%), 3982 in the first five; median likeness 0.92 LOOK

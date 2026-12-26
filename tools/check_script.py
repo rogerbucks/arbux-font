@@ -10,6 +10,7 @@ import concurrent.futures, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_script as bs
 import qa_script as qa
+import qa_weight as qw
 from fontTools.ttLib import TTFont
 
 ROOT = bs.bv.ROOT; PREVIEW = f"{ROOT}/preview"; KNOWN = f"{ROOT}/docs/known-misses"
@@ -137,6 +138,11 @@ def main():
         os.makedirs(KNOWN, exist_ok=True); path = f"{KNOWN}/{script}.txt"; keep = [f"{c} | {m:g} | {w}" for c, (m, w) in allowed.items() if c not in new]
         with open(path, "w", encoding="utf8") as f:
             f.write(f"# {bs.NAMES.get(script, script.title())}: checks not passed yet. check | most misses allowed | reason\n" + "\n".join(keep + [f"{c} | {'not run' if n is None else f'{n:g}'} | TODO why. {facts(c, full[c])}" for c, n in new.items()]) + "\n")
+    if w := qw.judge(qw.font(font), qw.english()):          # stroke width: a report, it never blocks (tools/qa_weight.py)
+        dark, _, pale, heavy = w; say = f"{dark:.2f} times as dark as English, {qw.verdict(dark)}; {len(pale)} pale and {len(heavy)} heavy characters"
+        rows.append(("stroke width", "✅ Even" if qw.verdict(dark) == "even" else "🟡 Look", say))
+        if qw.verdict(dark) != "even":
+            print(f"::warning title={script}, stroke width::{say}")
     table = f"### {bs.NAMES.get(script, script.title())}\n| Check | Result | |\n|---|---|---|\n" + "".join(f"| {a} | {b} | {c} |\n" for a, b, c in rows)
     print(table)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

@@ -22,7 +22,7 @@ every size from 5 to 72 px. Single-weight files are a separate output.
 
 ## Pass limits
 
-`tools/qa_optimise.py` checks the four variable fonts and fails the build if any rule is broken.
+`tools/qa_optimise.py` checks the six variable fonts (Easy Read, made from Sans, has the same limits) and fails the build if any rule is broken.
 
 | Rule | Limit |
 |---|---|

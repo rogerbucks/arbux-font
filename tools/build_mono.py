@@ -13,7 +13,7 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, SourceDescriptor, InstanceDescriptor
 from fontTools import varLib
-from glyphs import G, GLYPH_ORDER, P, S, Dot, m
+from glyphs import G as _G, GLYPH_ORDER as _ORDER, P, S, Dot, m
 from accents import _bounds
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import features
@@ -25,6 +25,8 @@ from more_letters import NEW
 from solid import Cut
 import varstroke as vs
 
+G = {n: g for n, g in _G.items() if not n.endswith(".easy")}      # those letters are only for Arbux Easy Read
+GLYPH_ORDER = [n for n in _ORDER if n in G or n not in _G]
 CELL = 620
 MIN_SIDE = 0.10          # of the cell, each side
 FAMILY = "Arbux Mono"
