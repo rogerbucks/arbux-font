@@ -1,0 +1,42 @@
+UGARITIC: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+Ugaritic letters are groups of wedges pressed into clay: upright, lying and hooked. Each wedge has a solid head and a thin tail.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+10380 | 𐎀 | 335 | 27 | alpa: two wedges lying in a row
+U+10381 | 𐎁 | 122 | 75 | beta: two upright wedges standing on two lying wedges in a row
+U+10382 | 𐎂 | 25 | 100 | gamla: one tall upright wedge
+U+10383 | 𐎃 | 25 | 100 | kha: three short upright wedges, one below the other
+U+10384 | 𐎄 | 172 | 73 | delta: three upright wedges standing on three lying wedges in a row
+U+10385 | 𐎅 | 115 | 87 | ho: three long lying wedges, one below the other
+U+10386 | 𐎆 | 237 | 55 | wo: two lying wedges, then two more in a row between them
+U+10387 | 𐎇 | 25 | 100 | zeta: two upright wedges, one below the other
+U+10388 | 𐎈 | 97 | 113 | hota: a lying and an upright wedge that cross, a hook at the right and a small hook below
+U+10389 | 𐎉 | 107 | 102 | tet: a lying and an upright wedge that cross, and a hook at the right
+U+1038A | 𐎊 | 56 | 100 | yod: two columns of three short upright wedges
+U+1038B | 𐎋 | 237 | 55 | kaf: two lying wedges, then a long one between them
+U+1038C | 𐎌 | 107 | 102 | shin: a hook, a tall upright wedge and a shorter leaning one
+U+1038D | 𐎍 | 87 | 100 | lamda: three tall upright wedges side by side
+U+1038E | 𐎎 | 78 | 100 | mem: a lying wedge at the top, then a tall upright one
+U+1038F | 𐎏 | 83 | 102 | dhal: a hook closed at the right by a leaning wedge
+U+10390 | 𐎐 | 494 | 25 | nun: three lying wedges in a row
+U+10391 | 𐎑 | 137 | 102 | zu: two long lying wedges, one below the other, and a hook at the right
+U+10392 | 𐎒 | 51 | 100 | samka: two short upright wedges and a longer one below them in the middle
+U+10393 | 𐎓 | 50 | 102 | ain: one hook
+U+10394 | 𐎔 | 180 | 55 | pu: two long lying wedges, one below the other
+U+10395 | 𐎕 | 56 | 100 | sade: two tall upright wedges side by side
+U+10396 | 𐎖 | 107 | 102 | qopa: a lying wedge and a hook at the right
+U+10397 | 𐎗 | 251 | 55 | rasha: two rows of two lying wedges, then one more between them
+U+10398 | 𐎘 | 52 | 100 | thanna: a hook crossed by a tall upright wedge
+U+10399 | 𐎙 | 159 | 63 | ghain: a long lying wedge crossed by one that rises to the right
+U+1039A | 𐎚 | 393 | 25 | to: one long lying wedge
+U+1039B | 𐎛 | 80 | 125 | i: three long lying wedges and a small upright one below at the left
+U+1039C | 𐎜 | 134 | 75 | u: three upright wedges standing on one long lying wedge
+U+1039D | 𐎝 | 74 | 100 | ssu: a tall upright wedge with three small hooks on each side
+U+1039F | 𐎟 | 70 | 36 | the word divider: one small upright wedge

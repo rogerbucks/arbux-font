@@ -1,0 +1,207 @@
+# Cuneiform combined signs 12000-120E5, made from the base signs. How to read a line: tools/signs.py
+:cuneiform_x_gan2t = w 3 36 78 97 w 32 8 74 48 w 84 18 84 97 w 26 40 26 74 w 43 52 43 86 w 60 64 60 100
+:cuneiform_x_lagarg = w 4 44 96 16 w 4 56 98 97 w 34 50 34 96 w 100 8 100 97 w 72 28 94 40 w 66 46 94 60 w 60 64 94 80
+:cuneiform_x_igig = w 3 6 44 6 w 3 35 22 35 w 3 64 22 64 w 3 94 44 94 k 28 50 18 24 w 54 3 54 97 w 62 50 106 50
+:cuneiform_x_dun3g = w 16 14 121 14 w 16 28 16 80 w 46 22 46 80 w 56 60 116 60 w 3 92 62 92 w 66 4 66 72 w 84 4 84 72 w 102 4 102 72 w 122 4 122 84
+:cuneiform_x_dun3gg = w 40 14 152 14 w 3 30 34 30 w 3 52 34 52 w 3 74 34 74 w 42 28 42 82 w 74 22 74 82 w 86 60 146 60 w 20 94 90 94 w 96 4 96 72 w 114 4 114 72 w 132 4 132 72 w 154 4 154 84
+:cuneiform_x_balag = w 6 22 30 22 w 3 48 30 48 w 6 74 30 74 w 36 16 36 88 w 42 8 128 90 w 42 92 128 10 k 78 14 14 13 k 78 86 14 13 w 116 34 138 34 w 116 66 138 66 w 136 6 152 48 w 152 52 136 94
+:cuneiform_x_en = w 3 75 53 75 w 24 84 24 101 w 58 4 58 71 w 90 4 90 71 w 65 27 87 27 w 65 52 87 52 k 50 82 20 18 k 82 82 20 18
+:cuneiform_x_al = w 3 65 45 65 w 24 42 24 84 w 21 32 45 32 w 50 6 50 78 w 69 22 131 46 w 37 92 131 50 w 136 4 136 97
+:cuneiform_x_ki = w 48 3 11 45 w 68 3 106 45 w 9 55 56 101 w 108 55 60 101 w 40 40 92 40 w 40 62 92 62
+:cuneiform_x_she = k 2 26 20 20 k 2 72 20 20 k 24 26 20 20 k 24 72 20 20 k 46 26 20 20 k 46 72 20 20 k 68 26 20 20 k 68 72 20 20
+:cuneiform_x_she3 = k 2 26 22 20 k 2 72 22 20 k 28 26 22 20 k 28 72 22 20 k 54 26 22 20 k 54 72 22 20
+:cuneiform_x_da = w 6 8 100 8 w 42 16 42 97 w 10 34 36 34 w 10 60 36 60 w 3 88 48 88 w 50 58 84 58 k 84 58 14 20 w 108 4 108 97
+:cuneiform_x_ra = w 22 12 100 12 w 6 40 54 40 w 6 70 54 70 w 26 30 26 92 w 68 30 68 76 w 42 92 102 92 w 106 4 106 97
+:cuneiform_x_bur = w 3 14 34 14 w 3 37 34 37 w 3 60 34 60 w 3 83 34 83 w 40 4 40 97 w 56 2 104 47 w 102 52 56 97
+:cuneiform_x_dimshe = w 3 49 30 49 w 34 12 34 88 w 50 24 50 78 w 46 2 130 80 w 46 97 130 18 w 128 6 184 48 w 128 94 184 51 k 100 50 14 14 k 124 50 14 14 k 148 50 12 13
+:cuneiform_x_dub = w 3 32 52 32 w 3 66 52 66 w 28 44 28 92 w 57 6 146 6 w 60 18 60 86 w 82 15 82 86 w 104 15 104 86 w 126 15 126 86 w 57 94 146 94 w 150 4 150 101
+:cuneiform_x_la = w 22 8 118 8 w 24 26 24 76 w 43 26 43 76 w 62 26 62 76 w 3 53 70 53 w 80 44 80 84 w 94 32 124 32 w 94 60 124 60 w 66 94 126 94 w 132 4 132 97
+:cuneiform_x_gi = w 3 48 143 48 w 26 4 26 97 w 50 3 70 90 w 84 14 100 46 w 104 8 122 46 w 124 3 142 46 w 84 88 104 52 w 114 88 134 52
+:cuneiform_x_gi4 = w 3 14 40 14 w 3 82 40 82 w 3 48 184 48 w 62 4 62 97 w 86 3 108 90 w 124 14 140 46 w 144 8 162 46 w 164 3 182 46 w 124 88 144 52 w 154 88 174 52
+:cuneiform_x_su = w 4 18 90 4 w 6 38 104 38 w 6 62 104 62 w 34 24 34 80 w 54 24 54 80 w 74 24 74 80 w 4 82 92 97 w 98 1 98 98
+:cuneiform_x_esh2 = w 10 6 80 6 w 10 20 10 78 w 28 28 62 28 w 28 50 62 50 w 28 72 62 72 w 3 94 84 94 w 68 -4 68 100
+:cuneiform_x_li = k 2 26 20 20 k 2 72 20 20 k 24 26 20 20 k 24 72 20 20 k 46 26 20 20 k 46 72 20 20 w 74 24 110 24 w 74 48 110 48 w 74 72 110 72 M 114 22 L 114 74 w 112 4 164 46 w 112 94 164 52 w 172 4 172 97
+:cuneiform_x_ish = w 3 14 80 14 w 3 48 26 48 w 3 82 80 82 w 62 6 62 74 k 32 48 22 22 w 90 4 90 97
+:cuneiform_x_kid = w 3 14 104 14 w 3 46 104 46 w 3 78 104 78 w 26 28 26 97 w 50 28 50 97 w 74 28 74 97 w 112 4 112 97
+:cuneiform_x_ku3 = w 6 62 52 0 w 56 -10 98 16 w 92 20 58 56 w 40 20 70 42 w 24 40 54 62 w 12 78 70 114 w 62 58 102 82 w 106 90 76 118 w 50 74 34 100 w 72 86 54 112
+:cuneiform_x_ab2t = w 8 8 50 5 w 8 12 8 52 w 58 8 92 92 w 8 60 90 97
+:cuneiform_x_naga = k 2 30 22 20 k 2 72 22 20 <cuneiform_b_up 42 12 1.1 .9 90> <cuneiform_b_up 42 32 1.1 .9 90> <cuneiform_b_up 42 52 1.1 .9 90> <cuneiform_b_up 42 72 1.1 .9 90> <cuneiform_b_up 68 12 1.1 .9 90> <cuneiform_b_up 68 32 1.1 .9 90> <cuneiform_b_up 68 52 1.1 .9 90> <cuneiform_b_up 68 72 1.1 .9 90> w 90 14 138 48 w 90 88 138 52 w 55 90 55 120
+:cuneiform_x_ne = w 3 21 60 21 w 3 74 32 74 w 80 14 96 44 w 56 38 74 66 w 72 76 96 98 w 34 62 50 86 w 106 24 154 24 w 106 71 154 71 w 160 4 160 95
+:cuneiform_x_lum = w 4 38 76 92 w 14 18 84 70 w 26 0 90 46 w 96 90 150 58 w 94 68 150 36 w 92 46 150 14 w 154 54 222 97 w 154 32 222 75 w 154 10 222 53
+:cuneiform_x_ga = w 14 6 96 6 w 14 36 90 36 w 14 64 90 64 w 14 94 96 94 w 4 20 4 97 w 98 8 98 94 w 116 34 116 72 w 136 38 136 66 w 108 2 170 46 w 108 98 170 54
+:cuneiform_x_bi = w 3 16 90 16 w 3 82 90 81 w 32 62 32 108 w 58 62 58 108 w 108 32 108 72 w 97 0 181 46 w 97 98 181 52
+:cuneiform_x_tug2 = w 6 4 60 4 w 6 18 6 84 w 24 34 58 34 w 24 64 58 64 w 3 95 60 95 w 68 0 68 100
+:cuneiform_x_shita = w 14 26 14 97 w 8 4 90 43 w 8 92 90 52 w 96 1 96 100
+:cuneiform_x_gan2 = w 21 10 105 10 w 3 72 106 72 w 24 44 24 97 w 46 44 46 97 w 68 44 68 97 w 90 44 90 97 w 110 4 110 97
+:cuneiform_x_kisim_l = <12056 0 8 .8 .82> k 94 50 42 46 
+:cuneiform_x_arm = w 34 -18 3 -2 w 34 18 3 2 k 42 0 12 13 k 42 -26 12 13 k 42 26 12 13 k 58 0 12 13 k 58 -26 12 13 k 58 26 12 13 k 88 -14 -12 12 k 88 14 -12 12 w 122 0 92 0 w 106 -20 106 20 w 118 -14 96 12 w 118 14 96 -12 w 64 64 64 44
+:cuneiform_x_ezm = w 3 22 24 22 w 3 58 24 58 w 28 4 28 80 w 40 5 66 5 w 74 4 74 80 w 80 22 101 22 w 80 58 101 58 w 24 86 82 86 M 34 34 L 57 66 M 45 20 L 68 52 M 34 52 L 57 20 M 45 66 L 68 34
+:cuneiform_x_hub2 = w 7 4 7 80 w 36 4 36 80 w 52 10 102 47 w 16 94 102 53 k 100 50 32 28 w 140 4 140 95
+:cuneiform_x_lal2 = w 6 4 6 72 w 22 6 66 6 w 28 28 28 97 w 46 32 90 32
+:cuneiform_x_hag = w 3 14 34 14 w 3 38 34 38 w 3 62 34 62 w 3 86 34 86 <12129 40 0>
+:cuneiform_x_engan = w 3 75 88 75 w 24 84 24 101 w 98 4 98 71 w 130 4 130 71 w 105 27 126 27 w 105 52 126 52 k 90 82 20 18 k 122 82 20 18 <cuneiform_x_gan2t 4 0 .85 .66>
+:cuneiform_x_nun2 = <12263 0 0 1 .55> <12263 0 56 1 .55>
+12001 / W 0.85 w 12 4 12 97 <12000 19.4 17 0.882 0.753> w 74 4 74 50 w 74 42 74 97 / a times a: the sign a with a inside
+12002 / W 0.9 w 12 4 12 97 <12041 28.7 20 0.435 0.6> w 94 4 94 50 w 94 42 94 97 / a times bad: the sign a with bad inside
+12003 / W 0.75 w 12 4 12 97 <cuneiform_x_gan2t 27.6 5 0.815 0.87> w 110 4 110 50 w 110 42 110 97 / a times gan2 tenu: the sign a with gan2 tenu inside
+12004 / W 0.8 w 12 4 12 97 <12129 18.4 17 0.892 0.753> w 110 4 110 50 w 110 42 110 97 / a times ha: the sign a with ha inside
+12005 / W 0.85 w 12 4 12 97 <12146 28.7 16.9 0.633 0.769> w 106 4 106 50 w 106 42 106 97 / a times igi: the sign a with igi inside
+12006 / W 0.75 w 12 4 12 97 <cuneiform_x_lagarg 26.6 4.8 0.854 0.899> w 126 4 126 50 w 126 42 126 97 / a times lagar gunu: the sign a with lagar gunu inside
+12007 / W 0.7 w 12 4 12 97 <12232 24.3 5.5 0.573 0.909> w 154 4 154 50 w 154 42 154 97 / a times mush: the sign a with mush inside
+12008 / W 0.75 w 12 4 12 97 <12295 24.4 8.7 0.704 0.83> w 132 4 132 50 w 132 42 132 97 / a times sag: the sign a with sag inside
+1200B / W 0.7 w 3 34 56 34 w 3 70 56 70 w 54 33 127 11 w 54 70 131 94 w 131 4 131 97 <1203E 70.5 33 0.489 0.402> / ab times ash2: the sign ab with ash2 inside
+1200C / W 0.6 w 3 34 56 34 w 3 70 56 70 w 54 33 171 11 w 54 70 175 94 w 175 4 175 97 <cuneiform_x_dun3g 82 28.2 0.655 0.443> / ab times dun3 gunu: the sign ab with dun3 gunu inside
+1200D / W 0.7 w 3 34 56 34 w 3 70 56 70 w 54 33 147 11 w 54 70 151 94 w 151 4 151 97 <120F2 70.6 33 0.465 0.348> / ab times gal: the sign ab with gal inside
+1200E / W 0.65 w 3 34 56 34 w 3 70 56 70 w 54 33 133 11 w 54 70 137 94 w 137 4 137 97 <cuneiform_x_gan2t 70.1 24.9 0.642 0.511> / ab times gan2 tenu: the sign ab with gan2 tenu inside
+1200F / W 0.7 w 3 34 56 34 w 3 70 56 70 w 54 33 127 11 w 54 70 131 94 w 131 4 131 97 <12129 63.9 27 0.622 0.505> / ab times ha: the sign ab with ha inside
+12010 / W 0.65 w 3 34 56 34 w 3 70 56 70 w 54 33 153 11 w 54 70 157 94 w 157 4 157 97 <cuneiform_x_igig 80.2 30.7 0.602 0.426> / ab times igi gunu: the sign ab with igi gunu inside
+12011 / W 0.7 w 3 34 56 34 w 3 70 56 70 w 54 33 149 11 w 54 70 153 94 w 153 4 153 97 <12153 73.3 29.1 0.624 0.449> / ab times imin: the sign ab with imin inside
+12012 / W 0.7 w 3 34 56 34 w 3 70 56 70 w 54 33 123 11 w 54 70 127 94 w 127 4 127 97 <121B8 70.3 31.3 0.568 0.429> / ab times lagab: the sign ab with lagab inside
+12013 / W 0.65 w 3 34 56 34 w 3 70 56 70 w 54 33 143 11 w 54 70 147 94 w 147 4 147 97 <122C0 70.7 29 0.422 0.478> / ab times shesh: the sign ab with shesh inside
+12014 / W 0.85 <1200A> k 66 51 24 20 k 82 51 24 20 k 98 51 20 20 / ab times u plus u plus u: the sign ab with three nested hooks inside
+12015 / W 0.8 <1200A> w 100 24 117 34 w 96 38 117 49 w 92 52 117 64 w 88 66 117 79 / ab gunu: the sign ab with four small slanting wedges inside
+12017 / W 0.6 k 3 49 42 46 w 49 4 250 48 w 49 94 250 49 <cuneiform_x_balag 46 24.5 0.671 0.5> / ab2 times balag: the pointed frame ab2 with balag inside
+12018 / W 0.65 k 3 49 42 46 w 49 4 205 48 w 49 94 205 49 <cuneiform_x_gan2t 45.6 22 0.79 0.5> / ab2 times gan2 tenu: the pointed frame ab2 with gan2 tenu inside
+12019 / W 0.62 k 3 49 42 46 w 49 4 270 48 w 49 94 270 49 <12228 42.4 26.7 0.467 0.422> <cuneiform_x_en 85.3 27.3 0.566 0.396> / ab2 times me plus en: the pointed frame ab2 with me and en inside
+1201A / W 0.65 k 3 49 42 46 w 49 4 200 48 w 49 94 200 49 <122AE 42.4 23.5 0.626 0.485> / ab2 times sha3: the pointed frame ab2 with sha3 inside
+1201B / W 0.7 k 3 49 42 46 w 49 4 190 48 w 49 94 190 49 <122FA 46.5 23.8 0.515 0.561> / ab2 times tak4: the pointed frame ab2 with tak4 inside
+1201E / W 0.85 k 36 50 -32 30 w 44 10 44 82 w 50 5 103 8 w 40 90 113 90 w 109 5 109 88 w 117 48 163 48 <1209F 52 14.8 1 0.718> / ak times erin2: the sign ak with erin2 inside
+1201F / W 0.75 k 36 50 -32 30 w 44 10 44 82 w 50 5 150 8 w 40 90 160 90 w 156 5 156 88 w 164 48 210 48 <cuneiform_x_shita 54.4 21.4 0.455 0.566> <12111 107.1 19.6 0.618 0.602> / ak times shita plus gish: the sign ak with shita and gish inside
+12021 / W 0.58 w 3 65 45 65 w 15 40 15 80 w 29 40 29 80 w 21 34 45 34 w 48 6 48 78 w 67 6 67 72 w 69 16 189 46 w 37 92 189 50 w 192 4 192 97 <cuneiform_x_al 82.7 31.5 0.436 0.376> / al times al: the pointed frame al with al inside
+12022 / W 0.667 w 3 65 45 65 w 15 40 15 80 w 29 40 29 80 w 21 34 45 34 w 48 6 48 78 w 67 6 67 72 w 69 16 187 46 w 37 92 187 50 w 190 4 190 97 <12076 80.6 29.4 0.479 0.398> / al times dim2: the pointed frame al with dim2 inside
+12023 / W 0.7 w 3 65 45 65 w 15 40 15 80 w 29 40 29 80 w 21 34 45 34 w 48 6 48 78 w 67 6 67 72 w 69 16 167 46 w 37 92 167 50 w 170 4 170 97 <12111 82 29.4 0.655 0.398> / al times gish: the pointed frame al with gish inside
+12024 / W 0.65 w 3 65 45 65 w 15 40 15 80 w 29 40 29 80 w 21 34 45 34 w 48 6 48 78 w 67 6 67 72 w 69 16 175 46 w 37 92 175 50 w 178 4 178 97 <12129 76.3 29.4 0.595 0.398> / al times ha: the pointed frame al with ha inside
+12025 / W 0.58 w 3 65 45 65 w 15 40 15 80 w 29 40 29 80 w 21 34 45 34 w 48 6 48 78 w 67 6 67 72 w 69 16 189 46 w 37 92 189 50 w 192 4 192 97 <12191 82.3 29.5 0.563 0.366> / al times kad3: the pointed frame al with kad3 inside
+12026 / W 0.6 w 3 65 45 65 w 15 40 15 80 w 29 40 29 80 w 21 34 45 34 w 48 6 48 78 w 67 6 67 72 w 69 16 183 46 w 37 92 183 50 w 186 4 186 97 <cuneiform_x_ki 79.3 28.7 0.525 0.418> / al times ki: the pointed frame al with ki inside
+12027 / W 0.7 w 3 65 45 65 w 15 40 15 80 w 29 40 29 80 w 21 34 45 34 w 48 6 48 78 w 67 6 67 72 w 69 16 173 46 w 37 92 173 50 w 176 4 176 97 <cuneiform_x_she3 82.9 28.4 0.568 0.43> / al times she: the pointed frame al with she inside
+12028 / W 0.6 w 3 65 45 65 w 15 40 15 80 w 29 40 29 80 w 21 34 45 34 w 48 6 48 78 w 67 6 67 72 w 69 16 185 46 w 37 92 185 50 w 188 4 188 97 <12351 82.6 30.5 0.466 0.38> / al times ush: the pointed frame al with ush inside
+1202C / W 0.85 <1202B> k 44 35 13 11 k 60 35 13 11 k 76 35 13 11 k 92 35 13 11 k 44 64 13 11 k 60 64 13 11 k 76 64 13 11 k 92 64 13 11 / amar times she: the sign amar with she inside
+1202E / W 0.75 <1202D 0.9 -20.5 0.716 0.624> <1202D 0.9 43.5 0.716 0.624> / an over an: two signs an, one above the other
+1202F / W 0.7 <1202D 1.1 -20.5 0.648 0.624> <1202D 1.1 43.5 0.648 0.624> <1202D 70 11.5 0.659 0.624> / an three times: three stars of wedges, two stacked and one beside them
+12030 / W 0.6 <1202D 1 5.2 0.67 0.688> <cuneiform_x_naga 72 0 .86 .8> <cuneiform_x_naga 312 80 .86 .8 180> <1202D 381 73.3 0.66 0.66 180> / an plus naga opposing an plus naga: a star and the sign naga, face to face with the same pair turned round
+12031 / W 0.5 <cuneiform_x_arm 128 50> <cuneiform_x_arm 128 50 1 1 180> <cuneiform_x_arm 128 50 .78 1 90> <cuneiform_x_arm 128 50 .78 1 270> / an plus naga squared: four arms round a crossing, each with small hooks and a star at its end
+12035 / W 0.75 w 3 49 32 49 w 36 14 36 84 w 36 10 128 47 w 36 90 128 51 w 50 34 66 44 w 78 42 94 50 w 50 56 66 66 k 128 49 26 26 w 162 4 162 97 / arad times kur: the sign arad with kur inside
+12039 / W 1 w 12 18 72 82 / ash zida tenu: one wedge that slants down to the right
+1203A / W 1 w 64 76 4 12 / ash kaba tenu: one wedge that slants up to the left, its head at the foot
+1203B / W 0.62 w 3 34 62 34 w 3 68 62 68 <cuneiform_x_tug2 69.9 -6 0.708 0.5> <cuneiform_x_tug2 69.9 54 0.708 0.5> <cuneiform_x_tug2 129.9 -6 0.708 0.5> <cuneiform_x_tug2 129.9 54 0.708 0.5> <1227D 180.4 4.8 0.968 0.941> / ash over ash tug2 over tug2 tug2 over tug2 pap: two lying wedges, four small boxes with lines inside, and a cross
+1203C / W 1 w 3 20 91 20 w 3 49 91 49 w 3 78 91 78 / ash over ash over ash: three lying wedges, one above the other
+1203D / W 0.85 w 6 36 64 94 w 27 15 85 73 w 48 -6 106 52 w 6 64 64 6 w 27 85 85 27 w 48 106 106 48 / ash over ash over ash crossing ash over ash over ash: three slanting wedges crossed by three others
+12045 / W 0.75 <12044 0.3 -10.2 0.884 0.559> <12044 0.3 53.8 0.884 0.559> / bal over bal: two signs bal, one above the other
+1204A / W 0.75 w 3 16 90 16 w 3 82 90 81 w 97 2 212 47 w 97 96 212 50 w 100 24 100 76 w 118 28 118 72 <12000 128.8 26.2 0.765 0.452> / bi times a: the sign bi with a inside
+1204B / W 0.7 w 3 16 90 16 w 3 82 90 81 w 97 2 226 47 w 97 96 226 50 w 100 24 100 76 w 118 28 118 72 <120FB 129.9 26.2 0.677 0.462> / bi times gar: the sign bi with gar inside
+1204C / W 0.6 w 3 16 90 16 w 3 82 90 81 w 97 2 250 47 w 97 96 250 50 w 100 24 100 76 w 118 28 118 72 <cuneiform_x_igig 136.4 26.7 0.524 0.447> / bi times igi gunu: the sign bi with igi gunu inside
+1204E / W 0.75 <1204D -3.2 -14.2 0.694 0.719> <1204D -3.2 41.8 0.694 0.719> <1200A 112 0> / bu over bu ab: two signs bu, one above the other, before the sign ab
+1204F / W 0.62 <1204D -3.2 -14.2 0.694 0.719> <1204D -3.2 41.8 0.694 0.719> w 124 34 124 84 w 136 26 234 26 w 136 42 234 42 w 136 58 234 58 w 136 74 234 74 w 186 12 186 90 w 232 2 246 48 w 246 50 232 97 w 254 49 340 49 w 272 22 272 80 w 288 22 288 80 w 304 22 304 80 w 320 22 320 80 w 336 2 350 48 w 350 50 336 97 / bu over bu un: two signs bu, one above the other, before the sign un
+12050 / W 0.8 w 3 14 58 14 w 3 84 58 84 w 32 -8 32 42 w 32 106 32 56 w 22 38 58 38 w 22 60 58 60 w 64 4 64 44 w 64 94 64 54 k 66 49 44 42 w 118 4 118 97 / bu crossing bu: two signs bu that cross, with a large hook and an upright wedge
+12052 / W 0.75 <12051 0.5 -9 0.831 0.477> <12051 0.5 55 0.831 0.477> / bulug over bulug: two signs bulug, one above the other
+12057 / W 0.775 <cuneiform_x_kisim_l> w 138 4 241 36 w 138 96 241 64 k 229 50 30 32 <12000 116.1 26.1 0.824 0.473> <12226 161.5 31.8 0.489 0.367> / dag kisim5 times a plus mash: the wide fish-shaped frame dag kisim5 with a and mash inside
+12058 / W 0.775 <cuneiform_x_kisim_l> w 138 4 226 36 w 138 96 226 64 k 214 50 30 32 <1202B 124.3 29.6 0.561 0.411> / dag kisim5 times amar: the wide fish-shaped frame dag kisim5 with amar inside
+12059 / W 0.688 <cuneiform_x_kisim_l> w 138 4 256 36 w 138 96 256 64 k 244 50 30 32 <cuneiform_x_balag 124.1 25.5 0.644 0.49> / dag kisim5 times balag: the wide fish-shaped frame dag kisim5 with balag inside
+1205A / W 0.75 <cuneiform_x_kisim_l> w 138 4 232 36 w 138 96 232 64 k 220 50 30 32 <cuneiform_x_bi 124.6 28 0.472 0.407> / dag kisim5 times bi: the wide fish-shaped frame dag kisim5 with bi inside
+1205B / W 0.725 <cuneiform_x_kisim_l> w 138 4 248 36 w 138 96 248 64 k 236 50 30 32 <cuneiform_x_ga 123.9 27.1 0.53 0.458> / dag kisim5 times ga: the wide fish-shaped frame dag kisim5 with ga inside
+1205C / W 0.688 <cuneiform_x_kisim_l> w 138 4 291 36 w 138 96 291 64 k 279 50 30 32 <cuneiform_x_ga 124 27.1 0.506 0.458> <12226 217.7 31.8 0.422 0.367> / dag kisim5 times ga plus mash: the wide fish-shaped frame dag kisim5 with ga and mash inside
+1205D / W 0.75 <cuneiform_x_kisim_l> w 138 4 246 36 w 138 96 246 64 k 234 50 30 32 <cuneiform_x_gi 124.2 26.6 0.614 0.468> / dag kisim5 times gi: the wide fish-shaped frame dag kisim5 with gi inside
+1205E / W 0.861 <cuneiform_x_kisim_l> w 138 4 228 36 w 138 96 228 64 k 216 50 30 32 <12108 124.5 30.5 0.494 0.411> / dag kisim5 times gir2: the wide fish-shaped frame dag kisim5 with gir2 inside
+1205F / W 0.812 <cuneiform_x_kisim_l> w 138 4 226 36 w 138 96 226 64 k 214 50 30 32 <1211E 124.3 27.5 0.556 0.489> / dag kisim5 times gud: the wide fish-shaped frame dag kisim5 with gud inside
+12060 / W 0.85 <cuneiform_x_kisim_l> w 138 4 226 36 w 138 96 226 64 k 214 50 30 32 <12129 126.9 23.9 0.703 0.516> / dag kisim5 times ha: the wide fish-shaped frame dag kisim5 with ha inside
+12061 / W 0.85 <cuneiform_x_kisim_l> w 138 4 226 36 w 138 96 226 64 k 214 50 30 32 <12155 119.8 17.7 0.771 0.571> / dag kisim5 times ir: the wide fish-shaped frame dag kisim5 with ir inside
+12062 / W 0.75 <cuneiform_x_kisim_l> w 138 4 275 36 w 138 96 275 64 k 263 50 30 32 <12155 120.7 17.7 0.667 0.571> <121FB 197.3 31.8 0.568 0.367> / dag kisim5 times ir plus lu: the wide fish-shaped frame dag kisim5 with ir and lu inside
+12063 / W 0.875 <cuneiform_x_kisim_l> w 138 4 226 36 w 138 96 226 64 k 214 50 30 32 <12195 121.1 22 0.617 0.5> / dag kisim5 times kak: the wide fish-shaped frame dag kisim5 with kak inside
+12064 / W 0.688 <cuneiform_x_kisim_l> w 138 4 246 36 w 138 96 246 64 k 234 50 30 32 <cuneiform_x_la 124 23.9 0.667 0.527> / dag kisim5 times la: the wide fish-shaped frame dag kisim5 with la inside
+12065 / W 0.812 <cuneiform_x_kisim_l> w 138 4 226 36 w 138 96 226 64 k 214 50 30 32 <121FB 135 26.1 0.676 0.484> / dag kisim5 times lu: the wide fish-shaped frame dag kisim5 with lu inside
+12066 / W 0.725 <cuneiform_x_kisim_l> w 138 4 289 36 w 138 96 289 64 k 277 50 30 32 <121FB 124.3 26.1 0.568 0.484> <12227 175.6 31.8 0.473 0.36> / dag kisim5 times lu plus mash2: the wide fish-shaped frame dag kisim5 with lu and mash2 inside
+12067 / W 0.65 <cuneiform_x_kisim_l> w 138 4 258 36 w 138 96 258 64 k 246 50 30 32 <cuneiform_x_lum 124.2 27 0.45 0.485> / dag kisim5 times lum: the wide fish-shaped frame dag kisim5 with lum inside
+12068 / W 0.688 <cuneiform_x_kisim_l> w 138 4 246 36 w 138 96 246 64 k 234 50 30 32 <cuneiform_x_ne 124.4 26.1 0.548 0.468> / dag kisim5 times ne: the wide fish-shaped frame dag kisim5 with ne inside
+12069 / W 0.85 <cuneiform_x_kisim_l> w 138 4 245 36 w 138 96 245 64 k 233 50 30 32 <1227D 118.6 18.9 0.613 0.647> <1227D 165.6 26.4 0.613 0.492> / dag kisim5 times pap plus pap: the wide fish-shaped frame dag kisim5 with pap and pap inside
+1206A / W 0.85 <cuneiform_x_kisim_l> w 138 4 226 36 w 138 96 226 64 k 214 50 30 32 <122DB 132.1 26.1 0.644 0.484> / dag kisim5 times si: the wide fish-shaped frame dag kisim5 with si inside
+1206B / W 0.812 <cuneiform_x_kisim_l> w 138 4 226 36 w 138 96 226 64 k 214 50 30 32 <122FA 129.2 23.7 0.614 0.585> / dag kisim5 times tak4: the wide fish-shaped frame dag kisim5 with tak4 inside
+1206C / W 0.806 <cuneiform_x_kisim_l> w 138 4 285 36 w 138 96 285 64 k 273 50 30 32 <12311 124.4 21.1 0.549 0.579> <12108 183.8 35.2 0.407 0.313> / dag kisim5 times u2 plus gir2: the wide fish-shaped frame dag kisim5 with u2 and gir2 inside
+1206D / W 0.812 <cuneiform_x_kisim_l> w 138 4 226 36 w 138 96 226 64 k 214 50 30 32 <12351 124.3 26.2 0.569 0.44> / dag kisim5 times ush: the wide fish-shaped frame dag kisim5 with ush inside
+12075 / W 0.7 w 3 49 33 49 w 36 12 36 90 w 52 24 52 78 w 40 2 128 84 w 40 97 128 14 w 126 -2 196 48 w 126 102 196 52 k 112 49 15 15 k 134 49 15 15 k 156 49 14 14 / dim times she: the sign dim with she inside
+12078 / W 0.72 k 3 26 24 22 k 3 74 24 22 w 28 -4 92 47 w 28 104 92 52 <1219C 83.5 3.8 0.718 0.923> w 172 20 206 20 w 172 40 200 40 w 172 60 200 60 w 172 80 206 80 k 206 50 46 46 w 264 4 264 97 / din kaskal u gunu dish: the signs din and kaskal, a large hook with four lying wedges, and an upright wedge
+1207B / W 0.8 <1207A -0.1 -12.3 1.026 0.581> <1207A -0.1 51.7 1.026 0.581> / du over du: two signs du, one above the other
+1207C / W 0.8 w 9 20 66 34 k 66 34 23 21 w 3 74 54 74 w 54 74 126 74 w 96 16 122 16 w 96 30 122 30 w 96 44 122 44 w 96 58 122 58 w 128 4 128 97 / du gunu: the sign du with four small lying wedges at the right
+1207D / W 0.8 w 9 24 79 37 k 79 37 23 21 w 3 70 54 70 w 54 70 117 70 w 119 4 119 97 k 32 10 18 15 k 64 8 18 15 k 32 92 18 15 k 64 92 18 15 / du sheshig: the sign du with two small hooks above and two below
+1207F / W 0.6 w 3 34 56 34 w 3 66 57 66 w 22 43 22 95 w 41 43 41 95 w 57 6 196 6 w 60 18 60 86 w 80 16 80 86 w 97 16 97 86 <cuneiform_x_esh2 110 22.4 0.667 0.596> w 182 16 182 86 w 57 95 196 95 w 200 4 200 101 / dub times esh2: the sign dub with esh2 inside
+12086 / W 0.75 w 16 15 130 15 w 22 28 22 80 w 54 22 54 80 w 62 54 130 54 w 3 90 70 90 w 74 4 74 64 w 89 4 89 64 w 104 4 104 64 w 119 4 119 64 w 137 4 137 78 / dun3 gunu: the sign dun3 with four small upright wedges
+12087 / W 0.7 w 40 15 158 15 w 3 30 38 30 w 3 44 38 44 w 3 58 38 58 w 3 72 38 72 w 46 28 46 82 w 82 22 82 82 w 90 54 158 54 w 20 92 98 92 w 102 4 102 64 w 117 4 117 64 w 132 4 132 64 w 147 4 147 64 w 165 4 165 78 / dun3 gunu gunu: the sign dun3 with four small upright wedges and four lying ones at the left
+1208B / W 0.7 w 3 20 78 20 w 8 41 78 41 w 8 71 78 71 w 3 94 74 94 w 56 28 56 102 <1227D 3.4 35.8 0.548 0.588> w 76 0 92 48 w 91 44 72 108 / e times pap: the sign e with pap inside
+1208C / W 0.62 w 3 -4 62 -4 w 8 9 62 9 w 8 22 62 22 w 3 35 62 35 w 34 -2 34 44 w 62 -12 74 16 w 74 16 60 46 <12263 81.8 -12.4 0.724 0.593> w 3 60 62 60 w 8 73 62 73 w 8 86 62 86 w 3 99 62 99 w 34 62 34 108 w 62 52 74 80 w 74 80 60 110 <12263 81.8 51.6 0.724 0.593>  / e over e nun over nun: two signs e beside two signs nun, each pair one above the other
+1208E / W 0.52 w 9 16 9 92 w 20 28 20 92 w 31 40 31 92 w 42 52 42 92 w 18 13 207 13 w 29 25 207 25 w 40 37 207 37 w 51 49 207 49 w 3 102 211 102 w 211 4 211 102 <12000 44.2 59.7 0.647 0.333> <12129 81.3 59.7 0.514 0.333> <cuneiform_x_da 138.3 59.7 0.552 0.333> / e2 times a plus ha plus da: the stepped sign e2 with a, ha and da inside
+1208F / W 0.65 w 9 16 9 92 w 20 28 20 92 w 31 40 31 92 w 42 52 42 92 w 18 13 106 13 w 29 25 106 25 w 40 37 106 37 w 51 49 106 49 w 3 102 110 102 w 110 4 110 102 <120FB 43.9 61.8 0.677 0.308> / e2 times gar: the stepped sign e2 with gar inside
+12090 / W 0.58 w 9 16 9 92 w 20 28 20 92 w 31 40 31 92 w 42 52 42 92 w 18 13 155 13 w 29 25 155 25 w 40 37 155 37 w 51 49 155 49 w 3 102 159 102 w 159 4 159 102 <1222A 50.9 59.2 0.54 0.352> / e2 times mi: the stepped sign e2 with mi inside
+12091 / W 0.65 w 9 16 9 92 w 20 28 20 92 w 31 40 31 92 w 42 52 42 92 w 18 13 106 13 w 29 25 106 25 w 40 37 106 37 w 51 49 106 49 w 3 102 110 102 w 110 4 110 102 <122A9 45.3 59.3 0.84 0.344> / e2 times sal: the stepped sign e2 with sal inside
+12092 / W 0.65 w 9 16 9 92 w 20 28 20 92 w 31 40 31 92 w 42 52 42 92 w 18 13 115 13 w 29 25 115 25 w 40 37 115 37 w 51 49 115 49 w 3 102 119 102 w 119 4 119 102 <cuneiform_x_she 50.7 58.8 0.628 0.36> / e2 times she: the stepped sign e2 with she inside
+12093 / W 0.75 w 9 16 9 92 w 20 28 20 92 w 31 40 31 92 w 42 52 42 92 w 18 13 106 13 w 29 25 106 25 w 40 37 106 37 w 51 49 106 49 w 3 102 110 102 w 110 4 110 102 <1230B 50.7 59.3 0.667 0.344> / e2 times u: the stepped sign e2 with u inside
+12098 / W 0.7 w 3 78 75 78 w 24 86 24 104 w 80 4 80 71 w 107 4 107 71 w 87 23 105 23 w 87 36 105 36 w 87 48 105 48 w 87 60 105 60 k 74 80 20 18 k 101 80 20 18 <cuneiform_x_gan2 4.3 9.8 0.579 0.559> / en times gan2: the sign en with gan2 inside
+12099 / W 0.7 w 3 78 71 78 w 24 86 24 104 w 76 4 76 71 w 103 4 103 71 w 83 23 101 23 w 83 36 101 36 w 83 48 101 48 w 83 60 101 60 k 70 80 20 18 k 97 80 20 18 <cuneiform_x_gan2t 3.9 0.8 0.716 0.652> / en times gan2 tenu: the sign en with gan2 tenu inside
+1209A / W 0.8 w 3 78 57 78 w 24 86 24 104 w 62 4 62 71 w 89 4 89 71 w 69 23 87 23 w 69 36 87 36 w 69 48 87 48 w 69 60 87 60 k 56 80 20 18 k 83 80 20 18 <12228 -2.8 14.2 0.733 0.462> / en times me: the sign en with me inside
+1209B / W 0.62 <cuneiform_x_en -38.7 37 0.95 0.95 -45> <cuneiform_x_en 95 -22.7 0.95 0.95 45> / en crossing en: two slanting signs en that cross
+1209C / W 1.107 <12097> <12097 206 101 1 1 180> / en opposing en: two signs en face to face, the second turned upside down
+1209D / W 0.6 <cuneiform_x_en 3.4 -8.5 0.62 0.62 0> <cuneiform_x_en 146.6 -22.6 0.62 0.62 90> <cuneiform_x_en 154.6 118.5 0.62 0.62 180> <cuneiform_x_en 11.5 132.6 0.62 0.62 270> / en squared: four signs en that turn round a middle
+120A2 / W 0.8 w 11 28 46 28 w 10 37 10 70 w 11 71 46 71 w 52 4 52 94 w 64 8 120 8 w 124 4 124 94 w 133 28 164 28 w 133 71 170 71 w 166 14 166 88 w 42 97 139 97 <12000 63.4 23.6 0.882 0.602> / ezen times a: the tall frame ezen with a inside
+120A3 / W 0.7 w 11 28 46 28 w 10 37 10 70 w 11 71 46 71 w 52 4 52 94 w 64 8 151 8 w 155 4 155 94 w 164 28 195 28 w 164 71 201 71 w 197 14 197 88 w 42 97 170 97 <12000 55.4 23.6 0.882 0.602> <121F2 105.2 26.5 0.485 0.58> / ezen times a plus lal: the tall frame ezen with a and lal inside
+120A4 / W 0.65 w 11 28 46 28 w 10 37 10 70 w 11 71 46 71 w 52 4 52 94 w 64 8 167 8 w 171 4 171 94 w 180 28 211 28 w 180 71 217 71 w 213 14 213 88 w 42 97 186 97 <12000 55.4 23.6 0.882 0.602> <cuneiform_x_lal2 107.6 23.6 0.571 0.602> / ezen times a plus lal times lal: the tall frame ezen with a and lal and lal inside
+120A5 / W 0.75 w 11 28 46 28 w 10 37 10 70 w 11 71 46 71 w 52 4 52 94 w 64 8 128 8 w 132 4 132 94 w 141 28 172 28 w 141 71 178 71 w 174 14 174 88 w 42 97 147 97 <1202D 64.2 23.6 0.614 0.602> / ezen times an: the tall frame ezen with an inside
+120A6 / W 0.85 w 11 28 46 28 w 10 37 10 70 w 11 71 46 71 w 52 4 52 94 w 64 8 126 8 w 130 4 130 94 w 139 28 170 28 w 139 71 176 71 w 172 14 172 88 w 42 97 145 97 <12041 64.6 26 0.452 0.56> / ezen times bad: the tall frame ezen with bad inside
+120A7 / W 0.62 w 11 28 46 28 w 10 37 10 70 w 11 71 46 71 w 52 4 52 94 w 64 8 154 8 w 158 4 158 94 w 167 28 198 28 w 167 71 204 71 w 200 14 200 88 w 42 97 173 97 <cuneiform_x_dun3g 64 23.5 0.672 0.636> / ezen times dun3 gunu: the tall frame ezen with dun3 gunu inside
+120A8 / W 0.58 w 11 28 46 28 w 10 37 10 70 w 11 71 46 71 w 52 4 52 94 w 64 8 172 8 w 176 4 176 94 w 185 28 216 28 w 185 71 222 71 w 218 14 218 88 w 42 97 191 97 <cuneiform_x_dun3gg 64.1 23.5 0.649 0.622> / ezen times dun3 gunu gunu: the tall frame ezen with dun3 gunu gunu inside
+120A9 / W 0.72 w 11 28 46 28 w 10 37 10 70 w 11 71 46 71 w 52 4 52 94 w 64 8 122 8 w 126 4 126 94 w 135 28 166 28 w 135 71 172 71 w 168 14 168 88 w 42 97 141 97 <12129 57.6 23.6 0.649 0.602> / ezen times ha: the tall frame ezen with ha inside
+120AA / W 0.65 w 11 28 46 28 w 10 37 10 70 w 11 71 46 71 w 52 4 52 94 w 64 8 148 8 w 152 4 152 94 w 161 28 192 28 w 161 71 198 71 w 194 14 194 88 w 42 97 167 97 <cuneiform_x_hag 64.2 23.6 0.597 0.602> / ezen times ha gunu: the tall frame ezen with ha gunu inside
+120AB / W 0.68 w 11 28 46 28 w 10 37 10 70 w 11 71 46 71 w 52 4 52 94 w 64 8 132 8 w 136 4 136 94 w 145 28 176 28 w 145 71 182 71 w 178 14 178 88 w 42 97 151 97 <cuneiform_x_igig 64.3 24.2 0.563 0.596> / ezen times igi gunu: the tall frame ezen with igi gunu inside
+120AC / W 0.72 w 11 28 46 28 w 10 37 10 70 w 11 71 46 71 w 52 4 52 94 w 64 8 132 8 w 136 4 136 94 w 145 28 176 28 w 145 71 182 71 w 178 14 178 88 w 42 97 151 97 <1219C 60.9 27.1 0.563 0.538> / ezen times kaskal: the tall frame ezen with kaskal inside
+120AD / W 0.45 <cuneiform_x_ezm 0 20 .72 .66> <cuneiform_x_ezm 118 20 .72 .66> <cuneiform_x_ezm 59 -24 .72 .66> <cuneiform_x_ezm 59 64 .72 .66> / ezen times kaskal squared: four small frames ezen in a cross, each with crossed lines inside
+120AE / W 0.55 w 11 28 46 28 w 10 37 10 70 w 11 71 46 71 w 52 4 52 94 w 64 8 128 8 w 132 4 132 94 w 141 28 172 28 w 141 71 178 71 w 174 14 174 88 w 42 97 147 97 <cuneiform_x_ku3 62.8 23.5 0.54 0.547> / ezen times ku3: the tall frame ezen with ku3 inside
+120AF / W 0.58 w 11 28 46 28 w 10 37 10 70 w 11 71 46 71 w 52 4 52 94 w 64 8 158 8 w 162 4 162 94 w 171 28 202 28 w 171 71 208 71 w 204 14 204 88 w 42 97 177 97 <cuneiform_x_la 64 23.5 0.651 0.624> / ezen times la: the tall frame ezen with la inside
+120B0 / W 0.75 w 11 28 46 28 w 10 37 10 70 w 11 71 46 71 w 52 4 52 94 w 64 8 126 8 w 130 4 130 94 w 139 28 170 28 w 139 71 176 71 w 172 14 172 88 w 42 97 145 97 <cuneiform_x_lal2 62.3 23.6 0.619 0.602> / ezen times lal times lal: the tall frame ezen with lal and lal inside
+120B1 / W 0.58 w 11 28 46 28 w 10 37 10 70 w 11 71 46 71 w 52 4 52 94 w 64 8 172 8 w 176 4 176 94 w 185 28 216 28 w 185 71 222 71 w 218 14 218 88 w 42 97 191 97 <cuneiform_x_li 64.8 23.6 0.576 0.602> / ezen times li: the tall frame ezen with li inside
+120B2 / W 0.72 w 11 28 46 28 w 10 37 10 70 w 11 71 46 71 w 52 4 52 94 w 64 8 124 8 w 128 4 128 94 w 137 28 168 28 w 137 71 174 71 w 170 14 170 88 w 42 97 143 97 <121FB 64 23.5 0.676 0.615> / ezen times lu: the tall frame ezen with lu inside
+120B3 / W 0.7 w 11 28 46 28 w 10 37 10 70 w 11 71 46 71 w 52 4 52 94 w 64 8 134 8 w 138 4 138 94 w 147 28 178 28 w 147 71 184 71 w 180 14 180 88 w 42 97 153 97 <12311 64 17.2 0.659 0.737> / ezen times u2: the tall frame ezen with u2 inside
+120B4 / W 0.8 w 11 28 46 28 w 10 37 10 70 w 11 71 46 71 w 52 4 52 94 w 64 8 120 8 w 124 4 124 94 w 133 28 164 28 w 133 71 170 71 w 166 14 166 88 w 42 97 139 97 <12313 62.5 23.7 0.575 0.583> / ezen times ud: the tall frame ezen with ud inside
+120B6 / W 0.6 w 17 14 112 14 w 17 32 104 32 w 17 47 104 47 w 17 62 104 62 w 17 84 112 84 w 7 26 7 104 w 42 22 42 78 w 57 22 57 78 w 72 22 72 78 w 87 22 87 78 w 110 18 110 95 w 126 30 126 78 w 142 34 142 72 w 158 38 158 66 w 120 0 200 47 w 120 98 200 51 / ga gunu: the sign ga with four small upright wedges across its lines
+120B8 / W 0.56 w 9 18 223 19 w 3 87 228 87 w 23 61 23 120 w 45 61 45 120 w 229 4 229 97 <12000 52 28 0.706 0.495> <cuneiform_x_da 96.7 28 0.59 0.495> <12129 167.1 28 0.568 0.495> / ga2 times a plus da plus ha: the open box ga2 with a, da and ha inside
+120B9 / W 0.65 w 9 18 148 19 w 3 87 153 87 w 23 61 23 120 w 45 61 45 120 w 154 4 154 97 <12000 52 28 0.706 0.495> <12129 92.1 28 0.568 0.495> / ga2 times a plus ha: the open box ga2 with a and ha inside
+120BA / W 0.68 w 9 18 140 19 w 3 87 145 87 w 23 61 23 120 w 45 61 45 120 w 146 4 146 97 <12000 52 28 0.706 0.495> <12146 92.7 28 0.408 0.505> / ga2 times a plus igi: the open box ga2 with a and igi inside
+120BB / W 0.65 w 9 18 160 19 w 3 87 165 87 w 23 61 23 120 w 45 61 45 120 w 166 4 166 97 <cuneiform_x_ab2t 56.3 27.5 0.524 0.5> <122F0 112.2 5.5 0.444 0.937> / ga2 times ab2 tenu plus tab: the open box ga2 with ab2 tenu and tab inside
+120BC / W 0.72 <120B7> <1202D 59.3 28 0.568 0.495> / ga2 times an: the open box ga2 with an inside
+120BD / W 0.9 <120B7> <12038 61.4 4 0.523 1> / ga2 times ash: the open box ga2 with ash inside
+120BE / W 0.58 w 9 18 180 19 w 3 87 185 87 w 23 61 23 120 w 45 61 45 120 w 186 4 186 97 <1203E 59.1 30 0.468 0.474> <120F2 112.2 30 0.423 0.411> / ga2 times ash2 plus gal: the open box ga2 with ash2 and gal inside
+120BF / W 0.85 <120B7> <12041 59.7 22.3 0.435 0.613> / ga2 times bad: the open box ga2 with bad inside
+120C0 / W 0.6 w 9 18 166 19 w 3 87 171 87 w 23 61 23 120 w 45 61 45 120 w 172 4 172 97 <12047 59.3 27.7 0.41 0.575> <cuneiform_x_ra 100.1 28 0.56 0.495> / ga2 times bar plus ra: the open box ga2 with bar and ra inside
+120C1 / W 0.65 w 9 18 123 19 w 3 87 128 87 w 23 61 23 120 w 45 61 45 120 w 129 4 129 97 <cuneiform_x_bur 58.8 29 0.554 0.484> / ga2 times bur: the open box ga2 with bur inside
+120C2 / W 0.56 w 9 18 180 19 w 3 87 185 87 w 23 61 23 120 w 45 61 45 120 w 186 4 186 97 <cuneiform_x_bur 59.1 29 0.475 0.484> <cuneiform_x_ra 114.1 28 0.56 0.495> / ga2 times bur plus ra: the open box ga2 with bur and ra inside
+120C3 / W 0.6 w 9 18 129 19 w 3 87 134 87 w 23 61 23 120 w 45 61 45 120 w 135 4 135 97 <cuneiform_x_da 58.7 28 0.59 0.495> / ga2 times da: the open box ga2 with da inside
+120C4 / W 0.65 w 9 18 123 19 w 3 87 128 87 w 23 61 23 120 w 45 61 45 120 w 129 4 129 97 <12072 57.3 27.5 0.528 0.463> / ga2 times di: the open box ga2 with di inside
+120C5 / W 0.58 w 9 18 165 19 w 3 87 170 87 w 23 61 23 120 w 45 61 45 120 w 171 4 171 97 <cuneiform_x_dimshe 58.9 29 0.541 0.484> / ga2 times dim times she: the open box ga2 with dim and she inside
+120C6 / W 0.56 w 9 18 153 19 w 3 87 158 87 w 23 61 23 120 w 45 61 45 120 w 159 4 159 97 <cuneiform_x_dub 58.7 30.2 0.585 0.454> / ga2 times dub: the open box ga2 with dub inside
+120C7 / W 0.62 w 9 18 137 19 w 3 87 142 87 w 23 61 23 120 w 45 61 45 120 w 143 4 143 97 <12096 55 29.2 0.551 0.418> / ga2 times el: the open box ga2 with el inside
+120C8 / W 0.54 w 9 18 212 19 w 3 87 217 87 w 23 61 23 120 w 45 61 45 120 w 218 4 218 97 <12096 55.6 29.2 0.488 0.418> <cuneiform_x_la 129.8 28 0.574 0.495> / ga2 times el plus la: the open box ga2 with el and la inside
+120C9 / W 0.6 w 9 18 127 19 w 3 87 132 87 w 23 61 23 120 w 45 61 45 120 w 133 4 133 97 <cuneiform_x_en 58.7 26 0.606 0.505> / ga2 times en: the open box ga2 with en inside
+120CA / W 0.52 w 9 18 165 19 w 3 87 170 87 w 23 61 23 120 w 45 61 45 120 w 171 4 171 97 <cuneiform_x_engan 58.4 25.9 0.705 0.515> / ga2 times en times gan2 tenu: the open box ga2 with en and gan2 tenu inside
+120CB / W 0.65 w 9 18 123 19 w 3 87 128 87 w 23 61 23 120 w 45 61 45 120 w 129 4 129 97 <cuneiform_x_gan2t 58.4 23.7 0.691 0.533> / ga2 times gan2 tenu: the open box ga2 with gan2 tenu inside
+120CC / W 0.72 <120B7> <120FB 56.9 28 0.677 0.505> / ga2 times gar: the open box ga2 with gar inside
+120CD / W 0.6 w 9 18 147 19 w 3 87 152 87 w 23 61 23 120 w 45 61 45 120 w 153 4 153 97 <cuneiform_x_gi 58.8 28.5 0.571 0.489> / ga2 times gi: the open box ga2 with gi inside
+120CE / W 0.58 w 9 18 165 19 w 3 87 170 87 w 23 61 23 120 w 45 61 45 120 w 171 4 171 97 <cuneiform_x_gi4 58.9 28.5 0.541 0.489> / ga2 times gi4: the open box ga2 with gi4 inside
+120CF / W 0.55 w 9 18 198 19 w 3 87 203 87 w 23 61 23 120 w 45 61 45 120 w 204 4 204 97 <cuneiform_x_gi4 58.9 28.5 0.541 0.489> <12000 159 28 0.706 0.495> / ga2 times gi4 plus a: the open box ga2 with gi4 and a inside
+120D0 / W 0.633 w 9 18 192 19 w 3 87 197 87 w 23 61 23 120 w 45 61 45 120 w 198 4 198 97 <12108 59.4 32.6 0.383 0.43> <cuneiform_x_su 129.3 29.5 0.54 0.474> / ga2 times gir2 plus su: the open box ga2 with gir2 and su inside
+120D1 / W 0.56 w 9 18 215 19 w 3 87 220 87 w 23 61 23 120 w 45 61 45 120 w 221 4 221 97 <12129 53.1 28 0.568 0.495> <121FB 109.8 28 0.568 0.505> <cuneiform_x_esh2 160.8 31.8 0.568 0.442> / ga2 times ha plus lu plus esh2: the open box ga2 with ha, lu and esh2 inside
+120D2 / W 0.75 <120B7> <1212C 59.3 8.8 0.556 0.885> / ga2 times hal: the open box ga2 with hal inside
+120D3 / W 0.55 w 9 18 194 19 w 3 87 199 87 w 23 61 23 120 w 45 61 45 120 w 200 4 200 97 <1212C 59.1 8.8 0.467 0.885> <cuneiform_x_la 109.7 28 0.589 0.495> / ga2 times hal plus la: the open box ga2 with hal and la inside
+120D4 / W 0.55 w 9 18 210 19 w 3 87 215 87 w 23 61 23 120 w 45 61 45 120 w 216 4 216 97 <1212D 57.8 27.4 0.541 0.511> <cuneiform_x_li 114.5 28 0.518 0.495> / ga2 times hi plus li: the open box ga2 with hi and li inside
+120D5 / W 0.68 w 9 18 135 19 w 3 87 140 87 w 23 61 23 120 w 45 61 45 120 w 141 4 141 97 <cuneiform_x_hub2 56.9 28 0.511 0.505> / ga2 times hub2: the open box ga2 with hub2 inside
+120D6 / W 0.62 w 9 18 121 19 w 3 87 126 87 w 23 61 23 120 w 45 61 45 120 w 127 4 127 97 <cuneiform_x_igig 58.9 28.5 0.524 0.489> / ga2 times igi gunu: the open box ga2 with igi gunu inside
+120D7 / W 0.57 w 9 18 219 19 w 3 87 224 87 w 23 61 23 120 w 45 61 45 120 w 225 4 225 97 <cuneiform_x_ish 58.8 28 0.552 0.495> <12137 116.1 28.1 0.468 0.479> <12038 177.3 4 0.386 1> / ga2 times ish plus hu plus ash: the open box ga2 with ish, hu and ash inside
+120D8 / W 0.78 w 9 18 121 19 w 3 87 126 87 w 23 61 23 120 w 45 61 45 120 w 127 4 127 97 <12195 56.9 23.7 0.45 0.523> / ga2 times kak: the open box ga2 with kak inside
+120D9 / W 0.68 w 9 18 123 19 w 3 87 128 87 w 23 61 23 120 w 45 61 45 120 w 129 4 129 97 <1219C 55.6 29 0.544 0.481> / ga2 times kaskal: the open box ga2 with kaskal inside
+120DA / W 0.6 w 9 18 125 19 w 3 87 130 87 w 23 61 23 120 w 45 61 45 120 w 131 4 131 97 <cuneiform_x_kid 58.9 28 0.532 0.495> / ga2 times kid: the open box ga2 with kid inside
+120DB / W 0.58 w 9 18 174 19 w 3 87 179 87 w 23 61 23 120 w 45 61 45 120 w 180 4 180 97 <cuneiform_x_kid 58.9 28 0.532 0.495> <121F2 127.3 27.8 0.515 0.561> / ga2 times kid plus lal: the open box ga2 with kid and lal inside
+120DC / W 0.52 w 9 18 170 19 w 3 87 175 87 w 23 61 23 120 w 45 61 45 120 w 176 4 176 97 <cuneiform_x_ku3 57.6 31.1 0.48 0.406> <1202D 115.9 24.8 0.523 0.559> / ga2 times ku3 plus an: the open box ga2 with ku3 and an inside
+120DD / W 0.55 w 9 18 145 19 w 3 87 150 87 w 23 61 23 120 w 45 61 45 120 w 151 4 151 97 <cuneiform_x_la 58.7 26.9 0.605 0.516> / ga2 times la: the open box ga2 with la inside
+120DE / W 0.57 w 9 18 166 19 w 3 87 171 87 w 23 61 23 120 w 45 61 45 120 w 172 4 172 97 <12228 54.1 26.2 0.533 0.458> <cuneiform_x_en 99.7 26 0.586 0.505> / ga2 times me plus en: the open box ga2 with me and en inside
+120DF / W 0.6 w 9 18 163 19 w 3 87 168 87 w 23 61 23 120 w 45 61 45 120 w 169 4 169 97 <1222A 59.4 27.4 0.552 0.523> / ga2 times mi: the open box ga2 with mi inside
+120E0 / W 0.68 w 9 18 123 19 w 3 87 128 87 w 23 61 23 120 w 45 61 45 120 w 129 4 129 97 <12263 58.9 28 0.533 0.505> / ga2 times nun: the open box ga2 with nun inside
+120E1 / W 0.55 w 9 18 127 19 w 3 87 132 87 w 23 61 23 120 w 45 61 45 120 w 133 4 133 97 <cuneiform_x_nun2 58.8 23.9 0.571 0.519> / ga2 times nun over nun: the open box ga2 with nun over nun inside
+120E2 / W 0.8 <120B7> <1227A 59.5 28 0.485 0.505> / ga2 times pa: the open box ga2 with pa inside
+120E3 / W 0.78 <120B7> <122A9 57 27.4 0.88 0.511> / ga2 times sal: the open box ga2 with sal inside
+120E4 / W 0.52 w 9 18 175 19 w 3 87 180 87 w 23 61 23 120 w 45 61 45 120 w 181 4 181 97 <122AC 58.9 28 0.824 0.505> / ga2 times sar: the open box ga2 with sar inside
+120E5 / W 0.72 w 9 18 125 19 w 3 87 130 87 w 23 61 23 120 w 45 61 45 120 w 131 4 131 97 <cuneiform_x_she 59.2 26.8 0.674 0.535> / ga2 times she: the open box ga2 with she inside

@@ -1,0 +1,213 @@
+# Linear A, part b: compound signs, vessels, letter-like signs and rare signs. How to read a line: tools/signs.py
+:lineara_b_wheel = O 0 0 16.5 M 0 -16.5 L 0 16.5 M -16.5 0 L 16.5 0
+:lineara_b_face = O 0 0 21 D -8 -6 .6 D 8 -6 .6 D 0 8 .6
+:lineara_b_zig = M 0 0 L 18 17 L 0 34 M 5 29 L 21 42 L 2 59
+:lineara_b_curls = M -21 -14 C -30 -4 -25 9 -13 9 C -6 9 0 5 0 -2 C 0 5 6 9 13 9 C 25 9 30 -4 21 -14
+:lineara_b_anchor = M -11 -22 C -18 -17 -22 -9 -22 0 L 22 0 C 22 -9 18 -17 11 -22
+:lineara_b_ya = M 0 97 L 0 4 L -11 4 C -26 4 -34 14 -34 26 C -34 39 -26 48 -11 48 L 0 48 L -58 97
+:lineara_b_loop = M 32 97 L 32 28 C 32 10 26 2 16 2 C 8 2 4 7 4 14 C 4 24 13 30 26 30
+:lineara_b_plus = M -16 0 L 16 0 M 0 -17 L 0 17
+:lineara_b_smile = D 5 5 .6 D 19 10 .6 D 33 13 .6 D 48 13 .6 D 62 10 .6 D 76 5 .6
+:lineara_b_arc = D 5 95 .6 D 19 90 .6 D 33 88 .6 D 48 88 .6 D 62 90 .6 D 76 95 .6
+:lineara_b_comb = M 0 33 L 51 33 L 51 0 M 26 0 L 26 33
+:lineara_b_hook = M 4 8 C 16 -3 39 0 39 22 C 39 46 8 66 5 97
+:lineara_b_ticks = M 11 18 L 26 23 M 7 33 L 22 38
+:lineara_b_two = M 13 8 C 24 -2 47 0 47 20 C 47 44 20 72 5 96
+:lineara_b_pi = M -13 0 L 13 0 M -13 13 L -13 21 M 0 13 L 0 21 M 13 13 L 13 21 M 0 34 L 0 53
+:lineara_b_gate = M 6 4 L 56 4 M 4 20 L 4 38 M 31 20 L 31 38 M 58 20 L 58 38
+:lineara_b_dome = M 4 3 L 4 97 L 73 97 C 73 68 62 45 39 45 C 22 45 9 58 4 78 M 7 74 L 68 74
+:lineara_b_cone = M -31 0 L 31 0 L 0 49 Z M -31 49 L 31 49
+:lineara_b_stand = M -24 -55 L -4 0 M 18 -43 L 4 0 M -20 -43 L 18 -43 M -14 -26 L 12 -26 M -13 0 L 13 0 M -29 -37 L -13 -53
+:lineara_b_man = M 0 -27 L 0 0 M -12 67 L -24 67 L 0 0 L 30 67 L 41 67 M -10 27 L 12 27 M -15 43 L 19 43
+:lineara_b_flag = M 0 0 L -27 -17 L -27 17 Z
+:lineara_b_hut = M 0 -27 L 0 67 M 0 2 C -15 17 -24 40 -24 67 M 0 2 C 15 17 24 40 24 67 M -21 40 L 21 40
+:lineara_b_phi = M 4 4 L 53 4 M 28.5 4 L 28.5 97 O 28.5 27 16.5
+:lineara_b_dee = M 0 -14 L -9 -14 C -18 -14 -21 -6 -21 0 C -21 6 -18 14 -9 14 L 0 14 Z
+:lineara_b_frame = M 70 4 L 4 4 L 4 97 M 4 38 L 70 38 L 70 97
+:lineara_b_table = M 4 97 L 4 41 L 70 41 M 4 61 L 70 61 L 70 97 M 37 61 L 37 97 M 14 93 L 27 80 M 46 87 L 59 74
+:lineara_b_hide = M 4 4 L 26 4 L 26 14 C 26 30 47 30 55 21 L 62 36 C 36 42 36 84 67 86 L 4 97 Z
+:lineara_b_sprout = M 13 64 L 25 78 L 37 64 M 25 78 L 25 93
+:lineara_b_yard = M 4 4 L 22 4 L 22 39 M 4 4 L 4 39 L 40 39 L 44 21 L 4 21
+:lineara_b_goblet = M 4 26 L 21 45 O 32.5 52 11 M 32.5 63 L 32.5 96 M 19 96 L 46 96
+:lineara_b_beast = M 4 26 L 72 26 L 85 19 C 98 2 82 -1 74 6 M 57 61 L 57 43 C 57 34 64 30 71 27 M 75 25 L 78 61 M 86 18 L 95 61 M 54 61 L 61 61 M 74 61 L 82 61 M 91 61 L 99 61
+:lineara_b_tall = M 39 43 L 5 96 L 73 96 Z M 7 48 L 24 66 M 71 48 L 54 66
+:lineara_b_squat = M 30 5 L 7 42 L 53 42 Z M 4 5 L 18 23 M 56 5 L 42 23
+:lineara_b_bracket = M 0 0 L 0 23 M 53 0 L 53 23 M 0 11 L 53 11
+:lineara_b_cup = M 40 96 L 15 42 L 77 42 L 53 96 M 28 96 L 65 96 M 4 62 L 24 62 M 68 62 L 88 62
+:lineara_b_ell = M 57 4 C 44 0 40 6 40 12 C 40 18 45 22 54 22 L 54 29 M 23 3 L 23 29
+:lineara_b_jar = M 18 4 L 55 4 L 47 32 C 75 46 76 68 58 80 C 52 84 50 88 50 97 L 23 97 C 23 88 21 84 15 80 C -2 68 -2 46 26 32 Z M 21 14 C 9 10 4 15 4 22 C 4 31 13 34 25 28
+:lineara_b_crook = M 49 47 C 40 38 25 42 26 56 C 27 68 40 72 40 84
+:lineara_b_basket = M 4 20 L 100 20 L 81 96 L 23 96 Z M 5 20 C -2 -4 26 -4 20 20 M 99 20 C 106 -4 78 -4 84 20 M 43 31 L 78 66 M 34 40 L 69 75 M 25 49 L 60 84 M 61 31 L 26 66 M 70 40 L 35 75 M 79 49 L 44 84
+:lineara_b_limbs = M 4 3 C 24 6 40 16 42 28 L 7 46 M 7 36 L 7 50 D 43 47 .6 M 54 31 L 79 44 C 89 50 79 73 69 71 L 48 61 L 32 91 C 28 98 22 97 17 94 L 9 89 C 2 85 4 80 8 73 L 14 63
+:lineara_b_ray = D 8 25 .85 M 8 44 L 8 97 M 24 10 L 42 3 M 26 23 L 43 23 M 24 36 L 42 43
+:lineara_b_quarter = M 0 -49 L 0 0 L -43 0 C -43 -27 -30 -49 0 -49 M -39 -24 L 0 -24 M -18 -46 L -18 0
+:lineara_b_eye = M 38 79 C 38 105 76 102 76 80 C 76 71 72 66 67 63 D 57 78 .6
+:lineara_b_box = B 4 35 52 96 M 4 55 L 52 55 M 4 76 L 52 76
+:lineara_b_late = M 50 50 C 62 36 84 42 76 60 C 72 69 58 84 50 97
+:lineara_b_wedge = M 36 0 L 0 27 L 36 27 M 21 11 L 21 27
+:lineara_b_small = M 14 39 C 22 34 32 36 31 48 C 30 58 18 66 10 76 M 9 48 L 18 54 M 4 59 L 12 64
+106B0 / M 8 4 L 74 4 M 18 4 C 22 26 4 24 4 42 C 4 62 22 76 32 96 M 64 4 C 60 26 78 24 78 42 C 78 62 60 76 50 96 M 24 96 L 58 96 M 27 52 L 27 42 C 27 24 55 24 55 42 L 55 52 / a416-vas: a wide jar with an arch drawn on its belly
+106B1 / W 0.8 <lineara_b_basket> / a417-vas: a basket with two round ears and a woven lattice
+106B2 / <lineara_b_limbs> / a418-vas: an animal head vessel with a horn, an ear, an eye and a broad muzzle
+106B3 / M 4 3 L 4 97 M 4 36 L 52 14 <lineara_b_plus 36 66> / a501: a post with a rising arm, and a small cross below it
+106B4 / M 28 3 L 28 97 <lineara_b_comb 28 3> M 5 48 C 5 74 48 74 48 48 M 28 81 L 52 81 / a502: a post with a two-toothed comb on top and a bowl and a bar below
+106B5 / <lineara_b_ya 68 0> M 4 28 L 4 83 M 4 54 L 36 41 / a503: a reversed R tied by a slanting bar to a short post
+106B6 / M 28 3 L 28 97 M 4 28 L 53 28 M 28 67 L 86 67 M 66 49 L 66 86 / a504: a tall cross with a smaller cross joined at its lower right
+106B7 / M 28 3 L 28 97 M 4 28 L 53 28 M 4 48 L 53 48 M 4 67 L 86 67 M 67 49 L 67 86 / a505: a post with three bars, the lowest ending in a small cross
+106B8 / <lineara_b_gate> M 31 54 L 31 97 <lineara_b_face 69 77> / a506: a bar over three short strokes and a post, with a dotted disc beside it
+106B9 / <lineara_b_goblet> M 4 26 L 61 26 L 44 45 M 14 4 L 26 26 M 32.5 3 L 32.5 26 M 51 4 L 39 26 / a508: a goblet on a foot with three stalks standing in it
+106BA / W 0.85 <lineara_b_goblet> <lineara_b_beast> M 14 4 L 26 26 M 51 4 L 39 26 / a509: a goblet with two stalks, its rim running into a long-legged beast
+106BB / W 0.85 <lineara_b_goblet> <lineara_b_beast> / a510: a goblet whose rim runs into a long-legged beast
+106BC / W 0.85 <lineara_b_goblet> <lineara_b_beast> M 118 17 L 118 60 M 101 22 C 101 43 135 43 135 22 / a511: a goblet joined to a long-legged beast, with a trident beside it
+106BD / M 38 97 L 38 4 C 15 3 4 7 4 18 C 4 30 15 33 30 33 L 62 33 <lineara_b_anchor 38 72> / a512: a post with a loop on top and an anchor below
+106BE / M 4 16 S 20 3 37 9 56 3 74 9 92 3 107 16 M 56 16 L 56 97 M 38 58 L 73 58 M 38 77 L 73 77 M 30 50 L 44 28 <lineara_b_zig 91 41 .95 .95> / a513: a wavy roof over a post with two bars, a stroke and a zigzag
+106BF / M 28 3 L 28 97 <lineara_b_comb 28 3> <lineara_b_curls 28 68> / a515: a post with a two-toothed comb above and two curls below
+106C0 / W 0.85 M 36 3 L 36 97 M 5 3 L 11 41 M 67 3 L 60 41 L 20 41 C 4 41 4 63 20 63 L 59 63 O 36 17 26 11 / a516: a fork crossed by a ring, over a loop and a post
+106C1 / M 8 3 L 14 32 M 27 3 L 27 32 M 48 3 L 41 32 L 18 32 C 1 32 1 55 18 55 L 42 55 M 27 55 L 27 85 <lineara_b_ya 95 0> / a520: a three-pronged fork on a loop, beside a reversed R
+106C2 / <lineara_b_loop> M 26 30 L 69 30 M 44 3 L 56 21 M 7 47 L 21 66 <lineara_b_zig 54 41 .95 .95> / a521: a looped post with two loose strokes and a zigzag
+106C3 / <lineara_b_bracket 7.5 3 1 1.35> M 34 18 L 34 97 M 5 97 L 34 56 L 63 97 / a523: a bracket on a post with two spreading legs
+106C4 / <lineara_b_jar 49 0> M 4 95 L 26 62 L 48 95 / a524: a small roof shape beside a jar with one handle
+106C5 / <lineara_b_smile> M 12 97 C 13 55 24 28 40 28 C 56 28 67 55 68 97 M 4 71 L 28 71 M 53 71 L 77 71 M 11 46 L 70 46 / a525: an arch crossed by bars with a string of six dots above
+106C6 / W 0.85 <lineara_b_wheel 41 19> M 12 97 C 13 60 24 36 41 36 C 57 36 69 60 70 97 M 4 71 L 28 71 M 54 71 L 78 71 M 12 51 L 70 51 / a526: an arch crossed by bars with a wheel on top
+106C7 / <lineara_b_quarter 86 97 1.05 1.4> M 4 37 L 56 5 M 4 37 L 13 50 M 17 29 L 26 42 M 30 21 L 39 34 M 43 13 L 51 26 / a527: a slanting comb over a barred quarter dome
+106C8 / <lineara_b_gate> M 31 54 L 31 97 <lineara_b_anchor 31 80> / a528: a bar and three short strokes over an anchor
+106C9 / M 26 3 L 26 97 <lineara_b_comb 26 3> <lineara_b_anchor 26 80> / a529: a post with a two-toothed comb above and an anchor below
+106CA / <lineara_b_loop> M 26 30 L 76 30 C 90 30 96 22 96 14 C 96 6 91 2 85 2 C 75 2 72 14 72 28 L 72 42 M 62 57 L 85 51 M 65 70 L 88 64 <lineara_b_anchor 32 80> / a530: two loops on one bar, an anchor below and two dashes
+106CB / W 0.8 <lineara_b_loop> M 26 30 L 71 27 C 82 26 87 20 87 13 C 87 6 82 2 77 2 C 69 2 67 12 67 32 M 56 45 L 76 40 M 59 57 L 79 52 <lineara_b_anchor 32 80> M 67 72 L 84 56 M 79 61 L 93 96 M 83 66 L 113 66 L 98 96 M 88 81 L 105 81 M 83 96 L 107 96 / a531: two loops, an anchor and two dashes with a small footed cup
+106CC / M 4 4 L 70 4 L 61 50 L 13 50 Z D 23 18 .6 D 50 18 .6 D 37 35 .6 M 37 50 L 37 97 <lineara_b_anchor 37 84> / a532: a pot with three dots standing on an anchor
+106CD / M 4 5 C 20 -2 33 4 33 20 L 33 75 M 33 31 L 83 31 M 62 3 L 62 31 M 48 75 L 62 31 L 78 75 <lineara_b_arc 8 1> / a534: a crook joined to a striding figure over a string of six dots
+106CE / <lineara_b_zig 23 3 .85 .81> M 4 97 L 4 61 L 67 61 L 67 97 M 4 79 L 67 79 M 36 79 L 36 97 / a535: a zigzag above a low table with three legs
+106CF / M 4 97 L 4 4 L 67 4 L 67 97 M 4 75 L 67 75 M 36 75 L 36 97 M 36 16 L 21 38 L 51 38 Z M 36 38 L 36 60 M 24 60 L 48 60 / a536: a doorway with a small footed triangle inside
+106D0 / <lineara_b_face 50 24> M 4 58 L 97 58 M 4 96 L 97 96 M 25 58 L 25 96 M 50 58 L 50 96 M 76 58 L 76 96 / a537: a dotted disc over a long rail with three posts
+106D1 / <lineara_b_box> <lineara_b_curls 28 16> / a538: two curls above a box with three layers
+106D2 / W 0.85 <lineara_b_box> <lineara_b_wheel 28 19> / a539: a wheel on top of a box with three layers
+106D3 / M 21 34 L 45 34 L 45 4 L 4 4 L 4 97 L 42 97 L 82 57 C 106 33 104 4 81 3 C 74 3 69 5 64 9 M 65 21 L 78 33 M 58 37 L 71 50 / a540: a square spiral joined to a big hook with two dashes
+106D4 / W 0.85 <lineara_b_wheel 47 19> M 4 3 L 4 97 L 58 97 L 58 80 C 48 80 41 74 41 64 C 41 52 50 44 64 49 / a541: an angle holding a wheel and an open curl
+106D5 / M 4 3 L 4 97 L 52 62 M 4 27 L 18 27 M 4 48 L 18 48 B 37 20 89 48 M 63 3 L 63 97 <lineara_b_face 104 76> / a542: a barred post, a box on a pole and a dotted disc
+106D6 / W 0.85 <lineara_b_loop> M 26 30 L 69 30 M 44 3 L 56 21 M 32 97 L 48 97 L 59 58 L 32 58 M 32 77 L 54 77 M 20 66 L 44 48 / a545: a looped post joined to a small cup, with loose strokes
+106D7 / <lineara_b_cone 35 47> M 35 3 L 35 96 M 18 20 L 52 20 / a547: a cross standing in a cone on a flat foot
+106D8 / <lineara_b_dome> / a548: a post beside a dome with a bar across it
+106D9 / <lineara_b_dome> D 22 5 .6 D 29 15 .6 D 37 24 .6 D 47 31 .6 D 58 37 .6 D 70 42 .6 / a549: a dome beside a post, with six dots sloping down over it
+106DA / <lineara_b_dome> <lineara_b_curls 38 16> M 38 14 L 38 45 / a550: a barred dome with two curls on a stem above
+106DB / W 0.85 <lineara_b_dome> M 22 3 L 24 17 M 38 3 L 38 17 M 54 3 L 51 17 L 28 17 C 14 17 14 32 28 32 L 54 32 M 38 32 L 38 45 / a551: a barred dome with a small fork and loop on top
+106DC / W 0.85 <lineara_b_dome> <lineara_b_wheel 38 19> / a552: a barred dome with a wheel above it
+106DD / <lineara_b_ya 95 0> M 4 3 L 4 72 C 4 82 12 86 20 86 C 42 86 56 60 45 32 M 22 36 C 14 60 19 68 31 61 D 33 45 .6 / a553: a deep hook round a curl and a dot, beside a reversed R
+106DE / M 4 3 L 4 44 M 58 3 L 58 44 M 4 24 L 58 24 M 31 24 L 31 97 O 31 71 26 M 5 71 L 57 71 / a554: a tall bracket standing on a large wheel
+106DF / <lineara_b_phi 49 0> <lineara_b_face 24 76> M 54 57 L 101 57 M 60 75 L 95 75 / a555: a barred ring on a post with two bars, beside a dotted disc
+106E0 / <lineara_b_squat 11 5 1.02 1.15> <lineara_b_arc 0 -14> / a556: a triangle with two raised arms over a string of dots
+106E1 / <lineara_b_tall> <lineara_b_bracket 12.5 3 1 1> M 39 14 L 39 43 / a557: a triangle with raised arms under a bracket on a stem
+106E2 / <lineara_b_tall> <lineara_b_curls 39 16> M 39 14 L 39 43 / a559: a triangle with raised arms and two curls on a stem
+106E3 / W 0.85 <lineara_b_squat 0 0 1 .95> <lineara_b_squat 0 54 1 1.02> / a563: two triangles with raised arms, one above the other
+106E4 / <lineara_b_zig 23 3 .95 .95> <lineara_b_arc 0 -14> / a564: a zigzag above a string of six dots
+106E5 / M 4 58 C 22 88 42 96 62 96 C 85 95 100 86 103 78 L 103 64 L 58 64 C 40 64 28 71 20 78 M 20 78 L 46 47 M 78 64 L 78 93 <lineara_b_yard 59 0> / a565: a boat with a raised prow, and a small barred box above
+106E6 / M 4 58 C 22 88 42 96 66 96 C 92 95 108 86 110 78 L 110 13 L 84 13 L 84 94 M 110 64 L 60 64 C 42 64 28 71 20 78 M 20 78 L 43 48 M 55 64 L 55 33 L 110 33 / a566: a boat with a raised prow and a stepped cabin
+106E7 / W 0.85 <lineara_b_man 31 30> <lineara_b_flag 31 30> <lineara_b_wheel 76 30> M 31 30 L 60 30 / a568: a standing figure like a ladder, with a flag and a wheel on a rod
+106E8 / <lineara_b_man 31 30 1 1> <lineara_b_flag 31 30> <lineara_b_hut 103 30> M 31 30 L 125 30 / a569: a ladder-like figure with a flag, joined by a rod to an arched frame
+106E9 / <lineara_b_man 57 30> M 57 30 L 33 47 L 33 23 M 57 30 L 7 16 M 25 3 C 10 2 1 16 5 28 C 7 34 11 37 16 38 / a570: a ladder-like figure with a flag, carrying a bow behind it
+106EA / <lineara_b_man 31 30> <lineara_b_flag 31 30> M 31 30 L 81 30 M 62 11 C 87 11 87 49 62 49 / a571: a ladder-like figure with a flag, holding a bow straight out
+106EB / <lineara_b_man 31 30> <lineara_b_flag 31 30> M 31 30 L 81 43 M 70 19 C 90 30 84 58 60 57 / a572: a ladder-like figure with a flag, holding a bow tilted down
+106EC / <lineara_b_phi> M 28.5 63 L 54 63 / a573: a barred ring on a post with one short arm
+106ED / <lineara_b_phi> M 6 57 L 51 57 M 12 76 L 45 76 / a574: a barred ring on a post with two bars below
+106EE / <lineara_b_phi> M 78 44 L 62 44 C 48 44 45 50 45 57 C 45 65 50 70 62 70 L 87 70 M 52 97 L 76 44 L 98 97 M 76 70 L 76 97 / a575: a barred ring on a post beside a looped, three-legged frame
+106EF / W 0.8 <lineara_b_phi> M 43 57 L 59 43 L 73 57 L 88 43 L 102 57 M 88 43 L 88 97 M 63 74 L 73 65 M 77 73 L 99 73 M 77 87 L 99 87 / a576: a barred ring on a post beside a zigzag branch with two bars
+106F0 / W 0.85 <lineara_b_phi> M 55 43 L 55 97 M 83 43 L 83 97 M 55 53 L 83 53 M 55 69 L 83 69 M 55 85 L 83 85 / a577: a barred ring on a post beside a ladder
+106F1 / <lineara_b_phi> <lineara_b_face 68 76> / a578: a barred ring on a post beside a dotted disc
+106F2 / <lineara_b_phi> <lineara_b_zig 53 43 .95 .92> / a579: a barred ring on a post beside a zigzag
+106F3 / <lineara_b_phi> <lineara_b_plus 61 66> / a580: a barred ring on a post beside a small cross
+106F4 / <lineara_b_phi> <lineara_b_late> / a581: a barred ring on a post beside a hooked stroke
+106F5 / <lineara_b_phi> <lineara_b_late> M 53 74 L 81 74 / a582: a barred ring on a post beside a crossed hook
+106F6 / <lineara_b_phi> <lineara_b_late> M 67 73 L 84 97 / a583: a barred ring on a post beside a hook with two legs
+106F7 / <lineara_b_phi> <lineara_b_dee 80 44> M 92 38 L 101 38 M 92 51 L 101 51 M 47 71 L 71 71 M 59 71 L 59 97 / a584: a barred ring on a post beside a half ring with two dashes and a T
+106F8 / <lineara_b_phi> <lineara_b_dee 69 64> M 81 58 L 90 58 M 81 71 L 90 71 / a585: a barred ring on a post beside a half ring with two dashes
+106F9 / W 0.8 <lineara_b_phi> <lineara_b_dee 76 44> <lineara_b_dee 76 83> M 88 32 L 96 32 M 88 44 L 96 44 M 88 56 L 96 56 M 88 71 L 96 71 M 88 83 L 96 83 M 88 95 L 96 95 / a586: a barred ring on a post beside two half rings, each with three dashes
+106FA / W 0.85 <lineara_b_cone 38 55 1 .84> M 38 27 L 38 96 O 10 15 8 O 38 10 8 O 66 15 8 M 17 30 L 29 45 M 59 30 L 47 45 / a587: a cone holding a stalk, two leaves and three round flowers
+106FB / W 0.85 <lineara_b_frame> M 37 38 L 37 97 M 21 49 L 37 63 L 53 49 M 21 65 L 37 79 L 53 65 M 21 81 L 37 95 L 53 81 / a588: a high frame with an ear of corn hanging inside
+106FC / <lineara_b_frame 0 0 1.1 1> M 54 38 L 54 97 M 14 54 L 29 71 L 44 54 M 29 71 L 29 97 / a589: a high frame on three posts with a forked sprout inside
+106FD / W 0.85 M 60 4 L 4 4 L 4 97 M 4 38 L 60 38 L 60 97 M 32 38 L 32 97 M 14 87 L 22 77 M 42 76 L 50 66 M 77 44 L 77 4 L 115 4 L 115 44 M 77 22 L 115 22 M 96 22 L 96 48 / a591: a high frame with two strokes inside and a small gate beside it
+106FE / W 0.85 M 63 4 L 4 4 L 4 97 M 4 38 L 99 38 M 60 97 L 60 20 L 99 20 L 99 60 M 32 38 L 32 97 M 14 87 L 22 77 M 42 76 L 50 66 M 79 38 L 79 63 / a592: a high frame with two strokes inside, joined to a small gate
+106FF / W 0.8 <lineara_b_table> <lineara_b_ell> M 23 28 L 54 28 / a594: a three-legged table with a small angle and curl above
+10700 / W 0.8 <lineara_b_table 0 -13 1 1.13> <lineara_b_ell 0 0 1 1.1> / a595: a three-legged table with a post and a curl standing on it
+10701 / W 0.85 <lineara_b_table> <lineara_b_wheel 37 20> / a596: a three-legged table with a wheel on top
+10702 / M 70 4 L 4 4 L 4 97 M 4 38 L 67 38 M 31 38 L 31 97 <lineara_b_quarter 92 97> / a598: a high frame with a barred quarter dome at its foot
+10703 / <lineara_b_hide> <lineara_b_sprout> <lineara_b_plus 82 66> / a600: a stretched hide with a sprout on it, and a cross beside it
+10704 / W 0.85 <lineara_b_hide> <lineara_b_sprout> <lineara_b_wedge 68 42> / a601: a stretched hide with a sprout on it, and a barred wedge beside it
+10705 / <lineara_b_hide> <lineara_b_plus 82 66> / a602: a stretched hide with a cross beside it
+10706 / W 0.85 <lineara_b_hide> <lineara_b_wedge 68 42> / a603: a stretched hide with a barred wedge beside it
+10707 / M 45 97 L 45 16 L 4 16 L 4 97 L 77 97 L 84 59 L 4 59 <lineara_b_zig 59 3 .9 .77> / a604: a stepped box with a zigzag above its lower part
+10708 / M 76 97 L 76 4 L 66 4 C 50 4 42 15 42 26 C 42 38 50 48 66 48 L 76 48 M 66 48 C 32 50 8 68 4 97 M 34 86 C 40 91 36 97 31 96 C 20 94 20 66 43 66 C 66 66 66 94 55 96 C 50 97 46 91 52 86 / a606: a reversed R with a pair of spirals under its leg
+10709 / W 0.85 <lineara_b_hook> <lineara_b_ticks> <lineara_b_pi 62 44> / a608: a hook with two dashes beside a bar over short strokes
+1070A / <lineara_b_hook 6 0> <lineara_b_ticks 5 0> M 4 64 L 57 64 M 4 55 L 4 74 M 57 55 L 57 74 / a609: a hook with two dashes crossed by a bar with closed ends
+1070B / <lineara_b_hook> <lineara_b_ticks> <lineara_b_plus 51 67> / a610: a hook with two dashes beside a small cross
+1070C / M 35 3 C 48 10 40 18 34 24 C 25 34 33 45 47 41 M 82 12 C 55 22 34 55 31 97 M 6 20 L 22 20 M 4 39 L 18 39 M 60 50 L 57 69 M 73 45 L 73 65 M 85 35 L 91 56 / a611: a curled head on a long curved neck, with loose strokes round it
+1070D / <lineara_b_hook 8 0> <lineara_b_ticks 7 0> M 13 57 L 53 57 M 7 74 L 47 74 M 4 96 L 28 96 / a612: a hook with two dashes, crossed by two bars, on a short foot
+1070E / M 12 97 C 12 62 22 37 40 37 C 58 37 68 62 69 97 M 11 56 L 70 56 M 4 75 L 28 75 M 53 75 L 77 75 M 23 5 C 42 -1 52 14 48 26 C 46 32 43 35 40 37 M 18 15 L 29 20 M 13 28 L 24 33 / a613: an arch crossed by bars with a hook and two dashes on top
+1070F / <lineara_b_two> M 5 96 L 50 96 <lineara_b_ticks 5 0> O 17 60 8 / a614: a hook like a figure two with two dashes and a small ring
+10710 / <lineara_b_two> M 5 96 L 62 96 L 57 82 <lineara_b_ticks 5 0> M 39 47 L 62 47 L 58 61 / a615: a hook like a figure two with two dashes and an open box
+10711 / <lineara_b_two> <lineara_b_ticks 5 0> M 5 96 L 53 96 L 53 86 C 38 86 34 60 56 65 / a616: a hook like a figure two with two dashes and a small curl
+10712 / <lineara_b_hook> <lineara_b_ticks> <lineara_b_stand 74 96> / a617: a hook with two dashes beside a footed cup
+10713 / M 14 6 C 24 0 34 2 34 14 C 34 28 18 38 10 51 M 9 15 L 18 20 M 4 26 L 13 31 M 32 21 L 83 21 M 31 23 L 50 96 M 87 3 L 57 96 M 40 53 L 69 53 M 36 96 L 71 96 M 61 3 L 93 32 / a618: a large footed cup with a small hook and dashes on its rim
+10714 / W 0.8 <lineara_b_small> <lineara_b_stand 50 96 -1 1> M 38 42 C 38 18 46 4 66 4 M 60 5 L 60 29 M 42 24 L 66 24 / a619: a footed cup with a small hook, and a barred curve above
+10715 / W 0.8 <lineara_b_small> <lineara_b_stand 50 96 -1 1> M 37 42 L 37 14 C 37 -2 23 -1 23 6 C 23 12 30 13 37 13 L 55 13 C 62 13 69 12 69 6 C 69 -1 55 -2 55 14 L 55 18 M 50 28 L 61 25 M 52 39 L 63 36 / a620: a footed cup with a small hook, and a looped post above
+10716 / <lineara_b_cone 32 55 .92 .84> <lineara_b_ticks 13 0> M 17 8 C 27 -2 52 0 52 20 C 52 44 34 62 32 96 / a621: a hook with two dashes standing in a cone on a foot
+10717 / <lineara_b_ticks 6 0> <lineara_b_eye> M 13 8 C 25 -3 48 0 48 20 C 48 46 4 48 4 78 C 4 91 11 96 22 96 L 50 96 / a622: a hook with two dashes running into a cup with a dot
+10718 / W 0.85 <lineara_b_ticks -1 0> <lineara_b_face 28 76> <lineara_b_pi 74 44> M 4 8 C 16 -3 38 0 38 20 C 38 32 34 40 31 54 / a623: a hook with two dashes on a dotted disc, beside a bar over strokes
+10719 / <lineara_b_ray> M 41 56 C 50 48 65 50 64 63 C 63 75 44 82 41 96 L 61 96 / a624: a dot on a post with three rays, and a small figure two
+1071A / <lineara_b_ray> M 41 56 C 50 48 65 50 64 63 C 63 75 44 80 40 97 / a626: a dot on a post with three rays, and a small hook
+1071B / <lineara_b_ray> M 34 55 L 61 55 M 48 55 L 48 97 / a627: a dot on a post with three rays, and a small T
+1071C / M 14 30 L 41 3 L 68 30 M 41 3 L 41 47 B 17 47 66 75 M 17 61 L 66 61 <lineara_b_arc 0 1> / a628: an arrow on a layered box, over a string of six dots
+1071D / M 4 30 L 30 3 L 56 30 M 30 3 L 30 97 M 7 54 L 53 54 M 7 75 L 53 75 / a629: an upward arrow with two bars across its shaft
+1071E / M 14 9 C -1 17 1 42 24 42 L 42 42 M 63 3 L 14 96 L 60 96 M 23 17 L 32 4 M 38 17 L 47 4 <lineara_b_eye 8 0> / a634: a slanting stroke with a hand-like curl, running into a cup with a dot
+1071F / <lineara_b_hut 28 30> M 15 17 L 42 17 <lineara_b_ya 95 0> / a637: an arched frame with a cross on top, beside a reversed R
+10720 / <lineara_b_hut 28 30> M 7 29 L 49 29 <lineara_b_hut 90 30> M 69 29 L 111 29 / a638: two arched frames with cross bars, side by side
+10721 / M 27 3 L 27 97 B 4 19 50 46 <lineara_b_stand 88 96> / a640: a box on a pole beside a small footed cup
+10722 / <lineara_b_smile> M 41 24 L 41 44 M 11 97 L 65 44 L 17 44 L 71 97 / a642: a crossed stand with a stem, under a string of six dots
+10723 / M 59 3 L 59 49 M 59 21 L 92 21 M 12 49 L 108 49 M 29 49 L 4 96 L 54 96 Z M 91 49 L 66 96 L 116 96 Z / a643: a pair of scales with triangular pans and a short arm on top
+10724 / M 4 46 L 40 67 L 4 89 M 13 3 L 40 40 L 68 3 M 40 40 L 40 67 M 86 67 L 101 64 C 119 60 118 37 102 37 C 90 37 80 44 66 52 L 40 67 L 66 82 C 80 90 90 97 102 97 C 118 97 119 74 101 70 L 86 67 M 66 52 L 66 82 / a644: a crossing of strokes with a fork above and a heart-shaped end at the right
+10725 / W 0.8 <lineara_b_yard> M 12 55 C 20 47 36 49 35 62 C 34 78 12 80 9 97 M 20 67 L 8 67 L 8 81 L 38 81 / a645: a small barred box above a hook crossed by an angle
+10726 / <10681 1 21 .78 .78> M 118 3 L 118 45 M 104 10 L 132 10 M 97 45 L 118 14 L 139 45 Z / a646: a long coiling snake shape with a small roofed frame above
+10727 / M 4 29 L 66 29 L 35 96 Z M 8 96 L 62 96 M 31 4 C 50 0 52 20 32 20 L 32 29 / a648: a deep cone on a foot with a small hook on its rim
+10728 / <lineara_b_smile 4 0> M 37 96 L 14 29 L 76 29 L 53 96 M 23 96 L 67 96 M 4 63 L 25 63 M 65 63 L 86 63 / a649: a footed cup with two side bars, under a string of six dots
+10729 / <lineara_b_cup> <lineara_b_curls 46 16> M 46 14 L 46 42 / a651: a footed cup with side bars and two curls on a stem
+1072A / W 0.8 <lineara_b_cup> <lineara_b_ell 7 0> M 30 28 L 61 28 / a652: a footed cup with side bars, and a small angle and curl above
+1072B / <lineara_b_cup> M 28 20 L 46 3 L 64 20 M 46 3 L 46 42 / a653: a footed cup with side bars and an arrow rising from it
+1072C / M 14 29 L 94 29 L 79 96 L 30 96 Z M 19 50 C 10 48 4 52 4 59 C 4 66 10 71 23 68 <lineara_b_bracket 39 50 .62 .55> M 55 56 L 55 82 / a654: a pail with one handle and a T-shaped mark on its side
+1072D / W 0.85 M 15 16 L 82 16 L 67 96 L 31 96 Z M 19 38 C 10 35 4 40 4 46 C 4 54 11 59 23 56 M 78 38 C 87 35 93 40 93 46 C 93 54 86 59 74 56 M 43 35 L 43 79 L 57 69 M 43 60 L 55 49 / a655: a pail with two handles and a branching mark on its side
+1072E / W 0.85 M 21 33 L 36 97 L 73 97 L 88 33 Z M 21 33 C 22 -7 87 -7 88 33 M 27 17 C 10 13 4 18 4 26 C 4 33 11 38 22 36 M 82 17 C 99 13 105 18 105 26 C 105 33 98 38 87 36 M 55 14 L 55 57 M 40 19 L 70 51 M 70 19 L 40 51 / a656: a lidded pail with two handles and a star on it
+1072F / B 4 55 94 97 M 7 55 C -1 31 28 31 21 55 M 91 55 C 99 31 70 31 77 55 <lineara_b_bracket 22.5 3> M 49 14 L 49 55 / a657: a wide box with two ears and a bracket on a stem
+10730 / <lineara_b_jar> <lineara_b_crook> / a658: a one-handled jar with a hooked mark on its belly
+10731 / <lineara_b_jar> <lineara_b_crook> M 23 68 L 45 68 / a659: a one-handled jar with a crossed hook on its belly
+10732 / M 25 4 L 95 4 M 25 4 C 18 30 32 50 38 70 C 41 80 42 90 42 97 L 68 97 C 68 85 72 75 76 65 C 84 45 92 30 82 4 M 23 9 C 10 4 4 8 4 15 C 4 23 12 27 23 24 M 56 35 L 67 35 L 67 19 L 43 19 L 43 52 L 67 52 / a660: a tall one-handled jar with a square spiral on it
+10733 / M 25 29 L 86 29 M 26 29 C 28 50 13 48 13 68 C 13 80 26 86 37 96 L 63 96 C 74 86 87 80 87 68 C 87 48 72 50 74 29 M 26 33 C 10 26 4 32 4 40 C 4 50 12 53 21 49 D 40 43 .6 D 60 43 .6 D 34 56 .6 D 66 56 .6 D 34 69 .6 D 66 69 .6 D 41 82 .6 D 59 82 .6 / a661: a round one-handled bowl with a ring of eight dots
+10734 / <lineara_b_smile> M 12 35 C 12 48 4 52 4 66 C 4 80 16 84 29 96 L 53 96 C 66 84 78 80 78 66 C 78 52 70 48 70 35 M 55 36 C 44 26 32 32 34 45 C 35 58 43 65 43 82 M 25 58 L 49 58 / a662: an open round jar with a crossed hook inside, under six dots
+10735 / W 0.8 <lineara_b_basket> <lineara_b_dee 130 64> M 142 58 L 151 58 M 142 71 L 151 71 / a663: an eared basket with a lattice, beside a half ring with two dashes
+10736 / <lineara_b_limbs> <lineara_b_dee 112 83> M 124 77 L 133 77 M 124 90 L 133 90 / a664: an animal head vessel with a horn, beside a half ring with two dashes
+10740 / M 20.5 3 L 20.5 97 M 4 39 L 37 39 M 4 60 L 37 60 / a701 a: a post with two bars across the middle
+10741 / M 20.5 3 L 20.5 97 M 4 49 L 37 49 / a702 b: a post with one bar across the middle
+10742 / M 8 16 C 20 -3 48 0 48 22 C 48 48 4 48 4 76 C 4 102 40 104 48 82 / a703 d: a tall reversed S
+10743 / M 5 16 C 18 -3 47 0 47 22 C 47 45 6 70 4 97 / a704 e: a tall stroke with a hooked top
+10744 / <10743> M 15 53 L 51 53 / a705 f: a tall hooked stroke with a bar across it
+10745 / <10743> M 35 56 L 57 97 / a706 h: a tall hooked stroke with a second leg
+10746 / M 71 3 L 5 96 L 71 96 / a707 j: a slanting stroke with a flat foot, like an open angle
+10747 / M 4 4 L 60 4 M 32 4 L 32 97 / a708 k: a tall T
+10748 / M 65 4 L 45 4 C 18 4 4 26 4 50 C 4 74 18 96 45 96 L 65 96 Z / a709 l: a large half ring closed by a post at the right
+10749 / <10748> M 82 41 L 99 41 M 82 59 L 99 59 / a709-2 l2: a large half ring with two dashes at the right
+1074A / <10748> M 82 32 L 99 32 M 82 50 L 99 50 M 82 68 L 99 68 / a709-3 l3: a large half ring with three dashes at the right
+1074B / <10748> M 82 23 L 99 23 M 82 41 L 99 41 M 82 59 L 99 59 M 82 77 L 99 77 / a709-4 l4: a large half ring with four dashes at the right
+1074C / <10748> M 82 4 L 99 4 M 82 22 L 99 22 M 82 41 L 99 41 M 82 59 L 99 59 M 82 78 L 99 78 M 82 96 L 99 96 / a709-6 l6: a large half ring with six dashes at the right
+1074D / M 17 3 L 17 97 M 61 3 L 61 97 M 4 26 L 74 26 / a710 w: two posts joined by one long bar near the top
+1074E / M 17 3 L 17 97 M 61 3 L 61 97 M 4 33 L 74 33 M 4 58 L 74 58 / a711 x: two posts crossed by two long bars
+1074F / M 4 97 L 4 4 L 37 29 L 4 53 / a712 y: a post with a pointed flag at the top right
+10750 / M 4 3 L 4 97 L 51 62 M 18 44 L 43 44 / a713 omega: a post with a rising stroke from its foot, and a dash
+10751 / <10740> <lineara_b_plus 69 20> <lineara_b_plus 69 70> / a714 abb: a post with two bars and two small crosses at the right
+10752 / <lineara_b_plus 20 60> <lineara_b_plus 67 60> / a715 bb: two small crosses side by side
+10753 / W 0.8 <10742 2 2 .46 .44> <10742 2 55 .46 .44> / a717 dd: two small reversed S shapes, one above the other
+10754 / M 5 97 L 10 28 C 12 2 28 1 46 5 M 38 97 L 38 18 L 62 40 L 38 63 M 74 97 L 74 28 L 98 50 L 74 71 M 110 97 L 110 41 L 133 60 L 110 79 / a726 eyyy: a tall hooked stroke, then three flagged posts getting smaller
+10755 / M 32 3 L 5 41 L 39 41 M 5 59 L 39 59 L 12 97 / a732 je: two open angles, one above the other, back to back
+10760 / M 31 3 L 31 97 M 5 3 L 31 30 L 57 3 M 5 23 L 31 50 L 57 23 M 5 43 L 31 70 L 57 43 M 5 83 L 57 83 M 5 74 L 5 92 M 57 74 L 57 92 / a800: an ear of corn on a stem above a closed bar
+10761 / M 4 97 L 4 4 L 71 4 L 71 97 M 4 67 L 71 67 M 38 67 L 38 97 M 21 18 L 21 53 M 21 38 L 54 38 L 54 18 M 38 18 L 38 38 / a801: a doorway on three legs with a small comb inside
+10762 / M 4 49 C 15 41 27 50 27 62 C 27 73 19 79 9 79 L 9 97 L 63 97 L 63 3 / a802: a curl at the left running along the foot into a tall post
+10763 / W 0.8 M 70 29 L 4 29 L 4 97 M 4 61 L 70 61 L 70 97 M 37 61 L 37 97 M 14 93 L 27 80 M 46 87 L 59 74 M 14 7 C 24 -1 36 4 34 14 C 33 20 26 25 20 29 M 55 3 L 55 29 / a803: a three-legged table with a small hook and a post on top
+10764 / <lineara_b_hide> <lineara_b_sprout> / a804: a stretched hide with a small sprout on it
+10765 / <lineara_b_ya 4 0 -1 1> / a805: an R with a round bowl and a long slanting leg
+10766 / M 10 25 L 62 25 M 16 25 L 16 97 M 4 73 L 29 73 M 31 14 L 43 3 M 53 14 L 65 3 M 31 39 L 43 51 M 53 39 L 65 51 / a806: a post under a long bar with four short strokes round it, and a low bar
+10767 / W 0.8 M 4 23 L 56 23 M 10 23 L 10 97 M 27 12 L 38 3 M 49 12 L 60 3 M 27 34 L 38 45 M 49 34 L 60 45 <10742 32 57 .5 .4> / a807: a post under a long bar with four short strokes and a small reversed S

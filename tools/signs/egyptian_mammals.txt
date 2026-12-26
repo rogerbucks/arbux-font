@@ -1,0 +1,496 @@
+# Egyptian hieroglyphs of mammals, sphinxes and mythical animals. How to read a line: tools/signs.py
+# Animals look left. A head has its throat at 0 0 and its nape at 13 -10; a standing body has the throat at 27 56, a lying one at 27 76.
+:egyptian_mammals_body = M 40 46 C 54 50 70 46 84 46 C 94 47 97 56 94 65 C 92 74 84 75 76 75 L 46 75 C 34 75 29 66 27 56 M 34 73 L 30 97 M 45 75 L 47 97 M 77 75 C 81 83 76 88 76 97 M 92 70 C 96 82 90 88 91 97
+:egyptian_mammals_tail = M 90 48 C 101 54 99 68 100 82
+:egyptian_mammals_tailshort = M 91 49 L 100 40
+:egyptian_mammals_body_raise = M 40 46 C 54 50 70 46 84 46 C 94 47 97 56 94 65 C 92 74 84 75 76 75 L 46 75 C 34 75 29 66 27 56 M 34 73 L 20 78 L 8 90 M 45 75 L 47 97 M 77 75 C 81 83 76 88 76 97 M 92 70 C 96 82 90 88 91 97
+:egyptian_mammals_body_run = M 40 46 C 54 50 70 46 84 46 C 94 47 97 56 94 65 C 92 74 84 75 76 75 L 46 75 C 34 75 29 66 27 56 M 34 73 L 14 97 M 45 75 L 28 97 M 77 75 C 84 82 82 88 86 97 M 92 70 C 98 80 96 88 98 97
+:egyptian_mammals_lie = M 40 66 C 54 70 68 66 82 66 C 94 67 97 78 97 88 L 97 97 L 24 97 C 16 97 16 88 24 87 C 30 86 28 82 27 76 M 24 87 L 40 87 M 62 97 C 58 84 70 78 81 82
+:egyptian_mammals_lief = M 40 66 C 54 70 68 66 82 66 C 94 67 97 78 97 88 L 97 97 L 8 97 C 1 97 1 88 8 88 L 24 88 C 30 87 28 82 27 76 M 62 97 C 58 84 70 78 81 82
+:egyptian_mammals_liek = M 40 66 C 54 70 68 66 82 66 C 94 67 97 78 97 88 L 97 97 L 28 97 C 26 90 29 84 27 76 M 27 82 L 14 82 L 5 97 M 62 97 C 58 84 70 78 81 82
+:egyptian_mammals_lietail = M 91 69 C 104 66 107 82 107 97
+:egyptian_mammals_lietailup = M 92 69 C 98 60 98 48 92 40
+:egyptian_mammals_lietailshort = M 92 69 L 100 60
+:egyptian_mammals_bound = M 40 62 C 54 66 70 62 82 62 C 92 62 96 70 94 80 L 90 85 L 46 91 M 27 72 C 26 80 26 85 32 86 L 74 91 M 38 77 L 82 77
+:egyptian_mammals_bow = M 60 89 L 52 97 M 60 89 L 68 97
+:egyptian_mammals_sit = M 41 36 C 54 50 76 58 84 74 C 88 86 84 97 74 97 L 48 97 M 28 46 C 30 62 26 80 26 97 L 38 97 C 38 86 42 76 42 62 M 54 97 C 48 78 68 70 72 84
+:egyptian_mammals_sit_paw = M 26 97 L 17 97
+:egyptian_mammals_h_ox = M 0 0 C -5 2 -14 4 -21 2 C -26 0 -26 -6 -21 -10 L -10 -19 C -3 -24 6 -18 13 -10 D -10 -9 .8 M 4 -18 L 15 -23
+:egyptian_mammals_hornsox = M -9 -20 C -19 -21 -23 -28 -21 -38 M -4 -22 C 6 -23 10 -30 8 -38
+:egyptian_mammals_hornscow = M -9 -20 C -13 -30 -19 -34 -21 -44 M -4 -22 C -1 -31 6 -34 9 -44
+:egyptian_mammals_h_donkey = M 0 0 C -3 -10 -8 -11 -13 -7 L -19 -3 C -25 0 -28 -6 -24 -11 L -11 -28 C -7 -34 2 -34 5 -27 C 7 -20 8 -15 13 -10 D -8 -20 .7
+:egyptian_mammals_earsv = M -9 -31 C -17 -39 -18 -47 -15 -54 C -8 -48 -5 -40 -4 -33 M 4 -29 C 8 -40 18 -44 27 -43 C 23 -34 14 -29 6 -24
+:egyptian_mammals_earsb = M -6 -32 C -6 -42 0 -49 8 -53 C 9 -44 6 -37 1 -32 M 4 -29 C 14 -34 19 -40 21 -46
+:egyptian_mammals_h_seth = M 0 0 C -2 -9 -6 -11 -11 -9 L -23 -2 C -28 -1 -29 -8 -25 -11 C -16 -16 -15 -24 -9 -28 C -3 -32 4 -28 6 -22 C 7 -17 9 -14 13 -10 D -8 -19 .7
+:egyptian_mammals_earsq = M -10 -28 L -17 -39 L -8 -44 L -2 -31 M 0 -30 L 9 -42 L 17 -36 L 6 -23
+:egyptian_mammals_h_deer = M 0 0 C -3 -10 -8 -12 -13 -9 C -19 -5 -26 -5 -26 -10 C -26 -16 -18 -22 -12 -28 C -8 -33 0 -33 3 -27 C 6 -20 8 -14 13 -10 D -10 -20 .7 M 4 -25 L 15 -29
+:egyptian_mammals_hornsoryx = M -9 -31 C -6 -42 2 -50 14 -53 M 0 -32 C 6 -41 16 -46 28 -47
+:egyptian_mammals_hornsgaz = M -9 -31 C -13 -40 -5 -44 -7 -53 M 0 -32 C -3 -40 6 -44 3 -53
+:egyptian_mammals_hornbub = M -9 -31 C -6 -38 -20 -42 -16 -53 M -1 -32 C -4 -38 10 -42 6 -53
+:egyptian_mammals_hornsgoat = M -9 -31 C -9 -41 -5 -48 0 -53 M 0 -32 C 2 -41 8 -46 15 -50
+:egyptian_mammals_hornsback = M -9 -31 C 0 -44 16 -46 32 -46 M 0 -32 C 8 -36 18 -37 28 -37
+:egyptian_mammals_hornsibex = M -9 -31 C -8 -58 22 -60 22 -34 M 0 -32 C 2 -46 13 -46 12 -34
+:egyptian_mammals_beard = M -15 -8 L -15 4
+:egyptian_mammals_h_kid = M 0 0 C -3 -8 -8 -9 -13 -7 C -21 -4 -26 -7 -24 -13 C -20 -20 -12 -28 -4 -26 C 4 -24 7 -16 13 -10 D -10 -16 .8 M 2 -22 L 14 -27
+:egyptian_mammals_h_ram = M 0 0 C -3 -6 -8 -7 -13 -5 C -20 -2 -26 -5 -23 -11 C -20 -18 -12 -23 -4 -21 C 4 -19 7 -13 13 -10 D -11 -13 .7
+:egyptian_mammals_hornsram = M -30 -29 C -23 -22 -17 -35 -9 -29 C -1 -23 5 -35 13 -29 C 18 -25 20 -26 24 -29 M -5 -28 L -5 -21
+:egyptian_mammals_h_horse = M 0 0 C -2 -10 -5 -15 -9 -13 L -17 -6 C -22 -3 -27 -7 -24 -13 L -14 -28 C -8 -36 4 -34 8 -24 C 10 -18 10 -14 13 -10 D -11 -21 .7 M -9 -32 L -9 -40 M -5 -32 C 4 -28 1 -14 6 -6
+:egyptian_mammals_h_jackal = M 0 0 C 0 -9 -4 -10 -9 -9 L -22 -9 C -27 -10 -26 -16 -21 -17 L -12 -21 L -10 -38 L -3 -27 L 4 -38 C 7 -26 7 -17 13 -10 D -9 -16 .7
+:egyptian_mammals_h_dog = M 0 0 C 0 -8 -4 -9 -8 -8 L -18 -6 C -24 -7 -23 -14 -18 -16 L -11 -24 C -5 -30 0 -28 2 -34 C 8 -26 5 -16 13 -10 D -8 -16 .7
+:egyptian_mammals_h_cat = M 0 0 C -1 -5 -4 -7 -8 -6 C -16 -4 -22 -7 -21 -12 C -20 -16 -16 -18 -16 -23 L -14 -35 L -6 -28 L 1 -35 C 2 -24 7 -17 13 -10 D -10 -16 .7
+:egyptian_mammals_dbody = M 40 46 C 52 50 66 44 78 44 C 90 45 94 54 91 64 C 89 71 80 68 72 68 C 60 70 50 77 42 76 C 32 74 28 66 27 56 M 34 74 L 32 97 L 23 97 M 46 76 L 47 97 L 38 97 M 72 69 C 76 78 68 84 70 97 L 61 97 M 89 67 C 92 78 86 84 87 97 L 78 97
+:egyptian_mammals_dtail = M 88 50 C 98 60 100 74 102 88
+:egyptian_mammals_dtailcurl = M 88 49 C 98 46 102 34 94 30 C 88 28 85 36 90 38
+:egyptian_mammals_dlie = M 40 66 C 52 72 64 64 76 64 C 90 65 95 78 94 97 L 8 97 C 1 97 1 88 8 88 L 24 88 C 30 87 28 82 27 76 M 58 97 C 56 84 66 78 76 82
+:egyptian_mammals_dlietail = M 90 72 C 98 80 101 88 104 99
+:egyptian_mammals_lionhead = M -4 -26 C -8 -22 -9 -18 -14 -14 C -17 -8 -13 0 -4 0 M -4 -26 C 5 -20 5 -6 -4 0 M -4 -26 C 4 -36 26 -34 26 -12 C 26 3 8 10 -4 0 D -5 -14 .8 M 21 -26 L 14 -20 M 26 -12 L 17 -12 M 21 0 L 14 -5
+:egyptian_mammals_lionesshead = M 0 0 C 1 -4 -1 -5 -5 -4 C -11 -2 -16 -6 -14 -12 L -8 -20 C -5 -26 0 -29 5 -28 C 7 -34 15 -30 12 -24 C 16 -19 18 -15 22 -12 D -3 -14 .8
+:egyptian_mammals_lion = <egyptian_mammals_lionhead 17 70> M 43 62 C 54 63 64 57 76 58 C 90 60 95 72 88 80 C 78 82 74 78 66 78 C 56 78 50 82 42 82 C 28 84 20 80 23 74 M 27 82 L 22 97 L 12 97 M 42 82 L 40 97 L 31 97 M 72 79 C 74 86 66 90 66 97 L 57 97 M 88 80 C 90 86 84 90 84 97 L 75 97
+:egyptian_mammals_liontail = M 90 66 C 98 76 96 88 103 94 D 103 94 1
+:egyptian_mammals_liontailup = M 91 66 C 104 64 104 46 92 42 D 92 42 1
+:egyptian_mammals_lionlieb = M 46 72 C 58 78 68 74 78 74 C 92 74 98 86 97 97 L 8 97 C 1 97 1 88 8 88 C 20 88 26 90 24 84 M 60 97 C 58 86 68 80 78 84
+:egyptian_mammals_lionlie = <egyptian_mammals_lionhead 24 78> M 50 70 C 58 76 66 74 78 74 C 92 74 98 86 97 97 L 8 97 C 1 97 1 88 8 88 L 26 88 C 30 88 31 85 30 82 M 60 97 C 58 86 68 80 78 84
+:egyptian_mammals_lionesslie = <egyptian_mammals_lionesshead 24 84> <egyptian_mammals_lionlieb>
+:egyptian_mammals_ltailover = M 80 74 C 78 64 83 56 91 52 D 91 52 1
+:egyptian_mammals_ltailup = M 95 84 C 105 78 103 62 94 58
+:egyptian_mammals_manhead = M 0 0 C 0 -4 -4 -2 -8 -2 C -11 -2 -11 -6 -10 -8 L -13 -11 L -9 -17 C -9 -25 -3 -28 4 -28 C 18 -28 19 -14 22 -9 M 3 -20 C 10 -12 8 -4 9 6 L 0 0 D -3 -12 .6
+:egyptian_mammals_godbeard = M -7 -2 C -7 6 -10 8 -15 9
+:egyptian_mammals_sphinx = <egyptian_mammals_manhead 28 72> M 50 63 C 58 76 66 74 78 74 C 92 74 98 86 97 97 L 8 97 C 1 97 1 88 8 88 C 22 88 32 86 28 72 M 60 97 C 58 86 68 80 78 84
+:egyptian_mammals_brow = M -8 -20 C -16 -18 -18 -24 -14 -28
+:egyptian_mammals_knife = M 0 0 L 0 -38 M 0 0 L -11 -24 L 0 -24
+:egyptian_mammals_flail = M 0 0 L 27 -33 L 40 -8 L 29 -4 L 27 -33
+:egyptian_mammals_land = M 3 79 L 97 79 M 3 88 L 97 88 M 3 97 L 97 97 M 12 79 L 12 97 M 37 79 L 37 97 M 63 79 L 63 97 M 88 79 L 88 97
+:egyptian_mammals_pot = M -9 -20 L 9 -20 L 6 0 L -6 0 Z
+:egyptian_mammals_censer = M -11 -22 L 11 -22 L 8 0 L -8 0 Z M 0 -22 C -4 -32 0 -38 6 -42
+:egyptian_mammals_jar = M -7 -30 L 7 -30 M -5 -30 C -4 -24 -11 -22 -9 -14 L -6 0 L 6 0 L 9 -14 C 11 -22 4 -24 5 -30
+:egyptian_mammals_lungs = M 0 0 L 0 -62 M -8 -56 L 8 -56 M 0 -18 C -11 -14 -11 8 0 8 C 11 8 11 -14 0 -18
+:egyptian_mammals_bhead = M 0 0 L -14 1 C -20 0 -22 -6 -18 -9 L -9 -12 L -5 -20 C 2 -28 20 -26 22 -10 C 23 2 10 8 0 0 M -5 -20 C 4 -14 6 -8 0 0 D -6 -9 .6
+:egyptian_mammals_bsit = <egyptian_mammals_bhead 28 26> M 46 27 C 60 44 58 70 54 97 M 28 28 C 18 36 18 48 18 56 L 20 97 L 7 97 M 21 48 C 28 72 42 82 55 86 M 20 97 L 54 97
+:egyptian_mammals_btail = M 54 97 C 70 98 70 86 57 88
+:egyptian_mammals_btailup = M 54 97 C 66 98 58 74 68 60
+:egyptian_mammals_bhand = M 21 48 C 11 46 8 50 8 58
+:egyptian_mammals_bstand = <egyptian_mammals_bhead 34 26> M 34 28 C 32 40 36 48 32 60 M 52 27 C 60 42 50 52 54 62 M 32 60 L 22 74 L 28 97 L 15 97 M 32 60 L 42 66 L 54 62 L 38 80 L 48 97 L 35 97
+:egyptian_mammals_bstail = M 54 60 C 70 56 60 80 68 94
+:egyptian_mammals_hippo = M 24 97 C 10 100 2 92 5 84 C 8 78 6 70 10 64 C 11 56 18 52 24 50 C 44 38 74 40 86 50 C 98 60 98 72 95 80 L 95 97 L 83 97 L 82 86 C 72 88 60 90 48 88 L 47 97 L 35 97 L 34 86 L 24 97 D 19 68 .9 M 12 59 L 9 50 M 6 82 C 12 86 18 84 22 80
+:egyptian_mammals_hare = M 14 88 C 2 88 3 78 8 74 L 20 58 C 28 48 46 40 80 36 C 80 44 70 48 54 54 M 34 64 C 50 56 66 52 84 50 C 80 62 58 64 42 72 C 38 80 48 79 62 77 C 78 74 92 82 92 97 L 6 97 M 14 88 C 24 86 28 88 28 97 M 62 97 C 60 88 68 84 76 86 D 18 72 .8
+:egyptian_mammals_haretail = M 92 92 L 101 84
+:egyptian_mammals_taweret = M 38 22 L 24 27 C 17 28 16 20 21 17 L 32 14 C 36 4 58 2 60 16 L 60 97 M 38 22 C 42 26 36 32 32 40 M 30 56 C 28 70 38 72 38 82 L 36 97 L 24 97 M 51 97 L 42 97 M 51 97 C 50 84 52 74 48 60 D 40 13 .6
+:egyptian_mammals_dbodyo = M 40 46 C 52 50 66 44 78 44 C 90 45 94 54 91 64 C 89 71 80 68 72 68 C 60 70 50 77 42 76 C 32 74 28 66 27 56
+:egyptian_mammals_image = M 40 66 C 56 72 72 64 86 72 C 97 78 97 88 97 97 L 8 97 C 1 97 1 88 8 88 L 24 88 C 30 87 28 82 27 76
+:egyptian_mammals_neckback = M 27 56 C 17 48 15 38 21 30 M 34 40 L 40 46
+:egyptian_mammals_neckbackl = M 27 76 C 17 68 15 58 21 50 M 34 60 L 40 66
+:egyptian_mammals_stail = M 92 50 L 98 22 L 91 12 M 98 22 L 106 13
+:egyptian_mammals_stail_l = M 92 69 L 98 42 L 91 32 M 98 42 L 106 33
+:egyptian_mammals_stail_s = M 84 88 L 99 56 L 93 45 M 99 56 L 108 48
+:egyptian_mammals_cattail = M 84 77 C 76 64 86 54 97 52
+:egyptian_mammals_cattailup = M 84 95 C 102 94 104 66 92 58
+:egyptian_mammals_falc = M -14 -34 C -14 -47 0 -47 2 -35 L 22 -9 L 15 -4 C 8 -11 -8 -10 -10 -28 L -14 -34 M -2 -13 L -2 0 M 7 -9 L 7 0
+:egyptian_mammals_plumes = O 0 -9 8 8 M -6 -17 L -10 -31 C -11 -40 -1 -40 0 -31 L 0 -18 M 0 -31 C 1 -40 11 -40 10 -31 L 6 -17
+:egyptian_mammals_feather = M 0 0 L 0 -25 C 0 -35 13 -35 12 -25 C 11 -17 9 -8 0 -5
+:egyptian_mammals_dagger = M 0 0 L -4 -24 L 4 -24 Z M -8 -24 L 8 -24 M 0 -24 L 0 -36
+:egyptian_mammals_pawout = M 46 36 C 44 48 36 48 28 47 L 5 47 L 5 56 L 38 56
+:egyptian_mammals_bull = <egyptian_mammals_body> <egyptian_mammals_h_ox 27 56> <egyptian_mammals_hornsox 27 56> <egyptian_mammals_tail>
+:egyptian_mammals_calf = <egyptian_mammals_body> <egyptian_mammals_h_ox 27 56> <egyptian_mammals_tail>
+:egyptian_mammals_bullie = <egyptian_mammals_lie> <egyptian_mammals_h_ox 27 76> <egyptian_mammals_hornsox 27 76>
+:egyptian_mammals_cowlie = <egyptian_mammals_lie> <egyptian_mammals_h_ox 27 76> <egyptian_mammals_hornscow 27 76>
+:egyptian_mammals_bulbound = <egyptian_mammals_bound> <egyptian_mammals_h_ox 27 72> <egyptian_mammals_hornsox 27 72>
+:egyptian_mammals_donkey = <egyptian_mammals_body> <egyptian_mammals_h_donkey 27 56> <egyptian_mammals_earsb 27 56> <egyptian_mammals_tail>
+:egyptian_mammals_dkf = <egyptian_mammals_lief> <egyptian_mammals_h_donkey 27 76> <egyptian_mammals_earsv 27 76> <egyptian_mammals_lietailup>
+:egyptian_mammals_dkl = <egyptian_mammals_lie> <egyptian_mammals_h_donkey 27 76> <egyptian_mammals_earsv 27 76> <egyptian_mammals_lietailup>
+:egyptian_mammals_dkb = <egyptian_mammals_bound> <egyptian_mammals_h_donkey 27 72> <egyptian_mammals_earsv 27 72> <egyptian_mammals_bow> <egyptian_mammals_boundtail>
+:egyptian_mammals_dksit = <egyptian_mammals_sit> <egyptian_mammals_h_donkey 28 46> <egyptian_mammals_earsv 28 46> <egyptian_mammals_cattailup>
+:egyptian_mammals_sethlf = <egyptian_mammals_lief> <egyptian_mammals_h_seth 27 76> <egyptian_mammals_earsq 27 76> <egyptian_mammals_stail_l>
+:egyptian_mammals_sethl = <egyptian_mammals_lie> <egyptian_mammals_h_seth 27 76> <egyptian_mammals_earsq 27 76> <egyptian_mammals_stail_l>
+:egyptian_mammals_sethsit = <egyptian_mammals_sit> <egyptian_mammals_h_seth 28 46> <egyptian_mammals_earsq 28 46> <egyptian_mammals_sit_paw> <egyptian_mammals_stail_s>
+:egyptian_mammals_oryx = <egyptian_mammals_body> <egyptian_mammals_h_deer 27 56> <egyptian_mammals_hornsoryx 27 56> <egyptian_mammals_tail>
+:egyptian_mammals_gaz = <egyptian_mammals_body> <egyptian_mammals_h_deer 27 56> <egyptian_mammals_hornsgaz 27 56> <egyptian_mammals_tailshort>
+:egyptian_mammals_ram = <egyptian_mammals_body> <egyptian_mammals_h_ram 27 56> <egyptian_mammals_hornsram 27 56> <egyptian_mammals_beard 27 56> <egyptian_mammals_tail>
+:egyptian_mammals_ramn = <egyptian_mammals_body> <egyptian_mammals_h_ram 27 56> <egyptian_mammals_hornsram 27 56> <egyptian_mammals_tail>
+:egyptian_mammals_lamb = <egyptian_mammals_body> <egyptian_mammals_h_kid 27 56> <egyptian_mammals_tail>
+:egyptian_mammals_kidlie = <egyptian_mammals_lie> <egyptian_mammals_h_kid 27 76>
+:egyptian_mammals_kidliek = <egyptian_mammals_liek> <egyptian_mammals_h_kid 27 76> <egyptian_mammals_lietailshort>
+:egyptian_mammals_bub = <egyptian_mammals_body> <egyptian_mammals_h_deer 27 56> <egyptian_mammals_hornbub 27 56> <egyptian_mammals_tailshort>
+:egyptian_mammals_bubb = <egyptian_mammals_body> <egyptian_mammals_neckback> <egyptian_mammals_h_deer 34 40 -1 1> <egyptian_mammals_hornbub 34 40 -1 1> <egyptian_mammals_tailshort>
+:egyptian_mammals_goat = <egyptian_mammals_body> <egyptian_mammals_h_deer 27 56> <egyptian_mammals_hornsgoat 27 56> <egyptian_mammals_beard 27 56> <egyptian_mammals_tailshort>
+:egyptian_mammals_jackal = <egyptian_mammals_dbody> <egyptian_mammals_h_jackal 27 56> <egyptian_mammals_dtail>
+:egyptian_mammals_dog = <egyptian_mammals_dbody> <egyptian_mammals_h_dog 27 56> <egyptian_mammals_dtailcurl>
+:egyptian_mammals_cat = <egyptian_mammals_dbody> <egyptian_mammals_h_cat 27 56> <egyptian_mammals_dtail>
+:egyptian_mammals_jackalb = <egyptian_mammals_dbody> <egyptian_mammals_neckback> <egyptian_mammals_h_jackal 34 40 -1 1> <egyptian_mammals_dtail>
+:egyptian_mammals_jlie = <egyptian_mammals_dlie> <egyptian_mammals_h_jackal 27 76> <egyptian_mammals_dlietail>
+:egyptian_mammals_catsit = <egyptian_mammals_sit> <egyptian_mammals_h_cat 28 46> <egyptian_mammals_sit_paw> <egyptian_mammals_cattail>
+:egyptian_mammals_boundtail = M 95 74 C 104 66 104 52 98 44
+:egyptian_mammals_lionsit = <egyptian_mammals_lionhead 24 50> M 50 42 C 62 52 80 60 86 76 C 89 88 86 97 76 97 L 48 97 M 30 54 C 30 66 26 80 26 97 L 17 97 M 26 97 L 38 97 C 38 86 42 78 42 66 M 54 97 C 48 78 68 70 74 84
+:egyptian_mammals_ls = <egyptian_mammals_lion> <egyptian_mammals_liontail>
+:egyptian_mammals_ll = <egyptian_mammals_lionlie> <egyptian_mammals_ltailover>
+:egyptian_mammals_lse = <egyptian_mammals_lionesslie> <egyptian_mammals_ltailup>
+:egyptian_mammals_sx = <egyptian_mammals_sphinx> <egyptian_mammals_godbeard 28 72> <egyptian_mammals_ltailover>
+:egyptian_mammals_bs = <egyptian_mammals_bsit> <egyptian_mammals_btail>
+:egyptian_mammals_bh = <egyptian_mammals_bs> <egyptian_mammals_bhand>
+:egyptian_mammals_bt = <egyptian_mammals_bstand> <egyptian_mammals_bstail>
+:egyptian_mammals_urf = M 0 0 C 10 -8 -8 -14 1 -23 C 4 -31 -5 -34 -10 -28
+:egyptian_mammals_onback = M 25 60 C 8 72 12 97 34 95 C 54 91 72 98 88 95 C 101 92 101 82 101 72 M 33 67 C 34 82 78 84 101 72 M 54 78 L 73 58 L 90 77 M 73 58 L 65 48 M 73 58 L 81 48
+:egyptian_mammals_dkonback = <egyptian_mammals_onback> <egyptian_mammals_h_donkey 33 67 -.85 .85> <egyptian_mammals_earsv 33 67 -.85 .85>
+:egyptian_mammals_ramf = <egyptian_mammals_h_ram 27 56> M -3 27 C 4 34 10 21 18 27 L 22 35 M 27 56 C 29 66 34 74 44 75 M 34 73 L 30 97 M 45 75 L 47 97
+:egyptian_mammals_jackalf = <egyptian_mammals_h_jackal 27 56> M 40 46 L 46 47 M 27 56 C 28 66 32 74 42 76 M 34 74 L 32 97 L 23 97 M 46 76 L 47 97 L 38 97
+:egyptian_mammals_rear = M 47 34 C 54 44 74 54 86 62 C 98 70 96 82 88 84 C 80 86 74 78 66 72 C 54 66 42 60 37 45 M 41 56 L 22 48 L 8 56 M 48 64 L 28 62 L 14 72 M 76 82 L 84 90 L 80 104 M 91 82 L 97 92 L 94 104 M 93 68 C 104 72 104 86 108 94
+:egyptian_mammals_barm = M 30 44 C 24 52 14 50 -4 50
+:egyptian_mammals_barm2 = M 36 40 C 30 52 20 52 -4 52 M 34 34 C 26 42 18 40 -4 40
+:egyptian_mammals_barmup = M 36 38 C 30 52 20 52 -4 52 M 35 34 L 18 40 L 6 20
+:egyptian_mammals_tawb = <egyptian_mammals_taweret> <egyptian_mammals_pawout>
+:egyptian_mammals_sa = M -8 0 C -2 -14 2 -18 5 -26 C 8 -36 -8 -36 -5 -26 C -2 -18 2 -14 8 0 M -9 -19 L 9 -19
+:egyptian_mammals_lionr = <egyptian_mammals_lionhead 17 70> M 43 62 C 54 63 64 57 76 58 C 90 60 95 72 88 80 C 78 82 74 78 66 78 C 56 78 50 82 42 82 C 28 84 20 80 23 74 M 27 82 L 10 90 L 0 86 M 42 82 L 40 97 L 31 97 M 72 79 C 74 86 66 90 66 97 L 57 97 M 88 80 C 90 86 84 90 84 97 L 75 97 <egyptian_mammals_liontail>
+:egyptian_mammals_lionup = <egyptian_mammals_lionhead 30 40> M 56 32 C 62 42 74 48 76 62 C 77 70 72 74 70 80 L 72 97 L 61 97 M 36 44 C 38 50 44 56 48 64 L 46 80 L 54 97 L 43 97 M 62 66 L 60 80 L 61 97
+:egyptian_mammals_bbody = M 34 28 C 32 40 36 48 32 60 M 52 27 C 60 42 50 52 54 62 M 32 60 L 22 74 L 28 97 L 15 97 M 32 60 L 42 66 L 54 62 L 38 80 L 48 97 L 35 97
+:egyptian_mammals_barmu = M 36 40 C 30 54 14 52 -8 52 M 35 34 L 24 38 L 14 18
+:egyptian_mammals_bodylow = M 40 46 C 54 50 70 46 84 46 C 94 47 97 56 94 65 C 92 74 84 75 76 75 L 46 75 C 38 75 33 71 30 64 M 35 48 L 40 46 M 36 73 L 32 97 M 47 75 L 49 97 M 77 75 C 81 83 76 88 76 97 M 92 70 C 96 82 90 88 91 97
+:egyptian_mammals_bullf = <egyptian_mammals_h_ox 27 56> <egyptian_mammals_hornsox 27 56> M 40 46 L 46 47 M 27 56 C 29 66 34 74 45 75 M 34 73 L 30 97 M 45 75 L 47 97
+:egyptian_mammals_btb = M 94 66 C 104 68 102 84 104 96
+:egyptian_mammals_gl = O 0 0 9 12 M -8 -5 C -14 -8 -14 -14 -8 -14 M 8 5 C 14 8 14 14 8 14
+:egyptian_mammals_bubs = M 0 -22 L 4 -30 L 12 -34 L 18 -20 C 26 -16 36 -20 38 -10 L 42 0 L 10 0 C 14 -8 12 -14 10 -18 L 0 -22 M 6 -31 L 3 -42 M 12 -34 L 15 -43
+:egyptian_mammals_calfs = M 0 -24 L 8 -30 L 14 -24 C 22 -20 32 -26 38 -20 C 42 -14 38 -10 32 -10 L 16 -10 C 10 -12 10 -16 8 -20 L 0 -24 M 15 -10 L 14 0 M 33 -10 L 34 0
+130D8 / W 0.8 <egyptian_mammals_donkey 1.8 0> / a donkey standing with long ears
+13A36 / W 0.8 <egyptian_mammals_donkey 1.8 0> O 66.8 34 12 12 M 51.8 4 L 51.8 20 L 66.8 15 L 81.8 20 L 81.8 4 L 66.8 9 Z / a donkey standing with a round bag and a bundle of corn on its back
+13A37 / W 0.8 <egyptian_mammals_lie 1.8 0> <egyptian_mammals_lietail 1.8 0> <egyptian_mammals_h_donkey 28.8 76> <egyptian_mammals_earsb 28.8 76> / a donkey lying down with its ears laid back
+13A38 / W 0.8 <egyptian_mammals_dksit 1 10.2 0.895> / a donkey sitting on its hind legs with its ears spread
+13A39 / W 0.8 <egyptian_mammals_lie 1.8 0> <egyptian_mammals_lietail 1.8 0> <egyptian_mammals_h_donkey 28.8 76> <egyptian_mammals_earsv 28.8 76> / a donkey lying down with its ears spread and its tail hanging
+13A3A / W 0.8 <egyptian_mammals_dkf 1.8 0> / a donkey lying down with a front leg stretched out and its tail up
+13A3B / W 0.8 <egyptian_mammals_dkb 1.8 0> / a donkey with its legs tied together and its tail up
+13A3C / W 0.8 <egyptian_mammals_dkf 1.8 0> <egyptian_mammals_knife 75.8 68> / a donkey lying down with a knife upright in its back, blade to the front
+13A3D / W 0.8 <egyptian_mammals_dkf 20.5 0> <egyptian_mammals_knife 25.5 64 1 1 -34> / a donkey lying down with a knife slanting at its nose
+13A3E / W 0.8 <egyptian_mammals_dkf 1.8 0> <egyptian_mammals_knife 67.8 68 -1 1> / a donkey lying down with a knife upright in its back, blade to the rear
+13A3F / W 0.8 <egyptian_mammals_dkf 20.5 0> <egyptian_mammals_knife 25.5 64 1 1 -34> <egyptian_mammals_knife 94.5 68> / a donkey lying down with one knife at its nose and one in its back
+13A40 / W 0.8 <egyptian_mammals_dkl 20.5 0> <egyptian_mammals_knife 25.5 64 1 1 -34> / a donkey lying on folded legs with a knife at its nose
+13A41 / W 0.8 <egyptian_mammals_lie 20.5 0> <egyptian_mammals_h_donkey 47.5 76> <egyptian_mammals_earsv 47.5 76> <egyptian_mammals_knife 25.5 64 1 1 -34> / a donkey without a tail lying on folded legs, a knife at its nose
+13A42 / W 0.8 <egyptian_mammals_dkl 1.8 0> <egyptian_mammals_knife 75.8 68> / a donkey lying on folded legs, a knife in its back with the blade to the front
+13A43 / W 0.8 <egyptian_mammals_dkl 1.8 0> <egyptian_mammals_knife 67.8 68 -1 1> / a donkey lying on folded legs, a knife in its back with the blade to the rear
+13A44 / W 0.75 <egyptian_mammals_lie 18 -3.8 0.72> <egyptian_mammals_h_donkey 37.4 50.9 0.72> <egyptian_mammals_earsv 37.4 50.9 0.72> <egyptian_mammals_knife 21 43 0.8 0.8 -34> <egyptian_mammals_knife 76 43 -0.8 0.8 8> M 7 66 L 101 66 M 54 66 L 54 97 M 38 66 L 54 86 C 70 92 78 74 64 66 / a donkey with two knives lying on a carrying standard
+13A45 / W 0.8 <egyptian_mammals_dkb 20.5 0> <egyptian_mammals_knife 25.5 60 1 1 -34> <egyptian_mammals_knife 94.5 63> / a tied donkey with one knife at its nose and one in its back, blade to the front
+13A46 / W 0.8 <egyptian_mammals_dkb 20.5 0> <egyptian_mammals_knife 25.5 60 1 1 -34> <egyptian_mammals_knife 86.5 63 -1 1> / a tied donkey with one knife at its nose and one in its back, blade to the rear
+13A47 / W 0.8 <egyptian_mammals_dkb 1.8 0> <egyptian_mammals_knife 67.8 63 -1 1> / a tied donkey with a knife in its back, blade to the rear
+13A48 / W 0.8 <egyptian_mammals_dkonback -7.1 0> / a donkey lying on its back with its legs tied
+13A49 / W 0.8 <egyptian_mammals_dkonback -7.1 0> <egyptian_mammals_knife 94 72 -1 1> / a donkey on its back with its legs tied and a knife upright over its rump
+13A4A / W 0.8 <egyptian_mammals_dkonback -7.1 0> <egyptian_mammals_knife 40 45 -1 1 28> / a donkey on its back with its legs tied and a knife slanting over its neck
+13A4B / W 0.8 <egyptian_mammals_dkonback -7.1 0> <egyptian_mammals_knife 66 45> / a donkey on its back with its legs tied and a knife upright over the knot
+13A4C / W 0.8 <egyptian_mammals_body 3.4 0> <egyptian_mammals_stail 3.4 0> <egyptian_mammals_h_seth 30.4 56> <egyptian_mammals_earsq 30.4 56> / the animal of the god Seth standing with square ears and an upright tail
+130E9 / W 0.8 <egyptian_mammals_sethsit 2.4 1 0.989> / the animal of Seth sitting with its forked tail up
+130EA / W 0.8 <egyptian_mammals_sethsit 14 1.2 0.74> M 3 73 L 97 73 C 84 105 16 105 3 73 / the animal of Seth sitting on a basket
+13A4D / W 0.8 <egyptian_mammals_lie 3.4 0> <egyptian_mammals_lietail 3.4 0> <egyptian_mammals_h_seth 30.4 76> <egyptian_mammals_earsq 30.4 76> / the animal of Seth lying down with its tail hanging
+130EB / W 0.8 <egyptian_mammals_sethlf 3.4 0> / the animal of Seth lying down with its forked tail up
+13A4E / W 0.8 <egyptian_mammals_sethlf 5 -17.2 0.92> M 3 72 L 97 72 C 84 105 16 105 3 72 / the animal of Seth lying on a basket
+13A4F / W 0.8 <egyptian_mammals_sethsit 23 6.2 0.74> <egyptian_mammals_knife 21 53 0.8 0.8 -34> M 12 78 L 106 78 C 93 103 25 103 12 78 / the animal of Seth sitting on a basket with a knife at its nose
+13A50 / W 0.8 <egyptian_mammals_sethlf 21.5 0> <egyptian_mammals_knife 25.5 66 1 1 -34> / the animal of Seth lying down with a knife slanting at its nose
+13A51 / W 0.8 <egyptian_mammals_sethlf 21.5 0> <egyptian_mammals_knife 25.5 66 1 1 -34> <egyptian_mammals_knife 87.5 68 -1 1> / the animal of Seth lying down, one knife at its nose and one in its back
+13A52 / W 0.8 <egyptian_mammals_sethl 3.4 0> <egyptian_mammals_knife 77.4 68> / the animal of Seth on folded legs, a knife in its back with the blade to the front
+13A53 / W 0.8 <egyptian_mammals_sethl 3.4 0> <egyptian_mammals_knife 69.4 68 -1 1> / the animal of Seth on folded legs, a knife in its back with the blade to the rear
+13241 / W 0.75 <egyptian_mammals_sethlf 6 -23.4 0.86> M 3 60 L 97 60 M 50 60 L 50 79 M 50 60 C 68 60 68 75 50 73 <egyptian_mammals_land> / the animal of Seth lying on a standard over a piece of farm land
+13A54 / W 0.75 <egyptian_mammals_sethlf 17 -10.7 0.78> M 98 65 L 9 65 C 1 65 1 43 9 43 C 15 43 15 50 14 54 M 19 65 L 22 75 L 36 75 L 39 65 M 81 65 L 81 97 M 51 65 L 81 83 / the animal of Seth lying on a carrying standard
+13A55 / W 0.8 <egyptian_mammals_sethlf 10.9 0> M 6.9 88 C 0.9 78 10.9 72 4.9 62 C -1.1 52 8.9 46 6.9 36 C 8.9 24 18.9 30 24.9 23 C 32.9 16 38.9 28 46.9 21 C 54.9 15 60.9 26 68.9 21 / the animal of Seth lying down with a wavy line of water running over its head
+13A56 / W 0.8 <egyptian_mammals_sethlf 10.9 0> M 6.9 88 C 0.9 78 10.9 72 4.9 62 C -1.1 52 8.9 46 6.9 36 C 8.9 24 18.9 30 24.9 23 C 32.9 16 38.9 28 46.9 21 C 54.9 14 62.9 27 70.9 20 C 78.9 14 86.9 26 98.9 24 / the animal of Seth with a wavy line of water from its tail to its paw
+13A57 / W 0.8 <egyptian_mammals_sit 2.5 16.3 0.832> <egyptian_mammals_sit_paw 2.5 16.3 0.832> <egyptian_mammals_stail_s 2.5 16.3 0.832> <egyptian_mammals_h_seth 25.8 54.6 0.832> M 29.2 30.5 L 39.1 21.3 L 45 27.1 L 33.3 37.9 <bird_double 20 29.6 0.832> / the animal of Seth sitting with the double crown
+13A58 / W 0.8 <egyptian_mammals_sethlf 6 -21.3 0.9> M 3 66 L 97 66 L 97 85 L 86 76 L 14 76 L 3 85 Z M 24 84 L 24 97 M 41 84 L 41 97 M 59 84 L 59 97 M 76 84 L 76 97 / the animal of Seth lying on the sky with rain falling from it
+13A59 / W 0.8 <egyptian_mammals_sethlf 3.4 -19> M 6.4 78 L 100.4 78 L 100.4 97 L 89.4 88 L 17.4 88 L 6.4 97 Z / the animal of Seth lying on the sky
+130F2 / W 0.8 <egyptian_mammals_oryx 2 0> / an oryx antelope standing with long horns
+13A5A / W 0.8 <egyptian_mammals_oryx 2 1.6 0.983> <bird_falcon_s 63 1.6 0.452> / an oryx standing with a falcon on its back
+13A5B / W 0.7 <egyptian_mammals_oryx 19.1 5 0.587> <egyptian_mammals_falc 65.5 32.1 0.663> M 3 61.9 L 92.1 61.9 M 32.4 61.9 L 47.5 74.3 L 62.7 61.9 M 47.5 61.9 L 47.5 79.9 <egyptian_mammals_land 0.2 5.1 0.947> / an oryx with a falcon on its back, on a standard over farm land
+130F3 / W 0.75 <egyptian_mammals_oryx 20 3.3 0.78> M 3 58 L 21 58 L 18 79 L 6 79 Z <egyptian_mammals_land> / an oryx on farm land with a basket in front of it
+13A5C / W 0.75 <egyptian_mammals_oryx 24 5.3 0.76> <egyptian_mammals_pot 18 79 0.8> D 8 56 .7 D 18 54 .7 D 28 56 .7 M 3 79 L 102 79 M 95 79 L 95 97 M 72 79 L 95 93 / an oryx with a basket of fruit in front of it, on a standard
+13A5D / W 0.75 <egyptian_mammals_oryx 19.8 1.2 0.612> M 3 60.5 L 95.7 60.5 M 33.6 60.5 L 49.4 73.3 L 65.2 60.5 M 49.4 60.5 L 49.4 79.2 <egyptian_mammals_land 0 1.3 0.987> / an oryx on a standard over farm land
+13247 / W 0.75 <egyptian_mammals_oryx 39.5 1.2 0.612> <egyptian_mammals_pot 25.7 60.5 0.789> D 16.8 37.8 .7 D 25.7 35.8 .7 D 34.6 37.8 .7 M 3 60.5 L 95.7 60.5 M 49.4 60.5 L 49.4 79.2 M 49.4 60.5 C 67.1 60.5 67.1 75.3 49.4 73.3 <egyptian_mammals_land 0 1.3 0.987> / an oryx with a basket of fruit, on a standard over farm land
+13A5E / W 0.8 <egyptian_mammals_lie 2 0> <egyptian_mammals_lietailshort 2 0> <egyptian_mammals_h_deer 29 76> <egyptian_mammals_hornsoryx 29 76> / an oryx lying down on folded legs
+13A5F / W 0.8 <egyptian_mammals_lie 2 0> <egyptian_mammals_lietailshort 2 0> <egyptian_mammals_h_deer 29 76> <egyptian_mammals_hornsgaz 29 76> / a gazelle lying down on folded legs
+13A60 / W 0.8 <egyptian_mammals_liek 2 0> <egyptian_mammals_lietailshort 2 0> <egyptian_mammals_h_deer 29 76> <egyptian_mammals_hornsgaz 29 76> / a gazelle lying down with one front leg set forward
+13A61 / W 0.8 <egyptian_mammals_lie 2 0> <egyptian_mammals_lietailshort 2 0> <egyptian_mammals_h_deer 29 76> M 19 45 L 14 16 M 29 44 L 27 16 <egyptian_mammals_knife 68 68 -1 1> / an oryx with straight upright horns lying down, a knife in its back
+13A62 / W 0.8 <egyptian_mammals_lie -3 0> <egyptian_mammals_lietailshort -3 0> <egyptian_mammals_neckbackl -3 0> <egyptian_mammals_h_deer 31 60 -1 1> <egyptian_mammals_hornsoryx 31 60 -1 1> / an oryx lying down and looking back
+13A63 / W 0.8 M 76 41.8 C 87.7 63.4 76.9 83.2 49.9 83.2 C 24.6 85 3 83.2 3 65.2 L 3 50.8 M 64.3 50.8 C 64.3 67 33.6 72.4 3 59.8 M 51.7 64.3 L 28.2 43.6 L 12 62.5 M 28.2 43.6 L 21 34.5 M 28.2 43.6 L 35.4 34.5 <egyptian_mammals_h_deer 64.3 50.8 0.901> <egyptian_mammals_hornsoryx 64.3 50.8 0.901> <egyptian_mammals_knife 73.3 76 -0.721 0.721 140> / an oryx lying on its back, head up at the right, with a knife below
+13A64 / W 0.8 <egyptian_mammals_gaz 2 0> / a gazelle standing with two curved horns
+130F4 / W 0.8 <egyptian_mammals_body 2 0> <egyptian_mammals_tailshort 2 0> <egyptian_mammals_h_deer 29 56> M 27 24 C 23 16 33 12 30 3 / a gazelle standing with one horn
+13A65 / W 0.8 <egyptian_mammals_gaz 2 0> M 26 50 L 40 42 O 47 36 7 7 M 26 50 L 11 58 M 26 50 L 15 70 / a gazelle standing with a loop of cord around its neck
+13A66 / W 0.8 M 39.7 43.4 C 52.8 50.9 67.9 52.8 81 56.6 C 93.2 60.3 94.2 69.7 88.5 77.3 C 82.9 81 77.3 77.3 71.6 75.4 C 58.5 69.7 50.9 69.7 43.4 69.7 C 34 69.7 29.3 62.2 27.4 52.8 M 37.8 68.8 L 20.9 75.4 L 24.6 96.1 M 32.1 65 L 11.5 71.6 L 13.3 92.3 M 73.5 76.3 C 77.3 83.8 71.6 88.5 71.6 97 M 87.6 78.2 C 90.4 84.8 85.7 90.4 85.7 97 M 87.6 60.3 L 97 52.8 <egyptian_mammals_h_deer 27.4 52.8 0.94> <egyptian_mammals_hornsgaz 27.4 52.8 0.94> / a gazelle about to rear up, its front legs drawn in
+130DD / W 0.8 <egyptian_mammals_ram 6 0> / a ram standing with wavy horns and a beard
+130DE / W 0.8 <egyptian_mammals_ramn 6 0> / a ram standing with wavy horns and no beard
+13A67 / W 0.8 <egyptian_mammals_ram 6 0> <egyptian_mammals_flail 62 48> / a ram standing with a flail on its back
+13A68 / W 0.7 <egyptian_mammals_ramf 5.1 29.1 0.7> <egyptian_mammals_ramf 29.1 29.1 0.7> <egyptian_mammals_ram 53.1 29.1 0.7> / three rams standing, one behind the other
+13A69 / W 0.8 <egyptian_mammals_ram 6 0> <bird_sun_cobra 28 27> / a ram with the sun and a cobra on its horns
+13A6A / W 0.8 <egyptian_mammals_ram 5.6 12.4 0.872> <egyptian_mammals_plumes 24.8 35.9 0.872> / a ram with a sun disc and two feathers on its horns
+13A6B / W 0.8 <egyptian_mammals_ram 5.8 7.8 0.92> <bird_cobra 18.6 32.6 0.92> / a ram with a rearing cobra on its horns
+13A6C / W 0.8 <egyptian_mammals_ram 5.8 7.4 0.924> <bird_white 26.1 31.4 0.924> / a ram with the white crown on its horns
+13A6D / W 0.8 <egyptian_mammals_ram 5.7 8.5 0.913> <bird_red 25.8 32.2 0.913> / a ram with the red crown on its horns
+13A6E / W 0.8 <egyptian_mammals_ramn 5.8 7.8 0.92> <bird_cobra 15 32.6 0.92> <egyptian_mammals_feather 59.1 51.9 1.012 1.196 8> <egyptian_mammals_feather 73.8 50.1 1.012 1.196 34> / a ram with a cobra on its horns and two tall feathers on its back
+13A6F / W 0.8 <egyptian_mammals_lie 6 0> <egyptian_mammals_lietail 6 0> <egyptian_mammals_h_ram 33 76> <egyptian_mammals_hornsram 33 76> <egyptian_mammals_beard 33 76> / a ram lying down with wavy horns
+13A70 / W 0.8 <egyptian_mammals_image 6 0> <egyptian_mammals_h_ram 33 76> <egyptian_mammals_hornsram 33 76> <egyptian_mammals_beard 33 76> / a cult statue of a ram lying down, with a beard
+13A71 / W 0.8 <egyptian_mammals_lamb 0.4 0> / a sheep standing without horns
+13A72 / W 0.8 <egyptian_mammals_lamb 0.6 4.9 0.949> <bird_red 21.4 33.4 0.949> / a sheep without horns wearing the red crown
+13A73 / W 0.8 <egyptian_mammals_ram 5.5 0.5 0.82> <egyptian_mammals_flail 51.5 40> M 4.5 80 L 98.5 80 M 95.5 80 L 95.5 97 M 61.5 80 L 95.5 94 / a ram with a flail on its back, on a carrying standard
+13A74 / W 0.65 <egyptian_mammals_ram 6.9 13.8 0.506> <egyptian_mammals_ram 61.4 13.8 0.506> <egyptian_mammals_flail 36.1 38.1 0.536> <egyptian_mammals_flail 90.6 38.1 0.536> <egyptian_mammals_plumes 17.6 26.9 0.633> M 3 62.9 L 116 62.9 M 59.5 62.9 L 59.5 97 M 43.9 62.9 L 59.5 82.4 C 75.1 88.2 82.8 70.7 69.2 62.9 / two rams with flails, the first with a feather crown, on one standard
+13A75 / W 0.8 <egyptian_mammals_bubb -12.1 14.1 0.855> / an antelope with curved horns standing and looking back
+13A76 / W 0.8 <egyptian_mammals_bub 2 0> / an antelope standing with two curved horns
+13A77 / W 0.8 <egyptian_mammals_bub 2 0> <bird_cobra 58 46> / an antelope standing with a cobra on its back
+13A78 / W 0.8 <egyptian_mammals_bubb -12.1 14.1 0.855> <bird_ibis2 44.3 20.9 0.393> / an antelope looking back with an ibis on its back
+13A79 / W 0.8 M 40.4 54 C 54.4 58 70.4 54 82.4 54 C 94.4 55 98.4 64 93.4 72 C 90.4 80 80.4 79 70.4 79 L 44.4 80 C 34.4 80 29.4 74 27.4 64 M 34.4 78 L 18.4 80 L 5.4 97 M 42.4 80 L 40.4 97 L 62.4 97 M 74.4 79 L 82.4 88 L 74.4 97 M 92.4 74 L 100.4 86 L 104.4 97 M 91.4 58 L 102.4 54 <egyptian_mammals_h_kid 27.4 64> / a young antelope with its front legs stretched forward
+13A7A / W 0.8 <egyptian_mammals_kidliek 0.4 0> / a newborn antelope lying down with one front leg forward
+130DB / W 0.8 <egyptian_mammals_lie 2 0> <egyptian_mammals_lietail 2 0> <egyptian_mammals_h_deer 29 76> M 20 45 C 16 40 16 34 18 29 M 29 44 C 29 38 34 34 38 33 / a newborn antelope lying down with a long hanging tail
+13A7B / W 0.8 <egyptian_mammals_kidlie 0.4 0> <egyptian_mammals_lietailshort 0.4 0> / a newborn antelope lying down with a short tail
+130E1 / W 0.8 <egyptian_mammals_dog -1.9 0> / a hunting dog standing with a curled tail
+130E5 / W 0.8 <egyptian_mammals_jackal 1.2 0> / a jackal standing with its tail hanging
+13A7C / W 0.8 <egyptian_mammals_dbodyo 1.2 0> M 35.2 74 L 21.2 82 L 9.2 78 M 45.2 76 L 29.2 90 L 17.2 90 M 73.2 69 L 77.2 84 L 67.2 96 M 90.2 67 L 93.2 82 L 83.2 97 M 90.2 50 L 109.2 72 <egyptian_mammals_h_jackal 28.2 56> / a jackal running
+13A7D / W 0.75 <egyptian_mammals_jackalf 1.6 19.4 0.8> <egyptian_mammals_jackal 34.6 19.4 0.8> / two jackals standing, one behind the other
+13A7E / W 0.8 <egyptian_mammals_jackal 7.1 0> <egyptian_mammals_feather 13.1 97 1.1 1.1 -20> / a jackal standing with a feather at its front paw
+13A7F / W 0.8 <egyptian_mammals_jackal 1.2 0> <egyptian_mammals_feather 65.2 45 1 1.1 28> / a jackal standing with a feather slanting over its rear
+13A80 / W 0.8 <egyptian_mammals_jackal 1.2 0> M 55.2 97 L 55.2 24 C 55.2 13 46.2 13 41.2 20 M 55.2 91 L 47.2 82 M 55.2 91 L 63.2 82 / a desert plant drawn over a standing jackal
+13A81 / W 0.75 <egyptian_mammals_jackal 17 -1.8 0.74> M 57 70 L 57 18 C 57 7 48 7 43 14 M 57 64 L 49 55 M 57 64 L 65 55 M 98 70 L 9 70 C 1 70 1 48 9 48 C 15 48 15 55 14 59 M 19 70 L 22 80 L 36 80 L 39 70 M 81 70 L 81 97 M 51 70 L 81 88 / a flowering sedge drawn over a jackal on a carrying standard
+130E6 / W 0.8 <egyptian_mammals_jackalb -14.4 1 0.989> / a jackal standing and looking back
+13A82 / W 0.8 <egyptian_mammals_jackalb -1.9 1 0.989> M 17.8 44.6 L 35.7 45.5 M 17.8 44.6 L 3 40.6 M 17.8 44.6 L 6 56.4 / a jackal looking back with a band tied around its neck
+13A83 / W 0.8 <egyptian_mammals_jackal 1.2 0> M 26.2 54 L 41.2 46 C 51.2 36 53.2 50 41.2 46 M 26.2 54 L 11.2 58 M 26.2 54 L 15.2 70 / a jackal with a band tied around its neck
+130E7 / W 0.75 <egyptian_mammals_jackal 22 8.2 0.72> <egyptian_mammals_urf 14 78> M 3 78 L 97 78 M 45 78 L 45 97 L 56 97 L 56 78 / a jackal on a standard with a small cobra in front
+13A84 / W 0.75 <egyptian_mammals_jackal 34.9 4 0.68> <egyptian_mammals_urf 25.9 70> M 98.9 70 L 7.9 70 C 0.9 68 1.9 48 7.9 48 C 13.9 48 13.9 58 11.9 60 M 51.9 70 L 51.9 97 / a jackal on a standard with a cobra and a rounded bump in front
+130E8 / W 0.75 <egyptian_mammals_jackal 32.8 1.9 0.64> M 99.8 64 L 8.8 64 C 0.8 62 0.8 34 10.8 34 C 20.8 34 20.8 54 18.8 64 M 52.8 64 L 52.8 97 M 34.8 82 L 76.8 82 O 28.8 82 6 6 / a jackal on a standard with a cobra, a bump and a mace across the pole
+13A85 / W 0.6 <egyptian_mammals_jackalf 2.3 56.3 0.42> <egyptian_mammals_jackalf 22.3 56.3 0.42> <egyptian_mammals_jackal 42.3 56.3 0.42> M 82.3 74 L 98.3 86 M 94.3 72 C 96.3 90 102.3 95 114.3 95 L 136.3 95 C 148.3 95 152.3 86 154.3 74 M 114.3 95 L 116.3 74 C 122.3 66 130.3 72 131.3 95 O 122.3 62 7 7 M 106.3 95 L 106.3 68 / three jackals pulling a boat with a seated figure in it
+130E2 / W 0.8 M 41.2 60 C 53.2 66 65.2 58 77.2 58 C 89.2 59 95.2 68 93.2 80 L 9.2 80 C 2.2 80 2.2 71 9.2 71 L 25.2 71 C 31.2 71 29.2 76 28.2 70 M 59.2 80 C 57.2 70 67.2 66 77.2 70 M 91.2 68 L 105.2 97 <egyptian_mammals_h_jackal 28.2 70> / a jackal lying down with its tail hanging
+13A86 / W 0.8 <egyptian_mammals_sit 0.2 0> <egyptian_mammals_sit_paw 0.2 0> <egyptian_mammals_cattailup 0.2 0> <egyptian_mammals_h_jackal 28.2 46> / a dog sitting on its hind legs with its tail up
+13A87 / W 0.8 <egyptian_mammals_jlie 2 -6.2 0.95> B 3 86 97 97 / a jackal lying on a platform
+13A88 / W 0.8 <egyptian_mammals_jlie 2 -6.2 0.95> <egyptian_mammals_flail 56 56 0.95> B 3 86 97 97 / a jackal with a flail on its back, lying on a platform
+13A89 / W 0.8 <egyptian_mammals_jlie 24.6 4.5 0.84> <egyptian_mammals_dagger 16.6 86 1 1 -14> B 7.6 86 101.6 97 / a jackal lying on a platform with a dagger at its paw
+13A8A / W 0.8 <egyptian_mammals_jlie 1.2 -2> <egyptian_mammals_flail 59.2 64> / a jackal lying down with a flail on its back
+13A8B / W 0.8 <egyptian_mammals_jlie 21 -2> <egyptian_mammals_flail 79 64> M 13 95 L 13 80 M 3 80 L 23 80 M 8 80 L 8 50 C 8 44 18 44 18 50 L 18 80 / a jackal lying down with a flail on its back and a sceptre on its paws
+13A8C / W 0.8 <egyptian_mammals_jlie 1.2 -2> <egyptian_mammals_feather 61.2 63 1.1 1.2 36> / a jackal lying down with a feather slanting over its back
+13A8D / W 0.8 <egyptian_mammals_jlie 2 -30.1 0.95> M 3 62 L 97 62 M 9 62 L 17 97 L 83 97 L 91 62 M 41 97 L 41 80 L 59 80 L 59 97 M 22 26 L 34 40 L 44 32 / a jackal in a wig lying on a wide shrine
+130E3 / W 0.8 <egyptian_mammals_jlie 4 -29.2 0.92> M 3 60 L 97 60 M 11 60 L 11 97 L 89 97 L 89 60 M 40 97 L 40 77 L 60 77 L 60 97 / a jackal lying on a shrine with a door
+13A8E / W 0.8 <egyptian_mammals_jlie 2 -30.1 0.95> M 3 62 L 97 62 M 9 62 C 12 80 27 78 27 97 L 73 97 C 73 78 88 80 91 62 / a jackal lying on a vessel with a wide rim
+13A8F / W 0.8 <egyptian_mammals_jlie 21 -21.4 0.86> <egyptian_mammals_urf 13 62> M 8 62 L 102 62 M 14 62 C 17 80 32 78 32 97 L 78 97 C 78 78 93 80 96 62 / a jackal with a cobra on its front legs, lying on a wide vessel
+130E4 / W 0.8 <egyptian_mammals_jlie 4 -27.8 0.91> <egyptian_mammals_flail 57.4 30.7 0.841> M 3 60.4 L 96 60.4 M 10.9 60.4 L 10.9 97 L 88 97 L 88 60.4 M 39.6 97 L 39.6 77.2 L 59.4 77.2 L 59.4 97 / a jackal with a flail on its back, lying on a shrine
+13A90 / W 0.75 <egyptian_mammals_jlie 15 -11.6 0.8> M 98 66 L 9 66 C 1 66 1 44 9 44 C 15 44 15 51 14 55 M 19 66 L 22 76 L 36 76 L 39 66 M 81 66 L 81 97 M 51 66 L 81 84 / a jackal lying on a carrying standard with a slanting brace
+13A91 / W 0.8 <egyptian_mammals_jlie 2 -30.1 0.95> M 3 62 L 97 62 M 50 62 L 50 97 M 50 65 L 32 86 M 50 65 L 68 86 / a jackal lying on a pole with two braces
+13A92 / W 0.8 <egyptian_mammals_jlie 21 -21.4 0.86> <egyptian_mammals_urf 13 62> M 8 62 L 102 62 M 55 62 L 55 97 M 55 65 L 37 86 M 55 65 L 73 86 / a jackal with a cobra on its paw, lying on a pole with two braces
+13A93 / W 0.75 <egyptian_mammals_jlie 34 -3.9 0.7> <egyptian_mammals_urf 25 63 0.85> M 103 64 L 9 64 C 1 62 1 40 9 40 C 16 40 16 52 14 55 M 57 64 L 57 97 M 37 82 L 81 82 O 31 82 6 6 / a jackal on a standard with a cobra, a bump and a mace across the pole
+13A94 / W 0.75 <egyptian_mammals_jlie 6 -23.4 0.86> <egyptian_mammals_feather 58 34 0.9 1 36> M 3 60 L 97 60 M 50 60 L 50 79 M 50 60 C 68 60 68 75 50 73 <egyptian_mammals_land> / a jackal with a feather on its back, on a standard over farm land
+13248 / W 0.75 <egyptian_mammals_jlie 6 -23.4 0.86> M 3 60 L 97 60 M 50 60 L 50 79 M 50 60 C 68 60 68 75 50 73 <egyptian_mammals_land> / a jackal lying on a standard over farm land
+13A95 / W 0.75 <egyptian_mammals_jlie 19 -15.7 0.76> <egyptian_mammals_feather 65 35 0.85 1 36> M 98 58 L 9 58 C 1 58 1 36 9 36 C 15 36 15 43 14 47 M 89 58 L 89 79 M 63 58 L 89 73 M 19 58 L 22 68 L 34 68 L 37 58 <egyptian_mammals_land 1 0> / a jackal with a feather on its back, on a braced standard over farm land
+13A96 / W 0.8 <egyptian_mammals_jlie 1.8 -18.1 0.95> M 9.8 74 L 89.8 74 C 98.8 74 98.8 97 89.8 97 L 9.8 97 C 0.8 97 0.8 74 9.8 74 M 29.8 74 L 37.8 97 M 45.8 74 L 53.8 97 M 61.8 74 L 69.8 97 / a jackal lying on a rounded chest with slanting bands
+13A97 / W 0.8 <egyptian_mammals_jlie 1.2 -20> M 4.2 77 L 98.2 77 L 98.2 96 L 87.2 87 L 15.2 87 L 4.2 96 Z / a jackal lying on the sky
+13A98 / W 0.8 M 41.2 66 C 47.2 82 61.2 76 69.2 80 C 79.2 86 91.2 84 97.2 90 L 97.2 97 L 9.2 97 C 2.2 97 2.2 88 9.2 88 L 25.2 88 C 31.2 87 29.2 82 28.2 76 M 26.2 68 L 39.2 62 <egyptian_mammals_h_jackal 28.2 76> / a cult statue of a jackal lying stretched out
+130E0 / W 0.8 <egyptian_mammals_catsit -3.9 0> / a cat sitting with its tail laid over its back
+13A99 / W 0.8 <egyptian_mammals_sit -3.9 0> <egyptian_mammals_sit_paw -3.9 0> <egyptian_mammals_cattailup -3.9 0> <egyptian_mammals_h_cat 24.1 46> / a cat sitting with its tail up behind it
+13A9A / W 0.8 <egyptian_mammals_catsit 5.6 12.6 0.87> <bird_sun_cobra 23.9 23 0.87> / a cat sitting with the sun and a cobra on its head
+13A9B / W 0.8 <egyptian_mammals_sit 7 0> <egyptian_mammals_cattail 7 0> <egyptian_mammals_h_cat 35 46> M 34 60 C 25 62 17 56 7 62 L 9 70 L 35 71 M 3 97 L 13 71 L 23 97 Z / a cat sitting with its paw on a tall triangle
+13A9C / W 0.8 <egyptian_mammals_sit 11.9 12.6 0.87> <egyptian_mammals_cattail 11.9 12.6 0.87> <egyptian_mammals_h_cat 36.3 52.6 0.87> <bird_sun_cobra 30.2 23 0.87> <p_ankh 17.2 97 0.957 0.957 -18> / a cat with the sun and a cobra on its head and a sign of life at its paw
+13A9D / W 0.8 <egyptian_mammals_sit 6.1 0> <egyptian_mammals_cattail 6.1 0> <egyptian_mammals_h_cat 34.1 46> <egyptian_mammals_knife 24.1 97 1.1 1.1 -22> / a cat sitting with a knife at its front paw
+13A9E / W 0.8 <egyptian_mammals_catsit -3.9 0> <egyptian_mammals_flail 46.1 46> / a cat sitting with a flail on its back
+13A9F / W 0.8 <egyptian_mammals_sit 30 0> <egyptian_mammals_cattail 30 0> <egyptian_mammals_h_cat 58 46> M 58 58 C 48 58 44 50 35 52 C 30 60 38 66 57 68 O 15 36 12 12 M 10 36 L 20 36 M 15 31 L 15 41 / a cat sitting and holding a round loaf in its raised paw
+13AA0 / W 0.8 <egyptian_mammals_sit 21 0> <egyptian_mammals_cattail 21 0> <egyptian_mammals_h_cat 49 46> M 49 58 C 39 58 35 50 26 52 C 21 60 29 66 48 68 O 12 34 9 17 / a cat sitting and holding an oval upright in its raised paw
+13AA1 / W 0.8 <egyptian_mammals_sit 21 0> <egyptian_mammals_cattail 21 0> <egyptian_mammals_h_cat 49 46> M 49 58 C 39 58 35 50 26 52 C 21 60 29 66 48 68 M 3 22 C 3 12 19 12 19 22 L 19 46 C 19 56 3 56 3 46 Z M 3 27 L 19 27 M 3 41 L 19 41 / a cat sitting and holding a long loaf in its raised paw
+13AA2 / W 0.8 <egyptian_mammals_cat -2.9 0> / a cat standing with its tail hanging
+13AA3 / W 0.8 <egyptian_mammals_cat 8.1 -6.5 0.84> M 8.1 75 L 97.1 75 M 8.1 75 C 2.1 75 3.1 83 3.1 97 M 38.1 75 L 38.1 97 L 66.1 97 L 66.1 75 M 38.1 77 L 20.1 97 M 66.1 77 L 86.1 97 / a cat standing on a crook with a bundle tied to it
+13AA4 / W 0.75 <egyptian_mammals_sit 28 2.8 0.6> <egyptian_mammals_sit_paw 28 2.8 0.6> <egyptian_mammals_cattailup 28 2.8 0.6> <egyptian_mammals_h_cat 44.8 30.4 0.6> M 3 97 L 3 85 L 14 85 L 14 73 L 25 73 L 25 61 L 90 61 L 90 97 Z / a cat sitting at the top of a stairway
+13AA5 / W 0.8 <egyptian_mammals_body_raise 0.9 0> <egyptian_mammals_tail 0.9 0> <egyptian_mammals_h_horse 27.9 56> / a horse standing with one front leg raised
+13AA6 / W 0.8 <egyptian_mammals_body 0.9 0> <egyptian_mammals_tail 0.9 0> <egyptian_mammals_h_horse 27.9 56> / a horse standing
+130D7 / W 0.8 M 40.9 40 C 54.9 48 70.9 50 84.9 54 C 97.9 58 98.9 68 92.9 76 C 86.9 80 80.9 76 74.9 74 C 60.9 68 52.9 68 44.9 68 C 34.9 68 29.9 60 27.9 50 M 38.9 67 L 20.9 76 L 10.9 97 M 44.9 68 L 34.9 80 L 26.9 97 M 76.9 75 C 80.9 83 74.9 88 74.9 97 M 91.9 77 C 94.9 84 89.9 90 89.9 97 M 91.9 57 C 102.9 62 100.9 76 101.9 86 <egyptian_mammals_h_horse 27.9 50> / a horse about to rear up on its hind legs
+13AA7 / W 0.8 <egyptian_mammals_rear -4.7 -2.8 0.959> <egyptian_mammals_h_horse 28.9 41.4 0.959> / a horse rearing up with its front legs stretched forward
+13AA8 / W 0.8 <egyptian_mammals_rear -3.9 7 0.865> <egyptian_mammals_h_horse 26.4 46.8 0.865> M 21.2 13.9 C 25.5 3.6 35.9 0.1 42.8 5.3 C 35.9 7 29 10.5 25.5 18.3 / a rearing horse with a plume on its head
+13AA9 / W 0.7 <egyptian_mammals_body_raise 1.6 33 0.66> <egyptian_mammals_tail 1.6 33 0.66> <egyptian_mammals_h_horse 19.4 70 0.66> <egyptian_mammals_bt 35.6 4.8 0.6> M 54.6 22 L 41.6 28 M 54.6 26 L 41.6 36 <egyptian_mammals_lungs 39.6 57 0.72> / a baboon with a windpipe and heart sign riding on a horse
+13AAA / W 0.8 <egyptian_mammals_goat 2 0> / a goat standing with upright horns and a beard
+13AAB / W 0.8 <egyptian_mammals_body 0.4 0> <egyptian_mammals_tailshort 0.4 0> <egyptian_mammals_h_kid 27.4 56> M 25.4 56 L 41.4 47 M 25.4 56 L 18.4 64 O 14.4 71 6 6 / a goat without horns with a seal hanging from its neck
+130F6 / W 0.8 <egyptian_mammals_body 2 0> <egyptian_mammals_tailshort 2 0> <egyptian_mammals_h_deer 29 56> <egyptian_mammals_hornsoryx 29 56> <egyptian_mammals_beard 29 56> M 27 56 L 43 47 M 27 56 L 20 64 O 16 71 6 6 / a goat with long horns and a seal hanging from its neck
+130D9 / W 0.8 <egyptian_mammals_body 0.4 0> <egyptian_mammals_tailshort 0.4 0> <egyptian_mammals_h_kid 27.4 56> M 24.4 32 L 33.4 24 / a young goat standing
+130DA / W 0.8 M 40.4 30 C 47.4 44 63.4 54 71.4 66 C 79.4 78 75.4 84 69.4 84 C 61.4 84 57.4 74 51.4 68 C 39.4 60 29.4 54 27.4 40 M 31.4 52 L 15.4 48 L 3.4 60 M 39.4 61 L 23.4 60 L 15.4 72 M 59.4 80 L 65.4 88 L 57.4 97 M 73.4 82 L 79.4 90 L 73.4 97 M 75.4 72 L 85.4 66 <egyptian_mammals_h_kid 27.4 40> M 23.4 16 L 31.4 7 / a young goat rearing up on its hind legs
+130F5 / W 0.8 <egyptian_mammals_body 2 0> <egyptian_mammals_tailshort 2 0> <egyptian_mammals_h_deer 29 56> <egyptian_mammals_hornsibex 29 56> <egyptian_mammals_beard 29 56> / a Nubian ibex with great curved horns
+13AAC / W 0.8 <egyptian_mammals_body 2 0> <egyptian_mammals_tailshort 2 0> <egyptian_mammals_h_deer 29 56> <egyptian_mammals_hornsback 29 56> <egyptian_mammals_beard 29 56> / a goat with horns swept far back and a beard
+13AAD / W 0.8 <egyptian_mammals_body 2 0> <egyptian_mammals_tailshort 2 0> <egyptian_mammals_h_deer 29 56> <egyptian_mammals_hornsback 29 56> <egyptian_mammals_beard 29 56> M 27 56 L 43 47 M 27 56 L 20 64 O 16 71 6 6 / a goat with horns swept back and a seal hanging from its neck
+130F0 / W 0.8 M 41 26 C 57 20 81 28 89 42 C 94 54 91 76 92 97 L 79 97 L 77 78 C 67 74 57 74 50 76 L 51 97 L 38 97 L 36 74 C 31 66 25 60 19 56 M 41 26 C 33 14 13 16 9 32 C 5 46 9 58 3 72 M 19 56 C 15 62 15 68 11 76 L 3 72 M 17 48 L 3 44 M 31 22 C 23 34 27 52 39 54 C 49 48 49 34 41 26 D 17 31 .9 M 91 48 C 98 56 96 66 97 74 / an elephant with tusks and a hanging trunk
+130F1 / W 0.8 M 4.2 24.2 C 0.5 20.5 6 16.8 10.6 14.1 C 15.3 11.3 20.8 15 21.7 20.5 C 23.5 38.9 26.3 50 35.5 55.5 C 46.6 59.2 55.8 64.7 55.8 74 C 55.8 79.5 48.4 79.5 42.9 78.6 L 24.5 78.6 C 15.3 74 15.3 61.1 14.3 44.5 L 13.4 27.9 L 4.2 24.2 M 14.3 13.1 L 12.5 3 M 18.9 15 L 19.9 3.9 D 12.5 20.5 .7 M 17.1 75.8 L 15.3 97 M 26.3 78.6 L 26.3 97 M 42.9 78.6 L 42 97 M 54 75.8 L 54 97 M 54.9 66.6 L 61.3 83.2 / a giraffe with a long neck
+13AAE / W 0.8 <egyptian_mammals_dbodyo 1.2 0> <egyptian_mammals_h_jackal 28.2 56> M 45.2 54 C 45.2 34 57.2 24 73.2 18 C 75.2 28 71.2 38 59.2 48 M 72.2 26 C 79.2 20 85.2 16 91.2 14 C 93.2 32 83.2 48 61.2 54 M 35.2 74 L 33.2 97 L 24.2 97 M 47.2 76 L 48.2 97 L 39.2 97 M 73.2 69 C 77.2 78 69.2 84 71.2 97 L 62.2 97 M 90.2 67 C 93.2 78 87.2 84 88.2 97 L 79.2 97 M 92.2 54 C 103.2 58 97.2 78 101.2 90 C 105.2 96 111.2 90 108.2 84 / a griffin, a winged lion with a pointed head
+13AAF / W 0.8 <egyptian_mammals_dbodyo 1.2 0> <egyptian_mammals_h_jackal 28.2 56> M 45.2 54 C 45.2 34 57.2 24 73.2 18 C 75.2 28 71.2 38 59.2 48 M 72.2 26 C 79.2 20 85.2 16 91.2 14 C 93.2 32 83.2 48 61.2 54 M 35.2 74 L 33.2 97 L 24.2 97 M 47.2 76 L 48.2 97 L 39.2 97 M 73.2 69 C 77.2 78 69.2 84 71.2 97 L 62.2 97 M 90.2 67 C 93.2 78 87.2 84 88.2 97 L 79.2 97 <egyptian_mammals_dtail 1.2 0> / a griffin with wings and the head of a jackal
+130EF / W 0.8 <egyptian_mammals_hippo -1.4 0> / a hippopotamus standing
+13AB0 / W 0.8 <egyptian_mammals_hippo -0.8 13.6 0.86> <bird_vulture_s 23.2 5 0.5> / a hippopotamus with a vulture on its back
+13AB1 / W 0.8 <egyptian_mammals_hippo 3 16.2 0.72> M 86 86 C 78 66 84 54 86 28 L 74 12 C 82 7 92 7 100 12 L 86 28 B 3 86 97 97 / a hippopotamus in front of a papyrus stem on a base
+13AB2 / W 0.8 <egyptian_mammals_hippo 9 0> M 14 80 C 5 82 3 88 3 97 / a hippopotamus with a line of water falling from its mouth
+13AB3 / W 0.8 <egyptian_mammals_hippo 8.8 1.8 0.975> M 13.7 79.8 C 4.9 81.8 3 87.6 3 96.4 <egyptian_mammals_knife 63.4 43.7 1.072> / a hippopotamus with water from its mouth and a knife in its back
+13AB4 / W 0.8 <egyptian_mammals_hippo 4.7 0> <egyptian_mammals_knife 28.7 50 -1.1 1.1 -38> / a hippopotamus with a knife slanting in its head
+13AB5 / W 0.8 <egyptian_mammals_tawb -2 0> / the hippopotamus goddess standing upright with a paw held out
+13AB6 / W 0.8 <egyptian_mammals_tawb 3.9 0> <egyptian_mammals_sa 12.9 97 1.1> / the hippopotamus goddess resting her paw on a sign of protection
+13AB7 / W 0.8 <egyptian_mammals_tawb 3.7 22.9 0.764> <egyptian_mammals_sa 10.6 97 0.84> <egyptian_mammals_plumes 41.1 27.5 0.649> / the hippopotamus goddess with tall feathers and a sign of protection
+13AB8 / W 0.8 <egyptian_mammals_tawb 3.7 21 0.783> <egyptian_mammals_sa 10.8 97 0.862> <p_horns_sun 42.1 24.9 0.783> / the hippopotamus goddess with horns, a sun disc and a sign of protection
+13AB9 / W 0.8 <egyptian_mammals_tawb 10.6 22.9 0.764> <egyptian_mammals_plumes 48.1 27.5 0.649> O 12.9 48.9 9.9 9.9 / the hippopotamus goddess with tall feathers holding a round disc
+13ABA / W 0.8 <egyptian_mammals_tawb 19.1 0> <egyptian_mammals_knife 24.1 46 1.1 1.1 -22> / the hippopotamus goddess holding a knife
+13ABB / W 0.8 M 41.2 46 C 57.2 46 77.2 54 89.2 64 C 95.2 72 89.2 78 83.2 78 C 73.2 72 61.2 72 49.2 76 C 35.2 76 29.2 68 28.2 56 M 37.2 75 L 27.2 97 M 47.2 76 L 47.2 97 M 75.2 74 L 65.2 97 M 86.2 78 L 85.2 97 M 90.2 65 L 107.2 84 <egyptian_mammals_h_jackal 28.2 56> / a hyena standing with a sloping back and a hanging tail
+13ABC / W 0.8 M 38.1 58 C 56.1 60 76.1 56 90.1 60 C 102.1 66 96.1 80 86.1 80 L 42.1 82 C 30.1 82 26.1 76 25.1 68 M 34.1 81 L 30.1 97 M 46.1 82 L 46.1 97 M 78.1 81 L 74.1 97 M 92.1 79 L 92.1 97 M 96.1 66 L 124.1 94 <egyptian_mammals_h_dog 25.1 68> / a low hyena-like animal with a very long tail
+13ABE / W 0.8 <egyptian_mammals_hare -1.5 0> <egyptian_mammals_haretail -1.5 0> / a desert hare lying down with long ears
+13ABD / W 0.8 <egyptian_mammals_hare -1.5 0> M 90.5 90 L 98.5 74 L 94.5 64 M 98.5 74 L 107.5 66 / a desert hare lying down with its forked tail up
+130FA / W 0.8 <egyptian_mammals_hare 11 0> <egyptian_mammals_haretail 11 0> M 20 72 L 5 66 M 17 80 L 3 82 / a desert hare lying down with ears laid flat and whiskers
+130F9 / W 0.8 <egyptian_mammals_hare 8 0> <egyptian_mammals_haretail 8 0> M 17 72 L 3 62 / a desert hare lying down with long ears and whiskers
+13ABF / W 0.75 <egyptian_mammals_hare 19 -9.7 0.76> <egyptian_mammals_haretail 19 -9.7 0.76> M 98 64 L 9 64 C 1 64 1 42 9 42 C 15 42 15 49 14 53 M 19 64 L 22 74 L 36 74 L 39 64 M 81 64 L 81 97 M 51 64 L 81 82 / a desert hare lying on a carrying standard
+13246 / W 0.75 <egyptian_mammals_hare 10 -23.4 0.86> <egyptian_mammals_haretail 10 -23.4 0.86> M 3 60 L 97 60 M 50 60 L 50 79 M 50 60 C 68 60 68 75 50 73 <egyptian_mammals_land> / a desert hare lying on a standard over farm land
+13AC0 / W 0.8 M 48.9 34.6 C 52.9 46.4 76.5 54.3 80.5 72.1 C 82.5 84 78.5 91.9 72.6 96.8 L 60.8 96.8 M 35.1 36.6 C 41 46.4 46.9 56.3 48.9 66.2 C 50.9 76.1 56.8 72.1 52.9 82 L 48.9 96.8 L 37.1 96.8 M 72.6 68.2 L 62.7 82 L 72.6 96.8 M 35.1 36.6 C 21.3 36.6 21.3 28.7 27.2 24.7 C 31.1 16.8 39 10.9 46.9 10.9 C 60.8 5 74.6 5 88.4 3 C 86.4 10.9 70.6 14.8 54.8 17.8 M 50.9 18.8 C 66.7 18.8 76.5 18.8 86.4 17.8 C 80.5 26.7 64.7 27.7 48.9 34.6 D 34.1 25.7 .7 M 80.5 82 L 90.4 78 M 46.9 48.4 L 31.1 54.3 L 13.4 50.4 M 50.9 58.3 L 33.1 64.2 L 13.4 60.3 <egyptian_mammals_lungs 12.4 87.9 1.136> / a hare standing upright and holding a windpipe and heart sign
+130EC / W 0.8 <egyptian_mammals_ls 1 0> / a lion standing with its tail hanging
+13AC1 / W 0.75 <egyptian_mammals_ls 19 21.8 0.6> D 99 60 .7 D 97 71 .7 D 90 82 .7 D 79 90 .7 D 66 95 .7 D 51 97 .7 D 36 95 .7 D 23 90 .7 D 12 82 .7 D 5 71 .7 D 3 60 .7 D 5 49 .7 D 12 38 .7 D 23 30 .7 D 36 25 .7 D 51 23 .7 D 66 25 .7 D 79 30 .7 D 90 38 .7 D 97 49 .7 / a lion standing inside an oval of dots
+13AC2 / W 0.8 <egyptian_mammals_lion 1 0> <egyptian_mammals_liontailup 1 0> / a lion standing with its tail up
+13AC3 / W 0.8 <egyptian_mammals_lionsit -6 0> M 80 76 C 72 60 84 54 96 58 / a lion sitting with its tail over its back
+13AC4 / W 0.8 <egyptian_mammals_lionlie 0.2 0> <egyptian_mammals_ltailup 0.2 0> / a lion lying down with its tail up
+13AC5 / W 0.8 <egyptian_mammals_lse 0.2 0> / a lioness lying down with her tail up
+130ED / W 0.8 <egyptian_mammals_ll 0.2 0> / a lion lying down with its tail curled over its back
+13AC6 / W 0.8 <egyptian_mammals_lion 1 0> <egyptian_mammals_liontailup 1 0> M 45 52 L 79 52 M 49 52 L 53 60 M 75 52 L 71 59 <bird_falcon_s 39 2 0.52> / a lion with a falcon perched on a tray on its back
+13AC7 / W 0.8 <egyptian_mammals_lion 3 0> <egyptian_mammals_liontailup 3 0> M 47 52 L 81 52 M 51 52 L 55 60 M 77 52 L 73 59 <egyptian_mammals_falc 61 52 1.1> M 48 22 C 37 6 17 6 3 14 C 5 28 25 34 49 34 M 67 18 C 77 6 95 4 107 10 C 107 26 97 34 81 36 / a lion with a falcon spreading its wings on its back
+13AC8 / W 0.8 <egyptian_mammals_lion 1 0> <egyptian_mammals_liontailup 1 0> O 27 24 12 12 D 27 24 .7 / a lion standing with a sun disc on its head
+13AC9 / W 0.8 <egyptian_mammals_ls 1 0> M 43 48 L 83 48 M 43 48 L 49 60 M 83 48 L 77 58 / a lion standing with a tray on its back
+13ACA / W 0.8 <egyptian_mammals_lionr 17.4 0> <p_ankh 15.4 94 0.95 0.95 -14> / a lion raising a paw and holding a sign of life
+13ACB / W 0.8 <egyptian_mammals_ls 12.3 0> <p_ankh 14.3 97 1 1 -10> / a lion standing with a sign of life at its front paw
+13ACC / W 0.8 <egyptian_mammals_lionr 20.8 0> <egyptian_mammals_knife 17.8 90 1.1 1.1 -6> / a lion raising a paw and holding a knife
+13ACD / W 0.8 <egyptian_mammals_lionr 21.2 0> <egyptian_mammals_jar 19.2 96 0.9 1.1 -18> / a lion raising a paw and holding a tall water jar
+13ACE / W 0.8 <egyptian_mammals_ls 1 0> <bird_cowface 59 50 0.8> M 59 58 L 59 50 M 51 15 L 51 4 L 67 4 L 67 15 / a lion with the rattle of the goddess Hathor on its back
+13ACF / W 0.8 <egyptian_mammals_ls 2.1 -15.2 0.95> M 8.1 77 L 97.1 77 M 8.1 77 C 2.1 77 3.1 85 3.1 97 M 38.1 77 L 38.1 97 L 66.1 97 L 66.1 77 M 38.1 79 L 20.1 97 M 66.1 79 L 86.1 97 / a lion standing on a crook with a bundle tied to it
+13AD0 / W 0.8 <egyptian_mammals_ls 1 0> <bird_double 27 37> / a lion standing with the double crown
+13AD1 / W 0.8 <egyptian_mammals_ls 1 0> <bird_sun_cobra 27 37> / a lion standing with the sun and a cobra on its head
+13AD2 / W 0.8 <egyptian_mammals_lse 0.2 0> M 60.2 73 L 60.2 58 C 72.2 58 72.2 42 60.2 42 L 60.2 22 / a lioness lying down with a notched stick on her back
+13AD3 / W 0.8 <egyptian_mammals_lse 0.2 -35> B 3.2 62 97.2 70 M 9.2 70 L 16.2 97 L 84.2 97 L 91.2 70 M 41.2 97 L 41.2 82 L 59.2 82 L 59.2 97 / a lioness lying on a wide shrine with a door
+13AD4 / W 0.8 <egyptian_mammals_ll 7 0> M 18 76 C 9 74 3 80 3 90 / a lion lying down with water flowing from its mouth
+13AD5 / W 0.8 <egyptian_mammals_ll 0.2 0> <bird_red 34.2 45> / a lion lying down with the red crown
+13AD6 / W 0.8 <egyptian_mammals_lion 1 0> M 92 66 C 103 74 93 90 102 90 C 109 86 103 66 107 54 C 105 46 97 48 93 52 / a lion whose tail is a rearing cobra
+13AD7 / W 0.8 <egyptian_mammals_ll 15 0> M 3 78 L 21 78 L 18 97 L 6 97 Z / a lion lying down with a cup at its paw
+13AD8 / W 0.8 <egyptian_mammals_ll 20.8 0> <egyptian_mammals_knife 17.8 97 1.1 1.1 -6> / a lion lying down with a knife at its paw
+13AD9 / W 0.8 <egyptian_mammals_ll 9.9 0> <egyptian_mammals_feather 9.9 97 1.1 1.1 -14> / a lion lying down with a feather at its paw
+13ADA / W 0.8 <egyptian_mammals_ll 23 0> M 25 90 L 19 78 C 17 70 3 70 3 82 L 9 88 C 11 80 13 80 15 92 / a lion lying down with a folded head cloth at its paw
+13ADB / W 0.8 <egyptian_mammals_ll 15 0> M 3 78 L 21 78 L 18 97 L 6 97 Z <bird_sun_cobra 49 45> / a lion lying down with the sun and a cobra on its head and a cup at its paw
+13ADC / W 0.8 <egyptian_mammals_ll 23 0> M 23 96 L 11 68 L 3 64 L 15 58 L 16 66 / a lion lying down with an axe-headed stick at its paw
+13ADD / W 0.75 <egyptian_mammals_ll 11 -19.4 0.86> M 98 64 L 9 64 C 1 64 1 42 9 42 C 15 42 15 49 14 53 M 19 64 L 22 74 L 36 74 L 39 64 M 81 64 L 81 97 M 51 64 L 81 82 / a lion lying on a carrying standard
+13ADE / W 0.8 <egyptian_mammals_ll 0.4 4.8 0.95> M 62.4 42 L 104.4 42 L 104.4 97 / a lion lying down with its rear half inside an open box
+13ADF / W 0.8 <egyptian_mammals_ll 0.2 0> O 67.2 58 13 13 D 67.2 58 .8 / a lion lying down with a sun disc on its back
+13AE0 / W 0.8 <egyptian_mammals_ll 0.8 -15.6 0.8> M 3.8 62 L 97.8 62 M 9.8 62 L 24.8 97 L 76.8 97 L 99.8 12 L 80.8 9 L 78.8 21 L 95.8 27 / a lion on a wide shrine with a cloth on a pole behind it
+13AE1 / W 0.8 <egyptian_mammals_ll 29 0> M 15 97 L 15 60 M 3 54 L 27 54 C 25 62 5 62 3 54 M 7 54 L 9 44 C 3 38 9 28 16 29 C 24 30 23 42 24 54 M 9 44 L 5 42 O 16 20 8 8 / a lion lying behind a pole with a falcon crowned by the sun
+13AE2 / W 0.8 <egyptian_mammals_ls 11 -13.6 0.8> M 3 70 C 23 64 83 64 107 70 M 55 65 L 55 97 M 41 97 L 69 97 / a lion standing on a tall stand with sloping ends
+13AE3 / W 0.8 <egyptian_mammals_lionup 11.1 0> M 49.1 50 L 33.1 58 L 15.1 54 M 87.1 66 C 99.1 72 91.1 86 99.1 97 <egyptian_mammals_knife 15.1 54 1.1> / a lion standing on its hind legs and holding a knife
+13AE4 / W 0.8 <egyptian_mammals_lionup 3 0> M 43 52 L 25 50 L 11 14 M 47 57 L 27 70 L 3 42 M 79 62 C 95 64 99 46 83 36 / a lion standing on its hind legs with a stick in each paw
+130EE / W 0.8 M 26.2 60 C 39.2 48 59.2 54 75.2 54 C 91.2 56 97.2 70 90.2 78 C 79.2 80 69.2 76 59.2 78 C 47.2 82 37.2 84 27.2 82 M 26.2 60 C 19.2 58 17.2 60 13.2 62 L 7.2 58 L 7.2 66 C 3.2 72 1.2 78 5.2 82 C 13.2 84 21.2 80 27.2 74 D 13.2 72 .8 M 31.2 82 L 25.2 97 L 16.2 97 M 45.2 81 L 44.2 97 L 35.2 97 M 73.2 78 L 69.2 97 L 60.2 97 M 89.2 78 L 85.2 97 L 76.2 97 M 91.2 62 C 101.2 72 95.2 92 107.2 86 D 45.2 64 .7 D 59.2 66 .7 D 74.2 64 .7 / a panther standing with its head low
+13AE5 / W 0.8 M 39 46 C 51 50 69 44 83 46 C 97 50 97 62 89 68 C 79 70 71 64 61 66 C 51 72 45 74 37 72 C 29 70 27 64 26 56 M 31 70 L 13 84 L 3 82 M 41 73 L 25 90 L 15 88 M 83 69 L 95 80 L 103 92 M 71 66 L 81 80 L 89 95 M 93 54 C 107 58 107 44 99 42 D 51 60 .7 D 65 55 .7 D 79 57 .7 <egyptian_mammals_h_cat 26 56> / a panther running with its legs stretched
+13AE6 / W 0.8 M 29 56 C 45 48 61 54 75 54 C 91 56 95 68 90 76 C 79 80 69 76 59 78 L 35 82 M 5 64 L 3 54 L 12 58 L 22 58 L 31 54 L 29 66 C 29 76 23 84 17 84 C 11 84 5 76 5 64 D 12 68 .6 D 22 68 .6 M 15 76 L 19 76 M 35 82 L 31 97 L 22 97 M 47 80 L 46 97 L 37 97 M 73 78 L 69 97 L 60 97 M 89 77 L 85 97 L 76 97 M 91 62 C 105 60 105 40 93 36 D 45 67 .7 D 59 65 .7 D 75 66 .7 / a panther with its head low, looking at us
+130DF / W 0.8 M 33 40 C 49 48 71 40 85 48 C 95 54 94 72 87 76 L 45 78 C 35 76 29 70 21 64 L 5 60 L 3 48 L 19 46 L 25 38 L 33 40 M 33 40 L 29 52 D 19 54 .8 M 43 78 L 41 97 M 53 77 L 54 97 M 75 77 L 73 97 M 86 76 L 86 97 M 91 52 C 103 54 103 40 96 42 C 90 46 97 56 103 60 / a pig standing with a curly tail
+13AE7 / W 0.8 M 47 18 C 63 10 71 28 71 42 C 79 52 81 64 73 70 L 73 78 L 64 78 L 61 68 L 57 78 L 48 78 L 49 62 C 45 52 51 40 49 30 L 33 26 L 33 17 L 43 15 L 47 6 L 52 14 D 47 22 .6 M 51 44 L 39 48 L 33 42 M 51 52 L 37 57 M 79 58 C 89 60 89 48 82 49 D 25 28 .7 D 18 36 .7 M 15 44 L 3 50 L 11 53 L 9 60 L 17 52 M 21 97 L 21 66 C 21 54 35 54 37 66 C 41 92 81 92 87 66 C 89 54 103 54 103 66 L 103 97 Z / a pig upright between two hills with drops falling from its mouth
+130F7 / W 0.8 <egyptian_mammals_bhead 23.1 56> M 43.1 42 C 56.1 52 74.1 48 86.1 48 C 94.1 56 88.1 70 80.1 72 L 42.1 76 C 28.1 76 22.1 68 23.1 56 M 32.1 75 L 22.1 97 L 12.1 97 M 44.1 76 L 44.1 97 L 34.1 97 M 68.1 74 C 74.1 84 66.1 90 68.1 97 L 58.1 97 M 83.1 70 C 90.1 82 82.1 88 84.1 97 L 74.1 97 M 87.1 49 C 100.1 54 94.1 72 98.1 84 / a baboon walking on four legs
+130F8 / W 0.8 M 27.4 58 C 21.4 64 5.4 66 5.4 54 C -0.6 48 5.4 38 15.4 38 C 23.4 36 31.4 40 37.4 44 C 55.4 48 71.4 46 87.4 48 C 95.4 56 89.4 70 81.4 72 L 43.4 74 C 33.4 72 29.4 66 27.4 58 D 12.4 48 .8 M 23.4 42 C 27.4 48 25.4 54 21.4 58 M 35.4 72 L 21.4 97 L 11.4 97 M 45.4 74 L 43.4 97 L 33.4 97 M 69.4 73 C 77.4 84 67.4 90 69.4 97 L 59.4 97 M 83.4 71 C 91.4 82 83.4 88 85.4 97 L 75.4 97 M 88.4 49 C 105.4 40 97.4 26 83.4 30 C 71.4 34 59.4 34 47.4 30 / a monkey walking with its tail over its back
+13AE8 / W 0.8 <egyptian_mammals_bh -3.9 1.6 0.984> / a baboon sitting with its hands on its knees
+130FB / W 0.8 <egyptian_mammals_bsit -3.9 1.6 0.984> <egyptian_mammals_btailup -3.9 1.6 0.984> <egyptian_mammals_bhand -3.9 1.6 0.984> / a baboon sitting with its hands on its knees and its tail up
+13AE9 / W 0.8 <egyptian_mammals_bh 11 1.6 0.984> <egyptian_mammals_feather 14.9 58.6 1.082 1.082 -24> / a baboon sitting with a feather on its knee
+13AEA / W 0.8 <egyptian_mammals_bs 34.5 1.6 0.984> M 53.2 48.8 C 44.3 52.7 38.4 50.8 26.6 50.8 M 5 33.1 C 12.8 24.2 28.6 24.2 38.4 34.1 C 28.6 40.9 12.8 40.9 5 33.1 D 21.7 33.1 1 M 3 22.2 C 14.8 14.4 30.5 15.4 40.4 23.2 M 14.8 40 L 14.8 50.8 M 24.6 40 C 28.6 44.9 36.4 44.9 38.4 39 / a baboon sitting and holding up the sacred eye
+13AEB / W 0.8 <egyptian_mammals_bs 23.7 1.6 0.984> M 42.3 48.8 C 33.5 52.7 27.6 50.8 15.8 50.8 <egyptian_mammals_censer 13.8 49.8 0.984> / a baboon sitting and holding a bowl of smoking incense
+13AEC / W 0.8 <egyptian_mammals_bs 23.7 1.6 0.984> M 42.3 48.8 C 33.5 52.7 27.6 50.8 15.8 50.8 <egyptian_mammals_censer 13.8 49.8 0.984> D 5 20.3 .7 D 22.7 20.3 .7 / a baboon holding a bowl of smoking incense with two pellets
+13AED / W 0.8 <egyptian_mammals_bs 24.6 1.6 0.984> M 43.3 48.8 C 34.5 52.7 28.6 50.8 16.8 50.8 M 16.8 62.6 L 13.8 19.3 M 3 7.5 L 13.8 19.3 L 22.7 6.5 / a baboon sitting and holding a stick with a forked top
+13AEE / W 0.8 <egyptian_mammals_bs 12.8 1.6 0.984> M 31.5 48.8 L 12.8 35 M 3 52.7 L 22.7 15.4 / a baboon sitting and holding a slanting stick
+13AEF / W 0.8 <egyptian_mammals_bs 32.5 1.6 0.984> M 51.2 48.8 C 42.3 52.7 36.4 50.8 24.6 50.8 M 26.6 60.6 L 18.7 13.4 C 16.8 5.5 10.9 5.5 3 7.5 M 20.7 23.2 C 30.5 21.3 30.5 33.1 22.7 34.1 / a baboon sitting and holding a notched palm branch
+13AF0 / W 0.8 <egyptian_mammals_bs 15.8 1.6 0.984> M 34.5 48.8 C 25.6 52.7 19.7 50.8 7.9 50.8 M 4 48.8 L 3 9.5 C 3 3.6 12.8 3.6 12.8 9.5 L 11.9 48.8 Z / a baboon sitting and holding a staff
+13AF1 / W 0.8 <egyptian_mammals_bs 12.7 24.6 0.746> M 26.9 60.4 C 20.2 63.4 15.7 61.9 6.7 61.9 M 3.7 60.4 L 3 30.6 C 3 26.1 10.5 26.1 10.5 30.6 L 9.7 60.4 Z <bird_red 41 26.9 0.746> / a baboon wearing the red crown and holding a staff
+13AF2 / W 0.8 <egyptian_mammals_bs 28.6 1.6 0.984> M 47.3 48.8 C 38.4 52.7 32.5 50.8 20.7 50.8 M 20.7 62.6 L 17.8 21.3 C 16.8 9.5 5 9.5 3 21.3 / a baboon sitting and holding a bent cane
+13AF3 / W 0.8 <egyptian_mammals_bs 28.6 1.6 0.984> M 47.3 48.8 C 38.4 52.7 32.5 50.8 20.7 50.8 M 18.7 62.6 L 18.7 19.3 C 18.7 7.5 3 7.5 3 17.3 C 3 25.2 11.9 25.2 11.9 19.3 / a baboon sitting and holding a crook with a curled top
+13AF4 / W 0.8 <egyptian_mammals_bs 28.8 1.6 0.984> M 47.5 48.8 C 38.7 52.7 32.8 50.8 21 50.8 M 22.9 49.8 C 1.3 42.9 -0.7 19.3 7.2 15.4 C 17 11.4 17 33.1 24.9 48.8 / a baboon sitting and holding a curved piece of flesh
+13AF5 / W 0.8 <egyptian_mammals_bs 20.7 1.6 0.984> M 39.4 48.8 C 30.5 52.7 24.6 50.8 12.8 50.8 <p_pot 11.9 49.8 0.984> / a baboon sitting and holding a round pot
+13AF6 / W 0.8 <egyptian_mammals_bs 18.4 21.9 0.774> M 33.1 59.1 C 26.1 62.2 21.5 60.6 12.2 60.6 <egyptian_mammals_censer 10.7 59.9 0.696> <egyptian_mammals_urf 39.3 26.6 0.658> <egyptian_mammals_urf 50.1 23.5 0.658> <egyptian_mammals_urf 60.2 27.4 0.658> / a baboon with a crown of cobras holding a bowl of incense
+130FC / W 0.75 <egyptian_mammals_bsit 6 4.1 0.7> <egyptian_mammals_btailup 6 4.1 0.7> <egyptian_mammals_bhand 6 4.1 0.7> M 62 72 L 62 4 L 73 16 L 84 4 L 84 72 M 62 32 L 84 32 M 62 42 L 84 42 C 94 38 96 50 93 58 M 3 72 L 97 72 C 84 105 16 105 3 72 / a baboon and an open sheath tied with cord, both in a basket
+13AF7 / W 0.75 <egyptian_mammals_bh 6 4.2 0.72> M 66 74 L 66 8 L 77 20 L 88 8 L 88 74 M 77 18 C 77 8 72 4 66 4 M 50 78 L 58 85 L 50 92 L 42 85 Z M 3 74 L 97 74 C 84 105 16 105 3 74 / a baboon and a sheath with a curl of cord, in a decorated basket
+13AF8 / W 0.8 <egyptian_mammals_bh 6 2.6 0.86> M 77 86 L 77 6 L 87 18 L 97 6 L 97 86 B 3 86 100 97 / a baboon in front of a sheath, on a base
+13AF9 / W 0.75 <egyptian_mammals_bh 6 18.1 0.7> M 69 86 L 57 14 C 69 8 89 8 101 14 L 89 86 D 79 22 .7 D 79 34 .7 D 79 46 .7 D 79 58 .7 D 79 70 .7 B 3 86 103 97 / a baboon in front of a tall beaded cup, on a base
+13AFA / W 0.8 <egyptian_mammals_bs 9 24.6 0.746> M 23.1 60.4 C 16.4 63.4 12 61.9 3 61.9 <bird_red 37.3 26.9 0.746> / a baboon with the red crown holding out its hand
+13AFB / W 0.8 <egyptian_mammals_bh -2.2 24.6 0.746> <bird_red 26.1 26.9 0.746> / a baboon with the red crown and its hands on its knees
+13AFC / W 0.8 <egyptian_mammals_bh -2.3 23.9 0.754> <bird_white 26.4 26.2 0.754> / a baboon with the white crown and its hands on its knees
+13AFD / W 0.8 <egyptian_mammals_bh -2.4 22.3 0.77> O 26.9 11.5 8.5 8.5 M 13 11.5 C 14.6 26.9 39.2 26.9 40.8 11.5 / a baboon with the moon disc and crescent on its head
+13AFE / W 0.8 <egyptian_mammals_bh -2.2 24.8 0.745> <bird_cobra 18.6 27 0.745> / a baboon with a rearing cobra on its head
+13AFF / W 0.8 <egyptian_mammals_bs 25.3 1.6 0.984> M 43.9 48.8 C 25.3 56.7 27.2 29.1 13.5 27.2 C -0.3 27.2 -0.3 46.8 12.5 46.8 C 20.3 46.8 19.4 37 12.5 38 / a baboon sitting and holding a spiral
+13B00 / W 0.8 <egyptian_mammals_bt 3 1.6 0.984> M 38.4 42.9 L 14.8 48.8 L 3 23.2 M 36.4 35 L 22.7 39 L 12.8 15.4 / a baboon standing on its hind legs with both arms raised
+13B01 / W 0.8 M 36.6 28.9 C 34.6 22.9 28.7 22.9 22.8 21 C 14.9 17 18.8 9.1 26.7 9.1 C 32.6 -0.8 50.4 1.2 52.4 15 C 53.4 21 52.4 24.9 54.4 28.9 D 32.6 12.1 .7 M 42.5 11.1 C 47.4 13.1 47.4 19 42.5 21 <egyptian_mammals_bbody 3 1.2 0.988> <egyptian_mammals_bstail 3 1.2 0.988> M 38.6 42.7 L 14.9 48.6 L 3 22.9 M 36.6 34.8 L 22.8 38.7 L 12.9 15 / a monkey standing on its hind legs with both arms raised
+13B02 / W 0.8 <egyptian_mammals_bhead 36.4 27.2 0.984> M 36.4 29.1 C 32.5 44.9 42.3 58.6 58.1 60.6 C 62 50.8 60 37 54.1 28.2 M 40.4 54.7 L 34.5 60.6 L 24.6 74.4 L 30.5 97 L 17.8 97 M 34.5 60.6 L 44.3 66.5 L 56.1 62.6 L 40.4 80.3 L 50.2 97 L 37.4 97 M 58.1 60.6 C 71.8 56.7 64 80.3 71.8 94 M 38.4 42.9 L 14.8 48.8 L 3 23.2 M 36.4 35 L 22.7 39 L 12.8 15.4 / a baboon with a shoulder cape standing with both arms raised
+13B03 / W 0.8 <egyptian_mammals_bt 3 1.6 0.984> M 38.4 44.9 L 20.7 52.7 L 6.9 66.5 M 36.4 35 L 18.7 42.9 L 3 56.7 / a baboon standing on its hind legs with both arms lowered
+13B04 / W 0.8 <egyptian_mammals_bt 5 1.6 0.984> M 40.4 44.9 L 24.6 56.7 L 8.9 39 M 38.4 35 L 8.9 39 M 3 54.7 L 14.8 19.3 / a baboon standing and holding a slanting stick
+13B05 / W 0.8 <egyptian_mammals_bt 20.9 1.6 0.984> <egyptian_mammals_barm2 20.9 1.6 0.984> <egyptian_mammals_knife 16 50.8 1.18> / a baboon standing and holding a knife
+13B06 / W 0.8 <egyptian_mammals_bt 29.6 1.6 0.984> <egyptian_mammals_barm 29.6 1.6 0.984> <p_head_man 15.8 46.8 0.984> / a baboon standing and holding a human head
+13B07 / W 0.8 <egyptian_mammals_bt 28.6 1.6 0.984> <egyptian_mammals_barmu 28.6 1.6 0.984> M 20.7 39 L 20.7 52.7 M 8.9 21.3 C 8.9 1.6 32.5 1.6 32.5 21.3 C 32.5 33.1 26.6 39 20.7 39 C 14.8 39 8.9 33.1 8.9 21.3 M 8.9 17.3 L 3 15.4 L 4 24.2 L 8.9 26.2 M 32.5 17.3 L 38.4 15.4 L 37.4 24.2 L 32.5 26.2 D 15.8 20.3 .6 D 25.6 20.3 .6 M 17.8 30.1 L 23.7 30.1 / a baboon standing and holding a human face, one hand raised
+13B08 / W 0.8 <egyptian_mammals_bt 22.7 1.6 0.984> <egyptian_mammals_barmup 22.7 1.6 0.984> M 18.7 97 L 18.7 15.4 C 18.7 5.5 10.9 5.5 3 7.5 M 18.7 60.6 C 27.6 58.6 27.6 71.4 18.7 70.4 / a baboon standing and holding a tall notched palm branch
+13B09 / W 0.8 <egyptian_mammals_bt 22.7 1.6 0.984> <egyptian_mammals_barm2 22.7 1.6 0.984> M 18.7 97 L 18.7 15.4 C 18.7 5.5 10.9 5.5 3 7.5 M 18.7 60.6 C 27.6 58.6 27.6 71.4 18.7 70.4 / a baboon standing and holding a tall palm branch in both hands
+13B0A / W 0.8 <egyptian_mammals_bt 22.7 1.6 0.984> <egyptian_mammals_barm2 22.7 1.6 0.984> M 18.7 88.1 L 18.7 15.4 C 18.7 5.5 10.9 5.5 3 7.5 M 18.7 57.7 C 26.6 56.7 26.6 66.5 18.7 66.5 C 26.6 66.5 26.6 76.3 18.7 76.3 C 26.6 76.3 26.6 86.2 18.7 86.2 M 10.9 97 C 10.9 86.2 26.6 86.2 26.6 97 Z / a baboon with a tall palm branch with many notches in both hands
+13B0B / W 0.8 <egyptian_mammals_bt 18.3 1.6 0.965> <egyptian_mammals_barmup 18.3 1.6 0.965> <egyptian_mammals_lungs 12.6 86.6 1.158 1.303> / a baboon standing by a tall windpipe and heart sign
+13B0C / W 0.75 <egyptian_mammals_bt 105.3 1.6 0.984> <egyptian_mammals_bt 69.9 1.6 -0.984 0.984> M 140.7 44.9 C 132.8 54.7 113.2 52.7 87.6 54.7 M 139.7 35 L 125 39 L 113.2 19.3 M 34.5 44.9 C 42.3 54.7 62 52.7 87.6 54.7 M 35.5 35 L 50.2 39 L 62 19.3 <egyptian_mammals_lungs 87.6 88.1 1.082> / two baboons facing each other and holding a windpipe and heart sign
+13B0D / W 0.8 <egyptian_mammals_bt 14 23.9 0.754> <egyptian_mammals_barmup 14 23.9 0.754> <egyptian_mammals_lungs 9.5 90.2 0.791> <bird_white 48 26.2 0.754> / a baboon with the white crown holding a windpipe and heart sign
+13B0E / W 0.8 <egyptian_mammals_bt 11 1.6 0.984> <egyptian_mammals_barm 11 1.6 0.984> <egyptian_mammals_lungs 8 41.9 0.61> / a baboon standing with a windpipe and heart sign on its open hand
+13B0F / W 0.8 <egyptian_mammals_bt 34.5 1.6 0.984> <egyptian_mammals_barmu 34.5 1.6 0.984> M 26.6 97 L 26.6 15.4 M 17.8 5.5 L 26.6 17.3 L 35.5 5.5 M 26.6 5.5 L 26.6 15.4 M 26.6 35 L 14.8 29.1 C 6.9 25.2 3 29.1 3 33.1 C 6.9 37 12.8 35 14.8 29.1 M 26.6 35 L 37.4 28.2 / a baboon holding a tall lotus flower with a bud on each side
+13B10 / W 0.8 <egyptian_mammals_bt 21.7 1.6 0.984> <egyptian_mammals_barmu 21.7 1.6 0.984> O 15.8 37 12.8 12.8 / a baboon standing and holding a round disc, one hand raised
+13B11 / W 0.8 <egyptian_mammals_bt 24.6 1.6 0.984> <egyptian_mammals_barm 24.6 1.6 0.984> M 14.8 49.8 L 14.8 13.4 M 6.9 13.4 L 22.7 13.4 M 6.9 22.2 L 22.7 22.2 M 6.9 31.1 L 22.7 31.1 M 3 82.2 L 3 58.6 C 3 52.7 14.8 52.7 14.8 58.6 L 14.8 97 M 77.8 35 L 87.6 44.9 L 111.2 42.9 <bird_quail 89.6 3.6 0.393> / a baboon holding a pillar of tied stalks and a small bird
+13B12 / W 0.8 <egyptian_mammals_bhead 42.6 28.7 0.989> M 42.6 30.7 C 40.6 40.6 44.6 50.5 42.6 60.4 L 40.6 97 L 28.7 97 M 60.4 28.7 C 66.3 40.6 60.4 52.5 56.4 62.4 L 52.5 97 L 40.6 97 M 42.6 58.4 L 26.7 70.3 L 54.5 76.2 M 59.4 58.4 C 72.3 56.4 64.3 76.2 74.2 88.1 M 42.6 38.6 L 28.7 50.5 L 12.9 47.5 M 62.4 34.7 L 78.2 34.7 L 94 14.9 M 3 64.3 L 22.8 64.3 L 16.9 52.5 L 8.9 52.5 Z O 12.9 46.5 4.9 4.9 M 12.9 40.6 C 3 28.7 7 10.9 12.9 3 C 18.8 10.9 22.8 28.7 12.9 40.6 / a baboon dancing on one leg with an ornament and an arm raised
+13B13 / W 0.8 <egyptian_mammals_bhead 43 28> M 43 30 C 41 42 41 50 41 58 L 23 60 L 19 97 L 8 97 M 63 28 C 71 42 65 56 67 66 L 39 68 L 33 97 L 21 97 M 43 70 L 43 97 L 71 97 L 71 66 M 67 62 C 81 60 73 80 81 94 M 47 36 C 43 48 27 46 3 44 / a baboon sitting on a block with its arms stretched forward
+13B14 / W 0.8 M 13.2 90 L 3.2 86 C 1.2 80 11.2 74 19.2 73 C 29.2 64 47.2 64 55.2 74 C 61.2 82 73.2 96 97.2 95 M 13.2 90 C 21.2 90 23.2 88 27.2 86 L 25.2 97 L 15.2 97 M 27.2 86 C 33.2 90 39.2 90 45.2 88 M 53.2 97 L 37.2 97 C 37.2 84 47.2 80 53.2 86 C 59.2 92 59.2 96 53.2 97 M 17.2 73 C 13.2 64 23.2 62 24.2 70 D 13.2 81 .7 / a mouse with a long tail lying on the ground
+13B15 / W 0.8 <egyptian_mammals_sx 0.2 0> / a sphinx, a lion with a bearded man's head, lying down
+13B16 / W 0.8 <egyptian_mammals_sx 0.2 0> <egyptian_mammals_brow 28.2 72> / a sphinx with a cobra on its brow
+13B17 / W 0.8 <egyptian_mammals_sx 0.2 0> <egyptian_mammals_brow 28.2 72> <bird_sun_cobra 33.2 43> / a sphinx with the sun and a cobra on its head
+13B18 / W 0.8 <egyptian_mammals_sx 0.2 0> <egyptian_mammals_brow 28.2 72> O 33.2 31 11 11 M 24.2 38 C 16.2 40 10.2 32 14.2 26 C 18.2 22 14.2 18 9.2 20 M 42.2 38 C 50.2 40 56.2 32 52.2 26 C 48.2 22 52.2 18 57.2 20 / a sphinx with the sun between two cobras on its head
+13B19 / W 0.8 <egyptian_mammals_sx 0.3 -8.7 0.979> <egyptian_mammals_brow 27.7 61.8 0.979> <bird_double 32.6 34.3 0.979> B 3.2 86.2 95.3 97 / a sphinx with the double crown, lying on a base
+13B1A / W 0.8 <egyptian_mammals_sx 11.5 0> <p_ankh 11.5 88 0.95> / a sphinx with a sign of life on its front paw
+13B1B / W 0.8 <egyptian_mammals_sx 11.5 0> <egyptian_mammals_brow 39.5 72> <p_ankh 11.5 88 0.95> / a sphinx with a cobra on its brow and a sign of life on its paw
+13B1C / W 0.8 <egyptian_mammals_sphinx 16 0> <egyptian_mammals_ltailover 16 0> M 12 97 L 12 40 M 3 54 L 12 38 L 21 54 M 12 70 L 21 70 / a sphinx behind an upright harpoon with its handle to the rear
+13B1D / W 0.8 <egyptian_mammals_sx 16 0> <egyptian_mammals_brow 44 72> M 12 97 L 12 40 M 3 54 L 12 38 L 21 54 M 12 70 L 3 70 / a sphinx with a cobra on its brow behind a harpoon with its handle to the front
+13B1E / W 0.8 <egyptian_mammals_sphinx 17.8 0> <egyptian_mammals_ltailover 17.8 0> <p_sceptre 11.8 97 1.1> / a sphinx behind an upright sceptre with an animal head
+13B1F / W 0.8 <egyptian_mammals_sx 21 0> M 7 62 L 21 62 M 7 62 C 1 70 3 80 7 88 L 21 88 C 25 80 27 70 21 62 M 3 72 L 25 72 / a sphinx with a sealed jar standing on its paws
+13B20 / W 0.8 <egyptian_mammals_sx 21.3 0> <egyptian_mammals_brow 49.3 72> <egyptian_mammals_jar 13.3 92 1.1> / a sphinx with a tall vase at its front paw
+13B21 / W 0.8 <egyptian_mammals_sx 0.2 -25> M 3.2 72 L 97.2 72 C 84.2 105 16.2 105 3.2 72 / a sphinx lying on a basket
+13B22 / W 0.8 <egyptian_mammals_sx 27 -11> <egyptian_mammals_brow 55 61> M 9 86 L 7 58 L 25 58 L 23 86 M 5 58 L 7 50 L 25 50 L 27 58 B 3 86 124 97 / a sphinx on a base holding an ointment jar in its paw
+13B23 / W 0.8 <egyptian_mammals_manhead 28.2 61.8 0.979> M 49.7 52.9 C 61.5 62.7 75.2 54.9 86.9 62.7 C 95.7 68.6 95.7 78.4 95.7 86.2 M 28.2 61.8 C 32.1 75.5 22.3 77.4 8.6 77.4 C 1.7 77.4 2.7 84.3 3.7 86.2 <egyptian_mammals_godbeard 28.2 61.8 0.979> <egyptian_mammals_brow 28.2 61.8 0.979> <bird_double 33.1 34.3 0.979> B 3.7 86.2 95.7 97 / a cult statue of a sphinx with the double crown, on a base
+13B24 / W 0.8 <egyptian_mammals_manhead 18 40> M 40 31 C 52 50 72 56 78 74 C 81 88 78 97 68 97 L 40 97 M 18 40 C 22 60 18 80 18 97 L 9 97 M 18 97 L 30 97 C 30 86 34 78 34 62 M 46 97 C 40 78 60 70 66 84 M 78 74 C 96 72 96 48 82 44 <egyptian_mammals_godbeard 18 40> / a lion with a bearded human head, sitting with its tail up
+13B25 / W 0.8 <egyptian_mammals_sx 0.2 -41> <egyptian_mammals_brow 28.2 31> M 3.2 56 L 97.2 56 L 93.2 66 L 7.2 66 Z M 12.2 66 L 9.2 97 L 91.2 97 L 88.2 66 / a sphinx lying on a shrine
+13B26 / W 0.8 <egyptian_mammals_manhead 16 68> M 38 59 C 49 60 59 57 71 58 C 85 60 90 72 83 80 C 73 82 69 78 61 78 C 51 78 45 82 37 82 C 23 84 15 78 16 68 M 22 82 L 17 97 L 7 97 M 37 82 L 35 97 L 26 97 M 67 79 C 69 86 61 90 61 97 L 52 97 M 83 80 C 85 86 79 90 79 97 L 70 97 <egyptian_mammals_liontailup -5 0> / a lion with a man's head and long hair standing with its tail up
+13B27 / W 0.8 M 50.2 63 C 54.2 70 60.2 74 66.2 74 L 90.2 74 C 99.2 74 99.2 86 90.2 86 L 58.2 86 C 50.2 86 52.2 97 42.2 97 L 8.2 97 C 1.2 97 1.2 88 8.2 88 C 22.2 88 32.2 86 28.2 72 <egyptian_mammals_manhead 28.2 72> <egyptian_mammals_godbeard 28.2 72> / the front part of a sphinx on a long bar
+13B28 / W 0.8 <egyptian_mammals_manhead 28.2 72> <egyptian_mammals_godbeard 28.2 72> <egyptian_mammals_manhead 92.2 72 -1 1> <egyptian_mammals_godbeard 92.2 72 -1 1> M 50.2 63 C 52.2 72 54.2 76 60.2 76 C 66.2 76 68.2 72 70.2 63 M 28.2 72 C 32.2 86 22.2 88 8.2 88 C 1.2 88 1.2 97 8.2 97 L 42.2 97 C 50.2 97 50.2 87 60.2 87 C 70.2 87 70.2 97 78.2 97 L 112.2 97 C 119.2 97 119.2 88 112.2 88 C 98.2 88 88.2 86 92.2 72 / two front parts of sphinxes joined back to back
+130D2 / W 0.8 <egyptian_mammals_bull 0.8 0> / a bull standing with outward curving horns
+13B29 / W 0.8 <egyptian_mammals_bull 0.8 0> M 44.8 60 C 44.8 54 52.8 56 60.8 55 C 72.8 53 84.8 53 84.8 59 C 84.8 66 74.8 65 64.8 65 C 54.8 66 44.8 67 44.8 60 / a bull standing with a long band marked along its side
+13B2A / W 0.8 <egyptian_mammals_bull 0.8 0> O 21.2 23 9 9 M 44.8 60 C 44.8 54 52.8 56 60.8 55 C 72.8 53 84.8 53 84.8 59 C 84.8 66 74.8 65 64.8 65 C 54.8 66 44.8 67 44.8 60 / a bull with a sun disc between its horns and a band along its side
+130D3 / W 0.8 <egyptian_mammals_bodylow 12 0> <egyptian_mammals_tail 12 0> <egyptian_mammals_h_ox 42 64 1 1 -35> <egyptian_mammals_hornsox 42 64 1 1 -35> / a bull with its head lowered to attack
+13B2B / W 0.8 <egyptian_mammals_body_run 0.8 0> <egyptian_mammals_tail 0.8 0> <egyptian_mammals_h_ox 27.8 56> <egyptian_mammals_hornsox 27.8 56> / a bull running
+13B2C / W 0.8 <egyptian_mammals_body_raise 0.8 0> <egyptian_mammals_tail 0.8 0> <egyptian_mammals_h_ox 27.8 56> <egyptian_mammals_hornsox 27.8 56> / a bull standing with one front leg raised
+13B2D / W 0.75 <egyptian_mammals_bullf 1.4 27.2 0.72> <egyptian_mammals_bull 25.4 27.2 0.72> M 98.4 74 L 121.4 92 M 101.4 97 L 135.4 97 L 129.4 74 M 121.4 92 L 132.4 85 / two oxen side by side in front of a plough
+13B2E / W 0.8 <egyptian_mammals_bull 0.8 0> <bird_red 20.8 34 0.95> / a bull with the red crown between its horns
+13B2F / W 0.8 <egyptian_mammals_body 0.9 5.7 0.941> <egyptian_mammals_tail 0.9 5.7 0.941> <egyptian_mammals_h_ox 26.3 58.4 0.941> <egyptian_mammals_hornsox 26.3 58.4 0.941> <egyptian_mammals_plumes 20.2 36.8 0.894> M 24.4 58.4 L 37.6 49 M 24.4 58.4 L 12.2 65.9 M 24.4 58.4 L 17.8 75.4 / a bull with a sun disc and two feathers and a cloth tied at its neck
+13B30 / W 0.8 <egyptian_mammals_bull 7 0> M 11 54 C 3 54 3 60 3 68 L 3 96 / a bull with a line falling from its mouth to the ground
+13B31 / W 0.8 <egyptian_mammals_bull 0.8 0> <egyptian_mammals_feather 56.8 48 1.1 1.4 42> / a bull with a feather slanting over its back
+13B32 / W 0.8 <egyptian_mammals_bullie 0.8 0> <egyptian_mammals_lietail 0.8 0> / a bull lying down with its tail hanging
+13B33 / W 0.8 <egyptian_mammals_liek 0.8 0> <egyptian_mammals_lietail 0.8 0> <egyptian_mammals_h_ox 27.8 76> <egyptian_mammals_hornsox 27.8 76> / a cow lying down with one front leg set forward
+13B34 / W 0.8 <egyptian_mammals_bullie 0.8 0> <egyptian_mammals_lietailup 0.8 0> / a bull lying down with its tail up
+13B35 / W 0.8 <egyptian_mammals_bullie 0.8 0> <egyptian_mammals_lietailup 0.8 0> <egyptian_mammals_knife 70.8 68> / a bull lying down with its tail up and a knife in its back
+13B36 / W 0.8 <egyptian_mammals_bullie 0.8 0> <egyptian_mammals_lietail 0.8 0> <egyptian_mammals_knife 70.8 68> / a bull lying down, a knife in its back with the blade to the front
+13B37 / W 0.8 <egyptian_mammals_bullie 0.8 0> <egyptian_mammals_lietail 0.8 0> <egyptian_mammals_knife 62.8 68 -1 1> / a bull lying down, a knife in its back with the blade to the rear
+13B38 / W 0.8 <egyptian_mammals_lie -14.6 0> <egyptian_mammals_neckbackl -14.6 0> <egyptian_mammals_lietailup -14.6 0> <egyptian_mammals_h_ox 19.4 60 -1 1> <egyptian_mammals_hornsox 19.4 60 -1 1> <egyptian_mammals_knife 63.4 68> / a bull lying down and looking back, tail up, with a knife in its back
+13B39 / W 0.8 <egyptian_mammals_bulbound 0.8 0> <egyptian_mammals_bow 0.8 0> <egyptian_mammals_btb 0.8 0> / a bull with its legs tied together and its tail hanging
+13B3A / W 0.8 <egyptian_mammals_bulbound 0.8 0> <egyptian_mammals_bow 0.8 0> <egyptian_mammals_boundtail 0.8 0> <egyptian_mammals_knife 60.8 64 -1 1> / a bull with its legs tied together and a knife in its back
+13B3B / W 0.8 M 3 52.7 L 18.2 37.4 C 35.4 26 48.7 41.2 64 35.5 C 79.2 33.6 84.9 43.1 79.2 52.7 C 73.5 62.2 60.2 58.4 48.7 56.5 C 35.4 62.2 22.1 67.9 10.6 62.2 Z M 18.2 37.4 L 10.6 62.2 M 24 48.9 C 39.2 45.1 52.5 48.9 67.8 47 M 80.2 47 C 96.4 43.1 75.4 22.2 84.9 12.7 L 92.6 5 <egyptian_mammals_knife 52.5 37.4 0.953 0.953 18> <egyptian_mammals_knife 29.7 62.2 0.953 0.953 196> / a butchered bull without head or legs, with two knives
+13B3C / W 0.8 <egyptian_mammals_tail 12 0> <egyptian_mammals_h_ox 42 64 1 1 -35> <egyptian_mammals_hornsox 42 64 1 1 -35> M 52 46 C 66 50 82 46 96 46 C 106 47 109 56 106 65 C 104 74 96 75 88 75 L 58 75 C 50 75 45 71 42 64 M 47 48 L 52 46 M 48 73 L 44 97 M 60 75 L 72 86 L 62 94 M 89 75 C 93 83 88 88 88 97 M 104 70 C 108 82 102 88 103 97 M 72 86 C 78 50 72 14 42 12 C 16 12 6 30 6 56 / a bull with lowered head and a line from its hoof over its head
+13B3D / W 0.75 <egyptian_mammals_bull 29 4.5 0.84> M 3 86 L 113 86 M 3 86 L 7 97 L 23 97 L 27 86 M 15 86 L 15 74 M 15 86 L 5 77 M 15 86 L 25 77 / a bull on a platform with a pot of plants in front
+13B3E / W 0.75 <egyptian_mammals_bull 30 2.1 0.7> <egyptian_mammals_gl 16 55> M 3 70 L 97 70 M 50 70 L 50 97 M 34 70 L 50 90 C 66 96 74 78 60 70 / a bull behind a round bandage packet, on a carrying standard
+13B3F / W 0.75 <egyptian_mammals_bull 33 2.1 0.7> M 3 70 L 3 54 C 6 48 11 58 17 55 C 23 58 28 48 31 54 L 31 70 M 6 70 L 100 70 M 53 70 L 53 97 M 37 70 L 53 90 C 69 96 77 78 63 70 / a bull behind the sign of hill country, on a carrying standard
+13B40 / W 0.75 <egyptian_mammals_bull 37 -6 0.68> M 3 60 L 3 44 C 6 38 11 48 17 45 C 23 48 28 38 31 44 L 31 60 M 6 60 L 100 60 M 53 60 L 53 79 M 53 60 C 71 60 71 75 53 73 <egyptian_mammals_land 3 0> / a bull behind the sign of hill country, on a standard over farm land
+13B41 / W 0.75 <egyptian_mammals_bull 31 2.1 0.7> M 9 70 L 9 54 L 3 54 L 3 44 L 27 44 L 27 54 L 21 54 L 21 70 O 15 38 6 6 M 4 70 L 98 70 M 51 70 L 51 97 M 35 70 L 51 90 C 67 96 75 78 61 70 / a bull behind a quiver cover, on a carrying standard
+13B42 / W 0.75 <egyptian_mammals_bull 33.7 2.1 0.7> <p_head_king 14.7 67 0.9> M 6.7 70 L 100.7 70 M 53.7 70 L 53.7 97 M 37.7 70 L 53.7 90 C 69.7 96 77.7 78 63.7 70 / a bull behind the head of a bearded man, on a carrying standard
+13226 / W 0.75 <egyptian_mammals_bull 37 -6 0.68> M 3 60 L 3 40 C 9 36 9 50 17 50 C 25 50 25 36 31 40 L 31 60 Z M 6 60 L 100 60 M 53 60 L 53 79 M 53 60 C 71 60 71 75 53 73 <egyptian_mammals_land 3 0> / a bull behind a mountain sign, on a standard over farm land
+1322A / W 0.75 <egyptian_mammals_bull 37 -6 0.68> M 31 60 L 31 40 L 19 40 L 15 46 L 10 46 L 8 53 L 3 53 L 3 60 Z M 6 60 L 100 60 M 53 60 L 53 79 M 53 60 C 71 60 71 75 53 73 <egyptian_mammals_land 3 0> / a bull behind a piece of crocodile skin, on a standard over farm land
+1322B / W 0.75 <egyptian_mammals_bull 34 -6 0.68> <egyptian_mammals_gl 16 45> M 3 60 L 97 60 M 50 60 L 50 79 M 50 60 C 68 60 68 75 50 73 <egyptian_mammals_land> / a bull behind a round bandage packet, on a standard over farm land
+1322C / W 0.75 <egyptian_mammals_bull 53 -6 0.68> <egyptian_mammals_bubs 3 60> M 16 60 L 110 60 M 63 60 L 63 79 M 63 60 C 81 60 81 75 63 73 <egyptian_mammals_land 13 0> / a bull behind a newborn antelope, on a standard over farm land
+13B43 / W 0.8 <egyptian_mammals_bull 17 -3.4 0.88> M 3 58 C 7 74 13 82 25 82 L 105 82 M 105 97 L 11 97 C 1 97 3 86 11 84 M 39 82 L 39 97 M 61 82 L 61 97 M 83 82 L 83 97 / a bull standing on a sledge
+130FD / W 0.8 <egyptian_mammals_body 0.8 0> <egyptian_mammals_tail 0.8 0> <egyptian_mammals_h_ox 27.8 56> M 17.8 37 C 12.8 26 6.8 20 4.8 8 M 24.8 34 C 30.8 26 34.8 18 35.8 6 / a cow standing with long spreading horns
+13B44 / W 0.8 <egyptian_mammals_body -14.4 1 0.989> <egyptian_mammals_neckback -14.4 1 0.989> <egyptian_mammals_tail -14.4 1 0.989> <egyptian_mammals_h_ox 19.2 40.6 -0.989 0.989> <egyptian_mammals_hornsox 19.2 40.6 -0.989 0.989> / a cow standing and looking back
+130DC / W 0.8 <egyptian_mammals_cowlie 0.8 0> / a cow lying down on folded legs
+13B45 / W 0.8 <egyptian_mammals_bullie 0.8 0> M 84.8 66 C 98.8 60 104.8 72 104.8 78 C 110.8 78 116.8 82 114.8 88 L 104.8 88 M 98.8 82 L 98.8 97 M 106.8 88 L 108.8 97 / a cow lying down and giving birth to a calf
+13B46 / W 0.8 <egyptian_mammals_image 0.8 0> <egyptian_mammals_h_ox 27.8 76> M 18.8 56 C 12.8 46 18.8 40 16.8 28 M 23.8 54 C 30.8 46 38.8 50 46.8 44 / a cult statue of a cow lying down
+130D6 / W 0.75 M 84.4 36 L 32.4 36 C 12.4 36 0.4 46 3.4 60 C 4.4 70 12.4 76 20.4 73 L 30.4 75 C 38.4 76 40.4 68 34.4 64 L 24.4 54 C 18.4 48 10.4 50 7.4 56 M 12.4 51 C 12.4 42 18.4 42 20.4 34 M 22.4 53 C 30.4 52 32.4 46 38.4 46 D 22.4 63 .7 M 84.4 36 C 94.4 38 98.4 48 94.4 58 C 92.4 62 88.4 62 82.4 62 L 48.4 62 M 20.4 73 L 20.4 97 M 31.4 75 L 31.4 97 M 84.4 62 L 84.4 97 M 94.4 58 C 97.4 74 92.4 82 95.4 97 M 93.4 42 C 105.4 46 101.4 66 104.4 82 <egyptian_mammals_calfs 40.4 97> / a cow turning her head down to a calf that is drinking
+13B47 / W 0.75 M 23.8 44 C 36.9 47.7 51.7 44 66.6 44 C 74.1 44 77.8 53.3 75 60.7 C 72.2 65.4 66.6 65.4 59.2 65.4 L 27.5 65.4 C 16.4 65.4 12.7 60.7 11.7 55.1 M 18.2 64.4 L 12.7 97 M 27.5 65.4 L 25.7 97 M 62.9 65.4 L 62.9 97 M 73.2 62.6 C 76.9 75.6 72.2 83 75 97 M 72.2 47.7 C 83.4 51.4 79.7 68.1 82.5 83 M 11.7 55.1 C 2.4 47.7 0.6 38.4 6.1 29.1 M 18.2 38.4 L 23.8 44 <egyptian_mammals_h_ox 18.2 38.4 -0.931 0.931> <egyptian_mammals_hornsox 18.2 38.4 -0.931 0.931> <egyptian_mammals_calfs 30.3 97 0.838> / a cow looking back over a calf that is drinking below her
+13B48 / W 0.8 <egyptian_mammals_body 0.8 0> <egyptian_mammals_h_ox 27.8 56> <egyptian_mammals_hornsox 27.8 56> M 91.8 50 C 98.8 40 96.8 24 88.8 14 M 96.8 56 C 106.8 54 110.8 62 110.8 66 C 118.8 66 122.8 72 118.8 76 L 108.8 76 M 95.8 66 C 100.8 70 98.8 74 98.8 82 M 108.8 76 L 108.8 86 / a cow standing with raised tail, giving birth to a calf
+13B49 / W 0.8 <egyptian_mammals_bull 0.8 0> O 21.2 23 9 9 / a bull with a sun disc between its horns
+13B4A / W 0.8 <egyptian_mammals_bull 5 0> O 25.5 23 9 9 M 17 18 C 11 20 5 16 9 10 C 13 6 9 2 3 6 / a bull with the sun and a cobra between its horns
+13B4B / W 0.8 <egyptian_mammals_body 7 1 0.989> <egyptian_mammals_tail 7 1 0.989> <egyptian_mammals_h_ox 33.7 56.4 0.989> M 20.8 36.6 C 8.9 32.7 3 22.8 3 10.9 M 31.7 34.7 C 44.6 32.7 50.5 22.8 50.5 10.9 O 26.7 24.8 9.9 9.9 M 17.8 14.9 L 10.9 3 L 26.7 7 L 42.6 3 L 35.7 14.9 M 17.8 24.8 L 35.7 24.8 / a cow with head lowered, a sun disc, cobras and feathers on its horns
+13B4C / W 0.8 <egyptian_mammals_body 3.4 0> <egyptian_mammals_tail 3.4 0> <egyptian_mammals_h_ox 30.4 56> M 17.4 37 C 7.4 34 1.4 28 3.4 20 M 28.4 35 C 39.4 34 45.4 28 43.4 20 M 11.4 34 L 35.4 34 M 13.4 34 C 5.4 22 7.4 14 11.4 14 C 17.4 14 17.4 24 16.4 34 M 23.4 34 L 23.4 12 M 30.4 34 C 29.4 24 29.4 14 35.4 14 C 39.4 14 41.4 22 33.4 34 / a bull with a row of plumes between its horns
+13B4D / W 0.8 <egyptian_mammals_bull 0.8 0> <bird_double 20.8 34 0.9> / a bull with the double crown between its horns
+13B4E / W 0.8 <egyptian_mammals_bullie 0.8 0> <egyptian_mammals_lietail 0.8 0> <egyptian_mammals_flail 56.8 68> / a cow lying down with a flail on her back
+13B4F / W 0.8 <egyptian_mammals_bullie 5 0> <egyptian_mammals_lietail 5 0> O 25.5 43 9 9 M 17 38 C 11 40 5 36 9 30 C 13 26 9 22 3 26 / a bull lying down with the sun and a cobra between its horns
+13B50 / W 0.8 <egyptian_mammals_image 0.8 0> <egyptian_mammals_h_ox 27.8 76> M 18.8 56 C 12.8 46 18.8 40 16.8 28 M 23.8 54 C 30.8 46 38.8 50 46.8 44 <egyptian_mammals_flail 58.8 69> / a cult statue of a cow with a flail on her back
+13B51 / W 0.8 <egyptian_mammals_image 0.8 0> <egyptian_mammals_h_ox 27.8 76> M 17.8 57 C 6.8 50 2.8 40 4.8 28 M 24.8 55 C 36.8 50 42.8 42 42.8 32 O 22.8 43 10 10 <egyptian_mammals_flail 58.8 69> / a cult statue of a cow with a sun disc and a flail
+130D5 / W 0.8 <egyptian_mammals_image 0.8 0> <egyptian_mammals_h_ox 27.8 76> M 17.8 57 C 6.8 50 2.8 40 4.8 28 M 24.8 55 C 36.8 50 42.8 42 42.8 32 <egyptian_mammals_plumes 21.8 54 1.15> <egyptian_mammals_flail 60.8 69> M 27.8 76 L 40.8 66 M 30.8 83 L 46.8 69 / the statue of a cow with sun disc, two feathers, necklace and flail
+13B52 / W 0.8 <egyptian_mammals_image 0.8 0> <egyptian_mammals_h_ox 27.8 76> M 17.8 57 C 6.8 50 2.8 40 4.8 28 M 24.8 55 C 36.8 50 42.8 42 42.8 32 O 22.8 43 10 10 <egyptian_mammals_flail 62.8 69> <egyptian_mammals_feather 20.8 33 1 0.9 12> <egyptian_mammals_feather 30.8 36 1 0.9 42> / the statue of a cow with sun disc, two slanting feathers and a flail
+13B53 / W 0.75 <egyptian_mammals_bull 21 0.2 0.72> M 98 70 L 9 70 C 1 70 1 48 9 48 C 15 48 15 55 14 59 M 19 70 L 22 80 L 36 80 L 39 70 M 81 70 L 81 97 M 51 70 L 81 88 / a bull standing on a carrying standard
+13B54 / W 0.75 <egyptian_mammals_bull 33 2.1 0.7> M 31 70 L 31 50 L 19 50 L 15 56 L 10 56 L 8 63 L 3 63 L 3 70 Z M 6 70 L 100 70 M 53 70 L 53 97 M 37 70 L 53 90 C 69 96 77 78 63 70 / a bull behind a piece of crocodile skin, on a carrying standard
+13B55 / W 0.75 <egyptian_mammals_bull 5.9 -7.6 0.705> <p_head_man 82.3 23.6 0.734> M 3 60.8 L 95 60.8 M 49 60.8 L 49 79.4 M 49 60.8 C 66.6 60.8 66.6 75.5 49 73.5 <egyptian_mammals_land 0.1 2 0.979> / a bull with a man's head over its rump, on a standard over farm land
+13B56 / W 0.75 <egyptian_mammals_bull 57 2.1 0.7> <egyptian_mammals_bubs 7 70> M 3 70 L 129 70 M 75 70 L 75 97 M 51 70 L 75 90 M 7 70 L 10 81 L 26 81 L 29 70 / a bull behind a newborn antelope, on a carrying standard
+130D4 / W 0.8 <egyptian_mammals_calf 1.1 13.6 0.86> D 87.1 84 1.2 / a calf standing with a tufted tail
+13B57 / W 0.8 <egyptian_mammals_body 0.8 0> <egyptian_mammals_tail 0.8 0> <egyptian_mammals_h_ox 27.8 56> / a bull standing without horns
+13B58 / W 0.8 <egyptian_mammals_bound 0.8 0> <egyptian_mammals_bow 0.8 0> <egyptian_mammals_btb 0.8 0> <egyptian_mammals_h_ox 27.8 72> / a bull without horns, its legs tied together
+13B59 / W 0.8 M 3 80 C 13 72 23 72 33 72 C 49 66 63 72 75 82 L 99 97 M 3 80 C 9 86 23 82 29 86 L 27 97 L 17 97 M 29 86 C 37 90 47 88 55 88 L 51 97 L 42 97 M 55 88 C 61 88 67 86 75 82 M 65 87 L 63 97 L 73 97 D 15 77 .7 / a small mouse-like animal, a shrew with a pointed nose
+13B5A / W 0.8 M 25 26 L 7 36 L 3 28 L 21 16 C 27 2 45 4 53 14 C 61 24 63 36 71 44 C 89 50 97 66 96 80 L 89 82 L 87 97 L 75 97 L 73 78 L 53 64 M 25 26 L 13 40 M 25 26 L 33 28 C 31 50 29 74 27 97 L 17 97 M 27 97 L 41 97 C 39 80 43 64 45 46 M 45 28 C 51 40 55 52 53 64 M 63 97 L 75 97 D 31 17 .8 / the monster Ammit, part crocodile, part lion, part hippopotamus
+13B5B / W 0.8 M 23 74 L 13 88 C 7 90 3 86 5 78 L 15 68 C 19 60 27 58 33 60 C 51 48 79 48 91 58 C 99 66 99 76 95 82 L 95 97 L 83 97 L 81 84 C 71 88 61 86 51 86 L 51 97 L 39 97 L 37 84 C 31 84 27 82 23 78 M 7 76 C 5 68 7 62 3 56 M 16 67 L 15 58 D 18 75 .7 M 33 60 L 37 50 M 97 64 L 102 78 / a rhinoceros standing with two horns on its nose
