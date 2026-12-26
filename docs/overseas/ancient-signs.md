@@ -14,6 +14,13 @@
   A second round the same day reshaped about 1,900 signs: gods, people, dogs, cats, donkeys, horses, cattle, snakes, vultures, baboons, boats, walls and the insert and damage marks.
   Every shared piece now has one size and place, and every kind of figure one width, set for all signs that use it together and never for one sign alone.
   On the measure GitHub uses, own sign nearest went from 72.0% to 74.1% (3,360 of 4,537). ExtraBold got worse: 351 signs now close a hole, 44 of them more than a third of their holes.
+  A third round the same day went through every sign still missed, one by one beside Unicode's own chart, and redrew about 300 by hand where the drawing was at fault:
+  baboons, lions, sphinxes, standing gods and goddesses, birds with bent knees, kings in crowns, children, prisoners and boats. Own sign nearest went to 74.4% (3,375 of 4,537).
+  Crowded signs now take less of the extra weight in bold (`N` in tools/signs/, 376 signs), so 25 signs close a hole in ExtraBold where 351 did, and one (U+13A85) loses more than a third of its holes where 44 did.
+  The price: those crowded signs look a little lighter than their neighbours in ExtraBold.
+  A second measure, for information only: comparing the direction and order of strokes (`by_strokes` in tools/qa_signs.py, used for Tangut and Small Seal) instead of the exact shape.
+  By that measure Arbux finds its own sign for 88.0% before this round and 89.9% after it, and 97.7% are in the first five. UniHieroglyphica, which has the shapes of the Unicode chart, scores 77.3% against New Gardiner.
+  The rise from 74.4% to 89.9% comes from measuring in another way, not from drawing; drawing added 0.3 points on the first measure and 1.9 on the second. The check still uses the first measure.
   How far this can go: measured the same way, UniHieroglyphica finds its own sign in New Gardiner for 56% of signs, and Egyptian Text for 80% of the 1,127 commonest, where Arbux has 82% of 1,071.
   So 90% asks for more agreement than two published fonts have with each other. The mark stays at 90% (Roger, 2026-12-26).
   A trial that stretched each sign by itself until it scored best reached 92%. It was not used: it tunes the drawing to the published shape and to the check, so the pass would prove nothing.
@@ -54,4 +61,4 @@ Egyptian signs in real text (2026-12-26). The layout codes U+13430 to U+13455 an
 | Cuneiform, 2026-12-26 | 1,246 | matching: own sign nearest for 1,116 of 1,234 | Twelve new numbers (U+1246F, U+12475 to U+1247F) are drawn from the name alone. Signs inside signs are small, so they need large text: 39 signs close a hole in ExtraBold. A few small signs cross the edge of their frame |
 | Early Cuneiform, 2026-12-26 | 311 | matching: not tested, because no published font has these numbers | Drawn from their names and from pictures in a public sign list (CDLI). U+12587 to U+1258B, U+1258E to U+12599 are drawn from the name alone: compare them with the Unicode chart. 27 signs close a hole in ExtraBold |
 | Anatolian Hiero, 2026-12-26 | 583 | matching: own sign nearest for 572 of 583 | Some plain shapes are still fairly close to the published arrangement. U+14473 is simpler than its description |
-| Egyptian Hiero, 2026-12-26 | 5,105, with 38 layout signs | matching: own sign nearest for 3,665 of 5,105, **not passed** | Stacks, name rings and damage marks work, with the limits above. About 150 signs have no published description and were read from a picture alone. 351 signs close a hole in ExtraBold. U+13748, U+1314B, U+13869, U+1392A, U+13D49 and U+13DA9 are simplified |
+| Egyptian Hiero, 2026-12-26 | 5,105, with 38 layout signs | matching: own sign nearest for 3,679 of 5,105, **not passed** | Stacks, name rings and damage marks work, with the limits above. About 150 signs have no published description and were read from a picture alone. 25 signs close a hole in ExtraBold. U+13748, U+1314B, U+13869, U+1392A, U+13D49 and U+13DA9 are simplified |

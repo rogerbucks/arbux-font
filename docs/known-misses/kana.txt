@@ -1,3 +1,0 @@
-# Kana: checks not passed yet. check | most misses allowed | reason
-shape | 14 | Listed 2026-12-26, when these checks began; more in docs/overseas/japanese-chinese.md. や ヘ ワ ご ざ ず ば ぱ ぷ ぺ デ バ and more (published fonts: [13, 16, 11, 13])
-description | 282 | Listed 2026-12-26, when these checks began; more in docs/overseas/japanese-chinese.md. Light 32: 　 〩 〪 〫 〬 〭 〺 〾 〿 ぺ ゟ ㌔ and more; Regular 71: 　 〩 〪 〫 〬 〭 〷 〺 〾 〿 ぁ ぺ and more

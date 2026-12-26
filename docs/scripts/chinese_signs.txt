@@ -1,13 +1,14 @@
 CHINESE SIGNS: WHAT EACH CHARACTER MUST LOOK LIKE
 
-The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+The plain words say how each character is built. Loops, height, depth and parts were measured on 3 published fonts, never on our drawings.
 tools/qa_describe.py checks a font against this file.
 
 HOW TO READ IT
 Every sign fills a square. The words say what it shows.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
-"?" after a loop means it is optional: styles differ. A slash means either is right.
+"any" means styles differ too much to say. "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+Measured on one font only, because hardly any font has them: 478 characters, U+2E80 to U+1F251
 In no published font we have, so not measured and not listed: U+2FFC U+2FFD U+2FFE U+2FFF U+31E4 U+31E5 U+31EF U+FA70 U+FA71 U+FA72 U+FA73 U+FA74 U+FA75 U+FA76 U+FA77 U+FA78 U+FA79 U+FA7A U+FA7B U+FA7C U+FA7D U+FA7E U+FA7F U+FA80 U+FA81 U+FA82 U+FA83 U+FA84 U+FA85 U+FA86 U+FA87 U+FA88 U+FA89 U+FA8A U+FA8B U+FA8C U+FA8D U+FA8E U+FA8F U+FA90 U+FA91 U+FA92 U+FA93 U+FA94 U+FA95 U+FA96 U+FA97 U+FA98 U+FA99 U+FA9A U+FA9B U+FA9C U+FA9D U+FA9E U+FA9F U+FAA0 U+FAA1 U+FAA2 U+FAA3 U+FAA4 U+FAA5 U+FAA6 U+FAA7 U+FAA8 U+FAA9 U+FAAA U+FAAB U+FAAC U+FAAD U+FAAE U+FAAF U+FAB0 U+FAB1 U+FAB2 U+FAB3 U+FAB4 U+FAB5 U+FAB6 U+FAB7 U+FAB8 U+FAB9 U+FABA U+FABB U+FABC U+FABD U+FABE U+FABF U+FAC0 U+FAC1 U+FAC2 U+FAC3 U+FAC4 U+FAC5 U+FAC6 U+FAC7 U+FAC8 U+FAC9 U+FACA U+FACB U+FACC U+FACD U+FACE U+FACF U+FAD0 U+FAD1 U+FAD2 U+FAD3 U+FAD4 U+FAD5 U+FAD6 U+FAD7 U+FAD8 U+FAD9 U+1F260 U+1F261 U+1F262 U+1F263 U+1F264 U+1F265
 
 CHARACTERS
@@ -28,7 +29,7 @@ U+2E8C | ⺌ | letter | 0 | normal | no | 3 | a radical: 丶 on the left, リ on
 U+2E8D | ⺍ | letter | 0 | normal | no | 3 | a radical: drawn whole
 U+2E8E | ⺎ | letter | 0 | normal | yes/no | 1 | 兀 as a radical: 一 above 儿
 U+2E8F | ⺏ | letter | 0 | normal | yes/no | 4 | 尣 as a radical: 八 above 儿
-U+2E90 | ⺐ | letter | 0 | normal | yes/no | 2 | 尢 as a radical: (丿 over the top and left of 乚) and 一 laid over each other
+U+2E90 | ⺐ | letter | 0 | normal | yes/no | 1/2 | 尢 as a radical: (丿 over the top and left of 乚) and 一 laid over each other
 U+2E91 | ⺑ | letter | 0 | normal | yes/no | 3 | 𡯂 as a radical: 八 above 几
 U+2E92 | ⺒ | letter | 1 | normal | yes/no | 1 | 巳 as a radical: drawn whole
 U+2E93 | ⺓ | letter | 0 | normal | yes/no | 1 | 幺 as a radical: 𠃋 over the top and left of 厶
@@ -37,7 +38,7 @@ U+2E95 | ⺕ | letter | 0 | normal | yes/no | 1 | a radical: コ and 一 laid ov
 U+2E96 | ⺖ | letter | 0 | normal | yes/no | 3 | 忄 as a radical: 丶 on the left, 卜 on the right
 U+2E97 | ⺗ | letter | 0 | normal | yes/no | 4 | 心 as a radical: 丶, (乚 under the left and foot of 丶) and 丶 side by side
 U+2E98 | ⺘ | letter | 0 | normal | yes/no | 1 | 扌 as a radical: (亅 and 一 laid over each other) and ㇀ laid over each other
-U+2E99 | ⺙ | letter | 1 | normal | yes/no | 1 | 攵 as a radical: (丿 on the left, 一 on the right) above 乂
+U+2E99 | ⺙ | letter | 0/1 | normal | yes/no | 1 | 攵 as a radical: (丿 on the left, 一 on the right) above 乂
 U+2E9B | ⺛ | letter | 0 | normal | yes/no | 2 | 旡 as a radical: (丆 over the top and left of 乚) and 𠃊 laid over each other
 U+2E9C | ⺜ | letter | 0 | normal | no | 3 | 日 as a radical: 一 inside 囗
 U+2E9D | ⺝ | letter | 2 | normal | yes/no | 1 | a radical: 二 under the frame of 冂
@@ -68,10 +69,10 @@ U+2EB5 | ⺵ | letter | 0 | normal | no | 1 | 𦉫 as a radical: 〢 under the f
 U+2EB6 | ⺶ | letter | 0 | normal | no | 1 | 羊 as a radical: 䒑 above (丨 and 二 laid over each other)
 U+2EB7 | ⺷ | letter | 0 | normal | no | 1 | 𦍌 as a radical: 丷 above 王
 U+2EB8 | ⺸ | letter | 0 | normal | yes/no | 3 | 𦍋 as a radical: 卝 above (丨 and 二 laid over each other)
-U+2EB9 | ⺹ | letter | 1 | normal | no | 1 | 耂 as a radical: (丿 and 一 laid over each other) under the right and foot of 十
+U+2EB9 | ⺹ | letter | 0/1 | normal | no | 1 | 耂 as a radical: (丿 and 一 laid over each other) under the right and foot of 十
 U+2EBA | ⺺ | letter | 2 | normal | yes/no | 1 | 肀 as a radical: 丨 and ⺕ laid over each other
 U+2EBB | ⺻ | letter | 2 | normal | no | 1 | 聿 as a radical: 肀 and 二 laid over each other
-U+2EBC | ⺼ | letter | 0 | normal | yes/no | 2 | a radical: 冫 under the frame of ⺆
+U+2EBC | ⺼ | letter | 0 | normal | yes/no | 2/3 | a radical: 冫 under the frame of ⺆
 U+2EBD | ⺽ | letter | 0 | normal | yes/no | 2 | 𦥑 as a radical: ((𠂆 over the top and left of 一) above 一) on the left, (一 in コ, open to the left) on the right
 U+2EBE | ⺾ | letter | 0 | normal | no | 1 | 艹 as a radical: 〢 and 一 laid over each other
 U+2EBF | ⺿ | letter | 0 | normal | no | 2 | 艹 as a radical: 〢 and 一 laid over each other
@@ -85,7 +86,7 @@ U+2EC6 | ⻆ | letter | 5 | normal | yes | 1 | 角 as a radical: ⺈ above 用
 U+2EC7 | ⻇ | letter | 1 | normal | yes/no | 2 | 𧢲 as a radical: ⺈ above (仌 under the frame of 冂)
 U+2EC8 | ⻈ | letter | 0 | normal | no | 2 | 讠 as a radical: 丶 above ㇊
 U+2EC9 | ⻉ | letter | 0 | normal | yes/no | 3 | 贝 as a radical: 冂 above 人
-U+2ECA | ⻊ | letter | 1 | normal | no | 1 | 𧾷 as a radical: 口 above 止
+U+2ECA | ⻊ | letter | 1 | normal | yes/no | 1 | 𧾷 as a radical: 口 above 止
 U+2ECB | ⻋ | letter | 0 | normal | yes/no | 1 | 车 as a radical: 丨 and ((𠃊 and 一 laid over each other) above 一) laid over each other
 U+2ECC | ⻌ | letter | 0 | normal | yes/no | 2 | 辶 as a radical: drawn whole
 U+2ECD | ⻍ | letter | 0 | normal | yes/no | 3 | 辶 as a radical: drawn whole
@@ -106,7 +107,7 @@ U+2EDB | ⻛ | letter | 0 | normal | yes/no | 2 | 风 as a radical: 乂 under th
 U+2EDC | ⻜ | letter | 0 | normal | no | 1 | 飞 as a radical: ㇈ under the left and foot of (丿 above 丶)
 U+2EDD | ⻝ | letter | 4 | normal | yes/no | 2 | 食 as a radical: 人 above 良
 U+2EDE | ⻞ | letter | 2 | normal | yes/no | 2 | 𩙿 as a radical: 亼 above 㫐
-U+2EDF | ⻟ | letter | 2 | normal | yes/no | 1 | 飠 as a radical: 亽 above ((一 inside 巳) over the top and left of 丶)
+U+2EDF | ⻟ | letter | 2/3 | normal | yes/no | 1 | 飠 as a radical: 亽 above ((一 inside 巳) over the top and left of 丶)
 U+2EE0 | ⻠ | letter | 0 | normal | yes/no | 2 | 饣 as a radical: ⺈ above 𠄌
 U+2EE1 | ⻡ | letter | 3 | normal | yes/no | 4 | 𩠐 as a radical: 巛 above (丆 above 目)
 U+2EE2 | ⻢ | letter | 0 | normal | yes/no | 2 | 马 as a radical: (𠃌 above ㇉) over the top and right of 一
@@ -115,23 +116,23 @@ U+2EE4 | ⻤ | letter | 4 | normal | yes/no | 2 | 鬼 as a radical: 丿 above (�
 U+2EE5 | ⻥ | letter | 5 | normal | no | 2 | 鱼 as a radical: ⺈ above (田 above 一)
 U+2EE6 | ⻦ | letter | 0 | normal | yes/no | 3 | 鸟 as a radical: 丶 inside 乌
 U+2EE7 | ⻧ | letter | 1 | normal | yes/no | 2 | 卤 as a radical: ⺊ above 龱
-U+2EE8 | ⻨ | letter | 1 | normal | yes/no | 1 | 麦 as a radical: 龶 above 夂
-U+2EE9 | ⻩ | letter | 5 | normal | yes/no | 3 | 黄 as a radical: 龷, 由 and 八 from top to bottom
+U+2EE8 | ⻨ | letter | 0/1 | normal | yes/no | 1 | 麦 as a radical: 龶 above 夂
+U+2EE9 | ⻩ | letter | 5 | normal | yes/no | 1/3 | 黄 as a radical: 龷, 由 and 八 from top to bottom
 U+2EEA | ⻪ | letter | 5 | normal | yes/no | 1 | 黾 as a radical: 口 above 电
-U+2EEB | ⻫ | letter | 2 | normal | yes | 2 | 斉 as a radical: 二 under the frame of 齐
+U+2EEB | ⻫ | letter | 2/3 | normal | yes | 1/2 | 斉 as a radical: 二 under the frame of 齐
 U+2EEC | ⻬ | letter | 1 | normal | yes/no | 3 | 齐 as a radical: 文 above (丿 on the left, 丨 on the right)
 U+2EED | ⻭ | letter | 0 | normal | yes/no | 5 | 歯 as a radical: 止 above (米 in the bowl of 凵)
 U+2EEE | ⻮ | letter | 0 | normal | yes/no | 3 | 齿 as a radical: 止 above (人 in the bowl of 凵)
 U+2EEF | ⻯ | letter | 5 | normal | yes/no | 2 | 竜 as a radical: 立 above (乚 and 日 laid over each other)
 U+2EF0 | ⻰ | letter | 0 | normal | yes/no | 2 | 龙 as a radical: ((丿 and 一 laid over each other) over the top and left of (乚 and 丿 laid over each other)) under the left and foot of 丶
 U+2EF1 | ⻱ | letter | 2 | normal | yes/no | 2 | 龜 as a radical: ⺈ above (乚 and (口 above ((⺕ above ⺕) on the left, 目 on the right)) laid over each other)
-U+2EF2 | ⻲ | letter | 9 | normal | yes/no | 1 | 亀 as a radical: 龟 and 日 laid over each other
+U+2EF2 | ⻲ | letter | 9/10 | normal | yes/no | 1 | 亀 as a radical: 龟 and 日 laid over each other
 U+2EF3 | ⻳ | letter | 5 | normal | yes/no | 1 | 龟 as a radical: ⺈ above (乚 and 日 laid over each other)
 U+2F00 | ⼀ | letter | 0 | normal | no | 1 | 一 as a radical: drawn whole
 U+2F01 | ⼁ | letter | 0 | normal | yes/no | 1 | 丨 as a radical: drawn whole
 U+2F02 | ⼂ | letter | 0 | normal | no | 1 | 丶 as a radical: drawn whole
 U+2F03 | ⼃ | letter | 0 | normal | yes/no | 1 | 丿 as a radical: drawn whole
-U+2F04 | ⼄ | letter | 0 | normal | no | 1 | 乙 as a radical: drawn whole
+U+2F04 | ⼄ | letter | 0 | normal | yes/no | 1 | 乙 as a radical: drawn whole
 U+2F05 | ⼅ | letter | 0 | normal | yes/no | 1 | 亅 as a radical: drawn whole
 U+2F06 | ⼆ | letter | 0 | normal | no | 2 | 二 as a radical: 一 above 一
 U+2F07 | ⼇ | letter | 0 | normal | no | 1 | 亠 as a radical: 丶 above 一
@@ -141,15 +142,15 @@ U+2F0A | ⼊ | letter | 0 | normal | yes/no | 1 | 入 as a radical: 乀 over the
 U+2F0B | ⼋ | letter | 0 | normal | yes/no | 2 | 八 as a radical: 丿 on the left, 乀 on the right
 U+2F0C | ⼌ | letter | 0 | normal | yes/no | 1 | 冂 as a radical: drawn whole
 U+2F0D | ⼍ | letter | 0 | normal | no | 1 | 冖 as a radical: drawn whole
-U+2F0E | ⼎ | letter | 0 | normal | no | 2 | 冫 as a radical: 丶 above ㇀
+U+2F0E | ⼎ | letter | 0 | normal | yes/no | 2 | 冫 as a radical: 丶 above ㇀
 U+2F0F | ⼏ | letter | 0 | normal | yes/no | 1 | 几 as a radical: drawn whole
 U+2F10 | ⼐ | letter | 0 | normal | yes/no | 1 | 凵 as a radical: drawn whole
 U+2F11 | ⼑ | letter | 0 | normal | yes/no | 1 | 刀 as a radical: 𠃌 over the top and right of 丿
 U+2F12 | ⼒ | letter | 0 | normal | yes/no | 1 | 力 as a radical: 丿 and 𠃌 laid over each other
 U+2F13 | ⼓ | letter | 0 | normal | yes/no | 1 | 勹 as a radical: 丿 on the left, 𠃌 on the right
-U+2F14 | ⼔ | letter | 0 | normal | no | 1 | 匕 as a radical: 乚 under the left and foot of 丿
+U+2F14 | ⼔ | letter | 0 | normal | yes/no | 1 | 匕 as a radical: 乚 under the left and foot of 丿
 U+2F15 | ⼕ | letter | 0 | normal | yes/no | 1 | 匚 as a radical: drawn whole
-U+2F16 | ⼖ | letter | 0 | normal | no | 1 | 匸 as a radical: 一 above 𠃊
+U+2F16 | ⼖ | letter | 0 | normal | yes/no | 1 | 匸 as a radical: 一 above 𠃊
 U+2F17 | ⼗ | letter | 0 | normal | yes/no | 1 | 十 as a radical: 丨 and 一 laid over each other
 U+2F18 | ⼘ | letter | 0 | normal | yes/no | 1 | 卜 as a radical: 丨 on the left, 丶 on the right
 U+2F19 | ⼙ | letter | 0 | normal | yes/no | 1 | 卩 as a radical: drawn whole
@@ -169,7 +170,7 @@ U+2F26 | ⼦ | letter | 0 | normal | yes/no | 1 | 子 as a radical: 了 and 一 
 U+2F27 | ⼧ | letter | 0 | normal | no | 1 | 宀 as a radical: 丶 above 冖
 U+2F28 | ⼨ | letter | 0 | normal | yes/no | 2 | 寸 as a radical: (亅 and 一 laid over each other) over the top and right of 丶
 U+2F29 | ⼩ | letter | 0 | normal | yes/no | 3 | 小 as a radical: 丿 on the left, (亅 on the left, 丶 on the right) on the right
-U+2F2A | ⼪ | letter | 0 | normal | yes/no | 2 | 尢 as a radical: (丿 over the top and left of 乚) and 一 laid over each other
+U+2F2A | ⼪ | letter | 0 | normal | yes/no | 1/2 | 尢 as a radical: (丿 over the top and left of 乚) and 一 laid over each other
 U+2F2B | ⼫ | letter | 1 | normal | yes/no | 1 | 尸 as a radical: drawn whole
 U+2F2C | ⼬ | letter | 0 | normal | yes/no | 1 | 屮 as a radical: 丨 and 凵 laid over each other
 U+2F2D | ⼭ | letter | 0 | normal | yes/no | 1 | 山 as a radical: 丨 in the bowl of 凵
@@ -191,9 +192,9 @@ U+2F3C | ⼼ | letter | 0 | normal | yes/no | 4 | 心 as a radical: 丶, (乚 un
 U+2F3D | ⼽ | letter | 0 | normal | yes/no | 2 | 戈 as a radical: (㇂ and 丆 laid over each other) under the left and foot of 丶
 U+2F3E | ⼾ | letter | 1 | normal | yes/no | 2 | 戶 as a radical: 𠂆 over the top and left of コ
 U+2F3F | ⼿ | letter | 0 | normal | yes/no | 1 | 手 as a radical: (丿 above (亅 and 一 laid over each other)) and 一 laid over each other
-U+2F40 | ⽀ | letter | 1 | normal | yes/no | 1 | 支 as a radical: 十 above 又
-U+2F41 | ⽁ | letter | 1 | normal | yes/no | 1 | 攴 as a radical: ⺊ above 又
-U+2F42 | ⽂ | letter | 1 | normal | yes/no | 1 | 文 as a radical: 亠 above 乂
+U+2F40 | ⽀ | letter | 0/1 | normal | yes/no | 1 | 支 as a radical: 十 above 又
+U+2F41 | ⽁ | letter | 0/1 | normal | yes/no | 1 | 攴 as a radical: ⺊ above 又
+U+2F42 | ⽂ | letter | 0/1 | normal | yes/no | 1 | 文 as a radical: 亠 above 乂
 U+2F43 | ⽃ | letter | 0 | normal | yes/no | 3 | 斗 as a radical: 十 under the right and foot of ⺀
 U+2F44 | ⽄ | letter | 0 | normal | yes/no | 1 | 斤 as a radical: 𠂆 over the top and left of 丅
 U+2F45 | ⽅ | letter | 0 | normal | yes/no | 1 | 方 as a radical: 亠 above 勹
@@ -202,10 +203,10 @@ U+2F47 | ⽇ | letter | 2 | normal | yes/no | 1 | 日 as a radical: 一 inside �
 U+2F48 | ⽈ | letter | 1 | normal | yes/no | 1 | 曰 as a radical: drawn whole
 U+2F49 | ⽉ | letter | 2 | normal | yes/no | 1 | 月 as a radical: 二 under the frame of ⺆
 U+2F4A | ⽊ | letter | 0 | normal | yes/no | 1 | 木 as a radical: 十 and 人 laid over each other
-U+2F4B | ⽋ | letter | 0 | normal | yes/no | 1 | 欠 as a radical: ⺈ above 人
+U+2F4B | ⽋ | letter | 0 | normal | yes/no | 1/2 | 欠 as a radical: ⺈ above 人
 U+2F4C | ⽌ | letter | 0 | normal | no | 1 | 止 as a radical: 丄 under the left and foot of ⺊
 U+2F4D | ⽍ | letter | 1 | normal | yes/no | 1 | 歹 as a radical: 一 above 夕
-U+2F4E | ⽎ | letter | 1 | normal | yes/no | 2 | 殳 as a radical: 几 above 又
+U+2F4E | ⽎ | letter | 0/1 | normal | yes/no | 2 | 殳 as a radical: 几 above 又
 U+2F4F | ⽏ | letter | 4 | normal | yes/no | 1 | 毋 as a radical: drawn whole
 U+2F50 | ⽐ | letter | 0 | normal | yes/no | 2 | 比 as a radical: 匕 on the left, 匕 on the right
 U+2F51 | ⽑ | letter | 0 | normal | yes/no | 1 | 毛 as a radical: 乇 and 一 laid over each other
@@ -221,19 +222,19 @@ U+2F5A | ⽚ | letter | 0 | normal | yes/no | 1 | 片 as a radical: 丿 on the l
 U+2F5B | ⽛ | letter | 0 | normal | yes/no | 1 | 牙 as a radical: (一 above 丩) over the top and right of 丿
 U+2F5C | ⽜ | letter | 0 | normal | yes/no | 1 | 牛 as a radical: 丨 and ((丿 on the left, 一 on the right) above 一) laid over each other
 U+2F5D | ⽝ | letter | 0 | normal | yes/no | 2 | 犬 as a radical: 大 under the left and foot of 丶
-U+2F5E | ⽞ | letter | 0 | normal | yes | 1 | 玄 as a radical: 亠 above 幺
+U+2F5E | ⽞ | letter | 0 | normal | yes/no | 1 | 玄 as a radical: 亠 above 幺
 U+2F5F | ⽟ | letter | 0 | normal | no | 2 | 玉 as a radical: 一 above 圡
-U+2F60 | ⽠ | letter | 0 | normal | yes/no | 2 | 瓜 as a radical: 𠂆 over the top and left of (厶 on the left, 乀 on the right)
-U+2F61 | ⽡ | letter | 0 | normal | yes/no | 2 | 瓦 as a radical: 一 above (丶 inside (𠄌 on the left, ㇈ on the right))
+U+2F60 | ⽠ | letter | 0 | normal | yes/no | 1/2 | 瓜 as a radical: 𠂆 over the top and left of (厶 on the left, 乀 on the right)
+U+2F61 | ⽡ | letter | 0/1 | normal | yes/no | 2 | 瓦 as a radical: 一 above (丶 inside (𠄌 on the left, ㇈ on the right))
 U+2F62 | ⽢ | letter | 2 | normal | yes/no | 1 | 甘 as a radical: 一 inside 廿
 U+2F63 | ⽣ | letter | 0 | normal | no | 1 | 生 as a radical: 牛 above 一
 U+2F64 | ⽤ | letter | 4 | normal | yes/no | 1 | 用 as a radical: (丨 and 二 laid over each other) under the frame of ⺆
 U+2F65 | ⽥ | letter | 4 | normal | yes/no | 1 | 田 as a radical: 十 inside 囗
 U+2F66 | ⽦ | letter | 0 | normal | yes/no | 1 | 疋 as a radical: 乛 above 龰
-U+2F67 | ⽧ | letter | 0 | normal | yes/no | 2 | 疒 as a radical: 丶 above (冫 on the left, 厂 on the right)
-U+2F68 | ⽨ | letter | 0 | normal | no | 2 | 癶 as a radical: (丶 inside ㇇) on the left, (乀 under the left and foot of (丿 above 丿)) on the right
+U+2F67 | ⽧ | letter | 0 | normal | yes/no | 1/2 | 疒 as a radical: 丶 above (冫 on the left, 厂 on the right)
+U+2F68 | ⽨ | letter | 0 | normal | no | 1/2 | 癶 as a radical: (丶 inside ㇇) on the left, (乀 under the left and foot of (丿 above 丿)) on the right
 U+2F69 | ⽩ | letter | 2 | normal | yes/no | 1 | 白 as a radical: 丿 above 日
-U+2F6A | ⽪ | letter | 2 | normal | yes/no | 1 | 皮 as a radical: drawn whole
+U+2F6A | ⽪ | letter | 1/2 | normal | yes/no | 1 | 皮 as a radical: drawn whole
 U+2F6B | ⽫ | letter | 3 | normal | no | 1 | 皿 as a radical: (〢 under the frame of 冂) above 一
 U+2F6C | ⽬ | letter | 3 | normal | yes/no | 1 | 目 as a radical: 二 inside 囗
 U+2F6D | ⽭ | letter | 0 | normal | yes/no | 1 | 矛 as a radical: 予 over the top and right of 丿
@@ -250,8 +251,8 @@ U+2F77 | ⽷ | letter | 0 | normal | yes/no | 3 | 糸 as a radical: 幺 above �
 U+2F78 | ⽸ | letter | 0 | normal | yes/no | 1 | 缶 as a radical: 午 above 凵
 U+2F79 | ⽹ | letter | 0 | normal | yes/no | 1 | 网 as a radical: (乂 on the left, 乂 on the right) under the frame of 冂
 U+2F7A | ⽺ | letter | 0 | normal | yes/no | 1 | 羊 as a radical: 䒑 above (丨 and 二 laid over each other)
-U+2F7B | ⽻ | letter | 0 | normal | yes/no | 4 | 羽 as a radical: 习 on the left, 习 on the right
-U+2F7C | ⽼ | letter | 1 | normal | yes/no | 1 | 老 as a radical: 耂 above 匕
+U+2F7B | ⽻ | letter | 0 | normal | yes/no | 4/6 | 羽 as a radical: 习 on the left, 习 on the right
+U+2F7C | ⽼ | letter | 0/1 | normal | yes/no | 1 | 老 as a radical: 耂 above 匕
 U+2F7D | ⽽ | letter | 0 | normal | yes/no | 1 | 而 as a radical: 丆 above (〢 under the frame of 冂)
 U+2F7E | ⽾ | letter | 0 | normal | yes/no | 1 | 耒 as a radical: 丰 and 人 laid over each other
 U+2F7F | ⽿ | letter | 3 | normal | yes/no | 1 | 耳 as a radical: (丨 on the left, 二 on the right) in 干, open to the left
@@ -262,8 +263,8 @@ U+2F83 | ⾃ | letter | 3 | normal | yes/no | 1 | 自 as a radical: 丿 above �
 U+2F84 | ⾄ | letter | 0 | normal | no | 2 | 至 as a radical: (一 above 厶) above 土
 U+2F85 | ⾅ | letter | 0 | normal | yes/no | 1 | 臼 as a radical: 丿 above (丷 inside 囗)
 U+2F86 | ⾆ | letter | 1 | normal | yes/no | 1 | 舌 as a radical: 千 above 口
-U+2F87 | ⾇ | letter | 1 | normal | yes/no | 2 | 舛 as a radical: 夕 on the left, 㐄 on the right
-U+2F88 | ⾈ | letter | 1 | normal | yes/no | 3 | 舟 as a radical: 丿 above (⺼ and 一 laid over each other)
+U+2F87 | ⾇ | letter | 0/1 | normal | yes/no | 2 | 舛 as a radical: 夕 on the left, 㐄 on the right
+U+2F88 | ⾈ | letter | 1 | normal | yes/no | 2/3 | 舟 as a radical: 丿 above (⺼ and 一 laid over each other)
 U+2F89 | ⾉ | letter | 2 | normal | yes/no | 1 | 艮 as a radical: (一 inside 巳) over the top and left of (丿 above 乀)
 U+2F8A | ⾊ | letter | 3 | normal | yes/no | 1 | 色 as a radical: ⺈ above 巴
 U+2F8B | ⾋ | letter | 0 | normal | yes/no | 2 | 艸 as a radical: 屮 on the left, 屮 on the right
@@ -277,23 +278,23 @@ U+2F92 | ⾒ | letter | 3 | normal | yes/no | 1 | 見 as a radical: 目 above �
 U+2F93 | ⾓ | letter | 5 | normal | yes/no | 1 | 角 as a radical: ⺈ above 用
 U+2F94 | ⾔ | letter | 1 | normal | yes/no | 5 | 言 as a radical: 亠, 二 and 口 from top to bottom
 U+2F95 | ⾕ | letter | 2 | normal | yes/no | 3 | 谷 as a radical: 八, 人 and 口 from top to bottom
-U+2F96 | ⾖ | letter | 1 | normal | no | 5 | 豆 as a radical: (一 above 口) above 䒑
+U+2F96 | ⾖ | letter | 1 | normal | no | 4/5 | 豆 as a radical: (一 above 口) above 䒑
 U+2F97 | ⾗ | letter | 0 | normal | yes/no | 1 | 豕 as a radical: 一 above (丿 over the top and left of ((丿 above 丿), ㇁ and (丿 above 乀) side by side))
-U+2F98 | ⾘ | letter | 0 | normal | yes/no | 4 | 豸 as a radical: (丿, (丶 on the left, 丶 on the right) and 丿 from top to bottom) above ((丿 above 丿) on the left, ㇁ on the right)
+U+2F98 | ⾘ | letter | 0 | normal | yes/no | 2/4 | 豸 as a radical: (丿, (丶 on the left, 丶 on the right) and 丿 from top to bottom) above ((丿 above 丿) on the left, ㇁ on the right)
 U+2F99 | ⾙ | letter | 3 | normal | yes/no | 3 | 貝 as a radical: 目 above 八
 U+2F9A | ⾚ | letter | 0 | normal | yes/no | 3 | 赤 as a radical: 土 above (丿 on the left, 小 on the right)
 U+2F9B | ⾛ | letter | 0 | normal | yes/no | 1 | 走 as a radical: 土 above 龰
 U+2F9C | ⾜ | letter | 1 | normal | yes/no | 1 | 足 as a radical: 口 above 龰
 U+2F9D | ⾝ | letter | 3 | normal | yes/no | 1 | 身 as a radical: 丿 above ((二 inside (冂 and 丿 laid over each other)) over the top and right of 一)
 U+2F9E | ⾞ | letter | 4 | normal | yes/no | 1 | 車 as a radical: 十 and 旦 laid over each other
-U+2F9F | ⾟ | letter | 0 | normal | yes/no | 2 | 辛 as a radical: 立 above 十
+U+2F9F | ⾟ | letter | 0/1 | normal | yes/no | 1/2 | 辛 as a radical: 立 above 十
 U+2FA0 | ⾠ | letter | 0 | normal | yes/no | 2 | 辰 as a radical: 厂 over the top and left of (二 above (卜 under the left and foot of 丿))
 U+2FA1 | ⾡ | letter | 0 | normal | yes/no | 3 | 辵 as a radical: 彡 above 龰
 U+2FA2 | ⾢ | letter | 3 | normal | yes/no | 2 | 邑 as a radical: 口 above 巴
-U+2FA3 | ⾣ | letter | 3 | normal | yes/no | 1 | 酉 as a radical: 一 inside 西
+U+2FA3 | ⾣ | letter | 3/4 | normal | yes/no | 1 | 酉 as a radical: 一 inside 西
 U+2FA4 | ⾤ | letter | 0 | normal | yes/no | 3 | 釆 as a radical: 丿 above 米
-U+2FA5 | ⾥ | letter | 4 | normal | no | 1 | 里 as a radical: (甲 and 一 laid over each other) above 一
-U+2FA6 | ⾦ | letter | 1 | normal | no | 3 | 金 as a radical: 全 and 丷 laid over each other
+U+2FA5 | ⾥ | letter | 4 | normal | yes/no | 1 | 里 as a radical: (甲 and 一 laid over each other) above 一
+U+2FA6 | ⾦ | letter | 0/1 | normal | yes/no | 3/4 | 金 as a radical: 全 and 丷 laid over each other
 U+2FA7 | ⾧ | letter | 0 | normal | yes/no | 1 | 長 as a radical: (厂 over the top and left of 二), 一 and (卜 under the left and foot of 丿) from top to bottom
 U+2FA8 | ⾨ | letter | 4 | normal | yes/no | 2 | 門 as a radical: (一 inside 尸) on the left, 𠃛 on the right
 U+2FA9 | ⾩ | letter | 2 | normal | yes/no | 1 | 阜 as a radical: (丿 above 㠯) above 十
@@ -309,36 +310,36 @@ U+2FB2 | ⾲ | letter | 0 | normal | no | 1 | 韭 as a radical: 非 above 一
 U+2FB3 | ⾳ | letter | 3 | normal | yes/no | 2 | 音 as a radical: 立 above 日
 U+2FB4 | ⾴ | letter | 3 | normal | yes/no | 3 | 頁 as a radical: 丆 above 貝
 U+2FB5 | ⾵ | letter | 2 | normal | yes/no | 2 | 風 as a radical: 䖝 under the frame of 几
-U+2FB6 | ⾶ | letter | 0 | normal | yes/no | 4 | 飛 as a radical: 飞 above ((((丿 above 丿) on the left, 丨 on the right) and ㇈ laid over each other) under the left and foot of (丿 above 丶))
-U+2FB7 | ⾷ | letter | 4 | normal | yes/no | 1 | 食 as a radical: 人 above 良
+U+2FB6 | ⾶ | letter | 0 | normal | yes/no | 3/4 | 飛 as a radical: 飞 above ((((丿 above 丿) on the left, 丨 on the right) and ㇈ laid over each other) under the left and foot of (丿 above 丶))
+U+2FB7 | ⾷ | letter | 3/4 | normal | yes/no | 1 | 食 as a radical: 人 above 良
 U+2FB8 | ⾸ | letter | 3 | normal | yes/no | 1 | 首 as a radical: 䒑 above 自
-U+2FB9 | ⾹ | letter | 2 | normal | yes/no | 2 | 香 as a radical: 禾 above 日
+U+2FB9 | ⾹ | letter | 2/4 | normal | yes/no | 1/2 | 香 as a radical: 禾 above 日
 U+2FBA | ⾺ | letter | 3 | normal | yes/no | 5 | 馬 as a radical: drawn whole
 U+2FBB | ⾻ | letter | 4 | normal | yes/no | 2 | 骨 as a radical: 冎 above ⺝
 U+2FBC | ⾼ | letter | 2 | normal | yes/no | 4 | 高 as a radical: 亠, 口 and 冋 from top to bottom
 U+2FBD | ⾽ | letter | 0 | normal | yes/no | 3 | 髟 as a radical: 镸 on the left, 彡 on the right
 U+2FBE | ⾾ | letter | 0 | normal | yes/no | 4 | 鬥 as a radical: (丨 on the left, 王 on the right), 王 and 亅 side by side
 U+2FBF | ⾿ | letter | 0 | normal | yes/no | 6 | 鬯 as a radical: ((丶, (丶, 乂 and 丶 side by side) and 丶 from top to bottom) in the bowl of 凵) above 匕
-U+2FC0 | ⿀ | letter | 1 | normal | yes/no | 4 | 鬲 as a radical: (一 above 口) above (丨 under the frame of (䒑 under the frame of 冂))
-U+2FC1 | ⿁ | letter | 4 | normal | yes/no | 1 | 鬼 as a radical: 丿 above (厶 in ((丿 over the top and left of 乚) and 日 laid over each other), open to the right)
+U+2FC0 | ⿀ | letter | 1/2 | normal | yes/no | 4 | 鬲 as a radical: (一 above 口) above (丨 under the frame of (䒑 under the frame of 冂))
+U+2FC1 | ⿁ | letter | 4/5 | normal | yes/no | 1 | 鬼 as a radical: 丿 above (厶 in ((丿 over the top and left of 乚) and 日 laid over each other), open to the right)
 U+2FC2 | ⿂ | letter | 5 | normal | yes/no | 5 | 魚 as a radical: ⺈, 田 and 灬 from top to bottom
 U+2FC3 | ⿃ | letter | 2 | normal | yes/no | 5 | 鳥 as a radical: 一 inside 烏
 U+2FC4 | ⿄ | letter | 1 | normal | yes/no | 2 | 鹵 as a radical: ⺊ above ((丶, (丶, 乂 and 丶 side by side) and 丶 from top to bottom) inside 囗)
 U+2FC5 | ⿅ | letter | 5 | normal | yes/no | 3 | 鹿 as a radical: 广 over the top and left of ((〢 and コ laid over each other) above 比)
 U+2FC6 | ⿆ | letter | 0 | normal | yes/no | 3 | 麥 as a radical: 來 above 夂
-U+2FC7 | ⿇ | letter | 0 | normal | yes/no | 3 | 麻 as a radical: 广 over the top and left of 林
+U+2FC7 | ⿇ | letter | 0 | normal | yes/no | 2/3 | 麻 as a radical: 广 over the top and left of 林
 U+2FC8 | ⿈ | letter | 5 | normal | yes/no | 2 | 黃 as a radical: 廿, 一 and (由 above 八) from top to bottom
 U+2FC9 | ⿉ | letter | 0 | normal | yes/no | 4 | 黍 as a radical: 秂 above 氺
-U+2FCA | ⿊ | letter | 2 | normal | yes/no | 7 | 黑 as a radical: (丄 and ((丷 inside 囗) above 一) laid over each other) above 灬
+U+2FCA | ⿊ | letter | 2/4 | normal | yes/no | 5/7 | 黑 as a radical: (丄 and ((丷 inside 囗) above 一) laid over each other) above 灬
 U+2FCB | ⿋ | letter | 0 | normal | yes/no | 4 | 黹 as a radical: 业 above (⺌ and (人 under the frame of 冂) laid over each other)
 U+2FCC | ⿌ | letter | 7 | normal | yes/no | 1 | 黽 as a radical: 口 above ((乚 under the left and foot of 丨) and (((𠂆 over the top and left of 一) above 一) on the left, (一 in コ, open to the left) on the right) laid over each other)
 U+2FCD | ⿍ | letter | 3 | normal | yes/no | 3 | 鼎 as a radical: drawn whole
-U+2FCE | ⿎ | letter | 2 | normal | yes/no | 5 | 鼓 as a radical: 壴 on the left, 支 on the right
+U+2FCE | ⿎ | letter | 1/2 | normal | yes/no | 4/5 | 鼓 as a radical: 壴 on the left, 支 on the right
 U+2FCF | ⿏ | letter | 0 | normal | yes/no | 8 | 鼠 as a radical: 臼 above (𠄌, ⺀ and (𠄌, ⺀ and ㇂ side by side) side by side)
 U+2FD0 | ⿐ | letter | 8 | normal | yes/no | 2 | 鼻 as a radical: 自 above 畀
-U+2FD1 | ⿑ | letter | 1 | normal | yes | 7 | 齊 as a radical: 亠, (刀, 丫 and ((丿 above 𠄌) on the left, 乀 on the right) side by side) and (丿, 二 and 丨 side by side) from top to bottom
-U+2FD2 | ⿒ | letter | 1 | normal | yes/no | 6 | 齒 as a radical: 止 above ((丛 above 从) in the bowl of 凵)
-U+2FD3 | ⿓ | letter | 3 | normal | yes/no | 3 | 龍 as a radical: (立 above ⺝) on the left, 𳑳 on the right
+U+2FD1 | ⿑ | letter | 1 | normal | yes | 2/7 | 齊 as a radical: 亠, (刀, 丫 and ((丿 above 𠄌) on the left, 乀 on the right) side by side) and (丿, 二 and 丨 side by side) from top to bottom
+U+2FD2 | ⿒ | letter | 1/3 | normal | yes/no | 2/6 | 齒 as a radical: 止 above ((丛 above 从) in the bowl of 凵)
+U+2FD3 | ⿓ | letter | 3/4 | normal | yes/no | 3 | 龍 as a radical: (立 above ⺝) on the left, 𳑳 on the right
 U+2FD4 | ⿔ | letter | 7 | normal | yes/no | 2 | 龜 as a radical: ⺈ above (乚 and (口 above ((⺕ above ⺕) on the left, 目 on the right)) laid over each other)
 U+2FD5 | ⿕ | letter | 7 | normal | yes/no | 5 | 龠 as a radical: 亼, (口 on the left, 吅 on the right) and (艹 under the frame of 冂) from top to bottom
 U+2FF0 | ⿰ | letter | 0 | normal | yes/no | 25 | dashed boxes that show how the parts of a character stand: left to right
@@ -408,7 +409,7 @@ U+31E3 | ㇣ | letter | 1 | normal | no | 1 | a stroke: drawn whole
 U+3220 | ㈠ | letter | 0 | normal | yes/no | 3 | 一 between round brackets
 U+3221 | ㈡ | letter | 0 | normal | yes/no | 4 | 二 between round brackets
 U+3222 | ㈢ | letter | 0 | normal | yes/no | 5 | 三 between round brackets
-U+3223 | ㈣ | letter | 1 | normal | yes/no | 3 | 四 between round brackets
+U+3223 | ㈣ | letter | 1/2 | normal | yes/no | 3 | 四 between round brackets
 U+3224 | ㈤ | letter | 1 | normal | yes/no | 3 | 五 between round brackets
 U+3225 | ㈥ | letter | 0 | normal | yes/no | 5 | 六 between round brackets
 U+3226 | ㈦ | letter | 0 | normal | yes/no | 3 | 七 between round brackets
@@ -422,22 +423,22 @@ U+322D | ㈭ | letter | 0 | normal | yes/no | 3 | 木 between round brackets
 U+322E | ㈮ | letter | 1 | normal | yes/no | 5 | 金 between round brackets
 U+322F | ㈯ | letter | 0 | normal | yes/no | 3 | 土 between round brackets
 U+3230 | ㈰ | letter | 2 | normal | yes/no | 3 | 日 between round brackets
-U+3231 | ㈱ | letter | 0 | normal | yes/no | 4 | 株 between round brackets
+U+3231 | ㈱ | letter | 0/1 | normal | yes/no | 3/4 | 株 between round brackets
 U+3232 | ㈲ | letter | 2 | normal | yes/no | 3 | 有 between round brackets
 U+3233 | ㈳ | letter | 0 | normal | yes/no | 4 | 社 between round brackets
-U+3234 | ㈴ | letter | 2 | normal | yes/no | 3 | 名 between round brackets
+U+3234 | ㈴ | letter | 1/2 | normal | yes/no | 3 | 名 between round brackets
 U+3235 | ㈵ | letter | 0 | normal | yes/no | 4 | 特 between round brackets
-U+3236 | ㈶ | letter | 3 | normal | yes/no | 6 | 財 between round brackets
+U+3236 | ㈶ | letter | 3 | normal | yes/no | 5/6 | 財 between round brackets
 U+3237 | ㈷ | letter | 1 | normal | yes/no | 4 | 祝 between round brackets
-U+3238 | ㈸ | letter | 0 | normal | yes/no | 5 | 労 between round brackets
+U+3238 | ㈸ | letter | 0 | normal | yes/no | 4/5 | 労 between round brackets
 U+3239 | ㈹ | letter | 0 | normal | yes/no | 5 | 代 between round brackets
-U+323A | ㈺ | letter | 1 | normal | yes/no | 6 | 呼 between round brackets
+U+323A | ㈺ | letter | 1 | normal | yes/no | 5/6 | 呼 between round brackets
 U+323B | ㈻ | letter | 0 | normal | yes/no | 4 | 学 between round brackets
 U+323C | ㈼ | letter | 6 | normal | yes/no | 5 | 監 between round brackets
 U+323D | ㈽ | letter | 0 | normal | yes/no | 4 | 企 between round brackets
-U+323E | ㈾ | letter | 3 | normal | yes/no | 7 | 資 between round brackets
+U+323E | ㈾ | letter | 3/4 | normal | yes/no | 5/7 | 資 between round brackets
 U+323F | ㈿ | letter | 0 | normal | yes/no | 6 | 協 between round brackets
-U+3240 | ㉀ | letter | 2 | normal | yes/no | 6 | 祭 between round brackets
+U+3240 | ㉀ | letter | 1/2 | normal | yes/no | 6 | 祭 between round brackets
 U+3241 | ㉁ | letter | 0 | normal | yes/no | 4 | 休 between round brackets
 U+3242 | ㉂ | letter | 3 | normal | yes/no | 3 | 自 between round brackets
 U+3243 | ㉃ | letter | 0 | normal | yes/no | 4 | 至 between round brackets
@@ -446,78 +447,78 @@ U+3245 | ㉅ | letter | 1 | normal | yes/no | 2 | 幼 in a ring
 U+3246 | ㉆ | letter | 2 | normal | yes/no | 2 | 文 in a ring
 U+3247 | ㉇ | letter | 4 | normal | yes/no | 2 | 箏 in a ring
 U+3250 | ㉐ | letter | 1 | normal | no | 3 | the letters PTE side by side
-U+3251 | ㉑ | letter | 1 | normal | yes/no | 3 | 21 in a ring
-U+3252 | ㉒ | letter | 1 | normal | yes/no | 3 | 22 in a ring
-U+3253 | ㉓ | letter | 1 | normal | yes/no | 3 | 23 in a ring
-U+3254 | ㉔ | letter | 2 | normal | yes/no | 3 | 24 in a ring
-U+3255 | ㉕ | letter | 1 | normal | yes/no | 3 | 25 in a ring
-U+3256 | ㉖ | letter | 2 | normal | yes/no | 3 | 26 in a ring
-U+3257 | ㉗ | letter | 1 | normal | yes/no | 3 | 27 in a ring
-U+3258 | ㉘ | letter | 3 | normal | yes/no | 3 | 28 in a ring
-U+3259 | ㉙ | letter | 2 | normal | yes/no | 3 | 29 in a ring
+U+3251 | ㉑ | letter | 1 | normal | yes/no | 2/3 | 21 in a ring
+U+3252 | ㉒ | letter | 1 | normal | yes/no | 1/3 | 22 in a ring
+U+3253 | ㉓ | letter | 1 | normal | yes/no | 2/3 | 23 in a ring
+U+3254 | ㉔ | letter | 2 | normal | yes/no | 2/3 | 24 in a ring
+U+3255 | ㉕ | letter | 1 | normal | yes/no | 2/3 | 25 in a ring
+U+3256 | ㉖ | letter | 2 | normal | yes/no | 2/3 | 26 in a ring
+U+3257 | ㉗ | letter | 1 | normal | yes/no | 2/3 | 27 in a ring
+U+3258 | ㉘ | letter | 3 | normal | yes/no | 2/3 | 28 in a ring
+U+3259 | ㉙ | letter | 2 | normal | yes/no | 2/3 | 29 in a ring
 U+325A | ㉚ | letter | 2 | normal | yes/no | 3 | 30 in a ring
 U+325B | ㉛ | letter | 1 | normal | yes/no | 3 | 31 in a ring
-U+325C | ㉜ | letter | 1 | normal | yes/no | 3 | 32 in a ring
+U+325C | ㉜ | letter | 1 | normal | yes/no | 2/3 | 32 in a ring
 U+325D | ㉝ | letter | 1 | normal | yes/no | 3 | 33 in a ring
 U+325E | ㉞ | letter | 2 | normal | yes/no | 3 | 34 in a ring
 U+325F | ㉟ | letter | 1 | normal | yes/no | 3 | 35 in a ring
 U+327F | ㉿ | letter | 0 | normal | yes | 3 | a ring in two halves around a letter K, the Korean standard mark
 U+3280 | ㊀ | letter | 1 | normal | yes/no | 2 | 一 in a ring
-U+3281 | ㊁ | letter | 1 | normal | yes/no | 3 | 二 in a ring
+U+3281 | ㊁ | letter | 1/2 | normal | yes/no | 2/3 | 二 in a ring
 U+3282 | ㊂ | letter | 1 | normal | yes/no | 4 | 三 in a ring
-U+3283 | ㊃ | letter | 2 | normal | yes/no | 2 | 四 in a ring
-U+3284 | ㊄ | letter | 2 | normal | yes/no | 2 | 五 in a ring
+U+3283 | ㊃ | letter | 2/5 | normal | yes/no | 1/2 | 四 in a ring
+U+3284 | ㊄ | letter | 2/3 | normal | yes/no | 1/2 | 五 in a ring
 U+3285 | ㊅ | letter | 1 | normal | yes/no | 4 | 六 in a ring
 U+3286 | ㊆ | letter | 1 | normal | yes/no | 2 | 七 in a ring
-U+3287 | ㊇ | letter | 1 | normal | yes/no | 3 | 八 in a ring
-U+3288 | ㊈ | letter | 1 | normal | yes/no | 2 | 九 in a ring
+U+3287 | ㊇ | letter | 1 | normal | yes/no | 1/3 | 八 in a ring
+U+3288 | ㊈ | letter | 1 | normal | yes/no | 1/2 | 九 in a ring
 U+3289 | ㊉ | letter | 1 | normal | yes/no | 2 | 十 in a ring
-U+328A | ㊊ | letter | 3 | normal | yes/no | 2 | 月 in a ring
-U+328B | ㊋ | letter | 1 | normal | yes/no | 4 | 火 in a ring
+U+328A | ㊊ | letter | 3 | normal | yes/no | 1/2 | 月 in a ring
+U+328B | ㊋ | letter | 1/2 | normal | yes/no | 3/4 | 火 in a ring
 U+328C | ㊌ | letter | 1 | normal | yes/no | 3 | 水 in a ring
 U+328D | ㊍ | letter | 1 | normal | yes/no | 2 | 木 in a ring
-U+328E | ㊎ | letter | 2 | normal | yes/no | 4 | 金 in a ring
-U+328F | ㊏ | letter | 1 | normal | yes/no | 2 | 土 in a ring
-U+3290 | ㊐ | letter | 3 | normal | yes/no | 2 | 日 in a ring
-U+3291 | ㊑ | letter | 1 | normal | yes/no | 3 | 株 in a ring
+U+328E | ㊎ | letter | 2/3 | normal | yes/no | 3/4 | 金 in a ring
+U+328F | ㊏ | letter | 1/2 | normal | yes/no | 1/2 | 土 in a ring
+U+3290 | ㊐ | letter | 3/4 | normal | yes/no | 1/2 | 日 in a ring
+U+3291 | ㊑ | letter | 1/3 | normal | yes/no | 1/3 | 株 in a ring
 U+3292 | ㊒ | letter | 3 | normal | yes/no | 2 | 有 in a ring
-U+3293 | ㊓ | letter | 1 | normal | yes/no | 3 | 社 in a ring
-U+3294 | ㊔ | letter | 3 | normal | yes/no | 2 | 名 in a ring
+U+3293 | ㊓ | letter | 1 | normal | yes/no | 2/3 | 社 in a ring
+U+3294 | ㊔ | letter | 2/3 | normal | yes/no | 1/2 | 名 in a ring
 U+3295 | ㊕ | letter | 1 | normal | yes/no | 3 | 特 in a ring
-U+3296 | ㊖ | letter | 4 | normal | yes/no | 5 | 財 in a ring
+U+3296 | ㊖ | letter | 4 | normal | yes/no | 4/5 | 財 in a ring
 U+3297 | ㊗ | letter | 2 | normal | yes/no | 3 | 祝 in a ring
-U+3298 | ㊘ | letter | 1 | normal | yes/no | 4 | 労 in a ring
-U+3299 | ㊙ | letter | 1 | normal | yes/no | 5 | 秘 in a ring
-U+329A | ㊚ | letter | 5 | normal | yes/no | 2 | 男 in a ring
+U+3298 | ㊘ | letter | 1 | normal | yes/no | 3/4 | 労 in a ring
+U+3299 | ㊙ | letter | 1 | normal | yes/no | 4/5 | 秘 in a ring
+U+329A | ㊚ | letter | 5 | normal | yes/no | 1/2 | 男 in a ring
 U+329B | ㊛ | letter | 2 | normal | yes/no | 2 | 女 in a ring
-U+329C | ㊜ | letter | 3 | normal | yes/no | 4 | 適 in a ring
-U+329D | ㊝ | letter | 5 | normal | yes/no | 4 | 優 in a ring
+U+329C | ㊜ | letter | 3/5 | normal | yes/no | 2/4 | 適 in a ring
+U+329D | ㊝ | letter | 5/8 | normal | yes/no | 1/4 | 優 in a ring
 U+329E | ㊞ | letter | 1 | normal | yes/no | 3 | 印 in a ring
-U+329F | ㊟ | letter | 1 | normal | yes/no | 5 | 注 in a ring
-U+32A0 | ㊠ | letter | 4 | normal | yes/no | 4 | 項 in a ring
-U+32A1 | ㊡ | letter | 1 | normal | yes/no | 3 | 休 in a ring
+U+329F | ㊟ | letter | 1 | normal | yes/no | 4/5 | 注 in a ring
+U+32A0 | ㊠ | letter | 4/5 | normal | yes/no | 2/4 | 項 in a ring
+U+32A1 | ㊡ | letter | 1 | normal | yes/no | 2/3 | 休 in a ring
 U+32A2 | ㊢ | letter | 1 | normal | yes/no | 2 | 写 in a ring
-U+32A3 | ㊣ | letter | 1 | normal | yes/no | 2 | 正 in a ring
+U+32A3 | ㊣ | letter | 1/2 | normal | yes/no | 1/2 | 正 in a ring
 U+32A4 | ㊤ | letter | 1 | normal | yes/no | 2 | 上 in a ring
 U+32A5 | ㊥ | letter | 3 | normal | yes/no | 2 | 中 in a ring
 U+32A6 | ㊦ | letter | 1 | normal | yes/no | 2 | 下 in a ring
 U+32A7 | ㊧ | letter | 1 | normal | yes/no | 2 | 左 in a ring
 U+32A8 | ㊨ | letter | 2 | normal | yes/no | 2 | 右 in a ring
-U+32A9 | ㊩ | letter | 1 | normal | yes/no | 3 | 医 in a ring
-U+32AA | ㊪ | letter | 1 | normal | yes/no | 6 | 宗 in a ring
+U+32A9 | ㊩ | letter | 1/2 | normal | yes/no | 1/3 | 医 in a ring
+U+32AA | ㊪ | letter | 1/2 | normal | yes/no | 4/6 | 宗 in a ring
 U+32AB | ㊫ | letter | 1 | normal | yes/no | 3 | 学 in a ring
-U+32AC | ㊬ | letter | 7 | normal | yes/no | 4 | 監 in a ring
-U+32AD | ㊭ | letter | 1 | normal | yes/no | 3 | 企 in a ring
-U+32AE | ㊮ | letter | 5 | normal | yes/no | 6 | 資 in a ring
-U+32AF | ㊯ | letter | 1 | normal | yes/no | 5 | 協 in a ring
-U+32B0 | ㊰ | letter | 2 | normal | yes/no | 3 | 夜 in a ring
+U+32AC | ㊬ | letter | 7/8 | normal | yes/no | 4 | 監 in a ring
+U+32AD | ㊭ | letter | 1/2 | normal | yes/no | 2/3 | 企 in a ring
+U+32AE | ㊮ | letter | 5/7 | normal | yes/no | 2/6 | 資 in a ring
+U+32AF | ㊯ | letter | 1/2 | normal | yes/no | 3/5 | 協 in a ring
+U+32B0 | ㊰ | letter | 2/3 | normal | yes/no | 1/3 | 夜 in a ring
 U+32B1 | ㊱ | letter | 2 | normal | yes/no | 3 | 36 in a ring
 U+32B2 | ㊲ | letter | 1 | normal | yes/no | 3 | 37 in a ring
 U+32B3 | ㊳ | letter | 3 | normal | yes/no | 3 | 38 in a ring
 U+32B4 | ㊴ | letter | 2 | normal | yes/no | 3 | 39 in a ring
 U+32B5 | ㊵ | letter | 3 | normal | yes/no | 3 | 40 in a ring
 U+32B6 | ㊶ | letter | 2 | normal | yes/no | 3 | 41 in a ring
-U+32B7 | ㊷ | letter | 2 | normal | yes/no | 3 | 42 in a ring
+U+32B7 | ㊷ | letter | 2 | normal | yes/no | 2/3 | 42 in a ring
 U+32B8 | ㊸ | letter | 2 | normal | yes/no | 3 | 43 in a ring
 U+32B9 | ㊹ | letter | 3 | normal | yes/no | 3 | 44 in a ring
 U+32BA | ㊺ | letter | 2 | normal | yes/no | 3 | 45 in a ring
@@ -526,48 +527,48 @@ U+32BC | ㊼ | letter | 2 | normal | yes/no | 3 | 47 in a ring
 U+32BD | ㊽ | letter | 4 | normal | yes/no | 3 | 48 in a ring
 U+32BE | ㊾ | letter | 3 | normal | yes/no | 3 | 49 in a ring
 U+32BF | ㊿ | letter | 2 | normal | yes/no | 3 | 50 in a ring
-U+32C0 | ㋀ | letter | 2 | normal | no | 2 | the figure 1 and 月 side by side
-U+32C1 | ㋁ | letter | 2 | normal | no | 2 | the figure 2 and 月 side by side
-U+32C2 | ㋂ | letter | 2 | normal | no | 2 | the figure 3 and 月 side by side
-U+32C3 | ㋃ | letter | 3 | normal | no | 2 | the figure 4 and 月 side by side
-U+32C4 | ㋄ | letter | 2 | normal | no | 2 | the figure 5 and 月 side by side
-U+32C5 | ㋅ | letter | 3 | normal | no | 2 | the figure 6 and 月 side by side
-U+32C6 | ㋆ | letter | 2 | normal | no | 2 | the figure 7 and 月 side by side
-U+32C7 | ㋇ | letter | 4 | normal | no | 2 | the figure 8 and 月 side by side
-U+32C8 | ㋈ | letter | 3 | normal | no | 2 | the figure 9 and 月 side by side
-U+32C9 | ㋉ | letter | 3 | normal | no | 3 | the figure 10 and 月 side by side
-U+32CA | ㋊ | letter | 2 | normal | no | 3 | the figure 11 and 月 side by side
-U+32CB | ㋋ | letter | 2 | normal | no | 3 | the figure 12 and 月 side by side
-U+32CC | ㋌ | letter | 2 | normal | yes | 2 | the letters Hg side by side
-U+32CD | ㋍ | letter | 3 | normal | yes | 3 | the letters erg side by side
+U+32C0 | ㋀ | letter | 2 | normal | yes/no | 2 | the figure 1 and 月 side by side
+U+32C1 | ㋁ | letter | 2 | normal | yes/no | 2 | the figure 2 and 月 side by side
+U+32C2 | ㋂ | letter | 2 | normal | yes/no | 2 | the figure 3 and 月 side by side
+U+32C3 | ㋃ | letter | 3 | normal | yes/no | 2 | the figure 4 and 月 side by side
+U+32C4 | ㋄ | letter | 2 | normal | yes/no | 2 | the figure 5 and 月 side by side
+U+32C5 | ㋅ | letter | 3 | normal | yes/no | 2 | the figure 6 and 月 side by side
+U+32C6 | ㋆ | letter | 2 | normal | yes/no | 2 | the figure 7 and 月 side by side
+U+32C7 | ㋇ | letter | 4 | normal | yes/no | 2 | the figure 8 and 月 side by side
+U+32C8 | ㋈ | letter | 3 | normal | yes/no | 2 | the figure 9 and 月 side by side
+U+32C9 | ㋉ | letter | 3 | normal | yes/no | 3 | the figure 10 and 月 side by side
+U+32CA | ㋊ | letter | 2 | normal | yes/no | 3 | the figure 11 and 月 side by side
+U+32CB | ㋋ | letter | 2 | normal | yes/no | 2/3 | the figure 12 and 月 side by side
+U+32CC | ㋌ | letter | 1/2 | normal | yes | 2 | the letters Hg side by side
+U+32CD | ㋍ | letter | 2/3 | normal | yes | 3 | the letters erg side by side
 U+32CE | ㋎ | letter | 1 | normal | no | 2 | the letters eV side by side
 U+32CF | ㋏ | letter | 1 | normal | no | 3 | the letters LTD side by side
-U+32FF | ㋿ | letter | 2 | normal | yes/no | 4 | 令 and 和 side by side, narrow
-U+3358 | ㍘ | letter | 2 | normal | no | 6 | the figure 0 and 点 side by side
-U+3359 | ㍙ | letter | 1 | normal | no | 6 | the figure 1 and 点 side by side
-U+335A | ㍚ | letter | 1 | normal | no | 6 | the figure 2 and 点 side by side
-U+335B | ㍛ | letter | 1 | normal | no | 6 | the figure 3 and 点 side by side
-U+335C | ㍜ | letter | 2 | normal | no | 6 | the figure 4 and 点 side by side
-U+335D | ㍝ | letter | 1 | normal | no | 6 | the figure 5 and 点 side by side
-U+335E | ㍞ | letter | 2 | normal | no | 6 | the figure 6 and 点 side by side
-U+335F | ㍟ | letter | 1 | normal | no | 6 | the figure 7 and 点 side by side
-U+3360 | ㍠ | letter | 3 | normal | no | 6 | the figure 8 and 点 side by side
-U+3361 | ㍡ | letter | 2 | normal | no | 6 | the figure 9 and 点 side by side
-U+3362 | ㍢ | letter | 2 | normal | no | 7 | the figure 10 and 点 side by side
-U+3363 | ㍣ | letter | 1 | normal | no | 7 | the figure 11 and 点 side by side
-U+3364 | ㍤ | letter | 1 | normal | no | 7 | the figure 12 and 点 side by side
-U+3365 | ㍥ | letter | 1 | normal | no | 7 | the figure 13 and 点 side by side
-U+3366 | ㍦ | letter | 2 | normal | no | 7 | the figure 14 and 点 side by side
-U+3367 | ㍧ | letter | 1 | normal | no | 7 | the figure 15 and 点 side by side
-U+3368 | ㍨ | letter | 2 | normal | no | 7 | the figure 16 and 点 side by side
-U+3369 | ㍩ | letter | 1 | normal | no | 7 | the figure 17 and 点 side by side
-U+336A | ㍪ | letter | 3 | normal | no | 7 | the figure 18 and 点 side by side
-U+336B | ㍫ | letter | 2 | normal | no | 7 | the figure 19 and 点 side by side
-U+336C | ㍬ | letter | 2 | normal | no | 7 | the figure 20 and 点 side by side
-U+336D | ㍭ | letter | 1 | normal | no | 7 | the figure 21 and 点 side by side
-U+336E | ㍮ | letter | 1 | normal | no | 7 | the figure 22 and 点 side by side
-U+336F | ㍯ | letter | 1 | normal | no | 7 | the figure 23 and 点 side by side
-U+3370 | ㍰ | letter | 2 | normal | no | 7 | the figure 24 and 点 side by side
+U+32FF | ㋿ | letter | 2 | normal | yes/no | 2/4 | 令 and 和 side by side, narrow
+U+3358 | ㍘ | letter | 2 | normal | yes/no | 6 | the figure 0 and 点 side by side
+U+3359 | ㍙ | letter | 1 | normal | yes/no | 6 | the figure 1 and 点 side by side
+U+335A | ㍚ | letter | 1 | normal | yes/no | 6 | the figure 2 and 点 side by side
+U+335B | ㍛ | letter | 1 | normal | yes/no | 6 | the figure 3 and 点 side by side
+U+335C | ㍜ | letter | 2 | normal | yes/no | 6 | the figure 4 and 点 side by side
+U+335D | ㍝ | letter | 1 | normal | yes/no | 6 | the figure 5 and 点 side by side
+U+335E | ㍞ | letter | 2 | normal | yes/no | 6 | the figure 6 and 点 side by side
+U+335F | ㍟ | letter | 1 | normal | yes/no | 6 | the figure 7 and 点 side by side
+U+3360 | ㍠ | letter | 3 | normal | yes/no | 6 | the figure 8 and 点 side by side
+U+3361 | ㍡ | letter | 2 | normal | yes/no | 6 | the figure 9 and 点 side by side
+U+3362 | ㍢ | letter | 2 | normal | yes/no | 7 | the figure 10 and 点 side by side
+U+3363 | ㍣ | letter | 1 | normal | yes/no | 7 | the figure 11 and 点 side by side
+U+3364 | ㍤ | letter | 1 | normal | yes/no | 7 | the figure 12 and 点 side by side
+U+3365 | ㍥ | letter | 1 | normal | yes/no | 7 | the figure 13 and 点 side by side
+U+3366 | ㍦ | letter | 2 | normal | yes/no | 7 | the figure 14 and 点 side by side
+U+3367 | ㍧ | letter | 1 | normal | yes/no | 7 | the figure 15 and 点 side by side
+U+3368 | ㍨ | letter | 2 | normal | yes/no | 7 | the figure 16 and 点 side by side
+U+3369 | ㍩ | letter | 1 | normal | yes/no | 7 | the figure 17 and 点 side by side
+U+336A | ㍪ | letter | 3 | normal | yes/no | 7 | the figure 18 and 点 side by side
+U+336B | ㍫ | letter | 2 | normal | yes/no | 7 | the figure 19 and 点 side by side
+U+336C | ㍬ | letter | 2 | normal | yes/no | 7 | the figure 20 and 点 side by side
+U+336D | ㍭ | letter | 1 | normal | yes/no | 7 | the figure 21 and 点 side by side
+U+336E | ㍮ | letter | 1 | normal | yes/no | 7 | the figure 22 and 点 side by side
+U+336F | ㍯ | letter | 1 | normal | yes/no | 7 | the figure 23 and 点 side by side
+U+3370 | ㍰ | letter | 2 | normal | yes/no | 7 | the figure 24 and 点 side by side
 U+3371 | ㍱ | letter | 2 | normal | no | 3 | the letters hPa side by side
 U+3372 | ㍲ | letter | 2 | normal | no | 2 | the letters da side by side
 U+3373 | ㍳ | letter | 1 | normal | no | 2 | the letters AU side by side
@@ -575,14 +576,14 @@ U+3374 | ㍴ | letter | 2 | normal | no | 3 | the letters bar side by side
 U+3375 | ㍵ | letter | 1 | normal | no | 2 | the letters oV side by side
 U+3376 | ㍶ | letter | 1 | normal | yes | 2 | the letters pc side by side
 U+3377 | ㍷ | letter | 1 | normal | no | 2 | the letters dm side by side
-U+3378 | ㍸ | letter | 1 | normal | no | 3 | the letters dm side by side and a small raised 2
-U+3379 | ㍹ | letter | 1 | normal | no | 3 | the letters dm side by side and a small raised 3
+U+3378 | ㍸ | letter | 1 | normal | no | 2/3 | the letters dm side by side and a small raised 2
+U+3379 | ㍹ | letter | 1 | normal | no | 2/3 | the letters dm side by side and a small raised 3
 U+337A | ㍺ | letter | 0 | normal | no | 2 | the letters IU side by side
-U+337B | ㍻ | letter | 0 | normal | yes/no | 5 | 平 and 成 side by side, narrow
-U+337C | ㍼ | letter | 4 | normal | yes/no | 4 | 昭 and 和 side by side, narrow
+U+337B | ㍻ | letter | 0/1 | normal | yes/no | 4/5 | 平 and 成 side by side, narrow
+U+337C | ㍼ | letter | 4 | normal | yes/no | 4/5 | 昭 and 和 side by side, narrow
 U+337D | ㍽ | letter | 0 | normal | yes/no | 2 | 大 and 正 side by side, narrow
-U+337E | ㍾ | letter | 5 | normal | yes | 7 | 明 and 治 side by side, narrow
-U+337F | ㍿ | letter | 2 | normal | yes | 7 | 株式会社, two above two
+U+337E | ㍾ | letter | 5 | normal | yes/no | 7 | 明 and 治 side by side, narrow
+U+337F | ㍿ | letter | 2/7 | normal | yes | 4/7 | 株式会社, two above two
 U+3380 | ㎀ | letter | 2 | normal | yes | 2 | the letters pA side by side
 U+3381 | ㎁ | letter | 1 | normal | no | 2 | the letters nA side by side
 U+3382 | ㎂ | letter | 1 | normal | yes | 2 | the letters μA side by side
@@ -596,18 +597,18 @@ U+3389 | ㎉ | letter | 1 | normal | no | 4 | the letters kcal side by side
 U+338A | ㎊ | letter | 1 | normal | yes | 2 | the letters pF side by side
 U+338B | ㎋ | letter | 0 | normal | no | 2 | the letters nF side by side
 U+338C | ㎌ | letter | 0 | normal | yes | 2 | the letters μF side by side
-U+338D | ㎍ | letter | 2 | normal | yes | 2 | the letters μg side by side
-U+338E | ㎎ | letter | 2 | normal | yes | 2 | the letters mg side by side
-U+338F | ㎏ | letter | 2 | normal | yes | 2 | the letters kg side by side
+U+338D | ㎍ | letter | 1/2 | normal | yes | 2 | the letters μg side by side
+U+338E | ㎎ | letter | 1/2 | normal | yes | 2 | the letters mg side by side
+U+338F | ㎏ | letter | 1/2 | normal | yes | 2 | the letters kg side by side
 U+3390 | ㎐ | letter | 0 | normal | no | 2 | the letters Hz side by side
 U+3391 | ㎑ | letter | 0 | normal | no | 3 | the letters kHz side by side
 U+3392 | ㎒ | letter | 0 | normal | no | 3 | the letters MHz side by side
 U+3393 | ㎓ | letter | 0 | normal | no | 3 | the letters GHz side by side
 U+3394 | ㎔ | letter | 0 | normal | no | 3 | the letters THz side by side
-U+3395 | ㎕ | letter | 1 | normal | yes | 2 | the letters μl side by side
-U+3396 | ㎖ | letter | 1 | normal | no | 2 | the letters ml side by side
-U+3397 | ㎗ | letter | 2 | normal | no | 2 | the letters dl side by side
-U+3398 | ㎘ | letter | 1 | normal | no | 2 | the letters kl side by side
+U+3395 | ㎕ | letter | 1 | normal | yes | 2 | the letters μℓ side by side
+U+3396 | ㎖ | letter | 1 | normal | no | 1/2 | the letters mℓ side by side
+U+3397 | ㎗ | letter | 2 | normal | no | 2 | the letters dℓ side by side
+U+3398 | ㎘ | letter | 1 | normal | no | 2 | the letters kℓ side by side
 U+3399 | ㎙ | letter | 0 | normal | no | 2 | the letters fm side by side
 U+339A | ㎚ | letter | 0 | normal | no | 2 | the letters nm side by side
 U+339B | ㎛ | letter | 0 | normal | yes | 2 | the letters μm side by side
@@ -618,19 +619,19 @@ U+339F | ㎟ | letter | 0 | normal | no | 3 | the letters mm side by side and a 
 U+33A0 | ㎠ | letter | 0 | normal | no | 3 | the letters cm side by side and a small raised 2
 U+33A1 | ㎡ | letter | 0 | normal | no | 2 | the letters m side by side and a small raised 2
 U+33A2 | ㎢ | letter | 0 | normal | no | 3 | the letters km side by side and a small raised 2
-U+33A3 | ㎣ | letter | 0 | normal | no | 3 | the letters mm side by side and a small raised 3
+U+33A3 | ㎣ | letter | 0 | normal | no | 2/3 | the letters mm side by side and a small raised 3
 U+33A4 | ㎤ | letter | 0 | normal | no | 3 | the letters cm side by side and a small raised 3
 U+33A5 | ㎥ | letter | 0 | normal | no | 2 | the letters m side by side and a small raised 3
 U+33A6 | ㎦ | letter | 0 | normal | no | 3 | the letters km side by side and a small raised 3
-U+33A7 | ㎧ | letter | 0 | normal | yes | 3 | the letters m∕s side by side
-U+33A8 | ㎨ | letter | 0 | normal | yes | 4 | the letters m∕s side by side and a small raised 2
+U+33A7 | ㎧ | letter | 0 | normal | yes/no | 3 | the letters m∕s side by side
+U+33A8 | ㎨ | letter | 0 | normal | yes/no | 4 | the letters m∕s side by side and a small raised 2
 U+33A9 | ㎩ | letter | 2 | normal | no | 2 | the letters Pa side by side
 U+33AA | ㎪ | letter | 2 | normal | no | 3 | the letters kPa side by side
 U+33AB | ㎫ | letter | 2 | normal | no | 3 | the letters MPa side by side
 U+33AC | ㎬ | letter | 2 | normal | no | 3 | the letters GPa side by side
 U+33AD | ㎭ | letter | 2 | normal | no | 3 | the letters rad side by side
-U+33AE | ㎮ | letter | 2 | normal | yes | 5 | the letters rad∕s side by side
-U+33AF | ㎯ | letter | 2 | normal | yes | 6 | the letters rad∕s side by side and a small raised 2
+U+33AE | ㎮ | letter | 2 | normal | yes/no | 5 | the letters rad∕s side by side
+U+33AF | ㎯ | letter | 2 | normal | yes/no | 6 | the letters rad∕s side by side and a small raised 2
 U+33B0 | ㎰ | letter | 1 | normal | yes | 2 | the letters ps side by side
 U+33B1 | ㎱ | letter | 0 | normal | no | 2 | the letters ns side by side
 U+33B2 | ㎲ | letter | 0 | normal | yes | 2 | the letters μs side by side
@@ -653,19 +654,19 @@ U+33C2 | ㏂ | letter | 1 | normal | no | 4 | the letters a.m. side by side
 U+33C3 | ㏃ | letter | 3 | normal | yes | 2 | the letters Bq side by side
 U+33C4 | ㏄ | letter | 0 | normal | no | 2 | the letters cc side by side
 U+33C5 | ㏅ | letter | 1 | normal | no | 2 | the letters cd side by side
-U+33C6 | ㏆ | letter | 2 | normal | yes | 4 | the letters C∕kg side by side
-U+33C7 | ㏇ | letter | 1 | normal | no | 3 | the letters Co. side by side
+U+33C6 | ㏆ | letter | 1/2 | normal | yes | 4 | the letters C∕kg side by side
+U+33C7 | ㏇ | letter | 1 | normal | no | 2/3 | the letters Co. side by side
 U+33C8 | ㏈ | letter | 3 | normal | no | 2 | the letters dB side by side
 U+33C9 | ㏉ | letter | 0 | normal | yes | 2 | the letters Gy side by side
 U+33CA | ㏊ | letter | 1 | normal | no | 2 | the letters ha side by side
 U+33CB | ㏋ | letter | 1 | normal | no | 1 | the letters HP side by side
 U+33CC | ㏌ | letter | 0 | normal | no | 3 | the letters in side by side
-U+33CD | ㏍ | letter | 0 | normal | no | 2 | the letters KK side by side
+U+33CD | ㏍ | letter | 0 | normal | no | 2/4 | the letters KK side by side
 U+33CE | ㏎ | letter | 0 | normal | no | 2 | the letters KM side by side
 U+33CF | ㏏ | letter | 0 | normal | no | 2 | the letters kt side by side
 U+33D0 | ㏐ | letter | 0 | normal | no | 2 | the letters lm side by side
 U+33D1 | ㏑ | letter | 0 | normal | no | 2 | the letters ln side by side
-U+33D2 | ㏒ | letter | 3 | normal | yes | 3 | the letters log side by side
+U+33D2 | ㏒ | letter | 2/3 | normal | yes | 3 | the letters log side by side
 U+33D3 | ㏓ | letter | 0 | normal | no | 2 | the letters lx side by side
 U+33D4 | ㏔ | letter | 1 | normal | no | 2 | the letters mb side by side
 U+33D5 | ㏕ | letter | 0 | normal | no | 4 | the letters mil side by side
@@ -677,39 +678,39 @@ U+33DA | ㏚ | letter | 2 | normal | no | 2 | the letters PR side by side
 U+33DB | ㏛ | letter | 0 | normal | no | 2 | the letters sr side by side
 U+33DC | ㏜ | letter | 0 | normal | no | 2 | the letters Sv side by side
 U+33DD | ㏝ | letter | 1 | normal | no | 2 | the letters Wb side by side
-U+33DE | ㏞ | letter | 0 | normal | yes | 3 | the letters V∕m side by side
-U+33DF | ㏟ | letter | 1 | normal | yes | 3 | the letters A∕m side by side
-U+33E0 | ㏠ | letter | 2 | normal | no | 2 | the figure 1 and 日 side by side
-U+33E1 | ㏡ | letter | 2 | normal | no | 2 | the figure 2 and 日 side by side
-U+33E2 | ㏢ | letter | 2 | normal | no | 2 | the figure 3 and 日 side by side
-U+33E3 | ㏣ | letter | 3 | normal | no | 2 | the figure 4 and 日 side by side
-U+33E4 | ㏤ | letter | 2 | normal | no | 2 | the figure 5 and 日 side by side
-U+33E5 | ㏥ | letter | 3 | normal | no | 2 | the figure 6 and 日 side by side
-U+33E6 | ㏦ | letter | 2 | normal | no | 2 | the figure 7 and 日 side by side
-U+33E7 | ㏧ | letter | 4 | normal | no | 2 | the figure 8 and 日 side by side
-U+33E8 | ㏨ | letter | 3 | normal | no | 2 | the figure 9 and 日 side by side
-U+33E9 | ㏩ | letter | 3 | normal | no | 3 | the figure 10 and 日 side by side
-U+33EA | ㏪ | letter | 2 | normal | no | 3 | the figure 11 and 日 side by side
-U+33EB | ㏫ | letter | 2 | normal | no | 3 | the figure 12 and 日 side by side
-U+33EC | ㏬ | letter | 2 | normal | no | 3 | the figure 13 and 日 side by side
-U+33ED | ㏭ | letter | 3 | normal | no | 3 | the figure 14 and 日 side by side
-U+33EE | ㏮ | letter | 2 | normal | no | 3 | the figure 15 and 日 side by side
-U+33EF | ㏯ | letter | 3 | normal | no | 3 | the figure 16 and 日 side by side
-U+33F0 | ㏰ | letter | 2 | normal | no | 3 | the figure 17 and 日 side by side
-U+33F1 | ㏱ | letter | 4 | normal | no | 3 | the figure 18 and 日 side by side
-U+33F2 | ㏲ | letter | 3 | normal | no | 3 | the figure 19 and 日 side by side
-U+33F3 | ㏳ | letter | 3 | normal | no | 3 | the figure 20 and 日 side by side
-U+33F4 | ㏴ | letter | 2 | normal | no | 3 | the figure 21 and 日 side by side
-U+33F5 | ㏵ | letter | 2 | normal | no | 3 | the figure 22 and 日 side by side
-U+33F6 | ㏶ | letter | 2 | normal | no | 3 | the figure 23 and 日 side by side
-U+33F7 | ㏷ | letter | 3 | normal | no | 3 | the figure 24 and 日 side by side
-U+33F8 | ㏸ | letter | 2 | normal | no | 3 | the figure 25 and 日 side by side
-U+33F9 | ㏹ | letter | 3 | normal | no | 3 | the figure 26 and 日 side by side
-U+33FA | ㏺ | letter | 2 | normal | no | 3 | the figure 27 and 日 side by side
-U+33FB | ㏻ | letter | 4 | normal | no | 3 | the figure 28 and 日 side by side
-U+33FC | ㏼ | letter | 3 | normal | no | 3 | the figure 29 and 日 side by side
-U+33FD | ㏽ | letter | 3 | normal | no | 3 | the figure 30 and 日 side by side
-U+33FE | ㏾ | letter | 2 | normal | no | 3 | the figure 31 and 日 side by side
+U+33DE | ㏞ | letter | 0 | normal | yes/no | 3 | the letters V∕m side by side
+U+33DF | ㏟ | letter | 1 | normal | yes/no | 3 | the letters A∕m side by side
+U+33E0 | ㏠ | letter | 2 | normal | yes/no | 2 | the figure 1 and 日 side by side
+U+33E1 | ㏡ | letter | 2 | normal | yes/no | 2 | the figure 2 and 日 side by side
+U+33E2 | ㏢ | letter | 2 | normal | yes/no | 2 | the figure 3 and 日 side by side
+U+33E3 | ㏣ | letter | 3 | normal | yes/no | 2 | the figure 4 and 日 side by side
+U+33E4 | ㏤ | letter | 2 | normal | yes/no | 2 | the figure 5 and 日 side by side
+U+33E5 | ㏥ | letter | 3 | normal | yes/no | 2 | the figure 6 and 日 side by side
+U+33E6 | ㏦ | letter | 2 | normal | yes/no | 2 | the figure 7 and 日 side by side
+U+33E7 | ㏧ | letter | 4 | normal | yes/no | 2 | the figure 8 and 日 side by side
+U+33E8 | ㏨ | letter | 3 | normal | yes/no | 2 | the figure 9 and 日 side by side
+U+33E9 | ㏩ | letter | 3 | normal | yes/no | 3 | the figure 10 and 日 side by side
+U+33EA | ㏪ | letter | 2 | normal | yes/no | 3 | the figure 11 and 日 side by side
+U+33EB | ㏫ | letter | 2 | normal | yes/no | 3 | the figure 12 and 日 side by side
+U+33EC | ㏬ | letter | 2 | normal | yes/no | 3 | the figure 13 and 日 side by side
+U+33ED | ㏭ | letter | 3 | normal | yes/no | 3 | the figure 14 and 日 side by side
+U+33EE | ㏮ | letter | 2 | normal | yes/no | 3 | the figure 15 and 日 side by side
+U+33EF | ㏯ | letter | 3 | normal | yes/no | 3 | the figure 16 and 日 side by side
+U+33F0 | ㏰ | letter | 2 | normal | yes/no | 3 | the figure 17 and 日 side by side
+U+33F1 | ㏱ | letter | 4 | normal | yes/no | 3 | the figure 18 and 日 side by side
+U+33F2 | ㏲ | letter | 3 | normal | yes/no | 3 | the figure 19 and 日 side by side
+U+33F3 | ㏳ | letter | 3 | normal | yes/no | 3 | the figure 20 and 日 side by side
+U+33F4 | ㏴ | letter | 2 | normal | yes/no | 3 | the figure 21 and 日 side by side
+U+33F5 | ㏵ | letter | 2 | normal | yes/no | 3 | the figure 22 and 日 side by side
+U+33F6 | ㏶ | letter | 2 | normal | yes/no | 3 | the figure 23 and 日 side by side
+U+33F7 | ㏷ | letter | 3 | normal | yes/no | 3 | the figure 24 and 日 side by side
+U+33F8 | ㏸ | letter | 2 | normal | yes/no | 3 | the figure 25 and 日 side by side
+U+33F9 | ㏹ | letter | 3 | normal | yes/no | 3 | the figure 26 and 日 side by side
+U+33FA | ㏺ | letter | 2 | normal | yes/no | 3 | the figure 27 and 日 side by side
+U+33FB | ㏻ | letter | 4 | normal | yes/no | 3 | the figure 28 and 日 side by side
+U+33FC | ㏼ | letter | 3 | normal | yes/no | 3 | the figure 29 and 日 side by side
+U+33FD | ㏽ | letter | 3 | normal | yes/no | 3 | the figure 30 and 日 side by side
+U+33FE | ㏾ | letter | 2 | normal | yes/no | 3 | the figure 31 and 日 side by side
 U+33FF | ㏿ | letter | 3 | normal | yes | 3 | the letters gal side by side
 U+F900 | 豈 | letter | 2 | normal | yes/no | 3 | 豈 as a compatibility character: 山 above 豆
 U+F901 | 更 | letter | 4 | normal | yes/no | 1 | 更 as a compatibility character: 丆 and (日 above 乀) laid over each other
@@ -740,7 +741,7 @@ U+F919 | 酪 | letter | 9 | normal | yes/no | 1 | 酪 as a compatibility charact
 U+F91A | 駱 | letter | 6 | normal | yes/no | 4 | 駱 as a compatibility character: 馬 on the left, 各 on the right
 U+F91B | 亂 | letter | 0 | normal | yes/no | 5 | 亂 as a compatibility character: (爫, 龴 and ((厶 above 又) under the frame of 冂) from top to bottom) on the left, 乚 on the right
 U+F91C | 卵 | letter | 0 | normal | yes/no | 4 | 卵 as a compatibility character: (丶 inside 𠂎) on the left, 卪 on the right
-U+F91D | 欄 | letter | 6 | normal | yes/no | 4 | 欄 as a compatibility character: 木 on the left, 闌 on the right
+U+F91D | 欄 | letter | 6/12 | normal | yes/no | 1/4/6 | 欄 as a compatibility character: 木 on the left, 闌 on the right
 U+F91E | 爛 | letter | 6 | normal | yes/no | 6 | 爛 as a compatibility character: 火 on the left, 闌 on the right
 U+F91F | 蘭 | letter | 6 | normal | yes/no | 6 | 蘭 as a compatibility character: 艹 above 闌
 U+F920 | 鸞 | letter | 4 | normal | yes/no | 13 | 鸞 as a compatibility character: 䜌 above 鳥
@@ -751,8 +752,8 @@ U+F924 | 襤 | letter | 6 | normal | yes/no | 4 | 襤 as a compatibility charact
 U+F925 | 拉 | letter | 0 | normal | yes/no | 4 | 拉 as a compatibility character: 扌 on the left, 立 on the right
 U+F926 | 臘 | letter | 3 | normal | yes/no | 10 | 臘 as a compatibility character: 月 on the left, 巤 on the right
 U+F927 | 蠟 | letter | 3 | normal | yes/no | 12 | 蠟 as a compatibility character: 虫 on the left, 巤 on the right
-U+F928 | 廊 | letter | 2 | normal | yes/no | 3 | 廊 as a compatibility character: 广 over the top and left of 郎
-U+F929 | 朗 | letter | 4 | normal | yes/no | 1 | 朗 as a compatibility character: (丶 above ((一 inside 巳) over the top and left of 丶)) on the left, 月 on the right
+U+F928 | 廊 | letter | 2/3 | normal | yes/no | 2/3 | 廊 as a compatibility character: 广 over the top and left of 郎
+U+F929 | 朗 | letter | 4/5 | normal | yes/no | 1/2 | 朗 as a compatibility character: (丶 above ((一 inside 巳) over the top and left of 丶)) on the left, 月 on the right
 U+F92A | 浪 | letter | 2 | normal | yes/no | 4 | 浪 as a compatibility character: 氵 on the left, 良 on the right
 U+F92B | 狼 | letter | 2 | normal | yes/no | 2 | 狼 as a compatibility character: 犭 on the left, 良 on the right
 U+F92C | 郎 | letter | 2 | normal | yes/no | 2 | 郎 as a compatibility character: (丶 above ((一 inside 巳) over the top and left of 丶)) on the left, 阝 on the right
@@ -765,7 +766,7 @@ U+F932 | 爐 | letter | 7 | normal | yes/no | 5 | 爐 as a compatibility charact
 U+F933 | 盧 | letter | 8 | normal | yes/no | 3 | 盧 as a compatibility character: 虍 over the top and left of (田 above 皿)
 U+F934 | 老 | letter | 1 | normal | yes/no | 1 | 老 as a compatibility character: 耂 above 匕
 U+F935 | 蘆 | letter | 7 | normal | yes/no | 4 | 蘆 as a compatibility character: 艹 above 盧
-U+F936 | 虜 | letter | 4 | normal | yes/no | 2 | 虜 as a compatibility character: 虍 over the top and left of 男
+U+F936 | 虜 | letter | 4/5 | normal | yes/no | 1/2 | 虜 as a compatibility character: 虍 over the top and left of 男
 U+F937 | 路 | letter | 5 | normal | yes/no | 1 | 路 as a compatibility character: (口 above 止) on the left, 各 on the right
 U+F938 | 露 | letter | 4 | normal | yes/no | 6 | 露 as a compatibility character: 雨 above 路
 U+F939 | 魯 | letter | 7 | normal | yes/no | 5 | 魯 as a compatibility character: 魚 above 日
@@ -823,7 +824,7 @@ U+F96C | 塞 | letter | 2 | normal | yes/no | 3 | 塞 as a compatibility charact
 U+F96D | 省 | letter | 3 | normal | yes/no | 4 | 省 as a compatibility character: 小 above 自
 U+F96E | 葉 | letter | 1 | normal | yes/no | 2 | 葉 as a compatibility character: 艹 above 枼
 U+F96F | 說 | letter | 2 | normal | yes/no | 5 | 說 as a compatibility character: 言 on the left, 兑 on the right
-U+F970 | 殺 | letter | 1 | normal | yes/no | 5 | 殺 as a compatibility character: 杀 on the left, 殳 on the right
+U+F970 | 殺 | letter | 0/1 | normal | yes/no | 4/5 | 殺 as a compatibility character: 杀 on the left, 殳 on the right
 U+F971 | 辰 | letter | 0 | normal | yes/no | 2 | 辰 as a compatibility character: 厂 over the top and left of (二 above (卜 under the left and foot of 丿))
 U+F972 | 沈 | letter | 0 | normal | yes/no | 4 | 沈 as a compatibility character: 氵 on the left, 冘 on the right
 U+F973 | 拾 | letter | 1 | normal | yes/no | 4 | 拾 as a compatibility character: 扌 on the left, 合 on the right
@@ -919,7 +920,7 @@ U+F9CC | 琉 | letter | 0 | normal | yes/no | 5 | 琉 as a compatibility charact
 U+F9CD | 留 | letter | 5 | normal | yes/no | 2 | 留 as a compatibility character: (((丿 above 𠄌) on the left, 乀 on the right) on the left, 刀 on the right) above 田
 U+F9CE | 硫 | letter | 1 | normal | yes/no | 4 | 硫 as a compatibility character: 石 on the left, 㐬 on the right
 U+F9CF | 紐 | letter | 2 | normal | yes/no | 4 | 紐 as a compatibility character: 糸 on the left, 丑 on the right
-U+F9D0 | 類 | letter | 3 | normal | yes/no | 7 | 類 as a compatibility character: (米 above 犬) on the left, 頁 on the right
+U+F9D0 | 類 | letter | 3 | normal | yes/no | 7/8 | 類 as a compatibility character: (米 above 犬) on the left, 頁 on the right
 U+F9D1 | 六 | letter | 0 | normal | yes/no | 3 | 六 as a compatibility character: 亠 above 八
 U+F9D2 | 戮 | letter | 0 | normal | yes/no | 10 | 戮 as a compatibility character: 翏 on the left, 戈 on the right
 U+F9D3 | 陸 | letter | 0 | normal | yes/no | 2 | 陸 as a compatibility character: 阝 on the left, 坴 on the right
@@ -931,7 +932,7 @@ U+F9D8 | 律 | letter | 2 | normal | yes/no | 3 | 律 as a compatibility charact
 U+F9D9 | 慄 | letter | 4 | normal | yes/no | 4 | 慄 as a compatibility character: 忄 on the left, 栗 on the right
 U+F9DA | 栗 | letter | 4 | normal | yes/no | 1 | 栗 as a compatibility character: 覀 above 木
 U+F9DB | 率 | letter | 0 | normal | yes/no | 6 | 率 as a compatibility character: 亠, (冫, 幺 and (丿 above 丶) side by side) and 十 from top to bottom
-U+F9DC | 隆 | letter | 2 | normal | yes/no | 3 | 隆 as a compatibility character: 阝 on the left, 㚅 on the right
+U+F9DC | 隆 | letter | 2 | normal | yes/no | 1/2/3 | 隆 as a compatibility character: 阝 on the left, 㚅 on the right
 U+F9DD | 利 | letter | 0 | normal | yes/no | 3 | 利 as a compatibility character: 禾 on the left, 刂 on the right
 U+F9DE | 吏 | letter | 2 | normal | yes/no | 1 | 吏 as a compatibility character: (丿 and 一 laid over each other) and (口 above 乀) laid over each other
 U+F9DF | 履 | letter | 4 | normal | yes/no | 3 | 履 as a compatibility character: 尸 over the top and left of 復
@@ -982,101 +983,101 @@ U+FA0B | 廓 | letter | 1 | normal | yes/no | 5 | 廓 as a compatibility charact
 U+FA0C | 兀 | letter | 0 | normal | yes/no | 1 | 兀 as a compatibility character: 一 above 儿
 U+FA0D | 嗀 | letter | 2 | normal | yes/no | 6 | 嗀 as a compatibility character: ((土 above (一 under the frame of 冂)) above 口) on the left, 殳 on the right
 U+FA0E | 﨎 | letter | 4 | normal | yes/no | 3 | a compatibility character: (文 on the left, 隹 on the right) above 又
-U+FA0F | 﨏 | letter | 1 | normal | yes/no | 3 | a compatibility character: 土 on the left, 谷 on the right
-U+FA10 | 塚 | letter | 1 | normal | yes/no | 3 | 塚 as a compatibility character: 土 on the left, 冢 on the right
-U+FA11 | 﨑 | letter | 1 | normal | yes/no | 6 | a compatibility character: 山 on the left, 竒 on the right
+U+FA0F | 﨏 | letter | 1/2 | normal | yes/no | 3/4 | a compatibility character: 土 on the left, 谷 on the right
+U+FA10 | 塚 | letter | 1/2 | normal | yes/no | 2/3 | 塚 as a compatibility character: 土 on the left, 冢 on the right
+U+FA11 | 﨑 | letter | 1/2 | normal | yes/no | 2/6 | a compatibility character: 山 on the left, 竒 on the right
 U+FA12 | 晴 | letter | 4 | normal | yes/no | 3 | 晴 as a compatibility character: 日 on the left, 青 on the right
-U+FA13 | 﨓 | letter | 0 | normal | yes/no | 5 | a compatibility character: 木 on the left, 苻 on the right
-U+FA14 | 﨔 | letter | 0 | normal | yes/no | 3 | a compatibility character: 木 on the left, 挙 on the right
-U+FA15 | 凞 | letter | 3 | normal | yes/no | 8 | 凞 as a compatibility character: 冫 on the left, 熈 on the right
-U+FA16 | 猪 | letter | 3 | normal | yes/no | 1 | 猪 as a compatibility character: 犭 on the left, 者 on the right
-U+FA17 | 益 | letter | 3 | normal | no | 4 | 益 as a compatibility character: 䒑, 八 and 皿 from top to bottom
+U+FA13 | 﨓 | letter | 0 | normal | yes/no | 4/5 | a compatibility character: 木 on the left, 苻 on the right
+U+FA14 | 﨔 | letter | 0/1/3 | normal | yes/no | 1/3 | a compatibility character: 木 on the left, 挙 on the right
+U+FA15 | 凞 | letter | 3/4 | normal | yes/no | 8 | 凞 as a compatibility character: 冫 on the left, 熈 on the right
+U+FA16 | 猪 | letter | 3/4 | normal | yes/no | 1/2/3 | 猪 as a compatibility character: 犭 on the left, 者 on the right
+U+FA17 | 益 | letter | 3 | normal | yes/no | 3/4 | 益 as a compatibility character: 䒑, 八 and 皿 from top to bottom
 U+FA18 | 礼 | letter | 0 | normal | yes/no | 5 | 礼 as a compatibility character: 礻 on the left, 乚 on the right
 U+FA19 | 神 | letter | 4 | normal | yes/no | 5 | 神 as a compatibility character: 礻 on the left, 申 on the right
 U+FA1A | 祥 | letter | 0 | normal | yes/no | 5 | 祥 as a compatibility character: 礻 on the left, 羊 on the right
 U+FA1B | 福 | letter | 5 | normal | yes/no | 7 | 福 as a compatibility character: 礻 on the left, 畐 on the right
 U+FA1C | 靖 | letter | 2 | normal | yes/no | 5 | 靖 as a compatibility character: 立 on the left, 青 on the right
 U+FA1D | 精 | letter | 2 | normal | yes/no | 5 | 精 as a compatibility character: 米 on the left, 青 on the right
-U+FA1E | 羽 | letter | 0 | normal | yes/no | 5 | 羽 as a compatibility character: 习 on the left, 习 on the right
-U+FA1F | 﨟 | letter | 4 | normal | yes/no | 3 | a compatibility character: 艹 above (月 on the left, 曷 on the right)
-U+FA20 | 蘒 | letter | 7 | normal | yes/no | 2 | 蘒 as a compatibility character: 艹 above 穐
-U+FA21 | 﨡 | letter | 2 | normal | no | 1 | a compatibility character: 虫 on the left, 生 on the right
-U+FA22 | 諸 | letter | 4 | normal | yes/no | 5 | 諸 as a compatibility character: 言 on the left, 者 on the right
-U+FA23 | 﨣 | letter | 0 | normal | yes | 4 | a compatibility character: 走 under the left and foot of 斗
-U+FA24 | 﨤 | letter | 2 | normal | yes/no | 4 | a compatibility character: 辶 under the left and foot of 及
+U+FA1E | 羽 | letter | 0 | normal | yes/no | 2/5/6 | 羽 as a compatibility character: 习 on the left, 习 on the right
+U+FA1F | 﨟 | letter | 4/5 | normal | yes/no | 2/3 | a compatibility character: 艹 above (月 on the left, 曷 on the right)
+U+FA20 | 蘒 | letter | 7/8 | normal | yes/no | 2/3/4 | 蘒 as a compatibility character: 艹 above 穐
+U+FA21 | 﨡 | letter | 2/3 | normal | yes/no | 1/2 | a compatibility character: 虫 on the left, 生 on the right
+U+FA22 | 諸 | letter | 4/5 | normal | yes/no | 5/6/7 | 諸 as a compatibility character: 言 on the left, 者 on the right
+U+FA23 | 﨣 | letter | 0 | normal | yes/no | 3/4 | a compatibility character: 走 under the left and foot of 斗
+U+FA24 | 﨤 | letter | 1/2 | normal | yes/no | 2/4 | a compatibility character: 辶 under the left and foot of 及
 U+FA25 | 逸 | letter | 3 | normal | yes/no | 4 | 逸 as a compatibility character: 辶 under the left and foot of 兔
-U+FA26 | 都 | letter | 3 | normal | yes/no | 2 | 都 as a compatibility character: 者 on the left, 阝 on the right
-U+FA27 | 﨧 | letter | 1 | normal | yes/no | 3 | a compatibility character: 金 on the left, 孝 on the right
+U+FA26 | 都 | letter | 3 | normal | yes/no | 1/2/3 | 都 as a compatibility character: 者 on the left, 阝 on the right
+U+FA27 | 﨧 | letter | 1 | normal | yes/no | 3/4 | a compatibility character: 金 on the left, 孝 on the right
 U+FA28 | 﨨 | letter | 1 | normal | yes/no | 4 | a compatibility character: 金 on the left, 幸 on the right
-U+FA29 | 﨩 | letter | 2 | normal | yes/no | 2 | a compatibility character: 阝 on the left, 島 on the right
-U+FA2A | 飯 | letter | 3 | normal | yes/no | 2 | 飯 as a compatibility character: 飠 on the left, 反 on the right
-U+FA2B | 飼 | letter | 3 | normal | yes/no | 5 | 飼 as a compatibility character: 飠 on the left, 司 on the right
-U+FA2C | 館 | letter | 4 | normal | yes/no | 2 | 館 as a compatibility character: 飠 on the left, 官 on the right
-U+FA2D | 鶴 | letter | 5 | normal | yes/no | 5 | 鶴 as a compatibility character: 隺 on the left, 鳥 on the right
-U+FA2E | 郞 | letter | 2 | normal | yes/no | 2 | 郞 as a compatibility character: 良 on the left, 阝 on the right
-U+FA2F | 隷 | letter | 2 | normal | yes/no | 9 | 隷 as a compatibility character: (士 above 示) on the left, 隶 on the right
-U+FA30 | 侮 | letter | 2 | normal | yes/no | 4 | 侮 as a compatibility character: 亻 on the left, 每 on the right
-U+FA31 | 僧 | letter | 4 | normal | yes/no | 5 | 僧 as a compatibility character: 亻 on the left, 曾 on the right
-U+FA32 | 免 | letter | 3 | normal | yes/no | 1 | 免 as a compatibility character: ⺈ above ((丿 over the top and left of 乚) and 口 laid over each other)
-U+FA33 | 勉 | letter | 3 | normal | yes/no | 1 | 勉 as a compatibility character: 免 under the left and foot of 力
-U+FA34 | 勤 | letter | 3 | normal | yes/no | 1 | 勤 as a compatibility character: 堇 on the left, 力 on the right
-U+FA35 | 卑 | letter | 4 | normal | yes/no | 1 | 卑 as a compatibility character: 丿 above (田 above (十 under the right and foot of 丨))
-U+FA36 | 喝 | letter | 3 | normal | yes/no | 1 | 喝 as a compatibility character: 口 on the left, 曷 on the right
+U+FA29 | 﨩 | letter | 2/3 | normal | yes/no | 2 | a compatibility character: 阝 on the left, 島 on the right
+U+FA2A | 飯 | letter | 3/4 | normal | yes/no | 2 | 飯 as a compatibility character: 飠 on the left, 反 on the right
+U+FA2B | 飼 | letter | 3/4 | normal | yes/no | 4/5 | 飼 as a compatibility character: 飠 on the left, 司 on the right
+U+FA2C | 館 | letter | 4/5/6 | normal | yes/no | 1/2 | 館 as a compatibility character: 飠 on the left, 官 on the right
+U+FA2D | 鶴 | letter | 5 | normal | yes/no | 4/5/6 | 鶴 as a compatibility character: 隺 on the left, 鳥 on the right
+U+FA2E | 郞 | letter | 2/3 | normal | yes/no | 2 | 郞 as a compatibility character: 良 on the left, 阝 on the right
+U+FA2F | 隷 | letter | 2 | normal | yes/no | 7/9 | 隷 as a compatibility character: (士 above 示) on the left, 隶 on the right
+U+FA30 | 侮 | letter | 2 | normal | yes/no | 4/5 | 侮 as a compatibility character: 亻 on the left, 每 on the right
+U+FA31 | 僧 | letter | 4 | normal | yes/no | 4/5 | 僧 as a compatibility character: 亻 on the left, 曾 on the right
+U+FA32 | 免 | letter | 3 | normal | yes/no | 1/2 | 免 as a compatibility character: ⺈ above ((丿 over the top and left of 乚) and 口 laid over each other)
+U+FA33 | 勉 | letter | 3/4 | normal | yes/no | 1 | 勉 as a compatibility character: 免 under the left and foot of 力
+U+FA34 | 勤 | letter | 3 | normal | yes/no | 1/2 | 勤 as a compatibility character: 堇 on the left, 力 on the right
+U+FA35 | 卑 | letter | 4 | normal | yes/no | 1/2 | 卑 as a compatibility character: 丿 above (田 above (十 under the right and foot of 丨))
+U+FA36 | 喝 | letter | 3 | normal | yes/no | 1/2 | 喝 as a compatibility character: 口 on the left, 曷 on the right
 U+FA37 | 嘆 | letter | 4 | normal | yes/no | 2 | 嘆 as a compatibility character: 口 on the left, (廿 above (人 and (口 above 二) laid over each other)) on the right
 U+FA38 | 器 | letter | 4 | normal | yes/no | 1 | 器 as a compatibility character: 哭 above 吅
-U+FA39 | 塀 | letter | 1 | normal | yes/no | 1 | 塀 as a compatibility character: 土 on the left, 屏 on the right
-U+FA3A | 墨 | letter | 2 | normal | no | 7 | 墨 as a compatibility character: 黑 above 土
-U+FA3B | 層 | letter | 5 | normal | yes/no | 4 | 層 as a compatibility character: 尸 over the top and left of 曾
+U+FA39 | 塀 | letter | 1 | normal | yes/no | 1/3 | 塀 as a compatibility character: 土 on the left, 屏 on the right
+U+FA3A | 墨 | letter | 2 | normal | yes/no | 6/7/8 | 墨 as a compatibility character: 黑 above 土
+U+FA3B | 層 | letter | 5/7 | normal | yes/no | 2/4 | 層 as a compatibility character: 尸 over the top and left of 曾
 U+FA3C | 屮 | letter | 0 | normal | yes/no | 1 | 屮 as a compatibility character: 丨 and 凵 laid over each other
-U+FA3D | 悔 | letter | 2 | normal | yes/no | 4 | 悔 as a compatibility character: 忄 on the left, 每 on the right
-U+FA3E | 慨 | letter | 3 | normal | yes/no | 5 | 慨 as a compatibility character: 忄 on the left, 既 on the right
-U+FA3F | 憎 | letter | 4 | normal | yes/no | 6 | 憎 as a compatibility character: 忄 on the left, 曾 on the right
-U+FA40 | 懲 | letter | 1 | normal | yes/no | 8 | 懲 as a compatibility character: 徵 above 心
-U+FA41 | 敏 | letter | 3 | normal | yes/no | 3 | 敏 as a compatibility character: 每 on the left, 攵 on the right
-U+FA42 | 既 | letter | 3 | normal | yes/no | 2 | 既 as a compatibility character: ((一 inside 巳) over the top and left of 丶) on the left, 旡 on the right
-U+FA43 | 暑 | letter | 7 | normal | yes/no | 1 | 暑 as a compatibility character: 日 above 者
-U+FA44 | 梅 | letter | 2 | normal | yes/no | 3 | 梅 as a compatibility character: 木 on the left, 每 on the right
-U+FA45 | 海 | letter | 2 | normal | yes/no | 6 | 海 as a compatibility character: 氵 on the left, 每 on the right
-U+FA46 | 渚 | letter | 3 | normal | yes/no | 3 | 渚 as a compatibility character: 氵 on the left, 者 on the right
+U+FA3D | 悔 | letter | 2 | normal | yes/no | 4/5/6 | 悔 as a compatibility character: 忄 on the left, 每 on the right
+U+FA3E | 慨 | letter | 3 | normal | yes/no | 3/5 | 慨 as a compatibility character: 忄 on the left, 既 on the right
+U+FA3F | 憎 | letter | 4 | normal | yes/no | 6/7 | 憎 as a compatibility character: 忄 on the left, 曾 on the right
+U+FA40 | 懲 | letter | 1 | normal | yes/no | 6/8/9 | 懲 as a compatibility character: 徵 above 心
+U+FA41 | 敏 | letter | 3/4 | normal | yes/no | 2/3/5 | 敏 as a compatibility character: 每 on the left, 攵 on the right
+U+FA42 | 既 | letter | 3 | normal | yes/no | 1/2 | 既 as a compatibility character: ((一 inside 巳) over the top and left of 丶) on the left, 旡 on the right
+U+FA43 | 暑 | letter | 6/7 | normal | yes/no | 1 | 暑 as a compatibility character: 日 above 者
+U+FA44 | 梅 | letter | 2 | normal | yes/no | 3/4 | 梅 as a compatibility character: 木 on the left, 每 on the right
+U+FA45 | 海 | letter | 2 | normal | yes/no | 6/7 | 海 as a compatibility character: 氵 on the left, 每 on the right
+U+FA46 | 渚 | letter | 3/4 | normal | yes/no | 3/4/5 | 渚 as a compatibility character: 氵 on the left, 者 on the right
 U+FA47 | 漢 | letter | 3 | normal | yes/no | 4 | 漢 as a compatibility character: 氵 on the left, (廿 above (人 and (口 above 二) laid over each other)) on the right
-U+FA48 | 煮 | letter | 3 | normal | yes/no | 5 | 煮 as a compatibility character: 者 above 灬
+U+FA48 | 煮 | letter | 3/4 | normal | yes/no | 5 | 煮 as a compatibility character: 者 above 灬
 U+FA49 | 爫 | letter | 0 | normal | no | 4 | 爫 as a compatibility character: 丿 above (丶 on the left, 丷 on the right)
 U+FA4A | 琢 | letter | 0 | normal | yes/no | 2 | 琢 as a compatibility character: 王 on the left, 豖 on the right
-U+FA4B | 碑 | letter | 5 | normal | yes/no | 3 | 碑 as a compatibility character: 石 on the left, 卑 on the right
+U+FA4B | 碑 | letter | 5 | normal | yes/no | 2/3 | 碑 as a compatibility character: 石 on the left, 卑 on the right
 U+FA4C | 社 | letter | 0 | normal | yes/no | 5 | 社 as a compatibility character: 礻 on the left, 土 on the right
 U+FA4D | 祉 | letter | 0 | normal | yes/no | 5 | 祉 as a compatibility character: 礻 on the left, 止 on the right
-U+FA4E | 祈 | letter | 0 | normal | yes/no | 5 | 祈 as a compatibility character: 礻 on the left, 斤 on the right
-U+FA4F | 祐 | letter | 1 | normal | yes/no | 5 | 祐 as a compatibility character: 礻 on the left, 右 on the right
+U+FA4E | 祈 | letter | 0 | normal | yes/no | 4/5 | 祈 as a compatibility character: 礻 on the left, 斤 on the right
+U+FA4F | 祐 | letter | 1 | normal | yes/no | 4/5 | 祐 as a compatibility character: 礻 on the left, 右 on the right
 U+FA50 | 祖 | letter | 3 | normal | yes/no | 5 | 祖 as a compatibility character: 礻 on the left, 且 on the right
-U+FA51 | 祝 | letter | 1 | normal | yes/no | 5 | 祝 as a compatibility character: 礻 on the left, 兄 on the right
+U+FA51 | 祝 | letter | 1 | normal | yes/no | 4/5 | 祝 as a compatibility character: 礻 on the left, 兄 on the right
 U+FA52 | 禍 | letter | 3 | normal | yes/no | 6 | 禍 as a compatibility character: 礻 on the left, 咼 on the right
-U+FA53 | 禎 | letter | 3 | normal | yes/no | 7 | 禎 as a compatibility character: 礻 on the left, 貞 on the right
-U+FA54 | 穀 | letter | 1 | normal | yes/no | 5 | 穀 as a compatibility character: ((土 above (一 under the frame of 冂)) above 禾) on the left, 殳 on the right
-U+FA55 | 突 | letter | 0 | normal | yes/no | 3 | 突 as a compatibility character: 穴 above 犬
-U+FA56 | 節 | letter | 2 | normal | yes/no | 3 | 節 as a compatibility character: (((丿 on the left, 一 on the right) above 丶) on the left, ((丿 on the left, 一 on the right) above 丶) on the right) above 即
-U+FA57 | 練 | letter | 2 | normal | yes/no | 6 | 練 as a compatibility character: 糸 on the left, 柬 on the right
-U+FA58 | 縉 | letter | 3 | normal | yes/no | 6 | 縉 as a compatibility character: 糸 on the left, 晋 on the right
-U+FA59 | 繁 | letter | 5 | normal | yes/no | 4 | 繁 as a compatibility character: 敏 above 糸
+U+FA53 | 禎 | letter | 3 | normal | yes/no | 5/7 | 禎 as a compatibility character: 礻 on the left, 貞 on the right
+U+FA54 | 穀 | letter | 0/1 | normal | yes/no | 5/6 | 穀 as a compatibility character: ((土 above (一 under the frame of 冂)) above 禾) on the left, 殳 on the right
+U+FA55 | 突 | letter | 0/1 | normal | yes/no | 1/2/3 | 突 as a compatibility character: 穴 above 犬
+U+FA56 | 節 | letter | 2/3 | normal | yes/no | 1/3 | 節 as a compatibility character: (((丿 on the left, 一 on the right) above 丶) on the left, ((丿 on the left, 一 on the right) above 丶) on the right) above 即
+U+FA57 | 練 | letter | 2/4 | normal | yes/no | 3/6 | 練 as a compatibility character: 糸 on the left, 柬 on the right
+U+FA58 | 縉 | letter | 3 | normal | yes/no | 6/7 | 縉 as a compatibility character: 糸 on the left, 晋 on the right
+U+FA59 | 繁 | letter | 5 | normal | yes/no | 3/4 | 繁 as a compatibility character: 敏 above 糸
 U+FA5A | 署 | letter | 7 | normal | yes/no | 1 | 署 as a compatibility character: 罒 above 者
-U+FA5B | 者 | letter | 3 | normal | yes/no | 1 | 者 as a compatibility character: 耂 above 日
+U+FA5B | 者 | letter | 3/4 | normal | yes/no | 1 | 者 as a compatibility character: 耂 above 日
 U+FA5C | 臭 | letter | 4 | normal | yes/no | 1 | 臭 as a compatibility character: 自 above 犬
 U+FA5D | 艹 | letter | 0 | normal | no | 2 | 艹 as a compatibility character: 〢 and 一 laid over each other
 U+FA5E | 艹 | letter | 0 | normal | no | 2 | 艹 as a compatibility character: 〢 and 一 laid over each other
 U+FA5F | 著 | letter | 4 | normal | yes/no | 2 | 著 as a compatibility character: 艹 above 者
-U+FA60 | 褐 | letter | 2 | normal | yes/no | 2 | 褐 as a compatibility character: 衤 on the left, 曷 on the right
+U+FA60 | 褐 | letter | 2 | normal | yes/no | 1/2 | 褐 as a compatibility character: 衤 on the left, 曷 on the right
 U+FA61 | 視 | letter | 3 | normal | yes/no | 5 | 視 as a compatibility character: 礻 on the left, 見 on the right
-U+FA62 | 謁 | letter | 3 | normal | yes/no | 6 | 謁 as a compatibility character: 言 on the left, 曷 on the right
+U+FA62 | 謁 | letter | 3 | normal | yes/no | 5/6 | 謁 as a compatibility character: 言 on the left, 曷 on the right
 U+FA63 | 謹 | letter | 4 | normal | yes/no | 6 | 謹 as a compatibility character: 言 on the left, 堇 on the right
-U+FA64 | 賓 | letter | 3 | normal | yes/no | 2 | 賓 as a compatibility character: 㝉, ((丿 on the left, 丨 on the right) above 丿) and 貝 from top to bottom
-U+FA65 | 贈 | letter | 7 | normal | yes/no | 6 | 贈 as a compatibility character: 貝 on the left, 曾 on the right
+U+FA64 | 賓 | letter | 3 | normal | yes/no | 2/5 | 賓 as a compatibility character: 㝉, ((丿 on the left, 丨 on the right) above 丿) and 貝 from top to bottom
+U+FA65 | 贈 | letter | 7 | normal | yes/no | 6/7 | 贈 as a compatibility character: 貝 on the left, 曾 on the right
 U+FA66 | 辶 | letter | 0 | normal | yes/no | 2 | 辶 as a compatibility character: drawn whole
-U+FA67 | 逸 | letter | 3 | normal | yes/no | 5 | 逸 as a compatibility character: 辶 under the left and foot of 兔
+U+FA67 | 逸 | letter | 3 | normal | yes/no | 4/5 | 逸 as a compatibility character: 辶 under the left and foot of 兔
 U+FA68 | 難 | letter | 6 | normal | yes/no | 1 | 難 as a compatibility character: (廿 above (人 and (口 above 二) laid over each other)) on the left, 隹 on the right
-U+FA69 | 響 | letter | 5 | normal | yes/no | 4 | 響 as a compatibility character: 鄉 above 音
+U+FA69 | 響 | letter | 5/6 | normal | yes/no | 4 | 響 as a compatibility character: 鄉 above 音
 U+FA6A | 頻 | letter | 3 | normal | yes/no | 6 | 頻 as a compatibility character: 步 on the left, 頁 on the right
-U+FA6B | 恵 | letter | 4 | normal | yes/no | 4 | 恵 as a compatibility character: (十 and 日 laid over each other) above 心
+U+FA6B | 恵 | letter | 4 | normal | yes/no | 4/5 | 恵 as a compatibility character: (十 and 日 laid over each other) above 心
 U+FA6C | 𤋮 | letter | 3 | normal | yes/no | 6 | 𤋮 as a compatibility character: (臣 on the left, 巳 on the right) above 灬
-U+FA6D | 舘 | letter | 4 | normal | yes/no | 4 | 舘 as a compatibility character: 舍 on the left, 官 on the right
+U+FA6D | 舘 | letter | 4 | normal | yes/no | 3/4 | 舘 as a compatibility character: 舍 on the left, 官 on the right
 U+1F210 | 🈐 | letter | 1 | normal | yes/no | 2 | 手 in a square
 U+1F211 | 🈑 | letter | 1 | normal | yes/no | 3 | 字 in a square
 U+1F212 | 🈒 | letter | 1 | normal | yes/no | 3 | 双 in a square

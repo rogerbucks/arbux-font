@@ -461,9 +461,19 @@ def shapes_many(cfg, path):
     for f in faces:                                        # the square that nearly all characters of this font fill, as in rasters()
         box = [f.path(f.shape(c)[0][0][0]).computeTightBounds() for c in L[::25]]
         frames.append([np.percentile([getattr(b, side)() for b in box], q) for side, q in (("left", 10), ("top", 10), ("right", 90), ("bottom", 90))])
+    if cfg.get("charts"):                                  # rare Chinese: two national forms from Unicode's charts stand in for the fonts that lack these characters
+        import han_charts
+        held = han_charts.forms(set(L)); pics = [{c: v[k] > 110 for c, v in held.items() if len(v) > k} for k in (0, 1)]; faces += [p for p in pics if p]
+        for p in faces[len(frames):]:
+            box = [(x.min(), y.min(), x.max(), y.max()) for c in list(p)[::25] for y, x in [np.nonzero(p[c])]]; frames.append([np.percentile([b[i] for b in box], q) for i, q in enumerate((10, 10, 90, 90))])
 
     def ink(k, c):
-        f = faces[k]; x0, y0, x1, y1 = frames[k]; g = f.shape(c)[0][0][0]
+        f = faces[k]; x0, y0, x1, y1 = frames[k]
+        if isinstance(f, dict):
+            if c not in f:
+                return None
+            at = lambda a, b, size: np.clip(np.round(a + (np.arange(n) / n - 0.1) / 0.8 * (b - a)), 0, size - 1).astype(int); p = f[c]; return p[np.ix_(at(y0, y1, p.shape[0]), at(x0, x1, p.shape[1]))]
+        g = f.shape(c)[0][0][0]
         if not g:
             return None
         s = skia.Surface(n, n); d = s.getCanvas(); d.translate(n * 0.1, n * 0.9); d.scale(n * 0.8 / (x1 - x0), -n * 0.8 / (y1 - y0)); d.translate(-x0, -y0)
@@ -490,7 +500,7 @@ def shapes_many(cfg, path):
     odd = [(c, o[0]) for c, o in res if o[0]]; usual = [sum(bool(o[k]) for _, o in res) for k in range(1, len(faces))]; seen = [sum(o[k] is not None for _, o in res) for k in range(1, len(faces))]
     print(f"3 shape: characters that look more like another one than like themselves in the trusted fonts\n  " + " ".join(f"{c}>{b}" for c, b in odd[:150]))
     print(f"  Arbux {len(odd)} of {len(L)}, each trusted font against the rest " + ", ".join(f"{u} of {s}" for u, s in zip(usual, seen)))
-    return len(odd) / len(L) > np.median([u / s for u, s in zip(usual, seen)])
+    return len(odd) / len(L) > np.median([u / s for u, s in zip(usual, seen) if s])
 
 
 def _one_job(c): return _one(c)
@@ -630,6 +640,12 @@ def real_text(cfg, path, n, script=None):
                 top = under[w, o]; ink = [(m, (p if m else simple(skia.Op(p, slab(top), skia.kIntersect_PathOp) or skia.Path())), g) for m, p, g in ink]
             if cfg.get("midline"):                         # Ogham: the line runs through the letters on purpose. Look at the strokes above and below it
                 q = bs.params(w, o); y = q.W / 2 + (cfg["midline"] - 0.06) / 0.88 * (q.cap - q.W); h = 0.62 * q.W; band = skia.Path().addRect(skia.Rect.MakeLTRB(-9e3, y - h, 9e3, y + h))
+                whole = skia.Path()
+                for _, i, _ in ink:
+                    whole = skia.Op(whole, i, skia.kUnion_PathOp) or whole
+                b = whole.computeTightBounds(); line = skia.Path().addRect(skia.Rect.MakeLTRB(b.left() + 60, y - 3, b.right() - 60, y + 3)); gap = skia.Op(line, whole, skia.kDifference_PathOp)
+                if not re.search(cfg.get("line_ends", "$^"), t) and gap and not gap.isEmpty():      # and at the line itself: it must run on without a break
+                    note("broken line")
                 ink = [(m, simple(skia.Op(p, band, skia.kDifference_PathOp) or skia.Path()), g) for m, p, g in ink]
             solid = [i for i, x in enumerate(ink) if not x[0]]; joins = {(i, j) for i, j in zip(solid, solid[1:]) if f.names[ink[j][2]].endswith(JOINED + (".low",)) or cfg.get("ltr") and f.names[ink[i][2]].endswith(JOINED) or f.names[ink[i][2]].endswith((".half", "eyelash")) or "joins" in cfg and cfg["joins"](f.names[ink[i][2]], f.names[ink[j][2]])}      # these two are one stroke
             joins |= {(i, k) for i, j, k in zip(solid, solid[1:], solid[2:]) if f.names[ink[j][2]] == "conn" and {(i, j), (j, k)} <= joins}      # a plain piece of line between two joined letters

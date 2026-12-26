@@ -18,6 +18,7 @@ stroke. x is 0 at the left edge, in units of K.q (about 0.88 of the height).
     =NAME x y [s]    a letter of Arbux Sans, moved by x, y and scaled by s sideways
     ~NAME |NAME ^NAME   the same letter turned half round, mirrored left to right, or flipped upside down
     J x y x y        where the next letter joins at the left and the letter before at the right: a bar runs from here to the edge (joining scripts)
+                     two more numbers: where those edges are, for letters that keep the same room at each side whatever their shape (Ogham)
     N, Y before J    nothing joins this letter at the left (N) or at the right (Y)
     E before J       the bar is drawn whole and ends at the letter's edges: letters that hang from a line along the top
     Q before J       the bar at the right ends close to its join: letters with a leg that runs on under the letter before
@@ -215,7 +216,7 @@ REACH = 0.11                                               # how far a joining b
 def joined(k, text, right, left, ease):
     """A letter that joins at these sides: (its strokes, how many of them are the letter itself, the joined edges at the left and right)."""
     text = re.sub(r"\(([rinlafgm]) ([^)]*)\)", lambda m: m[2] if {"r": right, "i": not right, "l": left, "n": not left, "a": not right and not left, "f": right and not left, "g": left and not right, "m": left and right}[m[1]] else "", text)
-    m = re.search(r"J ([-\d.]+) ([-\d.]+)(?: ([-\d.]+) ([-\d.]+))?", text); own = draw(k, text.replace(m[0], ""), ease); n = len(own); g = Grid(k); v = [float(x) for x in m.groups() if x]
+    m = re.search(r"J ([-\d.]+) ([-\d.]+)(?: ([-\d.]+) ([-\d.]+)(?: ([-\d.]+) ([-\d.]+))?)?", text); own = draw(k, text.replace(m[0], ""), ease); n = len(own); g = Grid(k); v = [float(x) for x in m.groups() if x]; edges = v[4:]; v = v[:4]
     if re.search(r"\bE\b", text):                             # the line along the top is as thick in every letter
         own[0].wf = (k.P.W - (1 - ease) * k.up) / k.P.W
     if re.search(r"\bN\b", text):                             # a letter that starts left of its line: nothing joins it there
@@ -223,6 +224,8 @@ def joined(k, text, right, left, ease):
     if re.search(r"\bY\b", text):                             # the same at the right: the sign that ends an Ogham line
         right = False
     b = [s.p.computeTightBounds() for s in own if not isinstance(s, Dot)]; room = 0.02 * k.P.cap if re.search(r"\bE\b", text) else (REACH + 0.06) * k.P.cap + max(0, 0.18 * k.P.cap - max(r.right() for r in b) + min(r.left() for r in b)) / 2; xl = min(r.left() for r in b) - room if left else None; xr = max(r.right() for r in b) + room if right else None
+    if edges:
+        xl = g.x(edges[0]) if left else None; xr = g.x(edges[1]) if right else None
     if right and re.search(r"\bQ\b", text):                   # a leg that runs under the letter before: the bar ends close to its join
         xr = g.x(v[-2]) + room
     for x, y, to in ((v[0], v[1], xl), (v[-2], v[-1], xr)):

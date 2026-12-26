@@ -7,8 +7,8 @@ from alphabet import alphabet, table
 FORMS, NOTES = table("""
 10E80 / G M .05 .94 C .10 .69 .12 .36 .12 .06 / a tall stem, slightly bent
 10E81 / G M .05 .55 L .31 .06 L .58 .55 / like Latin v
-10E82 / G M .05 .55 L .40 .39 L .08 .13 L .41 -.03 L .06 -.36 / like the digit 3 made of straight strokes, with a tail below the line
-10E83 / G M .05 .56 L .47 -.22 / a stroke that falls to the right and goes below the line
+10E82 / G M .06 .55 L .40 .40 L .08 .14 L .41 -.01 L .07 -.34 / like the digit 3 made of straight strokes, with a tail below the line
+10E83 / G M .05 .56 C .08 .38 .17 .27 .26 .18 C .36 .08 .43 -.04 .47 -.22 / a stroke that falls to the right in a slight S bend and goes below the line
 10E84 / G M .29 .55 L .31 .06 M .02 .06 L .58 .06 / a short stem on a bar
 10E85 / G M .56 .55 L .03 .55 C .20 .39 .32 .22 .37 .02 / a bar whose left end turns back into a leg that falls to the right
 10E86 / G M .32 .55 L .62 .06 L .02 .06 Z / a triangle
@@ -18,31 +18,31 @@ FORMS, NOTES = table("""
 10E8A / G M .03 .55 L .61 .55 M .32 .55 L .61 .06 L .03 .06 Z / a triangle that hangs from a bar
 10E8B / G M .06 .55 L .50 .55 L .50 .06 L .06 .06 Z / a square
 10E8C / G M .05 -.32 L .05 .55 L .49 .55 L .49 .06 L .05 .06 / a square whose left side runs below the line
-10E8D / G M .06 .06 L .06 .55 L .61 .55 C .55 .38 .54 .26 .55 .16 C .57 .06 .63 .04 .71 .07 / an arch with a square top, whose right foot turns out
-10E8E / G M .06 .06 L .06 .55 L .61 .55 C .55 .38 .54 .26 .55 .16 C .57 .06 .63 .04 .71 .07 M .06 .75 L .65 .75 / an arch with a square top, whose right foot turns out, under a bar
+10E8D / G M .06 .06 L .06 .55 L .60 .55 C .56 .38 .54 .24 .57 .06 / an arch with a square top
+10E8E / G M .06 .06 L .06 .55 L .60 .55 C .56 .38 .54 .24 .57 .06 M .06 .75 L .62 .75 / an arch with a square top, under a bar
 10E8F / G M .34 .56 L .04 .27 L .38 .04 / a sign that points to the left
 10E90 / G M .05 .55 L .41 .06 L .77 .55 M .05 .06 L .41 .55 L .77 .06 / two crosses side by side, joined at the top and foot
-10E91 / G M .01 .52 C .12 .58 .13 .50 .13 .42 L .09 .06 L .82 .06 C .85 .22 .77 .34 .82 .55 M .35 .52 C .46 .58 .47 .50 .47 .42 L .43 .06 / like Latin W with a flat foot: three stems on a bar
-10E92 / G M .03 .06 L .03 .55 L .79 .55 C .74 .38 .72 .27 .74 .16 C .75 .06 .79 .05 .86 .07 M .42 .55 C .36 .38 .35 .27 .36 .16 C .38 .06 .42 .05 .48 .07 / like Latin m with a flat top, whose legs turn out at the foot
-10E93 / G M .03 .30 L .58 .30 M .31 .57 L .31 .04 / a small cross
-10E94 / G M .03 .55 L .53 .06 M .53 .55 L .03 .06 / like Latin x
+10E91 / G M .10 .56 L .09 .06 L .81 .06 L .81 .56 M .46 .56 L .44 .06 / like Latin W with a flat foot: three stems on a bar
+10E92 / G M .05 .06 L .05 .55 L .78 .55 C .74 .38 .72 .24 .75 .06 M .42 .55 C .38 .38 .37 .24 .40 .06 / like Latin m with a flat top: a bar with three legs
+10E93 / G M .05 .31 L .56 .31 M .30 .55 L .31 .06 / a small cross
+10E94 / G M .05 .53 L .52 .07 M .51 .53 L .05 .07 / like Latin x
 10E95 / G M .03 .55 L .19 .55 C .34 .55 .37 .47 .38 .32 L .40 -.35 / a bar with a long leg at its right end that goes below the line
 10E96 / G M .02 .30 L .65 .30 M .21 .57 L .21 .04 M .45 .57 L .45 .04 / two short stems crossed by a bar
 10E97 / G M .44 .57 C .48 .40 .47 .24 .47 .06 L .03 .06 / like Latin L turned to the left
 10E98 / G M .02 .41 L .67 .41 M .02 .19 L .67 .19 M .23 .57 L .23 .05 M .47 .57 L .47 .05 / two stems crossed by two bars
 10E99 / G M .06 .57 L .06 .06 L .51 .06 / like Latin L
-10E9A / G W 0.5 M .04 .58 L .34 .33 L .05 .02 D .32 .05 / a sign that points to the right, with a dot at its lower right
+10E9A / G W 0.5 M .05 .55 L .35 .32 L .06 .03 D .33 .03 / a sign that points to the right, with a dot at its lower right
 10E9B / G M .35 .58 L .03 -.09 M .59 .58 L .20 -.23 / two leaning strokes side by side
 10E9C / G M .03 .06 L .58 .06 M .31 .06 L .31 -.36 / a bar on the line with a short stem below it
-10E9D / G M .44 .59 C .13 .51 .06 .48 .06 .42 C .06 .34 .21 .29 .39 .21 C .13 .12 .06 .08 .06 .01 C .06 -.09 .25 -.18 .43 -.33 / like the digit 3 turned round, going below the line
-10E9E / G M .44 .59 C .13 .51 .06 .48 .06 .42 C .06 .34 .21 .29 .39 .21 C .13 .12 .06 .08 .06 .01 C .06 -.09 .25 -.18 .43 -.33 M .03 .66 L .42 .79 / like the digit 3 turned round, going below the line, under a rising bar
-10E9F / G M .02 .55 L .62 .06 M .41 .57 L .02 .18 M .65 .42 L .25 .03 / a falling stroke crossed by two rising strokes
+10E9D / G M .43 .57 C .15 .50 .08 .47 .08 .41 C .08 .33 .21 .28 .39 .205 C .13 .11 .065 .07 .065 0 C .065 -.08 .25 -.17 .43 -.31 / like the digit 3 turned round, going below the line
+10E9E / G M .43 .57 C .15 .50 .08 .47 .08 .41 C .08 .33 .21 .28 .39 .205 C .13 .11 .065 .07 .065 0 C .065 -.08 .25 -.17 .43 -.31 M .04 .65 L .41 .775 / like the digit 3 turned round, going below the line, under a rising bar
+10E9F / G M .04 .54 L .62 .07 M .44 .56 L .07 .13 M .62 .44 L .25 .05 / a falling stroke crossed by two rising strokes
 10EA0 / G M .31 .93 C .36 .71 .37 .47 .36 .26 C .35 .10 .26 .06 .03 .06 / a tall stem whose foot turns to the left
 10EA1 / G M .05 .93 L .07 .26 C .07 .12 .13 .06 .40 .06 / a tall stem whose foot turns to the right
-10EA2 / G M .02 .52 C .12 .58 .14 .51 .14 .38 L .10 .06 L .66 .06 C .69 .22 .61 .34 .66 .55 / like Latin u with a flat foot
-10EA3 / G M .04 .56 L .35 .33 L .05 .01 / a sign that points to the right
-10EA4 / G M .05 .56 L .35 .32 L .06 .02 M .27 -.01 L .36 .10 L .45 -.01 / a sign that points to the right, with a small roof below it
-10EA5 / G M .05 .56 L .35 .32 L .06 .02 M .28 .66 L .37 .56 L .46 .66 / a sign that points to the right, with a small v above it
+10EA2 / G M .12 .56 L .10 .06 L .66 .06 C .62 .24 .62 .38 .65 .56 / like Latin u with a flat foot
+10EA3 / G M .05 .53 L .35 .31 L .06 .04 / a sign that points to the right
+10EA4 / G M .05 .55 L .37 .32 L .07 .03 M .30 .00 L .38 .09 L .46 .00 / a sign that points to the right, with a small roof below it
+10EA5 / G M .05 .55 L .37 .32 L .07 .03 M .31 .66 L .39 .56 L .48 .66 / a sign that points to the right, with a small v above it
 10EA6 / G M .23 .56 C .09 .49 .04 .34 .04 .23 C .04 .11 .13 .06 .24 .06 C .38 .06 .46 .13 .46 .26 C .46 .41 .37 .50 .23 .56 Z / a drop with its point at the top
 10EA7 / G M .08 .58 C .27 .54 .46 .42 .46 .24 C .46 .11 .36 .06 .25 .06 C .13 .06 .03 .11 .03 .23 C .03 .41 .23 .54 .43 .64 / a ring whose ends cross at the top
 10EA8 / G M .06 .06 L .04 .54 L .24 .54 C .44 .54 .49 .47 .49 .34 L .49 -.34 M .05 .06 L .49 .06 / a square with a round corner, whose right side runs below the line
@@ -52,8 +52,8 @@ FORMS, NOTES = table("""
 10EB1 / G M -3.49 .06 L -3.50 .54 L -3.30 .54 C -3.10 .54 -3.06 .47 -3.06 .34 L -3.06 -.35 M -3.49 .06 L -3.06 .06 M -3.48 .81 L -3.27 1.00 L -3.07 .81 / a square with a round corner, whose right side runs below the line, under a small roof
 """)
 MARKS_ = {
-    0x10EAB: ("top", "M .16 .42 C -.1 .41 -.17 .36 -.17 .3 C -.17 .21 .02 .27 .13 .21 C .15 .15 .06 .1 -.08 .05", "the hamza: a small curl above"),
-    0x10EAC: ("top", "M -.3 .05 L -.13 .2 C .05 .13 .15 .15 .3 .1", "the madda: a small wave above"),
+    0x10EAB: ("top", "M .13 .48 C -.02 .42 -.13 .35 -.13 .28 C -.13 .20 .11 .27 .11 .19 C .11 .12 .03 .06 -.06 .02", "the hamza: a small slanting zigzag above"),
+    0x10EAC: ("top", "M -.30 .07 C -.22 .16 -.18 .22 -.10 .21 C 0 .2 .12 .08 .30 .18", "the madda: a small wave above"),
 }
 ABOUT = "Yezidi letters are small and angular, and are read from right to left without joining. A few are as tall as capitals and a few go below the line."
 alphabet(globals(), FORMS, words=NOTES, bold=0.72, high=1.1, depth=0.35, marks=MARKS_, pairs=lambda a, b: False)

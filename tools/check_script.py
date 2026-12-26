@@ -10,6 +10,7 @@ import concurrent.futures, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_script as bs
 import qa_script as qa
+import qa_weight as qw
 from fontTools.ttLib import TTFont
 
 ROOT = bs.bv.ROOT; PREVIEW = f"{ROOT}/preview"; KNOWN = f"{ROOT}/docs/known-misses"
@@ -47,13 +48,15 @@ def misses(check, code, out):
         return n(r"(?:standing out: |\n  )Arbux (\d+)(?:,| of \d+,) each trusted")[0]
     if check == "text":
         return sum(int(x) for x in re.findall(r"': (\d+)", re.search(r"^4 real text.*", out, re.M)[0])) or 1
-    return sum(n(r"description: (\d+) differ")) if check == "description" else n(r"(\d+) with a fault")[0]
+    return sum(n(r"(?:description|stroke by stroke): (\d+) differ")) if check == "description" else n(r"(\d+) with a fault")[0]
 
 
 def facts(check, out):
     """What a check complained about, in one line for the list of known misses."""
     some = lambda cs: " ".join(list(dict.fromkeys(cs))[:12]) + (" and more" if len(set(cs)) > 12 else ""); say = []
     if check == "description":
+        if "stroke by stroke" in out:
+            r = re.search(r"differ\n  (.*)\n  (published fonts|two national forms).* against each other: (.*)", out); say.append(f"strokes missing or out of place: {some(re.findall(r'([^ 0-9])[0-9]+', r[1]))} ({r[2]}: {r[3]})")
         for w, name in (("200", "Light"), ("400", "Regular"), ("800", "ExtraBold")):
             for i, part in enumerate(re.findall(rf"^{w} .*?: (\d+) differ\n((?:  U[+].*\n)*)", out, re.M)):
                 say.append(f"{name}{' tiny text' if i else ''} {part[0]}: {some([chr(int(u, 16)) for u in re.findall(r'^  U[+]([0-9A-F]+)', part[1], re.M)])}")
@@ -135,6 +138,11 @@ def main():
         os.makedirs(KNOWN, exist_ok=True); path = f"{KNOWN}/{script}.txt"; keep = [f"{c} | {m:g} | {w}" for c, (m, w) in allowed.items() if c not in new]
         with open(path, "w", encoding="utf8") as f:
             f.write(f"# {bs.NAMES.get(script, script.title())}: checks not passed yet. check | most misses allowed | reason\n" + "\n".join(keep + [f"{c} | {'not run' if n is None else f'{n:g}'} | TODO why. {facts(c, full[c])}" for c, n in new.items()]) + "\n")
+    if w := qw.judge(qw.font(font), qw.english()):          # stroke width: a report, it never blocks (tools/qa_weight.py)
+        dark, _, pale, heavy = w; say = f"{dark:.2f} times as dark as English, {qw.verdict(dark)}; {len(pale)} pale and {len(heavy)} heavy characters"
+        rows.append(("stroke width", "✅ Even" if qw.verdict(dark) == "even" else "🟡 Look", say))
+        if qw.verdict(dark) != "even":
+            print(f"::warning title={script}, stroke width::{say}")
     table = f"### {bs.NAMES.get(script, script.title())}\n| Check | Result | |\n|---|---|---|\n" + "".join(f"| {a} | {b} | {c} |\n" for a, b, c in rows)
     print(table)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

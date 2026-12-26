@@ -18,7 +18,7 @@
 14291 / M 86 57 L 30 3 C 32 46 40 60 57 86 B 3 86 97 97 / hoe without a rope, on top of a strip of land
 14292 / M 16 4 L 69 46 M 22 3 C 22 46 40 58 59 73 M 46 24 L 28 47 B 3 73 97 84 D 32 95 .9 D 50 95 .9 D 68 95 .9 / hoe with a rope on a strip of land with three grains of sand
 14293 / M 57 57 L 3 3 C 4 38 8 50 17 66 O 18 82 15 15 / hoe without a rope, on top of a circle
-14294 / M 3 56 C 30 86 56 92 97 95 M 3 95 C 30 68 56 58 97 55 M 74 75 C 62 64 64 53 74 53 C 84 53 86 64 74 75 C 62 86 64 97 74 97 C 84 97 86 86 74 75 / hoe with its two parts crossing in front and tied behind with a rope
+14294 / N 0.8 M 3 56 C 30 86 56 92 97 95 M 3 95 C 30 68 56 58 97 55 M 74 75 C 62 64 64 53 74 53 C 84 53 86 64 74 75 C 62 86 64 97 74 97 C 84 97 86 86 74 75 / hoe with its two parts crossing in front and tied behind with a rope
 # Grain measures
 :craft_grain = M -3 -4 L 3 4
 :craft_barrel = M 3 41 C 20 34 40 34 57 41 L 57 68 C 40 75 20 75 3 68 Z M 30 36 L 30 73
@@ -167,7 +167,7 @@
 142E4 / W .9 M 11 18 C 30 21 70 21 89 18 L 89 31 L 11 31 Z M 14 31 L 3 85 L 27 85 Z M 86 31 L 73 85 L 97 85 Z M 3 85 C 3 101 27 101 27 85 M 73 85 C 73 101 97 101 97 85 M 45 20 C 45 14 40 14 40 9 C 40 1 60 1 60 9 C 60 14 55 14 55 20 M 45 31 C 45 34 40 34 40 39 C 40 46 60 46 60 39 C 60 34 55 34 55 31 / balance held in the hand, without a pole
 142E5 / M 3 97 L 3 87 L 23 87 L 23 33 L 33 33 L 33 3 L 45 3 L 45 97 Z M 33 33 C 22 26 17 16 16 3 / pole of a balance, shaped like a seat
 142E6 / W .9 M 28 97 L 28 87 L 37 87 L 37 28 L 52 28 L 52 3 L 64 3 L 64 97 Z M 52 17 L 9 17 C 1 17 1 5 9 5 C 13 5 14 8 15 11 L 38 3 L 46 17 / pole of a balance shaped like a seat, its beam like a feather
-142E7 / W .9 M 41 97 L 41 87 L 50 87 L 50 28 L 65 28 L 65 3 L 77 3 L 77 97 Z M 61 17 L 18 17 C 10 17 10 5 18 5 C 22 5 23 8 24 11 L 47 3 L 55 17 M 50 17 L 65 17 M 21 17 L 21 34 O 21 44 10 10 M 12 40 L 4 40 L 4 48 L 12 48 M 30 40 L 38 40 L 38 48 L 30 48 / pole of a balance shaped like a seat, with a round plummet under its feather beam
+142E7 / W .9 N 0.8 M 41 97 L 41 87 L 50 87 L 50 28 L 65 28 L 65 3 L 77 3 L 77 97 Z M 61 17 L 18 17 C 10 17 10 5 18 5 C 22 5 23 8 24 11 L 47 3 L 55 17 M 50 17 L 65 17 M 21 17 L 21 34 O 21 44 10 10 M 12 40 L 4 40 L 4 48 L 12 48 M 30 40 L 38 40 L 38 48 L 30 48 / pole of a balance shaped like a seat, with a round plummet under its feather beam
 142E8 / W .9 M 13 97 L 13 87 L 32 87 L 32 33 L 43 33 L 43 3 L 54 3 L 54 97 Z M 3 3 C 3 13 7 16 15 16 L 43 16 M 14 16 L 14 44 <craft_heart 14 44> / pole of a balance shaped like a seat, a heart-shaped plummet on its beam
 142E9 / W .9 M 19 97 L 19 87 L 38 87 L 38 33 L 49 33 L 49 3 L 60 3 L 60 97 Z M 49 33 C 42 4 13 0 14 26 L 14 61 <craft_heart 14 61> / pole of a balance shaped like a seat, a heart-shaped plummet on a curved line
 142EA / W .9 M 24 88 L 27 20 L 38 29 L 49 20 L 52 88 B 20 88 56 97 M 38 3 L 38 88 M 3 3 C 3 13 7 16 15 16 L 38 16 / pole of a balance on a column, with a bent beam
@@ -227,11 +227,11 @@
 13426 / M 3 57 C 7 63 11 54 15 56 C 19 54 23 63 28 57 C 28 74 26 86 23 93 C 20 98 11 98 8 93 C 5 86 3 74 3 57 M 72 57 C 76 63 80 54 84 56 C 88 54 92 63 97 57 C 97 74 95 86 92 93 C 89 98 80 98 77 93 C 74 86 72 74 72 57 M 28 64 L 72 64 M 27 75 L 73 75 M 26 86 L 74 86 / warp stretched between two cups with ticks on their rims
 14312 / W .8 M 9 3 C 15 34 15 66 9 97 M 20 3 C 23 34 23 66 20 97 M 32 3 C 29 34 29 66 32 97 M 43 3 C 37 34 37 66 43 97 M 12 21 L 40 21 M 12 79 L 40 79 M 57 3 C 63 34 63 66 57 97 M 68 3 C 71 34 71 66 68 97 M 80 3 C 77 34 77 66 80 97 M 91 3 C 85 34 85 66 91 97 M 60 21 L 88 21 M 60 79 L 88 79 M 38 40 L 62 40 M 38 60 L 62 60 M 13 40 C 0 40 0 60 13 60 M 87 40 C 100 40 100 60 87 60 / two fringed pieces of cloth held together by a loop
 # Other tools
-14313 / W .8 O 40.5 59.5 37.5 37.5 M 3.1 61.7 L 38.3 96.9 M 3.1 57.3 L 38.3 22.1 M 6.0 44.8 L 55.2 94.0 M 6.0 74.2 L 55.2 25.0 M 14.0 33.0 L 67.0 86.0 M 14.0 86.0 L 67.0 33.0 M 25.8 25.0 L 75.0 74.2 M 25.8 94.0 L 75.0 44.8 M 42.7 22.1 L 77.9 57.3 M 42.7 96.9 L 77.9 61.7 / round sieve with a net of crossed threads
-14314 / W .75 M 9 43 L 92 43 C 97 43 98 44 98 49 L 98 91 C 98 96 97 97 92 97 L 9 97 C 4 97 3 96 3 91 L 3 49 C 3 44 4 43 9 43 B 13 53 88 87 M 13.0 71.8 L 28.2 87.0 M 13.0 53.0 L 47.0 87.0 M 31.8 53.0 L 65.8 87.0 M 31.8 53.0 L 13.0 71.8 M 50.5 53.0 L 84.5 87.0 M 50.5 53.0 L 16.5 87.0 M 69.2 53.0 L 88.0 71.8 M 69.2 53.0 L 35.2 87.0 M 88.0 53.0 L 54.0 87.0 M 88.0 71.8 L 72.8 87.0 / rectangular cage with netted sides
+14313 / W .8 N 0.2 O 40.5 59.5 37.5 37.5 M 3.1 61.7 L 38.3 96.9 M 3.1 57.3 L 38.3 22.1 M 6.0 44.8 L 55.2 94.0 M 6.0 74.2 L 55.2 25.0 M 14.0 33.0 L 67.0 86.0 M 14.0 86.0 L 67.0 33.0 M 25.8 25.0 L 75.0 74.2 M 25.8 94.0 L 75.0 44.8 M 42.7 22.1 L 77.9 57.3 M 42.7 96.9 L 77.9 61.7 / round sieve with a net of crossed threads
+14314 / W 0.7 N 0.2 M 9 43 L 92 43 C 97 43 98 44 98 49 L 98 91 C 98 96 97 97 92 97 L 9 97 C 4 97 3 96 3 91 L 3 49 C 3 44 4 43 9 43 B 13 53 88 87 M 13.0 71.8 L 28.2 87.0 M 13.0 53.0 L 47.0 87.0 M 31.8 53.0 L 65.8 87.0 M 31.8 53.0 L 13.0 71.8 M 50.5 53.0 L 84.5 87.0 M 50.5 53.0 L 16.5 87.0 M 69.2 53.0 L 88.0 71.8 M 69.2 53.0 L 35.2 87.0 M 88.0 53.0 L 54.0 87.0 M 88.0 71.8 L 72.8 87.0 / rectangular cage with netted sides
 14315 / M 3 61 L 97 61 C 92 109 8 109 3 61 / half-round cauldron
 13355 / M 14 51 L 3 63 L 14 75 L 3 86 L 14 97 M 14 75 L 97 75 / baker's rake, or two crossed clappers
-13429 / M 22 36 L 22 97 M 22 15 C 13 20 13 31 22 36 C 31 31 31 20 22 15 L 17 3 L 27 3 L 22 15 M 15 25.5 L 3 20 L 3 31 Z M 29 25.5 L 41 20 L 41 31 Z / milling tool, a long stick under a circle with three triangles
+13429 / N 0.05 M 22 36 L 22 97 M 22 15 C 13 20 13 31 22 36 C 31 31 31 20 22 15 L 17 3 L 27 3 L 22 15 M 15 25.5 L 3 20 L 3 31 Z M 29 25.5 L 41 20 L 41 31 Z / milling tool, a long stick under a circle with three triangles
 14316 / M 3 11 C 18 0 46 0 61 11 C 46 22 18 22 3 11 M 32 3 L 32 97 / milling tool, a long stick through a pointed oval
 14317 / M 3 3 L 3 21 M 49 3 L 49 21 M 3 8 C 16 1 36 1 49 8 M 3 16 C 16 23 36 23 49 16 M 26 3 L 26 97 / milling tool, a long stick through an oval between two short lines
 14318 / M 3 3 L 3 21 L 49 21 L 49 3 M 3 21 C 8 -3 44 -3 49 21 M 26 21 L 26 97 / milling tool, a long stick under a half circle between two short lines

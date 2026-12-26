@@ -16,7 +16,7 @@ METRICS = (1000, -250)
 SMALL, HALF = (13, 24, 87, 98), (3, 0, 47, 100)
 WIDTH = {}
 BLEED = {"50,0 50,100", "0,94 26,94; 38,94 62,94; 74,94 100,94", "0,94 40,94; d.9 50,94; 60,94 100,94", "0,10 26,10; 38,10 62,10; 74,10 100,10", "0,10 40,10; d.9 50,10; 60,10 100,10"}                                   # lines that run on into the next square
-SEAT = {"く": (-11, 25), "こ": (-5, 32), "す": (-1, 35), "て": (-6, 32), "し": (-12, 12), "つ": (-2, 3), "へ": (-9, 8), "ヘ": (-9, 8), "ト": (-9, 8), "ゝ": (-6, 14), "ヽ": (-6, 14)}      # where a letter leaves room, its voicing mark comes closer
+SEAT = {"く": (-11, 25), "ふ": (-5, 3), "て": (-6, 32), "し": (-12, 12), "つ": (-2, 3), "へ": (-9, 8), "ヘ": (-9, 8), "ト": (-9, 8), "ゝ": (-6, 14), "ヽ": (-6, 14)}      # where a letter leaves room, its voicing mark comes closer
 BASE = {**HIRAGANA, **KATAKANA, **KANA_MORE, **SIGNS}
 
 
@@ -32,7 +32,7 @@ def parts(c):
     name = ud.name(c, ""); d = ud.normalize("NFD", c)
     if len(d) == 2:
         x, y = SEAT.get(d[0], (0, 0))
-        return [(BASE[d[0]], (0, 3, 95, 99) if y else (0, 6, 93, 99)), (VOICE["voiced" if d[1] == "\u3099" else "half"], (x, y, x + 100, y + 100))]
+        return [(BASE[d[0]], (0, 3, 95, 99) if y > 3 else (0, 6, 93, 99)), (VOICE["voiced" if d[1] == "\u3099" else "half"], (x, y, x + 100, y + 100))]
     if "SMALL" in name:
         full = {"ゕ": "か", "ゖ": "け", "ヵ": "カ", "ヶ": "ケ"}.get(c) or ud.lookup(name.replace("LETTER SMALL", "LETTER"))
         return [(t, tuple(SMALL[i % 2] + (SMALL[2 + i % 2] - SMALL[i % 2]) * v / 100 for i, v in enumerate(b or (0, 0, 100, 100)))) for t, b in parts(full)]
@@ -138,7 +138,7 @@ _voiced = [c for c in KANA if len(ud.normalize("NFD", c)) == 2 and c not in "ゞ
 ABOUT = ("Hiragana are flowing letters, katakana are straight and angular. Every letter fills a square. Small letters stand at the lower left of the middle.\n"
          "Two short strokes at the upper right voice a sound, and a small ring turns h into p.")
 QA = dict(
-    code="Kana", ocr="jpn", small=[11, 11.5, 12, 12.5, 13], letters=_h + _k + _voiced, ref="ロ", joined=False, marks=[], rivals=lambda c: _h + _k + _voiced, room=(-260, 1010),
+    strokes=True, code="Kana", ocr="jpn", small=[11, 11.5, 12, 12.5, 13], letters=_h + _k + _voiced, ref="ロ", joined=False, marks=[], rivals=lambda c: _h + _k + _voiced, room=(-260, 1010),
     trusted=["npm/noto-sans-cjk-jp", "../opentype/ipafont-gothic/ipag.ttf", "vlgothic/VL-Gothic-Regular.ttf", "../opentype/mplus/Mplus1-Regular.otf"],
     words="ありがとう おはよう こんにちは さようなら すみません たべもの のみもの ともだち せんせい がっこう でんしゃ じてんしゃ ひこうき くるま みち まち むら うみ やま かわ そら ほし つき ひかり かぜ あめ ゆき はな さくら もり むし とり さかな いぬ ねこ うさぎ ぞう へび かえる ちょう "
           "あさごはん ひるごはん ばんごはん りんご みかん ぶどう たまご やさい にく こめ みず おちゃ ぎゅうにゅう しお さとう しょうゆ あかい あおい しろい くろい きいろい おおきい ちいさい あたらしい ふるい ながい みじかい よむ かく きく はなす あるく はしる ねむる おきる わらう なく あそぶ べんきょう しごと やすみ ぬいもの ゑびす ゐど をとこ "

@@ -130,7 +130,8 @@ def _run(n): return _job(n)
 
 def main(script, picture=None):
     mod = importlib.import_module(f"script_{script}"); rows = []
-    known = {**KNOWN.get(script, {}), **{c if len(c) > 1 else f"uni{ord(c):04X}": why for why, cs in getattr(mod, "ACCEPTED", {}).items() for c in cs}}
+    # scripts name a character above FFFF either uni1B127 or u1B127, so both are looked for
+    known = {**KNOWN.get(script, {}), **{n: why for why, cs in getattr(mod, "ACCEPTED", {}).items() for c in cs for n in ((c,) if len(c) > 1 else (f"uni{ord(c):04X}", f"u{ord(c):04X}"))}}
     code = {n: v[0] for n, v in {**mod.LETTERS, **mod.MARKS}.items()}
     known.update({n: known[n.split(".")[0]] for n in code if n.rstrip("0123456789").endswith((".fina", ".medi", ".init", ".isol", ".bow", ".vert")) and n.split(".")[0] in known})      # the joined and the vertical forms of a letter
     global _job
@@ -155,7 +156,7 @@ def main(script, picture=None):
                 c.drawCircle(*q, 42, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=9, Color=0xffe02020 if kind == "dent" else 0xff2060e0))
             c.restore()
         s.makeImageSnapshot().save(picture, skia.kPNG)
-    letters = len({r[0] for r in new}); print(f"{script}: {len(code)} drawings, {letters} with a fault when zoomed in, {len(known)} accepted")
+    letters = len({r[0] for r in new}); print(f"{script}: {len(code)} drawings, {letters} with a fault when zoomed in, {sum(n in known for n in code)} accepted")
     return 1 if letters else 0
 
 

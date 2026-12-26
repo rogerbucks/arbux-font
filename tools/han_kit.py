@@ -88,10 +88,62 @@ def words(made):
 
 def clear(P, lo, hi):
     """The box for tools/square.py that keeps the ink of a character, x from lo to hi, inside its square, so that bold neighbours do not touch."""
-    edge = 2.6 + 0.046 * P.W; a, b = max(lo, edge), min(hi, 100 - edge)
+    edge = 2.6 + 0.046 * P.W; big = 1.025                  # a little larger than measured: round ends look shorter than the cut ends of the published fonts
     if hi - lo < 20:
         return None
-    k = (b - a) / (hi - lo); return a - k * lo, 0, a + k * (100 - lo), 100
+    a, b = max(50 + (lo - 50) * big, edge), min(50 + (hi - 50) * big, 100 - edge)
+    k = (b - a) / (hi - lo); return a - k * lo, 50 - 50 * big, a + k * (100 - lo), 50 + 50 * big
+
+
+def corners(texts):
+    """A straight stroke and another one that share an end become one stroke with a corner, which has no seam."""
+    out = list(texts); at = lambda p: tuple(float(v) for v in p.split(",")); near = lambda p, q: abs(p[0] - q[0]) + abs(p[1] - q[1]) < 1.6
+    point = lambda w: "," in w and not w[0].isalpha()
+    for i in range(len(out)):
+        for j in range(len(out)):
+            a, b = (out[i] or "").split(), (out[j] or "").split()
+            if i == j or len(a) != 2 or len(b) < 2 or not all(map(point, (*a, b[0], b[-1]))) or b[-1] == "z":
+                continue
+            if max(abs(u - v) for u, v in zip(at(a[0]), at(a[1]))) < 6:
+                continue
+            for x, y in (a, a[::-1]):                          # y is the shared end
+                if near(at(y), at(b[0])):
+                    out[i], out[j] = None, " ".join((x, *b)); break
+                if near(at(y), at(b[-1])):
+                    out[i], out[j] = None, " ".join((*b, x)); break
+            if out[i] is None:
+                break
+    return [t for t in out if t]
+
+
+def joined(texts):
+    """Strokes that start or end on another one, moved to end just inside its middle line, so that no corner pokes out on the far side. The same at every weight."""
+    import numpy as np
+    from square import strokes, _sample
+    texts = corners(texts); out = list(texts); lines = []
+    for t in texts:
+        v = [_sample(s, 24) for s in strokes(t, lambda x, y: (x * 10, y * 10)) if hasattr(s, "p")]
+        lines.append(np.array(v[0])[:, :2] / 10 if v and len(v[0]) > 1 else None)
+    for i, t in enumerate(texts):
+        w = t.split(); P = lines[i]
+        if P is None or "," not in w[0] or w[-1] == "z" or len(P) < 3:
+            continue
+        long = np.hypot(*np.diff(P, axis=0).T).sum()
+        for end in (0, -1):
+            e = P[end]; d = e - P[1 if end == 0 else -2]; d = d / (np.hypot(*d) or 1); hit = []
+            for j, Q in enumerate(lines):
+                if j == i or Q is None:
+                    continue
+                a, b = Q[:-1], Q[1:] - Q[:-1]; den = d[0] * b[:, 1] - d[1] * b[:, 0]; size = np.maximum(np.hypot(b[:, 0], b[:, 1]), 1e-6); ok = np.abs(den) > 0.3 * size; den = np.where(ok, den, 1); c = a - e
+                far = (c[:, 0] * b[:, 1] - c[:, 1] * b[:, 0]) / den; at = (c[:, 0] * d[1] - c[:, 1] * d[0]) / den
+                for k in np.flatnonzero(ok & (at >= 0) & (at <= 1) & (far > -min(4.2, 0.3 * long)) & (far < min(9, 3.6 + 0.12 * max(0, long - 15))) & (np.abs(far * den) < 4.6 * size)):
+                    x = a[k] + at[k] * b[k]
+                    if min(np.hypot(*(x - Q[0])), np.hypot(*(x - Q[-1]))) > 4:
+                        hit.append(far[k])
+            if hit:
+                x, y = e + d * (min(hit) - 0.8); w[end] = f"{x:.1f},{y:.1f}"
+        out[i] = " ".join(w)
+    return out
 
 
 def fill(module, n, light=1.0):
@@ -100,11 +152,11 @@ def fill(module, n, light=1.0):
     parts, _ = load_parts(); chars = layout(n)
 
     def one(ps):
-        text = "; ".join(moved(s, m) for k, m in ps for s in parts[k])
+        text = "; ".join(joined([moved(s, m) for k, m in ps for s in parts[k]]))
         x = [float(a) for a, _ in NUM.findall(text)]; lo, hi = min(x), max(x)
         return lambda P: (letter(P, [(text, clear(P, lo, hi))], light, even=True), {})
     module.update(LETTERS={f"uni{ord(c):04X}" if ord(c) < 0x10000 else f"u{ord(c):05X}": (ord(c), one(ps)) for c, (_, ps) in chars.items()}, MARKS={}, COMPOSED={}, SIDES={}, KERNED=[],
-                  METRICS=(1000, -250), WORDS={ord(c): words(made) for c, (made, _) in chars.items()}, height=lambda P: P.cap, anchors=lambda *a: {}, advance=lambda n: ADVANCE, UNSEEN_OK=True, COUNT_ONLY=True, ONE_WIDTH=True)
+                  METRICS=(1000, -250), WORDS={ord(c): words(made) for c, (made, _) in chars.items()}, height=lambda P: P.cap, anchors=lambda *a: {}, advance=lambda n: ADVANCE, UNSEEN_OK=True, COUNT_ONLY=True, ONE_WIDTH=True, FOLD=True)
     return chars
 
 
@@ -135,10 +187,14 @@ def sets():
     second = (coded("gb2312", range(0xD8, 0xF8), T) | coded("euc_jp", range(0xD0, 0xF5), T) | set(sorted(coded("big5", range(0xA4, 0xC7), [*range(0x40, 0x7F), *T])))) - first
     rest = sorted({chr(u) for u in range(0x4E00, 0xA000)} - first - second); half = len(rest) // 2
     has = lambda *spans: {chr(u) for a, b in spans for u in range(a, b + 1) if unicodedata.category(chr(u)) != "Cn"}
-    return {"1": first, "2": second, "3": set(rest[:half]), "4": set(rest[half:]), "5": has((0x3400, 0x4DBF)), "signs": has((0x2E80, 0x2FD5), (0x31C0, 0x31E5), (0xF900, 0xFAFF))}
+    span = lambda *spans: [chr(u) for a, b in spans for u in range(a, b + 1)]            # by number: these blocks have no gaps, and the newest are not in every copy of the Unicode data
+    ext_b = span((0x20000, 0x2A6DF)); rare = {str(6 + i): set(ext_b[i * 8544:(i + 1) * 8544]) for i in range(5)}
+    rare |= {"11": set(span((0x2A700, 0x2B73F), (0x2B740, 0x2B81E), (0x2B820, 0x2CEAD))), "12": set(span((0x2CEB0, 0x2EBE0), (0x2EBF0, 0x2EE5D), (0x2F800, 0x2FA1D))),
+             "13": set(span((0x30000, 0x3134A), (0x31350, 0x323AF))), "14": set(span((0x323B0, 0x33479)))}
+    return {**rare, "1": first, "2": second, "3": set(rest[:half]), "4": set(rest[half:]), "5": has((0x3400, 0x4DBF)), "signs": has((0x2E80, 0x2FD5), (0x31C0, 0x31E5), (0xF900, 0xFAFF))}
 
 
 def checks(n, chars, words):
     """The settings of tools/qa_script.py for font n: `words` are lines of real text in these characters."""
     return dict(code="Hani", ocr="chi_sim" if n == 1 else None, letters=list(chars), wanted=sets()[str(n)], ref="口", joined=False, marks=[], rivals=rivals(chars), room=(-260, 1010), words="tesseract:chi_sim" if n == 1 else words,
-                trusted=["npm/noto-sans-cjk-sc", "npm/noto-sans-cjk-jp", "npm/wqy-microhei"], pointed=words)
+                trusted=["npm/noto-sans-cjk-sc", "npm/noto-sans-cjk-jp", "npm/wqy-microhei"], pointed=words, strokes=True, charts=n > 5)

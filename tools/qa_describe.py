@@ -291,6 +291,9 @@ def main():
                 print(f"  U+{k[0]:04X} {k[1]}, {k[2]}: {v} of {has[k[0]]} fonts: {collections.Counter(why[k]).most_common(1)[0][0]}")
         return 0
     path = next((a for a in sys.argv[2:] if not a.startswith("-")), None) or qa.bs.font_path(script); bad = []
+    if script not in qa.SCRIPTS and qa.config(script).get("strokes"):      # Chinese: loops say little, so look at every stroke
+        import qa_strokes
+        fail = qa_strokes.check(qa.config(script), path)[1]; print("RESULT:", "needs a look" if fail else "pass"); return fail
     for w, o in ((400, 16), (800, 16), (200, 16), (400, 5)) if "fvar" in TTFont(path) else ((None, 16),):
         r, n = check(script, path, w, o); bad += r
         print(f"{w or ''} {n} forms checked against the description: " + ("all right" if not r else f"{len(r)} differ"))
