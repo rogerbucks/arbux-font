@@ -676,9 +676,14 @@ def draw(cs, pen, dx=0, nd=0):
 
 
 def union(cs):
-    pp = pathops.Path()
-    draw(cs, pp.getPen(), nd=3)
-    return pathops.simplify(pp, clockwise=True)
+    for nd in (3, 2, 1, 0):                                 # a rare crossing defeats the library at full precision
+        pp = pathops.Path()
+        draw(cs, pp.getPen(), nd=nd)
+        try:
+            return pathops.simplify(pp, clockwise=True)
+        except pathops.PathOpsError:
+            if not nd:
+                raise
 
 
 def bounds(cs):

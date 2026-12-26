@@ -242,6 +242,8 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
                        "licenseInfoURL": "https://openfontlicense.org"})
     fb.setupOS2(version=4, sTypoAscender=up, sTypoDescender=low, sTypoLineGap=0, usWinAscent=up + 50, usWinDescent=50 - low,
                 sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0xC0)
+    if getattr(mod, "ONE_WIDTH", False):
+        fb.font["OS/2"].panose.bFamilyType, fb.font["OS/2"].panose.bProportion = 2, 9      # every character has the same width
     fb.setupPost()
     fea = f"languagesystem DFLT dflt;\nlanguagesystem {TAGS[script]} dflt;\n" + (mod.RULES if hasattr(mod, "features") else getattr(mod, "FEATURES", ""))
     if mod.MARKS:
