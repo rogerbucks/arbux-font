@@ -93,7 +93,8 @@ const loaded={};
 
 const load=async file=>{const r=await fetch(file);if(!r.ok)throw Error(r.status);return r};
 const font=async(name,bytes)=>{const f=new FontFace(name,bytes,{weight:'200 800'});await f.load();document.fonts.add(f)};
-const get=k=>loaded[k]??=load(`scripts/${k}.json`).then(r=>r.json()).then(async d=>{await font('S-'+k,Uint8Array.from(atob(d.font),c=>c.charCodeAt(0)));delete d.font;return d}).catch(e=>{delete loaded[k];throw e});
+let results;
+const get=k=>loaded[k]??=Promise.all([load(`scripts/${k}.json`).then(r=>r.json()),results??=load('results.json').then(r=>r.json()).catch(e=>{results=undefined;throw e})]).then(async([d,all])=>{Object.assign(d,all[k]);await font('S-'+k,Uint8Array.from(atob(d.font),c=>c.charCodeAt(0)));delete d.font;return d}).catch(e=>{delete loaded[k];throw e});
 
 const tile=c=>`<a class="tile ${cls(c)}" href="#${c.key}"><svg viewBox="${c.box}" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="${c.path}"/></svg><b>${esc(c.name)}</b><span>${fmt(c.count)} characters</span>${c.look.length?'<span class="flag">! Needs a look</span>':''}</a>`;
 const drawList=()=>{

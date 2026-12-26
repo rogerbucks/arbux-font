@@ -84,13 +84,22 @@ def results():
     return out
 
 
+def misses(script):
+    """{check: what is missed} from docs/known-misses/, the list that GitHub's checks keep to."""
+    path = f"{bs.bv.ROOT}/docs/known-misses/{script}.txt"; out = {}
+    for line in open(path, encoding="utf8") if os.path.exists(path) else ():
+        if line.strip() and not line.startswith("#"):
+            check, _, why = (x.strip() for x in line.split("|", 2)); out[check] = re.sub(r"^Listed [^;]*; more in \S+\.md\.\s*", "", why)
+    return out
+
+
 def checks(script, r):
     """The checks as [name, state, words]. The state is ok, look (passed with a remark, or not passed) or wait."""
     said = re.sub(r"Checks (\d) and (\d)\b([^.:]*not passed)", r"Check \1\3. Check \2\3", " ".join([r["reading"], *r["notes"]])); no = lambda n: re.search(rf"Check {n}\b(?! finds the right)", said)
     look = lambda bad, good, words: ["look", words] if bad else ["ok", good]
     fail2 = "not passed" in r["reading"]; care = "read this with care" in r["reading"]
     fail = lambda n: re.search(rf"Check {n}\b[^.]*not passed", said)
-    return [["Every character is there", *look(no(1), "Passed", "Some are missing")],
+    rows = [["Every character is there", *look(no(1), "Passed", "Some are missing")],
             ["A computer can read it", *(["wait", "Not tested"] if r["reading"].lower().startswith("none") else look(fail2 or care, "Passed", "Not passed" if fail2 else "Passed, but a weak test"))],
             ["Shapes match trusted fonts", *look(no(3), "Passed", "Not passed" if fail(3) else "Passed, with a remark")],
             ["Real text joins and stacks", *look(no(4), "Passed", "Not passed" if fail(4) else "Passed, with a remark")],
@@ -98,6 +107,12 @@ def checks(script, r):
                                           look(re.search(r"not all match|differ\b[^.]*from the description", said, re.I), "Passed", "Some forms differ"))],
             ["Clean when zoomed in", *(["wait", "Small dents, to be redrawn"] if re.search(r"zoom faults? left", said, re.I) else ["ok", "Passed"])],
             ["Native readers approve", "wait", "Waiting for readers"]]
+    missed = misses(script); worse = dict(complete=(0, "look", "Some are missing"), reading=(1, "look", "Not passed"), signs=(1, "look", "Not passed"), shape=(2, "look", "Not passed"),
+                                          text=(3, "look", "Not passed"), description=(4, "look", "Some forms differ"), zoom=(5, "wait", "Small dents, to be redrawn"))
+    for check, (i, state, words) in worse.items():
+        if check in missed and rows[i][1] == "ok":              # the notes in docs/ don't mention every miss
+            rows[i][1:] = [state, words]
+    return rows
 
 
 def described(script):
@@ -183,14 +198,15 @@ def one(job):
     s, path, name, r, links = job; region, _, word = place(s); rtl = s in bs.RTL
     if region not in WHERE:
         print(f"Note: {s} is listed under '{region}', which is not in WHERE")
-    code, d = data(s, path, r); pic = picture(path, word, rtl, s in DOWN) if word else None
+    listed = {"reading": "Reading", "signs": "Matching", "shape": "Shapes", "text": "Real text", "description": "Description", "zoom": "Zoomed in", "complete": "Missing"}
+    code, d = data(s, path, r); d["notes"] += [f"{listed[c]}: {why}" for c, why in misses(s).items() if why]; pic = picture(path, word, rtl, s in DOWN) if word else None
     if word and not pic:
         print(f"Note: the font can't show the word for {s}")
     if not pic:
         word = "".join(qa.config(s)["letters"][:4]); pic = picture(path, word, rtl, s in DOWN)
-    d["word"] = word; d.update({"down": True} if s in DOWN else {}); d["font"] = woff2(path); json.dump(d, open(f"{OUT}/scripts/{s}.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    told = {k: d.pop(k) for k in ("checks", "reading", "weak", "notes")}; d["word"] = word; d.update({"down": True} if s in DOWN else {}); d["font"] = woff2(path); json.dump(d, open(f"{OUT}/scripts/{s}.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
     test = links.get(s) or (f"{links['small']}#{s}" if s in links.get("on small", ()) else "")
-    return code, dict(key=s, name=name, region=region, about=about(s), count=int(re.match(r"[\d,]+", r["count"])[0].replace(",", "")), box=pic[0], path=pic[1], look=[c[0] for c in d["checks"] if c[1] == "look"], test=test)
+    return code, dict(key=s, name=name, region=region, about=about(s), count=int(re.match(r"[\d,]+", r["count"])[0].replace(",", "")), box=pic[0], path=pic[1], look=[c[0] for c in told["checks"] if c[1] == "look"], test=test), told
 
 
 def to_do(drawn):
@@ -225,7 +241,8 @@ def main():
         jobs.append((s, path, *found, links))
     with multiprocessing.get_context("fork").Pool(min(4, os.cpu_count())) as pool:
         made = pool.map(one, jobs, chunksize=1)
-    cards = [c for _, c in made]
+    cards = [c for _, c, _ in made]
+    json.dump({c["key"]: told for _, c, told in made}, open(f"{OUT}/results.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))      # apart from the fonts, so that a new result is a small update
     order = [*WHERE, *sorted({c["region"] for c in cards} - {*WHERE, ELSEWHERE}), ELSEWHERE]; cards.sort(key=lambda c: (order.index(c["region"]), c["name"])); rest = to_do([j[1] for j in jobs])
     page = open(f"{HERE}/gallery.html", encoding="utf8").read()
     js = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("},{", "},\n{")
