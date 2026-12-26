@@ -12,7 +12,7 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 |---|---|
 | 1 Complete | Every character Unicode lists for the script |
 | 2 Reading | Text recognition reads dictionary words; Regular must do about as well as the middle trusted font (within 3 per 1,000, or a quarter) |
-| 3 Shape | Same parts and holes as trusted fonts, and closest to the right letter. Passes when no more letters stand out than in a middle trusted font held against the others. Trusted fonts are measured, never copied |
+| 3 Shape | Same parts and holes as trusted fonts, and closest to the right letter. With one trusted font at most 1 letter in 20 may be closest to another letter; with more, it passes when no more letters stand out than in a middle trusted font held against the others. Trusted fonts are measured, never copied |
 | 4 Real text | Direction, joining and marks; nothing touches or leaves the line |
 | Description | From Arabic on, a plain text file beside the font says what each character must look like (✅ Roger, 2026-12-25). `qa_describe.py` measures the finished font against it |
 | Zoomed in | From Thai on, `qa_zoom.py` looks for dents where strokes meet and strokes that poke into a ring. The other checks work at reading size and miss them. Accepted letters are listed in it with the reason |

@@ -48,7 +48,7 @@ FORMS, NOTES = table("""
 1E5F8 / G O .31 .73 .25 .22 M .62 .84 C .57 .58 .31 .30 .06 .05 L .63 .05 / like the digit 2 with a ring for a top
 1E5F9 / G M .00 .94 L .58 .94 C .25 .70 .05 .52 .05 .30 C .05 .13 .15 .05 .31 .05 C .48 .05 .57 .15 .57 .32 O .45 .33 .12 .13 / a bar with a slanting stem whose foot curls round into a ring
 1E5FA / G M .56 .56 C .49 .45 .42 .41 .29 .41 C .14 .41 .05 .50 .05 .67 C .05 .84 .15 .95 .29 .95 C .46 .95 .56 .81 .56 .56 C .56 .24 .42 .05 .17 .05 / like the digit 9
-1E5FF / G O .18 .50 .12 .12 / a small ring in the middle
+1E5FF / G T -.06 -.06 O .18 .50 .12 .12 / a small ring in the middle
 """)
 MARKS_ = {
     0x1E5EE: ("top", "D 0 .13 1.1", "a dot above"),

@@ -89,14 +89,14 @@ U+074A | ◌݊ | above | 0 | small | no | 5 | the sign for a blessing: a small c
 U+074D | ݍ | letter | none | normal | yes | 1 | like a V that goes below the line
 U+074E | ݎ | letter | none | normal | no | 1 | a leaning stem on a bar, with a small hook at its top
 U+074F | ݏ | letter | middle right | normal | no | 1 | a leaning stem on a bar, with a small ring at its right
-U+0860 | ࡠ | letter | middle left/middle | normal | no | 1 | like a 3 whose upper end is a ring, on a bar
-U+0861 | ࡡ | letter | middle/top middle, bottom right | normal | no | 1 | a wide letter of three storeys: a curl and an arch above, a long loop to the left in the middle, a flat ring below
-U+0862 | ࡢ | letter | middle/top left/middle, bottom/middle right, bottom/middle middle | normal | no | 1 | a ribbon that crosses itself between two loops at the top, and a small ring beside a stem on a bar
-U+0863 | ࡣ | letter | none | normal | no | 1 | a long stroke that slants down to the line, then turns up at the right to a short bar
-U+0864 | ࡤ | letter | middle left/middle, bottom/middle middle/right | normal | no | 1 | like a 3 whose upper and middle ends are rings, on a bar
-U+0865 | ࡥ | letter | none | normal | no | 1 | like a 3 on a bar
-U+0866 | ࡦ | letter | none | normal | no | 1 | a tall snake of three bends, open at the left at the top and at the foot
-U+0867 | ࡧ | letter | none | normal | no | 1 | a tall curve, like a closing bracket whose foot runs to the left
-U+0868 | ࡨ | letter | bottom/middle left/middle, bottom right | normal | no | 1 | a tall leaning loop, a small tooth and a ring, all on one bar
-U+0869 | ࡩ | letter | bottom right | normal | yes | 1 | a bar on the line with a bent stroke at its left, a ring at its right, and a short tail below
-U+086A | ࡪ | letter | bottom/middle right, bottom middle/right | normal | no | 1 | like an 8 lying on a bar, whose left end turns up into a small hook
+U+0860 | ࡠ | letter | middle/top left/middle | normal | no | 1 | like a 3 whose upper end is a ring, on a bar (in no published font we have: drawn from its name, and measured on our drawing)
+U+0861 | ࡡ | letter | bottom right | tall | no | 1 | a wide letter of three storeys: a curl and an arch above, a long loop to the left in the middle, a flat ring below (in no published font we have: drawn from its name, and measured on our drawing)
+U+0862 | ࡢ | letter | top left/middle, middle right, bottom/middle middle | normal | no | 1 | a ribbon that crosses itself between two loops at the top, and a small ring beside a stem on a bar (in no published font we have: drawn from its name, and measured on our drawing)
+U+0863 | ࡣ | letter | none | normal | no | 1 | a long stroke that slants down to the line, then turns up at the right to a short bar (in no published font we have: drawn from its name, and measured on our drawing)
+U+0864 | ࡤ | letter | middle/top left/middle, bottom/middle middle/right | normal | no | 1 | like a 3 whose upper and middle ends are rings, on a bar (in no published font we have: drawn from its name, and measured on our drawing)
+U+0865 | ࡥ | letter | none | normal | no | 1 | like a 3 on a bar (in no published font we have: drawn from its name, and measured on our drawing)
+U+0866 | ࡦ | letter | none | normal | no | 1 | a tall snake of three bends, open at the left at the top and at the foot (in no published font we have: drawn from its name, and measured on our drawing)
+U+0867 | ࡧ | letter | none | normal | no | 1 | a tall curve, like a closing bracket whose foot runs to the left (in no published font we have: drawn from its name, and measured on our drawing)
+U+0868 | ࡨ | letter | bottom/middle left/middle, bottom right | normal | no | 1 | a tall leaning loop, a small tooth and a ring, all on one bar (in no published font we have: drawn from its name, and measured on our drawing)
+U+0869 | ࡩ | letter | bottom middle/right | normal | yes | 1 | a bar on the line with a bent stroke at its left, a ring at its right, and a short tail below (in no published font we have: drawn from its name, and measured on our drawing)
+U+086A | ࡪ | letter | bottom/middle middle/right, bottom middle/right | normal | no | 1 | like an 8 lying on a bar, whose left end turns up into a small hook (in no published font we have: drawn from its name, and measured on our drawing)

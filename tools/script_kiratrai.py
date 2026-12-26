@@ -71,7 +71,8 @@ alphabet(globals(), FORMS, words=NOTES, bold=0.72, depth=0.35, pairs=lambda a, b
 METRICS = (1010, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
+# The vowel signs ai, o and au are left out of checks 2 and 3: they break up into two or three signs that are checked on their own.
 QA = dict(
-    code="Krai", ocr=None, letters=[c for c in _l if c not in ""], words=_words, ref="𖵐",
+    code="Krai", ocr=None, letters=[c for c in _l if c not in "\U00016D68\U00016D69\U00016D6A"], words=_words, ref="𖵐",
     trusted=["npm/kanchenjunga"], pointed=_words, room=(-560, 1330))
 ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𖵋𖵍𖵐𖵑𖵠𖵢𖵤𖵶𖵹", "where two strokes meet": "𖵒𖵖𖵡𖵱𖵴"}      # looked at zoomed in (qa_zoom.py)
