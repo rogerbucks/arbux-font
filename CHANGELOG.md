@@ -2,6 +2,11 @@
 
 What changed in each release. `tools/build_release.py` copies the section for the version being released into its notes, and stops if there isn't one.
 
+## Next release
+
+- **More colour in Arbux Colour:** mahjong tiles, dominoes and Chinese chess pieces.
+- **The new emoji of Unicode 18:** lighthouse, meteor, eraser, net, monarch butterfly, pickle, cracking face and two sideways thumbs, in every skin tone.
+
 ## 0.300
 
 - **Playing cards:** all 82, with four suits, jokers, the card back and the tarot trumps, in Arbux Sans and Arbux Mono. Arbux Colour has them in colour.

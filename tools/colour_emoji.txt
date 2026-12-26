@@ -1,5 +1,5 @@
-# Every emoji of Unicode 17.0 recommended for general use, without U+FE0F: code points;group;name.
-# From the Unicode emoji list (emojibase-data 17.0.0, MIT licence). The five skin-tone characters alone are left out.
+# Every emoji of Unicode 18.0 recommended for general use, without U+FE0F: code points;group;name.
+# From Unicode's emoji-test.txt, written by tools/emoji_list.py --update. The five skin-tone characters alone are left out.
 1F600;smileys;grinning face
 1F603;smileys;grinning face with big eyes
 1F604;smileys;grinning face with smiling eyes
@@ -11,6 +11,7 @@
 1F642;smileys;slightly smiling face
 1F643;smileys;upside-down face
 1FAE0;smileys;melting face
+1FAEB;smileys;cracking face
 1F609;smileys;winking face
 1F60A;smileys;smiling face with smiling eyes
 1F607;smileys;smiling face with halo
@@ -345,6 +346,18 @@
 1F44E 1F3FD;people;thumbs down: medium skin tone
 1F44E 1F3FE;people;thumbs down: medium-dark skin tone
 1F44E 1F3FF;people;thumbs down: dark skin tone
+1FAF9;people;leftwards thumb sign
+1FAF9 1F3FB;people;leftwards thumb sign: light skin tone
+1FAF9 1F3FC;people;leftwards thumb sign: medium-light skin tone
+1FAF9 1F3FD;people;leftwards thumb sign: medium skin tone
+1FAF9 1F3FE;people;leftwards thumb sign: medium-dark skin tone
+1FAF9 1F3FF;people;leftwards thumb sign: dark skin tone
+1FAFA;people;rightwards thumb sign
+1FAFA 1F3FB;people;rightwards thumb sign: light skin tone
+1FAFA 1F3FC;people;rightwards thumb sign: medium-light skin tone
+1FAFA 1F3FD;people;rightwards thumb sign: medium skin tone
+1FAFA 1F3FE;people;rightwards thumb sign: medium-dark skin tone
+1FAFA 1F3FF;people;rightwards thumb sign: dark skin tone
 270A;people;raised fist
 270A 1F3FB;people;raised fist: light skin tone
 270A 1F3FC;people;raised fist: medium-light skin tone
@@ -1549,24 +1562,24 @@
 1F6B6 1F3FD 200D 2640;people;woman walking: medium skin tone
 1F6B6 1F3FE 200D 2640;people;woman walking: medium-dark skin tone
 1F6B6 1F3FF 200D 2640;people;woman walking: dark skin tone
-1F6B6 200D 27A1;people;person walking: facing right
-1F6B6 1F3FB 200D 27A1;people;person walking: light skin tone, facing right
-1F6B6 1F3FC 200D 27A1;people;person walking: medium-light skin tone, facing right
-1F6B6 1F3FD 200D 27A1;people;person walking: medium skin tone, facing right
-1F6B6 1F3FE 200D 27A1;people;person walking: medium-dark skin tone, facing right
-1F6B6 1F3FF 200D 27A1;people;person walking: dark skin tone, facing right
-1F6B6 200D 2640 200D 27A1;people;woman walking: facing right
-1F6B6 1F3FB 200D 2640 200D 27A1;people;woman walking: light skin tone, facing right
-1F6B6 1F3FC 200D 2640 200D 27A1;people;woman walking: medium-light skin tone, facing right
-1F6B6 1F3FD 200D 2640 200D 27A1;people;woman walking: medium skin tone, facing right
-1F6B6 1F3FE 200D 2640 200D 27A1;people;woman walking: medium-dark skin tone, facing right
-1F6B6 1F3FF 200D 2640 200D 27A1;people;woman walking: dark skin tone, facing right
-1F6B6 200D 2642 200D 27A1;people;man walking: facing right
-1F6B6 1F3FB 200D 2642 200D 27A1;people;man walking: light skin tone, facing right
-1F6B6 1F3FC 200D 2642 200D 27A1;people;man walking: medium-light skin tone, facing right
-1F6B6 1F3FD 200D 2642 200D 27A1;people;man walking: medium skin tone, facing right
-1F6B6 1F3FE 200D 2642 200D 27A1;people;man walking: medium-dark skin tone, facing right
-1F6B6 1F3FF 200D 2642 200D 27A1;people;man walking: dark skin tone, facing right
+1F6B6 200D 27A1;people;person walking facing right
+1F6B6 1F3FB 200D 27A1;people;person walking facing right: light skin tone
+1F6B6 1F3FC 200D 27A1;people;person walking facing right: medium-light skin tone
+1F6B6 1F3FD 200D 27A1;people;person walking facing right: medium skin tone
+1F6B6 1F3FE 200D 27A1;people;person walking facing right: medium-dark skin tone
+1F6B6 1F3FF 200D 27A1;people;person walking facing right: dark skin tone
+1F6B6 200D 2640 200D 27A1;people;woman walking facing right
+1F6B6 1F3FB 200D 2640 200D 27A1;people;woman walking facing right: light skin tone
+1F6B6 1F3FC 200D 2640 200D 27A1;people;woman walking facing right: medium-light skin tone
+1F6B6 1F3FD 200D 2640 200D 27A1;people;woman walking facing right: medium skin tone
+1F6B6 1F3FE 200D 2640 200D 27A1;people;woman walking facing right: medium-dark skin tone
+1F6B6 1F3FF 200D 2640 200D 27A1;people;woman walking facing right: dark skin tone
+1F6B6 200D 2642 200D 27A1;people;man walking facing right
+1F6B6 1F3FB 200D 2642 200D 27A1;people;man walking facing right: light skin tone
+1F6B6 1F3FC 200D 2642 200D 27A1;people;man walking facing right: medium-light skin tone
+1F6B6 1F3FD 200D 2642 200D 27A1;people;man walking facing right: medium skin tone
+1F6B6 1F3FE 200D 2642 200D 27A1;people;man walking facing right: medium-dark skin tone
+1F6B6 1F3FF 200D 2642 200D 27A1;people;man walking facing right: dark skin tone
 1F9CD;people;person standing
 1F9CD 1F3FB;people;person standing: light skin tone
 1F9CD 1F3FC;people;person standing: medium-light skin tone
@@ -1603,132 +1616,132 @@
 1F9CE 1F3FD 200D 2640;people;woman kneeling: medium skin tone
 1F9CE 1F3FE 200D 2640;people;woman kneeling: medium-dark skin tone
 1F9CE 1F3FF 200D 2640;people;woman kneeling: dark skin tone
-1F9CE 200D 27A1;people;person kneeling: facing right
-1F9CE 1F3FB 200D 27A1;people;person kneeling: light skin tone, facing right
-1F9CE 1F3FC 200D 27A1;people;person kneeling: medium-light skin tone, facing right
-1F9CE 1F3FD 200D 27A1;people;person kneeling: medium skin tone, facing right
-1F9CE 1F3FE 200D 27A1;people;person kneeling: medium-dark skin tone, facing right
-1F9CE 1F3FF 200D 27A1;people;person kneeling: dark skin tone, facing right
-1F9CE 200D 2640 200D 27A1;people;woman kneeling: facing right
-1F9CE 1F3FB 200D 2640 200D 27A1;people;woman kneeling: light skin tone, facing right
-1F9CE 1F3FC 200D 2640 200D 27A1;people;woman kneeling: medium-light skin tone, facing right
-1F9CE 1F3FD 200D 2640 200D 27A1;people;woman kneeling: medium skin tone, facing right
-1F9CE 1F3FE 200D 2640 200D 27A1;people;woman kneeling: medium-dark skin tone, facing right
-1F9CE 1F3FF 200D 2640 200D 27A1;people;woman kneeling: dark skin tone, facing right
-1F9CE 200D 2642 200D 27A1;people;man kneeling: facing right
-1F9CE 1F3FB 200D 2642 200D 27A1;people;man kneeling: light skin tone, facing right
-1F9CE 1F3FC 200D 2642 200D 27A1;people;man kneeling: medium-light skin tone, facing right
-1F9CE 1F3FD 200D 2642 200D 27A1;people;man kneeling: medium skin tone, facing right
-1F9CE 1F3FE 200D 2642 200D 27A1;people;man kneeling: medium-dark skin tone, facing right
-1F9CE 1F3FF 200D 2642 200D 27A1;people;man kneeling: dark skin tone, facing right
+1F9CE 200D 27A1;people;person kneeling facing right
+1F9CE 1F3FB 200D 27A1;people;person kneeling facing right: light skin tone
+1F9CE 1F3FC 200D 27A1;people;person kneeling facing right: medium-light skin tone
+1F9CE 1F3FD 200D 27A1;people;person kneeling facing right: medium skin tone
+1F9CE 1F3FE 200D 27A1;people;person kneeling facing right: medium-dark skin tone
+1F9CE 1F3FF 200D 27A1;people;person kneeling facing right: dark skin tone
+1F9CE 200D 2640 200D 27A1;people;woman kneeling facing right
+1F9CE 1F3FB 200D 2640 200D 27A1;people;woman kneeling facing right: light skin tone
+1F9CE 1F3FC 200D 2640 200D 27A1;people;woman kneeling facing right: medium-light skin tone
+1F9CE 1F3FD 200D 2640 200D 27A1;people;woman kneeling facing right: medium skin tone
+1F9CE 1F3FE 200D 2640 200D 27A1;people;woman kneeling facing right: medium-dark skin tone
+1F9CE 1F3FF 200D 2640 200D 27A1;people;woman kneeling facing right: dark skin tone
+1F9CE 200D 2642 200D 27A1;people;man kneeling facing right
+1F9CE 1F3FB 200D 2642 200D 27A1;people;man kneeling facing right: light skin tone
+1F9CE 1F3FC 200D 2642 200D 27A1;people;man kneeling facing right: medium-light skin tone
+1F9CE 1F3FD 200D 2642 200D 27A1;people;man kneeling facing right: medium skin tone
+1F9CE 1F3FE 200D 2642 200D 27A1;people;man kneeling facing right: medium-dark skin tone
+1F9CE 1F3FF 200D 2642 200D 27A1;people;man kneeling facing right: dark skin tone
 1F9D1 200D 1F9AF;people;person with white cane
 1F9D1 1F3FB 200D 1F9AF;people;person with white cane: light skin tone
 1F9D1 1F3FC 200D 1F9AF;people;person with white cane: medium-light skin tone
 1F9D1 1F3FD 200D 1F9AF;people;person with white cane: medium skin tone
 1F9D1 1F3FE 200D 1F9AF;people;person with white cane: medium-dark skin tone
 1F9D1 1F3FF 200D 1F9AF;people;person with white cane: dark skin tone
-1F9D1 200D 1F9AF 200D 27A1;people;person with white cane: facing right
-1F9D1 1F3FB 200D 1F9AF 200D 27A1;people;person with white cane: light skin tone, facing right
-1F9D1 1F3FC 200D 1F9AF 200D 27A1;people;person with white cane: medium-light skin tone, facing right
-1F9D1 1F3FD 200D 1F9AF 200D 27A1;people;person with white cane: medium skin tone, facing right
-1F9D1 1F3FE 200D 1F9AF 200D 27A1;people;person with white cane: medium-dark skin tone, facing right
-1F9D1 1F3FF 200D 1F9AF 200D 27A1;people;person with white cane: dark skin tone, facing right
+1F9D1 200D 1F9AF 200D 27A1;people;person with white cane facing right
+1F9D1 1F3FB 200D 1F9AF 200D 27A1;people;person with white cane facing right: light skin tone
+1F9D1 1F3FC 200D 1F9AF 200D 27A1;people;person with white cane facing right: medium-light skin tone
+1F9D1 1F3FD 200D 1F9AF 200D 27A1;people;person with white cane facing right: medium skin tone
+1F9D1 1F3FE 200D 1F9AF 200D 27A1;people;person with white cane facing right: medium-dark skin tone
+1F9D1 1F3FF 200D 1F9AF 200D 27A1;people;person with white cane facing right: dark skin tone
 1F468 200D 1F9AF;people;man with white cane
 1F468 1F3FB 200D 1F9AF;people;man with white cane: light skin tone
 1F468 1F3FC 200D 1F9AF;people;man with white cane: medium-light skin tone
 1F468 1F3FD 200D 1F9AF;people;man with white cane: medium skin tone
 1F468 1F3FE 200D 1F9AF;people;man with white cane: medium-dark skin tone
 1F468 1F3FF 200D 1F9AF;people;man with white cane: dark skin tone
-1F468 200D 1F9AF 200D 27A1;people;man with white cane: facing right
-1F468 1F3FB 200D 1F9AF 200D 27A1;people;man with white cane: light skin tone, facing right
-1F468 1F3FC 200D 1F9AF 200D 27A1;people;man with white cane: medium-light skin tone, facing right
-1F468 1F3FD 200D 1F9AF 200D 27A1;people;man with white cane: medium skin tone, facing right
-1F468 1F3FE 200D 1F9AF 200D 27A1;people;man with white cane: medium-dark skin tone, facing right
-1F468 1F3FF 200D 1F9AF 200D 27A1;people;man with white cane: dark skin tone, facing right
+1F468 200D 1F9AF 200D 27A1;people;man with white cane facing right
+1F468 1F3FB 200D 1F9AF 200D 27A1;people;man with white cane facing right: light skin tone
+1F468 1F3FC 200D 1F9AF 200D 27A1;people;man with white cane facing right: medium-light skin tone
+1F468 1F3FD 200D 1F9AF 200D 27A1;people;man with white cane facing right: medium skin tone
+1F468 1F3FE 200D 1F9AF 200D 27A1;people;man with white cane facing right: medium-dark skin tone
+1F468 1F3FF 200D 1F9AF 200D 27A1;people;man with white cane facing right: dark skin tone
 1F469 200D 1F9AF;people;woman with white cane
 1F469 1F3FB 200D 1F9AF;people;woman with white cane: light skin tone
 1F469 1F3FC 200D 1F9AF;people;woman with white cane: medium-light skin tone
 1F469 1F3FD 200D 1F9AF;people;woman with white cane: medium skin tone
 1F469 1F3FE 200D 1F9AF;people;woman with white cane: medium-dark skin tone
 1F469 1F3FF 200D 1F9AF;people;woman with white cane: dark skin tone
-1F469 200D 1F9AF 200D 27A1;people;woman with white cane: facing right
-1F469 1F3FB 200D 1F9AF 200D 27A1;people;woman with white cane: light skin tone, facing right
-1F469 1F3FC 200D 1F9AF 200D 27A1;people;woman with white cane: medium-light skin tone, facing right
-1F469 1F3FD 200D 1F9AF 200D 27A1;people;woman with white cane: medium skin tone, facing right
-1F469 1F3FE 200D 1F9AF 200D 27A1;people;woman with white cane: medium-dark skin tone, facing right
-1F469 1F3FF 200D 1F9AF 200D 27A1;people;woman with white cane: dark skin tone, facing right
+1F469 200D 1F9AF 200D 27A1;people;woman with white cane facing right
+1F469 1F3FB 200D 1F9AF 200D 27A1;people;woman with white cane facing right: light skin tone
+1F469 1F3FC 200D 1F9AF 200D 27A1;people;woman with white cane facing right: medium-light skin tone
+1F469 1F3FD 200D 1F9AF 200D 27A1;people;woman with white cane facing right: medium skin tone
+1F469 1F3FE 200D 1F9AF 200D 27A1;people;woman with white cane facing right: medium-dark skin tone
+1F469 1F3FF 200D 1F9AF 200D 27A1;people;woman with white cane facing right: dark skin tone
 1F9D1 200D 1F9BC;people;person in motorized wheelchair
 1F9D1 1F3FB 200D 1F9BC;people;person in motorized wheelchair: light skin tone
 1F9D1 1F3FC 200D 1F9BC;people;person in motorized wheelchair: medium-light skin tone
 1F9D1 1F3FD 200D 1F9BC;people;person in motorized wheelchair: medium skin tone
 1F9D1 1F3FE 200D 1F9BC;people;person in motorized wheelchair: medium-dark skin tone
 1F9D1 1F3FF 200D 1F9BC;people;person in motorized wheelchair: dark skin tone
-1F9D1 200D 1F9BC 200D 27A1;people;person in motorized wheelchair: facing right
-1F9D1 1F3FB 200D 1F9BC 200D 27A1;people;person in motorized wheelchair: light skin tone, facing right
-1F9D1 1F3FC 200D 1F9BC 200D 27A1;people;person in motorized wheelchair: medium-light skin tone, facing right
-1F9D1 1F3FD 200D 1F9BC 200D 27A1;people;person in motorized wheelchair: medium skin tone, facing right
-1F9D1 1F3FE 200D 1F9BC 200D 27A1;people;person in motorized wheelchair: medium-dark skin tone, facing right
-1F9D1 1F3FF 200D 1F9BC 200D 27A1;people;person in motorized wheelchair: dark skin tone, facing right
+1F9D1 200D 1F9BC 200D 27A1;people;person in motorized wheelchair facing right
+1F9D1 1F3FB 200D 1F9BC 200D 27A1;people;person in motorized wheelchair facing right: light skin tone
+1F9D1 1F3FC 200D 1F9BC 200D 27A1;people;person in motorized wheelchair facing right: medium-light skin tone
+1F9D1 1F3FD 200D 1F9BC 200D 27A1;people;person in motorized wheelchair facing right: medium skin tone
+1F9D1 1F3FE 200D 1F9BC 200D 27A1;people;person in motorized wheelchair facing right: medium-dark skin tone
+1F9D1 1F3FF 200D 1F9BC 200D 27A1;people;person in motorized wheelchair facing right: dark skin tone
 1F468 200D 1F9BC;people;man in motorized wheelchair
 1F468 1F3FB 200D 1F9BC;people;man in motorized wheelchair: light skin tone
 1F468 1F3FC 200D 1F9BC;people;man in motorized wheelchair: medium-light skin tone
 1F468 1F3FD 200D 1F9BC;people;man in motorized wheelchair: medium skin tone
 1F468 1F3FE 200D 1F9BC;people;man in motorized wheelchair: medium-dark skin tone
 1F468 1F3FF 200D 1F9BC;people;man in motorized wheelchair: dark skin tone
-1F468 200D 1F9BC 200D 27A1;people;man in motorized wheelchair: facing right
-1F468 1F3FB 200D 1F9BC 200D 27A1;people;man in motorized wheelchair: light skin tone, facing right
-1F468 1F3FC 200D 1F9BC 200D 27A1;people;man in motorized wheelchair: medium-light skin tone, facing right
-1F468 1F3FD 200D 1F9BC 200D 27A1;people;man in motorized wheelchair: medium skin tone, facing right
-1F468 1F3FE 200D 1F9BC 200D 27A1;people;man in motorized wheelchair: medium-dark skin tone, facing right
-1F468 1F3FF 200D 1F9BC 200D 27A1;people;man in motorized wheelchair: dark skin tone, facing right
+1F468 200D 1F9BC 200D 27A1;people;man in motorized wheelchair facing right
+1F468 1F3FB 200D 1F9BC 200D 27A1;people;man in motorized wheelchair facing right: light skin tone
+1F468 1F3FC 200D 1F9BC 200D 27A1;people;man in motorized wheelchair facing right: medium-light skin tone
+1F468 1F3FD 200D 1F9BC 200D 27A1;people;man in motorized wheelchair facing right: medium skin tone
+1F468 1F3FE 200D 1F9BC 200D 27A1;people;man in motorized wheelchair facing right: medium-dark skin tone
+1F468 1F3FF 200D 1F9BC 200D 27A1;people;man in motorized wheelchair facing right: dark skin tone
 1F469 200D 1F9BC;people;woman in motorized wheelchair
 1F469 1F3FB 200D 1F9BC;people;woman in motorized wheelchair: light skin tone
 1F469 1F3FC 200D 1F9BC;people;woman in motorized wheelchair: medium-light skin tone
 1F469 1F3FD 200D 1F9BC;people;woman in motorized wheelchair: medium skin tone
 1F469 1F3FE 200D 1F9BC;people;woman in motorized wheelchair: medium-dark skin tone
 1F469 1F3FF 200D 1F9BC;people;woman in motorized wheelchair: dark skin tone
-1F469 200D 1F9BC 200D 27A1;people;woman in motorized wheelchair: facing right
-1F469 1F3FB 200D 1F9BC 200D 27A1;people;woman in motorized wheelchair: light skin tone, facing right
-1F469 1F3FC 200D 1F9BC 200D 27A1;people;woman in motorized wheelchair: medium-light skin tone, facing right
-1F469 1F3FD 200D 1F9BC 200D 27A1;people;woman in motorized wheelchair: medium skin tone, facing right
-1F469 1F3FE 200D 1F9BC 200D 27A1;people;woman in motorized wheelchair: medium-dark skin tone, facing right
-1F469 1F3FF 200D 1F9BC 200D 27A1;people;woman in motorized wheelchair: dark skin tone, facing right
+1F469 200D 1F9BC 200D 27A1;people;woman in motorized wheelchair facing right
+1F469 1F3FB 200D 1F9BC 200D 27A1;people;woman in motorized wheelchair facing right: light skin tone
+1F469 1F3FC 200D 1F9BC 200D 27A1;people;woman in motorized wheelchair facing right: medium-light skin tone
+1F469 1F3FD 200D 1F9BC 200D 27A1;people;woman in motorized wheelchair facing right: medium skin tone
+1F469 1F3FE 200D 1F9BC 200D 27A1;people;woman in motorized wheelchair facing right: medium-dark skin tone
+1F469 1F3FF 200D 1F9BC 200D 27A1;people;woman in motorized wheelchair facing right: dark skin tone
 1F9D1 200D 1F9BD;people;person in manual wheelchair
 1F9D1 1F3FB 200D 1F9BD;people;person in manual wheelchair: light skin tone
 1F9D1 1F3FC 200D 1F9BD;people;person in manual wheelchair: medium-light skin tone
 1F9D1 1F3FD 200D 1F9BD;people;person in manual wheelchair: medium skin tone
 1F9D1 1F3FE 200D 1F9BD;people;person in manual wheelchair: medium-dark skin tone
 1F9D1 1F3FF 200D 1F9BD;people;person in manual wheelchair: dark skin tone
-1F9D1 200D 1F9BD 200D 27A1;people;person in manual wheelchair: facing right
-1F9D1 1F3FB 200D 1F9BD 200D 27A1;people;person in manual wheelchair: light skin tone, facing right
-1F9D1 1F3FC 200D 1F9BD 200D 27A1;people;person in manual wheelchair: medium-light skin tone, facing right
-1F9D1 1F3FD 200D 1F9BD 200D 27A1;people;person in manual wheelchair: medium skin tone, facing right
-1F9D1 1F3FE 200D 1F9BD 200D 27A1;people;person in manual wheelchair: medium-dark skin tone, facing right
-1F9D1 1F3FF 200D 1F9BD 200D 27A1;people;person in manual wheelchair: dark skin tone, facing right
+1F9D1 200D 1F9BD 200D 27A1;people;person in manual wheelchair facing right
+1F9D1 1F3FB 200D 1F9BD 200D 27A1;people;person in manual wheelchair facing right: light skin tone
+1F9D1 1F3FC 200D 1F9BD 200D 27A1;people;person in manual wheelchair facing right: medium-light skin tone
+1F9D1 1F3FD 200D 1F9BD 200D 27A1;people;person in manual wheelchair facing right: medium skin tone
+1F9D1 1F3FE 200D 1F9BD 200D 27A1;people;person in manual wheelchair facing right: medium-dark skin tone
+1F9D1 1F3FF 200D 1F9BD 200D 27A1;people;person in manual wheelchair facing right: dark skin tone
 1F468 200D 1F9BD;people;man in manual wheelchair
 1F468 1F3FB 200D 1F9BD;people;man in manual wheelchair: light skin tone
 1F468 1F3FC 200D 1F9BD;people;man in manual wheelchair: medium-light skin tone
 1F468 1F3FD 200D 1F9BD;people;man in manual wheelchair: medium skin tone
 1F468 1F3FE 200D 1F9BD;people;man in manual wheelchair: medium-dark skin tone
 1F468 1F3FF 200D 1F9BD;people;man in manual wheelchair: dark skin tone
-1F468 200D 1F9BD 200D 27A1;people;man in manual wheelchair: facing right
-1F468 1F3FB 200D 1F9BD 200D 27A1;people;man in manual wheelchair: light skin tone, facing right
-1F468 1F3FC 200D 1F9BD 200D 27A1;people;man in manual wheelchair: medium-light skin tone, facing right
-1F468 1F3FD 200D 1F9BD 200D 27A1;people;man in manual wheelchair: medium skin tone, facing right
-1F468 1F3FE 200D 1F9BD 200D 27A1;people;man in manual wheelchair: medium-dark skin tone, facing right
-1F468 1F3FF 200D 1F9BD 200D 27A1;people;man in manual wheelchair: dark skin tone, facing right
+1F468 200D 1F9BD 200D 27A1;people;man in manual wheelchair facing right
+1F468 1F3FB 200D 1F9BD 200D 27A1;people;man in manual wheelchair facing right: light skin tone
+1F468 1F3FC 200D 1F9BD 200D 27A1;people;man in manual wheelchair facing right: medium-light skin tone
+1F468 1F3FD 200D 1F9BD 200D 27A1;people;man in manual wheelchair facing right: medium skin tone
+1F468 1F3FE 200D 1F9BD 200D 27A1;people;man in manual wheelchair facing right: medium-dark skin tone
+1F468 1F3FF 200D 1F9BD 200D 27A1;people;man in manual wheelchair facing right: dark skin tone
 1F469 200D 1F9BD;people;woman in manual wheelchair
 1F469 1F3FB 200D 1F9BD;people;woman in manual wheelchair: light skin tone
 1F469 1F3FC 200D 1F9BD;people;woman in manual wheelchair: medium-light skin tone
 1F469 1F3FD 200D 1F9BD;people;woman in manual wheelchair: medium skin tone
 1F469 1F3FE 200D 1F9BD;people;woman in manual wheelchair: medium-dark skin tone
 1F469 1F3FF 200D 1F9BD;people;woman in manual wheelchair: dark skin tone
-1F469 200D 1F9BD 200D 27A1;people;woman in manual wheelchair: facing right
-1F469 1F3FB 200D 1F9BD 200D 27A1;people;woman in manual wheelchair: light skin tone, facing right
-1F469 1F3FC 200D 1F9BD 200D 27A1;people;woman in manual wheelchair: medium-light skin tone, facing right
-1F469 1F3FD 200D 1F9BD 200D 27A1;people;woman in manual wheelchair: medium skin tone, facing right
-1F469 1F3FE 200D 1F9BD 200D 27A1;people;woman in manual wheelchair: medium-dark skin tone, facing right
-1F469 1F3FF 200D 1F9BD 200D 27A1;people;woman in manual wheelchair: dark skin tone, facing right
+1F469 200D 1F9BD 200D 27A1;people;woman in manual wheelchair facing right
+1F469 1F3FB 200D 1F9BD 200D 27A1;people;woman in manual wheelchair facing right: light skin tone
+1F469 1F3FC 200D 1F9BD 200D 27A1;people;woman in manual wheelchair facing right: medium-light skin tone
+1F469 1F3FD 200D 1F9BD 200D 27A1;people;woman in manual wheelchair facing right: medium skin tone
+1F469 1F3FE 200D 1F9BD 200D 27A1;people;woman in manual wheelchair facing right: medium-dark skin tone
+1F469 1F3FF 200D 1F9BD 200D 27A1;people;woman in manual wheelchair facing right: dark skin tone
 1F3C3;people;person running
 1F3C3 1F3FB;people;person running: light skin tone
 1F3C3 1F3FC;people;person running: medium-light skin tone
@@ -1747,24 +1760,24 @@
 1F3C3 1F3FD 200D 2640;people;woman running: medium skin tone
 1F3C3 1F3FE 200D 2640;people;woman running: medium-dark skin tone
 1F3C3 1F3FF 200D 2640;people;woman running: dark skin tone
-1F3C3 200D 27A1;people;person running: facing right
-1F3C3 1F3FB 200D 27A1;people;person running: light skin tone, facing right
-1F3C3 1F3FC 200D 27A1;people;person running: medium-light skin tone, facing right
-1F3C3 1F3FD 200D 27A1;people;person running: medium skin tone, facing right
-1F3C3 1F3FE 200D 27A1;people;person running: medium-dark skin tone, facing right
-1F3C3 1F3FF 200D 27A1;people;person running: dark skin tone, facing right
-1F3C3 200D 2640 200D 27A1;people;woman running: facing right
-1F3C3 1F3FB 200D 2640 200D 27A1;people;woman running: light skin tone, facing right
-1F3C3 1F3FC 200D 2640 200D 27A1;people;woman running: medium-light skin tone, facing right
-1F3C3 1F3FD 200D 2640 200D 27A1;people;woman running: medium skin tone, facing right
-1F3C3 1F3FE 200D 2640 200D 27A1;people;woman running: medium-dark skin tone, facing right
-1F3C3 1F3FF 200D 2640 200D 27A1;people;woman running: dark skin tone, facing right
-1F3C3 200D 2642 200D 27A1;people;man running: facing right
-1F3C3 1F3FB 200D 2642 200D 27A1;people;man running: light skin tone, facing right
-1F3C3 1F3FC 200D 2642 200D 27A1;people;man running: medium-light skin tone, facing right
-1F3C3 1F3FD 200D 2642 200D 27A1;people;man running: medium skin tone, facing right
-1F3C3 1F3FE 200D 2642 200D 27A1;people;man running: medium-dark skin tone, facing right
-1F3C3 1F3FF 200D 2642 200D 27A1;people;man running: dark skin tone, facing right
+1F3C3 200D 27A1;people;person running facing right
+1F3C3 1F3FB 200D 27A1;people;person running facing right: light skin tone
+1F3C3 1F3FC 200D 27A1;people;person running facing right: medium-light skin tone
+1F3C3 1F3FD 200D 27A1;people;person running facing right: medium skin tone
+1F3C3 1F3FE 200D 27A1;people;person running facing right: medium-dark skin tone
+1F3C3 1F3FF 200D 27A1;people;person running facing right: dark skin tone
+1F3C3 200D 2640 200D 27A1;people;woman running facing right
+1F3C3 1F3FB 200D 2640 200D 27A1;people;woman running facing right: light skin tone
+1F3C3 1F3FC 200D 2640 200D 27A1;people;woman running facing right: medium-light skin tone
+1F3C3 1F3FD 200D 2640 200D 27A1;people;woman running facing right: medium skin tone
+1F3C3 1F3FE 200D 2640 200D 27A1;people;woman running facing right: medium-dark skin tone
+1F3C3 1F3FF 200D 2640 200D 27A1;people;woman running facing right: dark skin tone
+1F3C3 200D 2642 200D 27A1;people;man running facing right
+1F3C3 1F3FB 200D 2642 200D 27A1;people;man running facing right: light skin tone
+1F3C3 1F3FC 200D 2642 200D 27A1;people;man running facing right: medium-light skin tone
+1F3C3 1F3FD 200D 2642 200D 27A1;people;man running facing right: medium skin tone
+1F3C3 1F3FE 200D 2642 200D 27A1;people;man running facing right: medium-dark skin tone
+1F3C3 1F3FF 200D 2642 200D 27A1;people;man running facing right: dark skin tone
 1F9D1 200D 1FA70;people;ballet dancer
 1F9D1 1F3FB 200D 1FA70;people;ballet dancer: light skin tone
 1F9D1 1F3FC 200D 1FA70;people;ballet dancer: medium-light skin tone
@@ -1795,6 +1808,18 @@
 1F46F 1F3FD;people;people with bunny ears: medium skin tone
 1F46F 1F3FE;people;people with bunny ears: medium-dark skin tone
 1F46F 1F3FF;people;people with bunny ears: dark skin tone
+1F46F 200D 2642;people;men with bunny ears
+1F46F 1F3FB 200D 2642;people;men with bunny ears: light skin tone
+1F46F 1F3FC 200D 2642;people;men with bunny ears: medium-light skin tone
+1F46F 1F3FD 200D 2642;people;men with bunny ears: medium skin tone
+1F46F 1F3FE 200D 2642;people;men with bunny ears: medium-dark skin tone
+1F46F 1F3FF 200D 2642;people;men with bunny ears: dark skin tone
+1F46F 200D 2640;people;women with bunny ears
+1F46F 1F3FB 200D 2640;people;women with bunny ears: light skin tone
+1F46F 1F3FC 200D 2640;people;women with bunny ears: medium-light skin tone
+1F46F 1F3FD 200D 2640;people;women with bunny ears: medium skin tone
+1F46F 1F3FE 200D 2640;people;women with bunny ears: medium-dark skin tone
+1F46F 1F3FF 200D 2640;people;women with bunny ears: dark skin tone
 1F9D1 1F3FB 200D 1F430 200D 1F9D1 1F3FC;people;people with bunny ears: light skin tone, medium-light skin tone
 1F9D1 1F3FB 200D 1F430 200D 1F9D1 1F3FD;people;people with bunny ears: light skin tone, medium skin tone
 1F9D1 1F3FB 200D 1F430 200D 1F9D1 1F3FE;people;people with bunny ears: light skin tone, medium-dark skin tone
@@ -1815,7 +1840,6 @@
 1F9D1 1F3FF 200D 1F430 200D 1F9D1 1F3FC;people;people with bunny ears: dark skin tone, medium-light skin tone
 1F9D1 1F3FF 200D 1F430 200D 1F9D1 1F3FD;people;people with bunny ears: dark skin tone, medium skin tone
 1F9D1 1F3FF 200D 1F430 200D 1F9D1 1F3FE;people;people with bunny ears: dark skin tone, medium-dark skin tone
-1F46F 200D 2642;people;men with bunny ears
 1F468 1F3FB 200D 1F430 200D 1F468 1F3FC;people;men with bunny ears: light skin tone, medium-light skin tone
 1F468 1F3FB 200D 1F430 200D 1F468 1F3FD;people;men with bunny ears: light skin tone, medium skin tone
 1F468 1F3FB 200D 1F430 200D 1F468 1F3FE;people;men with bunny ears: light skin tone, medium-dark skin tone
@@ -1836,12 +1860,6 @@
 1F468 1F3FF 200D 1F430 200D 1F468 1F3FC;people;men with bunny ears: dark skin tone, medium-light skin tone
 1F468 1F3FF 200D 1F430 200D 1F468 1F3FD;people;men with bunny ears: dark skin tone, medium skin tone
 1F468 1F3FF 200D 1F430 200D 1F468 1F3FE;people;men with bunny ears: dark skin tone, medium-dark skin tone
-1F46F 1F3FB 200D 2642;people;men with bunny ears: light skin tone
-1F46F 1F3FC 200D 2642;people;men with bunny ears: medium-light skin tone
-1F46F 1F3FD 200D 2642;people;men with bunny ears: medium skin tone
-1F46F 1F3FE 200D 2642;people;men with bunny ears: medium-dark skin tone
-1F46F 1F3FF 200D 2642;people;men with bunny ears: dark skin tone
-1F46F 200D 2640;people;women with bunny ears
 1F469 1F3FB 200D 1F430 200D 1F469 1F3FC;people;women with bunny ears: light skin tone, medium-light skin tone
 1F469 1F3FB 200D 1F430 200D 1F469 1F3FD;people;women with bunny ears: light skin tone, medium skin tone
 1F469 1F3FB 200D 1F430 200D 1F469 1F3FE;people;women with bunny ears: light skin tone, medium-dark skin tone
@@ -1862,11 +1880,6 @@
 1F469 1F3FF 200D 1F430 200D 1F469 1F3FC;people;women with bunny ears: dark skin tone, medium-light skin tone
 1F469 1F3FF 200D 1F430 200D 1F469 1F3FD;people;women with bunny ears: dark skin tone, medium skin tone
 1F469 1F3FF 200D 1F430 200D 1F469 1F3FE;people;women with bunny ears: dark skin tone, medium-dark skin tone
-1F46F 1F3FB 200D 2640;people;women with bunny ears: light skin tone
-1F46F 1F3FC 200D 2640;people;women with bunny ears: medium-light skin tone
-1F46F 1F3FD 200D 2640;people;women with bunny ears: medium skin tone
-1F46F 1F3FE 200D 2640;people;women with bunny ears: medium-dark skin tone
-1F46F 1F3FF 200D 2640;people;women with bunny ears: dark skin tone
 1F9D6;people;person in steamy room
 1F9D6 1F3FB;people;person in steamy room: light skin tone
 1F9D6 1F3FC;people;person in steamy room: medium-light skin tone
@@ -2085,6 +2098,18 @@
 1F93C 1F3FD;people;people wrestling: medium skin tone
 1F93C 1F3FE;people;people wrestling: medium-dark skin tone
 1F93C 1F3FF;people;people wrestling: dark skin tone
+1F93C 200D 2642;people;men wrestling
+1F93C 1F3FB 200D 2642;people;men wrestling: light skin tone
+1F93C 1F3FC 200D 2642;people;men wrestling: medium-light skin tone
+1F93C 1F3FD 200D 2642;people;men wrestling: medium skin tone
+1F93C 1F3FE 200D 2642;people;men wrestling: medium-dark skin tone
+1F93C 1F3FF 200D 2642;people;men wrestling: dark skin tone
+1F93C 200D 2640;people;women wrestling
+1F93C 1F3FB 200D 2640;people;women wrestling: light skin tone
+1F93C 1F3FC 200D 2640;people;women wrestling: medium-light skin tone
+1F93C 1F3FD 200D 2640;people;women wrestling: medium skin tone
+1F93C 1F3FE 200D 2640;people;women wrestling: medium-dark skin tone
+1F93C 1F3FF 200D 2640;people;women wrestling: dark skin tone
 1F9D1 1F3FB 200D 1FAEF 200D 1F9D1 1F3FC;people;people wrestling: light skin tone, medium-light skin tone
 1F9D1 1F3FB 200D 1FAEF 200D 1F9D1 1F3FD;people;people wrestling: light skin tone, medium skin tone
 1F9D1 1F3FB 200D 1FAEF 200D 1F9D1 1F3FE;people;people wrestling: light skin tone, medium-dark skin tone
@@ -2105,7 +2130,6 @@
 1F9D1 1F3FF 200D 1FAEF 200D 1F9D1 1F3FC;people;people wrestling: dark skin tone, medium-light skin tone
 1F9D1 1F3FF 200D 1FAEF 200D 1F9D1 1F3FD;people;people wrestling: dark skin tone, medium skin tone
 1F9D1 1F3FF 200D 1FAEF 200D 1F9D1 1F3FE;people;people wrestling: dark skin tone, medium-dark skin tone
-1F93C 200D 2642;people;men wrestling
 1F468 1F3FB 200D 1FAEF 200D 1F468 1F3FC;people;men wrestling: light skin tone, medium-light skin tone
 1F468 1F3FB 200D 1FAEF 200D 1F468 1F3FD;people;men wrestling: light skin tone, medium skin tone
 1F468 1F3FB 200D 1FAEF 200D 1F468 1F3FE;people;men wrestling: light skin tone, medium-dark skin tone
@@ -2126,12 +2150,6 @@
 1F468 1F3FF 200D 1FAEF 200D 1F468 1F3FC;people;men wrestling: dark skin tone, medium-light skin tone
 1F468 1F3FF 200D 1FAEF 200D 1F468 1F3FD;people;men wrestling: dark skin tone, medium skin tone
 1F468 1F3FF 200D 1FAEF 200D 1F468 1F3FE;people;men wrestling: dark skin tone, medium-dark skin tone
-1F93C 1F3FB 200D 2642;people;men wrestling: light skin tone
-1F93C 1F3FC 200D 2642;people;men wrestling: medium-light skin tone
-1F93C 1F3FD 200D 2642;people;men wrestling: medium skin tone
-1F93C 1F3FE 200D 2642;people;men wrestling: medium-dark skin tone
-1F93C 1F3FF 200D 2642;people;men wrestling: dark skin tone
-1F93C 200D 2640;people;women wrestling
 1F469 1F3FB 200D 1FAEF 200D 1F469 1F3FC;people;women wrestling: light skin tone, medium-light skin tone
 1F469 1F3FB 200D 1FAEF 200D 1F469 1F3FD;people;women wrestling: light skin tone, medium skin tone
 1F469 1F3FB 200D 1FAEF 200D 1F469 1F3FE;people;women wrestling: light skin tone, medium-dark skin tone
@@ -2152,11 +2170,6 @@
 1F469 1F3FF 200D 1FAEF 200D 1F469 1F3FC;people;women wrestling: dark skin tone, medium-light skin tone
 1F469 1F3FF 200D 1FAEF 200D 1F469 1F3FD;people;women wrestling: dark skin tone, medium skin tone
 1F469 1F3FF 200D 1FAEF 200D 1F469 1F3FE;people;women wrestling: dark skin tone, medium-dark skin tone
-1F93C 1F3FB 200D 2640;people;women wrestling: light skin tone
-1F93C 1F3FC 200D 2640;people;women wrestling: medium-light skin tone
-1F93C 1F3FD 200D 2640;people;women wrestling: medium skin tone
-1F93C 1F3FE 200D 2640;people;women wrestling: medium-dark skin tone
-1F93C 1F3FF 200D 2640;people;women wrestling: dark skin tone
 1F93D;people;person playing water polo
 1F93D 1F3FB;people;person playing water polo: light skin tone
 1F93D 1F3FC;people;person playing water polo: medium-light skin tone
@@ -2269,82 +2282,82 @@
 1F9D1 1F3FF 200D 1F91D 200D 1F9D1 1F3FF;people;people holding hands: dark skin tone
 1F46D;people;women holding hands
 1F46D 1F3FB;people;women holding hands: light skin tone
-1F46D 1F3FC;people;women holding hands: medium-light skin tone
-1F46D 1F3FD;people;women holding hands: medium skin tone
-1F46D 1F3FE;people;women holding hands: medium-dark skin tone
-1F46D 1F3FF;people;women holding hands: dark skin tone
 1F469 1F3FB 200D 1F91D 200D 1F469 1F3FC;people;women holding hands: light skin tone, medium-light skin tone
 1F469 1F3FB 200D 1F91D 200D 1F469 1F3FD;people;women holding hands: light skin tone, medium skin tone
 1F469 1F3FB 200D 1F91D 200D 1F469 1F3FE;people;women holding hands: light skin tone, medium-dark skin tone
 1F469 1F3FB 200D 1F91D 200D 1F469 1F3FF;people;women holding hands: light skin tone, dark skin tone
 1F469 1F3FC 200D 1F91D 200D 1F469 1F3FB;people;women holding hands: medium-light skin tone, light skin tone
+1F46D 1F3FC;people;women holding hands: medium-light skin tone
 1F469 1F3FC 200D 1F91D 200D 1F469 1F3FD;people;women holding hands: medium-light skin tone, medium skin tone
 1F469 1F3FC 200D 1F91D 200D 1F469 1F3FE;people;women holding hands: medium-light skin tone, medium-dark skin tone
 1F469 1F3FC 200D 1F91D 200D 1F469 1F3FF;people;women holding hands: medium-light skin tone, dark skin tone
 1F469 1F3FD 200D 1F91D 200D 1F469 1F3FB;people;women holding hands: medium skin tone, light skin tone
 1F469 1F3FD 200D 1F91D 200D 1F469 1F3FC;people;women holding hands: medium skin tone, medium-light skin tone
+1F46D 1F3FD;people;women holding hands: medium skin tone
 1F469 1F3FD 200D 1F91D 200D 1F469 1F3FE;people;women holding hands: medium skin tone, medium-dark skin tone
 1F469 1F3FD 200D 1F91D 200D 1F469 1F3FF;people;women holding hands: medium skin tone, dark skin tone
 1F469 1F3FE 200D 1F91D 200D 1F469 1F3FB;people;women holding hands: medium-dark skin tone, light skin tone
 1F469 1F3FE 200D 1F91D 200D 1F469 1F3FC;people;women holding hands: medium-dark skin tone, medium-light skin tone
 1F469 1F3FE 200D 1F91D 200D 1F469 1F3FD;people;women holding hands: medium-dark skin tone, medium skin tone
+1F46D 1F3FE;people;women holding hands: medium-dark skin tone
 1F469 1F3FE 200D 1F91D 200D 1F469 1F3FF;people;women holding hands: medium-dark skin tone, dark skin tone
 1F469 1F3FF 200D 1F91D 200D 1F469 1F3FB;people;women holding hands: dark skin tone, light skin tone
 1F469 1F3FF 200D 1F91D 200D 1F469 1F3FC;people;women holding hands: dark skin tone, medium-light skin tone
 1F469 1F3FF 200D 1F91D 200D 1F469 1F3FD;people;women holding hands: dark skin tone, medium skin tone
 1F469 1F3FF 200D 1F91D 200D 1F469 1F3FE;people;women holding hands: dark skin tone, medium-dark skin tone
+1F46D 1F3FF;people;women holding hands: dark skin tone
 1F46B;people;woman and man holding hands
 1F46B 1F3FB;people;woman and man holding hands: light skin tone
-1F46B 1F3FC;people;woman and man holding hands: medium-light skin tone
-1F46B 1F3FD;people;woman and man holding hands: medium skin tone
-1F46B 1F3FE;people;woman and man holding hands: medium-dark skin tone
-1F46B 1F3FF;people;woman and man holding hands: dark skin tone
 1F469 1F3FB 200D 1F91D 200D 1F468 1F3FC;people;woman and man holding hands: light skin tone, medium-light skin tone
 1F469 1F3FB 200D 1F91D 200D 1F468 1F3FD;people;woman and man holding hands: light skin tone, medium skin tone
 1F469 1F3FB 200D 1F91D 200D 1F468 1F3FE;people;woman and man holding hands: light skin tone, medium-dark skin tone
 1F469 1F3FB 200D 1F91D 200D 1F468 1F3FF;people;woman and man holding hands: light skin tone, dark skin tone
 1F469 1F3FC 200D 1F91D 200D 1F468 1F3FB;people;woman and man holding hands: medium-light skin tone, light skin tone
+1F46B 1F3FC;people;woman and man holding hands: medium-light skin tone
 1F469 1F3FC 200D 1F91D 200D 1F468 1F3FD;people;woman and man holding hands: medium-light skin tone, medium skin tone
 1F469 1F3FC 200D 1F91D 200D 1F468 1F3FE;people;woman and man holding hands: medium-light skin tone, medium-dark skin tone
 1F469 1F3FC 200D 1F91D 200D 1F468 1F3FF;people;woman and man holding hands: medium-light skin tone, dark skin tone
 1F469 1F3FD 200D 1F91D 200D 1F468 1F3FB;people;woman and man holding hands: medium skin tone, light skin tone
 1F469 1F3FD 200D 1F91D 200D 1F468 1F3FC;people;woman and man holding hands: medium skin tone, medium-light skin tone
+1F46B 1F3FD;people;woman and man holding hands: medium skin tone
 1F469 1F3FD 200D 1F91D 200D 1F468 1F3FE;people;woman and man holding hands: medium skin tone, medium-dark skin tone
 1F469 1F3FD 200D 1F91D 200D 1F468 1F3FF;people;woman and man holding hands: medium skin tone, dark skin tone
 1F469 1F3FE 200D 1F91D 200D 1F468 1F3FB;people;woman and man holding hands: medium-dark skin tone, light skin tone
 1F469 1F3FE 200D 1F91D 200D 1F468 1F3FC;people;woman and man holding hands: medium-dark skin tone, medium-light skin tone
 1F469 1F3FE 200D 1F91D 200D 1F468 1F3FD;people;woman and man holding hands: medium-dark skin tone, medium skin tone
+1F46B 1F3FE;people;woman and man holding hands: medium-dark skin tone
 1F469 1F3FE 200D 1F91D 200D 1F468 1F3FF;people;woman and man holding hands: medium-dark skin tone, dark skin tone
 1F469 1F3FF 200D 1F91D 200D 1F468 1F3FB;people;woman and man holding hands: dark skin tone, light skin tone
 1F469 1F3FF 200D 1F91D 200D 1F468 1F3FC;people;woman and man holding hands: dark skin tone, medium-light skin tone
 1F469 1F3FF 200D 1F91D 200D 1F468 1F3FD;people;woman and man holding hands: dark skin tone, medium skin tone
 1F469 1F3FF 200D 1F91D 200D 1F468 1F3FE;people;woman and man holding hands: dark skin tone, medium-dark skin tone
+1F46B 1F3FF;people;woman and man holding hands: dark skin tone
 1F46C;people;men holding hands
 1F46C 1F3FB;people;men holding hands: light skin tone
-1F46C 1F3FC;people;men holding hands: medium-light skin tone
-1F46C 1F3FD;people;men holding hands: medium skin tone
-1F46C 1F3FE;people;men holding hands: medium-dark skin tone
-1F46C 1F3FF;people;men holding hands: dark skin tone
 1F468 1F3FB 200D 1F91D 200D 1F468 1F3FC;people;men holding hands: light skin tone, medium-light skin tone
 1F468 1F3FB 200D 1F91D 200D 1F468 1F3FD;people;men holding hands: light skin tone, medium skin tone
 1F468 1F3FB 200D 1F91D 200D 1F468 1F3FE;people;men holding hands: light skin tone, medium-dark skin tone
 1F468 1F3FB 200D 1F91D 200D 1F468 1F3FF;people;men holding hands: light skin tone, dark skin tone
 1F468 1F3FC 200D 1F91D 200D 1F468 1F3FB;people;men holding hands: medium-light skin tone, light skin tone
+1F46C 1F3FC;people;men holding hands: medium-light skin tone
 1F468 1F3FC 200D 1F91D 200D 1F468 1F3FD;people;men holding hands: medium-light skin tone, medium skin tone
 1F468 1F3FC 200D 1F91D 200D 1F468 1F3FE;people;men holding hands: medium-light skin tone, medium-dark skin tone
 1F468 1F3FC 200D 1F91D 200D 1F468 1F3FF;people;men holding hands: medium-light skin tone, dark skin tone
 1F468 1F3FD 200D 1F91D 200D 1F468 1F3FB;people;men holding hands: medium skin tone, light skin tone
 1F468 1F3FD 200D 1F91D 200D 1F468 1F3FC;people;men holding hands: medium skin tone, medium-light skin tone
+1F46C 1F3FD;people;men holding hands: medium skin tone
 1F468 1F3FD 200D 1F91D 200D 1F468 1F3FE;people;men holding hands: medium skin tone, medium-dark skin tone
 1F468 1F3FD 200D 1F91D 200D 1F468 1F3FF;people;men holding hands: medium skin tone, dark skin tone
 1F468 1F3FE 200D 1F91D 200D 1F468 1F3FB;people;men holding hands: medium-dark skin tone, light skin tone
 1F468 1F3FE 200D 1F91D 200D 1F468 1F3FC;people;men holding hands: medium-dark skin tone, medium-light skin tone
 1F468 1F3FE 200D 1F91D 200D 1F468 1F3FD;people;men holding hands: medium-dark skin tone, medium skin tone
+1F46C 1F3FE;people;men holding hands: medium-dark skin tone
 1F468 1F3FE 200D 1F91D 200D 1F468 1F3FF;people;men holding hands: medium-dark skin tone, dark skin tone
 1F468 1F3FF 200D 1F91D 200D 1F468 1F3FB;people;men holding hands: dark skin tone, light skin tone
 1F468 1F3FF 200D 1F91D 200D 1F468 1F3FC;people;men holding hands: dark skin tone, medium-light skin tone
 1F468 1F3FF 200D 1F91D 200D 1F468 1F3FD;people;men holding hands: dark skin tone, medium skin tone
 1F468 1F3FF 200D 1F91D 200D 1F468 1F3FE;people;men holding hands: dark skin tone, medium-dark skin tone
+1F46C 1F3FF;people;men holding hands: dark skin tone
 1F48F;people;kiss
 1F48F 1F3FB;people;kiss: light skin tone
 1F48F 1F3FC;people;kiss: medium-light skin tone
@@ -2706,6 +2719,7 @@
 1F9AA;nature;oyster
 1F40C;nature;snail
 1F98B;nature;butterfly
+1FACC;nature;monarch butterfly
 1F41B;nature;bug
 1F41C;nature;ant
 1F41D;nature;honeybee
@@ -2777,6 +2791,7 @@
 1F336;food;hot pepper
 1FAD1;food;bell pepper
 1F952;food;cucumber
+1FADD;food;pickle
 1F96C;food;leafy green
 1F966;food;broccoli
 1F9C4;food;garlic
@@ -2997,6 +3012,7 @@
 1F6A6;travel;vertical traffic light
 1F6D1;travel;stop sign
 1F6A7;travel;construction
+1F6D9;travel;lighthouse
 2693;travel;anchor
 1F6DF;travel;ring buoy
 26F5;travel;sailboat
@@ -3096,6 +3112,7 @@
 2603;travel;snowman
 26C4;travel;snowman without snow
 2604;travel;comet
+1FA8B;travel;meteor
 1F525;travel;fire
 1F4A7;travel;droplet
 1F30A;travel;water wave
@@ -3346,6 +3363,7 @@
 1F58C;objects;paintbrush
 1F58D;objects;crayon
 1F4DD;objects;memo
+1FA8C;objects;eraser
 1F4BC;objects;briefcase
 1F4C1;objects;file folder
 1F4C2;objects;open file folder
@@ -3375,6 +3393,7 @@
 1F510;objects;locked with key
 1F511;objects;key
 1F5DD;objects;old key
+1FA8D;objects;net with handle
 1F528;objects;hammer
 1FA93;objects;axe
 26CF;objects;pick
@@ -3783,7 +3802,7 @@
 1F1EC 1F1FC;flags;flag: Guinea-Bissau
 1F1EC 1F1FE;flags;flag: Guyana
 1F1ED 1F1F0;flags;flag: Hong Kong SAR China
-1F1ED 1F1F2;flags;flag: Heard & McDonald Islands
+1F1ED 1F1F2;flags;flag: Heard Island & McDonald Islands
 1F1ED 1F1F3;flags;flag: Honduras
 1F1ED 1F1F7;flags;flag: Croatia
 1F1ED 1F1F9;flags;flag: Haiti
@@ -3887,7 +3906,7 @@
 1F1F8 1F1E9;flags;flag: Sudan
 1F1F8 1F1EA;flags;flag: Sweden
 1F1F8 1F1EC;flags;flag: Singapore
-1F1F8 1F1ED;flags;flag: St. Helena
+1F1F8 1F1ED;flags;flag: St. Helena, Ascension & Tristan da Cunha
 1F1F8 1F1EE;flags;flag: Slovenia
 1F1F8 1F1EF;flags;flag: Svalbard & Jan Mayen
 1F1F8 1F1F0;flags;flag: Slovakia
@@ -3905,7 +3924,7 @@
 1F1F9 1F1E6;flags;flag: Tristan da Cunha
 1F1F9 1F1E8;flags;flag: Turks & Caicos Islands
 1F1F9 1F1E9;flags;flag: Chad
-1F1F9 1F1EB;flags;flag: French Southern Territories
+1F1F9 1F1EB;flags;flag: French Southern and Antarctic Lands
 1F1F9 1F1EC;flags;flag: Togo
 1F1F9 1F1ED;flags;flag: Thailand
 1F1F9 1F1EF;flags;flag: Tajikistan
