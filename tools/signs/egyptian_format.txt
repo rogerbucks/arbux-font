@@ -1,18 +1,18 @@
 # Egyptian layout signs: they say how the signs around them are put together
 :box = W .6 M 3 3 L 3 11 M 3 24.5 L 3 32.5 M 3 46 L 3 54 M 3 67.5 L 3 75.5 M 3 89 L 3 97 M 97 3 L 97 11 M 97 24.5 L 97 32.5 M 97 46 L 97 54 M 97 67.5 L 97 75.5 M 97 89 L 97 97 M 3 3 L 11 3 M 24.5 3 L 32.5 3 M 46 3 L 54 3 M 67.5 3 L 75.5 3 M 89 3 L 97 3 M 3 97 L 11 97 M 24.5 97 L 32.5 97 M 46 97 L 54 97 M 67.5 97 L 75.5 97 M 89 97 L 97 97
 :arrow = M 0 0 L 26 0 M 16 -9 L 26 0 L 16 9
-13430 / <box> Q 50 30 8 Q 50 70 8 / put one above the other: a dashed box with two dots, one above the other
+13430 / <box> Q 50 36 6.5 Q 50 64 6.5 / put one above the other: a dashed box with two dots, one above the other
 13431 / <box> M 50 27 L 50 73 M 30 38 L 70 62 M 70 38 L 30 62 / put side by side: a dashed box with a star
-13432 / <box> B 18 18 40 40 M 80 30 L 80 80 30 80 / insert at the top start: a dashed box with a small square in that corner
-13433 / <box> B 18 82 40 60 M 80 70 L 80 20 30 20 / insert at the bottom start: a dashed box with a small square in that corner
-13434 / <box> B 82 18 60 40 M 20 30 L 20 80 70 80 / insert at the top end: a dashed box with a small square in that corner
-13435 / <box> B 82 82 60 60 M 20 70 L 20 20 70 20 / insert at the bottom end: a dashed box with a small square in that corner
-13436 / <box> M 50 26 L 50 74 M 26 50 L 74 50 / lay over the middle: a dashed box with a plus
+13432 / <box> B 16 16 42 42 M 63 14 L 86 14 L 86 86 L 14 86 L 14 63 L 63 63 Z / insert at the top start: a dashed box with a small square in that corner
+13433 / <box> B 16 58 42 84 M 63 86 L 86 86 L 86 14 L 14 14 L 14 37 L 63 37 Z / insert at the bottom start: a dashed box with a small square in that corner
+13434 / <box> B 58 16 84 42 M 37 14 L 14 14 L 14 86 L 86 86 L 86 63 L 37 63 Z / insert at the top end: a dashed box with a small square in that corner
+13435 / <box> B 58 58 84 84 M 37 86 L 14 86 L 14 14 L 86 14 L 86 37 L 37 37 Z / insert at the bottom end: a dashed box with a small square in that corner
+13436 / <box> B 15 38 85 62 M 38 38 L 38 16 L 62 16 L 62 38 M 38 62 L 38 84 L 62 84 L 62 62 / lay over the middle: a dashed box with a plus
 13437 / <box> M 62 22 S 42 32 38 50 42 68 62 78 / begin a group: a dashed box with an opening bracket
 13438 / <box> M 38 22 S 58 32 62 50 58 68 38 78 / end a group: a dashed box with a closing bracket
 13439 / <box> B 18 18 82 82 B 40 40 60 60 / insert in the middle: a dashed box with a small square in a square
-1343A / <box> M 20 38 L 20 80 80 80 80 38 B 39 18 61 40 / insert at the top: a dashed box with a small square above an open one
-1343B / <box> M 20 62 L 20 20 80 20 80 62 B 39 60 61 82 / insert at the foot: a dashed box with a small square under an open one
+1343A / <box> B 41 16 59 42 M 14 14 L 29 14 L 29 62 L 71 62 L 71 14 L 86 14 L 86 86 L 14 86 Z / insert at the top: a dashed box with a small square above an open one
+1343B / <box> B 41 58 59 84 M 14 86 L 29 86 L 29 38 L 71 38 L 71 86 L 86 86 L 86 14 L 14 14 Z / insert at the foot: a dashed box with a small square under an open one
 1343C / <box> M 78 24 L 44 24 S 22 32 20 50 22 68 44 76 l 78 76 M 78 76 L 78 76 <arrow 46 50> / begin a name ring: a dashed box with the round end and an arrow into it
 1343D / <box> M 22 24 L 56 24 S 78 32 80 50 78 68 56 76 l 22 76 <arrow 54 50 -1 1> / end a name ring: a dashed box with the round end and an arrow into it
 1343E / <box> M 80 26 L 30 26 30 74 80 74 M 30 34 L 18 34 M 30 50 L 18 50 M 30 66 L 18 66 <arrow 48 50> / begin a walled ring: a dashed box with a wall and an arrow into it

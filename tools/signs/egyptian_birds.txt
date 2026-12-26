@@ -7,7 +7,7 @@
 :bird_egvulture_b = M 4 14 C 14 6 22 4 38 4 L 40 23 C 56 38 82 66 94 86 L 84 96 C 74 80 64 74 46 71 C 28 60 22 38 18 17 L 4 14 D 28 13 .8 M 40 23 C 36 30 29 31 22 28 M 36 42 C 41 54 56 60 72 72
 :bird_egvulture = <bird_egvulture_b> M 37 66 L 37 97 L 25 97 M 54 73 L 54 97 L 43 97
 :bird_egvulture_f = M 4 14 C 14 6 22 4 38 4 L 40 20 M 4 14 L 18 17 C 22 38 28 60 37 66 L 37 97 L 25 97 D 28 13 .8
-:bird_vulture_b = M 5 19 C 4 9 12 3 22 3 C 32 3 37 8 37 16 C 54 15 66 32 74 50 C 80 64 88 76 94 88 L 82 96 C 76 84 66 78 48 75 C 34 68 26 48 24 32 C 24 24 20 18 14 17 L 5 19 D 23 11 .8
+:bird_vulture_b = M 5 13 C 7 4 16 0 25 2 C 34 4 35 11 34 17 C 32 24 34 28 40 29 C 44 20 56 18 66 26 C 78 36 84 56 90 76 L 95 92 L 84 96 L 72 82 C 62 84 50 78 44 70 C 36 60 28 48 27 36 C 26 26 27 20 21 15 L 12 13 L 11 19 L 5 13 D 22 9 .7 M 40 29 L 27 36
 :bird_vulture = <bird_vulture_b> M 38 71 L 38 97 L 26 97 M 56 76 L 56 97 L 45 97
 :bird_vulture_r = <bird_vulture> M 37 16 C 37 26 32 32 24 34 M 44 40 C 46 54 58 62 74 68
 :bird_quail_b = M 4 17 L 13 12 C 16 2 36 0 39 16 C 41 28 56 40 66 60 C 54 70 42 71 33 67 C 16 58 12 40 15 21 L 4 17 D 25 14 .8 M 30 34 C 26 46 36 56 46 46
@@ -20,37 +20,37 @@
 :bird_owl_b = M 13 28 L 11 5 C 20 9 34 9 43 5 L 42 26 C 60 42 80 66 94 86 L 84 96 C 74 80 60 74 44 71 C 26 62 15 46 13 28 D 21 16 .8 D 33 16 .8 M 27 21 L 27 27 M 40 40 C 38 52 56 60 74 72
 :bird_owl = <bird_owl_b> M 34 66 L 34 97 L 22 97 M 52 73 L 52 97 L 41 97
 :bird_owl_f = M 42 20 L 43 5 C 34 9 20 9 11 5 L 13 28 C 15 46 26 62 34 66 L 34 97 L 22 97 D 21 16 .8 D 33 16 .8 M 27 21 L 27 27
-:bird_stork_b = M 3 26 L 24 8 C 28 1 43 2 42 13 C 41 23 32 26 36 33 C 58 31 80 42 97 58 C 88 66 74 65 60 63 C 40 63 20 50 21 37 C 22 28 30 24 29 17 L 3 26 D 34 11 .7 M 42 43 C 40 53 58 53 76 54
+:bird_stork_b = M 4.5 27.5 L 25.5 9.5 C 29.5 2.5 44.5 3.5 43.5 14.5 C 42.5 24.5 33.5 27.5 37.5 34.5 C 59.5 32.5 81.5 43.5 98.5 59.5 C 89.5 67.5 75.5 66.5 61.5 64.5 C 41.5 64.5 21.5 51.5 22.5 38.5 C 23.5 29.5 31.5 25.5 30.5 18.5 L 4.5 27.5 D 35.5 12.5 0.7 M 43.5 44.5 C 41.5 54.5 59.5 54.5 77.5 55.5
 :bird_stork = <bird_stork_b> M 44 60 L 40 97 L 28 97 M 62 63 L 60 97 L 49 97
 :bird_stork_f = M 3 26 L 24 8 C 28 1 43 2 42 13 C 41 23 32 26 36 33 M 3 26 L 29 17 C 30 24 22 28 21 37 C 20 46 30 55 44 60 L 40 97 L 28 97 D 34 11 .7
 :bird_egret_b = M 4 18 L 18 7 C 22 1 37 2 36 13 C 38 20 48 22 58 28 C 74 38 88 50 96 66 L 86 72 C 78 60 68 60 52 59 C 42 46 32 38 20 30 C 16 26 24 22 23 17 L 4 18 D 28 11 .7
 :bird_egret = <bird_egret_b> M 48 56 L 46 97 L 33 97 M 62 60 L 62 97 L 50 97
-:bird_heron_b = M 3 17 L 34 6 C 40 1 54 2 56 10 C 57 20 46 22 50 32 C 68 36 84 46 95 60 L 84 67 C 64 65 44 54 37 41 C 32 30 40 24 38 16 L 3 17 D 45 10 .7 M 54 42 C 54 50 64 53 76 55
+:bird_heron_b = M 6.24 18.36 L 39.72 6.48 C 46.2 1.08 61.32 2.16 63.48 10.8 C 64.56 21.6 52.68 23.76 57 34.56 C 76.44 38.88 93.72 49.68 105.6 64.8 L 93.72 72.36 C 72.12 70.2 50.52 58.32 42.96 44.28 C 37.56 32.4 46.2 25.92 44.04 17.28 L 6.24 18.36 D 51.6 10.8 0.7 M 61.32 45.36 C 61.32 54 72.12 57.24 85.08 59.4
 :bird_heron = <bird_heron_b> M 51 58 L 47 97 L 35 97 M 66 64 L 66 97 L 55 97
 :bird_heron_f = M 3 17 L 34 6 C 40 1 54 2 56 10 C 57 20 46 22 50 32 M 3 17 L 38 16 C 40 24 32 30 37 41 C 40 48 46 54 51 58 L 47 97 L 35 97 D 45 10 .7
-:bird_crest2 = M 55 7 L 82 4 M 56 14 L 80 16
+:bird_crest2 = M 53.6 7.94 L 78.44 5.18 M 54.52 14.38 L 76.6 16.22
 :bird_cibis_b = M 4 38 C 6 24 14 14 22 11 C 30 5 41 10 39 20 C 37 32 29 36 34 46 C 58 46 80 58 96 72 L 88 81 C 78 76 70 78 62 78 C 44 78 20 66 20 50 C 20 40 27 33 26 24 C 16 24 10 30 4 38 D 31 17 .7 M 42 57 C 40 66 58 67 72 67
 :bird_cibis = <bird_cibis_b> M 44 75 L 40 97 L 28 97 M 62 78 L 62 97 L 50 97
 :bird_crest = M 38 13 C 48 14 51 26 51 37 L 40 35
 :bird_ibis_b = M 4 30 C 6 16 13 8 21 5 C 29 1 38 6 36 14 C 34 22 27 26 33 32 C 54 26 78 36 96 52 L 89 61 C 78 57 68 60 54 58 C 36 50 23 40 23 28 C 23 24 26 20 25 16 C 15 17 9 22 4 30 D 29 11 .7
 :bird_ibis = <bird_ibis_b> M 48 56 L 44 97 L 32 97 M 64 59 L 64 97 L 52 97
 :bird_foldleg = M 4 97 L 44 97 L 50 84
-:bird_flail = M 0 0 L 13 -28 L 38 -4 L 27 6 L 13 -28
+:bird_flail = M 0 -3 L 10.92 -26.52 L 31.92 -6.36 L 22.68 2.04 L 10.92 -26.52
 :bird_flail_s = M 0 0 L 10 -22 L 31 -2 L 21 6 L 10 -22
 :bird_disk = O 0 -12 11 11
 :bird_sun_cobra = O 0 -12 11 11 M -11 -6 C -18 -4 -22 -10 -18 -15 C -16 -20 -18 -24 -24 -22 M 9 -5 C 12 1 17 2 21 -1
 :bird_white = M -9 0 C -9 -14 -3 -14 -5 -24 C -5 -33 6 -33 6 -24 C 4 -14 11 -14 10 0
 :bird_red = M -9 1 L -11 -12 L 4 -12 L 14 -32 L 10 1 M 4 -12 C -6 -14 -12 -22 -6 -27
 :bird_double = M -9 1 L -12 -12 L 7 -12 L 16 -32 L 11 1 M -8 -12 C -4 -18 -7 -30 -1 -31 C 5 -30 2 -20 6 -12
-:bird_plumes = M -10 0 L -10 -22 C -10 -32 0 -32 0 -22 L 0 0 M 0 -22 C 0 -32 10 -32 10 -22 L 10 0
+:bird_plumes = M -8.8 0 L -8.8 -19.36 C -8.8 -28.16 0 -28.16 0 -19.36 L 0 0 M 0 -19.36 C 0 -28.16 8.8 -28.16 8.8 -19.36 L 8.8 0
 :bird_ramhorns = M -21 -3 C -15 3 -9 -9 0 -3 C 9 -9 15 3 21 -3
 :bird_cowhorns = O 0 -11 9 9 M -18 -25 C -17 -10 -11 0 0 0 C 11 0 17 -10 18 -25
 :bird_horns = M -20 -22 C -18 -8 -10 0 0 0 C 10 0 18 -8 20 -22
 :bird_atef = M -5 0 C -4 -12 -5 -26 0 -31 C 5 -26 4 -12 5 0 M -5 -2 C -18 -8 -14 -20 -11 -30 M 5 -2 C 18 -8 14 -20 11 -30
-:bird_cobra = M 21 0 C 22 -13 13 -13 11 -3 C 6 2 -1 -4 2 -13 C 5 -20 12 -26 7 -31 C 3 -34 -1 -31 -5 -27 L 5 -24
+:bird_cobra = M 23.59 -1.62 C 24.71 -16.22 14.6 -16.22 12.36 -4.99 C 6.74 0.63 -1.12 -6.11 2.25 -16.22 C 5.62 -24.08 13.48 -30.82 7.86 -36.44 C 3.37 -39.81 -1.12 -36.44 -5.62 -31.95 L 5.62 -28.58
 :bird_falcon_s = M 5 23 C 5 10 13 3 24 3 C 35 3 41 11 46 19 C 58 38 80 60 95 84 L 84 95 C 76 80 64 72 46 68 C 24 64 13 46 14 22 L 5 23 D 25 15 .6 M 35 64 L 35 97 M 55 70 L 55 97
 :bird_ankh = O 0 -26 6 8 M 0 -18 L 0 0 M -10 -14 L 10 -14
-:bird_feather = M 0 0 L 0 -30 C 0 -42 15 -42 15 -33 C 15 -27 9 -27 11 -21 C 14 -13 14 -9 0 -7
+:bird_feather = M -1.5 0 L -1.5 -31.2 C -1.5 -43.68 14.1 -43.68 14.1 -34.32 C 14.1 -28.08 7.86 -28.08 9.94 -21.84 C 13.06 -13.52 13.06 -9.36 -1.5 -7.28
 :bird_loopcord = M -9 -36 C -4 -26 10 -16 9 -8 C 7 2 -7 2 -9 -8 C -10 -16 4 -26 9 -36
 :bird_censer = M -9 -18 L 9 -18 L 6 0 L -6 0 Z M 0 -18 C -2 -26 -4 -30 -8 -36 C 2 -36 6 -28 6 -18
 :bird_shen = O 0 -10 7 7 M -9 0 L 9 0
@@ -127,7 +127,7 @@
 13C1B / M 4 25 L 15 19 C 20 12 34 14 33 25 C 32 36 26 42 32 48 M 4 25 L 20 28 C 22 36 10 44 13 56 C 16 72 34 84 50 84 C 62 84 72 80 86 82 C 76 72 66 66 56 62 L 32 48 D 25 24 .7 M 36 50 C 46 32 66 26 86 14 C 86 28 78 40 62 46 M 56 62 C 64 48 80 40 96 30 C 96 48 88 60 70 72 M 38 81 L 36 97 L 24 97 M 57 84 L 57 97 L 46 97 / a standing goose with its wings raised behind its body
 13C1C / <bird_alight 24 6.16 0.72> <bird_feather 14 76 1.2> M 7 76 L 93 76 h 97 80 L 97 82 v 93 86 L 7 86 h 3 82 L 3 80 v 7 76 Z D 38 96 D 50 96 D 62 96 / a feather and an alighting goose on a strip of land with three grains of sand
 13C1D / <bird_alight 24 5.04 0.68> <bird_feather 14 71 1.1> M 7 71 L 93 71 h 97 75 L 97 77 v 93 81 L 7 81 h 3 77 L 3 75 v 7 71 Z D 38 92 D 50 92 D 62 92 M 12 95 L 24 89 M 88 95 L 76 89 / a feather and an alighting goose on land with sand grains and tongues of land
-13C1E / M 5 70 L 13 60 C 17 50 30 54 28 62 C 48 52 64 34 80 26 M 5 70 L 20 70 C 40 70 60 50 80 26 M 13 84 L 21 76 C 26 68 36 70 36 77 C 54 66 74 50 90 42 M 13 84 L 28 86 C 50 82 72 64 90 42 M 24 96 L 32 90 C 36 84 46 84 46 90 C 60 84 80 72 92 60 M 24 96 L 42 97 C 60 96 80 82 92 60 M 80 26 L 92 28 L 90 42 L 97 50 L 92 60 M 44 54 L 20 4 L 48 24 L 58 46 M 80 26 L 76 8 M 90 42 L 97 34 D 21 60 .6 D 29 77 .6 D 39 90 .6 / three ducks lying slanted side by side, with a wing raised across them
+13C1E / M 5 70 L 13 60 C 17 50 30 54 28 62 C 48 52 64 34 80 26 M 5 70 L 20 70 C 40 70 60 50 80 26 M 13 84 L 21 76 C 26 68 36 70 36 77 C 54 66 74 50 90 42 M 13 84 L 28 86 C 50 82 72 64 90 42 M 24 96 L 32 90 C 36 84 46 84 46 90 C 60 84 80 72 92 60 M 24 96 L 42 97 C 60 96 80 82 92 60 M 80 26 L 92 28 L 90 42 L 97 46 L 92 60 M 44 52 L 34 26 L 48 6 L 62 38 / three ducks lying slanted side by side, with a wing raised across them
 13C1F / <bird_hangduck 3 0> <bird_hangduck 21 0> <bird_hangduck 39 0> M 77 34 L 97 34 L 90 46 L 97 58 C 80 66 74 82 54 82 D 12 82 .6 D 30 82 .6 D 48 82 .6 / three plucked ducks turned on end, heads down, side by side
 13C20 / M 11 97 L 7 84 C 4 74 18 73 18 82 C 19 88 16 90 11 97 M 7 80 C 10 70 26 72 26 60 C 10 56 4 44 4 30 C 18 32 30 44 34 58 M 31 97 L 27 84 C 24 74 38 73 38 82 C 39 88 36 90 31 97 M 27 80 C 30 70 46 72 46 60 C 30 56 24 44 24 30 C 38 32 50 44 54 58 M 51 97 L 47 84 C 44 74 58 73 58 82 C 59 88 56 90 51 97 M 47 80 C 50 70 66 72 66 60 C 50 56 44 44 44 30 C 58 32 70 44 74 58 M 74 58 C 72 44 78 42 80 34 L 92 40 L 86 52 L 97 60 L 88 68 L 94 82 L 80 76 C 72 76 66 82 58 84 / three ducks turned on end, heads down, with raised wings
 13C21 / <bird_alight 22 21.34 0.78> M 12 97 L 12 24 L 4 8 M 12 52 L 34 52 L 34 97 M 12 63 L 34 63 / an alighting goose tied by the neck to a throwing-stick post
@@ -148,7 +148,7 @@
 13153 / <bird_owl> / an owl standing, its face turned to the front
 13C2C / M 12 20 C 12 8 40 8 40 20 C 40 32 35 42 26 42 C 18 42 12 32 12 20 D 21 23 .6 D 31 23 .6 M 22 33 L 30 33 M 26 11 L 18 3 M 26 11 L 34 3 M 17 38 C 14 50 24 66 38 72 C 54 76 68 80 80 96 L 88 88 C 76 68 56 46 36 37 M 40 50 C 42 60 54 62 68 74 M 34 69 L 34 97 L 20 97 M 52 76 L 52 97 L 42 97 / an owl with a human face, standing
 13C2D / M 14 20 C 14 8 40 8 40 20 C 40 32 35 42 27 42 C 19 42 14 32 14 20 D 22 23 .6 D 32 23 .6 M 23 33 L 31 33 M 27 11 L 20 3 M 27 11 L 34 3 M 19 38 C 16 56 30 70 48 76 L 70 97 L 80 97 L 84 90 C 74 72 56 52 36 37 M 40 50 C 42 60 54 66 64 74 M 4 97 L 48 97 L 52 79 / an owl with a human face, its legs drawn in
-13154 / <bird_owl_f 0 14.6 .85> <bird_owl 28 14.55 0.85> / two owls, one overlapping the other
+13154 / <bird_owl_f 0 14.6 .85> <bird_owl 27 14.55 0.85> / two owls, one overlapping the other
 13156 / <bird_owl 8 0> M 4 42 C 14 40 20 46 30 45 L 101 45 L 101 22 L 88 22 L 88 45 M 4 42 C 8 50 18 53 30 53 L 101 53 L 101 45 / a forearm with an open hand laid over an owl
 13157 / <bird_owl 8 0> M 3 48 C 26 32 78 32 101 48 C 78 64 26 64 3 48 / a mouth laid over an owl
 13155 / <bird_owl 8 0> M 4 42 C 14 40 20 46 30 45 L 101 45 L 101 22 L 88 22 L 88 45 M 4 42 C 8 50 18 53 30 53 L 101 53 L 101 45 M 3 39 L 9 16 L 16 39 / a forearm holding a pointed loaf, laid over an owl
@@ -163,14 +163,14 @@
 13C33 / M 4 95 C 2 82 6 68 18 70 C 32 68 34 44 54 42 L 96 42 L 97 50 L 72 60 C 58 62 46 66 36 72 C 26 76 24 82 16 82 C 10 82 6 86 4 95 D 15 76 .5 M 56 52 L 76 50 M 62 60 L 54 97 L 42 97 M 74 58 L 76 97 L 64 97 / a black ibis with its head down, beak tip at its feet
 13160 / M 5 70 C 5 58 14 48 26 49 C 34 50 38 58 44 54 C 54 46 80 54 97 68 L 92 78 C 82 74 72 76 60 76 C 48 74 44 64 32 64 C 24 64 22 58 16 60 C 10 60 8 64 5 70 D 25 57 .6 M 54 60 C 56 66 68 66 78 67 M 56 76 L 52 97 L 40 97 M 70 76 L 70 97 L 58 97 / a black ibis standing with its head bent low
 13C34 / <bird_stork> / a saddle-billed stork standing on long legs
-13C35 / <bird_stork_b> M 42 67 L 39 80 L 40 97 L 28 97 M 60 70 L 58 82 L 60 97 L 49 97 M 23 31 L 34 28 / a stork standing, with a band around its neck
+13C35 / <bird_stork_b> M 46 66 L 42 80 L 45 97 L 36 97 M 58 67 L 54 80 L 58 97 L 49 97 M 23 31 L 34 28 / a stork standing, with a band around its neck
 13161 / <bird_stork> M 22 34 C 16 34 12 38 10 44 / a saddle-billed stork with a lappet at its breast
 13C36 / <bird_stork 2 0> M 22 34 C 16 34 12 38 10 44 <bird_censer 13 97 .9 .92> / a stork with a lappet, a bowl of smoking incense before its legs
 13C37 / <bird_stork> <bird_flail 58 42> / a saddle-billed stork with a flail on its back
 13C38 / <bird_stork> M 22 34 C 16 34 12 38 10 44 <bird_flail 58 42> / a saddle-billed stork with a lappet and a flail on its back
 13C39 / <bird_stork_f 2 20 .8> <bird_stork 33 20 .8> M 19 47 C 14 47 11 51 10 56 / two storks, one overlapping the other, the first with a lappet
-13162 / W .85 <bird_stork_f 2 26 .73> <bird_stork_f 26 26 .73> <bird_stork 50 26 .73> M 18 51 C 13 52 10 56 9 61 / three storks overlapping, the first with a lappet
-13C3A / W .85 <bird_stork_f 2 32 .67> <bird_stork_f 25 32 .67> <bird_stork 48 32 .67> / three storks overlapping, without lappets
+13162 / W .85 <bird_stork_f 2 26 .73> <bird_stork_f 17 26 .73> <bird_stork 32 26 .73> M 18 51 C 13 52 10 56 9 61 / three storks overlapping, the first with a lappet
+13C3A / W .85 <bird_stork_f 2 32 .67> <bird_stork_f 17 32 .67> <bird_stork 32 32 .67> / three storks overlapping, without lappets
 13C3B / <bird_stork 4 3.31 0.77> M 21 29 C 16 29 13 33 12 38 M 3 78 L 92 78 M 6 78 C 20 92 60 98 92 96 M 50 78 L 50 93 / a stork with a lappet standing on a hoe
 13C3C / <bird_stork 4 3.31 0.77> M 3 78 L 92 78 M 6 78 C 20 92 60 98 92 96 M 50 78 L 50 93 / a stork without a lappet standing on a hoe
 13C3D / <bird_stork 4 3.43 0.81> M 3 82 86 82 M 83 82 83 97 M 62 82 83 94 / a stork standing on a carrying standard

@@ -139,8 +139,8 @@
 13054 / W .75 <p_woman_lap 3 0>  <w_child 18 51 1.05 1.05> M 34 37 C 27 42.4 30 54 20 62 <p_arm_hang 56 41.5> / woman sitting with both knees down, nursing a child on her lap
 1373D / W .75 <p_woman_lap 26 0>  <w_child 16 35.4 1.1 1.1> M 57 37.9 C 48 54 24 56 3 56 M 58 53 C 48 67 28 67 12 67 / woman sitting with both knees down, holding a child up on her arms
 1373E / W .75 <p_woman_lap 14 0>  <w_child 29 51 1.05 1.05> M 45 37 C 38 42.4 41 54 31 62 M 17 56 L 3 62 <w_fold 67 41.5 -1 1.2> / woman sitting with both knees down, arms spread, nursing a child on her lap
-1373F / W .75 <p_head_red 28.6 40.4 0.73 0.73 14>  <p_body_lap 4 17.5 0.82 0.82>  <w_child 15 61.1 .9 .9> M 29 48.8 C 24 53.3 26 61.1 18 69.1 <p_arm_hang 43 47.9 .9 .8> / woman sitting with both knees down, in the red crown, nursing a child on her lap
-13740 / W .75 <p_head_white 34 34 0.739 0.739 14>  <p_body_lap 9 10.8 0.89 0.89> <w_child 12 58 .9 .9> M 36 40 C 24 44 26 56 16 62 M 50 40 L 70 54 L 48 66 / woman sitting with both knees down, in the white crown, nursing a child on her lap
+1373F / W .75 <p_head_red 28.6 40.4 0.73 0.73 14>  <p_body_lap_c 4 17.5 0.82 0.82>  <w_child 15 61.1 .9 .9> M 29 48.8 C 24 53.3 26 61.1 18 69.1 <p_arm_hang 43 47.9 .9 .8> / woman sitting with both knees down, in the red crown, nursing a child on her lap
+13740 / W .75 <p_head_white 34 34 0.739 0.739 14>  <p_body_lap_c 9 10.8 0.89 0.89> <w_child 12 58 .9 .9> M 36 40 C 24 44 26 56 16 62 M 50 40 L 70 54 L 48 66 / woman sitting with both knees down, in the white crown, nursing a child on her lap
 13056 / W .75 <w_throne_woman 0 0>  <w_child 21 35.4 1.1 1.1> M 47 37 L 23 40.6 M 47 47 L 23 50 / woman sitting on a block throne, holding a child on her lap
 13741 / W .75 <w_throne_small 3 13.6 .86 .86>  <p_cup 46 16>  <p_uraeus 37 22.3 .8 .8>  <w_child 20 45.7 .95 .95> M 43 45.7 L 22 49.3 M 43 54.8 L 22 57.8 / queen on a throne with a low flat crown and cobra, a child on her lap
 13742 / W .75 <w_sit_woman 0 0>  <w_child 21 35.4 1.1 1.1> M 47 37 L 23 40.6 M 47 47 L 23 50 / woman sitting on nothing, holding a child on her lap

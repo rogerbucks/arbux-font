@@ -1,7 +1,7 @@
 # Egyptian men, second part (A-16 to A-34), made from the kit. How to read a line: tools/signs.py
 :men2_legsout = M 46 28 C 48 38 51 50 52 60 M 56 28 C 64 31 67 40 66 54 L 66 78 M 52 60 L 30 46 C 24 44 21 50 20 57 C 18 70 18 82 14 88 L 3 97 L 24 97 L 31 64 L 42 72 M 66 70 L 52 60 L 33 82 C 26 92 30 99 39 95 L 66 78 M 66 78 L 67 97
 :men2_b_king = M -7 -3 L -10 10
-:men2_b_god = M -7 -3 C -7 6 -10 10 -16 10
+:men2_b_god = M -6.16 -1.14 C -6.16 6.78 -8.8 10.3 -14.08 10.3
 :men2_h_coif = <p_head_king> <p_uraeus -9 -17 .9 .9> M 18 -8 L 24 3
 :men2_h_coifgod = <p_head_man> M -4 -9 C -4 0 -8 4 -15 3 <p_uraeus -7 -19 .9 .9> M 16 -9 L 24 3
 :men2_h_foreign = <p_head_man> M -5 -10 C -13 -5 -11 4 -6 5 L 1 2
@@ -16,9 +16,9 @@
 :men2_bow = M 0 -30 L 0 30 M 0 -30 C -16 -23 -15 -8 0 0 C -15 8 -16 23 0 30
 :men2_arrow = M 0 0 L 0 -42 M -6 -34 L 0 -42 L 6 -34
 :men2_axe = M 0 0 L 0 -38 L 13 -38 C 17 -34 17 -28 13 -25 L 0 -26
-:men2_bound = M 0 0 L 13 24 L 9 40 M 13 24 C 14 9 29 6 27 16 C 26 22 19 25 13 24 L 25 34
+:men2_bound = M 0 3 L 10.92 23.16 L 7.56 36.6 M 10.92 23.16 C 11.76 10.56 24.36 8.04 22.68 16.44 C 21.84 21.48 15.96 24 10.92 23.16 L 21 31.56
 :men2_tied = M 0 0 L 13 22 L 10 40 M 13 22 L 26 22
-:men2_fork = M 0 97 L 0 15 M -10 4 L 0 15 L 10 4
+:men2_fork = M -4.5 94 L -4.5 12 M -14.5 1 L -4.5 12 L 5.5 1
 :men2_budpole = M 0 97 L 0 18 L -10 4 L 10 4 L 0 18
 :men2_arm_in = M 0 0 L 12 17 L -9 20
 :men2_arm_front = M 0 0 L -20 9 L 7 13
@@ -42,7 +42,7 @@
 :men2_kick = M 30 28 C 30 40 36 46 32 54 L 6 68 L -4 74 L 0 84 L 38 69 L 42 97 L 30 97 M 42 97 L 50 97 C 54 80 54 64 50 56 C 48 46 52 40 50 33 L 42 28
 :men2_crouch = M 30 28 C 30 40 36 46 32 54 L 13 62 L 18 97 L 8 97 M 18 97 L 30 97 L 28 74 L 52 65 C 56 56 48 46 50 33 L 42 28
 :men2_run = M 30 28 C 36 40 39 46 36 53 L 28 72 L 28 97 L 16 97 M 28 97 L 36 97 C 35 84 37 76 45 62 L 63 84 L 56 97 M 63 84 L 70 84 L 53 58 L 51 34 C 48 29 42 31 40 27
-:men2_child = M 30 28 C 28 40 35 48 31 60 L 16 93 L 7 97 L 23 97 L 39 66 L 37 97 L 48 97 C 48 84 54 72 50 60 C 46 52 50 42 50 33 L 42 28
+:men2_child = M 31.2 29.12 C 29.12 41.6 36.4 49.92 32.24 62.4 L 16.64 96.72 L 7.28 100.88 L 23.92 100.88 L 40.56 68.64 L 38.48 100.88 L 49.92 100.88 C 49.92 87.36 56.16 74.88 52 62.4 C 47.84 54.08 52 43.68 52 34.32 L 43.68 29.12
 :men2_sit2 = M 46 28 C 45 37 48 46 46 56 L 24 56 C 15 56 12 62 10 68 L 3 97 M 56 28 C 63 29.6 64 40.6 64 52 L 63 68 L 36 68 L 39 97 L 20 97 M 27 97 L 23 71.8 L 13 97 L -5 97
 :men2_sit3 = M 46 28 C 45 37 48 46 46 56 L 24 56 C 15 56 12 62 10 68 L 4 88.2 L -5 97 L 12 93.2 L 23 71.8 L 25 88.2 L 17 97 L 34 93.2 L 36 68 L 63 68 M 56 28 C 63 29.6 64 40.6 64 52 L 63 68
 :men2_stoop = <p_head_man 30 46 1 1 -45> M 37 39 C 58 26 88 34 90 52 C 90 57 88 60 86 63 L 96 85 L 91 97 L 82 97 M 30 46 C 40 54 56 49 67 52 L 56 72 L 60 97 L 49 97 M 60 97 L 69 97 L 68 76 L 77 67 L 85 87 L 82 97
@@ -54,7 +54,7 @@
 :men2_horns = M 0 0 C -10 -2 -13 -10 -12 -18 M 10 0 C 18 -4 18 -12 15 -18
 :men2_bull_lie = <men2_horns 16 66 .9 .9> M 16 66 L 7 81 C 5 90 13 91 19 88 L 30 80 C 25 90 25 97 34 97 L 97 97 C 97 82 97 71 84 70 L 42 70 C 34 70 32 66 25 66 L 16 66 M 34 97 L 52 87 M 64 97 C 60 84 72 78 82 86 D 17 77 .7
 :men2_bull = <men2_horns 14 40 .9 .9> M 14 40 L 5 55 C 3 63 11 64 17 61 L 26 56 C 26 66 28 70 30 74 L 24 97 M 34 97 L 40 75 L 48 97 M 40 75 C 52 78 62 76 72 72 L 74 84 L 70 97 M 82 97 L 84 82 L 84 62 M 14 40 L 24 41 C 30 46 38 46 44 46 L 84 46 C 94 48 92 64 94 84 D 15 51 .7
-:men2_hippo = M 22 97 L 22 86 C 6 90 1 80 6 72 C 8 66 12 64 14 58 L 20 62 C 30 54 44 52 58 52 C 78 52 88 62 87 80 L 84 97 L 72 97 L 71 86 C 60 90 46 90 36 86 L 35 97 L 22 97 M 86 64 L 94 68 D 17 72 .7
+:men2_hippo = M 22 97 L 22 87 C 6 92 0 82 6 72 C 8 66 12 64 14 58 L 20 62 C 30 52 44 48 60 48 C 80 48 92 60 89 78 L 90 97 L 80 97 L 78 85 L 71 97 L 62 97 L 65 86 C 58 90 50 90 44 88 L 46 97 L 37 97 L 34 88 L 31 97 L 22 97 M 88 62 L 95 66 D 17 72 .7
 :men2_pig = M 4 66 L 16 57 L 18 50 L 26 56 C 36 58 48 56 60 57 C 76 58 78 70 76 80 L 78 97 M 4 66 L 5 73 L 20 74 C 22 80 27 82 27 86 L 25 97 M 35 97 L 36 82 L 62 82 L 66 97 M 74 62 C 82 60 85 66 83 76 D 19 65 .7
 :men2_lion = M 28 97 L 32 78 L 62 76 L 58 88 L 64 97 M 28 97 L 14 97 L 18 80 M 20 78 C 8 80 3 72 6 62 C 2 48 14 40 24 42 C 42 44 44 62 34 74 M 38 56 L 70 56 C 84 58 84 78 97 95 M 77 97 L 76 80 M 20 78 L 34 74 D 13 60 .8
 :men2_eleph = M 24 97 L 14 97 C 16 86 20 80 19 70 M 6 78 C 0 64 2 44 18 42 C 28 38 38 42 38 50 C 46 44 60 42 74 44 C 92 46 94 64 92 84 M 15 78 C 13 68 14 64 19 70 M 38 50 C 38 64 32 70 27 66 C 23 60 23 52 27 48 M 24 97 L 34 80 C 42 82 52 82 60 78 L 62 97 L 74 97 L 74 80 C 80 76 82 82 82 97 L 90 97 L 92 84 M 34 80 L 38 97 L 28 97 M 8 58 L 0 48 D 13 53 .7
@@ -400,7 +400,7 @@
 1363E / W .75 <p_head_king 46 28 0.89 0.89>  <p_body_chair>  <men2_arms2 45 34> / bearded man on a chair, both arms stretched forward
 1363F / W .75 <p_head_king 46 28 0.89 0.89>  <p_body_chair> M 58 40.6 L 44 48 L 18 48 <men2_arm_front 47 33.7 1 .4> / bearded man on a chair, one arm across his chest, one forward
 13640 / W .75 <p_head_king 46 28 0.89 0.89>  <p_body_throne>  <men2_arms2 45 34> / bearded man on a throne, both arms stretched forward
-1303C / W .75 <p_head_king 46 28 0.89 0.89>  <p_body_chair>  <men2_arms2 45 34>  <p_flail 23 52> / bearded man on a chair holding a flail
+1303C / W .75 <p_head_ball 46 28 .85>  <p_body_chair>  <men2_arms2 45 34>  <p_flail 23 52> / bearded man on a chair holding a flail
 13641 / W .75 <p_head_god 46 28 0.89 0.89>  <p_body_throne_w>  <men2_arms2 47 37>  <p_flail 23 52> / god on a throne holding a flail
 13642 / W .75 <men2_58 0 0.29 0.9 0.9> M -34 88 L 68 88 L 68 97 L -34 97 Z / god on a throne with a flail behind a falcon-headed spear
 13643 / W .75 <p_head_king 46 28 0.89 0.89>  <p_body_throne>  <p_flail 20 55 .95 .95 -18>  <p_crook 20 55 -.85 .85 -4> / bearded man on a throne, a flail and a crook on his knee
@@ -410,7 +410,7 @@
 13647 / W .75 <men2_59 0 0.29 0.9 0.9> M -22 88 L 68 88 L 68 97 L -22 97 Z / god on a throne holding a long sceptre and two ankhs
 13648 / W .75 <p_head_man 46 28 0.89 0.89>  <p_body_chair> M 47 37 L 8 41.5 M 58 40.6 L 46 49 L 28 49 M -8 97 L 20 5.7 / man on a chair holding a slanted staff
 13048 / W .75 <men2_60 0 2.91 0.97 0.97> / king on a throne holding a slanted staff, a crook on his shoulder
-1303B / W .75 <p_head_king 46 28 0.89 0.89>  <p_body_chair> / bearded man sitting on a chair
+1303B / W .75 <p_head_ball 46 28 .85>  <p_body_chair> / bearded man sitting on a chair
 13649 / W .75 <men2_61 0 1.94 0.98 0.98> / king with a long wig and cobra sitting on a throne
 1364A / W .75 <men2_62 0 0.29 0.9 0.9> M -6 88 L 68 88 L 68 97 L -6 97 Z / god with a cobra on his brow on a throne, a flail on his knee
 1364B / W .75 <men2_63 0 2.91 0.97 0.97> / god on a throne with a crook and a flail over his shoulders
@@ -529,7 +529,7 @@
 136AD / W .7 <men2_113 8 0 0.85 0.85> M -4 82 L 60 82 M 30 82 L 30 97 M 16 82 C 18 97 42 97 44 82 M -4 82 C -10 82 -10 76 -8 74 / man with plumes and a slanted staff standing on a carrying pole
 136AE / W .75 <men2_114 0 19.4 0.8 0.8> <p_feather 32.8 21.8 .8 .65> <p_sceptre 8.8 59.4 .9 .9> / seated wrapped god with a feather on his head, holding an animal-headed sceptre
 136AF / W .75 <men2_75 0 18.4 0.81 0.81> M 14 19 C 20 24 26 19 33 19 C 42 19 50 25 57 19 <p_sceptre 8.9 58.9 .85 .85> / seated wrapped god in a crown on ram horns, holding an animal-headed sceptre
-1303D / W .75 <p_head_king 30 28 0.89 0.89>  <p_body_lap>  <men2_arms2 29 34>  <p_flail 6 56> / bearded man sitting on his heels, holding a flail
+1303D / W .75 <p_head_ball 30 28 .85>  <p_body_lap>  <men2_arms2 29 34>  <p_flail 6 56> / bearded man sitting on his heels, holding a flail
 136B0 / W .75 <men2_115 0 1.94 0.98 0.98> / kneeling king with a long wig and cobra, holding a flail
 136B1 / W .75 <p_head_woman 30 28 0.89 0.89>  <men2_b_king 30 28>  <p_body_kneel_w>  <p_flail 14 78.1> / kneeling bearded man, a flail on his knees
 136B2 / W .75 <p_head_woman 30 28 0.89 0.89>  <men2_b_king 30 28>  <p_body_kneel_w>  <p_ankh 12 79.3 1 1 -8> / kneeling bearded man, an ankh on his knees

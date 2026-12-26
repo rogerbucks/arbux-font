@@ -9,18 +9,18 @@
 :men1_leanheel = M 20 31.3 C 29 40.6 34 54 34 70.5 M 30 29.6 C 44 32.1 50 46 50 60 L 50 97 M 34 70.5 L 21 55 C 18 52 16 54 15 58 L 11 85.7 L 50 66 M 11 85.7 L 9 97 L 18 97 L 50 79.3
 :men1_leankneel = M 20 38 C 29 46 36 60 40 74 M 30 35 C 46 38 56 54 57 68 L 57 97 M 57 68 L 22 85 C 14 89 16 97 23 97 L 57 97 L 66 92
 :men1_lean = M 24 30.5 C 28 37 31 42.4 31 50 M 34 28.8 C 45 31.3 50 40.6 50 50 L 31 50 L 29 70.5 L 53 70.5 L 50 50 M 34 70.5 L 33 97 L 24 97 M 48 70.5 L 49 97 L 40 97
-:men1_leanstep = M 24 30.5 C 28 37 31 42.4 31 50 M 34 28.8 C 45 31.3 50 40.6 50 50 L 31 50 L 29 70.5 L 53 70.5 L 50 50 M 34 70.5 L 31 97 L 22 97 M 48 70.5 L 58 97 L 49 97
+:men1_leanstep = M 24.96 31.72 C 31.2 39.52 36.4 47.84 37.44 54.08 M 35.36 29.95 C 48.88 32.24 57.2 42.64 58.24 53.04 L 37.44 54.08 L 32.24 74.88 L 59.28 74.88 L 58.24 53.04 M 37.44 74.88 L 33.28 100.88 L 22.88 100.88 M 54.08 74.88 L 65.52 100.88 L 55.12 100.88
 :men1_robe = M 30 28 L 30 46 L 22 81.9 L 53 81.9 L 47 46 C 47 37 47 29.6 40 28 M 47 46 L 30 46 M 31 81.9 L 31 97 L 21 97 M 46 81.9 L 46 97 L 37 97
 :men1_skin = M 30 28 C 26 44.2 28 52 22 69.3 L 55 69.3 C 50 52 48 37 40 28 M 30 28 C 36 38.8 42 46 50 50 M 30 69.3 L 29 97 L 20 97 M 47 69.3 L 47 97 L 38 97 M 38 69.3 L 38 85.7
 :men1_naked = M 30 28 C 30 42.4 30 50 26 62 L 16 97 L 7 97 M 40 28 C 48 30.5 46 44.2 46 54 L 47 97 L 37 97 M 26 97 L 36 58 L 37 97
 :men1_nude = M 31 28 C 18 29.6 9 40.6 11 62 M 41 28 C 54 29.6 63 40.6 61 62 M 24 38.8 C 30 52 26 62 12 97 L 2 97 M 48 38.8 C 42 52 46 62 60 97 L 70 97 M 23 97 L 36 64 L 49 97
 :men1_foreign = <p_head_man> M -5 -10 C -14 -7 -10 5 1 3
 :men1_lock = <p_head_man> M 15 -21 C 32 -20 24 0 31 12
-:men1_bent = M 0 0 L 16 17 L -8 9
+:men1_bent = M -3 0 L 13 17 L -11 9
 :men1_across = M 0 0 L 13 18 L -27 17
 :men1_palm = M 0 0 L -13 13 L -36 6 M -26 9 L -32 0
 :men1_vert = M 0 0 L -22 3 L -24 -24 M -23 -12 L -31 -20
-:men1_vertin = M 0 0 L -26 3 L -30 -26 M -28 -12 L -21 -20
+:men1_vertin = M 1.5 -3 L -20.34 -0.48 L -23.7 -24.84 M -22.02 -13.08 L -16.14 -19.8
 :men1_slope = M 0 0 C -5 15 -14 26 -29 36
 :men1_fist = M 0 0 L -16 15 L 6 10
 :men1_tuck = M 0 0 L -9 21 L 3 22
@@ -30,7 +30,7 @@
 :men1_twolow = M 0 0 L -25 26 M 3 12 C -4 22 -10 28 -20 36
 :men1_lower = M 0 0 C -5 12 -16 17 -34 18
 :men1_drop = M 0 0 C -12 10 -14 26 -20 44
-:men1_praise = <p_arms_praise>
+:men1_praise = <p_arms_praise 0 0 0.96 0.96>
 :men1_fallen = M 30 66 L 52 68 L 52 50 C 46 48 38 50 30 56 M 52 50 L 74 48 L 74 70 L 52 68 M 74 49 L 90 40 L 98 50 M 74 69 L 90 60 L 98 71
 :men1_fallman = <p_head_man 30 66 1 1 -90> <p_body_fall>
 :men1_fallman2 = <p_head_man 30 66 1 1 -90> <men1_fallen>
@@ -48,7 +48,7 @@
 :men1_palmrib = M 0 0 L 0 -9 C 0 -15 6 -16 9 -13
 :men1_bud = M 0 0 C -9 -8 -4 -14 0 -17 C 4 -14 9 -8 0 0
 :men1_sekhem = M 0 0 L -36 0 M -36 -6 C -44 -9 -54 -6 -54 0 C -54 6 -44 9 -36 6 Z
-:men1_give = M 0 0 L -12 13 L -27 -2
+:men1_give = M 0 -1.5 L -10.56 9.94 L -23.76 -3.26
 :men1_cone = M 0 0 C -13 -6 -17 -22 -12 -32 C -2 -26 5 -14 0 0
 :men1_offer = M 0 0 L -10 9 L -24 -5 M 2 11 L -17 22 L -40 -5
 :men1_tohead = M 0 0 L -27 -18 L -7 -44
@@ -74,9 +74,9 @@
 :men1_crouch = M 22 32.1 C 28 42.4 34 48 42 52 M 32 30.5 C 46 33.7 60 48 62 60 C 64 73 58 76.8 50 74.3 L 30 66 L 40 97 L 29 97 M 42 52 L 23 53 L 21 97 L 10 97
 :men1_climb = M 30 28 L 30 46 M 40 28 C 47 29.6 47 37 46 46 M 46 46 L 30 46 L 8 52 L 0 80.6 L -10 80.6 M 46 46 L 49 68 L 28 68 L 15 63 L 10 80.6 L 0 80.6 M 31 68 L 31 97 L 22 97 M 46 68 L 46 97 L 38 97
 :men1_wall1 = M 0 3 L 0 13.4 9 13.4 9 23.9 0 23.9 0 34.3 9 34.3 9 44.8 0 44.8 0 55.2 9 55.2 9 65.7 0 65.7 0 76.1 9 76.1 9 86.6 0 86.6 0 97 40 97 40 86.6 31 86.6 31 76.1 40 76.1 40 65.7 31 65.7 31 55.2 40 55.2 40 44.8 31 44.8 31 34.3 40 34.3 40 23.9 31 23.9 31 13.4 40 13.4 40 3 Z
-:men1_wall2 = M 9 3 L 9 13.4 0 13.4 0 23.9 9 23.9 9 34.3 0 34.3 0 44.8 9 44.8 9 55.2 0 55.2 0 65.7 9 65.7 9 76.1 0 76.1 0 86.6 9 86.6 9 97 31 97 31 86.6 40 86.6 40 76.1 31 76.1 31 65.7 40 65.7 40 55.2 31 55.2 31 44.8 40 44.8 40 34.3 31 34.3 31 23.9 40 23.9 40 13.4 31 13.4 31 3 Z
-:men1_wall3 = M 9 28 L 9 40 0 40 0 52 9 52 9 64 0 64 0 76 9 76 9 88 31 88 31 76 40 76 40 64 31 64 31 52 40 52 40 40 31 40 31 28 Z M 0 28 L 0 18 L 40 18 L 40 28 L 0 28 M 0 88 L 0 97 L 40 97 L 40 88 L 0 88 M 7 18 L 7 7 L 16 7 L 16 18 M 24 18 L 24 7 L 33 7 L 33 18
-:men1_wall4 = M 9 18 L 9 29.3 0 29.3 0 40.6 9 40.6 9 51.9 0 51.9 0 63.1 9 63.1 9 74.4 0 74.4 0 85.7 9 85.7 9 97 31 97 31 85.7 40 85.7 40 74.4 31 74.4 31 63.1 40 63.1 40 51.9 31 51.9 31 40.6 40 40.6 40 29.3 31 29.3 31 18 Z M 9 18 L 9 6 L 17 6 L 17 18 M 23 18 L 23 6 L 31 6 L 31 18
+:men1_wall2 = M 9 3 L 31 3 L 31 97 L 9 97 Z M 9 7.9 L 0 7.9 L 0 16.9 L 9 16.9 M 31 7.9 L 40 7.9 L 40 16.9 L 31 16.9 M 9 26.7 L 0 26.7 L 0 35.7 L 9 35.7 M 31 26.7 L 40 26.7 L 40 35.7 L 31 35.7 M 9 45.5 L 0 45.5 L 0 54.5 L 9 54.5 M 31 45.5 L 40 45.5 L 40 54.5 L 31 54.5 M 9 64.3 L 0 64.3 L 0 73.3 L 9 73.3 M 31 64.3 L 40 64.3 L 40 73.3 L 31 73.3 M 9 83.1 L 0 83.1 L 0 92.1 L 9 92.1 M 31 83.1 L 40 83.1 L 40 92.1 L 31 92.1
+:men1_wall3 = M 0 28 L 0 17 L 40 17 L 40 28 L 0 28 M 9 28 L 9 88 M 31 28 L 31 88 M 0 88 L 40 88 L 40 97 L 0 97 Z M 7 17 L 7 7 L 15 7 L 15 17 M 25 17 L 25 7 L 33 7 L 33 17 M 9 38 L 0 38 L 0 47 L 9 47 M 31 38 L 40 38 L 40 47 L 31 47 M 9 54 L 0 54 L 0 63 L 9 63 M 31 54 L 40 54 L 40 63 L 31 63 M 9 70 L 0 70 L 0 79 L 9 79 M 31 70 L 40 70 L 40 79 L 31 79
+:men1_wall4 = M 9 17 L 31 17 L 31 97 L 9 97 Z M 9 22.2 L 0 22.2 L 0 31.8 L 9 31.8 M 31 22.2 L 40 22.2 L 40 31.8 L 31 31.8 M 9 42.2 L 0 42.2 L 0 51.8 L 9 51.8 M 31 42.2 L 40 42.2 L 40 51.8 L 31 51.8 M 9 62.2 L 0 62.2 L 0 71.8 L 9 71.8 M 31 62.2 L 40 62.2 L 40 71.8 L 31 71.8 M 9 82.2 L 0 82.2 L 0 91.8 L 9 91.8 M 31 82.2 L 40 82.2 L 40 91.8 L 31 91.8 M 11 17 L 11 6 L 18 6 L 18 17 M 23 17 L 23 6 L 30 6 L 30 17
 :men1_wall5 = M 9 3 C -3 5 -3 14.4 9 16.4 C -3 18.4 -3 27.8 9 29.9 C -3 31.9 -3 41.3 9 43.3 C -3 45.3 -3 54.7 9 56.7 C -3 58.7 -3 68.1 9 70.2 C -3 72.2 -3 81.6 9 83.6 C -3 85.6 -3 95 9 97 L 31 97 M 9 3 L 31 3 C 43 5 43 14.4 31 16.4 C 43 18.4 43 27.8 31 29.9 C 43 31.9 43 41.3 31 43.3 C 43 45.3 43 54.7 31 56.7 C 43 58.7 43 68.1 31 70.2 C 43 72.2 43 81.6 31 83.6 C 43 85.6 43 95 31 97
 :men1_longhair = <p_head_woman> M -4 -9 L -9 4
 :men1_longbushy = <p_head_woman> M -5 -10 C -14 -7 -10 5 1 3
@@ -372,11 +372,11 @@
 13556 / W .75 <p_head_ball 52 31.5 .95> <p_body_cloak_b 15 0> M 26 52 L 26 37 L 4 37 L 4 45 M 12 37 L 12 45 M 19 37 L 19 45 / seated man, both knees up, wrapped, holding a comb-shaped thing with teeth on the outer side
 13557 / W 0.75 <p_head_man 36 31> <p_body_cloak -1 0> M 5 52 L 5 36 L 30 36 M 17.5 36 L 17.5 45 M 30 36 L 30 45 / seated man, both knees up, wrapped, holding a comb-shaped thing with teeth on the inner side
 13558 / W 0.75 <p_head_king 53 31> <p_body_cloak 16 0> M 27 50 L 27 27 L 15 27 L 15 50 L 3 50 L 3 27 / seated man, both knees up, wrapped, with short beard, holding a thing shaped like a winding wall
-13559 / W 0.75 <p_head_man 48 31> <p_body_cloak 11 0> M 22 50 L 22 22 L 3 22 M 22 33 L 3 33 / seated man, both knees up, wrapped, holding a lock key with two teeth
+13559 / W 0.75 <p_head_ball 48 31 .85> <p_body_cloak 11 0> M 22 50 L 22 22 L 3 22 M 22 33 L 3 33 / seated man, both knees up, wrapped, holding a lock key with two teeth
 1355A / W 0.75 <p_head_king 48 31> <p_body_cloak 11 0> M 22 50 L 22 22 L 3 22 M 22 33 L 3 33 / seated man, both knees up, wrapped, with short beard, holding a lock key with two teeth
 1355B / W .75 <p_head_ball 48 31.5 .95> <p_body_cloak_b 11 0> M 22 52 L 9 32 L 21 24 M 13 29 L 18 37 M 17 27 L 22 34 M 21 24 L 25 31 / seated man, both knees up, wrapped, with short beard, holding a slanting comb-shaped thing
 1355C / W 0.75 <p_head_king 50.4 31> <p_body_cloak 13.4 0> M 24.4 50 C 7.4 44 1.4 32 3.4 16 C 17.4 22 26.4 34 24.4 50 / seated man, both knees up, wrapped, with short beard, holding a leaf-shaped thing
-13039 / W 0.75 <p_head_man 49 31> <p_body_cloak 12 0> M 23 50 L 14 14 L 3 18 Z / seated man, both knees up, wrapped, holding a thick stick
+13039 / W 0.75 <p_head_ball 49 31 .85> <p_body_cloak 12 0> M 23 50 L 14 14 L 3 18 Z / seated man, both knees up, wrapped, holding a thick stick
 1355D / W 0.75 <men1_longbushy 40.1 31> <p_body_cloak_w 3.1 0> M 14.1 50 L 3.1 16 C 2.1 8 7.1 4 13.1 7 / seated man, both knees up, wrapped, with bushy beard and long hair, holding a stick bent at the top
 1303A / W 0.75 <men1_foreign 40.1 31> <p_body_cloak 3.1 0> M 14.1 50 L 3.1 16 C 2.1 8 7.1 4 13.1 7 / seated man, both knees up, wrapped, a bearded foreigner holding a stick bent at the top
 1355E / W 0.75 <p_head_king 36 31> <p_body_cloak -1 0> B 13 37 75 47 / seated man, both knees up, wrapped, with short beard and a yoke around his neck

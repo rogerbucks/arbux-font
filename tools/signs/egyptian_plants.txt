@@ -107,7 +107,7 @@
 13E42 / M 4 4 L 11.5 11 L 19 4 L 26.5 11 L 34 4 C 30 18 32 32 19 32 C 6 32 8 18 4 4 M 19 32 L 19 97 / a plain lotus flower with a toothed edge, on a long stalk
 :plant_petal = M 0 -7 C -9 -14 -8 -24 0 -30 C 8 -24 9 -14 0 -7
 :plant_petal2 = M 0 -8 C -11 -20 -10 -32 0 -43 C 10 -32 11 -20 0 -8
-13E43 / W .75 M 33 41 L 33 97 <plant_petal 33 34 1 1 0><plant_petal 33 34 1 1 51.43><plant_petal 33 34 1 1 102.9><plant_petal 33 34 1 1 154.3><plant_petal 33 34 1 1 205.7><plant_petal 33 34 1 1 257.1><plant_petal 33 34 1 1 308.6> / a flower with seven petals on a long stalk
+13E43 / W .7 M 33 40 L 33 97 O 33 28 7 7 <plant_petal 33 28 .75 .8 0><plant_petal 33 28 .75 .8 45><plant_petal 33 28 .75 .8 90><plant_petal 33 28 .75 .8 135><plant_petal 33 28 .75 .8 180><plant_petal 33 28 .75 .8 225><plant_petal 33 28 .75 .8 270><plant_petal 33 28 .75 .8 315> / a flower with seven petals on a long stalk
 :plant_lotside = M 40 0 C 38 -16 28 -16 20 -17 C 12 -18 7 -24 7 -31 L 5 -18 L 19 -9 L 0 0 L 19 9 L 5 18 L 7 31 C 7 24 12 18 20 17 C 28 16 38 16 40 0
 :plant_lotarc = M 30 -14 C 22 -6 22 6 30 14
 13E44 / <plant_lotside 3 48><plant_lotarc 3 48> M 43 48 L 64 48 C 102 48 104 90 74 90 C 50 90 30 78 20 97 / a lotus flower with drawn petals facing forward, its stalk folded under
@@ -142,7 +142,7 @@
 13E59 / W .9 <plant_barbud 3 62> M 43 62 C 54 62 58 58 68 58 C 80 60 80 80 68 80 L 20 76 C 2 76 2 97 20 97 C 44 97 66 86 88 95 / a plant with a bud and a crossbar, its long stalk twisted under
 13E5A / <plant_barbud 3 38> M 43 38 L 60 36 C 86 34 86 58 66 68 C 44 78 18 76 4 97 / a plant with a bud and a crossbar, its long stalk folded under
 13E5B / M 38 64 C 34 52 16 54 8 44 C 3 56 3 72 8 84 C 16 74 34 76 38 64 L 74 64 C 98 64 98 91 74 91 C 56 91 34 82 26 97 / a lotus flower facing forward, its long stalk folded under
-:plant_pad = M 11 -7 L 2 0 L 11 7 C 6 14 -14 13 -14 0 C -14 -13 6 -14 11 -7
+:plant_pad = M 10.12 -7.94 L 1.84 -1.5 L 10.12 4.94 C 5.52 11.38 -12.88 10.46 -12.88 -1.5 C -12.88 -13.46 5.52 -14.38 10.12 -7.94
 :plant_padup = M -7 11 L 0 1 L 7 11 C 14 6 13 -14 0 -14 C -13 -14 -14 6 -7 11
 :plant_root = M -14 0 C -14 -17 14 -17 14 0 L -14 0 M -12 -21 L 0 -13 L 12 -21
 :plant_ringroot = O 0 -11 9 9 M -11 0 L 11 0 M -11 -27 L 0 -20 L 11 -27
