@@ -5,7 +5,8 @@
     python3 tools/qa_integrity.py --font a.ttf     # only the first four checks, on any font file
 
 1 Shapes    each keyboard character looks more like itself than like any other one, measured against published fonts (not Micro)
-2 Letters   by default a font never draws one character as another, and no character is blank that should show
+2 Letters   by default a font never draws one character as another, no character is blank that should show,
+            and the sign for a missing character is a hollow box
 3 Contents  the file holds only known tables, and its notes only names, version, licence and credit
 4 Marks     hidden characters draw nothing by default; in Sans, Mono and Micro ss03 shows each of them
 5 Same      the web fonts in fonts/ are the ones that tools/ builds (all but the build time), with none missing or added
@@ -116,12 +117,20 @@ def letters(font):
             bad.append(f"draws {'+'.join(a)} as {'+'.join(b)}")
     glyphs = font.getGlyphSet(); coloured = set(font["COLR"].ColorLayers) if "COLR" in font else set()
     from fontTools.pens.boundsPen import ControlBoundsPen
+    from fontTools.pens.pointInsidePen import PointInsidePen
     for u, g in cmap.items():
         pen = ControlBoundsPen(glyphs); glyphs[g].draw(pen); ink = pen.bounds and max(pen.bounds[2] - pen.bounds[0], pen.bounds[3] - pen.bounds[1]) > 5
         if not ink and g not in coloured and u not in BLANK and u not in HIDDEN and unicodedata.category(chr(u)) != "Zs":
             bad.append(f"U+{u:04X} is blank")
         if ink and u in HIDDEN and "COLR" not in font:
             bad.append(f"U+{u:04X} is a hidden character but draws something")
+    pen = ControlBoundsPen(glyphs); glyphs[".notdef"].draw(pen)
+    if not pen.bounds:
+        bad.append("shows nothing for a missing character")
+    else:
+        x0, y0, x1, y1 = pen.bounds; middle = PointInsidePen(glyphs, ((x0 + x1) / 2, (y0 + y1) / 2)); glyphs[".notdef"].draw(middle)
+        if middle.getResult():
+            bad.append("shows a solid block, not a hollow box, for a missing character")
     return bad
 
 
