@@ -71,5 +71,5 @@ U+07F8 | ߸ | letter | none | normal | no | 2 | a bar on the line with a dot abo
 U+07F9 | ߹ | letter | none | normal | no | 3 | a bar with two dots below it, one under the other: the exclamation mark
 U+07FA | ߺ | letter | none | normal | no | 1 | a bar on the line that makes a join longer
 U+07FD | ◌߽ | below | 0 | small | yes | 1 | an abbreviation sign: a flat bracket below
-U+07FE | ߾ | letter | top/over middle/right, top/over left/middle | normal/tall | no | 1 | two arches on a bar, on a stem that is crossed lower down
+U+07FE | ߾ | letter | middle/top middle/right, middle/top left/middle | normal/tall | no | 1 | two arches on a bar, on a stem that is crossed lower down
 U+07FF | ߿ | letter | bottom/middle middle | normal | no | 1 | like Latin b with a bar across its stem

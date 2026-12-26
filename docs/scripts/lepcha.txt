@@ -1,0 +1,87 @@
+LEPCHA: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Lepcha letters have curved strokes and bent bars and are as tall as capitals. The sign for the last consonant of a syllable stands above the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1C00 | ᰀ | letter | none | normal | no | 1 | like Latin E with bent bars and a round back
+U+1C01 | ᰁ | letter | none | normal | no | 1 | like the digit 5
+U+1C02 | ᰂ | letter | none | normal | no | 1 | a deep bowl whose right side curls up and over like Latin S
+U+1C03 | ᰃ | letter | none | normal | no | 1 | like the Greek letter omega
+U+1C04 | ᰄ | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | like the Greek letter omega, crossed by a long bar
+U+1C05 | ᰅ | letter | none | normal | no | 1 | a bent bar whose right end turns back into a curved stem
+U+1C06 | ᰆ | letter | middle middle/right | normal | no | 1 | a tall ring with a short bar at its left
+U+1C07 | ᰇ | letter | bottom/middle middle | normal | no | 1 | a triangle with a bent foot, whose sides cross at the top and curl out
+U+1C08 | ᰈ | letter | middle/top middle/right | normal | no | 1 | a tall arch that ends in a loop and a bar to the right
+U+1C09 | ᰉ | letter | none | normal | no | 1 | a bent bar with a pointed stroke at the left and a slanting leg at the right
+U+1C0A | ᰊ | letter | none | normal | no | 1 | a slanting zigzag whose right end is a round loop back
+U+1C0B | ᰋ | letter | middle/top middle/right | normal | no | 1 | like the Greek letter phi in handwriting
+U+1C0C | ᰌ | letter | none | normal | no | 1 | like Latin I with bent bars, standing high
+U+1C0D | ᰍ | letter | none | normal | no | 1 | a tall arch that curls in like a snail
+U+1C0E | ᰎ | letter | none | normal | no | 1 | a bent bar with a wave that falls from its right end to the left foot
+U+1C0F | ᰏ | letter | none | normal | no | 1 | a bent bar with a wave that falls from its left end to the right foot
+U+1C10 | ᰐ | letter | middle/top middle | normal | no | 1 | a round loop hanging from a bent bar, with a foot at the left
+U+1C11 | ᰑ | letter | bottom/middle middle | normal | no | 1 | like Latin E with bent bars, whose foot is a loop with a tail
+U+1C12 | ᰒ | letter | middle/top middle/right | normal | no | 1 | a large slanting letter N with round sides, whose top right makes a loop
+U+1C13 | ᰓ | letter | bottom/middle middle | normal | no | 1 | a drop with its point at the top
+U+1C14 | ᰔ | letter | none | normal | no | 1 | like the Greek letter omega turned upside down
+U+1C15 | ᰕ | letter | bottom/middle middle/right | normal | no | 1 | an arch whose right end is a loop, hanging from a bent bar by one stroke
+U+1C16 | ᰖ | letter | bottom/middle left/middle | normal | no | 1 | an arch whose left end is a loop, hanging from a bent bar by one stroke
+U+1C17 | ᰗ | letter | middle middle | normal | no | 1 | a round bowl hanging from a bent bar
+U+1C18 | ᰘ | letter | middle/top middle/right | normal | no | 1 | a wide letter: like Latin C joined to a cup and a high loop
+U+1C19 | ᰙ | letter | none | normal | no | 1 | two curved stems crossed by a bar
+U+1C1A | ᰚ | letter | none | normal | no | 1 | like the digit 3 turned round
+U+1C1B | ᰛ | letter | none | normal | no | 1 | a bent bar whose left end turns back into a curved stem
+U+1C1C | ᰜ | letter | none | normal | no | 1 | a large slanting letter N with round sides
+U+1C1D | ᰝ | letter | bottom/middle middle | normal | no | 1 | a deep cup with curled ends, crossed by a bar
+U+1C1E | ᰞ | letter | none | normal | no | 1 | like Latin X
+U+1C1F | ᰟ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a drop with its point at the top, crossed by a bar
+U+1C20 | ᰠ | letter | none | normal | no | 1 | a wide letter: like Latin C joined to a small letter w
+U+1C21 | ᰡ | letter | none | normal | no | 1 | like Latin C with a small letter w inside
+U+1C22 | ᰢ | letter | middle/top left/middle, middle/top right | normal | no | 1 | a tall arch that ends in two loops and a bar to the right
+U+1C23 | ᰣ | letter | top middle, bottom/middle left/middle | normal | no | 1 | like the digit 2 with a deep foot, crossed by a slanting stroke
+U+1C24 | ᰤ | letter | none | normal | no | 1 | the sign for y after a consonant: a small round v, after the letter
+U+1C25 | ᰥ | letter | none | normal | no | 1 | the sign for r after a consonant: a small curved stem, after the letter
+U+1C26 | ᰦ | letter | none | normal | yes/no | 1 | the vowel aa: a curved stem with a short stroke down at its top right, after the letter
+U+1C27 | ᰧ | letter | none | tall | yes | 1 | the vowel i: a tall curved stem with a hook at its top and its foot, before the letter
+U+1C28 | ᰨ | letter | none | normal | yes/no | 1 | the vowel o: a curved stem, before the letter
+U+1C29 | ᰩ | letter | none | tall | yes/no | 1 | the vowel oo: a curved stem before the letter, with a long bar that runs over it
+U+1C2A | ᰪ | letter | none | normal | yes | 1 | the vowel u: a curved stem with a hook at its foot, after the letter
+U+1C2B | ᰫ | letter | none | normal | yes | 1 | the vowel uu: like the digit 3 with a tail below the line, after the letter
+U+1C2C | ◌ᰬ | below | 0 | small | yes | 1 | the vowel e: a small bent stroke below with a tick at its left
+U+1C2D | ◌ᰭ | above | 0 | small | no | 1 | a final k: a comma turned round, above
+U+1C2E | ◌ᰮ | above | 0 | small | no | 2 | a final m: two dots above
+U+1C2F | ◌ᰯ | above | 0 | small | no | 3 | a final l: three dots above
+U+1C30 | ◌ᰰ | above | 0 | small | no | 1 | a final n: a small open curl above with a tail at its left
+U+1C31 | ◌ᰱ | above | 1 | small | no | 1 | a final p: a small ring above
+U+1C32 | ◌ᰲ | above | 0 | small | no | 1 | a final r: a wave above
+U+1C33 | ◌ᰳ | above | 0 | small | no | 1 | a final t: a bar above
+U+1C34 | ᰴ | letter | none | normal | yes/no | 2 | the sign for ng after the vowel i: a short and a long curved stem, before the letter
+U+1C35 | ᰵ | letter | none | normal | no | 1 | the sign for a final ng: a short curved stem, before the letter
+U+1C36 | ◌ᰶ | above | 0 | small | no | 1 | a sign over a final sound: a small tick and a cup above
+U+1C37 | ◌᰷ | below | 0 | small | yes | 1 | a sign that changes the consonant: a dot below
+U+1C3B | ᰻ | letter | none | normal | no | 1 | the comma: a tall stem
+U+1C3C | ᰼ | letter | none | normal | no | 2 | the full stop: two tall stems
+U+1C3D | ᰽ | letter | none | normal | no | 1 | a sign that divides text: like a small Latin X
+U+1C3E | ᰾ | letter | none | normal | no | 3 | a sign that ends text: like Latin X between two dots
+U+1C3F | ᰿ | letter | none | normal | yes/no | 4 | a sign that ends text: two curved stems with a dot above and below between them
+U+1C40 | ᱀ | letter | middle middle | normal | no | 1 | the digit zero: a tall ring
+U+1C41 | ᱁ | letter | middle/top middle | normal | no | 1 | the digit one: like the digit 9
+U+1C42 | ᱂ | letter | none | normal | no | 1 | the digit two: a wide bow whose foot turns down to the right
+U+1C43 | ᱃ | letter | none | normal | no | 1 | the digit three: two bows, whose foot turns down to the right
+U+1C44 | ᱄ | letter | none | normal | no | 1 | the digit four: like a low square bracket with a leaning back
+U+1C45 | ᱅ | letter | none | normal | no | 1 | the digit five: like a round letter N turned round
+U+1C46 | ᱆ | letter | none | normal | no | 1 | the digit six: like the digit 5 leaning to the right
+U+1C47 | ᱇ | letter | none | normal | no | 1 | the digit seven: like Latin v with a tall curved right side
+U+1C48 | ᱈ | letter | none | normal | no | 1 | the digit eight: a curved stem with a wave at its foot
+U+1C49 | ᱉ | letter | none | normal | no | 1 | the digit nine: like the digit 9 turned round, with a foot in its middle
+U+1C4D | ᱍ | letter | none | normal | no | 1 | a bent bar with a curved stem at its right end, crossed by a bar
+U+1C4E | ᱎ | letter | none | normal | no | 1 | a bent bar with a curved stem at its right end, crossed by two bars
+U+1C4F | ᱏ | letter | none | normal | no | 1 | two curved stems hanging from a bent bar, the left one on a short bent foot

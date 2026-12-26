@@ -1,0 +1,60 @@
+YEZIDI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Yezidi letters are small and angular, and are read from right to left without joining. A few are as tall as capitals and a few go below the line.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10E80 | 𐺀 | letter | none | normal | no | 1 | a tall stem, slightly bent
+U+10E81 | 𐺁 | letter | none | normal | no | 1 | like Latin v
+U+10E82 | 𐺂 | letter | none | normal | yes | 1 | like the digit 3 made of straight strokes, with a tail below the line
+U+10E83 | 𐺃 | letter | none | normal | yes | 1 | a stroke that falls to the right and goes below the line
+U+10E84 | 𐺄 | letter | none | normal | no | 1 | a short stem on a bar
+U+10E85 | 𐺅 | letter | none | normal | no | 1 | a bar whose left end turns back into a leg that falls to the right
+U+10E86 | 𐺆 | letter | bottom middle | normal | no | 1 | a triangle
+U+10E87 | 𐺇 | letter | bottom left/middle | normal | no | 1 | a triangle with a stroke that rises from its right corner
+U+10E88 | 𐺈 | letter | bottom left/middle | normal | yes | 2 | a triangle with a stroke that rises from its right corner, over a bar
+U+10E89 | 𐺉 | letter | bottom/middle middle | normal | no | 1 | a triangle that stands on its point
+U+10E8A | 𐺊 | letter | bottom middle | normal | no | 1 | a triangle that hangs from a bar
+U+10E8B | 𐺋 | letter | bottom/middle middle | normal | no | 1 | a square
+U+10E8C | 𐺌 | letter | bottom/middle middle | normal | yes | 1 | a square whose left side runs below the line
+U+10E8D | 𐺍 | letter | none | normal | no | 1 | an arch with a square top, whose right foot turns out
+U+10E8E | 𐺎 | letter | none | normal | no | 2 | an arch with a square top, whose right foot turns out, under a bar
+U+10E8F | 𐺏 | letter | none | normal | no | 1 | a sign that points to the left
+U+10E90 | 𐺐 | letter | bottom/middle middle | normal | no | 1 | two crosses side by side, joined at the top and foot
+U+10E91 | 𐺑 | letter | none | normal | no | 1 | like Latin W with a flat foot: three stems on a bar
+U+10E92 | 𐺒 | letter | none | normal | no | 1 | like Latin m with a flat top, whose legs turn out at the foot
+U+10E93 | 𐺓 | letter | none | normal | no | 1 | a small cross
+U+10E94 | 𐺔 | letter | none | normal | no | 1 | like Latin x
+U+10E95 | 𐺕 | letter | none | normal | yes | 1 | a bar with a long leg at its right end that goes below the line
+U+10E96 | 𐺖 | letter | none | normal | no | 1 | two short stems crossed by a bar
+U+10E97 | 𐺗 | letter | none | normal | no | 1 | like Latin L turned to the left
+U+10E98 | 𐺘 | letter | bottom/middle middle | normal | no | 1 | two stems crossed by two bars
+U+10E99 | 𐺙 | letter | none | normal | no | 1 | like Latin L
+U+10E9A | 𐺚 | letter | none | normal | no | 2 | a sign that points to the right, with a dot at its lower right
+U+10E9B | 𐺛 | letter | none | normal | yes | 2 | two leaning strokes side by side
+U+10E9C | 𐺜 | letter | none | normal | yes | 1 | a bar on the line with a short stem below it
+U+10E9D | 𐺝 | letter | none | normal | yes | 1 | like the digit 3 turned round, going below the line
+U+10E9E | 𐺞 | letter | none | normal | yes | 2 | like the digit 3 turned round, going below the line, under a rising bar
+U+10E9F | 𐺟 | letter | none | normal | no | 1 | a falling stroke crossed by two rising strokes
+U+10EA0 | 𐺠 | letter | none | normal | no | 1 | a tall stem whose foot turns to the left
+U+10EA1 | 𐺡 | letter | none | normal | no | 1 | a tall stem whose foot turns to the right
+U+10EA2 | 𐺢 | letter | none | normal | no | 1 | like Latin u with a flat foot
+U+10EA3 | 𐺣 | letter | none | normal | no | 1 | a sign that points to the right
+U+10EA4 | 𐺤 | letter | none | normal | no | 2 | a sign that points to the right, with a small roof below it
+U+10EA5 | 𐺥 | letter | none | normal | no | 2 | a sign that points to the right, with a small v above it
+U+10EA6 | 𐺦 | letter | bottom/middle middle | normal | no | 1 | a drop with its point at the top
+U+10EA7 | 𐺧 | letter | bottom/middle middle | normal | no | 1 | a ring whose ends cross at the top
+U+10EA8 | 𐺨 | letter | bottom/middle middle | normal | yes | 1 | a square with a round corner, whose right side runs below the line
+U+10EA9 | 𐺩 | letter | bottom/middle middle | normal | yes | 2 | a square with a round corner, whose right side runs below the line, under a bar
+U+10EAB | ◌𐺫 | above | 0 | small | no | 1 | the hamza: a small curl above
+U+10EAC | ◌𐺬 | above | 0 | small | no | 1 | the madda: a small wave above
+U+10EAD | 𐺭 | letter | none | normal | no | 1 | the hyphen: a comma turned over, standing high
+U+10EB0 | 𐺰 | letter | none | tall | no | 2 | a tall stem whose foot turns to the left, with a dot above it
+U+10EB1 | 𐺱 | letter | bottom/middle middle | normal | yes | 2 | a square with a round corner, whose right side runs below the line, under a small roof
