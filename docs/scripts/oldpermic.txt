@@ -1,0 +1,56 @@
+OLDPERMIC: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Old Permic letters are as tall as capitals, with ticks and curls at their ends. Five small letters stand above another letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10350 | 𐍐 | letter | none | normal | no | 1 | like Latin Z whose foot rises to the right, with a tick at its upper left
+U+10351 | 𐍑 | letter | bottom/middle left/middle, bottom/middle middle/right | normal/tall | no | 1 | a tall stem that parts into two bowls under a bar
+U+10352 | 𐍒 | letter | none | normal | no | 1 | like Latin T whose bar has a curl at the left and a tick at the right
+U+10353 | 𐍓 | letter | none | normal/tall | no | 1 | a short stem on two curved legs
+U+10354 | 𐍔 | letter | none | normal/tall | no | 1 | a stem with a long arm that curves up to the right
+U+10355 | 𐍕 | letter | none | normal | no | 1 | three legs under a bar, the left one leaning and rounded
+U+10356 | 𐍖 | letter | bottom/middle left/middle, middle middle/right | normal | no | 1 | a box with a leaning, rounded left side and a stem inside
+U+10357 | 𐍗 | letter | middle middle | normal | no | 1 | a tall box
+U+10358 | 𐍘 | letter | none | normal | no | 1 | a plain stem
+U+10359 | 𐍙 | letter | none | normal | no | 1 | a stem with a bar to the left at its top, ending in a tick
+U+1035A | 𐍚 | letter | none | normal | yes | 1 | a hook on a leaning stem, over a bar with two feet
+U+1035B | 𐍛 | letter | none | normal/tall | no | 1 | like Latin V whose right arm bends out to the right
+U+1035C | 𐍜 | letter | none | normal | no | 1 | like Latin V joined by a bar to a stem at the right
+U+1035D | 𐍝 | letter | none | normal | no | 1 | like Latin V whose left arm ends in a curl
+U+1035E | 𐍞 | letter | none | normal | no | 1 | like Latin r with a round hook
+U+1035F | 𐍟 | letter | none | normal/tall | yes | 1 | a stem that turns right into a hook whose leg slopes below the line
+U+10360 | 𐍠 | letter | middle/top middle | normal | no | 1 | a triangle that points down
+U+10361 | 𐍡 | letter | none | normal | no | 1 | like Latin L with a round foot that turns up, and a short bar at its top
+U+10362 | 𐍢 | letter | none | normal | no | 1 | a stem between a bar with two ticks at the top and a round foot
+U+10363 | 𐍣 | letter | none | normal | yes | 1 | like Latin r with a round hook and a stem that goes below the line
+U+10364 | 𐍤 | letter | none | normal | yes | 1 | a leaning stroke that turns back into a foot, with a short stroke at its left
+U+10365 | 𐍥 | letter | middle/top middle/right | normal | no | 1 | like Latin A without its bar, joined to a round bowl at the right
+U+10366 | 𐍦 | letter | none | normal | no | 1 | like Latin W with square corners, whose right side leans and is rounded
+U+10367 | 𐍧 | letter | none | normal | no | 1 | a stem with a bar to the left at its top and a bar to the right at its foot
+U+10368 | 𐍨 | letter | none | normal | no | 1 | two stems joined at the foot, the right one going on as a leaning, rounded leg
+U+10369 | 𐍩 | letter | none | normal | no | 1 | two legs under a bar, the left one leaning and rounded
+U+1036A | 𐍪 | letter | none | normal | no | 1 | like the Greek small omega with a tall middle
+U+1036B | 𐍫 | letter | middle middle | tall | no | 1 | like the Greek small omega with a tall middle, whose arms cross at the top
+U+1036C | 𐍬 | letter | none | normal/tall | yes | 1 | a long leaning stroke with a short foot to the left below the line, crossed by a bar
+U+1036D | 𐍭 | letter | none | normal | yes | 1 | a stem that goes below the line
+U+1036E | 𐍮 | letter | top middle, bottom middle | normal | no | 1 | two triangles whose points meet, like an hourglass
+U+1036F | 𐍯 | letter | none | normal | no | 1 | a stem with a bar to the left at its top and one to the right at its foot, each ending in a tick
+U+10370 | 𐍰 | letter | none | normal | no | 1 | like Latin L whose foot ends in a tick
+U+10371 | 𐍱 | letter | bottom/middle middle/right | normal/tall | no | 1 | like the Cyrillic letter yat with a tick at each end of its bar
+U+10372 | 𐍲 | letter | none | tall | no | 2 | like Latin V whose left arm ends in a curl, with a small cup above
+U+10373 | 𐍳 | letter | none | normal | no | 1 | like Latin m with a bar at its upper left, whose middle leg has a foot and right leg is short
+U+10374 | 𐍴 | letter | none | normal | no | 1 | like Latin n with a bar that ends in a tick at its upper left and a foot at its lower right
+U+10375 | 𐍵 | letter | bottom/middle middle | normal | no | 1 | like Latin V with a small roof inside
+U+10376 | ◌𐍶 | above | 0 | small | no | 1 | a small letter an above
+U+10377 | ◌𐍷 | above | 0 | small | no | 1 | a small letter doi above
+U+10378 | ◌𐍸 | above | 1 | small | no | 1 | a small letter zata above: a box
+U+10379 | ◌𐍹 | above | 0 | small | no | 1 | a small letter nenoe above: like Latin V with a curl
+U+1037A | ◌𐍺 | above | 0 | small | no | 1 | a small letter sii above: like Latin L with a round foot

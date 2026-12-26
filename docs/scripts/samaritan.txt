@@ -1,0 +1,74 @@
+SAMARITAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Samaritan runs from right to left and grew out of the old Hebrew alphabet. Its letters have leaning strokes and tilted squares, as tall as capitals. Vowel signs stand above the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+0800 | ࠀ | letter | none | normal | no | 1 | like Latin N with a second arm that rises to the right
+U+0801 | ࠁ | letter | middle/top left/middle | normal | no | 1 | a triangle whose right side runs down into a long foot to the left
+U+0802 | ࠂ | letter | none | normal | yes/no | 1 | a flat roof with a bent leg at the right
+U+0803 | ࠃ | letter | middle/top middle | normal | yes/no | 1 | a triangle on a bent leg, with a short bar at its top right
+U+0804 | ࠄ | letter | none | normal | yes/no | 1 | three arms to the left on a long bent stroke
+U+0805 | ࠅ | letter | none | normal | yes/no | 1 | two arms to the left on a long bent stroke
+U+0806 | ࠆ | letter | middle/top middle | normal | yes/no | 1 | a tilted square with a stroke at its upper left, whose right side runs down into a foot to the left
+U+0807 | ࠇ | letter | middle/top middle, middle middle/right | normal | yes/no | 1 | two leaning strokes joined by three bars, like a ladder
+U+0808 | ࠈ | letter | none | normal | no | 1 | a deep bowl with a flat top at the left and a curl at the right
+U+0809 | ࠉ | letter | none | normal | no | 1 | like Latin m that leans to the right, with a short arm at its top right
+U+080A | ࠊ | letter | none | normal | no | 1 | like Latin y with a square foot to the left
+U+080B | ࠋ | letter | none | tall | no | 1 | like the digit 2 with a tall neck
+U+080C | ࠌ | letter | none | normal | no | 1 | like Latin w whose right side runs down into a long foot to the left
+U+080D | ࠍ | letter | none | tall | no | 1 | a square bow open at the left, with a tall neck at its upper left
+U+080E | ࠎ | letter | middle middle | tall | no | 1 | a tilted square with a hooked neck at the top and a short leg
+U+080F | ࠏ | letter | middle/top middle | normal | no | 1 | a rounded triangle that points down
+U+0810 | ࠐ | letter | none | normal | no | 1 | a bow open at the left
+U+0811 | ࠑ | letter | none | normal | no | 1 | like Latin m that leans to the right, with a short arm at its lower left
+U+0812 | ࠒ | letter | middle/top middle | normal | no | 1 | like a pointed letter P
+U+0813 | ࠓ | letter | middle/top middle | normal | yes/no | 1 | a triangle on a bent leg
+U+0814 | ࠔ | letter | none | normal | no | 1 | like Latin w, above the line
+U+0815 | ࠕ | letter | none | normal | yes/no | 1 | like Latin N with a short right arm
+U+0816 | ◌ࠖ | above | 0 | small | no | 1 | the sign in: like a small tilted letter w above
+U+0817 | ◌ࠗ | above | 0 | small | no | 1 | the sign in-alaf: a small hook with a curl in it above
+U+0818 | ◌࠘ | above | 0 | small | no | 1 | a long bar above, for a hard sound
+U+0819 | ◌࠙ | above | 0 | small | no | 1 | a small angle above that points right, for a doubled letter
+U+081A | ࠚ | letter | none | tall | no | 1 | a small wave high above the line
+U+081B | ◌ࠛ | above | 0 | small | no | 1 | a small wave above
+U+081C | ◌ࠜ | above | 0 | small | no | 1 | the long vowel e: a small V above
+U+081D | ◌ࠝ | above | 0 | small | no | 1 | the vowel e: a smaller V above
+U+081E | ◌ࠞ | above | 0 | small | no | 1 | the overlong vowel aa: a tall stem above
+U+081F | ◌ࠟ | above | 0 | small | no | 1 | the long vowel aa: a stem above
+U+0820 | ◌ࠠ | above | 0 | small | no | 1 | the vowel aa: a short stem above
+U+0821 | ◌ࠡ | above | 0 | small | no | 1 | the overlong vowel a: a bar above
+U+0822 | ◌ࠢ | above | 0 | small | no | 1 | the long vowel a: a shorter bar above
+U+0823 | ◌ࠣ | above | 0 | small | no | 1 | the vowel a: a short bar above
+U+0824 | ࠤ | letter | none | tall | no | 1 | a small leaning stroke high above the line
+U+0825 | ◌ࠥ | above | 0 | small | no | 1 | the short vowel a: a small leaning stroke above
+U+0826 | ◌ࠦ | above | 0 | small | no | 1 | the long vowel u: a small roof above
+U+0827 | ◌ࠧ | above | 0 | small | no | 1 | the vowel u: a smaller roof above
+U+0828 | ࠨ | letter | none | tall | no | 1 | a small angle that points left, high above the line
+U+0829 | ◌ࠩ | above | 0 | small | no | 1 | the long vowel i: a small angle above that points left
+U+082A | ◌ࠪ | above | 0 | small | no | 1 | the vowel i: a smaller angle above that points left
+U+082B | ◌ࠫ | above | 1 | small | no | 1 | the vowel o: a small triangle above
+U+082C | ◌ࠬ | above | 1 | small | no | 1 | the sign for no vowel: a ring above
+U+082D | ◌࠭ | above | 0 | small | no | 1 | a dot above
+U+0830 | ࠰ | letter | none | normal | no | 1 | a dot in the middle of the line
+U+0831 | ࠱ | letter | none | normal | no | 2 | two dots, one above the other
+U+0832 | ࠲ | letter | none | normal | no | 2 | two dots side by side at the top
+U+0833 | ࠳ | letter | none | normal | no | 2 | a small zigzag like the digit 5, with a dot at its right
+U+0834 | ࠴ | letter | none | normal | no | 3 | a small zigzag like the digit 5, with two dots at its right
+U+0835 | ࠵ | letter | none | normal | no | 3 | a small bow open at the right, with two dots above
+U+0836 | ࠶ | letter | none | normal | no | 2 | a small letter like the digit 2, with a dot above
+U+0837 | ࠷ | letter | none | normal | no | 2 | a bar with a small zigzag like the digit 5 at its right
+U+0838 | ࠸ | letter | none | normal | no | 2 | a bar with a dot at its right
+U+0839 | ࠹ | letter | none | normal | no | 3 | a bar with two dots at its right
+U+083A | ࠺ | letter | none | normal | no | 4 | two bars with two dots at their right
+U+083B | ࠻ | letter | none | normal | no | 3 | a stem with two dots at its right
+U+083C | ࠼ | letter | none | normal | no | 1 | a leaning stroke
+U+083D | ࠽ | letter | none | normal | no | 4 | a leaning stroke with three dots at its right
+U+083E | ࠾ | letter | middle/top middle | normal | no | 1 | a small ring in the middle of the line

@@ -1,0 +1,150 @@
+COPTIC: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Coptic has capitals and small letters. Most small letters have the shape of their capital, a little smaller; some go below the line. Most letters come from Greek, and a few from Demotic Egyptian.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+03E2 | Ϣ | letter | none | normal | yes | 1 | a round W with a tail to the left
+U+03E3 | ϣ | letter | none | normal | yes | 1 | the small letter: the same shape as Ϣ, smaller
+U+03E4 | Ϥ | letter | none | normal | no | 1 | a bowl open at the top, on the left of a stem
+U+03E5 | ϥ | letter | none | normal | yes | 1 | the small letter: like Latin q with a bowl open at the top
+U+03E6 | Ϧ | letter | none | normal | yes | 1 | like Latin h whose arch runs down to a tail at the left
+U+03E7 | ϧ | letter | none | normal | yes | 1 | the small letter: the same shape as Ϧ, smaller
+U+03E8 | Ϩ | letter | none | normal | yes | 1 | like the digit 2 with a round foot
+U+03E9 | ϩ | letter | none | normal | yes | 1 | the small letter: the same shape as Ϩ, smaller
+U+03EA | Ϫ | letter | bottom/middle middle | normal | no | 1 | like Latin X on a bar with turned-up feet
+U+03EB | ϫ | letter | bottom middle | normal | no | 1 | the small letter: the same shape as Ϫ, smaller
+U+03EC | Ϭ | letter | bottom/middle middle | normal/tall | no | 1 | a ring with a long flag at the top that sweeps to the right
+U+03ED | ϭ | letter | bottom/middle left/middle | normal | no | 1 | the small letter: a ring with a long flag at the top that sweeps to the right
+U+03EE | Ϯ | letter | none | normal | no | 1 | a cross whose bar turns down at both ends
+U+03EF | ϯ | letter | none | normal | yes | 1 | the small letter: a cross that rises high and goes below the line, with a bar turned down at both ends
+U+2C80 | Ⲁ | letter | bottom middle | normal | no | 1 | like Latin A whose bar slants and bends into a small bowl at the foot
+U+2C81 | ⲁ | letter | bottom middle | normal | no | 1 | the small letter: the same shape as Ⲁ, smaller
+U+2C82 | Ⲃ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | like Latin B
+U+2C83 | ⲃ | letter | middle/top middle, bottom middle | normal | no | 1 | the small letter: the same shape as Ⲃ, smaller
+U+2C84 | Ⲅ | letter | none | normal | no | 1 | the Greek capital gamma with a small hook at the end of its bar
+U+2C85 | ⲅ | letter | none | normal | no | 1 | the small letter: the same shape as Ⲅ, smaller
+U+2C86 | Ⲇ | letter | bottom/middle middle | normal | no | 1 | a triangle with a hook at its top and turned-up feet
+U+2C87 | ⲇ | letter | bottom middle | normal | no | 1 | the small letter: the same shape as Ⲇ, smaller
+U+2C88 | Ⲉ | letter | none | normal | no | 1 | like Latin C with a bar in its middle
+U+2C89 | ⲉ | letter | none | normal | no | 1 | the small letter: the same shape as Ⲉ, smaller
+U+2C8A | Ⲋ | letter | none | normal | yes/no | 1 | like Latin S with a wavy end at the top
+U+2C8B | ⲋ | letter | none | normal | yes | 1 | the small letter: like the capital, with its foot below the line
+U+2C8C | Ⲍ | letter | none | normal | yes | 1 | like Latin Z with a small tail at the right
+U+2C8D | ⲍ | letter | none | normal | yes | 1 | the small letter: the same shape as Ⲍ, smaller
+U+2C8E | Ⲏ | letter | none | normal | no | 1 | like Latin H
+U+2C8F | ⲏ | letter | none | normal | no | 1 | the small letter: the same shape as Ⲏ, smaller
+U+2C90 | Ⲑ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a tall ring with a bar across its middle
+U+2C91 | ⲑ | letter | middle middle, bottom middle | normal | no | 1 | the small letter: the same shape as Ⲑ, smaller
+U+2C92 | Ⲓ | letter | none | normal | no | 1 | a plain stem
+U+2C93 | ⲓ | letter | none | normal | no | 1 | the small letter: the same shape as Ⲓ, smaller
+U+2C94 | Ⲕ | letter | none | normal | no | 1 | like Latin K
+U+2C95 | ⲕ | letter | none | normal | no | 1 | the small letter: the same shape as Ⲕ, smaller
+U+2C96 | Ⲗ | letter | none | normal | no | 1 | the Greek small lambda: a long falling stroke with curled ends and a short left leg
+U+2C97 | ⲗ | letter | none | normal | no | 1 | the small letter: the same shape as Ⲗ, smaller
+U+2C98 | Ⲙ | letter | none | normal | no | 1 | two stems with a deep bowl hanging between them
+U+2C99 | ⲙ | letter | none | normal | no | 1 | the small letter: like the capital, but its legs spread outwards
+U+2C9A | Ⲛ | letter | none | normal | no | 1 | like Latin N
+U+2C9B | ⲛ | letter | none | normal | no | 1 | the small letter: the same shape as Ⲛ, smaller
+U+2C9C | Ⲝ | letter | none | normal | yes | 1 | like the digit 3 with a flat top and a tail at its foot
+U+2C9D | ⲝ | letter | none | normal | yes | 1 | the small letter: the same shape as Ⲝ, smaller
+U+2C9E | Ⲟ | letter | middle middle | normal | no | 1 | like Latin O
+U+2C9F | ⲟ | letter | bottom/middle middle | normal | no | 1 | the small letter: the same shape as Ⲟ, smaller
+U+2CA0 | Ⲡ | letter | none | normal | no | 1 | the Greek capital pi, a gate
+U+2CA1 | ⲡ | letter | none | normal | no | 1 | the small letter: the same shape as Ⲡ, smaller
+U+2CA2 | Ⲣ | letter | middle/top middle | normal | no | 1 | like Latin P
+U+2CA3 | ⲣ | letter | middle middle | normal | yes | 1 | the small letter: like Latin p
+U+2CA4 | Ⲥ | letter | none | normal | no | 1 | like Latin C
+U+2CA5 | ⲥ | letter | none | normal | no | 1 | the small letter: the same shape as Ⲥ, smaller
+U+2CA6 | Ⲧ | letter | none | normal | no | 1 | like Latin T whose bar turns down at both ends
+U+2CA7 | ⲧ | letter | none | normal | no | 1 | the small letter: the same shape as Ⲧ, smaller
+U+2CA8 | Ⲩ | letter | none | normal | no | 1 | like Latin Y
+U+2CA9 | ⲩ | letter | none | normal | yes | 1 | the small letter: like Latin Y with a stem that goes below the line
+U+2CAA | Ⲫ | letter | middle left/middle, middle middle/right | normal | no | 1 | a ring with a stem through it, the Greek phi
+U+2CAB | ⲫ | letter | bottom/middle left/middle, bottom/middle middle/right | normal | yes | 1 | the small letter: a ring with a long stem through it
+U+2CAC | Ⲭ | letter | none | normal | no | 1 | like Latin X
+U+2CAD | ⲭ | letter | none | normal | no | 1 | the small letter: the same shape as Ⲭ, smaller
+U+2CAE | Ⲯ | letter | none | normal | no | 1 | a cup with a stem through it, the Greek psi
+U+2CAF | ⲯ | letter | none | normal | yes | 1 | the small letter: a cup with a stem that goes below the line
+U+2CB0 | Ⲱ | letter | none | normal | no | 1 | like a round Latin W, the Greek small omega
+U+2CB1 | ⲱ | letter | none | normal | no | 1 | the small letter: the same shape as Ⲱ, smaller
+U+2CB2 | Ⲳ | letter | none | normal | no | 1 | a long bar with a short stem on it
+U+2CB3 | ⲳ | letter | none | normal | no | 1 | the small letter: the same shape as Ⲳ, smaller
+U+2CB4 | Ⲵ | letter | none | normal | no | 2 | an angle that points left with a dot inside
+U+2CB5 | ⲵ | letter | none | normal | no | 2 | the small letter: the same shape as Ⲵ, smaller
+U+2CB6 | Ⲷ | letter | none | normal | no | 3 | three bars, one over the other
+U+2CB7 | ⲷ | letter | none | normal | no | 3 | the small letter: the same shape as Ⲷ, smaller
+U+2CB8 | Ⲹ | letter | none | normal | yes | 1 | an angle that points right, on a bar with a small tail
+U+2CB9 | ⲹ | letter | none | normal | yes | 1 | the small letter: the same shape as Ⲹ, smaller
+U+2CBA | Ⲻ | letter | none | normal | no | 1 | one bar, high up
+U+2CBB | ⲻ | letter | none | normal | no | 1 | the small letter: the same shape as Ⲻ, smaller
+U+2CBC | Ⲽ | letter | none | normal | no | 3 | three stems side by side
+U+2CBD | ⲽ | letter | none | normal | no | 3 | the small letter: the same shape as Ⲽ, smaller
+U+2CBE | Ⲿ | letter | none | normal | no | 1 | three stems with a bar through them that goes on to the right
+U+2CBF | ⲿ | letter | none | normal | no | 1 | the small letter: the same shape as Ⲿ, smaller
+U+2CC0 | Ⳁ | letter | middle/top middle/right | normal | yes | 1 | like Latin P with a long stem crossed by a bar near its foot
+U+2CC1 | ⳁ | letter | middle middle | normal | yes | 1 | the small letter: like Latin p with a bar across its stem
+U+2CC2 | Ⳃ | letter | none | tall | yes | 4 | a round W with a tail to the left, and above it a small cross with two dots
+U+2CC3 | ⳃ | letter | none | tall | yes | 4 | the small letter: the same shape as Ⳃ, smaller
+U+2CC4 | Ⳅ | letter | none | normal | no | 1 | like the digit 3 with a flat top
+U+2CC5 | ⳅ | letter | none | normal | yes | 1 | the small letter: like the digit 3 with a flat top and its foot below the line
+U+2CC6 | Ⳇ | letter | none | normal | no | 1 | one stroke that leans to the right
+U+2CC7 | ⳇ | letter | none | normal | no | 1 | the small letter: the same shape as Ⳇ, smaller
+U+2CC8 | Ⳉ | letter | none | normal | yes | 1 | like the digit 2 with a round foot and a short bar across its middle
+U+2CC9 | ⳉ | letter | none | normal | yes | 1 | the small letter: the same shape as Ⳉ, smaller
+U+2CCA | Ⳋ | letter | none | normal | no | 1 | like the digit 9 whose bowl stays open
+U+2CCB | ⳋ | letter | none | normal | yes | 1 | the small letter: like the digit 9 with an open bowl and its foot below the line
+U+2CCC | Ⳍ | letter | none | normal | no | 1 | like the digit 3
+U+2CCD | ⳍ | letter | none | normal | yes | 1 | the small letter: like the digit 3 with its foot below the line
+U+2CCE | Ⳏ | letter | none | normal | yes | 1 | like Latin P with a long leaning stem and an open bowl
+U+2CCF | ⳏ | letter | none | normal | yes | 1 | the small letter: like Latin p with a long leaning stem and an open bowl
+U+2CD0 | Ⳑ | letter | none | normal | no | 1 | like Latin L
+U+2CD1 | ⳑ | letter | none | normal | no | 1 | the small letter: the same shape as Ⳑ, smaller
+U+2CD2 | Ⳓ | letter | none | normal | no | 1 | like the digit 6 whose bowl stays open
+U+2CD3 | ⳓ | letter | none | normal | no | 1 | the small letter: like the digit 6 with an open bowl, taller than its neighbours
+U+2CD4 | Ⳕ | letter | none | normal | yes | 1 | a long stem with a small hook over its top
+U+2CD5 | ⳕ | letter | none | normal | yes | 1 | the small letter: like the capital, with a longer stem
+U+2CD6 | Ⳗ | letter | bottom/under left | normal | yes | 1 | a stem that curls round to the left at its foot and comes back as a bar to the right
+U+2CD7 | ⳗ | letter | bottom/under left/middle | normal | yes | 1 | the small letter: the same shape as Ⳗ, smaller
+U+2CD8 | Ⳙ | letter | none | normal | no | 1 | a square cup
+U+2CD9 | ⳙ | letter | none | normal | no | 1 | the small letter: the same shape as Ⳙ, smaller
+U+2CDA | Ⳛ | letter | bottom/middle middle/right, bottom middle | normal | no | 1 | a triangle with turned-up feet, crossed by a slanting stroke
+U+2CDB | ⳛ | letter | bottom/middle middle/right, bottom middle | normal | no | 1 | the small letter: the same shape as Ⳛ, smaller
+U+2CDC | Ⳝ | letter | bottom/middle middle | normal | no | 1 | the Greek small delta: a ring with a hook over it
+U+2CDD | ⳝ | letter | bottom/middle middle | normal | no | 1 | the small letter: the Greek small delta, taller than its neighbours
+U+2CDE | Ⳟ | letter | none | normal | no | 1 | like a square bracket
+U+2CDF | ⳟ | letter | none | normal | no | 1 | the small letter: the same shape as Ⳟ, smaller
+U+2CE0 | Ⳡ | letter | middle/top middle/right | normal | yes | 1 | the Greek small phi in one stroke, with a long stem
+U+2CE1 | ⳡ | letter | bottom/middle middle/right | normal | yes | 1 | the small letter: the Greek small phi in one stroke
+U+2CE2 | Ⳣ | letter | bottom/middle left/middle | normal | yes | 1 | a stem that hangs from a bar and winds round into a loop with a tail to the left
+U+2CE3 | ⳣ | letter | bottom/middle left/middle | normal | yes | 1 | the small letter: like the capital, with a longer tail
+U+2CE4 | ⳤ | letter | none | normal | yes | 1 | like a small Latin K whose foot turns back to the left, the sign for "and"
+U+2CE5 | ⳥ | letter | middle/top middle/right | normal | yes | 1 | like Latin P with a small letter mi across its stem
+U+2CE6 | ⳦ | letter | middle/top middle/right | normal | yes | 1 | like Latin P with a small gate across its stem
+U+2CE7 | ⳧ | letter | middle/top middle/right | normal | yes | 3 | like Latin P with a bar across its stem and a small C on each side below it, the sign for the cross
+U+2CE8 | ⳨ | letter | middle/top middle/right | normal | yes | 1 | like Latin P with a bar across its stem
+U+2CE9 | ⳩ | letter | middle/top middle/right | normal | yes | 1 | like Latin P with a small X across its stem
+U+2CEA | ⳪ | letter | bottom/middle left/middle | normal | no | 1 | a ring and a letter C under one bar
+U+2CEB | Ⳬ | letter | middle/top left, middle/top middle/right | normal | no | 3 | two rings side by side on a bar
+U+2CEC | ⳬ | letter | middle left, middle right | normal | no | 3 | the small letter: the same shape as Ⳬ, smaller
+U+2CED | Ⳮ | letter | middle left, middle middle/right | normal | no | 1 | two stems with a cross like Latin X between them
+U+2CEE | ⳮ | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | the small letter: the same shape as Ⳮ, smaller
+U+2CEF | ◌⳯ | above | 0 | small | no | 1 | the sign for a final n: a wavy bar above
+U+2CF0 | ◌⳰ | above | 0 | small | no | 1 | rough breathing: a short stem above with a bar to the right
+U+2CF1 | ◌⳱ | above | 0 | small | no | 1 | smooth breathing: a short stem above with a bar to the left
+U+2CF2 | Ⳳ | letter | none | tall | no | 1 | a round pot, open at the upper left, with a small curl on top
+U+2CF3 | ⳳ | letter | none | normal | no | 1 | the small letter: a round pot, open at the upper left, with a small curl on top
+U+2CF9 | ⳹ | letter | none | normal | no | 2 | two falling strokes, each with a dot at its top, the full stop
+U+2CFA | ⳺ | letter | none | normal | no | 2 | a rising stroke with a dot at its top, and a dot at its lower right, the direct question mark
+U+2CFB | ⳻ | letter | none | normal | no | 2 | a falling stroke with a dot at its top, and a dot at its lower left, the indirect question mark
+U+2CFC | ⳼ | letter | none | normal | no | 2 | two rising strokes, each with a dot at its top, the verse divider
+U+2CFD | ⳽ | letter | none | normal | no | 1 | like a small thin Latin S, the fraction one half
+U+2CFE | ⳾ | letter | none | normal | no | 3 | a small wavy stroke with a dot on each side, the full stop
+U+2CFF | ⳿ | letter | none | normal | no | 1 | a short falling curve, high up, the sign that divides words

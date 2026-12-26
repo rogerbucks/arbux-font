@@ -1,0 +1,42 @@
+PHOENICIAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Phoenician letters are leaning strokes with sharp corners and rings, about as tall as capitals, written from right to left. They are the parents of the Greek, Hebrew and Arabic letters. The last seven signs are numbers and a dot between words.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10900 | 𐤀 | letter | middle left/middle | normal | no | 1 | a slanting stem crossed by a sharp angle that points left
+U+10901 | 𐤁 | letter | middle/top middle | normal | no | 1 | a triangle at the upper left on a stem that bends to the left at its foot, like the digit 9
+U+10902 | 𐤂 | letter | none | normal | no | 1 | a hook like the digit 7, with a point at its top
+U+10903 | 𐤃 | letter | middle/top left/middle | normal | no | 1 | a triangle whose right side runs on below
+U+10904 | 𐤄 | letter | none | normal | no | 1 | like Latin E turned round, leaning, with three slanting bars
+U+10905 | 𐤅 | letter | none | normal | no | 1 | like Latin Y with a cup at its left arm
+U+10906 | 𐤆 | letter | none | normal | no | 1 | like Latin Z with an upright middle
+U+10907 | 𐤇 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a ladder with two rooms between leaning sides; the left side rises at the top and the right side goes down
+U+10908 | 𐤈 | letter | middle middle | normal | no | 2 | a tall ring with a small cross inside
+U+10909 | 𐤉 | letter | none | normal | no | 1 | like Latin Z with a short bar at the left of its middle
+U+1090A | 𐤊 | letter | none | normal | no | 1 | a leaning stem that two strokes reach from the left, like Latin K turned round
+U+1090B | 𐤋 | letter | none | normal | no | 1 | like Latin L with a leaning stem
+U+1090C | 𐤌 | letter | none | normal | yes/no | 1 | a zigzag at the top, like a small letter w, whose right side runs down to the left in a long curve
+U+1090D | 𐤍 | letter | none | normal | no | 1 | a hook at the left of a long stroke that curves down to the left
+U+1090E | 𐤎 | letter | none | normal | no | 1 | a stem crossed by three bars, the first at its top
+U+1090F | 𐤏 | letter | middle/top middle | normal | no | 1 | a wide ring above the line
+U+10910 | 𐤐 | letter | none | normal | no | 1 | a hook like the top of the digit 2, on a stroke that curves down to the left
+U+10911 | 𐤑 | letter | none | normal | no | 1 | a leaning stem with a wave that starts at its middle and goes up to the right
+U+10912 | 𐤒 | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | a wide ring with a stem through it that goes down to the line
+U+10913 | 𐤓 | letter | middle/top left/middle | normal | yes | 1 | a small triangle at the upper left of a long leaning stem
+U+10914 | 𐤔 | letter | none | normal | no | 1 | like Latin W, leaning
+U+10915 | 𐤕 | letter | none | normal | no | 1 | a leaning stem crossed by a bar
+U+10916 | 𐤖 | letter | none | normal | no | 1 | a leaning stroke, the number one
+U+10917 | 𐤗 | letter | none | normal | no | 1 | a level bar whose right end hooks down, the number ten
+U+10918 | 𐤘 | letter | none | normal | no | 1 | like the digit 3 with a sharp corner at its top, the number twenty
+U+10919 | 𐤙 | letter | none | normal | no | 1 | a sharp roof whose right side is long and has a small arm that points up, the number one hundred
+U+1091A | 𐤚 | letter | none | normal | no | 2 | two leaning strokes, the number two
+U+1091B | 𐤛 | letter | none | normal | no | 3 | three leaning strokes, the number three
+U+1091F | 𐤟 | letter | none | normal | no | 1 | a dot in the middle of the height, between words

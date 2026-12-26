@@ -1,0 +1,39 @@
+SIDETIC: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Sidetic letters are straight strokes with cut corners, as tall as capitals, written from right to left. Unicode numbers the letters because the sound of some is not certain.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10940 | 𐥀 | letter | none | normal | no | 1 | like Latin S with straight strokes
+U+10941 | 𐥁 | letter | none | normal | no | 1 | like Latin X whose left arm turns up to the right
+U+10942 | 𐥂 | letter | none | normal | no | 1 | like Latin Y with upright arms, whose right side runs down to the left
+U+10943 | 𐥃 | letter | middle middle | normal | no | 1 | a small diamond on a leaning stroke that passes it above and below
+U+10944 | 𐥄 | letter | none | normal | no | 1 | like Latin Y with upright ends on its arms
+U+10945 | 𐥅 | letter | none | normal | no | 1 | like Latin S turned round, with straight strokes
+U+10946 | 𐥆 | letter | none | normal | no | 2 | two angles that point at each other
+U+10947 | 𐥇 | letter | none | normal | no | 1 | a stem crossed by a bar that turns down at its right end
+U+10948 | 𐥈 | letter | none | normal | no | 1 | a wide cup with cut corners and a stem through its middle, like the Greek capital psi
+U+10949 | 𐥉 | letter | none | normal | no | 1 | an angle that points left
+U+1094A | 𐥊 | letter | none | normal | no | 1 | like the digit 7 with an upright stem
+U+1094B | 𐥋 | letter | none | normal | no | 1 | a cup with a flat foot, whose left side has a small step at its top
+U+1094C | 𐥌 | letter | middle middle | normal | no | 1 | a ring with cut corners
+U+1094D | 𐥍 | letter | none | normal | no | 1 | a plain stem
+U+1094E | 𐥎 | letter | none | normal | no | 1 | like Latin N whose slanting stroke starts below the top and ends above the foot
+U+1094F | 𐥏 | letter | middle middle | normal | no | 1 | an angle that points right with a small diamond in its corner
+U+10950 | 𐥐 | letter | none | normal | no | 2 | a stem beside a letter like Latin S with straight strokes
+U+10951 | 𐥑 | letter | none | normal | no | 1 | an arrow that points up
+U+10952 | 𐥒 | letter | none | normal | no | 1 | like Latin N turned round, whose slanting stroke starts above the foot and ends below the top
+U+10953 | 𐥓 | letter | none | normal | no | 1 | like Latin X with upright ends
+U+10954 | 𐥔 | letter | none | normal | no | 1 | a gate with a pointed roof
+U+10955 | 𐥕 | letter | none | normal | no | 1 | like Latin S with straight strokes and one more short stroke at the upper left
+U+10956 | 𐥖 | letter | middle/top middle | normal | no | 1 | like Latin P with cut corners
+U+10957 | 𐥗 | letter | none | normal | no | 1 | an angle that points right
+U+10958 | 𐥘 | letter | none | normal | no | 1 | like Latin S with straight strokes and a bar at its top
+U+10959 | 𐥙 | letter | none | normal | no | 1 | like Latin Y with upright arms, whose right side runs down to the left, with a small hook at its left arm
