@@ -120,6 +120,13 @@ const info=i=>{
   b.hidden=false;b.innerHTML=`<div class="big s w">${esc((isMark(u)?d.base:'')+ch)}</div><div class="words"><b>${esc(name||'Hangul syllable')}</b><p class="soft">U+${u.toString(16).toUpperCase().padStart(4,'0')}${words?'. Should look like: '+esc(words):''}</p></div><button class="quiet" id="add">Add to the text box</button><button class="quiet" id="shut" aria-label="Close">✕</button>`;
   $('add').onclick=()=>{st.texts[now.key]=text()+ch;drawText();$('add').textContent='Added'};$('shut').onclick=()=>{b.hidden=true}};
 
+// Room above and below the large word, because the signs of some scripts reach past the line and #hero cuts off what does
+const fit=()=>{
+  const h=$('hero'),x=document.createElement('canvas').getContext('2d');h.style.paddingBlock='0';x.font=`800 100px "S-${now.key}"`;
+  const m=x.measureText(d.word),lead=(145-m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2;
+  const room=(ink,box)=>Math.max(0,(ink-box-lead+4)/100).toFixed(2)+'em';
+  h.style.paddingBlock=`${room(m.actualBoundingBoxAscent,m.fontBoundingBoxAscent)} ${room(m.actualBoundingBoxDescent,m.fontBoundingBoxDescent)}`};
+
 const open=async k=>{
   const c=CARDS.find(x=>x.key===k),mine=++turn,i=CARDS.indexOf(c);now=c;d=null;
   $('home').hidden=true;$('one').hidden=false;$('body').hidden=true;$('info').hidden=true;$('head').className='wide '+cls(c);scrollTo(0,0);
@@ -130,7 +137,7 @@ const open=async k=>{
   $('wait').hidden=false;$('wait').textContent=`Loading the ${c.name} letters…`;
   let got;try{got=await get(k)}catch{if(mine===turn)$('wait').innerHTML='The letters did not load. Check the connection, then <button class="quiet" id="again">Try again</button>',$('again').onclick=()=>open(k);return}
   if(mine!==turn)return;
-  d=got;block=0;shown=STEP;lang=0;$('one').style.setProperty('--f',`"S-${k}"`);$('hero').textContent=d.word;$('hero').dir=d.dir;$('hero').lang=d.lang;
+  d=got;block=0;shown=STEP;lang=0;$('one').style.setProperty('--f',`"S-${k}"`);$('hero').textContent=d.word;$('hero').dir=d.dir;$('hero').lang=d.lang;fit();
   $('wait').hidden=true;$('body').hidden=false;
   $('said').textContent=d.real?'“All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.” Type over it to try your own.':'These are test letters, not all real words, so judge the shapes and not the meaning. Type over them to try your own.';
   drawText();drawGrid();

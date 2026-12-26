@@ -47,12 +47,14 @@ WHERE = {
     "Americas": {"cherokee": ("The Cherokee language, in the United States", "ᏣᎳᎩ"), "osage": (None, "𐓏𐓘𐓻𐓘𐓻𐓟"), "deseret": (None, "𐐔𐐯𐑅𐐨𐑉𐐯𐐻")},
 }
 ELSEWHERE = "Not sorted yet"
+CLOSER = {"burmese": "South-east Asia", "khmer": "South-east Asia", "tibetan": "East Asia"}      # their modules only say "Asia"
 PLACE = {s: (r, *v) for r, d in WHERE.items() for s, v in d.items()}
 
 
 def place(script):
     """(part of the world, languages or None, a real word or None), from the script's own module first: GALLERY = ("Africa", None, "ꕙꔤ")."""
-    return getattr(importlib.import_module(f"script_{script}"), "GALLERY", None) or PLACE.get(script, (ELSEWHERE, None, None))
+    told = getattr(importlib.import_module(f"script_{script}"), "GALLERY", None) or PLACE.get(script, (ELSEWHERE, None, None))
+    return (CLOSER.get(script, told[0]), *told[1:])
 
 
 PASSAGES = json.load(open(f"{HERE}/gallery_passages.json", encoding="utf8"))      # Article 1 of the Universal Declaration of Human Rights
@@ -84,11 +86,11 @@ def checks(script, r):
     said = " ".join([r["reading"], *r["notes"]]); no = lambda n: re.search(rf"Check {n}\b(?! finds the right)", said)
     look = lambda bad, good, words: ["look", words] if bad else ["ok", good]
     fail2 = "not passed" in r["reading"]; care = "read this with care" in r["reading"]
-    fail3 = re.search(r"Check 3[^.]*not passed", said)
+    fail = lambda n: re.search(rf"Check {n}\b[^.]*not passed", said)
     return [["Every character is there", *look(no(1), "Passed", "Some are missing")],
             ["A computer can read it", *look(fail2 or care, "Passed", "Not passed" if fail2 else "Passed, but a weak test")],
-            ["Shapes match trusted fonts", *look(no(3), "Passed", "Not passed" if fail3 else "Passed, with a remark")],
-            ["Real text joins and stacks", *look(no(4), "Passed", "Passed, with a remark")],
+            ["Shapes match trusted fonts", *look(no(3), "Passed", "Not passed" if fail(3) else "Passed, with a remark")],
+            ["Real text joins and stacks", *look(no(4), "Passed", "Not passed" if fail(4) else "Passed, with a remark")],
             ["Matches its description", *(["wait", "No description written yet"] if not os.path.exists(f"{bs.bv.ROOT}/docs/scripts/{script}.txt") else
                                           look(re.search(r"not all match|differ from the description", said, re.I), "Passed", "Some forms differ"))],
             ["Clean when zoomed in", *(["wait", "Small dents, to be redrawn"] if f"script_{script}" in bs.FLAT_BENDS else ["ok", "Passed"])],
