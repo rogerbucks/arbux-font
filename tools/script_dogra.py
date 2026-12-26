@@ -109,4 +109,4 @@ QA = dict(
     code="Dogr", ocr=None, letters=[c for c in _l if c not in "𑠬𑠭𑠮𑠸"], words=_words, ref="𑠊", marks=_m, joined=False,
     trusted=["npm/noto-serif-dogra"], pointed=_words, room=(-800, 1630), touch="[𑠬𑠭𑠮]")
 GALLERY = ("South Asia", None, "𑠖𑠵𑠌𑠤𑠬")
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𑠀𑠁𑠅𑠎", "where two strokes meet": "𑠜𑠢𑠧𑠩𑠮𑠙𑠦"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𑠀𑠁𑠅𑠎", "where two strokes meet": "𑠜𑠢𑠧𑠩𑠮𑠙𑠦", "small second and joined letters: a corner or a curl where two strokes meet, looked at one by one": "uni11829_uni11839_uni11814 uni11819_uni11839_uni11824 uni11827_uni11839_uni11824 uni11826_uni11831".split()}      # looked at zoomed in (qa_zoom.py)

@@ -209,26 +209,26 @@ def places(name, P, st, inside=None):
     return dict(right=(right + 2 * gap, 0.5 * P.cap), left=(min([v.x() for v in high] or [left + h]) - h - gap / 2, 0.61 * P.cap), mid=(left + inside[0] * (right - left), inside[1] * P.cap) if inside else (right + 3 * gap, 0.5 * P.cap), top=(mid, max(max(b.bottom() for b in r) + h, P.xh) + gap), bot=(mid, min(min(b.top() for b in r) - h, 0) - gap))
 
 
-def lowered(P, st):
-    """A small letter to hang under another: its middle on x 0, its top edge at y 0, and strokes a little thinner than the big letter's."""
+def lowered(P, st, keep=1):
+    """A small letter to hang under another: its middle on x 0, its top edge at y 0, and strokes a little thinner than the big letter's. keep: the share of bold the dots keep."""
     r = [s.p.computeTightBounds() if not isinstance(s, Dot) else skia.Rect.MakeLTRB(s.x - s.r, s.y - s.r, s.x + s.r, s.y + s.r) for s in st]
     dx, dy = -(min(b.left() for b in r) + max(b.right() for b in r)) / 2, -max(b.bottom() for b in r) - P.W * 0.45; m = skia.Matrix(); m.setTranslate(dx, dy)
     for s in st:
         if isinstance(s, Dot):
-            s.x += dx; s.y += dy; s.r *= 0.85
+            s.x += dx; s.y += dy; s.r *= 0.85 * (P.W - (1 - keep) * max(0, P.W - 72)) / P.W
         else:
             s.p.transform(m); s.wf *= 0.88
     return st
 
 
-def alphabet(module, forms, small=None, words=None, spread=(1.25, 1.18), ease=0.66, depth=0, arms=(), pairs=None, bold=1.0, own=None, marks=None, high=1.0, wide=1.0, inside=None, always=(), stack=None, ltr=False):
+def alphabet(module, forms, small=None, words=None, spread=(1.25, 1.18), ease=0.66, depth=0, arms=(), pairs=None, bold=1.0, own=None, marks=None, high=1.0, wide=1.0, inside=None, always=(), stack=None, ltr=False, low=0.72):
     """Everything build_script.py needs from a script module, made from {code point: letter in the commands above}.
 
     small: {capital: small letter}, where the small letters are the capitals at a smaller size. high, wide: the letters' height and width, where 1 is a Latin capital. own: {capital: (letter, words)}, small letters with a shape of their own. words: one line for each form, in the same order.
     spread: side space of full-height and small letters. ease: the share of the bold weight kept by small letters. depth: how far below the line
     a letter counts for its spacing. marks: {code: ("top", "bot", "mid", "left" or "right", drawing, words)}, drawn around x 0 (1 = letter height), y 0 at the letter's edge. inside: {code: (x, y)}, see places(). bold: the share of the bold weight kept by full-height letters. arms: letters that never kern with the next one. pairs: kern(a, b), if not every pair of letters. A letter with J in its drawing joins its neighbours in right-to-left text, or with ltr in left-to-right text (Mongolian, lying down); always: joining bars that have no free form.
     stack: (joining sign, letters, size): a letter after the joining sign stands small under the letter before it, as in most scripts that come from Brahmi. A fourth item {code: letter in the commands above} gives
-    small letters a shape of their own."""
+    small letters a shape of their own. low: the share of bold they keep, of what the full letters keep: less where gaps would close."""
     small = small or {}; own = own or {}; little = {v: k for k, v in small.items()}; letters = {}
     size = lambda P: P.cap * 0.62 + P.xh * 0.21             # small letters: a little above x-height, so that hooks and bars stay open
     for u, text in forms.items():
@@ -250,7 +250,7 @@ def alphabet(module, forms, small=None, words=None, spread=(1.25, 1.18), ease=0.
     if stack:                                               # small letters below: marks without a code of their own
         joiner, below, scale, own_low = (*stack, {})[:4]
         for u in below:
-            signs[f"uni{u:04X}.low"] = (None, "low", lambda P, t=own_low.get(u, forms[u]): lowered(P, draw(K(P, P.cap * high * scale, wide), t, bold * 0.72)))
+            signs[f"uni{u:04X}.low"] = (None, "low", lambda P, t=own_low.get(u, forms[u]): lowered(P, draw(K(P, P.cap * high * scale, wide), t, bold * low), 1 if low == 0.72 else low))
         rule = f"feature blwf {{\n" + "".join(f" sub uni{joiner:04X} uni{u:04X} by uni{u:04X}.low;\n" for u in below) + "} blwf;\n"
     tuck = {u: (float(m[1]), float(m[2] or 0)) for u, t in forms.items() for m in [re.search(r"\bT (-?[\d.]+)(?: (-?[\d.]+))?", t)] if m}
     seats = {u: [float(v) for v in m.groups()] for u, t in forms.items() for m in re.finditer(r"(?:^|\s)A" + r" (-?[\d.]+)" * 4, t)}      # the last one counts

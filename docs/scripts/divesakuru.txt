@@ -60,7 +60,7 @@ U+11932 | 𑤲 | letter | none | normal | yes | 1 | the vowel sign ii: like the 
 U+11933 | 𑤳 | letter | none | normal | yes | 1 | the vowel sign u: a long leaning stem after the letter that goes far below the line and ends in a foot to the right
 U+11934 | 𑤴 | letter | under left | normal | yes | 1 | the vowel sign uu: the sign u with a small loop at the left of its stem
 U+11935 | 𑤵 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | the vowel sign e, before the letter: like the digit 8 whose right side is one big bow
-U+11937 | 𑤷 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | the vowel sign ai, before the letter: the sign e twice
+U+11937 | 𑤷 | letter | middle/top left, bottom/middle left, middle/top middle/right, bottom/middle middle/right | normal | no | 2 | the vowel sign ai, before the letter: the sign e twice
 U+11938 | 𑤸 | letter | middle/top left, bottom/middle left | tall | yes | 2 | the vowel sign o: the sign e before the letter and the sign aa after it
 U+1193B | ◌𑤻 | above | 1 | small | no | 1 | the nasal sign: a small ring above
 U+1193C | ◌𑤼 | above | 0 | small | no | 2 | the sign candrabindu: a small cup above with a dot in it

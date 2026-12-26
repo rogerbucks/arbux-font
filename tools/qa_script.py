@@ -311,13 +311,14 @@ def _ocr_job(j):
     return ocr(config(script), Face(path, wght, opsz), words, px, zoom)
 
 
-def _images(face, letters, ref, px):
-    """Every letter as gray pixels with letters of one height (0.72 px size), each at four places between two pixels."""
-    b = face.path(face.shape(ref)[0][0][0]).computeTightBounds(); k = 0.72 * px / b.bottom(); n = int(px * 2.4); out = []
+def _images(face, letters, ref, px, own=False):
+    """Every letter as gray pixels with letters of one height (0.72 px size), each at four places between two pixels.
+    own (own_box in a script's QA): the reference letter's own box gives the size and the foot, for scripts whose published font sets its letters off the baseline."""
+    b = face.path(face.shape(ref)[0][0][0]).computeTightBounds(); foot = b.top() if own else 0; k = 0.72 * px / (b.bottom() - foot); n = int(px * 2.4); out = []
     for c in letters:
         p = face.path(face.shape(c)[0][0][0]); r = p.computeTightBounds(); row = []
         for sx, sy in ((0, 0), (.5, 0), (0, .5), (.5, .5)):
-            s = skia.Surface(n, n); g = s.getCanvas(); g.translate(n // 2 + sx, round(n * .68) + sy); g.scale(k, -k); g.translate(-(r.left() + r.right()) / 2, 0)
+            s = skia.Surface(n, n); g = s.getCanvas(); g.translate(n // 2 + sx, round(n * .68) + sy); g.scale(k, -k); g.translate(-(r.left() + r.right()) / 2, -foot)
             g.drawPath(p, skia.Paint(AntiAlias=True)); a = s.makeImageSnapshot().toarray()[:, :, 3].astype("f4"); row.append(a)
         out.append(row)
     return np.array(out)
@@ -328,7 +329,7 @@ def twins(cfg):
     A small letter that repeats its own capital, as c does with C, counts as one too: only its size tells them apart, and the letters beside it show that."""
     L = cfg["letters"]; out = None
     for t in cfg["trusted"]:
-        v = _images(Face(t), L, cfg.get("ref", "\u05D1"), 40)[:, 0].reshape(len(L), -1); v = v - v.mean(1)[:, None]; v /= np.maximum(np.linalg.norm(v, axis=1), 1e-6)[:, None]
+        v = _images(Face(t), L, cfg.get("ref", "\u05D1"), 40, cfg.get("own_box"))[:, 0].reshape(len(L), -1); v = v - v.mean(1)[:, None]; v /= np.maximum(np.linalg.norm(v, axis=1), 1e-6)[:, None]
         m = v @ v.T; at = {c: i for i, c in enumerate(L)}
         for c, i in at.items():
             k = at.get(c.swapcase(), i); m[i, k] = 1 if m[i, k] > 0.8 else m[i, k]
@@ -340,14 +341,14 @@ def matching(cfg, path):
     """For scripts that no text recogniser knows. Every letter is drawn small, softened, and matched against every letter of a trusted font.
     Passes when Arbux Regular is misread no more often than the trusted fonts are by one another (or than 1 letter in 20 with one trusted font)."""
     L = cfg["letters"]; sizes = (12, 16, 40); T = cfg["trusted"]; short = lambda f: os.path.basename(f).split(".")[0]
-    held = lambda f: _images(Face(f), L, cfg["ref"], 40).any((1, 2, 3)) & (lambda cmap: np.array([all(ord(x) in cmap for x in c) for c in L]))(TTFont(f).getBestCmap()); has = {f: held(f) for f in [path, *T]}      # a font is not asked about a letter it lacks
+    held = lambda f: _images(Face(f), L, cfg["ref"], 40, cfg.get("own_box")).any((1, 2, 3)) & (lambda cmap: np.array([all(ord(x) in cmap for x in c) for c in L]))(TTFont(f).getBestCmap()); has = {f: held(f) for f in [path, *T]}      # a font is not asked about a letter it lacks
     same = twins(cfg); who = [(f"Arbux {w}", path, w) for w in (200, 400, 700, 800)] + [(short(f), f, None) for f in T]; rate = {}; wrong = {w[0]: collections.Counter() for w in who}
     for px in sizes:
         soft = lambda a: ndimage.gaussian_filter(a, (0,) * (a.ndim - 2) + (px / 16,) * 2)
         flat = lambda a: (lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-6))(a.reshape(*a.shape[:-2], -1) - a.mean((-1, -2))[..., None])
-        plate = {f: flat(np.array([soft(_images(Face(f), L, cfg["ref"], px)[:, i]) for i in range(4)])) for f in T}
+        plate = {f: flat(np.array([soft(_images(Face(f), L, cfg["ref"], px, cfg.get("own_box"))[:, i]) for i in range(4)])) for f in T}
         for name, f, w in who:
-            me = flat(soft(_images(Face(f, w, max(5, min(72, px))), L, cfg["ref"], px)[:, 0])); got = []
+            me = flat(soft(_images(Face(f, w, max(5, min(72, px))), L, cfg["ref"], px, cfg.get("own_box"))[:, 0])); got = []
             for t in T:
                 if t == f:
                     continue

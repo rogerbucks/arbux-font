@@ -109,6 +109,7 @@ METRICS = (1010, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 QA = dict(
+    own_box=True,      # the published font sets its letters a little off the baseline, so the letters' own height is compared
     code="Phag", ocr=None, letters=[c for c in _l if c not in ""], words=_words, ref="ꡁ",
     trusted=["npm/noto-sans-phags-pa"], pointed=_words, room=(-560, 1330))
 ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ꡁꡂꡃꡄꡅꡆꡉꡋꡌꡍꡎꡏꡒꡕꡖꡗꡙꡚꡛꡝꡞꡟꡢꡣꡤꡥꡦꡧꡨꡪꡬꡭꡮꡰꡱ"}      # looked at zoomed in (qa_zoom.py)
