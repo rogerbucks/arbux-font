@@ -34,7 +34,7 @@ def misses(check, code, out):
             return None
         left = lambda k: next((int(b) - int(a) for a, b, end in re.findall(rf"^{k}: ([0-9]+) of ([0-9]+)(.*)", out, re.M) if "PASS" not in end), 0)      # what the check itself passes does not count
         room = re.search(r"^3 room: (?!PASS)(.*)", out, re.M)
-        return left("1 complete") + left("2 matching") + (max(1, len(re.findall(r"[0-9A-F]{4,5}:[0-9]+", room[1]))) if room else 0)
+        return left("1 complete") + left("2 matching") + left("6 text") + (max(1, len(re.findall(r"[0-9A-F]{4,5}:[0-9]+", room[1]))) if room else 0)
     if check in ("complete", "reading", "shape", "text") and "RESULT:" not in out or check == "zoom" and "with a fault" not in out or check == "description" and "RESULT:" not in out:
         return None
     if code == 0:

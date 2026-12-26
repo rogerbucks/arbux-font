@@ -19,6 +19,7 @@ NOW = RAW + "notofonts/notofonts.github.io/fd17544827d0f0b9bb0c4c062f157bc2b324e
 SOURCES = {                 # name after "npm/" in a script's settings: address, fixed to one version
     "lentariso": LENT,
     "mallige-unicode": RAW + "TantryTuluFonts/mallige_unicode/be241ec0735e019d500b7d812664218a4ec0879b/Mallige_Unicode_v2.ttf",
+    "noto-sans-signwriting": NOW.format("NotoSansSignWriting"),
     "noto-sans-duployan": NOW.format("NotoSansDuployan"),       # the package shows arrows beside the letters, and its letters do not join
     "noto-sans-gurung-khema": REL.format("gurung-khema", "NotoSansGurungKhema"),
     "noto-serif-hentaigana": RAW + "notofonts/notofonts.github.io/fd17544827d0f0b9bb0c4c062f157bc2b324eea2/fonts/NotoSerifHentaigana/hinted/ttf/NotoSerifHentaigana-Regular.ttf",
