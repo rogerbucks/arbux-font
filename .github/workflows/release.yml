@@ -57,6 +57,7 @@ jobs:
       - name: Build Easy Read, Micro, the colour emoji, the single-weight fonts and the UFO sources
         run: |
           python tools/build_easy.py
+          python tools/build_joined.py
           python tools/build_micro.py
           python tools/build_colour.py
           python tools/build_static.py
