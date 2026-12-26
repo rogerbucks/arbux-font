@@ -51,7 +51,7 @@ FORMS, NOTES = table("""
 1CC1 / G O .37 .49 .32 .32 M .15 .71 L .60 .27 M .60 .71 L .15 .27 / a ring crossed by an X
 1CC2 / G O .37 .49 .32 .32 M .12 .70 C .23 .57 .52 .57 .62 .70 M .12 .28 C .23 .41 .52 .41 .62 .28 / a ring with a curve inside its top and another inside its foot
 1CC3 / G O .37 .49 .32 .32 / a ring
-1BAE / G W 0.7 M .02 .91 L .89 .91 L .60 .03 M .38 .91 L .09 .03 M .73 .50 L 1.05 .50 L .90 .06 L 1.18 .06 L 1.46 .91 L 1.76 .91 L 1.48 .03 / two slanting stems under one bar, joined to a slanting N at the right
+1BAE / G W 0.7 M .02 .91 L .89 .91 L .60 .03 M .38 .91 L .09 .03 M .81 .50 L 1.05 .50 L .90 .06 L 1.18 .06 L 1.46 .91 L 1.76 .91 L 1.48 .03 / two slanting stems under one bar, joined to a slanting N at the right
 1BAF / G W 0.7 M .02 .91 L .89 .91 L .60 .03 M .38 .91 L .09 .03 M .00 .48 L 1.23 .48 L 1.08 .06 L 1.42 .06 L 1.73 .95 M 1.62 .55 L 1.83 .06 L 2.07 .71 / two slanting stems joined by two bars, whose lower bar runs into a tall stem with a V at its right
 1BB0 / G O .48 .48 .42 .42 / the digit zero: a ring
 1BBC / G W 0.8 M .65 .91 L .36 .91 L .09 .06 L .50 .06 L .66 .50 L .86 .03 M 1.10 .91 L 1.49 .91 L 1.15 -.11 C 1.07 -.31 .99 -.36 .89 -.36 C .73 -.36 .73 -.12 .89 -.12 C 1.07 -.12 1.11 -.36 1.28 -.36 C 1.44 -.36 1.49 -.08 1.49 .15 / a slanting stem whose foot runs into a small peak, joined by a tall stem with a loop below the line
@@ -90,4 +90,4 @@ _m = [chr(u) for u in MARKS_]; _words += " " + " ".join(l + m for l in _l[:30] i
 QA = dict(
     code="Sund", ocr=None, letters=[c for c in _l if c not in "ꥒᨙᨚ᜕᜴ߺᮂᮡᮦᮧ᮪ᤣᤤᤥᤦᤩᤫᤰᤱᤳᤴᤵᤶᤷᤸꯣꯤꯦꯧ꯬ꫫꫮꫯꫵᰤᰥᰦᰧᰨᰩᰪᰫᰴᰵꨯꨰꨳꨴꩍᯧᯪᯫᯬᯮ᯲᯳ꠣꠤꠧꢀꢁꢴꢵꢷꢸꢹꢺꢻꢼꢽꢾꢿꣀꣁꣂꣃ"], words=_words, ref="ᮓ", marks=_m, joined=False,
     trusted=["npm/noto-sans-sundanese", "noto/NotoSansSundanese-Regular.ttf"], pointed=_words, room=(-800, 1330), touch="᳄ᮡ|᮪ᮡ")
-ACCEPTED = {}
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ᮃᮅᮆᮉ᮳᮶᮹"}      # looked at zoomed in (qa_zoom.py)

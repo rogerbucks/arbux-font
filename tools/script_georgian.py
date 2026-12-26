@@ -85,7 +85,7 @@ class Z:
     def tick(s, x, top, right, mid, xm):
         """The bent stroke on ka, pa and ha: down from (x, top), out to the right, back to (xm, mid)."""
         k = top - mid; y = mid + k * 0.42
-        return S(x, top).C(x + (right - x) * 0.08, top - k * 0.36, right, y + k * 0.30, right, y).C(right, mid + k * 0.12, x + (right - x) * 0.62, mid, xm, mid)
+        return S(x, top).C(x + (right - x) * 0.30, top - k * 0.26, right, y + k * 0.28, right, y).C(right, mid + k * 0.12, x + (right - x) * 0.62, mid, xm, mid)
 
     def lean(s, st, x, y0, y1, d):
         """End a leg at (x + d, y0), bent in like a bow; the leg comes down at x from y1."""
@@ -105,13 +105,13 @@ def an(z): q = z.q; return [z.under(S(0, z.y(.40)), 0, q, z.U, z.y(.42)).C(q, z.
 
 
 @mkh(0x10D1)
-def ban(z): q = z.q; u = z.up; return [z.o(0, z.U, z.T, q), S(q * .20, z.A).C(q * .24, z.A - u * .55, q * .70, z.A - u * .50, q * .56, z.T)]
+def ban(z): q = z.q; u = z.up; return [z.o(0, z.U, z.T, q), S(q * .20, z.A).C(q * .34, z.A - u * .40, q * .70, z.A - u * .50, q * .56, z.T)]
 
 
 @mkh(0x10D2)
 def gan(z):
     q = z.q; m = z.y(.47); r = q * .42; ry = (z.T - m) / 2
-    return [z.o(0, z.D - z.P.ov, m, q), z.start(q * .50, m + ry, r, ry, 188, -90)]
+    return [z.o(0, z.D - z.P.ov, m, q), z.start(q * .50, m + ry, r, ry, 160, -90)]
 
 
 def flow(z, st, x, w):
@@ -134,7 +134,7 @@ def en(z): q = z.q * .94; return [z.tail(z.over(S(0, z.y(.60)), 0, q, z.T, z.B),
 @mkh(0x10D5)
 def vin(z):
     q = z.q; m = z.y(.40); ry = (z.T - m) / 2; r = q * .45
-    s = z.start(q * .50, m + ry, r, ry, 172, -90).L(q * .36, m); return [z.bowl(s, q * .36, q, z.D - z.P.ov, m, 0, z.B - z.P.xh * .02)]
+    s = z.start(q * .50, m + ry, r, ry, 150, -90).L(q * .36, m); return [z.bowl(s, q * .36, q, z.D - z.P.ov, m, 0, z.B - z.P.xh * .02)]
 
 
 @mkh(0x10D6)
@@ -168,7 +168,7 @@ def las(z): h = z.q * .70; a, b, c = arches(z, 3, h, z.y(.10)); return flow(z, a
 
 
 @mkh(0x10DB)
-def man(z): q = z.q; return [z.o(0, z.U, z.R, q), z.start(q * .52, z.A - z.up * .62, q * .48, z.up * .62 + z.P.ov, 170, 0).L(q, z.y(.5))]
+def man(z): q = z.q; return [z.o(0, z.U, z.R, q), z.start(q * .52, z.A - z.up * .62, q * .48, z.up * .62 + z.P.ov, 145, 0).L(q, z.y(.5))]
 
 
 @mkh(0x10DC)
@@ -233,7 +233,7 @@ def twin(z, q, m):
     """The double arch above sha and tsa, on the side of the stem. m: +1 stem on the left, -1 on the right."""
     x0 = 0 if m > 0 else q; X = lambda t: x0 + m * t * q; top = z.A + z.P.ov; k = z.up; low = top - k * .56 + z.heavy * .9
     s = S(X(0), z.y(.5)).L(X(0), top - k * .62).C(X(0), top - k * .1, X(.12), top, X(.28), top).C(X(.46), top, X(.55), top - k * .16, X(.55), low)
-    return [s, S(X(.55), low + 2).C(X(.55), top - k * .10, X(.66), top, X(.80), top).C(X(.92), top, X(1.02), top - k * .06, X(1.04), top - k * .26)]
+    return [s, S(X(.55), low + 2).C(X(.55), top - k * .10, X(.66), top, X(.80), top).C(X(.92), top, X(1.02), top - k * .10, X(1.10), top - k * .26)]
 
 
 @mkh(0x10E8)
@@ -243,7 +243,7 @@ def shin(z): q = z.q; return [z.o(0, z.U, z.R, q)] + twin(z, q, -1)
 @mkh(0x10E9)
 def chin(z):
     q = z.q * .96; r = z.up * .62
-    return [z.start(q * .42, z.A - r, q * .42, r + z.P.ov, 10, 180).L(0, z.B), z.lean(z.over(S(0, z.y(.5)), 0, q, z.R, z.y(.5)), q, z.B, z.y(.5), -q * .10)]
+    return [z.start(q * .42, z.A - r, q * .42, r + z.P.ov, 35, 180).L(0, z.B), z.lean(z.over(S(0, z.y(.5)), 0, q, z.R, z.y(.5)), q, z.B, z.y(.5), -q * .10)]
 
 
 @mkh(0x10EA)
@@ -364,7 +364,7 @@ def aen(z):
 
 @mkh(0x10FE)
 def hard(z):
-    q = z.q; return [z.o(0, z.U, z.y(.80), q), S(-q * .10, z.X).C(q * .22, z.X, q * .70, z.y(.90), q * .88, z.y(.62)), S(q * 1.12, z.X).C(q * .72, z.X, q * .30, z.y(.90), q * .10, z.y(.60))]
+    q = z.q; return [z.o(0, z.U, z.y(.80), q), S(-q * .10, z.X).C(q * .22, z.X, q * .60, z.y(.92), q * .86, z.y(.69)), S(q * 1.12, z.X).C(q * .72, z.X, q * .40, z.y(.92), q * .12, z.y(.69))]
 
 
 mkh(0x10FF)(lambda z: [z.o(0, z.U, z.T, z.q)])
@@ -761,3 +761,5 @@ def zone(name, P):
     if name in SIDES:
         return None
     return ((0, P.cap), 1.30) if 0x1C90 <= u <= 0x1CBF or 0x10A0 <= u <= 0x10CD else ((0, P.xh), 1.20)
+
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ჳᲳჍⴭ", "where two strokes meet": "ႭႳႿⴃⴟ"}      # looked at zoomed in (qa_zoom.py)

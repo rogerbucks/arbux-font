@@ -5,7 +5,7 @@ Leaning strokes and zigzags. Drawn with tools/alphabet.py. What every character 
 from alphabet import alphabet, table
 
 FORMS, NOTES = table("""
-A930 / G M .05 .06 L .43 .94 L .58 .56 M .29 .63 L .45 .24 / a leaning stem with a tick down from its top and a second tick from its middle
+A930 / G M .05 .06 L .43 .94 L .58 .56 M .32 .56 L .45 .24 / a leaning stem with a tick down from its top and a second tick from its middle
 A931 / G M .06 .06 L .43 .94 L .58 .56 / a leaning stem with a tick down from its top
 A932 / G M .06 .06 L .42 .94 L .77 .06 L 1.14 .94 M .39 .06 L .79 .94 / a zigzag like Latin N crossed by another leaning stroke
 A933 / G M .05 .06 L .42 .94 L .57 .55 L .43 .24 L .29 .62 / a leaning stem with a diamond at its top right
@@ -17,7 +17,7 @@ A938 / G W .8 M .19 .94 L .51 .16 L .66 .55 M .05 .43 L .19 .06 L .57 .94 / two 
 A939 / G M .05 .06 L .42 .94 L .58 .56 M .30 .64 L .45 .32 L .32 .06 L .18 .36 / a leaning stem with a tick down from its top and a small diamond at its foot
 A93A / G M .05 .06 L .43 .94 L .56 .59 L .43 .24 L .29 .62 M .56 .59 L .70 .94 L .85 .56 / a leaning stem and a diamond joined to a second point with a tick down
 A93B / G M .05 .06 L .43 .94 L .58 .54 L .72 .94 L .86 .54 L 1.03 .94 / a leaning stem that goes on as a high zigzag
-A93C / G M .06 .06 L .43 .94 L .58 .58 M .35 .06 L .72 .94 L .87 .55 / two leaning stems side by side, each with a tick down from its top
+A93C / G M .06 .06 L .43 .94 L .56 .63 M .35 .06 L .72 .94 L .87 .55 / two leaning stems side by side, each with a tick down from its top
 A93D / G M .06 .06 L .42 .94 L .57 .56 M .23 .47 L .39 .06 L .77 .94 / two leaning stems, the first with a tick down from its top, joined at the foot by a slanting stroke
 A93E / G M .05 .06 L .42 .94 L .61 .06 L .97 .94 / like a leaning Latin N
 A93F / G M .06 .94 L .13 .06 L .31 .52 L .38 .06 L .74 .94 / like a leaning Latin W with a short middle
@@ -29,7 +29,7 @@ A944 / G M .05 .06 L .42 .94 L .50 .06 L .97 .94 M .68 .94 L .77 .06 L 1.24 .94 
 A945 / G M .05 .06 L .43 .94 L .58 .56 M .24 .47 L .40 .06 L .72 .94 L .87 .56 L 1.03 .94 / two leaning stems joined at the foot, the second going on as a high zigzag
 A946 / G M .05 .06 L .43 .94 L .58 .53 L .74 .94 M .29 .62 L .45 .25 / a leaning stem that goes on as a high zigzag, with a tick from its middle
 A952 / G D .10 .55 D .10 .10 / the sign for a final h: two dots after the letter, one above the other
-A95F / G W .6 O .42 .49 .19 .19 M .46 .72 S .48 .83 .61 .87 M .61 .63 S .72 .71 .83 .63 M .65 .49 S .79 .48 .79 .32 M .58 .32 S .66 .21 .57 .10 M .40 .26 S .36 .12 .24 .11 M .23 .36 S .13 .28 .03 .35 M .19 .52 S .06 .53 .06 .67 M .26 .67 S .18 .78 .28 .88 / the section mark: a small ring with eight curved rays, like a sun
+A95F / G W .35 O .42 .49 .19 .19 M .46 .72 S .48 .83 .61 .87 M .61 .63 S .72 .71 .83 .63 M .65 .49 S .79 .48 .79 .32 M .58 .32 S .66 .21 .57 .10 M .40 .26 S .36 .12 .24 .11 M .23 .36 S .13 .28 .03 .35 M .19 .52 S .06 .53 .06 .67 M .26 .67 S .18 .78 .28 .88 / the section mark: a small ring with eight curved rays, like a sun
 """)
 MARKS_ = {
     0xA947: ("left", "D -.06 .1", "a vowel sign: a dot at the upper left"),
@@ -53,4 +53,4 @@ _m = [chr(u) for u in MARKS_]; _words += " " + " ".join(_l[i] + _m[(i + j) % 12]
 QA = dict(
     code="Rjng", ocr=None, letters=[c for c in _l if c not in "ꥒᨙᨚ᜕᜴ߺᮂᮡᮦᮧ᮪ᤣᤤᤥᤦᤩᤫᤰᤱᤳᤴᤵᤶᤷᤸꯣꯤꯦꯧ꯬ꫫꫮꫯꫵᰤᰥᰦᰧᰨᰩᰪᰫᰴᰵꨯꨰꨳꨴꩍᯧᯪᯫᯬᯮ᯲᯳ꠣꠤꠧꢀꢁꢴꢵꢷꢸꢹꢺꢻꢼꢽꢾꢿꣀꣁꣂꣃ"], words=_words, ref="ꤷ", marks=_m, joined=False,
     trusted=["npm/noto-sans-rejang", "noto/NotoSansRejang-Regular.ttf"], pointed=_words)
-ACCEPTED = {}
+ACCEPTED = {"where two strokes meet": "꥟"}      # looked at zoomed in (qa_zoom.py)

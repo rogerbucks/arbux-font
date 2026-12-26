@@ -1,3 +1,2 @@
 # Kayah Li: checks not passed yet. check | most misses allowed | reason
 description | 6 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. ExtraBold 6: ꤁ ꤋ ꤔ ꤘ ꤜ ꤠ
-zoom | 12 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. ꤁ ꤃ ꤆ ꤎ ꤐ ꤑ ꤖ ꤘ ꤜ ꤞ ꤠ ꤡ

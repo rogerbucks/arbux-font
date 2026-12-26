@@ -744,3 +744,5 @@ def _composed():
 
 _composed()
 del COMPOSED[hname(0xFB35)]       # vav with a dot in it is wider than vav: the dot stands on its left
+
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": ["uni05E6", "uniFB46", "uni05A7"], "the inner side of a very small curve": ["uni0596", "uni05AD", "uni05A5", "uni05A6", "uni059B"]}      # looked at zoomed in (qa_zoom.py)

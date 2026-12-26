@@ -65,7 +65,7 @@ def consonant(P, j, box, lean, sw=None):
     if j == "ㄱ":
         out = [leg(y1)]
     elif j == "ㅋ":
-        out = [leg(y1), S(x0, H(0.52)).L(X(0.90 if lean else 0.97), H(0.52 if not lean else 0.54))]
+        out = [leg(y1), S(x0, H(0.52)).L(X(0.83 if lean else 0.97), H(0.52 if not lean else 0.54))]
     elif j == "ㄴ":
         out = [S(x0, y1).L(x0, y0).L(x1, y0)]
     elif j == "ㄷ":
@@ -508,3 +508,13 @@ def finish(path, woff2):
     f.save(path); f["post"].formatType = 3.0; f.flavor = "woff2"; f.save(woff2)
     import os
     return os.path.getsize(woff2)
+
+
+ACCEPTED = {"the feet or legs of ㅅ, ㅆ, ㅈ and ㅉ meet, and corners in bold": ["kI10.a0", "kI13.a0", "kI10.a1", "kI13.a1", "kI13.a2", "kI10.ae0", "kI13.ae0", "kI10.eo0", "kI13.eo0", "kI10.eo1",
+            "kI13.eo1", "kI10.eo2", "kI13.eo2", "kI10.e0", "kI13.e0", "kI10.o1", "kI13.o1", "kI10.o2", "kI13.o2", "kI10.wa0", "kI13.wa0", "kI10.wa1", "kI13.wa1", "kI10.oe0", "kI13.oe0", "kI13.oe1",
+            "kI10.u0", "kI13.u0", "kI10.u1", "kI13.u1", "kI10.u2", "kI13.u2", "kI10.wo0", "kI13.wo0", "kI13.wo1", "kI13.wo2", "kI13.wi0", "kI13.wi1", "kI10.eu0", "kI13.eu0", "kI10.eu1", "kI13.eu1",
+            "kI10.eu2", "kI13.eu2", "kI10.ui0", "kI13.ui0", "kI10.ui1", "kI13.ui1", "kI10.ui2", "kI13.ui2", "kI10.i0", "kI13.i0", "kI10.i1", "kI13.i2", "kV10.1h", "kV10.1low", "kV10.2h", "kV10.2low",
+            "kV14.1low", "kV15.1low", "kV15.2", "kV15.2low", "kF20.0", "kF20.1", "kF20.2", "uni3133", "uni3135", "uni313D", "uni3144", "uni3146", "uni3149", "uni3167", "uni3168", "uni316C", "uni316F",
+            "uni3170", "uni3176", "uni317A", "uni317B", "uni317C", "uni317D", "uni317E", "uni317F", "uni3182", "uni3183", "uni1130", "uni1131", "uni1134", "uni1135", "uni1137", "uni1138", "uni1139",
+            "uni113A", "uni113B", "uni1145", "uni1146", "uni1148", "uni114D", "uniA962", "uniA963", "uniA96D", "uniA975", "uniA978", "uniA97B", "uniD7E2", "uniD7EC", "uniD7ED", "uniD7EE", "uniD7F3",
+            "uniD7F4", "uniD7F7", "uniD7FA", "uniFFB5", "uniFFB6", "uniFFB9"]}      # looked at zoomed in (qa_zoom.py)
