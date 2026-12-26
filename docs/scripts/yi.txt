@@ -1,0 +1,1233 @@
+YI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Yi signs are syllables, as tall as capitals and mostly narrow. They are built from stems, rings, bowls, zigzags and short ticks. A sign under an arc is the same syllable in another tone. The last 55 are radicals, the parts that dictionaries sort the signs by.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+A000 | ꀀ | letter | bottom/middle middle/right | normal | no | 1 | like Latin U with a bar across its upper part and a short bar through its left stem
+U+A001 | ꀁ | letter | bottom/middle middle/right, bottom/middle left/middle | tall | no | 2 | a U with a bar across its upper part and a bowl opening left over its left stem, under an arc
+U+A002 | ꀂ | letter | bottom/middle middle/right, bottom/middle left/middle | normal | no | 1 | a U with a bar across its upper part and a bowl opening left over its left stem
+U+A003 | ꀃ | letter | bottom/middle middle, bottom/middle left/middle | normal | no | 1 | a flagged stem with a bowl on its left, crossed by a second bowl facing the other way
+U+A004 | ꀄ | letter | top middle, bottom/middle middle | normal | no | 1 | a tall ring with a cup hung across its top and a short bar through its left side
+U+A005 | ꀅ | letter | middle middle | tall | no | 2 | a wide ring on a stem, with a flag to the right at the top and one to the left at the foot, under an arc
+U+A006 | ꀆ | letter | middle middle | normal | no | 1 | a wide ring on a stem, with a flag to the right at the top and one to the left at the foot
+U+A007 | ꀇ | letter | middle left/middle, middle middle | normal | no | 1 | a tall ring overlapped by a round C shape with upright ends
+U+A008 | ꀈ | letter | none | normal | no | 1 | a stem with a slanted branch on the left and a hook up on the right
+U+A009 | ꀉ | letter | none | tall | no | 2 | two stems joined by a slant at the top, with two slanted branches on the left, under an arc
+U+A00A | ꀊ | letter | none | normal | no | 1 | two stems joined by a slant at the top, with two slanted branches on the left
+U+A00B | ꀋ | letter | none | normal | no | 1 | a stem with two slanted branches on the left and a small arc joined at the top right
+U+A00C | ꀌ | letter | none | tall | no | 4 | like Latin H with a short upright tick above and below the bar, under an arc
+U+A00D | ꀍ | letter | none | normal | no | 3 | like Latin H with a short upright tick above and below the bar
+U+A00E | ꀎ | letter | top left, top right | normal | no | 1 | a deep U with a small ring on top of each arm
+U+A00F | ꀏ | letter | top left/middle, top middle/right | normal | no | 1 | a wide ring split by an upright, over a small rounded E shape
+U+A010 | ꀐ | letter | middle middle/right | tall | no | 3 | a tall ring with a short tick inside, joined to a stem with a foot on the left, under an arc
+U+A011 | ꀑ | letter | middle middle/right | normal | no | 2 | a tall ring with a short tick inside, joined to a stem with a foot on the left
+U+A012 | ꀒ | letter | middle middle/right | normal | no | 1 | a tall ring joined to a stem with a foot on the left
+U+A013 | ꀓ | letter | none | tall | no | 2 | a shape like the figure 3 joined by a bar to a stem with a flag and a foot, under an arc
+U+A014 | ꀔ | letter | none | normal | no | 1 | a shape like the figure 3 joined by a bar to a stem with a flag and a foot
+U+A015 | ꀕ | letter | none | normal | no | 3 | a rounded W above two short uprights
+U+A016 | ꀖ | letter | middle left/middle | normal | no | 1 | a tall ring with a cross over its right side
+U+A017 | ꀗ | letter | none | tall | no | 2 | a stem joined by a bar to a large arc opening right, under an arc
+U+A018 | ꀘ | letter | none | normal | no | 1 | a stem joined by a bar to a large arc opening right
+U+A019 | ꀙ | letter | none | normal | no | 1 | a stem with a hook at the top and a small rounded E shape on a bar at its side
+U+A01A | ꀚ | letter | middle left/middle | normal | no | 1 | a tall ring joined by a bar to an arc opening right
+U+A01B | ꀛ | letter | middle/top left/middle, bottom/middle middle | tall | no | 2 | a tall ring crossed by a long slant that rises past its top right, under an arc
+U+A01C | ꀜ | letter | middle/top left/middle, bottom/middle middle | normal | no | 1 | a tall ring crossed by a long slant that rises past its top right
+U+A01D | ꀝ | letter | middle left/middle | normal | no | 1 | a tall ring with a figure 3 shape joined to its right side
+U+A01E | ꀞ | letter | bottom middle | normal | no | 2 | a small H above a ring
+U+A01F | ꀟ | letter | none | tall | no | 3 | a small H above a rounded W, under an arc
+U+A020 | ꀠ | letter | none | normal | no | 2 | a small H above a rounded W
+U+A021 | ꀡ | letter | none | normal | no | 3 | a small H above two short strokes that spread apart downwards
+U+A022 | ꀢ | letter | none | tall | no | 3 | a large curve open on the left with a stem at its foot, around a small capital I, under an arc
+U+A023 | ꀣ | letter | none | normal | no | 2 | a large curve open on the left with a stem at its foot, around a small capital I
+U+A024 | ꀤ | letter | none | normal | no | 1 | a tall capital I with bars at top and foot
+U+A025 | ꀥ | letter | middle middle | normal | no | 1 | a large rounded E joined to an arc on its left, with a short slant crossing each end of the arc
+U+A026 | ꀦ | letter | middle middle | tall | no | 3 | a tall ring with a small capital I inside, under an arc
+U+A027 | ꀧ | letter | middle middle | normal | no | 2 | a tall ring with a small capital I inside
+U+A028 | ꀨ | letter | none | normal | no | 2 | two short capital I shapes, one above the other
+U+A029 | ꀩ | letter | none | tall | no | 4 | a rounded M with a long middle leg, above a cup with a short tick in it, under an arc
+U+A02A | ꀪ | letter | none | normal | no | 3 | a rounded M with a long middle leg, above a cup with a short tick in it
+U+A02B | ꀫ | letter | none | normal | no | 1 | a tall capital I with a cross over its middle
+U+A02C | ꀬ | letter | middle/top middle | normal | no | 2 | a wide ring on a stem, with a short tick to the right of the stem
+U+A02D | ꀭ | letter | none | tall | no | 3 | a tall stem with a foot on the left and a shorter upright to its right, under an arc
+U+A02E | ꀮ | letter | none | normal | no | 2 | a tall stem with a foot on the left and a shorter upright to its right
+U+A02F | ꀯ | letter | none | normal | no | 2 | a large arc opening right with a smaller one inside it
+U+A030 | ꀰ | letter | none | tall | no | 2 | a U whose right arm bends over at the top and is crossed by two bars, under an arc
+U+A031 | ꀱ | letter | none | normal | no | 1 | a U whose right arm bends over at the top and is crossed by two bars
+U+A032 | ꀲ | letter | middle middle/right | normal | no | 1 | a stem with a flag and a foot, and two curved strokes that cross on its right
+U+A033 | ꀳ | letter | middle middle/right | tall | no | 2 | a stem with a flag and a foot, and a zigzag down its right side, under an arc
+U+A034 | ꀴ | letter | middle middle/right | normal | no | 1 | a stem with a flag and a foot, and a zigzag down its right side
+U+A035 | ꀵ | letter | none | normal | no | 2 | a flagged stem joined by a slant to a small cross on its left, which stands over a cup
+U+A036 | ꀶ | letter | bottom/middle middle, bottom/middle left/middle | tall | no | 6 | a flagged stem with a round bowl on its left, split by an upright, with two ticks in each half, under an arc
+U+A037 | ꀷ | letter | bottom/middle middle, bottom/middle left/middle | normal | no | 5 | a flagged stem with a round bowl on its left, split by an upright, with two ticks in each half
+U+A038 | ꀸ | letter | middle middle, bottom/middle left/middle, bottom middle | normal | no | 1 | a flagged stem with a round bowl on its left, crossed by two bars
+U+A039 | ꀹ | letter | middle/top middle/right, bottom/middle middle/right | tall | no | 2 | a tall ring crossed by a slightly slanted bar that joins a short upright on its left, under an arc
+U+A03A | ꀺ | letter | middle/top middle/right, bottom/middle middle/right | normal | no | 1 | a tall ring crossed by a slightly slanted bar that joins a short upright on its left
+U+A03B | ꀻ | letter | none | normal | no | 3 | a tall narrow X with two short uprights to its right
+U+A03C | ꀼ | letter | middle/top left/middle, bottom/middle left/middle | tall | no | 4 | a tall ring with a bar across the middle and two uprights to its right, under an arc
+U+A03D | ꀽ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 3 | a tall ring with a bar across the middle and two uprights to its right
+U+A03E | ꀾ | letter | middle/top middle | normal | no | 2 | a ring with a tick inside, standing on a low rounded W
+U+A03F | ꀿ | letter | none | normal | no | 1 | like Latin H
+U+A040 | ꁀ | letter | bottom/middle left/middle, bottom/middle middle/right | tall | no | 2 | a wide U with an upright down its middle and a bar across, under an arc
+U+A041 | ꁁ | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a wide U with an upright down its middle and a bar across
+U+A042 | ꁂ | letter | none | normal | no | 1 | a U joined by a short bar to an upright on its right
+U+A043 | ꁃ | letter | none | tall | no | 5 | a rounded E on a stem, with two ticks to the left of the stem and one to the right, under an arc
+U+A044 | ꁄ | letter | none | normal | no | 4 | a rounded E on a stem, with two ticks to the left of the stem and one to the right
+U+A045 | ꁅ | letter | top middle/right, top left/middle, middle/top left/middle, middle/top middle/right | normal | no | 1 | a tall hook curling left at the foot, with a rounded bowl at its top left that holds a cross
+U+A046 | ꁆ | letter | middle left/middle | normal | no | 1 | a tall ring with two short bars through its left side and a figure 3 shape on its right
+U+A047 | ꁇ | letter | none | tall | no | 4 | a wide cup with an upright in it, above two level bars, under an arc
+U+A048 | ꁈ | letter | none | normal | no | 3 | a wide cup with an upright in it, above two level bars
+U+A049 | ꁉ | letter | none | normal | no | 1 | a rounded E on a stem that is crossed by two bars
+U+A04A | ꁊ | letter | none | normal | no | 1 | an angular bracket open on the right with a short upright at each end
+U+A04B | ꁋ | letter | top middle, middle middle, bottom middle | tall | no | 2 | a stem with three rounded bowls stacked on its left, under an arc
+U+A04C | ꁌ | letter | top middle, middle middle, bottom middle | normal | no | 1 | a stem with three rounded bowls stacked on its left
+U+A04D | ꁍ | letter | middle/top left/middle | normal | no | 2 | a stem with a flag and a foot, and a round bowl on its left with a tick inside
+U+A04E | ꁎ | letter | middle left/middle | tall | no | 3 | a tall ring with a tick inside, joined by a bar to two uprights on its right, under an arc
+U+A04F | ꁏ | letter | middle left/middle | normal | no | 2 | a tall ring with a tick inside, joined by a bar to two uprights on its right
+U+A050 | ꁐ | letter | bottom/middle left/middle | normal | no | 1 | a flagged stem with a round bowl at its lower left
+U+A051 | ꁑ | letter | middle left, middle middle/right | tall | no | 3 | two uprights with an X between them and a tick in the right-hand gap, under an arc
+U+A052 | ꁒ | letter | middle left, middle middle/right | normal | no | 2 | two uprights with an X between them and a tick in the right-hand gap
+U+A053 | ꁓ | letter | none | normal | no | 3 | a flagged stem with a tick on its right, joined by a slant to a small cross that stands over a cup
+U+A054 | ꁔ | letter | bottom/middle left/middle | tall | no | 4 | a flagged stem with a round bowl at its lower left, a tick above the bowl and one on the right, under an arc
+U+A055 | ꁕ | letter | bottom/middle left/middle | normal | no | 3 | a flagged stem with a round bowl at its lower left, a tick above the bowl and one on the right
+U+A056 | ꁖ | letter | top middle, middle/top middle, bottom/middle middle | normal | no | 1 | a ring crossed by two bars, standing on a low rounded W
+U+A057 | ꁗ | letter | none | tall | no | 2 | a six-armed star made of an upright and an X, under an arc
+U+A058 | ꁘ | letter | none | normal | no | 1 | a six-armed star made of an upright and an X
+U+A059 | ꁙ | letter | middle middle, middle left, middle right | normal | no | 1 | a tall ring with an arc inside each side, the arcs bending towards each other
+U+A05A | ꁚ | letter | top middle | normal | no | 2 | a ring standing on a rounded W, with a short tick below
+U+A05B | ꁛ | letter | none | tall | no | 3 | a large arc opening right joined to a footed stem on its left, with a small arc and bar inside, under an arc
+U+A05C | ꁜ | letter | none | normal | no | 2 | a large arc opening right joined to a footed stem on its left, with a small arc and bar inside
+U+A05D | ꁝ | letter | none | normal | no | 1 | two arcs back to back, crossed by one level bar
+U+A05E | ꁞ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | two arcs back to back, joined by three level bars
+U+A05F | ꁟ | letter | middle right, middle left/middle | tall | no | 3 | a small and a large X side by side, each closed on its right by an upright, under an arc
+U+A060 | ꁠ | letter | middle right, middle left/middle | normal | no | 2 | a small and a large X side by side, each closed on its right by an upright
+U+A061 | ꁡ | letter | none | normal | no | 3 | a rounded W above two level bars
+U+A062 | ꁢ | letter | none | tall | no | 5 | a tall stem with a foot to the left, beside a small angular N above two bars, under an arc
+U+A063 | ꁣ | letter | none | normal | no | 4 | a tall stem with a foot to the left, beside a small angular N above two bars
+U+A064 | ꁤ | letter | middle middle | normal | no | 5 | a tall ring with a tick at each of its four corners
+U+A065 | ꁥ | letter | middle/top left/middle | normal | no | 2 | a stem with a round bowl on its left and a shorter upright on its right
+U+A066 | ꁦ | letter | none | tall | no | 2 | a stem with an X across its upper part and two bars across its foot, under an arc
+U+A067 | ꁧ | letter | none | normal | no | 1 | a stem with an X across its upper part and two bars across its foot
+U+A068 | ꁨ | letter | none | normal | no | 3 | a rounded M whose middle leg meets an arch, with a cup and a tick below
+U+A069 | ꁩ | letter | none | tall | no | 5 | a small angular N over a wider one, above two level bars, under an arc
+U+A06A | ꁪ | letter | none | normal | no | 4 | a small angular N over a wider one, above two level bars
+U+A06B | ꁫ | letter | none | normal | no | 3 | a stem with a foot to the left and a branch to the upper right, beside a small angular N over a bar
+U+A06C | ꁬ | letter | none | normal | no | 5 | a stem that steps sideways in the middle, with four small arcs around it
+U+A06D | ꁭ | letter | none | tall | no | 3 | two stems joined by a slant, with a foot on the left, a hook up on the right and an upright below it, under an arc
+U+A06E | ꁮ | letter | none | normal | no | 2 | two stems joined by a slant, with a foot on the left, a hook up on the right and an upright below it
+U+A06F | ꁯ | letter | none | normal | no | 2 | a flagged stem with two bent branches on its left and a tick on its right
+U+A070 | ꁰ | letter | none | tall | no | 3 | a lopsided V with a hanging left arm, standing on an arch with a tick under it, under an arc
+U+A071 | ꁱ | letter | none | normal | no | 2 | a lopsided V with a hanging left arm, standing on an arch with a tick under it
+U+A072 | ꁲ | letter | middle/top middle | normal | no | 2 | two footed stems joined by a slant at the top and a bar below, with a tick between them
+U+A073 | ꁳ | letter | none | tall | no | 2 | a stem joined by slants to a short upright at the lower left and one at the upper right, under an arc
+U+A074 | ꁴ | letter | none | normal | no | 1 | a stem joined by slants to a short upright at the lower left and one at the upper right
+U+A075 | ꁵ | letter | none | normal | no | 1 | a stem with two slanted branches on each side
+U+A076 | ꁶ | letter | none | normal | no | 3 | a flagged stem with two ticks on its left and a small H on its right
+U+A077 | ꁷ | letter | top left/middle, top middle/right, middle/top left/middle, middle/top middle/right | tall | no | 3 | a ring with a cross inside, whose upright runs down into a hook around a tick, under an arc
+U+A078 | ꁸ | letter | top left/middle, top middle/right, middle/top left/middle, middle/top middle/right | normal | no | 2 | a ring with a cross inside, whose upright runs down into a hook around a tick
+U+A079 | ꁹ | letter | none | normal | no | 1 | two stems joined by a slant at the top, the right one flagged and crossed by two bars
+U+A07A | ꁺ | letter | none | tall | no | 2 | a stem crossed by three bars, the top one bending down at its right end, under an arc
+U+A07B | ꁻ | letter | none | normal | no | 1 | a stem crossed by three bars, the top one bending down at its right end
+U+A07C | ꁼ | letter | none | normal | no | 1 | a stem crossed by two level bars
+U+A07D | ꁽ | letter | middle left/middle | normal | no | 3 | a tall arch closed by a rounded W at the foot, joined by a bar to an upright with a tick above and below the bar
+U+A07E | ꁾ | letter | middle/top middle, bottom/middle middle | tall | no | 2 | a tall X crossed by a level bar near the top and another near the foot, under an arc
+U+A07F | ꁿ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a tall X crossed by a level bar near the top and another near the foot
+U+A080 | ꂀ | letter | none | normal | no | 3 | two tall uprights with a separate X between them
+U+A081 | ꂁ | letter | none | normal | no | 2 | an angular bracket open on the right with a tick inside and a small curved arm on its left
+U+A082 | ꂂ | letter | none | tall | no | 4 | a rounded W above a small cross that stands in a cup, under an arc
+U+A083 | ꂃ | letter | none | normal | no | 3 | a rounded W above a small cross that stands in a cup
+U+A084 | ꂄ | letter | none | normal | no | 3 | a rounded W above a cup with a tick in it
+U+A085 | ꂅ | letter | bottom/middle left/middle | normal | no | 1 | a tall C with an upright down its middle, a short bar inside and a short upright at its top end
+U+A086 | ꂆ | letter | middle middle/right, middle left/middle | tall | no | 4 | a tall ring with a small bowl on its left and a tick above and below the bowl, under an arc
+U+A087 | ꂇ | letter | middle middle/right, middle left/middle | normal | no | 3 | a tall ring with a small bowl on its left and a tick above and below the bowl
+U+A088 | ꂈ | letter | middle left/middle, middle middle/right | normal | no | 2 | a ring with a long upright through it and a tick in its right half
+U+A089 | ꂉ | letter | middle left, middle right | tall | no | 4 | two tall rings joined by a bar, with a tick above and below the bar, under an arc
+U+A08A | ꂊ | letter | middle left, middle right | normal | no | 3 | two tall rings joined by a bar, with a tick above and below the bar
+U+A08B | ꂋ | letter | middle left/middle, middle/top middle, bottom/middle middle | normal | no | 3 | a tall ring overlapped by a rounded E, with a tick above and below its middle bar
+U+A08C | ꂌ | letter | bottom/middle left/middle | tall | no | 5 | a wide U with an upright down its middle, a bar in the left half and three ticks in the right half, under an arc
+U+A08D | ꂍ | letter | bottom/middle left/middle | normal | no | 4 | a wide U with an upright down its middle, a bar in the left half and three ticks in the right half
+U+A08E | ꂎ | letter | none | normal | no | 3 | a flagged stem with a bent foot, beside a small rounded E and a small arc
+U+A08F | ꂏ | letter | middle/top left, middle/top right, bottom/middle left, bottom/middle right | tall | no | 2 | an upright and a level bar crossing an X whose sides are closed by uprights, under an arc
+U+A090 | ꂐ | letter | middle/top left, middle/top right, bottom/middle left, bottom/middle right | normal | no | 1 | an upright and a level bar crossing an X whose sides are closed by uprights
+U+A091 | ꂑ | letter | none | normal | no | 3 | a stem with a flag and a foot, and a tick on each side
+U+A092 | ꂒ | letter | none | tall | no | 2 | a stem crossed by a bar, with a cup across its top and an arch across its foot, under an arc
+U+A093 | ꂓ | letter | none | normal | no | 1 | a stem crossed by a bar, with a cup across its top and an arch across its foot
+U+A094 | ꂔ | letter | middle/top left/middle, middle/top middle/right, middle/top middle, bottom middle | normal | no | 1 | a tall ring with a small ring inside, joined to it by three short strokes
+U+A095 | ꂕ | letter | none | tall | no | 4 | a wide cup on a stem that runs through it and hooks left at the foot, with a tick on each side inside, under an arc
+U+A096 | ꂖ | letter | none | normal | no | 3 | a wide cup on a stem that runs through it and hooks left at the foot, with a tick on each side inside
+U+A097 | ꂗ | letter | none | normal | no | 3 | a stem with a hook up on the right, and a tick on each side
+U+A098 | ꂘ | letter | none | normal | no | 4 | a stem with a flag and a foot, and an arc on its right with a broken arc of three dashes around it
+U+A099 | ꂙ | letter | bottom middle/right | tall | no | 2 | a lopsided V with a hanging left arm, standing on a ring, under an arc
+U+A09A | ꂚ | letter | bottom middle/right | normal | no | 1 | a lopsided V with a hanging left arm, standing on a ring
+U+A09B | ꂛ | letter | none | normal | no | 1 | a flagged stem joined by a bar to an arc opening left
+U+A09C | ꂜ | letter | none | tall | no | 3 | a stem with a bent foot on the left and a branch to the upper right, beside a small hook, under an arc
+U+A09D | ꂝ | letter | none | normal | no | 2 | a stem with a bent foot on the left and a branch to the upper right, beside a small hook
+U+A09E | ꂞ | letter | none | normal | no | 2 | a stem with a bent foot, two slanted branches on its right and a tick on its left
+U+A09F | ꂟ | letter | bottom/middle left/middle, bottom/middle left/middle | normal | no | 2 | a flagged stem with a round bowl at its lower left that holds a small ring
+U+A0A0 | ꂠ | letter | bottom/middle left/middle | tall | no | 5 | a flagged stem with a round bowl that crosses it to the lower right, a tick in the bowl and two ticks above, under an arc
+U+A0A1 | ꂡ | letter | bottom/middle left/middle | normal | no | 4 | a flagged stem with a round bowl that crosses it to the lower right, a tick in the bowl and two ticks above
+U+A0A2 | ꂢ | letter | bottom/middle middle | normal | no | 2 | like Latin S with a small ring inside its lower curve
+U+A0A3 | ꂣ | letter | top middle, bottom middle | normal | no | 2 | a tall X closed by a bar at the top and the foot, with a tick to its right
+U+A0A4 | ꂤ | letter | none | tall | no | 6 | a tall stem with a foot to the left, and four ticks in a square beside it, under an arc
+U+A0A5 | ꂥ | letter | none | normal | no | 5 | a tall stem with a foot to the left, and four ticks in a square beside it
+U+A0A6 | ꂦ | letter | middle left/middle, middle middle/right | normal | no | 5 | a tall ring split by an upright, with two ticks in each half
+U+A0A7 | ꂧ | letter | none | tall | no | 5 | a wide cup with a tick in it, above two short uprights, under an arc
+U+A0A8 | ꂨ | letter | none | normal | no | 4 | a wide cup with a tick in it, above two short uprights
+U+A0A9 | ꂩ | letter | none | tall | no | 4 | a stem with a foot on the left and a curved arm on the right, and a tick on each side, under an arc
+U+A0AA | ꂪ | letter | none | normal | no | 3 | a stem with a foot on the left and a curved arm on the right, and a tick on each side
+U+A0AB | ꂫ | letter | none | normal | no | 7 | a tall stem with a bent foot on the left, and six ticks in two columns beside it
+U+A0AC | ꂬ | letter | top middle/right, top left/middle, middle/top left/middle, middle/top middle/right | tall | no | 4 | a ring with a cross inside, standing on a low rounded W with a tick on each side of the stem, under an arc
+U+A0AD | ꂭ | letter | top middle/right, top left/middle, middle/top left/middle, middle/top middle/right | normal | no | 3 | a ring with a cross inside, standing on a low rounded W with a tick on each side of the stem
+U+A0AE | ꂮ | letter | middle middle | normal | no | 3 | a tall ring holding a small rounded M on a bar, with a second bar below
+U+A0AF | ꂯ | letter | none | tall | no | 2 | a stem with a foot, a hook up at the top right and two branches spreading right from its middle, under an arc
+U+A0B0 | ꂰ | letter | none | normal | no | 1 | a stem with a foot, a hook up at the top right and two branches spreading right from its middle
+U+A0B1 | ꂱ | letter | none | normal | no | 1 | a stem with a foot and a hook up at the top right, crossed by two bars
+U+A0B2 | ꂲ | letter | top middle, middle left/middle, middle middle/right, bottom middle | tall | no | 3 | a tall ring with an X inside and a tick in the right-hand gap, under an arc
+U+A0B3 | ꂳ | letter | top middle, middle left/middle, middle middle/right, bottom middle | normal | no | 2 | a tall ring with an X inside and a tick in the right-hand gap
+U+A0B4 | ꂴ | letter | none | normal | no | 3 | a stem with a foot and a hook up at the top right, and a tick on each side
+U+A0B5 | ꂵ | letter | middle/top left, middle/top middle | normal | no | 1 | three uprights joined by a slant at the top and a bar in the middle, the right one flagged
+U+A0B6 | ꂶ | letter | middle/top middle, bottom/middle middle | tall | no | 2 | a tall ring crossed by a wide level bar, under an arc
+U+A0B7 | ꂷ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a tall ring crossed by a wide level bar
+U+A0B8 | ꂸ | letter | none | normal | no | 2 | a rounded W above a short stem crossed by two bars
+U+A0B9 | ꂹ | letter | none | normal | no | 4 | a tall U with three short slanted ticks inside
+U+A0BA | ꂺ | letter | none | tall | no | 3 | a stem with a foot and three slanted branches on its right, beside a smaller stem with a flag and a foot, under an arc
+U+A0BB | ꂻ | letter | none | normal | no | 2 | a stem with a foot and three slanted branches on its right, beside a smaller stem with a flag and a foot
+U+A0BC | ꂼ | letter | middle middle/right | normal | no | 2 | a tall ring with a tick inside, joined to a footed stem on its left that is crossed by two bars
+U+A0BD | ꂽ | letter | bottom/middle left/middle | normal | no | 2 | a flagged stem with a round bowl at its lower left that holds a tick
+U+A0BE | ꂾ | letter | middle/top middle/right | tall | no | 2 | a flagged stem with a small bowl on its right and an arch across its foot, under an arc
+U+A0BF | ꂿ | letter | middle/top middle/right | normal | no | 1 | a flagged stem with a small bowl on its right and an arch across its foot
+U+A0C0 | ꃀ | letter | none | normal | no | 1 | a large curve open on the left, with a short stem at its foot
+U+A0C1 | ꃁ | letter | middle/top middle/right | tall | no | 2 | a footed stem crossed by a bar that joins a small tall ring on its right, under an arc
+U+A0C2 | ꃂ | letter | middle/top middle/right | normal | no | 1 | a footed stem crossed by a bar that joins a small tall ring on its right
+U+A0C3 | ꃃ | letter | none | normal | no | 3 | a footed stem with a figure 3 shape on its right and two ticks on its left
+U+A0C4 | ꃄ | letter | none | tall | no | 2 | like Latin H with a slanted foot on its left stem, under an arc
+U+A0C5 | ꃅ | letter | none | normal | no | 1 | like Latin H with a slanted foot on its left stem
+U+A0C6 | ꃆ | letter | top left/middle, middle left/middle, middle middle/right | normal | no | 1 | a wide ring crossed by a stem that loops at the top and hooks left at the foot
+U+A0C7 | ꃇ | letter | none | tall | no | 3 | a footed stem with two level arms on its right and a tick on its left, under an arc
+U+A0C8 | ꃈ | letter | none | normal | no | 2 | a footed stem with two level arms on its right and a tick on its left
+U+A0C9 | ꃉ | letter | bottom/middle left/middle, bottom/middle middle | normal | no | 1 | a stem with a hook at the top and a round bowl on its right, crossed by a second bowl facing the other way
+U+A0CA | ꃊ | letter | none | tall | no | 4 | a wide cup above two short uprights, under an arc
+U+A0CB | ꃋ | letter | none | normal | no | 3 | a wide cup above two short uprights
+U+A0CC | ꃌ | letter | none | normal | no | 3 | a stem crossed by a long bar, with a tick above and below the bar on the right
+U+A0CD | ꃍ | letter | bottom/middle middle | normal | no | 1 | a tall arch closed by a rounded W at the foot, with two short bars through each side
+U+A0CE | ꃎ | letter | none | tall | no | 2 | a stem with a flag and a foot, joined by a bar to a shorter upright on its left, under an arc
+U+A0CF | ꃏ | letter | none | normal | no | 1 | a stem with a flag and a foot, joined by a bar to a shorter upright on its left
+U+A0D0 | ꃐ | letter | none | normal | no | 1 | a flagged stem with a bent foot, joined by a bar to a short upright on its upper left
+U+A0D1 | ꃑ | letter | middle/top middle, bottom/middle middle | normal | no | 3 | two tall flagged stems joined by a bar, with a small ring above the bar and one below
+U+A0D2 | ꃒ | letter | none | tall | no | 5 | a wide N shape over two short uprights, with a bowl under them, under an arc
+U+A0D3 | ꃓ | letter | none | normal | no | 4 | a wide N shape over two short uprights, with a bowl under them
+U+A0D4 | ꃔ | letter | none | normal | no | 5 | a wide N shape over three short ticks set in a triangle, with a bowl under them
+U+A0D5 | ꃕ | letter | middle middle/right | tall | no | 2 | a tall stem with a bowl and two slanted strokes on its left, and an arc touching the bowl, under an arc
+U+A0D6 | ꃖ | letter | middle middle/right | normal | no | 1 | a tall stem with a bowl and two slanted strokes on its left, and an arc touching the bowl
+U+A0D7 | ꃗ | letter | middle left/middle | normal | no | 3 | a tall stem with a bowl and two slanted strokes on the left, a bar and two ticks right
+U+A0D8 | ꃘ | letter | none | normal | no | 4 | a tall stem with a flag to the right, two short uprights on the left and one on the right
+U+A0D9 | ꃙ | letter | none | tall | no | 2 | two tall stems joined by a low bar, each with an upturned hook on its outer side, under an arc
+U+A0DA | ꃚ | letter | none | normal | no | 1 | two tall stems joined by a low bar, each with an upturned hook on its outer side
+U+A0DB | ꃛ | letter | middle left | normal | no | 5 | a cross closed on its left side, with two short uprights above and two below
+U+A0DC | ꃜ | letter | none | tall | no | 3 | a tall stem with a zigzag top, a round bowl open to the left, and a tick inside it, under an arc
+U+A0DD | ꃝ | letter | none | normal | no | 2 | a tall stem with a zigzag top, a round bowl open to the left, and a tick inside it
+U+A0DE | ꃞ | letter | none | normal | no | 1 | a zigzag stem going down to the left, with two parallel strokes rising to the right
+U+A0DF | ꃟ | letter | none | tall | no | 2 | a wide bowl with a zigzag stem through it, and a short slanted stroke across the left side, under an arc
+U+A0E0 | ꃠ | letter | none | normal | no | 1 | a wide bowl with a zigzag stem through it, and a short slanted stroke across the left side
+U+A0E1 | ꃡ | letter | none | normal | no | 1 | a wide bowl on a zigzag stem, with a short stroke rising to the right
+U+A0E2 | ꃢ | letter | none | normal | no | 2 | a wide bowl with a tick inside, standing on a zigzag stem
+U+A0E3 | ꃣ | letter | none | tall | no | 2 | a tall arc open to the right, joined to a stem with a small flag at its left foot, under an arc
+U+A0E4 | ꃤ | letter | none | normal | no | 1 | a tall arc open to the right, joined to a stem with a small flag at its left foot
+U+A0E5 | ꃥ | letter | bottom/middle middle/right | normal | no | 2 | a wide N shape on a stem, with a bowl to the right and a short upright on the left
+U+A0E6 | ꃦ | letter | none | normal | no | 2 | a tall stem with an upturned hook on the right, a flag at the left foot, and a short upright
+U+A0E7 | ꃧ | letter | none | tall | no | 4 | a star of three crossing strokes with a tick on each side, standing on two level bars, under an arc
+U+A0E8 | ꃨ | letter | none | normal | no | 3 | a star of three crossing strokes with a tick on each side, standing on two level bars
+U+A0E9 | ꃩ | letter | middle middle/right | normal | no | 2 | like Latin I with wide bars, a bowl on the right and a short upright on the left
+U+A0EA | ꃪ | letter | top middle, middle middle, bottom middle | normal | no | 1 | a tall ring crossed by two level bars
+U+A0EB | ꃫ | letter | middle middle | tall | no | 2 | a tall U and an upside-down U that overlap in the middle and form a small ring there, under an arc
+U+A0EC | ꃬ | letter | middle middle | normal | no | 1 | a tall U and an upside-down U that overlap in the middle and form a small ring there
+U+A0ED | ꃭ | letter | middle/top right | normal | no | 1 | a tall stem with two flags, over a cross that is closed on its right side
+U+A0EE | ꃮ | letter | bottom/middle middle | normal | no | 1 | a tall narrow U crossed by a wide N shape
+U+A0EF | ꃯ | letter | middle/top left | tall | no | 3 | a ring beside a tall stem, which has a flag at its left foot and a branch rising right, under an arc
+U+A0F0 | ꃰ | letter | middle/top left | normal | no | 2 | a ring beside a tall stem, which has a flag at its left foot and a branch rising right
+U+A0F1 | ꃱ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | like a mirrored Latin B, with a zigzag crossed by a short upright at the top right
+U+A0F2 | ꃲ | letter | none | tall | no | 3 | like the figure 3 with an arc on its left and a flat arc above
+U+A0F3 | ꃳ | letter | none | normal | no | 2 | like the figure 3 with an arc open to the right on its left side
+U+A0F4 | ꃴ | letter | none | normal | no | 1 | a narrow V with a flag at the top right, and two short strokes across its slanted left side
+U+A0F5 | ꃵ | letter | middle middle | tall | no | 2 | two tall arcs crossing at top and foot like an eye, with two short bars across the left one, under an arc
+U+A0F6 | ꃶ | letter | middle middle | normal | no | 1 | two tall arcs crossing at top and foot like an eye, with two short bars across the left one
+U+A0F7 | ꃷ | letter | middle/top middle | normal | no | 2 | a flat-topped triangle on two crossed legs, with a flag at the top and a tick between the feet
+U+A0F8 | ꃸ | letter | bottom/middle middle/right | tall | no | 2 | like Latin d, with two short bars across the left of its bowl, under an arc
+U+A0F9 | ꃹ | letter | bottom/middle middle/right | normal | no | 1 | like Latin d, with two short bars across the left of its bowl
+U+A0FA | ꃺ | letter | none | normal | no | 3 | a flagged stem through a bowl and an arch set back to back, with a tick at each side
+U+A0FB | ꃻ | letter | none | tall | no | 5 | a wide bowl over three short uprights set in a triangle, under an arc
+U+A0FC | ꃼ | letter | none | normal | no | 4 | a wide bowl over three short uprights set in a triangle
+U+A0FD | ꃽ | letter | none | normal | no | 2 | a flagged stem through a bowl and an arch set back to back, with a tick at the right side
+U+A0FE | ꃾ | letter | none | tall | no | 4 | a stem through a wide bowl, with a tick at each side and two level bars at the foot, under an arc
+U+A0FF | ꃿ | letter | none | normal | no | 3 | a stem through a wide bowl, with a tick at each side and two level bars at the foot
+U+A100 | ꄀ | letter | none | normal | no | 3 | two small N shapes one above the other, then a tall stem with two bulges to its right
+U+A101 | ꄁ | letter | none | tall | no | 3 | a tall zigzag stem with a flag at the top right, and a small hook at its upper left, under an arc
+U+A102 | ꄂ | letter | none | normal | no | 2 | a tall zigzag stem with a flag at the top right, and a small hook at its upper left
+U+A103 | ꄃ | letter | bottom/middle middle | normal | no | 2 | a round W with a small zigzag on top, closed below by a deep bowl with a tick inside
+U+A104 | ꄄ | letter | none | tall | no | 3 | two arcs open to the right, one inside the other, joined to a stem with a flag at its foot, under an arc
+U+A105 | ꄅ | letter | none | normal | no | 2 | two arcs open to the right, one inside the other, joined to a stem with a flag at its foot
+U+A106 | ꄆ | letter | none | normal | no | 1 | a tall narrow X crossed by a wide N shape
+U+A107 | ꄇ | letter | bottom/middle left/middle | normal | no | 3 | a tall U with a bar across that runs out to the right, between two ticks
+U+A108 | ꄈ | letter | middle middle/right | tall | no | 3 | a tall X closed by an upright on its right, with a short upright on the left, under an arc
+U+A109 | ꄉ | letter | middle middle/right | normal | no | 2 | a tall X closed by an upright on its right, with a short upright on the left
+U+A10A | ꄊ | letter | middle right | normal | no | 2 | a tall X closed by an upright on its right, with a small zigzag on the left
+U+A10B | ꄋ | letter | none | tall | no | 3 | a small N shape beside a tall stem that has a long flag at its left foot, under an arc
+U+A10C | ꄌ | letter | none | normal | no | 2 | a small N shape beside a tall stem that has a long flag at its left foot
+U+A10D | ꄍ | letter | bottom/middle middle | normal | no | 1 | a tall ring with an upright coming down into it from above
+U+A10E | ꄎ | letter | none | tall | no | 2 | a tall zigzag stem with a flag at the top right and a level bar across, under an arc
+U+A10F | ꄏ | letter | none | normal | no | 1 | a tall zigzag stem with a flag at the top right and a level bar across
+U+A110 | ꄐ | letter | none | normal | no | 1 | a tall stem with a level bar across, a flag at the top right and one at the left foot
+U+A111 | ꄑ | letter | middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | tall | no | 2 | an hourglass with a tall stem through it, flagged at the top right and at the left foot, under an arc
+U+A112 | ꄒ | letter | middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | an hourglass with a tall stem through it, flagged at the top right and at the left foot
+U+A113 | ꄓ | letter | none | normal | no | 1 | a wide N shape on a stem that runs down through an arch
+U+A114 | ꄔ | letter | none | normal | no | 2 | three small arcs open to the right, joined together, beside a tall stem with a flag at its left foot
+U+A115 | ꄕ | letter | top left/middle | tall | no | 3 | a small ring on a long hooked stem, with two short bars right and a short upright left, under an arc
+U+A116 | ꄖ | letter | top left/middle | normal | no | 2 | a small ring on a long hooked stem, with two short bars right and a short upright left
+U+A117 | ꄗ | letter | middle/top middle | normal | no | 1 | a wide ring on a stem that turns right at the foot, with a second bar above
+U+A118 | ꄘ | letter | none | tall | no | 3 | a tall stem with a flag and a level bar across, and a short upright at the lower left, under an arc
+U+A119 | ꄙ | letter | none | normal | no | 2 | a tall stem with a flag and a level bar across, and a short upright at the lower left
+U+A11A | ꄚ | letter | none | normal | no | 2 | a stem with two flags and a bar across, under a separate level bar
+U+A11B | ꄛ | letter | none | tall | no | 3 | a tall stem with two bars across and a flag at the left foot, beside a short upright, under an arc
+U+A11C | ꄜ | letter | none | normal | no | 2 | a tall stem with two bars across and a flag at the left foot, beside a short upright
+U+A11D | ꄝ | letter | none | normal | no | 1 | a stem with a zigzag top to the right and a level bar across it
+U+A11E | ꄞ | letter | none | tall | no | 3 | a tall stem with two flags and a bar across, and a small hook at its upper left, under an arc
+U+A11F | ꄟ | letter | none | normal | no | 2 | a tall stem with two flags and a bar across, and a small hook at its upper left
+U+A120 | ꄠ | letter | none | normal | no | 3 | a small bowl over a small arch, beside a tall stem with a long flag at its left foot
+U+A121 | ꄡ | letter | none | normal | no | 2 | a tall bracket open to the left with a smaller arc open to the right inside it
+U+A122 | ꄢ | letter | none | tall | no | 6 | a flat loop open to the left, with two short uprights above and two below, under an arc
+U+A123 | ꄣ | letter | none | normal | no | 5 | a flat loop open to the left, with two short uprights above and two below
+U+A124 | ꄤ | letter | none | normal | no | 4 | a tall bracket open to the left with three short level bars inside
+U+A125 | ꄥ | letter | none | normal | no | 4 | a mirrored 3 and a 3 back to back, with a short upright between them above and below
+U+A126 | ꄦ | letter | none | tall | no | 2 | a tall stem with three level bars to the left, ending in a zigzag foot, under an arc
+U+A127 | ꄧ | letter | none | normal | no | 1 | a tall stem with three level bars to the left, ending in a zigzag foot
+U+A128 | ꄨ | letter | none | normal | no | 5 | two tall stems, one with a flag at the foot and one with a zigzag top, three ticks between
+U+A129 | ꄩ | letter | none | normal | no | 1 | a tall stem with three parallel strokes falling to the right and a flag at the left foot
+U+A12A | ꄪ | letter | none | tall | no | 3 | a zigzag stem with three parallel strokes falling to the right, and a short upright on the left, under an arc
+U+A12B | ꄫ | letter | none | normal | no | 2 | a zigzag stem with three parallel strokes falling to the right, and a short upright on the left
+U+A12C | ꄬ | letter | none | normal | no | 5 | two columns of three small arcs, bulging outwards, with three ticks between them
+U+A12D | ꄭ | letter | none | tall | no | 3 | a star on a stem with a bar across, beside a tall stem with a flag at its foot, under an arc
+U+A12E | ꄮ | letter | none | normal | no | 2 | a star on a stem with a bar across, beside a tall stem with a flag at its foot
+U+A12F | ꄯ | letter | none | normal | no | 1 | a tall stem through an arch at the foot, with two parallel strokes falling to the right at the top
+U+A130 | ꄰ | letter | middle left/middle | normal | no | 2 | a tall ring touching a tall arc open to the right, with a tick inside the arc
+U+A131 | ꄱ | letter | middle middle | tall | no | 2 | a tall plain ring, like zero, under an arc
+U+A132 | ꄲ | letter | middle middle | normal | no | 1 | a tall plain ring, like zero
+U+A133 | ꄳ | letter | top middle | normal | no | 3 | a wide ring on a zigzag stem, with a short upright on each side of the foot
+U+A134 | ꄴ | letter | none | tall | no | 3 | a tall flagged stem with a small zigzag on its left and an H shape joined on its right, under an arc
+U+A135 | ꄵ | letter | none | normal | no | 2 | a tall flagged stem with a small zigzag on its left and an H shape joined on its right
+U+A136 | ꄶ | letter | none | normal | no | 3 | a wide N shape on a stem, with a short upright on each side
+U+A137 | ꄷ | letter | none | tall | no | 4 | a tall stem with two flags, and two short slanted strokes at the upper left, under an arc
+U+A138 | ꄸ | letter | none | normal | no | 3 | a tall stem with two flags, and two short slanted strokes at the upper left
+U+A139 | ꄹ | letter | none | normal | no | 1 | a tall stem through a wide N shape, with two level bars at the foot
+U+A13A | ꄺ | letter | none | tall | no | 2 | a tall stem through a wide H shape, with two level bars at the foot, under an arc
+U+A13B | ꄻ | letter | none | normal | no | 1 | a tall stem through a wide H shape, with two level bars at the foot
+U+A13C | ꄼ | letter | none | normal | no | 1 | a tall stem through a wide H shape at the top and an arch at the foot
+U+A13D | ꄽ | letter | middle left/middle, middle middle/right | normal | no | 1 | like Latin I with wide bars and a ring around the middle of the stem
+U+A13E | ꄾ | letter | middle/top right | tall | no | 2 | a tall stem with three level bars, crossed near the top by an X closed on its right, under an arc
+U+A13F | ꄿ | letter | middle/top right | normal | no | 1 | a tall stem with three level bars, crossed near the top by an X closed on its right
+U+A140 | ꅀ | letter | none | normal | no | 1 | a tall stem through a wide N shape, with two level bars above and two below
+U+A141 | ꅁ | letter | bottom/middle middle | tall | no | 2 | a tall ring hanging on a short stem from a level bar, under an arc
+U+A142 | ꅂ | letter | bottom/middle middle | normal | no | 1 | a tall ring hanging on a short stem from a level bar
+U+A143 | ꅃ | letter | middle/top middle | normal | no | 1 | a level bar with a short stem, standing on a flat-topped triangle with two crossed legs
+U+A144 | ꅄ | letter | none | normal | no | 4 | a flagged stem standing in a wide bowl, over three short uprights
+U+A145 | ꅅ | letter | middle/top left/middle, middle/top middle/right | tall | no | 5 | a deep U with an upright and a bar crossing inside, over three short uprights, under an arc
+U+A146 | ꅆ | letter | middle/top left/middle, middle/top middle/right | normal | no | 4 | a deep U with an upright and a bar crossing inside, over three short uprights
+U+A147 | ꅇ | letter | none | normal | no | 5 | a stem with a zigzag top and a bar across, over a wide bowl and three short uprights
+U+A148 | ꅈ | letter | middle middle | tall | no | 3 | two tall arcs crossing at top and foot like an eye, with a tick in the middle, under an arc
+U+A149 | ꅉ | letter | middle middle | normal | no | 2 | two tall arcs crossing at top and foot like an eye, with a tick in the middle
+U+A14A | ꅊ | letter | bottom/middle left/middle | normal | no | 1 | like Latin d with a flag at the top, and a small hooked stem joined at the top left
+U+A14B | ꅋ | letter | top middle, bottom middle | normal | no | 1 | an hourglass with a sideways T sticking out from its middle to the right
+U+A14C | ꅌ | letter | none | tall | no | 3 | a stem through a wide bowl, like a fork, with a short upright at the lower left, under an arc
+U+A14D | ꅍ | letter | none | normal | no | 2 | a stem through a wide bowl, like a fork, with a short upright at the lower left
+U+A14E | ꅎ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | like a mirrored Latin B with a short bar and an upright added on its right
+U+A14F | ꅏ | letter | none | tall | no | 2 | a tall U with an upright down its middle, under an arc
+U+A150 | ꅐ | letter | none | normal | no | 1 | a tall U with an upright down its middle
+U+A151 | ꅑ | letter | none | normal | no | 5 | a wide N shape with a tick above it and three short uprights below
+U+A152 | ꅒ | letter | none | tall | no | 2 | like Latin H with its left stem broken in two, and the feet joined by a slanted stroke, under an arc
+U+A153 | ꅓ | letter | none | normal | no | 1 | like Latin H with its left stem broken in two, and the feet joined by a slanted stroke
+U+A154 | ꅔ | letter | bottom/middle middle | normal | no | 2 | a tall pointed loop whose foot turns up in the middle, with a tick inside
+U+A155 | ꅕ | letter | none | tall | no | 4 | a flagged stem with two short bars across, between two small arcs that bulge towards it, under an arc
+U+A156 | ꅖ | letter | none | normal | no | 3 | a flagged stem with two short bars across, between two small arcs that bulge towards it
+U+A157 | ꅗ | letter | middle/top left | normal | no | 1 | a ring joined by a short bar to a tall zigzag stem with a flag at the top right
+U+A158 | ꅘ | letter | top left | tall | no | 3 | a tall zigzag stem with a flag and a bar across, and a small ring at the upper left, under an arc
+U+A159 | ꅙ | letter | top left | normal | no | 2 | a tall zigzag stem with a flag and a bar across, and a small ring at the upper left
+U+A15A | ꅚ | letter | middle/top left | normal | no | 2 | a ring, then a tall flagged stem with an upturned hook on the right crossed by an upright
+U+A15B | ꅛ | letter | middle/top left/middle, middle/top left/middle | normal | no | 1 | like the euro sign with three bars and a stem through it, ending in a zigzag foot
+U+A15C | ꅜ | letter | middle/top middle | tall | no | 4 | a small ring between an arc on the left and a tall stem that ends in a zigzag foot, under an arc
+U+A15D | ꅝ | letter | middle/top middle | normal | no | 3 | a small ring between an arc on the left and a tall stem that ends in a zigzag foot
+U+A15E | ꅞ | letter | none | normal | no | 5 | three ticks between an arc on the left and a tall stem that ends in a zigzag foot
+U+A15F | ꅟ | letter | top left, bottom/middle left/middle | tall | no | 3 | like Latin d with a flag at the top right and a small ring above its bowl, under an arc
+U+A160 | ꅠ | letter | top left, bottom/middle left/middle | normal | no | 2 | like Latin d with a flag at the top right and a small ring above its bowl
+U+A161 | ꅡ | letter | top left/middle | normal | no | 2 | a tall stem with two flags, and a curved arm on the left holding a small ring
+U+A162 | ꅢ | letter | none | normal | no | 1 | a tall X with a sideways T sticking out from its middle to the right
+U+A163 | ꅣ | letter | none | tall | no | 2 | a tall stem standing in a wide bowl, with an upturned hook on its right side, under an arc
+U+A164 | ꅤ | letter | none | normal | no | 1 | a tall stem standing in a wide bowl, with an upturned hook on its right side
+U+A165 | ꅥ | letter | top middle | normal | no | 1 | a wide ring on a stem with two level bars across
+U+A166 | ꅦ | letter | middle/top middle | tall | no | 3 | a wide ring on a stem with two short bars to the left and a short upright on the right, under an arc
+U+A167 | ꅧ | letter | middle/top middle | normal | no | 2 | a wide ring on a stem with two short bars to the left and a short upright on the right
+U+A168 | ꅨ | letter | none | normal | no | 2 | a tall flagged stem with two level bars across and a small arc at its upper left
+U+A169 | ꅩ | letter | none | tall | no | 2 | a tall stem with a flag at the top right and two level bars across, under an arc
+U+A16A | ꅪ | letter | none | normal | no | 1 | a tall stem with a flag at the top right and two level bars across
+U+A16B | ꅫ | letter | none | normal | no | 1 | a flagged stem through a bowl and an arch set back to back
+U+A16C | ꅬ | letter | none | normal | no | 2 | a flagged stem with a bar across, standing on a wide arch with a tick under it
+U+A16D | ꅭ | letter | none | tall | no | 3 | a zigzag stem through a wide bowl, like a fork, with a small hook at the lower right, under an arc
+U+A16E | ꅮ | letter | none | normal | no | 2 | a zigzag stem through a wide bowl, like a fork, with a small hook at the lower right
+U+A16F | ꅯ | letter | none | normal | no | 4 | a tall flagged zigzag stem, with a small hooked stem between two ticks at the upper left
+U+A170 | ꅰ | letter | none | normal | no | 2 | a stem with a zigzag top and two level bars across, and a short upright on the right
+U+A171 | ꅱ | letter | none | tall | no | 2 | two zigzags that cross, a tall one on the right and a lower one on the left, under an arc
+U+A172 | ꅲ | letter | none | normal | no | 1 | two zigzags that cross, a tall one on the right and a lower one on the left
+U+A173 | ꅳ | letter | top middle | normal | no | 2 | a flat-topped triangle on two crossed legs, with a small flagged stem below
+U+A174 | ꅴ | letter | middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | tall | no | 2 | a tall ring with an upright inside, crossed by a wide N shape, under an arc
+U+A175 | ꅵ | letter | middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a tall ring with an upright inside, crossed by a wide N shape
+U+A176 | ꅶ | letter | top left, top middle, middle/top left/middle | normal | no | 4 | three tiny rings set in a triangle, beside a tall flagged stem with a zigzag foot
+U+A177 | ꅷ | letter | none | tall | no | 5 | three ticks set in a triangle beside a tall flagged stem with a zigzag foot, and a flat arc above
+U+A178 | ꅸ | letter | none | normal | no | 4 | three ticks set in a triangle beside a tall flagged stem with a zigzag foot
+U+A179 | ꅹ | letter | middle middle | tall | no | 4 | two wide arcs that cross and form a ring between them, with a tiny zigzag above and below, under an arc
+U+A17A | ꅺ | letter | middle middle | normal | no | 3 | two wide arcs that cross and form a ring between them, with a tiny zigzag above and below
+U+A17B | ꅻ | letter | none | normal | no | 3 | two tall arcs back to back joined by a bar, with a small zigzag above the bar and one below
+U+A17C | ꅼ | letter | none | normal | no | 4 | three tiny arcs open to the right, beside a tall flagged stem with a zigzag foot
+U+A17D | ꅽ | letter | bottom/middle middle | normal | no | 5 | like Latin d with a flag at the top right, and two ticks on each side
+U+A17E | ꅾ | letter | none | tall | no | 5 | a tall H with a flag at its foot, and two short uprights over a bar at the left, under an arc
+U+A17F | ꅿ | letter | none | normal | no | 4 | a tall H with a flag at its foot, and two short uprights over a bar at the left
+U+A180 | ꆀ | letter | bottom/middle left/middle, bottom middle | normal | no | 1 | like Latin d with a flag at the top right and a slanted stroke through its bowl
+U+A181 | ꆁ | letter | middle/top middle/right, bottom/middle middle/right | tall | no | 2 | a tall ring crossed by a slanted stroke that comes from a small hooked stem on the left, under an arc
+U+A182 | ꆂ | letter | middle/top middle/right, bottom/middle middle/right | normal | no | 1 | a tall ring crossed by a slanted stroke that comes from a small hooked stem on the left
+U+A183 | ꆃ | letter | middle/top middle, bottom/middle middle/right | normal | no | 1 | a tall stem with two flags, and a bowl on the right cut by a slanted stroke
+U+A184 | ꆄ | letter | none | tall | no | 2 | a tall flagged zigzag stem with a bar across, crossed higher up by a second small zigzag from the left, under an arc
+U+A185 | ꆅ | letter | none | normal | no | 1 | a tall flagged zigzag stem with a bar across, crossed higher up by a second small zigzag from the left
+U+A186 | ꆆ | letter | none | normal | no | 2 | a tall flagged zigzag stem with two level bars across and a short upright on the left
+U+A187 | ꆇ | letter | none | tall | no | 2 | a tall stem with two flags, and a bowl open to the left at its upper left, under an arc
+U+A188 | ꆈ | letter | none | normal | no | 1 | a tall stem with two flags, and a bowl open to the left at its upper left
+U+A189 | ꆉ | letter | middle middle/right | normal | no | 3 | a tall ring with a tick inside, and a tall upright on its left
+U+A18A | ꆊ | letter | top left/middle, middle left/middle, middle middle/right, bottom left/middle | normal | no | 1 | a tall ring crossed by two level bars that run on to a tall upright on its right
+U+A18B | ꆋ | letter | none | tall | no | 5 | a small plus between two arcs, beside a tall flagged stem with a zigzag foot, under an arc
+U+A18C | ꆌ | letter | none | normal | no | 4 | a small plus between two arcs, beside a tall flagged stem with a zigzag foot
+U+A18D | ꆍ | letter | none | normal | no | 3 | two small bowls one above the other, beside a tall flagged stem with a zigzag foot
+U+A18E | ꆎ | letter | none | tall | no | 2 | a tall stem with a flag at the top right and three parallel strokes falling to it from the left, under an arc
+U+A18F | ꆏ | letter | none | normal | no | 1 | a tall stem with a flag at the top right and three parallel strokes falling to it from the left
+U+A190 | ꆐ | letter | none | normal | no | 1 | a tall flagged zigzag stem with two parallel strokes falling to it from the left
+U+A191 | ꆑ | letter | none | normal | no | 3 | two short uprights beside a tall stem with flags at the top right and left foot
+U+A192 | ꆒ | letter | none | tall | no | 5 | three small bowls one above the other, beside a tall stem with flags at the top right and left foot, under an arc
+U+A193 | ꆓ | letter | none | normal | no | 4 | three small bowls one above the other, beside a tall stem with flags at the top right and left foot
+U+A194 | ꆔ | letter | none | normal | no | 4 | two short uprights over a small bowl, beside a tall stem with flags at the top right and left foot
+U+A195 | ꆕ | letter | none | tall | no | 5 | two short uprights over a bar, beside a tall flagged stem with a curved arm falling to the right, under an arc
+U+A196 | ꆖ | letter | none | normal | no | 4 | two short uprights over a bar, beside a tall flagged stem with a curved arm falling to the right
+U+A197 | ꆗ | letter | none | normal | no | 1 | a stem with a small bowl on top, a wide N across the middle and an arch below
+U+A198 | ꆘ | letter | middle/top left/middle | tall | no | 2 | a stem with a small bowl on top, a flat loop across the middle and an arch below, under an arc
+U+A199 | ꆙ | letter | middle/top left/middle | normal | no | 1 | a stem with a small bowl on top, a flat loop across the middle and an arch below
+U+A19A | ꆚ | letter | top middle, middle middle | normal | no | 2 | a tall ring with a bowl across its upper part like horns, and a wide bowl below
+U+A19B | ꆛ | letter | top middle | tall | no | 2 | a small ring on a stem, with a wide N shape across the middle and an arch at the foot, under an arc
+U+A19C | ꆜ | letter | top middle | normal | no | 1 | a small ring on a stem, with a wide N shape across the middle and an arch at the foot
+U+A19D | ꆝ | letter | none | normal | no | 2 | a small bowl over a stem with a zigzag top to the right and a wide arch at the foot
+U+A19E | ꆞ | letter | middle left/middle | normal | no | 1 | a tall ring with a narrow N shape that starts inside it and crosses out to the right
+U+A19F | ꆟ | letter | middle/top left/middle | tall | no | 5 | a tall stem with a bowl on its left and three ticks down its right side, under an arc
+U+A1A0 | ꆠ | letter | middle/top left/middle | normal | no | 4 | a tall stem with a bowl on its left and three ticks down its right side
+U+A1A1 | ꆡ | letter | none | normal | no | 1 | a hooked stem crossing a small cup, with a flag at the foot that drops down on the left
+U+A1A2 | ꆢ | letter | middle/top middle, bottom/middle middle | tall | no | 3 | two bowed strokes crossing at top and bottom, with a bar across and a short tick inside, under an arc
+U+A1A3 | ꆣ | letter | middle/top middle, bottom/middle middle | normal | no | 2 | two bowed strokes crossing at top and bottom, with a bar across and a short tick inside
+U+A1A4 | ꆤ | letter | top middle, bottom/middle middle | normal | no | 2 | a tall pot with a ring in its neck, two horns on top and a short tick inside
+U+A1A5 | ꆥ | letter | bottom/middle middle | tall | no | 2 | two uprights joined by two hooks that turn up on the right, with a flag at the lower left, under an arc
+U+A1A6 | ꆦ | letter | bottom/middle middle | normal | no | 1 | two uprights joined by two hooks that turn up on the right, with a flag at the lower left
+U+A1A7 | ꆧ | letter | top middle, bottom/middle middle | normal | no | 1 | a tall pot with a ring in its neck and two horns on top
+U+A1A8 | ꆨ | letter | top middle, middle left/middle, bottom middle | tall | no | 2 | a tall ring with an arrow head inside pointing right, under an arc
+U+A1A9 | ꆩ | letter | top middle, middle left/middle, bottom middle | normal | no | 1 | a tall ring with an arrow head inside pointing right
+U+A1AA | ꆪ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a tall ring with a bar across its middle
+U+A1AB | ꆫ | letter | none | normal | no | 1 | a stem with a flag at the top right, a step down at the lower left, and two bars across
+U+A1AC | ꆬ | letter | none | tall | no | 4 | a large backward 3 with two small arcs on its left, under an arc
+U+A1AD | ꆭ | letter | none | normal | no | 3 | a large backward 3 with two small arcs on its left
+U+A1AE | ꆮ | letter | top middle | normal | no | 3 | a wide ring sitting on a backward 3, with two short ticks on the left
+U+A1AF | ꆯ | letter | middle/top middle | tall | no | 2 | a tall ring with two slanted legs crossing its lower corners, under an arc
+U+A1B0 | ꆰ | letter | middle/top middle | normal | no | 1 | a tall ring with two slanted legs crossing its lower corners
+U+A1B1 | ꆱ | letter | none | normal | no | 1 | a cup above and an arch below, joined by a small zigzag
+U+A1B2 | ꆲ | letter | none | tall | no | 2 | a stem through a wide cup, with a step down at the lower left, under an arc
+U+A1B3 | ꆳ | letter | none | normal | no | 1 | a stem through a wide cup, with a step down at the lower left
+U+A1B4 | ꆴ | letter | none | normal | no | 1 | two uprights under an arch, each with a flag at the top right and at the lower left
+U+A1B5 | ꆵ | letter | none | tall | no | 2 | a tall zigzag with a flag at the top right, crossed by a smaller zigzag and a short upright, under an arc
+U+A1B6 | ꆶ | letter | none | normal | no | 1 | a tall zigzag with a flag at the top right, crossed by a smaller zigzag and a short upright
+U+A1B7 | ꆷ | letter | none | normal | no | 1 | a tall zigzag crossed by a wide zigzag, with a short upright through the lower part
+U+A1B8 | ꆸ | letter | none | tall | no | 3 | a tall upright with a flag at the lower left, and a separate short upright on the left, under an arc
+U+A1B9 | ꆹ | letter | none | normal | no | 2 | a tall upright with a flag at the lower left, and a separate short upright on the left
+U+A1BA | ꆺ | letter | middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a tall ring with a cross inside
+U+A1BB | ꆻ | letter | none | normal | no | 4 | a tall upright with a flag at the lower left, and three short ticks in a triangle on the left
+U+A1BC | ꆼ | letter | bottom/middle left/middle | tall | no | 3 | an upright that turns at the foot into a small loop, with a short upright on the left, under an arc
+U+A1BD | ꆽ | letter | bottom/middle left/middle | normal | no | 2 | an upright that turns at the foot into a small loop, with a short upright on the left
+U+A1BE | ꆾ | letter | middle/top left/middle | normal | no | 2 | a small tall ring beside an upright with a flag at the lower left
+U+A1BF | ꆿ | letter | none | normal | no | 4 | like Latin H with three short ticks stacked on its right
+U+A1C0 | ꇀ | letter | none | tall | no | 3 | two uprights facing each other, one with a flag at the top and one with a flag at the foot, under an arc
+U+A1C1 | ꇁ | letter | none | normal | no | 2 | two uprights facing each other, one with a flag at the top and one with a flag at the foot
+U+A1C2 | ꇂ | letter | none | normal | no | 2 | a flagged stem with two bars and a step at the foot, and a small backward 3 on the left
+U+A1C3 | ꇃ | letter | none | normal | no | 4 | like Latin C with an upright on its upper end and three short ticks above
+U+A1C4 | ꇄ | letter | middle/top left/middle, middle/top middle/right | tall | no | 2 | a flagged stem through a ring, standing in a cup, under an arc
+U+A1C5 | ꇅ | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | a flagged stem through a ring, standing in a cup
+U+A1C6 | ꇆ | letter | middle middle, bottom middle | normal | no | 1 | a tall U crossed by two arches, one at its middle and one at its foot
+U+A1C7 | ꇇ | letter | none | normal | no | 4 | a cup holding three short ticks, on a barred stem that hooks to the left
+U+A1C8 | ꇈ | letter | middle left/middle, middle middle/right | tall | no | 2 | a ring on a stem with a flag at the top right and one at the lower left, under an arc
+U+A1C9 | ꇉ | letter | middle left/middle, middle middle/right | normal | no | 1 | a ring on a stem with a flag at the top right and one at the lower left
+U+A1CA | ꇊ | letter | top left/middle, top middle/right, middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a tall dome with two round feet, split by an upright and two bars
+U+A1CB | ꇋ | letter | none | tall | no | 4 | an upright with a step down at the lower left, and a short tick held by an arc on the left, under an arc
+U+A1CC | ꇌ | letter | none | normal | no | 3 | an upright with a step down at the lower left, and a short tick held by an arc on the left
+U+A1CD | ꇍ | letter | none | normal | no | 3 | a zigzag above a rounded W, with a short tick between them
+U+A1CE | ꇎ | letter | middle middle | normal | no | 4 | a tall ring holding three short ticks
+U+A1CF | ꇏ | letter | bottom/middle middle | tall | no | 3 | a rounded W sitting on a U that holds a short tick, under an arc
+U+A1D0 | ꇐ | letter | bottom/middle middle | normal | no | 2 | a rounded W sitting on a U that holds a short tick
+U+A1D1 | ꇑ | letter | middle left/middle | normal | no | 2 | a large X with an arc closing its left side and a short tick inside
+U+A1D2 | ꇒ | letter | none | tall | no | 4 | a large X with a short tick at the top and at the foot, under an arc
+U+A1D3 | ꇓ | letter | none | normal | no | 3 | a large X with a short tick at the top and at the foot
+U+A1D4 | ꇔ | letter | none | normal | no | 3 | a stem through a wide cup, with a small flagged upright and a short tick at the lower left
+U+A1D5 | ꇕ | letter | none | tall | no | 3 | a zigzag with a stem hanging from its middle over a separate cup, under an arc
+U+A1D6 | ꇖ | letter | none | normal | no | 2 | a zigzag with a stem hanging from its middle over a separate cup
+U+A1D7 | ꇗ | letter | none | normal | no | 1 | a wide zigzag with a second stepped stem hanging from its middle
+U+A1D8 | ꇘ | letter | none | tall | no | 2 | like Latin S, under an arc
+U+A1D9 | ꇙ | letter | none | normal | no | 1 | like Latin S
+U+A1DA | ꇚ | letter | none | normal | no | 1 | a tall hook with a step at the lower left, joined by a short bar to an upright on the right
+U+A1DB | ꇛ | letter | none | tall | no | 3 | a large hook open to the left with a step at the lower left and a short tick inside, under an arc
+U+A1DC | ꇜ | letter | none | normal | no | 2 | a large hook open to the left with a step at the lower left and a short tick inside
+U+A1DD | ꇝ | letter | none | normal | no | 2 | a barred stem with a step up at the top right, hanging into a separate cup
+U+A1DE | ꇞ | letter | none | normal | no | 1 | an arch above and a cup below, joined by a stem with a bar across
+U+A1DF | ꇟ | letter | none | tall | no | 3 | a small cup inside a larger one, on a stem that hooks to the left, under an arc
+U+A1E0 | ꇠ | letter | none | normal | no | 2 | a small cup inside a larger one, on a stem that hooks to the left
+U+A1E1 | ꇡ | letter | none | normal | no | 4 | a barred stem with a step at the top right, over a separate cup, with a short tick on each side
+U+A1E2 | ꇢ | letter | none | normal | no | 4 | two nested cups above two nested arches
+U+A1E3 | ꇣ | letter | none | tall | no | 3 | a deep cup above a tall arch, under an arc
+U+A1E4 | ꇤ | letter | none | normal | no | 2 | a deep cup above a tall arch
+U+A1E5 | ꇥ | letter | middle middle | normal | no | 3 | a tall ring holding a small cup above a small arch
+U+A1E6 | ꇦ | letter | middle middle/right | normal | no | 1 | an X closed on its right by an upright, with an arc open to the right
+U+A1E7 | ꇧ | letter | middle middle | tall | no | 2 | an X closed on its right by an upright, with two arcs open to the right, under an arc
+U+A1E8 | ꇨ | letter | middle middle | normal | no | 1 | an X closed on its right by an upright, with two arcs open to the right
+U+A1E9 | ꇩ | letter | middle middle | normal | no | 5 | a tall ring holding a bar, with two short ticks above it and one below
+U+A1EA | ꇪ | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 3 | three small cups in a row on top of two deeper ones, each deep one holding a short tick
+U+A1EB | ꇫ | letter | none | tall | no | 4 | an upright with a flag at the lower left, a branch at the upper right and two slanted ticks on the left, under an arc
+U+A1EC | ꇬ | letter | none | normal | no | 3 | an upright with a flag at the lower left, a branch at the upper right and two slanted ticks on the left
+U+A1ED | ꇭ | letter | none | normal | no | 4 | a level bar with two short uprights above and one below
+U+A1EE | ꇮ | letter | none | normal | no | 1 | a flagged stem with a step at the lower left, joined by a bar to a short upright on the right
+U+A1EF | ꇯ | letter | none | tall | no | 3 | an upright with a flag at the top right and at the lower left, and a short upright on the left, under an arc
+U+A1F0 | ꇰ | letter | none | normal | no | 2 | an upright with a flag at the top right and at the lower left, and a short upright on the left
+U+A1F1 | ꇱ | letter | none | normal | no | 2 | a flagged stem with a step down at the lower left, and a short upright on the upper left
+U+A1F2 | ꇲ | letter | middle/top middle/right, bottom/middle middle/right | normal | no | 3 | a tall ring with a bar and two short ticks inside, and an arc touching its left side
+U+A1F3 | ꇳ | letter | bottom/middle middle | tall | no | 2 | like Latin U with a bar across its upper part, under an arc
+U+A1F4 | ꇴ | letter | bottom/middle middle | normal | no | 1 | like Latin U with a bar across its upper part
+U+A1F5 | ꇵ | letter | middle middle, bottom/middle middle | normal | no | 2 | a tall ring holding a small U with a bar across
+U+A1F6 | ꇶ | letter | bottom/middle middle | tall | no | 2 | like Latin U with a bar across its upper part and two slanted legs at its lower corners, under an arc
+U+A1F7 | ꇷ | letter | bottom/middle middle | normal | no | 1 | like Latin U with a bar across its upper part and two slanted legs at its lower corners
+U+A1F8 | ꇸ | letter | none | normal | no | 4 | an upright that turns right at the foot, with three separate level bars beside it
+U+A1F9 | ꇹ | letter | middle middle | tall | no | 2 | a tall dome with two round feet and a short bar through its upper left side, under an arc
+U+A1FA | ꇺ | letter | middle middle | normal | no | 1 | a tall dome with two round feet and a short bar through its upper left side
+U+A1FB | ꇻ | letter | top middle, bottom middle | normal | no | 3 | an hourglass with a short tick in each half
+U+A1FC | ꇼ | letter | none | tall | no | 2 | a wide zigzag crossed by a stem that has a step up at its top right, under an arc
+U+A1FD | ꇽ | letter | none | normal | no | 1 | a wide zigzag crossed by a stem that has a step up at its top right
+U+A1FE | ꇾ | letter | middle left, middle right | normal | no | 1 | a bow tie with an upright through its middle
+U+A1FF | ꇿ | letter | none | normal | no | 2 | a tall square bracket open to the right with an upright inside, joined by a bar to an upright on the left
+U+A200 | ꈀ | letter | middle/top right, bottom/middle right | tall | no | 2 | an X closed on its right by an upright, with a level bar through the middle, under an arc
+U+A201 | ꈁ | letter | middle/top right, bottom/middle right | normal | no | 1 | an X closed on its right by an upright, with a level bar through the middle
+U+A202 | ꈂ | letter | none | normal | no | 2 | a flagged stem with a step at the lower left, a bar to a short upright on the right and a separate one on the left
+U+A203 | ꈃ | letter | none | tall | no | 5 | an upright with a flag at the top right and at the lower left, a curved branch on the right and three short ticks on the left, under an arc
+U+A204 | ꈄ | letter | none | normal | no | 4 | an upright with a flag at the top right and at the lower left, a curved branch on the right and three short ticks on the left
+U+A205 | ꈅ | letter | middle/top left/middle, middle/top middle | normal | no | 1 | a ring on a stem with a flag at each end, above a separate arch touching its foot
+U+A206 | ꈆ | letter | none | normal | no | 1 | a stem with a step up at the top right, two short bars on the left and one on the right
+U+A207 | ꈇ | letter | none | tall | no | 5 | an upright with a flag at the top right and at the lower left, a curved branch on the right and three slanted ticks on the left, under an arc
+U+A208 | ꈈ | letter | none | normal | no | 4 | an upright with a flag at the top right and at the lower left, a curved branch on the right and three slanted ticks on the left
+U+A209 | ꈉ | letter | middle left/middle | normal | no | 1 | a flagged stem crossing a wide bowl that opens to the right
+U+A20A | ꈊ | letter | bottom/middle middle | normal | no | 1 | a small cup standing on a rounded W, which sits on a U
+U+A20B | ꈋ | letter | none | tall | no | 4 | three short uprights, two above and one below between them, under an arc
+U+A20C | ꈌ | letter | none | normal | no | 3 | three short uprights, two above and one below between them
+U+A20D | ꈍ | letter | none | normal | no | 4 | a wide cup above three short uprights in a row
+U+A20E | ꈎ | letter | none | normal | no | 1 | a stem through a wide cup, with a level bar across below it
+U+A20F | ꈏ | letter | none | tall | no | 3 | a tall upright with a flag at the lower left, beside a small zigzag crossed by a short upright, under an arc
+U+A210 | ꈐ | letter | none | normal | no | 2 | a tall upright with a flag at the lower left, beside a small zigzag crossed by a short upright
+U+A211 | ꈑ | letter | none | normal | no | 1 | an arch on a stem that steps down at the lower left
+U+A212 | ꈒ | letter | none | tall | no | 3 | a tall upright with a flag at the lower left, beside a smaller barred stem with a flag at each end, under an arc
+U+A213 | ꈓ | letter | none | normal | no | 2 | a tall upright with a flag at the lower left, beside a smaller barred stem with a flag at each end
+U+A214 | ꈔ | letter | none | normal | no | 2 | like a figure 8 left open at its waist and foot, with a short upright at the bottom
+U+A215 | ꈕ | letter | none | tall | no | 4 | two arcs back to back beside a tall upright with a flag at the lower left, under an arc
+U+A216 | ꈖ | letter | none | normal | no | 3 | two arcs back to back beside a tall upright with a flag at the lower left
+U+A217 | ꈗ | letter | middle/top left/middle, bottom/middle left/middle | tall | no | 2 | a flagged stem from which a curve runs left and down, making two small loops, under an arc
+U+A218 | ꈘ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | a flagged stem from which a curve runs left and down, making two small loops
+U+A219 | ꈙ | letter | none | normal | no | 1 | a tall zigzag with an extra upright rising near its left and one dropping near its right
+U+A21A | ꈚ | letter | none | normal | no | 1 | a stem with a step down at the lower left, joined by a bar to an upright on the right
+U+A21B | ꈛ | letter | none | tall | no | 2 | a wide S shape on a stem with two bars across, under an arc
+U+A21C | ꈜ | letter | none | normal | no | 1 | a wide S shape on a stem with two bars across
+U+A21D | ꈝ | letter | none | normal | no | 2 | a stem with a step at the lower left, an arc open to the right and a separate short upright on the left
+U+A21E | ꈞ | letter | none | normal | no | 2 | an upright with a flag at the lower left standing on an arch, with a short upright on the left
+U+A21F | ꈟ | letter | bottom middle | tall | no | 2 | a narrow deep U with ends curling outwards, crossed at the foot by an arch, under an arc
+U+A220 | ꈠ | letter | bottom middle | normal | no | 1 | a narrow deep U with ends curling outwards, crossed at the foot by an arch
+U+A221 | ꈡ | letter | top middle | normal | no | 2 | a wide ring with a tick inside, on a stem with two bars and a flag at the lower left
+U+A222 | ꈢ | letter | none | normal | no | 1 | a stem with a flag at each end, crossed by a wide zigzag
+U+A223 | ꈣ | letter | none | tall | no | 2 | two uprights, the right one higher, joined by a slanted stroke, under an arc
+U+A224 | ꈤ | letter | none | normal | no | 1 | two uprights, the right one higher, joined by a slanted stroke
+U+A225 | ꈥ | letter | none | normal | no | 2 | a tall upright with a step down at the lower left, and a short upright on the upper left
+U+A226 | ꈦ | letter | none | normal | no | 5 | a stem with a flag at each end and a bar to the left, with two short ticks above the bar and two below
+U+A227 | ꈧ | letter | none | tall | no | 6 | two tall uprights with three short ticks stacked between them, under an arc
+U+A228 | ꈨ | letter | none | normal | no | 5 | two tall uprights with three short ticks stacked between them
+U+A229 | ꈩ | letter | middle/top left | normal | no | 3 | a small tall ring joined by a bar to a stem with a flag at each end, with a tick above and below the bar
+U+A22A | ꈪ | letter | middle/top left | normal | no | 1 | a stem with a step up at the top right, joined on the left to a loop with a long slanted tail
+U+A22B | ꈫ | letter | top right, bottom right | tall | no | 3 | two fish shapes stacked, each an X closed on the right, under an arc
+U+A22C | ꈬ | letter | top right, bottom right | normal | no | 2 | two fish shapes stacked, each an X closed on the right
+U+A22D | ꈭ | letter | top right | normal | no | 2 | an X closed on the right, above a plus sign
+U+A22E | ꈮ | letter | top middle, bottom middle | tall | no | 3 | two wide rings stacked, under an arc
+U+A22F | ꈯ | letter | top middle, bottom middle | normal | no | 2 | two wide rings stacked
+U+A230 | ꈰ | letter | middle/top left/middle, bottom/middle left/middle | tall | no | 2 | two uprights joined at the top by a slanted stroke, with a flag on the right and two bowls on the left, under an arc
+U+A231 | ꈱ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | two uprights joined at the top by a slanted stroke, with a flag on the right and two bowls on the left
+U+A232 | ꈲ | letter | top middle, bottom/middle middle | normal | no | 1 | a tall ring with a bar across its upper part and a slanted stroke through its lower left side
+U+A233 | ꈳ | letter | none | tall | no | 2 | two flagged uprights joined by a bar, with a third short upright hanging from it, under an arc
+U+A234 | ꈴ | letter | none | normal | no | 1 | two flagged uprights joined by a bar, with a third short upright hanging from it
+U+A235 | ꈵ | letter | none | normal | no | 1 | a stem with a step at the lower left, joined by a short bar to an arc open to the right
+U+A236 | ꈶ | letter | top left/middle, top middle/right, bottom/middle left/middle, bottom/middle middle/right | tall | no | 4 | a stem through two wide rings, with a small tick on each side between them, under an arc
+U+A237 | ꈷ | letter | top left/middle, top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | no | 3 | a stem through two wide rings, with a small tick on each side between them
+U+A238 | ꈸ | letter | top middle | normal | no | 1 | a ring on a stem with an arch across its lower part, like a figure with two arms
+U+A239 | ꈹ | letter | top left/middle, top middle/right, middle/top left/middle, middle/top middle/right | normal | no | 1 | a ring with a cross inside, on a stem with an arch across its lower part
+U+A23A | ꈺ | letter | top middle/right | tall | no | 2 | a ring on a stem that steps left and then runs down through an arch, under an arc
+U+A23B | ꈻ | letter | top middle/right | normal | no | 1 | a ring on a stem that steps left and then runs down through an arch
+U+A23C | ꈼ | letter | middle left/middle | normal | no | 1 | a backward 3 with an arc bulging from its left side and a short bar through the arc
+U+A23D | ꈽ | letter | none | tall | no | 7 | three arcs open to the right, one on the left and two stacked on the right, each with a tick inside, under an arc
+U+A23E | ꈾ | letter | none | normal | no | 6 | three arcs open to the right, one on the left and two stacked on the right, each with a tick inside
+U+A23F | ꈿ | letter | middle left/middle, middle middle | normal | no | 1 | a tall ring crossed by a wide arc open to the right, with a short bar on its right side
+U+A240 | ꉀ | letter | none | normal | no | 3 | a deep U with an arc curving away on each side and two tiny cups inside
+U+A241 | ꉁ | letter | none | tall | no | 2 | a wide arc open to the right, crossed by three spread strokes, under an arc
+U+A242 | ꉂ | letter | none | normal | no | 1 | a wide arc open to the right, crossed by three spread strokes
+U+A243 | ꉃ | letter | none | normal | no | 1 | a cup on a stem that hooks left at the foot, with two bars across
+U+A244 | ꉄ | letter | none | tall | no | 2 | like Latin U with a lightning bolt running down inside it to the foot, under an arc
+U+A245 | ꉅ | letter | none | normal | no | 1 | like Latin U with a lightning bolt running down inside it to the foot
+U+A246 | ꉆ | letter | none | normal | no | 2 | two wide zigzags stacked
+U+A247 | ꉇ | letter | middle left, middle right | tall | no | 4 | a bow tie with a short tick above its middle and one below, under an arc
+U+A248 | ꉈ | letter | middle left, middle right | normal | no | 3 | a bow tie with a short tick above its middle and one below
+U+A249 | ꉉ | letter | middle/top middle, bottom middle | normal | no | 1 | an upright hanging from a level bar, with two bowls on its left side
+U+A24A | ꉊ | letter | none | normal | no | 4 | a tall upright with a flag at the lower left, beside two short uprights over a short bar
+U+A24B | ꉋ | letter | none | tall | no | 2 | a wide zigzag with a flag at the lower left, crossed by an arc open to the right, under an arc
+U+A24C | ꉌ | letter | none | normal | no | 1 | a wide zigzag with a flag at the lower left, crossed by an arc open to the right
+U+A24D | ꉍ | letter | middle left/middle | normal | no | 3 | a tall ring with a short bar on its right side, and a short upright above and below the bar
+U+A24E | ꉎ | letter | bottom left/middle | normal | no | 2 | a flagged stem ending in a round loop, with a slanted branch and a separate arc on the left
+U+A24F | ꉏ | letter | none | tall | no | 3 | a stem with a flag at each end and a slanted branch reaching into a separate arc on the left, under an arc
+U+A250 | ꉐ | letter | none | normal | no | 2 | a stem with a flag at each end and a slanted branch reaching into a separate arc on the left
+U+A251 | ꉑ | letter | none | normal | no | 4 | a stem with a flag at each end and a slanted branch between two ticks, with a separate arc on the left
+U+A252 | ꉒ | letter | none | normal | no | 3 | three narrow U shapes, two above and one below
+U+A253 | ꉓ | letter | none | tall | no | 2 | like Latin C, under an arc
+U+A254 | ꉔ | letter | none | normal | no | 1 | like Latin C
+U+A255 | ꉕ | letter | bottom middle | normal | no | 3 | two narrow U shapes above a ring
+U+A256 | ꉖ | letter | none | normal | no | 2 | a tall square bracket open to the left with a small S inside
+U+A257 | ꉗ | letter | none | tall | no | 2 | a stem with a flag at the top right and at the lower left, and a slanted branch on the left, under an arc
+U+A258 | ꉘ | letter | none | normal | no | 1 | a stem with a flag at the top right and at the lower left, and a slanted branch on the left
+U+A259 | ꉙ | letter | middle left, middle right | normal | no | 1 | a tall bow tie
+U+A25A | ꉚ | letter | middle left/middle, middle middle/right | tall | no | 2 | a stem through a cup, a wide ring and an arch, under an arc
+U+A25B | ꉛ | letter | middle left/middle, middle middle/right | normal | no | 1 | a stem through a cup, a wide ring and an arch
+U+A25C | ꉜ | letter | none | normal | no | 1 | a flagged stem with two stepped branches on its left
+U+A25D | ꉝ | letter | none | tall | no | 4 | a flagged stem standing on a rounded W, with a slanted branch on the left and a tick on each side, under an arc
+U+A25E | ꉞ | letter | none | normal | no | 3 | a flagged stem standing on a rounded W, with a slanted branch on the left and a tick on each side
+U+A25F | ꉟ | letter | none | normal | no | 3 | a stem with a flag at each end, and a small plus sign on each side
+U+A260 | ꉠ | letter | bottom/middle left/middle | normal | no | 1 | like Latin U with a slanted bar across that hooks up on the right
+U+A261 | ꉡ | letter | none | tall | no | 2 | a wide zigzag crossed by a stem that steps down at the lower left, under an arc
+U+A262 | ꉢ | letter | none | normal | no | 1 | a wide zigzag crossed by a stem that steps down at the lower left
+U+A263 | ꉣ | letter | middle/top middle/right | normal | no | 2 | an upright with a bowl on its right and a flag at the lower left, and a small plus sign on the left
+U+A264 | ꉤ | letter | none | normal | no | 3 | an X between a wide arch above and a wide cup below
+U+A265 | ꉥ | letter | top middle, middle/top middle | tall | no | 3 | an arch holding a short tick, on a triangle whose sides cross and run on as two legs, under an arc
+U+A266 | ꉦ | letter | top middle, middle/top middle | normal | no | 2 | an arch holding a short tick, on a triangle whose sides cross and run on as two legs
+U+A267 | ꉧ | letter | none | normal | no | 1 | two tall arcs back to back, joined in the middle
+U+A268 | ꉨ | letter | top middle, bottom/middle middle | tall | no | 3 | a tall ring with an arch on top, like a padlock, and a short tick inside, under an arc
+U+A269 | ꉩ | letter | top middle, bottom/middle middle | normal | no | 2 | a tall ring with an arch on top, like a padlock, and a short tick inside
+U+A26A | ꉪ | letter | middle middle/right | normal | no | 2 | an upright with a branch and a bowl on its right and a flag at the lower left, and a small hook on the left
+U+A26B | ꉫ | letter | none | tall | no | 3 | a plus sign beside a tall upright with a flag at the lower left, under an arc
+U+A26C | ꉬ | letter | none | normal | no | 2 | a plus sign beside a tall upright with a flag at the lower left
+U+A26D | ꉭ | letter | top left/middle, middle/top left/middle, middle right, bottom/middle left/middle, bottom left/middle | normal | no | 1 | a tall narrow ring with three bars inside, the middle one running on to a smaller ring on the right
+U+A26E | ꉮ | letter | none | normal | no | 1 | a flagged stem joined by a short bar to a small backward 3 on the left
+U+A26F | ꉯ | letter | none | tall | no | 2 | a stem with a flag at each end, joined by a short bar to a small backward 3 on the left, under an arc
+U+A270 | ꉰ | letter | none | normal | no | 1 | a stem with a flag at each end, joined by a short bar to a small backward 3 on the left
+U+A271 | ꉱ | letter | none | normal | no | 1 | a stem on a wide arch, with a zigzag to the right at the top and a short upright crossing it
+U+A272 | ꉲ | letter | top middle/right, top left/middle, middle/top left/middle, middle/top middle/right | tall | no | 3 | a ring with a cross in it, standing on a low arch with a tick inside and a bent flag to the left, under an arc
+U+A273 | ꉳ | letter | top middle/right, top left/middle, middle/top left/middle, middle/top middle/right | normal | no | 2 | a ring with a cross in it, standing on a low arch with a tick inside and a bent flag to the left
+U+A274 | ꉴ | letter | middle/top middle | normal | no | 2 | an empty ring standing on a low arch with a tick inside and a bent flag to the left
+U+A275 | ꉵ | letter | top left | normal | no | 2 | a stem with a flag to the right and two bars across, and a small ring at the top left
+U+A276 | ꉶ | letter | middle left | tall | no | 3 | a stem with a flag to the right, and an open bow on its left that holds a small ring, under an arc
+U+A277 | ꉷ | letter | middle left | normal | no | 2 | a stem with a flag to the right, and an open bow on its left that holds a small ring
+U+A278 | ꉸ | letter | middle/top middle/right, middle/top left | normal | no | 2 | a stem on an arch, crossed by a wide loop open to the left, with a small ring in the loop
+U+A279 | ꉹ | letter | none | normal | no | 1 | two stacked curves open to the right, joined to a third curve on their right
+U+A27A | ꉺ | letter | middle middle, middle middle | tall | no | 3 | a tall ring with a small tall ring inside, under an arc
+U+A27B | ꉻ | letter | middle middle, middle middle | normal | no | 2 | a tall ring with a small tall ring inside
+U+A27C | ꉼ | letter | middle/top right | normal | no | 2 | a tall X with a small ring on its right
+U+A27D | ꉽ | letter | none | tall | no | 2 | two stems joined at the top by a slanted line, a flag at the right, and a small arch on the left stem, under an arc
+U+A27E | ꉾ | letter | none | normal | no | 1 | two stems joined at the top by a slanted line, a flag at the right, and a small arch on the left stem
+U+A27F | ꉿ | letter | middle/top middle | normal | no | 2 | a ring with two bars entering from the left, standing on an arch with a tick inside
+U+A280 | ꊀ | letter | bottom/middle middle | normal | no | 2 | a tall narrow U with a tick inside, crossed by a zigzag line
+U+A281 | ꊁ | letter | none | tall | no | 4 | a wide N-like zigzag above two level bars, under an arc
+U+A282 | ꊂ | letter | none | normal | no | 3 | a wide N-like zigzag above two level bars
+U+A283 | ꊃ | letter | none | normal | no | 3 | a wide N-like zigzag above two short uprights
+U+A284 | ꊄ | letter | middle middle | tall | no | 3 | two crossing bows that make a pointed oval, a tick on the right and a short stroke across the lower left end, under an arc
+U+A285 | ꊅ | letter | middle middle | normal | no | 2 | two crossing bows that make a pointed oval, a tick on the right and a short stroke across the lower left end
+U+A286 | ꊆ | letter | middle/top middle/right | normal | no | 1 | a stem with a flag on an arch, with three bars to the left and a round bow to the right
+U+A287 | ꊇ | letter | top left/middle | tall | no | 2 | a hooked stem with two bars across, a ring at the top left and a short branch at the top right, under an arc
+U+A288 | ꊈ | letter | top left/middle | normal | no | 1 | a hooked stem with two bars across, a ring at the top left and a short branch at the top right
+U+A289 | ꊉ | letter | none | normal | no | 2 | a tall X with an upright tick on the right and a short slash across its lower left leg
+U+A28A | ꊊ | letter | none | tall | no | 5 | a stem with a flag on a wide arch, with three slanted ticks at the upper left, under an arc
+U+A28B | ꊋ | letter | none | normal | no | 4 | a stem with a flag on a wide arch, with three slanted ticks at the upper left
+U+A28C | ꊌ | letter | none | normal | no | 2 | a stem with a flag, crossed by a wide zigzag, with a tick between them
+U+A28D | ꊍ | letter | none | normal | no | 1 | a stem rising through a cup, with a small H shape joined to its left side
+U+A28E | ꊎ | letter | none | tall | no | 2 | a small cup on a W shape, which stands on two narrow arches, under an arc
+U+A28F | ꊏ | letter | none | normal | no | 1 | a small cup on a W shape, which stands on two narrow arches
+U+A290 | ꊐ | letter | none | normal | no | 2 | a tall C with an upright at its top right end and a tick inside
+U+A291 | ꊑ | letter | none | tall | no | 2 | a stem with three bars across, the top one reaching left through two short uprights, under an arc
+U+A292 | ꊒ | letter | none | normal | no | 1 | a stem with three bars across, the top one reaching left through two short uprights
+U+A293 | ꊓ | letter | none | normal | no | 2 | a stem with a flag and a bar across, and two uprights on the left
+U+A294 | ꊔ | letter | none | normal | no | 3 | a stem with a zigzag top, a bow open to the left and a bow open to the right, each with a tick
+U+A295 | ꊕ | letter | middle left/middle | tall | no | 3 | three stacked curves open to the right, held by a large curve on the left with a tick inside, under an arc
+U+A296 | ꊖ | letter | middle left/middle | normal | no | 2 | three stacked curves open to the right, held by a large curve on the left with a tick inside
+U+A297 | ꊗ | letter | none | normal | no | 3 | a small cup on a W shape, above two short level bars
+U+A298 | ꊘ | letter | middle middle/right | tall | no | 2 | a tall ring with two bars entering from the left, under an arc
+U+A299 | ꊙ | letter | middle middle/right | normal | no | 1 | a tall ring with two bars entering from the left
+U+A29A | ꊚ | letter | middle/top middle/right, middle left/middle, middle middle/right, bottom/middle middle/right | normal | no | 1 | a stem with a foot flag to the left, joined by two bars to a tall ring that they cross
+U+A29B | ꊛ | letter | middle/top middle, bottom middle | normal | no | 1 | two triangles, one standing on top of the other
+U+A29C | ꊜ | letter | middle middle | tall | no | 2 | two zigzag lines side by side, joined by a sideways V, under an arc
+U+A29D | ꊝ | letter | middle middle | normal | no | 1 | two zigzag lines side by side, joined by a sideways V
+U+A29E | ꊞ | letter | top middle, middle middle, bottom middle | normal | no | 1 | three wide rings stacked and joined
+U+A29F | ꊟ | letter | none | tall | no | 4 | a stem with a flag and two bars across, with a short upright on each side, under an arc
+U+A2A0 | ꊠ | letter | none | normal | no | 3 | a stem with a flag and two bars across, with a short upright on each side
+U+A2A1 | ꊡ | letter | bottom/middle middle | normal | no | 1 | a stem with a zigzag top, and an X with a bar over it joined to the right
+U+A2A2 | ꊢ | letter | middle left/middle | normal | no | 1 | a tall ring with two upturned hooks on its right side
+U+A2A3 | ꊣ | letter | none | tall | no | 3 | two stacked pieces, each an upright with two slanted bars to the left, under an arc
+U+A2A4 | ꊤ | letter | none | normal | no | 2 | two stacked pieces, each an upright with two slanted bars to the left
+U+A2A5 | ꊥ | letter | none | normal | no | 4 | two stacked arches, each with a tick inside
+U+A2A6 | ꊦ | letter | middle middle | tall | no | 2 | a large X closed by an upright on the right with two upturned hooks, and a short upright at the top left, under an arc
+U+A2A7 | ꊧ | letter | middle middle | normal | no | 1 | a large X closed by an upright on the right with two upturned hooks, and a short upright at the top left
+U+A2A8 | ꊨ | letter | none | normal | no | 1 | two six-pointed stars, upper right and lower left, joined by a zigzag
+U+A2A9 | ꊩ | letter | none | tall | no | 3 | a large X with a short lower left leg, and a small hook under it, under an arc
+U+A2AA | ꊪ | letter | none | normal | no | 2 | a large X with a short lower left leg, and a small hook under it
+U+A2AB | ꊫ | letter | none | normal | no | 4 | three stacked curves open to the right, with three ticks on the left
+U+A2AC | ꊬ | letter | none | tall | no | 5 | two stacked curves joined to a third on their right, with three ticks on the left, under an arc
+U+A2AD | ꊭ | letter | none | normal | no | 4 | two stacked curves joined to a third on their right, with three ticks on the left
+U+A2AE | ꊮ | letter | none | normal | no | 2 | two stems joined at the top by a slanted line, a flag at the right and a tick between them
+U+A2AF | ꊯ | letter | none | tall | no | 2 | a stem with a flag to the right and one bar across, under an arc
+U+A2B0 | ꊰ | letter | none | normal | no | 1 | a stem with a flag to the right and one bar across
+U+A2B1 | ꊱ | letter | top middle, bottom middle | normal | no | 1 | an hourglass, two triangles tip to tip
+U+A2B2 | ꊲ | letter | none | normal | no | 2 | two stems joined at the top by a slanted line, with a small zigzag between them
+U+A2B3 | ꊳ | letter | middle left/middle | tall | no | 2 | a tall ring with an upturned hook on its right side, under an arc
+U+A2B4 | ꊴ | letter | middle left/middle | normal | no | 1 | a tall ring with an upturned hook on its right side
+U+A2B5 | ꊵ | letter | middle middle, bottom middle | normal | no | 1 | a ring with a bar through it, and a stem with a flag on top
+U+A2B6 | ꊶ | letter | middle middle | normal | no | 2 | a tall ring holding an upright with two slanted ticks to its left
+U+A2B7 | ꊷ | letter | middle middle | tall | no | 3 | a tall ring holding a small zigzag, under an arc
+U+A2B8 | ꊸ | letter | middle middle | normal | no | 2 | a tall ring holding a small zigzag
+U+A2B9 | ꊹ | letter | none | normal | no | 2 | a tall bent line open to the left, with a zigzag inside and an upturned hook on the right
+U+A2BA | ꊺ | letter | middle/top middle/right, bottom/middle left/middle | tall | no | 2 | a stem with a flag at the top and foot, a small bowl on the right and another lower on the left, under an arc
+U+A2BB | ꊻ | letter | middle/top middle/right, bottom/middle left/middle | normal | no | 1 | a stem with a flag at the top and foot, a small bowl on the right and another lower on the left
+U+A2BC | ꊼ | letter | none | normal | no | 2 | an arch whose sides cross at the top, with a tick inside
+U+A2BD | ꊽ | letter | bottom/middle middle | normal | no | 1 | a tall narrow U crossed by a zigzag line that ends in an upright on the right
+U+A2BE | ꊾ | letter | middle/top middle, bottom/middle middle | tall | no | 2 | a tall narrow ring crossed by a zigzag line that ends in an upright on the right, under an arc
+U+A2BF | ꊿ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a tall narrow ring crossed by a zigzag line that ends in an upright on the right
+U+A2C0 | ꋀ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a tall ring crossed by a bar that ends in a tall upright on the right
+U+A2C1 | ꋁ | letter | middle middle | tall | no | 3 | a tall ring holding a shape like the figure 3, under an arc
+U+A2C2 | ꋂ | letter | middle middle | normal | no | 2 | a tall ring holding a shape like the figure 3
+U+A2C3 | ꋃ | letter | none | normal | no | 4 | two W shapes, one above the other, with two ticks between them
+U+A2C4 | ꋄ | letter | middle middle | normal | no | 1 | a tall narrow ring with two small bowls joined on its left and an upright joined on its right
+U+A2C5 | ꋅ | letter | middle middle | tall | no | 3 | a large X closed by an upright on the right, a tick in its left side and a second upright joined on the right, under an arc
+U+A2C6 | ꋆ | letter | middle middle | normal | no | 2 | a large X closed by an upright on the right, a tick in its left side and a second upright joined on the right
+U+A2C7 | ꋇ | letter | none | normal | no | 1 | a zigzag stem with a flag at the top, a curved branch on the left and a short bar above it
+U+A2C8 | ꋈ | letter | middle left/middle | tall | no | 2 | a tall ring joined by a short bar to an upright on its right, under an arc
+U+A2C9 | ꋉ | letter | middle left/middle | normal | no | 1 | a tall ring joined by a short bar to an upright on its right
+U+A2CA | ꋊ | letter | none | normal | no | 2 | two bent strokes that fit together like an N, not touching
+U+A2CB | ꋋ | letter | none | tall | no | 3 | a large X with an upright tick on the right, under an arc
+U+A2CC | ꋌ | letter | none | normal | no | 2 | a large X with an upright tick on the right
+U+A2CD | ꋍ | letter | none | normal | no | 1 | a stem with a flag to the right at the top and one to the left at the foot
+U+A2CE | ꋎ | letter | none | tall | no | 3 | a wide X above a plus sign, under an arc
+U+A2CF | ꋏ | letter | none | normal | no | 2 | a wide X above a plus sign
+U+A2D0 | ꋐ | letter | middle/top middle | normal | no | 1 | a wide zigzag line standing on two uprights joined by a bar
+U+A2D1 | ꋑ | letter | bottom/middle left/middle | tall | no | 4 | a stem with a flag at the top and a large bowl on its left, with two slanted ticks above, under an arc
+U+A2D2 | ꋒ | letter | bottom/middle left/middle | normal | no | 3 | a stem with a flag at the top and a large bowl on its left, with two slanted ticks above
+U+A2D3 | ꋓ | letter | none | normal | no | 5 | a stem with a zigzag top, and four upright ticks below in two rows
+U+A2D4 | ꋔ | letter | none | normal | no | 7 | like Latin T with three slanted ticks on each side
+U+A2D5 | ꋕ | letter | none | tall | no | 5 | like Latin T under a low arch, with an upright tick on each side of the stem, under an arc
+U+A2D6 | ꋖ | letter | none | normal | no | 4 | like Latin T under a low arch, with an upright tick on each side of the stem
+U+A2D7 | ꋗ | letter | none | normal | no | 4 | a wide N-like zigzag above three upright ticks
+U+A2D8 | ꋘ | letter | middle/top middle | normal | no | 1 | a stem with bars at top and foot, crossed by an X closed on the right and joined to an upright
+U+A2D9 | ꋙ | letter | none | tall | no | 6 | a tall X with four upright ticks on the right in two rows, under an arc
+U+A2DA | ꋚ | letter | none | normal | no | 5 | a tall X with four upright ticks on the right in two rows
+U+A2DB | ꋛ | letter | none | normal | no | 4 | a tall X with two upright ticks above a short level bar on the right
+U+A2DC | ꋜ | letter | bottom middle | tall | no | 2 | a wide ring with a stem on top that has two bars across and a zigzag end, under an arc
+U+A2DD | ꋝ | letter | bottom middle | normal | no | 1 | a wide ring with a stem on top that has two bars across and a zigzag end
+U+A2DE | ꋞ | letter | none | normal | no | 1 | a cross standing on a cup and an arch that touch back to back
+U+A2DF | ꋟ | letter | top middle, middle/top middle, bottom/middle middle | tall | no | 2 | a ring with two bars across it and a hook to the right below, under an arc
+U+A2E0 | ꋠ | letter | top middle, middle/top middle, bottom/middle middle | normal | no | 1 | a ring with two bars across it and a hook to the right below
+U+A2E1 | ꋡ | letter | top left/middle, bottom/middle left/middle | normal | no | 2 | a stem ending in a hook to the right, with two bowls on its left and a tick on its right
+U+A2E2 | ꋢ | letter | middle middle | tall | no | 3 | a wide ring with a stem and flag on top and a shallow cup below, under an arc
+U+A2E3 | ꋣ | letter | middle middle | normal | no | 2 | a wide ring with a stem and flag on top and a shallow cup below
+U+A2E4 | ꋤ | letter | middle left/middle | normal | no | 1 | a stem with a flag at the top and foot, a large bowl on the left, and a bar with two uprights on the right
+U+A2E5 | ꋥ | letter | none | tall | no | 2 | a stem with a flag, joined by a bar to two uprights on its right, under an arc
+U+A2E6 | ꋦ | letter | none | normal | no | 1 | a stem with a flag, joined by a bar to two uprights on its right
+U+A2E7 | ꋧ | letter | none | normal | no | 6 | three stacked pairs of slanted strokes, like open roofs
+U+A2E8 | ꋨ | letter | bottom/middle right | tall | no | 2 | a stem with a zigzag top, crossed by an X that is closed on the right, under an arc
+U+A2E9 | ꋩ | letter | bottom/middle right | normal | no | 1 | a stem with a zigzag top, crossed by an X that is closed on the right
+U+A2EA | ꋪ | letter | top middle | normal | no | 1 | like a mirrored Latin R with an upright at the foot of its leg
+U+A2EB | ꋫ | letter | middle/top middle/right | tall | no | 2 | a tall arch with a bar across that bends down at the left into a third leg, under an arc
+U+A2EC | ꋬ | letter | middle/top middle/right | normal | no | 1 | a tall arch with a bar across that bends down at the left into a third leg
+U+A2ED | ꋭ | letter | none | normal | no | 2 | like Latin T on a stem with a flag at the top and foot, with a tick on the right
+U+A2EE | ꋮ | letter | none | tall | no | 6 | a level bar with two uprights above and two below, not touching, under an arc
+U+A2EF | ꋯ | letter | none | normal | no | 5 | a level bar with two uprights above and two below, not touching
+U+A2F0 | ꋰ | letter | none | normal | no | 3 | a stem joined to two small bows on its right, with two ticks on its left
+U+A2F1 | ꋱ | letter | bottom/middle left/middle | tall | no | 4 | a tall U with a bar across and a tick above and below it, joined to two small bows on the right, under an arc
+U+A2F2 | ꋲ | letter | bottom/middle left/middle | normal | no | 3 | a tall U with a bar across and a tick above and below it, joined to two small bows on the right
+U+A2F3 | ꋳ | letter | none | normal | no | 1 | a tall U joined to two small bows on its right
+U+A2F4 | ꋴ | letter | none | normal | no | 2 | a small cross above a stem with a flag at the top and foot
+U+A2F5 | ꋵ | letter | none | tall | no | 3 | a small cross above a stem with a flag at the top and foot and a bar across, under an arc
+U+A2F6 | ꋶ | letter | none | normal | no | 2 | a small cross above a stem with a flag at the top and foot and a bar across
+U+A2F7 | ꋷ | letter | none | normal | no | 5 | a stem with a flag, two small bowls on its left and four upright ticks on its right
+U+A2F8 | ꋸ | letter | none | tall | no | 2 | a small cup on a W shape, standing on a six-pointed star, under an arc
+U+A2F9 | ꋹ | letter | none | normal | no | 1 | a small cup on a W shape, standing on a six-pointed star
+U+A2FA | ꋺ | letter | bottom middle | tall | no | 2 | a wide ring with a zigzag stem on top, under a shallow arc
+U+A2FB | ꋻ | letter | bottom middle | normal | no | 1 | a wide ring with a zigzag stem on top
+U+A2FC | ꋼ | letter | none | tall | no | 4 | a small cross above a stem with a flag, with a tick on the right, under an arc
+U+A2FD | ꋽ | letter | none | normal | no | 3 | a small cross above a stem with a flag, with a tick on the right
+U+A2FE | ꋾ | letter | none | tall | no | 3 | a cross on a W shape, above a second cross, under an arc
+U+A2FF | ꋿ | letter | none | normal | no | 2 | a cross on a W shape, above a second cross
+U+A300 | ꌀ | letter | none | normal | no | 2 | a small cross in a cup with a hook on each side, on a stem with two bars across
+U+A301 | ꌁ | letter | bottom/middle left/middle, bottom/middle middle/right | tall | no | 2 | a tall U with a bar across near the top and an upright from the bar to the foot, under an arc
+U+A302 | ꌂ | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a tall U with a bar across near the top and an upright from the bar to the foot
+U+A303 | ꌃ | letter | middle/top middle/right, bottom/middle middle/right | normal | no | 3 | like a mirrored Latin B with two small bows on its left
+U+A304 | ꌄ | letter | middle middle | tall | no | 2 | a stem with a bowl on its right and a slanted stroke leaving above and below it, under an arc
+U+A305 | ꌅ | letter | middle middle | normal | no | 1 | a stem with a bowl on its right and a slanted stroke leaving above and below it
+U+A306 | ꌆ | letter | middle middle, middle middle | normal | no | 2 | a tall ring holding a hash sign
+U+A307 | ꌇ | letter | none | tall | no | 5 | a tall U with three upright ticks inside, two above one, under an arc
+U+A308 | ꌈ | letter | none | normal | no | 4 | a tall U with three upright ticks inside, two above one
+U+A309 | ꌉ | letter | none | normal | no | 2 | like Latin H with a flag at the left foot and a small curve on its left
+U+A30A | ꌊ | letter | top middle, middle/top middle, bottom/middle middle | tall | no | 3 | a ring with two bars across it, standing on an arch with a tick inside, under an arc
+U+A30B | ꌋ | letter | top middle, middle/top middle, bottom/middle middle | normal | no | 2 | a ring with two bars across it, standing on an arch with a tick inside
+U+A30C | ꌌ | letter | none | normal | no | 3 | a stem with a flag to the right and two upright ticks on its left
+U+A30D | ꌍ | letter | none | tall | no | 3 | a stem rising through a cup and ending in a hook to the left, with a small curve beside the hook, under an arc
+U+A30E | ꌎ | letter | none | normal | no | 2 | a stem rising through a cup and ending in a hook to the left, with a small curve beside the hook
+U+A30F | ꌏ | letter | bottom left/middle | normal | no | 1 | a stem rising through a cup and ending below in a loop
+U+A310 | ꌐ | letter | none | normal | no | 2 | a stem with a foot flag to the left, two curves open to the right on it and a tick on the left
+U+A311 | ꌑ | letter | none | tall | no | 3 | a stem with a foot flag, joined by two bars to two short uprights on the right, and a tick on the left, under an arc
+U+A312 | ꌒ | letter | none | normal | no | 2 | a stem with a foot flag, joined by two bars to two short uprights on the right, and a tick on the left
+U+A313 | ꌓ | letter | none | normal | no | 2 | a large C with an upright at its top right end, and a small arc over its top left
+U+A314 | ꌔ | letter | none | tall | no | 4 | a stem with a flag to the right and two uprights under it, under an arc
+U+A315 | ꌕ | letter | none | normal | no | 3 | a stem with a flag to the right and two uprights under it
+U+A316 | ꌖ | letter | none | normal | no | 2 | a stem with a flag to the right and a small X under it
+U+A317 | ꌗ | letter | none | normal | no | 3 | like Latin S with a slanted tick in each bend
+U+A318 | ꌘ | letter | none | tall | no | 6 | a stem with a flag at the top and foot, with two slanted ticks on each side, under an arc
+U+A319 | ꌙ | letter | none | normal | no | 5 | a stem with a flag at the top and foot, with two slanted ticks on each side
+U+A31A | ꌚ | letter | none | normal | no | 5 | like Latin S with two upright ticks in each bend
+U+A31B | ꌛ | letter | middle left/middle | tall | no | 4 | a stem with a flag, a wide bowl on its left and a tick above and below the bowl, under an arc
+U+A31C | ꌜ | letter | middle left/middle | normal | no | 3 | a stem with a flag, a wide bowl on its left and a tick above and below the bowl
+U+A31D | ꌝ | letter | none | normal | no | 5 | a tall zigzag with a tick on each side of its upper and lower parts
+U+A31E | ꌞ | letter | none | normal | no | 2 | a small cup on a W shape, above a low arch
+U+A31F | ꌟ | letter | none | tall | no | 4 | a stem with a foot flag to the left and a bar to the right, with a tick above and below the bar, under an arc
+U+A320 | ꌠ | letter | none | normal | no | 3 | a stem with a foot flag to the left and a bar to the right, with a tick above and below the bar
+U+A321 | ꌡ | letter | middle middle/right | normal | no | 1 | a tall ring with one bar entering from the left
+U+A322 | ꌢ | letter | none | tall | no | 5 | a stem with a foot flag to the left, a small cross on its left, and a bar with a tick above and below on its right, under an arc
+U+A323 | ꌣ | letter | none | normal | no | 4 | a stem with a foot flag to the left, a small cross on its left, and a bar with a tick above and below on its right
+U+A324 | ꌤ | letter | none | normal | no | 2 | a round cup above a cross
+U+A325 | ꌥ | letter | none | tall | no | 2 | a deep cup on a stem that ends in a hook to the left, under an arc
+U+A326 | ꌦ | letter | none | normal | no | 1 | a deep cup on a stem that ends in a hook to the left
+U+A327 | ꌧ | letter | none | normal | no | 1 | a stem with two bars across and a zigzag foot to the left
+U+A328 | ꌨ | letter | none | tall | no | 3 | a deep cup above a short upright, under an arc
+U+A329 | ꌩ | letter | none | normal | no | 2 | a deep cup above a short upright
+U+A32A | ꌪ | letter | none | normal | no | 2 | a stem with a zigzag top, joined by bars to two short uprights on its left, and a tick on the right
+U+A32B | ꌫ | letter | none | tall | no | 3 | a stem with a zigzag top and a small cross under it on the right, under an arc
+U+A32C | ꌬ | letter | none | normal | no | 2 | a stem with a zigzag top and a small cross under it on the right
+U+A32D | ꌭ | letter | none | normal | no | 2 | a stem with a zigzag top, two bars to the left and a small cross on the right
+U+A32E | ꌮ | letter | none | tall | no | 5 | a wide zigzag with a stem under it that hooks to the right, two ticks on the left and one on the right, under an arc
+U+A32F | ꌯ | letter | none | normal | no | 4 | a wide zigzag with a stem under it that hooks to the right, two ticks on the left and one on the right
+U+A330 | ꌰ | letter | none | normal | no | 3 | a wide zigzag with a stem under it that stands on a bar, and a tick on each side
+U+A331 | ꌱ | letter | none | normal | no | 3 | two W shapes joined by a middle stem, with a tick on each side of it
+U+A332 | ꌲ | letter | top middle, bottom middle | tall | no | 4 | two wide rings joined by a short stem, with a tick on each side of it, under an arc
+U+A333 | ꌳ | letter | top middle, bottom middle | normal | no | 3 | two wide rings joined by a short stem, with a tick on each side of it
+U+A334 | ꌴ | letter | top middle, bottom middle | normal | no | 1 | two wide rings joined by a short stem with a bar across
+U+A335 | ꌵ | letter | middle left/middle | normal | no | 1 | a stem with a zigzag top, joined by two bars to an upright on its left
+U+A336 | ꌶ | letter | middle/top middle, bottom/middle left/middle, bottom/middle middle/right | tall | no | 2 | a tall ring with a T shape inside, under an arc
+U+A337 | ꌷ | letter | middle/top middle, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a tall ring with a T shape inside
+U+A338 | ꌸ | letter | bottom/middle left/middle | normal | no | 2 | two stems joined at the top by a slanted line, a flag at the right and a small tall ring between them
+U+A339 | ꌹ | letter | none | tall | no | 2 | a stem with a flag at the top and foot, and a curved leg on its right, under an arc
+U+A33A | ꌺ | letter | none | normal | no | 1 | a stem with a flag at the top and foot, and a curved leg on its right
+U+A33B | ꌻ | letter | middle middle | normal | no | 2 | a tall ring holding a small stem with a flag at the top and foot and a curved leg
+U+A33C | ꌼ | letter | none | normal | no | 2 | a stem with a long bar across, a short bar to the right, a zigzag foot to the left and a tick
+U+A33D | ꌽ | letter | none | tall | no | 3 | a zigzag stem with a flag at the top, a bent branch at the upper left and a small cross under it, under an arc
+U+A33E | ꌾ | letter | none | normal | no | 2 | a zigzag stem with a flag at the top, a bent branch at the upper left and a small cross under it
+U+A33F | ꌿ | letter | none | normal | no | 2 | a stem through two shallow cups, standing on an arch with a tick inside, and a bent branch on the left
+U+A340 | ꍀ | letter | none | normal | no | 5 | two tall uprights with three ticks between them, and two bows on the right
+U+A341 | ꍁ | letter | middle/top left/middle | tall | no | 2 | a stem with a flag at the top and a zigzag foot, a bowl on its left and three bars on its right, under an arc
+U+A342 | ꍂ | letter | middle/top left/middle | normal | no | 1 | a stem with a flag at the top and a zigzag foot, a bowl on its left and three bars on its right
+U+A343 | ꍃ | letter | none | normal | no | 5 | a tall bent line open to the left with a small cross inside, and three upright ticks on the right
+U+A344 | ꍄ | letter | none | tall | no | 5 | two arches on a shared stem that stands on a bar, with three short uprights below, under an arc
+U+A345 | ꍅ | letter | none | normal | no | 4 | two arches on a shared stem that stands on a bar, with three short uprights below
+U+A346 | ꍆ | letter | middle left/middle | normal | no | 4 | a tall ring with a tick inside and two small open bowls on its right, each holding a tick
+U+A347 | ꍇ | letter | none | tall | no | 8 | a wide zigzag with three ticks above and three ticks below, under an arc
+U+A348 | ꍈ | letter | none | normal | no | 7 | a wide zigzag with three ticks above and three ticks below
+U+A349 | ꍉ | letter | none | normal | no | 2 | a stem bent to the right at both ends, with a bowl on its left that holds a tick
+U+A34A | ꍊ | letter | none | tall | no | 3 | a stem with a flag at the top and a bar low down, with a small hook on its left, under an arc
+U+A34B | ꍋ | letter | none | normal | no | 2 | a stem with a flag at the top and a bar low down, with a small hook on its left
+U+A34C | ꍌ | letter | top middle | normal | no | 2 | like a lower-case g with a flat right side and a tick at the left
+U+A34D | ꍍ | letter | none | normal | no | 2 | a stem with a flag at the top and a wide arch at the foot, with a small hook on the left
+U+A34E | ꍎ | letter | middle/top left/middle | tall | no | 3 | two stems joined by a slanted top and a low bar, with a tick inside and a flag at the right, under an arc
+U+A34F | ꍏ | letter | middle/top left/middle | normal | no | 2 | two stems joined by a slanted top and a low bar, with a tick inside and a flag at the right
+U+A350 | ꍐ | letter | none | normal | no | 3 | a tall X crossed by a zigzag, with a tick at the top and at the foot
+U+A351 | ꍑ | letter | none | normal | no | 3 | a stem bent to the right at the top, standing in a cup, with a tick on each side
+U+A352 | ꍒ | letter | none | tall | no | 4 | a stem standing in a cup with a short upright on each side, under an arc
+U+A353 | ꍓ | letter | none | normal | no | 3 | a stem standing in a cup with a short upright on each side
+U+A354 | ꍔ | letter | none | normal | no | 5 | a tall U with a stem down the middle and two ticks on each side of it
+U+A355 | ꍕ | letter | middle/top middle/right | normal | no | 1 | a tall ring with a tail at its foot, joined to a stem on its left with small flags
+U+A356 | ꍖ | letter | top right, middle/top left/middle, bottom/middle left/middle | tall | no | 2 | like a backwards B with a small ring at its upper right, under an arc
+U+A357 | ꍗ | letter | top right, middle/top left/middle, bottom/middle left/middle | normal | no | 1 | like a backwards B with a small ring at its upper right
+U+A358 | ꍘ | letter | top middle, bottom left, bottom right | normal | no | 3 | three rings, one above and two below
+U+A359 | ꍙ | letter | middle/top right | tall | no | 2 | a stem with three slanted strokes on its left and a small ring at its upper right, under an arc
+U+A35A | ꍚ | letter | middle/top right | normal | no | 1 | a stem with three slanted strokes on its left and a small ring at its upper right
+U+A35B | ꍛ | letter | none | normal | no | 3 | like a wide S with two bars below
+U+A35C | ꍜ | letter | none | tall | no | 3 | a stem crossed by a cup near the top and an arch near the foot, with a tick on the right, under an arc
+U+A35D | ꍝ | letter | none | normal | no | 2 | a stem crossed by a cup near the top and an arch near the foot, with a tick on the right
+U+A35E | ꍞ | letter | none | normal | no | 3 | three flat zigzags stacked one above the other
+U+A35F | ꍟ | letter | none | tall | no | 3 | like Latin E with round corners and a separate upright on its left, under an arc
+U+A360 | ꍠ | letter | none | normal | no | 2 | like Latin E with round corners and a separate upright on its left
+U+A361 | ꍡ | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | a stem with a flag at the top, crossed by an X that is closed by a bar on top
+U+A362 | ꍢ | letter | middle/top left/middle, middle/top middle/right | tall | no | 2 | a stem with a flag at the top, a wide ring around it and an arch at the foot, under an arc
+U+A363 | ꍣ | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | a stem with a flag at the top, a wide ring around it and an arch at the foot
+U+A364 | ꍤ | letter | middle/top middle | normal | no | 1 | a round ring on a stem with an arch at the foot and a tick through the top of the ring
+U+A365 | ꍥ | letter | middle left/middle | normal | no | 2 | two stems joined by a slanted top and a low bar, with a tick inside and a curve at the upper right
+U+A366 | ꍦ | letter | none | tall | no | 3 | two stems side by side, each with a flag at the top, a flag at the foot and a slanted stroke in the middle, under an arc
+U+A367 | ꍧ | letter | none | normal | no | 2 | two stems side by side, each with a flag at the top, a flag at the foot and a slanted stroke in the middle
+U+A368 | ꍨ | letter | middle middle/right | normal | no | 3 | an X closed by an upright on the right, with ticks above and below and a short bar to the right
+U+A369 | ꍩ | letter | none | normal | no | 3 | two stems with flags joined by a bar, with a tick above it and a tick below
+U+A36A | ꍪ | letter | none | tall | no | 2 | two zigzags one above the other, joined by a stem through the middle, under an arc
+U+A36B | ꍫ | letter | none | normal | no | 1 | two zigzags one above the other, joined by a stem through the middle
+U+A36C | ꍬ | letter | none | normal | no | 1 | two stems with small flags at both ends, joined by a bar
+U+A36D | ꍭ | letter | top left/middle, top middle/right | normal | no | 3 | a stem crossed by an X that is closed by a bar on top, with a tick on each side
+U+A36E | ꍮ | letter | top middle | tall | no | 3 | an X closed by a bar on top, with a bar through the middle and a short stem below, under an arc
+U+A36F | ꍯ | letter | top middle | normal | no | 2 | an X closed by a bar on top, with a bar through the middle and a short stem below
+U+A370 | ꍰ | letter | top middle | normal | no | 2 | an X closed by a bar on top, crossed by a zigzag, with a short stem below
+U+A371 | ꍱ | letter | middle left/middle, middle middle/right, middle right | tall | no | 3 | a tall ring with a tick inside, joined on the right to two uprights by two bars, under an arc
+U+A372 | ꍲ | letter | middle left/middle, middle middle/right, middle right | normal | no | 2 | a tall ring with a tick inside, joined on the right to two uprights by two bars
+U+A373 | ꍳ | letter | middle left/middle | normal | no | 4 | a tall ring with a tick inside and two bars on the right, one with an upright above and one below
+U+A374 | ꍴ | letter | none | tall | no | 3 | two stems, the left with flags and a bar, the right bent outwards at both ends, under an arc
+U+A375 | ꍵ | letter | none | normal | no | 2 | two stems, the left with flags and a bar, the right bent outwards at both ends
+U+A376 | ꍶ | letter | none | normal | no | 2 | a stem with a bend at the top, a slanted foot and a bar, and a small bowl on the left holding a tick
+U+A377 | ꍷ | letter | bottom/middle middle | tall | no | 2 | a wide zigzag standing on a ring by a short stem, under an arc
+U+A378 | ꍸ | letter | bottom/middle middle | normal | no | 1 | a wide zigzag standing on a ring by a short stem
+U+A379 | ꍹ | letter | none | normal | no | 6 | a cross with a tick in each corner, beside a tall stem with a slanted foot
+U+A37A | ꍺ | letter | none | tall | no | 3 | a stem with a bend at the top and two bars low down, and a small bowl on the left holding a tick, under an arc
+U+A37B | ꍻ | letter | none | normal | no | 2 | a stem with a bend at the top and two bars low down, and a small bowl on the left holding a tick
+U+A37C | ꍼ | letter | none | tall | no | 3 | a small cross beside two tall stems, the first with a slanted foot and the second with a flag, under an arc
+U+A37D | ꍽ | letter | none | normal | no | 2 | a small cross beside two tall stems, the first with a slanted foot and the second with a flag
+U+A37E | ꍾ | letter | middle/top left | tall | no | 5 | a stem with a slanted foot, a ring on its left, and on its right a bar between two ticks, under an arc
+U+A37F | ꍿ | letter | middle/top left | normal | no | 4 | a stem with a slanted foot, a ring on its left, and on its right a bar between two ticks
+U+A380 | ꎀ | letter | none | normal | no | 4 | a stem with a slanted foot, an upright on its left, and on its right a bar between a cup and an arch
+U+A381 | ꎁ | letter | top middle, middle/top middle, bottom/middle middle | tall | no | 2 | a tall pointed dome with two bars across and a foot split into two bowls, under an arc
+U+A382 | ꎂ | letter | top middle, middle/top middle, bottom/middle middle | normal | no | 1 | a tall pointed dome with two bars across and a foot split into two bowls
+U+A383 | ꎃ | letter | none | normal | no | 4 | a large hook that curves over the top and back in at the foot, with three ticks inside
+U+A384 | ꎄ | letter | none | normal | no | 2 | a stem with a bend at the top and a wide bar, with a small cross at the lower left
+U+A385 | ꎅ | letter | none | tall | no | 2 | like a backwards E with round corners, under an arc
+U+A386 | ꎆ | letter | none | normal | no | 1 | like a backwards E with round corners
+U+A387 | ꎇ | letter | none | normal | no | 1 | a wide zigzag with a hooked stem below it, crossed by a bar
+U+A388 | ꎈ | letter | none | normal | no | 3 | two tall stems with small flags pointing inwards and a tick between them
+U+A389 | ꎉ | letter | top left, top right, bottom middle | tall | no | 2 | two rings above, joined by slanted lines to one ring below, under an arc
+U+A38A | ꎊ | letter | top left, top right, bottom middle | normal | no | 1 | two rings above, joined by slanted lines to one ring below
+U+A38B | ꎋ | letter | middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | two pairs of crossing curves side by side, with a bar through both
+U+A38C | ꎌ | letter | none | tall | no | 4 | a large curve open to the left around a small curve open to the right, with a tick inside, under an arc
+U+A38D | ꎍ | letter | none | normal | no | 3 | a large curve open to the left around a small curve open to the right, with a tick inside
+U+A38E | ꎎ | letter | none | normal | no | 1 | a stem with a zigzag foot, joined by a bar to two short uprights
+U+A38F | ꎏ | letter | none | tall | no | 3 | a stem with a zigzag foot and a separate upright on the right, under an arc
+U+A390 | ꎐ | letter | none | normal | no | 2 | a stem with a zigzag foot and a separate upright on the right
+U+A391 | ꎑ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 2 | like a backwards B with a flag at the top and a tick on the right
+U+A392 | ꎒ | letter | none | tall | no | 3 | a stem with a bend at the top and a wide arch at the foot, with a small cross at the upper left, under an arc
+U+A393 | ꎓ | letter | none | normal | no | 2 | a stem with a bend at the top and a wide arch at the foot, with a small cross at the upper left
+U+A394 | ꎔ | letter | middle/top middle, bottom/middle middle | normal | no | 3 | a tall ring with a bar across the middle and a tick above and below it
+U+A395 | ꎕ | letter | middle/top middle, bottom/middle middle | tall | no | 6 | a narrow ring crossed by a wide bar, with a tick in each corner, under an arc
+U+A396 | ꎖ | letter | middle/top middle, bottom/middle middle | normal | no | 5 | a narrow ring crossed by a wide bar, with a tick in each corner
+U+A397 | ꎗ | letter | none | normal | no | 2 | two tall stems, the left with a small stroke low on its left, the right with one high on its right
+U+A398 | ꎘ | letter | none | tall | no | 3 | a large hook that curves over the top and back in at the foot, with a cross inside, under an arc
+U+A399 | ꎙ | letter | none | normal | no | 2 | a large hook that curves over the top and back in at the foot, with a cross inside
+U+A39A | ꎚ | letter | middle/top middle | normal | no | 1 | a large hook that curves back in at the foot, with a small cup hanging over its top
+U+A39B | ꎛ | letter | none | normal | no | 3 | a stem with a bend at the top and a wide bar, with a tick under each end of the bar
+U+A39C | ꎜ | letter | none | tall | no | 2 | two stems joined by a bar, the left bent at the foot and the right bent at the top, under an arc
+U+A39D | ꎝ | letter | none | normal | no | 1 | two stems joined by a bar, the left bent at the foot and the right bent at the top
+U+A39E | ꎞ | letter | bottom/middle left/middle | normal | no | 1 | a stem with a flag, a round bowl on its lower left and an open curve with a bar on its right
+U+A39F | ꎟ | letter | middle left/middle | normal | no | 1 | a tall ring with two small zigzags across its right side
+U+A3A0 | ꎠ | letter | middle/top left, bottom/middle left | tall | no | 2 | a stem with a flag at the top and two small rings joined to its left side, under an arc
+U+A3A1 | ꎡ | letter | middle/top left, bottom/middle left | normal | no | 1 | a stem with a flag at the top and two small rings joined to its left side
+U+A3A2 | ꎢ | letter | none | normal | no | 3 | a wide cup on a stem with a zigzag foot, with a small cross on each side
+U+A3A3 | ꎣ | letter | middle/top middle | tall | no | 2 | a wide ring on a stem that hooks to the left at the foot, under an arc
+U+A3A4 | ꎤ | letter | middle/top middle | normal | no | 1 | a wide ring on a stem that hooks to the left at the foot
+U+A3A5 | ꎥ | letter | middle/top right | normal | no | 1 | a stem with a zigzag foot, crossed by an X that is closed by an upright on the right
+U+A3A6 | ꎦ | letter | none | tall | no | 2 | like Latin H with a short slanted stroke across the lower left stem, under an arc
+U+A3A7 | ꎧ | letter | none | normal | no | 1 | like Latin H with a short slanted stroke across the lower left stem
+U+A3A8 | ꎨ | letter | none | normal | no | 1 | a stem on a wide base bar, joined on the left to a short upright
+U+A3A9 | ꎩ | letter | bottom/middle middle/right | tall | no | 3 | a stem with a flag at both ends and a curve on its right that covers a small ring, under an arc
+U+A3AA | ꎪ | letter | bottom/middle middle/right | normal | no | 2 | a stem with a flag at both ends and a curve on its right that covers a small ring
+U+A3AB | ꎫ | letter | middle middle/right | normal | no | 1 | a tall X closed by an upright on the right
+U+A3AC | ꎬ | letter | none | tall | no | 2 | two short uprights joined by a bar to a tall stem with a flag, under an arc
+U+A3AD | ꎭ | letter | none | normal | no | 1 | two short uprights joined by a bar to a tall stem with a flag
+U+A3AE | ꎮ | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | three uprights joined by two bars, with a flag at the lower left and one at the upper right
+U+A3AF | ꎯ | letter | none | tall | no | 2 | a stem with two bars at the top and an X across its lower half, under an arc
+U+A3B0 | ꎰ | letter | none | normal | no | 1 | a stem with two bars at the top and an X across its lower half
+U+A3B1 | ꎱ | letter | none | normal | no | 1 | a wide zigzag with a stem below it that is crossed by an X
+U+A3B2 | ꎲ | letter | none | normal | no | 2 | a square bracket open to the right with an upright inside, and two small curves joined to its left
+U+A3B3 | ꎳ | letter | bottom/middle middle | tall | no | 4 | a small cup with a tick, on top of two joined cups, on top of a deeper cup with a tick, under an arc
+U+A3B4 | ꎴ | letter | bottom/middle middle | normal | no | 3 | a small cup with a tick, on top of two joined cups, on top of a deeper cup with a tick
+U+A3B5 | ꎵ | letter | top left/middle, middle right, bottom left/middle | normal | no | 1 | two loops at the left whose strands cross and meet an upright at the right
+U+A3B6 | ꎶ | letter | none | normal | no | 4 | a stem on an arch with a tick on each side and one below, and a bent stroke at the left
+U+A3B7 | ꎷ | letter | none | tall | no | 3 | a stem with a flag, crossed low down by a zigzag, with a short sideways T at the upper left and a tick at the right, under an arc
+U+A3B8 | ꎸ | letter | none | normal | no | 2 | a stem with a flag, crossed low down by a zigzag, with a short sideways T at the upper left and a tick at the right
+U+A3B9 | ꎹ | letter | none | normal | no | 3 | a stem with a flag, crossed low down by a zigzag, with a small bowl holding a tick at the upper left and a tick at the right
+U+A3BA | ꎺ | letter | none | normal | no | 1 | a stem with three cups across it, one above the other
+U+A3BB | ꎻ | letter | none | tall | no | 2 | a stem with a slanted foot, joined to a shorter upright and a hook rising at the right, under an arc
+U+A3BC | ꎼ | letter | none | normal | no | 1 | a stem with a slanted foot, joined to a shorter upright and a hook rising at the right
+U+A3BD | ꎽ | letter | top middle, bottom/middle left/middle | normal | no | 1 | a wide ring on top of a loop whose tail curls down to the right
+U+A3BE | ꎾ | letter | middle/top left/middle, bottom/middle left/middle | tall | no | 2 | two loops at the left, joined by a long curve at the right, with loose ends up and down, under an arc
+U+A3BF | ꎿ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | two loops at the left, joined by a long curve at the right, with loose ends up and down
+U+A3C0 | ꏀ | letter | none | normal | no | 1 | two tall uprights crossed by a wide zigzag
+U+A3C1 | ꏁ | letter | none | tall | no | 2 | like a wide rounded E made of two bowls open to the right, under an arc
+U+A3C2 | ꏂ | letter | none | normal | no | 1 | like a wide rounded E made of two bowls open to the right
+U+A3C3 | ꏃ | letter | none | normal | no | 1 | a stem with a wide cup across its upper part and a zigzag foot
+U+A3C4 | ꏄ | letter | none | tall | no | 5 | a wide curve open to the right with a bar in its middle, and three ticks at its left, under an arc
+U+A3C5 | ꏅ | letter | none | normal | no | 4 | a wide curve open to the right with a bar in its middle, and three ticks at its left
+U+A3C6 | ꏆ | letter | none | normal | no | 1 | a stem with a flag at the top, under it a tall arch with a short bar inside
+U+A3C7 | ꏇ | letter | middle left/middle | tall | no | 2 | a tall ring joined by a bar to a star at its right, under an arc
+U+A3C8 | ꏈ | letter | middle left/middle | normal | no | 1 | a tall ring joined by a bar to a star at its right
+U+A3C9 | ꏉ | letter | middle left/middle, middle middle | normal | no | 1 | a tall ring crossed on its right side by a curve open to the right
+U+A3CA | ꏊ | letter | middle middle | tall | no | 4 | two tall stems with small flags pointing inwards and a ring between them, under an arc
+U+A3CB | ꏋ | letter | middle middle | normal | no | 3 | two tall stems with small flags pointing inwards and a ring between them
+U+A3CC | ꏌ | letter | none | normal | no | 1 | a tall stem joined by a bar to a star at its right
+U+A3CD | ꏍ | letter | middle middle | normal | no | 1 | two slanted lines crossing two lines that slant the other way, like a tilted hash sign
+U+A3CE | ꏎ | letter | middle left/middle, middle middle, middle right | tall | no | 2 | a tall ring overlapped at the right by a smaller ring, under an arc
+U+A3CF | ꏏ | letter | middle left/middle, middle middle, middle right | normal | no | 1 | a tall ring overlapped at the right by a smaller ring
+U+A3D0 | ꏐ | letter | middle left, middle right | normal | no | 3 | a tall X with a small ring on each side
+U+A3D1 | ꏑ | letter | top middle, bottom/middle right | tall | no | 2 | a wide ring on a stem that is crossed by an X closed by an upright on the right, under an arc
+U+A3D2 | ꏒ | letter | top middle, bottom/middle right | normal | no | 1 | a wide ring on a stem that is crossed by an X closed by an upright on the right
+U+A3D3 | ꏓ | letter | middle middle/right, middle middle/right | normal | no | 1 | a tall ring with an X closed on the right that enters it from the left
+U+A3D4 | ꏔ | letter | none | normal | no | 3 | a stem crossed by an X at the top and two bars at the foot, with a tick on each side between them
+U+A3D5 | ꏕ | letter | none | tall | no | 4 | a stem with a bar on top, crossed by a zigzag, with a tick on each side below, under an arc
+U+A3D6 | ꏖ | letter | none | normal | no | 3 | a stem with a bar on top, crossed by a zigzag, with a tick on each side below
+U+A3D7 | ꏗ | letter | middle right | normal | no | 1 | a square bracket open to the left, crossed by an X that is closed by an upright on the right
+U+A3D8 | ꏘ | letter | none | tall | no | 4 | a stem crossed by an X near the top, with a tick on each side below, under an arc
+U+A3D9 | ꏙ | letter | none | normal | no | 3 | a stem crossed by an X near the top, with a tick on each side below
+U+A3DA | ꏚ | letter | none | normal | no | 1 | a stem with a zigzag in the middle, a cup across its top and an arch across its foot
+U+A3DB | ꏛ | letter | bottom/middle middle/right | tall | no | 3 | a tall stem with a zigzag top that covers a small hash sign, under an arc
+U+A3DC | ꏜ | letter | bottom/middle middle/right | normal | no | 2 | a tall stem with a zigzag top that covers a small hash sign
+U+A3DD | ꏝ | letter | middle left/middle, bottom/middle middle | normal | no | 1 | a tall narrow V with a round foot and a flag at the right, with a star on its left arm
+U+A3DE | ꏞ | letter | none | tall | no | 3 | three joined bowls open to the right, one above the other, with a curve at their left, under an arc
+U+A3DF | ꏟ | letter | none | normal | no | 2 | three joined bowls open to the right, one above the other, with a curve at their left
+U+A3E0 | ꏠ | letter | none | normal | no | 2 | a stem crossed by a wide zigzag, with a separate cup below
+U+A3E1 | ꏡ | letter | none | tall | no | 4 | a wide zigzag with a tick above and a tick below, under an arc
+U+A3E2 | ꏢ | letter | none | normal | no | 3 | a wide zigzag with a tick above and a tick below
+U+A3E3 | ꏣ | letter | none | normal | no | 3 | a large zigzag between a bar on top and a bar at the foot, with a tick in each bend
+U+A3E4 | ꏤ | letter | none | normal | no | 1 | two tall stems joined at the top, each with three short slanted strokes on its left
+U+A3E5 | ꏥ | letter | none | tall | no | 4 | two stems joined by a bar, the left bent at the foot and the right bent at the top, with two ticks between, under an arc
+U+A3E6 | ꏦ | letter | none | normal | no | 3 | two stems joined by a bar, the left bent at the foot and the right bent at the top, with two ticks between
+U+A3E7 | ꏧ | letter | middle/top middle, middle middle, bottom/middle middle | normal | no | 1 | two facing curves that cross at the top and the foot, with two bars through the middle
+U+A3E8 | ꏨ | letter | top middle, middle middle, bottom middle | normal | no | 2 | a tall ring crossed by a cup at the top and an arch at the foot, with a tick in the middle
+U+A3E9 | ꏩ | letter | none | tall | no | 3 | a small cup on top of two joined cups, with a separate short stem below, under an arc
+U+A3EA | ꏪ | letter | none | normal | no | 2 | a small cup on top of two joined cups, with a separate short stem below
+U+A3EB | ꏫ | letter | middle left/middle | normal | no | 2 | a tall ring with a small flagged stem inside and a curve open to the right on its right side
+U+A3EC | ꏬ | letter | none | normal | no | 2 | like a round W with a separate cross below
+U+A3ED | ꏭ | letter | none | tall | no | 3 | like a round W with a separate hook below, under an arc
+U+A3EE | ꏮ | letter | none | normal | no | 2 | like a round W with a separate hook below
+U+A3EF | ꏯ | letter | none | normal | no | 2 | a small cup on top of two joined cups, with a separate hook below
+U+A3F0 | ꏰ | letter | middle middle | normal | no | 2 | a tall ring with a small flagged stem and a bar inside
+U+A3F1 | ꏱ | letter | middle middle/right | tall | no | 3 | a wide curve open to the right with a ring inside its opening, under an arc
+U+A3F2 | ꏲ | letter | middle middle/right | normal | no | 2 | a wide curve open to the right with a ring inside its opening
+U+A3F3 | ꏳ | letter | middle middle | normal | no | 2 | like Latin C with an upright at its top end and a ring inside
+U+A3F4 | ꏴ | letter | none | tall | no | 3 | a tall U with a flagged stem inside, under an arc
+U+A3F5 | ꏵ | letter | none | normal | no | 2 | a tall U with a flagged stem inside
+U+A3F6 | ꏶ | letter | none | normal | no | 2 | a stem with a flag and a bar across it, and a curve open to the right at its left
+U+A3F7 | ꏷ | letter | none | tall | no | 3 | a square bracket open to the right with a separate upright at its left, under an arc
+U+A3F8 | ꏸ | letter | none | normal | no | 2 | a square bracket open to the right with a separate upright at its left
+U+A3F9 | ꏹ | letter | none | normal | no | 2 | a square bracket open to the right with a cross inside
+U+A3FA | ꏺ | letter | none | tall | no | 3 | a stem with a bend at the top and a short bar on its left, inside a curve open to the right, under an arc
+U+A3FB | ꏻ | letter | none | normal | no | 2 | a stem with a bend at the top and a short bar on its left, inside a curve open to the right
+U+A3FC | ꏼ | letter | bottom/middle middle | normal | no | 2 | a stem with a flag and a large bowl holding a tick, with two small curves at the far left
+U+A3FD | ꏽ | letter | none | tall | no | 4 | a tall X with an upright on each side, under an arc
+U+A3FE | ꏾ | letter | none | normal | no | 3 | a tall X with an upright on each side
+U+A3FF | ꏿ | letter | middle middle | normal | no | 2 | a tall ring with a tick inside
+U+A400 | ꐀ | letter | top left/middle, bottom left/middle | normal | no | 1 | an hourglass closed at top and foot, joined by a bar to an X at its right
+U+A401 | ꐁ | letter | none | tall | no | 2 | a tall stem with a slanted foot, joined by a bar to a star at its right, under an arc
+U+A402 | ꐂ | letter | none | normal | no | 1 | a tall stem with a slanted foot, joined by a bar to a star at its right
+U+A403 | ꐃ | letter | none | normal | no | 1 | a tall X joined by a bar to a smaller star at its right
+U+A404 | ꐄ | letter | top middle | normal | no | 1 | like a lower-case g with a flat right side and two bars in its lower part
+U+A405 | ꐅ | letter | none | tall | no | 3 | two tall stems with short bars pointing inwards, one from the left and two from the right, under an arc
+U+A406 | ꐆ | letter | none | normal | no | 2 | two tall stems with short bars pointing inwards, one from the left and two from the right
+U+A407 | ꐇ | letter | none | normal | no | 1 | a tall U with short bars pointing inwards, one from the left and two from the right
+U+A408 | ꐈ | letter | none | normal | no | 4 | a tall upright with two ticks on its left and a longer one on its right
+U+A409 | ꐉ | letter | middle left/middle, middle/top right | tall | no | 2 | a tall ring joined by a bar to a smaller ring, with two short slanted strokes inside the tall one, under an arc
+U+A40A | ꐊ | letter | middle left/middle, middle/top right | normal | no | 1 | a tall ring joined by a bar to a smaller ring, with two short slanted strokes inside the tall one
+U+A40B | ꐋ | letter | middle middle | normal | no | 1 | a tall ring with three short strokes pointing inwards from its edge
+U+A40C | ꐌ | letter | middle left/middle | normal | no | 1 | a tall ring with three short bars on its right side
+U+A40D | ꐍ | letter | middle middle | tall | no | 2 | a tall ring with a short upright rising inside from its foot, under an arc
+U+A40E | ꐎ | letter | middle middle | normal | no | 1 | a tall ring with a short upright rising inside from its foot
+U+A40F | ꐏ | letter | none | normal | no | 3 | a tall stem with a slanted foot, an upright beside it and two small joined curves at the left
+U+A410 | ꐐ | letter | middle/top middle | tall | no | 2 | a tall ring with two short uprights rising inside from its foot, under an arc
+U+A411 | ꐑ | letter | middle/top middle | normal | no | 1 | a tall ring with two short uprights rising inside from its foot
+U+A412 | ꐒ | letter | middle right | normal | no | 1 | a tall stem crossed by an X that is closed by an upright on the right
+U+A413 | ꐓ | letter | none | tall | no | 2 | a wide cup on a stem with a zigzag foot, under an arc
+U+A414 | ꐔ | letter | none | normal | no | 1 | a wide cup on a stem with a zigzag foot
+U+A415 | ꐕ | letter | top middle | normal | no | 2 | a wide cup holding a ring, on a stem with a zigzag foot
+U+A416 | ꐖ | letter | top left, top right | tall | no | 2 | a bow tie on a stem that is crossed by an X, under an arc
+U+A417 | ꐗ | letter | top left, top right | normal | no | 1 | a bow tie on a stem that is crossed by an X
+U+A418 | ꐘ | letter | none | normal | no | 3 | a cup above and an arch below joined by a short stem, with a tick on each side
+U+A419 | ꐙ | letter | middle/top middle | tall | no | 2 | two uprights crossed by two level bars, like a hash sign, under an arc
+U+A41A | ꐚ | letter | middle/top middle | normal | no | 1 | two uprights crossed by two level bars, like a hash sign
+U+A41B | ꐛ | letter | bottom/middle left/middle | normal | no | 1 | a stem with a flag, a round bowl low on the left and a small barred bow above it
+U+A41C | ꐜ | letter | none | normal | no | 3 | a cup on a stem that hooks left at the foot, with a tick on each side
+U+A41D | ꐝ | letter | none | tall | no | 2 | a narrow cup with rims curling outward, on a barred stem that hooks left at the foot, under an arc
+U+A41E | ꐞ | letter | none | normal | no | 1 | a narrow cup with rims curling outward, on a barred stem that hooks left at the foot
+U+A41F | ꐟ | letter | none | normal | no | 4 | a cup on a straight stem, with one tick inside the cup and one on each side of the stem
+U+A420 | ꐠ | letter | none | tall | no | 7 | two bows back to back above an arch, each of the three holding a tick, under an arc
+U+A421 | ꐡ | letter | none | normal | no | 6 | two bows back to back above an arch, each of the three holding a tick
+U+A422 | ꐢ | letter | middle left | normal | no | 3 | a cup above an arch, with a small ring to the left between them
+U+A423 | ꐣ | letter | none | normal | no | 1 | two uprights joined by a slanting roof with a raised right end, and two small arches across the left upright
+U+A424 | ꐤ | letter | none | tall | no | 2 | two uprights joined by a slanting roof with a flag to the right, and two short bars across the left upright, under an arc
+U+A425 | ꐥ | letter | none | normal | no | 1 | two uprights joined by a slanting roof with a flag to the right, and two short bars across the left upright
+U+A426 | ꐦ | letter | none | normal | no | 3 | two bows back to back above an arch
+U+A427 | ꐧ | letter | top middle | normal | no | 1 | a wide ring joined by a short stem to an open round bowl facing right
+U+A428 | ꐨ | letter | top left/middle, middle/top left/middle | tall | no | 2 | a rounded E with a small upright at its top right, crossed by a tall stem that stands in an arch, under an arc
+U+A429 | ꐩ | letter | top left/middle, middle/top left/middle | normal | no | 1 | a rounded E with a small upright at its top right, crossed by a tall stem that stands in an arch
+U+A42A | ꐪ | letter | middle middle | normal | no | 3 | a figure eight open at the waist, with a tick in each half
+U+A42B | ꐫ | letter | middle/top left/middle | tall | no | 2 | a squared C facing right crossed by a tall stem, with an arch over the foot, under an arc
+U+A42C | ꐬ | letter | middle/top left/middle | normal | no | 1 | a squared C facing right crossed by a tall stem, with an arch over the foot
+U+A42D | ꐭ | letter | none | normal | no | 3 | two wide zigzags one above the other joined by a stem, with a tick on each side of it
+U+A42E | ꐮ | letter | none | tall | no | 2 | a cup with flat rims on a barred stem that hooks left at the foot, under an arc
+U+A42F | ꐯ | letter | none | normal | no | 1 | a cup with flat rims on a barred stem that hooks left at the foot
+U+A430 | ꐰ | letter | none | normal | no | 1 | a flagged upright with two bars to the left, each crossed by a pair of short uprights
+U+A431 | ꐱ | letter | middle/top left/middle | normal | no | 1 | a squared C facing right, crossed by a tall stem that hooks left at the foot
+U+A432 | ꐲ | letter | none | tall | no | 2 | a cup with a tall stem through it that hooks left at the foot, under an arc
+U+A433 | ꐳ | letter | none | normal | no | 1 | a cup with a tall stem through it that hooks left at the foot
+U+A434 | ꐴ | letter | bottom/middle left/middle, middle/top right | normal | no | 1 | a narrow U with a bar across its upper part and a small bow on the right
+U+A435 | ꐵ | letter | none | normal | no | 5 | a double cup above three short uprights and a level bar
+U+A436 | ꐶ | letter | middle/top middle, bottom/middle middle | tall | no | 4 | a tall narrow ring crossed by a wide zigzag, with a tick above and below the crossing, under an arc
+U+A437 | ꐷ | letter | middle/top middle, bottom/middle middle | normal | no | 3 | a tall narrow ring crossed by a wide zigzag, with a tick above and below the crossing
+U+A438 | ꐸ | letter | top middle | normal | no | 4 | a ring on a barred stem, with a tick on each side of the stem and a wide shallow cup below
+U+A439 | ꐹ | letter | middle/top middle | tall | no | 3 | two uprights with a slanting roof, a flag and a bar between them, standing above a double cup, under an arc
+U+A43A | ꐺ | letter | middle/top middle | normal | no | 2 | two uprights with a slanting roof, a flag and a bar between them, standing above a double cup
+U+A43B | ꐻ | letter | middle left, middle middle | normal | no | 4 | two uprights with a cross between them, and three ticks stacked on the right
+U+A43C | ꐼ | letter | middle left, middle middle | tall | no | 2 | two uprights with a cross between them, and a shape like the figure three on the right, under an arc
+U+A43D | ꐽ | letter | middle left, middle middle | normal | no | 1 | two uprights with a cross between them, and a shape like the figure three on the right
+U+A43E | ꐾ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | two large bows that cross each other, with a wide zigzag through the middle
+U+A43F | ꐿ | letter | none | tall | no | 4 | a large round E with a tick above and below its middle bar, under an arc
+U+A440 | ꑀ | letter | none | normal | no | 3 | a large round E with a tick above and below its middle bar
+U+A441 | ꑁ | letter | none | normal | no | 2 | a large round E with a small bow closing in from the right
+U+A442 | ꑂ | letter | none | tall | no | 3 | a barred upright with a flag at the top and a zigzag foot, and a small arch on the left, under an arc
+U+A443 | ꑃ | letter | none | normal | no | 2 | a barred upright with a flag at the top and a zigzag foot, and a small arch on the left
+U+A444 | ꑄ | letter | top right | normal | no | 1 | a large S with a tall ring at its top right and a short upright at its lower left
+U+A445 | ꑅ | letter | none | tall | no | 2 | a star of three strokes whose upright runs down into a zigzag foot, under an arc
+U+A446 | ꑆ | letter | none | normal | no | 1 | a star of three strokes whose upright runs down into a zigzag foot
+U+A447 | ꑇ | letter | none | normal | no | 3 | a stem with a flag to the right at the top and to the left at the foot, under two ticks
+U+A448 | ꑈ | letter | none | tall | no | 3 | a tall flagged stem with a zigzag foot, and a short upright with two slanting ticks on its left, under an arc
+U+A449 | ꑉ | letter | none | normal | no | 2 | a tall flagged stem with a zigzag foot, and a short upright with two slanting ticks on its left
+U+A44A | ꑊ | letter | none | normal | no | 1 | a cup and an arch back to back, crossed by a stem with a zigzag foot
+U+A44B | ꑋ | letter | none | tall | no | 2 | a flagged upright crossed by three level bars, under an arc
+U+A44C | ꑌ | letter | none | normal | no | 1 | a flagged upright crossed by three level bars
+U+A44D | ꑍ | letter | none | normal | no | 2 | an upright with a long slanting arm at the top right and a separate short upright below it
+U+A44E | ꑎ | letter | none | normal | no | 3 | two bows back to back joined by a bar, with a small cup above the bar and a small arch below
+U+A44F | ꑏ | letter | none | tall | no | 4 | an upright joined by a bar to a bow on the right, with a tick above the bar and a small arch below, under an arc
+U+A450 | ꑐ | letter | none | normal | no | 3 | an upright joined by a bar to a bow on the right, with a tick above the bar and a small arch below
+U+A451 | ꑑ | letter | none | normal | no | 3 | two bows back to back joined by a bar, with a tick above and below the bar
+U+A452 | ꑒ | letter | middle/top middle | tall | no | 4 | a wide ring with a tick inside, above a wide letter Z, under an arc
+U+A453 | ꑓ | letter | middle/top middle | normal | no | 3 | a wide ring with a tick inside, above a wide letter Z
+U+A454 | ꑔ | letter | none | normal | no | 2 | a small cup inside a larger one, on a stem with a bar that has short uprights at both ends
+U+A455 | ꑕ | letter | none | normal | no | 3 | a tall upright between two bows that turn their backs to it
+U+A456 | ꑖ | letter | none | tall | no | 2 | an upright with a flag at the top right and lower left, crossed by two wide zigzags, under an arc
+U+A457 | ꑗ | letter | none | normal | no | 1 | an upright with a flag at the top right and lower left, crossed by two wide zigzags
+U+A458 | ꑘ | letter | middle middle | normal | no | 1 | a tall egg whose bottom is folded up into two small bowls
+U+A459 | ꑙ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a tall ring with a bar across the middle and a short upright through the bar
+U+A45A | ꑚ | letter | none | tall | no | 3 | two tall uprights joined by a bar that runs on to the right, with a tick below its end, under an arc
+U+A45B | ꑛ | letter | none | normal | no | 2 | two tall uprights joined by a bar that runs on to the right, with a tick below its end
+U+A45C | ꑜ | letter | middle/top left/middle | normal | no | 2 | a squared C facing right crossed by a tall stem, with a tick at the lower right
+U+A45D | ꑝ | letter | none | normal | no | 2 | a double cup above a cross
+U+A45E | ꑞ | letter | none | tall | no | 3 | a tall cross with a zigzag upright to its right, under an arc
+U+A45F | ꑟ | letter | none | normal | no | 2 | a tall cross with a zigzag upright to its right
+U+A460 | ꑠ | letter | top left/middle, bottom/middle left/middle | normal | no | 3 | two small rings stacked beside a tall upright whose foot slants out to the left
+U+A461 | ꑡ | letter | middle middle | normal | no | 1 | a double cup with a round bowl hanging below it, and a stem from inside the bowl that hooks left at the foot
+U+A462 | ꑢ | letter | none | tall | no | 2 | a double cup with two stems below it, each hooking left at the foot, under an arc
+U+A463 | ꑣ | letter | none | normal | no | 1 | a double cup with two stems below it, each hooking left at the foot
+U+A464 | ꑤ | letter | none | normal | no | 2 | a tall cross with a zigzag upright to its right that has two short bars
+U+A465 | ꑥ | letter | middle middle, bottom middle | tall | no | 3 | a cup with a tick inside, resting on a ring with a bar across it, under an arc
+U+A466 | ꑦ | letter | middle middle, bottom middle | normal | no | 2 | a cup with a tick inside, resting on a ring with a bar across it
+U+A467 | ꑧ | letter | none | normal | no | 4 | a double cup above two small smiles, with one wide smile at the bottom
+U+A468 | ꑨ | letter | middle left, middle left/middle | tall | no | 2 | two uprights joined by a slanting roof with a flag to the right, and a ring around the left upright, under an arc
+U+A469 | ꑩ | letter | middle left, middle left/middle | normal | no | 1 | two uprights joined by a slanting roof with a flag to the right, and a ring around the left upright
+U+A46A | ꑪ | letter | bottom/middle middle | normal | no | 1 | two uprights joined by a slanting roof with a flag, and a ribbon loop crossing the left upright
+U+A46B | ꑫ | letter | none | normal | no | 1 | a cup on a stem that stands on a bar, crossed by a wide zigzag
+U+A46C | ꑬ | letter | none | tall | no | 2 | an upright crossed by a wide zigzag, under an arc
+U+A46D | ꑭ | letter | none | normal | no | 1 | an upright crossed by a wide zigzag
+U+A46E | ꑮ | letter | none | normal | no | 1 | a cup on a stem crossed by a wide zigzag
+U+A46F | ꑯ | letter | none | tall | no | 2 | a cup with a stem through it that stands on a wide zigzag, under an arc
+U+A470 | ꑰ | letter | none | normal | no | 1 | a cup with a stem through it that stands on a wide zigzag
+U+A471 | ꑱ | letter | bottom/middle middle, bottom/middle left/middle, bottom left/middle, bottom middle | normal | no | 1 | a round bowl divided by a cross, on the left of a stem with a zigzag top
+U+A472 | ꑲ | letter | none | tall | no | 2 | a small letter H whose right side runs into a tall round loop that comes back to a short foot, under an arc
+U+A473 | ꑳ | letter | none | normal | no | 1 | a small letter H whose right side runs into a tall round loop that comes back to a short foot
+U+A474 | ꑴ | letter | none | normal | no | 1 | an upright with flags at the top right and lower left and a slanted cross through its middle
+U+A475 | ꑵ | letter | bottom/middle middle, bottom/middle middle/right, bottom/middle left | normal | no | 1 | a stem with a zigzag top and a round bowl on its left, overlapped by two bows back to back
+U+A476 | ꑶ | letter | none | tall | no | 2 | an upright with a zigzag top, crossed by two level bars, under an arc
+U+A477 | ꑷ | letter | none | normal | no | 1 | an upright with a zigzag top, crossed by two level bars
+U+A478 | ꑸ | letter | middle/top left/middle, middle/top middle/right, middle left, middle middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a wheel with six spokes on an upright that has flags at the top right and lower left
+U+A479 | ꑹ | letter | none | normal | no | 3 | an upright with three slanting branches and a flag at the foot, beside a small cup over a small arch
+U+A47A | ꑺ | letter | middle/top left, middle/top left | tall | no | 3 | a stem with flags at the top right and lower left and a curved arm, beside a small barred ring, under an arc
+U+A47B | ꑻ | letter | middle/top left, middle/top left | normal | no | 2 | a stem with flags at the top right and lower left and a curved arm, beside a small barred ring
+U+A47C | ꑼ | letter | none | normal | no | 2 | a round letter E with an upright at its top right and a small plus sign above it
+U+A47D | ꑽ | letter | none | normal | no | 3 | a stem with flags at the top right and lower left, beside a small ring split into a top and a bottom half
+U+A47E | ꑾ | letter | none | tall | no | 2 | a tall round letter E with a short upright at its top right end, under an arc
+U+A47F | ꑿ | letter | none | normal | no | 1 | a tall round letter E with a short upright at its top right end
+U+A480 | ꒀ | letter | none | normal | no | 1 | a cup on a stem that curls right at the foot, with a slanting branch to the right
+U+A481 | ꒁ | letter | none | normal | no | 1 | a flagged upright with a zigzag foot, crossed by a wide zigzag and a level bar
+U+A482 | ꒂ | letter | none | tall | no | 3 | a cup holding a plus sign, on a short stem that stands in a double cup, under an arc
+U+A483 | ꒃ | letter | none | normal | no | 2 | a cup holding a plus sign, on a short stem that stands in a double cup
+U+A484 | ꒄ | letter | none | normal | no | 1 | a tall upright with a foot slanting left, joined by a bar to two shorter uprights
+U+A485 | ꒅ | letter | none | tall | no | 2 | an upright with flags at the top right and lower left, crossed by a wide zigzag and a level bar, under an arc
+U+A486 | ꒆ | letter | none | normal | no | 1 | an upright with flags at the top right and lower left, crossed by a wide zigzag and a level bar
+U+A487 | ꒇ | letter | none | normal | no | 3 | a cup and an arch with a level bar between them, each with a stem in its middle
+U+A488 | ꒈ | letter | middle middle | tall | no | 2 | a tall upright with a large round bowl on its left, under an arc
+U+A489 | ꒉ | letter | middle middle | normal | no | 1 | a tall upright with a large round bowl on its left
+U+A48A | ꒊ | letter | middle left/middle | normal | no | 1 | a rounded E of two bows with a third bow behind them on the left
+U+A48B | ꒋ | letter | none | tall | no | 6 | a large plus sign with a small bow in each corner, backs turned to the upright, under an arc
+U+A48C | ꒌ | letter | none | normal | no | 5 | a large plus sign with a small bow in each corner, backs turned to the upright
+U+A490 | ꒐ | letter | none | normal | no | 1 | a single tall upright stroke
+U+A491 | ꒑ | letter | none | normal | no | 1 | a tall upright with a foot that slants up to the left
+U+A492 | ꒒ | letter | none | normal | no | 1 | a tall upright with a foot that slants up to the right
+U+A493 | ꒓ | letter | none | normal | no | 1 | a tall upright with a short flag to the right at the top
+U+A494 | ꒔ | letter | none | normal | no | 1 | a tall upright with a flag to the right at the top and one to the left at the foot
+U+A495 | ꒕ | letter | none | normal | no | 1 | a tall upright whose top slants down to the right and turns up again
+U+A496 | ꒖ | letter | none | normal | no | 1 | a tall upright whose foot slants up to the left and turns down again
+U+A497 | ꒗ | letter | none | normal | no | 1 | an upright with a flag at the top right and a zigzag foot on the left
+U+A498 | ꒘ | letter | none | normal | no | 1 | an upright with a zigzag top on the right and a flag at the lower left
+U+A499 | ꒙ | letter | none | normal | no | 1 | a wide zigzag in the upper part, like a low letter N
+U+A49A | ꒚ | letter | none | normal | no | 1 | a tall smooth letter S
+U+A49B | ꒛ | letter | none | normal | no | 1 | a tall narrow zigzag of two uprights
+U+A49C | ꒜ | letter | none | normal | no | 1 | a tall loop open on the left, coming back below to a short foot
+U+A49D | ꒝ | letter | none | normal | no | 1 | a tall round letter C with a short upright at its top right end
+U+A49E | ꒞ | letter | none | normal | no | 1 | a tall upright bent in at both ends, each end turning back to a short upright on the right
+U+A49F | ꒟ | letter | none | normal | no | 1 | one large bow open to the right
+U+A4A0 | ꒠ | letter | none | normal | no | 1 | a tall square bracket open to the left, with rounded corners
+U+A4A1 | ꒡ | letter | none | normal | no | 1 | a wide cup in the upper half
+U+A4A2 | ꒢ | letter | none | normal | no | 1 | a wide arch in the lower half
+U+A4A3 | ꒣ | letter | none | normal | no | 1 | a slanting stroke that runs down to the foot of a short upright
+U+A4A4 | ꒤ | letter | none | normal | no | 1 | a tall letter U
+U+A4A5 | ꒥ | letter | none | normal | no | 1 | a tall narrow U whose right end curls outward
+U+A4A6 | ꒦ | letter | none | normal | no | 1 | a tall narrow U with both ends curling outward
+U+A4A7 | ꒧ | letter | middle middle | normal | no | 1 | a tall egg whose bottom is folded up into two small bowls
+U+A4A8 | ꒨ | letter | middle middle | normal | no | 1 | a tall oval ring
+U+A4A9 | ꒩ | letter | middle middle | normal | no | 1 | a tall narrow ring with straight sides
+U+A4AA | ꒪ | letter | top middle | normal | no | 1 | a wide ring in the upper half
+U+A4AB | ꒫ | letter | middle/top middle | normal | no | 1 | a small triangle in the upper half
+U+A4AC | ꒬ | letter | bottom/middle left/middle | normal | no | 1 | a flagged upright with a round bowl on its lower left
+U+A4AD | ꒭ | letter | bottom/middle left/middle | normal | no | 1 | a flagged upright with a round bowl on its left, whose top runs on through the stem to the right
+U+A4AE | ꒮ | letter | bottom/middle left/middle | normal | no | 1 | an upright with a zigzag top and a round bowl on its lower left
+U+A4AF | ꒯ | letter | bottom/middle middle | normal | no | 1 | a tall upright with a round bowl on its lower left, like the letter d
+U+A4B0 | ꒰ | letter | none | normal | no | 1 | a tall rounded letter E made of two bows
+U+A4B1 | ꒱ | letter | none | normal | no | 1 | a tall shape of two bows, like the figure three
+U+A4B2 | ꒲ | letter | none | normal | no | 1 | a tall stack of three small bows open to the right
+U+A4B3 | ꒳ | letter | none | normal | no | 1 | a double cup in the upper part, like a rounded letter W
+U+A4B4 | ꒴ | letter | none | normal | no | 1 | three cups side by side, the middle one hanging lower
+U+A4B5 | ꒵ | letter | none | normal | no | 1 | a cup in the upper half with flat rims
+U+A4B6 | ꒶ | letter | none | normal | no | 1 | three equal cups side by side in the upper part
+U+A4B7 | ꒷ | letter | none | normal | no | 1 | a small narrow cup in the upper half with rims curling outward
+U+A4B8 | ꒸ | letter | top left/middle | normal | no | 1 | a stroke that loops at the top left, then drops as a stem that hooks left at the foot
+U+A4B9 | ꒹ | letter | top left/middle | normal | no | 1 | a stroke that loops at the top left, then drops as a stem that curls right at the foot
+U+A4BA | ꒺ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | one stroke with a loop to the left at the top and another at the bottom
+U+A4BB | ꒻ | letter | bottom/middle left/middle | normal | no | 1 | a tall upright that curls left at the foot into a small loop
+U+A4BC | ꒼ | letter | none | normal | no | 1 | a tall narrow cross
+U+A4BD | ꒽ | letter | none | normal | no | 1 | two uprights that bend inward and cross near the top
+U+A4BE | ꒾ | letter | top middle, bottom middle | normal | no | 1 | two triangles touching at their points, one above the other, like an hourglass
+U+A4BF | ꒿ | letter | middle left, middle right | normal | no | 1 | two triangles touching at their points, side by side, like a bow tie
+U+A4C0 | ꓀ | letter | middle middle/right | normal | no | 1 | a tall cross closed on the right by an upright
+U+A4C1 | ꓁ | letter | middle middle/right | normal | no | 1 | a tall cross closed on the right by an upright, with a short upright hanging at the top left
+U+A4C2 | ꓂ | letter | top left/middle, middle right, bottom left/middle | normal | no | 1 | two strokes that loop at the top left and lower left, cross, and meet an upright on the right
+U+A4C3 | ꓃ | letter | top middle | normal | no | 1 | a tall cross closed at the top by a level bar
+U+A4C4 | ꓄ | letter | none | normal | no | 1 | a tall letter T
+U+A4C5 | ꓅ | letter | none | normal | no | 1 | a tall letter T whose right arm bends down at the end
+U+A4C6 | ꓆ | letter | none | normal | no | 2 | two short ticks side by side at the top

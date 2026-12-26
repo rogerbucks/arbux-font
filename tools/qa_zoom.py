@@ -132,7 +132,7 @@ def main(script, picture=None):
     mod = importlib.import_module(f"script_{script}"); rows = []
     known = {**KNOWN.get(script, {}), **{f"uni{ord(c):04X}": why for why, cs in getattr(mod, "ACCEPTED", {}).items() for c in cs}}
     code = {n: v[0] for n, v in {**mod.LETTERS, **mod.MARKS}.items()}
-    known.update({n: known[n.split(".")[0]] for n in code if n.endswith((".fina", ".medi", ".init", ".vert")) and n.split(".")[0] in known})      # the joined and the vertical forms of a letter
+    known.update({n: known[n.split(".")[0]] for n in code if n.rstrip("0123456789").endswith((".fina", ".medi", ".init", ".isol", ".bow", ".vert")) and n.split(".")[0] in known})      # the joined and the vertical forms of a letter
     global _job
     _job = lambda n: [(n, w, o, bad) for w, o in sizes for bad in [letter(mod, n, w, o)[0]] if bad]
     sizes = list(dict.fromkeys((w, o if len(getattr(mod, "SIZES", (1, 2))) > 1 else 16) for w, o in WEIGHTS))      # a font without sizes is the same at every size

@@ -1,0 +1,13 @@
+# Cuneiform numbers that no reference font has yet: built from the ash tenu numbers and from the names
+1246F / w 5 34 37 56 w 15.5 19 47.5 41 w 26 4 58 26 w 38 62 70 84 w 48.5 47 80.5 69 w 59 32 91 54 w 69.5 17 101.5 39 / seven ash tenu: slanting wedges, three and then four
+12475 / w 5 48 37 70 w 15.5 33 47.5 55 w 26 18 58 40 w 36.5 3 68.5 25 w 43 62 75 84 w 53.5 47 85.5 69 w 64 32 96 54 w 74.5 17 106.5 39 / eight ash tenu: two groups of four slanting wedges
+12476 / w 5 34 37 56 w 15.5 19 47.5 41 w 26 4 58 26 w 38 54 70 76 w 48.5 39 80.5 61 w 59 24 91 46 w 71 74 103 96 w 81.5 59 113.5 81 w 92 44 124 66 / nine ash tenu: three groups of three slanting wedges
+12477 / w 4 50 58 50 w 22 24 42 76 / ash times one dish tenu: a long lying wedge crossed by one slanting wedge
+12478 / w 4 50 84 50 w 22 24 42 76 w 48 24 68 76 / ash times two dish tenu: a long lying wedge crossed by two slanting wedges
+12479 / w 4 50 110 50 w 22 24 42 76 w 48 24 68 76 w 74 24 94 76 / ash times three dish tenu: a long lying wedge crossed by three slanting wedges
+1247A / w 4 50 136 50 w 22 24 42 76 w 48 24 68 76 w 74 24 94 76 w 100 24 120 76 / ash times four dish tenu: a long lying wedge crossed by four slanting wedges
+1247B / w 4 50 162 50 w 22 24 42 76 w 48 24 68 76 w 74 24 94 76 w 100 24 120 76 w 126 24 146 76 / ash times five dish tenu: a long lying wedge crossed by five slanting wedges
+1247C / w 4 50 188 50 w 22 24 42 76 w 48 24 68 76 w 74 24 94 76 w 100 24 120 76 w 126 24 146 76 w 152 24 172 76 / ash times six dish tenu: a long lying wedge crossed by six slanting wedges
+1247D / w 4 50 214 50 w 22 24 42 76 w 48 24 68 76 w 74 24 94 76 w 100 24 120 76 w 126 24 146 76 w 152 24 172 76 w 178 24 198 76 / ash times seven dish tenu: a long lying wedge crossed by seven slanting wedges
+1247E / w 4 50 240 50 w 22 24 42 76 w 48 24 68 76 w 74 24 94 76 w 100 24 120 76 w 126 24 146 76 w 152 24 172 76 w 178 24 198 76 w 204 24 224 76 / ash times eight dish tenu: a long lying wedge crossed by eight slanting wedges
+1247F / w 4 50 266 50 w 22 24 42 76 w 48 24 68 76 w 74 24 94 76 w 100 24 120 76 w 126 24 146 76 w 152 24 172 76 w 178 24 198 76 w 204 24 224 76 w 230 24 250 76 / ash times nine dish tenu: a long lying wedge crossed by nine slanting wedges

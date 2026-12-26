@@ -1,0 +1,105 @@
+# Cypro-Minoan signs. How to read a line: tools/signs.py
+:cyprominoan_arch = M 4 97 C 8 42 20 4 35 4 C 50 4 62 42 66 97
+:cyprominoan_slim = M 4 97 C 6 42 13 4 24 4 C 35 4 42 42 44 97
+:cyprominoan_half = M 4 80 C 10 34 20 4 34 4 C 48 4 58 34 64 80
+:cyprominoan_left = M 5 4 L 36 50 L 5 96
+:cyprominoan_body = M 5 4 L 36 50 L 5 96 M 95 4 L 64 50 L 95 96 M 36 50 L 64 50
+12F90 / M 3 5 L 45 5 M 24 5 L 24 95 M 3 95 L 45 95 / cm001: an upright line between two level lines, like an I
+12F91 / <12F90 2 0> M 5 33 L 5 64 M 47 33 L 47 64 / cm002: an I shape with a short upright line at each side
+12F92 / M 5 3 L 5 97 M 5 46 L 40 46 / cm004: an upright line with a short bar out to the right
+12F93 / M 24 3 L 24 97 M 3 46 L 45 46 / cm005: a plain cross with a tall upright line
+12F94 / M 24 3 L 24 97 M 3 32 L 45 32 M 3 60 L 45 60 / cm006: an upright line crossed by two level bars
+12F95 / M 24 3 L 24 97 M 3 24 L 45 24 M 3 48 L 45 48 M 3 72 L 45 72 / cm007: an upright line crossed by three level bars
+12F96 / M 3 5 L 45 5 M 24 5 L 24 97 M 4 32 L 44 32 / cm008: a tall T with a second bar below the first
+12F97 / M 47 4 C 34 28 34 40 42 54 C 47 62 49 66 49 71 L 4 71 M 4 95 L 50 95 / cm009: a curved line that turns into a level line, with another line below
+12F98 / M 43 32 L 24 5 L 24 95 M 5 69 L 43 69 M 3 95 L 45 95 / cm010: a post with a drooping branch at the top, a bar and a foot line
+12F99 / M 23 4 L 5 34 L 30 65 L 11 96 / cm011: one upright zigzag line of three strokes
+12F9A / M 5 41 L 31 5 L 31 97 / cm012: an upright line with a flag down to the left, like a 1
+12F9B / M 45 4 L 5 96 M 33 32 L 63 76 / cm012b: a long slanting line with a branch down to the right
+12F9C / M 17 5 L 64 5 M 43 5 L 5 96 M 32 32 L 62 76 / cm013: a branching slanting line that hangs from a level bar
+12F9D / M 27 5 L 50 51 L 27 97 L 5 51 Z / cm015: a tall empty diamond
+12F9E / <cyprominoan_left> M 53 41 L 46 70 M 65 41 L 73 70 / cm017: an angle pointing right at two short spreading lines
+12F9F / M 4 95 L 17 95 L 38 32 L 62 62 L 80 5 M 63 5 L 93 5 / cm019: a rising zigzag with a foot at the start and a bar at the end
+12FA0 / <cyprominoan_arch> / cm021: a tall round arch
+12FA1 / <cyprominoan_arch> M 35 34 L 35 92 / cm023: a tall arch over one upright line
+12FA2 / <cyprominoan_arch> M 35 34 L 35 55 M 35 70 L 35 92 / cm024: a tall arch over two short upright lines, one below the other
+12FA3 / <cyprominoan_arch> M 35 32 L 35 92 M 10 60 L 60 60 / cm025: a tall arch with a cross inside whose bar reaches both sides
+12FA4 / <cyprominoan_half> M 34 4 L 34 95 M 11 95 L 57 95 / cm026: an arch split by a post that stands on a short line
+12FA5 / <12FA4> M 9 60 L 59 60 / cm027: an arch split by a post and a bar, standing on a short line
+12FA6 / M 4 46 C 11 18 18 4 28 4 C 38 4 45 18 52 46 M 28 34 L 28 97 / cm028: a low arch over a long upright line, like an umbrella
+12FA7 / M 4 97 C 5 54 14 28 29 28 C 44 28 53 54 54 97 M 29 3 L 29 28 / cm029: an arch with a short upright line on its top
+12FA8 / M 18 38 C 9 50 4 68 4 97 M 48 38 C 57 50 62 68 62 97 M 33 3 L 33 25 M 33 48 L 33 70 / cm030: an open arch with a short upright line in the gap and one inside
+12FA9 / M 5 91 L 41 5 L 78 91 M 20 97 L 41 49 L 62 97 / cm033: two pointed roofs, the small one inside the large
+12FAA / M 6 3 S 26 42 47 97 M 5 35 L 5 60 M 48 35 L 48 60 / cm034: a long slanting line with a short upright line at each side
+12FAB / M 43 4 L 23 34 L 49 64 L 29 97 M 5 3 L 5 34 M 5 67 L 5 97 M 68 3 L 68 34 M 68 67 L 68 97 / cm035: an upright zigzag between four short upright lines
+12FAC / M 5 3 L 5 28 M 5 45 L 5 70 M 63 3 L 63 28 M 63 45 L 63 70 M 34 3 L 34 57 M 24 74 L 11 97 M 44 74 L 57 97 / cm036: a long upright line among four short ones, with two spreading lines below
+12FAD / M 5 3 L 5 38 M 5 55 L 5 95 L 59 95 L 59 55 M 59 3 L 59 38 M 32 3 L 32 95 / cm037: a box open at the top with a middle post and a gap in each side
+12FAE / <cyprominoan_slim 19 0> M 5 3 L 5 39 M 5 55 L 5 97 M 81 3 L 81 39 M 81 55 L 81 97 / cm038: a slim arch between four upright lines
+12FAF / <cyprominoan_left 1 0> M 82 4 L 51 50 L 82 96 M 5 35 L 5 61 M 83 35 L 83 61 / cm039: two angles back to back with a short upright line at each side
+12FB0 / M 40 31 S 29 50 40 69 M 66 31 S 77 50 66 69 M 53 3 L 53 24 M 53 76 L 53 97 M 3 50 L 17 50 M 89 50 L 103 50 / cm040: a broken ring with four rays, like a sun
+12FB1 / M 12 95 C 17 56 26 29 38 29 C 50 29 59 56 64 95 M 38 29 L 51 5 L 65 31 M 38 29 L 38 70 M 3 95 L 22 95 M 54 95 L 73 95 / cm041: an arch on two feet with a post inside and a bent branch on top
+12FB2 / M 6 3 L 15 46 L 15 97 M 15 46 L 71 46 L 71 3 M 41 3 L 41 46 / cm044: a post with a comb of two teeth at its right
+12FB3 / M 6 4 L 28 32 L 5 97 M 45 3 L 45 33 M 45 97 L 45 47 L 75 47 L 75 97 / cm046: a bent line beside a small gate with a short line above it
+12FB4 / M 5 3 L 21 50 L 21 97 M 21 50 L 79 50 L 79 97 M 48 50 L 48 97 / cm047: a table with three legs and a slanting line up at the left
+12FB5 / M 11 3 L 18 46 M 48 3 L 41 46 M 5 50 L 18 97 M 56 50 L 43 97 / cm049: two pairs of slanting lines, one above the other, closing downwards
+12FB6 / <cyprominoan_slim 24 0> M 5 24 L 19 75 M 91 24 L 77 75 / cm050: a slim arch between two slanting lines
+12FB7 / M 5 3 L 23 72 M 97 3 L 79 72 M 36 97 C 38 80 43 68 51 68 C 59 68 64 80 66 97 / cm051: two long slanting lines over a small arch
+12FB8 / M 5 3 L 20 60 M 70 3 L 55 60 M 22 69 L 22 97 M 53 69 L 53 97 / cm052: two slanting lines over two short upright lines
+12FB9 / M 5 3 L 22 56 L 38 5 L 54 56 L 71 3 M 22 69 L 22 97 M 54 69 L 54 97 / cm053: a W over two short upright lines
+12FBA / M 5 3 L 20 60 M 38 3 L 38 61 M 55 60 L 70 5 L 84 31 M 22 69 L 22 97 M 53 69 L 53 97 / cm054: three long lines, the last one bent over, above two short ones
+12FBB / M 5 3 L 5 30 M 77 3 L 77 30 M 19 40 L 19 66 M 63 40 L 63 66 M 27 97 C 29 80 33 68 41 68 C 49 68 53 80 55 97 / cm055: four short upright lines in steps over a small arch
+12FBC / M 5 3 L 25 78 M 80 3 L 60 78 M 42 3 L 42 97 / cm056: an upright line between two slanting lines
+12FBD / M 15 3 L 5 43 L 62 43 L 52 3 M 33 25 L 33 97 / cm058: a stem that carries a wide open box
+12FBE / M 15 3 C 2 28 2 44 8 62 C 13 76 15 84 16 95 L 61 95 C 60 84 58 76 53 62 C 47 44 47 28 60 3 / cm059: an open vessel with two curving sides and a flat foot
+12FBF / M 5 3 L 23 67 L 58 67 L 76 3 M 18 95 L 63 95 / cm060: an open bowl above a level line
+12FC0 / M 5 18 L 23 95 L 57 95 L 75 18 M 40 3 L 40 39 / cm061: an open bowl with a short upright line above it
+12FC1 / M 5 18 L 22 95 M 58 95 L 75 18 M 40 3 L 40 65 M 9 95 L 71 95 / cm062: an open bowl on a long foot line with an upright line inside
+12FC2 / M 5 18 L 22 95 M 58 95 L 75 18 L 89 46 M 40 3 L 40 65 M 9 95 L 71 95 / cm063: an open bowl on a foot line, one rim bent over, an upright line inside
+12FC3 / M 5 18 L 23 95 L 57 95 L 75 18 M 29 3 L 29 38 M 51 3 L 51 38 / cm064: an open bowl with two short upright lines above it
+12FC4 / M 5 3 L 28 95 L 65 95 L 87 5 L 101 30 M 28 95 L 46 39 L 65 95 / cm066: a bowl with a pointed peak inside and one rim bent over
+12FC5 / M 5 14 L 23 67 L 62 67 L 80 14 M 33 3 L 33 38 M 52 3 L 52 38 M 17 95 L 68 95 / cm067: a low bowl with two short lines above it and a level line below
+12FC6 / M 5 3 L 5 97 M 61 3 L 61 97 M 5 31 L 61 31 M 5 67 L 61 67 / cm068: a ladder with two rungs
+12FC7 / B 5 5 61 95 M 5 50 L 61 50 / cm069: a tall box split by one level bar
+12FC8 / <12FC7> M 61 5 L 83 32 / cm070: a tall box split by a bar, with a line falling from its corner
+12FC9 / <12FC7 20 0> M 5 31 L 5 66 M 101 31 L 101 66 / cm071: a tall split box between two short upright lines
+12FCA / B 5 5 61 95 M 5 38 L 61 38 M 5 67 L 61 67 / cm072: a tall box split by two level bars
+12FCB / B 5 5 89 95 M 5 38 L 89 38 M 5 67 L 89 67 M 47 5 L 47 95 / cm073: a wide box parted into six small boxes
+12FCC / M 5 95 C 9 44 20 4 35 4 C 50 4 61 44 65 95 Z M 15 39 L 55 39 M 8 67 L 62 67 / cm074: a beehive shape with a flat foot and two level bars
+12FCD / M 5 5 L 78 5 L 58 95 L 25 95 Z / cm075: a closed bucket, wide at the top
+12FCE / <12FCD> M 42 5 L 42 95 M 13 44 L 70 44 / cm075b: a closed bucket with a cross inside
+12FCF / B 5 5 49 51 B 49 51 93 95 / cm076: two square boxes that touch at one corner
+12FD0 / M 12 5 L 74 5 M 24 5 L 5 97 M 62 5 L 81 97 / cm078: a table with a wide top and two spreading legs
+12FD1 / M 3 5 L 80 5 M 4 97 C 6 42 13 5 24 5 C 35 5 42 42 44 97 M 68 5 L 68 97 / cm079: a slim arch and an upright line under one long bar
+12FD2 / <cyprominoan_slim> M 68 3 L 68 97 / cm080: a slim arch beside an upright line
+12FD3 / <cyprominoan_slim> <cyprominoan_slim 56 0> / cm081: two slim arches side by side
+12FD4 / M 66 3 L 26 97 M 5 4 L 40 63 / cm082: a slanting line with a branch up to the left, like a Y
+12FD5 / <12FD4> M 37 3 L 37 25 / cm083: a Y shape with a short upright line between its arms
+12FD6 / W .85 M 76 3 L 30 97 M 5 4 L 46 64 M 32 3 L 32 19 M 50 3 L 50 19 / cm084: a Y shape with two short upright lines between its arms
+12FD7 / B 5 5 63 34 M 17 34 L 17 66 M 50 34 L 50 66 M 34 72 L 34 97 / cm085: a flat box on two legs with a short upright line below
+12FD8 / W .8 M 5 4 L 28 77 M 38 95 L 66 95 L 92 3 M 58 3 L 82 38 M 51 24 L 76 59 M 44 45 L 70 80 / cm086: a slanting line beside a stalk with three twigs and a foot
+12FD9 / M 5 4 L 40 62 M 4 95 L 26 95 L 67 5 L 81 30 / cm087: a Y shape with a foot to the left and one arm bent over
+12FDA / M 5 4 L 40 62 M 4 95 L 26 95 L 67 5 L 81 32 M 70 32 L 93 32 / cm088: a Y shape with a foot and a bent arm that ends in a bar
+12FDB / M 5 3 L 5 95 L 64 95 M 34 32 C 32 14 38 5 49 5 C 60 5 66 14 64 32 Z / cm089: a wide corner with a small closed arch inside it
+12FDC / W .85 M 5 3 L 5 95 L 72 95 M 34 42 C 32 14 40 4 53 4 C 66 4 74 14 72 42 D 53 30 .7 / cm090: a wide corner with a small arch over a dot inside it
+12FDD / M 5 30 L 18 5 L 39 95 M 85 30 L 72 5 L 51 95 M 13 95 L 77 95 / cm091: two tall stalks bent outwards at the top, on a level line
+12FDE / M 17 3 L 38 95 M 72 3 L 51 95 M 13 95 L 77 95 M 3 32 L 23 32 M 67 25 L 91 25 M 63 43 L 87 43 / cm092: two tall stalks on a level line, with one bar left and two right
+12FDF / M 58 36 C 55 16 50 4 42 4 C 33 4 27 18 27 34 C 27 52 42 54 42 78 L 42 97 M 5 55 L 23 96 M 78 54 L 60 96 / cm094: a curling stalk between two slanting lines
+12FE0 / B 5 5 63 54 M 34 54 L 34 97 / cm095: a square sign board on a post
+12FE1 / M 5 9 L 65 9 M 5 3 L 5 18 M 65 3 L 65 18 M 5 49 L 65 49 M 5 40 L 5 58 M 65 40 L 65 58 M 35 49 L 35 97 / cm096: a bar with two end stops above a T with the same end stops
+12FE2 / M 5 97 L 5 5 L 61 5 L 61 97 M 5 51 L 61 51 / cm097: a square gate with a level bar halfway
+12FE3 / M 5 3 L 12 28 M 34 3 L 27 28 M 58 3 L 65 28 M 87 3 L 80 28 M 46 40 L 46 95 M 28 95 L 64 95 / cm098: two pairs of short slanting lines over a post on a foot line
+12FE4 / M 5 3 L 5 42 L 65 42 L 65 3 M 35 42 L 35 97 M 20 42 C 22 20 28 5 35 5 C 42 5 48 20 50 42 / cm099: a stem that carries an open box with an arch inside
+12FE5 / <12FE4 13 0> M 3 5 L 18 5 M 78 5 L 93 5 / cm100: a stem with an open box and an arch inside, the rims bent out
+12FE6 / M 5 3 L 5 42 L 65 42 L 65 3 M 35 42 L 35 97 M 35 3 L 35 27 / cm101: a stem that carries an open box with a short line inside
+12FE7 / <cyprominoan_body> M 50 3 L 50 25 M 50 50 L 50 97 / cm102: a body with four limbs, a middle leg and a short line above
+12FE8 / <cyprominoan_left> M 95 4 L 64 50 L 95 96 M 50 3 L 50 33 M 50 65 L 50 97 / cm103: two angles back to back with a short upright line above and below
+12FE9 / <cyprominoan_body> M 50 3 L 50 25 / cm104: a body with four limbs and a short upright line above
+12FEA / W .85 M 11 3 S 4 18 11 34 M 53 3 S 60 18 53 34 M 17 97 C 19 58 23 28 32 28 C 41 28 45 58 47 97 M 4 62 L 60 62 / cm105: a slim arch crossed by a bar, between two short arcs
+12FEB / <cyprominoan_body> M 40 26 L 50 4 L 60 26 / cm107: a body with four limbs and a small roof above
+12FEC / W .8 M 5 4 L 38 58 L 5 96 M 101 4 L 68 58 L 101 96 M 38 58 L 68 58 M 40 17 L 53 3 L 66 17 M 40 41 L 53 27 L 66 41 / cm108: a body with four limbs and two small roofs above
+12FED / <cyprominoan_left> M 104 4 L 73 50 L 104 96 M 44 68 L 44 97 M 65 68 L 65 97 / cm109: two angles back to back with two short upright lines between their feet
+12FEE / <12FEB> M 50 65 L 50 97 / cm110: a body with four limbs, a small roof above and a line below
+12FEF / W .8 M 5 4 L 36 50 L 5 96 M 101 4 L 70 50 L 101 96 M 36 50 L 70 50 M 74 3 L 89 22 M 61 14 L 79 36 M 48 24 L 70 50 / cm112: a body with four limbs and three twigs along one arm
+12FF0 / M 4 5 L 68 5 C 65 62 52 96 36 96 C 20 96 7 62 4 5 Z M 36 5 L 36 96 M 7 32 L 65 32 M 13 58 L 59 58 / cm114: a pointed shield parted by an upright line and two bars
+12FF1 / M 23 3 L 5 35 L 20 67 L 13 97 M 36 20 L 36 45 / cm301: an upright zigzag line with a short upright line beside it
+12FF2 / M 23 3 L 5 35 L 20 67 L 13 97 / cm302: one steep upright zigzag line

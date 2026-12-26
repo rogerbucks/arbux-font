@@ -1,0 +1,536 @@
+ETHIOPIC: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Each Ethiopic sign is a consonant with its vowel. The vowel changes the sign in a regular way: an arm for u, a foot for i, a shorter leg for a, a bowl for e. A roof on top turns s into sh, or t into ch.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1200 | ሀ | letter | none | normal | no | 1 | like Latin U
+U+1201 | ሁ | letter | none | normal | no | 1 | like Latin U, with an arm to the right whose end turns down
+U+1202 | ሂ | letter | none | normal | yes/no | 1 | like a small u whose right stem runs down to the left, with a foot to the right that ends in an upright tick
+U+1203 | ሃ | letter | none | normal | no | 1 | like a small u whose right stem runs down to the left
+U+1204 | ሄ | letter | bottom middle/right | normal | no | 1 | like a small u whose right stem runs down to the left, with a bowl at the lower right
+U+1205 | ህ | letter | none | normal | no | 1 | like Latin U with a small curve that comes down from its upper left
+U+1206 | ሆ | letter | top middle/right | normal | no | 1 | like Latin U with a small bowl at its upper right
+U+1207 | ሇ | letter | top right | normal | no | 1 | like Latin U with a small bowl at its upper right, and an arm to the left that ends in an upright tick
+U+1208 | ለ | letter | none | normal | no | 1 | like the Greek letter lambda, with a curved left leg
+U+1209 | ሉ | letter | none | normal | no | 1 | like the Greek letter lambda, with a curved left leg, and an arm to the right whose end turns down
+U+120A | ሊ | letter | none | normal | yes/no | 1 | like the Greek letter lambda, with a curved left leg, and a foot to the right that ends in an upright tick
+U+120B | ላ | letter | none | normal | no | 1 | like the Greek letter lambda, with a curved left leg, and the left leg shorter
+U+120C | ሌ | letter | bottom right | normal | no | 1 | like the Greek letter lambda, with a curved left leg, and a bowl at the lower right
+U+120D | ል | letter | bottom left/middle | normal | no | 1 | like the Greek letter lambda, with a bowl at the foot of its left leg
+U+120E | ሎ | letter | middle right | normal | no | 1 | like the Greek letter lambda, with a curved left leg, and an arm to the right that ends in a ring
+U+120F | ሏ | letter | none | normal | yes | 1 | like the Greek letter lambda, with a curved left leg, and a foot bar whose ends turn down and the left leg shorter
+U+1210 | ሐ | letter | none | normal | no | 1 | an arch on three legs, whose middle leg rises above it
+U+1211 | ሑ | letter | none | normal | no | 1 | an arch on three legs, whose middle leg rises above it, with an arm to the right whose end turns down
+U+1212 | ሒ | letter | none | normal | yes/no | 1 | an arch on three legs, whose middle leg rises above it, with a foot to the right that ends in an upright tick
+U+1213 | ሓ | letter | none | normal | no | 1 | an arch on three legs, whose middle leg rises above it, with two legs shorter
+U+1214 | ሔ | letter | bottom right | normal | no | 1 | an arch on three legs, whose middle leg rises above it, with a bowl at the lower right
+U+1215 | ሕ | letter | none | normal/tall | no | 1 | an arch on three legs, whose middle leg rises above it, with a flag at the top that points left and up
+U+1216 | ሖ | letter | none | normal | no | 1 | an arch on three legs, whose middle leg rises above it, with two legs shorter
+U+1217 | ሗ | letter | none | normal | yes | 1 | an arch on three legs, whose middle leg rises above it, with two legs shorter and a foot bar whose ends turn down
+U+1218 | መ | letter | middle left, middle/top right | normal | no | 1 | two tall bowls hanging from one bar
+U+1219 | ሙ | letter | middle left, middle/top middle/right | normal | no | 1 | two tall bowls hanging from one bar, with an arm to the right that ends in an upright tick
+U+121A | ሚ | letter | middle/top left, middle/top middle/right | normal | yes/no | 1 | two small bowls on one bar, the right one with a slanting tail, and a foot to the right that ends in an upright tick
+U+121B | ማ | letter | middle/top left, middle/top right | normal | no | 1 | two small bowls on one bar, the right one with a slanting tail
+U+121C | ሜ | letter | middle/top left, middle/top middle/right, bottom right | normal | no | 1 | two small bowls on one bar, the right one with a slanting tail, and a bowl at the lower right
+U+121D | ም | letter | middle/top left, middle/top right | normal | no | 1 | two small bowls on one bar, the left one with a slanting tail
+U+121E | ሞ | letter | middle/top left, middle/top right | normal | no | 1 | two small bowls on one bar, the left one with a straight tail
+U+121F | ሟ | letter | middle/top left, middle/top right | normal | yes | 1 | two small bowls on one bar, the right one with a slanting tail, and a foot bar whose ends turn down
+U+1220 | ሠ | letter | none | normal | no | 1 | like Latin w with a deeper left bowl
+U+1221 | ሡ | letter | none | normal | no | 1 | like Latin w with a deeper left bowl, and an arm to the right that ends in an upright tick
+U+1222 | ሢ | letter | none | normal | yes/no | 1 | like a small Latin w whose right stem runs down to the left, with a foot to the right that ends in an upright tick
+U+1223 | ሣ | letter | none | normal | no | 1 | like a small Latin w whose right stem runs down to the left
+U+1224 | ሤ | letter | bottom middle/right | normal | no | 1 | like a small Latin w whose right stem runs down to the left, with a bowl at the lower right
+U+1225 | ሥ | letter | none | normal | no | 1 | like Latin w with a tail that runs down to the left from its left stem
+U+1226 | ሦ | letter | none | normal | no | 1 | like Latin w with a tail that runs down to the left from its middle stem
+U+1227 | ሧ | letter | none | normal | yes | 1 | like a small Latin w whose right stem runs down to the left, with a foot bar whose ends turn down
+U+1228 | ረ | letter | none | normal | yes/no | 1 | a curve like the digit 2 without its top, with a foot to the right that ends in an upright tick
+U+1229 | ሩ | letter | none | normal | no | 1 | a curve that swings left and back into a bar with a leg below it
+U+122A | ሪ | letter | none | normal | no | 1 | a curve that ends in a wide bowl open at the top
+U+122B | ራ | letter | none | normal | no | 1 | a curve like the digit 2 without its top, with a small arch at its lower right whose end turns down
+U+122C | ሬ | letter | bottom middle/right | normal | no | 1 | a curve like the digit 2 without its top, that ends in a ring
+U+122D | ር | letter | none | normal | yes/no | 1 | like Latin C, with a foot to the right that ends in an upright tick
+U+122E | ሮ | letter | top middle/right | normal | yes/no | 1 | like Latin C with a ring at its top, and a foot to the right that ends in an upright tick
+U+122F | ሯ | letter | none | normal/tall | no | 1 | a curve like the digit 2 without its top, with a small arch at its lower right whose end turns down, and a roof bar whose ends turn up
+U+1230 | ሰ | letter | none | normal | no | 1 | an arch with a short stem on top
+U+1231 | ሱ | letter | none | normal | no | 1 | an arch with a short stem on top, and an arm to the right that ends in an upright tick
+U+1232 | ሲ | letter | none | normal | yes/no | 1 | an arch with a short stem on top, and a foot to the right that ends in an upright tick
+U+1233 | ሳ | letter | none | normal | no | 1 | an arch with a short stem on top, and the left leg shorter
+U+1234 | ሴ | letter | bottom middle/right | normal | no | 1 | an arch with a short stem on top, and a bowl at the lower right
+U+1235 | ስ | letter | none | normal | no | 1 | an arch with a short slanting stem on top
+U+1236 | ሶ | letter | none | normal | no | 1 | an arch with a short stem on top, and the right leg shorter
+U+1237 | ሷ | letter | none | normal | yes | 1 | an arch with a short stem on top, and the left leg shorter and a foot bar whose ends turn down
+U+1238 | ሸ | letter | none | tall | no | 1 | an arch hung from a short stem, with a roof bar with an upright tick at each end
+U+1239 | ሹ | letter | none | tall | no | 1 | an arch hung from a short stem, with a roof bar with an upright tick at each end and an arm to the right that ends in an upright tick
+U+123A | ሺ | letter | none | tall | yes/no | 1 | an arch hung from a short stem, with a roof bar with an upright tick at each end and a foot to the right that ends in an upright tick
+U+123B | ሻ | letter | none | tall | no | 1 | an arch hung from a short stem, with a roof bar with an upright tick at each end and the left leg shorter
+U+123C | ሼ | letter | bottom right | tall | no | 1 | an arch hung from a short stem, with a roof bar with an upright tick at each end and a bowl at the lower right
+U+123D | ሽ | letter | none | tall | no | 1 | an arch hung from a short slanting stem, with a roof bar with an upright tick at each end
+U+123E | ሾ | letter | none | tall | no | 1 | an arch hung from a short stem, with a roof bar with an upright tick at each end and the right leg shorter
+U+123F | ሿ | letter | none | tall | yes | 1 | an arch hung from a short stem, with a roof bar with an upright tick at each end, the left leg shorter and a foot bar whose ends turn down
+U+1240 | ቀ | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | a wide ring crossed by a stem
+U+1241 | ቁ | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | a wide ring crossed by a stem, with an arm to the right that ends in an upright tick
+U+1242 | ቂ | letter | middle/top left/middle, middle/top middle/right | normal | yes/no | 1 | a wide ring crossed by a stem, with a foot to the right that ends in an upright tick
+U+1243 | ቃ | letter | middle/top left/middle, middle/top middle/right | normal | yes | 1 | a wide ring crossed by a stem, with a foot to the left whose end turns down
+U+1244 | ቄ | letter | middle/top left/middle, middle/top middle/right, bottom middle/right | normal | no | 1 | a wide ring crossed by a stem, with a bowl at the lower right
+U+1245 | ቅ | letter | middle/top left/middle, middle/top middle/right | normal/tall | no | 1 | a wide ring crossed by a stem, with a flag at the top that points left and up
+U+1246 | ቆ | letter | top middle, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a wide ring crossed by a stem, with a small ring on top
+U+1247 | ቇ | letter | top middle, bottom/middle left/middle, bottom/middle middle/right | normal | yes/no | 1 | a wide ring crossed by a stem, with a small ring on top, and a foot to the left that ends in an upright tick
+U+1248 | ቈ | letter | middle/top left/middle, middle/top middle, bottom right | normal | no | 1 | a wide ring crossed by a stem, with an arm to the right that ends in a ring
+U+124A | ቊ | letter | middle/top left, middle/top middle | normal | no | 1 | a wide ring crossed by a stem, with an arm to the right that steps down and ends in a tick
+U+124B | ቋ | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | a wide ring crossed by a stem, with a foot bar with its left end turned down and a leg at its right end
+U+124C | ቌ | letter | middle/top left/middle, middle/top middle/right, bottom middle/right | normal | yes | 1 | a wide ring crossed by a stem, with a bowl at the lower right and a foot to the left whose end turns down
+U+124D | ቍ | letter | middle/top left, middle/top middle | normal | no | 1 | a wide ring crossed by a stem, with an arm to the right with a tick up in its middle and its end turned down
+U+1250 | ቐ | letter | middle/top left/middle, middle/top middle/right | tall | no | 1 | a wide ring crossed by a stem, with a roof bar with an upright tick at each end
+U+1251 | ቑ | letter | middle/top left/middle, middle/top middle/right | tall | no | 1 | a wide ring crossed by a stem, with a roof bar with an upright tick at each end and an arm to the right that ends in an upright tick
+U+1252 | ቒ | letter | middle/top left/middle, middle/top middle/right | tall | yes/no | 1 | a wide ring crossed by a stem, with a roof bar with an upright tick at each end and a foot to the right that ends in an upright tick
+U+1253 | ቓ | letter | middle/top left/middle, middle/top middle/right | tall | yes | 1 | a wide ring crossed by a stem, with a foot to the left whose end turns down and a roof bar with an upright tick at each end
+U+1254 | ቔ | letter | middle/top left/middle, middle/top middle/right, bottom middle/right | tall | no | 1 | a wide ring crossed by a stem, with a roof bar with an upright tick at each end and a bowl at the lower right
+U+1255 | ቕ | letter | bottom/middle middle, bottom/middle middle/right | tall | no | 1 | a wide ring crossed by a stem that bends left at its top, with a roof bar with an upright tick at each end
+U+1256 | ቖ | letter | top middle, bottom/middle left/middle, bottom/middle middle/right | tall | no | 1 | a wide ring crossed by a stem, with a small ring above it, and a roof bar with an upright tick at each end
+U+1258 | ቘ | letter | middle/top left/middle, middle/top middle/right, bottom right | tall | no | 1 | a wide ring crossed by a stem, with a roof bar with an upright tick at each end and an arm to the right that ends in a ring
+U+125A | ቚ | letter | middle/top left, middle/top middle | tall | no | 1 | a wide ring crossed by a stem, with a roof bar with an upright tick at each end and an arm to the right that steps down and ends in a tick
+U+125B | ቛ | letter | middle/top left/middle, middle/top middle/right | tall | no | 1 | a wide ring crossed by a stem, with a roof bar with an upright tick at each end and a foot bar with its left end turned down and a leg at its right end
+U+125C | ቜ | letter | middle/top left/middle, middle/top middle/right, bottom middle/right | tall | yes | 1 | a wide ring crossed by a stem, with a roof bar with an upright tick at each end, a bowl at the lower right and a foot to the left whose end turns down
+U+125D | ቝ | letter | middle/top left, middle/top middle | tall | no | 1 | a wide ring crossed by a stem, with a roof bar with an upright tick at each end and an arm to the right with a tick up in its middle and its end turned down
+U+1260 | በ | letter | none | normal | no | 1 | an arch
+U+1261 | ቡ | letter | none | normal | no | 1 | an arch, with an arm to the right that ends in an upright tick
+U+1262 | ቢ | letter | none | normal | yes/no | 1 | an arch, with a foot to the right that ends in an upright tick
+U+1263 | ባ | letter | none | normal | no | 1 | an arch, with the left leg shorter
+U+1264 | ቤ | letter | bottom middle/right | normal | no | 1 | an arch, with a bowl at the lower right
+U+1265 | ብ | letter | none | normal | no | 1 | an arch, with an arm to the left whose end turns down
+U+1266 | ቦ | letter | none | normal | no | 1 | an arch, with the right leg shorter
+U+1267 | ቧ | letter | none | normal | yes | 1 | an arch, with the left leg shorter and a foot bar whose ends turn down
+U+1268 | ቨ | letter | none | tall | no | 2 | an arch under a gap, with a roof bar with an upright tick at each end
+U+1269 | ቩ | letter | none | tall | no | 2 | an arch under a gap, with a roof bar with an upright tick at each end and an arm to the right that ends in an upright tick
+U+126A | ቪ | letter | none | tall | yes/no | 2 | an arch under a gap, with a roof bar with an upright tick at each end and a foot to the right that ends in an upright tick
+U+126B | ቫ | letter | none | tall | no | 2 | an arch under a gap, with a roof bar with an upright tick at each end and the left leg shorter
+U+126C | ቬ | letter | bottom right | tall | no | 2 | an arch under a gap, with a roof bar with an upright tick at each end and a bowl at the lower right
+U+126D | ቭ | letter | none | tall | no | 2 | an arch under a gap, with a roof bar with an upright tick at each end and an arm to the left whose end turns down
+U+126E | ቮ | letter | none | tall | no | 2 | an arch under a gap, with a roof bar with an upright tick at each end and the right leg shorter
+U+126F | ቯ | letter | none | tall | yes | 2 | an arch under a gap, with a roof bar with an upright tick at each end, the left leg shorter and a foot bar whose ends turn down
+U+1270 | ተ | letter | none | normal | no | 1 | like a cross with a high bar
+U+1271 | ቱ | letter | none | normal | no | 1 | like a cross with a high bar, and an arm to the right that ends in an upright tick
+U+1272 | ቲ | letter | none | normal | yes/no | 1 | like a cross with a high bar, and a foot to the right that ends in an upright tick
+U+1273 | ታ | letter | none | normal | yes | 1 | like a cross with a high bar, and a foot to the left whose end turns down
+U+1274 | ቴ | letter | bottom middle/right | normal | no | 1 | like a cross with a high bar, and a bowl at the lower right
+U+1275 | ት | letter | none | normal/tall | no | 1 | like a cross with a high bar, whose stem bends left at its top
+U+1276 | ቶ | letter | top middle | normal | no | 1 | like a cross with a high bar and a small ring on top
+U+1277 | ቷ | letter | none | normal | yes | 1 | like a cross with a high bar, and a foot bar whose ends turn down
+U+1278 | ቸ | letter | none | tall | no | 1 | like a cross with a high bar, and a roof bar with an upright tick at each end
+U+1279 | ቹ | letter | none | tall | no | 1 | like a cross with a high bar, and a roof bar with an upright tick at each end and an arm to the right that ends in an upright tick
+U+127A | ቺ | letter | none | tall | yes/no | 1 | like a cross with a high bar, and a roof bar with an upright tick at each end and a foot to the right that ends in an upright tick
+U+127B | ቻ | letter | none | tall | yes | 1 | like a cross with a high bar, and a foot to the left whose end turns down and a roof bar with an upright tick at each end
+U+127C | ቼ | letter | bottom middle/right | tall | no | 1 | like a cross with a high bar, and a roof bar with an upright tick at each end and a bowl at the lower right
+U+127D | ች | letter | none | tall | no | 1 | like a cross with a high bar, whose stem bends left at its top, and a roof bar with an upright tick at each end
+U+127E | ቾ | letter | top middle | tall | no | 1 | like a cross with a high bar and a small ring above it, and a roof bar with an upright tick at each end
+U+127F | ቿ | letter | none | tall | yes | 1 | like a cross with a high bar, and a roof bar with an upright tick at each end and a foot bar whose ends turn down
+U+1280 | ኀ | letter | none | normal | no | 1 | a stem that bends left at its top, with a side arm whose end turns down
+U+1281 | ኁ | letter | none | normal | no | 1 | a stem that bends left at its top, with a side arm whose end turns down, and an arm to the right whose end turns down
+U+1282 | ኂ | letter | none | normal | yes/no | 1 | a stem that bends left at its top, with a side arm whose end turns down, and a foot to the right that ends in an upright tick
+U+1283 | ኃ | letter | none | normal | yes | 1 | a stem that bends left at its top, with a side arm whose end turns down, and a foot to the left whose end turns down
+U+1284 | ኄ | letter | bottom middle/right | normal | no | 1 | a stem that bends left at its top, with a side arm whose end turns down, and a bowl at the lower right
+U+1285 | ኅ | letter | none | normal | no | 1 | a stem that bends left at its top, with a curved side arm
+U+1286 | ኆ | letter | top middle/right | normal | no | 1 | a long hook with a ring at its top end and a stepped foot, and an arm to the left whose end turns down
+U+1287 | ኇ | letter | top middle/right | normal | yes/no | 1 | a long hook with a ring at its top end and a stepped foot, and an arm to the left whose end turns down and a foot to the left that ends in an upright tick
+U+1288 | ኈ | letter | bottom/middle right | normal | no | 1 | a stem that bends left at its top, with a side arm whose end turns down, and an arm to the right that ends in a ring
+U+128A | ኊ | letter | none | normal | no | 1 | a stem that bends left at its top, with a side arm whose end turns down, and an arm to the right that steps down and ends in a tick
+U+128B | ኋ | letter | none | normal | no | 1 | a stem that bends left at its top, with a side arm whose end turns down, and a foot bar with its left end turned down and a leg at its right end
+U+128C | ኌ | letter | bottom middle/right | normal | yes | 1 | a stem that bends left at its top, with a side arm whose end turns down, and a bowl at the lower right and a foot to the left whose end turns down
+U+128D | ኍ | letter | none | normal | no | 1 | a stem that bends left at its top, with a side arm whose end turns down, and an arm to the right with a tick up in its middle and its end turned down
+U+1290 | ነ | letter | none | normal | no | 1 | a stem that bends left at its top
+U+1291 | ኑ | letter | none | normal | no | 1 | a stem that bends left at its top, with an arm to the right whose end turns down
+U+1292 | ኒ | letter | none | normal | yes/no | 1 | a stem that bends left at its top, with a foot to the right that ends in an upright tick
+U+1293 | ና | letter | none | normal | no | 1 | a hook open to the right, with a stepped foot
+U+1294 | ኔ | letter | bottom middle | normal | no | 1 | a small curve that turns into a slanting stem, with a bowl at the lower right
+U+1295 | ን | letter | none | normal | no | 1 | a hook that turns down, then a step into a slanting stem
+U+1296 | ኖ | letter | top middle/right | normal | no | 1 | a hook open to the right, with a stepped foot and a ring at its top
+U+1297 | ኗ | letter | none | normal | yes | 1 | a hook open to the right, with a stepped foot, and a foot bar whose ends turn down
+U+1298 | ኘ | letter | none | normal | no | 1 | a stem that bends left at its top, with a roof bar with an upright tick at each end
+U+1299 | ኙ | letter | none | normal | no | 1 | a stem that bends left at its top, with a roof bar with an upright tick at each end and an arm to the right whose end turns down
+U+129A | ኚ | letter | none | normal | yes/no | 1 | a stem that bends left at its top, with a roof bar with an upright tick at each end and a foot to the right that ends in an upright tick
+U+129B | ኛ | letter | none | normal/tall | no | 1 | a hook open to the right, with a stepped foot, and a roof bar with an upright tick at each end
+U+129C | ኜ | letter | bottom middle/right | normal/tall | no | 1 | a short stem that steps right into a slanting stem, with a bowl at the lower right and a roof bar with an upright tick at each end
+U+129D | ኝ | letter | none | normal/tall | no | 1 | a hook that turns down, then a step into a slanting stem, with a roof bar whose ends turn up
+U+129E | ኞ | letter | middle/top middle/right | normal/tall | no | 1 | a hook open to the right, with a stepped foot and a ring at its top, and a roof bar with an upright tick at each end
+U+129F | ኟ | letter | none | normal/tall | yes | 1 | a hook open to the right, with a stepped foot, and a roof bar with an upright tick at each end and a foot bar whose ends turn down
+U+12A0 | አ | letter | none | normal | no | 1 | a small curve that turns into a slanting stem, with a curved leg to the right
+U+12A1 | ኡ | letter | none | normal | no | 1 | a small curve that turns into a slanting stem, with a curved leg to the right, and an arm to the right whose end turns down
+U+12A2 | ኢ | letter | none | normal | yes/no | 1 | a small curve that turns into a slanting stem, with a curved leg to the right, and a foot to the right that ends in an upright tick
+U+12A3 | ኣ | letter | none | normal | no | 1 | a small curve that turns into a slanting stem, with a curved leg to the right, and the left leg shorter
+U+12A4 | ኤ | letter | bottom middle/right | normal | no | 1 | a small curve that turns into a slanting stem, with a curved leg to the right, and a bowl at the lower right
+U+12A5 | እ | letter | none | normal | no | 1 | a small curve that turns into a slanting stem, with a curved leg to the right and a step near the top
+U+12A6 | ኦ | letter | none | normal | no | 1 | a small curve that turns into a slanting stem, with a curved leg to the right, and the right leg shorter
+U+12A7 | ኧ | letter | none | normal | no | 1 | a small curve that turns into a slanting stem, with a curved leg to the right, and a roof bar with an upright tick at each end
+U+12A8 | ከ | letter | none | normal | no | 1 | an arch with a small curve that comes down from its upper left
+U+12A9 | ኩ | letter | none | normal | no | 1 | an arch with a small curve that comes down from its upper left, and an arm to the right that ends in an upright tick
+U+12AA | ኪ | letter | none | normal | yes/no | 1 | an arch with a small curve that comes down from its upper left, and a foot to the right that ends in an upright tick
+U+12AB | ካ | letter | none | normal | no | 1 | an arch with a small curve that comes down from its upper left, and the left leg shorter
+U+12AC | ኬ | letter | bottom right | normal | no | 1 | an arch with a small curve that comes down from its upper left, and a bowl at the lower right
+U+12AD | ክ | letter | none | normal | no | 1 | an arch with a small curve that comes down from its upper left, and the left leg broken into a hook
+U+12AE | ኮ | letter | none | normal | no | 1 | an arch with a small curve that comes down from its upper left, and the right leg shorter
+U+12AF | ኯ | letter | none | normal | no | 1 | an arch with a small curve that comes down from its upper left, and the right leg shorter and an arm to the left that ends in an upright tick
+U+12B0 | ኰ | letter | bottom/middle right | normal | no | 1 | an arch with a small curve that comes down from its upper left, and an arm to the right that ends in a ring
+U+12B2 | ኲ | letter | none | normal | no | 1 | an arch with a small curve that comes down from its upper left, and an arm to the right that steps down and ends in a tick
+U+12B3 | ኳ | letter | none | normal | no | 1 | an arch with a small curve that comes down from its upper left, and a foot bar with its left end turned down and a leg at its right end
+U+12B4 | ኴ | letter | bottom right | normal | yes | 1 | an arch with a small curve that comes down from its upper left, and the left leg shorter, a bowl at the lower right and a foot to the left whose end turns down
+U+12B5 | ኵ | letter | none | normal | no | 1 | an arch with a small curve that comes down from its upper left, and an arm to the right with a tick up in its middle and its end turned down
+U+12B8 | ኸ | letter | none | tall | no | 1 | an arch with a small curve that comes down from its upper left, and a roof bar with an upright tick at each end
+U+12B9 | ኹ | letter | none | tall | no | 1 | an arch with a small curve that comes down from its upper left, and a roof bar with an upright tick at each end and an arm to the right whose end turns down
+U+12BA | ኺ | letter | none | tall | yes/no | 1 | an arch with a small curve that comes down from its upper left, and a roof bar with an upright tick at each end and a foot to the right that ends in an upright tick
+U+12BB | ኻ | letter | none | tall | no | 1 | an arch with a small curve that comes down from its upper left, and a roof bar with an upright tick at each end and the left leg shorter
+U+12BC | ኼ | letter | bottom right | tall | no | 1 | an arch with a small curve that comes down from its upper left, and a roof bar with an upright tick at each end and a bowl at the lower right
+U+12BD | ኽ | letter | none | tall | no | 1 | an arch with a small curve that comes down from its upper left, and a roof bar with an upright tick at each end and the left leg broken into a hook
+U+12BE | ኾ | letter | none | tall | no | 1 | an arch with a small curve that comes down from its upper left, and a roof bar with an upright tick at each end and the right leg shorter
+U+12C0 | ዀ | letter | bottom/middle right | tall | no | 1 | an arch with a small curve that comes down from its upper left, and a roof bar with an upright tick at each end and an arm to the right that ends in a ring
+U+12C2 | ዂ | letter | none | tall | no | 1 | an arch with a small curve that comes down from its upper left, and a roof bar with an upright tick at each end and an arm to the right that steps down and ends in a tick
+U+12C3 | ዃ | letter | none | tall | yes | 1 | an arch with a small curve that comes down from its upper left, and a roof bar with an upright tick at each end, the left leg shorter and a foot bar whose ends turn down
+U+12C4 | ዄ | letter | bottom right | tall | yes | 1 | an arch with a small curve that comes down from its upper left, and a roof bar with an upright tick at each end, the left leg shorter, a bowl at the lower right and a foot to the left whose end turns down
+U+12C5 | ዅ | letter | none | tall | no | 1 | an arch with a small curve that comes down from its upper left, and a roof bar with an upright tick at each end and an arm to the right with a tick up in its middle and its end turned down
+U+12C8 | ወ | letter | middle left/middle, middle/top middle/right | normal | no | 1 | a tall ring with a stem in it
+U+12C9 | ዉ | letter | middle left/middle, middle/top middle | normal | no | 1 | a tall ring with a stem in it, and a foot to the right that ends in an upright tick
+U+12CA | ዊ | letter | middle/top left/middle, middle/top middle/right | normal | yes/no | 1 | two small bowls on both sides of a stem, with a foot to the right that ends in an upright tick
+U+12CB | ዋ | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | two small bowls on both sides of a stem
+U+12CC | ዌ | letter | middle/top left/middle, middle/top middle/right, bottom middle/right | normal | no | 1 | two small bowls on both sides of a stem, with a bowl at the lower right
+U+12CD | ው | letter | middle left/middle, middle/top middle | normal | no | 1 | a tall ring with a stem in it, and an arm to the right that ends in an upright tick
+U+12CE | ዎ | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | two small bowls on both sides of a stem whose foot runs to the left
+U+12CF | ዏ | letter | middle/top middle, middle/top right | normal | no | 1 | two small bowls on both sides of a stem whose foot runs to the left, with an arm to the left that ends in an upright tick
+U+12D0 | ዐ | letter | middle middle | normal | no | 1 | a tall ring
+U+12D1 | ዑ | letter | middle left/middle | normal | no | 1 | a tall ring, with an arm to the right whose end turns down
+U+12D2 | ዒ | letter | middle/top left/middle | normal | yes/no | 1 | like the digit 9 with a stepped slanting tail, and a foot to the right that ends in an upright tick
+U+12D3 | ዓ | letter | middle/top left/middle | normal | no | 1 | like the digit 9 with a stepped slanting tail
+U+12D4 | ዔ | letter | middle/top left/middle, bottom middle/right | normal | no | 1 | like the digit 9 with a stepped slanting tail, and a bowl at the lower right
+U+12D5 | ዕ | letter | bottom/middle middle | normal | no | 1 | a ring with a short stem on top
+U+12D6 | ዖ | letter | middle/top middle/right | normal | no | 1 | a ring with a tail that swings down to the left
+U+12D8 | ዘ | letter | none | normal | no | 1 | like Latin H
+U+12D9 | ዙ | letter | none | normal | no | 1 | like Latin H, with an arm to the right that ends in an upright tick
+U+12DA | ዚ | letter | none | normal | yes/no | 1 | like Latin H, with a foot to the right that ends in an upright tick
+U+12DB | ዛ | letter | none | normal | no | 1 | like Latin H, with the left leg shorter
+U+12DC | ዜ | letter | bottom middle/right | normal | no | 1 | like Latin H, with a bowl at the lower right
+U+12DD | ዝ | letter | none | normal | no | 1 | like Latin H whose left stem ends in a hook at the top
+U+12DE | ዞ | letter | none | normal | no | 1 | like Latin H, with the right leg shorter
+U+12DF | ዟ | letter | none | normal | yes | 1 | like Latin H, with a foot bar whose ends turn down and the left leg shorter
+U+12E0 | ዠ | letter | none | normal | no | 1 | like Latin H with a hook at the top of each stem
+U+12E1 | ዡ | letter | none | normal | no | 1 | like Latin H with a hook at the top of each stem, and an arm to the right whose end turns down
+U+12E2 | ዢ | letter | none | normal | yes/no | 1 | like Latin H with a hook at the top of each stem, and a foot to the right that ends in an upright tick
+U+12E3 | ዣ | letter | none | normal | no | 1 | like Latin H with a hook at the top of each stem, and the left leg shorter
+U+12E4 | ዤ | letter | bottom right | normal | no | 1 | like Latin H with a hook at the top of each stem, and a bowl at the lower right
+U+12E5 | ዥ | letter | none | tall | no | 1 | like Latin H with a hook at the top of each stem, and a roof bar whose ends turn up
+U+12E6 | ዦ | letter | none | normal | no | 1 | like Latin H with a hook at the top of each stem, and the right leg shorter
+U+12E7 | ዧ | letter | none | normal | yes | 1 | like Latin H with a hook at the top of each stem, and a foot bar whose ends turn down and the left leg shorter
+U+12E8 | የ | letter | middle/top middle | normal | no | 1 | a ring on a curved stem
+U+12E9 | ዩ | letter | middle/top left/middle | normal | no | 1 | a ring on a curved stem, with an arm to the right whose end turns down
+U+12EA | ዪ | letter | middle/top left/middle | normal | no | 1 | a ring on a curved stem, with an arm to the right that steps down and ends in a tick
+U+12EB | ያ | letter | middle/top middle | normal | yes/no | 1 | a ring on a curved stem, with a foot to the left that ends in an upright tick
+U+12EC | ዬ | letter | middle/top left/middle, bottom/middle middle/right | normal | no | 1 | a ring on a curved stem, with an arm to the right that ends in a ring
+U+12ED | ይ | letter | top middle | normal | yes | 1 | like Latin e with a wide open bowl, and a foot to the left whose end turns down
+U+12EE | ዮ | letter | middle/top left/middle | normal | no | 1 | a ring on a curved stem, with an arm to the right whose end turns down
+U+12EF | ዯ | letter | middle/top middle | normal | no | 1 | a ring on a curved stem, with an arm to the right whose end turns down and an arm to the left that ends in an upright tick
+U+12F0 | ደ | letter | top middle | normal | no | 1 | like Latin e on a bar, with a bar with its ends turned down
+U+12F1 | ዱ | letter | top left/middle | normal | no | 1 | like Latin e on a bar, with a bar with its left end turned down and a leg at its right end and an arm to the right whose end turns down
+U+12F2 | ዲ | letter | top left/middle | normal | yes/no | 1 | like Latin e on a bar, with a bar with its left end turned down and a leg at its right end and a foot to the right that ends in an upright tick
+U+12F3 | ዳ | letter | top middle | normal | no | 1 | like Latin e on a bar, with a bar with its left end turned down and a leg at its right end
+U+12F4 | ዴ | letter | top middle, bottom right | normal | no | 1 | like Latin e on a bar, with a ring under the right end of the bar
+U+12F5 | ድ | letter | top middle | normal | no | 1 | like Latin e on a bar, with an arm to the right whose end turns down
+U+12F6 | ዶ | letter | top middle | normal | no | 1 | like Latin e on a bar, with a bar with a long leg at its left end
+U+12F7 | ዷ | letter | top left/middle | normal | yes | 1 | like Latin e on a bar, with a bar with its left end turned down and a leg at its right end and a foot bar whose ends turn down
+U+12F8 | ዸ | letter | middle/top middle | normal/tall | no | 1 | like Latin e on a bar, with a short stem on top, and a bar with its ends turned down
+U+12F9 | ዹ | letter | middle/top left/middle | normal/tall | no | 1 | like Latin e on a bar, with a short stem on top, and a bar with its left end turned down and a leg at its right end and an arm to the right whose end turns down
+U+12FA | ዺ | letter | middle/top left/middle | normal/tall | yes/no | 1 | like Latin e on a bar, with a short stem on top, and a bar with its left end turned down and a leg at its right end and a foot to the right that ends in an upright tick
+U+12FB | ዻ | letter | middle/top middle | normal/tall | no | 1 | like Latin e on a bar, with a short stem on top, and a bar with its left end turned down and a leg at its right end
+U+12FC | ዼ | letter | middle/top middle, bottom right | normal | no | 1 | like Latin e on a bar, with a short stem on top, and a ring under the right end of the bar
+U+12FD | ዽ | letter | middle/top middle | normal/tall | no | 1 | like Latin e on a bar, with a short stem on top, and an arm to the right whose end turns down
+U+12FE | ዾ | letter | middle/top middle | normal/tall | no | 1 | like Latin e on a bar, with a short stem on top, and a bar with a long leg at its left end
+U+12FF | ዿ | letter | middle/top left/middle | normal/tall | yes | 1 | like Latin e on a bar, with a short stem on top, and a bar with its left end turned down and a leg at its right end and a foot bar whose ends turn down
+U+1300 | ጀ | letter | middle/top middle | normal/tall | yes/no | 1 | like Latin e on a bar, hung from a roof, with a bar with its ends turned down and a roof bar with an upright tick at each end
+U+1301 | ጁ | letter | middle/top left/middle | normal/tall | no | 1 | like Latin e on a bar, hung from a roof, with a bar with its left end turned down and a leg at its right end, a roof bar with an upright tick at each end and an arm to the right whose end turns down
+U+1302 | ጂ | letter | middle/top middle | normal/tall | yes/no | 1 | like Latin e on a bar, hung from a roof, with a bar with its left end turned down and a leg at its right end, a roof bar with an upright tick at each end and a foot to the right that ends in an upright tick
+U+1303 | ጃ | letter | middle/top middle | normal/tall | no | 1 | like Latin e on a bar, hung from a roof, with a bar with its left end turned down and a leg at its right end and a roof bar with an upright tick at each end
+U+1304 | ጄ | letter | middle/top middle, bottom right | normal/tall | no | 1 | like Latin e on a bar, hung from a roof, with a ring under the right end of the bar and a roof bar with an upright tick at each end
+U+1305 | ጅ | letter | middle/top middle | normal/tall | yes/no | 1 | like Latin e on a bar, hung from a roof, with a roof bar with an upright tick at each end and an arm to the right whose end turns down
+U+1306 | ጆ | letter | middle/top middle | normal/tall | no | 1 | like Latin e on a bar, hung from a roof, with a bar with a long leg at its left end and a roof bar with an upright tick at each end
+U+1307 | ጇ | letter | middle/top middle | normal/tall | yes | 1 | like Latin e on a bar, hung from a roof, with a bar with its left end turned down and a leg at its right end, a roof bar with an upright tick at each end and a foot bar whose ends turn down
+U+1308 | ገ | letter | none | normal | no | 1 | a half arch that comes from the left, its left end turned down
+U+1309 | ጉ | letter | none | normal | no | 1 | a half arch that comes from the left, its left end turned down, with an arm to the right whose end turns down
+U+130A | ጊ | letter | none | normal | yes/no | 1 | a half arch that comes from the left, its left end turned down, with a foot to the right that ends in an upright tick
+U+130B | ጋ | letter | none | normal | yes | 1 | a bow open to the left, both its ends turned down
+U+130C | ጌ | letter | bottom right | normal | no | 1 | a half arch that comes from the left, its left end turned down, with a bowl at the lower right
+U+130D | ግ | letter | top left/middle | normal | no | 1 | a half arch with a ring at its left end
+U+130E | ጎ | letter | none | normal | no | 1 | a half arch that comes from the left, its left end turned down, and a short stem on top
+U+130F | ጏ | letter | none | normal | yes/no | 1 | a half arch that comes from the left, its left end turned down, and a short stem on top, with a foot to the left that ends in an upright tick
+U+1310 | ጐ | letter | bottom/middle right | normal | no | 1 | a half arch that comes from the left, its left end turned down, and a short stem on top, with an arm to the right that ends in a ring
+U+1312 | ጒ | letter | none | normal | no | 1 | a half arch that comes from the left, its left end turned down, with an arm to the right that steps down and ends in a tick
+U+1313 | ጓ | letter | none | normal | no | 1 | two half arches, one hanging from the other, their left ends turned down
+U+1314 | ጔ | letter | bottom right | normal | yes | 1 | a half arch that comes from the left, its left end turned down, with a bowl at the lower right and a foot to the left whose end turns down
+U+1315 | ጕ | letter | none | normal | no | 1 | a half arch that comes from the left, its left end turned down, with an arm to the right with a tick up in its middle and its end turned down
+U+1318 | ጘ | letter | none | normal | no | 1 | a half arch that comes from the left, its left end turned down, with a roof bar with an upright tick at each end
+U+1319 | ጙ | letter | none | normal | no | 1 | a half arch that comes from the left, its left end turned down, with a roof bar with an upright tick at each end and an arm to the right whose end turns down
+U+131A | ጚ | letter | none | normal | yes/no | 1 | a half arch that comes from the left, its left end turned down, with a roof bar with an upright tick at each end and a foot to the right that ends in an upright tick
+U+131B | ጛ | letter | none | normal | yes | 1 | a bow open to the left, both its ends turned down, with a roof bar with an upright tick at each end
+U+131C | ጜ | letter | bottom right | normal | no | 1 | a half arch that comes from the left, its left end turned down, with a roof bar with an upright tick at each end and a bowl at the lower right
+U+131D | ጝ | letter | middle/top left/middle | normal | no | 1 | a half arch with a ring at its left end, and a roof bar with an upright tick at each end
+U+131E | ጞ | letter | top middle | tall | no | 1 | a half arch that comes from the left, its left end turned down, with a small ring above it, and a roof bar with an upright tick at each end
+U+131F | ጟ | letter | none | normal | yes | 1 | a half arch that comes from the left, its left end turned down, with a roof bar with an upright tick at each end and a foot bar whose ends turn down
+U+1320 | ጠ | letter | none | normal | no | 1 | an arch on three legs
+U+1321 | ጡ | letter | none | normal | no | 1 | an arch on three legs, with an arm to the right that ends in an upright tick
+U+1322 | ጢ | letter | none | normal | yes/no | 1 | an arch on three legs, with a foot to the right that ends in an upright tick
+U+1323 | ጣ | letter | none | normal | no | 1 | an arch on three legs, with the left and middle legs shorter
+U+1324 | ጤ | letter | bottom right | normal | no | 1 | an arch on three legs, with a bowl at the lower right
+U+1325 | ጥ | letter | none | normal | no | 1 | an arch on three legs, with the left and right legs shorter and a step in the middle leg
+U+1326 | ጦ | letter | none | normal | no | 1 | an arch on three legs, with the middle and right legs shorter
+U+1327 | ጧ | letter | none | normal | yes | 1 | an arch on three legs, with the left and middle legs shorter and a foot bar whose ends turn down
+U+1328 | ጨ | letter | bottom left, bottom middle, bottom right | normal | no | 1 | an arch on three legs, with a bowl at the foot of each leg
+U+1329 | ጩ | letter | bottom left, bottom middle, bottom right | normal | no | 1 | an arch on three legs, with a bowl at the foot of each leg and an arm to the right whose end turns down
+U+132A | ጪ | letter | bottom left, bottom middle | normal | yes | 1 | an arch on three legs, with a bowl at the foot of the left and middle legs and a foot to the right whose end turns down
+U+132B | ጫ | letter | middle left, middle middle, bottom right | normal | no | 1 | an arch on three legs, with the left and middle legs shorter and a bowl at the foot of each leg
+U+132C | ጬ | letter | middle/top right, bottom left, bottom middle, bottom middle/right | normal | no | 1 | an arch on three legs, with a bowl at the foot of each leg and an arm to the right that ends in a ring
+U+132D | ጭ | letter | middle right, middle left, bottom middle | normal | no | 1 | an arch on three legs, with the left and right legs shorter, a step in the middle leg and a bowl at the foot of each leg
+U+132E | ጮ | letter | middle middle, middle right, bottom left | normal | no | 1 | an arch on three legs, with the middle and right legs shorter and a bowl at the foot of each leg
+U+132F | ጯ | letter | middle left, middle middle | normal | yes | 1 | an arch on three legs, with the left and middle legs shorter, a bowl at the foot of the left and middle legs and a foot bar whose ends turn down
+U+1330 | ጰ | letter | middle/top middle | normal/tall | no | 1 | a ring on two curved legs, with a short stem on top
+U+1331 | ጱ | letter | middle/top left/middle | normal/tall | no | 1 | a ring on two curved legs, with a short stem on top, and an arm to the right whose end turns down
+U+1332 | ጲ | letter | middle/top left/middle | normal/tall | yes/no | 1 | a ring on two curved legs, with a short stem on top, and a foot to the right that ends in an upright tick
+U+1333 | ጳ | letter | middle/top middle | normal/tall | no | 1 | a ring on two curved legs, with a short stem on top, and the left leg shorter
+U+1334 | ጴ | letter | middle/top left/middle, bottom right | normal/tall | no | 1 | a ring on two curved legs, with a short stem on top, whose right leg ends in a ring
+U+1335 | ጵ | letter | middle/top left/middle | normal/tall | no | 1 | a ring on two curved legs, with a short stem on top, and an arm to the right whose end turns down
+U+1336 | ጶ | letter | middle/top middle | normal/tall | no | 1 | a ring on two curved legs, with a short stem on top, and the right leg shorter
+U+1337 | ጷ | letter | middle/top left/middle | normal/tall | yes | 1 | a ring on two curved legs, with a short stem on top, and the left leg shorter and a foot bar whose ends turn down
+U+1338 | ጸ | letter | top middle | normal | no | 1 | a ring on two curved legs
+U+1339 | ጹ | letter | top left/middle | normal | no | 1 | a ring on two curved legs, with an arm to the right whose end turns down
+U+133A | ጺ | letter | top left/middle | normal | yes/no | 1 | a ring on two curved legs, with a foot to the right that ends in an upright tick
+U+133B | ጻ | letter | top middle | normal | no | 1 | a ring on two curved legs, with the left leg shorter
+U+133C | ጼ | letter | top left/middle, bottom right | normal | no | 1 | a ring on two curved legs, whose right leg ends in a ring
+U+133D | ጽ | letter | top left/middle | normal | no | 1 | a ring on two curved legs, with an arm to the right whose end turns down
+U+133E | ጾ | letter | top middle | normal | no | 1 | a ring on two curved legs, with the right leg shorter
+U+133F | ጿ | letter | top left/middle | normal | yes | 1 | a ring on two curved legs, with the left leg shorter and a foot bar whose ends turn down
+U+1340 | ፀ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a tall ring with a bar across it
+U+1341 | ፁ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | a tall ring with a bar across it, and an arm to the right whose end turns down
+U+1342 | ፂ | letter | top left/middle, middle/top left/middle | normal | yes/no | 1 | a ring with a bar across it and a tail that leans to the left, and a foot to the right that ends in an upright tick
+U+1343 | ፃ | letter | top middle, middle/top middle | normal | no | 1 | a ring with a bar across it and a tail that leans to the left
+U+1344 | ፄ | letter | top left/middle, middle/top left/middle, bottom middle/right | normal | no | 1 | a ring with a bar across it and a tail that leans to the left, and a bowl at the lower right
+U+1345 | ፅ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a ring with a bar across it and a short stem on top
+U+1346 | ፆ | letter | top middle/right, middle/top middle/right | normal | no | 1 | a ring with a bar across it and a tail that swings down to the left
+U+1347 | ፇ | letter | top middle/right, middle/top middle/right | normal | no | 1 | a ring with a bar across it and a tail that swings down to the left, and an arm to the left that ends in an upright tick
+U+1348 | ፈ | letter | bottom/middle left/middle | normal | yes/no | 1 | a ring at the foot of a long curve, with a foot to the right that ends in an upright tick
+U+1349 | ፉ | letter | middle left/middle | normal | no | 1 | a ring in the middle of a long curve, with a short curved leg, and an arm to the right that ends in an upright tick
+U+134A | ፊ | letter | bottom/middle left/middle | normal | no | 1 | a ring at the foot of a long curve, whose foot curls up at the right
+U+134B | ፋ | letter | middle left/middle | normal | no | 1 | a long curve that closes to a ring at the left of a stem, with an arm to the right whose end turns down
+U+134C | ፌ | letter | bottom/middle left/middle, bottom right | normal | no | 1 | a ring at the foot of a long curve, with an arm to the right that ends in a ring
+U+134D | ፍ | letter | middle left/middle | normal | no | 1 | like Latin C with a stem that curves out of its middle
+U+134E | ፎ | letter | top middle/right, bottom left/middle | normal | yes/no | 1 | a tall hook with a ring at its top and a small bowl at its foot, and a foot to the right that ends in an upright tick
+U+134F | ፏ | letter | middle left/middle | normal | yes | 1 | a long curve that closes to a ring at the left of a stem, with an arm to the right whose end turns down and a foot bar whose ends turn down
+U+1350 | ፐ | letter | none | normal | no | 1 | like Latin T with the ends of its bar turned down
+U+1351 | ፑ | letter | none | normal | no | 1 | like Latin T with the ends of its bar turned down, and an arm to the right that ends in an upright tick
+U+1352 | ፒ | letter | none | normal | yes/no | 1 | like Latin T with the ends of its bar turned down, and a foot to the right that ends in an upright tick
+U+1353 | ፓ | letter | none | normal | yes | 1 | like Latin T with the ends of its bar turned down, and a foot to the left whose end turns down
+U+1354 | ፔ | letter | bottom middle/right | normal | no | 1 | like Latin T with the ends of its bar turned down, and a bowl at the lower right
+U+1355 | ፕ | letter | none | normal | no | 1 | like Latin T with the ends of its bar turned down, and a step in its stem
+U+1356 | ፖ | letter | none | normal | no | 1 | like Latin T with the ends of its bar turned down, and a stem that swings to the left
+U+1357 | ፗ | letter | none | normal | yes | 1 | like Latin T with the ends of its bar turned down, and a foot bar whose ends turn down
+U+1358 | ፘ | letter | none | normal/tall | no | 1 | a curve that ends in a wide bowl open at the top, with a roof bar whose ends turn up
+U+1359 | ፙ | letter | middle left, middle/top middle/right | tall | yes/no | 1 | two small bowls on one bar, the right one with a slanting tail, and a roof bar whose ends turn up and a foot to the right that ends in an upright tick
+U+135A | ፚ | letter | bottom/middle left/middle | normal/tall | no | 1 | a ring at the foot of a long curve, whose foot curls up at the right, with a roof bar whose ends turn up
+U+135D | ◌፝ | above | 0 | small | no | 3 | a long consonant and a long vowel: three dots above, one over two
+U+135E | ◌፞ | above | 0 | small | no | 1 | a long vowel: a dot above
+U+135F | ◌፟ | above | 0 | small | no | 2 | a long consonant: two dots above
+U+1360 | ፠ | letter | none | normal | no | 5 | a slanting cross with a dot in each of its four openings
+U+1361 | ፡ | letter | none | normal | no | 2 | two dots, one above the other
+U+1362 | ። | letter | none | normal | no | 4 | four dots in a square
+U+1363 | ፣ | letter | none | normal | no | 3 | two dots, one above the other, under a bar
+U+1364 | ፤ | letter | none | normal | no | 4 | two dots, one above the other, between two bars
+U+1365 | ፥ | letter | none | normal | no | 3 | a bar between two dots
+U+1366 | ፦ | letter | none | normal | no | 3 | two dots, one above the other, and a bar to their right
+U+1367 | ፧ | letter | none | normal | no | 3 | three dots, one above the other
+U+1368 | ፨ | letter | none | normal | no | 7 | seven dots: one in the middle and six around it
+U+1369 | ፩ | letter | bottom/middle middle | normal | yes | 3 | a ring with a curved horn: the number one, between two bars whose ends turn down
+U+136A | ፪ | letter | middle/top middle, bottom/middle middle | normal | yes | 3 | a tall curve with a ring at its top and one at its foot: the number two, between two bars whose ends turn down
+U+136B | ፫ | letter | none | normal | yes | 3 | a half arch whose right end turns down: the number three, between two bars whose ends turn down
+U+136C | ፬ | letter | middle middle | normal | yes | 3 | a narrow ring: the number four, between two bars whose ends turn down
+U+136D | ፭ | letter | none | normal | yes | 3 | a curve that swings left and back, with an arm above and a foot below: the number five, between two bars whose ends turn down
+U+136E | ፮ | letter | bottom/middle middle/right | normal | yes | 3 | a bar with a tick at its left end, then a slanting stem with a bowl: the number six, between two bars whose ends turn down
+U+136F | ፯ | letter | none | normal | yes | 3 | a hook that turns into a foot with an upright tick: the number seven, between two bars whose ends turn down
+U+1370 | ፰ | letter | none | normal | yes | 3 | a stem between two smaller bars whose ends turn down: the number eight, between two bars whose ends turn down
+U+1371 | ፱ | letter | bottom/middle middle | normal | yes | 3 | like Latin U with a bar across it: the number nine, between two bars whose ends turn down
+U+1372 | ፲ | letter | none | normal | yes | 3 | a stem: the number ten, between two bars whose ends turn down
+U+1373 | ፳ | letter | none | normal | yes | 3 | a bar whose ends turn down, on a curved stem with a second leg: the number twenty, between two bars whose ends turn down
+U+1374 | ፴ | letter | none | normal | yes | 3 | like Latin u and n joined: the number thirty, between two bars whose ends turn down
+U+1375 | ፵ | letter | none | normal | yes | 3 | like a small Latin w whose right stem runs down to the left: the number forty, between two bars whose ends turn down
+U+1376 | ፶ | letter | none | normal | yes | 3 | like Latin y: the number fifty, between two bars whose ends turn down
+U+1377 | ፷ | letter | none | normal | yes | 3 | a zigzag between two smaller bars whose ends turn down: the number sixty, between two bars whose ends turn down
+U+1378 | ፸ | letter | middle/top middle/right | normal | yes | 3 | like Latin C with a ring at its top and an upright tick at its foot: the number seventy, between two bars whose ends turn down
+U+1379 | ፹ | letter | none | normal | yes | 3 | a wide bar whose ends turn down, on two stems: the number eighty, between two bars whose ends turn down
+U+137A | ፺ | letter | none | normal | yes | 3 | a hook that turns down, then a step into a slanting stem: the number ninety, between two bars whose ends turn down
+U+137B | ፻ | letter | middle/top middle | normal | yes | 3 | a ring on a curved stem: the number hundred, between two bars whose ends turn down
+U+137C | ፼ | letter | middle/top left, middle/top right | normal | yes | 3 | two rings on curved stems, joined by a slanting bar: the number ten thousand, between two bars whose ends turn down
+U+1380 | ᎀ | letter | middle left, middle/top middle, middle/top right | normal | no | 1 | two tall bowls hanging from one bar, with an arm to the right that ends in a ring
+U+1381 | ᎁ | letter | middle/top left, middle/top middle | normal | no | 1 | two small bowls on one bar, the right one with a slanting tail, and an arm to the right that steps down and ends in a tick
+U+1382 | ᎂ | letter | middle/top left, middle/top middle/right, bottom right | normal | yes | 1 | two small bowls on one bar, the right one with a slanting tail, and a bowl at the lower right and a foot to the left whose end turns down
+U+1383 | ᎃ | letter | middle/top left, middle/top middle, middle/top right | normal | no | 1 | two small bowls on one bar, the left one with a slanting tail, and an arm to the right that ends in a ring
+U+1384 | ᎄ | letter | bottom/middle right | normal | no | 1 | an arch, with an arm to the right that ends in a ring
+U+1385 | ᎅ | letter | none | normal | no | 1 | an arch, with an arm to the right that steps down and ends in a tick
+U+1386 | ᎆ | letter | bottom middle/right | normal | yes | 1 | an arch, with the left leg shorter, a bowl at the lower right and a foot to the left whose end turns down
+U+1387 | ᎇ | letter | bottom/middle right | normal | no | 1 | an arch, with an arm to the left whose end turns down and an arm to the right that ends in a ring
+U+1388 | ᎈ | letter | middle/top right, bottom/middle left | normal | yes/no | 1 | a ring at the foot of a long curve, with a foot to the right that ends in an upright tick and an arm to the right that ends in a ring
+U+1389 | ᎉ | letter | bottom/middle left | normal | yes/no | 1 | a ring at the foot of a long curve, with a foot to the right that ends in an upright tick and an arm to the right that steps down and ends in a tick
+U+138A | ᎊ | letter | middle left, bottom/middle right | normal | no | 1 | a long curve that closes to a ring at the left of a stem, with an arm to the right that ends in a ring
+U+138B | ᎋ | letter | middle/top right | normal | no | 1 | like Latin C with a stem in it that bends into a ring
+U+138C | ᎌ | letter | bottom/middle right | normal | no | 1 | like Latin T with the ends of its bar turned down, and an arm to the right that ends in a ring
+U+138D | ᎍ | letter | none | normal | no | 1 | like Latin T with the ends of its bar turned down, and an arm to the right that steps down and ends in a tick
+U+138E | ᎎ | letter | bottom middle/right | normal | yes | 1 | like Latin T with the ends of its bar turned down, and a bowl at the lower right and a foot to the left whose end turns down
+U+138F | ᎏ | letter | bottom/middle right | normal | no | 1 | like Latin T with the ends of its bar turned down, and a step in its stem and an arm to the right that ends in a ring
+U+1390 | ᎐ | letter | none | normal | no | 1 | a dot on the line
+U+1391 | ᎑ | letter | none | normal | no | 1 | a small cup on the line
+U+1392 | ᎒ | letter | none | normal | no | 3 | three dots, one above the other
+U+1393 | ᎓ | letter | none | normal | no | 2 | two dots, one above the other, low
+U+1394 | ᎔ | letter | none | normal | no | 1 | a small arch on the line
+U+1395 | ᎕ | letter | none | normal | no | 1 | a long bar on the line whose right end curls up
+U+1396 | ᎖ | letter | none | normal | no | 1 | a short bar on the line whose right end curls up
+U+1397 | ᎗ | letter | none | normal | no | 1 | a long bar on the line
+U+1398 | ᎘ | letter | none | normal | no | 1 | a small cup on the line with a long bar to its right
+U+1399 | ᎙ | letter | none | normal | no | 1 | a stem, with an arm to the right that ends in an upright tick
+U+2D80 | ⶀ | letter | middle right | normal | no | 1 | like the Greek letter lambda, with a curved left leg, and an arm to the right that ends in a ring and an arm to the left that ends in an upright tick
+U+2D81 | ⶁ | letter | middle/top left/middle, middle/top right | normal | no | 1 | two small bowls on one bar, the left one with a straight tail, and an arm to the left that ends in an upright tick
+U+2D82 | ⶂ | letter | top right | normal | yes/no | 1 | like Latin C with a ring at its top, and a foot to the right that ends in an upright tick and an arm to the left that ends in an upright tick
+U+2D83 | ⶃ | letter | none | normal | no | 1 | an arch with a short stem on top, and the right leg shorter and an arm to the left that ends in an upright tick
+U+2D84 | ⶄ | letter | none | tall | no | 1 | an arch hung from a short stem, with a roof bar with an upright tick at each end, the right leg shorter and an arm to the left that ends in an upright tick
+U+2D85 | ⶅ | letter | none | normal | no | 1 | an arch, with the right leg shorter and an arm to the left that ends in an upright tick
+U+2D86 | ⶆ | letter | top middle | normal | yes/no | 1 | like a cross with a high bar and a small ring on top, and a foot to the left that ends in an upright tick
+U+2D87 | ⶇ | letter | top middle | tall | yes/no | 1 | like a cross with a high bar and a small ring above it, and a roof bar with an upright tick at each end and a foot to the left that ends in an upright tick
+U+2D88 | ⶈ | letter | top middle/right | normal | yes/no | 1 | a hook open to the right, with a stepped foot and a ring at its top, and a foot to the left that ends in an upright tick
+U+2D89 | ⶉ | letter | middle/top middle/right | normal/tall | yes/no | 1 | a hook open to the right, with a stepped foot and a ring at its top, and a roof bar with an upright tick at each end and a foot to the left that ends in an upright tick
+U+2D8A | ⶊ | letter | none | normal | no | 1 | a small curve that turns into a slanting stem, with a curved leg to the right, and the right leg shorter and an arm to the left that ends in an upright tick
+U+2D8B | ⶋ | letter | none | normal | no | 1 | like Latin H, with the right leg shorter and an arm to the left that ends in an upright tick
+U+2D8C | ⶌ | letter | top middle | normal | no | 1 | like Latin e on a bar, with a bar with a long leg at its left end and an arm to the left that ends in an upright tick
+U+2D8D | ⶍ | letter | middle/top middle | normal/tall | no | 1 | like Latin e on a bar, with a short stem on top, and a bar with a long leg at its left end and an arm to the left that ends in an upright tick
+U+2D8E | ⶎ | letter | middle/top middle | normal/tall | no | 1 | like Latin e on a bar, hung from a roof, with a bar with a long leg at its left end, a roof bar with an upright tick at each end and an arm to the left that ends in an upright tick
+U+2D8F | ⶏ | letter | none | normal | no | 1 | an arch on three legs, with the middle and right legs shorter and an arm to the left that ends in an upright tick
+U+2D90 | ⶐ | letter | middle middle, middle right, bottom left/middle | normal | no | 1 | an arch on three legs, with the middle and right legs shorter, a bowl at the foot of each leg and an arm to the left that ends in an upright tick
+U+2D91 | ⶑ | letter | middle/top middle/right | normal/tall | no | 1 | a ring on two curved legs, with a short stem on top, and the right leg shorter and an arm to the left that ends in an upright tick
+U+2D92 | ⶒ | letter | none | normal | no | 1 | like Latin T with the ends of its bar turned down, and a stem that swings to the left and an arm to the left that ends in an upright tick
+U+2D93 | ⶓ | letter | bottom/middle right | normal | no | 1 | a half arch that comes from the left, its left end turned down, with a roof bar with an upright tick at each end and an arm to the right that ends in a ring
+U+2D94 | ⶔ | letter | none | normal | no | 1 | a half arch that comes from the left, its left end turned down, with a roof bar with an upright tick at each end and an arm to the right that steps down and ends in a tick
+U+2D95 | ⶕ | letter | bottom right | normal | yes | 1 | a half arch that comes from the left, its left end turned down, with a roof bar with an upright tick at each end, a bowl at the lower right and a foot to the left whose end turns down
+U+2D96 | ⶖ | letter | none | normal | no | 1 | a half arch that comes from the left, its left end turned down, with a roof bar with an upright tick at each end and an arm to the right with a tick up in its middle and its end turned down
+U+2DA0 | ⶠ | letter | none | tall | no | 1 | an arch hung from a short stem, with a roof bar with an upright tick at each end and an arm to the left whose end turns down
+U+2DA1 | ⶡ | letter | none | tall | no | 1 | an arch hung from a short stem, with a roof bar with an upright tick at each end, an arm to the left whose end turns down and an arm to the right that ends in an upright tick
+U+2DA2 | ⶢ | letter | none | tall | yes/no | 1 | an arch hung from a short stem, with a roof bar with an upright tick at each end, an arm to the left whose end turns down and a foot to the right that ends in an upright tick
+U+2DA3 | ⶣ | letter | none | tall | no | 1 | an arch hung from a short stem, with a roof bar with an upright tick at each end, the left leg shorter and an arm to the left whose end turns down
+U+2DA4 | ⶤ | letter | bottom right | tall | no | 1 | an arch hung from a short stem, with a roof bar with an upright tick at each end, an arm to the left whose end turns down and a bowl at the lower right
+U+2DA5 | ⶥ | letter | none | tall | no | 1 | an arch hung from a short slanting stem, with a roof bar with an upright tick at each end and an arm to the left whose end turns down
+U+2DA6 | ⶦ | letter | none | tall | no | 1 | an arch hung from a short stem, with a roof bar with an upright tick at each end, the right leg shorter and an arm to the left whose end turns down
+U+2DA8 | ⶨ | letter | none | tall | no | 1 | like a cross with a high bar, and a roof bar with an upright tick at each end and an arm to the left whose end turns down
+U+2DA9 | ⶩ | letter | none | tall | no | 1 | like a cross with a high bar, and a roof bar with an upright tick at each end, an arm to the right that ends in an upright tick and an arm to the left whose end turns down
+U+2DAA | ⶪ | letter | none | tall | yes/no | 1 | like a cross with a high bar, and a roof bar with an upright tick at each end, a foot to the right that ends in an upright tick and an arm to the left whose end turns down
+U+2DAB | ⶫ | letter | none | tall | yes | 1 | like a cross with a high bar, and an arm to the left whose end turns down, a foot to the left whose end turns down and a roof bar with an upright tick at each end
+U+2DAC | ⶬ | letter | bottom middle/right | tall | no | 1 | like a cross with a high bar, and a roof bar with an upright tick at each end, a bowl at the lower right and an arm to the left whose end turns down
+U+2DAD | ⶭ | letter | none | tall | no | 1 | like a cross with a high bar, whose stem bends left at its top, and a roof bar with an upright tick at each end and an arm to the left whose end turns down
+U+2DAE | ⶮ | letter | top middle | tall | no | 1 | like a cross with a high bar and a small ring above it, and a roof bar with an upright tick at each end and an arm to the left whose end turns down
+U+2DB0 | ⶰ | letter | none | normal | no | 1 | like Latin H with a hook at the top of each stem, and an arm to the left whose end turns down
+U+2DB1 | ⶱ | letter | none | normal | no | 1 | like Latin H with a hook at the top of each stem, and an arm to the left whose end turns down and an arm to the right whose end turns down
+U+2DB2 | ⶲ | letter | none | normal | yes/no | 1 | like Latin H with a hook at the top of each stem, and an arm to the left whose end turns down and a foot to the right that ends in an upright tick
+U+2DB3 | ⶳ | letter | none | normal | no | 1 | like Latin H with a hook at the top of each stem, and an arm to the left whose end turns down and the left leg shorter
+U+2DB4 | ⶴ | letter | bottom right | normal | no | 1 | like Latin H with a hook at the top of each stem, and an arm to the left whose end turns down and a bowl at the lower right
+U+2DB5 | ⶵ | letter | none | tall | no | 1 | like Latin H with a hook at the top of each stem, and an arm to the left whose end turns down and a roof bar whose ends turn up
+U+2DB6 | ⶶ | letter | none | normal | no | 1 | like Latin H with a hook at the top of each stem, and an arm to the left whose end turns down and the right leg shorter
+U+2DB8 | ⶸ | letter | bottom left/middle, bottom middle, bottom right | normal | no | 1 | an arch on three legs, with a bowl at the foot of each leg and an arm to the left whose end turns down
+U+2DB9 | ⶹ | letter | bottom left/middle, bottom middle, bottom right | normal | no | 1 | an arch on three legs, with a bowl at the foot of each leg, an arm to the right whose end turns down and an arm to the left whose end turns down
+U+2DBA | ⶺ | letter | bottom left/middle, bottom middle | normal | yes | 1 | an arch on three legs, with a bowl at the foot of the left and middle legs, a foot to the right whose end turns down and an arm to the left whose end turns down
+U+2DBB | ⶻ | letter | middle left/middle, middle middle, bottom right | normal | no | 1 | an arch on three legs, with the left and middle legs shorter, a bowl at the foot of each leg and an arm to the left whose end turns down
+U+2DBC | ⶼ | letter | middle/top right, bottom left/middle, bottom middle, bottom right | normal | no | 1 | an arch on three legs, with a bowl at the foot of each leg, an arm to the right that ends in a ring and an arm to the left whose end turns down
+U+2DBD | ⶽ | letter | middle right, middle left/middle, bottom middle/right | normal | no | 1 | an arch on three legs, with the left and right legs shorter, a step in the middle leg, a bowl at the foot of each leg and an arm to the left whose end turns down
+U+2DBE | ⶾ | letter | middle middle, middle right, bottom left/middle | normal | no | 1 | an arch on three legs, with the middle and right legs shorter, a bowl at the foot of each leg and an arm to the left whose end turns down
+U+2DC0 | ⷀ | letter | middle left/middle, middle middle/right | normal | no | 1 | a wide ring crossed by a stem, with two horns on top
+U+2DC1 | ⷁ | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | a wide ring crossed by a stem, with two horns on top and an arm to the right that ends in an upright tick
+U+2DC2 | ⷂ | letter | middle left/middle, middle middle/right | normal | yes/no | 1 | a wide ring crossed by a stem, with two horns on top and a foot to the right that ends in an upright tick
+U+2DC3 | ⷃ | letter | middle left/middle, middle middle/right | normal | yes | 1 | a wide ring crossed by a stem, with a foot to the left whose end turns down and two horns on top
+U+2DC4 | ⷄ | letter | middle/top left/middle, middle/top middle/right, bottom middle/right | normal | no | 1 | a wide ring crossed by a stem, with two horns on top and a bowl at the lower right
+U+2DC5 | ⷅ | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a wide ring crossed by a stem that bends left at its top, with two horns on top
+U+2DC6 | ⷆ | letter | middle/top middle, bottom/middle left/middle, bottom/middle middle/right | normal/tall | no | 1 | a wide ring crossed by a stem, with a small ring above it, and two horns on top
+U+2DC8 | ⷈ | letter | none | normal | no | 1 | an arch with a small curve that comes down from its upper left, and two horns on top
+U+2DC9 | ⷉ | letter | none | normal | no | 1 | an arch with a small curve that comes down from its upper left, and two horns on top and an arm to the right that ends in an upright tick
+U+2DCA | ⷊ | letter | none | normal | yes/no | 1 | an arch with a small curve that comes down from its upper left, and two horns on top and a foot to the right that ends in an upright tick
+U+2DCB | ⷋ | letter | none | normal | no | 1 | an arch with a small curve that comes down from its upper left, and the left leg shorter and two horns on top
+U+2DCC | ⷌ | letter | bottom right | normal | no | 1 | an arch with a small curve that comes down from its upper left, and two horns on top and a bowl at the lower right
+U+2DCD | ⷍ | letter | none | normal | no | 1 | an arch with a small curve that comes down from its upper left, and two horns on top and the left leg broken into a hook
+U+2DCE | ⷎ | letter | none | normal | no | 1 | an arch with a small curve that comes down from its upper left, and the right leg shorter and two horns on top
+U+2DD0 | ⷐ | letter | none | normal | no | 1 | an arch with a small curve that comes down from its upper left, and two horns on top and a roof bar with an upright tick at each end
+U+2DD1 | ⷑ | letter | none | normal | no | 1 | an arch with a small curve that comes down from its upper left, and two horns on top, a roof bar with an upright tick at each end and an arm to the right whose end turns down
+U+2DD2 | ⷒ | letter | none | normal | yes/no | 1 | an arch with a small curve that comes down from its upper left, and two horns on top, a roof bar with an upright tick at each end and a foot to the right that ends in an upright tick
+U+2DD3 | ⷓ | letter | none | normal | no | 1 | an arch with a small curve that comes down from its upper left, and two horns on top, a roof bar with an upright tick at each end and the left leg shorter
+U+2DD4 | ⷔ | letter | bottom right | normal | no | 1 | an arch with a small curve that comes down from its upper left, and two horns on top, a roof bar with an upright tick at each end and a bowl at the lower right
+U+2DD5 | ⷕ | letter | none | normal | no | 1 | an arch with a small curve that comes down from its upper left, and two horns on top, a roof bar with an upright tick at each end and the left leg broken into a hook
+U+2DD6 | ⷖ | letter | none | normal | no | 1 | an arch with a small curve that comes down from its upper left, and two horns on top, a roof bar with an upright tick at each end and the right leg shorter
+U+2DD8 | ⷘ | letter | none | normal | no | 1 | a half arch that comes from the left, its left end turned down, with two horns on top
+U+2DD9 | ⷙ | letter | none | normal | no | 1 | a half arch that comes from the left, its left end turned down, with two horns on top and an arm to the right whose end turns down
+U+2DDA | ⷚ | letter | none | normal | yes/no | 1 | a half arch that comes from the left, its left end turned down, with two horns on top and a foot to the right that ends in an upright tick
+U+2DDB | ⷛ | letter | none | normal | yes | 1 | a bow open to the left, both its ends turned down, with two horns on top
+U+2DDC | ⷜ | letter | bottom right | normal | no | 1 | a half arch that comes from the left, its left end turned down, with two horns on top and a bowl at the lower right
+U+2DDD | ⷝ | letter | middle/top left/middle | normal | no | 1 | a half arch with a ring at its left end, and two horns on top
+U+2DDE | ⷞ | letter | none | normal | no | 1 | a half arch that comes from the left, its left end turned down, on a short stem, with two horns on top
+U+AB01 | ꬁ | letter | middle/top left/middle | normal | no | 1 | an arch with a bar across it and a short stem on top, and an arm to the right that ends in an upright tick
+U+AB02 | ꬂ | letter | middle/top left/middle | normal | yes/no | 1 | an arch with a bar across it and a short stem on top, and a foot to the right that ends in an upright tick
+U+AB03 | ꬃ | letter | middle/top middle | normal | no | 1 | an arch with a bar across it and a short stem on top, and the left leg shorter
+U+AB04 | ꬄ | letter | middle/top left/middle, bottom middle/right | normal | no | 1 | an arch with a bar across it and a short stem on top, and a bowl at the lower right
+U+AB05 | ꬅ | letter | middle/top middle | normal | no | 1 | an arch with a bar across it and a short slanting stem on top
+U+AB06 | ꬆ | letter | middle/top middle | normal | no | 1 | an arch with a bar across it and a short stem on top, and the right leg shorter
+U+AB09 | ꬉ | letter | middle/top middle, middle/top left/middle | normal/tall | no | 1 | like Latin e on a bar, with a short stem on top, and a bar inside the ring, a bar with its left end turned down and a leg at its right end and an arm to the right whose end turns down
+U+AB0A | ꬊ | letter | middle/top middle, middle/top left/middle | normal/tall | yes/no | 1 | like Latin e on a bar, with a short stem on top, and a bar with its left end turned down and a leg at its right end, a bar inside the ring and a foot to the right that ends in an upright tick
+U+AB0B | ꬋ | letter | middle/top middle, middle/top middle | normal/tall | no | 1 | like Latin e on a bar, with a short stem on top, and a bar with its left end turned down and a leg at its right end and a bar inside the ring
+U+AB0C | ꬌ | letter | middle/top middle, middle/top middle, bottom right | normal | no | 1 | like Latin e on a bar, with a short stem on top, and a ring under the right end of the bar and a bar inside the ring
+U+AB0D | ꬍ | letter | middle/top middle, middle/top middle | normal/tall | no | 1 | like Latin e on a bar, with a short stem on top, and a bar inside the ring and an arm to the right whose end turns down
+U+AB0E | ꬎ | letter | middle/top middle, middle/top middle | normal/tall | no | 1 | like Latin e on a bar, with a short stem on top, and a bar with a long leg at its left end and a bar inside the ring
+U+AB11 | ꬑ | letter | none | tall | no | 2 | like Latin H, under a gap, with a roof bar with an upright tick at each end and an arm to the right that ends in an upright tick
+U+AB12 | ꬒ | letter | none | tall | yes/no | 2 | like Latin H, under a gap, with a roof bar with an upright tick at each end and a foot to the right that ends in an upright tick
+U+AB13 | ꬓ | letter | none | tall | no | 2 | like Latin H, under a gap, with a roof bar with an upright tick at each end and the left leg shorter
+U+AB14 | ꬔ | letter | bottom middle/right | tall | no | 2 | like Latin H, under a gap, with a roof bar with an upright tick at each end and a bowl at the lower right
+U+AB15 | ꬕ | letter | none | tall | no | 2 | like Latin H, under a gap, whose left stem ends in a hook at the top, with a roof bar with an upright tick at each end
+U+AB16 | ꬖ | letter | none | tall | no | 2 | like Latin H, under a gap, with a roof bar with an upright tick at each end and the right leg shorter
+U+AB20 | ꬠ | letter | bottom left, bottom middle, bottom right | tall | no | 2 | an arch on three legs, with a roof bar with an upright tick at each end and a bowl at the foot of each leg
+U+AB21 | ꬡ | letter | bottom left, bottom middle, bottom right | tall | no | 2 | an arch on three legs, with a roof bar with an upright tick at each end, a bowl at the foot of each leg and an arm to the right whose end turns down
+U+AB22 | ꬢ | letter | bottom left, bottom middle | tall | yes | 2 | an arch on three legs, with a bowl at the foot of the left and middle legs, a roof bar with an upright tick at each end and a foot to the right whose end turns down
+U+AB23 | ꬣ | letter | bottom/middle left, bottom/middle middle, bottom right | tall | no | 2 | an arch on three legs, with a roof bar with an upright tick at each end, the left and middle legs shorter and a bowl at the foot of each leg
+U+AB24 | ꬤ | letter | middle/top right, bottom left, bottom middle, bottom middle/right | tall | no | 2 | an arch on three legs, with a roof bar with an upright tick at each end, a bowl at the foot of each leg and an arm to the right that ends in a ring
+U+AB25 | ꬥ | letter | bottom/middle right, bottom/middle left, bottom middle | tall | no | 2 | an arch on three legs, with a roof bar with an upright tick at each end, the left and right legs shorter, a step in the middle leg and a bowl at the foot of each leg
+U+AB26 | ꬦ | letter | bottom/middle middle, bottom/middle right, bottom left | tall | no | 2 | an arch on three legs, with a roof bar with an upright tick at each end, the middle and right legs shorter and a bowl at the foot of each leg
+U+AB28 | ꬨ | letter | middle/top middle | tall | no | 2 | a ring on two curved legs, under a gap, with a roof bar with an upright tick at each end
+U+AB29 | ꬩ | letter | middle/top left/middle | tall | no | 2 | a ring on two curved legs, under a gap, with a roof bar with an upright tick at each end and an arm to the right that ends in an upright tick
+U+AB2A | ꬪ | letter | middle/top left/middle | tall | yes/no | 2 | a ring on two curved legs, under a gap, with a roof bar with an upright tick at each end and a foot to the right that ends in an upright tick
+U+AB2B | ꬫ | letter | middle/top middle | tall | no | 2 | a ring on two curved legs, under a gap, with a roof bar with an upright tick at each end and the left leg shorter
+U+AB2C | ꬬ | letter | middle/top left/middle, bottom right | tall | no | 2 | a ring on two curved legs, under a gap, whose right leg ends in a ring, with a roof bar with an upright tick at each end
+U+AB2D | ꬭ | letter | middle/top middle | tall | no | 2 | a ring on two curved legs, under a gap, with a roof bar with an upright tick at each end and an arm to the right whose end turns down
+U+AB2E | ꬮ | letter | middle/top middle | tall | no | 2 | a ring on two curved legs, under a gap, with a roof bar with an upright tick at each end and the right leg shorter
+U+1E7E0 | 𞟠 | letter | none | normal/tall | no | 1 | an arch on three legs, whose middle leg rises above it, with a roof bar with an upright tick at each end
+U+1E7E1 | 𞟡 | letter | none | normal/tall | no | 1 | an arch on three legs, whose middle leg rises above it, with a roof bar with an upright tick at each end and an arm to the right whose end turns down
+U+1E7E2 | 𞟢 | letter | none | normal/tall | yes/no | 1 | an arch on three legs, whose middle leg rises above it, with a roof bar with an upright tick at each end and a foot to the right that ends in an upright tick
+U+1E7E3 | 𞟣 | letter | none | normal/tall | no | 1 | an arch on three legs, whose middle leg rises above it, with a roof bar with an upright tick at each end and two legs shorter
+U+1E7E4 | 𞟤 | letter | bottom right | normal/tall | no | 1 | an arch on three legs, whose middle leg rises above it, with a roof bar with an upright tick at each end and a bowl at the lower right
+U+1E7E5 | 𞟥 | letter | none | normal/tall | no | 1 | an arch on three legs, whose middle leg rises above it and bends left at its top, with a roof bar with an upright tick at each end
+U+1E7E6 | 𞟦 | letter | none | normal/tall | no | 1 | an arch on three legs, whose middle leg rises above it, with a roof bar with an upright tick at each end and two legs shorter
+U+1E7E8 | 𞟨 | letter | bottom/middle right | normal | no | 1 | an arch on three legs, whose middle leg rises above it, with an arm to the right that ends in a ring
+U+1E7E9 | 𞟩 | letter | middle right | normal | yes/no | 1 | an arch on three legs, whose middle leg rises above it, with a foot to the right that ends in an upright tick and an arm to the right that ends in a ring
+U+1E7EA | 𞟪 | letter | middle right, bottom middle/right | normal | no | 1 | an arch on three legs, whose middle leg rises above it, with a bowl at the lower right and an arm to the right that ends in a ring
+U+1E7EB | 𞟫 | letter | bottom/middle right | normal/tall | no | 1 | an arch on three legs, whose middle leg rises above it, with an arm to the right that ends in a ring and a flag at the top that points left and up
+U+1E7ED | 𞟭 | letter | middle/top left, middle/top middle, bottom/middle right | normal | yes/no | 1 | two small bowls on one bar, the right one with a slanting tail, and a foot to the right that ends in an upright tick and an arm to the right that ends in a ring
+U+1E7EE | 𞟮 | letter | middle/top left, middle/top middle, bottom/middle right, bottom middle/right | normal | no | 1 | two small bowls on one bar, the right one with a slanting tail, and a bowl at the lower right and an arm to the right that ends in a ring
+U+1E7F0 | 𞟰 | letter | middle/top left, middle/top middle, middle/top right | normal | yes/no | 1 | a wide ring crossed by a stem, with a foot to the right that ends in an upright tick and an arm to the right that ends in a ring
+U+1E7F1 | 𞟱 | letter | middle/top left, middle/top middle, middle/top right, bottom middle | normal | no | 1 | a wide ring crossed by a stem, with a bowl at the lower right and an arm to the right that ends in a ring
+U+1E7F2 | 𞟲 | letter | middle/top left, middle/top middle, middle/top right | normal/tall | no | 1 | a wide ring crossed by a stem, with a flag at the top that points left and up and an arm to the right that ends in a ring
+U+1E7F3 | 𞟳 | letter | middle/top right | normal | yes/no | 1 | an arch, with a foot to the right that ends in an upright tick and an arm to the right that ends in a ring
+U+1E7F4 | 𞟴 | letter | middle/top right, bottom middle/right | normal | no | 1 | an arch, with a bowl at the lower right and an arm to the right that ends in a ring
+U+1E7F5 | 𞟵 | letter | middle right | normal | yes/no | 1 | an arch with a small curve that comes down from its upper left, and a foot to the right that ends in an upright tick and an arm to the right that ends in a ring
+U+1E7F6 | 𞟶 | letter | middle right, bottom middle/right | normal | no | 1 | an arch with a small curve that comes down from its upper left, and a bowl at the lower right and an arm to the right that ends in a ring
+U+1E7F7 | 𞟷 | letter | bottom/middle right | normal | no | 1 | an arch with a small curve that comes down from its upper left, and the left leg broken into a hook and an arm to the right that ends in a ring
+U+1E7F8 | 𞟸 | letter | middle/top right | normal | yes/no | 1 | a half arch that comes from the left, its left end turned down, with a foot to the right that ends in an upright tick and an arm to the right that ends in a ring
+U+1E7F9 | 𞟹 | letter | middle/top right, bottom middle/right | normal | no | 1 | a half arch that comes from the left, its left end turned down, with a bowl at the lower right and an arm to the right that ends in a ring
+U+1E7FA | 𞟺 | letter | top left, middle right | normal | no | 1 | a half arch with a ring at its left end, and an arm to the right that ends in a ring
+U+1E7FB | 𞟻 | letter | middle/top right, bottom/middle left | normal | no | 1 | a ring at the foot of a long curve, whose foot curls up at the right, with an arm to the right that ends in a ring
+U+1E7FC | 𞟼 | letter | middle/top right, bottom/middle left, bottom middle/right | normal | no | 1 | a ring at the foot of a long curve, with an arm to the right that ends in a ring
+U+1E7FD | 𞟽 | letter | middle right | normal | yes/no | 1 | like Latin T with the ends of its bar turned down, and a foot to the right that ends in an upright tick and an arm to the right that ends in a ring
+U+1E7FE | 𞟾 | letter | middle right, bottom middle | normal | no | 1 | like Latin T with the ends of its bar turned down, and a bowl at the lower right and an arm to the right that ends in a ring

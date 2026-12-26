@@ -1,0 +1,258 @@
+BURMESE: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 4 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Burmese letters are rings and bowls that stand on the line. Many are open at one side, and which side is open tells them apart. Vowel signs stand above, below, before or after the letter, and a second consonant stands small below the first.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+Measured on one font only, or on pictures of the code chart, because hardly any font has them: U+116D0 U+116D1 U+116D2 U+116D3 U+116D4 U+116D5 U+116D6 U+116D7 U+116D8 U+116D9 U+116DA U+116DB U+116DC U+116DD U+116DE U+116DF U+116E0 U+116E1 U+116E2 U+116E3
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1000 | က | letter | none | normal | no | 1 | ka: an arch open below, then a round bowl open at the lower left
+U+1001 | ခ | letter | bottom/middle left/middle | normal | no | 1 | kha: a bowl open at the left, closed below by an inner bow
+U+1002 | ဂ | letter | none | normal | no | 1 | ga: a ring open below
+U+1003 | ဃ | letter | none | normal | no | 1 | gha: a curl and a deep bowl, then a round bowl open at the upper left
+U+1004 | င | letter | none | normal | no | 1 | nga: a ring open at the right
+U+1005 | စ | letter | middle middle/right, middle left/middle | normal | no | 1 | ca: a ring with a bow inside at the left
+U+1006 | ဆ | letter | middle middle/right, bottom/middle left | normal | no | 1 | cha: the letter kha, then a ring
+U+1007 | ဇ | letter | middle/top middle/right | normal | no | 1 | ja: a ring open at the lower right, with a small ring inside at the upper right and a tail to the right
+U+1008 | ဈ | letter | middle middle, middle left | normal | yes | 1 | jha: the letter ca with a deep hook that comes up again as a tall stem at the right
+U+1009 | ဉ | letter | none | normal | yes | 1 | nya: a ring open at the left, whose long tail runs under the line to the right
+U+100A | ည | letter | none | normal | yes | 1 | nnya: two bowls like the letter sa, with a long tail under the line to the right
+U+100B | ဋ | letter | none | normal | yes | 1 | tta: a ring open at the right, on a stem that zigzags down below the line
+U+100C | ဌ | letter | none | normal | yes | 1 | ttha: a ring open at the right, whose tail curls round to the left below the line
+U+100D | ဍ | letter | none | normal | yes | 1 | dda: a ring open at the left, with a cup below and a stem with a foot
+U+100E | ဎ | letter | none | normal | no | 1 | ddha: a curl and a deep bowl, open at the top
+U+100F | ဏ | letter | middle middle | normal | no | 1 | nna: two bowls with a wave between them
+U+1010 | တ | letter | middle left/middle | normal | no | 1 | ta: a ring, then a round bowl open at the lower left
+U+1011 | ထ | letter | middle left/middle, middle middle/right | normal | no | 1 | tha: two rings side by side
+U+1012 | ဒ | letter | none | normal | no | 1 | da: like the digit 3
+U+1013 | ဓ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | dha: a ring with a bow inside, low down
+U+1014 | န | letter | bottom left/middle | normal | yes | 1 | na: like an S whose foot loops at the left and drops as a stem below the line
+U+1015 | ပ | letter | none | normal | no | 1 | pa: a ring open at the top
+U+1016 | ဖ | letter | middle/top middle/right | normal | no | 1 | pha: a ring open at the top, with a bow inside at the right
+U+1017 | ဗ | letter | bottom/middle middle | normal | no | 1 | ba: a ring whose open top holds a small cup
+U+1018 | ဘ | letter | none | normal | no | 1 | bha: a bowl open at the left, then one open at the lower left
+U+1019 | မ | letter | bottom/middle middle | normal | no | 1 | ma: a ring open at the top, with a bow inside, low down
+U+101A | ယ | letter | none | normal | no | 1 | ya: a bowl open at the top, then one open at the upper left
+U+101B | ရ | letter | bottom/middle left/middle | normal | yes | 1 | ra: an arch with a leaf inside at the left, on a long stem with a foot below the line
+U+101C | လ | letter | none | normal | no | 1 | la: a wave of two bowls, like an S lying down
+U+101D | ဝ | letter | middle middle | normal | no | 1 | wa: a ring
+U+101E | သ | letter | none | normal | no | 1 | sa: a bowl open at the left, then one open at the upper left
+U+101F | ဟ | letter | none | normal | no | 1 | ha: a bowl open at the top, then one open at the lower left
+U+1020 | ဠ | letter | none | normal | yes | 1 | lla: a ring open at the right, with a cup below and a second one under it
+U+1021 | အ | letter | bottom/middle right | normal | no | 1 | the letter a: like the digit 3, then a bowl with a leaf inside
+U+1022 | ဢ | letter | none | normal | no | 1 | the Shan letter a: a curl and an arch, then a bowl open at the lower left
+U+1023 | ဣ | letter | none | normal | yes | 2 | the vowel i: two arches, and two smaller arches with a foot below them
+U+1024 | ဤ | letter | none | tall | yes | 2 | the vowel ii: two arches whose tail runs back under the line, and a tall hooked stem
+U+1025 | ဥ | letter | none | normal | yes | 1 | the vowel u: a ring open at the left, whose tail curls up below the line
+U+1026 | ဦ | letter | over middle, over middle | tall | yes | 2 | the vowel uu: the letter u with a ring over it that has a bow inside
+U+1027 | ဧ | letter | top middle/right, bottom middle | normal | no | 1 | the vowel e: a ring open at the right with two bows inside
+U+1028 | ဨ | letter | none | normal | yes | 1 | the Mon vowel e: a long curl that begins inside its own arch and has a hook below the line
+U+1029 | ဩ | letter | none | tall | yes | 1/2 | the vowel o: the letter sa in a tall frame that is open at the right
+U+102A | ဪ | letter | bottom/middle left | tall | yes | 3/4 | the vowel au: the sign e, then the letter sa in a tall frame, with a small open ring above
+U+102B | ါ | letter | none | tall | no | 1 | the vowel sign aa in its tall form: a tall stem after the letter, hooked to the left at its top
+U+102C | ာ | letter | none | normal | no | 1 | the vowel sign aa: a bowl after the letter, open at the left
+U+102D | ◌ိ | above | 1 | small | no | 1 | the vowel sign i: a ring above the letter
+U+102E | ◌ီ | above | 2 | small | no | 1 | the vowel sign ii: a ring above with a bow inside
+U+102F | ◌ု | below | 0 | small | yes | 1 | the vowel sign u: a stem below with a foot to the right
+U+1030 | ◌ူ | below | 0 | small | yes | 2 | the vowel sign uu: two stems below, the second with a foot to the right
+U+1031 | ေ | letter | bottom/middle middle/right | normal | no | 1 | the vowel sign e: before the letter, a ring open at the right, closed below by an inner bow
+U+1032 | ◌ဲ | above | 0 | small | no | 1 | the vowel sign ai: a short stroke above that falls to the right
+U+1033 | ◌ဳ | above | 2 | small | no | 2 | the Mon vowel sign ii: a small ring inside a larger one, above
+U+1034 | ◌ဴ | above | 0 | small | no | 1 | the Mon vowel sign o: a short stroke above that rises to the right
+U+1035 | ◌ဵ | above | 1 | small | no | 1 | the vowel sign e above: a small ring open at the right, closed below by a bow
+U+1036 | ◌ံ | above | 1 | small | no | 1 | the anusvara: a small ring above
+U+1037 | ◌့ | below | 1 | small | yes | 1 | the dot below: a small ring below the letter
+U+1038 | း | letter | top middle, bottom middle | normal | no | 2 | the visarga: two small rings after the letter, one over the other
+U+1039 | ◌္ | below | 0 | small | yes | 1/14/16 | the sign that puts the next letter below: a small cross, seen only where it can't do so
+U+103A | ◌် | above | 0 | small | no | 1 | the asat, the sign that takes the vowel away: a small ring above that is open at the right
+U+103B | ျ | letter | none | normal | yes | 1 | the medial ya: from the letter's right side down, across and up again as a tall stem
+U+103C | ြ | letter | none | tall | yes | 1 | the medial ra: a tall frame round the letter, open at the right
+U+103D | ◌ွ | below | 1 | small | yes | 1 | the medial wa: a ring below
+U+103E | ◌ှ | below | 0 | small | yes | 1 | the medial ha: a stem below with a foot to the left
+U+103F | ဿ | letter | none | normal | no | 1 | great sa: two letters sa grown together, three bowls in a row
+U+1040 | ၀ | letter | middle middle | normal | no | 1 | the digit zero: a ring
+U+1041 | ၁ | letter | none | normal | no | 1 | the digit one: a ring open at the left
+U+1042 | ၂ | letter | none | normal | yes | 1 | the digit two: a stem that ends in a wide hook below the line
+U+1043 | ၃ | letter | none | normal | yes | 1 | the digit three: a ring open at the left, with a stroke that falls to the right below the line
+U+1044 | ၄ | letter | none | normal | yes | 1 | the digit four: a ring open at the right, with a stroke that falls to the left below the line
+U+1045 | ၅ | letter | middle left/middle | normal | yes | 1 | the digit five: a small ring, an arch and a wide hook below the line
+U+1046 | ၆ | letter | middle/top middle? | tall | no | 1 | the digit six: a tall curve open at the right, whose foot curls up inside
+U+1047 | ၇ | letter | none | normal | yes | 1 | the digit seven: an arch whose right side swings down to a small hook below the line
+U+1048 | ၈ | letter | bottom/middle left | normal | no | 1 | the digit eight: a ring open below, with a bow inside at the left
+U+1049 | ၉ | letter | bottom middle? | normal | yes | 1 | the digit nine: a tall curve open at the lower right, whose top curls down inside
+U+104A | ၊ | letter | none | normal | no | 1 | the small stop: one upright
+U+104B | ။ | letter | none | normal | no | 2 | the full stop: two uprights
+U+104C | ၌ | letter | none | tall | yes | 2 | the sign for locative: a ring open at the left, a cup and a curl below, and a small open ring above
+U+104D | ၍ | letter | bottom/middle left/middle | tall | yes | 2 | the sign for completed: the letter ra inside a tall hooked stem that curls round below the line
+U+104E | ၎ | letter | none | normal | yes | 1 | the sign for aforementioned: a ring open at the right on a long stem
+U+104F | ၏ | letter | top left/middle, bottom left/middle | tall | no | 2 | the sign for genitive: a ring with two bows inside, an arch, and a tall hooked stem
+U+1050 | ၐ | letter | middle middle? | normal | no | 2 | sha: a ring open below with a dot in it
+U+1051 | ၑ | letter | middle middle? | normal | no | 2 | ssa: a ring open at the top with a dot in it
+U+1052 | ၒ | letter | none | normal | no | 1 | vocalic r: a bowl whose right side ends in a curl
+U+1053 | ၓ | letter | none | normal | no | 1 | vocalic rr: a bowl with a curl at each side
+U+1054 | ၔ | letter | middle/top middle | normal | no | 1 | vocalic l: a ring open at the right, closed above by an inner bow, like a small letter e
+U+1055 | ၕ | letter | middle/top middle | normal | no | 1 | vocalic ll: like the letter e, with a wavy foot
+U+1056 | ၖ | letter | none | normal | no | 1 | the vowel sign vocalic r: a cup after the letter whose right side ends in a curl
+U+1057 | ၗ | letter | none | normal | no | 1 | the vowel sign vocalic rr: the same with a wavy foot
+U+1058 | ◌ၘ | below | 1 | small | yes | 1 | the vowel sign vocalic l: like a small letter e below
+U+1059 | ◌ၙ | below | 1 | small | yes | 1 | the vowel sign vocalic ll: like a small letter e with a wavy foot, below
+U+105A | ၚ | letter | none | normal | yes | 2 | Mon nga: a ring open at the right, with a small hook below
+U+105B | ၛ | letter | bottom middle?, middle/top middle | normal | yes | 1 | Mon jha: the letter ja joined to a deep hook and a tall stem
+U+105C | ၜ | letter | middle middle, middle middle | normal | no | 2 | Mon bba: a small ring inside a large one
+U+105D | ၝ | letter | bottom/middle middle | normal | yes | 1 | Mon bbe: the letter ma with a tail that curls round to the left below the line
+U+105E | ◌ၞ | below | 1 | small | yes | 1 | the Mon medial na: a stem below that loops round to the left
+U+105F | ◌ၟ | below | 0 | small | yes | 1 | the Mon medial ma: a short stem below that opens into a hook to the right
+U+1060 | ◌ၠ | below | 0 | small | yes | 1 | the Mon medial la: a slanting stroke below with a flat foot
+U+1061 | ၡ | letter | bottom/middle left/middle | normal | yes | 1/2 | Sgaw Karen sha: an arch with a leaf inside, on two long stems
+U+1062 | ၢ | letter | none | normal | no | 1 | the Sgaw Karen vowel sign eu: a stem after the letter with a bar to the left at its top
+U+1063 | ၣ | letter | none | normal | yes | 1 | the Sgaw Karen tone hathi: a ring open at the left on a long stem, after the letter
+U+1064 | ၤ | letter | none | normal | no | 1 | the Sgaw Karen tone ke pho: a stem after the letter with a bar left at its top and right at its foot
+U+1065 | ၥ | letter | none | normal | no | 1 | Western Pwo Karen tha: a ring open at the left
+U+1066 | ၦ | letter | none | normal | yes | 1/2 | Western Pwo Karen pwa: a ring open at the top, with a stem and a foot to the left below
+U+1067 | ၧ | letter | bottom/middle middle | normal | no | 1 | the Western Pwo Karen vowel sign eu: like a small letter d after the letter
+U+1068 | ၨ | letter | over middle/right | tall | no | 2 | the Western Pwo Karen vowel sign ue: a stem after the letter with a foot to the left and a small ring over it
+U+1069 | ၩ | letter | none | normal | no | 1 | the tone Western Pwo Karen 1: like a letter S turned round, after the letter
+U+106A | ၪ | letter | none | normal | no | 1 | the tone Western Pwo Karen 2: a stem with a hook to the left at its foot
+U+106B | ၫ | letter | none | normal | no | 1 | the tone Western Pwo Karen 3: a stem with a hook to the left at its top
+U+106C | ၬ | letter | none | normal | no | 1 | the tone Western Pwo Karen 4: a stem with a hook to the right at its foot
+U+106D | ၭ | letter | middle/top middle? | normal | no | 1 | the tone Western Pwo Karen 5: like a letter S, after the letter
+U+106E | ၮ | letter | none | normal | no | 1 | Eastern Pwo Karen nna: two arches open below, then a bowl open at the lower left
+U+106F | ၯ | letter | none | normal | yes | 1/2 | Eastern Pwo Karen ywa: the letter ha with a stem and a foot to the left below
+U+1070 | ၰ | letter | none | normal | yes | 1/2 | Eastern Pwo Karen ghwa: the letter gha with a stem and a foot to the left below
+U+1071 | ◌ၱ | above | 2 | small | no | 2 | the Geba Karen vowel sign i: two small rings above
+U+1072 | ◌ၲ | above | 0 | small | no | 1 | the Kayah vowel sign oe: a small ring above, open at the right
+U+1073 | ◌ၳ | above | 0 | small | no | 1 | the Kayah vowel sign u: a roof above
+U+1074 | ◌ၴ | above | 0 | small | no | 1 | the Kayah vowel sign ee: a wide V above
+U+1075 | ၵ | letter | none | normal | no | 1 | Shan ka: a curl at the lower left and an arch
+U+1076 | ၶ | letter | bottom/middle left/middle | normal | no | 1 | Shan kha: a small hook at the upper left, a round right side, and an inner bow below
+U+1077 | ၷ | letter | bottom/middle middle/right | normal | no | 1 | Shan ga: a curl at the lower left and an arch, with a bow inside at the right
+U+1078 | ၸ | letter | middle middle/right | normal | no | 1 | Shan ca: a bowl open at the lower right, then a ring
+U+1079 | ၹ | letter | middle middle/right, bottom/middle left | normal | no | 1 | Shan za: an arch with a leaf inside, then a ring
+U+107A | ၺ | letter | none | normal | yes | 1 | Shan nya: a bowl open at the lower right on a long stem with a foot, then a bowl open at the upper left
+U+107B | ၻ | letter | middle left/middle, bottom/middle right | normal | no | 1 | Shan da: a ring, then a bowl with a leaf inside
+U+107C | ၼ | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | Shan na: two bowls closed below by one long inner bow
+U+107D | ၽ | letter | bottom/middle right | normal | no | 1 | Shan pha: a curl and a deep bowl, then a ring open at the right with a bow inside
+U+107E | ၾ | letter | bottom/middle right | normal | yes | 1/2 | Shan fa: the letter Shan pha with a stem and a foot to the left below
+U+107F | ၿ | letter | middle/top left/middle | normal | no | 1 | Shan ba: a ring open at the top, with a bow inside at the left
+U+1080 | ႀ | letter | bottom/middle left | normal | no | 1 | Shan tha: the letter kha, then a bowl open at the upper left
+U+1081 | ႁ | letter | bottom middle? | normal | yes | 1/2 | Shan ha: a ring open below, with a separate stem and foot below it
+U+1082 | ◌ႂ | below | 0 | small | yes | 1 | the Shan medial wa: a small ring below, open at the upper right
+U+1083 | ႃ | letter | none | normal | yes | 1 | the Shan vowel sign aa: a long stem after the letter with a bar left at its top and right at its foot
+U+1084 | ႄ | letter | none | normal | no | 1 | the Shan vowel sign e: before the letter, like the digit 3 turned round
+U+1085 | ◌ႅ | above | 0 | small | no | 1 | the Shan vowel sign e above: like a small digit 3 turned round, above
+U+1086 | ◌ႆ | above | 1 | small | no | 1 | the Shan vowel sign final y: like a small digit 9 above
+U+1087 | ႇ | letter | bottom middle | normal | yes | 1 | the Shan tone 2: a small ring after the letter with a tail to the lower left
+U+1088 | ႈ | letter | top middle, bottom middle | normal | yes | 2 | the Shan tone 3: two small rings, the lower one with a tail
+U+1089 | ႉ | letter | bottom middle | normal | no | 1 | the Shan tone 5: a small ring on the line, after the letter
+U+108A | ႊ | letter | top left/middle, bottom left/middle | normal | no | 2 | the Shan tone 6: two small rings, each with a stroke that rises to the right
+U+108B | ႋ | letter | middle middle | normal | no | 1 | the Shan council tone 2: a small ring at half height, after the letter
+U+108C | ႌ | letter | middle left, middle right | normal | no | 2 | the Shan council tone 3: two small rings side by side
+U+108D | ◌ႍ | below | 0 | small | yes | 1 | the Shan council emphatic tone: a bar below
+U+108E | ႎ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | Rumai Palaung fa: a ring with a bow inside, high up
+U+108F | ႏ | letter | top middle, bottom middle | normal | yes | 2 | the Rumai Palaung tone 5: two small rings, the lower one with a tail to the right
+U+1090 | ႐ | letter | bottom middle | normal | yes | 1 | the Shan digit zero: a long narrow ring that reaches below the line
+U+1091 | ႑ | letter | none | normal | yes | 1 | the Shan digit one: a stem below the line, with a flag at its top left and one at its lower right
+U+1092 | ႒ | letter | none | normal | yes | 1 | the Shan digit two: a short stem and an arch whose right side swings down to the lower left
+U+1093 | ႓ | letter | none | normal | yes | 1 | the Shan digit three: a long slanting stroke with an arch to the right
+U+1094 | ႔ | letter | none | normal | yes | 1 | the Shan digit four: a slanting stroke, a long stem and a flag at the lower right
+U+1095 | ႕ | letter | under middle | normal | yes | 1 | the Shan digit five: like a deep letter d with a bar to the right
+U+1096 | ႖ | letter | middle middle | normal | yes | 1 | the Shan digit six: like a letter q with a bar to the right
+U+1097 | ႗ | letter | none | normal | yes | 1 | the Shan digit seven: like a tall letter Z
+U+1098 | ႘ | letter | under middle | normal | yes | 1 | the Shan digit eight: a bowl open at the top standing on a ring
+U+1099 | ႙ | letter | middle middle | normal | yes | 1 | the Shan digit nine: a ring standing on an arch that is open below
+U+109A | ႚ | letter | top middle? | normal | no | 1 | the Khamti tone 1: a small ring high up, after the letter
+U+109B | ႛ | letter | over middle? | tall | no | 1 | the Khamti tone 3: a small ring above and after the letter, with a tail to the lower left
+U+109C | ႜ | letter | top left/middle?, bottom left/middle? | normal | no | 2 | the Aiton vowel sign a: two small rings, each with a stroke that falls to the right
+U+109D | ◌ႝ | above | 0 | small | no | 1 | the Aiton vowel sign ai: a hook above that comes down at the right
+U+109E | ႞ | letter | over left/middle | tall | yes | 2 | the Shan symbol one: a long stem with a bar left at its top and right at its foot, and a small ring above
+U+109F | ႟ | letter | bottom/middle left/middle? | tall | yes | 1 | the Shan exclamation: an arch whose right side turns under the line and up into a tall hooked stem
+U+25CC | ◌ | letter | none | normal | yes/no | 16 | the dotted circle that holds a sign with no letter
+U+A9E0 | ꧠ | letter | middle/top left, bottom left/middle | normal | no | 1 | Shan gha: a small ring at the upper left, a round right side, and an inner bow below
+U+A9E1 | ꧡ | letter | middle/top left | normal | no | 1 | Shan cha: a bowl with a bow inside high up, then a bowl open at the upper left
+U+A9E2 | ꧢ | letter | middle/top right | normal | no | 1 | Shan jha: a bowl open at the left, then a bowl with a leaf inside at the upper right
+U+A9E3 | ꧣ | letter | middle/top left, bottom left/middle, bottom/middle middle/right | normal | no | 1 | Shan nna: a small ring at the upper left, then two bowls closed below by one long inner bow
+U+A9E4 | ꧤ | letter | bottom/middle middle/right | normal/tall | no | 1 | Shan bha: a bowl open at the right, then a ring open at the right with a bow inside
+U+A9E5 | ◌ꧥ | above | 0 | small | no | 1 | the Shan sign saw: a small open ring above that stands on a low bow
+U+A9E6 | ꧦ | letter | none | tall | no | 2 | the Shan repetition sign: two short slanting strokes above
+U+A9E7 | ꧧ | letter | none | normal | yes | 1 | Tai Laing nya: a curl and an arch on a long stem with a foot, then a bowl open at the lower left
+U+A9E8 | ꧨ | letter | bottom/middle middle/right | normal/tall | yes | 1 | Tai Laing fa: a bowl open at the right, then a long stem that carries a ring with a bow inside
+U+A9E9 | ꧩ | letter | none | normal | no | 2 | Tai Laing ga: the letter ka with a dot in its bowl
+U+A9EA | ꧪ | letter | none | normal | no | 2 | Tai Laing gha: the letter la with a dot in its second bowl
+U+A9EB | ꧫ | letter | middle middle/right | normal | no | 2 | Tai Laing ja: a bowl open at the lower right, then a ring with a dot in it
+U+A9EC | ꧬ | letter | none | normal | no | 2 | Tai Laing jha: a bowl, a small arch and a bowl with a dot in it
+U+A9ED | ꧭ | letter | middle left/middle | normal | no | 3 | Tai Laing dda: the letter ta with a dot in each half
+U+A9EE | ꧮ | letter | middle left/middle, middle middle/right | normal | no | 3 | Tai Laing ddha: two rings with a dot in each
+U+A9EF | ꧯ | letter | bottom/middle left/middle | normal/tall | no | 2 | Tai Laing nna: a small stroke that crosses an arch, with a leaf at the left and a dot at the right
+U+A9F0 | ꧰ | letter | top middle | tall | no | 1 | the Tai Laing digit zero: a tall narrow ring
+U+A9F1 | ꧱ | letter | over left, middle/top left/middle | tall | no | 2 | the Tai Laing digit one: a small ring with an arch and a foot, and over it a second ring with an arch
+U+A9F2 | ꧲ | letter | none | tall | no | 1 | the Tai Laing digit two: a cup over a ring that is open at the right, joined at the right side
+U+A9F3 | ꧳ | letter | none | tall | no | 1 | the Tai Laing digit three: two open rings, one over the other, joined by a small curve at the left
+U+A9F4 | ꧴ | letter | none | tall | no | 1 | the Tai Laing digit four: two open rings, one over the other, joined by a small curve at the right
+U+A9F5 | ꧵ | letter | none | tall | no | 1 | the Tai Laing digit five: a ring open below, with a tall hook that rises from its left side
+U+A9F6 | ꧶ | letter | none | tall | no | 1 | the Tai Laing digit six: a ring open at the top, with a long hook that falls from its right side
+U+A9F7 | ꧷ | letter | top/over left/middle | tall | no | 1 | the Tai Laing digit seven: a small ring with an arch, whose stem comes down to a foot
+U+A9F8 | ꧸ | letter | middle middle | tall | no | 1 | the Tai Laing digit eight: a ring with a large open curve on it
+U+A9F9 | ꧹ | letter | middle middle/right | normal | no | 1 | the Tai Laing digit nine: a cup whose right side rises into a ring
+U+A9FA | ꧺ | letter | none | normal | no | 2 | Tai Laing lla: the letter la with a dot in its first bowl
+U+A9FB | ꧻ | letter | middle left/middle | normal | no | 2 | Tai Laing da: the letter ta with a dot in its bowl
+U+A9FC | ꧼ | letter | middle left/middle, middle middle/right | normal | no | 2 | Tai Laing dha: two rings, the second with a dot in it
+U+A9FD | ꧽ | letter | none | normal | no | 2 | Tai Laing ba: a ring open at the top with a dot in it
+U+A9FE | ꧾ | letter | middle middle/right | normal/tall | no | 2 | Tai Laing bha: a bowl, a short curved stroke and a ring with a dot in it
+U+AA60 | ꩠ | letter | bottom/middle right | normal | no | 1 | Khamti ga: an arch open below, then a bowl with a leaf inside
+U+AA61 | ꩡ | letter | middle middle/right | normal | no | 1 | Khamti ca: a curl at the lower left and an arch, then a ring
+U+AA62 | ꩢ | letter | none | normal | no | 1 | Khamti cha: a stem, a small arch at its foot and a bowl open at the upper left
+U+AA63 | ꩣ | letter | middle middle/right, bottom/middle left/middle | normal | no | 1 | Khamti ja: the letter Shan ga, then a ring
+U+AA64 | ꩤ | letter | middle middle/right | normal | no | 1 | Khamti jha: a bowl open at the top, then a ring
+U+AA65 | ꩥ | letter | none | normal | yes | 1 | Khamti nya: a bowl open at the right, a long stem with a foot to the left, and a bowl open at the lower left
+U+AA66 | ꩦ | letter | middle left/middle | normal | no | 2 | Khamti tta: the letter ta with a dot in its ring
+U+AA67 | ꩧ | letter | middle left/middle, middle middle/right | normal | no | 2 | Khamti ttha: the letter tha with a dot in its first ring
+U+AA68 | ꩨ | letter | middle left/middle, bottom/middle right | normal | no | 2 | Khamti dda: a ring with a dot in it, then a bowl with a leaf inside
+U+AA69 | ꩩ | letter | middle left/middle, middle/top right, bottom/middle middle/right | normal | no | 2 | Khamti ddha: a ring with a dot in it, then a ring with a leaf inside
+U+AA6A | ꩪ | letter | middle left/middle, middle/top right, bottom/middle middle/right | normal | no | 1 | Khamti dha: a ring, then a ring with a leaf inside
+U+AA6B | ꩫ | letter | bottom/middle left/middle | normal/tall | no | 1 | Khamti na: a small stroke at the upper left that crosses an arch and leaves a leaf at its left
+U+AA6C | ꩬ | letter | none | normal | no | 1 | Khamti sa: a bowl, a small arch and a bowl, both bowls open at the top
+U+AA6D | ꩭ | letter | middle/top left/middle? | normal | yes | 1 | Khamti ha: a small ring on a stem that hooks to the left below the line, then a bowl open at the lower left
+U+AA6E | ꩮ | letter | bottom/middle left | normal | no | 1 | Khamti hha: a wave of two bowls with a leaf inside the first
+U+AA6F | ꩯ | letter | middle middle/right | normal | no | 1 | Khamti fa: a stem with a slanting stroke from its top down to a ring
+U+AA70 | ꩰ | letter | none | tall | no | 2 | the Khamti repetition sign: two bows above, one over the other
+U+AA71 | ꩱ | letter | bottom/middle left | normal | no | 1 | Khamti xa: a ring open below with a bow inside at the left, then a bowl open at the lower left
+U+AA72 | ꩲ | letter | middle right, bottom/middle left | normal | no | 1 | Khamti za: a small leaf, an arch and a ring
+U+AA73 | ꩳ | letter | none | normal | no | 1 | Khamti ra: a stem, a slanting stroke and a bowl open at the upper left
+U+AA74 | ꩴ | letter | middle middle, under left/middle | tall | yes | 1 | the Khamti word sign oay: the letter pha with a small ring below, and a tall hooked stem
+U+AA75 | ꩵ | letter | under middle | tall | yes | 1 | the Khamti word sign qn: the letter Shan a with a small ring below, and a tall hooked stem
+U+AA76 | ꩶ | letter | under middle | tall | yes | 1 | the Khamti word sign hm: two arches with a curl and a small ring below, and a tall hooked stem
+U+AA77 | ꩷ | letter | none | tall | yes | 1/2 | the Aiton exclamation: an arch on a long stem with a foot, a second stem from its top, and a small open ring above
+U+AA78 | ꩸ | letter | none | tall | no | 3 | the Aiton symbol one: three small bows round a middle, and a tall stroke hooked at its top
+U+AA79 | ꩹ | letter | none | normal | yes | 1 | the Aiton symbol two: an arch open at the lower right, on a long stem with a foot
+U+AA7A | ꩺ | letter | none | tall | yes | 1 | Aiton ra: two bowls, the first inside a tall frame that hooks up at its top right
+U+AA7B | ꩻ | letter | bottom middle? | normal | yes | 1 | the Pa'o Karen tone: a small ring after the letter with a tail to the lower right
+U+AA7C | ◌ꩼ | below | 0 | small | yes | 1 | the Tai Laing tone 2: a bar below
+U+AA7D | ꩽ | letter | none | normal | no | 1 | the Tai Laing tone 5: a bar at half height, after the letter
+U+AA7E | ꩾ | letter | bottom/middle left/middle | normal | yes | 1 | Shwe Palaung cha: the letter kha, with a zigzag below that comes up as a tall stem
+U+AA7F | ꩿ | letter | middle middle/right, bottom/middle left | normal | yes | 1 | Shwe Palaung sha: the letter cha, with a zigzag below that comes up as a tall stem
+U+116D0 | 𑛐 | letter | middle/top middle | tall | no | 1 | the Pa'o digit zero: a tall narrow ring
+U+116D1 | 𑛑 | letter | none | tall | no | 1 | the Pa'o digit one: a stem with a large open curl to the left at its top
+U+116D2 | 𑛒 | letter | none | tall | no | 1 | the Pa'o digit two: one tall upright
+U+116D3 | 𑛓 | letter | none | tall | no | 1 | the Pa'o digit three: a ring open at the top, with a stem down from its left side
+U+116D4 | 𑛔 | letter | none | tall | no | 1 | the Pa'o digit four: a ring open at the top, with a stem down from its right side
+U+116D5 | 𑛕 | letter | bottom/middle left/middle | tall | no | 1 | the Pa'o digit five: a ring with a stem up from its right side
+U+116D6 | 𑛖 | letter | none | tall | no | 1 | the Pa'o digit six: a ring open below, with a stem up from its left side
+U+116D7 | 𑛗 | letter | none | tall | no | 1 | the Pa'o digit seven: a stem with a bar to the left at its top
+U+116D8 | 𑛘 | letter | none | tall | no | 1 | the Pa'o digit eight: a stem with a bar to the right at its foot
+U+116D9 | 𑛙 | letter | none | tall | no | 1 | the Pa'o digit nine: a short stem at the left whose foot turns into a round bowl
+U+116DA | 𑛚 | letter | middle middle | normal | no | 1 | the Eastern Pwo Karen digit zero: a ring
+U+116DB | 𑛛 | letter | none | normal | no | 1 | the Eastern Pwo Karen digit one: a deep cup
+U+116DC | 𑛜 | letter | bottom left/middle | normal | no | 1 | the Eastern Pwo Karen digit two: a hook at the top and a loop at the foot whose tail runs out to the right
+U+116DD | 𑛝 | letter | none | normal | no | 1 | the Eastern Pwo Karen digit three: a bar and a slanting stroke, like the digit 7
+U+116DE | 𑛞 | letter | none | normal | no | 1 | the Eastern Pwo Karen digit four: a slanting stroke and a bar at its foot, like a digit 7 turned upside down
+U+116DF | 𑛟 | letter | none | normal | no | 1 | the Eastern Pwo Karen digit five: like the letter E turned round
+U+116E0 | 𑛠 | letter | top left/middle | normal | no | 1 | the Eastern Pwo Karen digit six: a loop at the upper left with an arm to the upper right, and a stem with a foot
+U+116E1 | 𑛡 | letter | bottom left | normal | no | 1 | the Eastern Pwo Karen digit seven: a stem with a bar on top, a loop at the lower left and a hook at the lower right
+U+116E2 | 𑛢 | letter | none | normal | no | 1 | the Eastern Pwo Karen digit eight: like the letter h whose foot turns up to the right
+U+116E3 | 𑛣 | letter | middle/top middle | normal | no | 1 | the Eastern Pwo Karen digit nine: a stem whose foot rises to a loop and falls to the right
