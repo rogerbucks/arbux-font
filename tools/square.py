@@ -16,6 +16,7 @@ line, y 100 is 120 below it. A letter is a list of strokes with ; between them. 
 import re
 import numpy as np
 import skia
+import glyphs  # noqa: F401  (first, because it and alphabet need each other)
 from alphabet import smooth
 from skeleton import S, Dot, Fill, ring
 

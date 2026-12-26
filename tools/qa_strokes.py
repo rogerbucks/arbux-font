@@ -4,8 +4,12 @@ Counting loops and separate pieces, as for other scripts, says little here: whet
 for nearly every character. So the middle of every stroke is compared with the published drawings of the same character, both ways: a stroke of ours that they
 don't have, and a stroke of theirs that we lack. A character is named when a stretch of LONG or more has nothing within FAR, in every published font that has
 the character. The published fonts are held against each other in the same way, and ours may have no more than the middle one of them.
+
+    python3 tools/qa_strokes.py chinese_14          # the same against Unicode's charts, for the rare characters that hardly any font has
+
+That one is run by hand, because it needs the charts that tools/han_charts.py reads. Its results are in docs/overseas/japanese-chinese.md.
 """
-import os, sys
+import glob, os, sys
 import numpy as np
 import skia
 from scipy.spatial import cKDTree
@@ -49,3 +53,36 @@ def check(cfg, path):
     print(f"400 {n[0]} characters compared stroke by stroke: {len(ours)} differ\n  " + " ".join(f"{c}{v:.0f}" for c, v in ours[:150]))
     print("  published fonts against each other: " + ", ".join(f"{b} of {k}" for b, k in zip(usual, n[1:])))
     return ours, bool(len(ours) / max(1, n[0]) > float(np.median([b / k for b, k in zip(usual, n[1:]) if k] or [0])))
+
+
+def _chart_job(c):
+    ours = middle(_faces[0], c); forms = _forms.get(c, []); step = 100 / 182 / .4                                # the charts keep two points in five, 182 to a square
+    far = lambda a, b, k: (cKDTree(b).query(a)[0] > FAR).sum() * k
+    pair = lambda a, b, k: max(far(a, b, k), far(b, a, step))
+    return c, min((pair(ours, f, 100 / N) for f in forms), default=None) if ours is not None else None, pair(forms[0], forms[1], step) if len(forms) > 1 else None
+
+
+def against_charts(script):
+    """[(character, how much of it differs from every form in Unicode's chart)], the worst first."""
+    from multiprocessing import get_context
+    global _faces, _forms
+    cfg = qa.config(script); path = qa.bs.font_path(script); _faces, _forms, want = [qa.Face(path, 400, 16)], {}, set(cfg["letters"])
+    for f in sorted(glob.glob(f"{qa.bs.bv.ROOT}/build/charts/*_middle.npz")):
+        z = np.load(f); code = z["code"].tolist()
+        if not want & set(map(chr, (code[0], code[-1], *code))):
+            continue
+        q, at = z["q"], z["at"]
+        for i, u in enumerate(code):
+            if chr(u) in want:
+                _forms.setdefault(chr(u), []).append(q[at[i]:at[i + 1], :2].astype(float))
+    with get_context("fork").Pool() as pool:
+        R = pool.map(_chart_job, cfg["letters"], chunksize=40)
+    ours = sorted(((c, v) for c, v, _ in R if v is not None), key=lambda x: -x[1]); two = [v for _, _, v in R if v is not None]; bad = sum(v >= LONG for _, v in ours)
+    print(f"{script}: {len(ours)} of {len(cfg['letters'])} characters compared with Unicode's chart: {bad} differ ({1000 * bad / max(1, len(ours)):.0f} in 1,000)")
+    print(f"  two national forms in the chart against each other: {sum(v >= LONG for v in two)} of {len(two)} differ")
+    print("  " + " ".join(f"{c}{v:.0f}" for c, v in ours[:300] if v >= LONG))
+    return ours
+
+
+if __name__ == "__main__":
+    against_charts(sys.argv[1])

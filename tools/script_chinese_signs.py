@@ -24,7 +24,7 @@ LATIN = {k: (float(w), t) for k, w, t in (l.split(" ", 2) for l in """
 5 54 48,0 10,0 6,44 c26,32 54,42 53,70 c52,104 18,106 1,90
 6 56 48,3 c18,8 3,40 3,68 c3,110 55,110 55,68 c55,32 8,32 3,64
 7 52 2,0 52,0 c36,30 22,60 19,100
-8 56 28,47 c0,44 0,0 28,0 c56,0 56,44 28,47 c-4,50 -4,100 28,100 c60,100 60,50 28,47 z
+8 56 28,47 c-1,47 -1,0 28,0 c57,0 57,47 28,47 z; 28,47 c-5,47 -5,100 28,100 c61,100 61,47 28,47 z
 9 56 8,97 c38,92 53,60 53,32 c53,-10 1,-10 1,32 c1,68 48,68 53,36
 A 68 2,100 34,0 66,100; 13,68 55,68
 B 58 4,48 32,48 c60,48 60,0 32,0 L 4,0 4,100 34,100 c66,100 66,48 32,48
@@ -51,7 +51,7 @@ c 48 47,42 c34,22 2,24 2,65 c2,106 34,108 47,88
 d 56 52,0 52,100; 52,62 c48,20 2,20 2,65 c2,110 48,110 52,68
 e 54 3,62 52,62 c52,18 2,20 2,65 c2,108 38,108 50,88
 f 36 36,3 c18,-3 14,8 14,24 L 14,100; 2,32 34,32
-g 56 52,32 52,104 c52,134 18,134 5,120; 52,62 c48,20 2,20 2,65 c2,110 48,110 52,68
+g 56 52,32 52,98 c52,124 18,124 5,112; 52,62 c48,20 2,20 2,65 c2,110 48,110 52,68
 h 54 4,0 4,100; 4,58 c10,24 50,22 50,56 L 50,100
 i 12 6,32 6,100; d 6,6
 k 50 4,0 4,100; 46,32 4,72; 20,58 50,100
@@ -59,16 +59,16 @@ l 14 4,0 4,86 q4,100 16,100
 m 82 4,32 4,100; 4,54 c10,24 41,22 41,54 L 41,100; 41,54 c47,24 78,22 78,54 L 78,100
 n 54 4,32 4,100; 4,56 c10,24 50,22 50,56 L 50,100
 o 56 28,31 c62,31 62,100 28,100 c-6,100 -6,31 28,31 z
-p 56 4,32 4,130; 4,62 c8,20 54,20 54,65 c54,110 8,110 4,68
-q 56 52,32 52,130; 52,62 c48,20 2,20 2,65 c2,110 48,110 52,68
+p 56 4,32 4,119; 4,62 c8,20 54,20 54,65 c54,110 8,110 4,68
+q 56 52,32 52,119; 52,62 c48,20 2,20 2,65 c2,110 48,110 52,68
 r 34 4,32 4,100; 4,58 c8,34 22,30 34,34
 s 46 43,40 c30,26 4,28 4,46 c4,70 44,58 44,82 c44,106 12,106 2,90
 t 38 14,8 14,82 c14,102 26,102 36,97; 2,32 34,32
 v 50 2,32 25,100 48,32
 x 48 3,32 45,100; 45,32 3,100
-y 50 2,32 26,98; 48,32 c34,80 26,130 4,128
+y 50 2,32 26,98; 48,32 c34,80 26,120 4,118
 z 46 3,32 44,32 3,100 45,100
-μ 54 4,32 4,130; 4,80 c4,106 44,106 48,72; 48,32 48,100
+μ 54 4,32 4,119; 4,80 c4,106 44,106 48,72; 48,32 48,100
 Ω 70 4,100 24,100 c-8,72 -4,0 35,0 c74,0 78,72 46,100 L 66,100
 ∕ 34 32,-8 2,112
 . 12 d 6,96
@@ -90,14 +90,13 @@ def han(c, box):
 
 
 def latin(text, box, up=""):
-    """Letters and figures side by side, stretched to the width of the box. The box runs from the top of a capital to the line. up: small raised figures at the end."""
-    x0, y0, x1, y1 = box; gap = 19; k = (y1 - y0) / 100; full = sum(LATIN[c][0] for c in text) + gap * (len(text) - 1) + (sum(LATIN[c][0] * .5 + 12 for c in up)); kx = min(k, (x1 - x0) / full)
+    """Letters and figures side by side, stretched to the width of the box. The box runs from the top of a capital to the line. up: a small figure raised above the end of the last, low letter."""
+    x0, y0, x1, y1 = box; gap = 19; k = (y1 - y0) / 100; full = sum(LATIN[c][0] for c in text) + gap * (len(text) - 1); kx = min(k, (x1 - x0) / full)
     x = x0 + ((x1 - x0) - full * kx) / 2; out = []
     for c in text:
         w, t = LATIN[c]; out += [shift(s, (x, y0, kx, k)) for s in t.split(";")]; x += (w + gap) * kx
-    x -= (gap - 12) * kx
     for c in up:
-        w, t = LATIN[c]; out += [shift(s, (x, y0 - 10 * k, kx * .5, k * .46)) for s in t.split(";")]; x += (w * .5 + 12) * kx
+        w, t = LATIN[c]; out += [shift(s, (x - gap * kx - w * k * .36, y0 - 16 * k, k * .36, k * .36)) for s in t.split(";")]
     return out
 
 
@@ -130,12 +129,12 @@ HOW = {0x2FF0: [*F, (50, 6, 50, 94)], 0x2FF1: [*F, (6, 50, 94, 50)], 0x2FF2: [*F
        0x2FF8: [*F, (34, 34, 94, 34), (34, 34, 34, 94)], 0x2FF9: [*F, (6, 34, 66, 34), (66, 34, 66, 94)], 0x2FFA: [*F, (34, 6, 34, 66), (34, 66, 94, 66)], 0x2FFB: [*frame(6, 6, 62, 62), *frame(38, 38, 94, 94)],
        0x2FFC: [*F, (6, 29, 66, 29), (6, 71, 66, 71), (66, 29, 66, 71)], 0x2FFD: [*F, (66, 6, 66, 66), (6, 66, 66, 66)], 0x2FFE: [*F, (50, 14, 50, 86)], 0x2FFF: F, 0x31EF: [*F, (30, 50, 70, 50)]}
 ARROWS = {0x2FFE: ["22,38 34,50 22,62", "78,38 66,50 78,62"], 0x2FFF: ["36,30 c70,22 80,56 58,70 c44,78 30,68 28,58", "20,66 28,56 40,62"], 0x31EF: []}
-FULL = (2, 2, 98, 98)
+INSIDE = (15, 15, 85, 85)                                  # the room for a character in a ring
 
 
 def sign(u):
     """(strokes, words) of a sign."""
-    c = chr(u); t = ud.normalize("NFKC", c); name = ud.name(c, "").lower(); cap = (6, 18, 94, 84)
+    c = chr(u); t = ud.normalize("NFKC", c); name = ud.name(c, "").lower(); cap = (6, 13, 94, 86)
     if u in HOW:
         return dashed(*HOW[u]) + ARROWS.get(u, []), "dashed boxes that show how the parts of a character stand: " + name.replace("ideographic description character ", "").replace("ideographic description ", "")
     if u == 0x3190:
@@ -150,18 +149,18 @@ def sign(u):
         return latin("PTE", cap), "the letters PTE side by side"
     if u in (0x1F250, 0x1F251) or 0x3244 <= u <= 0x3247 or 0x3251 <= u <= 0x325F or 0x3280 <= u <= 0x32BF:
         x = t if u < 0x3244 or u > 0x3247 else "問幼文箏"[u - 0x3244]
-        return [RING] + (latin(x, (22, 30, 78, 70)) if x[0].isdigit() else han(x, (20, 20, 80, 80))), f"{x} in a ring"
+        return [RING] + (latin(x, (19, 28, 81, 72)) if x[0].isdigit() else han(x, INSIDE)), f"{x} in a ring"
     if 0x3220 <= u <= 0x3243 or 0x1F240 <= u <= 0x1F248:
         x = t[1]; k = "(" if u < 0x4000 else "["
         return sides(k) + han(x, (18, 6, 82, 94)), f"{x} between {'round' if k == '(' else 'cut-off'} brackets"
     if 0x1F210 <= u <= 0x1F23B:
-        return [SQUARE] + han(t, (17, 17, 83, 83)), f"{t} in a square"
+        return [SQUARE] + han(t, (12, 12, 88, 88)), f"{t} in a square"
     if 0x1F260 <= u <= 0x1F265:
         x = "福祿壽喜囍財"[u - 0x1F260]
-        return [RING] + han(x, (20, 20, 80, 80)), f"{x} in a ring, a sign of good luck"
+        return [RING] + han(x, INSIDE), f"{x} in a ring, a sign of good luck"
     if t[-1] in "月日点點":                                    # months, hours, days
-        d = t[:-1]; w = 30 if len(d) == 1 else 46
-        return latin(d, (4, 20, w, 86)) + han(t[-1], (w + 3, 4, 98, 96)), f"the figure {d} and {t[-1]} side by side"
+        d = t[:-1]; w = 41 if len(d) == 1 else 48
+        return latin(d, (4, 15, w, 87)) + han(t[-1], (w + 4, 7, 98, 98)), f"the figure {d} and {t[-1]} side by side"
     if len(t) == 4 and ord(t[0]) > 0x3000:
         return [s for i, x in enumerate(t) for s in han(x, (3 + 48 * (i % 2), 3 + 48 * (i // 2), 49 + 48 * (i % 2), 49 + 48 * (i // 2)))], f"{t}, two above two"
     if len(t) == 2 and ord(t[0]) > 0x3000:
@@ -176,12 +175,12 @@ LETTERS, WORDS = {}, {}
 han_kit.fill(globals(), "signs")                           # radicals, strokes, compatibility characters
 for u in WANT:
     s, w = sign(u); n = 1 if s[0] in (RING, SQUARE) else len(s) if u in HOW else 0; border, inside = "; ".join(s[:n]), "; ".join(s[n:])
-    LETTERS[f"uni{u:04X}" if u < 0x10000 else f"u{u:05X}"] = u, lambda P, a=border, b=inside: (
-        (letter(P, [(a, han_kit.clear(P, 5, 95))], THIN) if a else []) + (letter(P, [(b, han_kit.clear(P, 5, 95))], 1.0, even=True) if b else []), {}); WORDS[u] = w
+    LETTERS[f"uni{u:04X}" if u < 0x10000 else f"u{u:05X}"] = u, lambda P, a=border, b=inside, thin=0.84 if n == 1 or 0x337A < u < 0x3380 or u == 0x32FF else 1.0: (
+        (letter(P, [(a, han_kit.clear(P, 5, 95))], THIN) if a else []) + (letter(P, [(b, han_kit.clear(P, 5, 95))], thin, even=True) if b else []), {}); WORDS[u] = w
 SAME = dict(line.split() for line in open(f"{han_kit.HERE}/same.txt", encoding="utf8") if line[0] != "#")
 for u in WORDS:
     if u < 0x2FE0 or 0x31C0 <= u < 0x31E6 or 0xF900 <= u < 0xFB00:
         c = chr(u); k = "radical" if u < 0x3000 else "stroke" if u < 0x4000 else "compatibility character"; WORDS[u] = (f"{SAME[c]} as a {k}: " if c in SAME else f"a {k}: ") + WORDS[u]
 ONE = [chr(u) for u in WANT if u not in HOW]
-QA = dict(code="Hani", ocr=None, letters=ONE, wanted=han_kit.sets()["signs"] | set(map(chr, WANT)), ref="㊀", joined=False, marks=[],
-          trusted=["npm/noto-sans-cjk-jp"], room=(-260, 1010), words=" ".join(map("".join, zip(*[iter(ONE)] * 3))), pointed=" ".join(map("".join, zip(*[iter(ONE)] * 4))))
+QA = dict(code="Hani", ocr=None, strokes=True, letters=ONE, wanted=han_kit.sets()["signs"] | set(map(chr, WANT)), ref="㊀", joined=False, marks=[], differs={"㆒㆓㆔㆕㆖㆗㆘㆙㆚㆛㆜㆝㆞㆟": "small and raised, as Unicode describes them; the published font fills the square"},
+          trusted=["npm/noto-sans-cjk-jp", "../opentype/ipafont-gothic/ipag.ttf", "vlgothic/VL-Gothic-Regular.ttf"], room=(-260, 1010), words=" ".join(map("".join, zip(*[iter(ONE)] * 3))), pointed=" ".join(map("".join, zip(*[iter(ONE)] * 4))))

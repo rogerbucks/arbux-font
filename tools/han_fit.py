@@ -43,7 +43,8 @@ LEFT = {"⿰示": "⿰礻", "⿰食": "⿰飠"}                      # the list 
 
 # Parts that split around another one, named by the parts they really stand in
 SPLIT = [("⿸攸(.)", "⿲亻丨⿱夂\\1"), ("⿸𭤨(.)", "⿰方⿱𠂉\\1"), ("⿸䧹(.)", "⿸广⿱⿰亻隹\\1"), ("⿸雁(.)", "⿸厂⿱⿰亻隹\\1"), ("⿸厌(.)", "⿸厂⿱犬\\1"), ("⿴衣(.)", "⿳亠\\1𧘇"),
-         ("⿴辡(.)", "⿲辛\\1辛"), ("⿴行(.)", "⿲彳\\1亍"), ("⿹頃(.)", "⿰⿱匕\\1頁"), ("⿹顷(.)", "⿰⿱匕\\1页")]
+         ("⿴辡(.)", "⿲辛\\1辛"), ("⿴行(.)", "⿲彳\\1亍"), ("⿹頃(.)", "⿰⿱匕\\1頁"), ("⿹顷(.)", "⿰⿱匕\\1页"),
+         ("⿱鹿(.)$", "⿸鹿\\1"), ("⿰光(.)", "⿺光\\1"), ("⿰瓜(.)", "⿺瓜\\1")]
 
 
 @lru_cache(None)
@@ -73,7 +74,7 @@ def tree(t):
 def variant(x, op, i):
     """A part on the left or on top has a form of its own, where one is drawn."""
     if isinstance(x, str) and i == 0:
-        for ops, end in (("⿰⿲", "l"), ("⿱⿳", "t"), ("⿺⿸⿵", "w")):
+        for ops, end in (("⿰⿲", "l"), ("⿱⿳", "t"), ("⿺⿸⿵⿹", "w")):
             if op in ops and x + end in PARTS:
                 return x + end
     return x
@@ -178,7 +179,7 @@ def guess(op, kids):
     f = (6, 6, 94, 94)
     if op not in "⿰⿲⿱⿳":
         return [list(b) for b in {"⿴": [f, (27, 28, 73, 76)], "⿵": [f, (26, 36, 74, 90)], "⿶": [f, (28, 8, 72, 72)], "⿷": [f, (26, 22, 90, 76)], "⿸": [f, (26, 28, 94, 94)], "⿹": [f, (8, 36, 68, 92)],
-                                 "⿺": [f, (38, 6, 94, 74)]}.get(op, [f, f])]
+                                 "⿺": [f, (38, 6, 94, 74)]}.get(op, [f] * len(kids))]
     ax = 0 if op in "⿰⿲" else 1; B = [list(f) for _ in kids]
     w = np.array([max(.6, np.abs(T[:, 1 - ax]).sum() / (sz[1 - ax] / 2)) ** .62 * (.35 + .65 * min(1, sz[ax] / 88)) for _, T, sz, _ in kids]); w = w / sum(w) * (88 - 8 * (len(kids) - 1)); x = 6
     for b, v in zip(B, w):
@@ -345,7 +346,11 @@ def place(c):
         if x not in PARTS and layout(x) is None:
             return c, None, None
         P, T = drawn(x) if x in PARTS else layout(x)[:2]; lo, sz = norm(P); kid = shape(x); B, e = settle([kid], [[*lo, *(lo + np.where(sz > 1, sz, 0))]], c); return c, build([kid], B)[2], e
-    r = layout(c) if ready(c) else None; return c, r and r[2], r[5] if r else None
+    try:
+        r = layout(c) if ready(c) else None
+    except ValueError as e:                                # one odd composition must not stop a run of hours: the character is listed as not made
+        print(f"{c} {compositions(c)}: {e}", flush=True); return c, None, None
+    return c, r and r[2], r[5] if r else None
 
 
 def everything(chars):
