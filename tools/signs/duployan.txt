@@ -1,0 +1,145 @@
+# Duployan shorthand. y = 95 is the line that letters stand on. Short, long and longer lines are 56, 112 and 168; arcs and circles follow.
+1BC00 / D 0 93 1.1 / letter h
+1BC01 / M 11 58 C 4 58 0 62 0 67 C 0 76 12 77 12 86 C 12 91 8 95 1 95 / letter x
+1BC02 / M 0 39 L 0 95 / letter p
+1BC07 / M 0 -17 L 0 95 / letter b
+1BC0C / M 0 -73 L 0 95 / letter p n
+1BC03 / M 0 95 L 56 95 / letter t
+1BC08 / M 0 95 L 112 95 / letter d
+1BC0D / M 0 95 L 168 95 / letter d s
+1BC04 / M 0 39 L 31 95 / letter f
+1BC09 / M 0 -17 L 63 95 / letter v
+1BC0E / M 0 -73 L 94 95 / letter f n
+1BC05 / M 0 95 L 31 39 / letter k
+1BC0A / M 0 95 L 63 -17 / letter g
+1BC0F / M 0 95 L 94 -73 / letter k m
+1BC06 / M 0 95 L 56 39 / letter l
+1BC0B / M 0 95 L 112 -17 / letter r
+1BC10 / M 0 95 L 168 -73 / letter r s
+1BC11 / <1BC03> D 28 67 .8 / letter th
+1BC12 / M 0 95 L 56 95 D 28 123 .8 / letter sloan dh
+1BC13 / <1BC08> D 56 67 .8 / letter dh
+1BC14 / <1BC05> D -8 51 .8 / letter kk
+1BC15 / <1BC0A> D 56 56 .8 / letter sloan j
+1BC16 / <1BC06> D 9 48 .8 / letter hl
+1BC17 / <1BC06> D 47 86 .8 / letter lh
+1BC18 / <1BC0B> D 51 82 .8 D 85 48 .8 / letter rh
+1BC19 / M 36 15 h 0 55 v 36 95 / letter m
+1BC1A / M 0 15 h 36 55 v 0 95 / letter n
+1BC1B / M 0 95 v 40 59 h 80 95 / letter j
+1BC1C / M 0 59 v 40 95 h 80 59 / letter s
+1BC1D / <1BC19> M -13 55 L 13 55 / letter m n
+1BC1E / <1BC1A> M 23 55 L 49 55 / letter n m
+1BC1F / <1BC1B> M 40 46 L 40 72 / letter j m
+1BC20 / <1BC1C> M 40 82 L 40 108 / letter s j
+1BC21 / <1BC19> D 34 55 .8 / letter m with dot
+1BC22 / <1BC1A> D 2 55 .8 / letter n with dot
+1BC23 / <1BC1B> D 40 93 .8 / letter j with dot
+1BC24 / <1BC1B> D 40 93 .8 D 40 31 .8 / letter j with dots inside and above
+1BC25 / <1BC1C> D 40 61 .8 / letter s with dot
+1BC26 / <1BC1C> D 40 123 .8 / letter s with dot below
+1BC27 / M 46 -65 h 0 15 v 46 95 / letter m s
+1BC28 / M 0 -65 h 46 15 v 0 95 / letter n s
+1BC29 / M 0 95 v 80 49 h 160 95 / letter j s
+1BC2A / M 0 49 v 80 95 h 160 49 / letter s s
+1BC2B / <1BC27> M -13 15 L 13 15 / letter m n s
+1BC2C / <1BC28> M 33 15 L 59 15 / letter n m s
+1BC2D / <1BC29> M 80 36 L 80 62 / letter j m s
+1BC2E / <1BC2A> M 80 82 L 80 108 / letter s j s
+1BC2F / <1BC29> D 80 91 .8 / letter j s with dot
+1BC30 / M 0 50 v 32 15 h 68 55 v 34 95 / letter j n
+1BC31 / M 0 -30 v 32 -65 h 80 15 v 34 95 / letter j n s
+1BC32 / M 0 49 v 46 95 / letter s t
+1BC33 / M 0 25 v 70 95 / letter s t r
+1BC34 / M 0 95 h 46 49 / letter s p
+1BC35 / M 0 95 h 70 25 / letter s p r
+1BC36 / M 0 49 h 46 95 / letter t s
+1BC37 / M 0 25 h 70 95 / letter t r s
+1BC38 / M 0 95 v 46 49 / letter w
+1BC3A / M 0 95 v 70 25 / letter w r
+1BC3B / M 0 95 h 46 49 / letter s n
+1BC3C / M 0 95 h 70 25 / letter s m
+1BC3D / M 0 49 h 46 95 / letter k r s
+1BC3E / M 0 25 h 70 95 / letter g r s
+1BC3F / M 0 95 v 46 49 / letter s k
+1BC40 / M 0 95 v 70 25 / letter s k r
+1BC39 / <1BC38> D 42 90 .8 / letter wh
+1BC41 / O 17 78 17 / letter a
+1BC42 / O 17 78 17 / letter sloan ow
+1BC43 / O 22 73 22 / letter oa
+1BC44 / O 27 68 27 / letter o
+1BC45 / O 33 62 33 / letter aou
+1BC46 / M 17 61 h 0 78 v 17 95 / letter i
+1BC47 / M 0 78 v 17 95 h 34 78 / letter e
+1BC48 / M 17 61 h 0 78 v 17 95 / letter ie
+1BC49 / M 0 61 h 17 78 v 0 95 / letter short i
+1BC4A / M 0 95 v 17 78 h 34 95 / letter ui
+1BC4B / M 0 78 v 17 95 h 34 78 / letter ee
+1BC4C / M 0 78 v 17 95 h 34 78 D 17 48 .8 / letter sloan eh
+1BC4D / M 0 78 v 17 95 h 34 78 D 17 123 .8 / letter romanian i
+1BC4E / M 0 78 v 17 95 h 34 78 M 2 122 L 32 122 / letter sloan ee
+1BC4F / M 0 127 L 17 97 / letter long i
+1BC50 / M 0 11 L 34 11 L 22 38 L 56 38 L 44 66 L 78 66 L 66 95 L 100 95  / letter ye
+1BC51 / M 0 60 v 35 95 / letter u
+1BC52 / M 0 95 h 35 60 / letter eu
+1BC53 / <1BC51> D 33 61 .8 / letter xw
+1BC54 / M 0 68 v 27 41 h 54 68 v 27 95 / letter u n
+1BC55 / M 32 42 L 6 73 C -5 87 7 101 21 89 L 50 60 / letter long u
+1BC56 / M 27 41 h 0 68 v 26 95 h 40 81 v 27 68 / letter romanian u
+:lens = O 0 0 36 13
+1BC57 / <lens 26 66 1 1 -48> / letter uh
+1BC58 / W .72 <lens 28 64 1.1 1.45 -48> D 28 64 .62 / letter sloan u
+1BC59 / <lens 26 66 1 1 -48> D 72 16 .8 / letter ooh
+1BC5A / W .85 O 30 65 30 D 30 65 .7 / letter ow
+1BC5B / W .9 O 29 66 29 M 29 37 h 17 51 L 17 58 / letter ou
+1BC5C / W .75 O 36 59 36 O 36 38 15 / letter wa
+1BC5D / W .75 O 36 59 36 O 36 45 22 / letter wo
+1BC5E / W .8 O 36 59 36 M 36 23 h 20 42 v 38 60 / letter wi
+1BC5F / W .75 O 36 59 36 M 36 23 C 24 23 21 45 34 47 C 50 48 50 71 34 71 / letter wei
+1BC60 / W .72 O 38 57 38 O 38 42 23 D 38 42 .9 / letter wow
+1BC61 / M 0 74 v 21 95 / letter nasal u
+1BC62 / M 0 95 h 21 74 / letter nasal o
+1BC63 / M 0 74 h 21 95 / letter nasal i
+1BC64 / M 0 95 v 21 74 / letter nasal a
+1BC65 / M 0 95 h 21 74 / letter pernin an
+1BC66 / M 0 95 v 21 74 / letter pernin am
+1BC6A / M 0 95 v 21 74 / letter vocalic m
+1BC67 / <1BC61> D 31 63 .8 / letter sloan en
+1BC68 / <1BC61> D -22 105 .8 / letter sloan an
+1BC69 / <1BC64> D -17 57 .8 / letter sloan on
+1BC70 / M 0 60 L 112 60 D 78 11 .62 D 78 33 .62 D 78 87 .62 D 78 109 .62 / affix left horizontal secant
+1BC71 / M 0 60 L 112 60 D 56 11 .62 D 56 33 .62 D 56 87 .62 D 56 109 .62 / affix mid horizontal secant
+1BC72 / M 0 60 L 112 60 D 34 11 .62 D 34 33 .62 D 34 87 .62 D 34 109 .62 / affix right horizontal secant
+1BC73 / M 0 58 L 0 170 D -50 95 .62 D -27 95 .62 D 27 95 .62 D 50 95 .62 D 73 95 .62 / affix low vertical secant
+1BC74 / M 0 39 L 0 151 D -50 95 .62 D -27 95 .62 D 27 95 .62 D 50 95 .62 D 73 95 .62 / affix mid vertical secant
+1BC75 / M 0 20 L 0 132 D -50 95 .62 D -27 95 .62 D 27 95 .62 D 50 95 .62 D 73 95 .62 / affix high vertical secant
+1BC76 / M -14 119 L 14 71 D -58 95 .62 D -35 95 .62 D 35 95 .62 D 58 95 .62 D 81 95 .62 / affix attached secant
+1BC77 / M -17 73 L 17 117 D -58 95 .62 D -35 95 .62 D 35 95 .62 D 58 95 .62 D 81 95 .62 / affix attached left-to-right secant
+1BC78 / M 0 81 L 0 109 / affix attached tangent
+1BC79 / <1BC1A> / affix attached tail
+1BC7A / <1BC4A> / affix attached e hook
+1BC7B / <1BC46> / affix attached i hook
+1BC7C / <1BC4A> / affix attached tangent hook
+1BC80 / M 0 47 L 27 20 / affix high acute
+1BC81 / M 0 47 L 20 27 / affix high tight acute
+1BC82 / M 0 20 L 27 47 / affix high grave
+1BC83 / M 0 20 L 14 47 L 62 47 / affix high long grave
+1BC84 / D 0 34 / affix high dot
+1BC85 / O 17 34 17 / affix high circle
+1BC86 / M 0 34 L 38 34 / affix high line
+1BC87 / M 0 42 C 0 20 19 20 29 34 C 39 48 58 48 58 26 / affix high wave
+1BC88 / M 0 16 L 0 52 / affix high vertical
+1BC90 / M 0 152 L 27 125 / affix low acute
+1BC91 / M 0 152 L 20 132 / affix low tight acute
+1BC92 / M 0 125 L 27 152 / affix low grave
+1BC93 / M 0 125 L 14 152 L 62 152 / affix low long grave
+1BC94 / D 0 139 / affix low dot
+1BC95 / O 17 139 17 / affix low circle
+1BC96 / M 0 139 L 38 139 / affix low line
+1BC97 / M 0 147 C 0 125 19 125 29 139 C 39 153 58 153 58 131 / affix low wave
+1BC98 / M 0 121 L 0 157 / affix low vertical
+1BC99 / M 0 125 L 32 125 L 16 153 / affix low arrow
+1BC9C / O 36 59 36 M 36 41 L 36 77 M 18 59 L 54 59 / sign o with cross
+1BC9D / W .7 M 0 20 L 0 5 L 15 5 M 35 5 L 55 5 M 75 5 L 90 5 L 90 20 M 90 40 L 90 60 M 90 80 L 90 95 L 75 95 M 55 95 L 35 95 M 15 95 L 0 95 L 0 80 M 0 60 L 0 40 F 24 30 40 30 40 70 24 70 M 63 30 L 63 70 / thick letter selector
+1BC9E / M 0 32 L 0 68 / double mark
+1BC9F / M 0 65 L 56 65 M 0 90 L 56 90 / punctuation chinook full stop

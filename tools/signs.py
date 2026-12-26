@@ -119,9 +119,10 @@ def _opened(script, u): signs, pieces = load_once(script); return parts(signs[u]
 def load_once(script): return load(script)
 
 
-def strokes(P, prims, high=1.0, width=(1.0, 1.0), wide=1.0):
-    """The sign as strokes. width: the stroke at Regular and the share of the extra weight in bold, both against Arbux Sans."""
-    H = P.cap * high; w = width[0] * 72 + width[1] * (P.W - 72); out = []; s = None; q = H / 100
+def strokes(P, prims, high=1.0, width=(1.0, 1.0), wide=1.0, drop=0):
+    """The sign as strokes. width: the stroke at Regular and the share of the extra weight in bold, both against Arbux Sans.
+    drop: how far the foot of the box, y = 100, hangs below the line."""
+    H = P.cap * high * (1 - drop / 100); w = width[0] * 72 + width[1] * (P.W - 72); out = []; s = None; q = P.cap * high / 100
     for c, _, e in prims:
         if c == "W": w *= e
     X = lambda p: (p[0] * q * wide, H - p[1] * q)
@@ -156,16 +157,20 @@ def strokes(P, prims, high=1.0, width=(1.0, 1.0), wide=1.0):
 def _down(s, d): s.p.offset(0, -d); return s
 
 
-def sign_script(module, script, high=1.0, width=(1.0, 1.0), wide=1.0, side=0.8, sides=None, under=()):
+def sign_script(module, script, high=1.0, width=(1.0, 1.0), wide=1.0, side=0.8, sides=None, under=(), over=(), drop=0):
     """Everything build_script.py needs, from the lines in tools/signs/. side: the space beside each sign, against a letter's. sides: {code: its own}.
-    under: the codes that sit below the sign before them, drawn around x = 0 with y = 0 at the top."""
+    under: the codes that sit below the sign before them, drawn around x = 0 with y = 0 at the top.
+    over: the codes laid over the sign before them, drawn around x = 0, y = 50, which meets the middle of that sign."""
     signs, _ = load_once(script); down = lambda P: -.04 * P.cap * high
-    def low(name, P, st, given):                            # below the middle of the sign, from its lowest point
+    def seats(name, P, st, given):                          # below the middle of the sign, from its lowest point; and the middle itself
         import varstroke as vs
-        x0, y0, x1, _ = vs.bounds(vs.slim_contours(st, P.W)); return {"bot": ((x0 + x1) / 2, y0 + down(P))}
+        x0, y0, x1, y1 = vs.bounds(vs.slim_contours(st, P.W)); return {"bot": ((x0 + x1) / 2, y0 + down(P)), "mid": ((x0 + x1) / 2, (y0 + y1) / 2)}
+    draw = lambda P, u: strokes(P, _opened(script, u), high, width, wide, drop); marks = {*under, *over}
     module.update(
-        LETTERS={f"uni{u:04X}": (u, lambda P, u=u: (strokes(P, _opened(script, u), high, width, wide), {})) for u in sorted(signs) if u not in under},
-        MARKS={f"uni{u:04X}": (u, "bot", lambda P, u=u: [_down(t, P.cap * high) for t in strokes(P, _opened(script, u), high, width, wide)]) for u in under}, COMPOSED={}, SIDES={f"uni{u:04X}": (sides or {}).get(u, side) for u in signs if u not in under}, KERNED=[], height=lambda P: P.cap * high, anchors=low if under else lambda *a: {},
+        LETTERS={f"uni{u:04X}": (u, lambda P, u=u: (draw(P, u), {})) for u in sorted(signs) if u not in marks},
+        MARKS={f"uni{u:04X}": (u, "bot", lambda P, u=u: [_down(t, P.cap * high * (1 - drop / 100)) for t in draw(P, u)]) for u in under}
+        | {f"uni{u:04X}": (u, "mid", lambda P, u=u: [_down(t, P.cap * high * (.5 - drop / 100)) for t in draw(P, u)]) for u in over},
+        COMPOSED={}, SIDES={f"uni{u:04X}": (sides or {}).get(u, side) for u in signs if u not in marks}, KERNED=[], height=lambda P: P.cap * high, anchors=seats if marks else lambda *a: {},
         zone=lambda name, P: None, WORDS={u: w for u, (_, w) in sorted(signs.items())}, FORMS=dict.fromkeys(sorted(signs)))
     return module["FORMS"]
 
