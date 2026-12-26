@@ -5,7 +5,7 @@
 --fonts takes one or more folders of preview fonts; the first folder that has a script wins. Scripts without a font are left out.
 --links is a JSON file {script: address of its reader test}, with "small" for the page that the smaller scripts share.
 Everything else is read from the repo: characters and their descriptions (docs/scripts/), results and weak spots
-(docs/overseas-scripts.md), sample words (make_reader_page.py). A new script says where it belongs with GALLERY in its module, or a line in WHERE. How to publish: docs/overseas-scripts.md.
+(docs/overseas-scripts.md and docs/overseas/), sample words (make_reader_page.py). A new script says where it belongs with GALLERY in its module, or a line in WHERE. How to publish: docs/overseas-scripts.md.
 """
 import argparse, base64, collections, glob, importlib, io, json, multiprocessing, os, re, shutil, sys, unicodedata
 sys.path.insert(0, os.path.dirname(__file__))
@@ -26,6 +26,7 @@ WHERE = {
         "shavian": (None, "𐑖𐑱𐑝𐑾𐑯")},
     "Middle East": {
         "hebrew": ("Hebrew and Yiddish", "עברית"), "arabic": ("Arabic, Persian, Urdu and many more languages", "العربية"), "mandaic": (None, "ࡌࡀࡍࡃࡀࡉࡀ"), "yezidi": (None, None)},
+    "Central Asia": {},
     "South Asia": {
         "hindi": ("Hindi, Marathi, Nepali and Sanskrit (the Devanagari script)", "हिन्दी"), "bengali": ("Bengali and Assamese", "বাংলা"), "punjabi": ("Punjabi in India (the Gurmukhi script)", "ਪੰਜਾਬੀ"),
         "gujarati": ("Gujarati, in western India", "ગુજરાતી"), "odia": ("Odia, in eastern India", "ଓଡ଼ିଆ"), "tamil": ("Tamil, in southern India and Sri Lanka", "தமிழ்"),
@@ -64,8 +65,8 @@ def key(t): return re.sub(r"[^a-z]", "", t.lower())
 
 
 def results():
-    """docs/overseas-scripts.md as {name: dict(count, reading, weak, notes, failed)}, from the table and from the longer notes."""
-    text = open(f"{bs.bv.ROOT}/docs/overseas-scripts.md", encoding="utf8").read(); out = {}
+    """docs/overseas-scripts.md and docs/overseas/ as {name: dict(count, reading, weak, notes, failed)}, from the table and from the longer notes."""
+    docs = f"{bs.bv.ROOT}/docs"; text = "\n\n".join(open(f, encoding="utf8").read() for f in [f"{docs}/overseas-scripts.md", *sorted(glob.glob(f"{docs}/overseas/*.md"))]); out = {}
     for name, count, reading, weak in re.findall(r"^\| ([^|\n]+?), 20\d\d-\d\d-\d\d \| ([^|\n]+) \| ([^|\n]+) \| ([^|\n]+) \|$", text, re.M):
         weak = plain(weak); out[name] = dict(count=plain(count), reading=plain(reading).capitalize(), weak=[] if weak.startswith("None found") else [weak], notes=[] if weak in ("None found", "None found.") else [weak])
     for name, body in re.findall(r"^\*\*([^*\n]+?): for review, [^*]*\*\*(.*?)(?=^\*\*[^*\n]+: for review|^## |\Z)", text, re.M | re.S):
@@ -173,7 +174,7 @@ def one(job):
     """The page data and font of one script, and its card in the list."""
     s, path, name, r, links = job; region, _, word = place(s); rtl = s in bs.RTL
     if region not in WHERE:
-        region = ELSEWHERE; print(f"Note: {s} has no part of the world that WHERE knows, so it is listed under '{ELSEWHERE}'")
+        print(f"Note: {s} is listed under '{region}', which is not in WHERE")
     code, d = data(s, path, r); pic = picture(path, word, rtl) if word else None
     if word and not pic:
         print(f"Note: the font can't show the word for {s}")
@@ -205,14 +206,14 @@ def main():
     for s in bs.TAGS:
         fam = bs.family(s); short = fam[6:-8]; file = fam.replace(" ", "")
         path = next((p for d in a.fonts for p in (f"{d}/{file}[opsz,wght].ttf", f"{d}/{file}.ttf") if os.path.exists(p)), None)
-        found = res.get(key(short)) or next((v for k, v in res.items() if k.startswith(key(short)) or all(key(w) in k for w in short.split())), None)
+        found = res.get(key(short)) or res.get(s) or next((v for k, v in res.items() if k.startswith(key(short)) or all(key(w) in k for w in short.split())), None)
         if not path or not found:
-            left.append(f"{s} ({'no font' if not path else 'no entry in docs/overseas-scripts.md'})"); continue
+            left.append(f"{s} ({'no font' if not path else 'no results in docs/'})"); continue
         jobs.append((s, path, *found, links))
     with multiprocessing.get_context("fork").Pool(min(4, os.cpu_count())) as pool:
         made = pool.map(one, jobs, chunksize=1)
     cards = [c for _, c in made]; done = {code for code, _ in made}
-    order = [*WHERE, ELSEWHERE]; cards.sort(key=lambda c: (order.index(c["region"]), c["name"])); rest = to_do(done)
+    order = [*WHERE, *sorted({c["region"] for c in cards} - {*WHERE, ELSEWHERE}), ELSEWHERE]; cards.sort(key=lambda c: (order.index(c["region"]), c["name"])); rest = to_do(done)
     page = open(f"{HERE}/gallery.html", encoding="utf8").read()
     js = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("},{", "},\n{")
     page = page.replace("/*CARDS*/[]", js(cards)).replace("/*REST*/[]", js(rest)); open(f"{OUT}/index.html", "w", encoding="utf8").write(page)
