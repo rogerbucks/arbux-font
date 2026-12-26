@@ -1,0 +1,76 @@
+GUNJALA: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Gunjala Gondi letters hang from a line that runs along the top of the whole word, and are as tall as capitals. Most end at the right in a stem with a loop at its foot.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11D60 | 𑵠 | letter | none | normal | no | 1 | two bowls like a round Latin w, whose right side is a stem that hangs from the line
+U+11D61 | 𑵡 | letter | middle right | normal | no | 1 | like the letter a with a ring on the right side of its stem
+U+11D62 | 𑵢 | letter | over middle/right | tall | no | 1 | a bowl whose stem goes up through the line, over in an arch and down into a hook
+U+11D63 | 𑵣 | letter | over middle | tall | no | 1 | a bowl whose stem goes up through the line and over in an arch into a letter like Latin h
+U+11D64 | 𑵤 | letter | top middle, bottom/middle middle/right | normal | no | 1 | a letter like the digit 2 with a stem at its upper left, joined by a bar to a stem that ends in a narrow loop
+U+11D65 | 𑵥 | letter | top middle, bottom/middle middle/right | normal | yes | 1 | a zigzag of three curves under a stem, joined by a bar to a stem that ends in a narrow loop
+U+11D67 | 𑵧 | letter | over left/middle | tall | no | 1 | the letter a with a curl that rises from its stem to the left above the line
+U+11D68 | 𑵨 | letter | over left, over middle | tall | no | 1 | the letter a with a curl of two rings that rises from its stem above the line
+U+11D6A | 𑵪 | letter | over left/middle, middle right | tall | no | 1 | the letter aa with a curl that rises from its stem above the line
+U+11D6B | 𑵫 | letter | over left, over middle, middle right | tall | no | 1 | the letter aa with a curl of two rings that rises from its stem above the line
+U+11D6C | 𑵬 | letter | middle/top left/middle, bottom middle/right | normal | no | 1 | a small bowl that ends in a ring, then a stroke down into a second ring and up to the line
+U+11D6D | 𑵭 | letter | none | normal | no | 1 | a hook over a bowl whose right side is a stem from the line
+U+11D6E | 𑵮 | letter | none | normal | no | 1 | a curl that runs down into a bowl whose right side is a stem from the line
+U+11D6F | 𑵯 | letter | bottom/middle right | normal | no | 1 | a curl that runs into a bowl, joined to a stem that ends in a narrow loop
+U+11D70 | 𑵰 | letter | middle/top middle/right, bottom middle/right | normal | no | 1 | a V from the line that ends in a ring below, with a bowl at its left
+U+11D71 | 𑵱 | letter | top middle/right, bottom/middle left/middle, bottom/middle right | tall | no | 1 | a letter like the digit 3 in an open ring, whose top goes up through the line, joined to a stem that ends in a narrow loop
+U+11D72 | 𑵲 | letter | bottom/middle right, bottom/middle left | normal | yes/no | 1 | a letter like the digit 9 with a loop and a tail at its foot, joined to a stem that ends in a narrow loop
+U+11D73 | 𑵳 | letter | bottom/middle middle/right | normal | no | 1 | an arch joined to a stem that ends in a narrow loop
+U+11D74 | 𑵴 | letter | bottom/middle right | normal | no | 1 | a curl that runs into a bowl at the left of the line, joined to a stem that ends in a narrow loop
+U+11D75 | 𑵵 | letter | bottom/middle middle/right, bottom left/middle | normal | no | 1 | an arch that ends in a ring at the left, joined to a stem that ends in a narrow loop
+U+11D76 | 𑵶 | letter | middle/top left/middle, bottom/middle left, bottom middle/right | normal | no | 1 | three rings joined by strokes, with a stroke up to the line at the right
+U+11D77 | 𑵷 | letter | top left/middle, top middle, bottom/middle right | normal | yes | 1 | a flat ring on the line, a stroke down into a letter like the digit 3, joined to a stem that ends in a narrow loop
+U+11D78 | 𑵸 | letter | middle/top left/middle, bottom right | normal | no | 1 | a letter like the digit 9, joined by a bar to a stem that ends in a small loop
+U+11D79 | 𑵹 | letter | middle/top middle/right, middle left, bottom middle/right | normal | no | 1 | a V from the line that ends in a ring below, with a bowl at its left that has a slanting stroke in it
+U+11D7A | 𑵺 | letter | middle/top middle | normal | no | 2 | a deep bowl that hangs from the line, with a dot in it
+U+11D7B | 𑵻 | letter | middle/top left/middle, bottom middle | normal | no | 1 | a loop with a foot to the left, a stroke down into a ring and up to the line
+U+11D7C | 𑵼 | letter | middle left/middle | normal | no | 1 | a tall loop with a foot to the left, joined to a bowl whose right side is a stem from the line
+U+11D7D | 𑵽 | letter | bottom/middle left/middle, bottom right | normal | no | 1 | a tall ring joined by a bar to a stem that ends in a small loop
+U+11D7E | 𑵾 | letter | middle/top left/middle, bottom/middle left/middle, bottom right | normal | no | 1 | a tall ring with a bar across it, joined to a stem that ends in a small loop
+U+11D7F | 𑵿 | letter | middle/top left/middle, bottom middle | normal | no | 1 | a small ring, a stroke down into a second ring and up to the line
+U+11D80 | 𑶀 | letter | top left/middle, middle/top middle, bottom/middle right | normal | yes | 1 | a flat ring on the line, two bowls below it open at the right, joined by a bar to a stem that ends in a narrow loop
+U+11D81 | 𑶁 | letter | top middle, bottom/middle right | normal | no | 1 | a stem that runs into a letter like Latin y, joined by a bar to a stem that ends in a narrow loop
+U+11D82 | 𑶂 | letter | middle/top middle, bottom middle/right | tall | no | 1 | a curl at the left of the line over an open bowl, joined by a bar to a stem that ends in a small loop
+U+11D83 | 𑶃 | letter | top left/middle, middle/top middle/right, middle/top left/middle, bottom middle/right | normal | no | 1 | a V from the line that ends in a ring below, with a hanging bowl at its left that has a slanting stroke in it
+U+11D84 | 𑶄 | letter | middle/top middle, bottom middle | tall | no | 1 | a curl at the left of the line that runs down into a ring and up to the line
+U+11D85 | 𑶅 | letter | bottom/middle right, bottom/middle left | normal | no | 1 | a bar over a bowl that ends in a ring, joined to a stem that ends in a narrow loop
+U+11D86 | 𑶆 | letter | middle/top left/middle, bottom/middle right | normal | no | 1 | a deep bowl with a ring at its upper left, joined to a stem that ends in a narrow loop
+U+11D87 | 𑶇 | letter | bottom/middle right | normal | no | 1 | a bowl with a short left stem, joined to a stem that ends in a narrow loop
+U+11D88 | 𑶈 | letter | bottom/middle middle/right | normal | no | 1 | an arch that turns in at the left onto a slanting foot, joined to a stem that ends in a narrow loop
+U+11D89 | 𑶉 | letter | bottom middle/right | normal | no | 1 | a bowl open at the left, joined by a bar to a stem that ends in a small loop
+U+11D8A | 𑶊 | letter | bottom middle | normal | no | 1 | the vowel sign aa, after the letter: a stem that ends in a small loop, with a bar to its left
+U+11D8B | 𑶋 | letter | none | tall | no | 1 | the vowel sign i, after the letter: an arch above the line that comes back over the letter, and a stem down into a hook
+U+11D8C | 𑶌 | letter | none | tall | no | 1 | the vowel sign ii, after the letter: an arch above the line that comes back over the letter, and a letter like Latin h
+U+11D8D | 𑶍 | letter | middle/top middle/right | normal | no | 1 | the vowel sign u, after the letter: a hanging hook that ends in a ring
+U+11D8E | 𑶎 | letter | middle/top middle/right | normal | no | 1 | the vowel sign uu, after the letter: a hanging hook that ends in a ring with a tail below
+U+11D90 | ◌𑶐 | above | 1 | small | no | 1 | the vowel ee: a curl that rises from the line to the left
+U+11D91 | ◌𑶑 | above | 2 | small | no | 1 | the vowel ai: a curl of two rings that rises from the line to the left
+U+11D93 | 𑶓 | letter | over left, bottom middle/right | tall | no | 1 | the vowel sign oo, after the letter: the sign aa with a curl that rises from its stem above the line
+U+11D94 | 𑶔 | letter | over left, over middle, bottom right | tall | no | 1 | the vowel sign au, after the letter: the sign aa with a curl of two rings that rises from its stem above the line
+U+11D95 | ◌𑶕 | above | 0 | small | no | 1 | the nasal sign: a dot above the line
+U+11D96 | 𑶖 | letter | none | normal | no | 3 | the sign for a final h, after the letter: two dots under the line, one above the other
+U+11D97 | ◌𑶗 | below | 0 | small | yes | 1 | the sign that joins two letters, shown as a small cross below because the joined forms are not drawn yet
+U+11D98 | 𑶘 | letter | none | tall | no | 2 | the holy sign om: the bowls of the letter a without the line, with a cup and a dot on its stem
+U+11DA0 | 𑶠 | letter | middle middle | normal | no | 1 | the digit 0: a tall ring
+U+11DA1 | 𑶡 | letter | bottom/middle middle | normal | no | 1 | the digit 1: a ring at the foot of a stem, like Latin d
+U+11DA2 | 𑶢 | letter | bottom/middle left | normal | no | 1 | the digit 2: a bowl that ends in a ring, under a bar that bends down at the right
+U+11DA3 | 𑶣 | letter | middle/top left/middle, bottom left/middle | normal | no | 1 | the digit 3: a bow open at the left with a ring at each end
+U+11DA4 | 𑶤 | letter | middle/top left/middle, bottom left/middle | normal | no | 1 | the digit 4: a bow open at the left with a ring at each end and a foot to the right
+U+11DA5 | 𑶥 | letter | top middle | normal | no | 1 | the digit 5: a flat ring that runs down into a letter like the digit 3
+U+11DA6 | 𑶦 | letter | middle/top middle/right, bottom middle/right | normal | no | 1 | the digit 6: a bow open at the right with a ring at each end
+U+11DA7 | 𑶧 | letter | bottom/middle middle/right | normal | no | 1 | the digit 7: a ring whose right side goes up and over to the left
+U+11DA8 | 𑶨 | letter | middle/top right, bottom/middle left | normal | no | 1 | the digit 8: a bar with a ring under its right end, and a hook that runs down into a second ring
+U+11DA9 | 𑶩 | letter | top left/middle, bottom left/middle | normal | no | 1 | the digit 9: a flat ring that runs down into a loop with a foot to the right

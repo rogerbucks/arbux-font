@@ -27,9 +27,9 @@ FLAT_BENDS = {f"script_{s}" for s in ("hebrew", "armenian", "georgian", "korean"
 TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang", "arabic": "arab", "thai": "thai", "lao": "lao ", "hindi": "dev2", "bengali": "bng2", "punjabi": "gur2", "gujarati": "gjr2", "odia": "ory2", "tamil": "tml2", "telugu": "tel2", "kannada": "knd2", "malayalam": "mlm2", "sinhala": "sinh", "cherokee": "cher",
         "lisu": "lisu", "osage": "osge", "deseret": "dsrt", "shavian": "shaw", "olchiki": "olck", "tifinagh": "tfng",
         "osmanya": "osma", "sorasompeng": "sora", "mro": "mroo", "wancho": "wcho",
-        "toto": "toto", "bassavah": "bass", "nagmundari": "nagm", "elbasan": "elba", "warangciti": "wara", "sunuwar": "sunu", "paucinhau": "pauc", "medefaidrin": "medf", "taile": "tale", "kayahli": "kali", "rejang": "rjng", "buginese": "bugi", "tagalog": "tglg", "hanunoo": "hano", "buhid": "buhd", "tagbanwa": "tagb", "vai": "vaii", "thaana": "thaa", "nko": "nko ", "adlam": "adlm", "rohingya": "rohg", "newtailue": "talu", "taiviet": "tavt", "sundanese": "sund", "limbu": "limb", "meeteimayek": "mtei", "lepcha": "lepc", "cham": "cham", "mandaic": "mand", "batak": "batk", "yezidi": "yezi"}
+        "toto": "toto", "bassavah": "bass", "nagmundari": "nagm", "elbasan": "elba", "warangciti": "wara", "sunuwar": "sunu", "paucinhau": "pauc", "medefaidrin": "medf", "taile": "tale", "kayahli": "kali", "rejang": "rjng", "buginese": "bugi", "tagalog": "tglg", "hanunoo": "hano", "buhid": "buhd", "tagbanwa": "tagb", "vai": "vaii", "thaana": "thaa", "nko": "nko ", "adlam": "adlm", "rohingya": "rohg", "newtailue": "talu", "taiviet": "tavt", "sundanese": "sund", "limbu": "limb", "meeteimayek": "mtei", "lepcha": "lepc", "cham": "cham", "mandaic": "mand", "batak": "batk", "yezidi": "yezi", "tangsa": "tnsa", "pahawh": "hmng", "nyiakeng": "hmnp", "sylotinagri": "sylo", "saurashtra": "saur", "gunjala": "gong", "masaram": "gonm", "chakma": "cakm", "todhri": "todr"}
 RTL = {"hebrew", "arabic", "thaana", "nko", "adlam", "rohingya", "mandaic", "yezidi"}
-NAMES = {"olchiki": "Ol Chiki", "sorasompeng": "Sora Sompeng", "bassavah": "Bassa Vah", "nagmundari": "Nag Mundari", "warangciti": "Warang Citi", "paucinhau": "Pau Cin Hau", "taile": "Tai Le", "kayahli": "Kayah Li", "nko": "NKo", "rohingya": "Hanifi Rohingya", "newtailue": "New Tai Lue", "taiviet": "Tai Viet", "meeteimayek": "Meetei Mayek"}      # where the script's name is more than one word
+NAMES = {"olchiki": "Ol Chiki", "sorasompeng": "Sora Sompeng", "bassavah": "Bassa Vah", "nagmundari": "Nag Mundari", "warangciti": "Warang Citi", "paucinhau": "Pau Cin Hau", "taile": "Tai Le", "kayahli": "Kayah Li", "nko": "NKo", "rohingya": "Hanifi Rohingya", "newtailue": "New Tai Lue", "taiviet": "Tai Viet", "meeteimayek": "Meetei Mayek", "pahawh": "Pahawh Hmong", "nyiakeng": "Nyiakeng Hmong", "sylotinagri": "Syloti Nagri", "gunjala": "Gunjala Gondi", "masaram": "Masaram Gondi"}      # where the script's name is more than one word
 SPACE = 0.92               # word space in n-widths, as in Arbux Sans
 
 
@@ -134,8 +134,8 @@ def joined_reference(mod, wght):
     return met, gap_kern(shapes, [g for g in shapes if free[g]["xr"] is None], [g for g in shapes if free[g]["xl"] is None], p, mod.KERN_TO)
 
 
-def mark_code(mod, at, box, p):
-    """GPOS: marks on letters, and a second mark beside the first (to its left in right-to-left text)."""
+def mark_code(mod, at, box, p, rtl):
+    """GPOS: marks on letters, and a second mark beside the first, on the side where the text runs to."""
     gap = round(p.xh * 0.075); L = []
     pt = lambda x, y: f"<anchor {round(x)} {round(y)}>"
     cls = {}
@@ -146,7 +146,7 @@ def mark_code(mod, at, box, p):
     side = {"bot": "bot", "botr": "bot", "top": "top", "topl": "top", "topr": "top", "hol": "top", "shin": "top", "sin": "top"}
     for n, (_, c, _) in mod.MARKS.items():
         if c in side:
-            L.append(f"markClass {n} {pt(box[n][2] + gap, 0)} @{side[c]}_beside;")
+            L.append(f"markClass {n} {pt(box[n][2] + gap if rtl else box[n][0] - gap, 0)} @{side[c]}_beside;")
     L.append("feature mark {\n lookup MARKS {")
     for n, a in at.items():
         L.append(f"  pos base {n} " + " ".join(f"{pt(*a[c])} mark @{c}" for c in cls) + ";")
@@ -154,7 +154,7 @@ def mark_code(mod, at, box, p):
     for s in ("bot", "top"):
         names = [n for n, (_, c, _) in mod.MARKS.items() if side.get(c) == s]
         L.append(f" lookup BESIDE_{s} {{\n  lookupflag MarkAttachmentType [{' '.join(names)}];")
-        L += [f"  pos mark {n} {pt(box[n][0], 0)} mark @{s}_beside;" for n in names]
+        L += [f"  pos mark {n} {pt(box[n][0 if rtl else 2], 0)} mark @{s}_beside;" for n in names]
         L.append(f" }} BESIDE_{s};")
     return "\n".join(L + ["} mkmk;"]) + "\n"
 
@@ -240,7 +240,7 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
     for l, r in [] if hasattr(mod, "BARE") else pairs:      # right to left: the letter read first stands on the right
         v = kerns.get((l, r), 0)
         fea += f"  pos {r} {l} <{v} 0 {v} 0>;\n" if script in RTL else f"  pos {l} {r} {v};\n"
-    fea += (" } KERN;\n} kern;\n" if pairs else "") + (mod.mark_code(at, box, p) if hasattr(mod, "mark_code") else mark_code(mod, at, box, p))
+    fea += (" } KERN;\n} kern;\n" if pairs else "") + (mod.mark_code(at, box, p) if hasattr(mod, "mark_code") else mark_code(mod, at, box, p, script in RTL))
     addOpenTypeFeaturesFromString(fb.font, fea); fb.setupHead(unitsPerEm=1000)
     path = f"{OUT}/masters/{script}-wght{wght}-opsz{opsz}.ttf"
     os.makedirs(os.path.dirname(path), exist_ok=True); fb.save(path)

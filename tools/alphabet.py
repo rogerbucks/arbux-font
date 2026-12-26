@@ -17,6 +17,7 @@ stroke. x is 0 at the left edge, in units of K.q (about 0.88 of the height).
     =NAME x y [s]    a letter of Arbux Sans, moved by x, y and scaled by s sideways
     ~NAME |NAME ^NAME   the same letter turned half round, mirrored left to right, or flipped upside down
     J x y x y        where the next letter joins at the left and the letter before at the right: a bar runs from here to the edge (joining scripts)
+    E before J       the bar is drawn whole and ends at the letter's edges: letters that hang from a line along the top
     (r ...) (i ...)  only when the letter joins at the right; only when it does not. (l ...) (n ...): the same for the left
 G at the start: x and y are read off a grid instead, where 1 is the letter's full height with its strokes (a stroke is 0.12 thick, so y runs .06 to .94).
 A number can carry its change in bold: .5+2 is 0.5, and 0.5 + 0.002 per unit of extra stroke. W .8 at the start: dense letters keep 80% of the
@@ -116,6 +117,8 @@ def draw(k, text, ease=1.0):
             share, = take(1)
         elif cmd == "T":
             take(2 if toks[i + 1] != "M" and re.match(r"[\d.]", toks[i + 1]) else 1)
+        elif cmd in "EN":
+            pass
         elif cmd == "A":
             take(4)
         elif cmd == "M":
@@ -172,7 +175,11 @@ def joined(k, text, right, left, ease):
     """A letter that joins at these sides: (its strokes, how many of them are the letter itself, the joined edges at the left and right)."""
     text = re.sub(r"\(([rinl]) ([^)]*)\)", lambda m: m[2] if {"r": right, "i": not right, "l": left, "n": not left}[m[1]] else "", text)
     m = re.search(r"J ([-\d.]+) ([-\d.]+)(?: ([-\d.]+) ([-\d.]+))?", text); own = draw(k, text.replace(m[0], ""), ease); n = len(own); g = Grid(k); v = [float(x) for x in m.groups() if x]
-    b = [s.p.computeTightBounds() for s in own if not isinstance(s, Dot)]; room = (REACH + 0.06) * k.P.cap + max(0, 0.18 * k.P.cap - max(r.right() for r in b) + min(r.left() for r in b)) / 2; xl = min(r.left() for r in b) - room if left else None; xr = max(r.right() for r in b) + room if right else None
+    if re.search(r"\bE\b", text):                             # the line along the top is as thick in every letter
+        own[0].wf = (k.P.W - (1 - ease) * k.up) / k.P.W
+    if re.search(r"\bN\b", text):                             # a letter that starts left of its line: nothing joins it there
+        left = False
+    b = [s.p.computeTightBounds() for s in own if not isinstance(s, Dot)]; room = 0.02 * k.P.cap if re.search(r"\bE\b", text) else (REACH + 0.06) * k.P.cap + max(0, 0.18 * k.P.cap - max(r.right() for r in b) + min(r.left() for r in b)) / 2; xl = min(r.left() for r in b) - room if left else None; xr = max(r.right() for r in b) + room if right else None
     for x, y, to in ((v[0], v[1], xl), (v[-2], v[-1], xr)):
         if to is not None:
             s = S(g.x(x), g.y(y)); s.L(to, g.y(y)); s.wf = own[0].wf if not isinstance(own[0], Dot) else 1; own.append(s)
@@ -216,7 +223,7 @@ def alphabet(module, forms, small=None, words=None, spread=(1.25, 1.18), ease=0.
             name = f"uni{u:04X}{end}"; r, l = (True, True) if u in always else (r, l); code[name] = u; bodies[name] = lambda P, t=text, r=r, l=l: joined(K(P, P.cap * high, wide), t, r, l, bold)
 
             def form(P, name=name):
-                st, n, xl, xr = bodies[name](P); return st, dict(places(name, P, st[:n]), xl=xl, xr=xr)
+                st, n, xl, xr = bodies[name](P); return st, dict(seated(name, P, st[:n]), xl=xl, xr=xr)
             letters[name] = (u if not end else None, form)
     signs = {f"uni{u:04X}": (u, side, lambda P, t=text: draw(Mark(P), t, 0.8)) for u, (side, text, _) in (marks or {}).items()}
     tuck = {u: (float(m[1]), float(m[2] or 0)) for u, t in forms.items() for m in [re.search(r"\bT ([\d.]+)(?: ([\d.]+))?", t)] if m}
@@ -236,7 +243,7 @@ def alphabet(module, forms, small=None, words=None, spread=(1.25, 1.18), ease=0.
         for n, f in plain.items():
             letters[n] = (code[n], lambda P, n=n, f=f: (f(P)[0], dict(places(n, P, f(P)[0]), xl=None, xr=None)))
         module.update(BARE={n: n for n in bodies}, WIDE={"-"}, GROUPS={}, KERN_TO=None, kern_group=lambda name: None, bare=lambda name, P: (lambda b: b[0][:b[1]])(bodies[name](P)) if name in bodies else plain[name](P)[0],
-                      FEATURES="".join(f"feature {t} {{\n" + "".join(f" sub {n[:-5]} by {n};\n" for n in bodies if n.endswith("." + t)) + f"}} {t};\n" for t in ("init", "medi", "fina")))
+                      FEATURES="".join(f"feature {t} {{\n" + "".join(f" sub {n[:-5]} by {n};\n" for n in bodies if n.endswith("." + t)) + f"}} {t};\n" for t in ("init", "medi", "fina") if any(n.endswith("." + t) for n in bodies)))
     if marks and words:
         words = words.strip() + "\n" + "\n".join(w for _, _, w in marks.values()); forms = {**forms, **{u: 0 for u in marks}}
     if words:

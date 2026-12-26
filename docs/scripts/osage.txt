@@ -8,7 +8,7 @@ Osage letters stand on the line. Some come from Latin letters. A short bar or a 
 Each small letter is its capital at a smaller size, except that a few have a taller stem or one that drops below the line.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
 "?" after a loop means it is optional: styles differ. A slash means either is right.
-Height: normal, or tall (rises above the other letters). Below: whether the character drops below the line. Parts: how many separate pieces.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
 
 CHARACTERS
 code | character | where | loops | height | below | parts | description

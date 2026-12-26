@@ -1,0 +1,65 @@
+TODHRI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Todhri letters are drawn like handwriting: most are as tall as capitals, some rise higher and some go below the line.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+105C0 | 𐗀 | letter | middle/top middle/right | normal | no | 1 | like Latin V with a slanting bar near the top
+U+105C1 | 𐗁 | letter | middle/top left/middle | normal | no | 1 | like Latin V with a slanting bar near the top, and a hook at the right
+U+105C2 | 𐗂 | letter | middle/top middle | normal | no | 1 | a wide arch with a letter V hanging in it
+U+105C3 | 𐗃 | letter | top middle, bottom/middle middle | tall | no | 1 | a tall loop over a bowl, like a handwritten small b
+U+105C4 | 𐗄 | letter | top left/middle | tall | no | 1 | like the digit 9 with a straight stem and a foot to the right
+U+105C5 | 𐗅 | letter | middle/top middle | normal | yes | 1 | like Latin g with an open tail
+U+105C6 | 𐗆 | letter | none | tall | no | 1 | like the Greek capital lambda
+U+105C7 | 𐗇 | letter | middle middle | normal | no | 1 | two letters X side by side that share their inner corners
+U+105C8 | 𐗈 | letter | bottom middle/right | tall | no | 1 | a tall stem with a triangle at its right foot
+U+105C9 | 𐗉 | letter | none | tall | no | 2 | like Latin i
+U+105CA | 𐗊 | letter | none | tall | no | 1 | a big hook like the digit 7 with a slanting bar across its foot
+U+105CB | 𐗋 | letter | none | tall | no | 1 | like the digit 6 with a second hook inside the first
+U+105CC | 𐗌 | letter | none | tall | no | 1 | like Latin h
+U+105CD | 𐗍 | letter | none | tall | no | 1 | like Latin h with a slanting stroke at the upper right
+U+105CE | 𐗎 | letter | none | tall | yes | 1 | a tall stem joined to a letter like the digit 3 that goes below the line
+U+105CF | 𐗏 | letter | none | tall | yes | 1 | a tall stem joined to a letter like the digit 3 that goes below the line, with a slanting stroke at the upper right
+U+105D0 | 𐗐 | letter | middle left/middle | normal | no | 1 | like Latin C with a triangle inside that points to the right
+U+105D1 | 𐗑 | letter | middle middle/right | normal | no | 1 | like Latin C turned round, with a triangle inside that points to the left
+U+105D2 | 𐗒 | letter | none | normal | no | 1 | a plain stem
+U+105D3 | 𐗓 | letter | none | normal | no | 1 | half a ring, open at the left
+U+105D4 | 𐗔 | letter | none | normal | no | 1 | half a ring, open at the right
+U+105D5 | 𐗕 | letter | bottom/middle middle | normal | yes | 1 | like Latin q with a stem that starts higher
+U+105D6 | 𐗖 | letter | middle middle | normal | yes | 1 | like Latin H with two bars and long feet
+U+105D7 | 𐗗 | letter | none | tall | no | 1 | like Latin C with a stem at its upper right end
+U+105D8 | 𐗘 | letter | none | normal | no | 1 | like Latin V
+U+105D9 | 𐗙 | letter | middle/top middle | normal | no | 1 | like Latin V with a slanting bar near the top, and an arch at the right
+U+105DA | 𐗚 | letter | middle middle | normal | no | 1 | like Latin O
+U+105DB | 𐗛 | letter | bottom/middle middle/right | normal | no | 1 | a stem joined to a tall triangle
+U+105DC | 𐗜 | letter | none | normal | yes | 1 | like Latin S with a slanting stroke through it
+U+105DD | 𐗝 | letter | none | normal | no | 1 | a short stem over a bow that opens to the left
+U+105DE | 𐗞 | letter | middle/top middle | normal | yes | 1 | like Latin P with a tail to the left below the line
+U+105DF | 𐗟 | letter | none | normal | no | 1 | like Latin S turned round
+U+105E0 | 𐗠 | letter | top/over middle | tall | no | 1 | a loop on two legs, like a ribbon
+U+105E1 | 𐗡 | letter | top/over middle, middle/top right | tall | no | 1 | a loop on two legs, with a third line down the right side
+U+105E2 | 𐗢 | letter | top middle | tall | no | 1 | like the digit 9 with a straight stem
+U+105E3 | 𐗣 | letter | bottom middle | tall | no | 1 | like the digit 2 with a loop at its foot
+U+105E4 | 𐗤 | letter | middle middle | tall | no | 2 | like Latin O with a dot above
+U+105E5 | 𐗥 | letter | top/over middle | tall | no | 1 | a tall loop with a foot to the right, like a handwritten small l
+U+105E6 | 𐗦 | letter | middle/top middle | normal | yes | 1 | like the digit 7 with a long stem and a triangle at its left
+U+105E7 | 𐗧 | letter | middle/top middle | normal | no | 1 | like Latin Z with a triangle at its left
+U+105E8 | 𐗨 | letter | middle/top middle, under middle/right | normal | yes | 1 | like Latin g with a loop for a tail
+U+105E9 | 𐗩 | letter | middle/top left/middle, under left/middle | normal | yes | 1 | like Latin g with a loop for a tail that goes on up to the right
+U+105EA | 𐗪 | letter | bottom/middle left/middle | tall | yes | 1 | like Latin d whose bowl goes on to the right as a hook below the line
+U+105EB | 𐗫 | letter | bottom/middle left/middle | tall | yes | 1 | two stems on a ring that goes on to the right as a hook below the line
+U+105EC | 𐗬 | letter | top/over middle/right | tall | no | 1 | like Latin v with a hook at the upper left and a small loop at the upper right
+U+105ED | 𐗭 | letter | over middle, bottom/middle middle | tall | no | 1 | a loop whose ends cross, the right one turning round into a bowl
+U+105EE | 𐗮 | letter | middle/top middle | tall | no | 1 | like Latin V with a roof inside
+U+105EF | 𐗯 | letter | none | tall | no | 1 | like the digit 5
+U+105F0 | 𐗰 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | like the digit 8
+U+105F1 | 𐗱 | letter | none | tall | no | 1 | like Latin X
+U+105F2 | 𐗲 | letter | bottom/middle middle/right | normal | yes | 1 | a stem joined to a tall triangle whose right side ends in a tail below the line
+U+105F3 | 𐗳 | letter | bottom/middle middle | normal | no | 1 | a wide bowl with a letter V turned over in it

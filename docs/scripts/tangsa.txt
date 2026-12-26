@@ -1,0 +1,102 @@
+TANGSA: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Tangsa letters look like handwriting, with tall loops and round bowls, and are as tall as capitals. Tones and vowels are letters of their own.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+16A70 | 𖩰 | letter | bottom/middle middle | normal | no | 1 | like Latin d
+U+16A71 | 𖩱 | letter | bottom/middle middle | normal | no | 1 | like the digit 8, open at the upper left
+U+16A72 | 𖩲 | letter | bottom/middle left/middle, middle/top middle/right | normal | no | 1 | a big round bowl whose right side is a tall loop with a tail
+U+16A73 | 𖩳 | letter | middle/top left/middle, bottom middle | normal | no | 1 | like a handwritten g: a ring at the top, a loop at the foot and a tail to the right
+U+16A74 | 𖩴 | letter | none | normal | no | 1 | a tall stem with a small wave at its foot
+U+16A75 | 𖩵 | letter | bottom middle/right | normal | no | 1 | like Latin h whose right leg ends in a loop
+U+16A76 | 𖩶 | letter | none | normal | no | 1 | like Latin m with a tall first stem
+U+16A77 | 𖩷 | letter | none | normal | no | 1 | a bowl, then a slanting stroke down and a long stroke up
+U+16A78 | 𖩸 | letter | top middle | normal | no | 1 | a stem with a pointed loop at the top and a small wave at its foot
+U+16A79 | 𖩹 | letter | top left/middle, bottom middle/right | normal | no | 1 | like Latin h with a pointed loop at the top and a loop at the end of its leg
+U+16A7A | 𖩺 | letter | top left/middle | normal | no | 1 | like Latin m whose first stem is tall with a pointed loop
+U+16A7B | 𖩻 | letter | middle/top left/middle | normal | no | 1 | a bowl with a pointed loop at the left, then a slanting stroke down and a long stroke up
+U+16A7C | 𖩼 | letter | none | normal | no | 1 | like the digit 3 turned round, under a bar
+U+16A7D | 𖩽 | letter | none | normal | no | 1 | like the digit 3 turned round, with a bar at the top and at the foot
+U+16A7E | 𖩾 | letter | top middle/right, bottom/middle left/middle | normal | no | 1 | a cup with a loop at the top that runs down into a ring with a tail
+U+16A7F | 𖩿 | letter | middle middle/right | normal | no | 1 | a tall stem and a bowl whose right side is a loop with a tail
+U+16A80 | 𖪀 | letter | bottom/middle middle | normal | no | 1 | like the digit 3 above a ring
+U+16A81 | 𖪁 | letter | top right, bottom/middle left/middle | normal | no | 1 | like the digit 3 above a ring, joined to a looped stem with a curved foot
+U+16A82 | 𖪂 | letter | bottom/middle middle | normal | no | 1 | like the digit 3 above a ring with a tail to the right
+U+16A83 | 𖪃 | letter | top right, bottom/middle left/middle | normal | no | 1 | like the digit 3 above a ring, joined to a looped stem with a straight foot
+U+16A84 | 𖪄 | letter | top middle/right | normal | no | 1 | a leaning bowl whose right side ends in a loop with a bar
+U+16A85 | 𖪅 | letter | middle/top middle/right | normal | no | 1 | a leaning hooked stem and a tall loop with a tail
+U+16A86 | 𖪆 | letter | middle/top right | normal | no | 1 | like Latin U whose right side ends in a curl with a small ring
+U+16A87 | 𖪇 | letter | bottom/middle left/middle | normal | no | 1 | like Latin d with a hook at its foot that turns up
+U+16A88 | 𖪈 | letter | middle/top middle | normal | no | 1 | like a handwritten l: a tall loop with a tail
+U+16A89 | 𖪉 | letter | middle middle/right | normal | no | 1 | a curl with a small ring in its middle, on a flat foot
+U+16A8A | 𖪊 | letter | top middle/right, bottom middle/right | normal | no | 1 | a cup with a loop at the top, on a stem with a ring at its foot
+U+16A8B | 𖪋 | letter | top left/middle | normal | no | 1 | a big bowl with a loop at its left end
+U+16A8C | 𖪌 | letter | top right, bottom/middle left/middle | normal | no | 1 | like the Greek letter gamma with a loop at the foot and a ring at the upper right
+U+16A8D | 𖪍 | letter | top middle/right, top left | normal | no | 1 | a leaning bowl with a ring at the left end and a loop with a bar at the right end
+U+16A8E | 𖪎 | letter | middle/top left/middle, bottom/middle right | normal | no | 1 | like the digit 9 whose foot curls up into a small spiral
+U+16A8F | 𖪏 | letter | middle left, middle/top middle/right | normal | no | 1 | a tall ring and a second loop whose tail curves down to the right
+U+16A90 | 𖪐 | letter | bottom/middle middle | normal | no | 1 | like Latin Z above a ring with a bar to the right
+U+16A91 | 𖪑 | letter | top left/middle, top right, bottom left, bottom middle/right | normal | no | 1 | a wavy line that crosses itself in four loops
+U+16A92 | 𖪒 | letter | top right, bottom left | normal | no | 1 | a hooked stem whose loop at the foot rises into a second letter like S
+U+16A93 | 𖪓 | letter | bottom/middle left/middle | normal | no | 1 | like Latin d with a hook at its foot that ends in a dot
+U+16A94 | 𖪔 | letter | top left, top right, bottom left | normal | no | 1 | two looped stems joined by a slanting stroke, the second with a curved foot
+U+16A95 | 𖪕 | letter | top right, top left, bottom left | normal | no | 1 | a stem with loops at both ends, joined to a letter like S
+U+16A96 | 𖪖 | letter | top middle/right, bottom right, bottom left | normal | no | 1 | a hooked stem with a loop at the foot, joined to a figure 8 with a tail
+U+16A97 | 𖪗 | letter | top right, top left, bottom right, bottom left | normal | no | 1 | a stem with loops at both ends, joined to a figure 8
+U+16A98 | 𖪘 | letter | middle left/middle | normal | no | 1 | a tall ring and a stem at the right, joined at the foot
+U+16A99 | 𖪙 | letter | middle left/middle, middle/top right | normal | no | 1 | a tall ring and a tall loop with a tail, joined at the foot
+U+16A9A | 𖪚 | letter | top right, middle left, middle/top middle | normal | no | 1 | two crossing round bowls, the right one with a small loop at its top
+U+16A9B | 𖪛 | letter | top right, middle left/middle | normal | no | 1 | a tall ring joined to a bowl with a small loop at its top
+U+16A9C | 𖪜 | letter | bottom/middle middle | normal | no | 1 | like the Greek letter omega with a loop in its middle
+U+16A9D | 𖪝 | letter | middle/top left/middle, middle/top right | normal | no | 1 | a stem and two tall loops with a tail, like handwriting
+U+16A9E | 𖪞 | letter | bottom/middle middle | normal | no | 1 | a cup with two small loops at the top, on a stem whose foot turns back to the left
+U+16A9F | 𖪟 | letter | none | normal | no | 1 | a stem with a cup at the upper left and an arch at the lower right
+U+16AA0 | 𖪠 | letter | bottom middle/right | normal | no | 1 | a big arch whose right leg ends in a loop
+U+16AA1 | 𖪡 | letter | middle/top middle/right | normal | no | 1 | a leaning hooked stem and a bowl that ends in a loop with a bar
+U+16AA2 | 𖪢 | letter | bottom/middle left/middle | normal | no | 1 | a stem with a hook at the upper left and a loop at the lower left with a tail
+U+16AA3 | 𖪣 | letter | top middle/right | normal | no | 1 | like the Greek letter omega whose right side ends in a loop
+U+16AA4 | 𖪤 | letter | bottom/middle middle | normal | no | 1 | like the Greek letter delta
+U+16AA5 | 𖪥 | letter | bottom/middle left/middle | normal | no | 1 | a stem under a bar, with a loop at the lower left and a hook at the right
+U+16AA6 | 𖪦 | letter | bottom right | normal | no | 1 | a bowl and an arch whose right leg ends in a loop
+U+16AA7 | 𖪧 | letter | middle middle/right, middle left | normal | no | 1 | two hanging loops and a tall stem
+U+16AA8 | 𖪨 | letter | bottom/middle left/middle | normal | no | 1 | like Latin y with a loop at its foot and a hook at the right
+U+16AA9 | 𖪩 | letter | bottom/middle middle | normal | no | 1 | a stem with a hooked bar at the top and a loop at the lower left with a tail
+U+16AAA | 𖪪 | letter | bottom/middle middle | normal | no | 1 | like Latin d with a slanting bowl
+U+16AAB | 𖪫 | letter | bottom left/middle | normal | no | 1 | a bar over an S shape whose foot ends in a small ring
+U+16AAC | 𖪬 | letter | none | normal | no | 1 | like Latin h with a short right leg
+U+16AAD | 𖪭 | letter | none | normal | no | 1 | like the digit 3 turned round
+U+16AAE | 𖪮 | letter | none | normal | no | 1 | a tall stem and a bowl that ends in a dot
+U+16AAF | 𖪯 | letter | bottom/middle middle | normal | no | 1 | like Latin y with a loop at its foot
+U+16AB0 | 𖪰 | letter | top right, bottom/middle left/middle | normal | no | 1 | a stem with a loop at the top, a bar to the left and a loop at the lower left
+U+16AB1 | 𖪱 | letter | top right, bottom left | normal | no | 1 | a hooked stem and a looped stem, joined by a slanting stroke
+U+16AB2 | 𖪲 | letter | bottom/middle left/middle | normal | no | 1 | like the digit 3 above a ring, joined to a stem
+U+16AB3 | 𖪳 | letter | bottom/middle middle | normal | no | 1 | like Latin b
+U+16AB4 | 𖪴 | letter | bottom/middle middle | normal | no | 1 | like the Greek letter delta with a hook at the right
+U+16AB5 | 𖪵 | letter | middle/top left/middle | normal | no | 1 | like Latin h with a small ring at its top
+U+16AB6 | 𖪶 | letter | middle/top middle/right | normal | no | 1 | like Latin r that ends in a ring
+U+16AB7 | 𖪷 | letter | middle right | normal | no | 1 | a tall arch, then a loop with a tail
+U+16AB8 | 𖪸 | letter | top middle, middle right, bottom left | normal | no | 1 | two stems joined by a slanting stroke, then a loop with a tail
+U+16AB9 | 𖪹 | letter | middle/top left/middle, middle right | normal | no | 1 | a stem, a tall loop and a small loop with a tail
+U+16ABA | 𖪺 | letter | bottom/middle left/middle, middle right | normal | no | 1 | a tall stem and two small loops with a tail
+U+16ABB | 𖪻 | letter | top/over middle, bottom/middle middle | normal | no | 2 | a short stem under a bar with a loop at the lower left, and a small loop above
+U+16ABC | 𖪼 | letter | top middle/right, top left/middle, middle/top right, bottom left | normal | no | 2 | two low hooked stems joined by a slanting stroke, and two small loops above
+U+16ABD | 𖪽 | letter | top/over left/middle, top/over middle/right, middle/top middle | normal | no | 2 | a low letter like Latin h with a ring at its top, and two small loops above
+U+16ABE | 𖪾 | letter | top middle, bottom/middle middle | normal | no | 2 | a short stem under a bar with a loop at the lower left, and a small loop above that opens upward
+U+16AC0 | 𖫀 | letter | middle left/middle, middle middle/right | normal | no | 1 | the digit 0: a tall ring with a stem in its middle
+U+16AC1 | 𖫁 | letter | middle/top middle | normal | no | 1 | the digit 1: like the digit 9
+U+16AC2 | 𖫂 | letter | bottom middle/right | normal | no | 1 | the digit 2: like Latin h whose right leg ends in a loop
+U+16AC3 | 𖫃 | letter | top middle/right | normal | no | 1 | the digit 3: like the digit 3 turned round, with a loop at the top
+U+16AC4 | 𖫄 | letter | none | normal | no | 1 | the digit 4: a tall stem with a cup at its right
+U+16AC5 | 𖫅 | letter | top middle/right | normal | no | 1 | the digit 5: a cup with a loop at the top, above an open bowl
+U+16AC6 | 𖫆 | letter | none | normal | no | 1 | the digit 6: like Latin y with a wave at its foot
+U+16AC7 | 𖫇 | letter | none | normal | no | 1 | the digit 7: a short stem on an open bowl
+U+16AC8 | 𖫈 | letter | top middle/right | normal | no | 1 | the digit 8: a stem with a cup and a loop, like the Greek letter phi
+U+16AC9 | 𖫉 | letter | middle/top middle | normal | no | 1 | the digit 9: a ring on a slanting stem with a small foot

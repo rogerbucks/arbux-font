@@ -1,0 +1,95 @@
+SAURASHTRA: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Saurashtra letters are round, with loops and curls, and are as tall as capitals. Most vowel signs stand after the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+A880 | ꢀ | letter | middle/top middle | normal | no | 1 | the nasal sign: a ring after the letter, at the top
+U+A881 | ꢁ | letter | middle/top middle, bottom/middle middle | normal | no | 2 | the sign for a final h: two rings after the letter, one above the other
+U+A882 | ꢂ | letter | none | normal | no | 1 | a hooked arch with a short stem in its middle, above an open bowl
+U+A883 | ꢃ | letter | none | normal | no | 1 | a hooked arch with a short stem in its middle, above an open bowl with a foot to the right
+U+A884 | ꢄ | letter | none | normal | no | 1 | like the digit 3 turned round, whose foot runs up into a letter like S
+U+A885 | ꢅ | letter | top right | normal | no | 1 | like the digit 3 turned round, whose foot runs up into a loop
+U+A886 | ꢆ | letter | bottom/middle middle | normal | no | 1 | like the digit 3 whose foot runs round it and ends in a hook at the upper right
+U+A887 | ꢇ | letter | bottom/middle left/middle | normal | no | 1 | like the digit 3 whose foot runs round it and down into a stem at the right
+U+A888 | ꢈ | letter | none | normal | no | 1 | a curl and a wave above a bowl whose right side rises to the top
+U+A889 | ꢉ | letter | none | normal | no | 1 | a curl and a wave above an open bowl with a foot to the right
+U+A88A | ꢊ | letter | none | normal | no | 1 | an arch with a short stem in its middle, whose right side ends in a loop under a bar
+U+A88B | ꢋ | letter | none | normal | yes | 1 | an arch with a short stem in its middle, whose right side ends in a loop under a bar, with a curl below the line
+U+A88C | ꢌ | letter | middle right | normal | no | 1 | a big round letter open at the right, with a small cup and loop inside
+U+A88D | ꢍ | letter | middle middle/right | normal | no | 1 | a big round letter that ends in a stem, with a small cup and loop inside
+U+A88E | ꢎ | letter | middle right | normal | no | 1 | a big round letter open at the right, with two small cups and a loop inside
+U+A88F | ꢏ | letter | none | normal | no | 1 | like the digit 3 inside a big round letter that is open at the right
+U+A890 | ꢐ | letter | none | normal | no | 1 | like the digit 3 inside a big round letter that ends in a stem
+U+A891 | ꢑ | letter | middle right | normal | no | 1 | like the digit 3 inside a big round letter, with a small loop at the lower right
+U+A892 | ꢒ | letter | top left | normal | no | 1 | two stems with a loop at the upper left, joined by a wave
+U+A893 | ꢓ | letter | top middle, top right | normal | no | 1 | a deep bowl with two loops at the top and a tail down at the right
+U+A894 | ꢔ | letter | none | normal | no | 1 | a cup that runs up into an arch
+U+A895 | ꢕ | letter | top middle/right | normal | no | 1 | like the digit 3 turned round, whose foot runs up into a loop with a tail
+U+A896 | ꢖ | letter | middle left/middle | normal | no | 1 | a big round letter open at the foot, with a small loop inside at the left
+U+A897 | ꢗ | letter | none | normal | no | 1 | a hook at the top, crossed by a bar, above a big bowl that rises at the right
+U+A898 | ꢘ | letter | none | normal | no | 1 | like the digit 3 turned round, whose foot runs up into a curl
+U+A899 | ꢙ | letter | bottom left/middle | normal | no | 1 | an arch with a short stem in its middle and a loop at its left foot
+U+A89A | ꢚ | letter | middle/top middle, bottom middle | normal | no | 1 | two crossing arches whose inner sides form a figure 8
+U+A89B | ꢛ | letter | middle/top middle, bottom/middle middle/right | normal | no | 1 | a big arch with a loop inside, crossed by a bar to the right
+U+A89C | ꢜ | letter | none | normal | no | 1 | a round letter like a snail that hangs from a bar
+U+A89D | ꢝ | letter | middle middle | normal | no | 1 | a plain ring
+U+A89E | ꢞ | letter | none | normal | no | 1 | a bar that turns back like the digit 7, above a big open bowl
+U+A89F | ꢟ | letter | top middle/right | normal | no | 1 | a big bowl crossed by a falling stroke at its left end, with a loop at its right end
+U+A8A0 | ꢠ | letter | none | normal | no | 1 | a snail shell that ends in a short stem on a bar
+U+A8A1 | ꢡ | letter | none | normal | no | 1 | an arch with a stem at the right and a foot that turns in at the left
+U+A8A2 | ꢢ | letter | bottom middle | normal | no | 1 | a hook that bends back, and a long slanting stroke, joined in a loop at the foot
+U+A8A3 | ꢣ | letter | none | normal | no | 1 | like the digit 2 with an open bowl at its foot and a short foot to the right
+U+A8A4 | ꢤ | letter | none | normal | no | 1 | like the digit 3 turned round, whose foot rises at the right
+U+A8A5 | ꢥ | letter | top right, bottom left/middle | normal | no | 1 | an arch with a loop at its left foot, and a stem with a loop at its top
+U+A8A6 | ꢦ | letter | none | normal | no | 1 | a deep leaning bowl with both ends turned
+U+A8A7 | ꢧ | letter | top right | normal | no | 1 | a big open round letter with a loop at the upper right and a small hook inside
+U+A8A8 | ꢨ | letter | none | normal | no | 1 | a cup with a small curl at the top left, above an open bowl
+U+A8A9 | ꢩ | letter | none | normal | no | 1 | a cup that runs up into two arches with a short stem between them
+U+A8AA | ꢪ | letter | none | normal | no | 1 | a hooked arch with a short stem in its middle, above a wavy foot that rises into a stem
+U+A8AB | ꢫ | letter | none | normal | no | 1 | a deep leaning bowl with a curl at the left end and a turned right end
+U+A8AC | ꢬ | letter | bottom left | normal | no | 1 | two tall strokes with bars at the top, joined by a loop and a wave at the foot
+U+A8AD | ꢭ | letter | none | normal | no | 1 | two arches with a short stem between them, both feet turned in
+U+A8AE | ꢮ | letter | bottom middle | normal | no | 1 | two crossing strokes with a loop at the foot and both top ends turned in
+U+A8AF | ꢯ | letter | middle/top left/middle | normal | no | 1 | an arch that curls into a small loop, then a cup
+U+A8B0 | ꢰ | letter | top left, top middle/right | normal | no | 1 | a deep bowl with a loop at each top end and a tail at the right
+U+A8B1 | ꢱ | letter | top middle | normal | no | 1 | a stem whose top runs through a loop into a deep bowl with a wavy right side
+U+A8B2 | ꢲ | letter | middle/top middle | normal | no | 1 | a round bowl that hangs in a loop from a bar
+U+A8B3 | ꢳ | letter | none | normal | no | 1 | three arches with short stems between them, both feet turned in
+U+A8B4 | ꢴ | letter | none | normal | no | 1 | a sign after the letter: a small cup against a stem, like Latin y
+U+A8B5 | ꢵ | letter | none | normal | no | 1 | the vowel aa: like the digit 7 with a small hook at its left
+U+A8B6 | ◌ꢶ | above | 0 | small | no | 1 | the vowel i: a small arch above
+U+A8B7 | ꢷ | letter | none | tall | no | 1 | the vowel ii: a tall hooked stem with a curved foot
+U+A8B8 | ꢸ | letter | top right, bottom/middle left/middle | normal | no | 1 | the vowel u: two crossing strokes with a loop at the foot and a ring at the upper right
+U+A8B9 | ꢹ | letter | top right, bottom/middle left/middle | tall | no | 1 | the vowel uu: two crossing strokes with a loop at the foot and a ring with a tick at the upper right
+U+A8BA | ꢺ | letter | top middle/right | normal | no | 1 | the vowel sign for r: like Latin S with a small ring at the top
+U+A8BB | ꢻ | letter | top middle/right? | normal | yes | 2 | the long vowel sign for r: like Latin S with a small ring at the top and a wave below
+U+A8BC | ꢼ | letter | bottom right | normal | no | 1 | the vowel sign for l: two arches with a stem between them and a loop at the right foot
+U+A8BD | ꢽ | letter | bottom right | normal | yes | 2 | the long vowel sign for l: two arches with a stem between them, a loop at the right foot and a wave below
+U+A8BE | ꢾ | letter | middle/top middle | normal | no | 1 | the vowel e: like the digit 9
+U+A8BF | ꢿ | letter | none | normal | no | 1 | the long vowel ee: a hook and a bar above a round curl
+U+A8C0 | ꣀ | letter | middle/top middle, bottom middle | normal | no | 1 | the vowel ai: like the digit 9 with a small loop at its foot
+U+A8C1 | ꣁ | letter | none | normal | no | 1 | the vowel o: like the digit 2 with a curl at the top
+U+A8C2 | ꣂ | letter | none | normal | no | 1 | the long vowel oo: like the digit 2 with a curl at the top, whose foot runs up into a stem
+U+A8C3 | ꣃ | letter | top right, bottom/middle left/middle | normal | no | 1 | the vowel au: a hooked stem and a looped stem, joined by a slanting stroke
+U+A8C4 | ◌꣄ | below | 0 | small | yes | 1 | the sign that takes the vowel away: a falling stroke below
+U+A8C5 | ◌ꣅ | above | 1 | small | no | 2 | the sign that sends a vowel through the nose: a cup above with a ring over it
+U+A8CE | ꣎ | letter | none | normal | no | 1 | the full stop: a stem
+U+A8CF | ꣏ | letter | none | normal | no | 2 | the end of a verse: two stems
+U+A8D0 | ꣐ | letter | middle middle | normal | no | 1 | the digit 0: a ring
+U+A8D1 | ꣑ | letter | middle/top middle | normal | no | 1 | the digit 1: like the digit 9 with a short curved foot
+U+A8D2 | ꣒ | letter | none | normal | no | 1 | the digit 2: like the Hindi digit 2
+U+A8D3 | ꣓ | letter | none | normal | no | 1 | the digit 3: like the digit 3 with a curl at its foot
+U+A8D4 | ꣔ | letter | bottom/middle middle | normal | no | 1 | the digit 4: like the digit 8, open at the top
+U+A8D5 | ꣕ | letter | none | normal | no | 1 | the digit 5: like Latin S turned round, crossed by a leaning stroke
+U+A8D6 | ꣖ | letter | none | normal | no | 1 | the digit 6: like the digit 3 turned round
+U+A8D7 | ꣗ | letter | middle/top middle/right | normal | no | 1 | the digit 7: a deep pointed bowl whose right end curls into a loop
+U+A8D8 | ꣘ | letter | bottom left/middle | normal | no | 1 | the digit 8: a pointed arch with a loop at its left foot
+U+A8D9 | ꣙ | letter | none | normal | no | 1 | the digit 9: a hooked stroke above an open ring with a tick to the right

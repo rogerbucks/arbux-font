@@ -1,0 +1,84 @@
+NYIAKENG: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Nyiakeng Puachue Hmong letters are narrow, with square shoulders and small curls at their ends, and are as tall as capitals. Tone signs stand above the vowel.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1E100 | 𞄀 | letter | none | normal | no | 1 | a stem and a bar at the top, whose right end runs down into a curl
+U+1E101 | 𞄁 | letter | middle middle/right | normal | no | 1 | two arches on one foot, with a curl at the upper left and a hook at the lower left
+U+1E102 | 𞄂 | letter | none | normal | no | 1 | like Latin N whose right side ends in a curl
+U+1E103 | 𞄃 | letter | none | normal | no | 1 | like Latin U with a hook at the left and a curl at the right
+U+1E104 | 𞄄 | letter | none | normal | no | 1 | a stem with a curl at the top and at the foot, then an arch
+U+1E105 | 𞄅 | letter | none | normal | no | 1 | like the digit 3 turned round, running up into an arch
+U+1E106 | 𞄆 | letter | none | normal | no | 1 | like Latin h whose right leg runs up into a curl
+U+1E107 | 𞄇 | letter | middle/top right, bottom/middle left | tall | no | 1 | a tall hooked stem and a looped stem, joined by a slanting stroke
+U+1E108 | 𞄈 | letter | none | normal | no | 1 | like the digit 5 with a curl at its foot, joined to an arch
+U+1E109 | 𞄉 | letter | none | normal | no | 1 | like the digit 2 with a bar at the top and a curl at its foot
+U+1E10A | 𞄊 | letter | none | normal | no | 1 | like Latin W with square shoulders and a hook at the left
+U+1E10B | 𞄋 | letter | none | normal | no | 1 | a stem with a wave at the upper left and a foot that ends in a curl
+U+1E10C | 𞄌 | letter | none | normal | no | 1 | like Latin M whose right side ends in a curl
+U+1E10D | 𞄍 | letter | none | normal | no | 1 | like Latin h with a hooked top and square shoulders
+U+1E10E | 𞄎 | letter | none | normal | no | 1 | a square bracket open at the left, with a short stem at its upper left and a hook at the foot
+U+1E10F | 𞄏 | letter | none | normal | no | 1 | like Latin C with square shoulders, whose foot turns up to a short stem with a tail
+U+1E110 | 𞄐 | letter | none | normal | no | 1 | a hooked stem with a wave at its foot that ends in a curl
+U+1E111 | 𞄑 | letter | none | normal | no | 1 | like the digit 3 turned round, with a curl at each end
+U+1E112 | 𞄒 | letter | none | normal | no | 1 | a stem with a curl at the top and at the foot, joined by a bar to a stem
+U+1E113 | 𞄓 | letter | none | normal | no | 1 | like the digit 2 with a curl at each end
+U+1E114 | 𞄔 | letter | none | normal | no | 1 | a hooked stem and an arch like a sail, with a foot to the right
+U+1E115 | 𞄕 | letter | none | normal | no | 1 | like the digit 2 whose foot starts with a short stem and ends in a hook
+U+1E116 | 𞄖 | letter | none | normal | no | 1 | like the digit 3 turned round, running up into a curl at the right
+U+1E117 | 𞄗 | letter | none | normal | yes | 1 | two stems under a bar, the left one long and hooked, the right one with a foot
+U+1E118 | 𞄘 | letter | middle/top middle/right | normal | no | 1 | a stem and a figure 8, joined at the foot
+U+1E119 | 𞄙 | letter | none | normal | no | 1 | like the digit 2 with a curl at the top, whose foot runs up into a stem
+U+1E11A | 𞄚 | letter | none | normal | no | 1 | a square bracket open at the left, with a curl that hangs from its top bar
+U+1E11B | 𞄛 | letter | none | normal | no | 1 | a stem under a bar, with a long curl at the left
+U+1E11C | 𞄜 | letter | none | normal | no | 1 | a stem with a curl at the upper left and an arch at the lower left
+U+1E11D | 𞄝 | letter | none | normal | no | 1 | a hooked stem and an arch like a sail that runs down into a curl
+U+1E11E | 𞄞 | letter | bottom/middle middle/right | normal | no | 1 | a stem and a bar at the top, from which a tall ring hangs
+U+1E11F | 𞄟 | letter | none | normal | no | 1 | a square bracket open at the left, with a curl and a short stem at the top and a curl at the foot
+U+1E120 | 𞄠 | letter | none | normal | no | 1 | a square bracket open at the right, with a curl at the top and a letter like Latin w at its foot
+U+1E121 | 𞄡 | letter | none | normal | no | 1 | like the digit 2 with a curl at the top and a foot that turns up
+U+1E122 | 𞄢 | letter | none | normal | no | 1 | a bent stroke over a bar, whose right end turns back into a bowl with a curl
+U+1E123 | 𞄣 | letter | none | normal | no | 1 | a hooked bar that turns down into a stem with a foot
+U+1E124 | 𞄤 | letter | none | normal | no | 1 | a stem with a curl at its upper left
+U+1E125 | 𞄥 | letter | none | normal | no | 1 | like the digit 2 with a square waist and a curl at its foot
+U+1E126 | 𞄦 | letter | none | normal | no | 1 | like Latin C with a wave at the top and a curl at the foot
+U+1E127 | 𞄧 | letter | none | normal | no | 1 | like the digit 3 with a flat top and a curl at its foot
+U+1E128 | 𞄨 | letter | middle left/middle | normal | no | 1 | a tall ring joined by a bar to a stem
+U+1E129 | 𞄩 | letter | none | normal | no | 1 | like the digit 3 turned round, running down into a second bowl open at the left
+U+1E12A | 𞄪 | letter | none | normal | no | 1 | a stem with a bar at its upper left, a bar at its right and a wave at its foot
+U+1E12B | 𞄫 | letter | bottom/middle middle/right | normal | no | 1 | a tall ring that hangs from a bar
+U+1E12C | 𞄬 | letter | none | normal | no | 1 | like the digit 3 with a curl at each end
+U+1E130 | ◌𞄰 | above | 0 | small | no | 1 | a tone sign: a short stem above
+U+1E131 | ◌𞄱 | above | 0 | small | no | 2 | a tone sign: a bar above with a dot over it
+U+1E132 | ◌𞄲 | above | 0 | small | no | 1 | a tone sign: a cup above
+U+1E133 | ◌𞄳 | above | 1 | small | no | 1 | a tone sign: a ring above
+U+1E134 | ◌𞄴 | above | 0 | small | no | 1 | a tone sign: a bar above
+U+1E135 | ◌𞄵 | above | 0 | small | no | 1 | a tone sign: an arch above
+U+1E136 | ◌𞄶 | above | 1 | small | no | 1 | a tone sign: a ring above with a short stem on it
+U+1E137 | 𞄷 | letter | none | normal | no | 1 | a small raised letter like the digit 9
+U+1E138 | 𞄸 | letter | none | normal | no | 1 | a small raised stem with a curve at its left
+U+1E139 | 𞄹 | letter | none | normal | no | 1 | a small raised letter like Latin r
+U+1E13A | 𞄺 | letter | none | normal | no | 1 | a small raised arch with a stem on top
+U+1E13B | 𞄻 | letter | none | normal | no | 1 | a small raised letter like the digit 2 with a bar at the top
+U+1E13C | 𞄼 | letter | none | normal | yes | 1 | a long stem with a curl and a short stem at its upper left
+U+1E13D | 𞄽 | letter | none | normal | no | 1 | like Latin L whose foot runs up into an arch
+U+1E140 | 𞅀 | letter | middle middle | normal | no | 1 | the digit 0: a ring with square shoulders
+U+1E141 | 𞅁 | letter | none | normal | no | 1 | the digit 1: a plain stem
+U+1E142 | 𞅂 | letter | none | normal | no | 1 | the digit 2: two short stems joined by a bar in a step
+U+1E143 | 𞅃 | letter | none | normal | no | 1 | the digit 3: a stem with two curls at the top and a bar across it
+U+1E144 | 𞅄 | letter | none | normal | no | 1 | the digit 4: a square bracket open at the left, with a curl at its foot
+U+1E145 | 𞅅 | letter | none | normal | no | 1 | the digit 5: like Latin V with a short bar at each top end
+U+1E146 | 𞅆 | letter | none | normal | no | 1 | the digit 6: a stem with a curl at the upper left and a curved stroke below
+U+1E147 | 𞅇 | letter | none | normal | no | 1 | the digit 7: a stem joined at the foot to a letter like the digit 3
+U+1E148 | 𞅈 | letter | none | normal | no | 1 | the digit 8: a square hook over a bowl that ends in a curl
+U+1E149 | 𞅉 | letter | none | normal | no | 1 | the digit 9: like the digit 2 with a curl at the top, whose foot runs up into a stem
+U+1E14E | 𞅎 | letter | none | tall | no | 1 | a tall bracket with a curl at its foot, joined by a slanting stroke to a long stem
+U+1E14F | 𞅏 | letter | middle middle | normal | no | 2 | a ring with a small letter in it, like the digit 5 joined to an arch

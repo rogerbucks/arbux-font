@@ -1,0 +1,88 @@
+MASARAM: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Masaram Gondi letters are as tall as capitals. Most have a bar to the right from their middle, and the vowel signs stand on that bar.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11D00 | 𑴀 | letter | none | normal | no | 1 | an arch with a foot to the right
+U+11D01 | 𑴁 | letter | none | normal | no | 1 | an arch with a foot and a second bar to the right
+U+11D02 | 𑴂 | letter | none | normal | no | 1 | a stem with a hook to the right at the top and a foot
+U+11D03 | 𑴃 | letter | none | normal | no | 1 | a stem with a hook to the left at the top and a foot
+U+11D04 | 𑴄 | letter | none | normal | no | 1 | a stem with a cup at its upper left and a foot
+U+11D05 | 𑴅 | letter | none | normal | no | 1 | a stem with a cup at its upper right and a foot
+U+11D06 | 𑴆 | letter | none | normal | no | 1 | like Latin L
+U+11D08 | 𑴈 | letter | none | normal | no | 1 | like Latin L with a second stem
+U+11D09 | 𑴉 | letter | none | normal | no | 1 | the letter aa with a short stem on its second bar
+U+11D0B | 𑴋 | letter | none | normal | no | 1 | the letter aa with two short stems on its second bar
+U+11D0C | 𑴌 | letter | middle left/middle | normal | no | 1 | a tall ring with a bar to the right
+U+11D0D | 𑴍 | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | like the digit 8 with a bar to the right
+U+11D0E | 𑴎 | letter | none | normal | no | 1 | a stem with a bar to the right
+U+11D0F | 𑴏 | letter | none | normal | no | 1 | like Latin C with a long bar from its middle
+U+11D10 | 𑴐 | letter | none | normal | no | 2 | like Latin S with a bar to the right and a dot above the bar
+U+11D11 | 𑴑 | letter | none | normal | no | 1 | like Latin C turned round, with a bar to the right
+U+11D12 | 𑴒 | letter | none | normal | no | 1 | like Latin C turned round, with a bar across its middle to the right
+U+11D13 | 𑴓 | letter | middle/top middle, bottom/middle left/middle | normal | no | 1 | a tall ring with a curved stroke inside that goes on as a bar to the right
+U+11D14 | 𑴔 | letter | none | normal | no | 1 | two arches with a short middle stem, and a bar to the right
+U+11D15 | 𑴕 | letter | top left/middle | normal/tall | no | 1 | a stem that ends at the top in a small loop with a bar to the left, and a bar to the right
+U+11D16 | 𑴖 | letter | none | normal | no | 1 | like Latin U with a low right side that turns into a bar
+U+11D17 | 𑴗 | letter | none | normal | no | 1 | a cross whose bar is longer at the right
+U+11D18 | 𑴘 | letter | none | normal | no | 1 | like Latin S with a bar to the right
+U+11D19 | 𑴙 | letter | none | normal | no | 2 | an arch with a dot in it and a bar to the right
+U+11D1A | 𑴚 | letter | bottom left | normal | no | 1 | an arch with a ring at its left foot, whose short right side turns into a bar
+U+11D1B | 𑴛 | letter | none | normal | no | 1 | like Latin U with a bar to the right
+U+11D1C | 𑴜 | letter | none | normal | no | 1 | like Latin X with a bar to the right
+U+11D1D | 𑴝 | letter | top left, bottom left | normal | no | 1 | a bow open at the left with a ring at each end, and a bar to the right
+U+11D1E | 𑴞 | letter | top left, bottom left | normal | yes | 1 | a bow open at the left with a ring at each end and a tail below the line, and a bar to the right
+U+11D1F | 𑴟 | letter | none | normal | no | 1 | like Latin W with round feet and a short middle stem, and a bar to the right
+U+11D20 | 𑴠 | letter | none | normal | no | 1 | like Latin H whose bar goes on to the right
+U+11D21 | 𑴡 | letter | none | normal | no | 1 | three stems with a bar through them that goes on to the right
+U+11D22 | 𑴢 | letter | bottom/middle left/middle | normal | no | 1 | like Latin b whose bowl is closed by a long bar to the right
+U+11D23 | 𑴣 | letter | top left | normal | no | 1 | a ring that runs down into a bowl, whose right side turns into a bar
+U+11D24 | 𑴤 | letter | top left | normal | no | 1 | a stem that ends at the top in a small loop with a bar to the right, and a longer bar below it
+U+11D25 | 𑴥 | letter | none | normal | no | 1 | a big hook like Latin C that leans back, whose right end turns into a bar
+U+11D26 | 𑴦 | letter | none | normal | no | 3 | two halves of a ring with a dot between them, and a bar to the right
+U+11D27 | 𑴧 | letter | none | normal | no | 1 | an arch with a bar to the right
+U+11D28 | 𑴨 | letter | middle/top left, middle middle, bottom/middle left | normal | no | 1 | like the digit 8 with a third bowl at its right, and a bar to the right
+U+11D29 | 𑴩 | letter | none | normal | no | 1 | like Latin V with a bar to the right
+U+11D2A | 𑴪 | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | a tall ring with a bar across it that goes on to the right
+U+11D2B | 𑴫 | letter | none | normal | no | 1 | like the Greek letter epsilon, whose foot comes up at the right and turns into a bar
+U+11D2C | 𑴬 | letter | middle/top middle | normal | no | 1 | like Latin W with round feet, whose right side ends in a loop, and a bar to the right
+U+11D2D | 𑴭 | letter | middle left, middle middle | normal | no | 1 | two tall rings side by side that share a leaning stroke, and a bar to the right
+U+11D2E | 𑴮 | letter | none | normal | no | 1 | like Latin m with a slanting start, and a bar to the right
+U+11D2F | 𑴯 | letter | bottom/middle left | normal | no | 1 | a narrow loop open at the top that runs into an arch, and a bar to the right
+U+11D30 | 𑴰 | letter | none | normal | no | 1 | like the digit 3 with a curl at the top, and a bar to the right
+U+11D31 | 𑴱 | letter | none | normal | no | 2 | the vowel sign aa: a second bar over the bar of the letter
+U+11D32 | 𑴲 | letter | none | normal | no | 1 | the vowel sign i: a stem on the bar of the letter, with a hook to the right
+U+11D33 | 𑴳 | letter | none | normal | no | 1 | the vowel sign ii: a stem on the bar of the letter, with a hook to the left
+U+11D34 | 𑴴 | letter | none | normal | no | 1 | the vowel sign u: a stem on the bar of the letter, with a cup at its left
+U+11D35 | 𑴵 | letter | none | normal | no | 1 | the vowel sign uu: a stem on the bar of the letter, with a cup at its right
+U+11D36 | 𑴶 | letter | bottom/middle middle | normal | no | 1 | the vowel sign vocalic r: a deep cup that hangs from the bar of the letter
+U+11D3A | 𑴺 | letter | none | normal | no | 1 | the vowel sign e: a stem on the bar of the letter
+U+11D3C | 𑴼 | letter | none | normal | no | 1 | the vowel sign ai: two stems on the bar of the letter
+U+11D3D | 𑴽 | letter | none | normal | no | 2 | the vowel sign o: a second bar over the bar of the letter, with a short stem on it
+U+11D3F | 𑴿 | letter | none | normal | no | 2 | the vowel sign au: a second bar over the bar of the letter, with two short stems on it
+U+11D40 | 𑵀 | letter | none | normal | no | 1 | the nasal sign: a dot after the letter, at the top
+U+11D41 | 𑵁 | letter | none | normal | no | 2 | the sign for a final h: two dots side by side after the letter, at the top
+U+11D42 | ◌𑵂 | below | 0 | small | yes | 1 | the dot below that changes a letter for borrowed sounds
+U+11D43 | 𑵃 | letter | none | normal | no | 1 | the sign candra: a small cup after the letter, at the top
+U+11D44 | 𑵄 | letter | none | normal | no | 1 | the sign that takes the vowel away: a short slanting stroke under the bar of the letter
+U+11D45 | ◌𑵅 | below | 0 | small | yes | 1 | the sign that joins two letters, shown as a small cross below because the joined forms are not drawn yet
+U+11D46 | 𑵆 | letter | middle/top middle/right | normal | no | 1 | the sign for r before a letter: a small arch that stands on the bar of the letter
+U+11D47 | 𑵇 | letter | none | normal | no | 1 | the sign for r after a letter: a stem that hangs from the bar of the letter
+U+11D50 | 𑵐 | letter | middle middle | normal | no | 1 | the digit 0: a tall ring
+U+11D51 | 𑵑 | letter | none | normal | no | 1 | the digit 1: a stem with a round foot that comes up at the right
+U+11D52 | 𑵒 | letter | none | normal | no | 1 | the digit 2: like Latin U
+U+11D53 | 𑵓 | letter | none | normal | no | 1 | the digit 3: an arch
+U+11D54 | 𑵔 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | the digit 4: a tall ring with a bar across it
+U+11D55 | 𑵕 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | the digit 5: like Latin B whose stem goes on below
+U+11D56 | 𑵖 | letter | middle/top right | normal | no | 1 | the digit 6: like Latin W with round feet, whose right side ends in a loop
+U+11D57 | 𑵗 | letter | none | normal | no | 1 | the digit 7: like Latin J
+U+11D58 | 𑵘 | letter | middle/top middle | normal | no | 1 | the digit 8: a loop with a tail down to the left
+U+11D59 | 𑵙 | letter | bottom/middle middle | normal | no | 1 | the digit 9: like the digit 6
