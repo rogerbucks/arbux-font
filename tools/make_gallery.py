@@ -1,0 +1,225 @@
+"""The preview gallery for Roger: one page with a list of every overseas script, and a page for each at its own address (#hindi).
+
+    python3 tools/make_gallery.py --fonts build/scripts --links links.json      # everything goes in build/gallery/
+
+--fonts takes one or more folders of preview fonts; the first folder that has a script wins. Scripts without a font are left out.
+--links is a JSON file {script: address of its reader test}, with "small" for the page that the smaller scripts share.
+Everything else is read from the repo: characters and their descriptions (docs/scripts/), results and weak spots
+(docs/overseas-scripts.md), sample words (make_reader_page.py). A new script says where it belongs with GALLERY in its module, or a line in WHERE. How to publish: docs/overseas-scripts.md.
+"""
+import argparse, base64, collections, glob, importlib, io, json, multiprocessing, os, re, shutil, sys, unicodedata
+sys.path.insert(0, os.path.dirname(__file__))
+import uharfbuzz as hb
+from fontTools import unicodedata as ucd
+from fontTools.ttLib import TTFont
+import build_script as bs
+import make_reader_page as reader
+import qa_script as qa
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = f"{bs.bv.ROOT}/build/gallery"
+WEIGHT = 400
+
+# Part of the world: {script: (the languages it writes, or None to take them from the first line of its module;
+#                              its own name or another real word, or None for its first letters)}
+WHERE = {
+    "Europe and the Caucasus": {
+        "armenian": ("Armenian", "Հայերեն"), "georgian": ("Georgian, with its two older alphabets", "ქართული"), "elbasan": (None, None), "todhri": (None, None),
+        "shavian": (None, "𐑖𐑱𐑝𐑾𐑯")},
+    "Middle East": {
+        "hebrew": ("Hebrew and Yiddish", "עברית"), "arabic": ("Arabic, Persian, Urdu and many more languages", "العربية"), "mandaic": (None, "ࡌࡀࡍࡃࡀࡉࡀ"), "yezidi": (None, None)},
+    "South Asia": {
+        "hindi": ("Hindi, Marathi, Nepali and Sanskrit (the Devanagari script)", "हिन्दी"), "bengali": ("Bengali and Assamese", "বাংলা"), "punjabi": ("Punjabi in India (the Gurmukhi script)", "ਪੰਜਾਬੀ"),
+        "gujarati": ("Gujarati, in western India", "ગુજરાતી"), "odia": ("Odia, in eastern India", "ଓଡ଼ିଆ"), "tamil": ("Tamil, in southern India and Sri Lanka", "தமிழ்"),
+        "telugu": ("Telugu, in southern India", "తెలుగు"), "kannada": ("Kannada, in southern India", "ಕನ್ನಡ"), "malayalam": ("Malayalam, in Kerala", "മലയാളം"), "sinhala": ("Sinhala, in Sri Lanka", "සිංහල"),
+        "thaana": (None, "ދިވެހި"), "olchiki": (None, "ᱚᱞ ᱪᱤᱠᱤ"), "sorasompeng": (None, "𑃐𑃦𑃝𑃤"), "wancho": (None, "𞋒𞋀𞋉𞋃𞋕"), "toto": (None, "𞊒𞊪𞊒𞊪"), "nagmundari": (None, None),
+        "warangciti": (None, None), "sunuwar": (None, None), "limbu": (None, "ᤛᤡᤖᤡᤈᤨᤅ"), "meeteimayek": (None, "ꯃꯤꯇꯩ ꯃꯌꯦꯛ"), "lepcha": (None, "ᰛᰩᰵ"), "saurashtra": (None, "ꢱꣃꢬꢵꢰ꣄ꢜ꣄ꢬ"),
+        "sylotinagri": (None, "ꠍꠤꠟꠐꠤ"), "gunjala": (None, None), "masaram": (None, None), "chakma": (None, "𑄌𑄋𑄴𑄟𑄳𑄦"), "tangsa": (None, None)},
+    "South-east Asia": {
+        "thai": ("Thai", "ไทย"), "lao": ("Lao", "ລາວ"), "lisu": (None, "ꓡꓲꓸꓢꓴ"), "mro": (None, "𖩃𖩓𖩑"), "paucinhau": (None, None), "kayahli": (None, "ꤊꤢꤛꤢꤟ"), "rohingya": (None, "𐴌𐴟𐴇𐴥𐴝𐴚𐴒𐴙𐴝"),
+        "newtailue": (None, "ᦟᦹᧉ"), "taile": (None, "ᥖᥭᥰ"), "taiviet": (None, "ꪼꪕꪒꪾ"), "cham": (None, "ꨌꩌ"), "pahawh": (None, None), "nyiakeng": (None, None)},
+    "Islands of Asia": {
+        "sundanese": (None, "ᮞᮥᮔ᮪ᮓ"), "batak": (None, "ᯅᯖᯂ᯲"), "rejang": (None, "ꤽꥍꤺꥏ"), "buginese": (None, "ᨒᨚᨈᨑ"), "tagalog": (None, "ᜊᜌ᜔ᜊᜌᜒᜈ᜔"),
+        "hanunoo": (None, "ᜱᜨᜳᜨᜳᜢ"), "buhid": (None, "ᝊᝓᝑᝒᝇ"), "tagbanwa": (None, "ᝦᝪᝯ")},
+    "East Asia": {"korean": ("Korean", "한국어")},
+    "Africa": {
+        "tifinagh": (None, "ⵜⵉⴼⵉⵏⴰⵖ"), "nko": (None, "ߒߞߏ"), "adlam": (None, "𞤀𞤣𞤤𞤢𞤥"), "vai": (None, "ꕙꔤ"), "bassavah": (None, "𖫔𖫧𖫳𖫞𖫧𖫳"), "osmanya": (None, "𐒈𐒝𐒑𐒛𐒐𐒘"), "medefaidrin": (None, None)},
+    "Americas": {"cherokee": ("The Cherokee language, in the United States", "ᏣᎳᎩ"), "osage": (None, "𐓏𐓘𐓻𐓘𐓻𐓟"), "deseret": (None, "𐐔𐐯𐑅𐐨𐑉𐐯𐐻")},
+}
+ELSEWHERE = "Not sorted yet"
+PLACE = {s: (r, *v) for r, d in WHERE.items() for s, v in d.items()}
+
+
+def place(script):
+    """(part of the world, languages or None, a real word or None), from the script's own module first: GALLERY = ("Africa", None, "ꕙꔤ")."""
+    return getattr(importlib.import_module(f"script_{script}"), "GALLERY", None) or PLACE.get(script, (ELSEWHERE, None, None))
+
+
+PASSAGES = json.load(open(f"{HERE}/gallery_passages.json", encoding="utf8"))      # Article 1 of the Universal Declaration of Human Rights
+PASSAGES["odia"] = [["Odia", "or", reader.OD]]
+SAID = {"letters", "bold", "alike", "text", "small", "mixed", "caps", "capsbold", "rest"}      # reader-test parts that the gallery shows in another way
+DECLARATION = {"Latn", "Grek", "Cyrl", "Zyyy", "Zinh", "Zzzz", "Zsye", "Zsym"}
+
+
+def plain(t): return re.sub(r"\s+", " ", re.sub(r"\*\*|`", "", t)).strip()
+def key(t): return re.sub(r"[^a-z]", "", t.lower())
+
+
+def results():
+    """docs/overseas-scripts.md as {name: dict(count, reading, weak, notes, failed)}, from the table and from the longer notes."""
+    text = open(f"{bs.bv.ROOT}/docs/overseas-scripts.md", encoding="utf8").read(); out = {}
+    for name, count, reading, weak in re.findall(r"^\| ([^|\n]+?), 20\d\d-\d\d-\d\d \| ([^|\n]+) \| ([^|\n]+) \| ([^|\n]+) \|$", text, re.M):
+        weak = plain(weak); out[name] = dict(count=plain(count), reading=plain(reading).capitalize(), weak=[] if weak.startswith("None found") else [weak], notes=[] if weak in ("None found", "None found.") else [weak])
+    for name, body in re.findall(r"^\*\*([^*\n]+?): for review, [^*]*\*\*(.*?)(?=^\*\*[^*\n]+: for review|^## |\Z)", text, re.M | re.S):
+        points = [plain(b) for b in re.findall(r"^- (.*?)(?=^- |\n\n|\Z)", body, re.M | re.S)]
+        first = lambda w: next((p for p in points if p.startswith(w)), "")
+        weak = [p for p in points if re.search(r"weak|not all match|closer than|look-alike|easy to swap|no reading or shape check|not tested|names? alone|less evidence|with care", p, re.I)]
+        n = re.search(r"([\d,]+) characters", body)
+        out[name] = dict(count=n[1], reading=first("Reading") or first("Regular misreads"), weak=weak, notes=points)
+    return out
+
+
+def checks(script, r):
+    """The checks as [name, state, words]. The state is ok, look (passed with a remark, or not passed) or wait."""
+    said = " ".join([r["reading"], *r["notes"]]); no = lambda n: re.search(rf"Check {n}\b(?! finds the right)", said)
+    look = lambda bad, good, words: ["look", words] if bad else ["ok", good]
+    fail2 = "not passed" in r["reading"]; care = "read this with care" in r["reading"]
+    fail3 = re.search(r"Check 3[^.]*not passed", said)
+    return [["Every character is there", "ok", "Passed"],
+            ["A computer can read it", *look(fail2 or care, "Passed", "Not passed" if fail2 else "Passed, but a weak test")],
+            ["Shapes match trusted fonts", *look(no(3), "Passed", "Not passed" if fail3 else "Passed, with a remark")],
+            ["Real text joins and stacks", *look(no(4), "Passed", "Passed, with a remark")],
+            ["Matches its description", *(["wait", "No description written yet"] if not os.path.exists(f"{bs.bv.ROOT}/docs/scripts/{script}.txt") else
+                                          look(re.search(r"not all match|differ from the description", said, re.I), "Passed", "Some forms differ"))],
+            ["Clean when zoomed in", *(["wait", "Small dents, to be redrawn"] if f"script_{script}" in bs.FLAT_BENDS else ["ok", "Passed"])],
+            ["Native readers approve", "wait", "Waiting for readers"]]
+
+
+def described(script):
+    """{code point: words} from the description file."""
+    path = f"{bs.bv.ROOT}/docs/scripts/{script}.txt"; out, at = {}, -1
+    for line in open(path, encoding="utf8") if os.path.exists(path) else ():
+        cells = [c.strip() for c in line.split(" | ")]
+        if cells[0] == "code":
+            at = len(cells) - 1 if cells[-1] == "description" else -1
+        elif at > 0 and re.fullmatch(r"U\+[0-9A-F]+", cells[0]) and len(cells) == at + 1:
+            out[int(cells[0][2:], 16)] = cells[at]
+    return out
+
+
+def picture(path, word, rtl):
+    """The word as an SVG path, so that the list of scripts needs no fonts. None if the font can't show all of it."""
+    font = hb.Font(hb.Face(hb.Blob.from_file_path(path))); font.set_variations({"wght": WEIGHT, "opsz": 72})
+    buf = hb.Buffer(); buf.add_str(word); buf.guess_segment_properties()
+    if rtl:
+        buf.direction = "rtl"
+    hb.shape(font, buf); d, box, x = [], [], 0
+    if any(g.codepoint == 0 for g in buf.glyph_infos):
+        return None
+    def to(c, *p):
+        q = [(round(x + pos.x_offset + a), round(-pos.y_offset - b)) for a, b in zip(p[::2], p[1::2])]; box.extend(q); d.append(c + " ".join(f"{a} {b}" for a, b in q))
+    pen = hb.DrawFuncs(); pen.set_move_to_func(lambda a, b, _: to("M", a, b)); pen.set_line_to_func(lambda a, b, _: to("L", a, b))
+    pen.set_quadratic_to_func(lambda a, b, e, f, _: to("Q", a, b, e, f)); pen.set_cubic_to_func(lambda a, b, e, f, g, h, _: to("C", a, b, e, f, g, h)); pen.set_close_path_func(lambda _: d.append("Z"))
+    for g, pos in zip(buf.glyph_infos, buf.glyph_positions):
+        font.draw_glyph(g.codepoint, pen); x += pos.x_advance
+    xs, ys = zip(*box); return [f"{min(xs)} {min(ys)} {max(xs) - min(xs)} {max(ys) - min(ys)}", "".join(d)]
+
+
+def data(script, path, r):
+    """Everything the page of one script shows."""
+    c = qa.config(script); cmap = sorted(TTFont(path, lazy=True).getBestCmap()); words = described(script)
+    main = collections.Counter(ucd.script(u) for u in map(chr, cmap)); main = next(s for s, _ in main.most_common() if s not in DECLARATION)
+    shown = [u for u in cmap if unicodedata.category(chr(u)) not in ("Zs", "Cf", "Cc") and u != 0x25CC and (u > 0x24F or main == "Latn")]
+    groups = collections.defaultdict(list)
+    for u in shown:
+        ch = chr(u); block = ucd.block(ch)
+        if block == "Hangul Syllables":                     # thousands of names that only repeat the sound
+            groups[block].append([u, "", ""]); continue
+        name = unicodedata.name(ch, "").capitalize(); groups[block].append([u, name or "New in Unicode", words.get(u, "")])
+    parts = {p[0]: p for p in reader.SCRIPTS.get(script, dict(parts=[]))["parts"]}
+    texts = PASSAGES.get(script); real = bool(texts)
+    lang = reader.SCRIPTS[script]["lang"] if script in reader.SCRIPTS else reader.SMALL.get(script, "und")
+    letters = c["letters"]; base = "\u25cc" if 0x25CC in cmap else c.get("ref") or letters[1]
+    return main, dict(lang=lang, dir="rtl" if script in bs.RTL else "ltr", base=base, real=real, texts=texts or [["Sample letters", lang, c["pointed"]]],
+                      blocks=sorted(([b, g] for b, g in groups.items()), key=lambda b: -len(b[1])), marks=[u for u in shown if unicodedata.category(chr(u))[0] == "M"],
+                      more=[[p[1], p[4]] for k, p in parts.items() if k not in SAID], alike=[p[4] for k, p in parts.items() if k == "alike"],
+                      cmap=ranges(cmap), checks=checks(script, r), reading=r["reading"], weak=r["weak"], notes=[n for n in r["notes"] if n not in r["weak"] and n != r["reading"]])
+
+
+def ranges(cps):
+    out = []
+    for u in cps:
+        if out and out[-1][1] == u - 1:
+            out[-1][1] = u
+        else:
+            out.append([u, u])
+    return out
+
+
+def about(script):
+    """The languages, from the first line of the script's module when WHERE has none."""
+    told = place(script)[1]
+    if told:
+        return told
+    line = importlib.import_module(f"script_{script}").__doc__.split("\n")[0]
+    m = re.search(r"(?:original drawings for|the Fraser script, for) (.*?)(?:\. |\.$|$)", line)
+    return m[1][0].upper() + m[1][1:] if m else ""
+
+
+def woff2(path):
+    """The font as text, to go in the script's own file: one file a script keeps the number to publish small."""
+    f = TTFont(path); f.flavor = "woff2"; b = io.BytesIO(); f.save(b); return base64.b64encode(b.getvalue()).decode()
+
+
+def one(job):
+    """The page data and font of one script, and its card in the list."""
+    s, path, name, r, links = job; region, _, word = place(s); rtl = s in bs.RTL
+    if region not in WHERE:
+        region = ELSEWHERE; print(f"Note: {s} has no part of the world that WHERE knows, so it is listed under '{ELSEWHERE}'")
+    code, d = data(s, path, r); pic = picture(path, word, rtl) if word else None
+    if word and not pic:
+        print(f"Note: the font can't show the word for {s}")
+    if not pic:
+        word = "".join(qa.config(s)["letters"][:4]); pic = picture(path, word, rtl)
+    d["word"] = word; d["font"] = woff2(path); json.dump(d, open(f"{OUT}/scripts/{s}.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    test = links.get(s) or (f"{links['small']}#{s}" if s in reader.SMALL and "small" in links else "")
+    return code, dict(key=s, name=name, region=region, about=about(s), count=int(re.match(r"[\d,]+", r["count"])[0].replace(",", "")), box=pic[0], path=pic[1], look=[c[0] for c in d["checks"] if c[1] == "look"], test=test)
+
+
+def to_do(done):
+    """Scripts that neither the main fonts nor a preview covers yet."""
+    have = set()
+    for p in glob.glob(f"{bs.bv.ROOT}/fonts/variable/ArbuxSans*.woff2"):
+        have |= set(TTFont(p, lazy=True).getBestCmap())
+    every = collections.defaultdict(list)
+    for u in range(0x323B0):
+        s = ucd.script(chr(u))
+        if s not in DECLARATION:
+            every[s].append(u)
+    return sorted(ucd.script_name(s).replace("_", " ") for s, us in every.items() if s not in done and len(have.intersection(us)) < len(us) / 2)
+
+
+def main():
+    a = argparse.ArgumentParser(); a.add_argument("--fonts", nargs="+", default=[bs.OUT]); a.add_argument("--links"); a = a.parse_args()
+    links = json.load(open(a.links)) if a.links else {}; res = {key(n): (n, r) for n, r in results().items()}; jobs, left = [], []
+    os.makedirs(f"{OUT}/scripts", exist_ok=True)
+    shutil.copy(f"{bs.bv.ROOT}/fonts/variable/ArbuxSans[opsz,wght].woff2", f"{OUT}/ArbuxSans.woff2")
+    for s in bs.TAGS:
+        fam = bs.family(s); short = fam[6:-8]; file = fam.replace(" ", "")
+        path = next((p for d in a.fonts for p in (f"{d}/{file}[opsz,wght].ttf", f"{d}/{file}.ttf") if os.path.exists(p)), None)
+        found = res.get(key(short)) or next((v for k, v in res.items() if k.startswith(key(short)) or all(key(w) in k for w in short.split())), None)
+        if not path or not found:
+            left.append(f"{s} ({'no font' if not path else 'no entry in docs/overseas-scripts.md'})"); continue
+        jobs.append((s, path, *found, links))
+    with multiprocessing.get_context("fork").Pool(min(4, os.cpu_count())) as pool:
+        made = pool.map(one, jobs, chunksize=1)
+    cards = [c for _, c in made]; done = {code for code, _ in made}
+    order = [*WHERE, ELSEWHERE]; cards.sort(key=lambda c: (order.index(c["region"]), c["name"])); rest = to_do(done)
+    page = open(f"{HERE}/gallery.html", encoding="utf8").read()
+    js = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("},{", "},\n{")
+    page = page.replace("/*CARDS*/[]", js(cards)).replace("/*REST*/[]", js(rest)); open(f"{OUT}/index.html", "w", encoding="utf8").write(page)
+    print(f"{len(cards)} scripts, {len(rest)} still to draw, index {len(page.encode()) // 1024} KB, in {OUT}")
+    if left:
+        print("Left out: " + ", ".join(left))
+
+
+if __name__ == "__main__":
+    main()
