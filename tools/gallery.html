@@ -12,7 +12,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 a{color:var(--act)}:focus-visible{outline:3px solid var(--act);outline-offset:2px}
 .wide{padding-inline:max(16px,calc(50vw - 600px))}.soft{color:var(--soft)}
 /* the part of the world gives the tile its colour */
-.r0{--tint:light-dark(#dfe5ff,#26305f)}.r1{--tint:light-dark(#ffe1c7,#5a3216)}.r2{--tint:light-dark(#ffd9e1,#5b2133)}.r3{--tint:light-dark(#fff0b3,#4d4110)}.r4{--tint:light-dark(#cdeff2,#124650)}.r5{--tint:light-dark(#f7d6f3,#50224d)}.r6{--tint:light-dark(#e3efc4,#37451a)}.r7{--tint:light-dark(#e7dcfb,#3b2a62)}.r8{--tint:var(--panel)}
+.r0{--tint:light-dark(#dfe5ff,#26305f)}.r1{--tint:light-dark(#ffe1c7,#5a3216)}.r2{--tint:light-dark(#ffd9e1,#5b2133)}.r3{--tint:light-dark(#fff0b3,#4d4110)}.r4{--tint:light-dark(#cdeff2,#124650)}.r5{--tint:light-dark(#f7d6f3,#50224d)}.r6{--tint:light-dark(#e3efc4,#37451a)}.r7{--tint:light-dark(#e7dcfb,#3b2a62)}.r8{--tint:light-dark(#c9f0df,#144a38)}.r9{--tint:var(--panel)}
 @media(max-width:700px){#places,#langs,#blocks{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px}#places button,#langs button,#blocks button{flex:none}}
 /* list */
 #top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;padding-block:24px 16px}#top>div{flex:1 1 300px}
@@ -52,6 +52,10 @@ ul{padding-inline-start:20px;max-width:75ch}li+li{margin-top:6px}ol.checks li+li
 #info{position:fixed;inset:auto 0 57px;z-index:1;background:var(--panel);border-top:1px solid var(--line);padding-block:12px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
 #info .big{font-size:76px;line-height:1.5;min-width:90px;text-align:center}#info .words{flex:1 1 200px}#info b{font-weight:650}
 #wait{padding-block:32px}
+/* scripts written from top to bottom */
+.down #hero,.down #box,.down .sizes p,.down .weights p,.down .pairs span,.down .grid button,.down #info .big{writing-mode:vertical-lr}
+.down #hero{font-size:clamp(56px,10vw,104px);overflow:visible}.down #box{height:380px;field-sizing:fixed;margin:12px 0 8px}.down .sizes p,.down .weights p{height:240px;overflow-x:auto;overflow-y:hidden;white-space:normal}.down .weights p{font-size:30px;padding-block:8px}
+.down #info .big{font-size:52px;min-width:0}
 </style></head><body>
 <div id="home">
 <header id="top" class="wide"><div><h1>Arbux script gallery</h1><p class="soft" id="sum"></p></div><input id="find" type="search" placeholder="Find a script, language or place" aria-label="Find a script, language or place"></header>
@@ -82,7 +86,7 @@ ul{padding-inline-start:20px;max-width:75ch}li+li{margin-top:6px}ol.checks li+li
 const CARDS=/*CARDS*/[],REST=/*REST*/[];
 const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),fmt=n=>n.toLocaleString('en');
 const NAMES=[[200,'Extra light'],[300,'Light'],[400,'Regular'],[500,'Medium'],[600,'Semi bold'],[700,'Bold'],[800,'Extra bold']],STEP=600;
-const places=[...new Set(CARDS.map(c=>c.region))],cls=c=>'r'+Math.min(8,places.indexOf(c.region));
+const places=[...new Set(CARDS.map(c=>c.region))],cls=c=>'r'+Math.min(9,places.indexOf(c.region));
 // what the person has set: kept when a new version of the page loads
 let st={texts:{},w:400,size:34,find:'',place:''},now=null,d=null,block=0,shown=STEP,turn=0,lang=0;
 const loaded={};
@@ -120,6 +124,13 @@ const info=i=>{
   b.hidden=false;b.innerHTML=`<div class="big s w">${esc((isMark(u)?d.base:'')+ch)}</div><div class="words"><b>${esc(name||'Hangul syllable')}</b><p class="soft">U+${u.toString(16).toUpperCase().padStart(4,'0')}${words?'. Should look like: '+esc(words):''}</p></div><button class="quiet" id="add">Add to the text box</button><button class="quiet" id="shut" aria-label="Close">✕</button>`;
   $('add').onclick=()=>{st.texts[now.key]=text()+ch;drawText();$('add').textContent='Added'};$('shut').onclick=()=>{b.hidden=true}};
 
+// Room above and below the large word, because the signs of some scripts reach past the line and #hero cuts off what does
+const fit=()=>{
+  const h=$('hero'),x=document.createElement('canvas').getContext('2d');h.style.paddingBlock='0';x.font=`800 100px "S-${now.key}"`;
+  const m=x.measureText(d.word),lead=(145-m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2;
+  const room=(ink,box)=>Math.max(0,(ink-box-lead+4)/100).toFixed(2)+'em';
+  h.style.paddingBlock=`${room(m.actualBoundingBoxAscent,m.fontBoundingBoxAscent)} ${room(m.actualBoundingBoxDescent,m.fontBoundingBoxDescent)}`};
+
 const open=async k=>{
   const c=CARDS.find(x=>x.key===k),mine=++turn,i=CARDS.indexOf(c);now=c;d=null;
   $('home').hidden=true;$('one').hidden=false;$('body').hidden=true;$('info').hidden=true;$('head').className='wide '+cls(c);scrollTo(0,0);
@@ -130,7 +141,7 @@ const open=async k=>{
   $('wait').hidden=false;$('wait').textContent=`Loading the ${c.name} letters…`;
   let got;try{got=await get(k)}catch{if(mine===turn)$('wait').innerHTML='The letters did not load. Check the connection, then <button class="quiet" id="again">Try again</button>',$('again').onclick=()=>open(k);return}
   if(mine!==turn)return;
-  d=got;block=0;shown=STEP;lang=0;$('one').style.setProperty('--f',`"S-${k}"`);$('hero').textContent=d.word;$('hero').dir=d.dir;$('hero').lang=d.lang;
+  d=got;$('one').classList.toggle('down',!!d.down);block=0;shown=STEP;lang=0;$('one').style.setProperty('--f',`"S-${k}"`);$('hero').textContent=d.word;$('hero').dir=d.dir;$('hero').lang=d.lang;fit();
   $('wait').hidden=true;$('body').hidden=false;
   $('said').textContent=d.real?'“All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.” Type over it to try your own.':'These are test letters, not all real words, so judge the shapes and not the meaning. Type over them to try your own.';
   drawText();drawGrid();
@@ -144,7 +155,7 @@ const route=()=>{const k=location.hash.slice(1);if(CARDS.some(c=>c.key===k))retu
 
 const start=s=>{
   if(s&&s.texts)st={...st,...s};
-  const all=CARDS.length+REST.length;$('sum').textContent=`${CARDS.length} scripts drawn, all waiting for native readers.`;
+  const all=CARDS.length+REST.length;$('sum').textContent=`${CARDS.length} scripts drawn, all waiting for readers.`;
   document.querySelector('.bar i').style.width=100*CARDS.length/all+'%';$('todo').textContent=`${CARDS.length} of ${all} drawn. Next: ${REST.join(', ')}.`;$('rest').hidden=!REST.length;
   $('find').value=st.find;setW();route()};
 $('find').addEventListener('input',e=>{st.find=e.target.value;drawList()});

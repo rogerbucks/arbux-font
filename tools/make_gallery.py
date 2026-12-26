@@ -3,9 +3,10 @@
     python3 tools/make_gallery.py --fonts build/scripts --links links.json      # everything goes in build/gallery/
 
 --fonts takes one or more folders of preview fonts; the first folder that has a script wins. Scripts without a font are left out.
---links is a JSON file {script: address of its reader test}, with "small" for the page that the smaller scripts share.
+--links is a JSON file {script: address of its reader test}, with "small" for the page that
+the smaller scripts share and "on small" for the list of scripts that are on it now.
 Everything else is read from the repo: characters and their descriptions (docs/scripts/), results and weak spots
-(docs/overseas-scripts.md), sample words (make_reader_page.py). A new script says where it belongs with GALLERY in its module, or a line in WHERE. How to publish: docs/overseas-scripts.md.
+(docs/overseas-scripts.md and docs/overseas/), sample words (make_reader_page.py). A new script says where it belongs with GALLERY in its module, or a line in WHERE. How to publish: docs/overseas-scripts.md.
 """
 import argparse, base64, collections, glob, importlib, io, json, multiprocessing, os, re, shutil, sys, unicodedata
 sys.path.insert(0, os.path.dirname(__file__))
@@ -26,6 +27,7 @@ WHERE = {
         "shavian": (None, "𐑖𐑱𐑝𐑾𐑯")},
     "Middle East": {
         "hebrew": ("Hebrew and Yiddish", "עברית"), "arabic": ("Arabic, Persian, Urdu and many more languages", "العربية"), "mandaic": (None, "ࡌࡀࡍࡃࡀࡉࡀ"), "yezidi": (None, None)},
+    "Central Asia": {},
     "South Asia": {
         "hindi": ("Hindi, Marathi, Nepali and Sanskrit (the Devanagari script)", "हिन्दी"), "bengali": ("Bengali and Assamese", "বাংলা"), "punjabi": ("Punjabi in India (the Gurmukhi script)", "ਪੰਜਾਬੀ"),
         "gujarati": ("Gujarati, in western India", "ગુજરાતી"), "odia": ("Odia, in eastern India", "ଓଡ଼ିଆ"), "tamil": ("Tamil, in southern India and Sri Lanka", "தமிழ்"),
@@ -45,12 +47,15 @@ WHERE = {
     "Americas": {"cherokee": ("The Cherokee language, in the United States", "ᏣᎳᎩ"), "osage": (None, "𐓏𐓘𐓻𐓘𐓻𐓟"), "deseret": (None, "𐐔𐐯𐑅𐐨𐑉𐐯𐐻")},
 }
 ELSEWHERE = "Not sorted yet"
+CLOSER = {"burmese": "South-east Asia", "khmer": "South-east Asia", "tibetan": "East Asia"}      # their modules only say "Asia"
+DOWN = {"mongolian", "phagspa"}      # written from top to bottom, in lines from left to right
 PLACE = {s: (r, *v) for r, d in WHERE.items() for s, v in d.items()}
 
 
 def place(script):
     """(part of the world, languages or None, a real word or None), from the script's own module first: GALLERY = ("Africa", None, "ꕙꔤ")."""
-    return getattr(importlib.import_module(f"script_{script}"), "GALLERY", None) or PLACE.get(script, (ELSEWHERE, None, None))
+    told = getattr(importlib.import_module(f"script_{script}"), "GALLERY", None) or PLACE.get(script, (ELSEWHERE, None, None))
+    return (CLOSER.get(script, told[0]), *told[1:])
 
 
 PASSAGES = json.load(open(f"{HERE}/gallery_passages.json", encoding="utf8"))      # Article 1 of the Universal Declaration of Human Rights
@@ -64,11 +69,11 @@ def key(t): return re.sub(r"[^a-z]", "", t.lower())
 
 
 def results():
-    """docs/overseas-scripts.md as {name: dict(count, reading, weak, notes, failed)}, from the table and from the longer notes."""
-    text = open(f"{bs.bv.ROOT}/docs/overseas-scripts.md", encoding="utf8").read(); out = {}
+    """docs/overseas-scripts.md and docs/overseas/ as {name: dict(count, reading, weak, notes, failed)}, from the table and from the longer notes."""
+    docs = f"{bs.bv.ROOT}/docs"; text = "\n\n".join(open(f, encoding="utf8").read() for f in [f"{docs}/overseas-scripts.md", *sorted(glob.glob(f"{docs}/overseas/*.md"))]); out = {}
     for name, count, reading, weak in re.findall(r"^\| ([^|\n]+?), 20\d\d-\d\d-\d\d \| ([^|\n]+) \| ([^|\n]+) \| ([^|\n]+) \|$", text, re.M):
         weak = plain(weak); out[name] = dict(count=plain(count), reading=plain(reading).capitalize(), weak=[] if weak.startswith("None found") else [weak], notes=[] if weak in ("None found", "None found.") else [weak])
-    for name, body in re.findall(r"^\*\*([^*\n]+?): for review, [^*]*\*\*(.*?)(?=^\*\*[^*\n]+: for review|^## |\Z)", text, re.M | re.S):
+    for name, body in re.findall(r"^\*\*([^*\n]+?): for review, [^*]*\*\*(.*?)(?=^\*\*[^*\n]+: for review|^##? |\Z)", text, re.M | re.S):
         points = [plain(b) for b in re.findall(r"^- (.*?)(?=^- |\n\n|\Z)", body, re.M | re.S)]
         first = lambda w: next((p for p in points if p.startswith(w)), "")
         weak = [p for p in points if re.search(r"weak|not all match|closer than|look-alike|easy to swap|no reading or shape check|not tested|names? alone|less evidence|with care", p, re.I)]
@@ -82,13 +87,13 @@ def checks(script, r):
     said = " ".join([r["reading"], *r["notes"]]); no = lambda n: re.search(rf"Check {n}\b(?! finds the right)", said)
     look = lambda bad, good, words: ["look", words] if bad else ["ok", good]
     fail2 = "not passed" in r["reading"]; care = "read this with care" in r["reading"]
-    fail3 = re.search(r"Check 3[^.]*not passed", said)
-    return [["Every character is there", "ok", "Passed"],
+    fail = lambda n: re.search(rf"Check {n}\b[^.]*not passed", said)
+    return [["Every character is there", *look(no(1), "Passed", "Some are missing")],
             ["A computer can read it", *look(fail2 or care, "Passed", "Not passed" if fail2 else "Passed, but a weak test")],
-            ["Shapes match trusted fonts", *look(no(3), "Passed", "Not passed" if fail3 else "Passed, with a remark")],
-            ["Real text joins and stacks", *look(no(4), "Passed", "Passed, with a remark")],
+            ["Shapes match trusted fonts", *look(no(3), "Passed", "Not passed" if fail(3) else "Passed, with a remark")],
+            ["Real text joins and stacks", *look(no(4), "Passed", "Not passed" if fail(4) else "Passed, with a remark")],
             ["Matches its description", *(["wait", "No description written yet"] if not os.path.exists(f"{bs.bv.ROOT}/docs/scripts/{script}.txt") else
-                                          look(re.search(r"not all match|differ from the description", said, re.I), "Passed", "Some forms differ"))],
+                                          look(re.search(r"not all match|differ\b[^.]*from the description", said, re.I), "Passed", "Some forms differ"))],
             ["Clean when zoomed in", *(["wait", "Small dents, to be redrawn"] if f"script_{script}" in bs.FLAT_BENDS else ["ok", "Passed"])],
             ["Native readers approve", "wait", "Waiting for readers"]]
 
@@ -105,7 +110,7 @@ def described(script):
     return out
 
 
-def picture(path, word, rtl):
+def picture(path, word, rtl, down=False):
     """The word as an SVG path, so that the list of scripts needs no fonts. None if the font can't show all of it."""
     font = hb.Font(hb.Face(hb.Blob.from_file_path(path))); font.set_variations({"wght": WEIGHT, "opsz": 72})
     buf = hb.Buffer(); buf.add_str(word); buf.guess_segment_properties()
@@ -120,6 +125,8 @@ def picture(path, word, rtl):
     pen.set_quadratic_to_func(lambda a, b, e, f, _: to("Q", a, b, e, f)); pen.set_cubic_to_func(lambda a, b, e, f, g, h, _: to("C", a, b, e, f, g, h)); pen.set_close_path_func(lambda _: d.append("Z"))
     for g, pos in zip(buf.glyph_infos, buf.glyph_positions):
         font.draw_glyph(g.codepoint, pen); x += pos.x_advance
+    if down:                                                # a quarter turn to the right: the font holds these letters on their side
+        turn = lambda m: f"{-int(m[2])} {m[1]}"; d = [re.sub(r"(-?\d+) (-?\d+)", turn, c) for c in d]; box = [(-y, x) for x, y in box]
     xs, ys = zip(*box); return [f"{min(xs)} {min(ys)} {max(xs) - min(xs)} {max(ys) - min(ys)}", "".join(d)]
 
 
@@ -166,21 +173,21 @@ def about(script):
 
 def woff2(path):
     """The font as text, to go in the script's own file: one file a script keeps the number to publish small."""
-    f = TTFont(path); f.flavor = "woff2"; b = io.BytesIO(); f.save(b); return base64.b64encode(b.getvalue()).decode()
+    f = TTFont(path, recalcTimestamp=False); f.flavor = "woff2"; b = io.BytesIO(); f.save(b); return base64.b64encode(b.getvalue()).decode()
 
 
 def one(job):
     """The page data and font of one script, and its card in the list."""
     s, path, name, r, links = job; region, _, word = place(s); rtl = s in bs.RTL
     if region not in WHERE:
-        region = ELSEWHERE; print(f"Note: {s} has no part of the world that WHERE knows, so it is listed under '{ELSEWHERE}'")
-    code, d = data(s, path, r); pic = picture(path, word, rtl) if word else None
+        print(f"Note: {s} is listed under '{region}', which is not in WHERE")
+    code, d = data(s, path, r); pic = picture(path, word, rtl, s in DOWN) if word else None
     if word and not pic:
         print(f"Note: the font can't show the word for {s}")
     if not pic:
-        word = "".join(qa.config(s)["letters"][:4]); pic = picture(path, word, rtl)
-    d["word"] = word; d["font"] = woff2(path); json.dump(d, open(f"{OUT}/scripts/{s}.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
-    test = links.get(s) or (f"{links['small']}#{s}" if s in reader.SMALL and "small" in links else "")
+        word = "".join(qa.config(s)["letters"][:4]); pic = picture(path, word, rtl, s in DOWN)
+    d["word"] = word; d.update({"down": True} if s in DOWN else {}); d["font"] = woff2(path); json.dump(d, open(f"{OUT}/scripts/{s}.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    test = links.get(s) or (f"{links['small']}#{s}" if s in links.get("on small", ()) else "")
     return code, dict(key=s, name=name, region=region, about=about(s), count=int(re.match(r"[\d,]+", r["count"])[0].replace(",", "")), box=pic[0], path=pic[1], look=[c[0] for c in d["checks"] if c[1] == "look"], test=test)
 
 
@@ -205,14 +212,14 @@ def main():
     for s in bs.TAGS:
         fam = bs.family(s); short = fam[6:-8]; file = fam.replace(" ", "")
         path = next((p for d in a.fonts for p in (f"{d}/{file}[opsz,wght].ttf", f"{d}/{file}.ttf") if os.path.exists(p)), None)
-        found = res.get(key(short)) or next((v for k, v in res.items() if k.startswith(key(short)) or all(key(w) in k for w in short.split())), None)
+        found = res.get(key(short)) or res.get(s) or next((v for v in res.values() if all(any(key(n).startswith(key(w)) for n in v[0].split()) for w in short.split())), None)      # "Inscr Pahlavi" is Inscriptional Pahlavi
         if not path or not found:
-            left.append(f"{s} ({'no font' if not path else 'no entry in docs/overseas-scripts.md'})"); continue
+            left.append(f"{s} ({'no font' if not path else 'no results in docs/'})"); continue
         jobs.append((s, path, *found, links))
     with multiprocessing.get_context("fork").Pool(min(4, os.cpu_count())) as pool:
         made = pool.map(one, jobs, chunksize=1)
     cards = [c for _, c in made]; done = {code for code, _ in made}
-    order = [*WHERE, ELSEWHERE]; cards.sort(key=lambda c: (order.index(c["region"]), c["name"])); rest = to_do(done)
+    order = [*WHERE, *sorted({c["region"] for c in cards} - {*WHERE, ELSEWHERE}), ELSEWHERE]; cards.sort(key=lambda c: (order.index(c["region"]), c["name"])); rest = to_do(done)
     page = open(f"{HERE}/gallery.html", encoding="utf8").read()
     js = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("},{", "},\n{")
     page = page.replace("/*CARDS*/[]", js(cards)).replace("/*REST*/[]", js(rest)); open(f"{OUT}/index.html", "w", encoding="utf8").write(page)
