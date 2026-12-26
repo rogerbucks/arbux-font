@@ -44,6 +44,10 @@ def _ctan(p, t):
     return _norm(d)
 
 
+AHEAD = False        # True: a control point that would lie behind the start or past the end is not used. A nearly straight curve that bends both ways
+                     # otherwise throws a hairline far out of the stroke. Off for the older scripts, whose saved fonts would change (tools/script_seal.py turns it on)
+
+
 def _isect(a, ta, b, tb):
     """Control point for a quadratic from a (tangent ta) to b (tangent tb)."""
     den = ta[0] * tb[1] - ta[1] * tb[0]
@@ -54,6 +58,8 @@ def _isect(a, ta, b, tb):
     s = (dx * tb[1] - dy * tb[0]) / den
     c = (a[0] + ta[0] * s, a[1] + ta[1] * s)
     if math.hypot(*_v(mid, c)) > 2 * math.hypot(dx, dy) + 1:
+        return mid
+    if AHEAD and (s < 0 or (b[0] - c[0]) * tb[0] + (b[1] - c[1]) * tb[1] < 0):
         return mid
     return c
 
