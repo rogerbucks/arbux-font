@@ -1,2 +1,0 @@
-# Newa: checks not passed yet. check | most misses allowed | reason
-description | 10 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. Light 2: 𑑀 𑑡; Regular 1: 𑑀; Regular tiny text 1: 𑑀; ExtraBold 6: 𑐀 𑐁 𑐍 𑐘 𑐙 𑑀

@@ -11,7 +11,7 @@ FORMS, NOTES = table("""
 1763 / G M .04 .94 C .25 .61 .52 .34 .88 .22 M .74 .94 C .43 .74 .17 .38 .06 .06 / two crossing curves
 1764 / G M .02 .85 C .33 1.07 .77 1.07 1.06 .85 M .58 1.01 S .47 .79 .66 .63 .47 .44 .65 .27 .52 .14 .55 .03 / an arched roof with a wavy line hanging down from its middle
 1765 / G M .04 .76 L .36 .46 L .04 .16 M .36 .46 L .65 .46 C .89 .46 .93 .63 1.11 .63 C 1.29 .63 1.31 .43 1.15 .23 / a fork open to the left, and a stroke that hooks down at the right
-1766 / G W .85 M .23 1.08 S .07 .94 .31 .76 .05 .59 .33 .44 .05 .26 .29 .14 .10 .00 M .29 .46 C .65 .56 .99 .60 1.15 .60 C 1.40 .59 1.41 .27 1.03 .26 / a wavy line that runs down, and from its middle a stroke that hooks back at the right
+1766 / G W 0.65 M .23 1.08 S .07 .94 .31 .76 .05 .59 .33 .44 .05 .26 .29 .14 .10 .00 M .29 .46 C .65 .56 .99 .60 1.15 .60 C 1.40 .59 1.41 .27 1.03 .26 / a wavy line that runs down, and from its middle a stroke that hooks back at the right
 1767 / G M .03 .60 C .19 .69 .32 .70 .39 .66 C .43 .58 .28 .38 .28 .21 C .29 .02 .47 .03 .59 .14 C .81 .34 .88 .72 1.19 .72 M .39 .63 C .53 .87 .77 1.05 1.05 1.09 / a deep curve like Latin u with a hook at each top, and a longer curve above its right side
 1768 / G M .03 .78 C .31 1.01 .78 1.01 1.06 .78 M .55 .94 L .55 .06 / an arched roof on a stem
 1769 / G M .02 .67 C .18 .76 .28 .78 .35 .74 C .42 .67 .25 .38 .26 .21 C .27 .02 .47 .05 .58 .15 C .80 .38 .91 .93 1.29 .93 M .81 .55 L 1.13 .26 / a deep curve like Latin u with a hook at each top, and a stroke down from its right side
@@ -34,4 +34,4 @@ _m = [chr(u) for u in MARKS_]; _words += " " + " ".join(l + m for l in _l[:16] i
 QA = dict(
     code="Tagb", ocr=None, letters=[c for c in _l if c not in "ꥒᨙᨚ᜕᜴"], words=_words, ref="ᝪ", marks=_m, joined=False,
     trusted=["npm/noto-sans-tagbanwa", "noto/NotoSansTagbanwa-Regular.ttf"], pointed=_words)
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ᝢ", "where two strokes meet": "ᝠᝤᝧᝩᝫ"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ᝢ", "where two strokes meet": "ᝠᝤᝧᝩᝫᝦ"}      # looked at zoomed in (qa_zoom.py)

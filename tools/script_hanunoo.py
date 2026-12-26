@@ -12,7 +12,7 @@ FORMS, NOTES = table("""
 1724 / G M .29 .94 L .08 .06 L .94 .94 L .73 .06 / like a leaning Cyrillic И
 1725 / G M .29 .94 L .09 .06 C .40 .23 .85 .68 1.11 .94 M .66 .48 L .97 .13 / like a leaning Latin K whose arm starts at the foot
 1726 / G M .29 .94 L .07 .06 L .80 .94 L .76 .06 L 1.39 .94 / like a leaning Latin W
-1727 / G M .03 .47 C .21 .56 .34 .63 .41 .63 C .47 .62 .44 .52 .40 .36 L .31 .06 C .61 .23 1.06 .68 1.32 .94 M .52 1.05 L .46 .79 / a short slanting stem with a dash above, a bar rising to it from the left, and a long stroke from its foot to the upper right
+1727 / G M .03 .47 C .21 .56 .34 .63 .41 .63 C .47 .62 .44 .52 .40 .36 L .31 .06 C .61 .23 1.06 .68 1.32 .94 M .52 1.05 L .46 .79 e 0+1 / a short slanting stem with a dash above, a bar rising to it from the left, and a long stroke from its foot to the upper right
 1728 / G M .02 .95 C .20 .89 .43 .91 .61 .95 L .28 .06 M .53 .87 C .70 .71 .87 .66 1.04 .66 C 1.20 .66 1.26 .73 1.26 .80 C 1.26 .89 1.19 .94 1.11 .92 C .96 .89 .91 .56 .73 .06 / a flat top and two slanting stems, the second making a loop at its top
 1729 / G M .03 .69 C .21 .78 .33 .83 .39 .83 C .46 .82 .44 .71 .39 .55 L .26 .05 C .56 .23 1.00 .65 1.29 .94 M .83 .46 L 1.15 .13 / a slanting stem with a bar rising to it from the left, a long stroke to the upper right, and a short stroke down from its middle
 172A / G M .01 .94 C .22 .89 .44 .90 .64 .94 L .21 .06 / like the digit 7 with a sagging top

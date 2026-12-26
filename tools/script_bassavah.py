@@ -11,7 +11,7 @@ FORMS, NOTES = table(f"""
 16AD2 / G M.02 .94 L.24 .94 C.35 .94 .39 .88 .39 .78 L.39 .20 C.39 .10 .45 .06 .54 .06 L.74 .06 C.90 .06 .94 .16 .96 .30 C.98 .46 1.00 .53 1.10 .53 M.16 .54 L.62 .54 / like Latin t with a flag at its top and a long foot that rises at the right
 16AD3 / G M.02 .71 L.80 .71 C1.02 .71 1.10 .62 1.10 .49 C1.10 .36 1.00 .27 .80 .27 L.54 .27 / a long bar that turns back at the right
 16AD4 / G M.66 .87 C.58 .92 .48 .94 .38 .94 C.18 .94 .06 .85 .06 .70 C.06 .55 .18 .45 .38 .45 C.54 .45 .64 .51 .67 .60 M.67 .64 L.67 .30 C.67 .14 .56 .06 .38 .06 C.18 .06 .10 .16 .10 .28 / like Latin g: a C at the top and a hook below it
-16AD5 / G M.74 .94 L.44 .94 C.18 .94 .06 .74 .06 .48 C.06 .20 .18 .06 .38 .06 C.60 .06 .70 .22 .70 .44 C.70 .58 .64 .70 .54 .78 / like the digit 6 whose bowl stays open
+16AD5 / G M .74 .94 L .44 .94 C .18 .94 .06 .74 .06 .48 C .06 .20 .18 .06 .38 .06 C .60 .06 .70 .22 .70 .44 C .70 .58 .64 .70 .54 .78 e 0+2 / like the digit 6 whose bowl stays open
 16AD6 / G M.60 .74 C.60 .86 .48 .94 .32 .94 C.16 .94 .06 .85 .06 .72 C.06 .60 .16 .55 .32 .50 C.52 .44 .60 .40 .60 .26 C.60 .13 .50 .06 .33 .06 C.16 .06 .06 .14 .06 .30 / like Latin S
 16AD7 / G M.02 .94 {LOOP} L.94 .60 / a flag at the top, a stroke down to a round loop at the left, and a bar to the right
 16AD8 / G M.02 .94 L.50 .94 C.62 .94 .66 .88 .64 .78 L.50 .06 M.20 .72 L.06 .51 L.84 .51 / like the digit 4 with a flag at its top
@@ -40,14 +40,14 @@ FORMS, NOTES = table(f"""
 """)
 MARKS_ = {
     0x16AF0: ("mid", "D0 0 .9", "a dot inside the vowel: high tone"),
-    0x16AF1: ("mid", "W.1 M-.04 .09 C.07 .08 .07 -.08 -.04 -.09", "a small curve inside the vowel, open at the left: low tone"),
+    0x16AF1: ("mid", "F -0.045 0.118 -0.014 0.114 0.014 0.102 0.038 0.083 0.057 0.059 0.069 0.031 0.073 0.000 0.069 -0.031 0.057 -0.059 0.038 -0.083 0.014 -0.102 -0.014 -0.114 -0.045 -0.118 -0.045 -0.056 -0.031 -0.054 -0.017 -0.048 -0.005 -0.040 0.003 -0.028 0.009 -0.014 0.011 0.000 0.009 0.014 0.003 0.028 -0.005 0.040 -0.017 0.048 -0.031 0.054 -0.045 0.056", "a small curve inside the vowel, open at the left: low tone"),
     0x16AF2: ("mid", "D0 .08 .62-4 D0 -.08 .62-4", "two dots inside the vowel, one above the other: middle tone"),
     0x16AF3: ("mid", "W.2 M-.08 0 L.08 0", "a short bar inside the vowel: low to middle tone"),
-    0x16AF4: ("mid", "W.1 D-.07 0 .5-3 M0 .10 C.12 .09 .12 -.09 0 -.10", "a dot and a small curve inside the vowel: high to low tone")}
+    0x16AF4: ("mid", "D -.06 0 .5-3 F -0.010 0.118 0.021 0.114 0.049 0.102 0.073 0.083 0.092 0.059 0.104 0.031 0.108 0.000 0.104 -0.031 0.092 -0.059 0.073 -0.083 0.049 -0.102 0.021 -0.114 -0.010 -0.118 -0.010 -0.060 0.006 -0.058 0.020 -0.052 0.032 -0.042 0.042 -0.030 0.048 -0.016 0.050 0.000 0.048 0.016 0.042 0.030 0.032 0.042 0.020 0.052 0.006 0.058 -0.010 0.060", "a dot and a small curve inside the vowel: high to low tone")}
 ABOUT = "Bassa Vah letters stand on the line and are as tall as capitals. Five tones are small marks inside the seven vowels."
 alphabet(globals(), FORMS, words=NOTES, marks=MARKS_, arms=(0x16AEC,), inside={0x16AE7: (.63, .38), 0x16AE8: (.62, .32), 0x16AE9: (.5, .5), 0x16AEA: (.727, .52), 0x16AEB: (.39, .30), 0x16AEC: (.74, .5), 0x16AED: (.33, .32)})
 QA = dict(
     code="Bass", ocr=None, letters=[chr(u) for u in FORMS if u != 0x16AF5], words="𖫔𖫧𖫳𖫞𖫧𖫳 𖫤𖫧𖫰 𖫐𖫨𖫑 𖫒𖫩𖫓 𖫕𖫪𖫖 𖫗𖫫𖫘 𖫙𖫬𖫚 𖫛𖫭𖫜 𖫝𖫧𖫟 𖫠𖫨𖫡 𖫢𖫩𖫣 𖫥𖫪𖫦", ref="𖫑",
     trusted=["npm/noto-sans-bassa-vah", "noto/NotoSansBassaVah-Regular.ttf"], marks=[chr(u) for u in MARKS_], joined=False,
     pointed="𖫔𖫧𖫳𖫞𖫧𖫳 𖫤𖫧𖫰 𖫐𖫨𖫱𖫑 𖫒𖫩𖫲𖫓 𖫕𖫪𖫴𖫖 𖫗𖫫𖫰𖫘 𖫙𖫬𖫱𖫚 𖫛𖫭𖫲𖫜 𖫝𖫧𖫟 𖫠𖫨𖫴𖫡 𖫢𖫩𖫳𖫣 𖫥𖫪𖫦𖫵")
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𖫘𖫙𖫛𖫟𖫢", "where two strokes meet": "𖫔"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𖫘𖫙𖫛𖫟𖫢", "where two strokes meet": "𖫔𖫱𖫴"}      # looked at zoomed in (qa_zoom.py)

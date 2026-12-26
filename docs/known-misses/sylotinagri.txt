@@ -1,2 +1,0 @@
-# Syloti Nagri: checks not passed yet. check | most misses allowed | reason
-description | 5 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. Light 1: ꠡ; ExtraBold 4: ꠂ ꠃ ꠡ ꠤ

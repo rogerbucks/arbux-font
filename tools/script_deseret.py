@@ -21,7 +21,7 @@ FORMS, NOTES = table("""
 1040C / M.44 1 L.44 .25 v.22 0 h0 .25 v.42 .5 L.52 .5 h.92 .24 C.92 .14 .86 .06 .76 0 / a tall stem that ends in a ring at the left foot, with a hook at the right foot
 1040D / M.52 .52 L.38 .52 C.18 .52 .06 .62 .06 .77 v.38 1 C.68 1 .84 .8 .84 .5 C.84 .2 .68 0 .38 0 h0 .26 C0 .43 .16 .52 .38 .52 L.84 .52 M.46 1 L.42 .52 / like 𐐂 with a slanting line across the upper half
 1040E / M.06 1 C0 .7 0 .5 0 .3 C0 .1 .1 0 .24 0 h.50 .26 L.50 .56 M.50 .26 v.76 0 C.90 0 1.0 .1 1.0 .3 C1.0 .5 1.0 .7 .94 1 / like a tall Greek omega
-1040F / M.62 0 L.36 .76 C.32 .92 .26 1 .17 1 h0 .76 C0 .60 .12 .50 .36 .50 C.62 .50 .94 .54 1.10 .72 M.62 0 L.92 1 / like Latin V whose left arm loops over, with a line from the loop across both arms
+1040F / W 0.6 M .62 0 L .36 .76 C .32 .92 .26 1 .17 1 h 0 .76 C 0 .60 .12 .50 .36 .50 C .62 .50 .94 .54 1.10 .72 M .62 0 L .92 1 / like Latin V whose left arm loops over, with a line from the loop across both arms
 10410 / M.42 0 L.42 .78 C.42 .92 .50 1 .64 1 h.86 .74 v.44 .48 h0 .76 C0 .88 .05 .96 .12 1 / a stem with a ring at its upper right and a hook at its upper left, like Greek phi
 10411 / M0 1 L.64 1 L.64 0 / a bar at the top with a stem at its right end
 10412 / M.80 1 L.80 0 M.50 .52 L.36 .52 C.16 .52 .06 .62 .06 .77 v.36 1 C.58 1 .74 .86 .80 .64 M.80 .36 C.74 .14 .58 0 .36 0 h0 .26 C0 .43 .14 .52 .36 .52 / like 𐐂 with a stem down its right side
@@ -45,7 +45,7 @@ FORMS, NOTES = table("""
 10424 / M0 1 L0 .36 L.64 .72 L.64 0 / two uprights, the left one high and the right one low, joined by a slanting line
 10425 / |N / like Latin N facing the other way
 10426 / M0 .30 L.38 0 L.54 .30 L.96 0 L.96 1 M.64 .80 L1.24 .48 / the same as 𐐉 with a short slanting bar across the upright
-10427 / O.44 .5 .44 .5 M.44 1 L.44 0 M.26 .62 L.62 .38 / a tall ring with an upright through its middle, crossed by a short slanting bar
+10427 / W 0.7 O .44 .5 .44 .5 M .44 1 L .44 0 M .26 .62 L .62 .38 b 0.03+0 e 0.06+0 / a tall ring with an upright through its middle, crossed by a short slanting bar
 """)
 SMALL = {u: u + 0x28 for u in FORMS}
 ABOUT = ("Deseret spells English by its sounds. The letters stand on the line and are narrow and round.\nSeveral pairs differ only by a line inside the letter, so that line must stay clear.\n"

@@ -6,7 +6,7 @@ from alphabet import alphabet, table
 
 FORMS, NOTES = table("""
 A900 / G O .55 .50 .47 .44 / the digit zero: a wide ring
-A901 / G W .75 M .01 .93 L 1.01 .93 L 1.01 .50 C .86 .59 .69 .61 .48 .61 C .18 .61 .08 .53 .08 .34 C .08 .13 .20 .07 .48 .07 L 1.01 .07 L 1.01 .31 C .77 .31 .60 .22 .48 .07 / the digit one: a flat top, and below it a round loop open at the right with a small slanting stroke inside its foot
+A901 / G W 0.55 M .01 .93 L 1.01 .93 L 1.01 .50 C .86 .59 .69 .61 .48 .61 C .18 .61 .08 .53 .08 .34 C .08 .13 .20 .07 .48 .07 L 1.01 .07 L 1.01 .31 C .77 .31 .60 .22 .48 .07 / the digit one: a flat top, and below it a round loop open at the right with a small slanting stroke inside its foot
 A902 / G M .09 .93 L .55 .06 L 1.00 .93 / the digit two: like Latin V
 A903 / G M .08 .68 S .13 .91 .36 .93 l .93 .93 L .08 .07 L .82 .07 h 1.02 .24 L 1.02 .40 C .74 .40 .54 .28 .40 .07 / the digit three: like Latin Z with its top turning down at the left and a small bowl on its foot
 A904 / G M .08 .93 L .08 .48 M .08 .48 C .11 .73 .49 .93 1.02 .93 L 1.02 .29 v .75 .07 / the digit four: a short stem, an arch that climbs to the right, and a long right leg that turns left at the foot
@@ -16,7 +16,7 @@ A907 / G M .07 .75 L .07 .44 v .55 .07 h 1.01 .44 L 1.01 .93 L .65 .93 / the dig
 A908 / G M .08 .93 L .08 .07 L 1.01 .07 L 1.01 .48 / the digit eight: a stem, a flat foot and a short right side
 A909 / G M .44 .93 L .08 .93 L .08 .44 v .54 .07 h 1.01 .44 L 1.01 .75 / the digit nine: a round cup whose left side turns right at the top
 A90A / G W .85 M .00 .93 L .37 .93 L .37 .31 v .20 .07 L .07 .07 C .12 .53 .50 .93 1.03 .93 L 1.03 .07 / a flat bar with a leg that curls round at the left foot into a tall arch with a stem at the right
-A90B / G W .85 M .07 .36 v .55 .06 h 1.01 .50 v .55 .94 h .07 .51 L 1.01 .51 / like Greek theta, open at the lower left
+A90B / G W .85 M .07 .36 v .55 .06 h 1.01 .50 v .55 .94 h .07 .51 L 1.01 .51 b 0+2 / like Greek theta, open at the lower left
 A90C / G W .85 M .07 .94 L .07 .06 M .07 .44 L 1.01 .44 M .07 .50 C .13 .77 .48 .94 1.01 .94 L 1.01 .06 / a stem and an arch with a bar across its middle
 A90D / G M 1.02 .62 v .55 .94 h .07 .50 v .55 .06 h 1.02 .38 / like a wide Latin C
 A90E / G W .8 M 1.02 .06 L 1.02 .50 v .55 .94 C .21 .94 .08 .83 .08 .68 C .08 .52 .18 .43 .34 .37 C .56 .29 .68 .37 .68 .48 C .68 .58 .62 .62 .53 .62 C .40 .62 .33 .46 .25 .34 L .08 .06 L .50 .06 / a wide arch whose left leg makes a small loop inside and ends in a short foot
@@ -25,11 +25,11 @@ A910 / G M .07 .94 L .07 -.21 M .07 .45 C .13 .71 .44 .94 .75 .94 C .91 .94 1.03
 A911 / G W .85 M .07 .62 v .54 .94 h 1.01 .50 v .54 .06 h .07 .34 L .07 .00 v .54 -.26 C .74 -.26 .90 -.22 1.01 -.12 / a round ring open at the left, its left side going on into a cup below the line
 A912 / G W .8 M 1.06 .70 L .07 .91 L .07 .06 C .12 .38 .32 .54 .59 .54 C .86 .54 1.02 .41 1.02 .20 O .84 .20 .18 .15 / a slanting top bar, a stem, and an arch that ends in a small ring
 A913 / G M .08 .94 L .08 .44 v .55 .06 h 1.01 .44 L 1.01 1.32 M 1.01 .92 L .64 .92 / a round cup whose right side rises high, with a short bar to the left
-A914 / G W .8 M 1.00 .65 v .53 .94 C .25 .94 .07 .87 .07 .72 C .07 .57 .25 .54 .53 .50 C .82 .46 1.00 .43 1.00 .27 C 1.00 .12 .82 .06 .53 .06 C .20 .06 .08 .16 .08 .33 L .32 .33 M .08 .33 L .08 .00 v .53 -.26 L .80 -.26 / like Latin S, its lower left end going on into a cup below the line
+A914 / G W .8 M 1.00 .65 v .53 .94 C .25 .94 .07 .87 .07 .72 C .07 .57 .25 .54 .53 .50 C .82 .46 1.00 .43 1.00 .27 C 1.00 .12 .82 .06 .53 .06 C .20 .06 .08 .16 .08 .33 L .32 .33 e 0+2 M .08 .33 L .08 .00 v .53 -.26 L .80 -.26 / like Latin S, its lower left end going on into a cup below the line
 A915 / G M .07 .46 L 1.02 .63 v .55 .94 h .07 .50 v .55 .06 h 1.02 .38 / like a wide Latin e with a slanting bar
 A916 / G W .85 M .07 .06 L .07 .91 v .52 1.32 C .72 1.32 .88 1.27 .98 1.16 M .07 .06 C .12 .60 .48 .86 .98 .86 L .98 .29 v 1.15 .06 / a tall stem that turns right at the top and ends in a tick down, with an arch under it whose right leg turns right at the foot
-A917 / G W .85 M .07 .94 L .07 .51 v .54 .06 h 1.01 .51 L 1.01 .94 M .20 .37 L .54 .60 L .89 .37 / a round cup with a pointed roof inside
-A918 / G M .04 .93 L .94 .93 L .07 .06 L .82 .06 h 1.02 .24 L 1.02 .40 C .76 .40 .54 .29 .39 .06 / like Latin Z with a small bowl on its foot
+A917 / G W .85 M .07 .94 L .07 .51 v .54 .06 h 1.01 .51 L 1.01 .94 M .15 .35 L .54 .60 L .93 .35 / a round cup with a pointed roof inside
+A918 / G W 0.9 M .04 .93 L .94 .93 L .07 .06 L .82 .06 h 1.02 .24 L 1.02 .40 C .76 .40 .54 .29 .39 .06 / like Latin Z with a small bowl on its foot
 A919 / G M .08 .94 L .08 .06 M .08 .39 C .13 .68 .48 .94 1.02 .94 L 1.02 .21 O .85 .21 .17 .15 / a stem and an arch whose right leg ends in a small ring
 A91A / G M .08 .94 L .08 .06 M .08 .39 C .13 .68 .48 .94 1.02 .94 L 1.02 -.16 v .75 -.28 / a stem and an arch whose right leg turns left below the line
 A91B / G M .07 .94 L .07 .37 v .33 .06 h .58 .37 L .58 .64 v .83 .94 h 1.09 .64 L 1.09 .06 / a cup joined to an arch at its right

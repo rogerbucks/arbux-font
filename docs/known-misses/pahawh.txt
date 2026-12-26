@@ -1,3 +1,0 @@
-# Pahawh Hmong: checks not passed yet. check | most misses allowed | reason
-shape | 1 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. 𖭽 (published fonts: [0, 0])
-description | 22 | Listed 2026-12-26, when these checks began; more in docs/overseas-scripts.md. Light 4: 𖭗 𖭘 𖭟 𖮋; ExtraBold 18: 𖬅 𖬋 𖬓 𖬖 𖬚 𖬸 𖬹 𖬺 𖬻 𖭃 𖭟 𖭠 and more

@@ -1,3 +1,0 @@
-# Vithkuqi: checks not passed yet. check | most misses allowed | reason
-reading | 71.4 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. at 12, 16, 40px 71.4, 57.1, 14.3 (published fonts [47.6, 47.6, 47.6]); most often 𐕱>𐖀 3  𐖈>𐕺 2  𐖡>𐕺 2  𐖜>𐖝 1  𐖯>𐕺 1  𐖘>𐖧 1
-description | 58 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. Light 4: 𐕵 𐕶 𐖜 𐖝; Regular 10: 𐕰 𐕵 𐕶 𐖄 𐖗 𐖜 𐖝 𐖧 𐖨 𐖰; Regular tiny text 15: 𐕰 𐕵 𐕶 𐖀 𐖄 𐖒 𐖗 𐖜 𐖝 𐖧 𐖨 𐖰 and more; ExtraBold 29: 𐕰 𐕵 𐕶 𐕿 𐖀 𐖁 𐖂 𐖄 𐖉 𐖊 𐖌 𐖍 and more

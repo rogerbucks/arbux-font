@@ -47,8 +47,8 @@ FORMS, NOTES = table("""
 10475 / G M.06 .06 L.32 .64 L.58 .06 / like Latin small v upside down
 10476 / G M.04 .64 C.14 .64 .20 .61 .21 .51 C.22 .43 .26 .37 .42 .36 C.24 .34 .14 .22 .12 .04 / a stroke that comes down to a point at the right and turns back to the left
 10477 / G M.04 .64 C.26 .68 .38 .60 .38 .47 C.38 .34 .28 .28 .14 .29 C.18 .14 .30 .06 .56 .06 / a small hook at the top whose lower end comes to a point and sweeps down to the right
-10478 / G W.75 M.04 .06 C.20 .06 .30 .14 .32 .28 C.14 .26 .08 .36 .08 .44 C.08 .56 .22 .64 .40 .64 C.60 .64 .72 .52 .72 .35 C.72 .17 .60 .06 .42 .06 / a big round stroke open at the foot, whose left side comes to a point inside and sweeps down to the left
-10479 / G W.75 M.04 .64 C.22 .65 .34 .58 .34 .48 C.34 .37 .24 .32 .07 .34 C.07 .17 .20 .06 .38 .06 C.60 .06 .72 .18 .72 .36 C.72 .53 .62 .64 .46 .64 / a big round stroke open at the top, whose left side comes to a point and turns over inside
+10478 / G W .75 M .04 .06 C .20 .06 .30 .14 .32 .28 C .14 .26 .08 .36 .08 .44 C .08 .56 .22 .64 .40 .64 C .60 .64 .72 .52 .72 .35 C .72 .17 .60 .06 .42 .06 e 0+1 / a big round stroke open at the foot, whose left side comes to a point inside and sweeps down to the left
+10479 / G W .75 M .04 .64 C .22 .65 .34 .58 .34 .48 C .34 .37 .24 .32 .07 .34 C .07 .17 .20 .06 .38 .06 C .60 .06 .72 .18 .72 .36 C .72 .53 .62 .64 .46 .64 e 0+1 / a big round stroke open at the top, whose left side comes to a point and turns over inside
 1047A / G W.75 M.24 .06 C.06 .04 .00 .20 .10 .28 C.17 .34 .26 .32 .34 .24 M.23 .32 C.20 .50 .32 .64 .52 .64 C.70 .64 .80 .52 .80 .35 C.80 .17 .70 .06 .50 .06 / a big C facing left with a small c hanging from its left side
 1047B / G W.75 M.24 .64 C.06 .66 .00 .50 .10 .42 C.17 .36 .26 .38 .34 .46 M.23 .38 C.20 .20 .32 .06 .52 .06 C.70 .06 .80 .18 .80 .35 C.80 .53 .70 .64 .50 .64 / a big C facing left with a small c on top of its left side
 1047C / G M.06 .06 C.08 .42 .22 .64 .46 .64 C.64 .64 .74 .52 .74 .36 C.74 .17 .62 .06 .38 .06 / a round stroke that rises from the left foot, goes over the top and curls back along the line

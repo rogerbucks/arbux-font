@@ -41,7 +41,7 @@ FORMS, NOTES = table(f"""
 2D50 / G M.38 .94 L.38 .06 M.02 .68 L.74 .68 M.02 .32 L.74 .32 / an upright crossed by two bars
 2D51 / G M.09 .94 L.09 .36 D.09 .08 1.2 / an upright with a dot under it, like an exclamation mark
 2D52 / G M.04 .94 L.72 .94 L.18 .53 C.09 .45 .06 .38 .06 .31 C.06 .15 .20 .06 .38 .06 C.58 .06 .71 .18 .71 .33 C.71 .42 .67 .50 .60 .55 / a bar at the top, a slanting line, and a round bowl at the foot, like an open 3 facing the other way
-2D53 / G W.75 O.27 .76 .20 .18 O.27 .24 .20 .18 / two small rings, one above the other
+2D53 / G W 0.4 O .27 .76 .20 .18 O .27 .24 .20 .18 / two small rings, one above the other
 2D54 / G {RING} / a big ring, like Latin O
 2D55 / G {RING} M.50 .46 L.94 .00 / a big ring with a slanting line through its lower right
 2D56 / G M.06 .94 L.06 .5 L.70 .5 L.70 .94 M.38 .5 L.38 .06 / a square cup on a stem
@@ -52,7 +52,7 @@ FORMS, NOTES = table(f"""
 2D5B / G W.75 M.64 .94 C.24 .94 .06 .76 .06 .5 C.06 .24 .24 .06 .64 .06 O.64 .77 .17 .17 O.64 .23 .17 .17 / like Latin C with a ring at each end
 2D5C / G M.42 .94 L.42 .06 M.02 .5 L.82 .5 / an upright crossed by one bar, like a plus sign
 2D5D / G M.06 .94 L.76 .06 M.06 .06 L.76 .94 / like Latin X
-2D5E / G W.7 M.74 .94 C.26 .94 .06 .76 .06 .5 C.06 .24 .26 .06 .74 .06 O.74 .77 .17 .17 O.74 .23 .17 .17 M.06 .5 L.51 .5 M.35 .68 L.35 .32 / like Latin C with a ring at each end and a small plus sign inside
+2D5E / G W .7 M .74 .94 C .26 .94 .06 .76 .06 .5 C .06 .24 .26 .06 .74 .06 O .74 .77 .17 .17 O .74 .23 .17 .17 M .06 .5 L .51 .5 e 0+1.5 M .35 .68 L .35 .32 b 0+1.5 e 0+1.5 / like Latin C with a ring at each end and a small plus sign inside
 2D5F / G M.66 .94 L.06 .94 L.06 .06 L.66 .06 M.06 .5 L.64 .5 M.37 .72 L.37 .28 / like Latin E with a short upright across its middle bar
 2D60 / G M.06 .06 L.48 .94 L.90 .06 Z / a triangle that stands on its base
 2D61 / G M.06 .94 L.06 .06 L.68 .06 L.68 .94 / like Latin U with square corners

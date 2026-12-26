@@ -6,8 +6,9 @@ tools/qa_describe.py checks a font against this file.
 HOW TO READ IT
 Miao (Pollard) letters are plain shapes as tall as capitals. Vowels are small signs that follow the letter. How high the vowel stands shows the tone.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
-"?" after a loop means it is optional: styles differ. A slash means either is right.
+"any" means styles differ too much to say. "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+Corrected by hand, because measuring gives a wrong answer there (reasons: CORRECTIONS in tools/script_miao.py): U+16F8F U+16F90 U+16F91 U+16F92
 
 CHARACTERS
 code | character | where | loops | height | below | parts | description
@@ -143,10 +144,10 @@ U+16F84 | 𖾄 | letter | none | normal | no | 1 | a small sign after the letter
 U+16F85 | 𖾅 | letter | bottom middle | normal | no | 1 | a small sign after the letter: like the small letter b with a flat foot
 U+16F86 | 𖾆 | letter | none | normal | no | 1 | a small sign after the letter: like the digit 4 with a round bowl
 U+16F87 | 𖾇 | letter | none | normal | no | 1 | a small sign after the letter: a wave: a small bowl that runs into a small arch
-U+16F8F | ◌𖾏 | right | 0 | small | no | 33 | sets the vowel beside the letter; shown alone, a square with a dot on the right
-U+16F90 | ◌𖾐 | right | 0 | small | no | 33 | sets the vowel high beside the letter; shown alone, a square with a dot at the top right
-U+16F91 | ◌𖾑 | right | 0 | small | no | 33 | sets the vowel above the letter; shown alone, a square with a dot above
-U+16F92 | ◌𖾒 | right | 0 | small | no | 33 | sets the vowel below the letter; shown alone, a square with a dot below
+U+16F8F | ◌𖾏 | right | 1 | small | no | 2 | sets the vowel beside the letter; shown alone, a square with a dot on the right
+U+16F90 | ◌𖾐 | right | 1 | small | no | 2 | sets the vowel high beside the letter; shown alone, a square with a dot at the top right
+U+16F91 | ◌𖾑 | right | 1 | small | no | 2 | sets the vowel above the letter; shown alone, a square with a dot above
+U+16F92 | ◌𖾒 | right | 1 | small | no | 2 | sets the vowel below the letter; shown alone, a square with a dot below
 U+16F93 | 𖾓 | letter | none | normal | no | 1 | a small tone letter on the line: like the letter T
 U+16F94 | 𖾔 | letter | none | normal | no | 1 | a small tone letter on the line: like the digit 3 with a flat top
 U+16F95 | 𖾕 | letter | none | normal | no | 1 | a small tone letter on the line: like the letter M

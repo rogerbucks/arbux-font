@@ -6,8 +6,9 @@ tools/qa_describe.py checks a font against this file.
 HOW TO READ IT
 Newa letters hang from a line that runs along the top of the whole word, and are as tall as capitals. About ten letters, the digits and the punctuation have no line. Vowel signs sit above, below, before or after the letter.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
-"?" after a loop means it is optional: styles differ. A slash means either is right.
+"any" means styles differ too much to say. "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+Corrected by hand, because measuring gives a wrong answer there (reasons: CORRECTIONS in tools/script_newa.py): U+11440
 
 CHARACTERS
 code | character | where | loops | height | below | parts | description
@@ -75,7 +76,7 @@ U+1143C | ◌𑐼 | below | 0 | small | yes | 1 | the vowel li: a double curve b
 U+1143D | ◌𑐽 | below | 0 | small | yes | 1 | the long vowel li: a double curve below with a second hook at its foot
 U+1143E | ◌𑐾 | above | 0 | small | no | 1 | the vowel e: a double wave above
 U+1143F | ◌𑐿 | above | 0 | small | no | 1 | the vowel ai: a double wave above whose right end curls up and back
-U+11440 | 𑑀 | letter | none | normal | no | 1 | the vowel o: a double wave above the letter and a stem after it
+U+11440 | 𑑀 | letter | none | tall | no | 1 | the vowel o: a double wave above the letter and a stem after it
 U+11441 | 𑑁 | letter | none | tall | no | 1 | the vowel au: a double wave above the letter whose end curls up, and a stem after the letter
 U+11442 | ◌𑑂 | below | 0 | small | yes | 1 | the sign that takes the vowel away: a slanting stroke below; before another letter it joins the two, and the second one stands small below the first
 U+11443 | ◌𑑃 | above | 0 | small | no | 2 | the nasal sign: a crescent above with a small hook on it

@@ -15,7 +15,7 @@ CAPITALS, CAP_NOTES = table("""
 118A7 / G M.06 .94 L.06 .06 M.06 .68 L.50 .68 L.50 .33 L.73 .33 / a stem with a bar to the right that goes down in a step
 118A8 / G M.06 .94 L.78 .94 L.42 .06 Z / a triangle that points down
 118A9 / G M.02 .94 L.66 .94 L.06 .06 L.68 .06 / like Latin Z
-118AA / G W.85 M.12 .80 L.12 .94 L.52 .94 L.24 .54 M.34 .63 C.56 .65 .68 .50 .68 .34 C.68 .16 .54 .06 .36 .06 C.16 .06 .06 .12 .06 .22 C.06 .32 .14 .38 .28 .38 L.40 .38 / like the digit 3 with a flat hooked top, its foot curling up inside
+118AA / G W .85 M .12 .80 L .12 .94 L .52 .94 L .24 .54 e 0+1 M .34 .63 C .56 .65 .68 .50 .68 .34 C .68 .16 .54 .06 .36 .06 C .16 .06 .06 .12 .06 .22 C .06 .32 .14 .38 .28 .38 L .40 .38 / like the digit 3 with a flat hooked top, its foot curling up inside
 118AB / G M.06 .06 L.06 .84 L.67 .94 L.67 .06 / two stems under a slanting roof
 118AC / G M.02 .06 L.61 .06 L.61 .94 L.08 .94 L.08 .49 L.80 .49 / a box open at the lower left, its middle bar sticking out at the right
 118AD / G O.28 .33 .22 .27 O.72 .33 .22 .27 M.50 .94 L.50 .33 / two rings side by side with a tall stem between them
@@ -65,11 +65,11 @@ SMALLS, SMALL_NOTES = table("""
 118D7 / G M.51 .94 L.08 .50 L.51 .06 L.96 .50 Z / a diamond
 118D8 / G M.02 .94 C.16 .94 .21 .88 .21 .74 L.22 .28 C.22 .12 .34 .06 .52 .06 C.70 .06 .80 .12 .80 .28 L.80 .74 C.80 .88 .86 .94 1.00 .94 / a deep cup whose sides both turn out at the top
 118D9 / G M.10 .94 C.06 .78 .06 .60 .06 .40 C.06 .16 .16 .06 .32 .06 C.50 .06 .58 .16 .58 .36 L.58 .66 C.58 .86 .68 .94 .84 .94 C1.02 .94 1.10 .84 1.10 .64 C1.10 .40 1.10 .20 1.04 .06 / a cup and an arch side by side, sharing the middle stem
-118DA / G M.16 .94 C.60 .94 .88 .84 .88 .50 C.88 .20 .74 .06 .48 .06 C.28 .06 .16 .14 .14 .29 M.04 .66 C.16 .72 .24 .72 .30 .72 C.46 .72 .54 .64 .54 .50 C.54 .36 .46 .29 .30 .29 C.20 .29 .12 .29 .04 .32 / a small C facing left inside a bigger one, tied at the lower left
+118DA / G W 0.6 M .16 .94 C .60 .94 .88 .84 .88 .50 C .88 .20 .74 .06 .48 .06 C .28 .06 .16 .14 .14 .29 M .04 .66 C .16 .72 .24 .72 .30 .72 C .46 .72 .54 .64 .54 .50 C .54 .36 .46 .29 .30 .29 C .20 .29 .12 .29 .04 .32 / a small C facing left inside a bigger one, tied at the lower left
 118DB / G M.62 .94 L.10 .94 L.08 .46 C.20 .56 .28 .56 .38 .56 C.58 .56 .70 .48 .70 .32 C.70 .14 .58 .06 .36 .06 C.22 .06 .12 .08 .04 .10 / like the digit 5
 118DC / G M.04 .94 C.30 .78 .62 .60 .62 .34 C.62 .16 .54 .06 .37 .06 C.20 .06 .12 .16 .12 .34 C.12 .60 .40 .78 .68 .94 / two strokes that cross near the top, with a loop below
 118DD / G M.02 .94 C.16 .90 .14 .58 .28 .58 L.70 .58 M.28 .58 C.16 .56 .08 .44 .08 .30 C.08 .14 .20 .06 .38 .06 C.60 .06 .70 .14 .70 .32 L.70 .94 / a cup with a bar across its middle; its left side runs up into a small flag
-118DE / G M.14 .94 C.40 .92 .48 .84 .46 .70 L.40 .30 M.90 .94 C.88 .62 .80 .48 .62 .48 C.46 .48 .40 .54 .30 .54 C.16 .54 .07 .44 .07 .32 C.07 .12 .20 .06 .86 .06 / a C at the lower left whose upper end waves to the right and turns up, crossed by a short stroke from the top
+118DE / G M .14 .94 C .40 .92 .48 .84 .46 .70 L .40 .30 e 0+1 M .90 .94 C .88 .62 .80 .48 .62 .48 C .46 .48 .40 .54 .30 .54 C .16 .54 .07 .44 .07 .32 C .07 .12 .20 .06 .86 .06 / a C at the lower left whose upper end waves to the right and turns up, crossed by a short stroke from the top
 118DF / G M.58 .94 L.36 .94 C.24 .94 .20 .88 .20 .78 L.20 .24 C.20 .12 .16 .06 .02 .06 M.20 .36 C.26 .50 .38 .58 .54 .58 C.72 .58 .80 .46 .80 .32 C.80 .18 .74 .10 .66 .06 / like Latin h that turns right at the top and left at the foot
 """)
 DIGITS, DIGIT_NOTES = table("""
@@ -84,15 +84,15 @@ DIGITS, DIGIT_NOTES = table("""
 118E8 / G M.06 .68 C.06 .84 .16 .94 .32 .94 C.50 .94 .62 .84 .62 .70 C.62 .52 .44 .34 .20 .06 / the digit 8: a hook at the top on a slanting stroke, like the digit 7 with a round top
 118E9 / G M.66 .94 L.66 .50 M.66 .60 C.62 .76 .50 .86 .32 .86 C.14 .86 .06 .72 .06 .54 C.06 .28 .34 .14 .66 .06 / the digit 9: like Latin C with a short upright at the end of its top
 118EA / G M.50 .94 L.50 .06 C.72 .16 .86 .34 .94 .54 M.50 .06 C.20 .14 .06 .32 .04 .58 C.26 .54 .44 .36 .50 .06 / the number 10: a stem with a leaf at its left and a curved stroke at its right, all from the foot
-118EB / G M.06 .94 L.10 .66 C.12 .52 .26 .42 .42 .42 C.58 .42 .72 .52 .74 .66 L.78 .94 M.06 .06 L.10 .36 C.12 .50 .26 .62 .42 .62 C.58 .62 .72 .50 .74 .36 L.78 .06 / the number 20: a cup and an arch that overlap in the middle
+118EB / G W .4 M.06 .94 L.10 .66 C.12 .52 .26 .42 .42 .42 C.58 .42 .72 .52 .74 .66 L.78 .94 M.06 .06 L.10 .36 C.12 .50 .26 .62 .42 .62 C.58 .62 .72 .50 .74 .36 L.78 .06 / the number 20: a cup and an arch that overlap in the middle
 118EC / G M.06 .94 C.08 .62 .20 .50 .41 .50 C.62 .50 .74 .62 .76 .94 M.06 .06 C.08 .38 .20 .50 .41 .50 C.62 .50 .74 .38 .76 .06 / the number 30: a cup and an arch that touch in the middle
 118ED / G M.92 .06 L.92 .30 C.92 .38 .88 .40 .78 .40 L.12 .40 C.04 .40 .04 .46 .08 .52 L.38 .88 C.44 .96 .54 .94 .54 .84 L.54 .06 / the number 40: like the digit 4 whose bar turns down at the right
 118EE / G W.8 M.48 .50 C.56 .72 .62 .94 .78 .94 C.88 .94 .92 .88 .92 .81 C.92 .74 .86 .68 .78 .68 C.60 .68 .48 .92 .24 .92 C.10 .92 .05 .84 .05 .76 C.05 .56 .90 .48 .90 .20 C.90 .10 .82 .06 .72 .06 C.50 .06 .40 .28 .18 .28 C.10 .28 .04 .23 .04 .17 C.04 .10 .09 .06 .16 .06 C.32 .06 .40 .28 .48 .50 / the number 50: a stroke with a loop at both ends, crossed by a long wave
-118EF / G W.7 O.17 .75 .13 .18 O1.07 .75 .13 .18 M.17 .57 L1.07 .57 M.30 .84 L.38 .06 L.62 .94 L.86 .06 L.94 .84 / the number 60: like Latin W crossed by a bar with a ring at both ends
+118EF / G W 0.4 O .17 .75 .13 .18 O 1.07 .75 .13 .18 M .17 .57 L 1.07 .57 M .30 .84 L .38 .06 L .62 .94 L .86 .06 L .94 .84 / the number 60: like Latin W crossed by a bar with a ring at both ends
 118F0 / G W.75 M.04 .86 C.10 .92 .16 .94 .22 .94 C.34 .94 .42 .84 .42 .70 C.42 .56 .34 .49 .24 .49 L.06 .49 L.06 .32 C.06 .14 .20 .06 .46 .06 C.76 .06 .92 .18 .92 .44 L.92 .72 C.92 .88 .86 .94 .77 .94 C.67 .94 .61 .88 .61 .72 L.61 .42 C.61 .20 .74 .08 .98 .07 / the number 70: like the digit 2 whose foot rises into a tall loop at the right
 118F1 / G M.08 .94 L.08 .50 M.08 .60 C.14 .74 .24 .82 .36 .82 C.48 .82 .56 .74 .56 .62 C.56 .40 .34 .18 .04 .06 / the number 80: a short upright and a round stroke that sweeps down to the left
 118F2 / G M.70 .06 C.30 .16 .06 .36 .06 .60 C.06 .74 .14 .82 .26 .82 C.42 .82 .54 .72 .56 .56 M.56 .48 L.56 .76 C.56 .88 .62 .94 .72 .94 C.84 .94 .88 .86 .87 .70 / the number 90: like Latin C with a small arch at the end of its top
-118FF / G W.5 M.50 .64 C.53 .74 .62 .80 .74 .80 C.86 .80 .94 .73 .94 .60 C.94 .42 .80 .20 .50 .06 C.20 .20 .06 .42 .06 .60 C.06 .73 .14 .80 .24 .80 C.31 .80 .36 .77 .38 .71 M.50 1.12 L.50 .34 M.50 .53 C.32 .58 .22 .40 .42 .22 / the sacred sign om: a heart-shaped leaf on a stalk that reaches into it, with a smaller curl inside
+118FF / G W 0.4 M .50 .64 C .53 .74 .62 .80 .74 .80 C .86 .80 .94 .73 .94 .60 C .94 .42 .80 .20 .50 .06 C .20 .20 .06 .42 .06 .60 C .06 .73 .14 .80 .24 .80 C .31 .80 .36 .77 .38 .71 e 0+1 M .50 1.12 L .50 .30 M .50 .58 C .33 .60 .26 .40 .50 .30 / the sacred sign om: a heart-shaped leaf on a stalk that reaches into it, with a smaller curl inside
 """)
 SMALL = {u: u + 32 for u in CAPITALS}
 OWN = {u: (SMALLS[u + 32], "the small letter: " + w) for u, w in zip(CAPITALS, SMALL_NOTES.strip().split("\n"))}
@@ -101,4 +101,7 @@ alphabet(globals(), {**CAPITALS, **DIGITS}, small=SMALL, own=OWN, words=CAP_NOTE
 QA = dict(
     code="Wara", ocr=None, letters=[chr(u) for u in (*CAPITALS, *SMALLS, *DIGITS)], words="𑢹𑣗𑣁𑣜𑣊 𑢯𑣂𑣉𑣂 𑢡𑣈𑣌𑣋 𑢢𑣍𑣎 𑢣𑣏𑣐 𑢤𑣑𑣒 𑢥𑣓𑣔 𑢦𑣕𑣖 𑢧𑣘𑣙 𑢨𑣚𑣛 𑢩𑣝𑣞 𑢪𑣟𑣀 𑢫𑣃𑣄 𑢬𑣅𑣆 𑢭𑣇𑣈", ref="𑢮",
     trusted=["npm/noto-sans-warang-citi", "noto/NotoSansWarangCiti-Regular.ttf"], pointed="𑢹𑣗𑣁𑣜𑣊 𑢯𑣂𑣉𑣂 𑢡𑣈𑣌𑣋 𑢢𑣍𑣎 𑢣𑣏𑣐 𑢤𑣑𑣒 𑢥𑣓𑣔 𑢦𑣕𑣖 𑢧𑣘𑣙 𑢨𑣚𑣛 𑢩𑣝𑣞 𑢪𑣟𑣀 𑢫𑣃𑣄 𑢬𑣅𑣆 𑢭𑣇𑣈 𑢰𑢱𑢲 𑢳𑢴𑢵 𑢶𑢷𑢸 𑢺𑢻𑢼 𑢽𑢾𑢿𑢠 𑣡𑣢𑣣 𑣤𑣥𑣦 𑣧𑣨𑣩𑣠 𑣪𑣫𑣬 𑣭𑣮𑣯 𑣰𑣱𑣲 𑣿")
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𑣅𑢨𑣈𑢩𑢪𑢳𑣓𑢶𑣚𑣝", "where two strokes meet": "𑣕𑣯"}      # looked at zoomed in (qa_zoom.py)
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𑣅𑢨𑣈𑢩𑢪𑢳𑣓𑢶𑣚𑣝", "where two strokes meet": "𑣕𑣯𑣿"}      # looked at zoomed in (qa_zoom.py)
+CORRECTIONS = {                                             # the description file: where measuring the published font gives a wrong answer
+    0x118FF: {"loops": "bottom/middle middle?"},      # the small leaf inside is closed, and its hole is too narrow to measure in the published font
+}
