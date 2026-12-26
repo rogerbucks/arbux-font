@@ -1,4 +1,4 @@
 # Miao: checks not passed yet. check | most misses allowed | reason
-reading | 78.7 | TODO why. at 12, 16, 40px 78.7, 56.2, 56.2 (published fonts [0.0, 0.0, 0.0]); most often 𖾗>𖾞 6  𖾙>𖾞 6  𖾜>𖾞 6  𖾝>𖾞 6  𖾔>𖾞 4  𖾓>𖾞 2  𖾔>𖾜 2  𖾖>𖾞 2
-shape | 4 | TODO why. 𖾔 𖾗 𖾙 𖾝 (published fonts: [0, 0])
-description | 32 | TODO why. Light 8: 𖾏 𖾐 𖾑 𖾒; Regular 8: 𖾏 𖾐 𖾑 𖾒; Regular tiny text 8: 𖾏 𖾐 𖾑 𖾒; ExtraBold 8: 𖾏 𖾐 𖾑 𖾒
+reading | 78.7 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. at 12, 16, 40px 78.7, 56.2, 56.2 (published fonts [0.0, 0.0, 0.0]); most often 𖾗>𖾞 6  𖾙>𖾞 6  𖾜>𖾞 6  𖾝>𖾞 6  𖾔>𖾞 4  𖾓>𖾞 2  𖾔>𖾜 2  𖾖>𖾞 2
+shape | 4 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. 𖾔 𖾗 𖾙 𖾝 (published fonts: [0, 0])
+description | 32 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. Light 8: 𖾏 𖾐 𖾑 𖾒; Regular 8: 𖾏 𖾐 𖾑 𖾒; Regular tiny text 8: 𖾏 𖾐 𖾑 𖾒; ExtraBold 8: 𖾏 𖾐 𖾑 𖾒

@@ -1,4 +1,4 @@
 # Newa: checks not passed yet. check | most misses allowed | reason
-shape | 2 | TODO why. 𑐧 𑐯 (published fonts: [0, 0])
-text | 24 | TODO why. letters closer than 45 units: 𑑏𑐆 𑑏𑐇 𑑏𑐏 𑑏𑐗 𑑏𑐀 𑑏𑐄
-description | 10 | TODO why. Light 2: 𑑀 𑑡; Regular 1: 𑑀; Regular tiny text 1: 𑑀; ExtraBold 6: 𑐀 𑐁 𑐍 𑐘 𑐙 𑑀
+shape | 2 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. 𑐧 𑐯 (published fonts: [0, 0])
+text | 24 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. letters closer than 45 units: 𑑏𑐆 𑑏𑐇 𑑏𑐏 𑑏𑐗 𑑏𑐀 𑑏𑐄
+description | 10 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. Light 2: 𑑀 𑑡; Regular 1: 𑑀; Regular tiny text 1: 𑑀; ExtraBold 6: 𑐀 𑐁 𑐍 𑐘 𑐙 𑑀

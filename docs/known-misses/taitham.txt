@@ -1,4 +1,4 @@
 # Tai Tham: checks not passed yet. check | most misses allowed | reason
-shape | 10 | TODO why. ᨲ ᩂ ᩍ ᪂ ᪉ ᪢ ᪣ ᪥ ᪦ ᪬ (published fonts: [0, 0])
-description | 1 | TODO why. ExtraBold 1: ᩧ
-zoom | 5 | TODO why. 
+shape | 10 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. ᨲ ᩂ ᩍ ᪂ ᪉ ᪢ ᪣ ᪥ ᪦ ᪬ (published fonts: [0, 0])
+description | 1 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. ExtraBold 1: ᩧ
+zoom | 5 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. 

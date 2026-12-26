@@ -1,2 +1,2 @@
 # Garay: checks not passed yet. check | most misses allowed | reason
-description | 15 | TODO why. Light 3: 𐵂 𐵕 𐵰; Regular 2: 𐵂 𐵕; Regular tiny text 3: 𐵂 𐵕 𐶀; ExtraBold 7: 𐵂 𐵔 𐵕 𐵠 𐵣 𐵥 𐶀
+description | 15 | Listed 2026-12-26, when these checks began; more in docs/overseas/living-scripts.md. Light 3: 𐵂 𐵕 𐵰; Regular 2: 𐵂 𐵕; Regular tiny text 3: 𐵂 𐵕 𐶀; ExtraBold 7: 𐵂 𐵔 𐵕 𐵠 𐵣 𐵥 𐶀

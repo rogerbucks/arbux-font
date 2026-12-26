@@ -254,7 +254,7 @@ _all = [c for c in map(chr, sorted(u for u, *_ in TABLE.values() if u)) if c != 
 QA = dict(
     code="Tibt", ocr="bod", again=True, letters=[*_c], words="tesseract:bod", ref="པ", joined=False, bases=[*_c],
     trusted=["npm/noto-serif-tibetan", "npm/jomolhari", "tibetan-machine/TibetanMachineUni.ttf"],
-    marks=[*"ིེོུ", "ྱ", "ྲ", "ླ", "ྭ", "ྱི", "ྲུ", "ཱི", "ཾ", "ྒ", "ྐྱ"], leading=2.6, room=(-1600, 1330), joins=("marks touch",), touch="[ྲྱྭ]|ར[ྐ-ྼ]",
+    marks=[*"ིེོུ", "ྱ", "ྲ", "ླ", "ྭ", "ྱི", "ྲུ", "ཱི", "ཾ", "ྒ", "ྐྱ"], leading=2.6, room=(-1600, 1330), may_meet=("marks touch",), touch="[ྲྱྭ]|ར[ྐ-ྼ]",
     # The start of the Universal Declaration of Human Rights in Tibetan, and syllables with stacks of every kind
     pointed="འགྲོ་བ་མིའི་རིགས་རྒྱུད་ཡོངས་ལ་སྐྱེས་ཙམ་ཉིད་ནས་ཆེ་མཐོངས་དང༌། ཐོབ་ཐངགི་རང་དབང་འདྲ་མཉམ་དུ་ཡོད་ལ། ཁོང་ཚོར་རང་བྱུང་གི་བློ་རྩལ་དང་བསམ་ཚུལ་བཟང་པོ་འདོན་པའི་འོས་བབས་ཀྱང་ཡོད། "
             "བོད་ཡིག བཀྲ་ཤིས་བདེ་ལེགས། རྫོང་ཁ འབྲུག་ཡུལ བསྒྲུབས རྒྱལ་པོ སྤྱན་རས་གཟིགས ཧཱུྃ༔ པདྨེ་ ཨོཾ་མ་ཎི་ གྲྭ་ཚང ལྷ་ས སྔགས རྗེ རྙིང་མ བརྒྱད ༡༢༣༤༥༦༧༨༩༠ ། ༎ ཀྵ གྷ དྷ བྷ ཌྷ ཛྷ ཧྲཱིཿ")
