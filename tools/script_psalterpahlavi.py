@@ -46,6 +46,7 @@ _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3),
 OWN = {                                                    # forms that are not the letter with a bar
     (0x10B8A, ".medi"): "G J .21 .06 .45 .06 M .52 1.59 C .48 .97 .54 .45 .48 .24 C .41 .06 .29 .06 .16 .06",
 }
+bare, LETTERS = globals()["bare"], globals()["LETTERS"]        # made by alphabet()
 
 
 def own_form(u, end, text):

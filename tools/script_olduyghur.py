@@ -50,6 +50,7 @@ OWN = {                                                    # forms that are not 
     (0x10F80, ".init"): "G J 2.33 .06 2.33 .06 M 2.75 1.45 C 2.33 .59 2.25 -.14 2.42 -.41 C 2.62 -.69 3.52 -.14 3.50 .13 C 3.48 .46 2.75 .43 2.35 -.01",
     (0x10F81, ".medi"): "G J .23 .06 .82 .06 M .17 .06 C .45 .06 .50 .50 .50 1.27 C .55 .43 .65 .06 .82 .06 C 1.07 .06 1.12 .50 1.12 1.38 M .53 .06 L .35 -.96 L 1.12 -.96",
 }
+bare, LETTERS = globals()["bare"], globals()["LETTERS"]        # made by alphabet()
 
 
 def own_form(u, end, text):

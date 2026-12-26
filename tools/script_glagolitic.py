@@ -104,6 +104,8 @@ MARKS_ = {
 }
 ABOUT = "Glagolitic letters are built from loops, cups and small boxes with rounded corners. Nearly every small letter has the shape of its capital, a little smaller. Small letters above others are signs for shortened words. The rounded and the square style of old books differ; this is the square one, made simple. The two letters U+2C2F and U+2C5F (caudate chrivi: a square cup with a tail below that turns to the right) are left out of this list, because no published outline font has them to measure. They were drawn from the bitmap font Unifont and need a comparison with the Unicode chart."
 alphabet(globals(), FORMS, words=NOTES, small=SMALL_, own=OWN, bold=0.8, ease=0.55, depth=0.35, marks=MARKS_, pairs=lambda a, b: False)
+MARKS, WORDS = globals()["MARKS"], globals()["WORDS"]        # made by alphabet()
+
 
 def _fine(st):                                              # the letters above others are drawn with a finer stroke, or their boxes would close
     for s in st:
