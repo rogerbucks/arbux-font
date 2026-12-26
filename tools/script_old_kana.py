@@ -36,8 +36,9 @@ _l = [chr(u) for u in HENTAIGANA]
 def rivals(c): return _l
 
 
-QA = dict(code="Kana", wanted=_l, ocr=None, letters=_l, ref="\U0001B004", joined=False, marks=[], rivals=rivals, room=(-260, 1010), trusted=["npm/noto-serif-hentaigana"],
+QA = dict(strokes=True, code="Kana", wanted=_l, ocr=None, letters=_l, ref="\U0001B004", joined=False, marks=[], rivals=rivals, room=(-260, 1010), trusted=["npm/noto-serif-hentaigana"],
           words=" ".join("".join(_l[i:i + 4]) for i in range(0, len(_l), 4)), pointed="".join(_l[::9]))
 ONE_WIDTH = True
+FOLD = True                                                # see varstroke.py
 SIZES = (16,)                                              # one design for every text size, so that the font stays small
 ACCEPTED = {"where two strokes meet or cross at a narrow angle": "𛀐𛀔𛀕𛀜𛀝𛀟𛀤𛀧𛀩𛀫𛀰𛀱𛀻𛀽𛁀𛁉𛁋𛁌𛁎𛁐𛁑𛁜𛁞𛁣𛁤𛁦𛁮𛁳𛁹𛁺𛁻𛁼𛁽𛁿𛂃𛂆𛂋𛂏𛂗𛂚𛂣𛂧𛂩𛂱𛂳𛂴𛂵𛂷𛂺𛂼𛂽𛂾𛃁𛃈𛃊𛃋𛃏𛃑𛃛𛃠𛃡𛃢𛃦𛃫𛃬𛃭𛃰𛃴𛃵𛃶𛃺𛃾𛄁𛄅𛄆𛄇𛄈𛄉𛄎𛄑𛄒𛄓𛄔𛄖𛄚"}      # looked at zoomed in (qa_zoom.py)

@@ -112,7 +112,7 @@ def _sample(s, step=22):
 
 def thinned(st, W, floor=0.42, spread=1.22, gap=GAP, full=None, even=False):
     """Crowded letters get thinner strokes: no stroke may fill the space to its neighbour. All strokes of a letter stay close to one another in width.
-    W: the widest stroke allowed. full: the stroke of the whole font, if that is wider. even: judge the letter by its middle, not by its tightest spot."""
+    W: the widest stroke allowed. full: the stroke of the whole font, if that is wider. even: judge the letter by the length of its lines, not by its tightest spot."""
     full = full or W
     lines = [(s, _sample(s)) for s in st if not isinstance(s, (Dot, Fill))]
     if not lines:
@@ -124,10 +124,11 @@ def thinned(st, W, floor=0.42, spread=1.22, gap=GAP, full=None, even=False):
     d = np.where(par & face & (d > 24), d, 1e4); near = d.min(1); best = []
     for i, (s, _) in enumerate(lines):
         v = np.sort(near[own == i]); best.append(min(W, float(v[int(len(v) * 0.2)]) * (1 - gap)))
-    if even:                                                # Chinese: one tight spot must not make the whole character light, or a line of text looks spotted
-        k = np.argsort(best); share = np.cumsum([len(lines[i][1]) for i in k]) / len(A); common = max(best[k[int(np.searchsorted(share, 0.3))]], 0.5 * W + 22); low = min(W * (0.94 - 0.0021 * max(0, W - 72)), common)
+    if even:                                                # Chinese: the more line a character holds, the thinner its strokes. All of them, so that no character looks spotted
+        long = sum(np.hypot(*np.diff(np.array(v)[:, :2], axis=0).T).sum() for _, v in lines) / EM
+        low = W * (0.94 - 0.0021 * max(0, W - 72) if W > 72 else 1) * max(0.7, 1 - 0.0147 * max(0, long - 3) ** 2)
         for (s, _), b in zip(lines, best):
-            s.wf = min(1.0, max(low * 0.82, min(b, low * 1.08)) / full)
+            s.wf = min(1.0, max(low * 0.84, min(b, low)) / full)
         spread = 1.0
     else:
         low = max(min(best), W * floor)
@@ -146,11 +147,11 @@ def inside(b, box):
     return x0 + b[0] * w, y0 + b[1] * h, x0 + b[2] * w, y0 + b[3] * h
 
 
-def frame(P):
+def frame(P, rim=1.2):
     """The part of the square that centre lines may use. Bold strokes grow inwards, so that neighbours never touch."""
-    e = 1.2 + max(0, P.W - 72) / 20; return e, e, 100 - e, 100 - e
+    e = rim + max(0, P.W - 72) / 20; return e, e, 100 - e, 100 - e
 
 
 def letter(P, parts, light=1.0, floor=0.6, even=False):
     """The strokes of a letter from [(text, box)]. light: the share of the stroke's width that small letters keep."""
-    return thinned([s for t, b in parts for s in strokes(t, place(inside(b, frame(P))), light, P.W)], P.W * light, floor=floor, full=P.W, even=even, gap=0.3 if even else GAP)
+    return thinned([s for t, b in parts for s in strokes(t, place(inside(b, frame(P, 0 if even else 1.2))), light, P.W)], P.W * light, floor=floor, full=P.W, even=even, gap=0.3 if even else GAP)

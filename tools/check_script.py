@@ -47,13 +47,15 @@ def misses(check, code, out):
         return n(r"(?:standing out: |\n  )Arbux (\d+)(?:,| of \d+,) each trusted")[0]
     if check == "text":
         return sum(int(x) for x in re.findall(r"': (\d+)", re.search(r"^4 real text.*", out, re.M)[0])) or 1
-    return sum(n(r"description: (\d+) differ")) if check == "description" else n(r"(\d+) with a fault")[0]
+    return sum(n(r"(?:description|stroke by stroke): (\d+) differ")) if check == "description" else n(r"(\d+) with a fault")[0]
 
 
 def facts(check, out):
     """What a check complained about, in one line for the list of known misses."""
     some = lambda cs: " ".join(list(dict.fromkeys(cs))[:12]) + (" and more" if len(set(cs)) > 12 else ""); say = []
     if check == "description":
+        if "stroke by stroke" in out:
+            r = re.search(r"differ\n  (.*)\n  published fonts against each other: (.*)", out); say.append(f"strokes missing or out of place: {some(re.findall(r'([^ 0-9])[0-9]+', r[1]))} (published fonts: {r[2]})")
         for w, name in (("200", "Light"), ("400", "Regular"), ("800", "ExtraBold")):
             for i, part in enumerate(re.findall(rf"^{w} .*?: (\d+) differ\n((?:  U[+].*\n)*)", out, re.M)):
                 say.append(f"{name}{' tiny text' if i else ''} {part[0]}: {some([chr(int(u, 16)) for u in re.findall(r'^  U[+]([0-9A-F]+)', part[1], re.M)])}")

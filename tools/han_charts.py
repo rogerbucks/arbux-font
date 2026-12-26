@@ -1,0 +1,76 @@
+"""Reads the Chinese charts of Unicode, so that tools/han_fit.py can measure where the parts of a rare character stand.
+
+    python3 tools/han_charts.py            # fetches the charts of all blocks from extension B on into build/charts/ and writes one .npz for each
+
+Hardly any published font has these characters. The charts show each one in up to eight national forms, in book type (Song, Ming). We only measure
+them: every stroke in the font comes from our own drawings in tools/han/parts*.txt. build/ is never committed.
+"""
+import os, re, subprocess, sys, urllib.request
+from multiprocessing import get_context
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from han_fit import middle
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = f"{ROOT}/build/charts"
+URL = "https://www.unicode.org/Public/18.0.0/charts/PDF/U{}.pdf"
+BLOCKS = {"20000": 0x2A6DF, "2A700": 0x2B73F, "2B740": 0x2B81F, "2B820": 0x2CEAF, "2CEB0": 0x2EBEF, "2EBF0": 0x2EE5F, "2F800": 0x2FA1F, "30000": 0x3134F, "31350": 0x323AF, "323B0": 0x3347F}
+SCALE, EM = 600 / 72, 175                                   # 600 dots an inch; a character is 21 points wide
+WIDE, HIGH = 200, 214                                       # the picture that is kept: a little more than the character
+MOST = 3                                                    # forms of one character that are kept
+LABEL = re.compile(r"[A-Z][A-Z0-9]{0,5}-[0-9A-Z.]+")
+
+
+def page(job):
+    """[(code, name of the source, picture)] of some pages."""
+    import pypdfium2 as pdfium
+    block, first, last = job; pdf = f"{OUT}/U{block}.pdf"; doc = pdfium.PdfDocument(pdf); out = []
+    text = subprocess.run(["pdftotext", "-f", str(first), "-l", str(last), "-bbox", pdf, "-"], capture_output=True, text=True).stdout.split("<page ")[1:]
+    for n, t in zip(range(first, last + 1), text):
+        words = [(float(a), float(b), float(c), float(d), w) for a, b, c, d, w in re.findall(r'xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)<', t)]
+        codes = [(x0, y0, int(w, 16)) for x0, y0, x1, y1, w in words if y0 > 60 and y1 - y0 > 9 and re.fullmatch("[23][0-9A-F]{4}", w) and int(block, 16) <= int(w, 16) <= BLOCKS[block]]
+        if not codes:
+            continue
+        left = sorted({round(x) for x, _, _ in codes}); im = doc[n - 1].render(scale=SCALE, grayscale=True).to_numpy().squeeze()
+        for x0, y0, x1, y1, w in sorted(words, key=lambda v: (round(v[1]), v[0])):
+            if not LABEL.fullmatch(w) or y1 - y0 > 7:
+                continue
+            mid = (x0 + x1) / 2; col = max((x for x in left if x < mid), default=None)
+            above = [(y, c) for x, y, c in codes if col is not None and abs(x - col) < 2 and y < y0]
+            if above:
+                a, b = round((mid - 12) * SCALE), round((y0 - 25.8) * SCALE); g = im[b:b + HIGH, a:a + WIDE]
+                if g.shape == (HIGH, WIDE):
+                    out.append((max(above)[1], w.split("-")[0], 255 - g))
+    return out
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    for b, end in BLOCKS.items():
+        pdf = f"{OUT}/U{b}.pdf"
+        if not os.path.exists(pdf):
+            urllib.request.urlretrieve(URL.format(b), pdf)
+        n = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", pdf], capture_output=True, text=True).stdout)[1])
+        with get_context("spawn").Pool() as pool:
+            got = [g for r in pool.map(page, [(b, i, min(i + 7, n)) for i in range(1, n + 1, 8)], chunksize=1) for g in r]
+        seen, keep = {}, []
+        for g in got:
+            seen[g[0]] = seen.get(g[0], 0) + 1
+            if seen[g[0]] <= MOST:
+                keep.append(g)
+        # every source sets its characters a little higher or lower: `mid` is the middle of its characters, so that they can be laid over each other
+        box = lambda g: (lambda y, x: ((x.min() + x.max()) / 2, (y.min() + y.max()) / 2))(*np.nonzero(g > 110)); by = {}
+        for _, s, g in keep:
+            if len(by.setdefault(s, [])) < 400 and (g > 110).any():
+                by[s].append(box(g))
+        mid = {s: np.median(v, axis=0) if len(v) > 7 else (WIDE / 2, HIGH / 2) for s, v in by.items()}
+        np.savez_compressed(f"{OUT}/{b}.npz", code=np.array([k[0] for k in keep]), source=np.array([k[1] for k in keep]), form=np.array([k[2] for k in keep], "u1"), mid=np.array([mid.get(k[1], (WIDE / 2, HIGH / 2)) for k in keep], "f4"))
+        with get_context("fork").Pool() as pool:           # what tools/han_fit.py needs of each picture: the middle of its strokes
+            M = pool.starmap(middle, [(k[2] > 110, mid.get(k[1], (WIDE / 2, HIGH / 2)), EM * 1.04) for k in keep], chunksize=50)
+        ok = [i for i, m in enumerate(M) if m]; at = lambda n: np.cumsum([0] + [len(M[i][n]) for i in ok])
+        np.savez(f"{OUT}/{b}_middle.npz", code=np.array([keep[i][0] for i in ok]), q=np.concatenate([M[i][0] for i in ok]).astype("f4"), e=np.concatenate([M[i][1] for i in ok]).astype("f4"), at=at(0), ends=at(1))
+        print(f"{b}: {len(seen)} characters, {len(keep)} forms", flush=True)
+
+
+if __name__ == "__main__":
+    main()
