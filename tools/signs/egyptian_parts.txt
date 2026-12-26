@@ -30,7 +30,7 @@
 :parts_horns_gaz = M 28 42 C 32 30 30 18 24 6 M 37 43 C 42 30 42 18 36 5
 :parts_horns_ibex = M 27 43 C 26 18 40 4 60 14 M 37 43 C 36 28 44 16 60 26
 :parts_mouth = M 0 0 C 22 -16 56 -16 78 0 C 56 16 22 16 0 0
-:parts_lion_h = M 72 68 C 72 62 64 69 58 66 C 52 63 53 55 56 52 L 62 48 C 64 41 69 39 73 39 C 73 29 87 29 87 41 D 68 54 .8
+:parts_lion_h = M 72 66 C 68 70 62 68 57 66 C 50 62 51 55 56 50 L 62 45 C 66 38 74 35 84 36 L 87 41 D 68 52 .8
 :parts_lion = <parts_lion_h> M 87 41 C 98 48 100 64 92 80 C 87 86 85 90 85 97 L 9 97 C 2 97 2 87 10 87 C 32 88 54 86 72 80 L 72 68
 :parts_sledge = M 41 67 L 97 67 M 29 85 L 97 85 M 41 67 L 41 85 M 55 67 L 55 85 M 69 67 L 69 85 M 83 67 L 83 85 M 94 67 L 94 85
 :parts_sledge_leg = M 29 85 L 14 80 L 5 97
@@ -59,7 +59,7 @@
 13B6A / <parts_ox_b> M 24 60 C 24 44 16 42 4 34 M 38 54 C 38 46 48 42 53 33 M 28 90 L 34 97 / the head of an ox with spread horns and a short beard
 13100 / M 22 54 C 28 46 36 42 46 41 C 62 40 76 32 93 18 C 82 44 80 70 88 97 C 78 84 66 74 54 78 C 46 82 48 97 34 97 C 18 97 20 74 22 54 Z M 23 52 C 12 50 6 42 8 30 M 42 42 C 34 34 32 26 36 15 D 35 64 / the head of a bull lowered to attack
 13B6B / M 26 48 C 36 40 54 40 64 48 C 70 62 63 70 60 80 C 64 97 26 97 30 80 C 27 70 20 62 26 48 M 30 80 C 38 74 52 74 60 80 D 37 62 .8 D 53 62 .8 M 26 48 C 18 44 14 38 13 30 M 64 48 C 72 44 76 38 77 30 M 25 62 C 14 70 5 66 3 58 C 10 52 18 54 24 57 M 65 62 C 76 70 85 66 87 58 C 80 52 72 54 66 57 / the head of an ox seen from the front
-13B6C / W .85 M 17 64 C 21 58 27 55 34 54 C 48 53 58 48 70 38 C 62 56 60 78 66 97 C 58 88 50 80 41 82 C 34 86 36 97 26 97 C 13 97 15 80 17 64 M 17 64 C 8 63 1 56 3 46 M 34 54 C 41 48 40 40 37 31 M 25 58 C 14 44 25 36 20 22 C 17 12 4 10 5 23 D 27 73 .9 / a bull's head lowered to attack with a cobra between its horns
+13B6C / W .85 M 32 56 C 38 50 50 50 56 56 L 82 62 L 76 78 L 64 97 L 54 82 C 46 84 40 86 34 92 C 26 98 16 96 17 86 L 27 70 C 28 64 29 60 32 56 M 32 56 C 18 58 8 52 3 40 M 50 52 C 58 38 54 32 50 26 M 32 56 C 40 46 24 34 20 22 C 18 12 12 10 5 14 M 56 56 L 64 46 L 58 62 D 40 64 .9 / a bull's head lowered to attack with a cobra between its horns
 13B6D / <parts_ox 7 -26> M 14 63 C -2 72 2 90 18 97 / an ox head with a line hanging down from its mouth
 13B6E / <parts_ox 0 -26> M 16 43 C 24 60 18 80 12 97 / an ox head with a rope around its nose
 13B6F / W .9 <parts_ox 0 -15 .85 .85> M 21 62 L 24 79 M 41 48 L 60 62 C 52 70 46 76 42 84 M 24 79 L 10 85 C 2 89 3 97 12 97 L 60 97 C 60 88 56 84 48 84 L 28 84 / the front part of an ox with its leg folded under it
@@ -104,12 +104,12 @@
 13B8D / W .9 <parts_ant_h 0 2 .82 .78> <parts_horns_ibex 0 0 .82 .82> M 10 64 L 11 73 M 25 58 L 31 76 M 38 47 L 52 56 C 46 66 46 74 42 84 M 31 76 L 10 86 C 2 90 4 97 12 97 L 56 97 C 56 88 52 84 46 84 L 34 84 / the front part of an ibex with its leg folded under it
 13B8E / <parts_ant_f> <parts_horns_gaz> / the head of a gazelle with short upright horns
 13101 / M 62 36 C 50 32 42 32 34 42 C 26 50 14 44 6 52 C 0 62 4 78 16 80 C 28 86 40 84 50 82 L 54 97 L 96 97 C 96 66 88 44 74 36 M 60 37 C 56 24 74 20 74 30 C 74 38 66 42 60 37 M 8 72 C 18 72 28 72 36 66 D 42 50 D 13 57 .6 / the big blunt head of a hippopotamus
-13B8F / M 5 80 C 4 68 16 66 26 66 C 38 54 72 52 92 74 L 90 97 C 74 88 50 88 32 90 C 16 94 6 92 5 80 Z O 58 75 9 6 D 33 75 / a simplified low head of a hippopotamus
+13B8F / M 4 82 C 2 70 14 68 26 67 C 38 54 62 52 78 62 L 97 72 L 88 80 L 92 97 C 74 88 50 90 32 92 C 14 97 6 92 4 82 Z M 5 81 L 22 82 O 62 74 9 5 D 34 75 / a simplified low head of a hippopotamus
 13107 / M 26 70 C 26 61 16 70 7 67 C -1 63 1 53 4 48 L 12 43 C 16 33 22 31 28 31 C 28 18 45 18 45 34 C 55 44 58 62 58 97 L 26 97 L 26 70 D 20 51 .8 D 43 58 .7 D 41 78 .7 / the head and neck of a spotted leopard
-13B90 / M 28 66 C 28 57 18 66 10 62 C 2 59 3 50 7 46 L 15 41 C 18 32 24 28 31 28 C 31 16 48 16 48 31 C 66 40 74 64 74 97 L 62 97 C 62 72 40 72 40 97 L 22 97 L 28 66 D 22 49 / the head of a lion or lioness with its forelegs
+13B90 / M 30 72 C 34 66 32 61 27 63 C 19 66 9 62 6 56 L 14 53 M 6 56 C 2 48 6 44 12 40 C 20 30 32 22 46 19 C 64 18 76 32 76 56 L 76 97 L 63 97 C 63 72 41 72 41 97 L 21 97 C 20 86 24 80 30 72 M 46 19 C 58 22 58 34 48 38 D 28 40 / the head of a lion or lioness with its forelegs
 13102 / <parts_lion> / the front part of a lion lying down with its paw stretched out
 13B91 / W .8 <parts_lion 0 20 .8 .8> O 67 37 6 6 M 58 30 L 58 11 C 50 11 50 3 58 3 C 64 3 66 6 67 12 L 67 31 M 76 30 L 76 11 C 84 11 84 3 76 3 C 70 3 68 6 67 12 M 49 43 L 85 43 M 49 43 C 44 38 52 34 47 28 M 85 43 C 90 38 82 34 87 28 / the front part of a lying lion wearing plumes, horns, cobras and sun discs
-13B92 / W .9 <parts_lion_h -48 -29> M 39 12 C 46 20 46 30 45 42 M 24 39 L 24 80 C 24 86 20 87 12 87 C 2 87 2 97 10 97 L 36 97 L 36 58 C 36 48 40 44 45 42 / the front part of a lion standing on a straight foreleg
+13B92 / W .9 M 5 36 L 12 34 M 5 36 C 1 30 3 24 8 20 C 14 11 22 6 30 4 C 44 4 47 18 47 30 L 48 48 L 39 48 L 38 36 C 34 40 38 50 36 60 L 38 97 L 13 97 C 9 97 9 89 15 88 L 26 88 C 27 74 23 60 24 44 C 25 34 34 26 38 36 M 5 36 C 12 42 20 38 24 34 L 24 48 M 30 4 C 38 8 38 16 32 20 D 19 21 .8 / the front part of a lion standing on a straight foreleg
 :parts_lion_t = M 41 80 C 36 74 34 68 29 63 C 22 62 18 68 16 74 C 18 82 24 83 27 82 M 27 82 C 34 80 34 74 29 63 D 23 73 .6 M 27 82 C 26 92 20 96 4 97
 13B93 / W .8 <parts_lion_t> <parts_lion_t 100 0 -1 1> M 41 80 C 46 84 54 84 59 80 M 4 97 L 96 97 / the front parts of two lying lions joined back to back
 13B94 / W .8 <parts_lion_t> <parts_lion_t 100 0 -1 1> O 50 69 12 12 M 4 97 L 96 97 / two lions joined back to back carrying the sun disc

@@ -13,7 +13,7 @@
 :egyptian_mammals_lietailshort = M 92 69 L 100 60
 :egyptian_mammals_bound = M 40 62 C 54 66 70 62 82 62 C 92 62 96 70 94 80 L 90 85 L 46 91 M 27 72 C 26 80 26 85 32 86 L 74 91 M 38 77 L 82 77
 :egyptian_mammals_bow = M 60 89 L 52 97 M 60 89 L 68 97
-:egyptian_mammals_sit = M 41 36 C 54 46 80 56 90 74 C 94 86 90 97 80 97 L 50 97 M 28 46 C 30 60 28 80 26 97 L 38 97 C 38 86 44 76 44 64 M 58 97 C 54 80 70 72 78 84
+:egyptian_mammals_sit = M 41 36 C 52 44 74 56 86 72 C 92 84 88 97 78 97 L 50 97 M 28 46 C 28 60 30 74 26 88 L 22 97 L 33 97 C 38 86 46 78 46 66 M 58 97 C 52 80 66 70 76 80
 :egyptian_mammals_sit_paw = M 26 97 L 15 97
 :egyptian_mammals_h_ox = M 0 0 C -5 2 -14 4 -21 2 C -26 0 -26 -6 -21 -10 L -10 -19 C -3 -24 6 -18 13 -10 D -10 -9 .8 M 4 -18 L 15 -23
 :egyptian_mammals_hornsox = M -9 -20 C -19 -21 -23 -28 -21 -38 M -4 -22 C 6 -23 10 -30 8 -38
@@ -34,12 +34,12 @@
 :egyptian_mammals_h_kid = M 0 0 C -3 -8 -8 -9 -13 -7 C -21 -4 -26 -7 -24 -13 C -20 -20 -12 -28 -4 -26 C 4 -24 7 -16 13 -10 D -10 -16 .8 M 2 -22 L 14 -27
 :egyptian_mammals_h_ram = M 0 0 C -3 -6 -8 -7 -13 -5 C -20 -2 -26 -5 -23 -11 C -20 -18 -12 -23 -4 -21 C 4 -19 7 -13 13 -10 D -11 -13 .7
 :egyptian_mammals_hornsram = M -30 -29 C -23 -22 -17 -35 -9 -29 C -1 -23 5 -35 13 -29 C 18 -25 20 -26 24 -29 M -5 -28 L -5 -21
-:egyptian_mammals_h_horse = M 0 0 C -2 -10 -5 -15 -9 -13 L -17 -6 C -22 -3 -27 -7 -24 -13 L -14 -28 C -8 -36 4 -34 8 -24 C 10 -18 10 -14 13 -10 D -11 -21 .7 M -9 -32 L -9 -40 M -5 -32 C 4 -28 1 -14 6 -6
-:egyptian_mammals_h_jackal = M 0 0 C 0 -9 -4 -10 -9 -9 L -22 -9 C -27 -10 -26 -16 -21 -17 L -12 -21 L -10 -38 L -3 -27 L 4 -38 C 7 -26 7 -17 13 -10 D -9 -16 .7
+:egyptian_mammals_h_horse = M 0 0 C -2 -12 -4 -17 -7 -18 C -11 -15 -13 -8 -17 -4 C -23 -2 -26 -8 -23 -12 L -14 -29 L -12 -37 L -7 -32 C 4 -32 10 -20 14 -10 M -5 -32 C 2 -24 2 -14 6 -7 D -13 -21 .7
+:egyptian_mammals_h_jackal = M 0 0 C 0 -8 -3 -10 -8 -9 L -20 -7 C -26 -8 -26 -13 -21 -16 L -11 -23 L -9 -40 L -2 -28 L 5 -39 C 8 -26 8 -17 13 -10 D -8 -17 .7
 :egyptian_mammals_h_dog = M 0 0 C 0 -8 -4 -9 -8 -8 L -18 -6 C -24 -7 -23 -14 -18 -16 L -11 -24 C -5 -30 0 -28 2 -34 C 8 -26 5 -16 13 -10 D -8 -16 .7
 :egyptian_mammals_h_cat = M 0 0 C -1 -5 -4 -7 -8 -6 C -16 -4 -22 -7 -21 -12 C -20 -16 -16 -18 -16 -23 L -14 -35 L -6 -28 L 1 -35 C 2 -24 7 -17 13 -10 D -10 -16 .7
-:egyptian_mammals_dbody = M 40 46 C 52 49 66 45 80 45 C 87 46 89 52 88 60 M 27 56 C 29 66 36 71 45 69 C 58 66 66 62 76 61 M 34 67 L 31 97 L 24 97 M 45 69 L 46 97 L 39 97 M 76 61 C 80 74 78 84 73 97 L 66 97 M 88 60 C 90 72 96 78 91 97 L 84 97
-:egyptian_mammals_dtail = M 85 47 C 97 54 98 76 103 94
+:egyptian_mammals_dbody = M 40 46 C 52 50 68 47 82 48 C 89 50 91 55 90 62 M 27 56 C 28 64 33 70 43 70 C 56 68 66 64 76 64 M 32 67 L 29 82 L 26 97 L 19 97 M 43 70 L 42 84 L 46 97 L 39 97 M 76 64 C 80 76 70 82 71 97 L 64 97 M 90 62 C 90 74 98 82 91 97 L 84 97
+:egyptian_mammals_dtail = M 87 50 C 98 56 104 72 112 86 L 106 90 C 98 82 95 72 90 64
 :egyptian_mammals_dtailcurl = M 88 49 C 98 46 102 34 94 30 C 88 28 85 36 90 38
 :egyptian_mammals_dlie = M 40 66 C 52 72 64 64 76 64 C 90 65 95 78 94 97 L 8 97 C 1 97 1 88 8 88 L 24 88 C 30 87 28 82 27 76 M 58 97 C 56 84 66 78 76 82
 :egyptian_mammals_dlietail = M 90 72 C 98 80 101 88 104 99
@@ -148,6 +148,8 @@
 :egyptian_mammals_gl = O 0 0 9 12 M -8 -5 C -14 -8 -14 -14 -8 -14 M 8 5 C 14 8 14 14 8 14
 :egyptian_mammals_bubs = M 0 -22 L 4 -30 L 12 -34 L 18 -20 C 26 -16 36 -20 38 -10 L 42 0 L 10 0 C 14 -8 12 -14 10 -18 L 0 -22 M 6 -31 L 3 -42 M 12 -34 L 15 -43
 :egyptian_mammals_calfs = M 0 -24 L 8 -30 L 14 -24 C 22 -20 32 -26 38 -20 C 42 -14 38 -10 32 -10 L 16 -10 C 10 -12 10 -16 8 -20 L 0 -24 M 15 -10 L 14 0 M 33 -10 L 34 0
+:egyptian_mammals_horse = M 40 45 C 50 58 70 48 84 50 C 95 52 95 62 90 68 C 80 74 68 70 56 72 C 40 74 28 68 27 56 M 90 52 C 104 50 102 66 104 80
+:egyptian_mammals_hhind = M 74 71 C 76 80 66 84 66 97 L 60 97 M 90 68 C 92 78 98 82 90 97 L 84 97
 130D8 / W 0.8 <egyptian_mammals_donkey 1.8 0> / a donkey standing with long ears
 13A36 / W 0.8 <egyptian_mammals_donkey 1.8 0> O 66.8 34 12 12 M 51.8 4 L 51.8 20 L 66.8 15 L 81.8 20 L 81.8 4 L 66.8 9 Z / a donkey standing with a round bag and a bundle of corn on its back
 13A37 / W 0.8 <egyptian_mammals_lie 1.8 0> <egyptian_mammals_lietail 1.8 0> <egyptian_mammals_h_donkey 28.8 76> <egyptian_mammals_earsb 28.8 76> / a donkey lying down with its ears laid back
@@ -245,7 +247,7 @@
 13A84 / W 0.75 <egyptian_mammals_jackal 34.9 4 0.68> <egyptian_mammals_urf 25.9 70> M 98.9 70 L 7.9 70 C 0.9 68 1.9 48 7.9 48 C 13.9 48 13.9 58 11.9 60 M 51.9 70 L 51.9 97 / a jackal on a standard with a cobra and a rounded bump in front
 130E8 / W 0.75 <egyptian_mammals_jackal 32.8 1.9 0.64> M 99.8 64 L 8.8 64 C 0.8 62 0.8 34 10.8 34 C 20.8 34 20.8 54 18.8 64 M 52.8 64 L 52.8 97 M 34.8 82 L 76.8 82 O 28.8 82 6 6 / a jackal on a standard with a cobra, a bump and a mace across the pole
 13A85 / W 0.6 <egyptian_mammals_jackalf 2.3 56.3 0.42> <egyptian_mammals_jackalf 22.3 56.3 0.42> <egyptian_mammals_jackal 42.3 56.3 0.42> M 82.3 74 L 98.3 86 M 94.3 72 C 96.3 90 102.3 95 114.3 95 L 136.3 95 C 148.3 95 152.3 86 154.3 74 M 114.3 95 L 116.3 74 C 122.3 66 130.3 72 131.3 95 O 122.3 62 7 7 M 106.3 95 L 106.3 68 / three jackals pulling a boat with a seated figure in it
-130E2 / W 0.8 M 41.2 60 C 53.2 66 65.2 58 77.2 58 C 89.2 59 95.2 68 93.2 80 L 9.2 80 C 2.2 80 2.2 71 9.2 71 L 25.2 71 C 31.2 71 29.2 76 28.2 70 M 59.2 80 C 57.2 70 67.2 66 77.2 70 M 91.2 68 L 105.2 97 <egyptian_mammals_h_jackal 28.2 70> / a jackal lying down with its tail hanging
+130E2 / W 0.8 M 41.2 60 C 53.2 66 65.2 60 77.2 60 C 89.2 61 95.2 68 93.2 82 L 12 82 L 5 76 L 28 74 M 28.2 70 L 28 74 M 59.2 82 C 57.2 72 67.2 67 77.2 71 M 91 64 C 101 72 107 84 111 96 L 105 97 C 101 90 98 84 93.2 82 <egyptian_mammals_h_jackal 28.2 70> / a jackal lying down with its tail hanging
 13A86 / W 0.8 <egyptian_mammals_sit 0.2 0> <egyptian_mammals_sit_paw 0.2 0> <egyptian_mammals_cattailup 0.2 0> <egyptian_mammals_h_jackal 28.2 46> / a dog sitting on its hind legs with its tail up
 13A87 / W 0.8 <egyptian_mammals_jlie 2 -6.2 0.95> B 3 86 97 97 / a jackal lying on a platform
 13A88 / W 0.8 <egyptian_mammals_jlie 2 -6.2 0.95> <egyptian_mammals_flail 56 56 0.95> B 3 86 97 97 / a jackal with a flail on its back, lying on a platform
@@ -281,9 +283,9 @@
 13AA2 / W 0.8 <egyptian_mammals_cat -2.9 0> / a cat standing with its tail hanging
 13AA3 / W 0.8 <egyptian_mammals_cat 8.1 -6.5 0.84> M 8.1 75 L 97.1 75 M 8.1 75 C 2.1 75 3.1 83 3.1 97 M 38.1 75 L 38.1 97 L 66.1 97 L 66.1 75 M 38.1 77 L 20.1 97 M 66.1 77 L 86.1 97 / a cat standing on a crook with a bundle tied to it
 13AA4 / W 0.75 <egyptian_mammals_sit 28 2.8 0.6> <egyptian_mammals_sit_paw 28 2.8 0.6> <egyptian_mammals_cattailup 28 2.8 0.6> <egyptian_mammals_h_cat 44.8 30.4 0.6> M 3 97 L 3 85 L 14 85 L 14 73 L 25 73 L 25 61 L 90 61 L 90 97 Z / a cat sitting at the top of a stairway
-13AA5 / W 0.8 <egyptian_mammals_body_raise 0.9 0> <egyptian_mammals_tail 0.9 0> <egyptian_mammals_h_horse 27.9 56> / a horse standing with one front leg raised
-13AA6 / W 0.8 <egyptian_mammals_body 0.9 0> <egyptian_mammals_tail 0.9 0> <egyptian_mammals_h_horse 27.9 56> / a horse standing
-130D7 / W 0.8 M 40.9 40 C 54.9 48 70.9 50 84.9 54 C 97.9 58 98.9 68 92.9 76 C 86.9 80 80.9 76 74.9 74 C 60.9 68 52.9 68 44.9 68 C 34.9 68 29.9 60 27.9 50 M 38.9 67 L 20.9 76 L 10.9 97 M 44.9 68 L 34.9 80 L 26.9 97 M 76.9 75 C 80.9 83 74.9 88 74.9 97 M 91.9 77 C 94.9 84 89.9 90 89.9 97 M 91.9 57 C 102.9 62 100.9 76 101.9 86 <egyptian_mammals_h_horse 27.9 50> / a horse about to rear up on its hind legs
+13AA5 / W .8 <egyptian_mammals_horse> <egyptian_mammals_hhind> <egyptian_mammals_h_horse 27 56> M 32 69 L 16 72 L 4 86 M 44 73 L 46 97 L 40 97 / a horse standing with one front leg raised
+13AA6 / W .8 <egyptian_mammals_horse> <egyptian_mammals_hhind> <egyptian_mammals_h_horse 27 56> M 32 69 L 22 82 L 14 97 L 8 97 M 46 73 L 44 84 L 46 97 L 40 97 / a horse standing
+130D7 / W .8 <egyptian_mammals_horse 0 -8> <egyptian_mammals_h_horse 27 48> M 32 61 L 16 74 L 8 97 M 44 64 L 28 78 L 24 97 M 74 63 L 78 78 L 62 97 M 90 60 L 96 76 L 84 97 / a horse about to rear up on its hind legs
 13AA7 / W 0.8 <egyptian_mammals_rear -4.7 -2.8 0.959> <egyptian_mammals_h_horse 28.9 41.4 0.959> / a horse rearing up with its front legs stretched forward
 13AA8 / W 0.8 <egyptian_mammals_rear -3.9 7 0.865> <egyptian_mammals_h_horse 26.4 46.8 0.865> M 21.2 13.9 C 25.5 3.6 35.9 0.1 42.8 5.3 C 35.9 7 29 10.5 25.5 18.3 / a rearing horse with a plume on its head
 13AA9 / W 0.7 <egyptian_mammals_body_raise 1.6 33 0.66> <egyptian_mammals_tail 1.6 33 0.66> <egyptian_mammals_h_horse 19.4 70 0.66> <egyptian_mammals_bt 35.6 4.8 0.6> M 54.6 22 L 41.6 28 M 54.6 26 L 41.6 36 <egyptian_mammals_lungs 39.6 57 0.72> / a baboon with a windpipe and heart sign riding on a horse

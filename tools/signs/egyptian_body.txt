@@ -71,7 +71,7 @@
 143F9 / M 38 81 C 26 82 14 80 3 72 L 3 98 C 14 91 26 90 38 91 M 38 72 C 60 84 84 84 106 72 L 106 98 C 84 90 60 90 38 98 Z / two bow-tie shapes lying in a row, each narrow in the middle
 143FA / <body_egg 24 50 1 -1 5> <body_egg 61 64 1 1 5> / two upright ovals joined along their long sides
 13076 / <body_head 28 97 1.7> M 21 76 L 12 88 / the head of a man from the side with a short beard
-1392D / W .75 <p_head_woman 17 73 1.08> M 17 73 L 17 96.8 L 28 96.8 / the head of a woman with long hair, from the side
+1392D / W .75 <p_head_woman 17 70 1.08> M 17 70 L 17 97 L 42 97 L 42 90 / the head of a woman with long hair, from the side
 1392E / M 8 58 C 12 45 24 38 37 38 C 50 38 58 46 61 58 M 8 58 L 62 58 C 67 70 67 86 62 97 L 30 97 L 30 84 M 8 58 L 3 71 L 8 74 C 6 82 5 97 16 95 C 25 93 25 84 38 78 L 40 58 O 68 50 6 6 M 62 58 C 69 62 74 70 77 79 D 20 68 .8 / the head of a foreign man with a tied headband and a bushy beard
 1392F / <body_head_open 28 97 1.8> / the head of a man from the side with the mouth open
 13930 / <body_head 66 64 1.85> M 47 48 C 22 54 6 68 3 97 / the head of a man with a line running down from the mouth

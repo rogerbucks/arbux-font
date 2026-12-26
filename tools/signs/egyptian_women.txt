@@ -6,7 +6,7 @@
 :w_throne_woman = <p_head_woman 46 28 0.89 0.89>  <p_body_throne_w>
 :w_throne_small = <p_head_woman_s 46 28 0.89 0.89>  <p_body_throne_w>
 :w_chair_woman = <p_head_woman 46 28 0.89 0.89>  <p_body_chair_w>
-:w_sit_woman = <p_head_woman 46 28 0.89 0.89>  <p_body_sit_w>
+:w_sit_woman = <p_head_woman_s 50 28 .8 .8 12> M 49 29 C 46 36 48 42 45 50 L 41 61 L 24 63 L 18 78 L 5 97 M 62 46 C 60 54 63 58 63 64 C 62 71 54 72 45 72 L 36 72 L 34 82 L 24 97
 :w_small = <p_head_woman_s 37 31> <p_body_cloak_w>
 :w_small_lap = <p_head_woman_s 30 28 0.89 0.89>  <p_body_lap_f>
 :w_small_stand = <p_head_woman_s 30 28 0.89 0.89>  <p_body_dress_w>
@@ -22,6 +22,7 @@
 :w_duck = M -16 -17 L -9 -21 C -2 -22 -4 -15 -7 -11 C -8 -1 8 -1 16 -13 C 8 -15 2 -14 -5 -13 M 1 -4 L 1 0
 :w_bread = M -5 0 C -5 -8 5 -8 5 0 L -5 0
 :w_armsflail = M 47 42 L 21 46 M 47 54 L 21 55 M 21 61 L 21 46 L 11 6 L -6 42 L 6 48 L 11 6
+:p_body_cloak_g = M 46 33 C 47 41 35 40 35 47 C 35 52 42 53 40 60 L 33 75 L 15 54 C 8 51 8 58 10 65 C 13 78 18 84 13 90 L 4 97 L 62 97 L 56 90 C 54 80 58 66 57 54
 13050 / W .75 <p_woman 0 0> / woman with long hair sitting wrapped in a cloak, knees up
 136D4 / W .75 <p_woman 0 0> <p_papyrus 11 50> / seated woman, knees up, holding a papyrus flower upright
 136D5 / W .75 <p_woman 3 0> M 14 50 L 5 12 C 4 2 20 2 19 12 L 14 50 / seated woman, knees up, holding a washing club upright
@@ -84,7 +85,7 @@
 1370B / W .75 <w_throne_woman 0 0>  <w_face_flower 16 57> / woman sitting on a block throne, a flower rising to her face
 1370C / W .75 <w_chair_woman 3 0> M 50 37 L 10 37 M 50 48 L 10 48 M 12 54 L 12 15.5 L 3 3 L 21 3 L 12 15.5 / woman sitting on a chair, both arms forward, holding a tall papyrus stem
 1370D / W .75 <w_sit_woman 0 0> M 47 37 C 34 37 27 44.2 26 56 <p_arm_hang 69 41.5> / woman sitting on nothing, her arms hanging at her sides
-1370E / W .75 <w_sit_woman 0 0> M 44 68 L 38 97 L 29 97 <p_arm_mouth 47 37>  <p_arm_hang 69 41.5> / girl sitting with legs apart, one hand to her mouth
+1370E / W .75 <w_sit_woman 0 0> M 46 38 L 27 47 L 40 26 M 63 47 C 70 54 73 62 71 72 L 69 78 / girl sitting with legs apart, one hand to her mouth
 1370F / W .75 <p_woman_stand 6 0> M 37 37 L 22 44.2 L 7 35.4 M 7 85.7 L 7 27.1 L 8 9.2 L 20 18.2 L 7 27.1 <p_arm_hang 59 41.5> / standing woman holding a long flower in front of her face
 13710 / W .75 <w_lean 6 0> M 37 48 C 30 62 18 62 6 60 M 41 60 C 34 74 22 74 10 71 <w_water 3 51> / standing woman bending forward, a ripple of water above her hands
 13711 / W .75 <w_lean 10 13.6 .86 .86> <p_cup 32 18 1 1 -12> M 38 56 C 30 66 18 62 6 62 M 42 66 C 36 83 22 82 8 81 <w_water 3 54> <w_water 3 74> / standing woman with a low flat crown bending forward, two ripples of water above her hands
@@ -98,7 +99,7 @@
 13719 / W .75 <p_woman_stand 6 0>  <p_arm_down 37 37> M 13 97 L 13 12.8 C 13 4.8 8 3.9 3 6.6 M 13 83.1 C 10 73 6 70.5 3 70.5 M 13 83.1 C 16 73 20 70.5 23 70.5 <p_arm_hang 59 41.5> / standing woman holding a tall sedge plant
 1371A / W .75 <p_woman_stand 8 0>  <p_arm_down 39 37> M 15 97 L 15 14.6 C 15 1 3 1 3 11.9 <p_arm_hang 61 41.5> / standing woman holding a tall crook
 1371B / W .75 <w_bow 14> M 40 50 L 17 82 M 50 52 L 26 82 M 3 97 L 3 80 C 9 74 13 88 20 88 C 27 88 31 74 38 80 L 38 97 Z / standing woman bent far forward, her hands in a mound of earth
-1371C / W .75 <w_small_stand 9 13.6 .86 .86> M 36 45.7 L 14 44 L 14 12 M 36 54.8 L 5 52.9 L 5 14 M 3 7 C 12 -1 18 12 28 7 C 38 2 44 12 58 7 / standing woman holding a wavy snake over her head with both arms
+1371C / W .75 <w_small_stand 9 13.6 .86 .86> M 36 45.7 L 20 38 L 13 12 M 37 53 L 32 34 L 27 12 M 3 7 C 12 -1 18 12 28 7 C 38 2 44 12 58 7 / standing woman holding a wavy snake over her head with both arms
 1371D / W .75 <w_small_stand 18 16.5 .83 .83> M 44 46.9 L 24 41.2 L 8 12 M 62 50.5 L 74 42.8 L 88 12 M 3 14 L 3 3 L 93 3 L 93 14 M 3 12 L 93 12 / standing woman holding up the sky with both arms
 1371E / W .75 <p_woman_stand 4 0>  <p_arm_down 35 37> M 3 97 L 17 23.5 <p_arm_hang 57 41.5> / standing woman holding a long stick
 1371F / W .75 <p_woman_stand 12 0>  <p_arm_down 43 37> M 3 97 L 26 23.5 <p_arm_hang 65 41.5 1 .5> M 76 62 L 28 62 L 22 88.2 L 34 88.2 L 28 62 / standing woman holding a long stick and a flail held level
@@ -110,7 +111,7 @@
 13725 / W .75 <w_lean 6 0> M 32 6 C 12 2 3 18 4 38 M 37 48 C 30 60 16 58 5 58 M 41 60 C 34 73 22 71 8 71 / standing woman bending forward, a long lock of hair falling before her
 13726 / W .75 <w_lean 8 8 .92 .92> M 32 13 C 24 1 12 6 8 14 M 32 13 C 40 0 54 4 58 12 M 36 53 C 26 54 26 74 5 74 M 38 64 C 28 60 14 58 7 86 / standing woman bending forward with two locks of hair and her arms twisted together
 13727 / W .75 <w_small_stand 15 13.6 .86 .86>  <p_cup 44 16> M 42 45.7 L 24 42.4 L 13 28.5 M 61 49.3 L 76 42.4 L 87 28.5 M 6 35.7 L 17 14 C 20 6 14 2 9 6 M 94 35.7 L 83 14 C 80 6 86 2 91 6 / standing woman with a low flat crown, a bent stick in each raised hand
-13728 / W .75 <p_woman_stand 2 0> M 33 37 L 5 37 C 2 56 16 70.5 31 70.5 <p_head_bald 12 37 -0.667 0.667> / standing woman carrying a child in a cloth, only its head showing
+13728 / W .75 <p_head_woman 32 28 0.89 0.89> M 33 27 C 34 32 31 34 28 36 L 4 34 C 2 52 8 72 24 78 C 32 80 40 80 46 78 C 50 68 49 56 50 46 M 27 79 L 23 97 L 12 97 M 43 79 L 43 97 L 32 97 <p_head_bald 13 34 -0.667 0.667> / standing woman carrying a child in a cloth, only its head showing
 13729 / W .75 <p_woman_stand 0 0> M 31 37 L 4 37 L 4 85.7 M 31 48 L 16 48 L 16 85.7 / standing woman arms forward, a line falling from each hand
 1372A / W .75 <w_small 26 29.1 .7 .7> <w_isis 54.7 31 .75 .75> <p_flail 33 64 1 .85> M 33 64 L 33 52 C 33 43 42 43 42 51 / seated goddess with horns, sun disc and two plumes, holding crook and flail
 1372B / W .75 <w_small 5 29.1 .7 .7> <w_isis 33.7 31 .75 .75> <p_papyrus 13 64 1 .85> / seated goddess with horns, sun disc and two plumes, holding a papyrus flower
@@ -139,7 +140,7 @@
 1373D / W .75 <p_woman_lap 26 0>  <w_child 16 35.4 1.1 1.1> M 57 37.9 C 48 54 24 56 3 56 M 58 53 C 48 67 28 67 12 67 / woman sitting with both knees down, holding a child up on her arms
 1373E / W .75 <p_woman_lap 14 0>  <w_child 29 51 1.05 1.05> M 45 37 C 38 42.4 41 54 31 62 M 17 56 L 3 62 <w_fold 67 41.5 -1 1.2> / woman sitting with both knees down, arms spread, nursing a child on her lap
 1373F / W .75 <p_head_red 28.6 40.4 0.73 0.73 14>  <p_body_lap 4 17.5 0.82 0.82>  <w_child 15 61.1 .9 .9> M 29 48.8 C 24 53.3 26 61.1 18 69.1 <p_arm_hang 43 47.9 .9 .8> / woman sitting with both knees down, in the red crown, nursing a child on her lap
-13740 / W .75 <p_head_white 28.9 39.7 0.739 0.739 14>  <p_body_lap 4 16.5 0.83 0.83>  <w_child 15 61 .9 .9> M 29 48.7 C 24 53.2 26 61 18 69 <p_arm_hang 43 47.8 .9 .8> / woman sitting with both knees down, in the white crown, nursing a child on her lap
+13740 / W .75 <p_head_white 34 34 0.739 0.739 14>  <p_body_lap 9 10.8 0.89 0.89> <w_child 12 58 .9 .9> M 36 40 C 24 44 26 56 16 62 M 50 40 L 70 54 L 48 66 / woman sitting with both knees down, in the white crown, nursing a child on her lap
 13056 / W .75 <w_throne_woman 0 0>  <w_child 21 35.4 1.1 1.1> M 47 37 L 23 40.6 M 47 47 L 23 50 / woman sitting on a block throne, holding a child on her lap
 13741 / W .75 <w_throne_small 3 13.6 .86 .86>  <p_cup 46 16>  <p_uraeus 37 22.3 .8 .8>  <w_child 20 45.7 .95 .95> M 43 45.7 L 22 49.3 M 43 54.8 L 22 57.8 / queen on a throne with a low flat crown and cobra, a child on her lap
 13742 / W .75 <w_sit_woman 0 0>  <w_child 21 35.4 1.1 1.1> M 47 37 L 23 40.6 M 47 47 L 23 50 / woman sitting on nothing, holding a child on her lap
