@@ -49,6 +49,7 @@ WHERE = {
 ELSEWHERE = "Not sorted yet"
 CLOSER = {"burmese": "South-east Asia", "khmer": "South-east Asia", "tibetan": "East Asia"}      # their modules only say "Asia"
 SEAT = {"signwriting": "\U0001D9FF", "duployan": "\U0001BC03"}      # the sign that carries the marks: a head for the parts of a face, a level line for the mark that crosses it
+HEADING = {"duployan": "\U0001BC08\U0001BC3B\U0001BC29\U0001BC1A \U0001BC02\U0001BC11\U0001BC0B\U0001BC08"}      # test letters that show more than the first four would: here, how they join
 DOWN = {"mongolian", "phagspa"}      # written from top to bottom, in lines from left to right
 PLACE = {s: (r, *v) for r, d in WHERE.items() for s, v in d.items()}
 
@@ -213,7 +214,7 @@ def one(job):
     if word and not pic:
         print(f"Note: the font can't show the word for {s}")
     if not pic:
-        word = "".join(qa.config(s)["letters"][:4]); pic = picture(path, word, rtl, s in DOWN)
+        word = HEADING.get(s) or "".join(qa.config(s)["letters"][:4]); pic = picture(path, word, rtl, s in DOWN)
     told = {k: d.pop(k) for k in ("checks", "reading", "weak", "notes")}; d["word"] = word; d.update({"down": True} if s in DOWN else {}); d["font"] = woff2(path); json.dump(d, open(f"{OUT}/scripts/{s}.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
     test = links.get(s) or (f"{links['small']}#{s}" if s in links.get("on small", ()) else "")
     return code, dict(key=s, name=name, region=region, about=about(s), count=int(re.match(r"[\d,]+", r["count"])[0].replace(",", "")), box=pic[0], path=pic[1], look=[c[0] for c in told["checks"] if c[1] == "look"], test=test), told
