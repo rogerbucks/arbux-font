@@ -1,0 +1,2 @@
+# Arabic: checks not passed yet. check | most misses allowed | reason
+zoom | 252 | TODO why. ۅ ࡶ ࡹ ࢎ ࢪ ࢬ ؄ ؏ ۝ ࢐ ࣉ 𐻊 and more

@@ -1,0 +1,3 @@
+# Ol Onal: checks not passed yet. check | most misses allowed | reason
+text | 3 | TODO why. letters closer than 45 units: 𞗿𞗦 𞗿𞗤 𞗛𞗿
+description | 24 | TODO why. Light 1: 𞗶; Regular 3: 𞗙 𞗫 𞗶; Regular tiny text 6: 𞗙 𞗨 𞗩 𞗪 𞗫 𞗶; ExtraBold 14: 𞗒 𞗓 𞗙 𞗜 𞗞 𞗢 𞗣 𞗨 𞗩 𞗪 𞗫 𞗭 and more

@@ -69,7 +69,7 @@ def get(name, letters):
 def needs(script):
     """(system packages, {font name: letters}, Noto files under /usr/share/fonts/truetype) for one script."""
     cfg = qa.config(script); apt, npm, noto = set(), {}, []
-    for p in cfg["trusted"]:
+    for p in cfg.get("wanted", cfg["trusted"]):
         if p.startswith(qa.NPM):
             n = os.path.basename(p)[:-4]; npm[n] = [c for c in cfg.get("letters", ()) if len(c) == 1]
             if n in PACKAGED:
@@ -110,7 +110,7 @@ def main(scripts):
                 r.result()
             except Exception as e:                          # the check that needs it says so
                 print(f"could not fetch {n}: {type(e).__name__} {str(e)[:120]}", file=sys.stderr)
-    gone = sorted({os.path.basename(p) for s in scripts for p in qa.config(s)["trusted"] if not os.path.exists(p)})
+    gone = sorted({os.path.basename(p) for s in scripts for p in (lambda c: c.get("wanted", c["trusted"]))(qa.config(s)) if not os.path.exists(p)})
     print("fetched: " + ("everything" if not gone else "all but " + ", ".join(gone)))
     return bool(gone)
 

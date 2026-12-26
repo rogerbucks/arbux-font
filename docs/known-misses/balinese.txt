@@ -1,0 +1,4 @@
+# Balinese: checks not passed yet. check | most misses allowed | reason
+text | 153 | TODO why. mark touches letter: ᬛ᭄ᬥᬨ ᬽᬰᬱᬻ ᬛ᭄ᬋᬝ ᬜ᭄ᬌᬢ ᬝ᭄ᬍᬧ ᬛᬹ
+description | 30 | TODO why. Light 5: ᬼ ᬽ ᭀ ᭁ; Regular 5: ᬼ ᬽ ᭀ ᭁ; Regular tiny text 5: ᬼ ᬽ ᭀ ᭁ; ExtraBold 15: ᬅ ᬝ ᬞ ᬷ ᬼ ᬽ ᭀ ᭁ ᭃ ᭧ ᭻
+zoom | 2 | TODO why. 

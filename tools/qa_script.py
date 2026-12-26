@@ -178,7 +178,10 @@ def config(script):
         return SCRIPTS[script]
     import importlib
     c = dict(importlib.import_module(f"script_{script}").QA)
-    c["trusted"] = [NPM + f[4:] + ".ttf" if f.startswith("npm/") else FREE + f for f in c["trusted"]]
+    every = [NPM + f[4:] + ".ttf" if f.startswith("npm/") else FREE + f for f in c["trusted"]]; here = [f for f in every if os.path.exists(f)]
+    c["wanted"] = every; c["trusted"] = here or every         # compare with the fonts that could be fetched; with none, the check stops
+    if here and here != every:
+        print("not compared with, because the font is not here:", ", ".join(os.path.basename(f) for f in every if f not in here), file=sys.stderr)
     return c
 
 

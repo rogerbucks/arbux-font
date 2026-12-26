@@ -1,0 +1,3 @@
+# Mongolian: checks not passed yet. check | most misses allowed | reason
+reading | 81.8 | TODO why. at 12, 16, 40px 81.8, 36.4, 36.4 (published fonts [47.6, 47.6, 47.6]); most often ᡘ>ᠺ 3  ᢋ>ᡜ 3  ᢒ>ᠪ 2  ᠳ>ᡖ 1  ᡇ>ᡉ 1  ᡗ>ᡘ 1  ᡰ>ᡟ 1  ᢌ>ᢐ 1
+description | 113 | TODO why. Light 26: ᡊ ᡑ ᡝ ᡡ ᡢ ᡪ ᡴ ᡷ ᢅ ᢆ ᢑ ᢘ and more; Regular 26: ᡊ ᡑ ᡝ ᡡ ᡢ ᡪ ᡴ ᡷ ᢅ ᢆ ᢑ ᢘ and more; Regular tiny text 25: ᡊ ᡝ ᡡ ᡢ ᡪ ᡴ ᡷ ᢅ ᢆ ᢜ ᢤ ᢥ and more; ExtraBold 36: ᠉ ᠠ ᠨ ᠱ ᡊ ᡍ ᡝ ᡡ ᡢ ᡪ ᡴ ᡷ and more

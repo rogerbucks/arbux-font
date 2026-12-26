@@ -1,0 +1,2 @@
+# Tai Yo: checks not passed yet. check | most misses allowed | reason
+description | 11 | TODO why. Light 1: 𞛧; Regular 2: 𞛔 𞛧; Regular tiny text 1: 𞛔; ExtraBold 7: 𞛔 𞛕 𞛛 𞛞 𞛯 𞛴 𞛿

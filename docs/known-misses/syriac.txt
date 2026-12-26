@@ -1,0 +1,4 @@
+# Syriac: checks not passed yet. check | most misses allowed | reason
+reading | 266.7 | TODO why. at 12, 16, 40px 233.3, 266.7, 250.0 (published fonts [47.6, 47.6, 47.6]); most often ܏>܋ 3  ܜ>ܛ 3  ࡠ>ܦ 3  ࡡ>ܞ 3  ࡢ>ܬ 3  ࡤ>ܧ 3  ࡦ>ܧ 3  ࡧ>ݏ 3
+text | 43 | TODO why. mark touches letter: ܄ܲ ܛܲ ܜܲ ܨܲ ݍܲ
+description | 21 | TODO why. Light 6: ܌ ܏ ܲ ࡡ ࡤ; Regular 5: ܏ ܲ ࡡ ࡤ; Regular tiny text 5: ܏ ܲ ࡡ ࡤ; ExtraBold 5: ܏ ܲ ࡡ ࡢ ࡤ

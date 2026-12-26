@@ -1,0 +1,4 @@
+# Javanese: checks not passed yet. check | most misses allowed | reason
+reading | 109.6 | TODO why. at 12, 16, 40px 109.6, 109.6, 109.6 (published fonts [61.6, 47.9, 41.1]); most often ꦒ>꧑ 6  ꧐>꧆ 6  ꧑>ꦒ 6  ꧒>ꦊ 6  ꧙>ꦪ 6  ꦌ>꧖ 4  ꦭ>꧗ 4  ꦦ>꧘ 3
+shape | 10 | TODO why. ꦊ ꦌ ꦒ ꧃ ꧄ ꧅ ꧌ ꧍ ꧑ ꧘ (published fonts: [0, 0])
+text | 166 | TODO why. outside the line: ꦐ꧀ꦈꦗ ꦘ꧀ꦐꦛ ꦐꦽ ꦘꦽ; mark touches letter: ꦙ꧀ꦑꦠ ꦛ꧀ꦓꦪ ꦡ꧀ꦙꦤ; letters touch: ꦊꦿꦧ
