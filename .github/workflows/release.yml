@@ -1,14 +1,18 @@
 # Builds the downloads for a GitHub release: TTF, OTF, WOFF2 and the editable UFO sources (tools/build_release.py).
-# Pushing a tag such as v0.100 publishes the release. Any other run is a dry run: it builds and checks the same
-# files and keeps them for 7 days on the run's page, but publishes nothing. How to release: docs/releases.md
+# Run from the Actions tab on main with "draft" ticked, it leaves a draft release with every file attached, and a person publishes it.
+# The files must be there first, because a published release is locked and takes no more. Any other run is a dry run: it builds and
+# checks the same files and keeps them for 7 days on the run's page. How to release: docs/releases.md
 name: Release
 
 on:
-  push:
-    tags: ["v*"]
   pull_request:
     paths: [.github/workflows/release.yml, tools/build_release.py, tools/build_static.py, tools/build_colour.py, tools/export_ufo.py]
   workflow_dispatch:
+    inputs:
+      draft:
+        description: "Make a draft release (from main only)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -39,7 +43,7 @@ jobs:
             .github/constraints.txt
       - name: Install the font tools
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1
+          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 fonts-dejavu-core fonts-liberation
           pip install -q -r requirements.txt
       - name: Build Sans, Sans Italic, Mono and Mono Italic side by side
         run: |
@@ -61,11 +65,10 @@ jobs:
           python tools/qa_separation.py
           python tools/qa_optimise.py
           python tools/qa_colour.py
+          python tools/qa_integrity.py
       - name: Check every font and pack the downloads
-        env:
-          TAG: ${{ github.event_name == 'push' && github.ref_name || '' }}
         run: |
-          python tools/build_release.py ${TAG:+--tag "$TAG"}
+          python tools/build_release.py
           cat build/release/notes.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -74,9 +77,9 @@ jobs:
           retention-days: 7
 
   publish:
-    name: Publish the release
+    name: Make the draft release
     needs: build
-    if: github.event_name == 'push'
+    if: github.event_name == 'workflow_dispatch' && inputs.draft && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -86,15 +89,13 @@ jobs:
         with:
           name: release
           path: release
-      - name: Create the GitHub release, or fill in one made on the Releases page
+      - name: Create the draft, or replace an earlier draft of the same version
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release upload "$TAG" release/*.zip --clobber
-            gh release edit "$TAG" --title "Arbux ${TAG#v}" --notes-file release/notes.md
-          else
-            gh release create "$TAG" release/*.zip --verify-tag --title "Arbux ${TAG#v}" --notes-file release/notes.md
-          fi
+          zip=$(basename release/Arbux-*-sources.zip); version=${zip#Arbux-}; TAG="v${version%-sources.zip}"
+          state=$(gh release view "$TAG" --json isDraft --jq .isDraft 2> /dev/null || echo none)
+          if [ "$state" = false ]; then echo "$TAG is already published: raise VERSION in tools/build_var.py" >&2; exit 1; fi
+          if [ "$state" = true ]; then gh release delete "$TAG" --yes; fi
+          gh release create "$TAG" release/*.zip --draft --target "$GITHUB_SHA" --title "Arbux ${TAG#v}" --notes-file release/notes.md

@@ -6,6 +6,9 @@ character map and reaches them through the GSUB code from gsub_fea().
   ss01  Dyslexia-friendly letters: b d p q are no longer mirror images (d ends in a tail like l,
         q ends in a flick), so they can't be told apart only by direction.
   ss02  Children's / infant forms: single-storey a (the shape taught in handwriting).
+  ss03  Show hidden characters: invisible spaces, joiners, direction marks, tags and variation selectors, which can
+        carry text that people can't see but an AI reads, show as a small frame with a dot. Never on by default: some
+        scripts and emoji need these characters to stay out of sight.
   dlig  fi fl, opt-in (the f's hook runs into the i or l). Not on by default: in fi the i loses its dot,
         and Arbux keeps every letter recognisable on its own.
   tnum  Tabular figures (one width) for columns of numbers; pnum restores proportional figures.
@@ -20,7 +23,7 @@ import extras
 import more_letters
 from accents import name_of
 from glyphs import G
-from skeleton import Dot
+from skeleton import Dot, S
 
 FIG = extras.FIG
 KERN_LIKE = {}          # alternate glyph -> glyph whose kerning class it joins
@@ -127,6 +130,23 @@ _tnum()
 _case()
 
 
+# ---------------------------------------------------------------- hidden characters, and the mark ss03 shows for them
+# Characters the fonts hold only so that ss03 can show them. Left out on purpose: the Hangul fillers, which Korean fonts need.
+SELECTORS_AND_TAGS = [0x61C, *range(0xFE00, 0xFE10), 0xFEFF, 0xE0001, *range(0xE0020, 0xE0080), *range(0xE0100, 0xE01F0)]
+HIDDEN_MARK = "hidden"
+
+
+def _hidden_mark(P):
+    w, r = P.nw * 0.90, P.cap * 0.095
+    return [S(w * 0.6, 0).L(0, 0).L(0, P.cap).L(w, P.cap).L(w, 0).L(w * 0.4, 0), Dot(w / 2, P.cap / 2, r)], "S", "S"
+
+
+G[HIDDEN_MARK] = (None, _hidden_mark)
+extras.WSCALE[HIDDEN_MARK] = 0.62
+G["uni00AD"] = (0xAD, G["hyphen"][1])          # its own glyph, so that ss03 can tell it from a real hyphen
+accents.COMPOSITE["uni00AD"] = "hyphen"; accents.BELOW_ONLY.add("uni00AD")
+
+
 def gsub_fea(glyph_names, mono=False):
     """GSUB feature code for a font that holds glyph_names (alternates missing from a font are skipped)."""
     have = set(glyph_names)
@@ -145,6 +165,7 @@ def gsub_fea(glyph_names, mono=False):
 
     single("ss01", SETS["ss01"].items(), "Dyslexia-friendly b d p q")
     single("ss02", SETS["ss02"].items(), "Single-storey a")
+    single("ss03", [(n, HIDDEN_MARK) for n in ("uni00AD", *sorted(ZERO_WIDTH))], "Show hidden characters")
     if not mono and {"uniFB01", "uniFB02", "f", "i", "l"} <= have:
         # opt-in only (dlig): in fi the hook replaces the i's dot, and single letters must stay recognisable
         L += ["feature dlig {", "  sub f i by uniFB01;", "  sub f l by uniFB02;", "} dlig;"]
@@ -194,5 +215,6 @@ SPACES = {
 }
 ZERO_WIDTH = {name_of(u) for u in (0x200B, 0x2060, *range(0x1D173, 0x1D17B))}
 # code points that share an existing glyph (set in build_var.finalize)
-SHARED = {0xA0: "space", 0x202F: "space", 0xAD: "hyphen", 0x2010: "hyphen", 0x2011: "hyphen", 0x2012: "endash"}
+SHARED = {0xA0: "space", 0x202F: "space", 0x2010: "hyphen", 0x2011: "hyphen", 0x2012: "endash"}
 SHARED.update(more_letters.SHARE)
+SHARED.update({u: name_of(0x200B) for u in SELECTORS_AND_TAGS})

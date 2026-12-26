@@ -8,7 +8,7 @@ Most Sharada letters have a bar along the top, but the bars of neighbours do not
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
 "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
-The signs U+11B60 to U+11B67 are in none of the trusted fonts: their numbers here are measured on the Arbux drawing itself, so the check proves nothing about their shape. U+11B60 and U+11B67 were drawn without any picture.
+The signs U+11B60 to U+11B67 are in none of the trusted fonts: they were drawn from their pictures in the Unicode chart, and their numbers here are measured on the Arbux drawing itself, so the check proves nothing about their shape.
 
 CHARACTERS
 code | character | where | loops | height | below | parts | description
@@ -108,11 +108,11 @@ U+111DC | 𑇜 | letter | none | normal | no | 1 | a bar at the height of the to
 U+111DD | 𑇝 | letter | none | normal | no | 1 | a wavy stroke that ends in a long foot to the lower right
 U+111DE | 𑇞 | letter | none | normal | no | 2 | two waves, one above the other
 U+111DF | 𑇟 | letter | none | normal | no | 2 | two roofs, one above the other
-U+11B60 | ◌𑭠 | above | 0 | small | no | 1 | the vowel sign oe: a small cross above
-U+11B61 | 𑭡 | letter | none | normal | no | 1 | the vowel sign ooe, after the letter: a short stem that hangs from a bar at the top, with a cross stroke
+U+11B60 | ◌𑭠 | above | 0 | small | no | 1 | the vowel sign oe: a short upright stroke above
+U+11B61 | 𑭡 | letter | none | tall | no | 1 | the vowel sign ooe, after the letter: a plus sign at the height of the letter's top
 U+11B62 | ◌𑭢 | below | 0 | small | yes | 1 | the vowel sign ue: a cup below
 U+11B63 | ◌𑭣 | below | 0 | small | yes | 2 | the vowel sign uue: two cups below, one under the other
 U+11B64 | ◌𑭤 | above | 0 | small | no | 1 | the vowel sign short e: a hook above, whose right end comes down
-U+11B65 | 𑭥 | letter | none | tall | no | 1 | the vowel sign short o, after the letter: a hook above that comes down into a short stem with a bar and a cross stroke
+U+11B65 | 𑭥 | letter | none | tall | no | 1 | the vowel sign short o, after the letter: a hook above that comes down through a bar at the height of the letter's top
 U+11B66 | ◌𑭦 | above | 0 | small | no | 1 | the vowel sign candra e: a cup above
-U+11B67 | 𑭧 | letter | none | tall | no | 2 | the vowel sign candra o, after the letter: a cup above the letter, and a short stem that hangs from a bar at the top
+U+11B67 | 𑭧 | letter | none | tall | no | 2 | the vowel sign candra o, after the letter: a cup above a short stem that hangs from a bar at the height of the letter's top

@@ -23,7 +23,7 @@ from fontTools.ttLib import TTFont
 
 # A browser draws a letter and its accents from one file, or falls back to another font. So the usual accents are in every
 # file with letters: the accents of living languages, then the phonetic ones (t͡s, t̪, n̩). MoreLetters has all of them.
-MARKS = {*range(0x300, 0x363), *range(0x483, 0x488)}
+MARKS = {*range(0x300, 0x363), *range(0x483, 0x488)} - {0x34F}
 EVERYDAY_MARKS = {*range(0x300, 0x316), 0x31B, *range(0x323, 0x329), 0x32D, 0x32E, 0x330, 0x331, 0x335, 0x338, 0x342, 0x345,
                   *range(0x318, 0x31B), *range(0x31C, 0x321), 0x329, 0x32A, 0x32C, 0x32F, 0x334, *range(0x339, 0x33E), 0x35C, 0x361}
 
@@ -37,6 +37,12 @@ SYMBOLS = between((0x2010, 0x2070), (0x20A0, 0x2150), (0x2190, 0x2C00), (0x2E00,
 EVERYDAY_SYMBOLS = set(map(ord, "™−←↑→↓✓≤≥≈≠"))          # so common that they should not cost a page a second file
 GREEK = between((0x370, 0x3E2), (0x3F0, 0x400), (0x1F00, 0x2000))
 CYRILLIC = between((0x400, 0x530))
+
+# Spaces with no width, joiners, direction marks, tags and variation selectors. They stay in the everyday file. A browser takes a tag or a
+# selector from the file of the letter before it, so ss03 can only show it there, and a page with 👩‍💻 must not download a second file for its
+# joiner. On web pages, ss03 therefore misses tags and selectors that follow a letter of another group. The installed fonts show them all.
+HIDDEN = {0x34F, 0x61C, *range(0x200B, 0x2010), *range(0x2028, 0x202F), *range(0x2060, 0x2070), *range(0xFE00, 0xFE10), 0xFEFF,
+          0xE0001, *range(0xE0020, 0xE0080), *range(0xE0100, 0xE01F0)}
 
 # name, what is in it, its age and its characters: a set, or None for all the rest. The first match wins.
 # "early" groups are part of the first character set and "late" ones of the wide Unicode coverage. An "own" group is a subject
@@ -73,7 +79,7 @@ def split(font):
     from glyphs import G
     from more_letters import NEW, SHARE
     have = set(font.getBestCmap())
-    late = {u for n, (u, _) in G.items() if u is not None and n in NEW} | set(SHARE)
+    late = {u for n, (u, _) in G.items() if u is not None and n in NEW} | set(SHARE) - HIDDEN
     left = {"early": have - (late - EVERYDAY_MARKS), "late": have & late}
     out = {name: have & chars for name, _, age, chars in GROUPS if age == "own"}
     left = {age: codes.difference(*out.values()) for age, codes in left.items()}

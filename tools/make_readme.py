@@ -185,8 +185,10 @@ PICTURES = [hero, clear, weights, sizes, languages, mono, colour]
 
 
 def characters():
-    """Characters in Arbux Sans: all its web files together."""
-    return len(set().union(*(FONTS["sans", n].getBestCmap() for n in ("", *PARTS))))
+    """Characters in Arbux Sans: all its web files together, without those it holds only to reveal them."""
+    import glyphs  # noqa: F401  (loads the drawing modules in the right order)
+    from features import SELECTORS_AND_TAGS
+    return len(set().union(*(FONTS["sans", n].getBestCmap() for n in ("", *PARTS))) - set(SELECTORS_AND_TAGS))
 
 
 def facts():
