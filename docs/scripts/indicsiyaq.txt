@@ -1,0 +1,79 @@
+INDICSIYAQ: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+The numbers are shortened Arabic words. Tens begin with a loop at the left, thousands stand on a long base line.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+1EC71 | 𞱱 | 124 | 115 | number one
+U+1EC72 | 𞱲 | 120 | 112 | number two
+U+1EC73 | 𞱳 | 213 | 81 | number three
+U+1EC74 | 𞱴 | 93 | 139 | number four
+U+1EC75 | 𞱵 | 168 | 63 | number five
+U+1EC76 | 𞱶 | 162 | 107 | number six
+U+1EC77 | 𞱷 | 134 | 81 | number seven
+U+1EC78 | 𞱸 | 186 | 93 | number eight
+U+1EC79 | 𞱹 | 72 | 129 | number nine
+U+1EC7A | 𞱺 | 375 | 65 | number ten
+U+1EC7B | 𞱻 | 393 | 65 | number twenty
+U+1EC7C | 𞱼 | 368 | 65 | number thirty
+U+1EC7D | 𞱽 | 216 | 129 | number forty
+U+1EC7E | 𞱾 | 391 | 65 | number fifty
+U+1EC7F | 𞱿 | 382 | 64 | number sixty
+U+1EC80 | 𞲀 | 361 | 72 | number seventy
+U+1EC81 | 𞲁 | 185 | 121 | number eighty
+U+1EC82 | 𞲂 | 202 | 120 | number ninety
+U+1EC83 | 𞲃 | 32 | 112 | number one hundred
+U+1EC84 | 𞲄 | 96 | 121 | number two hundred
+U+1EC85 | 𞲅 | 59 | 112 | number three hundred
+U+1EC86 | 𞲆 | 89 | 116 | number four hundred
+U+1EC87 | 𞲇 | 91 | 112 | number five hundred
+U+1EC88 | 𞲈 | 104 | 112 | number six hundred
+U+1EC89 | 𞲉 | 61 | 123 | number seven hundred
+U+1EC8A | 𞲊 | 56 | 120 | number eight hundred
+U+1EC8B | 𞲋 | 83 | 125 | number nine hundred
+U+1EC8C | 𞲌 | 189 | 125 | number one thousand
+U+1EC8D | 𞲍 | 227 | 110 | number two thousand
+U+1EC8E | 𞲎 | 349 | 66 | number three thousand
+U+1EC8F | 𞲏 | 217 | 126 | number four thousand
+U+1EC90 | 𞲐 | 364 | 72 | number five thousand
+U+1EC91 | 𞲑 | 445 | 57 | number six thousand
+U+1EC92 | 𞲒 | 351 | 72 | number seven thousand
+U+1EC93 | 𞲓 | 353 | 72 | number eight thousand
+U+1EC94 | 𞲔 | 204 | 117 | number nine thousand
+U+1EC95 | 𞲕 | 416 | 61 | number ten thousand
+U+1EC96 | 𞲖 | 447 | 60 | number twenty thousand
+U+1EC97 | 𞲗 | 581 | 42 | number thirty thousand
+U+1EC98 | 𞲘 | 212 | 129 | number forty thousand
+U+1EC99 | 𞲙 | 436 | 58 | number fifty thousand
+U+1EC9A | 𞲚 | 1024 | 24 | number sixty thousand
+U+1EC9B | 𞲛 | 374 | 70 | number seventy thousand
+U+1EC9C | 𞲜 | 188 | 119 | number eighty thousand
+U+1EC9D | 𞲝 | 198 | 120 | number ninety thousand
+U+1EC9E | 𞲞 | 102 | 177 | number lakh
+U+1EC9F | 𞲟 | 137 | 177 | number lakhan
+U+1ECA0 | 𞲠 | 138 | 135 | lakh mark
+U+1ECA1 | 𞲡 | 123 | 171 | number karor
+U+1ECA2 | 𞲢 | 162 | 171 | number karoran
+U+1ECA3 | 𞲣 | 70 | 120 | number prefixed one
+U+1ECA4 | 𞲤 | 256 | 65 | number prefixed two
+U+1ECA5 | 𞲥 | 407 | 43 | number prefixed three
+U+1ECA6 | 𞲦 | 152 | 131 | number prefixed four
+U+1ECA7 | 𞲧 | 272 | 65 | number prefixed five
+U+1ECA8 | 𞲨 | 495 | 35 | number prefixed six
+U+1ECA9 | 𞲩 | 246 | 73 | number prefixed seven
+U+1ECAA | 𞲪 | 452 | 45 | number prefixed eight
+U+1ECAB | 𞲫 | 134 | 121 | number prefixed nine
+U+1ECAC | 𞲬 | 132 | 39 | placeholder
+U+1ECAD | 𞲭 | 631 | 7 | fraction one quarter
+U+1ECAE | 𞲮 | 98 | 17 | fraction one half
+U+1ECAF | 𞲯 | 138 | 34 | fraction three quarters
+U+1ECB0 | 𞲰 | 65 | 73 | rupee mark
+U+1ECB1 | 𞲱 | 163 | 59 | number alternate one
+U+1ECB2 | 𞲲 | 58 | 112 | number alternate two
+U+1ECB3 | 𞲳 | 275 | 91 | number alternate ten thousand
+U+1ECB4 | 𞲴 | 110 | 137 | alternate lakh mark

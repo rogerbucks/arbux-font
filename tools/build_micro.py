@@ -138,10 +138,7 @@ def main():
     p = P(**dict(bv.AIRYK, W=PX * 0.80, xh=5 * PX, cap=6 * PX, asc=6.4 * PX, desc=-2 * PX, ov=0,
                  nw=round(bv.AIRYK["nw"] * 1.26), capw=round(bv.AIRYK["capw"] * 1.18)))
     glyphs, metrics, cmap = {}, {}, {0x20: "space"}
-    nd = TTGlyphPen(None)
-    for (a, b_, c_, d) in [(1, 0, 5, 6)]:
-        nd.moveTo((a * PX, b_ * PX)); nd.lineTo((a * PX, d * PX)); nd.lineTo((c_ * PX, d * PX)); nd.lineTo((c_ * PX, b_ * PX)); nd.closePath()
-    glyphs[".notdef"] = nd.glyph(); metrics[".notdef"] = (6 * PX, PX)
+    glyphs[".notdef"] = bv.missing_box(PX, 0, 5 * PX, 6 * PX, PX); metrics[".notdef"] = (6 * PX, PX)
     glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (3 * PX, 0)
     for name, (uni, fn) in G.items():
         px = pixels(name, fn, p)

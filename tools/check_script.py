@@ -34,7 +34,7 @@ def misses(check, code, out):
             return None
         left = lambda k: next((int(b) - int(a) for a, b, end in re.findall(rf"^{k}: ([0-9]+) of ([0-9]+)(.*)", out, re.M) if "PASS" not in end), 0)      # what the check itself passes does not count
         room = re.search(r"^3 room: (?!PASS)(.*)", out, re.M)
-        return left("1 complete") + left("2 matching") + (max(1, len(re.findall(r"[0-9A-F]{4,5}:[0-9]+", room[1]))) if room else 0)
+        return left("1 complete") + left("2 matching") + left("6 text") + (max(1, len(re.findall(r"[0-9A-F]{4,5}:[0-9]+", room[1]))) if room else 0)
     if check in ("complete", "reading", "shape", "text") and "RESULT:" not in out or check == "zoom" and "with a fault" not in out or check == "description" and "RESULT:" not in out:
         return None
     if code == 0:
@@ -89,10 +89,15 @@ def known(script):
     return rows
 
 
+def names(font):
+    """The font's names without its version number."""
+    return [(r.platformID, r.langID, r.nameID, re.sub(r"[0-9]+[.][0-9]{3}", "", r.toUnicode()) if r.nameID in (3, 5) else r.toUnicode()) for r in font["name"].names]
+
+
 def differs(new, old):
-    """Tables that differ between two builds. The build date does not count."""
+    """Tables that differ between two builds. The build date and the version do not count: a release raises the version, but leaves the preview fonts alone."""
     a, b = TTFont(new), TTFont(old); tags = {t for t in (*a.reader.keys(), *b.reader.keys()) if t != "head"}
-    return sorted(t for t in tags if t not in a.reader or t not in b.reader or a.reader[t] != b.reader[t])
+    return sorted(t for t in tags if t not in a.reader or t not in b.reader or (names(a) != names(b) if t == "name" else a.reader[t] != b.reader[t]))
 
 
 def preview_path(script):

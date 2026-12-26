@@ -1,0 +1,2 @@
+# Indic Siyaq: checks not passed yet. check | most misses allowed | reason
+signs | 10 | Looked at one by one beside the published font and the Unicode chart, 2026-12-26: the same signs; the small heads on the long line are drawn larger, so that they can be read. More in docs/overseas/chant-and-numbers.md. 58 of 68 nearest to their own published sign (85.3%), 64 in the first five; median likeness 0.89 LOOK

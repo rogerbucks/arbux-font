@@ -21,14 +21,14 @@ FORMS, NOTES = table("""
 10B8B / G M .35 1.59 C .28 .97 .25 -.05 .35 -.45 C .40 -.65 .57 -.62 .66 -.49 C .88 -.29 1.10 -.05 1.10 .01 C 1.10 .06 .98 .06 .85 .06 (n L .02 .06 ) (l L .16 .06 ) J .16 .06 .95 .06 / a tall stem crossed by a bar, with a triangle below the line at its right
 10B8C / G N (i M .14 1.12 C .10 .57 .07 .02 .13 -.10 C .26 -.39 .82 -.36 1.39 -.26 ) (r M .14 .84 C .10 .29 .07 -.23 .13 -.36 C .26 -.64 .82 -.61 1.39 -.52 ) J .13 .06 .13 .06 / a tall stem that swings round to the right below the line
 10B8D / G M .14 .88 C .47 .95 .73 .84 .73 .53 C .73 .22 .51 .06 .03 .06 M .73 .50 C .73 .19 .92 .06 1.17 .06 C 1.48 .06 1.61 .22 1.61 .50 C 1.61 .84 1.36 .95 .99 .90 J .24 .06 1.26 .06 / two hooks side by side
-10B8E / G N M .22 .17 C .13 .68 .29 1.03 .65 1.03 C 1.00 1.03 1.12 .79 1.12 .55 C 1.12 .17 .92 .06 .60 .06 L .02 .06 J .84 .06 .84 .06 / a ring on a bar
+10B8E / G N M .22 .06 C .11 .68 .29 1.03 .65 1.03 C 1.00 1.03 1.12 .79 1.12 .55 C 1.12 .17 .92 .06 .60 .06 L .02 .06 J .84 .06 .84 .06 / a ring on a bar
 10B8F / G N M .82 .65 C .85 .79 .95 .96 1.07 .96 C 1.17 .96 1.17 .68 1.17 .48 C 1.17 .17 1.01 .06 .76 .06 C .38 .06 .51 .75 .27 1.01 C .13 .75 .10 .34 .10 .06 C .10 -.47 .73 -.41 1.36 -.30 J .87 .06 .87 .06 / a sharp peak and a cup, over a bar that runs to the right below the line
 10B90 / G M .19 .87 C .29 1.01 .38 1.11 .51 1.11 C .73 1.11 .73 .63 .78 .39 C .76 .15 .54 .06 .35 .06 L .04 .06 M .78 .39 C .85 .15 1.07 .06 1.29 .06 C 1.55 .06 1.70 .15 1.74 .35 M 1.14 .87 C 1.23 1.01 1.33 1.11 1.45 1.11 C 1.67 1.11 1.67 .59 1.74 .35 (i C 1.83 .01 2.21 .06 2.43 .16 ) (r C 1.80 .11 1.96 .06 2.11 .06 ) J .19 .06 2.05 .06 / two hooks side by side on a line that ends at the right
-10B91 / G N M .10 1.11 C .19 .73 .22 .39 .22 -.08 M .22 .39 C .44 .73 .73 .87 1.01 .87 C 1.26 .87 1.39 .70 1.39 .49 C 1.39 .18 1.14 .06 .82 .06 C .54 .06 .35 .15 .22 .25 J 1.02 .06 1.02 .06 / a stem with a wide loop at its right
-10B99 / G O .47 1.18 .20 .20 O .47 .18 .20 .20 D .12 .67 1.35 D .82 .67 1.35 / four dots like a diamond: rings above and below, solid at the sides
-10B9A / G W .5 D .56 1.20 1.4 D .56 .17 1.4 O .19 .67 .17 .17 O .94 .67 .17 .17 / four dots like a diamond: solid above and below, rings at the sides
-10B9B / G W .4 O .21 .67 .19 .19 O 1.21 .67 .19 .19 O .71 1.21 .19 .19 O .71 .15 .19 .19 M .36 1.06 L 1.07 .28 M 1.07 1.06 L .36 .28 / four rings with a cross like Latin X between them
-10B9C / G O .23 .67 .20 .20 O 1.21 .67 .20 .20 O .72 1.21 .20 .20 O .72 .15 .20 .20 D .72 .67 / four rings like a diamond with a dot in their middle
+10B91 / G N M .10 1.11 C .19 .73 .22 .39 .22 .02 M .22 .39 C .44 .73 .73 .87 1.01 .87 C 1.26 .87 1.39 .70 1.39 .49 C 1.39 .18 1.14 .06 .82 .06 C .54 .06 .35 .15 .22 .25 J 1.02 .06 1.02 .06 / a stem with a wide loop at its right
+10B99 / G O .47 1.18 .20 .20 O .47 .18 .20 .20 D .12 .67 1.8-3 D .82 .67 1.8-3 / four dots like a diamond: rings above and below, solid at the sides
+10B9A / G W .3 D .56 1.21 2.3-6 D .56 .16 2.3-6 O .19 .67 .17 .17 O .94 .67 .17 .17 / four dots like a diamond: solid above and below, rings at the sides
+10B9B / G W .25 O .19 .69 .17 .17 O 1.25 .69 .17 .17 O .72 1.22 .17 .17 O .72 .16 .17 .17 M .37 1.04 L 1.07 .34 M 1.07 1.04 L .37 .34 / four rings with a cross like Latin X between them
+10B9C / G W .5 O .23 .67 .20 .20 O 1.21 .67 .20 .20 O .72 1.22 .19 .20 O .72 .18 .19 .19 D .72 .70 1-3 / four rings like a diamond with a dot in their middle
 10BA9 / G N (i M .54 1.12 L .45 .40 C .41 .19 .29 .06 .02 .06 ) (r M .54 1.12 L .26 -.54 ) J .38 .06 .38 .06 / the number one: like Latin J; joined, a long slanting stem
 10BAA / G N M .38 1.12 L .10 -.54 M .19 .06 L .73 .06 C .92 .06 1.01 .19 1.04 .40 L 1.17 1.12 J .82 .06 .82 .06 / the number two: a long slanting stem and a short one on a bar
 10BAB / G N M .37 1.12 L .08 -.55 M .22 .06 L 1.39 .06 C 1.61 .06 1.70 .17 1.74 .38 L 1.85 1.12 M 1.11 1.12 L 1.01 .38 C .98 .17 .89 .06 .70 .06 J 1.48 .06 1.48 .06 / the number three: a long slanting stem and two short ones on a bar

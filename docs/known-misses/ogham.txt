@@ -1,3 +1,0 @@
-# Ogham: checks not passed yet. check | most misses allowed | reason
-reading | 392.9 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-alphabets.md. at 12, 16, 40px 392.9, 392.9, 357.1 (published fonts [47.6, 47.6, 47.6]); most often ᚃ>ᚄ 3  ᚄ>ᚅ 3  ᚈ>ᚉ 3  ᚉ>ᚊ 3  ᚌ>ᚍ 3  ᚍ>ᚎ 3  ᚎ>ᚏ 3  ᚐ>ᚑ 3
-description | 2 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-alphabets.md. Regular 1: ᚘ; ExtraBold 1: ᚘ

@@ -116,6 +116,18 @@ def anchor(strokes, P, name=None):
     return box[0] + mm.NOTES.get(name, (box[2] - box[0]) / 2), *mm.anchor_heights(P, box)
 
 
+def missing_box(x0=50, y0=0, x1=450, y1=700, line=50):
+    """.notdef, the sign for a character the font doesn't have: a hollow box. The inside runs the other way round, or it would fill in."""
+    pen = TTGlyphPen(None)
+    a, b, c, d = x0 + line, y0 + line, x1 - line, y1 - line
+    for corners in ([(x0, y0), (x0, y1), (x1, y1), (x1, y0)], [(a, b), (c, b), (c, d), (a, d)]):
+        pen.moveTo(corners[0])
+        for xy in corners[1:]:
+            pen.lineTo(xy)
+        pen.closePath()
+    return pen.glyph()
+
+
 def master(wght, opsz, ref, kern_pairs, italic=False):
     W = WGHT[wght] + WADD[opsz]
     wp = weight_params(WGHT[wght])
@@ -125,10 +137,7 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
     tight = round(TIGHTEN * 1000) if opsz in (16, 72) else 0          # shapes sit as in Text
     adv_tight = tight + (round(LARGE_TIGHTEN * 1000) if opsz == 72 else 0)   # advances: tighter at display sizes
     glyphs, metrics, cmap = {}, {}, {0x20: "space"}
-    nd = TTGlyphPen(None)
-    for (x0, y0, x1, y1) in [(50, 0, 450, 700), (100, 50, 400, 650)]:
-        nd.moveTo((x0, y0)); nd.lineTo((x0, y1)); nd.lineTo((x1, y1)); nd.lineTo((x1, y0)); nd.closePath()
-    glyphs[".notdef"] = nd.glyph(); metrics[".notdef"] = (500, 50)
+    glyphs[".notdef"] = missing_box(); metrics[".notdef"] = (500, 50)
     glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (ref["space"] - adv_tight, 0)
     dxs, anchors, mark_box = {}, {}, {}
     takes_accents = set(mm.bases())
@@ -253,7 +262,7 @@ def main(italic=False):
 
 RAW = {}             # italic -> (wght, opsz) -> glyph -> unrounded (points, endPts, types), for slim.py
 FEA = {}             # feature code per master (kept for the UFO sources)
-VERSION = 0.200
+VERSION = 0.300
 
 
 def finalize(font, family, style, ps_family=None):

@@ -34,7 +34,7 @@ FORMS, NOTES = table("""
 828 / G M .32 1.39 L .05 1.24 L .31 1.12 / a small angle that points left, high above the line
 830 / G D .12 .55 1.4 / a dot in the middle of the line
 831 / G D .12 .79 1.4 D .12 .24 1.4 / two dots, one above the other
-832 / G D .12 .90 1.4 D .46 .90 1.4 / two dots side by side at the top
+832 / G D .12 .90 1.4-1 D .47 .90 1.4-1 / two dots side by side at the top
 833 / G M .69 .84 C .46 .82 .23 .90 .05 .87 C .25 .67 .55 .45 .28 .13 D .97 .79 1.4 / a small zigzag like the digit 5, with a dot at its right
 834 / G M .68 .84 C .46 .82 .23 .90 .05 .87 C .25 .67 .55 .45 .28 .13 D .96 .79 1.4 D .96 .24 1.4 / a small zigzag like the digit 5, with two dots at its right
 835 / G D .12 .89 1.1 D .42 .89 1.1 M .52 .52 C .23 .48 .06 .42 .06 .33 C .08 .21 .38 .13 .56 .12 / a small bow open at the right, with two dots above

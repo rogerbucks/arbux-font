@@ -5,7 +5,7 @@
 GitHub runs this before tools/check_script.py. Published fonts are only measured, never copied, and never committed.
 A font that is neither a system package nor on npm as @fontsource/<name> needs a line in SOURCES.
 """
-import concurrent.futures, glob, io, os, subprocess, sys, tarfile, tempfile, urllib.request, zipfile
+import concurrent.futures, glob, io, os, subprocess, sys, tarfile, tempfile, time, urllib.request, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fontTools.ttLib import TTFont
 import qa_script as qa
@@ -15,9 +15,12 @@ R12A = RAW + "r12a/shared/cd5cf183dd05d05425b3cf4c16b5283e1d919b76/webfonts/"
 CJK = RAW + "notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/OTF/"
 LENT = RAW + "Bry10022/Lentariso/69de4103d0548f25714c43615abce9fc8790868f/TTFs/Lentariso-Re.ttf"
 REL = "https://github.com/notofonts/{0}/releases/download/{1}-v1.000/{1}-v1.000.zip!{1}/hinted/ttf/{1}-Regular.ttf"      # a file inside a zip
+NOW = RAW + "notofonts/notofonts.github.io/fd17544827d0f0b9bb0c4c062f157bc2b324eea2/fonts/{0}/hinted/ttf/{0}-Regular.ttf"      # Noto fonts as they are now: the system package is from 2020
 SOURCES = {                 # name after "npm/" in a script's settings: address, fixed to one version
     "lentariso": LENT,
     "mallige-unicode": RAW + "TantryTuluFonts/mallige_unicode/be241ec0735e019d500b7d812664218a4ec0879b/Mallige_Unicode_v2.ttf",
+    "noto-sans-signwriting": NOW.format("NotoSansSignWriting"),
+    "noto-sans-duployan": NOW.format("NotoSansDuployan"),       # the package shows arrows beside the letters, and its letters do not join
     "noto-sans-gurung-khema": REL.format("gurung-khema", "NotoSansGurungKhema"),
     "noto-serif-hentaigana": RAW + "notofonts/notofonts.github.io/fd17544827d0f0b9bb0c4c062f157bc2b324eea2/fonts/NotoSerifHentaigana/hinted/ttf/NotoSerifHentaigana-Regular.ttf",
     "noto-serif-ol-onal": REL.format("ol-onal", "NotoSerifOlOnal"),
@@ -43,6 +46,18 @@ APT = {"dejavu": "fonts-dejavu", "freefont": "fonts-freefont-ttf", "noto": "font
 SKIP = ("latin", "latin-ext", "cyrillic", "cyrillic-ext", "greek", "greek-ext", "vietnamese", "math", "symbols")
 
 
+def download(url):
+    """The file, trying again after a pause: a busy server should not fail a check."""
+    for wait in (5, 15, 30, None):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                return r.read()
+        except OSError as e:
+            if wait is None or getattr(e, "code", 503) in (403, 404):
+                raise
+            time.sleep(wait)
+
+
 def package(path):
     """The system package that holds a font file."""
     d = os.path.normpath(path).split("/")[5]                 # /usr/share/fonts/truetype/<folder>/...
@@ -66,7 +81,7 @@ def get(name, letters):
     if name in PACKAGED:
         f = TTFont(PACKAGED[name][1], fontNumber=0)
     elif name in SOURCES:
-        url, _, inside = SOURCES[name].partition("!"); data = urllib.request.urlopen(url, timeout=60).read()
+        url, _, inside = SOURCES[name].partition("!"); data = download(url)
         f = TTFont(io.BytesIO(zipfile.ZipFile(io.BytesIO(data)).read(inside) if inside else data))
     else:
         f = from_npm(name, letters)
@@ -106,7 +121,7 @@ def main(scripts):
         n = os.path.basename(p)
         if not os.path.exists(p):
             try:
-                url, _, number = (FILES.get(n) or NOTO.format(n.removesuffix("-Regular.ttf"))).partition("#"); data = urllib.request.urlopen(url, timeout=60).read()
+                url, _, number = (FILES.get(n) or NOTO.format(n.removesuffix("-Regular.ttf"))).partition("#"); data = download(url)
             except OSError as e:
                 print(f"could not fetch {n}: {e}", file=sys.stderr); continue
             with tempfile.NamedTemporaryFile() as t:

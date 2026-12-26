@@ -6,8 +6,9 @@ tools/qa_describe.py checks a font against this file.
 HOW TO READ IT
 Khmer letters stand on the line under a flag, a bar or a peaked top, and what is at the top and at the foot tells them apart. Vowel signs stand above, below, before, after or round the letter. A second consonant stands small below the first, or below and up its right side.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
-"?" after a loop means it is optional: styles differ. A slash means either is right.
+"any" means styles differ too much to say. "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+Corrected by hand, because measuring gives a wrong answer there (reasons: CORRECTIONS in tools/script_khmer.py): U+17BE U+17C4 U+17C5
 
 CHARACTERS
 code | character | where | loops | height | below | parts | description
@@ -71,14 +72,14 @@ U+17BA | ◌ឺ | above | 1 | small | no | 1 | the vowel sign yy: the sign i wit
 U+17BB | ◌ុ | below | 0 | small | yes | 1 | the vowel sign u: a short stem below with an arm to the left
 U+17BC | ◌ូ | below | 0 | small | yes | 1 | the vowel sign uu: a small cup below
 U+17BD | ◌ួ | below | 0 | small | yes | 1 | the vowel sign ua: a small frame below whose foot is a peak
-U+17BE | ◌ើ | above | 2 | small | no | 1/14 | the vowel sign oe: the sign e before the letter and the sign ii above it
+U+17BE | ◌ើ | around | 2 | small | no | any | the vowel sign oe: the sign e before the letter and the sign ii above it
 U+17BF | ឿ | letter | over middle/right, bottom left? | tall | yes | 1/14 | the vowel sign ya: the sign e before the letter, and a long stroke that runs round its right side from two stems above to a hook below
 U+17C0 | ៀ | letter | bottom left? | tall | yes | 1/14 | the vowel sign ie: the sign e before the letter, and a long stroke that runs round its right side from one stem above to a hook below
 U+17C1 | េ | letter | bottom middle/right? | normal | no | 1 | the vowel sign e: before the letter, a stem with a flag and a foot
 U+17C2 | ែ | letter | bottom middle/right? | tall | no | 2 | the vowel sign ae: the sign e with a curl above
-U+17C3 | ៃ | letter | bottom middle/right? | tall | no | 2 | the vowel sign ai: the sign e with a small ring on a stem above
-U+17C4 | ោ | letter | bottom left? | normal | no | 1/14 | the vowel sign oo: the sign e before the letter and the sign aa after it
-U+17C5 | ៅ | letter | bottom left? | tall | no | 1/14/15 | the vowel sign au: the sign e before the letter, and after it the sign aa with a hook above
+U+17C3 | ៃ | letter | bottom middle/right? | tall | no | 2 | the vowel sign ai: the sign e with a stem above that bends to the right and curls back under itself
+U+17C4 | ោ | letter | bottom left? | normal | no | any | the vowel sign oo: the sign e before the letter and the sign aa after it
+U+17C5 | ៅ | letter | bottom left? | tall | no | any | the vowel sign au: the sign e before the letter, and after it the sign aa with a hook above
 U+17C6 | ◌ំ | above | 1 | small | no | 1 | the nikahit: a small ring above
 U+17C7 | ះ | letter | top middle, bottom middle | normal | no | 2 | the reahmuk: two small rings after the letter, one over the other
 U+17C8 | ៈ | letter | none | normal | no | 2 | the yuukaleapintu: two dots after the letter, one over the other
@@ -155,4 +156,4 @@ U+19FC | ᧼ | letter | under right? | tall | yes | 3 | the lunar date waning 12
 U+19FD | ᧽ | letter | under middle/right? | tall | yes | 3 | the lunar date waning 13: the number 13 under a sign like a full stop
 U+19FE | ᧾ | letter | under right? | tall | yes | 3 | the lunar date waning 14: the number 14 under a sign like a full stop
 U+19FF | ᧿ | letter | bottom middle/right?, under right? | tall | yes | 3 | the lunar date waning 15: the number 15 under a sign like a full stop
-U+25CC | ◌ | letter | none | normal | no | 12/13/16 | the dotted circle that holds a sign with no letter
+U+25CC | ◌ | letter | none | normal | no | any | the dotted circle that holds a sign with no letter

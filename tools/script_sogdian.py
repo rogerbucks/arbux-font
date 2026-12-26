@@ -7,7 +7,7 @@ from alphabet import alphabet, table
 SCRIPT = dict(tag="sogd", lang="sog-Sogd", rtl=True)
 GALLERY = ("Central Asia", "Sogdian, on the Silk Road", None)
 FORMS, NOTES = table("""
-10F30 / G M .81 .97 C 1.03 .58 1.34 .25 1.58 .06 M 1.61 .97 L 1.16 .60 M 1.58 .06 (n L -.01 .06 ) (l L .69 .06 ) J .69 .06 1.51 .06 / like Latin X without its lower left arm, on a long bar
+10F30 / G M .81 .97 C 1.03 .58 1.34 .25 1.58 .06 M 1.61 .97 L 1.12 .55 M 1.58 .06 (n L -.01 .06 ) (l L .69 .06 ) J .69 .06 1.51 .06 / like Latin X without its lower left arm, on a long bar
 10F31 / G M .66 1.01 C .69 .77 .80 .66 1.03 .66 C 1.24 .66 1.36 .77 1.36 1.01 C 1.44 .66 1.44 .06 1.03 .06 (n L -.01 .06 ) (l L .52 .06 ) J .52 .06 1.10 .06 / a small cup whose right side runs down to a bar on the line
 10F32 / G (n M .06 .20 L .52 .99 ) (l M .18 .06 C .42 .06 .49 .25 .51 .99 ) C .59 .64 .59 .06 .90 .06 C 1.24 .06 1.22 .64 1.24 .99 J .22 .06 1.00 .06 / a leaning stroke joined to a cup; joined at the left, two uprights on the line
 10F33 / G N M 1.78 .91 L .81 .91 C .49 .91 .39 .66 .28 .43 C .18 .21 .01 .06 .28 .06 L 2.16 .06 (r M 2.02 .62 C 2.04 .25 2.13 .06 2.33 .06 ) J 2.26 .06 2.26 .06 / two long bars joined by a slanting stroke at the left
@@ -28,12 +28,12 @@ FORMS, NOTES = table("""
 10F42 / G (n M .11 1.81 L .11 .47 C .11 .16 .22 .06 .39 .06 ) (l M .35 .06 ) C .80 .06 .97 .27 1.17 .27 C 1.34 .27 1.51 .23 1.51 .01 C 1.51 -.19 1.31 -.45 .97 -.45 C .76 -.45 .64 -.33 .64 .01 L .66 .80 J .39 .06 1.41 .06 / a tall stem joined to a letter like Latin b that sits low; joined at the left, the second one alone
 10F43 / G M .71 1.06 C .74 .78 .83 .67 .97 .67 C 1.14 .67 1.24 .82 1.26 1.06 C 1.27 .78 1.38 .67 1.55 .67 C 1.72 .67 1.80 .78 1.82 1.06 C 1.89 .56 1.96 .06 1.55 .06 (n L -.01 .06 ) (l L .56 .06 ) J .56 .06 1.58 .06 / two small cups whose right side runs down to a long bar
 10F44 / G (i M .11 1.00 C .15 .63 .46 .45 .80 .41 ) (r M .15 1.00 C .32 .49 .56 .06 .97 .06 ) M .85 1.00 C .80 .41 .46 .06 (n .03 -.12 L .83 -.31 ) (l -.02 .06 M .56 .30 C .39 .06 .25 -.12 .08 -.26 L .86 -.45 ) J .05 .06 .90 .06 / like Latin y whose tail turns back to the right under it
-10F45 / G M .11 1.71 L .11 .47 C .11 .15 .20 .06 .38 .06 C .72 .06 .82 .85 1.25 .85 C 1.50 .85 1.51 .55 1.38 .34 M .89 -.12 C 1.38 .26 1.88 .53 2.42 .78 / a tall stem and an arch beside a long rising stroke
-10F51 / G M .01 .06 C .25 .06 .32 .36 .42 .95 (i L .61 -.04 ) (r C .46 .45 .52 .06 .73 .06 ) J .01 .06 .66 .06 / the number one: a small peak on the line
+10F45 / G M .11 1.71 L .11 .47 C .11 .15 .20 .06 .38 .06 C .72 .06 .82 .85 1.25 .85 C 1.50 .85 1.51 .52 1.37 .26 M .89 -.12 C 1.38 .26 1.88 .53 2.42 .78 / a tall stem and an arch beside a long rising stroke
+10F51 / G M .01 .06 C .25 .06 .32 .36 .42 .95 (i L .61 .04 ) (r C .46 .45 .52 .06 .73 .06 ) J .01 .06 .66 .06 / the number one: a small peak on the line
 10F52 / G M .27 1.48 L 1.14 .67 C 1.34 .48 1.45 .06 1.03 .06 (n L -.01 .06 ) (l L .56 .06 ) J .56 .06 1.07 .06 / the number ten: a long slanting stroke that turns back to a bar on the line
 10F53 / G O .59 1.39 .26 .26 M .46 1.15 C .56 1.00 .73 .89 1.00 .70 C 1.38 .45 1.44 .06 .97 .06 (n L -.01 .06 ) (l L .42 .06 ) J .42 .06 1.00 .06 / the number twenty: a ring on a slanting stroke that turns back to a bar on the line
 10F54 / G N M 1.45 -.68 C .52 -.81 .10 -.21 .10 .32 C .10 .74 .35 .96 .69 .96 C 1.00 .96 1.14 .74 1.14 .50 C 1.14 .26 1.03 .11 .93 .06 L 1.27 .06 C 1.55 .06 1.65 .32 1.67 1.03 C 1.68 .41 1.79 .06 2.02 .06 C 2.33 .06 2.40 .41 2.38 1.03 C 2.40 .32 2.50 .06 2.81 .06 L 3.73 .06 C 3.53 .26 3.15 .59 2.95 1.00 M 3.75 .98 L 3.29 .61 J 3.59 .06 3.59 .06 / the number one hundred: a big hook, two uprights and a shape like aleph on one line
-10F55 / G M .10 1.01 L .10 -.03 M .55 1.04 L .55 -.03 / two uprights
+10F55 / G M .10 1.01 L .10 .03 M .55 1.04 L .55 .03 / two uprights
 10F56 / G M .10 1.01 L .10 -.03 M .55 1.04 L .55 -.03 D .33 1.25 1.2 D .33 -.26 1.2 / two uprights with a dot above and a dot below
 10F57 / G O .46 .54 .40 .40 D .46 .54 1.2 / a ring with a dot inside
 10F58 / G O .44 .54 .39 .39 O 1.25 .54 .39 .39 D .44 .54 1.2 D 1.25 .54 1.2 / two rings that touch, each with a dot inside
