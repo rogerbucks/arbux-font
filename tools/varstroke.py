@@ -243,6 +243,7 @@ ROUND, SQUARE, LEVEL, FLAT, MITER = "round", "square", "level", "flat", "miter"
 BURIED = 28          # units: an end this close to another stroke's centre line is hidden inside it
 FLAT_FROM = 70       # corners turning more than this get a flat tip (v, A, accents) instead of a pointed one,
 LEANING = 0          # letters built of leaning stems: a level stroke meets them in a pointed corner up to this turn
+FOLD = False         # True: where a level or upright stroke folds back into a slanting one (了, 乙), it ends where the edge of the slanting stroke passes, without a step
 MITER_MAX = 100      # except arrowheads, which stay pointed up to here
 LEVEL_DEG = 57       # long straight strokes within this angle of upright are cut level (x, A, V feet)
 TRIM_DEG = 65        # flatter ones up to here are cut square, but no taller than a round end (Q tail); so are
@@ -344,7 +345,7 @@ def _classify(runs, solid, tan):
             kinds = (ROUND, ROUND)
         elif all(axis):
             kinds = (SQUARE, SQUARE)
-        elif turn <= (MITER_MAX if head else LEANING if any(axis) else FLAT_FROM) or turn <= FLAT_FROM:
+        elif turn <= (MITER_MAX if head else (LEANING or 95 * FOLD) if any(axis) else FLAT_FROM) or turn <= FLAT_FROM:
             kinds = (MITER, MITER)
         elif any(axis):                                     # N, z, 1: the upright or level stroke makes the corner
             kinds = tuple(SQUARE if x else ROUND for x in axis)
@@ -354,6 +355,8 @@ def _classify(runs, solid, tan):
         if kinds[0] == FLAT:
             b = _unslant((tf[0] + tg[0], tf[1] + tg[1]), tan)
             level = abs(b[0]) < 0.35                        # v, w, A: the tip is cut level
+        if FOLD and SQUARE in kinds and ROUND in kinds and not head:
+            level = -math.tan(math.radians(_angle(tf, tg)) / 2)                     # below 0: how far the square end reaches, as a share
         out[f], out[g] = (kinds[0], g, level), (kinds[1], f, level)
     return out
 
@@ -419,7 +422,7 @@ def _cap(p, t, w, r, kind, other, option, tan):
         d = _square_cut(t, tan)
         (c1, u1), (c2, u2) = corner(n, d, r), corner(neg, d, r)
         if option and heavy:                                # no further up or down than the round end reached
-            back = (w - r) * (1 - option * min(1.0, (1 - abs(t[0])) / abs(t[1])))
+            back = (w - r) * (max(0.0, 1 + option) if option < 0 else 1 - option * min(1.0, (1 - abs(t[0])) / abs(t[1])))
             c1, c2 = at(c1, t, -back), at(c2, t, -back)
         ops = [("Q", at(c1, u1, r), at(c1, d, r)), ("L", at(c2, d, r)), ("Q", at(c2, u2, r), at(c2, neg, r))]
         return at(c1, n, r), ops, True, True

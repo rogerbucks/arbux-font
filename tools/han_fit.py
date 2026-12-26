@@ -8,7 +8,7 @@
 The parts are our own drawings. The published fonts are only measured: for each part of a character we look for the box (left, top, right, bottom) in
 which our drawing lies closest to the middle of the strokes in three fonts, and take the average of the three boxes. No outline is taken from them.
 """
-import collections, json, os, re, sys
+import collections, glob, json, os, re, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from functools import lru_cache
 import numpy as np
@@ -21,6 +21,7 @@ from square import strokes, _sample
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IDS = f"{ROOT}/build/ids/ids_lv1.txt"
 FONTS = [("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 2), ("/usr/share/fonts/truetype/wqy/wqy-microhei.ttc", 0), ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 0)]
+ENDS = 5                                                    # a loose end counts as much as this many points of a stroke
 N = 128                                                     # pixels a character is measured at
 OPS = {**han_kit.SPLIT, "⿾": 1, "⿿": 1, "㇯": 2}
 PARTS, _ = han_kit.load_parts()
@@ -37,16 +38,18 @@ def load():
 MADE = load() if os.path.exists(IDS) else {}
 MADE.update({k: [v] for k, v in (line.split() for line in open(f"{han_kit.HERE}/made.txt", encoding="utf8") if line[0] != "#")})
 SAME = dict(line.split() for line in open(f"{han_kit.HERE}/same.txt", encoding="utf8") if line[0] != "#")          # radicals and compatibility characters: the character they repeat
+SAME.update({chr(u): unicodedata.normalize("NFD", chr(u)) for u in range(0x2F800, 0x2FA1E)})
 LEFT = {"⿰示": "⿰礻", "⿰食": "⿰飠"}                      # the list writes some left-hand forms as the full character
 
 # Parts that split around another one, named by the parts they really stand in
-SPLIT = [("⿸攸(.)", "⿲亻丨⿱夂\\1"), ("⿸𭤨(.)", "⿰方⿱𠂉\\1"), ("⿸䧹(.)", "⿸广⿱⿰亻隹\\1"), ("⿸雁(.)", "⿸厂⿱⿰亻隹\\1"), ("⿸厌(.)", "⿸厂⿱犬\\1"), ("⿴衣(.)", "⿳亠\\1𧘇"),
-         ("⿴辡(.)", "⿲辛\\1辛"), ("⿴行(.)", "⿲彳\\1亍"), ("⿹頃(.)", "⿰⿱匕\\1頁"), ("⿹顷(.)", "⿰⿱匕\\1页")]
+SPLIT = [("(?<=.)⿼コ一", "彐"), ("⿸攸(.)", "⿲亻丨⿱夂\\1"), ("⿸𭤨(.)", "⿰方⿱𠂉\\1"), ("⿸䧹(.)", "⿸广⿱⿰亻隹\\1"), ("⿸雁(.)", "⿸厂⿱⿰亻隹\\1"), ("⿸厌(.)", "⿸厂⿱犬\\1"), ("⿴衣(.)", "⿳亠\\1𧘇"),
+         ("⿴辡(.)", "⿲辛\\1辛"), ("⿴行(.)", "⿲彳\\1亍"), ("⿹頃(.)", "⿰⿱匕\\1頁"), ("⿹顷(.)", "⿰⿱匕\\1页"),
+         ("⿱鹿(.)$", "⿸鹿\\1"), ("⿰光(.)", "⿺光\\1"), ("⿰瓜(.)", "⿺瓜\\1"), ("⿰鼠(.)", "⿺鼠\\1"), ("⿰麦(.)", "⿺麦\\1"), ("⿰麥(.)", "⿺麥\\1"), ("⿺⿱甶儿(.)", "⿺鬼\\1")]
 
 
 @lru_cache(None)
 def compositions(c):
-    if c in SAME:                                           # its own form may keep the full 示 on the left
+    if c in SAME and c not in MADE:                                           # its own form may keep the full 示 on the left
         return tuple(dict.fromkeys(y for x in compositions(SAME[c]) for y in (x, x.replace("⿰礻", "⿰示"))))
     out = []; list_ = [re.sub(r"\[[^\]]*\]", "", s) for s in MADE.get(c, [])]
     for s in list(dict.fromkeys([re.sub(a, b, s) for s in list_ for a, b in SPLIT if re.search(a, s)] + list_)):
@@ -71,7 +74,7 @@ def tree(t):
 def variant(x, op, i):
     """A part on the left or on top has a form of its own, where one is drawn."""
     if isinstance(x, str) and i == 0:
-        for ops, end in (("⿰⿲", "l"), ("⿱⿳", "t"), ("⿺⿸⿵", "w")):
+        for ops, end in (("⿰⿲", "l"), ("⿱⿳", "t"), ("⿺⿸⿵⿹", "w")):
             if op in ops and x + end in PARTS:
                 return x + end
     return x
@@ -80,36 +83,71 @@ def variant(x, op, i):
 # ---------------------------------------------------------------- measuring
 def feats(xy, t, weight=9):
     """Points with the direction of their stroke, so that a level stroke is not matched to an upright."""
-    a = 2 * np.arctan2(t[:, 1], t[:, 0]); return np.c_[xy, weight * np.cos(a), weight * np.sin(a)]
+    a = 2 * np.arctan2(t[:, 1], t[:, 0]); return np.column_stack((xy, weight * np.cos(a), weight * np.sin(a)))
 
 
 FT = [skia.Font(skia.Typeface.MakeFromFile(f, i), N) for f, i in FONTS] if all(os.path.exists(f) for f, _ in FONTS) else []
 
 
-@lru_cache(None)
+def middle(a, mid, em):
+    """The middle of the strokes in a picture, as points with directions, and the loose ends. mid: the middle of the square in the picture, em: its size."""
+    y, x = np.nonzero(skeletonize(a)); q = (np.c_[x + .5, y + .5] - np.array(mid)) * 100 / em + 50
+    if len(q) < 4:
+        return None
+    _, i = cKDTree(q).query(q, k=min(7, len(q))); d = q[i] - q[i].mean(1, keepdims=True); _, v = np.linalg.eigh(np.einsum("nij,nik->njk", d, d))
+    n = np.array([len(j) for j in cKDTree(np.c_[x, y]).query_ball_point(np.c_[x, y], 1.5)]); e = np.flatnonzero(n == 2)                       # the loose ends of its strokes, with the way they point
+    far = [q[cKDTree(q).query_ball_point(q[j], 5)].mean(0) for j in e]; out = q[e] - np.array(far).reshape(-1, 2)
+    q, e = feats(q, v[:, :, 1])[np.isin((x + 2 * y) % 5, (0, 1, 3) if em < 150 else (0, 2))], np.c_[q[e], out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-6)]
+    return q, e
+
+
+def trees(q, e):
+    """The points with all that is needed to search among them, and a thinned set for quick trials."""
+    few = q[np.random.default_rng(1).random(len(q)) < .45]; return q, e, cKDTree(q), cKDTree(e[:, :2]) if len(e) else None, few, cKDTree(few)
+
+
+CHARTS = {}
+
+
+def chart(c, k):
+    """The same for a character that only the charts of Unicode show (tools/han_charts.py)."""
+    if not CHARTS:
+        CHARTS[""] = ()
+        for f in sorted(glob.glob(f"{ROOT}/build/charts/*_middle.npz")):
+            z = np.load(f); q, e, a, b = z["q"], z["e"], z["at"], z["ends"]
+            for i, u in enumerate(z["code"].tolist()):
+                CHARTS.setdefault(chr(u), []).append((q[a[i]:a[i + 1]], e[b[i]:b[i + 1]]))
+    v = CHARTS.get(c, ()); r = v[k] if k < len(v) else None
+    return r and trees(*(x.astype(float) for x in r))
+
+
+@lru_cache(20000)
 def target(c, k):
     """The middle of the strokes of a character in published font k."""
+    if len(c) == 1 and ord(c) > 0x1FFFF:
+        return chart(c, k)
     f = FT[k]
     if c in SAME and not f.unicharToGlyph(ord(c)):          # no font shows it: like the character it repeats
         c = SAME[c]
     if len(c) > 1 or not f.unicharToGlyph(ord(c)):
         return None
     s = skia.Surface(N, N); s.getCanvas().drawString(c, 0, N * .88, f, skia.Paint(AntiAlias=True)); a = s.makeImageSnapshot().toarray()[:, :, 3] > 110
-    y, x = np.nonzero(skeletonize(a)); q = np.c_[x + .5, y + .5] * 100 / N
-    if len(q) < 4:
-        return None
-    _, i = cKDTree(q).query(q, k=min(7, len(q))); d = q[i] - q[i].mean(1, keepdims=True); _, v = np.linalg.eigh(np.einsum("nij,nik->njk", d, d))
-    return feats(q, v[:, :, 1])
+    r = middle(a, (N / 2, N / 2), N); return r and trees(*r)
 
 
 @lru_cache(None)
 def drawn(name):
-    """A drawn part as points with directions, in its own square."""
-    out = []
-    for s in strokes(";".join(PARTS[name]), lambda x, y: (x * 10, y * 10)):
-        if hasattr(s, "p"):
-            out += _sample(s, 20)
-    a = np.array(out); return a[:, :2] / 10, a[:, 2:]
+    """A drawn part as points with directions, in its own square. The third number marks a loose end: 1 the last point of a stroke, -1 the first."""
+    out = []; own = []
+    for k, s in enumerate(s for s in strokes(";".join(PARTS[name]), lambda x, y: (x * 10, y * 10)) if hasattr(s, "p")):
+        v = _sample(s, 24); out += v; own += [k] * len(v)
+    a = np.array(out); P, own = a[:, :2] / 10, np.array(own); end = np.zeros(len(P))
+    for k in set(own):
+        i = np.flatnonzero(own == k); rest = P[own != k]
+        for j, way in ((i[0], -1), (i[-1], 1)):
+            if np.linalg.norm(P[i[0]] - P[i[-1]]) > 3 and (not len(rest) or np.linalg.norm(rest - P[j], axis=1).min() > 4):
+                end[j] = way
+    return P, np.c_[a[:, 2:4], end]
 
 
 def norm(P):
@@ -131,8 +169,8 @@ def shape(node):
 def build(kids, B):
     Ps, Ts, L = [], [], []
     for (P, T, _, ls), b in zip(kids, B):
-        o = np.array(b[:2]); s = np.array([b[2] - b[0], b[3] - b[1]]); Ps.append(o + P * s); T = T * s if min(s) > .5 else T
-        Ts.append(T / np.maximum(np.linalg.norm(T, axis=1, keepdims=True), 1e-6)); L += [(n, (o[0] + m[0] * s[0], o[1] + m[1] * s[1], m[2] * s[0], m[3] * s[1])) for n, m in ls]
+        o = np.array(b[:2]); s = np.array([b[2] - b[0], b[3] - b[1]]); Ps.append(o + P * s); t = T[:, :2] * s ** .6 if min(s) > .5 else T[:, :2]
+        Ts.append(np.c_[t / np.maximum(np.linalg.norm(t, axis=1, keepdims=True), 1e-6), T[:, 2]]); L += [(n, (o[0] + m[0] * s[0], o[1] + m[1] * s[1], m[2] * s[0], m[3] * s[1])) for n, m in ls]
     return Ps, Ts, L
 
 
@@ -141,7 +179,7 @@ def guess(op, kids):
     f = (6, 6, 94, 94)
     if op not in "⿰⿲⿱⿳":
         return [list(b) for b in {"⿴": [f, (27, 28, 73, 76)], "⿵": [f, (26, 36, 74, 90)], "⿶": [f, (28, 8, 72, 72)], "⿷": [f, (26, 22, 90, 76)], "⿸": [f, (26, 28, 94, 94)], "⿹": [f, (8, 36, 68, 92)],
-                                 "⿺": [f, (38, 6, 94, 74)]}.get(op, [f, f])]
+                                 "⿺": [f, (38, 6, 94, 74)]}.get(op, [f] * len(kids))]
     ax = 0 if op in "⿰⿲" else 1; B = [list(f) for _ in kids]
     w = np.array([max(.6, np.abs(T[:, 1 - ax]).sum() / (sz[1 - ax] / 2)) ** .62 * (.35 + .65 * min(1, sz[ax] / 88)) for _, T, sz, _ in kids]); w = w / sum(w) * (88 - 8 * (len(kids) - 1)); x = 6
     for b, v in zip(B, w):
@@ -149,30 +187,55 @@ def guess(op, kids):
     return B
 
 
-def fit(kids, B, Q, rounds=14):
-    """Moves and stretches the boxes until our points lie on the published strokes Q. Returns them and the average distance."""
-    B = [list(b) for b in B]; tq = cKDTree(Q); own = np.concatenate([[k] * len(kid[0]) for k, kid in enumerate(kids)]); U = np.concatenate([k[0] for k in kids])
+@lru_cache(None)
+def least(name):
+    """How small a part may get, width and height: its parallel strokes need room."""
+    P, T = drawn(name); out = []
+    for ax in (0, 1):
+        v = np.sort(P[np.abs(T[:, 1 - ax]) > .92 * np.hypot(T[:, 0], T[:, 1]), ax]); out.append(max(4, 7 * (np.diff(v) > 6).sum()))
+    return out
+
+
+def fit(kids, B, Q, rounds=14, reach=26, rough=False):
+    """Moves and stretches the boxes until our points lie on the published strokes Q. Returns them and the average distance. rough: with fewer points, to choose between trials."""
+    B = np.array(B, float); Q, E, tq, te, *few = Q; Q, tq = few if rough else (Q, tq); K = len(kids); own = np.repeat(np.arange(K), [len(k[0]) for k in kids]); U = np.concatenate([k[0] for k in kids]); T = np.concatenate([k[1] for k in kids])
+    if rough:
+        some = (np.arange(len(U)) % 2 == 0) | (T[:, 2] != 0); own, U, T = own[some], U[some], T[some]
+    room = np.array([least(k[3][0][0]) if len(k[3]) == 1 else (4, 4) for k in kids])
+    flat = np.array([k[2] <= 1 for k in kids]); j = np.flatnonzero(T[:, 2]); m = min(3, len(E)) if te is not None and len(j) else 0; Uj, oj = U[j], own[j]
     for n in range(rounds):
-        Ps, Ts, _ = build(kids, B); F = np.concatenate([feats(p, t) for p, t in zip(Ps, Ts)]); d1, i1 = tq.query(F); d2, i2 = cKDTree(F).query(Q)
-        cap = max(6, 26 - 2 * n); w1 = np.where(d1 < cap, 1, .15); w2 = np.where(d2 < cap, 1, .15)
-        for k, kid in enumerate(kids):
-            a = own == k; b = own[i2] == k
-            for ax in (0, 1):
-                u = np.r_[U[a, ax], U[i2[b], ax]]; v = np.r_[Q[i1[a], ax], Q[b, ax]]; w = np.r_[w1[a], w2[b]]
-                if len(u) < 4:
-                    continue
-                if kid[2][ax] <= 1:                         # a straight stroke: only its place
-                    B[k][ax] = B[k][ax + 2] = (w * v).sum() / w.sum(); continue
-                A = np.c_[1 - u, u]; hold = .03 * w.sum() + 1e-6
-                s = np.linalg.solve((A * w[:, None]).T @ A + hold * np.eye(2), (A * w[:, None]).T @ v + hold * np.array([B[k][ax], B[k][ax + 2]]))
-                if s[1] - s[0] > 4:
-                    B[k][ax], B[k][ax + 2] = s
+        size = B[:, 2:] - B[:, :2]; X = B[own, :2] + U * size[own]; D = T[:, :2] * np.where(size.min(1, keepdims=True) > .5, np.maximum(size, 1e-6) ** .6, 1)[own]; D /= np.maximum(np.sqrt((D * D).sum(1, keepdims=True)), 1e-6)
+        F = feats(X, D); d1, i1 = tq.query(F); d2, i2 = cKDTree(F, balanced_tree=False, compact_nodes=False).query(Q)
+        cap = max(6, reach - 2 * n); w1 = np.where(d1 < cap, 1, .15); w2 = np.where(d2 < cap, 1, .15)
+        o, u, v, w = [own, own[i2]], [U, U[i2]], [Q[i1, :2], Q[:, :2]], [w1, w2]
+        if m:                                               # a loose end belongs to a loose end that points the same way: this gives the length of a stroke
+            d, i = te.query(X[j], k=m); d, i = d.reshape(-1, m), i.reshape(-1, m); same = np.einsum("nki,ni->nk", E[i][:, :, 2:], D[j] * T[j, 2:]); d = np.where(same > .35, d, 99); b = d.argmin(1); r = np.arange(len(j))
+            o.append(oj); u.append(Uj); v.append(E[i[r, b], :2]); w.append(np.where(d[r, b] < max(10, cap * .7), ENDS, 0))
+        o, u, v, w = np.concatenate(o), np.concatenate(u), np.concatenate(v), np.concatenate(w); total = np.bincount(o, w, K); some = np.bincount(o, minlength=K) > 3; hold = .03 * total + 1e-6
+        for ax in (0, 1):
+            x, y = u[:, ax], v[:, ax]; wx = w * x; add = lambda z: np.bincount(o, z, K); sx, sxx, sy, sxy = add(wx), add(wx * x), add(w * y), add(wx * y)
+            a, c = total - 2 * sx + sxx + hold, sxx + hold; b = sx - sxx; p, q = sy - sxy + hold * B[:, ax], sxy + hold * B[:, ax + 2]; det = a * c - b * b      # least squares for the two sides of each box
+            lo, hi = (c * p - b * q) / det, (a * q - b * p) / det; one = flat[:, ax]; go = some & ~one & (hi - lo > room[:, ax])
+            B[go, ax], B[go, ax + 2] = lo[go], hi[go]; go = some & one; B[go, ax] = B[go, ax + 2] = (sy / np.maximum(total, 1e-9))[go]      # a straight stroke: only its place
+    if K > 1:                                               # two parts must not lie on the same published stroke
+        q = Q[i1[d1 < 6]]; o = own[d1 < 6]; key = (q[:, 0] // 4 * 30 + q[:, 1] // 4) * 9 + np.round(np.arctan2(q[:, 3], q[:, 2]) * 4 / np.pi) + 4
+        hit = np.unique(np.column_stack((key, o)), axis=0); u, n = np.unique(hit[:, 0], return_counts=True); twice = 6 * max(0, (n > 1).mean() - .06) if len(u) else 0
+        names = [k[3][0][0] if len(k[3]) == 1 else None for k in kids]; size = np.maximum(B[:, 2:] - B[:, :2], 1)
+        twice += sum(.6 * (np.abs(np.log(size[a] / size[b])).max() > .6) for a in range(K) for b in range(a) if names[a] and names[a] == names[b])      # and a part that comes twice keeps about the same size
+    else:
+        twice = 0
+    B = B.tolist()
     for b in B:
         for ax in (0, 1):
             lo, hi = sorted((b[ax], b[ax + 2])); flat = hi - lo < 1; b[ax], b[ax + 2] = max(lo, 4), min(hi, 97)
             if flat:
                 b[ax] = b[ax + 2] = min(max(lo, 4), 97)
-    return B, float(np.mean(np.minimum(np.r_[d1, d2], 20)))
+    return B, float(np.mean(np.minimum(np.concatenate((d1, d2)), 20))) + twice
+
+
+def book(c):
+    """The charts of Unicode show book type. Its thin and thick strokes and small feet never lie as close to our lines as the published sans fonts do."""
+    return .9 if isinstance(c, str) and ord(c[0]) > 0x1FFFF else 0
 
 
 @lru_cache(None)
@@ -189,40 +252,90 @@ def layout(node):
                 continue
             if r and (best is None or r[5] < best[5] * .93):
                 best = r
-            if best and best[5] < 1.6:
+            if best and best[5] < 1.6 + book(node):
                 break
     return best
+
+
+def opened(names, kids, B, node):
+    """A component that is no character of its own cannot be measured alone: its parts are fitted in the character instead."""
+    names, kids, B = list(names), list(kids), [list(b) for b in B]
+    while (k := next((k for k, x in enumerate(names) if x not in PARTS and (not isinstance(x, str) or target(x, 0) is None) and layout(x) and len(kids) < 9), None)) is not None:
+        r = layout(names[k]); lo, sz = norm(r[0]); b = B[k]; sx, sy = (b[2] - b[0]) / sz[0], (b[3] - b[1]) / sz[1]
+        B[k:k + 1] = [[b[0] + (q[0] - lo[0]) * sx, b[1] + (q[1] - lo[1]) * sy, b[0] + (q[2] - lo[0]) * sx, b[1] + (q[3] - lo[1]) * sy] for q in r[3]]
+        kids[k:k + 1] = [shape(q) for q in r[4]]; names[k:k + 1] = r[4]
+    return names, kids, B
 
 
 def arrange(tr, node):
     op = tr[0]; names = [variant(k, op, i) for i, k in enumerate(tr[1:])]; kids = [shape(k) for k in names]
     if any(k is None for k in kids):
         return None
-    B = guess(op, kids); err = 0
-    while node:                                             # a component that is no character of its own cannot be measured alone: fit its parts here instead
-        k = next((k for k, x in enumerate(names) if x not in PARTS and (not isinstance(x, str) or target(x, 0) is None) and layout(x) and len(kids) < 9), None)
-        if k is None:
+    first = [guess(op, kids)]; whole = [6.0, 6.0, 94.0, 94.0]
+    if node and len(kids) == 2 and op in "⿰⿱⿺⿸⿵":            # it may settle in the wrong place: also start with other shares of the room
+        first += [{"⿰": [[6, 6, x - 4, 94], [x + 4, 6, 94, 94]], "⿱": [[6, 6, 94, x - 4], [6, x + 4, 94, 94]], "⿺": [whole, [x + 8, 6, 94, 78]], "⿸": [whole, [26, x, 94, 94]], "⿵": [whole, [20, x, 80, 94]]}[op] for x in (50, 28, 40, 60, 72)]
+    B, err = first[0], 0
+    if node:
+        best = None
+        for n, b in enumerate(first):
+            r = opened(names, kids, b, node); r = (*r[:2], *settle(r[1], r[2], node, rounds=9, rough=True))
+            if best is None or r[3] < best[3] * (.95 if n else 1):
+                best = r
+            if best[3] < 1.5 + book(node):
+                break
+        names, kids, B, err = best; B, err = settle(kids, B, node, rounds=8, reach=16)
+    Ps, Ts, L = build(kids, B)
+    if node and 1 < len(L) < 16:                    # then every drawn part by itself, a short way from where its component put it
+        ks = [shape(n) for n, _ in L]; bs = [[m[0] + lo[0] * m[2], m[1] + lo[1] * m[3], m[0] + hi[0] * m[2], m[1] + hi[1] * m[3]] for (n, m), (lo, hi) in ((l, (lambda P: (P.min(0), P.max(0)))(drawn(l[0])[0])) for l in L)]
+        bs, e = settle(ks, bs, node, rounds=10, reach=12)
+        if e > 1.2 + book(node):
+            bs, e = settle(ks, jolt(ks, bs, node), node, rounds=10, reach=10)
+        if e < err:
+            B, kids, names, err = bs, ks, [n for n, _ in L], e; Ps, Ts, L = build(kids, B)
+    return np.concatenate(Ps), np.concatenate(Ts), L, [list(map(float, b)) for b in B], names, err
+
+
+def jolt(kids, B, c):
+    """A part can stop one stroke too high or too low, because its strokes look alike. Push each part a little, and keep what fits better."""
+    best = None
+    for Q in (target(c, k) for k in range(len(FT))):
+        if Q is not None:
+            r = fit(kids, B, Q, 2, 8, True)
+            if best is None or r[1] < best[1]:
+                best = (*r, Q)
+    B, e, Q = best
+    for step in (1, 2):
+        old = e
+        for k, kid in sorted(enumerate(kids), key=lambda x: -len(x[1][0])):
+            x0, y0, x1, y1 = B[k]; w, h = x1 - x0, y1 - y0; tries = [(x0, y0 + v, x1, y1 + v) for v in (-9, 9)] + [(x0 + v, y0, x1 + v, y1) for v in (-9, 9)]
+            tries += [(x0, y0, x1, y0 + .6 * h), (x0, y1 - .6 * h, x1, y1)] * int(h > 20) + [(x0, y0, x0 + .6 * w, y1), (x1 - .6 * w, y0, x1, y1)] * int(w > 20) + [(x0, y0 - .5 * h, x1, y1), (x0, y0, x1, y1 + .5 * h)] * int(3 < h < 50) + [(x0 - .5 * w, y0, x1, y1), (x0, y0, x1 + .5 * w, y1)] * int(3 < w < 50)
+            for b in tries[: 8 if len(kids) > 7 else None]:
+                C, f = fit(kids, [*B[:k], list(b), *B[k + 1:]], Q, 5, 12, True)
+                if f < e * .97:
+                    B, e = C, f
+        if step == 1 and e > 1.8 + book(c) and len(kids) < 6:         # two parts that lie on each other: share their room out again
+            for k in range(len(kids)):
+                for l in range(len(kids)):
+                    for ax in (0, 1):
+                        lo, hi = min(B[k][ax], B[l][ax]), max(B[k][ax + 2], B[l][ax + 2])
+                        if k == l or hi - lo < 30 or min(B[k][ax + 2], B[l][ax + 2]) - max(B[k][ax], B[l][ax]) < 8:
+                            continue
+                        for part in (.33, .5, .67):
+                            C = [list(b) for b in B]; C[k][ax], C[k][ax + 2] = lo, lo + part * (hi - lo) - 3; C[l][ax], C[l][ax + 2] = lo + part * (hi - lo) + 3, hi
+                            C, f = fit(kids, C, Q, 6, 14, True)
+                            if f < e * .97:
+                                B, e = C, f
+        if e < 1 + book(c) or e > old * .97:
             break
-        r = layout(names[k]); lo, sz = norm(r[0]); b = B[k]; sx, sy = (b[2] - b[0]) / sz[0], (b[3] - b[1]) / sz[1]
-        B[k:k + 1] = [[b[0] + (q[0] - lo[0]) * sx, b[1] + (q[1] - lo[1]) * sy, b[0] + (q[2] - lo[0]) * sx, b[1] + (q[3] - lo[1]) * sy] for q in r[3]]
-        kids[k:k + 1] = [shape(q) for q in r[4]]; names[k:k + 1] = r[4]
-    B, err = settle(kids, B, node) if node else (B, 0)
-    if err > 2.6 and len(kids) == 2 and op in "⿰⿱⿺⿸⿵":         # it may have settled in the wrong place: start again with other shares of the room
-        whole = [6.0, 6.0, 94.0, 94.0]
-        for share in (28, 40, 60, 72):
-            S = {"⿰": [[6, 6, share - 4, 94], [share + 4, 6, 94, 94]], "⿱": [[6, 6, 94, share - 4], [6, share + 4, 94, 94]], "⿺": [whole, [share + 8, 6, 94, 78]], "⿸": [whole, [26, share, 94, 94]], "⿵": [whole, [20, share, 80, 94]]}[op]
-            S, e = settle(kids, S, node)
-            if e < err * .95:
-                B, err = S, e
-    Ps, Ts, L = build(kids, B); return np.concatenate(Ps), np.concatenate(Ts), L, [list(map(float, b)) for b in B], names, err
+    return B
 
 
-def settle(kids, B, c):
+def settle(kids, B, c, **how):
     """The boxes in each published font, averaged without the fonts that draw another form of the character."""
-    res = [fit(kids, B, Q) for Q in (target(c, k) for k in range(len(FT))) if Q is not None]
+    res = [fit(kids, B, Q, **how) for Q in (target(c, k) for k in range(len(FT))) if Q is not None]
     if not res:
         return B, 0
-    e = np.array([r[1] for r in res]); good = e < e.min() * 1.5 + .3
+    e = np.array([r[1] for r in res]); good = e < e.min() * 1.5 + .3; first = np.array(res[int(e.argmin())][0]); good &= np.array([np.abs(np.array(r[0]) - first).max() < 13 for r in res])      # and no average of two different answers
     return np.average([r[0] for r, g in zip(res, good) if g], axis=0, weights=(1 / (e + .3) ** 2)[good]), float(e.min())
 
 
@@ -233,12 +346,16 @@ def place(c):
         if x not in PARTS and layout(x) is None:
             return c, None, None
         P, T = drawn(x) if x in PARTS else layout(x)[:2]; lo, sz = norm(P); kid = shape(x); B, e = settle([kid], [[*lo, *(lo + np.where(sz > 1, sz, 0))]], c); return c, build([kid], B)[2], e
-    r = layout(c) if ready(c) else None; return c, r and r[2], r[5] if r else None
+    try:
+        r = layout(c) if ready(c) else None
+    except ValueError as e:                                # one odd composition must not stop a run of hours: the character is listed as not made
+        print(f"{c} {compositions(c)}: {e}", flush=True); return c, None, None
+    return c, r and r[2], r[5] if r else None
 
 
 def everything(chars):
     from multiprocessing import get_context
-    with get_context("fork").Pool() as pool:
+    with get_context("fork").Pool(maxtasksperchild=25) as pool:
         return pool.map(place, sorted(chars), chunksize=20)
 
 

@@ -1,3 +1,0 @@
-# Old Kana: checks not passed yet. check | most misses allowed | reason
-description | 676 | An even line closes or opens other loops than the brush of the one published font does. More in docs/overseas/japanese-chinese.md. Light 111: 𛀂 𛀅 𛀉 𛀍 𛀏 𛀐 𛀗 𛀛 𛀝 𛀞 𛀟 𛀡 and more; Regular 150: 𛀂 𛀈 𛀉 𛀌 𛀍 𛀎 𛀏 𛀐 𛀓 𛀔 𛀗 𛀘 and more; Regular tiny text 150: 𛀂 𛀈 𛀉 𛀌 𛀍 𛀎 𛀏 𛀐 𛀓 𛀔 𛀗 𛀘 and more; ExtraBold 265: 𛀂 𛀅 𛀇 𛀈 𛀊 𛀋 𛀌 𛀍 𛀎 𛀐 𛀓 𛀔 and more
-zoom | 85 | Small notches where strokes cross at a narrow angle. All 85 were looked at and accepted. More in docs/overseas/japanese-chinese.md. 𛀐 𛀔 𛀕 𛀜 𛀝 𛀟 𛀤 𛀧 𛀩 𛀫 𛀰 𛀱 and more

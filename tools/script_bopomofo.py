@@ -25,7 +25,7 @@ WORDS = {u: ud.name(chr(u)).lower() for u, _ in LETTERS.values()}
 ABOUT = ("Bopomofo letters are simple parts of old Chinese characters. Each fills a square. A ring at the end of a stroke marks a sound of Min Nan or Hakka that Mandarin does not have.\n"
          "Small letters at the lower left are sounds that end a syllable.")
 _l = list(BOPOMOFO); _s = _l[:21]; _m = _l[21:37]
-QA = dict(code="Bopo", ocr=None, letters=_l[:40], ref="ㄖ", joined=False, marks=[], rivals=lambda c: _l[:40], room=(-260, 1010),
+QA = dict(strokes=True, code="Bopo", ocr=None, letters=_l[:40], ref="ㄖ", joined=False, marks=[], rivals=lambda c: _l[:40], room=(-260, 1010),
           trusted=["npm/noto-sans-cjk-tc", "npm/wqy-microhei", "droid/DroidSansFallbackFull.ttf"], words=" ".join(a + b + c for a, b, c in zip(_s * 4, (_m * 6)[::1], (_m * 6)[5:])), pointed="ㄖㄣ ㄖㄣ ㄕㄥ ㄦ ㄗ ㄧㄡ ㆠㆡㆢㆣ")
 UNSEEN_OK = True                                           # some rare signs are in no published font: they are listed at the top of the description
 ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "ㄅㄆㄉㄋㄌㄎㄐㄘㄛㄜㄞㄢㄣㄥㄪㄯㆠㆢㆣㆪㆴㆵㆸ", "where two strokes meet": "ㄊㄔㆨㆫㆮㆳ"}      # looked at zoomed in (qa_zoom.py)

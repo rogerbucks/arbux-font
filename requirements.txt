@@ -11,3 +11,5 @@ numpy
 scipy
 uharfbuzz>=0.40
 ttfautohint-py
+scikit-image
+pypdfium2
