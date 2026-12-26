@@ -10,7 +10,7 @@ import ast, functools, glob, json, os, re, subprocess, sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(TOOLS)
 SAMPLE = ("hebrew", "thai", "hindi", "bopomofo", "cherokee", "nko", "yezidi", "tibetan")      # points, stacked signs, headline, square, small alphabet, joined, known misses, invisible characters
-ENGINE = {"glyphs", "skeleton", "build_script", "build_var", "varstroke", "spacing", "slim", "qa_script", "qa_describe", "qa_zoom", "qa_signs", "check_script", "changed_scripts", "get_trusted"}
+ENGINE = {"glyphs", "skeleton", "build_script", "build_var", "varstroke", "spacing", "slim", "qa_script", "qa_describe", "qa_zoom", "qa_signs", "qa_weight", "check_script", "changed_scripts", "get_trusted"}
 MANY = 12
 
 
