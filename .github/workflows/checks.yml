@@ -116,6 +116,8 @@ jobs:
           exit $failed
       - name: Build Easy Read from Sans
         run: python tools/build_easy.py
+      - name: Build Joined from the masters of Sans
+        run: python tools/build_joined.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: fonts
@@ -152,6 +154,12 @@ jobs:
             run: >-
               fontbakery check-universal --succinct -x fontdata_namecheck -l FAIL -e FAIL
               build/var/ArbuxEasyRead*.ttf
+          - name: Font Bakery, Joined
+            run: >-
+              fontbakery check-universal --succinct -x fontdata_namecheck -l FAIL -e FAIL
+              build/var/ArbuxJoined*.ttf
+          - name: Joined letters connect
+            run: python tools/qa_joined.py
           - name: Single-weight and Micro fonts build
             run: python tools/build_micro.py && python tools/build_static.py && python tools/qa_integrity.py static
           - name: Colour emoji build and pass their checks

@@ -1,4 +1,4 @@
-"""Static fonts from the variable fonts: every named weight, upright and italic, Sans, Mono and Easy Read.
+"""Static fonts from the variable fonts: every named weight, upright and italic, Sans, Mono, Easy Read and Joined.
 
 Overlaps are removed (static renderers expect it), then each font is hinted with ttfautohint
 for crisp small sizes on Windows / low-DPI screens. Output: TTF, WOFF2 and OTF in build/var/static/.
@@ -68,6 +68,12 @@ def _ybounds(font):
     return y0, y1
 
 
+def pinned(src, wght, **options):
+    """A variable font held at one weight, at text size if it has sizes."""
+    font = TTFont(src)
+    return instantiateVariableFont(font, {a.axisTag: {"wght": wght, "opsz": 16}[a.axisTag] for a in font["fvar"].axes}, **options)
+
+
 def family_win(srcs):
     """One usWinAscent/Descent for the whole family, covering every glyph of every weight and style
     (Windows clips outside it; Font Bakery wants it identical across the family)."""
@@ -76,7 +82,7 @@ def family_win(srcs):
         vf = TTFont(src)
         asc, desc = max(asc, vf["OS/2"].usWinAscent), max(desc, vf["OS/2"].usWinDescent)
         for w in (200, 800):
-            y0, y1 = _ybounds(instantiateVariableFont(TTFont(src), {"wght": w, "opsz": 16}))
+            y0, y1 = _ybounds(pinned(src, w))
             asc, desc = max(asc, round(y1)), max(desc, round(-y0))
     return asc, desc
 
@@ -132,6 +138,12 @@ def weights(fam):
     return [(v, n) for v, n in WEIGHTS if fam != "ArbuxEasyRead" or v in build_easy.NAMED]
 
 
+def source(fam, italic):
+    """The variable font that a static font is cut from. Joined has one drawing for every size, and is never slimmed."""
+    lean = "-Italic" if italic else ""
+    return f"{bv.OUT}/{fam}{lean}[wght].ttf" if fam == "ArbuxJoined" else f"{bv.OUT}/unslimmed/{fam}{lean}[opsz,wght].ttf"
+
+
 def style_name(w, italic):
     return (("Italic" if w == "Regular" else w + "Italic") if italic else w)
 
@@ -173,9 +185,8 @@ def save_otf(ttf, path):
 def instance(fam, italic, wv, wn, win):
     """One named weight: hinted TTF, WOFF2 and unhinted OTF."""
     ps = f"{fam}-{style_name(wn, italic)}"
-    src = f"{bv.OUT}/unslimmed/{fam}{'-Italic' if italic else ''}[opsz,wght].ttf"   # simple glyphs: safest for hinting
-    st = instantiateVariableFont(TTFont(src), {"wght": wv, "opsz": 16}, overlap=OverlapMode.KEEP_AND_SET_FLAGS,
-                                 updateFontNames=False)
+    # simple glyphs: safest for hinting
+    st = pinned(source(fam, italic), wv, overlap=OverlapMode.KEEP_AND_SET_FLAGS, updateFontNames=False)
     remove_overlaps(st)
     fit_win_metrics(st, win)
     famname = {"ArbuxEasyRead": "Arbux Easy Read"}.get(fam, fam.replace("Arbux", "Arbux "))
@@ -213,8 +224,8 @@ def instance(fam, italic, wv, wn, win):
 def main():
     os.makedirs(OUT, exist_ok=True)
     jobs = []
-    for fam in ("ArbuxSans", "ArbuxMono", "ArbuxEasyRead"):
-        srcs = {i: f"{bv.OUT}/unslimmed/{fam}{'-Italic' if i else ''}[opsz,wght].ttf" for i in (False, True)}
+    for fam in ("ArbuxSans", "ArbuxMono", "ArbuxEasyRead", "ArbuxJoined"):
+        srcs = {i: source(fam, i) for i in (False, True)}
         srcs = {i: p for i, p in srcs.items() if os.path.exists(p)}
         win = family_win(srcs.values())
         jobs += [(fam, i, wv, wn, win) for i in srcs for wv, wn in weights(fam)]
