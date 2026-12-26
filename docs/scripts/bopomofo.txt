@@ -1,0 +1,89 @@
+BOPOMOFO: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 3 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Bopomofo letters are simple parts of old Chinese characters. Each fills a square. A ring at the end of a stroke marks a sound of Min Nan or Hakka that Mandarin does not have.
+Small letters at the lower left are sounds that end a syllable.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+Measured on one font only, because hardly any font has them: U+02EA U+02EB U+312A U+312B U+312C U+312D U+312E U+312F U+31A0 U+31A1 U+31A2 U+31A3 U+31A4 U+31A5 U+31A6 U+31A7 U+31A8 U+31A9 U+31AA U+31AB U+31AC U+31AD U+31AE U+31AF U+31B0 U+31B1 U+31B2 U+31B3 U+31B4 U+31B5 U+31B6 U+31B7 U+31B8 U+31B9 U+31BA U+31BB
+In no published font we have, so not measured and not listed: U+31BC U+31BD U+31BE U+31BF
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+02EA | ˪ | letter | none | normal | no | 1 | modifier letter yin departing tone mark
+U+02EB | ˫ | letter | none | normal | no | 1 | modifier letter yang departing tone mark
+U+3105 | ㄅ | letter | none | normal | no | 1 | bopomofo letter b
+U+3106 | ㄆ | letter | none | normal | yes/no | 1 | bopomofo letter p
+U+3107 | ㄇ | letter | none | normal | no | 1 | bopomofo letter m
+U+3108 | ㄈ | letter | none | normal | no | 1 | bopomofo letter f
+U+3109 | ㄉ | letter | none | normal | yes/no | 1 | bopomofo letter d
+U+310A | ㄊ | letter | none | normal | yes/no | 1 | bopomofo letter t
+U+310B | ㄋ | letter | none | normal | no | 1 | bopomofo letter n
+U+310C | ㄌ | letter | none | normal | yes/no | 1 | bopomofo letter l
+U+310D | ㄍ | letter | none | normal | yes/no | 2 | bopomofo letter g
+U+310E | ㄎ | letter | none | normal | no | 1 | bopomofo letter k
+U+310F | ㄏ | letter | none | normal | yes/no | 1 | bopomofo letter h
+U+3110 | ㄐ | letter | none | normal | yes/no | 1 | bopomofo letter j
+U+3111 | ㄑ | letter | none | normal | yes/no | 1 | bopomofo letter q
+U+3112 | ㄒ | letter | none | normal | yes/no | 1 | bopomofo letter x
+U+3113 | ㄓ | letter | none | normal | no | 1 | bopomofo letter zh
+U+3114 | ㄔ | letter | none | normal/tall | yes/no | 2 | bopomofo letter ch
+U+3115 | ㄕ | letter | none | normal | yes/no | 1 | bopomofo letter sh
+U+3116 | ㄖ | letter | middle middle | normal | no | 2 | bopomofo letter r
+U+3117 | ㄗ | letter | none | normal | yes/no | 1 | bopomofo letter z
+U+3118 | ㄘ | letter | none | normal | yes/no | 1 | bopomofo letter c
+U+3119 | ㄙ | letter | none | normal | no | 1 | bopomofo letter s
+U+311A | ㄚ | letter | none | normal | no | 1 | bopomofo letter a
+U+311B | ㄛ | letter | none | normal | no | 1 | bopomofo letter o
+U+311C | ㄜ | letter | none | normal | no | 1 | bopomofo letter e
+U+311D | ㄝ | letter | none | normal | no | 1 | bopomofo letter eh
+U+311E | ㄞ | letter | top left/middle? | normal | yes/no | 1 | bopomofo letter ai
+U+311F | ㄟ | letter | none | normal | no | 1 | bopomofo letter ei
+U+3120 | ㄠ | letter | none | normal | yes/no | 1 | bopomofo letter au
+U+3121 | ㄡ | letter | none | normal | yes/no | 1 | bopomofo letter ou
+U+3122 | ㄢ | letter | middle/top middle? | normal | yes/no | 1 | bopomofo letter an
+U+3123 | ㄣ | letter | none | normal | yes/no | 1 | bopomofo letter en
+U+3124 | ㄤ | letter | none | normal | yes/no | 1 | bopomofo letter ang
+U+3125 | ㄥ | letter | none | normal | no | 1 | bopomofo letter eng
+U+3126 | ㄦ | letter | none | normal | yes/no | 2 | bopomofo letter er
+U+3127 | ㄧ | letter | none | normal | no | 1 | bopomofo letter i
+U+3128 | ㄨ | letter | none | normal | no | 1 | bopomofo letter u
+U+3129 | ㄩ | letter | none | normal | yes/no | 1 | bopomofo letter iu
+U+312A | ㄪ | letter | none | normal | no | 1 | bopomofo letter v
+U+312B | ㄫ | letter | none | normal | no | 1 | bopomofo letter ng
+U+312C | ㄬ | letter | none | normal | no | 1 | bopomofo letter gn
+U+312D | ㄭ | letter | none | normal | yes/no | 1 | bopomofo letter ih
+U+312E | ㄮ | letter | none | normal | no | 2 | bopomofo letter o with dot above
+U+312F | ㄯ | letter | none | normal | no | 1 | bopomofo letter nn
+U+31A0 | ㆠ | letter | bottom middle/right | normal | yes/no | 1 | bopomofo letter bu
+U+31A1 | ㆡ | letter | bottom left/middle | normal | yes | 1 | bopomofo letter zi
+U+31A2 | ㆢ | letter | bottom middle/right | normal | yes | 1 | bopomofo letter ji
+U+31A3 | ㆣ | letter | bottom right | normal | yes/no | 2 | bopomofo letter gu
+U+31A4 | ㆤ | letter | none | normal | no | 1 | bopomofo letter ee
+U+31A5 | ㆥ | letter | bottom right | normal | yes | 1 | bopomofo letter enn
+U+31A6 | ㆦ | letter | none | normal | no | 1 | bopomofo letter oo
+U+31A7 | ㆧ | letter | bottom/middle right | normal | no | 1 | bopomofo letter onn
+U+31A8 | ㆨ | letter | none | normal | no | 1 | bopomofo letter ir
+U+31A9 | ㆩ | letter | bottom left/middle | normal | yes/no | 1 | bopomofo letter ann
+U+31AA | ㆪ | letter | middle/top right | normal | no | 1 | bopomofo letter inn
+U+31AB | ㆫ | letter | bottom right | normal | no | 1 | bopomofo letter unn
+U+31AC | ㆬ | letter | none | normal | no | 1 | bopomofo letter im
+U+31AD | ㆭ | letter | none | normal | yes/no | 1 | bopomofo letter ngg
+U+31AE | ㆮ | letter | bottom left | normal | no | 1 | bopomofo letter ainn
+U+31AF | ㆯ | letter | bottom right | normal | yes/no | 1 | bopomofo letter aunn
+U+31B0 | ㆰ | letter | none | normal | yes/no | 1 | bopomofo letter am
+U+31B1 | ㆱ | letter | none | normal | yes/no | 1 | bopomofo letter om
+U+31B2 | ㆲ | letter | none | normal | no | 1 | bopomofo letter ong
+U+31B3 | ㆳ | letter | bottom left/middle | normal | yes/no | 1 | bopomofo letter innn
+U+31B4 | ㆴ | letter | none | normal | no | 1 | bopomofo final letter p
+U+31B5 | ㆵ | letter | none | normal | yes/no | 1 | bopomofo final letter t
+U+31B6 | ㆶ | letter | none | normal | yes/no | 1 | bopomofo final letter k
+U+31B7 | ㆷ | letter | none | normal | yes | 1 | bopomofo final letter h
+U+31B8 | ㆸ | letter | none | normal | no | 1 | bopomofo letter gh
+U+31B9 | ㆹ | letter | none | normal | no | 1 | bopomofo letter lh
+U+31BA | ㆺ | letter | none | normal | no | 1 | bopomofo letter zy
+U+31BB | ㆻ | letter | none | normal | yes/no | 2 | bopomofo final letter g

@@ -63,11 +63,13 @@ def facts(c, fonts, ref):
 
 
 def main(script):
-    mod = importlib.import_module(f"script_{script}"); cfg = qa.config(script); fonts = {p: set(TTFont(p).getBestCmap()) for p in cfg["trusted"]}; rows, one = [], []; marks = {u: c for u, c, _ in mod.MARKS.values()}
+    mod = importlib.import_module(f"script_{script}"); cfg = qa.config(script); fonts = {p: set(TTFont(p).getBestCmap()) for p in cfg["trusted"]}; rows, one, alone = [], [], []; marks = {u: c for u, c, _ in mod.MARKS.values()}
     for u, words in sorted(mod.WORDS.items()):
         c = chr(u); got = facts(c, fonts, cfg["ref"])
         if got is None and any(u in f for f in fonts.values()):   # the trusted fonts show nothing: a sign that only joins two letters
             got = ("none", "normal", "yes", "1", 0)
+        if got is None and getattr(mod, "UNSEEN_OK", False):
+            alone.append(f"U+{u:04X}"); continue
         if got is None:
             sys.exit(f"U+{u:04X} is in none of the trusted fonts")
         *f, n = got; side = marks.get(u)
@@ -75,6 +77,7 @@ def main(script):
             f = [str(0 if f[0] == "none" else f[0].count(",") + 1), "small", "yes" if side == "bot" else "no", f[3]]
         one += [f"U+{u:04X}"] * (n == 1 and len(fonts) > 1); rows.append(" | ".join([f"U+{u:04X}", "\u25cc" + c if side else c, dict(top="above", bot="below", mid="inside", left="left", right="right").get(side, "letter"), *f, words]))
     note = "" if not one else f"Measured on one font only, because hardly any font has them: {' '.join(one) if len(one) < 60 else f'{len(one)} characters, {one[0]} to {one[-1]}'}\n"
+    note += "" if not alone else f"In no published font we have, so not measured and not listed: {' '.join(alone)}\n"
     out = f"{bs.bv.ROOT}/docs/scripts/{script}.txt"; n = len(fonts)
     open(out, "w").write(HEAD.format(title=script.replace("_", " ").upper(), n=n, s="" if n == 1 else "s", about=mod.ABOUT, one=note) + "\n".join(rows) + "\n"); print(out, len(rows))
 
