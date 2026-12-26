@@ -516,8 +516,9 @@ def real_text(cfg, path, n, script=None):
                 ink.append((f.names[g] in marks, simple(p), g))
             if cfg.get("hanging"):                         # the headline joins the letters on purpose: look at what is under it
                 top = under[w, o]; ink = [(m, (p if m else simple(skia.Op(p, slab(top), skia.kIntersect_PathOp) or skia.Path())), g) for m, p, g in ink]
-            solid = [i for i, x in enumerate(ink) if not x[0]]; joins = {(i, j) for i, j in zip(solid, solid[1:]) if f.names[ink[j][2]].endswith(JOINED + (".low",)) or f.names[ink[i][2]].endswith((".half", "eyelash"))}      # these two are one stroke
-            if t in near and not joins:                           # two letters: their ink must stay clearly apart
+            solid = [i for i, x in enumerate(ink) if not x[0]]; joins = {(i, j) for i, j in zip(solid, solid[1:]) if f.names[ink[j][2]].endswith(JOINED + (".low",)) or f.names[ink[i][2]].endswith((".half", "eyelash")) or "joins" in cfg and cfg["joins"](f.names[ink[i][2]], f.names[ink[j][2]])}      # these two are one stroke
+            joins |= {(i, k) for i, j, k in zip(solid, solid[1:], solid[2:]) if f.names[ink[j][2]] == "conn" and {(i, j), (j, k)} <= joins}      # a plain piece of line between two joined letters
+            if t in near and not joins and len(ink) > 1:                           # two letters: their ink must stay clearly apart
                 gap = min_gap(ink[0][1], ink[1][1])
                 if gap < (30 if cfg.get("hanging") else 45):
                     note("letters closer than 45 units")
