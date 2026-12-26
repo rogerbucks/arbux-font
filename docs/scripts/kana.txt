@@ -1,0 +1,529 @@
+KANA: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 4 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Hiragana are flowing letters, katakana are straight and angular. Every letter fills a square. Small letters stand at the lower left of the middle.
+Two short strokes at the upper right voice a sound, and a small ring turns h into p.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+Measured on one font only, because hardly any font has them: U+3021 U+3022 U+3023 U+3024 U+3025 U+3026 U+3027 U+3028 U+3029 U+302A U+302B U+302C U+302D U+3038 U+3039 U+303A U+303E U+303F U+332C U+FE10 U+FE13 U+FE14 U+FE15 U+FE16 U+FE17 U+FE18 U+FE31 U+FE32 U+FE33 U+FE34 U+FE37 U+FE38 U+FE39 U+FE3A U+FE3B U+FE3C U+FE3D U+FE3E U+FE47 U+FE48 U+FE49 U+FE4A U+FE4B U+FE4C U+FE4D U+FE4E U+FE4F U+1B000 U+1B001 U+1F200 U+1F201 U+1F202 U+1F213
+In no published font we have, so not measured and not listed: U+1AFF0 U+1AFF1 U+1AFF2 U+1AFF3 U+1AFF5 U+1AFF6 U+1AFF7 U+1AFF8 U+1AFF9 U+1AFFA U+1AFFB U+1AFFD U+1AFFE U+1B11F U+1B120 U+1B121 U+1B122 U+1B132 U+1B150 U+1B151 U+1B152 U+1B155 U+1B164 U+1B165 U+1B166 U+1B167
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+3000 | 　 | letter | none | normal | yes | 1 | ideographic space
+U+3001 | 、 | letter | none | normal | yes/no | 1 | a short stroke down to the right at the lower left
+U+3002 | 。 | letter | bottom middle | normal | yes/no | 1 | a small ring at the lower left
+U+3003 | 〃 | letter | none | normal | no | 2 | ditto mark
+U+3004 | 〄 | letter | none | tall | yes | 1 | japanese industrial standard symbol
+U+3005 | 々 | letter | none | normal/tall | yes/no | 1 | ideographic iteration mark
+U+3006 | 〆 | letter | middle left/middle? | normal/tall | yes/no | 1 | ideographic closing mark
+U+3007 | 〇 | letter | middle/top middle | normal/tall | yes/no | 1 | ideographic number zero
+U+3008 | 〈 | letter | none | tall | yes/no | 1 | left angle bracket
+U+3009 | 〉 | letter | none | tall | yes/no | 1 | right angle bracket
+U+300A | 《 | letter | none | tall | yes/no | 2 | left double angle bracket
+U+300B | 》 | letter | none | tall | yes/no | 2 | right double angle bracket
+U+300C | 「 | letter | none | tall | no | 1 | an upright with a bar to the right at its top
+U+300D | 」 | letter | none | normal | yes/no | 1 | an upright with a bar to the left at its foot
+U+300E | 『 | letter | top left/middle | tall | no | 1 | left white corner bracket
+U+300F | 』 | letter | bottom/middle middle/right | normal | yes/no | 1 | right white corner bracket
+U+3010 | 【 | letter | none | tall | yes/no | 1 | left black lenticular bracket
+U+3011 | 】 | letter | none | tall | yes/no | 1 | right black lenticular bracket
+U+3012 | 〒 | letter | none | normal/tall | yes/no | 2 | postal mark
+U+3013 | 〓 | letter | none | normal/tall | no | 2 | geta mark
+U+3014 | 〔 | letter | none | tall | yes/no | 1 | left tortoise shell bracket
+U+3015 | 〕 | letter | none | tall | yes/no | 1 | right tortoise shell bracket
+U+3016 | 〖 | letter | middle/top left/middle | tall | yes/no | 1 | left white lenticular bracket
+U+3017 | 〗 | letter | middle/top middle/right | tall | yes/no | 1 | right white lenticular bracket
+U+3018 | 〘 | letter | middle/top left/middle | tall | yes | 1 | left white tortoise shell bracket
+U+3019 | 〙 | letter | middle/top middle/right | tall | yes | 1 | right white tortoise shell bracket
+U+301A | 〚 | letter | middle/top left/middle | tall | yes | 1 | left white square bracket
+U+301B | 〛 | letter | middle/top middle/right | tall | yes | 1 | right white square bracket
+U+301C | 〜 | letter | none | normal | no | 1 | wave dash
+U+301D | 〝 | letter | none | tall | no | 2 | reversed double prime quotation mark
+U+301E | 〞 | letter | none | tall | no | 2 | double prime quotation mark
+U+301F | 〟 | letter | none | normal | yes | 2 | low double prime quotation mark
+U+3020 | 〠 | letter | bottom/middle middle?, middle left/middle, middle middle/right | normal | no | 5/6 | postal mark face
+U+3021 | 〡 | letter | none | tall | yes/no | 1 | hangzhou numeral one
+U+3022 | 〢 | letter | none | tall | yes/no | 2 | hangzhou numeral two
+U+3023 | 〣 | letter | none | tall | yes/no | 3 | hangzhou numeral three
+U+3024 | 〤 | letter | none | normal/tall | no | 1 | hangzhou numeral four
+U+3025 | 〥 | letter | bottom/middle middle | tall | no | 1 | hangzhou numeral five
+U+3026 | 〦 | letter | none | normal/tall | no | 2 | hangzhou numeral six
+U+3027 | 〧 | letter | none | tall | no | 3 | hangzhou numeral seven
+U+3028 | 〨 | letter | none | tall | no | 4 | hangzhou numeral eight
+U+3029 | 〩 | letter | none | tall | no | 1 | hangzhou numeral nine
+U+302A | 〪 | letter | under middle | normal | yes | 1 | ideographic level tone mark
+U+302B | 〫 | letter | over middle | tall | no | 1 | ideographic rising tone mark
+U+302C | 〬 | letter | over middle | tall | no | 1 | ideographic departing tone mark
+U+302D | 〭 | letter | under middle | normal | yes | 1 | ideographic entering tone mark
+U+3030 | 〰 | letter | none | normal | no | 1 | wavy dash
+U+3031 | 〱 | letter | none | tall | yes | 1 | vertical kana repeat mark
+U+3032 | 〲 | letter | none | tall | yes | 3 | vertical kana repeat with voiced sound mark
+U+3033 | 〳 | letter | none | normal/tall | yes | 1 | vertical kana repeat mark upper half
+U+3034 | 〴 | letter | none | normal/tall | yes | 3 | vertical kana repeat with voiced sound mark upper half
+U+3035 | 〵 | letter | none | tall | yes/no | 1 | vertical kana repeat mark lower half
+U+3036 | 〶 | letter | middle/top middle | tall | yes | 3 | circled postal mark
+U+3037 | 〷 | letter | none | normal/tall | yes/no | 2 | ideographic telegraph line feed separator symbol
+U+3038 | 〸 | letter | none | tall | yes/no | 1 | hangzhou numeral ten
+U+3039 | 〹 | letter | none | tall | yes/no | 1 | hangzhou numeral twenty
+U+303A | 〺 | letter | none | tall | yes | 1 | hangzhou numeral thirty
+U+303B | 〻 | letter | none | normal/tall | yes/no | 1 | vertical ideographic iteration mark
+U+303C | 〼 | letter | middle/top left/middle, bottom/middle middle/right | normal/tall | no | 1 | masu mark
+U+303D | 〽 | letter | none | normal/tall | yes/no | 1 | part alternation mark
+U+303E | 〾 | letter | none | tall | yes/no | 22 | ideographic variation indicator
+U+303F | 〿 | letter | middle/top middle | tall | no | 2 | ideographic half fill space
+U+3041 | ぁ | letter | bottom/middle middle, bottom left | normal | yes/no | 1 | hiragana letter small a
+U+3042 | あ | letter | middle middle, bottom/middle left | normal/tall | yes/no | 1 | hiragana letter a, 3 strokes
+U+3043 | ぃ | letter | none | normal | no | 2 | hiragana letter small i
+U+3044 | い | letter | none | normal | no | 2 | hiragana letter i, 2 strokes
+U+3045 | ぅ | letter | none | normal | yes/no | 2 | hiragana letter small u
+U+3046 | う | letter | none | normal/tall | yes/no | 2 | hiragana letter u, 2 strokes
+U+3047 | ぇ | letter | none | normal | yes/no | 2 | hiragana letter small e
+U+3048 | え | letter | none | normal/tall | no | 2 | hiragana letter e, 2 strokes
+U+3049 | ぉ | letter | bottom left | normal | yes/no | 2 | hiragana letter small o
+U+304A | お | letter | bottom/middle left | normal/tall | yes/no | 2 | hiragana letter o, 3 strokes
+U+304B | か | letter | none | tall | no | 2 | hiragana letter ka, 3 strokes
+U+304C | が | letter | none | tall | no | 4 | hiragana letter ga
+U+304D | き | letter | none | normal/tall | yes/no | 1/2 | hiragana letter ki, 4 strokes
+U+304E | ぎ | letter | none | tall | yes/no | 3/4 | hiragana letter gi
+U+304F | く | letter | none | normal/tall | yes/no | 1 | hiragana letter ku, 1 stroke
+U+3050 | ぐ | letter | none | normal/tall | yes/no | 3 | hiragana letter gu
+U+3051 | け | letter | none | normal/tall | yes/no | 2 | hiragana letter ke, 3 strokes
+U+3052 | げ | letter | none | tall | yes/no | 4 | hiragana letter ge
+U+3053 | こ | letter | none | normal | no | 2 | hiragana letter ko, 2 strokes
+U+3054 | ご | letter | none | normal/tall | no | 4 | hiragana letter go
+U+3055 | さ | letter | none | normal/tall | no | 1/2 | hiragana letter sa, 3 strokes
+U+3056 | ざ | letter | none | tall | yes/no | 2/3/4 | hiragana letter za
+U+3057 | し | letter | none | normal/tall | yes/no | 1 | hiragana letter si, 1 stroke
+U+3058 | じ | letter | none | normal/tall | yes/no | 3 | hiragana letter zi
+U+3059 | す | letter | middle middle | tall | yes/no | 1 | hiragana letter su, 2 strokes
+U+305A | ず | letter | middle left/middle | tall | yes/no | 3 | hiragana letter zu
+U+305B | せ | letter | none | normal/tall | no | 1 | hiragana letter se, 3 strokes
+U+305C | ぜ | letter | none | tall | no | 3 | hiragana letter ze
+U+305D | そ | letter | none | normal/tall | yes/no | 1 | hiragana letter so, 1 stroke
+U+305E | ぞ | letter | none | normal/tall | yes/no | 3 | hiragana letter zo
+U+305F | た | letter | none | tall | yes/no | 3 | hiragana letter ta, 4 strokes
+U+3060 | だ | letter | none | tall | yes/no | 5 | hiragana letter da
+U+3061 | ち | letter | none | normal/tall | no | 1 | hiragana letter ti, 2 strokes
+U+3062 | ぢ | letter | none | tall | yes/no | 3 | hiragana letter di
+U+3063 | っ | letter | none | normal | no | 1 | hiragana letter small tu
+U+3064 | つ | letter | none | normal | no | 1 | hiragana letter tu, 1 stroke
+U+3065 | づ | letter | none | tall | no | 3 | hiragana letter du
+U+3066 | て | letter | none | normal | no | 1 | hiragana letter te, 1 stroke
+U+3067 | で | letter | none | normal | no | 3 | hiragana letter de
+U+3068 | と | letter | none | normal/tall | no | 1 | hiragana letter to, 2 strokes
+U+3069 | ど | letter | none | tall | yes/no | 3 | hiragana letter do
+U+306A | な | letter | bottom middle | tall | yes/no | 2/3 | hiragana letter na, 4 strokes
+U+306B | に | letter | none | normal/tall | yes/no | 3 | hiragana letter ni, 3 strokes
+U+306C | ぬ | letter | middle/top left/middle, bottom/middle left, bottom middle/right | tall | no | 1 | hiragana letter nu, 2 strokes
+U+306D | ね | letter | bottom middle/right | normal/tall | yes/no | 1 | hiragana letter ne, 2 strokes
+U+306E | の | letter | middle/top left/middle | normal | no | 1 | hiragana letter no, 1 stroke
+U+306F | は | letter | bottom middle | normal/tall | yes/no | 2 | hiragana letter ha, 3 strokes
+U+3070 | ば | letter | bottom middle | tall | yes/no | 4 | hiragana letter ba
+U+3071 | ぱ | letter | over right, bottom middle | normal/tall | yes/no | 2/3 | hiragana letter pa
+U+3072 | ひ | letter | none | normal | yes/no | 1 | hiragana letter hi, 1 stroke
+U+3073 | び | letter | none | tall | yes/no | 3 | hiragana letter bi
+U+3074 | ぴ | letter | top/over right | tall | yes/no | 1/2 | hiragana letter pi
+U+3075 | ふ | letter | none | normal/tall | yes/no | 3/4 | hiragana letter hu, 4 strokes
+U+3076 | ぶ | letter | none | normal/tall | yes/no | 5/6 | hiragana letter bu
+U+3077 | ぷ | letter | top/over right | normal/tall | yes/no | 3/5 | hiragana letter pu
+U+3078 | へ | letter | none | normal | no | 1 | hiragana letter he, 1 stroke
+U+3079 | べ | letter | none | normal/tall | no | 3 | hiragana letter be
+U+307A | ぺ | letter | top right | normal | no | 2 | hiragana letter pe
+U+307B | ほ | letter | bottom middle | normal/tall | yes/no | 2 | hiragana letter ho, 4 strokes
+U+307C | ぼ | letter | bottom middle | tall | yes/no | 3/4 | hiragana letter bo
+U+307D | ぽ | letter | over right, bottom middle | tall | yes/no | 2/3 | hiragana letter po
+U+307E | ま | letter | bottom left/middle | normal/tall | yes/no | 1 | hiragana letter ma, 3 strokes
+U+307F | み | letter | bottom/middle left | normal | yes/no | 1 | hiragana letter mi, 2 strokes
+U+3080 | む | letter | bottom/middle left | normal/tall | yes/no | 2 | hiragana letter mu, 3 strokes
+U+3081 | め | letter | middle/top middle, bottom/middle left | tall | no | 1 | hiragana letter me, 2 strokes
+U+3082 | も | letter | none | normal/tall | yes/no | 1 | hiragana letter mo, 3 strokes
+U+3083 | ゃ | letter | none | normal | yes/no | 1/2 | hiragana letter small ya
+U+3084 | や | letter | none | normal/tall | yes/no | 1/2 | hiragana letter ya, 3 strokes
+U+3085 | ゅ | letter | bottom/middle middle/right | normal | yes/no | 1 | hiragana letter small yu
+U+3086 | ゆ | letter | middle/top middle/right | normal/tall | yes/no | 1 | hiragana letter yu, 2 strokes
+U+3087 | ょ | letter | bottom left/middle | normal | yes/no | 1 | hiragana letter small yo
+U+3088 | よ | letter | bottom left/middle | normal/tall | yes/no | 1 | hiragana letter yo, 2 strokes
+U+3089 | ら | letter | none | normal/tall | no | 2 | hiragana letter ra, 2 strokes
+U+308A | り | letter | none | normal/tall | yes/no | 1/2 | hiragana letter ri, 2 strokes
+U+308B | る | letter | bottom middle | normal/tall | yes/no | 1 | hiragana letter ru, 1 stroke
+U+308C | れ | letter | none | normal/tall | yes/no | 1 | hiragana letter re, 2 strokes
+U+308D | ろ | letter | none | normal/tall | no | 1 | hiragana letter ro, 1 stroke
+U+308E | ゎ | letter | none | normal | yes/no | 1 | hiragana letter small wa
+U+308F | わ | letter | none | normal/tall | yes/no | 1 | hiragana letter wa, 2 strokes
+U+3090 | ゐ | letter | bottom/middle left, bottom middle/right | normal/tall | yes/no | 1 | hiragana letter wi, 1 stroke
+U+3091 | ゑ | letter | middle left/middle | normal/tall | yes/no | 1/2 | hiragana letter we, 1 stroke
+U+3092 | を | letter | none | tall | yes/no | 1 | hiragana letter wo, 3 strokes
+U+3093 | ん | letter | none | normal/tall | yes/no | 1 | hiragana letter n, 1 stroke
+U+3094 | ゔ | letter | none | tall | yes/no | 4 | hiragana letter vu
+U+3095 | ゕ | letter | none | normal | yes/no | 2 | hiragana letter small ka
+U+3096 | ゖ | letter | none | normal | yes/no | 2 | hiragana letter small ke
+U+3099 | ゙ | letter | none | tall | no | 2 | combining katakana-hiragana voiced sound mark
+U+309A | ゚ | letter | over middle | tall | no | 1 | combining katakana-hiragana semi-voiced sound mark
+U+309B | ゛ | letter | none | tall | no | 2 | katakana-hiragana voiced sound mark
+U+309C | ゜ | letter | top/over middle | tall | no | 1 | katakana-hiragana semi-voiced sound mark
+U+309D | ゝ | letter | none | normal | no | 1 | hiragana iteration mark
+U+309E | ゞ | letter | none | normal/tall | no | 3 | hiragana voiced iteration mark
+U+309F | ゟ | letter | none | tall | yes/no | 1 | hiragana digraph yori
+U+30A0 | ゠ | letter | none | normal | no | 2 | katakana-hiragana double hyphen
+U+30A1 | ァ | letter | none | normal | yes/no | 2 | katakana letter small a
+U+30A2 | ア | letter | none | normal | no | 2 | katakana letter a, 2 strokes
+U+30A3 | ィ | letter | none | normal | yes/no | 1 | katakana letter small i
+U+30A4 | イ | letter | none | normal/tall | yes/no | 1 | katakana letter i, 2 strokes
+U+30A5 | ゥ | letter | none | normal | yes/no | 1 | katakana letter small u
+U+30A6 | ウ | letter | none | normal/tall | no | 1 | katakana letter u, 3 strokes
+U+30A7 | ェ | letter | none | normal | no | 1 | katakana letter small e
+U+30A8 | エ | letter | none | normal | no | 1 | katakana letter e, 3 strokes
+U+30A9 | ォ | letter | none | normal | yes/no | 1 | katakana letter small o
+U+30AA | オ | letter | none | normal/tall | no | 1 | katakana letter o, 3 strokes
+U+30AB | カ | letter | none | normal/tall | no | 1 | katakana letter ka, 2 strokes
+U+30AC | ガ | letter | none | tall | no | 2/3 | katakana letter ga
+U+30AD | キ | letter | none | normal/tall | yes/no | 1 | katakana letter ki, 3 strokes
+U+30AE | ギ | letter | none | tall | yes/no | 1/2/3 | katakana letter gi
+U+30AF | ク | letter | none | normal/tall | no | 1 | katakana letter ku, 2 strokes
+U+30B0 | グ | letter | none | tall | yes/no | 2/3 | katakana letter gu
+U+30B1 | ケ | letter | none | normal/tall | no | 1 | katakana letter ke, 3 strokes
+U+30B2 | ゲ | letter | none | tall | yes/no | 1/3 | katakana letter ge
+U+30B3 | コ | letter | none | normal | no | 1 | katakana letter ko, 2 strokes
+U+30B4 | ゴ | letter | none | tall | yes/no | 2/3 | katakana letter go
+U+30B5 | サ | letter | none | normal/tall | yes/no | 1 | katakana letter sa, 3 strokes
+U+30B6 | ザ | letter | none | tall | yes/no | 3 | katakana letter za
+U+30B7 | シ | letter | none | normal/tall | no | 3 | katakana letter si, 3 strokes
+U+30B8 | ジ | letter | none | tall | no | 5 | katakana letter zi
+U+30B9 | ス | letter | none | normal | no | 1 | katakana letter su, 2 strokes
+U+30BA | ズ | letter | none | tall | yes/no | 2/3 | katakana letter zu
+U+30BB | セ | letter | none | normal/tall | no | 1 | katakana letter se, 2 strokes
+U+30BC | ゼ | letter | none | tall | no | 2/3 | katakana letter ze
+U+30BD | ソ | letter | none | normal | no | 2 | katakana letter so, 2 strokes
+U+30BE | ゾ | letter | none | tall | yes/no | 4 | katakana letter zo
+U+30BF | タ | letter | middle/top middle/right? | normal/tall | yes/no | 1 | katakana letter ta, 3 strokes
+U+30C0 | ダ | letter | middle/top middle? | tall | yes/no | 2/3 | katakana letter da
+U+30C1 | チ | letter | none | normal/tall | yes/no | 1 | katakana letter ti, 3 strokes
+U+30C2 | ヂ | letter | none | normal/tall | yes/no | 2/3 | katakana letter di
+U+30C3 | ッ | letter | none | normal | yes/no | 3 | katakana letter small tu
+U+30C4 | ツ | letter | none | normal/tall | no | 3 | katakana letter tu, 3 strokes
+U+30C5 | ヅ | letter | none | tall | yes/no | 5 | katakana letter du
+U+30C6 | テ | letter | none | normal | yes/no | 2 | katakana letter te, 3 strokes
+U+30C7 | デ | letter | none | tall | yes/no | 4 | katakana letter de
+U+30C8 | ト | letter | none | normal/tall | yes/no | 1 | katakana letter to, 2 strokes
+U+30C9 | ド | letter | none | normal/tall | yes/no | 3 | katakana letter do
+U+30CA | ナ | letter | none | normal/tall | no | 1 | katakana letter na, 2 strokes
+U+30CB | ニ | letter | none | normal | no | 2 | katakana letter ni, 2 strokes
+U+30CC | ヌ | letter | none | normal | yes/no | 1 | katakana letter nu, 2 strokes
+U+30CD | ネ | letter | none | normal/tall | yes/no | 1/2/3 | katakana letter ne, 4 strokes
+U+30CE | ノ | letter | none | normal | no | 1 | katakana letter no, 1 stroke
+U+30CF | ハ | letter | none | normal | no | 2 | katakana letter ha, 2 strokes
+U+30D0 | バ | letter | none | tall | no | 4 | katakana letter ba
+U+30D1 | パ | letter | top/over right | normal/tall | no | 3 | katakana letter pa
+U+30D2 | ヒ | letter | none | normal/tall | no | 1 | katakana letter hi, 2 strokes
+U+30D3 | ビ | letter | none | tall | no | 2/3 | katakana letter bi
+U+30D4 | ピ | letter | top/over right | tall | no | 2 | katakana letter pi
+U+30D5 | フ | letter | none | normal | no | 1 | katakana letter hu, 1 stroke
+U+30D6 | ブ | letter | none | tall | no | 2/3 | katakana letter bu
+U+30D7 | プ | letter | top/over right | tall | no | 1/2 | katakana letter pu
+U+30D8 | ヘ | letter | none | normal | no | 1 | katakana letter he, 1 stroke
+U+30D9 | ベ | letter | none | normal/tall | no | 3 | katakana letter be
+U+30DA | ペ | letter | top right | normal/tall | no | 2 | katakana letter pe
+U+30DB | ホ | letter | none | normal/tall | no | 3 | katakana letter ho, 4 strokes
+U+30DC | ボ | letter | none | tall | no | 3/5 | katakana letter bo
+U+30DD | ポ | letter | over right | tall | no | 3/4 | katakana letter po
+U+30DE | マ | letter | none | normal | yes/no | 1 | katakana letter ma, 2 strokes
+U+30DF | ミ | letter | none | normal/tall | no | 3 | katakana letter mi, 3 strokes
+U+30E0 | ム | letter | none | normal/tall | no | 1 | katakana letter mu, 2 strokes
+U+30E1 | メ | letter | none | normal/tall | yes/no | 1 | katakana letter me, 2 strokes
+U+30E2 | モ | letter | none | normal | no | 1 | katakana letter mo, 3 strokes
+U+30E3 | ャ | letter | none | normal | yes/no | 1 | katakana letter small ya
+U+30E4 | ヤ | letter | none | normal/tall | yes/no | 1 | katakana letter ya, 2 strokes
+U+30E5 | ュ | letter | none | normal | no | 1 | katakana letter small yu
+U+30E6 | ユ | letter | none | normal | no | 1 | katakana letter yu, 2 strokes
+U+30E7 | ョ | letter | none | normal | yes/no | 1 | katakana letter small yo
+U+30E8 | ヨ | letter | none | normal | no | 1 | katakana letter yo, 3 strokes
+U+30E9 | ラ | letter | none | normal | yes/no | 2 | katakana letter ra, 2 strokes
+U+30EA | リ | letter | none | normal/tall | yes/no | 2 | katakana letter ri, 2 strokes
+U+30EB | ル | letter | none | normal | no | 2 | katakana letter ru, 2 strokes
+U+30EC | レ | letter | none | normal/tall | no | 1 | katakana letter re, 1 stroke
+U+30ED | ロ | letter | middle middle | normal | no | 1 | katakana letter ro, 3 strokes
+U+30EE | ヮ | letter | none | normal | yes/no | 1 | katakana letter small wa
+U+30EF | ワ | letter | none | normal | no | 1 | katakana letter wa, 2 strokes
+U+30F0 | ヰ | letter | middle/top middle | normal/tall | yes/no | 1 | katakana letter wi, 4 strokes
+U+30F1 | ヱ | letter | none | normal | no | 2 | katakana letter we, 3 strokes
+U+30F2 | ヲ | letter | none | normal | no | 1 | katakana letter wo, 3 strokes
+U+30F3 | ン | letter | none | normal | no | 2 | katakana letter n, 2 strokes
+U+30F4 | ヴ | letter | none | tall | yes/no | 2/3 | katakana letter vu
+U+30F5 | ヵ | letter | none | normal | yes/no | 1 | katakana letter small ka
+U+30F6 | ヶ | letter | none | normal | yes/no | 1 | katakana letter small ke
+U+30F7 | ヷ | letter | none | tall | yes/no | 2/3 | katakana letter va
+U+30F8 | ヸ | letter | middle/top middle | tall | yes/no | 3 | katakana letter vi
+U+30F9 | ヹ | letter | none | normal/tall | no | 3/4 | katakana letter ve
+U+30FA | ヺ | letter | none | tall | yes/no | 2/3 | katakana letter vo
+U+30FB | ・ | letter | none | normal | no | 1 | a dot in the middle
+U+30FC | ー | letter | none | normal | no | 1 | a level bar in the middle
+U+30FD | ヽ | letter | none | normal | no | 1 | katakana iteration mark
+U+30FE | ヾ | letter | none | normal | no | 3 | katakana voiced iteration mark
+U+30FF | ヿ | letter | none | normal/tall | yes/no | 1 | katakana digraph koto
+U+31F0 | ㇰ | letter | none | normal | yes/no | 1 | katakana letter small ku
+U+31F1 | ㇱ | letter | none | normal | no | 3 | katakana letter small si
+U+31F2 | ㇲ | letter | none | normal | no | 1 | katakana letter small su
+U+31F3 | ㇳ | letter | none | normal | yes/no | 1 | katakana letter small to
+U+31F4 | ㇴ | letter | none | normal | yes/no | 1 | katakana letter small nu
+U+31F5 | ㇵ | letter | none | normal | no | 2 | katakana letter small ha
+U+31F6 | ㇶ | letter | none | normal | no | 1 | katakana letter small hi
+U+31F7 | ㇷ | letter | none | normal | no | 1 | katakana letter small hu
+U+31F8 | ㇸ | letter | none | normal | no | 1 | katakana letter small he
+U+31F9 | ㇹ | letter | none | normal | no | 3 | katakana letter small ho
+U+31FA | ㇺ | letter | none | normal | yes/no | 1 | katakana letter small mu
+U+31FB | ㇻ | letter | none | normal | yes/no | 2 | katakana letter small ra
+U+31FC | ㇼ | letter | none | normal | yes/no | 2 | katakana letter small ri
+U+31FD | ㇽ | letter | none | normal | no | 2 | katakana letter small ru
+U+31FE | ㇾ | letter | none | normal | no | 1 | katakana letter small re
+U+31FF | ㇿ | letter | bottom/middle middle | normal | no | 1 | katakana letter small ro
+U+32D0 | ㋐ | letter | middle/top middle | tall | yes | 3 | circled katakana a
+U+32D1 | ㋑ | letter | middle/top middle | tall | yes | 2 | circled katakana i
+U+32D2 | ㋒ | letter | middle/top middle | tall | yes | 2 | circled katakana u
+U+32D3 | ㋓ | letter | middle/top middle | tall | yes | 2 | circled katakana e
+U+32D4 | ㋔ | letter | middle/top middle | tall | yes | 2 | circled katakana o
+U+32D5 | ㋕ | letter | middle/top middle | tall | yes | 2 | circled katakana ka
+U+32D6 | ㋖ | letter | middle/top middle | tall | yes | 2 | circled katakana ki
+U+32D7 | ㋗ | letter | middle/top middle | tall | yes | 2 | circled katakana ku
+U+32D8 | ㋘ | letter | middle/top middle | tall | yes | 2 | circled katakana ke
+U+32D9 | ㋙ | letter | middle/top middle | tall | yes | 2 | circled katakana ko
+U+32DA | ㋚ | letter | middle/top middle | tall | yes | 2 | circled katakana sa
+U+32DB | ㋛ | letter | middle/top middle | tall | yes | 4 | circled katakana si
+U+32DC | ㋜ | letter | middle/top middle | tall | yes | 2 | circled katakana su
+U+32DD | ㋝ | letter | middle/top middle | tall | yes | 2 | circled katakana se
+U+32DE | ㋞ | letter | middle/top middle | tall | yes | 3 | circled katakana so
+U+32DF | ㋟ | letter | middle/top middle, middle/top middle? | tall | yes | 2 | circled katakana ta
+U+32E0 | ㋠ | letter | middle/top middle | tall | yes | 2 | circled katakana ti
+U+32E1 | ㋡ | letter | middle/top middle | tall | yes | 4 | circled katakana tu
+U+32E2 | ㋢ | letter | middle/top middle | tall | yes | 3 | circled katakana te
+U+32E3 | ㋣ | letter | middle/top middle | tall | yes | 2 | circled katakana to
+U+32E4 | ㋤ | letter | middle/top middle | tall | yes | 2 | circled katakana na
+U+32E5 | ㋥ | letter | middle/top middle | tall | yes | 3 | circled katakana ni
+U+32E6 | ㋦ | letter | middle/top middle | tall | yes | 2 | circled katakana nu
+U+32E7 | ㋧ | letter | middle/top middle | tall | yes | 2/3 | circled katakana ne
+U+32E8 | ㋨ | letter | middle/top middle | tall | yes | 2 | circled katakana no
+U+32E9 | ㋩ | letter | middle/top middle | tall | yes | 3 | circled katakana ha
+U+32EA | ㋪ | letter | middle/top middle | tall | yes | 2 | circled katakana hi
+U+32EB | ㋫ | letter | middle/top middle | tall | yes | 2 | circled katakana hu
+U+32EC | ㋬ | letter | middle/top middle | tall | yes | 2 | circled katakana he
+U+32ED | ㋭ | letter | middle/top middle | tall | yes | 4 | circled katakana ho
+U+32EE | ㋮ | letter | middle/top middle | tall | yes | 2 | circled katakana ma
+U+32EF | ㋯ | letter | middle/top middle | tall | yes | 4 | circled katakana mi
+U+32F0 | ㋰ | letter | middle/top middle | tall | yes | 2 | circled katakana mu
+U+32F1 | ㋱ | letter | middle/top middle | tall | yes | 2 | circled katakana me
+U+32F2 | ㋲ | letter | middle/top middle | tall | yes | 2 | circled katakana mo
+U+32F3 | ㋳ | letter | middle/top middle | tall | yes | 2 | circled katakana ya
+U+32F4 | ㋴ | letter | middle/top middle | tall | yes | 2 | circled katakana yu
+U+32F5 | ㋵ | letter | middle/top middle | tall | yes | 2 | circled katakana yo
+U+32F6 | ㋶ | letter | middle/top middle | tall | yes | 3 | circled katakana ra
+U+32F7 | ㋷ | letter | middle/top middle | tall | yes | 3 | circled katakana ri
+U+32F8 | ㋸ | letter | middle/top middle | tall | yes | 3 | circled katakana ru
+U+32F9 | ㋹ | letter | middle/top middle | tall | yes | 2 | circled katakana re
+U+32FA | ㋺ | letter | middle/top middle, middle/top middle | tall | yes | 2 | circled katakana ro
+U+32FB | ㋻ | letter | middle/top middle | tall | yes | 2 | circled katakana wa
+U+32FC | ㋼ | letter | middle/top middle, middle/top middle | tall | yes | 2 | circled katakana wi
+U+32FD | ㋽ | letter | middle/top middle | tall | yes | 3 | circled katakana we
+U+32FE | ㋾ | letter | middle/top middle | tall | yes | 2 | circled katakana wo
+U+3300 | ㌀ | letter | over right | normal/tall | yes/no | 7 | square apaato
+U+3301 | ㌁ | letter | none | normal/tall | yes/no | 7 | square aruhua
+U+3302 | ㌂ | letter | bottom/middle left/middle | normal/tall | yes/no | 8 | square anpea
+U+3303 | ㌃ | letter | none | normal/tall | yes/no | 5 | square aaru
+U+3304 | ㌄ | letter | none | normal/tall | yes/no | 6/8 | square iningu
+U+3305 | ㌅ | letter | none | normal/tall | yes/no | 4 | square inti
+U+3306 | ㌆ | letter | none | normal/tall | yes/no | 4 | square uon
+U+3307 | ㌇ | letter | none | normal/tall | yes/no | 7 | square esukuudo
+U+3308 | ㌈ | letter | none | normal/tall | yes/no | 4 | square eekaa
+U+3309 | ㌉ | letter | none | normal/tall | yes/no | 4 | square onsu
+U+330A | ㌊ | letter | none | normal/tall | yes/no | 3 | square oomu
+U+330B | ㌋ | letter | none | normal/tall | yes/no | 4 | square kairi
+U+330C | ㌌ | letter | none | normal/tall | yes/no | 7 | square karatto
+U+330D | ㌍ | letter | top right | normal/tall | yes/no | 5 | square karorii
+U+330E | ㌎ | letter | top/over left/middle?, middle/top right | normal/tall | yes/no | 4/6 | square garon
+U+330F | ㌏ | letter | top/over left/middle?, top/over middle? | normal/tall | yes | 4/6 | square ganma
+U+3310 | ㌐ | letter | top/over middle?, bottom/middle right? | normal/tall | yes/no | 2/6 | square giga
+U+3311 | ㌑ | letter | none | normal/tall | no | 4/6 | square ginii
+U+3312 | ㌒ | letter | none | normal/tall | yes/no | 5 | square kyurii
+U+3313 | ㌓ | letter | top/over middle?, bottom/middle left/middle?, bottom/middle left/middle? | normal/tall | yes/no | 5/9 | square girudaa
+U+3314 | ㌔ | letter | bottom right | normal/tall | no | 2 | square kiro
+U+3315 | ㌕ | letter | top/over middle/right | normal/tall | yes/no | 5/7 | square kiroguramu
+U+3316 | ㌖ | letter | top middle | normal/tall | yes/no | 7 | square kiromeetoru
+U+3317 | ㌗ | letter | top middle/right | normal/tall | yes/no | 7 | square kirowatto
+U+3318 | ㌘ | letter | none | normal/tall | yes/no | 5/6 | square guramu
+U+3319 | ㌙ | letter | none | normal/tall | yes | 8 | square guramuton
+U+331A | ㌚ | letter | bottom right | normal/tall | yes/no | 6/8 | square kuruzeiro
+U+331B | ㌛ | letter | top middle/right | normal/tall | yes/no | 4/5 | square kuroone
+U+331C | ㌜ | letter | none | normal/tall | yes/no | 3 | square keesu
+U+331D | ㌝ | letter | none | normal/tall | yes/no | 4 | square koruna
+U+331E | ㌞ | letter | middle middle | normal/tall | yes/no | 5/6 | square koopo
+U+331F | ㌟ | letter | none | normal/tall | yes/no | 5 | square saikuru
+U+3320 | ㌠ | letter | none | normal/tall | yes/no | 6 | square santiimu
+U+3321 | ㌡ | letter | none | normal/tall | yes/no | 8/10 | square siringu
+U+3322 | ㌢ | letter | none | normal/tall | yes/no | 4 | square senti
+U+3323 | ㌣ | letter | none | normal/tall | yes/no | 4 | square sento
+U+3324 | ㌤ | letter | top/over middle?, top left/middle? | normal/tall | yes/no | 3/5 | square daasu
+U+3325 | ㌥ | letter | none | normal/tall | yes/no | 5/7 | square desi
+U+3326 | ㌦ | letter | none | normal/tall | yes/no | 5 | square doru
+U+3327 | ㌧ | letter | none | normal/tall | yes/no | 3 | square ton
+U+3328 | ㌨ | letter | none | normal/tall | yes/no | 2 | square nano
+U+3329 | ㌩ | letter | none | normal/tall | yes/no | 5 | square notto
+U+332A | ㌪ | letter | none | normal/tall | yes/no | 6 | square haitu
+U+332B | ㌫ | letter | over middle | normal/tall | yes/no | 8 | square paasento
+U+332C | ㌬ | letter | top/over left/middle | normal | yes/no | 7 | square paatu
+U+332D | ㌭ | letter | none | normal/tall | yes/no | 8 | square baareru
+U+332E | ㌮ | letter | over left/middle | normal/tall | yes/no | 7/8 | square piasutoru
+U+332F | ㌯ | letter | over middle | normal/tall | yes/no | 4/5 | square pikuru
+U+3330 | ㌰ | letter | over middle | normal/tall | yes/no | 2/3 | square piko
+U+3331 | ㌱ | letter | none | normal/tall | yes | 4/5 | square biru
+U+3332 | ㌲ | letter | none | normal/tall | yes/no | 11 | square huaraddo
+U+3333 | ㌳ | letter | none | normal/tall | yes/no | 4 | square huiito
+U+3334 | ㌴ | letter | none | normal/tall | yes/no | 10/12 | square bussyeru
+U+3335 | ㌵ | letter | none | normal/tall | yes/no | 5 | square huran
+U+3336 | ㌶ | letter | bottom/middle left? | normal/tall | yes/no | 6 | square hekutaaru
+U+3337 | ㌷ | letter | over middle | normal/tall | yes/no | 4 | square peso
+U+3338 | ㌸ | letter | over left/middle | normal/tall | yes/no | 5 | square penihi
+U+3339 | ㌹ | letter | none | normal/tall | yes/no | 6 | square herutu
+U+333A | ㌺ | letter | over left/middle | normal/tall | yes/no | 5 | square pensu
+U+333B | ㌻ | letter | over left/middle | normal/tall | yes/no | 8 | square peezi
+U+333C | ㌼ | letter | none | normal/tall | yes/no | 5 | square beeta
+U+333D | ㌽ | letter | over middle | normal/tall | yes/no | 7/8 | square pointo
+U+333E | ㌾ | letter | top/over middle? | normal/tall | yes/no | 6/8 | square boruto
+U+333F | ㌿ | letter | none | normal/tall | yes/no | 5 | square hon
+U+3340 | ㍀ | letter | over left/middle | normal/tall | yes | 8/9 | square pondo
+U+3341 | ㍁ | letter | none | normal/tall | yes/no | 6 | square hooru
+U+3342 | ㍂ | letter | none | normal/tall | yes/no | 6 | square hoon
+U+3343 | ㍃ | letter | bottom right | normal/tall | yes/no | 4 | square maikuro
+U+3344 | ㍄ | letter | none | normal/tall | yes/no | 4 | square mairu
+U+3345 | ㍅ | letter | none | normal/tall | yes/no | 6 | square mahha
+U+3346 | ㍆ | letter | none | normal/tall | yes/no | 4 | square maruku
+U+3347 | ㍇ | letter | none | normal/tall | yes/no | 9 | square mansyon
+U+3348 | ㍈ | letter | bottom left | normal/tall | yes/no | 7 | square mikuron
+U+3349 | ㍉ | letter | none | normal/tall | yes/no | 5 | square miri
+U+334A | ㍊ | letter | none | normal/tall | yes/no | 12 | square miribaaru
+U+334B | ㍋ | letter | middle right? | normal/tall | yes/no | 2/4 | square mega
+U+334C | ㍌ | letter | none | normal/tall | yes | 5/7 | square megaton
+U+334D | ㍍ | letter | none | normal/tall | yes/no | 5 | square meetoru
+U+334E | ㍎ | letter | none | normal/tall | yes/no | 5 | square yaado
+U+334F | ㍏ | letter | none | normal/tall | yes/no | 4 | square yaaru
+U+3350 | ㍐ | letter | none | normal/tall | yes/no | 5 | square yuan
+U+3351 | ㍑ | letter | none | normal/tall | yes/no | 8 | square rittoru
+U+3352 | ㍒ | letter | none | normal/tall | yes/no | 4 | square rira
+U+3353 | ㍓ | letter | over right? | normal/tall | no | 5 | square rupii
+U+3354 | ㍔ | letter | bottom/middle middle? | normal/tall | yes/no | 6/8 | square ruuburu
+U+3355 | ㍕ | letter | none | normal/tall | yes/no | 2 | square remu
+U+3356 | ㍖ | letter | bottom/middle middle/right? | normal/tall | yes | 7/9 | square rentogen
+U+3357 | ㍗ | letter | none | normal/tall | yes/no | 5 | square watto
+U+FE10 | ︐ | letter | none | tall | no | 1 | presentation form for vertical comma
+U+FE11 | ︑ | letter | none | normal/tall | no | 1 | presentation form for vertical ideographic comma
+U+FE12 | ︒ | letter | top/over middle | normal/tall | no | 1 | presentation form for vertical ideographic full stop
+U+FE13 | ︓ | letter | none | normal/tall | no | 2 | presentation form for vertical colon
+U+FE14 | ︔ | letter | none | normal/tall | no | 2 | presentation form for vertical semicolon
+U+FE15 | ︕ | letter | none | tall | no | 2 | presentation form for vertical exclamation mark
+U+FE16 | ︖ | letter | none | tall | no | 2 | presentation form for vertical question mark
+U+FE17 | ︗ | letter | bottom/middle middle | normal | yes | 1 | presentation form for vertical left white lenticular bracket
+U+FE18 | ︘ | letter | top middle | tall | no | 1 | presentation form for vertical right white lenticular brakcet
+U+FE19 | ︙ | letter | none | normal/tall | no | 3 | presentation form for vertical horizontal ellipsis
+U+FE30 | ︰ | letter | none | normal | no | 2 | presentation form for vertical two dot leader
+U+FE31 | ︱ | letter | none | tall | yes/no | 1 | presentation form for vertical em dash
+U+FE32 | ︲ | letter | none | normal | no | 1 | presentation form for vertical en dash
+U+FE33 | ︳ | letter | none | tall | yes | 1 | presentation form for vertical low line
+U+FE34 | ︴ | letter | none | tall | yes | 1 | presentation form for vertical wavy low line
+U+FE35 | ︵ | letter | none | normal | yes/no | 1 | presentation form for vertical left parenthesis
+U+FE36 | ︶ | letter | none | normal/tall | no | 1 | presentation form for vertical right parenthesis
+U+FE37 | ︷ | letter | none | normal | yes | 1 | presentation form for vertical left curly bracket
+U+FE38 | ︸ | letter | none | tall | no | 1 | presentation form for vertical right curly bracket
+U+FE39 | ︹ | letter | none | normal | yes | 1 | presentation form for vertical left tortoise shell bracket
+U+FE3A | ︺ | letter | none | tall | no | 1 | presentation form for vertical right tortoise shell bracket
+U+FE3B | ︻ | letter | none | normal | yes | 1 | presentation form for vertical left black lenticular bracket
+U+FE3C | ︼ | letter | none | tall | no | 1 | presentation form for vertical right black lenticular bracket
+U+FE3D | ︽ | letter | none | normal | yes | 2 | presentation form for vertical left double angle bracket
+U+FE3E | ︾ | letter | none | tall | no | 2 | presentation form for vertical right double angle bracket
+U+FE3F | ︿ | letter | none | normal | yes/no | 1 | presentation form for vertical left angle bracket
+U+FE40 | ﹀ | letter | none | normal/tall | no | 1 | presentation form for vertical right angle bracket
+U+FE41 | ﹁ | letter | none | normal | yes/no | 1 | presentation form for vertical left corner bracket
+U+FE42 | ﹂ | letter | none | normal/tall | no | 1 | presentation form for vertical right corner bracket
+U+FE43 | ﹃ | letter | bottom middle/right | normal | yes | 1 | presentation form for vertical left white corner bracket
+U+FE44 | ﹄ | letter | top left/middle | normal/tall | no | 1 | presentation form for vertical right white corner bracket
+U+FE45 | ﹅ | letter | none | normal | no | 1 | sesame dot
+U+FE46 | ﹆ | letter | middle middle | normal | no | 1 | white sesame dot
+U+FE47 | ﹇ | letter | none | normal | yes | 1 | presentation form for vertical left square bracket
+U+FE48 | ﹈ | letter | none | tall | no | 1 | presentation form for vertical right square bracket
+U+FE49 | ﹉ | letter | none | tall | no | 3 | dashed overline
+U+FE4A | ﹊ | letter | none | tall | no | 3 | centreline overline
+U+FE4B | ﹋ | letter | none | tall | no | 1 | wavy overline
+U+FE4C | ﹌ | letter | none | tall | no | 2 | double wavy overline
+U+FE4D | ﹍ | letter | none | normal | no | 3 | dashed low line
+U+FE4E | ﹎ | letter | none | normal | no | 3 | centreline low line
+U+FE4F | ﹏ | letter | none | normal | yes | 1 | wavy low line
+U+FF61 | ｡ | letter | bottom middle | normal | yes/no | 1 | halfwidth ideographic full stop
+U+FF62 | ｢ | letter | none | tall | no | 1 | halfwidth left corner bracket
+U+FF63 | ｣ | letter | none | normal | yes/no | 1 | halfwidth right corner bracket
+U+FF64 | ､ | letter | none | normal | yes/no | 1 | halfwidth ideographic comma
+U+FF65 | ･ | letter | none | normal | no | 1 | halfwidth katakana middle dot
+U+FF66 | ｦ | letter | none | normal | no | 1 | halfwidth katakana letter wo
+U+FF67 | ｧ | letter | none | normal | no | 2 | halfwidth katakana letter small a
+U+FF68 | ｨ | letter | none | normal | yes/no | 1 | halfwidth katakana letter small i
+U+FF69 | ｩ | letter | none | normal | yes/no | 1 | halfwidth katakana letter small u
+U+FF6A | ｪ | letter | none | normal | no | 1 | halfwidth katakana letter small e
+U+FF6B | ｫ | letter | none | normal | no | 1 | halfwidth katakana letter small o
+U+FF6C | ｬ | letter | none | normal | yes/no | 1 | halfwidth katakana letter small ya
+U+FF6D | ｭ | letter | none | normal | no | 1 | halfwidth katakana letter small yu
+U+FF6E | ｮ | letter | none | normal | yes/no | 1 | halfwidth katakana letter small yo
+U+FF6F | ｯ | letter | none | normal | yes/no | 3 | halfwidth katakana letter small tu
+U+FF70 | ｰ | letter | none | normal | no | 1 | halfwidth katakana-hiragana prolonged sound mark
+U+FF71 | ｱ | letter | none | normal | no | 2 | halfwidth katakana letter a
+U+FF72 | ｲ | letter | none | normal/tall | no | 1 | halfwidth katakana letter i
+U+FF73 | ｳ | letter | none | normal/tall | no | 1 | halfwidth katakana letter u
+U+FF74 | ｴ | letter | none | normal | no | 1 | halfwidth katakana letter e
+U+FF75 | ｵ | letter | none | normal/tall | no | 1 | halfwidth katakana letter o
+U+FF76 | ｶ | letter | none | normal/tall | no | 1 | halfwidth katakana letter ka
+U+FF77 | ｷ | letter | none | normal/tall | yes/no | 1 | halfwidth katakana letter ki
+U+FF78 | ｸ | letter | none | normal/tall | no | 1 | halfwidth katakana letter ku
+U+FF79 | ｹ | letter | none | normal/tall | no | 1 | halfwidth katakana letter ke
+U+FF7A | ｺ | letter | none | normal | no | 1 | halfwidth katakana letter ko
+U+FF7B | ｻ | letter | none | normal/tall | yes/no | 1 | halfwidth katakana letter sa
+U+FF7C | ｼ | letter | none | normal/tall | no | 3 | halfwidth katakana letter si
+U+FF7D | ｽ | letter | none | normal | no | 1 | halfwidth katakana letter su
+U+FF7E | ｾ | letter | none | normal/tall | no | 1 | halfwidth katakana letter se
+U+FF7F | ｿ | letter | none | normal | no | 2 | halfwidth katakana letter so
+U+FF80 | ﾀ | letter | middle/top middle/right? | normal/tall | yes/no | 1 | halfwidth katakana letter ta
+U+FF81 | ﾁ | letter | none | normal/tall | no | 1 | halfwidth katakana letter ti
+U+FF82 | ﾂ | letter | none | normal | no | 3 | halfwidth katakana letter tu
+U+FF83 | ﾃ | letter | none | normal | no | 2 | halfwidth katakana letter te
+U+FF84 | ﾄ | letter | none | normal/tall | yes/no | 1 | halfwidth katakana letter to
+U+FF85 | ﾅ | letter | none | normal/tall | no | 1 | halfwidth katakana letter na
+U+FF86 | ﾆ | letter | none | normal | no | 2 | halfwidth katakana letter ni
+U+FF87 | ﾇ | letter | none | normal | no | 1 | halfwidth katakana letter nu
+U+FF88 | ﾈ | letter | none | normal/tall | yes/no | 1/2/3 | halfwidth katakana letter ne
+U+FF89 | ﾉ | letter | none | normal | no | 1 | halfwidth katakana letter no
+U+FF8A | ﾊ | letter | none | normal | no | 2 | halfwidth katakana letter ha
+U+FF8B | ﾋ | letter | none | normal | no | 1 | halfwidth katakana letter hi
+U+FF8C | ﾌ | letter | none | normal | no | 1 | halfwidth katakana letter hu
+U+FF8D | ﾍ | letter | none | normal | no | 1 | halfwidth katakana letter he
+U+FF8E | ﾎ | letter | none | normal/tall | no | 3 | halfwidth katakana letter ho
+U+FF8F | ﾏ | letter | none | normal | yes/no | 1 | halfwidth katakana letter ma
+U+FF90 | ﾐ | letter | none | normal/tall | no | 3 | halfwidth katakana letter mi
+U+FF91 | ﾑ | letter | none | normal/tall | no | 1 | halfwidth katakana letter mu
+U+FF92 | ﾒ | letter | none | normal/tall | no | 1 | halfwidth katakana letter me
+U+FF93 | ﾓ | letter | none | normal | no | 1 | halfwidth katakana letter mo
+U+FF94 | ﾔ | letter | none | normal/tall | yes/no | 1 | halfwidth katakana letter ya
+U+FF95 | ﾕ | letter | none | normal | no | 1 | halfwidth katakana letter yu
+U+FF96 | ﾖ | letter | none | normal | no | 1 | halfwidth katakana letter yo
+U+FF97 | ﾗ | letter | none | normal | no | 2 | halfwidth katakana letter ra
+U+FF98 | ﾘ | letter | none | normal/tall | yes/no | 2 | halfwidth katakana letter ri
+U+FF99 | ﾙ | letter | none | normal | no | 2 | halfwidth katakana letter ru
+U+FF9A | ﾚ | letter | none | normal | no | 1 | halfwidth katakana letter re
+U+FF9B | ﾛ | letter | middle middle | normal | no | 1 | halfwidth katakana letter ro
+U+FF9C | ﾜ | letter | none | normal | no | 1 | halfwidth katakana letter wa
+U+FF9D | ﾝ | letter | none | normal | no | 2 | halfwidth katakana letter n
+U+FF9E | ﾞ | letter | none | normal/tall | no | 2 | halfwidth katakana voiced sound mark
+U+FF9F | ﾟ | letter | top/over middle | normal/tall | no | 1 | halfwidth katakana semi-voiced sound mark
+U+1B000 | 𛀀 | letter | none | normal | no | 2 | katakana letter archaic e
+U+1B001 | 𛀁 | letter | none | normal | no | 1 | hiragana letter archaic ye
+U+1F200 | 🈀 | letter | middle/top left/middle | tall | yes | 4 | square hiragana hoka
+U+1F201 | 🈁 | letter | middle/top middle | tall | yes/no | 3 | squared katakana koko
+U+1F202 | 🈂 | letter | middle/top middle | tall | yes/no | 2 | squared katakana sa
+U+1F213 | 🈓 | letter | middle/top middle | tall | yes/no | 5 | squared katakana de

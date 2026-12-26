@@ -1,0 +1,102 @@
+RUNIC: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Runes are stems with slanting arms, as tall as capitals. A big dot on a stem changes the sound. The last ones are punctuation, numbers from old calendars, letters that Tolkien used and signs of the Franks Casket.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+16A0 | ᚠ | letter | none | normal | no | 1 | a stem with two arms at the right that curve upwards
+U+16A1 | ᚡ | letter | none | normal | no | 2 | a stem with two arms at the right that curve upwards, and a dot inside
+U+16A2 | ᚢ | letter | none | normal | no | 1 | like Latin n: a stem and an arch
+U+16A3 | ᚣ | letter | none | normal | no | 2 | a stem and a slanting leg, with a short stroke between their feet
+U+16A4 | ᚤ | letter | none | normal | no | 2 | like Latin n with a dot inside
+U+16A5 | ᚥ | letter | none | normal | no | 1 | like Latin n with a smaller arch inside
+U+16A6 | ᚦ | letter | middle middle | normal | no | 1 | a stem with a bowl at its middle
+U+16A7 | ᚧ | letter | middle middle | normal | no | 2 | a stem with a bowl at its middle and a dot inside
+U+16A8 | ᚨ | letter | none | normal | no | 1 | a stem with two short arms that slope down to the right from its top
+U+16A9 | ᚩ | letter | none | normal | no | 1 | a stem with two arms at the right that go down and turn up
+U+16AA | ᚪ | letter | none | normal | no | 1 | a stem with two arms that slope down to the right, the upper one turning up
+U+16AB | ᚫ | letter | none | normal | no | 1 | a stem with two long arms that slope down to the right from its top
+U+16AC | ᚬ | letter | none | normal | no | 1 | a stem crossed by two bars that slope down to the right
+U+16AD | ᚭ | letter | none | normal | no | 1 | a stem with two short arms that slope down to the right from its middle
+U+16AE | ᚮ | letter | none | normal | no | 1 | a stem with two short arms at the left that slope down
+U+16AF | ᚯ | letter | none | normal | no | 1 | a stem crossed by two bars that rise to the right
+U+16B0 | ᚰ | letter | none | normal | no | 1 | a stem crossed by a bar that rises to the right, with a short arm at the left under it
+U+16B1 | ᚱ | letter | none | normal | no | 1 | like Latin R made of straight strokes
+U+16B2 | ᚲ | letter | none | normal | no | 1 | a small angle that points left
+U+16B3 | ᚳ | letter | none | normal | no | 1 | a stem with a leg that slopes down to the right from its middle
+U+16B4 | ᚴ | letter | none | normal | no | 1 | a stem with one arm at the right that curves upwards
+U+16B5 | ᚵ | letter | none | normal | no | 2 | a stem with one arm at the right that curves upwards, and a dot inside
+U+16B6 | ᚶ | letter | none | normal | no | 1 | a stem with a big dot on it and one arm at the right that curves upwards
+U+16B7 | ᚷ | letter | none | normal | no | 1 | like Latin X
+U+16B8 | ᚸ | letter | middle left/middle, middle middle/right | normal | no | 1 | like Latin X with a pointed side at the left and at the right
+U+16B9 | ᚹ | letter | middle/top middle | normal | no | 1 | a stem with a pointed bowl at its top
+U+16BA | ᚺ | letter | none | normal | no | 1 | like Latin H whose bar slopes down to the right
+U+16BB | ᚻ | letter | middle middle | normal | no | 1 | like Latin H with two bars that slope down to the right
+U+16BC | ᚼ | letter | none | normal | no | 1 | a stem crossed by a small letter X at its middle
+U+16BD | ᚽ | letter | none | normal | no | 1 | a stem with a big dot at its middle
+U+16BE | ᚾ | letter | none | normal | no | 1 | a stem crossed by a bar that slopes down to the right
+U+16BF | ᚿ | letter | none | normal | no | 1 | a stem with a short arm that slopes down to the right from its middle
+U+16C0 | ᛀ | letter | none | normal | no | 1 | a stem with a big dot, crossed by a bar that slopes down to the right
+U+16C1 | ᛁ | letter | none | normal | no | 1 | a plain stem
+U+16C2 | ᛂ | letter | none | normal | no | 1 | a stem with a big dot at its middle
+U+16C3 | ᛃ | letter | none | normal | no | 2 | two small angles that lie into each other
+U+16C4 | ᛄ | letter | middle left/middle, middle middle/right | normal | no | 1 | a stem through a diamond
+U+16C5 | ᛅ | letter | none | normal | no | 1 | a stem crossed by a bar that rises to the right
+U+16C6 | ᛆ | letter | none | normal | no | 1 | a stem with a short arm at the left that slopes down
+U+16C7 | ᛇ | letter | none | normal | no | 1 | a stem with a short arm down to the right at its top and one up to the left at its foot
+U+16C8 | ᛈ | letter | none | normal | no | 1 | a stem whose top and foot open to the right like small letters V
+U+16C9 | ᛉ | letter | none | normal | no | 1 | a stem with two arms that rise from its middle
+U+16CA | ᛊ | letter | none | normal | no | 1 | a tall zigzag of four strokes
+U+16CB | ᛋ | letter | none | normal | no | 1 | like a flash of lightning: two stems joined by a rising stroke
+U+16CC | ᛌ | letter | none | normal | no | 1 | a short stem at the top
+U+16CD | ᛍ | letter | none | normal | no | 1 | a short stem at the top with a big dot at its foot
+U+16CE | ᛎ | letter | none | normal | no | 1 | a short arrow at the top that points down
+U+16CF | ᛏ | letter | none | normal | no | 1 | an arrow that points up
+U+16D0 | ᛐ | letter | none | normal | no | 1 | a stem with a short arm down to the left at its top
+U+16D1 | ᛑ | letter | none | normal | no | 1 | a stem with a short arm down to the left at its top, and a big dot at its middle
+U+16D2 | ᛒ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | like Latin B with pointed bowls
+U+16D3 | ᛓ | letter | none | normal | no | 1 | a stem with two short arms at the right that rise
+U+16D4 | ᛔ | letter | middle/top middle, bottom/middle middle | normal | no | 3 | like Latin B with a dot in each bowl
+U+16D5 | ᛕ | letter | none | normal | no | 1 | like Latin K whose angle stands apart from its stem
+U+16D6 | ᛖ | letter | none | normal | no | 1 | like Latin M with a flat middle
+U+16D7 | ᛗ | letter | middle/top left, middle/top right | normal | no | 1 | two stems with a cross between their upper halves
+U+16D8 | ᛘ | letter | none | normal | no | 1 | a stem with two arms that curve upwards
+U+16D9 | ᛙ | letter | none | normal | no | 1 | a stem with a big dot at its top
+U+16DA | ᛚ | letter | none | normal | no | 1 | a stem with a short arm down to the right at its top
+U+16DB | ᛛ | letter | none | normal | no | 1 | a stem with a short arm down to the right at its top, and a big dot at its middle
+U+16DC | ᛜ | letter | middle middle | normal | no | 1 | a small diamond with cut corners
+U+16DD | ᛝ | letter | middle middle | normal | no | 1 | a diamond whose sides cross and run on like two letters X
+U+16DE | ᛞ | letter | middle middle/right, middle left/middle | normal | no | 1 | two stems with a big cross between them, like a butterfly
+U+16DF | ᛟ | letter | middle/top middle | normal | no | 1 | a diamond on two crossed legs
+U+16E0 | ᛠ | letter | none | normal | no | 1 | a stem with two arms that go down and turn up
+U+16E1 | ᛡ | letter | none | normal | no | 1 | a stem crossed by a small letter X at its middle
+U+16E2 | ᛢ | letter | none | normal | no | 1 | a stem whose top opens to the right and foot to the left, like small hooks
+U+16E3 | ᛣ | letter | none | normal | no | 1 | a stem with two legs that slope down from its middle
+U+16E4 | ᛤ | letter | middle middle/right, middle left/middle | normal | no | 1 | like Latin X with a stem through its middle and a pointed side at the left and at the right
+U+16E5 | ᛥ | letter | top right, top left, middle middle, bottom/middle right, bottom/middle left | normal | no | 1 | two stems with two crosses between them
+U+16E6 | ᛦ | letter | none | normal | no | 1 | a stem with two legs that curve downwards
+U+16E7 | ᛧ | letter | none | normal | no | 1 | a short stem at the foot
+U+16E8 | ᛨ | letter | none | normal | no | 1 | a stem with an arrow at both ends
+U+16E9 | ᛩ | letter | middle/top middle | normal | no | 1 | a stem with a pointed bowl at the left of its top
+U+16EA | ᛪ | letter | none | normal | no | 1 | a flash of lightning whose two stems each have a crossbar
+U+16EB | ᛫ | letter | none | normal | no | 1 | a dot at half height that parts words
+U+16EC | ᛬ | letter | none | normal | no | 2 | two dots, one above the other, that part words
+U+16ED | ᛭ | letter | none | normal | no | 1 | a small cross that parts words
+U+16EE | ᛮ | letter | none | normal | no | 1 | a stem with a short arm down to the right at its top and one down to the left at its middle, the number seventeen
+U+16EF | ᛯ | letter | none | normal | no | 1 | a stem with two arms that curve up and two legs that curve down, the number eighteen
+U+16F0 | ᛰ | letter | middle left/middle, middle middle/right | normal | no | 1 | a stem through a ring, the number nineteen
+U+16F1 | ᛱ | letter | none | normal | no | 1 | like Latin h with a pointed arch
+U+16F2 | ᛲ | letter | none | normal | no | 1 | two stems joined by a stroke that slopes down to the right
+U+16F3 | ᛳ | letter | top left/middle, top middle/right | normal | no | 1 | a stem with a diamond at its top
+U+16F4 | ᛴ | letter | none | normal | no | 1 | two short stems, the left one higher, crossed by a bar that rises to the right
+U+16F5 | ᛵ | letter | none | normal | no | 1 | a tall zigzag of six short strokes
+U+16F6 | ᛶ | letter | none | normal | no | 1 | a leaning stem crossed by a bar that rises to the right
+U+16F7 | ᛷ | letter | none | normal | no | 1 | like Latin h
+U+16F8 | ᛸ | letter | none | normal | no | 1 | a short stem on two legs

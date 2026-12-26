@@ -204,7 +204,10 @@ class Face:
 
     def shape(self, text):
         """[(glyph id, cluster, x, y)] and the width, in font units."""
-        b = hb.Buffer(); b.add_str(text); b.guess_segment_properties(); hb.shape(self.hb, b)
+        b = hb.Buffer(); b.add_str(text); b.guess_segment_properties()
+        if b.script == "Hung":                              # HarfBuzz leaves the direction open, because old texts run both ways
+            b.direction = "rtl"
+        hb.shape(self.hb, b)
         x, out = 0, []
         for g, p in zip(b.glyph_infos, b.glyph_positions):
             out.append((g.codepoint, g.cluster, x + p.x_offset, p.y_offset)); x += p.x_advance
@@ -479,6 +482,9 @@ def squares(path, limit=25):
     return not bad
 
 
+def _look_job(job): return _look(job)
+
+
 def real_text(cfg, path, n, script=None):
     attached = ()
     TT = TTFont(path); marks = {g for g, k in TT["GDEF"].table.GlyphClassDef.classDefs.items() if k == 3} if "GDEF" in TT and TT["GDEF"].table.GlyphClassDef else set()
@@ -500,9 +506,9 @@ def real_text(cfg, path, n, script=None):
         import importlib
         mod = importlib.import_module(f"script_{script}"); attached = getattr(mod, "ATTACHED", set()); under = {(w, o): getattr(mod, "height", lambda p: p.CAP)(bs.params(w, o)) * 0.80 for w in (200, 400, 800) for o in (5, 16)}
     slab = lambda top: skia.Path().addRect(skia.Rect.MakeLTRB(-9e3, -3e3, 9e3, top))
-    for w, o in ((200, 16), (400, 16), (400, 5), (800, 16), (800, 5)):
-        f = Face(path, w, o)
-        for t in words:
+    def look(job):                                          # one weight and size, a quarter of the words
+        (w, o), part = job; bad = collections.Counter(); ex = {}; f = Face(path, w, o)
+        for t in words[part::4]:
             run, _ = f.shape(t); cl = [c for _, c, _, _ in run]
             meets = cfg.get("touch") and re.search(cfg["touch"], t)
             note = lambda k: k in ("letters touch", "mark touches letter", *cfg.get("joins", ())) and meets or (bad.update([k]), ex.setdefault(k, []).append((t, w, o)))
@@ -516,6 +522,9 @@ def real_text(cfg, path, n, script=None):
                 ink.append((f.names[g] in marks, simple(p), g))
             if cfg.get("hanging"):                         # the headline joins the letters on purpose: look at what is under it
                 top = under[w, o]; ink = [(m, (p if m else simple(skia.Op(p, slab(top), skia.kIntersect_PathOp) or skia.Path())), g) for m, p, g in ink]
+            if cfg.get("midline"):                         # Ogham: the line runs through the letters on purpose. Look at the strokes above and below it
+                q = bs.params(w, o); y = q.W / 2 + (cfg["midline"] - 0.06) / 0.88 * (q.cap - q.W); h = 0.62 * q.W; band = skia.Path().addRect(skia.Rect.MakeLTRB(-9e3, y - h, 9e3, y + h))
+                ink = [(m, simple(skia.Op(p, band, skia.kDifference_PathOp) or skia.Path()), g) for m, p, g in ink]
             solid = [i for i, x in enumerate(ink) if not x[0]]; joins = {(i, j) for i, j in zip(solid, solid[1:]) if f.names[ink[j][2]].endswith(JOINED + (".low",)) or f.names[ink[i][2]].endswith((".half", "eyelash"))}      # these two are one stroke
             if t in near and not joins:                           # two letters: their ink must stay clearly apart
                 gap = min_gap(ink[0][1], ink[1][1])
@@ -533,6 +542,15 @@ def real_text(cfg, path, n, script=None):
                         hung = mb and ma and j == i + 1 and cfg.get("hanging") and {f.names[ga], f.names[gb]} <= attached      # a sign on the foot of a low letter: only the joint may meet
                         if q and not q.isEmpty() and q.computeTightBounds().width() * q.computeTightBounds().height() > (170 ** 2 if hung else 60):
                             note("mark touches letter" if ma != mb else "marks touch" if ma else "letters touch")
+        return bad, ex
+    global _look
+    _look = look
+    from multiprocessing import get_context
+    with get_context("fork").Pool() as pool:
+        for b, e in pool.imap(_look_job, [(wo, k) for wo in ((200, 16), (400, 16), (400, 5), (800, 16), (800, 5)) for k in range(4)], chunksize=1):
+            bad.update(b)
+            for k, v in e.items():
+                ex.setdefault(k, []).extend(v)
     print(f"4 real text: {len(words)} words and letter-and-point pairs, 5 weights and sizes:", "PASS" if not bad else dict(bad))
     for k, v in ex.items():
         print(f"  {k}: " + "  ".join(f"{t} ({' '.join('%04X' % ord(c) for c in t)}) {w}/{o}" for t, w, o in v[:14]))
@@ -542,7 +560,7 @@ def real_text(cfg, path, n, script=None):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("script"); ap.add_argument("--quick", action="store_true")
     ap.add_argument("--only", type=int, choices=(1, 2, 3, 4)); a = ap.parse_args()
-    cfg = config(a.script); path = f"{bs.OUT}/{bs.family(a.script).replace(' ', '')}[opsz,wght].ttf"; n = 140 if a.quick else 700
+    cfg = config(a.script); path = bs.font_path(a.script); n = 140 if a.quick else 700
     checks = {1: lambda: complete(cfg, path), 2: lambda: reading(a.script, cfg, path, n), 3: lambda: not shapes(cfg, path), 4: lambda: real_text(cfg, path, n, a.script)}
     r = {k: f() for k, f in checks.items() if a.only in (None, k)}
     print("RESULT: " + (f"check {a.only or '1 to 4'}: pass" if all(r.values()) else "needs a look: check " + ", ".join(str(k) for k, x in r.items() if not x)))

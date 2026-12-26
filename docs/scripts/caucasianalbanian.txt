@@ -1,0 +1,66 @@
+CAUCASIANALBANIAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Caucasian Albanian letters have upright stems, round bowls and short bars, and are as tall as capitals. The last sign is a small mark for a quotation.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10530 | 𐔰 | letter | middle/top middle | normal | no | 1 | like the digit 2 whose top closes into a loop, with a bent foot
+U+10531 | 𐔱 | letter | bottom/middle middle | normal | no | 1 | a stem with a round bowl at its foot and a bar near its top
+U+10532 | 𐔲 | letter | none | normal | no | 1 | like Latin C on a short stem at its right end
+U+10533 | 𐔳 | letter | middle/top middle | normal | no | 1 | a ring on a short stem
+U+10534 | 𐔴 | letter | none | normal | no | 1 | like Latin J with a short bar at its right
+U+10535 | 𐔵 | letter | none | normal | no | 1 | a stroke that falls to the right into a big round hook open at the upper left
+U+10536 | 𐔶 | letter | none | normal | no | 1 | a square bracket open at the right
+U+10537 | 𐔷 | letter | middle/top middle | normal | no | 1 | like Latin P with a bar across its foot
+U+10538 | 𐔸 | letter | none | normal | no | 1 | like Latin J with a bar at its top whose left end turns down
+U+10539 | 𐔹 | letter | none | normal | no | 1 | a stem whose foot rises to the right into a small cup
+U+1053A | 𐔺 | letter | none | normal | no | 1 | a stem with a bar to the left at its top
+U+1053B | 𐔻 | letter | none | normal | no | 1 | like a tent whose left leg runs on above its top to the right
+U+1053C | 𐔼 | letter | none | normal | no | 1 | a cup with a stem at its right, like the digit 4
+U+1053D | 𐔽 | letter | bottom/middle middle | normal | no | 1 | a stem with a round bowl at its foot
+U+1053E | 𐔾 | letter | none | normal | no | 1 | an arch whose left leg is short
+U+1053F | 𐔿 | letter | none | normal | no | 1 | like Latin T turned over
+U+10540 | 𐕀 | letter | middle/top middle | normal | no | 1 | a stem with a round bowl at its left, at middle height
+U+10541 | 𐕁 | letter | none | normal | no | 1 | a stem with a bar to the right whose end turns down
+U+10542 | 𐕂 | letter | middle/top middle | normal | yes/no | 1 | like the digit 2 whose top closes into a loop, and whose foot rises into a small cup
+U+10543 | 𐕃 | letter | none | normal | no | 1 | like Latin L with an arch from its stem that hooks down
+U+10544 | 𐕄 | letter | none | normal | no | 1 | like the Greek capital sigma
+U+10545 | 𐕅 | letter | none | normal | no | 1 | like Latin T whose left arm bends down in a curve
+U+10546 | 𐕆 | letter | none | normal | no | 1 | a stroke that leans to the right, with a foot that slants down to the left
+U+10547 | 𐕇 | letter | none | normal | no | 1 | a stem with a short bar at its left
+U+10548 | 𐕈 | letter | none | normal | no | 1 | like Latin U with a bar to the left at its top
+U+10549 | 𐕉 | letter | none | normal | no | 1 | like Latin U with a short bar at its right
+U+1054A | 𐕊 | letter | top middle, bottom left/middle | normal | no | 1 | two round bowls at the left of a stem, the lower one with a bar that runs on to the right
+U+1054B | 𐕋 | letter | none | normal | no | 1 | a bar with a small hook up at its left, whose right end runs back into a round cup
+U+1054C | 𐕌 | letter | middle/top left/middle | normal | no | 1 | like Latin P turned round, standing on a bar
+U+1054D | 𐕍 | letter | middle/top middle | normal | no | 1 | like the digit 2 whose top closes into a loop, with a level foot
+U+1054E | 𐕎 | letter | none | normal | no | 1 | a cup with a stem at its right and a bar to the left at its top
+U+1054F | 𐕏 | letter | none | normal | no | 1 | like Latin J with a high left end and a short bar at its right
+U+10550 | 𐕐 | letter | bottom/middle left/middle | normal | no | 1 | a bar at the top, a stem at its right, and a round bowl at the foot whose bar runs on to the right
+U+10551 | 𐕑 | letter | middle/top left/middle | normal | no | 1 | like Latin P turned round, with a foot to the right
+U+10552 | 𐕒 | letter | middle left/middle | normal | no | 1 | like Latin O with a short bar at its right
+U+10553 | 𐕓 | letter | none | normal | no | 1 | like Latin Z
+U+10554 | 𐕔 | letter | none | normal | no | 1 | like Latin J with a bar over its top
+U+10555 | 𐕕 | letter | none | normal | yes/no | 1 | a slanting stroke whose foot rises to the right into a small cup
+U+10556 | 𐕖 | letter | none | normal | no | 1 | a bar with a stroke that falls to the right into a round hook, like the digit 5 turned round
+U+10557 | 𐕗 | letter | middle/top left/middle | normal | no | 1 | like Latin P turned round, with a bar to the right whose end turns down
+U+10558 | 𐕘 | letter | none | normal | no | 1 | a bar whose left end falls to the right into a big round hook open at the upper left
+U+10559 | 𐕙 | letter | none | normal | no | 1 | two cups side by side with a tall stem between them
+U+1055A | 𐕚 | letter | none | normal | no | 1 | like Latin h with a bar to the left at its top
+U+1055B | 𐕛 | letter | none | normal | no | 1 | a stem with an arm from its middle that ends in a small cup
+U+1055C | 𐕜 | letter | bottom/middle middle/right | normal | no | 1 | a stem with a bar to the left at its top and a round bowl at its foot, whose stroke runs on as a leg to the left
+U+1055D | 𐕝 | letter | top middle, bottom/middle middle | normal | no | 1 | like the digit 8
+U+1055E | 𐕞 | letter | none | normal | no | 1 | like Latin U with a bar to the left at its top and a short bar at its right
+U+1055F | 𐕟 | letter | none | normal | no | 1 | a stem with a curved arm down to the right from its top and one up to the left from its middle
+U+10560 | 𐕠 | letter | none | normal | no | 1 | an arch over a stem, like an umbrella
+U+10561 | 𐕡 | letter | none | normal | no | 1 | a stem with a bar to the left at its top and a short bar at its right
+U+10562 | 𐕢 | letter | none | normal | no | 1 | a cup on a short stem
+U+10563 | 𐕣 | letter | none | normal | no | 1 | a cross whose bar is near the foot
+U+1056F | 𐕯 | letter | none | normal | no | 1 | a small wave like Latin s at middle height, which marks a quotation

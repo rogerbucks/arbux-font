@@ -1,0 +1,45 @@
+PALMYRENE: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Palmyrene letters are round pen strokes with curling feet, a little lower than capitals, written from right to left. Two ornaments stand between texts, and the last seven signs are numbers.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10860 | 𐡠 | letter | none | normal | no | 1 | like Hebrew alef: a falling stroke, a curl at its left and a short arm at its upper right
+U+10861 | 𐡡 | letter | none | normal | no | 1 | a square gate open at the left, with a hollow top and a long foot
+U+10862 | 𐡢 | letter | none | normal | no | 1 | a stem that parts into two bowed legs
+U+10863 | 𐡣 | letter | none | normal | no | 1 | a cup whose right side is a long leg, like the digit 4 with a round corner
+U+10864 | 𐡤 | letter | none | normal | no | 1 | a leaning stem that two strokes reach from the left, the lower one like a leg
+U+10865 | 𐡥 | letter | none | normal | no | 1 | a round hook like the digit 7
+U+10866 | 𐡦 | letter | none | normal | no | 1 | a plain stem, a little bowed
+U+10867 | 𐡧 | letter | none | normal | no | 1 | like Latin H with a bowed bar and leaning legs; the left foot turns to the left
+U+10868 | 𐡨 | letter | none | normal | no | 1 | like the digit 6
+U+10869 | 𐡩 | letter | none | normal | no | 1 | a small arch in the middle of the height
+U+1086A | 𐡪 | letter | none | normal | no | 1 | a cup over a second cup that is open at the left, like Latin y with a wide foot
+U+1086B | 𐡫 | letter | none | normal | no | 1 | a tall stem whose foot turns to the right into a hook
+U+1086C | 𐡬 | letter | none | normal | no | 1 | two legs under a hollow roof: the left one leans out, the right one curls inward at its foot
+U+1086D | 𐡭 | letter | none | normal | yes | 1 | a hook open at the right, on a stem that goes below the line
+U+1086E | 𐡮 | letter | none | normal | no | 1 | a stem whose foot turns to the left, like Latin J
+U+1086F | 𐡯 | letter | none | normal | no | 1 | a small zigzag at the top left, whose right side runs down into a wide bowl open at the left
+U+10870 | 𐡰 | letter | none | normal | no | 1 | like Latin Y with a long leaning stem and a round left arm
+U+10871 | 𐡱 | letter | none | normal | no | 1 | a square gate open at the left, with a long foot, whose top turns down at the left
+U+10872 | 𐡲 | letter | none | normal | yes | 1 | like Latin H: the left leg goes below the line and turns to the left, the right one ends in a small hook
+U+10873 | 𐡳 | letter | none | normal | no | 1 | two legs under a hollow roof that turn to the left at their feet
+U+10874 | 𐡴 | letter | none | normal | no | 2 | a cup whose right side is a long leg, with a dot above the cup
+U+10875 | 𐡵 | letter | none | normal | no | 1 | like Latin V whose left side stands up, with a short stroke inside
+U+10876 | 𐡶 | letter | none | normal | no | 1 | like Latin h whose left foot turns to the left
+U+10877 | 𐡷 | letter | bottom/middle middle | normal | no | 1 | an ornament that points left: a leaf, three small bows and a tail
+U+10878 | 𐡸 | letter | bottom/middle middle | normal | no | 1 | an ornament that points right: a leaf, three small bows and a tail
+U+10879 | 𐡹 | letter | none | normal | yes/no | 1 | a stem that leans to the left at its foot, the number one
+U+1087A | 𐡺 | letter | none | normal | yes/no | 2 | two stems, the left one longer, the number two
+U+1087B | 𐡻 | letter | none | normal | yes/no | 3 | three stems, the left one longest, the number three
+U+1087C | 𐡼 | letter | none | normal | yes/no | 4 | four stems, the left one longest, the number four
+U+1087D | 𐡽 | letter | none | normal | no | 1 | like Latin Y with a long leaning stem and a round left arm, the number five
+U+1087E | 𐡾 | letter | none | normal | no | 1 | a long level bar whose right end curls down and back, the number ten
+U+1087F | 𐡿 | letter | none | normal | no | 1 | like the digit 3 with a curl at its top, the number twenty

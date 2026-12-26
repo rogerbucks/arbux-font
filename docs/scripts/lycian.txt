@@ -1,0 +1,42 @@
+LYCIAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Lycian letters look like early Greek capitals, are as tall as capitals and are written from left to right. Two letters stand a little above the line.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10280 | 𐊀 | letter | middle/top left/middle | normal | no | 1 | a stem with a triangle at its upper right, like Latin P with straight sides
+U+10281 | 𐊁 | letter | none | normal | no | 1 | an arrow that points up
+U+10282 | 𐊂 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | like Latin B
+U+10283 | 𐊃 | letter | none | normal | no | 1 | a tall stem whose top runs into a zigzag, like a small w at its right
+U+10284 | 𐊄 | letter | none | normal | no | 1 | a stem with one arm that rises to the right
+U+10285 | 𐊅 | letter | bottom/middle middle | normal | no | 1 | a triangle
+U+10286 | 𐊆 | letter | none | normal | no | 1 | like Latin E
+U+10287 | 𐊇 | letter | none | normal | no | 1 | like Latin F
+U+10288 | 𐊈 | letter | none | normal | no | 1 | like Latin I with a bar at the top and at the foot
+U+10289 | 𐊉 | letter | none | normal | no | 1 | two bows that meet back to back, like Latin X with round strokes
+U+1028A | 𐊊 | letter | none | normal | no | 1 | a plain stem
+U+1028B | 𐊋 | letter | none | normal | no | 1 | like Latin K
+U+1028C | 𐊌 | letter | none | normal | no | 1 | a stem with a cross like Latin X over it
+U+1028D | 𐊍 | letter | none | normal | no | 1 | like Latin V turned over
+U+1028E | 𐊎 | letter | none | normal | no | 1 | like Latin M with spread legs, raised above the line
+U+1028F | 𐊏 | letter | none | normal | no | 1 | like Latin N, raised above the line
+U+10290 | 𐊐 | letter | none | normal | no | 1 | like Latin X
+U+10291 | 𐊑 | letter | none | normal | no | 1 | a stem crossed by three bars, at the top, the middle and the foot
+U+10292 | 𐊒 | letter | middle middle | normal | no | 1 | like Latin O
+U+10293 | 𐊓 | letter | none | normal | no | 1 | a stem with a bow that bends over to the right and stops halfway down
+U+10294 | 𐊔 | letter | middle middle | normal | no | 1 | a diamond
+U+10295 | 𐊕 | letter | middle/top middle | normal | no | 1 | like Latin P
+U+10296 | 𐊖 | letter | none | normal | no | 1 | like Latin S
+U+10297 | 𐊗 | letter | none | normal | no | 1 | like Latin T
+U+10298 | 𐊘 | letter | none | normal | no | 2 | a zigzag like Latin W standing on a stem
+U+10299 | 𐊙 | letter | none | normal | no | 1 | like Latin V with two short strokes inside that lean the same way as its left side
+U+1029A | 𐊚 | letter | none | normal | no | 2 | two small angles that cross, over a stem
+U+1029B | 𐊛 | letter | none | normal | no | 1 | a cross like a plus sign
+U+1029C | 𐊜 | letter | none | normal | no | 1 | like Latin V with an upright stroke in its middle
