@@ -1235,6 +1235,7 @@ KERNED = [0xA000]                                         # no pairs: every sign
 METRICS = (1010, -250)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (11, 1), (13, 2))[:2 + i % 3]) for i in range(len(_l)))
+READER = {"Syllables": _l[:1165], "Radicals": _l[1165:]}      # how the reader test splits them (make_reader_page.py)
 QA = dict(
     code="Yiii", ocr=None, letters=_l, words=_words, ref="ꀀ", room=(-400, 1230),
     trusted=["npm/noto-sans-yi"], pointed=_words)
