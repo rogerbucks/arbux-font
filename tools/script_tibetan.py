@@ -251,7 +251,7 @@ def seats(name, keys, width):
 
 stacked.fill(globals(), TABLE, seats, K, P)
 for _x, _r in TABLE.items():                               # what a second letter offers to the vowel u
-    if "leg" in _r[1] and _r[1].get("k"): NEXT[stacked.glyph(_x)]["leg"] = stacked.point(_r[1]["leg"])
+    if "leg" in _r[1] and _r[1].get("k"): globals()["NEXT"][stacked.glyph(_x)]["leg"] = stacked.point(_r[1]["leg"])
 ABOUT = """Tibetan letters hang from short bars at the top. Many have a long tail below the line. A second or third consonant stands below the first, in the same shape, and the tail above it is cut short. Vowel signs stand above or below the whole stack, and a dot at the top of the line parts the syllables."""
 # Where the measured description is wrong for this design, the right value and why
 CORRECTIONS = {
