@@ -129,7 +129,7 @@ def main(script, picture=None):
     mod = importlib.import_module(f"script_{script}"); rows = []
     known = {**KNOWN.get(script, {}), **{f"uni{ord(c):04X}": why for why, cs in getattr(mod, "ACCEPTED", {}).items() for c in cs}}
     code = {n: v[0] for n, v in {**mod.LETTERS, **mod.MARKS}.items()}
-    known.update({n: known[n.split(".")[0]] for n in code if n.endswith((".fina", ".medi", ".init", ".vert")) and n.split(".")[0] in known})      # the joined and the vertical forms of a letter
+    known.update({n: known[n.split(".")[0]] for n in code if n.rstrip("0123456789").endswith((".fina", ".medi", ".init", ".isol", ".bow", ".vert")) and n.split(".")[0] in known})      # the joined and the vertical forms of a letter
     for n in code:
         for w, o in WEIGHTS:
             bad, path = letter(mod, n, w, o)
