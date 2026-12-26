@@ -82,6 +82,8 @@ def main(script):
             if got is None:
                 sys.exit(f"U+{u:04X} is in none of the trusted fonts")
         *f, n = got if len(got) == 5 else (*got, 1); side = marks.get(u)
+        if f[2] == "yes" and u in getattr(mod, "STANDS", ()):            # letters that stand on the line in the Unicode chart but drop below it in the published font
+            f[2] = "yes/no"
         if side:                                            # a mark: how many loops, and which side of the letter
             f = [str(0 if f[0] == "none" else f[0].count(",") + 1), "small", "yes" if side in ("bot", "low", "foot") else "no", f[3]]
         fix = {"parts": "any"} if u == 0x25CC else getattr(mod, "CORRECTIONS", {}).get(u, {})      # the dotted circle: the number of dots is a matter of style. CORRECTIONS in the script's module give their reasons there

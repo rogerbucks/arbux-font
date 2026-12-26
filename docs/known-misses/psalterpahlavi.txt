@@ -1,2 +1,0 @@
-# Psalter Pahlavi: checks not passed yet. check | most misses allowed | reason
-description | 12 | Listed 2026-12-26, when these checks began; more in docs/overseas/historic-alphabets.md. Light 4: 𐮎 𐮑 𐮛 𐮜; Regular 3: 𐮑 𐮛 𐮜; Regular tiny text 2: 𐮑 𐮜; ExtraBold 3: 𐮑 𐮛

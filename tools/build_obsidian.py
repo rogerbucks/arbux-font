@@ -10,7 +10,7 @@ VAR = os.path.join(HERE, "..", "build", "var")
 OUT = os.path.join(HERE, "..", "obsidian")
 FACES = [("Arbux Sans", "normal", "ArbuxSans[opsz,wght]"), ("Arbux Sans", "italic", "ArbuxSans-Italic[opsz,wght]"),
          ("Arbux Mono", "normal", "ArbuxMono[opsz,wght]"), ("Arbux Mono", "italic", "ArbuxMono-Italic[opsz,wght]")]
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 SETTINGS = """
 /* Arbux fonts for Obsidian. Notes, interface and code use Arbux; the browser picks the optical size from

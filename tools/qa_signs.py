@@ -52,7 +52,11 @@ def published(cfg):
     for u in codes(cfg):
         for f in faces:
             g = f.hb.get_nominal_glyph(u)
-            if g and not f.path(g).computeTightBounds().isEmpty(): out[u] = (f.path(g), f.upem); break
+            if not g: continue
+            p = f.path(g); run = f.shape(chr(u))[0]
+            if len(run) > 1 and f.hb.get_nominal_glyph(0x25CC) not in [n for n, *_ in run]:      # put together from parts by the font's rules
+                p = skia.Path(); [p.addPath(f.path(n), x, y) for n, _, x, y in run]
+            if not p.computeTightBounds().isEmpty(): out[u] = (p, f.upem); break
     return out
 
 
@@ -83,11 +87,15 @@ def main():
     if ref:
         R, T = (np.array([vector(pub[u][0], z) for u in ref], np.float32) for z in (False, True)); own = {u: i for i, u in enumerate(have)}; k = [own[u] for u in ref]
         C = np.maximum(V[k] @ R.T, Z[k] @ T.T); me = C.diagonal(); rank = (C > me[:, None] + 1e-6).sum(1)
-        twin = R @ R.T > .97; near = ((C > me[:, None] + 1e-6) & ~twin).sum(1)              # signs that Unicode shows (nearly) alike don't count against one another
+        twin = R @ R.T > .97                                # signs that Unicode shows (nearly) alike don't count against one another
+        a, b = (np.log([max(size(p)) for p in ps]) for ps in ([at(400, u) for u in ref], [pub[u][0] for u in ref])); a, b = a[:, None] - a[None], b[:, None] - b[None]
+        kin = (R @ R.T > .88) & (abs(b) > .08) & (a * b > 0) & (abs(a) > .08); sized = int(((C > me[:, None] + 1e-6) & kin & ~twin).any(1).sum()); twin |= kin      # one shape in two sizes: the pictures here are all of one size, so ours must differ in size the same way round
+        near = ((C > me[:, None] + 1e-6) & ~twin).sum(1)
         bad = [f"{u:04X}>{ref[int(np.argmax(np.where(twin[i], -1, C[i])))]:04X}" for i, u in enumerate(ref) if near[i]]; far = [u for i, u in enumerate(ref) if near[i] > 4]
         print(f"2 matching: {sum(near == 0)} of {len(ref)} nearest to their own published sign ({100 * np.mean(near == 0):.1f}%), {sum(near < 5)} in the first five; median likeness {np.median(me):.2f}", "PASS" if np.mean(near == 0) > .9 else "LOOK")
         if bad: print("   nearer to another:", " ".join(bad if full else bad[:24]))
         if far: print("   not in the first five:", say(far))
+        if sized: print(f"   told apart by size: {sized}, the same shape as another sign and larger or smaller than it, as published")
         r = [(u, (lambda a, b: (a[0] / a[1]) / (b[0] / b[1]))(size(at(400, u)), size(pub[u][0]))) for u in ref if min(*size(pub[u][0]), *size(at(400, u))) > 12]; off = [u for u, x in r if not .67 < x < 1.5]
         print(f"5 words: {len(r) - len(off)} of {len(r)} as wide for their height as the published sign", "PASS" if not off else "look: " + say(off))
     up, low = font["hhea"].ascent, font["hhea"].descent; cut, tight = {}, {}
