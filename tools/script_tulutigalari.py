@@ -22,6 +22,7 @@ class K(stacked.K):
 P = {
     "foot": "M .17 .06 C .10 .18 .06 .34 .06 .54", "end": "C 0 .34 -.04 .18 -.11 .06",
     "rg": "M .09 .42 C .15 .53 .25 .57 .35 .57 C .50 .57 .58 .47 .58 .31 C .58 .15 .50 .06 .35 .06 C .16 .06 .06 .24 .06 .50",
+    "rs": "M .09 .47 C .15 .57 .23 .61 .32 .61 C .45 .61 .52 .52 .52 .39 C .52 .26 .44 .18 .32 .18 C .16 .18 .06 .33 .06 .56",
     "tr": "M .08 .56 C .18 .44 .48 .46 .48 .71 C .48 .86 .40 .94 .28 .94 C .14 .94 .06 .78 .06 .54",
     "nine": "M .08 .60 C .12 .70 .20 .74 .28 .74 C .39 .74 .45 .67 .45 .56 C .45 .45 .38 .38 .28 .38 C .13 .38 .06 .49 .06 .64 C .06 .83 .17 .94 .37 .94",
     "loop": "C .23 .94 .37 .68 .37 .40 C .37 .18 .29 .06 .15 .06 C .01 .06 -.07 .18 -.07 .40 C -.07 .80 .15 1.12 .49 1.30",
@@ -39,18 +40,18 @@ P = {
 TABLE = stacked.rows("""
 11380 / f=2.02 / W .7 M .06 .34 C .06 .72 .14 .94 .32 .94 C .46 .94 .53 .86 .53 .76 C .53 .62 .43 .50 .30 .42 L .78 .42 <11388 .69 0> / the vowel a: a small arch whose end turns into a bar, and an arched m with a ring at each foot
 11381 / b=1.6,-.30 f=2.0,-.36 / W .7 <11380> <tail 2.29 0> / the vowel aa: the vowel a with a stroke that sweeps round below to the left
-11382 / f=1.63 / <rg> <m> C .78 .80 .92 .94 1.10 .94 C 1.28 .94 1.37 .80 1.37 .60 C 1.37 .38 1.30 .22 1.24 .06 L 2.03 .06 / the vowel i: an m with a ring at its left foot, whose right side turns into a long foot
-11383 / f=1.4 / W .8 <11382> L 2.47 .06 <au 1.57 0> C 2.01 -.20 1.87 -.28 1.77 -.36 / the vowel ii: the vowel i with a small m above its foot, whose tail falls through the foot
+11382 / f=1.63 / <rs> <m> C .78 .80 .92 .94 1.10 .94 C 1.28 .94 1.37 .80 1.37 .60 C 1.37 .38 1.30 .22 1.24 .06 L 2.03 .06 / the vowel i: an m with a ring at its left foot, whose right side turns into a long foot
+11383 / f=1.63 / W .8 <11382> <au 2.04 0> / the vowel ii: the vowel i, then a small m on a long tail
 11384 / f=.88 / W .7 <nine> C .59 .94 .70 .82 .70 .62 C .70 .38 .62 .22 .56 .06 L 1.30 .06 / the vowel u: a nine whose stem turns into a long foot
-11385 / b=.7,-.4 f=.9,-.40 / W .7 <11384> O .90 -.13 .17 .19 / the vowel uu: the vowel u with a small ring under its foot
-11386 / b=.48,-.24 f=.48,-.24 / W .45 M .11 .62 C .26 .56 .42 .62 .42 .77 C .42 .88 .36 .94 .25 .94 C .13 .94 .06 .85 .06 .74 C .06 .50 .74 .42 .74 .08 C .74 -.10 .64 -.18 .50 -.18 C .36 -.18 .26 -.10 .26 .08 C .26 .42 .94 .50 .94 .74 C .94 .85 .87 .94 .75 .94 C .64 .94 .58 .88 .58 .77 C .58 .62 .74 .56 .89 .62 / the vowel vocalic r: two rings above and one below, drawn in one stroke that crosses itself
-11387 / b=.7,-.24 f=.7,-.24 / W .45 <11386> M .88 .55 C 1.22 .44 1.38 .26 1.38 .06 C 1.38 -.10 1.29 -.18 1.16 -.18 C 1.05 -.18 .98 -.11 .98 0 C .98 .15 1.14 .23 1.33 .19 / the vowel vocalic rr: the vowel vocalic r with a fourth ring at the right foot
+11385 / f=1.62,-.30 / W .7 <11384> O 1.63 -.09 .17 .19 / the vowel uu: the vowel u, then a small ring that hangs at the end of its foot
+11386 / b=.48,-.24 f=.48,-.24 / W .25 M .11 .62 C .26 .56 .42 .62 .42 .77 C .42 .88 .36 .94 .25 .94 C .13 .94 .06 .85 .06 .74 C .06 .50 .74 .42 .74 .08 C .74 -.10 .64 -.18 .50 -.18 C .36 -.18 .26 -.10 .26 .08 C .26 .42 .94 .50 .94 .74 C .94 .85 .87 .94 .75 .94 C .64 .94 .58 .88 .58 .77 C .58 .62 .74 .56 .89 .62 / the vowel vocalic r: two rings above and one below, drawn in one stroke that crosses itself
+11387 / b=.7,-.24 f=.7,-.24 / W .25 <11386> M .88 .55 C 1.22 .44 1.38 .26 1.38 .06 C 1.38 -.10 1.29 -.18 1.16 -.18 C 1.05 -.18 .98 -.11 .98 0 C .98 .15 1.14 .23 1.33 .19 / the vowel vocalic rr: the vowel vocalic r with a fourth ring at the right foot
 11388 / f=1.33 / <rg> <m> C .78 .80 .92 .94 1.22 .94 C 1.46 .94 1.56 .78 1.56 .50 <rg 1.62 0 -1 1> / the vowel vocalic l: an m with a ring at each foot
 11389 / b=.9,-.30 f=1.3,-.36 / W .9 <11388> <tail 1.53 0> / the vowel vocalic ll: the vowel vocalic l with a stroke that sweeps round below to the left
 1138B / f=1.96 / M .17 .16 C .09 .28 .06 .42 .06 .58 C .06 .80 .16 .94 .32 .94 C .50 .94 .56 .82 .56 .62 L .56 .36 C .56 .14 .62 .06 .76 .06 C .92 .06 .98 .16 .98 .36 L .98 .45 <cross .98 0> / the vowel ee: an arch that runs into a small bowl and then into two arches that cross
-1138E / f=2.76 / W .75 <ee> <1138B .92 0> / the vowel ai: the sign ee and the vowel ee
+1138E / f=2.66 / W .75 <ee> <1138B .82 0> / the vowel ai: the sign ee and the vowel ee
 11390 / f=1.2,-.20 / W .9 M .09 .46 C .16 .58 .26 .62 .36 .62 C .52 .62 .60 .54 .60 .40 C .60 .26 .52 .18 .38 .18 C .18 .18 .06 .32 .06 .56 C .06 .80 .14 .94 .32 .94 L 1.04 .94 C 1.16 .94 1.22 .88 1.22 .78 C 1.22 .60 1.05 .48 .91 .36 <hook .91 0> / the vowel oo: a ring under a flat roof, whose right end falls to a hook like the letter da
-11391 / f=1.2,-.20 / W .7 <11390> <au 1.44 0> / the vowel au: the vowel oo with a small m on a long tail
+11391 / f=1.2,-.20 / W .7 <11390> <au 1.52 0> / the vowel au: the vowel oo with a small m on a long tail
 11392 / f=.67 m=.67 / W .8 M .06 .28 C .06 .72 .28 .94 .55 .94 C .86 .94 1.06 .70 1.06 .35 C 1.06 .17 .99 .06 .86 .06 C .75 .06 .68 .13 .68 .26 M 1.30 .28 C 1.30 .72 1.08 .94 .81 .94 C .50 .94 .30 .70 .30 .35 C .30 .17 .37 .06 .50 .06 C .61 .06 .68 .13 .68 .26 L .68 .38 / ka: two arches that cross, and between them a round bowl with a notch in its foot
 11393 / f=1.2 / <rg> C .06 .80 .14 .94 .32 .94 L .82 .94 C .96 .94 1.00 .82 1.00 .64 C 1.00 .40 .93 .22 .86 .06 L 1.48 .06 L 1.48 .94 / kha: a ring under a flat roof, then a foot and a stem
 11394 / f=1.10 / M .30 .94 C .15 .90 .06 .72 .06 .48 C .06 .22 .18 .06 .37 .06 C .74 .06 .58 .94 .94 .94 C 1.12 .94 1.22 .76 1.22 .52 C 1.22 .32 1.18 .18 1.10 .06 / ga: a bowl that runs into an arch, like a wave
@@ -73,7 +74,7 @@ TABLE = stacked.rows("""
 113A5 / f=1.02 / <foot> C .06 .80 .16 .94 .32 .94 C .49 .94 .60 .80 .60 .56 L .60 .30 M .60 .56 C .60 .80 .71 .94 .88 .94 C 1.04 .94 1.14 .80 1.14 .54 <end 1.14 0> / na: a round m
 113A6 / f=1.0 / <foot> <heel> L 1.48 .06 L 1.48 .94 / pa: an arch, then a long foot and a stem
 113A7 / f=1.1 / <foot> <heel> L 1.18 .06 C 1.52 .06 1.66 .24 1.66 .54 <tr 1.72 0 -1 1> / pha: an arch, then a long foot that curls up into a ring at the top right
-113A8 / f=1.57 / <rg> <m> C .78 .80 .92 .94 1.10 .94 C 1.28 .94 1.37 .80 1.37 .60 C 1.37 .38 1.30 .22 1.24 .06 L 1.99 .06 L 1.99 .94 / ba: an m with a ring at its left foot, then a long foot and a stem
+113A8 / f=1.50 / <rg> <m> C .78 .80 .92 .94 1.10 .94 C 1.28 .94 1.37 .80 1.37 .60 C 1.37 .38 1.30 .22 1.24 .06 L 1.88 .06 L 1.88 .94 / ba: an m with a ring at its left foot, then a long foot and a stem
 113A9 / f=1.56 / <foot> <heel> L 1.20 .06 C 1.14 .22 1.08 .38 1.07 .58 C 1.06 .80 1.16 .94 1.36 .94 C 1.56 .94 1.68 .80 1.68 .54 <end 1.68 0> / bha: two arches joined by a flat foot
 113AA / f=.7 / M .08 .62 C .08 .82 .18 .94 .36 .94 C .54 .94 .62 .84 .62 .72 C .62 .46 .28 .30 .06 .06 L .88 .06 C .98 .06 1.02 .12 1.02 .22 C 1.02 .46 .84 .64 .62 .72 / ma: a shape like 2 whose foot curves back up to its neck
 113AB / f=.36 m=.5 / M .06 .68 C .08 .85 .18 .94 .36 .94 C .58 .94 .70 .74 .70 .50 C .70 .22 .58 .06 .34 .06 C .18 .06 .10 .15 .10 .28 C .10 .43 .22 .52 .40 .52 C .62 .52 .74 .38 .92 .38 C 1.10 .38 1.20 .50 1.20 .68 C 1.20 .79 1.16 .87 1.10 .94 / ya: an arch that curls into a ring at its foot, and a stroke that crosses it and rises at the right
@@ -84,7 +85,7 @@ TABLE = stacked.rows("""
 113B0 / f=1.28,-.16 m=.9,-.20 b=.9,-.20 / W .9 <foot> <heel> L 1.74 .06 L 1.74 .44 L 1.24 .44 C 1.00 .44 .88 .56 .88 .72 C .88 .87 .96 .94 1.08 .94 C 1.21 .94 1.28 .86 1.28 .72 L 1.28 -.18 / ssa: an arch and a long foot that turns up and back into a ring, whose stem falls through the foot
 113B1 / f=1.30 / <foot> C .06 .80 .15 .94 .31 .94 C .47 .94 .57 .80 .57 .58 L .57 .06 M .57 .58 C .57 .80 .67 .94 .82 .94 C .99 .94 1.08 .80 1.08 .58 L 1.08 .34 C 1.08 .16 1.16 .06 1.31 .06 C 1.46 .06 1.54 .16 1.54 .34 L 1.54 .96 / sa: an m that runs into a small bowl with a tall right side
 113B2 / f=1.62 / <foot> C .06 .80 .18 .94 .36 .94 C .56 .94 .66 .80 .66 .56 L .66 .34 C .66 .14 .74 .06 .88 .06 C 1.02 .06 1.10 .14 1.10 .34 L 1.10 .56 C 1.10 .80 1.20 .94 1.40 .94 C 1.62 .94 1.74 .80 1.74 .54 <end 1.74 0> / ha: two arches joined by a small bowl
-113B3 / f=.8,-.12 b=.7,-.12 m=.7,-.12 / W .6 M .38 .92 C .42 .74 .34 .58 .21 .58 C .11 .58 .06 .64 .06 .72 C .06 .86 .20 .94 .40 .94 C .60 .94 .70 .87 .70 .77 C .70 .67 .60 .61 .48 .56 C .64 .60 .82 .56 .82 .43 C .82 .31 .70 .28 .54 .28 C .41 .28 .34 .22 .34 .12 C .34 0 .42 -.06 .56 -.06 L 1.24 -.06 / lla: a curl with a ring at its top left that winds down like an S into a long foot
+113B3 / f=.8,-.12 b=.7,-.12 m=.7,-.12 / W .2 M .38 .92 C .42 .74 .34 .58 .21 .58 C .11 .58 .06 .64 .06 .72 C .06 .86 .20 .94 .40 .94 C .60 .94 .70 .87 .70 .77 C .70 .67 .60 .61 .48 .56 C .64 .60 .82 .56 .82 .43 C .82 .31 .70 .28 .54 .28 C .41 .28 .34 .22 .34 .12 C .34 0 .42 -.06 .56 -.06 L 1.24 -.06 / lla: a curl with a ring at its top left that winds down like an S into a long foot
 113B4 / f=1.0 t=.72,.17 / <tr> C .06 .24 .20 .06 .42 .06 C .60 .06 .72 .16 .72 .36 M .72 1.10 L .72 .72 <tr 1.44 0 -1 1> C 1.38 .24 1.24 .06 1.02 .06 C .84 .06 .72 .16 .72 .36 / rra: a round w with a ring at each top end, and a short stem above its middle
 113B5 / f=.65 / <tr> C .06 .24 .28 .06 .64 .06 C 1.00 .06 1.22 .24 1.22 .54 <tr 1.28 0 -1 1> / llla: a wide bowl with a ring at each top end
 113B7 / - / M .60 .94 L .38 .94 C .17 .94 .10 .84 .10 .74 C .10 .50 .60 .56 .60 .28 C .60 .13 .50 .06 .35 .06 C .20 .06 .10 .12 .06 .24 / the avagraha, for a dropped a: like an S with a flat top
@@ -151,6 +152,10 @@ for _n, (_, _keys, _, _) in TABLE.items():                         # a sign can 
     for _k, _c in (("nf", "foot"), ("nr", "right")):
         if _k in _keys:
             globals()["NEXT"][stacked.glyph(_n)][_c] = stacked.point(_keys[_k])
+CORRECTIONS = {
+    0x11387: dict(loops="middle/top left, middle/top middle/right, bottom middle, bottom/under right"),      # the published font hangs the fourth ring under the third; the Unicode chart, which Arbux follows, has it at the right
+    0x11385: dict(parts="1/2"),      # both sources set the ring close to the foot: whether it touches depends on the weight
+    0x113D0: dict(parts="1")}      # the chart has a plus alone; the published font adds a curve above it
 ABOUT = """Tulu-Tigalari letters stand on the line: round arches and bowls, many with a ring at one end. Vowel signs stand before, after, over or under the letter. A second consonant stands small below the first; r and y sweep round below from its right foot. An r that comes first becomes a short stem above."""
 
 n = stacked.glyph
@@ -186,7 +191,11 @@ _words = " ".join(_t(w) for w in (
     "1138E 113B1 113B9 113AC 113B9", "11391 113B0 113A4", "11390 1139C 113CF", "11382 1139F 113B8", "11383 113AF", "11384 1139C 113D0 1139C", "11385 113B3", "11386 113B0 113B9", "11381 1139A 113B8", "1138B 11392 113CC", "11393 113AC", "11396", "11395 1139C", "11398 113A5 113D0 113A3 113CD",
     "1139B 113B8 113A5", "1139C 113B8 1139D", "113A2 113B8", "113A6 113C7 113A2 113C2", "113A7 113AD 113CC", "113B2 113C8 113B0 113C2", "113B3 113B8 113B4 113B8 113B5", "11392 113CF", "113AC 113BE", "113A8 113BC 113B2 113B9 113B7", "11397 113D0 11397 113C2", "11399 113AD 113CE", "113AD 113BF", "113AB 113C0",
     "11387 11388 11389", "113D4", "113D5", "113D7", "113D8"))
+# Letters that Mallige, the one published font, draws in another style than the Unicode chart. Arbux follows the chart there, so Mallige can't judge them
+DIFFERS = {"𑎇": "vocalic rr: the chart has the fourth ring at the right, the published font under the third", "𑎖": "nga: the chart ends in an open hook, the published font in a closed ring",
+           "𑎛": "nya: the published font adds a long stroke under the letter", "𑎮": "va: the chart joins an arch to a bowl, the published font has an open ring", "𑎱": "sa: the chart has an m and a tall stem, the published font a curl over a bowl"}
 QA = dict(
+    differs=DIFFERS,
     code="Tutg", ocr=None, letters=_letters, words=_words, ref="\U000113A6", bases=[chr(int(x, 16)) for x in CONS], trusted=["npm/mallige-unicode"], leading=2.4, joined=False, joins=lambda a, b: b == "u113CF",       # the looped virama is one stroke with its letter
    
     marks=[_t(m) for m in ("113B8", "113B9", "113BA", "113BB", "113BC", "113BD", "113BE", "113C2", "113C7", "113C8", "113CC", "113CD", "113CE", "113CF", "113D0 113AC", "113D0 113AB", "113D0 113A1", "113D0 113AE", "113D0 113AC 113BB", "113D0 11399")], pointed=_words, room=(-1180, 1560))

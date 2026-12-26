@@ -216,6 +216,16 @@ class Face:
             out.append((g.codepoint, g.cluster, x + p.x_offset, p.y_offset)); x += p.x_advance
         return out, x
 
+    def whole(self, text):
+        """The drawing of one letter. Some published fonts put a letter together from two parts, such as ii from i and a length mark: both count."""
+        run = self.shape(text)[0]; circle = self.hb.get_nominal_glyph(0x25CC)
+        if len(run) == 1 or not all(g for g, *_ in run) or circle in [g for g, *_ in run]:
+            return self.path(run[0][0])
+        p = skia.Path()
+        for g, _, x, y in run:
+            p.addPath(self.path(g), x, y)
+        return p
+
     def draw(self, c, text, right, y, px):
         run, w = self.shape(text); s = px / self.upem
         for g, _, gx, gy in run:
@@ -316,7 +326,7 @@ def _images(face, letters, ref, px, own=False):
     own (own_box in a script's QA): the reference letter's own box gives the size and the foot, for scripts whose published font sets its letters off the baseline."""
     b = face.path(face.shape(ref)[0][0][0]).computeTightBounds(); foot = b.top() if own else 0; k = 0.72 * px / (b.bottom() - foot); n = int(px * 2.4); out = []
     for c in letters:
-        p = face.path(face.shape(c)[0][0][0]); r = p.computeTightBounds(); row = []
+        p = face.whole(c); r = p.computeTightBounds(); row = []
         for sx, sy in ((0, 0), (.5, 0), (0, .5), (.5, .5)):
             s = skia.Surface(n, n); g = s.getCanvas(); g.translate(n // 2 + sx, round(n * .68) + sy); g.scale(k, -k); g.translate(-(r.left() + r.right()) / 2, -foot)
             g.drawPath(p, skia.Paint(AntiAlias=True)); a = s.makeImageSnapshot().toarray()[:, :, 3].astype("f4"); row.append(a)
@@ -342,6 +352,7 @@ def matching(cfg, path):
     Passes when Arbux Regular is misread no more often than the trusted fonts are by one another (or than 1 letter in 20 with one trusted font)."""
     L = cfg["letters"]; sizes = (12, 16, 40); T = cfg["trusted"]; short = lambda f: os.path.basename(f).split(".")[0]
     held = lambda f: _images(Face(f), L, cfg["ref"], 40, cfg.get("own_box")).any((1, 2, 3)) & (lambda cmap: np.array([all(ord(x) in cmap for x in c) for c in L]))(TTFont(f).getBestCmap()); has = {f: held(f) for f in [path, *T]}      # a font is not asked about a letter it lacks
+    other = {c for cs in cfg.get("differs", ()) for c in cs}; has.update({f: has[f] & np.array([c not in other for c in L]) for f in T})      # nor about one it draws in another style: differs in a script's QA is {letters: why}
     same = twins(cfg); who = [(f"Arbux {w}", path, w) for w in (200, 400, 700, 800)] + [(short(f), f, None) for f in T]; rate = {}; wrong = {w[0]: collections.Counter() for w in who}
     for px in sizes:
         soft = lambda a: ndimage.gaussian_filter(a, (0,) * (a.ndim - 2) + (px / 16,) * 2)
@@ -395,7 +406,7 @@ def rasters(face, letters, ref, square=False, n=128, pad=0, common=()):
     """{letter: its ink on a grid}. Scaled so a letter of normal height (ref) fills 60% (45% where capitals are taller), and so that
     capitals and small letters each have the same middle width in every font: a narrower design is not a wrong letter. pad: more room on every side, for scripts whose letters reach far beyond the line.
     common: the letters that every font has, for that middle width."""
-    path = {c: face.path(face.shape(c)[0][0][0]) for c in letters}; box = {c: p.computeTightBounds() for c, p in path.items()}
+    path = {c: face.whole(c) for c in letters}; box = {c: p.computeTightBounds() for c, p in path.items()}
     if square:                                             # every font's square, the edges only one syllable in ten passes, on the same frame
         x0, y0, x1, y1 = (np.percentile([getattr(b, side)() for b in box.values()], p) for side, p in (("left", 10), ("top", 10), ("right", 90), ("bottom", 90))); out = {}
         for c in letters:
@@ -492,10 +503,12 @@ def shapes(cfg, path):
     L = cfg["letters"]; ref = cfg.get("ref", "\u05D1")
     near = cfg.get("rivals"); h = near is not None
     pad = cfg.get("pad", 0); same = twins(cfg) if not h else ()
-    cmaps = [TTFont(f).getBestCmap() for f in cfg["trusted"]]; held = [{l for l in L if all(ord(x) in m for x in l)} for m in cmaps]
+    cmaps = [TTFont(f).getBestCmap() for f in cfg["trusted"]]; other = {c for cs in cfg.get("differs", ()) for c in cs}; held = [{l for l in L if all(ord(x) in m for x in l) and l not in other} for m in cmaps]
     common = [l for l in L if all(l in k for k in held)]; kw = dict(square=h, pad=pad, common=common)
     refs = [{l: a for l, a in rasters(Face(f), L, ref, **kw).items() if l in k} for f, k in zip(cfg["trusted"], held)]; me = rasters(Face(path, 400, 16), L, ref, **kw)
-    alone = [l for l in L if not any(l in q for q in refs)]
+    alone = [l for l in L if not any(l in q for q in refs) and l not in other]
+    for cs, why in cfg.get("differs", {}).items():
+        print("  not compared:", " ".join(cs), "-", why)
     if alone:
         print("  not compared, because no trusted font has them:", " ".join(alone))
     jobs = [(L, me, refs, near, h, 1.0, same)] + [(L, q, refs[:i] + refs[i + 1:], near, h, 1.0, same) for i, q in enumerate(refs)]

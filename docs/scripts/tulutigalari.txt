@@ -6,21 +6,22 @@ tools/qa_describe.py checks a font against this file.
 HOW TO READ IT
 Tulu-Tigalari letters stand on the line: round arches and bowls, many with a ring at one end. Vowel signs stand before, after, over or under the letter. A second consonant stands small below the first; r and y sweep round below from its right foot. An r that comes first becomes a short stem above.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
-"?" after a loop means it is optional: styles differ. A slash means either is right.
+"any" means styles differ too much to say. "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
 Measured on one font only, because hardly any font has them: U+11380 U+113D0 U+113D1 U+113D2 U+113D3
 In no published font we have, so not measured and not listed: U+25CC
+Corrected by hand, because measuring gives a wrong answer there (reasons: CORRECTIONS in tools/script_tulutigalari.py): U+11385 U+11387 U+113D0
 
 CHARACTERS
 code | character | where | loops | height | below | parts | description
 U+11380 | 𑎀 | letter | bottom/middle middle, bottom/middle right | normal | no | 1 | the vowel a: a small arch whose end turns into a bar, and an arched m with a ring at each foot
 U+11381 | 𑎁 | letter | bottom/middle middle, bottom/middle right | normal | yes | 1 | the vowel aa: the vowel a with a stroke that sweeps round below to the left
 U+11382 | 𑎂 | letter | middle/top left | normal | yes/no | 1 | the vowel i: an m with a ring at its left foot, whose right side turns into a long foot
-U+11383 | 𑎃 | letter | middle/top left | normal | yes/no | 1/2 | the vowel ii: the vowel i with a small m above its foot, whose tail falls through the foot
+U+11383 | 𑎃 | letter | middle/top left | normal | yes/no | 1/2 | the vowel ii: the vowel i, then a small m on a long tail
 U+11384 | 𑎄 | letter | middle/top left | normal | yes/no | 1 | the vowel u: a nine whose stem turns into a long foot
-U+11385 | 𑎅 | letter | middle/top left, under middle/right | normal | yes | 1 | the vowel uu: the vowel u with a small ring under its foot
+U+11385 | 𑎅 | letter | middle/top left, under middle/right | normal | yes | 1/2 | the vowel uu: the vowel u, then a small ring that hangs at the end of its foot
 U+11386 | 𑎆 | letter | middle/top left, middle/top right, bottom middle | normal | yes | 1 | the vowel vocalic r: two rings above and one below, drawn in one stroke that crosses itself
-U+11387 | 𑎇 | letter | middle/top left, middle/top middle/right, bottom middle, under middle | normal | yes | 1 | the vowel vocalic rr: the vowel vocalic r with a fourth ring at the right foot
+U+11387 | 𑎇 | letter | middle/top left, middle/top middle/right, bottom middle, bottom/under right | normal | yes | 1 | the vowel vocalic rr: the vowel vocalic r with a fourth ring at the right foot
 U+11388 | 𑎈 | letter | bottom/middle left, bottom/middle right | normal | no | 1 | the vowel vocalic l: an m with a ring at each foot
 U+11389 | 𑎉 | letter | bottom/middle left, bottom/middle middle/right | normal | yes | 1 | the vowel vocalic ll: the vowel vocalic l with a stroke that sweeps round below to the left
 U+1138B | 𑎋 | letter | middle middle/right | normal | no | 1 | the vowel ee: an arch that runs into a small bowl and then into two arches that cross
@@ -83,7 +84,7 @@ U+113CC | 𑏌 | letter | bottom/middle middle | normal | no | 1 | the anusvara,
 U+113CD | 𑏍 | letter | middle/top middle, bottom/middle middle | normal/tall | no | 2 | the visarga, for a final h: two small rings after the letter, one over the other
 U+113CE | ◌𑏎 | above | 0 | small | no | 1 | the virama, for a letter with no vowel: a small cup above
 U+113CF | 𑏏 | letter | bottom/middle middle/right | tall | no | 1 | the looped virama: a stroke from the top of the letter that falls into a loop and rises to the right
-U+113D0 | ◌𑏐 | below | 0 | small | yes | 2 | the conjoiner, which joins the next letter: a small plus below, seen only where it can't do so
+U+113D0 | ◌𑏐 | below | 0 | small | yes | 1 | the conjoiner, which joins the next letter: a small plus below, seen only where it can't do so
 U+113D1 | ◌𑏑 | above | 0 | small | no | 1 | the repha, an r before the letter: a short stem above
 U+113D2 | ◌𑏒 | below | 0 | small | yes | 1 | the gemination mark, for a doubled letter: a small arch below
 U+113D3 | 𑏓 | letter | none | normal | yes | 1 | the pluta, for an extra long vowel: like the top of a 2 that turns back and falls to the right

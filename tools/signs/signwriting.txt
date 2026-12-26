@@ -2,7 +2,7 @@
 # hand shapes
 1D800 / B 34 38 66 70 M 66 38 L 66 2 / hand fist index
 1D801 / O 50 54 16 M 66 54 L 66 4 / hand circle index
-1D802 / M 51 34 L 51 71 M 51 34 h 67 46 L 67 59 v 51 71 M 33 47 v 51 34 H 51 34 33 47 -4 M 33 60 v 51 71 M 67 46 L 67 2 / hand cup index
+1D802 / M 51 34 h 67 46 L 67 59 v 51 71 Z M 33 47 v 51 34 H 51 34 33 47 -4 M 33 60 v 51 71 M 67 46 L 67 2 / hand cup index
 1D803 / B 53 38 69 71 M 53 38 h 27 55 v 53 71 H 53 38 27 55 -5 M 69 38 L 69 2 / hand oval index
 1D804 / B 51 38 67 71 B 17 40 51 43 F 17 40 51 40 51 43 17 43 M 51 60 L 36 45 M 67 38 L 67 2 / hand hinge index
 1D805 / B 51 38 67 71 M 15 38 L 51 38 M 51 60 L 36 45 M 67 38 L 67 2 / hand angle index
@@ -109,13 +109,13 @@
 1D86A / B 53 34 69 71 B 36 34 53 39 F 36 34 53 34 53 39 36 39 M 36 34 L 36 45 M 53 65 L 26 39 / hand hook curlicue
 1D86B / B 53 34 69 71 B 36 34 53 39 F 36 34 53 34 53 39 36 39 M 36 34 L 36 47 M 53 65 L 36 47 / hand hook
 1D86C / B 53 40 69 71 M 57 40 v 50 29 L 41 29 h 31 38 M 57 33 L 38 33 M 55 71 v 46 73 L 40 73 h 31 62 / hand cup open
-1D86D / M 51 34 L 51 71 M 51 34 h 67 46 L 67 59 v 51 71 M 33 47 v 51 34 H 51 34 33 47 -4 M 33 60 v 51 71 / hand cup
+1D86D / M 51 34 h 67 46 L 67 59 v 51 71 Z M 33 47 v 51 34 H 51 34 33 47 -4 M 33 60 v 51 71 / hand cup
 1D86E / B 52 38 68 71 M 52 38 C 46 30 40 28 33 28 M 52 41 C 46 34 40 32 33 32 M 68 64 L 83 47 / hand cup open thumb side
-1D86F / M 51 34 L 51 71 M 51 34 h 67 46 L 67 59 v 51 71 M 33 47 v 51 34 H 51 34 33 47 -4 M 33 60 v 51 71 M 67 60 L 82 45 / hand cup thumb side
+1D86F / M 51 34 h 67 46 L 67 59 v 51 71 Z M 33 47 v 51 34 H 51 34 33 47 -4 M 33 60 v 51 71 M 67 60 L 82 45 / hand cup thumb side
 1D870 / B 53 38 69 71 M 53 38 C 46 30 40 28 33 28 M 53 41 C 46 34 40 32 33 32 / hand cup open no thumb
-1D871 / M 51 34 L 51 71 M 51 34 h 67 46 L 67 59 v 51 71 M 33 47 v 51 34 H 51 34 33 47 -4 / hand cup no thumb
+1D871 / M 51 34 h 67 46 L 67 59 v 51 71 Z M 33 47 v 51 34 H 51 34 33 47 -4 / hand cup no thumb
 1D872 / B 53 38 69 71 M 53 38 C 46 30 40 28 33 28 M 53 41 C 46 34 40 32 33 32 M 53 71 L 32 71 / hand cup open thumb forward
-1D873 / M 51 34 L 51 71 M 51 34 h 67 46 L 67 59 v 51 71 M 33 47 v 51 34 H 51 34 33 47 -4 M 51 71 L 32 71 / hand cup thumb forward
+1D873 / M 51 34 h 67 46 L 67 59 v 51 71 Z M 33 47 v 51 34 H 51 34 33 47 -4 M 51 71 L 32 71 / hand cup thumb forward
 1D874 / M 24 50 C 32 60 40 69 52 69 C 63 69 69 61 69 51 C 69 41 61 35 52 35 C 45 35 41 40 41 45 C 41 49 44 53 50 53 / hand curlicue open
 1D875 / M 24 50 C 32 60 40 69 52 69 C 63 69 69 61 69 51 C 69 41 61 35 52 35 C 45 35 41 40 41 45 C 41 50 45 54 53 54 / hand curlicue
 1D876 / O 50 54 16 / hand circle
@@ -192,7 +192,7 @@
 1D8BD / B 54 38 70 71 M 55 38 L 55 12 M 53 38 L 39 24 M 70 38 L 70 2 M 54 42 C 42 38 35 38 34 50 M 56.3 67 L 40.3 29 L 35.7 31 L 51.7 69 Z F 56.3 67 40.3 29 35.7 31 51.7 69 / hand hook index ring little out
 1D8BE / B 54 38 70 71 M 55 38 L 55 12 M 53 38 L 39 24 M 70 38 L 70 2 M 54 42 C 42 38 35 38 34 50 M 41 38 L 53 38 M 54 70 L 38 30 B 41 41 54 43 F 41 41 54 41 54 43 41 43 / hand hook index ring little in
 1D8BF / B 54 38 70 71 M 55 38 L 55 12 M 53 38 L 39 24 M 70 38 L 70 2 M 54 42 C 42 38 35 38 34 50 B 41 41 54 43 F 41 41 54 41 54 43 41 43 M 54 70 L 43 45 / hand hook index ring little under
-1D8C0 / M 51 34 L 51 71 M 51 34 h 67 46 L 67 59 v 51 71 M 33 47 v 51 34 H 51 34 33 47 -4 M 33 60 v 51 71 M 52 34 L 52 12 M 51 35 L 37 21 M 67 47 L 67 2 / hand cup index ring little
+1D8C0 / M 51 34 h 67 46 L 67 59 v 51 71 Z M 33 47 v 51 34 H 51 34 33 47 -4 M 33 60 v 51 71 M 52 34 L 52 12 M 51 35 L 37 21 M 67 47 L 67 2 / hand cup index ring little
 1D8C1 / B 54 38 70 71 M 55 38 L 55 12 M 53 38 L 39 24 M 70 38 L 70 2 M 54 38 L 15 38 M 54 67 L 34 59 / hand hinge index ring little
 1D8C2 / B 54 38 70 71 M 55 38 L 55 12 M 53 38 L 39 24 M 70 38 L 70 2 M 54 38 L 15 38 M 55.8 60.2 L 26.8 31.2 L 23.2 34.8 L 52.2 63.8 Z F 55.8 60.2 26.8 31.2 23.2 34.8 52.2 63.8 / hand angle index ring little out
 1D8C3 / B 54 38 70 71 M 55 38 L 55 12 M 53 38 L 39 24 M 70 38 L 70 2 M 54 38 L 15 38 M 54 63 L 30 40 / hand angle index ring little
@@ -208,7 +208,7 @@
 1D8CD / B 34 38 66 70 M 50 38 L 50 2 M 34 38 L 20 24 M 45 38 L 33 9 / hand fist middle ring little
 1D8CE / O 50 54 16 M 50 38 L 50 2 M 39 42 L 24 27 M 44 39 L 34 12 / hand circle middle ring little
 1D8CF / M 25.4 52.1 C 33 61.6 40.6 70.15 52 70.15 C 62.45 70.15 68.15 62.55 68.15 53.05 C 68.15 43.55 60.55 37.85 52 37.85 C 45.35 37.85 41.55 42.6 41.55 47.35 C 42 52 46 55 54 55 M 53 38 L 53 2 M 42 43 L 27 28 M 47 38 L 37 12 / hand curlicue middle ring little on
-1D8D0 / M 50 34 L 50 71 M 50 34 h 66 46 L 66 59 v 50 71 M 32 47 v 50 34 H 50 34 32 47 -4 M 32 60 v 50 71 M 50 34 L 50 2 M 44 36 L 26 25 M 47 35 L 35 12 / hand cup middle ring little
+1D8D0 / M 50 34 h 66 46 L 66 59 v 50 71 Z M 32 47 v 50 34 H 50 34 32 47 -4 M 32 60 v 50 71 M 50 34 L 50 2 M 44 36 L 26 25 M 47 35 L 35 12 / hand cup middle ring little
 1D8D1 / B 54 38 70 71 M 54 38 L 39 23 M 60 38 L 48 9 M 62 38 L 62 2 M 54 38 L 15 38 M 54 67 L 36 59 / hand hinge middle ring little
 1D8D2 / B 54 38 70 71 M 54 38 L 39 23 M 60 38 L 48 9 M 62 38 L 62 2 M 54 38 L 15 38 M 56.1 59.9 L 26.1 29.9 L 21.9 34.1 L 51.9 64.1 Z F 56.1 59.9 26.1 29.9 21.9 34.1 51.9 64.1 / hand angle middle ring little out
 1D8D3 / B 54 38 70 71 M 54 38 L 39 23 M 60 38 L 48 9 M 62 38 L 62 2 B 17 39 54 43 F 17 39 54 39 54 43 17 43 M 54 60 L 26 32 / hand angle middle ring little in
