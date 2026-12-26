@@ -9,8 +9,8 @@ from signs import samples, square_script
 
 SCRIPT = dict(tag="jurc", lang="juc-Jurc", name="Jurchen")
 GALLERY = ("East Asia", None, None)
-ABOUT = "Jurchen characters look like simple Chinese characters. Each fills one square box, with level bars and upright stems. Handwritten books differ in small strokes."
+ABOUT = "Jurchen characters look like simple Chinese characters. Each fills one square box, with level bars and upright stems. Handwritten books differ in small strokes. The last 51 are the radicals the characters are sorted by: parts, smaller than a whole character."
 FORMS = square_script(globals(), "jurchen")
 _l, _words = samples(FORMS)
-QA = dict(code="Jurc", codes="18E00-19191", scale=(0, 1000), ocr=None, letters=_l, words=_words, ref=_l[0], trusted=["jurchen/JurchenBerlin.ttf", "jurchen/JurchenTianyige.ttf", "jurchen/JurchenToyoBunko.ttf", "jurchen/JurchenBeijing.ttf"], pointed=_words, room=(-400, 1200))
-ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𘸏𘸕𘸖𘸚𘸛𘸧𘸨𘸮𘸲𘸺𘸻𘸾𘸿𘹁𘹄𘹅𘹈𘹉𘹢𘹩𘹳𘹶𘹿𘺃𘺆𘺜𘺨𘺪𘺻𘺽𘻓𘻖𘻜𘻟𘻢𘻤𘻥𘻲𘻳𘻶𘻸𘻹𘼄𘼅𘼆𘼇𘼋𘼟𘼠𘼡𘼪𘼫𘼭𘼮𘼯𘼱𘼲𘼳𘼴𘼵𘼷𘼹𘼻𘼼𘽏𘽔𘽹𘾛𘾲𘾳𘾶𘾺𘾽𘿁𘿂𘿄𘿊𘿎𘿏𘿐𘿓𘿙𘿥𘿩𘿪𘿫𘿷𘿹𙀁𙀣𙀮𙀸𙁄𙁉𙁊𙁙𙁥𙁭𙂆𙂇𙂒𙂓𙂔𙂗𙂘𙂚𙂢𙂣𙂱𙂲𙂸𙃍𙃔𙃕𙃗𙃘𙃙𙃚𙃛𙃜𙃝𙃞𙃟𙃢𙃣𙃤𙃥𙃦𙃨𙃩𙃬𙃮𙄅𙄍𙄜𙄪𙄫𙄮𙄯𙄱𙄳𙅍𙅵𙅽𙅾𘸑𘸙𘸜𘸢𘸦𘸷𘸸𘸼𘸽𘹀𘹂𘹃𘹆𘹊𘹋𘹌𘹍𘹎𘹜𘹪𘹫𘹭𘹽𘺅𘺇𘺟𘺥𘺳𘺸𘻑𘻘𘻞𘻻𘼛𘼬𘼶𘼸𘼺𘽂𘽙𘽥𘽧𘽨𘽿𘾨𘿋𘿔𘿨𘿵𙀀𙀉𙀏𙀖𙀞𙁐𙁛𙁱𙁴𙁸𙂅𙂑𙂕𙂖𙂙𙂺𙃖𙃠𙃡𙃧𙃫𙄥𙄶𙄾𙅃𙅅𙅔𙅨𙅩𙅿", "where two strokes meet": "𘺱𘺲𘺴𘺵𘺶𘺷𘻄𘼌𘼰𙃪𙄭"}      # looked at zoomed in (qa_zoom.py)
+QA = dict(code="Jurc", codes="18E00-19191 191A0-191D2", scale=(0, 1000), ocr=None, letters=_l, words=_words, ref=_l[0], trusted=["jurchen/JurchenBerlin.ttf", "jurchen/JurchenTianyige.ttf", "jurchen/JurchenToyoBunko.ttf", "jurchen/JurchenBeijing.ttf"], pointed=_words, room=(-400, 1200))
+ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𘸏𘸕𘸖𘸚𘸛𘸧𘸨𘸮𘸲𘸺𘸻𘸾𘸿𘹁𘹄𘹅𘹈𘹉𘹢𘹩𘹳𘹶𘹿𘺃𘺆𘺜𘺨𘺪𘺻𘺽𘻓𘻖𘻜𘻟𘻢𘻤𘻥𘻲𘻳𘻶𘻸𘻹𘼄𘼅𘼆𘼇𘼋𘼟𘼠𘼡𘼪𘼫𘼭𘼮𘼯𘼱𘼲𘼳𘼴𘼵𘼷𘼹𘼻𘼼𘽏𘽔𘽹𘾛𘾲𘾳𘾶𘾺𘾽𘿁𘿂𘿄𘿊𘿎𘿏𘿐𘿓𘿙𘿥𘿩𘿪𘿫𘿷𘿹𙀁𙀣𙀮𙀸𙁄𙁉𙁊𙁙𙁥𙁭𙂆𙂇𙂒𙂓𙂔𙂗𙂘𙂚𙂢𙂣𙂱𙂲𙂸𙃍𙃔𙃕𙃗𙃘𙃙𙃚𙃛𙃜𙃝𙃞𙃟𙃢𙃣𙃤𙃥𙃦𙃨𙃩𙃬𙃮𙄅𙄍𙄜𙄪𙄫𙄮𙄯𙄱𙄳𙅍𙅵𙅽𙅾𘸑𘸙𘸜𘸢𘸦𘸷𘸸𘸼𘸽𘹀𘹂𘹃𘹆𘹊𘹋𘹌𘹍𘹎𘹜𘹪𘹫𘹭𘹽𘺅𘺇𘺟𘺥𘺳𘺸𘻑𘻘𘻞𘻻𘼛𘼬𘼶𘼸𘼺𘽂𘽙𘽥𘽧𘽨𘽿𘾨𘿋𘿔𘿨𘿵𙀀𙀉𙀏𙀖𙀞𙁐𙁛𙁱𙁴𙁸𙂅𙂑𙂕𙂖𙂙𙂺𙃖𙃠𙃡𙃧𙃫𙄥𙄶𙄾𙅃𙅅𙅔𙅨𙅩𙅿𙆡𙆢𙆧𙆷𙇃𙇈𙇉𙇊", "where two strokes meet": "𘺱𘺲𘺴𘺵𘺶𘺷𘻄𘼌𘼰𙃪𙄭"}      # looked at zoomed in (qa_zoom.py)
