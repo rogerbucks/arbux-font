@@ -6,7 +6,7 @@ tools/qa_describe.py checks a font against this file.
 HOW TO READ IT
 Today's Bamum letters are as tall as capitals and are built from a few strokes, often with one or two dots. The older stages start as small pictures of people, animals and tools, and become simpler from stage to stage. Their strokes are lighter, and lightest where a picture is dense.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
-"?" after a loop means it is optional: styles differ. A slash means either is right.
+"any" means styles differ too much to say. "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
 
 CHARACTERS
@@ -103,11 +103,11 @@ U+16800 | 𖠀 | letter | middle middle, top left, top right, middle/top middle,
 U+16801 | 𖠁 | letter | middle middle, middle/top middle, middle/top middle, middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right, bottom/middle middle, bottom/middle middle | normal | yes/no | 2 | a flower of four petals inside an outline of four round lobes
 U+16802 | 𖠂 | letter | top middle, middle middle, bottom middle | normal | no | 1 | a tall ring between two crescents, like an eye
 U+16803 | 𖠃 | letter | top middle, middle middle | normal | yes/no | 1 | a lizard from above, with four bent legs and a tail
-U+16804 | 𖠄 | letter | top left/middle, middle/top right, bottom/middle left, bottom middle/right | normal | no | 13 | a windmill of four triangles, each with three dots
-U+16805 | 𖠅 | letter | top left, top right, middle/top left/middle, middle/top middle/right, bottom/middle middle, bottom left/middle, bottom middle/right | tall | no | 3 | a cow's head: a triangle with two eyes, two ears and two curved horns
+U+16804 | 𖠄 | letter | top/over middle?, top left/middle?, top left/middle?, top left/middle, middle/top right, middle/top middle?, bottom/middle left?, bottom/middle left, bottom/middle middle?, bottom middle/right, bottom middle/right?, bottom middle/right?, bottom middle? | normal | no | 2/13 | a windmill of four triangles, each with three dots
+U+16805 | 𖠅 | letter | top/over left, top/over right, middle/top left/middle, middle/top middle/right, bottom/middle middle, bottom left/middle, bottom middle/right | tall | no | 3 | a cow's head: a triangle with two eyes, two ears and two curved horns
 U+16806 | 𖠆 | letter | top left, top right, bottom/middle middle, middle/top left/middle, middle/top middle/right, bottom left/middle, bottom middle/right | normal | no | 3 | a ram's head: a triangle with four rings and dots, under two wide horns that curl down
 U+16807 | 𖠇 | letter | top middle, middle/top left/middle, middle/top right, bottom/middle left, bottom/middle middle/right, bottom left/middle | normal | no | 1 | a wheel of eight blades
-U+16808 | 𖠈 | letter | top left, middle/top left/middle, bottom/middle middle, bottom left/middle, bottom middle/right | tall | no | 3 | a cow's head seen from the side: a triangle with two eyes, one ear and one horn
+U+16808 | 𖠈 | letter | top/over left, middle/top left/middle, bottom/middle middle, bottom left/middle, bottom right | tall | no | 2/3 | a cow's head seen from the side: a triangle with two eyes, one ear and one horn
 U+16809 | 𖠉 | letter | top middle, middle middle, bottom left/middle | normal | no | 1 | a tall ring under one crescent, with half a crescent below it
 U+1680A | 𖠊 | letter | top middle, bottom/middle middle | normal | no | 1 | a frog from above, with four legs that end in three toes
 U+1680B | 𖠋 | letter | top/over middle, middle middle | normal/tall | no | 1 | a person standing, with a ring for the head
@@ -139,7 +139,7 @@ U+16824 | 𖠤 | letter | top middle/right, middle left/middle, middle/top middl
 U+16825 | 𖠥 | letter | top middle, middle/top middle, middle/top left/middle, middle/top middle/right, bottom/middle right, bottom/middle left | normal | no | 1 | a long bar on an arch that opens below, with three small bows under the bar
 U+16826 | 𖠦 | letter | middle/top middle, middle left/middle, middle middle/right, middle middle, bottom/middle left, bottom/middle right, bottom/middle left, bottom/middle right, bottom/middle middle, bottom/middle left, bottom/middle right, bottom middle | tall | yes/no | 2 | a person with a round head and two striped arms, and a chain of four rings down the body
 U+16827 | 𖠧 | letter | top/over middle, bottom/middle middle, bottom/middle middle | normal | no | 1 | a ring on a stem, over a bar with a triangle that points down
-U+16828 | 𖠨 | letter | top middle, top middle, top left/middle, top middle/right, middle/top middle, middle/top left/middle, middle/top middle/right, middle/top left/middle, middle/top middle/right, middle left/middle, middle middle/right, bottom/middle middle, bottom/middle middle, bottom left, bottom right | normal | no | 3 | a large toothed wheel around a ring and a dot, on a stand between two small toothed wheels
+U+16828 | 𖠨 | letter | top middle, top middle, top left/middle, top middle/right, middle/top middle, middle/top middle/right, middle/top left/middle, middle/top left/middle, middle/top middle/right, middle left/middle, middle middle/right, bottom/middle middle, bottom/middle middle, bottom left?, bottom right?, bottom right?, bottom left?, bottom left? | normal | no | 1/3 | a large toothed wheel around a ring and a dot, on a stand between two small toothed wheels
 U+16829 | 𖠩 | letter | top/over middle, middle/top left/middle, bottom/middle middle, middle/top middle/right, bottom/middle left, bottom/middle right, bottom middle/right, bottom left/middle | normal | no | 1 | a box with a tall arch through its middle and a pointed angle on each side
 U+1682A | 𖠪 | letter | top/over middle, middle middle | normal | no | 1 | an insect: an oval body between two folded wings, with a ring for the head
 U+1682B | 𖠫 | letter | top/over middle, middle left/middle, middle middle/right | tall | no | 1 | a house shape with a stem and three pairs of rising branches inside, under a ring
@@ -150,14 +150,14 @@ U+1682F | 𖠯 | letter | middle left/middle, middle middle/right | normal | no 
 U+16830 | 𖠰 | letter | top middle/right, top left/middle, middle left/middle, middle middle/right, bottom left/middle, bottom middle/right | normal/tall | yes/no | 1 | a tree of three pairs of leaves on a stem
 U+16831 | 𖠱 | letter | top left, middle/top middle, bottom/middle middle | normal | no | 1 | a stem with a ring on top and a striped flag at its right
 U+16832 | 𖠲 | letter | top left/middle, middle/top middle, bottom/middle middle/right | normal | no | 1 | a curved body with a ring for the head, crossed by a slanting stroke
-U+16833 | 𖠳 | letter | middle/top left/middle, middle/top middle/right, bottom left/middle, bottom middle/right, bottom left/middle, bottom middle/right | normal | no | 3 | a boat with a three-cornered sail and two rings on its side
+U+16833 | 𖠳 | letter | middle/top left/middle, middle/top middle/right, bottom/middle left?, bottom left/middle, bottom middle/right, bottom/middle right?, bottom left/middle, bottom middle/right, bottom middle?, bottom middle? | normal | no | 1/3 | a boat with a three-cornered sail and two rings on its side
 U+16834 | 𖠴 | letter | middle/top middle/right, bottom middle | normal | no | 1 | a ring under a long stem, joined at the right by a bow
 U+16835 | 𖠵 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | two uprights crossed by three bars
 U+16836 | 𖠶 | letter | bottom/middle middle | normal | no | 1 | a ring with four short strokes above it
 U+16837 | 𖠷 | letter | none | normal | yes/no | 4 | four arrow points that meet in the middle, the upper and the lower one with a long stem
 U+16838 | 𖠸 | letter | top/over left/middle, top/over middle, top left/middle, top middle, middle/top left, middle/top left/middle, middle middle, middle/top middle/right, middle/top right, bottom/middle left, bottom/middle left/middle, bottom/middle middle/right, bottom/middle right, bottom/middle left/middle, bottom/middle middle, bottom left/middle, bottom middle | normal | no | 1 | a cross of five squares, whose four arms are each cut into four
 U+16839 | 𖠹 | letter | none | normal | no | 2 | an arch over a stem
-U+1683A | 𖠺 | letter | top/over left, top/over right, top left/middle, top middle, middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right, bottom/under left/middle, bottom/under middle/right | tall | yes | 1 | a leafy plant: four pairs of round leaves on a stem, each with a wavy line inside
+U+1683A | 𖠺 | letter | top/over left, top/over right, top left/middle, top middle, middle/top left/middle?, middle/top middle/right?, middle/top left/middle, middle/top middle/right, middle/top left/middle?, middle/top left/middle?, middle/top middle/right?, bottom/middle left/middle?, bottom/middle middle/right?, bottom/middle left/middle, bottom/middle middle/right, bottom/under middle/right, bottom/under left/middle, bottom middle?, bottom middle? | tall | yes | 1/3 | a leafy plant: four pairs of round leaves on a stem, each with a wavy line inside
 U+1683B | 𖠻 | letter | top/over left, top/over right, middle/top left, middle/top right, bottom/middle left, bottom/middle right | normal | no | 1 | a stem on a bar, with three pairs of leaves that droop to both sides
 U+1683C | 𖠼 | letter | bottom left, bottom right | normal | no | 1 | a stem with a small bow to the left, rising from an open basket
 U+1683D | 𖠽 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | an egg with a zigzag crack from top to bottom
@@ -172,27 +172,27 @@ U+16845 | 𖡅 | letter | top/over middle, middle middle/right | tall | yes | 1 
 U+16846 | 𖡆 | letter | top/over left/middle, middle left/middle, middle middle/right, bottom middle | tall | no | 1 | a flower on a stem over two leaves and a triangle
 U+16847 | 𖡇 | letter | none | normal | no | 1 | a stem that bends over to the right, with a solid heart shape on a bar at its left
 U+16848 | 𖡈 | letter | top middle, middle/top left, middle/top middle, middle/top right, bottom/middle middle | normal | no | 1 | a long ring that lies across a tall arch, which has a bar near its foot
-U+16849 | 𖡉 | letter | middle/top middle, middle/top right, middle/top middle/right, middle/top right, middle/top middle/right, bottom/middle right, bottom/middle middle/right, bottom middle, bottom right, bottom middle/right, bottom middle | normal | no | 1 | a caterpillar that stands up, with small square feet at its right
+U+16849 | 𖡉 | letter | middle/top middle, middle/top right, middle/top middle/right?, middle/top right?, middle/top middle/right?, bottom/middle right?, bottom/middle middle/right, bottom middle, bottom right, bottom middle/right?, bottom middle | normal | no | 1 | a caterpillar that stands up, with small square feet at its right
 U+1684A | 𖡊 | letter | middle/top middle | normal | no | 1 | a round flower on a curved stem, with rays around it
 U+1684B | 𖡋 | letter | middle/top right | normal | no | 1 | a long hook that ends in a small triangle at the right
 U+1684C | 𖡌 | letter | middle/top middle, bottom middle | normal | no | 1 | a tall ring that stands in a wide box
 U+1684D | 𖡍 | letter | top left/middle, top middle/right, middle middle, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a box with a ring at each corner and two curls that open outward from each ring
-U+1684E | 𖡎 | letter | top left/middle, middle/top middle/right, middle/top left/middle, middle/top right, middle middle, bottom/middle right, bottom/middle left, bottom/middle middle, bottom/middle right, bottom/middle left/middle | normal | no | 1 | a ring of round loops, like a curled fleece
+U+1684E | 𖡎 | letter | top left/middle?, top left/middle, middle/top right?, middle/top middle/right, middle/top left/middle, middle/top right, middle/top left?, middle right, middle middle, bottom/middle left, bottom/middle middle?, bottom/middle right?, bottom/middle left?, bottom/middle middle, bottom/middle right, bottom/middle left/middle, bottom left/middle? | normal | no | 1 | a ring of round loops, like a curled fleece
 U+1684F | 𖡏 | letter | bottom/middle left/middle | normal/tall | no | 1 | a tall box with a stem on top, which is crossed by a bar and forks
-U+16850 | 𖡐 | letter | top middle, middle/top middle/right, middle middle, bottom/middle middle, bottom/middle left, bottom/middle right, bottom/middle middle, bottom middle | normal | no | 1 | a mushroom on a ring with a cross inside, over a small stand
+U+16850 | 𖡐 | letter | top middle, middle/top right, middle middle, bottom/middle middle, bottom/middle left?, bottom/middle right?, bottom/middle middle, bottom middle | normal | no | 1 | a mushroom on a ring with a cross inside, over a small stand
 U+16851 | 𖡑 | letter | middle middle | tall | yes | 1 | a long wavy body with a pointed head, and short strokes on both sides
 U+16852 | 𖡒 | letter | top left/middle | normal/tall | no | 1 | a bird from above with wide feathered wings and a forked tail
 U+16853 | 𖡓 | letter | top middle, middle middle, bottom middle | normal | no | 1 | a box with a stem that runs down out of it, and a small arch above and below
 U+16854 | 𖡔 | letter | none | normal | no | 1 | like Latin Y, smaller
-U+16855 | 𖡕 | letter | top/over middle, middle/top right, bottom/middle middle/right | normal | yes | 1 | an oval body with a long ear, three bent legs at its left and three short lines as a tail
+U+16855 | 𖡕 | letter | top/over middle, middle/top right, bottom/middle middle/right, bottom left/middle?, bottom left? | normal | yes | 1 | an oval body with a long ear, three bent legs at its left and three short lines as a tail
 U+16856 | 𖡖 | letter | middle/top left, top middle, middle/top right, middle/top middle, middle/top middle, bottom/middle left, bottom/middle middle, bottom/middle right, bottom/middle left, bottom/middle right, bottom/middle left, bottom/middle right | normal | no | 1 | a box of six parts, three of them with stripes
-U+16857 | 𖡗 | letter | top middle, middle middle, middle/top left, middle/top right, middle middle, middle left, middle right, bottom left, bottom right, bottom middle | normal | no | 10 | a cross with four round lobes, each with a ring inside, and more rings between them
+U+16857 | 𖡗 | letter | top middle?, middle middle, middle/top middle?, middle/top left?, middle/top right?, middle middle, middle left, middle right, bottom middle?, bottom left?, bottom right?, bottom middle? | normal | no | 6/8/10 | a cross with four round lobes, each with a ring inside, and more rings between them
 U+16858 | 𖡘 | letter | middle middle, middle left/middle, middle middle/right | normal | no | 3 | a half round on a bar, with two pointed eyes inside
 U+16859 | 𖡙 | letter | none | normal | no | 1 | a house whose roof is open at the top
 U+1685A | 𖡚 | letter | middle/top middle, bottom/middle left/middle, bottom/middle middle/right, bottom/middle left/middle, bottom/middle middle, bottom/middle middle/right | normal | no | 1 | a tall frame of leaning strokes and bars, with a curved top and a knob at its left
 U+1685B | 𖡛 | letter | middle/top left/middle, middle/top middle/right, middle middle, bottom/middle left/middle, bottom/middle middle/right | normal | yes | 1 | a star inside a larger star, crossed by an upright and a long bar
 U+1685C | 𖡜 | letter | bottom/middle middle | normal | no | 6 | a round pot with a wide open rim and five dots inside
-U+1685D | 𖡝 | letter | top middle, middle/top middle, middle left/middle, middle middle/right, bottom left/middle, bottom middle/right | normal | no | 1 | a ring over two fish shapes that lean outward
+U+1685D | 𖡝 | letter | top middle, middle/top middle?, middle left/middle, middle middle/right, bottom left/middle, bottom middle/right | normal | no | 1 | a ring over two fish shapes that lean outward
 U+1685E | 𖡞 | letter | bottom/middle middle, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a tall box with a solid point from above and from below, and a triangle on each side
 U+1685F | 𖡟 | letter | none | normal | no | 1 | a cross with a row of short slanting strokes on each arm
 U+16860 | 𖡠 | letter | middle right, bottom middle/right | normal | yes | 1 | a hook like Latin J that turns into N at the top, with four bars and two small loops at its right
@@ -201,8 +201,8 @@ U+16862 | 𖡢 | letter | middle/top middle/right, bottom/middle left/middle | n
 U+16863 | 𖡣 | letter | middle/top middle, bottom left, bottom right | normal | no | 1 | an arch on a bar, with a ring at each foot
 U+16864 | 𖡤 | letter | top/over left, top/over middle, top/over right, top left, top middle, top right, middle/top left, middle/top middle, middle/top right, middle/top left, middle/top middle, middle/top right, bottom/middle left, bottom/middle middle, bottom/middle right, bottom/middle left, bottom/middle middle, bottom/middle right, bottom left, bottom middle, bottom right, bottom/under left, bottom/under middle, bottom/under right | normal | yes/no | 1 | a tall box cut into three columns and seven rows
 U+16865 | 𖡥 | letter | top/over middle, top middle, middle/top middle, middle middle, bottom/middle middle, bottom middle/right | normal | no | 1 | a horn that bends down to the right, with five stripes
-U+16866 | 𖡦 | letter | top left, top right, middle/top left/middle, middle/top middle, bottom/middle left/middle, bottom/middle middle, bottom left, bottom right | normal/tall | yes | 1 | a cross with an arrow point on each arm, over a square with a loop at each corner
-U+16867 | 𖡧 | letter | top/over middle, top left, top right, top/over middle, middle/top middle, middle/top middle, middle left, middle right, bottom/middle middle, bottom/middle middle, bottom left, bottom right, bottom/under middle, bottom/under middle | tall | yes | 5 | a tall box with four rings in a column, set in slanting lines
+U+16866 | 𖡦 | letter | top left, top right, middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right, bottom left, bottom right | normal/tall | yes | 1 | a cross with an arrow point on each arm, over a square with a loop at each corner
+U+16867 | 𖡧 | letter | top/over middle, top/over middle/right?, top/over middle, top left, top right, middle/top middle?, middle/top middle/right?, middle/top middle, middle left, middle right, bottom/middle left/middle?, bottom/middle middle, bottom/middle middle, bottom left, bottom right, bottom/under middle?, bottom/under middle/right?, bottom/under middle | tall | yes | 1/5 | a tall box with four rings in a column, set in slanting lines
 U+16868 | 𖡨 | letter | top/over left, top/over right, middle middle, bottom right, bottom left | normal | yes/no | 4 | a wheel with eight spokes and a dot, inside a large ring with an ear at each corner
 U+16869 | 𖡩 | letter | none | normal | no | 1 | a cross, with the bar at the middle
 U+1686A | 𖡪 | letter | bottom middle | normal | no | 1 | a triangle whose top forks into three
@@ -217,14 +217,14 @@ U+16872 | 𖡲 | letter | middle/top middle | normal | no | 1 | a roof over a zi
 U+16873 | 𖡳 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a stem with two solid diamonds, tied to it by slanting strokes
 U+16874 | 𖡴 | letter | top/over middle, top middle, middle/top left, bottom/middle middle, middle/top middle/right, middle/top left/middle, middle/top right, middle left, middle middle/right, bottom/middle left/middle, bottom/middle right, bottom left, bottom middle/right, bottom left/middle, bottom right, bottom/under middle | normal | yes/no | 1 | a tall box with bars at the top and foot, two stems in the middle and angles at both sides
 U+16875 | 𖡵 | letter | top left/middle, top middle/right, middle/top left/middle, middle/top middle/right, middle/top left/middle, middle/top middle/right, middle left/middle, middle middle/right, bottom/middle left/middle, bottom/middle middle/right, bottom left/middle, bottom middle/right | tall | yes | 1 | a tall box of three columns and six rows, with a small cross at each corner
-U+16876 | 𖡶 | letter | top middle, bottom/middle middle, bottom left, bottom right | normal | no | 1 | a triangle of three rings joined by zigzag lines
+U+16876 | 𖡶 | letter | top middle, middle/top middle?, bottom/middle middle, bottom left, bottom right | normal | no | 1 | a triangle of three rings joined by zigzag lines
 U+16877 | 𖡷 | letter | top/over left, top/over middle/right, top middle, middle/top middle, middle/top left, middle/top right, bottom/middle left/middle, bottom/middle middle/right, bottom left/middle, bottom middle/right | normal | no | 1 | a triangle with six rings around it, each on a short stalk
 U+16878 | 𖡸 | letter | top/over middle, top left/middle, top middle/right, middle middle, middle/top left, middle/top right, bottom/middle left, bottom/middle right, bottom/middle left, bottom/middle right, bottom left/middle, bottom middle/right, bottom/under left, bottom/under right | tall | yes/no | 1 | a tall arch in the middle of two curved arms above and two short legs with rings below
 U+16879 | 𖡹 | letter | middle middle, middle middle | tall | yes | 3 | a wheel of two rings and a dot, held at each side by an open claw
 U+1687A | 𖡺 | letter | middle/top middle, bottom left, bottom right | normal | no | 3 | three rings, one above two
 U+1687B | 𖡻 | letter | none | normal/tall | yes | 9 | nine dots in two columns, five and four
 U+1687C | 𖡼 | letter | none | normal | no | 9 | a ring of eight dots around another dot
-U+1687D | 𖡽 | letter | middle middle | normal | no | 1 | two uprights crossed by two bars, and every end forks
+U+1687D | 𖡽 | letter | top middle?, middle left?, middle middle, middle right?, bottom middle? | normal | no | 1 | two uprights crossed by two bars, and every end forks
 U+1687E | 𖡾 | letter | middle/top left/middle, bottom/middle middle/right | normal | no | 2 | two triangles back to back, each with a leg that ends in a knob, one below and one above
 U+1687F | 𖡿 | letter | bottom/middle middle | normal | no | 1 | a pointed arch on a bar, whose top forks into three
 U+16880 | 𖢀 | letter | top/over middle, middle middle, middle middle, bottom middle | normal/tall | yes | 2 | a box with a small box inside, and a ring above and below
@@ -232,7 +232,7 @@ U+16881 | 𖢁 | letter | top/over middle, middle middle, middle middle, bottom/
 U+16882 | 𖢂 | letter | middle/top middle | normal | no | 1 | two zigzag legs that bend outward at the top, joined by two bars
 U+16883 | 𖢃 | letter | top left, bottom left | tall | yes | 1 | a bent line with a ring at both ends, two forked arms, and three bars in the middle
 U+16884 | 𖢄 | letter | bottom/middle middle, middle/top middle, bottom/middle left/middle, bottom/middle middle/right, bottom middle | normal | no | 2 | a large ring with four small rings inside, joined by a cross
-U+16885 | 𖢅 | letter | top/over middle, middle/top middle, middle/top left/middle, middle left, middle right, bottom/middle middle/right, bottom/middle middle, bottom/under middle | tall | yes | 5 | a cross with a small toothed wheel at each end and a small bow in each corner
+U+16885 | 𖢅 | letter | top/over middle, top middle?, middle/top middle, middle/top left/middle?, middle/top left/middle, middle left, middle right, bottom/middle middle/right, bottom/middle middle/right?, bottom/middle middle, bottom middle?, bottom/under middle | tall | yes | 5 | a cross with a small toothed wheel at each end and a small bow in each corner
 U+16886 | 𖢆 | letter | middle middle | normal | no | 2 | a ring with a dot, held by two long curves at its right
 U+16887 | 𖢇 | letter | none | normal | no | 1 | a stem on a solid shape of two round lobes
 U+16888 | 𖢈 | letter | middle/top left/middle | normal | no | 1 | a diamond on a stem, with a solid disc at its right
@@ -241,14 +241,14 @@ U+1688A | 𖢊 | letter | middle left, middle right | normal | no | 1 | two ring
 U+1688B | 𖢋 | letter | middle middle, top/over middle, top left, top right, top middle, top left/middle, top middle/right, middle left, middle right, middle left/middle, middle middle/right, bottom left, bottom right, bottom left/middle, bottom middle/right, bottom middle, bottom/under middle | tall | yes | 1 | a tall box with eight rings inside, tied to its edges by slanting lines
 U+1688C | 𖢌 | letter | top/over middle, top middle, middle middle, middle left, middle left/middle, middle middle/right, middle right, bottom middle, bottom/under middle | tall | yes | 1 | a ring with two smaller rings on each of its four sides
 U+1688D | 𖢍 | letter | top middle, middle middle, middle left/middle, middle middle/right, middle/top left, middle/top left/middle, middle/top right, bottom left/middle, bottom middle/right, bottom/under middle | normal | yes/no | 1 | a lantern: a tall ring between a roof and a round basin, with a small arm at both sides
-U+1688E | 𖢎 | letter | top middle/right, top left/middle, bottom/middle left/middle | normal | yes/no | 1 | a stem with a triangle above, and half a triangle below that points down
+U+1688E | 𖢎 | letter | top middle/right, top left/middle, bottom left/middle | normal | yes/no | 1 | a stem with a triangle above, and half a triangle below that points down
 U+1688F | 𖢏 | letter | top middle, top middle, bottom middle, bottom middle | tall | yes | 3 | two targets, each of two rings, one above and one below a bar
 U+16890 | 𖢐 | letter | middle/top middle, middle/top left/middle, middle/top middle/right, bottom/middle middle | normal | no | 1 | a dress shape with a ring for the head, and a striped arm at each side
 U+16891 | 𖢑 | letter | top/over left/middle, top/over middle/right | normal | no | 1 | like a wide Latin M whose two peaks are rings and whose legs have four stripes each
 U+16892 | 𖢒 | letter | top/over left/middle, top/over middle, middle/top left/middle, middle/top middle, middle/top left, middle/top left/middle, middle/top left/middle, middle/top middle, middle/top middle/right, middle/top right, bottom/middle left, bottom/middle left/middle, bottom/middle left/middle, bottom/middle middle, bottom/middle middle/right, bottom/middle right, bottom/middle left/middle, bottom/middle middle, bottom left/middle, bottom middle | normal | no | 1 | a cross cut into many small squares
 U+16893 | 𖢓 | letter | middle/top left, bottom right | normal | no | 1 | a ring on a leg, joined by a bar to a ring at the lower right, with a small hook under the bar
-U+16894 | 𖢔 | letter | top middle, middle middle, bottom middle | normal | yes/no | 10 | three triangles in a column with dots around and inside them
-U+16895 | 𖢕 | letter | middle/top left, middle/top middle, middle/top middle, middle right, bottom left/middle, bottom middle/right | normal | no | 1 | three uprights on a box, each with a ring near its top
+U+16894 | 𖢔 | letter | top middle, middle/top middle?, middle middle, bottom/middle middle?, bottom middle | normal | yes/no | 7/10 | three triangles in a column with dots around and inside them
+U+16895 | 𖢕 | letter | middle/top left, middle/top middle, middle/top middle?, middle right, bottom left/middle, bottom middle/right | normal | no | 1 | three uprights on a box, each with a ring near its top
 U+16896 | 𖢖 | letter | top middle, middle left, middle right, middle middle, bottom middle | normal | no | 1 | a ring with four arms that widen outward
 U+16897 | 𖢗 | letter | top middle, middle middle, bottom middle | normal/tall | yes | 1 | a ring with a long petal above and below, and two lines to each corner
 U+16898 | 𖢘 | letter | top left/middle, top middle/right, bottom/middle middle, bottom/middle left, bottom/middle right | tall | no | 3 | a cow's face with two curved horns, two eyes, and a fringed ear at each side
@@ -262,7 +262,7 @@ U+1689F | 𖢟 | letter | none | normal | no | 1 | a solid leaf that hangs from 
 U+168A0 | 𖢠 | letter | middle middle | normal/tall | no | 1 | a wide leaf with a stem and four pairs of branches inside, and three strokes at both upper corners
 U+168A1 | 𖢡 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a tall ring in a box whose two sides have short bars outward
 U+168A2 | 𖢢 | letter | top/over left/middle, middle middle, top/over middle/right, middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right, bottom left/middle, bottom middle/right | normal | no | 1 | two uprights between two bars, with a zigzag at each side
-U+168A3 | 𖢣 | letter | none | tall | yes | 3 | a tall zigzag between four bows, the upper two with short strokes inside
+U+168A3 | 𖢣 | letter | top/over left?, top/over right?, middle/top left?, middle/top right? | tall | yes | 3 | a tall zigzag between four bows, the upper two with short strokes inside
 U+168A4 | 𖢤 | letter | top left/middle, top middle/right, middle middle | normal | no | 1 | an insect: an oval body with two wings above, and legs and a tail below
 U+168A5 | 𖢥 | letter | bottom/middle middle | normal | no | 1 | an oval beetle with two curved feelers and four legs at each side
 U+168A6 | 𖢦 | letter | top left/middle | normal | yes/no | 1 | a round loop with a short arm, on a zigzag that runs down
@@ -270,15 +270,15 @@ U+168A7 | 𖢧 | letter | none | normal | no | 1 | a stem on a bar, under a wide
 U+168A8 | 𖢨 | letter | middle/top left/middle, middle/top middle/right, bottom/middle middle, bottom/middle left, bottom/middle right, bottom left/middle, bottom middle/right | normal | no | 1 | a ring made of six ovals
 U+168A9 | 𖢩 | letter | middle/top middle, bottom/middle middle | normal | yes/no | 1 | two uprights joined by bars, with short bars outward on both sides
 U+168AA | 𖢪 | letter | middle/top middle, middle left/middle, middle middle/right, bottom/middle middle | normal | no | 1 | two uprights and two bars that cross, with an X in the middle
-U+168AB | 𖢫 | letter | top middle, top middle, top/over left, top/over right, middle left/middle, middle middle/right, bottom middle, bottom middle, bottom left, bottom right | normal | no | 1 | a wide X in a frame whose two sides are zigzags
+U+168AB | 𖢫 | letter | top middle, top middle, top left, top right, middle left/middle, middle middle/right, bottom middle, bottom middle, bottom left?, bottom right? | normal | no | 1 | a wide X in a frame whose two sides are zigzags
 U+168AC | 𖢬 | letter | top middle | normal | no | 1 | a stem on a dot, under a ring and a bar, with a zigzag that hangs at each side
 U+168AD | 𖢭 | letter | top/over middle, middle/top middle, middle/top middle, middle left, middle right, bottom/middle middle, bottom/middle middle, bottom/under middle | normal | yes/no | 1 | a cross with a ring at each end, over a square with hollow sides
 U+168AE | 𖢮 | letter | none | normal | no | 1 | a star of eight arms whose stem steps to the left at the top under a bar
 U+168AF | 𖢯 | letter | top/over middle, top/over right, middle/top left/middle, top middle/right, middle/top middle/right, middle left/middle, bottom/middle middle, bottom left/middle, bottom left/middle | tall | yes | 1 | a bent leaf filled with a zigzag
-U+168B0 | 𖢰 | letter | top left, top right, middle/top middle/right, middle/top left/middle, bottom/middle left/middle, bottom/middle middle/right, bottom left, bottom right | tall | yes | 1 | two pairs of wide leaves on a stem, with a wavy line in each and a small cross at the top and foot
+U+168B0 | 𖢰 | letter | top left, top right, middle/top left/middle, middle/top middle/right, middle left/middle?, middle middle/right?, bottom/middle left/middle, bottom/middle middle/right, bottom right, bottom left | tall | yes | 1 | two pairs of wide leaves on a stem, with a wavy line in each and a small cross at the top and foot
 U+168B1 | 𖢱 | letter | middle left | normal/tall | yes/no | 1 | a tall box that opens to the right into two combs, with three short bars between them
 U+168B2 | 𖢲 | letter | top/over middle, middle middle/right, middle left/middle, bottom middle | normal/tall | no | 1 | a stem with four diamonds and four curved branches
-U+168B3 | 𖢳 | letter | top middle/right, middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a stem through a wide zigzag
+U+168B3 | 𖢳 | letter | top middle/right, middle/top left/middle?, middle/top middle/right, bottom/middle left/middle?, bottom/middle middle/right | normal | no | 1 | a stem through a wide zigzag
 U+168B4 | 𖢴 | letter | top middle, middle/top left/middle, middle middle/right, bottom/middle left/middle, bottom middle | normal | yes/no | 3 | a tall S between two rings with dots, with a line through it
 U+168B5 | 𖢵 | letter | top middle, bottom/middle left, bottom/middle right, middle middle, middle left/middle, middle middle/right, bottom/middle middle | normal | no | 1 | like Latin V through an oval, in a large ring
 U+168B6 | 𖢶 | letter | none | normal | no | 2 | two arches with a third on top of them, which has a short upright inside
@@ -286,13 +286,13 @@ U+168B7 | 𖢷 | letter | middle/top middle, top left, top right | normal | no |
 U+168B8 | 𖢸 | letter | none | normal | no | 1 | a stem with two arched rows of feathers and a forked foot
 U+168B9 | 𖢹 | letter | top/over middle, top left, top right, middle left, middle right | normal | yes/no | 1 | a key: a ring in a six-pointed star, on a stem with short bars at the foot
 U+168BA | 𖢺 | letter | none | normal | no | 1 | a stem with two pairs of arched branches that curl down
-U+168BB | 𖢻 | letter | middle/top left/middle, middle/top middle/right, middle middle, bottom/middle left/middle, bottom/middle middle/right | normal | no | 5 | a diamond in a larger diamond, tied at the four points, with four dots
+U+168BB | 𖢻 | letter | middle/top middle/right, top left/middle?, middle/top left/middle?, middle middle, bottom/middle left/middle, bottom/middle middle/right, bottom/middle middle/right? | normal | no | 1/5 | a diamond in a larger diamond, tied at the four points, with four dots
 U+168BC | 𖢼 | letter | top left, top right, middle middle, bottom left, bottom right | normal | no | 1 | a square with hollow sides, a loop at each corner, and short bars inside
 U+168BD | 𖢽 | letter | middle left/middle, top right | normal | no | 2 | a tall box with a zigzag inside, and a ring on a bent line at its right
 U+168BE | 𖢾 | letter | top middle, middle/top left, middle/top right, middle/top left/middle, middle/top middle/right, middle/top left/middle, middle/top middle/right, middle/top middle, bottom/middle middle | normal | no | 1 | a person with a ring for the head, wide striped sleeves and a fringed skirt
 U+168BF | 𖢿 | letter | none | normal | yes/no | 1 | a ring with a solid disc on three sides and two short claws below
 U+168C0 | 𖣀 | letter | top left, top right, middle middle, bottom left, bottom right | normal | no | 1 | a box with a ring at each corner
-U+168C1 | 𖣁 | letter | top left, top right, top middle, bottom/middle middle | tall | yes | 22 | a wide T shape filled with dots
+U+168C1 | 𖣁 | letter | top left, top right, top middle, bottom/middle middle | tall | yes | 20/22 | a wide T shape filled with dots
 U+168C2 | 𖣂 | letter | none | normal | no | 1 | a bare tree with branches and two roots
 U+168C3 | 𖣃 | letter | none | normal | no | 2 | two uprights
 U+168C4 | 𖣄 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | two uprights and two bars that cross, with a solid middle but for two triangles
@@ -302,9 +302,9 @@ U+168C7 | 𖣇 | letter | none | normal/tall | yes/no | 1 | a stem between two b
 U+168C8 | 𖣈 | letter | middle/top left/middle, bottom middle/right | normal | no | 1 | a line with a loop and a zigzag at both ends
 U+168C9 | 𖣉 | letter | top left/middle, top middle/right, top right, top left, bottom left/middle, bottom middle/right | normal/tall | no | 1 | an umbrella: a striped half round on a stem with a triangle that points down
 U+168CA | 𖣊 | letter | top/over middle, middle/top left/middle, middle/top middle/right, middle middle, middle left, middle right, bottom/middle left/middle, bottom/middle middle/right, bottom/under middle | tall | yes | 1 | a box with a diamond inside, and a loop on each side
-U+168CB | 𖣋 | letter | top/over middle/right | tall | yes/no | 2 | a bar with a row of short uprights that hang from it, a flag above and two legs below
+U+168CB | 𖣋 | letter | top/over middle?, top/over middle/right, top/over middle? | tall | yes/no | 1/2 | a bar with a row of short uprights that hang from it, a flag above and two legs below
 U+168CC | 𖣌 | letter | none | normal | yes | 1 | a bar with two barbs at its left and a tall wavy line at its right
-U+168CD | 𖣍 | letter | middle middle | normal | no | 6 | a tall box with five bows inside
+U+168CD | 𖣍 | letter | middle middle | normal | no | 2/6 | a tall box with five bows inside
 U+168CE | 𖣎 | letter | top middle, bottom middle | normal | no | 1 | two tall arrow shapes that cross, open like an hourglass
 U+168CF | 𖣏 | letter | middle/top middle | normal | no | 1 | a ring with a long zigzag that runs down out of it
 U+168D0 | 𖣐 | letter | top middle/right, middle/top middle/right, top left/middle, middle/top left/middle, bottom/middle middle/right, bottom/middle left/middle, middle middle, bottom left/middle, bottom middle/right | normal | yes/no | 2 | a wheel with eight curved spokes and a ring with a dot at its centre
@@ -315,7 +315,7 @@ U+168D4 | 𖣔 | letter | top middle, top middle/right, top left/middle, middle/
 U+168D5 | 𖣕 | letter | top left, top right, middle/top middle, middle left, middle right, bottom/middle middle, bottom left, bottom right | normal | no | 1 | a ladder of three rungs, with a triangle at both ends of each rung
 U+168D6 | 𖣖 | letter | top middle/right, top right, middle/top middle/right, middle/top right, middle/top middle/right, middle/top right, bottom/middle left, bottom/middle left/middle, bottom/middle left, bottom/middle left/middle, bottom left, bottom left/middle | normal | no | 1 | two boxes cut into six squares, one above and to the right of the other
 U+168D7 | 𖣗 | letter | middle middle | normal | no | 1 | an arch with a solid top, on four short legs
-U+168D8 | 𖣘 | letter | top/over middle/right, top/over middle/right, top middle/right, top left, top left/middle, top middle/right, middle/top left, middle/top left/middle, middle/top left, middle/top middle/right, middle/top middle, middle/top middle/right, bottom/middle left/middle, bottom/middle left/middle, bottom/middle right, bottom/middle middle, bottom/middle right, bottom/middle middle/right, bottom middle/right, bottom left/middle, bottom right, bottom left/middle, bottom/under left/middle, bottom/under left/middle | tall | yes | 1 | a windmill of four curved blades, each with a zigzag inside
+U+168D8 | 𖣘 | letter | top/over middle/right?, top/over middle/right?, top middle/right, top left, top left/middle, top middle/right, middle/top left?, middle/top left/middle, middle/top left?, middle/top middle/right, middle/top middle, middle/top middle/right, bottom/middle left/middle, bottom/middle left/middle, bottom/middle right?, bottom/middle middle, bottom/middle right?, bottom/middle middle/right, bottom middle/right, bottom left/middle, bottom right, bottom left/middle, bottom/under left/middle?, bottom/under left/middle? | tall | yes | 1 | a windmill of four curved blades, each with a zigzag inside
 U+168D9 | 𖣙 | letter | top left, top right, middle middle, middle middle, bottom left, bottom right | normal | no | 2 | a square with a loop at each corner and a small box inside
 U+168DA | 𖣚 | letter | none | normal | yes/no | 1 | a tall shape like the digit 2, whose foot turns down and ends in a short leg
 U+168DB | 𖣛 | letter | top middle | normal | no | 1 | a ring on a stem, with a crossed branch at the left and two at the right
@@ -332,23 +332,23 @@ U+168E5 | 𖣥 | letter | top middle, middle/top right, middle middle, bottom/mi
 U+168E6 | 𖣦 | letter | top/over middle/right, middle/top left, middle/top right, bottom/middle middle, bottom/middle left, bottom/middle right, bottom/under left/middle, bottom/under middle/right | tall | yes | 2 | a ring with a small w inside, six round petals and a looped stalk
 U+168E7 | 𖣧 | letter | top middle, top left/middle, middle left/middle, middle middle/right, bottom/middle middle, bottom/middle left, bottom/middle right, bottom/middle left/middle, bottom/middle middle/right, bottom left/middle, bottom middle/right, bottom left, bottom right | tall | no | 1 | an arch filled with a zigzag, with a tall ring on top that holds a small zigzag
 U+168E8 | 𖣨 | letter | middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a cross with a bar at each end, in a ring
-U+168E9 | 𖣩 | letter | top/over left/middle, top left, middle middle, bottom middle/right | tall | yes | 3 | two rings with dots, each on two short posts, joined by a leaning Latin N
-U+168EA | 𖣪 | letter | top/over right, top right, middle/top right, middle/top left, middle/top left/middle, middle/top middle, middle/top right, bottom/middle left/middle, bottom left/middle | normal | yes/no | 2 | a stepped ladder shape that stands on a ring with a dot
-U+168EB | 𖣫 | letter | top/over middle, top/over middle, top left/middle, top middle/right, top middle, top left, top right, middle/top middle, middle middle, bottom/middle middle, bottom/middle middle, bottom left, bottom middle, bottom right, bottom left/middle, bottom middle/right, bottom/under middle, bottom/under middle | tall | yes | 1 | a ladder with a striped arrow point at both ends
+U+168E9 | 𖣩 | letter | top/over left/middle, top left, middle middle, bottom middle/right | tall | yes | 1/3 | two rings with dots, each on two short posts, joined by a leaning Latin N
+U+168EA | 𖣪 | letter | top/over right, top right, middle/top right, middle/top left?, middle/top left/middle, middle/top middle, middle/top right, bottom/middle left/middle, bottom left/middle | normal | yes/no | 2 | a stepped ladder shape that stands on a ring with a dot
+U+168EB | 𖣫 | letter | top/over left/middle, top/over middle, top left/middle, top middle/right, top middle, top left, top right, middle/top middle, middle middle, bottom/middle middle, bottom/middle middle, bottom left, bottom middle, bottom right, bottom left/middle, bottom middle/right, bottom/under left/middle, bottom/under middle | tall | yes | 1 | a ladder with a striped arrow point at both ends
 U+168EC | 𖣬 | letter | top/over middle/right, middle middle, bottom/under left/middle | tall | yes | 1 | a ring between two looped tails, one that leaves to the left at the top and one to the right at the foot
 U+168ED | 𖣭 | letter | top left, top right, middle middle, middle middle, bottom left, bottom right | normal | no | 2 | a square with a loop at each corner and a square spiral inside
-U+168EE | 𖣮 | letter | middle/top left/middle, bottom/middle middle/right | normal | yes/no | 1 | an S with a line through it, whose ends all fork
-U+168EF | 𖣯 | letter | middle middle | normal | no | 1 | a chessboard of nine squares
+U+168EE | 𖣮 | letter | middle/top middle/right?, middle/top left/middle, bottom/middle left/middle?, bottom/middle middle/right | normal | yes/no | 1 | an S with a line through it, whose ends all fork
+U+168EF | 𖣯 | letter | middle/top middle, middle left?, middle right?, bottom middle? | normal | no | 1/2 | a chessboard of nine squares
 U+168F0 | 𖣰 | letter | top/over middle | tall | no | 3 | three angles, one inside another, under a loop
 U+168F1 | 𖣱 | letter | bottom/middle middle, bottom left/middle, bottom middle/right, bottom left, bottom right | normal | no | 1 | a half round with slanting lines inside and three uprights on top
 U+168F2 | 𖣲 | letter | middle left, middle right | normal | no | 1 | two spirals that curl inward, on a stem crossed by three bars
 U+168F3 | 𖣳 | letter | top/over middle, top middle, middle middle | normal | no | 1 | an insect with a ring for the head, two folded wings and a forked tail
 U+168F4 | 𖣴 | letter | middle middle | normal | no | 1 | a diamond with a solid disc and an open bow at each corner
-U+168F5 | 𖣵 | letter | bottom/middle middle | normal | no | 4 | three zigzags in a ring
+U+168F5 | 𖣵 | letter | bottom/middle middle | normal | no | 3/4 | three zigzags in a ring
 U+168F6 | 𖣶 | letter | top/over left/middle, middle/top middle/right, middle/top middle/right, middle/top left, bottom/middle left/middle, bottom middle/right | normal/tall | yes/no | 2 | a tall ring in another, with three round petals at its left and a small ring on two feet below
 U+168F7 | 𖣷 | letter | top left/middle, middle/top middle, bottom/middle left/middle | normal/tall | yes/no | 1 | a tall loop crossed by its own end, with two short bars at the right
 U+168F8 | 𖣸 | letter | top/over left/middle, bottom middle/right | normal | yes/no | 1 | a zigzag with a loop at both ends, one that leaves to the right and one to the left
-U+168F9 | 𖣹 | letter | none | normal/tall | yes/no | 3 | a large bow with short strokes inside, a hook at both ends and two dots
+U+168F9 | 𖣹 | letter | none | normal/tall | yes/no | 1/3 | a large bow with short strokes inside, a hook at both ends and two dots
 U+168FA | 𖣺 | letter | none | normal | yes/no | 1 | a tall hook with four curved branches to the left
 U+168FB | 𖣻 | letter | none | normal | no | 1 | a leaning stem with a curved branch to the right
 U+168FC | 𖣼 | letter | top middle, middle middle, bottom middle | normal/tall | yes/no | 3 | a pointed oval with two bars inside, and a small roof above and below
@@ -362,7 +362,7 @@ U+16903 | 𖤃 | letter | bottom/middle left/middle | normal | no | 1 | a bow wi
 U+16904 | 𖤄 | letter | bottom/middle middle, bottom left, bottom middle/right | normal | no | 1 | an arrow that points up, on two leaves that lie flat
 U+16905 | 𖤅 | letter | middle middle | normal | yes/no | 5 | a tall box with four dots in a column
 U+16906 | 𖤆 | letter | top/over right, middle middle, bottom/middle middle | tall | yes | 1 | a bent body with a ring at the end of its long neck, a striped wing and two feet
-U+16907 | 𖤇 | letter | middle middle, middle/top right, middle left, bottom/middle right | tall | yes | 6 | a star shape with three small loops and five dots inside
+U+16907 | 𖤇 | letter | top left/middle?, middle middle, middle/top right, middle left, bottom/middle right, bottom left/middle? | tall | yes | 4/6 | a star shape with three small loops and five dots inside
 U+16908 | 𖤈 | letter | middle left, middle middle, bottom/middle right | normal | yes | 1 | a ring with a curved stalk to each side that ends in a leaf, one up and one down
 U+16909 | 𖤉 | letter | top middle, bottom middle | normal | no | 3 | two toothed wheels, one above the other, each with a dot
 U+1690A | 𖤊 | letter | top middle, bottom/middle middle, bottom/middle left, bottom/middle right, bottom middle | normal | no | 1 | a ring with a bow at each of its four sides, so that a hollow square stays in the middle
@@ -371,28 +371,28 @@ U+1690C | 𖤌 | letter | top middle, middle middle, bottom middle | tall | yes 
 U+1690D | 𖤍 | letter | top left, top right, middle/top left, middle/top right, middle/top middle, middle/top left, middle/top right, middle left/middle, middle middle/right, middle left, middle right, bottom/middle left/middle, bottom/middle middle/right, bottom middle | normal | yes | 1 | a ring over a diamond, between two striped horns
 U+1690E | 𖤎 | letter | top middle, middle/top left/middle, middle/top middle/right, middle/top right, middle/top left, middle middle, bottom/middle left, bottom/middle right, bottom/middle left/middle, bottom/middle middle/right, bottom middle | normal/tall | yes/no | 1 | a pointed oval with a tall ring inside and lines between them, and a small roof above and below
 U+1690F | 𖤏 | letter | middle/top left, middle/top right, bottom middle | normal | no | 1 | two rings on arms that meet above a drop
-U+16910 | 𖤐 | letter | middle/top middle/right, middle/top left/middle, middle middle, bottom/middle left/middle, bottom/middle middle/right, bottom/middle middle | normal | no | 1 | a star of five points drawn in one line
+U+16910 | 𖤐 | letter | middle/top left/middle, middle/top middle/right, middle middle, bottom/middle left/middle, bottom/middle middle/right, bottom/middle middle | normal | no | 1 | a star of five points drawn in one line
 U+16911 | 𖤑 | letter | bottom/middle left, bottom/middle right | normal | no | 5 | a wide bow over two bows back to back, with a small ring at each side
 U+16912 | 𖤒 | letter | top/over middle/right, bottom/middle left/middle, bottom/middle middle/right | tall | yes/no | 1 | a drop with a stem inside and short rays all round it
-U+16913 | 𖤓 | letter | middle middle | normal | yes/no | 9 | a ring with eight pointed rays that do not touch it
+U+16913 | 𖤓 | letter | middle middle?, middle middle | normal | yes/no | 2/9 | a ring with eight pointed rays that do not touch it
 U+16914 | 𖤔 | letter | middle/top middle/right, bottom/middle middle/right, bottom middle/right | normal | no | 1 | a stem under two arched branches, with two bows and an angle at its right and a bar at the foot
-U+16915 | 𖤕 | letter | top/over middle, top middle, middle/top middle, middle/top middle, bottom/middle middle, bottom left, bottom middle, bottom right | normal | yes/no | 1 | a tall triangle with stripes above and three small arches at the foot
+U+16915 | 𖤕 | letter | top/over middle?, top middle, middle/top middle, middle/top middle, bottom/middle middle, bottom left, bottom middle, bottom right | normal | yes/no | 1 | a tall triangle with stripes above and three small arches at the foot
 U+16916 | 𖤖 | letter | middle middle | normal | no | 1 | a drop with short rays all round it
-U+16917 | 𖤗 | letter | top/over middle, middle left, middle right, bottom/middle middle, bottom/middle middle, bottom/under middle | normal | no | 5 | a cross of four zigzags with a small ring between each two
+U+16917 | 𖤗 | letter | top/over middle, middle/top middle?, middle left, middle right, bottom/middle middle, bottom/middle middle, bottom/under middle | normal | no | 5 | a cross of four zigzags with a small ring between each two
 U+16918 | 𖤘 | letter | bottom/middle middle, middle/top middle | normal | no | 2 | a house shape with a ring inside
 U+16919 | 𖤙 | letter | top middle, middle/top left, middle/top right, middle/top middle, bottom/middle middle | normal | no | 1 | a ring crossed by two long strokes, with a double foot at each side
 U+1691A | 𖤚 | letter | top/over right, middle/top middle, middle middle, middle left/middle, bottom/middle middle, bottom/under right | tall | yes | 1 | a stem with slanting strokes that cross at its left, and a small loop at the top and foot
 U+1691B | 𖤛 | letter | none | normal | yes/no | 1 | a wheel of eight curved arms without a rim
 U+1691C | 𖤜 | letter | middle left, middle right, bottom/middle middle | normal | no | 1 | a flying insect: a tall ring with a wing at each side, a bar, and a curled feeler
 U+1691D | 𖤝 | letter | top middle, bottom middle | normal | no | 1 | a stem between a diamond and a ring, with a curl to each side
-U+1691E | 𖤞 | letter | middle middle, middle/top middle, middle/top middle, middle/top middle, middle left, middle right, middle left/middle, middle middle/right, middle left/middle, middle middle/right, bottom/middle middle, bottom/middle middle, bottom middle | normal | no | 2 | a ring that holds a cross of four striped triangles
+U+1691E | 𖤞 | letter | middle middle, middle/top middle?, middle/top middle?, middle/top middle?, middle left?, middle right?, middle left/middle, middle middle/right, middle left/middle?, middle middle/right?, bottom/middle middle?, bottom/middle middle?, bottom middle? | normal | no | 2/7 | a ring that holds a cross of four striped triangles
 U+1691F | 𖤟 | letter | top middle/right, bottom left/middle | normal | no | 1 | a tall S with a loop at both ends, crossed by a slanting stroke
 U+16920 | 𖤠 | letter | none | normal | no | 1 | a hook like the digit 7 with a round top
 U+16921 | 𖤡 | letter | middle/top left | normal | no | 1 | an animal seen from the side, with a ring for the head, many legs and a plant on its back
 U+16922 | 𖤢 | letter | none | normal | yes | 1 | a stem with a bar at the top, a bowed bar and a bar in the middle, on a foot that forks
 U+16923 | 𖤣 | letter | top/over left/middle, top/over middle/right, top left, top right, top middle, middle/top left/middle, middle/top middle/right | normal | no | 1 | a wheel with six spokes on a stem
 U+16924 | 𖤤 | letter | bottom/under left/middle | tall | yes | 1 | a stem with four pairs of drooping branches and a loop at its foot
-U+16925 | 𖤥 | letter | top middle, top left/middle, middle/top middle | normal | no | 4 | a ring with a pointed angle and three dots inside, on a stem
+U+16925 | 𖤥 | letter | top/over middle?, top middle, top left/middle, middle/top middle, middle/top middle? | normal | no | 2/4 | a ring with a pointed angle and three dots inside, on a stem
 U+16926 | 𖤦 | letter | bottom/middle middle | normal | no | 2 | a tall box with a dot inside
 U+16927 | 𖤧 | letter | middle/top left/middle | normal | no | 2 | two bent lines like an elbow, with a sharp star point at the corner
 U+16928 | 𖤨 | letter | middle/top middle/right, middle left/middle, bottom/middle middle/right, bottom middle, bottom middle | normal | no | 1 | a tall box with a zigzag inside, four strokes on top and a small bow below
@@ -415,7 +415,7 @@ U+16938 | 𖤸 | letter | top left/middle, bottom left/middle, bottom middle/rig
 U+16939 | 𖤹 | letter | top middle/right, bottom/middle middle/right | normal | no | 1 | two arrow points one above the other, solid at the left and open at the right
 U+1693A | 𖤺 | letter | middle/top middle, middle left, middle right, bottom/middle middle | normal | no | 1 | a square with an X inside
 U+1693B | 𖤻 | letter | none | normal | no | 1 | a stem with a branch to the right, forked at all its ends
-U+1693C | 𖤼 | letter | bottom/middle middle, bottom/middle middle, bottom/middle middle | tall | yes | 10 | a target of three rings under an open box with seven dots
+U+1693C | 𖤼 | letter | bottom/middle middle, bottom/middle middle, bottom/middle middle | tall | yes | 9/10 | a target of three rings under an open box with seven dots
 U+1693D | 𖤽 | letter | bottom/middle left/middle | normal | no | 1 | a tall triangle with a branch at its right that ends in a solid disc
 U+1693E | 𖤾 | letter | top left/middle | normal | no | 1 | a snail curl on a stem with two feet, whose end reaches up to the right
 U+1693F | 𖤿 | letter | middle/top right, middle left/middle, bottom/middle left, bottom/middle middle/right, bottom/middle left/middle, bottom/middle middle | normal | no | 1 | a striped half round on a bar that turns up at the right and ends in a ring
@@ -433,10 +433,10 @@ U+1694A | 𖥊 | letter | none | normal | no | 1 | a long curved animal with cla
 U+1694B | 𖥋 | letter | middle/top middle | normal | no | 3 | three arches, one inside another, under a small diamond
 U+1694C | 𖥌 | letter | middle/top middle/right | tall | yes | 1 | a column of round bows with bars to the left
 U+1694D | 𖥍 | letter | middle/top middle, bottom/middle middle, bottom middle | normal | no | 1 | three triangles in a column
-U+1694E | 𖥎 | letter | top/over middle, middle/top left, middle/top right, middle left, middle right, bottom left, bottom right | tall | yes/no | 1 | a stem on a bar, with three pairs of looped leaves and a tall ring on top
+U+1694E | 𖥎 | letter | top/over middle, middle/top left, middle/top right, middle/top left/middle?, middle/top middle/right?, middle left, middle right, bottom/middle left/middle?, bottom/middle middle/right?, bottom left, bottom right | tall | yes/no | 1 | a stem on a bar, with three pairs of looped leaves and a tall ring on top
 U+1694F | 𖥏 | letter | none | normal | no | 1 | a stem with a solid disc at its right
 U+16950 | 𖥐 | letter | none | normal | no | 2 | a pointed shape that opens to the right, with a dot inside
-U+16951 | 𖥑 | letter | middle middle/right | normal | yes/no | 1 | a diamond whose left half is solid with a toothed edge
+U+16951 | 𖥑 | letter | top/over middle?, middle middle/right, bottom middle? | normal | yes/no | 1 | a diamond whose left half is solid with a toothed edge
 U+16952 | 𖥒 | letter | none | normal | yes/no | 1 | two shapes like Latin H lying one above the other, joined by a stem
 U+16953 | 𖥓 | letter | bottom right | normal | no | 1 | two high toothed arches, one inside the other, that end in a ring
 U+16954 | 𖥔 | letter | none | normal | no | 1 | a cross with a large solid disc in the middle
@@ -444,15 +444,15 @@ U+16955 | 𖥕 | letter | middle middle | normal | no | 2 | a ring with a dot at
 U+16956 | 𖥖 | letter | bottom/middle left/middle, bottom/middle middle, bottom/middle middle/right | normal | no | 1 | two uprights between two bars, with a dense zigzag at each side
 U+16957 | 𖥗 | letter | none | normal/tall | yes/no | 1 | a stem crossed by a bar, between two bows above that open up and two below that open down
 U+16958 | 𖥘 | letter | top middle/right, middle left, bottom/middle middle, middle right, bottom/middle left, bottom/middle right, bottom left/middle, bottom middle/right | normal | yes/no | 2 | a six-pointed shape around a ring with a dot, with a looped stalk on top
-U+16959 | 𖥙 | letter | top middle, bottom/middle middle/right, bottom/middle left/middle, middle/top middle, middle middle, bottom/middle left/middle, bottom/middle middle/right, bottom/middle middle, bottom middle, bottom middle | normal | no | 3 | a wide ring with two smaller rings inside and a ladder between them
+U+16959 | 𖥙 | letter | top middle, bottom/middle middle/right, bottom/middle left/middle, middle/top middle, middle middle, bottom/middle left/middle, bottom/middle middle/right, bottom/middle middle, bottom middle, bottom middle | normal | no | 1/3 | a wide ring with two smaller rings inside and a ladder between them
 U+1695A | 𖥚 | letter | middle middle | normal | no | 20 | a ring filled with dots
 U+1695B | 𖥛 | letter | bottom/middle left/middle, bottom/middle middle/right, bottom left/middle, bottom middle/right | normal | no | 1 | an arrow with a solid point, on a stem that stands in a small box cut into four
 U+1695C | 𖥜 | letter | middle middle, middle middle | normal | no | 2 | a diamond inside another, between two bows
 U+1695D | 𖥝 | letter | top left, top middle/right, middle/top left/middle, bottom/middle left/middle, middle/top middle, middle middle, bottom/middle middle/right, bottom right | normal | yes/no | 1 | a tall box with a ladder that falls from the upper left to the lower right
 U+1695E | 𖥞 | letter | top left/middle, top middle/right, middle/top left, middle/top right, bottom/middle left, bottom/middle right, bottom left/middle, bottom middle/right | normal | yes/no | 1 | a wheel with eight spokes
-U+1695F | 𖥟 | letter | top/over middle, middle left, middle right, bottom/under middle | tall | yes | 1 | a cross with a ring, an arrow point and a short bar on each arm
+U+1695F | 𖥟 | letter | top/over middle, middle/top middle?, middle/top middle?, middle/top left/middle?, middle/top middle/right?, middle left, middle right, bottom/middle left/middle?, bottom/middle middle/right?, bottom/middle middle?, bottom/under middle | tall | yes | 1 | a cross with a ring, an arrow point and a short bar on each arm
 U+16960 | 𖥠 | letter | middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | yes/no | 1 | a cross through a ring, with a solid dot at each end
-U+16961 | 𖥡 | letter | none | normal/tall | yes/no | 1 | a long S curve with a striped horn in each of its two bends
+U+16961 | 𖥡 | letter | top left/middle?, top left/middle?, bottom/middle middle/right?, bottom middle/right? | normal/tall | yes/no | 1 | a long S curve with a striped horn in each of its two bends
 U+16962 | 𖥢 | letter | top left/middle, top right | normal | no | 1 | a hook like Latin J under a bow of two triangles, with three bars at its right
 U+16963 | 𖥣 | letter | top middle | normal | no | 1 | a drop on a stem
 U+16964 | 𖥤 | letter | top/over middle, middle left, middle right, bottom/under middle | normal | yes/no | 1 | a cross with a ring at each end
@@ -487,7 +487,7 @@ U+16980 | 𖦀 | letter | middle left/middle | normal | no | 2 | a stem with an 
 U+16981 | 𖦁 | letter | middle/top left, middle/top right | normal | no | 1 | two crossed strokes with a loop at the outer side of each top
 U+16982 | 𖦂 | letter | middle/top middle, middle left/middle, middle middle/right | normal | no | 1 | a small face with two feelers, two round ears and two crossed legs
 U+16983 | 𖦃 | letter | none | tall | yes | 1 | a tall vase with a wide mouth, on three short legs
-U+16984 | 𖦄 | letter | top/over middle/right, top/over middle, top left/middle, top left/middle, middle/top middle, middle middle/right, bottom/middle middle/right, bottom/middle middle/right, bottom middle/right | normal/tall | yes/no | 1 | a striped curved body that stands up, with a bushy head
+U+16984 | 𖦄 | letter | top/over middle/right?, top/over middle?, top left/middle, top left/middle, middle/top middle, middle middle/right, bottom/middle middle/right, bottom/middle middle/right, bottom middle/right | normal/tall | yes/no | 1 | a striped curved body that stands up, with a bushy head
 U+16985 | 𖦅 | letter | bottom middle | normal | no | 2 | a ring with a dot, on a stem with a flag at its top
 U+16986 | 𖦆 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | two loops side by side, joined by a peak
 U+16987 | 𖦇 | letter | none | normal | no | 1 | a line that bends up and down again, forked at both ends
@@ -515,7 +515,7 @@ U+1699C | 𖦜 | letter | middle/top left, middle/top right, bottom/middle middl
 U+1699D | 𖦝 | letter | none | normal | no | 1 | an arrow that points down
 U+1699E | 𖦞 | letter | top left/middle, bottom/middle left/middle, bottom/middle right, bottom middle | normal | no | 1 | a flower of three round loops on a line that loops at the top
 U+1699F | 𖦟 | letter | top left | normal | no | 1 | a ring joined to a shape like the digit 3
-U+169A0 | 𖦠 | letter | top left, top right | normal | no | 2 | an open box with two looped ears and short bars inside, and a zigzag in the middle
+U+169A0 | 𖦠 | letter | top left, top right | normal | no | 1/2 | an open box with two looped ears and short bars inside, and a zigzag in the middle
 U+169A1 | 𖦡 | letter | none | normal | no | 1 | an arrow with a point at both ends
 U+169A2 | 𖦢 | letter | none | normal | no | 1 | an arrow that points up, crossed by three bars
 U+169A3 | 𖦣 | letter | bottom left/middle | normal/tall | yes | 1 | a wide box whose right side rises into a hook, crossed by a bar that turns up at its end
@@ -527,7 +527,7 @@ U+169A8 | 𖦨 | letter | bottom left/middle | normal | no | 1 | a ring on a lin
 U+169A9 | 𖦩 | letter | middle/top middle/right, bottom/middle left/middle, bottom middle/right | normal | no | 1 | two loops tied in a knot, like the digit 8 with loose ends
 U+169AA | 𖦪 | letter | top middle | normal | no | 1 | like Latin K with a bar on top, a foot to the left, and a small stem at the end of its leg
 U+169AB | 𖦫 | letter | top right, middle middle, bottom/middle middle, bottom/under middle | normal | yes/no | 1 | a stem with a loop at the top and three pointed flags to the left, one below another
-U+169AC | 𖦬 | letter | bottom middle | normal | no | 1 | a ring on a line that turns up and curls in at the top left
+U+169AC | 𖦬 | letter | top left/middle?, bottom middle | normal | no | 1 | a ring on a line that turns up and curls in at the top left
 U+169AD | 𖦭 | letter | top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | yes/no | 1 | a wide box notched from below, on a stem with a loop at the top
 U+169AE | 𖦮 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a square arch with feet, crossed by two stems that turn back up to its corners
 U+169AF | 𖦯 | letter | bottom/middle middle | normal/tall | yes | 1 | a figure with bent arms, one up and one down, over an open arrow point
@@ -537,7 +537,7 @@ U+169B2 | 𖦲 | letter | middle/top left/middle, middle/top middle/right, botto
 U+169B3 | 𖦳 | letter | top middle, middle/top middle, bottom/middle middle, bottom middle | normal | no | 1 | a column of rings on a bow that opens below
 U+169B4 | 𖦴 | letter | none | normal | no | 3 | a stem with two wide arched branches, each with a dot below it
 U+169B5 | 𖦵 | letter | none | normal | no | 1 | a tall box whose top side bends down inside and ends in a solid bell
-U+169B6 | 𖦶 | letter | none | normal | no | 1 | a row of four sloping posts, each lower than the one before
+U+169B6 | 𖦶 | letter | bottom/middle left?, bottom/middle left/middle?, bottom middle/right? | normal | no | 1 | a row of four sloping posts, each lower than the one before
 U+169B7 | 𖦷 | letter | none | normal | no | 1 | a cross whose four ends all fork
 U+169B8 | 𖦸 | letter | middle middle | normal | no | 2 | a ring with a dot
 U+169B9 | 𖦹 | letter | none | normal | no | 1 | a spiral
@@ -552,7 +552,7 @@ U+169C1 | 𖧁 | letter | top middle | normal | no | 1 | like the digit 9
 U+169C2 | 𖧂 | letter | none | normal | no | 1 | a ring open at the top, on a cross
 U+169C3 | 𖧃 | letter | middle/top middle | normal | no | 2 | a ring with a small w inside, on a cross
 U+169C4 | 𖧄 | letter | none | normal | no | 1 | a palm tree: two legs with feet and three curved leaves
-U+169C5 | 𖧅 | letter | middle/top left/middle, middle/top right, bottom/middle left/middle, bottom/middle right, bottom/middle left/middle, bottom/middle right | normal | yes | 1 | two striped peaks on a bar, with a forked leg at the left
+U+169C5 | 𖧅 | letter | middle/top left/middle, middle/top right?, bottom/middle left/middle, bottom/middle right, bottom/middle left/middle, bottom/middle right | normal | yes | 1 | two striped peaks on a bar, with a forked leg at the left
 U+169C6 | 𖧆 | letter | top middle | tall | yes | 1 | a stem with two legs, crossed by a rising stroke that meets a falling one
 U+169C7 | 𖧇 | letter | top middle/right | normal | no | 1 | a hook like Latin J, crossed by a rising stroke that meets a falling one at the top
 U+169C8 | 𖧈 | letter | top left, bottom right | normal | yes/no | 1 | two stems, each with a tall diamond, one at the top and one at the foot, joined by a bar
@@ -571,11 +571,11 @@ U+169D4 | 𖧔 | letter | top middle/right | normal | no | 1 | a stem crossed by
 U+169D5 | 𖧕 | letter | middle/top left/middle, middle middle/right, bottom/middle left/middle | normal | no | 3 | a box cut in two with a dot in each half, beside a tall zigzag
 U+169D6 | 𖧖 | letter | middle middle | normal | no | 1 | a stem with a round bow at its right, like Latin p
 U+169D7 | 𖧗 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a ring that sits in a boat
-U+169D8 | 𖧘 | letter | none | normal | no | 1 | a leaning stem with a comb at the top, and zigzag branches on both sides
+U+169D8 | 𖧘 | letter | bottom/middle middle? | normal | no | 1 | a leaning stem with a comb at the top, and zigzag branches on both sides
 U+169D9 | 𖧙 | letter | top middle/right, middle/top middle/right, middle middle/right | normal | no | 1 | a stem with two legs, a bar at the top and two round bows at its right
 U+169DA | 𖧚 | letter | middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | like the digit 8 with a line down its middle and a bar across its waist
 U+169DB | 𖧛 | letter | top left/middle, middle left/middle, bottom left/middle | normal | no | 1 | a stem with three triangles at its right
-U+169DC | 𖧜 | letter | none | normal | no | 1 | a tall triangle, open at the top, with a comb inside
+U+169DC | 𖧜 | letter | bottom/middle middle? | normal | no | 1 | a tall triangle, open at the top, with a comb inside
 U+169DD | 𖧝 | letter | top middle, middle right, top middle, middle/top middle, bottom/middle middle, bottom middle, bottom middle | normal | no | 1 | an hourglass with stripes, whose right side is closed by a bowed line
 U+169DE | 𖧞 | letter | none | normal | no | 1 | a cross with a short bar on each arm
 U+169DF | 𖧟 | letter | middle left/middle, middle middle/right, middle left/middle, middle middle/right | tall | yes | 1 | a target of two rings on a line that hooks at both ends
@@ -588,12 +588,12 @@ U+169E5 | 𖧥 | letter | middle/top middle | normal | no | 2 | like Latin A wit
 U+169E6 | 𖧦 | letter | top left, top right | normal | no | 1 | two crossed strokes with a small box at the outer side of each top
 U+169E7 | 𖧧 | letter | none | normal | no | 1 | a stem with two arched branches that curl in at their ends, the left one higher
 U+169E8 | 𖧨 | letter | middle/top middle, bottom/middle left/middle, bottom/middle middle/right, bottom/middle left/middle, bottom/middle middle/right, bottom left/middle, bottom middle/right, bottom/under left/middle, bottom/under middle/right | normal | yes/no | 1 | a tall triangle cut by a stem and four bars
-U+169E9 | 𖧩 | letter | bottom middle | normal | yes/no | 2 | a ring with a dot, on a line that turns up and curls in at the top left
-U+169EA | 𖧪 | letter | none | normal | no | 1 | three flat round bows that overlap in a column, open to the left
+U+169E9 | 𖧩 | letter | top left/middle?, bottom middle | normal | yes/no | 2 | a ring with a dot, on a line that turns up and curls in at the top left
+U+169EA | 𖧪 | letter | middle/top left/middle?, bottom/middle left/middle? | normal | no | 1 | three flat round bows that overlap in a column, open to the left
 U+169EB | 𖧫 | letter | middle/top middle, middle/top left/middle, middle/top middle/right | normal | no | 1 | an open peak on two solid discs, crossed by two slanting strokes
 U+169EC | 𖧬 | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | a stem with two round bows to the left and a bar to the right
 U+169ED | 𖧭 | letter | top right, middle/top middle, bottom/middle middle | normal | no | 1 | a box with a looped line above it that has two legs inside
-U+169EE | 𖧮 | letter | middle left/middle, middle middle/right, bottom left/middle, bottom middle/right | normal | no | 1 | a stem on a triangle, with three small arches at each side
+U+169EE | 𖧮 | letter | middle left/middle?, middle middle/right?, bottom left/middle, bottom middle/right | normal | no | 1 | a stem on a triangle, with three small arches at each side
 U+169EF | 𖧯 | letter | bottom/middle middle | normal | no | 1 | a wide box whose top side sinks in a deep bow
 U+169F0 | 𖧰 | letter | top left/middle, middle/top middle/right, middle middle/right, bottom/middle middle/right, bottom left/middle | normal | no | 1 | a bow that opens to the left, filled with a zigzag
 U+169F1 | 𖧱 | letter | top middle | normal | yes | 1 | a ring on a stem, with a bow at its right that opens to the right
@@ -601,7 +601,7 @@ U+169F2 | 𖧲 | letter | middle/top left, middle/top right, bottom/middle middl
 U+169F3 | 𖧳 | letter | top middle/right, bottom middle/right | normal | no | 1 | a stem with two triangles at its right that point to it
 U+169F4 | 𖧴 | letter | middle/top right | normal | no | 1 | a hook to the left with a bar on top, over a second larger hook that ends in a small loop
 U+169F5 | 𖧵 | letter | top middle, middle left, middle middle, middle right, bottom middle | normal | no | 1 | two long rings that cross
-U+169F6 | 𖧶 | letter | middle/top middle, middle/top middle | normal | no | 8 | a wheel on three legs, with a ring and six dots inside
+U+169F6 | 𖧶 | letter | middle/top middle, middle/top middle | normal | no | 4/8 | a wheel on three legs, with a ring and six dots inside
 U+169F7 | 𖧷 | letter | top middle, middle left, middle right, bottom middle | normal | yes/no | 1 | a flower of four petals
 U+169F8 | 𖧸 | letter | middle left/middle, middle right | normal | yes/no | 2 | a ring with a dot, crossed by a stem with a slanting stroke at both ends
 U+169F9 | 𖧹 | letter | none | normal | no | 1 | a large solid disc
