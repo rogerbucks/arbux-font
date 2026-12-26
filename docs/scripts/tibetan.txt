@@ -1,0 +1,226 @@
+TIBETAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 3 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Tibetan letters hang from short bars at the top. Many have a long tail below the line. A second or third consonant stands below the first, in the same shape, and the tail above it is cut short. Vowel signs stand above or below the whole stack, and a dot at the top of the line parts the syllables.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+Measured on one font only, because hardly any font has them: U+0F8C U+0F8D U+0F8E U+0F8F U+0FD9 U+0FDA
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+0F00 | ༀ | letter | over middle | tall | no | 3 | the syllable om: the letter a with the sign o and a small ring above
+U+0F01 | ༁ | letter | none | normal | no | 1 | a mark for a shortened text: the letter a without its right upright
+U+0F02 | ༂ | letter | over left/middle?, top right, middle right | tall | yes/no | 5/6 | a head mark: a letter with a sweep below, a moon and drop above, and two rings beside it
+U+0F03 | ༃ | letter | over left/middle?, top right, bottom/middle right | tall | yes/no | 6/7 | a head mark: like the one before, with a bar between the two rings
+U+0F04 | ༄ | letter | none | normal/tall | no | 2 | the head mark that opens a text: a long curl with a second stroke under it
+U+0F05 | ༅ | letter | none | normal | no | 2 | the second part of the head mark: a short curl with a stroke under it
+U+0F06 | ༆ | letter | none | normal/tall | yes | 3 | the head mark with a short stroke below it
+U+0F07 | ༇ | letter | none | normal/tall | no | 5/6 | a head mark: a long curl, then two dots between two uprights
+U+0F08 | ༈ | letter | none | normal/tall | yes/no | 3/4 | the snake stroke that opens a topic: a wavy head on a long tail
+U+0F09 | ༉ | letter | none | normal | yes/no | 2 | a mark that opens a list: a curve like the digit 2 with a second stroke below
+U+0F0A | ༊ | letter | none | normal/tall | yes/no | 3 | a mark for a petition: the list mark inside a large open curve
+U+0F0B | ་ | letter | none | normal | no | 1 | the tsheg, between syllables: a dot at the top of the line
+U+0F0C | ༌ | letter | none | normal | no | 1 | the tsheg that doesn't break the line: a dot at the top of the line
+U+0F0D | ། | letter | none | normal | yes/no | 1 | the shad, the end of a phrase: one long upright
+U+0F0E | ༎ | letter | none | normal | yes/no | 2 | the double shad, the end of a topic: two long uprights
+U+0F0F | ༏ | letter | none | normal | yes/no | 2 | the shad with a dot above
+U+0F10 | ༐ | letter | none | normal | yes/no | 3 | the shad with two dots above
+U+0F11 | ༑ | letter | none | normal | yes/no | 4 | the shad with three dots above
+U+0F12 | ༒ | letter | over middle? | tall | yes | 8/10 | the ornate shad: a long upright under three dots, with a bar at each side and a moon and ring above
+U+0F13 | ༓ | letter | middle middle | normal | yes/no | 5/6 | a mark for a note: a ring with four dots round it
+U+0F14 | ༔ | letter | top middle, bottom/middle middle | normal | no | 3 | the treasure mark: a bar between two rings
+U+0F15 | ༕ | letter | middle/top middle, bottom middle | normal | yes | 3 | the chad mark: a square frame with bars inside, its foot falling to the right
+U+0F16 | ༖ | letter | middle/top left/middle, bottom middle/right, bottom/under middle | normal | yes | 1/2 | the lhag mark: a tall frame with steps and bars inside
+U+0F17 | ༗ | letter | bottom/middle middle, middle middle | normal/tall | no | 1/14 | the tail of a comet: a plume of curved strokes from one point
+U+0F18 | ◌༘ | below | 2 | small | yes | 1 | a sign of the stars: a small coil below
+U+0F19 | ◌༙ | below | 0 | small | yes | 1/7 | a sign of the stars: a short stroke below
+U+0F1A | ༚ | letter | bottom/middle middle | normal | no | 1 | a sign for a good throw: one ring
+U+0F1B | ༛ | letter | bottom/middle left, bottom/middle right | normal | no | 2 | two rings
+U+0F1C | ༜ | letter | top middle, bottom/middle left, bottom/middle right | normal | no | 3 | three rings, one over two
+U+0F1D | ༝ | letter | none | normal | no | 1 | a sign for a bad throw: one cross
+U+0F1E | ༞ | letter | none | normal | no | 2 | two crosses
+U+0F1F | ༟ | letter | bottom/middle left | normal | no | 2 | a ring and a cross
+U+0F20 | ༠ | letter | middle/top middle | normal | no | 1 | the digit zero: a ring
+U+0F21 | ༡ | letter | none | normal | no | 1 | the digit one: a roof with a short stroke at the left and a long one that falls to the left
+U+0F22 | ༢ | letter | none | normal | no | 1 | the digit two: a curve at the top and a stroke that falls to the right
+U+0F23 | ༣ | letter | none | normal | no | 1 | the digit three: two curves, and a stroke that falls to the right
+U+0F24 | ༤ | letter | none | normal | no | 1 | the digit four: two strokes that curve to the right from a corner at the upper left
+U+0F25 | ༥ | letter | none | normal | no | 1 | the digit five: an angle at the left of a long stroke
+U+0F26 | ༦ | letter | none | normal/tall | no | 1 | the digit six: a deep curve whose end curls back and rises to the right
+U+0F27 | ༧ | letter | none | normal/tall | no | 1 | the digit seven: a hook and a cup
+U+0F28 | ༨ | letter | none | normal | no | 1 | the digit eight: an angle open at the right whose foot falls to the right
+U+0F29 | ༩ | letter | none | normal | no | 1 | the digit nine: an arch on a long stroke at the left, with a foot inside
+U+0F2A | ༪ | letter | none | normal | no | 1 | the digit one struck through with a hooked stroke, for a half less than one
+U+0F2B | ༫ | letter | middle/top middle? | normal | no | 1 | the digit two struck through with a hooked stroke, for a half less than two
+U+0F2C | ༬ | letter | middle middle? | normal | no | 1 | the digit three struck through with a hooked stroke, for a half less than three
+U+0F2D | ༭ | letter | top middle/right?, top left?, middle/top middle? | normal | no | 1 | the digit four struck through with a hooked stroke, for a half less than four
+U+0F2E | ༮ | letter | middle/top middle? | normal | no | 1 | the digit five struck through with a hooked stroke, for a half less than five
+U+0F2F | ༯ | letter | middle/top right?, middle/top middle | normal/tall | no | 1 | the digit six struck through with a hooked stroke, for a half less than six
+U+0F30 | ༰ | letter | middle/top middle/right | normal/tall | no | 1 | the digit seven struck through with a hooked stroke, for a half less than seven
+U+0F31 | ༱ | letter | middle/top middle/right? | normal | no | 1 | the digit eight struck through with a hooked stroke, for a half less than eight
+U+0F32 | ༲ | letter | top left/middle, middle/top middle/right?, top middle? | normal | no | 1 | the digit nine struck through with a hooked stroke, for a half less than nine
+U+0F33 | ༳ | letter | top left/middle, middle/top middle | normal | no | 1 | the digit zero struck through with a hooked stroke, for a half less than zero
+U+0F34 | ༴ | letter | none | normal | no | 3 | the sign for a repeat: a dot over two short falling strokes
+U+0F35 | ◌༵ | below | 1 | small | yes | 2/8 | a sign of honour: a small ring in a moon below
+U+0F36 | ༶ | letter | none | normal | no | 4 | a mark for a note: four dots
+U+0F37 | ◌༷ | below | 1 | small | yes | 1/7 | a sign of stress: a small ring below
+U+0F38 | ༸ | letter | none | normal/tall | no | 1 | a sign of honour: a hook and a cup, like the digit seven
+U+0F39 | ◌༹ | letter | 0 | small | no | 1 | the tsa-phru: a small flag at the right of a letter's bar
+U+0F3A | ༺ | letter | top right, middle/top middle/right, bottom/middle right | normal/tall | no | 4 | the left ornament round a title: a long curl, a ring, and four small rings that overlap
+U+0F3B | ༻ | letter | top left, middle/top left/middle, bottom/middle left | normal/tall | no | 4 | the right ornament round a title: four small rings that overlap, a ring, and a long curl
+U+0F3C | ༼ | letter | none | tall | yes | 1 | the left bracket: a tall stroke whose head steps up to the right
+U+0F3D | ༽ | letter | none | tall | yes | 1 | the right bracket: a tall stroke whose head steps up to the left
+U+0F3E | ༾ | letter | none | normal | yes | 1/7 | a sign of the stars after a letter: a tall stroke that bends to the right
+U+0F3F | ༿ | letter | none | normal | yes | 1/7 | a sign of the stars before a letter: a tall stroke that bends to the left
+U+0F40 | ཀ | letter | none | normal | yes/no | 1 | ka: a bar with three strokes hanging from it, the left one short and bent, the right one a long tail
+U+0F41 | ཁ | letter | middle/top middle/right | normal | yes/no | 1 | kha: a bar with a long stroke at the left and a slanting closed shape at the right
+U+0F42 | ག | letter | middle/top left/middle | normal | yes/no | 1 | ga: a bar with a slanting closed shape at the left and a long tail at the right
+U+0F43 | གྷ | letter | middle/top left/middle | normal | yes | 1/2 | gha: the letter ga with ha below
+U+0F44 | ང | letter | none | normal | no | 1 | nga: a bar, a slanting stroke, and an arm that falls to the right
+U+0F45 | ཅ | letter | middle middle/right | normal | no | 1 | ca: a bar on a round bowl that starts at the upper left and curls in at the top
+U+0F46 | ཆ | letter | middle left/middle, middle middle/right | normal | no | 1 | cha: a bar on two rings side by side
+U+0F47 | ཇ | letter | none | normal | no | 1 | ja: like the letter nga with a second bar in the middle
+U+0F49 | ཉ | letter | none | normal | yes/no | 1 | nya: a hooked bar on an open curl whose tail sweeps down to the left
+U+0F4A | ཊ | letter | none | normal | yes/no | 1 | tta: the letter ta turned round, its tail sweeping down to the right
+U+0F4B | ཋ | letter | top middle, middle left/middle | normal | no | 1 | ttha: the letter tha turned round, two bowls on an upright
+U+0F4C | ཌ | letter | none | normal | yes/no | 1 | dda: the letter da turned round, with its long tail at the left
+U+0F4D | ཌྷ | letter | none | normal | yes | 2 | ddha: the letter dda with ha below
+U+0F4E | ཎ | letter | middle middle/right | normal | yes/no | 1 | nna: the letter na turned round, a ring with a long tail at the left
+U+0F4F | ཏ | letter | none | normal | yes/no | 1 | ta: a bar, a short upright at the left, and an arch whose tail sweeps down to the left
+U+0F50 | ཐ | letter | top middle, middle middle/right | normal | no | 1 | tha: two bowls, one over the other, on an upright at the right
+U+0F51 | ད | letter | none | normal | yes/no | 1 | da: a bar, a slanting stroke, and an arm that bends down into a long tail
+U+0F52 | དྷ | letter | none | normal | yes | 1/2 | dha: the letter da with ha below
+U+0F53 | ན | letter | middle left/middle | normal | yes/no | 1 | na: a bar over a ring, with a long tail that runs down its right side
+U+0F54 | པ | letter | none | normal | no | 1 | pa: like the letter ba with a gap in the bar
+U+0F55 | ཕ | letter | middle/top middle/right | normal | no | 1 | pha: the letter pa with a slanting stroke across the corner
+U+0F56 | བ | letter | middle/top middle | normal | no | 1 | ba: a closed shape under a bar, whose foot falls to the right
+U+0F57 | བྷ | letter | middle/top middle | normal | yes | 1/2 | bha: the letter ba with ha below
+U+0F58 | མ | letter | middle left/middle | normal | no | 1 | ma: a ring under a bar, and a stroke that falls across to an upright at the right
+U+0F59 | ཙ | letter | middle middle | tall | no | 1 | tsa: the letter ca with a small flag at the right of its bar
+U+0F5A | ཚ | letter | middle left, middle middle/right | tall | no | 1 | tsha: the letter cha with a small flag at the right of its bar
+U+0F5B | ཛ | letter | none | tall | no | 1 | dza: the letter ja with a small flag at the right of its bar
+U+0F5C | ཛྷ | letter | none | tall | yes | 1/2 | dzha: the letter dza with ha below
+U+0F5D | ཝ | letter | bottom/middle middle/right | normal | yes/no | 1 | wa: a hook and an arm over the letter ba
+U+0F5E | ཞ | letter | middle middle | normal | yes/no | 1 | zha: an open curve round a small ring, with a long tail at the right
+U+0F5F | ཟ | letter | none | normal | no | 1 | za: three strokes to the left from an upright at the right
+U+0F60 | འ | letter | none | normal | no | 1 | the small a: an open curve under a bar, and an arm that falls to the right
+U+0F61 | ཡ | letter | none | normal | no | 1 | ya: a cup open at the top, and an arm that falls to an upright at the right
+U+0F62 | ར | letter | none | normal | no | 1 | ra: a bar, a short stroke, and an arm that falls to the right
+U+0F63 | ལ | letter | none | normal | no | 1 | la: an open curve, and an arm that falls to an upright at the right
+U+0F64 | ཤ | letter | middle/top middle/right | normal | yes/no | 1 | sha: a bowl on a short foot at the left, and a long tail at the right
+U+0F65 | ཥ | letter | middle/top left/middle | normal | yes/no | 1 | ssa: the letter sha turned round
+U+0F66 | ས | letter | none | normal | no | 1 | sa: two slanting strokes under a bar, the longer one falling across to an upright at the right
+U+0F67 | ཧ | letter | none | normal | yes/no | 1 | ha: a slanting stroke with a short foot, and an arch whose tail sweeps down to the left
+U+0F68 | ཨ | letter | none | normal | no | 1 | the letter a: a curl, and a stroke that falls across to an upright at the right
+U+0F69 | ཀྵ | letter | bottom middle | normal | yes/no | 2 | kssa: the letter ka with ssa below
+U+0F6A | ཪ | letter | none | normal | no | 1 | the full form of ra: the same shape as ra
+U+0F6B | ཫ | letter | none | normal | yes/no | 1 | kka: the letter ka turned round
+U+0F6C | ཬ | letter | none | normal | no | 1 | rra: the letter ra turned round
+U+0F71 | ◌ཱ | below | 0 | small | yes | 1/9 | the vowel sign aa: the small a below
+U+0F72 | ◌ི | above | 0 | small | no | 1 | the vowel sign i: a hook above that falls to the right
+U+0F73 | ◌ཱི | below | 0 | small | yes | 2/10 | the vowel sign ii: the sign i above and the small a below
+U+0F74 | ◌ུ | below | 0 | small | yes | 1 | the vowel sign u: a sweep below that curls up at the right
+U+0F75 | ◌ཱུ | below | 0 | small | yes | 1/9 | the vowel sign uu: the small a below, and the sign u under it
+U+0F76 | ◌ྲྀ | below | 0 | small | yes | 2/10 | the vowel sign vocalic r: the small ra below and the turned sign i above
+U+0F77 | ◌ཷ | below | 0 | small | yes | 2/3/11 | the vowel sign vocalic rr: the small ra and the small a below, and the turned sign i above
+U+0F78 | ◌ླྀ | below | 0 | small | yes | 2/10 | the vowel sign vocalic l: the letter la below and the turned sign i above
+U+0F79 | ◌ཹ | below | 0 | small | yes | 2/10 | the vowel sign vocalic ll: the letter la and the small a below, and the turned sign i above
+U+0F7A | ◌ེ | above | 0 | small | no | 1 | the vowel sign e: one stroke above that falls to the right
+U+0F7B | ◌ཻ | above | 0 | small | no | 1/2 | the vowel sign ai: two strokes above that meet at the right
+U+0F7C | ◌ོ | above | 0 | small | no | 1 | the vowel sign o: a stroke above like a bird in flight
+U+0F7D | ◌ཽ | above | 0 | small | no | 2 | the vowel sign au: two strokes above like birds in flight
+U+0F7E | ◌ཾ | above | 1 | small | no | 1 | the sign for a nasal: a small ring above
+U+0F7F | ཿ | letter | top middle, bottom/middle middle | normal | no | 2 | the sign for a breath: two rings after the letter, one over the other
+U+0F80 | ◌ྀ | above | 0 | small | no | 1 | the turned vowel sign i: a hook above that falls to the left
+U+0F81 | ◌ཱྀ | below | 0 | small | yes | 2/10 | the turned vowel sign ii: the turned sign i above and the small a below
+U+0F82 | ◌ྂ | above | 1 | small | no | 2 | a sign for a nasal: a moon and a drop above
+U+0F83 | ◌ྃ | above | 1 | small | no | 2 | a sign for a nasal: a moon and a ring above
+U+0F84 | ◌྄ | below | 0 | small | yes | 1 | the sign that takes the vowel away: a short stroke below that falls to the right
+U+0F85 | ྅ | letter | none | normal | yes/no | 1 | the paluta, for a dropped vowel: two curves and a long tail that falls to the right
+U+0F86 | ◌྆ | above | 0 | small | no | 1/7 | a sign of calling: a small hook above
+U+0F87 | ◌྇ | above | 0 | small | no | 1/7 | a sign of calling: a small nail above
+U+0F88 | ྈ | letter | top middle, middle/top middle | normal | no | 1 | a head letter for ka and kha: a cross between two bars
+U+0F89 | ྉ | letter | none | normal | no | 1/2 | a head letter for pa and pha: two arches, the right one curling in
+U+0F8A | ྊ | letter | none | normal | no | 1 | a head letter: a square meander
+U+0F8B | ྋ | letter | none | normal | no | 1 | a head letter: an open curve under a bar
+U+0F8C | ྌ | letter | none | normal | no | 1 | a head letter: two bowls, the right one curling in
+U+0F8D | ◌ྍ | inside | 2 | small | no | 1 | the head letter for ka and kha set below: a cross between two bars
+U+0F8E | ◌ྎ | inside | 0 | small | no | 1 | the head letter for pa and pha set below: two arches
+U+0F8F | ◌ྏ | inside | 0 | small | no | 1 | the head letter with two bowls set below
+U+0F90 | ◌ྐ | inside | 0 | small | no | 1 | the letter ka set below another letter
+U+0F91 | ◌ྑ | inside | 1 | small | no | 1 | the letter kha set below another letter
+U+0F92 | ◌ྒ | inside | 1 | small | no | 1 | the letter ga set below another letter
+U+0F93 | ◌ྒྷ | inside | 1 | small | no | 1/2 | the letter gha: the letter ga with ha below set below another letter
+U+0F94 | ◌ྔ | inside | 0 | small | no | 1 | the letter nga set below another letter
+U+0F95 | ◌ྕ | inside | 1 | small | no | 1 | the letter ca set below another letter
+U+0F96 | ◌ྖ | inside | 2 | small | no | 1 | the letter cha set below another letter
+U+0F97 | ◌ྗ | inside | 0 | small | no | 1 | the letter ja set below another letter
+U+0F99 | ◌ྙ | inside | 0 | small | no | 1 | the letter nya set below another letter
+U+0F9A | ◌ྚ | inside | 0 | small | no | 1 | the letter tta set below another letter
+U+0F9B | ◌ྛ | inside | 2 | small | no | 1 | the letter ttha set below another letter
+U+0F9C | ◌ྜ | inside | 0 | small | no | 1 | the letter dda set below another letter
+U+0F9D | ◌ྜྷ | inside | 0 | small | no | 2 | the letter ddha: the letter dda with ha below set below another letter
+U+0F9E | ◌ྞ | inside | 1 | small | no | 1 | the letter nna set below another letter
+U+0F9F | ◌ྟ | inside | 0 | small | no | 1 | the letter ta set below another letter
+U+0FA0 | ◌ྠ | inside | 2 | small | no | 1 | the letter tha set below another letter
+U+0FA1 | ◌ྡ | inside | 0 | small | no | 1 | the letter da set below another letter
+U+0FA2 | ◌ྡྷ | inside | 0 | small | no | 1 | the letter dha: the letter da with ha below set below another letter
+U+0FA3 | ◌ྣ | inside | 1 | small | no | 1 | the letter na set below another letter
+U+0FA4 | ◌ྤ | inside | 0 | small | no | 1 | the letter pa set below another letter
+U+0FA5 | ◌ྥ | inside | 1 | small | no | 1 | the letter pha set below another letter
+U+0FA6 | ◌ྦ | inside | 1 | small | no | 1 | the letter ba set below another letter
+U+0FA7 | ◌ྦྷ | inside | 1 | small | no | 1/2 | the letter bha: the letter ba with ha below set below another letter
+U+0FA8 | ◌ྨ | inside | 1 | small | no | 1 | the letter ma set below another letter
+U+0FA9 | ◌ྩ | inside | 1 | small | no | 1 | the letter tsa set below another letter
+U+0FAA | ◌ྪ | inside | 2 | small | no | 1 | the letter tsha set below another letter
+U+0FAB | ◌ྫ | inside | 0 | small | no | 1 | the letter dza set below another letter
+U+0FAC | ◌ྫྷ | inside | 0 | small | no | 1/2 | the letter dzha: the letter dza with ha below set below another letter
+U+0FAD | ◌ྭ | inside | 1 | small | no | 1 | the small wa below: a triangle on a short stem
+U+0FAE | ◌ྮ | inside | 1 | small | no | 1 | the letter zha set below another letter
+U+0FAF | ◌ྯ | inside | 0 | small | no | 1 | the letter za set below another letter
+U+0FB0 | ◌ྰ | inside | 0 | small | no | 1 | the letter the small a set below another letter
+U+0FB1 | ◌ྱ | inside | 0 | small | no | 1 | the small ya below: two bowls, one in the other
+U+0FB2 | ◌ྲ | inside | 0 | small | no | 1 | the small ra below: a stroke that falls to a short upright at the right
+U+0FB3 | ◌ླ | inside | 0 | small | no | 1 | the letter la set below another letter
+U+0FB4 | ◌ྴ | inside | 1 | small | no | 1 | the letter sha set below another letter
+U+0FB5 | ◌ྵ | inside | 1 | small | no | 1 | the letter ssa set below another letter
+U+0FB6 | ◌ྶ | inside | 0 | small | no | 1 | the letter sa set below another letter
+U+0FB7 | ◌ྷ | inside | 0 | small | no | 1 | the letter ha set below another letter
+U+0FB8 | ◌ྸ | inside | 0 | small | no | 1 | the letter the letter a set below another letter
+U+0FB9 | ◌ྐྵ | inside | 1 | small | no | 2 | the letter kssa: the letter ka with ssa below set below another letter
+U+0FBA | ◌ྺ | inside | 1 | small | no | 1 | the letter wa set below another letter, in full
+U+0FBB | ◌ྻ | inside | 0 | small | no | 1 | the letter ya set below another letter, in full
+U+0FBC | ◌ྼ | inside | 0 | small | no | 1 | the letter ra set below another letter, in full
+U+0FBE | ྾ | letter | none | normal | no | 1 | the ku ru kha: a large cross
+U+0FBF | ྿ | letter | none | normal | no | 5 | the ku ru kha with a dot in each corner
+U+0FC0 | ࿀ | letter | middle/top middle | normal | no | 1 | the sign of a heavy beat: a wide ring
+U+0FC1 | ࿁ | letter | middle/top middle | normal | no | 1 | the sign of a light beat: a small wide ring
+U+0FC2 | ࿂ | letter | middle/top middle | normal/tall | no | 1 | the sign of a small drum: a ring with an arm that ends in a dot at each side
+U+0FC3 | ࿃ | letter | middle/top middle, middle/top middle, bottom middle? | normal/tall | yes/no | 1 | the sign of a small cymbal: a ring in a ring, with a stroke from the middle to the foot
+U+0FC4 | ࿄ | letter | over middle?, top/over left/middle?, top/over middle/right?, top/over middle/right?, top/over left/middle?, top/over middle?, top/over middle?, top/over middle?, top/over middle?, top/over middle?, top/over middle?, top/over middle?, top/over middle?, top left/middle, top middle/right, top middle?, top middle?, middle/top middle?, middle/top middle?, bottom/middle middle?, bottom/middle middle?, bottom/middle middle?, bottom middle?, bottom middle?, under middle?, under middle?, under middle?, under middle? | normal/tall | yes | 1/6 | a bell with a small crown
+U+0FC5 | ࿅ | letter | top middle?, top left?, top middle/right, middle/top middle?, middle/top middle, middle middle?, bottom/middle middle, bottom/middle middle?, bottom left?, bottom middle/right, bottom middle | normal/tall | yes/no | 1/2/4 | the vajra: a ring with three dots, and a crown above and below
+U+0FC6 | ◌࿆ | below | 11 | small | yes | 1/10 | a lotus seat below: a row of petals
+U+0FC7 | ࿇ | letter | top middle, top left/middle?, top middle/right, middle/top middle?, middle/top left?, middle/top right?, middle/top middle, middle middle?, middle left/middle?, middle middle/right?, middle left/middle?, middle middle/right?, middle left, middle right, bottom/middle left?, bottom/middle right?, bottom/middle middle?, bottom/middle middle?, bottom middle/right, bottom left/middle?, bottom middle? | normal/tall | yes/no | 1/2/4 | the double vajra: a ring with three dots, and a crown on all four sides
+U+0FC8 | ࿈ | letter | top/over middle?, top middle?, top middle?, top left/middle, top middle/right?, middle/top middle?, middle/top middle, middle/top left/middle?, middle/top middle/right?, middle/top middle?, middle left/middle?, middle middle/right?, bottom/middle middle?, bottom/middle middle?, bottom/middle middle?, bottom middle?, bottom/under left/middle?, bottom/under middle/right? | normal/tall | yes | 1/3 | the ritual dagger: a blade pointing down under a crown
+U+0FC9 | ࿉ | letter | top middle?, middle/top middle?, bottom/middle middle? | normal/tall | yes/no | 2/3/4 | a jewel: a tall rounded shape with a dot at its top
+U+0FCA | ࿊ | letter | middle/top middle/right, bottom/middle left/middle | normal | yes/no | 3 | a jewel of two swirls: a ring parted by a wave, with a dot in each half
+U+0FCB | ࿋ | letter | middle/top middle, bottom/middle middle/right, bottom/middle left/middle | normal | yes/no | 4 | a jewel of three swirls: a ring parted in three, with three dots
+U+0FCC | ࿌ | letter | top middle, middle right, bottom/middle left, bottom middle | normal | yes/no | 5 | a jewel of four swirls: a ring parted in four, with four dots
+U+0FCE | ࿎ | letter | bottom/middle middle/right | normal | no | 2 | a cross and a ring
+U+0FCF | ࿏ | letter | none | normal | no | 3 | three crosses, one over two
+U+0FD0 | ࿐ | letter | none | normal/tall | yes/no | 2/3 | a mark that opens an order: the list mark with a long wave to the right
+U+0FD1 | ࿑ | letter | none | normal | yes | 3 | a mark that opens a letter: the list mark on a tail that swings down to the right
+U+0FD2 | ࿒ | letter | none | normal | no | 2 | the double tsheg: two dots, one over the other
+U+0FD3 | ࿓ | letter | none | normal/tall | no | 1 | the head mark in its simple form: a long curl
+U+0FD4 | ࿔ | letter | none | normal | no | 1 | the second part of the simple head mark: a short curl
+U+0FD5 | ࿕ | letter | none | normal | no | 1 | the g.yung drung, a sign of good fortune: a cross with bent arms, turning to the right
+U+0FD6 | ࿖ | letter | none | normal | no | 1 | the g.yung drung, a sign of good fortune: a cross with bent arms, turning to the left
+U+0FD7 | ࿗ | letter | none | normal | no | 5 | the g.yung drung turning to the right, with four dots
+U+0FD8 | ࿘ | letter | none | normal | no | 5 | the g.yung drung turning to the left, with four dots
+U+0FD9 | ࿙ | letter | none | normal | no | 3 | the sign that opens a note: three small triangles that point left, going down
+U+0FDA | ࿚ | letter | none | normal | no | 3 | the sign that closes a note: three small triangles that point right, going up
+U+25CC | ◌ | letter | none | normal | no | 6/8 | the dotted circle that holds a sign with no letter
