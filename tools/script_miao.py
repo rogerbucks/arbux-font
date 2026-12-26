@@ -133,7 +133,7 @@ FORMS, NOTES = table("""
 16F7E / G M .27 .48 C .12 .42 .05 .32 .05 .17 O .23 .17 .18 .125 / a small sign after the letter: like the digit 6
 16F7F / G M .05 .045 L .05 .5 L .25 .5 h .42 .36 v .25 .22 L .05 .22 / a small sign after the letter: like the letter P
 16F80 / G M .05 .4 L .05 .215 v .21 .045 h .37 .215 L .37 .4 D .08 .57+.5 .85 D .34 .57+.5 .85 / a small sign after the letter: like the small letter u with two dots above
-16F81 / G M .42 .13 C .36 .07 .3 .045 .23 .045 h .05 .22 v .23 .4 C .42 .4 .44 .26 .28 .21 e 0+3 / a small sign after the letter: like the small letter e whose bar is short
+16F81 / G M .42 .13 C .36 .07 .3 .045 .23 .045 h .05 .22 v .23 .4 C .42 .4 .44 .26 .28 .21 e 0+1 / a small sign after the letter: like the small letter e whose bar is short
 16F82 / G M .05 .4 L .05 .045 L .36 .045 / a small sign after the letter: like the letter L
 16F83 / G M .05 .4 L .23 .045 L .41 .4 / a small sign after the letter: like the letter V
 16F84 / G M .05 .045 L .23 .4 L .41 .045 / a small sign after the letter: like the letter V upside down
