@@ -11,6 +11,11 @@
   Women have a bust and a hair line, mummies are slimmer, and soldiers and prisoners kneel with the back foot on its toes.
   Eight signs in a wrong pose were drawn again (U+13023, U+130E7, U+135BB, U+135C4 to U+135C7, U+13F42).
   Most of the signs still missed are people, gods and mammals that differ from each other in one detail and have to be redrawn sign by sign.
+  A second round the same day reshaped about 1,900 signs: gods, people, dogs, cats, donkeys, horses, cattle, snakes, vultures, baboons, boats, walls and the insert and damage marks.
+  Every shared piece now has one size and place, and every kind of figure one width, set for all signs that use it together and never for one sign alone.
+  On the measure GitHub uses, own sign nearest went from 72.0% to 74.1% (3,360 of 4,537). ExtraBold got worse: 351 signs now close a hole, 44 of them more than a third of their holes.
+  How far this can go: measured the same way, UniHieroglyphica finds its own sign in New Gardiner for 56% of signs, and Egyptian Text for 80% of the 1,127 commonest, where Arbux has 82% of 1,071.
+  So 90% asks for more agreement than two published fonts have with each other. The mark stays at 90% (Roger, 2026-12-26).
   A trial that stretched each sign by itself until it scored best reached 92%. It was not used: it tunes the drawing to the published shape and to the check, so the pass would prove nothing.
 - Cuneiform, Ugaritic and Old Persian were corrected on 2026-12-26. The heads of the wedges were too small: a long wedge is pressed in deeper and has a larger head, about a tenth of its length to each side.
   The frames were too wide and the signs inside them too small or in the wrong place. The width of each frame and the place and size of what stands inside were measured on the published font; the wedges themselves are ours.
@@ -28,7 +33,7 @@ Egyptian signs in real text (2026-12-26). The layout codes U+13430 to U+13455 an
 | Stacks | Signs above one another, rows of signs inside a stack, and a stack inside a row of a stack, all made to fit the height of one sign | A third level of brackets is laid out in a row. Four tall signs above one another are more than a stack can hold: they stick out |
 | Signs set into others | One sign in a corner, at the top, at the foot or in the middle of another, as large as the free space there allows, or laid over it | A whole group set into a sign stands beside it instead. Where a sign has no free space the small one touches it |
 | Name rings and walls | The two lines, or the wall, run over everything between the start and end codes, and the signs inside get smaller | A stack around a ring |
-| Mirrored and turned | Every sign, and the 138 turned signs of Unicode | In a stack, only the 1,072 oldest signs (U+13000 to U+1342F) are mirrored: a font holds 65,535 pictures at most, and this one has 64,947 |
+| Mirrored and turned | Every sign, and the 138 turned signs of Unicode | In a stack, only the 1,072 oldest signs (U+13000 to U+1342F) are mirrored: a font holds 65,535 pictures at most, and this one has 64,990 |
 | Lost and damaged | Lost signs, blanks, and hatching over any quarter of a sign | Hatching over a sign that is itself set into another covers the larger one |
 
 - Signs in small groups have thinner lines than the signs beside them, because they are smaller copies.
@@ -49,4 +54,4 @@ Egyptian signs in real text (2026-12-26). The layout codes U+13430 to U+13455 an
 | Cuneiform, 2026-12-26 | 1,246 | matching: own sign nearest for 1,116 of 1,234 | Twelve new numbers (U+1246F, U+12475 to U+1247F) are drawn from the name alone. Signs inside signs are small, so they need large text: 39 signs close a hole in ExtraBold. A few small signs cross the edge of their frame |
 | Early Cuneiform, 2026-12-26 | 311 | matching: not tested, because no published font has these numbers | Drawn from their names and from pictures in a public sign list (CDLI). U+12587 to U+1258B, U+1258E to U+12599 are drawn from the name alone: compare them with the Unicode chart. 27 signs close a hole in ExtraBold |
 | Anatolian Hiero, 2026-12-26 | 583 | matching: own sign nearest for 572 of 583 | Some plain shapes are still fairly close to the published arrangement. U+14473 is simpler than its description |
-| Egyptian Hiero, 2026-12-26 | 5,105, with 38 layout signs | matching: own sign nearest for 3,563 of 5,105, **not passed** | Stacks, name rings and damage marks work, with the limits above. About 150 signs have no published description and were read from a picture alone. 265 signs close a hole in ExtraBold. U+13748, U+1314B, U+13869, U+1392A, U+13D49 and U+13DA9 are simplified |
+| Egyptian Hiero, 2026-12-26 | 5,105, with 38 layout signs | matching: own sign nearest for 3,665 of 5,105, **not passed** | Stacks, name rings and damage marks work, with the limits above. About 150 signs have no published description and were read from a picture alone. 351 signs close a hole in ExtraBold. U+13748, U+1314B, U+13869, U+1392A, U+13D49 and U+13DA9 are simplified |
