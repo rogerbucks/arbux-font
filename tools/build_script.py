@@ -5,7 +5,7 @@
 A preview stays out of fonts/, web/arbux.css and the releases until native readers approve it (docs/overseas-scripts.md).
 A script module (tools/script_<name>.py) gives LETTERS, MARKS, COMPOSED, anchors() and height().
 """
-import importlib, multiprocessing, os, sys
+import ast, glob, importlib, multiprocessing, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
@@ -30,6 +30,16 @@ TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "han
         "toto": "toto", "bassavah": "bass", "nagmundari": "nagm", "elbasan": "elba", "warangciti": "wara", "sunuwar": "sunu", "paucinhau": "pauc", "medefaidrin": "medf", "taile": "tale", "kayahli": "kali", "rejang": "rjng", "buginese": "bugi", "tagalog": "tglg", "hanunoo": "hano", "buhid": "buhd", "tagbanwa": "tagb", "vai": "vaii", "thaana": "thaa", "nko": "nko ", "adlam": "adlm", "rohingya": "rohg", "newtailue": "talu", "taiviet": "tavt", "sundanese": "sund", "limbu": "limb", "meeteimayek": "mtei", "lepcha": "lepc", "cham": "cham", "mandaic": "mand", "batak": "batk", "yezidi": "yezi", "tangsa": "tnsa", "pahawh": "hmng", "nyiakeng": "hmnp", "sylotinagri": "sylo", "saurashtra": "saur", "gunjala": "gong", "masaram": "gonm", "chakma": "cakm", "todhri": "todr"}
 RTL = {"hebrew", "arabic", "thaana", "nko", "adlam", "rohingya", "mandaic", "yezidi"}
 NAMES = {"olchiki": "Ol Chiki", "sorasompeng": "Sora Sompeng", "bassavah": "Bassa Vah", "nagmundari": "Nag Mundari", "warangciti": "Warang Citi", "paucinhau": "Pau Cin Hau", "taile": "Tai Le", "kayahli": "Kayah Li", "nko": "NKo", "rohingya": "Hanifi Rohingya", "newtailue": "New Tai Lue", "taiviet": "Tai Viet", "meeteimayek": "Meetei Mayek", "pahawh": "Pahawh Hmong", "nyiakeng": "Nyiakeng Hmong", "sylotinagri": "Syloti Nagri", "gunjala": "Gunjala Gondi", "masaram": "Masaram Gondi"}      # where the script's name is more than one word
+# A newer script says this in its own module, so that several can be drawn at once without touching this file:
+# SCRIPT = dict(tag="vith", lang="sq-Vith", name="Vithkuqi", rtl=False)      (name and rtl only where needed; lang puts it on the small scripts' reader page)
+LANGS = {}
+for _f in sorted(glob.glob(f"{os.path.dirname(os.path.abspath(__file__))}/script_*.py")):
+    if _m := re.search(r"^SCRIPT = dict\((.*)\)", open(_f, encoding="utf8").read(), re.M):
+        _k = os.path.basename(_f)[7:-3]; _d = ast.literal_eval("{" + re.sub(r"(\w+)=", r'"\1": ', _m[1]) + "}")
+        TAGS[_k] = _d["tag"]
+        if "name" in _d: NAMES[_k] = _d["name"]
+        if _d.get("rtl"): RTL.add(_k)
+        if "lang" in _d: LANGS[_k] = _d["lang"]
 SPACE = 0.92               # word space in n-widths, as in Arbux Sans
 
 

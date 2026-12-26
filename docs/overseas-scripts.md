@@ -49,6 +49,10 @@ Small alphabets are drawn with `tools/alphabet.py`: each letter is one line of t
 its description file and the settings for the checks (`QA`). `python3 tools/make_description.py <name>` writes `docs/scripts/<name>.txt`.
 `python3 tools/make_reader_page.py small` puts the reader tests of all of them on one page.
 
+A new script names itself: a line `SCRIPT = dict(tag="todr", lang="sq-Todr", name="Two Words", rtl=True)` in its module gives the OpenType tag, and
+the language for the shared reader page; `name` and `rtl` only where needed. Results of scripts drawn from 2026-12-26 on are in `docs/overseas/`, one
+file for each group of scripts, so that groups can be drawn at the same time without editing the same table.
+
 No text recogniser knows most of these scripts. Check 2 then matches every letter, small and softened, against all letters of the trusted
 fonts, and passes when no more letters look like the wrong one than the trusted fonts show among themselves (1 in 20 with one trusted font).
 Font Bakery also reports `descent` for scripts that have nothing below the line, such as Deseret and Wancho; that goes away inside the main fonts.

@@ -1,0 +1,53 @@
+NABATAEAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Nabataean letters are tall and narrow, with square and round hooks, written from right to left. Many have a second form for the end of a word, which some books use and some do not. The last nine signs are numbers. The Arabic script grew out of this one.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10880 | 𐢀 | letter | none | normal | yes | 1 | a curling S-like stroke crossed by a second one that starts at the upper right and hooks at the left
+U+10881 | 𐢁 | letter | bottom/middle middle | tall | no | 1 | a tall leaning ring with a short stroke that rises from its top to the right
+U+10882 | 𐢂 | letter | none | normal | no | 1 | a square gate open at the left, with a hollow top and a wavy foot
+U+10883 | 𐢃 | letter | none | normal | no | 1 | a stem that bends into a long foot to the left
+U+10884 | 𐢄 | letter | none | normal | no | 1 | a falling stroke with a bar that reaches it from the left
+U+10885 | 𐢅 | letter | none | normal | no | 1 | like the digit 7 with a hollow top
+U+10886 | 𐢆 | letter | middle middle | normal | no | 1 | a tall ring with a flat top; the bar goes on to the left and the right side rises above it
+U+10887 | 𐢇 | letter | none | normal | no | 1 | two legs under a bar; the right leg rises above the bar
+U+10888 | 𐢈 | letter | none | normal | no | 1 | a stem whose top bends to the left into a small hook
+U+10889 | 𐢉 | letter | none | normal | yes/no | 1 | a plain stem
+U+1088A | 𐢊 | letter | none | normal | no | 1 | like Latin H with a roof for a bar; the left foot turns to the left
+U+1088B | 𐢋 | letter | none | normal | no | 1 | a stem that runs into a wide bowl, whose right side turns back inside
+U+1088C | 𐢌 | letter | none | normal | no | 1 | a hook open at the right on a bent stem, with a short stroke that rises from the hook
+U+1088D | 𐢍 | letter | none | normal | no | 1 | a hook open at the right on a bent stem
+U+1088E | 𐢎 | letter | none | normal | yes | 1 | like the digit 7 with a hollow top and a stem that goes below the line
+U+1088F | 𐢏 | letter | none | normal | no | 1 | a square gate open at the left, with a hollow top
+U+10890 | 𐢐 | letter | none | normal | no | 1 | a stem with a hook at its right foot that turns back below
+U+10891 | 𐢑 | letter | none | normal | yes/no | 1 | a stem whose foot turns to the left
+U+10892 | 𐢒 | letter | middle middle | normal | no | 1 | a tall narrow bowl closed by a hollow bar whose left end stands out
+U+10893 | 𐢓 | letter | none | normal | no | 1 | a tall bow open at the left, whose top starts from a small bent stroke and whose foot turns up
+U+10894 | 𐢔 | letter | none | normal | yes | 1 | like the digit 7 with a short bar and a stem that goes below the line
+U+10895 | 𐢕 | letter | none | normal | no | 1 | a stem with a square foot to the left
+U+10896 | 𐢖 | letter | top left, middle middle/right | normal | no | 1 | a small ring at the top of a stem, beside a large leaf-shaped bowl
+U+10897 | 𐢗 | letter | none | normal | no | 1 | like Latin Y: a long curved stroke from the upper right to the lower left, with a short left arm
+U+10898 | 𐢘 | letter | top middle | normal | no | 1 | like the digit 9 whose foot turns to the left
+U+10899 | 𐢙 | letter | none | normal | no | 1 | a stem whose foot turns to the left, with an open bow at its upper right
+U+1089A | 𐢚 | letter | top middle/right | normal | yes | 1 | like Latin P whose foot turns to the left below the line
+U+1089B | 𐢛 | letter | none | normal | no | 1 | like the digit 7 with a stem that stands upright
+U+1089C | 𐢜 | letter | none | normal | yes | 1 | a stem that goes below the line, with two bars that rise to the right, like the rune fehu
+U+1089D | 𐢝 | letter | none | normal | yes | 1 | a stem that goes below the line and turns to the left, with two bars that rise to the right
+U+1089E | 𐢞 | letter | none | normal | no | 1 | like Latin n whose left foot turns to the left
+U+108A7 | 𐢧 | letter | none | normal | no | 1 | a plain stem, the number one
+U+108A8 | 𐢨 | letter | none | normal | no | 1 | two stems joined at the foot, like Latin U, the number two
+U+108A9 | 𐢩 | letter | none | normal | no | 1 | three stems joined at the foot, the number three
+U+108AA | 𐢪 | letter | none | normal | no | 1 | four stems joined at the foot, the number four
+U+108AB | 𐢫 | letter | none | normal | no | 1 | like Latin X, a second sign for the number four
+U+108AC | 𐢬 | letter | none | normal | no | 1 | like Latin S with a sharp corner at the left, the number five
+U+108AD | 𐢭 | letter | none | normal | no | 1 | a wide arch that leans to the left, the number ten
+U+108AE | 𐢮 | letter | none | normal | no | 1 | like the digit 3, the number twenty
+U+108AF | 𐢯 | letter | top middle | normal | no | 1 | like the digit 9 with a straight stem, the number one hundred

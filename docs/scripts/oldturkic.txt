@@ -1,0 +1,86 @@
+OLDTURKIC: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Old Turkic runs from right to left. The letters are straight strokes, angles and bows cut into stone, as tall as capitals. Many letters have two shapes, one from the Orkhon valley and one from the Yenisei.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10C00 | 𐰀 | letter | none | normal | no | 1 | a stem with an arm that falls to the right from its top and one that rises to the left from its foot
+U+10C01 | 𐰁 | letter | none | normal | no | 1 | a stem with an arm that falls to the left from its top and one that rises to the right from its foot
+U+10C02 | 𐰂 | letter | none | normal | no | 1 | like Latin X with a short upright at its middle
+U+10C03 | 𐰃 | letter | none | normal | no | 1 | a stem with a short arm that falls from its top to the right
+U+10C04 | 𐰄 | letter | none | normal | no | 1 | a stem with a short arm that falls from its middle to the right
+U+10C05 | 𐰅 | letter | middle middle | normal | no | 1 | two bows that cross near the top and the foot
+U+10C06 | 𐰆 | letter | none | normal | no | 1 | a stroke with a sharp point to the right at its middle, like an angle with curved arms
+U+10C07 | 𐰇 | letter | none | normal | no | 1 | a long stem and a short stem joined by a slanting stroke, like Latin N whose right stem stops halfway
+U+10C08 | 𐰈 | letter | none | normal | no | 1 | a stem with an arm from its upper half that turns up in a bent stroke
+U+10C09 | 𐰉 | letter | none | normal | no | 1 | a short stem that opens into a big round hook to the left
+U+10C0A | 𐰊 | letter | none | normal | no | 1 | three sides of a diamond, open at the lower left
+U+10C0B | 𐰋 | letter | middle/top middle | normal | no | 1 | a diamond on two crossed legs, like a fish standing on its tail
+U+10C0C | 𐰌 | letter | middle/top middle | normal | no | 1 | a wide roof over a cross like Latin X, with a diamond between them
+U+10C0D | 𐰍 | letter | none | normal | no | 3 | two bows back to back over a short stem
+U+10C0E | 𐰎 | letter | none | normal | no | 3 | two short uprights at the top and one between them at the foot
+U+10C0F | 𐰏 | letter | none | normal | no | 1 | a bow with two arms that slope down to the right, like a slanted letter E
+U+10C10 | 𐰐 | letter | none | normal | no | 1 | a short stem on two legs, with a hook to the right at its top
+U+10C11 | 𐰑 | letter | none | normal | no | 2 | two zigzags of four strokes side by side
+U+10C12 | 𐰒 | letter | none | normal | no | 2 | two zigzags of three strokes side by side
+U+10C13 | 𐰓 | letter | none | normal | no | 1 | like Latin X
+U+10C14 | 𐰔 | letter | none | normal | no | 1 | a cross whose right arm turns up and left arm turns down
+U+10C15 | 𐰕 | letter | none | normal | no | 1 | a cross whose left arm turns up and right arm turns down
+U+10C16 | 𐰖 | letter | middle middle | normal | no | 1 | like Latin D with a pointed bowl
+U+10C17 | 𐰗 | letter | middle middle | normal | no | 1 | a ring
+U+10C18 | 𐰘 | letter | none | normal | no | 1 | like a question mark without its dot
+U+10C19 | 𐰙 | letter | middle/top middle | normal | no | 1 | like Latin P with a pointed bowl
+U+10C1A | 𐰚 | letter | none | normal | no | 1 | a stem with two arms at its left that slope down to it
+U+10C1B | 𐰛 | letter | none | normal | no | 1 | a short stem with an arm to the left and one to the right that bends back in at the top
+U+10C1C | 𐰜 | letter | none | normal | no | 1 | a gate with a second bar over it whose right end turns down
+U+10C1D | 𐰝 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | like Latin B with two pointed bowls
+U+10C1E | 𐰞 | letter | none | normal | no | 1 | a stem with a short arm that rises from its foot to the left
+U+10C1F | 𐰟 | letter | none | normal | no | 1 | like Latin V
+U+10C20 | 𐰠 | letter | none | normal | no | 1 | like Latin Y
+U+10C21 | 𐰡 | letter | none | normal | no | 1 | like Latin M
+U+10C22 | 𐰢 | letter | middle middle/right | normal | no | 1 | a big angle that points right, crossed by the ends of a cross like Latin X, with a diamond between them
+U+10C23 | 𐰣 | letter | none | normal | no | 1 | a bow, like Latin C turned round
+U+10C24 | 𐰤 | letter | none | normal | no | 1 | a tall stem with a short stem hung at each side: the left one at the foot, the right one at the top
+U+10C25 | 𐰥 | letter | none | normal | no | 1 | two letters N in one, the left one low and the right one high
+U+10C26 | 𐰦 | letter | none | normal | no | 4 | a ring open at the top with three dots inside
+U+10C27 | 𐰧 | letter | middle middle | normal | no | 2 | a ring with a dot in its middle
+U+10C28 | 𐰨 | letter | none | normal | no | 1 | a stroke with two sharp points to the right
+U+10C29 | 𐰩 | letter | none | normal | no | 1 | a zigzag of three strokes
+U+10C2A | 𐰪 | letter | none | normal | no | 1 | two bows, one over the other, whose inner ends cross, like the digit 3
+U+10C2B | 𐰫 | letter | none | normal | no | 1 | two bows, one over the other, whose inner ends cross, like the digit 3 turned round
+U+10C2C | 𐰬 | letter | middle middle | normal | no | 2 | a diamond with a dot in its middle
+U+10C2D | 𐰭 | letter | none | normal | no | 1 | a stem with a short arm that rises from its middle to the left
+U+10C2E | 𐰮 | letter | none | normal | no | 1 | a stem with a short arm that rises from its middle to the right
+U+10C2F | 𐰯 | letter | none | normal | no | 1 | a stem with a short arm that falls from its top to the left, like the digit 1
+U+10C30 | 𐰰 | letter | none | normal | no | 1 | a gate whose bar rises to the right, with a second bar over it whose end turns down
+U+10C31 | 𐰱 | letter | none | normal | no | 1 | a stem with two arms that rise from its middle
+U+10C32 | 𐰲 | letter | none | normal | no | 1 | like Latin Y turned over
+U+10C33 | 𐰳 | letter | none | normal | no | 1 | like the Greek small lambda, with a short left leg
+U+10C34 | 𐰴 | letter | none | normal | no | 1 | a stem with an arm to the left that bends down in a curved leg
+U+10C35 | 𐰵 | letter | none | normal | no | 1 | like Latin N whose right stem is a little short
+U+10C36 | 𐰶 | letter | middle middle/right | normal | no | 1 | a stem with a triangle that points left
+U+10C37 | 𐰷 | letter | middle left/middle | normal | no | 1 | a stem with a triangle that points right
+U+10C38 | 𐰸 | letter | none | normal | no | 1 | an arrow with curved arms that points down
+U+10C39 | 𐰹 | letter | none | normal | no | 1 | an arrow with curved arms that points up
+U+10C3A | 𐰺 | letter | none | normal | no | 1 | a stem with a bar to the left that bends up in a curved arm
+U+10C3B | 𐰻 | letter | none | normal | no | 1 | a short stem and a long stem joined by a stroke that rises to the right
+U+10C3C | 𐰼 | letter | none | normal | no | 1 | a stem with two arms that rise and bend down again at their ends
+U+10C3D | 𐰽 | letter | none | normal | no | 1 | a wavy stroke like Latin S turned round, with a branch that rises to the right
+U+10C3E | 𐰾 | letter | none | normal | no | 1 | a plain stem
+U+10C3F | 𐰿 | letter | middle middle | normal | no | 1 | a square
+U+10C40 | 𐱀 | letter | none | normal | no | 1 | a wide roof at the top
+U+10C41 | 𐱁 | letter | none | normal | no | 1 | like Latin Y with a bar across its stem
+U+10C42 | 𐱂 | letter | none | normal | no | 1 | like Latin Y whose right arm is crossed by a short bar
+U+10C43 | 𐱃 | letter | bottom/middle middle | normal | no | 1 | an arrow that points up, standing on a diamond
+U+10C44 | 𐱄 | letter | none | normal | no | 2 | two wide roofs, one over the other
+U+10C45 | 𐱅 | letter | none | normal | no | 1 | a stem with an arm to the right that bends down in a curved leg, like Latin h
+U+10C46 | 𐱆 | letter | none | normal | no | 1 | like Latin N turned round, whose left stem stops short of the foot
+U+10C47 | 𐱇 | letter | none | normal | no | 1 | a ring open at the foot, with two short horns joined by a bar on its top
+U+10C48 | 𐱈 | letter | middle right, middle left | normal | no | 1 | two stems with a cross like Latin X between them

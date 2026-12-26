@@ -1,0 +1,53 @@
+OLDSOGDIAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Old Sogdian is written from right to left. The letters stand apart. Some letters have a second form with a long bar or tail for the end of a word.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10F00 | 𐼀 | letter | none | normal | no | 1 | like Latin X without its lower left arm, on a bar
+U+10F01 | 𐼁 | letter | none | normal | no | 1 | like Latin X without its lower left arm, on a long bar
+U+10F02 | 𐼂 | letter | none | normal | no | 1 | a small cup whose right side runs down to a bar on the line
+U+10F03 | 𐼃 | letter | none | normal | no | 1 | a small cup whose right side runs down to a long bar on the line
+U+10F04 | 𐼄 | letter | none | normal | no | 1 | like Latin N whose right stem bends
+U+10F05 | 𐼅 | letter | none | normal | no | 1 | a small arch on a slanting bar that ends at a stem on the right
+U+10F06 | 𐼆 | letter | none | normal | no | 1 | a low hoop at the left on a long bar that turns up at the right
+U+10F07 | 𐼇 | letter | none | normal | no | 1 | a bow that opens to the left
+U+10F08 | 𐼈 | letter | none | normal | no | 1 | like Latin J
+U+10F09 | 𐼉 | letter | none | normal | no | 1 | like Latin N with a second bent leg at its upper left
+U+10F0A | 𐼊 | letter | none | normal | yes | 1 | a small zigzag like the digit 5
+U+10F0B | 𐼋 | letter | none | normal | yes | 1 | like Latin y
+U+10F0C | 𐼌 | letter | none | tall | no | 1 | a tall slanting stroke that turns back to a bar on the line
+U+10F0D | 𐼍 | letter | none | normal | no | 1 | like Latin X whose right side turns down in a hook
+U+10F0E | 𐼎 | letter | none | normal | yes | 1 | a stem whose foot turns to the left below the line
+U+10F0F | 𐼏 | letter | none | normal | no | 1 | a stem that turns to a long bar at the left
+U+10F10 | 𐼐 | letter | none | normal | yes | 1 | a plain stem that goes below the line
+U+10F11 | 𐼑 | letter | none | normal | no | 1 | a stem and a slanting stroke that turns round into a bow at the right
+U+10F12 | 𐼒 | letter | none | normal | no | 1 | like Latin Z turned round, with a long bar at the top
+U+10F13 | 𐼓 | letter | none | normal | yes | 1 | a small zigzag joined at the top to a bow that curls up at the right
+U+10F14 | 𐼔 | letter | middle/top middle/right | normal | yes | 1 | like the digit 9 with a long tail
+U+10F15 | 𐼕 | letter | none | normal | no | 1 | like Latin Z turned round
+U+10F16 | 𐼖 | letter | none | normal | no | 1 | like Latin Z turned round, on a long bar
+U+10F17 | 𐼗 | letter | none | normal | yes | 1 | a long stem with a bar to the right at its top
+U+10F18 | 𐼘 | letter | none | normal | no | 1 | like Latin y with a flat foot
+U+10F19 | 𐼙 | letter | none | normal | no | 1 | a bent stem and a long zigzag that rises to the right
+U+10F1A | 𐼚 | letter | none | normal | no | 1 | like Latin D with an open foot and a bent stem
+U+10F1B | 𐼛 | letter | none | normal | no | 1 | like Latin D with an open foot, whose stem turns to a long bar at the left
+U+10F1C | 𐼜 | letter | none | normal | yes | 1 | like Latin P with a wide bowl that is open below
+U+10F1D | 𐼝 | letter | none | normal | no | 1 | the number one: a short stem with a hook to the left
+U+10F1E | 𐼞 | letter | none | normal | no | 1 | the number two: two short stems with hooks to the left
+U+10F1F | 𐼟 | letter | none | normal | no | 1 | the number three: three short stems with hooks to the left
+U+10F20 | 𐼠 | letter | none | normal | no | 1 | the number four: four short stems with hooks to the left
+U+10F21 | 𐼡 | letter | none | normal | no | 1 | the number five: five short stems with hooks to the left
+U+10F22 | 𐼢 | letter | none | normal | no | 1 | the number ten: a bow that turns back to a bar on the line
+U+10F23 | 𐼣 | letter | none | tall | no | 1 | the number twenty: two bows, one over the other, like the digit 3
+U+10F24 | 𐼤 | letter | none | tall | no | 1 | the number thirty: three bows, one over the other
+U+10F25 | 𐼥 | letter | none | tall | yes | 1 | the number one hundred: a long wave with a small letter like Latin N on it
+U+10F26 | 𐼦 | letter | none | normal | yes | 1 | the fraction one half: a long slanting stroke that turns round into a bow
+U+10F27 | 𐼧 | letter | none | normal | no | 1 | two letters in one: a bar with a stem below it, joined to a bow that curls up at the right

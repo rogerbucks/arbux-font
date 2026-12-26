@@ -1,0 +1,39 @@
+HATRAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Hatran letters are straight strokes with round corners, about as tall as capitals, written from right to left. Some go below the line and a few rise higher. The letters daleth and resh share one shape. The last five signs are numbers.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+108E0 | 𐣠 | letter | none | normal | no | 1 | a long foot bar with two stems that stand on it, one in the middle and one at its right end
+U+108E1 | 𐣡 | letter | none | normal | no | 1 | a bow like a closing bracket with a long foot to the left
+U+108E2 | 𐣢 | letter | none | normal | no | 1 | a sharp angle that points right, lying on a foot bar
+U+108E3 | 𐣣 | letter | none | normal | no | 1 | like the digit 7 with an upright stem
+U+108E4 | 𐣤 | letter | none | normal | no | 1 | like Latin N whose left leg is short and leans
+U+108E5 | 𐣥 | letter | none | normal | no | 1 | a bow like a closing bracket
+U+108E6 | 𐣦 | letter | none | normal | no | 1 | a plain stem
+U+108E7 | 𐣧 | letter | none | normal | no | 1 | like Latin N
+U+108E8 | 𐣨 | letter | none | tall | no | 1 | like the digit 6 whose bowl stays open at the top
+U+108E9 | 𐣩 | letter | none | normal | no | 1 | a small stroke that bends twice, like Latin S
+U+108EA | 𐣪 | letter | none | normal | yes | 1 | like the digit 7 with a long stem that goes below the line
+U+108EB | 𐣫 | letter | none | tall | no | 1 | a stroke that falls from the upper left, above the other letters, and turns into a stem
+U+108EC | 𐣬 | letter | none | tall | no | 1 | two legs under a bar; the left leg rises above the bar
+U+108ED | 𐣭 | letter | none | normal | yes | 1 | a long stem that goes below the line
+U+108EE | 𐣮 | letter | none | tall | no | 1 | like Latin h with square shoulders and a high left stem
+U+108EF | 𐣯 | letter | none | normal | no | 1 | an angle that points right
+U+108F0 | 𐣰 | letter | middle/top middle | normal | yes | 1 | like the digit 9 with a long straight stem
+U+108F1 | 𐣱 | letter | none | normal | yes | 1 | like Latin N with a long left leg that goes below the line
+U+108F2 | 𐣲 | letter | none | normal | no | 1 | two legs under a bar that goes on to the left
+U+108F4 | 𐣴 | letter | bottom/middle left/middle | normal | no | 1 | a triangle with an upright left side
+U+108F5 | 𐣵 | letter | none | normal | yes | 1 | like Latin h with square shoulders, whose stem goes below the line
+U+108FB | 𐣻 | letter | none | normal | yes | 1 | a long stem that goes below the line, the number one
+U+108FC | 𐣼 | letter | none | normal | no | 1 | a tall angle that points right, the number five
+U+108FD | 𐣽 | letter | none | normal | no | 1 | like the digit 7 with an upright stem and a long bar, the number ten
+U+108FE | 𐣾 | letter | none | normal | no | 1 | like the digit 3 with sharp corners, the number twenty
+U+108FF | 𐣿 | letter | bottom/middle middle | normal | no | 1 | a wide triangle, the number one hundred

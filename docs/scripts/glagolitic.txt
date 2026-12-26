@@ -1,0 +1,145 @@
+GLAGOLITIC: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Glagolitic letters are built from loops, cups and small boxes with rounded corners. Nearly every small letter has the shape of its capital, a little smaller. Small letters above others are signs for shortened words. The rounded and the square style of old books differ; this is the square one, made simple. The two letters U+2C2F and U+2C5F (caudate chrivi: a square cup with a tail below that turns to the right) are left out of this list, because no published outline font has them to measure. They were drawn from the bitmap font Unifont and need a comparison with the Unicode chart.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+2C00 | Ⰰ | letter | none | normal | no | 1 | a gate with a stem that rises from its middle
+U+2C01 | Ⰱ | letter | none | normal | no | 1 | two short stems on a rising bar, held by a tall angle like Latin L
+U+2C02 | Ⰲ | letter | middle left, middle right | normal | no | 1 | two tall boxes joined by a bar along the foot
+U+2C03 | Ⰳ | letter | middle/top left/middle, bottom/middle middle/right | normal | no | 1 | a leaning stem with a bowl at its upper left, joined to a small box at the right
+U+2C04 | Ⰴ | letter | middle left, bottom/middle right | normal | no | 1 | a tall box joined at the top to a small box with a tall stem
+U+2C05 | Ⰵ | letter | none | normal | no | 1 | like Latin C turned round, with a bar in its middle
+U+2C06 | Ⰶ | letter | middle left, middle right | tall | no | 1 | two tall boxes joined by a bar at the top, with two curved horns above
+U+2C07 | Ⰷ | letter | middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a wide box cut in two by a stem, with a bowl at the upper right
+U+2C08 | Ⰸ | letter | middle/top left, bottom/middle left, bottom/middle right | normal | no | 1 | like Latin D with a bar through it that runs to a small box at the right
+U+2C09 | Ⰹ | letter | middle/top left, middle/top middle, middle/top right | normal | no | 1 | three cups side by side under a bar, on a stem with a foot
+U+2C0A | Ⰺ | letter | middle/top left, middle/top middle, middle/top right, bottom/middle middle | normal | no | 1 | three cups side by side under a bar, on a small arch
+U+2C0B | Ⰻ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a cup on an arch, like the digit 8 with a flat top and foot
+U+2C0C | Ⰼ | letter | middle/top right | normal | no | 1 | a narrow gate joined by a bar to a letter like Latin P
+U+2C0D | Ⰽ | letter | none | normal | no | 1 | a leaning stroke that turns right and then down
+U+2C0E | Ⰾ | letter | middle/top middle, bottom/middle left, bottom/middle right | normal | no | 1 | two small boxes with a third one between and above them
+U+2C0F | Ⰿ | letter | none | normal | no | 1 | like a narrow Latin m as tall as a capital
+U+2C10 | Ⱀ | letter | middle/top middle | normal | no | 1 | like Latin P with a square corner at the top
+U+2C11 | Ⱁ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | like Latin B turned round
+U+2C12 | Ⱂ | letter | middle/top middle/right | normal | no | 1 | a stem and a bar with a box hanging at the right
+U+2C13 | Ⱃ | letter | bottom/middle middle | normal | no | 1 | like Latin b with a square foot
+U+2C14 | Ⱄ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a wide arch that sits on a small arch
+U+2C15 | Ⱅ | letter | middle left, middle right | normal | no | 1 | two tall boxes joined by a bar at the top
+U+2C16 | Ⱆ | letter | middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | like Latin B turned round, with a box of two rooms at its right
+U+2C17 | Ⱇ | letter | middle middle/right, middle left/middle | tall | yes | 1 | a tall ring with a long stem through it
+U+2C18 | Ⱈ | letter | bottom/middle middle/right | normal | no | 1 | like the digit 7 joined to a small box at the right
+U+2C19 | Ⱉ | letter | top middle, middle middle, bottom middle | normal | no | 1 | a tall ring with a small ring inside at the top and one at the foot
+U+2C1A | Ⱊ | letter | bottom/middle left/middle | normal | no | 1 | a small box joined to a tall gate at the right
+U+2C1B | Ⱋ | letter | bottom/middle middle | normal | no | 1 | a short letter like Cyrillic sha on a small arch
+U+2C1C | Ⱌ | letter | middle/top left/middle | normal | no | 1 | a bowl at the upper left of a narrow letter V
+U+2C1D | Ⱍ | letter | middle/top left/middle, middle/top middle/right, bottom/middle middle | normal | no | 1 | a low trapeze of two rooms with two horns, on a small arch
+U+2C1E | Ⱎ | letter | none | normal | no | 1 | like Cyrillic sha: three stems on a bar
+U+2C1F | Ⱏ | letter | middle/top middle/right, bottom/middle left, bottom/middle middle/right | normal | no | 1 | a cup on an arch, with a bar at the left that ends in a small ring
+U+2C20 | Ⱐ | letter | middle/top middle/right, bottom/middle middle/right | normal | no | 1 | a cup on an arch, with a bar at the left that ends in a large dot
+U+2C21 | Ⱑ | letter | middle/top middle, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a tall triangle with a bar across and a short stem below the bar
+U+2C22 | Ⱒ | letter | middle middle | normal | no | 1 | a ring with two short legs at the upper left and two at the lower right
+U+2C23 | Ⱓ | letter | middle left/middle, middle/top middle/right | normal | yes | 1 | a tall box with a slanting foot, cut in two by a stem
+U+2C24 | Ⱔ | letter | none | normal | no | 1 | like Latin C with a bar through its middle that sticks out at the left
+U+2C25 | Ⱕ | letter | none | normal | no | 1 | like Latin C with a bar through its middle that ends at the left in a large dot
+U+2C26 | Ⱖ | letter | middle/top left/middle, middle/top middle/right, bottom/middle middle | normal | no | 1 | a trapeze of two rooms on a small arch
+U+2C27 | Ⱗ | letter | none | normal | no | 1 | two letters C back to back on one bar
+U+2C28 | Ⱘ | letter | middle/top left, bottom/middle left | normal | no | 1 | like Latin B turned round, joined by a bar to a letter C
+U+2C29 | Ⱙ | letter | middle/top left, middle/top left/middle, bottom/middle left/middle | normal | no | 1 | a trapeze of two rooms on a small arch, joined by a bar to a letter C
+U+2C2A | Ⱚ | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a tall ring with a bar through it whose ends turn down
+U+2C2B | Ⱛ | letter | top left/middle, middle left/middle, bottom left/middle | normal | no | 1 | a cup, a ring and an arch, one over the other, with a short bar at the right
+U+2C2C | Ⱜ | letter | none | normal | no | 1 | a stem with a short bar to the left at its top
+U+2C2D | Ⱝ | letter | middle/top left/middle, bottom/middle left/middle | normal | no | 1 | a triangle that points right at a stem, with a bar through its middle
+U+2C2E | Ⱞ | letter | none | normal | no | 1 | a wide arch with curled feet and a stem in its middle
+U+2C30 | ⰰ | letter | none | normal | no | 1 | the small letter: the same shape as Ⰰ, smaller
+U+2C31 | ⰱ | letter | none | normal | no | 1 | the small letter: the same shape as Ⰱ, smaller
+U+2C32 | ⰲ | letter | bottom/middle left, bottom/middle right | normal | no | 1 | the small letter: the same shape as Ⰲ, smaller
+U+2C33 | ⰳ | letter | middle/top left/middle, bottom middle/right | normal | no | 1 | the small letter: the same shape as Ⰳ, smaller
+U+2C34 | ⰴ | letter | bottom/middle left, bottom right | normal | no | 1 | the small letter: the same shape as Ⰴ, smaller
+U+2C35 | ⰵ | letter | none | normal | no | 1 | the small letter: the same shape as Ⰵ, smaller
+U+2C36 | ⰶ | letter | bottom/middle left, bottom/middle right | normal | no | 1 | the small letter: the same shape as Ⰶ, smaller
+U+2C37 | ⰷ | letter | middle/top middle/right, bottom left/middle, bottom middle/right | normal | no | 1 | the small letter: the same shape as Ⰷ, smaller
+U+2C38 | ⰸ | letter | middle left, bottom left, bottom right | normal | no | 1 | the small letter: the same shape as Ⰸ, smaller
+U+2C39 | ⰹ | letter | middle/top left, middle/top middle, middle/top right | normal | no | 1 | the small letter: the same shape as Ⰹ, smaller
+U+2C3A | ⰺ | letter | middle/top left, middle/top middle, middle/top right, bottom middle | normal | no | 1 | the small letter: the same shape as Ⰺ, smaller
+U+2C3B | ⰻ | letter | middle/top middle, bottom middle | normal | no | 1 | the small letter: the same shape as Ⰻ, smaller
+U+2C3C | ⰼ | letter | middle/top right | normal | no | 1 | the small letter: the same shape as Ⰼ, smaller
+U+2C3D | ⰽ | letter | none | normal | no | 1 | the small letter: the same shape as Ⰽ, smaller
+U+2C3E | ⰾ | letter | middle/top middle, bottom left, bottom right | normal | no | 1 | the small letter: the same shape as Ⰾ, smaller
+U+2C3F | ⰿ | letter | none | normal | no | 1 | the small letter: the same shape as Ⰿ, smaller
+U+2C40 | ⱀ | letter | middle/top middle | normal | no | 1 | the small letter: the same shape as Ⱀ, smaller
+U+2C41 | ⱁ | letter | middle/top middle, bottom middle | normal | no | 1 | the small letter: the same shape as Ⱁ, smaller
+U+2C42 | ⱂ | letter | middle middle/right | normal | no | 1 | the small letter: the same shape as Ⱂ, smaller
+U+2C43 | ⱃ | letter | bottom middle | normal | no | 1 | the small letter: the same shape as Ⱃ, smaller
+U+2C44 | ⱄ | letter | middle middle, bottom middle | normal | no | 1 | the small letter: the same shape as Ⱄ, smaller
+U+2C45 | ⱅ | letter | bottom/middle left, bottom/middle right | normal | no | 1 | the small letter: the same shape as Ⱅ, smaller
+U+2C46 | ⱆ | letter | middle/top left/middle, middle/top middle/right, bottom left/middle, bottom middle/right | normal | no | 1 | the small letter: the same shape as Ⱆ, smaller
+U+2C47 | ⱇ | letter | bottom/middle left/middle, bottom/middle middle/right | normal | yes | 1 | the small letter: like the capital, with a longer stem
+U+2C48 | ⱈ | letter | bottom middle/right | normal | no | 1 | the small letter: the same shape as Ⱈ, smaller
+U+2C49 | ⱉ | letter | middle/top middle, bottom/middle middle, bottom middle | normal | yes | 1 | the small letter: a ring with a small ring inside at the top and one at the foot, and a short stem below
+U+2C4A | ⱊ | letter | bottom left/middle | normal | no | 1 | the small letter: the same shape as Ⱊ, smaller
+U+2C4B | ⱋ | letter | bottom middle | normal | no | 1 | the small letter: the same shape as Ⱋ, smaller
+U+2C4C | ⱌ | letter | middle/top left/middle | normal | no | 1 | the small letter: the same shape as Ⱌ, smaller
+U+2C4D | ⱍ | letter | middle left/middle, middle middle/right, bottom middle | normal | no | 1 | the small letter: the same shape as Ⱍ, smaller
+U+2C4E | ⱎ | letter | none | normal | no | 1 | the small letter: the same shape as Ⱎ, smaller
+U+2C4F | ⱏ | letter | middle/top middle/right, bottom/middle left, bottom middle/right | normal | no | 1 | the small letter: the same shape as Ⱏ, smaller
+U+2C50 | ⱐ | letter | middle/top middle/right, bottom middle/right | normal | no | 1 | the small letter: the same shape as Ⱐ, smaller
+U+2C51 | ⱑ | letter | middle middle, bottom left/middle, bottom middle/right | normal | no | 1 | the small letter: the same shape as Ⱑ, smaller
+U+2C52 | ⱒ | letter | bottom/middle middle | normal | no | 1 | the small letter: the same shape as Ⱒ, smaller
+U+2C53 | ⱓ | letter | bottom/middle left/middle, bottom/middle middle/right | normal | yes/no | 1 | the small letter: the same shape as Ⱓ, smaller
+U+2C54 | ⱔ | letter | none | normal | no | 1 | the small letter: the same shape as Ⱔ, smaller
+U+2C55 | ⱕ | letter | none | normal | no | 1 | the small letter: the same shape as Ⱕ, smaller
+U+2C56 | ⱖ | letter | middle left/middle, middle middle/right, bottom middle | normal | no | 1 | the small letter: the same shape as Ⱖ, smaller
+U+2C57 | ⱗ | letter | none | normal | no | 1 | the small letter: the same shape as Ⱗ, smaller
+U+2C58 | ⱘ | letter | middle/top left, bottom left/middle | normal | no | 1 | the small letter: the same shape as Ⱘ, smaller
+U+2C59 | ⱙ | letter | middle left, middle middle, bottom left/middle | normal | no | 1 | the small letter: the same shape as Ⱙ, smaller
+U+2C5A | ⱚ | letter | middle middle, bottom middle | normal | no | 1 | the small letter: the same shape as Ⱚ, smaller
+U+2C5B | ⱛ | letter | middle/top left/middle, bottom/middle left/middle, bottom left/middle | normal | no | 1 | the small letter: the same shape as Ⱛ, smaller
+U+2C5C | ⱜ | letter | none | normal | no | 1 | the small letter: the same shape as Ⱜ, smaller
+U+2C5D | ⱝ | letter | middle left/middle, bottom/middle left/middle | normal | no | 1 | the small letter: the same shape as Ⱝ, smaller
+U+2C5E | ⱞ | letter | none | normal | no | 1 | the small letter: the same shape as Ⱞ, smaller
+U+1E000 | ◌𞀀 | above | 0 | small | no | 1 | the small letter ⰰ above: a gate with a stem that rises from its middle
+U+1E001 | ◌𞀁 | above | 0 | small | no | 1 | the small letter ⰱ above: two short stems on a rising bar, held by a tall angle like Latin L
+U+1E002 | ◌𞀂 | above | 2 | small | no | 1 | the small letter ⰲ above: two tall boxes joined by a bar along the foot
+U+1E003 | ◌𞀃 | above | 2 | small | no | 1 | the small letter ⰳ above: a leaning stem with a bowl at its upper left, joined to a small box at the right
+U+1E004 | ◌𞀄 | above | 2 | small | no | 1 | the small letter ⰴ above: a tall box joined at the top to a small box with a tall stem
+U+1E005 | ◌𞀅 | above | 0 | small | no | 1 | the small letter ⰵ above: like Latin C turned round, with a bar in its middle
+U+1E006 | ◌𞀆 | above | 2 | small | no | 1 | the small letter ⰶ above: two tall boxes joined by a bar at the top, with two curved horns above
+U+1E008 | ◌𞀈 | above | 3 | small | no | 1 | the small letter ⰸ above: like Latin D with a bar through it that runs to a small box at the right
+U+1E009 | ◌𞀉 | above | 3 | small | no | 1 | the small letter ⰹ above: three cups side by side under a bar, on a stem with a foot
+U+1E00A | ◌𞀊 | above | 4 | small | no | 1 | the small letter ⰺ above: three cups side by side under a bar, on a small arch
+U+1E00B | ◌𞀋 | above | 2 | small | no | 1 | the small letter ⰻ above: a cup on an arch, like the digit 8 with a flat top and foot
+U+1E00C | ◌𞀌 | above | 1 | small | no | 1 | the small letter ⰼ above: a narrow gate joined by a bar to a letter like Latin P
+U+1E00D | ◌𞀍 | above | 0 | small | no | 1 | the small letter ⰽ above: a leaning stroke that turns right and then down
+U+1E00E | ◌𞀎 | above | 3 | small | no | 1 | the small letter ⰾ above: two small boxes with a third one between and above them
+U+1E00F | ◌𞀏 | above | 0 | small | no | 1 | the small letter ⰿ above: like a narrow Latin m as tall as a capital
+U+1E010 | ◌𞀐 | above | 1 | small | no | 1 | the small letter ⱀ above: like Latin P with a square corner at the top
+U+1E011 | ◌𞀑 | above | 2 | small | no | 1 | the small letter ⱁ above: like Latin B turned round
+U+1E012 | ◌𞀒 | above | 1 | small | no | 1 | the small letter ⱂ above: a stem and a bar with a box hanging at the right
+U+1E013 | ◌𞀓 | above | 1 | small | no | 1 | the small letter ⱃ above: like Latin b with a square foot
+U+1E014 | ◌𞀔 | above | 2 | small | no | 1 | the small letter ⱄ above: a wide arch that sits on a small arch
+U+1E015 | ◌𞀕 | above | 2 | small | no | 1 | the small letter ⱅ above: two tall boxes joined by a bar at the top
+U+1E016 | ◌𞀖 | above | 4 | small | no | 1 | the small letter ⱆ above: like Latin B turned round, with a box of two rooms at its right
+U+1E017 | ◌𞀗 | above | 2 | small | no | 1 | the small letter ⱇ above: a tall ring with a long stem through it
+U+1E018 | ◌𞀘 | above | 1 | small | no | 1 | the small letter ⱈ above: like the digit 7 joined to a small box at the right
+U+1E01B | ◌𞀛 | above | 1 | small | no | 1 | the small letter ⱋ above: a short letter like Cyrillic sha on a small arch
+U+1E01C | ◌𞀜 | above | 1 | small | no | 1 | the small letter ⱌ above: a bowl at the upper left of a narrow letter V
+U+1E01D | ◌𞀝 | above | 3 | small | no | 1 | the small letter ⱍ above: a low trapeze of two rooms with two horns, on a small arch
+U+1E01E | ◌𞀞 | above | 0 | small | no | 1 | the small letter ⱎ above: like Cyrillic sha: three stems on a bar
+U+1E01F | ◌𞀟 | above | 3 | small | no | 1 | the small letter ⱏ above: a cup on an arch, with a bar at the left that ends in a small ring
+U+1E020 | ◌𞀠 | above | 2 | small | no | 1 | the small letter ⱐ above: a cup on an arch, with a bar at the left that ends in a large dot
+U+1E021 | ◌𞀡 | above | 3 | small | no | 1 | the small letter ⱑ above: a tall triangle with a bar across and a short stem below the bar
+U+1E023 | ◌𞀣 | above | 2 | small | no | 1 | the small letter ⱓ above: a tall box with a slanting foot, cut in two by a stem
+U+1E024 | ◌𞀤 | above | 0 | small | no | 1 | the small letter ⱔ above: like Latin C with a bar through its middle that sticks out at the left
+U+1E026 | ◌𞀦 | above | 3 | small | no | 1 | the small letter ⱖ above: a trapeze of two rooms on a small arch
+U+1E027 | ◌𞀧 | above | 0 | small | no | 1 | the small letter ⱗ above: two letters C back to back on one bar
+U+1E028 | ◌𞀨 | above | 2 | small | no | 1 | the small letter ⱘ above: like Latin B turned round, joined by a bar to a letter C
+U+1E029 | ◌𞀩 | above | 3 | small | no | 1 | the small letter ⱙ above: a trapeze of two rooms on a small arch, joined by a bar to a letter C
+U+1E02A | ◌𞀪 | above | 2 | small | no | 1 | the small letter ⱚ above: a tall ring with a bar through it whose ends turn down

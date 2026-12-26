@@ -1,0 +1,122 @@
+OLDHUNGARIAN: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Old Hungarian runs from right to left. The strokes are straight and the bars slope down to the right, as they were cut into wood. Capitals and small letters have the same shape; the small ones are smaller. Six signs are numbers.
+In the published font the capitals drop below the line. In Arbux they stand on it, like Latin capitals, so both are allowed here.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10C80 | 𐲀 | letter | top middle | tall | yes | 1 | a stem with a narrow pointed flag at its top right
+U+10C81 | 𐲁 | letter | middle/top middle | tall | yes | 1 | a stem with a pointed triangle at its top right
+U+10C82 | 𐲂 | letter | none | tall | yes | 1 | like Latin X
+U+10C83 | 𐲃 | letter | middle middle | tall | yes | 1 | a pointed ring with four bent legs, like a beetle
+U+10C84 | 𐲄 | letter | none | tall | yes | 1 | an arrow that points up
+U+10C85 | 𐲅 | letter | none | tall | yes | 1 | an arrow that points up and down
+U+10C86 | 𐲆 | letter | middle middle | tall | yes | 1 | two stems joined by two bars that slope down to the right
+U+10C87 | 𐲇 | letter | none | tall | yes | 1 | a stem crossed at its middle by a bar that slopes down to the right
+U+10C88 | 𐲈 | letter | none | tall | yes | 1 | like Latin X with a sloping bar through its middle
+U+10C89 | 𐲉 | letter | none | tall | yes | 1 | like Latin C whose two ends are crossed by short bars
+U+10C8A | 𐲊 | letter | middle middle | tall | yes | 1 | two bows that cross near the top and the foot
+U+10C8B | 𐲋 | letter | none | tall | yes | 1 | like Latin C whose two ends turn sharply outwards to the left
+U+10C8C | 𐲌 | letter | top middle, middle left/middle, middle middle/right, bottom middle | tall | yes | 1 | a pointed ring with a cross like Latin X inside
+U+10C8D | 𐲍 | letter | none | tall | yes | 1 | like a tent, with a third leg from its left side
+U+10C8E | 𐲎 | letter | none | tall | yes | 1 | a stem crossed by two bars that slope down to the right
+U+10C8F | 𐲏 | letter | middle middle | tall | yes | 1 | two angles that cross twice, with a diamond between them
+U+10C90 | 𐲐 | letter | none | tall | yes | 1 | a stem crossed near the top by a bar that slopes down to the right
+U+10C91 | 𐲑 | letter | none | tall | yes | 1 | like Latin T whose bar slopes down to the right
+U+10C92 | 𐲒 | letter | none | tall | yes | 1 | a stem with a short arm that falls from its top to the right
+U+10C93 | 𐲓 | letter | middle middle | tall | yes | 1 | a tall diamond
+U+10C94 | 𐲔 | letter | none | tall | yes | 1 | a stem with an arm that falls to the right from its top and one that rises to the left from its foot
+U+10C95 | 𐲕 | letter | none | tall | yes | 1 | like Latin X with a short bent end at every tip
+U+10C96 | 𐲖 | letter | none | tall | yes | 1 | like a tent with four legs
+U+10C97 | 𐲗 | letter | middle/top left/middle, bottom/middle middle/right | tall | yes | 1 | a pointed ring with a bar inside that slopes down to the right
+U+10C98 | 𐲘 | letter | top middle/right, bottom middle/right | tall | yes | 1 | like Latin B with two pointed bowls
+U+10C99 | 𐲙 | letter | none | tall | yes | 1 | a bow, like Latin C
+U+10C9A | 𐲚 | letter | middle middle | tall | yes | 1 | like Latin D turned round
+U+10C9B | 𐲛 | letter | none | tall | yes | 1 | a bow whose two ends turn back to the right
+U+10C9C | 𐲜 | letter | none | tall | yes | 1 | a bow whose foot turns up to the right and then back in
+U+10C9D | 𐲝 | letter | none | tall | yes | 1 | a zigzag like a sharp letter S
+U+10C9E | 𐲞 | letter | none | tall | yes | 1 | an angle that points right, beside a stem, like Latin K turned round
+U+10C9F | 𐲟 | letter | none | tall | yes | 1 | a bow whose foot turns up to the right and then back in, crossed by two short bars
+U+10CA0 | 𐲠 | letter | none | tall | yes | 1 | a stem with three arms that slope down to the right
+U+10CA1 | 𐲡 | letter | middle middle | tall | yes | 1 | a pointed ring with a roof and four short legs, like a beetle
+U+10CA2 | 𐲢 | letter | none | tall | yes | 1 | like Latin H whose bar slopes down to the right
+U+10CA3 | 𐲣 | letter | none | normal | no | 1 | a short bar that slopes down to the right, at middle height
+U+10CA4 | 𐲤 | letter | none | tall | yes | 1 | like a tent, Latin V turned over
+U+10CA5 | 𐲥 | letter | none | tall | yes | 1 | a plain stem
+U+10CA6 | 𐲦 | letter | none | tall | yes | 1 | a stem with an arm that rises to the right from its middle
+U+10CA7 | 𐲧 | letter | none | tall | yes | 1 | a stem with two arms that rise and bend down again at their ends
+U+10CA8 | 𐲨 | letter | none | tall | yes | 1 | like Latin X with a short bar at its top and one at its foot
+U+10CA9 | 𐲩 | letter | none | tall | yes | 1 | like Latin X with a short bar at each of its left ends
+U+10CAA | 𐲪 | letter | middle middle | tall | yes | 1 | a tall box whose top and foot are bent inwards
+U+10CAB | 𐲫 | letter | middle right, middle left | tall | yes | 1 | two stems with a cross like Latin X between them
+U+10CAC | 𐲬 | letter | middle middle | tall | yes | 1 | a pointed ring with four straight legs
+U+10CAD | 𐲭 | letter | none | tall | yes | 1 | like Latin N whose left stem is short at the top and right stem short at the foot
+U+10CAE | 𐲮 | letter | none | tall | yes | 1 | like Latin M
+U+10CAF | 𐲯 | letter | middle/top middle, bottom/middle middle | tall | yes | 1 | two stems joined by three bars that slope down to the right
+U+10CB0 | 𐲰 | letter | none | tall | yes | 1 | a stem with two arms that rise from its middle
+U+10CB1 | 𐲱 | letter | none | tall | yes | 1 | a stem with three pairs of arms that rise and bend down again at their ends, like a fir tree
+U+10CB2 | 𐲲 | letter | middle left/middle, middle middle/right | tall | yes | 1 | a pointed ring with an upright inside
+U+10CC0 | 𐳀 | letter | middle/top middle | normal | no | 1 | the small letter: the same shape as 𐲀, smaller
+U+10CC1 | 𐳁 | letter | middle/top middle | normal | no | 1 | the small letter: the same shape as 𐲁, smaller
+U+10CC2 | 𐳂 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲂, smaller
+U+10CC3 | 𐳃 | letter | middle middle | normal | no | 1 | the small letter: the same shape as 𐲃, smaller
+U+10CC4 | 𐳄 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲄, smaller
+U+10CC5 | 𐳅 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲅, smaller
+U+10CC6 | 𐳆 | letter | middle middle | normal | no | 1 | the small letter: the same shape as 𐲆, smaller
+U+10CC7 | 𐳇 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲇, smaller
+U+10CC8 | 𐳈 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲈, smaller
+U+10CC9 | 𐳉 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲉, smaller
+U+10CCA | 𐳊 | letter | middle middle | normal | no | 1 | the small letter: the same shape as 𐲊, smaller
+U+10CCB | 𐳋 | letter | none | normal | yes/no | 1 | the small letter: the same shape as 𐲋, smaller
+U+10CCC | 𐳌 | letter | middle/top middle, middle left/middle, middle middle/right, bottom/middle middle | normal | no | 1 | the small letter: the same shape as 𐲌, smaller
+U+10CCD | 𐳍 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲍, smaller
+U+10CCE | 𐳎 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲎, smaller
+U+10CCF | 𐳏 | letter | middle middle | normal | no | 1 | the small letter: the same shape as 𐲏, smaller
+U+10CD0 | 𐳐 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲐, smaller
+U+10CD1 | 𐳑 | letter | none | tall | no | 1 | the small letter: the same shape as 𐲑, smaller
+U+10CD2 | 𐳒 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲒, smaller
+U+10CD3 | 𐳓 | letter | middle middle | normal | no | 1 | the small letter: the same shape as 𐲓, smaller
+U+10CD4 | 𐳔 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲔, smaller
+U+10CD5 | 𐳕 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲕, smaller
+U+10CD6 | 𐳖 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲖, smaller
+U+10CD7 | 𐳗 | letter | middle/top left/middle, bottom/middle middle/right | normal | no | 1 | the small letter: the same shape as 𐲗, smaller
+U+10CD8 | 𐳘 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | the small letter: the same shape as 𐲘, smaller
+U+10CD9 | 𐳙 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲙, smaller
+U+10CDA | 𐳚 | letter | middle middle | normal | no | 1 | the small letter: the same shape as 𐲚, smaller
+U+10CDB | 𐳛 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲛, smaller
+U+10CDC | 𐳜 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲜, smaller
+U+10CDD | 𐳝 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲝, smaller
+U+10CDE | 𐳞 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲞, smaller
+U+10CDF | 𐳟 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲟, smaller
+U+10CE0 | 𐳠 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲠, smaller
+U+10CE1 | 𐳡 | letter | middle middle | normal | no | 1 | the small letter: the same shape as 𐲡, smaller
+U+10CE2 | 𐳢 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲢, smaller
+U+10CE3 | 𐳣 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲣, smaller
+U+10CE4 | 𐳤 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲤, smaller
+U+10CE5 | 𐳥 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲥, smaller
+U+10CE6 | 𐳦 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲦, smaller
+U+10CE7 | 𐳧 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲧, smaller
+U+10CE8 | 𐳨 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲨, smaller
+U+10CE9 | 𐳩 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲩, smaller
+U+10CEA | 𐳪 | letter | middle middle | normal | no | 1 | the small letter: the same shape as 𐲪, smaller
+U+10CEB | 𐳫 | letter | middle right, middle left | normal | no | 1 | the small letter: the same shape as 𐲫, smaller
+U+10CEC | 𐳬 | letter | middle middle | normal | no | 1 | the small letter: the same shape as 𐲬, smaller
+U+10CED | 𐳭 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲭, smaller
+U+10CEE | 𐳮 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲮, smaller
+U+10CEF | 𐳯 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | the small letter: the same shape as 𐲯, smaller
+U+10CF0 | 𐳰 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲰, smaller
+U+10CF1 | 𐳱 | letter | none | normal | no | 1 | the small letter: the same shape as 𐲱, smaller
+U+10CF2 | 𐳲 | letter | middle left/middle, middle middle/right | normal | no | 1 | the small letter: the same shape as 𐲲, smaller
+U+10CFA | 𐳺 | letter | none | normal | no | 1 | a short stem, the number one
+U+10CFB | 𐳻 | letter | none | normal | no | 1 | like a small letter V, the number five
+U+10CFC | 𐳼 | letter | none | normal | no | 1 | like a small letter X, the number ten
+U+10CFD | 𐳽 | letter | none | normal | no | 1 | like a small letter V with an upright inside, the number fifty
+U+10CFE | 𐳾 | letter | none | normal | no | 1 | like a small letter X with an upright through it, the number one hundred
+U+10CFF | 𐳿 | letter | none | normal | no | 1 | like a small letter X with an upright and a level bar through it, the number one thousand
