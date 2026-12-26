@@ -1,6 +1,6 @@
 # Arbux design spec
 
-The reference for every change to Arbux Sans, Arbux Mono, Arbux Easy Read and Arbux Micro. If the fonts and this page disagree, one of
+The reference for every change to Arbux Sans, Arbux Mono, Arbux Easy Read, Arbux Joined and Arbux Micro. If the fonts and this page disagree, one of
 them is wrong: fix it or ask Roger.
 
 **Last updated:** 22 December 2026, against fonts at commit `c8855b9`.
@@ -86,6 +86,22 @@ It covers small print too, with letters that are not joined and roomier spacing.
   is a letter of its own.
 - 💡 **Claude:** font menus list Light, Regular, Medium and Bold, each with an italic. The names of the other weights would be too long for Word on Windows,
   which then swaps accented letters for another font. Web pages can still use every weight from 200 to 800.
+
+### Arbux Joined
+
+✅ **Roger, 2026-12-26:** a separate joined-up font for about 16px and up, with simple joins, generous spacing and the clear b d p q. Small print stays unjoined.
+
+- ✅ **Roger, 2026-12-26:** flowing school handwriting. The letters are drawn to join naturally, with a slight slant and smooth strokes. This replaces a first version that added thin joins to the letters of Arbux Sans.
+- ✅ **Roger, 2026-12-26:** the roomiest of three spacings.
+- ✅ **Roger:** the joined r wasn't clear, so r doesn't join to the next letter.
+- 💡 **Claude:** the slant is 7°. A stroke gets a little thinner on its way up to the right, as a pen does (`THIN` in `tools/build_joined.py`). Stroke ends are round in every weight.
+- 💡 **Claude:** b g j p q s y don't join onwards either, as in many school styles. Letters that end on the baseline don't join to x and z, because the join would run along their own strokes.
+- 💡 **Claude:** o v w f join from the top and the rest from the baseline. tt shares one bar. Capitals stand alone, and a is the simple one.
+- 💡 **Claude:** there is no separate italic, because the font already slants.
+- 💡 **Claude:** Latin letters with their accents, and common symbols. Greek and Cyrillic are left out. Cyrillic has joined handwriting of its own and may follow.
+- 💡 **Claude:** ď ľ ť and ơ don't join onwards, because their mark stands where the join would run. ß þ ð ŋ are joined to from the left only. Rare letters such as æ and œ stand alone.
+- 💡 **Claude:** it changes with weight but not with size, because it isn't meant for small text.
+- No reader has tested it yet. Extra letter spacing set in an app or on a web page pulls the joins apart, or turns them off.
 
 ## 4. Weight
 

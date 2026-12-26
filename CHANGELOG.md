@@ -5,6 +5,7 @@ What changed in each release. `tools/build_release.py` copies the section for th
 ## Next release
 
 - **New font, Arbux Easy Read:** for dyslexic readers, children and schools, and for small print. It is Arbux Sans with b d p q that are not mirror images, a simple a with a small tail that keeps it apart from o, and more room between letters and words. You pick it by name, in any app, with no settings to find.
+- **New font, Arbux Joined:** flowing, joined-up school handwriting for about 16px and up, in seven weights, with a slight slant and roomy spacing. It has Latin letters with their accents, figures and common symbols. There is no separate italic.
 - **1,661 more characters in Arbux Sans and Arbux Mono:** the pictures of old home computers, chess in every turn and colour, Chinese chess, the newest letters of phonetics and dialects, counting rods and other old number signs, note heads and pauses, Chinese hexagrams, new currency signs, and the last pictographs. Arbux now has every visible character of Unicode 18 except rare Chinese, in these fonts, in Arbux Colour or in a preview font.
 - **More colour in Arbux Colour:** mahjong tiles, dominoes and Chinese chess pieces.
 - **The new emoji of Unicode 18:** lighthouse, meteor, eraser, net, monarch butterfly, pickle, cracking face and two sideways thumbs, in every skin tone.
