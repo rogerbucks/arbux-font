@@ -4,6 +4,8 @@ Round letters made of open and closed rings. Drawn with tools/stacked.py. What e
 Forms with no code: .alt has a short tail that leaves room below, .s is the small second letter, .tall stands beside the letter instead of under it.
 The medial ra is a frame round its letter: .w is wide, .cut leaves room for a sign above, .low runs into the ring of the medial wa.
 """
+import re
+
 import stacked
 
 SCRIPT = dict(tag="mym2", lang="my")
@@ -377,7 +379,7 @@ def features(met, k):
     L += [" lookup IN {", f"  sub {full} {base} {n('103E')}' by {n('103E.in')};", f"  sub {n('100A')} {n('103E')}' by {n('103E.in')};", f"  sub {n('1009')} {n('103E')}' by {n('103E.in')};", f"  sub {n('1025')} {n('103E')}' by {n('103E.in')};", f"  sub {n('1020')} {n('103E')}' by {n('103E.lla')};", " } IN;"]
     # Letters with a tail below make room for what stands there
     under = f"[{n('103D')} {mid[1:]}"; more = under[:-1] + f" {n('102F')} {n('1030')} {n('103E')} {n('103E_102F')} {n('103E_1030')}]"
-    L += [" lookup SHORT {", *(f"  sub {n('1014')}' {x}{more} by {n('1014.alt')};\n  sub {n('101B')}' {x}{more} by {n('101B.alt')};\n  sub {n('1009')}' {x}{under} by {n('1009.alt')};\n  sub {n('100A')}' {x}{under} by {n('100A.alt')};\n  sub {n('1025')}' {x}{under} by {n('1009.alt')};" for x in ("", up + " ")),
+    L += [f" lookup SHORT_FOOT {{ sub {n('1009')}' {n('103A')} by {n('1009.in')}; }} SHORT_FOOT;", " lookup SHORT {", *(f"  sub {n('1014')}' {x}{more} by {n('1014.alt')};\n  sub {n('101B')}' {x}{more} by {n('101B.alt')};\n  sub {n('1009')}' {x}{under} by {n('1009.alt')};\n  sub {n('100A')}' {x}{under} by {n('100A.alt')};\n  sub {n('1025')}' {x}{under} by {n('1009.alt')};" for x in ("", up + " ")),
           f"  sub {n('1014')}' {n('103D_103E')} by {n('1014.alt')};", f"  sub {n('101B')}' {n('103D_103E')} by {n('101B.alt')};", f"  sub {n('100A')}' {n('103D_103E')} by {n('100A.alt')};", f"  sub {n('1009')}' {n('103D_103E')} by {n('1009.r')};", f"  sub [{n('1009')} {n('1025')}]' {n('103E.in')} by {n('1009.in')};", *(f"  sub {n('1009')}' {x}[{n('102F')} {n('1030')}] by {n('1009.in')};" for x in ("", up + " ")), " } SHORT;"]
     L += [" lookup DOT {", *(f"  sub {n('101B')} {x}{n('1037')}' by {n('1037.r3')};\n  sub {n('101B.alt')} [{n('103E')} {n('1030')} {n('103E_102F')} {n('103E_1030')}] {x}{n('1037')}' by {n('1037.r')};" for x in ("", up + " ")), *(f"  sub {n('101B.alt')} {x}{w} {n('1037')}' by {n('1037.r2')};" for x in ("", up + " ") for w in (n("103D"), n("103D") + " " + up)), *(f"  sub [{n('100A')} {n('1009')}] {x}{n('1037')}' by {n('1037.up')};" for x in ("", up + " ")),
           f"  sub {B(['100B', '100C', '100D', '1020', '1025', '1009.r'])} {n('103D_103E')}' by {n('103D_103E.r')};", *(f"  sub {n('101B.alt')} {x}{n('102F')} {n('1037')}' by {n('1037.r')};" for x in ("", up + " ")), " } DOT;"]
@@ -391,12 +393,22 @@ def features(met, k):
 _mark_code = globals()["mark_code"]
 
 
+FEET = {"1009": .68, "100B": .24, "100D": .24, "101B": .29, "AA79": .20}
+BESIDE = ["102F.tall", "1030.tall", "103B", "103B.wa", "103B.ha", "103B.waha"]
+
+
 def mark_code(at, box, p):
     """Room after the signs that stand to the right of their letter, and before a letter whose tail runs under the line at its left."""
     B = lambda names: "[" + " ".join(n(x) for x in names) + "]"; adv = lambda v: f"<0 0 {round(v * K(p).q)} 0>"
     side = B(["100B", "100C", "100D", "1020", "1025", "1026", "1009.r"]); tails = B(["1009", "1009.alt", "1009.in", "1009.r", "100A", "100A.alt", "1025", "1026", "1029", *(x for x in TABLE if x.startswith("103C"))])
+    # A long foot runs under the next letter when that letter has nothing below the line. FEET: how much of the letter's width the foot takes
+    signs = [x for x, r in TABLE.items() if "k" in r[1]]; up = B([x for x in signs if TABLE[x][1]["k"] == "top"]); below = [x for x in signs if TABLE[x][1]["k"] != "top"] + BESIDE
+    clear = ["102C", "1031", "1038"]; flat = [x for x in CONS if x not in FEET and not re.search(r" -\.[1-9]|<(tail|under)", TABLE[x][2])]; tuck = []
+    for f, v in FEET.items():                               # a short foot also fits beside a middle stem and small signs, but not beside a second letter
+        after = flat + ["1014", "1014.alt", "101B", "101B.alt"] if v < .5 else flat; no = B([x for x in below if v > .5 or x.endswith(".s")])
+        tuck += [f"  ignore pos {n(f)}' {x}{B(after)} {y}{no};" for x in ("", up + " ") for y in ("", up + " ")] + [f"  pos {n(f)}' {adv(-v)} {x}{B(clear + after)};" for x in ("", up + " ")]
     return _mark_code(at, box, p) + "\n".join([
-        "feature dist {", " lookup ROOM {", f"  pos {side} {n('103D')}' {adv(.72)};", f"  pos {side} {n('103D_103E.r')}' {adv(1.06)};", f"  pos {side} {n('1037')}' {adv(.58)};", f"  pos {side} {n('103E')}' {adv(.48)};",
+        "feature dist {", " lookup FOOT {", *tuck, " } FOOT;", " lookup ROOM {", f"  pos {side} {n('103D')}' {adv(.72)};", f"  pos {side} {n('103D_103E.r')}' {adv(1.06)};", f"  pos {side} {n('1037')}' {adv(.58)};", f"  pos {side} {n('103E')}' {adv(.48)};",
         f"  pos {B(['1030', '103E_1030', '103D'])} {n('1037')}' {adv(.40)} {tails};", f"  pos {B(['1030', '103E_1030', '103D', '1036'])} {n('1037')}' {adv(.24)};", f"  pos {B(['1014', '102F', '103E', '103E_102F'])} {n('1037')}' {adv(.38)} {tails};", f"  pos [{n('1037.r')} {n('1037.r2')} {n('1037.r3')}]' {adv(.40)};",
         " } ROOM;", "} dist;"]) + "\n"
 
