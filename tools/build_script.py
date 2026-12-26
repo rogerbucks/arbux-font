@@ -166,6 +166,12 @@ def mark_code(mod, at, box, p, rtl):
         L.append(f" lookup BESIDE_{s} {{\n  lookupflag MarkAttachmentType [{' '.join(names)}];")
         L += [f"  pos mark {n} {pt(box[n][0 if rtl else 2], 0)} mark @{s}_beside;" for n in names]
         L.append(f" }} BESIDE_{s};")
+    lows = [n for n, (_, c, _) in mod.MARKS.items() if c == "low"]      # small letters below: the next one, or a sign below, goes under them
+    if lows:
+        names = lows + [n for n, (_, c, _) in mod.MARKS.items() if c == "bot"]
+        L.append(f" lookup UNDER {{\n  lookupflag UseMarkFilteringSet [{' '.join(names)}];")
+        L += [f"  pos mark {n} " + " ".join(f"{pt(0, box[n][1] - gap)} mark @{c}" for c in ("low", "bot") if c in cls) + ";" for n in lows]
+        L.append(" } UNDER;")
     return "\n".join(L + ["} mkmk;"]) + "\n"
 
 
@@ -199,7 +205,7 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
             add(n, st, dx, round(dx + (given["xr"] if given["xr"] is not None else x1 + r - tight / 2 - (adv_tight - tight))))
             if u is not None:
                 cmap[u] = n
-            at[n] = {c: (given[c][0] + dx, given[c][1]) for c in ("top", "bot") if c in given}
+            given = dict(given, low=given.get("low", given["bot"])) if "bot" in given else given; at[n] = {c: (given[c][0] + dx, given[c][1]) for c in ("top", "bot", "low") if c in given}
             continue
         if hasattr(mod, "features"):                        # a headline: laid over the whole advance, so that neighbours run into one another
             cs, st, _ = hanging_body(mod, n, p, wght, opsz); x0, _, x1, _ = vs.bounds(cs); k = mod.K(p); l, r, _ = met[n]
@@ -242,6 +248,8 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
                        "licenseInfoURL": "https://openfontlicense.org"})
     fb.setupOS2(version=4, sTypoAscender=up, sTypoDescender=low, sTypoLineGap=0, usWinAscent=up + 50, usWinDescent=50 - low,
                 sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0xC0)
+    if getattr(mod, "ONE_WIDTH", False):
+        fb.font["OS/2"].panose.bFamilyType, fb.font["OS/2"].panose.bProportion = 2, 9      # every character has the same width
     fb.setupPost()
     fea = f"languagesystem DFLT dflt;\nlanguagesystem {TAGS[script]} dflt;\n" + (mod.RULES if hasattr(mod, "features") else getattr(mod, "FEATURES", ""))
     if mod.MARKS:

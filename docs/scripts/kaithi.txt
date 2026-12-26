@@ -1,0 +1,81 @@
+KAITHI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Kaithi letters stand on the line and are as tall as capitals, without a line along the top. Many end in an upright at the right. Vowel signs stand above, below, before or after the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11080 | ◌𑂀 | above | 0 | small | no | 2 | the nasal sign: a cup above with a dot in it
+U+11081 | ◌𑂁 | above | 0 | small | no | 1 | the sign for ng: a dot above
+U+11082 | 𑂂 | letter | none | normal | no | 2 | the sign for a final h, after the letter: two dots, one above the other
+U+11083 | 𑂃 | letter | top left/middle | normal | no | 1 | a loop whose two ends cross and part to the left and right, over a slanting bar, joined to an upright
+U+11084 | 𑂄 | letter | top left/middle | normal | no | 2 | the letter a with a second upright after it
+U+11085 | 𑂅 | letter | bottom left/middle | normal | yes | 1 | a tall letter like Latin S whose foot ends in a loop with a tail below the line
+U+11086 | 𑂆 | letter | bottom left/middle | tall | yes | 1 | the letter i with a curl on top that opens to the right
+U+11087 | 𑂇 | letter | none | normal | no | 1 | like the digit 3 with a slanting middle
+U+11088 | 𑂈 | letter | none | normal | no | 1 | the letter u with an arch to the right from its middle that hangs down
+U+11089 | 𑂉 | letter | none | normal | yes | 1 | a cup whose left stem runs on in a long tail to the lower right
+U+1108A | 𑂊 | letter | none | tall | yes | 2 | the letter e with a slanting bar above
+U+1108B | 𑂋 | letter | top left/middle | tall | no | 3 | the letter a with a second upright after it and a slanting bar above
+U+1108C | 𑂌 | letter | top left/middle | tall | no | 3 | the letter a with a second upright after it and a hooked angle above
+U+1108D | 𑂍 | letter | middle left/middle | normal | no | 1 | an upright through the middle, with a loop on the left and an arch on the right that hangs down
+U+1108E | 𑂎 | letter | none | normal | no | 1 | two cups side by side joined to an upright
+U+1108F | 𑂏 | letter | none | normal | no | 2 | a hook like Latin J, and an upright after it
+U+11090 | 𑂐 | letter | none | normal | no | 1 | two bows open at the right, the lower one joined to an upright
+U+11091 | 𑂑 | letter | none | normal | no | 1 | a tall bowl whose right side turns in and goes up in a second stem
+U+11092 | 𑂒 | letter | none | normal | no | 1 | a hook that turns back at a point into a bowl, joined to an upright
+U+11093 | 𑂓 | letter | middle/top middle/right | normal | no | 1 | two bows open at the right whose foot runs up into a tall loop that crosses itself
+U+11094 | 𑂔 | letter | none | normal | no | 1 | a cup that runs on into an arch
+U+11095 | 𑂕 | letter | none | normal | yes | 1 | two bows open at the right, with a bigger bow round the lower one that goes below the line
+U+11096 | 𑂖 | letter | none | normal | no | 1 | a round bow open at the left, joined by a short bar to an upright
+U+11097 | 𑂗 | letter | none | normal | no | 1 | a short stem that swings left into a bow open at the upper right
+U+11098 | 𑂘 | letter | none | normal | no | 1 | a letter like Latin S whose foot curls in at the left
+U+11099 | 𑂙 | letter | none | normal | no | 1 | like the digit 5 without its top bar
+U+1109A | 𑂚 | letter | none | normal | yes | 2 | the letter dda with a dot below
+U+1109B | 𑂛 | letter | bottom/middle middle/right | normal | no | 1 | a short stem that swings left into a wide bow, whose right end curls in to a ring
+U+1109C | 𑂜 | letter | bottom/middle middle/right | normal | yes | 2 | the letter ddha with a dot below
+U+1109D | 𑂝 | letter | none | normal | no | 1 | three uprights joined by a bar across the middle
+U+1109E | 𑂞 | letter | none | normal | no | 1 | a bow from the top of an upright that falls to the left and ends at a slant
+U+1109F | 𑂟 | letter | top left/middle | normal | no | 1 | a small loop at the top that turns back at a point into a bowl, joined to an upright
+U+110A0 | 𑂠 | letter | none | normal | no | 1 | like the digit 3 turned to face right
+U+110A1 | 𑂡 | letter | none | normal | no | 1 | a slanting stroke that turns back into a bowl, joined to an upright
+U+110A2 | 𑂢 | letter | bottom/middle left/middle | normal | no | 1 | a bow from the top of an upright that falls to the left and ends in a loop
+U+110A3 | 𑂣 | letter | none | normal | no | 1 | a cup joined to an upright
+U+110A4 | 𑂤 | letter | top left/middle, bottom right | normal | no | 1 | a loop at the top, tied to a short upright, that turns back at a point into a bowl whose right end curls in to a ring
+U+110A5 | 𑂥 | letter | none | normal | no | 1 | a round bow open at the right, joined to an upright
+U+110A6 | 𑂦 | letter | bottom/middle left/middle | normal | no | 1 | a loop below, whose left end goes up to a short bar and whose right end joins the top of an upright
+U+110A7 | 𑂧 | letter | bottom/middle left/middle | normal | no | 1 | a loop below, whose left end goes up free and whose right end joins the top of an upright
+U+110A8 | 𑂨 | letter | none | normal | yes | 2 | a hook that swings left into a bowl, joined to an upright, with a dot below
+U+110A9 | 𑂩 | letter | none | normal | no | 1 | an upright with a slanting stroke from its top to the lower left, like the digit 1
+U+110AA | 𑂪 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a tall ring with a curved bar across it
+U+110AB | 𑂫 | letter | none | normal | yes/no | 2 | a round bow open at the right, joined to an upright, with a dot below
+U+110AC | 𑂬 | letter | top left/middle | normal | no | 1 | a loop at the top, one end tied to an upright and the other in a knob at the left, with a slanting leg
+U+110AD | 𑂭 | letter | middle/top left/middle | normal | no | 1 | a cup joined to an upright, with a slanting stroke across it
+U+110AE | 𑂮 | letter | none | normal | no | 1 | a hook that ends in a knob at the left with a slanting leg, joined by a short bar to an upright
+U+110AF | 𑂯 | letter | none | normal | yes | 1 | a small bow over a bigger one that curls in at the right and runs down in a tail to the lower right
+U+110B0 | 𑂰 | letter | none | normal | no | 1 | the vowel sign aa, after the letter: an upright
+U+110B1 | 𑂱 | letter | none | tall | no | 1 | the vowel sign i, before the letter: a stem whose top bends over the letter in a long arch
+U+110B2 | 𑂲 | letter | none | tall | no | 1 | the vowel sign ii, after the letter: a stem whose top bends back over the letter in a curl
+U+110B3 | ◌𑂳 | below | 0 | small | yes | 1 | the vowel u: a cup below whose right side curls in
+U+110B4 | ◌𑂴 | below | 0 | small | yes | 1 | the vowel uu: a small arch below whose left side curls in
+U+110B5 | ◌𑂵 | above | 0 | small | no | 1 | the vowel e: a slanting bar above
+U+110B6 | ◌𑂶 | above | 0 | small | no | 1 | the vowel ai: a hooked angle above
+U+110B7 | 𑂷 | letter | none | tall | no | 2 | the vowel sign o, after the letter: an upright, and a slanting bar above the letter
+U+110B8 | 𑂸 | letter | none | tall | no | 2 | the vowel sign au, after the letter: an upright, and a hooked angle above the letter
+U+110B9 | ◌𑂹 | below | 0 | small | yes | 1 | the sign that takes the vowel away: a short slanting stroke below
+U+110BA | ◌𑂺 | below | 0 | small | yes | 1 | the dot below that changes a letter for borrowed sounds
+U+110BB | 𑂻 | letter | middle middle | normal | no | 1 | the abbreviation sign: a small ring in the middle of the height
+U+110BC | 𑂼 | letter | bottom left | normal | no | 1 | the sign for a list: a loop tied to a stem whose foot runs on in a long bar to the right
+U+110BD | 𑂽 | letter | bottom left | normal | no | 1 | the number sign: a loop tied to a stem with a foot to the right, before the digits
+U+110BE | 𑂾 | letter | none | normal | no | 1 | the section mark: a bar in the middle of the height
+U+110BF | 𑂿 | letter | none | normal | no | 2 | the double section mark: two bars, one above the other
+U+110C0 | 𑃀 | letter | none | normal | no | 1 | the full stop: an upright
+U+110C1 | 𑃁 | letter | none | normal | no | 2 | the double full stop: two uprights
+U+110C2 | ◌𑃂 | below | 0 | small | yes | 1 | the vowel sign for vocalic r: a small letter like Latin c below
+U+110CD | 𑃍 | letter | middle/top left | tall | no | 1 | the raised number sign: the number sign standing high

@@ -1,0 +1,78 @@
+NANDINAGARI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Nandinagari letters have a line of their own along the top, most have a stem at the right, and they are as tall as capitals. Vowel signs stand above, below, before or after the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+119A0 | 𑦠 | letter | middle/top middle, bottom middle | normal | no | 1 | a line along the top and a stem at its right, with a wavy stroke at the left that ends in a loop and runs up to the corner
+U+119A1 | 𑦡 | letter | middle/top left/middle, bottom left/middle | normal | no | 1 | the letter a with a second stem at its right
+U+119A2 | 𑦢 | letter | none | normal | yes | 1 | like the digit 3 under a line, with a drop at its foot and a leg that slants below the line
+U+119A3 | 𑦣 | letter | none | tall | yes | 1 | the letter i with a stem at its right that rises high and bends over to the left
+U+119A4 | 𑦤 | letter | none | normal | no | 1 | a stem under a short line, joined at its right to a round bow open at the left
+U+119A5 | 𑦥 | letter | none | normal | yes | 1 | the letter u with a second bow below it
+U+119A6 | 𑦦 | letter | none | normal | no | 1 | like Latin E turned round, joined by its middle bar to a stem at the right
+U+119A7 | 𑦧 | letter | none | normal | yes | 1 | the letter vocalic r whose right stem goes below the line and hooks to the right
+U+119AA | 𑦪 | letter | middle/top middle | normal | no | 1 | a triangle that stands on its point
+U+119AB | 𑦫 | letter | middle/top middle | tall | no | 1 | a triangle that stands on its point, with a slanting stroke above
+U+119AC | 𑦬 | letter | bottom left | tall | no | 1 | like the digit 3 with a ring at its foot, and a stroke at the right that rises high and bends over to the right
+U+119AD | 𑦭 | letter | middle/top left/middle, bottom left/middle | tall | no | 1 | the letter aa with two slanting strokes above
+U+119AE | 𑦮 | letter | bottom/middle left/middle | normal | no | 1 | a stem with a ring at its left and an arch at its right, under a line
+U+119AF | 𑦯 | letter | top right | normal | no | 1 | an angle like the sign < and a stem at the right joined by a slanting stroke, under a line
+U+119B0 | 𑦰 | letter | bottom/middle left/middle | normal | no | 1 | a curved stem that ends in a ring, and a straight stem at the right, under a line
+U+119B1 | 𑦱 | letter | middle/top middle | normal | no | 1 | two bowls side by side that hang from the line, joined to a stem at the right
+U+119B2 | 𑦲 | letter | middle/top right | normal | no | 2 | like Latin Z with a small ring at its right
+U+119B3 | 𑦳 | letter | middle middle/right | normal | no | 1 | an open angle that points to the left, joined to a stem at the right, under a line
+U+119B4 | 𑦴 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a wide ring with a stem through its middle, under a short line at the left
+U+119B5 | 𑦵 | letter | bottom middle | normal | no | 1 | a wavy stroke from a short line, with a loop that runs up into an arch at the right
+U+119B6 | 𑦶 | letter | none | normal | no | 1 | a stem crossed by a bar whose right end bends down into a second stem, under a short line
+U+119B7 | 𑦷 | letter | none | normal | no | 1 | a big ring open at the upper right, whose two feet turn in under a bar in its middle
+U+119B8 | 𑦸 | letter | none | normal | no | 1 | a short stem under a line, joined at its left to a big bowl open at the right
+U+119B9 | 𑦹 | letter | bottom/middle middle | normal | no | 1 | a ring with a short stem that comes into it from the line above
+U+119BA | 𑦺 | letter | bottom middle | normal | no | 1 | like the digit 3 with a ring at its foot, under a line
+U+119BB | 𑦻 | letter | middle right | normal | no | 1 | a short stem under a line, joined to a big bowl that ends at the right in a small ring
+U+119BC | 𑦼 | letter | none | normal | no | 1 | three stems that hang from a line
+U+119BD | 𑦽 | letter | none | normal | no | 1 | a stem at the right joined to a bow that runs down at the left, under a line
+U+119BE | 𑦾 | letter | middle/top middle | normal | no | 1 | two bowls like Latin E, joined at the top and the foot to a stem at the right
+U+119BF | 𑦿 | letter | none | normal | no | 1 | a wavy stroke from a short line that ends in a stem
+U+119C0 | 𑧀 | letter | middle/top left | normal | no | 1 | a small ring at the left that runs into two arches, the right one with a long stem
+U+119C1 | 𑧁 | letter | bottom/middle left/middle | normal | no | 1 | a ring at the end of a bar, joined to a stem at the right, under a line
+U+119C2 | 𑧂 | letter | middle/top middle | normal | no | 1 | a bowl that hangs from the line, joined to a stem at the right
+U+119C3 | 𑧃 | letter | middle/top left/middle | normal | no | 1 | the letter pa joined to a letter like Latin R without its stem
+U+119C4 | 𑧄 | letter | middle middle/right, bottom/middle left/middle | normal | no | 1 | a bowl with a slanting stroke across it, joined to a stem at the right, under a line
+U+119C5 | 𑧅 | letter | none | normal | no | 1 | a stem under a line, joined by a bar in its middle to a short stem at the left
+U+119C6 | 𑧆 | letter | middle/top middle/right, bottom/middle left/middle | normal | no | 1 | a curved stem that ends in a ring, joined by a bar to a stem at the right, under a line
+U+119C7 | 𑧇 | letter | middle/top middle/right | normal | no | 1 | a curved stroke that bends into a bowl, joined to a stem at the right, under a line
+U+119C8 | 𑧈 | letter | none | normal | no | 1 | a stem with a bar to the left in its middle, under a line
+U+119C9 | 𑧉 | letter | none | normal | no | 1 | two arches like a round Latin m, joined to a stem at the right, under a line
+U+119CA | 𑧊 | letter | bottom/middle middle | normal | no | 1 | a bowl joined to a stem at the right, under a line
+U+119CB | 𑧋 | letter | none | normal | no | 1 | an angle like the sign < and a stem at the right, under a line
+U+119CC | 𑧌 | letter | top middle/right, middle/top left/middle | normal | no | 1 | the letter pa with a slanting stroke across its bowl
+U+119CD | 𑧍 | letter | top middle | normal | no | 1 | an angle like the sign < with a small bowl at its right, and a stem at the right, under a line
+U+119CE | 𑧎 | letter | none | normal | no | 1 | a wavy stroke from a short line that runs into an arch at the right
+U+119CF | 𑧏 | letter | bottom left | normal | no | 1 | a ring that runs into two arches, joined to a stem at the right, under a line
+U+119D0 | 𑧐 | letter | none | normal | no | 1 | an arrow that points down, under a line
+U+119D1 | 𑧑 | letter | none | normal | no | 1 | the vowel sign aa, after the letter: a stem joined by a line along the top
+U+119D2 | 𑧒 | letter | none | tall | no | 1 | the vowel sign i, before the letter: a stem that rises high and bends over the letter to the right
+U+119D3 | 𑧓 | letter | none | tall | no | 1 | the vowel sign ii, after the letter: a stem that rises high and bends back over the letter to the left
+U+119D4 | ◌𑧔 | below | 0 | small | yes | 1 | the vowel u: a stroke that runs down from the stem and bends to the left
+U+119D5 | ◌𑧕 | below | 0 | small | yes | 1 | the vowel uu: a stroke that runs down from the stem and bends to the left, with a second bow below it
+U+119D6 | ◌𑧖 | below | 0 | small | yes | 1 | the vowel vocalic r: a stroke that runs down from the stem and bends to the right
+U+119D7 | ◌𑧗 | below | 0 | small | yes | 1 | the vowel vocalic rr: a stroke that runs down from the stem and bends to the right, with a second bow below it
+U+119DA | ◌𑧚 | above | 0 | small | no | 1 | the vowel e: a slanting stroke that rises from the line to the left
+U+119DB | ◌𑧛 | above | 0 | small | no | 2 | the vowel ai: two slanting strokes that rise from the line to the left
+U+119DC | 𑧜 | letter | none | tall | no | 1 | the vowel sign o, after the letter: the sign aa with a slanting stroke above
+U+119DD | 𑧝 | letter | none | tall | no | 1 | the vowel sign au, after the letter: the sign aa with two slanting strokes above
+U+119DE | 𑧞 | letter | middle/top middle | normal | no | 1 | the nasal sign, after the letter: a ring high up
+U+119DF | 𑧟 | letter | top middle, bottom middle | normal | no | 2 | the sign for a final h, after the letter: two rings, one above the other
+U+119E0 | ◌𑧠 | below | 0 | small | yes | 1 | the sign that takes the vowel away: a stroke that runs down from the stem, with a small angle at the left and a leg to the right
+U+119E1 | 𑧡 | letter | none | normal | no | 1 | the sign avagraha: like Latin S
+U+119E2 | 𑧢 | letter | none | normal | no | 1 | the sign siddham: like a question mark without its dot, whose top turns in
+U+119E3 | 𑧣 | letter | none | normal | no | 1 | the line along the top alone
+U+119E4 | 𑧤 | letter | none | normal | no | 1 | the old vowel sign e, before the letter: a stem joined by a line along the top

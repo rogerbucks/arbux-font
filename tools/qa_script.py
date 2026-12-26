@@ -224,7 +224,7 @@ class Face:
 
 
 def complete(cfg, path):
-    want = {u for u in range(0x110000) if ud.script(chr(u)) == cfg["code"] and ud.category(chr(u)) not in ("Cn", "Co")}
+    want = {ord(c) for c in cfg.get("wanted", ())} or {u for u in range(0x110000) if ud.script(chr(u)) == cfg["code"] and ud.category(chr(u)) not in ("Cn", "Co")}
     miss = want - set(TTFont(path).getBestCmap())
     print(f"1 complete: {len(want) - len(miss)} of {len(want)} characters", "PASS" if not miss else "missing " + " ".join(f"{u:04X}" for u in sorted(miss)))
     return not miss
@@ -248,7 +248,7 @@ def word_list(cfg, n):
         text = open(cfg["words"], encoding="utf8").read()
     ws = {l.split("/")[0].strip() for l in text.splitlines()}
     ws = sorted(w for w in ws if 2 <= len(w) <= 9 and set(w) <= good)
-    return random.Random(7).sample(ws, n)
+    return random.Random(7).sample(ws, min(n, len(ws)))
 
 
 def distance(a, b):
@@ -351,6 +351,8 @@ def matching(cfg, path):
 
 def reading(script, cfg, path, n):
     if not cfg.get("ocr"):
+        if len(cfg["letters"]) > 3000:
+            print("2 reading: no word list uses mainly these characters. Check 3 compares each one with its closest look-alikes"); return True
         return matching(cfg, path)
     from multiprocessing import Pool
     words = word_list(cfg, n); sizes = [(12, 4), (16, 3), (40, 1)]; near = cfg.get("small", [12])       # sizes that count together as 12px
@@ -422,8 +424,53 @@ def compare(L, mine, others, rivals=None, holes=False, near=1.0):
     return out
 
 
+def shapes_many(cfg, path):
+    """The shape check for thousands of characters: each is held against the same one and its 8 closest rivals in every trusted font, one character at a time."""
+    from multiprocessing import get_context
+    global _one
+    L = cfg["letters"]; near = cfg["rivals"]; faces = [Face(path, 400, 16)] + [Face(f) for f in cfg["trusted"]]; n = 96; frames = []
+    for f in faces:                                        # the square that nearly all characters of this font fill, as in rasters()
+        box = [f.path(f.shape(c)[0][0][0]).computeTightBounds() for c in L[::25]]
+        frames.append([np.percentile([getattr(b, side)() for b in box], q) for side, q in (("left", 10), ("top", 10), ("right", 90), ("bottom", 90))])
+
+    def ink(k, c):
+        f = faces[k]; x0, y0, x1, y1 = frames[k]; g = f.shape(c)[0][0][0]
+        if not g:
+            return None
+        s = skia.Surface(n, n); d = s.getCanvas(); d.translate(n * 0.1, n * 0.9); d.scale(n * 0.8 / (x1 - x0), -n * 0.8 / (y1 - y0)); d.translate(-x0, -y0)
+        d.drawPath(f.path(g), skia.Paint(AntiAlias=True)); f.cache.clear(); return s.makeImageSnapshot().toarray()[:, :, 3] > 100
+    field = lambda a: ndimage.distance_transform_edt(~a).astype("f4")
+    far = lambda v: np.partition(v, k := int(len(v) * 0.93))[k] if len(v) else 99
+
+    def one(c):
+        R = near(c)[:9]; A = {(k, m): ink(k, m) for k in range(len(faces)) for m in (R if k else [c])}; F = {k: field(a) for k, a in A.items() if a is not None}; out = []
+        for me in range(len(faces)):                        # ours, then each trusted font against the others
+            a, fa = A[me, c], F.get((me, c)); others = [k for k in range(1, len(faces)) if k != me]
+            if a is None:
+                out.append(None); continue
+            d = {}
+            for m in R:
+                v = [max(far(x), far(y)) + (x.mean() + y.mean()) / 2 for k in others if A[k, m] is not None for x, y in [(fa[A[k, m]], F[k, m][a])]]
+                if v:
+                    d[m] = np.median(v)
+            best = min(d, key=d.get) if c in d else c; out.append(best if best != c else "")
+        return c, out
+    _one = one
+    with get_context("fork").Pool() as pool:
+        res = pool.map(_one_job, L, chunksize=40)
+    odd = [(c, o[0]) for c, o in res if o[0]]; usual = [sum(bool(o[k]) for _, o in res) for k in range(1, len(faces))]; seen = [sum(o[k] is not None for _, o in res) for k in range(1, len(faces))]
+    print(f"3 shape: characters that look more like another one than like themselves in the trusted fonts\n  " + " ".join(f"{c}>{b}" for c, b in odd[:150]))
+    print(f"  Arbux {len(odd)} of {len(L)}, each trusted font against the rest " + ", ".join(f"{u} of {s}" for u, s in zip(usual, seen)))
+    return len(odd) / len(L) > np.median([u / s for u, s in zip(usual, seen)])
+
+
+def _one_job(c): return _one(c)
+
+
 def shapes(cfg, path):
     """Passes when no more letters stand out than in a trusted font held against the others, which is what taste alone does."""
+    if len(cfg["letters"]) > 3000:
+        return shapes_many(cfg, path)
     L = cfg["letters"]; ref = cfg.get("ref", "\u05D1")
     near = cfg.get("rivals"); h = near is not None
     refs = [rasters(Face(f), L, ref, h) for f in cfg["trusted"]]; me = rasters(Face(path, 400, 16), L, ref, h)

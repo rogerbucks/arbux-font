@@ -1,0 +1,410 @@
+NUSHU: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Nushu signs are syllables. They are tall and narrow, taller than capitals, reach a little below the line and lean to the right. They are built from slanting strokes, arcs, pointed rings and dots.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+16FE1 | 𖿡 | letter | none | normal | yes | 3 | the repeat sign: a tall V with a curve that swings down from its right arm, and two dots at the left
+U+1B170 | 𛅰 | letter | none | normal | yes | 1 | one long stroke that leans to the right and bends left at its foot
+U+1B171 | 𛅱 | letter | none | normal | yes | 2 | a long stroke that bends left, with a shorter one under it
+U+1B172 | 𛅲 | letter | none | normal | yes | 1 | a leaning stroke crossed by a longer curve that ends in a hook to the left
+U+1B173 | 𛅳 | letter | none | normal | yes | 1 | like the Chinese sign for a person: a long stroke with a branch down to the right from its middle
+U+1B174 | 𛅴 | letter | none | normal | yes | 2 | two arcs back to back, the left one lower
+U+1B175 | 𛅵 | letter | none | normal | yes | 1 | a tall cross of two leaning strokes, like Latin X
+U+1B176 | 𛅶 | letter | none | normal | yes | 2 | one long leaning stroke with a dot at its left
+U+1B177 | 𛅷 | letter | none | normal | yes | 2 | one long stroke that bends to the left, with a dot at its right
+U+1B178 | 𛅸 | letter | none | normal | yes | 3 | a long leaning stroke with a short one on each side
+U+1B179 | 𛅹 | letter | none | normal | yes | 1 | a leaning stroke, a bow that turns back from its top, and a stem below
+U+1B17A | 𛅺 | letter | none | normal | yes | 2 | a cross like Latin X over a short stem
+U+1B17B | 𛅻 | letter | none | normal | yes | 1 | a long stroke that falls to the right, crossed by one stroke and met by a second one from the left
+U+1B17C | 𛅼 | letter | middle/top middle | normal | yes | 1 | a narrow pointed loop whose two ends cross below
+U+1B17D | 𛅽 | letter | none | normal | yes | 2 | a long stroke with a stem from its middle, and a dot at the right
+U+1B17E | 𛅾 | letter | none | normal | yes | 1 | a roof whose left side turns down into a long stem, with a short leg under the right side
+U+1B17F | 𛅿 | letter | none | normal | yes | 3 | one long leaning stroke with a dot on each side, the right one lower
+U+1B180 | 𛆀 | letter | none | normal | yes | 1 | a cross whose falling stroke ends on a third stroke at the lower right
+U+1B181 | 𛆁 | letter | bottom/middle middle | normal | yes | 1 | a pointed bend at the left and a round bow at the right that cross twice
+U+1B182 | 𛆂 | letter | middle/top middle | normal | yes | 1 | a cross whose upper right side is closed into a tall leaf
+U+1B183 | 𛆃 | letter | none | normal | yes | 1 | two leaning strokes joined by a short falling one
+U+1B184 | 𛆄 | letter | none | normal | yes | 2 | a long stroke with a stem from its middle, and a dot between their feet
+U+1B185 | 𛆅 | letter | none | normal | yes | 2 | a pointed roof over a stem
+U+1B186 | 𛆆 | letter | none | normal | yes | 1 | a long arc met by a leaning stroke that has a short leg
+U+1B187 | 𛆇 | letter | none | normal | yes | 1 | a long falling stroke crossed by two leaning ones
+U+1B188 | 𛆈 | letter | none | normal | yes/no | 2 | a V with a long right arm, and a dot at the left
+U+1B189 | 𛆉 | letter | none | normal | yes | 1 | two leaning strokes, and a stem that starts on the upper one and crosses the lower one
+U+1B18A | 𛆊 | letter | none | normal | yes | 3 | a long stroke that bends left, with two short ones under it
+U+1B18B | 𛆋 | letter | none | normal | yes | 2 | two bent strokes side by side, each with a roof that turns down into a stem
+U+1B18C | 𛆌 | letter | none | normal | yes | 4 | two arcs back to back, with a dot at the lower left and one at the upper right
+U+1B18D | 𛆍 | letter | none | normal | yes | 1 | a roof with a long stem at the left and a hook that turns up inside it at the right
+U+1B18E | 𛆎 | letter | none | normal | yes | 2 | a long falling stroke crossed by one stroke and met by a second one, with a dot below
+U+1B18F | 𛆏 | letter | none | normal | yes | 3 | a tall cross like Latin X, with a dot at the left and at the right
+U+1B190 | 𛆐 | letter | bottom/under middle | normal | yes | 3 | two arcs back to back over a pointed ring
+U+1B191 | 𛆑 | letter | none | normal | yes | 1 | a leaning stroke, a bow that turns back from its top, and a stem below that is crossed by a stroke
+U+1B192 | 𛆒 | letter | none | normal | yes | 2 | a roof with a long stem at the left and a short leg at the right, and a dot at the lower left
+U+1B193 | 𛆓 | letter | none | normal | yes/no | 3 | a V with a long right arm, a dot at the left and a dot inside
+U+1B194 | 𛆔 | letter | none | normal | yes | 1 | a long falling stroke crossed by two leaning ones and met by a third below
+U+1B195 | 𛆕 | letter | none | normal | yes | 3 | a long stroke with a branch down to the right, and a dot on each side
+U+1B196 | 𛆖 | letter | none | normal | yes | 1 | a tall cross whose two upper ends turn down
+U+1B197 | 𛆗 | letter | none | normal | yes | 1 | a falling stroke crossed by two leaning ones, ending on a third
+U+1B198 | 𛆘 | letter | middle middle/right | normal | yes | 1 | a roof with a long stem at the left, and a pointed ring at the end of its right side
+U+1B199 | 𛆙 | letter | none | normal | yes | 2 | two pointed roofs, one above the other
+U+1B19A | 𛆚 | letter | none | normal | yes | 1 | like Latin K, its lower leg turned up again at the right
+U+1B19B | 𛆛 | letter | none | normal | yes | 3 | a tall cross like Latin X, with two dots at the left
+U+1B19C | 𛆜 | letter | none | normal | yes | 3 | a V over two arcs that stand back to back
+U+1B19D | 𛆝 | letter | middle/top middle | normal | yes | 1 | a pointed roof whose two sides send strokes down that cross
+U+1B19E | 𛆞 | letter | none | normal | yes | 1 | two leaning strokes, and a stem across the lower one that turns up at its foot
+U+1B19F | 𛆟 | letter | middle/top middle | normal | yes | 2 | a narrow pointed loop whose ends cross below, with a short stroke at the left
+U+1B1A0 | 𛆠 | letter | none | normal | yes | 1 | like Latin Y with both arms turned down at their ends
+U+1B1A1 | 𛆡 | letter | none | normal | yes | 2 | a leaning stroke whose middle sends down a stem that turns up again, with a dot at the upper left
+U+1B1A2 | 𛆢 | letter | bottom left/middle | normal | yes | 1 | a wide V with a cross standing in it
+U+1B1A3 | 𛆣 | letter | none | normal | yes | 1 | two leaning strokes above, a long curve down through the lower one, and a falling stroke that crosses its foot
+U+1B1A4 | 𛆤 | letter | none | normal | yes | 1 | a stroke that bends twice, like Latin S with corners, crossed in the middle
+U+1B1A5 | 𛆥 | letter | middle left/middle | normal | yes | 1 | a roof with a stem at the left and a leg at the right, crossed by a leaning stroke
+U+1B1A6 | 𛆦 | letter | bottom/middle middle | normal | yes | 1 | two leaning strokes crossed by two falling ones, like a tilted number sign
+U+1B1A7 | 𛆧 | letter | none | normal | yes | 1 | a leaning stroke, and a falling one from its middle that crosses a second and ends on a third
+U+1B1A8 | 𛆨 | letter | none | normal | yes | 3 | two leaning strokes, and a stem that starts on the upper one and crosses the lower one, with a dot on each side of its foot
+U+1B1A9 | 𛆩 | letter | none | normal | yes | 1 | two leaning strokes, each with a bow that turns back from its top, joined by a short stem
+U+1B1AA | 𛆪 | letter | bottom/under left | normal | yes | 2 | a leaning stroke, a bow that turns back from its top, a stem below, and a pointed ring at the lower left
+U+1B1AB | 𛆫 | letter | none | normal | yes | 1 | a tall roof with two legs, crossed by a long stroke with a short branch to the right
+U+1B1AC | 𛆬 | letter | middle/top middle/right | normal | yes | 2 | a narrow pointed loop whose ends cross below, with a small cross at the left
+U+1B1AD | 𛆭 | letter | none | normal | yes | 4 | a pointed roof over three leaning strokes
+U+1B1AE | 𛆮 | letter | none | normal | yes | 3 | a roof whose left foot turns up again, over two leaning strokes
+U+1B1AF | 𛆯 | letter | none | normal | yes | 3 | a long arc met by a leaning stroke that has a short leg, with a dot above and a dot at the left
+U+1B1B0 | 𛆰 | letter | none | normal | yes | 4 | a cross like Latin X over a short stem, with a dot at the left and at the upper right
+U+1B1B1 | 𛆱 | letter | none | normal | yes | 2 | two crosses, the second lower and joined to the first by its foot, with a short stroke at the lower left
+U+1B1B2 | 𛆲 | letter | bottom/under left | normal | yes | 3 | a cross like Latin X over a short stem, with a pointed ring at the lower left
+U+1B1B3 | 𛆳 | letter | none | normal | yes | 3 | a leaning stroke, a bow that turns back from its top, and a stem below with a dot on each side
+U+1B1B4 | 𛆴 | letter | bottom middle/right | normal | yes | 1 | a long stroke that bends into a tilted box standing on a corner
+U+1B1B5 | 𛆵 | letter | none | normal | yes | 3 | a long bow crossed near its top and near its foot, with two dots at the right
+U+1B1B6 | 𛆶 | letter | bottom/middle middle | normal | yes | 1 | a cross standing between two strokes that meet below, where the left one curls up into a hook
+U+1B1B7 | 𛆷 | letter | none | normal | yes | 2 | a tick with a long right arm, over a leaning stroke with a bow that turns back and a stem below
+U+1B1B8 | 𛆸 | letter | none | normal | yes | 3 | a long falling stroke crossed by two leaning ones, with two dots at the left
+U+1B1B9 | 𛆹 | letter | none | normal | yes | 2 | a cross whose falling stroke ends on a third stroke, with a small pointed roof at the lower left
+U+1B1BA | 𛆺 | letter | none | normal | yes | 1 | one stroke that bends four times, like a snake with corners
+U+1B1BB | 𛆻 | letter | middle/top middle, middle middle | normal | yes | 1 | a tilted box with a bar inside, whose left side goes on down as a stem
+U+1B1BC | 𛆼 | letter | bottom middle/right | normal | yes | 2 | a cross whose falling stroke ends on a second leaning stroke, over a tilted box
+U+1B1BD | 𛆽 | letter | none | normal | yes | 1 | two long bows back to back, each crossed near its top, the left one also crossed near its foot
+U+1B1BE | 𛆾 | letter | none | normal | yes | 4 | a long leaning stroke with a short arc on each side and a small pointed roof at the lower left
+U+1B1BF | 𛆿 | letter | none | normal | yes | 4 | a V with a long right arm and a leaning stroke under it, with two dots at the left
+U+1B1C0 | 𛇀 | letter | middle/top middle/right, middle left/middle | normal | yes | 1 | a tilted box with a long stem through it
+U+1B1C1 | 𛇁 | letter | none | normal | yes | 3 | a long arc met by a leaning stroke that has a short leg, with a dot at the left and at the right
+U+1B1C2 | 𛇂 | letter | none | normal | yes | 1 | two leaning strokes, and a stem across the lower one that turns up at its foot and is crossed there
+U+1B1C3 | 𛇃 | letter | none | normal | yes | 2 | a tall roof with two legs and a cross inside
+U+1B1C4 | 𛇄 | letter | bottom/middle right, bottom/middle left/middle | normal | yes | 2 | a pointed bend and a round bow that cross twice, with a tall pointed ring at the right
+U+1B1C5 | 𛇅 | letter | none | normal | yes | 3 | a cross whose falling stroke ends on a third stroke, with a dot above the third stroke and one at the lower left
+U+1B1C6 | 𛇆 | letter | none | normal | yes | 3 | two leaning strokes joined by a short falling one, with a dot on each side of the join
+U+1B1C7 | 𛇇 | letter | middle/top middle/right | normal | yes | 3 | a leaning stroke with a bow that turns back from its top, both crossed by a long stem with a dot on each side of its foot
+U+1B1C8 | 𛇈 | letter | middle left/middle, bottom/middle middle/right | normal | yes | 1 | a tall diamond with a leaning bar inside
+U+1B1C9 | 𛇉 | letter | none | normal | yes | 2 | a leaning stroke, a bow that turns back from its top, a stem below, and a small cross at the lower left
+U+1B1CA | 𛇊 | letter | none | normal | yes | 1 | two leaning strokes crossed by a stem, which has a bent arm to the right
+U+1B1CB | 𛇋 | letter | middle/top middle | normal | yes | 3 | a narrow pointed loop whose ends cross below, with two dots at the lower left
+U+1B1CC | 𛇌 | letter | bottom middle/right | normal | yes | 2 | two leaning strokes on a long stem at the left, with a pointed ring at the lower right
+U+1B1CD | 𛇍 | letter | none | normal | yes | 2 | two leaning strokes joined by a short falling one, with a small cross at the lower left
+U+1B1CE | 𛇎 | letter | none | normal | yes | 1 | a stroke that bends twice, joined by a short bar to a falling stroke at the lower left
+U+1B1CF | 𛇏 | letter | none | normal | yes | 3 | a V with a long right arm, crossed by a long curved stem, with two dots at the right
+U+1B1D0 | 𛇐 | letter | none | normal | yes | 2 | two leaning strokes joined by a short falling one, with a double bow like the digit 3 turned round at the left
+U+1B1D1 | 𛇑 | letter | bottom/middle middle/right | normal | yes | 2 | a roof with a long stem at the left, over a narrow pointed loop whose ends cross
+U+1B1D2 | 𛇒 | letter | middle/top middle/right | normal | yes | 3 | a leaning stroke with a bow that turns back from its top, both crossed by a long stem, with an arc and a dot at the lower right
+U+1B1D3 | 𛇓 | letter | none | normal | yes | 1 | a stroke that bends twice, crossed by a long bar that ends on a falling stroke at the lower left
+U+1B1D4 | 𛇔 | letter | bottom/under left | normal | yes | 2 | a long falling stroke crossed by two leaning ones, with a pointed ring at the lower left
+U+1B1D5 | 𛇕 | letter | none | normal | yes | 3 | a long falling stroke crossed by one stroke and met by a second one, with a dot above and one at the left
+U+1B1D6 | 𛇖 | letter | bottom/under middle | normal | yes | 2 | a long falling stroke crossed by one stroke and met by a second one, with a pointed ring below
+U+1B1D7 | 𛇗 | letter | none | normal | yes | 3 | two leaning strokes joined by a short falling one, with an arc and a dot at the lower left
+U+1B1D8 | 𛇘 | letter | bottom/middle left/middle | normal | yes | 3 | a pointed bend and a round bow that cross twice, with two dots at the right
+U+1B1D9 | 𛇙 | letter | none | normal | yes | 1 | two long curves that cross in the middle, the right one with an arc turned down from its top
+U+1B1DA | 𛇚 | letter | middle/top left/middle | normal | yes | 2 | a roof with a stem at the left and a leg at the right, crossed by a leaning stroke, with a dot below
+U+1B1DB | 𛇛 | letter | none | normal | yes | 3 | two leaning strokes, and a stem that starts on the upper one and crosses the lower one, with a dot on each side between them
+U+1B1DC | 𛇜 | letter | bottom left | normal | yes | 2 | a roof with a long stem at the left and a short leg at the right, and a pointed ring at the left
+U+1B1DD | 𛇝 | letter | middle/top left/middle, bottom/middle middle/right | normal | yes | 1 | a diamond with a bar inside, whose two sides cross below and go on as legs
+U+1B1DE | 𛇞 | letter | none | normal | yes | 3 | a falling stroke crossed by two leaning ones and ending on a third, with a dot above and one at the left
+U+1B1DF | 𛇟 | letter | none | normal | yes | 5 | two leaning strokes with two dots between them, and a small pointed roof at the lower left
+U+1B1E0 | 𛇠 | letter | none | normal | yes | 4 | a long curve with two arms that rise to the right, a dot at the left and two dots at the right
+U+1B1E1 | 𛇡 | letter | middle/top middle | normal | yes | 3 | a pointed roof whose two sides send strokes down that cross, with a dot on each side at the top
+U+1B1E2 | 𛇢 | letter | none | normal | yes | 3 | a pointed roof over a V whose right arm is crossed, with a short stroke at the lower left
+U+1B1E3 | 𛇣 | letter | middle/top middle | normal | yes | 3 | a roof with a stem at the left and a leg at the right, crossed by a leaning stroke, with two dots at the left
+U+1B1E4 | 𛇤 | letter | none | normal | yes | 3 | three leaning strokes on a long stem that starts at the top one, with a dot on each side of its foot
+U+1B1E5 | 𛇥 | letter | none | normal | yes | 2 | three leaning strokes joined by a stem, with a small pointed roof at the lower left
+U+1B1E6 | 𛇦 | letter | none | normal | yes | 4 | a cross like Latin X over a V, with a dot in the V and one at the lower left
+U+1B1E7 | 𛇧 | letter | none | normal | yes | 2 | three leaning strokes joined by a stem, with a small cross at the lower left
+U+1B1E8 | 𛇨 | letter | none | normal | yes | 4 | two leaning strokes and a stem, with a dot at the right, and an arc and a dot at the lower left
+U+1B1E9 | 𛇩 | letter | none | normal | yes | 3 | two pointed roofs side by side that share a long curved leg, with a dot between them and one below the left
+U+1B1EA | 𛇪 | letter | middle middle, bottom/middle middle/right | normal | yes | 1 | an arc at the left that touches a tall diamond with a leaning bar inside
+U+1B1EB | 𛇫 | letter | bottom/middle middle/right, bottom middle/right | normal | yes | 1 | a long falling stroke crossed near its top, whose lower half is the side of a diamond with a bar inside
+U+1B1EC | 𛇬 | letter | middle left/middle | normal | yes | 3 | a roof with a stem at the left and a leg at the right, crossed by a leaning stroke, with two dots at the right
+U+1B1ED | 𛇭 | letter | none | normal | yes | 2 | two falling strokes, each crossed by two leaning ones, the right one larger and higher
+U+1B1EE | 𛇮 | letter | middle right | normal | yes | 1 | two long curves that cross in the middle, with a pointed ring hanging from the top of the right one
+U+1B1EF | 𛇯 | letter | none | normal | yes | 4 | a leaning stroke, and below it a second one with a stem that has a short branch, with two dots between them
+U+1B1F0 | 𛇰 | letter | bottom middle/right | normal | yes | 3 | a cross whose falling stroke ends in a large pointed ring, with a dot on each side
+U+1B1F1 | 𛇱 | letter | middle/top right, middle left | normal | yes | 3 | a long stroke with a branch down to the right, and a pointed ring on each side
+U+1B1F2 | 𛇲 | letter | middle/top middle, bottom/middle middle/right | normal | yes | 2 | a tall diamond with a leaning bar inside, and a falling stroke at the lower left
+U+1B1F3 | 𛇳 | letter | bottom/middle middle/right | normal | yes | 3 | a tick with a long right arm, over a narrow pointed loop whose ends cross, with a short stroke at the left
+U+1B1F4 | 𛇴 | letter | middle/top middle/right | normal | yes | 3 | a pointed loop whose ends cross, the left end standing on a falling stroke, with a dot on each side of it
+U+1B1F5 | 𛇵 | letter | bottom/under middle | normal | yes | 3 | two leaning strokes and a stem that ends in a loop, with a short stroke on each side
+U+1B1F6 | 𛇶 | letter | none | normal | yes | 4 | a V over a pointed roof, with a dot on each side
+U+1B1F7 | 𛇷 | letter | bottom right, bottom/under left | normal | yes | 3 | a V with a long right arm over two pointed rings
+U+1B1F8 | 𛇸 | letter | bottom/under middle | normal | yes | 2 | a long falling stroke with three leaning strokes at its left, and a pointed ring below
+U+1B1F9 | 𛇹 | letter | none | normal | yes | 3 | like Latin K, its lower leg turned up again at the right, with two dots inside
+U+1B1FA | 𛇺 | letter | none | normal | yes | 6 | one long leaning stroke with two dots at the left and three at the right
+U+1B1FB | 𛇻 | letter | bottom/middle middle, bottom middle/right | normal | yes | 1 | like Latin K, its lower leg turned up again at the right, with a cross inside that makes a small diamond
+U+1B1FC | 𛇼 | letter | none | normal | yes | 3 | three leaning strokes joined by a stem, with two dots at the lower left
+U+1B1FD | 𛇽 | letter | none | normal | yes | 4 | two leaning strokes, each with a bow that turns back from its top, and two dots between them
+U+1B1FE | 𛇾 | letter | none | normal | yes | 2 | two roofs side by side, each with a long stem at the left and a short leg at the right, the right one higher
+U+1B1FF | 𛇿 | letter | none | normal | yes | 3 | a falling stroke crossed by two leaning ones, with a small pointed roof on a stem at the lower left
+U+1B200 | 𛈀 | letter | none | normal | yes | 2 | two crosses, the second lower and joined to the first by its foot, with a small pointed roof at the lower left
+U+1B201 | 𛈁 | letter | middle/top middle, bottom middle | normal | yes | 2 | two narrow pointed loops whose ends cross, one above the other
+U+1B202 | 𛈂 | letter | bottom left | normal | yes | 3 | two bent strokes side by side, each with a roof that turns down into a stem, and a pointed ring at the left
+U+1B203 | 𛈃 | letter | none | normal | yes | 4 | a cross with a longer falling stroke and a dot on each side, and a small cross at the lower left
+U+1B204 | 𛈄 | letter | none | normal | yes | 1 | two bent strokes that cross in the middle, like a turning wheel with four arms
+U+1B205 | 𛈅 | letter | top middle/right, middle/top left/middle, middle middle/right, bottom/middle left/middle | normal | yes | 1 | a tilted box divided by a cross, whose upright goes on down as a stem
+U+1B206 | 𛈆 | letter | none | normal | yes | 2 | a pointed roof over three leaning strokes joined by a stem
+U+1B207 | 𛈇 | letter | none | normal | yes | 4 | two pointed roofs, one above the other, with an arc and a dot at the lower left
+U+1B208 | 𛈈 | letter | bottom/under left | normal | yes | 2 | three leaning strokes joined by a stem, with a pointed ring at the lower left
+U+1B209 | 𛈉 | letter | middle/top middle | normal | yes | 2 | a roof with a stem at the left and a leg at the right, crossed by a leaning stroke, with a small cross at the left
+U+1B20A | 𛈊 | letter | middle/top middle/right, bottom/middle left/middle | normal | yes | 2 | two narrow pointed loops whose ends cross, the right one higher than the left one
+U+1B20B | 𛈋 | letter | none | normal | yes | 2 | a stroke that bends twice, and at its left a falling stroke crossed by two leaning ones
+U+1B20C | 𛈌 | letter | top middle/right, middle/top left/middle, middle middle/right, bottom/middle left/middle | normal | yes | 1 | a tilted box divided by a cross, whose upright goes on above and below
+U+1B20D | 𛈍 | letter | none | normal | yes | 3 | three leaning strokes joined by a stem, with a short stroke on each side
+U+1B20E | 𛈎 | letter | middle/top middle, bottom/middle middle/right, bottom/middle left/middle, bottom middle | normal | yes | 1 | a tall diamond divided in four by a cross
+U+1B20F | 𛈏 | letter | bottom/middle middle/right | normal | yes | 4 | a narrow triangle that stands on its corner, with three dots at the lower left
+U+1B210 | 𛈐 | letter | bottom/middle middle | normal | yes | 3 | two leaning strokes crossed by two falling ones, like a tilted number sign, with a dot on each side
+U+1B211 | 𛈑 | letter | none | normal | yes | 3 | a pointed roof over two leaning strokes, each with a bow that turns back from its top
+U+1B212 | 𛈒 | letter | none | normal | yes | 1 | two long bows back to back, each crossed near its top and near its foot
+U+1B213 | 𛈓 | letter | middle/top middle | normal | yes | 2 | a pointed loop whose ends cross, over a small sign of two bars joined by a stem
+U+1B214 | 𛈔 | letter | bottom middle/right | normal | yes | 2 | a cross whose falling stroke ends on a second leaning stroke, over a pointed loop whose ends cross
+U+1B215 | 𛈕 | letter | bottom/middle left/middle, bottom/middle middle/right | normal | yes | 1 | a stroke that bends four times like a snake with corners, with a falling stroke through its middle
+U+1B216 | 𛈖 | letter | top middle/right, middle/top left/middle, middle middle/right, bottom/middle left/middle | normal | yes | 1 | a tilted box divided by a cross, on a stem that is crossed again near its foot
+U+1B217 | 𛈗 | letter | middle middle, bottom/middle middle/right | normal | yes | 1 | a tall diamond with a leaning bar inside, and a double bow like the digit 3 turned round at its left
+U+1B218 | 𛈘 | letter | middle/top middle, bottom/middle middle/right | normal | yes | 3 | a tall diamond with a leaning bar inside, with an arc and a dot at the lower left
+U+1B219 | 𛈙 | letter | middle/top middle | normal | yes | 4 | a roof with a stem at the left and a leg at the right, crossed by a leaning stroke, with a short falling stroke between two dots at the left
+U+1B21A | 𛈚 | letter | none | normal | yes | 1 | two bent strokes, one above the other, joined by a short stem
+U+1B21B | 𛈛 | letter | top middle/right, middle/top left/middle, middle middle/right, bottom/middle left/middle | normal | yes | 2 | a tilted box divided by a cross, whose upright goes on above and below, with a dot at the lower right
+U+1B21C | 𛈜 | letter | none | normal | yes | 5 | a cross with a longer falling stroke, a short stroke under it, two dots at the right, and a small pointed roof at the lower left
+U+1B21D | 𛈝 | letter | none | normal | yes | 4 | a cross whose falling stroke ends on a third stroke, with two dots, and a double bow like the digit 3 turned round at the left
+U+1B21E | 𛈞 | letter | middle/top middle, bottom/middle middle/right | normal | yes | 2 | a diamond with a bar inside, whose two sides cross below and go on as legs, with a small pointed roof at the left
+U+1B21F | 𛈟 | letter | none | normal | yes | 4 | a cross whose falling stroke ends on a third stroke, with a dot above and one at the left, and a small pointed roof at the lower left
+U+1B220 | 𛈠 | letter | none | normal | yes | 3 | three leaning strokes joined by a stem, with a small pointed roof on a stem at the lower left
+U+1B221 | 𛈡 | letter | middle/top middle, bottom middle | normal | yes | 3 | two narrow pointed loops whose ends cross, one above the other, with a dot at the upper left
+U+1B222 | 𛈢 | letter | none | normal | yes | 4 | a V with a long right arm and two dots, over a falling stroke crossed by two leaning ones
+U+1B223 | 𛈣 | letter | none | normal | yes | 5 | a long arc met by a leaning stroke that has a short leg, with four dots around them
+U+1B224 | 𛈤 | letter | none | normal | yes | 3 | a tick with a long right arm, a leaning stroke with a bow that turns back, a crossed stem below, and a short stroke at the left
+U+1B225 | 𛈥 | letter | none | normal | yes | 3 | a stroke that bends twice, crossed by a long bar that ends on a falling stroke, with a dot on each side below
+U+1B226 | 𛈦 | letter | none | normal | yes | 2 | a roof with a long stem and a hook that turns up inside it, with a small stem crossed by two bars at the left
+U+1B227 | 𛈧 | letter | bottom middle/right | normal | yes | 5 | a leaning stroke with three dots around it, over a narrow pointed loop whose ends cross
+U+1B228 | 𛈨 | letter | middle middle/right | normal | yes | 1 | two long curves that cross in the middle, joined at the right by a line that bends in twice
+U+1B229 | 𛈩 | letter | bottom/middle middle, bottom middle/right | normal | yes | 2 | a pointed roof over a diamond with a leaning bar inside
+U+1B22A | 𛈪 | letter | none | normal | yes | 4 | a leaning stroke, a bow that turns back from its top and a stem with a dot on each side, with a small pointed roof at the lower left
+U+1B22B | 𛈫 | letter | middle/top middle, bottom/middle middle/right | normal | yes | 2 | a diamond with a bar inside, whose two sides cross below and go on as legs, with a small cross at the left
+U+1B22C | 𛈬 | letter | none | normal | yes | 3 | three leaning strokes joined by a stem, the lowest with a bow that turns back, and a dot on each side
+U+1B22D | 𛈭 | letter | middle/top middle, bottom/middle middle/right | normal | yes | 3 | a tall diamond with a leaning bar inside, with two dots at the lower left
+U+1B22E | 𛈮 | letter | middle/top middle | normal | yes | 3 | a narrow pointed loop whose ends cross, with a dot, over a falling stroke crossed by two leaning ones
+U+1B22F | 𛈯 | letter | middle/top middle | normal | yes | 5 | a narrow pointed loop whose ends cross, over four dots
+U+1B230 | 𛈰 | letter | bottom middle/right | normal | yes | 3 | a cross whose falling stroke ends on a pointed loop below, with a dot on each side
+U+1B231 | 𛈱 | letter | none | normal | yes | 2 | a pointed roof whose right side goes down as a long stem with three arms to the right, and a small pointed roof at the left
+U+1B232 | 𛈲 | letter | bottom/middle middle, bottom/middle middle | normal | yes | 2 | a pointed roof over a tilted box with a bar inside, whose left side goes on down as a stem
+U+1B233 | 𛈳 | letter | none | normal | yes | 5 | a long leaning stroke crossed by a wide bowl, with four dots around them
+U+1B234 | 𛈴 | letter | bottom/under left | normal | yes | 2 | two leaning strokes, and a stem across the lower one that turns up at its foot and is crossed there, with a pointed ring at the lower left
+U+1B235 | 𛈵 | letter | none | normal | yes | 2 | a tall roof with two legs, crossed by a long stroke with a branch, over a small pointed roof
+U+1B236 | 𛈶 | letter | middle/top middle, bottom/middle middle/right | normal | yes | 2 | a tall diamond with a leaning bar inside, with a small cross at the lower left
+U+1B237 | 𛈷 | letter | bottom left | normal | yes | 2 | three leaning strokes joined by a stem, with a narrow pointed loop at the lower left
+U+1B238 | 𛈸 | letter | bottom left/middle | normal | yes | 2 | two leaning strokes and a stem, with a small tilted number sign at the lower left
+U+1B239 | 𛈹 | letter | bottom left | normal | yes | 2 | a roof with a long stem at the left that has two arms, the lower one turned down, and a pointed ring at the left
+U+1B23A | 𛈺 | letter | none | normal | yes | 2 | a tick with a long right arm, a long falling stroke crossed by it and by two leaning ones, and a small pointed roof at the lower left
+U+1B23B | 𛈻 | letter | none | normal | yes | 4 | two leaning strokes and a stem with a dot on each side, and a small pointed roof at the lower left
+U+1B23C | 𛈼 | letter | middle/top middle/right | normal | yes | 5 | a leaning stroke with a bow that turns back, both crossed by a long stem, with four dots around them
+U+1B23D | 𛈽 | letter | none | normal | yes | 2 | three leaning strokes, and a stem that turns up at its foot and is crossed there, with a short stroke at the lower left
+U+1B23E | 𛈾 | letter | bottom/middle middle, bottom middle/right | normal | yes | 3 | a long falling stroke and a leaning one that together with a bent side close a diamond with a bar inside, with two dots at the upper left
+U+1B23F | 𛈿 | letter | none | normal | yes | 3 | a tick with a long right arm, a long stem crossed by it and by two leaning strokes, and two dots at the lower right
+U+1B240 | 𛉀 | letter | none | normal | yes | 5 | a pointed roof over a leaning stroke with a dot on each side, and a small pointed roof at the lower left
+U+1B241 | 𛉁 | letter | middle/top left/middle, bottom/middle middle/right | normal | yes | 3 | a tall diamond with a leaning bar inside, over two dots
+U+1B242 | 𛉂 | letter | none | normal | yes | 2 | a stem crossed by two leaning strokes, over a small roof with a long stem and a hook that turns up inside it
+U+1B243 | 𛉃 | letter | none | normal | yes | 5 | two leaning strokes and a stem, with a dot and a short stroke on each side
+U+1B244 | 𛉄 | letter | top middle, middle/top left/middle, middle/top middle/right, bottom/middle left/middle | normal | yes | 1 | a tilted box divided by a cross, whose upright goes on down through one leaning stroke to another
+U+1B245 | 𛉅 | letter | bottom/middle middle/right | normal | yes | 4 | a long curve with two arms that rise to the right, over a narrow pointed loop, with a dot above and one at the left
+U+1B246 | 𛉆 | letter | none | normal | yes | 2 | two strokes that each bend twice, one at the upper right and one at the lower left, each with a short bar inside
+U+1B247 | 𛉇 | letter | bottom/middle right, bottom/middle left | normal | yes | 4 | a V over a pointed roof, with a pointed ring on each side
+U+1B248 | 𛉈 | letter | none | normal | yes | 5 | a leaning stroke, and below it a second one with a stem that has a short branch, with two dots between them and a small pointed roof at the lower left
+U+1B249 | 𛉉 | letter | none | normal | yes | 3 | a pointed roof over three leaning strokes joined by a stem, with a small cross at the lower left
+U+1B24A | 𛉊 | letter | none | normal | yes | 5 | a tick with a long right arm, a leaning stroke with a bow that turns back, a stem with a dot on each side, and a short stroke at the left
+U+1B24B | 𛉋 | letter | top middle/right, middle/top left/middle, middle/top middle/right, middle middle | normal | yes | 2 | a tilted box divided by a cross, whose upright goes on above and below, with a small pointed roof at the lower left
+U+1B24C | 𛉌 | letter | none | normal | yes | 3 | three leaning strokes joined by a stem, with a small cross on each side
+U+1B24D | 𛉍 | letter | none | normal | yes | 5 | a pointed roof with a dot on each side, over two leaning strokes, each with a bow that turns back from its top
+U+1B24E | 𛉎 | letter | none | normal | yes | 6 | two leaning strokes, each with a bow that turns back, and two dots between them, with an arc and a dot at the lower left
+U+1B24F | 𛉏 | letter | middle middle, bottom/under left | normal | yes | 4 | two leaning strokes joined by two falling ones, with a dot on each side and a pointed ring at the lower left
+U+1B250 | 𛉐 | letter | middle/top middle, bottom/under left | normal | yes | 4 | a pointed loop whose ends cross, standing on a falling stroke, with two dots and a pointed ring at the lower left
+U+1B251 | 𛉑 | letter | middle/top middle, bottom middle, bottom/under middle/right | normal | yes | 2 | a pointed loop whose ends cross, over a small diamond with a bar inside
+U+1B252 | 𛉒 | letter | none | normal | yes | 5 | three leaning strokes on a long falling stroke, over four dots
+U+1B253 | 𛉓 | letter | bottom/under left | normal | yes | 6 | a cross like Latin X with four dots around it, and a pointed ring at the lower left
+U+1B254 | 𛉔 | letter | bottom middle/right | normal | yes | 3 | a stem crossed by two leaning strokes, over a pointed loop whose ends cross, with a small cross at the lower left
+U+1B255 | 𛉕 | letter | middle right, middle left | normal | yes | 3 | a cross whose right side is closed into a tall leaf, with a pointed ring at the left and three short strokes that meet below it
+U+1B256 | 𛉖 | letter | none | normal | yes | 6 | two Vs with long right arms, one above the other, each with a dot inside and one at the left
+U+1B257 | 𛉗 | letter | middle/top middle | normal | yes | 4 | a pointed loop whose crossed ends are cut by a third stroke, over a leaning stroke on a stem with a dot on each side
+U+1B258 | 𛉘 | letter | none | normal | yes | 5 | a cross like Latin X with four dots around it, and a double bow from its foot, one half to the left and one to the right
+U+1B259 | 𛉙 | letter | top middle, middle left | normal | yes | 3 | a cross with two more leaning strokes on its falling stroke, and two pointed rings, one above and one at the left
+U+1B25A | 𛉚 | letter | none | normal | yes | 4 | three leaning strokes joined by a stem, with a double bow like the digit 3 and two dots at the left
+U+1B25B | 𛉛 | letter | middle/top middle, bottom/middle middle/right, bottom left | normal | yes | 2 | a tall diamond with a leaning bar inside, and a narrow pointed loop at the lower left
+U+1B25C | 𛉜 | letter | bottom/middle middle | normal | yes | 3 | two bent strokes that cross twice and close a small diamond, with an angle at each side that points inward
+U+1B25D | 𛉝 | letter | none | normal | yes | 7 | a pointed roof over a leaning stroke, with two dots at the left and three at the right
+U+1B25E | 𛉞 | letter | middle/top left/middle, bottom/middle right, bottom/under middle | normal | yes | 3 | an empty diamond over two pointed rings
+U+1B25F | 𛉟 | letter | bottom middle/right | normal | yes | 3 | a leaning stroke with a bow that turns back, joined by a short stem to a pointed loop whose ends cross, with a dot on each side
+U+1B260 | 𛉠 | letter | middle left/middle | normal | yes | 4 | a cross standing in a wide V, over a leaning stroke with a bow that turns back, with two dots at the right
+U+1B261 | 𛉡 | letter | bottom middle/right | normal | yes | 3 | a stem crossed by two leaning strokes, over a pointed loop whose ends cross, with a small pointed roof at the lower left
+U+1B262 | 𛉢 | letter | none | normal | yes | 5 | two leaning strokes joined by a short falling one, with a double bow like the digit 3 turned round at the left and three dots below
+U+1B263 | 𛉣 | letter | middle/top middle, bottom/middle middle/right | normal | yes | 4 | a tall diamond with a leaning bar inside, with an arc and a dot at the lower left and a dot below
+U+1B264 | 𛉤 | letter | none | normal | yes | 6 | two long leaning curves, one above the other, each met by a falling stroke with a dot on both sides
+U+1B265 | 𛉥 | letter | middle/top left/middle | normal | yes | 1 | a tilted box over a leaning stroke, crossed by a stem that bends up and down again like Latin N
+U+1B266 | 𛉦 | letter | middle/top middle/right, bottom/middle left, bottom middle/right | normal | yes | 3 | two pointed loops whose ends cross, one above the other, with a pointed ring at the left
+U+1B267 | 𛉧 | letter | middle/top middle, bottom/under middle | normal | yes | 2 | a pointed roof whose two sides send strokes down that cross, over a wide V with a cross standing in it
+U+1B268 | 𛉨 | letter | top middle/right, middle/top left/middle, middle/top middle/right, middle middle | normal | yes | 2 | a tilted box divided by a cross, whose upright goes on down as a stem, with a small pointed roof at the lower left
+U+1B269 | 𛉩 | letter | none | normal | yes | 5 | a leaning stroke, a bow that turns back from its top and a stem with a dot on each side, with a small pointed roof on a stem at the lower left
+U+1B26A | 𛉪 | letter | middle/top middle | normal | yes | 6 | a pointed loop whose ends cross, over four dots, with a short stroke at the left
+U+1B26B | 𛉫 | letter | bottom/middle middle/right | normal | yes | 4 | a narrow triangle that stands on its corner, with a small cross at its left and three dots below
+U+1B26C | 𛉬 | letter | none | normal | yes | 1 | two bent strokes with a bar between them, all crossed by a long leaning stroke
+U+1B26D | 𛉭 | letter | middle/top middle | normal | yes | 5 | a pointed loop whose ends cross, over a short stem, with a dot on each side and a small pointed roof at the lower left
+U+1B26E | 𛉮 | letter | none | normal | yes | 4 | three leaning strokes on a long falling stroke, over a wide V with a dot inside and one at the left
+U+1B26F | 𛉯 | letter | none | normal | yes | 4 | three leaning strokes joined by a stem, with a short leaning stroke on a stem and two dots at the lower left
+U+1B270 | 𛉰 | letter | none | normal | yes | 4 | a V with two dots, over a leaning bar from which three legs hang
+U+1B271 | 𛉱 | letter | middle/top middle/right, middle left/middle | normal | yes | 4 | two pointed loops whose ends cross, side by side, each over a short stem, the right one higher
+U+1B272 | 𛉲 | letter | middle/top middle | normal | yes | 2 | a tilted box with a deep notch in its foot, over a small sign of two bars joined by a stem
+U+1B273 | 𛉳 | letter | bottom/middle left | normal | yes | 4 | two pointed roofs, one above the other, with a pointed ring and a smaller roof at the left
+U+1B274 | 𛉴 | letter | middle/top left/middle, middle middle | normal | yes | 2 | a diamond with a bar inside, whose left side goes on down to a foot that turns up and is crossed there, with a falling stroke at the lower left
+U+1B275 | 𛉵 | letter | bottom/middle left | normal | yes | 3 | two crosses, the second lower and joined to the first by its foot, with a pointed ring at the left and a small pointed roof below
+U+1B276 | 𛉶 | letter | bottom middle/right | normal | yes | 3 | two leaning strokes and a stem, over a pointed loop whose ends cross, with a dot on each side
+U+1B277 | 𛉷 | letter | bottom left | normal | yes | 2 | a roof with a long stem at the left, over a smaller roof with three legs, with a pointed ring at the left
+U+1B278 | 𛉸 | letter | middle/top left/middle, bottom/middle middle | normal | yes | 4 | a tall diamond with a leaning bar inside, with three dots at the lower right
+U+1B279 | 𛉹 | letter | top middle/right, middle/top middle, middle/top right, middle middle | normal | yes | 2 | a tilted box divided by a cross, whose upright goes on above and below, with a double bow like the digit 3 turned round at the left
+U+1B27A | 𛉺 | letter | top middle/right, middle/top left/middle, middle middle/right, bottom/middle left/middle | normal | yes | 1 | a tilted box divided by a cross, on a stem that is crossed below by a stroke that turns down at the right
+U+1B27B | 𛉻 | letter | middle/top left/middle, bottom/middle middle | normal | yes | 3 | a tall diamond with a leaning bar inside, over a leaning stroke, with a small pointed roof at the lower left
+U+1B27C | 𛉼 | letter | none | normal | yes | 6 | a roof whose left foot turns up again, with two dots, over three leaning strokes
+U+1B27D | 𛉽 | letter | none | normal | yes | 5 | a tick with a long right arm, over two leaning strokes joined by a stem with a dot on each side, with a falling stroke at the lower left
+U+1B27E | 𛉾 | letter | middle/top right, middle left, bottom/under middle | normal | yes | 4 | a long stroke with a branch down to the right, with a pointed ring on each side and one below
+U+1B27F | 𛉿 | letter | bottom left/middle | normal | yes | 4 | two leaning strokes joined by a stem with a dot on each side, with a small bow crossed by a falling stroke at the lower left
+U+1B280 | 𛊀 | letter | none | normal | yes | 3 | a leaning stroke over a roof with two legs, crossed by a long stroke with a branch, and a short stroke on each side
+U+1B281 | 𛊁 | letter | middle/top middle, bottom/middle middle, bottom middle/right | normal | yes | 2 | a pointed loop whose ends cross, over a small diamond with a bar inside whose two sides cross below
+U+1B282 | 𛊂 | letter | none | normal | yes | 7 | a long leaning stroke with two dots at the left and three at the right, and a small pointed roof at the lower left
+U+1B283 | 𛊃 | letter | none | normal | yes | 5 | three small crosses in a column between two arcs
+U+1B284 | 𛊄 | letter | none | normal | yes | 4 | like Latin K with a double bow like the digit 3 at its right, and three dots between them
+U+1B285 | 𛊅 | letter | bottom/middle right, bottom left/middle | normal | yes | 3 | two leaning strokes and a stem, with a narrow pointed loop at the right and one at the lower left
+U+1B286 | 𛊆 | letter | bottom/middle middle, bottom middle/right | normal | yes | 2 | a tilted roof with a short stroke on top, over a tilted box with a bar inside
+U+1B287 | 𛊇 | letter | middle/top left/middle, middle middle | normal | yes | 2 | a diamond with a bar inside, whose left side goes on down to a foot that turns up and is crossed there, with a small pointed roof at the lower left
+U+1B288 | 𛊈 | letter | middle left/middle, bottom middle/right, bottom/under middle/right | normal | yes | 2 | a cross standing in a wide V, over a tilted box with a bar inside
+U+1B289 | 𛊉 | letter | middle middle/right, bottom/middle middle/right | normal | yes | 4 | a long falling stroke and a leaning one that together with a bent side close a diamond with a bar inside, with two dots and a small pointed roof at the left
+U+1B28A | 𛊊 | letter | middle/top left/middle, middle left/middle | normal | yes | 3 | a tilted box with a bar inside, whose left side goes on down and bends twice, with a dot on each side of its foot
+U+1B28B | 𛊋 | letter | none | normal | yes | 6 | a cross like Latin X with four dots around it, and a small stem on two bars at the lower left
+U+1B28C | 𛊌 | letter | bottom middle, bottom/under middle/right | normal | yes | 2 | three leaning strokes on a long falling stroke, over a small box with a bar inside
+U+1B28D | 𛊍 | letter | bottom/under left | normal | yes | 3 | a stem crossed by two leaning strokes, over a small roof with a long stem and a hook inside it, with a pointed ring at the lower left
+U+1B28E | 𛊎 | letter | middle/top middle | normal | yes | 2 | a tilted box with a deep notch in its foot, over a stem crossed by a stroke that turns down at the right
+U+1B28F | 𛊏 | letter | none | normal | yes | 6 | a stem crossed by one leaning stroke and ending on a second, with a third below, two dots, and a small cross on a stem at the lower left
+U+1B290 | 𛊐 | letter | none | normal | yes | 3 | a stem crossed by two leaning strokes, over a small roof with a long stem and a hook inside it, with a small double bow at the left
+U+1B291 | 𛊑 | letter | none | normal | yes | 5 | three leaning strokes joined by a stem, with a double bow like the digit 3 turned round at the left and three dots below
+U+1B292 | 𛊒 | letter | none | normal | yes | 5 | a pointed roof with a dot on each side, over a tilted roof with two legs and a cross inside
+U+1B293 | 𛊓 | letter | bottom/middle middle, bottom/middle middle/right | normal | yes | 4 | a pointed roof with a dot on each side, over a diamond with a bar inside whose two sides cross below and go on as legs
+U+1B294 | 𛊔 | letter | bottom right, bottom left | normal | yes | 5 | a long stem crossed by two leaning bars, with two dots above and a pointed ring on each side below
+U+1B295 | 𛊕 | letter | middle/top left/middle, bottom/middle middle | normal | yes | 3 | a diamond with a bar inside, whose two sides cross below and go on as legs, with a small pointed roof on each side
+U+1B296 | 𛊖 | letter | bottom/middle middle/right, bottom/under middle/right | normal | yes | 3 | a cross whose falling stroke ends on a tilted box with a bar inside, with a dot on each side
+U+1B297 | 𛊗 | letter | bottom/middle middle, bottom/middle middle/right | normal | yes | 4 | a pointed roof over a diamond with a bar inside whose two sides cross below and go on as legs, with a dot on each side
+U+1B298 | 𛊘 | letter | middle/top middle | normal | yes | 4 | a tilted box with a deep notch in its foot, over a V with a dot inside and one at the left
+U+1B299 | 𛊙 | letter | bottom/middle middle | normal | yes | 6 | a pointed bend and a round bow that cross twice, with a short stroke on top and five dots around them
+U+1B29A | 𛊚 | letter | middle/top middle/right, middle left/middle, bottom/middle middle/right, bottom/middle left/middle | normal | yes | 3 | a leaning bar over a tilted box divided by a cross, whose upright goes on down as a stem with a dot on each side
+U+1B29B | 𛊛 | letter | none | normal | yes | 7 | a tick with a long right arm, over a cross with four dots around it, with a falling stroke at the lower left
+U+1B29C | 𛊜 | letter | bottom/middle right, bottom left/middle | normal | yes | 3 | a leaning stroke, a bow that turns back from its top and a stem, with a narrow pointed loop at the right and one at the lower left
+U+1B29D | 𛊝 | letter | none | normal | yes | 3 | two leaning strokes and a stem that also crosses a tilted roof with two legs, with a dot on each side
+U+1B29E | 𛊞 | letter | middle/top middle/right, bottom/middle left/middle | normal | yes | 4 | a leaning bar over a tilted box, with a long stem through the box, a short stroke at the lower left and two dots at the lower right
+U+1B29F | 𛊟 | letter | bottom/middle middle/right, bottom middle | normal | yes | 4 | a cross whose falling stroke goes down through a tilted box, with three dots at the lower left
+U+1B2A0 | 𛊠 | letter | middle middle/right, bottom/middle right, bottom/middle left | normal | yes | 3 | a tall cross like Latin X, with a pointed ring at the left and a small box with a bar inside at the right
+U+1B2A1 | 𛊡 | letter | bottom/middle left/middle | normal | yes | 5 | a narrow triangle that stands on its corner, with a short stem crossed by two bars at the right and three dots below
+U+1B2A2 | 𛊢 | letter | middle/top middle, bottom/middle middle/right | normal | yes | 4 | a tall diamond with a bar inside, whose left side starts from a point far to the left, with three dots at the lower right
+U+1B2A3 | 𛊣 | letter | bottom/middle middle/right, bottom/middle left/middle | normal | yes | 2 | a bar crossed by two short strokes, over a box on a longer bar, with two legs that part below
+U+1B2A4 | 𛊤 | letter | bottom/middle middle/right, bottom middle/right | normal | yes | 4 | a tick with a long right arm, over a tilted box with a bar inside, with an arc and a dot at the lower left
+U+1B2A5 | 𛊥 | letter | middle middle/right, bottom/middle middle/right, bottom/under left | normal | yes | 4 | a long falling stroke and a leaning one that together with a bent side close a diamond with a bar inside, with two dots and a pointed ring at the left
+U+1B2A6 | 𛊦 | letter | none | normal | yes | 2 | a tilted roof with a short stroke on top, over a stroke that bends four times like a snake with corners
+U+1B2A7 | 𛊧 | letter | bottom left/middle | normal | yes | 5 | a leaning stroke, a bow that turns back from its top and a stem, with a narrow pointed loop at the lower left and three dots at the right
+U+1B2A8 | 𛊨 | letter | middle/top left/middle, bottom/middle middle/right, bottom middle/right | normal | yes | 2 | a cross standing in a wide V, over a box with a bar inside whose two sides cross below
+U+1B2A9 | 𛊩 | letter | middle/top middle/right, bottom/middle middle/right | normal | yes | 4 | a tall diamond with a leaning bar inside, with a small leaning stroke on a stem and two dots at the lower left
+U+1B2AA | 𛊪 | letter | middle/top middle | normal | yes | 7 | a pointed loop whose ends cross, with six dots around it
+U+1B2AB | 𛊫 | letter | middle/top middle | normal | yes | 7 | a cross whose upper right side is closed into a tall leaf, with six dots around it
+U+1B2AC | 𛊬 | letter | bottom middle/right | normal | yes | 4 | a leaning stroke with a bow that turns back, joined by a short stem to a pointed loop whose ends cross, with two dots and a falling stroke at the left
+U+1B2AD | 𛊭 | letter | none | normal | yes | 4 | a stem crossed by two leaning strokes, over a small roof with a long stem and a hook inside it, with two dots at the left
+U+1B2AE | 𛊮 | letter | bottom/middle middle | normal | yes | 1 | a narrow triangle that stands on its corner, with a small cross at the left, at the right and below
+U+1B2AF | 𛊯 | letter | bottom middle/right, bottom left | normal | yes | 4 | a cross whose falling stroke ends on a pointed loop below, with a dot on each side and a pointed ring at the lower left
+U+1B2B0 | 𛊰 | letter | none | normal | yes | 10 | two arcs that bend toward each other, with four dots above between them and four below
+U+1B2B1 | 𛊱 | letter | middle/top middle | normal | yes | 4 | an empty tilted box on two legs, the right one turned up at its foot, with two dots above and a short stroke at the left
+U+1B2B2 | 𛊲 | letter | middle/top middle, middle middle/right | normal | yes | 4 | a diamond with a bar inside, whose left side goes on down to a foot that turns up and is crossed there, over a leaning stroke with a dot on each side
+U+1B2B3 | 𛊳 | letter | none | normal | yes | 6 | three angles in a row that point to the left, over a V with a dot inside and one at the left
+U+1B2B4 | 𛊴 | letter | none | normal | yes | 6 | a long stem crossed by three leaning strokes, with four dots and a small pointed roof at the lower left
+U+1B2B5 | 𛊵 | letter | top middle/right, middle/top middle/right, bottom/middle left, bottom/middle left/middle | normal | yes | 2 | two narrow boxes side by side, each with a bar inside and a left side that goes on down, the right one higher
+U+1B2B6 | 𛊶 | letter | none | normal | yes | 2 | the same sign twice, the right one higher: two leaning strokes and a stem across the lower one that turns up at its foot and is crossed there
+U+1B2B7 | 𛊷 | letter | middle/top middle, middle middle | normal | yes | 2 | a diamond with a bar inside, whose left side goes on down to a foot that turns up and is crossed there, with a small stem crossed by two bars at the lower left
+U+1B2B8 | 𛊸 | letter | top left/middle, middle/top middle | normal | yes | 3 | a tilted box with a bar inside, over a leaning bar from which three legs hang, with a falling stroke at the left
+U+1B2B9 | 𛊹 | letter | middle middle/right, bottom/middle middle/right | normal | yes | 4 | a long falling stroke and a leaning one that together with a bent side close a diamond with a bar inside, with two dots, and a small stem on two bars at the lower left
+U+1B2BA | 𛊺 | letter | none | normal | yes | 7 | two Vs with long right arms, one above the other, each with two dots, and a small pointed roof at the lower left
+U+1B2BB | 𛊻 | letter | middle/top middle/right, middle middle, bottom/middle right, bottom/middle middle | normal | yes | 2 | a tilted box divided by a cross, whose upright joins a bar above and a bar below, with a small pointed roof at the lower left
+U+1B2BC | 𛊼 | letter | bottom/middle middle | normal | yes | 4 | a narrow triangle that stands on its corner, with a small cross on each side and three dots below
+U+1B2BD | 𛊽 | letter | middle/top middle/right, bottom/middle middle/right | normal | yes | 4 | a tall diamond with a leaning bar inside, with a small leaning stroke, bow and stem at the lower left with two dots
+U+1B2BE | 𛊾 | letter | none | normal | yes | 7 | a leaning stroke, a bow that turns back from its top and a stem, with a double bow like the digit 3 turned round at the left and five dots
+U+1B2BF | 𛊿 | letter | bottom middle/right | normal | yes | 4 | two leaning strokes and a stem that ends on a pointed loop below, with a dot on each side and a small cross at the left
+U+1B2C0 | 𛋀 | letter | middle/top middle, middle middle | normal | yes | 4 | a diamond with a bar inside, whose left side goes on down to a foot that turns up and is crossed there, with three dots at the left
+U+1B2C1 | 𛋁 | letter | top middle/right, middle/top middle/right, bottom/middle left, bottom/middle left/middle | normal | yes | 2 | two narrow boxes side by side, each with a bar inside; the left side of the left one and the right side of the right one go on down
+U+1B2C2 | 𛋂 | letter | none | normal | yes | 5 | a stem crossed by two leaning strokes, over a leaning bar from which three legs hang, with two dots and a falling stroke at the left
+U+1B2C3 | 𛋃 | letter | bottom/middle middle/right, bottom middle/right | normal | yes | 4 | a stem crossed by two leaning strokes, two dots below it, and a box with a bar inside whose two sides cross at the foot
+U+1B2C4 | 𛋄 | letter | none | normal | yes | 2 | a pointed roof, a stem with three arms to the right standing on two legs, and a small pointed roof at the lower left
+U+1B2C5 | 𛋅 | letter | none | normal | yes | 6 | a stroke that bends four times like a snake with corners, with two dots in each bend and a falling stroke at the left
+U+1B2C6 | 𛋆 | letter | bottom middle/right, bottom left | normal | yes | 4 | a leaning stroke with a bow that turns back, joined by a short stem to a pointed loop whose ends cross, with two dots and a pointed ring at the left
+U+1B2C7 | 𛋇 | letter | none | normal | yes | 5 | two bent strokes that cross in the middle, like a turning wheel with four arms, with a dot between each two arms
+U+1B2C8 | 𛋈 | letter | bottom middle | normal | yes | 5 | two leaning strokes and a stem that ends on a pointed loop below, with an arc and a dot on each side
+U+1B2C9 | 𛋉 | letter | none | normal | yes | 6 | the same sign twice, the right one higher: two leaning strokes and a stem, with a dot on each side
+U+1B2CA | 𛋊 | letter | middle/top middle, bottom/middle middle/right, bottom/middle left/middle, bottom middle | normal | yes | 5 | a tall diamond divided in four by a cross, with a dot at each corner of the sign
+U+1B2CB | 𛋋 | letter | bottom/middle middle/right | normal | yes | 7 | a V with a long right arm and two dots, over an empty tilted box with three dots under it
+U+1B2CC | 𛋌 | letter | middle middle, bottom/middle middle | normal | yes | 3 | a pointed roof over a diamond with a bar inside, whose left side goes on down to a foot that turns up and is crossed there, with a falling stroke at the left
+U+1B2CD | 𛋍 | letter | bottom/under left | normal | yes | 6 | three leaning strokes on a long falling stroke, over four dots, with a pointed ring at the lower left
+U+1B2CE | 𛋎 | letter | bottom/middle middle/right | normal | yes | 6 | three leaning strokes joined by a stem, over a pointed loop whose ends cross, with a leaning stroke at the left and three dots
+U+1B2CF | 𛋏 | letter | bottom/middle middle/right, bottom middle/right | normal | yes | 5 | a V with a long right arm and two dots, over a tilted box with a bar inside and a small pointed roof at the lower left
+U+1B2D0 | 𛋐 | letter | bottom/middle left/middle, bottom/middle middle | normal | yes | 4 | a pointed roof over a diamond with a bar inside whose two sides cross below, with a small pointed roof on each side
+U+1B2D1 | 𛋑 | letter | top middle/right, middle/top left/middle, middle/top middle/right, middle middle | normal | yes | 2 | a tilted box divided by a cross, whose upright goes on down through one leaning stroke to another, with a small stem crossed by two bars at the lower left
+U+1B2D2 | 𛋒 | letter | middle/top middle/right, middle/top middle/right | normal | yes | 7 | a long stem that starts at the upper left, with a box with a bar inside at its right, a short falling stroke, and two dots at the left and three at the right
+U+1B2D3 | 𛋓 | letter | bottom/middle middle/right, bottom middle/right | normal | yes | 3 | a stem crossed by two leaning strokes, over a tilted box with a bar inside, with a small stem crossed by two bars at the lower left
+U+1B2D4 | 𛋔 | letter | none | normal | yes | 6 | three leaning strokes on a long falling stroke, over four dots, with a small stem crossed by two bars at the lower left
+U+1B2D5 | 𛋕 | letter | middle/top middle, middle middle/right | normal | yes | 4 | a diamond with a bar inside, whose left side goes on down to a foot that turns up and is crossed there, with a double bow like the digit 3 and two dots at the left
+U+1B2D6 | 𛋖 | letter | middle/top middle, bottom/middle middle, bottom middle/right | normal | yes | 4 | two leaning bars joined by two short stems, over a box with a bar inside that stands on two short legs
+U+1B2D7 | 𛋗 | letter | middle/top middle, bottom middle/right, bottom/under middle/right | normal | yes | 5 | a pointed loop whose ends cross, over a tilted box with a bar inside, with a short falling stroke between two dots at the left
+U+1B2D8 | 𛋘 | letter | bottom/middle middle/right, bottom/under middle/right, bottom/under left | normal | yes | 4 | a cross whose falling stroke ends on a tilted box with a bar inside, with a dot on each side and a pointed ring at the lower left
+U+1B2D9 | 𛋙 | letter | top right, middle/top middle, middle/top right, middle middle/right | normal | yes | 4 | a tilted box divided by a cross, whose upright goes on above and below, with a small leaning stroke, bow and stem at the lower left with two dots
+U+1B2DA | 𛋚 | letter | top middle/right, middle/top left/middle, middle/top middle/right, middle left/middle | normal | yes | 5 | a tilted box divided by a cross, on a stem that is crossed again near its foot, with four dots around that crossing
+U+1B2DB | 𛋛 | letter | middle middle/right, bottom/middle middle/right | normal | yes | 5 | a long falling stroke and a leaning one that together with a bent side close a diamond with a bar inside, with two dots and two small pointed roofs at the left
+U+1B2DC | 𛋜 | letter | none | normal | yes | 5 | two leaning strokes and a stem, over a roof whose left side is a long stem and whose right side is a double bow like the digit 3, with four dots
+U+1B2DD | 𛋝 | letter | bottom/middle middle/right, bottom/under middle/right | normal | yes | 6 | a stem crossed by two leaning strokes, over a pointed loop whose ends cross, over a pointed ring, with three dots at the left
+U+1B2DE | 𛋞 | letter | none | normal | yes | 5 | a stem crossed by two leaning strokes, two dots below it, and two small roofs side by side, each with a longer left leg
+U+1B2DF | 𛋟 | letter | bottom/middle middle/right, bottom middle/right | normal | yes | 5 | a stem crossed by two leaning strokes, over a box with a bar inside whose two sides cross at the foot, with three dots at the left
+U+1B2E0 | 𛋠 | letter | none | normal | yes | 9 | two leaning strokes, one above the other, each with a branch down to the right, and seven dots around them
+U+1B2E1 | 𛋡 | letter | bottom/middle right, bottom/middle left/middle, bottom left/middle | normal | yes | 4 | a pointed roof over a tilted box with a bar inside at the left, and a cross over a pointed loop whose ends cross at the right
+U+1B2E2 | 𛋢 | letter | none | normal | yes | 5 | a V whose right arm turns down again and has a short stroke on it, two dots, a stroke that bends twice, and a small stem on two bars at the lower left
+U+1B2E3 | 𛋣 | letter | middle middle/right, bottom/middle left, bottom/middle right, bottom left/middle | normal | yes | 2 | two boxes, each with a bar inside; the left side of the higher one is the falling stroke of a cross, and the right side of the lower one goes on down and is crossed again
+U+1B2E4 | 𛋤 | letter | bottom/middle middle, bottom/middle middle | normal | yes | 5 | a bow crossed by a leaning stroke, over a box with a bar inside, over a V with a dot inside and one at the left
+U+1B2E5 | 𛋥 | letter | top middle/right, middle/top middle, middle/top right, middle middle | normal | yes | 4 | a tilted box divided by a cross, on a stem crossed by a stroke that turns down at the right, with a small leaning stroke on a stem and two dots at the lower left
+U+1B2E6 | 𛋦 | letter | bottom/middle right, bottom/middle left/middle, bottom left, bottom left/middle, bottom/under left | normal | yes | 3 | a stem crossed by two leaning strokes, over a pointed loop whose ends cross, with a small box divided by a cross and its long upright at the lower left
+U+1B2E7 | 𛋧 | letter | bottom/middle middle, bottom middle/right | normal | yes | 4 | a stem crossed by two leaning strokes, over a box with a bar inside, with a double bow at the left and at the right that both bulge outward
+U+1B2E8 | 𛋨 | letter | none | normal | yes | 4 | two leaning strokes and a stem with a dot on each side, over a leaning roof with four legs, and a small pointed roof at the lower left
+U+1B2E9 | 𛋩 | letter | none | normal | yes | 7 | a leaning stroke, two bows that turn back one under the other and a stem, with two small crosses and four dots at the lower left
+U+1B2EA | 𛋪 | letter | bottom/middle middle/right, bottom middle/right | normal | yes | 4 | a stem crossed by two leaning strokes, two small crosses below it, and a box with a bar inside whose two sides cross at the foot
+U+1B2EB | 𛋫 | letter | middle/top middle/right, middle/top left/middle, bottom/middle middle/right, bottom/middle middle | normal | yes | 6 | a box divided by a cross, whose upright goes on above and below, with four dots and a small pointed roof at the lower left
+U+1B2EC | 𛋬 | letter | top left/middle, middle/top middle, bottom middle/right, bottom left, bottom/under middle/right | normal | yes | 3 | two tilted boxes, one above the other, each with a bar inside, and a pointed ring at the left
+U+1B2ED | 𛋭 | letter | middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right, bottom middle/right | normal | yes | 4 | a stem crossed by two leaning strokes, two small rings below it, and a box with a bar inside whose two sides cross at the foot
+U+1B2EE | 𛋮 | letter | top middle/right, middle/top middle/right, bottom left/middle | normal | yes | 3 | a box with a bar inside, whose left side goes on down to a foot that turns up and is crossed there, and at the left a small stem crossed by two bars over a pointed loop
+U+1B2EF | 𛋯 | letter | middle/top middle, bottom/middle middle, bottom/middle middle/right | normal | yes | 5 | two leaning bars joined by two short stems, over a box with a bar inside on two short legs, with a small pointed roof at the lower left
+U+1B2F0 | 𛋰 | letter | none | normal | yes | 7 | a stem crossed by two leaning strokes, over a roof whose right side is a double bow like the digit 3, with four dots and a small pointed roof at the lower left
+U+1B2F1 | 𛋱 | letter | middle middle/right, bottom/middle left, bottom right, bottom/under left, bottom/under right | normal | yes | 7 | a pointed roof over a long curved stem with leaf-shaped rings, two at the left and three at the right
+U+1B2F2 | 𛋲 | letter | bottom middle/right, bottom/under middle/right | normal | yes | 3 | two bent strokes back to back, each with a short bar in it, over a tilted box with a bar inside
+U+1B2F3 | 𛋳 | letter | top left/middle, middle/top middle, bottom middle/right, bottom/under middle/right | normal | yes | 5 | two tilted boxes, one above the other, each with a bar inside, and three dots at the left
+U+1B2F4 | 𛋴 | letter | middle/top middle/right, bottom/middle right, bottom left/middle, bottom/under middle | normal | yes | 6 | the same sign twice, the right one higher: a diamond with a bar inside whose left and top sides start further out, with two dots at its upper left
+U+1B2F5 | 𛋵 | letter | top middle, middle/top middle/right, bottom/middle left, bottom/middle left/middle | normal | yes | 2 | the same sign twice, the right one higher: a box with a bar inside, whose left side goes on down to a foot that turns up and is crossed there
+U+1B2F6 | 𛋶 | letter | middle/top middle/right, middle/top left/middle, bottom/middle middle/right, bottom/middle middle, bottom middle/right, bottom middle | normal | yes | 4 | a pointed roof over a small box and a larger box with a bar inside, both on one long stem, with a dot on each side of its foot
+U+1B2F7 | 𛋷 | letter | top middle, middle/top middle/right, bottom/middle middle/right, bottom right | normal | yes | 5 | two tilted boxes, one above the other, each with a bar inside, and a small leaning stroke, bow and stem at the lower left with two dots
+U+1B2F8 | 𛋸 | letter | top middle/right, middle/top middle/right | normal | yes | 4 | a box with a bar inside at the top, a small roof with two legs at its left and one below it, and a stroke that bends four times like a snake at the lower left
+U+1B2F9 | 𛋹 | letter | middle/top left/middle, bottom/middle middle/right, bottom/middle middle/right | normal | yes | 8 | a cross standing in a V, over a box with a bar inside whose left side goes on down as a stem, with a falling stroke and two dots at the left and three dots at the right
+U+1B2FA | 𛋺 | letter | middle/top middle/right, middle/top middle/right, middle right, bottom/middle middle/right, bottom/middle left/middle, bottom/middle left, bottom left/middle, bottom left/middle | normal | yes | 2 | the same sign twice, the right one higher: a box divided by a cross, whose upright joins a bar above and a bar below
+U+1B2FB | 𛋻 | letter | middle/top middle/right, middle/top left/middle, bottom/middle middle/right, bottom/middle middle, bottom middle/right, bottom left, bottom middle | normal | yes | 5 | a pointed roof over a small box and a larger box with a bar inside, both on one long stem, with a dot on each side of its foot and a pointed ring at the left
