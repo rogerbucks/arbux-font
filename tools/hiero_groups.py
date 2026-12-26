@@ -159,24 +159,27 @@ def rules(signs, mirrored, free, rings, blank):
     do2(qs, see=A["ot"] + A["oM"]); do2([f"sub {r.c(A['oM'])} by {X};"])
     # ---- all numbers and signs of the group take the size
     plain = [X, *(g for k in ("ot", "oH", "oW", "ow", "it", "iH", "iW", "iw") for g in A[k]), *As, *IX.values(), *IY.values(), *dam.values()]; sized = lambda g, k: f"{g}.k{k}"
-    do2([f"sub {r.c([n for n, v in start_of.items() if v[1] == k] + [sized(g, k) for g in plain])} {r.c(plain)}' by {r.c([sized(g, k) for g in plain])};" for k in K], see=plain + [sized(g, k) for g in plain for k in K])
+    # a group is at least as high and wide as each number in it, so a large number never meets the largest sizes: those copies are left out, a font holds 65,535 glyphs
+    least = {g: next((k for k in K if v * SIZES[k] <= (HIGH if a[1] in "Ht" else WIDEST) + .2), K[-1]) for a in ("ot", "oH", "oW", "ow", "it", "iH", "iW", "iw") for v, g in enumerate(A[a], 1)}
+    ks = lambda g: K[least.get(g, 0):]; at_k = {k: [g for g in plain if k in ks(g)] for k in K}
+    do2([f"sub {r.c([n for n, v in start_of.items() if v[1] == k] + [sized(g, k) for g in at_k[k]])} {r.c(at_k[k])}' by {r.c([sized(g, k) for g in at_k[k]])};" for k in K], see=plain + [sized(g, k) for g in plain for k in ks(g)])
     order = sorted(set(small)); copy = lambda k: r.c([f"{s}{k}" for s in order], f"k{k}")
     give = [r.lookup([f"sub {r.c(order)} by {copy(k)};"], name=f"SIZE{k}") for k in K if k]
     do2([f"sub {r.c([sized(As[s], k) for s in K for k in K if min(K[-1], s + k) == t])} {r.c(order)}' lookup SIZE{t};" for t in K if t]
-        + [f"sub {r.c([sized(g, k) for g in A['ow'] + A['iw']])} {r.c(order)}' lookup SIZE{k};" for k in K if k], see=[*(sized(g, k) for g in As + A["ow"] + A["iw"] for k in K), *order])
+        + [f"sub {r.c([sized(g, k) for g in A['ow'] + A['iw'] if k in ks(g)])} {r.c(order)}' lookup SIZE{k};" for k in K if k], see=[*(sized(g, k) for g in As + A["ow"] + A["iw"] for k in ks(g)), *order])
     feat = lambda tag, l: f"feature {tag} {{ " + " ".join(f"lookup {n};" for n in l) + f" }} {tag};"
     # ---- places
     pl = []; mk = r.out.append; at = lambda x, y=0: f"<anchor {round(x)} {round(y)}>"
     def glue(name, see, marks, bases):
         """marks: {number: its point}; bases: {number: the point the next one sticks to}; both for full size."""
         same = defaultdict(list)
-        for g, (x, y) in marks.items(): [same[at(x * U * SIZES[k], y * U * SIZES[k])].append(sized(g, k)) for k in K]
+        for g, (x, y) in marks.items(): [same[at(x * U * SIZES[k], y * U * SIZES[k])].append(sized(g, k)) for k in ks(g)]
         for a, g in same.items(): mk(f"markClass {r.c(g)} {a} @{name};")
         same = defaultdict(list)
-        for g, (x, y) in bases.items(): [same[at(x * U * SIZES[k], y * U * SIZES[k])].append(sized(g, k)) for k in K]
-        pl.append(r.lookup([f"pos mark {r.c(g)} {a} mark @{name};" for a, g in same.items()], see=[sized(g, k) for g in see for k in K]))
+        for g, (x, y) in bases.items(): [same[at(x * U * SIZES[k], y * U * SIZES[k])].append(sized(g, k)) for k in ks(g)]
+        pl.append(r.lookup([f"pos mark {r.c(g)} {a} mark @{name};" for a, g in same.items()], see=[sized(g, k) for g in see for k in ks(g)]))
     v = lambda k: {g: i + 1 for i, g in enumerate(A[k])}
-    mk(f"markClass {r.c([sized(g, k) for g in A['ot'] for k in K])} <anchor 0 0> @T;"); wide_ = lambda m, k, M: round(M * SIZES[k] * U + 2 * (78 - GAP / 2))
+    mk(f"markClass {r.c([sized(g, k) for g in A['ot'] for k in ks(g)])} <anchor 0 0> @T;"); wide_ = lambda m, k, M: round(M * SIZES[k] * U + 2 * (78 - GAP / 2))
     byw = defaultdict(list); [byw[wide_(*x)].append(n) for n, x in start_of.items()]
     pl_base = r.lookup([f"pos base {r.c(g)} <anchor {round(w / 2)} {MID}> mark @T;" for w, g in byw.items()], name="FIRST")
     half = lambda k, sx=0, sy=0: {g: (sx * n / 2, sy * n / 2) for g, n in v(k).items()}; none = lambda k: {g: (0, 0) for g in A[k]}
@@ -189,11 +192,11 @@ def rules(signs, mirrored, free, rings, blank):
     seat = {**both, **{g: (0, n / 2) for g, n in IYs.items()}}
     glue("Dm", [*seat, *dam.values()], dict.fromkeys(dam.values(), (0, 0)), {**both, **dict.fromkeys(dam.values(), (0, 0))})
     copies = [f"{s}{k or ''}" for s in order for k in K]; same = defaultdict(list)
-    for g, (x, y) in seat.items(): [same[at(x * U * SIZES[k], y * U * SIZES[k])].append(sized(g, k)) for k in K]
-    seen = r.c([*(sized(g, k) for g in seat for k in K), *copies], "seats")
+    for g, (x, y) in seat.items(): [same[at(x * U * SIZES[k], y * U * SIZES[k])].append(sized(g, k)) for k in ks(g)]
+    seen = r.c([*(sized(g, k) for g in seat for k in ks(g)), *copies], "seats")
     for t in K:      # one size at a time, or the table grows too large
         mk(f"markClass {copy(t) if t else r.c(order)} <anchor 0 {MID}> @S{t};")
         pl.append(r.lookup([f"pos mark {r.c(g)} {a} mark @S{t};" for a, g in same.items()], see=[seen]))
-    marks = r.c(dict.fromkeys([*num, *(sized(g, k) for g in plain for k in K), *copies]), "marks"); bases = r.c([*names, Q, Q + "e", Q + "f", *start_of, *start.values(), *blank.values()], "bases")
+    marks = r.c(dict.fromkeys([*num, *(sized(g, k) for g in plain for k in ks(g)), *copies]), "marks"); bases = r.c([*names, Q, Q + "e", Q + "f", *start_of, *start.values(), *blank.values()], "bases")
     text = "languagesystem DFLT dflt; languagesystem egyp dflt;\n" + "\n".join(r.out) + "\n" + feat("ccmp", stage1) + feat("pres", stage2) + f"feature mark {{ lookup FIRST; }} mark;" + feat("mkmk", pl) + f"table GDEF {{ GlyphClassDef {bases}, , {marks}, ; }} GDEF;"
-    return text, dict(num=num, sized=[(g, k) for g in plain for k in K], starts=start_of, wide=wide_, damage=dam, small=order)
+    return text, dict(num=num, sized=[(g, k) for g in plain for k in ks(g)], starts=start_of, wide=wide_, damage=dam, small=order)
