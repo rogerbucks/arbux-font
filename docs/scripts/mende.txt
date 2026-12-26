@@ -1,0 +1,226 @@
+MENDE: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Mende Kikakui runs from right to left. Each letter is a syllable, made of rings, stems, bars and dots. The digits take a sign below them for tens, hundreds and more.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1E800 | 𞠀 | letter | none | normal/tall | no | 1 | like the digit 7 with a wavy top
+U+1E801 | 𞠁 | letter | none | tall | no | 2 | like the digit 7 with a wavy top, and a dot above
+U+1E802 | 𞠂 | letter | none | tall | no | 3 | like the digit 7 with a wavy top, and two dots above
+U+1E803 | 𞠃 | letter | none | normal/tall | no | 2 | like the digit 7 with a wavy top, and a dot on the right side
+U+1E804 | 𞠄 | letter | none | normal | no | 2 | two bows open on the left, joined by a bar, with a dot in the left one
+U+1E805 | 𞠅 | letter | none | normal | no | 1 | two bows back to back, joined by a bar
+U+1E806 | 𞠆 | letter | top middle | tall | no | 3 | like the digit 9 with two dots above
+U+1E807 | 𞠇 | letter | top middle, bottom middle | normal/tall | no | 1 | a ring at the top and one at the foot of a stem, with two short bars across
+U+1E808 | 𞠈 | letter | none | normal/tall | no | 1 | a big bow open on the left, whose foot curls back inside
+U+1E809 | 𞠉 | letter | none | normal/tall | no | 2 | a big bow open on the left, whose foot curls back inside, with a dot inside
+U+1E80A | 𞠊 | letter | none | normal/tall | no | 3 | a big bow open on the left, whose foot curls back inside, with two dots inside
+U+1E80B | 𞠋 | letter | none | normal | no | 3 | a stem with a bar to the right that turns up at the end, and dots above and below the bar
+U+1E80C | 𞠌 | letter | middle/top left | normal | no | 2 | a ring with a tail, a bar to the right that turns up at the end, and a small angle below
+U+1E80D | 𞠍 | letter | none | normal/tall | no | 1 | a stem with two bars across
+U+1E80E | 𞠎 | letter | none | normal/tall | no | 1 | a big bow open on the left, whose foot curls back inside, with a slanting stroke across the top right
+U+1E80F | 𞠏 | letter | middle/top left | normal | no | 3 | a ring with a tail and a bar to the right, and small angles above and below the bar
+U+1E810 | 𞠐 | letter | middle/top right | normal/tall | no | 1 | a big bow open on the left, whose foot curls back inside, crossed by a bar that ends in a ring
+U+1E811 | 𞠑 | letter | middle/top left, middle/top left/middle, middle/top right | normal | no | 1 | a ring inside a bigger ring, with a bar to the right that ends in a ring
+U+1E812 | 𞠒 | letter | none | normal/tall | no | 1 | a big bow open on the left, whose foot curls back inside, crossed by a bar with short uprights at its ends
+U+1E813 | 𞠓 | letter | none | normal/tall | no | 2 | like the letter K turned round with round arms, and a dot between the arms
+U+1E814 | 𞠔 | letter | bottom/middle middle/right | tall | no | 1 | a bent stem with a loop, and a leg that spreads to the left
+U+1E815 | 𞠕 | letter | bottom/middle middle/right | tall | no | 2 | a bent stem with a loop and a leg that spreads to the left, and a dot on the left
+U+1E816 | 𞠖 | letter | bottom/middle middle/right | tall | no | 3 | a bent stem with a loop and a leg that spreads to the left, and two dots on the left
+U+1E817 | 𞠗 | letter | bottom/middle middle/right | tall | no | 1 | a bent stem with a loop and a leg that spreads to the left, crossed near the top by a bar
+U+1E818 | 𞠘 | letter | middle/top middle, bottom/middle middle | normal | no | 1 | a ring crossed by a bar with short uprights at its ends
+U+1E819 | 𞠙 | letter | none | normal/tall | no | 1 | like the letter R, leaning
+U+1E81A | 𞠚 | letter | none | normal/tall | no | 1 | a stem whose foot turns up to the right
+U+1E81B | 𞠛 | letter | top middle, bottom/middle middle | normal/tall | no | 1 | like the letter B turned round
+U+1E81C | 𞠜 | letter | top middle, bottom/middle middle | tall | no | 2 | like the letter B turned round, with a dot above
+U+1E81D | 𞠝 | letter | top middle, bottom/middle middle | tall | no | 3 | like the letter B turned round, with two dots above
+U+1E81E | 𞠞 | letter | none | normal/tall | no | 1 | like the digit 5 without its top bar
+U+1E81F | 𞠟 | letter | none | normal/tall | no | 2 | like the letter V upside down, with a dot inside
+U+1E820 | 𞠠 | letter | none | normal/tall | no | 2 | a stem with a bar at the top right and one at the lower left, and a dot on the left
+U+1E821 | 𞠡 | letter | none | normal | no | 2 | like the letter H, with a dot under the bar
+U+1E822 | 𞠢 | letter | none | normal/tall | no | 1 | a plain stem
+U+1E823 | 𞠣 | letter | none | normal/tall | no | 1 | a stem with a short bar to the right below the middle
+U+1E824 | 𞠤 | letter | none | normal/tall | no | 1 | a stem with two short bars to the right
+U+1E825 | 𞠥 | letter | none | normal | no | 2 | a wide bar with a dot below
+U+1E826 | 𞠦 | letter | none | tall | no | 2 | a stem with a small angle above
+U+1E827 | 𞠧 | letter | middle/top middle | normal | no | 1 | a ring
+U+1E828 | 𞠨 | letter | none | normal | no | 2 | like the letter C, crossed by a bar that runs on to the left, with a dot over the bar
+U+1E829 | 𞠩 | letter | none | normal/tall | yes | 2 | a stem with a small angle below
+U+1E82A | 𞠪 | letter | middle/top middle | normal/tall | no | 1 | a ring on a stem, with a cross at the top and one at the foot
+U+1E82B | 𞠫 | letter | none | normal/tall | yes | 2 | a stem with a dot below, like an exclamation mark
+U+1E82C | 𞠬 | letter | none | tall | no | 4 | like the letter X with bent strokes, and dots above, on the left and on the right
+U+1E82D | 𞠭 | letter | middle/top middle | normal/tall | no | 2 | like the letter A with a wide bar, and a dot on the left
+U+1E82E | 𞠮 | letter | none | normal/tall | no | 3 | three stems side by side
+U+1E82F | 𞠯 | letter | none | normal/tall | no | 1 | three stems side by side, joined by a bar
+U+1E830 | 𞠰 | letter | middle/top left/middle, middle/top middle/right | normal/tall | no | 1 | three stems side by side, joined by two bars
+U+1E831 | 𞠱 | letter | middle right | normal | no | 1 | three stems side by side, joined by a bar that ends in a ring
+U+1E832 | 𞠲 | letter | none | normal | no | 2 | a wide bar with three short stems on it, and a dot above
+U+1E833 | 𞠳 | letter | none | normal | no | 2 | a stem with three bars to the left, and a dot above them
+U+1E834 | 𞠴 | letter | middle middle | normal | no | 1 | a long flat ring with a square left end, and three short stems on top
+U+1E835 | 𞠵 | letter | bottom/middle left/middle | normal/tall | no | 1 | a stem that ends in a loop with a tail to the right, crossed near the top by two bars
+U+1E836 | 𞠶 | letter | none | normal | no | 1 | two bars joined by a short stem; the upper bar turns up at the right end
+U+1E837 | 𞠷 | letter | bottom/middle middle | normal | no | 2 | two bars joined by two short stems, with a dot above; the upper bar turns up at the right end
+U+1E838 | 𞠸 | letter | bottom/middle middle | normal | no | 3 | two bars joined by two short stems, with two dots above; the upper bar turns up at the right end
+U+1E839 | 𞠹 | letter | none | normal/tall | no | 1 | like the letter Y with round arms, and a short stroke across the left arm
+U+1E83A | 𞠺 | letter | top left, bottom right | normal/tall | no | 1 | two bars joined by a stem, with a ring at the upper left and one at the lower right
+U+1E83B | 𞠻 | letter | top middle | normal/tall | no | 1 | a small figure: a ring for the head, a bar with short uprights for the arms, and two legs
+U+1E83C | 𞠼 | letter | top/over middle, middle middle, bottom middle | normal/tall | yes/no | 3 | three rings, one above the other
+U+1E83D | 𞠽 | letter | top/over left, top/over right, bottom left, bottom right | normal/tall | no | 1 | two bars joined by a stem, with a ring at each of the four ends
+U+1E83E | 𞠾 | letter | middle middle | normal | no | 1 | a long flat ring with a square left end
+U+1E83F | 𞠿 | letter | middle left/middle, middle middle/right | normal | no | 1 | a long flat ring with a square left end, crossed by a stem that rises above it
+U+1E840 | 𞡀 | letter | middle left, middle middle, middle middle/right | normal | no | 1 | a long flat ring with a square left end, crossed by two stems that rise above it
+U+1E841 | 𞡁 | letter | none | normal | no | 2 | a wide bar with a dot above
+U+1E842 | 𞡂 | letter | bottom middle | normal/tall | no | 1 | a stem with a ring at the foot
+U+1E843 | 𞡃 | letter | middle right | normal | no | 2 | two bars that end in a ring with a dot inside
+U+1E844 | 𞡄 | letter | none | tall | no | 1 | a stem whose top bends over to the right, like a walking stick
+U+1E845 | 𞡅 | letter | none | tall | no | 2 | a stem whose top bends over to the right, with a dot on the right
+U+1E846 | 𞡆 | letter | none | tall | no | 3 | a stem whose top bends over to the right, with two dots on the right
+U+1E847 | 𞡇 | letter | top/over middle/right, bottom left/middle | normal/tall | no | 1 | a stem with a ring at the top right and one at the lower left, and an arm to the left
+U+1E848 | 𞡈 | letter | none | tall | no | 1 | a stem whose top bends over to the right, crossed by a bar with short uprights at its ends
+U+1E849 | 𞡉 | letter | bottom middle | normal/tall | no | 1 | like the letter X closed at the foot by a bar, with a short stroke across the upper right arm
+U+1E84A | 𞡊 | letter | none | normal | no | 3 | a wide bar with short uprights at its ends, and a shorter bar above and below
+U+1E84B | 𞡋 | letter | none | normal/tall | no | 1 | like the digit 3 turned round, with straight ends
+U+1E84C | 𞡌 | letter | none | tall | no | 2 | like the digit 3 turned round, with straight ends and a dot above
+U+1E84D | 𞡍 | letter | none | tall | no | 3 | like the digit 3 turned round, with straight ends and two dots above
+U+1E84E | 𞡎 | letter | middle middle | normal/tall | no | 1 | a flag shape: a stem with a ring, a bow to the left and a step at the top right
+U+1E84F | 𞡏 | letter | none | normal | no | 2 | two wide bars with three slanting strokes below
+U+1E850 | 𞡐 | letter | middle middle | normal | no | 1 | a long flat ring with a square left end, three short stems on top and two slanting strokes below
+U+1E851 | 𞡑 | letter | none | normal | no | 2 | a zigzag of two bars and a slanting stroke, with a third bar below
+U+1E852 | 𞡒 | letter | top left | normal | no | 1 | a stem with a ring at the top left and a bar to the right, crossed by a short upright
+U+1E853 | 𞡓 | letter | none | normal/tall | no | 1 | like a fork with three prongs
+U+1E854 | 𞡔 | letter | none | normal/tall | no | 1 | like a fork with three prongs, and a short bar to the right below
+U+1E855 | 𞡕 | letter | none | normal/tall | no | 1 | like a fork with three prongs, and two short bars to the right below
+U+1E856 | 𞡖 | letter | top middle, middle middle, bottom middle | normal | no | 1 | a long flat ring with a square left end, and a small ring on top and one below
+U+1E857 | 𞡗 | letter | none | normal/tall | no | 4 | two flat angles that point to the left, one above the other, with a dot on each side
+U+1E858 | 𞡘 | letter | bottom/middle left | normal | no | 1 | a ring with a bar at the top to the right, crossed by a short upright
+U+1E859 | 𞡙 | letter | none | normal | no | 2 | a zigzag of two bars and a slanting stroke, with a small angle above
+U+1E85A | 𞡚 | letter | middle/top middle, middle/top middle | normal | no | 2 | a small ring inside a big ring
+U+1E85B | 𞡛 | letter | middle/top middle, middle/top middle | tall | no | 3 | a small ring inside a big ring, with a dot above
+U+1E85C | 𞡜 | letter | middle/top middle, middle/top middle | tall | no | 4 | a small ring inside a big ring, with two dots above
+U+1E85D | 𞡝 | letter | middle/top middle, middle/top middle | normal | yes | 3 | a small ring inside a big ring, with a small angle below
+U+1E85E | 𞡞 | letter | none | normal/tall | no | 1 | a stem crossed by a bar whose left end bends back, and by a short bar below
+U+1E85F | 𞡟 | letter | middle/top middle/right | normal/tall | no | 1 | an open angle that points to the right, crossed by a stem
+U+1E860 | 𞡠 | letter | top/over right, middle/top left, bottom/middle right, bottom left | normal/tall | no | 1 | a ribbon with two loops that ends in a ring at the upper right and at the lower left
+U+1E861 | 𞡡 | letter | bottom/middle middle, bottom/middle right | normal | no | 1 | a bar with two uprights at the left end and two rings hanging from it on the right
+U+1E862 | 𞡢 | letter | top middle, bottom middle | normal/tall | no | 1 | a ring at the top and one at the foot of a stem, with a slanting stroke across
+U+1E863 | 𞡣 | letter | none | normal | no | 1 | a bar with a short upright at the left end, and a slanting stroke back from its right end
+U+1E864 | 𞡤 | letter | none | normal | no | 2 | a bar with a short upright at the left end and a slanting stroke back from its right end, and a dot above
+U+1E865 | 𞡥 | letter | none | normal | no | 3 | a bar with a short upright at the left end and a slanting stroke back from its right end, and two dots above
+U+1E866 | 𞡦 | letter | none | normal | no | 2 | a bar with a short upright at the left end and a slanting stroke back from its right end, and a dot below
+U+1E867 | 𞡧 | letter | none | tall | no | 5 | a stem with two dots above and two dots below
+U+1E868 | 𞡨 | letter | middle/top left, middle/top right | normal/tall | no | 1 | two loops joined by a stroke; the left one has a stem down, the right one a cross on top
+U+1E869 | 𞡩 | letter | bottom/middle middle | normal | no | 2 | two arches with a loop between them, and a dot above
+U+1E86A | 𞡪 | letter | none | normal/tall | no | 1 | like the letter F, leaning
+U+1E86B | 𞡫 | letter | bottom/middle middle | normal | no | 1 | two arches with a loop between them
+U+1E86C | 𞡬 | letter | middle middle | normal | no | 3 | a tall box with two dots inside, one above the other
+U+1E86D | 𞡭 | letter | bottom/middle middle | normal | no | 3 | two arches with a loop between them, and two dots above
+U+1E86E | 𞡮 | letter | none | normal/tall | no | 4 | a stem with a dot on the left and two dots on the right
+U+1E86F | 𞡯 | letter | none | normal | no | 2 | an arch and a bowl that hook into each other
+U+1E870 | 𞡰 | letter | middle middle, bottom/middle left, bottom/middle right | normal | no | 1 | two arches with a loop between them that end in rings, and an upright across the right arch
+U+1E871 | 𞡱 | letter | none | normal/tall | no | 1 | like the letter S turned round, with a slanting stroke across the middle
+U+1E872 | 𞡲 | letter | none | normal/tall | no | 1 | like the letter X with bent strokes
+U+1E873 | 𞡳 | letter | none | normal/tall | no | 1 | like the letter y, with a bar across the stem
+U+1E874 | 𞡴 | letter | middle/top middle, bottom/middle middle | tall | no | 1 | a box crossed by a slanting stroke, with a hook on top and a hook below
+U+1E875 | 𞡵 | letter | none | normal/tall | no | 2 | like the letter y, with a dot on the left
+U+1E876 | 𞡶 | letter | middle/top middle | normal | no | 1 | a square on its corner, with a slanting stroke from the upper right into it
+U+1E877 | 𞡷 | letter | middle/top left/middle, middle/top right | normal/tall | no | 1 | like the digit 7 with a wavy top, crossed by a bar with a ring at each end
+U+1E878 | 𞡸 | letter | none | normal | no | 1 | two bars and a stem that rises through the upper one; the upper bar turns up at the right end
+U+1E879 | 𞡹 | letter | middle left/middle | normal/tall | no | 1 | a stem crossed near the top by a bar, with a bow on the left
+U+1E87A | 𞡺 | letter | none | normal/tall | no | 2 | like the digit 7 with a wavy top, and a small digit 3 turned round on the right
+U+1E87B | 𞡻 | letter | none | normal/tall | no | 3 | like the digit 3 turned round, with straight ends and two dots on the left
+U+1E87C | 𞡼 | letter | none | normal | no | 1 | two bows back to back, joined by a bar that an upright crosses
+U+1E87D | 𞡽 | letter | top middle | normal/tall | no | 2 | like the digit 9 with a dot inside the ring
+U+1E87E | 𞡾 | letter | middle/top right | normal/tall | no | 2 | like the digit 7 with a wavy top, with a dot on the left and a ring on the right
+U+1E87F | 𞡿 | letter | middle right | normal | no | 1 | a ring with a bar to the left that bends back at the end, and a cross on the bar
+U+1E880 | 𞢀 | letter | middle left | normal | no | 1 | a ring with a bar to the right that bends back at the end, and a cross through the bar
+U+1E881 | 𞢁 | letter | top middle, bottom/middle middle | normal/tall | no | 2 | like the letter D with a bar inside, and a dot above the bar
+U+1E882 | 𞢂 | letter | bottom middle/right | normal/tall | no | 1 | like the small letter h whose right leg ends in a ring
+U+1E883 | 𞢃 | letter | middle/top right | normal/tall | no | 1 | like the digit 7 with a wavy top, crossed by a bar that ends in a ring on the right
+U+1E884 | 𞢄 | letter | middle/top left/middle | normal | no | 1 | a square bracket open on the left, with a small x on its top bar
+U+1E885 | 𞢅 | letter | top left, bottom/middle left | tall | no | 2 | a wide bow open on the left whose ends are rings, with a dot above
+U+1E886 | 𞢆 | letter | none | normal/tall | no | 1 | like the letter Z with a wavy top and foot
+U+1E887 | 𞢇 | letter | top left, bottom/middle left | normal | no | 1 | a wide bow open on the left whose ends are rings, crossed by a bar with short uprights at its ends
+U+1E888 | 𞢈 | letter | middle/top middle | normal/tall | no | 1 | a ring with four arms, each with a short bar at its end
+U+1E889 | 𞢉 | letter | none | normal/tall | no | 2 | like the small letter h whose right leg bends in, with a dot above
+U+1E88A | 𞢊 | letter | middle/top middle | normal | no | 2 | a square on its corner, with a dot inside
+U+1E88B | 𞢋 | letter | middle/top middle | normal | no | 1 | a square on its corner, with a slanting stroke across the upper right side and one across the lower left side
+U+1E88C | 𞢌 | letter | top left, bottom right | normal/tall | no | 1 | like the letter H, with a ring at the top of the left stem and one at the foot of the right stem
+U+1E88D | 𞢍 | letter | none | normal/tall | yes | 2 | like the letter V, with a dot below
+U+1E88E | 𞢎 | letter | middle/top left/middle | tall | no | 2 | like the letter R turned round, crossed by a slanting stroke, with a dot above
+U+1E88F | 𞢏 | letter | middle/top middle | normal/tall | yes | 2 | like the letter A, with a tail from the middle that swings down to the left
+U+1E890 | 𞢐 | letter | none | normal/tall | no | 1 | like the letter K turned round with round arms, and a bar across the top of the stem
+U+1E891 | 𞢑 | letter | top left, top right | normal/tall | no | 1 | like the letter U with a ring at each end, and a slanting stroke across the left side
+U+1E892 | 𞢒 | letter | top right, bottom/middle right | normal | no | 1 | a square bracket open on the right whose ends are rings
+U+1E893 | 𞢓 | letter | top left/middle, middle/top middle/right, bottom/middle left/middle | normal/tall | no | 1 | like the letter B turned round, with a bow on the right side
+U+1E894 | 𞢔 | letter | top/over left, bottom left | normal/tall | no | 1 | two bent strokes that meet in a point at the right and start in rings, with a slanting stroke across the upper one
+U+1E895 | 𞢕 | letter | top middle, bottom/middle middle | normal/tall | no | 1 | a tall box crossed by a slanting stroke
+U+1E896 | 𞢖 | letter | none | normal/tall | no | 1 | like the digit 5 joined to a letter C above, with a slanting stroke across the middle
+U+1E897 | 𞢗 | letter | bottom left, bottom right | normal/tall | no | 1 | like the letter V upside down whose ends are rings
+U+1E898 | 𞢘 | letter | top/over left, bottom left | normal/tall | no | 1 | two bent strokes that meet in a point at the right and start in rings
+U+1E899 | 𞢙 | letter | bottom/middle middle/right | normal/tall | no | 1 | a bent stem that ends in a loop with a tail to the left, crossed near the top by two bars
+U+1E89A | 𞢚 | letter | none | normal | no | 2 | a stem with a long bar to the right, crossed by a short upright, and a dot above the bar
+U+1E89B | 𞢛 | letter | none | normal/tall | no | 3 | two bows open on the left, one above the other, with a bar between them and two dots on the right
+U+1E89C | 𞢜 | letter | none | normal | no | 2 | a bar whose left end bends back over it, crossed by an upright, with a dot above
+U+1E89D | 𞢝 | letter | middle left/middle | normal | no | 1 | a wide box with a bar to the right that ends in a short upright
+U+1E89E | 𞢞 | letter | none | normal/tall | no | 3 | like the letter Y with round arms on a short foot, with two dots below
+U+1E89F | 𞢟 | letter | middle/top left, middle/top right | normal | no | 1 | two rings joined by a bar, with three short uprights across the bar
+U+1E8A0 | 𞢠 | letter | none | normal | no | 1 | a zigzag that falls, rises and falls again, with a slanting stroke across the end
+U+1E8A1 | 𞢡 | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | a ring with an upright inside
+U+1E8A2 | 𞢢 | letter | middle/top left, middle/top right | normal | no | 1 | two rings joined by a bar, with a short upright across the bar
+U+1E8A3 | 𞢣 | letter | middle/top middle | normal/tall | no | 1 | like the letter X closed at the top by a bar, with a short stem on the bar
+U+1E8A4 | 𞢤 | letter | top left, top right | normal/tall | no | 1 | two stems with a ring at the top of each on the outer side, joined by a bar, with a short bar across the left stem
+U+1E8A5 | 𞢥 | letter | top/over right | normal/tall | no | 2 | a square bracket open on the right with a ring at the top right end and a slanting leg below, and a dot on the left
+U+1E8A6 | 𞢦 | letter | top middle, bottom middle | normal/tall | no | 3 | an hourglass, with a dot on each side
+U+1E8A7 | 𞢧 | letter | middle/top middle/right, bottom/middle left/middle | normal/tall | no | 2 | a stem with a bow at the upper right and one at the lower left, and a dot at the upper left
+U+1E8A8 | 𞢨 | letter | middle/top middle | normal | no | 5 | a ring with four dots inside
+U+1E8A9 | 𞢩 | letter | top middle, bottom middle | normal/tall | no | 1 | an hourglass
+U+1E8AA | 𞢪 | letter | bottom/middle middle | normal | no | 3 | a flat ring with a square left end, with a letter T on top and a dot on each side of its stem
+U+1E8AB | 𞢫 | letter | middle/top left/middle, middle/top middle/right, bottom/middle left/middle, bottom/middle middle/right | normal | no | 1 | a ring with a cross inside
+U+1E8AC | 𞢬 | letter | middle/top right | normal | no | 1 | a square bracket open on the right with a ring at the top right end, and a slanting stroke on the top bar
+U+1E8AD | 𞢭 | letter | none | normal | no | 1 | a stem that bends to the left at the foot, crossed by a bar
+U+1E8AE | 𞢮 | letter | none | normal | no | 5 | two wide bars with three dots above
+U+1E8AF | 𞢯 | letter | middle middle | normal/tall | no | 2 | a wide arch and a wide bowl that cross at both sides, with a dot above
+U+1E8B0 | 𞢰 | letter | middle/top left/middle, middle/top middle/right, bottom middle/right | normal | no | 1 | a long flat ring with a square left end, crossed by a leaning stem that ends in a ring below
+U+1E8B1 | 𞢱 | letter | middle middle | normal | no | 1 | a long flat ring with a square left end, and a short slanting stroke below
+U+1E8B2 | 𞢲 | letter | none | normal/tall | no | 1 | a stem that forks at the top and at the foot, with a slanting stroke across the middle
+U+1E8B3 | 𞢳 | letter | top middle | normal/tall | no | 1 | a stem with a ring at the top, crossed by a bar with short uprights at its ends
+U+1E8B4 | 𞢴 | letter | bottom middle | normal/tall | no | 1 | a stem that ends in a loop, crossed near the top by a bar, with an arm to the right that turns up and a bar at the lower left
+U+1E8B5 | 𞢵 | letter | middle/top middle | normal | no | 2 | a wave with a loop in it: a hook at the left, a loop, and a bowl at the right, with a dot above
+U+1E8B6 | 𞢶 | letter | none | tall | no | 4 | like the digit 3 turned round, with straight ends and three dots above
+U+1E8B7 | 𞢷 | letter | top middle, middle middle | normal | no | 1 | a long flat ring with a square left end, and a small ring on top
+U+1E8B8 | 𞢸 | letter | bottom/middle left | normal | no | 1 | a ring with a bar at the top to the right, crossed by two short uprights
+U+1E8B9 | 𞢹 | letter | middle/top middle | normal | no | 2 | a ring with a dot inside
+U+1E8BA | 𞢺 | letter | middle/top middle, middle/top middle | tall | no | 3 | a small ring inside a big ring, with a dot above and a short slanting stroke at the upper right
+U+1E8BB | 𞢻 | letter | middle/top middle/right, middle middle, bottom/middle left/middle | normal/tall | no | 1 | two rings that cross, with a short slanting stroke at the upper right
+U+1E8BC | 𞢼 | letter | middle/top middle, middle/top middle | normal | yes | 3 | a small ring inside a big ring, with a dot below
+U+1E8BD | 𞢽 | letter | bottom/middle right | normal | no | 1 | a zigzag that falls, rises and falls again to a ring, with a slanting stroke across the start
+U+1E8BE | 𞢾 | letter | none | normal/tall | no | 3 | an arrow that points up, with a dot on each side of its stem
+U+1E8BF | 𞢿 | letter | middle/top left/middle, bottom/middle middle/right | normal/tall | no | 1 | two loops joined by a slanting stroke; one has a tail that rises to the right, the other one that falls to the left
+U+1E8C0 | 𞣀 | letter | none | normal/tall | no | 1 | like the letter V upside down, with a slanting stroke across the right side
+U+1E8C1 | 𞣁 | letter | none | normal/tall | no | 1 | a stroke that bends to the right into a bar, crossed by a short upright
+U+1E8C2 | 𞣂 | letter | none | normal | no | 3 | two wide bars with a dot on the left
+U+1E8C3 | 𞣃 | letter | none | normal | no | 2 | like the letter C, with a dot inside
+U+1E8C4 | 𞣄 | letter | none | normal/tall | no | 2 | a cross, with a dot at the upper left
+U+1E8C7 | 𞣇 | letter | none | normal/tall | no | 1 | the digit one: a plain stem
+U+1E8C8 | 𞣈 | letter | none | normal | no | 1 | the digit two: an angle that points to the left
+U+1E8C9 | 𞣉 | letter | none | normal | no | 1 | the digit three: two bowls side by side, with a stem down at the left
+U+1E8CA | 𞣊 | letter | none | normal | no | 2 | the digit four: a bar with a short upright at the left end and a slanting stroke back from its right end, and a dot above
+U+1E8CB | 𞣋 | letter | top middle, bottom/middle middle | normal/tall | no | 1 | the digit five: like our digit 8
+U+1E8CC | 𞣌 | letter | bottom/middle middle/right | tall | no | 1 | the digit six: a ring with a tail that rises to the left
+U+1E8CD | 𞣍 | letter | bottom/middle middle/right | tall | no | 1 | the digit seven: a ring with a tail that rises to the left, crossed by a slanting stroke
+U+1E8CE | 𞣎 | letter | none | normal/tall | no | 2 | the digit eight: a bow that curls in at the foot, with a dot inside
+U+1E8CF | 𞣏 | letter | none | tall | no | 2 | the digit nine: a stem whose top bends over to the right, with a dot on the right
+U+1E8D0 | ◌𞣐 | below | 0 | small | yes | 1 | tens: a slanting stroke below the digit
+U+1E8D1 | ◌𞣑 | below | 1 | small | yes | 1 | hundreds: like the letter R turned round, crossed by a slanting stroke, below the digit
+U+1E8D2 | ◌𞣒 | below | 0 | small | yes | 3 | thousands: two short uprights over a hook, below the digit
+U+1E8D3 | ◌𞣓 | below | 0 | small | yes | 4 | ten thousands: three short uprights over a hook, below the digit
+U+1E8D4 | ◌𞣔 | below | 0 | small | yes | 5 | hundred thousands: four short uprights over a hook, below the digit
+U+1E8D5 | ◌𞣕 | below | 0 | small | yes | 6 | millions: five short uprights over a hook, below the digit
+U+1E8D6 | ◌𞣖 | below | 0 | small | yes | 7 | ten millions: six short uprights over a hook, below the digit

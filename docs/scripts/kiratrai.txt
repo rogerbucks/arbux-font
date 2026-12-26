@@ -1,0 +1,71 @@
+KIRATRAI: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Kirat Rai letters stand on the line and are as tall as capitals. Vowel signs are letters of their own that follow the consonant.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+16D40 | 𖵀 | letter | top middle | normal | no | 1 | a small ring at the top
+U+16D41 | 𖵁 | letter | top middle | normal | no | 2 | a small ring at the top over a short bar on the line
+U+16D42 | 𖵂 | letter | top middle, bottom middle | normal | no | 2 | two small rings, one above the other
+U+16D43 | 𖵃 | letter | bottom left/middle | normal | no | 1 | like the digit 3 with a loop at its foot that runs to an upright at the right
+U+16D44 | 𖵄 | letter | bottom/middle left/middle | normal | no | 1 | a short bar over a stem that turns into a loop and crosses over to the right
+U+16D45 | 𖵅 | letter | bottom/middle middle/right, bottom left | normal | no | 1 | a stem with a loop at its foot that runs into a second loop and a wide bowl
+U+16D46 | 𖵆 | letter | none | normal | no | 1 | a big bow open at the left, with a short arch at the right
+U+16D47 | 𖵇 | letter | top left/middle | normal | no | 1 | a small loop with a bar at the left, over a wide bowl
+U+16D48 | 𖵈 | letter | bottom left/middle | normal | no | 1 | like the digit 3 whose foot curls into a ring
+U+16D49 | 𖵉 | letter | top left, bottom/middle middle | normal | no | 1 | a ring over a bowl, with a bar to an upright at the right
+U+16D4A | 𖵊 | letter | top middle, middle/top left | normal | no | 1 | two small loops joined by a bar, over a wide bowl
+U+16D4B | 𖵋 | letter | none | normal | no | 1 | like the digit 3 with a flat top and a short arch at the right
+U+16D4C | 𖵌 | letter | top right, bottom/middle left | normal | no | 1 | like a handwritten capital H with a loop at the lower left and one at the upper right
+U+16D4D | 𖵍 | letter | bottom middle/right | normal | no | 1 | a bar with a slanting stem that loops at its foot and runs to the left
+U+16D4E | 𖵎 | letter | bottom/middle middle | normal | no | 1 | a tall loop, like a ribbon, with two short bars at the top
+U+16D4F | 𖵏 | letter | middle/top left/middle | normal | no | 1 | a bowl with a ring at its left end and a tall right side
+U+16D50 | 𖵐 | letter | none | normal | no | 1 | like the digit 3 with a flat top and a foot that rises at the left
+U+16D51 | 𖵑 | letter | middle/top left/middle, bottom/middle middle/right | normal | no | 1 | a bar over a flat loop, over a bowl with a ring at its right end
+U+16D52 | 𖵒 | letter | top left | normal | no | 1 | a ring with a slanting bar to a stem at the right, and a second stem
+U+16D53 | 𖵓 | letter | top middle | normal | no | 1 | a wide bowl under a small bow that ends in a ring
+U+16D54 | 𖵔 | letter | bottom/middle right | normal | no | 1 | like the Greek letter epsilon whose foot curls into a loop
+U+16D55 | 𖵕 | letter | middle left/middle | normal | no | 1 | a stem that turns into two bows at the left and crosses over to the right
+U+16D56 | 𖵖 | letter | middle/top left/middle | normal | no | 1 | a bowl with a ring at its left end, and an upright at the right
+U+16D57 | 𖵗 | letter | none | normal | no | 1 | like Latin y
+U+16D58 | 𖵘 | letter | bottom middle | normal | no | 1 | like Latin y whose tail loops round to the right
+U+16D59 | 𖵙 | letter | bottom/middle middle | normal | no | 1 | a bar at the top with a stem that turns into a closed bowl
+U+16D5A | 𖵚 | letter | none | normal | no | 1 | two tall arches side by side, with a short middle
+U+16D5B | 𖵛 | letter | top left, bottom right | normal | no | 1 | two stems joined by a slanting bar, with a loop at the upper left and one at the lower right
+U+16D5C | 𖵜 | letter | middle/top middle/right | normal | no | 1 | like the digit 2 whose foot runs into a tall loop
+U+16D5D | 𖵝 | letter | top right, middle left | normal | no | 1 | a fish-shaped loop on its side whose upper end has a ring
+U+16D5E | 𖵞 | letter | top left, middle/top right | normal | no | 1 | a ring at the left and one at the right, joined by a bar, over a bowl
+U+16D5F | 𖵟 | letter | bottom/middle left/middle | normal | no | 1 | a tall right side with a bowl whose left end loops and crosses down to the left
+U+16D60 | 𖵠 | letter | middle/top middle/right | normal | no | 1 | a bar over a curve that opens to the right, with a ring between them
+U+16D61 | 𖵡 | letter | middle/top middle, middle/top right, top left, bottom left | normal | no | 1 | a big bow with a ring and a loop, followed by two tall loops
+U+16D62 | 𖵢 | letter | middle/top left, bottom left/middle | normal | no | 1 | a bar over a flat loop, over a bowl with a small hook at the right
+U+16D63 | 𖵣 | letter | none | normal | no | 1 | a plain upright
+U+16D64 | 𖵤 | letter | none | normal | no | 1 | a slanting stroke with a foot to the left
+U+16D65 | 𖵥 | letter | bottom middle | normal | no | 1 | a tall arch whose right side ends in a loop
+U+16D66 | 𖵦 | letter | bottom/middle right, bottom middle | normal | no | 2 | a tall arch whose right side ends in a loop, with a small ring at the right
+U+16D67 | 𖵧 | letter | top middle | normal | no | 1 | a loop at the top of a curve that runs down to the right
+U+16D68 | 𖵨 | letter | top left, top right | normal | no | 2 | two loops side by side, each at the top of a curve that runs down to the right
+U+16D69 | 𖵩 | letter | top middle/right | normal | no | 2 | an upright beside a loop at the top of a curve that runs down to the right
+U+16D6A | 𖵪 | letter | top left/middle, top right | normal | no | 3 | an upright beside two loops, each at the top of a curve that runs down to the right
+U+16D6B | 𖵫 | letter | none | normal | no | 1 | a short bar on the line
+U+16D6C | 𖵬 | letter | none | normal | no | 1 | a small roof on the line
+U+16D6D | 𖵭 | letter | bottom middle | normal | no | 1 | a small ring on the line
+U+16D6E | 𖵮 | letter | none | normal | no | 1 | a leaning stroke
+U+16D6F | 𖵯 | letter | none | normal | no | 2 | two leaning strokes
+U+16D70 | 𖵰 | letter | middle middle | normal | no | 1 | like the digit 0
+U+16D71 | 𖵱 | letter | top middle, bottom middle | normal | no | 1 | a ring at the top joined by a slanting stroke to a ring at the foot
+U+16D72 | 𖵲 | letter | bottom left/middle | normal | no | 1 | a slanting stroke over a big bow whose foot curls into a ring
+U+16D73 | 𖵳 | letter | bottom left/middle | normal | no | 1 | a slanting stroke over a shape like the digit 3 whose foot curls into a ring
+U+16D74 | 𖵴 | letter | top middle/right, bottom left/middle | normal | no | 1 | a ring at the top right with a short arm to the left, over a curve whose foot curls into a ring
+U+16D75 | 𖵵 | letter | top middle/right, bottom middle/right | normal | no | 1 | a loop at the top with a short arm to the left, over a tall curve that ends in a ring
+U+16D76 | 𖵶 | letter | bottom middle/right | normal | no | 1 | a short stem over a curve that opens to the right and ends in a ring
+U+16D77 | 𖵷 | letter | top middle, bottom/middle left/middle, bottom right | normal | no | 1 | a loop at the top with a short arm to the left, over a narrow loop and a bow that ends in a ring
+U+16D78 | 𖵸 | letter | none | normal | no | 1 | like Latin S turned round, with both ends curling in
+U+16D79 | 𖵹 | letter | top middle | normal | no | 1 | a ring at the top of a curve that runs down to a foot to the left

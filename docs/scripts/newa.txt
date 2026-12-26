@@ -1,0 +1,110 @@
+NEWA: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Newa letters hang from a line that runs along the top of the whole word, and are as tall as capitals. About ten letters, the digits and the punctuation have no line. Vowel signs sit above, below, before or after the letter.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+11400 | 𑐀 | letter | none | normal | yes | 1 | a hook with a bowl, tied to a stem that ends in a blob and a tail to the lower right
+U+11401 | 𑐁 | letter | none | normal | yes | 1 | the letter a with a second stem at the right
+U+11402 | 𑐂 | letter | middle left/middle, middle middle/right | normal | yes | 4 | two rings side by side under a double wave, with a blob and an arch below
+U+11403 | 𑐃 | letter | middle left, middle middle/right | tall | yes | 4 | two rings side by side under a wave that rises into a tall stem at the right, with a blob and an arch below
+U+11404 | 𑐄 | letter | none | normal | no | 1 | a bent stem from the line into a wide bowl open at the left
+U+11405 | 𑐅 | letter | none | normal | no | 1 | the letter u with an arm at the right that arches over and down
+U+11406 | 𑐆 | letter | middle/top middle/right | normal | yes | 1 | two stems tied by a wave, a sweep at the foot of the left one and a hook below the right one
+U+11407 | 𑐇 | letter | middle/top middle | normal | yes | 1 | two stems tied by a wave, a sweep at the foot of the left one and a double hook below the right one
+U+11408 | 𑐈 | letter | none | normal | no | 1 | a big bow open at the left, with a blob at its upper end
+U+11409 | 𑐉 | letter | none | normal | yes | 1 | a big bow open at the left with a blob at its upper end, and a wavy tail below
+U+1140A | 𑐊 | letter | none | normal | no | 1 | a tall stem that turns left into a bowl, with a blob on an arm at the top left
+U+1140B | 𑐋 | letter | none | tall | no | 1 | the letter e with a wavy stroke that rises from its top
+U+1140C | 𑐌 | letter | none | normal | no | 1 | a bent stem into a bowl open at the left and a stem at the right, under a double wave
+U+1140D | 𑐍 | letter | none | tall | no | 1 | the letter o with a wavy stroke that rises from its right end
+U+1140E | 𑐎 | letter | middle left/middle | normal | no | 1 | a stem with a bowl at the left and an arch down at the right
+U+1140F | 𑐏 | letter | middle middle/right | normal | no | 1 | a stroke that bends to a point at the left and runs down, then a stem with a bowl at its left
+U+11410 | 𑐐 | letter | none | normal | no | 1 | a stem whose top arches over to the left into a hook open at the left, without the line
+U+11411 | 𑐑 | letter | middle/top middle | normal | no | 1 | two bows open at the right, one above the other, that end in a stem
+U+11412 | 𑐒 | letter | bottom middle/right | normal | no | 1 | a long slanting curve to the lower left that turns up into a small ring
+U+11413 | 𑐓 | letter | bottom middle | normal | no | 1 | a double curve into an arch at the right, with a slanting curve and a small ring below
+U+11414 | 𑐔 | letter | middle middle | normal | no | 1 | a stem with a bowl at its left that has a sharp upper corner
+U+11415 | 𑐕 | letter | middle/top left/middle, bottom/middle left/middle, bottom middle/right | normal | no | 1 | a bowl with a sharp corner at the left of a stem, over two round bowls
+U+11416 | 𑐖 | letter | none | normal | no | 1 | a tent below the line: a hook open at the left, and an arm down to a stem at the right
+U+11417 | 𑐗 | letter | middle/top middle/right | normal | no | 1 | two stems tied by a slanting stroke, with a sweep to the left at the foot of the first
+U+11418 | 𑐘 | letter | none | normal | no | 1 | a big bow with a blob at its upper end, and a shape like a 3 with a tail at the right, without the line
+U+11419 | 𑐙 | letter | none | normal | yes/no | 1 | a double curve into an arch at the right, with the letter nya small below
+U+1141A | 𑐚 | letter | none | normal | no | 1 | a curve from the line to a point at the left, then a bowl open at the upper right
+U+1141B | 𑐛 | letter | middle middle | normal | no | 1 | an egg-shaped ring, narrower at the top, without the line
+U+1141C | 𑐜 | letter | none | normal | no | 1 | a short stem into a bow open at the left, with a blob at the bow's upper end
+U+1141D | 𑐝 | letter | bottom/middle middle/right | normal | no | 1 | a curve from the line to a point at the left, then a bowl that ends in a small ring
+U+1141E | 𑐞 | letter | none | normal | no | 1 | a shape like a reversed 3 tied to a stem at the right, without the line
+U+1141F | 𑐟 | letter | none | normal | no | 1 | an arch right under the line, short at the left and long at the right
+U+11420 | 𑐠 | letter | top left/middle | normal | no | 1 | a ring with a bowl below it, tied to a stem at the right, without the line
+U+11421 | 𑐡 | letter | none | normal | yes | 1 | a curve from the line to a point at the left, then a bowl that ends in a blob with a short tail
+U+11422 | 𑐢 | letter | bottom/middle middle | normal | no | 1 | two bowls at the left of a stem, the upper one open at the top, without the line
+U+11423 | 𑐣 | letter | none | normal | no | 1 | a stem with an arm to the left that ends in a blob
+U+11424 | 𑐤 | letter | none | normal | no | 1 | a double curve into an arch at the right, with the letter na small below
+U+11425 | 𑐥 | letter | middle/top middle | normal | no | 1 | a wavy bowl tied to a stem at the right
+U+11426 | 𑐦 | letter | bottom/middle middle/right | normal | no | 1 | a curve to a point at the left, a slanting stroke down to the right, and a ring at its right
+U+11427 | 𑐧 | letter | middle middle | normal | no | 1 | a stem with a round bowl at the left
+U+11428 | 𑐨 | letter | none | normal | no | 1 | a point at the left with a long slanting stroke down to the right, and a hook under the line
+U+11429 | 𑐩 | letter | middle/top middle | normal | no | 1 | two stems tied by an arm, the left one short with a blob at its foot
+U+1142A | 𑐪 | letter | middle/top left/middle, bottom/middle middle | normal | no | 1 | a double curve into an arch at the right, with the letter ma small below
+U+1142B | 𑐫 | letter | middle/top middle | normal | no | 1 | a short stem that bends to a point at the left, then a bowl tied to a stem at the right
+U+1142C | 𑐬 | letter | none | normal | no | 1 | a stem with a wavy arm to the left
+U+1142D | 𑐭 | letter | none | normal | no | 1 | a double curve into an arch at the right, with the letter ra small below
+U+1142E | 𑐮 | letter | none | normal | no | 1 | two small arches tied to a stem at the right, the left one ending in a slanting stroke
+U+1142F | 𑐯 | letter | none | normal | no | 1 | a double curve into an arch at the right, with the letter la small below
+U+11430 | 𑐰 | letter | middle middle | normal | no | 1 | a stem with a bowl at the left whose foot waves up to the stem
+U+11431 | 𑐱 | letter | middle/top left/middle | normal | no | 1 | a loop open at the top, then an arm down to a stem at the right, without the line
+U+11432 | 𑐲 | letter | top middle, bottom/middle left/middle | normal | no | 1 | a wavy bowl tied to a stem at the right, with a slanting stroke across it
+U+11433 | 𑐳 | letter | middle/top middle | normal | no | 1 | a curve to a point at the left with a slanting stroke down, tied by an arm to a stem
+U+11434 | 𑐴 | letter | none | normal | yes/no | 1 | a curve down the left side that ends at the lower right, with a small arch at the middle
+U+11435 | 𑐵 | letter | none | normal | no | 1 | the vowel aa: a stem at the right
+U+11436 | 𑐶 | letter | none | tall | no | 1 | the vowel i: a stem before the letter with a hook that reaches over the letter
+U+11437 | 𑐷 | letter | none | tall | no | 1 | the vowel ii: a stem after the letter with a hook that reaches back over the letter
+U+11438 | ◌𑐸 | below | 0 | small | yes | 1 | the vowel u: a stroke below that arches down to the right
+U+11439 | ◌𑐹 | below | 1 | small | yes | 1 | the vowel uu: a loop below with a short stem and a tail to the right
+U+1143A | ◌𑐺 | below | 0 | small | yes | 1 | the vowel ri: a hook below, open at the right
+U+1143B | ◌𑐻 | below | 0 | small | yes | 1 | the long vowel ri: a double hook below, open at the right
+U+1143C | ◌𑐼 | below | 0 | small | yes | 1 | the vowel li: a double curve below
+U+1143D | ◌𑐽 | below | 0 | small | yes | 1 | the long vowel li: a double curve below with a second hook at its foot
+U+1143E | ◌𑐾 | above | 0 | small | no | 1 | the vowel e: a double wave above
+U+1143F | ◌𑐿 | above | 0 | small | no | 1 | the vowel ai: a double wave above whose right end curls up and back
+U+11440 | 𑑀 | letter | none | normal | no | 1 | the vowel o: a double wave above the letter and a stem after it
+U+11441 | 𑑁 | letter | none | tall | no | 1 | the vowel au: a double wave above the letter whose end curls up, and a stem after the letter
+U+11442 | ◌𑑂 | below | 0 | small | yes | 1 | the sign that takes the vowel away: a slanting stroke below; it also joins two letters, whose joined forms are not drawn yet
+U+11443 | ◌𑑃 | above | 0 | small | no | 2 | the nasal sign: a crescent above with a small hook on it
+U+11444 | ◌𑑄 | above | 1 | small | no | 1 | the sign for a final m: a ring above
+U+11445 | 𑑅 | letter | top middle, bottom middle | normal | no | 1 | the sign for a breath at the end: a figure eight after the letter
+U+11446 | ◌𑑆 | below | 0 | small | yes | 1 | the dot below that changes the sound of a letter
+U+11447 | 𑑇 | letter | none | normal | yes | 1 | a sign that a sound is left out: a double curve with a blob and a tail at the foot
+U+11448 | 𑑈 | letter | none | normal | yes | 2 | a sign that ends a line: a dot over a short stroke that leans down to the right
+U+11449 | 𑑉 | letter | none | tall | no | 3 | the holy sign om: a bowl open at the left under two arches, with a crescent and a small hook above
+U+1144A | 𑑊 | letter | top left/middle | normal | no | 1 | the sign for a good beginning: a loop with a stroke down to the right
+U+1144B | 𑑋 | letter | none | tall | yes | 1 | the full stop: a tall upright stroke
+U+1144C | 𑑌 | letter | none | tall | yes | 2 | the end of a verse: two tall upright strokes
+U+1144D | 𑑍 | letter | none | normal | yes | 1 | the comma: a short stroke that leans down to the right
+U+1144E | 𑑎 | letter | none | normal | no | 2 | a sign that fills a gap: two small angles that point left, one above the other
+U+1144F | 𑑏 | letter | middle middle | normal | no | 1 | a sign that shortens a word: a small ring at half height
+U+11450 | 𑑐 | letter | middle middle | normal | no | 1 | the digit 0: an oval ring
+U+11451 | 𑑑 | letter | top middle | normal | no | 1 | the digit 1: a small ring whose right side runs to a point at the left and down to the right
+U+11452 | 𑑒 | letter | none | normal | no | 1 | the digit 2: a bow open at the left with a blob at its foot and a tail down
+U+11453 | 𑑓 | letter | none | normal | yes | 1 | the digit 3: two bows open at the left with a blob at the foot and a tail down
+U+11454 | 𑑔 | letter | bottom left/middle | normal | no | 1 | the digit 4: two arms that cross over a loop at the foot
+U+11455 | 𑑕 | letter | none | normal | no | 1 | the digit 5: a bowl open at the left, joined at the top to a bent stem at the right
+U+11456 | 𑑖 | letter | none | normal | yes | 1 | the digit 6: two bows open at the right with a blob and a tail below that turns left
+U+11457 | 𑑗 | letter | none | normal | no | 1 | the digit 7: an arch, short at the left and long at the right
+U+11458 | 𑑘 | letter | none | normal | no | 1 | the digit 8: a leaning bar with a curve below it that ends in a bowl open at the right
+U+11459 | 𑑙 | letter | none | normal | yes/no | 1 | the digit 9: a curl at the middle with a tail down to the right
+U+1145A | 𑑚 | letter | none | normal | yes | 2 | a double comma: two short strokes that lean down to the right, one above the other
+U+1145B | 𑑛 | letter | none | normal | no | 1 | a sign for a name to add: a curl with a blob that runs into a long wave
+U+1145D | 𑑝 | letter | none | normal | yes/no | 4 | a sign to add words: two angles that meet tip to tip, with a dot in each
+U+1145E | ◌𑑞 | above | 0 | small | no | 1 | a sign that two words run together: a small angle and hook with a tail, above
+U+1145F | 𑑟 | letter | none | normal | no | 2 | a letter for the Vedic nasal: a bowl with a dot inside, on a stem with a wave at the foot
+U+11460 | 𑑠 | letter | top middle, bottom middle | normal | no | 1 | the breath before ka: an hourglass shape
+U+11461 | 𑑡 | letter | top left/middle, top middle/right | normal | no | 1 | the breath before pa: a deep bowl whose two ends curl inward

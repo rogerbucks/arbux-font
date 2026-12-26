@@ -1,0 +1,82 @@
+GARAY: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Garay runs from right to left. Its consonants have capitals and small letters. A capital is the small letter with a big curve that swings round or over it. Vowels and marks have one form.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+10D40 | 𐵀 | letter | middle middle | normal | no | 1 | like the digit 0
+U+10D41 | 𐵁 | letter | none | normal | no | 1 | a plain upright
+U+10D42 | 𐵂 | letter | none | normal | yes | 1 | a leaning stroke with a short foot that slants down to the right
+U+10D43 | 𐵃 | letter | none | normal | no | 1 | a zigzag like a flash of lightning
+U+10D44 | 𐵄 | letter | none | normal | no | 1 | a zigzag like a flash of lightning, with a foot
+U+10D45 | 𐵅 | letter | middle/top middle | normal | no | 1 | a ring on a stem
+U+10D46 | 𐵆 | letter | middle/top left/middle, middle/top middle/right | normal | no | 1 | a ring with a stem through it
+U+10D47 | 𐵇 | letter | top middle, bottom/middle middle | normal | no | 1 | like Latin B turned round, on a stem
+U+10D48 | 𐵈 | letter | top left, bottom/middle middle | normal | no | 1 | like Latin V with a bar that loops over at the left
+U+10D49 | 𐵉 | letter | middle/top middle | normal | no | 1 | like Latin P
+U+10D4A | 𐵊 | letter | none | normal | no | 1 | a stroke that leans to the right
+U+10D4B | 𐵋 | letter | none | normal | no | 1 | a stroke that leans to the left
+U+10D4C | 𐵌 | letter | none | normal | no | 1 | like a big comma on the line
+U+10D4D | 𐵍 | letter | none | normal | no | 1 | like a small leaning letter S
+U+10D4E | 𐵎 | letter | none | normal | no | 1 | a long bar on the line
+U+10D4F | 𐵏 | letter | none | normal | yes/no | 1 | like a small Latin c
+U+10D50 | 𐵐 | letter | none | tall | no | 1 | a leaning letter S whose foot swings round and over it at the right
+U+10D51 | 𐵑 | letter | none | tall | no | 1 | a flat fold with a hook inside a big bow that is open at the left
+U+10D52 | 𐵒 | letter | none | tall | no | 1 | like Latin M with an arch from its first top to the right
+U+10D53 | 𐵓 | letter | none | tall | no | 1 | an angle whose foot swings round and over it, open at the left
+U+10D54 | 𐵔 | letter | bottom/middle left | tall | no | 1 | a peak with a long foot, crossed by a long slanting stroke that hooks down at the right
+U+10D55 | 𐵕 | letter | top/over middle, bottom/middle left/middle | tall | yes | 1 | like a handwritten letter B turned round, with a big bow up its right side
+U+10D56 | 𐵖 | letter | none | tall | yes | 3 | two leaning strokes inside a big bow that is open at the left
+U+10D57 | 𐵗 | letter | top/over middle | tall | no | 1 | a ring on a leaning stem whose foot swings round and over it
+U+10D58 | 𐵘 | letter | bottom/middle middle, bottom/middle left | tall | no | 1 | like Latin N with a long right arm, crossed by a slanting stroke that loops over at the top
+U+10D59 | 𐵙 | letter | none | tall | no | 1 | like a leaning letter H whose bar goes on to the right and swings up and over
+U+10D5A | 𐵚 | letter | bottom/middle middle | tall | no | 1 | a hanging triangle on two crossing curves, the left one swinging up and over
+U+10D5B | 𐵛 | letter | bottom middle/right | tall | no | 1 | a triangle on a long foot that swings up and over at the left
+U+10D5C | 𐵜 | letter | none | tall | no | 1 | a peak that runs down into a bowl and swings up and over it
+U+10D5D | 𐵝 | letter | bottom middle, bottom right | tall | no | 1 | two peaks on a long foot that swings up and over at the left
+U+10D5E | 𐵞 | letter | none | tall | yes | 1 | two hollow curves that meet in a point below the line, under a big hook
+U+10D5F | 𐵟 | letter | bottom/middle left | tall | no | 1 | a loop on its side whose ends cross and swing up, the lower one round and over the other
+U+10D60 | 𐵠 | letter | bottom/middle middle | tall | yes | 1 | a triangle on a foot that swings up and over at the left, with a small hook under its right end
+U+10D61 | 𐵡 | letter | none | tall | no | 1 | an angle that opens to the left on a foot that swings up and over at the left
+U+10D62 | 𐵢 | letter | middle middle | tall | no | 1 | a small loop with a long arm to the upper right, whose foot swings up at the left in two waves
+U+10D63 | 𐵣 | letter | bottom middle | tall | yes | 1 | a triangle on a long foot with a small peak at the left, inside a big bow that runs right round it
+U+10D64 | 𐵤 | letter | none | tall | no | 1 | three leaning strokes that get shorter, on a foot that swings round and over them, open at the left
+U+10D65 | 𐵥 | letter | none | tall | yes/no | 1 | three small bowls in a row under a big bow that is open at the right
+U+10D69 | ◌𐵩 | above | 0 | small | no | 1 | a comma above
+U+10D6A | ◌𐵪 | above | 0 | small | no | 1 | a roof above
+U+10D6B | ◌𐵫 | above | 0 | small | no | 1 | a dot above
+U+10D6C | ◌𐵬 | above | 0 | small | no | 2 | two dots above
+U+10D6D | ◌𐵭 | above | 0 | small | no | 1 | a bar above
+U+10D6E | 𐵮 | letter | none | normal | no | 1 | a leaning stroke with a slanting bar at its left
+U+10D6F | 𐵯 | letter | none | normal | no | 1 | a small letter x
+U+10D70 | 𐵰 | letter | none | normal | no | 1 | a leaning letter S
+U+10D71 | 𐵱 | letter | none | normal | no | 1 | a flat fold with a hook at its upper right end
+U+10D72 | 𐵲 | letter | none | normal | no | 1 | like a low Latin M with slanting sides
+U+10D73 | 𐵳 | letter | none | normal | no | 1 | an angle that opens to the upper right
+U+10D74 | 𐵴 | letter | none | normal | no | 1 | a peak with a long foot to the right
+U+10D75 | 𐵵 | letter | top/over middle, bottom/middle left/middle | tall | no | 1 | like a handwritten letter B turned round
+U+10D76 | 𐵶 | letter | none | tall | no | 2 | two leaning strokes side by side
+U+10D77 | 𐵷 | letter | top/over middle/right | tall | no | 1 | a ring on a leaning stem
+U+10D78 | 𐵸 | letter | none | tall | no | 1 | like Latin N with a long right arm
+U+10D79 | 𐵹 | letter | none | tall | no | 1 | like a leaning letter H
+U+10D7A | 𐵺 | letter | bottom/middle middle | normal | no | 1 | a hanging triangle on two crossing curves
+U+10D7B | 𐵻 | letter | bottom middle/right | normal | no | 1 | a triangle on a long foot with a hook at the left
+U+10D7C | 𐵼 | letter | none | normal | no | 1 | a peak that runs down into a bowl
+U+10D7D | 𐵽 | letter | bottom left/middle, bottom right | normal | no | 1 | two peaks on a long foot
+U+10D7E | 𐵾 | letter | none | normal | yes | 1 | two hollow curves that meet in a point below the line
+U+10D7F | 𐵿 | letter | bottom/middle left | tall | no | 1 | a loop on its side whose ends cross, one swinging up and one along the line
+U+10D80 | 𐶀 | letter | bottom/middle middle | normal | yes | 1 | a triangle on a foot with a hook at the left and a small hook under its right end
+U+10D81 | 𐶁 | letter | none | normal | no | 1 | an angle that opens to the upper left
+U+10D82 | 𐶂 | letter | middle left/middle | normal | no | 1 | a small loop with a long arm to the upper right and a tail to the left
+U+10D83 | 𐶃 | letter | bottom middle | normal | no | 1 | a triangle on a long foot with a small peak at the left
+U+10D84 | 𐶄 | letter | none | normal | no | 1 | three leaning strokes that get shorter, on a foot
+U+10D85 | 𐶅 | letter | none | normal | no | 1 | three small bowls in a row with a foot at the left
+U+10D8E | 𐶎 | letter | none | normal | no | 1 | like a small leaning letter T
+U+10D8F | 𐶏 | letter | none | normal | no | 1 | like a small leaning letter T upside down

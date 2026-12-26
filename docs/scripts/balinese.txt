@@ -1,0 +1,138 @@
+BALINESE: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 2 published fonts, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Balinese letters are round bowls and arches as tall as capitals, and many begin with a small hook at the upper left. Vowel signs stand above, below, before or after the letter. Not listed, because no published font has them yet: U+1B4E and U+1B4F, a comma and a full stop turned upside down, and U+1B7F, a short panti. Their shapes are a guess from their names.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+Measured on one font only, because hardly any font has them: U+1B7D U+1B7E
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+1B00 | ◌ᬀ | above | 0 | small | no | 2 | the sign ulu ricem: a small arch with a barb under a larger one, above
+U+1B01 | ◌ᬁ | above | 1 | small | no | 1 | the sign ulu candra: a bowl above with a small arch and an upright in it
+U+1B02 | ◌ᬂ | above | 0 | small | no | 1 | the sign for a final ng: a small stroke above that bends down at the right
+U+1B03 | ◌ᬃ | above | 0 | small | no | 1 | the sign for a final r: a small stroke above that falls and runs out to the right
+U+1B04 | ᬄ | letter | none | normal | yes | 1 | the sign for a final h: like a digit 3 whose foot runs far below the line
+U+1B05 | ᬅ | letter | middle/top right? | normal | no | 2 | a shape like the digit 3, then a bowl with a small crossing stroke, joined to an arch with a square corner
+U+1B06 | ᬆ | letter | none | normal | no | 2 | a shape like the digit 3, then a bowl with a small crossing stroke that runs up into a large bow open at the bottom left
+U+1B07 | ᬇ | letter | none | normal | yes | 2 | a small hook, a leaning bowl, and two arches; a small wave hangs free below the line
+U+1B08 | ᬈ | letter | none | normal | yes | 3 | a small hook, a leaning bowl, two arches and a large bow at the right; a small wave hangs free below the line
+U+1B09 | ᬉ | letter | none | normal | yes | 1 | a small hook and an arch whose stroke runs down to the left far below the line and turns into a second, wider arch
+U+1B0A | ᬊ | letter | none | normal | yes | 2 | a small hook and an arch that runs far below the line into a second, wider arch, with a large bow at the right
+U+1B0B | ᬋ | letter | none | normal | yes | 2 | a small hook, a round bowl and an arch with a square corner; a small wave hangs free below the line
+U+1B0C | ᬌ | letter | none | normal | yes | 3 | a small hook, a round bowl, an arch with a square corner and a large bow at the right; a small wave hangs free below the line
+U+1B0D | ᬍ | letter | under middle/right | normal | yes | 1 | a small hook, a leaning bowl and two arches; the last stem runs far below the line into a leaf with a point at its foot
+U+1B0E | ᬎ | letter | under middle | normal | yes | 1 | a small hook, a leaning bowl and two arches; the last stem runs into a leaf below the line, with a shape like the digit 3 at its right
+U+1B0F | ᬏ | letter | none | normal | no | 1 | a long bow at the upper left that turns at the line into a smaller arch
+U+1B10 | ᬐ | letter | over right | tall | yes | 1 | a small hook, a leaning bowl and two arches; the last stem runs into a deep wave below the line and up again at the right to a small loop above the letter
+U+1B11 | ᬑ | letter | none | normal | yes | 1 | a small hook, a leaning bowl and two arches; the last stem runs far below the line and turns into a wide arch
+U+1B12 | ᬒ | letter | none | normal | yes | 2 | a small hook, a leaning bowl and two arches whose last stem turns into a wide arch far below the line, with a large bow at the right
+U+1B13 | ᬓ | letter | bottom left, bottom middle | normal | no | 1 | an arch whose stem ends in a small loop that runs on through a second arch into another loop, then an arch with a square corner
+U+1B14 | ᬔ | letter | bottom left, bottom middle | normal | yes/no | 1 | an arch whose stem ends in a small loop that runs on through a second arch into another loop; the last stem turns up at the line into a rising stroke
+U+1B15 | ᬕ | letter | none | normal | no | 1 | a small hook, a leaning bowl, an arch, and an arch with a square corner
+U+1B16 | ᬖ | letter | none | normal | no | 1 | a small hook, a leaning bowl, an arch, two small bowls on the line, and an arch that leaves the last bowl at the top
+U+1B17 | ᬗ | letter | none | normal | no | 1 | a small hook, a leaning bowl, and two arches
+U+1B18 | ᬘ | letter | bottom left | normal | no | 1 | an arch whose stem ends in a small loop, from which a stroke crosses into a round bowl, and an arch that leaves the bowl at the top
+U+1B19 | ᬙ | letter | none | normal | no | 1 | a large round arch whose left foot curls in, joined along the line to an arch with a square corner
+U+1B1A | ᬚ | letter | none | normal | no | 1 | a small hook, a leaning bowl, and a tall bow whose top turns in and out again like a mirrored digit 3
+U+1B1B | ᬛ | letter | over right | tall | yes | 1 | a small hook, a leaning bowl and two arches; the last stem runs into a deep wave below the line and up again to a small loop above the letter with a tail to the right
+U+1B1C | ᬜ | letter | none | normal | no | 1 | a small hook, a leaning bowl, two arches, and a large bow open at the bottom left
+U+1B1D | ᬝ | letter | bottom middle | normal | yes | 2 | a small hook, a bowl with a small loop on the line and a tail below it, under a second hook, and an arch
+U+1B1E | ᬞ | letter | bottom middle? | normal | yes/no | 2 | a small hook, a bowl that ends in a small ring on the line, under a second hook, and an arch
+U+1B1F | ᬟ | letter | none | normal | no | 1 | a small hook, two small bowls side by side on the line, and an arch with a square corner
+U+1B20 | ᬠ | letter | none | normal | no | 1 | a small hook, two small bowls side by side on the line, and a long stroke that closes in from the right at the top
+U+1B21 | ᬡ | letter | none | normal | no | 1 | a small hook that hangs from the top, two arches, and an arch with a square corner
+U+1B22 | ᬢ | letter | none | normal | no | 1 | a small hook, a bowl that turns in like the digit 5 and runs up into an arch, and an arch with a square corner
+U+1B23 | ᬣ | letter | none | normal | yes/no | 1 | a small hook, a round bowl that closes at the top and runs into an arch, with a small stroke that crosses the line inside it
+U+1B24 | ᬤ | letter | bottom middle | normal | no | 1 | a small hook, a leaning stroke that turns up at the line into a small loop at the foot of a large arch
+U+1B25 | ᬥ | letter | none | normal | no | 1 | a small hook, two small bowls side by side on the line, and an arch that leaves the last bowl at the top
+U+1B26 | ᬦ | letter | bottom left, bottom middle/right | normal | no | 1 | an arch whose stem ends in a small loop that runs on through a second arch into another loop
+U+1B27 | ᬧ | letter | none | normal | no | 1 | a small hook, a round bowl and an arch with a square corner
+U+1B28 | ᬨ | letter | middle/top middle/right | normal/tall | no | 1 | a small hook, two small bowls side by side on the line, and a loop at the top right
+U+1B29 | ᬩ | letter | none | normal | no | 1 | a small hook, a leaning bowl, two arches, and an arch with a square corner
+U+1B2A | ᬪ | letter | bottom middle | normal | no | 2 | a small falling stroke at the left, a bowl that rises into a small loop, and a large arch
+U+1B2B | ᬫ | letter | none | normal | no | 1 | a small hook with a bar, a shape like a mirrored digit 3 joined along the line to an arch with a square corner
+U+1B2C | ᬬ | letter | none | normal | no | 1 | a small hook, two deep bowls that meet in a point at the top, and an arch with a square corner
+U+1B2D | ᬭ | letter | bottom/middle left/middle? | normal | no | 1 | a shape like the digit 2 whose foot runs up again through its own neck into a large arch
+U+1B2E | ᬮ | letter | none | normal | no | 1 | a small hook, a leaning bowl, an arch joined along the line to an arch with a square corner
+U+1B2F | ᬯ | letter | none | normal | no | 1 | a small hook, and a round bowl that closes at the top and runs into an arch
+U+1B30 | ᬰ | letter | none | normal | no | 2 | a small hook, a leaning bowl, an arch with a small hanging stroke inside, and an arch with a square corner
+U+1B31 | ᬱ | letter | none | normal | yes/no | 1 | a small hook, a round bowl with a small stroke that crosses the line, and an arch with a square corner
+U+1B32 | ᬲ | letter | bottom left | normal | no | 1 | an arch whose stem ends in a small loop, from which a stroke crosses into a bowl, and an arch with a square corner
+U+1B33 | ᬳ | letter | none | normal | no | 1 | a small hook, a round bowl, an arch, and an arch with a square corner
+U+1B34 | ◌᬴ | above | 0 | small | no | 3 | the sign for foreign sounds: three dots above
+U+1B35 | ᬵ | letter | none | normal | no | 1 | the sign that makes a vowel long: a large bow open to the left
+U+1B36 | ◌ᬶ | above | 0 | small | no | 1 | the vowel sign i: a small arch above with a barb at its left foot
+U+1B37 | ◌ᬷ | above | 0 | small | no | 2 | the vowel sign ii: a small arch above with a barb at its left foot and a small stroke inside
+U+1B38 | ◌ᬸ | below | 1 | small | yes | 1 | the vowel sign u: the letter's last stem runs far below the line, with a narrow loop at its left
+U+1B39 | ◌ᬹ | below | 0 | small | yes | 1 | the vowel sign uu: a wave that falls below the letter
+U+1B3A | ◌ᬺ | below | 0 | small | yes | 1 | the vowel sign r: a large bowl below the letter with a small stroke inside
+U+1B3B | ᬻ | letter | none | normal | yes | 2/18 | the vowel sign long r: a large bowl below the letter with a small stroke inside, and a large bow after it
+U+1B3C | ◌ᬼ | below | 0 | small | yes | 2/19 | the vowel sign l: a double hook below the letter, and with it the flat loop of the vowel eu above
+U+1B3D | ᬽ | letter | none | tall | yes | 3/20 | the vowel sign long l: a double hook below the letter, and a large bow after it
+U+1B3E | ᬾ | letter | none | normal | yes | 1 | the vowel sign e: a small hook and an arch whose stroke runs far below the line; it is drawn before its letter
+U+1B3F | ᬿ | letter | none | tall | yes | 2 | the vowel sign ai: a small hook and an arch whose stroke runs far below the line, with a small wave above; it is drawn before its letter
+U+1B40 | ᭀ | letter | none | normal | yes | 18 | the vowel sign o: a small hook and an arch that runs far below the line, before the letter, and a large bow after it
+U+1B41 | ᭁ | letter | none | tall | yes | 19 | the vowel sign au: a small hook and an arch that runs far below the line with a small wave above, before the letter, and a large bow after it
+U+1B42 | ◌ᭂ | above | 0 | small | no | 1/2 | the vowel sign eu: a flat loop above with a small hook at its left foot
+U+1B43 | ᭃ | letter | none | tall | no | 2/3 | the vowel sign long eu: a flat loop with a hook above the letter, and a large bow after it
+U+1B44 | ᭄ | letter | none | tall | yes | 1 | the sign that takes the vowel away: an arch above the letter whose stroke runs far below the line at the right
+U+1B45 | ᭅ | letter | bottom left, bottom middle | normal | yes | 1 | two arches with small loops and an arch with a square corner; a small hook hangs from the line
+U+1B46 | ᭆ | letter | bottom left, bottom left/middle | normal | no | 1 | two arches with small loops, joined along the line to a third arch, and an arch with a square corner
+U+1B47 | ᭇ | letter | none | normal | yes | 1 | a small hook, a bowl that turns in like the digit 5 and runs up into an arch, and an arch with a square corner; a small hook hangs from the line
+U+1B48 | ᭈ | letter | none | normal | yes | 1 | a small hook, a round bowl and an arch with a square corner; a small hook hangs from the line
+U+1B49 | ᭉ | letter | none | normal | yes | 1 | a small hook, and a round bowl that closes at the top and runs into an arch; a small hook hangs from the line
+U+1B4A | ᭊ | letter | bottom left | normal | yes | 1 | an arch whose stem ends in a small loop, a stroke that crosses into a bowl, and an arch with a square corner; a small hook hangs from the line
+U+1B4B | ᭋ | letter | bottom left | normal | no | 1 | an arch with a small loop, a bowl, an arch with a square corner, two deep bowls that meet in a point at the top, and one more arch
+U+1B4C | ᭌ | letter | none | normal | yes | 2 | a small hook, a leaning bowl, and a tall bow that turns in and out like a mirrored digit 3; a small wave hangs free below the line
+U+1B50 | ᭐ | letter | middle middle | normal | no | 1 | the digit 0: a ring
+U+1B51 | ᭑ | letter | over right | tall | no | 1 | the digit 1: a small hook, a leaning bowl and two arches; the last stem turns up again into a tall stroke with a small loop above the letter
+U+1B52 | ᭒ | letter | under middle/right | normal | yes | 1 | the digit 2: a small hook, a leaning bowl and two arches; the last stem runs far below the line into a leaf with a point at its foot
+U+1B53 | ᭓ | letter | none | normal | yes | 1 | the digit 3: a small hook, a leaning bowl and two arches; the last stem runs far below the line and turns into a wide arch
+U+1B54 | ᭔ | letter | none | normal | no | 1 | the digit 4: like a Latin digit 3
+U+1B55 | ᭕ | letter | none | normal/tall | yes | 1 | the digit 5: a shape like the digit 3 inside a bow that runs over it and far below the line at the right
+U+1B56 | ᭖ | letter | none | normal | no | 1 | the digit 6: a long bow at the upper left that turns at the line into a smaller arch
+U+1B57 | ᭗ | letter | over right | tall | no | 1 | the digit 7: a small hook, a leaning bowl and an arch joined to a tall stroke with a small loop above the letter
+U+1B58 | ᭘ | letter | over middle/right | tall | no | 1 | the digit 8: a small hook and a deep bowl that rises into a small loop above the letter
+U+1B59 | ᭙ | letter | over right | tall | no | 1 | the digit 9: a small hook and two deep bowls that meet in a point; the last rises into a small loop above the letter
+U+1B5A | ᭚ | letter | none | normal/tall | yes | 1 | a mark that opens a section: a foot, an arch, and a taller arch whose stroke runs far below the line
+U+1B5B | ᭛ | letter | bottom right | normal | yes | 2 | a mark that opens a sacred text: a letter inside a large double bowl below the line, with a tall narrow arch at the right and a long curl below
+U+1B5C | ᭜ | letter | middle middle | normal/tall | no | 1 | a mark between sections: a small ring
+U+1B5D | ᭝ | letter | none | normal | no | 2 | a colon: two small dots with tails, one above the other
+U+1B5E | ᭞ | letter | none | normal | yes | 1 | a comma: a small hook at the top and a long stroke that runs below the line
+U+1B5F | ᭟ | letter | none | normal | yes | 1/2 | a full stop: two long strokes that run below the line, each with a small hook at the top
+U+1B60 | ᭠ | letter | none | normal | no | 1 | a mark that joins a word broken at the end of a line: like a Latin digit 3
+U+1B61 | ᭡ | letter | none | normal | no | 1 | the music note dong: a large bow open to the left
+U+1B62 | ᭢ | letter | none | normal | yes | 1 | the music note deng: a small hook and an arch whose stroke runs far below the line
+U+1B63 | ᭣ | letter | bottom/under middle? | normal | yes/no | 1 | the music note dung: an upright with a narrow loop at its left foot
+U+1B64 | ᭤ | letter | none | normal | no | 1 | the music note dang: a small stroke that bends down at the right
+U+1B65 | ᭥ | letter | none | normal | no | 1 | the music note dang surang: a small stroke that falls and runs out to the right
+U+1B66 | ᭦ | letter | none | normal | no | 1 | the music note ding: a small arch with a barb at its left foot
+U+1B67 | ᭧ | letter | none | normal | no | 1/2 | the music note daeng: a flat loop with a small hook at its left foot
+U+1B68 | ᭨ | letter | none | normal | yes | 1 | the music note deung: a wave that falls below the line
+U+1B69 | ᭩ | letter | none | normal | yes | 1 | the music note daing: a small hook, a leaning bowl and two arches that run into a deep bowl below the line, up again into a tall arch with a square corner and down
+U+1B6A | ᭪ | letter | none | normal | yes | 1 | the music note dang gede: like a digit 3 whose foot runs far below the line
+U+1B6B | ◌᭫ | above | 0 | small | no | 1 | a music sign, high octave: a small hook above that opens to the left
+U+1B6C | ◌᭬ | below | 0 | small | yes | 1 | a music sign, low octave: a small hook below that opens to the left
+U+1B6D | ◌᭭ | above | 0 | small | no | 1 | a music sign, the kempul gong: a small plus above
+U+1B6E | ◌᭮ | above | 0 | small | no | 1 | a music sign, the kempli gong: a small bar above
+U+1B6F | ◌᭯ | above | 0 | small | no | 1 | a music sign, the jegogan: a small roof above
+U+1B70 | ◌᭰ | above | 0 | small | no | 1 | a music sign, the kempul with jegogan: a small star above with an upright, a bar and two legs
+U+1B71 | ◌᭱ | above | 0 | small | no | 1 | a music sign, the kempli with jegogan: a small bar above on two legs
+U+1B72 | ◌᭲ | above | 0 | small | no | 1 | a music sign, the bende gong: a small V above
+U+1B73 | ◌᭳ | above | 1 | small | no | 1/2 | a music sign, the gong: a small ring above
+U+1B74 | ᭴ | letter | none | normal | no | 1 | a drum sign, right hand open dug: a roof as tall as a letter
+U+1B75 | ᭵ | letter | middle middle | normal | no | 1 | a drum sign, right hand open dag: a ring
+U+1B76 | ᭶ | letter | none | normal | no | 1 | a drum sign, right hand closed tuk: a roof crossed by a short stroke
+U+1B77 | ᭷ | letter | middle middle | normal | no | 1 | a drum sign, right hand closed tak: a ring with a short stroke through its upper left
+U+1B78 | ᭸ | letter | none | normal | no | 1 | a drum sign, left hand open pang: a bar
+U+1B79 | ᭹ | letter | none | normal | no | 1 | a drum sign, left hand open pung: a leaning stroke with a foot to the right
+U+1B7A | ᭺ | letter | none | normal | no | 1 | a drum sign, left hand closed plak: a bar crossed by a short stroke
+U+1B7B | ᭻ | letter | none | normal | no | 1 | a drum sign, left hand closed pluk: a leaning stroke with a foot to the right, crossed by a short stroke
+U+1B7C | ᭼ | letter | none | normal | no | 1 | a drum sign, left hand open ping: a dot
+U+1B7D | ᭽ | letter | none | tall | yes | 2 | a long mark that opens a section: two arches with a tail, then a row of tall arches that grow shorter and end in a wave
+U+1B7E | ᭾ | letter | none | normal | yes | 2 | a long mark that opens a sacred text: a letter over a double bowl, then a row of tall arches that grow shorter and end in a wave

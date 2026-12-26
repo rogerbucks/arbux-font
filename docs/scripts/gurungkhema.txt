@@ -1,0 +1,71 @@
+GURUNGKHEMA: WHAT EACH CHARACTER MUST LOOK LIKE
+
+The plain words say how each character is built. Loops, height, depth and parts were measured on 1 published font, never on our drawings.
+tools/qa_describe.py checks a font against this file.
+
+HOW TO READ IT
+Gurung Khema letters hang from a line that runs along the top of the whole word, and are as tall as capitals. Vowel signs stand above the line.
+Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
+"?" after a loop means it is optional: styles differ. A slash means either is right.
+Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
+
+CHARACTERS
+code | character | where | loops | height | below | parts | description
+U+16100 | 𖄀 | letter | none | normal | no | 1 | a stem at the right, joined to a bowl that opens at the upper left
+U+16101 | 𖄁 | letter | bottom/middle left/middle | normal | no | 1 | a stem that turns into a ring at its left foot, with an arch to the right
+U+16102 | 𖄂 | letter | bottom/middle left/middle | normal | no | 1 | a stem that turns into a ring at its left foot, with an arch and a stem to the right
+U+16103 | 𖄃 | letter | middle/top middle/right, bottom/middle left/middle | normal | no | 1 | a bow with a ring at its lower left, joined to a stem at the right; a short stem at the upper left
+U+16104 | 𖄄 | letter | middle/top middle, bottom/middle left/middle | normal | no | 1 | a bow with a ring at its lower left, joined to the first of two stems at the right; a short stem at the upper left
+U+16105 | 𖄅 | letter | bottom/middle left/middle | normal | no | 1 | a bow with a ring at its lower left and a tick at the lower right; a short stem at the upper left
+U+16106 | 𖄆 | letter | bottom/middle left/middle | normal | no | 1 | a bow with a ring at its lower left, joined to a stem at the right
+U+16107 | 𖄇 | letter | bottom/middle left/middle | normal | no | 1 | a bow with a ring at its lower left, joined to the first of two stems at the right
+U+16108 | 𖄈 | letter | middle/top middle/right, bottom/middle left/middle | normal | no | 1 | like the digit 3 whose foot closes in a ring, joined to a stem at the right
+U+16109 | 𖄉 | letter | middle/top middle, bottom/middle left/middle | normal | no | 1 | like the digit 3 whose foot closes in a ring, joined to the first of two stems at the right
+U+1610A | 𖄊 | letter | top middle | normal | no | 1 | a round m close under the line, with a wavy right leg
+U+1610B | 𖄋 | letter | none | normal | no | 1 | a bowl that opens to the right, hung on a short stem, with a foot to the lower right
+U+1610C | 𖄌 | letter | none | normal | no | 1 | a bowl that opens to the right, hung on a short stem, with a foot to the lower right and a stem at the right
+U+1610D | 𖄍 | letter | middle middle | normal | no | 1 | a bowl hung on a short stem, whose foot joins a stem at the right
+U+1610E | 𖄎 | letter | middle middle | normal | no | 1 | a bowl hung on a short stem, whose foot joins the first of two stems at the right
+U+1610F | 𖄏 | letter | middle/top left/middle | normal | no | 2 | a flat ring under the line that runs down in a wave to a short stem with a dot over it
+U+16110 | 𖄐 | letter | none | normal | no | 1 | a slanting stroke with a second leg to the right
+U+16111 | 𖄑 | letter | none | normal | no | 1 | a slanting stroke with a second leg to the right, and a stem
+U+16112 | 𖄒 | letter | middle/top middle/right, bottom left/middle | normal | no | 1 | a double bend hung on a short stem, whose foot closes in a ring and joins a stem at the right
+U+16113 | 𖄓 | letter | middle/top middle, bottom left/middle | normal | no | 1 | a double bend hung on a short stem, whose foot closes in a ring and joins the first of two stems at the right
+U+16114 | 𖄔 | letter | none | normal | no | 1 | a stem on a wide cup, like an anchor
+U+16115 | 𖄕 | letter | bottom/middle middle | normal | no | 1 | a stem with a ring at its foot, like b
+U+16116 | 𖄖 | letter | bottom/middle left/middle | normal | no | 1 | a stem with a ring at its foot, like b, and a second stem
+U+16117 | 𖄗 | letter | middle/top middle/right, middle/top left/middle | normal | no | 1 | a flat ring under the line that runs down in a wave to a stem
+U+16118 | 𖄘 | letter | middle/top middle, middle/top left/middle | normal | no | 1 | a flat ring under the line that runs down in a wave to the first of two stems
+U+16119 | 𖄙 | letter | top middle | normal | no | 1 | like y, hung from the line
+U+1611A | 𖄚 | letter | none | normal | no | 2 | a stem that swings down to a short stem with a dot over it
+U+1611B | 𖄛 | letter | none | normal | no | 1 | a short stem over a stroke that bends down to the right
+U+1611C | 𖄜 | letter | bottom/middle middle/right | normal | no | 1 | like w, whose right end loops round and crosses itself
+U+1611D | 𖄝 | letter | bottom/middle left/middle | normal | no | 1 | like the digit 3 whose foot closes in a ring, with a tick at the lower right
+U+1611E | ◌𖄞 | above | 0 | small | no | 1 | the vowel aa: a second line above the first
+U+1611F | ◌𖄟 | above | 1 | small | no | 1 | the vowel i: a ring above the line
+U+16120 | ◌𖄠 | above | 2 | small | no | 2 | the vowel ii: two rings above the line
+U+16121 | ◌𖄡 | above | 0 | small | no | 2 | the vowel u: two more lines above the first
+U+16122 | ◌𖄢 | above | 0 | small | no | 2 | the vowel uu: two more lines above the first, the upper one with a stroke up at its right end
+U+16123 | ◌𖄣 | above | 1 | small | no | 2 | the vowel e: a second line with a ring on it
+U+16124 | ◌𖄤 | above | 1 | small | no | 2 | the vowel ee: a second line with a ring on it and a stroke up at its right end
+U+16125 | ◌𖄥 | above | 2 | small | no | 3 | the vowel ai: a second line with two rings on it
+U+16126 | ◌𖄦 | above | 1 | small | no | 3 | the vowel o: two more lines with a ring on the upper one
+U+16127 | ◌𖄧 | above | 1 | small | no | 3 | the vowel oo: two more lines, the upper one with a ring on it and a stroke up at its right end
+U+16128 | ◌𖄨 | above | 2 | small | no | 4 | the vowel au: two more lines with two rings on the upper one
+U+16129 | ◌𖄩 | above | 0 | small | no | 1 | the sign that makes a vowel long: a second line with a stroke up at its right end
+U+1612A | 𖄪 | letter | none | normal | yes | 1 | the sign for y after a consonant: a stem with a tail to the right below the line
+U+1612B | 𖄫 | letter | none | normal | yes | 1 | the sign for v after a consonant: a stem with a hooked tail to the right below the line
+U+1612C | 𖄬 | letter | middle/top middle, bottom middle | normal | no | 3 | the sign for h after a consonant: two small rings, one above the other
+U+1612D | ◌𖄭 | above | 0 | small | no | 1 | the nasal sign: a small v above the line
+U+1612E | ◌𖄮 | below | 0 | small | yes | 1 | the sign for r after a consonant: a roof below
+U+1612F | ◌𖄯 | below | 0 | small | yes | 1 | the sign that takes the vowel away: a falling stroke below
+U+16130 | 𖄰 | letter | middle middle | normal | no | 1 | the digit zero: a tall ring
+U+16131 | 𖄱 | letter | none | tall | no | 2 | the digit one: a wavy stroke with a dot above
+U+16132 | 𖄲 | letter | none | normal | no | 1 | the digit two: like C
+U+16133 | 𖄳 | letter | none | normal | no | 1 | the digit three: like C in a mirror
+U+16134 | 𖄴 | letter | none | normal | no | 1 | the digit four: like U
+U+16135 | 𖄵 | letter | none | normal | no | 1 | the digit five: like U upside down
+U+16136 | 𖄶 | letter | none | normal | no | 1 | the digit six: like S
+U+16137 | 𖄷 | letter | none | normal | no | 2 | the digit seven: like U with a dot in its mouth
+U+16138 | 𖄸 | letter | none | normal | no | 2 | the digit eight: like U upside down with a dot in its mouth
+U+16139 | 𖄹 | letter | none | normal | no | 1 | the digit nine: like w, narrow, with a tall right side that bends to the right
