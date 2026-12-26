@@ -21,7 +21,7 @@ tools/qa_describe.py checks a font against this file.
 HOW TO READ IT
 {about}
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
-"?" after a loop means it is optional: styles differ. A slash means either is right.
+"any" means styles differ too much to say. "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.
 {one}
 CHARACTERS
@@ -86,9 +86,12 @@ def main(script):
             f[2] = "yes/no"
         if side:                                            # a mark: how many loops, and which side of the letter
             f = [str(0 if f[0] == "none" else f[0].count(",") + 1), "small", "yes" if side in ("bot", "low", "foot") else "no", f[3]]
-        one += [f"U+{u:04X}"] * (n == 1 and len(fonts) > 1); rows.append(" | ".join([f"U+{u:04X}", "\u25cc" + c if side else c, dict(top="above", bot="below", low="below", mid="inside", left="left", right="right").get(side, "letter"), *f, words]))
+        fix = {"parts": "any"} if u == 0x25CC else getattr(mod, "CORRECTIONS", {}).get(u, {})      # the dotted circle: the number of dots is a matter of style. CORRECTIONS in the script's module give their reasons there
+        f = [fix.get(k, v) for k, v in zip(("loops", "height", "below", "parts"), f)]
+        one += [f"U+{u:04X}"] * (n == 1 and len(fonts) > 1); rows.append(" | ".join([f"U+{u:04X}", "\u25cc" + c if side else c, fix.get("where") or dict(top="above", bot="below", low="below", mid="inside", left="left", right="right").get(side, "letter"), *f, words]))
     note = "" if not one else f"Measured on one font only{", or on pictures of the code chart" if hasattr(mod, "FACTS") else ""}, because hardly any font has them: {' '.join(one) if len(one) < 60 else f'{len(one)} characters, {one[0]} to {one[-1]}'}\n"
     note += "" if not alone else f"In no published font we have, so not measured and not listed: {' '.join(alone)}\n"
+    note += "" if not getattr(mod, "CORRECTIONS", {}) else f"Corrected by hand, because measuring gives a wrong answer there (reasons: CORRECTIONS in tools/script_{script}.py): {' '.join(f'U+{u:04X}' for u in sorted(mod.CORRECTIONS))}\n"
     out = f"{bs.bv.ROOT}/docs/scripts/{script}.txt"; n = len(fonts)
     open(out, "w").write(HEAD.format(title=script.replace("_", " ").upper(), n=n, s="" if n == 1 else "s", about=mod.ABOUT, one=note) + "\n".join(rows) + "\n"); print(out, len(rows))
 
