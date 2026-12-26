@@ -135,6 +135,7 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger, 2026-12-25:** Arabic goes in as it is, and drawn scripts are marked "For review" until native readers approve them.
 - Claude's choice, 2026-12-25: Thai and Lao keep their traditional rings, because the rings tell similar letters apart.
 - Claude's choice, 2026-12-25: Hindi uses the plain modern joined forms (त्त, न्न and श्व side by side, not stacked) and an open, level style without thick and thin strokes.
+- Claude's choice, 2026-12-26: joined consonants follow the published fonts. In Masaram and Gunjala Gondi the first letter is shortened; in Chakma and Newa the second one stands small below.
 - Claude's choice, 2026-12-25: Bengali keeps its angular triangles (ব ক ধ) and straight slanting strokes, with the same level headline and stroke as Hindi.
 - **Batch 1, 2026-12-23:** 2,894 characters in Sans and Mono, up from 1,110. New: the rest of Latin Extended-B and C, the
   International Phonetic Alphabet, combining accents that sit on any letter, ancient Greek with all its accents, Coptic, old and

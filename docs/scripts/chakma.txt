@@ -63,7 +63,7 @@ U+1112F | ◌𑄯 | inside | 1 | small | no | 15 | the vowel au: a leaning strok
 U+11130 | ◌𑄰 | above | 0 | small | no | 2 | the vowel oi: a long bar above that turns down at the right, and a second leaning stroke
 U+11131 | ◌𑄱 | below | 1 | small | yes | 1 | the second part of the vowel o: a ring below
 U+11132 | ◌𑄲 | below | 1 | small | yes | 2 | the second part of the vowel au: a ring below with a dot in it
-U+11133 | ◌𑄳 | below | 0 | small | yes | 1 | the sign that joins two letters: a cross below
+U+11133 | ◌𑄳 | below | 0 | small | yes | 1 | the sign that joins two letters: a cross below, seen only when no letter follows it
 U+11134 | ◌𑄴 | above | 0 | small | no | 1 | the sign that takes the vowel away: a bar above
 U+11136 | 𑄶 | letter | middle/top middle | tall | no | 1 | the digit 0: a tall ring
 U+11137 | 𑄷 | letter | bottom/middle middle | tall | no | 1 | the digit 1: a loop whose ends cross at the top
