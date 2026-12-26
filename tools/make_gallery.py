@@ -200,13 +200,12 @@ def to_do(drawn):
     for p in drawn:
         have |= set(TTFont(p, lazy=True).getBestCmap())
     every = collections.defaultdict(list)
-    for u in range(0x323B0):
+    for u in range(0x40000):
         s = ucd.script(chr(u))
         if s not in DECLARATION:
             every[s].append(u)
     every.pop("Hani")                                       # Roger, 2026-12-26: Chinese stops at the 27,584 characters drawn
-    new = {"Seal"} if not any(re.search(r"Seal", p) for p in drawn) else set()      # new in Unicode 18, which fontTools doesn't know yet
-    return sorted(new | {ucd.script_name(s).replace("_", " ") for s, us in every.items() if len(have.intersection(us)) < len(us) / 2})
+    return sorted(ucd.script_name(s).replace("_", " ") for s, us in every.items() if len(have.intersection(us)) < len(us) / 2)
 
 
 def main():
