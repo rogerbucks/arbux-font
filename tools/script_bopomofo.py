@@ -8,7 +8,7 @@ from kana_shapes import BOPOMOFO, BOPOMOFO_MORE
 from square import letter, ADVANCE
 
 SCRIPT = dict(tag="bopo", lang="zh-Bopo", name="Bopomofo", rtl=False)
-GALLERY = ("Asia", "Mandarin and other languages of Taiwan", "ㄅㄆㄇㄈ")
+GALLERY = ("East Asia", "Mandarin and other languages of Taiwan", "ㄅㄆㄇㄈ")
 SHAPES = {**BOPOMOFO, **BOPOMOFO_MORE}
 LETTERS = {f"uni{ord(c):04X}": (ord(c), lambda P, t=t: (letter(P, [(t, None)]), {})) for c, t in SHAPES.items()}
 LETTERS["uni02EA"] = (0x2EA, lambda P: (letter(P, [("30,34 30,78 74,78", (0, 0, 70, 100))]), {}))      # the two tone marks that only Bopomofo uses

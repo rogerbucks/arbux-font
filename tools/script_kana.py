@@ -9,7 +9,7 @@ from kana_shapes import HIRAGANA, KATAKANA, KANA_MORE, MARKS as VOICE, SIGNS
 from square import strokes, place, letter, inside, rotated, ADVANCE
 
 SCRIPT = dict(tag="kana", lang="ja", name="Kana", rtl=False)
-GALLERY = ("Asia", "Japanese", "かな")
+GALLERY = ("East Asia", "Japanese", "かな")
 LETTERS, MARKS, COMPOSED, SIDES, WORDS = {}, {}, {}, {}, {}
 KERNED = []
 METRICS = (1000, -250)
