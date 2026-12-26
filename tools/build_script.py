@@ -180,7 +180,7 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
     adv_tight = tight + (round(bv.LARGE_TIGHTEN * 1000) if opsz == 72 else 0)
     glyphs, metrics, cmap, dxs, at, box = {}, {}, {0x20: "space"}, {}, {}, {}
     nd = TTGlyphPen(None)
-    for x0, y0, x1, y1 in [(50, 0, 450, 700), (100, 50, 400, 650)]:
+    for x0, y0, x1, y1 in [(50, 0, 450, 700), (100, 650, 400, 50)]:      # the inner side runs the other way, or the box is solid
         nd.moveTo((x0, y0)); nd.lineTo((x0, y1)); nd.lineTo((x1, y1)); nd.lineTo((x1, y0)); nd.closePath()
     glyphs[".notdef"] = nd.glyph(); metrics[".notdef"] = (500, 50)
     glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (int(params(wght, 16).nw * getattr(mod, "SPACE", SPACE)) - adv_tight if met else 300, 0)
