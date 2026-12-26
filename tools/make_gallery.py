@@ -147,11 +147,16 @@ def picture(path, word, rtl, down=False):
     xs, ys = zip(*box); return [f"{min(xs)} {min(ys)} {max(xs) - min(xs)} {max(ys) - min(ys)}", "".join(d)]
 
 
+def unseen(u):
+    """Marks that never show anything: they only pick a form or join signs, so they are not letters to look at."""
+    return u == 0x034F or 0xFE00 <= u <= 0xFE0F or 0xE0000 <= u <= 0xE0FFF
+
+
 def data(script, path, r):
     """Everything the page of one script shows."""
     c = qa.config(script); cmap = sorted(TTFont(path, lazy=True).getBestCmap()); words = described(script)
     main = collections.Counter(ucd.script(u) for u in map(chr, cmap)); main = next((s for s, _ in main.most_common() if s not in DECLARATION), "Zyyy")       # Zyyy: signs that belong to no one script
-    shown = [u for u in cmap if unicodedata.category(chr(u)) not in ("Zs", "Cf", "Cc") and u != 0x25CC and (u > 0x24F or main == "Latn")]
+    shown = [u for u in cmap if unicodedata.category(chr(u)) not in ("Zs", "Cf", "Cc") and u != 0x25CC and not unseen(u) and (u > 0x24F or main == "Latn")]
     groups = collections.defaultdict(list)
     for u in shown:
         ch = chr(u); block = ucd.block(ch)
