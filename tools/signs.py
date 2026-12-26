@@ -170,6 +170,20 @@ def sign_script(module, script, high=1.0, width=(1.0, 1.0), wide=1.0, side=0.8, 
     return module["FORMS"]
 
 
+def square_script(module, script, width=(1.0, .58)):
+    """The same for a script of square characters, as in Chinese: all 1000 wide, a box 880 high and wide that reaches 158 below the line. No kerning."""
+    signs, _ = load_once(script)
+
+    def draw(P, u):
+        out = strokes(P, _opened(script, u), high=880 / P.cap, width=width)
+        for s in out:
+            s.p.offset(60, -158)
+        return out
+    module.update(LETTERS={f"uni{u:04X}": (u, lambda P, u=u: (draw(P, u), {})) for u in sorted(signs)}, MARKS={}, COMPOSED={}, SIDES={}, KERNED=[], METRICS=(950, -250),
+                  height=lambda P: P.xh, advance=lambda name: 1000, WORDS={u: w for u, (_, w) in sorted(signs.items())}, FORMS=dict.fromkeys(sorted(signs)))
+    return module["FORMS"]
+
+
 def samples(forms, skip=()):
     """The signs as letters, and groups of two to four of them that pass for words."""
     l = [chr(u) for u in forms if u not in skip]

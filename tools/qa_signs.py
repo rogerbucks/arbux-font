@@ -64,7 +64,7 @@ def write(script, cfg, words, pub):
     about = importlib.import_module(f"script_{script}").ABOUT; ref = np.median([size(p)[1] / m for p, m in pub.values()]) if pub else 1
     L = [f"{script.upper()}: WHAT EACH SIGN MUST LOOK LIKE", "", "The words say what the picture shows. Width and height were measured on a published font, never on our drawings.", "tools/qa_signs.py checks the font against this file.", "",
          "HOW TO READ IT", about, "Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.", "", "SIGNS", "code | sign | wide | high | description"]
-    for u in codes(cfg):
+    for u in (u for u in codes(cfg) if u in words):          # check 1 names the ones that are missing
         w, h = size(pub[u][0]) if u in pub else (0, 0); L.append(f"U+{u:04X} | {chr(u)} | {f'{100 * w / h:.0f} | {100 * h / pub[u][1] / ref:.0f}' if h else 'not measured | not measured'} | {words[u]}")
     open(f"{ROOT}/docs/scripts/{script}.txt", "w").write("\n".join(L) + "\n")
 

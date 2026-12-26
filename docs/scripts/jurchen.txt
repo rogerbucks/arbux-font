@@ -1,0 +1,925 @@
+JURCHEN: WHAT EACH SIGN MUST LOOK LIKE
+
+The words say what the picture shows. Width and height were measured on a published font, never on our drawings.
+tools/qa_signs.py checks the font against this file.
+
+HOW TO READ IT
+Jurchen characters look like simple Chinese characters. Each fills one square box, with level bars and upright stems. Handwritten books differ in small strokes.
+Wide: the width of the sign for a height of 100. High: its height against the usual sign of the script, 100. Not measured: no published font was found, so the sign was drawn from its name or from a published list of signs.
+
+SIGNS
+code | sign | wide | high | description
+U+18E00 | 𘸀 | 59 | 109 | two bars, a slanting stem through them that turns into a hook
+U+18E01 | 𘸁 | 97 | 100 | a bar crossed by a long left sweep, a hooked arm from the sweep
+U+18E02 | 𘸂 | 76 | 93 | a short bar, a long bar, a hooked stem and a dot on the left
+U+18E03 | 𘸃 | 71 | 99 | a bar on a stem, a second bar with a rising tick at its left end, a dot on the right
+U+18E04 | 𘸄 | 67 | 111 | a cross, a hooked frame with a tick at its left end, a left sweep and a dot on it
+U+18E05 | 𘸅 | 114 | 100 | a stem through two bars into a left sweep, a right leg crossing it below the bars, a dot below
+U+18E06 | 𘸆 | 147 | 90 | two bars, a left sweep and a right leg, a dot under the sweep
+U+18E07 | 𘸇 | 136 | 83 | two bars, a left sweep and a right leg, a dot at upper right
+U+18E08 | 𘸈 | 128 | 97 | a stem through two bars, a left sweep and a right leg, a dot under the sweep
+U+18E09 | 𘸉 | 126 | 88 | two bars, a left sweep and a right leg, a hook below
+U+18E0A | 𘸊 | 84 | 101 | three bars, the third with a long hook, a left sweep through them and a dot on it
+U+18E0B | 𘸋 | 130 | 88 | two bars, a third that runs into a wide upturned foot, a left sweep and a dot
+U+18E0C | 𘸌 | not measured | not measured | a bar on a hooked stem, a turned left sweep, a flick meeting the stem and a right leg
+U+18E0D | 𘸍 | 65 | 110 | a bar on a long stem, a short hooked frame, a dot at its right
+U+18E0E | 𘸎 | 62 | 98 | a cross with a long stem in a hooked frame, a dot on the stem inside
+U+18E0F | 𘸏 | 130 | 79 | a bar apart above a cover, a left sweep and a wide upturned foot
+U+18E10 | 𘸐 | not measured | not measured | a hooked stem through two bars, the second with a rising tick, a left sweep and a right leg
+U+18E11 | 𘸑 | not measured | not measured | a hooked stem through a bar, a bar with a rising tick turning into a left sweep, a right leg
+U+18E12 | 𘸒 | 127 | 90 | a stem through two bars, the second with a rising tick, a left sweep, a right leg and a dot
+U+18E13 | 𘸓 | not measured | not measured | two bars, a left sweep crossed by a dot, a wide upturned foot
+U+18E14 | 𘸔 | 170 | 73 | two bars, a left sweep and a wide upturned foot, a dot left and a flick right below the bar
+U+18E15 | 𘸕 | 125 | 95 | two bars, a cover, a left sweep and a wide upturned foot
+U+18E16 | 𘸖 | 126 | 99 | two bars, a left sweep and a right leg, a short stem on a base bar below
+U+18E17 | 𘸗 | 91 | 100 | a wide hooked corner over a bar and a box
+U+18E18 | 𘸘 | not measured | not measured | a bar on a long stem, two dots, a hooked frame around the stem
+U+18E19 | 𘸙 | not measured | not measured | a bar apart above a cover, a left leg and a wide upturned foot crossed by a bar
+U+18E1A | 𘸚 | 131 | 85 | a bar, a cover, a left sweep and a right leg, a dot under the sweep
+U+18E1B | 𘸛 | 90 | 109 | a cross, a cover, a left sweep and a right leg, a dot on the sweep
+U+18E1C | 𘸜 | not measured | not measured | a bar on a stem through a cover, a turned left sweep and a right leg crossing
+U+18E1D | 𘸝 | 59 | 110 | a bar over a hooked frame, a stem and a bar inside
+U+18E1E | 𘸞 | not measured | not measured | a short stem with an arm on a base bar, a hooked frame with a left leg crossed by a long bar
+U+18E1F | 𘸟 | not measured | not measured | a stem through two bars into a left sweep, two dots between, a right leg crossing the sweep
+U+18E20 | 𘸠 | not measured | not measured | a bar on a stem, two dots, a long bar, a left sweep and a right leg
+U+18E21 | 𘸡 | not measured | not measured | a short bar apart, two bars crossed by a left leg and a hooked stem, a dot on the right
+U+18E22 | 𘸢 | not measured | not measured | a cross, a turned bar with a short left leg, a left sweep and a right leg, a dot on the sweep
+U+18E23 | 𘸣 | 126 | 95 | a cross through a box, a long bar, a left sweep and a right leg
+U+18E24 | 𘸤 | 114 | 102 | a bar, a hooked frame crossed by a long bar, a dot on each side
+U+18E25 | 𘸥 | 114 | 109 | two bars, a hooked frame with a middle stem, crossed by a long bar
+U+18E26 | 𘸦 | not measured | not measured | a bar on a stem through a cover, a turned left sweep, a right leg crossing it and a short sweep
+U+18E27 | 𘸧 | 104 | 100 | a bar, a cover, a left sweep and a right leg, a dot and a hook below
+U+18E28 | 𘸨 | 118 | 95 | a bar, a dot and a turned stroke, a long bar on a left leg, a stem and an upturned foot
+U+18E29 | 𘸩 | 70 | 113 | a hooked stem through a short and a long bar, two dots above and two below
+U+18E2A | 𘸪 | 92 | 104 | a stem through two bars, two dots between, a left sweep and a right leg
+U+18E2B | 𘸫 | 111 | 104 | a stem through two bars, two dots between, two crossing legs below
+U+18E2C | 𘸬 | 146 | 104 | a stem through two bars, two dots between, a left sweep and a right leg crossed by a short sweep
+U+18E2D | 𘸭 | not measured | not measured | a stem through two bars, two dots between, a left leg and a wide upturned foot
+U+18E2E | 𘸮 | 105 | 112 | a stem through a short bar and a cover, two dots between, a left sweep and a right leg
+U+18E2F | 𘸯 | 120 | 82 | two bars on a stem into a box, a long base, a dot at upper right
+U+18E30 | 𘸰 | 83 | 113 | two stems with bars, a long bar, a left sweep, a right leg and a dot
+U+18E31 | 𘸱 | 80 | 95 | a bar on two stems through a box, a left sweep and a right leg
+U+18E32 | 𘸲 | 152 | 92 | a bar, a cover, a left sweep and a right leg, a dot, a turned stroke and a base bar
+U+18E33 | 𘸳 | 124 | 95 | a bar on a stem, a frame with a left leg and an upturned foot, crossed by a long bar
+U+18E34 | 𘸴 | 115 | 110 | a bar, a box with a stem on a long bar, two crossing legs and a dot
+U+18E35 | 𘸵 | 101 | 116 | a bar on a hooked stem, two small pairs of legs, a long bar, a left sweep and a right leg
+U+18E36 | 𘸶 | 144 | 76 | a bar turning into a left sweep, crossed by a stem with a wide upturned foot
+U+18E37 | 𘸷 | not measured | not measured | a bar turning into a left sweep, a second left sweep, both crossed by a stem with a wide upturned foot
+U+18E38 | 𘸸 | 98 | 93 | a bar turned down to a long bar, a stem from the top and a dot on the right
+U+18E39 | 𘸹 | 156 | 64 | a stem and a turned bar on a long base, a dot at upper right
+U+18E3A | 𘸺 | 55 | 105 | a bar turning down into a long hook, a left sweep crossed by a bar inside
+U+18E3B | 𘸻 | 111 | 79 | a zigzag into a left sweep, a right leg crossing it, a dot at upper right
+U+18E3C | 𘸼 | 95 | 100 | a long bar crossed by a short stem and a long left sweep, a small turned stroke above
+U+18E3D | 𘸽 | 147 | 84 | a long bar crossed by a left leg and an upturned foot, a small turned stroke above
+U+18E3E | 𘸾 | 178 | 64 | a bar with a turned end, a left sweep and a right leg, a dot under the sweep
+U+18E3F | 𘸿 | 155 | 83 | a bar with a turned end, a left sweep crossed by a right leg, a dot below
+U+18E40 | 𘹀 | not measured | not measured | a bar turning into a left sweep, crossed by a stem with a wide upturned foot, two small legs inside
+U+18E41 | 𘹁 | 78 | 97 | a bar turning down into a long hook, a flick at upper right, a left sweep crossed by a dot inside
+U+18E42 | 𘹂 | 60 | 105 | a bar turning into a left sweep, a hooked frame with two bars joined to its left side
+U+18E43 | 𘹃 | 79 | 111 | a bar turning into a left sweep, a hooked frame with two short bars apart inside
+U+18E44 | 𘹄 | 56 | 112 | a bar turning down to a hooked frame, two small crossing legs inside
+U+18E45 | 𘹅 | 110 | 99 | a bar turning down to a box, a long bar, a left sweep and a right leg
+U+18E46 | 𘹆 | not measured | not measured | a long bar crossed by a left leg and an upturned foot, a small turned stroke above, a cross inside
+U+18E47 | 𘹇 | not measured | not measured | a bar, a left sweep and a short right leg, a dot, a hooked stem through a long bar, a second dot
+U+18E48 | 𘹈 | 120 | 97 | a bar turning into a long left sweep, a small turned stroke on a box with two stems on a base
+U+18E49 | 𘹉 | 112 | 79 | a short bar, a long bar turning into a left sweep, a right leg apart from it
+U+18E4A | 𘹊 | 187 | 67 | a bar turning into a left sweep, a right leg, a dot on the sweep
+U+18E4B | 𘹋 | 137 | 99 | a bar turning into a left sweep, a right leg, a cross below
+U+18E4C | 𘹌 | not measured | not measured | a bar turning into a left sweep, a right leg, a stem through a bar on a base
+U+18E4D | 𘹍 | 162 | 74 | a bar turning into a left sweep, a right leg, a box with a left leg below
+U+18E4E | 𘹎 | 125 | 103 | a bar turning into a left sweep, a right leg, a short hooked frame crossed by a stem
+U+18E4F | 𘹏 | 64 | 113 | a long stem crossed by a short left sweep and a long bar
+U+18E50 | 𘹐 | 105 | 82 | a stem with a short bar on a base with a rising tick, a dot at upper right
+U+18E51 | 𘹑 | 76 | 108 | a long bar crossed by a turned left leg, a short stem and a long stem
+U+18E52 | 𘹒 | 86 | 117 | a flick on a left leg, a long stem, both crossed by a bar, a dot on the right
+U+18E53 | 𘹓 | not measured | not measured | a cross on a bar that turns into a wide upturned foot, a left leg
+U+18E54 | 𘹔 | not measured | not measured | a cross on a long hook, a left sweep from its bar, a dot on the left
+U+18E55 | 𘹕 | 126 | 74 | a stem through a bar, a turned bar, a long base
+U+18E56 | 𘹖 | 152 | 90 | a stem through a bar with a short arm, a left leg and a long right sweep
+U+18E57 | 𘹗 | 132 | 102 | a cross, a turned left sweep crossed by a right leg, a dot below
+U+18E58 | 𘹘 | 98 | 102 | a cross on a hooked frame, crossed by a long bar with a rising tick
+U+18E59 | 𘹙 | 69 | 109 | a cross on a hooked frame, a dot on its left side inside
+U+18E5A | 𘹚 | not measured | not measured | a cross on a frame with a left leg and a long upturned right leg, the stem running down through a bar inside
+U+18E5B | 𘹛 | 84 | 108 | a long stem crossed by a bar, a small pair of legs left and a flick right
+U+18E5C | 𘹜 | 72 | 127 | a long stem crossed by a bar, a dot and a small turned stroke left, a dot at lower right
+U+18E5D | 𘹝 | not measured | not measured | a cross on a box with a left leg, a dot at lower right
+U+18E5E | 𘹞 | 137 | 74 | a cross on a box on a long base, a dot at upper right
+U+18E5F | 𘹟 | 74 | 107 | a cross on a hooked frame, two bars joined to its left side
+U+18E60 | 𘹠 | 106 | 117 | a cross, a hooked frame with a middle stem, crossed by a long bar
+U+18E61 | 𘹡 | not measured | not measured | a cross on an open frame, the stem running down through a long bar
+U+18E62 | 𘹢 | 104 | 112 | a cross on a cover, a left leg and a wide upturned foot below, apart from it
+U+18E63 | 𘹣 | not measured | not measured | a cross above a long bar crossed by a left leg, a short stem and an upturned foot
+U+18E64 | 𘹤 | 75 | 117 | a cross on a hooked frame, the stem running down through two bars inside
+U+18E65 | 𘹥 | 92 | 98 | a cross on a hooked frame, the stem running down through a bar inside, a dot at its right
+U+18E66 | 𘹦 | 131 | 88 | a cross on a box with two stems on a long base
+U+18E67 | 𘹧 | 84 | 133 | a cross on a box on a long bar, crossed by a short stem left and a long left sweep right
+U+18E68 | 𘹨 | 108 | 100 | a cross on a box on a long bar, a left leg and a wide upturned foot
+U+18E69 | 𘹩 | 79 | 118 | a cross on a hooked frame, the stem crossed inside by a turned left sweep, a dot where they cross
+U+18E6A | 𘹪 | not measured | not measured | a cross on a cover, a short stem in an open box below
+U+18E6B | 𘹫 | not measured | not measured | a cross, a cover, a left sweep and a right leg, a short stem on a base bar below
+U+18E6C | 𘹬 | 78 | 113 | a cross on a box with a bar inside, a stem below crossed by a long bar
+U+18E6D | 𘹭 | 118 | 103 | a cross on a hooked frame crossed by a long bar, a dot left and a small zigzag right
+U+18E6E | 𘹮 | 104 | 102 | a cross on a box with a short stem inside, a long bar, a left sweep and a right leg, a dot
+U+18E6F | 𘹯 | 74 | 127 | a stem crossed by a long bar, a small cross and a dot on each side above
+U+18E70 | 𘹰 | 88 | 117 | a cross on a box, a hooked stem from the box through a long bar, a dot on each side
+U+18E71 | 𘹱 | 87 | 103 | a bar crossed by a sweep on a hooked frame, a stem and four short level bars inside
+U+18E72 | 𘹲 | not measured | not measured | a stem through two bars into a left sweep, the second bar turning into a wide upturned foot
+U+18E73 | 𘹳 | 101 | 93 | a short bar and a long sweep, a second bar folding back and out into a right leg
+U+18E74 | 𘹴 | 136 | 93 | a bar and a sweep, a small loop on a stem that turns right and up
+U+18E75 | 𘹵 | not measured | not measured | a bar and a sweep, a stem with two short bars turning right and up
+U+18E76 | 𘹶 | 149 | 83 | a bar and a sweep crossed by a second bar that folds into a sweep, a right leg, a dot at the right
+U+18E77 | 𘹷 | 108 | 100 | a bar and a sweep, a folded hooked stem from the sweep between a left and a right dot
+U+18E78 | 𘹸 | 114 | 88 | a bar and a sweep over a box at the lower right
+U+18E79 | 𘹹 | 86 | 98 | a bar and a sweep, a stem crossed by two bars, a dot at the lower right
+U+18E7A | 𘹺 | 132 | 112 | a bar and a sweep, a stem with two short bars turning right and up, a dot at the right
+U+18E7B | 𘹻 | 96 | 111 | a bar and a sweep, a hooked stem crossed by a bar between a left and a right dot
+U+18E7C | 𘹼 | 84 | 108 | a bar and a sweep, a box with a stem right through it
+U+18E7D | 𘹽 | not measured | not measured | a bar and a sweep over a short slant folding into a sweep, a right leg, a dot at the right
+U+18E7E | 𘹾 | 83 | 124 | a bar and a sweep, a slant and short bar over a long bar and stem, a dot at the lower right
+U+18E7F | 𘹿 | 102 | 114 | a bar and a sweep, a hooked stem crossed by a bar, a left dot and a folded stroke at the right
+U+18E80 | 𘺀 | 102 | 98 | a bar and a sweep with a stem, an earth shape joined to it, a dot at the right
+U+18E81 | 𘺁 | not measured | not measured | a bar and a sweep, two dots over the woman shape
+U+18E82 | 𘺂 | 130 | 95 | a bar and a sweep, a box with a half bar, a stem through it bending left with a dot, a right leg
+U+18E83 | 𘺃 | 88 | 105 | a sweep and a separate bar, a stem crossed by a bar folding into a large hook, a dot at the right
+U+18E84 | 𘺄 | not measured | not measured | a sweep and a separate bar, the tree shape with a hooked stem hanging from the bar
+U+18E85 | 𘺅 | 141 | 100 | a sweep and a separate bar, a stem crossed by a bar folding into a sweep, a separate right leg
+U+18E86 | 𘺆 | 113 | 89 | a sweep and a separate bar, a stem crossed by a bar folding into a large hook, a dot on each side
+U+18E87 | 𘺇 | not measured | not measured | a sweep and a separate bar, a slant from the bar folding into a sweep, a right leg, a dot at the right
+U+18E88 | 𘺈 | 148 | 91 | a sweep and a separate bar, a stem crossed by a bar, a fold and a right leg crossed by a short sweep
+U+18E89 | 𘺉 | 132 | 95 | a sweep and a separate bar, a stem crossed by a bar, a fold and a right leg, a dot at the right
+U+18E8A | 𘺊 | 121 | 85 | a sweep and a separate bar, a short and a long stem crossed by a short and a long bar, two dots below
+U+18E8B | 𘺋 | not measured | not measured | a fold and a bar, a long bar crossed by a stroke curving down to the right with an upturned end
+U+18E8C | 𘺌 | 82 | 122 | a small folded stroke on a long bar, a stem below with a dot at the right
+U+18E8D | 𘺍 | not measured | not measured | a small folded stroke on a long bar, a left sweep crossed by a right leg from the bar
+U+18E8E | 𘺎 | 80 | 96 | a fold and a bar, a sweep crossed by a long bar that turns into a large hook
+U+18E8F | 𘺏 | 132 | 88 | a stem bending left through a fold and a bar, a long bar turning down, right and up
+U+18E90 | 𘺐 | 98 | 103 | a stem turning right and up, a fold on a long bar across it, a sweep crossing its foot
+U+18E91 | 𘺑 | 125 | 88 | a stem turning right and up, a fold and a bar across it, a dot inside
+U+18E92 | 𘺒 | 41 | 103 | the bow shape with a dot inside its hook
+U+18E93 | 𘺓 | 80 | 109 | a fold and a bar, a stem crossed by a long bar, a dot at the right
+U+18E94 | 𘺔 | 130 | 79 | a small folded stroke on a long bar, the private shape below, a dot at the right
+U+18E95 | 𘺕 | 108 | 109 | the tree shape with a hooked stem, a fold on top of its long bar
+U+18E96 | 𘺖 | 141 | 90 | the tree shape with a hooked stem hanging from a fold above its long bar
+U+18E97 | 𘺗 | 99 | 92 | a small folded stroke on a long bar, a hooked stem between a left and a right dot
+U+18E98 | 𘺘 | 125 | 77 | a fold turning into a long sweep crossed by a bar, a right leg and a dot between
+U+18E99 | 𘺙 | 150 | 96 | a stem bending left, a fold joined back to it, a right leg across it, a dot at the right
+U+18E9A | 𘺚 | not measured | not measured | a small fold on a bar at the left, the strength shape with a dot crossing its sweep at the right
+U+18E9B | 𘺛 | 72 | 96 | a fold and a bar, a sweep crossed by a long bar that turns into a large hook, a dot inside
+U+18E9C | 𘺜 | 101 | 92 | the upper part of a bow with a stem through it, a left sweep and a right leg
+U+18E9D | 𘺝 | not measured | not measured | the upper part of a bow folding into a long sweep, a right leg across it
+U+18E9E | 𘺞 | 97 | 101 | the hair shape with a folded top, a stem crossed by three bars turning right and up, a dot at the right
+U+18E9F | 𘺟 | 127 | 97 | a stem bending left, a fold and three bars across it, a right leg from the lowest bar and a small dot
+U+18EA0 | 𘺠 | 130 | 88 | a folded top on a stem with three bars, the lowest long, a dot at the right
+U+18EA1 | 𘺡 | not measured | not measured | a small folded stroke on a long bar over the sun shape with a longer right side
+U+18EA2 | 𘺢 | 79 | 117 | a small folded stroke on a long bar over a hooked frame with two short bars
+U+18EA3 | 𘺣 | 78 | 113 | a small folded stroke on a long bar over a hooked frame with a stem and one bar
+U+18EA4 | 𘺤 | 78 | 102 | a fold and a bar over a stem, a long bar turning into a hook, a sweep across the stem and a dot
+U+18EA5 | 𘺥 | 109 | 95 | a fold and a bar, a cover, a left sweep and a wide upturned foot
+U+18EA6 | 𘺦 | not measured | not measured | a stem through a fold onto a long bar, a left sweep crossed by a right leg, a dot at the right
+U+18EA7 | 𘺧 | 101 | 92 | the corpse shape, a stem crossed by a bar inside, a dot at the right
+U+18EA8 | 𘺨 | 80 | 112 | the corpse shape, a stem crossed by a bar and folding into a large hook, a dot at the right
+U+18EA9 | 𘺩 | 155 | 87 | the ruler shape with a small work shape below
+U+18EAA | 𘺪 | 138 | 92 | a small folded stroke on a long bar, a stem with a folded sweep and dot at the left, a spoon shape at the right
+U+18EAB | 𘺫 | not measured | not measured | the corpse shape, a stem crossed by two bars inside, a dot at the right
+U+18EAC | 𘺬 | 104 | 88 | the corpse shape over an earth shape, a dot at the right
+U+18EAD | 𘺭 | 131 | 93 | the corpse shape with a hooked tree shape hanging inside from its top bar
+U+18EAE | 𘺮 | 94 | 107 | the corpse shape over a stem and bar with a dot on each side
+U+18EAF | 𘺯 | not measured | not measured | a fold and a bar, a stem between two dots, a long bar, a left sweep and a right leg
+U+18EB0 | 𘺰 | not measured | not measured | the door shape with its bar crossing the sweep, over a hooked frame with a stem and two bars
+U+18EB1 | 𘺱 | 121 | 91 | the folded head over a bar with a left sweep and a stem turning right and up
+U+18EB2 | 𘺲 | 77 | 99 | the folded head over an inch shape: a bar, a hooked stem and a dot
+U+18EB3 | 𘺳 | not measured | not measured | the folded head, a left sweep crossed by a right leg, a dot at the right
+U+18EB4 | 𘺴 | 78 | 101 | the folded head over a stroke that goes down, right and back into a long sweep, a right leg
+U+18EB5 | 𘺵 | 68 | 99 | the folded head, a left sweep crossed by a curved hooked stem, a right leg
+U+18EB6 | 𘺶 | 115 | 104 | the folded head on a hooked stem, a long bar, a left sweep and a right leg
+U+18EB7 | 𘺷 | 139 | 80 | the head of the arrive shape on a stem bending left, a long bar, a right leg and a dot between
+U+18EB8 | 𘺸 | not measured | not measured | the folded head over big, with a small earth shape below
+U+18EB9 | 𘺹 | 62 | 113 | a stem crossed by a short and a long bar, a dot at the lower right
+U+18EBA | 𘺺 | 77 | 105 | a stem crossed by a slanted stroke, a short bar and a long bar, a dot at the lower right
+U+18EBB | 𘺻 | 122 | 109 | a stem crossed by two bars over a fold and a right leg, a dot at the right
+U+18EBC | 𘺼 | 122 | 104 | two bars with a long sweep and a right leg over a small strength shape
+U+18EBD | 𘺽 | 79 | 89 | a stem with two bars on a stroke that goes down, right and back into a long sweep, a right leg
+U+18EBE | 𘺾 | not measured | not measured | a stem through two bars and a fold onto a long base, a separate short stroke at the left
+U+18EBF | 𘺿 | 130 | 93 | a stem with three bars, the lowest long, over a turned stroke that holds a dot and a short sweep
+U+18EC0 | 𘻀 | 131 | 102 | a bar with a sweep, a long upturned foot holding a stem with two bars and a dot
+U+18EC1 | 𘻁 | 70 | 101 | the shield shape with a dot at the lower right
+U+18EC2 | 𘻂 | 125 | 79 | the five shape with one more bar: a slanted stem through two bars, a fold and a long foot bar
+U+18EC3 | 𘻃 | 120 | 82 | two bars on a stem through a fold onto a long base, a separate short stroke at the left
+U+18EC4 | 𘻄 | 93 | 123 | a bar with a left sweep from each end, a dot on each sweep, a stem and a long bar
+U+18EC5 | 𘻅 | not measured | not measured | a bar and a long stem with a short bar, an open bowl across it and a long bar below
+U+18EC6 | 𘻆 | not measured | not measured | a bar and a stem with a short bar in an open bowl, a left sweep crossed by a right leg
+U+18EC7 | 𘻇 | 65 | 141 | two small crosses each with a dot, over a short and a long bar and a stem
+U+18EC8 | 𘻈 | 145 | 67 | the earth shape with a dot at the upper right
+U+18EC9 | 𘻉 | 98 | 101 | the top of the old shape: a cross on a long bar with a long sweep across
+U+18ECA | 𘻊 | 128 | 98 | the earth shape, a separate left sweep and a stem turning right and up below
+U+18ECB | 𘻋 | 80 | 100 | a cross on a long bar that turns into a large hook, a long sweep across it and a dot inside
+U+18ECC | 𘻌 | not measured | not measured | the earth shape over the nine shape
+U+18ECD | 𘻍 | 98 | 92 | the earth shape over a long bar crossed by a stem and a sweep
+U+18ECE | 𘻎 | 82 | 114 | the earth shape, a left sweep from its bar crossed by a curved hooked stem, a right leg
+U+18ECF | 𘻏 | 57 | 95 | a stem bending left through two short bars, a long bar turning into a large hook, a dot inside
+U+18ED0 | 𘻐 | 133 | 91 | the earth shape, a separate left sweep, a stem turning right and up crossed by a second sweep
+U+18ED1 | 𘻑 | 89 | 104 | the earth shape over a slant folding right to a long sweep, a right leg from the sweep
+U+18ED2 | 𘻒 | 88 | 98 | the earth shape over three separate dots
+U+18ED3 | 𘻓 | 90 | 107 | a stem crossed by a short and a long bar, a third bar folding into a sweep across it, a right leg
+U+18ED4 | 𘻔 | 122 | 117 | the earth shape over a crossing sweep and leg, two dots below
+U+18ED5 | 𘻕 | 103 | 108 | the top of the old shape over a small box on a stem turning right and up
+U+18ED6 | 𘻖 | 85 | 125 | the earth shape over a stem with a bar and sweep on its left, and a stem with a bar and a dot
+U+18ED7 | 𘻗 | 92 | 96 | the seek shape with a small earth shape joined at the left and a dot at the upper right
+U+18ED8 | 𘻘 | not measured | not measured | big over a short bar crossed by a stroke folding into a hook
+U+18ED9 | 𘻙 | not measured | not measured | the strength shape over big
+U+18EDA | 𘻚 | 142 | 93 | big (bar, sweep, leg) over earth: a stem, a short bar and a base
+U+18EDB | 𘻛 | 115 | 108 | big over a bar, a hooked stem through it and a dot
+U+18EDC | 𘻜 | 168 | 80 | big over a box
+U+18EDD | 𘻝 | 105 | 109 | big over two dots, a bar and a long stem
+U+18EDE | 𘻞 | not measured | not measured | a cover, a stem between two dots, a long bar, a left sweep and a right leg
+U+18EDF | 𘻟 | 126 | 98 | big over jade: three bars, a stem and a dot
+U+18EE0 | 𘻠 | 123 | 115 | big over a hooked frame with a stem and two bars
+U+18EE1 | 𘻡 | not measured | not measured | a stem bending left through two bars, a stroke at the right curving out to an upturned end, a right leg
+U+18EE2 | 𘻢 | 135 | 91 | a bar, a stem turning into a left sweep, a separate right leg, a dot under the crossing
+U+18EE3 | 𘻣 | not measured | not measured | a small fold running into a sweep, a long bar, a stem bending left, a right leg across it
+U+18EE4 | 𘻤 | 119 | 97 | a short sweep and a short leg on top, a bar, a stem turning into a left sweep, a right leg
+U+18EE5 | 𘻥 | 118 | 111 | a bar, a left sweep and a right leg from the bar, over a stem with two bars and a dot
+U+18EE6 | 𘻦 | 144 | 72 | three bars and a stem: king
+U+18EE7 | 𘻧 | 116 | 75 | three bars and a stem, the base turned up at its left end, a dot at the right
+U+18EE8 | 𘻨 | 68 | 107 | two bars, a longer bar turned up at its left end, a long stem, a dot at the right
+U+18EE9 | 𘻩 | 125 | 92 | three bars and a stem over a crossing left sweep and right leg
+U+18EEA | 𘻪 | 88 | 88 | two bars and a stem on a base turned up at the left, a long left sweep at the right and a short leg
+U+18EEB | 𘻫 | 139 | 72 | a top bar, a stem with a dot at its left and a sweep at its right, a bar and a base
+U+18EEC | 𘻬 | 144 | 91 | jade at the left: two bars, a stem and a rising base; at the right a short sweep, a bar, a left sweep and a right leg
+U+18EED | 𘻭 | 100 | 96 | a top bar, a long stem with a person at each side, a bar and a base
+U+18EEE | 𘻮 | 153 | 78 | a top bar, a stem with a dot at its left and a sweep at its right, a bar, a base, two dots at the right
+U+18EEF | 𘻯 | not measured | not measured | three bars on a stem that runs down into a left sweep, two dots beside it, a long bar, a right leg and a dot between
+U+18EF0 | 𘻰 | 100 | 97 | a top bar, a stem with a short bar at its right, a short stem at the left, a bar, over a crossing left sweep and right leg
+U+18EF1 | 𘻱 | 65 | 120 | a top bar, a stem with a short bar at its right, a short stem at the left, a bar; under it a left sweep, a bar turning down into a hook, and a dot
+U+18EF2 | 𘻲 | 110 | 114 | a slanted top stroke, a hooked stem, a bar with a left sweep from its right end and a right leg from its left end
+U+18EF3 | 𘻳 | 93 | 89 | a slanted top stroke, a bar turning back into a left sweep, a hooked stem and a separate right leg
+U+18EF4 | 𘻴 | 102 | 98 | a hooked stem crossed by a slanted stroke falling to the left, a bar, a left sweep and a right leg
+U+18EF5 | 𘻵 | 108 | 104 | a bar with a short hook at its right end, a hooked stem, a left sweep, a right leg and a dot at the top right
+U+18EF6 | 𘻶 | 66 | 121 | a short bar, a bar turned up at the left and turning back into a left sweep, a hooked stem, a separate right leg
+U+18EF7 | 𘻷 | 88 | 84 | a slanted top stroke, two bars, a hooked stem, a dot at each side below
+U+18EF8 | 𘻸 | 83 | 112 | two dots at the top, a bar turning back into a left sweep, a hooked stem, a right leg
+U+18EF9 | 𘻹 | 99 | 91 | a slanted top stroke, a short bar, a low frame with a hook, a hooked stem, a left sweep and a right leg
+U+18EFA | 𘻺 | not measured | not measured | a short sweep with a bar from it, a bar turning down to a longer bar, a hooked stem, a left sweep and a right leg
+U+18EFB | 𘻻 | not measured | not measured | a roof with a dot on it, over a hooked stem with a bar, a left sweep and a right leg
+U+18EFC | 𘻼 | 104 | 115 | a person at the left of a hooked stem and a short sweep at its right, a bar, a left sweep and a right leg
+U+18EFD | 𘻽 | not measured | not measured | two dots beside a hooked stem, a short and a long bar, a left sweep and a right leg
+U+18EFE | 𘻾 | not measured | not measured | a hooked stem with a short bar, a bar turned up at its left end and ending on a short stem at the right, a left sweep and a right leg
+U+18EFF | 𘻿 | 93 | 113 | a bar, a person at each side of a hooked stem, a second bar, a left sweep and a right leg
+U+18F00 | 𘼀 | 118 | 80 | a stem on a base with a bar only at its left
+U+18F01 | 𘼁 | 144 | 66 | a stem on a base, crossed by a slanted stroke falling to the left
+U+18F02 | 𘼂 | 114 | 77 | a short left sweep turning into a stem on a base
+U+18F03 | 𘼃 | 67 | 101 | a stem with a bar at its right, turning right and then into a left sweep, and a right leg
+U+18F04 | 𘼄 | 109 | 84 | a short bar turning into a stem, a sweep into the stem from the top right, a long bar turning back into a left sweep, a separate leg
+U+18F05 | 𘼅 | 86 | 95 | at the left a stem with a short bar, a bar turned up at the left and turning back into a left sweep; at the right a long hooked stem
+U+18F06 | 𘼆 | 98 | 101 | at the left a slanted top stroke, a bar turning back into a left sweep, a stem and a dot; at the right a long hooked stem
+U+18F07 | 𘼇 | 84 | 102 | at the left two bars and a stem on a bar turning back into a left sweep, a short leg; at the right a long hooked stem
+U+18F08 | 𘼈 | 85 | 109 | at the left a stem turning into a left sweep, two dots, a bar and a short leg; at the right a long hooked stem
+U+18F09 | 𘼉 | 93 | 121 | at the left a stem with a bar and a rising base; at the right a long hooked stem and a dot
+U+18F0A | 𘼊 | 114 | 96 | at the left a stem with a short bar at its right, a bar turning back into a left sweep; at the right a long hooked stem and a dot
+U+18F0B | 𘼋 | 106 | 103 | at the left a dot, a bar turning down and then a rising stroke; at the right a long hooked stem and a dot
+U+18F0C | 𘼌 | 97 | 111 | at the left a small sweep turning right, a larger sweep turning right and a dot; at the right a long hooked stem and a dot
+U+18F0D | 𘼍 | 113 | 84 | at the left a stem, a bar turning back into a left sweep and a dot; at the right a long hooked stem and a dot
+U+18F0E | 𘼎 | 98 | 110 | at the left a stem with two bars and a rising base; at the right a long hooked stem and a dot
+U+18F0F | 𘼏 | 103 | 112 | at the left a slanted top stroke, a bar, a longer bar turning down to a base, and a short stem; at the right a long hooked stem and a dot
+U+18F10 | 𘼐 | 99 | 95 | at the left a bar, a stem with a person at each side, a rising base and a dot on its end; at the right a long hooked stem and a dot
+U+18F11 | 𘼑 | 87 | 117 | at the left evening: a short sweep, a bar turning into a left sweep and a dot; at the right a short stem and a long hooked stem
+U+18F12 | 𘼒 | 91 | 121 | at the left stone: a bar, a left sweep and a box; at the right a short stem and a long hooked stem
+U+18F13 | 𘼓 | not measured | not measured | at the left tongue: a slanted top stroke, a bar and a stem on a box; at the right a short stem and a long hooked stem
+U+18F14 | 𘼔 | 82 | 100 | a bar crossed by a stem turning into a long left sweep, and by a short stem that turns right and then down into a hook, and a dot
+U+18F15 | 𘼕 | 114 | 91 | grass: a bar with a short stem, a second stem turning into a left sweep, and a crossing right leg
+U+18F16 | 𘼖 | 75 | 109 | a bar with a short stem and a longer one that stands on a second bar, a third bar, and a stem
+U+18F17 | 𘼗 | 100 | 100 | grass over a bar crossed by a stem that runs into a left sweep, and a right leg
+U+18F18 | 𘼘 | 59 | 135 | grass over a hooked frame with a stem and a bar inside
+U+18F19 | 𘼙 | not measured | not measured | a dot, two stems and a short sweep on a long bar, over a hooked stem with a short bar and a dot
+U+18F1A | 𘼚 | 92 | 110 | a dot, two stems and a short sweep over a flat box, whose left side runs down into a long hook, and a dot
+U+18F1B | 𘼛 | not measured | not measured | a dot, two stems and a short sweep on a long bar, over a stem, a bar turning back into a left sweep, a short sweep to the stem and a right leg
+U+18F1C | 𘼜 | 171 | 53 | a box standing on a long base
+U+18F1D | 𘼝 | 62 | 104 | a hooked frame, a stem from above it and a bar inside
+U+18F1E | 𘼞 | 75 | 99 | a hooked frame with a bar from its left side, and under it a box on the left side
+U+18F1F | 𘼟 | 119 | 85 | a hooked frame whose left side is a sweep, with a stem inside, crossed by a bar turned up at the left and with a hook at the right
+U+18F20 | 𘼠 | 128 | 75 | a hooked frame whose left side is a sweep, crossed by a long bar; at its right a short sweep to the frame and a leg from there
+U+18F21 | 𘼡 | 78 | 99 | a box with a hooked stem through it, a long bar and a slanted stroke crossing the stem below
+U+18F22 | 𘼢 | 125 | 88 | a box on a long bar, over a left sweep and a stem with a long hook at the right
+U+18F23 | 𘼣 | 141 | 77 | a box with an inner stem running down into a left sweep, a long bar, a stem with a long hook at the right
+U+18F24 | 𘼤 | 76 | 99 | a hooked frame, inside it two bars, a stem and a dot
+U+18F25 | 𘼥 | 54 | 116 | a hooked frame short at the left, a hooked stem from above it with two bars, and a left sweep from the stem
+U+18F26 | 𘼦 | 143 | 86 | a box with an inner stem running down into a left sweep, a long bar, a right leg and a dot at the top right
+U+18F27 | 𘼧 | 160 | 88 | a flat box with two inner stems, a long bar, a crossing left sweep and right leg, and a dot under them
+U+18F28 | 𘼨 | 93 | 92 | a stem from above through a box, a long bar, a left sweep and a right leg
+U+18F29 | 𘼩 | 76 | 107 | a hooked frame, a stem hanging in it with two dots, a bar and a dot below
+U+18F2A | 𘼪 | 107 | 96 | a cover, a stroke turning right and down into a hook, and a long bar
+U+18F2B | 𘼫 | 51 | 90 | a cover with a stem that turns right and down into a hook, and a dot
+U+18F2C | 𘼬 | not measured | not measured | a cover over a left sweep crossed by a bar that turns down into a hook
+U+18F2D | 𘼭 | 108 | 93 | a cover with a stem running down into a left sweep, and a crossing right leg
+U+18F2E | 𘼮 | 118 | 90 | a cover with a stem running down into a long hook, and a left sweep crossing it
+U+18F2F | 𘼯 | 136 | 76 | a cover with a stem running down into a long hook, and a dot at the top right
+U+18F30 | 𘼰 | 108 | 87 | a cover over a short stem crossed by a bar, turning right and down into a hook, and a long bar
+U+18F31 | 𘼱 | 89 | 101 | a cover, a left sweep crossed by a hooked stem that starts at the left, and a separate right leg
+U+18F32 | 𘼲 | 159 | 68 | a cover, a left sweep, a right leg from it, and a short sweep across the leg
+U+18F33 | 𘼳 | 137 | 86 | a cover with a stem running down into a left sweep, a crossing right leg, and a dot under the crossing
+U+18F34 | 𘼴 | 134 | 99 | a cover, a left sweep and a right leg under it, a stem and a bar
+U+18F35 | 𘼵 | 111 | 110 | a cover, a hooked stem from above it, a left sweep, a right leg and a dot at the top right
+U+18F36 | 𘼶 | not measured | not measured | a cover with a stem running down into a left sweep, a crossing right leg, over a short stem on a base
+U+18F37 | 𘼷 | 112 | 87 | a cover, a left sweep from above it, a right leg, and two dots under them
+U+18F38 | 𘼸 | not measured | not measured | a cover with a stem running down into a left sweep, a short bar across it, a stem with a long hook at the right and a dot
+U+18F39 | 𘼹 | 109 | 95 | a cover, a hooked stem with a short bar, a left sweep, a right leg and a dot at the right
+U+18F3A | 𘼺 | not measured | not measured | a cover, a stem running down into a left sweep, a short bar, a right leg crossed by a short sweep, and a dot at the right
+U+18F3B | 𘼻 | 146 | 97 | a cover, a left sweep from above it, a right leg, over a hooked frame with a short bar inside
+U+18F3C | 𘼼 | 146 | 88 | a cover, a left sweep from above it, a right leg, over a dot, a short sweep and a base
+U+18F3D | 𘼽 | 64 | 120 | two dots beside the top of a stem, a bar across it and a dot at lower right
+U+18F3E | 𘼾 | 87 | 102 | two dots beside the top of a hooked stem, a bar across it and a dot at lower left
+U+18F3F | 𘼿 | 101 | 96 | two dots beside a stem that runs into a left sweep, a short bar, and a long bar that turns down into a right leg with a rising hook
+U+18F40 | 𘽀 | 125 | 95 | two dots beside a stem that crosses a bar and runs into a left sweep, and a separate stem with a rising hook
+U+18F41 | 𘽁 | not measured | not measured | two dots beside a stem that crosses a bar and runs into a left sweep, crossed by a right leg
+U+18F42 | 𘽂 | not measured | not measured | two dots beside a stem that runs into a left sweep, a bar with a hook at its right end and a right leg
+U+18F43 | 𘽃 | 120 | 77 | two dots and a stem on a short bar that turns down to a base bar, with a dot at right
+U+18F44 | 𘽄 | 62 | 114 | two dots beside the top of a stem, a short and a long bar across it and a dot at lower right
+U+18F45 | 𘽅 | 119 | 113 | two dots beside a stem with two bars that runs into a left sweep, crossed by a right leg
+U+18F46 | 𘽆 | not measured | not measured | two dots beside a stem with a short bar, on a base turned up at the left and ending on a short stem at the right
+U+18F47 | 𘽇 | 109 | 83 | two dots beside a stem with a short bar, on a base bar with a rising left end, with a dot at right
+U+18F48 | 𘽈 | 91 | 105 | two dots beside the top of a stem, a long bar and a hanging frame with a hook
+U+18F49 | 𘽉 | not measured | not measured | two dots beside a stem that crosses a long bar and runs into a left sweep, and from that a bar turning down into a hook
+U+18F4A | 𘽊 | 105 | 113 | two dots and a stem through a long bar to a shorter bar, over a crossing left sweep and right leg
+U+18F4B | 𘽋 | 127 | 91 | two dots and a stem on a long bar over a crossing left sweep and right leg
+U+18F4C | 𘽌 | 96 | 107 | two dots beside a stem, a long bar, a left sweep, a right leg and a dot between them
+U+18F4D | 𘽍 | 113 | 101 | two dots beside a stem that crosses a bar and runs into a left sweep, a stem with a rising hook and a short sweep across it
+U+18F4E | 𘽎 | 128 | 83 | two dots beside a stem, a short bar that turns down, both on a base bar, with a dot at right
+U+18F4F | 𘽏 | 111 | 101 | two dots beside a sweep that turns into a bar and back into a left sweep, crossed by a right leg, with a short sweep across the leg
+U+18F50 | 𘽐 | 65 | 121 | two dots beside a stem through a hooked frame with a bar from its left side
+U+18F51 | 𘽑 | 68 | 111 | two dots beside a stem through a hooked frame with a dot inside at right
+U+18F52 | 𘽒 | 113 | 105 | two dots beside a stem through a frame of a left sweep and a right leg with a rising hook, a short slanted stroke on the stem
+U+18F53 | 𘽓 | 108 | 105 | two dots beside a stem, a short and a long bar over a crossing left sweep and right leg
+U+18F54 | 𘽔 | 98 | 103 | two dots and a stem on a bar, over a turning stroke with a tick at its left and a hook below, crossed by a bar
+U+18F55 | 𘽕 | 105 | 113 | two dots beside a stem, a long bar, a low frame with a hook, a left sweep and a right leg
+U+18F56 | 𘽖 | not measured | not measured | two dots and a stem on a long bar, over a left sweep crossed by a hooked stem that starts at the left, and a separate right leg
+U+18F57 | 𘽗 | not measured | not measured | two dots beside a hooked stem, a bar turning down to a longer bar, a left sweep and a right leg
+U+18F58 | 𘽘 | 78 | 108 | two dots beside the top of a stem through a box standing on a long bar, with a dot at lower right
+U+18F59 | 𘽙 | not measured | not measured | two dots and a stem on a hooked frame, with a small crossing sweep and leg inside
+U+18F5A | 𘽚 | 119 | 92 | two dots beside a stem, a bar with both ends turned down, a left sweep, a right leg and a dot between them
+U+18F5B | 𘽛 | 101 | 104 | two dots beside a stem with a short bar, through a box on a long base bar, with a dot at right
+U+18F5C | 𘽜 | 101 | 90 | two dots and a stem on a box with a bar inside, whose left side runs on into a wide rising hook, with a dot at right
+U+18F5D | 𘽝 | 76 | 112 | two dots and a stem on a box, over a stem with a long bar and a dot at lower right
+U+18F5E | 𘽞 | 82 | 109 | three upright strokes joined by a bar, over a hooked stem with a long bar and a dot
+U+18F5F | 𘽟 | 141 | 99 | three upright strokes joined by a bar, over a free crossing left sweep and right leg with a dot below
+U+18F60 | 𘽠 | not measured | not measured | three upright strokes joined by a bar, the middle one running into a left sweep, a bar turning into a hooked right side, a short bar inside
+U+18F61 | 𘽡 | 85 | 99 | a stem into a left sweep with a bar that turns down in a hook, over three strokes joined by a bar, the right one a left sweep with a right leg
+U+18F62 | 𘽢 | 106 | 104 | three upright strokes joined by a bar, the middle one running down through a short bar to a base bar, with a dot at right
+U+18F63 | 𘽣 | 119 | 102 | three upright strokes joined by a bar, over a hooked stem with a bar, a left sweep and a right leg
+U+18F64 | 𘽤 | 116 | 99 | three upright strokes joined by a bar, over a long bar crossed by a left sweep, a right leg from the bar and a dot below
+U+18F65 | 𘽥 | 105 | 109 | three upright strokes joined by a bar, over a short and a long left sweep, a right leg and a dot on each side
+U+18F66 | 𘽦 | 142 | 86 | three upright strokes joined by a bar, over a free crossing left sweep and right leg and a short stem on a base bar
+U+18F67 | 𘽧 | not measured | not measured | a short sweep over a cover, with three upright strokes joined by a bar below it and a dot at right
+U+18F68 | 𘽨 | not measured | not measured | three upright strokes joined by a bar, over a stem with a small folded stroke and dot on each side, a long bar, a left sweep and a right leg
+U+18F69 | 𘽩 | not measured | not measured | a box over a stem that runs into a right leg with a rising hook, crossed by a bar
+U+18F6A | 𘽪 | 128 | 87 | a box over a bar with a crossing left sweep and right leg
+U+18F6B | 𘽫 | 92 | 91 | a box over a hooked stem with a long bar and a dot at lower left
+U+18F6C | 𘽬 | 40 | 103 | a box over a stem with a long bar that turns right and down into a hook, with a dot at left
+U+18F6D | 𘽭 | 112 | 97 | a box over a stem, a bar with a rising left end, a left sweep and a right leg
+U+18F6E | 𘽮 | not measured | not measured | a box over a stem with a long bar and a dot at lower right
+U+18F6F | 𘽯 | 149 | 73 | a box over a stem with a short bar and a long base bar, with a dot at right
+U+18F70 | 𘽰 | 101 | 109 | a box over a hooked stem with a bar, a left sweep and a right leg
+U+18F71 | 𘽱 | not measured | not measured | a box over a stem with a long bar, a left sweep, a right leg and a short sweep across the leg
+U+18F72 | 𘽲 | not measured | not measured | a box over a long bar, a left sweep and a right leg with a rising hook, with a short sweep across the leg
+U+18F73 | 𘽳 | 84 | 105 | a box over a stem with two dots and a long bar
+U+18F74 | 𘽴 | 74 | 113 | a box over a stem that runs into a left sweep, a bar with both ends turned down, the right one into a hook, and a dot inside
+U+18F75 | 𘽵 | 105 | 105 | a box at left and a stem with two bars at right, over a free crossing left sweep and right leg
+U+18F76 | 𘽶 | 111 | 91 | a box over a stem with two dots, a short bar and a long base bar
+U+18F77 | 𘽷 | 124 | 111 | a box over a stem with two dots, a long bar, a left sweep and a right leg
+U+18F78 | 𘽸 | 70 | 114 | a hooked frame closed at the foot, around a short slant on a stem with two dots, a bar and a dot at lower right
+U+18F79 | 𘽹 | 87 | 111 | a box, a stem and a small person side by side, a short and a long bar, over a slanted turn with a dot stroke
+U+18F7A | 𘽺 | 95 | 71 | an upright box with a bar inside, and a dot at right
+U+18F7B | 𘽻 | 76 | 114 | a box with a bar inside, over a left sweep and a right leg with a rising hook
+U+18F7C | 𘽼 | not measured | not measured | a box with a bar inside, over a hooked stem with a long bar and a dot at lower left
+U+18F7D | 𘽽 | 72 | 118 | a box with a bar inside, over a stem with a long bar and a dot at lower right
+U+18F7E | 𘽾 | 61 | 118 | a box with a bar inside, over a stem with a bar whose left end rises and a dot at lower right
+U+18F7F | 𘽿 | not measured | not measured | an upright box with a bar inside, and at right a bar, a right leg with a rising hook and a short sweep across it
+U+18F80 | 𘾀 | 91 | 117 | a box with a bar inside, over a stem with a long bar and two joined dots at lower right
+U+18F81 | 𘾁 | 99 | 98 | a box with a bar inside, over a bar whose left end rises, a left sweep and a right leg with a rising hook, with a dot at right
+U+18F82 | 𘾂 | not measured | not measured | a short slant on a box with a bar inside, over a long bar crossed by a short stem and a left sweep
+U+18F83 | 𘾃 | 106 | 110 | a box with a bar inside, over a stem with two dots, a long bar, a left sweep and a right leg
+U+18F84 | 𘾄 | 57 | 110 | a short left stroke on a stem through a box
+U+18F85 | 𘾅 | 68 | 98 | a stem through a box, with a dot at lower right
+U+18F86 | 𘾆 | 115 | 108 | a stem through a box that runs into a left sweep, and a long bar that turns down into a right leg with a rising hook
+U+18F87 | 𘾇 | 127 | 89 | a box, a stem from its top that runs into a left sweep, and a right leg from the lower left corner that crosses it
+U+18F88 | 𘾈 | 44 | 104 | a stem through a box that turns right and down into a hook, with a dot at left
+U+18F89 | 𘾉 | 143 | 74 | a short left stroke on a stem through a box, the stem turning right into a rising hook
+U+18F8A | 𘾊 | 114 | 79 | a stem through a box that turns right into a rising hook, with a left sweep across it
+U+18F8B | 𘾋 | not measured | not measured | a stem through a short bar, a box and a long bar with a rising left end
+U+18F8C | 𘾌 | not measured | not measured | a top bar on a stem through a box, with a left sweep and a right leg
+U+18F8D | 𘾍 | 102 | 95 | a stem through a box and a long bar, with a left sweep and a right leg
+U+18F8E | 𘾎 | 112 | 89 | a stem with a short bar, through a box, with a left sweep and a right leg
+U+18F8F | 𘾏 | 65 | 103 | a short left stroke on a hooked stem through a box, with a dot at lower left
+U+18F90 | 𘾐 | 63 | 116 | a stem with a short bar, through a box, with a dot at lower right
+U+18F91 | 𘾑 | 113 | 100 | a short left stroke on a stem through a box that runs into a left sweep, crossed by a right leg
+U+18F92 | 𘾒 | 145 | 92 | a stem through a box, with a left sweep, a right leg and a short sweep across the leg
+U+18F93 | 𘾓 | 53 | 107 | a short left stroke on a stem through a box that turns right and down into a hook, with a dot at left
+U+18F94 | 𘾔 | 90 | 96 | a stem through a box that turns right and down into a hook, with a dot on each side
+U+18F95 | 𘾕 | 113 | 93 | a stem through a box that runs into a left sweep, with a right leg with a rising hook and a dot at right
+U+18F96 | 𘾖 | not measured | not measured | a hooked stem through a box and a long bar, with a left sweep and a right leg
+U+18F97 | 𘾗 | 104 | 98 | a stem through a box on a long bar, over a crossing left sweep and right leg
+U+18F98 | 𘾘 | 126 | 99 | a stem with a short bar, through a box, with a left sweep, a right leg and a dot between them
+U+18F99 | 𘾙 | 70 | 105 | a top bar on a stem through a box, a long bar that turns down at right into a hook, a left sweep across the stem and a dot
+U+18F9A | 𘾚 | not measured | not measured | a stem with a short bar through a box into a short left sweep, a second long left sweep with a right leg, and a dot at right
+U+18F9B | 𘾛 | 70 | 113 | a top bar on a stem through a box, a left sweep, and an upright box with two bars inside
+U+18F9C | 𘾜 | not measured | not measured | a stem through a crossed box that runs into a right leg with a rising hook
+U+18F9D | 𘾝 | 111 | 77 | a crossed box on a stem, over a base bar with a rising left end
+U+18F9E | 𘾞 | not measured | not measured | a hooked stem through a crossed box, with a dot at lower left
+U+18F9F | 𘾟 | 118 | 79 | a crossed box whose stem turns right into a rising hook, with a dot at right
+U+18FA0 | 𘾠 | 117 | 85 | a crossed box whose stem runs into a left sweep, crossed by a right leg
+U+18FA1 | 𘾡 | 118 | 91 | a stem through a crossed box that runs into a left sweep, crossed by a right leg
+U+18FA2 | 𘾢 | 123 | 86 | a stem with a short bar, through a crossed box on a long base bar, with a dot at right
+U+18FA3 | 𘾣 | not measured | not measured | a short left stroke on a stem through a crossed box, with a dot at lower right
+U+18FA4 | 𘾤 | 119 | 105 | a short slant on the left side of a tall open frame, with two bars, a short stem, a left sweep and a right leg inside
+U+18FA5 | 𘾥 | 86 | 111 | a short stem on a long bar over a crossed box
+U+18FA6 | 𘾦 | not measured | not measured | two dots beside a stem that runs down through a crossed box to a long base bar
+U+18FA7 | 𘾧 | 115 | 80 | two slanted strokes over a crossed box on a long base bar
+U+18FA8 | 𘾨 | 128 | 104 | a top bar folding back into a left sweep, and a tall open frame with two bars, a short stem, a left sweep and a right leg inside
+U+18FA9 | 𘾩 | 99 | 84 | a stem through a crossed box on a long bar, running into a left sweep with a right leg and a dot
+U+18FAA | 𘾪 | not measured | not measured | a stem with a bar, through a crossed box, with a left sweep and a right leg
+U+18FAB | 𘾫 | 116 | 87 | a short slant over a long bar, a box with a bar through it, the stem turns into a left sweep, right leg
+U+18FAC | 𘾬 | 118 | 87 | a short slant over a box with a bar, a hooked stem through it, two sweeps below
+U+18FAD | 𘾭 | 116 | 90 | a flat bar over a box with a bar, the stem turns into a left sweep, right leg, a dot between them
+U+18FAE | 𘾮 | 116 | 90 | a short slant over a box with a bar, the stem turns into a left sweep, right leg, a dot between them
+U+18FAF | 𘾯 | 123 | 84 | a flat bar over an open box with a bar on a long bar, the stem turns into a left sweep with a right leg and a dot
+U+18FB0 | 𘾰 | 120 | 87 | a short slant over an open box with a bar on a long bar, the stem turns into a left sweep with a right leg and a dot
+U+18FB1 | 𘾱 | not measured | not measured | a dot on a cliff, a short sweep and a short turned stroke over a crossed box
+U+18FB2 | 𘾲 | 129 | 89 | left a robe sign: a dot, a bar turning into a left sweep, a stem and a dot; right a box with a cross inside under a slant
+U+18FB3 | 𘾳 | 148 | 67 | a slant over a short bar that turns down to a long bar
+U+18FB4 | 𘾴 | 92 | 91 | a short left stem down to a bar that turns into a hooked right side, a left sweep through it, a dot on the right side
+U+18FB5 | 𘾵 | 66 | 113 | a short slant over a short bar, a stem from the bar that crosses a long bar
+U+18FB6 | 𘾶 | 70 | 125 | a short slant, a short bar and a longer bar on a stem that steps into a hook
+U+18FB7 | 𘾷 | 76 | 100 | a short slant over a stem that crosses a bar, a dot at the right
+U+18FB8 | 𘾸 | 122 | 90 | a short sweep that turns into a long right leg, a bar with a left sweep crossing the leg
+U+18FB9 | 𘾹 | not measured | not measured | a stem crossed by a slant and a bar, with a left sweep and a right leg
+U+18FBA | 𘾺 | 81 | 104 | a short slant, a long bar, a stem stepping into a short bar and a left sweep, a dot on the sweep
+U+18FBB | 𘾻 | 69 | 117 | a stem under a short slant, a bar with a rising left end, a dot at the right
+U+18FBC | 𘾼 | 81 | 122 | a slant from which a left stem drops to a bar turning down at the right, a hooked stem and a left sweep
+U+18FBD | 𘾽 | 133 | 95 | a short slant, a bar folding back at the right, a stem turning into a left sweep, a right leg crossing it
+U+18FBE | 𘾾 | 67 | 97 | a short slant on a left sweep, a bar turning into a hooked right side, a dot inside
+U+18FBF | 𘾿 | 63 | 86 | a dot and a crossing slant on a left sweep, a bar turning into a hooked right side, a short bar inside
+U+18FC0 | 𘿀 | not measured | not measured | a dot and a crossing slant on a hooked stem, a long left sweep across the stem and a dot at right
+U+18FC1 | 𘿁 | 80 | 110 | a slant, a bar folding down and out into a hook, a left sweep from the bar, a dot at the right
+U+18FC2 | 𘿂 | 115 | 100 | a slant over a bar folding down into a sweep, a long left sweep from the bar, a right leg
+U+18FC3 | 𘿃 | not measured | not measured | a short slant on a stem, a bar with its left end turned down and a long base bar
+U+18FC4 | 𘿄 | 45 | 116 | a steep left sweep and a short bar beside it, a long bar, below it a step into a hook
+U+18FC5 | 𘿅 | 159 | 63 | a short slant, two short bars and a long base on one stem
+U+18FC6 | 𘿆 | 110 | 111 | a slant over two bars, a stem turning into a left sweep, right leg
+U+18FC7 | 𘿇 | 141 | 86 | a short slant on a long left sweep, a bar, right a stem with a short bar turning into an upward hook
+U+18FC8 | 𘿈 | not measured | not measured | a short slant on a stem through two bars that runs into a left sweep, and a right leg with a rising hook
+U+18FC9 | 𘿉 | not measured | not measured | a short slant over two bars crossed by a left sweep and by a stem with a rising hook
+U+18FCA | 𘿊 | 152 | 82 | a short slant, a bar, and a bar folding back to the left end of a long flat leg
+U+18FCB | 𘿋 | not measured | not measured | a slant over a long bar, a stem from the bar with a rising foot, a right leg and a short sweep that meets it
+U+18FCC | 𘿌 | 92 | 109 | a slant over a long bar, a stem from it through an open frame with a hook
+U+18FCD | 𘿍 | 96 | 90 | a slant over a long bar, a left sweep, a hooked stroke from it, a dot at the right
+U+18FCE | 𘿎 | 123 | 95 | a short slant, a bar, a stem turning into a left sweep, a right leg starting apart below the bar, a sweep crossing the leg
+U+18FCF | 𘿏 | 141 | 72 | a short slant, a bar, a stem turning into a left sweep, a right leg starting apart below the bar, a dot at the right
+U+18FD0 | 𘿐 | 144 | 86 | a short slant, a bar, a stem turning into a left sweep, a right leg starting apart below the bar, a dot below
+U+18FD1 | 𘿑 | not measured | not measured | a short slant on a stem that crosses a bar into a left sweep, a fold into a second sweep, a right leg
+U+18FD2 | 𘿒 | 162 | 75 | a short slant, a bar folding back at the right, two legs, a dot at the right
+U+18FD3 | 𘿓 | 102 | 98 | a slant, two bars closed at the right, a long bar with a rising tick at its left end, a stem
+U+18FD4 | 𘿔 | not measured | not measured | a slant, a short bar folding down to a long bar, a left sweep, a right leg starting apart below the bar
+U+18FD5 | 𘿕 | 84 | 114 | a slant over an open box on a long bar, a hooked stem below
+U+18FD6 | 𘿖 | 85 | 116 | a slant over an open box on a long bar, a stem through all
+U+18FD7 | 𘿗 | 88 | 103 | a slant, a bar turning into a hooked right side, a left sweep with a short bar, a dot apart at the right
+U+18FD8 | 𘿘 | 156 | 78 | a short slant on a stem turning into a left sweep, a bar turning into a long upward hook, a dot at the left, a short sweep inside the hook
+U+18FD9 | 𘿙 | 89 | 113 | a stem through a slant, a long bar turning into a right leg with an upward hook, a short bar folding into a sweep across the hooked stem, a dot from the stem
+U+18FDA | 𘿚 | 115 | 66 | a short slant, two short bars and a long base on one stem, a dot at the right
+U+18FDB | 𘿛 | 139 | 89 | a slant over two bars and a long base on one stem, a dot at the right
+U+18FDC | 𘿜 | 103 | 75 | a short slant and two short bars on a stem, a long base with a short stem up at its left end
+U+18FDD | 𘿝 | not measured | not measured | a short slant and two bars on a stem, two legs, a dot below
+U+18FDE | 𘿞 | 86 | 99 | a short slant, a short bar and a long bar, a hooked stem below, a dot left of it
+U+18FDF | 𘿟 | 95 | 107 | a slant over a long bar, a small box, a hooked stem at the right
+U+18FE0 | 𘿠 | 129 | 92 | a short slant and a bar on a stem to a long bar, a short stem and a left sweep cross that bar
+U+18FE1 | 𘿡 | 87 | 120 | a short slant on a stem that crosses a long bar and an open frame with a hook, a dot inside
+U+18FE2 | 𘿢 | 159 | 89 | a short slant, a bar, two wide legs, two dots between them
+U+18FE3 | 𘿣 | not measured | not measured | a short slant on a stem, a long bar, a sweep crossing the stem, a small open angle at the right
+U+18FE4 | 𘿤 | 105 | 103 | a short slant on a stem that crosses a long bar into a left sweep, a hooked bar across it, a dot on each side
+U+18FE5 | 𘿥 | 130 | 89 | a slant, a bar, a stroke folding into a left sweep, a right leg starting apart below the fold, a sweep crossing the leg
+U+18FE6 | 𘿦 | 76 | 127 | a slant, a bar, two dots, a long bar, a stem from the first bar
+U+18FE7 | 𘿧 | not measured | not measured | a short slant on a stem that crosses a long bar and folds to the right, a sweep crossing it, a dot on each side
+U+18FE8 | 𘿨 | not measured | not measured | a slant, a folded bar with a dot, the Chinese woman character
+U+18FE9 | 𘿩 | 82 | 108 | a slant, a short bar turning into a stem that crosses a long bar, a tray below with a right sweep and a dot
+U+18FEA | 𘿪 | 114 | 102 | a slant, a bar folding through three levels like the Chinese bow character, two legs from its middle
+U+18FEB | 𘿫 | 123 | 103 | a slant, a closed box top with a long left sweep, a stem from it turning into a long upward hook, a short bar
+U+18FEC | 𘿬 | 107 | 96 | a short slant, three bars, the first turning down at the right to the third, a stem turning into a left sweep, right leg
+U+18FED | 𘿭 | 91 | 95 | a slant over an open box on a long bar, a stem through all, a dot at the right
+U+18FEE | 𘿮 | 99 | 91 | a slant over an open box on a long bar, the stem turns into a left sweep, a right leg starting apart below the bar crosses it
+U+18FEF | 𘿯 | 103 | 104 | a slant, a left side turning into a sweep, a top and a hooked right side, a long bar, a stem inside on a short bar
+U+18FF0 | 𘿰 | 109 | 116 | a slant, a left side turning into a sweep, a top and a hooked right side, a long bar, two small legs in the box
+U+18FF1 | 𘿱 | 112 | 98 | a slant, a narrow frame with a left sweep and a hooked right side, a long bar, a dot on each side below
+U+18FF2 | 𘿲 | 80 | 100 | a slant over a wide frame with a hook, a stem inside, a bar from the left side, a dot
+U+18FF3 | 𘿳 | 112 | 90 | a short slant on a stem to a long base with a short stem at its left end, a frame top crossing it, a short bar, a dot at the right
+U+18FF4 | 𘿴 | not measured | not measured | a short slant on a long stem, a bar with a rising tick at its left end, a left sweep, a stem turning right, a dot above
+U+18FF5 | 𘿵 | 129 | 97 | a short slant with a left drop into a bar, a stem down to a fold and a left sweep, a right leg from the start of the fold, a dot at the right
+U+18FF6 | 𘿶 | not measured | not measured | a stem through a slant and a bar with a hooked right side, a sweep crossing the stem, a dot from the stem
+U+18FF7 | 𘿷 | 98 | 112 | a slant over a long bar turning into a right leg with an upward hook, a hooked stem with a short bar and two sweeps
+U+18FF8 | 𘿸 | 110 | 96 | a short slant, two short bars and a long bar on a stem, two legs, a dot at the right
+U+18FF9 | 𘿹 | 92 | 99 | a short slant, a short bar and a long bar on a stem that folds out to a left sweep, a dot at the right
+U+18FFA | 𘿺 | 87 | 91 | a short slant, a bar and a long bar on a stem, below a left dot, a short stem and a right dot
+U+18FFB | 𘿻 | 108 | 96 | a short slant on a hooked stem, a long bar, a folding sweep at the left, a fold and a crossing leg at the right, a dot above
+U+18FFC | 𘿼 | 62 | 117 | a short slant on a stem, a long bar, a frame with a hook and two short bars inside
+U+18FFD | 𘿽 | 142 | 77 | a short slant, a bar, a stem to a long base, a short stem at the left, a bar turning down at the right, a dot at the right
+U+18FFE | 𘿾 | 164 | 76 | a slant, a bar apart from it, two wide legs over a small box
+U+18FFF | 𘿿 | 113 | 95 | a slant, a long left sweep starting above a long bar, a box with a dot at its right
+U+19000 | 𙀀 | not measured | not measured | a slant over a long bar, the private shape, a sweep crossing a curved hook, a dot at the right
+U+19001 | 𙀁 | 100 | 101 | a short slant, three bars closed at the right, a stem turning into a left sweep, a right leg from the third bar, a dot at the right
+U+19002 | 𙀂 | 74 | 96 | a short slant, an open box on a long bar, a hooked stem through it, a dot on each side below
+U+19003 | 𙀃 | 126 | 104 | a slant, a narrow frame with a left sweep and a hooked right side, a long bar, a dot at the left and two at the right
+U+19004 | 𙀄 | 68 | 122 | a short slant, a bar with a left drop and a right fold, a frame with a hook below, a short bar inside
+U+19005 | 𙀅 | 69 | 126 | a slant over a closed box, a stem from it crosses a long bar, a dot at the right
+U+19006 | 𙀆 | 109 | 96 | a slant over a closed box, a stem from it crosses a bar, two legs
+U+19007 | 𙀇 | not measured | not measured | a short slant on a stem through a box whose lower bar has a rising tick at the left, the private shape below
+U+19008 | 𙀈 | not measured | not measured | a left sweep and two dots, a stem with a dot on each side through a long bar
+U+19009 | 𙀉 | not measured | not measured | a slant, a bar, the private shape, a hooked stem through a long bar, a dot on each side below
+U+1900A | 𙀊 | 77 | 104 | a slant, a box top whose sides cross a long bar and reach a second bar, the right side turns into a left sweep, a dot
+U+1900B | 𙀋 | 89 | 125 | a slant, three short bars and a long bar on a stem, a hooked stem below, a dot left of it
+U+1900C | 𙀌 | 110 | 101 | a slant, two bars on a stem, a bar turning down at the right to a long base, a short stem at the left, a dot at the right
+U+1900D | 𙀍 | 84 | 118 | a short slant on a stem, a long bar, a frame with a hook, two bars inside from the left side
+U+1900E | 𙀎 | 89 | 91 | a short slant on a long stem, a long bar, a frame with a hook, two bars inside from the left side and a dot
+U+1900F | 𙀏 | not measured | not measured | a slant over a bar, the Chinese compare character with an open right end, two dots below
+U+19010 | 𙀐 | not measured | not measured | a slant, a bar, a dot on each side of a stem, a bar with a left drop and a right fold, two legs
+U+19011 | 𙀑 | 100 | 123 | a slant, a closed box top with a long left sweep, below a hooked stem with a short bar and two sweeps
+U+19012 | 𙀒 | 103 | 116 | a slant, a narrow frame with a left sweep and a hooked right side, a long bar, four dots around it
+U+19013 | 𙀓 | not measured | not measured | a left sweep and two dots, a stem with a dot on each side to a long bar, two legs, a dot below
+U+19014 | 𙀔 | 158 | 72 | a short left stem, a bar turning into a long upward hook, a left sweep through it
+U+19015 | 𙀕 | 77 | 90 | the Chinese power character with a dot stroke from its sweep across its right side
+U+19016 | 𙀖 | not measured | not measured | a left sweep through a bar that folds back twice into a second sweep, a right leg crossing both
+U+19017 | 𙀗 | 144 | 79 | a long bar through a left sweep and a hooked right side whose top bar stays apart from the sweep, a dot under the bar
+U+19018 | 𙀘 | not measured | not measured | a left sweep, a bar turning into a long upward hook, a dot at the upper left and one inside the hook
+U+19019 | 𙀙 | 95 | 92 | a short sweep and a bar that turns down to a hook, crossed by a short and a long sweep, and a dot on the right
+U+1901A | 𙀚 | 78 | 121 | a left sweep, then a stem through two bars with a dot
+U+1901B | 𙀛 | not measured | not measured | a left sweep, then a stem through two bars into a left sweep, a right leg crossing it
+U+1901C | 𙀜 | 151 | 80 | a left sweep, then a short bar on top of the Chinese length character
+U+1901D | 𙀝 | 102 | 95 | a left sweep, then a bar over a hooked stem with two side strokes
+U+1901E | 𙀞 | not measured | not measured | a left sweep, then the Chinese branch character
+U+1901F | 𙀟 | 139 | 83 | a left sweep, then the Chinese length character with a dot on the right
+U+19020 | 𙀠 | 129 | 84 | a left sweep, then the Chinese length character with a dot below
+U+19021 | 𙀡 | 129 | 87 | a left sweep, then the Chinese arrow character
+U+19022 | 𙀢 | not measured | not measured | a left sweep, then a short sweep, a fold into a long sweep, a right leg crossing it, a dot below
+U+19023 | 𙀣 | 78 | 107 | a left sweep, then a small triangle of a sweep, a bar and a dot over a long bar on a stem
+U+19024 | 𙀤 | 168 | 75 | a sweep and a wind frame around the Chinese earth character
+U+19025 | 𙀥 | 184 | 74 | a left sweep, the Chinese king character and a stem that hooks to the right
+U+19026 | 𙀦 | 144 | 78 | a left sweep, then the Chinese king character with a wide base and a dot at the upper right
+U+19027 | 𙀧 | 130 | 83 | a left sweep, then a stem through two bars into two legs, with a short sweep across the right leg
+U+19028 | 𙀨 | not measured | not measured | a left sweep, then a slant on a long stem, a bar, a sweep crossing the stem, a dot at the right
+U+19029 | 𙀩 | 82 | 112 | a left sweep, then two bars on a hooked stem with a side stroke on each side
+U+1902A | 𙀪 | 71 | 122 | a left sweep, then a stem through two bars with two dots
+U+1902B | 𙀫 | 111 | 99 | a left sweep, then a short stem and a bar over an open frame with a hook, and a dot on the right
+U+1902C | 𙀬 | not measured | not measured | a left sweep, then a hooked stem through a bar folding down to a longer bar, a side stroke on each side
+U+1902D | 𙀭 | not measured | not measured | a left sweep, then a cover over the Chinese big character
+U+1902E | 𙀮 | 83 | 112 | a left sweep crossed by a bar that turns down through two short bars to a bar with a hook, a bar inside
+U+1902F | 𙀯 | 122 | 105 | a sweep and a wind frame around a hooked tree, whose stem rises through the frame
+U+19030 | 𙀰 | 122 | 107 | a sweep and a wind frame around a long stem with a bar and two dots
+U+19031 | 𙀱 | 70 | 121 | a left sweep, then two dots over two bars on a long stem
+U+19032 | 𙀲 | not measured | not measured | a left sweep, then a stem with a dot on each side through a bar into a left sweep, a right leg crossing it
+U+19033 | 𙀳 | not measured | not measured | a left sweep, then a small roof with a dot, a bar, a short sweep and an upward hook below
+U+19034 | 𙀴 | not measured | not measured | a left sweep, then a bar with a stem to an open frame, a small angle inside, a dot at the right
+U+19035 | 𙀵 | 120 | 86 | a left sweep, then a cross on a bar turning down at the right to a wide base, a short stem at the left, a dot on the right
+U+19036 | 𙀶 | 130 | 109 | a long bar and a left sweep, a short bar folding down to the long bar, the Chinese earth character hanging from it, a stem that hooks to the right
+U+19037 | 𙀷 | 77 | 109 | a left sweep, then two dots over two bars on a long stem, with a dot at the lower right
+U+19038 | 𙀸 | 146 | 92 | a left sweep, two dots over a bar that turns back, a curved hook crossed by a short sweep, and a stem that hooks to the right
+U+19039 | 𙀹 | 92 | 112 | a left sweep, two short bars over an open tray, and a long bar, all on a long stem
+U+1903A | 𙀺 | 92 | 115 | a left sweep, then a small box on a long stem, a dot on each side, a long bar
+U+1903B | 𙀻 | 132 | 101 | a left sweep, two dots over three bars on a stem, and a stem that hooks to the right
+U+1903C | 𙀼 | not measured | not measured | a left sweep, then two dots over the Chinese king character with a wide base, a dot at the right
+U+1903D | 𙀽 | not measured | not measured | a left sweep, then a hooked stem with two dots, two bars and two legs
+U+1903E | 𙀾 | 100 | 102 | a left sweep, then two dots over two bars on a hooked stem with a side stroke on each side
+U+1903F | 𙀿 | not measured | not measured | a left sweep, two bars on a short stem crossed by a long sweep, over a hooked frame with two bars inside
+U+19040 | 𙁀 | 63 | 116 | the Chinese noon character with a dot
+U+19041 | 𙁁 | 135 | 92 | the Chinese arrow character
+U+19042 | 𙁂 | 123 | 90 | the Chinese lose character
+U+19043 | 𙁃 | 123 | 93 | a short sweep and a bar over two legs with a dot between them
+U+19044 | 𙁄 | 107 | 98 | a short sweep and three bars, the last turning into a sweep with a stem, and a stem that hooks to the right
+U+19045 | 𙁅 | 82 | 108 | a short sweep and two bars on a hooked stem with a side stroke on each side
+U+19046 | 𙁆 | 87 | 109 | a short sweep and two bars, a stem that bends into a curved hook, and a dot on each side
+U+19047 | 𙁇 | 143 | 78 | the Chinese arrow character with a dot between the legs
+U+19048 | 𙁈 | 95 | 107 | a short sweep, a bar and a stem over a cover, a left leg and a hooked right leg
+U+19049 | 𙁉 | 257 | 38 | a short sweep with a long bar from its foot
+U+1904A | 𙁊 | 150 | 59 | a bar over a short sweep with a long bar from its foot
+U+1904B | 𙁋 | 61 | 101 | an open box whose right side runs down to a hook, crossed by a bar at the foot of the box
+U+1904C | 𙁌 | 87 | 92 | a short sweep and a bar crossed by a long sweep, with a turn down to a hook on the right
+U+1904D | 𙁍 | not measured | not measured | a short sweep, a bar and a stem on a long base bar, with a dot on the right
+U+1904E | 𙁎 | 143 | 84 | a short sweep and a bar crossed by a long sweep, and a second bar that turns down into a right hook
+U+1904F | 𙁏 | 122 | 90 | a short sweep and a bar, a left sweep, and a stem with a right hook crossed by a sweep
+U+19050 | 𙁐 | not measured | not measured | a short sweep and a bar over a hooked frame, crossed by a long bar with a rising left end and a turned right end
+U+19051 | 𙁑 | 92 | 82 | a short sweep and a bar on a hooked stem, crossed by a long sweep, with a right leg
+U+19052 | 𙁒 | not measured | not measured | a short sweep and a bar on a hooked stem with a side stroke on each side
+U+19053 | 𙁓 | 153 | 86 | a short sweep and a bar on a stem that splits into two legs, with a short sweep across the right leg
+U+19054 | 𙁔 | 134 | 90 | a short sweep and a bar crossed by a long sweep, a right leg below the bar, and a short sweep across the leg
+U+19055 | 𙁕 | 133 | 90 | a short sweep and a bar crossed by a long sweep, a right leg below the bar, and a dot at the foot
+U+19056 | 𙁖 | 70 | 114 | a short sweep and a bar over the Chinese power character with a dot on its sweep
+U+19057 | 𙁗 | 112 | 88 | a short sweep and a bar crossed by a long sweep, a stem that hooks to the right, and a dot at the upper right
+U+19058 | 𙁘 | 113 | 98 | a short sweep and a bar, a bar with a turned end, and a long sweep crossed by a right leg
+U+19059 | 𙁙 | 121 | 105 | a short sweep and a bar, a sweep and a stem with a rising end, and a stem that hooks to the right
+U+1905A | 𙁚 | 103 | 110 | a short sweep and a bar on a stem that hooks to the right, crossed below by a sweep, and a dot at the upper right
+U+1905B | 𙁛 | 82 | 100 | a short sweep, a bar that turns back into a hooked stem, and a dot on each side
+U+1905C | 𙁜 | 103 | 85 | a short sweep and a bar on the Chinese earth character, with a dot on the right
+U+1905D | 𙁝 | 65 | 107 | a short sweep and two bars, the lower one on a hooked stem with a side stroke on each side
+U+1905E | 𙁞 | 54 | 130 | a short sweep and a bar crossed by a sweep, over an open frame with a hook and a dot inside
+U+1905F | 𙁟 | not measured | not measured | a short sweep and a bar over a hooked frame, with a sweep and a right leg meeting on its right side
+U+19060 | 𙁠 | 85 | 120 | a short sweep and a bar on the Chinese centre character
+U+19061 | 𙁡 | 54 | 129 | a short sweep and a bar crossed by a sweep, over an open frame with a hook and two bars inside
+U+19062 | 𙁢 | 71 | 114 | a short sweep and a bar with a long sweep, then a stem through two bars with a dot
+U+19063 | 𙁣 | 95 | 118 | a short sweep and a bar, a turned bar and a long bar on a hooked tree
+U+19064 | 𙁤 | 99 | 120 | a short sweep and a bar with a long sweep crossed by a turned bar, a stem on a wide base, and a dot at the upper right
+U+19065 | 𙁥 | 83 | 127 | a short sweep and a bar, a sweep and a stem with a rising end, and the Chinese child character
+U+19066 | 𙁦 | 95 | 117 | a short sweep and a bar, then a box on a hooked tree
+U+19067 | 𙁧 | not measured | not measured | a short sweep and a bar, a person side, and a hooked frame with the Chinese earth character inside
+U+19068 | 𙁨 | 83 | 118 | a short sweep and a bar, a person side, and a hooked frame with a stem crossed by a sweep, and a right leg
+U+19069 | 𙁩 | 131 | 101 | a short sweep and a bar, two legs, and a small Chinese person character on each side
+U+1906A | 𙁪 | 110 | 101 | a short sweep and a bar on a stem between two dots, a long bar, two legs and a dot below
+U+1906B | 𙁫 | 58 | 126 | a short sweep, a bar and a stem on a wide hooked bar, with two dots and two bars on a stem inside
+U+1906C | 𙁬 | 90 | 104 | a short sweep and a bar, a sweep and a stem, and the Chinese king character with a dot on the right
+U+1906D | 𙁭 | 122 | 88 | the Chinese person side, then a bar that zigzags down to a base bar
+U+1906E | 𙁮 | 105 | 92 | the Chinese person side, then two bars on a stem
+U+1906F | 𙁯 | 90 | 125 | the Chinese person side, then a stem through two bars
+U+19070 | 𙁰 | 124 | 86 | the Chinese person side, then the length character
+U+19071 | 𙁱 | not measured | not measured | the Chinese person side, then the child character
+U+19072 | 𙁲 | 114 | 87 | the Chinese person side, then the up character
+U+19073 | 𙁳 | not measured | not measured | the Chinese person side, then a closed box whose left stem runs down to a right hook
+U+19074 | 𙁴 | 126 | 98 | the Chinese person side, then a stem crossed by a bar that turns back in a sweep, with a right leg
+U+19075 | 𙁵 | 97 | 110 | the Chinese person side, then a stem through two bars with a dot
+U+19076 | 𙁶 | 143 | 99 | the Chinese person side, then a long sweep through two bars, crossed by a right leg
+U+19077 | 𙁷 | 133 | 96 | the Chinese person side, then two bars on a stem that hooks to the right, and a dot at the upper right
+U+19078 | 𙁸 | 79 | 116 | the Chinese person side, then a bar on a hooked stem, with a small turned stroke on a rising stroke inside
+U+19079 | 𙁹 | not measured | not measured | the Chinese person side, then a tree with a hooked stem
+U+1907A | 𙁺 | 94 | 115 | the Chinese person side, then a slanted stroke over two bars on a stem
+U+1907B | 𙁻 | 141 | 87 | the Chinese person side, then two bars on a stem that splits into two legs
+U+1907C | 𙁼 | 118 | 85 | the Chinese person side, then a knife with a short stroke across its sweep and a dot on the right
+U+1907D | 𙁽 | 164 | 76 | the Chinese person side, then a curve with two bends crossed by a right leg, and a dot at the upper right
+U+1907E | 𙁾 | 110 | 114 | the Chinese person side, then a slanted stroke over a bar on a hooked stem, with a dot inside
+U+1907F | 𙁿 | 153 | 85 | person radical; a bowl whose left stem carries a closed box with a bar
+U+19080 | 𙂀 | 146 | 88 | the Chinese person side; a short sweep with a right leg from it, crossed by a turned sweep and by a second sweep
+U+19081 | 𙂁 | 125 | 91 | person radical; king with a dot at the upper right
+U+19082 | 𙂂 | not measured | not measured | the Chinese person side, then a short bar, a long bar and a box
+U+19083 | 𙂃 | not measured | not measured | the Chinese person side, then a bar on a stem through a hooked frame, crossed by a long bar
+U+19084 | 𙂄 | 128 | 85 | the Chinese person side; a short sweep with a bar, a stem through a turned bar and a long bar, and two legs
+U+19085 | 𙂅 | not measured | not measured | the Chinese person side, then a roof over the child character
+U+19086 | 𙂆 | 112 | 96 | person radical; earth over a turned stroke, a long sweep and a right leg
+U+19087 | 𙂇 | 153 | 90 | the Chinese person side; a bar that turns back in a sweep to a second bar with a dot, over a long bar and two legs
+U+19088 | 𙂈 | not measured | not measured | the Chinese person side, a short stem, then a box crossed by a stem that sweeps left, and a right leg across it
+U+19089 | 𙂉 | 106 | 116 | person radical; a box over a long bar, a hooked stem and a dot
+U+1908A | 𙂊 | 106 | 104 | person radical; three bars, a hooked stem from the second, a left and a right dot
+U+1908B | 𙂋 | 91 | 120 | person radical; half with an extra dot at the lower right
+U+1908C | 𙂌 | 100 | 109 | person radical; a stem with two bars over a hooked frame holding a bar, stem and dot
+U+1908D | 𙂍 | 117 | 110 | person radical; a box over two dots, a long bar and a stem
+U+1908E | 𙂎 | not measured | not measured | the Chinese person side, then a roof over the king character with a dot on the right
+U+1908F | 𙂏 | 89 | 116 | person radical; a short sweep with a bar, a small person each side of a stem, a long bar
+U+19090 | 𙂐 | 111 | 113 | like 1908C with one stem all through and one more bar inside
+U+19091 | 𙂑 | not measured | not measured | crossed person side with a rising tick; a short bar over a long bar
+U+19092 | 𙂒 | 92 | 112 | crossed person radical with a rising tick; a dry shape of two bars and a stem
+U+19093 | 𙂓 | 166 | 77 | crossed person radical with a rising tick; dog
+U+19094 | 𙂔 | 129 | 89 | crossed person radical with a rising tick; a stem turning to a right hook, a bar, a sweep and a dot
+U+19095 | 𙂕 | not measured | not measured | crossed person side with a rising tick; a bar and a long hooked curve crossed by a sweep, with a dot on the left
+U+19096 | 𙂖 | not measured | not measured | crossed person side with a rising tick; a short sweep and a bar on a hooked stem, with a dot on each side
+U+19097 | 𙂗 | 140 | 87 | like 19094 with a bar on top of the stem
+U+19098 | 𙂘 | 125 | 95 | crossed person radical with a rising tick; a hooked stem, a bar turning down, a long bar and two legs
+U+19099 | 𙂙 | not measured | not measured | crossed person side with a rising tick; a slanted stroke over a bar on a stem, crossed by a sweep, with a right leg
+U+1909A | 𙂚 | 138 | 92 | crossed person side with a rising tick; a short sweep and a bar on a stem, a bar that turns back in a long sweep, and a right hook
+U+1909B | 𙂛 | not measured | not measured | half tree side; a bar crossed by a long sweep, and a stem with a right hook
+U+1909C | 𙂜 | 105 | 101 | half tree radical; a stem with two bars and a dot
+U+1909D | 𙂝 | not measured | not measured | half tree side; a slanted stroke, a long hooked curve from it crossed by a bar, and a dot
+U+1909E | 𙂞 | 149 | 85 | half tree side; a short sweep on a closed box whose left stem runs down to a right hook
+U+1909F | 𙂟 | 154 | 86 | half tree radical; a box crossed by a stem that sweeps left, and a right leg
+U+190A0 | 𙂠 | not measured | not measured | half tree side; the Chinese woman character with a dot on each side
+U+190A1 | 𙂡 | 109 | 105 | half tree side with a dot above; two bars, a stem and a dot
+U+190A2 | 𙂢 | 115 | 109 | half tree radical; two dots and a bar over child
+U+190A3 | 𙂣 | 121 | 91 | cliff; a bar over again
+U+190A4 | 𙂤 | 73 | 120 | cliff; a bar crossed by a long stem under the roof, and a dot
+U+190A5 | 𙂥 | 102 | 91 | cliff; a bar crossed by a hooked stem under the roof, and a dot inside
+U+190A6 | 𙂦 | 122 | 92 | cliff; a bar crossed by a short stem and by a stem with a right hook
+U+190A7 | 𙂧 | 134 | 84 | cliff; a bar crossed by a stem that sweeps left, and a right leg
+U+190A8 | 𙂨 | 61 | 118 | cliff; two bars, a stem from the first, and a dot
+U+190A9 | 𙂩 | 66 | 125 | cliff; two bars crossed by a stem under the roof, and a dot
+U+190AA | 𙂪 | 121 | 104 | cliff; two bars on a stem with a right hook, and a dot
+U+190AB | 𙂫 | 102 | 97 | cliff; king with a dot at the upper right
+U+190AC | 𙂬 | 82 | 102 | cliff; a stem under the roof through a bar, a dot and a small person at its sides
+U+190AD | 𙂭 | not measured | not measured | a slanted stroke and a left sweep; a bar on a long stem through a second bar, with a dot and a small person at its sides
+U+190AE | 𙂮 | 120 | 87 | cliff; a stem under the roof, a dot and a small person, a bar and two legs
+U+190AF | 𙂯 | 79 | 112 | a small person, and a long bar crossed by a long stem
+U+190B0 | 𙂰 | 140 | 100 | roof; a bar turning into a hooked stem, and a dot
+U+190B1 | 𙂱 | 73 | 113 | roof; a hooked stem crossed by a bar that turns back in a sweep, with a right leg
+U+190B2 | 𙂲 | 124 | 120 | roof; a short sweep turning into a bar through a stem, and a dot
+U+190B3 | 𙂳 | not measured | not measured | roof; the bow shape
+U+190B4 | 𙂴 | 129 | 107 | roof; two bars, a stem from the first, and a dot
+U+190B5 | 𙂵 | 143 | 93 | arrow with a dot at the upper right, just above the long bar
+U+190B6 | 𙂶 | not measured | not measured | roof; a hooked frame with a stem and a bar inside
+U+190B7 | 𙂷 | not measured | not measured | a stem that sweeps left, a small person on each side, and a bar turning into a hook
+U+190B8 | 𙂸 | 163 | 82 | roof; a short sweep turning into a bar through a stem, a long bar and a dot
+U+190B9 | 𙂹 | 169 | 76 | roof; a bar, a box on a long bar, and a dot
+U+190BA | 𙂺 | not measured | not measured | roof; a bar and stem on a long bar, and a triangle
+U+190BB | 𙂻 | 153 | 79 | roof; king with a dot at the right
+U+190BC | 𙂼 | not measured | not measured | roof; two short bars, and a long bar crossed by two stems, the right one longer
+U+190BD | 𙂽 | 174 | 89 | roof; old: a stem and bar over a box
+U+190BE | 𙂾 | 111 | 116 | roof; temple: earth over a bar with a hooked stem and a dot
+U+190BF | 𙂿 | 155 | 93 | roof; five with a dot on each side
+U+190C0 | 𙃀 | 123 | 112 | roof; a box crossed by a long stem, and a dot
+U+190C1 | 𙃁 | not measured | not measured | a stem that sweeps left, a small person on each side, a bar and a right leg
+U+190C2 | 𙃂 | not measured | not measured | a stem that sweeps left, a small person on each side, and a bar with a long right leg from its left part crossing the sweep
+U+190C3 | 𙃃 | 75 | 112 | a hooked stem, a small person on each side, a long bar and a dot
+U+190C4 | 𙃄 | 115 | 104 | a stem that sweeps left, a small person on each side, a right leg and a dot under the sweep
+U+190C5 | 𙃅 | 144 | 96 | roof; earth over three dots
+U+190C6 | 𙃆 | 156 | 87 | roof; a stem and bar over a dish, and a dot
+U+190C7 | 𙃇 | not measured | not measured | a stem that sweeps left, a small person on each side, a bar, a right leg and a dot under the sweep
+U+190C8 | 𙃈 | 143 | 78 | roof; a stem with a dot on each side, a bar and two legs, and a dot at the right
+U+190C9 | 𙃉 | not measured | not measured | roof; two bars and a stem over a bar that turns back in a wide sweep, with a short stroke at the left and a dot at the right
+U+190CA | 𙃊 | 124 | 112 | cross-roof; a stem with one bar
+U+190CB | 𙃋 | 195 | 67 | a wide cross; a dot under the left sweep and a short sweep across the right leg
+U+190CC | 𙃌 | 125 | 109 | cross-roof; two bars and a stem
+U+190CD | 𙃍 | 142 | 101 | cross-roof; a stem, a bar turning back in a sweep, and a separate right leg
+U+190CE | 𙃎 | 132 | 112 | cross-roof with a dot in its upper opening; a stem with one bar
+U+190CF | 𙃏 | 154 | 76 | cross-roof; stop
+U+190D0 | 𙃐 | 134 | 96 | cross-roof; a hooked stem with a bar and two dots
+U+190D1 | 𙃑 | 139 | 100 | cross-roof; a hooked stem with two bars and two dots
+U+190D2 | 𙃒 | 119 | 109 | cross-roof; a short stem and bar over moon with one bar
+U+190D3 | 𙃓 | 126 | 111 | cross-roof; a hooked stem with two dots above a bar and two below
+U+190D4 | 𙃔 | 108 | 101 | again; a stem with one bar
+U+190D5 | 𙃕 | 118 | 95 | again; two stems on a bar, the left one sweeping
+U+190D6 | 𙃖 | not measured | not measured | a small again beside a blade: a hooked turn, a long sweep and a dot across it
+U+190D7 | 𙃗 | 149 | 83 | again; a hooked stem with a bar and two dots
+U+190D8 | 𙃘 | 120 | 102 | a short stem with a bar on again; a hooked stem with a bar and two dots
+U+190D9 | 𙃙 | 131 | 107 | winter top; a bar turning into a hooked stem
+U+190DA | 𙃚 | 205 | 68 | winter top, wide, with a short sweep across the right leg
+U+190DB | 𙃛 | 118 | 110 | winter top; two bars and a stem
+U+190DC | 𙃜 | 45 | 118 | a triangle top with a dot; a hooked stem and a dot
+U+190DD | 𙃝 | 91 | 85 | a triangle top with a dot; a sweep and a right leg
+U+190DE | 𙃞 | 121 | 91 | a triangle top with a dot; a cross and a dot under the left sweep
+U+190DF | 𙃟 | 58 | 130 | a triangle top with a dot; two bars, a stem and a dot
+U+190E0 | 𙃠 | not measured | not measured | a triangle top with a dot; big with a dot under the left sweep
+U+190E1 | 𙃡 | not measured | not measured | a triangle top with a dot; big with a short sweep across the right leg
+U+190E2 | 𙃢 | 75 | 122 | a triangle top with a dot; a long bar, a hooked stem and two dots
+U+190E3 | 𙃣 | 108 | 87 | a triangle top with a dot; dish with its stem from the top
+U+190E4 | 𙃤 | 97 | 114 | a triangle top with a dot; a hooked frame and stem crossed by a long bar
+U+190E5 | 𙃥 | 44 | 125 | a triangle top with a dot; a hooked frame with a stem and a bar inside
+U+190E6 | 𙃦 | 67 | 123 | a triangle top with a dot; a dot and a short sweep, a long bar and a stem
+U+190E7 | 𙃧 | not measured | not measured | a small triangle top with a dot; a bar on a left sweep with a right leg, and a stem with one bar
+U+190E8 | 𙃨 | 52 | 115 | a triangle top with a dot; a stem with a small person on each side
+U+190E9 | 𙃩 | 46 | 130 | a triangle top with a dot; a hooked frame with a stem, a dot, a small sweep and a bar inside
+U+190EA | 𙃪 | 133 | 101 | a small triangle top with a dot; meet: a roof over two bars and a triangle
+U+190EB | 𙃫 | not measured | not measured | a triangle top with a dot; a stem with a small person on each side, crossed by a long bar
+U+190EC | 𙃬 | 122 | 104 | a small triangle top with a dot; a bar on a left sweep with a right leg, a hooked stem with a bar and two dots
+U+190ED | 𙃭 | not measured | not measured | a slanted cap, two dots and a long bar on a hooked stem, with a dot at the left below
+U+190EE | 𙃮 | 105 | 101 | a slanted cap, two dots and a long bar on a stem with a rising tick, and a right leg
+U+190EF | 𙃯 | 118 | 77 | a slanted cap, two dots and a bar on a stem that sweeps left, crossed by a long right leg from the left part of the bar
+U+190F0 | 𙃰 | not measured | not measured | a slanted cap, two dots and a long bar on a stem that turns right and down in a hook, with a bar inside
+U+190F1 | 𙃱 | not measured | not measured | a slanted cap, two dots and a long stem through an open frame with a left sweep and a right hook
+U+190F2 | 𙃲 | 130 | 89 | a slanted cap, two dots and a bar over two spreading legs with a dot under the left one
+U+190F3 | 𙃳 | 117 | 100 | a slanted cap, two dots and a bar on a hooked stem, with a sweep and a leg from the crossing
+U+190F4 | 𙃴 | 93 | 80 | a slanted cap, two dots and a bar on a stem that stands in an open tray, its right side running on down
+U+190F5 | 𙃵 | 108 | 111 | a slanted cap, two dots and a bar over a sweep and a leg, with a small hooked turn below
+U+190F6 | 𙃶 | 75 | 104 | a slanted cap and two dots over a hooked frame with a stem and a short bar inside
+U+190F7 | 𙃷 | 90 | 102 | a slanted cap, two dots and two bars on a stem that sweeps left, with a separate right leg
+U+190F8 | 𙃸 | not measured | not measured | a slanted cap, two dots and a bar on a stem that runs down into a dish
+U+190F9 | 𙃹 | 77 | 117 | a slanted cap, two dots and a bar on a long stem through a small hooked frame, with a dot at the right inside it
+U+190FA | 𙃺 | 64 | 116 | a moon shape with a dot at its right
+U+190FB | 𙃻 | 78 | 100 | a hooked frame with a short stroke on its left corner, crossed by a long left sweep with two short bars
+U+190FC | 𙃼 | not measured | not measured | a turned stroke at the upper left and a hooked bar, both on a long left sweep with two short bars
+U+190FD | 𙃽 | 75 | 105 | a slanted cap over a hooked frame crossed by a long left sweep with two short bars
+U+190FE | 𙃾 | 140 | 85 | a tall open box with two short bars, its left side sweeping down across a long right leg
+U+190FF | 𙃿 | 132 | 104 | a narrow moon shape beside a bar with a stem, two legs and a dot
+U+19100 | 𙄀 | 130 | 84 | two bars crossed by a stem that turns right and hooks up
+U+19101 | 𙄁 | 129 | 79 | a bar crossed by a stem that turns right and hooks up, with a small sweep and dot at the left
+U+19102 | 𙄂 | 131 | 80 | a short left sweep and bar crossed by a stem that turns right and hooks up, with a small sweep and dot at the left
+U+19103 | 𙄃 | 95 | 99 | a short left sweep on a box whose left side runs down, turns right and hooks up
+U+19104 | 𙄄 | not measured | not measured | a slanted cap and a bar on a stem that turns right and hooks up, with a dot at the upper right
+U+19105 | 𙄅 | 142 | 93 | a slanted cap, a bar that turns back in a left sweep and a stem, beside a tall right hook
+U+19106 | 𙄆 | 181 | 70 | a cross on a bar that turns down to a base, beside a tall right hook
+U+19107 | 𙄇 | 132 | 75 | a short left sweep on a box with a long left side and a rising sweep to its foot, beside a tall right hook
+U+19108 | 𙄈 | 169 | 82 | a wide roof over a small box whose left side runs down, turns right and hooks up
+U+19109 | 𙄉 | 86 | 99 | two dots over a box whose left side runs down, turns right and hooks up
+U+1910A | 𙄊 | not measured | not measured | a stem crossed by two bars on a base, beside a tall right hook
+U+1910B | 𙄋 | 131 | 96 | a bar with a dot and a long hooked right slant, over a stem with three bars
+U+1910C | 𙄌 | 134 | 86 | a stem with three bars, the top one crossing a tall right hook, and a dot
+U+1910D | 𙄍 | 111 | 92 | a bar that turns down in a long hooked slant, around two bars on a stem over a triangular turn and dot
+U+1910E | 𙄎 | 127 | 90 | two small pairs of legs beside a stem that crosses a bar, turns right and hooks up
+U+1910F | 𙄏 | not measured | not measured | old beside a slanted cap and a bar on a stem that turns right and hooks up
+U+19110 | 𙄐 | 115 | 101 | a short bar and a long one crossed by a tall right hook and a left sweep; inside, a bar over a stem with two dots, a bar and two legs
+U+19111 | 𙄑 | 115 | 82 | a bar crossed by a stem that turns right and hooks up, with a slash across its foot and a dot
+U+19112 | 𙄒 | 119 | 78 | a bar over a stem that turns right and hooks up, with a turned bar at the left, a slash across its foot and a dot
+U+19113 | 𙄓 | 117 | 84 | a bar crossed by a stem that turns right and hooks up, with a small sweep and dot at the left and a slash across its foot
+U+19114 | 𙄔 | 115 | 97 | a stem with a short bar turning right into a second bar, over big: a stem on a long bar with a sweep and a leg
+U+19115 | 𙄕 | not measured | not measured | a stem with a short bar turning right into a second bar, over a long stem crossed by a long bar, and a dot
+U+19116 | 𙄖 | 129 | 93 | a slanted cap and stem between two bars, the upper bar crossing a tall right hook
+U+19117 | 𙄗 | 114 | 88 | a turned stroke crossed by a stem on a long bar, which a taller stem crosses before turning right and hooking up
+U+19118 | 𙄘 | 145 | 92 | a slanted cap and bar on a left sweep, beside a tall right hook with a sweep across its stem
+U+19119 | 𙄙 | 143 | 84 | a stem crossed by a bar that turns back in a left sweep, a dot, and a tall right hook with a sweep across its stem
+U+1911A | 𙄚 | not measured | not measured | a stem crossed by two bars on a base, beside a tall right hook with a sweep across its stem
+U+1911B | 𙄛 | 105 | 102 | two dots and a bar on a stem that turns right and hooks up, with a slash across its foot and a dot
+U+1911C | 𙄜 | 139 | 87 | a slanted cap, a stem, a bar that turns back in a left sweep and a dot, beside a tall right hook with a sweep across its stem
+U+1911D | 𙄝 | 108 | 108 | a short bar, two dots and a long bar on a stem that turns right and hooks up, with a slash across its foot and a dot
+U+1911E | 𙄞 | 103 | 102 | two dots over a box, with a stem below that crosses a bar, turns right and hooks up
+U+1911F | 𙄟 | 103 | 112 | a bar with a short stroke over a moon shape, crossed by a tall right hook with a slash across its foot and a dot
+U+19120 | 𙄠 | not measured | not measured | two dots over a box beside a spear: a short bar, a long hooked slant, a sweep across it and a dot
+U+19121 | 𙄡 | 137 | 88 | a stem between a bar and a base, with a small person on each side and a dot at the base end, beside a tall right hook with a sweep across its stem
+U+19122 | 𙄢 | 134 | 83 | a short left sweep and bar over a longer bar, with a stem that turns right and hooks up and a dot
+U+19123 | 𙄣 | 111 | 92 | three bars closed at the right, crossed by a stem that turns right and hooks up, with a dot
+U+19124 | 𙄤 | 125 | 79 | a slanted cap and a bar on a stem that turns right and hooks up, with a dot at each side
+U+19125 | 𙄥 | 121 | 87 | two dots over a bar that turns back in a long left sweep, with a tall right hook standing on it and a dot
+U+19126 | 𙄦 | 128 | 100 | a stem crossed by a bar that turns back in a left sweep, a dot, and a tall right hook with two short bars
+U+19127 | 𙄧 | 102 | 104 | a slanted cap and a cross over a box open at the left, beside a long hooked right slant and a dot
+U+19128 | 𙄨 | 145 | 80 | a slanted cap and a bar on a left sweep with a short leg, beside a tall right hook and a dot
+U+19129 | 𙄩 | 75 | 104 | two dots and a long bar crossed by a stem that sweeps left
+U+1912A | 𙄪 | 80 | 97 | a dot and a bar over a turned stroke, with a hooked stem crossing a long bar
+U+1912B | 𙄫 | 116 | 86 | a dot, a bar that turns back in a left sweep and a stem, with a second sweep at the right, all on a base bar
+U+1912C | 𙄬 | 105 | 108 | a dot, a bar turning back in a left sweep and a bar turning down in a right hook, with a small cross hanging from the second bar
+U+1912D | 𙄭 | 90 | 116 | a dotted bar with a long left sweep, around a triangular turn and a dot
+U+1912E | 𙄮 | 74 | 123 | a dot and a bar over a triangular turn on a stem that crosses a long bar
+U+1912F | 𙄯 | 84 | 99 | a dot and a bar over a triangular turn, with a sweep and a right leg below
+U+19130 | 𙄰 | 139 | 87 | a dot and a bar over a left sweep with a stem, beside a cross whose stem turns right and hooks up
+U+19131 | 𙄱 | 105 | 84 | two dots and a left sweep beside a zigzag that turns down in a hooked frame, with a sweep crossed by a bar inside
+U+19132 | 𙄲 | 85 | 121 | a dotted bar with a long left sweep, around a cross whose stem runs down as the left side of a box
+U+19133 | 𙄳 | 71 | 129 | a dotted bar with a long left sweep, around a triangular turn on a stem that crosses a bar
+U+19134 | 𙄴 | 64 | 114 | a dot and a bar over a hooked frame with a small box inside
+U+19135 | 𙄵 | 108 | 100 | a dot and a bar over a left sweep with a stem, a short stem, a turned hooked stem and a dot
+U+19136 | 𙄶 | 108 | 91 | a dot over a zigzag stroke with a dot at its end, above a crossed sweep and leg with one more dot
+U+19137 | 𙄷 | 114 | 87 | a dot, a bar that turns back in a left sweep and a stem, with a sweep crossed by two bars at the right, all on a base bar
+U+19138 | 𙄸 | 76 | 113 | a dot over a door with a long left sweep, and a stem below it that crosses a separate bar, with a dot
+U+19139 | 𙄹 | 81 | 126 | a dot over a door with a long left sweep, around a bar crossed by a sweep and a stem
+U+1913A | 𙄺 | 104 | 111 | a dot, a short bar and an open tray crossed by a stem, over a long bar and two spreading legs
+U+1913B | 𙄻 | 78 | 118 | a bar crossed by a hooked stem, with a small box at the left and a sweep and leg at the right
+U+1913C | 𙄼 | 103 | 115 | a dot and a bar on a short stem and a tall right hook, joined by a long bar, with a short bar between and a separate left sweep below
+U+1913D | 𙄽 | 86 | 118 | a dot and a bar over a left sweep with a stem, a small box and a separate hooked stem
+U+1913E | 𙄾 | 116 | 109 | a dot and a bar over a left sweep with a stem, then two dots over a bar that turns back in a left sweep and carries a right hook
+U+1913F | 𙄿 | 105 | 132 | a dot and a bar over a crossed sweep and leg, with a stem, two dots and a bar below
+U+19140 | 𙅀 | not measured | not measured | a dot and a bar on a tall box with two bars inside, over a stem that crosses a long bar
+U+19141 | 𙅁 | 84 | 108 | two dots and a long bar over a hooked stem
+U+19142 | 𙅂 | 158 | 71 | a left sweep with a dot, crossed by a bar that turns down in a right hook, with a slash across its foot
+U+19143 | 𙅃 | not measured | not measured | two dots and a bar over a stroke that crosses a long bar and turns into a hook
+U+19144 | 𙅄 | 96 | 100 | two dots and a long bar over a hooked stem, with a dot at the left
+U+19145 | 𙅅 | not measured | not measured | two dots over a bar that turns back in a long left sweep, crossed by a stem with a flick at its foot, and a right hook standing on it
+U+19146 | 𙅆 | 70 | 95 | two dots over a hooked frame crossed by a left sweep and a short bar
+U+19147 | 𙅇 | 101 | 92 | two dots over a frame that stands on a long base bar
+U+19148 | 𙅈 | 118 | 108 | two dots over a hooked frame crossed by a long bar whose right end turns down
+U+19149 | 𙅉 | 101 | 102 | two dots and two bars over two spreading legs
+U+1914A | 𙅊 | not measured | not measured | two dots and a bar on a long left sweep that crosses a second bar and a right leg hanging from the left of that bar
+U+1914B | 𙅋 | 108 | 85 | two dots and a long bar over a box
+U+1914C | 𙅌 | not measured | not measured | two dots and a long bar over a short sweep crossed by a curved hooked stem, with a dot at the right
+U+1914D | 𙅍 | 93 | 121 | two dots, a bar that turns back in a long left sweep, a second bar that turns back to stand on a right leg, and a dot
+U+1914E | 𙅎 | not measured | not measured | two dots and a bar on a long left sweep, around a bar that turns back in a second sweep, crossed by a right leg from its left end
+U+1914F | 𙅏 | not measured | not measured | two dots and a bar over a sweep and a leg crossed by a slash
+U+19150 | 𙅐 | 118 | 95 | two dots and a bar over a left sweep crossed by a separate right leg, with a dot below
+U+19151 | 𙅑 | 69 | 128 | two dots and a long bar over a hooked stem, with a small sweep and leg at the left
+U+19152 | 𙅒 | 107 | 99 | two dots and a bar over a left sweep and a tall right hook joined at the top, with a slash across its foot
+U+19153 | 𙅓 | not measured | not measured | two dots and a long bar over the mountain shape: a tall stem in an open tray
+U+19154 | 𙅔 | 75 | 118 | two dots over a bar that turns back in a long left sweep, above a bar crossed by a sweep and a stem
+U+19155 | 𙅕 | 58 | 109 | two dots and a turned bar over two more bars, the last a hooked frame, with a left sweep
+U+19156 | 𙅖 | not measured | not measured | two dots over a wide box whose left side runs down in a sweep, with a right leg from its base
+U+19157 | 𙅗 | 73 | 113 | two dots over a box on a long bar, with a stem through both
+U+19158 | 𙅘 | 61 | 108 | two dots over a hooked frame with a box inside on its left side
+U+19159 | 𙅙 | 117 | 88 | two dots over a hooked frame with a stem inside, crossed by a long bar
+U+1915A | 𙅚 | 92 | 115 | two dots over a hooked frame with a stem inside, crossed by a long bar that turns up at the left
+U+1915B | 𙅛 | 130 | 80 | a short sweep and a dot over a crossed sweep and leg, with two dots below
+U+1915C | 𙅜 | 86 | 108 | two dots and a bar that turns down in a long hooked slant, around a bar with a sweep and a short leg
+U+1915D | 𙅝 | 131 | 84 | two dots over a stem with three bars, the last the longest, and a dot
+U+1915E | 𙅞 | 75 | 117 | two dots and two bars on a hooked stem, with a dot at each side
+U+1915F | 𙅟 | 94 | 115 | two dots and two bars on a hooked stem, with a sweep and a leg from the crossing
+U+19160 | 𙅠 | 114 | 114 | two dots and two bars over two spreading legs, the right one crossed by a slash
+U+19161 | 𙅡 | 125 | 109 | a short bar turning down in a stem, a dot and two bars over two spreading legs with a dot between them
+U+19162 | 𙅢 | 92 | 97 | two dots over a frame on a bar that turns up at the left, joined to a sweep and leg at the right
+U+19163 | 𙅣 | not measured | not measured | two dots and a long bar over a left sweep and a hooked stem, with a dot at each side
+U+19164 | 𙅤 | 93 | 99 | two dots over a bar with a long left sweep, around a short sweep crossed by a curved hooked stem with a leg at the right
+U+19165 | 𙅥 | 127 | 97 | two dots over a bar with a long left sweep, around a stem that crosses a bar with a turned end and sweeps left across a right leg
+U+19166 | 𙅦 | 121 | 99 | two dots and a bar over a wide roof, with a small cross below
+U+19167 | 𙅧 | not measured | not measured | two dots and a turned bar over a second bar with a long stem, which crosses a bar that turns up at the left, with a dot
+U+19168 | 𙅨 | not measured | not measured | two dots, a bar that turns back onto a long bar, and a hooked frame with a long stem through it
+U+19169 | 𙅩 | 82 | 114 | two dots, a bar that turns back onto a long bar, and a hooked stem with a dot at each side
+U+1916A | 𙅪 | 53 | 120 | two dots and a turned bar over two more bars, the last a hooked frame, with a left sweep and a dot inside
+U+1916B | 𙅫 | 63 | 117 | two dots over a box on a long bar, with a hooked stem through both, crossed by a left sweep
+U+1916C | 𙅬 | not measured | not measured | two dots over a hooked frame, with a stem inside that crosses a bar and turns into a left sweep, and a short leg
+U+1916D | 𙅭 | not measured | not measured | two dots over a box on a long bar, with a stem through both into two spreading legs
+U+1916E | 𙅮 | not measured | not measured | two dots over a wide box with two stems inside, the left one short of the base
+U+1916F | 𙅯 | 53 | 128 | two dots over a box on a hooked frame, with a long stem through both
+U+19170 | 𙅰 | not measured | not measured | two dots over a bar that turns down at both ends, with the mountain shape below: a tall stem in an open tray
+U+19171 | 𙅱 | 115 | 109 | two dots over a bar that turns down at both ends, with a sweep and a leg crossed by a slash
+U+19172 | 𙅲 | 138 | 87 | two dots over a bar that turns down at both ends, with two spreading legs and a dot between them
+U+19173 | 𙅳 | 109 | 100 | two dots over a short stem and a bar that turns back in a long left sweep, closed below by a bar, with a right hook
+U+19174 | 𙅴 | not measured | not measured | two dots and a bar over a triangular turn, above a crossed sweep and leg
+U+19175 | 𙅵 | 105 | 95 | a triangular turn between two dots, on a stem that crosses a long bar into two spreading legs
+U+19176 | 𙅶 | not measured | not measured | a short sweep and a dot over a wide roof, with a cross on two spreading legs below
+U+19177 | 𙅷 | 85 | 123 | two dots over a wide frame of a left sweep and a long hooked slant, with a stem, a bar and a dot inside
+U+19178 | 𙅸 | not measured | not measured | a short sweep and a dot over a wide roof, with a small box below whose left side runs down in a sweep
+U+19179 | 𙅹 | 111 | 100 | two dots over a stem with three bars, and a left sweep crossed by a separate right leg below
+U+1917A | 𙅺 | 63 | 124 | two dots and a bar on a long left sweep, with two short bars over a hooked frame
+U+1917B | 𙅻 | 115 | 113 | two dots and a bar over a wide roof, with a small hooked turn between two dots below
+U+1917C | 𙅼 | 112 | 93 | two dots over a bar with a left sweep, around a cross whose stem turns right and hooks up, with a slash across its foot and a dot
+U+1917D | 𙅽 | 65 | 132 | two dots and a bar over a triangular turn, then a bar crossed by a sweep and a stem
+U+1917E | 𙅾 | 72 | 128 | two dots and a turned bar over the upper part of a bow that turns back in a long left sweep, with a long stem and a dot at the right
+U+1917F | 𙅿 | 110 | 91 | two dots, a bar that turns back onto a second bar, and a stem that runs into a dish on a long base
+U+19180 | 𙆀 | 67 | 118 | two dots over a box on a long bar, with a hooked stem through both and a dot at each side
+U+19181 | 𙆁 | not measured | not measured | two dots over a tall frame with a stem inside on a long base, with a short sweep and leg at its right side
+U+19182 | 𙆂 | 110 | 112 | two dots over a box on a long bar, with a stem through both into two spreading legs and a dot between them
+U+19183 | 𙆃 | not measured | not measured | two dots over a box, with a hooked stem below that crosses a long bar and a left sweep
+U+19184 | 𙆄 | 99 | 103 | two dots over a box and a long bar, with a stem into two spreading legs
+U+19185 | 𙆅 | not measured | not measured | two dots over a box with a stem through it into two spreading legs
+U+19186 | 𙆆 | not measured | not measured | two dots and a bar on a long left sweep, around a stem crossed by a bar on a base, with a dot
+U+19187 | 𙆇 | 134 | 102 | two dots and a bar over a wide roof, with a short bar and a box below
+U+19188 | 𙆈 | 81 | 123 | two dots over a frame with two stems on a long bar, then a stem and a dot below
+U+19189 | 𙆉 | not measured | not measured | two dots over a box with a short bar inside, and a hooked stem crossing a long bar with a dot at each side
+U+1918A | 𙆊 | 118 | 108 | a wide roof with a dot at each side of its point, over a dot and a hooked turn
+U+1918B | 𙆋 | 125 | 97 | a wide roof with a short sweep at each side of its point, over a small hooked turn and a dot
+U+1918C | 𙆌 | 108 | 121 | a wide roof with a short sweep at each side of its point, over two bars on a stem
+U+1918D | 𙆍 | not measured | not measured | a wide roof with a short sweep at each side of its point, over a small bow shape
+U+1918E | 𙆎 | 124 | 107 | a wide roof with a short sweep at each side of its point, over a bar crossed by a sweep and a stem
+U+1918F | 𙆏 | not measured | not measured | a wide roof with a short sweep at each side of its point, over a stem crossed by two bars, with a dot
+U+19190 | 𙆐 | not measured | not measured | a wide roof with a short sweep at each side of its point, over a small box with a long stem through it
+U+19191 | 𙆑 | 130 | 109 | a wide roof with a dot at each side of its point, over a stem crossed by a short bar and standing in a dish, with a dot at the right
