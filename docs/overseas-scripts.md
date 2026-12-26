@@ -46,8 +46,10 @@ builds it from the preview fonts and this file, so nothing on it is written by h
 1. With the drawing: put one line in `tools/script_<name>.py`, `GALLERY = ("Africa", None, "ꕙꔤ")`: the part of the world (as in `WHERE` in
    `tools/make_gallery.py`), the languages (`None` takes them from the first line of the file), and its own name or another real word (`None` shows its first letters).
    After the merge, build from the latest `main` only: several people draw at once, and an older branch would drop the others' scripts from the list.
-2. `python3 tools/make_gallery.py --fonts build/scripts <folder with the other preview fonts> --links links.json` (a few seconds). It names every script it left out.
-3. Republish to the same artifact: `index.html` (it holds the list) and the changed files in `build/gallery/scripts/`, one for each script, font included.
+2. `python3 tools/make_gallery.py --fonts preview <folder with the fonts that are not saved there yet> --links links.json` (half a minute). It names every script it left out.
+   A check shows as passed only if neither the results row nor `docs/known-misses/<name>.txt` says otherwise.
+3. Republish to the same artifact: `index.html` (it holds the list), `results.json` (the check results of every script) and the changed files in
+   `build/gallery/scripts/`, one for each script, font included.
 
 Sample text is Article 1 of the Universal Declaration of Human Rights where a translation in the script could be found
 (`tools/gallery_passages.json`, from the npm package `udhr`). The other scripts show their test letters, and the page says so.
