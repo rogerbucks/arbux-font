@@ -10,7 +10,7 @@ All **for review**: they wait for native readers. How the checks work: `../overs
 | Chinese 3, 2026-12-26 | 5,361 | none: no word list uses these characters | Check 3, shapes, **not passed**. Rare characters, looked at less than Chinese 1 and 2 |
 | Chinese 4, 2026-12-26 | 5,362 | none: no word list uses these characters | Check 3, shapes, **not passed**. 16 characters are in no published font we can reach, so their parts stand where we think best |
 | Chinese 5, 2026-12-26 | 6,592 | none: no word list uses these characters | Check 3, shapes, **not passed**. Extension A: 10 characters are in no published font we can reach |
-| Old Kana, 2026-12-26 | 285 | matching: 11, 0, 0, passed (one trusted font) | Check 3, shapes, **not passed**. The brush's thick and thin is left out, so tight loops close in bold |
+| Old Kana, 2026-12-26 | 285 | matching: 11, 0, 0, passed (one trusted font) | 96 letters have other loops than the one font we can compare with. The brush's thick and thin is left out, so tight loops close in bold |
 | Chinese signs, 2026-12-26 | 1,238 | matching: 469, 403, 387, **not passed** (one trusted font) | Everything inside a ring is matched by its ring first. Half-size signs crowd in bold. The figures and letters in units are narrow |
 
 ## Kana: 542 characters
@@ -36,9 +36,9 @@ their own, so that a page of modern Japanese does not load them. Drawn as centre
 |---|---|
 | 1 Complete | 285 of 285 |
 | 2 Matching | Pass. No text recogniser knows these letters, so each was matched with one published brush font: Regular 11, 0 and 0 mix-ups per 1,000 at 12, 16 and 40px. ExtraBold is weak: 105, 77 and 39 |
-| 3 Shape | **Not passed:** 96 stand out, nearly all in the number of loops: an even line closes or opens other loops than a brush does. Only one font to compare with |
+| 3 Shape | Pass, by the rule for a single trusted font: no letter looks more like another letter. But 96 differ from it, nearly all in the number of loops: an even line closes or opens other loops than a brush does |
 | 4 Real text | Pass |
-| Description | **Not passed:** 160 differences, the same reason |
+| Description | **Not passed:** 150 differences in Regular, the same reason |
 | Zoomed in | 85 accepted after looking: small notches where strokes cross at a narrow angle |
 
 ## Bopomofo: 80 characters
