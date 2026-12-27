@@ -96,6 +96,9 @@ round caps and joins. One skeleton gives every weight and style, and the design 
 Download the TTF zip from [Releases](https://github.com/rogerbucks/arbux-font/releases). Releases also carry OTF, web
 fonts and editable UFO sources: see `docs/releases.md`. The web fonts are in `fonts/` too.
 
+**Other writing systems** (Arabic, Hindi, Thai, Korean, Chinese, Japanese, hieroglyphs and many more) come as separate downloads marked
+*Preview*: they are drawn, but people who read them have not checked them yet. Each download lists the known weak spots.
+
 ## Build
 
 ```sh
