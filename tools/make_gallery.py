@@ -86,6 +86,12 @@ def results():
     return out
 
 
+def result_of(script, found):
+    """(name, result) of a script in results(), or None."""
+    short = bs.family(script)[6:-8]; res = {key(n): (n, r) for n, r in found.items()}
+    return res.get(key(short)) or res.get(script) or next((v for v in res.values() if all(any(key(n).startswith(key(w)) for n in v[0].split()) for w in short.split())), None)      # "Inscr Pahlavi" is Inscriptional Pahlavi
+
+
 def misses(script):
     """{check: what is missed} from docs/known-misses/, the list that GitHub's checks keep to."""
     path = f"{bs.bv.ROOT}/docs/known-misses/{script}.txt"; out = {}
@@ -238,13 +244,13 @@ def to_do(drawn):
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument("--fonts", nargs="+", default=[bs.OUT]); a.add_argument("--links"); a = a.parse_args()
-    links = json.load(open(a.links)) if a.links else {}; res = {key(n): (n, r) for n, r in results().items()}; jobs, left = [], []
+    links = json.load(open(a.links)) if a.links else {}; res = results(); jobs, left = [], []
     os.makedirs(f"{OUT}/scripts", exist_ok=True)
     shutil.copy(f"{bs.bv.ROOT}/fonts/variable/ArbuxSans[opsz,wght].woff2", f"{OUT}/ArbuxSans.woff2")
     for s in bs.TAGS:
-        fam = bs.family(s); short = fam[6:-8]; file = fam.replace(" ", "")
+        fam = bs.family(s); file = fam.replace(" ", "")
         path = next((p for d in a.fonts for p in (f"{d}/{file}[opsz,wght].ttf", f"{d}/{file}.ttf") if os.path.exists(p)), None)
-        found = res.get(key(short)) or res.get(s) or next((v for v in res.values() if all(any(key(n).startswith(key(w)) for n in v[0].split()) for w in short.split())), None)      # "Inscr Pahlavi" is Inscriptional Pahlavi
+        found = result_of(s, res)
         if s in links.get("hold", ()):
             left.append(f"{s} (on hold in the links file)"); continue
         if not path or not found:

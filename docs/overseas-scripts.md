@@ -5,7 +5,7 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 
 | Stage | Meaning |
 |---|---|
-| For review | Passes checks 1 to 4 and waits for native readers (✅ Roger, 2026-12-25: mark them this way). A labelled preview font of its own in `preview/`, kept out of `fonts/`, `web/arbux.css` and releases |
+| For review | Passes checks 1 to 4 and waits for native readers (✅ Roger, 2026-12-25: mark them this way). A labelled preview font of its own in `preview/`, kept out of `fonts/` and `web/arbux.css`. Releases carry it in separate downloads marked Preview (✅ Roger, 2026-12-27) |
 | Finished | Native readers approved it. It joins the main fonts |
 
 | Check | How |
