@@ -233,7 +233,6 @@ def to_do(drawn):
         s = ucd.script(chr(u))
         if s not in DECLARATION:
             every[s].append(u)
-    every.pop("Hani")                                       # Roger, 2026-12-26: Chinese stops at the 27,584 characters drawn
     return sorted(ucd.script_name(s).replace("_", " ") for s, us in every.items() if len(have.intersection(us)) < len(us) / 2)
 
 
@@ -255,7 +254,7 @@ def main():
         made = pool.map(one, jobs, chunksize=1)
     cards = [c for _, c, _ in made]
     json.dump({c["key"]: told for _, c, told in made}, open(f"{OUT}/results.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))      # apart from the fonts, so that a new result is a small update
-    order = [*WHERE, *sorted({c["region"] for c in cards} - {*WHERE, ELSEWHERE}), ELSEWHERE]; cards.sort(key=lambda c: (order.index(c["region"]), c["name"])); rest = to_do([j[1] for j in jobs])
+    order = [*WHERE, *sorted({c["region"] for c in cards} - {*WHERE, ELSEWHERE}), ELSEWHERE]; cards.sort(key=lambda c: (order.index(c["region"]), re.sub(r"\d+", lambda n: n[0].zfill(3), c["name"]))); rest = to_do([j[1] for j in jobs])
     page = open(f"{HERE}/gallery.html", encoding="utf8").read()
     js = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("},{", "},\n{")
     page = page.replace("/*CARDS*/[]", js(cards)).replace("/*REST*/[]", js(rest)); open(f"{OUT}/index.html", "w", encoding="utf8").write(page)
