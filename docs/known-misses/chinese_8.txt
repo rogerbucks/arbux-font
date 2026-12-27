@@ -1,2 +1,2 @@
 # Chinese 8: checks not passed yet. check | most misses allowed | reason
-zoom | 3393 | Tiny steps where two strokes meet, seen only when enlarged about 15 times. 24 were looked at; none changes a character. More in docs/overseas/japanese-chinese.md. 𤋅 𤋆 𤋈 𤋉 𤋊 𤋑 𤋓 𤋛 𤋝 𤋠 𤋢 𤋧 and more
+zoom | 3097 | Tiny steps where two strokes meet, seen only when enlarged about 15 times. 24 were looked at; none changes a character. More in docs/overseas/japanese-chinese.md. 𤋅 𤋆 𤋈 𤋉 𤋊 𤋑 𤋓 𤋛 𤋝 𤋠 𤋢 𤋧 and more

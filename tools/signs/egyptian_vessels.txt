@@ -7,12 +7,12 @@
 13363 / <vessels_coil 26 97 1 1><vessels_coil 61 97 1 1> / two coils of rope side by side
 13364 / <vessels_coil 26 97 1 1><vessels_coil 61 97 1 1><vessels_coil 96 97 1 1> / three coils of rope side by side
 13365 / W 0.85 <vessels_coil_s 22 97 0.82 0.82><vessels_coil_s 49 97 0.82 0.82><vessels_coil_s 76 97 0.82 0.82><vessels_coil_s 103 97 0.82 0.82> / four coils of rope in a row
-13366 / W 0.8 <vessels_coil_s 22 46 0.8 0.8><vessels_coil_s 51 46 0.8 0.8><vessels_coil_s 80 46 0.8 0.8><vessels_coil_s 36 97 0.8 0.8><vessels_coil_s 65 97 0.8 0.8> / five coils of rope, three above two
+13366 / W 0.84 <vessels_coil_s 22 46 0.8 0.8><vessels_coil_s 51 46 0.8 0.8><vessels_coil_s 80 46 0.8 0.8><vessels_coil_s 36 97 0.8 0.8><vessels_coil_s 65 97 0.8 0.8> / five coils of rope, three above two
 13367 / W 0.8 <vessels_coil_s 22 46 0.8 0.8><vessels_coil_s 51 46 0.8 0.8><vessels_coil_s 80 46 0.8 0.8><vessels_coil_s 22 97 0.8 0.8><vessels_coil_s 51 97 0.8 0.8><vessels_coil_s 80 97 0.8 0.8> / six coils of rope in two rows of three
 13368 / W 0.8 <vessels_coil_s 22 46 0.8 0.8><vessels_coil_s 49 46 0.8 0.8><vessels_coil_s 76 46 0.8 0.8><vessels_coil_s 103 46 0.8 0.8><vessels_coil_s 35 97 0.8 0.8><vessels_coil_s 62 97 0.8 0.8><vessels_coil_s 89 97 0.8 0.8> / seven coils of rope, four above three
 13369 / W 0.8 <vessels_coil_s 22 46 0.8 0.8><vessels_coil_s 49 46 0.8 0.8><vessels_coil_s 76 46 0.8 0.8><vessels_coil_s 103 46 0.8 0.8><vessels_coil_s 22 97 0.8 0.8><vessels_coil_s 49 97 0.8 0.8><vessels_coil_s 76 97 0.8 0.8><vessels_coil_s 103 97 0.8 0.8> / eight coils of rope in two rows of four
 1336A / W 0.75 <vessels_coil_s 18 57 0.66 0.66><vessels_coil_s 41 57 0.66 0.66><vessels_coil_s 64 57 0.66 0.66><vessels_coil_s 87 57 0.66 0.66><vessels_coil_s 110 57 0.66 0.66><vessels_coil_s 29.5 97 0.66 0.66><vessels_coil_s 52.5 97 0.66 0.66><vessels_coil_s 75.5 97 0.66 0.66><vessels_coil_s 98.5 97 0.66 0.66> / nine coils of rope, five above four
-1336B / W 0.75 <vessels_coil_s 18 97 0.66 0.66><vessels_coil_s 41 97 0.66 0.66><vessels_coil_s 64 97 0.66 0.66><vessels_coil_s 87 97 0.66 0.66><vessels_coil_s 110 97 0.66 0.66> / five coils of rope in a row
+1336B / W 0.78 <vessels_coil_s 18 97 0.66 0.66><vessels_coil_s 41 97 0.66 0.66><vessels_coil_s 64 97 0.66 0.66><vessels_coil_s 87 97 0.66 0.66><vessels_coil_s 110 97 0.66 0.66> / five coils of rope in a row
 1431E / M 3 40 L 73 40 M 67 97 C 44 86 18 70 18 44 C 18 30 27 21 39 21 C 51 21 58 29 58 38 C 58 48 51 54 43 53 C 35 52 32 45 33 40 / a coil of rope with a level line across its loop
 1336C / M 3 72 L 97 72<vessels_coil 57 97 1 1> / a level line crossed in the middle by a coil of rope
 1336E / W 0.85 M 3 80 L 101 80<vessels_coil_s 26 97 0.82 0.82><vessels_coil_s 60 97 0.82 0.82><vessels_coil_s 94 97 0.82 0.82> / a level line crossed by three coils of rope
@@ -44,9 +44,9 @@
 14327 / M 3 20 C 14 23 18 30 17 40 C 16 56 11 66 11 78 C 11 90 16 97 24 97 C 33 97 38 90 38 78 C 38 64 32 52 32 38 C 32 25 37 19 47 19 C 57 19 62 25 62 38 C 62 52 56 64 56 78 C 56 90 61 97 70 97 C 78 97 83 90 83 78 C 83 66 78 56 77 40 C 76 30 80 23 91 20 / a rope laid in bends like the letter W
 13373 / W 0.85 M 20 58 C 13 46 11 38 11 28 C 11 10 29 10 29 28 C 29 38 27 46 20 58 M 20 58 L 15 70 C 11 82 15 97 9 97 C 1 97 2 88 7 78 C 11 68 9 58 5 46 C -1 24 4 3 20 3 C 36 3 41 24 35 46 C 31 58 29 68 33 78 C 38 88 39 97 31 97 C 25 97 29 82 25 70 L 20 58 / a piece of cloth folded into a long loop
 1337C / M 97 75 C 91 54 82 47 70 48 C 52 49 40 63 18 63 C 8 63 3 59 3 52 C 3 45 8 41 18 41 C 44 41 76 52 82 97 / a band of string crossed in a loop, both ends falling
-1337E / W 0.8 M 17 34 C 16 22 3 23 3 36 C 3 47 12 47 24 48 C 56 51 76 60 89 97 L 98 94 C 94 80 90 72 83 64 L 91 56 C 74 40 54 33 17 34 L 19 40 C 48 42 70 48 83 64 / a wide folded band of cloth, a short layer over a long one
-14328 / W 0.75 M 41 52 C 26 48 27 32 12 32 C 3 32 2 44 8 51 C 14 58 26 56 38 57 C 66 58 82 70 98 97 L 103 89 C 92 70 78 56 52 54 M 41 52 C 60 46 84 48 103 64 L 103 72 C 88 60 70 55 52 54 L 41 52 / a wide band of cloth, looped in front, with two long ends
-14329 / W 0.85 M 28 42 C 25 32 14 32 14 44 C 14 56 24 54 36 54 C 54 54 64 60 72 68 L 82 58 C 72 46 50 36 28 42 M 72 68 L 84 78D 95 60 .75D 93.2 70.4 .75D 87.9 80 .75D 79.5 88 .75D 68.7 93.7 .75D 56.4 96.6 .75D 43.6 96.6 .75D 31.3 93.7 .75D 20.5 88 .75D 12.1 80 .75D 6.8 70.4 .75D 5 60 .75D 6.8 49.6 .75D 12.1 40 .75D 20.5 32 .75D 31.3 26.3 .75D 43.6 23.4 .75D 56.4 23.4 .75D 68.7 26.3 .75D 79.5 32 .75D 87.9 40 .75D 93.2 49.6 .75 / a folded band of cloth inside an oval of dots
+1337E / W 0.89 M 17 34 C 16 22 3 23 3 36 C 3 47 12 47 24 48 C 56 51 76 60 89 97 L 98 94 C 94 80 90 72 83 64 L 91 56 C 74 40 54 33 17 34 L 19 40 C 48 42 70 48 83 64 / a wide folded band of cloth, a short layer over a long one
+14328 / W 0.82 M 41 52 C 26 48 27 32 12 32 C 3 32 2 44 8 51 C 14 58 26 56 38 57 C 66 58 82 70 98 97 L 103 89 C 92 70 78 56 52 54 M 41 52 C 60 46 84 48 103 64 L 103 72 C 88 60 70 55 52 54 L 41 52 / a wide band of cloth, looped in front, with two long ends
+14329 / W 0.94 M 28 42 C 25 32 14 32 14 44 C 14 56 24 54 36 54 C 54 54 64 60 72 68 L 82 58 C 72 46 50 36 28 42 M 72 68 L 84 78D 95 60 .75D 93.2 70.4 .75D 87.9 80 .75D 79.5 88 .75D 68.7 93.7 .75D 56.4 96.6 .75D 43.6 96.6 .75D 31.3 93.7 .75D 20.5 88 .75D 12.1 80 .75D 6.8 70.4 .75D 5 60 .75D 6.8 49.6 .75D 12.1 40 .75D 20.5 32 .75D 31.3 26.3 .75D 43.6 23.4 .75D 56.4 23.4 .75D 68.7 26.3 .75D 79.5 32 .75D 87.9 40 .75D 93.2 49.6 .75 / a folded band of cloth inside an oval of dots
 :vessels_tether = O 11 -14 8 5.5 O 11 4 8 5.5 M 19 -14 L 88 -14 C 94 -14 97 -10 97 -5 C 97 0 94 4 88 4 L 19 4
 1337F / W 0.9 <vessels_tether 0 91> / a tethering rope with two small loops at the front
 13380 / W 0.9 <vessels_tether 0 91> M 94 80 L 100 71 / a tethering rope with a small stroke on its big loop
@@ -68,34 +68,34 @@
 13389 / <vessels_arch 3 58 1 1><vessels_arch 48 58 1 1><vessels_arch 3 97 1 1><vessels_arch 48 97 1 1> / four hobbles in two rows
 1338A / W 0.9 <vessels_arch 3 65 0.85 0.85><vessels_arch 41.6 65 0.85 0.85><vessels_arch 80.2 65 0.85 0.85><vessels_arch 22.3 97 0.85 0.85><vessels_arch 60.9 97 0.85 0.85> / five hobbles, three above two
 1338B / W 0.9 <vessels_arch 3 65 0.85 0.85><vessels_arch 41.6 65 0.85 0.85><vessels_arch 80.2 65 0.85 0.85><vessels_arch 3 97 0.85 0.85><vessels_arch 41.6 97 0.85 0.85><vessels_arch 80.2 97 0.85 0.85> / six hobbles in two rows of three
-1338C / W 0.8 <vessels_arch 3 71 0.65 0.65><vessels_arch 36.8 71 0.65 0.65><vessels_arch 70.6 71 0.65 0.65><vessels_arch 104.4 71 0.65 0.65><vessels_arch 19.9 97 0.65 0.65><vessels_arch 53.7 97 0.65 0.65><vessels_arch 87.5 97 0.65 0.65> / seven hobbles, four above three
+1338C / W 0.84 <vessels_arch 3 71 0.65 0.65><vessels_arch 36.8 71 0.65 0.65><vessels_arch 70.6 71 0.65 0.65><vessels_arch 104.4 71 0.65 0.65><vessels_arch 19.9 97 0.65 0.65><vessels_arch 53.7 97 0.65 0.65><vessels_arch 87.5 97 0.65 0.65> / seven hobbles, four above three
 1338D / W 0.8 <vessels_arch 3 71 0.65 0.65><vessels_arch 36.8 71 0.65 0.65><vessels_arch 70.6 71 0.65 0.65><vessels_arch 104.4 71 0.65 0.65><vessels_arch 3 97 0.65 0.65><vessels_arch 36.8 97 0.65 0.65><vessels_arch 70.6 97 0.65 0.65><vessels_arch 104.4 97 0.65 0.65> / eight hobbles in two rows of four
 1338E / W 0.9 <vessels_arch 3 24 0.8 0.8><vessels_arch 41.6 24 0.8 0.8><vessels_arch 80.2 24 0.8 0.8><vessels_arch 3 60.5 0.8 0.8><vessels_arch 41.6 60.5 0.8 0.8><vessels_arch 80.2 60.5 0.8 0.8><vessels_arch 3 97 0.8 0.8><vessels_arch 41.6 97 0.8 0.8><vessels_arch 80.2 97 0.8 0.8> / nine hobbles in three rows of three
 1338F / <vessels_arch 3 97 1 1><vessels_arch 48 97 1 1> / two hobbles side by side
-13390 / W 0.9 <vessels_arch 3 97 0.8 0.8><vessels_arch 41.6 97 0.8 0.8><vessels_arch 80.2 97 0.8 0.8> / three hobbles in a row
-13391 / W 0.8 <vessels_arch 3 97 0.65 0.65><vessels_arch 36.8 97 0.65 0.65><vessels_arch 70.6 97 0.65 0.65><vessels_arch 104.4 97 0.65 0.65> / four hobbles in a row
-13392 / W 0.75 <vessels_arch 3 97 0.55 0.55><vessels_arch 33.6 97 0.55 0.55><vessels_arch 64.2 97 0.55 0.55><vessels_arch 94.8 97 0.55 0.55><vessels_arch 125.4 97 0.55 0.55> / five hobbles in a row
+13390 / <vessels_arch 3 97 0.8 0.8><vessels_arch 41.6 97 0.8 0.8><vessels_arch 80.2 97 0.8 0.8> / three hobbles in a row
+13391 / <vessels_arch 3 97 0.65 0.65><vessels_arch 36.8 97 0.65 0.65><vessels_arch 70.6 97 0.65 0.65><vessels_arch 104.4 97 0.65 0.65> / four hobbles in a row
+13392 / <vessels_arch 3 97 0.55 0.55><vessels_arch 33.6 97 0.55 0.55><vessels_arch 64.2 97 0.55 0.55><vessels_arch 94.8 97 0.55 0.55><vessels_arch 125.4 97 0.55 0.55> / five hobbles in a row
 133AD / M 29 64 L 20 64 C -3 64 -3 97 20 97 L 29 97 / a hobble lying on its side, open to the back
 133AE / <133AD> <133AD 38 0> / two hobbles lying on their sides, open to the back
 :vessels_cobra = M 19 23 C 14 32 14 41 24 41 L 68 41 C 84 41 85 51 84 63 C 83 77 88 88 97 97 C 92 84 94 74 96 57 C 98 40 88 29 70 29 L 25 29 C 21 26 25 20 25 15 C 25 7 18 3 11 5 C 3 7 2 17 8 19 L 19 23 D 13 12 .7
-1432F / W 0.75 <vessels_cobra> M 32 29 L 32 24 C 32 -4 70 -4 70 24 L 70 29 M 32 41 L 32 55 M 70 41 L 70 55 / a cobra at rest lying across a short arched hobble
-13393 / W 0.75 <vessels_cobra 0 9.7 1 .9> M 32 36 L 32 24 C 32 -4 70 -4 70 24 L 70 36 M 32 46.5 L 32 97 M 70 46.5 L 70 97 / a cobra at rest lying across a tall arched hobble
-14330 / W 0.75 <vessels_cobra 0 11.6 1 .88> M 32 97 L 32 64 C 32 42 68 42 68 64 L 68 97 M 60 37 L 88 5 C 95 2 100 9 95 14 L 86 20 L 78 31 L 74 37 / a cobra at rest over an arched hobble, a stick rising from its back
+1432F / W 0.89 <vessels_cobra> M 32 29 L 32 24 C 32 -4 70 -4 70 24 L 70 29 M 32 41 L 32 55 M 70 41 L 70 55 / a cobra at rest lying across a short arched hobble
+13393 / W 0.83 <vessels_cobra 0 9.7 1 .9> M 32 36 L 32 24 C 32 -4 70 -4 70 24 L 70 36 M 32 46.5 L 32 97 M 70 46.5 L 70 97 / a cobra at rest lying across a tall arched hobble
+14330 / W 0.81 <vessels_cobra 0 11.6 1 .88> M 32 97 L 32 64 C 32 42 68 42 68 64 L 68 97 M 60 37 L 88 5 C 95 2 100 9 95 14 L 86 20 L 78 31 L 74 37 / a cobra at rest over an arched hobble, a stick rising from its back
 :vessels_omega_s = M 0 -8 C -8 -10 -10 2 0 2 C 14 2 6 -20 4 -34 C 2 -46 8 -50 15 -50 C 22 -50 28 -46 26 -34 C 24 -20 16 2 30 2 C 40 2 38 -10 30 -8
 :vessels_field = M 3 0 L 97 0 M 3 10 L 97 10 M 3 20 L 97 20 M 14 0 L 14 20 M 38 0 L 38 20 M 62 0 L 62 20 M 86 0 L 86 20
-14331 / W 0.8 <vessels_omega_s 22 54> <vessels_omega_s 68 54> M 3 62 L 101 62 M 64 62 L 64 97 M 42 62 L 64 84 M 10 62 C 8 78 28 78 27 62 / two loops of rope with curling ends on a carrying standard
+14331 / W 0.82 <vessels_omega_s 22 54> <vessels_omega_s 68 54> M 3 62 L 101 62 M 64 62 L 64 97 M 42 62 L 64 84 M 10 62 C 8 78 28 78 27 62 / two loops of rope with curling ends on a carrying standard
 14332 / W 0.75 <vessels_omega_s 20 44 1 .82> <vessels_omega_s 66 44 1 .82> M 3 52 L 101 52 M 52 52 L 52 76 M 35 52 L 52 68 C 64 72 64 60 52 60 <vessels_field 2 77> / two curling loops of rope on a standard above a watered field
 13394 / W 0.85 M 96 47 L 82 43 C 62 38 44 42 28 39 C 20 38 20 53 28 52 C 44 50 60 54 74 51 C 86 54 84 78 96 97 C 91 76 94 60 82 43 M 21 45 C 21 36 12 36 12 45 C 12 54 21 54 21 45 M 12 45 C 12 36 3 36 3 45 C 3 54 12 54 12 45 / a whip with a bound handle and a hanging lash
-13395 / W 0.85 M 9 38 C 24 42 34 34 46 38 C 60 42 70 34 84 37 C 90 40 78 44 82 50 C 90 60 92 78 97 97 C 88 76 86 56 74 49 C 62 50 58 54 46 53 C 32 50 24 52 9 50 C 1 48 1 40 9 38 Z / a whip with a hanging lash, a plain outline
+13395 / W 0.89 M 9 38 C 24 42 34 34 46 38 C 60 42 70 34 84 37 C 90 40 78 44 82 50 C 90 60 92 78 97 97 C 88 76 86 56 74 49 C 62 50 58 54 46 53 C 32 50 24 52 9 50 C 1 48 1 40 9 38 Z / a whip with a hanging lash, a plain outline
 13396 / M 90 31 C 68 34 50 45 34 42 C 22 38 16 32 9 32 C 1 33 1 43 9 43 C 18 43 24 30 42 29 C 62 28 82 34 87 58 C 90 74 88 86 97 97 / a whip with a loop at the front and a falling lash
 14333 / M 98 97 C 97 82 92 72 85 62 C 74 44 82 37 90 37 C 100 38 100 52 85 62 C 70 68 58 74 46 74 C 34 74 26 66 14 72 C 7 74 3 68 3 62 C 3 56 7 50 14 52 C 26 58 34 50 46 50 C 58 50 70 58 85 62 / a whip with a rounded handle and a loop at the back
 14334 / M 98 97 C 88 86 80 78 72 71 C 62 60 42 60 32 71 C 22 82 3 82 3 71 C 3 60 22 60 32 71 C 42 82 62 82 72 71 C 82 60 98 62 98 71 C 98 80 82 82 72 71 / a whip twisted into loops at front and back
 13397 / M 12 3 L 12 26 C 0 40 0 46 12 60 C 24 46 24 40 12 26 M 12 60 L 12 97 / a string wound round an upright stick
 13398 / M 18 3 L 18 19 C 5 32 5 40 18 53 C 31 40 31 32 18 19 M 3 12 L 14 23 M 18 53 L 18 97 / a string wound round a stick, one end sticking out in front
 14335 / W 0.85 M 14 3 L 14 97 M 3 18 L 25 18 O 14 19 8.5 14 / a stick through an oval ring, with a short crossbar
-13399 / W 0.9 M 3 81 C 14 78 20 82 20 88 C 20 95 14 97 3 95 M 97 81 C 86 78 80 82 80 88 C 80 95 86 97 97 95 M 20 88 C 28 74 72 74 80 88 C 72 100 28 100 20 88 / a netting needle forked at both ends, broad in the middle
+13399 / W 0.95 M 3 81 C 14 78 20 82 20 88 C 20 95 14 97 3 95 M 97 81 C 86 78 80 82 80 88 C 80 95 86 97 97 95 M 20 88 C 28 74 72 74 80 88 C 72 100 28 100 20 88 / a netting needle forked at both ends, broad in the middle
 1339A / M 3 82 C 14 80 19 84 19 90 C 19 95 14 98 3 97 M 97 82 C 86 80 81 84 81 90 C 81 95 86 98 97 97 M 19 90 L 81 90 / a netting needle forked at both ends, thin in the middle
-14336 / W 0.9 M 31 88 C 18 76 3 78 3 88 C 3 98 18 100 31 88 C 42 78 60 78 71 88 C 84 98 99 98 99 88 C 99 78 84 78 71 88 C 60 99 42 99 31 88 / a netting tool with a loop at each end
+14336 / W 0.92 M 31 88 C 18 76 3 78 3 88 C 3 98 18 100 31 88 C 42 78 60 78 71 88 C 84 98 99 98 99 88 C 99 78 84 78 71 88 C 60 99 42 99 31 88 / a netting tool with a loop at each end
 :vessels_twist3 =  M -12 0 S 0 -22 8.5 -34 0 -46 -8.5 -58 0 -70 8.5 -82 0 -94 -8.5 -82 0 -70 8.5 -58 0 -46 -8.5 -34 0 -22 12 0
 :vessels_twist2 =  M -14 0 S 0 -28 10 -44.5 0 -61 -10 -77.5 0 -94 10 -77.5 0 -61 -10 -44.5 0 -28 14 0
 1339B / W 0.9 <vessels_twist3 15 97> / a wick of twisted flax with three loops
@@ -103,11 +103,11 @@
 14338 / W 0.8 M 3 97 S 15 79 23 69.5 15 60 7 50.5 15 41 23 31.5 15 22 7 12.5 15 3 23 12.5 15 22 7 31.5 15 41 23 50.5 15 60 7 69.5 15 79 27 97 / a wick of twisted flax with four loops
 14339 / <vessels_twist2 17 97> / a wick of twisted flax with two loops
 :vessels_forearm = M 97 26 L 84 26 L 84 44 L 32 44 C 22 44 20 38 11 38 M 24 48 L 3 48 C 10 57 22 56 32 56 L 97 56 L 97 26
-1339C / W 0.75 <vessels_forearm> M 45 44 C 60 34 62 28 50 22 C 38 14 40 3 50 3 C 60 3 62 14 50 22 C 38 28 40 34 55 44 M 45 56 C 60 66 62 72 50 80 L 38 97 M 55 56 C 40 66 38 72 50 80 L 62 97 / a forearm with the palm up across a wick of twisted flax
+1339C / W 0.85 <vessels_forearm> M 45 44 C 60 34 62 28 50 22 C 38 14 40 3 50 3 C 60 3 62 14 50 22 C 38 28 40 34 55 44 M 45 56 C 60 66 62 72 50 80 L 38 97 M 55 56 C 40 66 38 72 50 80 L 62 97 / a forearm with the palm up across a wick of twisted flax
 1433A / W 0.85 M 3 86 L 9 20 C 10 15 14 15 15 20 L 21 86 C 21 100 3 100 3 86 L 21 86 M 16 38 L 42 14 M 40 97 S 53 79 62 66.3 53 53.7 44 41 53 28.3 62 15.7 53 3 44 15.7 53 28.3 62 41 53 53.7 44 66.3 53 79 66 97 / an upright club leaning by a band on a wick of twisted flax
 1433B / W 0.9 <vessels_twist3 24 97> M 3 5 L 24 3 / a twisted flax swab with three loops, a line pointing forward from the top
-1433C / W 0.9 N 0.4 M 8 97 L 22 72 C 34 58 34 50 22 40 C 6 26 12 14 22 14 C 32 14 38 26 22 40 C 10 50 10 58 22 72 L 36 97 M 3 3 L 14 16 M 28 15 C 20 0 38 0 32 10 L 28 15 / a twisted flax swab with two loops, a tick and a tiny loop on top
-1433D / W 0.85 <vessels_twist3 15 97> M 78 85 L 46 32 C 36 34 26 24 27 14 C 30 6 44 4 48 13 C 51 22 46 28 46 32 M 30 9 L 27 3 / a mace leaning against a wick of twisted flax
+1433C / W 0.90 N 0.5 M 8 97 L 22 72 C 34 58 34 50 22 40 C 6 26 12 14 22 14 C 32 14 38 26 22 40 C 10 50 10 58 22 72 L 36 97 M 3 3 L 14 16 M 28 15 C 20 0 38 0 32 10 L 28 15 / a twisted flax swab with two loops, a tick and a tiny loop on top
+1433D / W 0.87 <vessels_twist3 15 97> M 78 85 L 46 32 C 36 34 26 24 27 14 C 30 6 44 4 48 13 C 51 22 46 28 46 32 M 30 9 L 27 3 / a mace leaning against a wick of twisted flax
 :vessels_cap = M 0 17 C 6 -6 44 -6 50 17 C 42 22 36 20 33 16 C 29 10 21 10 17 16 C 14 20 8 22 0 17
 1339D / W 0.9 <vessels_cap 3 3> M 14 97 C 20 84 28 76 28 74 C 40 60 40 52 28 41 C 18 32 16 26 20 19 M 42 97 L 28 74 C 16 60 16 52 28 41 C 38 32 40 26 36 19 / a flax swab with two loops under a wide arched cap
 1433E / W 0.85 <vessels_twist3 16 97 1 .87> M 16 12 L 16 3 M 9 12 L 5 3 M 23 12 L 27 3 / a flax swab with three loops and three short strokes on top
@@ -116,12 +116,12 @@
 14340 / W 0.85 <vessels_cap 3 3> M 14 97 L 28 79 C 38 70 38 64 28 56 C 18 48 18 42 28 34 C 36 28 38 24 36 19 M 42 97 L 28 79 C 18 70 18 64 28 56 C 38 48 38 42 28 34 C 20 28 18 24 20 19 / a flax swab with three loops under a wide arched cap
 14341 / M 4 22 L 14 33 C 25 44 25 52 14 62 C 3 72 3 80 14 90 L 21 97 M 24 22 L 14 33 C 3 44 3 52 14 62 C 25 72 25 80 14 90 L 7 97 / a flax swab with two loops, its ends spread at top and foot
 :vessels_basket_h = M 82 0 L 3 0 C 18 33 68 33 82 0 C 94 -3 102 4 100 13 C 98 22 87 22 86 13 C 86 8 84 4 82 0
-1339E / W 0.85 <vessels_cap 18 3 .98 1> M 35 21 L 34 33 M 50 21 L 51 33 <vessels_basket_h 0 33> M 36 57 L 58 97 M 50 57 L 28 97 / a flax swab standing behind a basket with a handle at the back
-14342 / W 0.64 N 0.1 M 97 97 C 86 97 80 94 74 86 C 66 76 58 74 52 82 C 46 90 36 86 33 76 C 28 64 20 78 12 76 C 4 74 1 66 5 59 C 10 52 18 56 21 66 C 25 78 32 80 40 73 C 48 66 53 72 54 80 C 58 92 66 94 74 86 C 80 82 88 86 97 84 / a wick of twisted flax lying on its side, rising to the front
+1339E / W 0.87 <vessels_cap 18 3 .98 1> M 35 21 L 34 33 M 50 21 L 51 33 <vessels_basket_h 0 33> M 36 57 L 58 97 M 50 57 L 28 97 / a flax swab standing behind a basket with a handle at the back
+14342 / W 0.82 M 97 97 C 86 97 80 94 74 86 C 66 76 58 74 52 82 C 46 90 36 86 33 76 C 28 64 20 78 12 76 C 4 74 1 66 5 59 C 10 52 18 56 21 66 C 25 78 32 80 40 73 C 48 66 53 72 54 80 C 58 92 66 94 74 86 C 80 82 88 86 97 84 / a wick of twisted flax lying on its side, rising to the front
 1339F / M 3 71 L 97 71 C 78 106 22 106 3 71 Z / a wickerwork basket, a half-round bowl
 133A0 / M 3 77 L 97 77 C 78 104 22 104 3 77 Z / a low wickerwork basket
-133A1 / W 0.9 <vessels_basket_h 0 73> / a wickerwork basket with a handle at the back
-133A2 / W 0.9 <vessels_basket_h 103 73 -1 1> / a wickerwork basket with a handle at the front
+133A1 / W 0.92 <vessels_basket_h 0 73> / a wickerwork basket with a handle at the back
+133A2 / W 0.92 <vessels_basket_h 103 73 -1 1> / a wickerwork basket with a handle at the front
 14343 / W 0.9 M 21 73 L 83 73 C 71 106 33 106 21 73 Z M 83 73 C 95 70 103 77 101 86 C 99 95 88 95 87 86 C 87 81 85 77 83 73 M 21 73 C 9 70 1 77 3 86 C 5 95 16 95 17 86 C 17 81 19 77 21 73 / a wickerwork basket with a handle on both sides
 14344 / M 88 80 L 88 48 L 3 48 C 20 82 71 82 88 48 O 88 88.5 8.5 8.5 / a wickerwork basket with a bead hanging on a string at the back
 14345 / W 0.85 M 3 74 L 84 74 C 78 90 62 97 44 97 C 26 97 10 90 3 74 M 84 74 C 96 72 100 86 92 90 C 86 92 82 86 84 74 M 18 74 L 14 12 C 14 2 28 2 28 12 L 30 36 L 24 42 L 32 58 L 30 74 M 40 74 L 36 12 C 36 2 50 2 50 12 L 52 36 L 46 42 L 54 58 L 52 74 M 62 74 L 58 12 C 58 2 72 2 72 12 L 74 36 L 68 42 L 76 58 L 74 74 / three feathers standing in a basket with a handle at the back
@@ -149,13 +149,13 @@
 14351 / M 3 32 L 19 46 L 35 32 L 35 80 C 35 91 28 97 19 97 C 10 97 3 91 3 80 Z M 19 46 L 19 32 C 19 24 15 21 7 21 / a round-footed notched sheath with a curl rising from the notch
 133AB / M 19 3 C -2 26 -2 74 19 97 C 40 74 40 26 19 3 Z / a bandage, a tall pointed oval
 133A9 / M 3 55 L 67 55 C 67 82 54 97 35 97 C 16 97 3 82 3 55 Z M 23 55 C 28 42 36 44 42 54 L 62 34 / a deep round shape with a knot on top, a dress fastening
-14352 / W 0.9 N 0.7 M 14 73 L 99 73 C 82 105 31 105 14 73 Z O 10 66 6 6 M 7 60 L 3 53 L 13 50 L 12 60 / a basket-shaped bag tied off at the front
+14352 / W 0.90 N 0.9 M 14 73 L 99 73 C 82 105 31 105 14 73 Z O 10 66 6 6 M 7 60 L 3 53 L 13 50 L 12 60 / a basket-shaped bag tied off at the front
 133AA / M 27 70 L 97 70 C 97 87 82 97 62 97 C 42 97 27 87 27 70 C 24 48 18 37 10 37 C 1 38 1 50 9 58 L 27 70 / a basket-shaped bag with a big loop at the front
-14353 / W 0.85 M 19 72 L 99 72 C 83 105 35 105 19 72 Z M 3 72 L 19 72 M 3 87 L 19 72 M 3 79.5 L 11 79.5 / a basket-shaped bag, its tied end split at the front
+14353 / W 0.93 M 19 72 L 99 72 C 83 105 35 105 19 72 Z M 3 72 L 19 72 M 3 87 L 19 72 M 3 79.5 L 11 79.5 / a basket-shaped bag, its tied end split at the front
 14354 / W 0.9 M 14 73 L 92 73 C 76 105 30 105 14 73 Z O 9.5 66.5 6.5 6.5 M 88 73 L 94 62 L 101 69 L 91 76 / a basket-shaped bag with a small loop in front and a stroke behind
 14355 / M 11 73 L 91 73 C 80 105 22 105 11 73 Z M 11 73 C 0 60 0 44 10 44 C 20 45 22 60 21 73 M 91 73 C 102 60 102 44 92 44 C 82 45 80 60 81 73 / the womb of a cow, a basket shape with two horns
 14356 / M 3 38 C 22 58 24 66 26 97 L 63 97 C 65 66 67 58 86 38 / a cup seen in cross-section, open at the top
-14357 / W 0.56 N 0.1 M 14.8 53.2 L 29.2 38.8 M 5.5 82.5 L 46 42 M 18.5 89.5 L 68.5 39.5 M 33.2 94.8 L 82 46 M 51.2 96.8 L 88 60 M 76 92 L 94 74 M 6 74 L 24 92 M 12 60 L 48.8 96.8 M 18 46 L 66.8 94.8 M 31.5 39.5 L 81.5 89.5 M 54 42 L 94.5 82.5 M 70.8 38.8 L 85.2 53.2 M 22 36 C 38 44 62 44 78 36 L 97 81 C 68 102 32 102 3 81 Z M 22 36 C 28 24 14 8 8 13 C 2 18 14 32 22 36 M 78 36 C 72 24 86 8 92 13 C 98 18 86 32 78 36 / a net with a loop at both top corners
+14357 / W 0.56 N 0.3 M 14.8 53.2 L 29.2 38.8 M 5.5 82.5 L 46 42 M 18.5 89.5 L 68.5 39.5 M 33.2 94.8 L 82 46 M 51.2 96.8 L 88 60 M 76 92 L 94 74 M 6 74 L 24 92 M 12 60 L 48.8 96.8 M 18 46 L 66.8 94.8 M 31.5 39.5 L 81.5 89.5 M 54 42 L 94.5 82.5 M 70.8 38.8 L 85.2 53.2 M 22 36 C 38 44 62 44 78 36 L 97 81 C 68 102 32 102 3 81 Z M 22 36 C 28 24 14 8 8 13 C 2 18 14 32 22 36 M 78 36 C 72 24 86 8 92 13 C 98 18 86 32 78 36 / a net with a loop at both top corners
 14358 / W 0.56 N 0.1 M 14.8 53.2 L 29.2 38.8 M 5.5 82.5 L 46 42 M 18.5 89.5 L 68.5 39.5 M 33.2 94.8 L 82 46 M 51.2 96.8 L 88 60 M 76 92 L 94 74 M 6 74 L 24 92 M 12 60 L 48.8 96.8 M 18 46 L 66.8 94.8 M 31.5 39.5 L 81.5 89.5 M 54 42 L 94.5 82.5 M 70.8 38.8 L 85.2 53.2 M 22 36 C 38 44 62 44 78 36 L 97 81 C 68 102 32 102 3 81 Z M 22 36 C 28 24 14 8 8 13 C 2 18 14 32 22 36 M 78 36 C 72 24 86 8 92 13 C 98 18 86 32 78 36M 22 36 C 10 36 6 46 3 64 M 78 36 C 90 36 94 46 97 64 / a net with loops and hanging ties at both top corners
 133AF / W 0.9 M 3 14 L 28 14 M 11 14 C 13 40 21 62 21 78 C 21 86 18 90 16 97 L 28 97 M 53 14 L 28 14 M 45 14 C 43 40 35 62 35 78 C 35 86 38 90 40 97 L 28 97 M 14 36 L 42 36 M 22 14 C 22 2 34 2 34 14 M 18 14 L 9 3 M 38 14 L 47 3 / a sealed ointment jar with ties on the lid
 133B0 / W 0.9 M 3 14 L 28 14 M 11 14 C 13 40 21 62 21 78 C 21 86 18 90 16 97 L 28 97 M 53 14 L 28 14 M 45 14 C 43 40 35 62 35 78 C 35 86 38 90 40 97 L 28 97 M 14 36 L 42 36 M 28 14 L 28 36 M 20 14 C 20 -1 36 -1 36 14 / a sealed ointment jar without ties
@@ -202,7 +202,7 @@
 14370 / W 0.9 <vessels_hes 55 0><vessels_spout 55 0>M 40 3 S 24 9.6 10.6 21 5.4 29.5 10.6 38 5.4 46.5 10.6 55 5.4 63.5 10.6 72 5.4 80.5 10.6 89 8 97 / a tall spouted water pot, water falling from its top to the front
 14371 / W 0.9 <vessels_hes 27 0><vessels_spout 27 0>M 42 3 S 57 9.4 74.6 21 69.4 29.5 74.6 38 69.4 46.5 74.6 55 69.4 63.5 74.6 72 69.4 80.5 74.6 89 72 97 / a tall spouted water pot, water falling from its top behind
 133C1 / W 0.9 <vessels_hes 44 0>M 29 3 S 18.5 8.7 10.6 21 5.4 29.5 10.6 38 5.4 46.5 10.6 55 5.4 63.5 10.6 72 5.4 80.5 10.6 89 8 97 / a tall water pot with water falling from its top
-14372 / W 0.9 <vessels_hes 34 28 .8 .8 -45>D 24 25 .8D 14 31 .8D 7 40 .8D 5 51 .8D 5 62 .8D 5 73 .8D 5 84 .8D 5 95 .8 / a tilted water pot pouring a line of drops
+14372 / <vessels_hes 34 28 .8 .8 -45>D 24 25 .8D 14 31 .8D 7 40 .8D 5 51 .8D 5 62 .8D 5 73 .8D 5 84 .8D 5 95 .8 / a tilted water pot pouring a line of drops
 :vessels_canal = M 0 0 L 64 0 M 0 20 L 64 20 M 8 0 C 14 6 14 14 8 20 M 56 0 C 50 6 50 14 56 20
 14373 / W 0.9 <vessels_hes 85 0>M 70 3 S 55.5 9.3 43.6 21 38.4 29.5 43.6 38 38.4 46.5 43.6 55 38.4 63.5 41 77 <vessels_canal 3 77> / a water pot pouring from its top into a canal
 14374 / W 0.9 <vessels_hes 85 0><vessels_spout 85 0>M 61 15 S 51 20.6 43.6 33 38.4 41.5 43.6 50 38.4 58.5 43.6 67 41 77 <vessels_canal 3 77> / a water pot pouring from its spout into a canal
@@ -234,7 +234,7 @@
 14384 / W 0.85 M 20 37 L 13 9 C 14 1 26 1 27 9 L 20 37 M 20 37 C 5 40 13 22 3 15 M 20 37 C 35 40 27 22 37 15 M 20 37 C 14 54 4 56 5 70 C 6 84 12 90 14 97 L 26 97 C 28 90 34 84 35 70 C 36 56 26 54 20 37 / a tall milk jug in a sling with horn-like lines
 14385 / W 0.85 M 20 37 L 13 9 C 14 1 26 1 27 9 L 20 37 M 20 37 C 5 40 13 22 3 15 M 20 37 C 35 40 27 22 37 15 M 20 37 C 16 52 4 62 4 76 C 4 84 11 88 20 88 C 29 88 36 84 36 76 C 36 62 24 52 20 37 M 17 88 L 13 97 L 27 97 L 23 88 / a wide-bottomed pail on a small foot with loop and two horns
 14386 / O 48 9 9 6.5 M 39 4 L 39 14 M 39 9 S 22.5 15.6 8.6 27 3.4 35.5 8.6 44 3.4 52.5 8.6 61 3.4 69.5 8.6 78 3.4 86.5 6 97  / a vase lying on its side with water running from it
-14387 / W 0.9 M 3 79 L 69 79 C 54 103 18 103 3 79 Z O 88 9 9 6.5 M 79 4 L 79 14 M 79 9 S 63.5 15.5 50.6 27 45.4 35.5 50.6 44 45.4 52.5 50.6 61 45.4 69.5 48 79 / a vase on its side pouring water into a basin
+14387 / W 0.93 M 3 79 L 69 79 C 54 103 18 103 3 79 Z O 88 9 9 6.5 M 79 4 L 79 14 M 79 9 S 63.5 15.5 50.6 27 45.4 35.5 50.6 44 45.4 52.5 50.6 61 45.4 69.5 48 79 / a vase on its side pouring water into a basin
 14388 / M 3 51 S 12 51 18 57 28 57 34 63 45 64 50 70 61 71 66 77 O 77 87 11 9 M 61 83 L 71 71 / a tilted vase with water running out to the front
 14389 / W 0.9 M 7 53 L 37 53 M 13 53 C 18 60 3 62 3 77 C 3 90 12 97 22 97 C 32 97 41 90 41 77 C 41 62 26 60 31 53 M 65 53 L 95 53 M 71 53 C 76 60 61 62 61 77 C 61 90 70 97 80 97 C 90 97 99 90 99 77 C 99 62 84 60 89 53 M 41 73 L 61 73 M 40 84 L 62 84 / two round wide-rimmed vessels joined by two lines
 1438A / W 0.9 M 3 33 L 41 33 M 15 33 L 15 44 C 0 46 2 66 12 97 L 32 97 C 42 66 44 46 29 44 L 29 33 M 65 33 L 103 33 M 77 33 L 77 44 C 62 46 64 66 74 97 L 94 97 C 104 66 106 46 91 44 L 91 33 M 40 52 L 66 52 M 40 63 L 66 63 M 37 74 L 69 74 M 35 85 L 71 85 / two wide-rimmed wine jars joined by four lines
@@ -261,7 +261,7 @@
 14395 / W 0.9 <vessels_nu 44 20 .85 .85> <vessels_legs 44 33.6 .95 1.09> M 3 97 L 3 75 L 79 75 L 79 97 L 67 86 L 15 86 Z / a round vessel on walking legs above the sky sign
 133CD / W 0.9 <vessels_nw_s 17.5 97><vessels_nw_s 52.5 97><vessels_nw_s 87.5 97> / three round vessels in a row
 14396 / W 0.9 <vessels_nw_s 18 87><vessels_nw_s 52 87><vessels_nw_s 86 87>B 3 87 101 97 / three round vessels on a flat tray
-14397 / W 0.8 M 56 3 L 3 50 L 56 97 M 44 3 L 97 50 L 44 97 M 33 43 L 67 43 M 33 43 L 33 34 L 67 34 L 67 43 L 74 54 L 62 73 L 38 73 L 26 54 L 33 43 M 28 51 C 14 42 14 60 28 57 M 72 51 C 86 42 86 60 72 57 / a granite vessel inside a diamond of crossing lines
+14397 / W 0.82 M 56 3 L 3 50 L 56 97 M 44 3 L 97 50 L 44 97 M 33 43 L 67 43 M 33 43 L 33 34 L 67 34 L 67 43 L 74 54 L 62 73 L 38 73 L 26 54 L 33 43 M 28 51 C 14 42 14 60 28 57 M 72 51 C 86 42 86 60 72 57 / a granite vessel inside a diamond of crossing lines
 14398 / W 0.9 M 12 64 L 12 48 C 12 34 15 28 18 21 C 21 28 24 34 24 48 L 24 64 M 5 64 L 31 64 L 26 72 C 40 80 34 97 18 97 C 2 97 -4 80 10 72 Z / a round flask with a tall pointed stopper
 14399 / M 22 31 L 10 31 L 17 41 C -2 48 2 62 12 92 C 15 97 18 97 22 97 M 22 31 L 34 31 L 27 41 C 46 48 42 62 32 92 C 29 97 26 97 22 97  / a long pointed vessel standing upright
 1439A / M 13 70 C 24 54 34 60 64 69 C 72 74 72 86 64 90 C 34 98 24 104 13 88 L 3 92 L 3 66 Z / a long pointed vessel lying on its side
@@ -286,7 +286,7 @@
 143AA / M 39 50 L 15 50 C 26 54 24 66 23 76 C 22 90 10 88 3 97 L 39 97 M 39 50 L 63 50 C 52 54 54 66 55 76 C 56 90 68 88 75 97 L 39 97  / a low stand with a spreading foot
 143AB / W 0.9 M 50 73 L 3 73 C 5 86 26 88 50 88 M 42 88 L 34 97 L 50 97 M 50 73 L 97 73 C 95 86 74 88 50 88 M 58 88 L 66 97 L 50 97 / a broad dish on a small foot
 143AC / W 0.9 M 32 74 L 109 74 L 109 97 L 32 97 Z M 32 74 C 18 74 3 86 3 95 C 5 99 22 96 32 74 M 7 95 L 20 84 / a low rectangular basin with a pointed spout at the front
-143AD / W 0.85 M 37 3 L 17 3 C 14 10 30 10 30 14 C 28 20 12 26 12 44 C 12 62 27 74 27 90 L 23 97 L 37 97 M 12 36 C 0 32 0 52 13 50 M 37 3 L 57 3 C 60 10 44 10 44 14 C 46 20 62 26 62 44 C 62 62 47 74 47 90 L 51 97 L 37 97 M 62 36 C 74 32 74 52 61 50 / a large footed vase with a wide rim and two handles
+143AD / W 0.88 M 37 3 L 17 3 C 14 10 30 10 30 14 C 28 20 12 26 12 44 C 12 62 27 74 27 90 L 23 97 L 37 97 M 12 36 C 0 32 0 52 13 50 M 37 3 L 57 3 C 60 10 44 10 44 14 C 46 20 62 26 62 44 C 62 62 47 74 47 90 L 51 97 L 37 97 M 62 36 C 74 32 74 52 61 50 / a large footed vase with a wide rim and two handles
 143AE / W 0.9 M 21 29 L 6 29 L 6 38 L 21 38 M 16 38 L 16 46 C 0 48 0 64 12 97 L 21 97 M 21 29 L 36 29 L 36 38 L 21 38 M 26 38 L 26 46 C 42 48 42 64 30 97 L 21 97 / a flat-footed jar with a wide rim and short neck
 143AF / M 43 22 L 97 22 C 80 28 80 36 86 44 C 104 62 88 78 80 91 C 76 99 64 99 60 91 C 50 78 36 62 52 44 C 60 36 58 28 43 22 M 44 54 C 46 44 42 34 34 36 S 25 44 25 52 17 58 17 66 9 74 11 82 5 90 3 97 / a pointed vessel with water running from its spout
 143B0 / W 0.9 M 48 37 L 23 37 C 22 48 34 44 38 49 C 40 53 34 54 30 58 C 14 70 18 88 36 97 L 48 97 M 34 55 L 18 56 C 6 56 3 62 3 70 L 3 84 M 48 37 L 73 37 C 74 48 62 44 58 49 C 56 53 62 54 66 58 C 82 70 78 88 60 97 L 48 97 M 62 55 L 78 56 C 90 56 93 62 93 70 L 93 84 / a round wide-rimmed vessel with a line falling on each side
