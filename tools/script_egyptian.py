@@ -10,11 +10,11 @@ from signs import load_once, parts, samples, sign_script, strokes
 SCRIPT = dict(tag="egyp", name="Egyptian Hiero")
 GALLERY = ("Africa", "Ancient Egyptian. Signs stack into groups, stand inside name rings, turn round and show damage when the layout codes ask for it", None)
 METRICS = (1050, -250)
-OPT = dict(high=1.3, width=(0.55, 0.33))
+OPT = dict(high=1.3, width=(0.64, 0.255))
 FORMS = sign_script(globals(), "egyptian", side=0.8, **OPT)
 ABOUT = "Egyptian hieroglyphs are pictures of people, gods, animals, plants, buildings and tools. People and animals look to the left."
 _l, _words = samples(FORMS)
-QA = dict(code="Egyp", codes='13000-13455 13460-143FA', scale=(0, 1000), ocr=None, letters=_l, words=_words, ref=_l[0], trusted=["noto/NewGardiner.ttf", "noto/UniHieroglyphica.ttf"], pointed=_words, room=(-400, 1200))
+QA = dict(code="Egyp", codes='13000-13455 13460-143FA', scale=(0, 1000), ocr=None, letters=_l, words=_words, ref=_l[0], trusted=["noto/NewGardiner.ttf", "noto/UniHieroglyphica.ttf"], pointed=_words, room=(-400, 1200), by_strokes=True)
 
 LETTERS, SIDES = (globals()[k] for k in ("LETTERS", "SIDES"))      # made by sign_script
 EXTRA = dict(ring="M 0 3 L 100 3 M 0 97 L 100 97", wall="M 0 7 L 100 7 M 0 93 L 100 93", tooth="F 3 1.5 13 1.5 13 12.5 3 12.5 F 3 87.5 13 87.5 13 98.5 3 98.5",
