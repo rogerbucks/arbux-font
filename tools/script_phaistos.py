@@ -7,7 +7,7 @@ from signs import samples, sign_script
 SCRIPT = dict(tag="latn", name="Phaistos Disc")
 GALLERY = ("Europe and the Caucasus", "The Phaistos Disc from ancient Crete. Nobody can read it yet", None)
 METRICS = (1000, -300)
-OPT = dict(high=1.2, width=(0.5, 0.35))
+OPT = dict(high=1.2, width=(0.88, 0.36))
 FORMS = sign_script(globals(), "phaistos", side=0.8, under=(0x101FD,), **OPT)
 ABOUT = "The signs of the Phaistos Disc are small pictures: people, animals, plants and tools."
 _l, _words = samples(FORMS, skip=(0x101FD,))
