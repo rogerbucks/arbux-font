@@ -1,0 +1,2 @@
+# Chinese 11: checks not passed yet. check | most misses allowed | reason
+zoom | 3490 | Tiny steps where two strokes meet, seen only when enlarged about 15 times. 24 were looked at; none changes a character. More in docs/overseas/japanese-chinese.md. 𪜍 𪜎 𪜘 𪜙 𪜛 𪜜 𪜞 𪜡 𪜦 𪜹 𪝄 𪝇 and more

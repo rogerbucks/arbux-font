@@ -498,7 +498,7 @@ def shapes_many(cfg, path):
     with get_context("fork").Pool() as pool:
         res = pool.map(_one_job, L, chunksize=40)
     odd = [(c, o[0]) for c, o in res if o[0]]; usual = [sum(bool(o[k]) for _, o in res) for k in range(1, len(faces))]; seen = [sum(o[k] is not None for _, o in res) for k in range(1, len(faces))]
-    print(f"3 shape: characters that look more like another one than like themselves in the trusted fonts\n  " + " ".join(f"{c}>{b}" for c, b in odd[:150]))
+    print(f"3 shape: characters that look more like another one than like themselves in the trusted fonts\n  " + " ".join(f"{c}>{b}" for c, b in odd))
     print(f"  Arbux {len(odd)} of {len(L)}, each trusted font against the rest " + ", ".join(f"{u} of {s}" for u, s in zip(usual, seen)))
     return len(odd) / len(L) > np.median([u / s for u, s in zip(usual, seen) if s])
 

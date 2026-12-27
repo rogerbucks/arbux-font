@@ -4,6 +4,7 @@
     python3 tools/han_fit.py 1                                        # set 1 of han_kit.sets(), 3 to 6 minutes
     python3 tools/han_fit.py 1 冠蔵                                   # only the characters that hold one of these parts, after a change
     python3 tools/han_fit.py worst 100                                # the drawn parts and compositions that fit least well: draw those whole next
+    python3 tools/han_fit.py 6 𠁁𠆺 hard                              # only these characters, with a long search: for those that settled in the wrong place
 
 The parts are our own drawings. The published fonts are only measured: for each part of a character we look for the box (left, top, right, bottom) in
 which our drawing lies closest to the middle of the strokes in three fonts, and take the average of the three boxes. No outline is taken from them.
@@ -44,7 +45,8 @@ LEFT = {"⿰示": "⿰礻", "⿰食": "⿰飠"}                      # the list 
 # Parts that split around another one, named by the parts they really stand in
 SPLIT = [("(?<=.)⿼コ一", "彐"), ("⿸攸(.)", "⿲亻丨⿱夂\\1"), ("⿸𭤨(.)", "⿰方⿱𠂉\\1"), ("⿸䧹(.)", "⿸广⿱⿰亻隹\\1"), ("⿸雁(.)", "⿸厂⿱⿰亻隹\\1"), ("⿸厌(.)", "⿸厂⿱犬\\1"), ("⿴衣(.)", "⿳亠\\1𧘇"),
          ("⿴辡(.)", "⿲辛\\1辛"), ("⿴行(.)", "⿲彳\\1亍"), ("⿹頃(.)", "⿰⿱匕\\1頁"), ("⿹顷(.)", "⿰⿱匕\\1页"),
-         ("⿱鹿(.)$", "⿸鹿\\1"), ("⿰光(.)", "⿺光\\1"), ("⿰瓜(.)", "⿺瓜\\1"), ("⿰鼠(.)", "⿺鼠\\1"), ("⿰麦(.)", "⿺麦\\1"), ("⿰麥(.)", "⿺麥\\1"), ("⿺⿱甶儿(.)", "⿺鬼\\1")]
+         ("⿱鹿(.)$", "⿸鹿\\1"), ("⿰光(.)", "⿺光\\1"), ("⿰瓜(.)", "⿺瓜\\1"), ("⿰鼠(.)", "⿺鼠\\1"), ("⿰麦(.)", "⿺麦\\1"), ("⿰麥(.)", "⿺麥\\1"), ("⿺⿱甶儿(.)", "⿺鬼\\1"),
+         ("⿻几二", "𲋄"), ("⿻⿱了一⺊", "𤴔"), ("⿺𠃊㠯", "\ue0f1"), ("⿺𠃊⿱丿㠯", "\ue0f1"), ("(?<=.)⿻甲一", "\ue0f2")]
 
 
 @lru_cache(None)
@@ -190,10 +192,13 @@ def guess(op, kids):
 @lru_cache(None)
 def least(name):
     """How small a part may get, width and height: its parallel strokes need room."""
-    P, T = drawn(name); out = []
+    P, T = drawn(name); out = []; wide = np.ptp(P, axis=0)
     for ax in (0, 1):
-        v = np.sort(P[np.abs(T[:, 1 - ax]) > .92 * np.hypot(T[:, 0], T[:, 1]), ax]); out.append(max(4, 7 * (np.diff(v) > 6).sum()))
+        v = np.sort(P[np.abs(T[:, 1 - ax]) > .92 * np.hypot(T[:, 0], T[:, 1]), ax]); out.append(max(4 if name in "丿冖" or min(wide) < 14 else 9, 7 * (np.diff(v) > 6).sum()))      # flatter than a stroke and a half it would look like one line
     return out
+
+
+DOT = (17, 21)                                              # a dot is never larger
 
 
 def fit(kids, B, Q, rounds=14, reach=26, rough=False):
@@ -201,7 +206,7 @@ def fit(kids, B, Q, rounds=14, reach=26, rough=False):
     B = np.array(B, float); Q, E, tq, te, *few = Q; Q, tq = few if rough else (Q, tq); K = len(kids); own = np.repeat(np.arange(K), [len(k[0]) for k in kids]); U = np.concatenate([k[0] for k in kids]); T = np.concatenate([k[1] for k in kids])
     if rough:
         some = (np.arange(len(U)) % 2 == 0) | (T[:, 2] != 0); own, U, T = own[some], U[some], T[some]
-    room = np.array([least(k[3][0][0]) if len(k[3]) == 1 else (4, 4) for k in kids])
+    room = np.array([least(k[3][0][0]) if len(k[3]) == 1 else (4, 4) for k in kids]); dots = [i for i, k in enumerate(kids) if len(k[3]) == 1 and k[3][0][0] == "丶"]
     flat = np.array([k[2] <= 1 for k in kids]); j = np.flatnonzero(T[:, 2]); m = min(3, len(E)) if te is not None and len(j) else 0; Uj, oj = U[j], own[j]
     for n in range(rounds):
         size = B[:, 2:] - B[:, :2]; X = B[own, :2] + U * size[own]; D = T[:, :2] * np.where(size.min(1, keepdims=True) > .5, np.maximum(size, 1e-6) ** .6, 1)[own]; D /= np.maximum(np.sqrt((D * D).sum(1, keepdims=True)), 1e-6)
@@ -217,6 +222,9 @@ def fit(kids, B, Q, rounds=14, reach=26, rough=False):
             a, c = total - 2 * sx + sxx + hold, sxx + hold; b = sx - sxx; p, q = sy - sxy + hold * B[:, ax], sxy + hold * B[:, ax + 2]; det = a * c - b * b      # least squares for the two sides of each box
             lo, hi = (c * p - b * q) / det, (a * q - b * p) / det; one = flat[:, ax]; go = some & ~one & (hi - lo > room[:, ax])
             B[go, ax], B[go, ax + 2] = lo[go], hi[go]; go = some & one; B[go, ax] = B[go, ax + 2] = (sy / np.maximum(total, 1e-9))[go]      # a straight stroke: only its place
+            for i in dots:                                  # a dot stays a dot: next to a long line it would else be pulled out into a line of its own
+                if B[i, ax + 2] - B[i, ax] > DOT[ax]:
+                    c = (B[i, ax] + B[i, ax + 2]) / 2; B[i, ax], B[i, ax + 2] = c - DOT[ax] / 2, c + DOT[ax] / 2
     if K > 1:                                               # two parts must not lie on the same published stroke
         q = Q[i1[d1 < 6]]; o = own[d1 < 6]; key = (q[:, 0] // 4 * 30 + q[:, 1] // 4) * 9 + np.round(np.arctan2(q[:, 3], q[:, 2]) * 4 / np.pi) + 4
         hit = np.unique(np.column_stack((key, o)), axis=0); u, n = np.unique(hit[:, 0], return_counts=True); twice = 6 * max(0, (n > 1).mean() - .06) if len(u) else 0
@@ -342,7 +350,7 @@ def settle(kids, B, c, **how):
 def place(c):
     """(character, [(part, place)], distance from the closest published font), or None where a part is not drawn yet."""
     if c in PARTS or c in SAME and (SAME[c] in PARTS or layout(c) is None):
-        x = c if c in PARTS else SAME[c]
+        x = c + "s" if c + "s" in PARTS else c if c in PARTS else SAME[c]          # s: standing alone it has a form that differs from the one inside others
         if x not in PARTS and layout(x) is None:
             return c, None, None
         P, T = drawn(x) if x in PARTS else layout(x)[:2]; lo, sz = norm(P); kid = shape(x); B, e = settle([kid], [[*lo, *(lo + np.where(sz > 1, sz, 0))]], c); return c, build([kid], B)[2], e
@@ -353,10 +361,47 @@ def place(c):
     return c, r and r[2], r[5] if r else None
 
 
-def everything(chars):
+def search(c, trials=700):
+    """For a character that settled in the wrong place: throws one or two parts somewhere else, again and again, and keeps what lies closer."""
+    c, L, e = place(c)
+    if not L or len(L) < 2:
+        return c, L, e
+    rng = np.random.default_rng(ord(c[0])); names = [n for n, _ in L]; ks = [shape(n) for n in names]; ends = [norm(drawn(n)[0]) for n in names]
+    now = np.array([[m[0] + lo[0] * m[2], m[1] + lo[1] * m[3], m[0] + (lo + sz)[0] * m[2], m[1] + (lo + sz)[1] * m[3]] for (n, m), (lo, sz) in zip(L, ends)]); found = []
+    for Q in (target(c, k) for k in range(3)):
+        if Q is None:
+            continue
+        B, f = fit(ks, now, Q, 6, 12, True); best = B, f
+        for t in range(trials):
+            C = np.array(B if t % 3 else best[0])
+            for k in rng.choice(len(ks), size=min(len(ks), int(rng.integers(1, 3))), replace=False):
+                w, h = rng.uniform(16, 90, 2); x, y = rng.uniform(5, 95 - w), rng.uniform(5, 95 - h); flat = ks[k][2] <= 1; C[k] = [x, y, x + w * (not flat[0]), y + h * (not flat[1])]
+            C, g = fit(ks, C, Q, 9, 22, True)
+            if g < f + .05 * rng.random():
+                B, f = C, g
+            if g < best[1]:
+                best = C, g
+        found.append(fit(ks, best[0], Q, 10, 10))
+    B, f = min(found, key=lambda r: r[1])
+    return (c, build(ks, B)[2], f) if f < e else (c, L, e)
+
+
+def several(one, chars):
+    return [one(c) for c in chars]
+
+
+def everything(chars, one=place):
+    """All characters, on every processor. If the computer runs out of memory and stops a helper, its share is lost without a word: then it is done again here."""
+    import time
     from multiprocessing import get_context
+    C = sorted(chars); k = 20 if one is place else 2; P = [C[i:i + k] for i in range(0, len(C), k)]
     with get_context("fork").Pool(maxtasksperchild=25) as pool:
-        return pool.map(place, sorted(chars), chunksize=20)
+        jobs = [pool.apply_async(several, (one, p)) for p in P]; done, since = -1, time.time()
+        while (n := sum(j.ready() for j in jobs)) < len(jobs) and time.time() - since < 300:
+            if n != done:
+                done, since = n, time.time()
+            time.sleep(.5)
+        return [r for j, p in zip(jobs, P) for r in (j.get() if j.ready() else several(one, p))]
 
 
 # ---------------------------------------------------------------- writing
@@ -379,8 +424,8 @@ def mouth(c, L):
     return L
 
 
-def main(n, only=""):
-    R = [(c, mouth(c, L), d) for c, L, d in everything(c for c in han_kit.sets()[n] if not only or holds(c, only))]; bad = [c for c, L, _ in R if L is None]
+def main(n, only="", hard=""):
+    R = [(c, mouth(c, L), d) for c, L, d in everything((c for c in han_kit.sets()[n] if not only or (c in only if hard else holds(c, only))), search if hard else place)]; bad = [c for c, L, _ in R if L is None]
     old = f"{han_kit.HERE}/layout_{n}.txt"; new = {c for c, L, _ in R if L}
     keep = [line for line in open(old, encoding="utf8") if line[0] != "#" and line[0] not in new] if only else []
     with open(old, "w", encoding="utf8") as f:
@@ -406,4 +451,4 @@ def worst(k):
 
 
 if __name__ == "__main__":
-    worst(int(sys.argv[2])) if sys.argv[1] == "worst" else main(*sys.argv[1:3])
+    worst(int(sys.argv[2])) if sys.argv[1] == "worst" else main(*sys.argv[1:4])

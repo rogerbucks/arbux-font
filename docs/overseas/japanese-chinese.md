@@ -10,6 +10,15 @@ All **for review**: they wait for native readers. How the checks work: `../overs
 | Chinese 3, 2026-12-26 | 5,361 | none: no word list uses these characters | Rare characters, looked at less than Chinese 1 and 2 |
 | Chinese 4, 2026-12-26 | 5,362 | none: no word list uses these characters | 16 characters are in no published font we can reach, so their parts stand where we think best |
 | Chinese 5, 2026-12-26 | 6,592 | none: no word list uses these characters | Strokes **not passed**: 26 of 6,592 have one out of place, 5 allowed. Extension A: 10 characters are in no published font we can reach |
+| Chinese 6, 2026-12-27 | 8,544 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters close up, about 40 of them in all nine sets into a dark block |
+| Chinese 7, 2026-12-27 | 8,544 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters close up, about 40 of them in all nine sets into a dark block |
+| Chinese 8, 2026-12-27 | 8,544 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters close up, about 40 of them in all nine sets into a dark block |
+| Chinese 9, 2026-12-27 | 8,544 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters close up, about 40 of them in all nine sets into a dark block |
+| Chinese 10, 2026-12-27 | 8,544 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters close up, about 40 of them in all nine sets into a dark block |
+| Chinese 11, 2026-12-27 | 10,157 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters close up, about 40 of them in all nine sets into a dark block |
+| Chinese 12, 2026-12-27 | 8,637 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters close up, about 40 of them in all nine sets into a dark block |
+| Chinese 13, 2026-12-27 | 9,131 | none: no word list uses these characters | Check 3, shapes, **not passed**: 56 characters look more like another one. All were looked at and none is wrong. Up to about 1 in 100 may have a fault. The most crowded characters close up, about 40 of them in all nine sets into a dark block |
+| Chinese 14, 2026-12-27 | 4,298 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters close up, about 40 of them in all nine sets into a dark block |
 | Old Kana, 2026-12-26 | 285 | matching: 11, 0, 0, passed (one trusted font) | All checks pass. The brush's thick and thin is left out, so tight loops close in bold |
 | Chinese signs, 2026-12-26 | 1,238 | matching: 378, 335, 291 (322, 314, 324) | Everything inside a ring is matched by its ring first, so the published fonts are mixed up as often. Half-size signs crowd in bold. The figures and letters in units are narrow |
 
@@ -112,5 +121,39 @@ old texts and dialect words.
 
 The 330 characters of each rare set that stood furthest from the trusted fonts were looked at, and about 45 of them drawn again.
 
-**Still to come.** Roger asked for the rest on 2026-12-26: extensions B to J and the compatibility supplement, 74,943 characters, in nine more fonts. Hardly any published
-font has them, so `tools/han_charts.py` measures them in Unicode's own charts.
+## The rarest Chinese: 74,943 characters
+Roger asked for them on 2026-12-26. They stand in old books, names of people and places, and dialects. Hardly any published font has them, and no word list uses them.
+
+| Font | What is in it | Characters | Drawn |
+|---|---|---|---|
+| Chinese 6 | Extension B, part 1 of 5 | 8,544 | yes |
+| Chinese 7 to 10 | Extension B, parts 2 to 5 | 34,176 | yes |
+| Chinese 11 | Extensions C, D and E | 10,157 | yes |
+| Chinese 12 | Extensions F and I, and the compatibility supplement | 8,637 | yes |
+| Chinese 13 | Extensions G and H | 9,131 | yes |
+| Chinese 14 | Extension J | 4,298 | yes |
+
+**How they are made.** As the other sets, but `tools/han_charts.py` measures where the parts stand in Unicode's own charts instead of in published fonts. The charts are
+measured and looked at only; nothing is copied. Where a chart shows several national forms, ours follows the first.
+
+**The close look.** Two checks compare every character with the chart. The first measures how far our strokes stand from the chart's; the second
+finds strokes that are missing or too many. Everything the two named was looked at beside the chart, several thousand characters, and after each
+round of repairs whatever they named anew. About 2,000 characters are now drawn whole, by hand: those that the list describes only roughly, and those where the
+parts could not be placed well. Such a drawing stands in `tools/han/parts10.txt` under the character itself, or with an s behind it (甲s) where the character is also a
+part of others and the two need different forms. Taken at random after
+that: 1 of 160 was wrong in Chinese 9, 2 of 160 in Chinese 10, none of 280 in the other seven. So up to about 1 in 100 may still have a fault, and only a reader
+of old Chinese can find those. The 600 where one part wraps under another (⿺) were looked at as well: 30 were wrong and are now drawn by hand. The compatibility characters (2F800 to 2FA1F) exist only because they differ a little from an everyday character, and 118 of 542 still had the everyday shape; they have their own now. About 1 chart picture in 200 hangs over the edge of its square. Ours stands in the middle, and the check (`seated` in `tools/qa_strokes.py`) moves the picture there before it compares.
+
+**Two limits in `tools/han_fit.py`.** A dot (丶) may not be pulled out into a line, and a part may not be pressed flat. `python3 tools/han_dots.py <set>` then gives the
+dots on roofs (宀, 亠, 穴) the height they have in the charts. Run it after every `han_fit.py`, because newly placed characters lose their dots.
+
+| Check | Chinese 6 | Chinese 7 | Chinese 8 | Chinese 9 | Chinese 10 | Chinese 11 | Chinese 12 | Chinese 13 | Chinese 14 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 Complete | 8,544 of 8,544 | 8,544 of 8,544 | 8,544 of 8,544 | 8,544 of 8,544 | 8,544 of 8,544 | 10,157 of 10,157 | 8,637 of 8,637 | 9,131 of 9,131 | 4,298 of 4,298 |
+| 3 Shape: look more like another character | Pass: 309 | Pass: 336 | Pass: 336 | Pass: 320 | Pass: 455 | Pass: 200 | Pass: 306 | **Not passed**: 56 | Pass: 26 |
+| 4 Real text | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass |
+| Strokes: differ from the chart | Pass: 19 | Pass: 30 | Pass: 15 | Pass: 35 | Pass: 72 | Pass: 48 | Pass: 77 | Pass: 85 | Pass: 24 |
+| Zoomed in: tiny steps | **Not passed:** 2,593 | **Not passed:** 2,755 | **Not passed:** 3,393 | **Not passed:** 2,687 | **Not passed:** 4,027 | **Not passed:** 3,490 | **Not passed:** 2,839 | **Not passed:** 3,128 | **Not passed:** 1,597 |
+| Darkness, English = 1 | 1.45 | 1.46 | 1.48 | 1.49 | 1.52 | 1.46 | 1.46 | 1.45 | 1.48 |
+
+"Zoomed in" counts tiny steps where two strokes meet, which show only when enlarged about 15 times.

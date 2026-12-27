@@ -85,6 +85,8 @@ def main(script):
         if got is None and any(u in f for f in fonts.values()):   # the trusted fonts show nothing: a sign that only joins two letters
             got = ("none", "normal", "yes", "1", 0)
         if got is None and getattr(mod, "UNSEEN_OK", False):
+            if cfg.get("charts"):                              # rare Chinese: the words count, and the strokes are compared with Unicode's charts
+                rows.append(f"U+{u:04X} | {c} | letter | any | any | any | any | {words}"); continue
             alone.append(f"U+{u:04X}"); continue
         if got is None:
             import glob                                        # no published font has it: measured on our own drawing, and the words say so
@@ -100,6 +102,7 @@ def main(script):
         f = [fix.get(k, v) for k, v in zip(("loops", "height", "below", "parts"), f)]
         one += [f"U+{u:04X}"] * (n == 1 and len(fonts) > 1); rows.append(" | ".join([f"U+{u:04X}", "\u25cc" + c if side else c, fix.get("where") or dict(top="above", bot="below", low="below", mid="inside", left="left", right="right").get(side, "letter"), *f, words]))
     note = "" if not one else f"Measured on one font only{", or on pictures of the code chart" if hasattr(mod, "FACTS") else ""}, because hardly any font has them: {' '.join(one) if len(one) < 60 else f'{len(one)} characters, {one[0]} to {one[-1]}'}\n"
+    note += "" if not cfg.get("charts") else "Hardly any font has these characters. Where a row says any four times, nothing was measured: every stroke is compared with Unicode's own charts instead (tools/qa_strokes.py).\n"
     note += "" if not alone else f"In no published font we have, so not measured and not listed: {' '.join(alone)}\n"
     note += "" if not getattr(mod, "CORRECTIONS", {}) else f"Corrected by hand, because measuring gives a wrong answer there (reasons: CORRECTIONS in tools/script_{script}.py): {' '.join(f'U+{u:04X}' for u in sorted(mod.CORRECTIONS))}\n"
     out = f"{bs.bv.ROOT}/docs/scripts/{script}.txt"; n = len(fonts)

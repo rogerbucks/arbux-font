@@ -45,14 +45,31 @@ def page(job):
     return out
 
 
+def pictures(path, rows):
+    """Some of the pictures in a chart file, read one after the other: all of extension B together take 5 GB."""
+    import zipfile
+    from numpy.lib import format
+    out, want = [], set(map(int, rows))
+    with zipfile.ZipFile(path) as z, z.open("form.npy") as f:
+        major = format.read_magic(f); shape = (format.read_array_header_1_0 if major == (1, 0) else format.read_array_header_2_0)(f)[0]; size = shape[1] * shape[2]
+        for i in range(max(want, default=-1) + 1):
+            b = f.read(size)
+            if i in want:
+                out.append(np.frombuffer(b, "u1").reshape(shape[1:]))
+    return out
+
+
 def forms(chars):
     """{character: [picture of each of its forms, 0 to 255, moved to the middle of the square]}, for the look-alike check in tools/qa_script.py."""
     out = {}
     for b, end in BLOCKS.items():
         if any(int(b, 16) <= ord(c) <= end for c in chars) and os.path.exists(f"{OUT}/{b}.npz"):
-            z = np.load(f"{OUT}/{b}.npz"); code, form, mid = z["code"], z["form"], z["mid"]
-            for i in np.flatnonzero(np.isin(code, [ord(c) for c in chars])):
-                dx, dy = np.round(mid[i] - (WIDE / 2, HIGH / 2)).astype(int); out.setdefault(chr(code[i]), []).append(np.roll(form[i], (-dy, -dx), (0, 1)))
+            z = np.load(f"{OUT}/{b}.npz"); code, mid = z["code"], z["mid"]; mine = np.flatnonzero(np.isin(code, [ord(c) for c in chars]))
+            for i, form in zip(mine, pictures(f"{OUT}/{b}.npz", mine)):
+                dx, dy = np.round(mid[i] - (WIDE / 2, HIGH / 2)).astype(int); y = np.flatnonzero((form > 110).any(1)); top, foot = (y[[0, -1]] - mid[i][1]) / (EM * .0104) + 50 if len(y) else (0, 90)
+                if top < 0 and foot < 87 or foot > 97:             # it hangs over the edge of its square: the same rule as seated() in tools/qa_strokes.py
+                    dy = round(float(y[0] + y[-1] - HIGH) / 2)
+                out.setdefault(chr(code[i]), []).append(np.roll(form, (-dy, -dx), (0, 1)))
     return out
 
 

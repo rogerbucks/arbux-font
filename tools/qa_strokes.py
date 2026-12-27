@@ -58,6 +58,15 @@ def check(cfg, path):
     return ours, bool(len(ours) / max(1, n[0]) > float(np.median([b / k for b, k in zip(usual, n[1:]) if k] or [0])))
 
 
+def seated(q):
+    """A chart picture that hangs over the upper or lower edge of its square stands in the wrong place, about one in 200. Ours stands in the middle, so the picture is moved there first."""
+    top, foot = q[:, 1].min(), q[:, 1].max()
+    if not (top < 0 and foot < 87 or foot > 97):
+        return q
+    a, b = (7, 91) if foot - top > 72 else (50 - (foot - top) / 2, 50 + (foot - top) / 2)
+    return np.c_[q[:, 0], a + (q[:, 1] - top) * (b - a) / (foot - top)]
+
+
 def _chart_job(c):
     ours = middle(_faces[0], c); forms = _forms.get(c, []); step = 100 / 182 / .4                                # the charts keep two points in five, 182 to a square
     far = lambda a, b, k: (cKDTree(b).query(a)[0] > FAR).sum() * k
@@ -75,7 +84,7 @@ def against_charts(cfg, path, names=150):
         if mine:
             q, at = z["q"], z["at"]
             for i in mine:
-                _forms.setdefault(chr(code[i]), []).append(q[at[i]:at[i + 1], :2].astype(float))
+                _forms.setdefault(chr(code[i]), []).append(seated(q[at[i]:at[i + 1], :2].astype(float)))
     with get_context("fork").Pool() as pool:
         R = pool.map(_chart_job, cfg["letters"], chunksize=40)
     ours = sorted(((c, v) for c, v, _ in R if v is not None and v >= LONG), key=lambda x: -x[1]); two = [v for _, _, v in R if v is not None]; seen = sum(v is not None for _, v, _ in R); far = sum(v >= LONG for v in two)
