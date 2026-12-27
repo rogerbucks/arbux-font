@@ -524,7 +524,7 @@ U+18FFF | 𘿿 | 113 | 95 | a slant, a long left sweep starting above a long bar
 U+19000 | 𙀀 | not measured | not measured | a slant over a long bar, the private shape, a sweep crossing a curved hook, a dot at the right
 U+19001 | 𙀁 | 100 | 101 | a short slant, three bars closed at the right, a stem turning into a left sweep, a right leg from the third bar, a dot at the right
 U+19002 | 𙀂 | 74 | 96 | a short slant, an open box on a long bar, a hooked stem through it, a dot on each side below
-U+19003 | 𙀃 | 126 | 104 | a slant, a narrow frame with a left sweep and a hooked right side, a long bar, a dot at the left and two at the right
+U+19003 | 𙀃 | 126 | 104 | a slant, a narrow frame with a left sweep and a hooked right side, a long bar, a dot at the left and two joined dots at the right
 U+19004 | 𙀄 | 68 | 122 | a short slant, a bar with a left drop and a right fold, a frame with a hook below, a short bar inside
 U+19005 | 𙀅 | 69 | 126 | a slant over a closed box, a stem from it crosses a long bar, a dot at the right
 U+19006 | 𙀆 | 109 | 96 | a slant over a closed box, a stem from it crosses a bar, two legs
@@ -563,7 +563,7 @@ U+19026 | 𙀦 | 144 | 78 | a left sweep, then the Chinese king character with a
 U+19027 | 𙀧 | 130 | 83 | a left sweep, then a stem through two bars into two legs, with a short sweep across the right leg
 U+19028 | 𙀨 | not measured | not measured | a left sweep, then a slant on a long stem, a bar, a sweep crossing the stem, a dot at the right
 U+19029 | 𙀩 | 82 | 112 | a left sweep, then two bars on a hooked stem with a side stroke on each side
-U+1902A | 𙀪 | 71 | 122 | a left sweep, then a stem through two bars with two dots
+U+1902A | 𙀪 | 71 | 122 | a left sweep, then a stem through two bars with two joined dots
 U+1902B | 𙀫 | 111 | 99 | a left sweep, then a short stem and a bar over an open frame with a hook, and a dot on the right
 U+1902C | 𙀬 | not measured | not measured | a left sweep, then a hooked stem through a bar folding down to a longer bar, a side stroke on each side
 U+1902D | 𙀭 | not measured | not measured | a left sweep, then a cover over the Chinese big character
@@ -774,7 +774,7 @@ U+190F9 | 𙃹 | 77 | 117 | a slanted cap, two dots and a bar on a long stem thr
 U+190FA | 𙃺 | 64 | 116 | a moon shape with a dot at its right
 U+190FB | 𙃻 | 78 | 100 | a hooked frame with a short stroke on its left corner, crossed by a long left sweep with two short bars
 U+190FC | 𙃼 | not measured | not measured | a turned stroke at the upper left and a hooked bar, both on a long left sweep with two short bars
-U+190FD | 𙃽 | 75 | 105 | a slanted cap over a hooked frame crossed by a long left sweep with two short bars
+U+190FD | 𙃽 | 75 | 105 | a slanted cap joined to a long left sweep that crosses a hooked frame with two short bars
 U+190FE | 𙃾 | 140 | 85 | a tall open box with two short bars, its left side sweeping down across a long right leg
 U+190FF | 𙃿 | 132 | 104 | a narrow moon shape beside a bar with a stem, two legs and a dot
 U+19100 | 𙄀 | 130 | 84 | two bars crossed by a stem that turns right and hooks up
