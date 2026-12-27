@@ -1093,8 +1093,8 @@ U+13438 | 𓐸 | 100 | 100 | end a group: a dashed box with a closing bracket
 U+13439 | 𓐹 | 100 | 100 | insert in the middle: a dashed box with a small square in a square
 U+1343A | 𓐺 | 100 | 100 | insert at the top: a dashed box with a small square above an open one
 U+1343B | 𓐻 | 100 | 100 | insert at the foot: a dashed box with a small square under an open one
-U+1343C | 𓐼 | 59 | 100 | begin a name ring: a dashed box with the round end and an arrow into it
-U+1343D | 𓐽 | 59 | 100 | end a name ring: a dashed box with the round end and an arrow into it
+U+1343C | 𓐼 | 59 | 100 | begin a name ring: a dashed box with a square bracket and an arrow into it
+U+1343D | 𓐽 | 59 | 100 | end a name ring: a dashed box with a square bracket and an arrow into it
 U+1343E | 𓐾 | 59 | 100 | begin a walled ring: a dashed box with a wall in it and an arrow pointing in
 U+1343F | 𓐿 | 59 | 100 | end a walled ring: a dashed box with a wall in it and an arrow pointing in
 U+13440 | 𓑀 | 100 | 100 | mirror the sign: a dashed box with an arrow to both sides

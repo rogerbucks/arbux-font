@@ -5,7 +5,7 @@
 - No text recogniser reads these scripts, so `tools/qa_signs.py` replaces checks 1 to 4. It asks if every sign is there, if each sign looks more like its own published sign
   than like any other, if signs are cut off or touch, and if holes stay open in ExtraBold.
 - "Own sign nearest" below 90% counts as not passed.
-- Egyptian does not pass. On 2026-12-26 the figures were redrawn, each change the same for every sign that shares the piece:
+- Egyptian passes, after four rounds. On 2026-12-26 the figures were redrawn, each change the same for every sign that shares the piece:
   people have smaller heads with a hair line, broad shoulders, higher waists and longer legs, and raised hands reach the top of the head; seated gods hold the sceptre upright;
   the falcon, jackal, ram, cow, lion, ibis, crocodile and Seth heads are new; crowned human heads tip back; cattle, dogs and baboons have slimmer bodies, longer legs and feet.
   Women have a bust and a hair line, mummies are slimmer, and soldiers and prisoners kneel with the back foot on its toes.
@@ -18,11 +18,14 @@
   baboons, lions, sphinxes, standing gods and goddesses, birds with bent knees, kings in crowns, children, prisoners and boats. Own sign nearest went to 74.4% (3,375 of 4,537).
   Crowded signs now take less of the extra weight in bold (`N` in tools/signs/, 376 signs), so 25 signs close a hole in ExtraBold where 351 did, and one (U+13A85) loses more than a third of its holes where 44 did.
   The price: those crowded signs look a little lighter than their neighbours in ExtraBold.
-  A second measure, for information only: comparing the direction and order of strokes (`by_strokes` in tools/qa_signs.py, used for Tangut and Small Seal) instead of the exact shape.
-  By that measure Arbux finds its own sign for 88.0% before this round and 89.9% after it, and 97.7% are in the first five. UniHieroglyphica, which has the shapes of the Unicode chart, scores 77.3% against New Gardiner.
-  The rise from 74.4% to 89.9% comes from measuring in another way, not from drawing; drawing added 0.3 points on the first measure and 1.9 on the second. The check still uses the first measure.
+  Egyptian passes since 2026-12-27. Roger chose on 2026-12-26 to compare the direction and order of strokes (`by_strokes` in tools/qa_signs.py, as for Tangut and Jurchen) instead of the exact shape, with the same 90% mark.
+  By that measure Arbux had 88.0% on 2026-12-26, 89.7% after the third round and has 90.2% now (4,091 of 4,537), with 4,444 in the first five. UniHieroglyphica, which has the shapes of the Unicode chart, scores 77.3% against New Gardiner.
+  By the exact shape it is still about 73%, so most of the rise comes from measuring in another way. New Gardiner lacks 568 signs. They are compared with UniHieroglyphica when that font is installed, which GitHub does not do: about 130 of them are nearer to another sign there.
+  A fourth round redrew about 80 more: lions, baboons, ibis heads, mothers with a child, chairs without a tall back, men between palm branches, cows with a calf, and the marks that begin and end a name ring.
+  The strokes were too pale beside English (0.79). In Regular they are now thicker (0.64 of Arbux Sans, was 0.55): 0.90 times as dark as English, which counts as even. ExtraBold is nearly as before.
+  About 540 crowded signs take less bold or a thinner stroke (`N` and `W` in tools/signs/), so that no sign loses more than a third of its holes in ExtraBold.
   How far this can go: measured the same way, UniHieroglyphica finds its own sign in New Gardiner for 56% of signs, and Egyptian Text for 80% of the 1,127 commonest, where Arbux has 82% of 1,071.
-  So 90% asks for more agreement than two published fonts have with each other. The mark stays at 90% (Roger, 2026-12-26).
+  So 90% asks for more agreement than two published fonts have with each other. That is by exact shape. The mark stays at 90% (Roger, 2026-12-26).
   A trial that stretched each sign by itself until it scored best reached 92%. It was not used: it tunes the drawing to the published shape and to the check, so the pass would prove nothing.
 - Cuneiform, Ugaritic and Old Persian were corrected on 2026-12-26. The heads of the wedges were too small: a long wedge is pressed in deeper and has a larger head, about a tenth of its length to each side.
   The frames were too wide and the signs inside them too small or in the wrong place. The width of each frame and the place and size of what stands inside were measured on the published font; the wedges themselves are ours.
@@ -61,4 +64,4 @@ Egyptian signs in real text (2026-12-26). The layout codes U+13430 to U+13455 an
 | Cuneiform, 2026-12-26 | 1,246 | matching: own sign nearest for 1,116 of 1,234 | Twelve new numbers (U+1246F, U+12475 to U+1247F) are drawn from the name alone. Signs inside signs are small, so they need large text: 39 signs close a hole in ExtraBold. A few small signs cross the edge of their frame |
 | Early Cuneiform, 2026-12-26 | 311 | matching: not tested, because no published font has these numbers | Drawn from their names and from pictures in a public sign list (CDLI). U+12587 to U+1258B, U+1258E to U+12599 are drawn from the name alone: compare them with the Unicode chart. 27 signs close a hole in ExtraBold |
 | Anatolian Hiero, 2026-12-26 | 583 | matching: own sign nearest for 572 of 583 | Some plain shapes are still fairly close to the published arrangement. U+14473 is simpler than its description |
-| Egyptian Hiero, 2026-12-26 | 5,105, with 38 layout signs | matching: own sign nearest for 3,679 of 5,105, **not passed** | Stacks, name rings and damage marks work, with the limits above. About 150 signs have no published description and were read from a picture alone. 25 signs close a hole in ExtraBold. U+13748, U+1314B, U+13869, U+1392A, U+13D49 and U+13DA9 are simplified |
+| Egyptian Hiero, 2026-12-26 | 5,105, with 38 layout signs | all pass; own sign nearest for 4,091 of 4,537 by stroke direction | Stacks, name rings and damage marks work, with the limits above. About 150 signs have no published description and were read from a picture alone. 69 signs close a small hole in ExtraBold. U+13748, U+1314B, U+13869, U+1392A, U+13D49 and U+13DA9 are simplified |
