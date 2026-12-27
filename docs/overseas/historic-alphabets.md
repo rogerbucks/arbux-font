@@ -48,3 +48,6 @@ Check 2 compares with one published font for each script unless the row says oth
 ```
 tools/get_trusted.sh noto-sans-ogham ogham noto-sans-runic runic noto-sans-coptic coptic noto-sans-glagolitic glagolitic noto-sans-gothic gothic noto-sans-old-italic old-italic noto-sans-old-permic old-permic noto-sans-carian carian noto-sans-lycian lycian noto-sans-lydian lydian noto-sans-caucasian-albanian caucasian-albanian noto-sans-phoenician phoenician noto-sans-imperial-aramaic imperial-aramaic noto-sans-palmyrene palmyrene noto-sans-nabataean nabataean noto-sans-hatran hatran noto-sans-samaritan samaritan noto-sans-old-south-arabian old-south-arabian noto-sans-old-north-arabian old-north-arabian noto-sans-manichaean manichaean noto-sans-avestan avestan noto-sans-inscriptional-parthian inscriptional-parthian noto-sans-inscriptional-pahlavi inscriptional-pahlavi noto-sans-psalter-pahlavi psalter-pahlavi noto-sans-old-turkic old-turkic noto-sans-old-hungarian old-hungarian noto-sans-old-sogdian old-sogdian noto-sans-sogdian sogdian noto-sans-chorasmian chorasmian noto-sans-elymaic elymaic noto-sans-meroitic meroitic noto-serif-old-uyghur old-uyghur
 ```
+
+## Ogham stroke width, 2026-12-27
+Ogham looked darker than English (1.41 times) because its strokes stand so close together. All strokes and the line are 13% thinner: 1.23.

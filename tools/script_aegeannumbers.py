@@ -6,7 +6,7 @@ from signs import samples, sign_script
 
 SCRIPT = dict(tag="linb", name="Aegean Numbers")
 GALLERY = ("Europe and the Caucasus", "The numbers and measures of Linear A and Linear B", None)
-OPT = dict(high=1.0, width=(.9, .4))
+OPT = dict(high=1.0, width=(1.0, .42))
 FORMS = sign_script(globals(), "aegeannumbers", side=0.8, **OPT)
 ABOUT = "Aegean numbers are built from uprights (ones), bars (tens), rings (hundreds) and rings with rays (thousands)."
 _l, _words = samples(FORMS)
