@@ -114,7 +114,7 @@ old texts and dialect words.
 | Check | Chinese 3 | Chinese 4 | Chinese 5 |
 |---|---|---|---|
 | 1 Complete | 5,361 of 5,361 | 5,362 of 5,362 | 6,592 of 6,592 |
-| 3 Shape | Pass: 43 look more like another character than like themselves (it was 145); trusted fonts 44, 27 and 177 | Pass: 60 (it was 254); trusted fonts 77, 82 and 228 | Pass: 5 (it was 91); the two trusted fonts that have the block, both by one maker, 8 and 4 |
+| 3 Shape | Pass: 33 look more like another character than like themselves (it was 145); trusted fonts 43, 27 and 177 | Pass: 60 (it was 254); trusted fonts 77, 82 and 228 | Pass: 5 (it was 91); the two trusted fonts that have the block, both by one maker, 8 and 4 |
 | 4 Real text | Pass | Pass | Pass |
 | Strokes | Pass: 4 have a stroke out of place; trusted fonts 0, 5 and 42 | Pass: 9; trusted fonts 0, 26 and 20 | Pass: 2 have a stroke out of place (it was 59, then 26); the two trusted fonts, both by one maker, 5 and 5 |
 | Zoomed in | **Not passed.** 1,145 have a tiny step where two strokes meet (it was 3,253) | **Not passed.** 1,591 (it was 3,886) | **Not passed.** 1,791 (it was 4,515) |
