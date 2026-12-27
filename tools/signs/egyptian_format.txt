@@ -13,17 +13,17 @@
 13439 / <box> B 18 18 82 82 B 40 40 60 60 / insert in the middle: a dashed box with a small square in a square
 1343A / <box> W .85 B 42.44 21.44 57.56 43.28 M 19.76 19.76 L 32.36 19.76 L 32.36 60.08 L 67.64 60.08 L 67.64 19.76 L 80.24 19.76 L 80.24 80.24 L 19.76 80.24 Z / insert at the top: a dashed box with a small square above an open one
 1343B / <box> W .85 B 42.44 56.72 57.56 78.56 M 19.76 80.24 L 32.36 80.24 L 32.36 39.92 L 67.64 39.92 L 67.64 80.24 L 80.24 80.24 L 80.24 19.76 L 19.76 19.76 Z / insert at the foot: a dashed box with a small square under an open one
-1343C / <box> M 78 24 L 44 24 S 22 32 20 50 22 68 44 76 l 78 76 M 78 76 L 78 76 <arrow 46 50> / begin a name ring: a dashed box with the round end and an arrow into it
-1343D / <box> M 22 24 L 56 24 S 78 32 80 50 78 68 56 76 l 22 76 <arrow 54 50 -1 1> / end a name ring: a dashed box with the round end and an arrow into it
-1343E / <box> M 66 28 L 36 28 L 36 72 L 66 72 M 56 20 L 56 28 M 56 72 L 56 80 <arrow 52 50> / begin a walled ring: a dashed box with a wall in it and an arrow pointing in
-1343F / <box> M 34 28 L 64 28 L 64 72 L 34 72 M 44 20 L 44 28 M 44 72 L 44 80 <arrow 48 50 -1 1> / end a walled ring: a dashed box with a wall in it and an arrow pointing in
+1343C / <box> M 74 24 L 24 24 L 24 76 L 74 76 <arrow 44 50> / begin a name ring: a dashed box with a square bracket and an arrow into it
+1343D / <box> M 26 24 L 76 24 L 76 76 L 26 76 <arrow 56 50 -1 1> / end a name ring: a dashed box with a square bracket and an arrow into it
+1343E / <box> M 70 27 L 34 27 L 34 73 L 70 73 F 40 17 50 17 50 27 40 27 F 62 17 72 17 72 27 62 27 F 40 73 50 73 50 83 40 83 F 62 73 72 73 72 83 62 83 <arrow 48 50> / begin a walled ring: a dashed box with a wall in it and an arrow pointing in
+1343F / <box> M 30 27 L 66 27 L 66 73 L 30 73 F 50 17 60 17 60 27 50 27 F 28 17 38 17 38 27 28 27 F 50 73 60 73 60 83 50 83 F 28 73 38 73 38 83 28 83 <arrow 52 50 -1 1> / end a walled ring: a dashed box with a wall in it and an arrow pointing in
 13440 / <box> M 18 50 L 82 50 M 32 36 L 18 50 32 64 M 68 36 L 82 50 68 64 / mirror the sign: a dashed box with an arrow to both sides
 13441 / <box> M 20 72 L 20 28 42 28 M 20 50 L 38 50 M 56 28 L 56 72 L 68 72 C 86 72 86 50 68 50 L 56 50 L 66 50 C 82 50 82 28 66 28 L 56 28 / full blank: a dashed box with the letters FB
 13442 / <box> M 18 28 L 18 72 M 42 28 L 42 72 M 18 50 L 42 50 M 58 28 L 58 72 L 68 72 C 86 72 86 50 68 50 L 58 50 L 66 50 C 82 50 82 28 66 28 L 58 28 / half blank: a dashed box with the letters HB
-13443 / W .7 B 3 3 97 97 M 3 17 L 17 3 M 3 37 L 37 3 M 3 57 L 57 3 M 3 77 L 77 3 M 3 97 L 97 3 M 23 97 L 97 23 M 43 97 L 97 43 M 63 97 L 97 63 M 83 97 L 97 83 / lost sign: a hatched square
-13444 / W .7 B 3 53 47 97 M 3 67 L 17 53 M 3 87 L 37 53 M 13 97 L 47 63 M 33 97 L 47 83 / half lost sign: a small hatched square
-13445 / W .7 B 3 3 47 97 M 3 17 L 17 3 M 3 37 L 37 3 M 3 57 L 47 13 M 3 77 L 47 33 M 3 97 L 47 53 M 23 97 L 47 73 / tall lost sign: a tall hatched box
-13446 / W .7 B 3 53 97 97 M 3 67 L 17 53 M 3 87 L 37 53 M 13 97 L 57 53 M 33 97 L 77 53 M 53 97 L 97 53 M 73 97 L 97 73 / wide lost sign: a wide hatched box
+13443 / W 0.7 B 3 3 97 97 M 3 17 L 17 3 M 3 37 L 37 3 M 3 57 L 57 3 M 3 77 L 77 3 M 3 97 L 97 3 M 23 97 L 97 23 M 43 97 L 97 43 M 63 97 L 97 63 M 83 97 L 97 83 / lost sign: a hatched square
+13444 / W 0.7 B 3 53 47 97 M 3 67 L 17 53 M 3 87 L 37 53 M 13 97 L 47 63 M 33 97 L 47 83 / half lost sign: a small hatched square
+13445 / W 0.7 B 3 3 47 97 M 3 17 L 17 3 M 3 37 L 37 3 M 3 57 L 47 13 M 3 77 L 47 33 M 3 97 L 47 53 M 23 97 L 47 73 / tall lost sign: a tall hatched box
+13446 / W 0.7 B 3 53 97 97 M 3 67 L 17 53 M 3 87 L 37 53 M 13 97 L 57 53 M 33 97 L 77 53 M 53 97 L 97 53 M 73 97 L 97 73 / wide lost sign: a wide hatched box
 13447 / <box> W .6 B 14 14 48 48 M 14 31 L 31 14 M 14 48 L 48 14 M 31 48 L 48 31 / damaged, top start: a dashed box with hatched quarters there
 13448 / <box> W .6 B 14 52 48 86 M 14 69 L 31 52 M 14 86 L 48 52 M 31 86 L 48 69 / damaged, bottom start: a dashed box with hatched quarters there
 13449 / <box> W .6 B 14 14 48 48 M 14 31 L 31 14 M 14 48 L 48 14 M 31 48 L 48 31 B 14 52 48 86 M 14 69 L 31 52 M 14 86 L 48 52 M 31 86 L 48 69 / damaged, start: a dashed box with hatched quarters there
