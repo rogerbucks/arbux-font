@@ -97,6 +97,7 @@ def rotated(text):
     return "; ".join(out)
 
 
+CROWDED = ((2.5, .97), (3.8, .95), (4.8, .89), (5.4, .815), (6.0, .76), (6.6, .71), (7.2, .67), (8, .61), (10, .50), (14, .40))      # length of the strokes of a Chinese character in squares: share of an English stroke, as in published fonts (tools/qa_weight.py)
 GAP = 0.38                         # the clear space between two strokes, as a share of the distance between their middles
 
 
@@ -127,7 +128,7 @@ def thinned(st, W, floor=0.42, spread=1.22, gap=GAP, full=None, even=False):
         v = np.sort(near[own == i]); best.append(min(W, float(v[int(len(v) * 0.2)]) * (1 - gap)))
     if even:                                                # Chinese: the more line a character holds, the thinner its strokes. All of them, so that no character looks spotted
         long = sum(np.hypot(*np.diff(np.array(v)[:, :2], axis=0).T).sum() for _, v in lines) / EM
-        low = W * (0.94 - 0.0021 * max(0, W - 72) if W > 72 else 1) * max(0.7, 1 - 0.0147 * max(0, long - 3) ** 2)
+        low = W * (0.94 - 0.0021 * max(0, W - 72) if W > 72 else 1) * float(np.interp(long, *zip(*CROWDED)))
         for (s, _), b in zip(lines, best):
             s.wf = min(1.0, max(low * 0.84, min(b, low)) / full)
         spread = 1.0

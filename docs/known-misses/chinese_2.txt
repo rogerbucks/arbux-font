@@ -1,2 +1,3 @@
 # Chinese 2: checks not passed yet. check | most misses allowed | reason
-zoom | 1489 | Tiny steps where two strokes meet, seen only when enlarged about 15 times. 24 were looked at; none changes a character. More in docs/overseas/japanese-chinese.md. 丼 乕 亂 亵 仉 仡 仳 佻 侔 侖 侘 俛 and more
+zoom | 1323 | Tiny steps where two strokes meet, seen only when enlarged about 15 times. 24 were looked at; none changes a character. More in docs/overseas/japanese-chinese.md. 丼 乕 亂 亵 仉 仡 仳 佻 侔 侖 侘 俛 and more
+shape | 55 | Look-alikes that differ in one small part, such as 仭 and 仞. The middle one of the three published fonts has 53 (they have 43, 53 and 119).

@@ -1,3 +1,3 @@
 # Chinese 13: checks not passed yet. check | most misses allowed | reason
-shape | 56 | Look-alikes that differ by one small part, held against Unicode's chart. All were looked at beside the chart: none is wrong, ours stand a little differently. More in docs/overseas/japanese-chinese.md. 𰆥>𱘗 𰆾>𰇮 𰇳>𱴒 𰈒>𱓗 𰈛>𰸋 𰈨>𰻓 𰊠>𰋆 𰊣>𱗧 𰋤>𰕋 𰍑>𰤪 𰍛>𰾒 𰐴>𰬫 and more (published fonts: 0 of 4, 0 of 4, 0 of 0, 23 of 9131, 107 of 770)
-zoom | 3128 | Tiny steps where two strokes meet, seen only when enlarged about 15 times. 24 were looked at; none changes a character. More in docs/overseas/japanese-chinese.md. 𰀏 𰀔 𰀛 𰀜 𰀤 𰀥 𰀦 𰀩 𰀬 𰀭 𰀯 𰀷 and more
+shape | 49 | Look-alikes that differ by one small part, held against Unicode's chart. All were looked at beside the chart: none is wrong, ours stand a little differently. More in docs/overseas/japanese-chinese.md. 𰆥>𱘗 𰆾>𰇮 𰇳>𱴒 𰈒>𱓗 𰈛>𰸋 𰈨>𰻓 𰊠>𰋆 𰊣>𱗧 𰋤>𰕋 𰍑>𰤪 𰍛>𰾒 𰐴>𰬫 and more (published fonts: 0 of 4, 0 of 4, 0 of 0, 23 of 9131, 107 of 770)
+zoom | 2893 | Tiny steps where two strokes meet, seen only when enlarged about 15 times. 24 were looked at; none changes a character. More in docs/overseas/japanese-chinese.md. 𰀏 𰀔 𰀛 𰀜 𰀤 𰀥 𰀦 𰀩 𰀬 𰀭 𰀯 𰀷 and more

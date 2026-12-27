@@ -5,9 +5,9 @@
 :craft_platform = M 3 57 L 62 57 L 62 45 L 13 45 C 7 45 4 50 3 57 Z
 13333 / <craft_sickle> / sickle with an upright handle and a long curved blade
 13334 / <craft_sickle_low> / sickle with a short handle and a flat curved blade
-13335 / W 0.85 <craft_sickle 10 0> M 3 49 C 16 30 38 30 64 49 C 44 58 18 60 3 49 D 31 45 1.1 / eye above the blade of a sickle
+13335 / W 0.88 <craft_sickle 10 0> M 3 49 C 16 30 38 30 64 49 C 44 58 18 60 3 49 D 31 45 1.1 / eye above the blade of a sickle
 13337 / W 0.85 <craft_sickle_low 2 0> <craft_platform 0 14 .93 1> / platform with a sloping front above the blade of a flat sickle
-13336 / W 0.85 <craft_sickle 10 0> <craft_platform 0 0> / platform with a sloping front above the blade of a sickle
+13336 / W 0.90 <craft_sickle 10 0> <craft_platform 0 0> / platform with a sloping front above the blade of a sickle
 1428F / W 0.85 <craft_sickle_low 0 -23 .9 .8> M 46 55 C 42 70 34 82 29 89 L 14 97 L 38 97 C 46 84 52 74 55 66 C 62 76 66 84 65 90 L 51 97 L 75 97 C 78 80 72 64 63 52 / sickle on top of two walking legs
 13338 / M 3 6 L 60 52 M 9 3 C 10 48 24 62 51 97 M 35 28 L 16 53 / hoe at an angle, its two parts joined by a rope
 13339 / M 16 3 C 2 34 2 52 16 97 M 11 3 L 40 63 M 29 33 L 3 47 / hoe standing upright, its two parts joined by a rope
@@ -41,7 +41,7 @@
 1429E / W 0.9 <13342> O 84 57 5.5 5.5 M 84 62.5 L 84 82 / plough of two joined branches with a peg
 13342 / M 30 77 C 20 72 14 63 8 63 C 1 65 4 72 10 75 L 24 84 L 3 97 C 34 88 62 88 90 97 C 97 98 99 89 92 87 C 76 80 58 84 42 81 L 30 77 L 92 64 L 95 72 L 44 81 M 24 84 L 3 85 / two branches of wood joined at one end
 1429F / W 0.85 N 0.4 M 3 57 C 48 58 70 70 91 97 M 3 90 L 97 90 M 7 35 L 17 57 M 20 36 L 30 59 M 44 70 L 44 83 M 64 79 L 64 83 O 44 63 6 7 O 64 72 6 7 O 44 90 6 7 O 64 90 6 7 / plough with two upright bars tied between its beam and its sole
-142A0 / W 0.85 M 8 3 L 90 97 M 16 13 C 4 27 6 41 13 41 C 21 41 21 28 16 13 M 3 97 C 40 96 70 82 83 59 M 3 97 C 50 100 82 92 93 66 / plough with a loop of rope hanging from its long beam
+142A0 / W 0.89 M 8 3 L 90 97 M 16 13 C 4 27 6 41 13 41 C 21 41 21 28 16 13 M 3 97 C 40 96 70 82 83 59 M 3 97 C 50 100 82 92 93 66 / plough with a loop of rope hanging from its long beam
 13341 / <craft_plough> / plough with a crossbar and two handles
 142A1 / M 3 4 C 20 40 48 66 83 89 C 62 99 38 100 14 94 M 69 79 L 80 64 M 79 86 L 90 71 / plough without a crossbar, with two short handles
 142A2 / M 69 72 L 3 72 C 24 50 50 40 88 41 M 74 78 L 84 70 M 81 88 L 91 80 M 88 97 L 97 90 / hoe with a line of grain falling behind it
@@ -66,11 +66,11 @@
 142AB / M 3 62 L 3 51 L 13 51 L 13 41 L 36 41 C 36 88 78 74 90 88 L 97 97 / adze with a stepped blade at the front
 142AC / M 14 60 L 3 60 L 14 91 M 14 92 L 14 41 L 32 41 C 32 88 76 74 89 88 L 97 97 / adze with a triangular blade at the front
 13348 / M 9 97 L 3 75 C 36 72 36 88 97 87 / adze with a nearly straight handle
-142AD / W 0.85 M 3 71 L 34 71 C 58 71 62 84 90 84 L 114 84 C 122 84 122 95 114 95 L 88 95 C 60 95 54 82 36 82 M 3 71 L 9 84 M 10 83 L 16 97 M 22 82 L 28 97 M 34 82 L 40 97 M 9 83 L 36 82 / adze with a level handle and three blades
+142AD / W 0.88 M 3 71 L 34 71 C 58 71 62 84 90 84 L 114 84 C 122 84 122 95 114 95 L 88 95 C 60 95 54 82 36 82 M 3 71 L 9 84 M 10 83 L 16 97 M 22 82 L 28 97 M 34 82 L 40 97 M 9 83 L 36 82 / adze with a level handle and three blades
 13349 / M 11 84 L 11 76 C 16 76 15 65 18 65 L 26 65 C 34 65 28 78 44 79 C 76 80 82 80 97 97 F 2 82 11 89 20 82 20 97 2 97 / adze with a blade at the front, cutting a piece of wood
 142AE / M 13 51 L 13 41 L 23 41 L 23 30 L 41 30 C 45 86 84 48 97 97 M 3 50 L 3 68 L 24 68 L 24 50 C 20 63 7 63 3 50 / adze cutting a piece of wood, its handle reaching below the wood
 142AF / W 0.85 M 3 37 L 27 37 L 20 97 L 10 97 Z M 26 46 L 42 46 M 25 58 L 42 58 M 23 70 L 42 70 M 22 82 L 42 82 M 42 97 L 42 30 L 97 91 L 91 97 L 53 55 L 53 97 Z / adze with a broad blade tied on by four level lines
-142B0 / W 0.85 M 16 86 L 16 3 L 24 3 L 24 22 L 35 22 L 35 46 M 16 34 L 35 34 M 16 46 L 58 46 C 78 46 72 92 97 95 M 16 50 L 3 50 L 16 86 M 3 85 L 3 97 L 30 97 L 30 85 / adze with a triangular blade and a bound handle, cutting a piece of wood
+142B0 / W 0.92 M 16 86 L 16 3 L 24 3 L 24 22 L 35 22 L 35 46 M 16 34 L 35 34 M 16 46 L 58 46 C 78 46 72 92 97 95 M 16 50 L 3 50 L 16 86 M 3 85 L 3 97 L 30 97 L 30 85 / adze with a triangular blade and a bound handle, cutting a piece of wood
 # Chisels, pins, drills: the stem stands at x 0
 :craft_dome = M -18 32 C -18 8 18 8 18 32 Z
 :craft_cone = M -14 34 C -10 20 -7 3 0 3 C 7 3 10 20 14 34 Z
@@ -151,7 +151,7 @@
 :craft_spindle = M 10 7 L 26 7 M 18 3 L 18 17 M 3 27 L 33 27 M 5 27 C 5 14 31 14 31 27 C 30 40 22 46 18 55 C 14 46 6 40 5 27
 13359 / <craft_spindle> M 18 55 L 18 97 / spindle
 142DE / M 3 13 C 3 0 22 0 22 13 Z M 12.5 13 L 12.5 23 M 3 23 L 22 23 L 19 82 L 12.5 97 L 6 82 Z / spindle like a dagger with a pointed tip
-1335A / W 0.85 <craft_spindle 25 0 1 1> M 43 55 L 43 63 M 43 75 L 43 97 M 97 70 L 74 70 C 62 67 54 61 43 63 C 32 65 26 50 14 50 C 2 50 1 62 11 62 C 24 62 30 77 43 75 C 54 73 60 76 74 74 M 9 50 L 4 41 M 16 50 L 21 41 / horned viper in front of a spindle
+1335A / W 0.92 <craft_spindle 25 0 1 1> M 43 55 L 43 63 M 43 75 L 43 97 M 97 70 L 74 70 C 62 67 54 61 43 63 C 32 65 26 50 14 50 C 2 50 1 62 11 62 C 24 62 30 77 43 75 C 54 73 60 76 74 74 M 9 50 L 4 41 M 16 50 L 21 41 / horned viper in front of a spindle
 1335B / M 10 3 C 0 3 3 20 5 34 C 8 58 7 80 4 97 L 18 97 C 15 80 14 58 17 34 C 19 20 21 3 10 3 / club used by washermen for beating laundry
 1335C / M 3 45 C 20 34 34 42 54 41 C 64 40 68 37 73 37 C 82 48 82 62 73 68 C 60 68 58 64 40 64 C 24 64 14 62 3 60 Z M 28 54 C 27 80 36 88 47 97 / razor with a curved handle
 142DF / M 3 87 L 35 87 M 35 77 L 88 77 C 100 77 100 97 88 97 L 35 97 Z / razor with a straight handle at the front
@@ -231,7 +231,7 @@
 14314 / W 0.55 N 0.1 M 9 43 L 92 43 C 97 43 98 44 98 49 L 98 91 C 98 96 97 97 92 97 L 9 97 C 4 97 3 96 3 91 L 3 49 C 3 44 4 43 9 43 B 13 53 88 87 M 13.0 71.8 L 28.2 87.0 M 13.0 53.0 L 47.0 87.0 M 31.8 53.0 L 65.8 87.0 M 31.8 53.0 L 13.0 71.8 M 50.5 53.0 L 84.5 87.0 M 50.5 53.0 L 16.5 87.0 M 69.2 53.0 L 88.0 71.8 M 69.2 53.0 L 35.2 87.0 M 88.0 53.0 L 54.0 87.0 M 88.0 71.8 L 72.8 87.0 / rectangular cage with netted sides
 14315 / M 3 61 L 97 61 C 92 109 8 109 3 61 / half-round cauldron
 13355 / M 14 51 L 3 63 L 14 75 L 3 86 L 14 97 M 14 75 L 97 75 / baker's rake, or two crossed clappers
-13429 / W 0.86 N 0.1 M 22 36 L 22 97 M 22 15 C 13 20 13 31 22 36 C 31 31 31 20 22 15 L 17 3 L 27 3 L 22 15 M 15 25.5 L 3 20 L 3 31 Z M 29 25.5 L 41 20 L 41 31 Z / milling tool, a long stick under a circle with three triangles
+13429 / W 0.86 N 0.4 M 22 36 L 22 97 M 22 15 C 13 20 13 31 22 36 C 31 31 31 20 22 15 L 17 3 L 27 3 L 22 15 M 15 25.5 L 3 20 L 3 31 Z M 29 25.5 L 41 20 L 41 31 Z / milling tool, a long stick under a circle with three triangles
 14316 / M 3 11 C 18 0 46 0 61 11 C 46 22 18 22 3 11 M 32 3 L 32 97 / milling tool, a long stick through a pointed oval
 14317 / M 3 3 L 3 21 M 49 3 L 49 21 M 3 8 C 16 1 36 1 49 8 M 3 16 C 16 23 36 23 49 16 M 26 3 L 26 97 / milling tool, a long stick through an oval between two short lines
 14318 / M 3 3 L 3 21 L 49 21 L 49 3 M 3 21 C 8 -3 44 -3 49 21 M 26 21 L 26 97 / milling tool, a long stick under a half circle between two short lines
