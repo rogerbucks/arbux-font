@@ -25,7 +25,7 @@ FORMS, NOTES = table("""
 10E91 / G M .10 .56 L .09 .06 L .81 .06 L .81 .56 M .46 .56 L .44 .06 / like Latin W with a flat foot: three stems on a bar
 10E92 / G M .05 .06 L .05 .55 L .78 .55 C .74 .38 .72 .24 .75 .06 M .42 .55 C .38 .38 .37 .24 .40 .06 / like Latin m with a flat top: a bar with three legs
 10E93 / G M .05 .31 L .56 .31 M .30 .55 L .31 .06 / a small cross
-10E94 / G M .05 .53 L .52 .07 M .51 .53 L .05 .07 / like Latin x
+10E94 / G M .04 .58 L .505 .005 M .49 .585 L .055 .015 / like Latin x
 10E95 / G M .03 .55 L .19 .55 C .34 .55 .37 .47 .38 .32 L .40 -.35 / a bar with a long leg at its right end that goes below the line
 10E96 / G M .02 .30 L .65 .30 M .21 .57 L .21 .04 M .45 .57 L .45 .04 / two short stems crossed by a bar
 10E97 / G M .44 .57 C .48 .40 .47 .24 .47 .06 L .03 .06 / like Latin L turned to the left
@@ -34,15 +34,15 @@ FORMS, NOTES = table("""
 10E9A / G W 0.5 M .05 .55 L .35 .32 L .06 .03 D .33 .03 / a sign that points to the right, with a dot at its lower right
 10E9B / G M .35 .58 L .03 -.09 M .59 .58 L .20 -.23 / two leaning strokes side by side
 10E9C / G M .03 .06 L .58 .06 M .31 .06 L .31 -.36 / a bar on the line with a short stem below it
-10E9D / G M .43 .57 C .15 .50 .08 .47 .08 .41 C .08 .33 .21 .28 .39 .205 C .13 .11 .065 .07 .065 0 C .065 -.08 .25 -.17 .43 -.31 / like the digit 3 turned round, going below the line
-10E9E / G M .43 .57 C .15 .50 .08 .47 .08 .41 C .08 .33 .21 .28 .39 .205 C .13 .11 .065 .07 .065 0 C .065 -.08 .25 -.17 .43 -.31 M .04 .65 L .41 .775 / like the digit 3 turned round, going below the line, under a rising bar
-10E9F / G M .04 .54 L .62 .07 M .44 .56 L .07 .13 M .62 .44 L .25 .05 / a falling stroke crossed by two rising strokes
+10E9D / G M .38 .525 C .20 .45 .085 .44 .085 .38 C .085 .31 .22 .27 .43 .205 C .14 .14 .065 .09 .065 .02 C .065 -.08 .25 -.17 .435 -.31 / like the digit 3 turned round, going below the line
+10E9E / G M .38 .525 C .20 .45 .085 .44 .085 .38 C .085 .31 .22 .27 .43 .205 C .14 .14 .065 .09 .065 .02 C .065 -.08 .25 -.17 .435 -.31 M .05 .605 L .38 .72 / like the digit 3 turned round, going below the line, under a rising bar
+10E9F / G M .05 .56 L .615 .01 M .385 .56 L .12 .20 M .575 .37 L .315 .025 / a falling stroke crossed by two rising strokes
 10EA0 / G M .31 .93 C .36 .71 .37 .47 .36 .26 C .35 .10 .26 .06 .03 .06 / a tall stem whose foot turns to the left
 10EA1 / G M .05 .93 L .07 .26 C .07 .12 .13 .06 .40 .06 / a tall stem whose foot turns to the right
 10EA2 / G M .12 .56 L .10 .06 L .66 .06 C .62 .24 .62 .38 .65 .56 / like Latin u with a flat foot
-10EA3 / G M .05 .53 L .35 .31 L .06 .04 / a sign that points to the right
-10EA4 / G M .05 .55 L .37 .32 L .07 .03 M .30 .00 L .38 .09 L .46 .00 / a sign that points to the right, with a small roof below it
-10EA5 / G M .05 .55 L .37 .32 L .07 .03 M .31 .66 L .39 .56 L .48 .66 / a sign that points to the right, with a small v above it
+10EA3 / G M .045 .52 L .34 .31 L .06 .08 / a sign that points to the right
+10EA4 / G M .06 .56 L .335 .32 L .065 .09 M .275 .0 L .36 .075 L .42 .03 / a sign that points to the right, with a small roof below it
+10EA5 / G M .045 .53 L .345 .315 L .06 .08 M .335 .675 L .415 .58 L .50 .675 / a sign that points to the right, with a small v above it
 10EA6 / G M .23 .56 C .09 .49 .04 .34 .04 .23 C .04 .11 .13 .06 .24 .06 C .38 .06 .46 .13 .46 .26 C .46 .41 .37 .50 .23 .56 Z / a drop with its point at the top
 10EA7 / G M .08 .58 C .27 .54 .46 .42 .46 .24 C .46 .11 .36 .06 .25 .06 C .13 .06 .03 .11 .03 .23 C .03 .41 .23 .54 .43 .64 / a ring whose ends cross at the top
 10EA8 / G M .06 .06 L .04 .54 L .24 .54 C .44 .54 .49 .47 .49 .34 L .49 -.34 M .05 .06 L .49 .06 / a square with a round corner, whose right side runs below the line
@@ -64,5 +64,5 @@ _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3),
 _m = [chr(u) for u in MARKS_]; _words += " " + " ".join(l + m for l in _l[:42] if l != "᜕" for m in _m)
 QA = dict(
     code="Yezi", ocr=None, letters=[c for c in _l if c not in "ꥒᨙᨚ᜕᜴ߺᮂᮡᮦᮧ᮪ᤣᤤᤥᤦᤩᤫᤰᤱᤳᤴᤵᤶᤷᤸꯣꯤꯦꯧ꯬ꫫꫮꫯꫵᰤᰥᰦᰧᰨᰩᰪᰫᰴᰵꨯꨰꨳꨴꩍᯧᯪᯫᯬᯮ᯲᯳"], words=_words, ref="𐺀", marks=_m, joined=False,
-    trusted=["npm/noto-serif-yezidi", "noto/NotoSerifYezidi-Regular.ttf"], pointed=_words, room=(-560, 1500))
+    trusted=["npm/noto-serif-yezidi"], pointed=_words, room=(-560, 1500))
 ACCEPTED = {"a sharp corner in bold, drawn like the corners of Arbux Sans's Z, N and M": "𐺅𐺇𐺈", "where two strokes meet": "𐺨𐺩"}      # looked at zoomed in (qa_zoom.py)

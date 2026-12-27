@@ -11,4 +11,4 @@ OPT = dict(high=1.0, width=(.78, .4), drop=18)
 FORMS = sign_script(globals(), "byzantine", side=1.0, **OPT)
 ABOUT = "The signs are strokes, commas, hooks and dots, and some short Greek letters. Small signs are drawn larger than in the Unicode chart."
 _l, _words = samples(FORMS)
-QA = dict(code="Zyyy", codes='1D000-1D0F5', scale=(0, 780), ocr=None, letters=_l, words=_words, ref=_l[0], trusted=["noto/NotoMusic-Regular.ttf"], pointed=_words)
+QA = dict(code="Zyyy", chart='1D000', by_strokes=True, codes='1D000-1D0F5', scale=(0, 780), ocr=None, letters=_l, words=_words, ref=_l[0], trusted=["noto/NotoMusic-Regular.ttf"], pointed=_words)

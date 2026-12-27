@@ -1,7 +1,7 @@
 # Indic Siyaq numbers, U+1EC71-1ECB4. Drawn by hand; edit here. The base line is y = 66. A head starts where the base line meets it.
 :ain = M 24 41 C 8 36 2 52 13 56 L 27 53 C 22 64 12 66 0 66
-:nain = M 0 66 L 24 66 M 11 66 L 11 50 <ain 22 0>
-:bb = M 0 66 L 18 66 C 28 66 32 60 33 49 M 12 66 L 12 49
+:nain = M 0 66 L 10 66 C 14 66 16 62 16 52 C 17 62 20 66 26 66 <ain 26 0>
+:bb = M 0 66 C 10 67 14 62 15 50 C 16 70 34 72 36 47
 :ll = M 0 66 C 8 66 10 60 10 52 L 10 24 M 10 54 C 12 68 29 68 29 52 L 29 20
 :loop = M 0 66 C 12 66 17 60 17 48 O 9 47 8 8
 :llw = <loop> M 16 55 C 24 57 27 50 27 44 L 27 16 M 27 44 C 28 60 46 60 46 44 L 46 14
@@ -82,7 +82,7 @@
 1ECAE / F 11 36 22 47 11 58 0 47 / fraction one half
 1ECAF / M 2 54 L 38 54 F 20 20 31 31 20 42 9 31 / fraction three quarters
 1ECB0 / M 2 84 L 36 38 / rupee mark
-1ECB1 / <tail> M 26 66 L 34 66 <ain 34 0> / number alternate one
+1ECB1 / <tail> M 26 66 L 38 66 <ain 38 0> / number alternate one
 1ECB2 / M 4 12 L 4 54 C 4 64 8 66 16 66 <ain 16 0> / number alternate two
 1ECB3 / M 2 66 L 96 66 <rise 96 0> <ain 112 -14> / number alternate ten thousand
 1ECB4 / M 2 66 L 28 66 C 54 66 66 62 66 44 L 66 16 M 66 46 C 68 66 86 66 87 46 L 87 16 M 42 46 L 12 90 / alternate lakh mark

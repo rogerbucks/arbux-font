@@ -105,7 +105,7 @@ def needs(script):
         apt.update({"aspell", f"aspell-{w[7:]}"})
     elif "/hunspell/" in w:
         apt.add("hunspell-" + os.path.basename(w).split(".")[0].split("_")[0])
-    if cfg.get("charts"):                                  # pdftotext
+    if cfg.get("charts") or cfg.get("chart"):              # pdftotext
         apt.add("poppler-utils")
     return apt, npm, noto
 

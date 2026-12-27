@@ -104,7 +104,7 @@ All of these are **for review**:
 | Cham, 2026-12-26 | 83, with 19 signs | matching: 0, 0, 0 (30, 30, 30) | Two digits have the shape of a letter in every font. Signs below stand under the hook at the end of a letter, further to the right on letters with a tail |
 | Mandaic, 2026-12-26 | 29, with 3 signs; the letters join | matching: 0, 0, 0 (0, 0, 0) | None found |
 | Batak, 2026-12-26 | 56, with 14 signs | matching: 12, 12, 12 (12, 12, 12) | None found |
-| Yezidi, 2026-12-26 | 47, with 2 signs | matching: 111, 89, 111 (0, 0, 0), **not passed** | Compared with the Unicode chart; eight letters and both signs redrawn, eight more adjusted. The reading test still names 5 of 45 letters (𐺔 𐺝 𐺟 𐺣 𐺤). The only font to compare with, in two versions, is drawn with a broad pen; ours has an even stroke. For information, not a pass: by direction of strokes instead of pixels Regular finds every letter, and measured against the chart ours is misread less often than that font (333 against 556 per 1,000 at 12px). Check 3 finds the right letter for all 45. A native reader should look at the five first |
+| Yezidi, 2026-12-27 | 47, with 2 signs | matching: 22, 0, 0, passed (one trusted font) | Compared with the Unicode chart. Seven letters redrawn on 2026-12-27 (𐺔 𐺝 𐺞 𐺟 𐺣 𐺤 𐺥). The only published font is drawn with a broad pen; ours has an even stroke. It used to be listed twice, in two versions, which asked for an impossible 0. A native reader should look at these seven first |
 | Tangsa, 2026-12-26 | 89 | matching: 0, 0, 0 (one font) | None found |
 | Pahawh Hmong, 2026-12-26 | 127, with 7 signs | matching: 0, 0, 0 (0, 0, 0) | The clan signs 𖭽 and 𖮋 differ only by a small triangle |
 | Nyiakeng Puachue Hmong, 2026-12-26 | 71, with 7 signs | matching: 16, 0, 0 (0, 0, 0) | ExtraBold: nine curls close up |
@@ -144,7 +144,7 @@ pieces ran together. What changed:
 - **Smooth ends between Regular and ExtraBold.** An end that is pulled back may turn at most 20 degrees (`FACE` in `tools/alphabet.py`). More left a rough end at SemiBold.
   The zoom check looks only at the main weights, so look at weight 600 too.
 
-Only Yezidi's reading test is still on the list of known misses. When a check passes, look as well: pulling back an end that stands on another stroke breaks the
+When a check passes, look as well: pulling back an end that stands on another stroke breaks the
 letter, and the count of rings can still be right.
 
 When readers approve a script, it joins the main fonts with a row in `GROUPS` in `tools/webfonts.py`, limits in `PART_LIMIT_KB` in
@@ -301,16 +301,16 @@ Checks 1 to 4, the description check and the zoom check pass.
 - **Stems end in a small foot**, as in most Gujarati fonts. A vowel sign that hangs from the stem takes the foot's place (glyphs ending in `.f`).
 - The six signs for Arabic words (U+0AFA to U+0AFF) are rare. Only one trusted font has them, so compare them with the Unicode chart.
 
-**Odia: for review, 2026-12-25.** 93 characters, every one Unicode lists, 23 joined shapes and small second letters for the rest. 76 KB.
+**Odia: for review, 2026-12-27.** 93 characters, every one Unicode lists, 23 joined shapes and small second letters for the rest. 76 KB.
 Checks 1 to 4, the description check and the zoom check pass.
 
-- **Reading, read this with care:** Regular misreads 54.6, 29.8 and 26.2 letters per 1,000 at 12, 16 and 40px. Three modern fonts (Noto Sans,
+- **Reading, read this with care:** Regular misreads 51.5, 29.8 and 28.8 letters per 1,000 at 12, 16 and 40px. Three modern fonts (Noto Sans,
   Anek, Baloo) have 51.9, 44.1 and 40.9 in the middle, and Arbux is judged against those. Three older fonts (Lohit, Samyak, utkal) have 3 to 19.
   The recogniser almost certainly learned Odia from those older fonts, so they are printed but don't count. Reading is therefore a weaker test here than
   for other scripts, and native readers matter more.
 - **Shape:** 4 of 48 letters stand out. The trusted fonts have 2 to 9.
 - **Description:** `docs/scripts/odia.txt` covers 93 characters and 36 joined forms. All match at weights 200, 400 and 800.
-- **Weak spots:** କ and ଜ are close at 12px. The no-vowel sign is dropped most often. Stacked letters are dense in bold.
+- **Weak spots:** କ and ଜ are close at 12px. Both were opened up on 2026-12-27: ଜ is read for କ half as often. The no-vowel sign is dropped most often. Stacked letters are dense in bold.
 - U+0B53 and U+0B54 are new in Unicode and drawn from their names alone (one dot and two dots above). Compare them with the Unicode chart.
 - The zoom check accepts 31 drawings by name: corners and small curls, looked at one by one.
 

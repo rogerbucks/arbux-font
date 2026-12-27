@@ -4,12 +4,12 @@ All **for review**: they wait for native readers. How the checks work: `../overs
 | Script | Characters | Check 2, Regular, per 1,000 at 12, 16, 40px | Known weak spots |
 |---|---|---|---|
 | Kana, 2026-12-26 | 549 | reading: 26, 13, 13 (22, 16, 14) | All checks pass. ビ and ピ are the pair mixed up most at 12px |
-| Bopomofo, 2026-12-26 | 80 | matching: passed | Check 3, shapes, **not passed**: ㄏ and ㄛ, which the published fonts themselves draw differently. The small rings of the Minnan letters nearly close in bold |
-| Chinese 1, 2026-12-26 | 5,009 | reading: 59, 27, 25 (37, 18, 18), **not passed** | At 12px it trails the published fonts (29, 37, 47); from 16px it is close. Bold is dense where a character has many strokes |
-| Chinese 2, 2026-12-26 | 5,260 | none: no word list uses mainly these characters | The most crowded traditional characters close up in bold |
-| Chinese 3, 2026-12-26 | 5,361 | none: no word list uses these characters | Rare characters, looked at less than Chinese 1 and 2 |
-| Chinese 4, 2026-12-26 | 5,362 | none: no word list uses these characters | 16 characters are in no published font we can reach, so their parts stand where we think best |
-| Chinese 5, 2026-12-26 | 6,592 | none: no word list uses these characters | Strokes **not passed**: 26 of 6,592 have one out of place, 5 allowed. Extension A: 10 characters are in no published font we can reach |
+| Bopomofo, 2026-12-27 | 80 | matching: passed | All checks pass. ㄏ and ㄛ are drawn a little larger. The small rings of the Minnan letters nearly close in bold |
+| Chinese 1, 2026-12-27 | 5,009 | reading: 54, 26, 20 (37, 18, 18), **not passed** | At 12px it trails the published fonts (29, 37, 47); from 16px it is close. Bold is dense where a character has many strokes |
+| Chinese 2, 2026-12-27 | 5,260 | none: no word list uses mainly these characters | The most crowded traditional characters close up in bold |
+| Chinese 3, 2026-12-27 | 5,361 | none: no word list uses these characters | Rare characters, looked at less than Chinese 1 and 2 |
+| Chinese 4, 2026-12-27 | 5,362 | none: no word list uses these characters | 16 characters are in no published font we can reach, so their parts stand where we think best |
+| Chinese 5, 2026-12-27 | 6,592 | none: no word list uses these characters | Extension A: 10 characters are in no published font we can reach |
 | Chinese 6, 2026-12-27 | 8,544 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
 | Chinese 7, 2026-12-27 | 8,544 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
 | Chinese 8, 2026-12-27 | 8,544 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
@@ -17,7 +17,7 @@ All **for review**: they wait for native readers. How the checks work: `../overs
 | Chinese 10, 2026-12-27 | 8,544 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
 | Chinese 11, 2026-12-27 | 10,157 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
 | Chinese 12, 2026-12-27 | 8,637 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
-| Chinese 13, 2026-12-27 | 9,131 | none: no word list uses these characters | Check 3, shapes, **not passed**: 49 characters look more like another one. All were looked at and none is wrong. Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
+| Chinese 13, 2026-12-27 | 9,131 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
 | Chinese 14, 2026-12-27 | 4,298 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
 | Old Kana, 2026-12-26 | 285 | matching: 11, 0, 0, passed (one trusted font) | All checks pass. The brush's thick and thin is left out, so tight loops close in bold |
 | Chinese signs, 2026-12-26 | 1,238 | matching: 378, 335, 291 (322, 314, 324) | Everything inside a ring is matched by its ring first, so the published fonts are mixed up as often. Half-size signs crowd in bold. The figures and letters in units are narrow |
@@ -57,7 +57,7 @@ All letters for Mandarin, Minnan and Hakka, and two tone marks.
 |---|---|
 | 1 Complete | 77 of 77 |
 | 2 Matching | Pass. No text recogniser reads Bopomofo, so letters are matched against trusted fonts |
-| 3 Shape | **Not passed:** ㄏ and ㄛ stand out against 0 in the middle trusted font. The three published fonts place these two letters differently from one another |
+| 3 Shape | Pass, since ㄏ and ㄛ were drawn a little larger on 2026-12-27 |
 | 4 Real text | Pass |
 | Strokes | Pass |
 | Zoomed in | 28 letters accepted after looking |
@@ -96,11 +96,11 @@ behind the name (門w), and `tools/han_fit.py` takes them by itself. A missing o
 | Check | Chinese 1 | Chinese 2 | Signs |
 |---|---|---|---|
 | 1 Complete | 5,009 of 5,009 | 5,260 of 5,260 | 1,238 of 1,238 |
-| 2 Reading | **Not passed.** Regular misreads 48, 21 and 17 per 1,000 at 12, 16 and 40px (it was 90, 24 and 18); the middle trusted font 37, 18 and 18, and WenQuanYi 47, 18 and 18 | No word list to read | Pass, against three published fonts |
-| 3 Shape | Pass: 8 look more like another character than like themselves (it was 61); trusted fonts 11, 17 and 41 | Pass: 46 (it was 153); trusted fonts 43, 53 and 119 | Pass: 120 differ in loops or pieces from the published fonts, which differ from each other in 130, 8 and 120 |
+| 2 Reading | **Not passed.** Regular misreads 54, 26 and 20 per 1,000 at 12, 16 and 40px (59, 27 and 25 before the dots on top were made taller; 48, 21 and 17 with the thicker strokes of 2026-12-26); the middle trusted font 37, 18 and 18, and WenQuanYi 47, 18 and 18 | No word list to read | Pass, against three published fonts |
+| 3 Shape | Pass: 13 look more like another character than like themselves; trusted fonts 12, 17 and 42 | Pass: 12 (it was 153, then 55); trusted fonts 45, 51 and 120 | Pass: 120 differ in loops or pieces from the published fonts, which differ from each other in 130, 8 and 120 |
 | 4 Real text | Pass | Pass | Pass |
-| Strokes | Pass: 3 have a stroke out of place; trusted fonts 1, 18 and 3 | Pass: 6; trusted fonts 3, 22 and 22 | Pass: 23, mostly raised reading marks, which are small in ours and full size in the published fonts |
-| Zoomed in | **Not passed.** 943 have a tiny step where two strokes meet (it was 2,775) | **Not passed.** 1,489 (it was 3,498) | **Not passed.** 195 (it was 559) |
+| Strokes | Pass: 2 have a stroke out of place; trusted fonts 1, 18 and 3 | Pass: 6; trusted fonts 3, 22 and 22 | Pass: 23, mostly raised reading marks, which are small in ours and full size in the published fonts |
+| Zoomed in | **Not passed.** 800 have a tiny step where two strokes meet (it was 2,775) | **Not passed.** 1,311 (it was 3,498) | **Not passed.** 195 (it was 559) |
 | Font Bakery | Only the long preview name | Only the long preview name | Only the long preview name |
 
 Every character of Chinese 1 and 2 was looked at once beside a trusted font, and those furthest from it a second time.
@@ -114,10 +114,10 @@ old texts and dialect words.
 | Check | Chinese 3 | Chinese 4 | Chinese 5 |
 |---|---|---|---|
 | 1 Complete | 5,361 of 5,361 | 5,362 of 5,362 | 6,592 of 6,592 |
-| 3 Shape | Pass: 43 look more like another character than like themselves (it was 145); trusted fonts 44, 27 and 177 | Pass: 51 (it was 254); trusted fonts 77, 82 and 227 | Pass: 7 (it was 91); the two trusted fonts that have the block, both by one maker, 8 and 4 |
+| 3 Shape | Pass: 43 look more like another character than like themselves (it was 145); trusted fonts 44, 27 and 177 | Pass: 60 (it was 254); trusted fonts 77, 82 and 228 | Pass: 5 (it was 91); the two trusted fonts that have the block, both by one maker, 8 and 4 |
 | 4 Real text | Pass | Pass | Pass |
-| Strokes | Pass: 4 have a stroke out of place; trusted fonts 0, 5 and 42 | Pass: 11; trusted fonts 0, 26 and 20 | **Not passed:** 26 have a stroke out of place (it was 59); the two trusted fonts, both by one maker, 5 and 5 |
-| Zoomed in | **Not passed.** 1,342 have a tiny step where two strokes meet (it was 3,253) | **Not passed.** 1,780 (it was 3,886) | **Not passed.** 1,986 (it was 4,515) |
+| Strokes | Pass: 4 have a stroke out of place; trusted fonts 0, 5 and 42 | Pass: 9; trusted fonts 0, 26 and 20 | Pass: 2 have a stroke out of place (it was 59, then 26); the two trusted fonts, both by one maker, 5 and 5 |
+| Zoomed in | **Not passed.** 1,145 have a tiny step where two strokes meet (it was 3,253) | **Not passed.** 1,591 (it was 3,886) | **Not passed.** 1,791 (it was 4,515) |
 
 The 330 characters of each rare set that stood furthest from the trusted fonts were looked at, and about 45 of them drawn again.
 
@@ -150,13 +150,23 @@ dots on roofs (宀, 亠, 穴) the height they have in the charts. Run it after e
 | Check | Chinese 6 | Chinese 7 | Chinese 8 | Chinese 9 | Chinese 10 | Chinese 11 | Chinese 12 | Chinese 13 | Chinese 14 |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 Complete | 8,544 of 8,544 | 8,544 of 8,544 | 8,544 of 8,544 | 8,544 of 8,544 | 8,544 of 8,544 | 10,157 of 10,157 | 8,637 of 8,637 | 9,131 of 9,131 | 4,298 of 4,298 |
-| 3 Shape: look more like another character | Pass: 299 | Pass: 310 | Pass: 310 | Pass: 293 | Pass: 408 | Pass: 193 | Pass: 300 | **Not passed**: 49 | Pass: 16 |
+| 3 Shape: look more like another character | Pass: 299 | Pass: 310 | Pass: 310 | Pass: 293 | Pass: 408 | Pass: 193 | Pass: 300 | Pass: 3 (it was 49) | Pass: 16 |
 | 4 Real text | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass |
-| Strokes: differ from the chart | Pass: 17 | Pass: 38 | Pass: 18 | Pass: 36 | Pass: 73 | Pass: 47 | Pass: 80 | Pass: 87 | Pass: 27 |
-| Zoomed in: tiny steps | **Not passed:** 2,390 | **Not passed:** 2,492 | **Not passed:** 3,097 | **Not passed:** 2,373 | **Not passed:** 3,791 | **Not passed:** 3,166 | **Not passed:** 2,603 | **Not passed:** 2,893 | **Not passed:** 1,435 |
+| Strokes: differ from the chart | Pass: 17 | Pass: 38 | Pass: 18 | Pass: 36 | Pass: 73 | Pass: 47 | Pass: 80 | Pass: 79 | Pass: 27 |
+| Zoomed in: tiny steps | **Not passed:** 2,390 | **Not passed:** 2,492 | **Not passed:** 3,097 | **Not passed:** 2,373 | **Not passed:** 3,791 | **Not passed:** 3,166 | **Not passed:** 2,603 | **Not passed:** 2,886 | **Not passed:** 1,435 |
 | Darkness, English = 1 | 1.33 | 1.34 | 1.35 | 1.35 | 1.38 | 1.34 | 1.34 | 1.33 | 1.35 |
 
 "Zoomed in" counts tiny steps where two strokes meet, which show only when enlarged about 15 times.
+
+## Redrawn, 2026-12-27
+Six fonts were gone over again: Chinese 1 to 5 and 13.
+- **The upright of 彐** was too short in 230 characters (扫 灵 寻 急 侵): the published list writes it as コ with a bar above, so the bar stood apart. It is one part now.
+  About 550 characters of the rare sets 6 to 12 and 14 may still have it.
+- **Wrong parts:** 真 where 眞 belongs (槇 鎭 巓), 日 where 囚 belongs (溫 榲 慍), and a few single characters. New parts stand in `tools/han/parts11.txt`.
+- **Dots on top.** `tools/han_dots.py` had never been run on sets 1 to 5, so the dot of 宀 亠 立 言 was a short stub. It is as tall as in the published fonts now, in 1,133 characters,
+  and what stands under it is 3% lower. For these sets the script does both. Run it once after `han_fit.py`, only on the characters that were fitted again.
+- **Look-alikes.** `python3 tools/han_nudge.py <set> <characters>` moves the parts of a character a little towards its published drawing and away from the character it is mistaken for,
+  and predicts both checks without a build. About 300 characters were moved this way and looked at.
 
 ## Stroke width, 2026-12-27
 Chinese looked 1.43 to 1.60 times as dark as the English beside it, because crowded characters had nearly the full stroke. `CROWDED` in `tools/square.py` now
