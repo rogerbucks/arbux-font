@@ -52,6 +52,7 @@ them is wrong: fix it or ask Roger.
 | ß is open, so it doesn't read as B | ✅ Roger approved the redrawn ß |
 | Italic leans 12° (was 9°, which hid the lean in letters with no upright stem: v w x z e o c s) with a few handwritten forms, such as a simpler a. It isn't full cursive | ✅ Roger, 2026-12-23 |
 | Strokes stay even, without strong thick and thin contrast | 💡 Claude |
+| Overseas scripts look as dark as the English beside them: pale scripts get thicker strokes, and crowded characters thinner ones. Measured by `tools/qa_weight.py`, where 1.00 is English and 0.87 to 1.30 is even | ✅ Roger, 2026-12-27; 💡 Claude chose the limits |
 | Mono 0 has a slash, for code | 💡 Claude |
 
 **Optional shapes**, off by default:

@@ -65,3 +65,7 @@ Egyptian signs in real text (2026-12-26). The layout codes U+13430 to U+13455 an
 | Early Cuneiform, 2026-12-26 | 311 | matching: not tested, because no published font has these numbers | Drawn from their names and from pictures in a public sign list (CDLI). U+12587 to U+1258B, U+1258E to U+12599 are drawn from the name alone: compare them with the Unicode chart. 27 signs close a hole in ExtraBold |
 | Anatolian Hiero, 2026-12-26 | 583 | matching: own sign nearest for 572 of 583 | Some plain shapes are still fairly close to the published arrangement. U+14473 is simpler than its description |
 | Egyptian Hiero, 2026-12-26 | 5,105, with 38 layout signs | all pass; own sign nearest for 4,091 of 4,537 by stroke direction | Stacks, name rings and damage marks work, with the limits above. About 150 signs have no published description and were read from a picture alone. 69 signs close a small hole in ExtraBold. U+13748, U+1314B, U+13869, U+1392A, U+13D49 and U+13DA9 are simplified |
+
+## Stroke width, 2026-12-27
+Anatolian, Meroitic, Phaistos and Aegean signs looked paler than English (0.54 to 0.82 times as dark). Their strokes are thicker now (`width` in each script's module): 0.94 to 1.00.
+ExtraBold gains less extra weight in return, so that gaps stay open. In Anatolian 11 of 583 signs close a hole in ExtraBold.

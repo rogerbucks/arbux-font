@@ -58,3 +58,6 @@ The words in `docs/scripts/seal.txt` start with the modern Chinese character. "I
 
 Published fonts to compare with: `tools/get_trusted.sh noto-sans-brahmi brahmi noto-sans-bhaiksuki bhaiksuki noto-serif-makasar makasar` and so on, with the names under `trusted` in each module's `QA`.
 Font Bakery: only the known preview faults (long names, `descent` for five scripts with little below the line, PANOSE for Khitan, a name lookup that needs a network this build lacks).
+
+## Tangut stroke width, 2026-12-27
+Tangut looked paler than English (0.83 times as dark). All its strokes are a fifth wider in Regular now: 0.99. In ExtraBold 143 of 7,061 characters close a hole.

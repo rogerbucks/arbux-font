@@ -39,6 +39,19 @@ FORMS, NOTES = table("""
 """)
 ABOUT = "Ogham letters are one to five strokes on a line that runs through the whole text at half height. Strokes go below the line, above it or across it, and short ones for vowels just cross it."
 alphabet(globals(), FORMS, words=NOTES, bold=0.5, depth=0.35, pairs=lambda a, b: False, always=tuple(u for u, t in FORMS.items() if "J " in t))
+
+
+def _lighter(fn, share=.87):
+    """Every stroke a little thinner, the line included: strokes this close together look darker than English otherwise (tools/qa_weight.py)."""
+    def draw(P):
+        st, given = fn(P)
+        for s in st:
+            if hasattr(s, "wf"): s.wf *= share
+        return st, given
+    return draw
+
+
+LETTERS = {n: (u, _lighter(fn)) for n, (u, fn) in globals()["LETTERS"].items()}
 METRICS = (1360, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))

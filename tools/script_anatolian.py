@@ -6,8 +6,8 @@ from signs import samples, sign_script
 
 SCRIPT = dict(tag="hluw", name="Anatolian Hiero")
 GALLERY = ("Middle East", "Luwian, in ancient Turkey and Syria", None)
-METRICS = (1260, -350)
-OPT = dict(high=1.2, width=(0.5, 0.3))
+METRICS = (1260, -360)
+OPT = dict(high=1.2, width=(0.70, 0.26))
 FORMS = sign_script(globals(), "anatolian", side=0.8, **OPT)
 ABOUT = "Anatolian hieroglyphs are pictures of people, animals, buildings and tools, and plain line signs for syllables."
 _l, _words = samples(FORMS)
