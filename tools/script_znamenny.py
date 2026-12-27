@@ -16,4 +16,4 @@ LEFT = tuple(u for u in SIGNS if u not in {*RIGHT, *UNDER, *TOP})
 FORMS = sign_script(globals(), "znamenny", side=1.3, under=UNDER, top=TOP, left=LEFT, right=RIGHT, **OPT)
 ABOUT = "The signs are strokes, hooks and short thick dots, in many combinations. Small letters and marks beside a sign give the pitch."
 _l, _words = samples(FORMS, skip=SIGNS)
-QA = dict(code="Zyyy", codes='1CF00-1CF2D 1CF30-1CF46 1CF50-1CFC3', scale=(0, 780), ocr=None, letters=_l, words=_words, ref=_l[0], trusted=["noto/NotoZnamennyMusicalNotation-Regular.ttf"], pointed=_words)
+QA = dict(code="Zyyy", chart='1CF00', by_strokes=True, codes='1CF00-1CF2D 1CF30-1CF46 1CF50-1CFC3', scale=(0, 780), ocr=None, letters=_l, words=_words, ref=_l[0], trusted=["noto/NotoZnamennyMusicalNotation-Regular.ttf"], pointed=_words)

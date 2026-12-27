@@ -1,2 +1,0 @@
-# Bopomofo: checks not passed yet. check | most misses allowed | reason
-shape | 2 | ㄏ and ㄛ stand out against the middle of the published fonts, but those place these two letters differently from each other. More in docs/overseas/japanese-chinese.md

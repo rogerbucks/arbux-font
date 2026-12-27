@@ -47,6 +47,8 @@ uses has changed. When a file shared by many scripts changes, a sample of eight 
 
 Japanese and Chinese are compared stroke by stroke with published fonts (`tools/qa_strokes.py`) instead of by counting loops and pieces. Why: `docs/overseas/japanese-chinese.md`. The rare sets, which hardly any font has, are compared with Unicode's own charts (`tools/han_charts.py` fetches them).
 
+Signs are compared with a published font, or with Unicode's own chart when the script's `QA` says `chart="<first code of the block>"` (`tools/sign_charts.py` fetches it). Use the chart where the published fonts are handwriting or draw other forms. Letters of one published font may be misread 1 in 20 times; don't list two versions of the same font as two.
+
 `docs/known-misses/<script>.txt` lists what a script does not pass yet, one line for each check: `check | most misses allowed | reason`.
 A listed miss shows as a yellow warning on the pull request. It blocks when it gets worse than its number (for reading, by more than a tenth and one letter, because results differ a little between computers). An unlisted miss always blocks.
 

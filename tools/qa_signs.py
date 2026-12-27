@@ -3,6 +3,7 @@
 
   1 complete   every code of the script (QA codes in tools/script_<name>.py) has a drawing, and no two drawings are the same
   2 matching   each sign, brought to one size (as it is, and stretched to a square: some of ours are wider), is compared with every published sign of the script: is its own the nearest?
+               chart="1CF00" in the script's QA: compared with Unicode's own chart of that block, where the published fonts differ from it
                by_strokes=True in the script's QA: compared by the direction and order of the strokes, where the published signs are written with a brush and ours are not
   3 room       nothing is cut off above or below, and signs keep their distance, at Light, Regular and ExtraBold
   4 bold       holes that are open in Regular and closed in ExtraBold
@@ -73,6 +74,9 @@ def holes(path, n=220):
 
 
 def published(cfg):
+    if "chart" in cfg:
+        import sign_charts
+        return sign_charts.signs(cfg["chart"], codes(cfg))
     faces = [q.Face(f) for f in cfg["trusted"]]; out = {}
     for u in codes(cfg):
         for f in faces:

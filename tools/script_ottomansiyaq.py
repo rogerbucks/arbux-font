@@ -11,4 +11,4 @@ OPT = dict(high=1.2, width=(.82, .4), drop=30)
 FORMS = sign_script(globals(), "ottomansiyaq", side=0.8, **OPT)
 ABOUT = "The numbers are shortened Arabic words. Tens begin with a small hook at the left, thousands have a tall arch."
 _l, _words = samples(FORMS)
-QA = dict(code="Zyyy", codes='1ED01-1ED3D', scale=(0, 780), ocr=None, letters=_l, words=_words, ref=_l[0], trusted=["noto/NotoSerifOttomanSiyaq-Regular.ttf"], pointed=_words)
+QA = dict(code="Zyyy", chart='1ED00', by_strokes=True, codes='1ED01-1ED3D', scale=(0, 780), ocr=None, letters=_l, words=_words, ref=_l[0], trusted=["noto/NotoSerifOttomanSiyaq-Regular.ttf"], pointed=_words)

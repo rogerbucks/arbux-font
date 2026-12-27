@@ -4,7 +4,7 @@ All **for review**: they wait for native readers. How the checks work: `../overs
 | Script | Characters | Check 2, Regular, per 1,000 at 12, 16, 40px | Known weak spots |
 |---|---|---|---|
 | Kana, 2026-12-26 | 549 | reading: 26, 13, 13 (22, 16, 14) | All checks pass. ビ and ピ are the pair mixed up most at 12px |
-| Bopomofo, 2026-12-26 | 80 | matching: passed | Check 3, shapes, **not passed**: ㄏ and ㄛ, which the published fonts themselves draw differently. The small rings of the Minnan letters nearly close in bold |
+| Bopomofo, 2026-12-27 | 80 | matching: passed | All checks pass. ㄏ and ㄛ are drawn a little larger. The small rings of the Minnan letters nearly close in bold |
 | Chinese 1, 2026-12-26 | 5,009 | reading: 59, 27, 25 (37, 18, 18), **not passed** | At 12px it trails the published fonts (29, 37, 47); from 16px it is close. Bold is dense where a character has many strokes |
 | Chinese 2, 2026-12-26 | 5,260 | none: no word list uses mainly these characters | The most crowded traditional characters close up in bold |
 | Chinese 3, 2026-12-26 | 5,361 | none: no word list uses these characters | Rare characters, looked at less than Chinese 1 and 2 |
@@ -57,7 +57,7 @@ All letters for Mandarin, Minnan and Hakka, and two tone marks.
 |---|---|
 | 1 Complete | 77 of 77 |
 | 2 Matching | Pass. No text recogniser reads Bopomofo, so letters are matched against trusted fonts |
-| 3 Shape | **Not passed:** ㄏ and ㄛ stand out against 0 in the middle trusted font. The three published fonts place these two letters differently from one another |
+| 3 Shape | Pass, since ㄏ and ㄛ were drawn a little larger on 2026-12-27 |
 | 4 Real text | Pass |
 | Strokes | Pass |
 | Zoomed in | 28 letters accepted after looking |

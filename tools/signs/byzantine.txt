@@ -1,6 +1,6 @@
 # Byzantine musical symbols, U+1D000-1D0F5. Drawn by hand; edit here. Small signs are drawn larger than in the Unicode chart, so they stay readable.
 :cm = M 14 9 C 14 1 27 0 28 10 C 28 20 16 25 3 27
-:gg = M 2 2 L 38 2 M 7 2 L 10 15
+:gg = M 2 2 L 40 2 F 5 2 17 2 20 19 8 19
 :g2 = M 5 28 L 2 15 L 29 15 L 26 2 L 54 2
 :g3 = M 5 41 L 2 28 L 27 28 L 24 15 L 50 15 L 47 2 L 74 2
 :ar = M 2 2 L 38 2 L 29 15
@@ -8,6 +8,9 @@
 :a3 = M 2 2 L 34 2 L 28 15 L 56 15 L 46 29
 :ch = M 2 2 C 11 0 22 21 34 23 M 32 0 L 4 23
 :lei = M 4 68 C 8 91 30 104 54 110
+:dm = F -11 6 -5 -7 1 -9 11 -6 5 7 -1 9
+:kn = F 0 1 14 0 23 5 28 20 36 24 34 28 20 29 12 23 8 8
+:ks = F 0 1 12 0 18 5 21 19 28 22 26 26 14 27 8 20 5 7
 1D000 / M 2 68 L 34 64 M 38 48 L 38 84 / psili
 1D001 / M 9 47 L 9 84 M 9 66 L 46 62 / daseia
 1D002 / M 4 76 C 16 46 44 46 60 76 / perispomeni
@@ -86,11 +89,11 @@
 1D04B / M 16 82 C 0 78 2 94 18 94 C 28 94 34 84 46 82 C 38 98 48 96 58 92 C 66 90 74 92 88 106 M 84 90 L 68 106 / petastokoufisma
 1D04C / M 2 98 L 14 86 M 7 80 L 9 106 M 12 94 C 28 96 34 84 46 82 C 38 98 48 96 58 92 C 66 90 74 92 88 106 M 84 90 L 68 106 / kratimokoufisma
 1D04D / M 18 78 C 0 76 2 92 24 92 L 62 88 C 58 100 52 104 40 109 / pelaston neo
-1D04E / M 5 82 L 18 104 M 28 82 L 41 104 / kentimata neo ano
-1D04F / M 6 64 L 22 90 / kentima neo ano
+1D04E / <ks 0 82> <ks 23 82> / kentimata neo ano
+1D04F / <kn 0 64> / kentima neo ano
 1D050 / M 3 84 C 26 80 44 72 50 50 M 3 84 L 28 94 / ypsili
 1D051 / M 3 80 C 26 80 48 86 50 96 L 38 98 / apostrofos neo
-1D052 / M 3 84 C 20 84 34 90 34 102 L 24 102 M 28 78 C 46 80 62 90 60 104 L 50 104 / apostrofoi syndesmos neo
+1D052 / M 3 83 C 20 82 36 88 40 95 F 34 88 46 92 43 103 27 99 M 28 78 C 48 80 62 88 66 97 F 60 90 72 94 68 107 52 103 / apostrofoi syndesmos neo
 1D053 / M 36 74 L 18 74 C 10 88 36 90 30 102 C 24 110 10 106 3 102 / yporroi
 1D054 / M 3 94 L 8 80 M 18 84 C 20 96 40 94 52 90 C 54 104 46 110 32 108 / kratimoyporroon
 1D055 / M 16 100 C 0 96 2 82 20 82 C 40 82 56 92 68 102 / elafron
@@ -99,58 +102,58 @@
 1D058 / M 4 70 C 12 88 30 102 52 110 / vareia neo
 1D059 / M 3 84 L 14 102 M 20 80 C 26 96 36 104 52 110 / piasma neo
 1D05A / M 3 98 L 38 108 C 52 104 60 96 72 97 / psifiston neo
-1D05B / M 3 98 L 76 98 C 72 106 66 109 58 109 / omalon
+1D05B / M 3 98 L 62 97 F 56 94 80 95 72 107 58 106 / omalon
 1D05C / M 3 96 C 36 92 66 92 68 108 / antikenoma
 1D05D / M 3 104 C 4 90 22 90 18 108 L 72 108 / lygisma
 1D05E / M 3 66 L 38 66 L 34 80 L 76 80 / paraklitiki neo
 1D05F / M 38 66 C 46 52 24 54 4 60 C 26 60 28 66 22 84 C 16 106 36 112 44 104 L 46 94 / parakalesma neo
-1D060 / M 4 102 C 20 94 36 94 50 103 C 64 111 72 108 84 101 / eteron parakalesma
+1D060 / M 5 94 L 4 102 C 20 94 36 94 50 103 C 64 111 72 108 84 101 / eteron parakalesma
 1D061 / M 3 102 C 6 90 24 90 21 106 C 40 94 58 97 84 108 / kylisma
 1D062 / M 3 102 C 6 90 24 90 19 108 C 40 100 74 88 78 108 / antikenokylisma
 1D063 / M 38 62 L 4 62 C 30 76 48 94 24 109 / tromikon neo
 1D064 / M 4 78 L 38 78 C 42 96 48 104 62 108 / ekstrepton
 1D065 / M 3 80 C 18 86 30 84 44 84 L 36 100 C 52 93 64 105 80 108 / synagma neo
-1D066 / M 14 96 C -2 96 0 109 16 108 C 36 107 50 95 64 104 / syrma
+1D066 / M 18 94 C 2 90 -6 108 14 109 C 34 110 50 95 66 95 C 76 95 78 104 66 107 / syrma
 1D067 / M 16 82 C 2 76 0 100 14 98 C 24 96 24 88 32 78 L 27 100 M 34 82 C 56 82 56 110 36 111 / chorevma neo
 1D068 / M 3 88 C 14 104 28 109 66 106 M 20 84 L 28 100 M 36 84 L 40 101 / epegerma
 1D069 / M 3 80 L 15 100 M 20 78 C 28 96 42 106 58 111 M 60 70 C 42 70 64 88 44 88 / seisma neo
-1D06A / M 3 109 L 26 90 C 36 96 46 106 64 108 M 38 99 L 24 110 / xiron klasma
+1D06A / M 2 107 C 16 107 26 90 36 90 C 48 90 54 108 66 107 C 74 106 74 97 68 97 M 42 94 L 26 108 / xiron klasma
 1D06B / M 42 60 C 30 58 12 68 12 72 C 40 78 58 90 50 108 M 62 70 C 44 82 36 104 4 107 / tromikopsifiston
 1D06C / M 3 90 C 4 78 22 78 18 92 L 80 94 M 58 74 C 44 78 48 106 14 109 / psifistolygisma
 1D06D / M 3 90 C 4 78 22 78 18 92 L 82 94 M 56 76 L 30 76 C 46 86 64 100 48 111 / tromikolygisma
-1D06E / M 4 104 C 8 92 18 92 28 92 C 48 92 58 106 86 94 M 44 74 L 18 74 C 38 84 52 100 34 112 / tromikoparakalesma
+1D06E / M 5 92 L 3 101 C 14 95 28 92 40 95 C 56 100 64 106 86 94 M 46 74 L 22 74 C 40 82 52 100 32 113 / tromikoparakalesma
 1D06F / M 4 82 C 26 80 36 94 40 98 C 50 104 62 102 76 98 M 50 74 C 32 80 36 106 3 108 / psifistoparakalesma
 1D070 / M 3 66 C 14 72 26 68 40 68 L 28 86 C 48 76 62 88 82 92 M 72 72 L 48 72 C 66 86 76 98 50 111 / tromikosynagma
 1D071 / M 3 72 C 14 78 26 76 40 76 L 32 92 C 50 84 66 98 84 100 M 70 76 C 50 82 54 108 22 111 / psifistosynagma
-1D072 / M 3 82 L 58 82 L 44 111 M 14 97 L 76 97 L 67 111 / gorgosyntheton
-1D073 / M 3 86 L 9 74 M 20 74 C 20 84 30 84 64 84 L 50 113 M 22 99 L 82 99 L 73 113 / argosyntheton
-1D074 / M 3 86 C 4 72 24 72 20 84 L 66 84 L 52 113 M 26 99 L 84 99 L 75 113 / eteron argosyntheton
+1D072 / W .85 M 3 82 L 60 82 F 48 82 60 82 50 110 38 110 M 14 97 L 80 97 F 69 97 81 97 72 114 60 114 / gorgosyntheton
+1D073 / W .85 F 2 76 13 74 11 85 1 87 M 25 74 C 18 80 26 85 36 85 L 66 84 F 54 84 66 84 56 112 44 112 M 22 99 L 86 99 F 75 99 87 99 78 116 66 116 / argosyntheton
+1D074 / W .85 M 3 86 C 4 72 24 72 20 84 L 68 84 F 56 84 68 84 58 112 46 112 M 24 99 L 88 99 F 77 99 89 99 80 116 68 116 / eteron argosyntheton
 1D075 / M 3 106 C 14 98 28 104 44 100 C 64 96 64 76 53 76 C 41 76 40 96 58 100 C 74 104 106 92 110 108 M 24 92 L 26 110 M 78 92 L 80 110 / oyranisma neo
 1D076 / O 36 96 8 14 M 3 97 L 44 97 C 62 95 70 101 70 109 / thematismos eso
 1D077 / O 38 96 8 14 M 3 98 L 52 97 C 66 97 68 90 66 82 / thematismos exo
 1D078 / O 24 94 8 14 M 3 95 L 48 95 C 34 108 52 107 78 104 / thema aploun
 1D079 / O 18 90 8 13 M 3 90 L 44 90 L 38 104 L 90 104 O 65 104 7 12 / thes kai apothes
 1D07A / <cm 0 40 .85> <cm 0 65 .85> <cm 0 90 .85> / katavasma
-1D07B / M 4 110 L 5 104 C 24 94 54 94 80 108 O 41 96 11 11 / endofonon
+1D07B / M 5 98 L 3 107 C 20 103 34 96 48 98 C 64 101 70 110 84 107 L 85 101 O 46 98 10 11 / endofonon
 1D07C / M 3 92 C 18 113 44 113 62 92 / yfen kato
 1D07D / M 3 78 C 18 57 42 57 58 78 / yfen ano
-1D07E / M 2 70 L 56 70 M 29 58 L 29 82 / stavros
-1D07F / M 3 70 C 14 81 28 81 40 73 L 40 80 / klasma ano
-1D080 / D 7 90 .95 D 30 106 .95 / dipli archaion
+1D07E / M 2 70 L 60 70 F 23 58 36 58 37 82 24 82 / stavros
+1D07F / M 3 66 C 14 74 26 80 36 78 C 44 76 44 68 36 62 / klasma ano
+1D080 / <dm 9 90 1.2 1.2> <dm 32 104 1.2 1.2> / dipli archaion
 1D081 / M 7 80 L 14 109 M 3 104 C 16 94 46 96 58 76 / kratima archaion
 1D082 / M 3 88 C 14 86 20 100 28 104 C 42 108 54 106 70 104 M 28 88 L 12 108 / kratima allo
 1D083 / M 5 88 L 6 102 M 24 86 C 22 104 36 105 54 104 / kratima neo
-1D084 / M 3 92 L 60 92 M 38 92 L 38 109 / apoderma neo
-1D085 / D 10 98 1.5 / apli
-1D086 / D 8 100 1 D 34 100 1 / dipli
-1D087 / D 7 100 0.9 D 31 100 0.9 D 55 100 0.9 / tripli
-1D088 / D 6 100 0.85 D 29 100 0.85 D 52 100 0.85 D 75 100 0.85 / tetrapli
+1D084 / M 3 92 L 60 92 F 31 92 44 92 45 107 33 105 / apoderma neo
+1D085 / <dm 12 98 1.5 1.5> / apli
+1D086 / <dm 9 100> <dm 34 100> / dipli
+1D087 / <dm 8 100> <dm 32 100> <dm 56 100> / tripli
+1D088 / <dm 8 100 .9 .9> <dm 30 100 .9 .9> <dm 52 100 .9 .9> <dm 74 100 .9 .9> / tetrapli
 1D089 / M 3 62 C 14 42 34 42 46 62 D 24 72 1 / koronis
-1D08A / <lei 0 0> D 30 72 1.1 / leimma enos chronou
-1D08B / <lei 0 0> D 28 72 0.9 D 51 72 0.9 / leimma dyo chronon
-1D08C / <lei 0 0> D 27 72 0.8 D 49 72 0.8 D 71 72 0.8 / leimma trion chronon
-1D08D / <lei 0 0> D 27 72 0.8 D 48 72 0.8 D 69 72 0.8 D 90 72 0.8 / leimma tessaron chronon
-1D08E / <lei 0 0> D 32 78 1.1 <gg 22 46> / leimma imiseos chronou
+1D08A / <lei 0 0> <dm 30 76> / leimma enos chronou
+1D08B / <lei 0 0> <dm 28 76> <dm 50 76> / leimma dyo chronon
+1D08C / <lei 0 0> <dm 27 76 .9 .9> <dm 47 76 .9 .9> <dm 67 76 .9 .9> / leimma trion chronon
+1D08D / <lei 0 0> <dm 27 76 .9 .9> <dm 47 76 .9 .9> <dm 67 76 .9 .9> <dm 87 76 .9 .9> / leimma tessaron chronon
+1D08E / <lei 0 0> <dm 32 80> <gg 22 46> / leimma imiseos chronou
 1D08F / <gg 0 70> / gorgon neo ano
 1D090 / D 5 78 .9 <gg 18 76> / gorgon parestigmenon aristera
 1D091 / <gg 0 76> D 56 78 .9 / gorgon parestigmenon dexia
@@ -181,16 +184,16 @@
 1D0AA / M 3 80 C 18 78 19 104 32 109 M 15 92 L 3 109 M 34 80 L 60 80 M 46 80 C 42 108 50 108 56 104 O 72 98 9 10 M 102 88 C 88 90 106 104 94 111 / martyria legetos ichos
 1D0AB / M 4 48 C 22 44 23 72 40 80 M 21 60 L 4 80 M 2 90 L 44 90 M 13 90 L 12 112 M 33 90 L 35 112 / martyria plagios ichos
 1D0AC / M 4 78 C 4 92 14 94 24 93 M 32 78 C 32 92 42 94 54 93 / isakia telous ichimatos
-1D0AD / M 3 80 C 16 76 26 82 20 96 M 32 80 C 46 76 56 84 48 98 / apostrofoi telous ichimatos
+1D0AD / M 3 80 C 18 82 28 90 31 97 F 27 88 39 92 36 104 20 101 M 32 80 C 47 82 57 90 60 97 F 56 88 68 92 65 104 49 101 / apostrofoi telous ichimatos
 1D0AE / M 52 46 C 46 62 36 66 20 68 M 12 82 L 40 82 M 4 95 L 16 101 M 26 95 C 40 94 38 102 32 111 / fanerosis tetrafonias
-1D0AF / M 3 78 L 54 78 D 28 95 .8 D 50 102 .8 / fanerosis monofonias
-1D0B0 / M 3 82 C 22 82 36 72 56 80 D 34 98 .8 D 56 104 .8 / fanerosis difonias
+1D0AF / M 3 77 C 14 84 40 78 60 82 <dm 38 96 .9 .9> <dm 53 104 .9 .9> / fanerosis monofonias
+1D0B0 / M 3 84 C 22 86 36 72 58 78 <ks 36 88 .7 .6> <ks 52 86 .7 .6> / fanerosis difonias
 1D0B1 / M 4 84 C 4 102 20 74 26 90 L 34 109 L 64 82 / martyria varys ichos
 1D0B2 / M 4 78 C 4 94 18 68 24 84 L 32 102 L 52 86 C 38 90 38 68 52 68 C 60 68 58 80 52 86 L 74 68 M 56 86 C 68 96 70 104 68 112 M 42 48 L 48 57 M 58 48 L 64 57 / martyria protovarys ichos
 1D0B3 / <1D0AB 0 14 .88 .88> <1D0A8 50 14 .88 .88> M 58 44 L 63 52 M 72 44 L 77 52 / martyria plagios tetartos ichos
-1D0B4 / M 11 96 C -6 74 38 66 34 92 L 38 109 / gorthmikon n aploun
+1D0B4 / M 17 92 C 2 96 0 74 18 74 C 38 74 34 90 35 100 C 35 109 42 111 50 108 / gorthmikon n aploun
 1D0B5 / M 5 66 L 5 98 C 6 114 24 108 26 88 C 27 109 32 109 42 107 / gorthmikon n diploun
-1D0B6 / M 28 36 L 10 48 L 26 56 L 7 68 L 23 76 L 3 88 C 24 82 34 90 42 98 / enarxis kai fthora vou
+1D0B6 / M 34 32 L 12 46 L 34 52 L 9 66 L 30 72 L 3 90 C 24 82 44 86 56 100 / enarxis kai fthora vou
 1D0B7 / M 3 106 C 18 104 18 92 22 80 C 32 106 68 106 78 80 C 82 92 82 104 97 106 D 22 74 1.1 D 78 74 1.1 O 50 70 14 12 M 50 58 L 50 114 / imifonon
 1D0B8 / M 3 106 C 18 104 18 92 22 80 C 32 106 68 106 78 80 C 82 92 82 104 97 106 D 22 74 1.1 D 78 74 1.1 O 50 70 14 12 M 50 46 L 50 114 M 50 46 C 50 26 68 26 66 38 C 64 46 56 48 50 48 / imifthoron
 1D0B9 / M 3 98 C 12 100 16 92 20 84 O 28 74 10 10 M 34 66 C 38 48 58 52 48 62 C 44 66 38 66 34 66 / fthora archaion deyterou ichou
@@ -213,44 +216,44 @@
 1D0CA / O 34 92 8 15 M 2 92 L 46 92 C 64 90 74 96 74 108 M 54 80 L 53 106 / chroa spathi
 1D0CB / M 4 82 C 0 106 16 100 22 84 O 32 72 12 13 / fthora i yfesis tetartimorion
 1D0CC / M 3 74 L 17 92 M 3 92 L 16 78 M 16 96 C 24 96 28 88 30 80 O 40 70 12 12 M 49 61 L 62 46 / fthora enarmonios antifonia
-1D0CD / M 4 82 C 0 110 20 104 28 78 O 40 66 12 13 M 12 82 L 32 102 / yfesis tritimorion
-1D0CE / O 15 98 12 11 M 24 90 L 38 74 C 48 62 36 54 28 62 M 22 70 L 42 88 / diesis tritimorion
-1D0CF / O 15 98 12 11 M 24 90 C 38 82 46 66 34 62 L 26 66 / diesis tetartimorion
-1D0D0 / O 15 98 12 11 M 24 90 L 42 72 / diesis apli dyo dodekata
-1D0D1 / O 15 98 12 11 M 24 90 L 48 66 M 30 70 L 44 84 / diesis monogrammos tessera dodekata
-1D0D2 / O 15 98 12 11 M 24 90 L 58 56 M 28 72 L 42 86 M 41 59 L 55 73 / diesis digrammos ex dodekata
+1D0CD / M 8 83 C -2 108 24 106 30 78 O 42 66 15 13 M 14 82 L 36 103 / yfesis tritimorion
+1D0CE / O 17 94 15 12 M 27 85 L 40 73 C 52 62 40 54 32 61 M 25 68 L 45 88 / diesis tritimorion
+1D0CF / O 17 94 15 12 M 27 85 C 42 78 48 60 36 58 L 27 62 / diesis tetartimorion
+1D0D0 / O 17 95 15 11 M 27 87 L 46 71 / diesis apli dyo dodekata
+1D0D1 / O 17 95 15 11 M 27 87 L 52 65 M 32 69 L 48 85 / diesis monogrammos tessera dodekata
+1D0D2 / O 17 95 15 11 M 27 87 L 60 58 M 28 74 L 42 90 M 42 60 L 56 77 / diesis digrammos ex dodekata
 1D0D3 / O 15 98 12 11 M 24 90 L 70 44 M 27 73 L 41 87 M 40 60 L 54 74 M 53 47 L 67 61 / diesis trigrammos okto dodekata
-1D0D4 / O 36 60 12 11 M 27 68 L 5 90 / yfesis apli dyo dodekata
-1D0D5 / O 40 56 12 11 M 31 64 L 5 90 M 10 71 L 24 85 / yfesis monogrammos tessera dodekata
-1D0D6 / O 50 50 12 11 M 41 58 L 5 94 M 10 75 L 24 89 M 23 62 L 37 76 / yfesis digrammos ex dodekata
-1D0D7 / O 61 42 12 11 M 52 50 L 5 97 M 8 80 L 22 94 M 21 67 L 35 81 M 34 54 L 48 68 / yfesis trigrammos okto dodekata
-1D0D8 / O 15 94 12 11 M 15 83 L 15 52 M 2 67 L 28 67 / geniki diesis
-1D0D9 / O 15 60 12 11 M 15 71 L 15 102 M 2 87 L 28 87 / geniki yfesis
+1D0D4 / O 38 60 15 11 M 28 69 L 6 90 / yfesis apli dyo dodekata
+1D0D5 / O 42 57 15 11 M 32 65 L 6 90 M 10 70 L 26 86 / yfesis monogrammos tessera dodekata
+1D0D6 / O 52 51 15 11 M 42 59 L 6 94 M 10 75 L 25 91 M 25 61 L 40 77 / yfesis digrammos ex dodekata
+1D0D7 / O 63 43 15 11 M 53 51 L 6 97 M 7 81 L 21 95 M 20 68 L 34 82 M 33 55 L 47 69 / yfesis trigrammos okto dodekata
+1D0D8 / O 18 95 16 11 M 18 84 L 18 56 M 3 69 L 33 69 / geniki diesis
+1D0D9 / O 18 59 16 11 M 18 70 L 18 98 M 3 85 L 33 85 / geniki yfesis
 1D0DA / M 4 72 L 4 100 / diastoli apli mikri
 1D0DB / M 4 48 L 4 102 / diastoli apli megali
 1D0DC / M 4 72 L 4 102 M 21 72 L 21 102 / diastoli dipli
 1D0DD / M 3 78 C 14 60 36 60 48 78 M 25 80 L 25 104 / diastoli theseos
-1D0DE / O 15 96 12 12 / simansis theseos
-1D0DF / O 15 96 12 12 D 15 70 .75 / simansis theseos disimou
-1D0E0 / O 15 96 12 12 D 4 70 .7 D 26 70 .7 / simansis theseos trisimou
-1D0E1 / O 22 96 12 12 D 0 70 0.7 D 22 70 0.7 D 44 70 0.7 / simansis theseos tetrasimou
-1D0E2 / M 6 84 L 6 108 / simansis arseos
-1D0E3 / M 6 84 L 6 108 D 6 66 .75 / simansis arseos disimou
-1D0E4 / M 14 84 L 14 108 D 3 66 .7 D 25 66 .7 / simansis arseos trisimou
-1D0E5 / M 22 84 L 22 108 D 0 66 0.7 D 22 66 0.7 D 44 66 0.7 / simansis arseos tetrasimou
+1D0DE / O 18 96 16 12 / simansis theseos
+1D0DF / O 18 97 16 11 D 18 72 .8 / simansis theseos disimou
+1D0E0 / O 18 97 16 11 D 7 72 .8 D 29 72 .8 / simansis theseos trisimou
+1D0E1 / O 22 97 16 11 D 2 72 .8 D 22 72 .8 D 42 72 .8 / simansis theseos tetrasimou
+1D0E2 / F 1 84 17 84 15 95 16 109 0 107 / simansis arseos
+1D0E3 / F 2 84 15 83 12 95 13 108 1 107 D 8 68 .8 / simansis arseos disimou
+1D0E4 / F 9 84 22 83 19 95 20 108 8 107 D 4 68 .8 D 25 68 .8 / simansis arseos trisimou
+1D0E5 / F 17 84 30 83 27 95 28 108 16 107 D 1 68 .75 D 22 68 .75 D 43 68 .75 / simansis arseos tetrasimou
 1D0E6 / M 4 110 L 4 78 L 48 78 M 21 110 L 21 93 L 54 93 / digramma gg
-1D0E7 / O 17 98 12 11 M 3 74 C 14 72 22 84 24 89 M 9 90 C 18 78 32 74 50 68 / diftoggos ou
+1D0E7 / O 14 98 11 10 M 3 76 C 14 76 22 86 24 95 M 8 88 C 20 80 38 82 54 72 / diftoggos ou
 1D0E8 / M 46 76 L 14 76 C 0 78 0 93 16 93 C 32 93 34 101 28 110 / stigma
 1D0E9 / M 2 72 L 50 72 M 15 72 L 14 98 M 37 72 L 39 98 / arktiko pa
 1D0EA / M 6 110 L 6 74 C 6 60 26 62 24 74 C 23 82 16 84 11 84 C 30 84 30 107 16 107 C 10 107 6 103 6 98 / arktiko vou
-1D0EB / M 6 100 L 6 74 L 40 74 / arktiko ga
+1D0EB / M 3 76 L 44 76 F 4 76 20 76 22 100 8 100 / arktiko ga
 1D0EC / M 21 68 L 3 100 L 40 100 Z / arktiko di
 1D0ED / M 6 68 L 6 100 M 30 70 L 7 86 L 31 100 / arktiko ke
-1D0EE / M 4 72 L 34 72 L 5 100 L 37 100 / arktiko zo
-1D0EF / M 4 70 L 19 100 L 35 70 / arktiko ni
-1D0F0 / M 4 72 L 19 95 M 27 72 L 42 95 / kentimata neo meso
-1D0F1 / M 5 54 L 20 79 / kentima neo meso
-1D0F2 / M 4 84 L 19 107 M 27 84 L 42 107 / kentimata neo kato
-1D0F3 / M 5 82 L 20 107 / kentima neo kato
-1D0F4 / M 3 90 C 14 101 28 101 40 93 L 40 100 / klasma kato
+1D0EE / M 5 74 L 36 74 L 6 98 L 38 98 / arktiko zo
+1D0EF / M 3 77 C 12 72 18 90 20 103 C 21 92 32 72 42 77 / arktiko ni
+1D0F0 / <ks 0 72> <ks 23 72> / kentimata neo meso
+1D0F1 / <kn 0 53> / kentima neo meso
+1D0F2 / <ks 0 84> <ks 23 84> / kentimata neo kato
+1D0F3 / <kn 0 80> / kentima neo kato
+1D0F4 / M 3 90 C 14 98 26 104 36 102 C 44 100 44 92 36 86 / klasma kato
 1D0F5 / <gg 0 92> / gorgon neo kato
