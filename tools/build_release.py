@@ -6,6 +6,7 @@ TTF); a font that fails stops the release. Output: build/release/
     Arbux-<version>-OTF.zip      single-weight OpenType (CFF) fonts, for design and print apps
     Arbux-<version>-WOFF2.zip    web fonts
     Arbux-<version>-sources.zip  editable UFO masters and designspace files
+    Arbux-<version>-Preview-*.zip  the overseas scripts, for people to try and check (tools/build_previews.py)
     notes.md                     the release text
 
     python3 tools/build_release.py                 # pack
@@ -16,6 +17,7 @@ from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
+import build_previews
 import build_var as bv
 from build_static import style_name, weights
 from webfonts import GROUPS, PARTS, parts, release_css
@@ -170,6 +172,8 @@ def main(argv=None):
     web += [(f"{ROOT}/build/web/arbux.css", "arbux.css"), (f"{ROOT}/web/arbux-zoom.js", "arbux-zoom.js")]
     pack("WOFF2", web, WEB.format(groups="\n".join(f"  -{n:<12} {what}" for n, what, *_ in GROUPS)))
     pack("sources", src)
+    previews, look = build_previews.build(OUT); total = sum(n for _, _, n, _ in previews)
+    rows = "\n".join(f"| {file} | {what}: {n} fonts, {characters:,} characters |" for file, what, n, characters in previews)
     open(f"{OUT}/notes.md", "w").write(f"""An original font family built to be easy to read, on screens, in long text and at any zoom level.
 
 - **Arbux Sans** and **Arbux Mono**, upright and italic, in seven weights that adjust themselves from tiny to large text.
@@ -193,6 +197,18 @@ def main(argv=None):
 | Arbux-{VERSION}-WOFF2.zip | Websites and web apps |
 | Arbux-{VERSION}-sources.zip | Editing the letter shapes in a font editor |
 
+## Previews of other writing systems
+
+⚠️ **These {total} fonts are not finished.** They are drawn and pass most automatic checks, but nobody who reads these scripts has approved them yet, so some letters may be wrong. {look} of them have a check with a remark. Don't use them where a wrong letter matters. They are separate fonts, each called "Arbux … Preview", and the main fonts don't change if you leave them out.
+
+| Download | What is in it |
+|---|---|
+{rows}
+
+Each download lists its fonts and the **known weak spots** of every one. **Do you read one of these scripts?** [Tell us what looks wrong](https://github.com/{REPO}/issues).
+
+## Installing
+
 **To install:** unzip the TTF file, open the fonts in the `variable` folder and choose Install. For the emoji, do the same in the `colour` folder. If an older Arbux is installed, remove it first.
 
 This is an early version, so letter shapes and spacing may still change before 1.0.
@@ -203,6 +219,7 @@ This is an early version, so letter shapes and spacing may still change before 1
 - Arbux Easy Read and Arbux Joined are new, and no dyslexic readers, children or schools have tested them yet. Neither has been tried in Word.
 - Changing the letter spacing of Arbux Joined can pull its joins apart.
 - The emoji have only been tested in Chrome's engine so far, not in Safari, Word or on a phone. Apps that can't show colour fonts draw them in one colour.
+- The preview fonts come as variable TrueType fonts only: no web fonts, no single-weight files and no italics yet. Apps that can't use variable fonts show the regular weight.
 - On web pages, keycap emoji such as 1️⃣ come from the reader's device.
 - The style that shows hidden characters (`ss03`) has only been tested in Chrome's engine. On web pages it misses some of them after a letter outside the everyday file, such as a Greek one.
 

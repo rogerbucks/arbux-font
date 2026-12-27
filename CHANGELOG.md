@@ -2,6 +2,12 @@
 
 What changed in each release. `tools/build_release.py` copies the section for the version being released into its notes, and stops if there isn't one.
 
+## 0.500
+
+- **Previews of 195 more fonts, in three downloads:** every other writing system in Unicode, from Arabic, Hindi, Thai, Korean, Chinese and Japanese to hieroglyphs and cuneiform. All are drawn for Arbux. They are clearly marked as previews, because people who read them have not checked them yet, and each download lists the known weak spots.
+- **Every visible character of Unicode 18 is now in one of the downloads:** 172,372 of them, counting the previews.
+- **Arbux Sans, Mono, Easy Read, Joined, Micro and Colour look the same as in 0.400.** Only their version number is new.
+
 ## 0.400
 
 - **New font, Arbux Easy Read:** for dyslexic readers, children and schools, and for small print. It is Arbux Sans with b d p q that are not mirror images, a simple a with a small tail that keeps it apart from o, and more room between letters and words. You pick it by name, in any app, with no settings to find.

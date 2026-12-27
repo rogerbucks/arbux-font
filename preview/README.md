@@ -1,7 +1,7 @@
 # Preview fonts: scripts still being checked
 
 ⚠️ **Not finished.** Each file here is one overseas script, drawn for Arbux and waiting for native readers or specialists to approve it.
-Shapes can still change. These fonts are not part of Arbux Sans, not in `web/arbux.css` and not in the releases.
+Shapes can still change. These fonts are not part of Arbux Sans and not in `web/arbux.css`. Releases carry them as three separate downloads marked Preview.
 
 - **To try one:** open its `.ttf` and press Install. It appears in your apps as "Arbux … Preview", for example "Arbux Hebrew Preview".
 - **Known weak spots:** one file for each script in [`docs/known-misses/`](../docs/known-misses). No file means that every automatic check passes.

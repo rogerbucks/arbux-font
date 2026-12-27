@@ -6,7 +6,7 @@ name: Release
 
 on:
   pull_request:
-    paths: [.github/workflows/release.yml, tools/build_release.py, tools/build_static.py, tools/build_colour.py, tools/export_ufo.py]
+    paths: [.github/workflows/release.yml, tools/build_release.py, tools/build_static.py, tools/build_colour.py, tools/export_ufo.py, tools/build_previews.py, tools/test_install.py]
   workflow_dispatch:
     inputs:
       draft:
@@ -68,7 +68,9 @@ jobs:
           python tools/qa_optimise.py
           python tools/qa_colour.py
           python tools/qa_integrity.py
-      - name: Check every font and pack the downloads
+      - name: Every visible character of Unicode is in one of the downloads
+        run: python tools/qa_coverage.py
+      - name: Check every font and pack the downloads, the overseas previews too
         run: |
           python tools/build_release.py
           cat build/release/notes.md >> "$GITHUB_STEP_SUMMARY"
@@ -78,9 +80,35 @@ jobs:
           path: build/release/
           retention-days: 7
 
+  install:
+    name: Fonts install on ${{ matrix.name }}
+    needs: build
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: a Mac, os: macos-15, needs: pyobjc-framework-CoreText==13.1}
+          - {name: Windows, os: windows-2025, needs: ""}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -q fonttools ${{ matrix.needs }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - name: Install every font and draw a letter with it
+        run: python tools/test_install.py release
+
   publish:
     name: Make the draft release
-    needs: build
+    needs: [build, install]
     if: github.event_name == 'workflow_dispatch' && inputs.draft && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10

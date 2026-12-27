@@ -9,6 +9,7 @@ Installable fonts and editable design files are attached to each
 | `Arbux-<version>-OTF.zip` | Single-weight OpenType (CFF) fonts, for design and print apps |
 | `Arbux-<version>-WOFF2.zip` | Web fonts, the same designs as `fonts/` |
 | `Arbux-<version>-sources.zip` | Every master as a UFO (`.ufoz`), with designspace files |
+| `Arbux-<version>-Preview-Living-scripts.zip`, `-Preview-Chinese-and-Japanese.zip`, `-Preview-Ancient-and-historic.zip` | The overseas scripts in `preview/`, which native readers have not approved yet. Each zip has a list of its fonts and their known weak spots |
 
 Each zip carries the licence. The TTF and OTF zips also have install steps.
 
@@ -22,6 +23,14 @@ Each zip carries the licence. The TTF and OTF zips also have install steps.
 Never publish a release by hand or by pushing a tag: it would have no files, and once releases are locked none can be added.
 
 The version in `VERSION` is what apps show, so raise it for every release.
+
+## The previews
+
+✅ Roger, 2026-12-27: overseas previews go into the release as three separate downloads, clearly marked, and the main fonts stay as they are.
+`tools/build_previews.py` takes the fonts from `preview/`, gives them the release's version and writes both lists from `docs/`, so nothing is kept up by hand. A new script
+goes with the living ones unless the file names it as historic or Chinese. Before a release, run all scripts once (Actions, Checks, Run workflow, `all`): it shows that `preview/` still matches the drawings.
+
+The workflow then installs every variable font, previews included, on a Mac and on Windows and draws a letter with each (`tools/test_install.py`). The draft is made only if that works.
 
 ## Locked releases
 

@@ -264,7 +264,7 @@ def main(italic=False):
 
 RAW = {}             # italic -> (wght, opsz) -> glyph -> unrounded (points, endPts, types), for slim.py
 FEA = {}             # feature code per master (kept for the UFO sources)
-VERSION = 0.400
+VERSION = 0.500
 
 
 def finalize(font, family, style, ps_family=None):

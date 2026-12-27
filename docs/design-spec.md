@@ -170,6 +170,8 @@ small print values. None of them has been tested with readers. Sizes are at 100%
   Osmanya, Sora Sompeng, Mro, Wancho, Toto, Bassa Vah, Nag Mundari, Elbasan, Warang Citi, Sunuwar, Pau Cin Hau, Vai, Thaana, N'Ko, Adlam,
   Hanifi Rohingya, New Tai Lue, Tai Viet, Sundanese, Limbu, Meetei Mayek, Lepcha, Cham, Mandaic, Batak, Yezidi, Tangsa, Pahawh Hmong, Nyiakeng Puachue Hmong, Syloti Nagri, Saurashtra, Gunjala Gondi, Masaram Gondi, Chakma, Todhri, those listed in `docs/overseas/`, Medefaidrin, Tai Le, Kayah Li, Rejang, Buginese, Tagalog, Hanunoo, Buhid and Tagbanwa.
   Checks and status: `overseas-scripts.md`.
+- ✅ **Roger, 2026-12-27:** releases carry the previews as three separate downloads (living scripts, Chinese and Japanese, ancient and historic), marked as not
+  yet checked by native readers. The main fonts don't change. 💡 Claude: which script goes in which download (`tools/build_previews.py`).
 - ✅ **Roger, 2026-12-25:** every script in Unicode ("Fully unicode"), one after another. A plain text file beside each new
   script says what each character must look like, and the font is checked against it (`scripts/`).
 - ✅ **Roger, 2026-12-25:** Arabic goes in as it is, and drawn scripts are marked "For review" until native readers approve them.
