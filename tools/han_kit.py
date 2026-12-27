@@ -151,11 +151,12 @@ def fill(module, n, light=1.0):
     from square import letter, ADVANCE
     parts, _ = load_parts(); chars = layout(n)
 
-    def one(ps):
+    def one(c, ps):
         text = "; ".join(joined([moved(s, m) for k, m in ps for s in parts[k]]))
         x = [float(a) for a, _ in NUM.findall(text)]; lo, hi = min(x), max(x)
-        return lambda P: (letter(P, [(text, clear(P, lo, hi))], light, even=True), {})
-    module.update(LETTERS={f"uni{ord(c):04X}" if ord(c) < 0x10000 else f"u{ord(c):05X}": (ord(c), one(ps)) for c, (_, ps) in chars.items()}, MARKS={}, COMPOSED={}, SIDES={}, KERNED=[],
+        fine = n != "signs" and n > 5 and (text.count(";") > 46 or c in "𰻞𰻝")           # the most crowded characters: finer lines, or its gaps close
+        return lambda P: (letter(P, [(text, clear(P, lo, hi))], (28 + 0.09 * P.W) / P.W if fine else light, 1 if fine else 0.6, even=True), {})
+    module.update(LETTERS={f"uni{ord(c):04X}" if ord(c) < 0x10000 else f"u{ord(c):05X}": (ord(c), one(c, ps)) for c, (_, ps) in chars.items()}, MARKS={}, COMPOSED={}, SIDES={}, KERNED=[],
                   METRICS=(1000, -250), WORDS={ord(c): words(made) for c, (made, _) in chars.items()}, height=lambda P: P.cap, anchors=lambda *a: {}, advance=lambda n: ADVANCE, UNSEEN_OK=True, COUNT_ONLY=True, ONE_WIDTH=True, FOLD=True)
     return chars
 
