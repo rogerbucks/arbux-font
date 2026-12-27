@@ -62,6 +62,11 @@ def windows(fonts):
     return bad
 
 
+def numbers(x):
+    """Every number in a rectangle, however the Mac's Python bridge nests it."""
+    return [] if x is None else [x] if isinstance(x, (int, float)) else [n for y in x for n in numbers(y)]
+
+
 def mac(fonts):
     import CoreText as ct
     home = os.path.expanduser("~/Library/Fonts"); os.makedirs(home, exist_ok=True); bad = []
@@ -81,7 +86,7 @@ def mac(fonts):
         else:
             units = len(f["char"].encode("utf-16-le")) // 2; ok, glyphs = ct.CTFontGetGlyphsForCharacters(font, f["char"], None, units)
             box = ct.CTFontGetBoundingRectsForGlyphs(font, 0, glyphs[:1], None, 1) if ok else None
-            if not ok or glyphs[0] != f["glyph"] or not box.size.width:
+            if not ok or glyphs[0] != f["glyph"] or not any(numbers(box)):
                 bad.append(f"{f['ps']}: the Mac doesn't draw U+{ord(f['char']):04X}")
     return bad
 
