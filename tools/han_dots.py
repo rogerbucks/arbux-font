@@ -57,6 +57,20 @@ def measure(forms, x, width, line):
     return out
 
 
+def lowered(row):
+    """The character pressed 3% lower under a dot at its top, and the dot 1% higher, so that the dot stands clear at small sizes."""
+    dots = [m for m in re.finditer(r" 丶v:(-?\d+),(-?\d+),(\d+),(\d+)", row) if int(m[2]) < 150]
+    if not dots:
+        return row
+
+    def move(m):
+        part, x, y, w, h = m[1], *map(int, m.groups()[1:])
+        if part == "丶v" and y < 150:
+            top = y - 10; return f" {part}:{x},{top},{w},{round(.97 * (y + h) + 30) - top}"
+        return f" {part}:{x},{round(.97 * y + 30)},{w},{round(.97 * h)}"
+    return re.sub(r" ([^ :]+):(-?\d+),(-?\d+),(\d+),(\d+)", move, row)
+
+
 def main(number, only=None):
     path = f"{HERE}/han/layout_{number}.txt"; lines = open(path, encoding="utf8").read().split("\n"); found = r" (宀|亠|穴t?):(-?\d+),(-?\d+),(\d+),(\d+)(?!\d| 丶v)"
     carry = carriers() if number < 6 else {}; standing = r"(?<= )(" + "|".join(map(re.escape, sorted(carry, key=len, reverse=True))) + r"):(-?\d+),(-?\d+),(\d+),(\d+)(?!\d| 丶v)"
@@ -88,6 +102,7 @@ def main(number, only=None):
             return f" 丶v:{x},{round(line - dot)},{w},{round(dot)} {part}:{x},{y},{w},{h}"
         l = l[0] + re.sub(standing, taller, l[1:]) if carry else l
         lines[i] = l[0] + re.sub(LOOSE, lambda m: loose(m) if int(m[3]) > 900 else m[0], re.sub(found, better, l[1:]))
+        if number < 6 and l[0] in changed: lines[i] = l[0] + lowered(lines[i][1:])
     open(path + ".new", "w", encoding="utf8").write("\n".join(lines)); os.replace(path + ".new", path)
     print(f"set {number}: {len(want)} characters with a roof, {len(set(changed))} dots made as tall as in the charts or published fonts")
     return "".join(dict.fromkeys(changed))

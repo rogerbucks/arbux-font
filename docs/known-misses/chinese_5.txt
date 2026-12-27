@@ -1,4 +1,2 @@
 # Chinese 5: checks not passed yet. check | most misses allowed | reason
-description | 27 | A stroke out of place. The two published fonts that have this block come from one maker, so they agree more than fonts by different makers do. All were looked at, and the wrong ones drawn again. More in docs/overseas/japanese-chinese.md. strokes missing or out of place: 㸃 䢧 㝲 䮉 㕗 㵳 㶔 䈯 䰜 㘴 㪿 䄗 and more (published fonts: 5 of 6582, 5 of 6582, 0 of 2); Regular 26: 
 zoom | 1802 | Tiny steps where two strokes meet, seen only when enlarged about 15 times. 24 were looked at; none changes a character. More in docs/overseas/japanese-chinese.md. 㐇 㐈 㐉 㐊 㐋 㐍 㐎 㐏 㐐 㐑 㐒 㐓 and more
-shape | 9 | Look-alikes that differ in one small part. The two published fonts that have this block come from one maker and have 8 and 4.
