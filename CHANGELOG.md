@@ -16,6 +16,7 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **Steadier web pages:** `arbux.css` has a stand-in for each font, a font the device already has, scaled to fit. Paragraphs then rarely change height when Arbux arrives: about 8 in 100 in our test, against 87.
 - **Arbux Joined has thin joins that look written by hand.** They ease out of each letter and press into the next, so it is easier to see what is letter and what is join.
 - **Look-alike letters now block a change on GitHub** instead of only warning.
+- **Letters that looked alike are further apart:** the bar | is taller than l, the bold 0 of Arbux Mono is narrower than O, its bold 5 differs more from S, and the capital I of Arbux Micro no longer reads as J.
 
 ## 0.500
 
