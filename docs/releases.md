@@ -13,6 +13,36 @@ Installable fonts and editable design files are attached to each
 
 Each zip carries the licence. The TTF and OTF zips also have install steps.
 
+## What 1.0 means
+
+✅ Roger, 2026-12-28: each font reaches 1.0 on its own, when it passes its own checks. Arbux Sans and Arbux Mono go first. The others stay labelled "preview" until they pass.
+
+**A preview can be downloaded and used now,** under the same free licence. The label means that its checks by people or on real devices are not finished, so its shapes and spacing may still change.
+
+💡 Claude: the checks below, sorted by font from the list Roger agreed to in [#144](https://github.com/rogerbucks/arbux-font/issues/144).
+
+**Every font**
+
+- The faults from the review of 0.500 that affect it are fixed.
+- It passes the automatic checks. Any known problem left is written down with a reason.
+- It has been tried in Microsoft Word on Mac and Windows ([#145](https://github.com/rogerbucks/arbux-font/issues/145)), at small sizes on Windows ([#146](https://github.com/rogerbucks/arbux-font/issues/146)), and in Safari, on an iPhone and in Mac apps ([#147](https://github.com/rogerbucks/arbux-font/issues/147)).
+- The free trademark registers have been searched for the name Arbux ([#173](https://github.com/rogerbucks/arbux-font/issues/173)). Roger decided against a lawyer.
+
+**And for each font**
+
+| Font | Also needs |
+|---|---|
+| **Arbux Sans** | A type designer's review ([#148](https://github.com/rogerbucks/arbux-font/issues/148)), reader results ([#149](https://github.com/rogerbucks/arbux-font/issues/149)), and its spacing and weight settled ([#150](https://github.com/rogerbucks/arbux-font/issues/150), [#152](https://github.com/rogerbucks/arbux-font/issues/152)) |
+| **Arbux Mono** | Nothing more: it shares its design with Sans, so changes from the review of Sans are carried over first |
+| **Arbux Easy Read** | Results from dyslexic readers and children ([#149](https://github.com/rogerbucks/arbux-font/issues/149)). It is made from Sans, so Sans passes first |
+| **Arbux Joined** | Results from dyslexic readers and children ([#149](https://github.com/rogerbucks/arbux-font/issues/149)), and joins that work in Word ([#145](https://github.com/rogerbucks/arbux-font/issues/145)) |
+| **Arbux Micro** | Nothing more |
+| **Arbux Colour** | Nothing more |
+| **Each living script** | Approval by native readers ([#151](https://github.com/rogerbucks/arbux-font/issues/151)) |
+| **Each ancient or historic script** | Approval by a specialist ([#154](https://github.com/rogerbucks/arbux-font/issues/154)) |
+
+A new font gets a row here in the pull request that adds it. All fonts share one version number today: [#179](https://github.com/rogerbucks/arbux-font/issues/179) changes that before the first one reaches 1.0.
+
 ## Making a release
 
 1. Set `VERSION` in `tools/build_var.py`, add a section for it to `CHANGELOG.md` (it goes into the release notes), run `tools/build_all.py` and merge the rebuilt fonts.
