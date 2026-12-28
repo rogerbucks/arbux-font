@@ -11,8 +11,8 @@ one by the language of the text (idea 7 of the ten design ideas; Roger, 2026-12-
 
 A web page says the language with `lang="ja"`, `zh-Hant`, `zh-Hans` or `ko`. An app takes it from the text's language setting.
 
-**What is drawn:** 3,844 extra drawings for 3,380 of the 27,584 characters in Chinese 1 to 5. A country gets a form only of characters in its own standard (Big5, JIS X 0213, KS X 1001).
-Before, the fonts mixed styles: 直 低 船 沿 雇 and 132 others had a neighbour's form among mainland ones. They have the mainland form now.
+**What is drawn:** 3,901 extra drawings for 3,415 of the 27,584 characters in Chinese 1 to 5. A country gets a form only of characters in its own standard (Big5, JIS X 0213, KS X 1001).
+Before, the fonts mixed styles: 直 低 船 沿 雇 and 139 others had a neighbour's form among mainland ones. They have the mainland form now.
 Also redrawn: 爲 and 21 characters that hold it, whose lower right had closed up.
 
 **How it works**
@@ -41,7 +41,7 @@ How many drawings each part leads to, and some of the characters.
 | Part | Forms | Who gets it | Examples |
 |---|---|---|---|
 | 艹 | 1048 | Taiwan, Hong Kong 1048 | 偏備冀募匿哎嘩 |
-| 言 | 374 | Japan 364, Korea 153 | 信儲獄瞻罰藷言訂唁訳証詑 |
+| 言 | 373 | Japan 364, Korea 153 | 信儲獄瞻罰藷言訂唁訳証詑 |
 | 辶 | 236 | Taiwan, Hong Kong 236 | 導巡槌漣篷糙縫腿 |
 | 辶 | 213 | Japan 154, Korea 106 | 導巡縫蓮迅迎近返槌漣蓬褪 |
 | ⺝ | 176 | Taiwan, Hong Kong 176 | 俏削厭哨啃娟婿宵 |
@@ -56,11 +56,12 @@ How many drawings each part leads to, and some of the characters.
 | 飠 | 75 | Taiwan, Hong Kong 75 | 蝕飢飯飲飴飼飽飾 |
 | 礻 | 71 | Japan 58, Korea 28 | 榊禰祆祓祕祧禊禝社祈祉祐 |
 | 戶w | 69 | Taiwan, Hong Kong 59, Korea 17 | 偏扁扇煽篇編肩遍房扉雇顧 |
-| 角 | 68 | Taiwan, Hong Kong 55, Japan 46, Korea 9 | 嘴懈蟹角解斛觴觸确触埆廨 |
+| 角 | 69 | Taiwan, Hong Kong 55, Japan 46, Korea 9 | 嘴懈蟹角解斛觴觸确触埆廨 |
 | 䒑 | 58 | Japan 38, Korea 27 | 倖坪執嬉平幸箭評抨砰苹嗝 |
 | 戸w | 51 | Japan 51 | 偏房扁扇扉煽篇編 |
-| 者 | 46 | Japan 33, Korea 23 | 儲堵屠睹箸藷賭躇奢暑曙渚 |
+| 者 | 47 | Japan 36, Korea 23 | 儲堵奢屠睹箸薯藷暑曙渚煮 |
 | 骨 | 45 | Japan 44, Korea 6 | 滑猾骨骸體髄髓榾磆骭骯骰 |
+| 㕣 | 42 | Taiwan, Hong Kong 42 | 商橘沿船裔鉛冏攜 |
 | 骨 | 41 | Taiwan, Hong Kong 41 | 滑猾骨骸髓榾骭骯 |
 | 令 | 40 | Japan 40, Korea 15 | 令伶冷嶺怜玲羚鈴岭拎齢呤 |
 | 月 | 40 | Taiwan, Hong Kong 40 | 望湖瑚筋糊肝肢胡 |
@@ -72,12 +73,13 @@ How many drawings each part leads to, and some of the characters.
 | 入 | 31 | Japan 23, Taiwan, Hong Kong 21, Korea 3 | 入瞞込叺圦杁糴鳰兦扖懣蹣 |
 | 刃 | 31 | Japan 17, Taiwan, Hong Kong 16 | 刃忍籾認靭剏劔扨綛荵仞涊 |
 | 翏 | 31 | Japan 31, Korea 6 | 寥廖戮謬繆膠僇勠嘐摎樛瘳 |
-| 丷 | 27 | Japan 21, Korea 11 | 商尊樽猶遵劑噂鱒墫撙躑遒 |
 | 俞 | 27 | Japan 23, Korea 13 | 愈逾偸喩揄楡瑜踰愉癒諭輸 |
 | 夋 | 25 | Japan 25, Korea 14 | 俊唆峻梭浚竣酸駿狻皴夋捘 |
 | 食 | 25 | Taiwan, Hong Kong 18, Japan 17, Korea 8 | 喰鱶湌飱餈食養餐饗瀁饔癢 |
+| 丷 | 25 | Japan 20, Korea 10 | 噂鱒墫撙躑遒鰌僔尊樽猶遵 |
 | 真 | 24 | Japan 24, Korea 4 | 填慎槙滇真鎮顛稹嗔癲瞋縝 |
 | 甚 | 23 | Japan 23, Korea 7 | 勘堪斟湛甚戡諶尠椹碪糂葚 |
+| 㕣 | 23 | Japan 23, Korea 6 | 商橘裔烱譎鷸冏攜劀氄潏獝 |
 | 次 | 22 | Taiwan, Hong Kong 22 | 咨姿次瓷羡茨諮資 |
 | 麻w | 22 | Taiwan, Hong Kong 22, Korea 5 | 摩磨靡魔麾糜蘑嬤縻蘼麼劘 |
 | 戸 | 18 | Japan 18 | 啓妒沪炉肇芦枦粐 |
@@ -101,7 +103,6 @@ How many drawings each part leads to, and some of the characters.
 | 半 | 6 | Korea 6 | 伴半拌畔泮絆 |
 | 己 | 6 | Japan 6 | 巽异港選 |
 | 呉 | 6 | Japan 6 | 虞誤茣蜈麌鋘 |
-| 㕣 | 5 | Korea 5 | 商裔烱譎鷸 |
 | 关 | 4 | Korea 2, Japan 2 | 朕送鎹眹 |
 | 死 | 4 | Taiwan, Hong Kong 4 | 死斃薨薧 |
 | 与 | 3 | Japan 3 | 与写泻 |

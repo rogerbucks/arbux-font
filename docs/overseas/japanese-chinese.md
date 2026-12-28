@@ -10,15 +10,15 @@ All **for review**: they wait for native readers. How the checks work: `../overs
 | Chinese 3, 2026-12-27 | 5,361 | none: no word list uses these characters | Rare characters, looked at less than Chinese 1 and 2 |
 | Chinese 4, 2026-12-27 | 5,362 | none: no word list uses these characters | 16 characters are in no published font we can reach, so their parts stand where we think best |
 | Chinese 5, 2026-12-27 | 6,592 | none: no word list uses these characters | Extension A: 10 characters are in no published font we can reach |
-| Chinese 6, 2026-12-27 | 8,544 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
-| Chinese 7, 2026-12-27 | 8,544 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
-| Chinese 8, 2026-12-27 | 8,544 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
-| Chinese 9, 2026-12-27 | 8,544 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
-| Chinese 10, 2026-12-27 | 8,544 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
-| Chinese 11, 2026-12-27 | 10,157 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
-| Chinese 12, 2026-12-27 | 8,637 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
+| Chinese 6, 2026-12-28 | 8,544 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
+| Chinese 7, 2026-12-28 | 8,544 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
+| Chinese 8, 2026-12-28 | 8,544 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
+| Chinese 9, 2026-12-28 | 8,544 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
+| Chinese 10, 2026-12-28 | 8,544 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
+| Chinese 11, 2026-12-28 | 10,157 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
+| Chinese 12, 2026-12-28 | 8,637 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
 | Chinese 13, 2026-12-27 | 9,131 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
-| Chinese 14, 2026-12-27 | 4,298 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
+| Chinese 14, 2026-12-28 | 4,298 | none: no word list uses these characters | Up to about 1 in 100 may have a fault. The most crowded characters fill in at the heaviest weights |
 | Old Kana, 2026-12-26 | 285 | matching: 11, 0, 0, passed (one trusted font) | All checks pass. The brush's thick and thin is left out, so tight loops close in bold |
 | Chinese signs, 2026-12-26 | 1,238 | matching: 378, 335, 291 (322, 314, 324) | Everything inside a ring is matched by its ring first, so the published fonts are mixed up as often. Half-size signs crowd in bold. The figures and letters in units are narrow |
 
@@ -150,10 +150,10 @@ dots on roofs (宀, 亠, 穴) the height they have in the charts. Run it after e
 | Check | Chinese 6 | Chinese 7 | Chinese 8 | Chinese 9 | Chinese 10 | Chinese 11 | Chinese 12 | Chinese 13 | Chinese 14 |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 Complete | 8,544 of 8,544 | 8,544 of 8,544 | 8,544 of 8,544 | 8,544 of 8,544 | 8,544 of 8,544 | 10,157 of 10,157 | 8,637 of 8,637 | 9,131 of 9,131 | 4,298 of 4,298 |
-| 3 Shape: look more like another character | Pass: 299 | Pass: 310 | Pass: 310 | Pass: 293 | Pass: 408 | Pass: 193 | Pass: 300 | Pass: 3 (it was 49) | Pass: 16 |
+| 3 Shape: look more like another character | Pass: 298 | Pass: 316 | Pass: 310 | Pass: 291 | Pass: 407 | Pass: 193 | Pass: 302 | Pass: 3 (it was 49) | Pass: 16 |
 | 4 Real text | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass |
-| Strokes: differ from the chart | Pass: 17 | Pass: 38 | Pass: 18 | Pass: 36 | Pass: 73 | Pass: 47 | Pass: 80 | Pass: 79 | Pass: 27 |
-| Zoomed in: tiny steps | **Not passed:** 2,390 | **Not passed:** 2,492 | **Not passed:** 3,097 | **Not passed:** 2,373 | **Not passed:** 3,791 | **Not passed:** 3,166 | **Not passed:** 2,603 | **Not passed:** 2,886 | **Not passed:** 1,435 |
+| Strokes: differ from the chart | Pass: 18 | Pass: 38 | Pass: 18 | Pass: 36 | Pass: 73 | Pass: 47 | Pass: 80 | Pass: 79 | Pass: 27 |
+| Zoomed in: tiny steps | **Not passed:** 2,382 | **Not passed:** 2,487 | **Not passed:** 3,093 | **Not passed:** 2,371 | **Not passed:** 3,787 | **Not passed:** 3,166 | **Not passed:** 2,601 | **Not passed:** 2,886 | **Not passed:** 1,433 |
 | Darkness, English = 1 | 1.33 | 1.34 | 1.35 | 1.35 | 1.38 | 1.34 | 1.34 | 1.33 | 1.35 |
 
 "Zoomed in" counts tiny steps where two strokes meet, which show only when enlarged about 15 times.
@@ -161,7 +161,7 @@ dots on roofs (宀, 亠, 穴) the height they have in the charts. Run it after e
 ## Redrawn, 2026-12-27
 Six fonts were gone over again: Chinese 1 to 5 and 13.
 - **The upright of 彐** was too short in 230 characters (扫 灵 寻 急 侵): the published list writes it as コ with a bar above, so the bar stood apart. It is one part now.
-  About 550 characters of the rare sets 6 to 12 and 14 may still have it.
+  On 2026-12-28 the same was done for 584 characters of the rare sets 6 to 12 and 14, among them those with 臼 split in two (興 與 學). All were looked at beside Unicode's charts.
 - **Wrong parts:** 真 where 眞 belongs (槇 鎭 巓), 日 where 囚 belongs (溫 榲 慍), and a few single characters. New parts stand in `tools/han/parts11.txt`.
 - **Dots on top.** `tools/han_dots.py` had never been run on sets 1 to 5, so the dot of 宀 亠 立 言 was a short stub. It is as tall as in the published fonts now, in 1,133 characters,
   and what stands under it is 3% lower. For these sets the script does both. Run it once after `han_fit.py`, only on the characters that were fitted again.

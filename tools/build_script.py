@@ -238,7 +238,7 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
         g.recalcBounds(fb.font["glyf"])
         if g.numberOfContours:
             metrics[n] = (metrics[n][0], g.xMin)
-    fb.setupHorizontalMetrics(metrics); up, low = (950, -250) if getattr(mod, "VERTICAL", False) else getattr(mod, "METRICS", (950, -250)); fb.setupHorizontalHeader(ascent=up, descent=low)
+    fb.setupHorizontalMetrics(metrics); up, low = (1075, -300) if getattr(mod, "VERTICAL", False) else getattr(mod, "METRICS", (950, -250)); fb.setupHorizontalHeader(ascent=up, descent=low)
     fb.setupNameTable({"familyName": family(script), "styleName": "Regular",
                        "copyright": "Copyright 2026 The Arbux Font Project Authors (https://github.com/rogerbucks/arbux-font)",
                        "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
@@ -248,7 +248,7 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
     if getattr(mod, "ONE_WIDTH", False):
         fb.font["OS/2"].panose.bFamilyType, fb.font["OS/2"].panose.bProportion = 2, 9      # every character has the same width
     fb.setupPost()
-    if getattr(mod, "VERTICAL", False):                     # the scripts that fill a square have the line height and the underline of Arbux Sans; the other previews get them in a change of their own
+    if getattr(mod, "VERTICAL", False):                     # the scripts that fill a square have the line height that Arbux Sans is moving to (nothing is cut off) and its underline; the other previews get them in a change of their own
         bv.lines(fb.font, p.W, p.xh)
     fea = f"languagesystem DFLT dflt;\nlanguagesystem {TAGS[script]} dflt;\n" + (mod.RULES if hasattr(mod, "features") else getattr(mod, "FEATURES", ""))
     if mod.MARKS:
