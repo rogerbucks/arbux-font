@@ -14,7 +14,7 @@ sums up the rest. Make that one required in the repository settings.
 | Font Bakery, Sans, Mono, Easy Read, Narrow and Joined | Same | Yes, on FAIL or ERROR |
 | No bumps, notches or kinks where strokes meet, also when a letter is very large (`qa_bumps.py`) | Same | Yes, for results not in `qa_bumps_known.txt`, and for listed ones that get worse |
 | Joined letters connect, and breaks stay apart (`qa_joined.py`) | Same | Yes |
-| Single-weight, Micro and Math fonts build | Same | Yes |
+| Single-weight, Micro and Math fonts build, and their everyday letters, Greek, Cyrillic and symbols are clean shapes for outlining (`qa_outlines.py`) | Same | Yes |
 | Colour emoji: all 3,963, and the game tiles, playing cards and Chinese chess pieces, are there, in colour, each as one picture (`qa_colour.py`), and Font Bakery | Same | Yes |
 | Nothing hidden, swapped or altered (`qa_integrity.py`): keyboard characters show their own shapes, no default letter changes, no unexpected text or data, and the web fonts in `fonts/` match the drawings | Same | Yes |
 | README pictures and facts match the fonts in `fonts/` (`make_readme.py --check`) | Same | Yes |

@@ -111,6 +111,10 @@ The stand-in is a font the device already has, scaled to fit, so the page doesn'
 
 **In Obsidian:** see [obsidian/README.md](obsidian/README.md).
 
+**In a design app** (logos, cutting, lettering): to turn text into outlines or give it an outer stroke, use the single-weight fonts, OTF or TTF. Their letters
+are one clean shape each. The variable fonts keep overlapping strokes, which show as lines through the letters once outlined; if you use one, unite the
+shapes afterwards.
+
 **In Word:** for Arbux Joined, tick *Use Contextual Alternates* under Font, Advanced, or the letters stay apart.
 
 <details>
