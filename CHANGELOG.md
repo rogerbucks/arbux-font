@@ -7,7 +7,7 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **Underlines and strike-through lines sit clear of the letters.** They used to be drawn on the baseline, touching the letters. They are now as thick as the letters' own stroke, in every weight.
 - **The text cursor leans with italic text.**
 - **The fonts name their maker,** and tell apps what kind of font they are, so that a stand-in font is a better match.
-- **Arbux Joined is redrawn** with the upright, narrower letters of semi-joined school handwriting. The joins are a little lighter than the letters and end where the pen starts the next letter, and r joins on. ß þ ð ŋ are drawn with the same pen, so that joins meet them cleanly.
+- **Arbux Joined is redrawn** with the upright, narrower letters of semi-joined school handwriting. The joins are a little lighter than the letters and end where the pen starts the next letter, and r joins on. ß þ ð ŋ are drawn with the same pen, so that joins meet them cleanly. ß reaches below the line and joins on, as German schools teach it.
 - **Look-alike letters now block a change on GitHub** instead of only warning.
 
 ## 0.500

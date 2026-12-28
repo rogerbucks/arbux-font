@@ -96,6 +96,7 @@ It covers small print too, with letters that are not joined and roomier spacing.
 - ✅ **Roger, 2026-12-28:** handwritten joins that are a little lighter than the letters. Joins as thick as the letters made it hard to see what was letter and what was join.
 - ✅ **Roger, 2026-12-28:** r joins to the next letter. This replaces the unjoined r of 26 December.
 - ✅ **Roger, 2026-12-28:** a join goes to where the pen starts the next letter, such as the top of v.
+- ✅ **Roger, 2026-12-28:** ß as German schools teach it: from below the line upwards, over the top, round two bowls, and joined on to the next letter.
 - 💡 **Claude, 2026-12-28:** every letter is stored as pen strokes in writing order and direction. Where the pen starts further on (the top of b h k l f t, the right end of a c d g o q s), the join meets the stroke on the way there and the pen runs back along it. `tools/qa_joined.py` fails if a join ends anywhere else.
 - 💡 **Claude, 2026-12-28:** the pen eases off as it leaves a letter, is lightest on the way up (`JOIN` in `tools/build_joined.py`) and presses again as it meets the next one. v and w turn over at the top, and one stroke crosses both letters in tt and ff.
 - 💡 **Claude:** spacing stays roomier than in the school model, after Roger's choice of the roomiest spacing on 26 December.
@@ -104,7 +105,7 @@ It covers small print too, with letters that are not joined and roomier spacing.
 - 💡 **Claude:** o v w f r join from the top and the rest from the baseline. Capitals stand alone, and a is the simple one.
 - 💡 **Claude:** there is no italic.
 - 💡 **Claude:** Latin letters with their accents, and common symbols. Greek and Cyrillic are left out. Cyrillic has joined handwriting of its own and may follow.
-- 💡 **Claude:** ď ľ ť and ơ don't join onwards, because their mark stands where the join would run. ß þ ð ŋ are drawn with the same pen and are joined to from the left only. `tools/qa_joined.py` fails if the end of a join shows on the far side of the letter it reaches. Rare letters such as æ and œ stand alone.
+- 💡 **Claude:** ď ľ ť and ơ don't join onwards, because their mark stands where the join would run. ß þ ð ŋ are drawn with the same pen. þ ð ŋ are joined to from the left only. `tools/qa_joined.py` fails if the end of a join shows on the far side of the letter it reaches. Rare letters such as æ and œ stand alone.
 - 💡 **Claude:** it changes with weight but not with size, because it isn't meant for small text.
 - No reader has tested it yet. Extra letter spacing set in an app or on a web page pulls the joins apart, or turns them off.
 - The joins are contextual alternates (`calt`). Word leaves those off, so there the letters stand apart until the user ticks "Use Contextual Alternates"

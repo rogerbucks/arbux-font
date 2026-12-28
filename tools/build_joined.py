@@ -54,7 +54,7 @@ TOP = set("ovwfr")   # these join from the top, the others from the baseline
 CLASSES = dict(stem="ijmnpruyŋ", tall="bhklßþ", bar="tf", round="acdgoqð", eye="e", ess="s", tip="vw", cross="xz")     # how a letter is entered
 ENTRY = {c: k for k, cs in CLASSES.items() for c in cs}
 SPECIAL = {0xF8: "o", 0x111: "d", 0x127: "h", 0x131: "i", 0x142: "l", 0x167: "t"}  # ø đ ħ ı ł ŧ
-ENTERED = {0xDF: "ß", 0xFE: "þ", 0xF0: "ð", 0x14B: "ŋ"}                           # drawn here, and joined to from the left only
+ENTERED = {0xDF: "ß", 0xFE: "þ", 0xF0: "ð", 0x14B: "ŋ"}                           # drawn here; only ß joins onwards too
 OUT = bv.OUT
 TAN = math.tan(math.radians(SLANT))
 
@@ -221,16 +221,17 @@ class Hand:
         if c == "ð":                                                    # o with a stem that leans back over it, and a bar: both lighter in bold, to stay apart
             f = min(1, 44 / self.w)
             return [S.oval(R, X / 2, R, X / 2, 60, 420), S((R * .62, A), ((R * 1.30, A * .93), (2 * R - self.w * .1, X * 1.02), (2 * R - self.w * .1, X * .5)), narrow=lambda q: f + (1 - f) * q), S((R * .52, A * .79), (R * 1.94, A * .99), narrow=lambda q: f)], 2 * R, None
-        if c == "ß":                                                    # the upright, a small bowl, then a larger one that stays open at the foot
+        if c == "ß":                                                    # as German schools teach it: from below the line up, over, and round two bowls
             t = N * .43; y = A - t; x, v = t * 1.5, y - t * .87; b, h = N * .54, v / 2
-            return [S((0, X * 1.04), (0, 0)), S((0, y * .5), (0, y), ((0, y + t * .55), (t * .45, A), (t, A)), ((t * 1.55, A), (t * 2, y + t * .55), (t * 2, y)), ((t * 2, y - t * .36), (t * 1.81, y - t * .69), (x, v))),
-                    S((x, v), ((x + b * .55, v), (x + b, h * 1.55), (x + b, h)), ((x + b, h * .45), (x + b * .55, 0), (x, 0)), ((x - b * .04, 0), (x - b * .08, h * .01), (x - b * .12, h * .02)))], x + b, None
+            return [S((0, D), (0, y), ((0, y + t * .55), (t * .45, A), (t, A)), ((t * 1.55, A), (t * 2, y + t * .55), (t * 2, y)), ((t * 2, y - t * .36), (t * 1.81, y - t * .69), (x, v))),
+                    S((x, v), ((x + b * .55, v), (x + b, h * 1.55), (x + b, h)), ((x + b, h * .45), (x + b * .55, 0), (x, 0)), ((x - b * .04, 0), (x - b * .08, h * .01), (x - b * .12, h * .02)))], x + b, (x + b * .10, 0)
         if c == "z": return [S((0, X), (N * .88, X)), S((N * .88, X), (0, 0)), S((0, 0), (N * .92, 0))], N * .84, (N * .92, 0)
 
     def join(self, c, cls, edge, a, st):
         """Carry the letter's last stroke on into the next letter, as a pen does: it eases off as it leaves the letter, is lightest on the
         way up and presses again as it meets the next letter. Changes the strokes `st` and returns the start of the next letter."""
         X, N, high = self.X, self.N, c in TOP
+        if c == "ß": st.append(Stroke(st[-1].path()[0][-1], a))      # the pen runs back along the foot before it goes on
         go = edge + (self.high if high else self.low)[cls]
         if c == "f" and cls == "bar":                        # one stroke crosses both letters, as in tt
             st.append(Stroke(a, (go, X))); return go
@@ -251,7 +252,7 @@ class Hand:
             n = math.hypot(b[0] - start[0], b[1] - start[1]); p, q = direction(way)
             c1, c2 = (start[0] + p * n * .40, start[1] + q * n * .40), (b[0] - u * n * .42, b[1] - v * n * .42)
         else:
-            s = next(q for q in st if q != "dot" and math.dist(q.path()[0][-1], a) < 1); wide = c in "ce"          # t: its upright, not its bar
+            s = next(q for q in st if q != "dot" and math.dist(q.path()[0][-1], a) < 1); wide = c in "ceß"          # t: its upright, not its bar
             dx, dy = b[0] - a[0], b[1] - a[1]; n = min(.60 * math.hypot(dx, dy), dy / v * .80)
             c1, c2 = (a[0] + dx * (.50 if wide else .40), 0), (b[0] - u * n, b[1] - v * n)
             ease = -.12 if wide else 0 if c in "kxz" else .45
@@ -272,7 +273,7 @@ class Hand:
         if cls: go = self.join(c, "bar" if cls == "tee" else cls, edge, a, st)
         else:
             go = edge + self.right
-            if a and c not in TOP:                           # a short tail at the end of a word
+            if a and c not in TOP and c != "ß":                           # a short tail at the end of a word
                 st.append(Stroke(a, ((a[0] + 46, 0), (a[0] + 74, 20), (a[0] + 92, 50)))); go = max(edge, a[0] + 47) + self.right
         if cls == "tee": st.append(Stroke((0, self.X), (self.low["bar"] + self.N * .31, self.X)))      # tt: one stroke crosses both
         out = []
@@ -303,7 +304,7 @@ def letters(have):
             continue
         marks = {ord(x) for x in unicodedata.normalize("NFD", chr(u))[1:]}
         blocked = 0x30C in marks and c in "dlt" or 0x31B in marks and c == "o"          # ď ľ ť and ơ have a mark where the join would run
-        out[n] = (c, u, c not in BREAK and u not in ENTERED and not blocked)
+        out[n] = (c, u, c not in BREAK and (c == "ß" or u not in ENTERED) and not blocked)
     return out
 
 

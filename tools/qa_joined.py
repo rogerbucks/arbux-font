@@ -66,6 +66,7 @@ def astray(wght):
             a, b = path[max(0, i - 1)], path[min(len(path) - 1, i + 1)]
             start = math.dist(path[0], (x, y)) <= hand.w
             back = ((b[0] - a[0]) * u + (b[1] - a[1]) * v) < -.3 * math.dist(a, b)      # the pen runs back along the stroke to its start
+            if c == "ß": start = ((b[0] - a[0]) * u + (b[1] - a[1]) * v) > .3 * math.dist(a, b)     # its first stroke goes up, and the join runs into it
             if math.dist(path[i], (x, y)) > hand.w or not start and not (back and cls in ("tall", "bar", "round", "ess")):
                 bad.append(f"at {wght}: the join into {c} from the {'top' if high else 'baseline'} ends away from the start of its stroke")
     return bad
