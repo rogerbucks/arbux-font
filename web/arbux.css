@@ -240,6 +240,86 @@ math {
   line-gap-override: 0%;
 }
 @font-face {
+  font-family: 'Arbux Narrow Stand-in';
+  src: local('Roboto'), local('Roboto-Regular');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 96.0%;
+  ascent-override: 99.0%;
+  descent-override: 26.0%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Narrow Stand-in';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 95.1%;
+  ascent-override: 99.9%;
+  descent-override: 26.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Narrow Stand-in';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 98.6%;
+  ascent-override: 96.3%;
+  descent-override: 25.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Narrow Stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 92.2%;
+  ascent-override: 103.0%;
+  descent-override: 27.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Narrow Stand-in';
+  src: local('Roboto Italic'), local('Roboto-Italic');
+  font-weight: 200 500;
+  font-style: italic;
+  size-adjust: 98.7%;
+  ascent-override: 96.3%;
+  descent-override: 25.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Narrow Stand-in';
+  src: local('Arial Italic'), local('Arial-ItalicMT'), local('Liberation Sans Italic');
+  font-weight: 200 500;
+  font-style: italic;
+  size-adjust: 95.1%;
+  ascent-override: 99.9%;
+  descent-override: 26.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Narrow Stand-in';
+  src: local('Roboto Bold Italic'), local('Roboto-BoldItalic');
+  font-weight: 600 800;
+  font-style: italic;
+  size-adjust: 101.4%;
+  ascent-override: 93.7%;
+  descent-override: 24.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Narrow Stand-in';
+  src: local('Arial Bold Italic'), local('Arial-BoldItalicMT'), local('Liberation Sans Bold Italic');
+  font-weight: 600 800;
+  font-style: italic;
+  size-adjust: 92.2%;
+  ascent-override: 103.0%;
+  descent-override: 27.1%;
+  line-gap-override: 0%;
+}
+@font-face {
   font-family: 'Arbux Joined Stand-in';
   src: local('Roboto'), local('Roboto-Regular');
   font-weight: 200 500;
