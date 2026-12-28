@@ -18,7 +18,7 @@ sums up the rest. Make that one required in the repository settings.
 | Colour emoji: all 3,963, and the game tiles, playing cards and Chinese chess pieces, are there, in colour, each as one picture (`qa_colour.py`), and Font Bakery | Same | Yes |
 | Nothing hidden, swapped or altered (`qa_integrity.py`): keyboard characters show their own shapes, no default letter changes, no unexpected text or data, and the web fonts in `fonts/` match the drawings | Same | Yes |
 | README pictures and facts match the fonts in `fonts/` (`make_readme.py --check`) | Same | Yes |
-| Overseas scripts: build, all their checks, and the font in `preview/` matches the drawings (`check_script.py`) | For each script the change touches | Yes, for misses not in `docs/known-misses/` |
+| Overseas scripts: build, all their checks, and the font has the characters listed for it in `docs/preview-characters.txt` (`check_script.py`) | For each script the change touches | Yes, for misses not in `docs/known-misses/` |
 | Stroke width (`qa_weight.py`): each script as dark as English by eye, and no character much paler or heavier than its own script. `python3 tools/qa_weight.py` measures every preview font in about 2 minutes | For each script the change touches | No, it only warns |
 | Look-alike letters (`qa_confusables.py`) | Same | Yes, for results not in `tools/qa_confusables_known.txt`, and for listed ones that get worse |
 
@@ -44,7 +44,7 @@ sums up the rest. Make that one required in the repository settings.
 `python3 tools/emoji_list.py --update` fetches the new list; `qa_colour.py` then fails and names each new emoji until it is drawn.
 
 ## Overseas scripts
-`tools/changed_scripts.py` picks the scripts. A script is checked when its drawing, description, known misses, preview font or a file its drawing
+`tools/changed_scripts.py` picks the scripts. A script is checked when its drawing, description, known misses, list of characters or a file its drawing
 uses has changed. When a file shared by many scripts changes, a sample of eight is checked, one for each way of building; the weekly run does the rest.
 
 Japanese and Chinese are compared stroke by stroke with published fonts (`tools/qa_strokes.py`) instead of by counting loops and pieces. Why: `docs/overseas/japanese-chinese.md`. The rare sets, which hardly any font has, are compared with Unicode's own charts (`tools/han_charts.py` fetches them).

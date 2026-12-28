@@ -5,7 +5,7 @@ nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unico
 
 | Stage | Meaning |
 |---|---|
-| For review | Passes checks 1 to 4 and waits for native readers (✅ Roger, 2026-12-25: mark them this way). A labelled preview font of its own in `preview/`, kept out of `fonts/` and `web/arbux.css`. Releases carry it in separate downloads marked Preview (✅ Roger, 2026-12-27) |
+| For review | Passes checks 1 to 4 and waits for native readers (✅ Roger, 2026-12-25: mark them this way). A labelled preview font of its own, a download on the [Releases page](https://github.com/rogerbucks/arbux-font/releases?q=previews), kept out of `fonts/` and `web/arbux.css`. Releases carry it in separate downloads marked Preview (✅ Roger, 2026-12-27) |
 | Finished | Native readers approved it. It joins the main fonts |
 
 | Check | How |
@@ -32,12 +32,16 @@ To add a script: write `tools/script_<name>.py` like `script_hebrew.py`, then ad
 `SCRIPTS` in `qa_script.py` and `make_reader_page.py`.
 
 ## Checked by GitHub
-✅ Roger, 2026-12-26: the preview fonts are saved in `preview/`, and GitHub tests each script before it goes in, with known misses listed openly.
+✅ Roger, 2026-12-26: GitHub tests each script before it goes in, with known misses listed openly. ✅ Roger, 2026-12-28: only the drawings stay in the
+repository. The built preview fonts are downloads, and old ones can be deleted at any time.
 
-1. When the script is ready, run `python3 tools/check_script.py <name> --save`. It builds the font, runs every check and puts the font in `preview/`. Do this once
-   for each pull request, not after each correction: every saved copy stays in the repository's history.
+1. When the script is ready, run `python3 tools/check_script.py <name> --save`. It builds the font in `build/scripts/`, runs every check and lists its
+   characters in `docs/preview-characters.txt`.
 2. If it names a new miss, fix it, or add `--list` and write the reason in `docs/known-misses/<name>.txt`.
-3. Commit the drawing, `docs/scripts/`, `docs/known-misses/` and the font together. GitHub repeats the checks (`docs/checks.md`).
+3. Commit the drawing, `docs/scripts/`, `docs/known-misses/` and `docs/preview-characters.txt` together, never the font. GitHub repeats the checks (`docs/checks.md`).
+4. After the merge, the next nightly run of the Previews workflow publishes the new font. To have it sooner: Actions, Previews, Run workflow, on `main`.
+
+`python3 tools/previews.py get` puts the newest published set in `preview/` on your machine, for the gallery and other tools. Add script names to get only those.
 
 ## The gallery
 A private page for Roger with every script: letters, text, weights, a box to type in, check results and weak spots. `tools/make_gallery.py`
@@ -46,7 +50,7 @@ builds it from the preview fonts and this file, so nothing on it is written by h
 1. With the drawing: put one line in `tools/script_<name>.py`, `GALLERY = ("Africa", None, "ꕙꔤ")`: the part of the world (as in `WHERE` in
    `tools/make_gallery.py`), the languages (`None` takes them from the first line of the file), and its own name or another real word (`None` shows its first letters).
    After the merge, build from the latest `main` only: several people draw at once, and an older branch would drop the others' scripts from the list.
-2. `python3 tools/make_gallery.py --fonts preview <folder with the fonts that are not saved there yet> --links links.json` (half a minute). It names every script it left out.
+2. `python3 tools/previews.py get`, then `python3 tools/make_gallery.py --fonts preview <folder with the fonts that are not published yet> --links links.json` (half a minute). It names every script it left out.
    A check shows as passed only if neither the results row nor `docs/known-misses/<name>.txt` says otherwise.
 3. Republish to the same artifact: `index.html` (it holds the list), `results.json` (the check results of every script) and the changed files in
    `build/gallery/scripts/`, one for each script, font included.

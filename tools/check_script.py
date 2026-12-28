@@ -1,19 +1,20 @@
 """Build one overseas script and run every check on it, as GitHub does before it goes in (docs/overseas-scripts.md, "Checked by GitHub").
 
-    python3 tools/check_script.py yezidi             # build, check, compare with docs/known-misses/yezidi.txt and with the font in preview/
-    python3 tools/check_script.py yezidi --save      # the same, then put the new font in preview/
+    python3 tools/check_script.py yezidi             # build, check, compare with docs/known-misses/yezidi.txt
+    python3 tools/check_script.py yezidi --save      # the same, and list its characters in docs/preview-characters.txt
     python3 tools/check_script.py yezidi --list      # the same, and add new misses to docs/known-misses/yezidi.txt: write the reason in the last column
 
 A miss blocks unless it is listed. A listed miss blocks when it gets worse than the number in its line.
 """
-import concurrent.futures, os, re, shutil, subprocess, sys
+import concurrent.futures, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_script as bs
+import qa_coverage
 import qa_script as qa
 import qa_weight as qw
-from previews import differs
+from fontTools.ttLib import TTFont
 
-ROOT = bs.bv.ROOT; PREVIEW = f"{ROOT}/preview"; KNOWN = f"{ROOT}/docs/known-misses"
+ROOT = bs.bv.ROOT; KNOWN = f"{ROOT}/docs/known-misses"
 WHAT = {"complete": "characters missing", "reading": "letters misread per 1,000 (worst of three sizes)", "shape": "letters that stand out", "text": "faults in words and pairs",
         "description": "forms that differ from the description", "zoom": "drawings with a fault when zoomed in", "signs": "signs with a fault", "countries": "country forms or vertical measures that are wrong"}
 
@@ -96,10 +97,6 @@ def known(script):
     return rows
 
 
-def preview_path(script):
-    return f"{PREVIEW}/{os.path.basename(bs.font_path(script)).split('[')[0]}.ttf"
-
-
 def main():
     script = sys.argv[1]; tools = os.path.dirname(os.path.abspath(__file__)); run = lambda a: subprocess.run([sys.executable, f"{tools}/{a[0]}", *a[1:]], capture_output=True, text=True, cwd=ROOT)
     allowed = known(script); r = run(["build_script.py", script]); print(r.stdout[-400:])
@@ -118,15 +115,13 @@ def main():
             rows.append((check, "🟡 Known miss", f"{found}. {why}")); print(f"::warning title={script}, {check}, known miss::{found}. Listed in docs/known-misses/{script}.txt")      # no letters here: GitHub's runner cuts a long line in the middle of a rare one and stops
         else:
             new[check] = n; rows.append((check, "❌ New miss", found + (f", more than the {most:g} listed" if why else ""))); print(f"::error title={script}, {check}::{found}, not listed in docs/known-misses/{script}.txt")
-    font = bs.font_path(script); saved = preview_path(script)
-    if "--save" in sys.argv:
-        os.makedirs(PREVIEW, exist_ok=True)
-        if not os.path.exists(saved) or differs(font, saved):          # an unchanged font is left alone: every new copy stays in the repository's history
-            shutil.copy(font, saved)
-    off = ["no file"] if not os.path.exists(saved) else differs(font, saved)
-    rows.append(("font in preview/", "✅ Matches the drawings" if not off else "❌ Out of date", "" if not off else f"{', '.join(off)}. Run: python3 tools/check_script.py {script} --save"))
+    font = bs.font_path(script); drawn = set(TTFont(font, lazy=True).getBestCmap()); listed = qa_coverage.previews().get(script, set())
+    if "--save" in sys.argv and drawn != listed:
+        qa_coverage.save_preview(script, drawn); listed = drawn
+    off = [f"{len(c)} {what}: {qa_coverage.text(sorted(c)[:12])}" for c, what in ((listed - drawn, "listed but not in the font"), (drawn - listed, "in the font but not listed")) if c]
+    rows.append(("list of characters", "✅ Matches the font" if not off else "❌ Out of date", "" if not off else f"{'; '.join(off)}. If that is meant, run: python3 tools/check_script.py {script} --save"))
     if off:
-        print(f"::error title={script}, preview font::{os.path.basename(saved)}: {', '.join(off)}")
+        print(f"::error title={script}, docs/preview-characters.txt::{'; '.join(off)}")
     if "--list" in sys.argv and new:
         os.makedirs(KNOWN, exist_ok=True); path = f"{KNOWN}/{script}.txt"; keep = [f"{c} | {m:g} | {w}" for c, (m, w) in allowed.items() if c not in new]
         with open(path, "w", encoding="utf8") as f:

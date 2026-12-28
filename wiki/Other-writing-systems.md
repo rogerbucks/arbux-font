@@ -10,7 +10,7 @@ They are **previews**: computers have checked them, but people who read them hav
 | Chinese and Japanese | Kana, Bopomofo, and Chinese in 14 sets. Most readers need only sets 1 and 2 |
 | Ancient and historic | Hieroglyphs, cuneiform, runes and other scripts of the past |
 
-Get them from [Releases](https://github.com/rogerbucks/arbux-font/releases/latest). Each download lists its known weak spots.
+Get the newest from [Preview fonts](https://github.com/rogerbucks/arbux-font/releases?q=previews): open the top one, then take a zip or a single font. Each download lists its known weak spots.
 
 ## From drawing to finished
 
