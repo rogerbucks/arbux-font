@@ -20,7 +20,7 @@ place of native readers.
 
 ## What to know before using one
 
-- Chinese has one shape for each character, so readers in one country may meet a neighbouring country's form.
+- Everyday Chinese characters take the shape of the reader's country (China, Taiwan, Japan or Korea) when the text says its language. The rare ones have one shape for all, and Hong Kong gets the shapes of Taiwan.
 - Chinese and Korean have no vertical layout yet.
 - Lines that mix scripts can have uneven heights.
 - Egyptian signs stack into groups, but SignWriting can't place signs freely on a page: that is beyond what a font can do.

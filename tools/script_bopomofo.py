@@ -14,6 +14,7 @@ LETTERS = {f"uni{ord(c):04X}": (ord(c), lambda P, t=t: (letter(P, [(t, None)]), 
 LETTERS["uni02EA"] = (0x2EA, lambda P: (letter(P, [("30,34 30,78 74,78", (0, 0, 70, 100))]), {}))      # the two tone marks that only Bopomofo uses
 LETTERS["uni02EB"] = (0x2EB, lambda P: (letter(P, [("30,34 30,78 74,78; 30,56 66,56", (0, 0, 70, 100))]), {}))
 MARKS, COMPOSED, SIDES, KERNED, METRICS = {}, {}, {}, [], (1000, -250)
+VERTICAL = True
 
 
 def height(P): return P.cap

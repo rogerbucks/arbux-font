@@ -15,6 +15,7 @@ LETTERS, MARKS, COMPOSED, SIDES = {}, {}, {}, {}
 KERNED = []
 ADVANCE = 920                      # every syllable is equally wide, as Korean readers expect
 FEATURES = ""
+VERTICAL = True
 INIT = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"
 VOWEL = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ"
 FINAL = ["", *"ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ"]

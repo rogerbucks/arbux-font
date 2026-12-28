@@ -62,12 +62,23 @@ HOW = {"⿰": "{0} on the left, {1} on the right", "⿱": "{0} above {1}", "⿲"
 SPLIT = {k: 3 if k in "⿲⿳" else 2 for k in HOW}
 
 
+def places(texts):
+    """[(part, where it stands)] from part:x,y,width,height as written in the layout files."""
+    return [(k, tuple(int(v) / d for v, d in zip(m.split(","), (10, 10, 1000, 1000)))) for k, m in (p.split(":") for p in texts)]
+
+
+def countries(n):
+    """[(character, countries, [(part, where it stands)])] of tools/han/countries_<n>.txt: the forms that differ from the one in the layout, which is the form of China."""
+    f = f"{HERE}/countries_{n}.txt"
+    return [(c, who, places(ps)) for line in (open(f, encoding="utf8") if os.path.exists(f) else ()) if line[0] != "#" for c, who, *ps in [line.split()]]
+
+
 def layout(n):
     """{character: (what it is made of, [(part, where it stands)])} of tools/han/layout_<n>.txt."""
     out = {}
     for line in open(f"{HERE}/layout_{n}.txt", encoding="utf8"):
         if line[0] != "#":
-            c, made, *ps = line.split(); out[c] = made, [(k, tuple(int(v) / d for v, d in zip(m.split(","), (10, 10, 1000, 1000)))) for k, m in (p.split(":") for p in ps)]
+            c, made, *ps = line.split(); out[c] = made, places(ps)
     return out
 
 
@@ -146,6 +157,17 @@ def joined(texts):
     return out
 
 
+LANGUAGES = dict(J=("JAN",), K=("KOR",), T=("ZHT", "ZHH"))              # OpenType's names. Hong Kong gets the forms of Taiwan
+
+
+def local(abroad, codes):
+    """The font rule that follows the language of the text: Japanese text gets the Japanese form, and so on. Text of no known language, and mainland Chinese, keeps the form of China."""
+    if not abroad:
+        return ""
+    rows = "".join(f" language {lang};\n" + "".join(f"  sub {codes[c]} by {g};\n" for g, (c, whos, _) in abroad.items() if who in whos) for who, langs in LANGUAGES.items() if any(who in w for _, w, _ in abroad.values()) for lang in langs)
+    return f"feature locl {{\n script hani;\n{rows}}} locl;\n"
+
+
 def fill(module, n, light=1.0):
     """Gives a script module its letters, descriptions and settings for the checks."""
     from square import letter, ADVANCE
@@ -156,7 +178,8 @@ def fill(module, n, light=1.0):
         x = [float(a) for a, _ in NUM.findall(text)]; lo, hi = min(x), max(x)
         fine = n != "signs" and n > 5 and (text.count(";") > 46 or c in "𰻞𰻝")           # the most crowded characters: finer lines, or its gaps close
         return lambda P: (letter(P, [(text, clear(P, lo, hi))], (28 + 0.09 * P.W) / P.W if fine else light, 1 if fine else 0.6, even=True), {})
-    module.update(LETTERS={f"uni{ord(c):04X}" if ord(c) < 0x10000 else f"u{ord(c):05X}": (ord(c), one(c, ps)) for c, (_, ps) in chars.items()}, MARKS={}, COMPOSED={}, SIDES={}, KERNED=[],
+    codes = {c: f"uni{ord(c):04X}" if ord(c) < 0x10000 else f"u{ord(c):05X}" for c in chars}; abroad = {f"{codes[c]}.{who.lower()}": (c, who, ps) for c, who, ps in countries(n)}
+    module.update(LETTERS={**{codes[c]: (ord(c), one(c, ps)) for c, (_, ps) in chars.items()}, **{g: (None, one(c, ps)) for g, (c, _, ps) in abroad.items()}}, FEATURES=local(abroad, codes), VERTICAL=True, MARKS={}, COMPOSED={}, SIDES={}, KERNED=[],
                   METRICS=(1000, -250), WORDS={ord(c): words(made) for c, (made, _) in chars.items()}, height=lambda P: P.cap, anchors=lambda *a: {}, advance=lambda n: ADVANCE, UNSEEN_OK=True, COUNT_ONLY=True, ONE_WIDTH=True, FOLD=True)
     return chars
 
