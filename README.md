@@ -131,6 +131,7 @@ computers, and full-width letters.
 ## How it is made
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   A["✏️ Draw<br>strokes, in code"] --> B["🔧 Build<br>every weight and size"] --> C["🤖 Check<br>by computer, on every change"] --> D["👀 Review<br>by eye, then by readers"] --> E["📦 Release"]
   D -- "fix" --> A

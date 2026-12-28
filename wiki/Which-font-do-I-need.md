@@ -1,12 +1,12 @@
-```mermaid
-flowchart TD
-  Q{"What are you setting?"} --> T["Text or an app"] --> S["<b>Arbux Sans</b>"]
-  Q --> C["Code or columns"] --> M["<b>Arbux Mono</b>"]
-  Q --> D["For dyslexic readers<br>or children"] --> E["<b>Arbux Easy Read</b>"]
-  Q --> H["School handwriting"] --> J["<b>Arbux Joined</b>"]
-  Q --> P["Tiny 8px labels"] --> X["<b>Arbux Micro</b>"]
-  Q --> O["Emoji"] --> K["<b>Arbux Colour</b>"]
-```
+| | I'm setting… | Use |
+|---|---|---|
+| 📖 | Text, or an app | **Arbux Sans** |
+| 💻 | Code or columns | **Arbux Mono** |
+| 🧒 | Something for dyslexic readers or children | **Arbux Easy Read** |
+| ✍️ | School handwriting | **Arbux Joined** |
+| 🔬 | Tiny 8px labels | **Arbux Micro** |
+| 😀 | Emoji | **Arbux Colour** |
+| 🌏 | Arabic, Hindi, Chinese and other scripts | A preview font: [[Other writing systems]] |
 
 ## Good settings to start from
 

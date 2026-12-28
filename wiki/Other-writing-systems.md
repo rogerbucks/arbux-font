@@ -12,6 +12,7 @@ Get them from [Releases](https://github.com/rogerbucks/arbux-font/releases/lates
 ## From drawing to finished
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   A["1 Complete?<br>against Unicode's list"] --> B["2 Readable?<br>by text recognition"] --> C["3 Right shape?<br>against published fonts"] --> D["4 Real text?<br>joining and marks"] --> E["5 Native readers<br>approve it"] --> F["Joins the<br>main fonts"]
 ```

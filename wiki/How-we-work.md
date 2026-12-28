@@ -1,4 +1,5 @@
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   A["✏️ Draw"] --> B["🔧 Build"] --> C["🤖 Check"] --> D["👀 Review"] --> E["📦 Release"]
   D -- "fix" --> A

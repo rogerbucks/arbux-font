@@ -21,6 +21,7 @@ Every open item is a GitHub issue. The lists below are live, so this page never 
 ## How an item moves
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart LR
   A["Issue opened<br>with a 'Done when'"] --> B["Pull request<br>says 'Fixes #number'"] --> C["Checks pass<br>and it merges"] --> D["Issue closes<br>by itself"] --> E["Next release<br>lists the change"]
 ```
