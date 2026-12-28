@@ -176,7 +176,7 @@ def build(only=None):
                        "copyright": "Copyright 2026 The Arbux Font Project Authors (https://github.com/rogerbucks/arbux-font)",
                        "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
                        "licenseInfoURL": "https://openfontlicense.org"}, mac=False)
-    fb.setupOS2(version=4, sTypoAscender=LINE_TOP, sTypoDescender=LINE_BOTTOM, sTypoLineGap=0, usWinAscent=LINE_TOP, usWinDescent=-LINE_BOTTOM, sxHeight=500,
+    fb.setupOS2(version=4, sTypoAscender=LINE_TOP, sTypoDescender=LINE_BOTTOM, sTypoLineGap=0, usWinAscent=LINE_TOP, usWinDescent=0, sxHeight=500,      # finalize raises the Windows box to the ink
                 sCapHeight=700, usWeightClass=400, fsSelection=0xC0, achVendID=bv.VENDOR, fsType=0)
     fb.setupPost(keepGlyphNames=False); fb.font["head"].fontRevision = bv.VERSION
     bv.lines(fb.font, bv.WGHT[400], 564)            # the underline of Arbux Sans Regular, which it sits beside
