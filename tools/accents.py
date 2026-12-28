@@ -248,16 +248,16 @@ def mk_hungarumlaut(P, cx, y, s):
 
 
 def mk_cedilla(P, cx, y, s):
-    k = m(P); r = P.nw * 0.14
+    k = m(P); r = P.nw * 0.14                          # (lighter in bold: a full stroke can't turn that tightly)
     st = S(cx, k["B"] - P.w * 0.2).L(cx, -P.xh * 0.08)
     st.arc(cx, -P.xh * 0.08 - r, r, r, 90, -150, 2.0)
-    return [st]
+    return _light(P, [st], 0.75)
 
 
 def mk_ogonek(P, cx, y, s):
-    r = P.nw * 0.16
-    st = S(cx, P.w)
-    st.arc(cx - r, P.w, r, r * 1.3 + _grow(P, 2.6), 0, -120, 2.0)   # heavy: deeper curl, its tip stays off the letter
+    r = P.nw * 0.16; y0 = P.w - _grow(P, 2.0)
+    st = S(cx, P.w + 8).L(cx, y0)                      # heavy: the curl hangs lower, its tip stays off the letter
+    st.arc(cx - r, y0, r, r * 1.3, 0, -120, 2.0, join=False)
     return [st]
 
 
@@ -503,7 +503,8 @@ def g_eth(P):
     st, _, _ = G["o"][1](P)
     x0, y0, x1, y1 = _bounds(st)
     cx = (x0 + x1) / 2
-    stem = S(x1, k["cy"]).C(x1, P.xh * 0.95,   # starts on the bowl's own line, so no bump or trapped sliver inside
+    xs = x1 + P.w - min(P.w, 36)                       # bold: the stem is lighter than the bowl, and their outside edges run on
+    stem = S(xs, k["cy"]).C(xs, P.xh * 0.95,   # starts on the bowl's own line, so no bump or trapped sliver inside
                 cx + P.nw * 0.15, P.asc * 0.92, cx - P.nw * 0.10, k["A"])
     bar = S(cx - P.nw * 0.10, P.asc * 0.80).L(x1 + P.nw * 0.04, P.asc * 0.92)
     return st + _light(P, [stem, bar], 1.0), "R", "R"
@@ -584,9 +585,10 @@ def g_OE(P):
 
 
 def g_florin(P):
-    k = m(P); rt = P.nw * 0.28; x0 = P.nw * 0.30
-    s = S(x0 + rt * 1.6, k["A"]).arc(x0 + rt, k["A"] - rt * 0.3, rt * 0.6, rt * 0.6, 60, 180, 2.0).L(x0 + rt * 0.4, k["D"] + rt) \
-        .arc(x0 - rt * 0.2, k["D"] + rt, rt * 0.6, rt * 0.7, 0, -150, 2.0)
+    k = m(P); rt = P.nw * 0.28; x0 = P.nw * 0.30; xs = x0 + rt * 0.4; r = max(rt * 0.6, P.w * 1.1)      # hooks wide enough for the stroke to turn
+    s = S(*_se(xs + r, k["A"] + rt * 0.3 - r, r, r, math.radians(60), 2.0))
+    s.arc(xs + r, k["A"] + rt * 0.3 - r, r, r, 60, 180, 2.0, join=False).L(xs, k["D"] + rt * 0.3 + r)
+    s.arc(xs - r, k["D"] + rt * 0.3 + r, r, r, 0, -150, 2.0, join=False)
     return [s, S(0, k["X"]).L(x0 + P.nw * 0.45, k["X"])], "O", "O"
 
 
@@ -598,8 +600,14 @@ def _hook_top(P, x, y, right=True):
 _register(0x180, _with("b", lambda P, st: _strike(st, P, -P.nw * 0.16, P.nw * 0.30, P.asc - P.xh * 0.26)))
 _register(0x19E, _with("n", lambda P, st: st + [S(P.nw, P.w * 2).L(P.nw, m(P)["D"])]))
 _register(0x181, _with("B", lambda P, st: st + [S(0, cm(P)["C"]).L(-P.capw * 0.22, cm(P)["C"] - P.cap * 0.10)]))
-_register(0x187, _with("C", lambda P, st: st + [S(P.capw * 0.95, P.cap * 0.82).C(P.capw * 1.0, P.cap * 0.98, P.capw * 1.15, P.cap * 1.02, P.capw * 1.25, P.cap * 0.95)]))
-_register(0x193, _with("G", lambda P, st: st + [S(P.capw * 0.95, P.cap * 0.82).C(P.capw * 1.0, P.cap * 0.98, P.capw * 1.15, P.cap * 1.02, P.capw * 1.25, P.cap * 0.95)]))
+def _hook_on(st, r):
+    """Hook that sets off from the upper end of C, G or c: up, over to the right and down. r is its size."""
+    a = st[0].p.getPoint(0); x, y = a.x(), a.y()
+    return st + [S(x, y).C(x, y + r * 0.95, x + r * 0.55, y + r * 1.45, x + r * 1.30, y + r * 0.95)]
+
+
+_register(0x187, _with("C", lambda P, st: _hook_on(st, P.capw * 0.22)))
+_register(0x193, _with("G", lambda P, st: _hook_on(st, P.capw * 0.22)))
 _register(0x1A4, _with("P", lambda P, st: st + [S(0, cm(P)["C"]).L(-P.capw * 0.22, cm(P)["C"] - P.cap * 0.10)]))
 _register(0x24B, _with("q", lambda P, st: [x for x in st] + [S(_bounds(st)[2] - P.w, m(P)["D"] + P.w).C(_bounds(st)[2] + P.nw * 0.2, m(P)["D"], _bounds(st)[2] + P.nw * 0.25, m(P)["D"] * 0.6, _bounds(st)[2] + P.nw * 0.1, m(P)["D"] * 0.4)]))
 _register(0x192, g_florin)

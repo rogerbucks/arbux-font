@@ -7,10 +7,12 @@ strokes (fixed so every master has the same structure).
 Imported at the end of glyphs.py; registers into glyphs.G.
 """
 import copy
+import accents
 import math
 import skia
 from fontTools.agl import UV2AGL
-from glyphs import G, S, Dot, m, cm, _se, ring, mirror_x, comma_strokes, pdot, pr, clear
+from skeleton import Fill
+from glyphs import G, S, Dot, m, cm, _se, ring, mirror_x, comma_strokes, pdot, pr, clear, grow, neck
 
 SYMBOL = set()
 
@@ -53,17 +55,14 @@ def arc(cx, cy, rx, ry, t0, t1, n=2.0):
     return s
 
 
-NEST = 6
-
-
 def filled_poly(P, pts):
-    """Solid polygon: the outline plus NEST nested copies shrunk toward the centroid."""
-    cx = sum(p[0] for p in pts) / len(pts); cy = sum(p[1] for p in pts) / len(pts)
-    out = []
-    for i in range(NEST + 1):
-        f = 1 - i / (NEST + 0.5)
-        out.append(poly([(cx + (x - cx) * f, cy + (y - cy) * f) for x, y in pts]))
-    return out
+    """Solid polygon: the outline and its inside. (Smaller and smaller copies left scallops along the edges.)"""
+    return [poly(pts), Fill(pts)]
+
+
+def disc(cx, cy, r):
+    """The inside of a circle of this radius: its corners lie under the circle's stroke."""
+    return Fill([(cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))) for a in range(0, 360, 30)])
 
 
 def filled_circle(cx, cy, r):
@@ -124,13 +123,11 @@ def g_percent(P):
 @sym(0x26, "R", "D")
 def g_ampersand(P):
     k = cm(P); w = P.capw * 1.0; ry = P.cap * 0.18
-    top = arc(w * 0.40, P.cap - ry - P.w, w * 0.22, ry, -40, 200)
-    s = S(*top.cur)
-    # from the top loop down across to the lower right, the big lower bowl and the leg
+    # one stroke: round the top loop and down across to the lower right; then the big lower bowl, which starts inside it
+    top = neck(arc(w * 0.40, P.cap - ry - P.w, w * 0.22, ry, -40, 180), w * 0.24, P.cap * 0.64, w * 0.98, P.w)
     low = S(w * 0.24, P.cap * 0.64).C(w * 0.05, P.cap * 0.50, 0, P.cap * 0.40, 0, P.cap * 0.27) \
         .C(0, P.cap * 0.10, w * 0.15, P.w, w * 0.40, P.w).C(w * 0.65, P.w, w * 0.85, P.cap * 0.18, w * 0.92, P.cap * 0.42)
-    leg = S(w * 0.24, P.cap * 0.64).L(w * 0.98, P.w)
-    return [top, low, leg]
+    return [top, low]
 
 
 @sym(0x2A, "O", "O")
@@ -252,9 +249,9 @@ def g_logicalor(P):
 def g_at(P):
     r = P.cap * 0.44; cy = P.cap * 0.40
     inner = ring(r, cy, r * 0.34, r * 0.40)
-    outer = arc(r, cy, r, r * 1.02, -20, 330)
-    stem = S(r + r * 0.34, cy + r * 0.40).L(r + r * 0.34, cy - r * 0.15).C(r + r * 0.34, cy - r * 0.45, r * 1.95, cy - r * 0.45, *_se(r, cy, r, r * 1.02, math.radians(-20), 2.0))
-    return [inner, outer, stem]
+    x = r + r * 0.34; xe, ye = _se(r, cy, r, r * 1.02, math.radians(-20), 2.0)
+    stem = S(x, cy + r * 0.40).L(x, cy - r * 0.02).C(x, cy - r * 0.20, x + r * 0.15, ye, x + r * 0.33, ye).L(xe, ye)      # the tail ends hidden in the middle of the ring
+    return [inner, ring(r, cy, r, r * 1.02, 2.0), stem]
 
 
 @sym(0x5B, "S", "R")
@@ -325,16 +322,13 @@ def g_macron(P):
 
 @sym(0xB8)
 def g_cedilla(P):
-    r = P.nw * 0.14
-    st = S(0, P.w * 0.3).L(0, -P.xh * 0.08)
-    st.arc(0, -P.xh * 0.08 - r, r, r, 90, -150, 2.0)
-    return [st]
+    return accents.mk_cedilla(P, 0, 0, 1.0)
 
 
 def _brace(P, flip):
     t = P.cap * 1.02; b = P.desc * 0.55; mid = (t + b) / 2; w = P.nw * 0.36; r = w * 0.5
-    s = S(w, t).C(r * 0.6, t, r, t - r * 0.4, r, t - r).L(r, mid + r).C(r, mid + r * 0.4, r * 0.4, mid, 0, mid) \
-        .C(r * 0.4, mid, r, mid - r * 0.4, r, mid - r).L(r, b + r).C(r, b + r * 0.4, r * 0.6, b, w, b)
+    s = S(w, t).C(r * 1.4, t, r, t - r * 0.4, r, t - r).L(r, mid + r).C(r, mid + r * 0.4, r * 0.4, mid, 0, mid) \
+        .C(r * 0.4, mid, r, mid - r * 0.4, r, mid - r).L(r, b + r).C(r, b + r * 0.4, r * 1.4, b, w, b)
     return mirror_x([s], w / 2) if flip else [s]
 
 
@@ -384,7 +378,8 @@ def g_cent(P):
 @sym(0xA3, "S", "O")
 def g_sterling(P):
     k = cm(P); w = P.capw * 0.90
-    s = S(w * 0.92, P.cap * 0.80).C(w * 0.85, P.cap * 0.97, w * 0.70, k["C"], w * 0.50, k["C"]) \
+    y = P.cap * 0.80 - grow(P, 0.5)                          # heavy: the end hangs lower, so the turn has room for the stroke
+    s = S(w * 0.92, y).C(w * 0.87, y + (k["C"] - y) * 0.85, w * 0.72, k["C"], w * 0.50, k["C"]) \
         .C(w * 0.25, k["C"], w * 0.18, P.cap * 0.85, w * 0.18, P.cap * 0.65).L(w * 0.18, P.cap * 0.25) \
         .C(w * 0.18, P.cap * 0.12, w * 0.10, k["B"], 0, k["B"]).L(w, k["B"])
     return [s, S(0, P.cap * 0.46).L(w * 0.66, P.cap * 0.46)]
@@ -417,7 +412,7 @@ def g_section(P):
 @sym(0xB6, "S", "S")
 def g_paragraph(P):
     k = cm(P); w = P.nw * 0.90
-    bowl = S(w * 0.55, k["C"]).L(w * 0.40, k["C"]).arc(w * 0.40, P.cap * 0.72, w * 0.40, P.cap * 0.28 - P.w, 90, 270, 2.0).L(w * 0.55, P.cap * 0.44)
+    bowl = S(w * 0.55, k["C"]).L(w * 0.40, k["C"]).arc(w * 0.40, P.cap * 0.72, w * 0.40, P.cap * 0.28 - P.w, 90, 270, 2.0).L(w * 0.55, P.cap * 0.44 + P.w)
     return [bowl, S(w * 0.55, k["C"]).L(w * 0.55, P.desc * 0.5), S(w * 0.55, k["C"]).L(w, k["C"]).L(w, P.desc * 0.5)]
 
 
@@ -438,7 +433,7 @@ def g_copyright(P):
 def g_registered(P):
     r = P.cap * 0.54; cy = P.cap * 0.50; x0 = r * 0.68; t = cy + r * 0.45; b = cy - r * 0.45
     return [circle(r, cy, r - P.w)] + _inside(P, r, cy, [S(x0, b).L(x0, t).L(r * 1.05, t).arc(r * 1.05, cy + r * 0.22, r * 0.26, r * 0.23, 90, -90, 2.0)
-            .L(x0, cy), S(r * 1.0, cy).L(r * 1.35, b)], r * 0.5)
+            .L(x0, cy - r * 0.01), S(r * 1.0, cy - r * 0.01).L(r * 1.35, b)], r * 0.5)
 
 
 @sym(0x2122, "S", "S")
@@ -693,7 +688,7 @@ def g_whitecircle(P):
 @sym(0x25CF, "R", "R")
 def g_blackcircle(P):
     b, t, s = box(P); r = s * 0.42; cy = (t + b) / 2
-    return [circle(r, cy, r - P.w), Dot(r, cy, r - 1.5 * P.w)]       # true-circle edge, solid middle
+    return [circle(r, cy, r - P.w), disc(r, cy, r - P.w)]
 
 
 @sym(0x25CC, "R", "R")
@@ -814,7 +809,7 @@ def g_warning(P):
 @sym(0x2691)
 def g_flag(P):
     b, t, s = box(P)
-    return [S(0, b).L(0, t), poly([(0, t), (s * 0.75, t - s * 0.20), (0, t - s * 0.42)])]
+    return [S(0, b).L(0, t - s * 0.21), poly([(0, t), (s * 0.75, t - s * 0.20), (0, t - s * 0.42)])]     # the flag's own edge carries the pole on to the top
 
 
 @sym(0x270E)
@@ -854,8 +849,7 @@ def g_stopwatch(P):
 
 @sym(0x23F0)
 def g_alarmclock(P):
-    return _clock(P, lambda r, cy, s: [arc(r * 0.25, cy + r * 0.95, r * 0.30, r * 0.30, 100, 220),
-                                       arc(r * 1.75, cy + r * 0.95, r * 0.30, r * 0.30, -40, 80)])
+    return _clock(P, lambda r, cy, s: (lambda e: [arc(r * 0.25, cy + r * 0.95, e, e, 100, 220), arc(r * 1.75, cy + r * 0.95, e, e, -40, 80)])(max(r * 0.30, P.w * 1.1)))
 
 
 @sym(0x23F3)
@@ -866,7 +860,7 @@ def g_hourglass(P):
 
 def _sun(P, rays_out=1.0, solid=False):
     b, t, s = box(P); cy = (t + b) / 2; r = s * (0.20 if solid else 0.23); cx = s * 0.5   # ☼: a roomier middle
-    out = [circle(cx, cy, r)] + ([Dot(cx, cy, r)] if solid else [])                     # ☀: filled to the ring
+    out = [circle(cx, cy, r)] + ([disc(cx, cy, r)] if solid else [])                   # ☀: filled to the ring
     for i in range(8):
         a = math.radians(i * 45); r0 = 1.8 if solid else 1.55     # ☀: rays start further out, clear of the disc
         out.append(S(cx + r * r0 * math.cos(a), cy + r * r0 * math.sin(a)).L(cx + r * 2.25 * rays_out * math.cos(a), cy + r * 2.25 * rays_out * math.sin(a)))
@@ -887,10 +881,10 @@ def g_sunrays(P):
 def g_cloud(P):
     b, t, s = box(P); w = s * 1.15; y0 = b + s * 0.22
     return [S(w * 0.18, y0).L(w * 0.82, y0),
-            arc(w * 0.18, y0 + s * 0.17, w * 0.17, s * 0.17, 90, 270),
-            arc(w * 0.42, y0 + s * 0.32, w * 0.24, s * 0.28, 20, 165),
-            arc(w * 0.70, y0 + s * 0.24, w * 0.17, s * 0.20, -10, 120),
-            arc(w * 0.82, y0 + s * 0.15, w * 0.12, s * 0.15, -90, 40)]
+            arc(w * 0.18, y0 + s * 0.18, w * 0.17, s * 0.18, 89.17, 270),      # each puff starts where the last one ends
+            arc(w * 0.42, y0 + s * 0.32, w * 0.24, s * 0.28, 22.64, 171.79),
+            arc(w * 0.70, y0 + s * 0.24, w * 0.17, s * 0.20, 14.23, 110.13),
+            arc(w * 0.82, y0 + s * 0.15, w * 0.12, s * 0.15, -90, 68.09)]
 
 
 def _heart(P, scale=0.9):

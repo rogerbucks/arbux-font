@@ -168,6 +168,8 @@ jobs:
             run: >-
               fontbakery check-universal --succinct -x fontdata_namecheck -l FAIL -e FAIL
               build/var/ArbuxJoined*.ttf
+          - name: No bumps where strokes meet
+            run: python tools/qa_bumps.py
           - name: Joined letters connect
             run: python tools/qa_joined.py
           - name: Single-weight, Micro and Math fonts build

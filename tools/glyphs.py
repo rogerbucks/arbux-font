@@ -88,29 +88,21 @@ def arch(P, x0, nw, top, ya=None):
     return s
 
 
-# Where a bowl's ends stop, in degrees from the stem side. Ends close to the stem (12) run into it smoothly;
-# ends further off (30) left round knobs where bowl met stem in d g a q b p (Roger, 2026-12-22).
-BOWL_T0L = 12
-BOWL_T0R = 180 - BOWL_T0L
-
-
-def bowl_right(P, x0, top, bottom, rx, t0=BOWL_T0R):
+# A bowl is a whole ring that runs down the middle of its stem, so its inside edge meets the stem without a corner.
+# Ends that stopped 30 degrees short left knobs where bowl met stem in d g a q b p (Roger, 2026-12-22); 12 degrees
+# short still left bumps in large letters (issue 183).
+def bowl_right(P, x0, top, bottom, rx):
     """Bowl attached on the right of a stem at x0 (b, p)."""
     cy = (top + bottom) / 2
     ry = (top - bottom) / 2 + P.ov
-    s = S(*_se(x0 + rx, cy, rx, ry, math.radians(t0), P.n))
-    s.arc(x0 + rx, cy, rx, ry, t0, -t0, P.n, join=False)
-    return s
+    return ring(x0 + rx, cy, rx, ry, P.n)
 
 
-def bowl_left(P, xs, top, bottom, rx, t0=BOWL_T0L):
+def bowl_left(P, xs, top, bottom, rx):
     """Bowl attached on the left of a stem at xs (d, q, a, g)."""
     cy = (top + bottom) / 2
     ry = (top - bottom) / 2 + P.ov
-    cx = xs - rx
-    s = S(*_se(cx, cy, rx, ry, math.radians(t0), P.n))
-    s.arc(cx, cy, rx, ry, t0, 360 - t0, P.n, join=False)
-    return s
+    return ring(xs - rx, cy, rx, ry, P.n)
 
 
 def foot_tail(s, x, y_from, r, P):
@@ -118,6 +110,17 @@ def foot_tail(s, x, y_from, r, P):
     s.L(x, P.w - P.ov + r)
     s.arc(x + r, P.w - P.ov + r, r, r, 180, 285, 2.0)
     return s
+
+
+def into_stem(x0, y0, x, y, xs=0):
+    """Straight stroke from (x0, y0) through (x, y), on to the middle of the stem at xs, so its end stays hidden in there."""
+    return S(x0, y0).L(xs, y0 + (y - y0) * (xs - x0) / (x - x0))
+
+
+def on_line(s, x):
+    """The point at x on a straight stroke. A stroke that starts there has its end hidden in it."""
+    a, b = s.p.getPoint(0), s.p.getPoint(1)
+    return x, a.y() + (b.y() - a.y()) * (x - a.x()) / (b.x() - a.x())
 
 
 # ---------------------------------------------------------------- lowercase
@@ -180,7 +183,7 @@ def g_d(P):
     k = m(P); rx = P.nw * 0.53; xs = 2 * rx
     st = S(xs, k["A"])
     if P.spurs:
-        foot_tail(st, xs, None, P.nw * 0.26, P)
+        foot_tail(st, xs, None, max(P.nw * 0.26, P.w * 1.9), P)     # wider in bold, so that the inside stays round when it leans
     else:
         st.L(xs, k["B"])
     return [st, bowl_left(P, xs, k["X"], k["B"], rx)], "R", "D" if P.spurs else "S"
@@ -202,7 +205,7 @@ def g_a(P):
     if P.a_form in ("single", "tail"):
         rx = P.nw * 0.52; xs = 2 * rx; st = S(xs, k["X"])
         if P.a_form == "tail":                # Easy Read: the foot of its d, so that a is never taken for o
-            foot_tail(st, xs, None, P.nw * 0.26, P)
+            foot_tail(st, xs, None, max(P.nw * 0.26, P.w * 1.9), P)
         else:
             st.L(xs, k["B"])
         return [st, bowl_left(P, xs, k["X"], k["B"], rx)], "R", "D" if P.a_form == "tail" else "S"
@@ -216,7 +219,8 @@ def g_a(P):
     rb = sa * 0.48
     cy = (ybt + k["B"] - P.ov) / 2
     bry = (ybt - (k["B"] - P.ov)) / 2
-    bowl = S(sa, ybt).L(rb, ybt).arc(rb, cy, rb, bry, 90, 345, P.n, join=False)
+    bowl = S(sa, ybt).L(rb, ybt).arc(rb, cy, rb, bry, 90, 270, P.n, join=False)
+    bowl.arc(rb, cy, sa - rb, bry, 270, 360, P.n, join=False)      # ends upright in the middle of the stem, so no edge shows inside
     return [top, bowl], "O", "S"
 
 
@@ -243,9 +247,10 @@ def g_e(P):
     k = m(P); rx = P.nw * 0.52
     b = getattr(P, "bold", 0.0)          # 0 at the text weight, 1 at the heaviest master
     ye = P.xh * (0.52 - 0.07 * b)        # heavy strokes: lower the bar so the eye stays open (option: lower still, e ≠ a)
-    t = math.degrees(math.asin(min(1, (ye - k["cy"]) / k["ry"])))
-    s = S(rx - rx * 0.92, ye).L(2 * rx, ye)
-    s.arc(rx, k["cy"], rx, k["ry"], t, 328 - 14 * b, P.n)   # and open the aperture
+    yv = k["cy"] + P.xh * 0.04           # the right side leaves the bar upright, whatever the bar's height, so their corner is clean
+    s = S(rx - rx * 0.92, ye).L(2 * rx, ye).L(2 * rx, yv)
+    s.arc(rx, yv, rx, k["cy"] + k["ry"] - yv, 0, 90, P.n, join=False)
+    s.arc(rx, k["cy"], rx, k["ry"], 90, 328 - 14 * b, P.n, join=False, k=11)   # and open the aperture
     return [s], "R", "O"
 
 
@@ -319,8 +324,8 @@ def g_j(P):
 @glyph("k", 0x6B)
 def g_k(P):
     k = m(P); kw = P.nw * 0.92
-    arm = S(kw, k["X"]).L(k["w"] * 0.4, P.xh * 0.34)
-    leg = S(kw * 0.36, P.xh * 0.50).L(kw * 1.02, k["B"])
+    arm = into_stem(kw, k["X"], k["w"] * 0.4, P.xh * 0.34)
+    leg = S(*on_line(arm, kw * 0.36)).L(kw * 1.02, k["B"])
     return [S(0, k["B"]).L(0, k["A"]), arm, leg], "S", "D"
 
 
@@ -399,9 +404,7 @@ def g_C(P):
 def g_D(P):
     k = cm(P); dw = P.capw * 1.10
     return [S(0, k["B"]).L(0, k["C"]),
-            S(0, k["C"]).L(dw * 0.40, k["C"]).arc(dw * 0.40, k["cy"], dw * 0.60,
-                                                  k["C"] - k["cy"] + P.ov * 0.4, 90, -90, P.n)
-            .L(0, k["B"])], "S", "R"
+            cap_bowl(P, dw * 0.40, k["C"], k["B"], dw * 0.60)], "S", "R"
 
 
 @glyph("E", 0x45)
@@ -422,9 +425,10 @@ def g_F(P):
 def g_G(P):
     k = cm(P); rx = P.capw * 0.62
     s = S(*_se(rx, k["cy"], rx, k["ry"], math.radians(44), P.n))
-    s.arc(rx, k["cy"], rx, k["ry"], 44, 345, P.n, join=False)
-    xe, ye = _se(rx, k["cy"], rx, k["ry"], math.radians(345), P.n)
-    s.L(xe, P.cap * 0.45).L(rx * 1.08, P.cap * 0.45)
+    s.arc(rx, k["cy"], rx, k["ry"], 44, 270, P.n, join=False)
+    y = P.cap * 0.45; yv = y - P.cap * 0.03                 # the lower right turns fully upright before the bar
+    s.arc(rx, yv, rx * 0.97, yv - (k["cy"] - k["ry"]), 270, 360, P.n, join=False)
+    s.L(rx * 1.97, y).L(rx * 1.08, y)
     return [s], "R", "S"
 
 
@@ -453,8 +457,8 @@ def g_J(P):
 @glyph("K", 0x4B)
 def g_K(P):
     k = cm(P); kw = P.capw * 0.95
-    return [S(0, k["B"]).L(0, k["C"]), S(kw, k["C"]).L(k["w"] * 0.4, P.cap * 0.36),
-            S(kw * 0.34, P.cap * 0.53).L(kw * 1.03, k["B"])], "S", "D"
+    arm = into_stem(kw, k["C"], k["w"] * 0.4, P.cap * 0.36)
+    return [S(0, k["B"]).L(0, k["C"]), arm, S(*on_line(arm, kw * 0.34)).L(kw * 1.03, k["B"])], "S", "D"
 
 
 @glyph("L", 0x4C)
@@ -583,12 +587,20 @@ def g_1(P):
             S(x1 - f * 0.34, k["B"]).L(x1 + f * 0.34, k["B"])], "O", "O"
 
 
+def neck(s, x, y, x1, y1):
+    """From the right side of a bowl, where it runs straight down, into the straight stroke through (x, y) to (x1, y1), without a corner."""
+    f = (s.cur[0] - x1) / (x - x1)
+    xc, yc = s.cur[0], y1 + (y - y1) * f                    # where the two directions cross
+    d = (s.cur[1] - yc) / math.dist((xc, yc), (x1, y1))
+    return s.turn(xc, yc, xc + (x1 - xc) * d, yc + (y1 - yc) * d).L(x1, y1)
+
+
 @glyph("two", 0x32)
 def g_2(P):
     k = cm(P); f = fw(P); cy = P.cap * 0.70; ry = k["C"] + P.ov - cy; rx = f * 0.47
     s = S(*_se(f * 0.49, cy, rx, ry, math.radians(158), P.n))
-    s.arc(f * 0.49, cy, rx, ry, 158, -18, P.n, join=False)
-    s.L(0, k["B"]).L(f, k["B"])
+    s.arc(f * 0.49, cy, rx, ry, 158, 0, P.n, join=False)
+    neck(s, *_se(f * 0.49, cy, rx, ry, math.radians(-18), P.n), 0, k["B"]).L(f, k["B"])
     return [s], "O", "O"
 
 
@@ -613,8 +625,10 @@ def g_4(P):
 def g_5(P):
     b = getattr(P, "bold", 0.0) if getattr(P, "mono_room", None) and not getattr(P, "part", False) else 0.0      # Mono bold: a shorter flag and an upright neck (5 ≠ S)
     k = cm(P); f = fw(P); cy = P.cap * 0.33; ry = cy - (k["B"] - P.ov); rx = f * 0.50
-    s = S(f * (0.90 - 0.12 * b), k["C"]).L(f * (0.14 - 0.04 * b), k["C"]).L(f * (0.08 + 0.02 * b), P.cap * 0.58)
-    s.arc(f * 0.48, cy, rx, ry, 128, -150, P.n)
+    x, y = f * (0.08 + 0.02 * b), cy + ry - f * 0.105       # the neck's foot, where the bowl sets off at the same angle in every weight
+    s = S(f * (0.90 - 0.12 * b), k["C"]).L(f * (0.14 - 0.04 * b), k["C"]).L(x, y)
+    s.C(x + f * 0.10, y + f * 0.075, f * 0.32, cy + ry, f * 0.48, cy + ry)
+    s.arc(f * 0.48, cy, rx, ry, 90, -150, P.n, join=False)
     return [s], "O", "R"
 
 
@@ -747,9 +761,10 @@ def g_exclam(P):
 def g_question(P):
     k = cm(P); qw = P.nw * 0.90; cy = P.cap * 0.72; ry = k["C"] + P.ov - cy; r = pr(P)
     s = S(*_se(qw / 2, cy, qw / 2, ry, math.radians(160), P.n))
-    s.arc(qw / 2, cy, qw / 2, ry, 160, -70, P.n, join=False)
-    s.L(qw * 0.45, max(P.cap * 0.32, 2 * r + clear(P) + P.w))
-    return [s, pdot(P, qw * 0.45, r)], "O", "O"
+    s.arc(qw / 2, cy, qw / 2, ry, 160, 0, P.n, join=False)
+    y = max(P.cap * 0.32, 2 * r + clear(P) + P.w); h = cy - y
+    s.C(qw, cy - h * 0.55, qw * 0.47, y + h * 0.55, qw * 0.47, y)
+    return [s, pdot(P, qw * 0.47, r)], "O", "O"
 
 
 @glyph("hyphen", 0x2D)

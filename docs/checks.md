@@ -12,6 +12,7 @@ sums up the rest. Make that one required in the repository settings.
 | Nothing cut off by the line box (`qa_linebox.py`) | Same | Yes |
 | Size, spacing and quality limits (`qa_optimise.py`) | Same | Yes |
 | Font Bakery, Sans, Mono, Easy Read, Narrow and Joined | Same | Yes, on FAIL or ERROR |
+| No bumps, notches or kinks where strokes meet, also when a letter is very large (`qa_bumps.py`) | Same | Yes, for results not in `qa_bumps_known.txt`, and for listed ones that get worse |
 | Joined letters connect, and breaks stay apart (`qa_joined.py`) | Same | Yes |
 | Single-weight, Micro and Math fonts build | Same | Yes |
 | Colour emoji: all 3,963, and the game tiles, playing cards and Chinese chess pieces, are there, in colour, each as one picture (`qa_colour.py`), and Font Bakery | Same | Yes |

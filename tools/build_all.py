@@ -11,7 +11,7 @@ import glob, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from multiprocessing import get_context
 from fontTools.ttLib import TTFont
-import build_var, build_mono, build_micro, build_static, build_colour, build_easy, build_joined, build_math, build_narrow, qa_colour, qa_joined, webfonts
+import build_var, build_mono, build_micro, build_static, build_colour, build_easy, build_joined, build_math, build_narrow, qa_bumps, qa_colour, qa_joined, webfonts
 
 ROOT = build_var.ROOT
 
@@ -50,6 +50,8 @@ if __name__ == "__main__":
     build_joined.main()                     # from the masters of Sans
     if qa_joined.main():
         sys.exit("the joins of Arbux Joined failed")
+    if qa_bumps.main([]):
+        sys.exit("strokes meet with a bump that tools/qa_bumps_known.txt does not list")
     webfonts.css(f"{ROOT}/web/arbux.css", TTFont(f"{build_var.OUT}/ArbuxSans[opsz,wght].ttf"))
     separation()
     import qa_linebox
