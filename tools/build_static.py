@@ -25,6 +25,7 @@ from fontTools.ttLib.removeOverlaps import removeOverlaps
 import build_easy
 import build_var as bv
 import webfonts
+import qa_outlines
 from qa_separation import raster
 
 
@@ -127,6 +128,32 @@ def remove_overlaps(font):
         else:                                              # overlapping strokes draw correctly, a damaged shape doesn't
             font["glyf"].glyphs[n] = before[n]
             print("  part of the shape was lost, overlaps kept:", n)
+    tidy(font)
+
+
+# How to join a shape again: scale and a shift under half a unit, so that a new corner lands on another whole unit
+TRIES = [(1, 0, 0), (1, 0, 0), (7, 0, 0), (64, 0, 0)] + [(1, x, y) for x in (-.45, .45, 0) for y in (-.45, .45, 0)]
+
+
+def tidy(font):
+    """Whole units leave crossings of a unit and specks without any size where strokes were joined. On screen they don't show, but in a
+    design app they become stray lines and objects, so the letters people are likely to outline lose them (tools/qa_outlines.py)."""
+    glyf, left = font["glyf"], list(qa_outlines.wanted(font))
+    for n in left:                                         # the parts of accented letters join the queue
+        left += [c.glyphName for c in getattr(glyf[n], "components", []) if c.glyphName not in left]
+    for n in left:
+        if glyf[n].isComposite() or not any(now := qa_outlines.faults(qa_outlines.outline(font, n))): continue
+        for scale, dx, dy in TRIES:
+            path = pathops.Path(); glyf[n].draw(TransformPen(path.getPen(), (scale, 0, 0, scale, scale * dx, scale * dy)), glyf)
+            path.simplify(fix_winding=True, clockwise=True)
+            tp = TTGlyphPen(None); pen = TransformPen(tp, (1 / scale, 0, 0, 1 / scale, 0, 0))
+            for c in path.contours:
+                if abs(c.area) >= qa_outlines.SPECK * scale * scale: c.draw(pen)
+            old = glyf[n]; glyf[n] = tp.glyph(dropImpliedOnCurves=False); glyf[n].recalcBounds(glyf)
+            new = qa_outlines.faults(qa_outlines.outline(font, n))
+            if len(new[0]) + new[1] >= len(now[0]) + now[1]: glyf[n] = old
+            else: now = new                                # the next try goes on from the better shape
+            if not any(now): break
 
 
 OUT = f"{bv.OUT}/static"
@@ -196,7 +223,7 @@ def instance(fam, italic, wv, wn, win):
     fam_legacy = famname if rib else f"{famname} {wn}"
     sub_legacy = ("Bold " if wn == "Bold" else "") + ("Italic" if italic else ("Regular" if wn != "Bold" else ""))
     sub_legacy = sub_legacy.strip() or "Regular"
-    for nid, val in [(1, fam_legacy), (2, sub_legacy), (3, f"{bv.VERSION:.3f};ARBX;{ps}"), (4, f"{famname} {sty}"),
+    for nid, val in [(1, fam_legacy), (2, sub_legacy), (3, f"{bv.VERSION:.3f};{bv.VENDOR};{ps}"), (4, f"{famname} {sty}"),
                      (6, ps), (16, famname), (17, sty)]:
         name.setName(val, nid, 3, 1, 0x409)
     name.removeNames(nameID=25)

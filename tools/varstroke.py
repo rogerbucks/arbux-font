@@ -239,7 +239,9 @@ def _cap_slim(center, n_from, r):
 # twice Regular's rounding and looked childish. Above Regular, every visible end and outer corner is flat with
 # corners of radius r (half of Regular's stroke at the same optical size). At Regular and lighter r == w, and the
 # points fall exactly on the old half circle, so those weights don't change.
-ROUND, SQUARE, LEVEL, FLAT, MITER = "round", "square", "level", "flat", "miter"
+ROUND, HIDDEN, SQUARE, LEVEL, FLAT, MITER = "round", "hidden", "square", "level", "flat", "miter"
+SMOOTH_ENDS = True   # False: the ends of 2026-12-22, with small bumps where strokes meet. The overseas scripts are still drawn and checked with those
+TUCK = 0.88          # how far a hidden end reaches, as a share of its half width: never through the stroke it ends in
 BURIED = 28          # units: an end this close to another stroke's centre line is hidden inside it
 FLAT_FROM = 70       # corners turning more than this get a flat tip (v, A, accents) instead of a pointed one,
 LEANING = 0          # letters built of leaning stems: a level stroke meets them in a pointed corner up to this turn
@@ -313,7 +315,7 @@ def _classify(runs, solid, tan):
                 if math.hypot(*_v(p, q)) < BURIED:
                     buried = True
         if buried:
-            out.update({f: (ROUND, None, False) for f in node}); continue
+            out.update({f: (ROUND if len(node) > 1 else HIDDEN, None, False) for f in node}); continue
         if len(node) == 1:
             u = _unslant(t, tan)
             lean = math.degrees(math.atan2(abs(u[0]), abs(u[1])))
@@ -348,7 +350,7 @@ def _classify(runs, solid, tan):
         elif turn <= (MITER_MAX if head else (LEANING or 95 * FOLD) if any(axis) else FLAT_FROM) or turn <= FLAT_FROM:
             kinds = (MITER, MITER)
         elif any(axis):                                     # N, z, 1: the upright or level stroke makes the corner
-            kinds = tuple(SQUARE if x else ROUND for x in axis)
+            kinds = tuple(SQUARE if x else ROUND if FOLD else HIDDEN for x in axis)
         else:
             kinds = (FLAT, FLAT)
         level = False
@@ -366,6 +368,7 @@ def _cap(p, t, w, r, kind, other, option, tan):
     Returns (first point, ops, first point is off the plain edge, last point is off the plain edge)."""
     n = (-t[1], t[0])
     heavy = w - r > 1e-6
+    flat = heavy or SMOOTH_ENDS                             # the corner formula of bold, at every weight
     neg = (-n[0], -n[1])
 
     def at(c, v, k):
@@ -394,7 +397,10 @@ def _cap(p, t, w, r, kind, other, option, tan):
         x, y = 1 - lo * lo, 2 * lo - lo * lo
         return at(p, v, w), at(at(p, v, w), side, w * lo), at(at(p, v, w * x), side, w * y)
 
-    if kind == ROUND:
+    if SMOOTH_ENDS and kind in (ROUND, HIDDEN):             # a true half circle: its edges run on smoothly where they show, and it swells past no other end
+        tuck = lambda q: at(q, t, (TUCK - 1) * ((q[0] - p[0]) * t[0] + (q[1] - p[1]) * t[1])) if kind == HIDDEN else q
+        return at(p, n, w), [("Q", tuck(c), tuck(q)) for c, q in _semicircle(p, n, w)], False, False
+    if kind in (ROUND, HIDDEN):
         if not heavy:
             return at(p, n, w), _cap_slim(p, n, w), False, False
         a, z = hidden(n, t), hidden(neg, t)                 # tip halfway between the controls: slim.py can drop it
@@ -404,9 +410,9 @@ def _cap(p, t, w, r, kind, other, option, tan):
         sides = []
         for v in (n, neg):
             wide = v[0] * d[0] + v[1] * d[1] < 0            # the sharp corner turns more than a quarter: split it at t
-            if heavy:
+            if flat:
                 c, u = corner(v, d, r)
-                h = t if wide else _norm(u)
+                h = t if wide and not SMOOTH_ENDS else _norm(u)     # halfway: both pieces turn as far, so none is so short that whole units bend it
                 k1, k2 = 1 + v[0] * h[0] + v[1] * h[1], 1 + d[0] * h[0] + d[1] * h[1]
                 sides.append((at(c, v, r), at(c, ((v[0] + h[0]) / k1, (v[1] + h[1]) / k1), r), at(c, h, r),
                               at(c, ((d[0] + h[0]) / k2, (d[1] + h[1]) / k2), r), at(c, d, r)))
@@ -433,8 +439,8 @@ def _cap(p, t, w, r, kind, other, option, tan):
     if kind == FLAT:
         d = (0.0, math.copysign(1.0, b[1])) if option else b
         c, u = corner(o, d, r)
-        a, q, z = (at(c, o, r), at(c, u, r), at(c, d, r)) if heavy else old(o, d)
-        pts = [a, q, z, at(p, d, w) if heavy else z, hidden(i, d), at(p, i, w)]
+        a, q, z = (at(c, o, r), at(c, u, r), at(c, d, r)) if flat else old(o, d)
+        pts = [a, q, z, at(p, d, w) if flat else z, hidden(i, d), at(p, i, w)]
     else:
         o2 = (-other[1], other[0])                          # the other stroke's outside edge
         if o2[0] * b[0] + o2[1] * b[1] < 0:
@@ -443,7 +449,7 @@ def _cap(p, t, w, r, kind, other, option, tan):
         ks = 1 + o[0] * b[0] + o[1] * b[1]
         pts = [at(c, o, r), at(c, ((o[0] + b[0]) / ks, (o[1] + b[1]) / ks), r), at(c, b, r),
                at(c, ((o2[0] + b[0]) / ks, (o2[1] + b[1]) / ks), r), at(c, o2, r), at(p, i, w)]
-        if not heavy:
+        if not flat:
             pts = [*old(o, b), *old(o2, b)[1::-1], at(p, i, w)]
     if kind == FLAT:                                        # on off on on off on
         q = pts if left else pts[::-1]

@@ -40,7 +40,7 @@ for (const [family, file] of [['Arbux Sans', 'ArbuxSans'], ['Arbux Easy Read', '
       tried.sort((a, b) => a[0] - b[0]);
       return { size: tried[0][1], after: tried[0][0].toFixed(1), before: before.toFixed(1) };
     }, [text, weight, web, src]);
-    console.log(`${family} ${weight}${italic ? ' italic' : ''}: ${other} at ${best.size}% (ascent ${(9500 / best.size).toFixed(1)}%, descent ${(2500 / best.size).toFixed(1)}%), ` +
+    console.log(`${family} ${weight}${italic ? ' italic' : ''}: ${other} at ${best.size}% (ascent ${(10750 / best.size).toFixed(1)}%, descent ${(3300 / best.size).toFixed(1)}%), ` +
                 `${best.after} of 100 paragraphs change height, ${best.before} without it`);
   }
   await browser.close();

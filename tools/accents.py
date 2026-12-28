@@ -8,6 +8,7 @@ Imported at the end of glyphs.py; registers into glyphs.G.
 """
 import copy
 import math
+import skia
 import unicodedata
 from fontTools.agl import UV2AGL
 import glyphs as g
@@ -53,6 +54,113 @@ def _gap(P):
 
 def _grow(P, k=1.0):
     return g.grow(P, k)
+
+
+TOP, BOTTOM = g.LINE_TOP, g.LINE_BOTTOM      # the line box. No letter or sign may leave it, or apps cut it off
+SAFE = 8                      # fitted marks stop this far inside the box: Mono's forms and the slant of italics move ink a little
+GAP = 52                      # smallest gap between two stacked marks after fitting, in units (the separation check's limit at 8 to 11px)
+FLOOR = 1.15                  # fitted marks keep at least 1.15 times Regular's stroke
+
+
+def _fit(P, marks, limit=None, down=False, parts=None, near=None):
+    """Flatten the marks above a letter until their ink stays under TOP (or, with down, the marks below until they stay
+    above BOTTOM). Stacked accents on capitals used to reach 1,195 in ExtraBold and a ring below reached -428.
+    Each mark keeps its width and loses height and some stroke weight, the way most text fonts draw accents on
+    capitals. The distance from the letter stays, and the gap between two stacked marks never falls under GAP,
+    so the eye still sees them apart at small sizes. Marks that already fit are untouched, and so is their order."""
+    import varstroke as vs
+    limit = (BOTTOM + SAFE if down else TOP - SAFE) if limit is None else limit
+    if not marks:
+        return list(marks)
+    sg = -1 if down else 1                               # work as if the marks were above: y runs away from the letter
+
+    def ink(ms):
+        b = vs.bounds(vs.slim_contours(ms, P.W, regular=getattr(P, "regular", None)))
+        return (b[1], b[3]) if not down else (-b[3], -b[1])
+    lo, hi = ink(marks)
+    if hi <= sg * limit:
+        return list(marks)
+    parts = parts or [[i] for i in range(len(marks))]    # the strokes of each mark; a mark is flattened about its own foot
+    spans = sorted((ink([marks[i] for i in part]), part) for part in parts)
+    groups = []                                          # marks that share a height are one group (ô's hat and the accent beside it)
+    for (l, h), part in spans:
+        if groups and l < groups[-1][1] - 1:
+            groups[-1][1] = max(groups[-1][1], h); groups[-1][2].append((l, part))
+        else:
+            groups.append([l, h, [(l, part)]])
+    gaps = [groups[j + 1][0] - groups[j][1] for j in range(len(groups) - 1)]
+
+    def squash(m, k, wf, fix, dy=0.0):
+        """A copy of one mark, flattened by k about the height `fix`, lighter by wf, moved by dy (all in letter-outward terms)."""
+        if isinstance(m, Dot):
+            return Dot(m.x, sg * (fix + (sg * m.y - fix) * k + dy), m.r * wf)
+        n = copy.copy(m); n.p = skia.Path(m.p)
+        mat = skia.Matrix(); mat.setAll(1, 0, 0, 0, k, sg * (fix * (1 - k) + dy), 0, 0, 1)
+        n.p.transform(mat); n.wf = m.wf * wf
+        return n
+
+    def lay(k, tight=1.0):
+        wf = max(min(1.0, FLOOR * 72 / P.W), 1 - 1.3 * (1 - k))      # lighter as well as flatter, within limits
+        out = {}; y = lo
+        for j, (l, h, members) in enumerate(groups):
+            flat = [squash(marks[i], k, wf, pl) for pl, part in members for i in part]
+            l2, h2 = ink(flat)
+            for pl, part in members:
+                for i in part:
+                    out[i] = squash(marks[i], k, wf, pl, y - l2)
+            y += h2 - l2
+            if j < len(gaps):
+                y += min(gaps[j], max(GAP, gaps[j] * k)) * tight
+        return [out[i] for i in range(len(marks))], y
+
+    room = max(0.0, lo - (sg * near + GAP)) if near is not None else 0.0     # how far the marks may move towards the letter
+    k = 1.0
+    while k > 0.36:
+        k -= 0.03
+        out, top = lay(k)
+        if top - room <= sg * limit:
+            return _shift(out, 0, -sg * max(0.0, top - sg * limit))
+    for tight in (0.85, 0.7, 0.55, 0.4):                 # as flat as they go: now the gaps give way
+        out, top = lay(k, tight)
+        if top <= sg * limit:
+            return out
+    return _shift(out, 0, sg * (sg * limit - top))        # a single flat stroke can't be squashed: move it in
+
+
+def fit_box(P, strokes):
+    """The safety net for every letter and sign: marks that sit wholly above the small letters, or wholly below the
+    baseline, are fitted into the line box. Cheap for the many glyphs that are already inside."""
+    def span(m):
+        if isinstance(m, Dot):
+            return m.y - m.r, m.y + m.r, 0.0
+        r = m.p.computeTightBounds()
+        return r.top(), r.bottom(), (0.0 if type(m) is not S else P.W * m.wf * 0.55)
+    sp = [span(m) for m in strokes]
+    if not sp or (max(h + w for l, h, w in sp) <= TOP - SAFE and min(l - w for l, h, w in sp) >= BOTTOM + SAFE):
+        return strokes
+    up = [m for m, (l, h, w) in zip(strokes, sp) if l > P.xh + P.W * 0.3]
+    dn = [m for m, (l, h, w) in zip(strokes, sp) if h < -P.W * 0.3]
+    rest = [m for m in strokes if not any(m is x for x in up + dn)]
+    import varstroke as vs
+    box = vs.bounds(vs.slim_contours(rest, P.W, regular=getattr(P, "regular", None))) if rest and (up or dn) else None
+    new = {id(a): b for a, b in list(zip(up, _fit(P, up, near=box and box[3])))
+           + list(zip(dn, _fit(P, dn, down=True, near=box and box[1])))}
+    return [new.get(id(m), m) for m in strokes]       # same order in every weight, or the variable font breaks
+
+
+def box_all():
+    """Wrap every letter and sign with fit_box. Combining marks are left alone: they stack without limit by design.
+    Builders call this once, after their imports."""
+    import more_marks
+    for n, (u, fn) in list(G.items()):
+        if getattr(fn, "boxed", False) or n in more_marks.MARKS or (u and unicodedata.category(chr(u))[0] == "M"):
+            continue
+
+        def boxed(P, fn=fn):
+            r = fn(P)
+            return (fit_box(P, r[0]),) + tuple(r[1:])
+        boxed.boxed = True
+        G[n] = (u, boxed)
 
 
 def _light(P, strokes, k=0.5):
@@ -140,16 +248,16 @@ def mk_hungarumlaut(P, cx, y, s):
 
 
 def mk_cedilla(P, cx, y, s):
-    k = m(P); r = P.nw * 0.14
+    k = m(P); r = P.nw * 0.14                          # (lighter in bold: a full stroke can't turn that tightly)
     st = S(cx, k["B"] - P.w * 0.2).L(cx, -P.xh * 0.08)
     st.arc(cx, -P.xh * 0.08 - r, r, r, 90, -150, 2.0)
-    return [st]
+    return _light(P, [st], 0.75)
 
 
 def mk_ogonek(P, cx, y, s):
-    r = P.nw * 0.16
-    st = S(cx, P.w)
-    st.arc(cx - r, P.w, r, r * 1.3 + _grow(P, 2.6), 0, -120, 2.0)   # heavy: deeper curl, its tip stays off the letter
+    r = P.nw * 0.16; y0 = P.w - _grow(P, 2.0)
+    st = S(cx, P.w + 8).L(cx, y0)                      # heavy: the curl hangs lower, its tip stays off the letter
+    st.arc(cx - r, y0, r, r * 1.3, 0, -120, 2.0, join=False)
     return [st]
 
 
@@ -259,7 +367,7 @@ def _make(uv, base, marks, bchar=None):
             cx = 0                                    # the stem
         if ch in "aа" and P.a_form == "tail":
             cx = P.nw * 0.52                          # over the round part, not over its tail as well
-        out = list(st)
+        out = list(st); up = []; parts = []          # up: the marks above, fitted under the line box at the end; parts: the strokes of each
         top = (P.cap if upper else (P.xh if ch not in "bdfhklt" else P.asc)) + _gap(P)
         if ch in "ijіј":
             top = P.xh + _gap(P)
@@ -276,7 +384,8 @@ def _make(uv, base, marks, bchar=None):
                 a = P.nw * 0.24 * s
                 sx = cx + VIET_SIDE[mk] * (a + P.nw * (0.13 if mk == 0x309 else 0.10) * s + _grow(P, 1.3))   # the larger hook sits a little further out
                 mark = ABOVE[mk](P, sx, top - _h(P, s) - _gap(P) * 0.8 + _h(P, s) * 0.45, s * 0.85)
-                out += _light(P, mark, 1.0) if mk == 0x309 else mark
+                parts.append(list(range(len(up), len(up) + len(mark))))
+                up += _light(P, mark, 1.0) if mk == 0x309 else mark
                 prev = mk
                 continue
             prev = mk
@@ -287,7 +396,8 @@ def _make(uv, base, marks, bchar=None):
                 if ch == "g":
                     top = P.xh + _gap(P)
                 mark = ABOVE[mk](P, cx, top, s)
-                out += _light(P, mark, 1.0) if mk == 0x309 else mark
+                parts.append(list(range(len(up), len(up) + len(mark))))
+                up += _light(P, mark, 1.0) if mk == 0x309 else mark
                 hm = 2 * max(P.nw * 0.13 * s, P.w * 1.6) if mk == 0x30A else _h(P, s)   # a ring is taller than _h
                 top += hm + _gap(P) * 0.8 + _grow(P, 1.0)     # stacked marks stay apart when heavy
             elif mk == 0x327 and ch in COMMA_BELOW:
@@ -303,7 +413,7 @@ def _make(uv, base, marks, bchar=None):
                 out += _light(P, mk_ogonek(P, x1 - P.w if ch not in "aeiu" else x1 - P.w, 0, s), 1.0)
             else:
                 raise KeyError(hex(mk))
-        return out, ls, rs
+        return out + _fit(P, up, parts=parts), ls, rs
     return fn
 
 
@@ -393,7 +503,8 @@ def g_eth(P):
     st, _, _ = G["o"][1](P)
     x0, y0, x1, y1 = _bounds(st)
     cx = (x0 + x1) / 2
-    stem = S(x1, k["cy"]).C(x1, P.xh * 0.95,   # starts on the bowl's own line, so no bump or trapped sliver inside
+    xs = x1 + P.w - min(P.w, 36)                       # bold: the stem is lighter than the bowl, and their outside edges run on
+    stem = S(xs, k["cy"]).C(xs, P.xh * 0.95,   # starts on the bowl's own line, so no bump or trapped sliver inside
                 cx + P.nw * 0.15, P.asc * 0.92, cx - P.nw * 0.10, k["A"])
     bar = S(cx - P.nw * 0.10, P.asc * 0.80).L(x1 + P.nw * 0.04, P.asc * 0.92)
     return st + _light(P, [stem, bar], 1.0), "R", "R"
@@ -474,9 +585,10 @@ def g_OE(P):
 
 
 def g_florin(P):
-    k = m(P); rt = P.nw * 0.28; x0 = P.nw * 0.30
-    s = S(x0 + rt * 1.6, k["A"]).arc(x0 + rt, k["A"] - rt * 0.3, rt * 0.6, rt * 0.6, 60, 180, 2.0).L(x0 + rt * 0.4, k["D"] + rt) \
-        .arc(x0 - rt * 0.2, k["D"] + rt, rt * 0.6, rt * 0.7, 0, -150, 2.0)
+    k = m(P); rt = P.nw * 0.28; x0 = P.nw * 0.30; xs = x0 + rt * 0.4; r = max(rt * 0.6, P.w * 1.1)      # hooks wide enough for the stroke to turn
+    s = S(*_se(xs + r, k["A"] + rt * 0.3 - r, r, r, math.radians(60), 2.0))
+    s.arc(xs + r, k["A"] + rt * 0.3 - r, r, r, 60, 180, 2.0, join=False).L(xs, k["D"] + rt * 0.3 + r)
+    s.arc(xs - r, k["D"] + rt * 0.3 + r, r, r, 0, -150, 2.0, join=False)
     return [s, S(0, k["X"]).L(x0 + P.nw * 0.45, k["X"])], "O", "O"
 
 
@@ -488,8 +600,14 @@ def _hook_top(P, x, y, right=True):
 _register(0x180, _with("b", lambda P, st: _strike(st, P, -P.nw * 0.16, P.nw * 0.30, P.asc - P.xh * 0.26)))
 _register(0x19E, _with("n", lambda P, st: st + [S(P.nw, P.w * 2).L(P.nw, m(P)["D"])]))
 _register(0x181, _with("B", lambda P, st: st + [S(0, cm(P)["C"]).L(-P.capw * 0.22, cm(P)["C"] - P.cap * 0.10)]))
-_register(0x187, _with("C", lambda P, st: st + [S(P.capw * 0.95, P.cap * 0.82).C(P.capw * 1.0, P.cap * 0.98, P.capw * 1.15, P.cap * 1.02, P.capw * 1.25, P.cap * 0.95)]))
-_register(0x193, _with("G", lambda P, st: st + [S(P.capw * 0.95, P.cap * 0.82).C(P.capw * 1.0, P.cap * 0.98, P.capw * 1.15, P.cap * 1.02, P.capw * 1.25, P.cap * 0.95)]))
+def _hook_on(st, r):
+    """Hook that sets off from the upper end of C, G or c: up, over to the right and down. r is its size."""
+    a = st[0].p.getPoint(0); x, y = a.x(), a.y()
+    return st + [S(x, y).C(x, y + r * 0.95, x + r * 0.55, y + r * 1.45, x + r * 1.30, y + r * 0.95)]
+
+
+_register(0x187, _with("C", lambda P, st: _hook_on(st, P.capw * 0.22)))
+_register(0x193, _with("G", lambda P, st: _hook_on(st, P.capw * 0.22)))
 _register(0x1A4, _with("P", lambda P, st: st + [S(0, cm(P)["C"]).L(-P.capw * 0.22, cm(P)["C"] - P.cap * 0.10)]))
 _register(0x24B, _with("q", lambda P, st: [x for x in st] + [S(_bounds(st)[2] - P.w, m(P)["D"] + P.w).C(_bounds(st)[2] + P.nw * 0.2, m(P)["D"], _bounds(st)[2] + P.nw * 0.25, m(P)["D"] * 0.6, _bounds(st)[2] + P.nw * 0.1, m(P)["D"] * 0.4)]))
 _register(0x192, g_florin)

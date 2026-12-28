@@ -176,12 +176,12 @@ def main():
     fb.setupCharacterMap(cmap)
     fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics(metrics)
-    fb.setupHorizontalHeader(ascent=7 * PX, descent=-2 * PX)
+    fb.setupHorizontalHeader(ascent=10 * PX, descent=-3 * PX)      # 2026-12-28: the line holds the tallest letter (Ẳ, 10 rows) and the deepest (Ḁ, 3 rows), so none is cut off; it was 7 and 2 with a gap of 1
     fb.setupNameTable({"familyName": "Arbux Micro", "styleName": "Regular",
                        "copyright": "Copyright 2026 The Arbux Font Project Authors (https://github.com/rogerbucks/arbux-font)",
                        "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
                        "licenseInfoURL": "https://openfontlicense.org"})
-    fb.setupOS2(version=4, sTypoAscender=7 * PX, sTypoDescender=-2 * PX, sTypoLineGap=PX, usWinAscent=7 * PX, usWinDescent=2 * PX,
+    fb.setupOS2(version=4, sTypoAscender=10 * PX, sTypoDescender=-3 * PX, sTypoLineGap=0, usWinAscent=10 * PX, usWinDescent=3 * PX,
                 sxHeight=5 * PX, sCapHeight=6 * PX, usWeightClass=400, fsSelection=0xC0)
     fb.setupPost()
     bv.lines(fb.font, PX, 5 * PX)                   # one pixel thick

@@ -121,9 +121,10 @@ def _Psi(P):
 @new(0x3A9, "O", "O")
 def _Omega(P):
     k = cm(P); w = P.capw * 1.15; rx = w * 0.46; cy = P.cap * 0.56; ry = P.cap * 0.44 - P.w
-    s = S(0, k["B"]).L(w * 0.30, k["B"]).L(w * 0.30, P.cap * 0.16)
-    s.arc(w / 2, cy, rx, ry, 235, -55, P.n)
-    s.L(w * 0.70, k["B"]).L(w, k["B"])
+    x, y = _se(w / 2, cy, rx, ry, math.radians(215), P.n); f = w * 0.32 - grow(P, 0.08); a, h = P.cap * 0.05, P.cap * 0.10     # the feet rise upright and lean out into the bowl
+    s = S(0, k["B"]).L(f, k["B"]).C(f, k["B"] + h, x + a, y - a * 1.75, x, y)
+    s.arc(w / 2, cy, rx, ry, 215, -35, P.n, join=False)
+    s.C(w - x - a, y - a * 1.75, w - f, k["B"] + h, w - f, k["B"]).L(w, k["B"])
     return [s]
 
 
@@ -140,7 +141,9 @@ def _beta(P):
     k = m(P); bw = P.nw * 0.95; ym = P.asc * 0.52
     st = S(0, k["D"]).L(0, k["A"] - P.nw * 0.30).arc(P.nw * 0.40, k["A"] - P.nw * 0.30, P.nw * 0.40, P.nw * 0.30, 180, 0, P.n) \
         .arc(P.nw * 0.40, ym + (k["A"] - P.nw * 0.30 - ym) / 2, P.nw * 0.40, (k["A"] - P.nw * 0.30 - ym) / 2, 0, -90, P.n).L(P.nw * 0.30, ym)
-    low = S(P.nw * 0.30, ym).L(P.nw * 0.45, ym).arc(P.nw * 0.45, (ym + k["B"]) / 2, bw * 0.52, (ym - k["B"]) / 2 + P.ov, 90, -90, P.n).L(0, P.xh * 0.10)
+    yb = k["B"] - P.ov
+    low = S(P.nw * 0.30, ym).L(P.nw * 0.45, ym).arc(P.nw * 0.45, (ym + yb) / 2, bw * 0.52, (ym - yb) / 2, 90, -90, P.n)
+    low.C(P.nw * 0.28, yb, P.nw * 0.12, yb + P.xh * 0.03, 0, yb + P.xh * 0.10)
     return [st, low]
 
 
@@ -154,7 +157,8 @@ def _gamma(P):
 @new(0x3B4, "R", "R")
 def _delta(P):
     k = m(P); rx = P.nw * 0.53
-    return latin("o", P) + [S(rx * 1.35, k["X"] - P.w * 0.6).C(rx * 0.4, P.xh * 1.05, rx * 0.4, k["A"], rx * 1.7, k["A"])]
+    x, y = _se(rx, k["cy"], rx, k["ry"], math.radians(62), P.n)                       # leaves the bowl along its own curve
+    return latin("o", P) + [S(x, y).C(x - rx * 0.80, y + rx * 0.42, rx * 0.30, k["A"], rx * 1.7, k["A"])]
 
 
 @new(0x3B5, "R", "O")
@@ -168,8 +172,8 @@ def _epsilon(P):
 @new(0x3B6, "R", "O")
 def _zeta(P):
     k = m(P); w = P.nw * 0.85
-    return [S(w * 0.15, k["A"]).L(w, k["A"]).C(w * 0.2, P.xh * 0.75, 0, P.xh * 0.35, 0, P.xh * 0.20)
-            .C(0, P.w * 0.5, w * 0.8, P.w * 1.2, w * 0.8, P.desc * 0.2).C(w * 0.8, P.desc * 0.4, w * 0.6, P.desc * 0.55, w * 0.45, P.desc * 0.6)]
+    return [S(w * 0.15, k["A"]).L(w, k["A"]).C(w * 0.2, P.xh * 0.75, 0, P.xh * 0.35, 0, P.xh * 0.20 + grow(P, 0.5))
+            .C(0, P.w * 0.5 - grow(P, 0.4), w * 0.8, P.w * 1.2, w * 0.8, P.desc * 0.2).C(w * 0.8, P.desc * 0.4, w * 0.6, P.desc * 0.55, w * 0.45, P.desc * 0.6)]
 
 
 @new(0x3B7, "S", "S")
@@ -187,7 +191,7 @@ def _theta(P):
 @new(0x3B9, "S", "O")
 def _iota(P):
     k = m(P); s = S(0, k["X"])
-    foot_tail(s, 0, None, P.nw * 0.26, P)
+    foot_tail(s, 0, None, max(P.nw * 0.26, P.w * 1.9), P)       # heavy: a wider turn, so that its inside stays round
     return [s]
 
 
@@ -199,8 +203,8 @@ def _kappa(P):
 @new(0x3BB, "D", "D")
 def _lambda(P):
     k = m(P); w = P.nw * 1.0
-    return [S(w * 0.10, k["A"]).C(w * 0.35, k["A"], w * 0.45, P.asc * 0.80, w * 0.55, P.asc * 0.55).L(w, k["B"]),
-            S(0, k["B"]).L(w * 0.47, P.xh * 0.70)]
+    return [S(w * 0.10, k["A"]).C(w * 0.29, k["A"], w * 0.37, P.asc * 0.55 + (P.asc * 0.55 - k["B"]) * 0.40, w * 0.55, P.asc * 0.55).L(w, k["B"]),
+            S(0, k["B"]).L(w * 0.555, k["B"] + (P.asc * 0.55 - k["B"]) * 0.989)]           # up to the middle of the long stroke
 
 
 @new(0x3BC, "S", "S")
@@ -219,13 +223,13 @@ def _xi(P):
 def _pi(P):
     k = m(P); w = P.nw * 1.05
     return [S(-P.nw * 0.08, k["X"]).L(w + P.nw * 0.08, k["X"]), S(P.nw * 0.12, k["X"]).L(P.nw * 0.12, k["B"]),
-            S(w - P.nw * 0.12, k["X"]).L(w - P.nw * 0.12, P.xh * 0.20).C(w - P.nw * 0.12, P.w, w, P.w, w + P.nw * 0.10, P.w)]
+            S(w - P.nw * 0.12, k["X"]).L(w - P.nw * 0.12, P.xh * 0.20 + grow(P, 0.4)).C(w - P.nw * 0.12, P.w * 1.2, w - P.nw * 0.04, P.w, w + P.nw * 0.10, P.w)]
 
 
 @new(0x3C1, "S", "R")
 def _rho(P):
     k = m(P); rx = P.nw * 0.53
-    return [ring(rx, k["cy"], rx, k["ry"], P.n), S(P.w * 0.2, k["cy"]).L(P.w * 0.2, k["D"])]
+    return [ring(rx, k["cy"], rx, k["ry"], P.n), S(0, k["cy"]).L(0, k["D"])]
 
 
 @new(0x3C2, "R", "O")
@@ -331,7 +335,7 @@ def Ge(P):
 
 def De(P):
     k = cm(P); w = P.capw * 1.0
-    return [S(w * 0.15, k["B"]).C(w * 0.22, P.cap * 0.4, w * 0.26, P.cap * 0.8, w * 0.28, k["C"]).L(w * 0.88, k["C"]).L(w * 0.88, k["B"]),
+    return [S(w * 0.15, k["B"]).C(w * 0.21, P.cap * 0.35, w * 0.255, P.cap * 0.68, w * 0.28, k["C"]).L(w * 0.88, k["C"]).L(w * 0.88, k["B"]),
             S(-w * 0.04, P.desc * 0.40).L(-w * 0.04, k["B"]).L(w + w * 0.04, k["B"]).L(w + w * 0.04, P.desc * 0.40)]
 
 
@@ -344,8 +348,9 @@ def Zhe(P):
 
 def Ze(P):
     k = cm(P); w = P.capw * 0.82; ym = P.cap * 0.54
-    top = arc(w * 0.45, ym + (k["C"] - ym) / 2, w * 0.45, (k["C"] - ym) / 2 + P.ov * 0.5, 150, -90)
-    bot = arc(w * 0.45, ym / 2 + P.w / 2, w * 0.52, (ym - P.w) / 2 + P.ov * 0.5, 90, -150)
+    rt = (k["C"] + P.ov * 0.5 - ym) / 2; rb = (ym - k["B"] + P.ov * 0.5) / 2           # both bowls run into the middle bar
+    top = arc(w * 0.45, ym + rt, w * 0.45, rt, 150, -90)
+    bot = arc(w * 0.45, ym - rb, w * 0.52, rb, 90, -150)
     return [top, bot, S(w * 0.25, ym).L(w * 0.45, ym)]
 
 
@@ -365,7 +370,9 @@ def Pe(P):
 
 def U_(P):
     k = cm(P); w = P.capw * 1.02
-    return [S(0, k["C"]).L(w * 0.50, P.cap * 0.32), S(w, k["C"]).L(w * 0.30, P.desc * 0.10 + P.w).C(w * 0.22, k["B"] - P.cap * 0.03, w * 0.10, k["B"], -w * 0.02, k["B"])]
+    xb, yb = w * 0.32, k["B"]; f = P.cap * 0.14 / (k["C"] - yb)                         # where the long stroke would reach the ground, and where it starts to turn
+    right = S(w, k["C"]).L(xb + (w - xb) * f, yb + P.cap * 0.14).turn(xb, yb, -w * 0.02, yb)
+    return [S(0, k["C"]).L(w * 0.50, P.cap * 0.32), right]
 
 
 def Ef(P):
@@ -379,7 +386,7 @@ def Tse(P):
 
 def Che(P):
     k = cm(P); w = P.capw * 0.88
-    return [S(0, k["C"]).L(0, P.cap * 0.62).C(0, P.cap * 0.45, w * 0.2, P.cap * 0.40, w * 0.5, P.cap * 0.40).L(w, P.cap * 0.44),
+    return [S(0, k["C"]).L(0, P.cap * 0.62).C(0, P.cap * 0.45, w * 0.2, P.cap * 0.376, w * 0.5, P.cap * 0.40).L(w, P.cap * 0.44),
             S(w, k["C"]).L(w, k["B"])]
 
 
@@ -444,7 +451,7 @@ for _uv, _ch, _ls, _rs in [(0x43A, "K", "S", "D"), (0x43C, "M", "S", "S"), (0x43
 @new(0x431, "R", "R")
 def _be(P):
     k = m(P); rx = P.nw * 0.53
-    return latin("o", P) + [S(rx * 0.15, k["cy"]).C(0, P.xh * 1.0, rx * 0.4, k["A"] - P.w, rx * 1.9, k["A"])]
+    return latin("o", P) + [S(0, k["cy"]).C(0, P.xh * 1.0, rx * 0.4, k["A"] - P.w, rx * 1.9, k["A"])]
 
 
 @new(0x432, "S", "R")
@@ -471,7 +478,7 @@ new(0x454, "R", "O")(lambda P: _Ie_uk(small(P, P.nw * 0.85)))
 def _Dje(P):
     k = cm(P); w = P.capw * 0.95; x0 = P.capw * 0.30
     return [S(0, k["C"]).L(w, k["C"]), S(x0, k["C"]).L(x0, k["B"]),
-            S(x0, P.cap * 0.55).C(x0 + w * 0.3, P.cap * 0.62, w, P.cap * 0.62, w, P.cap * 0.40).L(w, P.cap * 0.10).C(w, P.w, w * 0.85, P.w * 0.6 - P.cap * 0.05, w * 0.65, P.desc * 0.15)]
+            S(x0, P.cap * 0.55).C(x0 + w * 0.3, P.cap * 0.62, w, P.cap * 0.62, w, P.cap * 0.40).L(w, P.cap * 0.16).C(w, 0, w * 0.86, P.desc * 0.15, w * 0.64, P.desc * 0.15)]
 
 
 @new(0x40B, "O", "S")
@@ -568,17 +575,23 @@ for uv in list(range(0x400, 0x460)) + [0x4C1, 0x4C2, 0x4D0, 0x4D1, 0x4D2, 0x4D3,
 from accents import _hook_top, _strike
 
 
+def _shorter_b(P):
+    """b with its stem a little shorter, to carry a hook on its top."""
+    p2 = copy.copy(P); p2.asc = P.asc - P.w * 0.5
+    return p2, G["b"][1](p2)
+
+
 def _tall(P, attr, val):
     p2 = copy.copy(P); setattr(p2, attr, val)
     return p2
 
 
 accents._register(0x243, lambda P: (lambda st: (st[0] + [S(-P.capw * 0.12, cm(P)["C"]).L(P.capw * 0.45, cm(P)["C"])], st[1], st[2]))(G["B"][1](P)))
-accents._register(0x253, lambda P: (lambda st: (st[0] + [_hook_top(P, 0, m(P)["A"] - P.w * 0.5)], st[1], st[2]))(G["b"][1](P)))
-accents._register(0x188, lambda P: (lambda st: (st[0] + [_hook_top(P, _bounds(st[0])[2] - P.nw * 0.1, m(P)["X"] - P.w)], st[1], st[2]))(G["c"][1](P)))
-accents._register(0x260, lambda P: (lambda st: (st[0] + [_hook_top(P, _bounds(st[0])[2] - P.w * 0.5, m(P)["X"])], st[1], st[2]))(G["g"][1](P)))
+accents._register(0x253, lambda P: (lambda p2, st: (st[0] + [_hook_top(P, 0, m(p2)["A"])], st[1], st[2]))(*_shorter_b(P)))
+accents._register(0x188, lambda P: (lambda st: (accents._hook_on(st[0], P.nw * 0.22), st[1], st[2]))(G["c"][1](P)))
+accents._register(0x260, lambda P: (lambda st: (st[0] + [_hook_top(P, _bounds(st[0])[2], m(P)["X"])], st[1], st[2]))(G["g"][1](P)))
 accents._register(0x1A5, lambda P: (lambda st: (st[0] + [_hook_top(P, 0, m(P)["X"])], st[1], st[2]))(G["p"][1](P)))
-accents._register(0x191, lambda P: (lambda st: (st[0] + [S(0, P.w).L(0, P.desc * 0.5).L(-P.capw * 0.2, P.desc * 0.6)], st[1], st[2]))(G["F"][1](P)))
+accents._register(0x191, lambda P: (lambda st: (st[0] + [S(0, P.w).L(0, P.desc * 0.35).C(0, P.desc * 0.80, -P.capw * 0.10, P.desc * 0.85, -P.capw * 0.26, P.desc * 0.80)], st[1], st[2]))(G["F"][1](P)))
 # capital forms drawn from the lowercase skeleton at cap height
 accents._register(0x220, lambda P: G["uni019E"][1](_tall(P, "xh", P.cap)) if "uni019E" in G else G[name_of(0x19E)][1](_tall(P, "xh", P.cap)))
 accents._register(0x4BA, lambda P: G["h"][1](_tall(P, "asc", P.cap)))
