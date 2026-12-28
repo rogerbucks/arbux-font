@@ -54,6 +54,12 @@ Never publish a release by hand or by pushing a tag: it would have no files, and
 
 The version in `VERSION` is what apps show, so raise it for every release.
 
+## The letter picker
+
+A page to find a letter, choose its weight, and copy or download it as an SVG. `python3 tools/make_letter_picker.py` makes it in
+`build/picker/` from the fonts in `fonts/variable/`, in about a minute. Run it again after a merge that changes those fonts, then publish the whole
+folder. A new family joins the page by itself. The run stops if a letter's merged outline differs from the font.
+
 ## The previews
 
 ✅ Roger, 2026-12-27: overseas previews go into the release as three separate downloads, clearly marked, and the main fonts stay as they are.
