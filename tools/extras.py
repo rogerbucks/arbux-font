@@ -61,7 +61,10 @@ FIG = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "
 
 
 def _strokes(name, P):
-    return G[name][1](P)[0]
+    """A letter or figure as a part of another character (a small figure, a fraction, a ring around it). `part` tells the drawing so:
+    the bold-only changes that pull look-alike pairs apart (Mono 0 and 5) would close the small gaps of such copies."""
+    part = type(P)(**dict(P.__dict__)); part.part = True
+    return G[name][1](part)[0]
 
 
 # ================================================================ small figures
