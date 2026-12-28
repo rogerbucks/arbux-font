@@ -150,9 +150,9 @@ dots on roofs (宀, 亠, 穴) the height they have in the charts. Run it after e
 | Check | Chinese 6 | Chinese 7 | Chinese 8 | Chinese 9 | Chinese 10 | Chinese 11 | Chinese 12 | Chinese 13 | Chinese 14 |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 Complete | 8,544 of 8,544 | 8,544 of 8,544 | 8,544 of 8,544 | 8,544 of 8,544 | 8,544 of 8,544 | 10,157 of 10,157 | 8,637 of 8,637 | 9,131 of 9,131 | 4,298 of 4,298 |
-| 3 Shape: look more like another character | Pass: 299 | Pass: 310 | Pass: 310 | Pass: 293 | Pass: 408 | Pass: 193 | Pass: 300 | Pass: 3 (it was 49) | Pass: 16 |
+| 3 Shape: look more like another character | Pass: 298 | Pass: 316 | Pass: 310 | Pass: 291 | Pass: 407 | Pass: 193 | Pass: 302 | Pass: 3 (it was 49) | Pass: 16 |
 | 4 Real text | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass |
-| Strokes: differ from the chart | Pass: 17 | Pass: 38 | Pass: 18 | Pass: 36 | Pass: 73 | Pass: 47 | Pass: 80 | Pass: 79 | Pass: 27 |
+| Strokes: differ from the chart | Pass: 18 | Pass: 38 | Pass: 18 | Pass: 36 | Pass: 73 | Pass: 47 | Pass: 80 | Pass: 79 | Pass: 27 |
 | Zoomed in: tiny steps | **Not passed:** 2,382 | **Not passed:** 2,487 | **Not passed:** 3,093 | **Not passed:** 2,371 | **Not passed:** 3,787 | **Not passed:** 3,166 | **Not passed:** 2,601 | **Not passed:** 2,886 | **Not passed:** 1,433 |
 | Darkness, English = 1 | 1.33 | 1.34 | 1.35 | 1.35 | 1.38 | 1.34 | 1.34 | 1.33 | 1.35 |
 
