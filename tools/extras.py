@@ -19,7 +19,7 @@ import json
 import os
 import accents
 import scripts
-from accents import name_of, _bounds, _shift, _make, _register, ABOVE, mk_acute, mk_dieresis, mk_dot, _gap, _h
+from accents import name_of, _bounds, _shift, _make, _register, ABOVE, mk_acute, mk_dieresis, mk_dot, _gap, _h, _light
 from glyphs import G, S, Dot, m, cm, _se, ring, rotate180, mirror_x, fw, pdot, pr, comma_strokes, foot_tail, grow
 import symbols
 from symbols import sym, xform, arc, poly, ax
@@ -160,7 +160,7 @@ def g_perthousand(P):
     st = G["percent"][1](P)[0]
     x1 = _bounds(st)[2]
     r = P.nw * 0.20
-    return st + [arc(x1 + r * 0.9, r * 1.3 + P.w * 0.0, r, r * 1.3, 0, 360)]
+    return st + [ring(x1 + r, r * 1.3, r, r * 1.3)]
 
 
 @sym(0x2116, "S", "O")
@@ -239,7 +239,7 @@ for uv, mk in [(0x2C6, 0x302), (0x2C7, 0x30C), (0x2D8, 0x306), (0x2D9, 0x307), (
 
 @sym(0x2DB, "O", "O")
 def g_ogonek(P):
-    return accents.mk_ogonek(P, 0, 0, 1.0)
+    return _light(P, accents.mk_ogonek(P, 0, 0, 1.0), 1.0)
 
 
 @sym(0x384, "O", "O")
@@ -271,9 +271,9 @@ scripts.alias(0x387, "periodcentered")
 def g_Germandbls(P):
     """Capital sharp S: a flat top that turns into a diagonal, then one round bowl below."""
     k = cm(P); w = P.capw * 0.92; rc = P.capw * 0.26; ym = P.cap * 0.56
-    top = S(0, k["B"]).L(0, k["C"] - rc).arc(rc, k["C"] - rc, rc, rc + P.ov * 0.4, 180, 90, P.n) \
+    top = S(0, k["B"]).L(0, k["C"] - rc).arc(rc, k["C"] - rc, rc, rc, 180, 90, P.n) \
         .L(w * 0.78, k["C"]).L(w * 0.42, ym)
-    bowl = S(w * 0.42, ym).L(w * 0.50, ym).arc(w * 0.50, (ym + k["B"]) / 2, w * 0.48, (ym - k["B"]) / 2 + P.ov * 0.4, 90, -90, P.n) \
+    bowl = S(w * 0.42, ym).L(w * 0.50, ym).arc(w * 0.50, (ym + k["B"]) / 2, w * 0.48, (ym - k["B"]) / 2, 90, -90, P.n) \
         .L(w * 0.26, k["B"])
     return [top, bowl], "S", "R"
 
@@ -307,8 +307,8 @@ scripts.alias(0x1E9F, name_of(0x3B4))                                           
 _register(0x1E9B, lambda P: (_strokes("longs", P) + mk_dot(P, P.nw * 0.62, P.asc + _gap(P) * 0.6, 1.0), "O", "O"))
 _register(0x1E9C, lambda P: (_strokes("longs", P) + [S(-P.nw * 0.06, P.xh * 0.40).L(P.nw * 0.52, P.xh * 0.72)], "O", "O"))
 _register(0x1E9D, lambda P: (_strokes("longs", P) + [S(-P.nw * 0.12, P.asc * 0.70).L(P.nw * 0.30, P.asc * 0.70)], "O", "O"))
-_register(0x1E9A, lambda P: (lambda st: (st + [arc(_bounds(st)[2] + P.nw * 0.02, P.xh + _gap(P) + P.nw * 0.10,
-                                                     P.nw * 0.10, P.nw * 0.10, 270, 450)], "O", "S"))(_strokes("a", P)))
+_register(0x1E9A, lambda P: (lambda st: (st + _light(P, [arc(_bounds(st)[2], P.xh + _gap(P) + P.nw * 0.13,
+                                                     P.nw * 0.13, P.nw * 0.13, 270, 450)], 1.0), "O", "S"))(_strokes("a", P)))
 
 
 # ---------------------------------------------------------------- f ligatures

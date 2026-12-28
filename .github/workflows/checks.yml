@@ -173,10 +173,12 @@ jobs:
             run: >-
               fontbakery check-universal --succinct -x fontdata_namecheck -l FAIL -e FAIL
               build/var/ArbuxJoined*.ttf
+          - name: No bumps where strokes meet
+            run: python tools/qa_bumps.py
           - name: Joined letters connect
             run: python tools/qa_joined.py
           - name: Single-weight, Micro and Math fonts build
-            run: python tools/build_micro.py && python tools/build_static.py && python tools/build_math.py && python tools/qa_integrity.py static
+            run: python tools/build_micro.py && python tools/build_static.py && python tools/build_math.py && python tools/qa_outlines.py && python tools/qa_integrity.py static
           - name: Colour emoji build and pass their checks
             run: >-
               python tools/build_colour.py && python tools/qa_colour.py && python tools/qa_integrity.py colour &&

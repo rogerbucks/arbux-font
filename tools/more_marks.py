@@ -117,7 +117,7 @@ def peris(P, cx, y, s=1.0):
 def wide_arc(P, y, up):
     """Tie between two letters, centred on x = 0."""
     a = P.nw * 0.78; h = _h(P, 1)
-    return [arc(0, y, a, h, 180, 0) if up else arc(0, y + h, a, h, 180, 360)]
+    return _light(P, [arc(0, y, a, h, 180, 0) if up else arc(0, y + h, a, h, 180, 360)], 1.0)      # lighter in bold: a full stroke can't turn at the ends
 
 
 def small_arrow(P, cx, y, both=False, up=False, w=0.30):

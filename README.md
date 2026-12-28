@@ -13,7 +13,7 @@ It is for general readers, dyslexic readers, low-vision readers and children.
 <!-- facts:start (written by tools/make_readme.py) -->
 | Version | Characters | Weights | Web font sizes |
 |---|---|---|---|
-| 0.500 | 9,954 | 200 to 800, plus italics | Sans 135 KB · Sans Italic 161 KB · Mono 176 KB · Mono Italic 212 KB |
+| 0.500 | 9,954 | 200 to 800, plus italics | Sans 133 KB · Sans Italic 158 KB · Mono 172 KB · Mono Italic 209 KB |
 <!-- facts:end -->
 
 ## Letters you can't mix up
@@ -110,6 +110,10 @@ The stand-in is a font the device already has, scaled to fit, so the page doesn'
 **In an app that zooms:** set the optical size from *text size × zoom*. `web/arbux-zoom.js` does it.
 
 **In Obsidian:** see [obsidian/README.md](obsidian/README.md).
+
+**In a design app** (logos, cutting, lettering): to turn text into outlines or give it an outer stroke, use the single-weight fonts, OTF or TTF. Their letters
+are one clean shape each. The variable fonts keep overlapping strokes, which show as lines through the letters once outlined; if you use one, unite the
+shapes afterwards.
 
 **In Word:** for Arbux Joined, tick *Use Contextual Alternates* under Font, Advanced, or the letters stay apart.
 

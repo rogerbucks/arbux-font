@@ -61,13 +61,13 @@ def astray(wght):
         for high in (False, True):
             if cls == "cross" and not high: continue                       # x and z are not joined to from the baseline
             (x, y), angle = hand.land(cls, high); u, v = bj.direction(angle)
-            path = st[1 if high and cls == "bar" else 0].path()[0]           # from the top, t and f are entered along their bar
+            path = st[1 if high and cls in ("bar", "hook") else 0].path()[0]           # from the top, t and f are entered along their bar
             i = min(range(len(path)), key=lambda k: math.dist(path[k], (x, y)))
             a, b = path[max(0, i - 1)], path[min(len(path) - 1, i + 1)]
             start = math.dist(path[0], (x, y)) <= hand.w
             back = ((b[0] - a[0]) * u + (b[1] - a[1]) * v) < -.3 * math.dist(a, b)      # the pen runs back along the stroke to its start
             if c == "ß": start = ((b[0] - a[0]) * u + (b[1] - a[1]) * v) > .3 * math.dist(a, b)     # its first stroke goes up, and the join runs into it
-            if math.dist(path[i], (x, y)) > hand.w or not start and not (back and cls in ("tall", "bar", "round", "ess")):
+            if math.dist(path[i], (x, y)) > hand.w or not start and not (back and cls in ("tall", "bar", "hook", "round", "ess")):
                 bad.append(f"at {wght}: the join into {c} from the {'top' if high else 'baseline'} ends away from the start of its stroke")
     return bad
 
