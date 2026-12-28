@@ -1,2 +1,2 @@
 # Chinese 2: checks not passed yet. check | most misses allowed | reason
-zoom | 1323 | Tiny steps where two strokes meet, seen only when enlarged about 15 times. 24 were looked at; none changes a character. More in docs/overseas/japanese-chinese.md. 丼 乕 亂 亵 仉 仡 仳 佻 侔 侖 侘 俛 and more
+zoom | 1606 | Tiny steps where two strokes meet, seen only when enlarged about 15 times. 24 were looked at; none changes a character. It was 1323 before 2026-12-28, when the 1155 drawings for Taiwan, Japan and Korea came in; about as many of them have such a step as of the others, and of the 25 looked at in Chinese 1 none changes a character. More in docs/overseas/japanese-chinese.md. 丼 乕 亂 亵 仉 仡 仳 佻 侔 侖 侘 俛 and more

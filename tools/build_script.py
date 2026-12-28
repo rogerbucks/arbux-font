@@ -238,7 +238,7 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
         g.recalcBounds(fb.font["glyf"])
         if g.numberOfContours:
             metrics[n] = (metrics[n][0], g.xMin)
-    fb.setupHorizontalMetrics(metrics); up, low = (1075, -300) if getattr(mod, "VERTICAL", False) else getattr(mod, "METRICS", (950, -250)); fb.setupHorizontalHeader(ascent=up, descent=low)
+    fb.setupHorizontalMetrics(metrics); up, low = (1075, -330) if getattr(mod, "VERTICAL", False) else getattr(mod, "METRICS", (950, -250)); fb.setupHorizontalHeader(ascent=up, descent=low)
     fb.setupNameTable({"familyName": family(script), "styleName": "Regular",
                        "copyright": "Copyright 2026 The Arbux Font Project Authors (https://github.com/rogerbucks/arbux-font)",
                        "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",

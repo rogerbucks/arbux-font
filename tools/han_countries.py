@@ -106,6 +106,8 @@ def swapped(ps, at, n, part, Q):
         rest = [i for i in rest if not (ps[i][0] == "丶v" and b[0] < (bs[i][0] + bs[i][2]) / 2 < b[2] and b[1] - 12 < bs[i][1] < b[1] + .3 * (b[3] - b[1]))]
     names = [part] + [ps[i][0] for i in rest]; B = [b] + [bs[i] for i in rest]; C, _ = hf.fit([hf.shape(k) for k in names], B, Q, rounds=8, reach=14)
     C = [new if abs(new - was) < 14 else was for new, was in zip(C[0], b)]                # it stays about where it was
+    if part == "兹t.J":                                          # no wider than the line it stands in for
+        C = [max(C[0], b[0]), C[1], min(C[2], b[2]), C[3]]
     if part[0] == "㕣":                                         # its legs start on the line of the frame, not above it
         C = [C[0], *next((bs[i][1:2] for i in rest if ps[i][0][0] == "冂" and abs(bs[i][1] - C[1]) < 5), C[1:2]), *C[2:]]
     here = min(at, len(rest)); return [ps[i] for i in rest[:here]] + [(part, place(part, C))] + [ps[i] for i in rest[here:]]

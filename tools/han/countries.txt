@@ -18,7 +18,7 @@
 穴t:C 穴t.J:JKT
 氐:TJK 氐.C:C
 直:JK 直.C:CT
-真:CT 真.J:JK
+真:CT 真.J:JK 眞:JK
 具:CTK 具.J:J
 次:CJK 次.T:T
 夋:CT 夋.J:JK
@@ -67,9 +67,13 @@
 冬:CTJ 冬.K:KJ
 冂+一+一:CJK ⺝.T:T
 ⺌:CTJ ⺌.K:KJ
-㫐l:CTJ 㫐l.K:KJ
+㫐l:CTJ 㫐l.K:KJ 㫐l.J:JK
 丷+冂:CTJK
-丷:CTJ 丷.K:KJ
+丷+酉:CTJ 酋.K:JK
+土+䒑:CTJK
+羊+丷+一:CTJK
+丷+一:CTJK 兹t.J:JTK
+丷:CTJK
 㒸:CTJ 㒸.K:KJ
 龹:CTJK 龹.K:KJ
 关:CTJK 关.K:KJ
