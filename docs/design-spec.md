@@ -104,7 +104,7 @@ It covers small print too, with letters that are not joined and roomier spacing.
 - 💡 **Claude:** o v w f r join from the top and the rest from the baseline. Capitals stand alone, and a is the simple one.
 - 💡 **Claude:** there is no italic.
 - 💡 **Claude:** Latin letters with their accents, and common symbols. Greek and Cyrillic are left out. Cyrillic has joined handwriting of its own and may follow.
-- 💡 **Claude:** ď ľ ť and ơ don't join onwards, because their mark stands where the join would run. ß þ ð ŋ are joined to from the left only. Rare letters such as æ and œ stand alone.
+- 💡 **Claude:** ď ľ ť and ơ don't join onwards, because their mark stands where the join would run. ß þ ð ŋ are drawn with the same pen and are joined to from the left only. `tools/qa_joined.py` fails if the end of a join shows on the far side of the letter it reaches. Rare letters such as æ and œ stand alone.
 - 💡 **Claude:** it changes with weight but not with size, because it isn't meant for small text.
 - No reader has tested it yet. Extra letter spacing set in an app or on a web page pulls the joins apart, or turns them off.
 - The joins are contextual alternates (`calt`). Word leaves those off, so there the letters stand apart until the user ticks "Use Contextual Alternates"

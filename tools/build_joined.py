@@ -51,10 +51,10 @@ NEAR = {("gjy", "j"): 90, ("q", "j"): 125, ("bprs", "j"): 40, ("ry", "tf"): 35} 
 AZ = "abcdefghijklmnopqrstuvwxyz"
 BREAK = set("bgjpqsy")
 TOP = set("ovwfr")   # these join from the top, the others from the baseline
-CLASSES = dict(stem="ijmnpruy", tall="bhkl", bar="tf", round="acdgoq", eye="e", ess="s", tip="vw", cross="xz")     # how a letter is entered
+CLASSES = dict(stem="ijmnpruyŋ", tall="bhklßþ", bar="tf", round="acdgoqð", eye="e", ess="s", tip="vw", cross="xz")     # how a letter is entered
 ENTRY = {c: k for k, cs in CLASSES.items() for c in cs}
 SPECIAL = {0xF8: "o", 0x111: "d", 0x127: "h", 0x131: "i", 0x142: "l", 0x167: "t"}  # ø đ ħ ı ł ŧ
-ENTERED = {0xDF: "tall", 0xFE: "tall", 0xF0: "round", 0x14B: "stem"}               # ß þ ð ŋ: joined to from the left only
+ENTERED = {0xDF: "ß", 0xFE: "þ", 0xF0: "ð", 0x14B: "ŋ"}                           # drawn here, and joined to from the left only
 OUT = bv.OUT
 TAN = math.tan(math.radians(SLANT))
 
@@ -156,9 +156,9 @@ class Hand:
         """Where a join meets the next letter, and the way it is going there."""
         X, N, R = self.X, self.N, self.R
         if high:
-            return dict(stem=((0, X * .97), 34), tall=((0, X * 1.02), 40), bar=((-N * .34, X), 6), round=self.on(112), eye=((R * .30, X * .47), 16),
-                        ess=((N * .20, X * .93), 38), tip=((0, X), 30), cross=((0, X), 26))[cls]
-        return dict(stem=((0, X * .95), 58), tall=((0, X), 58), bar=((0, X * .88), 58), round=self.on(141), eye=((R * .30, X * .47), 24),
+            return dict(stem=((0, X * .97), 34), tall=((0, X * 1.02), 40), bar=((-N * .34, X), 6), round=self.on(112), eye=((R * .22, X * .47), 16),
+                        ess=((N * .15, X * .91), 40), tip=((0, X), 30), cross=((0, X), 26))[cls]
+        return dict(stem=((0, X * .95), 58), tall=((0, X), 58), bar=((0, X * .88), 58), round=self.on(141), eye=((R * .22, X * .47), 24),
                     ess=((N * .05, X * .80), 70), tip=((0, X), 52))[cls]
 
     def letter(self, c):
@@ -184,7 +184,7 @@ class Hand:
         if c in "bp": return [S((0, A if c == "b" else X), (0, 0 if c == "b" else D)), bowl(True)], 2 * R - 22, None
         if c == "c": return [S.oval(R, X / 2, R, X / 2, 45, 270)], 2 * R - 40, (R, 0)
         if c == "e":
-            return [S((R * .30, X * .47), ((R * .9, X * .50), (R * 1.9, X * .54), (R * 1.9, X * .74)), ((R * 1.9, X * .92), (R * 1.4, X), (R * 1.06, X)),
+            return [S((R * .22, X * .47), ((R * .9, X * .50), (R * 1.9, X * .54), (R * 1.9, X * .74)), ((R * 1.9, X * .92), (R * 1.4, X), (R * 1.06, X)),
                       ((R * .38, X), (0, X * .78), (0, X * .47)), ((0, X * .18), (R * .42, 0), (R * 1.12, 0)))], 2 * R - 38, (R * 1.12, 0)
         if c == "o": return [S.oval(R, X / 2, R, X / 2, 60, 420)], 2 * R, self.on(58)[0]
         if c == "i": f, e = foot(0, X); return [f, "dot"], 0, e
@@ -214,6 +214,17 @@ class Hand:
         if c == "y":
             return [S((0, X), (0, X * .38), ((0, X * .14), (N * .14, 0), (N * .42, 0)), ((N * .72, 0), (N * .98, X * .18), (N, X * .48))),
                     S((N, X), (N, D * .45), ((N, D * .86), (N - R * .4, D), (N - R, D)), ((N - R * 1.3, D), (N - R * 1.55, D * .96), (N - R * 1.72, D * .84)))], N, None
+        if c == "ŋ":
+            return [S((0, X), (0, 0)), S((self.w * .14, X * .52), ((N * .02 + self.w * .14, X * .82), (N * .30, X), (N * .58, X)), ((N * .88, X), (N, X * .84), (N, X * .62)), (N, D * .45),
+                      ((N, D * .86), (N - R * .4, D), (N - R, D)), ((N - R * 1.3, D), (N - R * 1.55, D * .96), (N - R * 1.72, D * .84)))], N, None
+        if c == "þ": return [S((0, A), (0, D)), bowl(True)], 2 * R - 22, None
+        if c == "ð":                                                    # o with a stem that leans back over it, and a bar: both lighter in bold, to stay apart
+            f = min(1, 44 / self.w)
+            return [S.oval(R, X / 2, R, X / 2, 60, 420), S((R * .62, A), ((R * 1.30, A * .93), (2 * R - self.w * .1, X * 1.02), (2 * R - self.w * .1, X * .5)), narrow=lambda q: f + (1 - f) * q), S((R * .52, A * .79), (R * 1.94, A * .99), narrow=lambda q: f)], 2 * R, None
+        if c == "ß":                                                    # the upright, a small bowl, then a larger one that stays open at the foot
+            t = N * .43; y = A - t; x, v = t * 1.5, y - t * .87; b, h = N * .54, v / 2
+            return [S((0, X * 1.04), (0, 0)), S((0, y * .5), (0, y), ((0, y + t * .55), (t * .45, A), (t, A)), ((t * 1.55, A), (t * 2, y + t * .55), (t * 2, y)), ((t * 2, y - t * .36), (t * 1.81, y - t * .69), (x, v))),
+                    S((x, v), ((x + b * .55, v), (x + b, h * 1.55), (x + b, h)), ((x + b, h * .45), (x + b * .55, 0), (x, 0)), ((x - b * .04, 0), (x - b * .08, h * .01), (x - b * .12, h * .02)))], x + b, None
         if c == "z": return [S((0, X), (N * .88, X)), S((N * .88, X), (0, 0)), S((0, 0), (N * .92, 0))], N * .84, (N * .92, 0)
 
     def join(self, c, cls, edge, a, st):
@@ -287,12 +298,12 @@ def letters(have):
     for n, (u, _) in G.items():
         if u is None or n not in have or not chr(u).islower():
             continue
-        c = chr(u) if n in AZ else SPECIAL.get(u) or accents.COMPOSITE.get(n)
+        c = chr(u) if n in AZ else SPECIAL.get(u) or ENTERED.get(u) or accents.COMPOSITE.get(n)
         if c is None or c not in ENTRY:
             continue
         marks = {ord(x) for x in unicodedata.normalize("NFD", chr(u))[1:]}
         blocked = 0x30C in marks and c in "dlt" or 0x31B in marks and c == "o"          # ď ľ ť and ơ have a mark where the join would run
-        out[n] = (c, u, c not in BREAK and not blocked)
+        out[n] = (c, u, c not in BREAK and u not in ENTERED and not blocked)
     return out
 
 
@@ -323,8 +334,9 @@ def small_letters(hand, p, font, letts):
     for n, (c, u, onward) in letts.items():
         left = hand.left[ENTRY[c]]; forms[n] = [n]
         classes = [k for k in (*CLASSES, "tee") if not (k == "cross" and c not in TOP) and not (k == "tee" and c != "t")] if onward else []
-        extra, base, dotless = marks_of(p, n, c) if n != c else ([], G[c][1](p)[0], False)
-        by = aligned(hand, p, c, base, u) if n != c else 0
+        plain = n == c or u in ENTERED
+        extra, base, dotless = marks_of(p, n, c) if not plain else ([], G[n][1](p)[0], False)
+        by = aligned(hand, p, c, base, u) if not plain else 0
         marks = []
         if extra:
             if 0x328 in {ord(x) for x in unicodedata.normalize("NFD", chr(u))} and c in "au": by += hand.r * .5       # ogonek: on the turn of the foot
@@ -419,11 +431,6 @@ def master(wght):
             pen = TTGlyphPen(None); vs.draw(cs, pen, dx=dx); g = pen.glyph(); g.flags[0] |= 0x40; g.recalcBounds(glyf)
             glyf.glyphs[n] = g; hmtx.metrics[n] = (hmtx[n][0], g.xMin)
         entry = {k: [n for n, (c, _, _) in letts.items() if ENTRY[c] == k] for k in CLASSES}
-        for u, k in ENTERED.items():                          # these keep the shape of Arbux Sans, set where a join finds it
-            n = accents.name_of(u); st = accents._bounds(G[n][1](p)[0])
-            by = round(hand.left[k] - (origin[n] + st[0] + p.w + TAN * (hand.w - p.xh / 2)))
-            glyf[n].coordinates.translate((by, 0)); glyf[n].recalcBounds(glyf); hmtx.metrics[n] = (hmtx[n][0] + by, glyf[n].xMin); entry[k].append(n)
-            if n in anchors: anchors[n] = (*anchors[n][:3], anchors[n][3] + by)
         kept = {n: a for n, a in anchors.items() if n in made or n in order}
         marks = mm.mark_fea(kept, box, p, mm.default_dx("", hmtx["n"][0]), bv.slant_x(p))
     finally:

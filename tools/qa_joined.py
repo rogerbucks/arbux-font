@@ -8,7 +8,8 @@ At weights 200, 400 and 800, for every pair of small letters a-z, and every acce
 3 Open      the round part of a b d e g o p q stays open in every form
 4 Letters   every joined form keeps the letter as it is: the top half of the plain form is still there
 5 Strokes   every join ends where the pen starts the next letter, or on its stroke on the way there (astray)
-6 Size      the web file is under LIMIT_KB
+6 Clean     the end of a join stays inside the letter it reaches, and never shows on its far side (through)
+7 Size      the web file is under LIMIT_KB
 """
 import glob, math, os, sys, unicodedata
 from multiprocessing import Pool
@@ -55,7 +56,7 @@ class SkiaPen(BasePen):
 def astray(wght):
     """Joins that end somewhere else than the pen starts the next letter."""
     hand = bj.Hand(wght); bad = []
-    for c in bj.AZ:
+    for c in (*bj.AZ, *bj.ENTERED.values()):
         st, cls = [s for s in hand.letter(c)[0] if s != "dot"], bj.ENTRY[c]
         for high in (False, True):
             if cls == "cross" and not high: continue                       # x and z are not joined to from the baseline
@@ -88,6 +89,19 @@ def check(job):
         if ch not in dots:
             dots[ch] = pieces(shape(ch)[1])
         return dots[ch]
+    def through(a, b):
+        """Does the join from a show beyond the stroke it reaches in b? Its ink that b does not cover must be no more pieces than a has."""
+        buf = hb.Buffer(); buf.add_str(a + b); buf.guess_segment_properties(); hb.shape(font, buf)
+        one, two = (tt.getGlyphName(i.codepoint) for i in buf.glyph_infos[:2]); adv = buf.glyph_positions[0].x_advance; pics = []
+        for n, dx in ((one, 0), (two, adv)):
+            pen = SkiaPen(gs); gs[n].draw(TransformPen(pen, (.4, 0, 0, .4, (dx + 200) * .4, 200))); surface = skia.Surface(700, 620)
+            surface.getCanvas().drawPath(pen.path, skia.Paint(AntiAlias=True)); pics.append(surface.makeImageSnapshot().toarray()[:, :, 3])
+        left, k = label((pics[0] > 128) & (pics[1] < 60), np.ones((3, 3)))
+        beyond = int((adv + 200) * .4)                                   # where b starts: what lies further right is the end of the join
+        return any((left == i).sum() >= 4 and np.where(left == i)[1].min() > beyond for i in range(1, k + 1))
+    entered = [chr(u) for u, n in cmap.items() if chr(u) in bj.AZ or u in bj.ENTERED]
+    for a in "norvfe":
+        bad += [f"{a}{b}: the join shows beyond the stroke of {b}" for b in entered if through(a, b)]
     accented = [chr(u) for u, n in cmap.items() if u > 0x7F and chr(u).islower() and f"{n}.stem" in gs]
     tests = [a + b for a in bj.AZ for b in bj.AZ] + [f"n{c}n" for c in accented]
     for t in tests:
