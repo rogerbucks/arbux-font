@@ -303,11 +303,11 @@ def main(script):
     vf, _, _ = varLib.build(ds)
     if len(sizes) > 1:
         bv.add_avar(vf)
-    bv.add_stat(vf, False, len(sizes) > 1); bv.finalize(vf, family(script), "Regular", maker=False)   # maker details and underlines come to the previews in one change of their own
+    bv.add_stat(vf, False); bv.finalize(vf, family(script), "Regular", maker=False)   # maker details and underlines come to the previews in one change of their own
     base = font_path(script)[:-4]
     os.makedirs(f"{OUT}/unslimmed", exist_ok=True)
     un = f"{OUT}/unslimmed/{os.path.basename(base)}.ttf"; vf.save(un)
-    size, info = slim.slim(un, raw, f"{OUT}/masters/{script}-wght%d-opsz%d.ttf", base + ".woff2", base + ".ttf")
+    size, info = slim.slim(un, raw, f"{OUT}/masters/{script}-%s.ttf", base + ".woff2", base + ".ttf")
     if hasattr(mod, "finish"):
         size = mod.finish(base + ".ttf", base + ".woff2"); vf = TTFont(base + ".ttf")
     print(f"{family(script)}: {len(vf.getBestCmap())} characters, {len(pairs)} kerning pairs, WOFF2 {size / 1024:.1f} KB", info)

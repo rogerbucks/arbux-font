@@ -1,4 +1,4 @@
-"""Build every Arbux font in order: Sans (upright + italic), Mono, Easy Read (from Sans), Joined, Micro, static + hinted,
+"""Build every Arbux font in order: Sans (upright + italic), Mono, Narrow, Easy Read (from Sans), Joined, Micro, static + hinted,
 the web fonts split into groups of characters (tools/webfonts.py), Arbux Colour (emoji), Obsidian CSS, UFO sources (build/sources); copy the WOFF2 files into fonts/
 and redraw the README's pictures from them.
 After the variable fonts, the separation test runs (tools/qa_separation.py, report in build/qa/separation.txt);
@@ -11,14 +11,14 @@ import glob, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from multiprocessing import get_context
 from fontTools.ttLib import TTFont
-import build_var, build_mono, build_micro, build_static, build_colour, build_easy, build_joined, qa_colour, qa_joined, webfonts
+import build_var, build_mono, build_micro, build_static, build_colour, build_easy, build_joined, build_narrow, qa_colour, qa_joined, webfonts
 
 ROOT = build_var.ROOT
 
 
 def variable(job):
     module, italic = job
-    module = {"sans": build_var, "mono": build_mono}[module]
+    module = {"sans": build_var, "mono": build_mono, "narrow": build_narrow}[module]
     module.main(italic)
 
 
@@ -44,8 +44,8 @@ def copy_woff2():
 
 
 if __name__ == "__main__":
-    with get_context("spawn").Pool(min(4, os.cpu_count() or 1)) as pool:      # the four variable fonts, side by side
-        pool.map(variable, [("sans", False), ("sans", True), ("mono", False), ("mono", True)], chunksize=1)
+    with get_context("spawn").Pool(min(6, os.cpu_count() or 1), maxtasksperchild=1) as pool:      # the variable fonts, side by side
+        pool.map(variable, [("sans", False), ("sans", True), ("mono", False), ("mono", True), ("narrow", False), ("narrow", True)], chunksize=1)
     build_easy.main()                       # from the finished Sans
     build_joined.main()                     # from the masters of Sans
     if qa_joined.main():

@@ -117,7 +117,7 @@ def evenness(png, em, line):
 @functools.lru_cache(None)
 def _instance(font, wght, opsz):
     f = TTFont(font); f.flavor = None
-    loc = {a.axisTag: {"wght": wght, "opsz": max(a.minValue, min(a.maxValue, opsz))}[a.axisTag] for a in f["fvar"].axes} if "fvar" in f else {}
+    loc = {a.axisTag: {"wght": wght, "opsz": max(a.minValue, min(a.maxValue, opsz))}.get(a.axisTag, a.defaultValue) for a in f["fvar"].axes} if "fvar" in f else {}
     if loc:
         f = instantiateVariableFont(f, loc)
     b = io.BytesIO(); f.save(b)

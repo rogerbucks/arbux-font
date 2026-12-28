@@ -53,9 +53,258 @@
   src: url('../fonts/static/ArbuxMicro-Regular.woff2') format('woff2');
   font-display: swap;
 }
+/* Stand-ins: a font that the device already has, scaled to the room that Arbux takes, so that the page doesn't jump when Arbux arrives.
+     font-family: 'Arbux Sans', 'Arbux Sans Stand-in', sans-serif;
+   Sizes measured with tools/fit_standin.js. Where a device has both fonts, the later face wins: Roboto is for Android, Arial for the rest. */
+@font-face {
+  font-family: 'Arbux Sans Stand-in';
+  src: local('Roboto'), local('Roboto-Regular');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 119.2%;
+  ascent-override: 79.7%;
+  descent-override: 21.0%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Sans Stand-in';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 118.7%;
+  ascent-override: 80.0%;
+  descent-override: 21.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Sans Stand-in';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 124.6%;
+  ascent-override: 76.2%;
+  descent-override: 20.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Sans Stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 116.5%;
+  ascent-override: 81.5%;
+  descent-override: 21.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Sans Stand-in';
+  src: local('Roboto Italic'), local('Roboto-Italic');
+  font-weight: 200 500;
+  font-style: italic;
+  size-adjust: 122.7%;
+  ascent-override: 77.4%;
+  descent-override: 20.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Sans Stand-in';
+  src: local('Arial Italic'), local('Arial-ItalicMT'), local('Liberation Sans Italic');
+  font-weight: 200 500;
+  font-style: italic;
+  size-adjust: 118.6%;
+  ascent-override: 80.1%;
+  descent-override: 21.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Sans Stand-in';
+  src: local('Roboto Bold Italic'), local('Roboto-BoldItalic');
+  font-weight: 600 800;
+  font-style: italic;
+  size-adjust: 127.9%;
+  ascent-override: 74.3%;
+  descent-override: 19.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Sans Stand-in';
+  src: local('Arial Bold Italic'), local('Arial-BoldItalicMT'), local('Liberation Sans Bold Italic');
+  font-weight: 600 800;
+  font-style: italic;
+  size-adjust: 116.5%;
+  ascent-override: 81.5%;
+  descent-override: 21.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Easy Read Stand-in';
+  src: local('Roboto'), local('Roboto-Regular');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 132.6%;
+  ascent-override: 71.6%;
+  descent-override: 18.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Easy Read Stand-in';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 132.4%;
+  ascent-override: 71.8%;
+  descent-override: 18.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Easy Read Stand-in';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 138.2%;
+  ascent-override: 68.7%;
+  descent-override: 18.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Easy Read Stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 129.2%;
+  ascent-override: 73.5%;
+  descent-override: 19.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Easy Read Stand-in';
+  src: local('Roboto Italic'), local('Roboto-Italic');
+  font-weight: 200 500;
+  font-style: italic;
+  size-adjust: 136.4%;
+  ascent-override: 69.6%;
+  descent-override: 18.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Easy Read Stand-in';
+  src: local('Arial Italic'), local('Arial-ItalicMT'), local('Liberation Sans Italic');
+  font-weight: 200 500;
+  font-style: italic;
+  size-adjust: 132.6%;
+  ascent-override: 71.6%;
+  descent-override: 18.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Easy Read Stand-in';
+  src: local('Roboto Bold Italic'), local('Roboto-BoldItalic');
+  font-weight: 600 800;
+  font-style: italic;
+  size-adjust: 142.2%;
+  ascent-override: 66.8%;
+  descent-override: 17.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Easy Read Stand-in';
+  src: local('Arial Bold Italic'), local('Arial-BoldItalicMT'), local('Liberation Sans Bold Italic');
+  font-weight: 600 800;
+  font-style: italic;
+  size-adjust: 129.2%;
+  ascent-override: 73.5%;
+  descent-override: 19.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Joined Stand-in';
+  src: local('Roboto'), local('Roboto-Regular');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 120.6%;
+  ascent-override: 78.8%;
+  descent-override: 20.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Joined Stand-in';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 120.7%;
+  ascent-override: 78.7%;
+  descent-override: 20.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Joined Stand-in';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 127.4%;
+  ascent-override: 74.6%;
+  descent-override: 19.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Joined Stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 119.4%;
+  ascent-override: 79.6%;
+  descent-override: 20.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Mono Stand-in';
+  src: local('Menlo Regular'), local('Menlo-Regular'), local('DejaVu Sans Mono'), local('Liberation Mono'), local('Courier New');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 103.2%;
+  ascent-override: 92.1%;
+  descent-override: 24.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Mono Stand-in';
+  src: local('Consolas');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 112.8%;
+  ascent-override: 84.2%;
+  descent-override: 22.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Mono Stand-in';
+  src: local('Menlo Bold'), local('Menlo-Bold'), local('DejaVu Sans Mono Bold'), local('Liberation Mono Bold'), local('Courier New Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 103.2%;
+  ascent-override: 92.1%;
+  descent-override: 24.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Mono Stand-in';
+  src: local('Consolas Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 112.8%;
+  ascent-override: 84.2%;
+  descent-override: 22.2%;
+  line-gap-override: 0%;
+}
 /* Plain pages: the browser sets opsz from font-size. Zooming views use arbux-zoom.js instead. */
 :root {
   font-optical-sizing: auto;
+}
+/* Light text on a dark background looks bolder than it is. This takes a little off the strokes and moves nothing, because letter widths stay
+   the same. Put it on whatever turns dark: <body class="arbux-dark">. --arbux-grade goes from 0 (full stroke) to -100 (thinnest). */
+.arbux-dark {
+  --arbux-grade: -50;
+  font-variation-settings: "GRAD" var(--arbux-grade);
 }
 /* Tiny text: bolder node frames help the eye find the label (set by applyArbuxZoom). */
 [data-arbux-tiny] .node > :is(rect, path, polygon, ellipse) {

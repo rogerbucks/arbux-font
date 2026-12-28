@@ -233,7 +233,7 @@ def sans():
     found = {}
     for f in sorted(glob.glob(f"{ROOT}/fonts/variable/ArbuxSans*.woff2")):
         if "Italic" not in f:
-            font = instantiateVariableFont(TTFont(f), {"wght": 400, "opsz": 16})
+            font = instantiateVariableFont(TTFont(f), {"wght": 400, "opsz": 16, "GRAD": 0})
             for u, g in font.getBestCmap().items():
                 found.setdefault(u, (font, g))
     return found

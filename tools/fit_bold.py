@@ -7,7 +7,8 @@ spaces as Regular with at least GAP units between them, and no open gap that bol
 squeezed into the cell.
 
 Writes tools/bold_caps.json, which extras.load_bold_caps() reads. Run it after drawing or changing characters there,
-before a build (about 30 seconds):  python3 tools/fit_bold.py
+before a build (a few minutes):  python3 tools/fit_bold.py [ending ...]
+With endings, such as .bg, it measures only the glyphs whose names end so and keeps the rest of the file.
 """
 import json, math, os, sys, unicodedata
 from multiprocessing import Pool
@@ -116,15 +117,18 @@ def fit(job):
     return n, mono, best if best not in (200, hand) else None, False
 
 
-def main():
-    names = [n for n in g.G if n.split(".")[0] in ml.NEW and n not in mg.GRID and n not in mg.FIXED]
-    with Pool() as pool:
-        res = pool.map(fit, [(n, m) for n in names for m in (False, True)], chunksize=20)
+def main(endings=()):
+    names = [n for n in g.G if (n.split(".")[0] in ml.NEW or n.endswith(".bg")) and n not in mg.GRID and n not in mg.FIXED]
     out = {"sans": {}, "mono": {}}
+    if endings:
+        names = [n for n in names if n.endswith(tuple(endings))]
+        out = {k: {c: [n for n in v if n not in names] for c, v in caps.items()} for k, caps in json.load(open(OUT)).items()}
+    with Pool() as pool:
+        res = pool.map(fit, [(n, m) for n in names for m in (False, True)], chunksize=20 if len(names) > 200 else 1)
     for n, mono, cap, _ in res:
         if cap:
             out["mono" if mono else "sans"].setdefault(str(cap), []).append(n)
-    out = {k: {c: sorted(v[c]) for c in sorted(v, key=int)} for k, v in out.items()}
+    out = {k: {c: sorted(v[c]) for c in sorted(v, key=int) if v[c]} for k, v in out.items()}
     json.dump(out, open(OUT, "w"), indent=1)
     for mono, label in ((False, "Sans"), (True, "Mono")):
         left = [n for n, m, _, ok in res if m == mono and not ok]
@@ -132,4 +136,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

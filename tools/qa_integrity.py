@@ -35,10 +35,11 @@ STYLE = r"((Extra)?(Light|Bold)|SemiBold|Medium|Regular|Roman|Italic|Micro|Capti
 NOTES = [r"Copyright 2026 The Arbux Font Project Authors \(https://github\.com/rogerbucks/arbux-font\)",
          r"The Arbux Font Project", r"https://github\.com/rogerbucks/arbux-font",        # who made it, and where (names 8 and 11)
          r"This Font Software is licensed under the SIL Open Font License, Version 1\.1\.", r"https://openfontlicense\.org",
-         r"Version \d\.\d{3}", r"\d\.\d{3};ARBX;Arbux[A-Za-z]+-[A-Za-z]+", r"Arbux ?[A-Z][A-Za-z -]{2,30}", rf"{STYLE}( Italic)?", "Weight", "Optical size",
+         r"Version \d\.\d{3}", r"\d\.\d{3};ARBX;Arbux[A-Za-z]+-[A-Za-z]+", r"Arbux ?[A-Z][A-Za-z -]{2,30}", rf"{STYLE}( Italic)?", "Weight", "Optical size", "Grade", "Normal",
          r"Dyslexia-friendly b d p q", r"Single-storey a", r"Show hidden characters"]
 BLANK = {0x2800: "the empty braille cell", 0x1D159: "an invisible note head", **{u: "where beams, ties and slurs begin and end" for u in range(0x1D173, 0x1D17B)}}
 DROPS_DOT = {"i": "dotlessi", "j": "uni0237", "uni0456": "dotlessi", "uni0458": "uni0237"}         # before an accent, as in î
+COMMA_FOR_CEDILLA = {0x15E: 0x218, 0x15F: 0x219, 0x162: 0x21A, 0x163: 0x21B}
 DEFAULT_ON = {"ccmp", "locl", "rlig", "rclt", "rvrn", "calt", "liga", "clig", "init", "medi", "fina", "isol"}
 
 
@@ -104,13 +105,28 @@ def substitutions(font):
                         stack += [v for k, v in vars(o).items() if k not in ("reader", "font")]
 
 
+def language_pairs(font):
+    """Swaps that one language asks for: in Romanian and Moldovan text only, the comma letters for the same ones typed with a cedilla."""
+    if "GSUB" not in font or not font["GSUB"].table.ScriptList:
+        return set()
+    t = font["GSUB"].table; everyone, some, cmap = set(), set(), font.getBestCmap()
+    for sr in t.ScriptList.ScriptRecord:
+        for tag, use in [("", sr.Script.DefaultLangSys), *((r.LangSysTag.strip(), r.LangSys) for r in sr.Script.LangSysRecord)]:
+            for i in use.FeatureIndex if use else []:
+                r = t.FeatureList.FeatureRecord[i]
+                if r.FeatureTag in DEFAULT_ON:
+                    (some if tag in ("ROM", "MOL") else everyone).update(r.Feature.LookupListIndex)
+    rules = {(a, b) for i in some - everyone for st in t.LookupList.Lookup[i].SubTable for a, b in getattr(getattr(st, "ExtSubTable", st), "mapping", {}).items()}
+    return rules & {(cmap.get(a), cmap.get(b)) for a, b in COMMA_FOR_CEDILLA.items()}
+
+
 def letters(font):
     cmap = font.getBestCmap(); chars = {}
     for u, g in cmap.items():
         chars.setdefault(g, []).append(u)
-    bad = []
+    bad = []; allowed = language_pairs(font)
     for a, b in substitutions(font):
-        if len(a) == len(b) == 1 and DROPS_DOT.get(a[0]) == b[0] or not any(g in chars for g in b):
+        if len(a) == len(b) == 1 and (DROPS_DOT.get(a[0]) == b[0] or (a[0], b[0]) in allowed) or not any(g in chars for g in b):
             continue
         # a joined sign may stand for its parts only where Unicode says that it is the same text, as with musical notes
         whole = "".join(chr(chars[g][0]) if g in chars else "?" for g in b); parts = "".join(chr(chars[g][0]) if g in chars else "?" for g in a)

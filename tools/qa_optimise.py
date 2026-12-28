@@ -33,7 +33,9 @@ MAX_POINTS = 35         # outline points stored per everyday character (flat bol
 MAX_POINTS_ALL = 48     # the same for the whole font: script, black-letter and picture symbols need more points than letters
 MAX_TINY = 60           # combined weight-and-size changes of 1 unit or less, stored per character
 MAX_SHAPE = 5.0          # largest outline difference before/after slimming, in 1/1000 em
-SETTINGS = [(200, 5), (200, 16), (400, 5), (400, 10), (400, 16), (400, 72), (800, 5), (800, 16), (800, 72), (600, 8), (300, 40)]
+# Weight, size and, where given, grade.
+SETTINGS = [(400, 16, -100), (200, 16, -100), (800, 16, -50), (200, 5), (200, 16), (400, 5), (400, 10), (400, 16), (400, 72), (800, 5), (800, 16), (800, 72), (600, 8), (300, 40)]
+LANGUAGES = ["en", "ro", "ca", "nl", "tr", "bg"]
 SCALE = 64
 PIECE = 8                # outlines are compared as straight pieces no longer than this
 
@@ -141,11 +143,11 @@ def compare(before, after, step):
     if chars != sorted(b.face.unicodes):
         return None
     rnd = random.Random(1)
-    texts = ["".join(map(chr, rnd.choices(chars, k=40))) for _ in range(150)] + ["AVATAR Wave To. 1/2 first flat", "Ёлка Γειά Tạ Việt"]
+    texts = ["".join(map(chr, rnd.choices(chars, k=40))) for _ in range(150)] + ["AVATAR Wave To. 1/2 first flat", "Ёлка Γειά Tạ Việt", "col·legi COL·LEGI", "bíj́na bíjna", "İfi fi ış şţ", "Във всички случаи"] * 2
     worst, adv, shaped = (0.0, "-"), 0, 0
-    for w, o in SETTINGS:
+    for w, o, *grade in SETTINGS:
         for f in (a, b):
-            f.set_variations({"wght": w, "opsz": o})
+            f.set_variations({"wght": w, "opsz": o, "GRAD": grade[0] if grade else 0})
         for gid, name in enumerate(names):
             adv += a.get_glyph_h_advance(gid) != b.get_glyph_h_advance(same[name])
             if gid % step:
@@ -154,12 +156,12 @@ def compare(before, after, step):
             if (p is None) != (q is None):
                 worst = (float("inf"), name)
             elif p is not None:
-                worst = max(worst, (max(farthest(p, q), farthest(q, p)), f"{name} at wght {w}, opsz {o}"))
+                worst = max(worst, (max(farthest(p, q), farthest(q, p)), f"{name} at wght {w}, opsz {o}" + (f", GRAD {grade[0]}" if grade else "")))
         for i, text in enumerate(texts):
             runs = []
             for f, order in ((a, range(len(names))), (b, back)):
-                buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties()
-                hb.shape(f, buf, {t: i % 2 == 0 for t in ("liga", "dlig", "frac", "ss01", "ss02", "ss03", "tnum", "sups", "case")})
+                buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties(); buf.language = LANGUAGES[i % len(LANGUAGES)]
+                hb.shape(f, buf, {t: i % 2 == 0 for t in ("liga", "dlig", "frac", "ss01", "ss02", "ss03", "tnum", "sups", "case", "zero")})
                 runs.append([(order[g.codepoint], g.cluster, p.x_advance, p.x_offset, p.y_offset)
                              for g, p in zip(buf.glyph_infos, buf.glyph_positions)])
             shaped += runs[0] != runs[1]
