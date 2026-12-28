@@ -106,7 +106,7 @@ behind the name (門w), and `tools/han_fit.py` takes them by itself. A missing o
 Every character of Chinese 1 and 2 was looked at once beside a trusted font, and those furthest from it a second time.
 
 **Shapes that differ by country.** Unicode gives China, Taiwan, Japan and Korea one code for many characters that they write slightly differently, such as 骨 or 直.
-Arbux has one form of each: the one nearest to the three measured fonts. A reader in one country will see some characters in the neighbour's form.
+Since 2026-12-28 Chinese 1 to 5 hold these forms, and the font picks one by the language of the text. What is drawn, how, and what is not: `country-shapes.md`.
 
 **The rare sets.** Chinese 3 and 4 are the rest of the main block of Unicode (4E00 to 9FFF), Chinese 5 is extension A (3400 to 4DBF). They hold names of people and places,
 old texts and dialect words.

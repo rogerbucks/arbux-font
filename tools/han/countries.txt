@@ -40,7 +40,7 @@
 户w:C 戸w.J:J 戶w.T:TK
 戻:J 戻.C:CTK
 所:CTK 所.J:J
-㕣:TJ 㕣.C:CK
+㕣:CTJK 㕣.C:C 㕣.K:JK 㕣.T:T
 入:JTK 入.C:C
 函:CT 函.J:JK
 者:CJT 者.K:KJ
@@ -68,6 +68,7 @@
 冂+一+一:CJK ⺝.T:T
 ⺌:CTJ ⺌.K:KJ
 㫐l:CTJ 㫐l.K:KJ
+丷+冂:CTJK
 丷:CTJ 丷.K:KJ
 㒸:CTJ 㒸.K:KJ
 龹:CTJK 龹.K:KJ

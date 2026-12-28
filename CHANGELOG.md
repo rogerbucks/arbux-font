@@ -7,6 +7,8 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **Underlines and strike-through lines sit clear of the letters.** They used to be drawn on the baseline, touching the letters. They are now as thick as the letters' own stroke, in every weight.
 - **The text cursor leans with italic text.**
 - **The fonts name their maker,** and tell apps what kind of font they are, so that a stand-in font is a better match.
+- **Chinese characters follow the language of the text.** The previews Chinese 1 to 5 now hold the forms of Taiwan, Japan and Korea beside those of China, 3,844 drawings more, for characters such as 直, 骨, 令 and 角. Before, they mixed the styles. Not checked by native readers yet.
+- **Chinese, Japanese and Korean previews carry the measures of vertical text,** and have the line height and underline of Arbux Sans.
 - **Look-alike letters now block a change on GitHub** instead of only warning.
 
 ## 0.500
