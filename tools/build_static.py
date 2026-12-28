@@ -196,7 +196,7 @@ def instance(fam, italic, wv, wn, win):
     fam_legacy = famname if rib else f"{famname} {wn}"
     sub_legacy = ("Bold " if wn == "Bold" else "") + ("Italic" if italic else ("Regular" if wn != "Bold" else ""))
     sub_legacy = sub_legacy.strip() or "Regular"
-    for nid, val in [(1, fam_legacy), (2, sub_legacy), (3, f"{bv.VERSION:.3f};ARBX;{ps}"), (4, f"{famname} {sty}"),
+    for nid, val in [(1, fam_legacy), (2, sub_legacy), (3, f"{bv.VERSION:.3f};{bv.VENDOR};{ps}"), (4, f"{famname} {sty}"),
                      (6, ps), (16, famname), (17, sty)]:
         name.setName(val, nid, 3, 1, 0x409)
     name.removeNames(nameID=25)

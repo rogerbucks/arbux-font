@@ -85,7 +85,7 @@ def stage(script):
     if not os.path.exists(path):
         return [f"{file}: not in preview/. Run: python3 tools/previews.py get"], set()
     f = TTFont(path, recalcBBoxes=False, recalcTimestamp=False); name, ps = f["name"], file[:-4] + "-Regular"
-    for i, v in {3: f"{VERSION};ARBX;{ps}", 5: f"Version {VERSION}", 10: WARNING}.items():
+    for i, v in {3: f"{VERSION};{bv.VENDOR};{ps}", 5: f"Version {VERSION}", 10: WARNING}.items():
         name.setName(v, i, 3, 1, 0x409)
     f["head"].fontRevision = bv.VERSION; f.save(f"{STAGED}/{file}")
     f = TTFont(f"{STAGED}/{file}"); get = f["name"].getDebugName; bad = []

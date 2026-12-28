@@ -3707,3 +3707,37 @@ uni0434.bg Sans 8  # the hook runs close to the bowl
 uni0439.bg Mono 72  # the breve comes near the letter
 uni0439.bg MonoItalic 72  # the breve comes near the letter
 uni0439.bg SansItalic 36  # the breve comes near the letter
+# 2026-12-28, the taller line box (no cut-off accents): marks that would leave the line are flattened and lightened
+u1DF05 MonoItalic 24  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EA4 MonoItalic 8  # accents side by side nearly touch in bold italic at 8 to 11px, as before the taller line; sizes newly under the limit
+uni1EAE MonoItalic 11  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EAF MonoItalic 8  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EAF.ss02 MonoItalic 8  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EB0 MonoItalic 11  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EB1 MonoItalic 8,36,72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EB1.ss02 MonoItalic 8,36,72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1ED0 MonoItalic 8  # accents side by side nearly touch in bold italic at 8 to 11px, as before the taller line; sizes newly under the limit
+uni1F86 MonoItalic 72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1F87 MonoItalic 72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1F9C MonoItalic 24  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+Aringacute Mono 72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EAE Mono 11  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EAF.ss02 Mono 36  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EB0 Mono 11  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EB1.ss02 Mono 36  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EBE Mono 8,11  # accents side by side nearly touch in bold italic at 8 to 11px, as before the taller line; sizes newly under the limit
+uni1EC0 Mono 8,11  # accents side by side nearly touch in bold italic at 8 to 11px, as before the taller line; sizes newly under the limit
+uni1F06 Mono 72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1F07 Mono 72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1F86 Mono 72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1F87 Mono 72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1FB7 Mono 72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+Aringacute NarrowItalic 72  # the ring fills in ExtraBold: the rarest stack, pressed to stay inside the line
+Aringacute Narrow 72  # the ring fills in ExtraBold: the rarest stack, pressed to stay inside the line
+Aringacute SansItalic 72  # the ring fills in ExtraBold: the rarest stack, pressed to stay inside the line
+uni1EA6 SansItalic 8  # accents side by side nearly touch in bold italic at 8 to 11px, as before the taller line; sizes newly under the limit
+uni1EAF SansItalic 24  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EAF.ss02 SansItalic 24  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EC0 SansItalic 8  # accents side by side nearly touch in bold italic at 8 to 11px, as before the taller line; sizes newly under the limit
+uni1ED2 SansItalic 8  # accents side by side nearly touch in bold italic at 8 to 11px, as before the taller line; sizes newly under the limit
+Aringacute Sans 72  # the ring fills in ExtraBold: the rarest stack, pressed to stay inside the line

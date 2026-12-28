@@ -93,6 +93,8 @@ It covers small print too, with letters that are not joined and roomier spacing.
 - 💡 **Claude:** it is Arbux Sans with `ss01` and `ss02` always on and a small tail on the a, made from the finished Sans by `tools/build_easy.py`. A change to Sans reaches it by itself.
 - 💡 **Claude, 2026-12-26:** the simple a ends in the same small tail as its d. Without it, a and o differ very little in bold and in small print.
   Roger can still choose the plain a: take `easy` out of `tools/build_easy.py`. `ss02` in Sans keeps the plain a.
+- 💡 **Claude, 2026-12-28:** the 33 tailed shapes are drawn with Sans, and `tools/build_easy.py` takes them out of the installable Sans files once Easy Read is made:
+  nothing in Sans could reach them. So Easy Read is always built straight after Sans.
 - 💡 **Claude:** each letter gets 3% of the text size more room, at every size, and a word space 19%. The gap between words is then three times the gap between
   letters (it is 2.4 times in Sans). Text runs about 12% wider. Sans is already spaced more widely than dyslexia guides ask for, so the extra goes
   mostly to the word spaces. No reader has tested the amounts yet.
@@ -159,6 +161,7 @@ It covers small print too, with letters that are not joined and roomier spacing.
 - ✅ **Roger:** all styles, with a continuous weight range. It runs from 200 to 800.
 - ✅ **Roger:** bold must not look loosely spaced. Bold letters are wider and sit closer together.
 - 💡 **Claude:** watch thin strokes at small sizes, because the default is fairly light.
+- 💡 **Claude, 2026-12-28 (review of 0.500):** shapes that change unevenly between weights. fontTools' check flags 12 in Sans (ѵ, ⑮, ⋐ ⋑ ⋒ ⋓, 🆠 and five rare phonetic and sign letters). Each was drawn at 400, 500, 550, 600, 650, 700 and 800: none shows a kink or a thin spot. Nothing was changed.
 - ✅ **Roger, 2026-12-22 (book test, Option 3):** Sans is slightly bolder at every size. Regular looks as the old 440 did (stroke 72, was 66) and Light as the old 240; ExtraBold is unchanged and the weights between follow. Mono matches Sans (✅ Roger, 2026-12-22: "Yes, match Sans"), keeping its fixed character width.
 
 ## 5. Spacing and size
@@ -180,6 +183,18 @@ It covers small print too, with letters that are not joined and roomier spacing.
   same rules as Latin, so ГА, Тд, Γα, “A and T-shirt close up like LA, To and "A. Letters of two scripts are not kerned with each
   other. A dash only moves towards a letter whose whole side stands back (T, Г, 7), so it never slides into the mouth of c or E.
   No Latin pair changed.
+- ✅ **Roger, 2026-12-28:** no character may be cut off ("why would I want characters cut-off?"). 💡 **Claude** set how:
+  the line box of every Arbux font is 1,075 above the baseline and 330 below (a built-in line height of 1.405, up from
+  1.2), and every letter, figure and sign stays inside it in every weight and size. Before, capitals with two accents
+  (Ẳ, Ỗ, Ǻ) rose to 1,075 in Regular and 1,326 in ExtraBold above a box that ended at 950, so text fields and clipped
+  boxes sliced their tops off. `tools/qa_linebox.py` checks it in every build and on GitHub.
+  - Marks that would leave the box are flattened and take less of the bold weight (never less than 1.15 times Regular’s
+    stroke), keeping their width, their distance from the letter and a clear gap between two stacked marks (`accents.fit_box`). Regular changes only in Ǻ.
+  - Box-drawing lines, blocks and bracket pieces fill the new box, so rows still join in a terminal.
+  - Combining marks typed on their own can still stack without limit; Windows' clipping values hold every drawn glyph.
+  - Arbux Micro is a pixel font and can't flatten an accent, so its line grows instead: 10 rows above the baseline and 3 below
+    (13px lines at 8px, up from 10px).
+  - The recommended line heights below (1.4 to 1.6) do not change. Only text left at the default line height gets taller.
 - ✅ **Roger:** changes with zoom are gradual. Lines may re-wrap gently, never all at once.
 - ✅ **Roger:** no grey bars in place of tiny text.
 - ✅ **Roger, 2026-12-28:** lined-up figures (`tnum`) have one width at every weight, so a bold total lines up with a regular column. They stay optional.
@@ -286,6 +301,7 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - 💡 **Claude:** it is a separate font, so Sans and Mono keep their approved one-colour symbols and their size. All 3,963 emoji of Unicode 18 are
   in: 1,923 pictures and 2,040 skin-tone versions. Signs that Arbux Sans has keep that drawing, with colour added.
 - ✅ **Roger, 2026-12-26:** mahjong tiles and dominoes have colour too.
+- 💡 **Claude, 2026-12-28 (review of 0.500):** checked in dark mode. Every emoji was drawn on black and on white, and the 150 most at risk on each were looked at: all are readable. Dark shapes keep a rim in the text colour, so ⬛ and 🖤 show as outlines on black. Nothing was changed.
 - 💡 **Claude:** the circles tiles have the colours of a real mahjong set. Domino pips have one colour for each number: 1 red, 2 green, 3 blue,
   4 brown, 5 purple, 6 dark. The number of pips says the same, so nothing depends on seeing the colour. The red dragon 🀄 lost its green
   frame and grew to match the other tiles.
@@ -316,8 +332,12 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - 💡 **Claude:** every font allows installable embedding (`fsType` 0), as the licence does.
 - 💡 **Claude, 2026-12-28:** an underline starts 100 units below the baseline and is as thick as the letters' own stroke, in every weight; a strike-through
   is as thick and runs through the middle of the small letters (`lines` in `tools/build_var.py`). Both were 0 up to 0.500, so apps drew the underline
-  on the baseline. In italics the text cursor leans 12° with the letters. Each font names its maker, "The Arbux Font Project", and has the vendor code
-  `ARBX`. The preview fonts have all of this too.
+  on the baseline. In italics the text cursor leans 12° with the letters. Each font names its maker, "The Arbux Font Project".
+  The preview fonts have all of this too.
+- ✅ **Roger, 2026-12-28:** the credit inside every font (the designer field) reads "Designed & directed by Roger Bucks, drawn with Claude".
+- 💡 **Claude, 2026-12-28:** the four-letter maker code is `NONE`, the usual value for a maker with no code registered at Microsoft.
+  It was `ARBX`, which is a US trademark for betting software and was never registered for fonts. A real code can be registered
+  with Microsoft by email, free of charge; whether a candidate is free could not be checked from the build machine.
 - 💡 **Claude, 2026-12-28:** each preview font has one of seven shared line heights, so that lines stay even when a page mixes writing systems. Before, there were 64.
   Every character by itself fits in the line of its script, and so do 98 of 100 words of real text; rarer stacks still show in full, but may come close to the next line. The seven, and how each
   script got its own: `tools/fit_lines.py` and `tools/line_heights.txt`.

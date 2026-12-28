@@ -145,6 +145,8 @@ jobs:
         include:
           - name: Gaps and counters stay open in bold
             run: python tools/qa_separation.py
+          - name: Nothing is cut off by the line box
+            run: python tools/qa_linebox.py
           - name: Size, spacing and quality limits, Sans and Narrow
             run: python tools/qa_optimise.py --only Sans Narrow
           - name: Size, spacing and quality limits, Mono and Easy Read

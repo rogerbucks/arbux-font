@@ -19,6 +19,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 import pathops
+from glyphs import LINE_TOP, LINE_BOTTOM
 
 ROOT = os.path.abspath(f"{os.path.dirname(__file__)}/..")
 OUT = f"{ROOT}/build/colour"
@@ -168,15 +169,15 @@ def build(only=None):
     fb.setupGlyphOrder(list(glyphs)); fb.setupCharacterMap(cmap, [(u, VS15, n) for u, n in plain.items()] + [(u, VS16, None) for u in plain])
     fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics({n: (w, getattr(glyphs[n], "xMin", 0) if glyphs[n].numberOfContours else 0) for n, w in widths.items()})
-    fb.setupHorizontalHeader(ascent=950, descent=-250)
+    fb.setupHorizontalHeader(ascent=LINE_TOP, descent=LINE_BOTTOM)
     v = f"{bv.VERSION:.3f}"
-    fb.setupNameTable({"familyName": FAMILY, "styleName": "Regular", "uniqueFontIdentifier": f"{v};ARBX;ArbuxColour-Regular",
+    fb.setupNameTable({"familyName": FAMILY, "styleName": "Regular", "uniqueFontIdentifier": f"{v};{bv.VENDOR};ArbuxColour-Regular",
                        "fullName": f"{FAMILY} Regular", "psName": "ArbuxColour-Regular", "version": f"Version {v}",
                        "copyright": "Copyright 2026 The Arbux Font Project Authors (https://github.com/rogerbucks/arbux-font)",
                        "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
                        "licenseInfoURL": "https://openfontlicense.org"}, mac=False)
-    fb.setupOS2(version=4, sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=950, usWinDescent=0, sxHeight=500,
-                sCapHeight=700, usWeightClass=400, fsSelection=0xC0, achVendID="ARBX", fsType=0)
+    fb.setupOS2(version=4, sTypoAscender=LINE_TOP, sTypoDescender=LINE_BOTTOM, sTypoLineGap=0, usWinAscent=LINE_TOP, usWinDescent=0, sxHeight=500,      # finalize raises the Windows box to the ink
+                sCapHeight=700, usWeightClass=400, fsSelection=0xC0, achVendID=bv.VENDOR, fsType=0)
     fb.setupPost(keepGlyphNames=False); fb.font["head"].fontRevision = bv.VERSION
     bv.lines(fb.font, bv.WGHT[400], 564)            # the underline of Arbux Sans Regular, which it sits beside
     fea = "languagesystem DFLT dflt;\nfeature ccmp {\n lookup VS { sub vs16 by NULL; } VS;\n"
