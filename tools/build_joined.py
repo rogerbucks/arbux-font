@@ -51,10 +51,11 @@ NEAR = {("gjy", "j"): 90, ("q", "j"): 125, ("bprs", "j"): 40, ("ry", "tf"): 35} 
 AZ = "abcdefghijklmnopqrstuvwxyz"
 BREAK = set("bgjpqsy")
 TOP = set("ovwfr")   # these join from the top, the others from the baseline
-CLASSES = dict(stem="ijmnpruyŋ", tall="bhklßþ", bar="tf", round="acdgoqð", eye="e", ess="s", tip="vw", cross="xz")     # how a letter is entered
+CLASSES = dict(stem="ijmnpruyŋĳ", tall="bhklßþł", bar="tf", round="acdgoqðæœ", eye="e", ess="s", tip="vw", cross="xz")     # how a letter is entered
 ENTRY = {c: k for k, cs in CLASSES.items() for c in cs}
-SPECIAL = {0xF8: "o", 0x111: "d", 0x127: "h", 0x131: "i", 0x142: "l", 0x167: "t"}  # ø đ ħ ı ł ŧ
-ENTERED = {0xDF: "ß", 0xFE: "þ", 0xF0: "ð", 0x14B: "ŋ"}                           # drawn here; only ß joins onwards too
+SPECIAL = {0xF8: "o", 0x111: "d", 0x127: "h", 0x131: "i", 0x167: "t"}      # ø đ ħ ı ŧ
+OWN = {ord(c): c for c in "ßþðŋæœłĳ"}      # letters of one language, drawn here as its schools teach them (docs/design-spec.md)
+ONWARD = set("ßþæœł")                      # those that join onwards too
 OUT = bv.OUT
 TAN = math.tan(math.radians(SLANT))
 
@@ -126,7 +127,7 @@ def spot(x, y, r):
     return [ops]
 
 
-DOT = ("dot",)       # the dot of i and j, which stays round
+DOT = "dot"          # the dot of i and j, which stays round: (DOT, how far right of the start)
 
 
 class Hand:
@@ -217,7 +218,16 @@ class Hand:
         if c == "ŋ":
             return [S((0, X), (0, 0)), S((self.w * .14, X * .52), ((N * .02 + self.w * .14, X * .82), (N * .30, X), (N * .58, X)), ((N * .88, X), (N, X * .84), (N, X * .62)), (N, D * .45),
                       ((N, D * .86), (N - R * .4, D), (N - R, D)), ((N - R * 1.3, D), (N - R * 1.55, D * .96), (N - R * 1.72, D * .84)))], N, None
-        if c == "þ": return [S((0, A), (0, D)), bowl(True)], 2 * R - 22, None
+        if c == "þ": return [S((0, A), (0, D)), bowl(True)], 2 * R - 22, (R * 1.05, 0)
+        if c in "æœ":                                                   # a or o run on into e; the upright of a keeps them apart
+            x = 2 * R - self.w * .1; at = lambda px, py: (x + px, py)
+            e = S(at(0, X * .47), (at(R * .7, X * .50), at(R * 1.9, X * .54), at(R * 1.9, X * .74)), (at(R * 1.9, X * .92), at(R * 1.4, X), at(R * 1.06, X)),
+                  (at(R * .38, X), at(0, X * .78), at(0, X * .47)), (at(0, X * .18), at(R * .42, 0), at(R * 1.12, 0)))
+            return [bowl(), S(at(0, X), at(0, 0)), e] if c == "æ" else [S.oval(R, X / 2, R, X / 2, 60, 420), e], x + 2 * R - 38, at(R * 1.12, 0)
+        if c == "ł":                                                    # the Polish bar: high on the upright, clear of the height of the bar of t
+            f, e = foot(0, A); y = X * .42 + A * .58; thin = min(1, 48 / self.w)
+            return [f, S((-N * .33, y - N * .19), (N * .33, y + N * .19), narrow=lambda q: thin)], 0, e
+        if c == "ĳ": return self.letter("i")
         if c == "ð":                                                    # o with a stem that leans back over it, and a bar: both lighter in bold, to stay apart
             f = min(1, 44 / self.w)
             return [S.oval(R, X / 2, R, X / 2, 60, 420), S((R * .62, A), ((R * 1.30, A * .93), (2 * R - self.w * .1, X * 1.02), (2 * R - self.w * .1, X * .5)), narrow=lambda q: f + (1 - f) * q), S((R * .52, A * .79), (R * 1.94, A * .99), narrow=lambda q: f)], 2 * R, None
@@ -232,6 +242,7 @@ class Hand:
         way up and presses again as it meets the next letter. Changes the strokes `st` and returns the start of the next letter."""
         X, N, high = self.X, self.N, c in TOP
         if c == "ß": st.append(Stroke(st[-1].path()[0][-1], a))      # the pen runs back along the foot before it goes on
+        if c == "þ": st.append(Stroke((a[0] - self.R * .3, 0), a))
         go = edge + (self.high if high else self.low)[cls]
         if c == "f" and cls == "bar":                        # one stroke crosses both letters, as in tt
             st.append(Stroke(a, (go, X))); return go
@@ -252,7 +263,7 @@ class Hand:
             n = math.hypot(b[0] - start[0], b[1] - start[1]); p, q = direction(way)
             c1, c2 = (start[0] + p * n * .40, start[1] + q * n * .40), (b[0] - u * n * .42, b[1] - v * n * .42)
         else:
-            s = next(q for q in st if q != "dot" and math.dist(q.path()[0][-1], a) < 1); wide = c in "ceß"          # t: its upright, not its bar
+            s = next(q for q in st if q != "dot" and math.dist(q.path()[0][-1], a) < 1); wide = c in "ceßþæœ"          # t: its upright, not its bar
             dx, dy = b[0] - a[0], b[1] - a[1]; n = min(.60 * math.hypot(dx, dy), dy / v * .80)
             c1, c2 = (a[0] + dx * (.50 if wide else .40), 0), (b[0] - u * n, b[1] - v * n)
             ease = -.12 if wide else 0 if c in "kxz" else .45
@@ -269,22 +280,31 @@ class Hand:
 
     def draw(self, c, cls=None, dotless=False):
         """Contours of a letter with its start at x = 0, on the baseline of the font but not slanted, and its advance from there."""
+        if c == "ĳ":                                         # one letter in Dutch: i joined to j
+            (one, by), (two, go) = self.draw("i", "stem"), self.draw("j")
+            return one + [(DOT, k[1] + by) if k[0] == DOT else [(o[0], *((x + by, y) for x, y in o[1:])) for o in k] for k in two], by + go
         st, edge, a = self.letter(c)
         if cls: go = self.join(c, "bar" if cls == "tee" else cls, edge, a, st)
         else:
             go = edge + self.right
-            if a and c not in TOP and c != "ß":                           # a short tail at the end of a word
+            if a and c not in TOP and c not in "ßþ":                           # a short tail at the end of a word
                 st.append(Stroke(a, ((a[0] + 46, 0), (a[0] + 74, 20), (a[0] + 92, 50)))); go = max(edge, a[0] + 47) + self.right
         if cls == "tee": st.append(Stroke((0, self.X), (self.low["bar"] + self.N * .31, self.X)))      # tt: one stroke crosses both
         out = []
         for s in st:
-            out += s.outline(self.w, self.thin) if s != "dot" else [] if dotless else [DOT]
+            out += s.outline(self.w, self.thin) if s != "dot" else [] if dotless else [(DOT, 0)]
         return out, go
+
+    def ring(self, c):
+        """The ring of å and ů: large enough to stay open."""
+        r = 58 + self.w * .14; pen = min(self.w, 20 + self.w * .18)
+        s = Stroke.oval(self.middle(c), self.X + self.w + 34 + pen + r, r, r, 0, 360, n=2); s.narrow = lambda q: pen / self.w
+        return place(s.outline(self.w, 0), 0, self.w)
 
     def middle(self, c):
         """The middle of a letter without its ending, for accents."""
         xs = [p[0] for s in self.letter(c)[0] if s != "dot" for p in s.path()[0]]
-        return (min(xs) + max(xs)) / 2 if c not in "ijlt" else 0
+        return (min(xs) + max(xs)) / 2 if c not in "ijltłĳ" else 0
 
 
 def place(cs, dx, h):
@@ -293,33 +313,37 @@ def place(cs, dx, h):
     return [[(o[0], *(f(p) for p in o[1:])) for o in c] for c in cs]
 
 
+def glyph_of(c):
+    return c if c in AZ else accents.name_of(ord(c))
+
+
 def letters(have):
     """glyph -> (letter a-z, its Unicode, may it join onwards) for every small letter drawn here."""
     out = {}
     for n, (u, _) in G.items():
         if u is None or n not in have or not chr(u).islower():
             continue
-        c = chr(u) if n in AZ else SPECIAL.get(u) or ENTERED.get(u) or accents.COMPOSITE.get(n)
+        c = chr(u) if n in AZ else SPECIAL.get(u) or OWN.get(u) or accents.COMPOSITE.get(n)
+        c = {glyph_of(o): o for o in OWN.values()}.get(c, c)                                 # ǽ is an accented æ
         if c is None or c not in ENTRY:
             continue
         marks = {ord(x) for x in unicodedata.normalize("NFD", chr(u))[1:]}
-        blocked = 0x30C in marks and c in "dlt" or 0x31B in marks and c == "o"          # ď ľ ť and ơ have a mark where the join would run
-        out[n] = (c, u, c not in BREAK and (c == "ß" or u not in ENTERED) and not blocked)
+        out[n] = (c, u, c not in BREAK and (c in AZ or c in ONWARD))
     return out
 
 
 def marks_of(p, n, c):
     """What an accented letter has besides its base letter, that letter as Arbux Sans draws it, and whether it loses its dot."""
-    base, full = G[c][1](p)[0], G[n][1](p)[0]
+    base, full = G[glyph_of(c)][1](p)[0], G[n][1](p)[0]
     dots = lambda st: sum(isinstance(s, Dot) for s in st)
-    dotless = c in "ij" and (n == "dotlessi" or accents.COMPOSITE.get(n) == c and not set(unicodedata.normalize("NFD", chr(G[n][0]))[1:]) <= {"\u0328", "\u0323", "\u0330"})
+    dotless = c in "ij" and (n == "dotlessi" or accents.COMPOSITE.get(n) == glyph_of(c) and not set(unicodedata.normalize("NFD", chr(G[n][0]))[1:]) <= {"\u0328", "\u0323", "\u0330"})
     return full[len(base) - (dots(base) if dotless else 0):], base, dotless
 
 
 def aligned(hand, p, c, base, u):
     """How far to move an accent of Arbux Sans to sit on the letter drawn here."""
     x0, _, x1, _ = accents._bounds([s for s in base if not isinstance(s, Dot)])
-    if u in (0x10F, 0x111): return 2 * hand.R - (x1 - p.w)               # ď đ: at the upright
+    if u in (0x10F, 0x111): return 2 * hand.R - (x1 - p.w) + (24 if u == 0x10F else 0)               # ď đ: at the upright
     if u == 0x127: return -(x0 + p.w)                                    # ħ
     if c == "l": return -(x0 + p.w)
     if c in "ij": return -base[-1].x                                     # the dot
@@ -335,7 +359,9 @@ def small_letters(hand, p, font, letts):
     for n, (c, u, onward) in letts.items():
         left = hand.left[ENTRY[c]]; forms[n] = [n]
         classes = [k for k in (*CLASSES, "tee") if not (k == "cross" and c not in TOP) and not (k == "tee" and c != "t")] if onward else []
-        plain = n == c or u in ENTERED
+        over = {ord(x) for x in unicodedata.normalize("NFD", chr(u))[1:]}
+        if 0x30C in over and c in "dlt": classes = [k for k in classes if k not in ("tall", "bar", "tee")]          # ď ľ ť: their mark needs the room of a tall letter
+        plain = n == glyph_of(c)
         extra, base, dotless = marks_of(p, n, c) if not plain else ([], G[n][1](p)[0], False)
         by = aligned(hand, p, c, base, u) if not plain else 0
         marks = []
@@ -344,9 +370,10 @@ def small_letters(hand, p, font, letts):
             low = -70 * p.bold if u in (0x111, 0x127) else 0         # the bar of đ ħ in bold: clear of the top of the upright
             st = bv.slant(accents._shift(extra, by, low), p)
             marks = vs.planned(("joined", n), st, p.W, regular=p.W, slant=SLANT)
+            if 0x30A in over and len(over) == 1: marks = hand.ring(c)
         for cls in [None, *classes]:
             cs, go = hand.draw(c, cls, dotless)
-            cs = [spot(left + TAN * (hand.A - 12), hand.A - 12 + hand.w, hand.w * 1.3)[0] if k is DOT else place([k], left, hand.w)[0] for k in cs] + [[(o[0], *((q[0] + left + lift, q[1]) for q in o[1:])) for o in k] for k in marks]
+            cs = [spot(left + k[1] + TAN * (hand.A - 12), hand.A - 12 + hand.w, hand.w * 1.3)[0] if k[0] == DOT else place([k], left, hand.w)[0] for k in cs] + [[(o[0], *((q[0] + left + lift, q[1]) for q in o[1:])) for o in k] for k in marks]
             if cls: adv = left + go - hand.left["bar" if cls == "tee" else cls]
             else:
                 adv = left + go

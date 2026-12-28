@@ -56,7 +56,7 @@ class SkiaPen(BasePen):
 def astray(wght):
     """Joins that end somewhere else than the pen starts the next letter."""
     hand = bj.Hand(wght); bad = []
-    for c in (*bj.AZ, *bj.ENTERED.values()):
+    for c in (*bj.AZ, *bj.OWN.values()):
         st, cls = [s for s in hand.letter(c)[0] if s != "dot"], bj.ENTRY[c]
         for high in (False, True):
             if cls == "cross" and not high: continue                       # x and z are not joined to from the baseline
@@ -100,7 +100,7 @@ def check(job):
         left, k = label((pics[0] > 128) & (pics[1] < 60), np.ones((3, 3)))
         beyond = int((adv + 200) * .4)                                   # where b starts: what lies further right is the end of the join
         return any((left == i).sum() >= 4 and np.where(left == i)[1].min() > beyond for i in range(1, k + 1))
-    entered = [chr(u) for u, n in cmap.items() if chr(u) in bj.AZ or u in bj.ENTERED]
+    entered = [chr(u) for u, n in cmap.items() if chr(u) in bj.AZ or u in bj.OWN]
     for a in "norvfe":
         bad += [f"{a}{b}: the join shows beyond the stroke of {b}" for b in entered if through(a, b)]
     accented = [chr(u) for u, n in cmap.items() if u > 0x7F and chr(u).islower() and f"{n}.stem" in gs]
