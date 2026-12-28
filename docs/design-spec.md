@@ -370,9 +370,9 @@ separate-parts test.
 | Look-alike pairs pulled apart | `tools/qa_confusables.py` at 11, 16 and 32px | Roger picked all four (2026-12-24) | ✅ e's bar lower in bold (a/e); Sans 8's top bowl narrower in bold (8/B); Mono 0 narrower with a longer slash that may touch the ring (O/0); Mono 1 longer flag (I/1). Small copies (superscripts, enclosed) listed in qa_separation_known.txt |
 | Nothing hidden, swapped or altered | `tools/qa_integrity.py`: characters show their own shapes, nothing changes a letter by default, the files hold no unexpected text or data, and `fonts/` matches a fresh build | No findings | ✅ Runs on every pull request |
 | Font standards | Font Bakery `check-universal` | 0 failures | ✅ 0, reported by the build |
-| Spacing by eye | Kerning page, plus "Reading", "Handgloves", "Dvořák" and "1,048" | Roger is happy | ⏳ Waiting for Roger |
+| Spacing by eye | Kerning page, plus "Reading", "Handgloves", "Dvořák" and "1,048" | Roger is happy | ✅ Roger signed off the spacing as it is on 2026-12-28, after comparing words blind: 5 of 10 for ours, 5 for the other version. Readers can still change it ([#150](https://github.com/rogerbucks/arbux-font/issues/150)) |
 | Optimisation | `tools/qa_optimise.py` | Meets `optimisation-standard.md` | ✅ All rules pass, reported by the build |
-| All sizes and styles | Test page, 3pt to 72pt | Roger is happy | ⏳ Waiting for Roger |
+| All sizes and styles | Test page, 3pt to 72pt | Roger is happy | ⏳ Waiting for Roger ([#189](https://github.com/rogerbucks/arbux-font/issues/189)) |
 | Reading a whole book | `tools/qa_book.py` (run by hand) and the Book tab of the test page: misread letters per 1,000, even gaps, even colour | No worse than the last release. A machine reader stands in for people, so Roger's eye decides | ✅ With Option 3, tiny text (4 to 6px, 2x screen) has 2.8 misreads per 1,000, down from 23.6. Mono with the same fix: 3.0, down from 28.4. h is hardly ever read as n now |
 | Symbols in sentences | Symbols next to real words, small and large | Roger is happy | ✅ Roger approved the symbols on 2026-12-23 ("Looks good"). [Review page](https://claude.ai/artifact/RiW9SfiZN4ViVvRMxSb1Tj). Batch 1 redrawn (💡 Claude): ● true circle; ━ ❚ ✖ one solid shape; ①–⑳ lighter stroke (0.8×), bigger ring, ⑩–⑳ taller narrower digits; ⟦ ⟧ longer arms, wider inside; ⚠ ⇐ ⇒ ⇅ ⌨ ✎ wider gaps; ☀ solid disc, ☼ outlined; ❤ larger than ♥; ∞ one crossing loop. Rule: these symbols, © ® and ∞ thicken only a third as fast past Medium (SYM_CAP 80; circled numbers 66). ①–⑳ share one size (ring 0.62 of the box) and one stroke (0.8×, Regular's thickness at every weight); ☀ and ⚠ are no heavier than Regular either; ® thickens a third as fast past Regular, inside a larger ring (0.54 cap). Mono: full-height oval badges as wide as the cell allows, ⑩–⑳ drawn with a 0.62× stroke and narrow digits that keep a gap to each other and the ring. Roger's review (2026-12-22), all fixed: ⇄ ⇅ shafts move apart with weight so heads never touch; ⤡ ⤢ and diagonal arrows longer; ⑩–⑳ digits wider (0.80 of height, were 0.66), smaller rather than squeezed past 0.72 so the 0 stays open; ◐ black edge exactly on the centre line; ⚠ mark lower; ≤ ≥ bar keeps a clear gap at every weight; ⟦ ⟧ more room between the uprights. Still tight: Mono ⚠ ☼ in ExtraBold (accepted), ® at 8px (listed in qa_separation_known.txt) |
 
@@ -389,7 +389,7 @@ reason. Anything not listed stops the build. Most are symbols, Mono, and stacked
 
 ## 11. Waiting for Roger
 
-- Nothing at the moment. Roger approved the redrawn symbols on 2026-12-23.
+- A look at every size and style on the test page, 3pt to 72pt ([#189](https://github.com/rogerbucks/arbux-font/issues/189)).
 
 ## Where the exact numbers live
 
