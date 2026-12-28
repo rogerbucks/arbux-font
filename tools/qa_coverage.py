@@ -1,11 +1,12 @@
 """Which characters of Unicode are in no Arbux font? Runs in every build and on every pull request.
 
-    python3 tools/qa_coverage.py             # report on fonts/ and preview/: build/qa/coverage.md
+    python3 tools/qa_coverage.py             # report on fonts/ and docs/preview-characters.txt: build/qa/coverage.md
     python3 tools/qa_coverage.py --list      # the same, with the code of every missing character
     python3 tools/qa_coverage.py --newer     # is there a newer Unicode than the list in tools/unicode.txt?
     python3 tools/qa_coverage.py --update    # fetch the newest list from unicode.org
 
-Counted together: Arbux Sans, Mono and Colour, and the preview fonts of the overseas scripts. A character that should show and is in none of them
+Counted together: Arbux Sans, Mono and Colour, and the preview fonts of the overseas scripts. Those fonts are downloads (tools/previews.py), so
+docs/preview-characters.txt says what is in each. tools/check_script.py writes it, and compares it with the font at every check. A character that should show and is in none of them
 must be in docs/coverage-gaps.txt, with a reason. Anything else that is missing is new: the check fails and names it.
 """
 import glob, os, re, sys, unicodedata, urllib.request
@@ -13,6 +14,7 @@ from fontTools.ttLib import TTFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIST, GAPS, OUT = f"{ROOT}/tools/unicode.txt", f"{ROOT}/docs/coverage-gaps.txt", f"{ROOT}/build/qa/coverage.md"
+PREVIEWS = f"{ROOT}/docs/preview-characters.txt"
 SITE = "https://www.unicode.org/Public/UCD/latest"
 UNSEEN = {"Cc", "Cf", "Cs", "Co", "Zs", "Zl", "Zp"}          # controls, spaces and codes kept for private use: nothing to draw
 SHOWN = {0x600, 0x601, 0x602, 0x603, 0x604, 0x605, 0x6DD, 0x70F, 0x890, 0x891, 0x8E2, 0x110BD, 0x110CD}      # called controls, but drawn
@@ -85,11 +87,23 @@ def gaps():
     return out
 
 
+def previews():
+    """{script: the characters in its preview font} from docs/preview-characters.txt."""
+    with open(PREVIEWS, encoding="utf8") as f:
+        return {s: codes(c) for s, c in (line.rstrip("\n").split(": ", 1) for line in f if line[0] != "#")}
+
+
+def save_preview(script, characters):
+    rows = {**previews(), script: characters}
+    with open(PREVIEWS, "w", encoding="utf8") as f:
+        f.write("# The characters in the preview font of each script. Written by: python3 tools/check_script.py <script> --save\n" + "".join(f"{s}: {text(c)}\n" for s, c in sorted(rows.items())))
+
+
 def fonts():
     """{name of a group of fonts: the characters in it}."""
     have = lambda pattern: set().union(*(TTFont(f, lazy=True).getBestCmap() for f in glob.glob(f"{ROOT}/{pattern}")))
     return {"Arbux Sans": have("fonts/variable/ArbuxSans*.woff2"), "Arbux Mono": have("fonts/variable/ArbuxMono*.woff2"),
-            "Arbux Colour": have("fonts/colour/*.woff2"), "Preview fonts": have("preview/*.ttf")}
+            "Arbux Colour": have("fonts/colour/*.woff2"), "Preview fonts": set().union(*previews().values())}
 
 
 def main(args=()):

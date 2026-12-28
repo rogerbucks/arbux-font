@@ -1,6 +1,6 @@
 """Is the stroke width even? Compares every character with its own script, and every script with the English letters of Arbux Sans.
 
-    python3 tools/qa_weight.py                      # all preview fonts, Regular; the report goes to build/qa/weight.md
+    python3 tools/qa_weight.py                      # all preview fonts in preview/ (first: python3 tools/previews.py get), Regular; the report goes to build/qa/weight.md
     python3 tools/qa_weight.py korean thai          # some scripts
     python3 tools/qa_weight.py --font some.ttf ...  # any font files, for example trial builds
 

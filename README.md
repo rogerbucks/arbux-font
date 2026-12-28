@@ -74,7 +74,7 @@ Arbux Colour is a separate font, so nothing changes unless you ask for it: `font
 | **Arbux Joined** | Joined-up school handwriting, from about 16px up. Latin letters only |
 | **Arbux Micro** | Crisp pixel text at 8px |
 | **Arbux Colour** | All 3,963 emoji of Unicode 18, plus mahjong tiles, dominoes, playing cards and Chinese chess |
-| **Previews** | 195 fonts for other writing systems, from Arabic and Hindi to Chinese and hieroglyphs |
+| **Previews** | 195 fonts for other writing systems, from Arabic and Hindi to Chinese and hieroglyphs. [Download the newest](https://github.com/rogerbucks/arbux-font/releases?q=previews) |
 
 ## Is it ready?
 
