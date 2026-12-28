@@ -4,19 +4,20 @@
     Arbux-<version>-Preview-Chinese-and-Japanese.zip      apart, because the files are large
     Arbux-<version>-Preview-Ancient-and-historic.zip      hieroglyphs, cuneiform, runes and other scripts of the past
 
-The fonts come from preview/, which GitHub compares with the drawings. Each gets the release's version and a line that says it is a preview.
+The fonts come from preview/, where tools/previews.py puts the newest set. Each gets the release's version and a line that says it is a preview.
 Every zip has a list of its fonts (README.txt) and what is known to be weak in each (Known weak spots.txt), both written from docs/.
 A new script goes with the living ones, unless it is named below.
 
     python3 tools/build_previews.py        # the three zips alone, in build/release/
 """
-import ast, datetime, os, re, sys, zipfile
+import ast, datetime, glob, os, re, sys, zipfile
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.ttLib import TTFont
 import build_script as bs
 import build_var as bv
 import make_gallery as gallery
+import qa_coverage
 
 VERSION = f"{bv.VERSION:.3f}"
 STAGED = f"{bv.ROOT}/build/previews"
@@ -82,7 +83,7 @@ def stage(script):
     """The font with this release's version, checked. Returns (problems, characters)."""
     file = bs.family(script).replace(" ", "") + ".ttf"; path = f"{bv.ROOT}/preview/{file}"
     if not os.path.exists(path):
-        return [f"{file}: not in preview/"], set()
+        return [f"{file}: not in preview/. Run: python3 tools/previews.py get"], set()
     f = TTFont(path, recalcBBoxes=False, recalcTimestamp=False); name, ps = f["name"], file[:-4] + "-Regular"
     for i, v in {3: f"{VERSION};ARBX;{ps}", 5: f"Version {VERSION}", 10: WARNING}.items():
         name.setName(v, i, 3, 1, 0x409)
@@ -96,6 +97,8 @@ def stage(script):
         bad.append(f"{file}: embedding is restricted")
     if len(f["fvar"].instances) != 7:
         bad.append(f"{file}: {len(f['fvar'].instances)} weights instead of 7")
+    if set(f.getBestCmap()) != qa_coverage.previews().get(script):
+        bad.append(f"{file}: its characters are not those in docs/preview-characters.txt")
     return bad, set(f.getBestCmap())
 
 
@@ -116,7 +119,7 @@ def build(out, version=VERSION):
     with Pool() as pool:
         made = dict(zip(scripts, pool.map(stage, scripts, chunksize=1)))
     bad = [b for problems, _ in made.values() for b in problems]
-    extra = {os.path.basename(p) for p in os.listdir(f"{bv.ROOT}/preview") if p.endswith(".ttf")} - {bs.family(s).replace(" ", "") + ".ttf" for s in scripts}
+    extra = {os.path.basename(p) for p in glob.glob(f"{bv.ROOT}/preview/*") if p.endswith(".ttf")} - {bs.family(s).replace(" ", "") + ".ttf" for s in scripts}
     if bad or extra:
         sys.exit("\n".join(bad + [f"preview/{x} belongs to no script" for x in sorted(extra)]))
     found = gallery.results(); rows, look = [], 0
