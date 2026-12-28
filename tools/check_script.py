@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_script as bs
 import qa_script as qa
 import qa_weight as qw
-from fontTools.ttLib import TTFont
+from previews import differs
 
 ROOT = bs.bv.ROOT; PREVIEW = f"{ROOT}/preview"; KNOWN = f"{ROOT}/docs/known-misses"
 WHAT = {"complete": "characters missing", "reading": "letters misread per 1,000 (worst of three sizes)", "shape": "letters that stand out", "text": "faults in words and pairs",
@@ -94,17 +94,6 @@ def known(script):
                 sys.exit(f"{path}: this line needs a check name, a number and a reason: {line.strip()}")
             rows[check] = (float("inf") if most == "not run" else float(most), why)
     return rows
-
-
-def names(font):
-    """The font's names without its version number."""
-    return [(r.platformID, r.langID, r.nameID, re.sub(r"[0-9]+[.][0-9]{3}", "", r.toUnicode()) if r.nameID in (3, 5) else r.toUnicode()) for r in font["name"].names]
-
-
-def differs(new, old):
-    """Tables that differ between two builds. The build date and the version do not count: a release raises the version, but leaves the preview fonts alone."""
-    a, b = TTFont(new), TTFont(old); tags = {t for t in (*a.reader.keys(), *b.reader.keys()) if t != "head"}
-    return sorted(t for t in tags if t not in a.reader or t not in b.reader or (names(a) != names(b) if t == "name" else a.reader[t] != b.reader[t]))
 
 
 def preview_path(script):

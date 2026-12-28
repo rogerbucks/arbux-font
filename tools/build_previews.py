@@ -10,7 +10,7 @@ A new script goes with the living ones, unless it is named below.
 
     python3 tools/build_previews.py        # the three zips alone, in build/release/
 """
-import ast, os, re, sys, zipfile
+import ast, datetime, os, re, sys, zipfile
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.ttLib import TTFont
@@ -31,7 +31,7 @@ SETS = [("Preview-Living-scripts", "Scripts in use today, from Arabic, Hindi, Th
         ("Preview-Chinese-and-Japanese", "Chinese, Japanese and the letters of Bopomofo"),
         ("Preview-Ancient-and-historic", "Hieroglyphs, cuneiform, runes and other scripts of the past")]
 WARNING = "PREVIEW: people who read these scripts have not checked them yet. Some letters may be wrong."
-README = """Arbux {version}: {what}
+README = """Arbux {title}: {what}
 
 {warning}
 Please don't use them for anything where a wrong letter matters, such as signs, medicine labels, legal text or teaching.
@@ -55,6 +55,10 @@ WHICH_CHINESE = """
 Which Chinese fonts do I need? Chinese 1 has the characters that readers meet most, and Chinese 2 the rest of the everyday standards of China, Taiwan
 and Japan, traditional forms included. Chinese 3 to 14 have rare characters only. Japanese needs Kana, Chinese 1 and Chinese 2.
 """
+
+
+def zip_name(kind, version):
+    return f"Arbux-{version}-{kind}.zip" if version else f"Arbux-{kind}.zip"
 
 
 def folder(script):
@@ -104,9 +108,9 @@ def weak_spots(script, result):
     return list(dict.fromkeys(lines))
 
 
-def build(out):
-    """Write the three zips to out. Returns [(file name, what is in it, fonts, characters)] and the number of fonts with a check to look at."""
-    os.makedirs(STAGED, exist_ok=True); scripts = sorted(bs.TAGS, key=lambda s: re.sub(r"\d+", lambda n: n[0].zfill(3), bs.family(s)).lower())
+def build(out, version=VERSION):
+    """Write the three zips to out: for a release, or without a version for a set of previews by itself (tools/previews.py). Returns [(file name, what is in it, fonts, characters)] and the number of fonts with a check to look at."""
+    title = version or f"previews, {datetime.date.today():%B %Y}"; os.makedirs(STAGED, exist_ok=True); scripts = sorted(bs.TAGS, key=lambda s: re.sub(r"\d+", lambda n: n[0].zfill(3), bs.family(s)).lower())
     if unknown := (CHINESE | HISTORIC) - set(scripts):
         sys.exit(f"tools/build_previews.py names scripts that don't exist: {', '.join(sorted(unknown))}")
     with Pool() as pool:
@@ -117,16 +121,16 @@ def build(out):
         sys.exit("\n".join(bad + [f"preview/{x} belongs to no script" for x in sorted(extra)]))
     found = gallery.results(); rows, look = [], 0
     for kind, what in SETS:
-        mine = [s for s in scripts if folder(s) == kind]; top = f"Arbux-{VERSION}-{kind}"; characters = set().union(*(made[s][1] for s in mine)); notes = []
+        mine = [s for s in scripts if folder(s) == kind]; top = zip_name(kind, version)[:-4]; characters = set().union(*(made[s][1] for s in mine)); notes = []
         for s in mine:
             result = gallery.result_of(s, found)
             if not result:
                 sys.exit(f"{s}: no results in docs/overseas-scripts.md or docs/overseas/, so its weak spots are not known")
             lines = weak_spots(s, result[1]); look += any(n.startswith("Check with") for n in lines)
             notes.append(f"{bs.family(s)}\n" + "".join(f"  - {n}\n" for n in lines or ["None found by the automatic checks."]))
-        text = README.format(version=VERSION, what=what, warning=WARNING, more=WHICH_CHINESE if "Chinese" in kind else "", fonts=len(mine), characters=len(characters),
+        text = README.format(title=title, what=what, warning=WARNING, more=WHICH_CHINESE if "Chinese" in kind else "", fonts=len(mine), characters=len(characters),
                              rows="\n".join(f"  {bs.family(s)[6:-8]}: {about(s)}" for s in mine))
-        weak = f"Arbux {VERSION}: known weak spots\n\n{WARNING}\nThis list comes from automatic checks and from looking at the letters beside published fonts and the Unicode charts.\n\"None found\" does not mean that a font is right: only people who read the script can say that.\n\n" + "\n".join(notes)
+        weak = f"Arbux {title}: known weak spots\n\n{WARNING}\nThis list comes from automatic checks and from looking at the letters beside published fonts and the Unicode charts.\n\"None found\" does not mean that a font is right: only people who read the script can say that.\n\n" + "\n".join(notes)
         with zipfile.ZipFile(f"{out}/{top}.zip", "w", zipfile.ZIP_DEFLATED) as z:
             z.write(f"{bv.ROOT}/OFL.txt", f"{top}/OFL.txt")
             z.writestr(f"{top}/README.txt", text.encode("utf-8-sig")); z.writestr(f"{top}/Known weak spots.txt", weak.encode("utf-8-sig"))      # the mark at the start tells Windows and Mac that it is UTF-8
