@@ -247,11 +247,12 @@ def g_logicalor(P):
 
 @sym(0x40, "R", "R")
 def g_at(P):
+    """The right leg of the a runs on into the ring, round the top and the left, and stops at the bottom with a clear gap to that leg (Roger, 2026-12-28)."""
     r = P.cap * 0.44; cy = P.cap * 0.40
     inner = ring(r, cy, r * 0.34, r * 0.40)
-    x = r + r * 0.34; xe, ye = _se(r, cy, r, r * 1.02, math.radians(-20), 2.0)
-    stem = S(x, cy + r * 0.40).L(x, cy - r * 0.02).C(x, cy - r * 0.20, x + r * 0.15, ye, x + r * 0.33, ye).L(xe, ye)      # the tail ends hidden in the middle of the ring
-    return [inner, ring(r, cy, r, r * 1.02, 2.0), stem]
+    x, u, v = r * 1.34, r * 0.33, r * 0.30                 # the leg's turn: half an ellipse from the stem to the ring's right side
+    line = S(x, cy + r * 0.40).L(x, cy).C(x, cy - v * 0.55, x + u * 0.45, cy - v, x + u, cy - v).C(x + u * 1.55, cy - v, 2 * r, cy - v * 0.55, 2 * r, cy)
+    return [inner, line.arc(r, cy, r, r * 1.02, 0, 302, 2.0, join=False)]
 
 
 @sym(0x5B, "S", "R")

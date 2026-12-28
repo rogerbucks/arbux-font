@@ -51,6 +51,7 @@ them is wrong: fix it or ask Roger.
 | Above Regular, curled marks stay light so their curl stays open: the Vietnamese hook above and the ogonek keep Regular's stroke, and the stem of ð takes none of the added weight. The hook above is a little larger and more open at every weight, so ả never reads as ȧ. The bars of ħ đ ƀ rise with the weight | 💡 Claude, 2026-12-22 (Roger's rule: parts stay separate at full bold) |
 | ß is open, so it doesn't read as B | ✅ Roger approved the redrawn ß |
 | Italic leans 12° (was 9°, which hid the lean in letters with no upright stem: v w x z e o c s) with a few handwritten forms, such as a simpler a. It isn't full cursive | ✅ Roger, 2026-12-23 |
+| @ has a clear gap between the end of the bottom curve and the right leg of the a. That leg runs on into the ring | ✅ Roger, 2026-12-28 |
 | Strokes run smoothly into each other, with no bump, notch or kink, also when a letter is as large as a logo. A bowl is a whole ring behind its stem, and an end that lies inside another stroke never pokes out | 💡 Claude, 2026-12-28 (Roger said yes to smoothing the bumps) |
 | Strokes stay even, without strong thick and thin contrast | 💡 Claude |
 | Overseas scripts look as dark as the English beside them: pale scripts get thicker strokes, and crowded characters thinner ones. Measured by `tools/qa_weight.py`, where 1.00 is English and 0.87 to 1.30 is even | ✅ Roger, 2026-12-27; 💡 Claude chose the limits |
