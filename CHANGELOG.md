@@ -7,6 +7,7 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **Underlines and strike-through lines sit clear of the letters.** They used to be drawn on the baseline, touching the letters. They are now as thick as the letters' own stroke, in every weight.
 - **The text cursor leans with italic text.**
 - **The fonts name their maker,** and tell apps what kind of font they are, so that a stand-in font is a better match.
+- **Arbux Joined has thin joins that look written by hand.** They ease out of each letter and press into the next, so it is easier to see what is letter and what is join.
 - **Look-alike letters now block a change on GitHub** instead of only warning.
 - **Kerning for Greek, Cyrillic, curly quotes, hyphens and dashes.** Pairs such as ГА, Тд, Γα, “A and T-shirt had gaps; they now close up the way LA, To and "A do. Latin pairs are unchanged.
 - **Letters that looked alike are further apart:** the bar | is taller than l, the bold 0 of Arbux Mono is narrower than O, its bold 5 differs more from S, and the capital I of Arbux Micro no longer reads as J.

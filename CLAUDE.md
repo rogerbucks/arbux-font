@@ -4,6 +4,8 @@ Original open font family: Arbux Sans, Mono, Easy Read, Joined and Micro. Main t
 ## Where decisions live
 - Design: `docs/design-spec.md`. Only Roger changes rows marked Roger. Update it in the same pull request as any font change.
 - File size and speed: `docs/optimisation-standard.md`
+- Outstanding work: GitHub issues, in the milestones Next version, 1.0 and Later. Open one, with a "Done when" line, for anything found and not fixed. Put `Fixes #<number>` in the pull request that finishes it.
+- Wiki: edit `wiki/`, never the wiki on GitHub. A merge to `main` publishes it.
 
 ## Commands
 - Install if missing: `uv pip install --system --break-system-packages -r requirements.txt`. skia also needs the system package `libegl1`.

@@ -1,4 +1,4 @@
-# Arbux Sans and Arbux Mono
+# Arbux
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.svg">
@@ -6,6 +6,9 @@
 </picture>
 
 An original, open font family built to be easy to read: on screens, in long text and at any zoom level.
+It is for general readers, dyslexic readers, low-vision readers and children.
+
+**[Download](https://github.com/rogerbucks/arbux-font/releases/latest)** · **[Which font do I need?](#which-font-do-i-need)** · **[Wiki](https://github.com/rogerbucks/arbux-font/wiki)** · **[Outstanding work](https://github.com/rogerbucks/arbux-font/issues)** · **[What changed](CHANGELOG.md)**
 
 <!-- facts:start (written by tools/make_readme.py) -->
 | Version | Characters | Weights | Web font sizes |
@@ -59,45 +62,93 @@ Arbux Colour is a separate font, so nothing changes unless you ask for it: `font
 
 *These pictures are drawn from the fonts themselves and redrawn with every build.*
 
-## Details
+## Which font do I need?
 
-**Design spec:** [docs/design-spec.md](docs/design-spec.md) holds the design decisions, spacing rules and release checks.
-
-**Test page:** `specimens/test.html`, with every character and a size and weight slider.
-
-| Family | What it is |
+| Font | Pick it for |
 |---|---|
-| Arbux Sans, Arbux Sans Italic | Variable fonts, weight 200–800 and optical size 5–72 |
-| Arbux Mono, Arbux Mono Italic | Same design in one fixed width for code |
-| Arbux Easy Read, Arbux Easy Read Italic | For dyslexic readers, children and schools: Arbux Sans with b d p q that are not mirror images, a simple a with a small tail that keeps it apart from o, and more room between letters and words. Pick it by name, no settings needed |
-| Arbux Joined | Flowing, joined-up school handwriting for about 16px and up, with a slight slant and roomy spacing. Weight 200–800, Latin letters |
-| Arbux Micro | Pixel font for crisp 8px text |
-| Arbux Colour | All 3,963 emoji of Unicode 18, skin tones and flags included, and mahjong tiles, dominoes, playing cards and Chinese chess pieces, in flat colours (COLR version 0) |
+| **Arbux Sans**, with italics | Almost everything. Weight 200 to 800, and letters that adapt from 5 to 72px |
+| **Arbux Mono**, with italics | Code and columns: the same design in one fixed width |
+| **Arbux Easy Read**, with italics | Dyslexic readers, children and small print: b d p q are not mirror images, a simple a, and more room between letters and words. No settings needed |
+| **Arbux Joined** | Joined-up school handwriting, from about 16px up. Latin letters only |
+| **Arbux Micro** | Crisp pixel text at 8px |
+| **Arbux Colour** | All 3,963 emoji of Unicode 18, plus mahjong tiles, dominoes, playing cards and Chinese chess |
+| **Previews** | 195 fonts for other writing systems, from Arabic and Hindi to Chinese and hieroglyphs |
 
-**Coverage:** the Latin, Greek and Cyrillic letters of Unicode, modern, historic and phonetic, with combining accents that
-sit on any letter; punctuation and currency; maths, with its script, black-letter and double-struck alphabets; arrows,
-shapes, box drawing, braille, technical signs and one-colour pictographs; music, mahjong tiles, dominoes and playing cards, chess, alchemy
-signs, counting rods and old numbers, the block pictures of old computers, and full-width letters.
+## Is it ready?
 
-**Web fonts** are easy to add: copy one folder and link one stylesheet, `arbux.css`. Each font is stored in groups (everyday Latin
-characters, symbols, Greek, Cyrillic, music, tiles and so on), and a browser downloads only the groups a page uses.
+| Part | State |
+|---|---|
+| Sans, Mono, Easy Read, Joined, Micro, Colour | 🟢 Released and usable. They pass the automatic checks, apart from known problems that are listed openly |
+| Previews of other writing systems | 🟡 Drawn, but not yet checked by people who read them. Each download lists its known weak spots |
+| Proof from people | 🔴 No dyslexic reader, child, native reader or type designer has tested Arbux yet |
+| Microsoft Word, Safari and iPhone | 🔴 Not tried yet |
 
-**Features:** `ss01` dyslexia-friendly b d p q (not mirror images), `ss02` single-storey a, `ss03` shows hidden
-characters (invisible spaces, direction marks, tags), `dlig` fi fl (opt-in, so the i keeps its dot),
-`tnum`/`pnum` figures, `frac`, `sups`, `subs`/`sinf`, `numr`/`dnom`, `case` punctuation, kerning.
-
-## How it is made
-
-Every glyph is drawn as centre-line strokes in `tools/glyphs.py`. `tools/skeleton.py` expands the strokes with
-round caps and joins. One skeleton gives every weight and style, and the design is original from the first line.
+**Can you help?** Native readers, dyslexic readers and type designers are what Arbux needs most:
+see [work that is waiting for people](https://github.com/rogerbucks/arbux-font/issues?q=is%3Aissue+is%3Aopen+label%3A%22needs+people%22).
 
 ## Install
 
-Download the TTF zip from [Releases](https://github.com/rogerbucks/arbux-font/releases). Releases also carry OTF, web
-fonts and editable UFO sources: see `docs/releases.md`. The web fonts are in `fonts/` too.
+**On a computer:** download the TTF zip from [Releases](https://github.com/rogerbucks/arbux-font/releases/latest) and follow the steps inside.
+OTF, web fonts and editable sources are there too: [docs/releases.md](docs/releases.md) says which is which.
 
-**Other writing systems** (Arabic, Hindi, Thai, Korean, Chinese, Japanese, hieroglyphs and many more) come as separate downloads marked
-*Preview*: they are drawn, but people who read them have not checked them yet. Each download lists the known weak spots.
+**On a website:** copy the `fonts` and `web` folders side by side and link one stylesheet. A browser downloads only the groups of characters a page uses.
+
+```html
+<link rel="stylesheet" href="web/arbux.css">
+<style>body { font-family: "Arbux Sans", sans-serif; }</style>
+```
+
+**In an app that zooms:** set the optical size from *text size × zoom*. `web/arbux-zoom.js` does it.
+
+**In Obsidian:** see [obsidian/README.md](obsidian/README.md).
+
+**In Word:** for Arbux Joined, tick *Use Contextual Alternates* under Font, Advanced, or the letters stay apart.
+
+<details>
+<summary><b>Optional letter shapes and number styles</b></summary>
+
+| Switch | What it does |
+|---|---|
+| `ss01` | Dyslexia-friendly b d p q, not mirror images |
+| `ss02` | Single-storey a |
+| `ss03` | Shows hidden characters: invisible spaces, direction marks, tags |
+| `dlig` | Joins fi and fl. Off by default, so the i keeps its dot |
+| `tnum` / `pnum` | Numbers that line up in columns, or numbers with natural widths |
+| `frac`, `sups`, `subs` / `sinf`, `numr` / `dnom`, `case` | Fractions, raised and lowered figures, punctuation for capitals |
+
+</details>
+
+<details>
+<summary><b>Which characters are in Sans and Mono</b></summary>
+
+The Latin, Greek and Cyrillic letters of Unicode, modern, historic and phonetic, with combining accents that sit on any letter; punctuation and
+currency; maths, with its script, black-letter and double-struck alphabets; arrows, shapes, box drawing, braille, technical signs and one-colour
+pictographs; music, mahjong tiles, dominoes and playing cards, chess, alchemy signs, counting rods and old numbers, the block pictures of old
+computers, and full-width letters.
+
+</details>
+
+## How it is made
+
+| ✏️ Draw | ➜ | 🔧 Build | ➜ | 🤖 Check | ➜ | 👀 Review | ➜ | 📦 Release |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Strokes, in code | | Every weight and size | | By computer, on every change | | By eye, then by readers | | For everyone |
+
+Every glyph is drawn as centre-line strokes in `tools/`, and the build gives those strokes their thickness. One drawing gives every weight.
+The design is original from the first line: other fonts are measured for comparison, never copied.
+
+## Where to find things
+
+| Question | Place |
+|---|---|
+| What is still to do? | [Issues](https://github.com/rogerbucks/arbux-font/issues), sorted into [milestones](https://github.com/rogerbucks/arbux-font/milestones) |
+| How does the project work? | [Wiki](https://github.com/rogerbucks/arbux-font/wiki) |
+| Why does it look like this, and who decided? | [Design spec](docs/design-spec.md) |
+| What does the reading research say? | [docs/research.md](docs/research.md) |
+| What is checked, and what blocks a change? | [docs/checks.md](docs/checks.md) |
+| How are the other writing systems doing? | [docs/overseas-scripts.md](docs/overseas-scripts.md) |
+| How small must the files be? | [docs/optimisation-standard.md](docs/optimisation-standard.md) |
+| How is a release made? | [docs/releases.md](docs/releases.md) |
 
 ## Build
 

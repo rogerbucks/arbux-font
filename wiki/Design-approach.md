@@ -1,0 +1,36 @@
+The [design spec](https://github.com/rogerbucks/arbux-font/blob/main/docs/design-spec.md) holds every rule, and says who decided it. This page is the short version.
+
+## Priorities, in order
+
+When two rules clash, the higher one wins.
+
+| | Priority | In practice |
+|---|---|---|
+| 1 | 👁️ Clear letters | Each letter can be identified on its own |
+| 2 | 🔍 Readable at every size | Shapes and spacing adapt smoothly from tiny to large |
+| 3 | ↔️ Even spacing | Gaps look equal to the eye, not just to a ruler |
+| 4 | 🙂 Warm look | Rounded and friendly |
+| 5 | 📦 Small files | Smaller only if nothing visible changes |
+
+*Example:* joining f and i looks tidy but hides the dot on the i. Clear letters win, so the join is off by default.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rogerbucks/arbux-font/main/docs/readme/clear-dark.svg">
+  <img src="https://raw.githubusercontent.com/rogerbucks/arbux-font/main/docs/readme/clear-light.svg" width="880" alt="Capital I, small l and 1 side by side, then O and 0, B, 8 and ß, and r n next to m. Below, the letters b d p q in the standard shapes and in the dyslexia-friendly shapes.">
+</picture>
+
+## What makes it work
+
+- **One drawing, every weight.** Letters are strokes, and the build sets their thickness. A change reaches all weights at once.
+- **Letters that change with size.** Tiny text gets taller, wider-spaced letters. Large text gets tighter spacing.
+- **All original.** Published fonts are measured for comparison, never copied.
+- **Modest claims.** Research gives some support to wider spacing for dyslexic readers, and little to special letter shapes. Readers will decide: [[Reader tests]].
+
+## Who decides what
+
+| Label in the spec | Meaning |
+|---|---|
+| ✅ Roger | Decided by Roger, and only Roger changes it |
+| 💡 Claude | Claude's choice or advice, not confirmed yet |
+
+The reading research behind the rules: [docs/research.md](https://github.com/rogerbucks/arbux-font/blob/main/docs/research.md).
