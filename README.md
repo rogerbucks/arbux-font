@@ -89,7 +89,11 @@ Arbux Colour is a separate font, so nothing changes unless you ask for it: `font
 **You can use every font now, previews included.** They are free to download and use. "Preview" means that people have not finished checking a font, so its
 shapes and spacing may still change. Each font reaches 1.0 on its own, Sans and Mono first: [what 1.0 needs](docs/releases.md#what-10-means).
 
-**Can you help?** Native readers, dyslexic readers and type designers are what Arbux needs most:
+**Can you help?** Most of all if reading is hard work for you, please [take the reading test](https://claude.ai/artifact/2Rttqj9xLY6ZkMZ47Ly5bz): move two sliders until the letters feel right, then compare a few words. There is no
+clock and no score, and children can do it with an adult. It sends nothing by itself. At the end you copy your answers and, if you want to, post them on
+[issue 149](https://github.com/rogerbucks/arbux-font/issues/149). **That page is public and shows your GitHub name**, so leave out anything private.
+
+Native readers and type designers are needed too:
 see [work that is waiting for people](https://github.com/rogerbucks/arbux-font/issues?q=is%3Aissue+is%3Aopen+label%3A%22needs+people%22).
 
 ## Install

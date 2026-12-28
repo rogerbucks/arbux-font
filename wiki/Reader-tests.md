@@ -2,22 +2,32 @@
 
 | Who is needed | What they would do | Issue |
 |---|---|---|
-| Dyslexic readers and children | Read three short stories in three unnamed fonts, hunt for letters, and pick the easiest | [149](https://github.com/rogerbucks/arbux-font/issues/149) |
+| Everyone, and dyslexic readers and children most of all | **[Take the reading test](https://claude.ai/artifact/2Rttqj9xLY6ZkMZ47Ly5bz)**: set the letters your way, then compare a few words | [149](https://github.com/rogerbucks/arbux-font/issues/149) |
 | Native readers of each living script | Look at a one-page test and tap what looks wrong. Odia is needed most | [151](https://github.com/rogerbucks/arbux-font/issues/151) |
 | A type designer | Spend a day or two reviewing Arbux Sans | [148](https://github.com/rogerbucks/arbux-font/issues/148) |
 | Scholars of ancient scripts | Check signs against their sources. No test page yet | [154](https://github.com/rogerbucks/arbux-font/issues/154) |
 
 ## How the reading test works
 
-- The page doesn't name the fonts, and their order is random.
-- There is no clock and no score, and it doesn't ask for a name.
-- Answers are sent only when the reader copies and shares them.
+1. Move two sliders, for how thick the letters are and how far apart, until reading feels easy. You do it for ordinary and for small text.
+2. Compare your setting with ours, without being told which is which.
+3. Find some words, and compare two shapes of the letter a and a few pairs of words.
+4. Copy your answers and paste them as a comment on [issue 149](https://github.com/rogerbucks/arbux-font/issues/149).
+
+There is no clock and no score. You can skip any part.
+
+**Before you post**
+
+- Issue 149 is public. Anyone can read your comment, and it shows your GitHub name.
+- The page asks for an age group and whether reading is hard work. Both can be skipped, and they stay out of your answers unless you add them. Leave them out in public.
+- For a child, an adult should post. Don't write the child's name.
+- Nothing is sent by itself. If you don't post your answers, nobody sees them.
 
 ## What the answers will decide
 
-- How roomy Arbux Easy Read should be.
-- Whether Arbux Joined helps.
-- Whether Sans should be tighter, and Regular darker: [issue 150](https://github.com/rogerbucks/arbux-font/issues/150).
+- Whether Sans should be tighter or roomier, and Regular lighter or darker: [issue 150](https://github.com/rogerbucks/arbux-font/issues/150).
+- Whether the a of Arbux Easy Read keeps its small tail.
+- How roomy Arbux Easy Read should be, and whether Arbux Joined helps. A second test, with short stories, covers these. It is not public yet.
 - Which scripts leave preview.
 
-**Want to help?** Comment on the issue in the table. Please don't post private details there, because issues are public.
+**Want to help in another way?** Comment on the issue in the table. Please don't post private details there, because issues are public.
