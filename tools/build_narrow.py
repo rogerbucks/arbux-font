@@ -1,7 +1,7 @@
 """Build Arbux Narrow: Arbux Sans with narrower letters and closer spacing, for labels, tables and buttons where room is short.
 
 It is drawn from the same skeletons as Arbux Sans, so the stroke stays as thick as it is there (a little less in the boldest weights); squeezing a finished font would thin the
-uprights. It is spaced and kerned from scratch. Text takes about three quarters of the room. It has the first character set of webfonts.py:
+uprights. It is spaced and kerned from scratch. Text takes about four fifths of the room. It has the first character set of webfonts.py:
 Latin, modern Greek and Cyrillic, and common symbols.
 
     python3 tools/build_narrow.py             # upright and italic, each in a process of its own
@@ -15,12 +15,12 @@ import more_marks as mm
 
 LETTERS = 0.80       # width of the letters, as a share of Arbux Sans
 SIDES = 0.80         # room between them, the same way
-HEAVIEST = 112       # stroke of ExtraBold (128 in Sans): there is less room for it inside narrow letters
-SMALL_PARTS = {"percent", "perthousand", "at", "copyright", "registered", "trademark", "ordfeminine", "ordmasculine", "onequarter", "onehalf", "threequarters", "cedilla", "breve", "dieresis", "ogonek", "ring",
+HEAVIEST = 104       # stroke of ExtraBold (128 in Sans): the same share of the letter's width as there, so bold looks as bold
+SMALL_PARTS = {"percent", "perthousand", "at", "copyright", "registered", "trademark", "ordfeminine", "ordmasculine", "onequarter", "onehalf", "threequarters", "uni044B", "uni0432.bg", "cedilla", "breve", "dieresis", "ogonek", "ring",
                *extras.SUP_NAMES, *extras.SUB_NAMES, *extras.DNOM_NAMES}
 
 
-ROOMIER = {"uni042B", "uni044B", "uni042E", "uni0432.bg", "uni044E.bg", "uni04B9", "numbersign", "Theta"}      # crowded: halfway between the two widths
+ROOMIER = {"AE", "uni042B", "uni042E", "uni0402", "uni0452", "uni045B", "yen", "uni044E.bg", "uni04B9", "uni0180", "numbersign", "Theta", "guillemotleft", "guillemotright"}      # crowded: halfway between the two widths
 
 
 def keep_width(full):
@@ -40,6 +40,8 @@ def keep_width(full):
             G[n] = (u, wide(fn, 0.5))
     for table in (accents.ABOVE, accents.BELOW):
         table.update({u: wide(fn) for u, fn in table.items() if fn})
+    gap = accents._gap; accents._gap = lambda P: gap(P) + 8 * P.bold             # accents a little higher in bold: the letters under them grow less than in Sans
+    accents.mk_cedilla, accents.mk_ogonek = wide(accents.mk_cedilla), wide(accents.mk_ogonek)
 
 
 class _Every:
