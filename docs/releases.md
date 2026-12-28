@@ -60,6 +60,15 @@ A page to find a letter, choose its weight, and copy or download it as an SVG. `
 `build/picker/` from the fonts in `fonts/variable/`, in about a minute. Run it again after a merge that changes those fonts, then publish the whole
 folder. A new family joins the page by itself. The run stops if a letter's merged outline differs from the font.
 
+## The review page
+
+✅ Roger, 2026-12-28: a full list of every character, to give feedback on before a release. `python3 tools/previews.py get`, then `python3 tools/make_review_page.py`
+makes it in `build/review/` in about 5 minutes: every character of every main font, the other shapes behind font features, all emoji and all overseas scripts. After a
+change to the main fonts alone, add `--main` (seconds) and publish only `index.html`, `fonts.css`, `list.json` and `fonts/`. `--label "0.600 draft"` sets the version shown. The run stops if a character is left out.
+
+The page needs the `db` capability, with the collections `marks` (what Roger flagged: character, font, weight, reasons, note) and `done` (groups looked through), both written by the owner only.
+A flag is stored by font and character code, so flags survive a new version of the page. Keep it private.
+
 ## The previews
 
 ✅ Roger, 2026-12-27: overseas previews go into the release as three separate downloads, clearly marked, and the main fonts stay as they are.
