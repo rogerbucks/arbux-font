@@ -15,7 +15,7 @@ GPOS, GSUB, cmap and advances come from the normal build unchanged; HVAR gets an
 Inputs: the variable TTF from build_var / build_mono, the RAW master coordinates those builds keep
 (build_var.RAW / build_mono.RAW, unrounded), and the master TTFs (advances per master).
 """
-import array, collections, glob, io, os
+import array, collections, io, os
 import numpy as np
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphComponent, GlyphCoordinates
@@ -24,6 +24,7 @@ from fontTools.ttLib.tables import ttProgram, otTables as ot
 from fontTools.varLib.models import VariationModel, normalizeLocation
 from fontTools.varLib.iup import iup_delta_optimize
 from fontTools.misc.roundTools import otRound
+from build_var import place
 
 TOL = 0.15      # IUP tolerance, units
 IMP = 0.25      # implied on-curve tolerance, units
@@ -134,16 +135,16 @@ def _decompose(C, order_all, helpers):
     return simple, comp, H
 
 
-def slim(vf_path, raw, master_glob, out_woff2, out_ttf=None, tol=TOL, imp=IMP, helpers=HELPERS):
+def slim(vf_path, raw, master, out_woff2, out_ttf=None, tol=TOL, imp=IMP, helpers=HELPERS):
     """Write a slimmed WOFF2 (post format 3, no glyph names) of vf_path, and optionally a slimmed desktop TTF
     that keeps its glyph names. Returns the WOFF2 size in bytes and a summary."""
     f = TTFont(vf_path)
     locs = list(raw)
     axes = {a.axisTag: (a.minValue, a.defaultValue, a.maxValue) for a in f["fvar"].axes}
     tags = [a.axisTag for a in f["fvar"].axes]
-    model = VariationModel([normalizeLocation(dict(wght=w, opsz=o), axes) for w, o in locs], tags)
+    model = VariationModel([normalizeLocation(dict(zip(("wght", "opsz", "GRAD"), l)), axes) for l in locs], tags)
     nm = len(locs)
-    masters = [TTFont(glob.glob(master_glob % l)[0]) for l in locs]
+    masters = [TTFont(master % place(l)) for l in locs]
     adv = {n: [m["hmtx"][n][0] for m in masters] for n in f.getGlyphOrder()}
     C = _contours(raw, locs)
     C = {n: [_implied(c, imp) for c in cs] for n, cs in C.items()}

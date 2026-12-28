@@ -42,6 +42,20 @@
   font-display: swap;
 }
 @font-face {
+  font-family: 'Arbux Narrow';
+  src: url('../fonts/variable/ArbuxNarrow[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Arbux Narrow';
+  src: url('../fonts/variable/ArbuxNarrow-Italic[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
   font-family: 'Arbux Joined';
   src: url('../fonts/variable/ArbuxJoined[wght].woff2') format('woff2-variations');
   font-weight: 200 800;
@@ -53,9 +67,347 @@
   src: url('../fonts/static/ArbuxMicro-Regular.woff2') format('woff2');
   font-display: swap;
 }
+@font-face {
+  font-family: 'Arbux Math';
+  src: url('../fonts/static/ArbuxMath-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+/* Equations (MathML) need a font that knows how to stack and stretch them. Words and labels stay in the page's own font. */
+math {
+  font-family: 'Arbux Math', math;
+}
+/* Stand-ins: a font that the device already has, scaled to the room that Arbux takes, so that the page doesn't jump when Arbux arrives.
+     font-family: 'Arbux Sans', 'Arbux Sans Stand-in', sans-serif;
+   Sizes measured with tools/fit_standin.js. Where a device has both fonts, the later face wins: Roboto is for Android, Arial for the rest. */
+@font-face {
+  font-family: 'Arbux Sans Stand-in';
+  src: local('Roboto'), local('Roboto-Regular');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 119.2%;
+  ascent-override: 79.7%;
+  descent-override: 21.0%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Sans Stand-in';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 118.7%;
+  ascent-override: 80.0%;
+  descent-override: 21.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Sans Stand-in';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 124.6%;
+  ascent-override: 76.2%;
+  descent-override: 20.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Sans Stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 116.5%;
+  ascent-override: 81.5%;
+  descent-override: 21.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Sans Stand-in';
+  src: local('Roboto Italic'), local('Roboto-Italic');
+  font-weight: 200 500;
+  font-style: italic;
+  size-adjust: 122.7%;
+  ascent-override: 77.4%;
+  descent-override: 20.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Sans Stand-in';
+  src: local('Arial Italic'), local('Arial-ItalicMT'), local('Liberation Sans Italic');
+  font-weight: 200 500;
+  font-style: italic;
+  size-adjust: 118.6%;
+  ascent-override: 80.1%;
+  descent-override: 21.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Sans Stand-in';
+  src: local('Roboto Bold Italic'), local('Roboto-BoldItalic');
+  font-weight: 600 800;
+  font-style: italic;
+  size-adjust: 127.9%;
+  ascent-override: 74.3%;
+  descent-override: 19.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Sans Stand-in';
+  src: local('Arial Bold Italic'), local('Arial-BoldItalicMT'), local('Liberation Sans Bold Italic');
+  font-weight: 600 800;
+  font-style: italic;
+  size-adjust: 116.5%;
+  ascent-override: 81.5%;
+  descent-override: 21.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Easy Read Stand-in';
+  src: local('Roboto'), local('Roboto-Regular');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 132.6%;
+  ascent-override: 71.6%;
+  descent-override: 18.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Easy Read Stand-in';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 132.4%;
+  ascent-override: 71.8%;
+  descent-override: 18.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Easy Read Stand-in';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 138.2%;
+  ascent-override: 68.7%;
+  descent-override: 18.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Easy Read Stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 129.2%;
+  ascent-override: 73.5%;
+  descent-override: 19.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Easy Read Stand-in';
+  src: local('Roboto Italic'), local('Roboto-Italic');
+  font-weight: 200 500;
+  font-style: italic;
+  size-adjust: 136.4%;
+  ascent-override: 69.6%;
+  descent-override: 18.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Easy Read Stand-in';
+  src: local('Arial Italic'), local('Arial-ItalicMT'), local('Liberation Sans Italic');
+  font-weight: 200 500;
+  font-style: italic;
+  size-adjust: 132.6%;
+  ascent-override: 71.6%;
+  descent-override: 18.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Easy Read Stand-in';
+  src: local('Roboto Bold Italic'), local('Roboto-BoldItalic');
+  font-weight: 600 800;
+  font-style: italic;
+  size-adjust: 142.2%;
+  ascent-override: 66.8%;
+  descent-override: 17.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Easy Read Stand-in';
+  src: local('Arial Bold Italic'), local('Arial-BoldItalicMT'), local('Liberation Sans Bold Italic');
+  font-weight: 600 800;
+  font-style: italic;
+  size-adjust: 129.2%;
+  ascent-override: 73.5%;
+  descent-override: 19.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Narrow Stand-in';
+  src: local('Roboto'), local('Roboto-Regular');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 96.0%;
+  ascent-override: 99.0%;
+  descent-override: 26.0%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Narrow Stand-in';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 95.1%;
+  ascent-override: 99.9%;
+  descent-override: 26.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Narrow Stand-in';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 98.6%;
+  ascent-override: 96.3%;
+  descent-override: 25.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Narrow Stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 92.2%;
+  ascent-override: 103.0%;
+  descent-override: 27.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Narrow Stand-in';
+  src: local('Roboto Italic'), local('Roboto-Italic');
+  font-weight: 200 500;
+  font-style: italic;
+  size-adjust: 98.7%;
+  ascent-override: 96.3%;
+  descent-override: 25.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Narrow Stand-in';
+  src: local('Arial Italic'), local('Arial-ItalicMT'), local('Liberation Sans Italic');
+  font-weight: 200 500;
+  font-style: italic;
+  size-adjust: 95.1%;
+  ascent-override: 99.9%;
+  descent-override: 26.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Narrow Stand-in';
+  src: local('Roboto Bold Italic'), local('Roboto-BoldItalic');
+  font-weight: 600 800;
+  font-style: italic;
+  size-adjust: 101.4%;
+  ascent-override: 93.7%;
+  descent-override: 24.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Narrow Stand-in';
+  src: local('Arial Bold Italic'), local('Arial-BoldItalicMT'), local('Liberation Sans Bold Italic');
+  font-weight: 600 800;
+  font-style: italic;
+  size-adjust: 92.2%;
+  ascent-override: 103.0%;
+  descent-override: 27.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Joined Stand-in';
+  src: local('Roboto'), local('Roboto-Regular');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 107.2%;
+  ascent-override: 88.6%;
+  descent-override: 23.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Joined Stand-in';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 106.7%;
+  ascent-override: 89.0%;
+  descent-override: 23.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Joined Stand-in';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 113.7%;
+  ascent-override: 83.6%;
+  descent-override: 22.0%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Joined Stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 106.4%;
+  ascent-override: 89.3%;
+  descent-override: 23.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Mono Stand-in';
+  src: local('Menlo Regular'), local('Menlo-Regular'), local('DejaVu Sans Mono'), local('Liberation Mono'), local('Courier New');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 103.2%;
+  ascent-override: 92.1%;
+  descent-override: 24.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Mono Stand-in';
+  src: local('Consolas');
+  font-weight: 200 500;
+  font-style: normal;
+  size-adjust: 112.8%;
+  ascent-override: 84.2%;
+  descent-override: 22.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Mono Stand-in';
+  src: local('Menlo Bold'), local('Menlo-Bold'), local('DejaVu Sans Mono Bold'), local('Liberation Mono Bold'), local('Courier New Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 103.2%;
+  ascent-override: 92.1%;
+  descent-override: 24.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Arbux Mono Stand-in';
+  src: local('Consolas Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 112.8%;
+  ascent-override: 84.2%;
+  descent-override: 22.2%;
+  line-gap-override: 0%;
+}
 /* Plain pages: the browser sets opsz from font-size. Zooming views use arbux-zoom.js instead. */
 :root {
   font-optical-sizing: auto;
+}
+/* Light text on a dark background looks bolder than it is. This takes a little off the strokes and moves nothing, because letter widths stay
+   the same. Put it on whatever turns dark: <body class="arbux-dark">. --arbux-grade goes from 0 (full stroke) to -100 (thinnest). */
+.arbux-dark {
+  --arbux-grade: -50;
+  font-variation-settings: "GRAD" var(--arbux-grade);
 }
 /* Tiny text: bolder node frames help the eye find the label (set by applyArbuxZoom). */
 [data-arbux-tiny] .node > :is(rect, path, polygon, ellipse) {
@@ -492,6 +844,54 @@
 @font-face {
   font-family: 'Arbux Easy Read';
   src: url('../fonts/variable/ArbuxEasyRead-Italic-Cyrillic[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+300-315, U+318-320, U+323-32A, U+32C-331, U+334-335, U+338-33D, U+342, U+345, U+35C, U+361, U+400-45F, U+490-493, U+496-49D, U+4A0-4A3, U+4AA-4AB, U+4AE-4B3, U+4B6-4BB, U+4C0-4C2, U+4CF-4D3, U+4D6-4DF, U+4E2-4F5, U+4F8-4F9, U+500-501, U+51A-51D;
+}
+@font-face {
+  font-family: 'Arbux Narrow';
+  src: url('../fonts/variable/ArbuxNarrow-Symbols[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2116, U+2126, U+2139, U+2150-215E, U+2189, U+2194-2199, U+21C4-21C5, U+21D0, U+21D2, U+21E2, U+2202, U+2206, U+220F, U+2211, U+221A, U+221E, U+2227-2228, U+222B, U+2302, U+2328, U+23F0-23F1, U+23F3, U+2460-2473, U+2500-2501, U+25A0-25A1, U+25B2-25B4, U+25B6, U+25BC-25BE, U+25C0, U+25C6-25C7, U+25CA-25CC, U+25CF-25D0, U+2600-2601, U+2605-2606, U+2610-2612, U+263C, U+2665, U+266A, U+2691, U+26A0-26A1, U+26F6, U+2709, U+270E, U+2715-2717, U+2726, U+275A, U+2764, U+27A1, U+27E6-27E7, U+27F6, U+2921-2922, U+29C9;
+}
+@font-face {
+  font-family: 'Arbux Narrow';
+  src: url('../fonts/variable/ArbuxNarrow-Greek[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+300-315, U+318-320, U+323-32A, U+32C-331, U+334-335, U+338-33D, U+342, U+345, U+35C, U+361, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE;
+}
+@font-face {
+  font-family: 'Arbux Narrow';
+  src: url('../fonts/variable/ArbuxNarrow-Cyrillic[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+300-315, U+318-320, U+323-32A, U+32C-331, U+334-335, U+338-33D, U+342, U+345, U+35C, U+361, U+400-45F, U+490-493, U+496-49D, U+4A0-4A3, U+4AA-4AB, U+4AE-4B3, U+4B6-4BB, U+4C0-4C2, U+4CF-4D3, U+4D6-4DF, U+4E2-4F5, U+4F8-4F9, U+500-501, U+51A-51D;
+}
+@font-face {
+  font-family: 'Arbux Narrow';
+  src: url('../fonts/variable/ArbuxNarrow-Italic-Symbols[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+2116, U+2126, U+2139, U+2150-215E, U+2189, U+2194-2199, U+21C4-21C5, U+21D0, U+21D2, U+21E2, U+2202, U+2206, U+220F, U+2211, U+221A, U+221E, U+2227-2228, U+222B, U+2302, U+2328, U+23F0-23F1, U+23F3, U+2460-2473, U+2500-2501, U+25A0-25A1, U+25B2-25B4, U+25B6, U+25BC-25BE, U+25C0, U+25C6-25C7, U+25CA-25CC, U+25CF-25D0, U+2600-2601, U+2605-2606, U+2610-2612, U+263C, U+2665, U+266A, U+2691, U+26A0-26A1, U+26F6, U+2709, U+270E, U+2715-2717, U+2726, U+275A, U+2764, U+27A1, U+27E6-27E7, U+27F6, U+2921-2922, U+29C9;
+}
+@font-face {
+  font-family: 'Arbux Narrow';
+  src: url('../fonts/variable/ArbuxNarrow-Italic-Greek[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+300-315, U+318-320, U+323-32A, U+32C-331, U+334-335, U+338-33D, U+342, U+345, U+35C, U+361, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE;
+}
+@font-face {
+  font-family: 'Arbux Narrow';
+  src: url('../fonts/variable/ArbuxNarrow-Italic-Cyrillic[opsz,wght].woff2') format('woff2-variations');
   font-weight: 200 800;
   font-style: italic;
   font-display: swap;

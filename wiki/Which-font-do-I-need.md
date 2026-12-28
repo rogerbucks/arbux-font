@@ -3,6 +3,8 @@
 | 📖 | Text, or an app | **Arbux Sans** |
 | 💻 | Code or columns | **Arbux Mono** |
 | 🧒 | Something for dyslexic readers or children | **Arbux Easy Read** |
+| ↔️ | Labels, tables or buttons where room is short, from 12px up | **Arbux Narrow** |
+| ➗ | Equations on a web page | **Arbux Math** |
 | ✍️ | School handwriting | **Arbux Joined** |
 | 🔬 | Tiny 8px labels | **Arbux Micro** |
 | 😀 | Emoji | **Arbux Colour** |

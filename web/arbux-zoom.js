@@ -25,10 +25,13 @@ export function arbuxOpsz(fontPx, scale = 1) {
   return Math.round(Math.min(OPSZ_MAX, Math.max(OPSZ_MIN, onScreen)) * 4) / 4; // quarter steps: smooth, few restyles
 }
 
-/** A font-variation-settings value, keeping any weight the element already asks for. */
-export function arbuxVariation(fontPx, scale = 1, wght) {
+/**
+ * A font-variation-settings value, keeping any weight the element already asks for.
+ * grade: 0 is the full stroke; about -50 suits light text on a dark background (see .arbux-dark in arbux.css).
+ */
+export function arbuxVariation(fontPx, scale = 1, wght, grade) {
   const opsz = `"opsz" ${arbuxOpsz(fontPx, scale)}`;
-  return wght ? `${opsz}, "wght" ${wght}` : opsz;
+  return opsz + (wght ? `, "wght" ${wght}` : '') + (grade ? `, "GRAD" ${grade}` : '');
 }
 
 /**
@@ -39,7 +42,7 @@ export function arbuxVariation(fontPx, scale = 1, wght) {
 export function applyArbuxZoom(el, fontPx, scale) {
   const opsz = arbuxOpsz(fontPx, scale);
   el.style.setProperty('font-optical-sizing', 'none');
-  el.style.setProperty('font-variation-settings', `"opsz" ${opsz}`);
+  el.style.setProperty('font-variation-settings', `"opsz" ${opsz}, "GRAD" var(--arbux-grade, 0)`); // keeps .arbux-dark working
   el.style.setProperty('--arbux-opsz', String(opsz));
   el.toggleAttribute('data-arbux-tiny', fontPx * scale < UNREADABLE_PX);
   return opsz;

@@ -17,10 +17,11 @@ from more_letters import NEW
 from skeleton import stroke_to_path
 import build_var as bv
 import features
+import local_forms
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 
 # The tiny pixel font keeps the first character set: the later, wider Unicode coverage is too detailed for 5 pixels
-G = {n: g for n, g in _glyphs.G.items() if n.split(".")[0] not in NEW and not n.endswith(".easy")}
+G = {n: g for n, g in _glyphs.G.items() if n.split(".")[0] not in NEW and not n.endswith((".easy", ".bg", ".acute")) and n not in local_forms.SANS_ONLY}
 GLYPH_ORDER = [n for n in _glyphs.GLYPH_ORDER if n in G or n not in _glyphs.G]
 
 PX = 125                 # font units per pixel (UPM 1000 = 8 px)
@@ -99,6 +100,7 @@ PIX = {
     "germandbls": (5, [".##.", "#..#", "#.#.", "#..#", "#..#", "#.#."]),
     "uni1E9E": (5, ["####", "#..#", "#.#.", "#..#", "#..#", "#.#."]),
     "D": (5, ["####.", "#...#", "#...#", "#...#", "#...#", "####."]),
+    "I": (5, ["###", ".#.", ".#.", ".#.", ".#.", "###"]),                    # both serifs: with the left ones only it read as J or ]
     "ae": (4, [".##.##.", "...#..#", ".######", "#..#...", ".##.###"]),
     "oslash": (4, [".####", "#..##", "#.#.#", "##..#", "####."]),
     "SF100000": (2, ["###"]),                                                  # ─ (too thin for the rasteriser)

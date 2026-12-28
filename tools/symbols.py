@@ -350,12 +350,12 @@ def g_braceright(P):
 
 @sym(0x7C, "S", "S")
 def g_bar(P):
-    return [S(0, P.cap * 1.02).L(0, P.desc * 0.55)]
+    return [S(0, P.cap * 1.10).L(0, P.desc * 0.95)]      # from above the tall letters to the foot of g: at 11px it was taken for l
 
 
 @sym(0xA6, "S", "S")
 def g_brokenbar(P):
-    return [S(0, P.cap * 1.02).L(0, P.cap * 0.52), S(0, P.cap * 0.30).L(0, P.desc * 0.55)]
+    return [S(0, P.cap * 1.10).L(0, P.cap * 0.52), S(0, P.cap * 0.26).L(0, P.desc * 0.95)]
 
 
 # ---------------------------------------------------------------- Latin-1 / general punctuation

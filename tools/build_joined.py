@@ -486,7 +486,7 @@ def main():
     for wg, sty in [(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")]:
         i = InstanceDescriptor(); i.familyName = FAMILY; i.location = {"Weight": wg}; i.styleName = sty; ds.addInstance(i)
     vf, _, _ = varLib.build(ds)
-    bv.add_stat(vf, False, sizes=False); bv.finalize(vf, FAMILY, "Regular")
+    bv.add_stat(vf, False); bv.finalize(vf, FAMILY, "Regular")
     vf["name"].removeUnusedNames(vf)
     out = f"{OUT}/ArbuxJoined[wght].ttf"
     vf.save(out)

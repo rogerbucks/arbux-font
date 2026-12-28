@@ -13,7 +13,7 @@ It is for general readers, dyslexic readers, low-vision readers and children.
 <!-- facts:start (written by tools/make_readme.py) -->
 | Version | Characters | Weights | Web font sizes |
 |---|---|---|---|
-| 0.500 | 9,954 | 200 to 800, plus italics | Sans 112 KB · Sans Italic 134 KB · Mono 149 KB · Mono Italic 181 KB |
+| 0.500 | 9,954 | 200 to 800, plus italics | Sans 122 KB · Sans Italic 148 KB · Mono 162 KB · Mono Italic 198 KB |
 <!-- facts:end -->
 
 ## Letters you can't mix up
@@ -69,6 +69,8 @@ Arbux Colour is a separate font, so nothing changes unless you ask for it: `font
 | **Arbux Sans**, with italics | Almost everything. Weight 200 to 800, and letters that adapt from 5 to 72px |
 | **Arbux Mono**, with italics | Code and columns: the same design in one fixed width |
 | **Arbux Easy Read**, with italics | Dyslexic readers, children and small print: b d p q are not mirror images, a simple a, and more room between letters and words. No settings needed |
+| **Arbux Narrow**, with italics | Labels, tables and buttons where room is short, from 12px up: about a fifth narrower, with the same stroke |
+| **Arbux Math** | Equations on web pages: brackets, roots and sums grow with what they hold. One weight |
 | **Arbux Joined** | Joined-up school handwriting, from about 16px up. Latin letters only |
 | **Arbux Micro** | Crisp pixel text at 8px |
 | **Arbux Colour** | All 3,963 emoji of Unicode 18, plus mahjong tiles, dominoes, playing cards and Chinese chess |
@@ -78,6 +80,7 @@ Arbux Colour is a separate font, so nothing changes unless you ask for it: `font
 
 | Part | State |
 |---|---|
+| Narrow, Math, and thinner strokes for dark backgrounds | 🟡 New since release 0.500, so not in a download yet. Math has been tried in Chrome only |
 | Sans, Mono, Easy Read, Joined, Micro, Colour | 🟢 Released and usable. They pass the automatic checks, apart from known problems that are listed openly |
 | Previews of other writing systems | 🟡 Drawn, but not yet checked by people who read them. Each download lists its known weak spots |
 | Proof from people | 🔴 No dyslexic reader, child, native reader or type designer has tested Arbux yet |
@@ -98,8 +101,11 @@ OTF, web fonts and editable sources are there too: [docs/releases.md](docs/relea
 
 ```html
 <link rel="stylesheet" href="web/arbux.css">
-<style>body { font-family: "Arbux Sans", sans-serif; }</style>
+<style>body { font-family: "Arbux Sans", "Arbux Sans Stand-in", sans-serif; }</style>
 ```
+
+The stand-in is a font the device already has, scaled to fit, so the page doesn't move when Arbux arrives. On a dark background, add
+`class="arbux-dark"`: the strokes get slightly thinner and nothing moves.
 
 **In an app that zooms:** set the optical size from *text size × zoom*. `web/arbux-zoom.js` does it.
 
@@ -116,8 +122,12 @@ OTF, web fonts and editable sources are there too: [docs/releases.md](docs/relea
 | `ss02` | Single-storey a |
 | `ss03` | Shows hidden characters: invisible spaces, direction marks, tags |
 | `dlig` | Joins fi and fl. Off by default, so the i keeps its dot |
-| `tnum` / `pnum` | Numbers that line up in columns, or numbers with natural widths |
+| `zero` | A slashed zero in Sans. Mono always has one |
+| `tnum` / `pnum` | Numbers that line up in columns, regular and bold alike, or numbers with natural widths |
 | `frac`, `sups`, `subs` / `sinf`, `numr` / `dnom`, `case` | Fractions, raised and lowered figures, punctuation for capitals |
+
+**By language:** Romanian, Catalan, Dutch, Turkish and Bulgarian text gets its own letter forms when the page or app says which language it is
+(`lang="ro"`). No Bulgarian reader has checked those shapes yet.
 
 </details>
 

@@ -563,7 +563,7 @@ def g_0(P):
         rx = fw(P) * 0.40
         return [ring(rx, k["cy"], rx, k["ry"], 2.35)], "R", "R"
     if P.zero == "slash":
-        rx = fw(P) * 0.42                  # option: Mono 0 narrower than O
+        rx = fw(P) * (0.42 - 0.06 * (0.0 if getattr(P, "part", False) else getattr(P, "bold", 0.0)))     # Mono 0 narrower than O, and more so in bold, where the slash fills in (O ≠ 0)
     out = [ring(rx, k["cy"], rx, k["ry"], P.n)]
     if P.zero == "dot":
         out.append(Dot(rx, k["cy"], k["w"] * 1.05))
@@ -611,8 +611,9 @@ def g_4(P):
 
 @glyph("five", 0x35)
 def g_5(P):
+    b = getattr(P, "bold", 0.0) if getattr(P, "mono_room", None) and not getattr(P, "part", False) else 0.0      # Mono bold: a shorter flag and an upright neck (5 ≠ S)
     k = cm(P); f = fw(P); cy = P.cap * 0.33; ry = cy - (k["B"] - P.ov); rx = f * 0.50
-    s = S(f * 0.90, k["C"]).L(f * 0.14, k["C"]).L(f * 0.08, P.cap * 0.58)
+    s = S(f * (0.90 - 0.12 * b), k["C"]).L(f * (0.14 - 0.04 * b), k["C"]).L(f * (0.08 + 0.02 * b), P.cap * 0.58)
     s.arc(f * 0.48, cy, rx, ry, 128, -150, P.n)
     return [s], "O", "R"
 

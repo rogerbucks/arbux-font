@@ -1,10 +1,13 @@
-"""Build the Arbux Sans variable font (wght + opsz) from the locked D design.
+"""Build the Arbux Sans variable font (wght, opsz, GRAD) from the locked D design.
 
 Axes
   wght 200-800, default 400. Roger's chosen stroke (W=66, shown as 'Light' in the demos) is the
        Regular (400) master, so apps get it without setting a weight. 200 -> W44, 800 -> W128 (see weight_params).
   opsz 5-72 (CSS px), default 16. Masters at 5 (Micro), 10 (Caption) and 16 (Text).
        Text (>= 16px) tightens spacing by TIGHTEN em; from 10px down it is C's airy spacing.
+
+  GRAD -100-0, default 0. Thinner strokes with the same widths and kerning, so text doesn't move: light text on a dark
+       background looks bolder than it is, and about -50 evens that out. One extra master, at Regular and the text size, serves every weight and size.
 
 Every glyph is drawn with tools/varstroke.py, so all masters are point-compatible.
 Overlaps are kept (OVERLAP_SIMPLE flag); the static fonts remove them.
@@ -30,6 +33,7 @@ import more_marks as mm
 from more_grid import FIXED, GRID, UPRIGHT
 from solid import Cut
 import features
+import local_forms
 from extras import WSCALE, wscale
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -57,7 +61,15 @@ LARGE_FROM = 24                      # px (18pt): spacing starts tightening abov
 LARGE_MID = (36, 0.6)                # px, share of the full amount reached there
 LARGE_FULL = 48                      # px (36pt): full amount from here up
 LARGE_KERN = {("a", "d"): -16, ("a", "q"): -14, ("a", "g"): -9, ("a", "o"): -7, ("a", "c"): -7, ("a", "e"): -7}
-FAMILY = "Arbux Sans"
+FAMILY = "Arbux Sans"                # build_narrow.py sets this and AIRYK to draw the narrower family
+AXES = [("wght", "Weight", 200, 400, 800), ("opsz", "Optical size", 5, 16, 72), ("GRAD", "Grade", -100, 0, 0)]
+THINNEST = -100                      # the grade of the extra master
+GRADE = 14                           # units of stroke taken off there (Regular's is 72)
+
+
+def place(at):
+    """File name part of a master: weight, size and, for the thinner one, its grade."""
+    return "wght%d-opsz%d" % at[:2] + (f"-grade{at[2]}" if len(at) > 2 else "")
 
 
 W_TEXT = 66
@@ -130,8 +142,9 @@ def missing_box(x0=50, y0=0, x1=450, y1=700, line=50):
     return pen.glyph()
 
 
-def master(wght, opsz, ref, kern_pairs, italic=False):
-    W = WGHT[wght] + WADD[opsz]
+def master(wght, opsz, ref, kern_pairs, italic=False, grade=0):
+    at = (wght, opsz, grade) if grade else (wght, opsz); thin = round(GRADE * grade / 100)
+    W = WGHT[wght] + WADD[opsz] + thin
     wp = weight_params(WGHT[wght])
     if "xh" in OPSZ[opsz]:
         wp["xh"] = OPSZ[opsz]["xh"] + (wp["xh"] - AIRYK["xh"])
@@ -149,12 +162,12 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
         still = name in ref["still"] or name in FIXED                           # a solid picture: one outline, one spacing in every master
         if not st:                                             # the blank braille cell
             glyphs[name] = TTGlyphPen(None).glyph(); metrics[name] = (ref["metrics"][name][0], 0); cmap[uni] = name
-            RAW.setdefault(italic, {}).setdefault((wght, opsz), {})[name] = ([], [], [])
+            RAW.setdefault(italic, {}).setdefault(at, {})[name] = ([], [], [])
             continue
         lean = italic and name not in GRID and name not in UPRIGHT
         if name in takes_accents:
             anchors[name] = anchor(st, p, name)
-        R = (CORNER_W if wght > 400 else WGHT[400]) + WADD[opsz]
+        R = (CORNER_W if wght > 400 else WGHT[400]) + WADD[opsz] + thin
         cs = vs.planned(("sans", italic, name), slant(st, p) if lean else st, W * wscale(name, W),
                         regular=R * wscale(name, R), slant=SLANT if lean else 0)
         xmin, ymin, xmax, ymax = vs.bounds(cs)
@@ -171,7 +184,7 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
         dxs[name] = dx
         pen = TTGlyphPen(None)
         vs.draw(cs, pen, dx=dx, nd=5)                           # unrounded: kept for slim.py
-        RAW.setdefault(italic, {}).setdefault((wght, opsz), {})[name] = (list(pen.points), list(pen.endPts), list(pen.types))
+        RAW.setdefault(italic, {}).setdefault(at, {})[name] = (list(pen.points), list(pen.endPts), list(pen.types))
         g = pen.glyph()
         g.flags[0] |= 0x40                                      # OVERLAP_SIMPLE
         glyphs[name] = g
@@ -207,12 +220,12 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
     fea += mm.ccmp_fea(GLYPH_ORDER) + mm.note_fea(GLYPH_ORDER) + mm.mark_fea({n: (*a, dxs[n]) for n, a in anchors.items()}, mark_box, p, mark_dx,
                                                   slant_x(p) if italic else lambda x, y: x)
     addOpenTypeFeaturesFromString(fb.font, fea); mm.mark_classes(fb.font)
-    FEA[(italic, wght, opsz)] = fea
+    FEA[(italic, *at)] = fea
     fb.setupHead(unitsPerEm=1000, macStyle=2 if italic else 0)
-    path = f"{OUT}/masters/ArbuxSans{'-Italic' if italic else ''}-wght{wght}-opsz{opsz}.ttf"
+    path = f"{OUT}/masters/{FAMILY.replace(' ', '')}{'-Italic' if italic else ''}-{place(at)}.ttf"
     os.makedirs(os.path.dirname(path), exist_ok=True)
     fb.save(path)
-    open(path[:-4] + ".fea", "w").write(FEA[(italic, wght, opsz)])
+    open(path[:-4] + ".fea", "w").write(FEA[(italic, *at)])
     return path
 
 
@@ -223,14 +236,26 @@ def still_glyphs():
     return {n for n, st in drawn if st and all(isinstance(s, Cut) for s in st)}
 
 
+def line_up(refs):
+    """Lined-up figures as wide at every weight as at Regular, so a bold total sits under a regular column."""
+    wide = refs[400]["metrics"]["zero.tnum"][0]
+    for r in refs.values():
+        mt = r["metrics"]
+        for n in [f + ".tnum" for f in features.FIG] + ["zero.slash.tnum"]:
+            mt[n] = (wide, (wide - mt[n][2]) / 2, mt[n][2])
+        figure_space = features.name_of(0x2007); mt[figure_space] = (wide, *mt[figure_space][1:])
+        local_forms.fit(mt)
+
+
 def main(italic=False):
     refs = {wg: reference(W, italic) for wg, W in WGHT.items()}
     still = still_glyphs()
     for r in refs.values():
         r["metrics"].update({n: refs[400]["metrics"][n] for n in still}); r["still"] = still
+    line_up(refs)
     pairs = sorted(set().union(*(r["kerns"] for r in refs.values())) | set(LARGE_KERN))
     ds = DesignSpaceDocument()
-    for tag, name, lo, df, hi in [("wght", "Weight", 200, 400, 800), ("opsz", "Optical size", 5, 16, 72)]:
+    for tag, name, lo, df, hi in AXES:
         a = AxisDescriptor(); a.tag, a.name, a.minimum, a.default, a.maximum = tag, name, lo, df, hi
         ds.addAxis(a)
     for wg in WGHT:
@@ -239,13 +264,15 @@ def main(italic=False):
             s.path = master(wg, oz, refs[wg], pairs, italic)
             s.location = {"Weight": wg, "Optical size": oz}
             ds.addSource(s)
+    s = SourceDescriptor(); s.path = master(400, 16, refs[400], pairs, italic, THINNEST); s.location = {"Weight": 400, "Optical size": 16, "Grade": THINNEST}
+    ds.addSource(s)
     for wg, sty in [(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"),
                     (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")]:
         i = InstanceDescriptor(); i.familyName = FAMILY
         i.styleName = ("Italic" if sty == "Regular" else sty + " Italic") if italic else sty
         i.location = {"Weight": wg, "Optical size": 16}
         ds.addInstance(i)
-    base = f"{OUT}/ArbuxSans{'-Italic' if italic else ''}[opsz,wght]"
+    base = f"{OUT}/{FAMILY.replace(' ', '')}{'-Italic' if italic else ''}[opsz,wght]"
     ds.write(base.replace("[opsz,wght]", "") + ".designspace")
     vf, _, _ = varLib.build(ds)
     add_avar(vf)
@@ -255,7 +282,7 @@ def main(italic=False):
     unslimmed = f"{OUT}/unslimmed/{os.path.basename(base)}.ttf"     # before slimming (static fonts start here)
     vf.save(unslimmed)
     import slim
-    size, info = slim.slim(unslimmed, RAW[italic], f"{OUT}/masters/ArbuxSans{'-Italic' if italic else ''}-wght%d-opsz%d.ttf",
+    size, info = slim.slim(unslimmed, RAW[italic], f"{OUT}/masters/{FAMILY.replace(' ', '')}{'-Italic' if italic else ''}-%s.ttf",
                            base + ".woff2", base + ".ttf")
     import webfonts
     parts = webfonts.variable(base + ".ttf", base + ".woff2")      # the everyday file and one per group
@@ -263,7 +290,7 @@ def main(italic=False):
     print("variable font:", base + ".ttf", len(pairs), "kerning pairs")
 
 
-RAW = {}             # italic -> (wght, opsz) -> glyph -> unrounded (points, endPts, types), for slim.py
+RAW = {}             # italic -> (wght, opsz[, grade]) -> glyph -> unrounded (points, endPts, types), for slim.py
 FEA = {}             # feature code per master (kept for the UFO sources)
 VERSION = 0.500
 
@@ -347,11 +374,13 @@ def add_avar(vf):
     nz = lambda px: (px - 16) / (72 - 16)
     av.segments = {"wght": {-1.0: -1.0, 0.0: 0.0, 1.0: 1.0},
                    "opsz": {-1.0: -1.0, 0.0: 0.0, nz(LARGE_FROM): 0.0, nz(LARGE_MID[0]): LARGE_MID[1],
-                            nz(LARGE_FULL): 1.0, 1.0: 1.0}}
+                            nz(LARGE_FULL): 1.0, 1.0: 1.0},
+                   "GRAD": {-1.0: -1.0, 0.0: 0.0, 1.0: 1.0}}
+    av.segments = {a.axisTag: av.segments[a.axisTag] for a in vf["fvar"].axes}
     vf["avar"] = av
 
 
-def add_stat(vf, italic, sizes=True):
+def add_stat(vf, italic):
     from fontTools.otlLib.builder import buildStatTable
     wn = [(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")]
     axes = [
@@ -359,11 +388,12 @@ def add_stat(vf, italic, sizes=True):
         dict(tag="opsz", name="Optical size", values=[dict(value=5, name="Micro"), dict(value=10, name="Caption"),
                                                        dict(value=16, name="Text", flags=2),
                                                        dict(value=72, name="Display")]),
+        dict(tag="GRAD", name="Grade", values=[dict(value=0, name="Normal", flags=2)]),
         dict(tag="ital", name="Italic", values=[dict(value=1, name="Italic")] if italic else
              [dict(value=0, name="Roman", flags=2, linkedValue=1)]),
     ]
-    if not sizes:                                           # a font with one drawing for every size
-        axes = [a for a in axes if a["tag"] != "opsz"]
+    have = {a.axisTag for a in vf["fvar"].axes} | {"ital"}    # some fonts have one drawing for every size, or no grades
+    axes = [a for a in axes if a["tag"] in have]
     buildStatTable(vf, axes, elidedFallbackName=2)
 
 

@@ -58,17 +58,17 @@ def export(prefix, family, italic):
     fam_dir = f"{SRC}/{prefix}"
     os.makedirs(fam_dir, exist_ok=True)
     ds = DesignSpaceDocument()
-    for t, n, lo, df, hi in [("wght", "Weight", 200, 400, 800), ("opsz", "Optical size", 5, 16, 72)]:
+    for t, n, lo, df, hi in bv.AXES:
         a = AxisDescriptor(); a.tag, a.name, a.minimum, a.default, a.maximum = t, n, lo, df, hi
         ds.addAxis(a)
     for mpath in masters:
-        w, o = map(int, re.search(r"wght(\d+)-opsz(\d+)", mpath).groups())
-        style = f"{'Italic ' if italic else ''}wght{w} opsz{o}"
+        w, o, g = (int(x or 0) for x in re.search(r"wght(\d+)-opsz(\d+)(?:-grade(-\d+))?", mpath).groups())
+        style = f"{'Italic ' if italic else ''}wght{w} opsz{o}{f' grade{g}' if g else ''}"
         u = to_ufo(mpath, family, style)
         out = f"{fam_dir}/{os.path.basename(mpath)[:-4]}.ufoz"
         u.save(out, structure="zip", overwrite=True)
         s = SourceDescriptor(); s.path = out; s.filename = os.path.relpath(out, SRC)
-        s.location = {"Weight": w, "Optical size": o}
+        s.location = {"Weight": w, "Optical size": o, "Grade": g}
         ds.addSource(s)
     for wv, sty in STYLES:
         inst = InstanceDescriptor(); inst.familyName = family

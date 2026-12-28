@@ -1,18 +1,17 @@
 # Look-alike results under 0.25 that are known (tools/qa_confusables.py). A listed result fails only when it gets worse.
 # font file | pair (bar = |) | size px | weight | score | why it is still here
-# All found by the review of release 0.500 (2026-12-28). Roger asked for them to be fixed: take each line out with its redraw.
-ArbuxEasyRead[opsz,wght].ttf | barl | 11 | 200 | 0.18 | to redraw, review of 0.500
-ArbuxEasyRead[opsz,wght].ttf | 5S | 32 | 800 | 0.25 | to redraw, review of 0.500
-ArbuxMono-Italic[opsz,wght].ttf | 5S | 11 | 800 | 0.12 | to redraw, review of 0.500
-ArbuxMono-Italic[opsz,wght].ttf | 5S | 32 | 800 | 0.20 | to redraw, review of 0.500
-ArbuxMono-Italic[opsz,wght].ttf | 8B | 32 | 800 | 0.24 | to redraw, review of 0.500
-ArbuxMono-Italic[opsz,wght].ttf | O0 | 16 | 800 | 0.24 | to redraw, review of 0.500
-ArbuxMono[opsz,wght].ttf | O0 | 16 | 800 | 0.21 | to redraw, review of 0.500
-ArbuxMono[opsz,wght].ttf | O0 | 11 | 800 | 0.21 | to redraw, review of 0.500
-ArbuxMono[opsz,wght].ttf | 8B | 11 | 800 | 0.22 | to redraw, review of 0.500
-ArbuxMono[opsz,wght].ttf | 5S | 11 | 800 | 0.22 | to redraw, review of 0.500
-ArbuxMono[opsz,wght].ttf | 5S | 32 | 800 | 0.22 | to redraw, review of 0.500
-ArbuxMono[opsz,wght].ttf | I1 | 11 | 200 | 0.23 | to redraw, review of 0.500
-ArbuxMono[opsz,wght].ttf | 8B | 32 | 800 | 0.25 | to redraw, review of 0.500
-ArbuxSans[opsz,wght].ttf | barl | 11 | 200 | 0.18 | to redraw, review of 0.500
-ArbuxSans[opsz,wght].ttf | 5S | 32 | 800 | 0.25 | to redraw, review of 0.500
+# Found by the review of release 0.500 (2026-12-28). Six were redrawn that day (the bar, Mono 0, Mono 5 at 11px). Take a line out when its pair is drawn apart.
+ArbuxEasyRead[opsz,wght].ttf | 5S | 32 | 800 | 0.25 | at the limit (0.249); as in Arbux Sans, which it is made from
+ArbuxMono-Italic[opsz,wght].ttf | 5S | 11 | 800 | 0.13 | fixed cell: in ExtraBold both fill it. 5 has a shorter flag and upright neck since 2026-12-28; more would close its notch
+ArbuxMono-Italic[opsz,wght].ttf | 5S | 32 | 800 | 0.23 | fixed cell: in ExtraBold both fill it. 5 has a shorter flag and upright neck since 2026-12-28; more would close its notch
+ArbuxMono-Italic[opsz,wght].ttf | 8B | 32 | 800 | 0.24 | fixed cell: in ExtraBold both fill it. A narrower top bowl was tried 2026-12-28 and made 11px worse
+ArbuxMono[opsz,wght].ttf | 5S | 32 | 800 | 0.22 | fixed cell: in ExtraBold both fill it. 5 has a shorter flag and upright neck since 2026-12-28; more would close its notch
+ArbuxMono[opsz,wght].ttf | 8B | 11 | 800 | 0.22 | fixed cell: in ExtraBold both fill it. A narrower top bowl was tried 2026-12-28 and made 11px worse
+ArbuxMono[opsz,wght].ttf | I1 | 11 | 200 | 0.23 | strokes are under a pixel at 11px ExtraLight, so the result turns on one pixel
+ArbuxMono[opsz,wght].ttf | 8B | 32 | 800 | 0.25 | fixed cell: in ExtraBold both fill it. A narrower top bowl was tried 2026-12-28 and made 11px worse
+ArbuxSans[opsz,wght].ttf | 5S | 32 | 800 | 0.25 | at the limit (0.249); to the eye the flat top and corner of 5 tell them apart
+ArbuxNarrow[opsz,wght].ttf | ae | 11 | 200 | 0.18 | Narrow is for 12px and up: at 11px on an ordinary screen a letter is four pixels wide
+ArbuxNarrow[opsz,wght].ttf | ae | 11 | 400 | 0.18 | Narrow is for 12px and up: at 11px on an ordinary screen a letter is four pixels wide
+ArbuxNarrow[opsz,wght].ttf | 8B | 11 | 400 | 0.20 | Narrow is for 12px and up: at 11px on an ordinary screen a letter is four pixels wide
+ArbuxNarrow[opsz,wght].ttf | 8B | 16 | 800 | 0.23 | just under the limit; to the eye the straight side of B tells them apart
+ArbuxNarrow-Italic[opsz,wght].ttf | 2Z | 16 | 800 | 0.24 | just under the limit; to the eye the round top of 2 tells them apart

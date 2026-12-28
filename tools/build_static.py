@@ -1,4 +1,4 @@
-"""Static fonts from the variable fonts: every named weight, upright and italic, Sans, Mono, Easy Read and Joined.
+"""Static fonts from the variable fonts: every named weight, upright and italic, Sans, Mono, Easy Read, Narrow and Joined.
 
 Overlaps are removed (static renderers expect it), then each font is hinted with ttfautohint
 for crisp small sizes on Windows / low-DPI screens. Output: TTF, WOFF2 and OTF in build/var/static/.
@@ -69,9 +69,9 @@ def _ybounds(font):
 
 
 def pinned(src, wght, **options):
-    """A variable font held at one weight, at text size if it has sizes."""
+    """A variable font held at one weight, at text size and full stroke if it has sizes and grades."""
     font = TTFont(src)
-    return instantiateVariableFont(font, {a.axisTag: {"wght": wght, "opsz": 16}[a.axisTag] for a in font["fvar"].axes}, **options)
+    return instantiateVariableFont(font, {a.axisTag: {"wght": wght, "opsz": 16, "GRAD": 0}[a.axisTag] for a in font["fvar"].axes}, **options)
 
 
 def family_win(srcs):
@@ -224,7 +224,7 @@ def instance(fam, italic, wv, wn, win):
 def main():
     os.makedirs(OUT, exist_ok=True)
     jobs = []
-    for fam in ("ArbuxSans", "ArbuxMono", "ArbuxEasyRead", "ArbuxJoined"):
+    for fam in ("ArbuxSans", "ArbuxMono", "ArbuxEasyRead", "ArbuxNarrow", "ArbuxJoined"):
         srcs = {i: source(fam, i) for i in (False, True)}
         srcs = {i: p for i, p in srcs.items() if os.path.exists(p)}
         win = family_win(srcs.values())

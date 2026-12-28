@@ -64,6 +64,7 @@ GROUPS = [
 PARTS = [g[0] for g in GROUPS]
 FIRST = ["", *(g[0] for g in GROUPS if g[2] == "early")]       # together: the first character set
 LETTERS = {"Greek", "Cyrillic"}                                # groups that also carry the usual accents
+SMALL = ("EasyRead", "Narrow")                                 # families with the first character set only
 UPRIGHT_ONLY = set()                                           # groups with no italic: italic text shows them upright
 
 
@@ -73,8 +74,8 @@ def part(woff2, name):
 
 
 def parts(woff2):
-    """The group files that go with an everyday web file, as (group, path). Easy Read has the first character set only."""
-    return [(name, part(woff2, name)) for name in (FIRST[1:] if "EasyRead" in woff2 else PARTS) if not ("-Italic" in woff2 and name in UPRIGHT_ONLY)]
+    """The group files that go with an everyday web file, as (group, path). Easy Read and Narrow have the first character set only."""
+    return [(name, part(woff2, name)) for name in (FIRST[1:] if any(f in woff2 for f in SMALL) else PARTS) if not ("-Italic" in woff2 and name in UPRIGHT_ONLY)]
 
 
 def split(font):
@@ -129,8 +130,8 @@ def css(path, font):
     a, b = "/* groups:start (written by tools/webfonts.py) */\n", "/* groups:end */"
     groups = split(font)
     faces = []
-    for fam, style, name in product(("Sans", "Mono", "Easy Read"), ("normal", "italic"), PARTS):
-        if fam == "Easy Read" and name not in FIRST:
+    for fam, style, name in product(("Sans", "Mono", "Easy Read", "Narrow"), ("normal", "italic"), PARTS):
+        if fam.replace(" ", "") in SMALL and name not in FIRST:
             continue
         lean = "-Italic" if style == "italic" and name not in UPRIGHT_ONLY else ""
         file = part(f"Arbux{fam.replace(' ', '')}{lean}[opsz,wght].woff2", name)

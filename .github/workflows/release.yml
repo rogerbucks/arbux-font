@@ -54,13 +54,15 @@ jobs:
           failed=0
           for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
           exit $failed
-      - name: Build Easy Read, Micro, the colour emoji, the single-weight fonts and the UFO sources
+      - name: Build Easy Read, Narrow, Micro, Math, the colour emoji, the single-weight fonts and the UFO sources
         run: |
           python tools/build_easy.py
           python tools/build_joined.py
+          python tools/build_narrow.py
           python tools/build_micro.py
           python tools/build_colour.py
           python tools/build_static.py
+          python tools/build_math.py
           python tools/export_ufo.py
       - name: Check the letters, sizes and spacing
         run: |

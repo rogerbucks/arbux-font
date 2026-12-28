@@ -1,4 +1,4 @@
-"""Build Arbux Mono (variable wght + opsz, upright and italic) from the Arbux Sans skeletons.
+"""Build Arbux Mono (variable wght, opsz and GRAD, upright and italic) from the Arbux Sans skeletons.
 
 Every glyph sits centred in one fixed cell. Letters too wide for the cell (m w M W ш ж …) are
 narrowed by squeezing the skeleton horizontally, so stroke weight stays the same. Mono-specific
@@ -17,6 +17,7 @@ from glyphs import G as _G, GLYPH_ORDER as _ORDER, P, S, Dot, m
 from accents import _bounds
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import features
+import local_forms
 from extras import WSCALE, wscale
 import build_var as bv
 import more_marks as mm
@@ -25,7 +26,7 @@ from more_letters import NEW
 from solid import Cut
 import varstroke as vs
 
-G = {n: g for n, g in _G.items() if not n.endswith(".easy")}      # those letters are only for Arbux Easy Read
+G = {n: g for n, g in _G.items() if not n.endswith(".easy") and n not in local_forms.SANS_ONLY}      # .easy: only for Arbux Easy Read
 GLYPH_ORDER = [n for n in _ORDER if n in G or n not in _G]
 CELL = 620
 MIN_SIDE = 0.10          # of the cell, each side
@@ -49,9 +50,9 @@ def mono_forms(name, st, p):
             return st
         s0 = S(pts[0].x(), pts[0].y()).L(pts[1].x(), pts[1].y()).L(*mid).L(pts[3].x(), pts[3].y()).L(pts[4].x(), pts[4].y())
         return [s0] + st[1:]
-    if name == "m":
+    if name == "m" or name in local_forms.AS_M:
         p2 = P(**dict(p.__dict__)); p2.arch_ya = p.arch_ya + 0.08     # arches branch higher: rounder, more open counters
-        return G["m"][1](p2)[0]
+        return G[name][1](p2)[0]
     if name in ("i", "dotlessi"):
         return st + [S(-tab, k["X"]).L(0, k["X"]), S(-tab, k["B"]).L(tab, k["B"])]
     if name in ("j", "uni0237"):
@@ -91,8 +92,9 @@ def room_for(name):
     return cells(name) - 2 * MIN_SIDE * CELL
 
 
-def master(wght, opsz, italic=False):
-    W = bv.MONO_WGHT[wght] + bv.WADD[opsz]
+def master(wght, opsz, italic=False, grade=0):
+    at = (wght, opsz, grade) if grade else (wght, opsz); thin = round(bv.GRADE * grade / 100)
+    W = bv.MONO_WGHT[wght] + bv.WADD[opsz] + thin
     wp = bv.weight_params(bv.MONO_WGHT[wght])
     if "xh" in bv.MONO_OPSZ[opsz]:
         wp["xh"] = bv.MONO_OPSZ[opsz]["xh"] + (wp["xh"] - bv.AIRYK["xh"])
@@ -106,7 +108,7 @@ def master(wght, opsz, italic=False):
         st = mono_forms(name, fn(p)[0], p)
         if not st:                                                # the blank braille cell
             glyphs[name] = TTGlyphPen(None).glyph(); metrics[name] = (CELL, 0); cmap[uni] = name
-            RAW.setdefault(italic, {}).setdefault((wght, opsz), {})[name] = ([], [], [])
+            RAW.setdefault(italic, {}).setdefault(at, {})[name] = ([], [], [])
             continue
         x0, _, x1, _ = _bounds(st)
         sw = W
@@ -117,7 +119,7 @@ def master(wght, opsz, italic=False):
             st = squeeze(st, f, x0)
             # A squeezed glyph keeps its stroke, so its gaps shrink; above Regular, the added weight shrinks with
             # the squeeze too, or heavy æ œ Ä Ы … fill in (tools/qa_separation.py). Regular and lighter unchanged.
-            base = bv.MONO_WGHT[400] + bv.WADD[opsz]
+            base = bv.MONO_WGHT[400] + bv.WADD[opsz] + thin
             if W > base:
                 q = math.ceil(f ** 1.5 * 4) / 4            # in 1/4 steps, so stems and dots stay shared (slim.py)
                 sw = base + (W - base) * q
@@ -127,7 +129,7 @@ def master(wght, opsz, italic=False):
         lean = italic and name not in GRID and name not in UPRIGHT
         if lean:
             st = bv.slant(st, p)
-        R = (bv.CORNER_W if wght > 400 else bv.MONO_WGHT[400]) + bv.WADD[opsz]
+        R = (bv.CORNER_W if wght > 400 else bv.MONO_WGHT[400]) + bv.WADD[opsz] + thin
         cs = vs.planned(("mono", italic, name), st, sw * wscale(name, sw, mono=True),
                         regular=R * wscale(name, R, mono=True), slant=bv.SLANT if lean else 0)
         bx0, by0, bx1, by1 = vs.bounds(cs)
@@ -141,7 +143,7 @@ def master(wght, opsz, italic=False):
             anchors[name] = (*anchors[name], dx)
         pen = TTGlyphPen(None)
         vs.draw(cs, pen, dx=dx, nd=5)                           # unrounded: kept for slim.py
-        RAW.setdefault(italic, {}).setdefault((wght, opsz), {})[name] = (list(pen.points), list(pen.endPts), list(pen.types))
+        RAW.setdefault(italic, {}).setdefault(at, {})[name] = (list(pen.points), list(pen.endPts), list(pen.types))
         g = pen.glyph(); g.flags[0] |= 0x40
         glyphs[name] = g
         metrics[name] = (0 if name in mm.MARKS else cells(name), round(bx0 + dx))
@@ -175,17 +177,17 @@ def master(wght, opsz, italic=False):
     fea = features.gsub_fea(GLYPH_ORDER, mono=True) + mm.ccmp_fea(GLYPH_ORDER) + mm.note_fea(GLYPH_ORDER)
     fea += mm.mark_fea(anchors, mark_box, p, mm.default_dx("", CELL), bv.slant_x(p) if italic else lambda x, y: x)
     addOpenTypeFeaturesFromString(fb.font, fea); mm.mark_classes(fb.font)
-    FEA[(italic, wght, opsz)] = fea
-    path = f"{bv.OUT}/masters/ArbuxMono{'-Italic' if italic else ''}-wght{wght}-opsz{opsz}.ttf"
+    FEA[(italic, *at)] = fea
+    path = f"{bv.OUT}/masters/ArbuxMono{'-Italic' if italic else ''}-{bv.place(at)}.ttf"
     os.makedirs(os.path.dirname(path), exist_ok=True)
     fb.save(path)
-    open(path[:-4] + ".fea", "w").write(FEA[(italic, wght, opsz)])
+    open(path[:-4] + ".fea", "w").write(FEA[(italic, *at)])
     return path
 
 
 def main(italic=False):
     ds = DesignSpaceDocument()
-    for tag, name, lo, df, hi in [("wght", "Weight", 200, 400, 800), ("opsz", "Optical size", 5, 16, 72)]:
+    for tag, name, lo, df, hi in bv.AXES:
         a = AxisDescriptor(); a.tag, a.name, a.minimum, a.default, a.maximum = tag, name, lo, df, hi
         ds.addAxis(a)
     for wg in bv.MONO_WGHT:
@@ -193,6 +195,8 @@ def main(italic=False):
             s = SourceDescriptor(); s.path = master(wg, oz, italic)
             s.location = {"Weight": wg, "Optical size": oz}
             ds.addSource(s)
+    s = SourceDescriptor(); s.path = master(400, 16, italic, bv.THINNEST); s.location = {"Weight": 400, "Optical size": 16, "Grade": bv.THINNEST}
+    ds.addSource(s)
     for wg, sty in [(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"),
                     (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")]:
         i = InstanceDescriptor(); i.familyName = FAMILY
@@ -207,7 +211,7 @@ def main(italic=False):
     unslimmed = f"{bv.OUT}/unslimmed/{os.path.basename(base)}.ttf"     # before slimming (static fonts start here)
     vf.save(unslimmed)
     import slim
-    size, info = slim.slim(unslimmed, RAW[italic], f"{bv.OUT}/masters/ArbuxMono{'-Italic' if italic else ''}-wght%d-opsz%d.ttf",
+    size, info = slim.slim(unslimmed, RAW[italic], f"{bv.OUT}/masters/ArbuxMono{'-Italic' if italic else ''}-%s.ttf",
                            base + ".woff2", base + ".ttf")
     import webfonts
     parts = webfonts.variable(base + ".ttf", base + ".woff2")      # the everyday file and one per group

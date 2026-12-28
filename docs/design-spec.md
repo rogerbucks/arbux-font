@@ -1,6 +1,6 @@
 # Arbux design spec
 
-The reference for every change to Arbux Sans, Arbux Mono, Arbux Easy Read, Arbux Joined and Arbux Micro. If the fonts and this page disagree, one of
+The reference for every change to Arbux Sans, Arbux Mono, Arbux Easy Read, Arbux Joined, Arbux Narrow, Arbux Math and Arbux Micro. If the fonts and this page disagree, one of
 them is wrong: fix it or ask Roger.
 
 **Last updated:** 28 December 2026, after the review of release 0.500. Section 10's last column says which commit or date each result is from.
@@ -54,12 +54,16 @@ them is wrong: fix it or ask Roger.
 | Strokes stay even, without strong thick and thin contrast | 💡 Claude |
 | Overseas scripts look as dark as the English beside them: pale scripts get thicker strokes, and crowded characters thinner ones. Measured by `tools/qa_weight.py`, where 1.00 is English and 0.87 to 1.30 is even | ✅ Roger, 2026-12-27; 💡 Claude chose the limits |
 | Mono 0 has a slash, for code | 💡 Claude |
+| The bar \| runs from above the tall letters to the foot of g, so that it is not taken for l in small light text | 💡 Claude, 2026-12-28 (review of 0.500) |
+| In Mono, the 0 gets narrower as the weight grows, and the bold 5 has a shorter flag and an upright neck, to keep O/0 and 5/S apart in the fixed cell. Small copies (fractions, raised figures) keep the old shapes, or their gaps would close | 💡 Claude, 2026-12-28 (review of 0.500) |
+| Arbux Micro's capital I has both serifs. With the left ones only it read as J | 💡 Claude, 2026-12-28 (review of 0.500) |
 
 **Optional shapes**, off by default:
 
 | Switch | What it does | For |
 |---|---|---|
 | `ss01` | d gets a tail and q a flick, so b/d and p/q aren't mirror images | Dyslexic readers |
+| `zero` | A slash in the 0 of Sans. Mono always has one (✅ Roger, 2026-12-28) | Codes and serial numbers |
 | `ss02` | Simpler, single-storey a | Children |
 | `ss03` | Shows a small frame for each hidden character: spaces with no width, joiners, direction marks, soft hyphens, tags and variation selectors (✅ Roger, 2026-12-26) | Spotting hidden text, which an AI can read |
 | `dlig` | Joins f to i or l. Sans only. Off by default, so the i keeps its dot (💡 Claude) | Display text |
@@ -69,6 +73,17 @@ because emoji and some scripts need these characters out of sight. On web pages 
 the everyday file, such as a Greek letter. The Hangul fillers are not covered, because Korean fonts need them.
 
 `ss01` changes shapes only. Arbux Easy Read has the same shapes with more spacing.
+
+**By language**, only when the text says which language it is in (`locl`, in `tools/local_forms.py`). ✅ **Roger, 2026-12-28:** build all ten design ideas of
+the review, this one included. 💡 **Claude** chose the forms:
+
+| Language | What changes |
+|---|---|
+| Romanian, Moldovan | ş ţ typed with a cedilla show the comma that the languages use |
+| Catalan | The dot of l·l sits close between its letters (not in Mono) |
+| Dutch | A stressed íj gets an accent on both letters |
+| Turkish, Azeri | The optional fi join is left out, because it hides the dot that tells i from ı |
+| Bulgarian | в г д ж и й к л п т ц ш щ ю in the Bulgarian shapes. ⏳ No Bulgarian reader has checked them |
 
 ### Arbux Easy Read
 
@@ -113,7 +128,32 @@ It covers small print too, with letters that are not joined and roomier spacing.
 - The joins are contextual alternates (`calt`). Word leaves those off, so there the letters stand apart until the user ticks "Use Contextual Alternates"
   under Font, Advanced. The release notes say so. Not tried in Word itself (review of 0.500, 2026-12-28).
 
+- 💡 **Claude, 2026-12-28, checked against UK handwriting (✅ Roger: UK, not Queensland):** the UK has no single letter model that Claude could find. Joined was
+  compared with Playwrite England, a free font drawn from research into the models that English schools teach. It is close to the semi-joined kind: b g j p q s y
+  don't join onwards in either. It differs in r (joins on there), f (goes below the line there) and in leaning and being wider. Nothing changed.
+
+### Arbux Narrow
+
+✅ **Roger, 2026-12-28:** a narrower Arbux, one of the review's ten design ideas.
+
+- 💡 **Claude:** a family of its own, not a width setting inside Sans, so that Sans stays small. Drawn from the same skeletons by `tools/build_narrow.py`.
+- 💡 **Claude:** letters are 80% as wide as in Sans, with 80% of the room between them. The stroke is the same, a little less in the boldest weights.
+- 💡 **Claude:** accents, symbols, small figures and signs such as % and @ keep the width of Sans, because their gaps would close.
+- 💡 **Claude:** for short text where room is short, from 12px up. Smaller, a and e get too few pixels on an ordinary screen. Sans stays the choice for reading: wide letters are a Roger rule (section 5). No reader has tested Narrow.
+
+### Arbux Math
+
+✅ **Roger, 2026-12-28:** equations, one of the review's ten design ideas.
+
+- 💡 **Claude:** a font of its own, `tools/build_math.py`, made from the finished Sans with one weight. It adds the layout table (`MATH`) that browsers and equation
+  editors need, and taller or wider drawings of brackets, roots, sums, arrows and accents. Their stroke stays the same.
+- Tried in Chrome only. Not yet in Word, Safari, Firefox or TeX.
+
 ## 4. Weight
+
+- ✅ **Roger, 2026-12-28:** a dark-background weight. 💡 **Claude:** it is a setting called grade (`GRAD`), from 0 to -100. At -100 the stroke is 14 units thinner
+  (72 becomes 58 in Regular) and no letter gets wider or narrower, so text never moves. -50 is the suggested value on dark, and `.arbux-dark` in `web/arbux.css` sets it.
+  It is off unless an app or page asks for it. One extra master serves every weight and size. No reader has tested the amount.
 
 - ✅ **Roger:** the default is a light stroke. It is named Regular (400), so apps use it automatically.
 - ✅ **Roger:** all styles, with a continuous weight range. It runs from 200 to 800.
@@ -138,6 +178,7 @@ It covers small print too, with letters that are not joined and roomier spacing.
 - ✅ **Roger:** letters stay wide at every size, with strong kerning (pair-by-pair spacing).
 - ✅ **Roger:** changes with zoom are gradual. Lines may re-wrap gently, never all at once.
 - ✅ **Roger:** no grey bars in place of tiny text.
+- ✅ **Roger, 2026-12-28:** lined-up figures (`tnum`) have one width at every weight, so a bold total lines up with a regular column. They stay optional.
 - ✅ **Roger:** word spaces are wide enough to separate numbers. Figures and accented letters get extra room.
 - ✅ **Roger:** a and d in "Reading" sit closer still, by an extra 1.6% at full strength, in every weight. Roger has raised
   large-size spacing three times, so check "Reading" at 27, 36 and 54pt on every release.
@@ -290,6 +331,9 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger:** in Obsidian, Arbux is **its own theme**, separate from the ThoughtKnot plug-in.
   Install steps are in `obsidian/README.md`. This replaces the plan in `thoughtknot-integration.md`.
 
+- ✅ **Roger, 2026-12-28:** steadier page loading. `web/arbux.css` has a stand-in for each family: Arial, or Roboto on Android, scaled to the room that Arbux takes.
+  💡 **Claude** measured the amounts with `tools/fit_standin.js`: 8 in 100 paragraphs change height when Arbux arrives, against 87 without it.
+
 ### Optimisation standard for every major build
 
 ✅ **Roger:** optimise the fonts with each major build. The steps, pass limits and size limits are in
@@ -312,7 +356,7 @@ separate-parts test.
 
 | Check | How | Pass | Result, with its date where it is newer than `c8855b9` (22 December) |
 |---|---|---|---|
-| Look-alike letters | `tools/qa_confusables.py`, run on every font in `build/var/`. It blocks on GitHub since 2026-12-28 | Every pair scores 0.25 or more, or is listed in `tools/qa_confusables_known.txt` and no worse than listed | ❌ 2026-12-28: 19 results under 0.25, all listed and to be redrawn: Sans and Easy Read 2 each (the bar and l at 11px ExtraLight, 5/S at 32px ExtraBold), Mono 7, Mono Italic 4, Joined 4 (9/g and 8/B) |
+| Look-alike letters | `tools/qa_confusables.py`, run on every font in `build/var/`. It blocks on GitHub since 2026-12-28 | Every pair scores 0.25 or more, or is listed in `tools/qa_confusables_known.txt` and no worse than listed | 🟡 2026-12-28: 13 results under 0.25, down from 19, each listed with its reason: 5/S at the limit in Sans and Easy Read ExtraBold; 5/S, 8/B and I/1 in Mono, where the fixed cell makes bold figures and capitals share most of their pixels; 9/g and 8/B in Joined |
 | Separate parts stay separate | `tools/qa_separation.py`, run in every full build. Every character in the four variable fonts at weight 800 and 8, 11, 16, 24, 36 and 72px. The wide coverage of section 7 is checked from 16px up, except solid pictures, which are the same at every weight (💡 Claude) | Nothing joins or fills in, and gaps meet the minimums below | 🟡 g is clear at every size. No unlisted problems, but about 300 characters still have known ones |
 | Open gaps stay open in bold | `tools/qa_separation.py`, same run (💡 Claude, 2026-12-23). A slit of background too narrow for the gap minimum may not grow longer than 2.5 minimums in ExtraBold unless Regular already has one nearly as long. Corners make short wedges and don't count. `tools/fit_bold.py` applies the same rule when it picks the bold stroke for the wide coverage | Bars of = ≠ € ŧ, ™, @ and ¶ keep a clear gap in bold | 🟡 = ≠ € ŧ ™ @ ¶ fixed (bars move apart with weight; ™ @ ¶ thicken a third as fast past Medium). About 220 rarer characters listed, mostly breve cups at 36 to 72px and small figures at 8 to 11px |
 | Smooth rounds at every weight | By eye at 400, 500, 600, 700 and 800, plus a scan of 964 common characters for notches that appear only between Regular and ExtraBold (💡 Claude, 2026-12-24) | No kinks or dents in curves | ✅ Squarish rounds (0 and other superellipse curves) were kinked where they cross the centre lines; curve handles are now capped at 0.4 of the chord (`tools/skeleton.py`) |
@@ -323,7 +367,7 @@ separate-parts test.
 | Optimisation | `tools/qa_optimise.py` | Meets `optimisation-standard.md` | ✅ All rules pass, reported by the build |
 | All sizes and styles | Test page, 3pt to 72pt | Roger is happy | ⏳ Waiting for Roger |
 | Reading a whole book | `tools/qa_book.py` (run by hand) and the Book tab of the test page: misread letters per 1,000, even gaps, even colour | No worse than the last release. A machine reader stands in for people, so Roger's eye decides | ✅ With Option 3, tiny text (4 to 6px, 2x screen) has 2.8 misreads per 1,000, down from 23.6. Mono with the same fix: 3.0, down from 28.4. h is hardly ever read as n now |
-| Symbols in sentences | Symbols next to real words, small and large | Roger is happy | ⏳ [Page ready](https://claude.ai/artifact/RiW9SfiZN4ViVvRMxSb1Tj). Batch 1 redrawn (💡 Claude): ● true circle; ━ ❚ ✖ one solid shape; ①–⑳ lighter stroke (0.8×), bigger ring, ⑩–⑳ taller narrower digits; ⟦ ⟧ longer arms, wider inside; ⚠ ⇐ ⇒ ⇅ ⌨ ✎ wider gaps; ☀ solid disc, ☼ outlined; ❤ larger than ♥; ∞ one crossing loop. Rule: these symbols, © ® and ∞ thicken only a third as fast past Medium (SYM_CAP 80; circled numbers 66). ①–⑳ share one size (ring 0.62 of the box) and one stroke (0.8×, Regular's thickness at every weight); ☀ and ⚠ are no heavier than Regular either; ® thickens a third as fast past Regular, inside a larger ring (0.54 cap). Mono: full-height oval badges as wide as the cell allows, ⑩–⑳ drawn with a 0.62× stroke and narrow digits that keep a gap to each other and the ring. Roger's review (2026-12-22), all fixed: ⇄ ⇅ shafts move apart with weight so heads never touch; ⤡ ⤢ and diagonal arrows longer; ⑩–⑳ digits wider (0.80 of height, were 0.66), smaller rather than squeezed past 0.72 so the 0 stays open; ◐ black edge exactly on the centre line; ⚠ mark lower; ≤ ≥ bar keeps a clear gap at every weight; ⟦ ⟧ more room between the uprights. Still tight: Mono ⚠ ☼ in ExtraBold (accepted), ® at 8px (listed in qa_separation_known.txt) |
+| Symbols in sentences | Symbols next to real words, small and large | Roger is happy | ✅ Roger approved the symbols on 2026-12-23 ("Looks good"). [Review page](https://claude.ai/artifact/RiW9SfiZN4ViVvRMxSb1Tj). Batch 1 redrawn (💡 Claude): ● true circle; ━ ❚ ✖ one solid shape; ①–⑳ lighter stroke (0.8×), bigger ring, ⑩–⑳ taller narrower digits; ⟦ ⟧ longer arms, wider inside; ⚠ ⇐ ⇒ ⇅ ⌨ ✎ wider gaps; ☀ solid disc, ☼ outlined; ❤ larger than ♥; ∞ one crossing loop. Rule: these symbols, © ® and ∞ thicken only a third as fast past Medium (SYM_CAP 80; circled numbers 66). ①–⑳ share one size (ring 0.62 of the box) and one stroke (0.8×, Regular's thickness at every weight); ☀ and ⚠ are no heavier than Regular either; ® thickens a third as fast past Regular, inside a larger ring (0.54 cap). Mono: full-height oval badges as wide as the cell allows, ⑩–⑳ drawn with a 0.62× stroke and narrow digits that keep a gap to each other and the ring. Roger's review (2026-12-22), all fixed: ⇄ ⇅ shafts move apart with weight so heads never touch; ⤡ ⤢ and diagonal arrows longer; ⑩–⑳ digits wider (0.80 of height, were 0.66), smaller rather than squeezed past 0.72 so the 0 stays open; ◐ black edge exactly on the centre line; ⚠ mark lower; ≤ ≥ bar keeps a clear gap at every weight; ⟦ ⟧ more room between the uprights. Still tight: Mono ⚠ ☼ in ExtraBold (accepted), ® at 8px (listed in qa_separation_known.txt) |
 
 **Smallest visible gap, by text size**
 
@@ -338,7 +382,7 @@ reason. Anything not listed stops the build. Most are symbols, Mono, and stacked
 
 ## 11. Waiting for Roger
 
-- Do the redrawn symbols (batch 1) look right? A before and after is coming from the symbols review.
+- Nothing at the moment. Roger approved the redrawn symbols on 2026-12-23.
 
 ## Where the exact numbers live
 
