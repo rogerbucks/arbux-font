@@ -178,7 +178,7 @@ def main(argv=None):
 
 - **Arbux Sans** and **Arbux Mono**, upright and italic, in seven weights that adjust themselves from tiny to large text.
 - **Arbux Easy Read**, for dyslexic readers, children and schools: Arbux Sans with letters that are not mirror images, a simple a that can't be taken for o, and more room between letters and words. Pick it by name, no settings needed.
-- **Arbux Joined**, flowing, joined-up school handwriting for about 16px and up, with a slight slant and roomy spacing.
+- **Arbux Joined**, joined-up school handwriting for about 16px and up, with upright letters, lighter joins and roomy spacing.
 - **Arbux Micro**, a pixel font for crisp 8px text.
 - **Arbux Colour**, every Unicode 18 emoji in flat colours with an outline, skin tones and flags included. It is a separate font, so nothing changes unless you use it.
 - Every Latin, Greek and Cyrillic letter in Unicode, plus maths, arrows, music and other symbols.

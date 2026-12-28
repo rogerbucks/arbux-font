@@ -7,9 +7,10 @@ At weights 200, 400 and 800, for every pair of small letters a-z, and every acce
 2 Forms     the plain form ends each word, and a join never comes from a letter in BREAK
 3 Open      the round part of a b d e g o p q stays open in every form
 4 Letters   every joined form keeps the letter as it is: the top half of the plain form is still there
-5 Size      the web file is under LIMIT_KB
+5 Strokes   every join ends where the pen starts the next letter, or on its stroke on the way there (astray)
+6 Size      the web file is under LIMIT_KB
 """
-import glob, os, sys, unicodedata
+import glob, math, os, sys, unicodedata
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
@@ -22,7 +23,7 @@ from scipy.ndimage import label
 import build_joined as bj
 
 LIMIT_KB = 230
-KEEP = 0.94                      # share of the top half of a letter that its joined forms must cover
+KEEP = 0.94                      # share of the top half of a letter that its joined forms must cover; a little less for r, whose arm runs on into the join
 OPEN = 1500                      # square units of white, at least, inside a round letter
 WEIGHTS = (200, 400, 800)
 
@@ -49,6 +50,24 @@ class SkiaPen(BasePen):
     def _qCurveToOne(self, a, b): self.path.quadTo(*a, *b)
     def _curveToOne(self, a, b, c): self.path.cubicTo(*a, *b, *c)
     def _closePath(self): self.path.close()
+
+
+def astray(wght):
+    """Joins that end somewhere else than the pen starts the next letter."""
+    hand = bj.Hand(wght); bad = []
+    for c in bj.AZ:
+        st, cls = [s for s in hand.letter(c)[0] if s != "dot"], bj.ENTRY[c]
+        for high in (False, True):
+            if cls == "cross" and not high: continue                       # x and z are not joined to from the baseline
+            (x, y), angle = hand.land(cls, high); u, v = bj.direction(angle)
+            path = st[1 if high and cls == "bar" else 0].path()[0]           # from the top, t and f are entered along their bar
+            i = min(range(len(path)), key=lambda k: math.dist(path[k], (x, y)))
+            a, b = path[max(0, i - 1)], path[min(len(path) - 1, i + 1)]
+            start = math.dist(path[0], (x, y)) <= hand.w
+            back = ((b[0] - a[0]) * u + (b[1] - a[1]) * v) < -.3 * math.dist(a, b)      # the pen runs back along the stroke to its start
+            if math.dist(path[i], (x, y)) > hand.w or not start and not (back and cls in ("tall", "bar", "round", "ess")):
+                bad.append(f"at {wght}: the join into {c} from the {'top' if high else 'baseline'} ends away from the start of its stroke")
+    return bad
 
 
 def check(job):
@@ -92,7 +111,7 @@ def check(job):
         plain = top(c)
         for n in (f"{c}.{k}" for k in (*bj.CLASSES, "tee") if f"{c}.{k}" in gs):
             share = (plain & top(n)).sum() / plain.sum()
-            if share < KEEP: bad.append(f"{n} has lost part of its letter ({share:.0%} left)")
+            if share < KEEP - .06 * (c == "r"): bad.append(f"{n} has lost part of its letter ({share:.0%} left)")
     return [f"{tag}: {b}" for b in bad], len(tests)
 
 
@@ -102,7 +121,7 @@ def main(files=None):
         print("no Arbux Joined in build/var: run tools/build_joined.py"); return 1
     with Pool() as pool:
         done = pool.map(check, [(f, w) for f in files for w in WEIGHTS], chunksize=1)
-    bad = [b for r, _ in done for b in r]
+    bad = [b for r, _ in done for b in r] + [b for w in WEIGHTS for b in astray(w)]
     for f in files:
         web = f[:-4] + ".woff2"
         if os.path.exists(web) and os.path.getsize(web) > LIMIT_KB * 1024: bad.append(f"{os.path.basename(web)} is over {LIMIT_KB} KB")
