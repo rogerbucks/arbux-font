@@ -48,6 +48,8 @@ def main(base):
         stem = os.path.splitext(os.path.basename(f))[0]
         if f.startswith(("docs/scripts/", "docs/known-misses/")):
             out |= {stem} & set(scripts)
+        elif f.startswith("tools/han/") and stem.split("_")[-1].isdigit():      # tools/han/layout_<set>.txt and countries_<set>.txt
+            out |= {f"chinese_{stem.split('_')[-1]}"} & set(scripts)
         elif f.startswith("tools/signs/"):                  # tools/signs/<script>_<part>.txt
             out |= {s for s in scripts if stem.split("_")[0] == s}
         elif f.startswith("preview/") and f.endswith(".ttf"):

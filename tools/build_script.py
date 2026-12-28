@@ -238,7 +238,7 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
         g.recalcBounds(fb.font["glyf"])
         if g.numberOfContours:
             metrics[n] = (metrics[n][0], g.xMin)
-    fb.setupHorizontalMetrics(metrics); up, low = getattr(mod, "METRICS", (950, -250)); fb.setupHorizontalHeader(ascent=up, descent=low)
+    fb.setupHorizontalMetrics(metrics); up, low = (1075, -330) if getattr(mod, "VERTICAL", False) else getattr(mod, "METRICS", (950, -250)); fb.setupHorizontalHeader(ascent=up, descent=low)
     fb.setupNameTable({"familyName": family(script), "styleName": "Regular",
                        "copyright": "Copyright 2026 The Arbux Font Project Authors (https://github.com/rogerbucks/arbux-font)",
                        "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
@@ -248,6 +248,8 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
     if getattr(mod, "ONE_WIDTH", False):
         fb.font["OS/2"].panose.bFamilyType, fb.font["OS/2"].panose.bProportion = 2, 9      # every character has the same width
     fb.setupPost()
+    if getattr(mod, "VERTICAL", False):                     # the scripts that fill a square have the line height that Arbux Sans is moving to (nothing is cut off) and its underline; the other previews get them in a change of their own
+        bv.lines(fb.font, p.W, p.xh)
     fea = f"languagesystem DFLT dflt;\nlanguagesystem {TAGS[script]} dflt;\n" + (mod.RULES if hasattr(mod, "features") else getattr(mod, "FEATURES", ""))
     if mod.MARKS:
         fea += "table GDEF { GlyphClassDef [%s], , [%s], ; } GDEF;\n" % (" ".join(sorted(mod.LETTERS)), " ".join(sorted(mod.MARKS)))
@@ -273,6 +275,19 @@ def font_path(script):
     """Where the font of a script goes: a font with one drawing for every size has no size in its name."""
     one = re.search(r"^SIZES = \(16,\)", open(f"{os.path.dirname(os.path.abspath(__file__))}/script_{script}.py", encoding="utf8").read(), re.M)
     return f"{OUT}/{family(script).replace(' ', '')}[{'wght' if one else 'opsz,wght'}].ttf"
+
+
+def upright(path, woff2):
+    """The measures of vertical text, for scripts that fill a square: every character is as high as its square, 880 above the line to 120 below it, whatever the height of a line is."""
+    from fontTools.ttLib import newTable
+    f = TTFont(path); glyf, hm = f["glyf"], f["hmtx"].metrics; em = f["head"].unitsPerEm; top = 880
+    f["vmtx"] = vm = newTable("vmtx"); vm.metrics = {n: (em if hm[n][0] else 0, top - getattr(glyf[n], "yMax", top)) for n in f.getGlyphOrder()}
+    f["vhea"] = vh = newTable("vhea"); vh.tableVersion, vh.ascent, vh.descent, vh.lineGap = 0x00011000, em // 2, -em // 2, 0
+    vh.advanceHeightMax = em; vh.minTopSideBearing = vh.minBottomSideBearing = vh.yMaxExtent = 0      # recalculated on saving
+    vh.caretSlopeRise, vh.caretSlopeRun, vh.caretOffset, vh.metricDataFormat, vh.numberOfVMetrics = 0, 1, 0, 0, len(vm.metrics)
+    for i in range(4):
+        setattr(vh, f"reserved{i + 1}", 0)
+    f.save(path); f["post"].formatType = 3.0; f.flavor = "woff2"; f.save(woff2); return os.path.getsize(woff2)
 
 
 def _run(wo): return _job(wo)
@@ -303,13 +318,15 @@ def main(script):
     vf, _, _ = varLib.build(ds)
     if len(sizes) > 1:
         bv.add_avar(vf)
-    bv.add_stat(vf, False, len(sizes) > 1); bv.finalize(vf, family(script), "Regular", maker=False)   # maker details and underlines come to the previews in one change of their own
+    bv.add_stat(vf, False, len(sizes) > 1); bv.finalize(vf, family(script), "Regular", maker=getattr(mod, "VERTICAL", False))
     base = font_path(script)[:-4]
     os.makedirs(f"{OUT}/unslimmed", exist_ok=True)
     un = f"{OUT}/unslimmed/{os.path.basename(base)}.ttf"; vf.save(un)
     size, info = slim.slim(un, raw, f"{OUT}/masters/{script}-wght%d-opsz%d.ttf", base + ".woff2", base + ".ttf")
     if hasattr(mod, "finish"):
         size = mod.finish(base + ".ttf", base + ".woff2"); vf = TTFont(base + ".ttf")
+    if getattr(mod, "VERTICAL", False):
+        size = upright(base + ".ttf", base + ".woff2")
     print(f"{family(script)}: {len(vf.getBestCmap())} characters, {len(pairs)} kerning pairs, WOFF2 {size / 1024:.1f} KB", info)
     return base + ".ttf"
 

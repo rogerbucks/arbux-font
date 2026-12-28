@@ -181,6 +181,8 @@ small print values. None of them has been tested with readers. Sizes are at 100%
   Checks and status: `overseas-scripts.md`.
 - ✅ **Roger, 2026-12-27:** releases carry the previews as three separate downloads (living scripts, Chinese and Japanese, ancient and historic), marked as not
   yet checked by native readers. The main fonts don't change. 💡 Claude: which script goes in which download (`tools/build_previews.py`).
+- ✅ **Roger, 2026-12-28:** Chinese characters take the form of the reader's country ("All 10 please", idea 7). 💡 Claude: text of no known language gets the form of
+  China; Hong Kong gets that of Taiwan; differences of type style, such as the slant of the dot on 亠, stay alike (`overseas/country-shapes.md`).
 - ✅ **Roger, 2026-12-25:** every script in Unicode ("Fully unicode"), one after another. A plain text file beside each new
   script says what each character must look like, and the font is checked against it (`scripts/`).
 - ✅ **Roger, 2026-12-25:** Arabic goes in as it is, and drawn scripts are marked "For review" until native readers approve them.

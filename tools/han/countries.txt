@@ -1,0 +1,84 @@
+# Parts that countries draw differently. Each line is one family: part:who draws it so. C China, T Taiwan and Hong Kong, J Japan, K Korea.
+# Where a country has two (Japan keeps the old form in rarer characters), tools/han_countries.py takes the one that lies closest to the published form.
+# a+b: two parts that stand together in the layout. =c: the whole character c
+辶:CJ 辶.2:JK 辶.T:T
+令:C 令.J:JK 令.T:T
+今:C 今.T:TJK
+食:CJ 食.T:TKJ
+飠:CJK 飠.T:T 飠.K:KJ
+曾:CT 曾.J:JK
+兼:CTJ 兼.K:KJ
+匕:CJK 匕.T:T
+化:CJK 化.T:T
+死:CJK 死.T:T
+雨t:CJK 雨t.T:T
+雨:CJK 雨.T:T
+彐:CJ 彐.T:TKJ
+言:CT 言.J:JK
+穴t:C 穴t.J:JKT
+氐:TJK 氐.C:C
+直:JK 直.C:CT
+真:CT 真.J:JK 眞:JK
+具:CTK 具.J:J
+次:CJK 次.T:T
+夋:CT 夋.J:JK
+刃:C 刃.J:JTK
+甚:CT 甚.J:JK
+犮:C 犮.J:TJK
+羽:CJT 羽.K:KJ
+翏:CT 翏.K:KJ
+弱:CJT 弱.K:KJ
+骨:C 骨.J:JK 骨.T:T
+月:CTJK 月.T:T
+⺝:CJKT ⺝.T:T
+⺼:CJKT ⺼.T:T
+青:CJT 青.K:KJ
+礻:CTJ 礻.K:KJ
+户:C 戸.J:J 戶.T:TKJ
+一+尸w:J 户w.C:C 戶w.T:TK
+一+尸:J 户:C 戶.T:TK
+户w:C 戸w.J:J 戶w.T:TK
+戻:J 戻.C:CTK
+所:CTK 所.J:J
+㕣:CTJK 㕣.C:C 㕣.K:JK 㕣.T:T
+入:JTK 入.C:C
+函:CT 函.J:JK
+者:CJT 者.K:KJ
+包:CT 包.J:J
+角:C 角.J:JKT
+屯:CT 屯.J:JK
+俞:CT 俞.J:J 俞.K:KJ
+半:CJT 半.K:K
+半l:CK 半:JT 半l.K:K
+䒑+八:CTJK 䒑八.K:KJ
+䒑:CJT 䒑.K:KJ
+艹:CJK 艹.T:T
+与:CT 与.J:JK
+每:CTK 每.J:J
+麻w:CJ 麻w.T:TK
+己:CTJK 巳:T
+巳:CTJK 己:J
+爲:CT 爲.J:JK
+广+木l+木:CJ 麻w.T:TK
+口+天:C 吳.T:TK 呉.J:J
+戋:CT 㦮:JK
+夕+寸:CT 爫寸.J:JK
+术:CJ 朮:TKJ
+冬:CTJ 冬.K:KJ
+冂+一+一:CJK ⺝.T:T
+⺌:CTJ ⺌.K:KJ
+㫐l:CTJ 㫐l.K:KJ 㫐l.J:JK
+丷+冂:CTJK
+丷+酉:CTJ 酋.K:JK
+土+䒑:CTJK
+羊+丷+一:CTJK
+丷+一:CTJK 兹t.J:JTK
+丷:CTJK
+㒸:CTJ 㒸.K:KJ
+龹:CTJK 龹.K:KJ
+关:CTJK 关.K:KJ
+爫:CTJK 爫.K:KJ
+彐+氺:CJ 彔.J:JTK
+亅+丆:CT 才.J:JK
+=麻:CJ 麻.T:TK
+=画:CT 画.J:JK
