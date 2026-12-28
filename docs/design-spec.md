@@ -136,7 +136,7 @@ It covers small print too, with letters that are not joined and roomier spacing.
 - 💡 **Claude:** a family of its own, not a width setting inside Sans, so that Sans stays small. Drawn from the same skeletons by `tools/build_narrow.py`.
 - 💡 **Claude:** letters are 80% as wide as in Sans, with 80% of the room between them. The stroke is the same, a little less in the boldest weights.
 - 💡 **Claude:** accents, symbols, small figures and signs such as % and @ keep the width of Sans, because their gaps would close.
-- 💡 **Claude:** for short text where room is short. Sans stays the choice for reading: wide letters are a Roger rule (section 5). No reader has tested Narrow.
+- 💡 **Claude:** for short text where room is short, from 12px up. Smaller, a and e get too few pixels on an ordinary screen. Sans stays the choice for reading: wide letters are a Roger rule (section 5). No reader has tested Narrow.
 
 ### Arbux Math
 

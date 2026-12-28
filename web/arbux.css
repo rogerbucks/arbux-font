@@ -770,6 +770,54 @@ math {
   unicode-range: U+300-315, U+318-320, U+323-32A, U+32C-331, U+334-335, U+338-33D, U+342, U+345, U+35C, U+361, U+400-45F, U+490-493, U+496-49D, U+4A0-4A3, U+4AA-4AB, U+4AE-4B3, U+4B6-4BB, U+4C0-4C2, U+4CF-4D3, U+4D6-4DF, U+4E2-4F5, U+4F8-4F9, U+500-501, U+51A-51D;
 }
 @font-face {
+  font-family: 'Arbux Narrow';
+  src: url('../fonts/variable/ArbuxNarrow-Symbols[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2116, U+2126, U+2139, U+2150-215E, U+2189, U+2194-2199, U+21C4-21C5, U+21D0, U+21D2, U+21E2, U+2202, U+2206, U+220F, U+2211, U+221A, U+221E, U+2227-2228, U+222B, U+2302, U+2328, U+23F0-23F1, U+23F3, U+2460-2473, U+2500-2501, U+25A0-25A1, U+25B2-25B4, U+25B6, U+25BC-25BE, U+25C0, U+25C6-25C7, U+25CA-25CC, U+25CF-25D0, U+2600-2601, U+2605-2606, U+2610-2612, U+263C, U+2665, U+266A, U+2691, U+26A0-26A1, U+26F6, U+2709, U+270E, U+2715-2717, U+2726, U+275A, U+2764, U+27A1, U+27E6-27E7, U+27F6, U+2921-2922, U+29C9;
+}
+@font-face {
+  font-family: 'Arbux Narrow';
+  src: url('../fonts/variable/ArbuxNarrow-Greek[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+300-315, U+318-320, U+323-32A, U+32C-331, U+334-335, U+338-33D, U+342, U+345, U+35C, U+361, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE;
+}
+@font-face {
+  font-family: 'Arbux Narrow';
+  src: url('../fonts/variable/ArbuxNarrow-Cyrillic[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+300-315, U+318-320, U+323-32A, U+32C-331, U+334-335, U+338-33D, U+342, U+345, U+35C, U+361, U+400-45F, U+490-493, U+496-49D, U+4A0-4A3, U+4AA-4AB, U+4AE-4B3, U+4B6-4BB, U+4C0-4C2, U+4CF-4D3, U+4D6-4DF, U+4E2-4F5, U+4F8-4F9, U+500-501, U+51A-51D;
+}
+@font-face {
+  font-family: 'Arbux Narrow';
+  src: url('../fonts/variable/ArbuxNarrow-Italic-Symbols[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+2116, U+2126, U+2139, U+2150-215E, U+2189, U+2194-2199, U+21C4-21C5, U+21D0, U+21D2, U+21E2, U+2202, U+2206, U+220F, U+2211, U+221A, U+221E, U+2227-2228, U+222B, U+2302, U+2328, U+23F0-23F1, U+23F3, U+2460-2473, U+2500-2501, U+25A0-25A1, U+25B2-25B4, U+25B6, U+25BC-25BE, U+25C0, U+25C6-25C7, U+25CA-25CC, U+25CF-25D0, U+2600-2601, U+2605-2606, U+2610-2612, U+263C, U+2665, U+266A, U+2691, U+26A0-26A1, U+26F6, U+2709, U+270E, U+2715-2717, U+2726, U+275A, U+2764, U+27A1, U+27E6-27E7, U+27F6, U+2921-2922, U+29C9;
+}
+@font-face {
+  font-family: 'Arbux Narrow';
+  src: url('../fonts/variable/ArbuxNarrow-Italic-Greek[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+300-315, U+318-320, U+323-32A, U+32C-331, U+334-335, U+338-33D, U+342, U+345, U+35C, U+361, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE;
+}
+@font-face {
+  font-family: 'Arbux Narrow';
+  src: url('../fonts/variable/ArbuxNarrow-Italic-Cyrillic[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+300-315, U+318-320, U+323-32A, U+32C-331, U+334-335, U+338-33D, U+342, U+345, U+35C, U+361, U+400-45F, U+490-493, U+496-49D, U+4A0-4A3, U+4AA-4AB, U+4AE-4B3, U+4B6-4BB, U+4C0-4C2, U+4CF-4D3, U+4D6-4DF, U+4E2-4F5, U+4F8-4F9, U+500-501, U+51A-51D;
+}
+@font-face {
   font-family: 'Arbux Colour';
   src: url('../fonts/colour/ArbuxColour-Regular.woff2') format('woff2');
   font-weight: 200 800;

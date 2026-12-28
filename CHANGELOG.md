@@ -7,7 +7,7 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **Underlines and strike-through lines sit clear of the letters.** They used to be drawn on the baseline, touching the letters. They are now as thick as the letters' own stroke, in every weight.
 - **The text cursor leans with italic text.**
 - **The fonts name their maker,** and tell apps what kind of font they are, so that a stand-in font is a better match.
-- **New font, Arbux Narrow:** Arbux Sans in about four fifths of the room, for labels, tables and buttons. The strokes stay as thick; only the letters and the gaps are narrower. Every weight, upright and italic.
+- **New font, Arbux Narrow:** Arbux Sans in about four fifths of the room, for labels, tables and buttons from 12px up. The strokes stay as thick; only the letters and the gaps are narrower. Every weight, upright and italic.
 - **New font, Arbux Math:** for equations on web pages. Brackets, roots, arrows and sums grow with what they hold. One weight.
 - **Thinner strokes for dark backgrounds:** light text on dark looks bolder than it is. A new setting, grade (`GRAD`, 0 to -100), thins the strokes of Sans, Mono, Easy Read and Narrow without moving the text. On a web page, add `class="arbux-dark"`.
 - **Lined-up figures (`tnum`) have one width at every weight,** so a bold total sits under a regular column. They used to get wider as they got bolder.

@@ -69,7 +69,7 @@ Arbux Colour is a separate font, so nothing changes unless you ask for it: `font
 | **Arbux Sans**, with italics | Almost everything. Weight 200 to 800, and letters that adapt from 5 to 72px |
 | **Arbux Mono**, with italics | Code and columns: the same design in one fixed width |
 | **Arbux Easy Read**, with italics | Dyslexic readers, children and small print: b d p q are not mirror images, a simple a, and more room between letters and words. No settings needed |
-| **Arbux Narrow**, with italics | Labels, tables and buttons where room is short: about a fifth narrower, with the same stroke |
+| **Arbux Narrow**, with italics | Labels, tables and buttons where room is short, from 12px up: about a fifth narrower, with the same stroke |
 | **Arbux Math** | Equations on web pages: brackets, roots and sums grow with what they hold. One weight |
 | **Arbux Joined** | Joined-up school handwriting, from about 16px up. Latin letters only |
 | **Arbux Micro** | Crisp pixel text at 8px |
