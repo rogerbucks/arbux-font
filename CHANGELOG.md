@@ -7,6 +7,13 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **Underlines and strike-through lines sit clear of the letters.** They used to be drawn on the baseline, touching the letters. They are now as thick as the letters' own stroke, in every weight.
 - **The text cursor leans with italic text.**
 - **The fonts name their maker,** and tell apps what kind of font they are, so that a stand-in font is a better match.
+- **New font, Arbux Narrow:** Arbux Sans in about three quarters of the room, for labels, tables and buttons. The strokes stay as thick; only the letters and the gaps are narrower. Every weight, upright and italic.
+- **New font, Arbux Math:** for equations on web pages. Brackets, roots, arrows and sums grow with what they hold. One weight.
+- **Thinner strokes for dark backgrounds:** light text on dark looks bolder than it is. A new setting, grade (`GRAD`, 0 to -100), thins the strokes of Sans, Mono, Easy Read and Narrow without moving the text. On a web page, add `class="arbux-dark"`.
+- **Lined-up figures (`tnum`) have one width at every weight,** so a bold total sits under a regular column. They used to get wider as they got bolder.
+- **A slashed zero in Sans (`zero`),** off by default. Mono always has one.
+- **Letter forms for Romanian, Catalan, Dutch, Turkish and Bulgarian,** used when the text says which language it is in. No Bulgarian reader has checked them yet.
+- **Steadier web pages:** `arbux.css` has a stand-in for each font, a font the device already has, scaled to fit. Paragraphs then rarely change height when Arbux arrives: about 8 in 100 in our test, against 87.
 - **Look-alike letters now block a change on GitHub** instead of only warning.
 
 ## 0.500

@@ -42,6 +42,20 @@
   font-display: swap;
 }
 @font-face {
+  font-family: 'Arbux Narrow';
+  src: url('../fonts/variable/ArbuxNarrow[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Arbux Narrow';
+  src: url('../fonts/variable/ArbuxNarrow-Italic[opsz,wght].woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
   font-family: 'Arbux Joined';
   src: url('../fonts/variable/ArbuxJoined[wght].woff2') format('woff2-variations');
   font-weight: 200 800;
@@ -52,6 +66,15 @@
   font-family: 'Arbux Micro';
   src: url('../fonts/static/ArbuxMicro-Regular.woff2') format('woff2');
   font-display: swap;
+}
+@font-face {
+  font-family: 'Arbux Math';
+  src: url('../fonts/static/ArbuxMath-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+/* Equations (MathML) need a font that knows how to stack and stretch them. Words and labels stay in the page's own font. */
+math {
+  font-family: 'Arbux Math', math;
 }
 /* Stand-ins: a font that the device already has, scaled to the room that Arbux takes, so that the page doesn't jump when Arbux arrives.
      font-family: 'Arbux Sans', 'Arbux Sans Stand-in', sans-serif;

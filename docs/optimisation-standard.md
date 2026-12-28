@@ -22,7 +22,7 @@ every size from 5 to 72 px. Single-weight files are a separate output.
 
 ## Pass limits
 
-`tools/qa_optimise.py` checks the six variable fonts (Easy Read, made from Sans, has the same limits) and fails the build if any rule is broken.
+`tools/qa_optimise.py` checks the eight variable fonts (Easy Read, made from Sans, has the same limits) and fails the build if any rule is broken.
 
 | Rule | Limit |
 |---|---|
@@ -53,6 +53,6 @@ Font Bakery must also report no failures on the slimmed files.
 ## Running it
 
 ```sh
-python3 tools/qa_optimise.py            # every character at 11 weight and size settings, about 5 minutes
+python3 tools/qa_optimise.py            # every character at 14 weight, size and grade settings, about 5 minutes
 python3 tools/qa_optimise.py --step 5   # quicker look: every 5th character
 ```

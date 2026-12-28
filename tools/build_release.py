@@ -25,10 +25,10 @@ from webfonts import GROUPS, PARTS, parts, release_css
 ROOT, OUT = bv.ROOT, f"{bv.ROOT}/build/release"
 VERSION = f"{bv.VERSION:.3f}"
 REPO = "rogerbucks/arbux-font"
-VARIABLE = [f"{f}{i}[opsz,wght]" for f in ("ArbuxSans", "ArbuxMono", "ArbuxEasyRead") for i in ("", "-Italic")]
+VARIABLE = [f"{f}{i}[opsz,wght]" for f in ("ArbuxSans", "ArbuxMono", "ArbuxEasyRead", "ArbuxNarrow") for i in ("", "-Italic")]
 VARIABLE += ["ArbuxJoined[wght]"]
-STATIC = [f"{f}-{style_name(w, i)}" for f in ("ArbuxSans", "ArbuxMono", "ArbuxEasyRead", "ArbuxJoined") for i in (False, True) if not (i and f == "ArbuxJoined") for _, w in weights(f)]
-STATIC.append("ArbuxMicro-Regular")
+STATIC = [f"{f}-{style_name(w, i)}" for f in ("ArbuxSans", "ArbuxMono", "ArbuxEasyRead", "ArbuxNarrow", "ArbuxJoined") for i in (False, True) if not (i and f == "ArbuxJoined") for _, w in weights(f)]
+STATIC += ["ArbuxMicro-Regular", "ArbuxMath-Regular"]
 COLOUR = "ArbuxColour-Regular"
 INSTALL = f"""Arbux {VERSION}
 
@@ -60,7 +60,7 @@ def check(path):
     ps = next((ps[:-len(p) - 1] for p in PARTS if "[" in base and ps.endswith("-" + p)), ps)      # parts of the same font
     if "[" in base and "-" not in ps:
         ps += "-Regular"
-    family = {"ArbuxSans": "Arbux Sans", "ArbuxMono": "Arbux Mono", "ArbuxMicro": "Arbux Micro", "ArbuxEasyRead": "Arbux Easy Read", "ArbuxJoined": "Arbux Joined", "ArbuxColour": "Arbux Colour"}[ps.split("-")[0]]
+    family = {"ArbuxSans": "Arbux Sans", "ArbuxMono": "Arbux Mono", "ArbuxMicro": "Arbux Micro", "ArbuxEasyRead": "Arbux Easy Read", "ArbuxJoined": "Arbux Joined", "ArbuxNarrow": "Arbux Narrow", "ArbuxMath": "Arbux Math", "ArbuxColour": "Arbux Colour"}[ps.split("-")[0]]
     want = {3: f"{VERSION};ARBX;{ps}", 5: f"Version {VERSION}", 6: ps, 14: "https://openfontlicense.org"}
     bad += [f"{base}: name {i} is {name(i)!r}, expected {v!r}" for i, v in want.items() if name(i) != v]
     if (name(16) or name(1)) != family:
@@ -106,6 +106,9 @@ To use them:
   3. Use the fonts:         body {{ font-family: "Arbux Sans", sans-serif; }}
                             code {{ font-family: "Arbux Mono", monospace; }}
      For dyslexic readers and children, use "Arbux Easy Read" in place of "Arbux Sans". For joined-up handwriting, use "Arbux Joined".
+     Where room is short, use "Arbux Narrow". Equations written in MathML get "Arbux Math" by themselves.
+     To stop the page moving while a font loads, add its stand-in:   font-family: "Arbux Sans", "Arbux Sans Stand-in", sans-serif;
+     On a dark background, add class="arbux-dark": slightly thinner strokes, and nothing moves.
      For Arbux's own colour emoji, name that font first:   body {{ font-family: "Arbux Colour", "Arbux Sans", sans-serif; }}
 
 You don't need to pick files. Each font is stored in groups of characters, and a browser downloads only the groups a page uses.
@@ -155,7 +158,7 @@ def main(argv=None):
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(OUT)
     pack("TTF", ttf, INSTALL.format(
-        what="Arbux Sans, Arbux Mono, Arbux Easy Read and Arbux Joined, plus Arbux Micro, a pixel font for crisp 8px text, and Arbux Colour, every emoji in colour.",
+        what="Arbux Sans, Arbux Mono, Arbux Easy Read, Arbux Narrow and Arbux Joined, plus Arbux Micro, a pixel font for crisp 8px text, Arbux Math, for equations, and Arbux Colour, every emoji in colour.",
         which="Install one folder, not both, because the fonts share the same names:\n"
               "  variable/  every weight and size in one file per style. Best for current apps.\n"
               "  static/    one file per weight. For apps that don't support variable fonts. Arbux Micro is here.\n"
@@ -216,7 +219,9 @@ This is an early version, so letter shapes and spacing may still change before 1
 ## Known issues
 
 - In ExtraBold (800), small gaps get very narrow or close up in about 1,200 characters, mostly rare letters and symbols.
-- Arbux Easy Read and Arbux Joined are new, and no dyslexic readers, children or schools have tested them yet. Neither has been tried in Word.
+- No dyslexic readers, children or schools have tested Arbux Easy Read or Arbux Joined yet. Neither has been tried in Word.
+- Arbux Narrow, Arbux Math and the dark-background strokes (`GRAD`) are new, and no readers have tested them. Arbux Math has been tried in Chrome only, not in Word or TeX.
+- No Bulgarian reader has checked the Bulgarian letter shapes.
 - Changing the letter spacing of Arbux Joined can pull its joins apart.
 - In Word, Arbux Joined shows its letters unjoined until you select the text, open Font, then Advanced, and tick "Use Contextual Alternates". Word leaves that setting off.
 - The emoji have only been tested in Chrome's engine so far, not in Safari, Word or on a phone. Apps that can't show colour fonts draw them in one colour.

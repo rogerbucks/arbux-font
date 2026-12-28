@@ -1,6 +1,6 @@
 # Arbux design spec
 
-The reference for every change to Arbux Sans, Arbux Mono, Arbux Easy Read, Arbux Joined and Arbux Micro. If the fonts and this page disagree, one of
+The reference for every change to Arbux Sans, Arbux Mono, Arbux Easy Read, Arbux Joined, Arbux Narrow, Arbux Math and Arbux Micro. If the fonts and this page disagree, one of
 them is wrong: fix it or ask Roger.
 
 **Last updated:** 28 December 2026, after the review of release 0.500. Section 10's last column says which commit or date each result is from.
@@ -60,6 +60,7 @@ them is wrong: fix it or ask Roger.
 | Switch | What it does | For |
 |---|---|---|
 | `ss01` | d gets a tail and q a flick, so b/d and p/q aren't mirror images | Dyslexic readers |
+| `zero` | A slash in the 0 of Sans. Mono always has one (✅ Roger, 2026-12-28) | Codes and serial numbers |
 | `ss02` | Simpler, single-storey a | Children |
 | `ss03` | Shows a small frame for each hidden character: spaces with no width, joiners, direction marks, soft hyphens, tags and variation selectors (✅ Roger, 2026-12-26) | Spotting hidden text, which an AI can read |
 | `dlig` | Joins f to i or l. Sans only. Off by default, so the i keeps its dot (💡 Claude) | Display text |
@@ -69,6 +70,17 @@ because emoji and some scripts need these characters out of sight. On web pages 
 the everyday file, such as a Greek letter. The Hangul fillers are not covered, because Korean fonts need them.
 
 `ss01` changes shapes only. Arbux Easy Read has the same shapes with more spacing.
+
+**By language**, only when the text says which language it is in (`locl`, in `tools/local_forms.py`). ✅ **Roger, 2026-12-28:** build all ten design ideas of
+the review, this one included. 💡 **Claude** chose the forms:
+
+| Language | What changes |
+|---|---|
+| Romanian, Moldovan | ş ţ typed with a cedilla show the comma that the languages use |
+| Catalan | The dot of l·l sits close between its letters (not in Mono) |
+| Dutch | A stressed íj gets an accent on both letters |
+| Turkish, Azeri | The optional fi join is left out, because it hides the dot that tells i from ı |
+| Bulgarian | в г д ж и й к л п т ц ш щ ю in the Bulgarian shapes. ⏳ No Bulgarian reader has checked them |
 
 ### Arbux Easy Read
 
@@ -106,7 +118,32 @@ It covers small print too, with letters that are not joined and roomier spacing.
 - The joins are contextual alternates (`calt`). Word leaves those off, so there the letters stand apart until the user ticks "Use Contextual Alternates"
   under Font, Advanced. The release notes say so. Not tried in Word itself (review of 0.500, 2026-12-28).
 
+- 💡 **Claude, 2026-12-28, checked against UK handwriting (✅ Roger: UK, not Queensland):** the UK has no single letter model that Claude could find. Joined was
+  compared with Playwrite England, a free font drawn from research into the models that English schools teach. It is close to the semi-joined kind: b g j p q s y
+  don't join onwards in either. It differs in r (joins on there), f (goes below the line there) and in leaning and being wider. Nothing changed.
+
+### Arbux Narrow
+
+✅ **Roger, 2026-12-28:** a narrower Arbux, one of the review's ten design ideas.
+
+- 💡 **Claude:** a family of its own, not a width setting inside Sans, so that Sans stays small. Drawn from the same skeletons by `tools/build_narrow.py`.
+- 💡 **Claude:** letters are 80% as wide as in Sans, with 80% of the room between them. The stroke is the same, a little less in the boldest weights.
+- 💡 **Claude:** accents, symbols, small figures and signs such as % and @ keep the width of Sans, because their gaps would close.
+- 💡 **Claude:** for short text where room is short. Sans stays the choice for reading: wide letters are a Roger rule (section 5). No reader has tested Narrow.
+
+### Arbux Math
+
+✅ **Roger, 2026-12-28:** equations, one of the review's ten design ideas.
+
+- 💡 **Claude:** a font of its own, `tools/build_math.py`, made from the finished Sans with one weight. It adds the layout table (`MATH`) that browsers and equation
+  editors need, and taller or wider drawings of brackets, roots, sums, arrows and accents. Their stroke stays the same.
+- Tried in Chrome only. Not yet in Word, Safari, Firefox or TeX.
+
 ## 4. Weight
+
+- ✅ **Roger, 2026-12-28:** a dark-background weight. 💡 **Claude:** it is a setting called grade (`GRAD`), from 0 to -100. At -100 the stroke is 14 units thinner
+  (72 becomes 58 in Regular) and no letter gets wider or narrower, so text never moves. -50 is the suggested value on dark, and `.arbux-dark` in `web/arbux.css` sets it.
+  It is off unless an app or page asks for it. One extra master serves every weight and size. No reader has tested the amount.
 
 - ✅ **Roger:** the default is a light stroke. It is named Regular (400), so apps use it automatically.
 - ✅ **Roger:** all styles, with a continuous weight range. It runs from 200 to 800.
@@ -131,6 +168,7 @@ It covers small print too, with letters that are not joined and roomier spacing.
 - ✅ **Roger:** letters stay wide at every size, with strong kerning (pair-by-pair spacing).
 - ✅ **Roger:** changes with zoom are gradual. Lines may re-wrap gently, never all at once.
 - ✅ **Roger:** no grey bars in place of tiny text.
+- ✅ **Roger, 2026-12-28:** lined-up figures (`tnum`) have one width at every weight, so a bold total lines up with a regular column. They stay optional.
 - ✅ **Roger:** word spaces are wide enough to separate numbers. Figures and accented letters get extra room.
 - ✅ **Roger:** a and d in "Reading" sit closer still, by an extra 1.6% at full strength, in every weight. Roger has raised
   large-size spacing three times, so check "Reading" at 27, 36 and 54pt on every release.
@@ -280,6 +318,9 @@ small print values. None of them has been tested with readers. Sizes are at 100%
   Single-weight web files and the Obsidian theme hold the first character set in one file, without the groups that came later.
 - ✅ **Roger:** in Obsidian, Arbux is **its own theme**, separate from the ThoughtKnot plug-in.
   Install steps are in `obsidian/README.md`. This replaces the plan in `thoughtknot-integration.md`.
+
+- ✅ **Roger, 2026-12-28:** steadier page loading. `web/arbux.css` has a stand-in for each family: Arial, or Roboto on Android, scaled to the room that Arbux takes.
+  💡 **Claude** measured the amounts with `tools/fit_standin.js`: 8 in 100 paragraphs change height when Arbux arrives, against 87 without it.
 
 ### Optimisation standard for every major build
 

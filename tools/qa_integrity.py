@@ -30,7 +30,7 @@ KINDS = {"variable": ("build/var/*wght].woff2", "fonts/variable"), "static": ("b
 TRUSTED = ["dejavu/DejaVuSans.ttf", "liberation/LiberationSans-Regular.ttf", "dejavu/DejaVuSansMono.ttf", "liberation/LiberationMono-Regular.ttf"]
 MARGIN = 0.15            # a near tie is no sign of a swap. Tried on every weight: no false alarms, and any swap of two keys shows in Regular
 KEYS = [chr(c) for c in range(0x21, 0x7F)]
-TABLES = set("COLR CPAL GDEF GPOS GSUB HVAR MVAR OS/2 STAT avar cmap cvt fpgm fvar gasp glyf gvar head hhea hmtx loca maxp name post prep".split()) | {"CFF "}
+TABLES = set("COLR CPAL GDEF GPOS GSUB HVAR MATH MVAR OS/2 STAT avar cmap cvt fpgm fvar gasp glyf gvar head hhea hmtx loca maxp name post prep".split()) | {"CFF "}
 STYLE = r"((Extra)?(Light|Bold)|SemiBold|Medium|Regular|Roman|Italic|Micro|Caption|Text|Display)"
 NOTES = [r"Copyright 2026 The Arbux Font Project Authors \(https://github\.com/rogerbucks/arbux-font\)",
          r"The Arbux Font Project", r"https://github\.com/rogerbucks/arbux-font",        # who made it, and where (names 8 and 11)

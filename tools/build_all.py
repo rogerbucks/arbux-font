@@ -1,4 +1,4 @@
-"""Build every Arbux font in order: Sans (upright + italic), Mono, Narrow, Easy Read (from Sans), Joined, Micro, static + hinted,
+"""Build every Arbux font in order: Sans (upright + italic), Mono, Narrow, Easy Read (from Sans), Joined, Micro, static + hinted, Math,
 the web fonts split into groups of characters (tools/webfonts.py), Arbux Colour (emoji), Obsidian CSS, UFO sources (build/sources); copy the WOFF2 files into fonts/
 and redraw the README's pictures from them.
 After the variable fonts, the separation test runs (tools/qa_separation.py, report in build/qa/separation.txt);
@@ -11,7 +11,7 @@ import glob, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from multiprocessing import get_context
 from fontTools.ttLib import TTFont
-import build_var, build_mono, build_micro, build_static, build_colour, build_easy, build_joined, build_narrow, qa_colour, qa_joined, webfonts
+import build_var, build_mono, build_micro, build_static, build_colour, build_easy, build_joined, build_math, build_narrow, qa_colour, qa_joined, webfonts
 
 ROOT = build_var.ROOT
 
@@ -54,6 +54,7 @@ if __name__ == "__main__":
     separation()
     build_micro.main()
     build_static.main()
+    build_math.main()                       # from the finished Sans
     copy_woff2()
     build_colour.main()                     # after copy_woff2: signs that Arbux Sans has keep its drawing
     if not qa_colour.main():
