@@ -1,17 +1,21 @@
 """Build Arbux Joined: flowing school handwriting, for about 16px and up.
 
-Roger, 2026-12-26: letters redrawn to join naturally, a slight slant, smooth strokes and the roomiest of three spacings.
+Roger, 2026-12-28: the upright, narrower letters of semi-joined school handwriting, with joins a little lighter than the letters.
 
   Small letters  drawn here as pen strokes. A stroke thins a little on its way up to the right (THIN), as a pen does, so that
                  joins grow out of the letters and never look stuck on.
-  Joins          thin (JOIN), so that you can see what is letter and what is join, and written: each one carries on the letter's last
-                 stroke, easing off and pressing again like a pen (Roger, 2026-12-28).
+  Pen path       every letter is stored the way a hand writes it: its strokes in order and in their direction (Hand.letter). So its
+                 first point is where the pen starts.
+  Joins          a little lighter than the letters (JOIN), so that you can see what is letter and what is join, and written: each one
+                 runs from where the pen finishes a letter to where it starts the next, easing off and pressing again. Where the pen
+                 starts further on (b h k l f t at the top, a c d g o q s over the top), the join meets the stroke on the way there and
+                 the pen runs back along it. qa_joined.py checks this for every letter (astray).
   Forms          every joining letter has a plain form, for the end of a word, and one form for each way of entering the
                  next letter (LAND). The calt feature, which apps have on by default, picks the form.
-  Breaks         b g j p q r s y don't join to the next letter, and letters that end on the baseline don't join to x and z.
-  The rest       capitals, figures and signs come from the skeletons of Arbux Sans (glyphs.py), slanted and with round ends. Their
+  Breaks         b g j p q s y don't join to the next letter, and letters that end on the baseline don't join to x and z.
+  The rest       capitals, figures and signs come from the skeletons of Arbux Sans (glyphs.py), with round ends. Their
                  spacing and kerning come from its finished masters.
-  Axis           weight only. There is no separate italic, because the font already slants.
+  Axis           weight only. There is no italic.
   Contents       the first character set of webfonts.py without Greek and Cyrillic.
 
     python3 tools/build_joined.py       # after build_var.py
@@ -35,19 +39,19 @@ from build_weights_demo import AIRYK
 from skeleton import Dot
 
 FAMILY = "Arbux Joined"
-SLANT = 7.0          # degrees
+SLANT = 0            # degrees
 THIN = (.26, .40)    # how much thinner a stroke gets on its way up to the right, in Regular and in ExtraBold
-JOIN = .35           # how thick a join is where it is thinnest, as a share of the pen
+JOIN = .58           # how thick a join is where it is thinnest, as a share of the pen
 JOIN_MIN = 26        # but never below this width, or it would vanish in the light weights
 PEN = {200: 54, 400: 80, 800: 134}       # the pen, full width
 SIGN = {200: 51, 400: 74, 800: 118}      # the stroke of capitals and signs: the pen as its upright strokes come out
-HEIGHTS = dict(xh=545, cap=735, asc=775, desc=-262)
-SPACE = 300
-NEAR = {("gjqy", "j"): 90, ("bprs", "j"): 40, ("ry", "tf"): 35}                        # room for the tail of j and the bar of t
+HEIGHTS = dict(xh=520, cap=735, asc=775, desc=-262)
+SPACE = 262
+NEAR = {("gjy", "j"): 90, ("q", "j"): 125, ("bprs", "j"): 40, ("ry", "tf"): 35}                        # room for the tail of j and the bar of t
 AZ = "abcdefghijklmnopqrstuvwxyz"
-BREAK = set("bgjpqrsy")
-TOP = set("ovwf")    # these join from the top, the others from the baseline
-CLASSES = dict(stem="ijmnpru", tall="bhkl", bar="tf", round="acdgoq", eye="e", ess="s", tip="vwy", cross="xz")     # how a letter is entered
+BREAK = set("bgjpqsy")
+TOP = set("ovwfr")   # these join from the top, the others from the baseline
+CLASSES = dict(stem="ijmnpruy", tall="bhkl", bar="tf", round="acdgoq", eye="e", ess="s", tip="vw", cross="xz")     # how a letter is entered
 ENTRY = {c: k for k, cs in CLASSES.items() for c in cs}
 SPECIAL = {0xF8: "o", 0x111: "d", 0x127: "h", 0x131: "i", 0x142: "l", 0x167: "t"}  # ø đ ħ ı ł ŧ
 ENTERED = {0xDF: "tall", 0xFE: "tall", 0xF0: "round", 0x14B: "stem"}               # ß þ ð ŋ: joined to from the left only
@@ -133,13 +137,13 @@ class Hand:
         mix = lambda a, b: a + (b - a) * heavy
         self.thin = mix(*THIN) if heavy > 0 else THIN[0]
         self.X, self.A, self.D = HEIGHTS["xh"] - W, HEIGHTS["asc"] - W, HEIGHTS["desc"] + w
-        self.N, self.R, self.r = mix(338, 370), mix(184, 196), mix(94, 108)          # width of n, half width of o, the turn at the foot
+        self.N, self.R, self.r = mix(294, 322), mix(169, 180), mix(94, 108)          # width of n, half width of o, the turn at the foot
         self.cross = mix(150, 120)                                                   # how far t stands above its bar
         more = mix(0, 38)
-        self.low = {k: v + more for k, v in dict(stem=364, tall=368, bar=372, round=328, eye=328, ess=347, tip=340).items()}
-        self.high = {k: v + more for k, v in dict(stem=311, tall=316, bar=341, round=271, eye=256, ess=291, tip=301, cross=301).items()}
-        self.left = {k: v + mix(0, 20) for k, v in dict(stem=134, tall=134, bar=149, round=92, eye=92, ess=94, tip=79, cross=79).items()}
-        self.right = mix(135, 157)                                                   # room after a letter that doesn't join
+        self.low = {k: v + more for k, v in dict(stem=302, tall=306, bar=310, round=266, eye=266, ess=285, tip=326).items()}
+        self.high = {k: v + more for k, v in dict(stem=267, tall=272, bar=297, round=227, eye=212, ess=247, tip=257, cross=257).items()}
+        self.left = {k: v + mix(0, 20) for k, v in dict(stem=120, tall=120, bar=135, round=78, eye=78, ess=80, tip=65, cross=65).items()}
+        self.right = mix(121, 143)                                                   # room after a letter that doesn't join
 
     def on(self, a):
         """A point on the round letters at angle a, and the way the pen moves there going clockwise."""
@@ -155,7 +159,7 @@ class Hand:
             return dict(stem=((0, X * .97), 34), tall=((0, X * 1.02), 40), bar=((-N * .34, X), 6), round=self.on(112), eye=((R * .30, X * .47), 16),
                         ess=((N * .20, X * .93), 38), tip=((0, X), 30), cross=((0, X), 26))[cls]
         return dict(stem=((0, X * .95), 58), tall=((0, X), 58), bar=((0, X * .88), 58), round=self.on(141), eye=((R * .30, X * .47), 24),
-                    ess=((N * .05, X * .80), 70), tip=((N * .11, X * .77), 52))[cls]                # v w y: on the side of the first arm, so that its tip stays clear
+                    ess=((N * .05, X * .80), 70), tip=((0, X), 52))[cls]
 
     def letter(self, c):
         """Strokes of a letter without its ending, the right edge that spacing is measured from, and where its join starts."""
@@ -176,25 +180,26 @@ class Hand:
             return S(*top, (x + w, y), ((x + w, r * .42), (x + w + r * .38, 0), (x + w + r * .92, 0))), (x + w + r * .92, 0)
         if c in "ad": f, e = foot(2 * R, X if c == "a" else A); return [bowl(), f], 2 * R, e
         if c == "g": return [bowl(), S((2 * R, X), (2 * R, D * .45), ((2 * R, D * .86), (R * 1.6, D), (R, D)), ((R * .7, D), (R * .45, D * .96), (R * .28, D * .84)))], 2 * R, None
-        if c == "q": return [bowl(), S((2 * R, X), (2 * R, D + 60), ((2 * R, D + 8), (2 * R + 34, D - 4), (2 * R + 84, D + 34)))], 2 * R, None
+        if c == "q": return [bowl(), S((2 * R, X), (2 * R, D)), S((2 * R, D), (2 * R + 88, D + 104))], 2 * R, None                     # the tail flicks up
         if c in "bp": return [S((0, A if c == "b" else X), (0, 0 if c == "b" else D)), bowl(True)], 2 * R - 22, None
         if c == "c": return [S.oval(R, X / 2, R, X / 2, 45, 270)], 2 * R - 40, (R, 0)
         if c == "e":
             return [S((R * .30, X * .47), ((R * .9, X * .50), (R * 1.9, X * .54), (R * 1.9, X * .74)), ((R * 1.9, X * .92), (R * 1.4, X), (R * 1.06, X)),
                       ((R * .38, X), (0, X * .78), (0, X * .47)), ((0, X * .18), (R * .42, 0), (R * 1.12, 0)))], 2 * R - 38, (R * 1.12, 0)
-        if c == "o": return [S.oval(R, X / 2, R, X / 2, 0, 360)], 2 * R, self.on(58)[0]
+        if c == "o": return [S.oval(R, X / 2, R, X / 2, 60, 420)], 2 * R, self.on(58)[0]
         if c == "i": f, e = foot(0, X); return [f, "dot"], 0, e
-        if c == "j": return [S((0, X), (0, D * .5), ((0, D * .9), (-40, D), (-95, D))), "dot"], 0, None
+        if c == "j": return [S((0, X), (0, D * .45), ((0, D * .86), (-R * .4, D), (-R * .95, D)), ((-R * 1.1, D), (-R * 1.2, D * .97), (-R * 1.3, D * .90))), "dot"], 0, None
         if c == "l": f, e = foot(0, A); return [f], 0, e
         if c in "hn": a, e = arch(0, N); return [S((0, A if c == "h" else X), (0, 0)), a], N, e
         if c == "m": a, e = arch(N * .84, N * .84); return [S((0, X), (0, 0)), arch(0, N * .84, False), a], N * 1.68, e
         if c == "u":
             f, e = foot(N, X)
             return [S((0, X), (0, X * .38), ((0, X * .14), (N * .14, 0), (N * .42, 0)), ((N * .72, 0), (N * .98, X * .18), (N, X * .48))), f], N, e
-        if c == "r": return [S((0, X), (0, 0)), S((self.w * .14, X * .52), ((4 + self.w * .14, X * .82), (N * .24, X), (N * .48, X)), ((N * .56, X), (N * .62, X * .985), (N * .68, X * .95)))], N * .62 - 42, None
+        if c == "r": return [S((0, X), (0, 0)), S((self.w * .14, X * .52), ((4 + self.w * .14, X * .82), (N * .24, X), (N * .48, X)), ((N * .56, X), (N * .62, X * .985), (N * .68, X * .95)))], N * .62 - 14, (N * .46, X)
         if c == "t": f, e = foot(0, X + self.cross); return [f, S((-N * .34, X), (N * .31, X))], 0, e
         if c == "f":
-            return [S((0, 0), (0, A - 105), ((0, A - 30), (50, A), (110, A)), ((130, A), (148, A - 4), (162, A - 12))), S((-N * .30, X), (N * .36, X))], N * .30, (N * .36, X)
+            return [S((144, A - 14), ((130, A - 5), (112, A), (92, A)), ((40, A), (0, A - 30), (0, A - 100)), (0, D * .52), ((0, D * .84), (-14, D), (-50, D)),
+                      ((-68, D), (-85, D * .98), (-105, D * .90))), S((-N * .34, X), (N * .38, X))], N * .36, (N * .38, X)
         if c == "k": return [S((0, A), (0, 0)), S((N * .86, X), (N * .02, X * .40)), S((N * .30, X * .58), (N * .70, X * .17), ((N * .80, X * .05), (N * .92, 0), (N * 1.10, 0)))], N * .86, (N * 1.10, 0)
         if c == "s":
             W = N * .90
@@ -205,8 +210,10 @@ class Hand:
             for i in range(k):
                 a = i * w; st.append(S((a, X), (a + w * .46, X * .06), ((a + w * .485, 0), (a + w * .515, 0), (a + w * .54, X * .06)), (a + w, X)))
             return st, k * w, (k * w, X)
-        if c == "x": return [S((N * .90, X), (0, 0)), S((0, X), (N * .72, X * .16), ((N * .82, X * .05), (N * .92, 0), (N * 1.08, 0)))], N * .88, (N * 1.08, 0)
-        if c == "y": return [S((0, X), (N * .52, X * .04)), S((N * 1.02, X), (N * .42, D * .7), ((N * .34, D * .95), (N * .22, D), (N * .04, D)))], N * .95 - 42, None
+        if c == "x": return [S((0, X), (N * .72, X * .16), ((N * .82, X * .05), (N * .92, 0), (N * 1.08, 0))), S((N * .90, X), (0, 0))], N * .88, (N * 1.08, 0)
+        if c == "y":
+            return [S((0, X), (0, X * .38), ((0, X * .14), (N * .14, 0), (N * .42, 0)), ((N * .72, 0), (N * .98, X * .18), (N, X * .48))),
+                    S((N, X), (N, D * .45), ((N, D * .86), (N - R * .4, D), (N - R, D)), ((N - R * 1.3, D), (N - R * 1.55, D * .96), (N - R * 1.72, D * .84)))], N, None
         if c == "z": return [S((0, X), (N * .88, X)), S((N * .88, X), (0, 0)), S((0, 0), (N * .92, 0))], N * .84, (N * .92, 0)
 
     def join(self, c, cls, edge, a, st):
@@ -227,7 +234,9 @@ class Hand:
                 s.parts += [("L", foot, p), ("C", p, (p[0] + ax * X * .13, p[1] + ay * X * .13), (start[0] - N * .07, start[1]), start, 2)]
             elif c == "o":
                 start, first = self.on(64)[0], .78; s = Stroke(start); st.append(s); way = -50 if cls == "eye" else -24
-            else: way = -14 if cls == "eye" else -4
+            else:
+                way = -14 if cls == "eye" else -4
+                if c == "r": s.parts.pop()                   # the arm runs on into the join instead of ending in its drop
             n = math.hypot(b[0] - start[0], b[1] - start[1]); p, q = direction(way)
             c1, c2 = (start[0] + p * n * .40, start[1] + q * n * .40), (b[0] - u * n * .42, b[1] - v * n * .42)
         else:

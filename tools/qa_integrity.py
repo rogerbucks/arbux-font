@@ -29,6 +29,7 @@ KINDS = {"variable": ("build/var/*wght].woff2", "fonts/variable"), "static": ("b
          "colour": ("build/colour/*.woff2", "fonts/colour")}
 TRUSTED = ["dejavu/DejaVuSans.ttf", "liberation/LiberationSans-Regular.ttf", "dejavu/DejaVuSansMono.ttf", "liberation/LiberationMono-Regular.ttf"]
 MARGIN = 0.15            # a near tie is no sign of a swap. Tried on every weight: no false alarms, and any swap of two keys shows in Regular
+TAIL = {"Arbux Joined": (set("adhiklmntu"), 60)}      # letters with a tail at the end of a word, which moves their middle: set this much further right
 KEYS = [chr(c) for c in range(0x21, 0x7F)]
 TABLES = set("COLR CPAL GDEF GPOS GSUB HVAR MATH MVAR OS/2 STAT avar cmap cvt fpgm fvar gasp glyf gvar head hhea hmtx loca maxp name post prep".split()) | {"CFF "}
 STYLE = r"((Extra)?(Light|Bold)|SemiBold|Medium|Regular|Roman|Italic|Micro|Caption|Text|Display)"
@@ -43,10 +44,11 @@ COMMA_FOR_CEDILLA = {0x15E: 0x218, 0x15F: 0x219, 0x162: 0x21A, 0x163: 0x21B}
 DEFAULT_ON = {"ccmp", "locl", "rlig", "rclt", "rvrn", "calt", "liga", "clig", "init", "medi", "fina", "isol"}
 
 
-def picture(face, char, upem=100):
-    """How far each spot of a 48 x 64 cell is from the character's ink, with the cell set on the letter's middle and the baseline."""
+def picture(face, char, upem=100, aside=0):
+    """How far each spot of a 48 x 64 cell is from the character's ink, with the cell set on the letter's middle and the baseline.
+    aside: move the letter right by this much, in thousandths of the type size."""
     font = skia.Font(face, upem); path = font.getPath(font.unicharToGlyph(ord(char))); box = path.computeTightBounds()
-    s = skia.Surface(96, 128); c = s.getCanvas(); c.translate(48 - box.centerX(), 92); c.drawPath(path, skia.Paint(AntiAlias=True))
+    s = skia.Surface(96, 128); c = s.getCanvas(); c.translate(48 - box.centerX() + aside * upem / 1000, 92); c.drawPath(path, skia.Paint(AntiAlias=True))
     ink = s.makeImageSnapshot().toarray()[::2, ::2, 3] > 100
     return ink, np.minimum(distance_transform_edt(~ink), 12) if ink.any() else np.full(ink.shape, 12.0)
 
@@ -60,7 +62,8 @@ def shapes(path):
     font = TTFont(path)
     if not {ord(c) for c in KEYS} <= set(font.getBestCmap()) or "Micro" in font["name"].getDebugName(1):      # too few pixels to compare
         return []
-    ours = skia.Typeface.MakeFromFile(path); ours = [picture(ours, c) for c in KEYS]
+    tailed, by = TAIL.get(font["name"].getBestFamilyName(), ((), 0))
+    ours = skia.Typeface.MakeFromFile(path); ours = [picture(ours, c, aside=by if c in tailed else 0) for c in KEYS]
     found = [p for t in TRUSTED for p in glob.glob(f"/usr/share/fonts/**/{t}", recursive=True)]
     if len(found) < 2:
         return ["no published fonts to compare with: install fonts-dejavu-core and fonts-liberation"]

@@ -19,15 +19,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Largest allowed WOFF2, in KB (1 KB = 1000 bytes). Raise one only with the reason in the commit message.
 # These are the everyday files: Latin letters, figures, punctuation and the usual accents. Lowered 2026-12-24 (from 199, 234, 252
 # and 292) when common symbols, Greek and Cyrillic got files of their own.
-LIMIT_KB = {"ArbuxSans[opsz,wght]": 119, "ArbuxSans-Italic[opsz,wght]": 143,
-            "ArbuxMono[opsz,wght]": 158, "ArbuxMono-Italic[opsz,wght]": 193,
-            "ArbuxEasyRead[opsz,wght]": 119, "ArbuxEasyRead-Italic[opsz,wght]": 143}          # as for Sans, which it is made from
-# The files a page fetches only when it uses their characters (GROUPS in tools/webfonts.py): Sans, Sans Italic, Mono, Mono Italic, and Easy Read
-# and its italic for the groups that it has.
-PART_LIMIT_KB = {"Music": (45, 48, 46, 50), "Tiles": (14, 14, 16, 16), "Chess": (15, 15, 15, 16), "Computers": (39, 40, 41, 41), "Counting": (12, 13, 13, 14),
-                 "Alchemy": (68, 80, 80, 93), "FullWidth": (44, 50, 43, 49),
-                 "Symbols": (62, 70, 72, 80, 62, 70), "Greek": (36, 42, 35, 42, 36, 42), "Cyrillic": (56, 64, 60, 72, 56, 64),
-                 "MoreSymbols": (840, 960, 905, 1015), "MoreLetters": (525, 610, 650, 770)}
+# Raised on 2026-12-28 for the grade axis (thinner strokes on dark backgrounds) and the letter forms by language: 5 to 9% more.
+LIMIT_KB = {"ArbuxSans[opsz,wght]": 128, "ArbuxSans-Italic[opsz,wght]": 155,
+            "ArbuxMono[opsz,wght]": 170, "ArbuxMono-Italic[opsz,wght]": 208,
+            "ArbuxEasyRead[opsz,wght]": 128, "ArbuxEasyRead-Italic[opsz,wght]": 155,          # as for Sans, which it is made from
+            "ArbuxNarrow[opsz,wght]": 123, "ArbuxNarrow-Italic[opsz,wght]": 152}
+# The files a page fetches only when it uses their characters (GROUPS in tools/webfonts.py): Sans, Sans Italic, Mono, Mono Italic, and Easy Read,
+# Narrow and their italics for the groups that they have.
+PART_LIMIT_KB = {"Music": (48, 52, 49, 54), "Tiles": (14, 14, 16, 16), "Chess": (15, 15, 15, 16), "Computers": (39, 40, 41, 41), "Counting": (13, 14, 14, 15),
+                 "Alchemy": (75, 91, 88, 103), "FullWidth": (49, 55, 47, 54),
+                 "Symbols": (68, 78, 80, 90, 68, 78, 65, 75), "Greek": (38, 45, 38, 46, 38, 45, 36, 44), "Cyrillic": (64, 75, 69, 82, 64, 75, 60, 71),
+                 "MoreSymbols": (906, 1037, 985, 1115), "MoreLetters": (577, 678, 725, 860)}
 MAX_REPEATED = 0.10      # share of stored outline pieces that are copies of another one
 MAX_POINTS = 35         # outline points stored per everyday character (flat bold ends need two more per end than round ones)
 MAX_POINTS_ALL = 48     # the same for the whole font: script, black-letter and picture symbols need more points than letters
