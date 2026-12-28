@@ -77,7 +77,6 @@ MARKS_ = {
 ABOUT = "Khojki letters are soft curves that stand on the line and are about as tall as capitals, without a line along the top. Vowel signs stand above, below or after the letter."
 alphabet(globals(), FORMS, words=NOTES, bold=0.8, high=0.98, depth=0.35, marks=MARKS_, pairs=lambda a, b: False, stack=(0x11235, [0x11226], 0.55, {0x11226: "M 0 0 L .75 .62"}))
 GALLERY = ("South Asia", None, "𑈉𑈲𑈐𑈈𑈮")
-METRICS = (1510, -480)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in FORMS if 0x11208 <= u < 0x1122C or u == 0x1123F]; _words += " " + " ".join(l + m for l in _c for m in _m) + " " + " ".join(l + chr(v) for l in _c for v in (0x1122C, 0x1122D, 0x1122E, 0x11232, 0x11233, 0x11235)) + " " + " ".join(l + "𑈵𑈦" for l in _c)

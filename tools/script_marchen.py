@@ -80,7 +80,6 @@ MARKS_ = {
 }
 ABOUT = "Marchen letters are built from square bars and stems and are as tall as capitals. A second consonant stands under the first, and has a code point of its own. Vowel signs stand below, above or beside the letter."
 alphabet(globals(), FORMS, words=NOTES, bold=0.5, high=1.0, depth=0.35, marks=MARKS_, pairs=lambda a, b: False)
-METRICS = (1410, -1000)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0x11C72, 0x11C90)]; _words += " " + " ".join(l + _m[(i * 7 + j) % len(_m)] for i, l in enumerate(_c) for j in range(4))

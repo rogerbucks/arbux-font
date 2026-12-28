@@ -12,7 +12,6 @@ from loops import K, feet, head, loop, loose, wide
 COMPOSED = {}
 LETTERS, MARKS, letter, mark = lp.alphabet()
 KERNED = [*range(0xE01, 0xE31), 0xE32, 0xE33, *range(0xE40, 0xE47)]
-METRICS = (1060, -330)
 SPACE = 1.00
 
 

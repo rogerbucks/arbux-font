@@ -83,7 +83,6 @@ MARKS_ = {
 ABOUT = "Sundanese letters are leaning strokes with square corners, as tall as capitals. Vowel signs stand above, below or beside the letter."
 alphabet(globals(), FORMS, words=NOTES, bold=0.82, high=0.92, depth=0.35, marks=MARKS_, pairs=lambda a, b: a not in (0x1B84, 0x1B85, 0x1B87, 0x1B90, 0x1B94, 0x1BB2, 0x1BB3, 0x1BB6, 0x1BB9) and b != 0x1BBF)
 LEANING = 120                                              # see varstroke.py
-METRICS = (1010, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _words += " " + " ".join(l + m for l in _l[:30] if l != "᜕" for m in _m)

@@ -107,7 +107,6 @@ halves(globals(), 0x11D97, """
 11D89 / G M .00 .95 L 1.21 .95 E J .00 .95 1.21 .95 M .18 .71 C .23 .76 .29 .77 .35 .77 C .55 .77 .62 .64 .62 .42 C .62 .21 .52 .10 .34 .10 C .25 .10 .18 .13 .12 .19 M 1.04 0.62 C 1.02 0.55 1.00 0.49 0.98 0.44 C .94 .33 .92 .28 .92 .21 C .92 .15 .95 .12 .99 .12 C 1.05 .12 1.09 .16 1.09 .22 C 1.09 .33 1.03 .41 .89 .42 L .62 .42 / without the top of its right stem
 """, bold=0.68, high=0.98, depth=0.35, pairs=lambda a, b: False, always=tuple(u for u, t in FORMS.items() if "J " in t))
 ATTACHED = {"uni11D90", "uni11D91"}                          # these two rise out of the line
-METRICS = (1410, -480)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0x11D6C, 0x11D8A)]; _words += " " + " ".join(l + m for l in _c for m in _m)

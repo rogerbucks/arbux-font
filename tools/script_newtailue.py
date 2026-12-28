@@ -91,7 +91,6 @@ FORMS, NOTES = table("""
 """)
 ABOUT = "New Tai Lue letters are round and stand on the line at small-letter height. Many have a tail below the line, and some rise far above it. Vowel signs stand beside their letter."
 alphabet(globals(), FORMS, words=NOTES, bold=0.72, high=0.78, depth=0.35)
-METRICS = (1010, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 QA = dict(

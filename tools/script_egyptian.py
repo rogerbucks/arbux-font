@@ -9,7 +9,6 @@ from signs import load_once, parts, samples, sign_script, strokes
 
 SCRIPT = dict(tag="egyp", name="Egyptian Hiero")
 GALLERY = ("Africa", "Ancient Egyptian. Signs stack into groups, stand inside name rings, turn round and show damage when the layout codes ask for it", None)
-METRICS = (1050, -250)
 OPT = dict(high=1.3, width=(0.64, 0.255))
 FORMS = sign_script(globals(), "egyptian", side=0.8, **OPT)
 ABOUT = "Egyptian hieroglyphs are pictures of people, gods, animals, plants, buildings and tools. People and animals look to the left."

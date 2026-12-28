@@ -11,7 +11,6 @@ from signs import load_once, parts, samples, sign_script, strokes
 
 SCRIPT = dict(tag="sgnw", name="SignWriting")
 GALLERY = ("Americas", "Writes the hands, face and movements of sign languages. Hands and arrows turn and fill as they are typed. They stand in a row here: placing them above and beside one another needs SignWriting software", None)
-METRICS = (1000, -490)
 FACE = (*range(0x1DA00, 0x1DA37), *range(0x1DA3B, 0x1DA6D), 0x1DA75, 0x1DA84)      # laid over the head or body before them
 OPT = dict(high=1.45, width=(0.7, 0.4), drop=20)
 FORMS = sign_script(globals(), "signwriting", side=0.6, over=FACE, **OPT)

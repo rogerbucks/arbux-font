@@ -20,7 +20,6 @@ class K(hg.K):
 
 LETTERS, MARKS, letter, mark, add = hg.alphabet(K)
 COMPOSED = {}
-METRICS = (1010, -410)
 SPACE = 0.80
 SIDES = 0.92                                               # side space, as a factor of Arbux Sans
 

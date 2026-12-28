@@ -84,7 +84,6 @@ MARKS_ = {
 }
 ABOUT = "Dives Akuru letters are wide and flowing, and many go below the line. Many start from a dot. Vowel signs stand before or after the letter."
 alphabet(globals(), FORMS, words=NOTES, bold=0.68, high=0.95, depth=0.35, marks=MARKS_, pairs=lambda a, b: False)
-METRICS = (1660, -1110)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _k = [chr(u) for u in range(0x1190C, 0x11930) if u in FORMS]; _v = [chr(u) for u in (0x11930, 0x11931, 0x11932, 0x11933, 0x11934, 0x11935, 0x1193D, 0x11940, 0x11942)]

@@ -67,7 +67,6 @@ def kern_group(name):
 GROUPS, WIDE = {}, set()
 OWN_KERN = {f"uni{u:04X}" for u in (0x622, 0x623, 0x624, 0x625, 0x629, 0x62B, 0x62A, 0x630, 0x632, 0x688, 0x691, 0x698)}      # common letters under a wide sign: kerned one by one
 KERN_TO = ("alef", "alef")                                # the gap between two alefs is the one to match
-METRICS = (1150, -600)                                     # taller lines than Latin: vowel marks stand above and below
 
 
 def height(P): return P.xh

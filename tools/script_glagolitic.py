@@ -116,7 +116,6 @@ def _fine(st):                                              # the letters above 
 
 for _n, (_u, _side, _f) in list(MARKS.items()):
     MARKS[_n] = (_u, _side, lambda P, f=_f: _fine(f(P)))
-METRICS = (1410, -410)
 FACTS = {0x2C2F: ("under left/middle", "normal", "yes", "1"), 0x2C5F: ("under left/middle", "normal", "yes", "1")}      # from the Unicode chart: no published outline font has them
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))

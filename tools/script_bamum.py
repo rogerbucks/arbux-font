@@ -753,7 +753,6 @@ LETTERS, TUCK = (globals()[n] for n in ("LETTERS", "TUCK"))      # made by alpha
 for (_a, _b), _signs in STROKES.items():
     for _c in _signs:
         _n = f"uni{ord(_c):04X}"; LETTERS[_n] = (ord(_c), _picture(LETTERS[_n][1], _a, _b))
-METRICS = (1110, -260)
 PICTURES = dict.fromkeys(range(0x16800, 0x16A39), 12)       # the older stages are small pictures: see facts() in tools/make_description.py
 TUCK["uni169F7"] = (-.1, -.1)                               # a flower whose petals point at its neighbours: a little more room
 _l = [chr(u) for u in FORMS]; _m = [chr(u) for u in MARKS_]

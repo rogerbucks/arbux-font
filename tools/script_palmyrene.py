@@ -42,7 +42,6 @@ FORMS, NOTES = table("""
 """)
 ABOUT = "Palmyrene letters are round pen strokes with curling feet, a little lower than capitals, written from right to left. Two ornaments stand between texts, and the last seven signs are numbers."
 alphabet(globals(), FORMS, words=NOTES, bold=0.72, depth=0.35, pairs=lambda a, b: False)
-METRICS = (1010, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 QA = dict(

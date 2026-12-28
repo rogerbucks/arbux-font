@@ -103,7 +103,6 @@ alphabet(globals(), FORMS, words=NOTES, bold=0.72, high=1.0, depth=0.35, marks=M
 MARKS = globals()["MARKS"]; MARKS["uni0732.low"] = (None, "bot", MARKS["uni073C"][2])      # the stroke below: set at the foot of each letter
 FEATURES = "feature ccmp {\n sub uni0732 by uni0732 uni0732.low;\n} ccmp;\n" + globals()["FEATURES"]
 LEANING = 140                                              # see varstroke.py
-METRICS = (1210, -610)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [c for c in _l if c.isalpha()]; _words += " " + " ".join("".join(l + _m[(i * 3 + j) % len(_m)] for j, l in enumerate(_c[i:i + 3])) for i in range(0, 33, 3))
