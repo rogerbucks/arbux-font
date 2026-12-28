@@ -14,6 +14,8 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **A slashed zero in Sans (`zero`),** off by default. Mono always has one.
 - **Letter forms for Romanian, Catalan, Dutch, Turkish and Bulgarian,** used when the text says which language it is in. No Bulgarian reader has checked them yet.
 - **Steadier web pages:** `arbux.css` has a stand-in for each font, a font the device already has, scaled to fit. Paragraphs then rarely change height when Arbux arrives: about 8 in 100 in our test, against 87.
+- **Chinese characters follow the language of the text.** The previews Chinese 1 to 5 now hold the forms of Taiwan, Japan and Korea beside those of China, 3,900 drawings more, for characters such as 直, 骨, 令 and 角. Before, they mixed the styles. Not checked by native readers yet.
+- **Chinese, Japanese and Korean previews carry the measures of vertical text,** and have the underline of Arbux Sans and a taller line, 1.405 times the size, so that nothing is cut off.
 - **Arbux Joined is redrawn** with the upright, narrower letters of semi-joined school handwriting. The joins are a little lighter than the letters and end where the pen starts the next letter, and r joins on. Letters of one language, such as ß, þ, æ, œ and ł, follow the handwriting taught in that country's schools.
 - **Look-alike letters now block a change on GitHub** instead of only warning.
 - **Letters that looked alike are further apart:** the bar | is taller than l, the bold 0 of Arbux Mono is narrower than O, its bold 5 differs more from S, and the capital I of Arbux Micro no longer reads as J.

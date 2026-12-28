@@ -13,6 +13,7 @@ GALLERY = ("East Asia", "Japanese", "かな")
 LETTERS, MARKS, COMPOSED, SIDES, WORDS = {}, {}, {}, {}, {}
 KERNED = []
 METRICS = (1000, -250)
+VERTICAL = True
 SMALL, HALF = (13, 24, 87, 98), (3, 0, 47, 100)
 WIDTH = {}
 BLEED = {"50,0 50,100", "0,94 26,94; 38,94 62,94; 74,94 100,94", "0,94 40,94; d.9 50,94; 60,94 100,94", "0,10 26,10; 38,10 62,10; 74,10 100,10", "0,10 40,10; d.9 50,10; 60,10 100,10"}                                   # lines that run on into the next square
@@ -123,7 +124,11 @@ for _u, _c in zip(range(0xFE39, 0xFE45), "〔〕【】《》〈〉「」『』")
     FORMS[_u] = VERT[_c]
 for _u, _p in FORMS.items():
     add(_u, _p)
-FEATURES = "".join(f"feature {t} {{\n" + "".join(f" sub uni{ord(c):04X} by uni{ord(c):04X}.vert;\n" for c in VERT) + f"}} {t};\n" for t in ("vert", "vrt2"))
+# Taiwan and Hong Kong set the comma and the full stop in the middle of the square, also in vertical text
+MIDDLE = {"、": (29, -29, 129, 71), "。": (29, -31, 129, 69)}
+for _c, _b in MIDDLE.items():
+    add(None, [(BASE[_c], _b)], name=f"uni{ord(_c):04X}.t")
+FEATURES = "languagesystem hani dflt;\nlanguagesystem hani ZHT;\nlanguagesystem hani ZHH;\nfeature locl {\n script hani;\n" + "".join(f" language {t};\n" + "".join(f"  sub uni{ord(c):04X} by uni{ord(c):04X}.t;\n" for c in MIDDLE) for t in ("ZHT", "ZHH")) + "} locl;\n" + "".join(f"feature {t} {{\n" + "".join(f" sub uni{ord(c):04X} by uni{ord(c):04X}.vert;\n" for c in VERT) + f"}} {t};\n" for t in ("vert", "vrt2"))
 
 # ---------------------------------------------------------------- what each character must look like, and the settings for the checks
 COUNT = dict(zip("あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわゐゑをん", map(int, "322233413231231421124322131414323233222212121131")))
