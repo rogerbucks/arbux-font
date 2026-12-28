@@ -315,12 +315,12 @@ CREDIT = "Designed & directed by Roger Bucks, drawn with Claude"      # name 9, 
 VENDOR = "NONE"
 
 
-def ink_range(font, corners=True):
+def ink_range(font):
     """Lowest and highest ink of any glyph, also in the lightest and boldest weight at the smallest and largest size:
     Windows clips there (usWinAscent, usWinDescent), and bold accents below a letter reach furthest."""
     from fontTools.pens.boundsPen import BoundsPen
     places = [None]
-    if corners and "fvar" in font:
+    if "fvar" in font:
         axes = {a.axisTag: (a.minValue, a.maxValue) for a in font["fvar"].axes}
         sizes = axes.get("opsz", (None,))
         places += [{"wght": w, **({"opsz": o} if o is not None else {})} for w in axes.get("wght", ()) for o in sizes]
@@ -334,7 +334,7 @@ def ink_range(font, corners=True):
     return y0, y1
 
 
-def finalize(font, family, style, ps_family=None, maker=True, credit=True):
+def finalize(font, family, style, ps_family=None, maker=True):
     """Release metadata shared by every Arbux build (Font Bakery: names, version, code pages,
     win metrics from real bounds, no Mac names, smart dropout + gasp for crisp small sizes).
     maker: also the maker's name and code, the kind of font (PANOSE) and the slope of the text cursor in italics."""
@@ -345,15 +345,14 @@ def finalize(font, family, style, ps_family=None, maker=True, credit=True):
     nm = font["name"]
     nm.removeNames(platformID=1)
     full = family + ("" if style == "Regular" else " " + style)
-    for nid, val in [(1, family), (2, style), (3, f"{VERSION:.3f};{VENDOR if maker and credit else 'ARBX'};{ps}"), (4, full),
+    for nid, val in [(1, family), (2, style), (3, f"{VERSION:.3f};{VENDOR};{ps}"), (4, full),
                      (5, f"Version {VERSION:.3f}"), (6, ps)]:
         nm.setName(val, nid, 3, 1, 0x409)
     font["head"].fontRevision = VERSION
+    nm.setName(CREDIT, 9, 3, 1, 0x409)
     if maker:
         nm.setName(MAKER, 8, 3, 1, 0x409); nm.setName(MAKER_URL, 11, 3, 1, 0x409)
-        if credit:                                          # credit=False: the saved preview fonts, until they are next rebuilt (issue 140)
-            nm.setName(CREDIT, 9, 3, 1, 0x409)
-        font["OS/2"].achVendID = VENDOR if credit else "ARBX"
+        font["OS/2"].achVendID = VENDOR
         pan = font["OS/2"].panose
         if not pan.bFamilyType:                             # Latin text, sans-serif with even strokes: apps use it to pick a stand-in
             pan.bFamilyType, pan.bSerifStyle = 2, 11
@@ -373,12 +372,7 @@ def finalize(font, family, style, ps_family=None, maker=True, credit=True):
     os2.fsType = 0                                         # installable embedding: the OFL allows it without limits
     os2.recalcCodePageRanges(font)
     os2.recalcUnicodeRanges(font)
-    if credit:
-        y0, y1 = ink_range(font)
-    else:                                                  # the saved preview fonts keep the default master's reach plus 10% until their rebuild
-        y0, y1 = ink_range(font, corners=False)
-        if "fvar" in font:
-            y1, y0 = y1 * 1.1, y0 * 1.1
+    y0, y1 = ink_range(font)
     step = lambda v: int(math.ceil(v / 50.0) * 50)      # whole 50s, so every font of the family gets the same value
     os2.usWinAscent = max(os2.usWinAscent, step(y1)); os2.usWinDescent = max(os2.usWinDescent, step(-y0))
     font["hhea"].ascent, font["hhea"].descent, font["hhea"].lineGap = os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap
