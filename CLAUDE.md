@@ -12,14 +12,15 @@ Original open font family: Arbux Sans, Mono, Easy Read, Joined and Micro. Main t
 - Full build: `python3 tools/build_all.py`. It takes about 10 minutes, so run it in the background.
 - Release: `docs/releases.md`. A draft can be made any time; publish it only when Roger asks. Never push a `v*` tag.
 - Look-alike letters: `python3 tools/qa_confusables.py [font file]`, on each font in `build/var/`. The full build doesn't include it, and GitHub blocks on it. Known results: `tools/qa_confusables_known.txt`.
-- One overseas script, built and checked as GitHub does it: `python3 tools/check_script.py <name>`. Add `--save` once, when the work is ready, to put its font in `preview/`.
+- One overseas script, built and checked as GitHub does it: `python3 tools/check_script.py <name>`. Add `--save` when its set of characters changed: it updates `docs/preview-characters.txt`.
+- Preview fonts are downloads, never committed: `python3 tools/previews.py get` puts the newest set in `preview/`. The Previews workflow builds a new set every night from `main`, or when run by hand.
 - Hidden, swapped or altered characters: `python3 tools/qa_integrity.py`. It fails if `fonts/` differs from what `tools/` builds.
 - Font Bakery: `fontbakery check-universal`, with Sans and Mono in separate runs. A mixed run fails on family names.
 
 ## Gotchas
 - Arbux Easy Read has no drawings of its own: `tools/build_easy.py` makes it from the finished Sans, so rebuild it after any change to Sans.
 - Arbux Joined draws its own small letters in `tools/build_joined.py`. Its capitals and signs come from the skeletons of Sans, and their spacing from the masters of Sans. Rebuild it after any change to Sans, then run `python3 tools/qa_joined.py`.
-- `fonts/` and `preview/` are build output. Edit `tools/` and rebuild. If fonts conflict in a merge, rebuild instead of picking a side.
+- `fonts/` is build output. Edit `tools/` and rebuild. If fonts conflict in a merge, rebuild instead of picking a side.
 - Don't change an arc's angular span between weights. It breaks the variable font. Change radii or positions.
 - In `tools/symbols.py`, don't put a helper function directly after an `@sym` line. The decorator registers the helper instead of the symbol.
 

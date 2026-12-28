@@ -9,7 +9,7 @@ Installable fonts and editable design files are attached to each
 | `Arbux-<version>-OTF.zip` | Single-weight OpenType (CFF) fonts, for design and print apps |
 | `Arbux-<version>-WOFF2.zip` | Web fonts, the same designs as `fonts/` |
 | `Arbux-<version>-sources.zip` | Every master as a UFO (`.ufoz`), with designspace files |
-| `Arbux-<version>-Preview-Living-scripts.zip`, `-Preview-Chinese-and-Japanese.zip`, `-Preview-Ancient-and-historic.zip` | The overseas scripts in `preview/`, which native readers have not approved yet. Each zip has a list of its fonts and their known weak spots |
+| `Arbux-<version>-Preview-Living-scripts.zip`, `-Preview-Chinese-and-Japanese.zip`, `-Preview-Ancient-and-historic.zip` | The overseas scripts, which native readers have not approved yet. Each zip has a list of its fonts and their known weak spots |
 
 Each zip carries the licence. The TTF and OTF zips also have install steps.
 
@@ -63,10 +63,21 @@ folder. A new family joins the page by itself. The run stops if a letter's merge
 ## The previews
 
 ✅ Roger, 2026-12-27: overseas previews go into the release as three separate downloads, clearly marked, and the main fonts stay as they are.
-`tools/build_previews.py` takes the fonts from `preview/`, gives them the release's version and writes both lists from `docs/`, so nothing is kept up by hand. A new script
-goes with the living ones unless the file names it as historic or Chinese. Before a release, run all scripts once (Actions, Checks, Run workflow, `all`): it shows that `preview/` still matches the drawings.
+`tools/build_previews.py` takes the newest published set (`tools/previews.py get`), gives the fonts the release's version and writes both lists from `docs/`, so nothing is kept up by hand. A new script
+goes with the living ones unless the file names it as historic or Chinese. Before a release, run all scripts once (Actions, Checks, Run workflow, `all`): it shows that every script still passes. Then run the
+Previews workflow on `main`: a draft stops if a drawing changed after the newest set was built.
 
-The workflow then installs every variable font, previews included, on a Mac and on Windows and draws a letter with each (`tools/test_install.py`). The draft is made only if that works.
+The release workflow installs every variable font, previews included, on a Mac and on Windows and draws a letter with each (`tools/test_install.py`). The draft is made only if that works.
+
+### Between releases
+
+✅ Roger, 2026-12-28: only the drawings are stored in the repository, and the built previews are downloads. The Previews workflow
+(`.github/workflows/previews.yml`) builds the scripts that changed, every night and on request. If a font came out different, it publishes a new set:
+[all sets](https://github.com/rogerbucks/arbux-font/releases?q=previews). Each is a release of its own, tagged `previews-<date>` and marked as a pre-release,
+so "latest release" stays the main fonts. It has every font as a file, three zips, and the commit it was built from.
+
+Nothing deletes old sets. Anyone who can edit releases may delete them, except the newest: the tools and the next set start from it.
+GitHub [sets no limit](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) on the total size of a release or on downloads.
 
 ## Locked releases
 

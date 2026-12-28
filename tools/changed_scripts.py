@@ -4,10 +4,10 @@
     python3 tools/changed_scripts.py --all
     python3 tools/changed_scripts.py --built <commit>      # every script whose font may differ since that commit, for .github/workflows/previews.yml: no sample
 
-A script counts as changed when its drawing, its description, its known misses, its preview font or a file its drawing uses has changed.
+A script counts as changed when its drawing, its description, its known misses, its list of characters or a file its drawing uses has changed.
 Files that many scripts share would ask for all of them. Then a sample is checked, one for each way of building, and the weekly run checks all.
 """
-import ast, functools, glob, json, os, re, subprocess, sys
+import functools, glob, json, os, re, subprocess, sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(TOOLS)
 SAMPLE = ("hebrew", "thai", "hindi", "bopomofo", "cherokee", "nko", "yezidi", "tibetan")      # points, stacked signs, headline, square, small alphabet, joined, known misses, invisible characters
@@ -55,7 +55,7 @@ def built(base):
             own = {f"chinese_{stem.split('_')[-1]}"} & set(scripts); out |= own or {s for s in scripts if "han_kit" in need[s]}
         elif f.startswith("tools/signs/"):
             own = {stem.split("_")[0]} & set(scripts); out |= own or {s for s in scripts if "signs" in need[s]}
-        elif f.startswith("tools/") and not stem.startswith(("qa_", "gallery")) and stem not in ("unicode", "colour_emoji", "bold_caps"):
+        elif f.startswith("tools/") and f.endswith((".txt", ".json")) and not stem.startswith(("qa_", "gallery")) and stem not in ("unicode", "colour_emoji", "bold_caps"):
             return scripts                                      # data that a drawing may read
     return sorted(out)
 
@@ -65,10 +65,6 @@ def main(base):
     if base == "--all":
         return scripts
     changed = files_since(base)
-    names = ast.literal_eval(re.search(r"^NAMES = ([{].*?[}])", open(f"{TOOLS}/build_script.py", encoding="utf8").read(), re.M)[1])      # read, not imported: this runs before the font tools are installed
-    for s in scripts:
-        if own := re.search(r"^SCRIPT = dict[(].*?\bname=\"([^\"]+)\"", open(f"{TOOLS}/script_{s}.py", encoding="utf8").read(), re.M):
-            names[s] = own[1]
     out, shared = set(), any(f.startswith((".github/", "requirements")) or f[6:-3] in ENGINE for f in changed)
     need = {s: uses(f"script_{s}") for s in scripts}
     for f in changed:
@@ -79,8 +75,9 @@ def main(base):
             out |= {f"chinese_{stem.split('_')[-1]}"} & set(scripts)
         elif f.startswith("tools/signs/"):                  # tools/signs/<script>_<part>.txt
             out |= {s for s in scripts if stem.split("_")[0] == s}
-        elif f.startswith("preview/") and f.endswith(".ttf"):
-            out |= {s for s in scripts if f"Arbux{names.get(s, s.title())}Preview".replace(" ", "") == stem}
+        elif f == "docs/preview-characters.txt":            # one line for each script
+            lines = subprocess.run(["git", "diff", "-U0", f"{base}...HEAD", "--", f], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+            out |= set(re.findall(r"^[+-](\w+): ", lines, re.M)) & set(scripts)
         elif f.startswith("tools/") and f.endswith(".py"):
             hit = {s for s in scripts if stem in need[s]}
             if stem.startswith("script_") or len(hit) <= MANY:

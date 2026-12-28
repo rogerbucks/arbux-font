@@ -58,6 +58,11 @@ jobs:
         run: |
           pip install -q ruff
           ruff check tools --select E9,F63,F7,F82
+      - name: No built preview fonts in the repository
+        run: |
+          if [ -n "$(git ls-files preview)" ]; then
+            echo "::error title=Preview fonts::preview/ is for downloads and stays out of the repository: git rm -r --cached preview"; exit 1
+          fi
       - name: Does this change affect the fonts?
         id: scope
         env:
@@ -211,7 +216,7 @@ jobs:
         run: python tools/qa_coverage.py --newer
         continue-on-error: true         # unicode.org may be out of reach
 
-  # Each overseas script that the change touches: built, tested, and compared with its font in preview/.
+  # Each overseas script that the change touches: built, tested, and its characters compared with docs/preview-characters.txt.
   # Known misses are listed in docs/known-misses/. Anything else blocks. More: docs/checks.md
   scripts:
     name: Script ${{ matrix.script }}
