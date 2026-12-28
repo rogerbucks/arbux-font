@@ -52,6 +52,9 @@ if __name__ == "__main__":
         sys.exit("the joins of Arbux Joined failed")
     webfonts.css(f"{ROOT}/web/arbux.css", TTFont(f"{build_var.OUT}/ArbuxSans[opsz,wght].ttf"))
     separation()
+    import qa_linebox
+    if qa_linebox.main():
+        sys.exit("line box check failed: a character would be cut off")
     build_micro.main()
     build_static.main()
     build_math.main()                       # from the finished Sans

@@ -165,7 +165,7 @@ def main():
                    vertGlyphVariants={n: [(g, tall(g)) for g in v] for n, v in up.items()}, horizGlyphVariants={n: [(g, across(g)) for g in v] for n, v in wide.items()},
                    vertGlyphAssembly={n: [assembly(font, p), 0] for n, p in parts.items()})
     ps = FAMILY.replace(" ", "") + "-Regular"; name = font["name"]; name.removeNames(nameID=25)
-    for i, v in ((1, FAMILY), (2, "Regular"), (3, f"{bv.VERSION:.3f};ARBX;{ps}"), (4, FAMILY), (6, ps)):
+    for i, v in ((1, FAMILY), (2, "Regular"), (3, f"{bv.VERSION:.3f};{bv.VENDOR};{ps}"), (4, FAMILY), (6, ps)):
         name.setName(v, i, 3, 1, 0x409)
     font["OS/2"].usWeightClass = 400
     low, high = build_static._ybounds(font); font["OS/2"].usWinAscent = max(font["OS/2"].usWinAscent, round(high)); font["OS/2"].usWinDescent = max(font["OS/2"].usWinDescent, round(-low))

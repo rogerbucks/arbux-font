@@ -9,6 +9,7 @@ sums up the rest. Make that one required in the repository settings.
 | Characters in no Arbux font (`qa_coverage.py`): Sans, Mono, Colour and the preview fonts together against all of Unicode | Always, and at the end of every full build | Yes, for characters not in `docs/coverage-gaps.txt` |
 | Build of the variable fonts | When `tools/`, `fonts/`, `requirements.txt` or `.github/` change | Yes |
 | Gaps and counters in bold (`qa_separation.py`) | Same | Yes, for problems not in `qa_separation_known.txt` |
+| Nothing cut off by the line box (`qa_linebox.py`) | Same | Yes |
 | Size, spacing and quality limits (`qa_optimise.py`) | Same | Yes |
 | Font Bakery, Sans, Mono, Easy Read, Narrow and Joined | Same | Yes, on FAIL or ERROR |
 | Joined letters connect, and breaks stay apart (`qa_joined.py`) | Same | Yes |

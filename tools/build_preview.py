@@ -4,11 +4,12 @@ sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from skeleton import outline, to_ttglyph
-from glyphs import G, GLYPH_ORDER, P
+from glyphs import G, GLYPH_ORDER, P, LINE_TOP, LINE_BOTTOM
 from accents import COMPOSITE, SPECIAL, BELOW_ONLY, kern_fea
 from spacing import optical_sidebearings, auto_kern
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import features
+import accents
 from more_letters import XZONE
 from more_marks import MARKS, default_dx
 from more_grid import FIXED, GRID, CELL as GRID_CELL
@@ -38,6 +39,7 @@ CYRILLIC_KERN = set(range(0x410, 0x450)) | set(range(0x400, 0x410)) | set(range(
 
 
 def build(key, weight_name="Regular", W=None, out="build/preview", over=None, tag=None, match=None):
+    accents.box_all()                                # nothing rises above or sinks below the line box
     d = dict(DIRECTIONS[key])
     d.update(over or {})
     label = d.pop("label")
@@ -141,12 +143,12 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
     fb.setupCharacterMap(cmap)
     fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics(metrics)
-    fb.setupHorizontalHeader(ascent=950, descent=-250)
+    fb.setupHorizontalHeader(ascent=LINE_TOP, descent=LINE_BOTTOM)
     fb.setupNameTable({"familyName": fam, "styleName": weight_name,
                        "copyright": "Copyright 2026 The Arbux Font Project Authors (https://github.com/rogerbucks/arbux-font)",
                        "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
                        "licenseInfoURL": "https://openfontlicense.org"})
-    fb.setupOS2(sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
+    fb.setupOS2(sTypoAscender=LINE_TOP, sTypoDescender=LINE_BOTTOM, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
                 sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=700 if weight_name == "Bold" else 400,
                 fsSelection=0x80 | (0x20 if weight_name == "Bold" else 0x40))
     fb.setupPost()

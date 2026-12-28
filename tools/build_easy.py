@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from fontTools import subset
 from fontTools.ttLib import TTFont
 import build_var as bv
+from glyphs import LINE_TOP, LINE_BOTTOM
 import features
 import webfonts
 from more_grid import GRID
@@ -109,10 +110,10 @@ def name_weights(font):
 
 
 def fit_heights(font):
-    """Room above and below for the characters that stayed, with 10% for the other weights, as in build_var.finalize."""
-    step = lambda v: math.ceil(v * 1.1 / 50) * 50
-    os2, boxes = font["OS/2"], [font["glyf"][g] for g in font.getGlyphOrder() if font["glyf"][g].numberOfContours]
-    os2.usWinAscent, os2.usWinDescent = step(max(b.yMax for b in boxes)), step(-min(b.yMin for b in boxes))
+    """Room above and below for the characters that stayed, in every weight and size, as in build_var.finalize. Never less than the line."""
+    step = lambda v: math.ceil(v / 50) * 50
+    low, high = bv.ink_range(font)
+    font["OS/2"].usWinAscent, font["OS/2"].usWinDescent = max(step(high), LINE_TOP), max(step(-low), -LINE_BOTTOM)
 
 
 def make(src, out):
@@ -122,14 +123,38 @@ def make(src, out):
     font.save(out)
 
 
+def strip(path):
+    """Take the shapes that only Easy Read shows out of an Arbux Sans file: no letter and no feature of Sans reaches them.
+    Its web files never held them. Returns how many went."""
+    font = TTFont(path)
+    order = font.getGlyphOrder(); gone = set(features.SETS["easy"].values()) & set(order)
+    if not gone:
+        return 0
+    o = subset.Options()
+    o.layout_features = ["*"]; o.notdef_outline = o.glyph_names = True; o.name_IDs = o.name_languages = ["*"]
+    o.drop_tables = []; o.recalc_timestamp = False; o.recalc_average_width = False; o.legacy_kern = False; o.hinting = True
+    o.prune_unicode_ranges = o.prune_codepage_ranges = False
+    s = subset.Subsetter(o); s.populate(glyphs=[n for n in order if n not in gone]); s.subset(font)
+    back = gone & set(font.getGlyphOrder())
+    if back:                                                # the subsetter keeps whatever a feature can reach
+        sys.exit(f"Easy Read: {os.path.basename(path)} can still reach " + ", ".join(sorted(back)))
+    font.save(path)
+    return len(gone)
+
+
 def main():
     for lean in ("", "-Italic"):
         name = lambda fam: f"{fam}{lean}[opsz,wght].ttf"
         out = f"{bv.OUT}/{name('ArbuxEasyRead')}"
-        make(f"{bv.OUT}/unslimmed/{name('ArbuxSans')}", f"{bv.OUT}/unslimmed/{name('ArbuxEasyRead')}")      # for build_static.py and qa_optimise.py
-        make(f"{bv.OUT}/{name('ArbuxSans')}", out)
+        sources = (f"{bv.OUT}/unslimmed/{name('ArbuxSans')}", f"{bv.OUT}/{name('ArbuxSans')}")
+        for src in sources:
+            if not set(features.SETS["easy"].values()) & set(TTFont(src).getGlyphOrder()):
+                sys.exit(f"Easy Read: {os.path.basename(src)} no longer holds the easy shapes. Build Arbux Sans again first (build_var.py).")
+        make(sources[0], f"{bv.OUT}/unslimmed/{name('ArbuxEasyRead')}")      # for build_static.py and qa_optimise.py
+        make(sources[1], out)
         parts = webfonts.variable(out, out.replace(".ttf", ".woff2"))
         print("easy read:", os.path.basename(out), "web files", " + ".join(str(n // 1024) for n in parts), "KB")
+        print("  out of", name("ArbuxSans") + ":", strip(sources[1]), "shapes that only Easy Read shows;", strip(sources[0]), "out of the unslimmed one")
 
 
 if __name__ == "__main__":

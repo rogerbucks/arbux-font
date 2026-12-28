@@ -21,7 +21,7 @@ from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, Source
 from fontTools import varLib
 from fontTools.ttLib import TTFont
 import build_preview as bp
-from glyphs import G, GLYPH_ORDER, P
+from glyphs import G, GLYPH_ORDER, P, LINE_TOP, LINE_BOTTOM
 from build_caption import TEXT, CAPTION, MICRO
 from build_weights_demo import AIRYK
 import math
@@ -143,6 +143,7 @@ def missing_box(x0=50, y0=0, x1=450, y1=700, line=50):
 
 
 def master(wght, opsz, ref, kern_pairs, italic=False, grade=0):
+    import accents; accents.box_all()                # nothing rises above or sinks below the line box
     at = (wght, opsz, grade) if grade else (wght, opsz); thin = round(GRADE * grade / 100)
     W = WGHT[wght] + WADD[opsz] + thin
     wp = weight_params(WGHT[wght])
@@ -206,12 +207,12 @@ def master(wght, opsz, ref, kern_pairs, italic=False, grade=0):
         if g.numberOfContours:   # side bearing = glyf xMin (control points included), or renderers shift the glyph
             metrics[n] = (metrics[n][0], g.xMin)
     fb.setupHorizontalMetrics(metrics)
-    fb.setupHorizontalHeader(ascent=950, descent=-250)
+    fb.setupHorizontalHeader(ascent=LINE_TOP, descent=LINE_BOTTOM)
     fb.setupNameTable({"familyName": FAMILY, "styleName": "Italic" if italic else "Regular",
                        "copyright": "Copyright 2026 The Arbux Font Project Authors (https://github.com/rogerbucks/arbux-font)",
                        "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
                        "licenseInfoURL": "https://openfontlicense.org"})
-    fb.setupOS2(version=4, sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
+    fb.setupOS2(version=4, sTypoAscender=LINE_TOP, sTypoDescender=LINE_BOTTOM, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
                 sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0x81 if italic else 0xC0)
     fb.setupPost(italicAngle=-SLANT if italic else 0)
     lines(fb.font, W, p.xh)
@@ -308,6 +309,29 @@ def lines(font, stroke, xh):
 
 MAKER = "The Arbux Font Project"
 MAKER_URL = "https://github.com/rogerbucks/arbux-font"
+CREDIT = "Designed & directed by Roger Bucks, drawn with Claude"      # name 9, the designer. Roger's wording, 2026-12-28
+# The four-letter maker code (OS/2 achVendID, and part of name 3). "NONE" is the usual value for a maker with no code registered
+# at Microsoft. It was ARBX until 2026-12-28: that is a US trademark for betting software, and it was never registered for fonts.
+VENDOR = "NONE"
+
+
+def ink_range(font):
+    """Lowest and highest ink of any glyph, also in the lightest and boldest weight at the smallest and largest size:
+    Windows clips there (usWinAscent, usWinDescent), and bold accents below a letter reach furthest."""
+    from fontTools.pens.boundsPen import BoundsPen
+    places = [None]
+    if "fvar" in font:
+        axes = {a.axisTag: (a.minValue, a.maxValue) for a in font["fvar"].axes}
+        sizes = axes.get("opsz", (None,))
+        places += [{"wght": w, **({"opsz": o} if o is not None else {})} for w in axes.get("wght", ()) for o in sizes]
+    y0 = y1 = 0
+    for loc in places:
+        gs = font.getGlyphSet(location=loc) if loc else font.getGlyphSet()
+        for g in font.getGlyphOrder():
+            bp = BoundsPen(gs); gs[g].draw(bp)
+            if bp.bounds:
+                y0, y1 = min(y0, bp.bounds[1]), max(y1, bp.bounds[3])
+    return y0, y1
 
 
 def finalize(font, family, style, ps_family=None, maker=True):
@@ -321,13 +345,13 @@ def finalize(font, family, style, ps_family=None, maker=True):
     nm = font["name"]
     nm.removeNames(platformID=1)
     full = family + ("" if style == "Regular" else " " + style)
-    for nid, val in [(1, family), (2, style), (3, f"{VERSION:.3f};ARBX;{ps}"), (4, full),
+    for nid, val in [(1, family), (2, style), (3, f"{VERSION:.3f};{VENDOR if maker else 'ARBX'};{ps}"), (4, full),
                      (5, f"Version {VERSION:.3f}"), (6, ps)]:
         nm.setName(val, nid, 3, 1, 0x409)
     font["head"].fontRevision = VERSION
     if maker:
-        nm.setName(MAKER, 8, 3, 1, 0x409); nm.setName(MAKER_URL, 11, 3, 1, 0x409)
-        font["OS/2"].achVendID = "ARBX"
+        nm.setName(MAKER, 8, 3, 1, 0x409); nm.setName(MAKER_URL, 11, 3, 1, 0x409); nm.setName(CREDIT, 9, 3, 1, 0x409)
+        font["OS/2"].achVendID = VENDOR
         pan = font["OS/2"].panose
         if not pan.bFamilyType:                             # Latin text, sans-serif with even strokes: apps use it to pick a stand-in
             pan.bFamilyType, pan.bSerifStyle = 2, 11
@@ -347,13 +371,7 @@ def finalize(font, family, style, ps_family=None, maker=True):
     os2.fsType = 0                                         # installable embedding: the OFL allows it without limits
     os2.recalcCodePageRanges(font)
     os2.recalcUnicodeRanges(font)
-    gs = font.getGlyphSet(); y0, y1 = 0, 0
-    for g in font.getGlyphOrder():
-        bp = BoundsPen(gs); gs[g].draw(bp)
-        if bp.bounds:
-            y0, y1 = min(y0, bp.bounds[1]), max(y1, bp.bounds[3])
-    if "fvar" in font:     # other masters can reach further: keep 10% headroom
-        y1, y0 = y1 * 1.1, y0 * 1.1
+    y0, y1 = ink_range(font)
     step = lambda v: int(math.ceil(v / 50.0) * 50)      # whole 50s, so every font of the family gets the same value
     os2.usWinAscent = max(os2.usWinAscent, step(y1)); os2.usWinDescent = max(os2.usWinDescent, step(-y0))
     font["hhea"].ascent, font["hhea"].descent, font["hhea"].lineGap = os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap

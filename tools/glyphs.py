@@ -694,6 +694,11 @@ def clear(P):
     return max(P.xh * 0.08, P.W * 0.45)
 
 
+# The line box: hhea and typo ascender and descender of every Arbux font (1.405 em, no line gap). No letter or sign leaves it,
+# so apps that clip text to the line (text fields, table cells, terminals) cut nothing off. Until 2026-12-28 it was 950, -250.
+LINE_TOP, LINE_BOTTOM = 1075, -330
+
+
 def grow(P, k=1.0):
     """Extra room for heavy weights: 0 at Regular (W 66) and lighter, k units per added unit of stroke."""
     return k * max(0.0, P.W - 66)

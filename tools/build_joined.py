@@ -479,6 +479,7 @@ def master(wght):
 
 
 def main():
+    accents.box_all()                                # nothing rises above or sinks below the line box
     ds = DesignSpaceDocument()
     a = AxisDescriptor(); a.tag, a.name, a.minimum, a.default, a.maximum = "wght", "Weight", 200, 400, 800; ds.addAxis(a)
     for wg in (400, 200, 800):                                # Regular first: it settles the structure of each outline

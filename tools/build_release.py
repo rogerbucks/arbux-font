@@ -61,7 +61,7 @@ def check(path):
     if "[" in base and "-" not in ps:
         ps += "-Regular"
     family = {"ArbuxSans": "Arbux Sans", "ArbuxMono": "Arbux Mono", "ArbuxMicro": "Arbux Micro", "ArbuxEasyRead": "Arbux Easy Read", "ArbuxJoined": "Arbux Joined", "ArbuxNarrow": "Arbux Narrow", "ArbuxMath": "Arbux Math", "ArbuxColour": "Arbux Colour"}[ps.split("-")[0]]
-    want = {3: f"{VERSION};ARBX;{ps}", 5: f"Version {VERSION}", 6: ps, 14: "https://openfontlicense.org"}
+    want = {3: f"{VERSION};{bv.VENDOR};{ps}", 5: f"Version {VERSION}", 6: ps, 14: "https://openfontlicense.org"}
     bad += [f"{base}: name {i} is {name(i)!r}, expected {v!r}" for i, v in want.items() if name(i) != v]
     if (name(16) or name(1)) != family:
         bad.append(f"{base}: family is {name(16) or name(1)!r}, expected {family!r}")
