@@ -3850,3 +3850,43 @@ uni1E21 Sans 8  # at the limit before, now just under it
 uni2B3A Sans 16,24,36,72  # a sliver between strokes that touched before opens or closes; the picture is the same
 uniA7A7 Sans 16  # at the limit before, now just under it
 uniA7BB Sans 72  # at the limit before, now just under it
+
+# --- the redraw after the review of 2026-12-28, looked at by eye
+dieresistonos MonoItalic 8,11  # the stroke stands clear between the dots, below half a pixel at these sizes only
+onehalf MonoItalic 11,16,24,36  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+onethird MonoItalic 16  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+threeeighths MonoItalic 24,36,72  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+u1F700 MonoItalic 16,24,36,72  # QE in one cell: the leg of Q reaches the E
+uni2150 MonoItalic 8,11,16,24,36  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni2151 MonoItalic 8,11,16,24  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni2155 MonoItalic 16,36  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni2158 MonoItalic 8,11  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni2159 MonoItalic 8,11,16,24,36,72  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni215F MonoItalic 16  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni24C6 MonoItalic 16  # at the limit before, now just under it
+dieresistonos Mono 8,11  # the stroke stands clear between the dots, below half a pixel at these sizes only
+oneeighth Mono 11  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+onehalf Mono 8,11,16  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+onethird Mono 8,11  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+threeeighths Mono 16,24,36,72  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+u1F10F Mono 16,24,36,72  # $ with its full line inside a ring, crossed out
+u1F700 Mono 16,24,36,72  # QE in one cell: the leg of Q reaches the E
+uni2150 Mono 8,11,16  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni2151 Mono 8,11  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni2155 Mono 8,11  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni2157 Mono 16,24  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni2158 Mono 8,11  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni2159 Mono 8,11,16,24,36  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+dollar NarrowItalic 8  # the full line through the S, at 8 px only
+onethird SansItalic 8  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
+u1F10F SansItalic 16  # $ with its full line inside a ring, crossed out
+u1F1F6 SansItalic 16  # Q in a dashed square
+uni2155 SansItalic 8  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
+uni2157 SansItalic 8  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
+onethird Sans 8  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
+u1F10F Sans 16  # $ with its full line inside a ring, crossed out
+uni2151 Sans 8,11  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
+uni2155 Sans 8,11  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
+uni2157 Sans 8,11  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
+uni2159 Sans 8,11  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
+uni215A Sans 8,11  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap

@@ -7,10 +7,11 @@
 The page needs the db capability: a flag is a document in the collection "marks" (docs/releases.md, "The review page").
 Which characters a font has is read from the font itself, so nothing can be left out by hand.
 """
-import argparse, base64, collections, glob, json, multiprocessing, os, re, shutil, sys, unicodedata
+import argparse, array, base64, collections, glob, json, multiprocessing, os, re, shutil, sys, unicodedata
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools import unicodedata as ucd
 from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
 import build_script as bs
 import make_gallery as gallery
 import make_letter_picker as picker
@@ -160,6 +161,55 @@ def emoji_sets():
     return [["Emoji in colour", EMOJI[k], [["", v]]] for k, v in sets.items()] + [["Emoji in colour", "Tiles, cards and the rest", [["", [[chr(u), name_of(u), ""] for u in rest]]]]]
 
 
+def strokes(job):
+    """The pieces each character of one variable font is made of, for the page's Strokes view: these fonts keep every pen stroke as a shape of
+    its own, so the pieces come from the font itself. Each point is written at weights 200, 400 and 800, and the page works out the weights between."""
+    name, path = job; f = TTFont(path); chars = {chr(u): g for u, g in f.getBestCmap().items() if g != ".notdef"}
+    if "GSUB" in f:
+        t = f["GSUB"].table
+        for r in t.FeatureList.FeatureRecord:
+            if r.FeatureTag not in SHAPES: continue
+            for i in r.Feature.LookupListIndex:
+                for st in t.LookupList.Lookup[i].SubTable:
+                    for a, b in getattr(getattr(st, "ExtSubTable", st), "mapping", {}).items():
+                        for ch in [c for c, g in chars.items() if g == a and "|" not in c[1:]]: chars[f"{ch}|{r.FeatureTag}"] = b
+    ends, on, points, place = [], bytearray(), array.array("h"), {}; at = {}
+    for w in (200, 400, 800):
+        full = {a.axisTag: a.defaultValue for a in f["fvar"].axes}; full["wght"] = w; at[w] = instancer.instantiateVariableFont(TTFont(path), full, overlap=instancer.OverlapMode.KEEP_AND_DONT_SET_FLAGS)["glyf"]
+    for g in sorted(set(chars.values())):
+        xy = [at[w][g].getCoordinates(at[w]) for w in (200, 400, 800)]
+        if not len(xy[1][0]): continue
+        assert len({(len(c), tuple(e)) for c, e, _ in xy}) == 1, g
+        place[g] = len(ends); ends.append([len(on), *(e + 1 for e in xy[1][1])]); on += bytes(b & 1 for b in xy[1][2])
+        for i in range(len(xy[1][0])): points.extend(round(v) for c, *_ in xy for v in c[i])
+    b64 = lambda b: base64.b64encode(bytes(b)).decode()
+    json.dump(dict(chars={c: place[g] for c, g in chars.items() if g in place}, ends=ends, on=b64(on), xy=b64(points.tobytes())), open(f"{OUT}/strokes/{name}.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+
+
+def pairs():
+    """The letter pairs to look at inside words: [[heading, [[pair, word, word, word]]]], from tools/review_pairs.txt."""
+    out = []; seen = set()
+    for n, line in enumerate(open(f"{HERE}/review_pairs.txt", encoding="utf8"), 1):
+        line = line.strip()
+        if not line or line.startswith("#"): continue
+        if line[0] == "[" : out.append([line[1:-1], []]); continue
+        pair, *words = line.split()
+        assert words and all(pair in w for w in words) and pair not in seen, f"review_pairs.txt, line {n}: {line}"
+        seen.add(pair); out[-1][1].append([pair, *words])
+    return out
+
+
+def lookalikes():
+    """Sets of characters that are easily taken for each other: [[heading, [[characters, text]]]], from tools/review_lookalikes.txt."""
+    out = []
+    for line in open(f"{HERE}/review_lookalikes.txt", encoding="utf8"):
+        line = line.rstrip("\n")
+        if not line or line.startswith("#"): continue
+        if line[0] == "[" and line[-1] == "]" and "\t" not in line: out.append([line[1:-1], []])
+        else: out[-1][1].append(line.split("\t"))
+    return out
+
+
 def script(job):
     """One overseas script: its font, its characters, and its line in the list."""
     s, path, name, r = job; region = gallery.place(s)[0]; _, d = gallery.data(s, path, r)
@@ -183,10 +233,20 @@ def pack(scripts, limit=1_200_000):
 
 
 def main():
-    a = argparse.ArgumentParser(description=__doc__.splitlines()[0]); a.add_argument("--main", action="store_true"); a.add_argument("--only", nargs="+", help="for a trial: only these scripts"); a.add_argument("--label", help="the version to show, such as '0.600 draft'; otherwise the version in the fonts"); a = a.parse_args()
+    a = argparse.ArgumentParser(description=__doc__.splitlines()[0]); a.add_argument("--main", action="store_true"); a.add_argument("--only", nargs="+", help="for a trial: only these scripts"); a.add_argument("--label", help="the version to show, such as '0.600 draft'; otherwise the version in the fonts"); a.add_argument("--before", help="a folder with the fonts/ of an earlier page, to compare with"); a = a.parse_args()
     if not a.main: shutil.rmtree(OUT, ignore_errors=True); shutil.rmtree(PARTS, ignore_errors=True)
+    shutil.rmtree(f"{OUT}/strokes", ignore_errors=True); os.makedirs(f"{OUT}/strokes")
     os.makedirs(f"{OUT}/fonts", exist_ok=True); os.makedirs(PARTS, exist_ok=True)
     made = files(); sets, have = main_sets(made); shapes = other_shapes(made); sets += emoji_sets(); every = set().union(*have.values())
+    parts = [(os.path.basename(n)[:-6], p, sorted(c)) for slopes in made.values() for v in slopes.values() for n, p, part, c in sorted(v, key=lambda x: x[2] != "") if "fvar" in TTFont(p, lazy=True)]
+    with multiprocessing.get_context("fork").Pool(min(4, os.cpu_count())) as pool: pool.map(strokes, sorted([x[:2] for x in parts], key=lambda x: -os.path.getsize(x[1])), chunksize=1)
+    pieces, bundles = {}, {}
+    for n, _, c in parts:                                   # fewer files to publish: the small ones of a family together, the two large ones together
+        to = re.match(r"[a-z]+(-i(?=-|$))?", n)[0] + ("-more" if "more" in n else ""); pieces[n] = [to, gallery.ranges(c)]; bundles.setdefault(to, []).append(n)
+    for to, names in bundles.items():
+        text = "{" + ",\n".join(f'"{n}":{open(f"{OUT}/strokes/{n}.json", encoding="utf8").read()}' for n in names) + "}"
+        for n in names: os.remove(f"{OUT}/strokes/{n}.json")
+        open(f"{OUT}/strokes/{to}.json", "w", encoding="utf8").write(text)
     if a.main: scripts = json.load(open(f"{OUT}/list.json", encoding="utf8"))["scripts"]
     else:
         res = gallery.results(); jobs = []
@@ -197,11 +257,16 @@ def main():
         if a.only: jobs = [j for j in jobs if j[0] in a.only]
         with multiprocessing.get_context("fork").Pool(min(4, os.cpu_count())) as pool: scripts = pool.map(script, sorted(jobs, key=lambda j: -os.path.getsize(j[1])), chunksize=1)
         order = [*gallery.WHERE, "Chinese"]; scripts.sort(key=lambda c: (order.index(c["region"]) if c["region"] in order else 99, re.sub(r"\d+", lambda n: n[0].zfill(3), c["name"]))); pack(scripts)
+    shutil.rmtree(f"{OUT}/before", ignore_errors=True); os.makedirs(f"{OUT}/before")
+    for key, slopes in made.items() if a.before else ():                                   # one file for each family and slope
+        for slope, v in slopes.items():
+            old = [(css_range(c), f"{a.before}/{os.path.basename(n)}") for n, _, part, c in sorted(v, key=lambda x: x[2] != "")]
+            json.dump([[c, base64.b64encode(open(p, "rb").read()).decode()] for c, p in old if os.path.exists(p)], open(f"{OUT}/before/{key}{slope}.json", "w"))
     colour = set(TTFont(f"{OUT}/fonts/colour.woff2", lazy=True).getBestCmap()) - every
     for c in scripts: every.update(u for x, y in c["cmap"] for u in range(x, y + 1))
     version = f"{TTFont(made['sans'][''][0][1], lazy=True)['head'].fontRevision:.3f}"
     meta = dict(version=a.label or version, total=len(every | colour), families=[dict(key=k, name=n, slanted=i, weights="variable" in stem, has=gallery.ranges(sorted(have[k]))) for k, n, stem, i in FAMILIES],
-                sets=[dict(id=slug(f"{s} colour" if g.startswith("Emoji") else s), group=g, name=s, parts=p) for g, s, p in sets], shapes=shapes, scripts=scripts)
+                sets=[dict(id=slug(f"{s} colour" if g.startswith("Emoji") else s), group=g, name=s, parts=p) for g, s, p in sets], shapes=shapes, pairs=pairs(), lookalikes=lookalikes(), before=bool(a.before), strokes=pieces, scripts=scripts)
     ids = [s["id"] for s in meta["sets"]] + [c["key"] for c in scripts]
     assert len(ids) == len(set(ids)), [i for i, n in collections.Counter(ids).items() if n > 1]
     missed = every - {ord(i[0]) for g, _, p in sets if not g.startswith("Emoji") for _, items in p for i in items} - {u for c in scripts for x, y in c["cmap"] for u in range(x, y + 1)}

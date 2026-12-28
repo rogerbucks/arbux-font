@@ -74,8 +74,9 @@ SHARE.update({0x2027: "periodcentered"})
 
 
 def _permyriad(P):
+    if getattr(P, "mono_room", None): return extras._noughts(P, 3, 0.10)
     st = B("perthousand", P); r = P.nw * 0.20
-    return st + [arc(x1(st) + r * 1.25 + P.W * 0.2, r * 1.3, r, r * 1.3, 0, 360)]
+    return st + [arc(x1(st) + P.W + clear(P) + r, r * 1.3, r, r * 1.3, 0, 360)]
 
 
 add(0x2031, _permyriad)

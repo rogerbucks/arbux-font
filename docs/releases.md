@@ -66,10 +66,14 @@ folder. A new family joins the page by itself. The run stops if a letter's merge
 
 ✅ Roger, 2026-12-28: a full list of every character, to give feedback on before a release. `python3 tools/previews.py get`, then `python3 tools/make_review_page.py`
 makes it in `build/review/` in about 5 minutes: every character of every main font, the other shapes behind font features, all emoji and all overseas scripts. After a
-change to the main fonts alone, add `--main` (seconds) and publish only `index.html`, `fonts.css`, `list.json` and `fonts/`. `--label "0.600 draft"` sets the version shown. The run stops if a character is left out.
+change to the main fonts alone, add `--main` (seconds) and publish everything but `packs/`. `--label "0.600 draft"` sets the version shown. The run stops if a character is left out.
 
 The page needs the `db` capability, with the collections `marks` (what Roger flagged: character, font, weight, reasons, note) and `done` (groups looked through), both written by the owner only.
 A flag is stored by font and character code, so flags survive a new version of the page. Keep it private.
+
+✅ Roger, 2026-12-28, also asked for: very large characters, letter pairs inside words (`tools/review_pairs.txt`), look-alikes (`tools/review_lookalikes.txt`). Tapping a character shows everything about it in one view (Roger: no "Look closer" step): the outline, the strokes,
+before and after, one character in every font and weight, and small sizes in light and dark. The strokes come from the variable fonts, which keep each pen stroke as a shape of its own. Publish `strokes/` and `before/` with the fonts.
+For before and after, keep a copy of the `fonts/` of the page Roger looked at (project folder, `arbux/review/before-1`) and pass it as `--before <folder>`. A flag then takes "Fixed" or "Still wrong" (field `verdict`).
 
 ## The previews
 

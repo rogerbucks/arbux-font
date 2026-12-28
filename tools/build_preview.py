@@ -26,7 +26,7 @@ DIRECTIONS = {
 }
 
 FIGS = {"zero","one","two","three","four","five","six","seven","eight","nine"}
-SIDE = {"S": 1.0, "R": 0.82, "O": 0.62, "D": 0.30, "N": -0.35}
+SIDE = {"S": 1.0, "R": 0.82, "O": 0.62, "D": 0.30, "N": -0.35, "F": -1.15}     # F: the fraction slash, which leans over and under the small figures beside it
 
 
 LAST = {}

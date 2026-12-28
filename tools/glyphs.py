@@ -494,8 +494,12 @@ def g_P(P):
 @glyph("Q", 0x51)
 def g_Q(P):
     k = cm(P); rx = P.capw * 0.64
-    return [ring(rx, k["cy"], rx, k["ry"], P.n),
-            S(rx * 1.15, P.cap * 0.20).L(rx * 2.15, -P.cap * 0.10)], "R", "R"
+    # the leg runs at 45 degrees through the lower right of the bowl (Roger, 2026-12-28). Mono squeezes Q into its cell: drawn flatter, it still comes out at 45
+    qx, qy = _se(rx, k["cy"], rx, k["ry"], math.radians(-45), P.n); part = getattr(P, "part", False)
+    d = P.cap * 0.15 - (grow(P, 1.0) if part or getattr(P, "mono_room", None) else 0); end = k["B"] - P.cap * (0.0 if part else 0.07); f = 1.0      # inside a ring or brackets the leg stays short
+    for _ in range(3 if getattr(P, "mono_room", None) and not part else 0):
+        f = min(1.0, (P.mono_room - P.W) / max(2 * rx, qx + (qy - end) / f))
+    return [ring(rx, k["cy"], rx, k["ry"], P.n), S(qx - d / f, qy + d).L(qx + (qy - end) / f, end)], "R", "R"
 
 
 @glyph("R", 0x52)
@@ -729,9 +733,11 @@ def g_period(P):
 
 
 def comma_strokes(P, y0):
-    r = pr(P)
-    return [pdot(P, 0, y0 + r), S(r * 0.55, y0 + r).C(r * 0.55, y0 - r * 0.6,
-                                                      0, y0 - r * 1.6, -r * 0.9, y0 - r * 2.4)]
+    """A dot whose right side runs straight on into the tail, as one shape: the tail starts with its outer edge on the dot's edge."""
+    r = pr(P); x, up = r - P.w, 0.25 + grow(P, 0.0035)                      # up: how far below the middle of the dot it starts, so that its end stays inside the dot
+    if getattr(P, "lean", False):                            # italic: the dot stays round and the tail leans, so they touch lower down
+        b = min(1.0, max(0.0, P.W - 72) / 56); x, up = r * (1.035 - 0.015 * b) - P.w, 0.30 + 0.50 * b
+    return [pdot(P, 0, y0 + r), S(x, y0 + r - P.w * up).C(x, y0 - r * 0.5, x - r * 0.45, y0 - r * 1.6, -r * 0.9, y0 - r * 2.4)]
 
 
 @glyph("comma", 0x2C)

@@ -137,7 +137,7 @@ for _uv, _fn in BELOW.items():
     if _fn is not None and _uv not in (0x327, 0x328):
         mark(_uv, "bottom", lambda P, f=_fn: _shift(f(P, 0, 0, 1.0), 0, -grow(P)))
 mark(0x327, "bottom", lambda P: accents.mk_cedilla(P, 0, 0, 1.0))
-mark(0x328, "bottom", lambda P: _light(P, accents.mk_ogonek(P, P.nw * 0.14, 0, 1.0), 1.0))
+mark(0x328, "bottom", lambda P: _light(P, accents.mk_ogonek(P, P.nw * 0.14, 0, 1.0), 0.6))
 mark(0x31B, "top", lambda P: accents.mk_horn(P, P.nw * 0.62, P.xh))
 _T = lambda f: (lambda P: f(P, _top(P)))
 _U = lambda f, h=1.0: (lambda P: f(P, _bot(P, h)))
