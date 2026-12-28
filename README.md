@@ -13,7 +13,7 @@ It is for general readers, dyslexic readers, low-vision readers and children.
 <!-- facts:start (written by tools/make_readme.py) -->
 | Version | Characters | Weights | Web font sizes |
 |---|---|---|---|
-| 0.500 | 9,954 | 200 to 800, plus italics | Sans 133 KB · Sans Italic 158 KB · Mono 172 KB · Mono Italic 209 KB |
+| 0.600 | 9,954 | 200 to 800, plus italics | Sans 133 KB · Sans Italic 158 KB · Mono 172 KB · Mono Italic 209 KB |
 <!-- facts:end -->
 
 ## Letters you can't mix up
@@ -80,7 +80,7 @@ Arbux Colour is a separate font, so nothing changes unless you ask for it: `font
 
 | Part | State |
 |---|---|
-| Narrow, Math, and thinner strokes for dark backgrounds | 🟡 New since release 0.500, so not in a download yet. Math has been tried in Chrome only |
+| Narrow, Math, and thinner strokes for dark backgrounds | 🟡 New in release 0.600, and no reader has tested them yet. Math has been tried in Chrome only |
 | Sans, Mono, Easy Read, Joined, Micro, Colour | 🟢 Released and usable. They pass the automatic checks, apart from known problems that are listed openly |
 | Previews of other writing systems | 🟡 Drawn, but not yet checked by people who read them. Each download lists its known weak spots |
 | Proof from people | 🔴 No dyslexic reader, child, native reader or type designer has tested Arbux yet |

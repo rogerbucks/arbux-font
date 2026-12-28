@@ -35,6 +35,8 @@ Each zip carries the licence. The TTF and OTF zips also have install steps.
 | **Arbux Sans** | A type designer's review ([#148](https://github.com/rogerbucks/arbux-font/issues/148)), reader results ([#149](https://github.com/rogerbucks/arbux-font/issues/149)), and its spacing and weight settled ([#150](https://github.com/rogerbucks/arbux-font/issues/150), [#152](https://github.com/rogerbucks/arbux-font/issues/152)) |
 | **Arbux Mono** | Nothing more: it shares its design with Sans, so changes from the review of Sans are carried over first |
 | **Arbux Easy Read** | Results from dyslexic readers and children ([#149](https://github.com/rogerbucks/arbux-font/issues/149)). It is made from Sans, so Sans passes first |
+| **Arbux Narrow** | Readers have tried it ([#171](https://github.com/rogerbucks/arbux-font/issues/171)). It is made from the drawings of Sans, so Sans passes first |
+| **Arbux Math** | It has been tried in Word, LibreOffice, Safari and TeX ([#172](https://github.com/rogerbucks/arbux-font/issues/172)) |
 | **Arbux Joined** | Results from dyslexic readers and children ([#149](https://github.com/rogerbucks/arbux-font/issues/149)), and joins that work in Word ([#145](https://github.com/rogerbucks/arbux-font/issues/145)) |
 | **Arbux Micro** | Nothing more |
 | **Arbux Colour** | Nothing more |
@@ -45,7 +47,7 @@ A new font gets a row here in the pull request that adds it. All fonts share one
 
 ## Making a release
 
-1. Set `VERSION` in `tools/build_var.py`, add a section for it to `CHANGELOG.md` (it goes into the release notes), run `tools/build_all.py` and merge the rebuilt fonts.
+1. Set `VERSION` in `tools/build_var.py`, add a section for it to `CHANGELOG.md` (it goes into the release notes), update the known issues in `tools/build_release.py`, run `tools/build_all.py` and merge the rebuilt fonts. Then run the Previews workflow on `main`: a new version number counts as a changed drawing.
 2. Run the [Release workflow](https://github.com/rogerbucks/arbux-font/actions/workflows/release.yml) on `main` with **draft** ticked. It builds
    everything from `tools/`, checks it and leaves a draft with every file attached. It stops if that version is already published.
 3. Open the draft on the [Releases page](https://github.com/rogerbucks/arbux-font/releases) and choose **Publish release**. Publishing makes the tag.

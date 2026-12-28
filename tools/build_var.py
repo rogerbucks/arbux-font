@@ -293,7 +293,7 @@ def main(italic=False):
 
 RAW = {}             # italic -> (wght, opsz[, grade]) -> glyph -> unrounded (points, endPts, types), for slim.py
 FEA = {}             # feature code per master (kept for the UFO sources)
-VERSION = 0.500
+VERSION = 0.600
 
 
 UNDERLINE_GAP = 100     # from the baseline down to the top of an underline: clear of the letters, and descenders cross it
