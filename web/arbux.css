@@ -324,9 +324,9 @@ math {
   src: local('Roboto'), local('Roboto-Regular');
   font-weight: 200 500;
   font-style: normal;
-  size-adjust: 120.6%;
-  ascent-override: 78.8%;
-  descent-override: 20.7%;
+  size-adjust: 107.2%;
+  ascent-override: 88.6%;
+  descent-override: 23.3%;
   line-gap-override: 0%;
 }
 @font-face {
@@ -334,9 +334,9 @@ math {
   src: local('Arial'), local('ArialMT'), local('Liberation Sans');
   font-weight: 200 500;
   font-style: normal;
-  size-adjust: 120.7%;
-  ascent-override: 78.7%;
-  descent-override: 20.7%;
+  size-adjust: 106.7%;
+  ascent-override: 89.0%;
+  descent-override: 23.4%;
   line-gap-override: 0%;
 }
 @font-face {
@@ -344,9 +344,9 @@ math {
   src: local('Roboto Bold'), local('Roboto-Bold');
   font-weight: 600 800;
   font-style: normal;
-  size-adjust: 127.4%;
-  ascent-override: 74.6%;
-  descent-override: 19.6%;
+  size-adjust: 113.7%;
+  ascent-override: 83.6%;
+  descent-override: 22.0%;
   line-gap-override: 0%;
 }
 @font-face {
@@ -354,9 +354,9 @@ math {
   src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
   font-weight: 600 800;
   font-style: normal;
-  size-adjust: 119.4%;
-  ascent-override: 79.6%;
-  descent-override: 20.9%;
+  size-adjust: 106.4%;
+  ascent-override: 89.3%;
+  descent-override: 23.5%;
   line-gap-override: 0%;
 }
 @font-face {
