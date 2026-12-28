@@ -90,7 +90,7 @@ def weight_params(W):
                 bold=hv / (WGHT[800] - W_TEXT))
 
 
-ITALIC = dict(a_form="single")      # italic: slanted, plus the cursive single-storey a
+ITALIC = dict(a_form="single", lean=True)      # italic: slanted, plus the cursive single-storey a
 SLANT = 12.0                        # degrees (was 9: too upright in v w x z e o c s; Roger, 2026-12-23)
 
 

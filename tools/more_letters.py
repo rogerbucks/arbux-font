@@ -52,7 +52,7 @@ def pair(cap, ls, rs, fn, lower=None):
 
 
 def B(name, P):
-    return G[name if isinstance(name, str) else name_of(name)][1](P)[0]
+    return G[name if isinstance(name, str) else name_of(name)][1](over(P, part=True) if name == "Q" else P)[0]      # Q as a part: its leg is not set for Mono's cell
 
 
 def over(P, **kw):
@@ -868,7 +868,7 @@ for _i, _r in enumerate(ROMAN):
     else:
         add(0x2160 + _i, "S" if _r[0] == "I" else "D", "S" if _r[-1] == "I" else "D", side_by_side(list(_r), 0.6))
         low(0x2170 + _i, "S" if _r[0] == "I" else "D", "S" if _r[-1] == "I" else "D", side_by_side(list(_r.lower()), 0.9))
-add(0x215F, "O", "O", lambda P: (lambda a: a + _shift(extras.g_fraction(P), _bounds(a)[2] - P.nw * 0.30))(extras.small_fig("one", P, extras.SUP_Y)))
+add(0x215F, "O", "O", lambda P: (lambda a, sl: _shift(a, extras._beside(P, a, sl[0], False)) + sl)(extras.small_fig("one", P, extras.SUP_Y), extras.g_fraction(P)))
 for _i, _r in enumerate(ROMAN):                                        # Mono: several letters in one cell need a thinner stroke
     if len(_r) > 1:
         extras.MONO_WSCALE[name_of(0x2160 + _i)] = extras.MONO_WSCALE[name_of(0x2170 + _i)] = {2: 0.84, 3: 0.70, 4: 0.58}[len(_r)]

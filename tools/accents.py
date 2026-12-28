@@ -255,10 +255,20 @@ def mk_cedilla(P, cx, y, s):
 
 
 def mk_ogonek(P, cx, y, s):
-    r = P.nw * 0.16; y0 = P.w - _grow(P, 2.0)
-    st = S(cx, P.w + 8).L(cx, y0)                      # heavy: the curl hangs lower, its tip stays off the letter
-    st.arc(cx - r, y0, r, r * 1.3, 0, -120, 2.0, join=False)
-    return [st]
+    """A tail that leaves the letter down to the left and opens to the right (Roger, 2026-12-28: it was the wrong way round, so į looked like j)."""
+    r = P.nw * 0.19; low = -P.xh * 0.27 - _grow(P, 0.7); x = cx - r; y0 = low * 0.62; q = P.xh * 0.13
+    return [S(cx, P.w * 0.7).C(cx - r * 0.45, P.w * 0.1 - P.xh * 0.025, x, y0 + P.xh * 0.10, x, y0).C(x, low + (y0 - low) * 0.42, x + q * 0.42, low, x + q, low)
+            .C(x + q * 1.5, low, cx + r * 0.45, low + r * 0.08, cx + r * 0.75, low + r * 0.24)]
+
+
+def _ogonek_x(P, ch, x0, x1):
+    """Where the tail leaves each letter: the last point a pen touches."""
+    if ch in "OoUQ": return (x0 + x1) / 2 + P.nw * 0.10
+    if ch == "e": return x0 + (x1 - x0) * 0.74
+    if ch == "E": return x1 - P.nw * 0.16
+    if ch in "Ii": return 0
+    if ch in "AА": return x1 - P.w * 0.3
+    return x1
 
 
 def mk_commabelow(P, cx, y, s):
@@ -329,11 +339,13 @@ def mk_dieresisbelow(P, cx, y, s):
     return mk_dieresis(P, cx, -P.xh * 0.10 - 2 * r, 1.0)
 
 
-def mk_horn(P, x1, top):
+def mk_horn(P, x1, top, ring=None):
     """Vietnamese horn: a curl that grows out of the top right of o / u (x1 = right edge, top = letter top)."""
-    r = P.nw * 0.24
-    xs = x1 - P.w * 1.2; ys = top - P.xh * 0.10
-    return [S(xs, ys).C(xs + r * 0.55, ys + r * 0.05, xs + r * 0.95, ys + r * 0.45, xs + r * 0.85, ys + r * 1.05)]
+    r = P.nw * 0.30; ys = top - P.w; wide = 0.62
+    if ring:                                          # o: from the shoulder of the ring; u: from the top of the stem
+        x0, y0, y1 = ring; xs, ys = _se((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, math.radians(40), P.n)
+        x1 = x1 - r * 0.25; return _light(P, [S(xs, ys).C(xs + (x1 - xs) * 0.5 + r * 0.45, ys + r * 0.1, x1 + r * 0.95, top - P.w + r * 0.2, x1 + r * 0.95, top - P.w + r)], 0.6)
+    return _light(P, [S(x1, ys).C(x1 + r * wide, ys, x1 + r * 0.95, ys + r * 0.35, x1 + r * 0.95, ys + r * 1.0)], 0.6)
 
 
 ABOVE = {0x300: mk_grave, 0x301: mk_acute, 0x302: mk_circumflex, 0x303: mk_tilde, 0x304: mk_macron,
@@ -378,7 +390,7 @@ def _make(uv, base, marks, bchar=None):
         prev = None
         for mk in marks:
             if mk == 0x31B:
-                out += mk_horn(P, x1, (P.cap if upper else P.xh))
+                out += mk_horn(P, x1, (P.cap if upper else P.xh), (x0, y0, y1) if ch in "Oo" else None)
                 continue
             if prev == 0x302 and mk in VIET_SIDE:
                 a = P.nw * 0.24 * s
@@ -410,7 +422,7 @@ def _make(uv, base, marks, bchar=None):
             elif mk in (0x326, 0x323, 0x32D, 0x331, 0x325, 0x330, 0x32E, 0x324):
                 out += _shift(BELOW[mk](P, cx, 0, s), 0, -_grow(P))   # heavy: drop below-marks clear of the letter
             elif mk == 0x328:
-                out += _light(P, mk_ogonek(P, x1 - P.w if ch not in "aeiu" else x1 - P.w, 0, s), 1.0)
+                out += _light(P, mk_ogonek(P, _ogonek_x(P, ch, x0, x1), 0, s), 0.6)
             else:
                 raise KeyError(hex(mk))
         return out + _fit(P, up, parts=parts), ls, rs

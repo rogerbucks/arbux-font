@@ -80,3 +80,13 @@ ArbuxNarrow-Italic | ⅑ ₉ ⁹ | 14 | small figures, where points on whole uni
 ArbuxNarrow-Italic | ⑰ | 17 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
 ArbuxNarrow-Italic | ⑱ | 45 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
 ArbuxSans-Italic | ⑰ | 17 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
+ArbuxMono | “ ” „ ŉ | 25 | bold Mono squeezes the pair of quotes but not their dots: a step of about two units where the tail leaves the dot (issue 288)
+ArbuxMono-Italic | “ ” „ | 24 | bold Mono squeezes the pair of quotes but not their dots: a step of about two units where the tail leaves the dot (issue 288)
+ArbuxNarrow-Italic | „ ” ‚ ’ U+037E ʼ ŉ ; , | 15 | the leaning tail meets the round dot a unit off, at the heaviest weight only (issue 288)
+ArbuxNarrow-Italic | ǭ ǫ Ų | 25 | the ogonek leaves the round letter in a corner of about one unit, at the lightest weight only
+ArbuxEasyRead* | ą | 23 | the ogonek leaves the small tail of a in a corner, at the heaviest weight only
+ArbuxNarrow-Italic | & | 22 | inside corner where the two strokes cross, at the heaviest weight only
+ArbuxMono | ↉ ⅔ ¾ | 72 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
+ArbuxMono-Italic | ↉ ⅓ | 34 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
+ArbuxJoined | ⅐ | 15 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
+ArbuxMono | ở | 47 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px

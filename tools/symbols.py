@@ -108,9 +108,9 @@ def g_numbersign(P):
 def g_dollar(P):
     import glyphs as g
     st, _, _ = g.G["S"][1](P)
-    x0 = 0; x1 = P.capw * 0.86
-    cx = P.capw * 0.43
-    return st + [S(cx, P.cap + P.cap * 0.10).L(cx, P.cap * 0.86), S(cx, P.cap * 0.14).L(cx, -P.cap * 0.10)]
+    cx = P.capw * 0.45
+    line = S(cx, P.cap * 1.10).L(cx, -P.cap * 0.10)          # one line, all the way through (Roger, 2026-12-28)
+    return st + accents._light(P, [line], 0.7)               # bold: lighter than the S, or its four openings fill
 
 
 @sym(0x25)
@@ -122,12 +122,13 @@ def g_percent(P):
 
 @sym(0x26, "R", "D")
 def g_ampersand(P):
-    k = cm(P); w = P.capw * 1.0; ry = P.cap * 0.18
-    # one stroke: round the top loop and down across to the lower right; then the big lower bowl, which starts inside it
-    top = neck(arc(w * 0.40, P.cap - ry - P.w, w * 0.22, ry, -40, 180), w * 0.24, P.cap * 0.64, w * 0.98, P.w)
-    low = S(w * 0.24, P.cap * 0.64).C(w * 0.05, P.cap * 0.50, 0, P.cap * 0.40, 0, P.cap * 0.27) \
-        .C(0, P.cap * 0.10, w * 0.15, P.w, w * 0.40, P.w).C(w * 0.65, P.w, w * 0.85, P.cap * 0.18, w * 0.92, P.cap * 0.42)
-    return [top, low]
+    """One motion, as a pen writes it (Roger, 2026-12-28): up the diagonal, round the top loop, down across into the bowl and up to the arm."""
+    k = cm(P); w = P.capw; ry = P.cap * 0.17; cx, rx = w * 0.42, w * 0.23; y = k["C"] - ry; low = P.cap * 0.27; b = w * 0.40
+    ex, ey = w * 0.36, P.cap * 0.55; dx, dy = w * 0.62, ey - k["B"]                         # the diagonal, and the way it runs
+    s = S(w * 0.98, k["B"]).L(ex, ey).C(ex - dx * 0.16, ey + dy * 0.16, cx - rx, y - ry * 0.75, cx - rx, y)
+    s.arc(cx, y, rx, ry, 180, 0, 2.0)
+    s.C(cx + rx, P.cap * 0.52, 0, P.cap * 0.50, 0, low)
+    return [s.C(0, low - (low - k["B"]) * 0.60, b * 0.40, k["B"], b, k["B"]).C(w * 0.66, k["B"], w * 0.86, P.cap * 0.18, w * 0.92, P.cap * 0.42)]
 
 
 @sym(0x2A, "O", "O")
@@ -404,10 +405,16 @@ def g_Euro(P):
 
 @sym(0xA7, "O", "O")
 def g_section(P):
-    import glyphs as g
-    s1 = g.s_shape(P, P.nw * 0.70, P.cap, P.cap * 0.30)
-    s2 = g.s_shape(P, P.nw * 0.70, P.cap * 0.70, 0)
-    return s1 + s2
+    """Two linked hooks, one the other turned upside down: each runs through the middle and ends on the other (Roger, 2026-12-28: they did not meet)."""
+    from glyphs import rotate180
+    top, bot = P.cap - P.w, P.w - P.cap * 0.12; m, h = (top + bot) / 2, top - bot
+    c = P.nw * 0.37; rx, ry = P.nw * 0.32, h * 0.15; y = top - ry; R = P.nw * 0.37
+
+    def hook():
+        s = arc(c, y, rx, ry, 28, 180)
+        s.C(c - rx, y - ry * 1.15, c + R, m + h * 0.15, c + R, m)
+        return s.C(c + R, m - h * 0.07, c + R * 0.62, m - h * 0.115, c + R * 0.10, m - h * 0.155)
+    return [hook()] + rotate180([hook()], c, m)
 
 
 @sym(0xB6, "S", "S")
@@ -535,14 +542,15 @@ def g_guillemotright(P):
 
 @sym(0x2020, "O", "O")
 def g_dagger(P):
-    w = P.nw * 0.56
-    return [S(w / 2, P.cap).L(w / 2, P.desc * 0.5), S(0, P.cap * 0.70).L(w, P.cap * 0.70)]
+    """Raised like *, so it reads as a mark on the word before it (Roger, 2026-12-28). To Unicode it is plain punctuation, not a superscript."""
+    w = P.nw * 0.56; k = cm(P)
+    return [S(w / 2, k["C"]).L(w / 2, P.cap * 0.18), S(0, P.cap * 0.70).L(w, P.cap * 0.70)]
 
 
 @sym(0x2021, "O", "O")
 def g_daggerdbl(P):
-    w = P.nw * 0.56
-    return [S(w / 2, P.cap).L(w / 2, P.desc * 0.5), S(0, P.cap * 0.72).L(w, P.cap * 0.72), S(0, P.cap * 0.12).L(w, P.cap * 0.12)]
+    w = P.nw * 0.56; k = cm(P); bot = P.cap * 0.14; m = (k["C"] + bot) / 2; d = max(P.cap * 0.16, P.W / 2 + clear(P) * 0.65)
+    return [S(w / 2, k["C"]).L(w / 2, bot), S(0, m + d).L(w, m + d), S(0, m - d).L(w, m - d)]
 
 
 @sym(0x2139, "S", "S")

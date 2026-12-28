@@ -48,7 +48,18 @@ them is wrong: fix it or ask Roger.
 | Above Regular, stroke ends and outer corners are flat with Regular's corner size, instead of growing rounder, so bold looks less childish. The dots on i and j, full stops and other dots stay round | ✅ Roger chose the corner size; 💡 Claude kept the dots round |
 | Above Regular, the feet and tips of v, w, x, k, A, K and similar are cut level with the line | 💡 Claude |
 | Above Regular, the crossbars of f and t move down as the weight grows, so the bar keeps clear of the hook in bold. Bar ends stay square like the rest of the bold (option B1) | ✅ Roger, 2026-12-22 |
-| Above Regular, curled marks stay light so their curl stays open: the Vietnamese hook above and the ogonek keep Regular's stroke, and the stem of ð takes none of the added weight. The hook above is a little larger and more open at every weight, so ả never reads as ȧ. The bars of ħ đ ƀ rise with the weight | 💡 Claude, 2026-12-22 (Roger's rule: parts stay separate at full bold) |
+| Above Regular, curled marks stay light so their curl stays open: the Vietnamese hook above keeps Regular's stroke, the ogonek and the horn take under half of the added weight, and the stem of ð takes none of the added weight. The hook above is a little larger and more open at every weight, so ả never reads as ȧ. The bars of ħ đ ƀ rise with the weight | 💡 Claude, 2026-12-22 (Roger's rule: parts stay separate at full bold) |
+| Q has a leg at 45 degrees, right through the bowl | ✅ Roger, 2026-12-28 |
+| $ has one line all the way through the S. Above Regular the line is lighter than the S, or the four openings fill | ✅ Roger, 2026-12-28; lighter line 💡 Claude |
+| & is one motion: up the diagonal, round the top loop, down into the bowl | ✅ Roger, 2026-12-28 |
+| § is two linked hooks, one the other turned upside down; each ends on the other. It hangs a little below the line | ✅ Roger asked for the link, 2026-12-28; the shape is 💡 Claude's |
+| Fractions (½, and typed 1/2 with `frac`): the figures stand clear of the bar, and the bar leans about 30 degrees (Mono: as far as the cell allows, and lighter in bold, so 6 8 9 0 stay open) | ✅ Roger, 2026-12-28 |
+| ‰ and ‱ have separate noughts. In Mono the noughts are smaller and the bar is short. % ‰ ‱ take less of the added bold weight, so the noughts stay open | ✅ Roger asked for separate noughts, 2026-12-28; the rest 💡 Claude |
+| Comma, ; and the curly quotes are one shape: the tail runs straight on from the side of the dot | ✅ Roger asked for “ and ‘, 2026-12-28; Claude matched the rest |
+| † and ‡ are raised: they hang from the height of the capitals and stop above the line. To Unicode they are plain punctuation, not superscripts | ✅ Roger, 2026-12-28; the height is 💡 Claude's |
+| The ogonek (Ą Ę Į Ų Ǫ) opens to the right, starts where the pen leaves the letter, and is the mirror of the hook of j | ✅ Roger, 2026-12-28; it was the wrong way round |
+| The horn (Ơ Ư) grows out of the letter: from the shoulder of o, from the top of the upright of u | ✅ Roger, 2026-12-28 |
+| ΅ has its stroke between the two dots, touching neither | ✅ Roger, 2026-12-28 |
 | ß is open, so it doesn't read as B | ✅ Roger approved the redrawn ß |
 | Italic leans 12° (was 9°, which hid the lean in letters with no upright stem: v w x z e o c s) with a few handwritten forms, such as a simpler a. It isn't full cursive | ✅ Roger, 2026-12-23 |
 | @ has a clear gap between the end of the bottom curve and the right leg of the a. That leg runs on into the ring | ✅ Roger, 2026-12-28 |

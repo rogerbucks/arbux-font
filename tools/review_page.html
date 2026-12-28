@@ -10,7 +10,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Page,system-ui,sans-serif;overflow:hidden;display:grid;grid-template:auto minmax(0,1fr)/264px minmax(0,1fr) auto;grid-template-areas:"bar bar bar" "side main panel"}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Page,system-ui,sans-serif;overflow:hidden;display:grid;grid-template:auto minmax(0,1fr)/264px minmax(0,1fr);grid-template-areas:"bar bar" "side main"}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid var(--act);outline-offset:2px}h1,h2,h3,p{margin:0}
 .soft{color:var(--soft)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -46,16 +46,31 @@ h3{font-size:15px;font-weight:650;margin:20px 0 8px}
 .c small{position:absolute;inset:auto 0 3px;font:12px Page,sans-serif;color:var(--soft)}
 .colour{font-variant-emoji:emoji;font-weight:400;font-size:calc(var(--fs)*1.3)}.colour .g{font-variant-emoji:emoji}
 .down{writing-mode:vertical-lr}
+/* letter pairs: the pair, then words that hold it */
+.pair{align-content:center;justify-items:start;gap:4px;padding:0 14px;text-align:start}.pair small{position:static;font-size:15px}.pair .ws{display:flex;flex-wrap:wrap;gap:0 .55em}
+::highlight(pair){color:var(--act)}
+.look{align-content:center;justify-items:start;gap:2px;padding:0 14px;text-align:start}.look small{position:static;font-size:15px;margin-bottom:2px}.look span{white-space:nowrap}
+/* a shape as large as its box: the boxes of the one-character view, and the whole screen */
+.stage{position:relative;overflow:hidden}.stage canvas{position:absolute;inset:0;width:100%;height:100%}.stage .c{position:absolute;inset:0;background:none;color:inherit;height:auto;line-height:0;overflow:visible;pointer-events:none}.stage .c::after{content:none}
+.stage .why{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:16px;color:var(--soft);font-size:15px}
+#huge{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink);overflow:hidden}#huge[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#huge header,#huge footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 12px}#huge .btn{min-width:48px}
 #end{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
 .row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;width:100%;text-align:start;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.row:hover{background:var(--panel)}
 .row .c{--h:64px;--fs:32px;pointer-events:none}.row em{font-style:normal;color:var(--red);font-weight:600}
-/* one character */
-#panel{grid-area:panel;width:344px;border-inline-start:1px solid var(--line);overflow-y:auto;padding:12px 16px 24px;display:grid;gap:12px;align-content:start;grid-auto-rows:max-content}
-#top{display:flex;gap:2px;align-items:center}#top p{flex:1}#code{margin-top:-6px}#what{font-weight:650;line-height:1.2;overflow-wrap:anywhere}#what::first-letter{text-transform:uppercase}
-.ic{flex:none;width:44px;height:44px;border-radius:8px;font:26px/1 system-ui,sans-serif}.ic:hover{background:var(--panel)}
-#big{height:210px;--h:210px;--fs:140px;pointer-events:none;overflow:hidden}
-#same{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:5px}#same button{display:grid;align-content:start;border-radius:6px;padding-bottom:4px;font-size:13px;color:var(--soft)}#same .c{--h:54px;--fs:30px;color:var(--ink);pointer-events:none}#same button[aria-pressed=true]{background:var(--act);color:var(--bg)}
-#small.colour{font-size:16px}#small{display:flex;gap:4px 16px;align-items:baseline;flex-wrap:wrap;font-weight:var(--w);line-height:1.35}
+/* one character: everything about it in one view, over the list and the characters */
+#panel{grid-area:2/1/3/-1;z-index:3;background:var(--bg);overflow-y:auto;padding:12px 20px 24px;display:grid;gap:14px 24px;align-content:start;grid-template:auto auto auto 1fr/minmax(0,1fr) 300px;grid-template-areas:"top nav" "tiles say" "more say" "more ."}#panel:focus{outline:0}
+#top{grid-area:top;align-self:center}#nav{grid-area:nav;display:flex;justify-content:flex-end;gap:4px}#ctl{grid-area:say;display:grid;gap:12px;align-content:start}
+#what{font-size:20px;font-weight:650;line-height:1.2;overflow-wrap:anywhere}#what::first-letter{text-transform:uppercase}
+.ic{flex:none;width:48px;height:44px;border-radius:8px;background:var(--panel);font:26px/1 system-ui,sans-serif}.ic:hover{box-shadow:inset 0 0 0 2px var(--act)}
+#tiles{grid-area:tiles;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}#tiles figure{margin:0;display:grid;gap:4px;align-content:start}#tiles .stage{width:100%;height:clamp(190px,36vh,380px);background:var(--panel);border-radius:8px;cursor:zoom-in}#tiles .stage:hover{box-shadow:inset 0 0 0 2px var(--act)}
+#tiles figcaption,#more h3{font-size:15px;font-weight:650;margin:0}#tiles figcaption span{font-weight:400;color:var(--soft)}
+#more{grid-area:more;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,30%);gap:14px 20px;align-items:start}#more>div{display:grid;gap:4px}#more:has(#every[hidden]){grid-template-columns:minmax(0,1fr)}
+#etable{overflow-x:auto}#etable table{border-collapse:collapse;width:100%}#etable th{font-size:13px;line-height:1.2;font-weight:400;color:var(--soft);padding:3px;text-align:center;background:var(--bg)}#etable th[scope=row]{text-align:start;white-space:nowrap;position:sticky;left:0;z-index:1}
+#etable td{padding:0;border:1px solid var(--line)}#etable button{width:100%;min-width:46px;height:44px;padding:0 4px;font-size:28px;line-height:1.2;white-space:nowrap;overflow:hidden;font-family:inherit;font-weight:inherit;display:block}#etable button:hover{background:var(--panel)}#etable button[aria-pressed=true]{background:var(--act);color:var(--bg)}
+#sizes .two{display:grid;gap:8px}.sizes{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg);color:var(--ink);display:grid;gap:2px}.sizes div{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:baseline;gap:8px}.sizes small{font:13px Page,sans-serif;color:var(--soft)}.sizes.l{color-scheme:light}.sizes.d{color-scheme:dark}.sizes.down span{writing-mode:vertical-lr}
+#verdict{display:grid;grid-template-columns:1fr 1fr;gap:6px}.vb[aria-pressed=true]{background:var(--act);color:var(--bg);font-weight:650;border-color:var(--act)}
+#panel.whole{grid-area:main;justify-self:end;width:min(344px,100%);border-inline-start:1px solid var(--line);grid-template:auto/minmax(0,1fr) auto;grid-template-areas:"top nav" "say say"}
 #why{display:flex;flex-wrap:wrap;gap:6px}#why button{min-height:44px;padding:4px 12px;border:1px solid var(--soft);border-radius:8px}#why button:hover{background:var(--panel)}#why button[aria-pressed=true]{background:var(--redbg);color:var(--red);border-color:var(--red);font-weight:650}
 #note{width:100%;min-height:76px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);padding:8px 12px;font-size:16px;resize:vertical}
 #allrow{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}#allrow input{width:22px;height:22px;accent-color:var(--act);margin:0}
@@ -67,29 +82,35 @@ h3{font-size:15px;font-weight:650;margin:20px 0 8px}
 body{grid-template:minmax(0,1fr) auto/minmax(0,1fr);grid-template-areas:"main" "bar"}
 #bar{gap:12px;padding:8px 12px}#open{display:block;min-height:44px;padding:0 14px;border-radius:8px;background:#fff;color:#1746d1;font-weight:650}
 #side{display:none;position:fixed;inset:12% 0 61px;background:var(--bg);z-index:4;border-radius:16px 16px 0 0;border:1px solid var(--line);box-shadow:0 0 0 100vmax #0006}#side.on{display:block}
-#head>div{flex-basis:100%}#same{display:flex;overflow-x:auto}#same button{flex:1 0 56px}#main{padding:12px 12px 40px}h2.name{font-size:22px}
-#panel{position:fixed;inset:auto 0 0;width:auto;max-height:78%;z-index:5;background:var(--bg);border-top:2px solid var(--act);border-radius:16px 16px 0 0;gap:10px;box-shadow:0 -8px 30px #0003}#big{--h:120px;--fs:80px;height:120px}
+#head>div{flex-basis:100%}#main{padding:12px 12px 40px}h2.name{font-size:22px}
+#panel{grid-area:main;padding:12px 12px 0;gap:14px;grid-template:none/minmax(0,1fr);grid-template-areas:"top" "tiles" "say" "more" "nav"}#panel.whole{grid-template:none/minmax(0,1fr);grid-template-areas:"top" "say" "nav";align-self:end;border-top:2px solid var(--act)}
+#nav{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:8px 0;border-top:1px solid var(--line)}#nav .ic{flex:1}#tiles{grid-template-columns:1fr 1fr}#tiles .stage{height:44vw}#tiles:has(figure:nth-child(3):last-child){grid-template-columns:3fr 2fr}#tiles:has(figure:nth-child(3):last-child) figure:first-child{grid-row:span 2}#tiles:has(figure:nth-child(3):last-child) .stage{height:32vw}#tiles:has(figure:nth-child(3):last-child) figure:first-child .stage{height:calc(64vw + 35px)}#panel.whole{width:100%;border-inline-start:0}#more,#more:has(#every[hidden]){grid-template-columns:minmax(0,1fr)}
 }
 </style></head><body>
 <header id="bar"><h1>Arbux character review</h1><button id="open">Groups</button><div id="fams" role="group" aria-label="Font"></div><button id="slant" aria-pressed="false">Slanted</button>
-<label id="wrow">Weight <input id="weight" type="range" min="200" max="800" step="100"><output id="wname"></output></label><label>Size <input id="zoom" type="range" min="48" max="160" step="8"></label></header>
-<nav id="side" aria-label="Groups"><input id="q" type="search" placeholder="Find g, é, arrow or Thai" aria-label="Find a character, group or script" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="go" id="flagged"></button><div id="groups"></div></nav>
+<label id="wrow">Weight <input id="weight" type="range" min="200" max="800" step="100"><output id="wname"></output></label><label>Size <input id="zoom" type="range" min="0" max="17"></label></header>
+<nav id="side" aria-label="Groups"><input id="q" type="search" placeholder="Find g, th, arrow or Thai" aria-label="Find a character, group or script" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="go" id="flagged"></button><div id="groups"></div></nav>
 <main id="main"><p id="wait">Loading the characters…</p><div id="view"></div></main>
-<aside id="panel" hidden aria-label="The chosen character">
-<div id="top"><p id="what"></p><button class="ic" id="prev" aria-label="Previous character" title="Previous (←)">‹</button><button class="ic" id="next" aria-label="Next character" title="Next (→)">›</button><button class="ic" id="shut" aria-label="Close" title="Close (Esc)">×</button></div><p class="soft" id="code"></p>
-<div id="big" class="c"></div><div id="same"></div><div id="small"></div>
+<section id="panel" hidden tabindex="-1" aria-label="The chosen character">
+<div id="top"><p id="what"></p><p class="soft" id="code"></p></div>
+<div id="nav"><button class="ic" id="prev" aria-label="Previous character" title="Previous (←)">‹</button><button class="ic" id="next" aria-label="Next character" title="Next (→)">›</button><button class="ic" id="shut" aria-label="Close" title="Close (Esc)">×</button></div>
+<div id="tiles"></div>
+<div id="ctl"><div id="verdict" role="group" aria-label="Is the new shape right?"><button class="btn vb" data-v="fixed">Fixed</button><button class="btn vb" data-v="wrong">Still wrong</button></div>
 <div id="why" role="group" aria-label="What should change?"></div>
 <label class="sr" for="note">Note</label><textarea id="note" placeholder="What should change?"></textarea>
 <label id="allrow"><input type="checkbox" id="all"><span>Change it in every font</span></label>
-<div id="foot"><span class="soft" id="saved" role="status"></span><button class="btn" id="unflag">Remove flag</button></div>
-</aside>
+<div id="foot"><span class="soft" id="saved" role="status"></span><button class="btn" id="unflag">Remove flag</button></div></div>
+<div id="more"><div id="every"><h3>Every font and weight</h3><div id="etable"></div></div><div id="sizes"><h3>Small sizes</h3><div class="two"></div></div></div>
+</section>
+<dialog id="huge" aria-label="The chosen character, as large as the screen"><header><p id="hname"></p></header><div id="stage" class="stage"></div><footer><button class="btn" id="hprev" style="font:26px/1 system-ui" aria-label="Previous">‹</button><button class="btn" id="hshut">Close</button><button class="btn" id="hnext" style="font:26px/1 system-ui" aria-label="Next">›</button></footer></dialog>
 <div id="say" role="status"></div>
 <script>{
 const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),fmt=n=>n.toLocaleString('en');
-const WEIGHTS={200:'Extra light',300:'Light',400:'Regular',500:'Medium',600:'Semi bold',700:'Bold',800:'Extra bold'},WHY=['Shape','Too thick','Too thin','Too wide','Too narrow','Too high or low','Spacing','Mistaken for another'];
+const WEIGHTS={200:'Extra light',300:'Light',400:'Regular',500:'Medium',600:'Semi bold',700:'Bold',800:'Extra bold'},WHY=['Shape','Too thick','Too thin','Too wide','Too narrow','Too high or low','Spacing','Mistaken for another'],WHYPAIR=['Too close','Too far apart','How they join','Mistaken for another','Shape'];
+const ZOOM=[48,56,64,72,80,88,96,112,128,144,160,200,260,340,440,560,720,960];
 const KEY='arbux-review',LOCAL='arbux-review-unsaved';
 let st={set:'capitals',fam:'sans',slant:false,w:400,zoom:80,open:[]};try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)))}catch{}
-let D,has={},fam={},byId={},order=[],cells=[],chunks=[],sel=-1,whole=false,now=null,turn=0,query='',cols=0,db=null,ready=false;
+let D,has={},fam={},byId={},order=[],cells=[],chunks=[],sel=-1,whole=false,now=null,turn=0,query='',cols=0,room=[1.7,1.75],db=null,ready=false;
 let marks={},done={},unsaved={};      // marks: id -> what was said; unsaved: "marks/id" -> true until the database has it
 try{const l=JSON.parse(localStorage.getItem(LOCAL));marks=l.marks;done=l.done;unsaved=l.unsaved}catch{}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
@@ -150,34 +171,40 @@ const loaded={};
 const packs={},getPack=n=>packs[n]??=fetch(`packs/${n}.json`).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete packs[n];throw e});      // several small scripts share a file
 const loadScript=k=>loaded[k]??=getPack(byId[k].pack).then(async p=>{const d=p[k],f=new FontFace('S-'+k,Uint8Array.from(atob(d.font),c=>c.charCodeAt(0)),{weight:'200 800'});await f.load();document.fonts.add(f);delete d.font;return d}).catch(e=>{delete loaded[k];delete packs[byId[k].pack];throw e});
 
-const count=(id,k)=>{let n=0;for(const i in marks){const m=marks[i];if(m.set===id&&(k||m.family===st.fam||m.every))n++}return n};
+const count=(id,k)=>{let n=0;for(const i in marks){const m=marks[i];if(open(m)&&m.set===id&&(k||m.family===st.fam||m.every))n++}return n};
 const isDone=(id,kind)=>done[`${kind==='script'?id:kind==='emoji'?'colour':st.fam+(st.slant&&fam[st.fam].slanted?'-i':'')}_${id}`];
-const entry=s=>{const n=count(s.id,s.kind!=='main');return`<button class="go" data-set="${s.id}" aria-current="${st.set===s.id}"><span>${esc(s.name)}</span>${n?`<b aria-label="${n} flagged">${n}</b>`:''}${isDone(s.id,s.kind)?'<i aria-label="checked">✓</i>':''}</button>`};
+const entry=s=>{const n=count(s.id,!['main','pairs','looks'].includes(s.kind));return`<button class="go" data-set="${s.id}" aria-current="${st.set===s.id}"><span>${esc(s.name)}</span>${n?`<b aria-label="${n} flagged">${n}</b>`:''}${isDone(s.id,s.kind)?'<i aria-label="checked">✓</i>':''}</button>`};
 const drawSide=()=>{
-  const n=Object.keys(marks).length;$('flagged').innerHTML=`<span>Flagged</span>${n?`<b>${n}</b>`:'none yet'}`;$('flagged').setAttribute('aria-current',st.set==='flagged');
+  const n=Object.values(marks).filter(open).length;$('flagged').innerHTML=`<span>Flagged</span>${n?`<b>${n}</b>`:'none yet'}`;$('flagged').setAttribute('aria-current',st.set==='flagged');
   const at=$('side').scrollTop,groups=[...new Set(order.map(s=>s.group))];
   $('groups').innerHTML=groups.map(g=>{const on=order.filter(s=>s.group===g);if(on[0].kind!=='script')return`<h2>${esc(g)}</h2>`+on.map(entry).join('');
     const f=on.reduce((a,s)=>a+count(s.id,true),0);return`<details data-g="${esc(g)}" ${st.open.includes(g)||on.some(s=>s.id===st.set)?'open':''}><summary>${esc(g)}, ${on.length} ${on.length===1?'script':'scripts'}${f?`, ${f} flagged`:''}</summary>${on.map(entry).join('')}</details>`}).join('');$('side').scrollTop=at};
 const drawBar=()=>{
   const main=!place();$('fams').hidden=!main;$('fams').innerHTML=D.families.map(f=>`<button data-f="${f.key}" aria-pressed="${f.key===(main?shownFam():'')}">${f.name}</button>`).join('');
-  const f=fam[shownFam()];$('slant').hidden=!main||!f.slanted;$('slant').setAttribute('aria-pressed',st.slant);$('wrow').hidden=main?!f.weights:now?.kind==='emoji';
-  $('weight').value=st.w;$('wname').textContent=WEIGHTS[st.w];$('weight').setAttribute('aria-valuetext',WEIGHTS[st.w]);$('zoom').value=st.zoom;document.body.style.setProperty('--w',st.w)};
+  const f=fam[shownFam()];$('slant').hidden=!main||!f.slanted;$('slant').setAttribute('aria-pressed',st.slant);$('zoom').parentNode.hidden=now?.kind==='looks';$('wrow').hidden=main?!f.weights:now?.kind==='emoji';
+  $('weight').value=st.w;$('wname').textContent=WEIGHTS[st.w];$('weight').setAttribute('aria-valuetext',WEIGHTS[st.w]);const zi=ZOOM.findIndex(z=>z>=st.zoom);$('zoom').value=zi;$('zoom').setAttribute('aria-valuetext',`${zi+1} of ${ZOOM.length}`);document.body.style.setProperty('--w',st.w)};
 
-const cellHtml=(x,i)=>`<button class="c ${now.kind==='emoji'?'colour':''} ${now.down?'down':''} ${marks[markId(x)]?'bad':''} ${i===sel?'sel':''}" data-i="${i}" tabindex="${i===Math.max(sel,0)?0:-1}" aria-label="${esc(x.n||'U+'+hex(x.t))}">${glyph(x,css(x.fam))}${x.hidden?`<small>${hex(x.t)}</small>`:''}</button>`;
+const cellHtml=(x,i)=>x.look?`<button class="c look ${open(marks[markId(x)])?'bad':''} ${i===sel?'sel':''}" data-i="${i}" tabindex="${i===Math.max(sel,0)?0:-1}" aria-label="${esc(x.n)}"><small>${esc(x.t)}</small>${[12,16,24].map(z=>`<span style="font-family:${css(x.fam)};font-size:${z}px">${esc(x.look)}</span>`).join('')}</button>`:x.words?`<button class="c pair ${open(marks[markId(x)])?'bad':''} ${i===sel?'sel':''}" data-i="${i}" tabindex="${i===Math.max(sel,0)?0:-1}" aria-label="${esc(x.n)}, in ${esc(x.words.join(', '))}"><small>${esc(x.t)}</small><span class="ws" style="font-family:${css(x.fam)}">${x.words.map(w=>`<span>${esc(w)}</span>`).join('')}</span></button>`:`<button class="c ${now.kind==='emoji'?'colour':''} ${now.down?'down':''} ${open(marks[markId(x)])?'bad':''} ${i===sel?'sel':''}" data-i="${i}" tabindex="${i===Math.max(sel,0)?0:-1}" aria-label="${esc(x.n||'U+'+hex(x.t))}">${glyph(x,css(x.fam),room)}${x.hidden?`<small>${hex(x.t)}</small>`:''}</button>`;
 const fill=async c=>{if(c.full)return;c.full=true;const mine=turn,part=cells.slice(c.from,c.to);
-  if(!place()){const need={};for(const x of part)need[css(x.fam)]=(need[css(x.fam)]||'')+x.t;await Promise.all(Object.entries(need).map(([f,t])=>document.fonts.load(`${st.w} 40px ${f}`,t).catch(()=>{})))}
+  if(!place()){const need={};for(const x of part)need[css(x.fam)]=(need[css(x.fam)]||'')+x.t+(x.words||[]).join('')+(x.look||'');await Promise.all(Object.entries(need).map(([f,t])=>document.fonts.load(`${st.w} 40px ${f}`,t).catch(()=>{})))}
   else if(place()==='colour')await document.fonts.load('40px R-colour').catch(()=>{});
-  if(mine===turn)c.el.innerHTML=part.map((x,i)=>cellHtml(x,c.from+i)).join('')};
+  if(mine===turn){c.el.innerHTML=part.map((x,i)=>cellHtml(x,c.from+i)).join('');if(now.kind==='pairs')paint(c.el)}};
+const paint=el=>{                                          // colours the pair inside each word. A highlight, not a tag around it: a tag could change the spacing that is being judged
+  if(!window.Highlight)return;let hi=CSS.highlights.get('pair');if(!hi)CSS.highlights.set('pair',hi=new Highlight);
+  for(const b of el.querySelectorAll('.pair')){const t=cells[b.dataset.i].t;for(const w of b.querySelectorAll('.ws span')){const n=w.firstChild;for(let i=-1;(i=n.data.indexOf(t,i+1))>=0;){const r=new Range;r.setStart(n,i);r.setEnd(n,i+t.length);hi.add(r)}}}};
 const eye=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)fill(e.target.chunk)},{root:$('main'),rootMargin:'900px'});
 const drawGrid=()=>{                                      // blocks of rows with a fixed height; each is filled when it comes near the screen
-  eye.disconnect();chunks=[];const w=$('main').clientWidth-(innerWidth<=820?24:36),z=st.zoom;cols=Math.max(3,Math.floor((w+5)/(z+5)));const h=Math.round((w-5*(cols-1))/cols*1.12);
-  const box=$('grid');box.textContent='';box.style.setProperty('--h',h+'px');box.style.setProperty('--fs',Math.round(h*.45)+'px');let last;
+  eye.disconnect();window.CSS?.highlights?.delete('pair');chunks=[];const w=roomy(),z=st.zoom;cols=needCols();let cw=(w-5*(cols-1))/cols,h,fs;
+  if(now.kind==='looks'){fs=24;h=132}
+  else if(now.kind==='pairs'){fs=Math.min(z*.42,(cw-28)/5.8);h=Math.round((cw-28<fs*13.5?3:1)*fs*1.2+44)}
+  else{const part=z>340?.72:z>160?.6:.45;h=Math.round(z>160?Math.min(cw*1.12,Math.max(200,$('main').clientHeight-30)):cw*1.12);fs=h*part;room=[.765/part,.7875/part]}
+  const box=$('grid');box.textContent='';box.style.setProperty('--h',h+'px');box.style.setProperty('--fs',Math.round(fs)+'px');let last;
   for(let i=0;i<cells.length;){const p=cells[i].part;let to=i;while(to<cells.length&&cells[to].part===p&&to-i<cols*8)to++;
     if(p!==last&&p){const t=document.createElement('h3');t.textContent=p;box.append(t)}last=p;
     const el=document.createElement('div'),rows=Math.ceil((to-i)/cols);el.className='chunk';el.style.cssText=`grid-template-columns:repeat(${cols},minmax(0,1fr));height:${rows*(h+5)-5}px`;const c={el,from:i,to};el.chunk=c;chunks.push(c);box.append(el);eye.observe(el);i=to}};
 
 const go=async(id,pick)=>{
-  const mine=++turn;whole=false;sel=-1;$('panel').hidden=true;$('side').classList.remove('on');$('wait').hidden=false;$('view').innerHTML='';
+  const mine=++turn;whole=false;sel=-1;$('panel').hidden=true;$('main').inert=$('side').inert=false;$('side').classList.remove('on');$('wait').hidden=false;$('view').innerHTML='';
   if(id==='flagged'){st.set=id;now={kind:'list',id};drawBar();drawSide();drawList();return}
   const s=byId[id]||byId.capitals;now={...s};st.set=s.id;keep();if(location.hash.slice(1)!==s.id)history.replaceState(null,'','#'+s.id);
   let parts,note='';
@@ -187,12 +214,14 @@ const go=async(id,pick)=>{
     if(mine!==turn)return;now.dir=d.dir;now.down=d.down;
     parts=d.blocks.map(([h,l])=>[d.blocks.length>1?h:'',l.map(([u,n,x])=>({t:(d.marks.includes(u)?d.base:'')+String.fromCodePoint(u),own:String.fromCodePoint(u),n:/^Cjk .*ideograph/i.test(n)?'Chinese character':n,x}))])}
   else if(s.kind==='shapes'){const f=D.shapes[st.fam]?st.fam:'sans';now.fam=f;parts=D.shapes[f].map(([h,l])=>[h,l.map(i=>item(i,{fam:f}))])}
+  else if(s.kind==='looks'){const f=st.fam;now.fam=f;parts=D.lookalikes.map(([h,l])=>[h,l.filter(([t,w])=>holds(f,(t+w).replace(/ /g,''))).map(([t,w])=>({t,n:`Look-alikes ${t}`,look:w,fam:f}))])}
+  else if(s.kind==='pairs'){const f=st.fam;now.fam=f;parts=D.pairs.map(([h,l])=>[h,l.filter(([t,...w])=>holds(f,t+w.join(''))).map(([t,...w])=>({t,n:`Pair ${t}`,words:w,fam:f}))])}
   else if(s.kind==='emoji')parts=s.parts.map(([h,l])=>[h,l.map(i=>item(i))]);
   else{let f=st.fam;if(!s.parts.some(([,l])=>l.some(i=>holds(f,i[0])))){f=D.families.map(x=>x.key).find(k=>s.parts.some(([,l])=>l.some(i=>holds(k,i[0]))));note=`${fam[st.fam].name} has none of these, so this is ${fam[f].name}.`}
     now.fam=f;const hid=s.id==='spaces-and-hidden';parts=s.parts.map(([h,l])=>[h,l.filter(i=>holds(f,i[0])).map(i=>item(i,{fam:f,hidden:hid,space:h==='Spaces'}))])}
   cells=parts.flatMap(([h,l])=>l.map(x=>({...x,part:h})));$('wait').hidden=true;
   const next=order[order.findIndex(x=>x.id===s.id)+1];
-  $('view').innerHTML=`<div id="head"><div><h2 class="name">${esc(s.name)}</h2><p class="soft">${fmt(cells.length)} characters${s.about&&s.about!==s.name?'. '+esc(s.about):''}${note?'. '+esc(note):''}</p></div><button class="btn" id="wholebtn">Group note</button><button class="btn" id="ok"></button></div><div id="grid" style="margin-top:14px"></div><div id="end">${next?`<button class="btn main" id="nextset">Checked, next: ${esc(next.name)}</button>`:''}</div>`;
+  $('view').innerHTML=`<div id="head"><div><h2 class="name">${esc(s.name)}</h2><p class="soft">${fmt(cells.length)} ${s.kind==='looks'?'sets, at 12, 16 and 24px':s.kind==='pairs'?'pairs, each inside real words':'characters'}${s.about&&s.about!==s.name?'. '+esc(s.about):''}${note?'. '+esc(note):''}</p></div><button class="btn" id="wholebtn">Group note</button><button class="btn" id="ok"></button></div><div id="grid" style="margin-top:14px"></div><div id="end">${next?`<button class="btn main" id="nextset">Checked, next: ${esc(next.name)}</button>`:''}</div>`;
   $('main').scrollTop=0;drawBar();drawSide();drawOk();drawGrid();
   $('wholebtn').onclick=()=>{whole=true;sel=-1;markSel();drawPanel();$('note').focus()};
   $('ok').onclick=()=>setDone(!done[doneId()]);if(next)$('nextset').onclick=()=>{setDone(true);go(next.id)};
@@ -203,38 +232,91 @@ const fontName=()=>now.kind==='script'?now.name:now.kind==='emoji'?'Colour':fam[
 
 const drawList=()=>{
   $('wait').hidden=true;const all=Object.entries(marks).sort((a,b)=>a[1].fontName.localeCompare(b[1].fontName)||a[1].at.localeCompare(b[1].at)),d=Object.keys(done).length;
-  $('view').innerHTML=`<div id="head"><div><h2 class="name">${all.length?`${fmt(all.length)} flagged`:'Nothing flagged yet'}</h2><p class="soft">${all.length?'Claude can read this list. Tap a line to go back to it.':'Tap a character that should change, then say why.'} ${d} ${d===1?'group':'groups'} checked. Version ${esc(D.version)}, ${fmt(D.total)} characters in all fonts together.</p></div>${all.length?'<button class="btn" id="copy">Copy the list</button>':''}</div><div style="margin-top:14px">${all.map(([i,m])=>`<button class="row" data-id="${esc(i)}"><span class="c" style="--w:${m.weight|0||400}">${m.whole?'<small style="position:static;font-size:16px">All</small>':m.family==='script'?'':`<span class="g" ${m.feature?.startsWith('lang:')?`lang="${esc(m.feature.slice(5))}"`:''} style="font-family:R-${esc(m.family)}${m.slanted?'i':''};${m.feature&&!m.feature.startsWith('lang:')?`font-feature-settings:'${esc(m.feature)}' 1`:''}">${esc(m.text)}</span>`}</span><span><b>${esc(m.whole?`All of ${m.setName}`:m.name)}</b>, ${esc(m.every?'every font':m.fontName)}<br><em>${esc((m.why||[]).join(', '))}</em> ${esc(m.note)}</span></button>`).join('')}</div>`;
+  $('view').innerHTML=`<div id="head"><div><h2 class="name">${all.length?`${fmt(all.length)} flagged`:'Nothing flagged yet'}</h2><p class="soft">${all.length?'Claude can read this list. Tap a line to go back to it.':'Tap a character that should change, then say why.'} ${d} ${d===1?'group':'groups'} checked. Version ${esc(D.version)}, ${fmt(D.total)} characters in all fonts together.</p></div>${all.length?'<button class="btn" id="copy">Copy the list</button>':''}</div><div style="margin-top:14px">${all.map(([i,m])=>`<button class="row" data-id="${esc(i)}"><span class="c" style="--w:${m.weight|0||400}">${m.whole?'<small style="position:static;font-size:16px">All</small>':m.family==='script'?'':`<span class="g" ${m.feature?.startsWith('lang:')?`lang="${esc(m.feature.slice(5))}"`:''} style="font-family:R-${esc(m.family)}${m.slanted?'i':''};${m.feature&&!m.feature.startsWith('lang:')?`font-feature-settings:'${esc(m.feature)}' 1`:''}">${esc(m.text)}</span>`}</span><span><b>${esc(m.whole?`All of ${m.setName}`:m.name)}</b>, ${esc(m.every?'every font':m.fontName)}<br>${m.verdict?`<b style="color:var(--${m.verdict==='fixed'?'ok':'red'})">${m.verdict==='fixed'?'✓ Fixed':'Still wrong'}</b> `:''}<em>${esc((m.why||[]).join(', '))}</em> ${esc(m.note)}</span></button>`).join('')}</div>`;
   for(const s of new Set(all.filter(([,m])=>m.family==='script'&&!m.whole).map(([,m])=>m.set)))loadScript(s).then(()=>{for(const b of $('view').querySelectorAll('.row')){const m=marks[b.dataset.id];if(m?.set===s&&!m.whole)b.firstChild.innerHTML=`<span class="g" style="font-family:'S-${esc(s)}'">${esc(m.shown||m.text)}</span>`}}).catch(()=>{});
-  if(all.length)$('copy').onclick=()=>navigator.clipboard.writeText(all.map(([,m])=>`${m.whole?'Whole group: '+m.setName:`${m.text} ${m.code} ${m.name}`} | ${m.every?'every font':m.fontName} | ${(m.why||[]).join(', ')} | ${m.note}`).join('\n')).then(()=>say('Copied.'),()=>say('The browser refused to copy.'))};
+  if(all.length)$('copy').onclick=()=>navigator.clipboard.writeText(all.map(([,m])=>`${m.whole?'Whole group: '+m.setName:`${m.text} ${m.code} ${m.name}`} | ${m.every?'every font':m.fontName} | ${m.verdict||'open'} | ${(m.why||[]).join(', ')} | ${m.note}`).join('\n')).then(()=>say('Copied.'),()=>say('The browser refused to copy.'))};
 
 /* ---- one character */
 const markSel=()=>{for(const b of $('view').querySelectorAll('.c.sel'))b.classList.remove('sel');const b=$('view').querySelector(`.c[data-i="${sel}"]`);if(b){for(const o of $('view').querySelectorAll('.c[tabindex="0"]'))o.tabIndex=-1;b.classList.add('sel');b.tabIndex=0}return b};
 const select=async(i,centre)=>{
-  if(i<0||i>=cells.length)return;whole=false;sel=i;const narrow=$('panel').hidden;const c=chunks.find(c=>i>=c.from&&i<c.to);await fill(c);
-  drawPanel();if(narrow&&Math.abs(cols-needCols())>0){drawGrid();await fill(chunks.find(c=>i>=c.from&&i<c.to))}
-  const b=markSel();b?.scrollIntoView({block:centre?'center':'nearest'});b?.focus({preventScroll:true})};
-const needCols=()=>Math.max(3,Math.floor(($('main').clientWidth-(innerWidth<=820?24:36)+5)/(st.zoom+5)));
+  if(i<0||i>=cells.length)return;whole=false;sel=i;drawPanel();await fill(chunks.find(c=>i>=c.from&&i<c.to));if(sel!==i)return;
+  markSel()?.scrollIntoView({block:centre?'center':'nearest'})};
+const roomy=()=>$('main').clientWidth-(innerWidth<=820?24:36);
+const needCols=()=>{const w=roomy(),z=st.zoom;return now.kind==='looks'?Math.max(1,Math.floor((w+5)/405)):now.kind==='pairs'?Math.max(1,Math.floor((w+5)/(z*.42*13.5+33))):Math.max(z>200?1:z>128?2:3,Math.floor((w+5)/(z+5)))};
 const words=t=>{const l=t.toLowerCase()===t&&t.toUpperCase()!==t,u=t.toUpperCase()===t&&!l&&t.toLowerCase()!==t;
   if(isMark(t))return'o'+t+'n';if(/^\p{Script=Latin}$/u.test(t))return u?`H${t}O${t}n`:`n${t}o${t}n`;if(/^\p{Script=Cyrillic}$/u.test(t))return u?`Н${t}О${t}н`:`н${t}о${t}н`;if(/^\p{Script=Greek}$/u.test(t))return u?`Η${t}Ο${t}η`:`η${t}ο${t}η`;if(/^\d$/.test(t))return`1${t}0${t}5`;return t};
-const drawPanel=()=>{
-  const x=cells[sel],m=here();$('panel').hidden=!whole&&!x;if($('panel').hidden)return;
-  $('prev').hidden=$('next').hidden=$('big').hidden=$('small').hidden=whole;
-  const main=!place();$('allrow').hidden=!main||whole;$('all').checked=!!m?.every;
-  if(whole){$('what').textContent=`All of ${now.name}`;$('code').textContent=fontName();$('same').hidden=true}
-  else{const own=x.own||x.t;$('what').textContent=x.n||'Hangul syllable';$('code').textContent=`${hex(own).split('-').map(h=>'U+'+h).join(' ')}, ${fontName()}${x.x?`. Should look like: ${x.x}`:''}`;
-    $('big').className='c'+(now.kind==='emoji'?' colour':'')+(now.down?' down':'')+(m?' bad':'');$('big').innerHTML=glyph(x,css(x.fam),[1.9,1.4]);
-    const fs=main&&!x.hidden?D.families.filter(f=>holds(f.key,x.t)&&(!x.f||(D.shapes[f.key]||[]).some(([,l])=>l.some(i=>i[0]===x.t&&i[3]===x.f)))):[];$('same').hidden=fs.length<2;
-    $('same').innerHTML=fs.map(f=>`<button data-f="${f.key}" aria-pressed="${f.key===x.fam}" title="Show ${f.name}"><span class="c">${glyph(x,css(f.key))}</span>${f.name.replace(' Read','')}</button>`).join('');
-    const t=main&&!x.f?words(x.t):x.t;$('small').hidden=!!x.hidden||now.down;$('small').className=now.kind==='emoji'?'colour':'';$('small').innerHTML=[12,16,24,40].map(n=>`<span style="font-size:${n}px;font-family:${css(x.fam).replace(/"/g,"'")};${x.f&&!x.f.startsWith('lang')?`font-feature-settings:'${x.f}' 1`:''}" ${x.f?.startsWith('lang')?`lang="${x.f.slice(5)}"`:''}>${esc(t)}</span>`).join('')}
-  $('why').innerHTML=WHY.map(w=>`<button aria-pressed="${!!m?.why?.includes(w)}">${w}</button>`).join('');if(document.activeElement!==$('note')||whole||$('note').dataset.id!==(whole?wholeId():markId(x)))$('note').value=m?.note||'';$('note').dataset.id=whole?wholeId():markId(x);
-  $('unflag').hidden=!m;status()};
+const drawPanel=()=>{                                   // one character with everything about it, or the note on a whole group
+  const x=cells[sel],m=here(),p=$('panel'),shown=!p.hidden&&!p.classList.contains('whole');p.hidden=!whole&&!x;if(p.hidden)return;
+  p.classList.toggle('whole',whole);$('main').inert=$('side').inert=!whole;$('zoom').parentNode.hidden=true;$('prev').hidden=$('next').hidden=$('tiles').hidden=$('more').hidden=whole;$('prev').disabled=sel<=0;$('next').disabled=sel>=cells.length-1;
+  $('allrow').hidden=!!place()||whole;$('all').checked=!!m?.every;
+  if(whole){$('what').textContent=`All of ${now.name}`;$('code').textContent=fontName()}
+  else{const own=x.own||x.t;$('what').textContent=x.n||'Hangul syllable';$('what').style.textTransform=x.words||x.look?'none':'';$('code').textContent=`${hex(own).split('-').map(h=>'U+'+h).join(' ')}, ${style()}${x.x?`. Should look like: ${x.x}`:''}`;drawViews(x)}
+  $('why').innerHTML=((x?.words||x?.look)&&!whole?WHYPAIR:WHY).map(w=>`<button aria-pressed="${!!m?.why?.includes(w)}">${w}</button>`).join('');if(document.activeElement!==$('note')||whole||$('note').dataset.id!==(whole?wholeId():markId(x)))$('note').value=m?.note||'';$('note').dataset.id=whole?wholeId():markId(x);if($('huge').open)drawHuge();
+  drawVerdict(m);$('unflag').hidden=!m;status();if(!shown&&!whole){p.scrollTop=0;p.focus({preventScroll:true})}};
+const drawVerdict=m=>{$('verdict').hidden=!D.before||!m||whole||!changed;for(const b of $('verdict').children)b.setAttribute('aria-pressed',m?.verdict===b.dataset.v)};
+const style=()=>`${fontName()}${!place()&&fam[shownFam()].weights?', '+WEIGHTS[st.w].toLowerCase():''}`;
+const strokeFiles={};let view='shape',changed=false,drawn=0;
+const VIEWS={before:'Before',shape:'Shape',outline:'Outline',strokes:'Strokes'};
+const PEN=['#2f6bff','#e4572e','#12a06a','#b13fd0','#c99700','#0aa2c0','#e0457b','#7b8494'];
+const beforeFiles={},loadBefore=k=>beforeFiles[k]??=fetch(`before/${k}.json`).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(l=>{for(const [range,b] of l)document.fonts.add(new FontFace('B-'+k,Uint8Array.from(atob(b),c=>c.charCodeAt(0)),{weight:'200 800',unicodeRange:range}))}).catch(e=>{delete beforeFiles[k];throw e});
+const beforeFace=()=>`B-${shownFam()}${st.slant&&fam[shownFam()].slanted?'i':''}`;
+const fits=(x,face,W,H)=>{const m=ink(x,face);return{m,fs:Math.min(W*.86/Math.max(m.r-m.l,.3),H*.84/Math.max(m.a+m.d,.3),H*1.15)}};
+const big=(x,face,W,H,fs)=>`<div class="c${now.kind==='emoji'?' colour':''}${now.down?' down':''}" style="font-size:${fs??fits(x,face,W,H).fs}px">${glyph({...x,m:true},face,[99,99])}</div>`;
+const canvas=(el,W,H)=>{const c=document.createElement('canvas'),d=devicePixelRatio;c.width=W*d;c.height=H*d;const g=c.getContext('2d');g.scale(d,d);el.replaceChildren(c);return g};
+const tell=(el,t)=>{el.innerHTML=`<span class="why">${t}</span>`};
+// The outer half of a thick edge, with the inside rubbed out: the true edge of the shape, whatever overlaps inside it
+const outline=(el,x,face,W,H)=>{const {m,fs}=fits(x,face,W,H),g=canvas(el,W,H),X=W/2-(m.l+m.r)/2*fs,Y=H/2+(m.a-m.d)/2*fs;g.font=`${place()==='colour'?400:st.w} ${fs}px ${face}`;if(x.f&&!x.f.startsWith('lang:'))return tell(el,'No outline for alternate shapes yet.');
+  g.lineJoin='round';g.lineWidth=W<500?3.5:5;g.strokeStyle=getComputedStyle(document.body).color;g.strokeText(x.t,X,Y);g.globalCompositeOperation='destination-out';g.fillText(x.t,X,Y)};
+const piecesOf=async(x,ch)=>{                              // the shapes a character is made of, at the weight on show
+  let base=shownFam();if(base==='math')base='sans';const re=new RegExp(`^${base}${st.slant&&fam[base].slanted?'-i(-|$)':'(-(?!i(-|$))|$)'}`),u=ch.codePointAt(0);
+  const file=Object.keys(D.strokes).filter(n=>re.test(n)&&D.strokes[n][1].some(([a,b])=>u>=a&&u<=b)).pop();if(!file)return null;
+  const pack=D.strokes[file][0],d=(await(strokeFiles[pack]??=fetch(`strokes/${pack}.json`).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(all=>{for(const d of Object.values(all)){const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));d.on=b(d.on);d.xy=new Int16Array(b(d.xy).buffer)}return all}).catch(e=>{delete strokeFiles[pack];throw e})))[file];
+  const i=d.chars[x.f?`${ch}|${x.f}`:ch];if(i===undefined)return null;const [from,...ends]=d.ends[i],w=shownFam()==='math'?400:st.w,out=[];let a=0;
+  const at=(p,o)=>{const q=(from+p)*6+o,l=d.xy[q],r=d.xy[q+2],b=d.xy[q+4];return w<400?l+(r-l)*(w-200)/200:r+(b-r)*(w-400)/400};
+  for(const e of ends){const pts=[];for(let p=a;p<e;p++)pts.push([at(p,0),at(p,1),d.on[from+p]]);a=e;if(pts.length<3)continue;let area=0;pts.forEach((p,k)=>{const q=pts[(k+1)%pts.length];area+=p[0]*q[1]-q[0]*p[1]});
+    if(area>0&&out.length)out.at(-1).push(pts);else out.push([pts])}                 // a hole belongs to the ring before it
+  return out};
+const trace=(g,pts,X,Y,k)=>{const P=p=>[X+p[0]*k,Y-p[1]*k],mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2,1],n=pts.length;let s=pts.findIndex(p=>p[2]),start=s<0?mid(pts[0],pts[n-1]):pts[s];if(s<0)s=-1;g.moveTo(...P(start));
+  for(let i=1;i<=n;i++){const p=pts[(s+i+n)%n];if(p[2])g.lineTo(...P(p));else{const q=pts[(s+i+1+n)%n];g.quadraticCurveTo(...P(p),...P(i===n?start:q[2]?q:mid(p,q)));if(q[2])i++}}g.closePath()};
+const strokesView=async(el,note,x,face,W,H)=>{
+  const say=t=>tell(el,t),mine=drawn;note.textContent='';
+  if(place())return say('This page has no stroke data for overseas scripts.');
+  if(shownFam()==='micro')return say('Micro is set dot by dot on a pixel grid, so it has no pen strokes.');
+  if(x.words&&shownFam()==='joined'&&[...x.t].length>1)return say('In Joined the letters change shape next to each other. Open one letter to see its strokes.');
+  if(x.f?.startsWith('lang:')||x.t!==(x.own||x.t))return say('No stroke data for this shape.');
+  let list=[];
+  try{let t='';for(const ch of x.t){const p=await piecesOf(x,ch);if(!p){list=null;break}t+=ch;ctx.font=`${st.w} 100px ${face}`;const dx=(ctx.measureText(t).width-ctx.measureText(ch).width)*10;list.push(...p.map(c=>c.map(k=>k.map(q=>[q[0]+dx,q[1],q[2]]))))}}catch{return say('The strokes did not load. Check the connection, then open the character again.')}
+  if(mine!==drawn)return;if(!list)return say('No stroke data for this shape.');
+  const {m,fs}=fits(x,face,W,H),g=canvas(el,W,H),X=W/2-(m.l+m.r)/2*fs,Y=H/2+(m.a-m.d)/2*fs;g.lineWidth=W<500?1.8:2.5;g.lineJoin='round';
+  list.forEach((c,i)=>{g.beginPath();for(const k of c)trace(g,k,X,Y,fs/1000);g.globalAlpha=.5;g.fillStyle=g.strokeStyle=PEN[i%PEN.length];g.fill('evenodd');g.globalAlpha=1;g.stroke()});
+  const ordered=shownFam()==='joined'&&/^[a-z]$/.test(x.t)&&list.length>1&&list.length<9;
+  note.innerHTML=` ${list.length===1?'one piece':`${list.length} pieces`}${ordered?', in order '+list.map((_,i)=>`<b style="color:${PEN[i]}">${i+1}</b>`).join(' '):''}`};
+const sample=x=>{if(x.words)return x.words.join(' ');if(x.look)return x.look;const w=[];if([...x.t].length===1)for(const [,l] of D.pairs)for(const i of l)for(const y of i.slice(1))if(w.length<4&&y.includes(x.t)&&!w.includes(y))w.push(y);return w.length>2?w.join(' '):words(x.t)!==x.t||isMark(x.t)?words(x.t):`n${x.t}n H${x.t}H 5${x.t}5 ${x.t}`};
+const sizeOf=(x,face,W,H)=>changed?Math.min(fits(x,face,W,H).fs,fits(x,beforeFace(),W,H).fs):fits(x,face,W,H).fs;      // before and after at one scale
+const drawView=(v,el,note,x)=>{const face=css(x.fam),W=el.clientWidth,H=el.clientHeight;
+  if(v==='outline')outline(el,x,face,W,H);else if(v==='strokes')strokesView(el,note,x,face,W,H);else el.innerHTML=big(x,v==='before'?beforeFace():face,W,H,sizeOf(x,face,W,H))};
+const differs=(x,a,b)=>{const c=document.createElement('canvas');c.width=c.height=240;const g=c.getContext('2d',{willReadFrequently:true}),{m,fs}=fits(x,a,240,240);g.fontKerning='none';const pic=f=>{g.clearRect(0,0,240,240);g.font=`${st.w} ${fs}px ${f}`;g.fillText(x.t,120-(m.l+m.r)/2*fs,120+(m.a-m.d)/2*fs);return g.getImageData(0,0,240,240).data},p=pic(a),q=pic(b);let n=0;for(let i=3;i<p.length;i+=4)if(Math.abs(p[i]-q[i])>90)n++;return n>25};
+const drawTiles=x=>{const kinds=x.hidden||now.kind==='emoji'?['shape']:changed?['before','shape','outline','strokes']:['shape',...(x.f&&!x.f.startsWith('lang:')?[]:['outline']),...(place()||shownFam()==='micro'||x.look?[]:['strokes'])];
+  $('tiles').innerHTML=kinds.map(v=>`<figure><figcaption>${v==='shape'&&changed?'After':VIEWS[v]}<span></span></figcaption><button class="stage" data-v="${v}" aria-label="${VIEWS[v]}, show as large as the screen"></button></figure>`).join('');
+  for(const f of $('tiles').children)drawView(f.lastChild.dataset.v,f.lastChild,f.querySelector('span'),x)};
+const drawViews=x=>{
+  const mine=++drawn,main=!place(),face=css(x.fam);changed=false;drawTiles(x);
+  if(D.before&&main&&!x.hidden){const b=beforeFace(),k=b.slice(2);loadBefore(k).then(()=>document.fonts.load(`${st.w} 40px ${b}`,x.t)).then(l=>{if(mine===drawn&&l.length&&differs(x,face,b)){changed=true;drawTiles(x);drawVerdict(here())}}).catch(()=>{})}
+  const feat=x.f&&!x.f.startsWith('lang:')?`font-feature-settings:'${x.f}' 1;`:'',lang=x.f?.startsWith('lang:')?`lang="${x.f.slice(5)}"`:'';$('every').hidden=!main||!!x.hidden;$('sizes').hidden=!!x.hidden;
+  if(main&&!x.hidden){const cols=D.families.filter(f=>holds(f.key,x.t)&&(!x.f||(D.shapes[f.key]||[]).some(([,l])=>l.some(i=>i[0]===x.t&&i[3]===x.f)))).flatMap(f=>f.slanted?[[f,''],[f,'i']]:[[f,'']]),slant=st.slant&&fam[shownFam()].slanted?'i':'',at=$('etable').scrollLeft;
+    $('etable').innerHTML=`<table><tr><td style="border:0"></td>${cols.map(([f,i])=>`<th scope="col">${f.name}${i?'<br>slanted':''}</th>`).join('')}</tr>${Object.keys(WEIGHTS).map(w=>`<tr><th scope="row">${WEIGHTS[w]}</th>${cols.map(([g,i])=>g.weights||w==='400'?`<td style="font-family:R-${g.key}${i};font-weight:${w};${feat}"><button ${lang} data-f="${g.key}" data-i="${i}" data-w="${w}" aria-pressed="${g.key===x.fam&&i===slant&&(!g.weights||+w===st.w)}" aria-label="Show ${g.name}${i?' slanted':''}, ${WEIGHTS[w].toLowerCase()}">${isMark(x.t)?'o':''}${esc(x.t)}</button></td>`:'<td></td>').join('')}</tr>`).join('')}</table>`;$('etable').scrollLeft=at}
+  if(!x.hidden){const t=esc(main?sample(x):x.t),s=`font-family:${face.replace(/"/g,"'")};font-weight:${place()==='colour'?400:st.w};${feat}`;
+    $('sizes').lastChild.innerHTML=[['l','Light'],['d','Dark']].map(([c,n])=>`<div class="sizes ${c}${now.down?' down':''}" role="group" aria-label="${n} background">${[12,16,24,40].map(z=>`<div><small>${z}px</small><span ${lang} style="${s}font-size:${z}px">${t}</span></div>`).join('')}</div>`).join('')}};
+const drawHuge=()=>{const x=cells[sel],el=$('stage');if(!x)return $('huge').close();if(view==='before'&&!changed)view='shape';
+  $('hname').innerHTML=`<b>${esc($('what').textContent)}</b> <span class="soft">${view==='shape'&&changed?'After':VIEWS[view]}, ${esc(style())}</span> <span class="soft" id="hnote"></span>`;drawView(view,el,$('hnote'),x)};
+const open=m=>!!m&&m.verdict!=='fixed';
 const change=(edit,quiet)=>{
   const x=cells[sel],id=whole?wholeId():markId(x),old=marks[id],own=x&&(x.own||x.t);
   const m={...(old||{set:now.id,setName:now.name,family:now.kind==='script'?'script':place()||shownFam(),fontName:fontName(),slanted:!place()&&st.slant&&!!fam[shownFam()].slanted,why:[],note:'',every:false,...(whole?{whole:true,text:'',name:''}:{text:own,shown:x.t,code:hex(own).split('-').map(h=>'U+'+h).join(' '),name:x.n||'',feature:x.f||''})}),weight:st.w,version:D.version,at:new Date().toISOString(),...edit};
   if(!m.why.length&&!m.note.trim()&&!m.every&&!quiet)delete marks[id];else marks[id]=m;put('marks/'+id);after()};
-const after=()=>{const x=cells[sel],m=here();$('view').querySelector(`.c[data-i="${sel}"]`)?.classList.toggle('bad',!!m);$('big').classList.toggle('bad',!!m);$('unflag').hidden=!m;for(const b of $('why').children)b.setAttribute('aria-pressed',!!m?.why?.includes(b.textContent));$('all').checked=!!m?.every;drawSide()};
-const refresh=()=>{if(!D||!now)return;drawSide();if(now.kind==='list')return drawList();drawOk();for(const b of $('view').querySelectorAll('.c[data-i]'))b.classList.toggle('bad',!!marks[markId(cells[b.dataset.i])]);if(!$('panel').hidden&&document.activeElement!==$('note'))drawPanel()};
-const shut=()=>{const b=markSel();$('panel').hidden=true;whole=false;sel=-1;if(needCols()!==cols&&$('grid')){const i=+b?.dataset.i;drawGrid();if(i>=0)fill(chunks.find(c=>i>=c.from&&i<c.to)).then(()=>$('view').querySelector(`.c[data-i="${i}"]`)?.scrollIntoView({block:'center'}))}else markSel()};
+const after=()=>{const x=cells[sel],m=here();$('view').querySelector(`.c[data-i="${sel}"]`)?.classList.toggle('bad',open(m));drawVerdict(m);$('unflag').hidden=!m;for(const b of $('why').children)b.setAttribute('aria-pressed',!!m?.why?.includes(b.textContent));$('all').checked=!!m?.every;drawSide()};
+const refresh=()=>{if(!D||!now)return;drawSide();if(now.kind==='list')return drawList();drawOk();for(const b of $('view').querySelectorAll('.c[data-i]'))b.classList.toggle('bad',open(marks[markId(cells[b.dataset.i])]));if(!$('panel').hidden&&document.activeElement!==$('note'))drawPanel()};
+const shut=()=>{$('panel').hidden=true;$('main').inert=$('side').inert=false;const b=markSel();whole=false;sel=-1;drawBar();b?.scrollIntoView({block:'nearest'});b?.focus({preventScroll:true})};
 const unflag=()=>{const id=whole?wholeId():markId(cells[sel]),old=marks[id];if(!old)return;delete marks[id];put('marks/'+id);drawPanel();after();say('Flag removed.',()=>{marks[id]=old;put('marks/'+id);refresh();if(!$('panel').hidden)drawPanel()})};
 
 /* ---- find */
@@ -243,10 +325,11 @@ const find=()=>{
   const one=[...q].length===1?q:/^(u\+)?[0-9a-f]{4,6}$/i.test(q)&&parseInt(q.replace(/^u\+/i,''),16)<0x110000?String.fromCodePoint(parseInt(q.replace(/^u\+/i,''),16)):null,u=one?.codePointAt(0);
   const scripts=order.filter(s=>s.kind==='script'&&(s.name+' '+s.about).toLowerCase().includes(l)||one&&s.kind==='script'&&s.cmap.some(([a,b])=>u>=a&&u<=b)),sets=order.filter(s=>s.kind!=='script'&&s.name.toLowerCase().includes(l));
   const hit=[],w=l.split(/\s+/);for(const s of order)if(s.kind==='main')for(const [,p] of s.parts)for(const i of p){if(hit.length>=500)break;if(i[0]===q||one&&i[0]===one)hit.unshift(i);else if(!(one&&q.length>1)&&[...q].length>1&&w.every(x=>(' '+i[1]+' '+i[2]).toLowerCase().includes(' '+x)))hit.push(i)}
-  turn++;sel=-1;whole=false;$('panel').hidden=true;now={kind:'main',id:'search',name:'Found',fam:null};$('wait').hidden=true;
+  const pair=D.pairs.some(([,l])=>l.some(i=>i[0]===q));if(pair)sets.unshift({id:'letter-pairs',name:`Pair ${q}, in words`});
+  turn++;sel=-1;whole=false;$('panel').hidden=true;$('main').inert=$('side').inert=false;now={kind:'main',id:'search',name:'Found',fam:null};$('wait').hidden=true;
   cells=hit.map(i=>item(i,{fam:firstFam(i[0]),part:'',hidden:/^[\p{Z}\p{C}]$/u.test(i[0]),space:/^\p{Zs}$/u.test(i[0])}));
   $('view').innerHTML=`<div id="head"><div><h2 class="name">${cells.length||scripts.length||sets.length?'Found':'Nothing found'}</h2><p class="soft">${cells.length?fmt(cells.length)+(cells.length>=500?' or more':'')+' in the main fonts':scripts.length||sets.length?'':'Try one character, a word such as arrow, or a language.'}</p></div></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${[...sets,...scripts].slice(0,40).map(s=>`<button class="btn" data-set="${s.id}">${esc(s.name)}</button>`).join('')}</div><div id="grid" style="margin-top:14px"></div>`;
-  $('view').onclick=null;for(const b of $('view').querySelectorAll('[data-set]'))b.onclick=()=>{$('q').value=query='';go(b.dataset.set,one?{t:one}:undefined)};drawBar();drawSide();drawGrid()};
+  $('view').onclick=null;for(const b of $('view').querySelectorAll('[data-set]'))b.onclick=()=>{$('q').value=query='';go(b.dataset.set,one?{t:one}:pair?{t:q}:undefined)};drawBar();drawSide();drawGrid()};
 const setOf=t=>order.find(s=>s.kind==='main'&&s.parts.some(([,l])=>l.some(i=>i[0]===t)));
 
 /* ---- events */
@@ -254,29 +337,32 @@ $('groups').onclick=e=>{const b=e.target.closest('[data-set]');if(b){$('q').valu
 $('groups').addEventListener('toggle',e=>{const g=e.target.dataset.g;if(g){st.open=st.open.filter(x=>x!==g);if(e.target.open)st.open.push(g);keep()}},true);
 $('flagged').onclick=()=>go('flagged');$('open').onclick=()=>$('side').classList.toggle('on');
 let qt;$('q').oninput=e=>{query=e.target.value;clearTimeout(qt);qt=setTimeout(find,250)};
-const restyle=()=>{keep();const x=cells[sel],w=whole;if(now.kind==='list'){drawBar();return drawSide()}if(now.id==='search')return find();const top=$('main').scrollTop;go(now.id,x&&{t:x.own||x.t,f:x.f}).then(()=>{if(!x)$('main').scrollTop=top;if(w){whole=true;drawPanel()}})};
-$('fams').onclick=e=>{const b=e.target.closest('button');if(b){st.fam=b.dataset.f;restyle()}};$('same').onclick=e=>{const b=e.target.closest('button');if(b){st.fam=b.dataset.f;restyle()}};
+const restyle=()=>{keep();const x=cells[sel],w=whole;if(now.kind==='list'){drawBar();return drawSide()}if(now.id==='search')return find();const top=$('main').scrollTop,down=$('panel').scrollTop;go(now.id,x&&{t:x.own||x.t,f:x.f}).then(()=>{if(!x)$('main').scrollTop=top;else $('panel').scrollTop=down;if(w){whole=true;drawPanel()}})};
+$('fams').onclick=e=>{const b=e.target.closest('button');if(b){st.fam=b.dataset.f;restyle()}};$('etable').onclick=e=>{const b=e.target.closest('button');if(b){flush();const {f,i,w}=b.dataset;if(fam[f].weights)st.w=+w;if(fam[f].slanted)st.slant=!!i;st.fam=f;restyle()}};
 $('slant').onclick=()=>{st.slant=!st.slant;restyle()};
-$('weight').oninput=e=>{st.w=+e.target.value;keep();drawBar()};
-$('zoom').oninput=e=>{st.zoom=+e.target.value;keep();if($('grid')){const i=sel;drawGrid();if(i>=0)fill(chunks.find(c=>i>=c.from&&i<c.to)).then(()=>markSel()?.scrollIntoView({block:'center'}))}};
+$('weight').oninput=e=>{st.w=+e.target.value;keep();drawBar();if(!$('panel').hidden)drawPanel()};
+$('zoom').oninput=e=>{st.zoom=ZOOM[e.target.value];keep();if($('grid')){const i=sel;drawGrid();if(i>=0)fill(chunks.find(c=>i>=c.from&&i<c.to)).then(()=>markSel()?.scrollIntoView({block:'center'}))}};
 $('main').onclick=e=>{const c=e.target.closest('.c[data-i]'),r=e.target.closest('.row');if(c)return select(+c.dataset.i);if(r){const m=marks[r.dataset.id];if(!m)return;if(fam[m.family]){st.fam=m.family;st.slant=!!m.slanted;st.w=m.weight||400}
   const id=m.set==='search'?setOf(m.text)?.id:m.set;go(id,{t:m.text,f:m.feature}).then(()=>{if(m.whole){whole=true;drawPanel()}})}};
 $('why').onclick=e=>{const b=e.target.closest('button');if(!b)return;const why=here()?.why||[],w=b.textContent;change({why:why.includes(w)?why.filter(x=>x!==w):[...why,w]})};
 let nt;$('note').oninput=()=>{const v=$('note').value;clearTimeout(nt);const x=sel,w=whole,s=now;const save=()=>{nt=0;if(s===now&&x===sel&&w===whole)change({note:v})};nt=setTimeout(save,500);$('note').flush=save};
 const flush=()=>{if(nt){clearTimeout(nt);$('note').flush()}};$('note').onblur=flush;addEventListener('pagehide',flush);
 $('panel').addEventListener('pointerdown',e=>{if(e.target!==$('note'))flush()},true);$('main').addEventListener('pointerdown',flush,true);$('side').addEventListener('pointerdown',flush,true);$('bar').addEventListener('pointerdown',flush,true);
-$('all').onchange=e=>change({every:e.target.checked},!!here());$('unflag').onclick=unflag;$('shut').onclick=shut;$('prev').onclick=()=>select(sel-1);$('next').onclick=()=>select(sel+1);
+$('all').onchange=e=>change({every:e.target.checked},!!here());$('unflag').onclick=unflag;$('shut').onclick=shut;$('prev').onclick=$('hprev').onclick=()=>select(sel-1);$('next').onclick=$('hnext').onclick=()=>select(sel+1);
+$('tiles').onclick=e=>{const b=e.target.closest('.stage');if(b){flush();view=b.dataset.v;$('huge').showModal();drawHuge()}};
+$('verdict').onclick=e=>{const v=e.target.dataset.v;if(v)change({verdict:here().verdict===v?'':v,verdictVersion:D.version})};
+$('hshut').onclick=()=>$('huge').close();
 addEventListener('keydown',e=>{
-  if(e.key==='Escape'){flush();if($('side').classList.contains('on'))$('side').classList.remove('on');else if(!$('panel').hidden)shut();return}
+  if(e.key==='Escape'){if($('huge').open)return;flush();if($('side').classList.contains('on'))$('side').classList.remove('on');else if(!$('panel').hidden)shut();return}
   if(e.target.matches('input,textarea')||e.metaKey||e.ctrlKey||e.altKey||!cells.length||!$('grid'))return;
-  const f=document.activeElement?.dataset?.i,at=sel>=0?sel:f!==undefined?+f:-1,d={ArrowRight:1,ArrowLeft:-1,ArrowDown:cols,ArrowUp:-cols}[e.key];
+  const f=document.activeElement?.dataset?.i,at=sel>=0?sel:f!==undefined?+f:-1,d={ArrowRight:1,ArrowLeft:-1,...($('panel').hidden?{ArrowDown:cols,ArrowUp:-cols}:{})}[e.key];
   if(d){e.preventDefault();select(Math.max(0,Math.min(cells.length-1,at<0?0:at+d)))}else if(e.key.toLowerCase()==='f'&&sel>=0&&!whole){e.preventDefault();here()?unflag():change({},true)}});
-let rt,rw=innerWidth;addEventListener('resize',()=>{if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{if($('grid'))drawGrid()},150)});
+let rt,rw=innerWidth;addEventListener('resize',()=>{if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{if($('grid'))drawGrid();if(!$('panel').hidden)drawPanel()},150)});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId[h]&&h!==st.set)go(h)});
 
 fetch('list.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   D=d;for(const f of D.families){fam[f.key]=f;has[f.key]=new Set(f.has.flatMap(([a,b])=>Array.from({length:b-a+1},(_,i)=>a+i)))}if(!fam[st.fam])st.fam='sans';
-  const kinds=D.sets.map(s=>({...s,kind:s.group.startsWith('Emoji')?'emoji':'main'})),first=kinds.findIndex(s=>s.kind==='emoji');
-  order=[...kinds.slice(0,first),{id:'other-shapes',group:'Rare letters',name:'Alternate shapes',kind:'shapes'},...kinds.slice(first),...D.scripts.map(s=>({...s,id:s.key,group:s.region,kind:'script'}))];for(const s of order)byId[s.id]=s;
+  const kinds=D.sets.map(s=>({...s,kind:s.group.startsWith('Emoji')?'emoji':'main'})),first=kinds.findIndex(s=>s.kind==='emoji');kinds.splice(kinds.findIndex(s=>s.group!=='Everyday'),0,{id:'letter-pairs',group:'Everyday',name:'Letter pairs',kind:'pairs'},{id:'look-alikes',group:'Everyday',name:'Look-alikes',kind:'looks'});
+  order=[...kinds.slice(0,first+2),{id:'other-shapes',group:'Rare letters',name:'Alternate shapes',kind:'shapes'},...kinds.slice(first+2),...D.scripts.map(s=>({...s,id:s.key,group:s.region,kind:'script'}))];for(const s of order)byId[s.id]=s;
   const h=location.hash.slice(1);connect();go(byId[h]?h:st.set)}).catch(()=>{$('wait').textContent='The characters did not load. Check the connection and open the page again.'});
 }</script></body></html>
