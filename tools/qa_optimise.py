@@ -22,14 +22,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Raised on 2026-12-28 for the grade axis (thinner strokes on dark backgrounds) and the letter forms by language: 5 to 9% more.
 # Raised by 8 to 10 KB on 2026-12-28: tall accent stacks (Vietnamese above all) are pressed to fit the line, so that none is cut off,
 # and each pressed stack is a shape of its own (68 more in Sans).
+# Mono Italic and the Alchemy files raised by 2 or 3 KB on 2026-12-28: a slanting stroke now runs into a bar or stem without a step (Z, N, 4,
+# triangles), which takes a few points more per corner.
 LIMIT_KB = {"ArbuxSans[opsz,wght]": 139, "ArbuxSans-Italic[opsz,wght]": 166,
-            "ArbuxMono[opsz,wght]": 181, "ArbuxMono-Italic[opsz,wght]": 218,
+            "ArbuxMono[opsz,wght]": 181, "ArbuxMono-Italic[opsz,wght]": 221,
             "ArbuxEasyRead[opsz,wght]": 136, "ArbuxEasyRead-Italic[opsz,wght]": 164,          # as for Sans, which it is made from
             "ArbuxNarrow[opsz,wght]": 132, "ArbuxNarrow-Italic[opsz,wght]": 160}
 # The files a page fetches only when it uses their characters (GROUPS in tools/webfonts.py): Sans, Sans Italic, Mono, Mono Italic, and Easy Read,
 # Narrow and their italics for the groups that they have.
 PART_LIMIT_KB = {"Music": (48, 52, 49, 54), "Tiles": (14, 14, 16, 16), "Chess": (15, 15, 15, 16), "Computers": (41, 41, 42, 43), "Counting": (14, 15, 15, 17),
-                 "Alchemy": (75, 91, 88, 103), "FullWidth": (49, 55, 47, 54),
+                 "Alchemy": (78, 94, 90, 106), "FullWidth": (49, 55, 47, 54),
                  "Symbols": (68, 78, 80, 90, 68, 78, 65, 75), "Greek": (42, 49, 38, 46, 42, 49, 40, 48), "Cyrillic": (70, 81, 69, 82, 70, 81, 66, 77),      # Sans, Easy Read and Narrow raised 2026-12-28: these letters got kerning
                  "MoreSymbols": (906, 1037, 985, 1115), "MoreLetters": (577, 678, 725, 860)}
 MAX_REPEATED = 0.10      # share of stored outline pieces that are copies of another one
