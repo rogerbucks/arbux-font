@@ -33,6 +33,7 @@ KEYS = [chr(c) for c in range(0x21, 0x7F)]
 TABLES = set("COLR CPAL GDEF GPOS GSUB HVAR MVAR OS/2 STAT avar cmap cvt fpgm fvar gasp glyf gvar head hhea hmtx loca maxp name post prep".split()) | {"CFF "}
 STYLE = r"((Extra)?(Light|Bold)|SemiBold|Medium|Regular|Roman|Italic|Micro|Caption|Text|Display)"
 NOTES = [r"Copyright 2026 The Arbux Font Project Authors \(https://github\.com/rogerbucks/arbux-font\)",
+         r"The Arbux Font Project", r"https://github\.com/rogerbucks/arbux-font",        # who made it, and where (names 8 and 11)
          r"This Font Software is licensed under the SIL Open Font License, Version 1\.1\.", r"https://openfontlicense\.org",
          r"Version \d\.\d{3}", r"\d\.\d{3};ARBX;Arbux[A-Za-z]+-[A-Za-z]+", r"Arbux ?[A-Z][A-Za-z -]{2,30}", rf"{STYLE}( Italic)?", "Weight", "Optical size",
          r"Dyslexia-friendly b d p q", r"Single-storey a", r"Show hidden characters"]

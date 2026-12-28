@@ -201,6 +201,7 @@ def master(wght, opsz, ref, kern_pairs, italic=False):
     fb.setupOS2(version=4, sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
                 sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0x81 if italic else 0xC0)
     fb.setupPost(italicAngle=-SLANT if italic else 0)
+    lines(fb.font, W, p.xh)
     extra = LARGE_KERN if opsz == 72 else {}
     fea = features.gsub_fea(GLYPH_ORDER) + kern_fea({pr: ref["kerns"].get(pr, 0) + extra.get(pr, 0) for pr in kern_pairs})
     fea += mm.ccmp_fea(GLYPH_ORDER) + mm.note_fea(GLYPH_ORDER) + mm.mark_fea({n: (*a, dxs[n]) for n, a in anchors.items()}, mark_box, p, mark_dx,
@@ -267,9 +268,25 @@ FEA = {}             # feature code per master (kept for the UFO sources)
 VERSION = 0.500
 
 
-def finalize(font, family, style, ps_family=None):
+UNDERLINE_GAP = 100     # from the baseline down to the top of an underline: clear of the letters, and descenders cross it
+
+
+def lines(font, stroke, xh):
+    """Where apps draw an underline and a strike-through, and how thick: as thick as the letters' own stroke.
+    Left at 0, apps drew the underline on the baseline, touching the letters (review of 0.500, 2026-12-28)."""
+    stroke = round(stroke)
+    font["post"].underlinePosition, font["post"].underlineThickness = -UNDERLINE_GAP, stroke
+    font["OS/2"].yStrikeoutPosition, font["OS/2"].yStrikeoutSize = round(xh / 2 + stroke / 2), stroke
+
+
+MAKER = "The Arbux Font Project"
+MAKER_URL = "https://github.com/rogerbucks/arbux-font"
+
+
+def finalize(font, family, style, ps_family=None, maker=True):
     """Release metadata shared by every Arbux build (Font Bakery: names, version, code pages,
-    win metrics from real bounds, no Mac names, smart dropout + gasp for crisp small sizes)."""
+    win metrics from real bounds, no Mac names, smart dropout + gasp for crisp small sizes).
+    maker: also the maker's name and code, the kind of font (PANOSE) and the slope of the text cursor in italics."""
     from fontTools.ttLib import newTable
     from fontTools.ttLib.tables import ttProgram
     from fontTools.pens.boundsPen import BoundsPen
@@ -281,6 +298,15 @@ def finalize(font, family, style, ps_family=None):
                      (5, f"Version {VERSION:.3f}"), (6, ps)]:
         nm.setName(val, nid, 3, 1, 0x409)
     font["head"].fontRevision = VERSION
+    if maker:
+        nm.setName(MAKER, 8, 3, 1, 0x409); nm.setName(MAKER_URL, 11, 3, 1, 0x409)
+        font["OS/2"].achVendID = "ARBX"
+        pan = font["OS/2"].panose
+        if not pan.bFamilyType:                             # Latin text, sans-serif with even strokes: apps use it to pick a stand-in
+            pan.bFamilyType, pan.bSerifStyle = 2, 11
+        angle = font["post"].italicAngle
+        if angle:                                           # the text cursor leans with italic letters
+            font["hhea"].caretSlopeRise, font["hhea"].caretSlopeRun = 1000, round(math.tan(math.radians(-angle)) * 1000)
     from fontTools.misc.timeTools import timestampNow
     font["head"].created = font["head"].modified = timestampNow()
     import features

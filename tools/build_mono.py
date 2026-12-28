@@ -170,6 +170,7 @@ def master(wght, opsz, italic=False):
     fb.font["OS/2"].panose.bFamilyType = 2
     fb.font["OS/2"].panose.bProportion = 9      # monospaced
     fb.setupPost(isFixedPitch=1, italicAngle=-bv.SLANT if italic else 0)
+    bv.lines(fb.font, W, p.xh)
     fb.setupHead(unitsPerEm=1000, macStyle=2 if italic else 0)
     fea = features.gsub_fea(GLYPH_ORDER, mono=True) + mm.ccmp_fea(GLYPH_ORDER) + mm.note_fea(GLYPH_ORDER)
     fea += mm.mark_fea(anchors, mark_box, p, mm.default_dx("", CELL), bv.slant_x(p) if italic else lambda x, y: x)

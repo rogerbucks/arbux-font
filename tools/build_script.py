@@ -303,7 +303,7 @@ def main(script):
     vf, _, _ = varLib.build(ds)
     if len(sizes) > 1:
         bv.add_avar(vf)
-    bv.add_stat(vf, False, len(sizes) > 1); bv.finalize(vf, family(script), "Regular")
+    bv.add_stat(vf, False, len(sizes) > 1); bv.finalize(vf, family(script), "Regular", maker=False)   # maker details and underlines come to the previews in one change of their own
     base = font_path(script)[:-4]
     os.makedirs(f"{OUT}/unslimmed", exist_ok=True)
     un = f"{OUT}/unslimmed/{os.path.basename(base)}.ttf"; vf.save(un)
