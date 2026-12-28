@@ -132,6 +132,10 @@ It covers small print too, with letters that are not joined and roomier spacing.
 
 - ✅ **Roger:** large text is tighter, clearly so at 27pt and 36pt. 💡 **Claude** set the amounts. Mono keeps its fixed width.
 - ✅ **Roger:** letters stay wide at every size, with strong kerning (pair-by-pair spacing).
+- 💡 **Claude, 2026-12-28:** kerning also covers Greek, Cyrillic, curly quotes, hyphens, dashes and « ». It follows the
+  same rules as Latin, so ГА, Тд, Γα, “A and T-shirt close up like LA, To and "A. Letters of two scripts are not kerned with each
+  other. A dash only moves towards a letter whose whole side stands back (T, Г, 7), so it never slides into the mouth of c or E.
+  No Latin pair changed.
 - ✅ **Roger:** changes with zoom are gradual. Lines may re-wrap gently, never all at once.
 - ✅ **Roger:** no grey bars in place of tiny text.
 - ✅ **Roger:** word spaces are wide enough to separate numbers. Figures and accented letters get extra room.

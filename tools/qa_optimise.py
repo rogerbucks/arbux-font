@@ -26,7 +26,7 @@ LIMIT_KB = {"ArbuxSans[opsz,wght]": 119, "ArbuxSans-Italic[opsz,wght]": 143,
 # and its italic for the groups that it has.
 PART_LIMIT_KB = {"Music": (45, 48, 46, 50), "Tiles": (14, 14, 16, 16), "Chess": (15, 15, 15, 16), "Computers": (39, 40, 41, 41), "Counting": (12, 13, 13, 14),
                  "Alchemy": (68, 80, 80, 93), "FullWidth": (44, 50, 43, 49),
-                 "Symbols": (62, 70, 72, 80, 62, 70), "Greek": (36, 42, 35, 42, 36, 42), "Cyrillic": (56, 64, 60, 72, 56, 64),
+                 "Symbols": (62, 70, 72, 80, 62, 70), "Greek": (38, 44, 35, 42, 38, 44), "Cyrillic": (61, 70, 60, 72, 61, 70),      # Sans and Easy Read raised 2026-12-28: these letters got kerning
                  "MoreSymbols": (840, 960, 905, 1015), "MoreLetters": (525, 610, 650, 770)}
 MAX_REPEATED = 0.10      # share of stored outline pieces that are copies of another one
 MAX_POINTS = 35         # outline points stored per everyday character (flat bold ends need two more per end than round ones)

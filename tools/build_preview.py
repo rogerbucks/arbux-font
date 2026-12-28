@@ -33,6 +33,8 @@ ACCENT_AIR = (0.03, 0.09)  # extra sidebearing (in sb) each side of accented let
 FIG_AIR = 0.10        # extra sidebearing each side of figures
 SPACE_W = 0.92        # word space, in n-widths (Roger: space between numbers too tight at 0.78)
 LOW_MARKS = {"period", "comma", "colon", "semicolon"}
+GREEK_KERN = set(range(0x391, 0x3AA)) | set(range(0x3B1, 0x3CA))                    # the modern alphabet; accented letters share their base letter's kerning
+CYRILLIC_KERN = set(range(0x410, 0x450)) | set(range(0x400, 0x410)) | set(range(0x450, 0x460)) | {0x490, 0x491}   # Russian, Ukrainian, Belarusian, Serbian, Macedonian
 
 
 def build(key, weight_name="Regular", W=None, out="build/preview", over=None, tag=None, match=None):
@@ -149,8 +151,14 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
                 fsSelection=0x80 | (0x20 if weight_name == "Bold" else 0x40))
     fb.setupPost()
     if p.optical:
-        kn = [n for n in shapes if (len(n) == 1 and n.isalpha()) or n in FIGS or n in ('period','comma','quoteright','quotedbl','quotesingle','hyphen')]
-        kerns = match["kerns"] if match else auto_kern(shapes, p, kn, factor=getattr(p, 'kern_factor', 0.7), minimum=getattr(p, 'kern_min', 20))
+        import unicodedata
+        from spacing import MARKS as KERN_MARKS
+        script = {n: sc for n, (u, _) in G.items() if u and n in shapes
+                  for sc, codes in (("grek", GREEK_KERN), ("cyrl", CYRILLIC_KERN)) if u in codes}      # 2026-12-28: these had no kerning (ГА, Тд, Γα)
+        small = {n for n in script if unicodedata.category(chr(G[n][0])) == "Ll"}
+        kn = [n for n in shapes if (len(n) == 1 and n.isalpha()) or n in FIGS or n in KERN_MARKS or n in script]
+        kerns = match["kerns"] if match else auto_kern(shapes, p, kn, factor=getattr(p, 'kern_factor', 0.7), minimum=getattr(p, 'kern_min', 20),
+                                                       small=small, script=script)
         LAST["kerns"] = kerns
         fea = features.gsub_fea(GLYPH_ORDER) + kern_fea(kerns)
         addOpenTypeFeaturesFromString(fb.font, fea)

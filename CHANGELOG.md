@@ -8,6 +8,7 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **The text cursor leans with italic text.**
 - **The fonts name their maker,** and tell apps what kind of font they are, so that a stand-in font is a better match.
 - **Look-alike letters now block a change on GitHub** instead of only warning.
+- **Kerning for Greek, Cyrillic, curly quotes, hyphens and dashes.** Pairs such as ГА, Тд, Γα, “A and T-shirt had gaps; they now close up the way LA, To and "A do. Latin pairs are unchanged.
 - **Letters that looked alike are further apart:** the bar | is taller than l, the bold 0 of Arbux Mono is narrower than O, its bold 5 differs more from S, and the capital I of Arbux Micro no longer reads as J.
 
 ## 0.500

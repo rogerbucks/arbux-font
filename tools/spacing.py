@@ -77,11 +77,17 @@ def _prof_arrays(pp, dx, y0, y1):
     return L, R
 
 
-def auto_kern(shapes, p, names, factor=0.7, minimum=20):
+def auto_kern(shapes, p, names, factor=0.7, minimum=20, small=None, script=None):
     """Optical kerning: make each pair's perceived gap match the n-n / H-H gap.
 
     shapes: name -> (pathops path, dx, advance). Returns {(left, right): value}.
+    small: names of small letters whose name doesn't say so (alpha, uni0434). script: name -> "grek" or "cyrl";
+    letters of two scripts are not kerned with each other, because they don't meet in words.
     """
+    small = set(small or ()); script = script or {}
+    is_low = lambda g: (len(g) == 1 and g.islower()) or g in small
+    apart = lambda a, b: script.get(a, "latn") != script.get(b, "latn") and a not in MARKS and b not in MARKS \
+        and (a in script or len(a) == 1) and (b in script or len(b) == 1)
     lo, hi = p.desc, p.asc
     prof = {n: _prof_arrays(shapes[n][0], shapes[n][1], lo, hi) for n in names}
     nrows = len(next(iter(prof.values()))[0])
@@ -128,9 +134,11 @@ def auto_kern(shapes, p, names, factor=0.7, minimum=20):
     kerns = {}
     for a in names:
         for b in names:
-            low = (len(a) == 1 and a.islower()) or (len(b) == 1 and b.islower())
+            if apart(a, b):
+                continue
+            low = is_low(a) or is_low(b)
             zone, depth = (zx, dx_) if low else (zc, dc_)
-            own = lambda g: (zx, dx_) if (len(g) == 1 and g.islower()) else (zc, dc_)
+            own = lambda g: (zx, dx_) if is_low(g) else (zc, dc_)
             if straight(a, 1, *own(a)) or straight(b, 0, *own(b)):
                 continue     # optical spacing already balanced this pair against a straight side
             k = -nearest(a, b, zone) * factor if NEAREST else -interaction(a, b, zone, depth) * factor
@@ -151,9 +159,12 @@ def auto_kern(shapes, p, names, factor=0.7, minimum=20):
             if (a in MARKS) == (b in MARKS):
                 continue
             mark, other = (b, a) if b in MARKS else (a, b)
-            band = np.isfinite(prof[mark][0])
-            ref = "H" if (len(other) == 1 and other.isupper()) or other in FIGS_ else "n"
+            # a dash or guillemet is spaced against the whole small-letter zone, or it would slide into the mouth of c or e
+            band = zx if mark in DASHES else np.isfinite(prof[mark][0])
+            ref = "n" if is_low(other) else "H" if (len(other) == 1 and other.isupper()) or other in FIGS_ or other in script else "n"
             def gap(x, y, rows):
+                if mark in DASHES:      # nearest ink of each over the zone, wherever it is
+                    return float(np.min(shapes[x][2] - prof[x][1][rows]) + np.min(prof[y][0][rows]))
                 return float(np.min((shapes[x][2] - prof[x][1][rows]) + prof[y][0][rows]))
             target = gap(ref, mark, band) if mark == b else gap(mark, ref, band)
             have = gap(a, b, band)
@@ -172,5 +183,7 @@ def auto_kern(shapes, p, names, factor=0.7, minimum=20):
 
 
 NEAREST = False
-MARKS = {"period", "comma", "quotesingle", "quotedbl", "quoteright"}
+MARKS = {"period", "comma", "quotesingle", "quotedbl", "quoteright",
+         "quoteleft", "quotedblleft", "quotedblright", "hyphen", "endash", "emdash", "guillemotleft", "guillemotright"}   # 2026-12-28: quotes and dashes had no kerning
+DASHES = {"hyphen", "endash", "emdash", "guillemotleft", "guillemotright"}
 FIGS_ = {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"}
