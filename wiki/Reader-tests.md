@@ -3,7 +3,7 @@
 | Who is needed | What they would do | Issue |
 |---|---|---|
 | Everyone, and dyslexic readers and children most of all | **[Take the reading test](https://claude.ai/artifact/2Rttqj9xLY6ZkMZ47Ly5bz)**: set the letters your way, then compare a few words | [149](https://github.com/rogerbucks/arbux-font/issues/149) |
-| Native readers of each living script | Look at a one-page test and tap what looks wrong. Odia is needed most | [151](https://github.com/rogerbucks/arbux-font/issues/151) |
+| Native readers, from Amharic to Yi | Say whether the letters of your language look right. Odia is needed most | [One for each language](https://github.com/rogerbucks/arbux-font/issues?q=is%3Aissue+is%3Aopen+label%3A%22reader+test%22) |
 | A type designer | Spend a day or two reviewing Arbux Sans | [148](https://github.com/rogerbucks/arbux-font/issues/148) |
 | Scholars of ancient scripts | Check signs against their sources. No test page yet | [154](https://github.com/rogerbucks/arbux-font/issues/154) |
 

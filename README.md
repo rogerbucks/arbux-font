@@ -93,7 +93,9 @@ shapes and spacing may still change. Each font reaches 1.0 on its own, Sans and 
 clock and no score, and children can do it with an adult. It sends nothing by itself. At the end you copy your answers and, if you want to, post them on
 [issue 149](https://github.com/rogerbucks/arbux-font/issues/149). **That page is public and shows your GitHub name**, so leave out anything private.
 
-Native readers and type designers are needed too:
+**Do you read another language?** [Find its reader test](https://github.com/rogerbucks/arbux-font/issues?q=is%3Aissue+is%3Aopen+label%3A%22reader+test%22): each language has an issue of its own.
+
+Type designers are needed too:
 see [work that is waiting for people](https://github.com/rogerbucks/arbux-font/issues?q=is%3Aissue+is%3Aopen+label%3A%22needs+people%22).
 
 ## Install
