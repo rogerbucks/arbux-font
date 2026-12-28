@@ -15,7 +15,7 @@ from fontTools.ttLib import TTFont
 
 ROOT = bs.bv.ROOT; PREVIEW = f"{ROOT}/preview"; KNOWN = f"{ROOT}/docs/known-misses"
 WHAT = {"complete": "characters missing", "reading": "letters misread per 1,000 (worst of three sizes)", "shape": "letters that stand out", "text": "faults in words and pairs",
-        "description": "forms that differ from the description", "zoom": "drawings with a fault when zoomed in", "signs": "signs with a fault"}
+        "description": "forms that differ from the description", "zoom": "drawings with a fault when zoomed in", "signs": "signs with a fault", "countries": "country forms or vertical measures that are wrong"}
 
 
 def commands(script):
@@ -24,6 +24,8 @@ def commands(script):
     c = {k: ["qa_script.py", script, "--only", str(i)] for i, k in enumerate(("complete", "reading", "shape", "text"), 1)}
     if os.path.exists(f"{ROOT}/docs/scripts/{script}.txt"):
         c["description"] = ["qa_describe.py", script]
+    if getattr(__import__(f"script_{script}"), "VERTICAL", False):
+        c["countries"] = ["qa_countries.py", script]
     return {**c, "zoom": ["qa_zoom.py", script]}
 
 
@@ -36,7 +38,7 @@ def misses(check, code, out):
         left = lambda k: next((int(b) - int(a) for a, b, end in re.findall(rf"^{k}: ([0-9]+) of ([0-9]+)(.*)", out, re.M) if "PASS" not in end), 0)      # what the check itself passes does not count
         room = re.search(r"^3 room: (?!PASS)(.*)", out, re.M)
         return left("1 complete") + left("2 matching") + left("6 text") + (max(1, len(re.findall(r"[0-9A-F]{4,5}:[0-9]+", room[1]))) if room else 0)
-    if check in ("complete", "reading", "shape", "text") and "RESULT:" not in out or check == "zoom" and "with a fault" not in out or check == "description" and "RESULT:" not in out:
+    if check in ("complete", "reading", "shape", "text", "countries") and "RESULT:" not in out or check == "zoom" and "with a fault" not in out or check == "description" and "RESULT:" not in out:
         return None
     if code == 0:
         return 0
@@ -46,6 +48,8 @@ def misses(check, code, out):
         return max(float(x) for x in re.search(r"^  Arbux 400\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)", out, re.M).groups())
     if check == "shape":
         return n(r"(?:standing out: |\n  )Arbux (\d+)(?:,| of \d+,) each trusted")[0]
+    if check == "countries":
+        return n(r"RESULT: (\d+) wrong")[0]
     if check == "text":
         return sum(int(x) for x in re.findall(r"': (\d+)", re.search(r"^4 real text.*", out, re.M)[0])) or 1
     return sum(n(r"(?:description|stroke by stroke): (\d+) differ")) if check == "description" else n(r"(\d+) with a fault")[0]
