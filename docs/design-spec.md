@@ -111,7 +111,8 @@ It covers small print too, with letters that are not joined and roomier spacing.
 
 ✅ **Roger, 2026-12-26:** a separate joined-up font for about 16px and up, with simple joins, generous spacing and the clear b d p q. Small print stays unjoined.
 
-- ✅ **Roger, 2026-12-28:** the letter shapes of semi-joined school handwriting: upright, narrower, with a tail on f and y. This replaces the leaning, wider letters of 26 December. The drawings are our own.
+- ✅ **Roger, 2026-12-28:** the letter shapes of semi-joined school handwriting: upright, narrower, with a tail on y. This replaces the leaning, wider letters of 26 December. The drawings are our own.
+- ✅ **Roger, 2026-12-28:** f stands on the line with no tail below it. Its bar shows only a very short stub on the left, and most of it is on the right. This replaces the f with a tail.
 - ✅ **Roger, 2026-12-28:** handwritten joins that are a little lighter than the letters. Joins as thick as the letters made it hard to see what was letter and what was join.
 - ✅ **Roger, 2026-12-28:** r joins to the next letter. This replaces the unjoined r of 26 December.
 - ✅ **Roger, 2026-12-28:** a join goes to where the pen starts the next letter, such as the top of v.

@@ -47,11 +47,11 @@ PEN = {200: 54, 400: 80, 800: 134}       # the pen, full width
 SIGN = {200: 51, 400: 74, 800: 118}      # the stroke of capitals and signs: the pen as its upright strokes come out
 HEIGHTS = dict(xh=520, cap=735, asc=775, desc=-262)
 SPACE = 262
-NEAR = {("gjy", "j"): 90, ("q", "j"): 125, ("bprs", "j"): 40, ("ry", "tf"): 35}                        # room for the tail of j and the bar of t
+NEAR = {("gjy", "j"): 90, ("q", "j"): 125, ("bprs", "j"): 40, ("ry", "t"): 35}                        # room for the tail of j and the bar of t
 AZ = "abcdefghijklmnopqrstuvwxyz"
 BREAK = set("bgjpqsy")
 TOP = set("ovwfr")   # these join from the top, the others from the baseline
-CLASSES = dict(stem="ijmnpruyŋĳ", tall="bhklßþł", bar="tf", round="acdgoqðæœ", eye="e", ess="s", tip="vw", cross="xz")     # how a letter is entered
+CLASSES = dict(stem="ijmnpruyŋĳ", tall="bhklßþł", bar="t", hook="f", round="acdgoqðæœ", eye="e", ess="s", tip="vw", cross="xz")     # how a letter is entered
 ENTRY = {c: k for k, cs in CLASSES.items() for c in cs}
 SPECIAL = {0xF8: "o", 0x111: "d", 0x127: "h", 0x131: "i", 0x167: "t"}      # ø đ ħ ı ŧ
 OWN = {ord(c): c for c in "ßþðŋæœłĳ"}      # letters of one language, drawn here as its schools teach them (docs/design-spec.md)
@@ -188,11 +188,12 @@ class Hand:
         self.mix = lambda a, b: mix(a, b) if heavy > 0 else a
         self.X, self.A, self.D = HEIGHTS["xh"] - W, HEIGHTS["asc"] - W, HEIGHTS["desc"] + w
         self.N, self.R, self.r = mix(294, 322), mix(169, 180), mix(94, 108)          # width of n, half width of o, the turn at the foot
+        self.stub = mix(34, 30)                                                      # how far the bar of f shows on its left
         self.cross = mix(150, 120)                                                   # how far t stands above its bar
         more = mix(0, 38)
-        self.low = {k: v + more for k, v in dict(stem=302, tall=306, bar=310, round=266, eye=266, ess=285, tip=326).items()}
-        self.high = {k: v + more for k, v in dict(stem=267, tall=272, bar=297, round=227, eye=212, ess=247, tip=257, cross=257).items()}
-        self.left = {k: v + mix(0, 20) for k, v in dict(stem=120, tall=120, bar=135, round=78, eye=78, ess=80, tip=65, cross=65).items()}
+        self.low = {k: v + more for k, v in dict(stem=302, tall=306, bar=310, hook=296, round=266, eye=266, ess=285, tip=326).items()}
+        self.high = {k: v + more for k, v in dict(stem=267, tall=272, bar=297, hook=268, round=227, eye=212, ess=247, tip=257, cross=257).items()}
+        self.left = {k: v + mix(0, 20) for k, v in dict(stem=120, tall=120, bar=135, hook=98, round=78, eye=78, ess=80, tip=65, cross=65).items()}
         self.right = mix(121, 143)                                                   # room after a letter that doesn't join
 
     def on(self, a):
@@ -206,9 +207,9 @@ class Hand:
         """Where a join meets the next letter, and the way it is going there."""
         X, N, R = self.X, self.N, self.R
         if high:
-            return dict(stem=((0, X * .97), 34), tall=((0, X * 1.02), 40), bar=((-N * .34, X), 6), round=self.on(112), eye=((R * .22, X * .47), 16),
+            return dict(stem=((0, X * .97), 34), tall=((0, X * 1.02), 40), bar=((-N * .34, X), 6), hook=((-self.stub, X), 4), round=self.on(112), eye=((R * .22, X * .47), 16),
                         ess=((N * .15, X * .91), 40), tip=((0, X), 30), cross=((0, X), 26))[cls]
-        return dict(stem=((0, X * .95), 58), tall=((0, X), 58), bar=((0, X * .88), 58), round=self.on(141), eye=((R * .22, X * .47), 24),
+        return dict(stem=((0, X * .95), 58), tall=((0, X), 58), bar=((0, X * .88), 58), hook=((0, X * .88), 58), round=self.on(141), eye=((R * .22, X * .47), 24),
                     ess=((N * .05, X * .80), 70), tip=((0, X), 52))[cls]
 
     def letter(self, c):
@@ -248,10 +249,9 @@ class Hand:
         if c == "r": return [S((0, X), (0, 0)), S((0, X * .52), ((0, X * .82), (N * .24, X), (N * .48, X)), ((N * .56, X), (N * .62, X * .985), (N * .68, X * .95)), into="a")], N * .62 - 14, (N * .46, X)
         if c == "t": f, e = foot(0, X + self.cross); return [f, S((-N * .34, X), (N * .31, X))], 0, e
         if c == "f":
-            m = self.mix                                                    # bold needs wider hooks, or their insides close
-            t, b = m(78, 112), m(62, 104)                                   # how wide the two hooks turn: round quarters, wider than the pen, so that their insides stay smooth
-            return [S((m(144, 182), A - m(12, 3)), ((m(128, 164), A - m(4, 1)), (m(108, 142), A), (t, A)), ((t * .36, A), (0, A - t * .36), (0, A - t)), (0, D + b),
-                      ((0, D + b * .36), (-b * .36, D), (-b, D)), ((-b - m(14, 9), D), (-b - m(28, 18), D * m(.98, .995)), (-b - m(42, 28), D * m(.94, .985)))), S((-N * .34, X), (N * .38, X))], N * .36, (N * .38, X)
+            m = self.mix; t = m(78, 112)                                    # how wide the hook turns: a round quarter, wider than the pen, or its inside closes in bold
+            return [S((m(144, 182), A - m(12, 3)), ((m(128, 164), A - m(4, 1)), (m(108, 142), A), (t, A)), ((t * .36, A), (0, A - t * .36), (0, A - t)), (0, 0)),
+                    S((-self.stub, X), (N * .46, X))], N * .42, (N * .46, X)
         if c == "k": return [S((0, A), (0, 0)), S((N * .86, X), (N * .02, X * .40)), S((N * .30 + self.w * .25, X * .58 - self.w * .25), (N * .70, X * .17), ((N * .80, X * .05), (N * .92, 0), (N * 1.10, 0)))], N * .86, (N * 1.10, 0)
         if c == "s":
             W = N * .90
@@ -295,7 +295,7 @@ class Hand:
         if c == "ß": st.append(Stroke(st[-1].path()[0][-1], a))      # the pen runs back along the foot before it goes on
         if c == "þ": st.append(Stroke((a[0] - self.R * .06, 0), a))
         go = edge + (self.high if high else self.low)[cls]
-        if c == "f" and cls == "bar":                        # one stroke crosses both letters, as in tt
+        if c == "f" and cls in ("bar", "hook"):                        # one stroke crosses both letters, as in tt
             st.append(Stroke(a, (go, X))); return go
         (lx, ly), ang = self.land(cls, high)
         b = (go + lx, ly); u, v = direction(ang); s = st[-1]; start = a; first = 1
@@ -319,7 +319,7 @@ class Hand:
             c1, c2 = (a[0] + dx * (.50 if wide else .40), 0), (b[0] - u * n, b[1] - v * n)
             ease = -.12 if wide else 0 if c in "kxz" else .45
         s.parts.append(("C", start, c1, c2, b, 6))             # enough points to hold the changing width
-        parts, last, light = len(s.parts), 1 if cls == "bar" and high else .66, .62               # the pressure at the landing, and where it is lightest
+        parts, last, light = len(s.parts), 1 if cls in ("bar", "hook") and high else .66, .62               # the pressure at the landing, and where it is lightest
         thin = max(JOIN, JOIN_MIN / (2 * self.w)); soft = lambda z: z * z * (3 - 2 * z)
 
         def narrow(t):
@@ -424,7 +424,7 @@ def small_letters(hand, p, font, letts):
         left = hand.left[ENTRY[c]]; forms[n] = [n]
         classes = [k for k in (*CLASSES, "tee") if not (k == "cross" and c not in TOP) and not (k == "tee" and c != "t")] if onward else []
         over = {ord(x) for x in unicodedata.normalize("NFD", chr(u))[1:]}
-        if 0x30C in over and c in "dlt": classes = [k for k in classes if k not in ("tall", "bar", "tee")]          # ď ľ ť: their mark needs the room of a tall letter
+        if 0x30C in over and c in "dlt": classes = [k for k in classes if k not in ("tall", "bar", "hook", "tee")]          # ď ľ ť: their mark needs the room of a tall letter
         plain = n == glyph_of(c)
         extra, base, dotless = marks_of(p, n, c) if not plain else ([], G[n][1](p)[0], False)
         by = aligned(hand, p, c, base, u) if not plain else 0
