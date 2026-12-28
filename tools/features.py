@@ -11,8 +11,9 @@ character map and reaches them through the GSUB code from gsub_fea().
         scripts and emoji need these characters to stay out of sight.
   dlig  fi fl, opt-in (the f's hook runs into the i or l). Not on by default: in fi the i loses its dot,
         and Arbux keeps every letter recognisable on its own.
-  tnum  Tabular figures (one width) for columns of numbers; pnum restores proportional figures.
+  tnum  Tabular figures (one width, the same at every weight) for columns of numbers; pnum restores proportional figures.
   sups subs sinf numr dnom frac   Superior / inferior figures and automatic fractions (1/2 -> ½ style).
+  zero  A zero with a slash (Sans; the zero of Mono always has one), and locl, letters that one language draws its own way: local_forms.py.
   case  Hyphens, dashes, brackets, guillemets and bullets raised to sit centred on capitals.
 
 Imported at the end of glyphs.py, after extras.py.
@@ -149,10 +150,17 @@ G["uni00AD"] = (0xAD, G["hyphen"][1])          # its own glyph, so that ss03 can
 accents.COMPOSITE["uni00AD"] = "hyphen"; accents.BELOW_ONLY.add("uni00AD")
 
 
+import local_forms  # noqa: E402  (letters that one language draws its own way, and the slashed zero)
+KERN_LIKE.update(local_forms.LIKE)
+
+
 def gsub_fea(glyph_names, mono=False):
     """GSUB feature code for a font that holds glyph_names (alternates missing from a font are skipped)."""
     have = set(glyph_names)
-    L = ["languagesystem DFLT dflt;", "languagesystem latn dflt;", "languagesystem grek dflt;", "languagesystem cyrl dflt;", ""]
+    joins = not mono and {"uniFB01", "uniFB02", "f", "i", "l"} <= have
+    latin, cyrillic = local_forms.languages(have, joins)
+    L = ["languagesystem DFLT dflt;", "languagesystem latn dflt;", *latin, "languagesystem grek dflt;", "languagesystem cyrl dflt;", *cyrillic, ""]
+    L += local_forms.fea(have)
 
     def single(tag, pairs, name):
         pairs = [(a, b) for a, b in pairs if a in have and b in have]
@@ -168,12 +176,15 @@ def gsub_fea(glyph_names, mono=False):
     single("ss01", SETS["ss01"].items(), "Dyslexia-friendly b d p q")
     single("ss02", SETS["ss02"].items(), "Single-storey a")
     single("ss03", [(n, HIDDEN_MARK) for n in ("uni00AD", *sorted(ZERO_WIDTH))], "Show hidden characters")
-    if not mono and {"uniFB01", "uniFB02", "f", "i", "l"} <= have:
+    if joins:
         # opt-in only (dlig): in fi the hook replaces the i's dot, and single letters must stay recognisable
-        L += ["feature dlig {", "  sub f i by uniFB01;", "  sub f l by uniFB02;", "} dlig;"]
+        # not fi in Turkish and Azeri, where i without its dot is another letter
+        both = "  sub f i by uniFB01; sub f l by uniFB02;"
+        L += ["feature dlig {", *(f"  script {t}; language dflt;{both}" for t in ("DFLT", "grek", "cyrl", "latn")),
+              *(f"  language {x[-4:-1]}" + (" exclude_dflt; sub f l by uniFB02;" if x[-4:-1] in ("TRK", "AZE") else ";") for x in latin), "} dlig;"]
     if not mono:
-        single("tnum", [(b, a) for a, b in TNUM.items()], None)
-        single("pnum", list(TNUM.items()), None)
+        single("tnum", [(b, a) for a, b in TNUM.items()] + [("zero.slash", "zero.slash.tnum")], None)
+        single("pnum", list(TNUM.items()) + [("zero.slash.tnum", "zero.slash")], None)
     sups = [(f, s) for f, s in zip(FIG, extras.SUP_NAMES)]
     subs = [(f, s) for f, s in zip(FIG, extras.SUB_NAMES)]
     dnom = [(f, s) for f, s in zip(FIG, extras.DNOM_NAMES)]

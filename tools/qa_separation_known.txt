@@ -3583,3 +3583,127 @@ uniFE6A Sans 16  # small form of a sign with fine parts, looked at beside the Un
 uni2491 Mono 72  # ⒑ holds a narrower bold 0: its counter is just under the limit; rare character
 uni2491 MonoItalic 72  # ⒑ holds a narrower bold 0: its counter is just under the limit; rare character
 uni23E8 Mono 72  # ⏨ holds a narrower bold 0: the gap beside it narrows into a slit; rare character
+# --- Narrow (2026-12-28): ExtraBold keeps thick strokes in narrow letters. Each was looked at large and at 18px: open to the eye, just past a limit
+Lcaron Narrow 8,11,16  # accent or small part close to its letter
+Ohungarumlaut Narrow 8,11,16  # accent or small part close to its letter
+Ubreve Narrow 72  # a space narrows between bold strokes
+Uhungarumlaut Narrow 8,11,16  # accent or small part close to its letter
+aringacute Narrow 36  # accent or small part close to its letter
+guillemotleft Narrow 11  # accent or small part close to its letter
+guillemotleft.case Narrow 11  # accent or small part close to its letter
+guillemotright Narrow 11  # accent or small part close to its letter
+guillemotright.case Narrow 11  # accent or small part close to its letter
+hidden Narrow 8  # accent or small part close to its letter
+ohungarumlaut Narrow 8,16  # accent or small part close to its letter
+partialdiff Narrow 8,11  # a space narrows between bold strokes
+tcaron Narrow 8,36,72  # accent or small part close to its letter
+uhungarumlaut Narrow 8,16  # accent or small part close to its letter
+uni0122 Narrow 8,11  # accent or small part close to its letter
+uni0123 Narrow 11,16  # accent or small part close to its letter
+uni013C Narrow 11  # accent or small part close to its letter
+uni0200 Narrow 8,11,16  # accent or small part close to its letter
+uni0201 Narrow 8,16  # accent or small part close to its letter
+uni0201.ss02 Narrow 8,16  # accent or small part close to its letter
+uni0202 Narrow 72  # a space narrows between bold strokes
+uni0204 Narrow 8,11,16  # accent or small part close to its letter
+uni0205 Narrow 8,16  # accent or small part close to its letter
+uni0208 Narrow 11  # accent or small part close to its letter
+uni0209 Narrow 8,11,16  # accent or small part close to its letter
+uni020C Narrow 8,11,16  # accent or small part close to its letter
+uni020D Narrow 8,16  # accent or small part close to its letter
+uni0210 Narrow 8,11,16  # accent or small part close to its letter
+uni0211 Narrow 8,16  # accent or small part close to its letter
+uni0214 Narrow 8,11,16  # accent or small part close to its letter
+uni0215 Narrow 8,16  # accent or small part close to its letter
+uni0216 Narrow 72  # a space narrows between bold strokes
+uni0218 Narrow 8,11  # accent or small part close to its letter
+uni0219 Narrow 8,11  # accent or small part close to its letter
+uni021B Narrow 11  # accent or small part close to its letter
+uni0327 Narrow 16,24,36,72  # a small loop in a small part
+uni0419 Narrow 72  # a space narrows between bold strokes
+uni042B Narrow 8,11,16  # accent or small part close to its letter
+uni0434 Narrow 8  # accent or small part close to its letter
+uni044B Narrow 8,16,24  # accent or small part close to its letter
+uni044E.bg Narrow 11  # a space narrows between bold strokes
+uni04B8 Narrow 8  # a space narrows between bold strokes
+uni04F2 Narrow 8,11,16  # accent or small part close to its letter
+uni04F3 Narrow 8,16  # accent or small part close to its letter
+uni1E12 Narrow 8,11,16  # accent or small part close to its letter
+uni1E13 Narrow 24,36  # accent or small part close to its letter
+uni1E13.ss01 Narrow 16,24  # accent or small part close to its letter
+uni1E18 Narrow 11  # accent or small part close to its letter
+uni1E19 Narrow 24,36  # accent or small part close to its letter
+uni1E3C Narrow 11  # accent or small part close to its letter
+uni1E3D Narrow 24  # accent or small part close to its letter
+uni1E70 Narrow 11  # accent or small part close to its letter
+uni1E71 Narrow 8,11,16,24  # accent or small part close to its letter
+uni1E76 Narrow 24,36  # accent or small part close to its letter
+uni1E77 Narrow 24,36  # accent or small part close to its letter
+uni1EAE Narrow 36  # accent or small part close to its letter
+uni1EAF Narrow 36  # accent or small part close to its letter
+uni1EAF.ss02 Narrow 36  # accent or small part close to its letter
+uni1EB1 Narrow 36  # accent or small part close to its letter
+uni1EB1.ss02 Narrow 36  # accent or small part close to its letter
+uni1EB6 Narrow 72  # a space narrows between bold strokes
+uni2157 Narrow 72  # a space narrows between bold strokes
+Abreve NarrowItalic 72  # a space narrows between bold strokes
+Gbreve NarrowItalic 72  # a space narrows between bold strokes
+Lcaron NarrowItalic 8,11,16,24  # accent or small part close to its letter
+Ohungarumlaut NarrowItalic 24,36  # accent or small part close to its letter
+Uhungarumlaut NarrowItalic 24,36  # accent or small part close to its letter
+cent NarrowItalic 11  # a space narrows between bold strokes
+currency NarrowItalic 8,11  # a small loop in a small part
+degree NarrowItalic 11  # a small loop in a small part
+guillemotleft NarrowItalic 36  # accent or small part close to its letter
+guillemotleft.case NarrowItalic 36  # accent or small part close to its letter
+guillemotright NarrowItalic 24,36  # accent or small part close to its letter
+hidden NarrowItalic 8,11  # accent or small part close to its letter
+ldot NarrowItalic 16  # accent or small part close to its letter
+musicalnote NarrowItalic 8  # a space narrows between bold strokes
+onehalf NarrowItalic 72  # a space narrows between bold strokes
+partialdiff NarrowItalic 8  # a space narrows between bold strokes
+uni0122 NarrowItalic 8,11  # accent or small part close to its letter
+uni0123 NarrowItalic 16  # accent or small part close to its letter
+uni0202 NarrowItalic 72  # a space narrows between bold strokes
+uni0216 NarrowItalic 72  # a space narrows between bold strokes
+uni0218 NarrowItalic 8,11  # accent or small part close to its letter
+uni0219 NarrowItalic 8,11  # accent or small part close to its letter
+uni030B NarrowItalic 16,24,36  # accent or small part close to its letter
+uni0325 NarrowItalic 16  # a small loop in a small part
+uni0327 NarrowItalic 36  # a space narrows between bold strokes
+uni042B NarrowItalic 8,11,16,24  # accent or small part close to its letter
+uni0432.bg NarrowItalic 8,11  # a space narrows between bold strokes
+uni044B NarrowItalic 24,36  # accent or small part close to its letter
+uni044E.bg NarrowItalic 16,24,36  # a space narrows between bold strokes
+uni04B8 NarrowItalic 8,11  # a space narrows between bold strokes
+uni04D0 NarrowItalic 72  # a space narrows between bold strokes
+uni04F2 NarrowItalic 24,36  # accent or small part close to its letter
+uni1E00 NarrowItalic 8,11,16  # a small loop in a small part
+uni1E01 NarrowItalic 8,11,16  # a small loop in a small part
+uni1E01.ss02 NarrowItalic 8,11,16  # a small loop in a small part
+uni1E12 NarrowItalic 8,11,16  # accent or small part close to its letter
+uni1E13 NarrowItalic 24,36  # accent or small part close to its letter
+uni1E13.ss01 NarrowItalic 24,36  # accent or small part close to its letter
+uni1E18 NarrowItalic 11  # accent or small part close to its letter
+uni1E19 NarrowItalic 24,36  # accent or small part close to its letter
+uni1E29 NarrowItalic 8  # accent or small part close to its letter
+uni1E3C NarrowItalic 11  # accent or small part close to its letter
+uni1E3D NarrowItalic 8,11,16,24  # accent or small part close to its letter
+uni1E70 NarrowItalic 11  # accent or small part close to its letter
+uni1E71 NarrowItalic 8,11,16  # accent or small part close to its letter
+uni1E76 NarrowItalic 24,36  # accent or small part close to its letter
+uni1E77 NarrowItalic 24,36  # accent or small part close to its letter
+uni1EAE NarrowItalic 72  # a space narrows between bold strokes
+uni1EAF NarrowItalic 24,36  # accent or small part close to its letter
+uni1EAF.ss02 NarrowItalic 24,36  # accent or small part close to its letter
+uni1EB0 NarrowItalic 72  # a space narrows between bold strokes
+uni2150 NarrowItalic 72  # a space narrows between bold strokes
+uniFB01 NarrowItalic 36  # a space narrows between bold strokes
+# --- Bulgarian forms (2026-12-28): a slit just over the limit in ExtraBold. Looked at beside в and й of the same weight: no worse than those
+uni0432.bg Mono 8  # the waist between the two bowls narrows
+uni0432.bg MonoItalic 8,11  # the waist between the two bowls narrows
+uni0432.bg SansItalic 8,11  # the waist between the two bowls narrows
+uni0434.bg Sans 8  # the hook runs close to the bowl
+uni0439.bg Mono 72  # the breve comes near the letter
+uni0439.bg MonoItalic 72  # the breve comes near the letter
+uni0439.bg SansItalic 36  # the breve comes near the letter

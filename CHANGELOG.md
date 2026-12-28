@@ -7,7 +7,14 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **Underlines and strike-through lines sit clear of the letters.** They used to be drawn on the baseline, touching the letters. They are now as thick as the letters' own stroke, in every weight.
 - **The text cursor leans with italic text.**
 - **The fonts name their maker,** and tell apps what kind of font they are, so that a stand-in font is a better match.
-- **Arbux Joined is redrawn** with the upright, narrower letters of semi-joined school handwriting. The joins are a little lighter than the letters and end where the pen starts the next letter, and r joins on.
+- **New font, Arbux Narrow:** Arbux Sans in about four fifths of the room, for labels, tables and buttons from 12px up. The strokes stay as thick; only the letters and the gaps are narrower. Every weight, upright and italic.
+- **New font, Arbux Math:** for equations on web pages. Brackets, roots, arrows and sums grow with what they hold. One weight.
+- **Thinner strokes for dark backgrounds:** light text on dark looks bolder than it is. A new setting, grade (`GRAD`, 0 to -100), thins the strokes of Sans, Mono, Easy Read and Narrow without moving the text. On a web page, add `class="arbux-dark"`.
+- **Lined-up figures (`tnum`) have one width at every weight,** so a bold total sits under a regular column. They used to get wider as they got bolder.
+- **A slashed zero in Sans (`zero`),** off by default. Mono always has one.
+- **Letter forms for Romanian, Catalan, Dutch, Turkish and Bulgarian,** used when the text says which language it is in. No Bulgarian reader has checked them yet.
+- **Steadier web pages:** `arbux.css` has a stand-in for each font, a font the device already has, scaled to fit. Paragraphs then rarely change height when Arbux arrives: about 8 in 100 in our test, against 87.
+- **Arbux Joined is redrawn** with the upright, narrower letters of semi-joined school handwriting. The joins are a little lighter than the letters and end where the pen starts the next letter, and r joins on. Letters of one language, such as ß, þ, æ, œ and ł, follow the handwriting taught in that country's schools.
 - **Look-alike letters now block a change on GitHub** instead of only warning.
 - **Kerning for Greek, Cyrillic, curly quotes, hyphens and dashes.** Pairs such as ГА, Тд, Γα, “A and T-shirt had gaps; they now close up the way LA, To and "A do. Latin pairs are unchanged.
 - **Letters that looked alike are further apart:** the bar | is taller than l, the bold 0 of Arbux Mono is narrower than O, its bold 5 differs more from S, and the capital I of Arbux Micro no longer reads as J.

@@ -19,21 +19,25 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Largest allowed WOFF2, in KB (1 KB = 1000 bytes). Raise one only with the reason in the commit message.
 # These are the everyday files: Latin letters, figures, punctuation and the usual accents. Lowered 2026-12-24 (from 199, 234, 252
 # and 292) when common symbols, Greek and Cyrillic got files of their own.
-LIMIT_KB = {"ArbuxSans[opsz,wght]": 119, "ArbuxSans-Italic[opsz,wght]": 143,
-            "ArbuxMono[opsz,wght]": 158, "ArbuxMono-Italic[opsz,wght]": 193,
-            "ArbuxEasyRead[opsz,wght]": 119, "ArbuxEasyRead-Italic[opsz,wght]": 143}          # as for Sans, which it is made from
-# The files a page fetches only when it uses their characters (GROUPS in tools/webfonts.py): Sans, Sans Italic, Mono, Mono Italic, and Easy Read
-# and its italic for the groups that it has.
-PART_LIMIT_KB = {"Music": (45, 48, 46, 50), "Tiles": (14, 14, 16, 16), "Chess": (15, 15, 15, 16), "Computers": (39, 40, 41, 41), "Counting": (12, 13, 13, 14),
-                 "Alchemy": (68, 80, 80, 93), "FullWidth": (44, 50, 43, 49),
-                 "Symbols": (62, 70, 72, 80, 62, 70), "Greek": (38, 44, 35, 42, 38, 44), "Cyrillic": (61, 70, 60, 72, 61, 70),      # Sans and Easy Read raised 2026-12-28: these letters got kerning
-                 "MoreSymbols": (840, 960, 905, 1015), "MoreLetters": (525, 610, 650, 770)}
+# Raised on 2026-12-28 for the grade axis (thinner strokes on dark backgrounds) and the letter forms by language: 5 to 9% more.
+LIMIT_KB = {"ArbuxSans[opsz,wght]": 128, "ArbuxSans-Italic[opsz,wght]": 155,
+            "ArbuxMono[opsz,wght]": 170, "ArbuxMono-Italic[opsz,wght]": 208,
+            "ArbuxEasyRead[opsz,wght]": 128, "ArbuxEasyRead-Italic[opsz,wght]": 155,          # as for Sans, which it is made from
+            "ArbuxNarrow[opsz,wght]": 123, "ArbuxNarrow-Italic[opsz,wght]": 152}
+# The files a page fetches only when it uses their characters (GROUPS in tools/webfonts.py): Sans, Sans Italic, Mono, Mono Italic, and Easy Read,
+# Narrow and their italics for the groups that they have.
+PART_LIMIT_KB = {"Music": (48, 52, 49, 54), "Tiles": (14, 14, 16, 16), "Chess": (15, 15, 15, 16), "Computers": (39, 40, 41, 41), "Counting": (14, 15, 15, 17),
+                 "Alchemy": (75, 91, 88, 103), "FullWidth": (49, 55, 47, 54),
+                 "Symbols": (68, 78, 80, 90, 68, 78, 65, 75), "Greek": (42, 49, 38, 46, 42, 49, 40, 48), "Cyrillic": (70, 81, 69, 82, 70, 81, 66, 77),      # Sans, Easy Read and Narrow raised 2026-12-28: these letters got kerning
+                 "MoreSymbols": (906, 1037, 985, 1115), "MoreLetters": (577, 678, 725, 860)}
 MAX_REPEATED = 0.10      # share of stored outline pieces that are copies of another one
 MAX_POINTS = 35         # outline points stored per everyday character (flat bold ends need two more per end than round ones)
 MAX_POINTS_ALL = 48     # the same for the whole font: script, black-letter and picture symbols need more points than letters
 MAX_TINY = 60           # combined weight-and-size changes of 1 unit or less, stored per character
 MAX_SHAPE = 5.0          # largest outline difference before/after slimming, in 1/1000 em
-SETTINGS = [(200, 5), (200, 16), (400, 5), (400, 10), (400, 16), (400, 72), (800, 5), (800, 16), (800, 72), (600, 8), (300, 40)]
+# Weight, size and, where given, grade.
+SETTINGS = [(400, 16, -100), (200, 16, -100), (800, 16, -50), (200, 5), (200, 16), (400, 5), (400, 10), (400, 16), (400, 72), (800, 5), (800, 16), (800, 72), (600, 8), (300, 40)]
+LANGUAGES = ["en", "ro", "ca", "nl", "tr", "bg"]
 SCALE = 64
 PIECE = 8                # outlines are compared as straight pieces no longer than this
 
@@ -141,11 +145,11 @@ def compare(before, after, step):
     if chars != sorted(b.face.unicodes):
         return None
     rnd = random.Random(1)
-    texts = ["".join(map(chr, rnd.choices(chars, k=40))) for _ in range(150)] + ["AVATAR Wave To. 1/2 first flat", "Ёлка Γειά Tạ Việt"]
+    texts = ["".join(map(chr, rnd.choices(chars, k=40))) for _ in range(150)] + ["AVATAR Wave To. 1/2 first flat", "Ёлка Γειά Tạ Việt", "col·legi COL·LEGI", "bíj́na bíjna", "İfi fi ış şţ", "Във всички случаи"] * 2
     worst, adv, shaped = (0.0, "-"), 0, 0
-    for w, o in SETTINGS:
+    for w, o, *grade in SETTINGS:
         for f in (a, b):
-            f.set_variations({"wght": w, "opsz": o})
+            f.set_variations({"wght": w, "opsz": o, "GRAD": grade[0] if grade else 0})
         for gid, name in enumerate(names):
             adv += a.get_glyph_h_advance(gid) != b.get_glyph_h_advance(same[name])
             if gid % step:
@@ -154,12 +158,12 @@ def compare(before, after, step):
             if (p is None) != (q is None):
                 worst = (float("inf"), name)
             elif p is not None:
-                worst = max(worst, (max(farthest(p, q), farthest(q, p)), f"{name} at wght {w}, opsz {o}"))
+                worst = max(worst, (max(farthest(p, q), farthest(q, p)), f"{name} at wght {w}, opsz {o}" + (f", GRAD {grade[0]}" if grade else "")))
         for i, text in enumerate(texts):
             runs = []
             for f, order in ((a, range(len(names))), (b, back)):
-                buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties()
-                hb.shape(f, buf, {t: i % 2 == 0 for t in ("liga", "dlig", "frac", "ss01", "ss02", "ss03", "tnum", "sups", "case")})
+                buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties(); buf.language = LANGUAGES[i % len(LANGUAGES)]
+                hb.shape(f, buf, {t: i % 2 == 0 for t in ("liga", "dlig", "frac", "ss01", "ss02", "ss03", "tnum", "sups", "case", "zero")})
                 runs.append([(order[g.codepoint], g.cluster, p.x_advance, p.x_offset, p.y_offset)
                              for g, p in zip(buf.glyph_infos, buf.glyph_positions)])
             shaped += runs[0] != runs[1]
