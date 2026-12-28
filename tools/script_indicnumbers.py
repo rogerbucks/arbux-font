@@ -6,7 +6,6 @@ from signs import samples, sign_script
 
 SCRIPT = dict(tag="deva", name="Indic Numbers")
 GALLERY = ("South Asia", "Fractions and money signs that many scripts of northern India share", None)
-METRICS = (1000, -300)
 OPT = dict(high=1.0, width=(1.0, .8))
 FORMS = sign_script(globals(), "indicnumbers", side=0.9, **OPT)
 ABOUT = "Upright strokes are quarters, slanted strokes are sixteenths."

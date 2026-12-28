@@ -103,7 +103,6 @@ for _n, _t in OVER.items():
     LETTERS[_n] = (LETTERS[_n][0], _reach(_n, _t, LETTERS[_n][1]))
 MARKS["uni114A9.rphf"] = (None, "top", lambda P: draw(Mark(P), "M .22 .52 L .02 .52 C -.24 .52 -.24 .1 .08 .1", 0.8))      # r before another consonant: a small sign above it
 FEATURES = "feature rphf { sub uni114A9 uni114C2 by uni114A9.rphf; } rphf;\n" + FEATURES
-METRICS = (1510, -900)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0x1148F, 0x114B0)]; _words += " " + " ".join(l + m for l in _c for m in _m if l + m not in ("𑒪𑒵", "𑒪𑒶")) + " " + " ".join(a + "\U000114C2" + _c[(i * 5 + j * 7) % 33] for i, a in enumerate(_c) for j in range(4))

@@ -58,7 +58,6 @@ MARKS_ = {
 ABOUT = "Yezidi letters are small and angular, and are read from right to left without joining. A few are as tall as capitals and a few go below the line."
 alphabet(globals(), FORMS, words=NOTES, bold=0.72, high=1.1, depth=0.35, marks=MARKS_, pairs=lambda a, b: False)
 LEANING = 125                                              # see varstroke.py
-METRICS = (1210, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _words += " " + " ".join(l + m for l in _l[:42] if l != "᜕" for m in _m)

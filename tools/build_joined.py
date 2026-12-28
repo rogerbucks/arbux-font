@@ -47,16 +47,18 @@ PEN = {200: 54, 400: 80, 800: 134}       # the pen, full width
 SIGN = {200: 51, 400: 74, 800: 118}      # the stroke of capitals and signs: the pen as its upright strokes come out
 HEIGHTS = dict(xh=520, cap=735, asc=775, desc=-262)
 SPACE = 262
-NEAR = {("gjy", "j"): 90, ("q", "j"): 125, ("bprs", "j"): 40, ("ry", "tf"): 35}                        # room for the tail of j and the bar of t
+NEAR = {("gjy", "j"): 90, ("q", "j"): 125, ("bprs", "j"): 40, ("ry", "t"): 35}                        # room for the tail of j and the bar of t
 AZ = "abcdefghijklmnopqrstuvwxyz"
 BREAK = set("bgjpqsy")
 TOP = set("ovwfr")   # these join from the top, the others from the baseline
-CLASSES = dict(stem="ijmnpruyŋĳ", tall="bhklßþł", bar="tf", round="acdgoqðæœ", eye="e", ess="s", tip="vw", cross="xz")     # how a letter is entered
+CLASSES = dict(stem="ijmnpruyŋĳ", tall="bhklßþł", bar="t", hook="f", round="acdgoqðæœ", eye="e", ess="s", tip="vw", cross="xz")     # how a letter is entered
 ENTRY = {c: k for k, cs in CLASSES.items() for c in cs}
 SPECIAL = {0xF8: "o", 0x111: "d", 0x127: "h", 0x131: "i", 0x167: "t"}      # ø đ ħ ı ŧ
 OWN = {ord(c): c for c in "ßþðŋæœłĳ"}      # letters of one language, drawn here as its schools teach them (docs/design-spec.md)
 ONWARD = set("ßþæœł")                      # those that join onwards too
 OUT = bv.OUT
+REACH = 10           # samples to each side over which the width of a stroke is evened out
+ROOM = .8            # how near to the middle of its turn the inside edge of a stroke may come, as a share
 TAN = math.tan(math.radians(SLANT))
 
 
@@ -64,14 +66,29 @@ def direction(a):
     return math.cos(math.radians(a)), math.sin(math.radians(a))
 
 
+WAVY = set()         # the pieces of outline that bend left and then right in some weight: they need two curves, and get them in every weight
+
+
+def bend(a, ta, b, tb, piece):
+    """From a to b, leaving along ta and arriving along tb."""
+    c = vs._isect(a, ta, b, tb)
+    if (c[0] - a[0]) * ta[0] + (c[1] - a[1]) * ta[1] < 0 or (b[0] - c[0]) * tb[0] + (b[1] - c[1]) * tb[1] < 0: WAVY.add(piece)
+    if piece not in WAVY: return [("Q", c, b)]
+    turn = math.acos(max(-1, min(1, ta[0] * tb[0] + ta[1] * tb[1]))); k = math.dist(a, b) / (4 * math.cos(turn / 4) ** 2)
+    c, d = (a[0] + ta[0] * k, a[1] + ta[1] * k), (b[0] - tb[0] * k, b[1] - tb[1] * k)
+    return [("Q", c, ((c[0] + d[0]) / 2, (c[1] + d[1]) / 2)), ("Q", d, b)]
+
+
 class Stroke:
     """A pen stroke: lines ("L", a, b) and curves ("C", a, b, c, d, pieces), or a closed ring."""
     STEPS = 40       # samples of each part; the outline has a point at every STEPS / pieces of them
 
-    def __init__(self, *points, pieces=2, narrow=None):
+    def __init__(self, *points, pieces=2, narrow=None, into="", sharp=0):
         """points: the start, then a point for a line, or two control points and an end for a curve.
-        narrow: the share of the width at each place, from 0 at the start to 1 at the end."""
-        self.parts, self.ring, self.narrow, cur = [], False, narrow, points[0]
+        narrow: the share of the width at each place, from 0 at the start to 1 at the end.
+        into: "a" if the start lies in an upright and becomes it, "z" if the end does, "az" for both.
+        sharp: how many pieces of outline from the start may keep a sharp inside corner (the foot of v)."""
+        self.parts, self.ring, self.narrow, self.into, self.sharp, cur = [], False, narrow, into, sharp, points[0]
         for q in points[1:]:
             line = isinstance(q[0], (int, float))
             self.parts.append(("L", cur, q) if line else ("C", cur, *q, pieces))
@@ -96,23 +113,53 @@ class Stroke:
             nodes += [at + c for c in cuts]; lines += [p[0] == "L"] * len(cuts)
         return pts, nodes, lines
 
-    def outline(self, w, thin):
-        """Contours at half width w, before slanting. The number of points never depends on the weight."""
-        pts, nodes, lines = self.path(); n, reach = len(pts), 10
+    def inside(self, pts, nodes, t, half, sign):
+        """The width on one side, less where the stroke turns so sharply to that side that its edge would fold over (s and hooks in bold)."""
+        n = len(pts); at = (lambda i: i % (n - 1)) if self.ring else (lambda i: min(n - 1, max(0, i)))
+        limit = []
+        for i in range(n):
+            if i < nodes[self.sharp]: limit.append(1e6); continue
+            (a, b), (c, d) = t[at(i - 3)], t[at(i + 3)]; turn = math.atan2(a * d - b * c, a * c + b * d) * sign
+            way = sum(math.dist(pts[at(j)], pts[at(j + 1)]) for j in range(i - 3, i + 3))
+            limit.append(ROOM * way / turn if turn > 1e-3 else 1e6)
+        low = [min(h, min(limit[at(j)] for j in range(i - 14, i + 15))) for i, h in enumerate(half)]
+        cut = [(h - v) * (1 if self.ring else min(1, i / 30, (n - 1 - i) / 30)) for i, (h, v) in enumerate(zip(half, low))]         # nothing at the ends, which are round
+        return [h - sum(cut[at(j)] for j in range(i - 20, i + 21)) / 41 for i, h in enumerate(half)] if max(cut) > 0 else half
+
+    def outline(self, w, thin, key=None):
+        """Contours at half width w, before slanting. key: which stroke of which letter this is. The number of points never depends on the weight."""
+        pts, nodes, lines = self.path(); n, reach = len(pts), REACH
         at = (lambda i: pts[i % (n - 1)]) if self.ring else (lambda i: pts[min(n - 1, max(0, i))])
         t = [vs._norm(vs._v(at(i - 1), at(i + 1))) for i in range(n)]
         f = [1 - thin * max(0, math.cos(2 * (math.atan2(v, u) - math.radians(56)))) for u, v in t]
-        near = lambda i: [f[j % (n - 1)] for j in range(i - reach, i + reach + 1)] if self.ring else f[max(0, i - reach):i + reach + 1]
+        def near(i):                                         # a stroke's end keeps the width of its own direction, so that it fits inside the stroke it ends in
+            if self.ring: return [f[j % (n - 1)] for j in range(i - reach, i + reach + 1)]
+            r = min(reach, i, n - 1 - i, *(max(0, a - i, i - b) for a, b in straight)); return f[i - r:i + r + 1]
+        straight = [(a, b) for a, b, line in zip(nodes, nodes[1:], lines) if line]          # an upright is as wide at its ends as in its middle
         half = [w * sum(near(i)) / len(near(i)) for i in range(n)]         # the width changes smoothly
         if self.narrow:
             half = [h * self.narrow(i / (n - 1)) for i, h in enumerate(half)]
-        side = lambda sign: [(p[0] - sign * v[1] * h, p[1] + sign * v[0] * h) for p, v, h in zip(pts, t, half)]
+        for end in self.into:                                # its far edge follows that of the upright and never shows beyond it; the other edge leaves it smoothly
+            k, part = (0, range(n // 3)) if end == "a" else (n - 1, range(n - n // 3, n)); (x, y), (u, v) = pts[k], t[k]
+            inside = half[k] - 1.2                           # so that whole units never put it a unit outside
+            for i in part:
+                aside = abs((pts[i][0] - x) * v - (pts[i][1] - y) * u)
+                half[i] = max(min(half[i], inside + aside), inside - aside / 2)
+        inner = {1: self.inside(pts, nodes, t, half, 1), -1: self.inside(pts, nodes, t, half, -1)}
+        side = lambda sign: [(p[0] - sign * v[1] * h, p[1] + sign * v[0] * h) for p, v, h in zip(pts, t, inner[sign])]
 
         def run(edge, order, straight):
-            way = lambda i, back: vs._norm(vs._v(edge[max(0, i - 1)], edge[min(n - 1, i + 1)])) if not back else vs._norm(vs._v(edge[min(n - 1, i + 1)], edge[max(0, i - 1)]))
+            def way(i, back):                                # the edge's own direction, or the stroke's where the edge stands still
+                (u, v), (x, y) = vs._norm(vs._v(edge[max(0, i - 1)], edge[min(n - 1, i + 1)])), t[i]
+                if u * x + v * y < .5: u, v = x, y
+                return (-u, -v) if back else (u, v)
             back = order[0] > order[-1]; ops = []
-            for a, b, line in zip(order, order[1:], straight):
-                ops.append(("L", edge[b]) if line else ("Q", vs._isect(edge[a], way(a, back), edge[b], way(b, back)), edge[b]))
+            def leave(k, near, a, b):                        # a curve takes over the exact direction of a line it runs on from
+                v = way(order[k], back)
+                if not 0 <= near < len(straight) or not straight[near]: return v
+                u = vs._norm(vs._v(edge[a], edge[b])); return u if u[0] * v[0] + u[1] * v[1] > .9 else v
+            for k, (a, b, line) in enumerate(zip(order, order[1:], straight)):
+                ops += [("L", edge[b])] if line else bend(edge[a], leave(k, k - 1, order[k - 1], a), edge[b], leave(k + 1, k + 1, b, order[min(k + 2, len(order) - 1)]), (key, back, k))
             return ops
         left, right = side(1), side(-1); rev = nodes[::-1]
         if self.ring:                                        # drawn anticlockwise: the right side is the outside
@@ -133,17 +180,20 @@ DOT = "dot"          # the dot of i and j, which stays round: (DOT, how far righ
 class Hand:
     """The small letters at one weight. Heights are measured along the middle of the stroke, with 0 on the baseline."""
 
-    def __init__(self, wght):
+    def __init__(self, wght, settled=False):
+        if not settled and not WAVY: self.settle()
         W = PEN[wght]; self.w = w = W / 2; heavy = (W - PEN[400]) / (PEN[800] - PEN[400])
         mix = lambda a, b: a + (b - a) * heavy
         self.thin = mix(*THIN) if heavy > 0 else THIN[0]
+        self.mix = lambda a, b: mix(a, b) if heavy > 0 else a
         self.X, self.A, self.D = HEIGHTS["xh"] - W, HEIGHTS["asc"] - W, HEIGHTS["desc"] + w
         self.N, self.R, self.r = mix(294, 322), mix(169, 180), mix(94, 108)          # width of n, half width of o, the turn at the foot
+        self.stub = mix(34, 30)                                                      # how far the bar of f shows on its left
         self.cross = mix(150, 120)                                                   # how far t stands above its bar
         more = mix(0, 38)
-        self.low = {k: v + more for k, v in dict(stem=302, tall=306, bar=310, round=266, eye=266, ess=285, tip=326).items()}
-        self.high = {k: v + more for k, v in dict(stem=267, tall=272, bar=297, round=227, eye=212, ess=247, tip=257, cross=257).items()}
-        self.left = {k: v + mix(0, 20) for k, v in dict(stem=120, tall=120, bar=135, round=78, eye=78, ess=80, tip=65, cross=65).items()}
+        self.low = {k: v + more for k, v in dict(stem=302, tall=306, bar=310, hook=296, round=266, eye=266, ess=285, tip=326).items()}
+        self.high = {k: v + more for k, v in dict(stem=267, tall=272, bar=297, hook=268, round=227, eye=212, ess=247, tip=257, cross=257).items()}
+        self.left = {k: v + mix(0, 20) for k, v in dict(stem=120, tall=120, bar=135, hook=98, round=78, eye=78, ess=80, tip=65, cross=65).items()}
         self.right = mix(121, 143)                                                   # room after a letter that doesn't join
 
     def on(self, a):
@@ -157,9 +207,9 @@ class Hand:
         """Where a join meets the next letter, and the way it is going there."""
         X, N, R = self.X, self.N, self.R
         if high:
-            return dict(stem=((0, X * .97), 34), tall=((0, X * 1.02), 40), bar=((-N * .34, X), 6), round=self.on(112), eye=((R * .22, X * .47), 16),
+            return dict(stem=((0, X * .97), 34), tall=((0, X * 1.02), 40), bar=((-N * .34, X), 6), hook=((-self.stub, X), 4), round=self.on(112), eye=((R * .22, X * .47), 16),
                         ess=((N * .15, X * .91), 40), tip=((0, X), 30), cross=((0, X), 26))[cls]
-        return dict(stem=((0, X * .95), 58), tall=((0, X), 58), bar=((0, X * .88), 58), round=self.on(141), eye=((R * .22, X * .47), 24),
+        return dict(stem=((0, X * .95), 58), tall=((0, X), 58), bar=((0, X * .88), 58), hook=((0, X * .88), 58), round=self.on(141), eye=((R * .22, X * .47), 24),
                     ess=((N * .05, X * .80), 70), tip=((0, X), 52))[cls]
 
     def letter(self, c):
@@ -170,15 +220,15 @@ class Hand:
 
         def bowl(turn=False):
             q = (lambda x, y: (2 * R - x, y)) if turn else (lambda x, y: (x, y))
-            i = 2 * R - self.w * .14                                  # just inside the upright, so that no edge shows
+            i = 2 * R                                                 # it runs into the upright and becomes it
             return S(q(i, X * .60), (q(i, X * .88), q(R * 1.62, X), q(R * 1.04, X)), (q(R * .36, X), q(0, X * .80), q(0, X * .5)),
-                     (q(0, X * .20), q(R * .36, 0), q(R, 0)), (q(R * 1.6, 0), q(i, X * .14), q(i, X * .44)))
+                     (q(0, X * .20), q(R * .36, 0), q(R, 0)), (q(R * 1.6, 0), q(i, X * .14), q(i, X * .44)), into="az")
 
         def arch(x, w, last=True):
-            top = [(x + self.w * .14, X * .52), ((x + w * .02 + self.w * .14, X * .82), (x + w * .30, X), (x + w * .58, X)), ((x + w * .88, X), (x + w, X * .84), (x + w, X * .62))]
-            if not last: return S(*top, (x + w, 0))
+            top = [(x, X * .52), ((x, X * .82), (x + w * .30, X), (x + w * .58, X)), ((x + w * .88, X), (x + w, X * .84), (x + w, X * .62))]
+            if not last: return S(*top, (x + w, 0), into="a")
             y = r * 1.1
-            return S(*top, (x + w, y), ((x + w, r * .42), (x + w + r * .38, 0), (x + w + r * .92, 0))), (x + w + r * .92, 0)
+            return S(*top, (x + w, y), ((x + w, r * .42), (x + w + r * .38, 0), (x + w + r * .92, 0)), into="a"), (x + w + r * .92, 0)
         if c in "ad": f, e = foot(2 * R, X if c == "a" else A); return [bowl(), f], 2 * R, e
         if c == "g": return [bowl(), S((2 * R, X), (2 * R, D * .45), ((2 * R, D * .86), (R * 1.6, D), (R, D)), ((R * .7, D), (R * .45, D * .96), (R * .28, D * .84)))], 2 * R, None
         if c == "q": return [bowl(), S((2 * R, X), (2 * R, D)), S((2 * R, D), (2 * R + 88, D + 104))], 2 * R, None                     # the tail flicks up
@@ -195,13 +245,14 @@ class Hand:
         if c == "m": a, e = arch(N * .84, N * .84); return [S((0, X), (0, 0)), arch(0, N * .84, False), a], N * 1.68, e
         if c == "u":
             f, e = foot(N, X)
-            return [S((0, X), (0, X * .38), ((0, X * .14), (N * .14, 0), (N * .42, 0)), ((N * .72, 0), (N * .98, X * .18), (N, X * .48))), f], N, e
-        if c == "r": return [S((0, X), (0, 0)), S((self.w * .14, X * .52), ((4 + self.w * .14, X * .82), (N * .24, X), (N * .48, X)), ((N * .56, X), (N * .62, X * .985), (N * .68, X * .95)))], N * .62 - 14, (N * .46, X)
+            return [S((0, X), (0, X * .38), ((0, X * .14), (N * .14, 0), (N * .42, 0)), ((N * .72, 0), (N, X * .18), (N, X * .48)), into="z"), f], N, e
+        if c == "r": return [S((0, X), (0, 0)), S((0, X * .52), ((0, X * .82), (N * .24, X), (N * .48, X)), ((N * .56, X), (N * .62, X * .985), (N * .68, X * .95)), into="a")], N * .62 - 14, (N * .46, X)
         if c == "t": f, e = foot(0, X + self.cross); return [f, S((-N * .34, X), (N * .31, X))], 0, e
         if c == "f":
-            return [S((144, A - 14), ((130, A - 5), (112, A), (92, A)), ((40, A), (0, A - 30), (0, A - 100)), (0, D * .52), ((0, D * .84), (-14, D), (-50, D)),
-                      ((-68, D), (-85, D * .98), (-105, D * .90))), S((-N * .34, X), (N * .38, X))], N * .36, (N * .38, X)
-        if c == "k": return [S((0, A), (0, 0)), S((N * .86, X), (N * .02, X * .40)), S((N * .30, X * .58), (N * .70, X * .17), ((N * .80, X * .05), (N * .92, 0), (N * 1.10, 0)))], N * .86, (N * 1.10, 0)
+            m = self.mix; t = m(78, 112)                                    # how wide the hook turns: a round quarter, wider than the pen, or its inside closes in bold
+            return [S((m(144, 182), A - m(12, 3)), ((m(128, 164), A - m(4, 1)), (m(108, 142), A), (t, A)), ((t * .36, A), (0, A - t * .36), (0, A - t)), (0, 0)),
+                    S((-self.stub, X), (N * .46, X))], N * .42, (N * .46, X)
+        if c == "k": return [S((0, A), (0, 0)), S((N * .86, X), (N * .02, X * .40)), S((N * .30 + self.w * .25, X * .58 - self.w * .25), (N * .70, X * .17), ((N * .80, X * .05), (N * .92, 0), (N * 1.10, 0)))], N * .86, (N * 1.10, 0)
         if c == "s":
             W = N * .90
             return [S((W * .92, X * .88), ((W * .80, X * .97), (W * .66, X), (W * .50, X)), ((W * .22, X), (W * .05, X * .90), (W * .05, X * .74)), ((W * .05, X * .42), (W, X * .62), (W, X * .27)),
@@ -209,21 +260,21 @@ class Hand:
         if c in "vw":
             w = N * (1.02 if c == "v" else .82); k = 1 if c == "v" else 2; st = []
             for i in range(k):
-                a = i * w; st.append(S((a, X), (a + w * .46, X * .06), ((a + w * .485, 0), (a + w * .515, 0), (a + w * .54, X * .06)), (a + w, X)))
+                a = i * w; st.append(S((a + (self.w * self.thin * 1.35 if i else 0), X), (a + w * .46, X * .06), ((a + w * .485, 0), (a + w * .515, 0), (a + w * .54, X * .06)), (a + w, X), sharp=3))
             return st, k * w, (k * w, X)
         if c == "x": return [S((0, X), (N * .72, X * .16), ((N * .82, X * .05), (N * .92, 0), (N * 1.08, 0))), S((N * .90, X), (0, 0))], N * .88, (N * 1.08, 0)
         if c == "y":
-            return [S((0, X), (0, X * .38), ((0, X * .14), (N * .14, 0), (N * .42, 0)), ((N * .72, 0), (N * .98, X * .18), (N, X * .48))),
+            return [S((0, X), (0, X * .38), ((0, X * .14), (N * .14, 0), (N * .42, 0)), ((N * .72, 0), (N, X * .18), (N, X * .48)), into="z"),
                     S((N, X), (N, D * .45), ((N, D * .86), (N - R * .4, D), (N - R, D)), ((N - R * 1.3, D), (N - R * 1.55, D * .96), (N - R * 1.72, D * .84)))], N, None
         if c == "ŋ":
-            return [S((0, X), (0, 0)), S((self.w * .14, X * .52), ((N * .02 + self.w * .14, X * .82), (N * .30, X), (N * .58, X)), ((N * .88, X), (N, X * .84), (N, X * .62)), (N, D * .45),
-                      ((N, D * .86), (N - R * .4, D), (N - R, D)), ((N - R * 1.3, D), (N - R * 1.55, D * .96), (N - R * 1.72, D * .84)))], N, None
+            return [S((0, X), (0, 0)), S((0, X * .52), ((0, X * .82), (N * .30, X), (N * .58, X)), ((N * .88, X), (N, X * .84), (N, X * .62)), (N, D * .45),
+                      ((N, D * .86), (N - R * .4, D), (N - R, D)), ((N - R * 1.3, D), (N - R * 1.55, D * .96), (N - R * 1.72, D * .84)), into="a")], N, None
         if c == "þ": return [S((0, A), (0, D)), bowl(True)], 2 * R - 22, (R * 1.05, 0)
         if c in "æœ":                                                   # a or o run on into e; the upright of a keeps them apart
-            x = 2 * R - self.w * .1; at = lambda px, py: (x + px, py)
-            e = S(at(0, X * .47), (at(R * .7, X * .50), at(R * 1.9, X * .54), at(R * 1.9, X * .74)), (at(R * 1.9, X * .92), at(R * 1.4, X), at(R * 1.06, X)),
+            x = 2 * R + self.w * .16; at = lambda px, py: (x + px, py)
+            e = S(at(self.w * .2, X * .47), (at(R * .7, X * .50), at(R * 1.9, X * .54), at(R * 1.9, X * .74)), (at(R * 1.9, X * .92), at(R * 1.4, X), at(R * 1.06, X)),
                   (at(R * .38, X), at(0, X * .78), at(0, X * .47)), (at(0, X * .18), at(R * .42, 0), at(R * 1.12, 0)))
-            return [bowl(), S(at(0, X), at(0, 0)), e] if c == "æ" else [S.oval(R, X / 2, R, X / 2, 60, 420), e], x + 2 * R - 38, at(R * 1.12, 0)
+            return [bowl(), S((2 * R, X), (2 * R, 0)), e] if c == "æ" else [S.oval(R, X / 2, R, X / 2, 60, 420), e], x + 2 * R - 38, at(R * 1.12, 0)
         if c == "ł":                                                    # the Polish bar: high on the upright, clear of the height of the bar of t
             f, e = foot(0, A); y = X * .42 + A * .58; thin = min(1, 48 / self.w)
             return [f, S((-N * .33, y - N * .19), (N * .33, y + N * .19), narrow=lambda q: thin)], 0, e
@@ -233,8 +284,8 @@ class Hand:
             return [S.oval(R, X / 2, R, X / 2, 60, 420), S((R * .62, A), ((R * 1.30, A * .93), (2 * R - self.w * .1, X * 1.02), (2 * R - self.w * .1, X * .5)), narrow=lambda q: f + (1 - f) * q), S((R * .52, A * .79), (R * 1.94, A * .99), narrow=lambda q: f)], 2 * R, None
         if c == "ß":                                                    # as German schools teach it: from below the line up, over, and round two bowls
             t = N * .43; y = A - t; x, v = t * 1.5, y - t * .87; b, h = N * .54, v / 2
-            return [S((0, D), (0, y), ((0, y + t * .55), (t * .45, A), (t, A)), ((t * 1.55, A), (t * 2, y + t * .55), (t * 2, y)), ((t * 2, y - t * .36), (t * 1.81, y - t * .69), (x, v))),
-                    S((x, v), ((x + b * .55, v), (x + b, h * 1.55), (x + b, h)), ((x + b, h * .45), (x + b * .55, 0), (x, 0)), ((x - b * .04, 0), (x - b * .08, h * .01), (x - b * .12, h * .02)))], x + b, (x + b * .10, 0)
+            return [S((0, D), (0, y), ((0, y + t * .55), (t * .36, A), (t, A)), ((t * 1.55, A), (t * 2, y + t * .55), (t * 2, y)), ((t * 2, y - t * .36), (t * 1.81, y - t * .69), (x, v))),
+                    S((x, v), ((x + b * .55, v), (x + b, h * 1.55), (x + b, h)), ((x + b, h * .45), (x + b * .55, 0), (x, 0)), (x - b * .12, 0))], x + b, (x + b * .10, 0)
         if c == "z": return [S((0, X), (N * .88, X)), S((N * .88, X), (0, 0)), S((0, 0), (N * .92, 0))], N * .84, (N * .92, 0)
 
     def join(self, c, cls, edge, a, st):
@@ -242,9 +293,9 @@ class Hand:
         way up and presses again as it meets the next letter. Changes the strokes `st` and returns the start of the next letter."""
         X, N, high = self.X, self.N, c in TOP
         if c == "ß": st.append(Stroke(st[-1].path()[0][-1], a))      # the pen runs back along the foot before it goes on
-        if c == "þ": st.append(Stroke((a[0] - self.R * .3, 0), a))
+        if c == "þ": st.append(Stroke((a[0] - self.R * .06, 0), a))
         go = edge + (self.high if high else self.low)[cls]
-        if c == "f" and cls == "bar":                        # one stroke crosses both letters, as in tt
+        if c == "f" and cls in ("bar", "hook"):                        # one stroke crosses both letters, as in tt
             st.append(Stroke(a, (go, X))); return go
         (lx, ly), ang = self.land(cls, high)
         b = (go + lx, ly); u, v = direction(ang); s = st[-1]; start = a; first = 1
@@ -253,8 +304,8 @@ class Hand:
             way = -30 if cls == "eye" else -14
             if c in "vw":                                    # the last arm turns over at the top instead of stopping there
                 foot = s.parts.pop()[1]; ax, ay = vs._norm(vs._v(foot, a)); ease = .15
-                p = tuple(foot[k] + (a[k] - foot[k]) * .80 for k in (0, 1)); start = (edge + N * .10, X * .985)
-                s.parts += [("L", foot, p), ("C", p, (p[0] + ax * X * .13, p[1] + ay * X * .13), (start[0] - N * .07, start[1]), start, 2)]
+                p = tuple(foot[k] + (a[k] - foot[k]) * .74 for k in (0, 1)); start = (edge + N * .14, X * .985)
+                s.parts += [("L", foot, p), ("C", p, (p[0] + ax * X * .17, p[1] + ay * X * .17), (start[0] - N * .12, start[1]), start, 2)]
             elif c == "o":
                 start, first = self.on(64)[0], .78; s = Stroke(start); st.append(s); way = -50 if cls == "eye" else -24
             else:
@@ -263,12 +314,12 @@ class Hand:
             n = math.hypot(b[0] - start[0], b[1] - start[1]); p, q = direction(way)
             c1, c2 = (start[0] + p * n * .40, start[1] + q * n * .40), (b[0] - u * n * .42, b[1] - v * n * .42)
         else:
-            s = next(q for q in st if q != "dot" and math.dist(q.path()[0][-1], a) < 1); wide = c in "ceßþæœ"          # t: its upright, not its bar
+            s = self.ends(st, a); wide = c in "ceßþæœ"          # t: its upright, not its bar
             dx, dy = b[0] - a[0], b[1] - a[1]; n = min(.60 * math.hypot(dx, dy), dy / v * .80)
             c1, c2 = (a[0] + dx * (.50 if wide else .40), 0), (b[0] - u * n, b[1] - v * n)
             ease = -.12 if wide else 0 if c in "kxz" else .45
         s.parts.append(("C", start, c1, c2, b, 6))             # enough points to hold the changing width
-        parts, last, light = len(s.parts), 1 if cls == "bar" and high else .66, .62               # the pressure at the landing, and where it is lightest
+        parts, last, light = len(s.parts), 1 if cls in ("bar", "hook") and high else .66, .62               # the pressure at the landing, and where it is lightest
         thin = max(JOIN, JOIN_MIN / (2 * self.w)); soft = lambda z: z * z * (3 - 2 * z)
 
         def narrow(t):
@@ -277,6 +328,19 @@ class Hand:
             return thin + (last - thin) * soft((q - light) / (1 - light))
         s.narrow = narrow
         return go
+
+    def settle(self):
+        """Find the wavy pieces of every form before the first weight is drawn."""
+        for w in PEN:
+            hand = Hand(w, settled=True)
+            for c in (*AZ, *OWN.values()):
+                for cls in (None, *(CLASSES if c not in BREAK and (c in AZ or c in ONWARD) else ())):
+                    if not (cls == "cross" and c not in TOP): hand.draw(c, cls)
+            hand.draw("t", "tee")
+
+    def ends(self, st, a):
+        """The stroke that ends at point a."""
+        return next(q for q in st if q != "dot" and math.dist(q.path()[0][-1], a) < 1)
 
     def draw(self, c, cls=None, dotless=False):
         """Contours of a letter with its start at x = 0, on the baseline of the font but not slanted, and its advance from there."""
@@ -288,11 +352,11 @@ class Hand:
         else:
             go = edge + self.right
             if a and c not in TOP and c not in "ßþ":                           # a short tail at the end of a word
-                st.append(Stroke(a, ((a[0] + 46, 0), (a[0] + 74, 20), (a[0] + 92, 50)))); go = max(edge, a[0] + 47) + self.right
+                self.ends(st, a).parts.append(("C", a, (a[0] + 46, 0), (a[0] + 74, 20), (a[0] + 92, 50), 1)); go = max(edge, a[0] + 47) + self.right
         if cls == "tee": st.append(Stroke((0, self.X), (self.low["bar"] + self.N * .31, self.X)))      # tt: one stroke crosses both
         out = []
-        for s in st:
-            out += s.outline(self.w, self.thin) if s != "dot" else [] if dotless else [(DOT, 0)]
+        for k, s in enumerate(st):
+            out += s.outline(self.w, self.thin, (c, cls, k)) if s != "dot" else [] if dotless else [(DOT, 0)]
         return out, go
 
     def ring(self, c):
@@ -360,7 +424,7 @@ def small_letters(hand, p, font, letts):
         left = hand.left[ENTRY[c]]; forms[n] = [n]
         classes = [k for k in (*CLASSES, "tee") if not (k == "cross" and c not in TOP) and not (k == "tee" and c != "t")] if onward else []
         over = {ord(x) for x in unicodedata.normalize("NFD", chr(u))[1:]}
-        if 0x30C in over and c in "dlt": classes = [k for k in classes if k not in ("tall", "bar", "tee")]          # ď ľ ť: their mark needs the room of a tall letter
+        if 0x30C in over and c in "dlt": classes = [k for k in classes if k not in ("tall", "bar", "hook", "tee")]          # ď ľ ť: their mark needs the room of a tall letter
         plain = n == glyph_of(c)
         extra, base, dotless = marks_of(p, n, c) if not plain else ([], G[n][1](p)[0], False)
         by = aligned(hand, p, c, base, u) if not plain else 0
@@ -479,6 +543,7 @@ def master(wght):
 
 
 def main():
+    accents.box_all()                                # nothing rises above or sinks below the line box
     ds = DesignSpaceDocument()
     a = AxisDescriptor(); a.tag, a.name, a.minimum, a.default, a.maximum = "wght", "Weight", 200, 400, 800; ds.addAxis(a)
     for wg in (400, 200, 800):                                # Regular first: it settles the structure of each outline

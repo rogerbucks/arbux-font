@@ -8,7 +8,6 @@ import stacked
 
 SCRIPT = dict(tag="tibt", lang="bo")
 GALLERY = ("Asia", "Tibetan, Dzongkha, Ladakhi", "བོད་ཡིག")
-METRICS = (1100, -1050)
 SPACE = 0.70
 JOINERS = (0x200B, 0x200C, 0x200D)
 

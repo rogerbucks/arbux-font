@@ -6,7 +6,6 @@ from signs import samples, sign_script
 
 SCRIPT = dict(tag="lina", name="Linear A")
 GALLERY = ("Europe and the Caucasus", "Minoan, on ancient Crete. Nobody can read it yet", None)
-METRICS = (1000, -300)
 OPT = dict(high=1.15, width=(0.75, 0.4))
 FORMS = sign_script(globals(), "lineara", side=0.8, **OPT)
 ABOUT = "Linear A signs are line drawings scratched into clay: syllables, goods and measures."

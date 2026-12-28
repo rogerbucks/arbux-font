@@ -11,7 +11,6 @@ from script_punjabi import K, to
 
 LETTERS, MARKS, _letter, mark, _add = hg.alphabet(K)
 COMPOSED = {}
-METRICS = (1010, -560)
 SPACE = 0.80
 SIDES = 0.92                                               # side space, as a factor of Arbux Sans
 R = 1.00                                                   # x of a right stem; signs above are placed by it on every letter

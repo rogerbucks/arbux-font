@@ -68,7 +68,6 @@ FORMS, NOTES = table("""
 ABOUT = "Old Hungarian runs from right to left. The strokes are straight and the bars slope down to the left, as they were cut into wood. Capitals and small letters have the same shape; the small ones are smaller. Six signs are numbers.\nIn the published font the capitals drop below the line. The Unicode code chart stands them on the line, beside the small letters, and so does Arbux, so both are allowed here."
 alphabet(globals(), FORMS, words=NOTES, small={u: u + 0x40 for u in FORMS if u < 0x10CFA}, bold=0.85, ease=0.6, depth=0.35, pairs=lambda a, b: False)
 STANDS = range(0x10C80, 0x10CB3)                            # the capitals: on the line in the Unicode chart, below it in the published font (see ABOUT)
-METRICS = (1010, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _s = [chr(ord(c) + 0x40) for c in _l if ord(c) < 0x10CFA]; _words += " " + " ".join("".join(_s[(i * a + b) % len(_s)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_s))) + " " + " ".join(_l[i] + _s[(i * 5 + 2) % len(_s)] + _s[(i * 3 + 7) % len(_s)] for i in range(len(_s)))

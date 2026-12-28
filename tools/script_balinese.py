@@ -209,7 +209,6 @@ stack(globals(), 0x1B44, SUBS, LOW, wide=(*_side, 0x1B0C, 0x1B1B, 0x1B28, 0x1B2C
 FEATURES = "feature ccmp {\n sub uni1B3C by uni1B3C uni1B42;\n} ccmp;\n" + globals()["FEATURES"] + "feature psts {\n sub uni1B1B.wide [uni1B38 uni1B39]' lookup LOW;\n} psts;\n"      # the vowel sign l has one part below and one above
 # These run on from the letter's last stem on purpose
 ATTACHED = {"uni1B38", "uni1B38.low"} | {f"uni{u:04X}.below" for u in (0x1B23, 0x1B26, 0x1B2F, 0x1B32, 0x1B49)}
-METRICS = (1410, -1210)
 _l = [chr(u) for u in FORMS if u not in UNSEEN]; _c = [chr(u) for u in range(0x1B13, 0x1B34)]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _words = " ".join(w for w in _words.split() if w[0] not in "\u1b3d\u1b43" and "\u1b5f\u1b44" not in w)      # a sign needs a letter

@@ -14,6 +14,7 @@ from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, Source
 from fontTools import varLib
 from fontTools.ttLib import TTFont
 import build_var as bv
+import fit_lines
 import varstroke as vs
 from build_weights_demo import AIRYK
 from glyphs import P
@@ -50,7 +51,7 @@ def params(wght, opsz):
 
 def outline(mod, name, st, p, wght, opsz):
     R = (bv.CORNER_W if wght > 400 else bv.WGHT[400]) + bv.WADD[opsz]
-    vs.BENDS = True; vs.LEANING = getattr(mod, "LEANING", 0); vs.FOLD = getattr(mod, "FOLD", False)
+    vs.SMOOTH_ENDS = False; vs.BENDS = True; vs.LEANING = getattr(mod, "LEANING", 0); vs.FOLD = getattr(mod, "FOLD", False)
     return vs.planned((mod.__name__, name), st, p.W, regular=R)
 
 
@@ -238,7 +239,7 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
         g.recalcBounds(fb.font["glyf"])
         if g.numberOfContours:
             metrics[n] = (metrics[n][0], g.xMin)
-    fb.setupHorizontalMetrics(metrics); up, low = (1075, -330) if getattr(mod, "VERTICAL", False) else getattr(mod, "METRICS", (950, -250)); fb.setupHorizontalHeader(ascent=up, descent=low)
+    fb.setupHorizontalMetrics(metrics); up, low = fit_lines.line(script); fb.setupHorizontalHeader(ascent=up, descent=low)
     fb.setupNameTable({"familyName": family(script), "styleName": "Regular",
                        "copyright": "Copyright 2026 The Arbux Font Project Authors (https://github.com/rogerbucks/arbux-font)",
                        "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
@@ -247,9 +248,7 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
                 sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0xC0)
     if getattr(mod, "ONE_WIDTH", False):
         fb.font["OS/2"].panose.bFamilyType, fb.font["OS/2"].panose.bProportion = 2, 9      # every character has the same width
-    fb.setupPost()
-    if getattr(mod, "VERTICAL", False):                     # the scripts that fill a square have the line height that Arbux Sans is moving to (nothing is cut off) and its underline; the other previews get them in a change of their own
-        bv.lines(fb.font, p.W, p.xh)
+    fb.setupPost(); bv.lines(fb.font, p.W, p.xh)
     fea = f"languagesystem DFLT dflt;\nlanguagesystem {TAGS[script]} dflt;\n" + (mod.RULES if hasattr(mod, "features") else getattr(mod, "FEATURES", ""))
     if mod.MARKS:
         fea += "table GDEF { GlyphClassDef [%s], , [%s], ; } GDEF;\n" % (" ".join(sorted(mod.LETTERS)), " ".join(sorted(mod.MARKS)))
@@ -318,7 +317,7 @@ def main(script):
     vf, _, _ = varLib.build(ds)
     if len(sizes) > 1:
         bv.add_avar(vf)
-    bv.add_stat(vf, False); bv.finalize(vf, family(script), "Regular", maker=getattr(mod, "VERTICAL", False))
+    bv.add_stat(vf, False); bv.finalize(vf, family(script), "Regular")
     base = font_path(script)[:-4]
     os.makedirs(f"{OUT}/unslimmed", exist_ok=True)
     un = f"{OUT}/unslimmed/{os.path.basename(base)}.ttf"; vf.save(un)

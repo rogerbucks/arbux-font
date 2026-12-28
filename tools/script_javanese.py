@@ -261,7 +261,6 @@ if __name__ != "script_balinese":
                           (0xA98F, 0xA990, 0xA991, 0xA993, 0xA996, 0xA999, 0xA99A, 0xA99F, 0xA9A0, 0xA9A7, 0xA9AA, 0xA9AC, 0xA9AD, 0xA9B1, 0xA9B2))})
 # These run on from the letter's last stem on purpose
 ATTACHED = {f"uni{u:04X}{e}" for u in (0xA9B8, 0xA9B9, 0xA9BD, 0xA9BE) for e in ("", ".low")} | {f"uni{u:04X}.below" for u in (0xA99A, 0xA9A1, 0xA9A4, 0xA9AE, 0xA9B0)}
-METRICS = (1410, -1210)
 _l = [chr(u) for u in FORMS]; _c = [chr(u) for u in range(0xA98F, 0xA9B3)]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _p = ["\ua9c0" + chr(u) for u in SUBS]

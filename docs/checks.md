@@ -9,10 +9,12 @@ sums up the rest. Make that one required in the repository settings.
 | Characters in no Arbux font (`qa_coverage.py`): Sans, Mono, Colour and the preview fonts together against all of Unicode | Always, and at the end of every full build | Yes, for characters not in `docs/coverage-gaps.txt` |
 | Build of the variable fonts | When `tools/`, `fonts/`, `requirements.txt` or `.github/` change | Yes |
 | Gaps and counters in bold (`qa_separation.py`) | Same | Yes, for problems not in `qa_separation_known.txt` |
+| Nothing cut off by the line box (`qa_linebox.py`) | Same | Yes |
 | Size, spacing and quality limits (`qa_optimise.py`) | Same | Yes |
 | Font Bakery, Sans, Mono, Easy Read, Narrow and Joined | Same | Yes, on FAIL or ERROR |
+| No bumps, notches or kinks where strokes meet, also when a letter is very large (`qa_bumps.py`) | Same | Yes, for results not in `qa_bumps_known.txt`, and for listed ones that get worse |
 | Joined letters connect, and breaks stay apart (`qa_joined.py`) | Same | Yes |
-| Single-weight, Micro and Math fonts build | Same | Yes |
+| Single-weight, Micro and Math fonts build, and their everyday letters, Greek, Cyrillic and symbols are clean shapes for outlining (`qa_outlines.py`) | Same | Yes |
 | Colour emoji: all 3,963, and the game tiles, playing cards and Chinese chess pieces, are there, in colour, each as one picture (`qa_colour.py`), and Font Bakery | Same | Yes |
 | Nothing hidden, swapped or altered (`qa_integrity.py`): keyboard characters show their own shapes, no default letter changes, no unexpected text or data, and the web fonts in `fonts/` match the drawings | Same | Yes |
 | README pictures and facts match the fonts in `fonts/` (`make_readme.py --check`) | Same | Yes |

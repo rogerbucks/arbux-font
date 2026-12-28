@@ -100,7 +100,6 @@ LIGNAMES = {"_".join(f"uni{u:04X}" for u in s): t for s, t in LIGS_.items()}
 for _s, _t in LIGS_.items():
     LETTERS["_".join(f"uni{u:04X}" for u in _s)] = (None, lambda P, t=_t: (draw(K(P, P.cap * 0.98), t, 0.68), {}))
 FEATURES = "feature akhn {\n" + "".join(" sub " + " ".join(f"uni{u:04X}" for u in s) + " by " + "_".join(f"uni{u:04X}" for u in s) + ";\n" for s in sorted(LIGS_, key=len, reverse=True)) + "} akhn;\n" + globals().get("FEATURES", "")
-METRICS = (1310, -480)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0x1180A, 0x1182C)]; _words += " " + " ".join(l + m for l in _c for m in _m) + " " + " ".join(l + chr(v) for l in _c for v in (0x1182C, 0x1182D, 0x1182E, 0x11838))

@@ -146,7 +146,6 @@ LOW_ = {      # a letter that is joined at the foot of the one before it; the fo
 }
 for _u, _t in LOW_.items():
     MARKS[f"uni{_u:04X}.low"] = (None, "low", lambda P, t=_t: draw(Mark(P), t, 0.75))
-METRICS = (1210, -480)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0x10A10, 0x10A36) if u in FORMS]; _words += " " + " ".join(l + m for l in _c for m in _m) + " " + " ".join(l + chr(0x10A3F) + chr(v) for l in _c for v in (0x10A28, 0x10A29, 0x10A2A, 0x10A2B, 0x10A2C))

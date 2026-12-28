@@ -31,9 +31,15 @@ class S:
         self.cur = (x, y)
         return self
 
-    def arc(self, cx, cy, rx, ry, t0, t1, n=2.0, join=True):
-        """Superellipse arc from angle t0 to t1 (degrees, CCW positive)."""
-        pts = sarc_beziers(cx, cy, rx, ry, t0, t1, n)
+    def turn(self, x1, y1, x, y, k=0.6):
+        """Smooth turn to (x, y): it leaves towards the corner (x1, y1) and arrives coming from it."""
+        x0, y0 = self.cur
+        return self.C(x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, x + (x1 - x) * k, y + (y1 - y) * k, x, y)
+
+    def arc(self, cx, cy, rx, ry, t0, t1, n=2.0, join=True, k=None):
+        """Superellipse arc from angle t0 to t1 (degrees, CCW positive), in k pieces. Give k where the angles change with
+        the weight, or the masters could get different numbers of pieces."""
+        pts = sarc_beziers(cx, cy, rx, ry, t0, t1, n, k)
         if join:
             self.L(*pts[0][0])
         for (p0, p1, p2, p3) in pts:
@@ -61,11 +67,11 @@ def _se(cx, cy, rx, ry, t, n):
     return x, y
 
 
-def sarc_beziers(cx, cy, rx, ry, t0, t1, n=2.0):
+def sarc_beziers(cx, cy, rx, ry, t0, t1, n=2.0, k=None):
     """Approximate a superellipse arc with cubic Beziers (Hermite fit)."""
     a0, a1 = math.radians(t0), math.radians(t1)
     span = a1 - a0
-    k = max(2, int(math.ceil(abs(span) / math.radians(22.5))))
+    k = k or max(2, int(math.ceil(abs(span) / math.radians(22.5))))
     ts = [a0 + span * i / k for i in range(k + 1)]
     out = []
     h = 1e-4

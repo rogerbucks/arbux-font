@@ -6,7 +6,6 @@ from signs import samples, sign_script
 
 SCRIPT = dict(tag="latn", name="Byzantine Music")
 GALLERY = ("Europe and the Caucasus", "Byzantine chant, the music of the Greek church. The signs stand above the words and show how the voice moves", None)
-METRICS = (1000, -330)
 OPT = dict(high=1.0, width=(.78, .4), drop=18)
 FORMS = sign_script(globals(), "byzantine", side=1.0, **OPT)
 ABOUT = "The signs are strokes, commas, hooks and dots, and some short Greek letters. Small signs are drawn larger than in the Unicode chart."

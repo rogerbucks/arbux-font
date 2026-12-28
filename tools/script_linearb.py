@@ -6,7 +6,6 @@ from signs import samples, sign_script
 
 SCRIPT = dict(tag="linb", name="Linear B")
 GALLERY = ("Europe and the Caucasus", "Mycenaean Greek, the oldest written Greek", None)
-METRICS = (1000, -300)
 OPT = dict(high=1.15, width=(0.75, 0.4))
 FORMS = sign_script(globals(), "linearb", side=0.8, **OPT)
 ABOUT = "Linear B signs are line drawings scratched into clay: syllables, and pictures of people, animals and goods."

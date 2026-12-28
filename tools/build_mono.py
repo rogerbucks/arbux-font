@@ -13,7 +13,7 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, SourceDescriptor, InstanceDescriptor
 from fontTools import varLib
-from glyphs import G as _G, GLYPH_ORDER as _ORDER, P, S, Dot, m
+from glyphs import G as _G, GLYPH_ORDER as _ORDER, P, S, Dot, m, LINE_TOP, LINE_BOTTOM
 from accents import _bounds
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import features
@@ -26,6 +26,8 @@ from more_letters import NEW
 from solid import Cut
 import varstroke as vs
 
+import accents
+accents.box_all()                                # nothing rises above or sinks below the line box
 G = {n: g for n, g in _G.items() if not n.endswith(".easy") and n not in local_forms.SANS_ONLY}      # .easy: only for Arbux Easy Read
 GLYPH_ORDER = [n for n in _ORDER if n in G or n not in _G]
 CELL = 620
@@ -162,12 +164,12 @@ def master(wght, opsz, italic=False, grade=0):
         if g.numberOfContours:   # side bearing = glyf xMin (control points included), or renderers shift the glyph
             metrics[n] = (metrics[n][0], g.xMin)
     fb.setupHorizontalMetrics(metrics)
-    fb.setupHorizontalHeader(ascent=950, descent=-250)
+    fb.setupHorizontalHeader(ascent=LINE_TOP, descent=LINE_BOTTOM)
     fb.setupNameTable({"familyName": FAMILY, "styleName": "Italic" if italic else "Regular",
                        "copyright": "Copyright 2026 The Arbux Font Project Authors (https://github.com/rogerbucks/arbux-font)",
                        "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
                        "licenseInfoURL": "https://openfontlicense.org"})
-    fb.setupOS2(version=4, sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
+    fb.setupOS2(version=4, sTypoAscender=LINE_TOP, sTypoDescender=LINE_BOTTOM, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
                 sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0x81 if italic else 0xC0)
     fb.font["OS/2"].panose.bFamilyType = 2
     fb.font["OS/2"].panose.bProportion = 9      # monospaced

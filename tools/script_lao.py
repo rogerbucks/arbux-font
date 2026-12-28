@@ -20,7 +20,6 @@ class K(lp.K):
 COMPOSED = {}
 LETTERS, MARKS, letter, mark = lp.alphabet(K)
 KERNED = [*range(0xE81, 0xEB1), 0xEB2, 0xEB3, 0xEBD, *range(0xEC0, 0xEC7), *range(0xEDC, 0xEE0)]
-METRICS = (1060, -330)
 SPACE = 1.00
 FEATURES = ""
 

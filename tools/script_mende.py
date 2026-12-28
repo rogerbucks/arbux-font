@@ -225,7 +225,6 @@ MARKS_ = {
 }
 ABOUT = "Mende Kikakui runs from right to left. Each letter is a syllable, made of rings, stems, bars and dots. The digits take a sign below them for tens, hundreds and more."
 alphabet(globals(), FORMS, words=NOTES, bold=0.62, high=1.16, depth=0.35, marks=MARKS_, pairs=lambda a, b: False)
-METRICS = (1410, -810)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _d = [chr(u) for u in range(0x1E8C7, 0x1E8D0)]; _words += " " + " ".join(d + m for d in _d for m in _m)

@@ -13,7 +13,7 @@ from more_letters import NEW
 from symbols import ax
 
 CELL = 620                   # width of a grid character in every family (the Mono cell)
-TOP, BOTTOM = 950, -250      # the line's top and bottom
+from glyphs import LINE_TOP as TOP, LINE_BOTTOM as BOTTOM      # the line's top and bottom (1075, -330)
 LAP = 20                     # box lines run a little past the line, so no hairline shows between two rows
 UPRIGHT = set()              # glyphs that keep their own slant in the italic fonts (mathematical alphabets)
 FIXED = {}                   # glyph -> (width in ems, where the middle of its ink sits, 0-1, or None: drawn round x = 0). An em is two Mono cells

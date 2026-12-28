@@ -16,10 +16,17 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **Steadier web pages:** `arbux.css` has a stand-in for each font, a font the device already has, scaled to fit. Paragraphs then rarely change height when Arbux arrives: about 8 in 100 in our test, against 87.
 - **Chinese characters follow the language of the text.** The previews Chinese 1 to 5 now hold the forms of Taiwan, Japan and Korea beside those of China, 3,900 drawings more, for characters such as 直, 骨, 令 and 角. Before, they mixed the styles. Not checked by native readers yet.
 - **Chinese, Japanese and Korean previews carry the measures of vertical text,** and have the underline of Arbux Sans and a taller line, 1.405 times the size, so that nothing is cut off.
-- **Arbux Joined is redrawn** with the upright, narrower letters of semi-joined school handwriting. The joins are a little lighter than the letters and end where the pen starts the next letter, and r joins on. Letters of one language, such as ß, þ, æ, œ and ł, follow the handwriting taught in that country's schools.
+- **The previews of other writing systems share seven line heights** instead of 64, so lines stay even when a page mixes scripts, and long tails no longer leave the line. Their underlines are clear of the letters too.
+- **Arbux Joined is redrawn** with the upright, narrower letters of semi-joined school handwriting. The joins are a little lighter than the letters and end where the pen starts the next letter, and r joins on. The f has no tail, and most of its bar is on the right. Letters of one language, such as ß, þ, æ, œ and ł, follow the handwriting taught in that country's schools.
 - **Look-alike letters now block a change on GitHub** instead of only warning.
 - **Kerning for Greek, Cyrillic, curly quotes, hyphens and dashes.** Pairs such as ГА, Тд, Γα, “A and T-shirt had gaps; they now close up the way LA, To and "A do. Latin pairs are unchanged.
+- **No more cut-off accents.** Tall letters such as Ẳ, Ỗ and Ǻ lost their tops in text fields and other tight spaces. Every letter and sign now fits inside the line, in every weight. The built-in line height rises from 1.2 to 1.4 to make the room, so text that uses the default line height sits on taller lines; text with its own line height does not move. Stacked accents in the bold weights are flatter.
+- **Tidier Sans:** 33 letter shapes that only Easy Read shows are no longer inside the installable Arbux Sans.
+- **The fonts carry their credit:** "Designed & directed by Roger Bucks, drawn with Claude". The maker code ARBX is gone, because another company owns that name.
 - **Letters that looked alike are further apart:** the bar | is taller than l, the bold 0 of Arbux Mono is narrower than O, its bold 5 differs more from S, and the capital I of Arbux Micro no longer reads as J.
+- **Smooth joins at any size.** In very large letters, such as a logo, small bumps showed where strokes meet: in D, a, b, d, 2, 5, @, & and most others. They are gone in Sans, Mono, Easy Read, Narrow and Joined, in every weight.
+- **A clearer @:** the a runs on into the ring, and the ring stops at the bottom with a clear gap. It used to be a closed circle around the a.
+- **Clean outlines for design apps.** Every letter of the single-weight fonts is now one clean shape. Before, @ and a few others kept overlapping strokes, and some carried specks too small to see.
 
 ## 0.500
 

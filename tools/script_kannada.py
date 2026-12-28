@@ -8,7 +8,7 @@ The second letter of a joined group stands small at the lower right (X.low, a ma
 import hanging as hg
 import script_telugu as te
 from hanging import moved
-from script_telugu import METRICS, SIDES, SPACE, at, cup, curl, dense, dome, high, humps, low_right, neck, sweep, wave, zed
+from script_telugu import SIDES, SPACE, at, cup, curl, dense, dome, high, humps, low_right, neck, sweep, wave, zed
 
 
 class K(te.K):

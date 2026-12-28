@@ -37,7 +37,6 @@ FORMS, NOTES = table("""
 """)
 ABOUT = "Inscriptional Pahlavi runs from right to left. Its letters are round hooks and bent strokes with flat feet, as tall as capitals; many go below the line. The last eight characters are numbers."
 alphabet(globals(), FORMS, words=NOTES, bold=0.8, high=0.86, depth=0.35, pairs=lambda a, b: False)
-METRICS = (1110, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 QA = dict(

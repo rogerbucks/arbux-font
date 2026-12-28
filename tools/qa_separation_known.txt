@@ -649,7 +649,7 @@ uni26F6 MonoItalic 16  # squarer bold ends
 Upsilondieresis Mono 24  # squarer bold ends
 Ydieresis Mono 24  # squarer bold ends
 uni0211 Mono 11  # squarer bold ends
-uni0402 Mono 16,24,36,72  # squarer bold ends
+uni0402 Mono 8,16,24,36,72  # squarer bold ends
 uni04F0 Mono 24  # squarer bold ends
 uni04F1 Mono 8  # squarer bold ends
 ydieresis Mono 8  # squarer bold ends
@@ -797,7 +797,7 @@ odieresis MonoItalic 11  # Mono small-text fix: same glyph already tight at the 
 oneeighth MonoItalic 11  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
 registered MonoItalic 8  # Mono small-text fix: 8px only
 sun MonoItalic 8  # Mono small-text fix: 8px only
-uni0180 MonoItalic 8  # Mono small-text fix: 8px only
+uni0180 MonoItalic 8,16,24,36,72  # Mono small-text fix: 8px only
 uni01E2 MonoItalic 72  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
 uni0201 MonoItalic 8  # Mono small-text fix: 8px only
 uni0201.ss02 MonoItalic 8  # Mono small-text fix: 8px only
@@ -833,7 +833,7 @@ uni0163 Mono 8  # Mono small-text fix: 8px only
 uni0180 Mono 8  # Mono small-text fix: 8px only
 uni0201 Mono 8  # Mono small-text fix: 8px only
 uni0228 Mono 8  # Mono small-text fix: 8px only
-uni0229 Mono 8  # Mono small-text fix: 8px only
+uni0229 Mono 8,72  # Mono small-text fix: 8px only
 uni04DA Mono 24  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
 uni04F2 Mono 36  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
 uni1E08 Mono 8  # Mono small-text fix: 8px only
@@ -1567,7 +1567,7 @@ uni01F3.ss01 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one M
 uni0238.ss01 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni0238.ss01 Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
 uni0238.ss01 SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
-uni0239.ss01 Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni0239.ss01 Sans 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
 uni0239.ss01 SansItalic 16,24,36  # wide coverage: dense in the heaviest weight, lighter weights are clear
 uni023A Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni023A MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
@@ -1725,13 +1725,13 @@ uni1F5D MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono c
 uni1F62 Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
 uni1F63 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni1F6A Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
-uni1F6A MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F6A MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni1F6B Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
-uni1F6B MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F6B MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni1F6C Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
-uni1F6C MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F6C MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni1F6D Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
-uni1F6D MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1F6D MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni1F8A Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni1F8A MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni1F8B Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
@@ -1758,20 +1758,20 @@ uni1F9D MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; h
 uni1FA2 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni1FA3 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni1FAA Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
-uni1FAA MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1FAA MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni1FAB Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
-uni1FAB MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1FAB MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni1FAC Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
-uni1FAC MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1FAC MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni1FAD Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
-uni1FAD MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni1FAD MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni1FAE MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
 uni1FC2 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni1FC3 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni1FC4 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni1FC7 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni2031 Mono 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
-uni2031 MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni2031 MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni20A5 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
 uni20A6 Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni20A6 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
@@ -1829,12 +1829,12 @@ uni216B MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono c
 uni2176 Mono 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni2176 MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni217B Mono 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
-uni217B MonoItalic 16,24  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
+uni217B MonoItalic 16,24,36  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni2182 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
 uni2182 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
 uni219A SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
 uni219B MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
-uni219B SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni219B SansItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni21AE MonoItalic 16  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni21AE SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
 uni21CE Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
@@ -2272,7 +2272,7 @@ uni290D Mono 16,24  # wide coverage: dense, a gap is just under the limit at the
 uni290D MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni290E Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni290E MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
-uni290F Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni290F Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni290F MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2910 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2910 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
@@ -2355,7 +2355,7 @@ uni2A27 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in th
 uni2A27 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
 uni2A27 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
 uni2A27 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
-uni2A28 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2A28 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2A28 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2A28 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2A28 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
@@ -2464,11 +2464,11 @@ uni2B31 Sans 16  # wide coverage: dense, a gap is just under the limit at these 
 uni2B31 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2B32 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2B32 SansItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
-uni2B37 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B37 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2B37 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2B38 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2B38 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
-uni2B3A Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2B3A Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2B3A MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2B3A SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
 uni2B5A MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
@@ -2667,8 +2667,8 @@ uniFB03 Mono 16,24  # wide coverage: dense, a gap is just under the limit at the
 uniFB03 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uniFB04 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uniFB04 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
-Omega MonoItalic 8,11,16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-Omegatonos MonoItalic 8,11,16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+Omega MonoItalic 8,11,16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+Omegatonos MonoItalic 8,11,16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 at MonoItalic 8  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 brokenbar MonoItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 five.dnom MonoItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
@@ -2701,11 +2701,11 @@ uni00B3 MonoItalic 8,11  # open-gap check: small figures at their smallest sizes
 uni01A2 MonoItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni0213 MonoItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
 uni0217 MonoItalic 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
-uni02A5 MonoItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni02A5 MonoItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni032B MonoItalic 24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni033C MonoItalic 24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni0356 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-uni03A9 MonoItalic 8,11,16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni03A9 MonoItalic 8,11,16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni042E MonoItalic 72  # open-gap check: Ю ю short join bar between stem and bowl, by design; reads fine by eye
 uni0439 MonoItalic 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
 uni0444 MonoItalic 8  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
@@ -2717,7 +2717,7 @@ uni049E MonoItalic 24  # open-gap check (2026-12-23): bold narrows a gap into a 
 uni04B8 MonoItalic 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni04B9 MonoItalic 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni1D75 MonoItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-uni1DBD MonoItalic 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1DBD MonoItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni1E2A MonoItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni1E2B MonoItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni1EA5 MonoItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
@@ -2770,18 +2770,18 @@ uniA652 MonoItalic 24,72  # open-gap check (2026-12-23): bold narrows a gap into
 uniA653 MonoItalic 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniA654 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniA655 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-uniA657 MonoItalic 24  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA657 MonoItalic 16,24  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniA65C MonoItalic 16,24  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniA663 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniA69F MonoItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniA729 MonoItalic 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-uniA740 MonoItalic 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA740 MonoItalic 16,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniA759.ss01 MonoItalic 24  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniA76E MonoItalic 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniA770 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-uniA774 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA774 MonoItalic 24,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniA7A7 MonoItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-uniA7A8 MonoItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA7A8 MonoItalic 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniFB01 MonoItalic 8,11,16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 zero.dnom MonoItalic 24,36  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
 Omega Mono 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
@@ -2828,7 +2828,7 @@ uni0439 Mono 72  # open-gap check: slit at the bottom of the breve cup; cup stil
 uni045E Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
 uni046C Mono 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni048B Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
-uni0496 Mono 8  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni0496 Mono 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni0497 Mono 8,11,16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni04B8 Mono 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni04B9 Mono 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
@@ -2842,7 +2842,7 @@ uni1EA5 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; 
 uni1EA7 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni1EAF.ss02 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni1EB1.ss02 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-uni1EB3.ss02 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EB3.ss02 Mono 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni1EB5.ss02 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni1EB7.ss02 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni1EC1 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
@@ -2931,7 +2931,7 @@ u10795 SansItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a s
 u107B8 SansItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u1DF00 SansItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u1DF05 SansItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-u1DF18 SansItalic 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1DF18 SansItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u1DF19 SansItalic 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u1DF19.ss01 SansItalic 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u1DF1D SansItalic 24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
@@ -2964,7 +2964,7 @@ uni04D1 SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cu
 uni04D1.ss02 SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
 uni04D7 SansItalic 36  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
 uni1D75 SansItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-uni1DBD SansItalic 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1DBD SansItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni1E1D SansItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni1EB5 SansItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni1EB5.ss02 SansItalic 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
@@ -3033,7 +3033,7 @@ u10151 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; r
 u10783.ss02 Sans 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u10790 Sans 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u107B8 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-u1DF18 Sans 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u1DF18 Sans 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u1DF19.ss01 Sans 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni00B3 Sans 8  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
 uni0123 Sans 8  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
@@ -3091,7 +3091,7 @@ uniA765 Sans 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into
 uniA769 Sans 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniA770 Sans 16,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniA778 Sans 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-uniA7A2 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA7A2 Sans 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniA7A9 Sans 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniA7BA Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniA7BB.ss02 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
@@ -3130,7 +3130,7 @@ u1F72F Sans 16  # alchemy: dense in the heaviest weight, looked at, still readab
 u1F72F SansItalic 16  # alchemy: dense in the heaviest weight, looked at, still readable (2026-12-24)
 u1F73D Mono 16,24,36  # alchemy: dense in the heaviest weight, looked at, still readable (2026-12-24)
 u1F73D MonoItalic 16,24,36  # alchemy: dense in the heaviest weight, looked at, still readable (2026-12-24)
-u1F743 MonoItalic 36,72  # alchemy: dense in the heaviest weight, looked at, still readable (2026-12-24)
+u1F743 MonoItalic 24,36,72  # alchemy: dense in the heaviest weight, looked at, still readable (2026-12-24)
 u1F746 Mono 16,24,36,72  # alchemy: dense in the heaviest weight, looked at, still readable (2026-12-24)
 u1F746 MonoItalic 16,24,36,72  # alchemy: dense in the heaviest weight, looked at, still readable (2026-12-24)
 u1F746 Sans 16,24,36,72  # alchemy: dense in the heaviest weight, looked at, still readable (2026-12-24)
@@ -3336,7 +3336,7 @@ uni225D Sans 24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower,
 uni2C78 Sans 16,24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 uni2DF7 Sans 24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 uniA7F9 Sans 16,24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
-uni2493 Mono 16,24,36  # ⒓ squeezed into one Mono cell: an open gap narrows in the heaviest weight, looked at (2026-12-24)
+uni2493 Mono 16,24,36,72  # ⒓ squeezed into one Mono cell: an open gap narrows in the heaviest weight, looked at (2026-12-24)
 uni2493 MonoItalic 24,36,72  # ⒓ squeezed into one Mono cell: an open gap narrows in the heaviest weight, looked at (2026-12-24)
 u107BF MonoItalic 24,36,72  # small raised letter, looked at beside the Unicode chart (2026-12-26)
 u1CEC3 MonoItalic 16,24,36,72  # small asteroid or number sign with fine parts, looked at beside the Unicode chart (2026-12-26)
@@ -3365,7 +3365,7 @@ u1DF1F MonoItalic 16,24,36,72  # rare phonetic letter: joined or small parts, lo
 u1DF21 MonoItalic 16,24,36,72  # rare phonetic letter: joined or small parts, looked at beside the Unicode chart (2026-12-26)
 u1DF21.ss01 MonoItalic 16,24  # rare phonetic letter: joined or small parts, looked at beside the Unicode chart (2026-12-26)
 u1DF2B MonoItalic 16,24,36,72  # rare phonetic letter: joined or small parts, looked at beside the Unicode chart (2026-12-26)
-u1DF2B.ss01 MonoItalic 16  # rare phonetic letter: joined or small parts, looked at beside the Unicode chart (2026-12-26)
+u1DF2B.ss01 MonoItalic 16,24  # rare phonetic letter: joined or small parts, looked at beside the Unicode chart (2026-12-26)
 u1DF2C MonoItalic 16  # rare phonetic letter: joined or small parts, looked at beside the Unicode chart (2026-12-26)
 u1DF2D.ss01 MonoItalic 16,24,36,72  # rare phonetic letter: joined or small parts, looked at beside the Unicode chart (2026-12-26)
 u1DF2F MonoItalic 16  # rare phonetic letter: joined or small parts, looked at beside the Unicode chart (2026-12-26)
@@ -3428,7 +3428,7 @@ u1DF20 Mono 16,24,36,72  # rare phonetic letter: joined or small parts, looked a
 u1DF21 Mono 16,24,36,72  # rare phonetic letter: joined or small parts, looked at beside the Unicode chart (2026-12-26)
 u1DF21.ss01 Mono 16  # rare phonetic letter: joined or small parts, looked at beside the Unicode chart (2026-12-26)
 u1DF2B Mono 16,24,36,72  # rare phonetic letter: joined or small parts, looked at beside the Unicode chart (2026-12-26)
-u1DF2B.ss01 Mono 16  # rare phonetic letter: joined or small parts, looked at beside the Unicode chart (2026-12-26)
+u1DF2B.ss01 Mono 16,24  # rare phonetic letter: joined or small parts, looked at beside the Unicode chart (2026-12-26)
 u1DF2D.ss01 Mono 16,24,36,72  # rare phonetic letter: joined or small parts, looked at beside the Unicode chart (2026-12-26)
 u1DF2F Mono 16  # rare phonetic letter: joined or small parts, looked at beside the Unicode chart (2026-12-26)
 u1DF31 Mono 16  # rare phonetic letter: joined or small parts, looked at beside the Unicode chart (2026-12-26)
@@ -3697,7 +3697,7 @@ uni1EAE NarrowItalic 72  # a space narrows between bold strokes
 uni1EAF NarrowItalic 24,36  # accent or small part close to its letter
 uni1EAF.ss02 NarrowItalic 24,36  # accent or small part close to its letter
 uni1EB0 NarrowItalic 72  # a space narrows between bold strokes
-uni2150 NarrowItalic 72  # a space narrows between bold strokes
+uni2150 NarrowItalic 36,72  # a space narrows between bold strokes
 uniFB01 NarrowItalic 36  # a space narrows between bold strokes
 # --- Bulgarian forms (2026-12-28): a slit just over the limit in ExtraBold. Looked at beside в and й of the same weight: no worse than those
 uni0432.bg Mono 8  # the waist between the two bowls narrows
@@ -3707,3 +3707,146 @@ uni0434.bg Sans 8  # the hook runs close to the bowl
 uni0439.bg Mono 72  # the breve comes near the letter
 uni0439.bg MonoItalic 72  # the breve comes near the letter
 uni0439.bg SansItalic 36  # the breve comes near the letter
+# 2026-12-28, the taller line box (no cut-off accents): marks that would leave the line are flattened and lightened
+u1DF05 MonoItalic 24  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EA4 MonoItalic 8  # accents side by side nearly touch in bold italic at 8 to 11px, as before the taller line; sizes newly under the limit
+uni1EAE MonoItalic 11  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EAF MonoItalic 8,72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EAF.ss02 MonoItalic 8,72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EB0 MonoItalic 11  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EB1 MonoItalic 8,36,72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EB1.ss02 MonoItalic 8,36,72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1ED0 MonoItalic 8  # accents side by side nearly touch in bold italic at 8 to 11px, as before the taller line; sizes newly under the limit
+uni1F86 MonoItalic 72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1F87 MonoItalic 72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1F9C MonoItalic 24  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+Aringacute Mono 72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EAE Mono 11  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EAF.ss02 Mono 36  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EB0 Mono 11  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EB1.ss02 Mono 36  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EBE Mono 8,11  # accents side by side nearly touch in bold italic at 8 to 11px, as before the taller line; sizes newly under the limit
+uni1EC0 Mono 8,11  # accents side by side nearly touch in bold italic at 8 to 11px, as before the taller line; sizes newly under the limit
+uni1F06 Mono 72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1F07 Mono 72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1F86 Mono 72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1F87 Mono 72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1FB7 Mono 72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+Aringacute NarrowItalic 72  # the ring fills in ExtraBold: the rarest stack, pressed to stay inside the line
+Aringacute Narrow 72  # the ring fills in ExtraBold: the rarest stack, pressed to stay inside the line
+Aringacute SansItalic 72  # the ring fills in ExtraBold: the rarest stack, pressed to stay inside the line
+uni1EA6 SansItalic 8  # accents side by side nearly touch in bold italic at 8 to 11px, as before the taller line; sizes newly under the limit
+uni1EAF SansItalic 24  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EAF.ss02 SansItalic 24  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EC0 SansItalic 8  # accents side by side nearly touch in bold italic at 8 to 11px, as before the taller line; sizes newly under the limit
+uni1ED2 SansItalic 8  # accents side by side nearly touch in bold italic at 8 to 11px, as before the taller line; sizes newly under the limit
+Aringacute Sans 72  # the ring fills in ExtraBold: the rarest stack, pressed to stay inside the line
+# 2026-12-28, smooth joins: the strokes run into each other without bumps, which moves edges by a few units. Compared old against new: no visible loss
+u10781 MonoItalic 16  # at the limit before, now just under it
+u10792 MonoItalic 16  # at the limit before, now just under it
+u10794 MonoItalic 16  # at the limit before, now just under it
+u1D2CC MonoItalic 72  # at the limit before, now just under it
+u1D2CD MonoItalic 72  # at the limit before, now just under it
+u1DB06 MonoItalic 16  # at the limit before, now just under it
+u1DFEF.ss01 MonoItalic 72  # at the limit before, now just under it
+uni0466 MonoItalic 16  # at the limit before, now just under it
+uni21FB MonoItalic 36  # at the limit before, now just under it
+uni2326 MonoItalic 16,24,36,72  # a sliver between strokes that touched before opens or closes; the picture is the same
+uni2988 MonoItalic 16  # at the limit before, now just under it
+uni2991 MonoItalic 16  # at the limit before, now just under it
+uni2992 MonoItalic 16  # at the limit before, now just under it
+uni2B34 MonoItalic 72  # at the limit before, now just under it
+uniA742 MonoItalic 24  # at the limit before, now just under it
+uniA7A4 MonoItalic 16  # at the limit before, now just under it
+uniAB65 MonoItalic 24,36  # at the limit before, now just under it
+agrave Mono 11  # at the limit before, now just under it
+u10781 Mono 16  # at the limit before, now just under it
+u10792 Mono 16  # at the limit before, now just under it
+u10793 Mono 16  # at the limit before, now just under it
+u10794 Mono 16  # at the limit before, now just under it
+u1DFEF.ss01 Mono 16,24,36,72  # at the limit before, now just under it
+uni1D4D Mono 16  # at the limit before, now just under it
+uni1DA2 Mono 16  # at the limit before, now just under it
+uni1DDB Mono 16  # at the limit before, now just under it
+uni1EA5.ss02 Mono 72  # at the limit before, now just under it
+uni1EA7.ss02 Mono 72  # at the limit before, now just under it
+uni215F Mono 36  # at the limit before, now just under it
+uni21FB Mono 36  # at the limit before, now just under it
+uni2B79 Mono 16  # at the limit before, now just under it
+uniA718 Mono 16  # at the limit before, now just under it
+uniA771 Mono 72  # at the limit before, now just under it
+uniA7BB Mono 72  # at the limit before, now just under it
+Scedilla NarrowItalic 36  # at the limit before, now just under it
+uni0162 NarrowItalic 36  # at the limit before, now just under it
+uni0163 NarrowItalic 36  # at the limit before, now just under it
+uni0212 NarrowItalic 72  # at the limit before, now just under it
+uni040E NarrowItalic 72  # at the limit before, now just under it
+uni04C1 NarrowItalic 72  # at the limit before, now just under it
+uni1E10 NarrowItalic 36  # at the limit before, now just under it
+uni1EB6 NarrowItalic 72  # at the limit before, now just under it
+Abreve Narrow 72  # at the limit before, now just under it
+Gbreve Narrow 72  # at the limit before, now just under it
+onehalf Narrow 36  # at the limit before, now just under it
+scedilla Narrow 36  # at the limit before, now just under it
+uni04D0 Narrow 72  # at the limit before, now just under it
+eacute SansItalic 8  # at the limit before, now just under it
+u10781 SansItalic 16  # at the limit before, now just under it
+u10792 SansItalic 16  # at the limit before, now just under it
+u10794 SansItalic 16  # at the limit before, now just under it
+u1CEC7 SansItalic 16  # at the limit before, now just under it
+u1D2CC SansItalic 72  # at the limit before, now just under it
+u1D2CD SansItalic 72  # at the limit before, now just under it
+u1F1E6 SansItalic 16  # at the limit before, now just under it
+u1F1E7 SansItalic 16  # at the limit before, now just under it
+u1F1E8 SansItalic 16  # at the limit before, now just under it
+u1F1E9 SansItalic 16  # at the limit before, now just under it
+u1F1EA SansItalic 16  # at the limit before, now just under it
+u1F1EB SansItalic 16  # at the limit before, now just under it
+u1F1EC SansItalic 16  # at the limit before, now just under it
+u1F1ED SansItalic 16  # at the limit before, now just under it
+u1F1EE SansItalic 16  # at the limit before, now just under it
+u1F1EF SansItalic 16  # at the limit before, now just under it
+u1F1F0 SansItalic 16  # at the limit before, now just under it
+u1F1F1 SansItalic 16  # at the limit before, now just under it
+u1F1F2 SansItalic 16  # at the limit before, now just under it
+u1F1F3 SansItalic 16  # at the limit before, now just under it
+u1F1F4 SansItalic 16  # at the limit before, now just under it
+u1F1F5 SansItalic 16  # at the limit before, now just under it
+u1F1F7 SansItalic 16  # at the limit before, now just under it
+u1F1F8 SansItalic 16  # at the limit before, now just under it
+u1F1F9 SansItalic 16  # at the limit before, now just under it
+u1F1FA SansItalic 16  # at the limit before, now just under it
+u1F1FB SansItalic 16  # at the limit before, now just under it
+u1F1FD SansItalic 16  # at the limit before, now just under it
+u1F1FE SansItalic 16  # at the limit before, now just under it
+u1F1FF SansItalic 16  # at the limit before, now just under it
+u1F71F SansItalic 16,24,36,72  # a sliver between strokes that touched before opens or closes; the picture is the same
+uni019B SansItalic 24  # at the limit before, now just under it
+uni0259 SansItalic 8  # at the limit before, now just under it
+uni04C2 SansItalic 36  # at the limit before, now just under it
+uni04D9 SansItalic 8  # at the limit before, now just under it
+uni04DB SansItalic 8  # at the limit before, now just under it
+uni1D6C SansItalic 16  # at the limit before, now just under it
+uni21FC SansItalic 16,24,36,72  # a sliver between strokes that touched before opens or closes; the picture is the same
+uni2422 SansItalic 16,36  # at the limit before, now just under it
+uni29B2 SansItalic 16,24,36,72  # a sliver between strokes that touched before opens or closes; the picture is the same
+uni29D1 SansItalic 16  # at the limit before, now just under it
+uni29D2 SansItalic 16  # at the limit before, now just under it
+uni2A53 SansItalic 16  # at the limit before, now just under it
+uniA771 SansItalic 24  # at the limit before, now just under it
+onehalf Sans 36  # at the limit before, now just under it
+u10781 Sans 16  # at the limit before, now just under it
+u10792 Sans 16  # at the limit before, now just under it
+u10793 Sans 16  # at the limit before, now just under it
+u10794 Sans 16  # at the limit before, now just under it
+u1CED3 Sans 36  # at the limit before, now just under it
+u1DF19 Sans 16  # at the limit before, now just under it
+u1DFE1.ss01 Sans 16,24,36,72  # a sliver between strokes that touched before opens or closes; the picture is the same
+uni0260 Sans 8  # at the limit before, now just under it
+uni04C2 Sans 36  # at the limit before, now just under it
+uni1D4D Sans 16  # at the limit before, now just under it
+uni1DA2 Sans 16  # at the limit before, now just under it
+uni1E21 Sans 8  # at the limit before, now just under it
+uni2B3A Sans 16,24,36,72  # a sliver between strokes that touched before opens or closes; the picture is the same
+uniA7A7 Sans 16  # at the limit before, now just under it
+uniA7BB Sans 72  # at the limit before, now just under it

@@ -58,7 +58,6 @@ MARKS_ = {
 }
 ABOUT = "Kayah Li letters stand on the line and are as tall as capitals; a few have a tail below the line. Vowel signs sit above and tone signs below."
 alphabet(globals(), FORMS, words=NOTES, bold=0.85, high=0.9, depth=0.35, marks=MARKS_, arms=(0xA903, 0xA905, 0xA908, 0xA909, 0xA912, 0xA918))
-METRICS = (1010, -560)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _v = "ꤢꤣꤤꤥ"; _words += " " + " ".join(v + m + t for v in _v for m in ("", *_m[:5]) for t in ("", *_m[5:]) if m or t)
