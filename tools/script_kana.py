@@ -12,7 +12,6 @@ SCRIPT = dict(tag="kana", lang="ja", name="Kana", rtl=False)
 GALLERY = ("East Asia", "Japanese", "かな")
 LETTERS, MARKS, COMPOSED, SIDES, WORDS = {}, {}, {}, {}, {}
 KERNED = []
-METRICS = (1000, -250)
 VERTICAL = True
 SMALL, HALF = (13, 24, 87, 98), (3, 0, 47, 100)
 WIDTH = {}

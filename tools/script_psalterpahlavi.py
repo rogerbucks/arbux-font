@@ -40,7 +40,6 @@ FORMS, NOTES = table("""
 ABOUT = "Psalter Pahlavi is written from right to left. Neighbouring letters join along the line; nine letters never join to the left. Some letters have a long tail below the line."
 alphabet(globals(), FORMS, words=NOTES, bold=0.66, high=0.8, depth=0.35)
 LEANING = 140                                              # see varstroke.py
-METRICS = (1210, -520)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 OWN = {                                                    # forms that are not the letter with a bar

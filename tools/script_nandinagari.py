@@ -85,7 +85,6 @@ MARKS["uni119C8.low"] = (None, "low", lambda P: draw(Mark(P), "M .25 .18 L .25 -
 _a = anchors
 def anchors(name, P, *a):                                    # small letters below stand under the bowl, left of the stem
     at = _a(name, P, *a); return dict(at, low=(at["low"][0] - 0.25 * P.cap, at["low"][1]))
-METRICS = (1410, -780)
 for _n, _d in (("uni119DA", "M 0 -.14 L 0 .14 C 0 .35 .1 .44 .25 .44 C .31 .44 .35 .43 .39 .42 M 0 -.14 L -.27 .33"), ("uni119DB", "M 0 -.14 L 0 .14 C 0 .35 .1 .44 .25 .44 C .31 .44 .35 .43 .39 .42 M 0 -.14 L -.27 .33 M -.42 -.14 L -.69 .33")):                      # the hook for r and a vowel sign that rise from the same place
     MARKS[_n + ".reph"] = (None, "top", lambda P, d=_d: draw(Mark(P), d, 0.8)); ATTACHED.add(_n + ".reph")
 FEATURES += "feature abvs {\n" + "".join(f" sub {a} {b} by uni{v:04X}.reph;\n" for v in (0x119DA, 0x119DB) for a, b in ((f"uni{v:04X}", "uni119C8.reph"), ("uni119C8.reph", f"uni{v:04X}"))) + "} abvs;\n"

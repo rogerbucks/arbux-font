@@ -6,7 +6,6 @@ from signs import samples, sign_script
 
 SCRIPT = dict(tag="hani", name="Chinese Marks")
 GALLERY = ("East Asia", "Old Chinese punctuation, Vietnamese reading marks and rhythm signs for the yangqin", None)
-METRICS = (1050, -300)
 OPT = dict(high=1.15, width=(.8, .5))
 FORMS = sign_script(globals(), "chinesemarks", side=0.9, right=(0x16FF0, 0x16FF1), **OPT)
 ABOUT = "The two reading marks stand to the right of a character."

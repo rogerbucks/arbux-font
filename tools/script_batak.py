@@ -66,7 +66,6 @@ MARKS_ = {
 }
 ABOUT = "Batak letters are wide and are made of bent bars and long curves, as tall as capitals. Vowel signs stand above or after the letter."
 alphabet(globals(), FORMS, words=NOTES, bold=0.78, high=0.92, depth=0.35, marks=MARKS_, pairs=lambda a, b: max(a, b) < 0x1BFC and a not in (0x1BC0, 0x1BD3, 0x1BD5, 0x1BDD))
-METRICS = (1310, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _words += " " + " ".join(l + m for l in _l[:38] if l != "᜕" for m in _m)

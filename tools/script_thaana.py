@@ -60,7 +60,6 @@ MARKS_ = {
 }
 ABOUT = "Thaana letters are long strokes that rise to the right, on small-letter height. Every letter carries a vowel sign above or below it, or the ring that means no vowel."
 alphabet(globals(), FORMS, words=NOTES, bold=0.75, high=1.3, depth=0.35, marks=MARKS_, pairs=lambda a, b: False)
-METRICS = (1060, -480)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [c for c in _l if c.isalpha()]; _words += " " + " ".join("".join(l + _m[(i * 3 + j) % len(_m)] for j, l in enumerate(_c[i:i + 3])) for i in range(0, 38, 3))

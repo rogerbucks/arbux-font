@@ -6,7 +6,6 @@ from signs import samples, sign_script
 
 SCRIPT = dict(tag="mero", name="Meroitic Hiero")
 GALLERY = ("Africa", "Meroitic, the language of ancient Kush in Sudan", None)
-METRICS = (1000, -360)
 OPT = dict(high=1.15, width=(0.80, 0.40))
 FORMS = sign_script(globals(), "meroitic", side=0.8, **OPT)
 ABOUT = "Meroitic hieroglyphs are letters drawn as pictures: people, animals, plants and tools."

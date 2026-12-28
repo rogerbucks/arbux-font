@@ -39,7 +39,6 @@ FORMS, NOTES = table("""
 """)
 ABOUT = "Phoenician letters are leaning strokes with sharp corners and rings, about as tall as capitals, written from right to left. They are the parents of the Greek, Hebrew and Arabic letters. The last seven signs are numbers and a dot between words."
 alphabet(globals(), FORMS, words=NOTES, bold=0.85, depth=0.35, pairs=lambda a, b: False)
-METRICS = (1010, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 QA = dict(

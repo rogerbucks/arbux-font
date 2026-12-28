@@ -125,7 +125,6 @@ halves(globals(), 0x11D45, """
 11D2F / G M .03 .96 C .26 .73 .38 .50 .38 .27 C .38 .12 .32 .05 .22 .05 C .12 .05 .07 .13 .07 .27 C .07 .58 .20 .95 .49 .95 C .68 .95 .77 .85 .77 .65 L .77 .00 / without its bar to the right
 11D30 / G M .26 .78 C .20 .72 .10 .73 .10 .81 C .10 .90 .20 .95 .35 .95 C .54 .95 .63 .87 .63 .73 C .63 .59 .54 .52 .38 .52 L .28 .52 M .38 .52 C .57 .51 .65 .41 .65 .28 C .65 .13 .55 .05 .35 .05 C .15 .05 .06 .15 .07 .39 / without its bar to the right
 """, bold=0.8, high=0.95, depth=0.35, pairs=lambda a, b: False)
-METRICS = (1010, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0x11D0C, 0x11D31)]; _words += " " + " ".join(l + m for l in _c for m in _m) + " " + " ".join(l + chr(v) for l in _c for v in range(0x11D31, 0x11D48) if v in FORMS)

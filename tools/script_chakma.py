@@ -87,7 +87,6 @@ add_forms(globals(), "post", "11120 / G T .30 M .02 .22 C .10 .08 .22 .02 .36 .0
 MARKS["uni11122.low"] = (None, "low", lambda P: draw(Mark(P), "M -.52 .02 C -.5 -.24 -.28 -.36 0 -.36 C .28 -.36 .5 -.24 .52 .02", 0.8))      # ra as the second letter: a wide bowl
 MARKS["uni11124.low"] = (None, "low", lambda P: draw(Mark(P), "O .3 -.24 .17 .17", 0.8))      # wa as the second letter: a ring at the lower right
 FEATURES += "feature pstf {\n sub uni11133 uni11120 by uni11120.post;\n} pstf;\n"
-METRICS = (1410, -560)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0x11103, 0x11127)]; _words += " " + " ".join(l + m for l in _c for m in _m)

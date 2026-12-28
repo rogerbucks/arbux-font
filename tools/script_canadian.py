@@ -743,7 +743,6 @@ FORMS, NOTES = table("""
 ABOUT = "Syllabics are plain shapes: triangles, wedges, bowls, hooks, corners and rings on stems. The same shape turned or mirrored is the same consonant with another vowel, so which way a sign faces matters most. A dot above makes the vowel long, a dot beside the sign adds the sound w. Small raised signs are consonants that end a syllable."
 alphabet(globals(), FORMS, words=NOTES, bold=0.75, depth=0, pairs=lambda a, b: False)
 KERNED = [0x1401]                                         # no pairs: every sign keeps its own even side space
-METRICS = (1210, -410)
 _l = [chr(u) for u in FORMS]
 # the first article of the Universal Declaration of Human Rights is not at hand here: names of languages, places and days, then a run through every sign
 _words = "ᐃᓄᒃᑎᑐᑦ ᓄᓇᕗᑦ ᐃᖃᓗᐃᑦ ᖃᓂᐅᔮᖅᐸᐃᑦ ᐃᓄᐃᑦ ᓇᓄᖅ ᓀᐦᐃᔭᐍᐏᐣ ᐊᓂᔑᓈᐯᒧᐎᓐ ᑕᓂᓯ ᒪᓯᓇᐃᑲᐣ " + " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (11, 1), (13, 2))[:2 + i % 3]) for i in range(len(_l)))

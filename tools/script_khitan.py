@@ -512,7 +512,6 @@ JOINERS = (0x16FE4,)                                        # the filler: invisi
 MARKS, COMPOSED, SIDES, KERNED = {}, {}, {}, []
 UNSEEN = {*range(0x18CD6, 0x18CDB), 0x18CFF}      # in no trusted font: drawn from the Unicode chart, and their lines in docs/scripts/khitan.txt are written by hand
 WORDS = {u: w for u, w in zip(FORMS, NOTES.split("\n")) if u not in UNSEEN}
-METRICS = (950, -250)
 
 
 def height(P): return P.xh

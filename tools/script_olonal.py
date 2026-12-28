@@ -56,7 +56,6 @@ MARKS_ = {
 }
 ABOUT = "Ol Onal letters stand on the line and are as tall as capitals. Two marks are dots, one above and one below."
 alphabet(globals(), FORMS, words=NOTES, bold=0.62, depth=0.35, marks=MARKS_, arms=(0x1E5D9,))
-METRICS = (1210, -510)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _words += " " + " ".join(l + m for l in _l[:40] if l != "᜕" for m in _m)

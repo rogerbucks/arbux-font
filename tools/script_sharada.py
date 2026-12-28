@@ -115,7 +115,6 @@ MARKS_ = {
 }
 ABOUT = "Most Sharada letters have a bar along the top, but the bars of neighbours do not join; letters are as tall as capitals. Vowel signs stand above, below, before or after the letter, and a second consonant stands small below the first."
 alphabet(globals(), FORMS, words=NOTES, low=0.3, bold=0.72, depth=0.35, marks=MARKS_, pairs=lambda a, b: False, stack=(0x111C0, [*range(0x11191, 0x111B3)], 0.55, {0x111AB: "G M .1 .98 C .5 .92 .85 .6 1.1 .1", 0x111A0: "G M .5 .94 C .75 .9 .74 .55 .4 .53 C .7 .55 .85 .45 .85 .3 C .85 .14 .74 .06 .58 .06 C .4 .06 .22 .14 .06 .32"}))
-METRICS = (1410, -680)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0x11191, 0x111B3)]; _words += " " + " ".join(l + chr(v) for l in _c for v in (0x11182, 0x111B3, 0x111B4, 0x111B5, 0x111BF, 0x111C0, 0x111CE)) + " " + " ".join(_c[i] + chr(0x111C0) + _c[(i * 5 + j * 7) % 34] for i in range(34) for j in range(4)) + " " + " ".join(chr(u) + m for u in range(0x11183, 0x11191) for m in "𑆀𑆁") + " " + " ".join(s + l for l in _c for s in "𑇂𑇃")

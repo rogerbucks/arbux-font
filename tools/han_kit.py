@@ -180,7 +180,7 @@ def fill(module, n, light=1.0):
         return lambda P: (letter(P, [(text, clear(P, lo, hi))], (28 + 0.09 * P.W) / P.W if fine else light, 1 if fine else 0.6, even=True), {})
     codes = {c: f"uni{ord(c):04X}" if ord(c) < 0x10000 else f"u{ord(c):05X}" for c in chars}; abroad = {f"{codes[c]}.{who.lower()}": (c, who, ps) for c, who, ps in countries(n)}
     module.update(LETTERS={**{codes[c]: (ord(c), one(c, ps)) for c, (_, ps) in chars.items()}, **{g: (None, one(c, ps)) for g, (c, _, ps) in abroad.items()}}, FEATURES=local(abroad, codes), VERTICAL=True, MARKS={}, COMPOSED={}, SIDES={}, KERNED=[],
-                  METRICS=(1000, -250), WORDS={ord(c): words(made) for c, (made, _) in chars.items()}, height=lambda P: P.cap, anchors=lambda *a: {}, advance=lambda n: ADVANCE, UNSEEN_OK=True, COUNT_ONLY=True, ONE_WIDTH=True, FOLD=True)
+                  WORDS={ord(c): words(made) for c, (made, _) in chars.items()}, height=lambda P: P.cap, anchors=lambda *a: {}, advance=lambda n: ADVANCE, UNSEEN_OK=True, COUNT_ONLY=True, ONE_WIDTH=True, FOLD=True)
     return chars
 
 

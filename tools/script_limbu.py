@@ -78,7 +78,6 @@ MARKS_ = {
 }
 ABOUT = "Most Limbu letters hang from a short bar and are as tall as capitals. Vowel signs stand above, below or after the letter. Small letters after a syllable close it."
 alphabet(globals(), FORMS, words=NOTES, bold=0.72, high=0.92, depth=0.35, marks=MARKS_, pairs=lambda a, b: a not in (0x1905, 0x1907, 0x1909, 0x190A, 0x190C, 0x190E, 0x1915, 0x191C, 0x1902, 0x1912, 0x1945, 0x194B, 0x194D))
-METRICS = (1110, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _words += " " + " ".join(l + m for l in _l[:30] if l != "᜕" for m in _m)

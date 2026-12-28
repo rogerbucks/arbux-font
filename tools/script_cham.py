@@ -93,7 +93,6 @@ MARKS_ = {
 }
 ABOUT = "Cham letters are flowing chains of arches and bowls, as tall as capitals, and most end in a hook at the upper right. Vowel signs stand above or below that hook, or before the letter. Letters that end a syllable have a long tail."
 alphabet(globals(), FORMS, words=NOTES, bold=0.6, high=0.92, depth=0.35, marks=MARKS_, pairs=lambda a, b: b != 0xAA5C)
-METRICS = (1310, -480)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _words += " " + " ".join(l + m for l in _l if "\uAA06" <= l <= "\uAA28" or l == "\uAA33" for m in _m)
