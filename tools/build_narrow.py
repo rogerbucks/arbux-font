@@ -23,6 +23,9 @@ SMALL_PARTS = {"percent", "perthousand", "at", "copyright", "registered", "trade
 ROOMIER = {"AE", "uni042E", "uni0402", "uni044E.bg", "uni04B9", "numbersign", "Theta", "guillemotleft", "guillemotright"}      # crowded: halfway between the two widths
 
 
+APART = {"uni0452": (0, 34), "uni045B": (0, 34), "uni0180": (-1, 34), "yen": (-1, -34)}      # bold: which bar moves up, and how far, away from the arch or bar beside it
+
+
 def keep_width(full):
     """Symbols, small figures, accents and signs made of small parts are drawn as wide as in Arbux Sans: narrower, their gaps would close."""
     signs = webfonts.split(_Every())["Symbols"]; G = glyphs.G
@@ -38,6 +41,14 @@ def keep_width(full):
             G[n] = (u, wide(fn))
         elif n in ROOMIER:
             G[n] = (u, wide(fn, 0.5))
+    for n, (bar, dy) in APART.items():
+        u, fn = G[n]
+
+        def moved(P, fn=fn, bar=bar, dy=dy):
+            st, ls, rs = fn(P)
+            accents._shift([st[bar]], 0, dy * P.bold)
+            return st, ls, rs
+        G[n] = (u, moved)
     for table in (accents.ABOVE, accents.BELOW):
         table.update({u: wide(fn) for u, fn in table.items() if fn})
     gap = accents._gap; accents._gap = lambda P: gap(P) + 18 * P.bold             # accents a little higher in bold: the letters under them grow less than in Sans

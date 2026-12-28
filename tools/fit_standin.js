@@ -11,7 +11,7 @@ const root = path.dirname(__dirname), roboto = process.argv[2];
 const text = fs.readFileSync(`${root}/specimens/book/alice.txt`, 'utf8').split(/\n\s*\n/).map(t => t.replace(/\s+/g, ' ')).filter(t => t.length > 180 && t.length < 700).slice(0, 60);
 const data = file => `url(data:font/woff2;base64,${fs.readFileSync(file).toString('base64')})`;
 const cases = [];
-for (const [family, file] of [['Arbux Sans', 'ArbuxSans'], ['Arbux Easy Read', 'ArbuxEasyRead'], ['Arbux Joined', 'ArbuxJoined']])
+for (const [family, file] of [['Arbux Sans', 'ArbuxSans'], ['Arbux Easy Read', 'ArbuxEasyRead'], ['Arbux Narrow', 'ArbuxNarrow'], ['Arbux Joined', 'ArbuxJoined']])
   for (const [weight, italic] of file === 'ArbuxJoined' ? [[400, 0], [700, 0]] : [[400, 0], [700, 0], [400, 1], [700, 1]]) {
     const web = data(`${root}/fonts/variable/${file}${italic ? '-Italic' : ''}[${file === 'ArbuxJoined' ? 'wght' : 'opsz,wght'}].woff2`);
     const local = 'Liberation Sans' + (weight === 700 ? ' Bold' : '') + (italic ? ' Italic' : '');

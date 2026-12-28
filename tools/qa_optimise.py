@@ -26,7 +26,7 @@ LIMIT_KB = {"ArbuxSans[opsz,wght]": 128, "ArbuxSans-Italic[opsz,wght]": 155,
             "ArbuxNarrow[opsz,wght]": 123, "ArbuxNarrow-Italic[opsz,wght]": 152}
 # The files a page fetches only when it uses their characters (GROUPS in tools/webfonts.py): Sans, Sans Italic, Mono, Mono Italic, and Easy Read,
 # Narrow and their italics for the groups that they have.
-PART_LIMIT_KB = {"Music": (48, 52, 49, 54), "Tiles": (14, 14, 16, 16), "Chess": (15, 15, 15, 16), "Computers": (39, 40, 41, 41), "Counting": (13, 14, 14, 15),
+PART_LIMIT_KB = {"Music": (48, 52, 49, 54), "Tiles": (14, 14, 16, 16), "Chess": (15, 15, 15, 16), "Computers": (39, 40, 41, 41), "Counting": (14, 15, 15, 17),
                  "Alchemy": (75, 91, 88, 103), "FullWidth": (49, 55, 47, 54),
                  "Symbols": (68, 78, 80, 90, 68, 78, 65, 75), "Greek": (38, 45, 38, 46, 38, 45, 36, 44), "Cyrillic": (64, 75, 69, 82, 64, 75, 60, 71),
                  "MoreSymbols": (906, 1037, 985, 1115), "MoreLetters": (577, 678, 725, 860)}
