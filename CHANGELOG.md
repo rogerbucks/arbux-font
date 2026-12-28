@@ -24,6 +24,8 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **Tidier Sans:** 33 letter shapes that only Easy Read shows are no longer inside the installable Arbux Sans.
 - **The fonts carry their credit:** "Designed & directed by Roger Bucks, drawn with Claude". The maker code ARBX is gone, because another company owns that name.
 - **Letters that looked alike are further apart:** the bar | is taller than l, the bold 0 of Arbux Mono is narrower than O, its bold 5 differs more from S, and the capital I of Arbux Micro no longer reads as J.
+- **Smooth joins at any size.** In very large letters, such as a logo, small bumps showed where strokes meet: in D, a, b, d, 2, 5, @, & and most others. They are gone in Sans, Mono, Easy Read, Narrow and Joined, in every weight.
+- **Clean outlines for design apps.** Every letter of the single-weight fonts is now one clean shape. Before, @ and a few others kept overlapping strokes, and some carried specks too small to see.
 
 ## 0.500
 
