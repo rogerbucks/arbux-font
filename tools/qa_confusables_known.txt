@@ -1,0 +1,22 @@
+# Look-alike results under 0.25 that are known (tools/qa_confusables.py). A listed result fails only when it gets worse.
+# font file | pair (bar = |) | size px | weight | score | why it is still here
+# All found by the review of release 0.500 (2026-12-28). Roger asked for them to be fixed: take each line out with its redraw.
+ArbuxEasyRead[opsz,wght].ttf | barl | 11 | 200 | 0.18 | to redraw, review of 0.500
+ArbuxEasyRead[opsz,wght].ttf | 5S | 32 | 800 | 0.25 | to redraw, review of 0.500
+ArbuxJoined[wght].ttf | 9g | 11 | 400 | 0.17 | to redraw, review of 0.500
+ArbuxJoined[wght].ttf | 8B | 11 | 200 | 0.22 | to redraw, review of 0.500
+ArbuxJoined[wght].ttf | 8B | 32 | 800 | 0.23 | to redraw, review of 0.500
+ArbuxJoined[wght].ttf | 9g | 16 | 800 | 0.25 | to redraw, review of 0.500
+ArbuxMono-Italic[opsz,wght].ttf | 5S | 11 | 800 | 0.12 | to redraw, review of 0.500
+ArbuxMono-Italic[opsz,wght].ttf | 5S | 32 | 800 | 0.20 | to redraw, review of 0.500
+ArbuxMono-Italic[opsz,wght].ttf | 8B | 32 | 800 | 0.24 | to redraw, review of 0.500
+ArbuxMono-Italic[opsz,wght].ttf | O0 | 16 | 800 | 0.24 | to redraw, review of 0.500
+ArbuxMono[opsz,wght].ttf | O0 | 16 | 800 | 0.21 | to redraw, review of 0.500
+ArbuxMono[opsz,wght].ttf | O0 | 11 | 800 | 0.21 | to redraw, review of 0.500
+ArbuxMono[opsz,wght].ttf | 8B | 11 | 800 | 0.22 | to redraw, review of 0.500
+ArbuxMono[opsz,wght].ttf | 5S | 11 | 800 | 0.22 | to redraw, review of 0.500
+ArbuxMono[opsz,wght].ttf | 5S | 32 | 800 | 0.22 | to redraw, review of 0.500
+ArbuxMono[opsz,wght].ttf | I1 | 11 | 200 | 0.23 | to redraw, review of 0.500
+ArbuxMono[opsz,wght].ttf | 8B | 32 | 800 | 0.25 | to redraw, review of 0.500
+ArbuxSans[opsz,wght].ttf | barl | 11 | 200 | 0.18 | to redraw, review of 0.500
+ArbuxSans[opsz,wght].ttf | 5S | 32 | 800 | 0.25 | to redraw, review of 0.500

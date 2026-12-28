@@ -218,6 +218,7 @@ This is an early version, so letter shapes and spacing may still change before 1
 - In ExtraBold (800), small gaps get very narrow or close up in about 1,200 characters, mostly rare letters and symbols.
 - Arbux Easy Read and Arbux Joined are new, and no dyslexic readers, children or schools have tested them yet. Neither has been tried in Word.
 - Changing the letter spacing of Arbux Joined can pull its joins apart.
+- In Word, Arbux Joined shows its letters unjoined until you select the text, open Font, then Advanced, and tick "Use Contextual Alternates". Word leaves that setting off.
 - The emoji have only been tested in Chrome's engine so far, not in Safari, Word or on a phone. Apps that can't show colour fonts draw them in one colour.
 - The preview fonts come as variable TrueType fonts only: no web fonts, no single-weight files and no italics yet. Apps that can't use variable fonts show the regular weight.
 - On web pages, keycap emoji such as 1️⃣ come from the reader's device.

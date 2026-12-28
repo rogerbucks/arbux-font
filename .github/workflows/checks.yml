@@ -168,17 +168,15 @@ jobs:
               fontbakery check-universal --succinct -x fontdata_namecheck -l FAIL -e FAIL build/colour/ArbuxColour-Regular.ttf
           - name: README pictures match the fonts
             run: python tools/make_readme.py --check
-          - name: Look-alike letters (report only)
+          - name: Look-alike letters
             run: |
+              rc=0
               for font in build/var/*.ttf; do
                 echo "### $(basename "$font")"; echo '```'
-                rc=0; python tools/qa_confusables.py "$font" > report.txt 2>&1 || rc=$?
+                python tools/qa_confusables.py "$font" > report.txt 2>&1 || { rc=1; cat report.txt >&2; }
                 cat report.txt; echo '```'
-                if [ $rc -ne 0 ]; then
-                  if ! grep -q '^CHECK' report.txt; then cat report.txt >&2; exit 1; fi
-                  echo "::warning title=Look-alike letters::$(basename "$font"): $(tail -n1 report.txt)" >&2
-                fi
               done >> "$GITHUB_STEP_SUMMARY"
+              exit $rc
     steps:
       - *checkout
       - *python

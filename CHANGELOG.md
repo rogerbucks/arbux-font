@@ -2,6 +2,13 @@
 
 What changed in each release. `tools/build_release.py` copies the section for the version being released into its notes, and stops if there isn't one.
 
+## Unreleased
+
+- **Underlines and strike-through lines sit clear of the letters.** They used to be drawn on the baseline, touching the letters. They are now as thick as the letters' own stroke, in every weight.
+- **The text cursor leans with italic text.**
+- **The fonts name their maker,** and tell apps what kind of font they are, so that a stand-in font is a better match.
+- **Look-alike letters now block a change on GitHub** instead of only warning.
+
 ## 0.500
 
 - **Previews of 195 more fonts, in three downloads:** every other writing system in Unicode, from Arabic, Hindi, Thai, Korean, Chinese and Japanese to hieroglyphs and cuneiform. All are drawn for Arbux. They are clearly marked as previews, because people who read them have not checked them yet, and each download lists the known weak spots.

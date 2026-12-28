@@ -178,6 +178,7 @@ def build(only=None):
     fb.setupOS2(version=4, sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=950, usWinDescent=0, sxHeight=500,
                 sCapHeight=700, usWeightClass=400, fsSelection=0xC0, achVendID="ARBX", fsType=0)
     fb.setupPost(keepGlyphNames=False); fb.font["head"].fontRevision = bv.VERSION
+    bv.lines(fb.font, bv.WGHT[400], 564)            # the underline of Arbux Sans Regular, which it sits beside
     fea = "languagesystem DFLT dflt;\nfeature ccmp {\n lookup VS { sub vs16 by NULL; } VS;\n"
     if ligs:
         fea += " lookup SEQ {\n" + "".join(f"  sub {' '.join(cmap[c] for c in code)} by {n};\n" for code, n in sorted(ligs, key=lambda x: -len(x[0]))) + " } SEQ;\n"

@@ -3,7 +3,7 @@
 The reference for every change to Arbux Sans, Arbux Mono, Arbux Easy Read, Arbux Joined and Arbux Micro. If the fonts and this page disagree, one of
 them is wrong: fix it or ask Roger.
 
-**Last updated:** 22 December 2026, against fonts at commit `c8855b9`.
+**Last updated:** 28 December 2026, after the review of release 0.500. Section 10's last column says which commit or date each result is from.
 
 | Label | Meaning |
 |---|---|
@@ -103,6 +103,8 @@ It covers small print too, with letters that are not joined and roomier spacing.
 - 💡 **Claude:** ď ľ ť and ơ don't join onwards, because their mark stands where the join would run. ß þ ð ŋ are joined to from the left only. Rare letters such as æ and œ stand alone.
 - 💡 **Claude:** it changes with weight but not with size, because it isn't meant for small text.
 - No reader has tested it yet. Extra letter spacing set in an app or on a web page pulls the joins apart, or turns them off.
+- The joins are contextual alternates (`calt`). Word leaves those off, so there the letters stand apart until the user ticks "Use Contextual Alternates"
+  under Font, Advanced. The release notes say so. Not tried in Word itself (review of 0.500, 2026-12-28).
 
 ## 4. Weight
 
@@ -258,6 +260,10 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger:** the TTF and OTF files, and the editable UFO masters, are attached to GitHub releases, not stored in the
   repository. See `releases.md`.
 - 💡 **Claude:** every font allows installable embedding (`fsType` 0), as the licence does.
+- 💡 **Claude, 2026-12-28:** an underline starts 100 units below the baseline and is as thick as the letters' own stroke, in every weight; a strike-through
+  is as thick and runs through the middle of the small letters (`lines` in `tools/build_var.py`). Both were 0 up to 0.500, so apps drew the underline
+  on the baseline. In italics the text cursor leans 12° with the letters. Each font names its maker, "The Arbux Font Project", and has the vendor code
+  `ARBX`. The preview fonts get all of this in one change of their own.
 - ✅ **Roger:** the variable fonts come first, because zooming needs them. Single-weight files are a separate, extra output.
 - ✅ **Roger:** make the files smaller and faster in the same formats, with no visible change.
 - ✅ **Roger:** optimise the fonts at every major build, using the standard below. The four main web fonts went from
@@ -295,9 +301,9 @@ design to save space (✅ Roger).
 💡 **Claude** chose the pass marks. ✅ **Roger** asked for the test page, for automated checks, and for the
 separate-parts test.
 
-| Check | How | Pass | At `c8855b9` |
+| Check | How | Pass | Result, with its date where it is newer than `c8855b9` (22 December) |
 |---|---|---|---|
-| Look-alike letters | `tools/qa_confusables.py`, run on Sans and on Mono | Every pair scores 0.25 or more | ❌ With the new bold: Sans 2 results below, Mono 12 below |
+| Look-alike letters | `tools/qa_confusables.py`, run on every font in `build/var/`. It blocks on GitHub since 2026-12-28 | Every pair scores 0.25 or more, or is listed in `tools/qa_confusables_known.txt` and no worse than listed | ❌ 2026-12-28: 19 results under 0.25, all listed and to be redrawn: Sans and Easy Read 2 each (the bar and l at 11px ExtraLight, 5/S at 32px ExtraBold), Mono 7, Mono Italic 4, Joined 4 (9/g and 8/B) |
 | Separate parts stay separate | `tools/qa_separation.py`, run in every full build. Every character in the four variable fonts at weight 800 and 8, 11, 16, 24, 36 and 72px. The wide coverage of section 7 is checked from 16px up, except solid pictures, which are the same at every weight (💡 Claude) | Nothing joins or fills in, and gaps meet the minimums below | 🟡 g is clear at every size. No unlisted problems, but about 300 characters still have known ones |
 | Open gaps stay open in bold | `tools/qa_separation.py`, same run (💡 Claude, 2026-12-23). A slit of background too narrow for the gap minimum may not grow longer than 2.5 minimums in ExtraBold unless Regular already has one nearly as long. Corners make short wedges and don't count. `tools/fit_bold.py` applies the same rule when it picks the bold stroke for the wide coverage | Bars of = ≠ € ŧ, ™, @ and ¶ keep a clear gap in bold | 🟡 = ≠ € ŧ ™ @ ¶ fixed (bars move apart with weight; ™ @ ¶ thicken a third as fast past Medium). About 220 rarer characters listed, mostly breve cups at 36 to 72px and small figures at 8 to 11px |
 | Smooth rounds at every weight | By eye at 400, 500, 600, 700 and 800, plus a scan of 964 common characters for notches that appear only between Regular and ExtraBold (💡 Claude, 2026-12-24) | No kinks or dents in curves | ✅ Squarish rounds (0 and other superellipse curves) were kinked where they cross the centre lines; curve handles are now capped at 0.4 of the chord (`tools/skeleton.py`) |
@@ -309,11 +315,6 @@ separate-parts test.
 | All sizes and styles | Test page, 3pt to 72pt | Roger is happy | ⏳ Waiting for Roger |
 | Reading a whole book | `tools/qa_book.py` (run by hand) and the Book tab of the test page: misread letters per 1,000, even gaps, even colour | No worse than the last release. A machine reader stands in for people, so Roger's eye decides | ✅ With Option 3, tiny text (4 to 6px, 2x screen) has 2.8 misreads per 1,000, down from 23.6. Mono with the same fix: 3.0, down from 28.4. h is hardly ever read as n now |
 | Symbols in sentences | Symbols next to real words, small and large | Roger is happy | ⏳ [Page ready](https://claude.ai/artifact/RiW9SfiZN4ViVvRMxSb1Tj). Batch 1 redrawn (💡 Claude): ● true circle; ━ ❚ ✖ one solid shape; ①–⑳ lighter stroke (0.8×), bigger ring, ⑩–⑳ taller narrower digits; ⟦ ⟧ longer arms, wider inside; ⚠ ⇐ ⇒ ⇅ ⌨ ✎ wider gaps; ☀ solid disc, ☼ outlined; ❤ larger than ♥; ∞ one crossing loop. Rule: these symbols, © ® and ∞ thicken only a third as fast past Medium (SYM_CAP 80; circled numbers 66). ①–⑳ share one size (ring 0.62 of the box) and one stroke (0.8×, Regular's thickness at every weight); ☀ and ⚠ are no heavier than Regular either; ® thickens a third as fast past Regular, inside a larger ring (0.54 cap). Mono: full-height oval badges as wide as the cell allows, ⑩–⑳ drawn with a 0.62× stroke and narrow digits that keep a gap to each other and the ring. Roger's review (2026-12-22), all fixed: ⇄ ⇅ shafts move apart with weight so heads never touch; ⤡ ⤢ and diagonal arrows longer; ⑩–⑳ digits wider (0.80 of height, were 0.66), smaller rather than squeezed past 0.72 so the 0 stays open; ◐ black edge exactly on the centre line; ⚠ mark lower; ≤ ≥ bar keeps a clear gap at every weight; ⟦ ⟧ more room between the uprights. Still tight: Mono ⚠ ☼ in ExtraBold (accepted), ® at 8px (listed in qa_separation_known.txt) |
-
-The look-alike failures are mostly in the heaviest weight:
-
-- **Sans, at 11px:** 5/S and 8/B at weight 800.
-- **Mono:** a/e, O/0, 8/B and 5/S at weight 800, I/1 at weights 200 and 400, and I/l at weight 200.
 
 **Smallest visible gap, by text size**
 

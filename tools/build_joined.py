@@ -396,6 +396,7 @@ def master(wght):
         glyf.glyphs[n] = g; g.recalcBounds(glyf); hmtx.metrics[n] = (adv, g.xMin)
     hmtx.metrics["space"] = (SPACE, 0)
     font["OS/2"].sxHeight, font["OS/2"].sCapHeight = HEIGHTS["xh"], HEIGHTS["cap"]
+    bv.lines(font, SIGN[wght], HEIGHTS["xh"])
     onward = {n: c for n, (c, _, on) in letts.items() if on}
     text = expand(fea, font.getGlyphOrder(), order, forms, onward, entry, marks)
     addOpenTypeFeaturesFromString(font, text); mm.mark_classes(font)

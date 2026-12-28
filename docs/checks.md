@@ -18,7 +18,7 @@ sums up the rest. Make that one required in the repository settings.
 | README pictures and facts match the fonts in `fonts/` (`make_readme.py --check`) | Same | Yes |
 | Overseas scripts: build, all their checks, and the font in `preview/` matches the drawings (`check_script.py`) | For each script the change touches | Yes, for misses not in `docs/known-misses/` |
 | Stroke width (`qa_weight.py`): each script as dark as English by eye, and no character much paler or heavier than its own script. `python3 tools/qa_weight.py` measures every preview font in about 2 minutes | For each script the change touches | No, it only warns |
-| Look-alike letters (`qa_confusables.py`) | Same | Not yet, it only warns |
+| Look-alike letters (`qa_confusables.py`) | Same | Yes, for results not in `tools/qa_confusables_known.txt`, and for listed ones that get worse |
 
 - The full `tools/build_all.py` runs nightly on `main`, once this workflow is on `main`.
 - Every overseas script is checked weekly on `main`, early on Sunday in Brisbane. To check some now: Actions, Checks, Run workflow, and type their names or `all`.
@@ -55,8 +55,8 @@ A listed miss shows as a yellow warning on the pull request. It blocks when it g
 Published fonts to compare with are fetched by `tools/get_trusted.py`. A font that is neither a system package nor on npm needs a line in `SOURCES` there.
 If one can't be fetched, its check does not run, and that blocks unless the script's file says `not run` in place of a number.
 
-## Making the look-alike check block
+## Look-alike letters
 
-Some pairs are still under its 0.25 limit. Either fix them all, or give the script a known list like
-`qa_separation_known.txt` so only new pairs fail. Then replace that job's script in `checks.yml` with a plain
-`qa_confusables.py` run for each font.
+`tools/qa_confusables.py` blocks since 2026-12-28 (Roger, after the review of 0.500). A pair that scores under 0.25 fails unless
+`tools/qa_confusables_known.txt` lists it for that font, size and weight: `font file | pair | size | weight | score | why`. A listed result fails
+when it drops more than 0.01 below its listed score. `python3 tools/qa_confusables.py <font> --list` prints the lines. Take a line out when its pair is redrawn.

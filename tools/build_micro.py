@@ -182,6 +182,8 @@ def main():
     fb.setupOS2(version=4, sTypoAscender=7 * PX, sTypoDescender=-2 * PX, sTypoLineGap=PX, usWinAscent=7 * PX, usWinDescent=2 * PX,
                 sxHeight=5 * PX, sCapHeight=6 * PX, usWeightClass=400, fsSelection=0xC0)
     fb.setupPost()
+    bv.lines(fb.font, PX, 5 * PX)                   # one pixel thick
+    fb.font["post"].underlinePosition = -PX        # and one clear pixel below the letters
     fb.setupHead(unitsPerEm=1000)
     addOpenTypeFeaturesFromString(fb.font, features.gsub_fea(GLYPH_ORDER, mono=True))
     bv.finalize(fb.font, "Arbux Micro", "Regular")
