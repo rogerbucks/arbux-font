@@ -63,7 +63,7 @@ def text_letter(base, bold, italic):
     src = G[name_of(base)][1]
 
     def fn(R):
-        p = params(W); p.a_form = "single" if italic else p.a_form
+        p = params(W); p.a_form = "single" if italic else p.a_form; p.lean = italic
         st = src(p)[0]
         if italic:
             st = lean(st, p.xh)

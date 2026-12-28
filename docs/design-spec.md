@@ -50,6 +50,8 @@ them is wrong: fix it or ask Roger.
 | Above Regular, the crossbars of f and t move down as the weight grows, so the bar keeps clear of the hook in bold. Bar ends stay square like the rest of the bold (option B1) | ✅ Roger, 2026-12-22 |
 | Above Regular, curled marks stay light so their curl stays open: the Vietnamese hook above keeps Regular's stroke, the ogonek and the horn take under half of the added weight, and the stem of ð takes none of the added weight. The hook above is a little larger and more open at every weight, so ả never reads as ȧ. The bars of ħ đ ƀ rise with the weight | 💡 Claude, 2026-12-22 (Roger's rule: parts stay separate at full bold) |
 | Q has a leg at 45 degrees, right through the bowl | ✅ Roger, 2026-12-28 |
+| Italic Q: the leg leans with the letter, by the full 12 degrees of the stems (57 degrees; slanting alone gave 52) | ✅ Roger, 2026-12-28; the angle is Claude's reading |
+| Where a level or upright stroke meets a slanting one (Z, z, N, M, 1, 2, 4, 7), the edge of the slanting stroke runs into the end of the other one, without a step | ✅ Roger, 2026-12-28 (Z); 💡 Claude: the same corner in every character |
 | $ has one line all the way through the S. Above Regular the line is lighter than the S, or the four openings fill | ✅ Roger, 2026-12-28; lighter line 💡 Claude |
 | & is one motion: up the diagonal, round the top loop, down into the bowl | ✅ Roger, 2026-12-28 |
 | § is two linked hooks, one the other turned upside down; each ends on the other. It hangs a little below the line | ✅ Roger asked for the link, 2026-12-28; the shape is 💡 Claude's |

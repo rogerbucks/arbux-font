@@ -17,7 +17,8 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **Smooth joins at any size.** Letters such as D, a, b, M, 2 and 5 showed small bumps where strokes meet when they were very large, as in a logo.
 - **A clearer @:** the ring stops short of the a at the bottom, so the gap stays open in the boldest weight.
 - **Accents that look meant:** the tail of ą ę į ų ǫ was the wrong way round, so į looked like j. It now opens to the right and grows out of the letter, and so does the horn of ơ and ư.
-- **Signs redrawn as a pen would write them:** Q has a 45 degree leg, the line of $ runs all the way through, & is one motion, the two curves of § link up, and “ ” ‘ ’ and commas are one shape instead of a dot with a stroke.
+- **Clean corners:** in Z, z, N, M, 1, 2, 4 and 7, and hundreds of signs, a slanting stroke now runs into the bar or stem it meets without a small step.
+- **Signs redrawn as a pen would write them:** Q has a 45 degree leg, which leans with the letter in italic, the line of $ runs all the way through, & is one motion, the two curves of § link up, and “ ” ‘ ’ and commas are one shape instead of a dot with a stroke.
 - **Fractions you can read:** in ½, ¼, ¾ and the others, and in 1/2 with `frac`, the figures stand clear of a bar that leans. ‰ and ‱ have separate noughts.
 - **† and ‡ are raised,** like the asterisk.
 - **Arbux Joined is redrawn** with the upright, narrower letters of semi-joined school handwriting. The joins are a little lighter than the letters and end where the pen starts the next letter. r joins on, and f has no tail. Letters of one language, such as ß, þ, æ, œ and ł, follow the handwriting taught in that country's schools.

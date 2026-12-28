@@ -90,3 +90,4 @@ ArbuxMono | ↉ ⅔ ¾ | 72 | small figures, where points on whole units turn an
 ArbuxMono-Italic | ↉ ⅓ | 34 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
 ArbuxJoined | ⅐ | 15 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
 ArbuxMono | ở | 47 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
+ArbuxMono-Italic | ⁷ ₇ | 20 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
