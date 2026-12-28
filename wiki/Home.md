@@ -8,10 +8,10 @@
 | | |
 |---|---|
 | **Who is it for?** | General readers, dyslexic readers, low-vision readers and children |
-| **What is it?** | Six fonts to use now, and 195 previews for other writing systems |
+| **What is it?** | Six main fonts, and 195 previews for other writing systems. All can be used now |
 | **Where is it used?** | On screens first, above all in apps that zoom. Print is secondary |
 | **Why another font?** | Letters you can't mix up, shapes that adapt to their size, and one look for every script |
-| **When is it finished?** | 1.0 has no date yet. [What it needs](https://github.com/rogerbucks/arbux-font/issues/144) is still being decided |
+| **When is it finished?** | Each font reaches 1.0 on its own, Sans and Mono first. No date yet: [what 1.0 needs](https://github.com/rogerbucks/arbux-font/blob/main/docs/releases.md#what-10-means) |
 | **How is it made?** | Drawn as strokes in code, built and checked by computer, then judged by people |
 
 ## Start here

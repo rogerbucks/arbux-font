@@ -1,6 +1,9 @@
 Every visible character of Unicode 18 is drawn, counting 195 preview fonts for scripts beyond Latin, Greek and Cyrillic.
 They are **previews**: computers have checked them, but people who read them have not.
 
+**You can download and use them now.** Their shapes and spacing may still change until native readers approve them. Each script reaches
+[1.0](https://github.com/rogerbucks/arbux-font/blob/main/docs/releases.md#what-10-means) on its own.
+
 | Download | What is in it |
 |---|---|
 | Living scripts | Arabic, Hebrew, Hindi, Thai, Korean, Ethiopic and many more |
