@@ -3890,3 +3890,6 @@ uni2155 Sans 8,11  # a fraction at 8 to 11 px: the figures stand clear of the ba
 uni2157 Sans 8,11  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
 uni2159 Sans 8,11  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
 uni215A Sans 8,11  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
+uni247A MonoItalic 24  # already tight, in a narrow cell: issue 291
+uni2A3B MonoItalic 16,24,36,72  # already tight, in a narrow cell: issue 291
+uniA65C MonoItalic 36  # already tight, in a narrow cell: issue 291

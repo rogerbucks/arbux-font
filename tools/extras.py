@@ -298,7 +298,7 @@ def g_Germandbls(P):
     top = S(0, k["B"]).L(0, k["C"] - rc).arc(rc, k["C"] - rc, rc, rc, 180, 90, P.n) \
         .L(w * 0.78, k["C"]).L(w * 0.42, ym)
     bowl = S(w * 0.42, ym).L(w * 0.50, ym).arc(w * 0.50, (ym + k["B"]) / 2, w * 0.48, (ym - k["B"]) / 2, 90, -90, P.n) \
-        .L(w * 0.26, k["B"])
+        .L(w * 0.26 + grow(P, 0.95), k["B"])                                    # bold: the foot stays clear of the stem
     return [top, bowl], "S", "R"
 
 

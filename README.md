@@ -13,7 +13,7 @@ It is for general readers, dyslexic readers, low-vision readers and children.
 <!-- facts:start (written by tools/make_readme.py) -->
 | Version | Characters | Weights | Web font sizes |
 |---|---|---|---|
-| 0.600 | 9,954 | 200 to 800, plus italics | Sans 134 KB · Sans Italic 159 KB · Mono 175 KB · Mono Italic 212 KB |
+| 0.600 | 9,954 | 200 to 800, plus italics | Sans 135 KB · Sans Italic 160 KB · Mono 176 KB · Mono Italic 213 KB |
 <!-- facts:end -->
 
 ## Letters you can't mix up

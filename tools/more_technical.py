@@ -9,7 +9,7 @@ import extras
 from accents import name_of, _bounds, _shift
 from glyphs import S, Dot, mirror_x, rotate180, pr
 from more_grid import CELL, TOP, BOTTOM, LAP, cell
-from more_letters import B, SHARE, rev, turn
+from more_letters import B, SHARE, over, rev, turn
 from more_shapes import around, at, dsc, fat, line, out, poly, rect, ring_, shape, union
 from more_symbols import add, gap, gapb, mk, rot
 from solid import disc, ink
@@ -83,7 +83,7 @@ add(0x2127, lambda P: turn(B(0x3A9, P), P.cap)); add(0x2129, lambda P: turn(B("i
 add(0x212E, lambda P: xform(B("e", P), 1.36, P.cap / P.xh, 0, 0), "R", "R")
 add(0x2132, lambda P: turn(B("F", P), P.cap), "O", "S"); add(0x2141, lambda P: turn(B("G", P), P.cap), "R", "R"); add(0x2142, lambda P: turn(B("L", P), P.cap), "O", "S")
 add(0x2143, lambda P: rev(B("L", P)), "O", "S"); add(0x2144, lambda P: turn(B("Y", P), P.cap), "D", "D"); add(0x214B, lambda P: turn(B("ampersand", P), P.cap), "D", "R")
-add(0x214E, lambda P: turn(B("f", P), P.xh), "N", "N"); add(0x213A, lambda P: (lambda st: rot(st, 90, _mid_(st), P.cap / 2))(B("Q", P)), "R", "R")
+add(0x214E, lambda P: turn(B("f", P), P.xh), "N", "N"); add(0x213A, lambda P: (lambda st: rot(st, 90, _mid_(st), P.cap / 2))(B("Q", over(P, lean=False))), "R", "R")
 _mid_ = lambda st: (_bounds(st)[0] + _bounds(st)[2]) / 2
 # alef, bet, gimel and dalet as maths signs: round-ended strokes to match the letters
 _hw = lambda P: P.nw * 0.98

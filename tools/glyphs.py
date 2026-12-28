@@ -491,15 +491,20 @@ def g_P(P):
     return [S(0, k["B"]).L(0, k["C"]), cap_bowl(P, pw * 0.50, k["C"], P.cap * 0.44, pw * 0.44)], "S", "R"
 
 
+LEAN_45 = math.tan(math.radians(33)) + math.tan(math.radians(12))      # run for a drop of 1 that slanting by 12 degrees (bv.SLANT) turns into a 57 degree line
+
+
 @glyph("Q", 0x51)
 def g_Q(P):
     k = cm(P); rx = P.capw * 0.64
-    # the leg runs at 45 degrees through the lower right of the bowl (Roger, 2026-12-28). Mono squeezes Q into its cell: drawn flatter, it still comes out at 45
+    # the leg runs at 45 degrees through the lower right of the bowl (Roger, 2026-12-28). Mono squeezes Q into its cell: drawn flatter, it still comes out at 45.
+    # Italic: the leg turns by the same 12 degrees as the stems, to 57. Slanting alone gives only 52, so it is drawn a little steeper first
+    s = LEAN_45 if getattr(P, "lean", False) else 1.0
     qx, qy = _se(rx, k["cy"], rx, k["ry"], math.radians(-45), P.n); part = getattr(P, "part", False)
     d = P.cap * 0.15 - (grow(P, 1.0) if part or getattr(P, "mono_room", None) else 0); end = k["B"] - P.cap * (0.0 if part else 0.07); f = 1.0      # inside a ring or brackets the leg stays short
     for _ in range(3 if getattr(P, "mono_room", None) and not part else 0):
-        f = min(1.0, (P.mono_room - P.W) / max(2 * rx, qx + (qy - end) / f))
-    return [ring(rx, k["cy"], rx, k["ry"], P.n), S(qx - d / f, qy + d).L(qx + (qy - end) / f, end)], "R", "R"
+        f = min(1.0, (P.mono_room - P.W) / max(2 * rx, qx + (qy - end) * s / f))
+    return [ring(rx, k["cy"], rx, k["ry"], P.n), S(qx - d * s / f, qy + d).L(qx + (qy - end) * s / f, end)], "R", "R"
 
 
 @glyph("R", 0x52)
