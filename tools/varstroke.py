@@ -433,7 +433,7 @@ def _cap(p, t, w, r, kind, other, option, tan):
         ops = [("Q", at(c1, u1, r), at(c1, d, r)), ("L", at(c2, d, r)), ("Q", at(c2, u2, r), at(c2, neg, r))]
         return at(c1, n, r), ops, True, True
     b = _norm((t[0] + other[0], t[1] + other[1]))
-    left = n[0] * b[0] + n[1] * b[1] > 0                    # which edge is on the outside of the corner
+    left = _decide(n[0] * b[0] + n[1] * b[1] > 0)           # which edge is on the outside of the corner. Where a stroke turns right back, it could differ between masters
     o = n if left else neg
     i = (-o[0], -o[1])
     if kind == FLAT:

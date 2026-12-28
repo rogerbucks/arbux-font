@@ -46,6 +46,7 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **Even lines:** all 195 fonts share seven line heights instead of 64, so lines stay even when a page mixes scripts, and long tails stay inside the line. Their underlines are clear of the letters too.
 - **Vertical text** in Chinese, Japanese and Korean has proper spacing.
 - **Redrawn:** the twelve weakest scripts, such as Jurchen, Yezidi, Odia and Bopomofo, and a short stroke in more than 800 Chinese characters.
+- **Fixed:** ᥓ and ᥔ in Tai Le and the digit 𑥔 in Dives Akuru stayed at one thickness in every weight. They now get lighter and bolder with the rest.
 - **Newer versions between releases:** the previews now also come out by themselves whenever a drawing changes, one font at a time or all together. [Newest previews](https://github.com/rogerbucks/arbux-font/releases?q=previews).
 
 ## 0.500
