@@ -83,7 +83,6 @@ FEATURES = "feature rlig {\n sub uni11728 uni11724 by uni11728.u;\n sub uni11724
 LETTERS["uni1171E.pre"] = (None, LETTERS["uni1171E"][1]); TUCK["uni1171E.pre"] = TUCK["uni1171E"]; _z, _a = zone, anchors      # the r typed after a consonant moves before it
 zone = lambda name, P: _z(name[:8], P)
 anchors = lambda name, *a: _a(name[:8], *a)
-METRICS = (1510, -680)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _words += " " + " ".join(l + m for l in _l[:34] if l != "᜕" for m in _m)

@@ -1232,7 +1232,6 @@ A4C6 / G M .047 .942 L .047 .745 M .333 .942 L .333 .745 / two short ticks side 
 ABOUT = "Yi signs are syllables, as tall as capitals and mostly narrow. They are built from stems, rings, bowls, zigzags and short ticks. A sign under an arc is the same syllable in another tone. The last 55 are radicals, the parts that dictionaries sort the signs by."
 alphabet(globals(), FORMS, words=NOTES, bold=0.55, depth=0, pairs=lambda a, b: False)
 KERNED = [0xA000]                                         # no pairs: every sign keeps its own even side space
-METRICS = (1010, -250)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (11, 1), (13, 2))[:2 + i % 3]) for i in range(len(_l)))
 READER = {"Syllables": _l[:1165], "Radicals": _l[1165:]}      # how the reader test splits them (make_reader_page.py)

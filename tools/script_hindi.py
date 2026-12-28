@@ -10,7 +10,6 @@ from skeleton import S, Dot
 
 LETTERS, MARKS, letter, mark, add = hg.alphabet()
 COMPOSED = {}
-METRICS = (1010, -410)
 SPACE = 0.80
 K = hg.K
 SIDES = 0.92                                               # side space, as a factor of Arbux Sans

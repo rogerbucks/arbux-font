@@ -7,7 +7,6 @@ import stacked
 
 SCRIPT = dict(tag="khmr", lang="km")
 GALLERY = ("Asia", "Khmer (Cambodia)", "ខ្មែរ")
-METRICS = (1140, -700)
 SPACE = 0.80
 JOINERS = (0x200B, 0x200C, 0x200D, 0x17B4, 0x17B5)          # the two inherent vowels have a code but never show
 

@@ -80,7 +80,6 @@ FORMS, NOTES = table("""
 """)
 ABOUT = "Vithkuqi has capitals and small letters. Letters stand on the line; some rise higher and some have a tail below the line."
 alphabet(globals(), FORMS, words=NOTES, bold=0.8, depth=0.35, pairs=lambda a, b: a not in (0x10572, 0x1058E, 0x10599, 0x105B5) and b not in (0x10582, 0x10583, 0x105A1))
-METRICS = (1010, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 QA = dict(

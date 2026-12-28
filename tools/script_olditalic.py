@@ -49,7 +49,6 @@ FORMS, NOTES = table("""
 """)
 ABOUT = "Old Italic letters are the parents of the Latin alphabet: straight strokes, pointed bowls and rings, as tall as capitals. In old texts the lines often run from right to left and the letters are turned round; Unicode gives the left-to-right shapes. The last four before the newest letters are numbers."
 alphabet(globals(), FORMS, words=NOTES, bold=0.85, depth=0.35, pairs=lambda a, b: a not in (0x1030B, 0x10310, 0x1032F))
-METRICS = (1010, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 QA = dict(

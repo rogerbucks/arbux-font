@@ -92,7 +92,6 @@ MARKS_ = {
 }
 ABOUT = "Saurashtra letters are round, with loops and curls, and are as tall as capitals. Most vowel signs stand after the letter."
 alphabet(globals(), FORMS, words=NOTES, bold=0.64, high=0.95, depth=0.35, marks=MARKS_, pairs=lambda a, b: a != 0xA888)
-METRICS = (1210, -480)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0xA892, 0xA8B4)]; _words += " " + " ".join(l + m for l in _c for m in _m)

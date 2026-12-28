@@ -6,7 +6,6 @@ from signs import samples, sign_script
 
 SCRIPT = dict(tag="latn", name="Znamenny")
 GALLERY = ("Europe and the Caucasus", "Znamenny chant, the old church song of Russia. The signs stand above the words and show how the voice moves", None)
-METRICS = (1300, -450)
 OPT = dict(high=1.25, width=(.82, .28))
 RIGHT = (*range(0x1CF0C, 0x1CF18), 0x1CF2A, 0x1CF33, 0x1CF35, *range(0x1CF3B, 0x1CF41), 0x1CF44)
 UNDER = (0x1CF23, 0x1CF25, 0x1CF26, 0x1CF28, 0x1CF36, 0x1CF37, 0x1CF41)

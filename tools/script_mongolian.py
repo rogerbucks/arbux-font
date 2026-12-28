@@ -805,7 +805,6 @@ kern_group = lambda name: None
 bare = lambda name, P: _bodies[name](P)
 height = lambda P: P.cap
 zone = lambda name, P: ((-100, 750), 1.25)
-METRICS = (1120, -420)
 
 ABOUT = """Mongolian is written down the page. This font is drawn lying on its side, so "up" and "below" here are right and left on the page. The letters hang on a line, the
 spine, and join along it. Each letter has a shape for the start, the middle and the end of a word; the shape alone is described here."""

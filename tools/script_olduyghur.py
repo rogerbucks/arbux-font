@@ -39,7 +39,6 @@ MARKS_ = {
 ABOUT = "Old Uyghur is the parent of the Mongolian script. It was written downwards; in Unicode its letters lie on their side and run from right to left. Neighbouring letters join along the line and change their shape when they do."
 alphabet(globals(), FORMS, words=NOTES, bold=0.62, high=0.72, wide=1.32, depth=0.35, marks=MARKS_)
 LEANING = 140                                              # see varstroke.py
-METRICS = (1560, -700)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [c for c in _l if c.isalpha()]; _words += " " + " ".join("".join(l + _m[(i * 3 + j) % len(_m)] for j, l in enumerate(_c[i:i + 3])) for i in range(0, 18, 2))

@@ -98,7 +98,6 @@ def mark_code(at, box, p):                                  # a small letter bel
     return build_script.mark_code(sys.modules[__name__], {n: {"low": a["bot"], **a} for n, a in at.items()}, box, p, False)
 MARKS["uni11628.reph"] = (None, "top", lambda P: draw(Mark(P), "M 0 -.12 C -.1 .16 -.02 .36 .14 .36 C .25 .36 .32 .31 .37 .22", 0.8))      # r before another consonant: a hook that rises from the line
 FEATURES += "feature rphf {\n sub uni11628 uni1163F by uni11628.reph;\n} rphf;\n"
-METRICS = (1410, -680)
 for _n, _d in (("uni11639", "M 0 -.12 C -.1 .16 -.02 .36 .14 .36 C .25 .36 .32 .31 .37 .22 M 0 -.12 C -.06 .06 -.2 .24 -.5 .26"), ("uni1163A", "M 0 -.12 C -.1 .16 -.02 .36 .14 .36 C .25 .36 .32 .31 .37 .22 M -.02 -.12 L -.14 .2 C -.26 .12 -.44 .12 -.58 .27")):                      # the hook for r and a vowel sign that rise from the same place
     MARKS[_n + ".reph"] = (None, "top", lambda P, d=_d: draw(Mark(P), d, 0.8)); ATTACHED.add(_n + ".reph")
 FEATURES += "feature abvs {\n" + "".join(f" sub {a} {b} by uni{v:04X}.reph;\n" for v in (0x11639, 0x1163A) for a, b in ((f"uni{v:04X}", "uni11628.reph"), ("uni11628.reph", f"uni{v:04X}"))) + "} abvs;\n"

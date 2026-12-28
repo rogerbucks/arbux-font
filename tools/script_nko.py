@@ -72,7 +72,6 @@ MARKS_ = {
 }
 ABOUT = "N’Ko letters are plain uprights, rings and boxes on capital height, written from right to left. Neighbouring letters join along the line. Tone signs stand above."
 alphabet(globals(), FORMS, words=NOTES, bold=0.85, depth=0.35, marks=MARKS_, always=(0x7FA,))
-METRICS = (1060, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [c for c in _l if c.isalpha()]; _words += " " + " ".join("".join(l + _m[(i * 3 + j) % len(_m)] for j, l in enumerate(_c[i:i + 3])) for i in range(0, 26, 2))

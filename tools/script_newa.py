@@ -128,7 +128,6 @@ def _over(f, before):
 
 for _n in ("uni11436", "uni11437", "uni11440", "uni11441"):
     LETTERS[_n] = (LETTERS[_n][0], _over(LETTERS[_n][1], _n == "uni11436"))
-METRICS = (1410, -620)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0x1140E, 0x11435)]; _words += " " + " ".join(l + m for l in _c for m in (*_m, "\U00011435", "\U00011436", "\U00011437", "\U00011440", "\U00011441", "\U00011445"))

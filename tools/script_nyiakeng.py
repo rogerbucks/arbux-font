@@ -81,7 +81,6 @@ MARKS_ = {
 }
 ABOUT = "Nyiakeng Puachue Hmong letters are narrow, with square shoulders and small curls at their ends, and are as tall as capitals. Tone signs stand above the vowel."
 alphabet(globals(), FORMS, words=NOTES, bold=0.64, high=0.95, depth=0.35, marks=MARKS_, pairs=lambda a, b: max(a, b) < 0x1E12D and a not in (0x1E125, 0x1E129, 0x1E12A, 0x1E100, 0x1E10D, 0x1E10E, 0x1E115, 0x1E11D, 0x1E120, 0x1E121, 0x1E122))
-METRICS = (1210, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _words += " " + " ".join(l + m for l in _l[:45] if l != "᜕" for m in _m)

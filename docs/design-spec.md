@@ -317,7 +317,10 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - 💡 **Claude, 2026-12-28:** an underline starts 100 units below the baseline and is as thick as the letters' own stroke, in every weight; a strike-through
   is as thick and runs through the middle of the small letters (`lines` in `tools/build_var.py`). Both were 0 up to 0.500, so apps drew the underline
   on the baseline. In italics the text cursor leans 12° with the letters. Each font names its maker, "The Arbux Font Project", and has the vendor code
-  `ARBX`. The preview fonts get all of this in one change of their own.
+  `ARBX`. The preview fonts have all of this too.
+- 💡 **Claude, 2026-12-28:** each preview font has one of seven shared line heights, so that lines stay even when a page mixes writing systems. Before, there were 64.
+  Every character by itself fits in the line of its script, and so do 98 of 100 words of real text; rarer stacks still show in full, but may come close to the next line. The seven, and how each
+  script got its own: `tools/fit_lines.py` and `tools/line_heights.txt`.
 - ✅ **Roger:** the variable fonts come first, because zooming needs them. Single-weight files are a separate, extra output.
 - ✅ **Roger:** make the files smaller and faster in the same formats, with no visible change.
 - ✅ **Roger:** optimise the fonts at every major build, using the standard below. The four main web fonts went from

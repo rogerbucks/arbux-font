@@ -122,7 +122,6 @@ def _with_ra(P, u):
 
 _more({f"uni{u:04X}.ra": f"uni{u:04X}" for u in _UNDER_RA}, _with_ra)
 FEATURES += "feature ccmp {\n" + "".join(f" sub uni11A3A uni{u:04X} by uni{u:04X}.ra;\n" for u in _UNDER_RA) + "} ccmp;\n"
-METRICS = (1510, -810)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in (0x11A00, *range(0x11A0B, 0x11A33))]; _words += " " + " ".join(l + m for l in _c for m in _m) + " " + " ".join(l + chr(0x11A47) + _c[1 + (i * 7 + j) % 40] + v for i, l in enumerate(_c[1:]) for j, v in enumerate(("", chr(0x11A01), chr(0x11A02))))

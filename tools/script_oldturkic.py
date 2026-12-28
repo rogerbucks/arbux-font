@@ -83,7 +83,6 @@ FORMS, NOTES = table("""
 """)
 ABOUT = "Old Turkic runs from right to left. The letters are straight strokes, angles and bows cut into stone, as tall as capitals. Many letters have two shapes, one from the Orkhon valley and one from the Yenisei."
 alphabet(globals(), FORMS, words=NOTES, bold=0.82, depth=0.35, pairs=lambda a, b: False)
-METRICS = (1010, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 QA = dict(

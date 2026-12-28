@@ -23,7 +23,6 @@ class K(hg.K):
 LETTERS, MARKS, _letter, mark, _add = hg.alphabet(K)
 COMPOSED = {}
 JOINERS = (0x200C, 0x200D)                                 # U+200D between two letters asks for the joined shape
-METRICS = (1010, -480)
 SPACE = 0.80
 SIDES = 0.92                                               # side space, as a factor of Arbux Sans
 LOW = -0.46                                                # the foot line of what stands below a letter

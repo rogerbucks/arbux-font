@@ -6,7 +6,6 @@ from signs import samples, sign_script
 
 SCRIPT = dict(tag="arab", name="Indic Siyaq")
 GALLERY = ("South Asia", "Siyaq numbers of India: words for numbers, written so short that they became signs. For account books, from right to left", None)
-METRICS = (1150, -400)
 OPT = dict(high=1.2, width=(.82, .4), drop=30)
 FORMS = sign_script(globals(), "indicsiyaq", side=0.8, **OPT)
 ABOUT = "The numbers are shortened Arabic words. Tens begin with a loop at the left, thousands stand on a long base line."

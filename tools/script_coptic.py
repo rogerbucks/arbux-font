@@ -113,7 +113,6 @@ MARKS_ = {
 }
 ABOUT = "Coptic has capitals and small letters. Most small letters have the shape of their capital, a little smaller; some go below the line. Most letters come from Greek, and a few from Demotic Egyptian."
 alphabet(globals(), FORMS, words=NOTES, small=SMALL_, own=OWN, bold=0.85, ease=0.7, depth=0.35, marks=MARKS_, pairs=lambda a, b: a not in (0x2C82, 0x2C84, 0x2C85, 0x2C88, 0x2CA2, 0x2CA6, 0x2CA7, 0x2CAE, 0x2CAF) and all(0x2C80 <= u < 0x2CB2 for u in (a, b)))
-METRICS = (1210, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _l += [chr(u) for u in SMALL_.values()]; _m = [chr(u) for u in MARKS_]; _words += " " + " ".join(l + m for l in _l if l.isalpha() for m in _m) + " ⲕⲁϩⲓ ⲡⲛⲟⲩⲧⲉ ⲙⲛ ⲧⲡⲉ ⲁⲛⲟⲕ ⲡⲉ ⲡⲟⲩⲟⲉⲓⲛ ⲙⲡⲕⲟⲥⲙⲟⲥ ϣⲏⲣⲉ ϥϩⲉⲣⲟϥ ϫⲟⲉⲓⲥ ϭⲟⲙ ϯⲣⲏⲛⲏ ⲯⲩⲭⲏ ⲫⲱⲥ Ⲓⲏⲥⲟⲩⲥ Ⲡⲉⲭⲣⲓⲥⲧⲟⲥ"
