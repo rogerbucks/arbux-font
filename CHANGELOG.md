@@ -14,6 +14,7 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **A slashed zero in Sans (`zero`),** off by default. Mono always has one.
 - **Letter forms for Romanian, Catalan, Dutch, Turkish and Bulgarian,** used when the text says which language it is in. No Bulgarian reader has checked them yet.
 - **Steadier web pages:** `arbux.css` has a stand-in for each font, a font the device already has, scaled to fit. Paragraphs then rarely change height when Arbux arrives: about 8 in 100 in our test, against 87.
+- **Arbux Joined has thin joins that look written by hand.** They ease out of each letter and press into the next, so it is easier to see what is letter and what is join.
 - **Look-alike letters now block a change on GitHub** instead of only warning.
 
 ## 0.500

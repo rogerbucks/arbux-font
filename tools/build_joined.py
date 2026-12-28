@@ -4,6 +4,8 @@ Roger, 2026-12-26: letters redrawn to join naturally, a slight slant, smooth str
 
   Small letters  drawn here as pen strokes. A stroke thins a little on its way up to the right (THIN), as a pen does, so that
                  joins grow out of the letters and never look stuck on.
+  Joins          thin (JOIN), so that you can see what is letter and what is join, and written: each one carries on the letter's last
+                 stroke, easing off and pressing again like a pen (Roger, 2026-12-28).
   Forms          every joining letter has a plain form, for the end of a word, and one form for each way of entering the
                  next letter (LAND). The calt feature, which apps have on by default, picks the form.
   Breaks         b g j p q r s y don't join to the next letter, and letters that end on the baseline don't join to x and z.
@@ -35,6 +37,8 @@ from skeleton import Dot
 FAMILY = "Arbux Joined"
 SLANT = 7.0          # degrees
 THIN = (.26, .40)    # how much thinner a stroke gets on its way up to the right, in Regular and in ExtraBold
+JOIN = .35           # how thick a join is where it is thinnest, as a share of the pen
+JOIN_MIN = 26        # but never below this width, or it would vanish in the light weights
 PEN = {200: 54, 400: 80, 800: 134}       # the pen, full width
 SIGN = {200: 51, 400: 74, 800: 118}      # the stroke of capitals and signs: the pen as its upright strokes come out
 HEIGHTS = dict(xh=545, cap=735, asc=775, desc=-262)
@@ -59,9 +63,10 @@ class Stroke:
     """A pen stroke: lines ("L", a, b) and curves ("C", a, b, c, d, pieces), or a closed ring."""
     STEPS = 40       # samples of each part; the outline has a point at every STEPS / pieces of them
 
-    def __init__(self, *points, pieces=2):
-        """points: the start, then a point for a line, or two control points and an end for a curve."""
-        self.parts, self.ring, cur = [], False, points[0]
+    def __init__(self, *points, pieces=2, narrow=None):
+        """points: the start, then a point for a line, or two control points and an end for a curve.
+        narrow: the share of the width at each place, from 0 at the start to 1 at the end."""
+        self.parts, self.ring, self.narrow, cur = [], False, narrow, points[0]
         for q in points[1:]:
             line = isinstance(q[0], (int, float))
             self.parts.append(("L", cur, q) if line else ("C", cur, *q, pieces))
@@ -94,6 +99,8 @@ class Stroke:
         f = [1 - thin * max(0, math.cos(2 * (math.atan2(v, u) - math.radians(56)))) for u, v in t]
         near = lambda i: [f[j % (n - 1)] for j in range(i - reach, i + reach + 1)] if self.ring else f[max(0, i - reach):i + reach + 1]
         half = [w * sum(near(i)) / len(near(i)) for i in range(n)]         # the width changes smoothly
+        if self.narrow:
+            half = [h * self.narrow(i / (n - 1)) for i, h in enumerate(half)]
         side = lambda sign: [(p[0] - sign * v[1] * h, p[1] + sign * v[0] * h) for p, v, h in zip(pts, t, half)]
 
         def run(edge, order, straight):
@@ -145,10 +152,10 @@ class Hand:
         """Where a join meets the next letter, and the way it is going there."""
         X, N, R = self.X, self.N, self.R
         if high:
-            return dict(stem=((0, X * .95), 38), tall=((0, X * .98), 42), bar=((-N * .34, X), 8), round=self.on(118), eye=((R * .30, X * .47), 14),
-                        ess=((N * .16, X * .90), 42), tip=((0, X), 35), cross=((0, X), 35))[cls]
-        return dict(stem=((0, X * .84), 64), tall=((0, X * .86), 64), bar=((0, X * .72), 64), round=self.on(157), eye=((R * .30, X * .47), 20),
-                    ess=((N * .045, X * .74), 78), tip=((N * .175, X * .64), 48))[cls]          # v w y: on the side of the first arm, so that its tip stays clear
+            return dict(stem=((0, X * .97), 34), tall=((0, X * 1.02), 40), bar=((-N * .34, X), 6), round=self.on(112), eye=((R * .30, X * .47), 16),
+                        ess=((N * .20, X * .93), 38), tip=((0, X), 30), cross=((0, X), 26))[cls]
+        return dict(stem=((0, X * .95), 58), tall=((0, X), 58), bar=((0, X * .88), 58), round=self.on(141), eye=((R * .30, X * .47), 24),
+                    ess=((N * .05, X * .80), 70), tip=((N * .11, X * .77), 52))[cls]                # v w y: on the side of the first arm, so that its tip stays clear
 
     def letter(self, c):
         """Strokes of a letter without its ending, the right edge that spacing is measured from, and where its join starts."""
@@ -185,7 +192,7 @@ class Hand:
             f, e = foot(N, X)
             return [S((0, X), (0, X * .38), ((0, X * .14), (N * .14, 0), (N * .42, 0)), ((N * .72, 0), (N * .98, X * .18), (N, X * .48))), f], N, e
         if c == "r": return [S((0, X), (0, 0)), S((self.w * .14, X * .52), ((4 + self.w * .14, X * .82), (N * .24, X), (N * .48, X)), ((N * .56, X), (N * .62, X * .985), (N * .68, X * .95)))], N * .62 - 42, None
-        if c == "t": f, e = foot(0, X + self.cross); return [f, S((-N * .34, X), (N * .40, X))], 0, e
+        if c == "t": f, e = foot(0, X + self.cross); return [f, S((-N * .34, X), (N * .31, X))], 0, e
         if c == "f":
             return [S((0, 0), (0, A - 105), ((0, A - 30), (50, A), (110, A)), ((130, A), (148, A - 4), (162, A - 12))), S((-N * .30, X), (N * .36, X))], N * .30, (N * .36, X)
         if c == "k": return [S((0, A), (0, 0)), S((N * .86, X), (N * .02, X * .40)), S((N * .30, X * .58), (N * .70, X * .17), ((N * .80, X * .05), (N * .92, 0), (N * 1.10, 0)))], N * .86, (N * 1.10, 0)
@@ -202,33 +209,55 @@ class Hand:
         if c == "y": return [S((0, X), (N * .52, X * .04)), S((N * 1.02, X), (N * .42, D * .7), ((N * .34, D * .95), (N * .22, D), (N * .04, D)))], N * .95 - 42, None
         if c == "z": return [S((0, X), (N * .88, X)), S((N * .88, X), (0, 0)), S((0, 0), (N * .92, 0))], N * .84, (N * .92, 0)
 
-    def ending(self, c, cls, edge, a):
-        """The join into the next letter, or a short tail at the end of a word. Returns the strokes and the start of the next letter."""
-        high = c in TOP
-        if not cls:
-            if high: return [], None
-            return [Stroke(a, ((a[0] + 46, 0), (a[0] + 74, 20), (a[0] + 92, 50)))], None
-        go = edge + (self.high if high else self.low)[cls]; (lx, ly), ang = self.land(cls, high)
-        b = (go + lx, ly); dx, dy = b[0] - a[0], b[1] - a[1]; u, v = direction(ang)
-        if c == "f" and cls == "bar": return [Stroke(a, (go, self.X))], go
+    def join(self, c, cls, edge, a, st):
+        """Carry the letter's last stroke on into the next letter, as a pen does: it eases off as it leaves the letter, is lightest on the
+        way up and presses again as it meets the next letter. Changes the strokes `st` and returns the start of the next letter."""
+        X, N, high = self.X, self.N, c in TOP
+        go = edge + (self.high if high else self.low)[cls]
+        if c == "f" and cls == "bar":                        # one stroke crosses both letters, as in tt
+            st.append(Stroke(a, (go, X))); return go
+        (lx, ly), ang = self.land(cls, high)
+        b = (go + lx, ly); u, v = direction(ang); s = st[-1]; start = a; first = 1
+        ease = 0                                             # how early the pen eases off: above 0 in the last part of the letter, below 0 in the join
         if high:
-            n = math.hypot(dx, dy); p, q = direction(-62 if cls == "eye" else -8 if cls == "bar" else -34)
-            c1, c2 = (a[0] + p * n * .42, a[1] + q * n * .42), (b[0] - u * n * .40, b[1] - v * n * .40)
+            way = -30 if cls == "eye" else -14
+            if c in "vw":                                    # the last arm turns over at the top instead of stopping there
+                foot = s.parts.pop()[1]; ax, ay = vs._norm(vs._v(foot, a)); ease = .15
+                p = tuple(foot[k] + (a[k] - foot[k]) * .80 for k in (0, 1)); start = (edge + N * .10, X * .985)
+                s.parts += [("L", foot, p), ("C", p, (p[0] + ax * X * .13, p[1] + ay * X * .13), (start[0] - N * .07, start[1]), start, 2)]
+            elif c == "o":
+                start, first = self.on(64)[0], .78; s = Stroke(start); st.append(s); way = -50 if cls == "eye" else -24
+            else: way = -14 if cls == "eye" else -4
+            n = math.hypot(b[0] - start[0], b[1] - start[1]); p, q = direction(way)
+            c1, c2 = (start[0] + p * n * .40, start[1] + q * n * .40), (b[0] - u * n * .42, b[1] - v * n * .42)
         else:
-            n = min(.55 * math.hypot(dx, dy), dy / max(.2, v) * .72)
-            c1, c2 = (a[0] + dx * .55, 0), (b[0] - u * n, b[1] - v * n)
-        return [Stroke(a, (c1, c2, b), pieces=4)], go
+            s = next(q for q in st if q != "dot" and math.dist(q.path()[0][-1], a) < 1); wide = c in "ce"          # t: its upright, not its bar
+            dx, dy = b[0] - a[0], b[1] - a[1]; n = min(.60 * math.hypot(dx, dy), dy / v * .80)
+            c1, c2 = (a[0] + dx * (.50 if wide else .40), 0), (b[0] - u * n, b[1] - v * n)
+            ease = -.12 if wide else 0 if c in "kxz" else .45
+        s.parts.append(("C", start, c1, c2, b, 6))             # enough points to hold the changing width
+        parts, last, light = len(s.parts), 1 if cls == "bar" and high else .66, .62               # the pressure at the landing, and where it is lightest
+        thin = max(JOIN, JOIN_MIN / (2 * self.w)); soft = lambda z: z * z * (3 - 2 * z)
+
+        def narrow(t):
+            q = t * parts - (parts - 1)                      # 0 where the join starts, 1 where it lands
+            if q < light: return first + (thin - first) * soft(min(1, max(0, (q + ease) / (light + ease))))
+            return thin + (last - thin) * soft((q - light) / (1 - light))
+        s.narrow = narrow
+        return go
 
     def draw(self, c, cls=None, dotless=False):
         """Contours of a letter with its start at x = 0, on the baseline of the font but not slanted, and its advance from there."""
         st, edge, a = self.letter(c)
-        if cls == "tee": st = st + [Stroke((0, self.X), (self.low["bar"] + self.N * .40, self.X))]      # tt: one bar for both
-        end, go = self.ending(c, "bar" if cls == "tee" else cls, edge, a) if a else ([], None)
+        if cls: go = self.join(c, "bar" if cls == "tee" else cls, edge, a, st)
+        else:
+            go = edge + self.right
+            if a and c not in TOP:                           # a short tail at the end of a word
+                st.append(Stroke(a, ((a[0] + 46, 0), (a[0] + 74, 20), (a[0] + 92, 50)))); go = max(edge, a[0] + 47) + self.right
+        if cls == "tee": st.append(Stroke((0, self.X), (self.low["bar"] + self.N * .31, self.X)))      # tt: one stroke crosses both
         out = []
-        for s in st + end:
+        for s in st:
             out += s.outline(self.w, self.thin) if s != "dot" else [] if dotless else [DOT]
-        if go is None:
-            go = max(edge, a[0] + 92 - 45 if a and c not in TOP else 0) + self.right
         return out, go
 
     def middle(self, c):

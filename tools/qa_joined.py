@@ -6,7 +6,8 @@ At weights 200, 400 and 800, for every pair of small letters a-z, and every acce
 1 Joined    letters that join are one connected shape, and letters that don't are apart
 2 Forms     the plain form ends each word, and a join never comes from a letter in BREAK
 3 Open      the round part of a b d e g o p q stays open in every form
-4 Size      the web file is under LIMIT_KB
+4 Letters   every joined form keeps the letter as it is: the top half of the plain form is still there
+5 Size      the web file is under LIMIT_KB
 """
 import glob, os, sys, unicodedata
 from multiprocessing import Pool
@@ -21,6 +22,7 @@ from scipy.ndimage import label
 import build_joined as bj
 
 LIMIT_KB = 230
+KEEP = 0.94                      # share of the top half of a letter that its joined forms must cover
 OPEN = 1500                      # square units of white, at least, inside a round letter
 WEIGHTS = (200, 400, 800)
 
@@ -83,6 +85,14 @@ def check(job):
             pen = SkiaPen(gs); gs[n].draw(pen); white, k = label(~ink(pen.path))                 # the first one is the outside
             room = sorted((white == i).sum() / 0.2 ** 2 for i in range(1, k + 1))
             if k < 2 or room[-2] < OPEN: bad.append(f"{n} is closed up")
+    def top(n):
+        pen = SkiaPen(gs); gs[n].draw(pen); surface = skia.Surface(300, 160); cv = surface.getCanvas(); cv.scale(0.2, 0.2); cv.translate(200, -300)
+        cv.drawPath(pen.path, skia.Paint(AntiAlias=True)); return surface.makeImageSnapshot().toarray()[:, :, 3] > 90
+    for c in bj.AZ:
+        plain = top(c)
+        for n in (f"{c}.{k}" for k in (*bj.CLASSES, "tee") if f"{c}.{k}" in gs):
+            share = (plain & top(n)).sum() / plain.sum()
+            if share < KEEP: bad.append(f"{n} has lost part of its letter ({share:.0%} left)")
     return [f"{tag}: {b}" for b in bad], len(tests)
 
 

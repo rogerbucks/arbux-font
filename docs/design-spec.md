@@ -106,10 +106,12 @@ It covers small print too, with letters that are not joined and roomier spacing.
 
 - ✅ **Roger, 2026-12-26:** flowing school handwriting. The letters are drawn to join naturally, with a slight slant and smooth strokes. This replaces a first version that added thin joins to the letters of Arbux Sans.
 - ✅ **Roger, 2026-12-26:** the roomiest of three spacings.
+- ✅ **Roger, 2026-12-28:** thin joins, because joins as thick as the letters made it hard to see what was letter and what was join. They must look meant, as if a person were writing.
+- 💡 **Claude, 2026-12-28:** each join carries on the letter's last stroke. The pen eases off as it leaves, is lightest on the way up (`JOIN`, about a third of the pen) and presses again as it meets the next letter. v and w turn over at the top, and one stroke crosses both letters in tt and ff. The letters stay regular.
 - ✅ **Roger:** the joined r wasn't clear, so r doesn't join to the next letter.
 - 💡 **Claude:** the slant is 7°. A stroke gets a little thinner on its way up to the right, as a pen does (`THIN` in `tools/build_joined.py`). Stroke ends are round in every weight.
 - 💡 **Claude:** b g j p q s y don't join onwards either, as in many school styles. Letters that end on the baseline don't join to x and z, because the join would run along their own strokes.
-- 💡 **Claude:** o v w f join from the top and the rest from the baseline. tt shares one bar. Capitals stand alone, and a is the simple one.
+- 💡 **Claude:** o v w f join from the top and the rest from the baseline. Capitals stand alone, and a is the simple one.
 - 💡 **Claude:** there is no separate italic, because the font already slants.
 - 💡 **Claude:** Latin letters with their accents, and common symbols. Greek and Cyrillic are left out. Cyrillic has joined handwriting of its own and may follow.
 - 💡 **Claude:** ď ľ ť and ơ don't join onwards, because their mark stands where the join would run. ß þ ð ŋ are joined to from the left only. Rare letters such as æ and œ stand alone.
