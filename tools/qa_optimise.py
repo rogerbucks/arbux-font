@@ -213,8 +213,9 @@ def main(argv=None):
     ap.add_argument("--dir", default=f"{ROOT}/build/var")
     ap.add_argument("--before")
     ap.add_argument("--step", type=int, default=1)
+    ap.add_argument("--only", nargs="*", default=[""], help="fonts whose name holds one of these, such as Sans Narrow")
     a = ap.parse_args(argv)
-    jobs = [(b, a.dir, a.before or f"{a.dir}/unslimmed", a.step) for b in LIMIT_KB]
+    jobs = [(b, a.dir, a.before or f"{a.dir}/unslimmed", a.step) for b in LIMIT_KB if any(o in b for o in a.only)]
     failed = 0
     with ProcessPoolExecutor() as pool:
         for base, rows in pool.map(check, jobs):

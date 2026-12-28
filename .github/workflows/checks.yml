@@ -140,8 +140,10 @@ jobs:
         include:
           - name: Gaps and counters stay open in bold
             run: python tools/qa_separation.py
-          - name: Size, spacing and quality limits
-            run: python tools/qa_optimise.py
+          - name: Size, spacing and quality limits, Sans and Narrow
+            run: python tools/qa_optimise.py --only Sans Narrow
+          - name: Size, spacing and quality limits, Mono and Easy Read
+            run: python tools/qa_optimise.py --only Mono EasyRead
           - name: Nothing hidden, swapped or altered
             run: python tools/qa_integrity.py variable
           - name: Font Bakery, Sans
