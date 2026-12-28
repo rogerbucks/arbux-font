@@ -9,6 +9,7 @@ Latin, modern Greek and Cyrillic, and common symbols.
 import copy, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from multiprocessing import get_context
+from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 import glyphs                                # first: it loads the modules that add letters to it
 import accents, build_var as bv, extras, features, webfonts
 import more_marks as mm
@@ -73,15 +74,29 @@ def trim():
     for table in (G, mm.MARKS):
         for n in [n for n in table if n not in keep]:
             del table[n]
+    for u in [u for u in features.SHARED if u not in codes]:                      # rare characters that only borrow a drawing
+        del features.SHARED[u]
+    for n in [n for n, (u, _) in features.SPACES.items() if u not in codes]:       # blanks for music
+        del features.SPACES[n]
     for table in (accents.COMPOSITE, features.KERN_LIKE):
         for n in [n for n in table if n not in keep or table[n] not in keep]:
             del table[n]
     glyphs.GLYPH_ORDER[:] = [n for n in glyphs.GLYPH_ORDER if n in keep or n in (".notdef", "space") or n in features.SPACES]
 
 
+def wide_map(finalize):
+    """Hidden tag characters lie beyond U+FFFF and need a character map of their own (format 12). Sans has one because of its rarer letters."""
+    def run(font, *rest, **more):
+        if not any(t.format == 12 for t in font["cmap"].tables):
+            t = CmapSubtable.newSubtable(12); t.platformID, t.platEncID, t.language, t.cmap = 3, 10, 0, dict(font.getBestCmap())
+            font["cmap"].tables.append(t)
+        return finalize(font, *rest, **more)
+    return run
+
+
 def main(italic=False):
     trim(); keep_width(dict(bv.AIRYK)); bv.WGHT[800] = HEAVIEST
-    bv.FAMILY = "Arbux Narrow"
+    bv.FAMILY = "Arbux Narrow"; bv.finalize = wide_map(bv.finalize)
     bv.AIRYK.update(nw=bv.AIRYK["nw"] * LETTERS, capw=bv.AIRYK["capw"] * LETTERS, sb=bv.AIRYK["sb"] * SIDES)
     bv.main(italic)
 
