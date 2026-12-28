@@ -1,9 +1,6 @@
-```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}}}%%
-flowchart LR
-  A["✏️ Draw"] --> B["🔧 Build"] --> C["🤖 Check"] --> D["👀 Review"] --> E["📦 Release"]
-  D -- "fix" --> A
-```
+| ✏️ Draw | ➜ | 🔧 Build | ➜ | 🤖 Check | ➜ | 👀 Review | ➜ | 📦 Release |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Strokes, in code | | Every weight and size | | By computer | | By eye. A fault goes back to Draw | | For everyone |
 
 | Step | What happens | Who |
 |---|---|---|

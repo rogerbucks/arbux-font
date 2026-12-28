@@ -130,12 +130,9 @@ computers, and full-width letters.
 
 ## How it is made
 
-```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}}}%%
-flowchart LR
-  A["✏️ Draw<br>strokes, in code"] --> B["🔧 Build<br>every weight and size"] --> C["🤖 Check<br>by computer, on every change"] --> D["👀 Review<br>by eye, then by readers"] --> E["📦 Release"]
-  D -- "fix" --> A
-```
+| ✏️ Draw | ➜ | 🔧 Build | ➜ | 🤖 Check | ➜ | 👀 Review | ➜ | 📦 Release |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Strokes, in code | | Every weight and size | | By computer, on every change | | By eye, then by readers | | For everyone |
 
 Every glyph is drawn as centre-line strokes in `tools/`, and the build gives those strokes their thickness. One drawing gives every weight.
 The design is original from the first line: other fonts are measured for comparison, never copied.

@@ -11,11 +11,9 @@ Get them from [Releases](https://github.com/rogerbucks/arbux-font/releases/lates
 
 ## From drawing to finished
 
-```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}}}%%
-flowchart LR
-  A["1 Complete?<br>against Unicode's list"] --> B["2 Readable?<br>by text recognition"] --> C["3 Right shape?<br>against published fonts"] --> D["4 Real text?<br>joining and marks"] --> E["5 Native readers<br>approve it"] --> F["Joins the<br>main fonts"]
-```
+| 1 Complete? | ➜ | 2 Readable? | ➜ | 3 Right shape? | ➜ | 4 Real text? | ➜ | 5 Approved? | ➜ | 🎉 Finished |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Against Unicode's list | | By text recognition | | Against published fonts | | Joining and marks | | By native readers | | Joins the main fonts |
 
 All 195 are now waiting at step 5, and any step a script hasn't fully passed is listed with its weak spots. For ancient scripts, specialists take the
 place of native readers.
