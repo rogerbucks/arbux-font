@@ -52,7 +52,6 @@ def _lighter(fn, share=.87):
 
 
 LETTERS = {n: (u, _lighter(fn)) for n, (u, fn) in globals()["LETTERS"].items()}
-METRICS = (1360, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 QA = dict(

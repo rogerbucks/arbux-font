@@ -204,7 +204,7 @@ def square_script(module, script, width=(1.0, .58), join=False):
         for s in out:
             s.p.offset(60, -158)
         return out
-    module.update(LETTERS={f"uni{u:04X}": (u, lambda P, u=u: (draw(P, u), {})) for u in sorted(signs)}, MARKS={}, COMPOSED={}, SIDES={}, KERNED=[], METRICS=(950, -250),
+    module.update(LETTERS={f"uni{u:04X}": (u, lambda P, u=u: (draw(P, u), {})) for u in sorted(signs)}, MARKS={}, COMPOSED={}, SIDES={}, KERNED=[],
                   height=lambda P: P.xh, advance=lambda name: 1000, WORDS={u: w for u, (_, w) in sorted(signs.items())}, FORMS=dict.fromkeys(sorted(signs)))
     return module["FORMS"]
 

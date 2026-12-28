@@ -99,7 +99,6 @@ FORMS, NOTES = table("""
 """)
 ABOUT = "Runes are stems with slanting arms, as tall as capitals. A big dot on a stem changes the sound. The last ones are punctuation, numbers from old calendars, letters that Tolkien used and signs of the Franks Casket."
 alphabet(globals(), FORMS, words=NOTES, bold=0.78, depth=0.35, pairs=lambda a, b: False)
-METRICS = (1010, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 QA = dict(

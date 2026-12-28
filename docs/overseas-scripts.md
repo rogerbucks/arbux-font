@@ -38,8 +38,10 @@ repository. The built preview fonts are downloads, and old ones can be deleted a
 1. When the script is ready, run `python3 tools/check_script.py <name> --save`. It builds the font in `build/scripts/`, runs every check and lists its
    characters in `docs/preview-characters.txt`.
 2. If it names a new miss, fix it, or add `--list` and write the reason in `docs/known-misses/<name>.txt`.
-3. Commit the drawing, `docs/scripts/`, `docs/known-misses/` and `docs/preview-characters.txt` together, never the font. GitHub repeats the checks (`docs/checks.md`).
-4. After the merge, the next nightly run of the Previews workflow publishes the new font. To have it sooner: Actions, Previews, Run workflow, on `main`.
+3. A new script has the line height of Arbux Sans until its words are measured: run `python3 tools/previews.py get`, then `python3 tools/fit_lines.py`. If the
+   script's line in `tools/line_heights.txt` is not `even`, build it again.
+4. Commit the drawing, `docs/scripts/`, `docs/known-misses/` and `docs/preview-characters.txt` and `tools/line_heights.txt` together, never the font. GitHub repeats the checks (`docs/checks.md`).
+5. After the merge, the next nightly run of the Previews workflow publishes the new font. To have it sooner: Actions, Previews, Run workflow, on `main`.
 
 `python3 tools/previews.py get` puts the newest published set in `preview/` on your machine, for the gallery and other tools. Add script names to get only those.
 

@@ -60,7 +60,6 @@ FORMS, NOTES = table("""
 """)
 ABOUT = "Todhri letters are drawn like handwriting: most are as tall as capitals, some rise higher and some go below the line."
 alphabet(globals(), FORMS, words=NOTES, bold=0.85, high=0.86, depth=0.35, pairs=lambda a, b: a not in (0x105C1, 0x105C2, 0x105CC, 0x105CD, 0x105D4, 0x105DB, 0x105D9, 0x105E7, 0x105F3) and b not in (0x105D3, 0x105DF))
-METRICS = (1010, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 QA = dict(

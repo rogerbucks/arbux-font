@@ -9,7 +9,6 @@ from signs import HERE, load_once, parts, samples, sign_script, strokes
 
 SCRIPT = dict(tag="dupl", name="Duployan")
 GALLERY = ("Europe and the Caucasus", "A French shorthand of 1860, also used for Chinook Jargon in Canada. The letters of a word join into one line, and circles and hooks turn to fit", None)
-METRICS = (1320, -560)
 OPT = dict(width=(0.95, 0.7))
 FORMS = sign_script(globals(), "duployan", side=0.9, over=(0x1BC9E,), **OPT)
 JOINERS = (*range(0x1BCA0, 0x1BCA4), "over", "step.down", "step.up")      # overlap (2), step down, step up: nothing to see. In a word the rules put the named ones in their place

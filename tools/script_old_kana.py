@@ -10,7 +10,7 @@ from square import strokes, place, frame, inside, _sample, ADVANCE
 
 SCRIPT = dict(tag="kana", lang="ja", name="Old Kana", rtl=False)
 GALLERY = ("East Asia", "Japanese, before 1900", "\U0001B006\U0001B048\U0001B05B")
-MARKS, COMPOSED, SIDES, KERNED, METRICS = {}, {}, {}, [], (1000, -250)
+MARKS, COMPOSED, SIDES, KERNED = {}, {}, {}, []
 VERTICAL = True
 
 

@@ -81,7 +81,6 @@ MARKS_ = {
 ABOUT = "Khudawadi letters stand on the line and are as tall as capitals, without a line along the top. Vowel signs stand above, below, before or after the letter."
 alphabet(globals(), FORMS, words=NOTES, bold=0.8, high=0.95, depth=0.35, marks=MARKS_, pairs=lambda a, b: False)
 GALLERY = ("South Asia", None, "𑊻𑋩𑋣𑋏𑋠𑋔𑋠𑋏𑋢")
-METRICS = (1310, -480)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0x112BA, 0x112DF)]; _words += " " + " ".join(l + m for l in _c for m in _m) + " " + " ".join(l + chr(v) for l in _c for v in (0x112E0, 0x112E1, 0x112E2))

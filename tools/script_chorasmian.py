@@ -39,7 +39,6 @@ FORMS, NOTES = table("""
 ABOUT = "Chorasmian is written from right to left. Neighbouring letters join along the line and some change their shape when they do. Many letters never join to the left, and a few never join."
 alphabet(globals(), FORMS, words=NOTES, bold=0.72, high=0.85, depth=0.35)
 LEANING = 140                                              # see varstroke.py
-METRICS = (1110, -480)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 OWN = {                                                    # forms that are not the letter with a bar

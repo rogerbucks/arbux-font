@@ -8,7 +8,6 @@ import stacked
 
 SCRIPT = dict(tag="tutg", lang="tcy-Tutg", name="Tulu Tigalari")
 GALLERY = ("South Asia", "Tulu, Kannada and Sanskrit in older manuscripts", "𑎡𑎻𑎳𑎻")
-METRICS = (1500, -1010)
 SPACE = 0.80
 UNSEEN_OK = True                                           # some rare signs are in no published font: they are listed at the top of the description
 

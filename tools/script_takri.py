@@ -79,7 +79,6 @@ MARKS_ = {
 }
 ABOUT = "Takri letters stand on the line and are as tall as capitals. Some have a bar along the top, but the bars do not join. Vowel signs stand above, below, before or after the letter."
 alphabet(globals(), FORMS, words=NOTES, bold=0.72, depth=0.35, marks=MARKS_, pairs=lambda a, b: False, stack=(0x116B6, [0x116A3, 0x116A4], 0.55, {0x116A3: "G M .42 .94 C .16 .86 .06 .62 .06 .44 C .06 .2 .2 .06 .42 .06 C .68 .06 .86 .26 1.0 .56", 0x116A4: "G M .72 .98 C .74 .74 .6 .5 .34 .5 C .16 .5 .06 .58 .06 .7 C .06 .84 .2 .9 .4 .88 C .7 .84 .9 .6 1.1 .3"}))
-METRICS = (1410, -480)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0x1168A, 0x116AB)]; _words += " " + " ".join(l + m for l in _c for m in _m) + " " + " ".join(l + chr(v) for l in _c for v in (0x116AC, 0x116AE, 0x116AF)) + " " + " ".join(l + chr(0x116B6) + r for l in _c for r in "𑚣𑚤") + " " + " ".join(chr(u) + chr(0x116AB) for u in range(0x11680, 0x1168A))

@@ -6,7 +6,6 @@ from signs import samples, sign_script
 
 SCRIPT = dict(tag="copt", name="Coptic Numbers")
 GALLERY = ("Africa", "Epact numbers of Coptic scribes in Egypt, used for dates and accounts", None)
-METRICS = (1050, -350)
 OPT = dict(high=1.0, width=(1.0, .6))
 FORMS = sign_script(globals(), "copticnumbers", side=0.9, under=(0x102E0,), **OPT)
 ABOUT = "The numbers are small letters written fast in one line. A stroke below a number makes it a thousand."

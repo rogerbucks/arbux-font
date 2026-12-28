@@ -178,7 +178,6 @@ _ON_STEM = [0x11A52, 0x11A53, 0x11A59, 0x11A5A, 0x11A5B, *range(0x11A8A, 0x11A96
 MARKS.update({f"uni{u:04X}.join": (None, "bot", MARKS[f"uni{u:04X}"][2]) for u in _ON_STEM})
 _LOWS = " ".join(n for n in MARKS if n.endswith(".low"))
 FEATURES += "feature psts {\n" + "".join(f" sub [{_LOWS}] uni{u:04X}' by uni{u:04X}.join;\n" for u in _ON_STEM) + "} psts;\n"
-METRICS = (1510, -810)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in (0x11A50, *range(0x11A5C, 0x11A84))]; _words += " " + " ".join(l + m for l in _c for m in _m) + " " + " ".join(l + chr(0x11A99) + _c[1 + (i * 7 + j) % 40] + v for i, l in enumerate(_c[1:]) for j, v in enumerate(("", chr(0x11A51), chr(0x11A52))))

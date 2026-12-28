@@ -536,7 +536,6 @@ MARKS_ = {
 }
 ABOUT = "Each Ethiopic sign is a consonant with its vowel. The vowel changes the sign in a regular way: an arm for u, a foot for i, a shorter leg for a, a bowl for e. A roof on top turns s into sh, or t into ch."
 alphabet(globals(), FORMS, words=NOTES, bold=0.68, depth=0.15, marks=MARKS_, pairs=lambda a, b: False)
-METRICS = (1150, -300)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (11, 1), (17, 2))[:2 + i % 3]) for i in range(len(_l)))
 _words += " " + " ".join(l + chr(m) for l in _l[::9] for m in MARKS_)

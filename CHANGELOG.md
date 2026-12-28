@@ -16,6 +16,7 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **Steadier web pages:** `arbux.css` has a stand-in for each font, a font the device already has, scaled to fit. Paragraphs then rarely change height when Arbux arrives: about 8 in 100 in our test, against 87.
 - **Chinese characters follow the language of the text.** The previews Chinese 1 to 5 now hold the forms of Taiwan, Japan and Korea beside those of China, 3,900 drawings more, for characters such as 直, 骨, 令 and 角. Before, they mixed the styles. Not checked by native readers yet.
 - **Chinese, Japanese and Korean previews carry the measures of vertical text,** and have the underline of Arbux Sans and a taller line, 1.405 times the size, so that nothing is cut off.
+- **The previews of other writing systems share seven line heights** instead of 64, so lines stay even when a page mixes scripts, and long tails no longer leave the line. Their underlines are clear of the letters too.
 - **Arbux Joined is redrawn** with the upright, narrower letters of semi-joined school handwriting. The joins are a little lighter than the letters and end where the pen starts the next letter, and r joins on. Letters of one language, such as ß, þ, æ, œ and ł, follow the handwriting taught in that country's schools.
 - **Look-alike letters now block a change on GitHub** instead of only warning.
 - **Kerning for Greek, Cyrillic, curly quotes, hyphens and dashes.** Pairs such as ГА, Тд, Γα, “A and T-shirt had gaps; they now close up the way LA, To and "A do. Latin pairs are unchanged.

@@ -125,7 +125,6 @@ def _thin(fn, share):
 
 for _u in range(0x115CA, 0x115D8):                          # the section marks are ornaments with many lines: thinner strokes, only a little bolder in bold
     LETTERS[f"uni{_u:04X}"] = (_u, _thin(LETTERS[f"uni{_u:04X}"][1], 0.36 if _u == 0x115D4 else 0.52))
-METRICS = (1310, -480)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0x1158E, 0x115AF)]; _words += " " + " ".join(l + m for l in _c for m in _m) + " " + " ".join(l + chr(v) for l in _c for v in (0x115AF, 0x115B0, 0x115B1, 0x115B8, 0x115B9, 0x115BE)) + " " + " ".join(a + chr(0x115BF) + b for i, a in enumerate(_c) for b in (_c[(i * 7 + 3) % 33], chr(0x115A8), chr(0x115A7)))

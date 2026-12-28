@@ -50,7 +50,6 @@ MARKS_ = {
 }
 ABOUT = "Mahajani letters have no line along the top and are as tall as capitals; many have a short stem or tail that leans. Vowels are letters, and one dot stands below."
 alphabet(globals(), FORMS, words=NOTES, bold=0.8, depth=0.35, marks=MARKS_, pairs=lambda a, b: False)
-METRICS = (1110, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _words += " " + " ".join(l + m for l in _l[:35] if l != "᜕" for m in _m)

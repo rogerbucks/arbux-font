@@ -37,7 +37,6 @@ FORMS, NOTES = table("""
 """)
 ABOUT = "Gothic letters are as tall as capitals and look like Greek and Latin ones. Some have a stem that rises above the others or goes below the line."
 alphabet(globals(), FORMS, words=NOTES, bold=0.85, depth=0.35, pairs=lambda a, b: a not in (0x1033E, 0x10343, 0x10346))
-METRICS = (1110, -460)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 QA = dict(

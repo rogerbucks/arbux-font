@@ -42,7 +42,6 @@ FORMS, NOTES = table("""
 """)
 ABOUT = "Old North Arabian letters are made of leaning strokes, rings and gates, as tall as capitals, written from right to left. They were cut into rock in many styles; Unicode shows one of them. The last three signs are numbers."
 alphabet(globals(), FORMS, words=NOTES, bold=0.8, depth=0.35, pairs=lambda a, b: False)
-METRICS = (1010, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 QA = dict(

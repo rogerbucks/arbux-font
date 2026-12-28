@@ -55,7 +55,6 @@ MARKS_ = {
 }
 ABOUT = "Syloti Nagri letters hang from a line that runs along the top of the whole word, and are as tall as capitals."
 alphabet(globals(), FORMS, words=NOTES, bold=0.78, high=0.98, depth=0.35, marks=MARKS_, pairs=lambda a, b: False, always=tuple(u for u, t in FORMS.items() if "J " in t))
-METRICS = (1310, -480)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [chr(u) for u in range(0xA807, 0xA823) if u != 0xA80B]; _words += " " + " ".join(l + m for l in _c for m in _m)

@@ -10,7 +10,6 @@ import stacked
 
 SCRIPT = dict(tag="mym2", lang="my")
 GALLERY = ("Asia", "Burmese, Mon, Karen, Shan and others", "မြန်မာ")
-METRICS = (1140, -600)
 SPACE = 0.80
 JOINERS = (0x200B, 0x200C, 0x200D)
 

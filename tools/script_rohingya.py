@@ -60,7 +60,6 @@ MARKS_ = {
 }
 ABOUT = "Hanifi Rohingya letters stand on a line that runs to the left, and join their neighbours along it, from right to left. Four signs stand above."
 alphabet(globals(), FORMS, words=NOTES, bold=0.8, depth=0.35, marks=MARKS_)
-METRICS = (1060, -330)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 _m = [chr(u) for u in MARKS_]; _c = [c for c in _l if c.isalpha()]; _words += " " + " ".join("".join(l + _m[(i * 3 + j) % len(_m)] for j, l in enumerate(_c[i:i + 3])) for i in range(0, 36, 2))

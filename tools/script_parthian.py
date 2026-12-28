@@ -40,7 +40,6 @@ FORMS, NOTES = table("""
 """)
 ABOUT = "Inscriptional Parthian runs from right to left. Its letters are flat bars that bend down to the left, round bows and plain stems, as tall as capitals; some rise higher or go below the line. The last eight characters are numbers."
 alphabet(globals(), FORMS, words=NOTES, bold=0.8, high=0.86, depth=0.35, pairs=lambda a, b: False)
-METRICS = (1110, -410)
 _l = [chr(u) for u in FORMS]
 _words = " ".join("".join(_l[(i * a + b) % len(_l)] for a, b in ((1, 0), (7, 3), (5, 1), (3, 2))[:2 + i % 3]) for i in range(len(_l)))
 QA = dict(
