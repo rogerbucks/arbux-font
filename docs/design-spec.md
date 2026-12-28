@@ -328,6 +328,9 @@ small print values. None of them has been tested with readers. Sizes are at 100%
   reason Greek and Cyrillic letters no longer tuck in next to a full stop or comma on web pages. Every file with letters has the usual
   accents, because a browser draws a letter and its accent from one file. The installable fonts hold everything in one file.
   Single-weight web files and the Obsidian theme hold the first character set in one file, without the groups that came later.
+- ✅ **Roger, 2026-12-28:** single letters are offered as artwork for logos, through a letter picker page: find a letter, choose its weight, copy
+  or download it as an SVG. 💡 **Claude:** it takes the shapes from the fonts in `fonts/variable/`, in the design for large sizes, as one outline with
+  no overlaps, and holds the everyday letters, Greek, Cyrillic and the common symbols of Sans, Easy Read, Mono and Joined. How to refresh it: `releases.md`.
 - ✅ **Roger:** in Obsidian, Arbux is **its own theme**, separate from the ThoughtKnot plug-in.
   Install steps are in `obsidian/README.md`. This replaces the plan in `thoughtknot-integration.md`.
 

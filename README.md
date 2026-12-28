@@ -174,6 +174,7 @@ python3 tools/build_release.py          # checks the fonts and packs the release
 python3 tools/make_readme.py            # this page's pictures and facts, drawn from fonts/; runs in build_all
 python3 tools/make_test_page.py         # specimens/test.html
 python3 tools/make_symbols_page.py build/var "label" build/symbols.html   # every symbol inside a sentence
+python3 tools/make_letter_picker.py     # build/picker/: every letter as an SVG, on a page to pick from
 python3 tools/qa_confusables.py         # letters that must never look alike
 python3 tools/qa_optimise.py            # size, spacing and quality limits (docs/optimisation-standard.md)
 python3 tools/qa_separation.py          # ExtraBold keeps parts apart and counters open (every glyph, 8-72px); runs in build_all

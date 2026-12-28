@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arbux letter picker</title>
+<meta name="claude:search" content="Letter picker for the Arbux fonts. Find a letter, figure or sign, choose the font, weight, slant and colour, then copy it or download it as an SVG for a logo or artwork. One large letter on a white artboard in a red panel, beside a searchable grid of every character. Also called a glyph browser, character map or letter to SVG tool.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Arbux Sans";src:url(ArbuxSans.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1412);--ink:light-dark(#1f1a18,#f6efec);--soft:light-dark(#6a5d58,#b9aaa4);
+--tile:light-dark(#f6f1ef,#2a201d);--hover:light-dark(#ecdfda,#3d2e29);--red:light-dark(#c2351d,#9a2a17);--deep:light-dark(#98260f,#74200f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Arbux Sans",system-ui,sans-serif;display:grid;
+grid-template:minmax(0,1fr) auto/minmax(320px,42%) minmax(0,1fr);grid-template-areas:"stage find" "tools find";overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+
+#stage,#tools{background:var(--red);color:#fff;padding-inline:clamp(16px,2.4vw,36px)}
+#stage{grid-area:stage;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding-block:20px 12px}
+h1{font-size:22px;line-height:1.1;font-weight:600;margin:0}
+#board{background:#fff;border-radius:6px;display:grid;position:relative;overflow:hidden}
+#board.night{background:#1f1a18}
+#board svg{position:absolute;inset:0;width:100%;height:100%;padding:9%}
+#what{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+#name{font-weight:600}#name::first-letter{text-transform:uppercase}
+#code{flex:none;font-size:14px}
+
+#tools{grid-area:tools;display:grid;gap:12px;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+fieldset{border:0;margin:0;padding:0}
+#fonts{display:flex;flex-wrap:wrap;background:var(--deep);border-radius:8px;padding:4px;gap:2px}
+#fonts label{flex:1 0 auto;text-align:center;border-radius:5px;padding:0 8px;line-height:44px;cursor:pointer;white-space:nowrap}
+#fonts label:has(:checked){background:#fff;color:#98260f;font-weight:600}
+#fonts label:has(:focus-visible){outline:3px solid #fff}
+#weightrow{display:grid;grid-template-columns:auto minmax(0,1fr) 88px;gap:14px;align-items:center}
+#weight{accent-color:#fff;height:44px;width:100%;margin:0;cursor:pointer}
+#weightname{font-weight:600;text-align:right}
+#more{display:flex;flex-wrap:wrap;gap:4px 20px}
+#more label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+#more input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:#1f1a18;color-scheme:light}
+#colour{width:36px;height:36px;padding:0;border:2px solid #fff;border-radius:50%;background:none;cursor:pointer;overflow:hidden}
+#colour::-webkit-color-swatch-wrapper{padding:0}#colour::-webkit-color-swatch{border:0}#colour::-moz-color-swatch{border:0}
+#go{display:flex;gap:10px}
+#go button{flex:1 1 auto;min-height:48px;border-radius:8px;font-weight:600;padding:0 4px;white-space:nowrap;border:2px solid #fff}
+#go .main{background:#fff;color:#98260f}#go button:active{translate:0 1px}
+
+#find{grid-area:find;display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+#top{padding:20px clamp(16px,2.4vw,32px) 0}
+#q{width:100%;height:48px;border:2px solid var(--soft);border-radius:8px;background:var(--bg);padding:0 14px}
+#q:focus{outline:0;border-color:var(--red)}
+#sets{display:flex;gap:4px;overflow-x:auto;padding:8px clamp(16px,2.4vw,32px);scrollbar-width:none}
+#sets button{flex:none;min-height:44px;padding:0 12px;border-radius:8px;color:var(--soft)}
+#sets button:hover{background:var(--tile);color:var(--ink)}
+#list{overflow-y:auto;padding:4px clamp(16px,2.4vw,32px) 32px;overscroll-behavior:contain;position:relative}
+h2{font-size:16px;font-weight:600;margin:20px 0 10px}section:first-child h2{margin-top:4px}
+section{content-visibility:auto;contain-intrinsic-size:auto 600px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.grid button{aspect-ratio:1;background:var(--tile);border-radius:6px;padding:0}
+.grid button:hover{background:var(--hover)}
+.grid button[aria-pressed=true]{background:var(--red);color:#fff}
+.grid :focus-visible{outline-color:var(--ink)}
+.grid svg{width:100%;height:100%;display:block;pointer-events:none}
+#none{margin:32px 0;color:var(--soft)}
+#foot{color:var(--soft);font-size:14px;margin:32px 0 0;max-width:62ch}
+#say{position:fixed;top:16px;left:50%;translate:-50% -90px;background:#1f1a18;color:#fff;padding:12px 18px;border-radius:8px;transition:translate .2s;z-index:3;width:max-content;max-width:calc(100vw - 32px)}
+#say.on{translate:-50% 0}
+@media(prefers-reduced-motion:reduce){#say{transition:none}}
+
+@media(max-width:699px){
+body{grid-template:minmax(150px,27%) minmax(0,1fr) auto/minmax(0,1fr);grid-template-areas:"stage" "find" "tools"}
+#stage{padding-block:12px 10px;gap:8px}h1{font-size:17px}#board svg{padding:12px}
+#top{padding-top:12px}#sets{padding-block:4px}
+#tools{gap:4px;padding-top:10px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.grid{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
+#more{justify-content:space-between;gap:0 6px;font-size:15px}#more label{gap:6px}#colour{width:32px;height:32px}
+}
+@media(min-width:700px){#tools{padding-top:4px}}
+@media(max-height:560px) and (min-width:700px){#tools{gap:2px}#stage{padding-block:10px 4px;gap:6px}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <h1>Arbux letter picker</h1>
+  <div id="board"><svg id="art" role="img" aria-labelledby="name"></svg></div>
+  <div id="what"><span id="name" aria-live="polite">Loading the letters</span><span id="code"></span></div>
+</main>
+<div id="find">
+  <div id="top"><label class="sr" for="q">Find a letter</label><input id="q" type="search" placeholder="Find g, é, ampersand or arrow" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <nav id="sets" aria-label="Go to a group"></nav>
+  <div id="list"><div id="groups"></div><p id="none" hidden></p>
+    <p id="foot">Letters you copy or download are yours to use in logos and artwork, including commercial work. The fonts themselves are under the SIL Open Font License. <span id="version"></span></p></div>
+</div>
+<div id="tools">
+  <fieldset id="fonts"><legend class="sr">Font</legend></fieldset>
+  <div id="weightrow"><label for="weight">Weight</label><input id="weight" type="range" min="0" max="6" step="1" value="4"><output id="weightname" for="weight"></output></div>
+  <div id="more">
+    <label><input id="slant" type="checkbox">Slanted</label>
+    <label title="Every letter gets the same height, so several letters line up side by side"><input id="line" type="checkbox">Line up letters</label>
+    <label><input id="colour" type="color" value="#1f1a18">Colour</label>
+  </div>
+  <div id="go"><button id="save" class="main">Download SVG</button><button id="copy">Copy SVG</button></div>
+</div>
+<div id="say" role="status"></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const KEY = 'arbux-letter-picker';
+const now = {letter: 'a', family: 'Sans', weight: 4, slant: false, line: false, colour: '#1f1a18'};
+try { Object.assign(now, JSON.parse(localStorage.getItem(KEY)) || {}); } catch {}
+let info, shapes = {}, byLetter = new Map(), files = new Map(), tiles = new Map(), order = [], downloads, turn = 0, timer;
+
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(now)); } catch {} };
+const say = text => { $('say').textContent = text; $('say').classList.add('on'); clearTimeout(timer); timer = setTimeout(() => $('say').classList.remove('on'), 3500); };
+const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+const family = () => info.families.find(f => f.name === now.family) || info.families[0];
+const slanted = () => !!family().slanted && (now.slant || !family().upright);
+const styleKey = () => slanted() ? family().slanted : family().upright;
+const code = ch => 'U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+
+function load(name) {
+  if (!files.has(name)) files.set(name, fetch(name).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).catch(e => { files.delete(name); throw e; }));
+  return files.get(name);
+}
+
+// The visible box: tight around the letter, or the full line height so that letters line up
+function box([width, x0, y0, x1, y1]) {
+  if (!now.line) return [x0, y0, x1 - x0, y1 - y0];
+  const [up, down] = info.line, l = Math.min(0, x0), t = Math.min(-up, y0);
+  return [l, t, Math.max(width, x1) - l, Math.max(-down, y1) - t];
+}
+const tidy = v => +v.toFixed(1);
+
+function svgText() {
+  const s = shapes[now.letter], b = box(s).map(tidy);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b.join(' ')}" width="${b[2]}" height="${b[3]}">` +
+    `<title>${esc(byLetter.get(now.letter)[1])}</title><path fill="${now.colour}" d="${s[5]}"/></svg>\n`;
+}
+function fileName() {
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return ['arbux', slug(now.family), slug(info.weights[now.weight][1]), slanted() ? 'slanted' : '', slug(byLetter.get(now.letter)[1])].filter(Boolean).join('-') + '.svg';
+}
+
+function drawBoard() {
+  const s = shapes[now.letter];
+  $('art').setAttribute('viewBox', box(s).map(tidy).join(' '));
+  $('art').innerHTML = `<path d="${s[5]}"/>`;
+  $('art').firstChild.setAttribute('fill', now.colour);
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(now.colour.slice(i, i + 2), 16));
+  $('board').classList.toggle('night', r * .299 + g * .587 + b * .114 > 170);
+  $('name').textContent = byLetter.get(now.letter)[1];
+  $('code').textContent = code(now.letter);
+}
+function drawTiles() {
+  for (const [ch, b] of tiles) {
+    const s = shapes[ch]; b.hidden = !s;
+    if (!s) continue;
+    const w = s[3] - s[1], h = s[4] - s[2], side = Math.max(1500, w * 1.15, h * 1.15);          // one scale for all, except very wide or tall signs
+    const top = side > 1500 ? (s[2] + s[4]) / 2 - side / 2 : -350 - side / 2;
+    b.firstChild.setAttribute('viewBox', [(s[1] + s[3]) / 2 - side / 2, top, side, side].map(tidy).join(' '));
+    b.firstChild.firstChild.setAttribute('d', s[5]);
+  }
+}
+function mark() {
+  for (const [ch, b] of tiles) { const on = ch === now.letter; if (on !== (b.getAttribute('aria-pressed') === 'true')) b.setAttribute('aria-pressed', on); b.tabIndex = on ? 0 : -1; }
+  const first = [...tiles.values()].find(b => !b.hidden && !b.parentNode.parentNode.hidden), cur = tiles.get(now.letter);
+  if (first && (cur.hidden || cur.parentNode.parentNode.hidden || !cur.isConnected)) first.tabIndex = 0;
+}
+function drawControls() {
+  $('weight').value = now.weight; $('weightname').textContent = info.weights[now.weight][1];
+  $('weight').setAttribute('aria-valuetext', info.weights[now.weight][1]);
+  $('slant').checked = slanted(); $('slant').parentNode.hidden = !(family().slanted && family().upright);
+  $('line').checked = now.line; $('colour').value = now.colour;
+  for (const r of $('fonts').querySelectorAll('input')) r.checked = r.value === now.family;
+}
+
+async function restyle() {
+  drawControls(); keep();
+  const mine = ++turn;
+  try {
+    const got = await load(`shapes/${styleKey()}-${info.weights[now.weight][0]}.json`);
+    if (mine !== turn) return;
+    shapes = got;
+  } catch { if (mine === turn) say('That style did not load. Check your connection and choose it again.'); return; }
+  if (!shapes[now.letter]) { say(`${now.family} has no ${byLetter.get(now.letter)[1]}, so this is a small a.`); now.letter = 'a'; keep(); }
+  drawBoard(); drawTiles(); search();
+}
+
+function choose(ch, focus) {
+  now.letter = ch; keep(); drawBoard(); mark();
+  if (focus) { tiles.get(ch).focus({preventScroll: true}); tiles.get(ch).scrollIntoView({block: 'nearest'}); }
+}
+
+function search() {
+  const raw = $('q').value.trim(), words = raw.toLowerCase().split(/\s+/).filter(Boolean), one = [...raw.normalize('NFC')].length === 1 ? raw.normalize('NFC') : '';
+  const base = c => c.normalize('NFD')[0].toLowerCase();
+  let count = 0;
+  for (const s of $('groups').children) {
+    let any = false;
+    for (const b of s.lastChild.children) {
+      const [ch, name, , also] = byLetter.get(b.value);
+      const hit = !words.length || (one ? ch === one || base(ch) === one.toLowerCase() :
+        words.every(w => (' ' + name.toLowerCase() + ' ' + also + ' ' + code(ch).toLowerCase()).includes(' ' + w)));
+      b.hidden = !hit || !shapes[ch];
+      if (!b.hidden) { any = true; count++; }
+    }
+    s.hidden = !any;
+  }
+  $('sets').hidden = !!words.length;
+  $('none').hidden = !!count;
+  $('none').textContent = `Nothing in Arbux ${now.family} matches “${raw}”. Try the letter itself, or a word such as arrow, star or acute.`;
+  mark();
+}
+
+async function start() {
+  info = await load('letters.json');
+  byLetter = new Map(info.letters.map(l => [l[0], l]));
+  if (!byLetter.has(now.letter)) now.letter = 'a';
+  if (!(now.weight in info.weights)) now.weight = 4;
+  if (!/^#[0-9a-f]{6}$/i.test(now.colour)) now.colour = '#1f1a18';
+  now.family = family().name;
+  $('weight').max = info.weights.length - 1;
+  $('version').textContent = `Shapes from Arbux ${info.version}.`;
+  for (const f of info.families) {
+    const l = document.createElement('label'), r = document.createElement('input');
+    r.type = 'radio'; r.name = 'font'; r.value = f.name; r.className = 'sr'; r.id = 'font-' + f.name.replace(/\W/g, '');
+    l.append(r, f.name); l.style.position = 'relative'; $('fonts').append(l);
+  }
+  for (const set of info.sets) {
+    const mine = info.letters.filter(l => l[2] === set);
+    if (!mine.length) continue;
+    const s = document.createElement('section'), h = document.createElement('h2'), g = document.createElement('div'), jump = document.createElement('button');
+    h.textContent = set; g.className = 'grid';
+    for (const [ch, name] of mine) {
+      const b = document.createElement('button');
+      b.value = ch; b.title = name; b.tabIndex = -1; b.setAttribute('aria-label', name); b.setAttribute('aria-pressed', false);
+      b.innerHTML = '<svg aria-hidden="true"><path fill="currentColor"/></svg>';
+      tiles.set(ch, b); g.append(b);
+    }
+    s.append(h, g); $('groups').append(s);
+    jump.textContent = set; jump.onclick = () => s.scrollIntoView({block: 'start'}); $('sets').append(jump);
+  }
+  await restyle();
+}
+
+$('groups').addEventListener('click', e => { const b = e.target.closest('button'); if (b) choose(b.value); });
+$('groups').addEventListener('keydown', e => {
+  const b = e.target.closest('button'); if (!b || !/^(Arrow|Home|End)/.test(e.key)) return;
+  const all = [...tiles.values()].filter(t => !t.hidden && !t.closest('section').hidden), i = all.indexOf(b);
+  const across = getComputedStyle(b.parentNode).gridTemplateColumns.split(' ').length;
+  const to = {ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + across, ArrowUp: i - across, Home: 0, End: all.length - 1}[e.key];
+  e.preventDefault();
+  choose(all[Math.max(0, Math.min(all.length - 1, to))].value, true);
+});
+$('q').addEventListener('input', () => { search(); $('list').scrollTop = 0; });
+$('q').addEventListener('keydown', e => {           // Enter takes the first match
+  if (e.key !== 'Enter') return;
+  const typed = tiles.get($('q').value.trim().normalize('NFC')), b = typed && !typed.hidden ? typed : $('groups').querySelector('section:not([hidden]) button:not([hidden])');
+  if (b) choose(b.value);
+});
+$('fonts').addEventListener('change', e => { now.family = e.target.value; restyle(); });
+$('weight').addEventListener('input', e => { now.weight = +e.target.value; restyle(); });
+$('slant').addEventListener('change', e => { now.slant = e.target.checked; restyle(); });
+$('line').addEventListener('change', e => { now.line = e.target.checked; keep(); drawBoard(); });
+$('colour').addEventListener('input', e => { now.colour = e.target.value; keep(); drawBoard(); });
+
+$('copy').addEventListener('click', async () => {
+  if (!shapes[now.letter]) return;
+  try { await navigator.clipboard.writeText(svgText()); say('Copied. Paste it into your design app or web page.'); }
+  catch { say('Your browser blocked the copy. Use Download SVG instead.'); }
+});
+$('save').addEventListener('click', async () => {
+  if (!shapes[now.letter]) return;
+  const filename = fileName(), data = svgText();
+  if (!window.claude?.use) {                        // the page opened from a folder or another website
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type: 'image/svg+xml'})); a.download = filename;
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); return;
+  }
+  if (!downloads) return say('Downloads are not ready yet. Try again in a moment, or use Copy SVG.');
+  try { await downloads.save({filename, data}); say(`Saved as ${filename}`); }
+  catch { say('Not saved. You can try again, or use Copy SVG.'); }
+});
+window.claude?.use?.('downloads').then(d => {
+  downloads = d;
+  if (!d) { $('save').hidden = true; $('copy').className = 'main'; }
+});
+start().catch(() => { $('name').textContent = 'The letters did not load. Reload the page to try again.'; });
+}
+</script>
+</body>
+</html>
