@@ -40,10 +40,11 @@ them is wrong: fix it or ask Roger.
 |---|---|
 | Rounded, warm sans-serif with open shapes (direction "B Round") | ✅ Roger |
 | I, l and 1 never look alike, nor do O and 0 | ✅ Roger |
-| Sans 0 is plain and narrow. 8 is two stacked bowls. n has a smooth shoulder | ✅ Roger |
+| Sans 0 is plain and narrow: 420 wide in Regular, where 2 is 470 and O is 613. It was 390 until 2026-12-29, which looked thin beside a 2 (Roger: "Do your recommended wider 0"). Easy Read, Narrow and Math share it. Mono keeps its own. 8 is two stacked bowls. n has a smooth shoulder | ✅ Roger |
 | The dot on i and j is large and high enough to see when the letter stands alone | ✅ Roger |
 | Full stop, comma, colon, ! and ? have larger dots | ✅ Roger asked for the full stop; Claude matched the rest |
 | Parts that should be separate stay separate, even in the heaviest weight: the holes in a and e stay open, and the lower loop of g stays clear of its upper part | ✅ Roger |
+| In bold the tail of e ends lower (at 304 degrees in ExtraBold, 328 in Regular), so the opening under its bar stays open at every size. ə, æ and œ follow | 💡 Claude, 2026-12-29: once curves ended exactly on the line, the opening had shrunk from 22 to 14 thousandths, and to 2 in the smallest text |
 | The round part of d, g, a, q, b and p runs straight into the upright bar, with no knob at the join | ✅ Roger flagged d and g; Claude matched the rest |
 | Above Regular, stroke ends and outer corners are flat with Regular's corner size, instead of growing rounder, so bold looks less childish. The dots on i and j, full stops and other dots stay round | ✅ Roger chose the corner size; 💡 Claude kept the dots round |
 | Above Regular, the feet and tips of v, w, x, k, A, K and similar are cut level with the line | 💡 Claude |
@@ -56,7 +57,7 @@ them is wrong: fix it or ask Roger.
 | $ has one line all the way through the S. Above Regular the line is lighter than the S, or the four openings fill | ✅ Roger, 2026-12-28; lighter line 💡 Claude |
 | & is one motion: up the diagonal, round the top loop, down into the bowl | ✅ Roger, 2026-12-28 |
 | § is two linked hooks, one the other turned upside down; each ends on the other. It hangs a little below the line | ✅ Roger asked for the link, 2026-12-28; the shape is 💡 Claude's |
-| Fractions (½, and typed 1/2 with `frac`): the figures stand clear of the bar, and the bar leans about 30 degrees. A figure whose side runs along the bar stands further off, so its average gap looks like that of ½. The 4 of ¼ and ¾ stands exactly where the 2 of ½ stands, measured at the middle of the figure (Roger, 2026-12-29) (Mono: as far as the cell allows, and lighter in bold, so 6 8 9 0 stay open) | ✅ Roger, 2026-12-28 |
+| Fractions (½, and typed 1/2 with `frac`): the figures stand clear of the bar, and the bar leans about 30 degrees. A figure whose side runs along the bar stands further off, so its average gap looks like that of ½. The 4 of ¼ and ¾ stands exactly where the 2 of ½ stands, measured at the middle of the figure (Roger, 2026-12-29). The gap to the bar takes ‰ as its guide: at least 82 for a figure's nearest corner, against 113 for the round noughts of ‰ (Roger, 2026-12-29) (Mono: as far as the cell allows, and lighter in bold, so 6 8 9 0 stay open) | ✅ Roger, 2026-12-28 |
 | ‰ and ‱ have separate noughts. In Mono, ‰ and ‱ have thinner strokes and narrower noughts, so that they fit beside a bar of full height, as in the other fonts (✅ Roger, 2026-12-29: until then they stood under a short bar). % ‰ ‱ take less of the added bold weight, so the noughts stay open | ✅ Roger asked for separate noughts, 2026-12-28; the rest 💡 Claude |
 | Comma, ; and the curly quotes are one shape: the tail runs straight on from the side of the dot | ✅ Roger asked for “ and ‘, 2026-12-28; Claude matched the rest |
 | † and ‡ are raised: they hang from the height of the capitals and stop above the line. To Unicode they are plain punctuation, not superscripts | ✅ Roger, 2026-12-28; the height is 💡 Claude's |
@@ -74,7 +75,8 @@ them is wrong: fix it or ask Roger.
 | Mono 0 has a slash, for code | 💡 Claude |
 | The bar \| runs from above the tall letters to the foot of g, so that it is not taken for l in small light text | 💡 Claude, 2026-12-28 (review of 0.500) |
 | In Mono, the 0 gets narrower as the weight grows, and the bold 5 has a shorter flag and an upright neck, to keep O/0 and 5/S apart in the fixed cell. Small copies (fractions, raised figures) keep the old shapes, or their gaps would close | 💡 Claude, 2026-12-28 (review of 0.500) |
-| q ends in the curved foot of l, turned right on the line for tails, in every font but Joined and Micro: it is no mirror image of p, and tells itself from a and g. Letters that add to the stem of q (ꝗ ꝙ ʠ ȹ) and small copies (ⓠ) keep the stem straight, or the foot would run into the addition. ɋ and Ɋ end in a wider hook that turns up, so they differ from q | ✅ Roger, 2026-12-29; the exceptions 💡 Claude |
+| q flicks up at 45 degrees from a sharp point on the line for tails, in every font but Micro: it is no mirror image of p, and tells itself from a and g. A little air stands between flick and stem, "enough but no more at any size/thickness": 5% of the text size in light and Regular, 10% in ExtraBold (5% in Mono, where the letter is narrow), a third more in the small-size designs. The air sets the length of the flick, and in bold the flick is lighter than the stem to make room for it. A rounded point was tried and turned down: it made q look like a. Letters that add to the stem of q (ꝗ ꝙ ʠ ȹ) and small copies (ⓠ) keep the stem straight, or the flick would run into the addition. ɋ and Ɋ end in a wider hook that turns up, so they differ from q | ✅ Roger, 2026-12-29; the exceptions 💡 Claude |
+| d has no foot in Sans, Mono, Narrow and Math. Its upright ends straight on the line. In Easy Read it keeps its small tail | ✅ Roger, 2026-12-29: "Keep d as it is please." |
 | Arbux Micro's signs, such as * " & @ © and ½, are set pixel by pixel. Made from the outlines they filled up and read as lumps | 💡 Claude, 2026-12-29, after Roger asked about + and * |
 | Arbux Micro's capital I has both serifs. With the left ones only it read as J | 💡 Claude, 2026-12-28 (review of 0.500) |
 
@@ -111,19 +113,9 @@ the review, this one included. 💡 **Claude** chose the forms:
 measures every small letter, capital and figure in every font, weight and size, and stops the build when one ends anywhere else.
 All numbers are in thousandths of the text size.
 
-**Flat and pointed ends stand exactly on their line.** The lines in Sans, Narrow, Easy Read and Mono: baseline 0, x-height 562
-(Regular), capitals 700, ascender 750, descender −210.
-
-**Curves go 10 past the line (13 at 5 to 10px).** Reason: a curve touches the line at one point only, so at exactly the same height
-it looks smaller than a flat letter beside it. Type designers call this overshoot. The amount is the same for every letter, 💡 Claude.
-
-| Line | Exactly on it | Curve goes past it |
-|---|---|---|
-| Baseline | f h i k m n r v w x z, A B D E F H I K L M N P R T V W X Y Z, 1 2 4 7 | a b c d e l o s t u, C G J O S U, 0 3 5 6 8 9 |
-| x-height | u v w x y z | a c e g m n o p q r s |
-| Capitals | A B D E F H I J K L M N P R T U V W X Y Z, 1 4 5 7 | C G O Q S, 0 2 3 6 8 9 |
-| Ascender | b d h k l | f |
-| Descender | p y | g j q |
+✅ **Roger, 2026-12-29: every end stands exactly on its line,** flat, pointed or curved, in Sans, Narrow, Easy Read, Mono and Math. The lines: baseline 0, x-height 562
+(Regular), capitals 700, ascender 750, descender −210. Until then curves went 10 past every line, as in many fonts, so that they look as large as flat letters. On screen it showed as a step:
+in Vietnamese "thể" and "bản" the t, ể, b and ả stood lower than the h and n.
 
 **Ends that belong to no line:** the top of t, the dots of i and j, and the leg of Q, which goes through the bowl and 50 below the baseline.
 
@@ -133,14 +125,14 @@ it looks smaller than a flat letter beside it. Type designers call this overshoo
 |---|---|---|
 | Any letter | up to 1 | Points sit on whole units |
 | Mono, Medium to ExtraBold at 5 to 10px: tails of g j p q y | up to 6 deeper | The strokes are thinned to fit the cell, and the whole letter is stretched to its lines, tail included. Under a tenth of a pixel |
-| Joined: o, x and the tops of v and w | 2 to 4 past | The pen turns on the line itself and doesn't go past it, except where a stroke ends round at a slant. Capitals and figures are those of Sans and go 10 past |
+| Joined: x and the tops of v and w | 2 to 4 past | A stroke ends round at a slant. Capitals and figures are those of Sans |
 | Mono, ExtraBold: capitals with Greek breathings, and a few crowded rare signs | up to 20 short | Not on purpose: crowded signs are made lighter and end short: issue #298 |
 
 Joined has lines of its own: x-height 520, ascender 775, capitals 735, descender −222, the same in every weight.
 
 ### Design language
 
-✅ **Roger, 2026-12-29:** the letters have a design language; it is written down and the letters keep to it. The twelve rules, with pictures, are in
+✅ **Roger, 2026-12-29:** the letters have a design language; it is written down and the letters keep to it. The thirteen rules, with pictures, are in
 [design-language.md](design-language.md). `tools/qa_language.py` measures every Latin, Greek and Cyrillic letter against them.
 
 💡 **Claude, 2026-12-29,** made these letters follow the rules: g has the bowl of d and q (it was 2% narrower). a stays 2% narrower on purpose: with their bowl it came closer to o in the look-alike check, at 32px from 0.25 to 0.17. c, C and G open by the same 46 degrees. t has
@@ -168,14 +160,22 @@ It covers small print too, with letters that are not joined and roomier spacing.
   mostly to the word spaces. No reader has tested the amounts yet.
 - 💡 **Claude:** small sizes get the taller, slightly heavier small-size letters of Sans, plus the extra room. Apps that can't use variable fonts, and the
   single-weight files, keep the normal shapes at small sizes.
-- 💡 **Claude:** it has the first character set: Latin, modern Greek and Cyrillic, and common symbols. Phonetic letters stay out, because there the simple a (ɑ)
-  is a letter of its own.
+- 💡 **Claude:** it has the first character set: Latin, modern Greek and Cyrillic, and common symbols.
+- ✅ **Roger, 2026-12-29:** it also has the rarer letters of living languages, such as ƭ in Pular; so does Narrow. 💡 Claude: 169 letters,
+  listed with their languages in `tools/living_letters.txt` and in a web file of their own, so that everyday pages stay as light. They come from
+  Hyperglot, a list of the letters of living languages, and from the 529 languages of the review page. Historic and phonetic letters stay out.
 - 💡 **Claude:** font menus list Light, Regular, Medium and Bold, each with an italic. The names of the other weights would be too long for Word on Windows,
   which then swaps accented letters for another font. Web pages can still use every weight from 200 to 800.
 
 ### Arbux Joined
 
 ✅ **Roger, 2026-12-26:** a separate joined-up font for about 16px and up, with simple joins, generous spacing and the clear b d p q. Small print stays unjoined.
+
+⏳ **Changing. The font in this version is still the older upright one.** ✅ **Roger, 2026-12-29:** it "doesn't feel natural". It becomes two fonts,
+**Arbux Neat** (leans 3 degrees, nearly even pen) and **Arbux Quick** (leans 8 degrees, narrower, livelier); a style between the two was turned down.
+Joins to upright letters such as i and l meet them near the bottom when the letter before ends low, as in Roger's own writing. 💡 Claude: at 40%
+of the x-height, for every letter that starts with a downstroke; the two names are working names. Roger is reviewing every join. The rules below
+stay in force where these don't change them.
 
 - ✅ **Roger, 2026-12-28:** the letter shapes of semi-joined school handwriting: upright, narrower, with a tail on y. This replaces the leaning, wider letters of 26 December. The drawings are our own.
 - ✅ **Roger, 2026-12-28:** f stands on the line with no tail below it. Its bar shows only a very short stub on the left, and most of it is on the right. This replaces the f with a tail.
@@ -249,6 +249,13 @@ It covers small print too, with letters that are not joined and roomier spacing.
 - ✅ **Roger:** large text is tighter, clearly so at 27pt and 36pt. 💡 **Claude** set the amounts. Mono keeps its fixed width.
 - ✅ **Roger, 2026-12-29:** the space taken off comes equally from the left and the right, so a letter stays in the middle of its width at every size.
 - ✅ **Roger:** letters stay wide at every size, with strong kerning (pair-by-pair spacing).
+- ✅ **Roger, 2026-12-29:** the gaps in a word are even, upright and slanted (seen in "freedoms"). 💡 Claude's reading: a slanted letter
+  stands exactly where its upright letter stands. It used to be centred, so the leaning top of d, f or l pushed the letter up to 60
+  units to the left. And kerning never makes two small letters tighter than n and o stand: e was moved in twice for one opening.
+  `tools/qa_rhythm.py` tests both.
+- ✅ **Roger, 2026-12-29:** figures keep their own widths, with even gaps ("2012 looks ... odd"). 💡 Claude: any two figures get
+  about the same room, by kerning of at most 36 thousandths of the text size (`figure_room` in `tools/spacing.py`). Near points
+  count more than far ones. `tnum` figures and Mono have one width and no kerning.
 - 💡 **Claude, 2026-12-28:** kerning also covers Greek, Cyrillic, curly quotes, hyphens, dashes and « ». It follows the
   same rules as Latin, so ГА, Тд, Γα, “A and T-shirt close up like LA, To and "A. Letters of two scripts are not kerned with each
   other. A dash only moves towards a letter whose whole side stands back (T, Г, 7), so it never slides into the mouth of c or E.

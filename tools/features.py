@@ -102,7 +102,7 @@ def _set_a():
         G[n] = (G[n][0], _own_a(n, G[n][1], tail))
 
 
-FOOTED = ("q", "uni051B", "uniFF51", "u107A5")            # q ԛ ｑ 𐞥 end in the curved foot of l (Roger, 2026-12-29)
+FOOTED = ("q", "uni051B", "uniFF51", "u107A5")            # q ԛ ｑ 𐞥 flick up from a sharp point (Roger, 2026-12-29)
 
 
 STEMMED = ("uni024B", "uni0239", "uni02A0", "uniA757", "uniA759", "uni24E0", "uni24AC", "u1DF34", "u1DFDF", "u1DFFD")      # and these take a q with a straight stem

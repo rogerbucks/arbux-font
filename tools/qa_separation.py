@@ -33,6 +33,7 @@ import glyphs  # noqa: F401  (fills NEW)
 from more_letters import NEW
 from fontTools.varLib.models import normalizeValue, piecewiseLinearMap
 from fontTools.pens.basePen import BasePen
+from fontTools.pens.recordingPen import DecomposingRecordingPen
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KNOWN_FILE = os.path.join(ROOT, "tools", "qa_separation_known.txt")
@@ -153,6 +154,20 @@ def narrow(ink, d):
     return max((np.hypot(y.stop - y.start, x.stop - x.start) / d for y, x in ndimage.find_objects(lab)), default=0.0)
 
 
+def _points(gs, n):
+    pen = DecomposingRecordingPen(gs); gs[n].draw(pen)
+    return [op for op, _ in pen.value], np.array([p for _, pts in pen.value for p in pts if p is not None], float).reshape(-1, 2)
+
+
+def solid(ref, hv, n):
+    """One drawing at both weights. A slanted one may stand a unit further along, because letters are placed on whole units."""
+    (ops, a), (ops2, b) = _points(ref, n), _points(hv, n)
+    if ops != ops2 or a.shape != b.shape or not len(a):
+        return False
+    move = b - a
+    return bool(np.abs(move).max() <= 2 and np.ptp(move, axis=0).max() <= 1)
+
+
 def check(font_path, sizes, names=None):
     """sizes: px sizes that use the same drawing (by_design)."""
     vf = TTFont(font_path)
@@ -170,7 +185,7 @@ def check(font_path, sizes, names=None):
         wide = n.split(".")[0] in NEW
         judged = [s for s in sizes if s >= WIDE_FROM or not wide]
         a, b = (raster(ref, n), raster(hv, n)) if judged else (None, None)
-        if a is None or b is None or wide and np.array_equal(a, b):          # a solid picture, the same at every weight
+        if a is None or b is None or wide and (np.array_equal(a, b) or solid(ref, hv, n)):          # a solid picture, the same at every weight
             continue
         pa, ha, _, _ = topology(a)
         pb, hb, gap, cnt = topology(b)

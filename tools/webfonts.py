@@ -17,6 +17,7 @@ letters no longer tuck in next to a full stop, comma or quotation mark.
 The installable fonts (TTF, OTF) are never split. The single-weight WOFF2 files and the Obsidian theme hold FIRST in one file.
 """
 import io
+import os
 from itertools import product
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -64,7 +65,8 @@ GROUPS = [
 PARTS = [g[0] for g in GROUPS]
 FIRST = ["", *(g[0] for g in GROUPS if g[2] == "early")]       # together: the first character set
 LETTERS = {"Greek", "Cyrillic"}                                # groups that also carry the usual accents
-SMALL = ("EasyRead", "Narrow")                                 # families with the first character set only
+SMALL = ("EasyRead", "Narrow")                                 # families with the first character set and LIVING
+LIVING = {int(line.split(";")[0], 16) for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "living_letters.txt"), encoding="utf8") if line[0] != "#"}      # rarer letters that living languages use
 UPRIGHT_ONLY = set()                                           # groups with no italic: italic text shows them upright
 
 
@@ -74,8 +76,8 @@ def part(woff2, name):
 
 
 def parts(woff2):
-    """The group files that go with an everyday web file, as (group, path). Easy Read and Narrow have the first character set only."""
-    return [(name, part(woff2, name)) for name in (FIRST[1:] if any(f in woff2 for f in SMALL) else PARTS) if not ("-Italic" in woff2 and name in UPRIGHT_ONLY)]
+    """The group files that go with an everyday web file, as (group, path). Easy Read and Narrow have the first character set and, in MoreLetters, LIVING."""
+    return [(name, part(woff2, name)) for name in ([*FIRST[1:], "MoreLetters"] if any(f in woff2 for f in SMALL) else PARTS) if not ("-Italic" in woff2 and name in UPRIGHT_ONLY)]
 
 
 def split(font):
@@ -102,6 +104,11 @@ def first(font):
     """The first character set, for files that hold everything in one: single weights and Obsidian."""
     groups = split(font)
     return set().union(*(groups[n] for n in FIRST))
+
+
+def small(font):
+    """What Easy Read and Narrow hold: the first character set and the letters of living languages."""
+    return first(font) | LIVING & set(font.getBestCmap())
 
 
 def write(src, out, codes):

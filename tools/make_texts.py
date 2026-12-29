@@ -53,7 +53,7 @@ def main():
         kind = named.get(main_key) if main_key else ("Greek" if any("GREEK SMALL" in unicodedata.name(c, "") for c, _ in used.most_common(8)) else "Cyrillic" if sum(n for c, n in used.items() if "CYRILLIC" in unicodedata.name(c, "")) > sum(used.values()) / 2 else "Latin")
         if kind and kind.startswith("Chinese"): kind = "Japanese" if any("HIRAGANA" in unicodedata.name(c, "") for c in used) else "Chinese"
         no = sorted(c for c in used if ord(c) not in main_has and ord(c) not in script)
-        texts.append(dict(code=v("code"), name=v("name").strip("()").replace("Minjiang, ", "Chinese, Minjiang, "), dir=v("direction"), lang=v("bcp47"), kind=kind or "Other", font=main_key if main_key != "?" else None, also=sorted({script[ord(c)] for c in used if ord(c) not in main_has and ord(c) in script}), none="".join(no), p=p, used=used))
+        texts.append(dict(code=v("code"), name=re.sub(r"^\((.*)\)$", r"\1", v("name")).replace("Minjiang, ", "Chinese, Minjiang, ").replace("Cherokee (cased)", "Cherokee (small letters)").replace("Cherokee (uppercase)", "Cherokee (all capitals)"), dir=v("direction"), lang=v("bcp47"), kind=kind or "Other", font=main_key if main_key != "?" else None, also=sorted({script[ord(c)] for c in used if ord(c) not in main_has and ord(c) in script}), none="".join(no), p=p, used=used))
     # Order inside a writing system: the language that adds most new characters first, so that a few texts show nearly all of them
     seen = set(); by = collections.defaultdict(list)
     for t in texts: by[t["kind"]].append(t)

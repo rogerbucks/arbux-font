@@ -233,6 +233,7 @@ def master(wght, opsz, italic=False, grade=0):
         bx0, by0, bx1, by1 = vs.bounds(cs)
         side = FIXED.get(name, (1, 0.5))[1]
         dx = cells(name) / 2 if side is None else cells(name) * side - (bx1 - bx0) / 2 - bx0
+        if lean and side is not None: dx += bv.lean_aside(cs, p)  # stand where the upright letter stands, not centred by its leaning top
         if scale_as != name:
             dx = middle.get(scale_as, dx)                       # the letter stands where its plain letter stands, whatever its accent
         middle[name] = dx

@@ -15,6 +15,7 @@ Overlaps are kept (OVERLAP_SIMPLE flag); the static fonts remove them.
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.fontBuilder import FontBuilder
+from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, SourceDescriptor, InstanceDescriptor
@@ -25,6 +26,7 @@ from glyphs import G, GLYPH_ORDER, P, LINE_TOP, LINE_BOTTOM
 from build_caption import TEXT, CAPTION, MICRO
 from build_weights_demo import AIRYK
 import math
+import pathops
 import skia
 from skeleton import Dot
 import varstroke as vs
@@ -47,7 +49,7 @@ MONO_WGHT = WGHT
 CORNER_W = 66                      # bold corner size: the old Regular's, so ExtraBold is unchanged
 # Small sizes (Roger 2026-12-22, Option 2 shapes): tall letters (h d l) stand taller and small letters a little
 # lower, so h is not read as n below 16px.
-OPSZ = {16: {}, 72: {}, 10: dict(xh=578, asc=775, ov=12), 5: dict(xh=590, asc=800, desc=MICRO["desc"], ov=14)}
+OPSZ = {16: {}, 72: {}, 10: dict(xh=578, asc=775), 5: dict(xh=590, asc=800, desc=MICRO["desc"])}
 MONO_OPSZ = OPSZ                   # Mono: same small-size shapes as Sans (Roger 2026-12-22)
 WADD = {16: 0, 72: 0, 10: 10, 5: 18}       # small sizes: a little heavier, added (not scaled) so bold stays sane
 # Display sizes (Roger: "slightly tighter on letters above 28pt", and a-d in "Reading"). The 72 master has the
@@ -112,6 +114,15 @@ def slant(strokes, P):
         else:
             s.p.transform(mt); out.append(s)
     return out
+
+
+def lean_aside(cs, P):
+    """How far to move a slanted outline, centred by its box, so that it stands where the upright letter stands. Centred, the
+    bowl of d slid 40 to the left, because its top leans over (Roger, 2026-12-29). Measured by standing the outline up again."""
+    t = math.tan(math.radians(SLANT)); path = pathops.Path()
+    vs.draw(cs, TransformPen(path.getPen(), (1, 0, -t, 1, t * P.xh / 2, 0)), nd=3)
+    a, _, b, _ = vs.bounds(cs); c, _, d, _ = path.bounds
+    return (a + b - c - d) / 2
 
 
 def slant_x(P):
@@ -179,9 +190,7 @@ def master(wght, opsz, ref, kern_pairs, italic=False, grade=0):
             dx = dxs[COMPOSITE[name]] + (adv0 - ref["metrics"][COMPOSITE[name]][0]) / 2
         else:
             lsb = lsb0 - ((xmax - xmin) - w0) / 2 - (0 if still else adv_tight / 2)  # centre in the advance at this size
-            dx = lsb - xmin
-            if lean and features.tailed(name, True):      # leaning moves the a's bowl but not its tail: keep the upright place, or the tail runs into the next letter
-                a, _, b, _ = _bounds(fn(p)[0]); c, _, d, _ = _bounds(st); dx += (c + d - a - b) / 2
+            dx = lsb - xmin + (lean_aside(cs, p) if lean else 0)
         dxs[name] = dx
         pen = TTGlyphPen(None)
         vs.draw(cs, pen, dx=dx, nd=5)                           # unrounded: kept for slim.py

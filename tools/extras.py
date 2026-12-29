@@ -108,7 +108,7 @@ def _beside(P, fig, sl, right, f=1.0):
     A side that runs along the slash (the 4 of ¼) looks closer than a corner at the same distance (the 2 of ½), so the
     gap also has a smallest average over the height of the figure, in which the narrow parts count most."""
     (ax_, ay), (bx, by) = [(q.x(), q.y()) for q in sl.p.getPoints(2)]
-    t = (bx - ax_) / (by - ay); need = (P.W * 0.80 + clear(P) * (0.5 if f < 1 else 0.75) + grow(P, 0.35 if f < 1 else 0.7)) / f * math.hypot(1, t * f)     # along the line of writing
+    t = (bx - ax_) / (by - ay); need = (P.W * 0.80 + (30 if f < 1 else 82) + grow(P, 0.05 if f < 1 else 0.2)) / f * math.hypot(1, t * f)     # along the line of writing; nearly as open as ‰ (Roger, 2026-12-29)
     near = []
     for s in fig:
         me = skia.PathMeasure(s.p, False)

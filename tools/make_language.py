@@ -65,8 +65,8 @@ xl = [(0, "0"), (p.xh, r(p.xh)), (700, "700")]
 RULES = [
     ("One pen", f"Every letter is drawn with one round pen, {W} thick in Regular. Level, upright and slanting strokes are equally thick, and ends are round.",
      "Even strokes hold up at tiny sizes, where thin parts vanish first.", picture([("n", (0, 1), ""), ("e", (0,), ""), ("k", (0, 1, 2), ""), ("S", (0,), ""), ("A", (0, 1), "")])),
-    ("Lines", f"Flat and pointed ends stand exactly on the line: 0, {r(p.xh)} for small letters, 700 for capitals, 750 for tall letters, −210 for tails. Curves go 10 past it.",
-     "A curve that only touches a line looks too small beside a flat letter.", picture(C("H", "x", "o", "d", "g", "O"), [(0, "0"), (p.xh, r(p.xh)), (700, "700"), (750, "750"), (-210, "−210")])),
+    ("Lines", f"Flat and pointed ends stand exactly on the line: 0, {r(p.xh)} for small letters, 700 for capitals, 750 for tall letters, −210 for tails. Curves end on it too.",
+     "Many fonts let curves dip past the line, so that they look as large as flat letters. On screen that shows as a step between t and h, so Arbux does not.", picture(C("H", "x", "o", "d", "g", "O"), [(0, "0"), (p.xh, r(p.xh)), (700, "700"), (750, "750"), (-210, "−210")])),
     ("One bowl", f"b d g o p q share one round bowl, {r(bowl_w + W)} wide. The bowl of a is 2% narrower, which keeps it further from o. c and e are narrower too, because they are open on one side.",
      "Equal bowls give text an even rhythm. The stems and tails tell the letters apart.", picture([ALL("a", 1), ALL("b", 1), ALL("d", 1), ALL("g", 1), ("o", (0,), ""), ALL("p", 1), ALL("q", 1)])),
     ("One arch", f"n h m share one arch, and u is that arch turned round. n, h and u are equally wide ({r(n_w + W)}); m has two arches of 80%. r is the start of the arch.",
@@ -77,11 +77,13 @@ RULES = [
     ("Bars", f"Bars sit just above the middle in straight capitals (E H at {bar('E')}) and exactly in the middle of round ones (Θ Э Ю at 350). F, P and R go lower, A lowest, because they are open or wide below.",
      "The eye sees the middle a little too low, so a bar at half height looks as if it sags.",
      picture([("E", (1,), bar("E")), ("H", (2,), bar("H")), ("Θ", (1,), "350"), ("F", (1,), "350"), ("P", ((1, .55, 1),), r(ql.level("P", p, .3, .5))), ("R", ((1, .55, 1),), r(ql.level("R", p, .3, .5))), ("A", (1,), r(ql.level("A", p, .2, .4)))])),
-    ("Hooks, tails and feet", "f, j, g and ʃ end in a round hook. t and l end in one small foot, q in the same foot on the line for tails, and a in a smaller one. The bars of f and t are level, and so are those of ħ đ ƀ ђ ћ.",
+    ("Hooks, tails and feet", "f, j, g and ʃ end in a round hook. t and l end in one small foot, and a in a smaller one. q flicks up at 45 degrees from a sharp point, just long enough to leave a little air beside its stem. The bars of f and t are level, and so are those of ħ đ ƀ ђ ћ.",
      "Hooks and feet make l, t, i and a hard to mistake for each other, and q for p.",
-     picture([("f", ((0, .72, 1),), ""), ("j", ((0, .70, 1),), ""), ("g", ((0, .62, 1),), ""), ("ʃ", ((0, 0, .2), (0, .8, 1)), ""), ("t", ((0, .78, 1),), ""), ("l", ((0, .80, 1),), ""), ("q", ((0, .84, 1),), ""), ("a", ((0, .76, 1),), "")])),
+     picture([("f", ((0, .72, 1),), ""), ("j", ((0, .70, 1),), ""), ("g", ((0, .62, 1),), ""), ("ʃ", ((0, 0, .2), (0, .8, 1)), ""), ("t", ((0, .78, 1),), ""), ("l", ((0, .80, 1),), ""), ("q", ((0, .70, 1),), ""), ("a", ((0, .76, 1),), "")])),
     ("Dots", f"Two sizes: {r(2 * dot_i)} across on i and j, {r(2 * dot_p)} in punctuation. Both are wider than the pen.",
      "Dots are the first thing to disappear on a small screen.", picture([("i", (1,), ""), ("j", (1,), ""), (".", (0,), ""), (":", (0, 1), ""), ("!", (1,), ""), ("?", (1,), ""), (";", (0, 2), "")], gap=190)),
+    ("Even spacing", "The white between two letters is the same all along a word. No pair of small letters has less than nine tenths of the room between n and o. Any two figures get the same room, and each figure keeps its own width. A slanted letter stands exactly where its upright letter stands.",
+     "Uneven gaps make a word fall apart: in freedoms, a loose o reads as a break.", picture(C("f", "r", "e", "e", "d", "o", "m", "s"), gap=125)),
     ("Slants", "Slanting strokes are straight and come to a point on the line. Pairs lean alike: A V v y by about 20 degrees, X x by about 35, Z z by about 32.",
      "Similar angles make slanting letters look like one family beside the upright ones.", picture([("A", (0,), "21°"), ("V", (0,), "20°"), ("v", (0,), "21°"), ("y", (0, 1), "20 to 22°"), ("X", (0, 1), "34°"), ("x", (0, 1), "36°"), ("Z", ((0, .33, .67),), "31°")])),
     ("Widths", f"Capitals come in three widths: narrow (E F L), middle (H N U T, all {r(ql.size('H', p)[0] + W)}) and wide (O C G D). M and W are widest. Figures are as high as capitals.",
@@ -99,7 +101,7 @@ DIFFER = [
     ("Italic", "Leans 12 degrees. The leg of Q leans with it."),
     ("Rare letters", "A few follow another rule on purpose. `tools/qa_language.py` lists each one with its reason."),
 ]
-INTRO = "What makes a letter look like Arbux: twelve rules that every drawing follows. Numbers are in thousandths of the text size, for Sans Regular."
+INTRO = "What makes a letter look like Arbux: thirteen rules that every drawing follows. Numbers are in thousandths of the text size, for Sans Regular."
 STYLE = "<style>.i{fill:#12162b}.h{fill:none;stroke:#e8590c;stroke-linecap:round;stroke-linejoin:round}.l{stroke:#1746d1;stroke-width:4;fill:none}.m{stroke:#1746d1;stroke-width:8;fill:none}text{font:64px system-ui,sans-serif;fill:#1746d1}@media(prefers-color-scheme:dark){.i{fill:#eef0fb}.h{stroke:#ff8a3d}.l,.m{stroke:#a9bdff}text{fill:#a9bdff}}</style>"
 
 

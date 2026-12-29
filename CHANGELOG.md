@@ -22,17 +22,22 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **Letters in the middle of their space:** at large sizes in Sans, Narrow and Easy Read, letters sat about 1% of the text size too far right. The gaps between letters are unchanged.
 - **Bold Mono at full height:** in Medium to ExtraBold, letters such as A, H, M and m stopped a little short of the baseline and of their top line. Now they reach both.
 - **Accented letters match their plain letter:** in Arbux Mono, í, ĺ, ĵ, Ḿ, ŵ, ẅ and the Greek and Cyrillic letters like them had an older shape than i, l, j, M and w. In bold, Greek letters with two marks (ἄ, Ἄ) were a little light. Every accented letter is now tested against its plain letter.
-- **One design language:** twelve rules, written down with pictures in `docs/design-language.md`, and tested. About 120 letters, most of them rare, were brought in line, such as ß, Ω, &, £, З, ʃ, ħ and đ.
+- **One design language:** thirteen rules, written down with pictures in `docs/design-language.md`, and tested. About 120 letters, most of them rare, were brought in line, such as ß, Ω, &, £, З, ʃ, ħ and đ.
 - **Arbux Joined stands on the line:** v, w, r, f and x stopped a little short of the baseline, most in bold, and tails were less deep in bold than in light. Now every small letter reaches its lines in every weight.
 - **Signs redrawn as a pen would write them:** Q has a 45 degree leg, which leans with the letter in italic, the line of $ runs all the way through, & is one motion, the two curves of § link up, and “ ” ‘ ’ and commas are one shape instead of a dot with a stroke.
 - **Fractions you can read:** in ½, ¼, ¾ and the others, and in 1/2 with `frac`, the figures stand clear of a bar that leans, and the 4 of ¼ and ¾ stands where the 2 of ½ stands. ‰ and ‱ have separate noughts, in Arbux Mono too.
-- **A foot on q:** q ends in the curved foot of l, so it is no longer the mirror image of p. In Sans, Mono, Narrow, Math and Easy Read.
+- **Round letters stand on the line:** a, b, e, o, t, O, 3 and all other curves went 1% of the text size past every line. Next to n or h that showed as a step. Every letter, capital and figure now ends exactly on its line.
+- **A more open bold e:** the opening at the bottom of e was nearly closed in ExtraBold. Its tail is now shorter there.
+- **A flick on q:** the tail of q turns up in a sharp point, so it is no longer the mirror image of p, and it differs more from g. In Sans, Mono, Narrow, Math and Easy Read.
+- **Even gaps in slanted text:** tall letters such as d, f and l stood up to 6% of the text size too far left, which tore words like *freedoms* apart. Every slanted letter now stands where its upright letter stands. In upright text, e no longer stands closer to the next letter than o does.
+- **Even figures:** in years and prices such as 2012, every pair of figures now has about the same room, and the 0 is a little wider. Figures keep their own width. For columns, `tnum` still gives figures of one width.
+- **More languages in Easy Read and Narrow:** 169 rarer letters of living languages, such as Ɓ ɗ ƭ in Fula and ɣ ʋ in Ewe. Web pages load them only when they are used.
 - **Clear signs in Arbux Micro:** *, ", &, @, ©, ½ and about 40 others were lumps of pixels. They are redrawn pixel by pixel.
 - **Ɋ and ɋ have their own shape.** Ɋ looked the same as Q.
 - **† and ‡ are raised,** like the asterisk.
 - **Arbux Joined is redrawn** with the upright, narrower letters of semi-joined school handwriting. The joins are a little lighter than the letters and end where the pen starts the next letter. r joins on, and f has no tail. Letters of one language, such as ß, þ, æ, œ and ł, follow the handwriting taught in that country's schools.
 - **Letters that looked alike are further apart:** the bar | is taller than l, the bold 0 of Arbux Mono is narrower than O, its bold 5 differs more from S, and the capital I of Arbux Micro no longer reads as J.
-- **Better spacing in Greek and Cyrillic, and around curly quotes, hyphens and dashes.** Pairs such as ГА, Тд, Γα, “A and T-shirt had gaps. Pairs of Latin letters are unchanged.
+- **Better spacing in Greek and Cyrillic, and around curly quotes, hyphens and dashes.** Pairs such as ГА, Тд, Γα, “A and T-shirt had gaps. 
 - **Letter forms for Romanian, Catalan, Dutch, Turkish and Bulgarian,** used when the text says which language it is in.
 
 ### Numbers, underlines and dark backgrounds
