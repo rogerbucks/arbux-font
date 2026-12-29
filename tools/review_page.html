@@ -360,12 +360,13 @@ const rulesText=()=>{for(const b of document.querySelectorAll('.rl'))b.setAttrib
 // How far curves go past a line on purpose, as the o and O of the font do (docs/design-spec.md, "Where letters end")
 const past=(face,t)=>place()?0:Math.max(0,exact(/^[\p{Lu}\p{Nd}]/u.test(t)?'O':'o',face).d),PAST={'Baseline':-1,'x-height':1,'Capitals':1,'Ascender':1,'Descender':-1};
 const ends=x=>{                                            // in words: where the ends of a letter or number stand against the lines
-  if(place()||x.hidden||x.f||now.down||!/^[\p{L}\p{Nd}]$/u.test(x.t)||x.t.normalize('NFD')!==x.t||shownFam()==='micro')return '';
-  const face=css(x.fam),m=exact(x.t,face),o=past(face,x.t),on=[],over=[],odd=[],u=v=>Math.round(v*1000);
-  for(const [n,v] of linesOf(face,m)){const way=PAST[n];if(!way||way>0&&/[ij]/.test(x.t))continue;const d=u((way>0?m.a-v:v+m.d)),name=n==='Capitals'?'line for capitals':n.toLowerCase();
+  const whole=x.t.normalize('NFD'),c=[...whole][0];          // an accented letter stands where its plain letter stands
+  if(place()||x.hidden||x.f||now.down||!/^[\p{L}\p{Nd}]$/u.test(x.t)||!/^.\p{M}*$/u.test(whole)||shownFam()==='micro')return '';
+  const face=css(x.fam),m=exact(c,face),o=past(face,c),on=[],over=[],odd=[],u=v=>Math.round(v*1000);
+  for(const [n,v] of linesOf(face,m)){const way=PAST[n];if(!way||way>0&&/[ij]/.test(c))continue;const d=u((way>0?m.a-v:v+m.d)),name=n==='Capitals'?'line for capitals':n.toLowerCase();
     if(Math.abs(d)<=1)on.push(name);else if(o>.002&&Math.abs(d-u(o))<=1)over.push(name);else if(Math.abs(d)<=8)odd.push(`${Math.abs(d)} ${d>0?'past':'short of'} the ${name}`)}
   const and=l=>l.join(' and the '),t=[];if(on.length)t.push(`Exactly on the ${and(on)}.`);
-  if(over.length)t.push(`Goes ${u(o)} past the ${and(over)} on purpose: a curve that only touches a line looks too small.`);if(odd.length)t.push(`Ends ${odd.join(' and ')}.`);return t.join(' ')};
+  if(over.length)t.push(`Goes ${u(o)} past the ${and(over)} on purpose: a curve that only touches a line looks too small.`);if(odd.length)t.push(`Ends ${odd.join(' and ')}.`);return c===x.t||!t.length?t.join(' '):`The ${c} in it is the plain ${c}. `+t.join(' ')};
 const drawTiles=x=>{                                       // always three pictures of one size. A redrawn character has a fourth, below the notes, so that nothing moves
   const bare=v=>x.hidden||now.kind==='emoji'?v!=='shape':v==='outline'?!!x.f&&!x.f.startsWith('lang:'):v==='strokes'&&(!!place()||!!x.look||shownFam()==='micro'),kinds=st.pics.filter(v=>v!=='before'||changed);if(bare(kinds[0])){const i=kinds.findIndex(v=>!bare(v));[kinds[0],kinds[i]]=[kinds[i],kinds[0]]}      // an empty picture never takes the large box
   const fig=(v,i)=>`<figure><figcaption><span class="t"><b>${v==='shape'&&changed?'After':VIEWS[v]}</b><span class="n"></span></span>${i?'':`<button class="pc rl" title="Show or hide the font's lines and spaces">Lines</button><button class="ic" data-z="-" aria-label="Zoom out" title="Zoom out (−)">−</button><button class="pc" data-z="0" title="Show all of it (0)"></button><button class="ic" data-z="+" aria-label="Zoom in" title="Zoom in (+)">+</button><button class="ic" id="full" aria-label="Full screen" title="Full screen">⛶</button>`}</figcaption><button class="stage" data-v="${v}" aria-label="${VIEWS[v]}, ${i?'show large':'zoom in'}"></button></figure>`;

@@ -56,7 +56,7 @@ them is wrong: fix it or ask Roger.
 | $ has one line all the way through the S. Above Regular the line is lighter than the S, or the four openings fill | ✅ Roger, 2026-12-28; lighter line 💡 Claude |
 | & is one motion: up the diagonal, round the top loop, down into the bowl | ✅ Roger, 2026-12-28 |
 | § is two linked hooks, one the other turned upside down; each ends on the other. It hangs a little below the line | ✅ Roger asked for the link, 2026-12-28; the shape is 💡 Claude's |
-| Fractions (½, and typed 1/2 with `frac`): the figures stand clear of the bar, and the bar leans about 30 degrees (Mono: as far as the cell allows, and lighter in bold, so 6 8 9 0 stay open) | ✅ Roger, 2026-12-28 |
+| Fractions (½, and typed 1/2 with `frac`): the figures stand clear of the bar, and the bar leans about 30 degrees. A figure whose side runs along the bar, like the 4 of ¼, stands further off, so its average gap looks like that of ½ (Roger, 2026-12-29) (Mono: as far as the cell allows, and lighter in bold, so 6 8 9 0 stay open) | ✅ Roger, 2026-12-28 |
 | ‰ and ‱ have separate noughts. In Mono the noughts are smaller and the bar is short. % ‰ ‱ take less of the added bold weight, so the noughts stay open | ✅ Roger asked for separate noughts, 2026-12-28; the rest 💡 Claude |
 | Comma, ; and the curly quotes are one shape: the tail runs straight on from the side of the dot | ✅ Roger asked for “ and ‘, 2026-12-28; Claude matched the rest |
 | † and ‡ are raised: they hang from the height of the capitals and stop above the line. To Unicode they are plain punctuation, not superscripts | ✅ Roger, 2026-12-28; the height is 💡 Claude's |
@@ -134,6 +134,15 @@ it looks smaller than a flat letter beside it. Type designers call this overshoo
 | Rare signs in ExtraBold, such as Ѣ and capitals with Greek breathings | up to 20 short | Not on purpose: crowded signs are made lighter and end short: issue #298 |
 
 Joined has lines of its own: x-height 520, ascender 775, capitals 735, descender −222, the same in every weight.
+
+### Characters that share a shape
+
+✅ **Roger, 2026-12-29:** there is a map of which characters share a shape, with the measurements of the template, and the fonts are tested
+against it. The map is [shape-map.md](shape-map.md). `tools/qa_shapes.py` writes it and stops the build when a character differs without a reason.
+
+- The template is the plain letter. An accented letter, and a letter that looks the same in Greek or Cyrillic, holds it unchanged.
+- An accent is one drawing over all small letters and one over all capitals. Narrow letters (i j l t f) carry a smaller copy.
+- What differs on purpose is listed with its reason at the end of the map. Nearly all of it is Mono, whose cell has one width.
 
 ### Arbux Easy Read
 

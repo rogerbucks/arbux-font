@@ -104,17 +104,30 @@ def g_fraction(P):
 
 
 def _beside(P, fig, sl, right, f=1.0):
-    """How far to move a small figure so that it stands clear of the slash by one even gap, wherever the two come closest."""
+    """How far to move a small figure so that it stands clear of the slash by one even gap, wherever the two come closest.
+    A side that runs along the slash (the 4 of ¼) looks closer than a corner at the same distance (the 2 of ½), so the
+    gap also has a smallest average over the height of the figure, in which the narrow parts count most."""
     (ax_, ay), (bx, by) = [(q.x(), q.y()) for q in sl.p.getPoints(2)]
     t = (bx - ax_) / (by - ay); need = (P.W * 0.80 + clear(P) * (0.5 if f < 1 else 0.75) + grow(P, 0.35 if f < 1 else 0.7)) / f * math.hypot(1, t * f)     # along the line of writing
     near = []
     for s in fig:
         me = skia.PathMeasure(s.p, False)
         while True:
-            for i in range(41):
-                q = me.getPosTan(me.getLength() * i / 40)[0]; near.append(q.x() - (ax_ + (min(max(q.y(), ay), by) - ay) * t))
+            for i in range(201):
+                q = me.getPosTan(me.getLength() * i / 200)[0]; near.append((q.y(), q.x() - (ax_ + (min(max(q.y(), ay), by) - ay) * t)))
             if not me.nextContour(): break
-    return need - min(near) if right else -need - max(near)
+    rows = {}                                              # the side that faces the slash: its distance at each height
+    for y, x in near:
+        x = x if right else -x; rows[int(y // 12)] = min(x, rows.get(int(y // 12), x))
+    d = need - min(rows.values()); lean = f / math.hypot(1, t * f)
+    want = (56 if f < 1 else 88) + grow(P, 0.4 if f < 1 else 0.8)
+    room = lambda e: len(rows) / sum(1 / max(1, (x + d + e) * lean - P.W * 0.80) for x in rows.values())
+    if room(0) < want:
+        lo, hi = 0, 200
+        for _ in range(10):
+            e = (lo + hi) / 2; lo, hi = (e, hi) if room(e) < want else (lo, e)
+        d += hi
+    return d if right else -d
 
 
 def vulgar(num, den):
@@ -417,7 +430,7 @@ cy(0x4A1, "O", "D", lambda P: _cyr(name_of(0x43A))(P) + [S(-P.nw * 0.20, m(P)["X
 cy(0x49C, "S", "D", lambda P: _cyr("K")(P) + [S(P.capw * 0.30, P.cap * 0.30).L(P.capw * 0.30, P.cap * 0.70)])
 cy(0x49D, "S", "D", lambda P: _cyr(name_of(0x43A))(P) + [S(P.nw * 0.30, P.xh * 0.24).L(P.nw * 0.30, P.xh * 0.76)])
 # Ұ ұ (Kazakh): straight U with a bar
-cy(0x4B0, "D", "D", lambda P: (lambda st: st + [S(P.capw * 0.24, P.cap * 0.32).L(P.capw * 0.76, P.cap * 0.32)])(_cyr(name_of(0x4AE))(P)))
+cy(0x4B0, "D", "D", lambda P: (lambda st: st + [S(P.capw * 0.26, P.cap * 0.32).L(P.capw * 0.78, P.cap * 0.32)])(_cyr(name_of(0x4AE))(P)))
 cy(0x4B1, "D", "D", lambda P: (lambda st: st + [S(P.nw * 0.24, P.desc * 0.30).L(P.nw * 0.76, P.desc * 0.30)])(_cyr(name_of(0x4AF))(P)))
 # Ҹ ҹ (Azerbaijani): Ч with a short vertical through the bar
 cy(0x4B8, "S", "S", lambda P: (lambda st: st + [S((_bounds(st)[0] + _bounds(st)[2]) / 2, P.cap * 0.30).L((_bounds(st)[0] + _bounds(st)[2]) / 2, P.cap * 0.66)])(_cyr(name_of(0x427))(P)))

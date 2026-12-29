@@ -60,6 +60,9 @@ if __name__ == "__main__":
     import qa_lines
     if qa_lines.main():
         sys.exit("a letter ends off its line: docs/design-spec.md, Where letters end")
+    import qa_shapes
+    if qa_shapes.main():
+        sys.exit("characters that share a shape differ, or docs/shape-map.md is out of date")
     build_micro.main()
     build_static.main()
     build_math.main()                       # from the finished Sans

@@ -123,12 +123,13 @@ def g_percent(P):
 @sym(0x26, "R", "D")
 def g_ampersand(P):
     """One motion, as a pen writes it (Roger, 2026-12-28): up the diagonal, round the top loop, down across into the bowl and up to the arm."""
-    k = cm(P); w = P.capw; ry = P.cap * 0.17; cx, rx = w * 0.42, w * 0.23; y = k["C"] - ry; low = P.cap * 0.27; b = w * 0.40
+    k = cm(P); w = P.capw; ry = P.cap * 0.17; cx, rx = w * 0.42, w * 0.23; y = k["C"] + P.ov - ry; low = P.cap * 0.27; b = w * 0.40
     ex, ey = w * 0.36, P.cap * 0.55; dx, dy = w * 0.62, ey - k["B"]                         # the diagonal, and the way it runs
     s = S(w * 0.98, k["B"]).L(ex, ey).C(ex - dx * 0.16, ey + dy * 0.16, cx - rx, y - ry * 0.75, cx - rx, y)
     s.arc(cx, y, rx, ry, 180, 0, 2.0)
     s.C(cx + rx, P.cap * 0.52, 0, P.cap * 0.50, 0, low)
-    return [s.C(0, low - (low - k["B"]) * 0.60, b * 0.40, k["B"], b, k["B"]).C(w * 0.66, k["B"], w * 0.86, P.cap * 0.18, w * 0.92, P.cap * 0.42)]
+    B = k["B"] - P.ov                                                                  # the bowl is a curve, so it goes past the line
+    return [s.C(0, low - (low - B) * 0.60, b * 0.40, B, b, B).C(w * 0.66, B, w * 0.86, P.cap * 0.18, w * 0.92, P.cap * 0.42)]
 
 
 @sym(0x2A, "O", "O")
@@ -381,8 +382,9 @@ def g_cent(P):
 def g_sterling(P):
     k = cm(P); w = P.capw * 0.90
     y = P.cap * 0.80 - grow(P, 0.5)                          # heavy: the end hangs lower, so the turn has room for the stroke
-    s = S(w * 0.92, y).C(w * 0.87, y + (k["C"] - y) * 0.85, w * 0.72, k["C"], w * 0.50, k["C"]) \
-        .C(w * 0.25, k["C"], w * 0.18, P.cap * 0.85, w * 0.18, P.cap * 0.65).L(w * 0.18, P.cap * 0.25) \
+    top = k["C"] + P.ov
+    s = S(w * 0.92, y).C(w * 0.87, y + (top - y) * 0.85, w * 0.72, top, w * 0.50, top) \
+        .C(w * 0.25, top, w * 0.18, P.cap * 0.85, w * 0.18, P.cap * 0.65).L(w * 0.18, P.cap * 0.25) \
         .C(w * 0.18, P.cap * 0.12, w * 0.10, k["B"], 0, k["B"]).L(w, k["B"])
     return [s, S(0, P.cap * 0.46).L(w * 0.66, P.cap * 0.46)]
 

@@ -52,19 +52,12 @@ class _Drawn:
 def ink(n, W, mono, italic=False):
     """The glyph as pixels, drawn as build_var and build_mono do at opsz 16."""
     p = PS[(W, mono, italic)]
-    st, sw = g.G[n][1](p)[0], W
+    st, sw, like = g.G[n][1](p)[0], W, n
     if not st:
         return None
     if mono:
         st = bm.mono_forms(n, st, p)
-        x0, _, x1, _ = _bounds(st)
-        room = bm.line_room(n, st, W)
-        if x1 - x0 > room and n not in mm.MARKS:
-            f = room / (x1 - x0)
-            st = bm.squeeze(st, f, x0)
-            if W > REG:
-                sw = REG + (W - REG) * math.ceil(f ** 1.5 * 4) / 4
-                st = [Dot(d.x, d.y, d.r * sw / W) if isinstance(d, Dot) else d for d in st]
+        st, sw, like = bm.fitted(n, st, p, W, REG)
     if italic:
         st = bv.slant(st, p)
     R = bv.CORNER_W if W > REG else REG
@@ -76,7 +69,7 @@ def ink(n, W, mono, italic=False):
         def qCurveTo(self, a, b): path.quadTo(*a, *b)
         def closePath(self): path.close()
 
-    vs.draw(vs.slim_contours(st, sw * extras.wscale(n, sw, mono=mono), regular=R * extras.wscale(n, R, mono=mono),
+    vs.draw(vs.slim_contours(st, sw * extras.wscale(like, sw, mono=mono), regular=R * extras.wscale(like, R, mono=mono),
                              slant=bv.SLANT if italic else 0), Pen(), nd=2)
     return qa.raster({n: _Drawn(path)}, n)
 
