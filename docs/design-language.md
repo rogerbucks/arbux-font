@@ -57,9 +57,9 @@ Bars sit just above the middle in straight capitals (E H at 364) and exactly in 
 
 <img src="language/hooks-tails-and-feet.svg" alt="Hooks, tails and feet" height="190">
 
-f, j, g and ʃ end in a round hook. t and l end in one small foot, and a in a smaller one. The bars of f and t are level, and so are those of ħ đ ƀ ђ ћ.
+f, j, g and ʃ end in a round hook. t and l end in one small foot, q in the same foot on the line for tails, and a in a smaller one. The bars of f and t are level, and so are those of ħ đ ƀ ђ ћ.
 
-**Why:** Hooks and feet make l, t, i and a hard to mistake for each other.
+**Why:** Hooks and feet make l, t, i and a hard to mistake for each other, and q for p.
 
 ## 8. Dots
 
@@ -107,7 +107,7 @@ The pen grows from 72 to 128, and the letters get wider with it. Ends turn flat 
 |---|---|
 | Mono | Every character has one width, so wide letters are squeezed, and M W m w have shallower middles. i, j and l have extra feet and flags. |
 | Narrow | Four fifths as wide, with the same pen. |
-| Easy Read | Sans with tails on d and q, and more room between letters and words. |
+| Easy Read | Sans with a tail on d, and more room between letters and words. |
 | Joined | Follows school handwriting, with small letters of its own. Capitals and signs come from Sans. |
 | Italic | Leans 12 degrees. The leg of Q leans with it. |
 | Rare letters | A few follow another rule on purpose. `tools/qa_language.py` lists each one with its reason. |

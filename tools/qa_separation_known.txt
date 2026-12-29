@@ -4019,3 +4019,4 @@ u1DFE5 Sans 16,24,36,72  # rare letter, curve moved onto its line (2026-12-29); 
 uni0286 Sans 24  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
 uniA685 Sans 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
 uniA729 Sans 36,72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uni024A MonoItalic 24,72  # Ɋ: the hook of this rare capital stands in a squeezed cell; in ExtraBold its opening is narrow but stays open

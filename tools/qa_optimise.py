@@ -27,10 +27,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Sans, Mono, Mono Italic, Narrow and Narrow Italic raised by 2 to 4 KB on 2026-12-29: letters stay in the middle of their width at every size, and bold
 # Mono reaches its lines, so more points move between sizes and weights (about 1.3% larger).
 # Sans Italic, Mono, Mono Italic, Narrow and Narrow Italic raised by 1 to 2 KB on 2026-12-29: the simple a ends in a small tail, in all its accented letters too.
+# Easy Read raised by 2 KB and Narrow by 1 KB on 2026-12-29: letters that share a shape now hold the same drawing, and q ends in a curved foot (about 0.8% larger).
 LIMIT_KB = {"ArbuxSans[opsz,wght]": 142, "ArbuxSans-Italic[opsz,wght]": 168,
             "ArbuxMono[opsz,wght]": 187, "ArbuxMono-Italic[opsz,wght]": 226,
-            "ArbuxEasyRead[opsz,wght]": 139, "ArbuxEasyRead-Italic[opsz,wght]": 166,          # as for Sans, which it is made from
-            "ArbuxNarrow[opsz,wght]": 135, "ArbuxNarrow-Italic[opsz,wght]": 164}
+            "ArbuxEasyRead[opsz,wght]": 141, "ArbuxEasyRead-Italic[opsz,wght]": 166,          # as for Sans, which it is made from
+            "ArbuxNarrow[opsz,wght]": 136, "ArbuxNarrow-Italic[opsz,wght]": 164}
 # The files a page fetches only when it uses their characters (GROUPS in tools/webfonts.py): Sans, Sans Italic, Mono, Mono Italic, and Easy Read,
 # Narrow and their italics for the groups that they have.
 PART_LIMIT_KB = {"Music": (48, 52, 49, 54), "Tiles": (14, 14, 16, 16), "Chess": (15, 15, 15, 16), "Computers": (41, 41, 42, 43), "Counting": (14, 15, 15, 17),

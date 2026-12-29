@@ -148,6 +148,9 @@ def vulgar(num, den):
         f = 1.0                                              # Mono squeezes the fraction into its cell, gaps too: they start wider there
         for _ in range(6 if getattr(P, "mono_room", None) else 1):
             a = _shift(a, _beside(P, a, sl[0], False, f)); d = _shift(d, _beside(P, d, sl[0], True, f))
+            if den == "four":                                # the 4 stands where the 2 of ½ stands (Roger, 2026-12-29)
+                two = small_fig("two", P, 0.0); mid = lambda st: (_bounds(st)[0] + _bounds(st)[2]) / 2
+                d = _shift(d, max(0.0, mid(two) + _beside(P, two, sl[0], True, f) - mid(d)))
             f = min(1.0, (getattr(P, "mono_room", 0) - P.W * 0.80) / (_bounds(d)[2] - _bounds(a)[0]))
         return a + sl + d, "O", "O"
     return fn
@@ -186,15 +189,18 @@ def g_currency(P):
     return out
 
 
-def _noughts(P, n, size):
-    """‰ and ‱ in Mono: drawn to the width of the cell, with smaller noughts under a steeper bar. Squeezed, the noughts ran together."""
-    k = cm(P); w = P.mono_room - P.W; r = w * size; ry = P.cap * 0.14; step = (w - 2 * r) / (n - 1) if n > 2 else 2 * r + P.w + clear(P)
-    return [arc(r * 1.1, P.cap - ry * 1.05, r * 1.1, ry * 1.05, 0, 360), S(w * 0.30, 2 * ry + P.W + clear(P)).L(w * 0.80, k["C"])] + [arc(w - r - i * step, ry, r, ry, 0, 360) for i in range(n)]
+def _noughts(P, n):
+    """‰ and ‱ in Mono: % with narrower noughts, side by side to the right of a bar of full height, as in the other fonts (Roger, 2026-12-29).
+    Until then they stood under a short bar: one cell is too narrow for the full-size noughts."""
+    k = cm(P); name = "perthousand" if n == 2 else "uni2031"; s = P.W * wscale(name, P.W, mono=True); w = P.mono_room - s; ry = P.cap * (0.155 if n == 2 else 0.14)
+    gap = s + max(P.xh * (0.075 if n == 2 else 0.060), s * 0.45); top = w * (0.60 if n == 2 else 0.50)      # from middle to middle of two strokes; where the bar ends
+    lo, hi = k["B"] - (P.W - s) / 2, k["C"] + (P.W - s) / 2; left = top * 1.35 * ry / P.cap + gap * 1.05; r = (w - left - (n - 1) * gap) / (2 * n); r1 = max(r, w * (0.14 if n == 2 else 0.10))
+    return [arc(r1, hi - ry, r1, ry, 0, 360), S(0, lo).L(top, hi)] + [arc(w - r - i * (2 * r + gap), lo + ry, r, ry, 0, 360) for i in range(n)]
 
 
 @sym(0x2030, "O", "O")
 def g_perthousand(P):
-    if getattr(P, "mono_room", None): return _noughts(P, 2, 0.15)
+    if getattr(P, "mono_room", None): return _noughts(P, 2)
     st = G["percent"][1](P)[0]; r = P.nw * 0.20
     return st + [arc(_bounds(st)[2] + P.W + clear(P) + r, r * 1.3, r, r * 1.3, 0, 360)]      # a nought of its own, not one half of an ∞ (Roger, 2026-12-28)
 
@@ -502,7 +508,7 @@ def circled_stroke(k, mono, W):
     n = "uni%04X" % (0x2460 + k - 1)
     return wscale(n, W, mono)
 SYM_CAP.update(percent=80, perthousand=80, uni2031=80)      # bold: their small noughts stay open
-MONO_CAP.update(percent=72, perthousand=72); MONO_WSCALE.update(perthousand=0.80, uni2031=0.60, uni2152=0.70); MONO_CAP["uni2152"] = 72      # Mono: narrower still
+MONO_CAP.update(percent=72, perthousand=60); MONO_WSCALE.update(perthousand=0.62, uni2031=0.42, uni2152=0.70); MONO_CAP["uni2152"] = 72      # Mono: narrower still
 MONO_CAP.update({name_of(uv): 72 for uv in (0xBC, 0xBD, 0xBE, *range(0x2150, 0x215F), 0x2189)})      # Mono: three figures' worth of ink in one cell; lighter in bold, or the holes of 6 8 9 0 fill
 SYM_CAP["registered"] = 66                   # ® has the busiest inside: same slow climb
 for _n in ["uni2600", "uni26A0"]:

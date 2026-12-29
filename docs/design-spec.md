@@ -56,8 +56,8 @@ them is wrong: fix it or ask Roger.
 | $ has one line all the way through the S. Above Regular the line is lighter than the S, or the four openings fill | ✅ Roger, 2026-12-28; lighter line 💡 Claude |
 | & is one motion: up the diagonal, round the top loop, down into the bowl | ✅ Roger, 2026-12-28 |
 | § is two linked hooks, one the other turned upside down; each ends on the other. It hangs a little below the line | ✅ Roger asked for the link, 2026-12-28; the shape is 💡 Claude's |
-| Fractions (½, and typed 1/2 with `frac`): the figures stand clear of the bar, and the bar leans about 30 degrees. A figure whose side runs along the bar, like the 4 of ¼, stands further off, so its average gap looks like that of ½ (Roger, 2026-12-29) (Mono: as far as the cell allows, and lighter in bold, so 6 8 9 0 stay open) | ✅ Roger, 2026-12-28 |
-| ‰ and ‱ have separate noughts. In Mono the noughts are smaller and the bar is short. % ‰ ‱ take less of the added bold weight, so the noughts stay open | ✅ Roger asked for separate noughts, 2026-12-28; the rest 💡 Claude |
+| Fractions (½, and typed 1/2 with `frac`): the figures stand clear of the bar, and the bar leans about 30 degrees. A figure whose side runs along the bar stands further off, so its average gap looks like that of ½. The 4 of ¼ and ¾ stands exactly where the 2 of ½ stands, measured at the middle of the figure (Roger, 2026-12-29) (Mono: as far as the cell allows, and lighter in bold, so 6 8 9 0 stay open) | ✅ Roger, 2026-12-28 |
+| ‰ and ‱ have separate noughts. In Mono, ‰ and ‱ have thinner strokes and narrower noughts, so that they fit beside a bar of full height, as in the other fonts (✅ Roger, 2026-12-29: until then they stood under a short bar). % ‰ ‱ take less of the added bold weight, so the noughts stay open | ✅ Roger asked for separate noughts, 2026-12-28; the rest 💡 Claude |
 | Comma, ; and the curly quotes are one shape: the tail runs straight on from the side of the dot | ✅ Roger asked for “ and ‘, 2026-12-28; Claude matched the rest |
 | † and ‡ are raised: they hang from the height of the capitals and stop above the line. To Unicode they are plain punctuation, not superscripts | ✅ Roger, 2026-12-28; the height is 💡 Claude's |
 | The ogonek (Ą Ę Į Ų Ǫ) opens to the right, starts where the pen leaves the letter, and is the mirror of the hook of j | ✅ Roger, 2026-12-28; it was the wrong way round |
@@ -74,13 +74,15 @@ them is wrong: fix it or ask Roger.
 | Mono 0 has a slash, for code | 💡 Claude |
 | The bar \| runs from above the tall letters to the foot of g, so that it is not taken for l in small light text | 💡 Claude, 2026-12-28 (review of 0.500) |
 | In Mono, the 0 gets narrower as the weight grows, and the bold 5 has a shorter flag and an upright neck, to keep O/0 and 5/S apart in the fixed cell. Small copies (fractions, raised figures) keep the old shapes, or their gaps would close | 💡 Claude, 2026-12-28 (review of 0.500) |
+| q ends in the curved foot of l, turned right on the line for tails, in every font but Joined and Micro: it is no mirror image of p, and tells itself from a and g. Letters that add to the stem of q (ꝗ ꝙ ʠ ȹ) and small copies (ⓠ) keep the stem straight, or the foot would run into the addition. ɋ and Ɋ end in a wider hook that turns up, so they differ from q | ✅ Roger, 2026-12-29; the exceptions 💡 Claude |
+| Arbux Micro's signs, such as * " & @ © and ½, are set pixel by pixel. Made from the outlines they filled up and read as lumps | 💡 Claude, 2026-12-29, after Roger asked about + and * |
 | Arbux Micro's capital I has both serifs. With the left ones only it read as J | 💡 Claude, 2026-12-28 (review of 0.500) |
 
 **Optional shapes**, off by default:
 
 | Switch | What it does | For |
 |---|---|---|
-| `ss01` | d gets a tail and q a flick, so b/d and p/q aren't mirror images | Dyslexic readers |
+| `ss01` | d gets a tail, so b and d aren't mirror images. q always has its foot | Dyslexic readers |
 | `zero` | A slash in the 0 of Sans. Mono always has one (✅ Roger, 2026-12-28) | Codes and serial numbers |
 | `ss02` | The printed a, with two levels, in upright letters (💡 Claude, 2026-12-29: until 0.500 this switch gave the simple a, which is now the ordinary one) | Readers who prefer it, or need a and o further apart |
 | `ss03` | Shows a small frame for each hidden character: spaces with no width, joiners, direction marks, soft hyphens, tags and variation selectors (✅ Roger, 2026-12-26) | Spotting hidden text, which an AI can read |
@@ -121,7 +123,7 @@ it looks smaller than a flat letter beside it. Type designers call this overshoo
 | x-height | u v w x y z | a c e g m n o p q r s |
 | Capitals | A B D E F H I J K L M N P R T U V W X Y Z, 1 4 5 7 | C G O Q S, 0 2 3 6 8 9 |
 | Ascender | b d h k l | f |
-| Descender | p q y | g j |
+| Descender | p y | g j q |
 
 **Ends that belong to no line:** the top of t, the dots of i and j, and the leg of Q, which goes through the bowl and 50 below the baseline.
 

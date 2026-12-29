@@ -17,7 +17,7 @@ ENDS = {"baseline": ("fhikmnrvwxz" "ABDEFHIKLMNPRTVWXYZ" "1247", "abcdelostu" "C
         "x-height": ("uvwxyz", "acegmnopqrs"),
         "ascender": ("bdhkl", "f"),
         "capitals": ("ABDEFHIJKLMNPRTUVWXYZ" "1457", "CGOQS" "023689"),
-        "descender": ("pqy", "gj")}
+        "descender": ("py", "gjq")}
 # In Joined the letters run into each other, so the pen turns on the line itself: only o, which is a ring, goes past it, and x by a hair
 JOINED = {"baseline": ("abcdefhiklmnrstuvwxz" "ABDEFHIKLMNPRTVWXYZ" "1247", "CGJOSU" "035689"), "x-height": ("acegmnpqrsuvwxyz", ""),
           "ascender": ("bdfhkl", ""), "capitals": ENDS["capitals"], "descender": ("gjpqy", "")}

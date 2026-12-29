@@ -628,7 +628,14 @@ def _hook_on(st, r):
 _register(0x187, _with("C", lambda P, st: _hook_on(st, P.capw * 0.22)))
 _register(0x193, _with("G", lambda P, st: _hook_on(st, P.capw * 0.22)))
 _register(0x1A4, _with("P", lambda P, st: st + [S(0, cm(P)["C"]).L(-P.capw * 0.22, cm(P)["C"] - P.cap * 0.10)]))
-_register(0x24B, _with("q", lambda P, st: [x for x in st] + [S(_bounds(st)[2] - P.w, m(P)["D"] + P.w).C(_bounds(st)[2] + P.nw * 0.2, m(P)["D"], _bounds(st)[2] + P.nw * 0.25, m(P)["D"] * 0.6, _bounds(st)[2] + P.nw * 0.1, m(P)["D"] * 0.4)]))
+def _hook_tail(P, x, top, r):
+    """Ɋ ɋ: a stem that ends in a wide open hook, rounder and higher than the foot of q, so the two stay apart."""
+    y = m(P)["D"] - P.ov + r
+    return S(x, top).L(x, y).arc(x + r, y, r, r, 180, 345, 2.0)
+
+
+_register(0x24B, _with("q", lambda P, st: [_hook_tail(P, st[0].p.getPoint(0).x(), m(P)["X"], P.nw * 0.30)] + st[1:]))
+_register(0x24A, lambda P: ([_hook_tail(P, P.capw, cm(P)["C"], P.capw * 0.24), g.bowl_left(P, P.capw, cm(P)["C"], cm(P)["B"], P.capw * 0.5)], "R", "O"))
 _register(0x192, g_florin)
 
 for uv, fn in [(0xFE, g_thorn), (0xDE, g_Thorn), (0xDF, g_germandbls), (0xF0, g_eth), (0x14B, g_eng),

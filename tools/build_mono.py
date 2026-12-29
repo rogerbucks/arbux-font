@@ -134,7 +134,25 @@ def full_height(name, st, p, lost):
         if isinstance(s, Dot):
             out.append(Dot(s.x, s.y + up if up else mid + (s.y - mid) * k, s.r))
         else:
-            s.p.transform(skia.Matrix.Translate(0, up) if up else mt); out.append(s)
+            s.p.transform(skia.Matrix.Translate(0, up) if up else mt)
+            if plain in FOOT and b < -p.xh / 6: s.p = shorter(s.p, (b - lost) / _bounds([s])[1])
+            out.append(s)
+    return out
+
+
+FOOT = {"q", "uni051B"}      # q ԛ: the stretch would carry their long foot past the line for tails
+
+
+def shorter(path, k):
+    """A path with everything below the baseline k times as deep. For a stem that crosses the baseline upright, so it gets no bend there."""
+    out = skia.Path(); f = lambda q: skia.Point(q.x(), q.y() * k if q.y() < 0 else q.y())
+    for verb, q in path:
+        q = [f(v) for v in q]
+        if verb == skia.Path.kMove_Verb: out.moveTo(q[0])
+        elif verb == skia.Path.kLine_Verb: out.lineTo(q[1])
+        elif verb == skia.Path.kQuad_Verb: out.quadTo(q[1], q[2])
+        elif verb == skia.Path.kCubic_Verb: out.cubicTo(q[1], q[2], q[3])
+        else: raise ValueError(f"a stem with a foot has no {verb}")
     return out
 
 
@@ -143,7 +161,7 @@ def line_room(name, st, W):
     count the stroke they are really drawn with, and solid pictures have none, so those stay the same at every weight."""
     if all(isinstance(s, Cut) for s in st):
         W = 0
-    elif name.split(".")[0] in NEW:
+    elif name.split(".")[0] in NEW or name == "perthousand":
         W *= wscale(name, W, mono=True)
     return room_for(name) - W
 

@@ -122,7 +122,7 @@ shapes afterwards.
 
 | Switch | What it does |
 |---|---|
-| `ss01` | Dyslexia-friendly b d p q, not mirror images |
+| `ss01` | A tail on d, so b and d are not mirror images |
 | `ss02` | The printed a, with two levels |
 | `ss03` | Shows hidden characters: invisible spaces, direction marks, tags |
 | `dlig` | Joins fi and fl. Off by default, so the i keeps its dot |

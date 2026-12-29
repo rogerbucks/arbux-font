@@ -3,8 +3,8 @@
 Alternate glyphs are unencoded entries in glyphs.G (Unicode None); every builder skips them in the
 character map and reaches them through the GSUB code from gsub_fea().
 
-  ss01  Dyslexia-friendly letters: b d p q are no longer mirror images (d ends in a tail like l,
-        q ends in a flick), so they can't be told apart only by direction.
+  ss01  Dyslexia-friendly letters: b and d are no longer mirror images (d ends in a tail like l; q always has its foot,
+        so p and q differ anyway), so they can't be told apart only by direction.
   ss02  The printed, two-level a. The ordinary a is the handwritten one with a small tail (Roger, 2026-12-29).
   ss03  Show hidden characters: invisible spaces, joiners, direction marks, tags and variation selectors, which can
         carry text that people can't see but an AI reads, show as a small frame with a dot. Never on by default: some
@@ -102,6 +102,25 @@ def _set_a():
         G[n] = (G[n][0], _own_a(n, G[n][1], tail))
 
 
+FOOTED = ("q", "uni051B", "uniFF51", "u107A5")            # q ԛ ｑ 𐞥 end in the curved foot of l (Roger, 2026-12-29)
+
+
+STEMMED = ("uni024B", "uni0239", "uni02A0", "uniA757", "uniA759", "uni24E0", "uni24AC", "u1DF34", "u1DFDF", "u1DFFD")      # and these take a q with a straight stem
+
+
+def _set_q():
+    """The foot belongs to a whole letter q. Letters that add a hook or a stroke to its stem (ɋ ꝗ ʠ), and small copies (ⓠ), keep the stem straight."""
+    def own(fn, form):
+        def draw(P):
+            if P.q_form != "auto":
+                return fn(P)
+            p2 = copy.copy(P); p2.q_form = form
+            return fn(p2)
+        return draw
+    for n in FOOTED + STEMMED:
+        G[n] = (G[n][0], own(G[n][1], "foot" if n in FOOTED else "plain"))
+
+
 def _make_sets():
     p = _probe()
     names = [n for n, (u, f) in G.items() if u is not None]
@@ -170,6 +189,7 @@ def _case():
 
 
 _set_a()
+_set_q()
 _make_sets()
 _tnum()
 _case()

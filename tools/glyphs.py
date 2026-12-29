@@ -23,6 +23,7 @@ class P:
         self.arch_t0 = 165     # where arches branch off stems
         self.arch_ya = 0.42    # height (x xh) of the arch centre
         self.eight = "stacked" # stacked | cross | square
+        self.q_form = "auto"    # auto (features.py picks) | foot | plain
         self.a_form = "auto"    # auto: features.py picks per character (tail | single | double)
         self.zero = "slash"    # slash | dot
         self.spurs = False     # dyslexia b/d p/q differentiation
@@ -105,10 +106,11 @@ def bowl_left(P, xs, top, bottom, rx):
     return ring(xs - rx, cy, rx, ry, P.n)
 
 
-def foot_tail(s, x, y_from, r, P):
-    """Continue a vertical stroke at x down into a right-curving tail."""
-    s.L(x, P.w - P.ov + r)
-    s.arc(x + r, P.w - P.ov + r, r, r, 180, 285, 2.0)
+def foot_tail(s, x, y_from, r, P, line=None):
+    """Continue a vertical stroke at x down into a right-curving tail. line: the middle of a stroke that stands on it, the baseline unless given."""
+    y = (P.w if line is None else line) - P.ov + r
+    s.L(x, y)
+    s.arc(x + r, y, r, r, 180, 285, 2.0)
     return s
 
 
@@ -192,11 +194,10 @@ def g_d(P):
 @glyph("q", 0x71)
 def g_q(P):
     k = m(P); rx = P.nw * 0.53; xs = 2 * rx
-    st = S(xs, k["X"]).L(xs, k["D"])
-    out = [st, bowl_left(P, xs, k["X"], k["B"], rx)]
-    if P.spurs:  # tail flick distinguishes q from p
-        out.append(S(xs, k["D"]).L(xs + P.nw * 0.30, k["D"]))
-    return out, "R", "D" if P.spurs else "S"
+    st = S(xs, k["X"])
+    if P.q_form != "foot": st.L(xs, k["D"])                       # small copies (ⓠ) and letters that add to the stem (ɋ ꝗ)
+    else: foot_tail(st, xs, None, P.nw * 0.30, P, k["D"])         # the foot of l, on the line for tails: tells q from p and a (Roger, 2026-12-29)
+    return [st, bowl_left(P, xs, k["X"], k["B"], rx)], "R", "D" if P.q_form == "foot" else "S"
 
 
 @glyph("a", 0x61)
