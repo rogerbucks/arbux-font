@@ -20,6 +20,7 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **Clean corners:** in Z, z, N, M, 1, 2, 4 and 7, and hundreds of signs, a slanting stroke now runs into the bar or stem it meets without a small step.
 - **Letters in the middle of their space:** at large sizes in Sans, Narrow and Easy Read, letters sat about 1% of the text size too far right. The gaps between letters are unchanged.
 - **Bold Mono at full height:** in Medium to ExtraBold, letters such as A, H, M and m stopped a little short of the baseline and of their top line. Now they reach both.
+- **Arbux Joined stands on the line:** v, w, r, f and x stopped a little short of the baseline, most in bold, and tails were less deep in bold than in light. Now every small letter reaches its lines in every weight.
 - **Signs redrawn as a pen would write them:** Q has a 45 degree leg, which leans with the letter in italic, the line of $ runs all the way through, & is one motion, the two curves of § link up, and “ ” ‘ ’ and commas are one shape instead of a dot with a stroke.
 - **Fractions you can read:** in ½, ¼, ¾ and the others, and in 1/2 with `frac`, the figures stand clear of a bar that leans. ‰ and ‱ have separate noughts.
 - **† and ‡ are raised,** like the asterisk.

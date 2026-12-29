@@ -57,6 +57,9 @@ if __name__ == "__main__":
     import qa_linebox
     if qa_linebox.main():
         sys.exit("line box check failed: a character would be cut off")
+    import qa_lines
+    if qa_lines.main():
+        sys.exit("a letter ends off its line: docs/design-spec.md, Where letters end")
     build_micro.main()
     build_static.main()
     build_math.main()                       # from the finished Sans

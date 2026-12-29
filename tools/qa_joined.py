@@ -126,7 +126,8 @@ def check(job):
         plain = top(c)
         for n in (f"{c}.{k}" for k in (*bj.CLASSES, "tee") if f"{c}.{k}" in gs):
             share = (plain & top(n)).sum() / plain.sum()
-            if share < KEEP - .06 * (c == "r"): bad.append(f"{n} has lost part of its letter ({share:.0%} left)")
+            if share < KEEP - .06 * (c == "r") - .015 * (c in "vw"):          # the arm of r and the last arm of v and w turn into the join
+                bad.append(f"{n} has lost part of its letter ({share:.0%} left)")
     return [f"{tag}: {b}" for b in bad], len(tests)
 
 

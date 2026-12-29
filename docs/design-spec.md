@@ -101,6 +101,40 @@ the review, this one included. 💡 **Claude** chose the forms:
 | Turkish, Azeri | The optional fi join is left out, because it hides the dot that tells i from ı |
 | Bulgarian | в г д ж и й к л п т ц ш щ ю in the Bulgarian shapes. ⏳ No Bulgarian reader has checked them |
 
+### Where letters end
+
+✅ **Roger, 2026-12-29:** if a character goes slightly over a line for any reason, the reason is written here. `tools/qa_lines.py`
+measures every small letter, capital and figure in every font, weight and size, and stops the build when one ends anywhere else.
+All numbers are in thousandths of the text size.
+
+**Flat and pointed ends stand exactly on their line.** The lines in Sans, Narrow, Easy Read and Mono: baseline 0, x-height 562
+(Regular), capitals 700, ascender 750, descender −210.
+
+**Curves go 10 past the line (13 at 5 to 10px).** Reason: a curve touches the line at one point only, so at exactly the same height
+it looks smaller than a flat letter beside it. Type designers call this overshoot. The amount is the same for every letter, 💡 Claude.
+
+| Line | Exactly on it | Curve goes past it |
+|---|---|---|
+| Baseline | f h i k m n r v w x z, A B D E F H I K L M N P R T V W X Y Z, 1 2 4 7 | a b c d e l o s t u, C G J O S U, 0 3 5 6 8 9 |
+| x-height | u v w x y z | a c e g m n o p q r s |
+| Capitals | A B D E F H I J K L M N P R T U V W X Y Z, 1 4 5 7 | C G O Q S, 0 2 3 6 8 9 |
+| Ascender | b d h k l | f |
+| Descender | p q y | g j |
+
+**Ends that belong to no line:** the top of t, the dots of i and j, and the leg of Q, which goes through the bowl and 50 below the baseline.
+
+**Other small differences, each with its reason:**
+
+| Where | How far | Reason |
+|---|---|---|
+| Any letter | up to 1 | Points sit on whole units |
+| Mono, Medium to ExtraBold at 5 to 10px: tails of g j p q y | up to 6 deeper | The strokes are thinned to fit the cell, and the whole letter is stretched to its lines, tail included. Under a tenth of a pixel |
+| Joined: o, x and the tops of v and w | 2 to 4 past | The pen turns on the line itself and doesn't go past it, except where a stroke ends round at a slant. Capitals and figures are those of Sans and go 10 past |
+| Cyrillic З з and signs like them | 5 past, not 10 | Not on purpose: issue #298 |
+| Rare signs in ExtraBold, such as Ѣ and capitals with Greek breathings | up to 20 short | Not on purpose: crowded signs are made lighter and end short: issue #298 |
+
+Joined has lines of its own: x-height 520, ascender 775, capitals 735, descender −222, the same in every weight.
+
 ### Arbux Easy Read
 
 ✅ **Roger, 2026-12-26:** a font of its own for dyslexic readers, children and schools, because many apps don't offer the switches above.
