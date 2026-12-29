@@ -10,6 +10,7 @@ sums up the rest. Make that one required in the repository settings.
 | Build of the variable fonts | When `tools/`, `fonts/`, `requirements.txt` or `.github/` change | Yes |
 | Gaps and counters in bold (`qa_separation.py`) | Same | Yes, for problems not in `qa_separation_known.txt` |
 | Nothing cut off by the line box (`qa_linebox.py`) | Same | Yes |
+| Small letters, capitals and figures end on their lines, and curves go past them by one fixed amount (`qa_lines.py`) | Same | Yes |
 | Size, spacing and quality limits (`qa_optimise.py`) | Same | Yes |
 | Font Bakery, Sans, Mono, Easy Read, Narrow and Joined | Same | Yes, on FAIL or ERROR |
 | No bumps, notches or kinks where strokes meet, also when a letter is very large (`qa_bumps.py`) | Same | Yes, for results not in `qa_bumps_known.txt`, and for listed ones that get worse |

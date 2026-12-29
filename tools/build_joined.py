@@ -186,7 +186,7 @@ class Hand:
         mix = lambda a, b: a + (b - a) * heavy
         self.thin = mix(*THIN) if heavy > 0 else THIN[0]
         self.mix = lambda a, b: mix(a, b) if heavy > 0 else a
-        self.X, self.A, self.D = HEIGHTS["xh"] - W, HEIGHTS["asc"] - W, HEIGHTS["desc"] + w
+        self.X, self.A, self.D = HEIGHTS["xh"] - W, HEIGHTS["asc"] - W, HEIGHTS["desc"] + PEN[400] / 2          # tails reach the same depth in every weight
         self.N, self.R, self.r = mix(294, 322), mix(169, 180), mix(94, 108)          # width of n, half width of o, the turn at the foot
         self.stub = mix(34, 30)                                                      # how far the bar of f shows on its left
         self.cross = mix(150, 120)                                                   # how far t stands above its bar
@@ -258,9 +258,9 @@ class Hand:
             return [S((W * .92, X * .88), ((W * .80, X * .97), (W * .66, X), (W * .50, X)), ((W * .22, X), (W * .05, X * .90), (W * .05, X * .74)), ((W * .05, X * .42), (W, X * .62), (W, X * .27)),
                       ((W, X * .09), (W * .76, 0), (W * .48, 0)), ((W * .28, 0), (W * .12, X * .05), (0, X * .14)), pieces=4)], W - 20, None
         if c in "vw":
-            w = N * (1.02 if c == "v" else .82); k = 1 if c == "v" else 2; st = []
+            w = N * (1.02 if c == "v" else .82); k = 1 if c == "v" else 2; st = []; low = self.mix(4, 8 if c == "v" else 10)          # the pen is thinner at the foot: lower it, to stand on the baseline
             for i in range(k):
-                a = i * w; st.append(S((a + (self.w * self.thin * 1.35 if i else 0), X), (a + w * .46, X * .06), ((a + w * .485, 0), (a + w * .515, 0), (a + w * .54, X * .06)), (a + w, X), sharp=3))
+                a = i * w; st.append(S((a + (self.w * self.thin * 1.35 if i else 0), X), (a + w * .46, X * .06 - low), ((a + w * .485, -X * .02 - low), (a + w * .515, -X * .02 - low), (a + w * .54, X * .06 - low)), (a + w, X), sharp=3))
             return st, k * w, (k * w, X)
         if c == "x": return [S((0, X), (N * .72, X * .16), ((N * .82, X * .05), (N * .92, 0), (N * 1.08, 0))), S((N * .90, X), (0, 0))], N * .88, (N * 1.08, 0)
         if c == "y":
@@ -342,6 +342,23 @@ class Hand:
         """The stroke that ends at point a."""
         return next(q for q in st if q != "dot" and math.dist(q.path()[0][-1], a) < 1)
 
+    def stand(self, st):
+        """An upright or slanting stroke is thinner than the pen, so its round end would stop short of the line it stands on or
+        reaches up to (by 10 to 25 units in bold). Its middle line is made that much longer."""
+        ends = []                                            # (stroke, which part, at its start or its end, the end, the way out of the stroke)
+        for s in st:
+            if s == "dot": continue
+            for i, k in ((0, 1), (len(s.parts) - 1, 2)):
+                p = s.parts[i]
+                if p[0] == "L": ends.append((s, i, k, p[k], vs._norm(vs._v(p[3 - k], p[k]))))
+        tips = [(s, q) for s in st if s != "dot" for q in (s.path()[0][0], s.path()[0][-1])]
+        corner = [any(o is not e[0] and math.dist(q, e[3]) < 1 for o, q in tips) for e in ends]          # two strokes end at one point
+        for (s, i, k, (x, y), (u, v)), shared in zip(ends, corner):
+            if min(abs(y - h) for h in (0, self.X, self.A, self.D)) > .5 or abs(v) < .6: continue
+            if shared and abs(v) < .97: continue             # the corners of z, the tail of q
+            more = self.w * self.thin * max(0, math.cos(2 * (math.atan2(v, u) - math.radians(56)))) / abs(v)
+            p = list(s.parts[i]); p[k] = (x + u * more, y + v * more); s.parts[i] = tuple(p)
+
     def draw(self, c, cls=None, dotless=False):
         """Contours of a letter with its start at x = 0, on the baseline of the font but not slanted, and its advance from there."""
         if c == "ĳ":                                         # one letter in Dutch: i joined to j
@@ -354,6 +371,7 @@ class Hand:
             if a and c not in TOP and c not in "ßþ":                           # a short tail at the end of a word
                 self.ends(st, a).parts.append(("C", a, (a[0] + 46, 0), (a[0] + 74, 20), (a[0] + 92, 50), 1)); go = max(edge, a[0] + 47) + self.right
         if cls == "tee": st.append(Stroke((0, self.X), (self.low["bar"] + self.N * .31, self.X)))      # tt: one stroke crosses both
+        self.stand(st)
         out = []
         for k, s in enumerate(st):
             out += s.outline(self.w, self.thin, (c, cls, k)) if s != "dot" else [] if dotless else [(DOT, 0)]

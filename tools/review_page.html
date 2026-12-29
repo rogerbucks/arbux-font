@@ -69,7 +69,7 @@ h3{font-size:15px;font-weight:650;margin:20px 0 8px}
 #tiles .stage{height:100%}#tiles .stage,#was .stage{width:100%;background:var(--panel);border-radius:8px;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}#tiles .stage:hover,#was .stage:hover{box-shadow:inset 0 0 0 2px var(--act)}#tiles figure:first-child .stage{cursor:zoom-in}#panel.near #tiles .stage,#panel.near #was .stage,#huge.near .stage{touch-action:none}#panel.near #tiles figure:first-child .stage,#huge.near .stage{cursor:grab}#huge .stage{cursor:zoom-in;touch-action:none;user-select:none;-webkit-user-select:none}
 #tiles figcaption{display:flex;align-items:center;gap:6px;min-height:24px}#tiles figcaption .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tiles figcaption .ic{height:44px;width:44px;font-size:22px}.pc{min-width:64px;min-height:44px;border-radius:8px;font-weight:400;font-variant-numeric:tabular-nums}.pc[aria-pressed=true]{background:var(--act);color:var(--bg)}.stage .rule{pointer-events:none}.pc:hover:not([aria-pressed=true]){background:var(--panel)}
 #tiles figcaption,#was figcaption,#more h3{font-size:15px;font-weight:650;margin:0}#tiles figcaption span,#was figcaption span{font-weight:400;color:var(--soft)}
-#more{grid-area:more;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,30%);gap:14px 20px;align-items:start}#more>div{display:grid;gap:4px}#more:has(#every[hidden]){grid-template-columns:minmax(0,1fr)}
+#more{grid-area:more;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,30%);gap:14px 20px;align-items:start}#more>div{display:grid;gap:4px}#ends{grid-column:1/-1;margin:0;min-height:1.5em}#ends:empty{display:none}#more:has(#every[hidden]){grid-template-columns:minmax(0,1fr)}
 #etable{overflow-x:auto}#etable table{border-collapse:collapse;width:100%}#etable th{font-size:13px;line-height:1.2;font-weight:400;color:var(--soft);padding:3px;text-align:center;background:var(--bg)}#etable th[scope=row]{text-align:start;white-space:nowrap;position:sticky;left:0;z-index:1}
 #etable td{padding:0;border:1px solid var(--line)}#etable button{width:100%;min-width:46px;height:44px;padding:0 4px;font-size:28px;line-height:1.2;white-space:nowrap;overflow:hidden;font-family:inherit;font-weight:inherit;display:block}#etable button:hover{background:var(--panel)}#etable button[aria-pressed=true]{background:var(--act);color:var(--bg)}
 #sizes .two{display:grid;gap:8px}.sizes{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg);color:var(--ink);display:grid;gap:2px}.sizes div{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:baseline;gap:8px}.sizes small{font:13px Page,sans-serif;color:var(--soft)}.sizes.l{color-scheme:light}.sizes.d{color-scheme:dark}.sizes.down span{writing-mode:vertical-lr}
@@ -104,7 +104,7 @@ body{grid-template:minmax(0,1fr) auto/minmax(0,1fr);grid-template-areas:"main" "
 <label class="sr" for="note">Note</label><textarea id="note" placeholder="What should change?"></textarea>
 <label id="allrow"><input type="checkbox" id="all"><span>Change it in every font</span></label>
 <div id="foot"><span class="soft" id="saved" role="status"></span><button class="btn" id="unflag">Remove flag</button></div><div id="was"></div></div>
-<div id="more"><div id="every"><h3>Every font and weight</h3><div id="etable"></div></div><div id="sizes"><h3>Small sizes</h3><div class="two"></div></div></div>
+<div id="more"><p id="ends"></p><div id="every"><h3>Every font and weight</h3><div id="etable"></div></div><div id="sizes"><h3>Small sizes</h3><div class="two"></div></div></div>
 </section>
 <dialog id="huge" aria-label="The chosen character, as large as the screen"><header><p id="hname"></p></header><div id="stage" class="stage"></div><footer><button class="pc rl">Lines</button><button class="btn" data-z="-" aria-label="Zoom out" title="Zoom out (−)">−</button><button class="pc" data-z="0" title="Show all of it (0)">Fit</button><button class="btn" data-z="+" aria-label="Zoom in" title="Zoom in (+)">+</button><button class="btn" id="hprev" style="font:26px/1 system-ui" aria-label="Previous">‹</button><button class="btn" id="hshut">Close</button><button class="btn" id="hnext" style="font:26px/1 system-ui" aria-label="Next">›</button></footer></dialog>
 <div id="say" role="status"></div>
@@ -317,7 +317,7 @@ const exact=(t,face)=>{
   const k=Math.min(1,2600/((m.r-m.l)*1000+100)),P=40,W=Math.ceil((m.r-m.l)*1000*k)+2*P,H=Math.ceil((m.a+m.d)*1000*k)+2*P,X=P-Math.floor(m.l*1000*k),Y=P+Math.ceil(m.a*1000*k);scan.canvas.width=W;scan.canvas.height=H;scan.font=`${place()==='colour'?400:st.w} ${1000*k}px ${face}`;scan.fillText(t,X,Y);
   const p=scan.getImageData(0,0,W,H).data;let l=W,r=-1,a=H,d=-1;for(let y=0,i=3;y<H;y++)for(let x=0;x<W;x++,i+=4)if(p[i]>127){if(x<l)l=x;if(x>r)r=x;if(y<a)a=y;d=y}
   if(r<0)return m;const o={...m,l:(l-X)/1000/k,r:(r+1-X)/1000/k,a:(Y-a)/1000/k,d:(d+1-Y)/1000/k};if(document.fonts.check(`${st.w} 40px ${face}`,t))known[key]=o;return o};
-const LETTERS='xHdp';
+const LETTERS='xzHdpoO';
 // One scale for every character of a font, with the whole line box in view and the baseline at one height. Only a character too large for the box is made smaller
 const stand=(x,face,W,H)=>{
   const m=x.hidden?measure(x.t,face):exact(x.t,face);if(x.hidden)return{fs:Math.min(H*.9/(m.top+m.low),W*.9/Math.max(m.w,1)),cx:0,cy:0,hx:m.w/2,hy:.5,m};if(now.down){const f=fits(x,face,W,H);return{fs:f.fs,cx:(m.l+m.r)/2,cy:(m.a-m.d)/2,hx:(m.r-m.l)/2,hy:(m.a+m.d)/2,m}}
@@ -329,7 +329,7 @@ const drawView=(v,el,note,x)=>{const face=css(x.fam),W=el.clientWidth,H=el.clien
   if(v==='outline')outline(el,x,face,W,H);else if(v==='strokes')strokesView(el,note,x,face,W,H).then(()=>rules(el,x,own));else if(x.hidden||x.f||now.down||now.kind==='emoji'){el.innerHTML=big(x,face,W,H,el.fs);if(!x.hidden&&!now.down){const i=document.createElement('i');i.style.cssText='display:inline-block;width:0;height:0';const g=el.querySelector('.g'),top=g.getBoundingClientRect().top;g.append(i);const drop=i.getBoundingClientRect().bottom-g.getBoundingClientRect().top;i.remove();el.oy=el.getBoundingClientRect().top+H/2+el.cy*el.fs-top-drop}}      // text on a page stands at a whole pixel: read where, and move it to its exact place
   else{const g=canvas(el,W,H);g.font=`${st.w} ${el.fs}px ${v==='before'?beforeFace():face}`;g.fillStyle=getComputedStyle(document.body).color;g.fillText(x.t,W/2-el.cx*el.fs,H/2+el.cy*el.fs)}
   shift(el);if(v!=='strokes')rules(el,x,own)};
-const linesOf=(face,m)=>{const l=[['Line top',m.top],['Line bottom',-m.low],['Baseline',0]];if(!place()){const h=(c,k)=>exact(c,face)[k];l.push(['Ascender',h('d','a')],['Capitals',h('H','a')],['x-height',h('x','a')],['Descender',-h('p','d')])}return l.sort((a,b)=>b[1]-a[1])};
+const linesOf=(face,m)=>{const l=[['Line top',m.top],['Line bottom',-m.low],['Baseline',0]];if(!place()){const h=(c,k)=>exact(c,face)[k];l.push(['Ascender',h('d','a')],['Capitals',h('H','a')],['x-height',h(face.includes('joined')?'z':'x','a')],['Descender',-h('p','d')])}return l.sort((a,b)=>b[1]-a[1])};
 const rules=(el,x,m)=>{                                    // the font's own lines, drawn over a picture; the large one names them
   el.querySelector('.rule')?.remove();if(!st.rules||x.hidden||now.down||el.querySelector('.why'))return;
   const W=el.clientWidth,H=el.clientHeight,d=devicePixelRatio,c=document.createElement('canvas'),g=c.getContext('2d'),k=el.fs*Z.k,X=v=>W/2+(v-el.cx-Z.x)*k,Y=v=>H/2-(v-el.cy+Z.y)*k,large=el.id==='stage'||el.closest('figure')===$('tiles').firstChild;
@@ -341,8 +341,9 @@ const rules=(el,x,m)=>{                                    // the font's own lin
   const text=(t,x,y,align)=>{g.font='13px Page,system-ui,sans-serif';const n=g.measureText(t).width+8,at=Math.max(2,Math.min(W-n-2,align==='right'?x-n:align==='mid'?x-n/2:x));g.globalAlpha=.88;g.fillStyle=bg;g.fillRect(at,y-9,n,18);g.globalAlpha=1;g.fillStyle=ink;g.textBaseline='middle';g.fillText(t,at+4,y);return at+n};
   const u=v=>Math.round(v*1000).toString().replace('-','−'),names=[];
   for(const [n,v] of linesOf(css(x.fam),m)){const y=Y(v);if(y<0||y>H)continue;line(0,y,W,y,n==='Baseline'?act:soft,1,n==='Baseline'?[]:[5,4]);names.push([n,v,y])}
+  const o=past(css(x.fam),x.t);if(o>.002){g.globalAlpha=.2;g.fillStyle=act;for(const [n,v,y] of names)if(PAST[n]){const z=Y(v+PAST[n]*o);g.fillRect(0,Math.min(y,z),W,Math.abs(z-y))}g.globalAlpha=1}
   if(!large)return;let left=-99,right=-99;
-  for(const [n,v,y] of names){const t=`${n} ${u(v)}`,at=Math.max(10,Math.min(H-34,y));if(at-left>=19){text(t,2,at);left=at}else if(at-right>=19){text(t,W-2,at,'right');right=at}else{left+=19;text(t,2,left)}}
+  for(const [n,v,y] of names){const t=`${n} ${u(v)}${o>.002&&PAST[n]&&W>=430?`, curves ${u(v+PAST[n]*o)}`:''}`,at=Math.max(10,Math.min(H-34,y));if(at-left>=19){text(t,2,at);left=at}else if(at-right>=19){text(t,W-2,at,'right');right=at}else{left+=19;text(t,2,left)}}
   if(sides){const y=H-12,wide=!x.f&&R-L>230;if(wide){text(`Left ${u(m.l)}`,Math.max(L,2),y);text(`Right ${u(w-m.r)}`,Math.min(R,W-2),y,'right');text(`Width ${u(w)}`,Math.max(60,Math.min(W-60,(L+R)/2)),y,'mid')}else text(x.f?`Width ${u(w)}`:`Left ${u(m.l)}, width ${u(w)}, right ${u(w-m.r)}`,(L+R)/2,y,'mid')}
   else text('No width: it sits on the letter before it',W/2,H-12,'mid')};
 const differs=(x,a,b)=>{const c=document.createElement('canvas');c.width=c.height=720;const g=c.getContext('2d',{willReadFrequently:true}),{m,fs}=fits(x,a,720,720);g.fontKerning='none';const pic=f=>{g.clearRect(0,0,720,720);g.font=`${st.w} ${fs}px ${f}`;const o=exact(x.t,f);g.fillText(x.t,360-(o.l+o.r)/2*fs,360+(m.a-m.d)/2*fs);return g.getImageData(0,0,720,720).data},p=pic(a),q=pic(b);let n=0;for(let i=3;i<p.length;i+=4)if(Math.abs(p[i]-q[i])>90)n++;return n>15};
@@ -356,10 +357,19 @@ let zf=0;const rezoom=()=>{const x=cells[sel];if(!x)return;const {hx=1,hy=1}=sta
 const zoomTo=(k,el,px,py)=>{k=Math.max(1,Math.min(FAR,k));if(el?.fs&&px!==undefined){const b=el.getBoundingClientRect(),X=px-b.left-b.width/2,Y=py-b.top-b.height/2,d=(1/Z.k-1/k)/el.fs;Z.x+=X*d;Z.y+=Y*d}Z.k=k;rezoom()};
 const zoomBy=w=>zoomTo(w==='0'?1:Z.k*(w==='+'?1.6:1/1.6));
 const rulesText=()=>{for(const b of document.querySelectorAll('.rl'))b.setAttribute('aria-pressed',!!st.rules)};
+// How far curves go past a line on purpose, as the o and O of the font do (docs/design-spec.md, "Where letters end")
+const past=(face,t)=>place()?0:Math.max(0,exact(/^[\p{Lu}\p{Nd}]/u.test(t)?'O':'o',face).d),PAST={'Baseline':-1,'x-height':1,'Capitals':1,'Ascender':1,'Descender':-1};
+const ends=x=>{                                            // in words: where the ends of a letter or number stand against the lines
+  if(place()||x.hidden||x.f||now.down||!/^[\p{L}\p{Nd}]$/u.test(x.t)||x.t.normalize('NFD')!==x.t||shownFam()==='micro')return '';
+  const face=css(x.fam),m=exact(x.t,face),o=past(face,x.t),on=[],over=[],odd=[],u=v=>Math.round(v*1000);
+  for(const [n,v] of linesOf(face,m)){const way=PAST[n];if(!way||way>0&&/[ij]/.test(x.t))continue;const d=u((way>0?m.a-v:v+m.d)),name=n==='Capitals'?'line for capitals':n.toLowerCase();
+    if(Math.abs(d)<=1)on.push(name);else if(o>.002&&Math.abs(d-u(o))<=1)over.push(name);else if(Math.abs(d)<=8)odd.push(`${Math.abs(d)} ${d>0?'past':'short of'} the ${name}`)}
+  const and=l=>l.join(' and the '),t=[];if(on.length)t.push(`Exactly on the ${and(on)}.`);
+  if(over.length)t.push(`Goes ${u(o)} past the ${and(over)} on purpose: a curve that only touches a line looks too small.`);if(odd.length)t.push(`Ends ${odd.join(' and ')}.`);return t.join(' ')};
 const drawTiles=x=>{                                       // always three pictures of one size. A redrawn character has a fourth, below the notes, so that nothing moves
   const bare=v=>x.hidden||now.kind==='emoji'?v!=='shape':v==='outline'?!!x.f&&!x.f.startsWith('lang:'):v==='strokes'&&(!!place()||!!x.look||shownFam()==='micro'),kinds=st.pics.filter(v=>v!=='before'||changed);if(bare(kinds[0])){const i=kinds.findIndex(v=>!bare(v));[kinds[0],kinds[i]]=[kinds[i],kinds[0]]}      // an empty picture never takes the large box
   const fig=(v,i)=>`<figure><figcaption><span class="t"><b>${v==='shape'&&changed?'After':VIEWS[v]}</b><span class="n"></span></span>${i?'':`<button class="pc rl" title="Show or hide the font's lines and spaces">Lines</button><button class="ic" data-z="-" aria-label="Zoom out" title="Zoom out (−)">−</button><button class="pc" data-z="0" title="Show all of it (0)"></button><button class="ic" data-z="+" aria-label="Zoom in" title="Zoom in (+)">+</button><button class="ic" id="full" aria-label="Full screen" title="Full screen">⛶</button>`}</figcaption><button class="stage" data-v="${v}" aria-label="${VIEWS[v]}, ${i?'show large':'zoom in'}"></button></figure>`;
-  $('tiles').innerHTML=kinds.slice(0,3).map(fig).join('');$('was').innerHTML=kinds.slice(3).map(v=>fig(v,3)).join('');zoomText();rulesText();
+  $('tiles').innerHTML=kinds.slice(0,3).map(fig).join('');$('was').innerHTML=kinds.slice(3).map(v=>fig(v,3)).join('');zoomText();rulesText();$('ends').textContent=ends(x);
   for(const f of [...$('tiles').children,...$('was').children])drawView(f.lastChild.dataset.v,f.lastChild,f.querySelector('.n'),x)};
 const drawViews=x=>{
   const mine=++drawn,main=!place(),face=css(x.fam),of=x.t+(x.f||'');changed=false;if(Z.of!==of)Object.assign(Z,{k:1,x:0,y:0,of});drawTiles(x);
