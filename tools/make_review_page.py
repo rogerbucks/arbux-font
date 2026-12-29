@@ -274,6 +274,7 @@ def main():
     json.dump(meta, open(f"{OUT}/list.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
     open(f"{OUT}/fonts.css", "w").write(faces(made)); shutil.copy(f"{HERE}/review_page.html", f"{OUT}/index.html")
     size = sum(os.path.getsize(p) for p in glob.glob(f"{OUT}/**/*.*", recursive=True))
+    import make_texts; make_texts.main()
     print(f"{len(every | colour):,} characters, {len(sets)} sets, {len(scripts)} scripts, {size / 1e6:.0f} MB in build/review/")
 
 

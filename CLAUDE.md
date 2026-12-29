@@ -2,7 +2,7 @@
 Original open font family: Arbux Sans, Mono, Easy Read, Joined and Micro. Main target: a zooming app.
 
 ## Where decisions live
-- Design: `docs/design-spec.md`. Only Roger changes rows marked Roger. Update it in the same pull request as any font change.
+- Design: `docs/design-spec.md`; the rules behind the letters, with pictures: `docs/design-language.md`. Only Roger changes rows marked Roger. Update it in the same pull request as any font change.
 - File size and speed: `docs/optimisation-standard.md`
 - Outstanding work: GitHub issues, in the milestones Next version, 1.0 and Later. Open one, with a "Done when" line, for anything found and not fixed. Put `Fixes #<number>` in the pull request that finishes it.
 - Wiki: edit `wiki/`, never the wiki on GitHub. A merge to `main` publishes it.
@@ -14,6 +14,8 @@ Original open font family: Arbux Sans, Mono, Easy Read, Joined and Micro. Main t
 - Look-alike letters: `python3 tools/qa_confusables.py [font file]`, on each font in `build/var/`. The full build doesn't include it, and GitHub blocks on it. Known results: `tools/qa_confusables_known.txt`.
 - Nothing cut off: `python3 tools/qa_linebox.py`. Every letter must stay inside the line box (`LINE_TOP`, `LINE_BOTTOM` in `tools/glyphs.py`). It runs in the full build.
 - Letters end on their lines: `python3 tools/qa_lines.py`. Any letter that goes over a line for any reason has that reason in `docs/design-spec.md`, "Where letters end". It runs in the full build.
+- Letters follow the design language (`docs/design-language.md`): `python3 tools/qa_language.py`, 15 seconds, no build needed. Run it after any change to a drawing. `python3 tools/make_language.py` writes the page.
+- Characters that share a shape match: `python3 tools/qa_shapes.py`. It runs in the full build. After a redraw, `--map` rewrites `docs/shape-map.md`. A difference on purpose needs its reason in `WHY`.
 - One overseas script, built and checked as GitHub does it: `python3 tools/check_script.py <name>`. Add `--save` when its set of characters changed: it updates `docs/preview-characters.txt`.
 - Preview fonts are downloads, never committed: `python3 tools/previews.py get` puts the newest set in `preview/`. The Previews workflow builds a new set every night from `main`, or when run by hand.
 - Hidden, swapped or altered characters: `python3 tools/qa_integrity.py`. It fails if `fonts/` differs from what `tools/` builds.

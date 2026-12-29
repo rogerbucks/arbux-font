@@ -149,6 +149,10 @@ jobs:
             run: python tools/qa_linebox.py
           - name: Letters end on their lines
             run: python tools/qa_lines.py
+          - name: Characters that share a shape match
+            run: python tools/qa_shapes.py
+          - name: Every letter follows the design language
+            run: python tools/qa_language.py
           - name: Size, spacing and quality limits, Sans and Narrow
             run: python tools/qa_optimise.py --only Sans Narrow
           - name: Size, spacing and quality limits, Mono and Easy Read

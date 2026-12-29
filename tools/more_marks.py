@@ -294,6 +294,9 @@ alone(0x2EB, lambda P: [S(0, P.cap * 0.62).L(0, P.w).L(P.nw * 0.42, P.w), S(0, P
 GMARKS = {0x300, 0x301, 0x304, 0x306, 0x308, 0x313, 0x314, 0x342, 0x345}
 
 
+BREATH_AIR = 0.4
+
+
 def greek_marks(P, marks, y, s=1.0):
     """Greek accent group centred on x = 0, its lower edge at y: breathing and accent sit side by side,
     a perispomeni arches over the breathing or the dots."""
@@ -303,7 +306,7 @@ def greek_marks(P, marks, y, s=1.0):
     out = []
     breath = lambda cx: comma_(P, cx, y, int(br == 0x314), s * 0.95)
     if br and ac:
-        d = max(P.nw * 0.19 * s, (min(P.W, 84) + clear(P)) * 0.72) * (1.3 if getattr(P, "mono_room", None) else 1)
+        d = max(P.nw * 0.19 * s, (min(P.W, 84) + clear(P)) * 0.72) * (1.3 if getattr(P, "mono_room", None) else 1) + (0 if getattr(P, "mono_room", None) else grow(P, BREATH_AIR))      # bold: far enough apart that the letter keeps its full stroke
         return breath(-d) + ABOVE[ac](P, d, y, s * 0.95)
     if br and 0x342 in up:
         return breath(0) + peris(P, 0, y + _h(P, s) * 1.15 + P.W + clear(P) * 0.7, s)
@@ -339,7 +342,7 @@ def _greek_cap(base, marks):
         if g_:
             gb = _bounds(g_)
             tall = 0x342 in marks
-            lean = P.capw * 0.20 if base in ("A", name_of(0x391)) else (P.capw * -0.04 if base == name_of(0x39F) else 0)   # tuck into the A's slope
+            lean = P.capw * 0.20 if base in ("A", name_of(0x391)) else (P.capw * -0.04 if base == name_of(0x39F) else -grow(P, 0.4) if base == name_of(0x3A5) and not getattr(P, "mono_room", None) else 0)   # tuck into the A's slope
             top = P.cap - P.w + (P.xh * 0.10 if tall else 0)
             out = _shift(g_, b[0] + lean - gb[2] - P.W - clear(P) * (2.4 if getattr(P, "mono_room", None) else 0.8), top - gb[3]) + out
         if 0x345 in marks:

@@ -14,6 +14,7 @@ import scripts
 from accents import name_of, _bounds, _shift, _gap, _hook_top, mk_tilde
 from glyphs import G, S, Dot, m, cm, ring, mirror_x, rotate180, arch, foot_tail, grow, pr, clear, cap_bowl
 from scripts import small, arc
+from skeleton import _se
 from symbols import xform
 
 NEW = set()          # every glyph added by the Unicode coverage batches (Arbux Micro leaves them out)
@@ -162,10 +163,10 @@ def e_rev_bar(st, P, y):
 
 
 def esh(P):
-    """ʃ: tall, hooked right at the top and left below the line."""
-    k = m(P); r = P.nw * 0.30
-    return S(2 * r, k["A"] - r * 0.25).C(1.8 * r, k["A"], r, k["A"] + P.ov, r, k["A"] - r) \
-        .L(r, k["D"] + r).C(r, k["D"] - P.ov, r * 0.2, k["D"], 0, k["D"] + r * 0.25)
+    """ʃ: the hook of f at the top and that of j below the line, on one stem."""
+    k = m(P); x = r = P.nw * 0.30; top, foot = k["A"] + P.ov - r, k["D"] - P.ov + r
+    s = S(*_se(x + r, top, r, r, math.radians(48), 2.0)).arc(x + r, top, r, r, 48, 180, 2.0, join=False).L(x, foot)
+    return s.arc(x - r, foot, r, r, 0, -150, 2.0, join=False)
 
 
 def glottal(P, top=None):
@@ -579,11 +580,11 @@ def _kai(P, w, top, bot):
 
 add(0x3CF, "S", "D", lambda P: _kai(P, P.capw * 0.92, cm(P)["C"], P.w))
 low(0x3D7, "S", "D", lambda P: _kai(P, P.nw * 0.92, m(P)["X"], P.w))
-add(0x3D0, "R", "R", lambda P: (lambda w: [S(w * 0.52, P.asc * 0.52).C(w * 0.95, P.asc * 0.60, w * 0.98, m(P)["A"], w * 0.62, m(P)["A"]).C(w * 0.20, m(P)["A"], 0, P.asc * 0.62, 0, P.asc * 0.30)
+add(0x3D0, "R", "R", lambda P: (lambda w: [S(w * 0.52, P.asc * 0.52).C(w * 0.95, P.asc * 0.60, w * 0.98, m(P)["A"] + P.ov, w * 0.62, m(P)["A"] + P.ov).C(w * 0.20, m(P)["A"] + P.ov, 0, P.asc * 0.62, 0, P.asc * 0.30)
                                               .C(0, P.asc * 0.10, w * 0.2, P.w - P.ov, w * 0.48, P.w - P.ov).C(w * 0.84, P.w - P.ov, w, P.asc * 0.14, w, P.asc * 0.27).C(w, P.asc * 0.44, w * 0.80, P.asc * 0.52, w * 0.52, P.asc * 0.52)])(P.nw * 1.0))
 add(0x3D1, "O", "R", lambda P: (lambda w: [S(-P.nw * 0.10, P.asc * 0.52).C(w * 0.2, P.asc * 0.46, w * 0.7, P.asc * 0.46, w * 1.12, P.asc * 0.54),
                                               S(0, P.asc * 0.36).C(0, P.asc * 0.12, w * 0.22, P.w - P.ov, w * 0.5, P.w - P.ov).C(w * 0.82, P.w - P.ov, w * 0.94, P.asc * 0.3, w * 0.94, P.asc * 0.55)
-                                              .C(w * 0.94, P.asc * 0.80, w * 0.84, m(P)["A"], w * 0.60, m(P)["A"]).C(w * 0.34, m(P)["A"], w * 0.24, P.asc * 0.80, w * 0.36, P.asc * 0.66)])(P.nw * 0.98))
+                                              .C(w * 0.94, P.asc * 0.80, w * 0.84, m(P)["A"] + P.ov, w * 0.60, m(P)["A"] + P.ov).C(w * 0.34, m(P)["A"] + P.ov, w * 0.24, P.asc * 0.80, w * 0.36, P.asc * 0.66)])(P.nw * 0.98))
 
 
 def _ups_hook(P):

@@ -93,3 +93,9 @@ ArbuxMono | ở | 47 | a nick of about one unit in a small mark, because points 
 ArbuxMono-Italic | ⁷ ₇ | 20 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
 ArbuxNarrow-Italic | ḁ | 63 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
 ArbuxMono | ǻ | 34 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
+ArbuxMono | Ỹ Ữ Ỗ Ẵ Ẫ Ṽ Ṏ Ṍ Ȭ Õ Ã | 14 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
+ArbuxMono | ổ | 63 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
+ArbuxMono | ḝ ȩ | 37 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
+ArbuxMono-Italic | ữ ⅖ | 32 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
+ArbuxMono-Italic | Ḁ Å | 22 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
+ArbuxNarrow-Italic | ƈ | 18 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px

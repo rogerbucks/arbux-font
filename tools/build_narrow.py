@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from multiprocessing import get_context
 from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 import glyphs                                # first: it loads the modules that add letters to it
-import accents, build_var as bv, extras, features, webfonts
+import accents, build_var as bv, extras, features, scripts, webfonts
 import more_marks as mm
 
 LETTERS = 0.80       # width of the letters, as a share of Arbux Sans
@@ -24,7 +24,7 @@ SMALL_PARTS = {"percent", "perthousand", "at", "copyright", "registered", "trade
 ROOMIER = {"AE", "uni042E", "uni0402", "uni044E.bg", "uni04B9", "numbersign", "Theta", "guillemotleft", "guillemotright"}      # crowded: halfway between the two widths
 
 
-APART = {"uni0452": (0, 34), "uni045B": (0, 34), "uni0180": (-1, 34), "yen": (-1, -34)}      # bold: which bar moves up, and how far, away from the arch or bar beside it
+APART = {"yen": (-1, -34)}      # bold: which bar moves up, and how far, away from the arch or bar beside it
 
 
 def keep_width(full):
@@ -38,7 +38,7 @@ def keep_width(full):
             return fn(q, *rest)
         return draw
     for n, (u, fn) in list(G.items()):
-        if n in SMALL_PARTS or n in mm.MARKS or u in signs or n in accents.COMPOSITE and accents.COMPOSITE[n] in SMALL_PARTS:
+        if n in SMALL_PARTS or n in mm.MARKS or u in signs or n in scripts.ALIAS and accents.COMPOSITE[n] in SMALL_PARTS:      # Ӹ is drawn from Ы and a mark, each of them wide already
             G[n] = (u, wide(fn))
         elif n in ROOMIER:
             G[n] = (u, wide(fn, 0.5))

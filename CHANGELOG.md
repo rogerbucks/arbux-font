@@ -21,9 +21,14 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **Clean corners:** in Z, z, N, M, 1, 2, 4 and 7, and hundreds of signs, a slanting stroke now runs into the bar or stem it meets without a small step.
 - **Letters in the middle of their space:** at large sizes in Sans, Narrow and Easy Read, letters sat about 1% of the text size too far right. The gaps between letters are unchanged.
 - **Bold Mono at full height:** in Medium to ExtraBold, letters such as A, H, M and m stopped a little short of the baseline and of their top line. Now they reach both.
+- **Accented letters match their plain letter:** in Arbux Mono, í, ĺ, ĵ, Ḿ, ŵ, ẅ and the Greek and Cyrillic letters like them had an older shape than i, l, j, M and w. In bold, Greek letters with two marks (ἄ, Ἄ) were a little light. Every accented letter is now tested against its plain letter.
+- **One design language:** twelve rules, written down with pictures in `docs/design-language.md`, and tested. About 120 letters, most of them rare, were brought in line, such as ß, Ω, &, £, З, ʃ, ħ and đ.
 - **Arbux Joined stands on the line:** v, w, r, f and x stopped a little short of the baseline, most in bold, and tails were less deep in bold than in light. Now every small letter reaches its lines in every weight.
 - **Signs redrawn as a pen would write them:** Q has a 45 degree leg, which leans with the letter in italic, the line of $ runs all the way through, & is one motion, the two curves of § link up, and “ ” ‘ ’ and commas are one shape instead of a dot with a stroke.
-- **Fractions you can read:** in ½, ¼, ¾ and the others, and in 1/2 with `frac`, the figures stand clear of a bar that leans. ‰ and ‱ have separate noughts.
+- **Fractions you can read:** in ½, ¼, ¾ and the others, and in 1/2 with `frac`, the figures stand clear of a bar that leans, and the 4 of ¼ and ¾ stands where the 2 of ½ stands. ‰ and ‱ have separate noughts, in Arbux Mono too.
+- **A foot on q:** q ends in the curved foot of l, so it is no longer the mirror image of p. In Sans, Mono, Narrow, Math and Easy Read.
+- **Clear signs in Arbux Micro:** *, ", &, @, ©, ½ and about 40 others were lumps of pixels. They are redrawn pixel by pixel.
+- **Ɋ and ɋ have their own shape.** Ɋ looked the same as Q.
 - **† and ‡ are raised,** like the asterisk.
 - **Arbux Joined is redrawn** with the upright, narrower letters of semi-joined school handwriting. The joins are a little lighter than the letters and end where the pen starts the next letter. r joins on, and f has no tail. Letters of one language, such as ß, þ, æ, œ and ł, follow the handwriting taught in that country's schools.
 - **Letters that looked alike are further apart:** the bar | is taller than l, the bold 0 of Arbux Mono is narrower than O, its bold 5 differs more from S, and the capital I of Arbux Micro no longer reads as J.

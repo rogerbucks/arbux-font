@@ -23,6 +23,7 @@ class P:
         self.arch_t0 = 165     # where arches branch off stems
         self.arch_ya = 0.42    # height (x xh) of the arch centre
         self.eight = "stacked" # stacked | cross | square
+        self.q_form = "auto"    # auto (features.py picks) | foot | plain
         self.a_form = "auto"    # auto: features.py picks per character (tail | single | double)
         self.zero = "slash"    # slash | dot
         self.spurs = False     # dyslexia b/d p/q differentiation
@@ -105,10 +106,11 @@ def bowl_left(P, xs, top, bottom, rx):
     return ring(xs - rx, cy, rx, ry, P.n)
 
 
-def foot_tail(s, x, y_from, r, P):
-    """Continue a vertical stroke at x down into a right-curving tail."""
-    s.L(x, P.w - P.ov + r)
-    s.arc(x + r, P.w - P.ov + r, r, r, 180, 285, 2.0)
+def foot_tail(s, x, y_from, r, P, line=None):
+    """Continue a vertical stroke at x down into a right-curving tail. line: the middle of a stroke that stands on it, the baseline unless given."""
+    y = (P.w if line is None else line) - P.ov + r
+    s.L(x, y)
+    s.arc(x + r, y, r, r, 180, 285, 2.0)
     return s
 
 
@@ -192,18 +194,17 @@ def g_d(P):
 @glyph("q", 0x71)
 def g_q(P):
     k = m(P); rx = P.nw * 0.53; xs = 2 * rx
-    st = S(xs, k["X"]).L(xs, k["D"])
-    out = [st, bowl_left(P, xs, k["X"], k["B"], rx)]
-    if P.spurs:  # tail flick distinguishes q from p
-        out.append(S(xs, k["D"]).L(xs + P.nw * 0.30, k["D"]))
-    return out, "R", "D" if P.spurs else "S"
+    st = S(xs, k["X"])
+    if P.q_form != "foot": st.L(xs, k["D"])                       # small copies (ⓠ) and letters that add to the stem (ɋ ꝗ)
+    else: foot_tail(st, xs, None, P.nw * 0.30, P, k["D"])         # the foot of l, on the line for tails: tells q from p and a (Roger, 2026-12-29)
+    return [st, bowl_left(P, xs, k["X"], k["B"], rx)], "R", "D" if P.q_form == "foot" else "S"
 
 
 @glyph("a", 0x61)
 def g_a(P):
     k = m(P)
     if P.a_form != "double":
-        rx = P.nw * 0.52; xs = 2 * rx; st = S(xs, k["X"])
+        rx = P.nw * 0.52; xs = 2 * rx; st = S(xs, k["X"])      # a hair narrower than d q o: it keeps a further from o (docs/design-language.md)
         if P.a_form != "single":              # the foot of a dyslexia d, which tells a from o
             foot_tail(st, xs, None, max(P.nw * 0.26, P.w * 1.9), P)
         else:
@@ -226,7 +227,7 @@ def g_a(P):
 
 @glyph("g", 0x67)
 def g_g(P):
-    k = m(P); rx = P.nw * 0.52; xs = 2 * rx
+    k = m(P); rx = P.nw * 0.53; xs = 2 * rx
     rg = P.nw * 0.48
     ry = P.xh * 0.33 - 0.85 * max(0.0, P.W - 66)    # heavy strokes: flatter hook, so its end stays clear of the bowl
     st = S(xs, k["X"]).L(xs, k["D"] - P.ov + ry)
@@ -237,8 +238,8 @@ def g_g(P):
 @glyph("c", 0x63)
 def g_c(P):
     k = m(P); rx = P.nw * 0.50
-    s = S(*_se(rx, k["cy"], rx, k["ry"], math.radians(48), P.n))
-    s.arc(rx, k["cy"], rx, k["ry"], 48, 314, P.n, join=False)
+    s = S(*_se(rx, k["cy"], rx, k["ry"], math.radians(46), P.n))
+    s.arc(rx, k["cy"], rx, k["ry"], 46, 314, P.n, join=False)
     return [s], "R", "O"
 
 
@@ -283,7 +284,7 @@ def g_f(P):
 
 @glyph("t", 0x74)
 def g_t(P):
-    k = m(P); x0 = P.nw * 0.22; rt = P.nw * 0.28
+    k = m(P); x0 = P.nw * 0.22; rt = P.nw * 0.30
     s = S(x0, P.xh + P.xh * 0.20 - k["w"])
     foot_tail(s, x0, None, rt, P)
     yb = k["X"] - grow(P, 0.9)                 # bold: bar drops so it stays clear of the hook (Roger, B1)
@@ -424,8 +425,8 @@ def g_F(P):
 @glyph("G", 0x47)
 def g_G(P):
     k = cm(P); rx = P.capw * 0.62
-    s = S(*_se(rx, k["cy"], rx, k["ry"], math.radians(44), P.n))
-    s.arc(rx, k["cy"], rx, k["ry"], 44, 270, P.n, join=False)
+    s = S(*_se(rx, k["cy"], rx, k["ry"], math.radians(46), P.n))
+    s.arc(rx, k["cy"], rx, k["ry"], 46, 270, P.n, join=False)
     y = P.cap * 0.45; yv = y - P.cap * 0.03                 # the lower right turns fully upright before the bar
     s.arc(rx, yv, rx * 0.97, yv - (k["cy"] - k["ry"]), 270, 360, P.n, join=False)
     s.L(rx * 1.97, y).L(rx * 1.08, y)
@@ -637,7 +638,7 @@ def g_5(P):
     x, y = f * (0.08 + 0.02 * b), cy + ry - f * 0.105       # the neck's foot, where the bowl sets off at the same angle in every weight
     s = S(f * (0.90 - 0.12 * b), k["C"]).L(f * (0.14 - 0.04 * b), k["C"]).L(x, y)
     s.C(x + f * 0.10, y + f * 0.075, f * 0.32, cy + ry, f * 0.48, cy + ry)
-    s.arc(f * 0.48, cy, rx, ry, 90, -150, P.n, join=False)
+    s.arc(f * 0.48, cy, rx, ry, 90, -152, P.n, join=False)
     return [s], "O", "R"
 
 
@@ -863,5 +864,7 @@ import more_chess     # noqa: E402,F401  (chess pieces turned round, half black,
 import more_notation  # noqa: E402,F401  (later signs of modern music)
 import features  # noqa: E402  (alternates for stylistic sets, tabular figures, case forms; GSUB code)
 extras.load_bold_caps()
+import on_lines  # noqa: E402  (rare letters go past their lines like o does)
+on_lines.settle()
 
 GLYPH_ORDER = [".notdef", "space"] + list(G.keys()) + list(features.SPACES)

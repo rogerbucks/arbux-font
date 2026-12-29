@@ -3917,3 +3917,106 @@ u1F75B Mono 72  # simple a (2026-12-29): dense alchemy sign, parts meet in the h
 uni2101 Mono 16,24,36,72  # simple a (2026-12-29): the s of this small sign meets its slash, in the heaviest weight only
 uni2101 MonoItalic 16,24,36,72  # simple a (2026-12-29): the s of this small sign meets its slash, in the heaviest weight only
 uni2101 SansItalic 16,24,36  # simple a (2026-12-29): the s of this small sign comes close to its slash, in the heaviest weight only
+
+# --- 2026-12-29: accents at full size in Mono, curves on their lines (tools/qa_language.py)
+abreve MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+abreve.ss02 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+ebreve MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+gbreve MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+obreve MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+u10795 MonoItalic 16,24,36,72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF1D MonoItalic 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF1E MonoItalic 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF2C MonoItalic 24,36  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DFE4 MonoItalic 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+ubreve MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni0203 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni0203.ss02 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni0207 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni020F MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni0217 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni02A7 MonoItalic 16  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uni0439 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni0439.bg MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni045E MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni04A6 MonoItalic 16  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uni04A7 MonoItalic 16  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uni04C2 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni04D1 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni04D1.ss02 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni04D7 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1E13 MonoItalic 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1E13.ss01 MonoItalic 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1E1D MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1E76 MonoItalic 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EA4 MonoItalic 11,16,24,36,72  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EA6 MonoItalic 8  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EAE MonoItalic 16  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EB0 MonoItalic 8,16,24,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EB7 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EB7.ss02 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EC0 MonoItalic 8  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1ED0 MonoItalic 11,16,24,36,72  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1ED2 MonoItalic 8  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1F68 MonoItalic 16,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1F69 MonoItalic 16,24,36,72  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1FA8 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1FA9 MonoItalic 16,24,36,72  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1FB0 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1FE0 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1FFA MonoItalic 24,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1FFC MonoItalic 24,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uniA65F MonoItalic 16,24  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uniA7B5 MonoItalic 16  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uniAB3C MonoItalic 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u10795 Mono 24,36,72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF1E Mono 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF2C Mono 16  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF92 Mono 24,36,72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DFE5 Mono 16,24,36,72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uni04A6 Mono 16  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uni04A7 Mono 16  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uni1E13 Mono 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1E13.ss01 Mono 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1E76 Mono 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EA4 Mono 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EA5.ss02 Mono 8,11,16,24,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EA6 Mono 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EA7.ss02 Mono 8,11,16,24,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EAE Mono 8,16,24,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EB0 Mono 8,16,24,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EBF Mono 8,11,16,24,36,72  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EC1 Mono 8,11,16,24,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1ED0 Mono 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1ED1 Mono 8,11,16,24,36,72  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1ED2 Mono 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1ED3 Mono 8,11,16,24,36,72  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1F69 Mono 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1FA9 Mono 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni2157 Mono 36  # the figure stands further off the bar (2026-12-29); its own opening is unchanged
+uniAB3B Mono 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uniAB3C Mono 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+cent NarrowItalic 8  # opening of c like every c (2026-12-29); the stroke of the sign narrows it in ExtraBold
+tcaron NarrowItalic 24  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni04F8 NarrowItalic 8,11,16,24  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni04F9 NarrowItalic 24,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni04F8 Narrow 8,11,16  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni04F9 Narrow 8,16,24  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+u10795 SansItalic 24,36  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF00 SansItalic 16,24,36  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF1D SansItalic 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DFE4 SansItalic 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DFE5 SansItalic 16,24,36,72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uni2155 SansItalic 11  # the figure stands further off the bar (2026-12-29); its own opening is unchanged
+uni2159 SansItalic 8,11  # the figure stands further off the bar (2026-12-29); its own opening is unchanged
+uniA729 SansItalic 16  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uniA7B5 SansItalic 16  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u10795 Sans 24  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u107AE Sans 36  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF00 Sans 16,24,36  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF0C Sans 24  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DFE5 Sans 16,24,36,72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uni0286 Sans 24  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uniA685 Sans 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uniA729 Sans 36,72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uni024A MonoItalic 24,72  # Ɋ: the hook of this rare capital stands in a squeezed cell; in ExtraBold its opening is narrow but stays open

@@ -176,7 +176,7 @@ def _light(P, strokes, k=0.5):
 
 def _barlift(P):
     """ħ đ ƀ in Sans bold: the bar rises, so the hole under it stays open (Mono's narrower letters are already clear)."""
-    return 0.0 if getattr(P, "mono_room", None) else _grow(P, 1.3)
+    return _grow(P, 0.6 if getattr(P, "mono_room", None) else 1.0)
 
 
 def _h(P, s):
@@ -455,6 +455,12 @@ def _strike(st, P, x0, x1, y):
     return st + [S(x0, y).L(x1, y)]
 
 
+def tall_bar(P, x0, x1):
+    """The bar of ħ đ ƀ ђ ћ: one height and one weight. Bold: it rises and takes half of the added weight, so the hole under it stays open."""
+    y = P.asc - P.xh * 0.26 + _barlift(P)
+    return _light(P, [S(x0, y).L(x1, y)], 0.5)
+
+
 def _with(base, extra):
     def fn(P):
         st, ls, rs = G[base][1](P)
@@ -470,9 +476,8 @@ def o_slash(P, st):
 
 _register(0xF8, _with("o", o_slash))
 _register(0xD8, _with("O", o_slash))
-_register(0x111, _with("d", lambda P, st: _strike(st, P, _bounds(st)[2] - P.nw * 0.30, _bounds(st)[2] + P.nw * 0.16,
-                                                  P.asc - P.xh * 0.26 + _barlift(P))))
-_register(0x127, _with("h", lambda P, st: _strike(st, P, -P.nw * 0.16, P.nw * 0.30, P.asc - P.xh * 0.26 + _barlift(P))))
+_register(0x111, _with("d", lambda P, st: st + tall_bar(P, _bounds(st)[2] - P.nw * 0.30, _bounds(st)[2] + P.nw * 0.16)))
+_register(0x127, _with("h", lambda P, st: st + tall_bar(P, -P.nw * 0.16, P.nw * 0.30)))
 _register(0x126, _with("H", lambda P, st: _strike(st, P, _bounds(st)[0] - P.nw * 0.14, _bounds(st)[2] + P.nw * 0.14,
                                                   P.cap * 0.76)))
 for uv in (0x110, 0xD0):
@@ -501,7 +506,7 @@ def g_Thorn(P):
 def g_germandbls(P):
     """ß: stem + arch into a small upper bowl, then an open lower bowl whose end stays clear of the stem."""
     k = m(P); rT = P.nw * 0.40
-    yc = k["A"] - rT
+    yc = k["A"] + P.ov - rT
     s1 = S(0, k["B"]).L(0, yc).arc(rT, yc, rT, rT, 180, -60, P.n)
     xe, ye = rT + rT * 0.5, yc - rT * 0.866          # where the upper bowl ends (angle -60)
     bw = P.nw * 0.50
@@ -609,19 +614,28 @@ def _hook_top(P, x, y, right=True):
     return S(x, y).arc(x + (r if right else -r), y, r, r * 1.1, 180 if right else 0, 60 if right else 120, 2.0)
 
 
-_register(0x180, _with("b", lambda P, st: _strike(st, P, -P.nw * 0.16, P.nw * 0.30, P.asc - P.xh * 0.26)))
+_register(0x180, _with("b", lambda P, st: st + tall_bar(P, -P.nw * 0.16, P.nw * 0.30)))
 _register(0x19E, _with("n", lambda P, st: st + [S(P.nw, P.w * 2).L(P.nw, m(P)["D"])]))
 _register(0x181, _with("B", lambda P, st: st + [S(0, cm(P)["C"]).L(-P.capw * 0.22, cm(P)["C"] - P.cap * 0.10)]))
 def _hook_on(st, r):
     """Hook that sets off from the upper end of C, G or c: up, over to the right and down. r is its size."""
     a = st[0].p.getPoint(0); x, y = a.x(), a.y()
-    return st + [S(x, y).C(x, y + r * 0.95, x + r * 0.55, y + r * 1.45, x + r * 1.30, y + r * 0.95)]
+    hook = S(x + r * 1.30, y + r * 0.95).C(x + r * 0.55, y + r * 1.45, x, y + r * 0.95, x, y)
+    hook.p.addPath(st[0].p, skia.Path.AddPathMode.kExtend_AddPathMode)      # one stroke with the letter, so the corner between them is clean
+    return [hook] + st[1:]
 
 
 _register(0x187, _with("C", lambda P, st: _hook_on(st, P.capw * 0.22)))
 _register(0x193, _with("G", lambda P, st: _hook_on(st, P.capw * 0.22)))
 _register(0x1A4, _with("P", lambda P, st: st + [S(0, cm(P)["C"]).L(-P.capw * 0.22, cm(P)["C"] - P.cap * 0.10)]))
-_register(0x24B, _with("q", lambda P, st: [x for x in st] + [S(_bounds(st)[2] - P.w, m(P)["D"] + P.w).C(_bounds(st)[2] + P.nw * 0.2, m(P)["D"], _bounds(st)[2] + P.nw * 0.25, m(P)["D"] * 0.6, _bounds(st)[2] + P.nw * 0.1, m(P)["D"] * 0.4)]))
+def _hook_tail(P, x, top, r):
+    """Ɋ ɋ: a stem that ends in a wide open hook, rounder and higher than the foot of q, so the two stay apart."""
+    y = m(P)["D"] - P.ov + r
+    return S(x, top).L(x, y).arc(x + r, y, r, r, 180, 345, 2.0)
+
+
+_register(0x24B, _with("q", lambda P, st: [_hook_tail(P, st[0].p.getPoint(0).x(), m(P)["X"], P.nw * 0.30)] + st[1:]))
+_register(0x24A, lambda P: ([_hook_tail(P, P.capw, cm(P)["C"], P.capw * 0.24), g.bowl_left(P, P.capw, cm(P)["C"], cm(P)["B"], P.capw * 0.5)], "R", "O"))
 _register(0x192, g_florin)
 
 for uv, fn in [(0xFE, g_thorn), (0xDE, g_Thorn), (0xDF, g_germandbls), (0xF0, g_eth), (0x14B, g_eng),

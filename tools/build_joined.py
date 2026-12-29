@@ -53,7 +53,7 @@ BREAK = set("bgjpqsy")
 TOP = set("ovwfr")   # these join from the top, the others from the baseline
 CLASSES = dict(stem="ijmnpruyŋĳ", tall="bhklßþł", bar="t", hook="f", round="acdgoqðæœ", eye="e", ess="s", tip="vw", cross="xz")     # how a letter is entered
 ENTRY = {c: k for k, cs in CLASSES.items() for c in cs}
-SPECIAL = {0xF8: "o", 0x111: "d", 0x127: "h", 0x131: "i", 0x167: "t"}      # ø đ ħ ı ŧ
+SPECIAL = {0xF8: "o", 0x1FF: "o", 0x111: "d", 0x127: "h", 0x131: "i", 0x167: "t"}      # ø ǿ đ ħ ı ŧ
 OWN = {ord(c): c for c in "ßþðŋæœłĳ"}      # letters of one language, drawn here as its schools teach them (docs/design-spec.md)
 ONWARD = set("ßþæœł")                      # those that join onwards too
 OUT = bv.OUT

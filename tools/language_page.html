@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Arbux design language</title>
+<meta name="claude:search" content="The design rules behind the Arbux fonts, one picture per rule: the pen, the lines, bowls, arches, open ends, bars, hooks, dots, slants, widths, shared shapes and bold. Letters are drawn large with the shared part in orange. Also called a type style guide, letter anatomy or font design system.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1322);--ink:light-dark(#12162b,#eef0fb);--soft:light-dark(#4d5370,#b4bad4);--line:light-dark(#1746d1,#a9bdff);--hot:light-dark(#e8590c,#ff8a3d);--rule:light-dark(#dcdfec,#2c3350)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+@font-face{font-family:Arbux;src:url(data:font/woff2;base64,@@FONT@@) format("woff2");font-weight:200 800}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Arbux,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{padding-inline:max(5vw,16px)}header{background:#1746d1;color:#fff;padding-block:clamp(24px,4vw,56px) 0}
+.in{max-width:1240px;margin:auto}h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 12px;font-weight:700}header p{max-width:62ch;margin:0}
+svg{display:block;width:100%;height:auto}.i{fill:var(--ink)}.h{fill:none;stroke:var(--hot);stroke-linecap:round;stroke-linejoin:round}.l{stroke:var(--line);stroke-width:4;fill:none}.m{stroke:var(--line);stroke-width:8;fill:none}svg text{font-size:64px;fill:var(--line)}
+header svg{margin-top:12px}header .i{fill:#fff}header .h{stroke:#ffc23d}header .l{stroke:#ffffff70}
+main .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(36px,4vw,60px) clamp(28px,5vw,72px);padding-block:clamp(32px,5vw,72px)}
+section{border-top:2px solid var(--ink);padding-top:14px}.pic{height:clamp(130px,18vw,190px);display:grid;align-items:center}.pic svg{height:100%;max-width:100%}
+h2{font-size:24px;line-height:1.15;margin:14px 0 6px}section p{margin:0 0 8px;max-width:62ch}.why{color:var(--soft)}
+footer{border-top:1px solid var(--rule);padding-block:36px 60px}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 48px;margin:0}dt{font-weight:700}dd{margin:0;color:var(--soft)}
+</style></head><body>
+<header><div class="in"><h1>One set of rules behind every Arbux letter</h1><p><!--INTRO--> Orange marks the part that the letters share.</p><!--HERO--></div></header>
+<main><div class="in"><!--RULES--></div></main>
+<footer><div class="in"><h2>How the other fonts differ</h2><dl><!--DIFFER--></dl></div></footer>
+</body></html>
