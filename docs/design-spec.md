@@ -132,10 +132,18 @@ it looks smaller than a flat letter beside it. Type designers call this overshoo
 | Any letter | up to 1 | Points sit on whole units |
 | Mono, Medium to ExtraBold at 5 to 10px: tails of g j p q y | up to 6 deeper | The strokes are thinned to fit the cell, and the whole letter is stretched to its lines, tail included. Under a tenth of a pixel |
 | Joined: o, x and the tops of v and w | 2 to 4 past | The pen turns on the line itself and doesn't go past it, except where a stroke ends round at a slant. Capitals and figures are those of Sans and go 10 past |
-| Cyrillic З з and signs like them | 5 past, not 10 | Not on purpose: issue #298 |
 | Rare signs in ExtraBold, such as Ѣ and capitals with Greek breathings | up to 20 short | Not on purpose: crowded signs are made lighter and end short: issue #298 |
 
 Joined has lines of its own: x-height 520, ascender 775, capitals 735, descender −222, the same in every weight.
+
+### Design language
+
+✅ **Roger, 2026-12-29:** the letters have a design language; it is written down and the letters keep to it. The twelve rules, with pictures, are in
+[design-language.md](design-language.md). `tools/qa_language.py` measures every Latin, Greek and Cyrillic letter against them.
+
+💡 **Claude, 2026-12-29,** made these letters follow the rules: a and g have the bowl of d and q (they were 2% narrower). c, C and G open by the same 46 degrees. t has
+the foot of l. ħ đ ƀ ђ ћ share one bar, a little lighter in bold. ʃ has the hooks of f and j. П is as wide as Н. ß β ϑ Ω & £ З and about 90 rare letters go past their
+line by the same 10 as o. In Mono, an accented letter is as wide and heavy as its plain letter and stands in the same place, and its accent keeps its size.
 
 ### Characters that share a shape
 

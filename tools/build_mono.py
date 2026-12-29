@@ -51,7 +51,7 @@ def marks(name, st, p):
     b = root(name); plain = mono_forms(b, G[b][1](p)[0], p); own = [s for s in plain if not isinstance(s, Dot)] if b in ("i", "j") and st and len(st) > len(plain) - 1 and not any(isinstance(s, Dot) and abs(s.x - plain[1].x) < 1 and abs(s.y - plain[1].y) < 1 for s in st) else plain
     n = len(st) - len(own)
     if n <= 0: return 0
-    _, y0, _, y1 = _bounds(st[:len(own)]); tail = "\u0328" in unicodedata.normalize("NFD", chr(G[name][0]))
+    _, y0, _, y1 = _bounds(st[:len(own)]); tail = "\u0328" in unicodedata.normalize("NFD", chr(G[name][0] or G.get(name.split(".")[0], (32,))[0] or 32))
     clear_ = lambda s: _bounds([s])[1] >= y1 - 1 or _bounds([s])[3] <= max(y0, p.w) + 1 or tail
     return n if all(clear_(s) for s in st[-n:]) else 0
 

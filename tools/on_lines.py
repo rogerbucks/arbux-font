@@ -9,7 +9,7 @@ import accents
 from glyphs import G
 from skeleton import Dot
 
-LETTERS = "ʆ𝼌ʅᶋᶘꭍ𝼗𝼜𝼍Ⱳ𝼉ꜫꚌꚍꞵꝨꝩꟐꝮꙆꙇꝢϠԄꙞꜢꞚꝪ𝼀Ꚕꚕᵬᵭꬺꬻꭉꭊ𝼞Ƒƺꬼᵹꝣꟑꭔꬶʓꝼꭈꟙϡԅꙟꭋꭌꜣꞛ𝼑ʮʯꝫꟓꟕѮѯ"
+LETTERS = "Ꟙƭʆ𝼌ʅᶋᶘꭍ𝼗𝼜𝼍Ⱳ𝼉ꜫꚌꚍꞵꝨꝩꟐꝮꙆꙇꝢϠԄꙞꜢꞚꝪ𝼀Ꚕꚕᵬᵭꬺꬻꭉꭊ𝼞Ƒƺꬼᵹꝣꟑꭔꬶʓꝼꭈꟙϡԅꙟꭋꭌꜣꞛ𝼑ʮʯꝫꟓꟕѮѯ𞁣ꚉꚈﬅꟗꟖꞾꞼꞺꝭꝛꝘꝓꝍꜧꜦ𝼔ꭚᶃƪѴѵƇƓͺɦꞪ"
 NEAR = 16           # a curve that turns within this distance of a line belongs to that line
 
 
@@ -53,8 +53,8 @@ def settled(fn):
         st, ls, rs = fn(P, *rest)
         for s, up, d in list(off(st, P)):
             if abs(d) < 0.3 or abs(d) > 24: continue
-            _, y0, _, y1 = accents._bounds([s]); fixed, end = (y0, y1) if up > 0 else (y1, y0)
-            if abs(end - fixed) < P.W: continue
+            _, y0, _, y1 = accents._bounds([s]); fixed, end = y0 if up > 0 else y1, turn(s, up)
+            if abs(end - fixed) < P.W: s.p.offset(0, d); continue      # a small hook: moved, not stretched
             mt = skia.Matrix(); mt.setScale(1, (end + d - fixed) / (end - fixed), 0, fixed); s.p.transform(mt)
         return st, ls, rs
     return draw

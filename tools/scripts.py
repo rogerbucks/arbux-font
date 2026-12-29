@@ -96,7 +96,7 @@ def _Xi(P):
 
 @new(0x3A0, "S", "S")
 def _Pi(P):
-    k = cm(P); w = P.capw * 0.95
+    k = cm(P); w = P.capw * 0.98
     return [S(0, k["B"]).L(0, k["C"]).L(w, k["C"]).L(w, k["B"])]
 
 
@@ -132,7 +132,7 @@ def _Omega(P):
 @new(0x3B1, "R", "S")
 def _alpha(P):
     k = m(P); rx = P.nw * 0.50; xs = 2 * rx
-    tail = S(xs, k["X"]).L(xs, P.xh * 0.30).C(xs, P.w * 0.8, xs + P.nw * 0.12, P.w, xs + P.nw * 0.24, P.w)
+    tail = S(xs, k["X"]).L(xs, P.xh * 0.30).C(xs, P.w, xs + P.nw * 0.12, P.w, xs + P.nw * 0.24, P.w)
     return [bowl_left(P, xs, k["X"], k["B"], rx), tail]
 
 
