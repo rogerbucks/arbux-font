@@ -64,9 +64,11 @@ them is wrong: fix it or ask Roger.
 | The horn (Ơ Ư) grows out of the letter: from the shoulder of o, from the top of the upright of u | ✅ Roger, 2026-12-28 |
 | ΅ has its stroke between the two dots, touching neither | ✅ Roger, 2026-12-28 |
 | ß is open, so it doesn't read as B | ✅ Roger approved the redrawn ß |
-| Italic leans 12° (was 9°, which hid the lean in letters with no upright stem: v w x z e o c s) with a few handwritten forms, such as a simpler a. It isn't full cursive | ✅ Roger, 2026-12-23 |
+| Italic leans 12° (was 9°, which hid the lean in letters with no upright stem: v w x z e o c s) with a few handwritten forms. It isn't full cursive | ✅ Roger, 2026-12-23 |
 | @ has a clear gap between the end of the bottom curve and the right leg of the a. That leg runs on into the ring | ✅ Roger, 2026-12-28 |
 | Strokes run smoothly into each other, with no bump, notch or kink, also when a letter is as large as a logo. A bowl is a whole ring behind its stem, and an end that lies inside another stroke never pokes out | 💡 Claude, 2026-12-28 (Roger said yes to smoothing the bumps) |
+| The a is the simple, handwritten one with a small tail, in Sans, Mono, Narrow, Math and Easy Read, upright and italic, with its accented letters and Cyrillic а. ⚠️ It is closer to o than the printed a was: see `ao` in `tools/qa_confusables_known.txt` | ✅ Roger, 2026-12-29 |
+| Small copies of the a have no tail (ⓐ ℀), except ª, which would read as º. Upright æ keeps its printed a, or it would read as œ. So do the medieval ꜳ ꜵ ꜷ ꜹ ꜻ ꜽ, and the phonetic ɐ ᴂ ᵃ ᶏ and their like, which must differ from the ɑ letters. The phonetic ɑ has no tail, which tells it from a. Micro keeps its pixel a | 💡 Claude, 2026-12-29 |
 | Strokes stay even, without strong thick and thin contrast | 💡 Claude |
 | Overseas scripts look as dark as the English beside them: pale scripts get thicker strokes, and crowded characters thinner ones. Measured by `tools/qa_weight.py`, where 1.00 is English and 0.87 to 1.30 is even | ✅ Roger, 2026-12-27; 💡 Claude chose the limits |
 | Mono 0 has a slash, for code | 💡 Claude |
@@ -80,7 +82,7 @@ them is wrong: fix it or ask Roger.
 |---|---|---|
 | `ss01` | d gets a tail and q a flick, so b/d and p/q aren't mirror images | Dyslexic readers |
 | `zero` | A slash in the 0 of Sans. Mono always has one (✅ Roger, 2026-12-28) | Codes and serial numbers |
-| `ss02` | Simpler, single-storey a | Children |
+| `ss02` | The printed a, with two levels, in upright letters (💡 Claude, 2026-12-29: until 0.500 this switch gave the simple a, which is now the ordinary one) | Readers who prefer it, or need a and o further apart |
 | `ss03` | Shows a small frame for each hidden character: spaces with no width, joiners, direction marks, soft hyphens, tags and variation selectors (✅ Roger, 2026-12-26) | Spotting hidden text, which an AI can read |
 | `dlig` | Joins f to i or l. Sans only. Off by default, so the i keeps its dot (💡 Claude) | Display text |
 
@@ -149,11 +151,8 @@ against it. The map is [shape-map.md](shape-map.md). `tools/qa_shapes.py` writes
 ✅ **Roger, 2026-12-26:** a font of its own for dyslexic readers, children and schools, because many apps don't offer the switches above.
 It covers small print too, with letters that are not joined and roomier spacing.
 
-- 💡 **Claude:** it is Arbux Sans with `ss01` and `ss02` always on and a small tail on the a, made from the finished Sans by `tools/build_easy.py`. A change to Sans reaches it by itself.
-- 💡 **Claude, 2026-12-26:** the simple a ends in the same small tail as its d. Without it, a and o differ very little in bold and in small print.
-  Roger can still choose the plain a: take `easy` out of `tools/build_easy.py`. `ss02` in Sans keeps the plain a.
-- 💡 **Claude, 2026-12-28:** the 33 tailed shapes are drawn with Sans, and `tools/build_easy.py` takes them out of the installable Sans files once Easy Read is made:
-  nothing in Sans could reach them. So Easy Read is always built straight after Sans.
+- 💡 **Claude:** it is Arbux Sans with `ss01` always on, made from the finished Sans by `tools/build_easy.py`. A change to Sans reaches it by itself.
+- ✅ **Roger, 2026-12-29:** its simple a with a small tail, the same tail as its d, is now the a of every Arbux font.
 - 💡 **Claude:** each letter gets 3% of the text size more room, at every size, and a word space 19%. The gap between words is then three times the gap between
   letters (it is 2.4 times in Sans). Text runs about 12% wider. Sans is already spaced more widely than dyslexia guides ask for, so the extra goes
   mostly to the word spaces. No reader has tested the amounts yet.

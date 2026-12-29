@@ -66,7 +66,7 @@ def trim():
     """Drop the glyphs that Narrow doesn't have, before anything is drawn. Changes the shared glyph list, so only in a process of its own."""
     G = glyphs.G; codes = webfonts.first(_Every())
     keep = {n for n, (u, _) in G.items() if u in codes}
-    keep |= {n for n, (u, _) in G.items() if u is None and not n.endswith(".easy") and (n.split(".")[0] in keep or n == features.HIDDEN_MARK)}
+    keep |= {n for n, (u, _) in G.items() if u is None and (n.split(".")[0] in keep or n == features.HIDDEN_MARK)}
     keep |= {*extras.SUP_NAMES, *extras.SUB_NAMES, *extras.DNOM_NAMES, "uni00AD"}
     for n in list(keep):
         while n in accents.COMPOSITE:

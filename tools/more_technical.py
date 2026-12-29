@@ -25,7 +25,7 @@ def small(P, n, k=0.58, x=0.0, y=0.0):
 def care(a, b):
     """a/b: a small letter up left and one down right of a slash."""
     def fn(P):
-        up = small(P, a, 0.60, 0, P.cap - 0.60 * P.xh); w = P.nw * 0.52; x = _bounds(up)[2] - w * 0.30
+        up = small(P, a, 0.60, 0, P.cap - 0.60 * P.xh); w = P.nw * 0.52; x = _bounds(up)[2] - w * (0.02 if a == "a" else 0.30)      # the a ends in an upright, so the slash stands further off
         low = small(P, b, 0.60, x + w * 0.62 + P.w, 0)
         return up + [S(x, 0).L(x + w * 1.15, P.cap)] + low
     return fn

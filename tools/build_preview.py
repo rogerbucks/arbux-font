@@ -20,7 +20,7 @@ DIRECTIONS = {
     "A": dict(label="Soft", W=84, xh=530, nw=296, capw=380, n=2.25, arch_t0=166,
               a_form="double", zero="slash", spurs=False, sb=60),
     "B": dict(label="Round", W=92, xh=560, nw=342, capw=420, n=1.95, arch_t0=172,
-              a_form="single", zero="dot", spurs=False, sb=64),
+              a_form="auto", zero="dot", spurs=False, sb=64),
     "C": dict(label="Clear", W=86, xh=540, nw=312, capw=400, n=2.6, arch_t0=162,
               a_form="double", zero="slash", spurs=True, sb=84),
 }

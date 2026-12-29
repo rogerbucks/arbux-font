@@ -29,7 +29,7 @@ import varstroke as vs
 
 import accents
 accents.box_all()                                # nothing rises above or sinks below the line box
-G = {n: g for n, g in _G.items() if not n.endswith(".easy") and n not in local_forms.SANS_ONLY}      # .easy: only for Arbux Easy Read
+G = {n: g for n, g in _G.items() if n not in local_forms.SANS_ONLY}
 GLYPH_ORDER = [n for n in _ORDER if n in G or n not in _G]
 CELL = 620
 MIN_SIDE = 0.10          # of the cell, each side

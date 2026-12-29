@@ -8,7 +8,7 @@ import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-PAIRS = ["Il", "I1", "l1", "O0", "o0", "|l", "rn m", "cl d", "5S", "8B", "2Z", "6b", "9g", "uv", "ae"]
+PAIRS = ["Il", "I1", "l1", "O0", "o0", "|l", "rn m", "cl d", "5S", "8B", "2Z", "6b", "9g", "uv", "ae", "ao", "aq"]
 LIMIT = 0.25
 SLACK = 0.01          # a listed result may drift this much before it counts as worse
 KNOWN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "qa_confusables_known.txt")

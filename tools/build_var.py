@@ -60,7 +60,6 @@ LARGE_TIGHTEN = 0.020                # em removed per glyph when full, on top of
 LARGE_FROM = 24                      # px (18pt): spacing starts tightening above this optical size (was 36)
 LARGE_MID = (36, 0.6)                # px, share of the full amount reached there
 LARGE_FULL = 48                      # px (36pt): full amount from here up
-LARGE_KERN = {("a", "d"): -16, ("a", "q"): -14, ("a", "g"): -9, ("a", "o"): -7, ("a", "c"): -7, ("a", "e"): -7}
 FAMILY = "Arbux Sans"                # build_narrow.py sets this and AIRYK to draw the narrower family
 AXES = [("wght", "Weight", 200, 400, 800), ("opsz", "Optical size", 5, 16, 72), ("GRAD", "Grade", -100, 0, 0)]
 THINNEST = -100                      # the grade of the extra master
@@ -90,7 +89,7 @@ def weight_params(W):
                 bold=hv / (WGHT[800] - W_TEXT))
 
 
-ITALIC = dict(a_form="single", lean=True)      # italic: slanted, plus the cursive single-storey a
+ITALIC = dict(lean=True)      # italic: slanted
 SLANT = 12.0                        # degrees (was 9: too upright in v w x z e o c s; Roger, 2026-12-23)
 
 
@@ -125,8 +124,8 @@ def anchor(strokes, P, name=None):
     """Upright anchor of a letter for combining accents: its middle (a note: the middle of its head), and the heights of
     its top and bottom."""
     box = _bounds(strokes)
-    if name and name.endswith(".easy"):                     # over the round part of the a, not over its tail as well
-        return P.nw * 0.52, *mm.anchor_heights(P, box)
+    if name and features.tailed(name, getattr(P, "lean", False)):                     # over the round part of the a, not over its tail as well
+        return P.nw * 0.53, *mm.anchor_heights(P, box)
     return box[0] + mm.NOTES.get(name, (box[2] - box[0]) / 2), *mm.anchor_heights(P, box)
 
 
@@ -181,6 +180,8 @@ def master(wght, opsz, ref, kern_pairs, italic=False, grade=0):
         else:
             lsb = lsb0 - ((xmax - xmin) - w0) / 2 - (0 if still else adv_tight / 2)  # centre in the advance at this size
             dx = lsb - xmin
+            if lean and features.tailed(name, True):      # leaning moves the a's bowl but not its tail: keep the upright place, or the tail runs into the next letter
+                a, _, b, _ = _bounds(fn(p)[0]); c, _, d, _ = _bounds(st); dx += (c + d - a - b) / 2
         dxs[name] = dx
         pen = TTGlyphPen(None)
         vs.draw(cs, pen, dx=dx, nd=5)                           # unrounded: kept for slim.py
@@ -215,8 +216,7 @@ def master(wght, opsz, ref, kern_pairs, italic=False, grade=0):
                 sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0x81 if italic else 0xC0)
     fb.setupPost(italicAngle=-SLANT if italic else 0)
     lines(fb.font, W, p.xh)
-    extra = LARGE_KERN if opsz == 72 else {}
-    fea = features.gsub_fea(GLYPH_ORDER) + kern_fea({pr: ref["kerns"].get(pr, 0) + extra.get(pr, 0) for pr in kern_pairs})
+    fea = features.gsub_fea(GLYPH_ORDER) + kern_fea({pr: ref["kerns"].get(pr, 0) for pr in kern_pairs})
     fea += mm.ccmp_fea(GLYPH_ORDER) + mm.note_fea(GLYPH_ORDER) + mm.mark_fea({n: (*a, dxs[n]) for n, a in anchors.items()}, mark_box, p, mark_dx,
                                                   slant_x(p) if italic else lambda x, y: x)
     addOpenTypeFeaturesFromString(fb.font, fea); mm.mark_classes(fb.font)
@@ -253,7 +253,7 @@ def main(italic=False):
     for r in refs.values():
         r["metrics"].update({n: refs[400]["metrics"][n] for n in still}); r["still"] = still
     line_up(refs)
-    pairs = sorted(set().union(*(r["kerns"] for r in refs.values())) | set(LARGE_KERN))
+    pairs = sorted(set().union(*(r["kerns"] for r in refs.values())))
     ds = DesignSpaceDocument()
     for tag, name, lo, df, hi in AXES:
         a = AxisDescriptor(); a.tag, a.name, a.minimum, a.default, a.maximum = tag, name, lo, df, hi
