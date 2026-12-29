@@ -13,7 +13,7 @@ It is for general readers, dyslexic readers, low-vision readers and children.
 <!-- facts:start (written by tools/make_readme.py) -->
 | Version | Characters | Weights | Web font sizes |
 |---|---|---|---|
-| 0.600 | 9,954 | 200 to 800, plus italics | Sans 136 KB · Sans Italic 162 KB · Mono 179 KB · Mono Italic 215 KB |
+| 0.600 | 9,954 | 200 to 800, plus italics | Sans 137 KB · Sans Italic 163 KB · Mono 182 KB · Mono Italic 219 KB |
 <!-- facts:end -->
 
 ## Letters you can't mix up
@@ -123,7 +123,7 @@ shapes afterwards.
 | Switch | What it does |
 |---|---|
 | `ss01` | Dyslexia-friendly b d p q, not mirror images |
-| `ss02` | Single-storey a |
+| `ss02` | The printed a, with two levels |
 | `ss03` | Shows hidden characters: invisible spaces, direction marks, tags |
 | `dlig` | Joins fi and fl. Off by default, so the i keeps its dot |
 | `zero` | A slashed zero in Sans. Mono always has one |

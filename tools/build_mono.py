@@ -29,7 +29,7 @@ import varstroke as vs
 
 import accents
 accents.box_all()                                # nothing rises above or sinks below the line box
-G = {n: g for n, g in _G.items() if not n.endswith(".easy") and n not in local_forms.SANS_ONLY}      # .easy: only for Arbux Easy Read
+G = {n: g for n, g in _G.items() if n not in local_forms.SANS_ONLY}
 GLYPH_ORDER = [n for n in _ORDER if n in G or n not in _G]
 CELL = 620
 MIN_SIDE = 0.10          # of the cell, each side
@@ -156,6 +156,12 @@ def master(wght, opsz, italic=False, grade=0):
                 sw = base + (W - base) * q
                 st = [Dot(d.x, d.y, d.r * sw / W) if isinstance(d, Dot) else d for d in st]   # dots slim with it
                 st = full_height(name, st, p, (W - sw) * wscale(name, W, mono=True) / 2)
+            if features.tailed(name, italic) and name in accents.COMPOSITE:      # the tail takes room from the a, not from its accents: a narrower breve fills in
+                mid = x0 + (p.nw * 0.52 - x0) * f
+                for i, s in enumerate(st):
+                    _, b, _, t = _bounds([s])
+                    if b >= p.xh or t <= 0:
+                        st[i] = squeeze([s], 1 / f, mid)[0]
         if name in takes_accents:
             anchors[name] = bv.anchor(st, p, name)
         lean = italic and name not in GRID and name not in UPRIGHT
