@@ -1,7 +1,7 @@
-"""Rare letters go past their lines by the same amount as o and O (docs/design-language.md).
+"""The curves of rare letters end on their lines, like those of o and O (docs/design-language.md).
 
 Letters drawn as one free curve, such as Ƒ or ꞵ, came out up to 12 units off. settle() stretches such a stroke by a hair, about its
-other end, so that its curve goes past the line by P.ov like every other curve. Letters added later are drawn right to begin with:
+other end, so that its curve ends where every other curve does: P.ov past the line, which is 0 since 2026-12-29. Letters added later are drawn right to begin with:
 tools/qa_language.py finds one that is off."""
 import math
 import skia
@@ -9,7 +9,7 @@ import accents
 from glyphs import G
 from skeleton import Dot
 
-LETTERS = "Ꟙƭʆ𝼌ʅᶋᶘꭍ𝼗𝼜𝼍Ⱳ𝼉ꜫꚌꚍꞵꝨꝩꟐꝮꙆꙇꝢϠԄꙞꜢꞚꝪ𝼀Ꚕꚕᵬᵭꬺꬻꭉꭊ𝼞Ƒƺꬼᵹꝣꟑꭔꬶʓꝼꭈꟙϡԅꙟꭋꭌꜣꞛ𝼑ʮʯꝫꟓꟕѮѯ𞁣ꚉꚈﬅꟗꟖꞾꞼꞺꝭꝛꝘꝓꝍꜧꜦ𝼔ꭚᶃƪѴѵƇƓͺɦꞪ"
+LETTERS = "Ꟙƭʆ𝼌ʅᶋᶘꭍ𝼗𝼜𝼍Ⱳ𝼉ꜫꚌꚍꞵꝨꝩꟐꝮꙆꙇꝢϠԄꙞꜢꞚꝪ𝼀Ꚕꚕᵬᵭꬺꬻꭉꭊ𝼞Ƒƺꬼᵹꝣꟑꭔꬶʓꝼꭈꟙϡԅꙟꭋꭌꜣꞛ𝼑ʮʯꝫꟓꟕѮѯ𞁣ꚉꚈﬅꟗꟖꞾꞼꞺꝭꝛꝘꝓꝍꜧꜦ𝼔ꭚᶃƪѴѵƇƓͺɦꞪƘƳȣᴑᴓꚎꚏꚖꚗꝬꞇꞝ"
 NEAR = 16           # a curve that turns within this distance of a line belongs to that line
 
 

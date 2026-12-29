@@ -149,6 +149,10 @@ jobs:
             run: python tools/qa_linebox.py
           - name: Letters end on their lines
             run: python tools/qa_lines.py
+          - name: Even gaps, upright and slanted
+            run: python tools/qa_rhythm.py
+          - name: Clear in small text on a screen
+            run: python tools/qa_small.py
           - name: Characters that share a shape match
             run: python tools/qa_shapes.py
           - name: Every letter follows the design language

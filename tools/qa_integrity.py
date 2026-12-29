@@ -244,6 +244,8 @@ def stylesheet():
         shutil.copy(path, f"{d}/a.css"); webfonts.css(f"{d}/a.css", TTFont(f"{ROOT}/build/var/ArbuxSans[opsz,wght].ttf"))
         if open(f"{d}/a.css").read() != text:
             bad.append("web/arbux.css differs from the one tools/ writes: run tools/build_all.py and commit it")
+    # Found 2026-12-29: the extra letters of Easy Read and Narrow were in no rule, so no page ever loaded them.
+    bad += [f"web/arbux.css never loads fonts/variable/{f}" for f in sorted(os.listdir(f"{ROOT}/fonts/variable")) if f.endswith(".woff2") and f not in text]
     if any(not u.startswith("../fonts/") for u in re.findall(r"url\(['\"]?([^'\")]+)", text)) or "@import" in text:
         bad.append("web/arbux.css loads something from outside fonts/")
     return bad

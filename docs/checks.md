@@ -10,9 +10,11 @@ sums up the rest. Make that one required in the repository settings.
 | Build of the variable fonts | When `tools/`, `fonts/`, `requirements.txt` or `.github/` change | Yes |
 | Gaps and counters in bold (`qa_separation.py`) | Same | Yes, for problems not in `qa_separation_known.txt` |
 | Nothing cut off by the line box (`qa_linebox.py`) | Same | Yes |
-| Small letters, capitals and figures end on their lines, and curves go past them by one fixed amount (`qa_lines.py`) | Same | Yes |
+| Small letters, capitals and figures end on their lines, curves too (`qa_lines.py`) | Same | Yes |
+| Even gaps between small letters, and slanted letters in the place of the upright ones (`qa_rhythm.py`) | Same | Yes |
+| Small text on a screen: letters of one width are whole pixels wide at common sizes, and the gaps in bold e and s stay open from 10px (`qa_small.py`) | Same | Yes |
 | Characters that share a shape match: the a of å, ą and Cyrillic а is the plain a, and an accent is the same over every letter (`qa_shapes.py`). The map: [shape-map.md](shape-map.md) | Same | Yes |
-| Every Latin, Greek and Cyrillic letter follows the [design language](design-language.md): curves past the line by one amount, one bowl, one arch, one set of bars, dots and openings, mirrored letters (`qa_language.py`) | Same | Yes |
+| Every Latin, Greek and Cyrillic letter follows the [design language](design-language.md): curves on the lines, one bowl, one arch, one set of bars, dots and openings, mirrored letters (`qa_language.py`) | Same | Yes |
 | Size, spacing and quality limits (`qa_optimise.py`) | Same | Yes |
 | Font Bakery, Sans, Mono, Easy Read, Narrow and Joined | Same | Yes, on FAIL or ERROR |
 | No bumps, notches or kinks where strokes meet, also when a letter is very large (`qa_bumps.py`) | Same | Yes, for results not in `qa_bumps_known.txt`, and for listed ones that get worse |

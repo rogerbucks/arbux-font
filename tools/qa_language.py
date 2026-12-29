@@ -7,10 +7,12 @@
 2. Parts that recur are one drawing: bowls, arches, feet, hooks, bars, dots, open ends (FAMILIES).
 3. Turned and mirrored letters are the plain letter, turned or mirrored: И is N, Я is R, ɔ is c (TURNED, and every letter that Unicode calls so).
 4. Letters are drawn with one stroke, at full strength in Regular.
+5. Two accents side by side (Vietnamese ấ ầ ẩ) never touch, upright or slanted, at any weight or size.
 WHY holds what differs on purpose, with the reason. Characters that hold a whole other letter are the business of qa_shapes.py."""
-import math, os, sys, unicodedata
+import itertools, math, os, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import skia
+import pathops, skia
+import varstroke as vs
 import glyphs, accents, build_var as bv, extras, on_lines
 from glyphs import G, P
 from skeleton import Dot
@@ -105,8 +107,29 @@ def turned():
     return out
 
 
+BESIDE = 35            # units between two accents that stand side by side: 0.3 pixels at 8px
+
+
+def beside(c, wght, opsz, lean):
+    """The space between the hat of c and the accent beside it, in the finished outline."""
+    wp = bv.weight_params(bv.WGHT[wght]); W = bv.WGHT[wght] + bv.small_add(wght, opsz)
+    if "xh" in bv.OPSZ[opsz]: wp["xh"] = bv.OPSZ[opsz]["xh"] + (wp["xh"] - bv.AIRYK["xh"])
+    p = P(**dict(bv.AIRYK, **dict(bv.OPSZ[opsz], **wp), W=W, air=bv.small_air(wght, opsz), **(bv.ITALIC if lean else {})))
+    st = G[CODE[c]][1](p)[0]; R = (bv.CORNER_W if wght > 400 else bv.WGHT[400]) + bv.WADD[opsz]
+    path = pathops.Path()
+    vs.draw(vs.slim_contours(bv.slant(st, p) if lean else st, W, regular=R, slant=bv.SLANT if lean else 0), path.getPen(), nd=2)
+    path.simplify(); top = p.cap if c.isupper() else p.xh; marks = []
+    for k in path.contours:
+        q = [z for _, z in k.segments for z in z]
+        if min(y for _, y in q) > top - 20: marks.append([(a[0] + (b[0] - a[0]) * i / 8, a[1] + (b[1] - a[1]) * i / 8) for a, b in zip(q, q[1:] + q[:1]) for i in range(8)])
+    return min(math.dist(a, b) for a in marks[0] for b in marks[1]) if len(marks) == 2 else 0
+
+
 def main():
     bad = []; n = 0
+    for c, wght, opsz, lean in itertools.product("ấầẩẤẦẨ", (200, 400, 800), (5, 10, 16), (False, True)):
+        n += 1; d = beside(c, wght, opsz, lean)
+        if d < BESIDE: bad.append(f"{c}: {d:.0f} between its two accents, at least {BESIDE} (weight {wght}, {opsz}px{', slanted' if lean else ''})")
     for c, name in CODE.items():
         if unicodedata.category(c)[0] != "L" or not unicodedata.name(c, "").startswith(("LATIN", "GREEK", "CYRILLIC")) or name in accents.COMPOSITE or c in WHY or 0x1F00 <= ord(c) < 0x2000: continue
         for W, p in PS.items():

@@ -77,6 +77,11 @@ def _prof_arrays(pp, dx, y0, y1):
     return L, R
 
 
+def figure_room(gaps, plain):
+    """The white between two figures, row by row, as one number. plain: what two n's have between them."""
+    return 1 / float(np.mean(1 / np.clip(gaps, 10, 1.6 * plain)))
+
+
 def auto_kern(shapes, p, names, factor=0.7, minimum=20, small=None, script=None):
     """Optical kerning: make each pair's perceived gap match the n-n / H-H gap.
 
@@ -130,6 +135,14 @@ def auto_kern(shapes, p, names, factor=0.7, minimum=20, small=None, script=None)
             return False
         return float(np.mean(x <= np.min(x) + 0.08 * depth)) >= 0.6
 
+    # The room between two small letters: the mean gap over the x-height, with deep openings counted up to a little more than two
+    # uprights stand apart. The spacing of e already allows for its opening. Kerning it for the same opening again made ee and ed
+    # tighter than no and oo (Roger, 2026-12-29), so no kern goes below what n and o have.
+    room = None
+    if "n" in prof and "o" in prof:
+        gap = lambda a, b: (shapes[a][2] - prof[a][1][zx]) + prof[b][0][zx]; most = 1.1 * float(np.median(gap("n", "n")))
+        room = lambda a, b: float(np.mean(np.minimum(gap(a, b), most))); plain = (room("n", "n") + room("o", "o")) / 2
+
     dx_, dc_ = 0.16 * p.xh, 0.16 * p.cap
     kerns = {}
     for a in names:
@@ -149,8 +162,20 @@ def auto_kern(shapes, p, names, factor=0.7, minimum=20, small=None, script=None)
             La, Ra = prof[a]; Lb, Rb = prof[b]
             d = (shapes[a][2] - Ra) + Lb
             k = max(k, p.sb * 0.33 - float(np.min(d)))
+            if room and is_low(a) and is_low(b): k = max(k, min(0, plain - room(a, b)))          # never tighter than plain letters stand
             if k < -minimum:
                 kerns[(a, b)] = int(round(k / 2) * 2)
+    # Two figures: every pair gets the same room, both ways, because years and prices put any figure next to any other (Roger,
+    # 2026-12-29: "2012 looks ... odd"). Near points count more than far ones, and deep openings count up to a limit.
+    figs = [n for n in names if n in FIGS_]
+    if len(figs) == 10 and "n" in prof:
+        nn = float(np.median((shapes["n"][2] - prof["n"][1][zx]) + prof["n"][0][zx])); between = lambda a, b: (shapes[a][2] - prof[a][1][zc]) + prof[b][0][zc]
+        white = lambda a, b, k=0: figure_room(between(a, b) + k, nn); even = float(np.mean([white(a, b) for a in figs for b in figs])); near = lambda a, b: float(np.min(between(a, b)))
+        for a in figs:
+            for b in figs:
+                k = 0.7 * min(range(-60, 61, 2), key=lambda k: abs(white(a, b, k) - even))
+                k = max(min(max(k, -36), 36), min(0, 0.55 * near("zero", "zero") - near(a, b))); kerns.pop((a, b), None)
+                if abs(k) >= 6: kerns[(a, b)] = int(round(k / 2) * 2)
     # Small marks (. , ' ") only sit in one band of the line. The area measure above under-reads
     # them (e.g. "T." or "\"A" stayed loose), so kern them by the nearest ink *within their band*,
     # matched to how close they sit to a plain straight-sided letter.

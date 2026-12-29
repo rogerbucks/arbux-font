@@ -5,8 +5,8 @@ It is made from the finished Arbux Sans, so it always has the same drawings, wei
   Shapes    b d p q are not mirror images (the ss01 letters). The a is the simple one of every Arbux font.
             They are the ordinary letters of this font, so they show in every app, also where font settings can't be reached.
   Spacing   LETTER and WORD below. A gap between words is about three times the gap between letters.
-  Contents  the first character set of webfonts.py: Latin, modern Greek and Cyrillic, and common symbols. The phonetic letters
-            stay out, because there the simple a is a letter with a meaning of its own (ɑ).
+  Contents  the first character set of webfonts.py: Latin, modern Greek and Cyrillic, common symbols, and the rarer
+            letters of living languages (living_letters.txt). Phonetic and historic letters stay out.
 
     python3 tools/build_easy.py       # after build_var.py, upright and italic
 """
@@ -40,7 +40,7 @@ def pick_shapes(font):
     o.layout_features += [r.FeatureTag for r in font["GPOS"].table.FeatureList.FeatureRecord]
     o.notdef_outline = o.glyph_names = True
     o.name_IDs = o.name_languages = ["*"]; o.drop_tables = []; o.recalc_timestamp = False
-    s = subset.Subsetter(o); s.populate(unicodes=webfonts.first(font)); s.subset(font)
+    s = subset.Subsetter(o); s.populate(unicodes=webfonts.small(font)); s.subset(font)
     left = {g for lk in font["GSUB"].table.LookupList.Lookup for st in lk.SubTable for g in getattr(st, "mapping", {})} & set(easy)
     if left:                                                # a feature that still expects the ordinary shape would skip these letters
         sys.exit("Easy Read: font features act on letters it doesn't show: " + ", ".join(sorted(left)))

@@ -5,7 +5,7 @@ tools/qa_describe.py checks a font against this file.
 
 HOW TO READ IT
 Cherokee letters stand on the line and look like Latin capitals, some with hooks, curls and loops of their own. Many resemblances are only in shape: Ꭰ looks like D but is the vowel a.
-Each small letter is its capital at a smaller size.
+Each small letter is its capital at a smaller size. That is how Cherokee is written, so it looks small beside other scripts: don't enlarge it.
 Loops are closed rings, given as height and side: "bottom left" is a ring at the foot on the left. "over" is above the normal letter height, "under" is below the line.
 "?" after a loop means it is optional: styles differ. A slash means either is right.
 Height: normal, tall (rises above the other letters) or small (a mark; its loops are only counted). Below: whether the character drops below the line. Parts: how many separate pieces.

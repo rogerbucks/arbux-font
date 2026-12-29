@@ -49,7 +49,8 @@ def _shift(strokes, dx, dy=0):
 # baseline (below); s scales the mark (1 lowercase, smaller for capitals).
 def _gap(P):
     """Space between letter and accent: keeps a fixed minimum so light weights don't crowd."""
-    return P.xh * 0.07 + P.W * 0.45 + 0.45 * max(0.0, P.W - 90)   # heavy weights: more room, or marks touch the letter
+    w = P.W + P.air
+    return P.xh * 0.07 + w * 0.45 + 0.45 * max(0.0, w - 90)   # heavy weights: more room, or marks touch the letter
 
 
 def _grow(P, k=1.0):
@@ -208,7 +209,7 @@ def _dot_r(P):
 
 
 def mk_dieresis(P, cx, y, s):
-    r = _dot_r(P); d = max(P.nw * 0.19 * s, r * 1.45)
+    r = _dot_r(P); d = max(P.nw * 0.19 * s, r * 1.45, r + 26)            # never closer than 52, 0.4 pixels at 8px
     return [Dot(cx - d, y + r, r), Dot(cx + d, y + r, r)]
 
 
@@ -236,14 +237,14 @@ def mk_tilde(P, cx, y, s):
 
 
 def mk_ring(P, cx, y, s):
-    r = max(P.nw * 0.13 * s, P.w * 1.6)
+    r = max(P.nw * 0.13 * s, P.w * 1.6 + P.air * 0.4)
     st = S(cx, y + 2 * r)
     st.arc(cx, y + r, r, r, 90, 450, 2.0, join=False)
     return [st]
 
 
 def mk_hungarumlaut(P, cx, y, s):
-    d = max(P.nw * 0.13 * s, 0.6 * (P.W + g.clear(P)))
+    d = max(P.nw * 0.13 * s, 0.6 * (P.W + P.air + g.clear(P)))
     return mk_acute(P, cx - d, y, s * 0.85) + mk_acute(P, cx + d, y, s * 0.85)
 
 
@@ -304,7 +305,7 @@ def mk_hookabove(P, cx, y, s):
 
 
 def mk_doublegrave(P, cx, y, s):
-    d = max(P.nw * 0.13 * s, 0.6 * (P.W + g.clear(P)))
+    d = max(P.nw * 0.13 * s, 0.6 * (P.W + P.air + g.clear(P)))
     return mk_grave(P, cx - d, y, s * 0.85) + mk_grave(P, cx + d, y, s * 0.85)
 
 
@@ -320,7 +321,7 @@ def _below_y(P, s):
 
 
 def mk_ringbelow(P, cx, y, s):
-    r = max(P.nw * 0.10, P.w * 1.5)
+    r = max(P.nw * 0.10, P.w * 1.5 + P.air * 0.4)
     st = S(cx, -P.xh * 0.08 - P.w)
     st.arc(cx, -P.xh * 0.08 - P.w - r, r, r, 90, 450, 2.0, join=False)
     return [st]
@@ -354,6 +355,15 @@ ABOVE = {0x300: mk_grave, 0x301: mk_acute, 0x302: mk_circumflex, 0x303: mk_tilde
 BELOW = {0x327: mk_cedilla, 0x328: mk_ogonek, 0x323: mk_dotbelow, 0x32D: mk_circumflexbelow, 0x331: mk_macronbelow,
          0x326: mk_commabelow, 0x325: mk_ringbelow, 0x330: mk_tildebelow, 0x32E: mk_brevebelow, 0x324: mk_dieresisbelow,
          0x31B: None}                       # horn: drawn on the letter itself (see _make)
+def _beside(P, mk):
+    """More room between a circumflex and the accent beside it (ấ ầ ẩ), so that they never touch, upright or slanted."""
+    reg, bold = VIET_ROOM[mk, bool(getattr(P, "lean", False))]
+    return reg + (bold - reg) * getattr(P, "bold", 0.0)
+
+
+# (accent, slanted): room at Regular and at ExtraBold, for a gap of 36 or more in every size (BESIDE in tools/qa_language.py).
+VIET_ROOM = {(0x301, False): (110, 48), (0x300, False): (110, 48), (0x309, False): (52, 0),
+             (0x301, True): (104, 32), (0x300, True): (128, 80), (0x309, True): (46, 0)}
 VIET_SIDE = {0x301: 1, 0x309: 1, 0x300: -1}  # after a circumflex, these sit beside it (Vietnamese)
 COMMA_BELOW = set("GKLNRgklnr")          # Latvian/… cedilla is drawn as a comma below
 CARON_VERT = set("dltL")
@@ -388,13 +398,16 @@ def _make(uv, base, marks, bchar=None):
         if ch in "iIjlJt" or ch == "dotlessi":
             s *= 0.78                                 # narrow letters: keep the mark within the letter's space
         prev = None
+        side = next((k for h, k in zip(marks, marks[1:]) if h == 0x302 and k in VIET_SIDE), None)
+        if side:
+            cx -= VIET_SIDE[side] * 0.35 * _beside(P, side)      # the hat gives way a little, so the pair stays over the letter
         for mk in marks:
             if mk == 0x31B:
                 out += mk_horn(P, x1, (P.cap if upper else P.xh), (x0, y0, y1) if ch in "Oo" else None)
                 continue
             if prev == 0x302 and mk in VIET_SIDE:
                 a = P.nw * 0.24 * s
-                sx = cx + VIET_SIDE[mk] * (a + P.nw * (0.13 if mk == 0x309 else 0.10) * s + _grow(P, 1.3))   # the larger hook sits a little further out
+                sx = cx + VIET_SIDE[mk] * (a + P.nw * (0.13 if mk == 0x309 else 0.10) * s + _grow(P, 1.3) + _beside(P, mk))   # the larger hook sits a little further out
                 mark = ABOVE[mk](P, sx, top - _h(P, s) - _gap(P) * 0.8 + _h(P, s) * 0.45, s * 0.85)
                 parts.append(list(range(len(up), len(up) + len(mark))))
                 up += _light(P, mark, 1.0) if mk == 0x309 else mark
@@ -644,6 +657,22 @@ for uv, fn in [(0xFE, g_thorn), (0xDE, g_Thorn), (0xDF, g_germandbls), (0xF0, g_
     _register(uv, fn)
 
 
+SIDE_ROOM = 16            # Vietnamese ế ồ: more room between the outer accent and a tall letter beside it. Narrow needs more (build_narrow.py)
+SIDE_BY = {1: ("T", "V", "W", "Y", "I", "quotedblright"), -1: ("T", "V", "W", "Y", "F", "K", "I", "k", "l", "t", "quotedblleft")}      # after ế, before ồ
+
+
+def side_kerns(kerns):
+    """Kerning of its own for letters whose second accent reaches out sideways: (left, right, value)."""
+    out = []
+    for n, b in COMPOSITE.items():
+        marks = [ord(c) for c in unicodedata.normalize("NFD", chr(G[n][0]))[1:]] if G[n][0] else []
+        side = VIET_SIDE.get(marks[1]) if len(marks) == 2 and marks[0] == 0x302 else None
+        for o in SIDE_BY.get(side, ()):
+            pair, base = ((n, o), (b, o)) if side == 1 else ((o, n), (o, b))
+            if o in G: out.append((*pair, kerns.get(base, 0) + SIDE_ROOM))
+    return out
+
+
 def kern_fea(kerns):
     """kern feature using classes, so accented letters share their base letter's kerning."""
     import features
@@ -654,5 +683,5 @@ def kern_fea(kerns):
         if n not in members.get(b, []):
             members.setdefault(b, [b]).append(n)
     cls = lambda x: "[" + " ".join(members[x]) + "]" if x in members else x
-    lines = [f"  pos {cls(a)} {cls(b)} {v};" for (a, b), v in kerns.items()]
+    lines = [f"  pos {a} {b} {v};" for a, b, v in side_kerns(kerns)] + [f"  pos {cls(a)} {cls(b)} {v};" for (a, b), v in kerns.items()]
     return "feature kern {\n" + "\n".join(lines) + "\n} kern;\n"

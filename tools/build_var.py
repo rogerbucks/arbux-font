@@ -15,6 +15,7 @@ Overlaps are kept (OVERLAP_SIMPLE flag); the static fonts remove them.
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.fontBuilder import FontBuilder
+from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, SourceDescriptor, InstanceDescriptor
@@ -25,6 +26,7 @@ from glyphs import G, GLYPH_ORDER, P, LINE_TOP, LINE_BOTTOM
 from build_caption import TEXT, CAPTION, MICRO
 from build_weights_demo import AIRYK
 import math
+import pathops
 import skia
 from skeleton import Dot
 import varstroke as vs
@@ -47,9 +49,24 @@ MONO_WGHT = WGHT
 CORNER_W = 66                      # bold corner size: the old Regular's, so ExtraBold is unchanged
 # Small sizes (Roger 2026-12-22, Option 2 shapes): tall letters (h d l) stand taller and small letters a little
 # lower, so h is not read as n below 16px.
-OPSZ = {16: {}, 72: {}, 10: dict(xh=578, asc=775, ov=12), 5: dict(xh=590, asc=800, desc=MICRO["desc"], ov=14)}
+OPSZ = {16: {}, 72: {}, 10: dict(xh=578, asc=775), 5: dict(xh=590, asc=800, desc=MICRO["desc"])}
 MONO_OPSZ = OPSZ                   # Mono: same small-size shapes as Sans (Roger 2026-12-22)
 WADD = {16: 0, 72: 0, 10: 10, 5: 18}       # small sizes: a little heavier, added (not scaled) so bold stays sane
+# ExtraBold goes the other way (Roger 2026-12-29, "lighter small bold"): with its full stroke the gaps inside e and s
+# close at 10 to 13px. Bold and SemiBold, between it and Regular, get lighter with it. Tested in qa_small.py.
+BOLD_WADD = {**WADD, 10: -14, 5: -14}
+
+
+def small_add(wght, opsz):
+    """Stroke added to a master of the main fonts at a small size."""
+    return (BOLD_WADD if wght > 400 else WADD)[opsz]
+
+
+def small_air(wght, opsz):
+    """What small bold gave up of its stroke. The gaps between accents and letters keep the room they had for it (P.air)."""
+    return WADD[opsz] - small_add(wght, opsz)
+
+
 # Display sizes (Roger: "slightly tighter on letters above 28pt", and a-d in "Reading"). The 72 master has the
 # Text shapes with tighter spacing; an avar map holds opsz 16-36 at the Text design, so nothing changes below
 # about 28pt (37px) and the tightening grows gradually to 72px. Only spacing and kerning change: half the
@@ -114,6 +131,16 @@ def slant(strokes, P):
     return out
 
 
+def lean_aside(cs, P, still=False):
+    """How far to move a slanted outline, centred by its box, so that it stands where the upright letter stands. Centred, the
+    bowl of d slid 40 to the left, because its top leans over (Roger, 2026-12-29). Measured by standing the outline up again.
+    still: a solid picture, one outline in every master. It takes Regular's middle height, or it would move a little between weights."""
+    t = math.tan(math.radians(SLANT)); path = pathops.Path()
+    vs.draw(cs, TransformPen(path.getPen(), (1, 0, -t, 1, t * P.xh / 2, 0)), nd=3)
+    a, _, b, _ = vs.bounds(cs); c, _, d, _ = path.bounds
+    return (a + b - c - d) / 2 + (t * (P.xh - AIRYK["xh"]) / 2 if still else 0)
+
+
 def slant_x(P):
     """Where slant() moves a point: used for the anchors that place accents."""
     t = math.tan(math.radians(SLANT))
@@ -144,11 +171,11 @@ def missing_box(x0=50, y0=0, x1=450, y1=700, line=50):
 def master(wght, opsz, ref, kern_pairs, italic=False, grade=0):
     import accents; accents.box_all()                # nothing rises above or sinks below the line box
     at = (wght, opsz, grade) if grade else (wght, opsz); thin = round(GRADE * grade / 100)
-    W = WGHT[wght] + WADD[opsz] + thin
+    W = WGHT[wght] + small_add(wght, opsz) + thin
     wp = weight_params(WGHT[wght])
     if "xh" in OPSZ[opsz]:
         wp["xh"] = OPSZ[opsz]["xh"] + (wp["xh"] - AIRYK["xh"])
-    p = P(**dict(AIRYK, **dict(OPSZ[opsz], **wp), W=W, **(ITALIC if italic else {})))
+    p = P(**dict(AIRYK, **dict(OPSZ[opsz], **wp), W=W, air=small_air(wght, opsz), **(ITALIC if italic else {})))
     adv_tight = (round(TIGHTEN * 1000) if opsz in (16, 72) else 0) + (round(LARGE_TIGHTEN * 1000) if opsz == 72 else 0)   # taken off equally left and right
     glyphs, metrics, cmap = {}, {}, {0x20: "space"}
     glyphs[".notdef"] = missing_box(); metrics[".notdef"] = (500, 50)
@@ -179,9 +206,7 @@ def master(wght, opsz, ref, kern_pairs, italic=False, grade=0):
             dx = dxs[COMPOSITE[name]] + (adv0 - ref["metrics"][COMPOSITE[name]][0]) / 2
         else:
             lsb = lsb0 - ((xmax - xmin) - w0) / 2 - (0 if still else adv_tight / 2)  # centre in the advance at this size
-            dx = lsb - xmin
-            if lean and features.tailed(name, True):      # leaning moves the a's bowl but not its tail: keep the upright place, or the tail runs into the next letter
-                a, _, b, _ = _bounds(fn(p)[0]); c, _, d, _ = _bounds(st); dx += (c + d - a - b) / 2
+            dx = lsb - xmin + (lean_aside(cs, p, still) if lean else 0)
         dxs[name] = dx
         pen = TTGlyphPen(None)
         vs.draw(cs, pen, dx=dx, nd=5)                           # unrounded: kept for slim.py

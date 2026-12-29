@@ -31,7 +31,7 @@ import accents
 accents.box_all()                                # nothing rises above or sinks below the line box
 G = {n: g for n, g in _G.items() if n not in local_forms.SANS_ONLY}
 GLYPH_ORDER = [n for n in _ORDER if n in G or n not in _G]
-CELL = 620
+from more_grid import CELL                       # 625, on whole pixels: the reason is there
 MIN_SIDE = 0.10          # of the cell, each side
 FAMILY = "Arbux Mono"
 FEA = {}
@@ -205,16 +205,16 @@ def fitted(name, st, p, W, base):
 
 def master(wght, opsz, italic=False, grade=0):
     at = (wght, opsz, grade) if grade else (wght, opsz); thin = round(bv.GRADE * grade / 100)
-    W = bv.MONO_WGHT[wght] + bv.WADD[opsz] + thin
+    W = bv.MONO_WGHT[wght] + bv.small_add(wght, opsz) + thin
     wp = bv.weight_params(bv.MONO_WGHT[wght])
     if "xh" in bv.MONO_OPSZ[opsz]:
         wp["xh"] = bv.MONO_OPSZ[opsz]["xh"] + (wp["xh"] - bv.AIRYK["xh"])
-    p = P(**dict(bv.AIRYK, **dict(bv.MONO_OPSZ[opsz], **wp), W=W, zero="slash", mono_room=CELL * (1 - 2 * MIN_SIDE), **(bv.ITALIC if italic else {})))
+    p = P(**dict(bv.AIRYK, **dict(bv.MONO_OPSZ[opsz], **wp), W=W, air=bv.small_air(wght, opsz), zero="slash", mono_room=CELL * (1 - 2 * MIN_SIDE), **(bv.ITALIC if italic else {})))
     glyphs, metrics, cmap = {}, {}, {0x20: "space"}
     glyphs[".notdef"] = bv.missing_box(); metrics[".notdef"] = (CELL, 50)
     glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (CELL, 0)
     anchors, mark_box, middle = {}, {}, {}
-    takes_accents = set(mm.bases())
+    takes_accents = set(mm.bases()); still = bv.still_glyphs()
     for name, (uni, fn) in sorted(G.items(), key=lambda g: g[0] in accents.COMPOSITE):      # plain letters first
         st = mono_forms(name, fn(p)[0], p)
         if not st:                                                # the blank braille cell
@@ -233,6 +233,7 @@ def master(wght, opsz, italic=False, grade=0):
         bx0, by0, bx1, by1 = vs.bounds(cs)
         side = FIXED.get(name, (1, 0.5))[1]
         dx = cells(name) / 2 if side is None else cells(name) * side - (bx1 - bx0) / 2 - bx0
+        if lean and side is not None: dx += bv.lean_aside(cs, p, name in still)  # stand where the upright letter stands, not centred by its leaning top
         if scale_as != name:
             dx = middle.get(scale_as, dx)                       # the letter stands where its plain letter stands, whatever its accent
         middle[name] = dx

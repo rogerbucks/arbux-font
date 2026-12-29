@@ -17,6 +17,7 @@ letters no longer tuck in next to a full stop, comma or quotation mark.
 The installable fonts (TTF, OTF) are never split. The single-weight WOFF2 files and the Obsidian theme hold FIRST in one file.
 """
 import io
+import os
 from itertools import product
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -64,7 +65,8 @@ GROUPS = [
 PARTS = [g[0] for g in GROUPS]
 FIRST = ["", *(g[0] for g in GROUPS if g[2] == "early")]       # together: the first character set
 LETTERS = {"Greek", "Cyrillic"}                                # groups that also carry the usual accents
-SMALL = ("EasyRead", "Narrow")                                 # families with the first character set only
+SMALL = ("EasyRead", "Narrow")                                 # families with the first character set and LIVING
+LIVING = {int(line.split(";")[0], 16) for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "living_letters.txt"), encoding="utf8") if line[0] != "#"}      # rarer letters that living languages use
 UPRIGHT_ONLY = set()                                           # groups with no italic: italic text shows them upright
 
 
@@ -74,8 +76,8 @@ def part(woff2, name):
 
 
 def parts(woff2):
-    """The group files that go with an everyday web file, as (group, path). Easy Read and Narrow have the first character set only."""
-    return [(name, part(woff2, name)) for name in (FIRST[1:] if any(f in woff2 for f in SMALL) else PARTS) if not ("-Italic" in woff2 and name in UPRIGHT_ONLY)]
+    """The group files that go with an everyday web file, as (group, path). Easy Read and Narrow have the first character set and, in MoreLetters, LIVING."""
+    return [(name, part(woff2, name)) for name in ([*FIRST[1:], "MoreLetters"] if any(f in woff2 for f in SMALL) else PARTS) if not ("-Italic" in woff2 and name in UPRIGHT_ONLY)]
 
 
 def split(font):
@@ -104,6 +106,11 @@ def first(font):
     return set().union(*(groups[n] for n in FIRST))
 
 
+def small(font):
+    """What Easy Read and Narrow hold: the first character set and the letters of living languages."""
+    return first(font) | LIVING & set(font.getBestCmap())
+
+
 def write(src, out, codes):
     o = subset.Options()
     o.layout_features = ["*"]; o.notdef_outline = True; o.name_IDs = ["*"]; o.name_languages = ["*"]
@@ -120,7 +127,9 @@ def write(src, out, codes):
 
 def variable(ttf, woff2):
     """Write every web file of a finished (slimmed) variable TTF. Returns their sizes."""
-    groups = split(TTFont(ttf))
+    font = TTFont(ttf); groups = split(font)
+    if any(f in ttf for f in SMALL):                           # signs of living languages, such as ⹁, sit there with their letters
+        groups["MoreLetters"] |= set(font.getBestCmap()).difference(*(groups[n] for n in FIRST))
     return [write(ttf, path, groups[name]) for name, path in [("", woff2), *parts(woff2)]]
 
 
@@ -131,12 +140,14 @@ def css(path, font):
     groups = split(font)
     faces = []
     for fam, style, name in product(("Sans", "Mono", "Easy Read", "Narrow"), ("normal", "italic"), PARTS):
-        if fam.replace(" ", "") in SMALL and name not in FIRST:
+        few = fam.replace(" ", "") in SMALL
+        if few and name not in (*FIRST, "MoreLetters"):
             continue
+        codes = LIVING & set(font.getBestCmap()) if few and name == "MoreLetters" else groups[name]
         lean = "-Italic" if style == "italic" and name not in UPRIGHT_ONLY else ""
         file = part(f"Arbux{fam.replace(' ', '')}{lean}[opsz,wght].woff2", name)
         faces.append(f"@font-face {{\n  font-family: 'Arbux {fam}';\n  src: url('../fonts/variable/{file}') format('woff2-variations');\n"
-                     f"  font-weight: 200 800;\n  font-style: {style};\n  font-display: swap;\n  unicode-range: {unicode_range(groups[name])};\n}}\n")
+                     f"  font-weight: 200 800;\n  font-style: {style};\n  font-display: swap;\n  unicode-range: {unicode_range(codes)};\n}}\n")
     from build_colour import web_codes
     for style in ("normal", "italic"):                       # the same file for both, so that a browser doesn't slant or thicken it
         faces.append(f"@font-face {{\n  font-family: 'Arbux Colour';\n  src: url('../fonts/colour/ArbuxColour-Regular.woff2') format('woff2');\n"

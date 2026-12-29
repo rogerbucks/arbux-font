@@ -46,7 +46,7 @@ def files():
     for key, _, stem, slanted in FAMILIES:
         out[key] = {}
         for slope in ("", "i") if slanted else ("",):
-            found = sorted(p for p in glob.glob(f"{glob.escape(f'{ROOT}/fonts/{stem}')}*.woff2") if ("-Italic" in os.path.basename(p)) == bool(slope))
+            found = [stem + ".woff2"] if stem[0] == "/" else sorted(p for p in glob.glob(f"{glob.escape(f'{ROOT}/fonts/{stem}')}*.woff2") if ("-Italic" in os.path.basename(p)) == bool(slope))
             out[key][slope] = []
             for p in found:
                 part = re.sub(r"\[.*", "", os.path.basename(p)[len(os.path.basename(stem)):-6]).replace("-Italic", "").strip("-")
@@ -105,7 +105,7 @@ def main_sets(made):
     where = {}
     for key in have:                                        # Sans decides; the other families add what it lacks
         for _, _, part, cps in sorted(made[key][""], key=lambda x: x[2] == ""):       # a group's own file comes first, as in arbux.css
-            for u in cps: where.setdefault(u, "" if u in webfonts.EVERYDAY_MARKS else part if key not in ("math", "micro", "joined") else "MoreSymbols" if u > 0x2000 else "MoreLetters")
+            for u in cps: where.setdefault(u, "" if u in webfonts.EVERYDAY_MARKS else part if key not in ("math", "micro", "joined", "neat", "quick") else "MoreSymbols" if u > 0x2000 else "MoreLetters")
     sets = {}
     for u, part in sorted(where.items()):
         g, s, h = place(u, part); sets.setdefault((g, s), {}).setdefault(h, []).append([chr(u), name_of(u), picker.ALSO.get(chr(u), "")])
@@ -233,10 +233,11 @@ def pack(scripts, limit=1_200_000):
 
 
 def main():
-    a = argparse.ArgumentParser(description=__doc__.splitlines()[0]); a.add_argument("--main", action="store_true"); a.add_argument("--only", nargs="+", help="for a trial: only these scripts"); a.add_argument("--label", help="the version to show, such as '0.600 draft'; otherwise the version in the fonts"); a.add_argument("--before", help="a folder with the fonts/ of an earlier page, to compare with"); a = a.parse_args()
+    a = argparse.ArgumentParser(description=__doc__.splitlines()[0]); a.add_argument("--main", action="store_true"); a.add_argument("--only", nargs="+", help="for a trial: only these scripts"); a.add_argument("--hand", help="a folder with neat.woff2 and quick.woff2: a trial of the handwriting styles, in place of Joined"); a.add_argument("--label", help="the version to show, such as '0.600 draft'; otherwise the version in the fonts"); a.add_argument("--before", help="a folder with the fonts/ of an earlier page, to compare with"); a = a.parse_args()
     if not a.main: shutil.rmtree(OUT, ignore_errors=True); shutil.rmtree(PARTS, ignore_errors=True)
     shutil.rmtree(f"{OUT}/strokes", ignore_errors=True); os.makedirs(f"{OUT}/strokes")
     os.makedirs(f"{OUT}/fonts", exist_ok=True); os.makedirs(PARTS, exist_ok=True)
+    if a.hand: at = [f[0] for f in FAMILIES].index("joined"); FAMILIES[at:at + 1] = [("neat", "Neat", f"{a.hand}/neat", False), ("quick", "Quick", f"{a.hand}/quick", False)]
     made = files(); sets, have = main_sets(made); shapes = other_shapes(made); sets += emoji_sets(); every = set().union(*have.values())
     parts = [(os.path.basename(n)[:-6], p, sorted(c)) for slopes in made.values() for v in slopes.values() for n, p, part, c in sorted(v, key=lambda x: x[2] != "") if "fvar" in TTFont(p, lazy=True)]
     with multiprocessing.get_context("fork").Pool(min(4, os.cpu_count())) as pool: pool.map(strokes, sorted([x[:2] for x in parts], key=lambda x: -os.path.getsize(x[1])), chunksize=1)
@@ -265,7 +266,7 @@ def main():
     colour = set(TTFont(f"{OUT}/fonts/colour.woff2", lazy=True).getBestCmap()) - every
     for c in scripts: every.update(u for x, y in c["cmap"] for u in range(x, y + 1))
     version = f"{TTFont(made['sans'][''][0][1], lazy=True)['head'].fontRevision:.3f}"
-    meta = dict(version=a.label or version, total=len(every | colour), families=[dict(key=k, name=n, slanted=i, weights="variable" in stem, has=gallery.ranges(sorted(have[k]))) for k, n, stem, i in FAMILIES],
+    meta = dict(version=a.label or version, total=len(every | colour), families=[dict(key=k, name=n, slanted=i, weights=stem.startswith("variable"), has=gallery.ranges(sorted(have[k]))) for k, n, stem, i in FAMILIES],
                 sets=[dict(id=slug(f"{s} colour" if g.startswith("Emoji") else s), group=g, name=s, parts=p) for g, s, p in sets], shapes=shapes, pairs=pairs(), lookalikes=lookalikes(), before=bool(a.before), strokes=pieces, scripts=scripts)
     ids = [s["id"] for s in meta["sets"]] + [c["key"] for c in scripts]
     assert len(ids) == len(set(ids)), [i for i, n in collections.Counter(ids).items() if n > 1]

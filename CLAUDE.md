@@ -14,6 +14,8 @@ Original open font family: Arbux Sans, Mono, Easy Read, Joined and Micro. Main t
 - Look-alike letters: `python3 tools/qa_confusables.py [font file]`, on each font in `build/var/`. The full build doesn't include it, and GitHub blocks on it. Known results: `tools/qa_confusables_known.txt`.
 - Nothing cut off: `python3 tools/qa_linebox.py`. Every letter must stay inside the line box (`LINE_TOP`, `LINE_BOTTOM` in `tools/glyphs.py`). It runs in the full build.
 - Letters end on their lines: `python3 tools/qa_lines.py`. Any letter that goes over a line for any reason has that reason in `docs/design-spec.md`, "Where letters end". It runs in the full build.
+- Even gaps between letters, and slanted letters in the place of the upright ones: `python3 tools/qa_rhythm.py`, half a minute. It runs in the full build.
+- Clear in small text on a screen (letter width in whole pixels, open gaps in small bold): `python3 tools/qa_small.py`, a few seconds. It runs in the full build.
 - Letters follow the design language (`docs/design-language.md`): `python3 tools/qa_language.py`, 15 seconds, no build needed. Run it after any change to a drawing. `python3 tools/make_language.py` writes the page.
 - Characters that share a shape match: `python3 tools/qa_shapes.py`. It runs in the full build. After a redraw, `--map` rewrites `docs/shape-map.md`. A difference on purpose needs its reason in `WHY`.
 - One overseas script, built and checked as GitHub does it: `python3 tools/check_script.py <name>`. Add `--save` when its set of characters changed: it updates `docs/preview-characters.txt`.

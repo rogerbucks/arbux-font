@@ -1,8 +1,8 @@
 """Build Arbux Narrow: Arbux Sans with narrower letters and closer spacing, for labels, tables and buttons where room is short.
 
 It is drawn from the same skeletons as Arbux Sans, so the stroke stays as thick as it is there (a little less in the boldest weights); squeezing a finished font would thin the
-uprights. It is spaced and kerned from scratch. Text takes about four fifths of the room. It has the first character set of webfonts.py:
-Latin, modern Greek and Cyrillic, and common symbols.
+uprights. It is spaced and kerned from scratch. Text takes about four fifths of the room. It has the first character set of webfonts.py
+(Latin, modern Greek and Cyrillic, common symbols) and the rarer letters of living languages (living_letters.txt).
 
     python3 tools/build_narrow.py             # upright and italic, each in a process of its own
 """
@@ -52,6 +52,7 @@ def keep_width(full):
         G[n] = (u, moved)
     for table in (accents.ABOVE, accents.BELOW):
         table.update({u: wide(fn) for u, fn in table.items() if fn})
+    accents.VIET_ROOM.update({k: (reg + 12, bold + 36) for k, (reg, bold) in accents.VIET_ROOM.items()})      # ấ ầ: marks as wide as in Sans, on letters that are not
     gap = accents._gap; accents._gap = lambda P: gap(P) + 18 * P.bold             # accents a little higher in bold: the letters under them grow less than in Sans
     accents.mk_cedilla, accents.mk_ogonek = wide(accents.mk_cedilla), wide(accents.mk_ogonek)
 
@@ -64,7 +65,7 @@ class _Every:
 
 def trim():
     """Drop the glyphs that Narrow doesn't have, before anything is drawn. Changes the shared glyph list, so only in a process of its own."""
-    G = glyphs.G; codes = webfonts.first(_Every())
+    G = glyphs.G; codes = webfonts.small(_Every())
     keep = {n for n, (u, _) in G.items() if u in codes}
     keep |= {n for n, (u, _) in G.items() if u is None and (n.split(".")[0] in keep or n == features.HIDDEN_MARK)}
     keep |= {*extras.SUP_NAMES, *extras.SUB_NAMES, *extras.DNOM_NAMES, "uni00AD"}
@@ -97,6 +98,7 @@ def wide_map(finalize):
 def main(italic=False):
     trim(); keep_width(dict(bv.AIRYK)); bv.WGHT[800] = HEAVIEST
     bv.FAMILY = "Arbux Narrow"; bv.finalize = wide_map(bv.finalize)
+    accents.SIDE_ROOM = 42
     bv.AIRYK.update(nw=bv.AIRYK["nw"] * LETTERS, capw=bv.AIRYK["capw"] * LETTERS, sb=bv.AIRYK["sb"] * SIDES)
     bv.main(italic)
 

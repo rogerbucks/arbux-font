@@ -28,16 +28,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Mono reaches its lines, so more points move between sizes and weights (about 1.3% larger).
 # Sans Italic, Mono, Mono Italic, Narrow and Narrow Italic raised by 1 to 2 KB on 2026-12-29: the simple a ends in a small tail, in all its accented letters too.
 # Easy Read raised by 2 KB and Narrow by 1 KB on 2026-12-29: letters that share a shape now hold the same drawing, and q ends in a curved foot (about 0.8% larger).
-LIMIT_KB = {"ArbuxSans[opsz,wght]": 142, "ArbuxSans-Italic[opsz,wght]": 168,
+# Raised by about 9% on 2026-12-29 (Roger, "lighter small bold"): small bold used to be bold plus a fixed amount, which takes no room. Now it has a correction
+# of its own for about 950 everyday characters, it was 600. The same holds for the group files below. Arbux Mono, 625 wide, moves a little with it.
+LIMIT_KB = {"ArbuxSans[opsz,wght]": 158, "ArbuxSans-Italic[opsz,wght]": 179,
             "ArbuxMono[opsz,wght]": 187, "ArbuxMono-Italic[opsz,wght]": 226,
-            "ArbuxEasyRead[opsz,wght]": 141, "ArbuxEasyRead-Italic[opsz,wght]": 166,          # as for Sans, which it is made from
-            "ArbuxNarrow[opsz,wght]": 136, "ArbuxNarrow-Italic[opsz,wght]": 164}
+            "ArbuxEasyRead[opsz,wght]": 155, "ArbuxEasyRead-Italic[opsz,wght]": 177,          # as for Sans, which it is made from
+            "ArbuxNarrow[opsz,wght]": 152, "ArbuxNarrow-Italic[opsz,wght]": 176}
 # The files a page fetches only when it uses their characters (GROUPS in tools/webfonts.py): Sans, Sans Italic, Mono, Mono Italic, and Easy Read,
 # Narrow and their italics for the groups that they have.
-PART_LIMIT_KB = {"Music": (48, 52, 49, 54), "Tiles": (14, 14, 16, 16), "Chess": (15, 15, 15, 16), "Computers": (41, 41, 42, 43), "Counting": (14, 15, 15, 17),
-                 "Alchemy": (78, 94, 90, 106), "FullWidth": (49, 55, 47, 54),
-                 "Symbols": (68, 78, 80, 90, 68, 78, 65, 75), "Greek": (42, 49, 38, 46, 42, 49, 40, 48), "Cyrillic": (70, 81, 69, 82, 70, 81, 66, 77),      # Sans, Easy Read and Narrow raised 2026-12-28: these letters got kerning
-                 "MoreSymbols": (906, 1037, 985, 1115), "MoreLetters": (577, 678, 725, 860)}
+# Chess, italic, raised by 2 KB on 2026-12-29: a slanted piece now stands where the upright piece stands, so its place differs a little between weights.
+PART_LIMIT_KB = {"Music": (51, 54, 52, 56), "Tiles": (14, 14, 16, 16), "Chess": (15, 17, 15, 18), "Computers": (41, 41, 42, 43), "Counting": (14, 15, 15, 17),
+                 "Alchemy": (85, 102, 95, 114), "FullWidth": (52, 57, 50, 56),
+                 "Symbols": (68, 78, 80, 90, 68, 78, 65, 75), "Greek": (47, 54, 41, 48, 47, 54, 45, 52), "Cyrillic": (76, 87, 73, 82, 75, 86, 74, 84),      # Sans, Easy Read and Narrow raised 2026-12-28: these letters got kerning
+                 "MoreSymbols": (933, 1061, 985, 1115), "MoreLetters": (639, 727, 787, 890, 91, 102, 85, 98)}      # the last four: letters of living languages in Easy Read and Narrow, 2026-12-29
 MAX_REPEATED = 0.10      # share of stored outline pieces that are copies of another one
 MAX_POINTS = 35         # outline points stored per everyday character (flat bold ends need two more per end than round ones)
 MAX_POINTS_ALL = 48     # the same for the whole font: script, black-letter and picture symbols need more points than letters

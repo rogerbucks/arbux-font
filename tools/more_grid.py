@@ -12,7 +12,10 @@ from skeleton import Fill
 from more_letters import NEW
 from symbols import ax
 
-CELL = 620                   # width of a grid character in every family (the Mono cell)
+# Width of a grid character in every family (the Mono cell). 625 thousandths is five eighths, so every letter is a whole number of
+# pixels wide at 8, 16, 24px (and on Retina screens at 12 and 20px too) and all copies of a letter look the same. At 620 they
+# differed: Roger 2026-12-29, "it's really obvious that there's something weird going on". Tested in qa_small.py.
+CELL = 625
 from glyphs import LINE_TOP as TOP, LINE_BOTTOM as BOTTOM      # the line's top and bottom (1075, -330)
 LAP = 20                     # box lines run a little past the line, so no hairline shows between two rows
 UPRIGHT = set()              # glyphs that keep their own slant in the italic fonts (mathematical alphabets)
