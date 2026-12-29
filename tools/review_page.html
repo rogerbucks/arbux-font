@@ -166,7 +166,7 @@ const glyph=(x,face,room=[1.7,1.75])=>{
   if(now?.down)return`<span class="g" style="${s}">${esc(x.t)}</span>`;
   if(x.hidden)return`<span class="g ${x.space?'sp':''}" style="${s}font-feature-settings:'ss03' 1">${esc(x.t)}</span>`;
   const m=ink(x,face),wide=m.r-m.l,tall=m.a+m.d,k=Math.min(1,room[0]/Math.max(wide,.01),room[1]/Math.max(tall,.01));
-  if(k<1||x.m||m.a-m.mid>room[1]/2||m.d+m.mid>room[1]/2||m.l<-.2&&m.w<.2)s+=`font-size:${k.toFixed(3)}em;transform:translate(${(m.w/2-(m.l+m.r)/2).toFixed(3)}em,${((m.a-m.d)/2-m.mid).toFixed(3)}em);`;
+  if(k<1||x.m||m.a-m.mid>room[1]/2||m.d+m.mid>room[1]/2||m.l<-.2&&m.w<.2)s+=`font-size:${k.toFixed(3)}em;transform:translate(${(m.w/2-(m.l+m.r)/2).toFixed(5)}em,${((m.a-m.d)/2-m.mid).toFixed(5)}em);`;
   return`<span class="g" ${at.join(' ')} ${now?.dir==='rtl'?'dir="rtl"':''} style="${s}">${esc(x.t)}</span>`};
 const isMark=t=>/^\p{M}/u.test(t);
 const item=(i,extra)=>({t:i[0],n:i[1],f:i[3],m:isMark(i[0]),...extra});
@@ -277,10 +277,11 @@ const fits=(x,face,W,H)=>{const m=ink(x,face);return{m,fs:Math.min(W*.86/Math.ma
 const big=(x,face,W,H,fs)=>`<div class="c${now.kind==='emoji'?' colour':''}${now.down?' down':''}" style="font-size:${fs??fits(x,face,W,H).fs}px">${glyph({...x,m:true},face,[99,99])}</div>`;
 const canvas=(el,W,H)=>{const c=document.createElement('canvas'),d=devicePixelRatio;c.width=W*d;c.height=H*d;const g=c.getContext('2d');g.scale(d,d);el.replaceChildren(c);g.translate(W/2-Z.x*Z.k*el.fs,H/2-Z.y*Z.k*el.fs);g.scale(Z.k,Z.k);g.translate(-W/2,-H/2);return g};
 const tell=(el,t)=>{el.innerHTML=`<span class="why">${t}</span>`};
-// The outer half of a thick edge, with the inside rubbed out: the true edge of the shape, whatever overlaps inside it
+// A thin line inside the edge, so that its outer side is the true edge. The shape, less the same shape made smaller: what stays covered when it is moved a little in every direction
 const outline=(el,x,face,W,H)=>{if(x.hidden)return tell(el,'This character is invisible in text, so it has no outline.');if(now.kind==='emoji')return tell(el,'Colour pictures have no single outline.');if(x.f&&!x.f.startsWith('lang:'))return tell(el,'No outline for alternate shapes yet.');
   const fs=el.fs,g=canvas(el,W,H),X=W/2-el.cx*fs,Y=H/2+el.cy*fs;g.font=`${place()==='colour'?400:st.w} ${fs}px ${face}`;
-  g.lineJoin='round';g.lineWidth=(W<500?3.5:5)/Z.k;g.strokeStyle=getComputedStyle(document.body).color;g.strokeText(x.t,X,Y);g.globalCompositeOperation='destination-out';g.fillText(x.t,X,Y)};
+  const c=g.canvas,small=document.createElement('canvas');small.width=c.width;small.height=c.height;const q=small.getContext('2d'),r=1.5/Z.k;q.setTransform(g.getTransform());q.font=g.font;q.fillText(x.t,X,Y);q.globalCompositeOperation='destination-in';for(let i=0;i<24;i++)q.fillText(x.t,X+r*Math.cos(i*Math.PI/12),Y+r*Math.sin(i*Math.PI/12));
+  g.fillStyle=getComputedStyle(document.body).color;g.fillText(x.t,X,Y);g.globalCompositeOperation='destination-out';g.setTransform(1,0,0,1,0,0);g.drawImage(small,0,0)};
 const piecesOf=async(x,ch)=>{                              // the shapes a character is made of, at the weight on show
   let base=shownFam();if(base==='math')base='sans';const re=new RegExp(`^${base}${st.slant&&fam[base].slanted?'-i(-|$)':'(-(?!i(-|$))|$)'}`),u=ch.codePointAt(0);
   const file=Object.keys(D.strokes).filter(n=>re.test(n)&&D.strokes[n][1].some(([a,b])=>u>=a&&u<=b)).pop();if(!file)return null;
@@ -302,8 +303,8 @@ const strokesView=async(el,note,x,face,W,H)=>{
   let list=[];
   try{let t='';for(const ch of x.t){const p=await piecesOf(x,ch);if(!p){list=null;break}t+=ch;ctx.font=`${st.w} 100px ${face}`;const dx=(ctx.measureText(t).width-ctx.measureText(ch).width)*10;list.push(...p.map(c=>c.map(k=>k.map(q=>[q[0]+dx,q[1],q[2]]))))}}catch{return say('The strokes did not load. Check the connection, then open the character again.')}
   if(mine!==drawn)return;if(!list)return say('No stroke data for this shape.');
-  const fs=el.fs,g=canvas(el,W,H),X=W/2-el.cx*fs,Y=H/2+el.cy*fs;g.lineWidth=(W<500?1.8:2.5)/Z.k;g.lineJoin='round';
-  list.forEach((c,i)=>{g.beginPath();for(const k of c)trace(g,k,X,Y,fs/1000);g.globalAlpha=.5;g.fillStyle=g.strokeStyle=PEN[i%PEN.length];g.fill('evenodd');g.globalAlpha=1;g.stroke()});
+  const fs=el.fs,g=canvas(el,W,H),X=W/2-el.cx*fs,Y=H/2+el.cy*fs;g.lineWidth=(W<500?3:4)/Z.k;g.lineJoin='round';
+  list.forEach((c,i)=>{g.beginPath();for(const k of c)trace(g,k,X,Y,fs/1000);g.globalAlpha=.5;g.fillStyle=g.strokeStyle=PEN[i%PEN.length];g.fill('evenodd');g.globalAlpha=1;g.save();g.clip('evenodd');g.stroke();g.restore()});
   const ordered=shownFam()==='joined'&&/^[a-z]$/.test(x.t)&&list.length>1&&list.length<9;
   note.innerHTML=` ${list.length===1?'one piece':`${list.length} pieces`}${ordered?', in order '+list.map((_,i)=>`<b style="color:${PEN[i]}">${i+1}</b>`).join(' '):''}`};
 const sample=x=>{if(x.words)return x.words.join(' ');if(x.look)return x.look;const w=[];if([...x.t].length===1)for(const [,l] of D.pairs)for(const i of l)for(const y of i.slice(1))if(w.length<4&&y.includes(x.t)&&!w.includes(y))w.push(y);return w.length>2?w.join(' '):words(x.t)!==x.t||isMark(x.t)?words(x.t):`n${x.t}n H${x.t}H 5${x.t}5 ${x.t}`};
@@ -325,7 +326,9 @@ const stand=(x,face,W,H)=>{
   return{fs:Math.min(H*.9/(top+low),W*.45/half),cx,cy:(top-low)/2,hx:half,hy:(top+low)/2,m}};
 const drawView=(v,el,note,x)=>{const face=css(x.fam),W=el.clientWidth,H=el.clientHeight,{m,...at}=stand(x,face,W,H);Object.assign(el,at);
   const own=v==='before'?exact(x.t,beforeFace()):m,put=ink(x,v==='before'?beforeFace():face);el.ox=((put.l+put.r)/2-el.cx)*el.fs;el.oy=(el.cy-(put.a-put.d)/2)*el.fs;if(x.hidden||now.down)el.ox=el.oy=0;
-  if(v==='outline')outline(el,x,face,W,H);else if(v==='strokes')strokesView(el,note,x,face,W,H).then(()=>rules(el,x,own));else el.innerHTML=big(x,v==='before'?beforeFace():face,W,H,el.fs);shift(el);if(v!=='strokes')rules(el,x,own)};
+  if(v==='outline')outline(el,x,face,W,H);else if(v==='strokes')strokesView(el,note,x,face,W,H).then(()=>rules(el,x,own));else if(x.hidden||x.f||now.down||now.kind==='emoji'){el.innerHTML=big(x,face,W,H,el.fs);if(!x.hidden&&!now.down){const i=document.createElement('i');i.style.cssText='display:inline-block;width:0;height:0';const g=el.querySelector('.g'),top=g.getBoundingClientRect().top;g.append(i);const drop=i.getBoundingClientRect().bottom-g.getBoundingClientRect().top;i.remove();el.oy=el.getBoundingClientRect().top+H/2+el.cy*el.fs-top-drop}}      // text on a page stands at a whole pixel: read where, and move it to its exact place
+  else{const g=canvas(el,W,H);g.font=`${st.w} ${el.fs}px ${v==='before'?beforeFace():face}`;g.fillStyle=getComputedStyle(document.body).color;g.fillText(x.t,W/2-el.cx*el.fs,H/2+el.cy*el.fs)}
+  shift(el);if(v!=='strokes')rules(el,x,own)};
 const linesOf=(face,m)=>{const l=[['Line top',m.top],['Line bottom',-m.low],['Baseline',0]];if(!place()){const h=(c,k)=>exact(c,face)[k];l.push(['Ascender',h('d','a')],['Capitals',h('H','a')],['x-height',h('x','a')],['Descender',-h('p','d')])}return l.sort((a,b)=>b[1]-a[1])};
 const rules=(el,x,m)=>{                                    // the font's own lines, drawn over a picture; the large one names them
   el.querySelector('.rule')?.remove();if(!st.rules||x.hidden||now.down||el.querySelector('.why'))return;
@@ -337,12 +340,12 @@ const rules=(el,x,m)=>{                                    // the font's own lin
   if(sides){g.globalAlpha=.13;g.fillStyle=act;if(!x.f){const a=X(m.l),b=X(m.r);if(m.l>0)g.fillRect(L,0,a-L,H);if(m.r<w)g.fillRect(b,0,R-b,H)}g.globalAlpha=1;for(const v of [L,R])line(v,0,v,H,act)}
   const text=(t,x,y,align)=>{g.font='13px Page,system-ui,sans-serif';const n=g.measureText(t).width+8,at=Math.max(2,Math.min(W-n-2,align==='right'?x-n:align==='mid'?x-n/2:x));g.globalAlpha=.88;g.fillStyle=bg;g.fillRect(at,y-9,n,18);g.globalAlpha=1;g.fillStyle=ink;g.textBaseline='middle';g.fillText(t,at+4,y);return at+n};
   const u=v=>Math.round(v*1000).toString().replace('-','−'),names=[];
-  for(const [n,v] of linesOf(css(x.fam),m)){const y=Y(v);if(y<0||y>H)continue;line(0,y,W,y,n==='Baseline'?act:soft,n==='Baseline'?2:1,n==='Baseline'?[]:[5,4]);names.push([n,v,y])}
+  for(const [n,v] of linesOf(css(x.fam),m)){const y=Y(v);if(y<0||y>H)continue;line(0,y,W,y,n==='Baseline'?act:soft,1,n==='Baseline'?[]:[5,4]);names.push([n,v,y])}
   if(!large)return;let left=-99,right=-99;
   for(const [n,v,y] of names){const t=`${n} ${u(v)}`,at=Math.max(10,Math.min(H-34,y));if(at-left>=19){text(t,2,at);left=at}else if(at-right>=19){text(t,W-2,at,'right');right=at}else{left+=19;text(t,2,left)}}
   if(sides){const y=H-12,wide=!x.f&&R-L>230;if(wide){text(`Left ${u(m.l)}`,Math.max(L,2),y);text(`Right ${u(w-m.r)}`,Math.min(R,W-2),y,'right');text(`Width ${u(w)}`,Math.max(60,Math.min(W-60,(L+R)/2)),y,'mid')}else text(x.f?`Width ${u(w)}`:`Left ${u(m.l)}, width ${u(w)}, right ${u(w-m.r)}`,(L+R)/2,y,'mid')}
   else text('No width: it sits on the letter before it',W/2,H-12,'mid')};
-const differs=(x,a,b)=>{const c=document.createElement('canvas');c.width=c.height=720;const g=c.getContext('2d',{willReadFrequently:true}),{m,fs}=fits(x,a,720,720);g.fontKerning='none';const pic=f=>{g.clearRect(0,0,720,720);g.font=`${st.w} ${fs}px ${f}`;g.fillText(x.t,360-(m.l+m.r)/2*fs,360+(m.a-m.d)/2*fs);return g.getImageData(0,0,720,720).data},p=pic(a),q=pic(b);let n=0;for(let i=3;i<p.length;i+=4)if(Math.abs(p[i]-q[i])>90)n++;return n>15};
+const differs=(x,a,b)=>{const c=document.createElement('canvas');c.width=c.height=720;const g=c.getContext('2d',{willReadFrequently:true}),{m,fs}=fits(x,a,720,720);g.fontKerning='none';const pic=f=>{g.clearRect(0,0,720,720);g.font=`${st.w} ${fs}px ${f}`;const o=exact(x.t,f);g.fillText(x.t,360-(o.l+o.r)/2*fs,360+(m.a-m.d)/2*fs);return g.getImageData(0,0,720,720).data},p=pic(a),q=pic(b);let n=0;for(let i=3;i<p.length;i+=4)if(Math.abs(p[i]-q[i])>90)n++;return n>15};
 // Zoom: how many times larger, and which point of the character is in the middle (in em, so that pictures of any size show the same place)
 const Z={k:1,x:0,y:0,of:''},FAR=24;
 const shift=el=>{const c=el.querySelector('.c');if(c)c.style.transform=`translate(${-Z.x*Z.k*el.fs}px,${-Z.y*Z.k*el.fs}px) scale(${Z.k}) translate(${el.ox}px,${el.oy}px)`};

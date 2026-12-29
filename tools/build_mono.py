@@ -7,6 +7,7 @@ stay distinct in code.
 """
 import math
 import os, sys
+import unicodedata
 sys.path.insert(0, os.path.dirname(__file__))
 import skia
 from fontTools.fontBuilder import FontBuilder
@@ -75,6 +76,34 @@ def squeeze(strokes, sx, x0):
     return out
 
 
+BY_CODE = {u: n for n, (u, _) in G.items() if u is not None}
+
+
+def full_height(name, st, p, lost):
+    """A letter drawn with a thinner stroke than planned ends `lost` units short at its feet and at its top. Stretch its
+    centre lines so that it stands on the baseline and reaches its line again. Accents move along, by no more than that."""
+    u = G[name.split(".")[0]][0] if name.split(".")[0] in G else None
+    if u is None or unicodedata.category(chr(u)) not in ("Lu", "Ll", "Lt", "Lo", "Nd"):
+        return st
+    base = ord(unicodedata.normalize("NFD", chr(u))[0])
+    plain = BY_CODE.get(base, name)
+    _, y0, _, y1 = _bounds(mono_forms(plain, G[plain][1](p)[0], p))
+    y0 = max(y0, p.W / 2) if y1 > p.W else y0                  # a tail below the line keeps its place
+    if y1 - y0 < p.xh / 3:                                      # a small raised letter or a dash
+        return st
+    k = (y1 - y0 + 2 * lost) / (y1 - y0); mid = (y0 + y1) / 2
+    mt = skia.Matrix(); mt.setScale(1, k, 0, mid)
+    out = []
+    for s in st:
+        _, b, _, t = _bounds([s])
+        up = lost if b >= y1 else -lost if t <= y0 else None      # an accent of its own keeps its shape
+        if isinstance(s, Dot):
+            out.append(Dot(s.x, s.y + up if up else mid + (s.y - mid) * k, s.r))
+        else:
+            s.p.transform(skia.Matrix.Translate(0, up) if up else mt); out.append(s)
+    return out
+
+
 def line_room(name, st, W):
     """Widest a glyph's centre lines may be: the cell less its sides and one stroke. Characters of the wide Unicode coverage
     count the stroke they are really drawn with, and solid pictures have none, so those stay the same at every weight."""
@@ -126,6 +155,7 @@ def master(wght, opsz, italic=False, grade=0):
                 q = math.ceil(f ** 1.5 * 4) / 4            # in 1/4 steps, so stems and dots stay shared (slim.py)
                 sw = base + (W - base) * q
                 st = [Dot(d.x, d.y, d.r * sw / W) if isinstance(d, Dot) else d for d in st]   # dots slim with it
+                st = full_height(name, st, p, (W - sw) * wscale(name, W, mono=True) / 2)
         if name in takes_accents:
             anchors[name] = bv.anchor(st, p, name)
         lean = italic and name not in GRID and name not in UPRIGHT

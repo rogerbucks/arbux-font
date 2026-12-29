@@ -3893,3 +3893,29 @@ uni215A Sans 8,11  # a fraction at 8 to 11 px: the figures stand clear of the ba
 uni247A MonoItalic 24  # already tight, in a narrow cell: issue 291
 uni2A3B MonoItalic 16,24,36,72  # already tight, in a narrow cell: issue 291
 uniA65C MonoItalic 36  # already tight, in a narrow cell: issue 291
+
+# --- bold Mono at full height (2026-12-29): rare squeezed letters
+u1DF12 MonoItalic 72  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni01E5 MonoItalic 16  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni0409 MonoItalic 24  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni044E.bg MonoItalic 16,24  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni048B MonoItalic 36  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni048D MonoItalic 24,36,72  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni049E MonoItalic 16,36,72  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni1F2B MonoItalic 24  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni1F4C MonoItalic 72  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni1F5B MonoItalic 36  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni1F9B MonoItalic 24  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uniA663 MonoItalic 36  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uniA729 MonoItalic 24  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uniA744 MonoItalic 24,36  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uniA74C MonoItalic 24  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uniA7A0 MonoItalic 36  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni0478 Mono 72  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni048D Mono 36,72  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni1F0D Mono 36  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni1F5B Mono 24  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni1F8D Mono 36  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uniA652 Mono 24  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uniA663 Mono 72  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uniA771 Mono 36  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye

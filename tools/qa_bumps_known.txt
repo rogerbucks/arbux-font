@@ -5,7 +5,7 @@ ArbuxEasyRead | ✎ ♪ ⌂ √ ұ ү | 25 | two strokes meet at a slight angle,
 ArbuxEasyRead-Italic | ✎ ♪ ӹ ұ ү ы | 25 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
 ArbuxJoined | ⚑ ♪ ⑭ ④ ∆ ⅘ ™ № ₄ ⁴ Ṋ Ṉ Ṇ Ṅ Ṃ Ṁ Ḿ Ǽ Ǹ Ǣ Ŋ Ň Ņ Ń ð Æ ¾ ¼ N M 4 | 21 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
 ArbuxMono | ♪ № Ṃ Ṁ Ḿ ұ ү М Μ Ǽ Ǣ Œ Æ | 24 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
-ArbuxMono-Italic | ✎ ♪ № Ṃ Ṁ Ḿ ұ ү в М Μ Œ | 25 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxMono-Italic | ✎ ♪ № Ṃ Ṁ Ḿ ұ ү в М Μ Ǽ Ǣ Œ Æ | 25 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
 ArbuxNarrow | ✎ ♪ ⌂ √ ẟ Ḵ Ḳ Ḱ ұ Ұ ү Ү Ҡ Ҝ Қ К Ќ δ Κ Ǩ Ķ K | 25 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
 ArbuxNarrow-Italic | ✎ ♪ Ỹ Ỵ Ỳ ẟ Ẏ ұ Ұ ү Ү љ л Л Љ δ Ϋ Υ Ύ Ȳ Ÿ Ŷ ł Ý Y | 25 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
 ArbuxSans | ✎ ♪ ⌂ √ ұ ү | 25 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
