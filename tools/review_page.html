@@ -317,7 +317,7 @@ const exact=(t,face)=>{
   const k=Math.min(1,2600/((m.r-m.l)*1000+100)),P=40,W=Math.ceil((m.r-m.l)*1000*k)+2*P,H=Math.ceil((m.a+m.d)*1000*k)+2*P,X=P-Math.floor(m.l*1000*k),Y=P+Math.ceil(m.a*1000*k);scan.canvas.width=W;scan.canvas.height=H;scan.font=`${place()==='colour'?400:st.w} ${1000*k}px ${face}`;scan.fillText(t,X,Y);
   const p=scan.getImageData(0,0,W,H).data;let l=W,r=-1,a=H,d=-1;for(let y=0,i=3;y<H;y++)for(let x=0;x<W;x++,i+=4)if(p[i]>127){if(x<l)l=x;if(x>r)r=x;if(y<a)a=y;d=y}
   if(r<0)return m;const o={...m,l:(l-X)/1000/k,r:(r+1-X)/1000/k,a:(Y-a)/1000/k,d:(d+1-Y)/1000/k};if(document.fonts.check(`${st.w} 40px ${face}`,t))known[key]=o;return o};
-const LETTERS='xHdpoO';
+const LETTERS='xzHdpoO';
 // One scale for every character of a font, with the whole line box in view and the baseline at one height. Only a character too large for the box is made smaller
 const stand=(x,face,W,H)=>{
   const m=x.hidden?measure(x.t,face):exact(x.t,face);if(x.hidden)return{fs:Math.min(H*.9/(m.top+m.low),W*.9/Math.max(m.w,1)),cx:0,cy:0,hx:m.w/2,hy:.5,m};if(now.down){const f=fits(x,face,W,H);return{fs:f.fs,cx:(m.l+m.r)/2,cy:(m.a-m.d)/2,hx:(m.r-m.l)/2,hy:(m.a+m.d)/2,m}}
@@ -329,7 +329,7 @@ const drawView=(v,el,note,x)=>{const face=css(x.fam),W=el.clientWidth,H=el.clien
   if(v==='outline')outline(el,x,face,W,H);else if(v==='strokes')strokesView(el,note,x,face,W,H).then(()=>rules(el,x,own));else if(x.hidden||x.f||now.down||now.kind==='emoji'){el.innerHTML=big(x,face,W,H,el.fs);if(!x.hidden&&!now.down){const i=document.createElement('i');i.style.cssText='display:inline-block;width:0;height:0';const g=el.querySelector('.g'),top=g.getBoundingClientRect().top;g.append(i);const drop=i.getBoundingClientRect().bottom-g.getBoundingClientRect().top;i.remove();el.oy=el.getBoundingClientRect().top+H/2+el.cy*el.fs-top-drop}}      // text on a page stands at a whole pixel: read where, and move it to its exact place
   else{const g=canvas(el,W,H);g.font=`${st.w} ${el.fs}px ${v==='before'?beforeFace():face}`;g.fillStyle=getComputedStyle(document.body).color;g.fillText(x.t,W/2-el.cx*el.fs,H/2+el.cy*el.fs)}
   shift(el);if(v!=='strokes')rules(el,x,own)};
-const linesOf=(face,m)=>{const l=[['Line top',m.top],['Line bottom',-m.low],['Baseline',0]];if(!place()){const h=(c,k)=>exact(c,face)[k];l.push(['Ascender',h('d','a')],['Capitals',h('H','a')],['x-height',h('x','a')],['Descender',-h('p','d')])}return l.sort((a,b)=>b[1]-a[1])};
+const linesOf=(face,m)=>{const l=[['Line top',m.top],['Line bottom',-m.low],['Baseline',0]];if(!place()){const h=(c,k)=>exact(c,face)[k];l.push(['Ascender',h('d','a')],['Capitals',h('H','a')],['x-height',h(face.includes('joined')?'z':'x','a')],['Descender',-h('p','d')])}return l.sort((a,b)=>b[1]-a[1])};
 const rules=(el,x,m)=>{                                    // the font's own lines, drawn over a picture; the large one names them
   el.querySelector('.rule')?.remove();if(!st.rules||x.hidden||now.down||el.querySelector('.why'))return;
   const W=el.clientWidth,H=el.clientHeight,d=devicePixelRatio,c=document.createElement('canvas'),g=c.getContext('2d'),k=el.fs*Z.k,X=v=>W/2+(v-el.cx-Z.x)*k,Y=v=>H/2-(v-el.cy+Z.y)*k,large=el.id==='stage'||el.closest('figure')===$('tiles').firstChild;
