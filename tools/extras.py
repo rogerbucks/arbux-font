@@ -133,7 +133,7 @@ def _beside(P, fig, sl, right, f=1.0):
 def vulgar(num, den):
     def fn(P):
         if getattr(P, "mono_room", None):                    # room for the ink that MONO_CAP leaves, not for the full bold stroke
-            P = type(P)(**dict(P.__dict__, W=min(P.W, 88), zero="plain"))    # a slash would fill so small a 0
+            P = type(P)(**dict(P.__dict__, W=min(P.W, 74 if "four" in (num, den) else 88), zero="plain"))    # a slash would fill so small a 0, and bold gaps leave the 4 no hole
         a = small_fig(num, P, SUP_Y) if isinstance(num, str) else []
         if isinstance(num, list):
             for f in num:
@@ -510,7 +510,10 @@ def circled_stroke(k, mono, W):
 SYM_CAP.update(percent=80, perthousand=80, uni2031=80)      # bold: their small noughts stay open
 MONO_CAP.update(percent=72, perthousand=60); MONO_WSCALE.update(perthousand=0.62, uni2031=0.42, uni2152=0.70); MONO_CAP["uni2152"] = 72      # Mono: narrower still
 MONO_CAP.update({name_of(uv): 72 for uv in (0xBC, 0xBD, 0xBE, *range(0x2150, 0x215F), 0x2189)})      # Mono: three figures' worth of ink in one cell; lighter in bold, or the holes of 6 8 9 0 fill
+MONO_RATE.update({name_of(uv): 0.0 for uv in (0xBC, 0xBE, 0x2158)})      # the hole of the 4 is the smallest: ¼ ¾ ⅘ keep Regular's stroke
 SYM_CAP["registered"] = 66                   # ® has the busiest inside: same slow climb
+SYM_CAP[name_of(0x2601)] = 72; SYM_RATE[name_of(0x2601)] = 0.25      # ☁: a stub grows where two puffs meet
+SYM_CAP.update({name_of(uv): 104 for uv in (0x1E5, 0x24C, 0x48C)})      # ǥ Ɍ Ҍ: the gaps beside the bar at 16px
 for _n in ["uni2600", "uni26A0"]:
     SYM_RATE[_n] = 0.0                       # ☀, ⚠: no thicker than Regular, or they fill in (worst in Mono)
 WSCALE["uni2501"] = 1.8                  # ━ heavy horizontal: one heavy stroke

@@ -114,3 +114,13 @@ ArbuxSans-Italic | s ś ŝ ş š ș Ƀ β ѕ ṡ ṣ ṥ ṧ ṩ Ẳ ⁸ ₃ ☼
 ArbuxEasyRead | ả | 63 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
 ArbuxMono | ể | 63 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
 ArbuxSans | ả | 63 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
+# --- Mono 625 wide (2026-12-29): its letters fall on other whole units
+ArbuxMono | ✎ ⑫ ₉ ₆ ⁹ ⁶ ḩ | 40 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
+ArbuxMono | √ | 20 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
+ArbuxMono | ẩ | 80 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
+ArbuxMono-Italic | ⇒ ḝ ӗ ў й ŭ ŏ ğ ĕ | 20 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
+ArbuxMono-Italic | ⅒ | 75 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
+ArbuxMono-Italic | ³ | 40 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
+ArbuxSans | ể ẩ | 63 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
+ArbuxEasyRead | ể ẩ | 63 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
+ArbuxJoined | Ổ Ể Ẩ | 158 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px

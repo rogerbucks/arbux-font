@@ -890,12 +890,24 @@ def g_sunrays(P):
 
 @sym(0x2601)
 def g_cloud(P):
+    """Three puffs on a flat foot. It takes little of the added weight in bold (SYM_CAP): the points where two puffs meet would grow into stubs in the empty middle."""
     b, t, s = box(P); w = s * 1.15; y0 = b + s * 0.22
-    return [S(w * 0.18, y0).L(w * 0.82, y0),
-            arc(w * 0.18, y0 + s * 0.18, w * 0.17, s * 0.18, 89.17, 270),      # each puff starts where the last one ends
-            arc(w * 0.42, y0 + s * 0.32, w * 0.24, s * 0.28, 22.64, 171.79),
-            arc(w * 0.70, y0 + s * 0.24, w * 0.17, s * 0.20, 14.23, 110.13),
-            arc(w * 0.82, y0 + s * 0.15, w * 0.12, s * 0.15, -90, 68.09)]
+    puffs = [(w * 0.18, y0 + s * 0.18, w * 0.17, s * 0.18), (w * 0.44, y0 + s * 0.31, w * 0.25, s * 0.29), (w * 0.80, y0 + s * 0.20, w * 0.18, s * 0.20)]
+    a, m, z = puffs; p, q = _cross(a, m), _cross(m, z); at = lambda e, xy: math.degrees(math.atan2((xy[1] - e[1]) / e[3], (xy[0] - e[0]) / e[2]))
+    out = [S(a[0], y0).L(z[0], y0), arc(*a, at(a, p), 270), arc(*m, at(m, q), at(m, p)), arc(*z, -90, at(z, q))]      # each puff starts where the last one ends
+    return out
+
+
+def _cross(e, f):
+    """The upper point where two ellipses (cx, cy, rx, ry) meet, e left of f."""
+    a, b = 0.0, 180.0                                    # along e, from its right side, inside f, to its left side, outside it
+    for _ in range(50):
+        t = math.radians((a + b) / 2); x, y = e[0] + e[2] * math.cos(t), e[1] + e[3] * math.sin(t)
+        if ((x - f[0]) / f[2]) ** 2 + ((y - f[1]) / f[3]) ** 2 < 1:
+            a = (a + b) / 2
+        else:
+            b = (a + b) / 2
+    return x, y
 
 
 def _heart(P, scale=0.9):

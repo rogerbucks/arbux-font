@@ -52,6 +52,7 @@ def keep_width(full):
         G[n] = (u, moved)
     for table in (accents.ABOVE, accents.BELOW):
         table.update({u: wide(fn) for u, fn in table.items() if fn})
+    accents.VIET_ROOM.update({k: (reg + 12, bold + 36) for k, (reg, bold) in accents.VIET_ROOM.items()})      # ấ ầ: marks as wide as in Sans, on letters that are not
     gap = accents._gap; accents._gap = lambda P: gap(P) + 18 * P.bold             # accents a little higher in bold: the letters under them grow less than in Sans
     accents.mk_cedilla, accents.mk_ogonek = wide(accents.mk_cedilla), wide(accents.mk_ogonek)
 
@@ -97,6 +98,7 @@ def wide_map(finalize):
 def main(italic=False):
     trim(); keep_width(dict(bv.AIRYK)); bv.WGHT[800] = HEAVIEST
     bv.FAMILY = "Arbux Narrow"; bv.finalize = wide_map(bv.finalize)
+    accents.SIDE_ROOM = 42
     bv.AIRYK.update(nw=bv.AIRYK["nw"] * LETTERS, capw=bv.AIRYK["capw"] * LETTERS, sb=bv.AIRYK["sb"] * SIDES)
     bv.main(italic)
 

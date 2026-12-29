@@ -12,6 +12,8 @@ from skeleton import Dot
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = bv.WGHT[400]; p = ql.at(W); B = ql.at(bv.WGHT[800])
+_k = bv.weight_params(bv.WGHT[800]); _k["xh"] += bv.OPSZ[10]["xh"] - bv.AIRYK["xh"]
+SMALL = ql.P(**dict(bv.AIRYK, **dict(bv.OPSZ[10], **_k), W=bv.WGHT[800] + bv.small_add(800, 10), regular=W))      # ExtraBold as drawn at 10px
 r = lambda v: str(round(v)).replace("-", "−")
 bowl_w, bowl_h = ql.bowl("o", p); n_w = ql.size("n", p)[0]
 bar = lambda c: r(ql.level(c, p, 0.45, 0.6)); dot_i, dot_p = ql.dots("i", p)[0], ql.dots(".", p)[0]
@@ -92,16 +94,18 @@ RULES = [
      "Different versions of one letter look like mistakes.", picture([("a", (0, 1), ""), ("å", (0, 1), ""), ("а", (0, 1), "Cyrillic"), ("N", (0,), ""), ("И", (0,), "Cyrillic"), ("c", (0,), ""), ("ɔ", (0,), "")])),
     ("Bold", f"The pen grows from {W} to {bv.WGHT[800]}, and the letters get wider with it. Ends turn flat with Regular's corners, dots stay round, and curled marks and the bars of ħ and đ take only part of the weight.",
      "All holes and gaps stay open, so bold stays as readable as Regular.", picture(C("a", "e", "s", "g", "ħ", "R", "8"), P=B)),
+    ("Small text on a screen", f"Below 16px small letters get taller. Light and Regular get heavier, and bold gets lighter: ExtraBold's pen is {bv.WGHT[800] + bv.small_add(800, 10)} at 10px, against {bv.WGHT[800]} in large text. A letter of a font with one width is a whole number of pixels wide at the common sizes, so Mono's is 625 wide. `tools/qa_small.py` tests every font, new ones too.",
+     "Bold strokes would fill the gaps in e and s. Letters that start at a different part of a pixel each time look uneven, as if printed badly.", picture(C("e", "a", "s", "B", "8", "g"), P=SMALL)),
 ]
 DIFFER = [
-    ("Mono", "Every character has one width, so wide letters are squeezed, and M W m w have shallower middles. i, j and l have extra feet and flags."),
+    ("Mono", "Every character has one width, so wide letters are squeezed, and M W m w have shallower middles. i, j and l have extra feet and flags. The width, 625, is a whole number of pixels at 16 and 24px, and at 12 and 20px on a Retina screen."),
     ("Narrow", "Four fifths as wide, with the same pen."),
     ("Easy Read", "Sans with a tail on d, and more room between letters and words."),
-    ("Joined", "Follows school handwriting, with small letters of its own. Capitals and signs come from Sans."),
+    ("Joined", "Follows school handwriting, with small letters of its own. Capitals and signs come from Sans. Being replaced by Neat and Quick: `docs/design-spec.md`, Arbux Joined."),
     ("Italic", "Leans 12 degrees. The leg of Q leans with it."),
     ("Rare letters", "A few follow another rule on purpose. `tools/qa_language.py` lists each one with its reason."),
 ]
-INTRO = "What makes a letter look like Arbux: thirteen rules that every drawing follows. Numbers are in thousandths of the text size, for Sans Regular."
+INTRO = "What makes a letter look like Arbux: fourteen rules that every drawing follows. Numbers are in thousandths of the text size, for Sans Regular."
 STYLE = "<style>.i{fill:#12162b}.h{fill:none;stroke:#e8590c;stroke-linecap:round;stroke-linejoin:round}.l{stroke:#1746d1;stroke-width:4;fill:none}.m{stroke:#1746d1;stroke-width:8;fill:none}text{font:64px system-ui,sans-serif;fill:#1746d1}@media(prefers-color-scheme:dark){.i{fill:#eef0fb}.h{stroke:#ff8a3d}.l,.m{stroke:#a9bdff}text{fill:#a9bdff}}</style>"
 
 

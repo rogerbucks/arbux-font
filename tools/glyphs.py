@@ -30,6 +30,7 @@ class P:
         self.sb = 62           # sidebearing for straight sides
         self.track = 0
         self.optical = False
+        self.air = 0           # stroke taken off small bold: gaps stay as wide as for the full stroke, so they open up
         self.__dict__.update(kw)
 
     @property
@@ -650,10 +651,10 @@ def g_4(P):
 
 @glyph("five", 0x35)
 def g_5(P):
-    b = getattr(P, "bold", 0.0) if getattr(P, "mono_room", None) and not getattr(P, "part", False) else 0.0      # Mono bold: a shorter flag and an upright neck (5 ≠ S)
-    k = cm(P); f = fw(P); cy = P.cap * 0.33; ry = cy - (k["B"] - P.ov); rx = f * 0.50
-    x, y = f * (0.08 + 0.02 * b), cy + ry - f * 0.105       # the neck's foot, where the bowl sets off at the same angle in every weight
-    s = S(f * (0.90 - 0.12 * b), k["C"]).L(f * (0.14 - 0.04 * b), k["C"]).L(x, y)
+    b = 0.0 if getattr(P, "part", False) else getattr(P, "bold", 0.0)      # bold: a higher bowl and a slightly longer flag, or 5 reads as S in small text
+    k = cm(P); f = fw(P); cy = P.cap * (0.33 + 0.03 * b); ry = cy - (k["B"] - P.ov); rx = f * 0.50
+    x, y = f * 0.08, cy + ry - f * 0.105       # the neck's foot, where the bowl sets off at the same angle in every weight
+    s = S(f * (0.90 + 0.03 * b), k["C"]).L(f * (0.14 - 0.03 * b), k["C"]).L(x, y)
     s.C(x + f * 0.10, y + f * 0.075, f * 0.32, cy + ry, f * 0.48, cy + ry)
     s.arc(f * 0.48, cy, rx, ry, 90, -152, P.n, join=False)
     return [s], "O", "R"
@@ -732,7 +733,7 @@ def pr(P):
 def clear(P):
     """Smallest open space between two separate parts of a glyph (dot and stem, accent and letter, two marks).
     Grows with the stroke, so heavy weights keep their parts apart (tools/qa_separation.py checks it)."""
-    return max(P.xh * 0.08, P.W * 0.45)
+    return max(P.xh * 0.08, (P.W + P.air) * 0.45)
 
 
 # The line box: hhea and typo ascender and descender of every Arbux font (1.405 em, no line gap). No letter or sign leaves it,
@@ -742,7 +743,7 @@ LINE_TOP, LINE_BOTTOM = 1075, -330
 
 def grow(P, k=1.0):
     """Extra room for heavy weights: 0 at Regular (W 66) and lighter, k units per added unit of stroke."""
-    return k * max(0.0, P.W - 66)
+    return k * max(0.0, P.W + P.air - 66)
 
 
 def pdot(P, x, y):

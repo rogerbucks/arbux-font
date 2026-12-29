@@ -127,7 +127,9 @@ def write(src, out, codes):
 
 def variable(ttf, woff2):
     """Write every web file of a finished (slimmed) variable TTF. Returns their sizes."""
-    groups = split(TTFont(ttf))
+    font = TTFont(ttf); groups = split(font)
+    if any(f in ttf for f in SMALL):                           # signs of living languages, such as ⹁, sit there with their letters
+        groups["MoreLetters"] |= set(font.getBestCmap()).difference(*(groups[n] for n in FIRST))
     return [write(ttf, path, groups[name]) for name, path in [("", woff2), *parts(woff2)]]
 
 
@@ -138,12 +140,14 @@ def css(path, font):
     groups = split(font)
     faces = []
     for fam, style, name in product(("Sans", "Mono", "Easy Read", "Narrow"), ("normal", "italic"), PARTS):
-        if fam.replace(" ", "") in SMALL and name not in FIRST:
+        few = fam.replace(" ", "") in SMALL
+        if few and name not in (*FIRST, "MoreLetters"):
             continue
+        codes = LIVING & set(font.getBestCmap()) if few and name == "MoreLetters" else groups[name]
         lean = "-Italic" if style == "italic" and name not in UPRIGHT_ONLY else ""
         file = part(f"Arbux{fam.replace(' ', '')}{lean}[opsz,wght].woff2", name)
         faces.append(f"@font-face {{\n  font-family: 'Arbux {fam}';\n  src: url('../fonts/variable/{file}') format('woff2-variations');\n"
-                     f"  font-weight: 200 800;\n  font-style: {style};\n  font-display: swap;\n  unicode-range: {unicode_range(groups[name])};\n}}\n")
+                     f"  font-weight: 200 800;\n  font-style: {style};\n  font-display: swap;\n  unicode-range: {unicode_range(codes)};\n}}\n")
     from build_colour import web_codes
     for style in ("normal", "italic"):                       # the same file for both, so that a browser doesn't slant or thicken it
         faces.append(f"@font-face {{\n  font-family: 'Arbux Colour';\n  src: url('../fonts/colour/ArbuxColour-Regular.woff2') format('woff2');\n"

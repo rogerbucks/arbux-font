@@ -34,7 +34,8 @@ LIMIT_KB = {"ArbuxSans[opsz,wght]": 142, "ArbuxSans-Italic[opsz,wght]": 168,
             "ArbuxNarrow[opsz,wght]": 136, "ArbuxNarrow-Italic[opsz,wght]": 164}
 # The files a page fetches only when it uses their characters (GROUPS in tools/webfonts.py): Sans, Sans Italic, Mono, Mono Italic, and Easy Read,
 # Narrow and their italics for the groups that they have.
-PART_LIMIT_KB = {"Music": (48, 52, 49, 54), "Tiles": (14, 14, 16, 16), "Chess": (15, 15, 15, 16), "Computers": (41, 41, 42, 43), "Counting": (14, 15, 15, 17),
+# Chess, italic, raised by 2 KB on 2026-12-29: a slanted piece now stands where the upright piece stands, so its place differs a little between weights.
+PART_LIMIT_KB = {"Music": (48, 52, 49, 54), "Tiles": (14, 14, 16, 16), "Chess": (15, 17, 15, 18), "Computers": (41, 41, 42, 43), "Counting": (14, 15, 15, 17),
                  "Alchemy": (78, 94, 90, 106), "FullWidth": (49, 55, 47, 54),
                  "Symbols": (68, 78, 80, 90, 68, 78, 65, 75), "Greek": (42, 49, 38, 46, 42, 49, 40, 48), "Cyrillic": (70, 81, 69, 82, 70, 81, 66, 77),      # Sans, Easy Read and Narrow raised 2026-12-28: these letters got kerning
                  "MoreSymbols": (906, 1037, 985, 1115), "MoreLetters": (577, 678, 725, 860, 83, 92, 78, 88)}      # the last four: letters of living languages in Easy Read and Narrow, 2026-12-29

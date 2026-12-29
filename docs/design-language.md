@@ -1,6 +1,6 @@
 # Design language
 
-What makes a letter look like Arbux: thirteen rules that every drawing follows. Numbers are in thousandths of the text size, for Sans Regular.
+What makes a letter look like Arbux: fourteen rules that every drawing follows. Numbers are in thousandths of the text size, for Sans Regular.
 
 Written by `python3 tools/make_language.py`: change the rules there. `python3 tools/qa_language.py` measures every Latin, Greek and Cyrillic letter against them, and
 stops a build when one breaks a rule without a stated reason. Who decided what is in [design-spec.md](design-spec.md).
@@ -109,13 +109,21 @@ The pen grows from 72 to 128, and the letters get wider with it. Ends turn flat 
 
 **Why:** All holes and gaps stay open, so bold stays as readable as Regular.
 
+## 14. Small text on a screen
+
+<img src="language/small-text-on-a-screen.svg" alt="Small text on a screen" height="190">
+
+Below 16px small letters get taller. Light and Regular get heavier, and bold gets lighter: ExtraBold's pen is 114 at 10px, against 128 in large text. A letter of a font with one width is a whole number of pixels wide at the common sizes, so Mono's is 625 wide. `tools/qa_small.py` tests every font, new ones too.
+
+**Why:** Bold strokes would fill the gaps in e and s. Letters that start at a different part of a pixel each time look uneven, as if printed badly.
+
 ## How the other fonts differ
 
 | Font | What is different |
 |---|---|
-| Mono | Every character has one width, so wide letters are squeezed, and M W m w have shallower middles. i, j and l have extra feet and flags. |
+| Mono | Every character has one width, so wide letters are squeezed, and M W m w have shallower middles. i, j and l have extra feet and flags. The width, 625, is a whole number of pixels at 16 and 24px, and at 12 and 20px on a Retina screen. |
 | Narrow | Four fifths as wide, with the same pen. |
 | Easy Read | Sans with a tail on d, and more room between letters and words. |
-| Joined | Follows school handwriting, with small letters of its own. Capitals and signs come from Sans. |
+| Joined | Follows school handwriting, with small letters of its own. Capitals and signs come from Sans. Being replaced by Neat and Quick: `docs/design-spec.md`, Arbux Joined. |
 | Italic | Leans 12 degrees. The leg of Q leans with it. |
 | Rare letters | A few follow another rule on purpose. `tools/qa_language.py` lists each one with its reason. |

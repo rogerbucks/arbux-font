@@ -74,7 +74,7 @@ them is wrong: fix it or ask Roger.
 | Overseas scripts look as dark as the English beside them: pale scripts get thicker strokes, and crowded characters thinner ones. Measured by `tools/qa_weight.py`, where 1.00 is English and 0.87 to 1.30 is even | ✅ Roger, 2026-12-27; 💡 Claude chose the limits |
 | Mono 0 has a slash, for code | 💡 Claude |
 | The bar \| runs from above the tall letters to the foot of g, so that it is not taken for l in small light text | 💡 Claude, 2026-12-28 (review of 0.500) |
-| In Mono, the 0 gets narrower as the weight grows, and the bold 5 has a shorter flag and an upright neck, to keep O/0 and 5/S apart in the fixed cell. Small copies (fractions, raised figures) keep the old shapes, or their gaps would close | 💡 Claude, 2026-12-28 (review of 0.500) |
+| In Mono, the 0 gets narrower as the weight grows, to keep O and 0 apart in the fixed cell. In every font the bold 5 has a higher bowl (36% of the capital height instead of 33%) and a slightly longer flag, so that it doesn't read as S in small text (💡 Claude, 2026-12-29). Small copies (fractions, raised figures) keep the old shapes, or their gaps would close | 💡 Claude, 2026-12-28 (review of 0.500) |
 | q flicks up at 45 degrees from a sharp point on the line for tails, in every font but Micro: it is no mirror image of p, and tells itself from a and g. A little air stands between flick and stem, "enough but no more at any size/thickness": 5% of the text size in light and Regular, 10% in ExtraBold (5% in Mono, where the letter is narrow), a third more in the small-size designs. The air sets the length of the flick, and in bold the flick is lighter than the stem to make room for it. A rounded point was tried and turned down: it made q look like a. Letters that add to the stem of q (ꝗ ꝙ ʠ ȹ) and small copies (ⓠ) keep the stem straight, or the flick would run into the addition. ɋ and Ɋ end in a wider hook that turns up, so they differ from q | ✅ Roger, 2026-12-29; the exceptions 💡 Claude |
 | d has no foot in Sans, Mono, Narrow and Math. Its upright ends straight on the line. In Easy Read it keeps its small tail | ✅ Roger, 2026-12-29: "Keep d as it is please." |
 | Arbux Micro's signs, such as * " & @ © and ½, are set pixel by pixel. Made from the outlines they filled up and read as lumps | 💡 Claude, 2026-12-29, after Roger asked about + and * |
@@ -132,12 +132,12 @@ Joined has lines of its own: x-height 520, ascender 775, capitals 735, descender
 
 ### Design language
 
-✅ **Roger, 2026-12-29:** the letters have a design language; it is written down and the letters keep to it. The thirteen rules, with pictures, are in
+✅ **Roger, 2026-12-29:** the letters have a design language; it is written down and the letters keep to it. The fourteen rules, with pictures, are in
 [design-language.md](design-language.md). `tools/qa_language.py` measures every Latin, Greek and Cyrillic letter against them.
 
 💡 **Claude, 2026-12-29,** made these letters follow the rules: g has the bowl of d and q (it was 2% narrower). a stays 2% narrower on purpose: with their bowl it came closer to o in the look-alike check, at 32px from 0.25 to 0.17. c, C and G open by the same 46 degrees. t has
-the foot of l. ħ đ ƀ ђ ћ share one bar, a little lighter in bold. ʃ has the hooks of f and j. П is as wide as Н. ß β ϑ Ω & £ З and about 90 rare letters go past their
-line by the same 10 as o. In Mono, an accented letter is as wide and heavy as its plain letter and stands in the same place, and its accent keeps its size.
+the foot of l. ħ đ ƀ ђ ћ share one bar, a little lighter in bold. ʃ has the hooks of f and j. П is as wide as Н. ß β ϑ Ω & £ З and about 90 rare letters end
+exactly on their line, as o does (until 0.600 curves went 10 past it). In Mono, an accented letter is as wide and heavy as its plain letter and stands in the same place, and its accent keeps its size.
 
 ### Characters that share a shape
 
@@ -174,7 +174,10 @@ It covers small print too, with letters that are not joined and roomier spacing.
 ⏳ **Changing. The font in this version is still the older upright one.** ✅ **Roger, 2026-12-29:** it "doesn't feel natural". It becomes two fonts,
 **Arbux Neat** (leans 3 degrees, nearly even pen) and **Arbux Quick** (leans 8 degrees, narrower, livelier); a style between the two was turned down.
 Joins to upright letters such as i and l meet them near the bottom when the letter before ends low, as in Roger's own writing. 💡 Claude: at 40%
-of the x-height, for every letter that starts with a downstroke; the two names are working names. Roger is reviewing every join. The rules below
+of the x-height, for every letter that starts with a downstroke; the two names are working names. Roger is reviewing every join.
+✅ **Roger, 2026-12-29 ("Both, small loop"):** in both fonts g, j and y join on with a small loop, q joins u, and letters join into x and z. This replaces
+"b g j p q s y don't join onwards" and "don't join to x and z" below; b, p and s still end a join. **Not tested yet:** the joins of Neat and Quick are judged by Roger on the
+review page until the fonts are built from `tools/`, and `tools/qa_joined.py` covers them from then on. The rules below
 stay in force where these don't change them.
 
 - ✅ **Roger, 2026-12-28:** the letter shapes of semi-joined school handwriting: upright, narrower, with a tail on y. This replaces the leaning, wider letters of 26 December. The drawings are our own.
@@ -253,6 +256,14 @@ stay in force where these don't change them.
   stands exactly where its upright letter stands. It used to be centred, so the leaning top of d, f or l pushed the letter up to 60
   units to the left. And kerning never makes two small letters tighter than n and o stand: e was moved in twice for one opening.
   `tools/qa_rhythm.py` tests both.
+- ✅ **Roger, 2026-12-29:** a letter of Mono is **625** wide, not 620 ("some sort of dither/off-colour on the text"). At 620 a letter was 14.88 pixels
+  wide at 12px on a Retina screen, so every copy landed on other pixels. 625 is whole at 16 and 24px, and at 12 and 20px on Retina. It isn't at
+  14 or 18px. **Any new font with one width needs a whole number of pixels too.** Fonts with varied widths can't have this and don't show the
+  steady pattern. `tools/qa_small.py` tests every font.
+- ✅ **Roger, 2026-12-29:** heavy weights are drawn **lighter below 16px** ("almost like "micro" version"), chosen for Mono; then "Yes - thank you" to Claude's
+  proposal to do the same in Sans, Easy Read and Narrow. 💡 Claude: ExtraBold's stroke is 114 at 10px and below, and 128 from 16px (`BOLD_WADD` in
+  `tools/build_var.py`); SemiBold and Bold follow. The gaps inside e and s must stay open from 10px, on ordinary and Retina screens
+  (`tools/qa_small.py`, which holds the limits). Light weights look pale below 14px on ordinary screens: that comes with a thin stroke, so use Regular there.
 - ✅ **Roger, 2026-12-29:** figures keep their own widths, with even gaps ("2012 looks ... odd"). 💡 Claude: any two figures get
   about the same room, by kerning of at most 36 thousandths of the text size (`figure_room` in `tools/spacing.py`). Near points
   count more than far ones. `tnum` figures and Mono have one width and no kerning.
@@ -316,6 +327,8 @@ small print values. None of them has been tested with readers. Sizes are at 100%
   Osmanya, Sora Sompeng, Mro, Wancho, Toto, Bassa Vah, Nag Mundari, Elbasan, Warang Citi, Sunuwar, Pau Cin Hau, Vai, Thaana, N'Ko, Adlam,
   Hanifi Rohingya, New Tai Lue, Tai Viet, Sundanese, Limbu, Meetei Mayek, Lepcha, Cham, Mandaic, Batak, Yezidi, Tangsa, Pahawh Hmong, Nyiakeng Puachue Hmong, Syloti Nagri, Saurashtra, Gunjala Gondi, Masaram Gondi, Chakma, Todhri, those listed in `docs/overseas/`, Medefaidrin, Tai Le, Kayah Li, Rejang, Buginese, Tagalog, Hanunoo, Buhid and Tagbanwa.
   Checks and status: `overseas-scripts.md`.
+- 💡 **Claude, 2026-12-29:** Cherokee's small letters are its capitals at 552 high instead of 700, as in published fonts, so a Cherokee page looks smaller than others
+  (Roger asked). That is right as it is: don't enlarge them. `tools/qa_describe.py` checks their shapes against the capitals' description, not their size.
 - ✅ **Roger, 2026-12-27:** releases carry the previews as three separate downloads (living scripts, Chinese and Japanese, ancient and historic), marked as not
   yet checked by native readers. The main fonts don't change. 💡 Claude: which script goes in which download (`tools/build_previews.py`).
 - ✅ **Roger, 2026-12-28:** Chinese characters take the form of the reader's country ("All 10 please", idea 7). 💡 Claude: text of no known language gets the form of
@@ -458,6 +471,9 @@ design to save space (✅ Roger).
 
 ## 10. Checks before each release
 
+💡 **Claude, 2026-12-29:** each lesson becomes a rule in the design language where it is general, a row here with its reason, and an automatic test where it can be
+measured. What rests on review: whether handwriting looks natural, whether a slant or a bold weight looks right, and the joins of Neat and Quick until they are built from `tools/`.
+
 💡 **Claude** chose the pass marks. ✅ **Roger** asked for the test page, for automated checks, and for the
 separate-parts test.
 
@@ -492,6 +508,54 @@ reason. Anything not listed stops the build. Most are symbols, Mono, and stacked
 ## 11. Waiting for Roger
 
 - A look at every size and style on the test page, 3pt to 72pt ([#189](https://github.com/rogerbucks/arbux-font/issues/189)).
+
+## 12. Questions and answers from the review of 0.600
+
+✅ **Roger, 2026-12-29:** "add them all to the spec please with the answers". What he saw or asked, the cause as measured, and what holds from now on.
+Numbers are thousandths of the text size. The last column says what stops the fault from coming back; 👁 means that only a person can judge it.
+
+| Question or fault | Answer, with the measurement | Decision | Check |
+|---|---|---|---|
+| Letters overlap the baseline and the x-height | Curves went 10 past every line, on purpose, as in most fonts, to make round letters look as tall as flat ones. Beside n or h it showed as a step | Every letter ends exactly on its line (✅ Roger, "None"). Anything over a line has its reason in "Where letters end" | `qa_lines.py`, `qa_linebox.py` |
+| å held an older a than a did. Which characters should match? | Accented letters and Greek and Cyrillic twins were drawn separately in places, most of them in Mono | One drawing for each shape, listed with its measurements in `shape-map.md` | `qa_shapes.py` |
+| Is there a design language, and do the letters keep to it? | About 120 letters differed, most of them rare | Fourteen rules in `design-language.md` | `qa_language.py` |
+| q looks too much like a | The curved foot chosen first had the same curve as the tail of a | A flick at 45 degrees from a sharp point, with a little air beside the stem; shorter in Mono ExtraBold. Rounding the point, a longer flick and no flick were turned down (✅ Roger) | `qa_confusables.py`; the air 👁 |
+| Should d get a foot too? | The idea was to match the curved foot of q, which is gone | "Keep d as it is please" (✅ Roger): no foot in Sans, Mono, Narrow and Math. Easy Read's d keeps its tail | `qa_language.py`, one bowl; the foot 👁 |
+| "freedoms", slanted: the o is miles from d and m | Slanted letters were centred with their leaning tops, which moved d, f and l up to 60 to the left. In upright text e was moved in twice | A slanted letter stands where its upright letter stands. No small pair is tighter than nine tenths of n and o | `qa_rhythm.py` |
+| "Article", slanted: do A, r and t lean differently? | All lean 12 degrees. The gaps were uneven, for the same reason as in "freedoms" | The same fix | `qa_rhythm.py` |
+| "2012" looks odd. Why don't figures have one width? | One width leaves holes around 1. Figures in text read better with their own widths; columns can use `tnum` | Own widths, with even gaps. 0 is wider: 420 in Sans Regular, it was 390 (✅ Roger). Mono's 0 stays narrow, away from O | `qa_rhythm.py`; the width of 0 👁 |
+| The 0 with a slash (`zero`) had its slash off to the left, on the ring | Found by Claude: the slash was set for the old, narrower 0 | The slash is set from the middle of the ring and is a little lighter than it. The room inside the ring decides how far the slash leans, so it stays about 50 units clear at every weight. In Narrow it stands almost upright | `qa_separation.py` |
+| The 4 of ¼ and ¾ is too close to the bar | Its corner stood nearer to the bar than the 2 of ½ | The 4 stands where the 2 stands. Every figure keeps the room that the noughts of ‰ have | 👁 (`qa_separation.py` only stops figures from touching the bar) |
+| ‰ in Mono: why are the noughts under the slash? | A cell was too narrow for a full bar with two noughts beside it | Thinner strokes and narrower noughts beside a full bar | `qa_separation.py`; the layout 👁 |
+| In Mono ExtraBold the 4 of ¼, ¾ and ⅘ had no hole | Found by Claude while checking. The fraction is squeezed into one cell, and bold strokes and gaps left the 4 no room | These three keep Regular's stroke in every weight of Mono | `qa_separation.py`, once their lines leave its known list |
+| Vietnamese "thể", "bản": letters step at the baseline | The same 10 past the line as above; it touched every language | Fixed for every language by the first row | `qa_lines.py` |
+| In Vietnamese ấ and ầ, the two accents touch | Found by Claude. In Regular they ran into each other in every font, and in bold when slanted | At least 35 between them, about 0.4 pixels at 11px. The hat moves aside a little, so the pair stays over its letter | `qa_language.py` |
+| Mono at 12px: "some sort of dither/off-colour on the text" | A letter was 620 wide: 14.88 pixels at 12px on a Retina screen, so no two copies of a letter got the same pixels (they differed by 19%, and by 0% at 625) | 625 wide. Whole pixels at 16 and 24px, and at 12 and 20px on Retina; not at 14 and 18px | `qa_small.py`, for every font with one width, new ones too |
+| Mono ExtraBold at 12px "looks almost like "micro" version" | Small sizes added weight to every stroke. That helps Regular and fills the gaps in bold | Bold is lighter below 16px | `qa_small.py` |
+| In bold slanted Mono at 11px, 5 and S are nearly the same | Found by Claude. The bowl of 5 sat exactly where the lower curve of S runs. A shorter flag, tried on 2026-12-28, made it worse | A higher bowl and a slightly longer flag in bold, in every font. Difference at 11px 30%, it was 24%; Regular has 36% | `qa_confusables.py` |
+| Are a and o too close in small ExtraBold? | Measured with soft edges, at every place a letter can fall on the pixels: 19% different, the same as in Regular. The check on GitHub counts hard pixels, so one row of pixels moves its result | No change. A longer tail adds 1 to 3 points and makes every a wider | `qa_confusables.py` |
+| Some rare bold letters look too pale | Found by Claude: Ɣ ɣ ɬ ǥ Ҵ ҵ and letters with a slash took as little as a third of the added weight, to keep their gaps open | Only the line struck through a letter stays light, as in ħ; loops get larger and stems move apart. In Sans, 146 of the 169 living letters now take the full weight, it was 138, and the others take more of it than before; besides small raised letters these are Ⱥ Ɇ ɇ Ɍ Ҍ ҩ Ǥ ǥ. In Mono, two capitals in one cell (Ǆ Ǌ Ǉ) stay light | `fit_bold.py` picks the heaviest stroke whose gaps stay open; `qa_separation.py` |
+| ☁ has stubs inside its outline | Found by Claude. Bold strokes made a stub where two puffs meet | Three puffs, and little added weight in bold | `qa_bumps.py` |
+| Web pages never loaded the 169 extra letters of Easy Read and Narrow | Found by Claude. The files were there, but `web/arbux.css` didn't name them | They are named, and ⹁ is in them too | `qa_integrity.py`: every web file must be named |
+| Do other fonts have the same trouble? | Uneven pixels: no, only fonts with one width. Small bold: yes, see the table below | The lighter small bold in Sans, Easy Read and Narrow too (✅ Roger, "Yes - thank you") | `qa_small.py` |
+| Easy Read lacks ⹁ and ƭ. Why? | It held only the first character set. All 10,309 characters would add about 2 MB to each font, mostly symbols, which look much the same in any font and can come from Sans | Easy Read and Narrow got the 169 letters and marks that living languages use, ⹁ and ƭ among them (✅ Roger). Other rare signs come from Sans | `qa_coverage.py` counts all fonts together; `living_letters.txt` is the list |
+| Cherokee looks much smaller than other scripts | Its small letters are its capitals at 552 high instead of 700. Published fonts do the same | No change: don't enlarge them | Not needed |
+| Burmese lines stand very close together | The script stacks signs above and below its letters, so it needs more line height than English | The review page gives each script the line height it needs; an app has to do the same | 👁 |
+| The handwriting font doesn't feel natural | Upright, every copy of a letter the same, an even pen | Two fonts, Neat and Quick, in place of Joined (✅ Roger) | 👁 |
+| Joins to i and l should be low, not up the letter | Joins went to the top, where the pen starts | After a letter that ends low they meet the upright at 40% of the x-height | 👁 now; `qa_joined.py` once the two fonts are built from `tools/` |
+| Which letters don't join on, and why? | b, p and s end curling back to the left, so a join would have to double back. Capitals stand alone, as most schools teach. Small breaks also show where a letter ends, which helps dyslexic readers and children | b, p, s and capitals end a join. g, j and y join on with a small loop, q joins u, and letters join into x and z, in both fonts (✅ Roger, "Both, small loop") | 👁 now; `qa_joined.py` later |
+
+How full the gaps inside e and s are at 12px on an ordinary screen (0% open, 100% closed), before and after bold was made lighter:
+
+| Font | Bold before | Bold now | ExtraBold before | ExtraBold now |
+|---|---|---|---|---|
+| Sans | 48% | 30% | 57% | 46% |
+| Easy Read | 48% | 29% | 57% | 46% |
+| Mono | 48% | 30% | 58% | 46% |
+| Narrow | 29% | 18% | 35% | 26% |
+| Inter, to compare | 25% | | 28% | |
+
+On a Retina screen ExtraBold was up to 14% closed at 12px, and 25% when slanted. Now every gap is open there from 10px up.
 
 ## Where the exact numbers live
 

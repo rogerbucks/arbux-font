@@ -4264,3 +4264,118 @@ uniA7A7 Sans 24,36,72  # gap a little narrow in bold since curves end on their l
 uniA7A9 Sans 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
 uniA7BF Sans 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
 uniAB50 Sans 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+ebreve MonoItalic 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+musicalnote MonoItalic 8  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+obreve MonoItalic 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+partialdiff MonoItalic 8  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u10789 MonoItalic 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1078F MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1D376 MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1DF31 MonoItalic 36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1DFEF.ss01 MonoItalic 16,24,36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F100 MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F114 MonoItalic 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F11B MonoItalic 16,24,36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F14E MonoItalic 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F1AA MonoItalic 24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F729 MonoItalic 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F905 MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+ubreve MonoItalic 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni019B MonoItalic 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni024A MonoItalic 16,36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni0439.bg MonoItalic 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni046C MonoItalic 24,36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni04B4 MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni04D7 MonoItalic 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1AE7 MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1E1D MonoItalic 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1FA8 MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1FE0 MonoItalic 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2047 MonoItalic 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2165 MonoItalic 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni21FE MonoItalic 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni22EA MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni232B MonoItalic 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2413 MonoItalic 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2414 MonoItalic 24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2643 MonoItalic 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni27D5 MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni27D6 MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2914 MonoItalic 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni291B MonoItalic 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2B92 MonoItalic 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2BE4 MonoItalic 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uniA65E MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uniA676 MonoItalic 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uniA753 MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uniA79B MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+ebreve Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+gbreve Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+obreve Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+partialdiff Mono 8,11  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+tcaron Mono 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u10185 Mono 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u107AC Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u107AD Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1E047 Mono 36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1E066 Mono 36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F115 Mono 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F1A6 Mono 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F1AA Mono 24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F72F Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+ubreve Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni0207 Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni020F Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni0217 Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni02A3.ss01 Mono 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni02F5 Mono 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni03E7 Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni0439 Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni0439.bg Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni046C Mono 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni049C Mono 11  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni04C2 Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni04D7 Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1D7A Mono 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1DF4 Mono 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1E1D Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1F2D Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1F4D Mono 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1F68 Mono 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1F9D Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1FA8 Mono 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1FE0 Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2121 Mono 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2165 Mono 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni21FE Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni22AF Mono 24,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2409 Mono 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni241A Mono 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2478 Mono 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni24A3 Mono 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni24D1 Mono 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni24DF Mono 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni260A Mono 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni260B Mono 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni26A5 Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni26AD Mono 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni27D5 Mono 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2915 Mono 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2920 Mono 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2994 Mono 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni299D Mono 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2A75 Mono 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2B92 Mono 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2BE4 Mono 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2E1A Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uniA66C Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uniA676 Mono 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uniA7BC Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+musicalnote SansItalic 8  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
+partialdiff SansItalic 8  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
+uni20A5 SansItalic 36,72  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
+dcaron Sans 8  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
+partialdiff Sans 8,11  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
+uni0257.ss01 NarrowItalic 24,36  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
+uni0246 Narrow 36  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
+uni0257.ss01 Narrow 16  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311

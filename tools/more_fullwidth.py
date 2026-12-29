@@ -8,7 +8,7 @@ Imported in glyphs.py after more_enclosed.py, before features.py.
 import extras
 from accents import name_of
 from glyphs import G, S
-from more_grid import FIXED
+from more_grid import CELL, FIXED
 from more_letters import NEW
 from symbols import ax, xform
 
@@ -34,7 +34,7 @@ def ordinary(src):
 
 def full_line(P, y):
     """A line as wide as the square, less one stroke, so that a row of them joins up."""
-    half = (getattr(P, "mono_room", 0) and 620) or 500
+    half = (getattr(P, "mono_room", 0) and CELL) or 500
     return [S(-half, y).L(half, y)]
 
 
