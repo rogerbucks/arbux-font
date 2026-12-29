@@ -52,6 +52,7 @@ them is wrong: fix it or ask Roger.
 | Q has a leg at 45 degrees, right through the bowl | ✅ Roger, 2026-12-28 |
 | Italic Q: the leg leans with the letter, by the full 12 degrees of the stems (57 degrees; slanting alone gave 52) | ✅ Roger, 2026-12-28; the angle is Claude's reading |
 | Where a level or upright stroke meets a slanting one (Z, z, N, M, 1, 2, 4, 7), the edge of the slanting stroke runs into the end of the other one, without a step | ✅ Roger, 2026-12-28 (Z); 💡 Claude: the same corner in every character |
+| A letter stands exactly on the baseline (0) and reaches exactly its line, such as 700 for capitals, at every weight. In bold Mono, where strokes are thinned to fit the cell, the letter is stretched to do so | 💡 Claude, 2026-12-29, after Roger asked for the lines to be perfect |
 | $ has one line all the way through the S. Above Regular the line is lighter than the S, or the four openings fill | ✅ Roger, 2026-12-28; lighter line 💡 Claude |
 | & is one motion: up the diagonal, round the top loop, down into the bowl | ✅ Roger, 2026-12-28 |
 | § is two linked hooks, one the other turned upside down; each ends on the other. It hangs a little below the line | ✅ Roger asked for the link, 2026-12-28; the shape is 💡 Claude's |
@@ -194,6 +195,7 @@ It covers small print too, with letters that are not joined and roomier spacing.
 | **48px and up** | Sans stays at the 48px setting | Normal |
 
 - ✅ **Roger:** large text is tighter, clearly so at 27pt and 36pt. 💡 **Claude** set the amounts. Mono keeps its fixed width.
+- ✅ **Roger, 2026-12-29:** the space taken off comes equally from the left and the right, so a letter stays in the middle of its width at every size.
 - ✅ **Roger:** letters stay wide at every size, with strong kerning (pair-by-pair spacing).
 - 💡 **Claude, 2026-12-28:** kerning also covers Greek, Cyrillic, curly quotes, hyphens, dashes and « ». It follows the
   same rules as Latin, so ГА, Тд, Γα, “A and T-shirt close up like LA, To and "A. Letters of two scripts are not kerned with each

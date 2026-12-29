@@ -52,8 +52,8 @@ MONO_OPSZ = OPSZ                   # Mono: same small-size shapes as Sans (Roger
 WADD = {16: 0, 72: 0, 10: 10, 5: 18}       # small sizes: a little heavier, added (not scaled) so bold stays sane
 # Display sizes (Roger: "slightly tighter on letters above 28pt", and a-d in "Reading"). The 72 master has the
 # Text shapes with tighter spacing; an avar map holds opsz 16-36 at the Text design, so nothing changes below
-# about 28pt (37px) and the tightening grows gradually to 72px. Only advances and kerning change (no outline
-# deltas), so it adds almost nothing to the file.
+# about 28pt (37px) and the tightening grows gradually to 72px. Only spacing and kerning change: half the
+# space comes off each side, so a letter stays in the middle of its width.
 # Display spacing (Roger 2026-12-22: "Reading" still loose at 27pt and 36pt). Text spacing holds to LARGE_FROM px,
 # tightens to 60% by 36px (27pt) and is full from LARGE_FULL px (36pt) up; avar does the ramp.
 LARGE_TIGHTEN = 0.020                # em removed per glyph when full, on top of TIGHTEN (was 0.015, full only at 72px)
@@ -150,8 +150,7 @@ def master(wght, opsz, ref, kern_pairs, italic=False, grade=0):
     if "xh" in OPSZ[opsz]:
         wp["xh"] = OPSZ[opsz]["xh"] + (wp["xh"] - AIRYK["xh"])
     p = P(**dict(AIRYK, **dict(OPSZ[opsz], **wp), W=W, **(ITALIC if italic else {})))
-    tight = round(TIGHTEN * 1000) if opsz in (16, 72) else 0          # shapes sit as in Text
-    adv_tight = tight + (round(LARGE_TIGHTEN * 1000) if opsz == 72 else 0)   # advances: tighter at display sizes
+    adv_tight = (round(TIGHTEN * 1000) if opsz in (16, 72) else 0) + (round(LARGE_TIGHTEN * 1000) if opsz == 72 else 0)   # taken off equally left and right
     glyphs, metrics, cmap = {}, {}, {0x20: "space"}
     glyphs[".notdef"] = missing_box(); metrics[".notdef"] = (500, 50)
     glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (ref["space"] - adv_tight, 0)
@@ -180,7 +179,7 @@ def master(wght, opsz, ref, kern_pairs, italic=False, grade=0):
         elif name in COMPOSITE:                                # sit on the base letter, plus its extra air
             dx = dxs[COMPOSITE[name]] + (adv0 - ref["metrics"][COMPOSITE[name]][0]) / 2
         else:
-            lsb = lsb0 - ((xmax - xmin) - w0) / 2 - (0 if still else tight / 2)  # centre in the reference advance
+            lsb = lsb0 - ((xmax - xmin) - w0) / 2 - (0 if still else adv_tight / 2)  # centre in the advance at this size
             dx = lsb - xmin
         dxs[name] = dx
         pen = TTGlyphPen(None)
