@@ -51,11 +51,9 @@ def known():
         for line in open(KNOWN_FILE):
             body = line.partition("#")[0].split()
             if len(body) == 3:
-                names = [body[0]] + ([body[0][:-5] + ".easy"] if body[0].endswith(".ss02") else [])      # Easy Read's a: same accents, plus a tail
                 fonts = [body[1]] + ([body[1].replace("Sans", "Narrow")] if "Sans" in body[1] else [])      # Narrow has the signs of Sans
-                for n in names:
-                    for f in fonts:
-                        out.setdefault((f, n), set()).update(int(x) for x in body[2].split(","))
+                for f in fonts:
+                    out.setdefault((f, body[0]), set()).update(int(x) for x in body[2].split(","))
     return out
 
 

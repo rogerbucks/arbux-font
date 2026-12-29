@@ -21,7 +21,7 @@ import local_forms
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 
 # The tiny pixel font keeps the first character set: the later, wider Unicode coverage is too detailed for 5 pixels
-G = {n: g for n, g in _glyphs.G.items() if n.split(".")[0] not in NEW and not n.endswith((".easy", ".bg", ".acute")) and n not in local_forms.SANS_ONLY}
+G = {n: g for n, g in _glyphs.G.items() if n.split(".")[0] not in NEW and not n.endswith((".bg", ".acute", ".ss02")) and n not in local_forms.SANS_ONLY}
 GLYPH_ORDER = [n for n in _glyphs.GLYPH_ORDER if n in G or n not in _glyphs.G]
 
 PX = 125                 # font units per pixel (UPM 1000 = 8 px)
@@ -138,7 +138,7 @@ def pixels(name, fn, p):
 
 def main():
     p = P(**dict(bv.AIRYK, W=PX * 0.80, xh=5 * PX, cap=6 * PX, asc=6.4 * PX, desc=-2 * PX, ov=0,
-                 nw=round(bv.AIRYK["nw"] * 1.26), capw=round(bv.AIRYK["capw"] * 1.18)))
+                 nw=round(bv.AIRYK["nw"] * 1.26), capw=round(bv.AIRYK["capw"] * 1.18), a_form="double"))      # its pixel a is the printed one
     glyphs, metrics, cmap = {}, {}, {0x20: "space"}
     glyphs[".notdef"] = bv.missing_box(PX, 0, 5 * PX, 6 * PX, PX); metrics[".notdef"] = (6 * PX, PX)
     glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (3 * PX, 0)

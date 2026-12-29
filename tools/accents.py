@@ -377,7 +377,7 @@ def _make(uv, base, marks, bchar=None):
         cx = (x0 + x1) / 2
         if ch in "ijіј":
             cx = 0                                    # the stem
-        if ch in "aа" and P.a_form == "tail":
+        if ch in "aа" and P.a_form in ("tail", "auto"):
             cx = P.nw * 0.52                          # over the round part, not over its tail as well
         out = list(st); up = []; parts = []          # up: the marks above, fitted under the line box at the end; parts: the strokes of each
         top = (P.cap if upper else (P.xh if ch not in "bdfhklt" else P.asc)) + _gap(P)

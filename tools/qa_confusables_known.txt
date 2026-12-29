@@ -5,14 +5,78 @@ ArbuxMono-Italic[opsz,wght].ttf | 5S | 11 | 800 | 0.13 | fixed cell: in ExtraBol
 ArbuxMono-Italic[opsz,wght].ttf | 8B | 32 | 800 | 0.24 | fixed cell: in ExtraBold both fill it. A narrower top bowl was tried 2026-12-28 and made 11px worse
 ArbuxMono[opsz,wght].ttf | I1 | 11 | 200 | 0.23 | strokes are under a pixel at 11px ExtraLight, so the result turns on one pixel
 ArbuxMono[opsz,wght].ttf | 8B | 32 | 800 | 0.25 | fixed cell: in ExtraBold both fill it. A narrower top bowl was tried 2026-12-28 and made 11px worse
-ArbuxNarrow[opsz,wght].ttf | ae | 11 | 200 | 0.18 | Narrow is for 12px and up: at 11px on an ordinary screen a letter is four pixels wide
-ArbuxNarrow[opsz,wght].ttf | ae | 11 | 400 | 0.18 | Narrow is for 12px and up: at 11px on an ordinary screen a letter is four pixels wide
 ArbuxNarrow[opsz,wght].ttf | 8B | 11 | 400 | 0.20 | Narrow is for 12px and up: at 11px on an ordinary screen a letter is four pixels wide
 ArbuxNarrow[opsz,wght].ttf | 8B | 16 | 800 | 0.23 | just under the limit; to the eye the straight side of B tells them apart
-ArbuxMono-Italic[opsz,wght].ttf | ae | 11 | 800 | 0.24 | the joins were smoothed 2026-12-28 and the outlines are otherwise as before, but an edge now falls on another pixel row at this size. Compared by eye, old against new: no harder to tell apart
 ArbuxMono[opsz,wght].ttf | 8B | 11 | 800 | 0.17 | the joins were smoothed 2026-12-28 and the outlines are otherwise as before, but an edge now falls on another pixel row at this size. Compared by eye, old against new: no harder to tell apart
-ArbuxMono[opsz,wght].ttf | ae | 16 | 800 | 0.19 | the joins were smoothed 2026-12-28 and the outlines are otherwise as before, but an edge now falls on another pixel row at this size. Compared by eye, old against new: no harder to tell apart
 ArbuxMono[opsz,wght].ttf | O0 | 11 | 800 | 0.21 | the joins were smoothed 2026-12-28 and the outlines are otherwise as before, but an edge now falls on another pixel row at this size. Compared by eye, old against new: no harder to tell apart
-ArbuxMono[opsz,wght].ttf | ae | 32 | 800 | 0.22 | the joins were smoothed 2026-12-28 and the outlines are otherwise as before, but an edge now falls on another pixel row at this size. Compared by eye, old against new: no harder to tell apart
-ArbuxMono[opsz,wght].ttf | ae | 11 | 800 | 0.23 | the joins were smoothed 2026-12-28 and the outlines are otherwise as before, but an edge now falls on another pixel row at this size. Compared by eye, old against new: no harder to tell apart
-ArbuxSans-Italic[opsz,wght].ttf | ae | 11 | 800 | 0.23 | the joins were smoothed 2026-12-28 and the outlines are otherwise as before, but an edge now falls on another pixel row at this size. Compared by eye, old against new: no harder to tell apart
+ArbuxEasyRead-Italic[opsz,wght].ttf | ao | 16 | 200 | 0.17 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxEasyRead-Italic[opsz,wght].ttf | ao | 32 | 400 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxEasyRead-Italic[opsz,wght].ttf | ao | 11 | 400 | 0.22 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxEasyRead-Italic[opsz,wght].ttf | ao | 16 | 800 | 0.22 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxEasyRead-Italic[opsz,wght].ttf | ao | 32 | 200 | 0.23 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxEasyRead[opsz,wght].ttf | ao | 11 | 400 | 0.13 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxEasyRead[opsz,wght].ttf | ao | 11 | 200 | 0.16 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxEasyRead[opsz,wght].ttf | aq | 11 | 200 | 0.18 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxEasyRead[opsz,wght].ttf | aq | 11 | 400 | 0.19 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxEasyRead[opsz,wght].ttf | aq | 16 | 400 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxEasyRead[opsz,wght].ttf | ao | 16 | 200 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxEasyRead[opsz,wght].ttf | ao | 16 | 400 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxEasyRead[opsz,wght].ttf | ao | 16 | 800 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxEasyRead[opsz,wght].ttf | ao | 32 | 800 | 0.22 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxEasyRead[opsz,wght].ttf | ao | 32 | 200 | 0.23 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxEasyRead[opsz,wght].ttf | aq | 16 | 800 | 0.24 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxJoined[wght].ttf | ao | 16 | 400 | 0.20 | the handwritten a of a joined font; the joins tell it from o
+ArbuxJoined[wght].ttf | aq | 11 | 200 | 0.20 | the handwritten a of a joined font; the joins tell it from o
+ArbuxJoined[wght].ttf | aq | 16 | 200 | 0.20 | the handwritten a of a joined font; the joins tell it from o
+ArbuxJoined[wght].ttf | aq | 11 | 800 | 0.24 | the handwritten a of a joined font; the joins tell it from o
+ArbuxJoined[wght].ttf | aq | 32 | 800 | 0.24 | the handwritten a of a joined font; the joins tell it from o
+ArbuxMono[opsz,wght].ttf | aq | 11 | 200 | 0.14 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxMono[opsz,wght].ttf | ao | 11 | 200 | 0.16 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow-Italic[opsz,wght].ttf | ao | 11 | 400 | 0.14 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow-Italic[opsz,wght].ttf | ao | 11 | 800 | 0.14 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow-Italic[opsz,wght].ttf | ao | 16 | 800 | 0.15 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow-Italic[opsz,wght].ttf | ao | 32 | 800 | 0.16 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow-Italic[opsz,wght].ttf | ao | 32 | 400 | 0.18 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow-Italic[opsz,wght].ttf | ao | 11 | 200 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow-Italic[opsz,wght].ttf | ao | 32 | 200 | 0.22 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow-Italic[opsz,wght].ttf | ao | 16 | 200 | 0.22 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow-Italic[opsz,wght].ttf | aq | 11 | 800 | 0.24 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow[opsz,wght].ttf | aq | 16 | 200 | 0.13 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow[opsz,wght].ttf | aq | 16 | 400 | 0.14 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow[opsz,wght].ttf | aq | 11 | 200 | 0.16 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow[opsz,wght].ttf | aq | 11 | 400 | 0.16 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow[opsz,wght].ttf | ao | 32 | 400 | 0.16 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow[opsz,wght].ttf | ao | 11 | 200 | 0.18 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow[opsz,wght].ttf | ao | 11 | 400 | 0.18 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow[opsz,wght].ttf | ao | 16 | 200 | 0.19 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow[opsz,wght].ttf | ao | 32 | 800 | 0.19 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow[opsz,wght].ttf | aq | 11 | 800 | 0.19 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow[opsz,wght].ttf | aq | 32 | 400 | 0.19 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow[opsz,wght].ttf | aq | 32 | 800 | 0.19 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow[opsz,wght].ttf | ao | 16 | 400 | 0.19 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow[opsz,wght].ttf | ao | 11 | 800 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow[opsz,wght].ttf | ao | 16 | 800 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxNarrow[opsz,wght].ttf | aq | 16 | 800 | 0.21 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans-Italic[opsz,wght].ttf | ao | 11 | 200 | 0.16 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans-Italic[opsz,wght].ttf | ao | 32 | 400 | 0.18 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans-Italic[opsz,wght].ttf | ao | 32 | 200 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans-Italic[opsz,wght].ttf | aq | 16 | 800 | 0.21 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans-Italic[opsz,wght].ttf | ao | 11 | 800 | 0.21 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans-Italic[opsz,wght].ttf | aq | 32 | 800 | 0.21 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans-Italic[opsz,wght].ttf | ao | 16 | 400 | 0.23 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans-Italic[opsz,wght].ttf | ao | 11 | 400 | 0.23 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans-Italic[opsz,wght].ttf | aq | 11 | 800 | 0.23 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans[opsz,wght].ttf | aq | 11 | 400 | 0.12 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans[opsz,wght].ttf | ao | 11 | 400 | 0.13 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans[opsz,wght].ttf | aq | 11 | 200 | 0.14 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans[opsz,wght].ttf | ao | 11 | 200 | 0.16 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans[opsz,wght].ttf | aq | 16 | 400 | 0.17 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans[opsz,wght].ttf | ao | 16 | 800 | 0.18 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans[opsz,wght].ttf | ao | 16 | 200 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans[opsz,wght].ttf | aq | 16 | 200 | 0.21 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans[opsz,wght].ttf | aq | 16 | 800 | 0.21 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans[opsz,wght].ttf | ao | 32 | 800 | 0.21 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans[opsz,wght].ttf | aq | 32 | 800 | 0.21 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans[opsz,wght].ttf | ao | 16 | 400 | 0.22 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans[opsz,wght].ttf | ao | 32 | 200 | 0.23 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
+ArbuxSans[opsz,wght].ttf | aq | 32 | 200 | 0.23 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a

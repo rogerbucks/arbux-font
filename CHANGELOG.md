@@ -13,6 +13,7 @@ What changed in each release. `tools/build_release.py` copies the section for th
 
 ### Better letters
 
+- **One a in every font:** Arbux Sans, Mono, Narrow, Math and Easy Read now share the simple, handwritten a with a small tail, upright and italic. The printed a with two levels is still there: switch on `ss02` for upright text, which used to give the simple a. Text in Sans and Narrow can run to slightly different lengths.
 - **No more cut-off accents.** Tall letters such as Ẳ, Ỗ and Ǻ lost their tops in text fields and other tight spaces. Every letter and sign now fits inside the line, in every weight. Stacked accents in the bold weights are flatter.
 - **Smooth joins at any size.** Letters such as D, a, b, M, 2 and 5 showed small bumps where strokes meet when they were very large, as in a logo.
 - **A clearer @:** the ring stops short of the a at the bottom, so the gap stays open in the boldest weight.

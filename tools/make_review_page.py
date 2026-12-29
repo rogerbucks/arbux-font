@@ -29,7 +29,7 @@ EMOJI = {"smileys": "Smileys", "people": "People", "nature": "Animals and nature
          "objects": "Objects", "symbols": "Signs", "flags": "Flags"}
 EVERYDAY = {"Capitals": "Capitals", "Small letters": "Small letters", "Figures": "Figures", "Punctuation and signs": "Punctuation", "Symbols": "Everyday signs",
             "Accented letters": "Accented letters", "Other letters": "Other letters"}
-SHAPES = {"ss01": "Clearer b d p q (ss01)", "ss02": "Simple a (ss02)", "zero": "Slashed zero", "case": "Beside capitals", "tnum": "Figures of one width", "pnum": "Figures of their own width",
+SHAPES = {"ss01": "Clearer b d p q (ss01)", "ss02": "Printed a (ss02)", "zero": "Slashed zero", "case": "Beside capitals", "tnum": "Figures of one width", "pnum": "Figures of their own width",
           "sups": "Raised", "subs": "Lowered", "sinf": "In formulas", "numr": "Top of a fraction", "dnom": "Bottom of a fraction", "dlig": "Joined signs"}
 SHOWN = {0x605, 0x6DD, 0x8E2, 0x61C, *range(0x600, 0x605), *range(0x1BCA0, 0x1BCA4), *range(0x13430, 0x13440), 0x180E}      # called controls or shared by scripts, but drawn
 LANGUAGES = {"ROM ": ("ro", "Romanian"), "MOL ": ("ro-MD", "Moldovan"), "CAT ": ("ca", "Catalan"), "NLD ": ("nl", "Dutch"), "TRK ": ("tr", "Turkish"), "AZE ": ("az", "Azerbaijani"), "BGR ": ("bg", "Bulgarian")}

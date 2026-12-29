@@ -23,7 +23,7 @@ class P:
         self.arch_t0 = 165     # where arches branch off stems
         self.arch_ya = 0.42    # height (x xh) of the arch centre
         self.eight = "stacked" # stacked | cross | square
-        self.a_form = "double"
+        self.a_form = "auto"    # auto: features.py picks per character (tail | single | double)
         self.zero = "slash"    # slash | dot
         self.spurs = False     # dyslexia b/d p/q differentiation
         self.sb = 62           # sidebearing for straight sides
@@ -202,13 +202,13 @@ def g_q(P):
 @glyph("a", 0x61)
 def g_a(P):
     k = m(P)
-    if P.a_form in ("single", "tail"):
+    if P.a_form != "double":
         rx = P.nw * 0.52; xs = 2 * rx; st = S(xs, k["X"])
-        if P.a_form == "tail":                # Easy Read: the foot of its d, so that a is never taken for o
+        if P.a_form != "single":              # the foot of a dyslexia d, which tells a from o
             foot_tail(st, xs, None, max(P.nw * 0.26, P.w * 1.9), P)
         else:
             st.L(xs, k["B"])
-        return [st, bowl_left(P, xs, k["X"], k["B"], rx)], "R", "D" if P.a_form == "tail" else "S"
+        return [st, bowl_left(P, xs, k["X"], k["B"], rx)], "R", "S" if P.a_form == "single" else "D"
     b = getattr(P, "bold", 0.0)
     sa = P.nw * 0.90
     ya = P.xh * (0.58 + 0.03 * b)        # heavy strokes: lift the top arch to give the bowl room
