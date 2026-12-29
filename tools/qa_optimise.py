@@ -24,10 +24,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # and each pressed stack is a shape of its own (68 more in Sans).
 # Mono Italic, Easy Read and the Alchemy files raised by 2 or 3 KB on 2026-12-28: a slanting stroke now runs into a bar or stem without a step (Z, N, 4,
 # triangles), which takes a few points more per corner.
-# Sans, Mono, Narrow and Narrow Italic raised by 2 to 4 KB on 2026-12-29: letters stay in the middle of their width at every size, and bold
+# Sans, Mono, Mono Italic, Narrow and Narrow Italic raised by 2 to 4 KB on 2026-12-29: letters stay in the middle of their width at every size, and bold
 # Mono reaches its lines, so more points move between sizes and weights (about 1.3% larger).
 LIMIT_KB = {"ArbuxSans[opsz,wght]": 142, "ArbuxSans-Italic[opsz,wght]": 166,
-            "ArbuxMono[opsz,wght]": 185, "ArbuxMono-Italic[opsz,wght]": 221,
+            "ArbuxMono[opsz,wght]": 185, "ArbuxMono-Italic[opsz,wght]": 224,
             "ArbuxEasyRead[opsz,wght]": 139, "ArbuxEasyRead-Italic[opsz,wght]": 166,          # as for Sans, which it is made from
             "ArbuxNarrow[opsz,wght]": 134, "ArbuxNarrow-Italic[opsz,wght]": 163}
 # The files a page fetches only when it uses their characters (GROUPS in tools/webfonts.py): Sans, Sans Italic, Mono, Mono Italic, and Easy Read,
