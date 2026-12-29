@@ -111,7 +111,12 @@ both(0xA762, "R", "R", lambda P: (lambda w: [S(w * 0.96, P.cap * 0.86).C(w * 0.7
                                                  .C(w * 1.10, P.xh * 0.40, w * 1.14, m(P)["D"], w * 0.50, m(P)["D"]).C(w * 0.20, m(P)["D"], w * 0.04, P.desc * 0.66, 0, P.desc * 0.44)])(P.nw * 0.88))
 both(0xA764, "O", "R", lambda P: B("Thorn", P) + [S(-P.capw * 0.24, P.cap * 0.86).L(P.capw * 0.28, P.cap * 0.86)], lambda P: B("thorn", P) + [S(-P.nw * 0.26, P.asc * 0.84).L(P.nw * 0.30, P.asc * 0.84)], x=False)
 both(0xA766, "O", "R", lambda P: B("Thorn", P) + [S(-P.capw * 0.24, P.cap * 0.10).L(P.capw * 0.28, P.cap * 0.10)], lambda P: B("thorn", P) + [S(-P.nw * 0.28, P.desc * 0.56).L(P.nw * 0.30, P.desc * 0.56)], x=False)
-_vend = lambda P: (lambda w: [S(0, cm(P)["C"]).L(w * 0.10, P.w).C(w * 0.60, P.cap * 0.40, w * 0.60, P.cap * 0.76, w * 0.92, cm(P)["C"])])(P.capw * 0.80)
+def _vend(P):
+    """A v whose right arm bends out to the right at the top."""
+    k = cm(P); w = P.capw * 0.80; x, y = w * 0.60, P.cap * 0.74; dx, dy = x - w * 0.10, y - P.w
+    return [S(0, k["C"]).L(w * 0.10, P.w).L(x, y).C(x + dx * 0.20, y + dy * 0.20, w * 0.76, k["C"] + P.ov, w * 0.96, k["C"] + P.ov)]
+
+
 pair(0xA768, "D", "D", _vend)
 both(0xA76A, "O", "R", lambda P: (lambda w: [S(0, cm(P)["C"]).C(w * 0.40, cm(P)["C"] + P.ov, w * 0.92, P.cap * 0.96, w * 0.92, P.cap * 0.76).C(w * 0.92, P.cap * 0.60, w * 0.60, P.cap * 0.54, w * 0.28, P.cap * 0.54).C(w * 0.80, P.cap * 0.54, w, P.cap * 0.40, w, P.cap * 0.26).C(w, P.cap * 0.02, w * 0.66, P.desc * 0.50, w * 0.16, P.desc * 0.50)])(P.capw * 0.80),
      lambda P: (lambda w: [S(0, m(P)["X"]).C(w * 0.40, m(P)["X"] + P.ov, w * 0.90, P.xh * 0.96, w * 0.90, P.xh * 0.70).C(w * 0.90, P.xh * 0.50, w * 0.60, P.xh * 0.42, w * 0.28, P.xh * 0.42).C(w * 0.80, P.xh * 0.42, w, P.xh * 0.22, w, P.xh * 0.02).C(w, P.desc * 0.60, w * 0.66, m(P)["D"], w * 0.16, m(P)["D"])])(P.nw * 0.80))

@@ -69,7 +69,7 @@ def gap(c, p):
 dots = lambda c, p: tuple(sorted({round(s.r, 1) for s in draw(c, p) if isinstance(s, Dot)}))
 size = lambda c, p: (lambda b: (b[2] - b[0], b[3] - b[1]))(accents._bounds(draw(c, p)))
 FAMILIES = [        # (what, the letters, what is measured)
-    ("round bowl", "bdpqagoþơ", bowl), ("small letters as wide as n", "nhu", lambda c, p: (size(c, p)[0],)),
+    ("round bowl", "bdpqgoþơ", bowl), ("small letters as wide as n", "nhu", lambda c, p: (size(c, p)[0],)),
     ("opening of the round capitals", "CƆ€", gap), ("opening of the round small letters", "cɔ", gap),
     ("bar of the straight capitals", "EHÆ", lambda c, p: (level(c, p, 0.45, 0.6),)), ("bar in the middle of round capitals", "ΘЭЄ", lambda c, p: (level(c, p, 0.45, 0.6),)),
     ("bar of tall letters", "ħđƀђћ", lambda c, p: (level(c, p, 0.7, 0.95),)), ("bar of f and t", "ft", lambda c, p: (level(c, p, 0.7, 1.0),)),

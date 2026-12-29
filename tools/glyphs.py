@@ -203,7 +203,7 @@ def g_q(P):
 def g_a(P):
     k = m(P)
     if P.a_form != "double":
-        rx = P.nw * 0.53; xs = 2 * rx; st = S(xs, k["X"])
+        rx = P.nw * 0.52; xs = 2 * rx; st = S(xs, k["X"])      # a hair narrower than d q o: it keeps a further from o (docs/design-language.md)
         if P.a_form != "single":              # the foot of a dyslexia d, which tells a from o
             foot_tail(st, xs, None, max(P.nw * 0.26, P.w * 1.9), P)
         else:

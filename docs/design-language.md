@@ -25,7 +25,7 @@ Flat and pointed ends stand exactly on the line: 0, 562 for small letters, 700 f
 
 <img src="language/one-bowl.svg" alt="One bowl" height="190">
 
-a b d g o p q share one round bowl, 463 wide. c and e are a little narrower, because they are open on one side.
+b d g o p q share one round bowl, 463 wide. The bowl of a is 2% narrower, which keeps it further from o. c and e are narrower too, because they are open on one side.
 
 **Why:** Equal bowls give text an even rhythm. The stems and tails tell the letters apart.
 

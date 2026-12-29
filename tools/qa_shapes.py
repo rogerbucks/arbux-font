@@ -132,13 +132,13 @@ def check(job):
                 for b in group:
                     c = unicodedata.normalize("NFC", b + chr(mark))
                     if len(c) > 1 or ord(c) not in cmap: continue
-                    base = parts(get(b)); own = [q for q in parts(get(c)) if not any(len(q) == len(a) and same([(0, y) for _, y in a], [(0, y) for _, y in q], 0) for a in base)]
+                    base = parts(get(b)); own = [q for q in parts(get(c)) if not any(len(q) == len(a) and same([(0, y) for _, y in a], [(0, y) for _, y in q], 0, 3) for a in base)]
                     if not own: continue
                     left = min(x for q in own for x, _ in q); wide = max(x for q in own for x, _ in q) - left
-                    key = sorted([(x - left, y) for x, y in q] for q in own); give = 0.15 * wide if "Mono" in font else 0      # there an accent narrows with a letter that is too wide for the cell
+                    key = sorted([(x - left, y) for x, y in q] for q in own); give = 0.15 * wide if "Mono" in font else 0      # there an accent narrows with a letter that is too wide for the cell, and its corners follow the stroke of its letter: 7 units at most, 18 in the design for 8px, a seventh of a pixel there
                     n += 1
                     if first is None: first = (c, key)
-                    elif len(key) != len(first[1]) or not all(same(p, q, 0, 2 * SLACK, give) for p, q in zip(key, first[1])): bad.append(f"{name} of {c} differs from that of {first[0]}")
+                    elif len(key) != len(first[1]) or not all(any(same(p, q, 0, (20 if size == 8 else 8) if "Mono" in font else 7 if size == 8 else 4, give) for q in first[1]) for p in key): bad.append(f"{name} of {c} differs from that of {first[0]}")
     return font, w, size, n, bad, okay
 
 

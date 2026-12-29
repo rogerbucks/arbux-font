@@ -67,7 +67,7 @@ RULES = [
      "Even strokes hold up at tiny sizes, where thin parts vanish first.", picture([("n", (0, 1), ""), ("e", (0,), ""), ("k", (0, 1, 2), ""), ("S", (0,), ""), ("A", (0, 1), "")])),
     ("Lines", f"Flat and pointed ends stand exactly on the line: 0, {r(p.xh)} for small letters, 700 for capitals, 750 for tall letters, −210 for tails. Curves go 10 past it.",
      "A curve that only touches a line looks too small beside a flat letter.", picture(C("H", "x", "o", "d", "g", "O"), [(0, "0"), (p.xh, r(p.xh)), (700, "700"), (750, "750"), (-210, "−210")])),
-    ("One bowl", f"a b d g o p q share one round bowl, {r(bowl_w + W)} wide. c and e are a little narrower, because they are open on one side.",
+    ("One bowl", f"b d g o p q share one round bowl, {r(bowl_w + W)} wide. The bowl of a is 2% narrower, which keeps it further from o. c and e are narrower too, because they are open on one side.",
      "Equal bowls give text an even rhythm. The stems and tails tell the letters apart.", picture([ALL("a", 1), ALL("b", 1), ALL("d", 1), ALL("g", 1), ("o", (0,), ""), ALL("p", 1), ALL("q", 1)])),
     ("One arch", f"n h m share one arch, and u is that arch turned round. n, h and u are equally wide ({r(n_w + W)}); m has two arches of 80%. r is the start of the arch.",
      "The arch leaves its stem in one smooth line, without a notch that fills in when small.", picture([ALL("n", 1), ALL("h", 1), ("m", (1, 2), ""), ALL("u", 1), ALL("r", 1)])),

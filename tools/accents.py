@@ -176,7 +176,7 @@ def _light(P, strokes, k=0.5):
 
 def _barlift(P):
     """ħ đ ƀ in Sans bold: the bar rises, so the hole under it stays open (Mono's narrower letters are already clear)."""
-    return 0.0 if getattr(P, "mono_room", None) else _grow(P, 1.0)
+    return _grow(P, 0.6 if getattr(P, "mono_room", None) else 1.0)
 
 
 def _h(P, s):
@@ -378,7 +378,7 @@ def _make(uv, base, marks, bchar=None):
         if ch in "ijіј":
             cx = 0                                    # the stem
         if ch in "aа" and P.a_form in ("tail", "auto"):
-            cx = P.nw * 0.53                          # over the round part, not over its tail as well
+            cx = P.nw * 0.52                          # over the round part, not over its tail as well
         out = list(st); up = []; parts = []          # up: the marks above, fitted under the line box at the end; parts: the strokes of each
         top = (P.cap if upper else (P.xh if ch not in "bdfhklt" else P.asc)) + _gap(P)
         if ch in "ijіј":
@@ -620,7 +620,9 @@ _register(0x181, _with("B", lambda P, st: st + [S(0, cm(P)["C"]).L(-P.capw * 0.2
 def _hook_on(st, r):
     """Hook that sets off from the upper end of C, G or c: up, over to the right and down. r is its size."""
     a = st[0].p.getPoint(0); x, y = a.x(), a.y()
-    return st + [S(x, y).C(x, y + r * 0.95, x + r * 0.55, y + r * 1.45, x + r * 1.30, y + r * 0.95)]
+    hook = S(x + r * 1.30, y + r * 0.95).C(x + r * 0.55, y + r * 1.45, x, y + r * 0.95, x, y)
+    hook.p.addPath(st[0].p, skia.Path.AddPathMode.kExtend_AddPathMode)      # one stroke with the letter, so the corner between them is clean
+    return [hook] + st[1:]
 
 
 _register(0x187, _with("C", lambda P, st: _hook_on(st, P.capw * 0.22)))

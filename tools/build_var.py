@@ -125,7 +125,7 @@ def anchor(strokes, P, name=None):
     its top and bottom."""
     box = _bounds(strokes)
     if name and features.tailed(name, getattr(P, "lean", False)):                     # over the round part of the a, not over its tail as well
-        return P.nw * 0.53, *mm.anchor_heights(P, box)
+        return P.nw * 0.52, *mm.anchor_heights(P, box)
     return box[0] + mm.NOTES.get(name, (box[2] - box[0]) / 2), *mm.anchor_heights(P, box)
 
 

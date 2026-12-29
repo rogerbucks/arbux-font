@@ -122,9 +122,10 @@ def _Psi(P):
 def _Omega(P):
     k = cm(P); w = P.capw * 1.15; rx = w * 0.46; cy = P.cap * 0.56; ry = P.cap * 0.44 - P.w + P.ov
     x, y = _se(w / 2, cy, rx, ry, math.radians(215), P.n); f = w * 0.32 - grow(P, 0.08); a, h = P.cap * 0.05, P.cap * 0.10     # the feet rise upright and lean out into the bowl
-    s = S(0, k["B"]).L(f, k["B"]).C(f, k["B"] + h, x + a, y - a * 1.75, x, y)
+    q = _se(w / 2, cy, rx, ry, math.radians(216), P.n); t = a * 2 / math.dist((x, y), q); a, b = (q[0] - x) * t, (y - q[1]) * t      # along the bowl: no corner where they meet
+    s = S(0, k["B"]).L(f, k["B"]).C(f, k["B"] + h, x + a, y - b, x, y)
     s.arc(w / 2, cy, rx, ry, 215, -35, P.n, join=False)
-    s.C(w - x - a, y - a * 1.75, w - f, k["B"] + h, w - f, k["B"]).L(w, k["B"])
+    s.C(w - x - a, y - b, w - f, k["B"] + h, w - f, k["B"]).L(w, k["B"])
     return [s]
 
 
@@ -491,7 +492,7 @@ def _Tshe(P):
 @new(0x452, "O", "S")
 def _dje(P):
     k = m(P)
-    return accents.tall_bar(P, -P.nw * 0.16, P.nw * 0.45) + _eta_hook(P)
+    return accents.tall_bar(P, -P.nw * 0.16, P.nw * 0.30) + _eta_hook(P)
 
 
 def _eta_hook(P):
@@ -503,7 +504,7 @@ def _eta_hook(P):
 @new(0x45B, "O", "S")
 def _tshe(P):
     k = m(P)
-    return accents.tall_bar(P, -P.nw * 0.16, P.nw * 0.45) + [S(0, k["A"]).L(0, k["B"]), arch(P, 0, P.nw, k["X"])]
+    return accents.tall_bar(P, -P.nw * 0.16, P.nw * 0.30) + [S(0, k["A"]).L(0, k["B"]), arch(P, 0, P.nw, k["X"])]
 
 
 @new(0x409, "D", "R")

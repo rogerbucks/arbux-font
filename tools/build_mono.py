@@ -44,6 +44,11 @@ def root(name):
     return name
 
 
+def decomposed(name):
+    """Letter and marks of a character, also of an alternate shape without a code of its own (aogonek.ss02)."""
+    return unicodedata.normalize("NFD", chr(G[name][0] or G.get(name.split(".")[0], (32,))[0] or 32))
+
+
 def marks(name, st, p):
     """How many strokes at the end of an accented letter are its marks, when they stand above or below it (or hang from it, as an ogonek does).
     0: a plain letter, or a mark beside the letter, such as a horn: then letter and mark share the width of the cell."""
@@ -51,7 +56,7 @@ def marks(name, st, p):
     b = root(name); plain = mono_forms(b, G[b][1](p)[0], p); own = [s for s in plain if not isinstance(s, Dot)] if b in ("i", "j") and st and len(st) > len(plain) - 1 and not any(isinstance(s, Dot) and abs(s.x - plain[1].x) < 1 and abs(s.y - plain[1].y) < 1 for s in st) else plain
     n = len(st) - len(own)
     if n <= 0: return 0
-    _, y0, _, y1 = _bounds(st[:len(own)]); tail = "\u0328" in unicodedata.normalize("NFD", chr(G[name][0] or G.get(name.split(".")[0], (32,))[0] or 32))
+    _, y0, _, y1 = _bounds(st[:len(own)]); tail = "\u0328" in decomposed(name)
     clear_ = lambda s: _bounds([s])[1] >= y1 - 1 or _bounds([s])[3] <= max(y0, p.w) + 1 or tail
     return n if all(clear_(s) for s in st[-n:]) else 0
 
@@ -166,7 +171,7 @@ def fitted(name, st, p, W, base):
         sw, st = thinner(squeeze(st, f, x0), f, W, base)
         if sw != W: st = full_height(like, st, p, (W - sw) * wscale(like, W, mono=True) / 2)
     if not nm: return st, sw, name
-    tail = "\u0328" in unicodedata.normalize("NFD", chr(G[name][0]))
+    tail = "\u0328" in decomposed(name)
     for low in (False, True):
         g = [s for s in own if (_bounds([s])[1] < p.xh / 2) == low]
         if not g: continue

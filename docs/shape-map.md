@@ -44,13 +44,13 @@ Numbers are in thousandths of the text size, at Regular and 16px. How far curves
 | X | 0 to 700 | 504 | 418 | 497 | Χ Х Ẋ Ẍ |
 | Y | 0 to 700 | 512 | 425 | 497 | Ý Ŷ Ÿ Ȳ Υ Ү Ẏ Ỳ Ỵ Ỷ Ỹ |
 | Z | 0 to 700 | 461 | 384 | 460 | Ź Ż Ž Ζ Ẑ Ẓ Ẕ |
-| a | −10 to 572 | 403 | 338 | 404 | à á â ã ä å ā ă ą ǎ ǟ ǡ ǻ ȁ ȃ ȧ а ḁ ạ ả ấ ầ ẩ ẫ ậ ắ ằ ẳ ẵ ặ |
+| a | −10 to 572 | 576 | 477 | 497 | à á â ã ä å ā ă ą ǎ ǟ ǡ ǻ ȁ ȃ ȧ а ḁ ạ ả ấ ầ ẩ ẫ ậ ắ ằ ẳ ẵ ặ |
 | b | −10 to 750 | 463 | 385 | 462 | ḃ ḅ ḇ |
-| c | −10 to 572 | 391 | 328 | 391 | ç ć ĉ ċ č ϲ с ḉ |
+| c | −10 to 572 | 391 | 328 | 390 | ç ć ĉ ċ č ϲ с ḉ |
 | d | −10 to 750 | 463 | 385 | 463 | ď ԁ ḋ ḍ ḏ ḑ ḓ |
 | e | −10 to 572 | 455 | 380 | 456 | è é ê ë ē ĕ ė ę ě ȅ ȇ ȩ е ḕ ḗ ḙ ḛ ḝ ẹ ẻ ẽ ế ề ể ễ ệ |
 | f | 0 to 760 | 383 | 323 | 384 | ḟ |
-| g | −220 to 572 | 455 | 380 | 456 | ĝ ğ ġ ģ ǧ ǵ ḡ |
+| g | −220 to 572 | 463 | 385 | 462 | ĝ ğ ġ ģ ǧ ǵ ḡ |
 | h | 0 to 750 | 441 | 368 | 440 | ĥ ȟ һ ḣ ḥ ḧ ḩ ḫ ẖ |
 | i | 0 to 749 | 104 | 104 | 264 | ì í î ï ĩ ī ĭ į ǐ ȉ ȋ і ḭ ḯ ỉ ị |
 | j | −220 to 749 | 310 | 266 | 310 | ĵ ǰ ϳ ј |
@@ -84,7 +84,7 @@ Numbers are in thousandths of the text size, at Regular and 16px. How far curves
 | Ο | −10 to 710 | 613 | 506 | 496 | Ό Ὀ Ὁ Ὂ Ὃ Ὄ Ὅ Ὸ Ό |
 | Ρ | 0 to 700 | 437 | 365 | 438 | Ῥ |
 | Υ | 0 to 700 | 512 | 425 | 497 | Ύ Ϋ Ὑ Ὓ Ὕ Ὗ Ῠ Ῡ Ὺ Ύ |
-| Ω | 0 to 700 | 558 | 461 | 496 | Ώ Ὠ Ὡ Ὢ Ὣ Ὤ Ὥ Ὦ Ὧ ᾨ ᾩ ᾪ ᾫ ᾬ ᾭ ᾮ ᾯ Ὼ Ώ ῼ |
+| Ω | 0 to 710 | 558 | 461 | 496 | Ώ Ὠ Ὡ Ὢ Ὣ Ὤ Ὥ Ὦ Ὧ ᾨ ᾩ ᾪ ᾫ ᾬ ᾭ ᾮ ᾯ Ὼ Ώ ῼ |
 | α | −10 to 572 | 529 | 439 | 496 | ά ἀ ἁ ἂ ἃ ἄ ἅ ἆ ἇ ὰ ά ᾀ ᾁ ᾂ ᾃ ᾄ ᾅ ᾆ ᾇ ᾰ ᾱ ᾲ ᾳ ᾴ ᾶ ᾷ |
 | ε | −10 to 572 | 382 | 322 | 382 | έ ἐ ἑ ἒ ἓ ἔ ἕ ὲ έ |
 | η | −210 to 572 | 441 | 368 | 440 | ή ἠ ἡ ἢ ἣ ἤ ἥ ἦ ἧ ὴ ή ᾐ ᾑ ᾒ ᾓ ᾔ ᾕ ᾖ ᾗ ῂ ῃ ῄ ῆ ῇ |
@@ -99,7 +99,7 @@ Numbers are in thousandths of the text size, at Regular and 16px. How far curves
 | Г | 0 to 700 | 376 | 316 | 376 | Ѓ |
 | Е | 0 to 700 | 385 | 323 | 384 | Ѐ Ё Ӗ |
 | Ж | 0 to 700 | 664 | 547 | 497 | Ӂ Ӝ |
-| З | −5 to 705 | 410 | 343 | 410 | Ӟ |
+| З | −10 to 710 | 413 | 346 | 413 | Ӟ |
 | И | 0 to 700 | 486 | 404 | 486 | Ѝ Й Ӣ Ӥ |
 | К | 0 to 700 | 485 | 404 | 486 | Ќ |
 | О | −10 to 710 | 613 | 506 | 496 | Ӧ |
@@ -107,11 +107,11 @@ Numbers are in thousandths of the text size, at Regular and 16px. How far curves
 | Ч | 0 to 700 | 444 | 370 | 444 | Ӵ |
 | Ы | 0 to 700 | 528 | 528 | 496 | Ӹ |
 | Э | −10 to 710 | 510 | 423 | 498 | Ӭ |
-| а | −10 to 572 | 403 | 338 | 404 | ӑ ӓ |
+| а | −10 to 572 | 576 | 477 | 497 | ӑ ӓ |
 | г | 0 to 562 | 337 | 285 | 338 | ѓ |
 | е | −10 to 572 | 455 | 380 | 456 | ѐ ё ӗ |
 | ж | 0 to 562 | 588 | 487 | 497 | ӂ ӝ |
-| з | −5 to 567 | 367 | 309 | 367 | ӟ |
+| з | −10 to 572 | 369 | 311 | 369 | ӟ |
 | и | 0 to 562 | 433 | 362 | 434 | й ѝ ӣ ӥ |
 | к | 0 to 562 | 433 | 361 | 432 | ќ |
 | о | −10 to 572 | 463 | 385 | 462 | ӧ |
@@ -119,7 +119,7 @@ Numbers are in thousandths of the text size, at Regular and 16px. How far curves
 | ч | 0 to 562 | 397 | 333 | 396 | ӵ |
 | ы | 0 to 562 | 472 | 471 | 472 | ӹ |
 | э | −10 to 572 | 454 | 379 | 454 | ӭ |
-| і | 0 to 749 | 104 | 104 | 104 | ї |
+| і | 0 to 749 | 104 | 104 | 264 | ї |
 | Ѵ | 0 to 700 | 574 | – | 496 | Ѷ |
 | ѵ | 0 to 562 | 510 | – | 496 | ѷ |
 | Ә | −10 to 711 | 521 | 432 | 496 | Ӛ |
@@ -152,4 +152,4 @@ One drawing for small letters and one for capitals. Narrow letters (i j l t f) c
 | Mono | all | The caron stands beside or over a narrow letter and needs room in the cell |
 | Mono | all | Breathing and accent side by side are wider than the letter, and the cell has one width |
 | Mono | all | A capital shares the cell with the breathing in front of it: narrower, and lighter in bold |
-| Mono | above 700 | Two accents side by side in bold: the letter gives way so they stay apart |
+| Mono | above 600 | Bold accents side by side are wider than the letter, and the cell has one width: the letter gives way so they stay apart |
