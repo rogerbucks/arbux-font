@@ -124,3 +124,8 @@ ArbuxMono-Italic | ³ | 40 | a nick of one or two units where two strokes meet, 
 ArbuxSans | ể ẩ | 63 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
 ArbuxEasyRead | ể ẩ | 63 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
 ArbuxJoined | Ổ Ể Ẩ | 158 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
+# --- fractions in balance (2026-12-30): their figures fall on other whole units
+ArbuxSans-Italic | ⅛ ⅜ ⅝ ⅞ | 23 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
+ArbuxEasyRead-Italic | ⅛ ⅜ ⅝ ⅞ | 23 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
+ArbuxMono-Italic | ⅑ | 18 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
+ArbuxMono | ⅗ | 31 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px

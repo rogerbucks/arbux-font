@@ -4379,3 +4379,5 @@ partialdiff Sans 8,11  # at the limit before, now just under it: lighter small b
 uni0257.ss01 NarrowItalic 24,36  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
 uni0246 Narrow 36  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
 uni0257.ss01 Narrow 16  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
+uni2481 Mono 16,24,36  # ⒁ in one cell: the 4 is as wide as the 2 since 2026-12-30 and stands a hair nearer to its bracket, like ⒀ and ⒂
+uni2481 MonoItalic 16,24,36  # ⒁ in one cell: the 4 is as wide as the 2 since 2026-12-30 and stands a hair nearer to its bracket, like ⒀ and ⒂

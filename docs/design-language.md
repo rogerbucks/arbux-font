@@ -1,6 +1,6 @@
 # Design language
 
-What makes a letter look like Arbux: fourteen rules that every drawing follows. Numbers are in thousandths of the text size, for Sans Regular.
+What makes a letter look like Arbux: fifteen rules that every drawing follows. Numbers are in thousandths of the text size, for Sans Regular.
 
 Written by `python3 tools/make_language.py`: change the rules there. `python3 tools/qa_language.py` measures every Latin, Greek and Cyrillic letter against them, and
 stops a build when one breaks a rule without a stated reason. Who decided what is in [design-spec.md](design-spec.md).
@@ -116,6 +116,14 @@ The pen grows from 72 to 128, and the letters get wider with it. Ends turn flat 
 Below 16px small letters get taller. Light and Regular get heavier, and bold gets lighter: ExtraBold's pen is 114 at 10px, against 128 in large text. A letter of a font with one width is a whole number of pixels wide at the common sizes, so Mono's is 625 wide. `tools/qa_small.py` tests every font, new ones too.
 
 **Why:** Bold strokes would fill the gaps in e and s. Letters that start at a different part of a pixel each time look uneven, as if printed badly.
+
+## 15. Balance
+
+<img src="language/balance.svg" alt="Balance" height="190">
+
+What stands on two sides of a line has the same air on both. In ½ ¼ ¾ and every other fraction, the average gap between each figure and the bar is the same, with the near parts counting most. On a playing card the space above, between and below the rank and the suit is about even.
+
+**Why:** The eye compares the white, not the distance between two corners, so equal distances can still look lopsided.
 
 ## How the other fonts differ
 

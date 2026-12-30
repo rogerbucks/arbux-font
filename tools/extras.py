@@ -96,17 +96,18 @@ for i in range(10):                     # denominators: small figures standing o
     G[n] = (None, _small(FIG[i], 0.0)); accents.SPECIAL.add(n); WSCALE[n] = 0.80; DNOM_NAMES.append(n)
 
 
-@sym(0x2044, "F", "F")
+@sym(0x2044, "F", "f")
 def g_fraction(P):
     """Fraction slash: it leans far enough for a figure to stand clear on each side of it (Roger, 2026-12-28)."""
     k = cm(P)
     return [S(0, k["B"]).L(P.cap * (0.44 if getattr(P, "mono_room", None) else 0.56), k["C"])]
 
 
-def _beside(P, fig, sl, right, f=1.0):
-    """How far to move a small figure so that it stands clear of the slash by one even gap, wherever the two come closest.
-    A side that runs along the slash (the 4 of ¼) looks closer than a corner at the same distance (the 2 of ½), so the
-    gap also has a smallest average over the height of the figure, in which the narrow parts count most."""
+def _beside(P, fig, sl, right, f=1.0, air=None):
+    """How far to move a small figure so that it stands beside the slash, and the air it then has. Air is the average gap between the
+    two over the height of the figure, in which the narrow parts count most: what the eye reads as closeness (Roger, 2026-12-30).
+    Without `air`, the figure stands clear by one even gap where the two come closest. With it, it stands where it has that much
+    air, but never closer than that gap."""
     (ax_, ay), (bx, by) = [(q.x(), q.y()) for q in sl.p.getPoints(2)]
     t = (bx - ax_) / (by - ay); need = (P.W * 0.80 + (30 if f < 1 else 82) + grow(P, 0.05 if f < 1 else 0.2)) / f * math.hypot(1, t * f)     # along the line of writing; nearly as open as ‰ (Roger, 2026-12-29)
     near = []
@@ -116,21 +117,29 @@ def _beside(P, fig, sl, right, f=1.0):
             for i in range(201):
                 q = me.getPosTan(me.getLength() * i / 200)[0]; near.append((q.y(), q.x() - (ax_ + (min(max(q.y(), ay), by) - ay) * t)))
             if not me.nextContour(): break
-    rows = {}                                              # the side that faces the slash: its distance at each height
-    for y, x in near:
-        x = x if right else -x; rows[int(y // 12)] = min(x, rows.get(int(y // 12), x))
-    d = need - min(rows.values()); lean = f / math.hypot(1, t * f)
-    want = (56 if f < 1 else 88) + grow(P, 0.4 if f < 1 else 0.8)
-    room = lambda e: len(rows) / sum(1 / max(1, (x + d + e) * lean - P.W * 0.80) for x in rows.values())
-    if room(0) < want:
-        lo, hi = 0, 200
-        for _ in range(10):
-            e = (lo + hi) / 2; lo, hi = (e, hi) if room(e) < want else (lo, e)
+    d = need - min(x if right else -x for y, x in near)
+    ink, rows, pen = skia.Path(), {}, skia.Paint(Style=skia.Paint.kStroke_Style, StrokeWidth=P.W * 0.80, StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join)
+    for s in fig:
+        one = skia.Path(); pen.getFillPath(s.p, one); ink.addPath(one)
+    me = skia.PathMeasure(ink, False)
+    while True:                                            # the side of the ink that faces the slash: its distance from the slash at each height
+        for i in range(801):
+            q = me.getPosTan(me.getLength() * i / 800)[0]; x = q.x() - (ax_ + (min(max(q.y(), ay), by) - ay) * t); x = x if right else -x
+            rows[int(q.y() // 5)] = min(x, rows.get(int(q.y() // 5), x))
+        if not me.nextContour(): break
+    lean = f / math.hypot(1, t * f)
+    room = lambda e: len(rows) / sum(1 / max(1, (x + d + e) * lean - P.W * 0.40) for x in rows.values())
+    if air is not None and room(0) < air:
+        lo, hi = 0, 300
+        for _ in range(12):
+            e = (lo + hi) / 2; lo, hi = (e, hi) if room(e) < air else (lo, e)
         d += hi
-    return d if right else -d
+    return (d if right else -d), max(room(0), air or 0)
 
 
 def vulgar(num, den):
+    """A fraction with the same air on both sides of its bar. ¼ sets how much (Roger, 2026-12-30: "1/4 looks good"); a round figure on
+    top, which could stand closer than its 1, goes half way there."""
     def fn(P):
         if getattr(P, "mono_room", None):                    # room for the ink that MONO_CAP leaves, not for the full bold stroke
             P = type(P)(**dict(P.__dict__, W=min(P.W, 74 if "four" in (num, den) else 88), zero="plain"))    # a slash would fill so small a 0, and bold gaps leave the 4 no hole
@@ -147,10 +156,10 @@ def vulgar(num, den):
             d += _shift(st, _bounds(d)[2] + P.W * (2.0 if getattr(P, "mono_room", None) else 1.2) - _bounds(st)[0]) if d else st
         f = 1.0                                              # Mono squeezes the fraction into its cell, gaps too: they start wider there
         for _ in range(6 if getattr(P, "mono_room", None) else 1):
-            a = _shift(a, _beside(P, a, sl[0], False, f)); d = _shift(d, _beside(P, d, sl[0], True, f))
-            if den == "four":                                # the 4 stands where the 2 of ½ stands (Roger, 2026-12-29)
-                two = small_fig("two", P, 0.0); mid = lambda st: (_bounds(st)[0] + _bounds(st)[2]) / 2
-                d = _shift(d, max(0.0, mid(two) + _beside(P, two, sl[0], True, f) - mid(d)))
+            one = _beside(P, small_fig("one", P, SUP_Y), sl[0], False, f)[1]
+            air = max((_beside(P, a, sl[0], False, f)[1] + one) / 2, _beside(P, d, sl[0], True, f)[1])
+            if num == "four" and getattr(P, "mono_room", None): air = None      # ⅘ in one cell of Mono: air would come out of the hole of the 4
+            a = _shift(a, _beside(P, a, sl[0], False, f, air)[0]); d = _shift(d, _beside(P, d, sl[0], True, f, air)[0])
             f = min(1.0, (getattr(P, "mono_room", 0) - P.W * 0.80) / (_bounds(d)[2] - _bounds(a)[0]))
         return a + sl + d, "O", "O"
     return fn
