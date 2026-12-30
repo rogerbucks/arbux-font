@@ -2,6 +2,7 @@
 
 Status: replaced on 22 December 2026. The plug-in will not bundle fonts: Arbux is its own Obsidian theme instead (see
 `obsidian/README.md`), and the ThoughtKnot font subsets were removed. The plan below is kept for its findings.
+The size problem is solved: the everyday web file of Arbux Sans is about 155 KB.
 
 ## What I found in ThoughtKnot
 
@@ -14,7 +15,7 @@ Status: replaced on 22 December 2026. The plug-in will not bundle fonts: Arbux i
 | Zoom resizes the SVG (`graph-view.ts` `apply(v)`) | `packages/core/src/display/graph-view/graph-view.ts` | This is the single place to call `applyArbuxZoom(svg, 16.7, v.scale)` |
 | The canvas painter hard-codes `sans-serif` | `mark-painter.ts` | Needs the family name passed in |
 
-## Size problem to fix first
+## Size problem to fix first (solved)
 
 Each variable WOFF2 is about 650 KB. That is because every stroke segment is its own capsule, so `o` has 530
 points. A subset to ThoughtKnot's characters is still 380 KB. A static Regular is 80 KB.
@@ -23,7 +24,7 @@ Fix in this repo: merge each glyph's capsules into one outline per master, keepi
 target is about 120 KB per variable font. Until then, ThoughtKnot could ship static Regular and Bold at three
 optical sizes (Micro, Caption and Text).
 
-## Steps once Roger picks
+## Steps, as planned then (not followed)
 
 1. **arbux-font:** slim the outlines, then make a `thoughtknot` subset build from `docs/thoughtknot-characters.md`.
 2. **ThoughtKnot:**

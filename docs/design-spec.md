@@ -3,7 +3,7 @@
 The reference for every change to Arbux Sans, Arbux Mono, Arbux Easy Read, Arbux Joined, Arbux Narrow, Arbux Math and Arbux Micro. If the fonts and this page disagree, one of
 them is wrong: fix it or ask Roger.
 
-**Last updated:** 28 December 2026, after the review of release 0.500. Section 10's last column says which commit or date each result is from.
+**Last updated:** 30 December 2026. Section 10's last column says which commit or date each result is from.
 
 | Label | Meaning |
 |---|---|
@@ -311,8 +311,8 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 
 - **Small print:** short passages only, and never for anything people must read. Low-vision readers will need to zoom.
 - **Column width:** up to about 34 times the text size, or roughly 65 characters.
-- **Allow extra width:** at 16px, Arbux runs about 13% wider than the Mac system font, 8% wider than Inter and 16% wider
-  than Helvetica (Sans, regular weight, one test paragraph).
+- **Allow extra width:** at 16px, Arbux runs about 16% wider than the Mac system font, 10% wider than Inter and 18% wider
+  than Helvetica (Sans, regular weight, one test paragraph, measured again on 30 December 2026; it was 13, 8 and 16% on 22 December).
 
 ## 7. Characters
 
@@ -434,8 +434,8 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger:** the variable fonts come first, because zooming needs them. Single-weight files are a separate, extra output.
 - ✅ **Roger:** make the files smaller and faster in the same formats, with no visible change.
 - ✅ **Roger:** optimise the fonts at every major build, using the standard below. The four main web fonts went from
-  1,396 KB to 715 KB. The flatter bold ends then added about 18%: now 841 KB (Sans 169, Sans Italic 197, Mono 223 and
-  Mono Italic 252).
+  1,396 KB to 715 KB. The flatter bold ends then added about 18%. Since the split of 24 December an English page loads only the everyday
+  files: 682 KB for all four on 30 December (Sans 155, Sans Italic 176, Mono 165 and Mono Italic 187).
 - ✅ **Roger, 2026-12-24:** split the web files so that a page downloads only the characters it uses, in sensible groups. The person using
   them copies one folder and links one stylesheet, `arbux.css`.
 - 💡 **Claude, 2026-12-24:** the groups are listed in `tools/webfonts.py`. The everyday file has every common Latin letter, figures,
@@ -479,7 +479,7 @@ separate-parts test.
 
 | Check | How | Pass | Result, with its date where it is newer than `c8855b9` (22 December) |
 |---|---|---|---|
-| Look-alike letters | `tools/qa_confusables.py`, run on every font in `build/var/`. It blocks on GitHub since 2026-12-28 | Every pair scores 0.25 or more, or is listed in `tools/qa_confusables_known.txt` and no worse than listed | 🟡 2026-12-28: 13 results under 0.25, down from 19, each listed with its reason: 5/S at the limit in Sans and Easy Read ExtraBold; 5/S, 8/B and I/1 in Mono, where the fixed cell makes bold figures and capitals share most of their pixels; 9/g and 8/B in Joined |
+| Look-alike letters | `tools/qa_confusables.py`, run on every font in `build/var/`. It blocks on GitHub since 2026-12-28 | Every pair scores 0.25 or more, or is listed in `tools/qa_confusables_known.txt` and no worse than listed | 🟡 2026-12-30: 105 results are listed, each with its reason. 54 are a and o, and 40 a and q, which come from Roger's choices of the simple a and the flick on q. The rest are mostly 8 and B in ExtraBold and thin strokes at 11px |
 | Separate parts stay separate | `tools/qa_separation.py`, run in every full build. Every character in the four variable fonts at weight 800 and 8, 11, 16, 24, 36 and 72px. The wide coverage of section 7 is checked from 16px up, except solid pictures, which are the same at every weight (💡 Claude) | Nothing joins or fills in, and gaps meet the minimums below | 🟡 g is clear at every size. No unlisted problems, but about 300 characters still have known ones |
 | Open gaps stay open in bold | `tools/qa_separation.py`, same run (💡 Claude, 2026-12-23). A slit of background too narrow for the gap minimum may not grow longer than 2.5 minimums in ExtraBold unless Regular already has one nearly as long. Corners make short wedges and don't count. `tools/fit_bold.py` applies the same rule when it picks the bold stroke for the wide coverage | Bars of = ≠ € ŧ, ™, @ and ¶ keep a clear gap in bold | 🟡 = ≠ € ŧ ™ @ ¶ fixed (bars move apart with weight; ™ @ ¶ thicken a third as fast past Medium). About 220 rarer characters listed, mostly breve cups at 36 to 72px and small figures at 8 to 11px |
 | Smooth rounds at every weight | By eye at 400, 500, 600, 700 and 800, plus a scan of 964 common characters for notches that appear only between Regular and ExtraBold (💡 Claude, 2026-12-24) | No kinks or dents in curves | ✅ Squarish rounds (0 and other superellipse curves) were kinked where they cross the centre lines; curve handles are now capped at 0.4 of the chord (`tools/skeleton.py`) |

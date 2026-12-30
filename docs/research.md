@@ -17,7 +17,7 @@ Working notes that drive the design rules and the automated checks.
 - Too tight or too loose both hurt. A working range is 1/8 to 1/3 em between words (Lonsdale review).
 - Dyslexia style guides (British Dyslexia Association) ask for slightly wider letter spacing and word spacing about
   3.5 times the letter spacing. Arbux Easy Read follows the idea:
-  its word gap is three times its letter gap. The guide's 35% of a letter's width between letters is already met by Arbux Sans (53%).
+  its word gap is three times its letter gap. The guide's 35% of a letter's width between letters is already met by Arbux Sans (about half).
 - Wider spacing helped dyslexic children make fewer errors (Zorzi 2012, 2.5pt extra on 14pt text). Later studies partly repeated this for
   errors, but not reliably for speed, and one found no effect. So Easy Read widens moderately, and reader tests should decide the rest.
 

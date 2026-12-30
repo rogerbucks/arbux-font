@@ -7,6 +7,8 @@
 | A type designer | Spend a day or two reviewing Arbux Sans | [148](https://github.com/rogerbucks/arbux-font/issues/148) |
 | Scholars of ancient scripts | Check signs against their sources. No test page yet | [154](https://github.com/rogerbucks/arbux-font/issues/154) |
 
+Each language also has an issue of its own, from Arabic to Yi: [find yours](https://github.com/rogerbucks/arbux-font/issues?q=is%3Aissue+is%3Aopen+label%3A%22reader+test%22).
+
 ## How the reading test works
 
 - The page doesn't name the fonts, and their order is random.
