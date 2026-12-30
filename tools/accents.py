@@ -362,8 +362,8 @@ def _beside(P, mk):
 
 
 # (accent, slanted): room at Regular and at ExtraBold, for a gap of 36 or more in every size (BESIDE in tools/qa_language.py).
-VIET_ROOM = {(0x301, False): (110, 48), (0x300, False): (110, 48), (0x309, False): (52, 0),
-             (0x301, True): (104, 32), (0x300, True): (128, 80), (0x309, True): (46, 0)}
+VIET_ROOM = {(0x301, False): (110, 52), (0x300, False): (110, 52), (0x309, False): (52, 0),
+             (0x301, True): (104, 36), (0x300, True): (128, 82), (0x309, True): (46, 0)}
 VIET_SIDE = {0x301: 1, 0x309: 1, 0x300: -1}  # after a circumflex, these sit beside it (Vietnamese)
 COMMA_BELOW = set("GKLNRgklnr")          # Latvian/… cedilla is drawn as a comma below
 CARON_VERT = set("dltL")
@@ -683,5 +683,6 @@ def kern_fea(kerns):
         if n not in members.get(b, []):
             members.setdefault(b, [b]).append(n)
     cls = lambda x: "[" + " ".join(members[x]) + "]" if x in members else x
-    lines = [f"  pos {a} {b} {v};" for a, b, v in side_kerns(kerns)] + [f"  pos {cls(a)} {cls(b)} {v};" for (a, b), v in kerns.items()]
+    own = {k: v for k, v in kerns.items() if k[0] in COMPOSITE}                        # ľ ť: pairs of their own (spacing.carons), before the classes
+    lines = [f"  pos {a} {b} {v};" for a, b, v in side_kerns(kerns)] + [f"  pos {a} {b} {v};" for (a, b), v in own.items()] + [f"  pos {cls(a)} {cls(b)} {v};" for (a, b), v in kerns.items() if (a, b) not in own]
     return "feature kern {\n" + "\n".join(lines) + "\n} kern;\n"

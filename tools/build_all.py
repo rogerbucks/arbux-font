@@ -63,6 +63,9 @@ if __name__ == "__main__":
     import qa_rhythm
     if qa_rhythm.main():
         sys.exit("uneven gaps, or a slanted letter out of its place: tools/qa_rhythm.py")
+    import qa_touching
+    if qa_touching.main():
+        sys.exit("two characters touch: tools/qa_touching.py")
     import qa_small
     if qa_small.main():
         sys.exit("unclear in small text on a screen: tools/qa_small.py")

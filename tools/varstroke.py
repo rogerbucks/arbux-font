@@ -546,6 +546,12 @@ def _stroke_runs(path):
     return runs, ring
 
 
+def corner(W):
+    """How round the ends of a stroke are: a half circle up to Regular's stroke, then halfway between that and the tight corners that bold
+    had until 2026-12-30, which looked machine-cut (Roger: "Softer corners")."""
+    return W if W <= 72 else min(W, 66 + (0.985 * W - 66) / 2)
+
+
 def slim_contours(strokes, W, plan=None, regular=None, slant=0.0):
     """Contours of a glyph at stroke width W. `regular` is the same glyph's stroke width at the Regular weight:
     heavier strokes keep its corner size (None: fully round ends). `slant` is the italic angle in degrees."""
@@ -594,6 +600,8 @@ def _slim(strokes, W, corner, tan):
     for x, f in zip(parts, pf):
         if isinstance(x, Dot):
             ops = [("M", (x.x + x.r, x.y))] + _cap_slim((x.x, x.y), (1, 0), x.r) + _cap_slim((x.x, x.y), (-1, 0), x.r)
+            tall = getattr(x, "tall", 1)                    # drawn taller, to be squashed again (tools/headline.py)
+            if tall != 1: ops = [(o[0], *((a, x.y + (b - x.y) * tall) for a, b in o[1:])) for o in ops]
             out.append(_reverse(ops) if _decide(_area(ops) >= 0) else ops)
             continue
         if isinstance(x, Fill):

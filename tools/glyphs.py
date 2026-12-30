@@ -760,10 +760,29 @@ def g_period(P):
 
 def comma_strokes(P, y0):
     """A dot whose right side runs straight on into the tail, as one shape: the tail starts with its outer edge on the dot's edge."""
-    r = pr(P); x, up = r - P.w, 0.25 + grow(P, 0.0035)                      # up: how far below the middle of the dot it starts, so that its end stays inside the dot
+    b = min(1.0, max(0.0, P.W - 72) / 56)                      # bold: a shorter, thinner tail on a slightly smaller dot (Roger, 2026-12-30: it hung low and heavy)
+    r = comma_dot(P); t = 1 - 0.14 * b; d = 1 - 0.25 * b
+    x, up = r - P.w * t, 0.25 + grow(P, 0.0035)                             # up: how far below the middle of the dot it starts, so that its end stays inside the dot
     if getattr(P, "lean", False):                            # italic: the dot stays round and the tail leans, so they touch lower down
-        b = min(1.0, max(0.0, P.W - 72) / 56); x, up = r * (1.035 - 0.015 * b) - P.w, 0.30 + 0.50 * b
-    return [pdot(P, 0, y0 + r), S(x, y0 + r - P.w * up).C(x, y0 - r * 0.5, x - r * 0.45, y0 - r * 1.6, -r * 0.9, y0 - r * 2.4)]
+        x, up = r * (1.035 - 0.015 * b) - P.w * t, 0.30 + 0.50 * b
+    tail = S(x, y0 + r - P.w * up).C(x, y0 - r * 0.5 * d, x - r * 0.45, y0 - r * 1.6 * d, -r * 0.9, y0 - r * 2.4 * d); tail.wf = t
+    return [Dot(0, y0 + r, r), tail]
+
+
+def comma_dot(P):
+    return pr(P) * (1 - 0.08 * min(1.0, max(0.0, P.W - 72) / 56))
+
+
+def high_comma(P):
+    """The closing quote and the apostrophe: a comma whose top is level with the capitals (Roger, 2026-12-30)."""
+    return comma_strokes(P, P.cap - 2 * comma_dot(P))
+
+
+def high_turned(P):
+    """The opening quote: the closing one turned round, its top as high as that one's (Roger, 2026-12-30: it stood 87 to 146 units above it)."""
+    import varstroke as vs
+    st = comma_strokes(P, 0); low = vs.bounds(vs.slim_contours(st, P.W, regular=min(P.W, 72)))[1]
+    return rotate180(st, 0, (P.cap + low) / 2)
 
 
 @glyph("comma", 0x2C)
@@ -780,7 +799,8 @@ def g_colon(P):
 @glyph("semicolon", 0x3B)
 def g_semicolon(P):
     r = pr(P)
-    return comma_strokes(P, 0) + [pdot(P, 0, P.xh - r)], "S", "S"
+    r = comma_dot(P)
+    return comma_strokes(P, 0) + [Dot(0, P.xh - r, r)], "S", "S"
 
 
 @glyph("exclam", 0x21)
@@ -825,7 +845,7 @@ def g_qd(P):
 
 @glyph("quoteright", 0x2019)
 def g_qr(P):
-    return comma_strokes(P, P.cap - P.w * 2.3), "S", "S"
+    return high_comma(P), "S", "S"
 
 
 @glyph("parenleft", 0x28)

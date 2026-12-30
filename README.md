@@ -11,19 +11,23 @@ It is for general readers, dyslexic readers, low-vision readers and children.
 **[Download](https://github.com/rogerbucks/arbux-font/releases/latest)** · **[Which font do I need?](#which-font-do-i-need)** · **[Wiki](https://github.com/rogerbucks/arbux-font/wiki)** · **[Outstanding work](https://github.com/rogerbucks/arbux-font/issues)** · **[What changed](CHANGELOG.md)**
 
 <!-- facts:start (written by tools/make_readme.py) -->
-| Version | Characters | Weights | Web font sizes |
+| Version | Characters you can see | Weights | Web font sizes |
 |---|---|---|---|
-| 0.600 | 9,954 | 200 to 800, plus italics | Sans 151 KB · Sans Italic 173 KB · Mono 161 KB · Mono Italic 182 KB |
+| 0.600 | 9,954 | 200 to 800, plus italics | Sans 172 KB · Sans Italic 196 KB · Mono 161 KB · Mono Italic 181 KB |
 <!-- facts:end -->
 
 This page describes the fonts in this repository. The newest download can be a version behind: [Releases](https://github.com/rogerbucks/arbux-font/releases) shows its number.
 
-## Letters you can't mix up
+## Letters made hard to mix up
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/clear-dark.svg">
   <img src="docs/readme/clear-light.svg" width="880" alt="Capital I, small l and 1 side by side, then O and 0, B, 8 and ß, and r n next to m. Below, the letters b d p q in the standard shapes and in the dyslexia-friendly shapes, where they are not mirror images.">
 </picture>
+
+*Only the d changes: it gets a foot, so it is no longer a mirrored b.*
+
+A few pairs are still close in small text, mostly a beside o and q. Every one is on a public list, with its reason: `tools/qa_confusables_known.txt`.
 
 ## Seven weights, upright and italic
 
@@ -92,7 +96,7 @@ Arbux Colour is a separate font, so nothing changes unless you ask for it. Its o
 **You can use every font now, previews included.** They are free to download and use. "Preview" means that people have not finished checking a font, so its
 shapes and spacing may still change. Each font reaches 1.0 on its own, Sans and Mono first: [what 1.0 needs](docs/releases.md#what-10-means).
 
-**Can you help?** Native readers, dyslexic readers and type designers are what Arbux needs most:
+**Can you help?** [How to help](CONTRIBUTING.md) takes a minute to read. Native readers, dyslexic readers and type designers are what Arbux needs most:
 see [work that is waiting for people](https://github.com/rogerbucks/arbux-font/issues?q=is%3Aissue+is%3Aopen+label%3A%22needs+people%22).
 
 ## Install
@@ -163,7 +167,8 @@ The design is original from the first line: other fonts are measured for compari
 |---|---|
 | What is still to do? | [Issues](https://github.com/rogerbucks/arbux-font/issues), sorted into [milestones](https://github.com/rogerbucks/arbux-font/milestones) |
 | How does the project work? | [Wiki](https://github.com/rogerbucks/arbux-font/wiki) |
-| Why does it look like this, and who decided? | [Design spec](docs/design-spec.md) |
+| What are the design rules, and who decided? | [Design spec](docs/design-spec.md) |
+| Why, and what was tried before? | [Design history](docs/design-history.md) |
 | Which rules do the letters follow, in pictures? | [Design language](docs/design-language.md) |
 | Which characters share a shape? | [Shape map](docs/shape-map.md) |
 | What does the reading research say? | [docs/research.md](docs/research.md) |
@@ -185,6 +190,7 @@ python3 tools/make_test_page.py         # specimens/test.html
 python3 tools/make_symbols_page.py build/var "label" build/symbols.html   # every symbol inside a sentence
 python3 tools/make_letter_picker.py     # build/picker/: every letter as an SVG, on a page to pick from
 python3 tools/qa_confusables.py         # letters that must never look alike
+python3 tools/qa_touching.py            # no two characters touch, in any font, weight or size
 python3 tools/qa_optimise.py            # size, spacing and quality limits (docs/optimisation-standard.md)
 python3 tools/qa_separation.py          # ExtraBold keeps parts apart and counters open (every glyph, 8-72px); runs in build_all
 fontbakery check-universal build/var/ArbuxSans*.ttf   # one family at a time: a mixed run fails on the family names

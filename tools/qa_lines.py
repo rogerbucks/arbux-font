@@ -8,6 +8,8 @@ descender (Roger, 2026-12-29). What is off, and why, is in docs/design-spec.md, 
 import glob, os, sys
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from headline import OVER
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # The letters that end on each line. Those left out end somewhere else on purpose: the tops of t, i and j, the tail of Q
@@ -15,6 +17,8 @@ ENDS = {"baseline": ("fhiklmnrtvwxz" "ABDEFHIKLMNPRTVWXYZ" "1247" "abcdeosu" "CG
         "x-height": "uvwxyzacegmnopqrs", "ascender": "bdhklf", "capitals": "ABDEFHIJKLMNPRTUVWXYZ" "1457" "CGOQS" "023689", "descender": "pqygj"}
 JOINED = {"baseline": ("abcdefhiklmnrstuvwxz" "ABDEFHIKLMNPRTVWXYZ" "1247" "CGJOSU" "035689"), "x-height": "acegmnpqrsuvwxyz",
           "ascender": "bdfhkl", "capitals": ENDS["capitals"], "descender": "gjpqy"}
+# In the design for 72px the curves of these go OVER past their line (tools/headline.py; Roger, 2026-12-30). Mono and Joined keep the lines
+CURVED = {"baseline": "abcdelostuCGJOSU035689", "x-height": "acegmnopqrs", "ascender": "f", "capitals": "CGOQS023689", "descender": "gj"}
 SLACK = 1.6          # rounding to whole units, and between weights
 KNOWN = {            # (font, line, letters, largest size, lightest weight): how far off, and why
     ("ArbuxMono", "descender", "gjpqy", 10, 500): (7, "bold Mono at 5 to 10px: the letter is stretched to its lines, and the tail with it"),
@@ -36,7 +40,7 @@ def check(path):
             for name, letters in (JOINED if joined else ENDS).items():
                 for c in letters:
                     way, end = (1, box(c)[3]) if name not in ("baseline", "descender") else (-1, box(c)[1])
-                    off = (end - line[name]) * way; n += 1
+                    off = (end - line[name]) * way - (OVER if size == 72 and "Mono" not in base and not joined and c in CURVED[name] else 0); n += 1
                     room = max([SLACK] + [v for (f, l, cs, top, low), (v, _) in KNOWN.items() if base.replace("-Italic", "") == f and l == name and c in cs and size <= top and w >= low])
                     if abs(off) > room: bad.append(f"{base} {w} at {size}: {c} ends {abs(off):.1f} {'past' if off > 0 else 'short of'} where it should at the {name}")
     return bad, n

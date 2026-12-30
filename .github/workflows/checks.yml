@@ -152,6 +152,8 @@ jobs:
             run: python tools/qa_lines.py
           - name: Even gaps, upright and slanted
             run: python tools/qa_rhythm.py
+          - name: No two characters touch
+            run: python tools/qa_touching.py
           - name: Clear in small text on a screen
             run: python tools/qa_small.py
           - name: Characters that share a shape match
@@ -265,6 +267,8 @@ jobs:
       - *python
       - *install
       - run: python tools/build_all.py
+      - name: No accented letter touches its neighbour
+        run: python tools/qa_touching.py --all
       - name: Are there new emoji?
         run: python tools/emoji_list.py --newer
         continue-on-error: true         # a warning, and unicode.org may be out of reach

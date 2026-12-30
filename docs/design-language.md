@@ -9,7 +9,7 @@ stops a build when one breaks a rule without a stated reason. Who decided what i
 
 <img src="language/one-pen.svg" alt="One pen" height="190">
 
-Every letter is drawn with one round pen, 72 thick in Regular. Level, upright and slanting strokes are equally thick, and ends are round.
+Every letter is drawn with one round pen, 72 thick in Regular. Level, upright and slanting strokes are equally thick, and ends are round. Headlines are the exception: from 48px up level strokes are thinner, by 14% in Regular.
 
 **Why:** Even strokes hold up at tiny sizes, where thin parts vanish first.
 
@@ -17,7 +17,7 @@ Every letter is drawn with one round pen, 72 thick in Regular. Level, upright an
 
 <img src="language/lines.svg" alt="Lines" height="190">
 
-Flat and pointed ends stand exactly on the line: 0, 562 for small letters, 700 for capitals, 750 for tall letters, −210 for tails. Curves end on it too.
+Flat and pointed ends stand exactly on the line: 0, 562 for small letters, 700 for capitals, 750 for tall letters, −210 for tails. Curves end on it too. Only in headlines, from 48px up, do curves go 9 past it.
 
 **Why:** Many fonts let curves dip past the line, so that they look as large as flat letters. On screen that shows as a step between t and h, so Arbux does not.
 
@@ -105,7 +105,7 @@ Capitals come in three widths: narrow (E F L), middle (H N U T, all 486) and wid
 
 <img src="language/bold.svg" alt="Bold" height="190">
 
-The pen grows from 72 to 128, and the letters get wider with it. Ends turn flat with Regular's corners, dots stay round, and curled marks and the bars of ħ and đ take only part of the weight. In a solid sign, such as an arrow or a chess piece, the edge moves as if a pen of that breadth drew it.
+The pen grows from 72 to 128, and the letters get wider with it. Ends turn flat with soft corners, dots stay round, and curled marks and the bars of ħ and đ take only part of the weight. In a solid sign, such as an arrow or a chess piece, the edge moves as if a pen of that breadth drew it.
 
 **Why:** All holes and gaps stay open, so bold stays as readable as Regular.
 

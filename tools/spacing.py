@@ -7,6 +7,7 @@ the space above an l's tail as part of the gap. The sidebearing is then set so e
 glyph shows the same amount of white space as a straight-sided reference (n or H).
 This is the same idea as the area method used by type designers, done automatically.
 """
+import math
 import numpy as np
 import skia
 from fontTools.pens.basePen import BasePen
@@ -204,7 +205,62 @@ def auto_kern(shapes, p, names, factor=0.7, minimum=20, small=None, script=None)
             else:
                 kerns.pop((a, b), None)
     import kern_review
-    return kern_review.apply(kerns, p.sb, p.W)
+    kerns = kern_review.apply(kerns, p.sb, p.W)
+    # Shapes that would touch, or nearly: a last push apart. The design for headlines takes 20 more off every pair than text does.
+    caps = {n for n in names if len(n) == 1 and n.isupper() or n in script and n not in small} | FIGS_
+    slashes = [n for n in ("slash", "backslash") if n in shapes and n not in prof]              # these get no other kerning
+    for n in slashes: prof[n] = _prof_arrays(shapes[n][0], shapes[n][1], lo, hi)
+    for a in names + slashes:
+        for b in names + slashes:
+            if apart(a, b) or a in MARKS and b in MARKS or a in slashes and b in slashes: continue
+            least = CAPITALS_APART + TIGHT if CAPITALS_APART and a in caps and b in caps else APART
+            need = least - near_by(prof[a], shapes[a][2], prof[b]) - kerns.get((a, b), 0)
+            if need > 1: kerns[(a, b)] = int(round((kerns.get((a, b), 0) + need) / 2) * 2)
+    # The 4 leans back over a comma or full stop before it (Roger, 2026-12-30: "Gap 100"; it was 10 in Regular)
+    if "four" in names:
+        for m in ("comma", "period"):
+            if m not in names: continue
+            have = shapes[m][2] - np.max(prof[m][1][np.isfinite(prof[m][1])]) + np.min(prof["four"][0][np.isfinite(prof["four"][0])]) + kerns.get((m, "four"), 0)
+            if have < 100 + TIGHT: kerns[(m, "four")] = int(round((kerns.get((m, "four"), 0) + 100 + TIGHT - have) / 2) * 2)
+    return kerns
+
+
+TIGHT = 20                 # units that text sizes take off every pair (TIGHTEN in build_var.py)
+APART = 40 + 22            # no pair of letters, figures or marks may come closer: 22 units are left in headlines
+CAPITALS_APART = 0         # Arbux Narrow: room between capitals and figures
+
+
+def near_by(left, advance, right, slack=8):
+    """The smallest gap between two shapes set side by side, looking a little up and down as well as level."""
+    r = advance - left[1]; l = right[0]; out = np.inf
+    for k in range(-slack, slack + 1, 2):
+        a, b = (r[k:], l[:len(l) - k]) if k >= 0 else (r[:k], l[-k:])
+        d = a + b; d = d[np.isfinite(d)]
+        if len(d): out = min(out, math.hypot(max(0, float(np.min(d))), k / SCALE) if np.min(d) > 0 else float(np.min(d)))
+    return out if np.isfinite(out) else 1e6
+
+
+AFTER_CARON = "aáäbcčdďeéěfghiíjkklĺľmnňoóôpqrŕřsštťuúůvwxyýzžABCDEFGHIJKLMNOPQRSTUVWXYZ,.;:!?'\"’”“‘)]-–"
+
+
+def carons(shapes, kerns, G, composite):
+    """ď ľ ť Ľ carry their mark at the right, where it ran into the next letter from Bold up. They keep the kerning of d l t L, plus the room the mark
+    needs (Roger, 2026-12-30: "Move the next letter away")."""
+    code = {u: n for n, (u, _) in reversed(list(G.items())) if u}; out = {}
+    prof = {}
+    def of(n):
+        if n not in prof: prof[n] = _prof_arrays(shapes[n][0], shapes[n][1], -330, 1075)
+        return prof[n]
+    for c in "ďľťĽ":
+        a = code[ord(c)]
+        if a not in shapes: continue
+        for o in dict.fromkeys(AFTER_CARON):
+            b = code.get(ord(o))
+            if b not in shapes: continue
+            base = kerns.get((composite.get(a, a), composite.get(b, b)), 0)
+            need = 45 + TIGHT - near_by(of(a), shapes[a][2], of(b)) - base
+            out[(a, b)] = int(round((base + max(0, need)) / 2) * 2)
+    return out
 
 
 NEAREST = False

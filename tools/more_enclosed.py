@@ -140,6 +140,17 @@ for _i, _c in enumerate(CAPS):
     outlined(0x24D0 + _i, in_circle([_c.lower()], 0.54, low_mid))
     black(0x1F150 + _i, black_circle([_c]))
 outlined(0x24EA, in_circle(["zero"]))
+
+
+def _info(P):
+    """ⓘ: the information button of apps, so it follows the weight like other signs; its dot keeps clear of the ring (Roger, 2026-12-30)."""
+    cy, r = size(P); w = INFO(P.W) / 2; rx = min(r, P.mono_room / 2 - w) if getattr(P, "mono_room", None) else r
+    d = max(w * 1.3, 48); air = 34; top = cy + r - w - air - 2 * d              # from the top: ring, air, dot, air, stem
+    return [ring(rx, cy, rx, r, 2.0), Dot(rx, top + d, d), S(rx, cy - r * 0.46).L(rx, top - air - w)]
+
+
+INFO = lambda W: W * extras.wscale("uni24D8", W)
+symbols.sym(0x24D8, "R", "R")(_info); extras.WSCALE.pop("uni24D8"); extras.SYM_CAP["uni24D8"] = 72; extras.SYM_RATE["uni24D8"] = 0.3
 for _i in range(1, 11):
     outlined(0x24F4 + _i, in_circle(num(_i), double=True), 0.72)
     black(0x2775 + _i, black_circle(num(_i)))

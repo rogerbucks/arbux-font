@@ -4,12 +4,13 @@
 Negated signs are their plain sign plus a slash; arrows are drawn once pointing right and turned.
 Imported in glyphs.py after more_marks.py; registers into glyphs.G.
 """
+import copy
 import math
 import skia
 import extras
 import symbols
 from accents import name_of, _bounds, _shift
-from glyphs import G, S, Dot, m, cm, ring, mirror_x, rotate180, pr, clear, comma_strokes
+from glyphs import G, S, Dot, m, cm, ring, mirror_x, rotate180, pr, clear, comma_strokes, high_comma
 from more_letters import NEW, SHARE, B, over, rev, turn, x1, _mid, slash
 from symbols import ax, poly, arc, circle, xform, _tilde_line, filled_poly
 
@@ -17,11 +18,18 @@ CAP = 96             # bold stroke of the small signs and arrows: 128 would clos
 CAP_CUT = 84         # with a slash through them
 
 
+# arrows with several heads, tails or strokes: the larger head of 2026-12-30 closed their gaps in bold, so they keep a smaller one
+SMALL_HEADS = {*range(0x21F9, 0x2200), *range(0x2902, 0x2906), *range(0x290C, 0x2911), 0x2914, *range(0x2917, 0x2921), 0x297A, 0x2B44, *range(0x2B30, 0x2B3D), 0x2B5F,
+               0x2B6C, 0x2B70, 0x2B72, 0x2B92, 0x2B93, 0x27F4, 0x27FF, 0x21F4}
+
+
 def add(uv, fn, ls="O", rs="O", busy=False, w=None, cap=None):
     """busy: many parts close together, so its bold stroke stops growing early. cap: another stopping point."""
     n = name_of(uv)
     if n in G:
         raise KeyError(f"{uv:04X} is already in the font")
+    if uv in SMALL_HEADS:
+        whole = fn; fn = lambda P: (lambda Q: (setattr(Q, "head", 0.40), whole(Q))[1])(copy.copy(P))
     symbols.sym(uv, ls, rs)(fn)
     NEW.add(n)
     if busy or cap:
@@ -63,7 +71,7 @@ _hb = lambda P, w, y: [S(0, y).L(w, y)]
 add(0x2015, lambda P: _hb(P, P.nw * 2.75, P.xh * 0.48))
 add(0x2016, lambda P: B("bar", P) + _shift(B("bar", P), max(gap(P), P.nw * 0.36)), "S", "S")
 add(0x2017, lambda P: _hb(P, P.nw * 0.95, P.desc * 0.40) + _hb(P, P.nw * 0.95, P.desc * 0.40 - gap(P)), "S", "S")
-_rev9 = lambda P: mirror_x(comma_strokes(P, P.cap - P.w * 2.3), 0)
+_rev9 = lambda P: mirror_x(high_comma(P), 0)
 add(0x201B, _rev9, "S", "S")
 add(0x201F, lambda P: _rev9(P) + _shift(_rev9(P), P.W * 2.6), "S", "S")
 _tri = lambda P, s, right=True: (lambda y: [(0, y + s * 0.58), (s, y), (0, y - s * 0.58)] if right else [(s, y + s * 0.58), (0, y), (s, y - s * 0.58)])(ax(P))
@@ -210,7 +218,7 @@ add(0x20BF, lambda P: B("B", P) + [S(x, y).L(x, y + d * P.cap * 0.10) for x in (
 add(0x20C0, lambda P: (lambda k: xform(B("c", over(P, xh=P.cap * 0.80)), 1, 1, 0, P.cap * 0.20) + [S(0, P.w).L(P.nw * 0.86, P.w)])(0), "R", "O")
 
 # ================================================================ arrows: all drawn pointing right around (0, 0), then turned
-LEN = 1.25
+LEN = 1.35            # it was 1.25 (Roger, 2026-12-30: arrows a little longer, with a larger head)
 
 
 def shaft(P, a=-1.0, b=1.0, y=0.0):
@@ -218,13 +226,13 @@ def shaft(P, a=-1.0, b=1.0, y=0.0):
     return S(h * a, y).L(h * b, y)
 
 
-def head(P, x=1.0, k=0.34, y=0.0, side=0):
+def head(P, x=1.0, k=None, y=0.0, side=0):
     """Open arrowhead with its tip at x (in half lengths). side: 1 or -1 keeps only one barb."""
-    h = P.nw * LEN / 2 * x; q = P.nw * k
+    h = P.nw * LEN / 2 * x; q = P.nw * (k or symbols.head_size(P))
     return [S(h - q * 0.77, y + s * q * 0.64).L(h, y) for s in ((1, -1) if not side else (side,))]
 
 
-def tick(P, x, k=0.24, y=0.0):
+def tick(P, x, k=0.36, y=0.0):
     h = P.nw * LEN / 2 * x
     return S(h, y - P.nw * k).L(h, y + P.nw * k)
 
@@ -371,7 +379,7 @@ def _dashed(P):
 
 
 arrows({L: 0x21E0, U: 0x21E1, D: 0x21E3}, _dashed)
-arrows({R: 0x21E5, L: 0x21E4}, lambda P: [shaft(P), tick(P, 1, 0.30)] + head(P))
+arrows({R: 0x21E5, L: 0x21E4}, lambda P: [shaft(P), tick(P, 1, 0.44)] + head(P))
 
 
 def _white(P, tail=0, k=1.0):
@@ -431,7 +439,7 @@ arrows({R: 0x21FE, L: 0x21FD}, lambda P: [_open_head(P), shaft(P, -1, 1 - P.nw *
 arrows({R: 0x21FF}, lambda P: (lambda q: [_open_head(P)] + rot([_open_head(P)], 180) + [shaft(P, -1 + q, 1 - q)])(P.nw * 0.44 * 0.9 / (P.nw * LEN / 2)))
 
 # ================================================================ mathematical operators. (0, 0) is the axis; mk moves them there
-RR = 0.34                                                              # half width of a relation sign, as in + = <
+RR = 0.493                                                             # half width of a relation sign, as in + = <
 
 
 def mk(uv, fn, **kw):
@@ -607,7 +615,7 @@ rows = lambda *r: (lambda P: stack(P, *r))
 rel(0x2242, rows("-", "~")); rel(0x2243, rows("~", "-")); ndrawn(0x2244, 0x2243)
 rel(0x2245, rows("~", "-", "-")); ndrawn(0x2247, 0x2245)
 mk(0x2246, lambda P: (lambda st: st + [(lambda g_: S(-r_(P) * 0.34, -g_ * 1.75).L(r_(P) * 0.34, g_ * 0.42))(max(P.xh * 0.23, gap(P) * 1.02))])(stack(P, "~", "-", "-")))
-SHAPES[0x2248] = lambda P: _shift(B("approxequal", P), -P.nw * 0.35, -ax(P)); ndrawn(0x2249, 0x2248)
+SHAPES[0x2248] = lambda P: _shift(B("approxequal", P), -P.nw * RR, -ax(P)); ndrawn(0x2249, 0x2248)
 rel(0x224A, rows("~", "~", "-"), busy=True); rel(0x224B, rows("~", "~", "~"), busy=True); rel(0x224C, rows("s", "-", "-"))
 
 
@@ -800,7 +808,7 @@ mk(0x22D4, lambda P: cup(P, down=True, w=1.05) + [S(0, r_(P) * 1.55).L(0, -r_(P)
 mk(0x22D5, lambda P: eq(P) + [S(s * max(gap(P) / 2, r_(P) * 0.30), P.cap * 0.42).L(s * max(gap(P) / 2, r_(P) * 0.30), -P.cap * 0.42) for s in (1, -1)], busy=True)
 _ltd = lambda P, q: (lambda s: lt(P, right=q, h=0.95, k=1.1) + [dot(P, s * (r_(P) * 1.10 + P.w * 0.9), 0)])(-1 if q else 1)
 mk(0x22D6, lambda P: _ltd(P, False)); mk(0x22D7, lambda P: _ltd(P, True))
-_vm = lambda P, q: (lambda d: sum((_shift(lt(P, 0, q, 0.92, 0.80), i * d) for i in (-1, 0, 1)), []))(max(gap(P) * 1.5, r_(P) * 0.95))
+_vm = lambda P, q: (lambda d: sum((_shift(lt(P, 0, q, 0.92, 0.55), i * d) for i in (-1, 0, 1)), []))(max(gap(P) * 1.5, r_(P) * 0.95))
 mk(0x22D8, lambda P: _vm(P, False), busy=True); mk(0x22D9, lambda P: _vm(P, True), busy=True)
 
 

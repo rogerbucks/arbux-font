@@ -50,7 +50,7 @@ def params(wght, opsz):
 
 
 def outline(mod, name, st, p, wght, opsz):
-    R = (bv.CORNER_W if wght > 400 else bv.WGHT[400]) + bv.WADD[opsz]
+    R = bv.corner(p.W) if wght > 400 else p.W
     vs.SMOOTH_ENDS = False; vs.BENDS = True; vs.LEANING = getattr(mod, "LEANING", 0); vs.FOLD = getattr(mod, "FOLD", False)
     return vs.planned((mod.__name__, name), st, p.W, regular=R)
 

@@ -1,7 +1,7 @@
-"""Drawing kit for Arbux Colour: flat-colour emoji with an outline in the text colour (style A, docs/design-spec.md).
+"""Drawing kit for Arbux Colour: flat-colour emoji with a dark outline (style A, docs/design-spec.md).
 
 An emoji is a list of parts, back to front, drawn round (0, 0) in a box of about 660 x 660 units:
-    body(area, "red")     a coloured shape with a rim in the text colour, so it stays clear on light and dark
+    body(area, "red")     a coloured shape with a dark rim (rim_of)
     on(area, "ink")       a flat detail on top of a body, no rim. Dark details use "ink", never the text colour
     text(area)            lines in the text colour, for parts that stand free of any body
 Register one with e("🔒", lambda: [...]). "skin" (and "skinb" for a second person) gives the emoji its
@@ -18,13 +18,16 @@ PAL = dict(red="D23B30", orange="D9731F", yellow="FFC83D", green="1F8F55", blue=
            dark="4A535E", rose="F7B4C4", cream="FFF0CF", teal="1E8E96", wine="8C2A3C", gold="E0A21B", navy="2B4A86",
            forest="1C6B41", peach="F2A65E", lilac="C9B2EA", mint="A9DDC0",
            skin="FFC83D", skin1="F7D9BC", skin2="E8BC93", skin3="C98F62", skin4="A86B43", skin5="8A5536",
-           hair="5A3826", skinb="FFC83D")
+           hair="5A3826", skinb="FFC83D", soft="7A8490")
 NAMES = list(PAL)                             # the order is the font's palette: only add at the end
 TEXT = 0xFFFF
+NIGHT = {"ink", "dark", "navy", "wine", "hair"}     # colours so dark that their outline is "soft" grey: with a dark one they would vanish on a dark page
 LIGHT = {"white", "yellow", "pale", "sky", "tan", "rose", "cream", "peach", "lilac", "mint", "lime", "skin", "skinb", "gold"}
-RIM = 42                                      # outline width: two thirds of a pixel in 16px text
+RIM = 42                                      # outline width, before EMOJI_SIZE: just under a pixel in 16px text
 MID = 350                                     # height of the middle of an emoji: half the capitals
 ADVANCE = 760
+EMOJI_SIZE = 1.25                             # emoji are drawn as tall as a capital, then made this much larger (Roger, 2026-12-30). Tiles, cards and chess pieces are not
+rim_of = lambda c: "soft" if c in NIGHT else "ink"      # an outline is dark on every page: in the text colour it was white on a dark one (Roger, 2026-12-30: "I don't think they go well")
 EMOJI = {}                                    # characters -> function that returns the parts
 
 
@@ -163,7 +166,7 @@ def layers(parts, signs=False):
         elif p[0] == "on":
             out.append((p[1], p[2], LINES if (signs or p[2] in ("ink", "dark")) and p[1].box not in edges else last or STILL))
         else:
-            fill = p[1].shrink(p[3]); out += [(p[1], None, STILL), (fill, p[2], p[3])]
+            fill = p[1].shrink(p[3]); out += [(p[1], rim_of(p[2]), STILL), (fill, p[2], p[3])]
             last = (fill, p[3]) if fill.contours() else None      # a detail that ends at this rim, such as the stripe of a flag, moves with it
     return [x for x in out if x[0].contours()]
 

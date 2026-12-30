@@ -35,6 +35,7 @@ import more_marks as mm
 from more_grid import FIXED, GRID, UPRIGHT
 from solid import Cut
 import features
+import headline
 import local_forms
 from extras import WSCALE, wscale
 
@@ -46,7 +47,7 @@ TIGHTEN = 0.02                     # em removed per glyph at >= 16px (Roger: D a
 # Mono matches (Roger 2026-12-22, "Yes, match Sans").
 WGHT = {200: 48, 400: 72, 800: 128}
 MONO_WGHT = WGHT
-CORNER_W = 66                      # bold corner size: the old Regular's, so ExtraBold is unchanged
+corner = vs.corner                 # how round the ends of a stroke are
 # Small sizes (Roger 2026-12-22, Option 2 shapes): tall letters (h d l) stand taller and small letters a little
 # lower, so h is not read as n below 16px.
 OPSZ = {16: {}, 72: {}, 10: dict(xh=578, asc=775), 5: dict(xh=590, asc=800, desc=MICRO["desc"])}
@@ -115,7 +116,7 @@ SLANT = 12.0                        # degrees (was 9: too upright in v w x z e o
 def reference(W, italic=False):
     """Optical spacing + kerning of the airy Text design at stroke W (the static build)."""
     extra = ITALIC if italic else {}
-    bp.build("B", over=dict(AIRYK, W=W, regular=W if W <= WGHT[400] else CORNER_W, **weight_params(W), **extra), tag=f"VarRef{'It' if italic else ''}{round(W)}",
+    bp.build("B", over=dict(AIRYK, W=W, regular=corner(W), **weight_params(W), **extra), tag=f"VarRef{'It' if italic else ''}{round(W)}",
              out=f"{OUT}/ref")
     return dict(metrics=dict(bp.LAST["metrics"]), kerns=dict(bp.LAST["kerns"]), space=bp.LAST["space"])
 
@@ -195,9 +196,14 @@ def master(wght, opsz, ref, kern_pairs, italic=False, grade=0):
         lean = italic and name not in GRID and name not in UPRIGHT
         if name in takes_accents:
             anchors[name] = anchor(st, p, name)
-        R = (CORNER_W if wght > 400 else WGHT[400]) + WADD[opsz] + thin
-        cs = vs.planned(("sans", italic, name), slant(st, p) if lean else st, W * wscale(name, W),
-                        regular=R * wscale(name, R), slant=SLANT if lean else 0)
+        sw = W * wscale(name, W); drawn = slant(st, p) if lean else st
+        R = corner(sw) if wght > 400 else sw
+        if opsz == 72 and headline.corrected(name, uni) and headline.drawable(st):
+            base = COMPOSITE.get(name, name); marks_ = len(st) - len(G[base][1](p)[0]) if name in COMPOSITE else 0
+            drawn, k, lean_ = headline.adjust(drawn, p, sw, wght, headline.small(name, uni), SLANT if lean else 0, max(0, marks_))
+            cs = headline.squashed(vs.planned(("sans", italic, name), drawn, sw, regular=R, slant=lean_), k)
+        else:
+            cs = vs.planned(("sans", italic, name), drawn, sw, regular=R, slant=SLANT if lean else 0)
         xmin, ymin, xmax, ymax = vs.bounds(cs)
         adv0, lsb0, w0 = ref["metrics"][name]
         if name in GRID:

@@ -15,7 +15,8 @@ from build_colour import OUT, ROOT, TONES, VS15, VS16, games, wanted, web_codes
 from emoji_list import version
 
 # Regular alone, and every weight in one file: the other weights take about 430 KB (2026-12-30).
-LIMIT_KB = {"ArbuxColour-Regular": 600, "ArbuxColour[wght]": 1030}      # 1,923 emoji, 2,040 skin-tone versions, 143 game tiles, 81 playing cards and 14 chess pieces
+# Raised by 10 and 30 KB on 2026-12-30: emoji are 25% larger (Roger), so their curves need larger numbers. The drawings are the same.
+LIMIT_KB = {"ArbuxColour-Regular": 610, "ArbuxColour[wght]": 1060}      # 1,923 emoji, 2,040 skin-tone versions, 143 game tiles, 81 playing cards and 14 chess pieces
 CLEAR = 0.33             # share of its area that a colour keeps in the thickest and thinnest outlines
 FRANCE = "BL CP FR GF GP MF NC PM RE WF YT"
 SAME = [FRANCE.split(), ["NO", "BV", "SJ"], ["AU", "HM"], ["US", "UM"], ["IO", "DG"], ["NL", "BQ"], ["ES", "EA"], ["ID", "MC"], ["RO", "TD"]]     # flags that are, or look, the same

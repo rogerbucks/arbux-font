@@ -26,7 +26,7 @@ solid = lambda c, rim=36: lambda a: [body(a, c, rim)]                           
 flat = lambda c: lambda a: [on(a, c)]                                                  # thin lines, in a colour that shows on light and dark
 cutout = lambda c, inner="white", rim=36: lambda a: [body(filled(a), c, rim), on(filled(a) - a, inner)]          # holes get a colour
 drawn = lambda c, w=60, d="ink": lambda a: [body(filled(a), c, w), on(a & filled(a).shrink(w + 6), d)]            # an outlined drawing
-fill = lambda c: lambda a: [on(filled(a).shrink(22), c), text(a)]                      # the same, details in the text colour
+fill = lambda c: lambda a: [on(filled(a).shrink(22), c), on(a, "ink")]                 # the same, with the drawing's own lines
 plain = lambda a: [text(a)]
 
 
@@ -56,7 +56,7 @@ sign("♥❤❣♦⭕", solid("red")); sign("❌", solid("red")); sign("♠♣�
 sign("★⚡✨", solid("yellow")); sign("☄", solid("orange", 24)); sign("⛩", solid("red", 22)); sign("⛺", solid("orange", 30)); sign("✈", solid("blue", 26))
 sign("⚙", solid("grey")); sign("⛔", cutout("red")); sign("⛑☎", cutout("red", rim=26)); sign("⛽", cutout("red", rim=26)); sign("⛰", cutout("grey", rim=30))
 sign("☺☹", drawn("yellow", 58)); sign("⚽⚾", drawn("white", 50)); sign("⚠", drawn("yellow", 72)); sign("⌨", drawn("pale", 62)); sign("⛄☃", drawn("white", 50))
-sign("⭐", fill("yellow")); sign("☁", fill("blue")); sign("✉", fill("orange")); sign("⚰", fill("brown")); sign("⚱", fill("orange"))
+sign("⭐", fill("yellow")); sign("✉", fill("orange")); sign("⚰", fill("brown")); sign("⚱", fill("orange"))
 sign("⌛⏳", fill("sky")); sign("❔❕", fill("pale")); sign("⌚", fill("blue")); sign("⚗", fill("teal"))
 sign("⚓❄", flat("blue")); sign("⛓", flat("grey")); sign("⚖", flat("orange")); sign("⚜", flat("orange")); sign("♨✂", flat("red")); sign("➰➿", flat("purple"))
 sign("‼⁉❓❗", flat("red")); sign("➕➖➗✖🟰", flat("blue")); sign("⛲", flat("blue")); sign("©®™", plain); sign("✓", flat("green")); sign("✗", flat("red")); sign("✘", solid("red"))

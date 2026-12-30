@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from multiprocessing import get_context
 from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 import glyphs                                # first: it loads the modules that add letters to it
-import accents, build_var as bv, extras, features, scripts, webfonts
+import accents, build_var as bv, extras, features, scripts, spacing, webfonts
 import more_marks as mm
 
 LETTERS = 0.80       # width of the letters, as a share of Arbux Sans
@@ -97,6 +97,8 @@ def wide_map(finalize):
 
 def main(italic=False):
     trim(); keep_width(dict(bv.AIRYK)); bv.WGHT[800] = HEAVIEST
+    bv.LARGE_TIGHTEN = 0                 # large sizes keep the spacing of text: tightened, L and I touched (Roger, 2026-12-30: "Looser everywhere")
+    spacing.CAPITALS_APART = 70          # and capitals keep this much between them
     bv.FAMILY = "Arbux Narrow"; bv.finalize = wide_map(bv.finalize)
     accents.SIDE_ROOM = 42
     bv.AIRYK.update(nw=bv.AIRYK["nw"] * LETTERS, capw=bv.AIRYK["capw"] * LETTERS, sb=bv.AIRYK["sb"] * SIDES)

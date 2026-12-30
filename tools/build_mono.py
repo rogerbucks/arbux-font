@@ -156,6 +156,14 @@ def shorter(path, k):
     return out
 
 
+CAPITALS = (104, 112)      # strokes of capitals in ExtraBold: from 98 to 128 before, so words looked patchy (Roger, 2026-12-30: "Nearly even")
+
+
+def capital(name):
+    u = (G.get(name) or G.get(name.split(".")[0]) or (None,))[0]
+    return u is not None and u < 0x2000 and unicodedata.category(chr(u)) == "Lu"
+
+
 def line_room(name, st, W):
     """Widest a glyph's centre lines may be: the cell less its sides and one stroke. Characters of the wide Unicode coverage
     count the stroke they are really drawn with. Solid pictures (tools/solid.py) have none: they are finished outlines, as large in every weight."""
@@ -187,7 +195,9 @@ def fitted(name, st, p, W, base):
     if x1 - x0 > room and name not in GRID and name not in mm.MARKS and FIXED.get(name, (1, 0.5))[1] is not None:
         f = room / (x1 - x0)
         sw, st = thinner(squeeze(st, f, x0), f, W, base)
-        if sw != W: st = full_height(like, st, p, (W - sw) * wscale(like, W, mono=True) / 2)
+    if capital(like) and W > base and all(isinstance(s, S) and not isinstance(s, Cut) for s in st):
+        lo, hi = (base + (W - base) * (v - 72) / 56 for v in CAPITALS); sw = min(hi, max(sw, min(lo, sw + (W - base) * 6 / 56)))
+    if sw != W: st = full_height(like, st, p, (W - sw) * wscale(like, W, mono=True) / 2)
     if not nm: return st, sw, name
     tail = "\u0328" in decomposed(name)
     for low in (False, True):
@@ -227,9 +237,8 @@ def master(wght, opsz, italic=False, grade=0):
         lean = italic and name not in GRID and name not in UPRIGHT
         if lean:
             st = bv.slant(st, p)
-        R = (bv.CORNER_W if wght > 400 else bv.MONO_WGHT[400]) + bv.WADD[opsz] + thin
-        cs = vs.planned(("mono", italic, name), st, sw * wscale(scale_as, sw, mono=True),
-                        regular=R * wscale(scale_as, R, mono=True), slant=bv.SLANT if lean else 0)
+        aw = sw * wscale(scale_as, sw, mono=True); R = bv.corner(aw) if wght > 400 else aw
+        cs = vs.planned(("mono", italic, name), st, aw, regular=R, slant=bv.SLANT if lean else 0)
         bx0, by0, bx1, by1 = vs.bounds(cs)
         side = FIXED.get(name, (1, 0.5))[1]
         dx = cells(name) / 2 if side is None else cells(name) * side - (bx1 - bx0) / 2 - bx0

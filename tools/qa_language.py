@@ -81,7 +81,7 @@ FAMILIES = [        # (what, the letters, what is measured)
     ("opening of the round capitals", "CƆ€", gap), ("opening of the round small letters", "cɔ", gap),
     ("bar of the straight capitals", "EHÆ", lambda c, p: (level(c, p, 0.45, 0.6),)), ("bar in the middle of round capitals", "ΘЭЄ", lambda c, p: (level(c, p, 0.45, 0.6),)),
     ("bar of tall letters", "ħđƀђћ", lambda c, p: (level(c, p, 0.7, 0.95),)), ("bar of f and t", "ft", lambda c, p: (level(c, p, 0.7, 1.0),)),
-    ("dot of i and j", "ijі", dots), ("dot of the punctuation", ".:;!?…", dots), ("width of H N U T", "HNUTИП", lambda c, p: (size(c, p)[0],)),
+    ("dot of i and j", "ijі", dots), ("dot of the punctuation", ".:!?…", dots), ("dot with a tail, a little smaller in bold", ",;’", dots), ("width of H N U T", "HNUTИП", lambda c, p: (size(c, p)[0],)),
     ("width of the figures 6 8 9", "689", lambda c, p: (size(c, p)[0],)), ("width of the figures 2 and 4", "24", lambda c, p: (size(c, p)[0],)),
 ]
 TURNED = {"И": ("N", "mirror"), "Я": ("R", "mirror"), "ʌ": ("v", "turn"), "Λ": ("V", "turn")}
@@ -121,7 +121,7 @@ def beside(c, wght, opsz, lean):
     wp = bv.weight_params(bv.WGHT[wght]); W = bv.WGHT[wght] + bv.small_add(wght, opsz)
     if "xh" in bv.OPSZ[opsz]: wp["xh"] = bv.OPSZ[opsz]["xh"] + (wp["xh"] - bv.AIRYK["xh"])
     p = P(**dict(bv.AIRYK, **dict(bv.OPSZ[opsz], **wp), W=W, air=bv.small_air(wght, opsz), **(bv.ITALIC if lean else {})))
-    st = G[CODE[c]][1](p)[0]; R = (bv.CORNER_W if wght > 400 else bv.WGHT[400]) + bv.WADD[opsz]
+    st = G[CODE[c]][1](p)[0]; R = bv.corner(W) if wght > 400 else W
     path = pathops.Path()
     vs.draw(vs.slim_contours(bv.slant(st, p) if lean else st, W, regular=R, slant=bv.SLANT if lean else 0), path.getPen(), nd=2)
     path.simplify(); top = p.cap if c.isupper() else p.xh; marks = []
