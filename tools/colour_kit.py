@@ -42,8 +42,9 @@ def flat_list(parts):
 # ---------------------------------------------------------------- parts
 body = lambda a, c, rim=RIM: ("body", a, c, rim)
 on = lambda a, c: ("on", a, c)
+still = lambda a, c: ("on", a, c, 0)               # a detail that is the same in every weight, such as the pips of a domino
 text = lambda a: ("text", a)
-bit = lambda a, c, w=24: [on(a, "ink"), on(a.shrink(w), c)]        # a small coloured piece on a body, with a dark edge
+bit = lambda a, c, w=24: [on(a, "ink"), ("on", a.shrink(w), c, w)]  # a small coloured piece on a body, with a dark edge
 
 
 def change(parts, fn):
@@ -145,17 +146,26 @@ def filled(a):
 
 
 # ---------------------------------------------------------------- finished layers
-def layers(parts):
-    """(area, colour name or None for the text colour), back to front."""
-    out = []
-    for p in parts:
+STILL, LINES = "still", "lines"               # how a layer follows the weight: not at all, or with thinner and thicker lines. A number: the width of its rim
+
+
+def layers(parts, signs=False):
+    """(area, colour name or None for the text colour, how it follows the weight), back to front.
+    signs: coloured and white lines follow the weight too, as in ♀ on its plate and in 🀇."""
+    out = []; last = None; edges = [p[1].box for p, q in zip(parts, parts[1:]) if p[0] == q[0] == "on" and len(q) > 3 and q[3]]      # the dark edge of a bit()
+    for i, p in enumerate(parts):
         if p[0] == "text":
-            out.append((p[1], None))
+            out.append((p[1], None, LINES))
+        elif len(p) > 3 and p[0] == "on" and not p[3]:
+            out.append((p[1], p[2], STILL))
+        elif len(p) > 3 and p[0] == "on":            # the colour of a bit(): the rim as it is now, after any scaling
+            out.append((p[1], p[2], max(1, p[1].box[0] - parts[i - 1][1].box[0]) if p[1].contours() else STILL))
         elif p[0] == "on":
-            out.append((p[1], p[2]))
+            out.append((p[1], p[2], LINES if (signs or p[2] in ("ink", "dark")) and p[1].box not in edges else last or STILL))
         else:
-            out += [(p[1], None), (p[1].shrink(p[3]), p[2])]
-    return [(a, c) for a, c in out if a.contours()]
+            fill = p[1].shrink(p[3]); out += [(p[1], None, STILL), (fill, p[2], p[3])]
+            last = (fill, p[3]) if fill.contours() else None      # a detail that ends at this rim, such as the stripe of a flag, moves with it
+    return [x for x in out if x[0].contours()]
 
 
 def one_colour(parts):

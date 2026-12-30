@@ -174,12 +174,21 @@ class Outline:
             d[rows[i]] = self._even(self.contours[i], np.minimum(d[rows[i]], most))
         return d
 
-    def like(self, whole, d, x, y):
-        """The moves of a piece cut out of a larger shape, which stands at x, y in it: those of the whole shape in the same places."""
-        out = np.zeros(self.own.max() + 1)
+    def pulled(self, by, keep):
+        """The moves for a colour inside a rim, whose edges all move out by the same amount, or in (below 0). It keeps this share of its width."""
+        d = np.zeros(len(self.thick)); at = 0
+        for c in self.contours:
+            r = slice(at, at + len(c)); at += len(c)
+            d[r] = max(by, -(1 - keep) * _share(self.thick[r], np.array([_length(s) for s in c]), 0.15) / 2)
+        return d
+
+    def like(self, whole, d, x, y, near=8, least=0):
+        """The moves of a piece cut out of a larger shape, which stands at x, y in it: those of the whole shape in the same places.
+        A contour with less than this share of the area of the whole stays as it is."""
+        out = np.zeros(self.own.max() + 1); small = [abs(_area(c)) < least * max(abs(_area(o)) for o in whole.contours) for c in self.contours for _ in c]
         for j in range(len(out)):
             p = self.p[self.own == j]; p = p[len(p) // 2] + (x, y); q = ((whole.p - p) ** 2).sum(1); i = q.argmin()
-            out[j] = d[whole.own[i]] if q[i] < 64 else 0
+            out[j] = d[whole.own[i]] if q[i] < near * near and not small[j] else 0
         return out
 
     def _broad(self, c, r, ln):

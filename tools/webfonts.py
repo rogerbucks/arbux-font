@@ -149,9 +149,10 @@ def css(path, font):
         faces.append(f"@font-face {{\n  font-family: 'Arbux {fam}';\n  src: url('../fonts/variable/{file}') format('woff2-variations');\n"
                      f"  font-weight: 200 800;\n  font-style: {style};\n  font-display: swap;\n  unicode-range: {unicode_range(codes)};\n}}\n")
     from build_colour import web_codes
-    for style in ("normal", "italic"):                       # the same file for both, so that a browser doesn't slant or thicken it
-        faces.append(f"@font-face {{\n  font-family: 'Arbux Colour';\n  src: url('../fonts/colour/ArbuxColour-Regular.woff2') format('woff2');\n"
-                     f"  font-weight: 200 800;\n  font-style: {style};\n  font-display: swap;\n  unicode-range: {unicode_range(web_codes())};\n}}\n")
+    # Most text is Regular: it gets a file of half the size. The same files for both styles, so that a browser doesn't slant them.
+    for style, (weight, file, kind) in product(("normal", "italic"), (("400", "ArbuxColour-Regular", "woff2"), ("200 399", "ArbuxColour[wght]", "woff2-variations"), ("401 800", "ArbuxColour[wght]", "woff2-variations"))):
+        faces.append(f"@font-face {{\n  font-family: 'Arbux Colour';\n  src: url('../fonts/colour/{file}.woff2') format('{kind}');\n"
+                     f"  font-weight: {weight};\n  font-style: {style};\n  font-display: swap;\n  unicode-range: {unicode_range(web_codes())};\n}}\n")
     open(path, "w").write(text.split(a)[0] + a + "".join(faces) + b + text.split(b, 1)[1])
 
 

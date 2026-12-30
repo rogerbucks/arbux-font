@@ -53,7 +53,7 @@ This page describes the fonts in this repository. The newest download can be a v
   <img src="docs/readme/colour-light.svg" width="880" alt="Four rows of emoji in flat colours with a clear outline: smileys, hands and people with different skin tones, animals, food, travel, objects, signs and flags.">
 </picture>
 
-Arbux Colour is a separate font, so nothing changes unless you ask for it: `font-family: "Arbux Colour", "Arbux Sans", sans-serif`.
+Arbux Colour is a separate font, so nothing changes unless you ask for it. Its outlines get thinner and thicker with the text: `font-family: "Arbux Colour", "Arbux Sans", sans-serif`.
 
 ## Arbux Mono, for code
 

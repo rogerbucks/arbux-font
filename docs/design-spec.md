@@ -236,7 +236,7 @@ stay in force where these don't change them.
 - 💡 **Claude, 2026-12-28 (review of 0.500):** shapes that change unevenly between weights. fontTools' check flags 12 in Sans (ѵ, ⑮, ⋐ ⋑ ⋒ ⋓, 🆠 and five rare phonetic and sign letters). Each was drawn at 400, 500, 550, 600, 650, 700 and 800: none shows a kink or a thin spot. Nothing was changed.
 - ✅ **Roger, 2026-12-22 (book test, Option 3):** Sans is slightly bolder at every size. Regular looks as the old 440 did (stroke 72, was 66) and Light as the old 240; ExtraBold is unchanged and the weights between follow. Mono matches Sans (✅ Roger, 2026-12-22: "Yes, match Sans"), keeping its fixed character width.
 - ✅ **Roger, 2026-12-30:** every set of characters follows the weight, not only letters and figures. "Is there any reason that numbers, symbols, edges etc
-  shouldn't be glyph based with weight levels?" There was none. Built 2026-12-30, except Arbux Colour.
+  shouldn't be glyph based with weight levels?" There was none. Built 2026-12-30.
 
   | Set | From Light to ExtraBold | Decided by |
   |---|---|---|
@@ -246,7 +246,7 @@ stay in force where these don't change them.
   | Mathematical alphabets | They move together: bold 𝐀 is clearly bolder than plain 𝖠 at every weight, so each still reads as itself. Strokes from Light to ExtraBold (💡 Claude): plain 48, 72, 104; bold 92, 120, 138. Bold A and 4 have a lower level stroke and stand wider, so their hole stays large: "I don't want it to look like an arrow" (Roger) | ✅ Roger, 2026-12-30 |
   | Pictures and blocks of old computers | Lines get bolder and still join up with their neighbours | ✅ Roger, 2026-12-30 |
   | Solid blocks of old computers | No change: they fill their part of the cell exactly | 💡 Claude's reading of the row above |
-  | Arbux Colour | 🚧 In progress. Weights too, as the last step. Bold outlines must leave the colours clear | ✅ Roger, 2026-12-30 |
+  | Arbux Colour | Weights too. Bold outlines leave the colours clear | ✅ Roger, 2026-12-30 |
 
 - 💡 **Claude, 2026-12-30:** how it is done (`tools/weights.py`). Such a shape is drawn once, and its edges then move in or out by half of what its lines lose or gain, so
   every weight has the same points. Against the drawing, lines are 0.67, 1 and 1.6 times as thick in ExtraLight, Regular and ExtraBold. Tiles, cards and chess
@@ -433,6 +433,9 @@ small print values. None of them has been tested with readers. Sizes are at 100%
   star. In Sans and Mono they stay in one colour.
 - 💡 **Claude, 2026-12-25:** coloured cards, 🃏 included, are as high as a capital letter, so that the ranks read in a line of text.
 - 💡 **Claude:** never slanted. ✅ **Roger, 2026-12-30:** weights here too, as the last step (section 4). It had one weight, because a bold outline can swallow the colour.
+- 💡 **Claude, 2026-12-30:** the outline gets thinner and thicker with the text, 0.62 and 1.45 times as thick in ExtraLight and ExtraBold, and 1.2 in tiles and cards, whose colours are small.
+  It takes the room from the colour inside, so an emoji stays as large, and each colour keeps at least a third of its area. There are two web files: one for Regular (about 550 KB), which most pages need, and one for all other weights
+  (about 1 MB). A browser fetches the second only for text that isn't Regular.
 - 💡 **Claude:** the format is COLR version 0, because Safari can't show version 1. Apps without colour fonts show a one-colour drawing. For a
   country's flag that is its two letters.
 - 💡 **Claude:** the outline follows the text colour, so every emoji shows on light and dark. Details inside a colour use a fixed dark ink.

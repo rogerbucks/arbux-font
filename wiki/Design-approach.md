@@ -22,7 +22,7 @@ When two rules clash, the higher one wins.
 ## What makes it work
 
 - **One drawing, every weight.** Letters are strokes, and the build sets their thickness. A change reaches all weights at once.
-- **Signs follow the weight too.** Tiles, cards, chess, music, arrows, stars and the pictures of old computers get lighter and bolder with the text. In the maths alphabets a bold letter stays bolder than a plain one at every weight.
+- **Signs follow the weight too.** Tiles, cards, chess, music, arrows, stars, the pictures of old computers and the outlines of colour emoji get lighter and bolder with the text. In the maths alphabets a bold letter stays bolder than a plain one at every weight.
 - **One design language.** Fourteen rules say how every letter is drawn, and a test measures the letters against them: [the rules, with pictures](https://github.com/rogerbucks/arbux-font/blob/main/docs/design-language.md).
 - **Letters that change with size.** Tiny text gets taller, wider-spaced letters. Large text gets tighter spacing. Bold gets lighter in small text, so its gaps stay open.
 - **All original.** Published fonts are measured for comparison, never copied.
