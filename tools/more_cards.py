@@ -1,6 +1,6 @@
 """Playing cards (U+1F0A0-1F0F5), Unicode coverage batch 5: four suits with a knight, three jokers, the back and the tarot trumps.
 
-Drawn like the game tiles in more_tiles.py: solid shapes, one outline for every weight, upright in the italics too, and LAYERS
+Drawn like the game tiles in more_tiles.py: solid shapes, upright in the italics too, and LAYERS
 keeps the parts apart for a colour version. A card shows its rank above its suit, both as large as the card allows, instead
 of rows of pips or portraits, which close up at the size of text.
 Imported in glyphs.py after more_music.py.

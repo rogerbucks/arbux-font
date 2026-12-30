@@ -1,6 +1,6 @@
 """Pictographs: Miscellaneous Symbols, the pictures among the Dingbats, planets and astrology (Unicode coverage, batch 2).
 
-Pictures are solid shapes (solid.py), drawn round (0, 0) about 600 units tall, one outline for every weight. Signs made
+Pictures are solid shapes (solid.py), drawn round (0, 0) about 600 units tall, and their lines follow the weight. Signs made
 of a few lines (planets, zodiac, trigrams, notes) are strokes, so they get bolder with the text.
 Imported in glyphs.py after more_technical.py.
 """
@@ -12,7 +12,7 @@ from more_shapes import (L, around, at, dia, drop, dsc, fat, five, heart, inside
                          ngon, out, poly, rect, ring_, shape, sq, star, tri, union, _char)
 from more_symbols import gap, gapb, rot
 from more_technical import at_mid
-from solid import Area, disc, ink, pill
+from solid import PACKED, Area, disc, ink, pill
 from symbols import arc, circle
 from symbols import poly as spoly
 
@@ -22,10 +22,10 @@ box_ = lambda x0, y0, x1, y1, r=14: rect(x0, y0, x1, y1).shrink(r).grow(r)
 cover = lambda a, b, g=30: (a - b.grow(g)) + b                       # b in front of a, with a clear edge round it
 
 
-def bw(black, white, fn, w=T):
+def bw(black, white, fn, w=T, **how):
     """A black picture and its outlined twin. fn() -> (silhouette, lines drawn on it)."""
-    shape(black, lambda: (lambda a, l: a - l)(*fn()))
-    shape(white, lambda: (lambda a, l: a.outline(w) + (l & a))(*fn()))
+    shape(black, lambda: (lambda a, l: a - l)(*fn()), **how)
+    shape(white, lambda: (lambda a, l: a.outline(w) + (l & a))(*fn()), **how)
 
 
 # ================================================================ weather
@@ -486,7 +486,7 @@ def _chess(kind):
 
 
 for _i, _k in enumerate(("king", "queen", "rook", "bishop", "knight", "pawn")):
-    bw(0x265A + _i, 0x2654 + _i, lambda k=_k: _chess(k), 44)
+    bw(0x265A + _i, 0x2654 + _i, lambda k=_k: _chess(k), 44, look=PACKED)
 
 # ================================================================ cards, dice, music, recycling
 _spade = lambda: heart(0.92).flip().move(0, 65) + poly([(-24, 0), (24, 0), (95, -300), (-95, -300)])

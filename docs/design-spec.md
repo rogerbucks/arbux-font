@@ -236,17 +236,35 @@ stay in force where these don't change them.
 - 💡 **Claude, 2026-12-28 (review of 0.500):** shapes that change unevenly between weights. fontTools' check flags 12 in Sans (ѵ, ⑮, ⋐ ⋑ ⋒ ⋓, 🆠 and five rare phonetic and sign letters). Each was drawn at 400, 500, 550, 600, 650, 700 and 800: none shows a kink or a thin spot. Nothing was changed.
 - ✅ **Roger, 2026-12-22 (book test, Option 3):** Sans is slightly bolder at every size. Regular looks as the old 440 did (stroke 72, was 66) and Light as the old 240; ExtraBold is unchanged and the weights between follow. Mono matches Sans (✅ Roger, 2026-12-22: "Yes, match Sans"), keeping its fixed character width.
 - ✅ **Roger, 2026-12-30:** every set of characters follows the weight, not only letters and figures. "Is there any reason that numbers, symbols, edges etc
-  shouldn't be glyph based with weight levels?" There was none. 🚧 **In progress:** the fonts still draw the sets below in one weight until this line says otherwise.
+  shouldn't be glyph based with weight levels?" There was none. Built 2026-12-30, except Arbux Colour.
 
   | Set | From Light to ExtraBold | Decided by |
   |---|---|---|
   | Mahjong tiles, dominoes, playing cards | Lighter than today in Light and Regular, bolder in Bold | ✅ Roger, 2026-12-30 |
   | Chess, music, hexagrams and similar signs | The same | ✅ Roger, 2026-12-30 |
   | Stars, weather, ornaments, arrows, shapes | Where they have lines. A solid shape has no line to thicken | ✅ Roger, 2026-12-30 |
-  | Mathematical alphabets | They move together: bold 𝐀 is clearly bolder than plain 𝖠 at every weight, so each still reads as itself | ✅ Roger, 2026-12-30 |
+  | Mathematical alphabets | They move together: bold 𝐀 is clearly bolder than plain 𝖠 at every weight, so each still reads as itself. Strokes from Light to ExtraBold (💡 Claude): plain 48, 72, 104; bold 92, 120, 138. Bold A and 4 have a lower level stroke and stand wider, so their hole stays large: "I don't want it to look like an arrow" (Roger) | ✅ Roger, 2026-12-30 |
   | Pictures and blocks of old computers | Lines get bolder and still join up with their neighbours | ✅ Roger, 2026-12-30 |
   | Solid blocks of old computers | No change: they fill their part of the cell exactly | 💡 Claude's reading of the row above |
-  | Arbux Colour | Weights too, as the last step. Bold outlines must leave the colours clear | ✅ Roger, 2026-12-30 |
+  | Arbux Colour | 🚧 In progress. Weights too, as the last step. Bold outlines must leave the colours clear | ✅ Roger, 2026-12-30 |
+
+- 💡 **Claude, 2026-12-30:** how it is done (`tools/weights.py`). Such a shape is drawn once, and its edges then move in or out by half of what its lines lose or gain, so
+  every weight has the same points. Against the drawing, lines are 0.67, 1 and 1.6 times as thick in ExtraLight, Regular and ExtraBold. Tiles, cards and chess
+  pieces stand close and look dark, so they get 0.62, 0.8 and 1.5. A gap keeps about half of its width in ExtraBold, so a crowded Chinese character gains less than
+  a simple one. A frame takes 60% of the extra weight, which leaves the room to what stands in it. Dots grow a third as fast as lines. A white sign in a dark
+  shape, such as ❷, gets bolder white lines. Height and width stay the same, and so does the room each sign takes in a line of text.
+- ✅ **Roger, 2026-12-30:** dark shapes follow the weight too: "It feels like a lot of these shapes need a thinner/bolder pen to be applied." The edge of an arrow, a
+  star, a hand or a vehicle moves as if a pen as broad as Regular's stroke (72) drew it. 💡 Claude: a plain dark shape without lines or notches, such as ♥ or ■, stays as it is,
+  because its size would be all that changes.
+- ✅ **Roger, 2026-12-30:** "Review all Old Computer shapes and see what this should change." All 378 drawn pictures were reviewed, and 193 of them hardly changed before.
+  The pictures, people, arrows, chess pieces and segmented digits now get lighter and bolder, inside their own cell. A segment is 64, 96 and 140 thick in ExtraLight,
+  Regular and ExtraBold, and the digit stays as large. 💡 Claude: what fills exact fractions of the cell to join its neighbours (blocks, quarter discs, large type pieces) stays the same.
+- 💡 **Claude, 2026-12-30:** about 100 crowded signs get less of the extra weight in ExtraBold, and 3 of them in Sans none, such as ☫, because a gap would close
+  (`tools/fit_solid.py` measures it). Letters and Chinese chess pieces always get at least 70% of it, so that none looks pale in its row. A small loop, as in the script ℒ,
+  may then fill in.
+- 💡 **Claude, 2026-12-30:** outlined signs with something inside, such as ① Ⓐ 🄰 🇦, get lighter in Light but no bolder than Regular. Measured in ExtraBold: with
+  a stroke only an eighth thicker, gaps close at 16px in 48 of the 193 signs in Sans and 132 in Mono. The white-on-black ones (❶ 🅐 🅰) do get bolder.
+- 💡 **Claude, 2026-12-30:** one picture spread over several old computer characters changes as one picture, so its lines meet at every weight.
 
 ## 5. Spacing and size
 
@@ -493,7 +511,7 @@ separate-parts test.
 | Check | How | Pass | Result, with its date where it is newer than `c8855b9` (22 December) |
 |---|---|---|---|
 | Look-alike letters | `tools/qa_confusables.py`, run on every font in `build/var/`. It blocks on GitHub since 2026-12-28 | Every pair scores 0.25 or more, or is listed in `tools/qa_confusables_known.txt` and no worse than listed | 🟡 2026-12-30: 105 results are listed, each with its reason. 54 are a and o, and 40 a and q, which come from Roger's choices of the simple a and the flick on q. The rest are mostly 8 and B in ExtraBold and thin strokes at 11px |
-| Separate parts stay separate | `tools/qa_separation.py`, run in every full build. Every character in the four variable fonts at weight 800 and 8, 11, 16, 24, 36 and 72px. The wide coverage of section 7 is checked from 16px up, except solid pictures, which are the same at every weight (💡 Claude) | Nothing joins or fills in, and gaps meet the minimums below | 🟡 g is clear at every size. No unlisted problems, but about 300 characters still have known ones |
+| Separate parts stay separate | `tools/qa_separation.py`, run in every full build. Every character in the four variable fonts at weight 800 and 8, 11, 16, 24, 36 and 72px. The wide coverage of section 7 is checked from 16px up. Solid shapes (section 4) are compared with their own Regular: their gaps keep at least 42% of their width (💡 Claude) | Nothing joins or fills in, and gaps meet the minimums below | 🟡 g is clear at every size. No unlisted problems, but about 300 characters still have known ones |
 | Open gaps stay open in bold | `tools/qa_separation.py`, same run (💡 Claude, 2026-12-23). A slit of background too narrow for the gap minimum may not grow longer than 2.5 minimums in ExtraBold unless Regular already has one nearly as long. Corners make short wedges and don't count. `tools/fit_bold.py` applies the same rule when it picks the bold stroke for the wide coverage | Bars of = ≠ € ŧ, ™, @ and ¶ keep a clear gap in bold | 🟡 = ≠ € ŧ ™ @ ¶ fixed (bars move apart with weight; ™ @ ¶ thicken a third as fast past Medium). About 220 rarer characters listed, mostly breve cups at 36 to 72px and small figures at 8 to 11px |
 | Smooth rounds at every weight | By eye at 400, 500, 600, 700 and 800, plus a scan of 964 common characters for notches that appear only between Regular and ExtraBold (💡 Claude, 2026-12-24) | No kinks or dents in curves | ✅ Squarish rounds (0 and other superellipse curves) were kinked where they cross the centre lines; curve handles are now capped at 0.4 of the chord (`tools/skeleton.py`) |
 | Smooth joins at any size | `tools/qa_bumps.py`, run in every full build: everyday characters, Greek, Cyrillic and symbols in all nine variable fonts at weights 200, 400, 600 and 800 (💡 Claude, 2026-12-28) | No corner of more than 5° sticks out of a stroke, and no stroke misses the one it runs into by a few degrees, unless listed in `tools/qa_bumps_known.txt` | ✅ Joins redrawn in every variable font on 2026-12-28. Listed: shapes with a real corner, such as ♥, and nicks too small to see at 500 px |

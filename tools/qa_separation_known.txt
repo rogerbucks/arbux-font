@@ -4379,5 +4379,10 @@ partialdiff Sans 8,11  # at the limit before, now just under it: lighter small b
 uni0257.ss01 NarrowItalic 24,36  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
 uni0246 Narrow 36  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
 uni0257.ss01 Narrow 16  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
+uni2134 Sans 16,24,36,72  # script o: its small loop fills in. Letters keep 70% of the extra weight, or it would look pale among the others (2026-12-30)
+uni2134 SansItalic 16,24,36,72  # script o: its small loop fills in. Letters keep 70% of the extra weight, or it would look pale among the others (2026-12-30)
+uni2134 Mono 16,24,36,72  # script o: its small loop fills in. Letters keep 70% of the extra weight, or it would look pale among the others (2026-12-30)
+uni2134 MonoItalic 16,24,36,72  # script o: its small loop fills in. Letters keep 70% of the extra weight, or it would look pale among the others (2026-12-30)
+uni262B MonoItalic 16,24,36,72  # farsi symbol, squeezed into the cell: one of its slits fills in (2026-12-30)
 uni2481 Mono 16,24,36  # ⒁ in one cell: the 4 is as wide as the 2 since 2026-12-30 and stands a hair nearer to its bracket, like ⒀ and ⒂
 uni2481 MonoItalic 16,24,36  # ⒁ in one cell: the 4 is as wide as the 2 since 2026-12-30 and stands a hair nearer to its bracket, like ⒀ and ⒂

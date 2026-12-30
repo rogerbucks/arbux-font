@@ -12,6 +12,7 @@ class P:
     def __init__(self, **kw):
         # defaults: a soft humanist regular
         self.W = 86
+        self.wght = 400        # the font's weight, for shapes that are not strokes (solid.py)
         self.xh = 530
         self.cap = 700
         self.asc = 750

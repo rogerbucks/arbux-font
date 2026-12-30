@@ -37,10 +37,12 @@ LIMIT_KB = {"ArbuxSans[opsz,wght]": 158, "ArbuxSans-Italic[opsz,wght]": 179,
 # The files a page fetches only when it uses their characters (GROUPS in tools/webfonts.py): Sans, Sans Italic, Mono, Mono Italic, and Easy Read,
 # Narrow and their italics for the groups that they have.
 # Chess, italic, raised by 2 KB on 2026-12-29: a slanted piece now stands where the upright piece stands, so its place differs a little between weights.
-PART_LIMIT_KB = {"Music": (51, 54, 52, 56), "Tiles": (14, 14, 16, 16), "Chess": (15, 17, 15, 18), "Computers": (41, 41, 42, 43), "Counting": (14, 15, 15, 17),
+# Music, Tiles, Chess, Computers, Counting and MoreSymbols raised on 2026-12-30 (Roger): their characters had one weight and now follow the text from
+# ExtraLight to ExtraBold, so each stores its outline and two sets of changes. The everyday files stay as they were.
+PART_LIMIT_KB = {"Music": (88, 92, 88, 92), "Tiles": (32, 32, 32, 32), "Chess": (35, 41, 37, 40), "Computers": (81, 82, 84, 85), "Counting": (17, 18, 18, 20),
                  "Alchemy": (85, 102, 95, 114), "FullWidth": (52, 57, 50, 56),
                  "Symbols": (68, 78, 80, 90, 68, 78, 65, 75), "Greek": (47, 54, 41, 48, 47, 54, 45, 52), "Cyrillic": (76, 87, 73, 82, 75, 86, 74, 84),      # Sans, Easy Read and Narrow raised 2026-12-28: these letters got kerning
-                 "MoreSymbols": (933, 1061, 985, 1115), "MoreLetters": (639, 727, 787, 890, 91, 102, 85, 98)}      # the last four: letters of living languages in Easy Read and Narrow, 2026-12-29
+                 "MoreSymbols": (1130, 1271, 1174, 1310), "MoreLetters": (639, 727, 787, 890, 91, 102, 85, 98)}      # the last four: letters of living languages in Easy Read and Narrow, 2026-12-29
 MAX_REPEATED = 0.10      # share of stored outline pieces that are copies of another one
 MAX_POINTS = 35         # outline points stored per everyday character (flat bold ends need two more per end than round ones)
 MAX_POINTS_ALL = 48     # the same for the whole font: script, black-letter and picture symbols need more points than letters

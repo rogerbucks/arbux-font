@@ -1,6 +1,6 @@
 """Supplemental Arrows A, B and C, the arrows of Miscellaneous Symbols and Arrows, and the dingbat arrows (batch 2).
 
-Line arrows are strokes and follow the weight. Block arrows are solid shapes (solid.py) with one outline for all weights.
+Line arrows are strokes and follow the weight. Block arrows are solid shapes (solid.py), whose lines follow the weight too.
 Everything is drawn pointing right around (0, 0) and then turned. Imported in glyphs.py after more_maths.py.
 """
 import math
