@@ -27,8 +27,15 @@ from accents import _bounds
 from skeleton import Dot
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bold_caps.json")
-CAPS = (None, 104, 92, 84, 76, 72)          # None: no cap. 72: stays at Regular's stroke
+CAPS = (None, 120, 112, 104, 92, 84, 76, 72)          # None: no cap. 72: stays at Regular's stroke
 LETTER_MIN = 84
+LIVING = set()                              # letters of living languages: as dark as their neighbours (issue 307)
+for _l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "living_letters.txt"), encoding="utf-8"):
+    if not _l.startswith("#"):
+        LIVING.add(int(_l.split(";")[0], 16))
+MOST = {("uni04B4", True): 92, ("uni0257.ss01", False): 92, ("uni0246", False): 104,      # (glyph, Mono): a lighter start: gaps that close in the built font, in the
+        ("uni1DB6", False): 104, ("uni1DB6", True): 104}                                       # slanted style, in Narrow or at 8 to 16px
+LIVING_MIN = 92                             # and never lighter than this in Sans
 GAP = 37.5                                  # units: qa_separation's limit at 16px, the hardest size of the text design
 REG, BOLD = bv.WGHT[400], bv.WGHT[800]
 D = GAP * qa.EM_PX / 1000.0                 # the same limit in raster pixels, for open gaps
@@ -49,25 +56,18 @@ class _Drawn:
     def draw(self, pen): pen.p.addPath(self.path)
 
 
-def ink(n, W, mono, italic=False):
+def ink(n, W, mono, italic=False, nd=2, dx=0):
     """The glyph as pixels, drawn as build_var and build_mono do at opsz 16."""
     p = PS[(W, mono, italic)]
-    st, sw = g.G[n][1](p)[0], W
+    st, sw, like = g.G[n][1](p)[0], W, n
     if not st:
         return None
     if mono:
         st = bm.mono_forms(n, st, p)
-        x0, _, x1, _ = _bounds(st)
-        room = bm.line_room(n, st, W)
-        if x1 - x0 > room and n not in mm.MARKS:
-            f = room / (x1 - x0)
-            st = bm.squeeze(st, f, x0)
-            if W > REG:
-                sw = REG + (W - REG) * math.ceil(f ** 1.5 * 4) / 4
-                st = [Dot(d.x, d.y, d.r * sw / W) if isinstance(d, Dot) else d for d in st]
+        st, sw, like = bm.fitted(n, st, p, W, REG)
     if italic:
         st = bv.slant(st, p)
-    R = bv.CORNER_W if W > REG else REG
+    R = bv.corner(W)
     path = skia.Path()
 
     class Pen:
@@ -76,8 +76,8 @@ def ink(n, W, mono, italic=False):
         def qCurveTo(self, a, b): path.quadTo(*a, *b)
         def closePath(self): path.close()
 
-    vs.draw(vs.slim_contours(st, sw * extras.wscale(n, sw, mono=mono), regular=R * extras.wscale(n, R, mono=mono),
-                             slant=bv.SLANT if italic else 0), Pen(), nd=2)
+    vs.draw(vs.slim_contours(st, sw * extras.wscale(like, sw, mono=mono), regular=R * extras.wscale(like, R, mono=mono),
+                             slant=bv.SLANT if italic else 0), Pen(), nd=nd, dx=dx)
     return qa.raster({n: _Drawn(path)}, n)
 
 
@@ -90,8 +90,10 @@ def fit(job):
     n, mono = job
     caps, rates = (extras.MONO_CAP, extras.MONO_RATE) if mono else (extras.SYM_CAP, extras.SYM_RATE)
     hand = extras.HAND_CAP.get(n)
-    tries = []
-    for cap in [hand] + [c for c in CAPS if c and (hand is None or c < hand) and not (c < LETTER_MIN and not mono and is_letter(n))]:
+    tries = []; reg = None
+    for cap in [hand] + [c for c in CAPS if c and (hand is None or c < hand) and not (c < (LIVING_MIN if g.G[n.split(".")[0]][0] in LIVING else LETTER_MIN) and not mono and is_letter(n))]:
+        if (cap or 200) > MOST.get((n, mono), 200):
+            continue
         caps.pop(n, None); rates.pop(n, None)
         if cap:
             caps[n] = cap
@@ -99,7 +101,7 @@ def fit(job):
                 rates[n] = 0.0
         elif mono:
             extras.SYM_CAP.pop(n, None)
-        if not tries:
+        if reg is None:
             reg = [ink(n, REG, mono, i) for i in (False, True)]
             if reg[0] is None:
                 return n, mono, None, True
@@ -112,6 +114,8 @@ def fit(job):
         if same and open_ >= GAP and all(qa.narrow(b, D) <= lim for b, lim in zip(heavy, slit)):
             return n, mono, cap if cap != hand else None, True
         off = sum(abs(b[k] - a[k]) for a, b in zip(want, got) for k in (0, 1))
+        if 1 <= off <= (3 if n == "uni023A" else 1) and open_ >= GAP and g.G[n.split(".")[0]][0] in LIVING:
+            return n, mono, cap if cap != hand else None, True     # a sliver beside a struck line closes: better than a pale letter
         tries.append((-off, min(open_, 30), cap or 200) if same else (-off, 0, -(cap or 200)))
     best = abs(max(tries)[2])                       # nothing passes: the fewest faults, then the most open
     return n, mono, best if best not in (200, hand) else None, False

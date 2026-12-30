@@ -3,9 +3,9 @@
 Alternate glyphs are unencoded entries in glyphs.G (Unicode None); every builder skips them in the
 character map and reaches them through the GSUB code from gsub_fea().
 
-  ss01  Dyslexia-friendly letters: b d p q are no longer mirror images (d ends in a tail like l,
-        q ends in a flick), so they can't be told apart only by direction.
-  ss02  Children's / infant forms: single-storey a (the shape taught in handwriting).
+  ss01  Dyslexia-friendly letters: b and d are no longer mirror images (d ends in a tail like l; q always has its foot,
+        so p and q differ anyway), so they can't be told apart only by direction.
+  ss02  The printed, two-level a. The ordinary a is the handwritten one with a small tail (Roger, 2026-12-29).
   ss03  Show hidden characters: invisible spaces, joiners, direction marks, tags and variation selectors, which can
         carry text that people can't see but an AI reads, show as a small frame with a dot. Never on by default: some
         scripts and emoji need these characters to stay out of sight.
@@ -19,6 +19,7 @@ character map and reaches them through the GSUB code from gsub_fea().
 Imported at the end of glyphs.py, after extras.py.
 """
 import copy
+import unicodedata
 import accents
 import extras
 import more_letters
@@ -29,7 +30,8 @@ from skeleton import Dot, S
 FIG = extras.FIG
 KERN_LIKE = {}          # alternate glyph -> glyph whose kerning class it joins
 TNUM = {}               # tabular figure -> proportional figure
-SETS = {"ss01": {}, "ss02": {}, "easy": {}}      # easy: the a with a tail, only for Arbux Easy Read (build_easy.py). No feature reaches it
+SETS = {"ss01": {}, "ss02": {}}
+TAILED = set()          # a and its accented letters, Latin and Cyrillic: they end in a small tail. Small copies in other characters don't
 CASE = {}
 
 
@@ -50,13 +52,73 @@ def _variant(fn, over):
     return alt
 
 
+def _upright_only(fn, alt):
+    """ss02 leaves the italics alone: they never had the printed a, and the extra shapes would make their files 4% larger."""
+    return lambda P: (fn if getattr(P, "lean", False) else alt)(P)
+
+
 def _probe():
     """A representative parameter set for finding which glyphs an option changes."""
     from glyphs import P
     return P(W=66, nw=364, capw=418, xh=560, n=1.95, arch_ya=0.55, arch_t0=180, zero="plain")
 
 
-ALT_OPTIONS = {"ss01": dict(spurs=True), "ss02": dict(a_form="single"), "easy": dict(a_form="tail")}
+ALT_OPTIONS = {"ss01": dict(spurs=True), "ss02": dict(a_form="double")}
+TAIL_TOO = ("a", "uni0430", "uniFF41", "ordfeminine")      # ª keeps the tail, or it would read as º
+
+
+def _own_a(name, fn, tail):
+    """The a a character shows unless its drawing asks for a form of its own: with a tail for the letter; plain for small copies, which
+    have no room for a tail (ⓐ ℀); printed for upright æ, which would read as œ."""
+    ae = name != "a" and any(c in unicodedata.normalize("NFKD", chr(G[name][0])) for c in "æӕ") or name == "uni1DD4"
+
+    def own(P):
+        if P.a_form != "auto":
+            return fn(P)
+        p2 = copy.copy(P); p2.a_form = "tail" if tail else "double" if ae and not getattr(P, "lean", False) else "single"
+        return fn(p2)
+    return own
+
+
+def tailed(name, lean=False):
+    """Does this glyph end in the small tail? In italic also under ss02, which changes upright letters only."""
+    base = name.split(".")[0]
+    return base in TAILED and (lean or name == base)
+
+
+def _set_a():
+    p = _probe(); one, two = copy.copy(p), copy.copy(p); one.a_form, two.a_form = "single", "double"
+    changed = []
+    for n in [n for n, (u, f) in G.items() if u is not None]:
+        try:
+            if _sig(G[n][1](one)[0]) != _sig(G[n][1](two)[0]):
+                changed.append(n)
+        except Exception:
+            continue
+    for n in sorted(changed, key=lambda n: n in accents.COMPOSITE):
+        tail = n in TAIL_TOO or accents.COMPOSITE.get(n) in TAILED
+        if tail:
+            TAILED.add(n)
+        G[n] = (G[n][0], _own_a(n, G[n][1], tail))
+
+
+FOOTED = ("q", "uni051B", "uniFF51", "u107A5")            # q ԛ ｑ 𐞥 flick up from a sharp point (Roger, 2026-12-29)
+
+
+STEMMED = ("uni024B", "uni0239", "uni02A0", "uniA757", "uniA759", "uni24E0", "uni24AC", "u1DF34", "u1DFDF", "u1DFFD")      # and these take a q with a straight stem
+
+
+def _set_q():
+    """The foot belongs to a whole letter q. Letters that add a hook or a stroke to its stem (ɋ ꝗ ʠ), and small copies (ⓠ), keep the stem straight."""
+    def own(fn, form):
+        def draw(P):
+            if P.q_form != "auto":
+                return fn(P)
+            p2 = copy.copy(P); p2.q_form = form
+            return fn(p2)
+        return draw
+    for n in FOOTED + STEMMED:
+        G[n] = (G[n][0], own(G[n][1], "foot" if n in FOOTED else "plain"))
 
 
 def _make_sets():
@@ -65,7 +127,7 @@ def _make_sets():
     for tag, over in ALT_OPTIONS.items():
         p2 = copy.copy(p); p2.__dict__.update(over)
         changed = []
-        for n in names:
+        for n in names if tag != "ss02" else [n for n in names if n in TAILED]:            # small copies (ⓐ ℀) stay as they are
             uni, fn = G[n]
             try:
                 if _sig(fn(p)[0]) != _sig(fn(p2)[0]):
@@ -75,10 +137,8 @@ def _make_sets():
         # bases first, so composites can sit on their alternate base
         changed.sort(key=lambda n: n in accents.COMPOSITE)
         for n in changed:
-            if tag == "easy" and n not in ("a", "uni0430") and accents.COMPOSITE.get(n) not in SETS[tag]:
-                continue                                       # æ, ª, ⓐ … have no room for a tail
             alt = f"{n}.{tag}"
-            G[alt] = (None, _variant(G[n][1], over))
+            G[alt] = (None, _upright_only(G[n][1], _variant(G[n][1], over)) if tag == "ss02" else _variant(G[n][1], over))
             SETS[tag][n] = alt
             base = accents.COMPOSITE.get(n)
             if base is not None and base in SETS[tag]:
@@ -128,6 +188,8 @@ def _case():
         accents.BELOW_ONLY.add(alt)
 
 
+_set_a()
+_set_q()
 _make_sets()
 _tnum()
 _case()
@@ -174,7 +236,7 @@ def gsub_fea(glyph_names, mono=False):
         L.append(f"}} {tag};")
 
     single("ss01", SETS["ss01"].items(), "Dyslexia-friendly b d p q")
-    single("ss02", SETS["ss02"].items(), "Single-storey a")
+    single("ss02", SETS["ss02"].items(), "Printed a, with two levels")
     single("ss03", [(n, HIDDEN_MARK) for n in ("uni00AD", *sorted(ZERO_WIDTH))], "Show hidden characters")
     if joins:
         # opt-in only (dlig): in fi the hook replaces the i's dot, and single letters must stay recognisable

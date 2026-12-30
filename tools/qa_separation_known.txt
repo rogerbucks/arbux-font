@@ -6,11 +6,11 @@
 # --- accepted: Regular has a tiny loop where the ogonek meets the letter; bold fills it and reads correctly
 Uogonek Mono 16,24,36,72  # ogonek
 Uogonek MonoItalic 16,24,36,72  # ogonek
-aogonek Mono 11,16,24,36,72  # ogonek
+aogonek.ss02 Mono 11,16,24,36,72  # ogonek
 aogonek MonoItalic 16,24,36,72  # ogonek
-aogonek Sans 16,24,36,72  # ogonek
+aogonek.ss02 Sans 16,24,36,72  # ogonek
 aogonek SansItalic 16,24,36,72  # ogonek
-aogonek.ss02 Mono 16,24,36,72  # ogonek
+aogonek Mono 16,24,36,72  # ogonek
 aogonek.ss02 MonoItalic 16,24,36,72  # ogonek
 aogonek.ss02 SansItalic 16,24,36,72  # ogonek
 eogonek Mono 16,24,36,72  # ogonek
@@ -32,17 +32,17 @@ uogonek Sans 16,24,36,72  # ogonek
 uogonek SansItalic 16,24,36,72  # ogonek
 
 # --- 8px ExtraBold: gap under a third of a pixel (Arbux Micro covers this size)
-ae.ss02 Mono 8,11  # 8px
-ae.ss02 MonoItalic 8,11  # 8px
-aeacute.ss02 Mono 8,11  # 8px
-aeacute.ss02 MonoItalic 8,11  # 8px
+ae Mono 8,11  # 8px
+ae MonoItalic 8,11  # 8px
+aeacute Mono 8,11  # 8px
+aeacute MonoItalic 8,11  # 8px
 florin MonoItalic 8  # 8px
-uni01E3.ss02 Mono 8,11  # 8px
-uni01E3.ss02 MonoItalic 8,11  # 8px
+uni01E3 Mono 8,11  # 8px
+uni01E3 MonoItalic 8,11  # 8px
 uni1E10 Mono 8  # 8px
 uni1E11.ss01 Mono 8  # 8px
-uni1EA7 Sans 8  # 8px
 uni1EA7.ss02 Sans 8  # 8px
+uni1EA7 Sans 8  # 8px
 uni1EC1 Sans 8  # 8px
 uni1ED3 Sans 8  # 8px
 
@@ -92,8 +92,8 @@ onequarter Mono 8,11,16,24,36,72  # sym
 onequarter MonoItalic 8,11,16,24,36,72  # sym
 onequarter Sans 8,11,16,24,36  # sym
 onequarter SansItalic 8,11,16,24,36,72  # sym
-ordfeminine Mono 8,11,16,24,36  # sym
-ordfeminine Sans 8,11,16,24,36  # sym
+ordfeminine.ss02 Mono 8,11,16,24,36  # sym
+ordfeminine.ss02 Sans 8,11,16,24,36  # sym
 percent Mono 8,11,16,24,36,72  # sym
 percent MonoItalic 8,11,16,24,36,72  # sym
 percent Sans 8,11,16  # sym
@@ -272,7 +272,7 @@ Upsilondieresis MonoItalic 8,11,16  # mono
 Ydieresis Mono 8,11,16  # mono
 Ydieresis MonoItalic 8,11,16  # mono
 adieresis MonoItalic 8,11,16  # mono
-adieresis.ss02 Mono 8,11,16  # mono
+adieresis Mono 8,11,16  # mono
 adieresis.ss02 MonoItalic 8,11,16  # mono
 ae Mono 8,11  # mono
 ae MonoItalic 8,11  # mono
@@ -314,15 +314,15 @@ uni01DC MonoItalic 8,11  # mono
 uni01DE Mono 8,11,16,24,36,72  # mono
 uni01DE MonoItalic 8,11,16,24,36,72  # mono
 uni01DF MonoItalic 8,11,16  # mono
-uni01DF.ss02 Mono 8,11,16  # mono
+uni01DF Mono 8,11,16  # mono
 uni01DF.ss02 MonoItalic 8,11,16  # mono
 uni01E3 Mono 8,11  # mono
 uni01E3 MonoItalic 8,11  # mono
 uni0200 Mono 8,11,16,24,36,72  # mono
 uni0200 MonoItalic 8,11,16,24,36  # mono
-uni0201 Mono 11  # mono
+uni0201.ss02 Mono 11  # mono
 uni0201 MonoItalic 11,16  # mono
-uni0201.ss02 Mono 8,11,16,24,36  # mono
+uni0201 Mono 8,11,16,24,36  # mono
 uni0201.ss02 MonoItalic 11,16  # mono
 uni0205 Mono 8,11,16,24,36  # mono
 uni0205 MonoItalic 11,16  # mono
@@ -355,7 +355,7 @@ uni045A MonoItalic 8,11  # mono
 uni04D2 Mono 8,11,16,24,36,72  # mono
 uni04D2 MonoItalic 8,11,16,24,36,72  # mono
 uni04D3 MonoItalic 8,11,16  # mono
-uni04D3.ss02 Mono 8,11,16  # mono
+uni04D3 Mono 8,11,16  # mono
 uni04D3.ss02 MonoItalic 8,11,16  # mono
 uni04DA Mono 8,11,16  # mono
 uni04DA MonoItalic 8,11,16,24  # mono
@@ -391,7 +391,7 @@ uni04F8 MonoItalic 8,11,16,24,36,72  # mono
 uni1E00 Mono 8,11,16,24,36,72  # mono
 uni1E00 MonoItalic 8,11,16,24,36,72  # mono
 uni1E01 MonoItalic 8,11,16,24  # mono
-uni1E01.ss02 Mono 8,11  # mono
+uni1E01 Mono 8,11  # mono
 uni1E01.ss02 MonoItalic 8,11,16,24  # mono
 uni1E26 Mono 8,11  # mono
 uni1E26 MonoItalic 8,11  # mono
@@ -546,30 +546,30 @@ uni1E9E Sans 8,11,16,24,36,72  # other
 uni1E9E SansItalic 8,11,16,24,36,72  # other
 uni1EA4 SansItalic 8,11  # other
 uni1EA5 MonoItalic 8  # other
-uni1EA5 Sans 8  # other
+uni1EA5.ss02 Sans 8  # other
 uni1EA5 SansItalic 8,11,16,24,36  # other
 uni1EA5.ss02 MonoItalic 8  # other
-uni1EA5.ss02 Sans 8  # other
+uni1EA5 Sans 8  # other
 uni1EA5.ss02 SansItalic 8,11,16,24,36  # other
 uni1EAE Sans 8,11,16,24  # other
 uni1EAE SansItalic 11,16  # other
-uni1EAF Mono 8,11,16,24  # other
+uni1EAF.ss02 Mono 8,11,16,24  # other
 uni1EAF MonoItalic 11,16  # other
-uni1EAF Sans 8,11,16,24  # other
-uni1EAF SansItalic 11,16  # other
-uni1EAF.ss02 Mono 11,16,24  # other
-uni1EAF.ss02 MonoItalic 11,16  # other
 uni1EAF.ss02 Sans 8,11,16,24  # other
+uni1EAF SansItalic 11,16  # other
+uni1EAF Mono 11,16,24  # other
+uni1EAF.ss02 MonoItalic 11,16  # other
+uni1EAF Sans 8,11,16,24  # other
 uni1EAF.ss02 SansItalic 11,16  # other
 uni1EB0 Sans 8,11,16,24  # other
 uni1EB0 SansItalic 8,11,16,24  # other
-uni1EB1 Mono 8,11,16,24  # other
+uni1EB1.ss02 Mono 8,11,16,24  # other
 uni1EB1 MonoItalic 11,16,24  # other
-uni1EB1 Sans 8,11,16,24  # other
-uni1EB1 SansItalic 8,11,16,24  # other
-uni1EB1.ss02 Mono 11,16,24  # other
-uni1EB1.ss02 MonoItalic 11,16,24  # other
 uni1EB1.ss02 Sans 8,11,16,24  # other
+uni1EB1 SansItalic 8,11,16,24  # other
+uni1EB1 Mono 11,16,24  # other
+uni1EB1.ss02 MonoItalic 11,16,24  # other
+uni1EB1 Sans 8,11,16,24  # other
 uni1EB1.ss02 SansItalic 8,11,16,24  # other
 uni1EBE SansItalic 8,11  # other
 uni1EBF MonoItalic 8,11  # other
@@ -589,14 +589,14 @@ aringacute MonoItalic 16,24  # bold accent gap at small sizes; waits for the bol
 aringacute.ss02 MonoItalic 16,24  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
 uni1EA5 MonoItalic 11  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
 uni1EA5.ss02 MonoItalic 11  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
-aringacute Mono 8,11,16,24  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
-aringacute.ss02 Mono 11,16,24  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
+aringacute.ss02 Mono 8,11,16,24  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
+aringacute Mono 11,16,24  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
 Aringacute SansItalic 8,11,16,24  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
 aringacute SansItalic 8,11,16,24  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
 aringacute.ss02 SansItalic 8,11,16,24  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
 Aringacute Sans 8,11,16,24  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
-aringacute Sans 8,11,16,24  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
 aringacute.ss02 Sans 8,11,16,24  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
+aringacute Sans 8,11,16,24  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
 registered MonoItalic 8  # sym: symbols review batch 1, still tight here
 uni2600 SansItalic 11  # sym: symbols review batch 1, still tight here
 sun MonoItalic 11  # sym: symbols review follow-up, still tight here
@@ -677,19 +677,19 @@ onequarter Sans 72  # squarer bold ends
 threequarters Sans 72  # squarer bold ends
 uhungarumlaut Sans 11  # squarer bold ends
 uni01E2 Sans 8  # squarer bold ends
-uni0201 Sans 11  # squarer bold ends
 uni0201.ss02 Sans 11  # squarer bold ends
+uni0201 Sans 11  # squarer bold ends
 uni0205 Sans 11  # squarer bold ends
 uni020D Sans 11  # squarer bold ends
 uni0211 Sans 11  # squarer bold ends
 uni0215 Sans 11  # squarer bold ends
 uni04F3 Sans 11  # squarer bold ends
 uni1EA4 Sans 8,11  # squarer bold ends
-uni1EA5 Sans 11,16,24,36,72  # squarer bold ends
 uni1EA5.ss02 Sans 11,16,24,36,72  # squarer bold ends
+uni1EA5 Sans 11,16,24,36,72  # squarer bold ends
 uni1EA6 Sans 8,11  # squarer bold ends
-uni1EA7 Sans 11,16,24,36,72  # squarer bold ends
 uni1EA7.ss02 Sans 11,16,24,36,72  # squarer bold ends
+uni1EA7 Sans 11,16,24,36,72  # squarer bold ends
 uni1EB0 Sans 36  # squarer bold ends
 uni1EBE Sans 8,11  # squarer bold ends
 uni1EBF Sans 11,16,24,36,72  # squarer bold ends
@@ -822,7 +822,7 @@ uni2139 MonoItalic 8  # Mono small-text fix: 8px only
 ydieresis MonoItalic 8  # Mono small-text fix: 8px only
 Ccedilla Mono 8  # Mono small-text fix: 8px only
 Scedilla Mono 8  # Mono small-text fix: 8px only
-aringacute.ss02 Mono 8  # Mono small-text fix: 8px only
+aringacute Mono 8  # Mono small-text fix: 8px only
 ccedilla Mono 8  # Mono small-text fix: 8px only
 cedilla Mono 8  # Mono small-text fix: 8px only
 dcaron.ss01 Mono 24,36  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
@@ -831,7 +831,7 @@ scedilla Mono 8  # Mono small-text fix: 8px only
 uni0162 Mono 8  # Mono small-text fix: 8px only
 uni0163 Mono 8  # Mono small-text fix: 8px only
 uni0180 Mono 8  # Mono small-text fix: 8px only
-uni0201 Mono 8  # Mono small-text fix: 8px only
+uni0201.ss02 Mono 8  # Mono small-text fix: 8px only
 uni0228 Mono 8  # Mono small-text fix: 8px only
 uni0229 Mono 8,72  # Mono small-text fix: 8px only
 uni04DA Mono 24  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
@@ -846,8 +846,8 @@ uni1E1D Mono 8  # Mono small-text fix: 8px only
 uni1E28 Mono 8  # Mono small-text fix: 8px only
 uni1E8C Mono 24  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
 uni1EA8 Mono 11  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
-uni1EAF.ss02 Mono 8  # Mono small-text fix: 8px only
-uni1EB1.ss02 Mono 8  # Mono small-text fix: 8px only
+uni1EAF Mono 8  # Mono small-text fix: 8px only
+uni1EB1 Mono 8  # Mono small-text fix: 8px only
 uni2116 Mono 72  # Mono small-text fix: same glyph already tight at the next size down, now just under the line here
 uni2139 Mono 8  # Mono small-text fix: 8px only
 Eogonek Mono 8,11  # ogonek
@@ -862,13 +862,13 @@ Uogonek Mono 8,11,16,24,36,72  # ogonek
 Uogonek MonoItalic 8,11,16,24,36,72  # ogonek
 Uogonek Sans 8,11,16,24,36,72  # ogonek
 Uogonek SansItalic 8,11,16,24,36,72  # ogonek
-aogonek Mono 8,11,16,24,36,72  # ogonek
-aogonek MonoItalic 8,11,16,24,36,72  # ogonek
-aogonek Sans 8,11,16,24,36,72  # ogonek
-aogonek SansItalic 8,11,16,24,36,72  # ogonek
 aogonek.ss02 Mono 8,11,16,24,36,72  # ogonek
-aogonek.ss02 MonoItalic 8,11,16,24,36,72  # ogonek
+aogonek MonoItalic 8,11,16,24,36,72  # ogonek
 aogonek.ss02 Sans 8,11,16,24,36,72  # ogonek
+aogonek SansItalic 8,11,16,24,36,72  # ogonek
+aogonek Mono 8,11,16,24,36,72  # ogonek
+aogonek.ss02 MonoItalic 8,11,16,24,36,72  # ogonek
+aogonek Sans 8,11,16,24,36,72  # ogonek
 aogonek.ss02 SansItalic 8,11,16,24,36,72  # ogonek
 eogonek Mono 8,11,16,24,36,72  # ogonek
 eogonek MonoItalic 8,11,16,24,36,72  # ogonek
@@ -898,8 +898,8 @@ fiveeighths SansItalic 8,11,16,24,36,72  # sym
 oneeighth Mono 8,16,24,36,72  # sym
 oneeighth Sans 8,11,16,24,36,72  # sym
 oneeighth SansItalic 8,11,16,24,36,72  # sym
-ordfeminine Mono 8,11,16,24,36,72  # sym
-ordfeminine Sans 8,11,16,24,36,72  # sym
+ordfeminine.ss02 Mono 8,11,16,24,36,72  # sym
+ordfeminine.ss02 Sans 8,11,16,24,36,72  # sym
 registered Sans 8,11,16,24,36,72  # sym
 registered SansItalic 8,11,16,24,36,72  # sym
 threeeighths Sans 8,11,16,24,36,72  # sym
@@ -1093,36 +1093,36 @@ uni1E77 Mono 8,11,16  # other
 uni1E77 MonoItalic 8,11,16  # other
 uni1E77 Sans 8,11,16  # other
 uni1E77 SansItalic 8,11,16  # other
-uni1EA3 Mono 11  # other
-uni1EA3 MonoItalic 16,24,36,72  # other
-uni1EA3 Sans 11  # other
-uni1EA3 SansItalic 16,24,36,72  # other
 uni1EA3.ss02 Mono 11  # other
+uni1EA3 MonoItalic 16,24,36,72  # other
+uni1EA3.ss02 Sans 11  # other
+uni1EA3 SansItalic 16,24,36,72  # other
+uni1EA3 Mono 11  # other
 uni1EA3.ss02 MonoItalic 16,24,36,72  # other
-uni1EA3.ss02 Sans 8,11  # other
+uni1EA3 Sans 8,11  # other
 uni1EA3.ss02 SansItalic 16,24,36,72  # other
 uni1EA5 SansItalic 8,11,16,24,36,72  # other
 uni1EA5.ss02 SansItalic 8,11,16,24,36,72  # other
 uni1EA8 MonoItalic 8,11,16,24,36,72  # other
 uni1EA8 Sans 8,11,16,24,36  # other
 uni1EA8 SansItalic 11,16,24,36,72  # other
-uni1EA9 Mono 8,11,16,24  # other
+uni1EA9.ss02 Mono 8,11,16,24  # other
 uni1EA9 MonoItalic 8,11,16,24  # other
-uni1EA9 Sans 11  # other
-uni1EA9.ss02 Mono 8,11,16,24,36,72  # other
+uni1EA9.ss02 Sans 11  # other
+uni1EA9 Mono 8,11,16,24,36,72  # other
 uni1EA9.ss02 MonoItalic 8,11,16,24  # other
-uni1EA9.ss02 Sans 11,16  # other
+uni1EA9 Sans 11,16  # other
 uni1EAA SansItalic 11,16  # other
 uni1EB0 SansItalic 8,11,16,24,36  # other
 uni1EB1 SansItalic 8,11,16,24,36  # other
 uni1EB1.ss02 SansItalic 8,11,16,24,36  # other
-uni1EB3 Mono 11  # other
-uni1EB3 MonoItalic 16,24,36,72  # other
-uni1EB3 Sans 11  # other
-uni1EB3 SansItalic 16,24,36,72  # other
 uni1EB3.ss02 Mono 11  # other
-uni1EB3.ss02 MonoItalic 16,24,36,72  # other
+uni1EB3 MonoItalic 16,24,36,72  # other
 uni1EB3.ss02 Sans 11  # other
+uni1EB3 SansItalic 16,24,36,72  # other
+uni1EB3 Mono 11  # other
+uni1EB3.ss02 MonoItalic 16,24,36,72  # other
+uni1EB3 Sans 11  # other
 uni1EB3.ss02 SansItalic 16,24,36,72  # other
 uni1EB4 SansItalic 11,16  # other
 uni1EBB Mono 11  # other
@@ -1179,7 +1179,7 @@ uni1EF7 Sans 11  # other
 uni1EF7 SansItalic 16,24,36,72  # other
 aringacute MonoItalic 16,24,36  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
 aringacute.ss02 MonoItalic 16,24,36  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
-aringacute.ss02 Mono 11,16,24,36  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
+aringacute Mono 11,16,24,36  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
 Aringacute SansItalic 8,11,16,24,36  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
 aacute SansItalic 11  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
 aacute.ss02 SansItalic 11  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
@@ -1191,19 +1191,19 @@ uni01CE SansItalic 11  # bold accent gap at small sizes; waits for the bold rede
 uni01CE.ss02 SansItalic 11  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
 Aringacute Sans 8,11,16,24,36  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
 alphatonos Sans 11  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
-uni01CE.ss02 Sans 11  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
+uni01CE Sans 11  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
 uni01F5 Sans 11  # bold accent gap at small sizes; waits for the bold redesign (Roger 2026-12-22)
 tcaron MonoItalic 24,36  # squarer bold ends
 uni1EC3 MonoItalic 36  # squarer bold ends
-uni1EA9 Mono 36  # squarer bold ends
+uni1EA9.ss02 Mono 36  # squarer bold ends
 uni1EC2 Mono 72  # squarer bold ends
 tcaron SansItalic 8,16  # squarer bold ends
 uni1ED4 SansItalic 8  # squarer bold ends
 uni246E SansItalic 36,72  # squarer bold ends
 tcaron Sans 24  # squarer bold ends
 uni1EA8 Sans 72  # squarer bold ends
-uni1EA9 Sans 8,16,24  # squarer bold ends
-uni1EA9.ss02 Sans 8,24  # squarer bold ends
+uni1EA9.ss02 Sans 8,16,24  # squarer bold ends
+uni1EA9 Sans 8,24  # squarer bold ends
 uni1EC2 Sans 72  # squarer bold ends
 uni1EC3 Sans 8,16,24  # squarer bold ends
 uni1ED4 Sans 72  # squarer bold ends
@@ -1662,10 +1662,10 @@ uni1DC1 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit 
 uni1DC1 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
 uni1DC1 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni1DC1 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
-uni1DD4.ss02 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
-uni1DD4.ss02 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
-uni1DD4.ss02 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
-uni1DD4.ss02 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DD4 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DD4 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DD4 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni1DD4 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
 uni1DEA Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
 uni1DEA MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
 uni1DEA Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
@@ -1678,10 +1678,8 @@ uni1DF2 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at 
 uni1DF2 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni1DF2 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni1DF2 SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
-uni1DF2.ss02 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
-uni1DF2.ss02 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
-uni1DF2.ss02 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
-uni1DF2.ss02 SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DF2 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni1DF2 MonoItalic 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni1DF3 Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni1DF3 MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni1DF3 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
@@ -1789,9 +1787,7 @@ uni20DA MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet
 uni20DA SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
 uni2100 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2100 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
-uni2100.ss02 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
-uni2100.ss02 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
-uni2100.ss02 SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2100 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2101 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2103 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
 uni2103 MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
@@ -1975,16 +1971,12 @@ uni237C MonoItalic 16,24,36,72  # wide coverage: parts of a dense character meet
 uni237C SansItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2381 Sans 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2381 SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
-uni2381.ss02 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
-uni2381.ss02 SansItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni2381 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2382 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
 uni2382 Sans 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
-uni2382.ss02 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
 uni2383 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2383 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2383 Sans 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
-uni2383.ss02 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
-uni2383.ss02 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2384 Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2384 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni2387 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
@@ -2096,9 +2088,9 @@ uni249B Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit 
 uni249B MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni249C Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni249C MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
-uni249C.ss02 MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
-uni249C.ss02 Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
-uni249C.ss02 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni249C MonoItalic 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni249C Sans 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
+uni249C SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
 uni249D Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni249D MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni249E Mono 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
@@ -2164,8 +2156,8 @@ uni24CE Mono 16  # wide coverage: dense, a gap is just under the limit at these 
 uni24CE MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni24CF Mono 16  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni24CF MonoItalic 16,24  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
-uni24D0.ss02 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
-uni24D0.ss02 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24D0 Mono 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
+uni24D0 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni24D3 Mono 16,24,36,72  # wide coverage: parts of a dense character meet in the heaviest weight; looked at, still readable (2026-12-23)
 uni24D3 MonoItalic 16,24,36,72  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
 uni24D3.ss01 Mono 16,24,36  # wide coverage: dense, a gap is just under the limit at these sizes; same parts as Regular (2026-12-23)
@@ -2499,9 +2491,7 @@ uni2BE0 SansItalic 16,24,36,72  # wide coverage: parts of a dense character meet
 uni2C65 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni2C65 Sans 16  # wide coverage: dense in the heaviest weight, lighter weights are clear
 uni2C65 SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
-uni2C65.ss02 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
-uni2C65.ss02 Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
-uni2C65.ss02 SansItalic 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
+uni2C65 Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
 uni2C66 Mono 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni2C66 MonoItalic 16,24,36,72  # wide coverage: dense, squeezed into one Mono cell; heaviest weight only
 uni2C66 Sans 16,24,36,72  # wide coverage: dense in the heaviest weight, lighter weights are clear
@@ -2786,7 +2776,7 @@ uniFB01 MonoItalic 8,11,16,24,36  # open-gap check (2026-12-23): bold narrows a 
 zero.dnom MonoItalic 24,36  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
 Omega Mono 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 Omegatonos Mono 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-abreve.ss02 Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+abreve Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
 brokenbar Mono 36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 ebreve Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
 five.dnom Mono 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
@@ -2802,7 +2792,7 @@ three.dnom Mono 8  # open-gap check: small figures at their smallest sizes; acce
 trademark Mono 11  # ™ in bold at 8-11px: T and M closer than the line; to fix with the next symbol pass
 u10150 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u10151 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-u10783.ss02 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u10783 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u1078A.ss01 Mono 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u107B8 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u1DF00 Mono 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
@@ -2814,7 +2804,7 @@ u1F101 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; r
 u1F194 Mono 24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 ubreve Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
 uni00B3 Mono 8  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
-uni0203.ss02 Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni0203 Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
 uni0207 Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
 uni020F Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
 uni0217 Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
@@ -2832,19 +2822,19 @@ uni0496 Mono 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit
 uni0497 Mono 8,11,16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni04B8 Mono 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni04B9 Mono 8,11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-uni04D1.ss02 Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
+uni04D1 Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
 uni04D7 Mono 72  # open-gap check: slit at the bottom of the breve cup; cup still open by eye
 uni052B Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni1D4B Mono 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni1D5F Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni1E1D Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-uni1EA5 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-uni1EA7 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-uni1EAF.ss02 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-uni1EB1.ss02 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-uni1EB3.ss02 Mono 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-uni1EB5.ss02 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-uni1EB7.ss02 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EA5.ss02 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EA7.ss02 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EAF Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EB1 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EB3 Mono 36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EB5 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uni1EB7 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni1EC1 Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni1F4A Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uni1F6A Mono 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
@@ -2924,7 +2914,7 @@ theta1 SansItalic 24,36,72  # open-gap check (2026-12-23): bold narrows a gap in
 three.dnom SansItalic 8,11  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
 u10150 SansItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u10151 SansItalic 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-u10783.ss02 SansItalic 16,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u10783 SansItalic 16,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u10789 SansItalic 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u10790 SansItalic 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u10795 SansItalic 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
@@ -3030,7 +3020,7 @@ six.dnom Sans 8,11  # open-gap check: small figures at their smallest sizes; acc
 three.dnom Sans 8  # open-gap check: small figures at their smallest sizes; accepted like other small-size cases
 u10150 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u10151 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-u10783.ss02 Sans 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+u10783 Sans 16  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u10790 Sans 16,24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u107B8 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 u1DF18 Sans 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
@@ -3094,7 +3084,7 @@ uniA778 Sans 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a 
 uniA7A2 Sans 24,36,72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniA7A9 Sans 16,24,36  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniA7BA Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
-uniA7BB.ss02 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
+uniA7BB Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniA7BD Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniAB52 Sans 72  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
 uniFB01 Sans 11  # open-gap check (2026-12-23): bold narrows a gap into a slit; rare character, to review
@@ -3145,8 +3135,8 @@ u1F759 MonoItalic 16  # alchemy: dense in the heaviest weight, looked at, still 
 u1F75B Mono 16,24,36,72  # alchemy: dense in the heaviest weight, looked at, still readable (2026-12-24)
 u1F75B MonoItalic 16,24,36,72  # alchemy: dense in the heaviest weight, looked at, still readable (2026-12-24)
 u1F75B SansItalic 16  # alchemy: dense in the heaviest weight, looked at, still readable (2026-12-24)
-u1F75B.ss02 Mono 16,24,36  # alchemy: dense in the heaviest weight, looked at, still readable (2026-12-24)
-u1F75B.ss02 MonoItalic 16,24,36  # alchemy: dense in the heaviest weight, looked at, still readable (2026-12-24)
+u1F75B Mono 16,24,36  # alchemy: dense in the heaviest weight, looked at, still readable (2026-12-24)
+u1F75B MonoItalic 16,24,36  # alchemy: dense in the heaviest weight, looked at, still readable (2026-12-24)
 u1F75C Mono 16,24,36,72  # alchemy: dense in the heaviest weight, looked at, still readable (2026-12-24)
 u1F75C Sans 16  # alchemy: dense in the heaviest weight, looked at, still readable (2026-12-24)
 u1F75C SansItalic 16,24,36  # alchemy: dense in the heaviest weight, looked at, still readable (2026-12-24)
@@ -3197,7 +3187,7 @@ uniFFE6 SansItalic 16,24,36,72  # the same drawing as the ordinary character, wh
 onehalf MonoItalic 8  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 onethird MonoItalic 11  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 u10783 MonoItalic 16  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
-u10783.ss02 MonoItalic 16,24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
+u10783 MonoItalic 16,24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 u1078E MonoItalic 16,24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 u1E035 MonoItalic 16,24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 u1E04B MonoItalic 16,24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
@@ -3229,7 +3219,7 @@ zero.dnom MonoItalic 72  # look-alike changes Roger chose 2026-12-24 (e bar lowe
 eacute Mono 11  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 egrave Mono 11  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 u10783 Mono 24  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
-u10783.ss02 Mono 16,24,36  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
+u10783 Mono 16,24,36  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 u1078E Mono 16,24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 u1E035 Mono 16,24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 u1E04B Mono 16,24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
@@ -3268,7 +3258,7 @@ edotaccent SansItalic 8  # look-alike changes Roger chose 2026-12-24 (e bar lowe
 egrave SansItalic 8  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 emacron SansItalic 8  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 u10783 SansItalic 16,24,36  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
-u10783.ss02 SansItalic 24  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
+u10783 SansItalic 24  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 u1078E SansItalic 16,24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 u1E035 SansItalic 16,24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 u1E04B SansItalic 16,24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
@@ -3308,7 +3298,7 @@ edotaccent Sans 8  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 t
 eight.dnom Sans 11  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 emacron Sans 8  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 u10783 Sans 16,36  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
-u10783.ss02 Sans 24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
+u10783 Sans 24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 u1078E Sans 16,24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 u1E035 Sans 16,24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
 u1E04B Sans 16,24,36,72  # look-alike changes Roger chose 2026-12-24 (e bar lower, 8 top bowl narrower, Mono 0 longer slash): small or derived copies
@@ -3588,7 +3578,7 @@ Lcaron Narrow 8,11,16  # accent or small part close to its letter
 Ohungarumlaut Narrow 8,11,16  # accent or small part close to its letter
 Ubreve Narrow 72  # a space narrows between bold strokes
 Uhungarumlaut Narrow 8,11,16  # accent or small part close to its letter
-aringacute Narrow 36  # accent or small part close to its letter
+aringacute.ss02 Narrow 36  # accent or small part close to its letter
 guillemotleft Narrow 11  # accent or small part close to its letter
 guillemotleft.case Narrow 11  # accent or small part close to its letter
 guillemotright Narrow 11  # accent or small part close to its letter
@@ -3602,8 +3592,8 @@ uni0122 Narrow 8,11  # accent or small part close to its letter
 uni0123 Narrow 11,16  # accent or small part close to its letter
 uni013C Narrow 11  # accent or small part close to its letter
 uni0200 Narrow 8,11,16  # accent or small part close to its letter
-uni0201 Narrow 8,16  # accent or small part close to its letter
 uni0201.ss02 Narrow 8,16  # accent or small part close to its letter
+uni0201 Narrow 8,16  # accent or small part close to its letter
 uni0202 Narrow 72  # a space narrows between bold strokes
 uni0204 Narrow 8,11,16  # accent or small part close to its letter
 uni0205 Narrow 8,16  # accent or small part close to its letter
@@ -3640,10 +3630,10 @@ uni1E71 Narrow 8,11,16,24  # accent or small part close to its letter
 uni1E76 Narrow 24,36  # accent or small part close to its letter
 uni1E77 Narrow 24,36  # accent or small part close to its letter
 uni1EAE Narrow 36  # accent or small part close to its letter
-uni1EAF Narrow 36  # accent or small part close to its letter
 uni1EAF.ss02 Narrow 36  # accent or small part close to its letter
-uni1EB1 Narrow 36  # accent or small part close to its letter
+uni1EAF Narrow 36  # accent or small part close to its letter
 uni1EB1.ss02 Narrow 36  # accent or small part close to its letter
+uni1EB1 Narrow 36  # accent or small part close to its letter
 uni1EB6 Narrow 72  # a space narrows between bold strokes
 uni2157 Narrow 72  # a space narrows between bold strokes
 Abreve NarrowItalic 72  # a space narrows between bold strokes
@@ -3722,9 +3712,9 @@ uni1F87 MonoItalic 72  # stacked accents are pressed into the line so that none 
 uni1F9C MonoItalic 24  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
 Aringacute Mono 72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
 uni1EAE Mono 11  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
-uni1EAF.ss02 Mono 36  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EAF Mono 36  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
 uni1EB0 Mono 11  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
-uni1EB1.ss02 Mono 36  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
+uni1EB1 Mono 36  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
 uni1EBE Mono 8,11  # accents side by side nearly touch in bold italic at 8 to 11px, as before the taller line; sizes newly under the limit
 uni1EC0 Mono 8,11  # accents side by side nearly touch in bold italic at 8 to 11px, as before the taller line; sizes newly under the limit
 uni1F06 Mono 72  # stacked accents are pressed into the line so that none is cut off; gap just under the limit
@@ -3759,7 +3749,7 @@ uni2B34 MonoItalic 72  # at the limit before, now just under it
 uniA742 MonoItalic 24  # at the limit before, now just under it
 uniA7A4 MonoItalic 16  # at the limit before, now just under it
 uniAB65 MonoItalic 24,36  # at the limit before, now just under it
-agrave Mono 11  # at the limit before, now just under it
+agrave.ss02 Mono 11  # at the limit before, now just under it
 u10781 Mono 16  # at the limit before, now just under it
 u10792 Mono 16  # at the limit before, now just under it
 u10793 Mono 16  # at the limit before, now just under it
@@ -3768,8 +3758,8 @@ u1DFEF.ss01 Mono 16,24,36,72  # at the limit before, now just under it
 uni1D4D Mono 16  # at the limit before, now just under it
 uni1DA2 Mono 16  # at the limit before, now just under it
 uni1DDB Mono 16  # at the limit before, now just under it
-uni1EA5.ss02 Mono 72  # at the limit before, now just under it
-uni1EA7.ss02 Mono 72  # at the limit before, now just under it
+uni1EA5 Mono 72  # at the limit before, now just under it
+uni1EA7 Mono 72  # at the limit before, now just under it
 uni215F Mono 36  # at the limit before, now just under it
 uni21FB Mono 36  # at the limit before, now just under it
 uni2B79 Mono 16  # at the limit before, now just under it
@@ -3850,3 +3840,802 @@ uni1E21 Sans 8  # at the limit before, now just under it
 uni2B3A Sans 16,24,36,72  # a sliver between strokes that touched before opens or closes; the picture is the same
 uniA7A7 Sans 16  # at the limit before, now just under it
 uniA7BB Sans 72  # at the limit before, now just under it
+
+# --- the redraw after the review of 2026-12-28, looked at by eye
+dieresistonos MonoItalic 8,11  # the stroke stands clear between the dots, below half a pixel at these sizes only
+onehalf MonoItalic 11,16,24,36  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+onethird MonoItalic 16  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+threeeighths MonoItalic 24,36,72  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+u1F700 MonoItalic 16,24,36,72  # QE in one cell: the leg of Q reaches the E
+uni2150 MonoItalic 8,11,16,24,36  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni2151 MonoItalic 8,11,16,24  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni2155 MonoItalic 16,36  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni2158 MonoItalic 8,11  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni2159 MonoItalic 8,11,16,24,36,72  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni215F MonoItalic 16  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni24C6 MonoItalic 16  # at the limit before, now just under it
+dieresistonos Mono 8,11  # the stroke stands clear between the dots, below half a pixel at these sizes only
+oneeighth Mono 11  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+onehalf Mono 8,11,16  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+onethird Mono 8,11  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+threeeighths Mono 16,24,36,72  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+u1F10F Mono 16,24,36,72  # $ with its full line inside a ring, crossed out
+u1F700 Mono 16,24,36,72  # QE in one cell: the leg of Q reaches the E
+uni2150 Mono 8,11,16  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni2151 Mono 8,11  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni2155 Mono 8,11  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni2157 Mono 16,24  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni2158 Mono 8,11  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+uni2159 Mono 8,11,16,24,36  # a whole fraction in one cell: the figures stand clear of the bar, in a narrow gap
+dollar NarrowItalic 8  # the full line through the S, at 8 px only
+onethird SansItalic 8  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
+u1F10F SansItalic 16  # $ with its full line inside a ring, crossed out
+u1F1F6 SansItalic 16  # Q in a dashed square
+uni2155 SansItalic 8  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
+uni2157 SansItalic 8  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
+onethird Sans 8  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
+u1F10F Sans 16  # $ with its full line inside a ring, crossed out
+uni2151 Sans 8,11  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
+uni2155 Sans 8,11  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
+uni2157 Sans 8,11  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
+uni2159 Sans 8,11  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
+uni215A Sans 8,11  # a fraction at 8 to 11 px: the figures stand clear of the bar, in a narrow gap
+uni247A MonoItalic 24  # already tight, in a narrow cell: issue 291
+uni2A3B MonoItalic 16,24,36,72  # already tight, in a narrow cell: issue 291
+uniA65C MonoItalic 36  # already tight, in a narrow cell: issue 291
+
+# --- bold Mono at full height (2026-12-29): rare squeezed letters
+u1DF12 MonoItalic 72  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni01E5 MonoItalic 16  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni0409 MonoItalic 24  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni044E.bg MonoItalic 16,24  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni048B MonoItalic 36  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni048D MonoItalic 24,36,72  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni049E MonoItalic 16,36,72  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni1F2B MonoItalic 24  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni1F4C MonoItalic 72  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni1F5B MonoItalic 36  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni1F9B MonoItalic 24  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uniA663 MonoItalic 36  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uniA729 MonoItalic 24  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uniA744 MonoItalic 24,36  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uniA74C MonoItalic 24  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uniA7A0 MonoItalic 36  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni0478 Mono 72  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni048D Mono 36,72  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni1F0D Mono 36  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni1F5B Mono 24  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni1F8D Mono 36  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uniA652 Mono 24  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uniA663 Mono 72  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uniA771 Mono 36  # just past the limit once bold Mono letters stood at full height; compared with the drawing before, no difference to the eye
+uni1EA5 Mono 8,11,16,24,36  # simple a with a tail (2026-12-29): the two accents nearly meet in the heaviest weight, as on the printed a, where they touched
+uni1EA7 Mono 8,11,16,24,36  # simple a with a tail (2026-12-29): the two accents nearly meet in the heaviest weight, as on the printed a, where they touched
+uni1EA7 MonoItalic 8,11,16,24,36  # simple a with a tail (2026-12-29): the two accents nearly meet in the heaviest weight, as on the printed a, where they touched
+uni1EA7.ss02 MonoItalic 8,11,16,24,36  # simple a with a tail (2026-12-29): the two accents nearly meet in the heaviest weight, as on the printed a, where they touched
+u1F75B Mono 72  # simple a (2026-12-29): dense alchemy sign, parts meet in the heaviest weight as at the smaller sizes
+uni2101 Mono 16,24,36,72  # simple a (2026-12-29): the s of this small sign meets its slash, in the heaviest weight only
+uni2101 MonoItalic 16,24,36,72  # simple a (2026-12-29): the s of this small sign meets its slash, in the heaviest weight only
+uni2101 SansItalic 16,24,36  # simple a (2026-12-29): the s of this small sign comes close to its slash, in the heaviest weight only
+
+# --- 2026-12-29: accents at full size in Mono, curves on their lines (tools/qa_language.py)
+abreve MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+abreve.ss02 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+ebreve MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+gbreve MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+obreve MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+u10795 MonoItalic 16,24,36,72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF1D MonoItalic 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF1E MonoItalic 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF2C MonoItalic 24,36  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DFE4 MonoItalic 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+ubreve MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni0203 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni0203.ss02 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni0207 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni020F MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni0217 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni02A7 MonoItalic 16  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uni0439 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni0439.bg MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni045E MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni04A6 MonoItalic 16  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uni04A7 MonoItalic 16  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uni04C2 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni04D1 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni04D1.ss02 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni04D7 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1E13 MonoItalic 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1E13.ss01 MonoItalic 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1E1D MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1E76 MonoItalic 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EA4 MonoItalic 11,16,24,36,72  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EA6 MonoItalic 8  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EAE MonoItalic 16  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EB0 MonoItalic 8,16,24,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EB7 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EB7.ss02 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EC0 MonoItalic 8  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1ED0 MonoItalic 11,16,24,36,72  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1ED2 MonoItalic 8  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1F68 MonoItalic 16,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1F69 MonoItalic 16,24,36,72  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1FA8 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1FA9 MonoItalic 16,24,36,72  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1FB0 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1FE0 MonoItalic 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1FFA MonoItalic 24,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1FFC MonoItalic 24,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uniA65F MonoItalic 16,24  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uniA7B5 MonoItalic 16  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uniAB3C MonoItalic 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u10795 Mono 24,36,72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF1E Mono 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF2C Mono 16  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF92 Mono 24,36,72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DFE5 Mono 16,24,36,72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uni04A6 Mono 16  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uni04A7 Mono 16  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uni1E13 Mono 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1E13.ss01 Mono 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1E76 Mono 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EA4 Mono 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EA5.ss02 Mono 8,11,16,24,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EA6 Mono 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EA7.ss02 Mono 8,11,16,24,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EAE Mono 8,16,24,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EB0 Mono 8,16,24,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EBF Mono 8,11,16,24,36,72  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1EC1 Mono 8,11,16,24,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1ED0 Mono 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1ED1 Mono 8,11,16,24,36,72  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1ED2 Mono 8,11  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1ED3 Mono 8,11,16,24,36,72  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1F69 Mono 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni1FA9 Mono 36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni2157 Mono 36  # the figure stands further off the bar (2026-12-29); its own opening is unchanged
+uniAB3B Mono 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uniAB3C Mono 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+cent NarrowItalic 8  # opening of c like every c (2026-12-29); the stroke of the sign narrows it in ExtraBold
+tcaron NarrowItalic 24  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni04F8 NarrowItalic 8,11,16,24  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni04F9 NarrowItalic 24,36  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni04F8 Narrow 8,11,16  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+uni04F9 Narrow 8,16,24  # accents keep their full size (2026-12-29), so in ExtraBold two of them, or the two ends of a breve, come close
+u10795 SansItalic 24,36  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF00 SansItalic 16,24,36  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF1D SansItalic 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DFE4 SansItalic 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DFE5 SansItalic 16,24,36,72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uni2155 SansItalic 11  # the figure stands further off the bar (2026-12-29); its own opening is unchanged
+uni2159 SansItalic 8,11  # the figure stands further off the bar (2026-12-29); its own opening is unchanged
+uniA729 SansItalic 16  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uniA7B5 SansItalic 16  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u10795 Sans 24  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u107AE Sans 36  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF00 Sans 16,24,36  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DF0C Sans 24  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+u1DFE5 Sans 16,24,36,72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uni0286 Sans 24  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uniA685 Sans 72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uniA729 Sans 36,72  # rare letter, curve moved onto its line (2026-12-29); bold narrows a gap, to review
+uni024A MonoItalic 24,72  # Ɋ: the hook of this rare capital stands in a squeezed cell; in ExtraBold its opening is narrow but stays open
+
+# --- found 2026-12-29, when curves moved exactly onto their lines: issue 311
+Euro MonoItalic 8  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+ij MonoItalic 8  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u10789 MonoItalic 16,24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u10799 MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1079E MonoItalic 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u107A4 MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1CED3 MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF05 MonoItalic 16,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF19 MonoItalic 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF1F.ss01 MonoItalic 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF21.ss01 MonoItalic 36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF2F MonoItalic 24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF45 MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DFCE MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DFD8 MonoItalic 24,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DFDA MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1E048 MonoItalic 16,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1E04E MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1E069 MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1F112 MonoItalic 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1F118 MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1F14F MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1F738 MonoItalic 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni0207 MonoItalic 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni020F MonoItalic 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni0217 MonoItalic 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni026E MonoItalic 16,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni02E2 MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1D6F MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1D75 MonoItalic 36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1D83 MonoItalic 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1D9E MonoItalic 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1D9F MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1DB1 MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1DB3 MonoItalic 36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1DD5 MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1DD6 MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1DDB MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1DE4 MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1EAE MonoItalic 8  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1F0B MonoItalic 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1F68 MonoItalic 24,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1F8B MonoItalic 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1FA8 MonoItalic 24,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni209B MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2204 MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni221B MonoItalic 36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni22D4 MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni238A MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni24E9 MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni26A8 MonoItalic 36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni26FC MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2903 MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni29B2 MonoItalic 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2ABD MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2AD7 MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2B3C MonoItalic 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2B70 MonoItalic 36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2DE5 MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2E09 MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2E0A MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA674 MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA740 MonoItalic 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA772 MonoItalic 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA7A7 MonoItalic 24,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA7A8 MonoItalic 16,24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA7A9 MonoItalic 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA7CB MonoItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniFB06 MonoItalic 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+colonmonetary Mono 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+eight.dnom Mono 11  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+partialdiff Mono 24,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+three.dnom Mono 11  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u10795 Mono 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u10799 Mono 16,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u107A4 Mono 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF19 Mono 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF1F.ss01 Mono 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF21.ss01 Mono 24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF2F Mono 24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DFCE Mono 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DFD8 Mono 24,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DFDA Mono 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DFE6 Mono 36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DFFC Mono 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1E048 Mono 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1E04E Mono 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1E069 Mono 16,24,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni00B3 Mono 11  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni0293 Mono 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni02E2 Mono 16,24,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1DB1 Mono 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1DB3 Mono 36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1DD5 Mono 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1DD6 Mono 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1DE4 Mono 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1F69 Mono 16,24,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1FA9 Mono 16,24,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2078 Mono 11  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2083 Mono 11  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2088 Mono 11  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni209B Mono 16,24,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni221B Mono 36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2E09 Mono 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2E0A Mono 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA674 Mono 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA774 Mono 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA7A7 Mono 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA7A8 Mono 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+guillemotright.case NarrowItalic 36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+ldot NarrowItalic 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni0194 NarrowItalic 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni020E NarrowItalic 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni0246 NarrowItalic 16,24,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni0247 NarrowItalic 36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni048A NarrowItalic 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni048B NarrowItalic 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni048D NarrowItalic 36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni049E NarrowItalic 24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni04A8 NarrowItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni04A9 NarrowItalic 16,24,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1E11 NarrowItalic 36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA7AD NarrowItalic 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniFB02 NarrowItalic 36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+aringacute Narrow 36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni0194 Narrow 36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni023A Narrow 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni0246 Narrow 16,24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni0247 Narrow 36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni0263 Narrow 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni048A Narrow 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni048B Narrow 36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni048D Narrow 36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni04A8 Narrow 16,24,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni04A9 Narrow 16,24,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+Theta SansItalic 36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+guillemotright SansItalic 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+notelement SansItalic 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+onethird SansItalic 11  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+partialdiff SansItalic 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+theta1 SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u10789 SansItalic 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1078F SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u10795 SansItalic 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u10799 SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1079E SansItalic 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u107A4 SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF1F SansItalic 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF21 SansItalic 24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF21.ss01 SansItalic 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF2F SansItalic 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF53 SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DFCE SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DFD8 SansItalic 24,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DFDA SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DFE0 SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1E048 SansItalic 16,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1E04E SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1E069 SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1F10F SansItalic 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni01E4 SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni0221 SansItalic 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni02A4 SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni02E2 SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni04B5 SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni04BC SansItalic 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni04BE SansItalic 24,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni04F2 SansItalic 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1AE7 SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1D75 SansItalic 36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1D9E SansItalic 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1D9F SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1DB1 SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1DB3 SansItalic 36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1EAF SansItalic 36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1EAF.ss02 SansItalic 36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni209B SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2151 SansItalic 8,11  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2157 SansItalic 11  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni21CE SansItalic 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni22EA SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2383 SansItalic 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni24A1 SansItalic 24,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni26A8 SansItalic 36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2988 SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni29BE SansItalic 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni29C1 SansItalic 36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2A40 SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2B6C SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2C7A SansItalic 36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2E09 SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2E0A SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA674 SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA676 SansItalic 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA7A7 SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniAB50 SansItalic 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniAB52 SansItalic 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+Euro Sans 11  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+gbreve Sans 8  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+onethird Sans 11  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+three.dnom Sans 11  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u10795 Sans 16,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u10799 Sans 16,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u107A4 Sans 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u107AE Sans 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF1F Sans 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF21 Sans 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF21.ss01 Sans 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF2F Sans 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DF53 Sans 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DFCE Sans 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DFD8 Sans 24,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DFDA Sans 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DFE6 Sans 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1DFFC Sans 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1E048 Sans 16,24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1E04E Sans 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1E069 Sans 16,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+u1F120 Sans 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni00B3 Sans 11  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni01E4 Sans 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni0247 Sans 36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni0293 Sans 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni02E2 Sans 16,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni03E7 Sans 36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni04BC Sans 36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1DB1 Sans 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1DB3 Sans 36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni1DF4 Sans 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2083 Sans 11  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni209B Sans 16,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2189 Sans 11  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni29CC Sans 24,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2C7A Sans 24,36  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2E09 Sans 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uni2E0A Sans 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA674 Sans 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA676 Sans 24  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA7A7 Sans 24,36,72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA7A9 Sans 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniA7BF Sans 72  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+uniAB50 Sans 16  # gap a little narrow in bold since curves end on their lines (2026-12-29); issue 311
+ebreve MonoItalic 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+musicalnote MonoItalic 8  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+obreve MonoItalic 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+partialdiff MonoItalic 8  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u10789 MonoItalic 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1078F MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1D376 MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1DF31 MonoItalic 36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1DFEF.ss01 MonoItalic 16,24,36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F100 MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F114 MonoItalic 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F11B MonoItalic 16,24,36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F14E MonoItalic 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F1AA MonoItalic 24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F729 MonoItalic 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F905 MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+ubreve MonoItalic 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni019B MonoItalic 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni024A MonoItalic 16,36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni0439.bg MonoItalic 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni046C MonoItalic 24,36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni04B4 MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni04D7 MonoItalic 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1AE7 MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1E1D MonoItalic 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1FA8 MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1FE0 MonoItalic 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2047 MonoItalic 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2165 MonoItalic 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni21FE MonoItalic 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni22EA MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni232B MonoItalic 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2413 MonoItalic 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2414 MonoItalic 24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2643 MonoItalic 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni27D5 MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni27D6 MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2914 MonoItalic 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni291B MonoItalic 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2B92 MonoItalic 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2BE4 MonoItalic 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uniA65E MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uniA676 MonoItalic 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uniA753 MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uniA79B MonoItalic 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+ebreve Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+gbreve Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+obreve Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+partialdiff Mono 8,11  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+tcaron Mono 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u10185 Mono 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u107AC Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u107AD Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1E047 Mono 36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1E066 Mono 36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F115 Mono 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F1A6 Mono 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F1AA Mono 24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+u1F72F Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+ubreve Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni0207 Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni020F Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni0217 Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni02A3.ss01 Mono 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni02F5 Mono 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni03E7 Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni0439 Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni0439.bg Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni046C Mono 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni049C Mono 11  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni04C2 Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni04D7 Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1D7A Mono 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1DF4 Mono 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1E1D Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1F2D Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1F4D Mono 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1F68 Mono 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1F9D Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1FA8 Mono 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni1FE0 Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2121 Mono 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2165 Mono 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni21FE Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni22AF Mono 24,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2409 Mono 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni241A Mono 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2478 Mono 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni24A3 Mono 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni24D1 Mono 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni24DF Mono 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni260A Mono 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni260B Mono 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni26A5 Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni26AD Mono 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni27D5 Mono 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2915 Mono 72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2920 Mono 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2994 Mono 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni299D Mono 16,24,36,72  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2A75 Mono 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2B92 Mono 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2BE4 Mono 16  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uni2E1A Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uniA66C Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uniA676 Mono 24  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+uniA7BC Mono 36  # at the limit before, now just under it: 625 wide and lighter small bold (2026-12-29), issue 311
+musicalnote SansItalic 8  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
+partialdiff SansItalic 8  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
+uni20A5 SansItalic 36,72  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
+dcaron Sans 8  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
+partialdiff Sans 8,11  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
+uni0257.ss01 NarrowItalic 24,36  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
+uni0246 Narrow 36  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
+uni0257.ss01 Narrow 16  # at the limit before, now just under it: lighter small bold and the letters added on 2026-12-29, issue 311
+uni2134 Sans 16,24,36,72  # script o: its small loop fills in. Letters keep 70% of the extra weight, or it would look pale among the others (2026-12-30)
+uni2134 SansItalic 16,24,36,72  # script o: its small loop fills in. Letters keep 70% of the extra weight, or it would look pale among the others (2026-12-30)
+uni2134 Mono 16,24,36,72  # script o: its small loop fills in. Letters keep 70% of the extra weight, or it would look pale among the others (2026-12-30)
+uni2134 MonoItalic 16,24,36,72  # script o: its small loop fills in. Letters keep 70% of the extra weight, or it would look pale among the others (2026-12-30)
+uni262B MonoItalic 16,24,36,72  # farsi symbol, squeezed into the cell: one of its slits fills in (2026-12-30)
+uni2481 Mono 16,24,36  # ⒁ in one cell: the 4 is as wide as the 2 since 2026-12-30 and stands a hair nearer to its bracket, like ⒀ and ⒂
+uni2481 MonoItalic 16,24,36  # ⒁ in one cell: the 4 is as wide as the 2 since 2026-12-30 and stands a hair nearer to its bracket, like ⒀ and ⒂
+# --- Roger's choices of 2026-12-30: softer bold ends, wider signs, larger arrowheads. All in ExtraBold; everyday letters are clear
+theta1 MonoItalic 16,36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+u10157 MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u10789 MonoItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+u1D244 MonoItalic 24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+u1F105 MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1F760 MonoItalic 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1F779 MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni01F6 MonoItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge
+uni0263 MonoItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni02AC MonoItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge
+uni03EF MonoItalic 24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni0409 MonoItalic 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni0432.bg MonoItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge
+uni0469 MonoItalic 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1D6C MonoItalic 36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1D75 MonoItalic 24  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1D9D MonoItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1F2D MonoItalic 36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1F9D MonoItalic 36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni21F4 MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni21FC MonoItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni21FD MonoItalic 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni21FF MonoItalic 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni221B MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2254 MonoItalic 24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2255 MonoItalic 24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni226E MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni226F MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni22E6 MonoItalic 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni22E7 MonoItalic 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni22EA MonoItalic 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni22EB MonoItalic 16,24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni230D MonoItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni230E MonoItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni247A MonoItalic 16,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2644 MonoItalic 16,24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni26A6 MonoItalic 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni26A8 MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2902 MonoItalic 24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2903 MonoItalic 24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2904 MonoItalic 24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni290C MonoItalic 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni290E MonoItalic 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni291D MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni291E MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni291F MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2920 MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni29AD MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni29AE MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2A20 MonoItalic 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A53 MonoItalic 16,24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A54 MonoItalic 16,24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A74 MonoItalic 24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A79 MonoItalic 36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A7A MonoItalic 36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2AA5 MonoItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2AA9 MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2AD7 MonoItalic 24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2AF7 MonoItalic 24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2AF8 MonoItalic 24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B30 MonoItalic 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B5F MonoItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2B72 MonoItalic 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2C7A MonoItalic 16,24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni2DF4 MonoItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni2DF5 MonoItalic 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA662 MonoItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA70D MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uniA720 MonoItalic 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uniA743 MonoItalic 16,24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA744 MonoItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA753 MonoItalic 24,36  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA7A9 MonoItalic 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7BA MonoItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7D7 MonoItalic 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+theta1 Mono 16,24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+u10789 Mono 16,24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+u1D244 Mono 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+u1DF12 Mono 72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+u1DF12.ss01 Mono 24,72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+u1DF18 Mono 36  # a rare letter: the softer end of a bold stroke fills a wedge
+u1DF33 Mono 24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1DFF5 Mono 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1DFF8 Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1F8D7 Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni02A3.ss01 Mono 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1F0D Mono 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1F2D Mono 72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni1F8D Mono 72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni1F9D Mono 72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni21FC Mono 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni21FD Mono 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni21FF Mono 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2254 Mono 16,24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2255 Mono 16,24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni226E Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni226F Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni22EA Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni22EB Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni22ED Mono 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni23CD Mono 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni24B5 Mono 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2644 Mono 16,24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni26A6 Mono 24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni27FF Mono 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2902 Mono 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2904 Mono 36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2905 Mono 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni290C Mono 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni290D Mono 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni290E Mono 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni290F Mono 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2918 Mono 24,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni291B Mono 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni291C Mono 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni291D Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni291E Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni291F Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni29AD Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2A53 Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A54 Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A74 Mono 16,24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A79 Mono 36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A7A Mono 24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2AA1 Mono 24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2AA2 Mono 24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2AA3 Mono 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2AA5 Mono 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2AD7 Mono 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2AF7 Mono 16,24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2AF8 Mono 16,24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B33 Mono 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B36 Mono 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B5F Mono 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2B6C Mono 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B70 Mono 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B72 Mono 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B92 Mono 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2C7A Mono 16,24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni2DF4 Mono 16  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA743 Mono 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA753 Mono 16  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA7BD Mono 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni030B NarrowItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni01E5 Narrow 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni030B Narrow 16  # a rare letter: the softer end of a bold stroke fills a wedge
+uni04BC Narrow 24  # a rare letter: the softer end of a bold stroke fills a wedge
+uni04BE Narrow 24  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1EBA Narrow 36  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+u107AE SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+u1D244 SansItalic 24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+u1DF05 SansItalic 16,24,72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+u1DF12 SansItalic 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+u1DF12.ss01 SansItalic 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+u1DF19 SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+u1DF20 SansItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1DF20.ss01 SansItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1DF3B SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1DFE0 SansItalic 24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+u1DFFC SansItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+u1F75D SansItalic 16,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1F8D7 SansItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1F8D8 SansItalic 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni01BA SansItalic 36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni01BE SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni01E4 SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni026E SansItalic 16,24  # a rare letter: the softer end of a bold stroke fills a wedge
+uni02A4 SansItalic 24  # a rare letter: the softer end of a bold stroke fills a wedge
+uni02A6 SansItalic 24  # a rare letter: the softer end of a bold stroke fills a wedge
+uni044E.bg SansItalic 11  # a rare letter: the softer end of a bold stroke fills a wedge
+uni0463 SansItalic 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni048D SansItalic 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1D6C SansItalic 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1D75 SansItalic 24  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1DA8 SansItalic 36,72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni1DB2 SansItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni1DC0 SansItalic 24  # a rare letter: the softer end of a bold stroke fills a wedge
+uni20C3 SansItalic 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2181 SansItalic 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni226E SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni226F SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni22E9 SansItalic 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni22EB SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2370 SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2405 SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2406 SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni24A1 SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2644 SansItalic 16,24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni26A8 SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2905 SansItalic 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni29C1 SansItalic 16,24,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A79 SansItalic 36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A7A SansItalic 36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B36 SansItalic 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B5F SansItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2B93 SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2DF4 SansItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni2DF5 SansItalic 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA64E SansItalic 24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA688 SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA70D SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uniA74D SansItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA762 SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA76E SansItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7A2 SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7B2 SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA7BA SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7BB SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7BD SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7BF SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniAB67 SansItalic 24  # a rare letter: the softer end of a bold stroke fills a wedge
+u1D244 Sans 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+u1DF12.ss01 Sans 36  # a rare letter: the softer end of a bold stroke fills a wedge
+u1DF19 Sans 24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+u1DFF5 Sans 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1DFF8 Sans 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1F75C Sans 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1F8D7 Sans 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni01BA Sans 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni01BE Sans 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni01E4 Sans 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni0327 Sans 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni042E Sans 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni0463 Sans 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni048D Sans 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1D6C Sans 16,24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1D6D Sans 24  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1D9E Sans 36,72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni1DA8 Sans 36,72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni20C3 Sans 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni221B Sans 36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2230 Sans 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni22EA Sans 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni22EB Sans 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni22ED Sans 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni249F.ss01 Sans 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2644 Sans 16,24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2910 Sans 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni297A Sans 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2A79 Sans 36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A7A Sans 24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B37 Sans 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2B44 Sans 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2B5F Sans 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2DF4 Sans 16  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA75F Sans 24  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA762 Sans 72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA770 Sans 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7B2 Sans 72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA7BB Sans 24  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7BD Sans 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7BF Sans 24  # a rare letter: the softer end of a bold stroke fills a wedge

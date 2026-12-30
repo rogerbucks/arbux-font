@@ -12,23 +12,26 @@ class P:
     def __init__(self, **kw):
         # defaults: a soft humanist regular
         self.W = 86
+        self.wght = 400        # the font's weight, for shapes that are not strokes (solid.py)
         self.xh = 530
         self.cap = 700
         self.asc = 750
         self.desc = -210
-        self.ov = 10
+        self.ov = 0            # curves end on the line, like flat letters: a dip showed on screen (Roger, 2026-12-29). It was 10
         self.nw = 300          # n stem-to-stem centre distance
         self.capw = 380        # base cap width
         self.n = 2.2           # superellipse exponent (2 = ellipse, higher = squarer)
         self.arch_t0 = 165     # where arches branch off stems
         self.arch_ya = 0.42    # height (x xh) of the arch centre
         self.eight = "stacked" # stacked | cross | square
-        self.a_form = "double"
+        self.q_form = "auto"    # auto (features.py picks) | foot | plain
+        self.a_form = "auto"    # auto: features.py picks per character (tail | single | double)
         self.zero = "slash"    # slash | dot
         self.spurs = False     # dyslexia b/d p/q differentiation
         self.sb = 62           # sidebearing for straight sides
         self.track = 0
         self.optical = False
+        self.air = 0           # stroke taken off small bold: gaps stay as wide as for the full stroke, so they open up
         self.__dict__.update(kw)
 
     @property
@@ -105,10 +108,12 @@ def bowl_left(P, xs, top, bottom, rx):
     return ring(xs - rx, cy, rx, ry, P.n)
 
 
-def foot_tail(s, x, y_from, r, P):
-    """Continue a vertical stroke at x down into a right-curving tail."""
-    s.L(x, P.w - P.ov + r)
-    s.arc(x + r, P.w - P.ov + r, r, r, 180, 285, 2.0)
+def foot_tail(s, x, y_from, r, P, line=None):
+    """Continue a vertical stroke at x down into a right-curving tail. line: the middle of a stroke that stands on it, the baseline unless given.
+    The foot stands on the line, as h does: it is too small and one-sided to look short there, and past it t looked lower than h (Roger, 2026-12-29)."""
+    y = (P.w if line is None else line) + r
+    s.L(x, y)
+    s.arc(x + r, y, r, r, 180, 285, 2.0)
     return s
 
 
@@ -193,22 +198,36 @@ def g_d(P):
 def g_q(P):
     k = m(P); rx = P.nw * 0.53; xs = 2 * rx
     st = S(xs, k["X"]).L(xs, k["D"])
-    out = [st, bowl_left(P, xs, k["X"], k["B"], rx)]
-    if P.spurs:  # tail flick distinguishes q from p
-        out.append(S(xs, k["D"]).L(xs + P.nw * 0.30, k["D"]))
-    return out, "R", "D" if P.spurs else "S"
+    bowl = bowl_left(P, xs, k["X"], k["B"], rx)
+    if P.q_form != "foot": return [st, bowl], "R", "S"        # small copies (ⓠ) and letters that add to the stem (ɋ ꝗ)
+    return [st, bowl, flick(P, xs, k["D"])], "R", "N"
+
+
+def flick(P, xs, D):
+    """The flick of q: up at 45 degrees from the foot of its stem, which tells q from a, g and p (Roger, 2026-12-29: a sharp point, and
+    a little air between flick and stem, "enough but no more at any size/thickness"). So the air is set, not the length: flick and
+    stem stand apart by `air` at the flick's end. In bold the flick is lighter than the stem, or the short tail has no room for air."""
+    h = P.w; mono = getattr(P, "mono_room", None)
+    t = min(h, 36 + max(0, h - 36) * 0.25)                    # half its stroke
+    r = min(h, 36)                                            # the corner of the stem's foot, which its lower edge leaves smoothly
+    air = max(P.xh * 0.095, P.W * (0.42 if mono else 0.75 * min(1, P.nw / 410))) * (1.3 if P.asc >= 775 else 1)      # less where the letter is narrow, more in the small-size designs
+    n = math.sqrt(0.5); at = t - 0.586 * r * t / h            # where the flick starts, along itself
+    x0 = h - 0.586 * r + (at - t) * n; y0 = D - h + (at + t) * n; x1 = h + air
+    f = min(1, (mono - P.W - x1) / xs) if mono else 1         # Mono squeezes q into its cell: the flick keeps its angle and its air
+    out = S(xs + x0 / f, y0).L(xs + x1 / f, y0 + x1 - x0); out.wf = t / h
+    return out
 
 
 @glyph("a", 0x61)
 def g_a(P):
     k = m(P)
-    if P.a_form in ("single", "tail"):
-        rx = P.nw * 0.52; xs = 2 * rx; st = S(xs, k["X"])
-        if P.a_form == "tail":                # Easy Read: the foot of its d, so that a is never taken for o
+    if P.a_form != "double":
+        rx = P.nw * 0.52; xs = 2 * rx; st = S(xs, k["X"])      # a hair narrower than d q o: it keeps a further from o (docs/design-language.md)
+        if P.a_form != "single":              # the foot of a dyslexia d, which tells a from o
             foot_tail(st, xs, None, max(P.nw * 0.26, P.w * 1.9), P)
         else:
             st.L(xs, k["B"])
-        return [st, bowl_left(P, xs, k["X"], k["B"], rx)], "R", "D" if P.a_form == "tail" else "S"
+        return [st, bowl_left(P, xs, k["X"], k["B"], rx)], "R", "S" if P.a_form == "single" else "D"
     b = getattr(P, "bold", 0.0)
     sa = P.nw * 0.90
     ya = P.xh * (0.58 + 0.03 * b)        # heavy strokes: lift the top arch to give the bowl room
@@ -226,7 +245,7 @@ def g_a(P):
 
 @glyph("g", 0x67)
 def g_g(P):
-    k = m(P); rx = P.nw * 0.52; xs = 2 * rx
+    k = m(P); rx = P.nw * 0.53; xs = 2 * rx
     rg = P.nw * 0.48
     ry = P.xh * 0.33 - 0.85 * max(0.0, P.W - 66)    # heavy strokes: flatter hook, so its end stays clear of the bowl
     st = S(xs, k["X"]).L(xs, k["D"] - P.ov + ry)
@@ -237,8 +256,8 @@ def g_g(P):
 @glyph("c", 0x63)
 def g_c(P):
     k = m(P); rx = P.nw * 0.50
-    s = S(*_se(rx, k["cy"], rx, k["ry"], math.radians(48), P.n))
-    s.arc(rx, k["cy"], rx, k["ry"], 48, 314, P.n, join=False)
+    s = S(*_se(rx, k["cy"], rx, k["ry"], math.radians(46), P.n))
+    s.arc(rx, k["cy"], rx, k["ry"], 46, 314, P.n, join=False)
     return [s], "R", "O"
 
 
@@ -250,7 +269,8 @@ def g_e(P):
     yv = k["cy"] + P.xh * 0.04           # the right side leaves the bar upright, whatever the bar's height, so their corner is clean
     s = S(rx - rx * 0.92, ye).L(2 * rx, ye).L(2 * rx, yv)
     s.arc(rx, yv, rx, k["cy"] + k["ry"] - yv, 0, 90, P.n, join=False)
-    s.arc(rx, k["cy"], rx, k["ry"], 90, 328 - 14 * b, P.n, join=False, k=11)   # and open the aperture
+    s.arc(rx, k["cy"], rx, k["ry"], 90, 270, P.n, join=False, k=8)              # to the lowest point, the same in every weight, so e stands on the line in between too
+    s.arc(rx, k["cy"], rx, k["ry"], 270, 328 - 24 * b, P.n, join=False, k=3)    # and open the aperture
     return [s], "R", "O"
 
 
@@ -283,7 +303,7 @@ def g_f(P):
 
 @glyph("t", 0x74)
 def g_t(P):
-    k = m(P); x0 = P.nw * 0.22; rt = P.nw * 0.28
+    k = m(P); x0 = P.nw * 0.22; rt = P.nw * 0.30
     s = S(x0, P.xh + P.xh * 0.20 - k["w"])
     foot_tail(s, x0, None, rt, P)
     yb = k["X"] - grow(P, 0.9)                 # bold: bar drops so it stays clear of the hook (Roger, B1)
@@ -424,8 +444,8 @@ def g_F(P):
 @glyph("G", 0x47)
 def g_G(P):
     k = cm(P); rx = P.capw * 0.62
-    s = S(*_se(rx, k["cy"], rx, k["ry"], math.radians(44), P.n))
-    s.arc(rx, k["cy"], rx, k["ry"], 44, 270, P.n, join=False)
+    s = S(*_se(rx, k["cy"], rx, k["ry"], math.radians(46), P.n))
+    s.arc(rx, k["cy"], rx, k["ry"], 46, 270, P.n, join=False)
     y = P.cap * 0.45; yv = y - P.cap * 0.03                 # the lower right turns fully upright before the bar
     s.arc(rx, yv, rx * 0.97, yv - (k["cy"] - k["ry"]), 270, 360, P.n, join=False)
     s.L(rx * 1.97, y).L(rx * 1.08, y)
@@ -491,11 +511,20 @@ def g_P(P):
     return [S(0, k["B"]).L(0, k["C"]), cap_bowl(P, pw * 0.50, k["C"], P.cap * 0.44, pw * 0.44)], "S", "R"
 
 
+LEAN_45 = math.tan(math.radians(33)) + math.tan(math.radians(12))      # run for a drop of 1 that slanting by 12 degrees (bv.SLANT) turns into a 57 degree line
+
+
 @glyph("Q", 0x51)
 def g_Q(P):
     k = cm(P); rx = P.capw * 0.64
-    return [ring(rx, k["cy"], rx, k["ry"], P.n),
-            S(rx * 1.15, P.cap * 0.20).L(rx * 2.15, -P.cap * 0.10)], "R", "R"
+    # the leg runs at 45 degrees through the lower right of the bowl (Roger, 2026-12-28). Mono squeezes Q into its cell: drawn flatter, it still comes out at 45.
+    # Italic: the leg turns by the same 12 degrees as the stems, to 57. Slanting alone gives only 52, so it is drawn a little steeper first
+    s = LEAN_45 if getattr(P, "lean", False) else 1.0
+    qx, qy = _se(rx, k["cy"], rx, k["ry"], math.radians(-45), P.n); part = getattr(P, "part", False)
+    d = P.cap * 0.15 - (grow(P, 1.0) if part or getattr(P, "mono_room", None) else 0); end = k["B"] - P.cap * (0.0 if part else 0.07); f = 1.0      # inside a ring or brackets the leg stays short
+    for _ in range(3 if getattr(P, "mono_room", None) and not part else 0):
+        f = min(1.0, (P.mono_room - P.W) / max(2 * rx, qx + (qy - end) * s / f))
+    return [ring(rx, k["cy"], rx, k["ry"], P.n), S(qx - d * s / f, qy + d).L(qx + (qy - end) * s / f, end)], "R", "R"
 
 
 @glyph("R", 0x52)
@@ -564,7 +593,7 @@ def fw(P):
 def g_0(P):
     k = cm(P); rx = fw(P) * 0.46
     if P.zero == "plain":
-        rx = fw(P) * 0.40
+        rx = fw(P) * 0.437                                 # 420 wide in Regular: at 390 it looked thin beside a 2 (Roger, 2026-12-29). O is 613
         return [ring(rx, k["cy"], rx, k["ry"], 2.35)], "R", "R"
     if P.zero == "slash":
         rx = fw(P) * (0.42 - 0.06 * (0.0 if getattr(P, "part", False) else getattr(P, "bold", 0.0)))     # Mono 0 narrower than O, and more so in bold, where the slash fills in (O ≠ 0)
@@ -617,18 +646,19 @@ def g_3(P):
 
 @glyph("four", 0x34)
 def g_4(P):
-    k = cm(P); f = fw(P); xs = f * 0.70; yb = P.cap * 0.30
-    return [S(xs, k["B"]).L(xs, k["C"]).L(0, yb).L(f * 1.02, yb)], "D", "O"
+    """As wide as the 2, with a low bar: the weight sits low and the hole is large, or it looks shorter than the 2 (Roger, 2026-12-30)."""
+    k = cm(P); f = fw(P); xs = f * 0.686; yb = P.cap * 0.23
+    return [S(xs, k["B"]).L(xs, k["C"]).L(0, yb).L(f, yb)], "D", "O"
 
 
 @glyph("five", 0x35)
 def g_5(P):
-    b = getattr(P, "bold", 0.0) if getattr(P, "mono_room", None) and not getattr(P, "part", False) else 0.0      # Mono bold: a shorter flag and an upright neck (5 ≠ S)
-    k = cm(P); f = fw(P); cy = P.cap * 0.33; ry = cy - (k["B"] - P.ov); rx = f * 0.50
-    x, y = f * (0.08 + 0.02 * b), cy + ry - f * 0.105       # the neck's foot, where the bowl sets off at the same angle in every weight
-    s = S(f * (0.90 - 0.12 * b), k["C"]).L(f * (0.14 - 0.04 * b), k["C"]).L(x, y)
+    b = 0.0 if getattr(P, "part", False) else getattr(P, "bold", 0.0)      # bold: a higher bowl and a slightly longer flag, or 5 reads as S in small text
+    k = cm(P); f = fw(P); cy = P.cap * (0.33 + 0.03 * b); ry = cy - (k["B"] - P.ov); rx = f * 0.50
+    x, y = f * 0.08, cy + ry - f * 0.105       # the neck's foot, where the bowl sets off at the same angle in every weight
+    s = S(f * (0.90 + 0.03 * b), k["C"]).L(f * (0.14 - 0.03 * b), k["C"]).L(x, y)
     s.C(x + f * 0.10, y + f * 0.075, f * 0.32, cy + ry, f * 0.48, cy + ry)
-    s.arc(f * 0.48, cy, rx, ry, 90, -150, P.n, join=False)
+    s.arc(f * 0.48, cy, rx, ry, 90, -152, P.n, join=False)
     return [s], "O", "R"
 
 
@@ -705,7 +735,7 @@ def pr(P):
 def clear(P):
     """Smallest open space between two separate parts of a glyph (dot and stem, accent and letter, two marks).
     Grows with the stroke, so heavy weights keep their parts apart (tools/qa_separation.py checks it)."""
-    return max(P.xh * 0.08, P.W * 0.45)
+    return max(P.xh * 0.08, (P.W + P.air) * 0.45)
 
 
 # The line box: hhea and typo ascender and descender of every Arbux font (1.405 em, no line gap). No letter or sign leaves it,
@@ -715,7 +745,7 @@ LINE_TOP, LINE_BOTTOM = 1075, -330
 
 def grow(P, k=1.0):
     """Extra room for heavy weights: 0 at Regular (W 66) and lighter, k units per added unit of stroke."""
-    return k * max(0.0, P.W - 66)
+    return k * max(0.0, P.W + P.air - 66)
 
 
 def pdot(P, x, y):
@@ -729,9 +759,30 @@ def g_period(P):
 
 
 def comma_strokes(P, y0):
-    r = pr(P)
-    return [pdot(P, 0, y0 + r), S(r * 0.55, y0 + r).C(r * 0.55, y0 - r * 0.6,
-                                                      0, y0 - r * 1.6, -r * 0.9, y0 - r * 2.4)]
+    """A dot whose right side runs straight on into the tail, as one shape: the tail starts with its outer edge on the dot's edge."""
+    b = min(1.0, max(0.0, P.W - 72) / 56)                      # bold: a shorter, thinner tail on a slightly smaller dot (Roger, 2026-12-30: it hung low and heavy)
+    r = comma_dot(P); t = 1 - 0.14 * b; d = 1 - 0.25 * b
+    x, up = r - P.w * t, 0.25 + grow(P, 0.0035)                             # up: how far below the middle of the dot it starts, so that its end stays inside the dot
+    if getattr(P, "lean", False):                            # italic: the dot stays round and the tail leans, so they touch lower down
+        x, up = r * (1.035 - 0.015 * b) - P.w * t, 0.30 + 0.50 * b
+    tail = S(x, y0 + r - P.w * up).C(x, y0 - r * 0.5 * d, x - r * 0.45, y0 - r * 1.6 * d, -r * 0.9, y0 - r * 2.4 * d); tail.wf = t
+    return [Dot(0, y0 + r, r), tail]
+
+
+def comma_dot(P):
+    return pr(P) * (1 - 0.08 * min(1.0, max(0.0, P.W - 72) / 56))
+
+
+def high_comma(P):
+    """The closing quote and the apostrophe: a comma whose top is level with the capitals (Roger, 2026-12-30)."""
+    return comma_strokes(P, P.cap - 2 * comma_dot(P))
+
+
+def high_turned(P):
+    """The opening quote: the closing one turned round, its top as high as that one's (Roger, 2026-12-30: it stood 87 to 146 units above it)."""
+    import varstroke as vs
+    st = comma_strokes(P, 0); low = vs.bounds(vs.slim_contours(st, P.W, regular=min(P.W, 72)))[1]
+    return rotate180(st, 0, (P.cap + low) / 2)
 
 
 @glyph("comma", 0x2C)
@@ -748,7 +799,8 @@ def g_colon(P):
 @glyph("semicolon", 0x3B)
 def g_semicolon(P):
     r = pr(P)
-    return comma_strokes(P, 0) + [pdot(P, 0, P.xh - r)], "S", "S"
+    r = comma_dot(P)
+    return comma_strokes(P, 0) + [Dot(0, P.xh - r, r)], "S", "S"
 
 
 @glyph("exclam", 0x21)
@@ -793,7 +845,7 @@ def g_qd(P):
 
 @glyph("quoteright", 0x2019)
 def g_qr(P):
-    return comma_strokes(P, P.cap - P.w * 2.3), "S", "S"
+    return high_comma(P), "S", "S"
 
 
 @glyph("parenleft", 0x28)
@@ -852,5 +904,7 @@ import more_chess     # noqa: E402,F401  (chess pieces turned round, half black,
 import more_notation  # noqa: E402,F401  (later signs of modern music)
 import features  # noqa: E402  (alternates for stylistic sets, tabular figures, case forms; GSUB code)
 extras.load_bold_caps()
+import on_lines  # noqa: E402  (rare letters go past their lines like o does)
+on_lines.settle()
 
 GLYPH_ORDER = [".notdef", "space"] + list(G.keys()) + list(features.SPACES)

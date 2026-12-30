@@ -32,10 +32,12 @@ Each zip carries the licence. The TTF and OTF zips also have install steps.
 
 | Font | Also needs |
 |---|---|
-| **Arbux Sans** | A type designer's review ([#148](https://github.com/rogerbucks/arbux-font/issues/148)), reader results ([#149](https://github.com/rogerbucks/arbux-font/issues/149)), and its spacing and weight settled ([#150](https://github.com/rogerbucks/arbux-font/issues/150), [#152](https://github.com/rogerbucks/arbux-font/issues/152)) |
+| **Arbux Sans** | A type designer's review ([#148](https://github.com/rogerbucks/arbux-font/issues/148)), reader results ([#149](https://github.com/rogerbucks/arbux-font/issues/149)), and its spacing and weight confirmed by readers ([#150](https://github.com/rogerbucks/arbux-font/issues/150)). Roger signed off the spacing by eye on 2026-12-28 |
 | **Arbux Mono** | Nothing more: it shares its design with Sans, so changes from the review of Sans are carried over first |
 | **Arbux Easy Read** | Results from dyslexic readers and children ([#149](https://github.com/rogerbucks/arbux-font/issues/149)). It is made from Sans, so Sans passes first |
-| **Arbux Joined** | Results from dyslexic readers and children ([#149](https://github.com/rogerbucks/arbux-font/issues/149)), and joins that work in Word ([#145](https://github.com/rogerbucks/arbux-font/issues/145)) |
+| **Arbux Narrow** | Readers have tried it ([#171](https://github.com/rogerbucks/arbux-font/issues/171)). It is made from the drawings of Sans, so Sans passes first |
+| **Arbux Math** | It has been tried in Word, LibreOffice, Safari and TeX ([#172](https://github.com/rogerbucks/arbux-font/issues/172)) |
+| **Arbux Joined** | Results from dyslexic readers and children ([#149](https://github.com/rogerbucks/arbux-font/issues/149)), and joins that work in Word ([#145](https://github.com/rogerbucks/arbux-font/issues/145)). Two fonts, Neat and Quick, will take its place (Roger, 2026-12-29); each then gets this row |
 | **Arbux Micro** | Nothing more |
 | **Arbux Colour** | Nothing more |
 | **Each living script** | Approval by native readers ([#151](https://github.com/rogerbucks/arbux-font/issues/151)) |
@@ -45,7 +47,7 @@ A new font gets a row here in the pull request that adds it. All fonts share one
 
 ## Making a release
 
-1. Set `VERSION` in `tools/build_var.py`, add a section for it to `CHANGELOG.md` (it goes into the release notes), run `tools/build_all.py` and merge the rebuilt fonts.
+1. Set `VERSION` in `tools/build_var.py` and in `tools/build_obsidian.py`, add a section for it to `CHANGELOG.md` (it goes into the release notes), update the known issues in `tools/build_release.py`, run `tools/build_all.py` and merge the rebuilt fonts. Then run the Previews workflow on `main`: a new version number counts as a changed drawing.
 2. Run the [Release workflow](https://github.com/rogerbucks/arbux-font/actions/workflows/release.yml) on `main` with **draft** ticked. It builds
    everything from `tools/`, checks it and leaves a draft with every file attached. It stops if that version is already published.
 3. Open the draft on the [Releases page](https://github.com/rogerbucks/arbux-font/releases) and choose **Publish release**. Publishing makes the tag.
@@ -59,6 +61,25 @@ The version in `VERSION` is what apps show, so raise it for every release.
 A page to find a letter, choose its weight, and copy or download it as an SVG. `python3 tools/make_letter_picker.py` makes it in
 `build/picker/` from the fonts in `fonts/variable/`, in about a minute. Run it again after a merge that changes those fonts, then publish the whole
 folder. A new family joins the page by itself. The run stops if a letter's merged outline differs from the font.
+
+## The review page
+
+✅ Roger, 2026-12-28: a full list of every character, to give feedback on before a release. `python3 tools/previews.py get`, then `python3 tools/make_review_page.py`
+makes it in `build/review/` in about 5 minutes: every character of every main font, the other shapes behind font features, all emoji and all overseas scripts. After a
+change to the main fonts alone, add `--main` (about a minute and a half) and publish everything but `packs/`. `--label "0.600 draft"` sets the version shown. The run stops if a character is left out.
+The menu has seven kinds of review: letters, pairs, look-alikes, letters in a text, handwriting, every join, and what Roger marked. For a trial of the
+handwriting styles in place of Joined, add `--hand <folder>` with `neat.woff2` and `quick.woff2`.
+
+The page needs the `db` capability, with the collections `marks` (what Roger flagged: character, font, weight, reasons, note) and `done` (groups looked through), both written by the owner only.
+A flag is stored by font and character code, so flags survive a new version of the page. Keep it private.
+
+✅ Roger, 2026-12-28, also asked for: very large characters, letter pairs inside words (`tools/review_pairs.txt`), look-alikes (`tools/review_lookalikes.txt`). Tapping a character shows everything about it in one view (Roger: no "Look closer" step): the outline, the strokes,
+before and after, one character in every font and weight, and small sizes in light and dark. The strokes come from the variable fonts, which keep each pen stroke as a shape of its own. Publish `strokes/` and `before/` with the fonts.
+For before and after, keep a copy of the `fonts/` of the page Roger looked at (project folder, `arbux/review/before-1`) and pass it as `--before <folder>`. A flag then takes "Fixed" or "Still wrong" (field `verdict`).
+
+✅ Roger, 2026-12-29: a public domain text in many languages, "so that I can see all the different characters in context". `tools/make_texts.py` (part of the page's build) takes the Universal
+Declaration of Human Rights in 529 languages and 37 writing systems from the open source package [udhr](https://www.npmjs.com/package/udhr) (MIT licence) and writes `texts/`. Claude chose it: no book is free in
+nearly as many languages. It is not in the repository or in any font download. It holds 658 of the 10,309 characters of the main fonts (hidden ones included; 9,954 of them can be seen); the page lists the rest by group. Publish `texts/` with the fonts.
 
 ## The previews
 

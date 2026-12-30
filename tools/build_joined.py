@@ -53,7 +53,7 @@ BREAK = set("bgjpqsy")
 TOP = set("ovwfr")   # these join from the top, the others from the baseline
 CLASSES = dict(stem="ijmnpruyŋĳ", tall="bhklßþł", bar="t", hook="f", round="acdgoqðæœ", eye="e", ess="s", tip="vw", cross="xz")     # how a letter is entered
 ENTRY = {c: k for k, cs in CLASSES.items() for c in cs}
-SPECIAL = {0xF8: "o", 0x111: "d", 0x127: "h", 0x131: "i", 0x167: "t"}      # ø đ ħ ı ŧ
+SPECIAL = {0xF8: "o", 0x1FF: "o", 0x111: "d", 0x127: "h", 0x131: "i", 0x167: "t"}      # ø ǿ đ ħ ı ŧ
 OWN = {ord(c): c for c in "ßþðŋæœłĳ"}      # letters of one language, drawn here as its schools teach them (docs/design-spec.md)
 ONWARD = set("ßþæœł")                      # those that join onwards too
 OUT = bv.OUT
@@ -186,7 +186,7 @@ class Hand:
         mix = lambda a, b: a + (b - a) * heavy
         self.thin = mix(*THIN) if heavy > 0 else THIN[0]
         self.mix = lambda a, b: mix(a, b) if heavy > 0 else a
-        self.X, self.A, self.D = HEIGHTS["xh"] - W, HEIGHTS["asc"] - W, HEIGHTS["desc"] + w
+        self.X, self.A, self.D = HEIGHTS["xh"] - W, HEIGHTS["asc"] - W, HEIGHTS["desc"] + PEN[400] / 2          # tails reach the same depth in every weight
         self.N, self.R, self.r = mix(294, 322), mix(169, 180), mix(94, 108)          # width of n, half width of o, the turn at the foot
         self.stub = mix(34, 30)                                                      # how far the bar of f shows on its left
         self.cross = mix(150, 120)                                                   # how far t stands above its bar
@@ -258,9 +258,9 @@ class Hand:
             return [S((W * .92, X * .88), ((W * .80, X * .97), (W * .66, X), (W * .50, X)), ((W * .22, X), (W * .05, X * .90), (W * .05, X * .74)), ((W * .05, X * .42), (W, X * .62), (W, X * .27)),
                       ((W, X * .09), (W * .76, 0), (W * .48, 0)), ((W * .28, 0), (W * .12, X * .05), (0, X * .14)), pieces=4)], W - 20, None
         if c in "vw":
-            w = N * (1.02 if c == "v" else .82); k = 1 if c == "v" else 2; st = []
+            w = N * (1.02 if c == "v" else .82); k = 1 if c == "v" else 2; st = []; low = self.mix(4, 8 if c == "v" else 10)          # the pen is thinner at the foot: lower it, to stand on the baseline
             for i in range(k):
-                a = i * w; st.append(S((a + (self.w * self.thin * 1.35 if i else 0), X), (a + w * .46, X * .06), ((a + w * .485, 0), (a + w * .515, 0), (a + w * .54, X * .06)), (a + w, X), sharp=3))
+                a = i * w; st.append(S((a + (self.w * self.thin * 1.35 if i else 0), X), (a + w * .46, X * .06 - low), ((a + w * .485, -X * .02 - low), (a + w * .515, -X * .02 - low), (a + w * .54, X * .06 - low)), (a + w, X), sharp=3))
             return st, k * w, (k * w, X)
         if c == "x": return [S((0, X), (N * .72, X * .16), ((N * .82, X * .05), (N * .92, 0), (N * 1.08, 0))), S((N * .90, X), (0, 0))], N * .88, (N * 1.08, 0)
         if c == "y":
@@ -342,6 +342,23 @@ class Hand:
         """The stroke that ends at point a."""
         return next(q for q in st if q != "dot" and math.dist(q.path()[0][-1], a) < 1)
 
+    def stand(self, st):
+        """An upright or slanting stroke is thinner than the pen, so its round end would stop short of the line it stands on or
+        reaches up to (by 10 to 25 units in bold). Its middle line is made that much longer."""
+        ends = []                                            # (stroke, which part, at its start or its end, the end, the way out of the stroke)
+        for s in st:
+            if s == "dot": continue
+            for i, k in ((0, 1), (len(s.parts) - 1, 2)):
+                p = s.parts[i]
+                if p[0] == "L": ends.append((s, i, k, p[k], vs._norm(vs._v(p[3 - k], p[k]))))
+        tips = [(s, q) for s in st if s != "dot" for q in (s.path()[0][0], s.path()[0][-1])]
+        corner = [any(o is not e[0] and math.dist(q, e[3]) < 1 for o, q in tips) for e in ends]          # two strokes end at one point
+        for (s, i, k, (x, y), (u, v)), shared in zip(ends, corner):
+            if min(abs(y - h) for h in (0, self.X, self.A, self.D)) > .5 or abs(v) < .6: continue
+            if shared and abs(v) < .97: continue             # the corners of z, the tail of q
+            more = self.w * self.thin * max(0, math.cos(2 * (math.atan2(v, u) - math.radians(56)))) / abs(v)
+            p = list(s.parts[i]); p[k] = (x + u * more, y + v * more); s.parts[i] = tuple(p)
+
     def draw(self, c, cls=None, dotless=False):
         """Contours of a letter with its start at x = 0, on the baseline of the font but not slanted, and its advance from there."""
         if c == "ĳ":                                         # one letter in Dutch: i joined to j
@@ -354,6 +371,7 @@ class Hand:
             if a and c not in TOP and c not in "ßþ":                           # a short tail at the end of a word
                 self.ends(st, a).parts.append(("C", a, (a[0] + 46, 0), (a[0] + 74, 20), (a[0] + 92, 50), 1)); go = max(edge, a[0] + 47) + self.right
         if cls == "tee": st.append(Stroke((0, self.X), (self.low["bar"] + self.N * .31, self.X)))      # tt: one stroke crosses both
+        self.stand(st)
         out = []
         for k, s in enumerate(st):
             out += s.outline(self.w, self.thin, (c, cls, k)) if s != "dot" else [] if dotless else [(DOT, 0)]
@@ -469,13 +487,13 @@ def expand(master_fea, order, kept, forms, onward, entry, marks):
     out.append(" } JOIN;\n} calt;\nfeature kern {")
     kern = master_fea[master_fea.index("feature kern {"):]; kern = kern[:kern.index("} kern;")]
     tops = {n for n in joining if onward[n] in TOP}
+    for (a, b), v in NEAR.items():                      # pair by pair and first, so that no group of the Sans kerning comes before them
+        out.append(f" enum pos {group([n for n in forms if n[0] in a and n not in onward])} {group([n for n in forms if n[0] in b])} {v};")
     for a, b, v in re.findall(r"pos (\[[^\]]*\]|\S+) (\[[^\]]*\]|\S+) (-?\d+);", kern):
         a, b = names(a), names(b)
         free = [n for n in a if n not in onward]; top = [n for n in a if n in tops]; signs = [n for n in b if n not in forms]
         if free and b: out.append(f" pos {group(free)} {group(every(b))} {v};")
         if top and signs: out.append(f" pos {group(top)} {group(signs)} {v};")
-    for (a, b), v in NEAR.items():
-        out.append(f" pos {group([n for n in forms if n[0] in a and n not in onward])} {group([n for n in forms if n[0] in b])} {v};")
     out.append("} kern;")
     # accents that are typed on their own
     for line in marks.splitlines():

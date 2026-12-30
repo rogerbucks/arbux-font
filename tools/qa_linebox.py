@@ -73,8 +73,8 @@ def check(path):
     return bad
 
 
-def main():
-    paths = sys.argv[1:] or sorted(glob.glob(f"{ROOT}/build/var/Arbux*wght].ttf"))
+def main(paths=()):
+    paths = paths or sorted(glob.glob(f"{ROOT}/build/var/Arbux*wght].ttf"))
     failed = 0
     for path in paths:
         bad = check(path)
@@ -89,4 +89,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

@@ -7,6 +7,7 @@ stay distinct in code.
 """
 import math
 import os, sys
+import unicodedata
 sys.path.insert(0, os.path.dirname(__file__))
 import skia
 from fontTools.fontBuilder import FontBuilder
@@ -28,18 +29,43 @@ import varstroke as vs
 
 import accents
 accents.box_all()                                # nothing rises above or sinks below the line box
-G = {n: g for n, g in _G.items() if not n.endswith(".easy") and n not in local_forms.SANS_ONLY}      # .easy: only for Arbux Easy Read
+G = {n: g for n, g in _G.items() if n not in local_forms.SANS_ONLY}
 GLYPH_ORDER = [n for n in _ORDER if n in G or n not in _G]
-CELL = 620
+from more_grid import CELL                       # 625, on whole pixels: the reason is there
 MIN_SIDE = 0.10          # of the cell, each side
 FAMILY = "Arbux Mono"
 FEA = {}
 RAW = {}
 
 
+def root(name):
+    """The plain letter of an accented one or of a Greek or Cyrillic twin."""
+    while name in accents.COMPOSITE: name = accents.COMPOSITE[name]
+    return name
+
+
+def decomposed(name):
+    """Letter and marks of a character, also of an alternate shape without a code of its own (aogonek.ss02)."""
+    return unicodedata.normalize("NFD", chr(G[name][0] or G.get(name.split(".")[0], (32,))[0] or 32))
+
+
+def marks(name, st, p):
+    """How many strokes at the end of an accented letter are its marks, when they stand above or below it (or hang from it, as an ogonek does).
+    0: a plain letter, or a mark beside the letter, such as a horn: then letter and mark share the width of the cell."""
+    if name not in accents.COMPOSITE: return 0
+    b = root(name); plain = mono_forms(b, G[b][1](p)[0], p); own = [s for s in plain if not isinstance(s, Dot)] if b in ("i", "j") and st and len(st) > len(plain) - 1 and not any(isinstance(s, Dot) and abs(s.x - plain[1].x) < 1 and abs(s.y - plain[1].y) < 1 for s in st) else plain
+    n = len(st) - len(own)
+    if n <= 0: return 0
+    _, y0, _, y1 = _bounds(st[:len(own)]); tail = "\u0328" in decomposed(name)
+    clear_ = lambda s: _bounds([s])[1] >= y1 - 1 or _bounds([s])[3] <= max(y0, p.w) + 1 or tail
+    return n if all(clear_(s) for s in st[-n:]) else 0
+
+
 def mono_forms(name, st, p):
     """Mono-only shapes. Wide letters get shallower middles, so squeezing them into the cell leaves
-    open counters instead of a dark knot (M W m w)."""
+    open counters instead of a dark knot (M W m w). Accented letters and Greek and Cyrillic twins get the form of their
+    plain letter (tools/qa_shapes.py checks it): its strokes come first in theirs."""
+    full = name not in accents.COMPOSITE; name = root(name)
     k = m(p); tab = p.nw * 0.26
     if name in ("M", "W", "w"):
         pts = st[0].p.getPoints(st[0].p.countPoints())
@@ -54,13 +80,14 @@ def mono_forms(name, st, p):
         return [s0] + st[1:]
     if name == "m" or name in local_forms.AS_M:
         p2 = P(**dict(p.__dict__)); p2.arch_ya = p.arch_ya + 0.08     # arches branch higher: rounder, more open counters
-        return G[name][1](p2)[0]
+        return G[name][1](p2)[0] + st[len(G[name][1](p)[0]):]
     if name in ("i", "dotlessi"):
-        return st + [S(-tab, k["X"]).L(0, k["X"]), S(-tab, k["B"]).L(tab, k["B"])]
+        feet = [S(-tab, k["X"]).L(0, k["X"]), S(-tab, k["B"]).L(tab, k["B"])]
+        return st + feet if full else st[:1] + feet + st[1:]
     if name in ("j", "uni0237"):
-        return st + [S(-tab, k["X"]).L(0, k["X"])]
+        return st + [S(-tab, k["X"]).L(0, k["X"])] if full else st[:1] + [S(-tab, k["X"]).L(0, k["X"])] + st[1:]
     if name == "l":
-        return st + [S(-tab, k["A"]).L(0, k["A"])]
+        return st + [S(-tab, k["A"]).L(0, k["A"])] if full else st[:1] + [S(-tab, k["A"]).L(0, k["A"])] + st[1:]
     return st
 
 
@@ -75,12 +102,74 @@ def squeeze(strokes, sx, x0):
     return out
 
 
+BY_CODE = {u: n for n, (u, _) in G.items() if u is not None}
+
+
+def thinner(st, f, W, base):
+    """A squeezed glyph keeps its stroke, so its gaps shrink; above Regular, the added weight shrinks with the squeeze too, or heavy æ œ Ä Ы …
+    fill in (tools/qa_separation.py). Regular and lighter unchanged."""
+    if W <= base: return W, st
+    sw = base + (W - base) * math.ceil(f ** 1.5 * 4) / 4      # in 1/4 steps, so stems and dots stay shared (slim.py)
+    return sw, [Dot(d.x, d.y, d.r * sw / W) if isinstance(d, Dot) else d for d in st]      # dots slim with it
+
+
+def full_height(name, st, p, lost):
+    """A letter drawn with a thinner stroke than planned ends `lost` units short at its feet and at its top. Stretch its
+    centre lines so that it stands on the baseline and reaches its line again. Accents move along, by no more than that."""
+    u = G[name.split(".")[0]][0] if name.split(".")[0] in G else None
+    if u is None or unicodedata.category(chr(u)) not in ("Lu", "Ll", "Lt", "Lo", "Nd"):
+        return st
+    base = ord(unicodedata.normalize("NFD", chr(u))[0])
+    plain = BY_CODE.get(base, name)
+    _, y0, _, y1 = _bounds(mono_forms(plain, G[plain][1](p)[0], p))
+    y0 = max(y0, p.W / 2) if y1 > p.W else y0                  # a tail below the line keeps its place
+    if y1 - y0 < p.xh / 3:                                      # a small raised letter or a dash
+        return st
+    k = (y1 - y0 + 2 * lost) / (y1 - y0); mid = (y0 + y1) / 2
+    mt = skia.Matrix(); mt.setScale(1, k, 0, mid)
+    out = []
+    for s in st:
+        _, b, _, t = _bounds([s])
+        up = lost if b >= y1 else -lost if t <= y0 else None      # an accent of its own keeps its shape
+        if isinstance(s, Dot):
+            out.append(Dot(s.x, s.y + up if up else mid + (s.y - mid) * k, s.r))
+        else:
+            s.p.transform(skia.Matrix.Translate(0, up) if up else mt)
+            if plain in FOOT and b < -p.xh / 6: s.p = shorter(s.p, (b - lost) / _bounds([s])[1])
+            out.append(s)
+    return out
+
+
+FOOT = {"q", "uni051B"}      # q ԛ: the stretch would carry their long foot past the line for tails
+
+
+def shorter(path, k):
+    """A path with everything below the baseline k times as deep. For a stem that crosses the baseline upright, so it gets no bend there."""
+    out = skia.Path(); f = lambda q: skia.Point(q.x(), q.y() * k if q.y() < 0 else q.y())
+    for verb, q in path:
+        q = [f(v) for v in q]
+        if verb == skia.Path.kMove_Verb: out.moveTo(q[0])
+        elif verb == skia.Path.kLine_Verb: out.lineTo(q[1])
+        elif verb == skia.Path.kQuad_Verb: out.quadTo(q[1], q[2])
+        elif verb == skia.Path.kCubic_Verb: out.cubicTo(q[1], q[2], q[3])
+        else: raise ValueError(f"a stem with a foot has no {verb}")
+    return out
+
+
+CAPITALS = (104, 112)      # strokes of capitals in ExtraBold: from 98 to 128 before, so words looked patchy (Roger, 2026-12-30: "Nearly even")
+
+
+def capital(name):
+    u = (G.get(name) or G.get(name.split(".")[0]) or (None,))[0]
+    return u is not None and u < 0x2000 and unicodedata.category(chr(u)) == "Lu"
+
+
 def line_room(name, st, W):
     """Widest a glyph's centre lines may be: the cell less its sides and one stroke. Characters of the wide Unicode coverage
-    count the stroke they are really drawn with, and solid pictures have none, so those stay the same at every weight."""
+    count the stroke they are really drawn with. Solid pictures (tools/solid.py) have none: they are finished outlines, as large in every weight."""
     if all(isinstance(s, Cut) for s in st):
         W = 0
-    elif name.split(".")[0] in NEW:
+    elif name.split(".")[0] in NEW or name == "perthousand":
         W *= wscale(name, W, mono=True)
     return room_for(name) - W
 
@@ -94,49 +183,69 @@ def room_for(name):
     return cells(name) - 2 * MIN_SIDE * CELL
 
 
+def fitted(name, st, p, W, base):
+    """Fit a glyph into its cell: (strokes, stroke width, the glyph whose stroke scale it takes). `base` is Regular's stroke.
+
+    An accented letter keeps the width and weight of its plain letter, and an accent its size (tools/qa_shapes.py). Only an
+    accent that is wider than the cell itself is squeezed, on its own."""
+    nm = marks(name, st, p); own, st = (st[-nm:], st[:-nm]) if nm else ([], st); like = root(name) if nm else name
+    x0, _, x1, _ = _bounds(st)
+    sw = W; f = 1
+    room = line_room(like, st, W)
+    if x1 - x0 > room and name not in GRID and name not in mm.MARKS and FIXED.get(name, (1, 0.5))[1] is not None:
+        f = room / (x1 - x0)
+        sw, st = thinner(squeeze(st, f, x0), f, W, base)
+    if capital(like) and W > base and all(isinstance(s, S) and not isinstance(s, Cut) for s in st):
+        lo, hi = (base + (W - base) * (v - 72) / 56 for v in CAPITALS); sw = min(hi, max(sw, min(lo, sw + (W - base) * 6 / 56)))
+    if sw != W: st = full_height(like, st, p, (W - sw) * wscale(like, W, mono=True) / 2)
+    if not nm: return st, sw, name
+    tail = "\u0328" in decomposed(name)
+    for low in (False, True):
+        g = [s for s in own if (_bounds([s])[1] < p.xh / 2) == low]
+        if not g: continue
+        a, _, b, _ = _bounds(g); at = g[0].p.getPoint(0).x() if tail and low else (a + b) / 2; lw = W; q = 1
+        if b - a > p.mono_room - W:                                  # the accent alone is wider than the cell
+            q = (p.mono_room - W) / (b - a); lw, g = thinner(squeeze(g, q, at), q, W, base)
+        g = accents._shift(g, (at - x0) * (f - 1))
+        for s in g:
+            if isinstance(s, S): s.wf *= lw * wscale(name, lw, mono=True) / (sw * wscale(like, sw, mono=True))
+        st = st + g
+    return st, sw, like
+
+
 def master(wght, opsz, italic=False, grade=0):
     at = (wght, opsz, grade) if grade else (wght, opsz); thin = round(bv.GRADE * grade / 100)
-    W = bv.MONO_WGHT[wght] + bv.WADD[opsz] + thin
+    W = bv.MONO_WGHT[wght] + bv.small_add(wght, opsz) + thin
     wp = bv.weight_params(bv.MONO_WGHT[wght])
     if "xh" in bv.MONO_OPSZ[opsz]:
         wp["xh"] = bv.MONO_OPSZ[opsz]["xh"] + (wp["xh"] - bv.AIRYK["xh"])
-    p = P(**dict(bv.AIRYK, **dict(bv.MONO_OPSZ[opsz], **wp), W=W, zero="slash", mono_room=CELL * (1 - 2 * MIN_SIDE), **(bv.ITALIC if italic else {})))
+    p = P(**dict(bv.AIRYK, **dict(bv.MONO_OPSZ[opsz], **wp), W=W, air=bv.small_air(wght, opsz), zero="slash", mono_room=CELL * (1 - 2 * MIN_SIDE), **(bv.ITALIC if italic else {})))
     glyphs, metrics, cmap = {}, {}, {0x20: "space"}
     glyphs[".notdef"] = bv.missing_box(); metrics[".notdef"] = (CELL, 50)
     glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (CELL, 0)
-    anchors, mark_box = {}, {}
-    takes_accents = set(mm.bases())
-    for name, (uni, fn) in G.items():
+    anchors, mark_box, middle = {}, {}, {}
+    takes_accents = set(mm.bases()); still = bv.still_glyphs()
+    for name, (uni, fn) in sorted(G.items(), key=lambda g: g[0] in accents.COMPOSITE):      # plain letters first
         st = mono_forms(name, fn(p)[0], p)
         if not st:                                                # the blank braille cell
             glyphs[name] = TTGlyphPen(None).glyph(); metrics[name] = (CELL, 0); cmap[uni] = name
             RAW.setdefault(italic, {}).setdefault(at, {})[name] = ([], [], [])
             continue
-        x0, _, x1, _ = _bounds(st)
-        sw = W
-        placed = name in GRID or name in mm.MARKS
-        room = line_room(name, st, W)
-        if x1 - x0 > room and not placed and FIXED.get(name, (1, 0.5))[1] is not None:
-            f = room / (x1 - x0)
-            st = squeeze(st, f, x0)
-            # A squeezed glyph keeps its stroke, so its gaps shrink; above Regular, the added weight shrinks with
-            # the squeeze too, or heavy æ œ Ä Ы … fill in (tools/qa_separation.py). Regular and lighter unchanged.
-            base = bv.MONO_WGHT[400] + bv.WADD[opsz] + thin
-            if W > base:
-                q = math.ceil(f ** 1.5 * 4) / 4            # in 1/4 steps, so stems and dots stay shared (slim.py)
-                sw = base + (W - base) * q
-                st = [Dot(d.x, d.y, d.r * sw / W) if isinstance(d, Dot) else d for d in st]   # dots slim with it
+        st, sw, scale_as = fitted(name, st, p, W, bv.MONO_WGHT[400] + bv.WADD[opsz] + thin)
         if name in takes_accents:
             anchors[name] = bv.anchor(st, p, name)
         lean = italic and name not in GRID and name not in UPRIGHT
         if lean:
             st = bv.slant(st, p)
-        R = (bv.CORNER_W if wght > 400 else bv.MONO_WGHT[400]) + bv.WADD[opsz] + thin
-        cs = vs.planned(("mono", italic, name), st, sw * wscale(name, sw, mono=True),
-                        regular=R * wscale(name, R, mono=True), slant=bv.SLANT if lean else 0)
+        aw = sw * wscale(scale_as, sw, mono=True); R = bv.corner(aw) if wght > 400 else aw
+        cs = vs.planned(("mono", italic, name), st, aw, regular=R, slant=bv.SLANT if lean else 0)
         bx0, by0, bx1, by1 = vs.bounds(cs)
         side = FIXED.get(name, (1, 0.5))[1]
         dx = cells(name) / 2 if side is None else cells(name) * side - (bx1 - bx0) / 2 - bx0
+        if lean and side is not None: dx += bv.lean_aside(cs, p, name in still)  # stand where the upright letter stands, not centred by its leaning top
+        if scale_as != name:
+            dx = middle.get(scale_as, dx)                       # the letter stands where its plain letter stands, whatever its accent
+        middle[name] = dx
         if name in GRID:
             dx = 0
         elif name in mm.MARKS:

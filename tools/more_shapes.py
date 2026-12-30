@@ -1,7 +1,7 @@
 """Geometric shapes, stars, asterisks, crosses and ornaments (Unicode coverage, batch 2).
 
-Every shape is drawn round (0, 0) as a solid area (solid.py) and set on the middle of the capitals, so one outline serves
-all weights. Shapes that pair with an older stroke-drawn one (△ ◁, ◐ ◑) are drawn as strokes to match it.
+Every shape is drawn round (0, 0) as a solid area (solid.py) and set on the middle of the capitals, and its
+lines follow the weight (tools/weights.py). Shapes that pair with an older stroke-drawn one (△ ◁, ◐ ◑) are drawn as strokes to match it.
 The coloured circles and squares use the hatching of heraldry, because the font has one colour: red upright lines,
 blue level lines, green and purple slanted lines, yellow dots, orange dots and lines, brown crossed lines.
 Imported in glyphs.py after more_arrows.py.
@@ -20,12 +20,12 @@ rad = math.radians
 at = lambda r, a: (r * math.cos(rad(a)), r * math.sin(rad(a)))
 
 
-def shape(uv, fn, y=None, ls="O", rs="O"):
-    """fn() draws round (0, 0). y: the height that lands on (default: the middle of the capitals)."""
+def shape(uv, fn, y=None, ls="O", rs="O", **how):
+    """fn() draws round (0, 0). y: the height that lands on (default: the middle of the capitals). how: look, fit and frame, see solid.frozen."""
     def draw(R):
         a = fn()
         return a.move(-a.box[0], R.cap / 2 if y is None else y(R))
-    add(uv, frozen(uv, draw), ls, rs)
+    add(uv, frozen(uv, draw, **how), ls, rs)
 
 
 def out(a, w=L):

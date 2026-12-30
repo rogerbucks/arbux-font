@@ -6,7 +6,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from skeleton import outline, to_ttglyph
 from glyphs import G, GLYPH_ORDER, P, LINE_TOP, LINE_BOTTOM
 from accents import COMPOSITE, SPECIAL, BELOW_ONLY, kern_fea
-from spacing import optical_sidebearings, auto_kern
+from spacing import optical_sidebearings, auto_kern, carons
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import features
 import accents
@@ -20,13 +20,13 @@ DIRECTIONS = {
     "A": dict(label="Soft", W=84, xh=530, nw=296, capw=380, n=2.25, arch_t0=166,
               a_form="double", zero="slash", spurs=False, sb=60),
     "B": dict(label="Round", W=92, xh=560, nw=342, capw=420, n=1.95, arch_t0=172,
-              a_form="single", zero="dot", spurs=False, sb=64),
+              a_form="auto", zero="dot", spurs=False, sb=64),
     "C": dict(label="Clear", W=86, xh=540, nw=312, capw=400, n=2.6, arch_t0=162,
               a_form="double", zero="slash", spurs=True, sb=84),
 }
 
 FIGS = {"zero","one","two","three","four","five","six","seven","eight","nine"}
-SIDE = {"S": 1.0, "R": 0.82, "O": 0.62, "D": 0.30, "N": -0.35}
+SIDE = {"S": 1.0, "R": 0.82, "O": 0.62, "D": 0.30, "N": -0.35, "F": -0.98, "f": -1.40}     # F and f: the fraction slash, which leans over and under the small figures beside it, with the same air on both sides
 
 
 LAST = {}
@@ -63,7 +63,7 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
             continue
         scale = wscale(name, p.W)
         if getattr(p, "regular", p.W) < p.W:            # heavier than Regular: spacing sees the real, squarer ends
-            pp = vs.union(vs.slim_contours(strokes, p.W * scale, regular=p.regular * wscale(name, p.regular)))
+            pp = vs.union(vs.slim_contours(strokes, p.W * scale, regular=vs.corner(p.W * scale)))
         else:
             pp = outline(strokes, p.W * scale)
         xmin, ymin, xmax, ymax = pp.bounds
@@ -161,6 +161,7 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
         kn = [n for n in shapes if (len(n) == 1 and n.isalpha()) or n in FIGS or n in KERN_MARKS or n in script]
         kerns = match["kerns"] if match else auto_kern(shapes, p, kn, factor=getattr(p, 'kern_factor', 0.7), minimum=getattr(p, 'kern_min', 20),
                                                        small=small, script=script)
+        if not match: kerns.update(carons({n: s for n, s in shapes.items()}, kerns, G, COMPOSITE))
         LAST["kerns"] = kerns
         fea = features.gsub_fea(GLYPH_ORDER) + kern_fea(kerns)
         addOpenTypeFeaturesFromString(fb.font, fea)

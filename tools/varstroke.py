@@ -239,7 +239,7 @@ def _cap_slim(center, n_from, r):
 # twice Regular's rounding and looked childish. Above Regular, every visible end and outer corner is flat with
 # corners of radius r (half of Regular's stroke at the same optical size). At Regular and lighter r == w, and the
 # points fall exactly on the old half circle, so those weights don't change.
-ROUND, HIDDEN, SQUARE, LEVEL, FLAT, MITER = "round", "hidden", "square", "level", "flat", "miter"
+ROUND, HIDDEN, SQUARE, LEVEL, FLAT, MITER, FOLDED = "round", "hidden", "square", "level", "flat", "miter", "folded"
 SMOOTH_ENDS = True   # False: the ends of 2026-12-22, with small bumps where strokes meet. The overseas scripts are still drawn and checked with those
 TUCK = 0.88          # how far a hidden end reaches, as a share of its half width: never through the stroke it ends in
 BURIED = 28          # units: an end this close to another stroke's centre line is hidden inside it
@@ -252,6 +252,7 @@ TRIM_DEG = 65        # flatter ones up to here are cut square, but no taller tha
                      # exact diagonals (multiply sign, arrows)
 TRIM_SHORT = 75      # the same for curves (c, s, e) and short strokes (accents), so gaps stay open
 CURVE_TRIM = 0.4     # curves are cut back further, so the openings of c, e, s and g don't narrow
+FOLDED_FROM = 4      # degrees that a slanting stroke has to turn back past the cut of the level or upright stroke it meets (Z, N, 4) for a stepless corner
 LEVEL_MIN = 160      # units: shorter strokes (accents, commas) are cut square to the stroke
 
 
@@ -271,6 +272,14 @@ def _square_cut(t, tan):
     if abs(u[1]) < 0.035:
         return _norm((math.copysign(1.0, t[0]), -math.copysign(1.0, t[0]) * tan))
     return t
+
+
+def _outer_turn(t, other, tan):
+    """How far the outline turns from the outer edge of a level or upright stroke facing t to its cut end, in a corner with a stroke facing other."""
+    m = (-t[1], t[0])
+    if m[0] * other[0] + m[1] * other[1] < 0:
+        m = (-m[0], -m[1])
+    return _angle(m, _square_cut(t, tan))
 
 
 def _samples(run):
@@ -351,6 +360,10 @@ def _classify(runs, solid, tan):
             kinds = (MITER, MITER)
         elif any(axis):                                     # N, z, 1: the upright or level stroke makes the corner
             kinds = tuple(SQUARE if x else ROUND if FOLD else HIDDEN for x in axis)
+            if SMOOTH_ENDS and not FOLD:                    # the edge of the slanting stroke runs into the end of the other one, without a step (Roger, 2026-12-28: Z)
+                a, b, slanting = (tf, tg, ends[g][2]) if axis[0] else (tg, tf, ends[f][2])
+                if slanting[0] == "L" and turn > _outer_turn(a, b, tan) + FOLDED_FROM:         # a curve bends away from it: ß keeps its corner
+                    kinds = tuple(FOLDED if x else HIDDEN for x in axis)
         else:
             kinds = (FLAT, FLAT)
         level = False
@@ -433,9 +446,19 @@ def _cap(p, t, w, r, kind, other, option, tan):
         ops = [("Q", at(c1, u1, r), at(c1, d, r)), ("L", at(c2, d, r)), ("Q", at(c2, u2, r), at(c2, neg, r))]
         return at(c1, n, r), ops, True, True
     b = _norm((t[0] + other[0], t[1] + other[1]))
-    left = n[0] * b[0] + n[1] * b[1] > 0                    # which edge is on the outside of the corner
+    left = _decide(n[0] * b[0] + n[1] * b[1] > 0)           # which edge is on the outside of the corner. Where a stroke turns right back, it could differ between masters
     o = n if left else neg
     i = (-o[0], -o[1])
+    if kind == FOLDED:                                      # Z, N, 4: two rounded corners, from the outer edge to the cut and from the cut to the other stroke's edge
+        d = _square_cut(t, tan)
+        o2 = (-other[1], other[0])
+        if o2[0] * b[0] + o2[1] * b[1] < 0:
+            o2 = (-o2[0], -o2[1])
+        (c1, u1), (c2, u2) = corner(o, d, r), corner(o2, d, r)
+        q = [at(c1, o, r), at(c1, u1, r), at(c1, d, r), at(c2, d, r), at(c2, u2, r), at(c2, o2, r), at(p, o2, w), at(p, i, w)]
+        if left:
+            return q[0], [("Q", q[1], q[2]), ("L", q[3]), ("Q", q[4], q[5]), ("L", q[6]), ("L", q[7])], True, False
+        return q[7], [("L", q[6]), ("L", q[5]), ("Q", q[4], q[3]), ("L", q[2]), ("Q", q[1], q[0])], False, True
     if kind == FLAT:
         d = (0.0, math.copysign(1.0, b[1])) if option else b
         c, u = corner(o, d, r)
@@ -523,6 +546,12 @@ def _stroke_runs(path):
     return runs, ring
 
 
+def corner(W):
+    """How round the ends of a stroke are: a half circle up to Regular's stroke, then halfway between that and the tight corners that bold
+    had until 2026-12-30, which looked machine-cut (Roger: "Softer corners")."""
+    return W if W <= 72 else min(W, 66 + (0.985 * W - 66) / 2)
+
+
 def slim_contours(strokes, W, plan=None, regular=None, slant=0.0):
     """Contours of a glyph at stroke width W. `regular` is the same glyph's stroke width at the Regular weight:
     heavier strokes keep its corner size (None: fully round ends). `slant` is the italic angle in degrees."""
@@ -571,6 +600,8 @@ def _slim(strokes, W, corner, tan):
     for x, f in zip(parts, pf):
         if isinstance(x, Dot):
             ops = [("M", (x.x + x.r, x.y))] + _cap_slim((x.x, x.y), (1, 0), x.r) + _cap_slim((x.x, x.y), (-1, 0), x.r)
+            tall = getattr(x, "tall", 1)                    # drawn taller, to be squashed again (tools/headline.py)
+            if tall != 1: ops = [(o[0], *((a, x.y + (b - x.y) * tall) for a, b in o[1:])) for o in ops]
             out.append(_reverse(ops) if _decide(_area(ops) >= 0) else ops)
             continue
         if isinstance(x, Fill):

@@ -1,6 +1,7 @@
 """Letters and numbers in circles, squares and brackets; control pictures; OCR signs (Unicode coverage, batch 2).
 
-White-on-black signs are solid shapes (solid.py). The outlined ones keep Regular's stroke at every weight, like ①–⑳.
+White-on-black signs are solid shapes (solid.py) and follow the weight. The outlined ones, like ①–⑳, get lighter but not bolder than
+Regular: measured on 2026-12-30, a stroke only an eighth thicker closes gaps at 16px in 48 of 193 (Sans) and 132 (Mono).
 Imported in glyphs.py after more_grid.py.
 """
 import extras
@@ -9,7 +10,7 @@ from accents import name_of, _bounds, _shift
 from glyphs import S, Dot, ring, clear, mirror_x
 from more_letters import B, NEW, over
 from more_symbols import add, rot, _arc_arrow
-from solid import Area, disc, frozen, ink, rect, soft
+from solid import CUT, Area, disc, frozen, ink, rect, soft
 from symbols import box, poly, xform
 
 DIGITS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
@@ -23,7 +24,7 @@ def names(text):
 
 
 def fixed(uv, w=0.80):
-    """Keep Regular's stroke at every weight."""
+    """No bolder than Regular: see the top of this file."""
     n = name_of(uv)
     extras.WSCALE[n] = w; extras.SYM_CAP[n] = 66; extras.SYM_RATE[n] = 0.0
 
@@ -130,7 +131,7 @@ def outlined(uv, fn, w=0.80):
 
 
 def black(uv, fn):
-    add(uv, frozen(uv, fn), "R", "R")
+    add(uv, frozen(uv, fn, look=CUT, cut=True), "R", "R")
 
 
 # ---------------------------------------------------------------- circles
@@ -139,6 +140,17 @@ for _i, _c in enumerate(CAPS):
     outlined(0x24D0 + _i, in_circle([_c.lower()], 0.54, low_mid))
     black(0x1F150 + _i, black_circle([_c]))
 outlined(0x24EA, in_circle(["zero"]))
+
+
+def _info(P):
+    """ⓘ: the information button of apps, so it follows the weight like other signs; its dot keeps clear of the ring (Roger, 2026-12-30)."""
+    cy, r = size(P); w = INFO(P.W) / 2; rx = min(r, P.mono_room / 2 - w) if getattr(P, "mono_room", None) else r
+    d = max(w * 1.3, 48); air = 34; top = cy + r - w - air - 2 * d              # from the top: ring, air, dot, air, stem
+    return [ring(rx, cy, rx, r, 2.0), Dot(rx, top + d, d), S(rx, cy - r * 0.46).L(rx, top - air - w)]
+
+
+INFO = lambda W: W * extras.wscale("uni24D8", W)
+symbols.sym(0x24D8, "R", "R")(_info); extras.WSCALE.pop("uni24D8"); extras.SYM_CAP["uni24D8"] = 72; extras.SYM_RATE["uni24D8"] = 0.3
 for _i in range(1, 11):
     outlined(0x24F4 + _i, in_circle(num(_i), double=True), 0.72)
     black(0x2775 + _i, black_circle(num(_i)))

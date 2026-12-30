@@ -29,7 +29,8 @@ VARIABLE = [f"{f}{i}[opsz,wght]" for f in ("ArbuxSans", "ArbuxMono", "ArbuxEasyR
 VARIABLE += ["ArbuxJoined[wght]"]
 STATIC = [f"{f}-{style_name(w, i)}" for f in ("ArbuxSans", "ArbuxMono", "ArbuxEasyRead", "ArbuxNarrow", "ArbuxJoined") for i in (False, True) if not (i and f == "ArbuxJoined") for _, w in weights(f)]
 STATIC += ["ArbuxMicro-Regular", "ArbuxMath-Regular"]
-COLOUR = "ArbuxColour-Regular"
+COLOUR = "ArbuxColour[wght]"
+COLOUR_REGULAR = "ArbuxColour-Regular"              # web only: Regular alone, half the size
 INSTALL = f"""Arbux {VERSION}
 
 {{what}}
@@ -117,7 +118,7 @@ Keep the folders and file names as they are, so the stylesheet can find them.
 variable/  the fonts arbux.css uses, in every weight and size. The file without a group name has the everyday characters. The others:
 {groups}
 static/    one file per weight, without the rarer letters and symbols, for tools that can't use variable fonts.
-colour/    Arbux Colour, every emoji in one file. A page that has no emoji doesn't download it.
+colour/    Arbux Colour, every emoji: one file for Regular, one for the other weights. A page that has no emoji downloads neither.
 arbux-zoom.js  optional, for apps that zoom: it picks the letter design that suits the size on screen.
 """
 
@@ -143,6 +144,7 @@ def main(argv=None):
     otf = [(f"{st}/{n}.otf", f"{n}.otf") for n in STATIC]
     web = [(s[:-4] + ".woff2", d[:-4] + ".woff2") for s, d in ttf]
     web += [(f"{var}/{x}.woff2", f"variable/{x}.woff2") for n in VARIABLE if "Joined" not in n for _, x in parts(n)]
+    web.append((f"{bv.ROOT}/build/colour/{COLOUR_REGULAR}.woff2", f"colour/{COLOUR_REGULAR}.woff2"))
     src = [(p, os.path.relpath(p, f"{ROOT}/build/sources")) for p in
            sorted(glob.glob(f"{ROOT}/build/sources/**/*", recursive=True)) if os.path.isfile(p)]
     missing = [s for s, _ in ttf + otf + web if not os.path.exists(s)] + ([] if src else ["build/sources"])
@@ -181,11 +183,13 @@ def main(argv=None):
 
 - **Arbux Sans** and **Arbux Mono**, upright and italic, in seven weights that adjust themselves from tiny to large text.
 - **Arbux Easy Read**, for dyslexic readers, children and schools: Arbux Sans with letters that are not mirror images, a simple a that can't be taken for o, and more room between letters and words. Pick it by name, no settings needed.
+- **Arbux Narrow**, about a fifth narrower than Sans, for labels, tables and buttons from 12px up.
 - **Arbux Joined**, joined-up school handwriting for about 16px and up, with upright letters, lighter joins and roomy spacing.
+- **Arbux Math**, for equations on web pages.
 - **Arbux Micro**, a pixel font for crisp 8px text.
 - **Arbux Colour**, every Unicode 18 emoji in flat colours with an outline, skin tones and flags included. It is a separate font, so nothing changes unless you use it.
 - Every Latin, Greek and Cyrillic letter in Unicode, plus maths, arrows, music and other symbols.
-- In Arbux Sans and Mono, optional letter shapes for dyslexic readers (`ss01`) and children (`ss02`), and a style that shows hidden characters (`ss03`).
+- In Arbux Sans and Mono, optional letter shapes for dyslexic readers (`ss01`), the printed a with two levels (`ss02`), and a style that shows hidden characters (`ss03`).
 
 ## What is new in {VERSION}
 
@@ -208,6 +212,8 @@ def main(argv=None):
 |---|---|
 {rows}
 
+These are the previews as they were on the day of this release. Newer ones, also one font at a time, are under [newest previews](https://github.com/{REPO}/releases?q=previews).
+
 Each download lists its fonts and the **known weak spots** of every one. **Do you read one of these scripts?** [Tell us what looks wrong](https://github.com/{REPO}/issues).
 
 ## Installing
@@ -218,10 +224,11 @@ This is an early version, so letter shapes and spacing may still change before 1
 
 ## Known issues
 
-- In ExtraBold (800), small gaps get very narrow or close up in about 1,200 characters, mostly rare letters and symbols.
+- In ExtraBold (800), small gaps get very narrow or close up in about 1,300 characters, mostly rare letters and symbols.
+- Some pairs are still hard to tell apart in Arbux Mono ExtraBold: 5 and S, 8 and B, a and e, and at 11px O and 0. In Arbux Narrow, a and e, and 8 and B, look alike at 11px: use it from 12px up.
 - No dyslexic readers, children or schools have tested Arbux Easy Read or Arbux Joined yet. Neither has been tried in Word.
 - Arbux Narrow, Arbux Math and the dark-background strokes (`GRAD`) are new, and no readers have tested them. Arbux Math has been tried in Chrome only, not in Word or TeX.
-- No Bulgarian reader has checked the Bulgarian letter shapes.
+- No Bulgarian reader has checked the Bulgarian letter shapes, and no reader of Chinese, Japanese or Korean the shapes that Chinese characters take for each country.
 - Changing the letter spacing of Arbux Joined can pull its joins apart.
 - In Word, Arbux Joined shows its letters unjoined until you select the text, open Font, then Advanced, and tick "Use Contextual Alternates". Word leaves that setting off.
 - The emoji have only been tested in Chrome's engine so far, not in Safari, Word or on a phone. Apps that can't show colour fonts draw them in one colour.

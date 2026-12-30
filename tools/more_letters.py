@@ -14,6 +14,7 @@ import scripts
 from accents import name_of, _bounds, _shift, _gap, _hook_top, mk_tilde
 from glyphs import G, S, Dot, m, cm, ring, mirror_x, rotate180, arch, foot_tail, grow, pr, clear, cap_bowl
 from scripts import small, arc
+from skeleton import _se
 from symbols import xform
 
 NEW = set()          # every glyph added by the Unicode coverage batches (Arbux Micro leaves them out)
@@ -52,7 +53,7 @@ def pair(cap, ls, rs, fn, lower=None):
 
 
 def B(name, P):
-    return G[name if isinstance(name, str) else name_of(name)][1](P)[0]
+    return G[name if isinstance(name, str) else name_of(name)][1](over(P, part=True) if name == "Q" else P)[0]      # Q as a part: its leg is not set for Mono's cell
 
 
 def over(P, **kw):
@@ -100,10 +101,16 @@ def bar(st, x0, xe, y):
     return st + [S(x0, y).L(xe, y)]
 
 
-def slash(st, P, h, ext=0.10):
+def struck(P, x0, y0, x1, y1, share=0.5):
+    """The line struck through a letter. In bold it takes only part of the added weight, as the bar of ħ and đ does: the letter
+    itself keeps its full stroke and is as dark as its neighbours, and the gaps beside the line stay open."""
+    return accents._light(P, [S(x0, y0).L(x1, y1)], share)
+
+
+def slash(st, P, h, ext=0.10, flat=0.0):
     a, _, b, _ = _bounds(st)
-    c = (a + b) / 2; w = max((b - a) * 0.42, P.nw * 0.30)
-    return st + [S(c - w, -h * ext).L(c + w, h * (1 + ext))]
+    c = (a + b) / 2; w = max((b - a) * 0.42, P.nw * 0.30) + grow(P, flat)
+    return st + struck(P, c - w, -h * ext, c + w, h * (1 + ext), 0.8)
 
 
 # ---------------------------------------------------------------- hooks, tails and curls
@@ -144,8 +151,9 @@ def cap_hook(P):
 
 
 def looped(P, w, top, bot, f=0.24):
-    """Latin gamma: two arms that cross and close in a small loop below."""
-    yb = bot + (top - bot) * f; xa = w * 0.60
+    """Latin gamma: two arms that cross and close in a small loop below. Bold: a wider and taller loop, or it fills in."""
+    b = grow(P) / 62; w = w + 24 * b
+    yb = bot + (top - bot) * (f + 0.06 * b); xa = w * (0.60 + 0.05 * b)
     dx, dy = xa, yb - top; l = math.hypot(dx, dy); h = (yb - bot) * 1.30
     c = (xa + dx / l * h, yb + dy / l * h)
     return [S(0, top).L(xa, yb).C(c[0], c[1], w - c[0], c[1], w - xa, yb).L(w, top)]
@@ -162,10 +170,10 @@ def e_rev_bar(st, P, y):
 
 
 def esh(P):
-    """ʃ: tall, hooked right at the top and left below the line."""
-    k = m(P); r = P.nw * 0.30
-    return S(2 * r, k["A"] - r * 0.25).C(1.8 * r, k["A"], r, k["A"] + P.ov, r, k["A"] - r) \
-        .L(r, k["D"] + r).C(r, k["D"] - P.ov, r * 0.2, k["D"], 0, k["D"] + r * 0.25)
+    """ʃ: the hook of f at the top and that of j below the line, on one stem."""
+    k = m(P); x = r = P.nw * 0.30; top, foot = k["A"] + P.ov - r, k["D"] - P.ov + r
+    s = S(*_se(x + r, top, r, r, math.radians(48), 2.0)).arc(x + r, top, r, r, 48, 180, 2.0, join=False).L(x, foot)
+    return s.arc(x - r, foot, r, r, 0, -150, 2.0, join=False)
 
 
 def glottal(P, top=None):
@@ -309,8 +317,8 @@ like(0x1C3, "exclam")
 for _uv, _a, _b in [(0x1C4, "D", 0x17D), (0x1C5, "D", 0x17E), (0x1C6, "d", 0x17E), (0x1C7, "L", "J"), (0x1C8, "L", "j"), (0x1C9, "l", "j"),
                     (0x1CA, "N", "J"), (0x1CB, "N", "j"), (0x1CC, "n", "j"), (0x1F1, "D", "Z"), (0x1F2, "D", "z"), (0x1F3, "d", "z")]:
     add(_uv, "R" if _a == "d" else "S", "S", side_by_side([_a, _b]))
-add(0x1E4, "R", "S", lambda P: B("G", P) + [S(P.capw * 0.80, P.cap * 0.24).L(P.capw * 1.42, P.cap * 0.24)])
-low(0x1E5, "R", "S", lambda P: B("g", P) + [S(P.nw * 0.62, P.desc * 0.34).L(P.nw * 1.34, P.desc * 0.34)])
+add(0x1E4, "R", "S", lambda P: B("G", P) + struck(P, P.capw * 0.80, P.cap * 0.24, P.capw * 1.42, P.cap * 0.24))
+low(0x1E5, "R", "S", lambda P: B("g", P) + struck(P, P.nw * 0.62, P.desc * 0.34, P.nw * 1.34, P.desc * 0.34))
 
 
 def _yogh(P, w, top, bot):
@@ -343,7 +351,7 @@ add(0x224, "D", "D", lambda P: B("Z", P) + [_zhook(P, P.capw * 0.92)])
 low(0x225, "D", "D", lambda P: B("z", P) + [_zhook(P, P.nw * 0.90)])
 add(0x238, "R", "R", lambda P: (lambda d: d + _shift(B("b", P)[1:], x1(d)))(B("d", P)))
 low(0x239, "R", "R", lambda P: (lambda q: q + _shift(B("p", P)[1:], x1(q)))(B("q", P)))
-add(0x23A, "D", "D", lambda P: slash(B("A", P), P, P.cap))
+add(0x23A, "D", "D", lambda P: slash(B("A", P), P, P.cap, flat=0.9))
 add(0x23B, "R", "O", lambda P: slash(B("C", P), P, P.cap))
 low(0x23C, "R", "O", lambda P: slash(B("c", P), P, P.xh))
 add(0x23D, "O", "O", lambda P: B("L", P) + [S(-P.capw * 0.20, P.cap * 0.42).L(P.capw * 0.32, P.cap * 0.42)])
@@ -361,7 +369,7 @@ add(0x246, "S", "O", lambda P: slash(B("E", P), P, P.cap))
 low(0x247, "R", "O", lambda P: slash(B("e", P), P, P.xh))
 add(0x248, "O", "S", lambda P: B("J", P) + [S(P.capw * 0.26, P.cap * 0.52).L(P.capw * 0.80, P.cap * 0.52)])
 low(0x249, "O", "S", lambda P: B("j", P) + [S(-P.nw * 0.26, P.xh * 0.46).L(P.nw * 0.26, P.xh * 0.46)])
-add(0x24C, "S", "D", lambda P: B("R", P) + [S(-P.capw * 0.20, P.cap * 0.26).L(P.capw * 0.56, P.cap * 0.26)])
+add(0x24C, "S", "D", lambda P: B("R", P) + struck(P, -P.capw * 0.20, P.cap * 0.26, P.capw * 0.56, P.cap * 0.26))
 low(0x24D, "O", "O", lambda P: B("r", P) + [S(-P.nw * 0.22, P.xh * 0.40).L(P.nw * 0.40, P.xh * 0.40)])
 add(0x24E, "D", "D", lambda P: B("Y", P) + [S(P.capw * 0.22, P.cap * 0.26).L(P.capw * 0.82, P.cap * 0.26)])
 low(0x24F, "D", "D", lambda P: B("y", P) + [S(P.nw * 0.02, P.desc * 0.22).L(P.nw * 0.94, P.desc * 0.22)])
@@ -416,8 +424,16 @@ add(0x267, "S", "S", lambda P: B(0x266, P) + [lefthook(P, P.nw)])
 low(0x26A, "S", "S", lambda P: [S(0, P.w).L(0, m(P)["X"]), S(-P.nw * 0.24, P.w).L(P.nw * 0.24, P.w), S(-P.nw * 0.24, m(P)["X"]).L(P.nw * 0.24, m(P)["X"])])
 _plain_l = lambda P: [S(0, m(P)["A"]).L(0, P.w)]
 add(0x26B, "O", "O", lambda P: _plain_l(P) + _shift(mk_tilde(P, 0, 0, 1.15), 0, P.asc * 0.44))
-add(0x26C, "O", "O", lambda P: _plain_l(P) + [S(P.nw * 0.36, P.asc * 0.50).C(P.nw * 0.10, P.asc * 0.44, -P.nw * 0.42, P.asc * 0.44, -P.nw * 0.42, P.asc * 0.57)
-                                              .C(-P.nw * 0.42, P.asc * 0.68, -P.nw * 0.12, P.asc * 0.66, 0, P.asc * 0.52)])
+
+
+def _belt(P):
+    """The loop through ɬ and Ɬ. Bold: larger, and with half of the added weight."""
+    b = grow(P) / 62; x = -P.nw * (0.42 + 0.14 * b); a = P.asc
+    return accents._light(P, [S(P.nw * 0.36, a * 0.50).C(P.nw * 0.10, a * (0.44 - 0.03 * b), x, a * (0.44 - 0.05 * b), x, a * 0.57)
+                              .C(x, a * (0.68 + 0.052 * b), -P.nw * 0.12, a * (0.66 + 0.052 * b), 0, a * (0.52 + 0.03 * b))])
+
+
+add(0x26C, "O", "O", lambda P: _plain_l(P) + _belt(P))
 add(0x26D, "S", "O", lambda P: [S(0, m(P)["A"]).L(0, P.w * 2), retro(P, 0, P.w * 3)])
 add(0x26E, "S", "R", lambda P: _plain_l(P) + _shift(_ezh(P), P.nw * 0.02 + P.w))
 low(0x270, "S", "S", lambda P: (lambda st: st + [S(x1(st), P.w * 2).L(x1(st), m(P)["D"])])(turn(B("m", P), P.xh)))
@@ -579,11 +595,11 @@ def _kai(P, w, top, bot):
 
 add(0x3CF, "S", "D", lambda P: _kai(P, P.capw * 0.92, cm(P)["C"], P.w))
 low(0x3D7, "S", "D", lambda P: _kai(P, P.nw * 0.92, m(P)["X"], P.w))
-add(0x3D0, "R", "R", lambda P: (lambda w: [S(w * 0.52, P.asc * 0.52).C(w * 0.95, P.asc * 0.60, w * 0.98, m(P)["A"], w * 0.62, m(P)["A"]).C(w * 0.20, m(P)["A"], 0, P.asc * 0.62, 0, P.asc * 0.30)
+add(0x3D0, "R", "R", lambda P: (lambda w: [S(w * 0.52, P.asc * 0.52).C(w * 0.95, P.asc * 0.60, w * 0.98, m(P)["A"] + P.ov, w * 0.62, m(P)["A"] + P.ov).C(w * 0.20, m(P)["A"] + P.ov, 0, P.asc * 0.62, 0, P.asc * 0.30)
                                               .C(0, P.asc * 0.10, w * 0.2, P.w - P.ov, w * 0.48, P.w - P.ov).C(w * 0.84, P.w - P.ov, w, P.asc * 0.14, w, P.asc * 0.27).C(w, P.asc * 0.44, w * 0.80, P.asc * 0.52, w * 0.52, P.asc * 0.52)])(P.nw * 1.0))
 add(0x3D1, "O", "R", lambda P: (lambda w: [S(-P.nw * 0.10, P.asc * 0.52).C(w * 0.2, P.asc * 0.46, w * 0.7, P.asc * 0.46, w * 1.12, P.asc * 0.54),
                                               S(0, P.asc * 0.36).C(0, P.asc * 0.12, w * 0.22, P.w - P.ov, w * 0.5, P.w - P.ov).C(w * 0.82, P.w - P.ov, w * 0.94, P.asc * 0.3, w * 0.94, P.asc * 0.55)
-                                              .C(w * 0.94, P.asc * 0.80, w * 0.84, m(P)["A"], w * 0.60, m(P)["A"]).C(w * 0.34, m(P)["A"], w * 0.24, P.asc * 0.80, w * 0.36, P.asc * 0.66)])(P.nw * 0.98))
+                                              .C(w * 0.94, P.asc * 0.80, w * 0.84, m(P)["A"] + P.ov, w * 0.60, m(P)["A"] + P.ov).C(w * 0.34, m(P)["A"] + P.ov, w * 0.24, P.asc * 0.80, w * 0.36, P.asc * 0.66)])(P.nw * 0.98))
 
 
 def _ups_hook(P):
@@ -776,18 +792,18 @@ def mid_hook(P, x, y, h):
 
 
 pair(0x48A, "S", "S", lambda P: (lambda st: st + accents.mk_breve(P, _mid(st), P.cap + _gap(P), 0.8) + el_tail(P, x1(st)))(scripts.I_(P)))
-pair(0x48C, "O", "R", lambda P: scripts.Soft(P) + [S(-P.capw * 0.22, P.cap * 0.76).L(P.capw * 0.22, P.cap * 0.76)])
+pair(0x48C, "O", "R", lambda P: scripts.Soft(P) + struck(P, -P.capw * 0.22, P.cap * 0.76, P.capw * 0.22, P.cap * 0.76))
 add(0x48E, "S", "R", lambda P: B("P", P) + [S(P.capw * 0.52, P.cap * 0.60).L(P.capw * 0.92, P.cap * 0.34)])
 low(0x48F, "S", "R", lambda P: B("p", P) + [S(P.nw * 0.66, P.xh * 0.34).L(P.nw * 1.12, -P.xh * 0.04)])
 pair(0x494, "S", "O", lambda P: _Ge(P) + mid_hook(P, 0, P.cap * 0.52, P.cap))
-_with_low(0x49E, "O", "D", lambda P: _K(P) + [S(-P.capw * 0.18, P.cap * 0.78).L(P.capw * 0.26, P.cap * 0.78)],
-          lambda P: B("k", P) + [S(-P.nw * 0.20, P.asc * 0.80).L(P.nw * 0.28, P.asc * 0.80)])
+_with_low(0x49E, "O", "D", lambda P: _K(P) + struck(P, -P.capw * 0.18, P.cap * 0.78, P.capw * 0.26, P.cap * 0.78),
+          lambda P: B("k", P) + struck(P, -P.nw * 0.20, P.asc * 0.80, P.nw * 0.28, P.asc * 0.80))
 pair(0x4A4, "S", "O", lambda P: _H(P) + [S(P.capw * 0.98, cm(P)["C"]).L(P.capw * 1.62, cm(P)["C"])])
 pair(0x4A6, "S", "R", lambda P: _Pe(P) + mid_hook(P, P.capw * 0.95, P.cap * 0.52, P.cap))
 
 
 def _abkh_ha(P):
-    k = cm(P); w = P.capw * 1.12
+    k = cm(P); w = P.capw * 1.12 + grow(P, 0.6)
     return [S(w * 0.72, k["C"]).C(w * 0.2, k["C"], 0, P.cap * 0.74, 0, P.cap * 0.44).C(0, P.cap * 0.16, w * 0.16, P.w - P.ov, w * 0.40, P.w - P.ov)
             .C(w * 0.66, P.w - P.ov, w * 0.78, P.cap * 0.18, w * 0.78, P.cap * 0.34).C(w * 0.78, P.cap * 0.52, w * 0.70, P.cap * 0.62, w * 0.56, P.cap * 0.62)
             .C(w * 0.40, P.cap * 0.62, w * 0.34, P.cap * 0.50, w * 0.34, P.cap * 0.38).C(w * 0.34, P.cap * 0.14, w * 0.62, P.w, w * 1.0, P.w)]
@@ -795,7 +811,16 @@ def _abkh_ha(P):
 
 pair(0x4A8, "R", "O", _abkh_ha)
 pair(0x4AC, "O", "O", lambda P: B("T", P) + tail(P, P.capw * 0.49))
-pair(0x4B4, "O", "S", lambda P: (lambda w: [S(0, cm(P)["C"]).L(w * 0.78, cm(P)["C"]), S(w * 0.40, cm(P)["C"]).L(w * 0.40, P.w).L(w * 1.12, P.w).L(w * 1.12, P.desc * 0.40), S(w * 1.04, cm(P)["C"]).L(w * 1.04, P.w)])(P.capw * 1.0))
+
+
+def _abkh_tse(P):
+    """Ҵ: Т and the right half of Ц on one foot. Bold: the second stem stands further off, so the gap between them stays open."""
+    k = cm(P); w = P.capw; d = grow(P, 1.1)
+    return [S(0, k["C"]).L(w * 0.78, k["C"]), S(w * 0.40, k["C"]).L(w * 0.40, P.w).L(w * 1.12 + d, P.w).L(w * 1.12 + d, P.desc * 0.40),
+            S(w * 1.04 + d, k["C"]).L(w * 1.04 + d, P.w)]
+
+
+pair(0x4B4, "O", "S", _abkh_tse)
 
 
 def _abkh_che(P):
@@ -868,7 +893,7 @@ for _i, _r in enumerate(ROMAN):
     else:
         add(0x2160 + _i, "S" if _r[0] == "I" else "D", "S" if _r[-1] == "I" else "D", side_by_side(list(_r), 0.6))
         low(0x2170 + _i, "S" if _r[0] == "I" else "D", "S" if _r[-1] == "I" else "D", side_by_side(list(_r.lower()), 0.9))
-add(0x215F, "O", "O", lambda P: (lambda a: a + _shift(extras.g_fraction(P), _bounds(a)[2] - P.nw * 0.30))(extras.small_fig("one", P, extras.SUP_Y)))
+add(0x215F, "O", "O", lambda P: (lambda a, sl: _shift(a, extras._beside(P, a, sl[0], False)[0]) + sl)(extras.small_fig("one", P, extras.SUP_Y), extras.g_fraction(P)))
 for _i, _r in enumerate(ROMAN):                                        # Mono: several letters in one cell need a thinner stroke
     if len(_r) > 1:
         extras.MONO_WSCALE[name_of(0x2160 + _i)] = extras.MONO_WSCALE[name_of(0x2170 + _i)] = {2: 0.84, 3: 0.70, 4: 0.58}[len(_r)]

@@ -14,13 +14,14 @@ Imported at the end of glyphs.py, after scripts.py; registers into glyphs.G.
 """
 import copy
 import math
+import skia
 import unicodedata
 import json
 import os
 import accents
 import scripts
 from accents import name_of, _bounds, _shift, _make, _register, ABOVE, mk_acute, mk_dieresis, mk_dot, _gap, _h, _light
-from glyphs import G, S, Dot, m, cm, _se, ring, rotate180, mirror_x, fw, pdot, pr, comma_strokes, foot_tail, grow
+from glyphs import G, S, Dot, m, cm, _se, ring, rotate180, mirror_x, fw, pdot, pr, comma_strokes, high_comma, high_turned, foot_tail, grow, clear
 import symbols
 from symbols import sym, xform, arc, poly, ax
 
@@ -54,6 +55,22 @@ def load_bold_caps():
                     table[n] = int(cap)
                     if int(cap) <= 72:
                         (SYM_RATE if key == "sans" else MONO_RATE)[n] = 0.0
+    even_signs()
+
+
+SIGN_BOLD = 96                       # one stroke for signs in ExtraBold, three quarters of the letters' (Roger, 2026-12-30: "All medium-bold")
+SIGN_BLOCKS = ((0x2190, 0x2200), (0x2300, 0x239B), (0x23B4, 0x2400), (0x25A0, 0x27C0), (0x27F0, 0x2800), (0x2900, 0x2980), (0x2B00, 0x2C00))
+SIGNS_UP = (0x2325, 0x2601, 0x2324)           # ⌥ ☁ ⌤: they stayed as thin as in Regular
+
+
+def even_signs():
+    """Arrows, keys, boxes, stars and other signs drawn with a pen: none is bolder than SIGN_BOLD, and the common thin ones come up to it.
+    A sign whose gaps would close there (bold_caps.json) stays lighter."""
+    for n, (u, _) in G.items():
+        if u is None or WSCALE.get(n, 1) != 1 or not any(a <= u < b for a, b in SIGN_BLOCKS): continue
+        for caps, rates in ((SYM_CAP, SYM_RATE), (MONO_CAP, MONO_RATE)):
+            if u in SIGNS_UP and caps is SYM_CAP or caps.get(n, SYM_CAP.get(n)) is None or wscale(n, 128, caps is MONO_CAP) * 128 > SIGN_BOLD:
+                caps[n] = SIGN_BOLD; rates[n] = 0.0
 
 
 HAND_CAP = {}
@@ -95,15 +112,53 @@ for i in range(10):                     # denominators: small figures standing o
     G[n] = (None, _small(FIG[i], 0.0)); accents.SPECIAL.add(n); WSCALE[n] = 0.80; DNOM_NAMES.append(n)
 
 
-@sym(0x2044, "N", "N")
+@sym(0x2044, "F", "f")
 def g_fraction(P):
-    """Fraction slash: steep, and leaning into its neighbours so ½ reads as one unit."""
+    """Fraction slash: it leans far enough for a figure to stand clear on each side of it (Roger, 2026-12-28)."""
     k = cm(P)
-    return [S(0, k["B"] - P.cap * 0.02).L(P.nw * 0.62, P.cap * 1.0)]
+    return [S(0, k["B"]).L(P.cap * (0.44 if getattr(P, "mono_room", None) else 0.56), k["C"])]
+
+
+def _beside(P, fig, sl, right, f=1.0, air=None):
+    """How far to move a small figure so that it stands beside the slash, and the air it then has. Air is the average gap between the
+    two over the height of the figure, in which the narrow parts count most: what the eye reads as closeness (Roger, 2026-12-30).
+    Without `air`, the figure stands clear by one even gap where the two come closest. With it, it stands where it has that much
+    air, but never closer than that gap."""
+    (ax_, ay), (bx, by) = [(q.x(), q.y()) for q in sl.p.getPoints(2)]
+    t = (bx - ax_) / (by - ay); need = (P.W * 0.80 + (30 if f < 1 else 82) + grow(P, 0.05 if f < 1 else 0.2)) / f * math.hypot(1, t * f)     # along the line of writing; nearly as open as ‰ (Roger, 2026-12-29)
+    near = []
+    for s in fig:
+        me = skia.PathMeasure(s.p, False)
+        while True:
+            for i in range(201):
+                q = me.getPosTan(me.getLength() * i / 200)[0]; near.append((q.y(), q.x() - (ax_ + (min(max(q.y(), ay), by) - ay) * t)))
+            if not me.nextContour(): break
+    d = need - min(x if right else -x for y, x in near)
+    ink, rows, pen = skia.Path(), {}, skia.Paint(Style=skia.Paint.kStroke_Style, StrokeWidth=P.W * 0.80, StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join)
+    for s in fig:
+        one = skia.Path(); pen.getFillPath(s.p, one); ink.addPath(one)
+    me = skia.PathMeasure(ink, False)
+    while True:                                            # the side of the ink that faces the slash: its distance from the slash at each height
+        for i in range(801):
+            q = me.getPosTan(me.getLength() * i / 800)[0]; x = q.x() - (ax_ + (min(max(q.y(), ay), by) - ay) * t); x = x if right else -x
+            rows[int(q.y() // 5)] = min(x, rows.get(int(q.y() // 5), x))
+        if not me.nextContour(): break
+    lean = f / math.hypot(1, t * f)
+    room = lambda e: len(rows) / sum(1 / max(1, (x + d + e) * lean - P.W * 0.40) for x in rows.values())
+    if air is not None and room(0) < air:
+        lo, hi = 0, 300
+        for _ in range(12):
+            e = (lo + hi) / 2; lo, hi = (e, hi) if room(e) < air else (lo, e)
+        d += hi
+    return (d if right else -d), max(room(0), air or 0)
 
 
 def vulgar(num, den):
+    """A fraction with the same air on both sides of its bar. ¼ sets how much (Roger, 2026-12-30: "1/4 looks good"); a round figure on
+    top, which could stand closer than its 1, goes half way there."""
     def fn(P):
+        if getattr(P, "mono_room", None):                    # room for the ink that MONO_CAP leaves, not for the full bold stroke
+            P = type(P)(**dict(P.__dict__, W=min(P.W, 74 if "four" in (num, den) else 88), zero="plain"))    # a slash would fill so small a 0, and bold gaps leave the 4 no hole
         a = small_fig(num, P, SUP_Y) if isinstance(num, str) else []
         if isinstance(num, list):
             for f in num:
@@ -111,13 +166,17 @@ def vulgar(num, den):
                 if a:
                     st = _shift(st, _bounds(a)[2] - _bounds(st)[0] + P.W * 1.2)
                 a += st
-        sl = g_fraction(P)
-        sl = _shift(sl, _bounds(a)[2] - P.nw * 0.30)
-        d = []
+        sl = g_fraction(P); d = []
         for f in (den if isinstance(den, list) else [den]):
             st = small_fig(f, P, 0.0)
-            st = _shift(st, (_bounds(d)[2] + P.W * 1.2 if d else _bounds(sl)[2] - P.nw * 0.22) - _bounds(st)[0])
-            d += st
+            d += _shift(st, _bounds(d)[2] + P.W * (2.0 if getattr(P, "mono_room", None) else 1.2) - _bounds(st)[0]) if d else st
+        f = 1.0                                              # Mono squeezes the fraction into its cell, gaps too: they start wider there
+        for _ in range(6 if getattr(P, "mono_room", None) else 1):
+            one = _beside(P, small_fig("one", P, SUP_Y), sl[0], False, f)[1]
+            air = max((_beside(P, a, sl[0], False, f)[1] + one) / 2, _beside(P, d, sl[0], True, f)[1])
+            if num == "four" and getattr(P, "mono_room", None): air = None      # ⅘ in one cell of Mono: air would come out of the hole of the 4
+            a = _shift(a, _beside(P, a, sl[0], False, f, air)[0]); d = _shift(d, _beside(P, d, sl[0], True, f, air)[0])
+            f = min(1.0, (getattr(P, "mono_room", 0) - P.W * 0.80) / (_bounds(d)[2] - _bounds(a)[0]))
         return a + sl + d, "O", "O"
     return fn
 
@@ -155,12 +214,20 @@ def g_currency(P):
     return out
 
 
+def _noughts(P, n):
+    """‰ and ‱ in Mono: % with narrower noughts, side by side to the right of a bar of full height, as in the other fonts (Roger, 2026-12-29).
+    Until then they stood under a short bar: one cell is too narrow for the full-size noughts."""
+    k = cm(P); name = "perthousand" if n == 2 else "uni2031"; s = P.W * wscale(name, P.W, mono=True); w = P.mono_room - s; ry = P.cap * (0.155 if n == 2 else 0.14)
+    gap = s + max(P.xh * (0.075 if n == 2 else 0.060), s * 0.45); top = w * (0.60 if n == 2 else 0.50)      # from middle to middle of two strokes; where the bar ends
+    lo, hi = k["B"] - (P.W - s) / 2, k["C"] + (P.W - s) / 2; left = top * 1.35 * ry / P.cap + gap * 1.05; r = (w - left - (n - 1) * gap) / (2 * n); r1 = max(r, w * (0.14 if n == 2 else 0.10))
+    return [arc(r1, hi - ry, r1, ry, 0, 360), S(0, lo).L(top, hi)] + [arc(w - r - i * (2 * r + gap), lo + ry, r, ry, 0, 360) for i in range(n)]
+
+
 @sym(0x2030, "O", "O")
 def g_perthousand(P):
-    st = G["percent"][1](P)[0]
-    x1 = _bounds(st)[2]
-    r = P.nw * 0.20
-    return st + [ring(x1 + r, r * 1.3, r, r * 1.3)]
+    if getattr(P, "mono_room", None): return _noughts(P, 2)
+    st = G["percent"][1](P)[0]; r = P.nw * 0.20
+    return st + [arc(_bounds(st)[2] + P.W + clear(P) + r, r * 1.3, r, r * 1.3, 0, 360)]      # a nought of its own, not one half of an ∞ (Roger, 2026-12-28)
 
 
 @sym(0x2116, "S", "O")
@@ -239,7 +306,7 @@ for uv, mk in [(0x2C6, 0x302), (0x2C7, 0x30C), (0x2D8, 0x306), (0x2D9, 0x307), (
 
 @sym(0x2DB, "O", "O")
 def g_ogonek(P):
-    return _light(P, accents.mk_ogonek(P, 0, 0, 1.0), 1.0)
+    return _light(P, accents.mk_ogonek(P, 0, 0, 1.0), 0.6)
 
 
 @sym(0x384, "O", "O")
@@ -249,18 +316,19 @@ def g_tonos(P):
 
 @sym(0x385, "O", "O")
 def g_dialytikatonos(P):
-    y = P.xh + _gap(P)
-    return mk_dieresis(P, 0, y, 1.1) + mk_acute(P, 0, y + P.w * 0.5, 0.9)
+    """The stroke stands between the two dots and rises above them, touching neither."""
+    r = accents._dot_r(P); a = P.nw * 0.07; y = P.xh + _gap(P); d = a + P.w + clear(P) + r + grow(P, 0.7 if getattr(P, "mono_room", None) else 0.2)
+    return [Dot(-d, y + r, r), Dot(d, y + r, r)] + _light(P, [S(-a, y + r * 0.4).L(a, y + P.xh * 0.34)], 0.6)
 
 
 @sym(0x2BC, "S", "S")
 def g_apostrophemod(P):
-    return comma_strokes(P, P.cap - P.w * 2.3)
+    return high_comma(P)
 
 
 @sym(0x2BB, "S", "S")
 def g_commaturnedmod(P):
-    return rotate180(comma_strokes(P, P.cap - P.w * 2.3), 0, P.cap - P.w * 1.6)
+    return high_turned(P)
 
 
 scripts.alias(0x37E, "semicolon")
@@ -274,14 +342,14 @@ def g_Germandbls(P):
     top = S(0, k["B"]).L(0, k["C"] - rc).arc(rc, k["C"] - rc, rc, rc, 180, 90, P.n) \
         .L(w * 0.78, k["C"]).L(w * 0.42, ym)
     bowl = S(w * 0.42, ym).L(w * 0.50, ym).arc(w * 0.50, (ym + k["B"]) / 2, w * 0.48, (ym - k["B"]) / 2, 90, -90, P.n) \
-        .L(w * 0.26, k["B"])
+        .L(w * 0.26 + grow(P, 0.95), k["B"])                                    # bold: the foot stays clear of the stem
     return [top, bowl], "S", "R"
 
 
 _register(0x1E9E, g_Germandbls)
 _register(0x17F, lambda P: ([G["f"][1](P)[0][0]], "O", "O"))                         # ſ
-_register(0x149, lambda P: (lambda q, n: (q + _shift(n, _bounds(q)[2] + P.sb * 0.9 - _bounds(n)[0]), "S", "S"))(
-    comma_strokes(P, P.cap - P.w * 2.3), _strokes("n", P)))                           # ŉ
+_register(0x149, lambda P: (lambda q, n: (q + _shift(n, _bounds(q)[2] + P.sb * 0.9 + (P.W if getattr(P, "mono_room", None) else grow(P, 0.8)) - _bounds(n)[0]), "S", "S"))(
+    high_comma(P), _strokes("n", P)))                           # ŉ
 _register(0x237, lambda P: ([x for x in _strokes("j", P) if not isinstance(x, Dot)], "N", "S"))   # ȷ
 accents.COMPOSITE.pop("uni0237", None)
 
@@ -393,7 +461,7 @@ cy(0x4A1, "O", "D", lambda P: _cyr(name_of(0x43A))(P) + [S(-P.nw * 0.20, m(P)["X
 cy(0x49C, "S", "D", lambda P: _cyr("K")(P) + [S(P.capw * 0.30, P.cap * 0.30).L(P.capw * 0.30, P.cap * 0.70)])
 cy(0x49D, "S", "D", lambda P: _cyr(name_of(0x43A))(P) + [S(P.nw * 0.30, P.xh * 0.24).L(P.nw * 0.30, P.xh * 0.76)])
 # Ұ ұ (Kazakh): straight U with a bar
-cy(0x4B0, "D", "D", lambda P: (lambda st: st + [S(P.capw * 0.24, P.cap * 0.32).L(P.capw * 0.76, P.cap * 0.32)])(_cyr(name_of(0x4AE))(P)))
+cy(0x4B0, "D", "D", lambda P: (lambda st: st + [S(P.capw * 0.26, P.cap * 0.32).L(P.capw * 0.78, P.cap * 0.32)])(_cyr(name_of(0x4AE))(P)))
 cy(0x4B1, "D", "D", lambda P: (lambda st: st + [S(P.nw * 0.24, P.desc * 0.30).L(P.nw * 0.76, P.desc * 0.30)])(_cyr(name_of(0x4AF))(P)))
 # Ҹ ҹ (Azerbaijani): Ч with a short vertical through the bar
 cy(0x4B8, "S", "S", lambda P: (lambda st: st + [S((_bounds(st)[0] + _bounds(st)[2]) / 2, P.cap * 0.30).L((_bounds(st)[0] + _bounds(st)[2]) / 2, P.cap * 0.66)])(_cyr(name_of(0x427))(P)))
@@ -464,7 +532,13 @@ def circled_stroke(k, mono, W):
     """Stroke factor the circled number k is drawn with (matches wscale)."""
     n = "uni%04X" % (0x2460 + k - 1)
     return wscale(n, W, mono)
+SYM_CAP.update(percent=80, perthousand=80, uni2031=80)      # bold: their small noughts stay open
+MONO_CAP.update(percent=72, perthousand=60); MONO_WSCALE.update(perthousand=0.62, uni2031=0.42, uni2152=0.70); MONO_CAP["uni2152"] = 72      # Mono: narrower still
+MONO_CAP.update({name_of(uv): 72 for uv in (0xBC, 0xBD, 0xBE, *range(0x2150, 0x215F), 0x2189)})      # Mono: three figures' worth of ink in one cell; lighter in bold, or the holes of 6 8 9 0 fill
+MONO_RATE.update({name_of(uv): 0.0 for uv in (0xBC, 0xBE, 0x2158)})      # the hole of the 4 is the smallest: ¼ ¾ ⅘ keep Regular's stroke
 SYM_CAP["registered"] = 66                   # ® has the busiest inside: same slow climb
+SYM_CAP[name_of(0x2601)] = 72; SYM_RATE[name_of(0x2601)] = 0.25      # ☁: a stub grows where two puffs meet
+SYM_CAP.update({name_of(uv): 104 for uv in (0x1E5, 0x24C, 0x48C)})      # ǥ Ɍ Ҍ: the gaps beside the bar at 16px
 for _n in ["uni2600", "uni26A0"]:
     SYM_RATE[_n] = 0.0                       # ☀, ⚠: no thicker than Regular, or they fill in (worst in Mono)
 WSCALE["uni2501"] = 1.8                  # ━ heavy horizontal: one heavy stroke

@@ -15,6 +15,7 @@ Overlaps are kept (OVERLAP_SIMPLE flag); the static fonts remove them.
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.fontBuilder import FontBuilder
+from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, SourceDescriptor, InstanceDescriptor
@@ -25,6 +26,7 @@ from glyphs import G, GLYPH_ORDER, P, LINE_TOP, LINE_BOTTOM
 from build_caption import TEXT, CAPTION, MICRO
 from build_weights_demo import AIRYK
 import math
+import pathops
 import skia
 from skeleton import Dot
 import varstroke as vs
@@ -33,6 +35,7 @@ import more_marks as mm
 from more_grid import FIXED, GRID, UPRIGHT
 from solid import Cut
 import features
+import headline
 import local_forms
 from extras import WSCALE, wscale
 
@@ -44,23 +47,37 @@ TIGHTEN = 0.02                     # em removed per glyph at >= 16px (Roger: D a
 # Mono matches (Roger 2026-12-22, "Yes, match Sans").
 WGHT = {200: 48, 400: 72, 800: 128}
 MONO_WGHT = WGHT
-CORNER_W = 66                      # bold corner size: the old Regular's, so ExtraBold is unchanged
+corner = vs.corner                 # how round the ends of a stroke are
 # Small sizes (Roger 2026-12-22, Option 2 shapes): tall letters (h d l) stand taller and small letters a little
 # lower, so h is not read as n below 16px.
-OPSZ = {16: {}, 72: {}, 10: dict(xh=578, asc=775, ov=12), 5: dict(xh=590, asc=800, desc=MICRO["desc"], ov=14)}
+OPSZ = {16: {}, 72: {}, 10: dict(xh=578, asc=775), 5: dict(xh=590, asc=800, desc=MICRO["desc"])}
 MONO_OPSZ = OPSZ                   # Mono: same small-size shapes as Sans (Roger 2026-12-22)
 WADD = {16: 0, 72: 0, 10: 10, 5: 18}       # small sizes: a little heavier, added (not scaled) so bold stays sane
+# ExtraBold goes the other way (Roger 2026-12-29, "lighter small bold"): with its full stroke the gaps inside e and s
+# close at 10 to 13px. Bold and SemiBold, between it and Regular, get lighter with it. Tested in qa_small.py.
+BOLD_WADD = {**WADD, 10: -14, 5: -14}
+
+
+def small_add(wght, opsz):
+    """Stroke added to a master of the main fonts at a small size."""
+    return (BOLD_WADD if wght > 400 else WADD)[opsz]
+
+
+def small_air(wght, opsz):
+    """What small bold gave up of its stroke. The gaps between accents and letters keep the room they had for it (P.air)."""
+    return WADD[opsz] - small_add(wght, opsz)
+
+
 # Display sizes (Roger: "slightly tighter on letters above 28pt", and a-d in "Reading"). The 72 master has the
 # Text shapes with tighter spacing; an avar map holds opsz 16-36 at the Text design, so nothing changes below
-# about 28pt (37px) and the tightening grows gradually to 72px. Only advances and kerning change (no outline
-# deltas), so it adds almost nothing to the file.
+# about 28pt (37px) and the tightening grows gradually to 72px. Only spacing and kerning change: half the
+# space comes off each side, so a letter stays in the middle of its width.
 # Display spacing (Roger 2026-12-22: "Reading" still loose at 27pt and 36pt). Text spacing holds to LARGE_FROM px,
 # tightens to 60% by 36px (27pt) and is full from LARGE_FULL px (36pt) up; avar does the ramp.
 LARGE_TIGHTEN = 0.020                # em removed per glyph when full, on top of TIGHTEN (was 0.015, full only at 72px)
 LARGE_FROM = 24                      # px (18pt): spacing starts tightening above this optical size (was 36)
 LARGE_MID = (36, 0.6)                # px, share of the full amount reached there
 LARGE_FULL = 48                      # px (36pt): full amount from here up
-LARGE_KERN = {("a", "d"): -16, ("a", "q"): -14, ("a", "g"): -9, ("a", "o"): -7, ("a", "c"): -7, ("a", "e"): -7}
 FAMILY = "Arbux Sans"                # build_narrow.py sets this and AIRYK to draw the narrower family
 AXES = [("wght", "Weight", 200, 400, 800), ("opsz", "Optical size", 5, 16, 72), ("GRAD", "Grade", -100, 0, 0)]
 THINNEST = -100                      # the grade of the extra master
@@ -85,19 +102,21 @@ def weight_params(W):
     """
     d = W - W_TEXT
     hv = max(0.0, d)
-    return dict(nw=AIRYK["nw"] + 0.75 * hv, capw=AIRYK["capw"] + 0.75 * hv,
+    lo, mid, hi = (WGHT[w] for w in (200, 400, 800))
+    wght = 400 + 200 * (W - mid) / (mid - lo) if W < mid else 400 + 400 * (W - mid) / (hi - mid)
+    return dict(wght=wght, nw=AIRYK["nw"] + 0.75 * hv, capw=AIRYK["capw"] + 0.75 * hv,
                 sb=AIRYK["sb"] + 0.15 * min(d, 0) - 0.35 * hv, xh=round(AIRYK["xh"] + 0.25 * hv),
                 bold=hv / (WGHT[800] - W_TEXT))
 
 
-ITALIC = dict(a_form="single")      # italic: slanted, plus the cursive single-storey a
+ITALIC = dict(lean=True)      # italic: slanted
 SLANT = 12.0                        # degrees (was 9: too upright in v w x z e o c s; Roger, 2026-12-23)
 
 
 def reference(W, italic=False):
     """Optical spacing + kerning of the airy Text design at stroke W (the static build)."""
     extra = ITALIC if italic else {}
-    bp.build("B", over=dict(AIRYK, W=W, regular=W if W <= WGHT[400] else CORNER_W, **weight_params(W), **extra), tag=f"VarRef{'It' if italic else ''}{round(W)}",
+    bp.build("B", over=dict(AIRYK, W=W, regular=corner(W), **weight_params(W), **extra), tag=f"VarRef{'It' if italic else ''}{round(W)}",
              out=f"{OUT}/ref")
     return dict(metrics=dict(bp.LAST["metrics"]), kerns=dict(bp.LAST["kerns"]), space=bp.LAST["space"])
 
@@ -115,6 +134,16 @@ def slant(strokes, P):
     return out
 
 
+def lean_aside(cs, P, still=False):
+    """How far to move a slanted outline, centred by its box, so that it stands where the upright letter stands. Centred, the
+    bowl of d slid 40 to the left, because its top leans over (Roger, 2026-12-29). Measured by standing the outline up again.
+    still: a solid picture, one outline in every master. It takes Regular's middle height, or it would move a little between weights."""
+    t = math.tan(math.radians(SLANT)); path = pathops.Path()
+    vs.draw(cs, TransformPen(path.getPen(), (1, 0, -t, 1, t * P.xh / 2, 0)), nd=3)
+    a, _, b, _ = vs.bounds(cs); c, _, d, _ = path.bounds
+    return (a + b - c - d) / 2 + (t * (P.xh - AIRYK["xh"]) / 2 if still else 0)
+
+
 def slant_x(P):
     """Where slant() moves a point: used for the anchors that place accents."""
     t = math.tan(math.radians(SLANT))
@@ -125,7 +154,7 @@ def anchor(strokes, P, name=None):
     """Upright anchor of a letter for combining accents: its middle (a note: the middle of its head), and the heights of
     its top and bottom."""
     box = _bounds(strokes)
-    if name and name.endswith(".easy"):                     # over the round part of the a, not over its tail as well
+    if name and features.tailed(name, getattr(P, "lean", False)):                     # over the round part of the a, not over its tail as well
         return P.nw * 0.52, *mm.anchor_heights(P, box)
     return box[0] + mm.NOTES.get(name, (box[2] - box[0]) / 2), *mm.anchor_heights(P, box)
 
@@ -145,13 +174,12 @@ def missing_box(x0=50, y0=0, x1=450, y1=700, line=50):
 def master(wght, opsz, ref, kern_pairs, italic=False, grade=0):
     import accents; accents.box_all()                # nothing rises above or sinks below the line box
     at = (wght, opsz, grade) if grade else (wght, opsz); thin = round(GRADE * grade / 100)
-    W = WGHT[wght] + WADD[opsz] + thin
+    W = WGHT[wght] + small_add(wght, opsz) + thin
     wp = weight_params(WGHT[wght])
     if "xh" in OPSZ[opsz]:
         wp["xh"] = OPSZ[opsz]["xh"] + (wp["xh"] - AIRYK["xh"])
-    p = P(**dict(AIRYK, **dict(OPSZ[opsz], **wp), W=W, **(ITALIC if italic else {})))
-    tight = round(TIGHTEN * 1000) if opsz in (16, 72) else 0          # shapes sit as in Text
-    adv_tight = tight + (round(LARGE_TIGHTEN * 1000) if opsz == 72 else 0)   # advances: tighter at display sizes
+    p = P(**dict(AIRYK, **dict(OPSZ[opsz], **wp), W=W, air=small_air(wght, opsz), **(ITALIC if italic else {})))
+    adv_tight = (round(TIGHTEN * 1000) if opsz in (16, 72) else 0) + (round(LARGE_TIGHTEN * 1000) if opsz == 72 else 0)   # taken off equally left and right
     glyphs, metrics, cmap = {}, {}, {0x20: "space"}
     glyphs[".notdef"] = missing_box(); metrics[".notdef"] = (500, 50)
     glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (ref["space"] - adv_tight, 0)
@@ -168,9 +196,14 @@ def master(wght, opsz, ref, kern_pairs, italic=False, grade=0):
         lean = italic and name not in GRID and name not in UPRIGHT
         if name in takes_accents:
             anchors[name] = anchor(st, p, name)
-        R = (CORNER_W if wght > 400 else WGHT[400]) + WADD[opsz] + thin
-        cs = vs.planned(("sans", italic, name), slant(st, p) if lean else st, W * wscale(name, W),
-                        regular=R * wscale(name, R), slant=SLANT if lean else 0)
+        sw = W * wscale(name, W); drawn = slant(st, p) if lean else st
+        R = corner(sw) if wght > 400 else sw
+        if opsz == 72 and headline.corrected(name, uni) and headline.drawable(st):
+            base = COMPOSITE.get(name, name); marks_ = len(st) - len(G[base][1](p)[0]) if name in COMPOSITE else 0
+            drawn, k, lean_ = headline.adjust(drawn, p, sw, wght, headline.small(name, uni), SLANT if lean else 0, max(0, marks_))
+            cs = headline.squashed(vs.planned(("sans", italic, name), drawn, sw, regular=R, slant=lean_), k)
+        else:
+            cs = vs.planned(("sans", italic, name), drawn, sw, regular=R, slant=SLANT if lean else 0)
         xmin, ymin, xmax, ymax = vs.bounds(cs)
         adv0, lsb0, w0 = ref["metrics"][name]
         if name in GRID:
@@ -180,8 +213,8 @@ def master(wght, opsz, ref, kern_pairs, italic=False, grade=0):
         elif name in COMPOSITE:                                # sit on the base letter, plus its extra air
             dx = dxs[COMPOSITE[name]] + (adv0 - ref["metrics"][COMPOSITE[name]][0]) / 2
         else:
-            lsb = lsb0 - ((xmax - xmin) - w0) / 2 - (0 if still else tight / 2)  # centre in the reference advance
-            dx = lsb - xmin
+            lsb = lsb0 - ((xmax - xmin) - w0) / 2 - (0 if still else adv_tight / 2)  # centre in the advance at this size
+            dx = lsb - xmin + (lean_aside(cs, p, still) if lean else 0)
         dxs[name] = dx
         pen = TTGlyphPen(None)
         vs.draw(cs, pen, dx=dx, nd=5)                           # unrounded: kept for slim.py
@@ -216,8 +249,7 @@ def master(wght, opsz, ref, kern_pairs, italic=False, grade=0):
                 sxHeight=round(p.xh), sCapHeight=p.cap, usWeightClass=400, fsSelection=0x81 if italic else 0xC0)
     fb.setupPost(italicAngle=-SLANT if italic else 0)
     lines(fb.font, W, p.xh)
-    extra = LARGE_KERN if opsz == 72 else {}
-    fea = features.gsub_fea(GLYPH_ORDER) + kern_fea({pr: ref["kerns"].get(pr, 0) + extra.get(pr, 0) for pr in kern_pairs})
+    fea = features.gsub_fea(GLYPH_ORDER) + kern_fea({pr: ref["kerns"].get(pr, 0) for pr in kern_pairs})
     fea += mm.ccmp_fea(GLYPH_ORDER) + mm.note_fea(GLYPH_ORDER) + mm.mark_fea({n: (*a, dxs[n]) for n, a in anchors.items()}, mark_box, p, mark_dx,
                                                   slant_x(p) if italic else lambda x, y: x)
     addOpenTypeFeaturesFromString(fb.font, fea); mm.mark_classes(fb.font)
@@ -231,10 +263,10 @@ def master(wght, opsz, ref, kern_pairs, italic=False, grade=0):
 
 
 def still_glyphs():
-    """Glyphs made only of finished outlines (tools/solid.py), which look the same at every weight and size."""
+    """Glyphs made only of finished outlines (tools/solid.py), which keep their width and place at every weight and size."""
     p = P(**dict(AIRYK, **weight_params(WGHT[400]), W=WGHT[400]))
     drawn = ((n, fn(p)[0]) for n, (_, fn) in G.items() if n not in GRID and n not in mm.MARKS and n not in COMPOSITE)
-    return {n for n, st in drawn if st and all(isinstance(s, Cut) for s in st)}
+    return {n for n, st in drawn if st and all(isinstance(s, Cut) and not s.letter for s in st)}
 
 
 def line_up(refs):
@@ -254,7 +286,7 @@ def main(italic=False):
     for r in refs.values():
         r["metrics"].update({n: refs[400]["metrics"][n] for n in still}); r["still"] = still
     line_up(refs)
-    pairs = sorted(set().union(*(r["kerns"] for r in refs.values())) | set(LARGE_KERN))
+    pairs = sorted(set().union(*(r["kerns"] for r in refs.values())))
     ds = DesignSpaceDocument()
     for tag, name, lo, df, hi in AXES:
         a = AxisDescriptor(); a.tag, a.name, a.minimum, a.default, a.maximum = tag, name, lo, df, hi
@@ -293,7 +325,7 @@ def main(italic=False):
 
 RAW = {}             # italic -> (wght, opsz[, grade]) -> glyph -> unrounded (points, endPts, types), for slim.py
 FEA = {}             # feature code per master (kept for the UFO sources)
-VERSION = 0.500
+VERSION = 0.600
 
 
 UNDERLINE_GAP = 100     # from the baseline down to the top of an underline: clear of the letters, and descenders cross it

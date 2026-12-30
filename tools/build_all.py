@@ -57,6 +57,24 @@ if __name__ == "__main__":
     import qa_linebox
     if qa_linebox.main():
         sys.exit("line box check failed: a character would be cut off")
+    import qa_lines
+    if qa_lines.main():
+        sys.exit("a letter ends off its line: docs/design-spec.md, Where letters end")
+    import qa_rhythm
+    if qa_rhythm.main():
+        sys.exit("uneven gaps, or a slanted letter out of its place: tools/qa_rhythm.py")
+    import qa_touching
+    if qa_touching.main():
+        sys.exit("two characters touch: tools/qa_touching.py")
+    import qa_small
+    if qa_small.main():
+        sys.exit("unclear in small text on a screen: tools/qa_small.py")
+    import qa_language
+    if qa_language.main():
+        sys.exit("a letter breaks a rule of docs/design-language.md, or that page is out of date")
+    import qa_shapes
+    if qa_shapes.main():
+        sys.exit("characters that share a shape differ, or docs/shape-map.md is out of date")
     build_micro.main()
     build_static.main()
     build_math.main()                       # from the finished Sans

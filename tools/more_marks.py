@@ -13,7 +13,7 @@ import accents
 import extras
 import more_letters as ml
 from accents import name_of, _bounds, _shift, _h, _gap, _dot_r, _light, _make, ABOVE, BELOW
-from glyphs import comma_strokes, G, S, Dot, ring, rotate180, mirror_x, grow, clear
+from glyphs import comma_strokes, high_comma, G, S, Dot, ring, rotate180, mirror_x, grow, clear
 from more_letters import NEW, SHARE, B, _mid
 from scripts import arc
 from symbols import xform, sym
@@ -137,7 +137,7 @@ for _uv, _fn in BELOW.items():
     if _fn is not None and _uv not in (0x327, 0x328):
         mark(_uv, "bottom", lambda P, f=_fn: _shift(f(P, 0, 0, 1.0), 0, -grow(P)))
 mark(0x327, "bottom", lambda P: accents.mk_cedilla(P, 0, 0, 1.0))
-mark(0x328, "bottom", lambda P: _light(P, accents.mk_ogonek(P, P.nw * 0.14, 0, 1.0), 1.0))
+mark(0x328, "bottom", lambda P: _light(P, accents.mk_ogonek(P, P.nw * 0.14, 0, 1.0), 0.6))
 mark(0x31B, "top", lambda P: accents.mk_horn(P, P.nw * 0.62, P.xh))
 _T = lambda f: (lambda P: f(P, _top(P)))
 _U = lambda f, h=1.0: (lambda P: f(P, _bot(P, h)))
@@ -239,7 +239,7 @@ _cap_y = lambda P, h=1.0: P.cap - P.w - _h(P, 1) * h
 for _uv, _fn in {
     0x2B9: lambda P: [S(P.nw * 0.10, P.cap - P.w).L(-P.nw * 0.02, P.cap * 0.72)],
     0x2BA: lambda P: two(P, lambda d: [S(d + P.nw * 0.06, P.cap - P.w).L(d - P.nw * 0.06, P.cap * 0.72)]),
-    0x2BD: lambda P: mirror_x(comma_strokes(P, P.cap - P.w * 2.3), 0), 0x2EE: lambda P: B("quotedblright", P),
+    0x2BD: lambda P: mirror_x(high_comma(P), 0), 0x2EE: lambda P: B("quotedblright", P),
     0x2BE: lambda P: half_ring(P, 0, P.cap - P.w - P.nw * 0.30, True, 1.15), 0x2BF: lambda P: half_ring(P, 0, P.cap - P.w - P.nw * 0.30, False, 1.15),
     0x2C2: lambda P: arrowhead(P, 0, P.cap * 0.62, "L", 1.2), 0x2C3: lambda P: arrowhead(P, 0, P.cap * 0.62, "R", 1.2),
     0x2C4: lambda P: arrowhead(P, 0, P.cap * 0.66, "U", 1.2), 0x2C5: lambda P: arrowhead(P, 0, P.cap * 0.66, "D", 1.2),
@@ -294,6 +294,9 @@ alone(0x2EB, lambda P: [S(0, P.cap * 0.62).L(0, P.w).L(P.nw * 0.42, P.w), S(0, P
 GMARKS = {0x300, 0x301, 0x304, 0x306, 0x308, 0x313, 0x314, 0x342, 0x345}
 
 
+BREATH_AIR = 0.4
+
+
 def greek_marks(P, marks, y, s=1.0):
     """Greek accent group centred on x = 0, its lower edge at y: breathing and accent sit side by side,
     a perispomeni arches over the breathing or the dots."""
@@ -303,7 +306,7 @@ def greek_marks(P, marks, y, s=1.0):
     out = []
     breath = lambda cx: comma_(P, cx, y, int(br == 0x314), s * 0.95)
     if br and ac:
-        d = max(P.nw * 0.19 * s, (min(P.W, 84) + clear(P)) * 0.72) * (1.3 if getattr(P, "mono_room", None) else 1)
+        d = max(P.nw * 0.19 * s, (min(P.W, 84) + clear(P)) * 0.72) * (1.3 if getattr(P, "mono_room", None) else 1) + (0 if getattr(P, "mono_room", None) else grow(P, BREATH_AIR))      # bold: far enough apart that the letter keeps its full stroke
         return breath(-d) + ABOVE[ac](P, d, y, s * 0.95)
     if br and 0x342 in up:
         return breath(0) + peris(P, 0, y + _h(P, s) * 1.15 + P.W + clear(P) * 0.7, s)
@@ -339,7 +342,7 @@ def _greek_cap(base, marks):
         if g_:
             gb = _bounds(g_)
             tall = 0x342 in marks
-            lean = P.capw * 0.20 if base in ("A", name_of(0x391)) else (P.capw * -0.04 if base == name_of(0x39F) else 0)   # tuck into the A's slope
+            lean = P.capw * 0.20 if base in ("A", name_of(0x391)) else (P.capw * -0.04 if base == name_of(0x39F) else -grow(P, 0.4) if base == name_of(0x3A5) and not getattr(P, "mono_room", None) else 0)   # tuck into the A's slope
             top = P.cap - P.w + (P.xh * 0.10 if tall else 0)
             out = _shift(g_, b[0] + lean - gb[2] - P.W - clear(P) * (2.4 if getattr(P, "mono_room", None) else 0.8), top - gb[3]) + out
         if 0x345 in marks:
@@ -396,7 +399,7 @@ def bases():
     for n, (u, _) in G.items():
         if n in MARKS:
             continue
-        if u is None and n.endswith((".ss01", ".ss02", ".easy", ".bg")) or u is not None and unicodedata.category(chr(u)) in ("Lu", "Ll", "Lo") or u == 0x25CC or n in NOTES:
+        if u is None and n.endswith((".ss01", ".ss02", ".bg")) or u is not None and unicodedata.category(chr(u)) in ("Lu", "Ll", "Lo") or u == 0x25CC or n in NOTES:
             out.append(n)
     return out
 

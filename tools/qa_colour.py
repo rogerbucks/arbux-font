@@ -4,15 +4,20 @@
   2 U+FE0E (text style) gives the one-colour drawing
   3 no two emoji look the same, except those that should
   4 details stay in the em box, and the web file within its size limit
-  5 the emoji list is from the same Unicode version as tools/unicode.txt, the list of all characters
+  5 in every weight each colour stays clear: in ExtraBold it keeps a third of its area or more, and no part of a drawing goes missing
+  6 the emoji list is from the same Unicode version as tools/unicode.txt, the list of all characters
 """
 import os, re, sys
 import uharfbuzz as hb
+from fontTools.pens.areaPen import AreaPen
 from fontTools.ttLib import TTFont
 from build_colour import OUT, ROOT, TONES, VS15, VS16, games, wanted, web_codes
 from emoji_list import version
 
-LIMIT_KB = 600           # everything in one file: 1,923 emoji, 2,040 skin-tone versions, 143 game tiles, 81 playing cards and 14 chess pieces
+# Regular alone, and every weight in one file: the other weights take about 430 KB (2026-12-30).
+# Raised by 10 and 30 KB on 2026-12-30: emoji are 25% larger (Roger), so their curves need larger numbers. The drawings are the same.
+LIMIT_KB = {"ArbuxColour-Regular": 610, "ArbuxColour[wght]": 1060}      # 1,923 emoji, 2,040 skin-tone versions, 143 game tiles, 81 playing cards and 14 chess pieces
+CLEAR = 0.33             # share of its area that a colour keeps in the thickest and thinnest outlines
 FRANCE = "BL CP FR GF GP MF NC PM RE WF YT"
 SAME = [FRANCE.split(), ["NO", "BV", "SJ"], ["AU", "HM"], ["US", "UM"], ["IO", "DG"], ["NL", "BQ"], ["ES", "EA"], ["ID", "MC"], ["RO", "TD"]]     # flags that are, or look, the same
 FAMILY = {(0x1F46A,), (0x1F468, 0x200D, 0x1F469, 0x200D, 0x1F466)}
@@ -20,7 +25,7 @@ FULL = {0x1F3F3, 0x1F441, 0x1F575, 0x2764, 0x26A7, 0x2640, 0x2642, 0x2695, 0x269
 
 
 def main():
-    path = f"{OUT}/ArbuxColour-Regular.ttf"; font = TTFont(path); names = font.getGlyphOrder(); colr = font["COLR"].ColorLayers
+    path = f"{OUT}/ArbuxColour[wght].ttf"; font = TTFont(path); names = font.getGlyphOrder(); colr = font["COLR"].ColorLayers
     hbf = hb.Font(hb.Face(hb.Blob.from_file_path(path))); bad = []
 
     def shape(codes):
@@ -60,10 +65,16 @@ def main():
             current = re.search(r"Unicode (\d+\.\d+)", f.readline())[1]
         if current != version():
             bad.append(f"the emoji list is from Unicode {version()}, tools/unicode.txt from {current}: run tools/emoji_list.py --update")
-    kb = os.path.getsize(path[:-4] + ".woff2") / 1000
-    if kb > LIMIT_KB:
-        bad.append(f"web file {kb:.0f} KB (limit {LIMIT_KB})")
-    print("\n".join(bad[:60])); print(f"colour: {len(wanted())} emoji and {len(games())} tiles, cards and chess pieces checked, web file {kb:.0f} KB (limit {LIMIT_KB}), {len(bad)} problems")
+    looks = [font.getGlyphSet(location={"wght": w}) for w in (200, 400, 800)]
+    for n in sorted({x.name for ls in colr.values() for x in ls if x.colorID != 0xFFFF}):
+        areas = []
+        for gs in looks:
+            pen = AreaPen(gs); gs[n].draw(pen); areas.append(abs(pen.value))
+        if min(areas) < CLEAR * areas[1]:
+            bad.append(f"{n} in {', '.join(sorted(g for g, ls in colr.items() if any(x.name == n for x in ls)))[:80]}: a colour of {areas[1]:.0f} square units shrinks to {min(areas):.0f}")
+    size = {f: os.path.getsize(f"{OUT}/{f}.woff2") / 1000 for f in LIMIT_KB}
+    bad += [f"{f}: web file {kb:.0f} KB (limit {LIMIT_KB[f]})" for f, kb in size.items() if kb > LIMIT_KB[f]]
+    print("\n".join(bad[:60])); print(f"colour: {len(wanted())} emoji and {len(games())} tiles, cards and chess pieces checked, web files {" and ".join(f"{kb:.0f} KB (limit {LIMIT_KB[f]})" for f, kb in size.items())}, {len(bad)} problems")
     return not bad
 
 

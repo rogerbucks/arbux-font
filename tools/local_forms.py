@@ -27,9 +27,13 @@ def _add(name, fn, like):
 
 def _slashed(P):
     """The plain zero of Sans with a short slash inside, which stays clear of the ring."""
-    q = copy.copy(P); q.__dict__.update(zero="plain"); st, a, b = G["zero"][1](q)
-    rx = glyphs.fw(P) * 0.40; e = 1 - max(0, P.W - 72) * 0.004
-    return st + [S(rx - rx * 0.40 * e, P.cap * (0.5 - 0.17 * e)).L(rx + rx * 0.40 * e, P.cap * (0.5 + 0.17 * e))], a, b
+    q = copy.copy(P); q.__dict__.update(zero="plain"); st, a, b0 = G["zero"][1](q)
+    x0, _, x1, _ = accents._bounds(st); c = (x0 + x1) / 2; r = (x1 - x0) / 2; b = max(0, P.W - 72)
+    lw = 0.85 - 0.45 * b / P.W                       # share of the letter's stroke: a lighter slash leaves more air
+    dy = P.cap * (0.15 - 0.0004 * b)
+    h = max(8, min(r * 0.31, (r - P.W / 2) * 0.93 - P.W * lw * 0.52 - 54))      # 50 units clear of the ring at every weight, in Narrow too: the ring's inner edge decides how far the slash leans
+    bar = S(c - h, P.cap / 2 - dy).L(c + h, P.cap / 2 + dy); bar.wf = lw
+    return st + [bar], a, b0
 
 
 _add("zero.slash", _slashed, "zero")

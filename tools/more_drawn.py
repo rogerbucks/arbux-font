@@ -1,7 +1,7 @@
 """Signs and pictures written as lines of text, in the notation of signs.py.
 
 tools/signs/extra_lines*.txt: line signs. They get bolder with the text. The box, 0 to 100, is one capital high, edge to edge.
-tools/signs/extra_solid*.txt: pictures, one outline for every weight. The box is 620 units high, round the middle of the capitals.
+tools/signs/extra_solid*.txt: pictures, whose lines follow the weight (weights.py). The box is 620 units high, round the middle of the capitals.
 In a picture the parts are laid down in order, and a few more commands help:
     G 6     width of the lines from here on, in box units (8.4 at the start)
     E  I    from here on the parts are taken away (E) or put down again (I)
@@ -14,7 +14,7 @@ import math
 from glyphs import S, Dot
 from more_symbols import add
 from signs import load, parts, strokes
-from solid import Area, disc, frozen, ink, inside, poly
+from solid import PEN, Area, disc, frozen, ink, inside, poly
 
 HIGH = 620                      # height of a picture, as in more_pictures.py
 REG = 72                        # stroke of Regular
@@ -107,11 +107,14 @@ def picture(prims, q=HIGH / 100, tall=None):
     return a
 
 
+GROWS = {0x1FBFA}                # the bell of the old computers: a plain dark shape, which gets larger with the weight as the pictures beside it do
+
+
 def solid_sign(uv, prims, y=None):
     def draw(R):
         a = picture(prims)
         return a.move(-a.box[0], R.cap / 2 if y is None else y)
-    add(uv, frozen(uv, draw))
+    add(uv, frozen(uv, draw, **(dict(fit=False, pen=PEN) if uv in GROWS else {})))
 
 
 for _script, _make in (("extra_lines", line_sign), ("extra_solid", solid_sign)):

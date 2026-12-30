@@ -1,0 +1,63 @@
+# Look-alike sets of the review page (tools/make_review_page.py): the characters, a tab, then text that mixes them.
+[Letters and figures]
+I l 1 |	Illinois Bill 1l1I 10 | 11
+O 0 o	O0O0 Ohio 100 cool ROOM 2000
+Q O D	QUOD Quota Dodo OQDO
+5 S s	S5S5 555 Sussex 5s
+2 Z z	Z2Z2 222 Zazu 2z
+8 B 3	B8B8 388 Bobby 83B
+6 b G	6b66 Bob 66b G6
+9 g q	9g99 egg 99q quagga
+7 1 T	7171 1717 T7 177
+i j l	ij ji fjord lilt jilt
+a o e c	aoec ocean canoe aeon
+a q g d	aqua equal quota dag qa gag
+n h r	nhnr rhino hen her
+u v y	uvuy vulture yuv
+f t	ft tf fifty after tuft
+C G	CGCG Cog Gag CGI
+E F	EFEF Fee Eff FEE
+P R B	PRB Prop RIP BRB
+U V Y	UVY Yuv VUY
+M N W	MNWM Mnemonic NWN
+b d p q	bdpq dab bad pub quip
+[Two that look like one]
+rn m	morn mom corn com modern modem
+cl d	clog dog close dose click dick
+vv w	savvy sawy vvv www
+ri n	rink nnk grin gnn
+li h	lift hft slip shp
+nn m	inner imer funny fumy
+ij ÿ	dijk dÿk vrij vrÿ
+[Signs]
+. , : ;	a. a, a: a; 1.5 1,5
+' ’ ‘ ` ´	don't don’t ‘no’ `no´
+" “ ” „	"yes" “yes” „yes“
+- – — _	a-b a–b a — b a_b
+( [ { <	(a) [a] {a} <a>
+/ \ |	a/b a\b a|b
+× x * +	3×4 3x4 3*4 3+4
+† + t	a† a+ at ‡
+° º o ˚	5° nº 5o 5˚
+· • . ∙	a·b a•b a.b
+! i ¡ l	Hi! ¡Hi! ill!
+% ‰ ‱	5% 5‰ 5‱
+[Accents]
+á à â ǎ	pá pà pâ pǎ
+ä ã ā å	pä pã pā på
+ö ő ō õ	hö hő hō hõ
+ė ẹ ę ȩ	vė vẹ vę vȩ
+i ı ì í î ï	bin bın bìn bín bîn bïn
+į i j	aukštį ji jį ij
+ş ș s	iş iș is
+ç c ċ	façade facade ċ
+ď d ľ l	ďaleko daleko ľad lad
+ư u ơ o	tư tu mơ mo
+ñ n ń ň	año ano ań aň
+[Other alphabets]
+ß B β	Straße StraBe αβγ
+þ p ð	þing ping ðat dat
+ν v υ u	νυν vuv υγεία
+и н п	инин пини нип
+ш щ ц	шищ щиц ция
+З 3 Э	З3З ЭЗЭ 33

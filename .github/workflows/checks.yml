@@ -108,7 +108,8 @@ jobs:
       - &install
         name: Install the font tools
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 fonts-dejavu-core fonts-liberation
+          sudo apt-get update -qq || true    # a source that we do not use may be down
+          sudo apt-get install -y -qq libegl1 libgl1 fonts-dejavu-core fonts-liberation
           pip install -q -r requirements.txt
       - name: Build Sans, Sans Italic, Mono and Mono Italic side by side
         run: |
@@ -147,6 +148,18 @@ jobs:
             run: python tools/qa_separation.py
           - name: Nothing is cut off by the line box
             run: python tools/qa_linebox.py
+          - name: Letters end on their lines
+            run: python tools/qa_lines.py
+          - name: Even gaps, upright and slanted
+            run: python tools/qa_rhythm.py
+          - name: No two characters touch
+            run: python tools/qa_touching.py
+          - name: Clear in small text on a screen
+            run: python tools/qa_small.py
+          - name: Characters that share a shape match
+            run: python tools/qa_shapes.py
+          - name: Every letter follows the design language
+            run: python tools/qa_language.py
           - name: Size, spacing and quality limits, Sans and Narrow
             run: python tools/qa_optimise.py --only Sans Narrow
           - name: Size, spacing and quality limits, Mono and Easy Read
@@ -182,7 +195,7 @@ jobs:
           - name: Colour emoji build and pass their checks
             run: >-
               python tools/build_colour.py && python tools/qa_colour.py && python tools/qa_integrity.py colour &&
-              fontbakery check-universal --succinct -x fontdata_namecheck -l FAIL -e FAIL build/colour/ArbuxColour-Regular.ttf
+              fontbakery check-universal --succinct -x fontdata_namecheck -l FAIL -e FAIL build/colour/ArbuxColour-Regular.ttf && fontbakery check-universal --succinct -x fontdata_namecheck -l FAIL -e FAIL "build/colour/ArbuxColour[wght].ttf"
           - name: README pictures match the fonts
             run: python tools/make_readme.py --check
           - name: Look-alike letters
@@ -254,6 +267,8 @@ jobs:
       - *python
       - *install
       - run: python tools/build_all.py
+      - name: No accented letter touches its neighbour
+        run: python tools/qa_touching.py --all
       - name: Are there new emoji?
         run: python tools/emoji_list.py --newer
         continue-on-error: true         # a warning, and unicode.org may be out of reach

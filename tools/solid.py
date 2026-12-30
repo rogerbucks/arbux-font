@@ -1,15 +1,17 @@
 """Solid shapes for symbols: silhouettes, and letters cut out of black discs and squares.
 
-A solid shape is worked out once, from the Regular drawing, with real union / subtract / intersect. Every weight then
-uses that same outline, so all masters match point for point, the shape adds nothing to the weight data, and a cut-out
-never closes up in bold. In Mono a wide shape is scaled down whole instead of being squeezed.
+A solid shape is worked out once, from the Regular drawing, with real union / subtract / intersect. tools/weights.py then makes its lines
+lighter or bolder by moving the edges of that same outline, so all masters match point for point and a cut-out never closes up in bold. In Mono a wide shape is scaled down whole instead of being squeezed.
 """
+import json
 import math
+import os
 import pathops
 from fontTools.cu2qu import curve_to_quadratic
 from fontTools.qu2cu import quadratic_to_curves
 import skia
 import varstroke as vs
+import weights
 from skeleton import Dot, Fill, S
 
 MIN_AREA = 60
@@ -242,10 +244,11 @@ def inside(s):
 
 
 class Cut(Fill):
-    """One contour of a solid shape: lines and quadratics, used as it is at every weight."""
+    """One contour of a solid shape: lines and quadratics, used as it is."""
 
-    def __init__(self, ops, hole):
-        S.__init__(self, *ops[0][1])
+    def __init__(self, ops, hole, letter=False):
+        """letter: spaced like a letter, afresh in every weight."""
+        S.__init__(self, *ops[0][1]); self.letter = letter
         for o in ops[1:]:
             (self.p.lineTo if o[0] == "L" else self.p.quadTo)(*[c for q in o[1:] for c in q])
         self.p.close()
@@ -297,6 +300,14 @@ def _refit(ops, tol=1.5):
 
 
 _CACHE = {}
+WEIGHTS = (200, 400, 800)                # the weights that are drawn; those between are in between
+# How thick the lines are in each of them, against the drawing. LINES: as the text does. PACKED: tiles, cards and chess pieces, whose many
+# lines stand close together and look darker than text (Roger, 2026-12-30: "The current weight is quite large")
+# CUT: white lines in a dark shape, where a white line looks bolder than a black one.
+# GRID_LINES: with the box-drawing lines, which stop at 110.
+GRID_LINES = (0.67, 1.0, 1.53)
+PEN = 72                                 # a dark shape without lines changes as if this pen drew its edge (Roger, 2026-12-30: "a thinner/bolder pen")
+LINES, PACKED, CUT, SAME = (0.67, 1.0, 1.6), (0.62, 0.80, 1.5), (0.72, 1.0, 1.45), (1.0, 1.0, 1.0)
 
 
 def reference():
@@ -305,26 +316,117 @@ def reference():
     return g.P(**dict(bv.AIRYK, **bv.weight_params(72), W=72))
 
 
-def frozen(key, fn, cy=None, squeeze=False):
+def _finished(a):
+    """The contours of a region as [(operations, hole)]."""
+    cs = [_refit(c) for c in (_clean(o) for o in a.contours()) if len(c) > 2 and abs(vs._area(c)) > MIN_AREA]
+    ink_ = max((vs._area(c) for c in cs), key=abs) > 0        # the largest contour is ink: the ones that turn its way are too
+    return [(c, (vs._area(c) > 0) != ink_) for c in cs], ink_
+
+
+def _weighed(fn, look, **how):
+    """The shape in each weight of WEIGHTS: the same points, moved (tools/weights.py)."""
+    cs, ink_ = _finished(fn(reference()))
+    if look == SAME:
+        return [cs] * len(WEIGHTS)
+    pen = how.pop("pen", 0 if how.get("frame") or how.get("cut") or how.get("fit") is False else PEN); o = weights.Outline(cs, not ink_, how.pop("frame", False), how.pop("cut", False), pen); whole = how.pop("whole", None)
+    if whole:
+        a, x, y = whole; wcs, wink = _finished(a()); w = weights.Outline(wcs, not wink, pen=pen)
+        how["move"] = lambda k: o.like(w, w.unfolded(w.moves(k)), x, y)
+    keep = lambda c: c
+    if how.get("within"):                        # a cell picture stays in its cell, or as far out of it as it was drawn
+        a, b = o.box(), how["within"]; lo, hi = [min(a[i], b[i] - 4) for i in (0, 1)], [max(a[i + 2], b[i + 2] + 4) for i in (0, 1)]
+        keep = lambda c: [(op[0], *[tuple(min(max(q[i], lo[i]), hi[i]) for i in (0, 1)) for q in op[1:]]) for op in c]
+    out = [cs if k == 1 else [(_open_end(keep(c), b), h) for c, (b, h) in zip(o.drawn(k, **how), cs)] for k in look]
+    if pen and how.get("fit", True) and look[1] == 1:       # a plain dark shape, such as a heart, brought back to its size: nothing worth a second drawing
+        ink = [abs(sum(vs._area(c) for c, _ in l)) for l in out]
+        if all(abs(i / ink[1] - 1) < 0.07 for i in ink):
+            return [cs] * len(WEIGHTS)
+    return out
+
+
+def _open_end(c, base):
+    """c with every line of the drawing at least a few units long: a font file drops one of two points that fall together,
+    and then the weights no longer match. The last point stays off the first one for the same reason."""
+    if len(c) > len(base):                       # the line back to the start, which every outline has unsaid
+        c = c[:-1]
+    c = list(c)
+
+    def apart(p, q, bp, bq):
+        """q, moved away from p the way it lies in the drawing."""
+        d = math.dist(bp, bq)
+        least = 4 if d >= 5 else 2.6
+        return q if d < 1 or math.dist(p, q) >= least else (p[0] + 1.1 * least * (bq[0] - bp[0]) / d, p[1] + 1.1 * least * (bq[1] - bp[1]) / d)
+
+    for i in range(1, len(c)):
+        if c[i][0] == "L":
+            c[i] = ("L", apart(c[i - 1][-1], c[i][1], base[i - 1][-1], base[i][1]))
+    c[-1] = (*c[-1][:-1], apart(c[0][1], c[-1][-1], base[0][1], base[-1][-1]))
+    return c
+
+
+def _redrawn(fn):
+    """fn(R, weight) draws the shape itself in each weight, with the same points every time (letters made of strokes)."""
+    out = []
+    for w in WEIGHTS:
+        cs = list(fn(reference(), w).contours()); ink_ = max((vs._area(c) for c in cs), key=abs) > 0
+        out.append([(c, (vs._area(c) > 0) != ink_) for c in cs])
+    shape = [[[o[0] for o in c] for c, _ in cs] for cs in out]
+    if not shape[0] == shape[1] == shape[2]:
+        raise ValueError("a letter has other points in another weight")
+    return out
+
+
+def _mixed(one, other, f):
+    """Between two weights of a shape, which have the same points. f: how far on the way to the other."""
+    mix = lambda p, q: (p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f)
+    return [([(o[0], *[mix(p, q) for p, q in zip(o[1:], r[1:])]) for o, r in zip(a, b)], h) for (a, h), (b, _) in zip(one, other)]
+
+
+def _share(key, mono):
+    """The share of the extra weight that a shape gets in ExtraBold, so that its gaps stay open: measured by tools/fit_solid.py."""
+    if not CAPS:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "solid_caps.json")
+        for font, rows in (json.load(open(path)) if os.path.exists(path) else {"sans": {}}).items():
+            CAPS[font] = {k: float(share) for share, keys in rows.items() for k in keys}
+    return CAPS.get("mono" if mono else "sans", {}).get(str(key), 1)
+
+
+CAPS, WHOLE = {}, {}                     # what tools/fit_solid.py wrote; the picture that a cell is a part of
+
+
+def _between(looks, wght):
+    """The outline at a weight."""
+    wght = min(max(wght, WEIGHTS[0]), WEIGHTS[-1])
+    if wght in WEIGHTS:
+        return looks[WEIGHTS.index(wght)]
+    i = 0 if wght < WEIGHTS[1] else 1
+    return _mixed(looks[i], looks[i + 1], (wght - WEIGHTS[i]) / (WEIGHTS[i + 1] - WEIGHTS[i]))
+
+
+def frozen(key, fn, cy=None, squeeze=False, look=LINES, redraw=False, **how):
     """Glyph function for a solid shape. fn(R) returns an Area drawn with the Regular settings R.
-    squeeze: in Mono, narrow a wide shape instead of scaling it down (letters)."""
+    squeeze: in Mono, narrow a wide shape instead of scaling it down (letters).
+    look: how thick its lines are in each weight. how: fit, still, frame and cut, see weights.Outline.
+    redraw: fn(R, weight) draws every weight itself, and the shape takes the spacing of a letter, unless redraw is "cell"."""
+    if how.get("whole"):
+        WHOLE[key] = how["whole"][0]
+
     def draw(P):
         if key not in _CACHE:
-            a = fn(reference())
-            cs = [_refit(c) for c in (_clean(o) for o in a.contours()) if len(c) > 2 and abs(vs._area(c)) > MIN_AREA]
-            ink_ = max((vs._area(c) for c in cs), key=abs) > 0        # the largest contour is ink: the ones that turn its way are too
-            _CACHE[key] = [(c, (vs._area(c) > 0) != ink_) for c in cs]
-        cs = _CACHE[key]
-        room = getattr(P, "mono_room", None)
+            _CACHE[key] = _redrawn(fn) if redraw else _weighed(fn, look, **how)
+        room = getattr(P, "mono_room", None); wght = getattr(P, "wght", 400)
+        if wght > 400:
+            wght = 400 + (wght - 400) * _share(key, bool(room))
+        cs = _between(_CACHE[key], wght)
         if room:
             pts = [q for c, _ in cs for o in c for q in o[1:]]
             x0, x1 = min(q[0] for q in pts), max(q[0] for q in pts)
             f = min(1.0, room / (x1 - x0))
             if f < 1 and squeeze:
-                cs = [([(o[0], *[(round((q[0] - x0) * f), q[1]) for q in o[1:]]) for o in c], h) for c, h in cs]
+                cs = [([(o[0], *[((q[0] - x0) * f, q[1]) for q in o[1:]]) for o in c], h) for c, h in cs]
             elif f < 1:
                 y = P.cap / 2 if cy is None else cy
-                m = lambda q: (round((q[0] - x0) * f), round(y + (q[1] - y) * f))
+                m = lambda q: ((q[0] - x0) * f, y + (q[1] - y) * f)
                 cs = [([(o[0], *[m(q) for q in o[1:]]) for o in c], h) for c, h in cs]
-        return [Cut(c, h) for c, h in cs]
+        return [Cut(c, h, redraw is True) for c, h in cs]
     return draw

@@ -96,7 +96,7 @@ def _Xi(P):
 
 @new(0x3A0, "S", "S")
 def _Pi(P):
-    k = cm(P); w = P.capw * 0.95
+    k = cm(P); w = P.capw * 0.98
     return [S(0, k["B"]).L(0, k["C"]).L(w, k["C"]).L(w, k["B"])]
 
 
@@ -120,11 +120,12 @@ def _Psi(P):
 
 @new(0x3A9, "O", "O")
 def _Omega(P):
-    k = cm(P); w = P.capw * 1.15; rx = w * 0.46; cy = P.cap * 0.56; ry = P.cap * 0.44 - P.w
+    k = cm(P); w = P.capw * 1.15; rx = w * 0.46; cy = P.cap * 0.56; ry = P.cap * 0.44 - P.w + P.ov
     x, y = _se(w / 2, cy, rx, ry, math.radians(215), P.n); f = w * 0.32 - grow(P, 0.08); a, h = P.cap * 0.05, P.cap * 0.10     # the feet rise upright and lean out into the bowl
-    s = S(0, k["B"]).L(f, k["B"]).C(f, k["B"] + h, x + a, y - a * 1.75, x, y)
+    q = _se(w / 2, cy, rx, ry, math.radians(216), P.n); t = a * 2 / math.dist((x, y), q); a, b = (q[0] - x) * t, (y - q[1]) * t      # along the bowl: no corner where they meet
+    s = S(0, k["B"]).L(f, k["B"]).C(f, k["B"] + h, x + a, y - b, x, y)
     s.arc(w / 2, cy, rx, ry, 215, -35, P.n, join=False)
-    s.C(w - x - a, y - a * 1.75, w - f, k["B"] + h, w - f, k["B"]).L(w, k["B"])
+    s.C(w - x - a, y - b, w - f, k["B"] + h, w - f, k["B"]).L(w, k["B"])
     return [s]
 
 
@@ -132,15 +133,15 @@ def _Omega(P):
 @new(0x3B1, "R", "S")
 def _alpha(P):
     k = m(P); rx = P.nw * 0.50; xs = 2 * rx
-    tail = S(xs, k["X"]).L(xs, P.xh * 0.30).C(xs, P.w * 0.8, xs + P.nw * 0.12, P.w, xs + P.nw * 0.24, P.w)
+    tail = S(xs, k["X"]).L(xs, P.xh * 0.30).C(xs, P.w, xs + P.nw * 0.12, P.w, xs + P.nw * 0.24, P.w)
     return [bowl_left(P, xs, k["X"], k["B"], rx), tail]
 
 
 @new(0x3B2, "S", "R")
 def _beta(P):
-    k = m(P); bw = P.nw * 0.95; ym = P.asc * 0.52
-    st = S(0, k["D"]).L(0, k["A"] - P.nw * 0.30).arc(P.nw * 0.40, k["A"] - P.nw * 0.30, P.nw * 0.40, P.nw * 0.30, 180, 0, P.n) \
-        .arc(P.nw * 0.40, ym + (k["A"] - P.nw * 0.30 - ym) / 2, P.nw * 0.40, (k["A"] - P.nw * 0.30 - ym) / 2, 0, -90, P.n).L(P.nw * 0.30, ym)
+    k = m(P); top = k["A"] + P.ov; bw = P.nw * 0.95; ym = P.asc * 0.52
+    st = S(0, k["D"]).L(0, top - P.nw * 0.30).arc(P.nw * 0.40, top - P.nw * 0.30, P.nw * 0.40, P.nw * 0.30, 180, 0, P.n) \
+        .arc(P.nw * 0.40, ym + (top - P.nw * 0.30 - ym) / 2, P.nw * 0.40, (top - P.nw * 0.30 - ym) / 2, 0, -90, P.n).L(P.nw * 0.30, ym)
     yb = k["B"] - P.ov
     low = S(P.nw * 0.30, ym).L(P.nw * 0.45, ym).arc(P.nw * 0.45, (ym + yb) / 2, bw * 0.52, (ym - yb) / 2, 90, -90, P.n)
     low.C(P.nw * 0.28, yb, P.nw * 0.12, yb + P.xh * 0.03, 0, yb + P.xh * 0.10)
@@ -306,7 +307,7 @@ for uv in TONOS:
 
 
 # ================================================================ Cyrillic
-for uv, ch in [(0x410, "A"), (0x412, "B"), (0x415, "E"), (0x41A, "K"), (0x41C, "M"), (0x41D, "H"), (0x41E, "O"),
+for uv, ch in [(0x4AE, "Y"), (0x410, "A"), (0x412, "B"), (0x415, "E"), (0x41A, "K"), (0x41C, "M"), (0x41D, "H"), (0x41E, "O"),
                (0x420, "P"), (0x421, "C"), (0x422, "T"), (0x425, "X"), (0x405, "S"), (0x406, "I"), (0x408, "J"),
                (0x430, "a"), (0x435, "e"), (0x43E, "o"), (0x440, "p"), (0x441, "c"), (0x443, "y"), (0x445, "x"),
                (0x455, "s"), (0x456, "i"), (0x458, "j"), (0x4BB, "h"), (0x501, "d"), (0x51B, "q"), (0x51D, "w"),
@@ -348,9 +349,9 @@ def Zhe(P):
 
 def Ze(P):
     k = cm(P); w = P.capw * 0.82; ym = P.cap * 0.54
-    rt = (k["C"] + P.ov * 0.5 - ym) / 2; rb = (ym - k["B"] + P.ov * 0.5) / 2           # both bowls run into the middle bar
-    top = arc(w * 0.45, ym + rt, w * 0.45, rt, 150, -90)
-    bot = arc(w * 0.45, ym - rb, w * 0.52, rb, 90, -150)
+    rt = (k["C"] + P.ov - ym) / 2; rb = (ym - k["B"] + P.ov) / 2           # both bowls run into the middle bar
+    top = arc(w * 0.45, ym + rt, w * 0.45, rt, 152, -90)
+    bot = arc(w * 0.45, ym - rb, w * 0.52, rb, 90, -152)
     return [top, bot, S(w * 0.25, ym).L(w * 0.45, ym)]
 
 
@@ -491,7 +492,7 @@ def _Tshe(P):
 @new(0x452, "O", "S")
 def _dje(P):
     k = m(P)
-    return [S(-P.nw * 0.15, P.asc * 0.82).L(P.nw * 0.45, P.asc * 0.82)] + _eta_hook(P)
+    return accents.tall_bar(P, -P.nw * 0.16, P.nw * 0.30) + _eta_hook(P)
 
 
 def _eta_hook(P):
@@ -503,7 +504,7 @@ def _eta_hook(P):
 @new(0x45B, "O", "S")
 def _tshe(P):
     k = m(P)
-    return [S(-P.nw * 0.15, P.asc * 0.82).L(P.nw * 0.45, P.asc * 0.82), S(0, k["A"]).L(0, k["B"]), arch(P, 0, P.nw, k["X"])]
+    return accents.tall_bar(P, -P.nw * 0.16, P.nw * 0.30) + [S(0, k["A"]).L(0, k["B"]), arch(P, 0, P.nw, k["X"])]
 
 
 @new(0x409, "D", "R")
@@ -545,12 +546,6 @@ new(0x491, "S", "O")(lambda P: _Gheup(small(P)))
 def _ue_straight(P):
     k = m(P); w = P.nw * 1.0
     return [S(0, k["X"]).L(w / 2, P.w).L(w, k["X"]), S(w / 2, P.w).L(w / 2, k["D"])]
-
-
-@new(0x4AE, "D", "D")
-def _Ue_straight(P):
-    k = cm(P); w = P.capw * 1.0
-    return [S(0, k["C"]).L(w / 2, P.cap * 0.45).L(w, k["C"]), S(w / 2, P.cap * 0.45).L(w / 2, k["B"])]
 
 
 # Cyrillic accented (Ё ё Й й Ї ї Ў ў Ѓ ѓ Ќ ќ Ѐ ѐ Ѝ ѝ ӂ …)
@@ -598,4 +593,3 @@ accents._register(0x4BA, lambda P: G["h"][1](_tall(P, "asc", P.cap)))
 accents._register(0x500, lambda P: (lambda st: (mirror_x(st[0], P.capw * 0.45), "S", "O"))(G["P"][1](P)))
 alias(0x51A, "Q")
 alias(0x51C, "W")
-alias(0x24A, "Q")

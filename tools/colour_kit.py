@@ -1,7 +1,7 @@
-"""Drawing kit for Arbux Colour: flat-colour emoji with an outline in the text colour (style A, docs/design-spec.md).
+"""Drawing kit for Arbux Colour: flat-colour emoji with a dark outline (style A, docs/design-spec.md).
 
 An emoji is a list of parts, back to front, drawn round (0, 0) in a box of about 660 x 660 units:
-    body(area, "red")     a coloured shape with a rim in the text colour, so it stays clear on light and dark
+    body(area, "red")     a coloured shape with a dark rim (rim_of)
     on(area, "ink")       a flat detail on top of a body, no rim. Dark details use "ink", never the text colour
     text(area)            lines in the text colour, for parts that stand free of any body
 Register one with e("🔒", lambda: [...]). "skin" (and "skinb" for a second person) gives the emoji its
@@ -18,13 +18,16 @@ PAL = dict(red="D23B30", orange="D9731F", yellow="FFC83D", green="1F8F55", blue=
            dark="4A535E", rose="F7B4C4", cream="FFF0CF", teal="1E8E96", wine="8C2A3C", gold="E0A21B", navy="2B4A86",
            forest="1C6B41", peach="F2A65E", lilac="C9B2EA", mint="A9DDC0",
            skin="FFC83D", skin1="F7D9BC", skin2="E8BC93", skin3="C98F62", skin4="A86B43", skin5="8A5536",
-           hair="5A3826", skinb="FFC83D")
+           hair="5A3826", skinb="FFC83D", soft="7A8490")
 NAMES = list(PAL)                             # the order is the font's palette: only add at the end
 TEXT = 0xFFFF
+NIGHT = {"ink", "dark", "navy", "wine", "hair"}     # colours so dark that their outline is "soft" grey: with a dark one they would vanish on a dark page
 LIGHT = {"white", "yellow", "pale", "sky", "tan", "rose", "cream", "peach", "lilac", "mint", "lime", "skin", "skinb", "gold"}
-RIM = 42                                      # outline width: two thirds of a pixel in 16px text
+RIM = 42                                      # outline width, before EMOJI_SIZE: just under a pixel in 16px text
 MID = 350                                     # height of the middle of an emoji: half the capitals
 ADVANCE = 760
+EMOJI_SIZE = 1.25                             # emoji are drawn as tall as a capital, then made this much larger (Roger, 2026-12-30). Tiles, cards and chess pieces are not
+rim_of = lambda c: "soft" if c in NIGHT else "ink"      # an outline is dark on every page: in the text colour it was white on a dark one (Roger, 2026-12-30: "I don't think they go well")
 EMOJI = {}                                    # characters -> function that returns the parts
 
 
@@ -42,8 +45,9 @@ def flat_list(parts):
 # ---------------------------------------------------------------- parts
 body = lambda a, c, rim=RIM: ("body", a, c, rim)
 on = lambda a, c: ("on", a, c)
+still = lambda a, c: ("on", a, c, 0)               # a detail that is the same in every weight, such as the pips of a domino
 text = lambda a: ("text", a)
-bit = lambda a, c, w=24: [on(a, "ink"), on(a.shrink(w), c)]        # a small coloured piece on a body, with a dark edge
+bit = lambda a, c, w=24: [on(a, "ink"), ("on", a.shrink(w), c, w)]  # a small coloured piece on a body, with a dark edge
 
 
 def change(parts, fn):
@@ -145,17 +149,26 @@ def filled(a):
 
 
 # ---------------------------------------------------------------- finished layers
-def layers(parts):
-    """(area, colour name or None for the text colour), back to front."""
-    out = []
-    for p in parts:
+STILL, LINES = "still", "lines"               # how a layer follows the weight: not at all, or with thinner and thicker lines. A number: the width of its rim
+
+
+def layers(parts, signs=False):
+    """(area, colour name or None for the text colour, how it follows the weight), back to front.
+    signs: coloured and white lines follow the weight too, as in ♀ on its plate and in 🀇."""
+    out = []; last = None; edges = [p[1].box for p, q in zip(parts, parts[1:]) if p[0] == q[0] == "on" and len(q) > 3 and q[3]]      # the dark edge of a bit()
+    for i, p in enumerate(parts):
         if p[0] == "text":
-            out.append((p[1], None))
+            out.append((p[1], None, LINES))
+        elif len(p) > 3 and p[0] == "on" and not p[3]:
+            out.append((p[1], p[2], STILL))
+        elif len(p) > 3 and p[0] == "on":            # the colour of a bit(): the rim as it is now, after any scaling
+            out.append((p[1], p[2], max(1, p[1].box[0] - parts[i - 1][1].box[0]) if p[1].contours() else STILL))
         elif p[0] == "on":
-            out.append((p[1], p[2]))
+            out.append((p[1], p[2], LINES if (signs or p[2] in ("ink", "dark")) and p[1].box not in edges else last or STILL))
         else:
-            out += [(p[1], None), (p[1].shrink(p[3]), p[2])]
-    return [(a, c) for a, c in out if a.contours()]
+            fill = p[1].shrink(p[3]); out += [(p[1], rim_of(p[2]), STILL), (fill, p[2], p[3])]
+            last = (fill, p[3]) if fill.contours() else None      # a detail that ends at this rim, such as the stripe of a flag, moves with it
+    return [x for x in out if x[0].contours()]
 
 
 def one_colour(parts):

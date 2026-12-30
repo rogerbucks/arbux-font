@@ -11,17 +11,23 @@ It is for general readers, dyslexic readers, low-vision readers and children.
 **[Download](https://github.com/rogerbucks/arbux-font/releases/latest)** · **[Which font do I need?](#which-font-do-i-need)** · **[Wiki](https://github.com/rogerbucks/arbux-font/wiki)** · **[Outstanding work](https://github.com/rogerbucks/arbux-font/issues)** · **[What changed](CHANGELOG.md)**
 
 <!-- facts:start (written by tools/make_readme.py) -->
-| Version | Characters | Weights | Web font sizes |
+| Version | Characters you can see | Weights | Web font sizes |
 |---|---|---|---|
-| 0.500 | 9,954 | 200 to 800, plus italics | Sans 133 KB · Sans Italic 158 KB · Mono 172 KB · Mono Italic 209 KB |
+| 0.600 | 9,954 | 200 to 800, plus italics | Sans 172 KB · Sans Italic 196 KB · Mono 161 KB · Mono Italic 181 KB |
 <!-- facts:end -->
 
-## Letters you can't mix up
+This page describes the fonts in this repository. The newest download can be a version behind: [Releases](https://github.com/rogerbucks/arbux-font/releases) shows its number.
+
+## Letters made hard to mix up
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/clear-dark.svg">
   <img src="docs/readme/clear-light.svg" width="880" alt="Capital I, small l and 1 side by side, then O and 0, B, 8 and ß, and r n next to m. Below, the letters b d p q in the standard shapes and in the dyslexia-friendly shapes, where they are not mirror images.">
 </picture>
+
+*Only the d changes: it gets a foot, so it is no longer a mirrored b.*
+
+A few pairs are still close in small text, mostly a beside o and q. Every one is on a public list, with its reason: `tools/qa_confusables_known.txt`.
 
 ## Seven weights, upright and italic
 
@@ -51,7 +57,7 @@ It is for general readers, dyslexic readers, low-vision readers and children.
   <img src="docs/readme/colour-light.svg" width="880" alt="Four rows of emoji in flat colours with a clear outline: smileys, hands and people with different skin tones, animals, food, travel, objects, signs and flags.">
 </picture>
 
-Arbux Colour is a separate font, so nothing changes unless you ask for it: `font-family: "Arbux Colour", "Arbux Sans", sans-serif`.
+Arbux Colour is a separate font, so nothing changes unless you ask for it. Its outlines get thinner and thicker with the text: `font-family: "Arbux Colour", "Arbux Sans", sans-serif`.
 
 ## Arbux Mono, for code
 
@@ -68,10 +74,10 @@ Arbux Colour is a separate font, so nothing changes unless you ask for it: `font
 |---|---|
 | **Arbux Sans**, with italics | Almost everything. Weight 200 to 800, and letters that adapt from 5 to 72px |
 | **Arbux Mono**, with italics | Code and columns: the same design in one fixed width |
-| **Arbux Easy Read**, with italics | Dyslexic readers, children and small print: b d p q are not mirror images, a simple a, and more room between letters and words. No settings needed |
+| **Arbux Easy Read**, with italics | Dyslexic readers, children and small print: d has a tail, so b and d are not mirror images, and there is more room between letters and words. No settings needed |
 | **Arbux Narrow**, with italics | Labels, tables and buttons where room is short, from 12px up: about a fifth narrower, with the same stroke |
 | **Arbux Math** | Equations on web pages: brackets, roots and sums grow with what they hold. One weight |
-| **Arbux Joined** | Joined-up school handwriting, from about 16px up. Latin letters only |
+| **Arbux Joined** | Joined-up school handwriting, from about 16px up. Latin letters only. Two new styles, Neat and Quick, will take its place |
 | **Arbux Micro** | Crisp pixel text at 8px |
 | **Arbux Colour** | All 3,963 emoji of Unicode 18, plus mahjong tiles, dominoes, playing cards and Chinese chess |
 | **Previews** | 195 fonts for other writing systems, from Arabic and Hindi to Chinese and hieroglyphs. [Download the newest](https://github.com/rogerbucks/arbux-font/releases?q=previews) |
@@ -80,8 +86,9 @@ Arbux Colour is a separate font, so nothing changes unless you ask for it: `font
 
 | Part | State |
 |---|---|
-| Narrow, Math, and thinner strokes for dark backgrounds | 🟡 New since release 0.500, so not in a download yet. Math has been tried in Chrome only |
-| Sans, Mono, Easy Read, Joined, Micro, Colour | 🟢 Released and usable. They pass the automatic checks, apart from known problems that are listed openly |
+| Narrow, Math, and thinner strokes for dark backgrounds | 🟡 New in version 0.600, and no reader has tested them yet. Math has been tried in Chrome only |
+| Sans, Mono, Easy Read, Micro, Colour | 🟢 Released and usable. They pass the automatic checks, apart from known problems that are listed openly |
+| Joined | 🟡 Released and usable, but it will be replaced by two more natural styles, Neat and Quick |
 | Previews of other writing systems | 🟡 Drawn, but not yet checked by people who read them. Each download lists its known weak spots |
 | Proof from people | 🔴 No dyslexic reader, child, native reader or type designer has tested Arbux yet |
 | Microsoft Word, Safari and iPhone | 🔴 Not tried yet |
@@ -95,7 +102,7 @@ clock and no score, and children can do it with an adult. It sends nothing by it
 
 **Do you read another language?** [Find its reader test](https://github.com/rogerbucks/arbux-font/issues?q=is%3Aissue+is%3Aopen+label%3A%22reader+test%22): each language has an issue of its own.
 
-Type designers are needed too:
+[How to help](CONTRIBUTING.md) takes a minute to read. Native readers, dyslexic readers and type designers are what Arbux needs most:
 see [work that is waiting for people](https://github.com/rogerbucks/arbux-font/issues?q=is%3Aissue+is%3Aopen+label%3A%22needs+people%22).
 
 ## Install
@@ -128,8 +135,8 @@ shapes afterwards.
 
 | Switch | What it does |
 |---|---|
-| `ss01` | Dyslexia-friendly b d p q, not mirror images |
-| `ss02` | Single-storey a |
+| `ss01` | A tail on d, so b and d are not mirror images |
+| `ss02` | The printed a, with two levels |
 | `ss03` | Shows hidden characters: invisible spaces, direction marks, tags |
 | `dlig` | Joins fi and fl. Off by default, so the i keeps its dot |
 | `zero` | A slashed zero in Sans. Mono always has one |
@@ -157,7 +164,7 @@ computers, and full-width letters.
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | Strokes, in code | | Every weight and size | | By computer, on every change | | By eye, then by readers | | For everyone |
 
-Every glyph is drawn as centre-line strokes in `tools/`, and the build gives those strokes their thickness. One drawing gives every weight.
+Every glyph is drawn as centre-line strokes in `tools/`, and the build gives those strokes their thickness. One drawing gives every weight. Tiles, chess pieces, music and other solid signs get lighter and bolder too: their edges move instead.
 The design is original from the first line: other fonts are measured for comparison, never copied.
 
 ## Where to find things
@@ -166,7 +173,10 @@ The design is original from the first line: other fonts are measured for compari
 |---|---|
 | What is still to do? | [Issues](https://github.com/rogerbucks/arbux-font/issues), sorted into [milestones](https://github.com/rogerbucks/arbux-font/milestones) |
 | How does the project work? | [Wiki](https://github.com/rogerbucks/arbux-font/wiki) |
-| Why does it look like this, and who decided? | [Design spec](docs/design-spec.md) |
+| What are the design rules, and who decided? | [Design spec](docs/design-spec.md) |
+| Why, and what was tried before? | [Design history](docs/design-history.md) |
+| Which rules do the letters follow, in pictures? | [Design language](docs/design-language.md) |
+| Which characters share a shape? | [Shape map](docs/shape-map.md) |
 | What does the reading research say? | [docs/research.md](docs/research.md) |
 | What is checked, and what blocks a change? | [docs/checks.md](docs/checks.md) |
 | How are the other writing systems doing? | [docs/overseas-scripts.md](docs/overseas-scripts.md) |
@@ -186,12 +196,13 @@ python3 tools/make_test_page.py         # specimens/test.html
 python3 tools/make_symbols_page.py build/var "label" build/symbols.html   # every symbol inside a sentence
 python3 tools/make_letter_picker.py     # build/picker/: every letter as an SVG, on a page to pick from
 python3 tools/qa_confusables.py         # letters that must never look alike
+python3 tools/qa_touching.py            # no two characters touch, in any font, weight or size
 python3 tools/qa_optimise.py            # size, spacing and quality limits (docs/optimisation-standard.md)
 python3 tools/qa_separation.py          # ExtraBold keeps parts apart and counters open (every glyph, 8-72px); runs in build_all
-fontbakery check-universal build/var/*.ttf
+fontbakery check-universal build/var/ArbuxSans*.ttf   # one family at a time: a mixed run fails on the family names
 ```
 
-These checks also run on every pull request: see `docs/checks.md`.
+These are the main commands. Every check, and what runs on a pull request: [docs/checks.md](docs/checks.md).
 
 ## Licence
 

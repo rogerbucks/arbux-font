@@ -218,7 +218,7 @@ def phar(z):
 
 
 @mkh(0x10E5)
-def khar(z): q = z.q; return [z.tail(S(q, z.A), q, q), z.start(q * .5, z.y(.60), q * .5, z.T - z.y(.60), 186, 12).L(q, z.y(.60))]
+def khar(z): q = z.q; return [z.tail(S(q, z.A), q, q), z.start(q * .5, z.y(.585), q * .5, z.T - z.y(.585), 186, 12).L(q, z.y(.585))]
 
 
 @mkh(0x10E6)
@@ -603,7 +603,7 @@ def nan(z, P, q, h): return move([corner(-q * .40, 0, z.X, z.B, P.xh * .16).L(q 
 
 
 @nus(0x2D01)
-def nban(z, P, q, h): return [cup(P, 0, q, z.X), z.tail(S(q, z.X), q, q, z.D + (z.B - z.D) * .74 - z.heavy * .5)]
+def nban(z, P, q, h): return [cup(P, 0, q, z.X), z.under(S(q, z.X), q, -q, z.D, z.D + (z.B - z.D) * .74 - z.heavy * 1.05 + 6, ry=(z.B - z.D) * (.72 - .26 * z.heavy / 56))]
 
 
 @nus(0x2D02)

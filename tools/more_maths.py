@@ -91,7 +91,7 @@ _eqs = lambda n, k: (lambda P: [S((r_(P) * 2 * k + g_(P)) * i, y).L((r_(P) * 2 *
 mk(0x2A75, _eqs(2, 0.85), busy=True); mk(0x2A76, _eqs(3, 0.75), busy=True)
 DD = lambda P: [sdot(P, -r_(P) * 0.55, 0), sdot(P, r_(P) * 0.55, 0)]
 rm(0x2A77, DD, bar, bar, DD, w=0.84); rm(0x2A78, lambda P: [Dot(r_(P) * x, 0, min(pr(P) * 0.62, 40)) for x in (-0.96, -0.32, 0.32, 0.96)], bar, bar, bar, w=0.84)
-both(0x2A79, lambda P: lt(P, 0, False, 1.05, 1.15) + [circle(r_(P) * 0.55, 0, max(P.nw * 0.095, P.w + 14))], w=0.88)
+both(0x2A79, lambda P: lt(P, 0, False, 1.05, 1.15) + [circle(r_(P) * 0.68, 0, max(P.nw * 0.095, P.w + 14))], w=0.88)
 _q = lambda P: _shift(xform(B("question", P), 0.42, 0.42, 0, 0), 0, 0)
 both(0x2A7B, lambda P: (lambda q, l: _shift(l, 0, -P.nw * 0.10) + _shift(q, -r_(P) * 0.45 - _mid(q), P.nw * 0.26 - _bounds(q)[1]))(_q(P), LT(P, False, 0.80)), w=0.80)
 _s7 = lambda P: slanted(P, 0.74)

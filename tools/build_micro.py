@@ -21,7 +21,7 @@ import local_forms
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 
 # The tiny pixel font keeps the first character set: the later, wider Unicode coverage is too detailed for 5 pixels
-G = {n: g for n, g in _glyphs.G.items() if n.split(".")[0] not in NEW and not n.endswith((".easy", ".bg", ".acute")) and n not in local_forms.SANS_ONLY}
+G = {n: g for n, g in _glyphs.G.items() if n.split(".")[0] not in NEW and not n.endswith((".bg", ".acute", ".ss02")) and n not in local_forms.SANS_ONLY}
 GLYPH_ORDER = [n for n in _glyphs.GLYPH_ORDER if n in G or n not in _glyphs.G]
 
 PX = 125                 # font units per pixel (UPM 1000 = 8 px)
@@ -106,6 +106,55 @@ PIX = {
     "SF100000": (2, ["###"]),                                                  # ─ (too thin for the rasteriser)
     "hidden": (5, ["####", "#..#", "#..#", "#..#", "#..#", "####"]),
     "uni03B5": (4, [".###", "#...", ".##.", "#...", ".###"]),
+    # Signs: the rasteriser filled their small gaps, so * " © read as lumps (review of 0.600, 2026-12-29). + and × share a middle (y 2) with - and =.
+    "exclam": (5, ["#", "#", "#", "#", ".", "#"]),
+    "question": (5, [".##.", "#..#", "...#", "..#.", "....", "..#."]),
+    "exclamdown": (3, ["#", ".", "#", "#", "#", "#"]),
+    "questiondown": (3, [".#..", "....", ".#..", "#...", "#..#", ".##."]),
+    "quotedbl": (5, ["#.#", "#.#"]),
+    "numbersign": (5, [".#.#.", "#####", ".#.#.", ".#.#.", "#####", ".#.#."]),
+    "dollar": (6, ["..#..", ".####", "#.#..", ".###.", "..#.#", "####.", "..#.."]),
+    "ampersand": (5, [".##..", "#..#.", ".##..", "#.#.#", "#..#.", ".##.#"]),
+    "asterisk": (5, ["..#..", "#.#.#", ".###.", "#.#.#", "..#.."]),
+    "multiply": (3, ["#.#", ".#.", "#.#"]),
+    "divide": (4, ["..#..", ".....", "#####", ".....", "..#.."]),
+    "plusminus": (4, [".#.", "###", ".#.", "...", "###"]),
+    "less": (4, ["..#", ".#.", "#..", ".#.", "..#"]),
+    "greater": (4, ["#..", ".#.", "..#", ".#.", "#.."]),
+    "at": (5, [".####.", "#....#", "#.##.#", "#.##.#", "#.###.", "#.....", ".####."]),
+    "parenleft": (6, ["..#", ".#.", "#..", "#..", "#..", "#..", "#..", ".#.", "..#"]),
+    "parenright": (6, ["#..", ".#.", "..#", "..#", "..#", "..#", "..#", ".#.", "#.."]),
+    "braceleft": (6, ["..#", ".#.", ".#.", ".#.", "#..", ".#.", ".#.", ".#.", "..#"]),
+    "braceright": (6, ["#..", ".#.", ".#.", ".#.", "..#", ".#.", ".#.", ".#.", "#.."]),
+    "asciitilde": (3, [".#.#", "#.#."]),
+    "grave": (6, ["#.", ".#"]),
+    "sterling": (5, ["..##.", ".#..#", ".#...", "####.", ".#...", "#####"]),
+    "Euro": (5, ["..###", ".#...", "####.", ".#...", "####.", "..###"]),
+    "yen": (5, ["#...#", ".#.#.", "#####", "..#..", "#####", "..#.."]),
+    "copyright": (5, ["..###..", ".#...#.", "#..##.#", "#.#...#", "#..##.#", ".#...#.", "..###.."]),
+    "registered": (5, ["..###..", ".#...#.", "#.##..#", "#.##..#", "#.#.#.#", ".#...#.", "..###.."]),
+    "trademark": (5, ["###.#...#", ".#..##.##", ".#..#.#.#"]),
+    "degree": (5, [".#.", "#.#", ".#."]),
+    "quoteleft": (6, [".#", "#.", "##"]),
+    "quoteright": (6, ["##", ".#", "#."]),
+    "quotedblleft": (6, [".#..#", "#..#.", "##.##"]),
+    "quotedblright": (6, ["##.##", ".#..#", "#..#."]),
+    "bullet": (3, ["###", "###", "###"]),
+    "ellipsis": (0, ["#.#.#"]),
+    "guillemotleft": (4, ["..#..#", ".#..#.", "#..#..", ".#..#.", "..#..#"]),
+    "guillemotright": (4, ["#..#..", ".#..#.", "..#..#", ".#..#.", "#..#.."]),
+    "onequarter": (5, ["#....#...", "#...#....", "#..#.....", "..#..#.#.", ".#...###.", "#......#."]),
+    "onehalf": (5, ["#.....#....", "#....#.....", "#...#..##..", "#..#.....#.", "..#.....#..", ".#.....###."]),
+    "threequarters": (5, ["###...#...", ".##..#....", "###.#.....", "...#..#.#.", "..#...###.", ".#......#."]),
+    "uni00B9": (5, [".#", "##", ".#", ".#"]),
+    "uni00B2": (5, ["##.", "..#", ".#.", "###"]),
+    "uni00B3": (5, ["###", ".##", "..#", "###"]),
+    "ordfeminine": (5, [".##", "#.#", ".##", "...", "###"]),
+    "ordmasculine": (5, [".#.", "#.#", ".#.", "...", "###"]),
+    "arrowleft": (4, ["..#..", ".#...", "#####", ".#...", "..#.."]),
+    "arrowright": (4, ["..#..", "...#.", "#####", "...#.", "..#.."]),
+    "arrowup": (4, ["..#..", ".###.", "#.#.#", "..#..", "..#.."]),
+    "arrowdown": (4, ["..#..", "..#..", "#.#.#", ".###.", "..#.."]),
 }
 
 
@@ -138,7 +187,7 @@ def pixels(name, fn, p):
 
 def main():
     p = P(**dict(bv.AIRYK, W=PX * 0.80, xh=5 * PX, cap=6 * PX, asc=6.4 * PX, desc=-2 * PX, ov=0,
-                 nw=round(bv.AIRYK["nw"] * 1.26), capw=round(bv.AIRYK["capw"] * 1.18)))
+                 nw=round(bv.AIRYK["nw"] * 1.26), capw=round(bv.AIRYK["capw"] * 1.18), a_form="double"))      # its pixel a is the printed one
     glyphs, metrics, cmap = {}, {}, {0x20: "space"}
     glyphs[".notdef"] = bv.missing_box(PX, 0, 5 * PX, 6 * PX, PX); metrics[".notdef"] = (6 * PX, PX)
     glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (3 * PX, 0)

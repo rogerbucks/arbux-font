@@ -1,7 +1,7 @@
 """Symbols for Legacy Computing: the block pictures of old home computers and teletext, drawn in the same cell as box drawing.
 
 Blocks, wedges and shades fill exact fractions of the cell, so neighbours join without a seam. The diagonal lines take
-their thickness from the box-drawing lines. The small pictures keep one weight in every font.
+their thickness from the box-drawing lines. The small pictures follow the weight as one picture does, so their lines meet (tools/weights.py).
 
 Imported in glyphs.py after more_grid.py; registers into glyphs.G.
 """
@@ -9,7 +9,7 @@ import unicodedata
 
 from more_grid import BOTTOM, CELL, FULL, TOP, cell, mid, rect, thin
 from skeleton import Fill, S
-from solid import disc, frozen, ink, pill, poly, reference, soft
+from solid import GRID_LINES, PEN, disc, frozen, ink, pill, poly, reference, soft
 from solid import rect as block
 
 at_ = lambda x, y: (CELL * x, BOTTOM + FULL * y)                      # a place in the cell, 0..1 from its lower left corner
@@ -35,10 +35,16 @@ def fixed(uv, fills):
     cell(uv, lambda P, fills=fills: fills())
 
 
-def picture(uv, fn):
-    """A solid picture in cell coordinates, the same at every weight."""
-    draw = frozen(("legacy", uv), lambda R: fn())
-    cell(uv, lambda P: draw(None))
+def _on_side(a, b):
+    """An edge on the side of the cell, where the next character goes on: it stays."""
+    return any(abs(a[i] - v) < 2 and abs(b[i] - v) < 2 for i, v in ((0, 0), (0, CELL), (1, TOP), (1, BOTTOM), (1, TOP + 90), (1, BOTTOM - 90)))
+
+
+def picture(uv, fn, whole=None, pen=PEN, **how):
+    """A solid picture in cell coordinates. Its lines follow the weight and still meet the next cell (Roger, 2026-12-30).
+    whole: (fn, x, y), the picture that this cell is cut from, at x, y in it. All its cells then change alike.
+    pen=0: a pattern of surfaces, which stays as it is. cut: the lines are white, see weights.Outline."""
+    cell(uv, frozen(("legacy", uv), lambda R: fn(), look=GRID_LINES, fit=False, still=_on_side, whole=whole, pen=pen, within=(4, BOTTOM + 4, CELL - 4, TOP - 4), **how))
 
 
 # ---------------------------------------------------------------- sextants: two columns, three rows
@@ -165,8 +171,8 @@ def lines(w, *paths):
 
 
 picture(0x1FBB0, lambda: soft([(120, 640), (120, -10), (262, 122), (352, -90), (446, -50), (358, 158), (540, 176)], 14))
-picture(0x1FBB1, lambda: _full() - lines(92, [(130, 250), (255, 90), (490, 560)]))
-picture(0x1FBB4, lambda: _full() - lines(84, [(490, 620), (490, 230), (150, 230)], [(275, 370), (135, 230), (275, 90)]))
+picture(0x1FBB1, lambda: _full() - lines(92, [(130, 250), (255, 90), (490, 560)]), cut=True)
+picture(0x1FBB4, lambda: _full() - lines(84, [(490, 620), (490, 230), (150, 230)], [(275, 370), (135, 230), (275, 90)]), cut=True)
 _harrow = lambda: lines(76, [(90, CY + 80), (530, CY + 80)], [(250, CY + 240), (90, CY + 80), (250, CY - 80)])
 _varrow = lambda: lines(76, [(265, 130), (265, 640)], [(105, 290), (265, 130), (425, 290)])
 picture(0x1FBB5, lambda: _harrow() + _edge(0, 0, 1, 1 / 8) + _edge(0, 7 / 8, 1, 1))
@@ -178,7 +184,7 @@ picture(0x1FBB8, lambda: _varrow().flip(385) + _edge(7 / 8, 0, 1, 1))
 def split(uvs, fn):
     """A picture that runs over several cells: each character shows its own cell."""
     for i, uv in enumerate(uvs):
-        picture(uv, lambda i=i: (fn() & block(i * CELL, BOTTOM, (i + 1) * CELL, TOP)).move(-i * CELL))
+        picture(uv, lambda i=i: (fn() & block(i * CELL, BOTTOM, (i + 1) * CELL, TOP)).move(-i * CELL), (fn, i * CELL, 0))
 
 
 def _runner():
@@ -227,14 +233,14 @@ def _crossed():
     return _full() - a - a.mirror(CX)
 
 
-picture(0x1FBBD, _crossed); picture(0x1FBBE, negative("dr")); picture(0x1FBBF, negative("ul", "ur", "dl", "dr"))
+picture(0x1FBBD, _crossed, cut="through"); picture(0x1FBBE, negative("dr"), cut="through"); picture(0x1FBBF, negative("ul", "ur", "dl", "dr"), cut="through")
 picture(0x1FBC0, lambda: _white(lines(210, [(135, 95), (485, 445)], [(135, 445), (485, 95)])))
 picture(0x1FBC4, lambda: _full() - ink([S(165, 520).C(165, 640, 225, 700, 312, 700).C(400, 700, 460, 640, 460, 550).C(460, 420, 312, 400, 312, 245).L(312, 205)], 92)
-        - disc(312, 45, 60))
+        - disc(312, 45, 60), cut=True)
 _HEAD = lambda x=CX: disc(x, 610, 100)
 _LEGS = [(165, -30), (CX, 210), (455, -30)]
 picture(0x1FBC5, lambda: _HEAD() + lines(72, [(CX, 540), (CX, 210)], _LEGS, [(120, 390), (500, 390)]))
-picture(0x1FBC6, lambda: _HEAD() + lines(72, [(CX, 540), (CX, 210)], _LEGS, [(110, 590), (CX, 380), (510, 590)]))
+picture(0x1FBC6, lambda: _HEAD() + lines(72, [(CX, 540), (CX, 210)], _LEGS, [(75, 545), (CX, 340), (549, 545)]))
 _leaning = lambda: _HEAD(215) + lines(72, [(235, 540), (CX + 20, 210)], [(180, -30), (CX + 20, 210), (480, -30)], [(105, 330), (264, 420), (470, 440)])
 picture(0x1FBC7, _leaning); picture(0x1FBC8, lambda: _leaning().mirror(CX))
 picture(0x1FBC9, lambda: _HEAD() + lines(72, [(CX, 540), (CX, 300)], [(120, 390), (500, 390)], [(245, 90), (245, -30)], [(375, 90), (375, -30)])
@@ -242,26 +248,21 @@ picture(0x1FBC9, lambda: _HEAD() + lines(72, [(CX, 540), (CX, 300)], [(120, 390)
 picture(0x1FBCA, lambda: _white(poly([(80, 90), (80, 300), (CX, 530), (540, 300), (540, 90), (CX, 320)]), 54))
 
 # ---------------------------------------------------------------- seven-segment digits
-_X0, _X1, _Y0, _Y1, _Y2, _G, _H = 120, 500, 0, 350, 700, 10, 48
+_SEGMENT = {200: 32, 400: 48, 800: 70}                                # half as thick as a segment, in Light, Regular and ExtraBold
+_SEG = {"a": (0, 2, 1, 2), "b": (1, 1, 1, 2), "c": (1, 0, 1, 1), "d": (0, 0, 1, 0), "e": (0, 0, 0, 1), "f": (0, 1, 0, 2), "g": (0, 1, 1, 1)}
 
 
-def _bar(x0, y0, x1, y1):
-    """One lit segment: a bar with pointed ends."""
+def _bar(h, x0, y0, x1, y1, g=10):
+    """One lit segment: a bar 2h thick with pointed ends. The digit stays as large in every weight."""
+    x0, x1 = (120 + 380 * v + (48 - h) * (2 * v - 1) for v in (x0, x1)); y0, y1 = (350 * v + (48 - h) * (v - 1) for v in (y0, y1))
     if y0 == y1:
-        return poly([(x0 + _G, y0), (x0 + _G + _H, y0 + _H), (x1 - _G - _H, y0 + _H), (x1 - _G, y0), (x1 - _G - _H, y0 - _H), (x0 + _G + _H, y0 - _H)])
-    return poly([(x0, y0 + _G), (x0 - _H, y0 + _G + _H), (x0 - _H, y1 - _G - _H), (x0, y1 - _G), (x0 + _H, y1 - _G - _H), (x0 + _H, y0 + _G + _H)])
+        return poly([(x0 + g, y0), (x0 + g + h, y0 + h), (x1 - g - h, y0 + h), (x1 - g, y0), (x1 - g - h, y0 - h), (x0 + g + h, y0 - h)])
+    return poly([(x0, y0 + g), (x0 - h, y0 + g + h), (x0 - h, y1 - g - h), (x0, y1 - g), (x0 + h, y1 - g - h), (x0 + h, y0 + g + h)])
 
 
-_SEG = {"a": (_X0, _Y2, _X1, _Y2), "b": (_X1, _Y1, _X1, _Y2), "c": (_X1, _Y0, _X1, _Y1), "d": (_X0, _Y0, _X1, _Y0), "e": (_X0, _Y0, _X0, _Y1),
-        "f": (_X0, _Y1, _X0, _Y2), "g": (_X0, _Y1, _X1, _Y1)}
-
-
-def _digit(names):
-    out = _bar(*_SEG[names[0]])
-    for n in names[1:]:
-        out = out + _bar(*_SEG[n])
-    return out
+def _digit(names, h):
+    return sum((_bar(h, *_SEG[n]) for n in names[1:]), _bar(h, *_SEG[names[0]]))
 
 
 for _i, _n in enumerate(("abcdef", "bc", "abged", "abgcd", "fgbc", "afgcd", "afgedc", "abc", "abcdefg", "abcdfg")):
-    picture(0x1FBF0 + _i, lambda n=_n: _digit(n))
+    cell(0x1FBF0 + _i, frozen(("legacy", 0x1FBF0 + _i), lambda R, weight, n=_n: _digit(n, _SEGMENT[weight]), redraw="cell"))

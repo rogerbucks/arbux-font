@@ -37,7 +37,7 @@ NOTES = [r"Copyright 2026 The Arbux Font Project Authors \(https://github\.com/r
          r"The Arbux Font Project", r"https://github\.com/rogerbucks/arbux-font", r"Designed & directed by Roger Bucks, drawn with Claude",        # who made it, and where (names 8 and 11)
          r"This Font Software is licensed under the SIL Open Font License, Version 1\.1\.", r"https://openfontlicense\.org",
          r"Version \d\.\d{3}", r"\d\.\d{3};NONE;Arbux[A-Za-z]+-[A-Za-z]+", r"Arbux ?[A-Z][A-Za-z -]{2,30}", rf"{STYLE}( Italic)?", "Weight", "Optical size", "Grade", "Normal",
-         r"Dyslexia-friendly b d p q", r"Single-storey a", r"Show hidden characters"]
+         r"Dyslexia-friendly b d p q", r"Printed a, with two levels", r"Show hidden characters"]
 BLANK = {0x2800: "the empty braille cell", 0x1D159: "an invisible note head", **{u: "where beams, ties and slurs begin and end" for u in range(0x1D173, 0x1D17B)}}
 DROPS_DOT = {"i": "dotlessi", "j": "uni0237", "uni0456": "dotlessi", "uni0458": "uni0237"}         # before an accent, as in î
 COMMA_FOR_CEDILLA = {0x15E: 0x218, 0x15F: 0x219, 0x162: 0x21A, 0x163: 0x21B}
@@ -244,6 +244,8 @@ def stylesheet():
         shutil.copy(path, f"{d}/a.css"); webfonts.css(f"{d}/a.css", TTFont(f"{ROOT}/build/var/ArbuxSans[opsz,wght].ttf"))
         if open(f"{d}/a.css").read() != text:
             bad.append("web/arbux.css differs from the one tools/ writes: run tools/build_all.py and commit it")
+    # Found 2026-12-29: the extra letters of Easy Read and Narrow were in no rule, so no page ever loaded them.
+    bad += [f"web/arbux.css never loads fonts/variable/{f}" for f in sorted(os.listdir(f"{ROOT}/fonts/variable")) if f.endswith(".woff2") and f not in text]
     if any(not u.startswith("../fonts/") for u in re.findall(r"url\(['\"]?([^'\")]+)", text)) or "@import" in text:
         bad.append("web/arbux.css loads something from outside fonts/")
     return bad

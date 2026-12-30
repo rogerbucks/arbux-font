@@ -49,7 +49,8 @@ def _shift(strokes, dx, dy=0):
 # baseline (below); s scales the mark (1 lowercase, smaller for capitals).
 def _gap(P):
     """Space between letter and accent: keeps a fixed minimum so light weights don't crowd."""
-    return P.xh * 0.07 + P.W * 0.45 + 0.45 * max(0.0, P.W - 90)   # heavy weights: more room, or marks touch the letter
+    w = P.W + P.air
+    return P.xh * 0.07 + w * 0.45 + 0.45 * max(0.0, w - 90)   # heavy weights: more room, or marks touch the letter
 
 
 def _grow(P, k=1.0):
@@ -176,7 +177,7 @@ def _light(P, strokes, k=0.5):
 
 def _barlift(P):
     """ħ đ ƀ in Sans bold: the bar rises, so the hole under it stays open (Mono's narrower letters are already clear)."""
-    return 0.0 if getattr(P, "mono_room", None) else _grow(P, 1.3)
+    return _grow(P, 0.6 if getattr(P, "mono_room", None) else 1.0)
 
 
 def _h(P, s):
@@ -208,7 +209,7 @@ def _dot_r(P):
 
 
 def mk_dieresis(P, cx, y, s):
-    r = _dot_r(P); d = max(P.nw * 0.19 * s, r * 1.45)
+    r = _dot_r(P); d = max(P.nw * 0.19 * s, r * 1.45, r + 26)            # never closer than 52, 0.4 pixels at 8px
     return [Dot(cx - d, y + r, r), Dot(cx + d, y + r, r)]
 
 
@@ -236,14 +237,14 @@ def mk_tilde(P, cx, y, s):
 
 
 def mk_ring(P, cx, y, s):
-    r = max(P.nw * 0.13 * s, P.w * 1.6)
+    r = max(P.nw * 0.13 * s, P.w * 1.6 + P.air * 0.4)
     st = S(cx, y + 2 * r)
     st.arc(cx, y + r, r, r, 90, 450, 2.0, join=False)
     return [st]
 
 
 def mk_hungarumlaut(P, cx, y, s):
-    d = max(P.nw * 0.13 * s, 0.6 * (P.W + g.clear(P)))
+    d = max(P.nw * 0.13 * s, 0.6 * (P.W + P.air + g.clear(P)))
     return mk_acute(P, cx - d, y, s * 0.85) + mk_acute(P, cx + d, y, s * 0.85)
 
 
@@ -255,10 +256,20 @@ def mk_cedilla(P, cx, y, s):
 
 
 def mk_ogonek(P, cx, y, s):
-    r = P.nw * 0.16; y0 = P.w - _grow(P, 2.0)
-    st = S(cx, P.w + 8).L(cx, y0)                      # heavy: the curl hangs lower, its tip stays off the letter
-    st.arc(cx - r, y0, r, r * 1.3, 0, -120, 2.0, join=False)
-    return [st]
+    """A tail that leaves the letter down to the left and opens to the right (Roger, 2026-12-28: it was the wrong way round, so į looked like j)."""
+    r = P.nw * 0.19; low = -P.xh * 0.27 - _grow(P, 0.7); x = cx - r; y0 = low * 0.62; q = P.xh * 0.13
+    return [S(cx, P.w * 0.7).C(cx - r * 0.45, P.w * 0.1 - P.xh * 0.025, x, y0 + P.xh * 0.10, x, y0).C(x, low + (y0 - low) * 0.42, x + q * 0.42, low, x + q, low)
+            .C(x + q * 1.5, low, cx + r * 0.45, low + r * 0.08, cx + r * 0.75, low + r * 0.24)]
+
+
+def _ogonek_x(P, ch, x0, x1):
+    """Where the tail leaves each letter: the last point a pen touches."""
+    if ch in "OoUQ": return (x0 + x1) / 2 + P.nw * 0.10
+    if ch == "e": return x0 + (x1 - x0) * 0.74
+    if ch == "E": return x1 - P.nw * 0.16
+    if ch in "Ii": return 0
+    if ch in "AА": return x1 - P.w * 0.3
+    return x1
 
 
 def mk_commabelow(P, cx, y, s):
@@ -294,7 +305,7 @@ def mk_hookabove(P, cx, y, s):
 
 
 def mk_doublegrave(P, cx, y, s):
-    d = max(P.nw * 0.13 * s, 0.6 * (P.W + g.clear(P)))
+    d = max(P.nw * 0.13 * s, 0.6 * (P.W + P.air + g.clear(P)))
     return mk_grave(P, cx - d, y, s * 0.85) + mk_grave(P, cx + d, y, s * 0.85)
 
 
@@ -310,7 +321,7 @@ def _below_y(P, s):
 
 
 def mk_ringbelow(P, cx, y, s):
-    r = max(P.nw * 0.10, P.w * 1.5)
+    r = max(P.nw * 0.10, P.w * 1.5 + P.air * 0.4)
     st = S(cx, -P.xh * 0.08 - P.w)
     st.arc(cx, -P.xh * 0.08 - P.w - r, r, r, 90, 450, 2.0, join=False)
     return [st]
@@ -329,11 +340,13 @@ def mk_dieresisbelow(P, cx, y, s):
     return mk_dieresis(P, cx, -P.xh * 0.10 - 2 * r, 1.0)
 
 
-def mk_horn(P, x1, top):
+def mk_horn(P, x1, top, ring=None):
     """Vietnamese horn: a curl that grows out of the top right of o / u (x1 = right edge, top = letter top)."""
-    r = P.nw * 0.24
-    xs = x1 - P.w * 1.2; ys = top - P.xh * 0.10
-    return [S(xs, ys).C(xs + r * 0.55, ys + r * 0.05, xs + r * 0.95, ys + r * 0.45, xs + r * 0.85, ys + r * 1.05)]
+    r = P.nw * 0.30; ys = top - P.w; wide = 0.62
+    if ring:                                          # o: from the shoulder of the ring; u: from the top of the stem
+        x0, y0, y1 = ring; xs, ys = _se((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, math.radians(40), P.n)
+        x1 = x1 - r * 0.25; return _light(P, [S(xs, ys).C(xs + (x1 - xs) * 0.5 + r * 0.45, ys + r * 0.1, x1 + r * 0.95, top - P.w + r * 0.2, x1 + r * 0.95, top - P.w + r)], 0.6)
+    return _light(P, [S(x1, ys).C(x1 + r * wide, ys, x1 + r * 0.95, ys + r * 0.35, x1 + r * 0.95, ys + r * 1.0)], 0.6)
 
 
 ABOVE = {0x300: mk_grave, 0x301: mk_acute, 0x302: mk_circumflex, 0x303: mk_tilde, 0x304: mk_macron,
@@ -342,6 +355,15 @@ ABOVE = {0x300: mk_grave, 0x301: mk_acute, 0x302: mk_circumflex, 0x303: mk_tilde
 BELOW = {0x327: mk_cedilla, 0x328: mk_ogonek, 0x323: mk_dotbelow, 0x32D: mk_circumflexbelow, 0x331: mk_macronbelow,
          0x326: mk_commabelow, 0x325: mk_ringbelow, 0x330: mk_tildebelow, 0x32E: mk_brevebelow, 0x324: mk_dieresisbelow,
          0x31B: None}                       # horn: drawn on the letter itself (see _make)
+def _beside(P, mk):
+    """More room between a circumflex and the accent beside it (ấ ầ ẩ), so that they never touch, upright or slanted."""
+    reg, bold = VIET_ROOM[mk, bool(getattr(P, "lean", False))]
+    return reg + (bold - reg) * getattr(P, "bold", 0.0)
+
+
+# (accent, slanted): room at Regular and at ExtraBold, for a gap of 36 or more in every size (BESIDE in tools/qa_language.py).
+VIET_ROOM = {(0x301, False): (110, 52), (0x300, False): (110, 52), (0x309, False): (52, 0),
+             (0x301, True): (104, 36), (0x300, True): (128, 82), (0x309, True): (46, 0)}
 VIET_SIDE = {0x301: 1, 0x309: 1, 0x300: -1}  # after a circumflex, these sit beside it (Vietnamese)
 COMMA_BELOW = set("GKLNRgklnr")          # Latvian/… cedilla is drawn as a comma below
 CARON_VERT = set("dltL")
@@ -365,7 +387,7 @@ def _make(uv, base, marks, bchar=None):
         cx = (x0 + x1) / 2
         if ch in "ijіј":
             cx = 0                                    # the stem
-        if ch in "aа" and P.a_form == "tail":
+        if ch in "aа" and P.a_form in ("tail", "auto"):
             cx = P.nw * 0.52                          # over the round part, not over its tail as well
         out = list(st); up = []; parts = []          # up: the marks above, fitted under the line box at the end; parts: the strokes of each
         top = (P.cap if upper else (P.xh if ch not in "bdfhklt" else P.asc)) + _gap(P)
@@ -376,13 +398,16 @@ def _make(uv, base, marks, bchar=None):
         if ch in "iIjlJt" or ch == "dotlessi":
             s *= 0.78                                 # narrow letters: keep the mark within the letter's space
         prev = None
+        side = next((k for h, k in zip(marks, marks[1:]) if h == 0x302 and k in VIET_SIDE), None)
+        if side:
+            cx -= VIET_SIDE[side] * 0.35 * _beside(P, side)      # the hat gives way a little, so the pair stays over the letter
         for mk in marks:
             if mk == 0x31B:
-                out += mk_horn(P, x1, (P.cap if upper else P.xh))
+                out += mk_horn(P, x1, (P.cap if upper else P.xh), (x0, y0, y1) if ch in "Oo" else None)
                 continue
             if prev == 0x302 and mk in VIET_SIDE:
                 a = P.nw * 0.24 * s
-                sx = cx + VIET_SIDE[mk] * (a + P.nw * (0.13 if mk == 0x309 else 0.10) * s + _grow(P, 1.3))   # the larger hook sits a little further out
+                sx = cx + VIET_SIDE[mk] * (a + P.nw * (0.13 if mk == 0x309 else 0.10) * s + _grow(P, 1.3) + _beside(P, mk))   # the larger hook sits a little further out
                 mark = ABOVE[mk](P, sx, top - _h(P, s) - _gap(P) * 0.8 + _h(P, s) * 0.45, s * 0.85)
                 parts.append(list(range(len(up), len(up) + len(mark))))
                 up += _light(P, mark, 1.0) if mk == 0x309 else mark
@@ -410,7 +435,7 @@ def _make(uv, base, marks, bchar=None):
             elif mk in (0x326, 0x323, 0x32D, 0x331, 0x325, 0x330, 0x32E, 0x324):
                 out += _shift(BELOW[mk](P, cx, 0, s), 0, -_grow(P))   # heavy: drop below-marks clear of the letter
             elif mk == 0x328:
-                out += _light(P, mk_ogonek(P, x1 - P.w if ch not in "aeiu" else x1 - P.w, 0, s), 1.0)
+                out += _light(P, mk_ogonek(P, _ogonek_x(P, ch, x0, x1), 0, s), 0.6)
             else:
                 raise KeyError(hex(mk))
         return out + _fit(P, up, parts=parts), ls, rs
@@ -443,6 +468,12 @@ def _strike(st, P, x0, x1, y):
     return st + [S(x0, y).L(x1, y)]
 
 
+def tall_bar(P, x0, x1):
+    """The bar of ħ đ ƀ ђ ћ: one height and one weight. Bold: it rises and takes half of the added weight, so the hole under it stays open."""
+    y = P.asc - P.xh * 0.26 + _barlift(P)
+    return _light(P, [S(x0, y).L(x1, y)], 0.5)
+
+
 def _with(base, extra):
     def fn(P):
         st, ls, rs = G[base][1](P)
@@ -458,9 +489,8 @@ def o_slash(P, st):
 
 _register(0xF8, _with("o", o_slash))
 _register(0xD8, _with("O", o_slash))
-_register(0x111, _with("d", lambda P, st: _strike(st, P, _bounds(st)[2] - P.nw * 0.30, _bounds(st)[2] + P.nw * 0.16,
-                                                  P.asc - P.xh * 0.26 + _barlift(P))))
-_register(0x127, _with("h", lambda P, st: _strike(st, P, -P.nw * 0.16, P.nw * 0.30, P.asc - P.xh * 0.26 + _barlift(P))))
+_register(0x111, _with("d", lambda P, st: st + tall_bar(P, _bounds(st)[2] - P.nw * 0.30, _bounds(st)[2] + P.nw * 0.16)))
+_register(0x127, _with("h", lambda P, st: st + tall_bar(P, -P.nw * 0.16, P.nw * 0.30)))
 _register(0x126, _with("H", lambda P, st: _strike(st, P, _bounds(st)[0] - P.nw * 0.14, _bounds(st)[2] + P.nw * 0.14,
                                                   P.cap * 0.76)))
 for uv in (0x110, 0xD0):
@@ -489,7 +519,7 @@ def g_Thorn(P):
 def g_germandbls(P):
     """ß: stem + arch into a small upper bowl, then an open lower bowl whose end stays clear of the stem."""
     k = m(P); rT = P.nw * 0.40
-    yc = k["A"] - rT
+    yc = k["A"] + P.ov - rT
     s1 = S(0, k["B"]).L(0, yc).arc(rT, yc, rT, rT, 180, -60, P.n)
     xe, ye = rT + rT * 0.5, yc - rT * 0.866          # where the upper bowl ends (angle -60)
     bw = P.nw * 0.50
@@ -597,25 +627,50 @@ def _hook_top(P, x, y, right=True):
     return S(x, y).arc(x + (r if right else -r), y, r, r * 1.1, 180 if right else 0, 60 if right else 120, 2.0)
 
 
-_register(0x180, _with("b", lambda P, st: _strike(st, P, -P.nw * 0.16, P.nw * 0.30, P.asc - P.xh * 0.26)))
+_register(0x180, _with("b", lambda P, st: st + tall_bar(P, -P.nw * 0.16, P.nw * 0.30)))
 _register(0x19E, _with("n", lambda P, st: st + [S(P.nw, P.w * 2).L(P.nw, m(P)["D"])]))
 _register(0x181, _with("B", lambda P, st: st + [S(0, cm(P)["C"]).L(-P.capw * 0.22, cm(P)["C"] - P.cap * 0.10)]))
 def _hook_on(st, r):
     """Hook that sets off from the upper end of C, G or c: up, over to the right and down. r is its size."""
     a = st[0].p.getPoint(0); x, y = a.x(), a.y()
-    return st + [S(x, y).C(x, y + r * 0.95, x + r * 0.55, y + r * 1.45, x + r * 1.30, y + r * 0.95)]
+    hook = S(x + r * 1.30, y + r * 0.95).C(x + r * 0.55, y + r * 1.45, x, y + r * 0.95, x, y)
+    hook.p.addPath(st[0].p, skia.Path.AddPathMode.kExtend_AddPathMode)      # one stroke with the letter, so the corner between them is clean
+    return [hook] + st[1:]
 
 
 _register(0x187, _with("C", lambda P, st: _hook_on(st, P.capw * 0.22)))
 _register(0x193, _with("G", lambda P, st: _hook_on(st, P.capw * 0.22)))
 _register(0x1A4, _with("P", lambda P, st: st + [S(0, cm(P)["C"]).L(-P.capw * 0.22, cm(P)["C"] - P.cap * 0.10)]))
-_register(0x24B, _with("q", lambda P, st: [x for x in st] + [S(_bounds(st)[2] - P.w, m(P)["D"] + P.w).C(_bounds(st)[2] + P.nw * 0.2, m(P)["D"], _bounds(st)[2] + P.nw * 0.25, m(P)["D"] * 0.6, _bounds(st)[2] + P.nw * 0.1, m(P)["D"] * 0.4)]))
+def _hook_tail(P, x, top, r):
+    """Ɋ ɋ: a stem that ends in a wide open hook, rounder and higher than the foot of q, so the two stay apart."""
+    y = m(P)["D"] - P.ov + r
+    return S(x, top).L(x, y).arc(x + r, y, r, r, 180, 345, 2.0)
+
+
+_register(0x24B, _with("q", lambda P, st: [_hook_tail(P, st[0].p.getPoint(0).x(), m(P)["X"], P.nw * 0.30)] + st[1:]))
+_register(0x24A, lambda P: ([_hook_tail(P, P.capw, cm(P)["C"], P.capw * 0.24), g.bowl_left(P, P.capw, cm(P)["C"], cm(P)["B"], P.capw * 0.5)], "R", "O"))
 _register(0x192, g_florin)
 
 for uv, fn in [(0xFE, g_thorn), (0xDE, g_Thorn), (0xDF, g_germandbls), (0xF0, g_eth), (0x14B, g_eng),
                (0x14A, g_Eng), (0x138, g_kgreenlandic), (0xE6, g_ae), (0x153, g_oe), (0xC6, g_AE), (0x152, g_OE),
                (0x133, _pair("i", "j", lambda P: P.sb * 1.3)), (0x132, _pair("I", "J", lambda P: P.sb * 1.4))]:
     _register(uv, fn)
+
+
+SIDE_ROOM = 16            # Vietnamese ế ồ: more room between the outer accent and a tall letter beside it. Narrow needs more (build_narrow.py)
+SIDE_BY = {1: ("T", "V", "W", "Y", "I", "quotedblright"), -1: ("T", "V", "W", "Y", "F", "K", "I", "k", "l", "t", "quotedblleft")}      # after ế, before ồ
+
+
+def side_kerns(kerns):
+    """Kerning of its own for letters whose second accent reaches out sideways: (left, right, value)."""
+    out = []
+    for n, b in COMPOSITE.items():
+        marks = [ord(c) for c in unicodedata.normalize("NFD", chr(G[n][0]))[1:]] if G[n][0] else []
+        side = VIET_SIDE.get(marks[1]) if len(marks) == 2 and marks[0] == 0x302 else None
+        for o in SIDE_BY.get(side, ()):
+            pair, base = ((n, o), (b, o)) if side == 1 else ((o, n), (o, b))
+            if o in G: out.append((*pair, kerns.get(base, 0) + SIDE_ROOM))
+    return out
 
 
 def kern_fea(kerns):
@@ -628,5 +683,6 @@ def kern_fea(kerns):
         if n not in members.get(b, []):
             members.setdefault(b, [b]).append(n)
     cls = lambda x: "[" + " ".join(members[x]) + "]" if x in members else x
-    lines = [f"  pos {cls(a)} {cls(b)} {v};" for (a, b), v in kerns.items()]
+    own = {k: v for k, v in kerns.items() if k[0] in COMPOSITE}                        # ľ ť: pairs of their own (spacing.carons), before the classes
+    lines = [f"  pos {a} {b} {v};" for a, b, v in side_kerns(kerns)] + [f"  pos {a} {b} {v};" for (a, b), v in own.items()] + [f"  pos {cls(a)} {cls(b)} {v};" for (a, b), v in kerns.items() if (a, b) not in own]
     return "feature kern {\n" + "\n".join(lines) + "\n} kern;\n"

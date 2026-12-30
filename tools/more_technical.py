@@ -9,7 +9,7 @@ import extras
 from accents import name_of, _bounds, _shift
 from glyphs import S, Dot, mirror_x, rotate180, pr
 from more_grid import CELL, TOP, BOTTOM, LAP, cell
-from more_letters import B, SHARE, rev, turn
+from more_letters import B, SHARE, over, rev, turn
 from more_shapes import around, at, dsc, fat, line, out, poly, rect, ring_, shape, union
 from more_symbols import add, gap, gapb, mk, rot
 from solid import disc, ink
@@ -25,7 +25,7 @@ def small(P, n, k=0.58, x=0.0, y=0.0):
 def care(a, b):
     """a/b: a small letter up left and one down right of a slash."""
     def fn(P):
-        up = small(P, a, 0.60, 0, P.cap - 0.60 * P.xh); w = P.nw * 0.52; x = _bounds(up)[2] - w * 0.30
+        up = small(P, a, 0.60, 0, P.cap - 0.60 * P.xh); w = P.nw * 0.52; x = _bounds(up)[2] - w * (0.02 if a == "a" else 0.30)      # the a ends in an upright, so the slash stands further off
         low = small(P, b, 0.60, x + w * 0.62 + P.w, 0)
         return up + [S(x, 0).L(x + w * 1.15, P.cap)] + low
     return fn
@@ -83,7 +83,7 @@ add(0x2127, lambda P: turn(B(0x3A9, P), P.cap)); add(0x2129, lambda P: turn(B("i
 add(0x212E, lambda P: xform(B("e", P), 1.36, P.cap / P.xh, 0, 0), "R", "R")
 add(0x2132, lambda P: turn(B("F", P), P.cap), "O", "S"); add(0x2141, lambda P: turn(B("G", P), P.cap), "R", "R"); add(0x2142, lambda P: turn(B("L", P), P.cap), "O", "S")
 add(0x2143, lambda P: rev(B("L", P)), "O", "S"); add(0x2144, lambda P: turn(B("Y", P), P.cap), "D", "D"); add(0x214B, lambda P: turn(B("ampersand", P), P.cap), "D", "R")
-add(0x214E, lambda P: turn(B("f", P), P.xh), "N", "N"); add(0x213A, lambda P: (lambda st: rot(st, 90, _mid_(st), P.cap / 2))(B("Q", P)), "R", "R")
+add(0x214E, lambda P: turn(B("f", P), P.xh), "N", "N"); add(0x213A, lambda P: (lambda st: rot(st, 90, _mid_(st), P.cap / 2))(B("Q", over(P, lean=False))), "R", "R")
 _mid_ = lambda st: (_bounds(st)[0] + _bounds(st)[2]) / 2
 # alef, bet, gimel and dalet as maths signs: round-ended strokes to match the letters
 _hw = lambda P: P.nw * 0.98
@@ -161,7 +161,7 @@ for _u, _sx, _hi in ((0x231C, 1, 1), (0x231D, -1, 1), (0x231E, 1, 0), (0x231F, -
     add(_u, lambda P, sx=_sx, hi=_hi: (lambda q, y, s: [S(0, y - s * q).L(0, y).L(sx * q, y)])(P.nw * 0.38, P.cap if hi else 0, 1 if hi else -1), "S", "S")
 mk(0x2322, lambda P: [arc(0, -P.nw * 0.30, P.nw * 0.62, P.nw * 0.50, 170, 10)]); mk(0x2323, lambda P: [arc(0, P.nw * 0.30, P.nw * 0.62, P.nw * 0.50, 190, 350)])
 at_mid(0x2324, lambda P: (lambda w, h: [S(-w, h * 0.55).L(-w * 0.45, h * 0.55), S(w * 0.45, h * 0.55).L(w, h * 0.55), S(-w * 0.45, -h * 0.5).L(0, h * 0.95).L(w * 0.45, -h * 0.5)])(P.nw * 0.70, P.xh * 0.34))
-at_mid(0x2325, lambda P: (lambda w, h: [S(-w, h).L(-w * 0.35, h).L(w * 0.35, -h).L(w, -h), S(w * 0.10, h).L(w, h)])(P.nw * 0.72, P.xh * 0.32))
+at_mid(0x2325, lambda P: (lambda w, h: [S(-w, h).L(-w * 0.35, h).L(w * 0.35, -h).L(w, -h), S(w * 0.10 + max(0, P.W - 72), h).L(w, h)])(P.nw * 0.72, P.xh * 0.32))
 _key = lambda P: (lambda w, h, c: [spoly([(-w, h), (w - c, h), (w + c * 0.4, 0), (w - c, -h), (-w, -h)]), S(-w * 0.60, h * 0.42).L(w * 0.10, -h * 0.42), S(-w * 0.60, -h * 0.42).L(w * 0.10, h * 0.42)])(P.nw * 0.80, P.xh * 0.46, P.nw * 0.36)
 at_mid(0x2326, _key, cap=84); at_mid(0x232B, lambda P: mirror_x(_key(P), 0), cap=84)
 at_mid(0x2327, lambda P: (lambda w, h: [spoly([(-w, h), (w, h), (w, -h), (-w, -h)]), S(-w * 0.40, h * 0.42).L(w * 0.40, -h * 0.42), S(-w * 0.40, -h * 0.42).L(w * 0.40, h * 0.42)])(P.nw * 0.76, P.xh * 0.46), cap=84)

@@ -76,7 +76,7 @@ for _uv, _of in {0x1CE24: 0x1CE1A, 0x1CE25: 0x1CE1E, 0x1CE26: 0x1CE1D, 0x1CE27: 
 for _uv, _rows in zip(range(0x1CE47, 0x1CE51), ("45", "2345", "4", "34", "234", "1234", "3", "23", "2", "12")):
     _TYPE[_uv] = [(1, int(_rows[0]) - 1, 2, int(_rows[0]) - 1, 2, int(_rows[-1]), 1, int(_rows[-1]))]
 for _uv, _shapes in _TYPE.items():
-    picture(_uv, lambda ss=_shapes: union(poly([at_(s[i] / 3, 1 - s[i + 1] / 5) for i in range(0, len(s), 2)]) for s in ss))
+    picture(_uv, lambda ss=_shapes: union(poly([at_(s[i] / 3, 1 - s[i + 1] / 5) for i in range(0, len(s), 2)]) for s in ss), pen=0)
 
 # ================================================================ circles
 _LINE = 72
@@ -93,9 +93,9 @@ for _i, _uv in enumerate(range(0x1CC30, 0x1CC40)):                              
     picture(_uv, lambda x=2 - _x, y=2 - _y, k=_k: ellipse_arc(x, y, k))
 for _i, (_x, _y) in enumerate(((HALF, TOP), (CELL, MIDDLE), (HALF, BOTTOM), (0, MIDDLE))):
     picture(0x1FBE0 + _i, lambda x=_x, y=_y: (disc(x, y, HALF) - disc(x, y, HALF - _LINE)) & block(0, BOTTOM, CELL, TOP))
-    picture(0x1FBE8 + _i, lambda x=_x, y=_y: disc(x, y, HALF) & block(0, BOTTOM, CELL, TOP))
+    picture(0x1FBE8 + _i, lambda x=_x, y=_y: disc(x, y, HALF) & block(0, BOTTOM, CELL, TOP), pen=0)
 for _i, (_x, _y) in enumerate(((CELL, TOP), (0, BOTTOM), (CELL, BOTTOM), (0, TOP))):
-    picture(0x1FBEC + _i, lambda x=_x, y=_y: disc(x, y, HALF) & block(0, BOTTOM, CELL, TOP))
+    picture(0x1FBEC + _i, lambda x=_x, y=_y: disc(x, y, HALF) & block(0, BOTTOM, CELL, TOP), pen=0)
 
 
 # ================================================================ lines as thick as the box-drawing lines
@@ -169,8 +169,8 @@ cell(0x1CC43, lambda P: sum((band(P, *l) for l in ((_UL, _LR), (_ML, _LC), (_UC,
 
 # ================================================================ pictures
 _all = lambda: block(0, BOTTOM, CELL, TOP)
-picture(0x1CC8D, lambda: _all() - poly([(HALF, TOP), (CELL, MIDDLE), (HALF, BOTTOM), (0, MIDDLE)])); picture(0x1CC8F, lambda: _all() - sq(110).move(HALF, MIDDLE))
-picture(0x1CC8E, lambda: block(*at_(0, 0), *at_(1 / 8, 1)) + block(*at_(0, 7 / 8), *at_(1, 1)) + sq(110).move(HALF, MIDDLE))
+picture(0x1CC8D, lambda: _all() - poly([(HALF, TOP), (CELL, MIDDLE), (HALF, BOTTOM), (0, MIDDLE)]), pen=0); picture(0x1CC8F, lambda: _all() - sq(110).move(HALF, MIDDLE), pen=0)
+picture(0x1CC8E, lambda: block(*at_(0, 0), *at_(1 / 8, 1)) + block(*at_(0, 7 / 8), *at_(1, 1)) + sq(110).move(HALF, MIDDLE), pen=0)
 
 
 def pictures(script):
@@ -180,7 +180,16 @@ def pictures(script):
 
 ONE = CELL / 100
 _cut = lambda a: a & block(0, BOTTOM - 90, CELL, TOP + 90)
+def _backs(w):
+    """Two half circles back to back: they touch in every weight, so only their inner edge moves."""
+    y = ax(reference()); r = HALF + 3
+    return _cut(disc(0, y, r) - disc(0, y, r - w) + (disc(CELL, y, r) - disc(CELL, y, r - w)))
+
+
 for _u, _p in pictures("extra_cells"):
+    if _u == 0x1CE00:
+        cell(_u, frozen(("legacy", _u), lambda R, weight: _backs({200: 38, 400: 57, 800: 87}[weight]), redraw="cell"))
+        continue
     picture(_u, lambda p=_p: _cut(drawn(p, ONE).move(0, ax(reference()))))
 for _u, _p in pictures("extra_tall"):
     picture(_u, lambda p=_p: drawn(p, ONE, FULL / 100).move(0, MIDDLE) & _all())
@@ -189,7 +198,8 @@ for _u, _p in pictures("extra_tall"):
 def quarters(uv, fn, only=range(4)):
     """fn(): a picture two cells wide and high, its middle at (0, 0). Each quarter gets the next code."""
     for i, k in enumerate(only):
-        picture(uv + i, lambda x=k % 2, y=k // 2: (fn() & block((x - 1) * CELL, -y * FULL, x * CELL, (1 - y) * FULL)).move((1 - x) * CELL, BOTTOM + y * FULL))
+        picture(uv + i, lambda x=k % 2, y=k // 2: (fn() & block((x - 1) * CELL, -y * FULL, x * CELL, (1 - y) * FULL)).move((1 - x) * CELL, BOTTOM + y * FULL),
+                (fn, (k % 2 - 1) * CELL, -(k // 2) * FULL - BOTTOM))
 
 
 for _u, _p in pictures("extra_quarters"):

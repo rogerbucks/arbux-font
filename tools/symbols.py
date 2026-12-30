@@ -12,7 +12,7 @@ import math
 import skia
 from fontTools.agl import UV2AGL
 from skeleton import Fill
-from glyphs import G, S, Dot, m, cm, _se, ring, mirror_x, comma_strokes, pdot, pr, clear, grow, neck
+from glyphs import G, S, Dot, m, cm, _se, ring, mirror_x, comma_strokes, high_comma, high_turned, pdot, pr, clear, grow, neck
 
 SYMBOL = set()
 
@@ -31,6 +31,19 @@ def sym(uv, ls="O", rs="O"):
 
 
 # ---------------------------------------------------------------- helpers
+MATHS = 0.493        # half the width of + − = < > ÷, as a share of the width of n (Roger, 2026-12-30: a third larger; it was 0.34)
+
+
+def head_size(P):
+    """Length of the sides of an arrowhead, as a share of the width of n. Bold: larger, so the head still shows (Roger, 2026-12-30; it was 0.34)."""
+    return getattr(P, "head", None) or 0.56 + 0.0025 * (min(P.W, 96) - 72)
+
+
+def bolder(P, k=0.10):
+    """How much larger a sign with something inside is drawn in bold: 1 at Regular, 1 + k in ExtraBold (Roger, 2026-12-30)."""
+    return 1 + k * min(1.0, max(0.0, P.W - 72) / 56)
+
+
 def ax(P):
     """Maths / arrow axis height (centre of lowercase)."""
     return P.xh * 0.48
@@ -108,9 +121,9 @@ def g_numbersign(P):
 def g_dollar(P):
     import glyphs as g
     st, _, _ = g.G["S"][1](P)
-    x0 = 0; x1 = P.capw * 0.86
-    cx = P.capw * 0.43
-    return st + [S(cx, P.cap + P.cap * 0.10).L(cx, P.cap * 0.86), S(cx, P.cap * 0.14).L(cx, -P.cap * 0.10)]
+    cx = P.capw * 0.45
+    line = S(cx, P.cap * 1.10).L(cx, -P.cap * 0.10)          # one line, all the way through (Roger, 2026-12-28)
+    return st + accents._light(P, [line], 0.7)               # bold: lighter than the S, or its four openings fill
 
 
 @sym(0x25)
@@ -122,29 +135,31 @@ def g_percent(P):
 
 @sym(0x26, "R", "D")
 def g_ampersand(P):
-    k = cm(P); w = P.capw * 1.0; ry = P.cap * 0.18
-    # one stroke: round the top loop and down across to the lower right; then the big lower bowl, which starts inside it
-    top = neck(arc(w * 0.40, P.cap - ry - P.w, w * 0.22, ry, -40, 180), w * 0.24, P.cap * 0.64, w * 0.98, P.w)
-    low = S(w * 0.24, P.cap * 0.64).C(w * 0.05, P.cap * 0.50, 0, P.cap * 0.40, 0, P.cap * 0.27) \
-        .C(0, P.cap * 0.10, w * 0.15, P.w, w * 0.40, P.w).C(w * 0.65, P.w, w * 0.85, P.cap * 0.18, w * 0.92, P.cap * 0.42)
-    return [top, low]
+    """One motion, as a pen writes it (Roger, 2026-12-28): up the diagonal, round the top loop, down across into the bowl and up to the arm."""
+    k = cm(P); w = P.capw; ry = P.cap * 0.17; cx, rx = w * 0.42, w * 0.23; y = k["C"] + P.ov - ry; low = P.cap * 0.27; b = w * 0.40
+    ex, ey = w * 0.36, P.cap * 0.55; dx, dy = w * 0.62, ey - k["B"]                         # the diagonal, and the way it runs
+    s = S(w * 0.98, k["B"]).L(ex, ey).C(ex - dx * 0.16, ey + dy * 0.16, cx - rx, y - ry * 0.75, cx - rx, y)
+    s.arc(cx, y, rx, ry, 180, 0, 2.0)
+    s.C(cx + rx, P.cap * 0.52, 0, P.cap * 0.50, 0, low)
+    B = k["B"] - P.ov                                                                  # the bowl is a curve, so it goes past the line
+    return [s.C(0, low - (low - B) * 0.60, b * 0.40, B, b, B).C(w * 0.66, B, w * 0.86, P.cap * 0.18, w * 0.92, P.cap * 0.42)]
 
 
 @sym(0x2A, "O", "O")
 def g_asterisk(P):
-    cy = P.cap * 0.74; r = P.nw * 0.26
+    r = P.nw * 0.33; cy = min(P.cap * 0.74, P.cap - P.w - r)
     return [S(r, cy).L(r + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))) for a in (90, 162, 234, 306, 18)]
 
 
 @sym(0x2B)
 def g_plus(P):
-    y = ax(P); r = P.nw * 0.34
+    y = ax(P); r = P.nw * MATHS
     return [S(0, y).L(2 * r, y), S(r, y - r).L(r, y + r)]
 
 
 @sym(0x2212)
 def g_minus(P):
-    y = ax(P); r = P.nw * 0.34
+    y = ax(P); r = P.nw * MATHS
     return [S(0, y).L(2 * r, y)]
 
 
@@ -155,25 +170,25 @@ def _bars(P, d):
 
 @sym(0x3D)
 def g_equal(P):
-    y = ax(P); r = P.nw * 0.34; d = _bars(P, P.xh * 0.13)
+    y = ax(P); r = P.nw * MATHS; d = _bars(P, P.xh * 0.13)
     return [S(0, y + d).L(2 * r, y + d), S(0, y - d).L(2 * r, y - d)]
 
 
 @sym(0x3C)
 def g_less(P):
-    y = ax(P); r = P.nw * 0.34
+    y = ax(P); r = P.nw * MATHS
     return [S(2 * r, y + r * 0.9).L(0, y).L(2 * r, y - r * 0.9)]
 
 
 @sym(0x3E)
 def g_greater(P):
-    y = ax(P); r = P.nw * 0.34
+    y = ax(P); r = P.nw * MATHS
     return [S(0, y + r * 0.9).L(2 * r, y).L(0, y - r * 0.9)]
 
 
 @sym(0x2264)
 def g_lessequal(P):
-    r = P.nw * 0.34; gap = max(r * 0.55, P.W + clear(P))   # bar never touches the arm (was 0.45 r, joined in bold)
+    r = P.nw * MATHS; gap = max(r * 0.55, P.W + clear(P))   # bar never touches the arm (was 0.45 r, joined in bold)
     y = ax(P) + (gap - r * 0.45) / 2 + P.xh * 0.08
     yb = y - r * 0.8 - gap
     return [S(2 * r, y + r * 0.8).L(0, y).L(2 * r, y - r * 0.8), S(0, yb).L(2 * r, yb)]
@@ -181,7 +196,7 @@ def g_lessequal(P):
 
 @sym(0x2265)
 def g_greaterequal(P):
-    r = P.nw * 0.34; gap = max(r * 0.55, P.W + clear(P))   # bar never touches the arm (was 0.45 r, joined in bold)
+    r = P.nw * MATHS; gap = max(r * 0.55, P.W + clear(P))   # bar never touches the arm (was 0.45 r, joined in bold)
     y = ax(P) + (gap - r * 0.45) / 2 + P.xh * 0.08
     yb = y - r * 0.8 - gap
     return [S(0, y + r * 0.8).L(2 * r, y).L(0, y - r * 0.8), S(0, yb).L(2 * r, yb)]
@@ -189,7 +204,7 @@ def g_greaterequal(P):
 
 @sym(0x2260)
 def g_notequal(P):
-    y = ax(P); r = P.nw * 0.34; d = _bars(P, P.xh * 0.13)
+    y = ax(P); r = P.nw * MATHS; d = _bars(P, P.xh * 0.13)
     return [S(0, y + d).L(2 * r, y + d), S(0, y - d).L(2 * r, y - d), S(r * 0.55, y - r * 1.1).L(r * 1.45, y + r * 1.1)]
 
 
@@ -206,24 +221,26 @@ def g_asciitilde(P):
 @sym(0x2248)
 def g_approxequal(P):
     d = max(P.xh * 0.12, (P.W + clear(P)) / 2 + P.xh * 0.07)
-    return [_tilde_line(P, ax(P) + d, P.nw * 0.70), _tilde_line(P, ax(P) - d, P.nw * 0.70)]
+    return [_tilde_line(P, ax(P) + d, P.nw * MATHS * 2), _tilde_line(P, ax(P) - d, P.nw * MATHS * 2)]
 
 
 @sym(0xB1)
 def g_plusminus(P):
-    y = ax(P) + P.xh * 0.10; r = P.nw * 0.32
-    return [S(0, y).L(2 * r, y), S(r, y - r).L(r, y + r), S(0, y - r * 1.45).L(2 * r, y - r * 1.45)]
+    r = P.nw * 0.464; apart = P.W + clear(P)                                # from the foot of the plus to the bar: they ran together in bold
+    v = min(r, (P.cap - P.W - apart) / 2); y = max(ax(P) + P.xh * 0.10, P.w + apart + v)
+    low = min(y - r * 1.45, y - v - apart)
+    return [S(0, y).L(2 * r, y), S(r, y - v).L(r, y + v), S(0, low).L(2 * r, low)]
 
 
 @sym(0xD7)
 def g_multiply(P):
-    y = ax(P); r = P.nw * 0.26
+    y = ax(P); r = P.nw * 0.377
     return [S(0, y - r).L(2 * r, y + r), S(0, y + r).L(2 * r, y - r)]
 
 
 @sym(0xF7)
 def g_divide(P):
-    y = ax(P); r = P.nw * 0.34; d = pr(P); o = max(r * 0.75, P.w + clear(P) + d)
+    y = ax(P); r = P.nw * MATHS; d = pr(P); o = max(r * 0.75, P.w + clear(P) + d)
     return [S(0, y).L(2 * r, y), Dot(r, y + o, d), Dot(r, y - o, d)]
 
 
@@ -380,8 +397,9 @@ def g_cent(P):
 def g_sterling(P):
     k = cm(P); w = P.capw * 0.90
     y = P.cap * 0.80 - grow(P, 0.5)                          # heavy: the end hangs lower, so the turn has room for the stroke
-    s = S(w * 0.92, y).C(w * 0.87, y + (k["C"] - y) * 0.85, w * 0.72, k["C"], w * 0.50, k["C"]) \
-        .C(w * 0.25, k["C"], w * 0.18, P.cap * 0.85, w * 0.18, P.cap * 0.65).L(w * 0.18, P.cap * 0.25) \
+    top = k["C"] + P.ov
+    s = S(w * 0.92, y).C(w * 0.87, y + (top - y) * 0.85, w * 0.72, top, w * 0.50, top) \
+        .C(w * 0.25, top, w * 0.18, P.cap * 0.85, w * 0.18, P.cap * 0.65).L(w * 0.18, P.cap * 0.25) \
         .C(w * 0.18, P.cap * 0.12, w * 0.10, k["B"], 0, k["B"]).L(w, k["B"])
     return [s, S(0, P.cap * 0.46).L(w * 0.66, P.cap * 0.46)]
 
@@ -404,10 +422,16 @@ def g_Euro(P):
 
 @sym(0xA7, "O", "O")
 def g_section(P):
-    import glyphs as g
-    s1 = g.s_shape(P, P.nw * 0.70, P.cap, P.cap * 0.30)
-    s2 = g.s_shape(P, P.nw * 0.70, P.cap * 0.70, 0)
-    return s1 + s2
+    """Two linked hooks, one the other turned upside down: each runs through the middle and ends on the other (Roger, 2026-12-28: they did not meet)."""
+    from glyphs import rotate180
+    top, bot = P.cap - P.w, P.w - P.cap * 0.12; m, h = (top + bot) / 2, top - bot
+    c = P.nw * 0.37; rx, ry = P.nw * 0.32, h * 0.15; y = top - ry; R = P.nw * 0.37
+
+    def hook():
+        s = arc(c, y, rx, ry, 28, 180)
+        s.C(c - rx, y - ry * 1.15, c + R, m + h * 0.15, c + R, m)
+        return s.C(c + R, m - h * 0.07, c + R * 0.62, m - h * 0.115, c + R * 0.10, m - h * 0.155)
+    return [hook()] + rotate180([hook()], c, m)
 
 
 @sym(0xB6, "S", "S")
@@ -458,7 +482,7 @@ def g_periodcentered(P):
 
 @sym(0x2022, "S", "S")
 def g_bullet(P):
-    r = P.nw * 0.15
+    r = 90 + 0.3 * (P.W - 72)                              # Roger, 2026-12-30: 180 wide in Regular; it was 111, hardly more than the middle dot
     return filled_circle(r, ax(P), r)
 
 
@@ -476,9 +500,7 @@ def g_emdash(P):
 
 @sym(0x2018, "S", "S")
 def g_quoteleft(P):
-    from glyphs import rotate180
-    st = comma_strokes(P, P.cap - P.w * 2.3)
-    return rotate180(st, 0, P.cap - P.w * 1.9)
+    return high_turned(P)
 
 
 @sym(0x201A, "S", "S")
@@ -495,7 +517,7 @@ def g_quotedblleft(P):
 @sym(0x201D, "S", "S")
 def g_quotedblright(P):
     d = P.W * 2.6
-    return comma_strokes(P, P.cap - P.w * 2.3) + xform(comma_strokes(P, P.cap - P.w * 2.3), 1, 1, d, 0)
+    return high_comma(P) + xform(high_comma(P), 1, 1, d, 0)
 
 
 @sym(0x201E, "S", "S")
@@ -535,14 +557,15 @@ def g_guillemotright(P):
 
 @sym(0x2020, "O", "O")
 def g_dagger(P):
-    w = P.nw * 0.56
-    return [S(w / 2, P.cap).L(w / 2, P.desc * 0.5), S(0, P.cap * 0.70).L(w, P.cap * 0.70)]
+    """Raised like *, so it reads as a mark on the word before it (Roger, 2026-12-28). To Unicode it is plain punctuation, not a superscript."""
+    w = P.nw * 0.56; k = cm(P)
+    return [S(w / 2, k["C"]).L(w / 2, P.cap * 0.18), S(0, P.cap * 0.70).L(w, P.cap * 0.70)]
 
 
 @sym(0x2021, "O", "O")
 def g_daggerdbl(P):
-    w = P.nw * 0.56
-    return [S(w / 2, P.cap).L(w / 2, P.desc * 0.5), S(0, P.cap * 0.72).L(w, P.cap * 0.72), S(0, P.cap * 0.12).L(w, P.cap * 0.12)]
+    w = P.nw * 0.56; k = cm(P); bot = P.cap * 0.14; m = (k["C"] + bot) / 2; d = max(P.cap * 0.16, P.W / 2 + clear(P) * 0.65)
+    return [S(w / 2, k["C"]).L(w / 2, bot), S(0, m + d).L(w, m + d), S(0, m - d).L(w, m - d)]
 
 
 @sym(0x2139, "S", "S")
@@ -555,7 +578,7 @@ def g_info(P):
 def _arr(uv, ang, double=False, dashed=False, long=False, heavy=False):
     @sym(uv)
     def fn(P):
-        y = ax(P) + P.xh * 0.04; L = P.nw * (1.85 if long else 1.25)
+        y = ax(P) + P.xh * 0.04; L = P.nw * (1.95 if long else 1.35)
         a = math.radians(ang)
         cx, cy = L / 2, y
         dx, dy = math.cos(a) * L / 2, math.sin(a) * L / 2
@@ -568,10 +591,10 @@ def _arr(uv, ang, double=False, dashed=False, long=False, heavy=False):
             for i in range(3):
                 t0, t1 = i / 3, i / 3 + 0.18
                 out.append(S(x0 + (x1 - x0) * t0, y0 + (y1 - y0) * t0).L(x0 + (x1 - x0) * t1, y0 + (y1 - y0) * t1))
-            return out + arrow(P, x0 + (x1 - x0) * 0.75, y0 + (y1 - y0) * 0.75, x1, y1)
-        out = arrow(P, x0, y0, x1, y1, P.nw * (0.42 if heavy else 0.34))
+            return out + arrow(P, x0 + (x1 - x0) * 0.75, y0 + (y1 - y0) * 0.75, x1, y1, P.nw * head_size(P))
+        out = arrow(P, x0, y0, x1, y1, P.nw * head_size(P))
         if double:
-            out += arrow(P, x1, y1, x0, y0)[1:]
+            out += arrow(P, x1, y1, x0, y0, P.nw * head_size(P))[1:]
         if heavy:
             out += [S(x1 - (x1 - x0) * 0.15, y1 - (y1 - y0) * 0.15 + P.W * 0.5).L(x0, y0 + P.W * 0.5),
                     S(x1 - (x1 - x0) * 0.15, y1 - (y1 - y0) * 0.15 - P.W * 0.5).L(x0, y0 - P.W * 0.5)]
@@ -637,18 +660,18 @@ def g_blacksquare(P):
 
 @sym(0x2610)
 def g_ballotbox(P):
-    return [poly(_sq(P, 0.86))]
+    return [poly(_sq(P, 0.86 * bolder(P)))]
 
 
 @sym(0x2611)
 def g_ballotboxcheck(P):
-    pts = _sq(P, 0.86); s = pts[1][0]; y0 = pts[0][1]
+    pts = _sq(P, 0.86 * bolder(P)); s = pts[1][0]; y0 = pts[0][1]
     return [poly(pts), S(s * 0.22, y0 + s * 0.52).L(s * 0.43, y0 + s * 0.28).L(s * 0.80, y0 + s * 0.76)]
 
 
 @sym(0x2612)
 def g_ballotboxx(P):
-    pts = _sq(P, 0.86); s = pts[1][0]; y0 = pts[0][1]
+    pts = _sq(P, 0.86 * bolder(P)); s = pts[1][0]; y0 = pts[0][1]
     return [poly(pts), S(s * 0.27, y0 + s * 0.27).L(s * 0.73, y0 + s * 0.73), S(s * 0.27, y0 + s * 0.73).L(s * 0.73, y0 + s * 0.27)]
 
 
@@ -774,7 +797,7 @@ def _star(P, n=5, inner=0.42, scale=0.92):
 
 @sym(0x2606)
 def g_whitestar(P):
-    return [poly(_star(P))]
+    return [poly(_star(P, scale=0.92 * bolder(P)))]
 
 
 @sym(0x2605)
@@ -880,12 +903,24 @@ def g_sunrays(P):
 
 @sym(0x2601)
 def g_cloud(P):
+    """Three puffs on a flat foot. It takes little of the added weight in bold (SYM_CAP): the points where two puffs meet would grow into stubs in the empty middle."""
     b, t, s = box(P); w = s * 1.15; y0 = b + s * 0.22
-    return [S(w * 0.18, y0).L(w * 0.82, y0),
-            arc(w * 0.18, y0 + s * 0.18, w * 0.17, s * 0.18, 89.17, 270),      # each puff starts where the last one ends
-            arc(w * 0.42, y0 + s * 0.32, w * 0.24, s * 0.28, 22.64, 171.79),
-            arc(w * 0.70, y0 + s * 0.24, w * 0.17, s * 0.20, 14.23, 110.13),
-            arc(w * 0.82, y0 + s * 0.15, w * 0.12, s * 0.15, -90, 68.09)]
+    puffs = [(w * 0.18, y0 + s * 0.18, w * 0.17, s * 0.18), (w * 0.44, y0 + s * 0.31, w * 0.25, s * 0.29), (w * 0.80, y0 + s * 0.20, w * 0.18, s * 0.20)]
+    a, m, z = puffs; p, q = _cross(a, m), _cross(m, z); at = lambda e, xy: math.degrees(math.atan2((xy[1] - e[1]) / e[3], (xy[0] - e[0]) / e[2]))
+    out = [S(a[0], y0).L(z[0], y0), arc(*a, at(a, p), 270), arc(*m, at(m, q), at(m, p)), arc(*z, -90, at(z, q))]      # each puff starts where the last one ends
+    return out
+
+
+def _cross(e, f):
+    """The upper point where two ellipses (cx, cy, rx, ry) meet, e left of f."""
+    a, b = 0.0, 180.0                                    # along e, from its right side, inside f, to its left side, outside it
+    for _ in range(50):
+        t = math.radians((a + b) / 2); x, y = e[0] + e[2] * math.cos(t), e[1] + e[3] * math.sin(t)
+        if ((x - f[0]) / f[2]) ** 2 + ((y - f[1]) / f[3]) ** 2 < 1:
+            a = (a + b) / 2
+        else:
+            b = (a + b) / 2
+    return x, y
 
 
 def _heart(P, scale=0.9):
@@ -918,7 +953,7 @@ def g_lightning(P):
 
 @sym(0x2709)
 def g_envelope(P):
-    b, t, s = box(P); w = s * 1.25; h = s * 0.72; y0 = b + (t - b - h) / 2
+    b, t, s = box(P); s *= bolder(P); w = s * 1.25; h = s * 0.72; y0 = b + (t - b - h) / 2
     return [poly([(0, y0), (w, y0), (w, y0 + h), (0, y0 + h)]), S(0, y0 + h).L(w / 2, y0 + h * 0.42).L(w, y0 + h)]
 
 

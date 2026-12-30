@@ -1,8 +1,9 @@
 """Mathematical alphabets: bold, italic, script, black-letter, double-struck and monospace letters and figures
 (Unicode coverage, batch 3), and their members in the Letterlike block (ℂ ℋ ℌ …).
 
-In maths the style of a letter is its meaning, so these letters keep one weight and one slant in every font: 𝐱 is always
-bold, 𝑥 always slanted, whatever the text around them. That also means one outline for all weights (solid.py).
+In maths the style of a letter is its meaning, so these letters keep their slant in every font: 𝑥 is always slanted, 𝐱 never. They do get
+bolder with the text, all together, so that 𝐱 is clearly bolder than 𝗑 at every weight (Roger, 2026-12-30). Letters made of strokes are drawn
+afresh in each weight (PLAIN, HEAVY and so on, one number for each of solid.WEIGHTS); black letter and double-struck letters are solid shapes.
 Arbux has no serifs, so the "sans-serif" alphabets are the same glyphs as the plain ones (𝗔 = 𝐀, 𝘈 = 𝐴).
 Imported in glyphs.py after more_pictures.py.
 """
@@ -19,7 +20,9 @@ from more_letters import NEW, SHARE
 from solid import Area, disc, frozen, ink, poly, raw, rect, reference, traced
 import varstroke as vs
 
-HEAVY = 128                                                    # stroke of the bold alphabets: the text's own ExtraBold
+# Strokes in Light, Regular and ExtraBold. The plain letters take the text's own; the bold ones are the text's ExtraBold at Regular
+PLAIN, HEAVY = {200: 48, 400: 72, 800: 104}, {200: 92, 400: 120, 800: 138}
+SCRIPT_PLAIN, SCRIPT_HEAVY = {200: 42, 400: 60, 800: 96}, {200: 82, 400: 108, 800: 126}
 
 
 def params(W):
@@ -28,9 +31,9 @@ def params(W):
     return g.P(**dict(bv.AIRYK, **bv.weight_params(W), W=W))
 
 
-def bold_ink(st, W=HEAVY):
-    """Strokes at bold width with the squarer ends of the bold text."""
-    return raw(vs.slim_contours(st, W, regular=66))
+def drawn(key, st, W, bold=False):
+    """Strokes at width W, with the same points in every weight. bold: with the squarer ends of the bold text."""
+    return raw(vs.planned(("maths", key), st, W, regular=66 if bold else None))
 
 
 def lean(st, xh):
@@ -42,13 +45,13 @@ def lean(st, xh):
 _SEEN = {}
 
 
-def math_letter(uv, key, fn, like=None, grid=False):
-    """fn(R) -> Area. The same key always gives the same glyph. like: a letter whose side spacing it takes."""
+def math_letter(uv, key, fn, like=None, grid=False, redraw=False, **how):
+    """fn(R) -> Area, or with redraw fn(R, weight). The same key always gives the same glyph. like: a letter whose side spacing it takes."""
     if key in _SEEN:
         SHARE[uv] = _SEEN[key]
         return
     n = name_of(uv); _SEEN[key] = n
-    draw = frozen(key, fn, squeeze=True)
+    draw = frozen(key, fn, squeeze=True, redraw=redraw, **how)
     G[n] = (uv, (lambda P: (draw(P), *like(P)[1:])) if like else (lambda P: (draw(P), "O", "O")))
     UPRIGHT.add(n); NEW.add(n)
     if grid:
@@ -58,17 +61,41 @@ def math_letter(uv, key, fn, like=None, grid=False):
 
 
 # ================================================================ bold, italic, sans, monospace: Arbux's own letters
-def text_letter(base, bold, italic):
-    W = HEAVY if bold else 72
-    src = G[name_of(base)][1]
+# The bold letters whose hole is a small triangle, so that they never look like an arrow (Roger, 2026-12-30): how far down the level
+# stroke goes, and how much wider the letter gets, both for a stroke of 128
+LOW = {0x41: (50, 1.08), 0x391: (50, 1.08), 0x34: (18, 1.10)}
 
-    def fn(R):
-        p = params(W); p.a_form = "single" if italic else p.a_form
+
+def open_up(st, W, down, wider):
+    """A or 4 with its level stroke lower and its sides further apart, the more so the bolder it is."""
+    more = max(0, W - 72) / 56; k = 1 + (wider - 1) * more
+    p = [[(s.p.getPoint(i).x() * k, s.p.getPoint(i).y()) for i in range(s.p.countPoints())] for s in st]
+    bar = p[-1][-2:]; y = bar[0][1] - down * more
+    if len(p) == 2:                                          # A: the ends of the bar stay on the legs
+        foot, top, _ = p[0]; x = foot[0] + (top[0] - foot[0]) * (y - foot[1]) / (top[1] - foot[1])
+        p[1] = [(x, y), (2 * top[0] - x, y)]
+    else:
+        p[0][-2:] = [(bar[0][0], y), (bar[1][0], y)]
+    out = []
+    for q in p:
+        out.append(S(*q[0]))
+        for v in q[1:]:
+            out[-1].L(*v)
+    return out
+
+
+def text_letter(base, bold, italic):
+    src = G[name_of(base)][1]; key = ("text", base, bold, italic)
+
+    def fn(R, weight=400):
+        W = (HEAVY if bold else PLAIN)[weight]; p = params(W); p.lean = italic
         st = src(p)[0]
+        if bold and base in LOW:
+            st = open_up(st, W, *LOW[base])
         if italic:
             st = lean(st, p.xh)
-        return bold_ink(st) if bold else traced(st, W * _scale(name_of(base), W))
-    return ("text", base, bold, italic), fn, src
+        return drawn(key, st, W if bold else W * _scale(name_of(base), W), bold)
+    return key, fn, src
 
 
 def _scale(n, W):
@@ -78,25 +105,30 @@ def _scale(n, W):
 
 def mono_letter(base):
     """A letter as Arbux Mono draws it, in its fixed cell."""
-    def fn(R):
+    def fn(R, weight=400):
         import build_mono as bm
-        p = params(72); p.zero = "slash"; p.mono_room = bm.CELL * (1 - 2 * bm.MIN_SIDE)
-        n = name_of(base); st = bm.mono_forms(n, G[n][1](p)[0], p); a, _, b, _ = _bounds(st); room = p.mono_room - 72
+        W = PLAIN[weight]; p = params(W); p.zero = "slash"; p.mono_room = bm.CELL * (1 - 2 * bm.MIN_SIDE)
+        n = name_of(base); st = bm.mono_forms(n, G[n][1](p)[0], p); a, _, b, _ = _bounds(st); room = p.mono_room - W
         if b - a > room:
             st = bm.squeeze(st, room / (b - a), a)
         a, _, b, _ = _bounds(st)
-        return traced(_shift(st, (CELL - a - b) / 2), 72)
+        return drawn(("mono", base), _shift(st, (CELL - a - b) / 2), W)
     return ("mono", base), fn
 
 
 # ================================================================ script: one flowing line, drawn upright and then slanted
-def flow(pts, k):
-    """A smooth line through the points, like one movement of the pen (a cubic spline: its bend never jumps)."""
+def flow(pts, k, fine=False):
+    """A smooth line through the points, like one movement of the pen (a cubic spline: its bend never jumps).
+    fine: in twice as many pieces, for a line that gets a broad pen: its tight turns need more points."""
     q = np.array(pts, float) * k
     t = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(q, axis=0).T) ** 0.6)])
     d = CubicSpline(t, q, bc_type="natural").derivative()(t); s = S(*q[0])
     for a, b, da, db, h in zip(q, q[1:], d, d[1:], np.diff(t)):
-        s.C(*(a + da * h / 3), *(b - db * h / 3), *b)
+        u, v = a + da * h / 3, b - db * h / 3
+        if not fine:
+            s.C(*u, *v, *b); continue
+        l, m, r = (a + u) / 2, (u + v) / 2, (v + b) / 2
+        s.C(*l, *((l + m) / 2), *((l + 2 * m + r) / 4)); s.C(*((m + r) / 2), *r, *b)
     return s
 
 
@@ -159,10 +191,11 @@ SCRIPT = {
 
 
 def script(ch, bold):
-    def fn(R):
-        k = R.cap / 100; w = 108 if bold else 60; kx = 1.10 if bold else 1.0
-        st = [Dot(q[0] * k * kx, q[1] * k, w * 0.60) if isinstance(q, tuple) else flow([(x * kx, y) for x, y in q], k) for q in SCRIPT[ch]]
-        return traced(lean(st, R.xh), w)
+    def fn(R, weight=400):
+        k = R.cap / 100; w = (SCRIPT_HEAVY if bold else SCRIPT_PLAIN)[weight]; kx = 1.10 if bold else 1.0
+        low = 0.965 if w > SCRIPT_HEAVY[400] else 1      # the thickest tails stay inside the line
+        st = [Dot(q[0] * k * kx, q[1] * k, w * 0.60) if isinstance(q, tuple) else flow([(x * kx, y * low if y < 0 else y) for x, y in q], k, True) for q in SCRIPT[ch]]
+        return drawn(("script", ch, bold), lean(st, R.xh), w)
     return ("script", ch, bold), fn
 
 
@@ -362,18 +395,18 @@ def _letter(uv, name, ch):
     base = ord(ch)
     bold, italic = "BOLD" in name, "ITALIC" in name
     if "SCRIPT" in name:
-        math_letter(uv, *script(ch, bold))
+        math_letter(uv, *script(ch, bold), redraw=True)
     elif "FRAKTUR" in name or "BLACK-LETTER" in name:
-        math_letter(uv, *fraktur(ch, bold))
+        math_letter(uv, *fraktur(ch, bold), look=(0.80, 1.0, 1.4))      # its fine corners would break off in Light
     elif "DOUBLE-STRUCK" in name:
         key, fn = double(ch)
         if italic:                                                     # ⅅ ⅆ ⅇ ⅈ ⅉ
             key, fn = key + ("it",), (lambda f: lambda R: _leanarea(f(R), R))(fn)
         math_letter(uv, key, fn, lambda P: (None, "R", "R"))           # upright double lines need a little more air
     elif "MONOSPACE" in name:
-        key, fn = mono_letter(base); math_letter(uv, key, fn, grid=True)
+        key, fn = mono_letter(base); math_letter(uv, key, fn, grid=True, redraw=True)
     else:
-        math_letter(uv, *text_letter(base, bold, italic))
+        math_letter(uv, *text_letter(base, bold, italic), redraw=True)
 
 
 def _leanarea(a, R):
@@ -400,10 +433,11 @@ for _c, _b in _LIKE.items():
 _letter(0x210E, "MATHEMATICAL ITALIC SMALL H", "h")
 
 
-def _hbar(R):
+def _hbar(R, weight=400):
     key, fn, *_ = text_letter(ord("h"), False, True)
-    a = fn(R); x0 = a.box[0]
-    return a + ink([S(x0 + 20, R.asc * 0.76).L(x0 + 290, R.asc * 0.88)], 62)
+    a = fn(R, weight); x0 = a.box[0]; w = PLAIN[weight] * 0.86
+    a.p.addPath(drawn("hbar", [S(x0 + 20, R.asc * 0.76).L(x0 + 290, R.asc * 0.88)], w).p)
+    return a
 
 
-math_letter(0x210F, ("hbar",), _hbar, G["h"][1])
+math_letter(0x210F, ("hbar",), _hbar, G["h"][1], redraw=True)

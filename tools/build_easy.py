@@ -2,12 +2,11 @@
 
 It is made from the finished Arbux Sans, so it always has the same drawings, weights and sizes. Three things differ:
 
-  Shapes    b d p q are not mirror images (the ss01 letters) and a is the simple one that children learn to write, with a small
-            tail so that it is never taken for o ("easy" in features.py).
+  Shapes    b d p q are not mirror images (the ss01 letters). The a is the simple one of every Arbux font.
             They are the ordinary letters of this font, so they show in every app, also where font settings can't be reached.
   Spacing   LETTER and WORD below. A gap between words is about three times the gap between letters.
-  Contents  the first character set of webfonts.py: Latin, modern Greek and Cyrillic, and common symbols. The phonetic letters
-            stay out, because there the simple a is a letter with a meaning of its own (ɑ).
+  Contents  the first character set of webfonts.py: Latin, modern Greek and Cyrillic, common symbols, and the rarer
+            letters of living languages (living_letters.txt). Phonetic and historic letters stay out.
 
     python3 tools/build_easy.py       # after build_var.py, upright and italic
 """
@@ -32,7 +31,7 @@ OWN_SPACES = {n for n, (u, _) in features.SPACES.items() if u not in (0x2007, 0x
 
 def pick_shapes(font):
     """Characters show their easy form, and only the first character set stays."""
-    easy = {**features.SETS["ss01"], **features.SETS["ss02"], **features.SETS["easy"]}
+    easy = features.SETS["ss01"]
     for t in font["cmap"].tables:
         if t.isUnicode():
             t.cmap.update({u: easy[g] for u, g in t.cmap.items() if g in easy})
@@ -41,7 +40,7 @@ def pick_shapes(font):
     o.layout_features += [r.FeatureTag for r in font["GPOS"].table.FeatureList.FeatureRecord]
     o.notdef_outline = o.glyph_names = True
     o.name_IDs = o.name_languages = ["*"]; o.drop_tables = []; o.recalc_timestamp = False
-    s = subset.Subsetter(o); s.populate(unicodes=webfonts.first(font)); s.subset(font)
+    s = subset.Subsetter(o); s.populate(unicodes=webfonts.small(font)); s.subset(font)
     left = {g for lk in font["GSUB"].table.LookupList.Lookup for st in lk.SubTable for g in getattr(st, "mapping", {})} & set(easy)
     if left:                                                # a feature that still expects the ordinary shape would skip these letters
         sys.exit("Easy Read: font features act on letters it doesn't show: " + ", ".join(sorted(left)))
@@ -123,38 +122,15 @@ def make(src, out):
     font.save(out)
 
 
-def strip(path):
-    """Take the shapes that only Easy Read shows out of an Arbux Sans file: no letter and no feature of Sans reaches them.
-    Its web files never held them. Returns how many went."""
-    font = TTFont(path)
-    order = font.getGlyphOrder(); gone = set(features.SETS["easy"].values()) & set(order)
-    if not gone:
-        return 0
-    o = subset.Options()
-    o.layout_features = ["*"]; o.notdef_outline = o.glyph_names = True; o.name_IDs = o.name_languages = ["*"]
-    o.drop_tables = []; o.recalc_timestamp = False; o.recalc_average_width = False; o.legacy_kern = False; o.hinting = True
-    o.prune_unicode_ranges = o.prune_codepage_ranges = False
-    s = subset.Subsetter(o); s.populate(glyphs=[n for n in order if n not in gone]); s.subset(font)
-    back = gone & set(font.getGlyphOrder())
-    if back:                                                # the subsetter keeps whatever a feature can reach
-        sys.exit(f"Easy Read: {os.path.basename(path)} can still reach " + ", ".join(sorted(back)))
-    font.save(path)
-    return len(gone)
-
-
 def main():
     for lean in ("", "-Italic"):
         name = lambda fam: f"{fam}{lean}[opsz,wght].ttf"
         out = f"{bv.OUT}/{name('ArbuxEasyRead')}"
         sources = (f"{bv.OUT}/unslimmed/{name('ArbuxSans')}", f"{bv.OUT}/{name('ArbuxSans')}")
-        for src in sources:
-            if not set(features.SETS["easy"].values()) & set(TTFont(src).getGlyphOrder()):
-                sys.exit(f"Easy Read: {os.path.basename(src)} no longer holds the easy shapes. Build Arbux Sans again first (build_var.py).")
         make(sources[0], f"{bv.OUT}/unslimmed/{name('ArbuxEasyRead')}")      # for build_static.py and qa_optimise.py
         make(sources[1], out)
         parts = webfonts.variable(out, out.replace(".ttf", ".woff2"))
         print("easy read:", os.path.basename(out), "web files", " + ".join(str(n // 1024) for n in parts), "KB")
-        print("  out of", name("ArbuxSans") + ":", strip(sources[1]), "shapes that only Easy Read shows;", strip(sources[0]), "out of the unslimmed one")
 
 
 if __name__ == "__main__":

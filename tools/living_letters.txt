@@ -1,0 +1,170 @@
+# Letters of living languages that Easy Read and Narrow have beyond the first character set. Written by tools/make_living.py: code; letter; some languages
+0186; Ɔ; Ga, Aja, Ewe
+0189; Ɖ; Aja, Ewe, Fon
+018A; Ɗ; Dyan, Kako, Noon
+018E; Ǝ; Yom, Anii, Lama
+0190; Ɛ; Ga, Aja, Ewe
+0194; Ɣ; Ewe, Gen, Nuer
+0196; Ɩ; Tem, Agni, Anii
+0197; Ɨ; Fur, Bora, Lama
+0198; Ƙ; Hausa, Hausa (2), Hausa (Niger)
+0199; ƙ; Hausa, Hausa (2), Hausa (Niger)
+019A; ƚ; Kwak’wala
+019B; ƛ; Comox, Thompson, Kwak’wala
+019D; Ɲ; Bomu, Dyan, Jula
+01A6; Ʀ; Alutiiq
+01A9; Ʃ; Bassari
+01AC; Ƭ; Serer, Serer-Sine, Pular (Adlam)
+01AD; ƭ; Serer, Serer-Sine, Pular (Adlam)
+01B1; Ʊ; Tem, Yom, Agni
+01B2; Ʋ; Ewe, Yom, Éwé
+01B3; Ƴ; Lobi, Noon, Hausa
+01B4; ƴ; Lobi, Noon, Hausa
+01B7; Ʒ; Aja, Dagbani, Skolt Sami
+01C0; ǀ; Khoekhoe
+01C1; ǁ; Khoekhoe
+01C2; ǂ; Khoekhoe
+01C3; ǃ; Khoekhoe
+01C4; Ǆ; Bosnian, Serbian
+01C5; ǅ; Bosnian, Serbian
+01C6; ǆ; Bosnian, Serbian
+01C7; Ǉ; Bosnian, Serbian
+01C8; ǈ; Bosnian, Serbian
+01C9; ǉ; Bosnian, Serbian
+01CA; Ǌ; Bosnian, Serbian
+01CB; ǋ; Bosnian, Serbian
+01CC; ǌ; Bosnian, Serbian
+01DD; ǝ; Yom, Anii, Lama
+01E4; Ǥ; Kwak’wala, Skolt Sami, Skolt Saami
+01E5; ǥ; Kwak’wala, Skolt Sami, Skolt Saami
+01EE; Ǯ; Skolt Sami, Skolt Saami
+01EF; ǯ; Skolt Sami, Skolt Saami
+0222; Ȣ; Algonquin
+0223; ȣ; Algonquin
+023A; Ⱥ; Central Mazahua, Mazahua Central
+023D; Ƚ; Kwak’wala
+0244; Ʉ; Fur, Teso, Aghem
+0245; Ʌ; Timne, Ibibio, Themne
+0246; Ɇ; Central Mazahua, Chinantec, Chiltepec
+0247; ɇ; Central Mazahua, Chinantec, Chiltepec
+0248; Ɉ; Bassari
+0249; ɉ; Bassari
+024C; Ɍ; Kanuri
+024D; ɍ; Kanuri
+0251; ɑ; Baoulé, Fe'Fe', Medumba
+0254; ɔ; Ga, Aja, Ewe
+0256; ɖ; Aja, Ewe, Fon
+0257; ɗ; Dyan, Kako, Noon
+025B; ɛ; Ga, Aja, Ewe
+0263; ɣ; Ewe, Gen, Nuer
+0266; ɦ; Nawdm, Masana, Ndrulo
+0268; ɨ; Fur, Bora, Lama
+0269; ɩ; Tem, Agni, Anii
+026A; ɪ; Sukuma
+026C; ɬ; Comox, Halkomelem
+0272; ɲ; Bomu, Dyan, Jula
+027D; ɽ; Moro
+0280; ʀ; Alutiiq
+0283; ʃ; Bassari
+0289; ʉ; Fur, Teso, Aghem
+028A; ʊ; Tem, Yom, Agni
+028B; ʋ; Ewe, Yom, Éwé
+028C; ʌ; Timne, Ibibio, Themne
+0292; ʒ; Aja, Dagbani, Skolt Sami
+0294; ʔ; Lobi, Aghem, Comox
+0295; ʕ; Thompson, Nuuchahnulth
+02B0; ʰ; Omaha-Ponca
+02B7; ʷ; Comox, Thompson, Kwak’wala
+02B8; ʸ; Comox
+02B9; ʹ; Skolt Sami, Skolt Saami
+037F; Ϳ; Arvanitika Albanian
+03CF; Ϗ; Modern Greek (1453-)
+03D7; ϗ; Modern Greek (1453-)
+03F3; ϳ; Arvanitika Albanian
+048A; Ҋ; Kildin Sami
+048B; ҋ; Kildin Sami
+048C; Ҍ; Kildin Sami
+048D; ҍ; Kildin Sami
+048E; Ҏ; Kildin Sami
+048F; ҏ; Kildin Sami
+0494; Ҕ; Yakut, Abkhaz, Dolgan
+0495; ҕ; Yakut, Abkhaz, Dolgan
+049E; Ҟ; Abkhaz, Abkhazian
+049F; ҟ; Abkhaz, Abkhazian
+04A4; Ҥ; Even, Yakut, Eastern Mari
+04A5; ҥ; Even, Yakut, Eastern Mari
+04A6; Ҧ; Abkhaz
+04A7; ҧ; Abkhaz
+04A8; Ҩ; Abkhaz, Abkhazian
+04A9; ҩ; Abkhaz, Abkhazian
+04AC; Ҭ; Abkhaz, Abkhazian
+04AD; ҭ; Abkhaz, Abkhazian
+04B4; Ҵ; Abkhaz, Abkhazian
+04B5; ҵ; Abkhaz, Abkhazian
+04BC; Ҽ; Abkhaz, Abkhazian
+04BD; ҽ; Abkhaz, Abkhazian
+04BE; Ҿ; Abkhaz, Abkhazian
+04BF; ҿ; Abkhaz, Abkhazian
+04C3; Ӄ; Ket, Chukot, Gilyak
+04C4; ӄ; Ket, Chukot, Gilyak
+04C5; Ӆ; Khanty, Itelmen, Kildin Sami
+04C6; ӆ; Khanty, Itelmen, Kildin Sami
+04C7; Ӈ; Ket, Even, Orok
+04C8; ӈ; Ket, Even, Orok
+04C9; Ӊ; Gilyak, Kildin Sami
+04CA; ӊ; Gilyak, Kildin Sami
+04CB; Ӌ; Khakas
+04CC; ӌ; Khakas
+04CD; Ӎ; Kildin Sami
+04CE; ӎ; Kildin Sami
+04D4; Ӕ; Osetin, Ossetian
+04D5; ӕ; Osetin, Ossetian
+04E0; Ӡ; Orok, Abkhaz, Abkhazian
+04E1; ӡ; Orok, Abkhaz, Abkhazian
+04F6; Ӷ; Ket, Gilyak, Selkup
+04F7; ӷ; Ket, Gilyak, Selkup
+04FA; Ӻ; Gilyak
+04FB; ӻ; Gilyak
+04FC; Ӽ; Gilyak
+04FD; ӽ; Gilyak
+04FE; Ӿ; Gilyak
+04FF; ӿ; Gilyak
+0510; Ԑ; Forest Enets, Tundra Enets
+0511; ԑ; Forest Enets, Tundra Enets
+0512; Ԓ; Chukot, Khanty
+0513; ԓ; Chukot, Khanty
+0524; Ԥ; Abkhazian
+0525; ԥ; Abkhazian
+0528; Ԩ; Orok
+0529; ԩ; Orok
+1D10; ᴐ; Idoma
+1D43; ᵃ; Teso
+1D49; ᵉ; Teso
+1D4B; ᵋ; Teso
+1D52; ᵒ; Teso
+1D53; ᵓ; Teso
+1D58; ᵘ; Teso, Montagnais
+1D7E; ᵾ; Fur
+1DA4; ᶤ; Teso
+1DB6; ᶶ; Teso
+1DBB; ᶻ; Kwak’wala
+1DBF; ᶿ; Comox, Halkomelem
+1DC6; ◌᷆; Basa (Cameroon)
+1DC7; ◌᷇; Basa (Cameroon)
+2071; ⁱ; Teso
+207F; ⁿ; Omaha-Ponca
+2C64; Ɽ; Moro
+2C65; ⱥ; Central Mazahua, Mazahua Central
+2C6D; Ɑ; Baoulé, Fe'Fe', Medumba
+2C72; Ⱳ; Lobi, Phuie
+2C73; ⱳ; Lobi, Phuie
+2E41; ⹁; Pular (Adlam)
+A78B; Ꞌ; Fur, Karo, Awetí
+A78C; ꞌ; Fur, Karo, Awetí
+A7AA; Ɦ; Nawdm, Masana, Ndrulo
+A7AD; Ɬ; Comox, Halkomelem
+A7AE; Ɪ; Sukuma
+A7B3; Ꭓ; Comox, Halkomelem
+A7B8; Ꞹ; Mazahua Central
+A7B9; ꞹ; Mazahua Central
+AB53; ꭓ; Comox, Halkomelem

@@ -65,7 +65,7 @@ ARMS = {0x13D5, 0x13B9, 0x13C5, 0x13C9, 0x13D0, 0x13E5, 0x13A8}      # an arm at
 
 # ---------------------------------------------------------------- for the description file and the checks
 ABOUT = ("Cherokee letters stand on the line and look like Latin capitals, some with hooks, curls and loops of their own. Many resemblances are only in shape: "
-         "Ꭰ looks like D but is the vowel a.\nEach small letter is its capital at a smaller size.")
+         "Ꭰ looks like D but is the vowel a.\nEach small letter is its capital at a smaller size. That is how Cherokee is written, so it looks small beside other scripts: don't enlarge it.")
 WORDS = """like Latin D
 like Latin R, the leg ending in a small hook to the right
 like Latin T
