@@ -42,7 +42,8 @@ body.wide{grid-template-columns:0 minmax(0,1fr)}body.wide #side,#side #flagged{d
 /* characters */
 #main{grid-area:main;position:relative;overflow-y:auto;padding:14px 18px 60px;overscroll-behavior:contain}
 #head{position:sticky;top:-14px;z-index:2;background:var(--bg);padding:14px 0 8px;margin-top:-14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}#head>div{flex:1 1 220px}h2.name{font-size:26px;line-height:1.15;font-weight:650}
-.btn{min-height:44px;padding:8px 14px;border:1px solid var(--soft);border-radius:8px}.btn:hover{background:var(--panel)}.btn.on{border-color:var(--ok);color:var(--ok);font-weight:650}
+.btn{min-height:44px;padding:8px 14px;border:1px solid var(--soft);border-radius:8px}.btn:hover{background:var(--panel)}.lnk{padding:0;color:var(--act);text-decoration:underline;text-underline-offset:3px;min-height:24px}#twin{margin-top:8px;display:flex;gap:10px;align-items:center}#twin[hidden]{display:none}#twin span{font-family:R-colour;font-variant-emoji:emoji;font-size:28px;line-height:1}
+.btn.on{border-color:var(--ok);color:var(--ok);font-weight:650}
 .btn.main{background:var(--act);color:var(--bg);border-color:var(--act);font-weight:650}
 h3{font-size:15px;font-weight:650;margin:20px 0 8px}
 .chunk{display:grid;gap:5px;margin-bottom:5px}
@@ -115,7 +116,7 @@ body{grid-template:minmax(0,1fr) auto/minmax(0,1fr);grid-template-areas:"main" "
 <nav id="side" aria-label="Groups"><input id="q" type="search" placeholder="Find g, th, arrow or Thai" aria-label="Find a character, group or script" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="go" id="flagged"></button><div id="groups"></div></nav>
 <main id="main"><p id="wait">Loading the characters…</p><div id="view"></div></main>
 <section id="panel" hidden tabindex="-1" aria-label="The chosen character">
-<div id="top"><p id="what"></p><p class="soft" id="code"></p></div>
+<div id="top"><p id="what"></p><p class="soft" id="code"></p><button class="btn" id="twin" hidden></button></div>
 <div id="nav"><button class="ic" id="prev" aria-label="Previous character" title="Previous (←)">‹</button><button class="ic" id="next" aria-label="Next character" title="Next (→)">›</button><button class="ic" id="shut" aria-label="Back to all letters" title="Back to all letters (Esc)">×</button></div>
 <div id="tiles"></div>
 <div id="ctl"><div id="verdict" role="group" aria-label="Is the new shape right?"><button class="btn vb" data-v="fixed">Fixed</button><button class="btn vb" data-v="wrong">Still wrong</button></div>
@@ -196,6 +197,7 @@ const loaded={};
 const packs={},getPack=n=>packs[n]??=fetch(`packs/${n}.json`).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete packs[n];throw e});      // several small scripts share a file
 const loadScript=k=>loaded[k]??=getPack(byId[k].pack).then(async p=>{const d=p[k],f=new FontFace('S-'+k,Uint8Array.from(atob(d.font),c=>c.charCodeAt(0)),{weight:'200 800'});await f.load();document.fonts.add(f);delete d.font;return d}).catch(e=>{delete loaded[k];delete packs[byId[k].pack];throw e});
 
+const TWIN={main:new Map(),emoji:new Map()};
 const count=(id,k)=>{let n=0;for(const i in marks){const m=marks[i];if(open(m)&&m.set===id&&(k||m.family===st.fam||m.every))n++}return n};
 const isDone=(id,kind)=>done[`${kind==='script'?id:kind==='emoji'?'colour':st.fam+(st.slant&&fam[st.fam].slanted?'-i':'')}_${id}`];
 const entry=s=>{const n=count(s.id,!['main','pairs','looks','joins'].includes(s.kind));return`<button class="go" data-set="${s.id}" aria-current="${st.set===s.id}"><span>${esc(s.name)}</span>${n?`<b aria-label="${n} flagged">${n}</b>`:''}${isDone(s.id,s.kind)?'<i aria-label="checked">✓</i>':''}</button>`};
@@ -250,7 +252,11 @@ const partsOf=s=>{
   let f=st.fam,note='';if(!s.parts.some(([,l])=>l.some(i=>holds(f,i[0])))){f=D.families.map(x=>x.key).find(k=>s.parts.some(([,l])=>l.some(i=>holds(k,i[0]))));note=`${fam[st.fam].name} has none of these, so this is ${fam[f].name}.`}
   const hid=s.id==='spaces-and-hidden';return{fam:f,note,parts:s.parts.map(([h,l])=>[h,l.filter(i=>holds(f,i[0])).map(i=>item(i,{fam:f,hidden:hid,space:h==='Spaces'}))])}};
 const runAt=i=>runs.findLast(r=>i>=r.from);
-const about=(s,n,note)=>`${fmt(n)} ${s.kind==='joins'?'pairs. Capitals never join. Click one to look closely and say what is wrong':s.kind==='looks'?'sets, at 12, 16 and 24px':s.kind==='pairs'?'pairs, each inside real words':'characters'}${s.about&&s.about!==s.name?'. '+esc(s.about):''}${note?'. '+esc(note):''}`;
+const bare1=t=>t.replace(/\uFE0F$/,'');
+const twinOf=(t,colour)=>TWIN[colour?'main':'emoji'].get(bare1(t));      // the same character in the other place: one colour in Sans and Mono, or Arbux Colour
+const aboutTwin=s=>{if(s.kind!=='main'||!s.parts)return'';const l=s.parts.flatMap(p=>p[1]),t=l.filter(i=>twinOf(i[0]));return t.length*2<l.length?'':`. One colour here, as Sans and Mono draw them. <button class="lnk" data-twin="${esc(t[0][0])}">See them in colour</button>`};
+const about=(s,n,note)=>aboutText(s,n,note)+aboutTwin(s);
+const aboutText=(s,n,note)=>`${fmt(n)} ${s.kind==='joins'?'pairs. Capitals never join. Click one to look closely and say what is wrong':s.kind==='looks'?'sets, at 12, 16 and 24px':s.kind==='pairs'?'pairs, each inside real words':'characters'}${s.about&&s.about!==s.name?'. '+esc(s.about):''}${note?'. '+esc(note):''}`;
 let hashT;const enter=r=>{                                // another group of the run is on show: the heading, the list of groups and the marks follow
   now={...r.s,fam:r.fam};st.set=st.last=now.id;keep();clearTimeout(hashT);hashT=setTimeout(()=>{if(now.id===r.s.id&&location.hash.slice(1)!==now.id)history.replaceState(null,'','#'+now.id)},400);
   const h=$('head');if(h){h.querySelector('.name').textContent=now.name;h.querySelector('p').innerHTML=about(now,r.to-r.from,r.note)}drawBar();drawSide();drawOk();const g=$('groups').querySelector('[aria-current=true]');if(g){const a=g.getBoundingClientRect(),b=$('side').getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom)g.scrollIntoView({block:'center'})}};
@@ -324,6 +330,7 @@ const drawPanel=()=>{                                   // one character with ev
   $('allrow').hidden=!!place()||whole;$('allrow').lastElementChild.textContent=now.kind==='joins'?'The same in Neat and Quick':'Change it in every font';$('all').checked=!!m?.every;
   if(whole){$('what').textContent=`All of ${now.name}`;$('code').textContent=fontName()}
   else{const own=x.own||x.t;$('what').textContent=x.n||'Hangul syllable';$('what').style.textTransform=x.words||x.look||x.join?'none':'';$('code').textContent=`${now.name}, ${(q=>q?`${fmt(sel-q.from+1)} of ${fmt(q.to-q.from)}`:`${fmt(sel+1)} of ${fmt(cells.length)}`)(runs.length&&runAt(sel))}. ${hex(own).split('-').map(h=>'U+'+h).join(' ')}, ${style()}${x.x?`. Should look like: ${x.x}`:''}`;drawViews(x)}
+  const colour=now.kind==='emoji',tw=!whole&&x&&(!place()||colour)&&!x.f&&!x.pick&&twinOf(x.t,colour);$('twin').hidden=!tw;if(tw){$('twin').dataset.twin=x.t;$('twin').innerHTML=colour?'See it in one colour':`<span aria-hidden="true">${esc(x.t)}</span>See it in colour`}
   $('why').innerHTML=(x?.join||whole&&now.kind==='joins'?WHYJOIN:(x?.words||x?.look)&&!whole?WHYPAIR:WHY).map(w=>`<button aria-pressed="${!!m?.why?.includes(w)}">${w}</button>`).join('');if(document.activeElement!==$('note')||whole||$('note').dataset.id!==(whole?wholeId():markId(x)))$('note').value=m?.note||'';$('note').dataset.id=whole?wholeId():markId(x);if($('huge').open)drawHuge();
   drawVerdict(m);$('unflag').hidden=!m;status();if(!shown&&!whole){p.scrollTop=0;p.focus({preventScroll:true})}};
 const drawVerdict=m=>{$('verdict').hidden=!D.before||!m||whole||!changed;for(const b of $('verdict').children)b.setAttribute('aria-pressed',m?.verdict===b.dataset.v)};
@@ -584,11 +591,13 @@ addEventListener('keydown',e=>{
   if(d&&!$('panel').hidden&&!whole){e.preventDefault();step(d)}else if(!$('panel').hidden&&!whole&&/^[-+=_0]$/.test(e.key)){e.preventDefault();zoomBy(e.key==='0'?'0':/[-_]/.test(e.key)?'-':'+')}
   else if(d){e.preventDefault();select(Math.max(0,Math.min(cells.length-1,at<0?0:at+d)))}else if(/^t$/i.test(e.key)&&!whole){e.preventDefault();show('text')}else if(/^[de]$/i.test(e.key)){e.preventDefault();const t=e.key.toLowerCase()==='d'?'designer':'fonts';if(t!=='fonts'||!place())show(tabNow()===t?'':t)}else if(e.key.toLowerCase()==='f'&&sel>=0&&!whole){e.preventDefault();here()?unflag():change({},true)}});
 let rt,rw=innerWidth;addEventListener('resize',()=>{if(innerWidth===rw){clearTimeout(rt);rt=setTimeout(()=>{if(!$('panel').hidden&&!whole&&cells[sel])$('huge').open?drawHuge():drawTiles(cells[sel])},150);return}rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{if($('grid')){const at=topCell(),away=$('main').scrollTop>0;drawGrid();if(away)jump(at)}if(!$('panel').hidden)drawPanel()},150)});
+addEventListener('click',e=>{const b=e.target.closest?.('[data-twin]');if(!b)return;const w=twinOf(b.dataset.twin,now.kind==='emoji');if(!w)return;flush();go(w.id,{t:w.t,only:b.id!=='twin'})});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId[h]&&h!==st.set||['text','write'].includes(h)&&now?.kind!==h)go(h)});
 
 fetch('list.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   D=d;for(const f of D.families){fam[f.key]=f;has[f.key]=new Set(f.has.flatMap(([a,b])=>Array.from({length:b-a+1},(_,i)=>a+i)))}if(!fam[st.fam])st.fam='sans';
   const kinds=D.sets.map(s=>({...s,kind:s.group.startsWith('Emoji')?'emoji':'main'})),first=kinds.findIndex(s=>s.kind==='emoji');kinds.splice(kinds.findIndex(s=>s.group!=='Everyday'),0,{id:'letter-pairs',group:'Everyday',name:'Letter pairs',kind:'pairs'},{id:'look-alikes',group:'Everyday',name:'Look-alikes',kind:'looks'},...(fam.neat?[{id:'joins',group:'Everyday',name:'Every join',kind:'joins'}]:[]));const some=fam.neat?3:2;
   order=[...kinds.slice(0,first+some),{id:'other-shapes',group:'Rare letters',name:'Alternate shapes',kind:'shapes'},...kinds.slice(first+some),...D.scripts.map(s=>({...s,id:s.key,group:s.region,kind:'script'}))];for(const s of order)byId[s.id]=s;
+  for(const s of order)if(TWIN[s.kind])for(const [,l] of s.parts)for(const [t] of l)TWIN[s.kind].set(bare1(t),{id:s.id,t});
   const h=location.hash.slice(1);connect();go(byId[h]||['text','write','flagged'].includes(h)&&(h!=='write'||fam.neat)?h:st.set)}).catch(()=>{$('wait').textContent='The characters did not load. Check the connection and open the page again.'});
 }</script></body></html>

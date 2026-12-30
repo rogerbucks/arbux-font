@@ -8,6 +8,7 @@
 3. Turned and mirrored letters are the plain letter, turned or mirrored: И is N, Я is R, ɔ is c (TURNED, and every letter that Unicode calls so).
 4. Letters are drawn with one stroke, at full strength in Regular.
 5. Two accents side by side (Vietnamese ấ ầ ẩ) never touch, upright or slanted, at any weight or size.
+6. On a playing card the rank and its suit stand evenly: as much room above and below them as between them.
 WHY holds what differs on purpose, with the reason. Characters that hold a whole other letter are the business of qa_shapes.py."""
 import itertools, math, os, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -16,6 +17,7 @@ import varstroke as vs
 import glyphs, accents, build_var as bv, extras, on_lines
 from glyphs import G, P
 from skeleton import Dot
+from more_tiles import LAYERS
 
 SLACK = 1.5
 WHY = {"ᵬ": "the wave lies across the stem", "ᵭ": "the same", "ꙮ": "a sign made of eyes, not a letter on lines", "ᴥ": "drawn as a bear's face", "ﬆ": "the arc of the joined st stands free between two heights",
@@ -125,6 +127,15 @@ def beside(c, wght, opsz, lean):
     return min(math.dist(a, b) for a in marks[0] for b in marks[1]) if len(marks) == 2 else 0
 
 
+def cards():
+    """A playing card and its three gaps from top to bottom, for every card with a rank."""
+    for uv, layers in LAYERS.items():
+        if 0x1F0A1 <= uv <= 0x1F0F5 and uv not in (0x1F0BF, 0x1F0CF, 0x1F0DF, 0x1F0E0):
+            edge, (_, face) = (a for a in layers()); half = edge[1].box[3] - 40; parts = sorted((c.bounds[1], c.bounds[3]) for c in face.p.contours)
+            low = max(t for _, t in parts if t < 0); high = min(b for b, _ in parts if b > 0)
+            yield chr(uv), half - face.box[3], high - low, face.box[1] + half
+
+
 def main():
     bad = []; n = 0
     for c, wght, opsz, lean in itertools.product("ấầẩẤẦẨ", (200, 400, 800), (5, 10, 16), (False, True)):
@@ -154,6 +165,9 @@ def main():
     import make_language                       # the page and this check describe the same rules
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); doc = "docs/design-language.md"
     if open(f"{root}/{doc}", encoding="utf-8").read() != make_language.files()[doc]: bad.append(f"{doc} is out of date: python3 tools/make_language.py")
+    for c, *gaps in cards():
+        n += 1
+        if max(gaps) - min(gaps) > 15: bad.append(f"{c}: {gaps[0]:.0f} above the rank, {gaps[1]:.0f} between it and the suit, {gaps[2]:.0f} below: they should be about even")
     for b in bad: print("   ", b)
     print(f"Design language: {n} measurements, {len(bad)} break a rule")
     return 1 if bad else 0
