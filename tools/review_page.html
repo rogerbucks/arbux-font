@@ -52,7 +52,7 @@ h3{font-size:15px;font-weight:650;margin:20px 0 8px}
 .c.bad{background:var(--redbg);color:var(--red)}.c.bad::after{content:"";position:absolute;inset-block-start:5px;inset-inline-end:5px;width:9px;height:9px;border-radius:50%;background:var(--red)}
 .g{display:inline-block;font-variant-emoji:text}.sp{background:color-mix(in srgb,var(--act) 40%,transparent);height:1em}
 .c small{position:absolute;inset:auto 0 3px;font:12px Page,sans-serif;color:var(--soft)}
-.colour{font-variant-emoji:emoji;font-weight:400;font-size:calc(var(--fs)*1.3)}.colour .g{font-variant-emoji:emoji}
+.colour{font-variant-emoji:emoji;font-size:calc(var(--fs)*1.3)}.colour .g{font-variant-emoji:emoji}
 .down{writing-mode:vertical-lr}
 /* letter pairs: the pair, then words that hold it */
 .pair{align-content:center;justify-items:start;gap:4px;padding:0 14px;text-align:start}.pair small{position:static;font-size:15px}.pair .ws{display:flex;flex-wrap:wrap;gap:0 .55em}
@@ -180,7 +180,7 @@ const holds=(f,t)=>[...t].every(c=>has[f].has(c.codePointAt(0)));
 const firstFam=t=>holds(st.fam,t)?st.fam:D.families.map(f=>f.key).find(f=>holds(f,t));
 
 const ctx=document.createElement('canvas').getContext('2d');
-const ink=(x,face)=>{ctx.font=`${place()==='colour'?400:st.w} 100px ${face}`;const m=ctx.measureText(x.t);
+const ink=(x,face)=>{ctx.font=`${st.w} 100px ${face}`;const m=ctx.measureText(x.t);
   return{w:m.width/100,l:-m.actualBoundingBoxLeft/100,r:m.actualBoundingBoxRight/100,a:m.actualBoundingBoxAscent/100,d:m.actualBoundingBoxDescent/100,mid:(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/200}};
 // The character, made smaller or moved to the middle only when it would not fit, so that letters keep their true size and line
 const glyph=(x,face,room=[1.7,1.75])=>{
@@ -223,13 +223,13 @@ const drawWrite=async()=>{const mine=turn;await Promise.all(['neat','quick'].map
 const ownSize=()=>Math.max(14,Math.round(st.zoom*.6));
 const drawBar=()=>{
   const main=!place();document.body.classList.toggle('wide',[...APART,'text','write','list'].includes(now?.kind));reviews();const joins=now?.kind==='joins';$('fams').hidden=!main||['write','list'].includes(now?.kind);$('fams').innerHTML=D.families.filter(f=>!joins||hand(f.key)).map(f=>`<button data-f="${f.key}" aria-pressed="${f.key===(main?shownFam():'')}">${f.name}</button>`).join('');
-  const f=fam[shownFam()];$('slant').hidden=!main||!f.slanted;$('slant').setAttribute('aria-pressed',st.slant);$('zoom').parentNode.hidden=['looks','list'].includes(now?.kind);$('wrow').hidden=now?.kind==='write'||(main?!f.weights:now?.kind==='emoji');if(now?.kind==='write')$('slant').hidden=true;
+  const f=fam[shownFam()];$('slant').hidden=!main||!f.slanted;$('slant').setAttribute('aria-pressed',st.slant);$('zoom').parentNode.hidden=['looks','list'].includes(now?.kind);$('wrow').hidden=now?.kind==='write'||(main&&!f.weights);if(now?.kind==='write')$('slant').hidden=true;
   $('weight').value=st.w;$('wname').textContent=WEIGHTS[st.w];$('weight').setAttribute('aria-valuetext',WEIGHTS[st.w]);const zi=ZOOM.findIndex(z=>z>=st.zoom);$('zoom').value=zi;$('zoom').setAttribute('aria-valuetext',`${zi+1} of ${ZOOM.length}`);document.body.style.setProperty('--w',st.w);tabs()};
 
 const cellHtml=(x,i)=>x.look?`<button class="c look ${open(marks[markId(x)])?'bad':''} ${i===sel?'sel':''}" data-i="${i}" tabindex="${i===Math.max(sel,0)?0:-1}" aria-label="${esc(x.n)}"><small>${esc(x.t)}</small>${[12,16,24].map(z=>`<span style="font-family:${css(x.fam)};font-size:${z}px">${esc(x.look)}</span>`).join('')}</button>`:x.words?`<button class="c pair ${open(marks[markId(x)])?'bad':''} ${i===sel?'sel':''}" data-i="${i}" tabindex="${i===Math.max(sel,0)?0:-1}" aria-label="${esc(x.n)}, in ${esc(x.words.join(', '))}"><small>${esc(x.t)}</small><span class="ws" style="font-family:${css(x.fam)}">${x.words.map(w=>`<span>${esc(w)}</span>`).join('')}</span></button>`:`<button class="c ${now.kind==='emoji'?'colour':''} ${now.down?'down':''} ${open(marks[markId(x)])?'bad':''} ${i===sel?'sel':''}" data-i="${i}" tabindex="${i===Math.max(sel,0)?0:-1}" aria-label="${esc(x.n||'U+'+hex(x.t))}">${glyph(x,css(x.fam),room)}${x.hidden?`<small>${hex(x.t)}</small>`:''}</button>`;
 const fill=async c=>{if(c.full)return;c.full=true;const mine=turn,part=cells.slice(c.from,c.to);
   if(!place()){const need={};for(const x of part)need[css(x.fam)]=(need[css(x.fam)]||'')+x.t+(x.words||[]).join('')+(x.look||'');await Promise.all(Object.entries(need).map(([f,t])=>document.fonts.load(`${st.w} 40px ${f}`,t).catch(()=>{})))}
-  else if(place()==='colour')await document.fonts.load('40px R-colour').catch(()=>{});
+  else if(place()==='colour')await document.fonts.load(`${st.w} 40px R-colour`).catch(()=>{});
   if(mine===turn){c.el.innerHTML=part.map((x,i)=>cellHtml(x,c.from+i)).join('');if(now.kind==='pairs')paint(c.el)}};
 const paint=el=>{                                          // colours the pair inside each word. A highlight, not a tag around it: a tag could change the spacing that is being judged
   if(!window.Highlight)return;let hi=CSS.highlights.get('pair');if(!hi)CSS.highlights.set('pair',hi=new Highlight);
@@ -334,7 +334,7 @@ const drawPanel=()=>{                                   // one character with ev
   $('why').innerHTML=(x?.join||whole&&now.kind==='joins'?WHYJOIN:(x?.words||x?.look)&&!whole?WHYPAIR:WHY).map(w=>`<button aria-pressed="${!!m?.why?.includes(w)}">${w}</button>`).join('');if(document.activeElement!==$('note')||whole||$('note').dataset.id!==(whole?wholeId():markId(x)))$('note').value=m?.note||'';$('note').dataset.id=whole?wholeId():markId(x);if($('huge').open)drawHuge();
   drawVerdict(m);$('unflag').hidden=!m;status();if(!shown&&!whole){p.scrollTop=0;p.focus({preventScroll:true})}};
 const drawVerdict=m=>{$('verdict').hidden=!D.before||!m||whole||!changed;for(const b of $('verdict').children)b.setAttribute('aria-pressed',m?.verdict===b.dataset.v)};
-const style=()=>`${fontName()}${!place()&&fam[shownFam()].weights?', '+WEIGHTS[st.w].toLowerCase():''}`;
+const style=()=>`${fontName()}${now.kind==='emoji'||!place()&&fam[shownFam()].weights?', '+WEIGHTS[st.w].toLowerCase():''}`;
 const strokeFiles={};let view='shape',changed=false,drawn=0;
 const VIEWS={before:'Before',shape:'Shape',outline:'Outline',strokes:'Strokes'};
 const PEN=['#2f6bff','#e4572e','#12a06a','#b13fd0','#c99700','#0aa2c0','#e0457b','#7b8494'];
@@ -346,7 +346,7 @@ const canvas=(el,W,H)=>{const c=document.createElement('canvas'),d=devicePixelRa
 const tell=(el,t)=>{el.innerHTML=`<span class="why">${t}</span>`};
 // A thin line inside the edge, so that its outer side is the true edge. The shape, less the same shape made smaller: what stays covered when it is moved a little in every direction
 const outline=(el,x,face,W,H)=>{if(x.hidden)return tell(el,'This character is invisible in text, so it has no outline.');if(now.kind==='emoji')return tell(el,'Colour pictures have no single outline.');if(x.f&&!x.f.startsWith('lang:'))return tell(el,'No outline for alternate shapes yet.');
-  const fs=el.fs,g=canvas(el,W,H),X=W/2-el.cx*fs,Y=H/2+el.cy*fs;g.font=`${place()==='colour'?400:st.w} ${fs}px ${face}`;
+  const fs=el.fs,g=canvas(el,W,H),X=W/2-el.cx*fs,Y=H/2+el.cy*fs;g.font=`${st.w} ${fs}px ${face}`;
   const c=g.canvas,small=document.createElement('canvas');small.width=c.width;small.height=c.height;const q=small.getContext('2d'),r=1.5/Z.k;q.setTransform(g.getTransform());q.font=g.font;q.fillText(x.t,X,Y);q.globalCompositeOperation='destination-in';for(let i=0;i<24;i++)q.fillText(x.t,X+r*Math.cos(i*Math.PI/12),Y+r*Math.sin(i*Math.PI/12));
   g.fillStyle=getComputedStyle(document.body).color;g.fillText(x.t,X,Y);g.globalCompositeOperation='destination-out';g.setTransform(1,0,0,1,0,0);g.drawImage(small,0,0)};
 const piecesOf=async(x,ch)=>{                              // the shapes a character is made of, at the weight on show
@@ -376,12 +376,12 @@ const strokesView=async(el,note,x,face,W,H)=>{
   note.innerHTML=` ${list.length===1?'one piece':`${list.length} pieces`}${ordered?', in order '+list.map((_,i)=>`<b style="color:${PEN[i]}">${i+1}</b>`).join(' '):''}`};
 const sample=x=>{if(x.words)return x.words.join(' ');if(x.look)return x.look;if(x.join){const w=D.pairs.flatMap(([,l])=>l.flatMap(i=>i.slice(1))).concat(D.words||[]).filter((y,i,a)=>y.includes(x.t)&&a.indexOf(y)===i);return w.slice(0,3).join(' ')||`${x.t} n${x.t}n`}const w=[];if([...x.t].length===1)for(const [,l] of D.pairs)for(const i of l)for(const y of i.slice(1))if(w.length<4&&y.includes(x.t)&&!w.includes(y))w.push(y);return w.length>2?w.join(' '):words(x.t)!==x.t||isMark(x.t)?words(x.t):`n${x.t}n H${x.t}H 5${x.t}5 ${x.t}`};
 // Measurements, in thousandths of the text size. The lines come from the font itself: the height of its x, H, d and p, and its line box
-const measure=(t,face)=>{ctx.font=`${place()==='colour'?400:st.w} 1000px ${face}`;const m=ctx.measureText(t);return{w:m.width/1000,l:-m.actualBoundingBoxLeft/1000,r:m.actualBoundingBoxRight/1000,a:m.actualBoundingBoxAscent/1000,d:m.actualBoundingBoxDescent/1000,top:m.fontBoundingBoxAscent/1000,low:m.fontBoundingBoxDescent/1000}};
+const measure=(t,face)=>{ctx.font=`${st.w} 1000px ${face}`;const m=ctx.measureText(t);return{w:m.width/1000,l:-m.actualBoundingBoxLeft/1000,r:m.actualBoundingBoxRight/1000,a:m.actualBoundingBoxAscent/1000,d:m.actualBoundingBoxDescent/1000,top:m.fontBoundingBoxAscent/1000,low:m.fontBoundingBoxDescent/1000}};
 // The browser only estimates where a shape ends, by up to 12 units. So the shape is drawn at one pixel to a unit, and its edges are read from the pixels
 const known={},scan=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
 const exact=(t,face)=>{
   const key=[t,face,st.w].join('|'),m=measure(t,face);if(known[key])return known[key];if(!(m.r-m.l>0)||!(m.a+m.d>0))return m;
-  const k=Math.min(1,2600/((m.r-m.l)*1000+100)),P=40,W=Math.ceil((m.r-m.l)*1000*k)+2*P,H=Math.ceil((m.a+m.d)*1000*k)+2*P,X=P-Math.floor(m.l*1000*k),Y=P+Math.ceil(m.a*1000*k);scan.canvas.width=W;scan.canvas.height=H;scan.font=`${place()==='colour'?400:st.w} ${1000*k}px ${face}`;scan.fillText(t,X,Y);
+  const k=Math.min(1,2600/((m.r-m.l)*1000+100)),P=40,W=Math.ceil((m.r-m.l)*1000*k)+2*P,H=Math.ceil((m.a+m.d)*1000*k)+2*P,X=P-Math.floor(m.l*1000*k),Y=P+Math.ceil(m.a*1000*k);scan.canvas.width=W;scan.canvas.height=H;scan.font=`${st.w} ${1000*k}px ${face}`;scan.fillText(t,X,Y);
   const p=scan.getImageData(0,0,W,H).data;let l=W,r=-1,a=H,d=-1;for(let y=0,i=3;y<H;y++)for(let x=0;x<W;x++,i+=4)if(p[i]>127){if(x<l)l=x;if(x>r)r=x;if(y<a)a=y;d=y}
   if(r<0)return m;const o={...m,l:(l-X)/1000/k,r:(r+1-X)/1000/k,a:(Y-a)/1000/k,d:(d+1-Y)/1000/k};if(document.fonts.check(`${st.w} 40px ${face}`,t))known[key]=o;return o};
 const LETTERS='xzHdpoO';
@@ -455,13 +455,13 @@ const drawTiles=x=>{                                       // always three pictu
   for(const f of [...$('tiles').children,...$('was').children])drawView(f.lastChild.dataset.v,f.lastChild,f.querySelector('.n'),x)};
 const drawViews=x=>{
   const mine=++drawn,main=!place(),face=css(x.fam),of=x.t+(x.f||'');changed=false;if(Z.of!==of)Object.assign(Z,{k:1,x:0,y:0,of});drawTiles(x);
-  const need=`${place()==='colour'?400:st.w} 40px ${face}`,all=x.t+(place()?'':LETTERS);if(!document.fonts.check(need,all))document.fonts.load(need,all).then(()=>{if(mine===drawn){drawTiles(x);if($('huge').open)drawHuge()}}).catch(()=>{});
+  const need=`${st.w} 40px ${face}`,all=x.t+(place()?'':LETTERS);if(!document.fonts.check(need,all))document.fonts.load(need,all).then(()=>{if(mine===drawn){drawTiles(x);if($('huge').open)drawHuge()}}).catch(()=>{});
   if(D.before&&main&&!x.hidden){const b=beforeFace(),k=b.slice(2);loadBefore(k).then(()=>document.fonts.load(`${st.w} 40px ${b}`,x.t)).then(l=>{if(mine===drawn&&l.length&&differs(x,face,b)){changed=true;drawTiles(x);drawVerdict(here())}}).catch(()=>{})}
   const feat=x.f&&!x.f.startsWith('lang:')?`font-feature-settings:'${x.f}' 1;`:'',lang=x.f?.startsWith('lang:')?`lang="${x.f.slice(5)}"`:'';$('every').hidden=!main||!!x.hidden||!!x.join;$('sizes').hidden=!!x.hidden;
   if(main&&!x.hidden){const cols=D.families.filter(f=>holds(f.key,x.t)&&(!x.f||(D.shapes[f.key]||[]).some(([,l])=>l.some(i=>i[0]===x.t&&i[3]===x.f)))).flatMap(f=>f.slanted?[[f,''],[f,'i']]:[[f,'']]),slant=st.slant&&fam[shownFam()].slanted?'i':'',at=$('etable').scrollLeft;
     $('etable').innerHTML=`<table><tr><td style="border:0"></td>${cols.map(([f,i])=>`<th scope="col">${f.name}${i?'<br>slanted':''}</th>`).join('')}</tr>${Object.keys(WEIGHTS).map(w=>`<tr><th scope="row">${WEIGHTS[w]}</th>${cols.map(([g,i])=>g.weights||w==='400'?`<td style="font-family:R-${g.key}${i};font-weight:${w};${feat}"><button ${lang} data-f="${g.key}" data-i="${i}" data-w="${w}" aria-pressed="${g.key===x.fam&&i===slant&&(!g.weights||+w===st.w)}" aria-label="Show ${g.name}${i?' slanted':''}, ${WEIGHTS[w].toLowerCase()}">${isMark(x.t)?'o':''}${esc(x.t)}</button></td>`:'<td></td>').join('')}</tr>`).join('')}</table>`;$('etable').scrollLeft=at}
   drawContext(x);
-  if(!x.hidden){const t=esc(main?sample(x):x.t),s=`font-family:${face.replace(/"/g,"'")};font-weight:${place()==='colour'?400:st.w};${feat}`;
+  if(!x.hidden){const t=esc(main?sample(x):x.t),s=`font-family:${face.replace(/"/g,"'")};font-weight:${st.w};${feat}`;
     $('sizes').lastChild.innerHTML=[['l','Light'],['d','Dark']].map(([c,n])=>`<div class="sizes ${c}${now.down?' down':''}" role="group" aria-label="${n} background">${[12,16,24,$('panel').classList.contains('fonts')?32:40].map(z=>`<div><small>${z}px</small><span ${lang} style="${s}font-size:${z}px">${t}</span></div>`).join('')}</div>`).join('')}};
 const drawHuge=()=>{const x=cells[sel],el=$('stage');if(!x)return $('huge').close();if(view==='before'&&!changed)view='shape';
   $('hviews').hidden=!x.pick;$('hprev').hidden=$('hnext').hidden=!!x.pick;for(const b of $('hviews').children)b.setAttribute('aria-pressed',b.dataset.hv===view);
