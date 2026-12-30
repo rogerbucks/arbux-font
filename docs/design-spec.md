@@ -70,7 +70,7 @@ The fifteen rules behind every drawing, with pictures: [design-language.md](desi
 **Bold** (above Regular):
 
 - ✅ Parts that should be separate stay separate: the holes of a and e stay open, and g's lower loop stays clear.
-- ✅ Stroke ends are flat with soft corners, in ExtraBold half way between a small corner and a round end. 💡 Dots stay round, and tips and feet of v w x k A K are cut level with the line.
+- ✅ Stroke ends are flat with soft corners, in ExtraBold half way between a small corner and a round end. The overseas preview fonts keep the small corner (💡 Claude: the softer one dents their drawings). 💡 Dots stay round, and tips and feet of v w x k A K are cut level with the line.
 - 💡 Curled marks and the bars of ħ đ ƀ take only part of the added weight.
 
 **Optional shapes**, off by default:

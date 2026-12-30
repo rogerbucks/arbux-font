@@ -41,6 +41,8 @@ for _f in sorted(glob.glob(f"{os.path.dirname(os.path.abspath(__file__))}/script
         if "lang" in _d: LANGS[_k] = _d["lang"]
 SPACE = 0.92               # word space in n-widths, as in Arbux Sans
 
+CORNER_W = 66        # the tight bold ends of before 2026-12-30: the softer ones of the main fonts put dents in these drawings (docs/design-history.md)
+
 
 def params(wght, opsz):
     wp = bv.weight_params(bv.WGHT[wght])
@@ -50,7 +52,7 @@ def params(wght, opsz):
 
 
 def outline(mod, name, st, p, wght, opsz):
-    R = bv.corner(p.W) if wght > 400 else p.W
+    R = (CORNER_W if wght > 400 else bv.WGHT[400]) + bv.WADD[opsz]
     vs.SMOOTH_ENDS = False; vs.BENDS = True; vs.LEANING = getattr(mod, "LEANING", 0); vs.FOLD = getattr(mod, "FOLD", False)
     return vs.planned((mod.__name__, name), st, p.W, regular=R)
 
