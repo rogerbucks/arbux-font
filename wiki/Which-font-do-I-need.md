@@ -5,7 +5,7 @@
 | 🧒 | Something for dyslexic readers or children | **Arbux Easy Read** |
 | ↔️ | Labels, tables or buttons where room is short, from 12px up | **Arbux Narrow** |
 | ➗ | Equations on a web page | **Arbux Math** |
-| ✍️ | School handwriting | **Arbux Joined** |
+| ✍️ | School handwriting | **Arbux Joined**. Two new styles, Neat and Quick, will take its place |
 | 🔬 | Tiny 8px labels | **Arbux Micro** |
 | 😀 | Emoji | **Arbux Colour** |
 | 🌏 | Arabic, Hindi, Chinese and other scripts | A preview font: [[Other writing systems]] |
@@ -20,7 +20,7 @@
 | Labels | 12px | 1.4 |
 | Small print, short passages only | 11px | 1.5 |
 
-Keep lines to about 65 characters. Arbux runs wider than most screen fonts: about 13% wider than the Mac system font at 16px.
+Keep lines to about 65 characters. Arbux runs wider than most screen fonts: about 16% wider than the Mac system font at 16px.
 These settings have not been tested with readers yet.
 
 ## Good to know
