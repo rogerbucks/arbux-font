@@ -105,7 +105,7 @@ Capitals come in three widths: narrow (E F L), middle (H N U T, all 486) and wid
 
 <img src="language/bold.svg" alt="Bold" height="190">
 
-The pen grows from 72 to 128, and the letters get wider with it. Ends turn flat with Regular's corners, dots stay round, and curled marks and the bars of ħ and đ take only part of the weight.
+The pen grows from 72 to 128, and the letters get wider with it. Ends turn flat with Regular's corners, dots stay round, and curled marks and the bars of ħ and đ take only part of the weight. In a solid sign, such as an arrow or a chess piece, the edge moves as if a pen of that breadth drew it.
 
 **Why:** All holes and gaps stay open, so bold stays as readable as Regular.
 

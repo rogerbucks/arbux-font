@@ -101,7 +101,9 @@ def weight_params(W):
     """
     d = W - W_TEXT
     hv = max(0.0, d)
-    return dict(nw=AIRYK["nw"] + 0.75 * hv, capw=AIRYK["capw"] + 0.75 * hv,
+    lo, mid, hi = (WGHT[w] for w in (200, 400, 800))
+    wght = 400 + 200 * (W - mid) / (mid - lo) if W < mid else 400 + 400 * (W - mid) / (hi - mid)
+    return dict(wght=wght, nw=AIRYK["nw"] + 0.75 * hv, capw=AIRYK["capw"] + 0.75 * hv,
                 sb=AIRYK["sb"] + 0.15 * min(d, 0) - 0.35 * hv, xh=round(AIRYK["xh"] + 0.25 * hv),
                 bold=hv / (WGHT[800] - W_TEXT))
 
@@ -255,10 +257,10 @@ def master(wght, opsz, ref, kern_pairs, italic=False, grade=0):
 
 
 def still_glyphs():
-    """Glyphs made only of finished outlines (tools/solid.py), which look the same at every weight and size."""
+    """Glyphs made only of finished outlines (tools/solid.py), which keep their width and place at every weight and size."""
     p = P(**dict(AIRYK, **weight_params(WGHT[400]), W=WGHT[400]))
     drawn = ((n, fn(p)[0]) for n, (_, fn) in G.items() if n not in GRID and n not in mm.MARKS and n not in COMPOSITE)
-    return {n for n, st in drawn if st and all(isinstance(s, Cut) for s in st)}
+    return {n for n, st in drawn if st and all(isinstance(s, Cut) and not s.letter for s in st)}
 
 
 def line_up(refs):

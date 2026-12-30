@@ -6,7 +6,7 @@ import math
 import extras
 from accents import _bounds, _shift, name_of
 from glyphs import S, Dot, clear, pr
-from more_alphabets import math_letter, params, lean, _leanarea
+from more_alphabets import PLAIN, drawn, math_letter, params, lean, _leanarea
 from more_arrows import _x, ar, block, hp, hw, mir, solid
 from more_drawn import calm
 from more_enclosed import _dashes, black, in_square, line, outlined, size
@@ -16,7 +16,7 @@ from more_maths import OR, r_
 from more_shapes import C, D, H, L, at, dia, dsc, half, inside, out, poly, rect, ring_, shape, sq, union
 from more_symbols import CAP, CAP_CUT, _hooked, add, gap, gapb, head, mk, rot, shaft, tick
 from more_technical import at_mid
-from solid import Area, disc, ink, soft
+from solid import SAME, Area, disc, ink, soft
 from symbols import arc, circle, xform
 
 middle = lambda st: (lambda b: (b[0] + b[2]) / 2)(_bounds(st))
@@ -89,7 +89,7 @@ outlined(0xFFFC, lambda P: (_obj_mono if getattr(P, "mono_room", None) else _obj
 
 def board(uv, cols, rows, w, h, first=0):
     """A checker board, black at the top left if first is 0."""
-    shape(uv, lambda: union(rect((x - cols / 2) * w, (rows / 2 - y - 1) * h, (x - cols / 2 + 1) * w, (rows / 2 - y) * h) for x in range(cols) for y in range(rows) if (x + y) % 2 == first))
+    shape(uv, lambda: union(rect((x - cols / 2) * w, (rows / 2 - y - 1) * h, (x - cols / 2 + 1) * w, (rows / 2 - y) * h) for x in range(cols) for y in range(rows) if (x + y) % 2 == first), look=SAME)
 
 
 board(0x2427, 5, 5, 104, 104); board(0x2428, 5, 7, 104, 104, 1); board(0x2429, 4, 8, 150, 92)
@@ -102,7 +102,7 @@ for _i in range(1, 9):
 
 # ================================================================ a letter: slanted long s with a small s
 _low = __import__("more_dialect")._low_sharp
-math_letter(0x1D6A6, ("text", "low_sharp", False, True), lambda R: (lambda P: ink(lean(_low(P), P.xh), P.W))(params(72)), lambda P: (None, "O", "O"))
+math_letter(0x1D6A6, ("text", "low_sharp", False, True), lambda R, weight=400: (lambda P: drawn("low_sharp", lean(_low(P), P.xh), P.W))(params(PLAIN[weight])), lambda P: (None, "O", "O"), redraw=True)
 
 # ================================================================ circles, squares and other shapes
 at_mid(0x1F1AE, lambda P: (lambda r: [circle(0, 0, r), S(-r, 0).L(r, 0), S(0, 0).L(0, -r)])(P.cap * 0.46), cap=CAP, w=0.85)

@@ -6,7 +6,7 @@ from more_pictures import _chess, bw, cover, pic
 import more_xiangqi as xiangqi
 from more_shapes import dsc, line, shape, union
 from glyphs import S
-from solid import Area, disc, poly, rect
+from solid import CUT, PACKED, Area, disc, poly, rect
 
 EDGE = 44                                                    # line width of the white pieces, as in more_pictures.py
 KINDS = ("king", "queen", "rook", "bishop", "knight", "pawn")
@@ -25,9 +25,9 @@ def centred(a):
 def piece(uv, kind, look, deg=0):
     """deg: turned clockwise."""
     if deg:
-        shape(uv, lambda: centred(centred(look(*_chess(kind))).rot(-deg)))
+        shape(uv, look=PACKED, fn=lambda: centred(centred(look(*_chess(kind))).rot(-deg)))
     else:
-        shape(uv, lambda: look(*_chess(kind)))
+        shape(uv, look=PACKED, fn=lambda: look(*_chess(kind)))
 
 
 for _i, _k in enumerate(KINDS):
@@ -53,7 +53,7 @@ def _hopper(look, deg=0):
 
 
 for _j, _look in enumerate(LOOKS):
-    shape(0x1FA48 + _j, lambda k=_look: _hopper(k)); shape(0x1FA4B + _j, lambda k=_look: _hopper(k, 90))
+    shape(0x1FA48 + _j, lambda k=_look: _hopper(k), look=PACKED); shape(0x1FA4B + _j, lambda k=_look: _hopper(k, 90), look=PACKED)
 
 
 # ---------------------------------------------------------------- a knight that also moves as another piece
@@ -81,7 +81,7 @@ def _knight_bishop():
     return a + band + rect(-110, -215, 140, -110), l
 
 
-bw(0x1FA51, 0x1FA4E, _knight_queen, EDGE); bw(0x1FA52, 0x1FA4F, _knight_rook, EDGE); bw(0x1FA53, 0x1FA50, _knight_bishop, EDGE)
+bw(0x1FA51, 0x1FA4E, _knight_queen, EDGE, look=PACKED); bw(0x1FA52, 0x1FA4F, _knight_rook, EDGE, look=PACKED); bw(0x1FA53, 0x1FA50, _knight_bishop, EDGE, look=PACKED)
 
 # ---------------------------------------------------------------- ferz, a ball with a cross; alfil, an elephant
 _stand = lambda: rect(-200, -310, 200, -235) + poly([(-150, -240), (150, -240), (110, -165), (-110, -165)])
@@ -98,9 +98,9 @@ def _alfil():
     return cover(a + trunk, tusk, 22), dsc(22).move(-70, 130) + pic(S(60, 180).C(10, 60, 30, -60, 130, -80).C(200, -60, 230, 20, 225, 70), w=30) + line((-30, -180), (190, -180), w=24)
 
 
-bw(0x1FA56, 0x1FA54, _ferz, EDGE); bw(0x1FA57, 0x1FA55, _alfil, EDGE)
+bw(0x1FA56, 0x1FA54, _ferz, EDGE, look=PACKED); bw(0x1FA57, 0x1FA55, _alfil, EDGE, look=PACKED)
 
 
 # ---------------------------------------------------------------- Chinese chess
 for _u in xiangqi.PIECES:
-    shape(_u, lambda u=_u: xiangqi.glyph(u))
+    shape(_u, lambda u=_u: xiangqi.glyph(u), **(dict(look=CUT, cut=True) if xiangqi.black(_u) else dict(look=PACKED, frame=True)))

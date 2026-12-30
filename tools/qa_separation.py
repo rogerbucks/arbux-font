@@ -18,8 +18,8 @@ Sizes are CSS px; the optical size axis follows the size (font-optical-sizing: a
 Run: python3 tools/qa_separation.py [--fonts build/var/X.ttf ...] [--sizes 11,16,...]
 Exit code 1 when anything fails that is not listed in tools/qa_separation_known.txt (glyph, font, sizes and a
 reason: accepted designs, or known issues still to fix). An entry excuses only its font and sizes.
-Solid pictures of the wide Unicode coverage (tools/solid.py: snowman, chess, maths alphabets) are one outline at every
-weight, so bold can't close anything in them. They are judged by eye, not here.
+Solid shapes of the wide Unicode coverage (tools/solid.py: snowman, chess, tiles, maths alphabets) follow the weight since 2026-12-30. Many
+are dense by nature, so they are compared with their own Regular: nothing joins or closes, and gaps keep SHAPE_KEEPS of their width.
 The report lists glyph, size, and what closed.
 build_all.py runs it after every build and stops on a new problem.
 """
@@ -31,6 +31,7 @@ from fontTools.ttLib import TTFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import glyphs  # noqa: F401  (fills NEW)
 from more_letters import NEW
+from more_grid import UPRIGHT
 from fontTools.varLib.models import normalizeValue, piecewiseLinearMap
 from fontTools.pens.basePen import BasePen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
@@ -95,6 +96,7 @@ def raster(gs, name):
     return surf.makeImageSnapshot().toarray()[:, :, 0] > 127
 
 
+SHAPE_KEEPS = 0.42  # solid shapes (tools/solid.py) are as open in Regular as their picture allows, judged by eye. ExtraBold keeps this share
 SPECK = 10       # units: enclosed spaces narrower than this (stroke joints) and specks smaller than this don't count
 
 
@@ -159,13 +161,41 @@ def _points(gs, n):
     return [op for op, _ in pen.value], np.array([p for _, pts in pen.value for p in pts if p is not None], float).reshape(-1, 2)
 
 
-def solid(ref, hv, n):
-    """One drawing at both weights. A slanted one may stand a unit further along, because letters are placed on whole units."""
-    (ops, a), (ops2, b) = _points(ref, n), _points(hv, n)
-    if ops != ops2 or a.shape != b.shape or not len(a):
-        return False
-    move = b - a
-    return bool(np.abs(move).max() <= 2 and np.ptp(move, axis=0).max() <= 1)
+def shape(small, big, n):
+    """A solid shape (tools/solid.py): the only drawings that are the same at every size. Letters of the maths alphabets stand closer together
+    in large text, so the whole drawing may stand further along."""
+    for gs, gt in zip(small, big):
+        (ops, a), (ops2, b) = _points(gs, n), _points(gt, n)
+        if ops != ops2 or a.shape != b.shape or not len(a):
+            return False
+        move = b - a
+        if np.ptp(move, axis=0).max() > 2 or np.abs(move).max() > 3 and n not in UPRIGHT:
+            return False
+    return True
+
+
+def open_in(ink):
+    """What must stay open of a solid shape in Regular: (parts, counters, most counters, gap, counter). A hairline of 8 units or less, such as where the
+    points of a star meet, is no gap: whether it shows depends on how the outline is rounded."""
+    p, h, gap, cnt = topology(ink); thick = np.pad(ink, 2)
+    p1, h1, _, _ = topology(ndimage.binary_dilation(thick, np.ones((3, 3))))
+    return min(p, p1), min(h, h1), max(h, h1), gap, cnt
+
+
+def closing(regular, bold, lim=37.5, keeps=SHAPE_KEEPS):
+    """What closes in the ExtraBold of a solid shape, from open_in(Regular) and topology(ExtraBold). lim: the narrowest gap at this size, in units."""
+    (pa, ha, most, gap0, cnt0), (pb, hb, gap, cnt) = regular, bold; why = []
+    if pb < pa:
+        why.append(f"{pa - pb} part(s) joined")
+    if hb < ha:
+        why.append(f"{ha - hb} counter(s) closed")
+    if hb > most:
+        why.append("parts touch and trap a new space")
+    if gap < min(lim, keeps * gap0):
+        why.append(f"gap {gap0:.0f} -> {gap:.0f} units")
+    if cnt < min(lim, keeps * cnt0):
+        why.append(f"space {cnt0:.0f} -> {cnt:.0f} units")
+    return why
 
 
 def check(font_path, sizes, names=None):
@@ -181,15 +211,23 @@ def check(font_path, sizes, names=None):
     loc = opsz(sizes[0])
     ref = vf.getGlyphSet(location={"wght": REF, "opsz": loc})
     hv = vf.getGlyphSet(location={"wght": min(HEAVY, axes["wght"].maxValue), "opsz": loc})
+    ends = [[vf.getGlyphSet(location={"wght": w, "opsz": o}) for w in (REF, min(HEAVY, axes["wght"].maxValue))] for o in (axes["opsz"].minValue, 16)]
     for n in order:
         wide = n.split(".")[0] in NEW
         judged = [s for s in sizes if s >= WIDE_FROM or not wide]
         a, b = (raster(ref, n), raster(hv, n)) if judged else (None, None)
-        if a is None or b is None or wide and (np.array_equal(a, b) or solid(ref, hv, n)):          # a solid picture, the same at every weight
+        if a is None or b is None or wide and np.array_equal(a, b):
             continue
-        pa, ha, _, _ = topology(a)
+        drawn = wide and shape(*ends, n); firm = drawn and open_in(a)
+        pa, ha, gap0, cnt0 = topology(a)
         pb, hb, gap, cnt = topology(b)
         for s in judged:
+            lim = MIN_PX.get(s, 0.6) * 1000.0 / s                   # screen px -> font units at this size
+            if drawn:
+                why = closing(firm, (pb, hb, gap, cnt), lim)
+                if why:
+                    fails.append((n, s, "; ".join(why)))
+                continue
             why = []
             if pb < pa:
                 why.append(f"{pa - pb} part(s) joined")
@@ -197,7 +235,6 @@ def check(font_path, sizes, names=None):
                 why.append(f"{ha - hb} counter(s) closed")
             if hb > ha:
                 why.append("parts touch and trap a new space")
-            lim = MIN_PX.get(s, 0.6) * 1000.0 / s                   # screen px -> font units at this size
             if gap < lim:
                 why.append(f"gap {gap * s / 1000:.2f}px")
             if cnt < lim:

@@ -2,7 +2,7 @@
 # What reaches outside the box at the left or right is cut off, so that a line runs on into the next cell.
 1CC00 / G 11 M 24 6 L 24 32 M 76 6 L 76 32 M 24 19 L 76 19 M 12 68 L 12 94 M 88 68 L 88 94 M 12 81 L 88 81 M 50 19 L 50 81 / go-kart, up
 1CC01 / G 11 <1CC00 100 0 1 1 90> / go-kart, right
-1CC02 / G 9 O 12 50 8 8 M 20 50 L 68 50 M 42 18 L 42 82 M 94 22 L 66 50 L 94 78 / stick figure, left
+1CC02 / G 9 O 13.5 50 8 8 M 21.5 50 L 68 50 M 42 18 L 42 82 M 94 22 L 66 50 L 94 78 / stick figure, left
 1CC03 / G 9 <1CC02 100 0 -1 1> / stick figure, right
 1CC04 / G 9 <1CC02 0 100 1 1 -90> / stick figure, down
 1CC08 / G 9 M 50 0 L 50 100 M 6 2 L 50 54 L 94 2 / antenna

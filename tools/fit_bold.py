@@ -56,7 +56,7 @@ class _Drawn:
     def draw(self, pen): pen.p.addPath(self.path)
 
 
-def ink(n, W, mono, italic=False):
+def ink(n, W, mono, italic=False, nd=2, dx=0):
     """The glyph as pixels, drawn as build_var and build_mono do at opsz 16."""
     p = PS[(W, mono, italic)]
     st, sw, like = g.G[n][1](p)[0], W, n
@@ -77,7 +77,7 @@ def ink(n, W, mono, italic=False):
         def closePath(self): path.close()
 
     vs.draw(vs.slim_contours(st, sw * extras.wscale(like, sw, mono=mono), regular=R * extras.wscale(like, R, mono=mono),
-                             slant=bv.SLANT if italic else 0), Pen(), nd=2)
+                             slant=bv.SLANT if italic else 0), Pen(), nd=nd, dx=dx)
     return qa.raster({n: _Drawn(path)}, n)
 
 

@@ -1,6 +1,6 @@
 """Game tiles: mahjong (U+1F000-1F02B) and dominoes (U+1F030-1F093), Unicode coverage batch 4.
 
-Solid shapes, one outline for every weight, upright in the italics too. Each tile is a list of layers (role, area): the glyph is
+Solid shapes whose lines follow the weight (weights.py), upright in the italics too. Each tile is a list of layers (role, area): the glyph is
 the layers put together, and LAYERS keeps them apart so that a colour version can paint each role differently.
 The Chinese characters are drawn here as lines on a grid from 0 to 100.
 Imported in glyphs.py after more_alchemy.py.
@@ -11,7 +11,7 @@ from more_alphabets import flow
 from more_grid import UPRIGHT
 from more_shapes import around, dia, dsc, shape, union
 from skeleton import S
-from solid import Area, disc, ink, rect, ringed, soft
+from solid import PACKED, Area, disc, ink, rect, ringed, soft
 
 LAYERS = {}                          # code point -> function returning [(role, Area), ...], drawn round (0, 0)
 
@@ -19,7 +19,7 @@ LAYERS = {}                          # code point -> function returning [(role, 
 def tile(uv, layers, y=None):
     """layers: a function returning the tile's layers. Roles: edge, ink, red, green, blue."""
     LAYERS[uv] = layers
-    shape(uv, lambda: union(a for _, a in layers()), y)
+    shape(uv, lambda: union(a for _, a in layers()), y, look=PACKED, frame=True)
     UPRIGHT.add(name_of(uv))
 
 
@@ -153,7 +153,7 @@ PIPS = {0: [], 1: [(0, 0)], 2: [(-1, 1), (1, -1)], 3: [(-1, 1), (0, 0), (1, -1)]
 def domino(top, bottom):
     """An upright domino: its rim, the line across the middle and the pips."""
     pips = [disc(x * _a, s * DL / 4 - s * 6 + y * _a, 37) for s, n in ((1, top), (-1, bottom)) for x, y in PIPS[n]]
-    return [("edge", block(DS, DL, 56, 36) + rect(-DS / 2 + 70, -14, DS / 2 - 70, 14)), *([("ink", union(pips))] if pips else [])]
+    return [("edge", block(DS, DL, 56, 36) + rect(-DS / 2 + 84, -14, DS / 2 - 84, 14)), *([("ink", union(pips))] if pips else [])]
 
 
 def lying(layers):

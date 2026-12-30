@@ -1,6 +1,6 @@
 """Musical notation (U+1D100-1D1EA), Unicode coverage batch 4: staves, clefs, notes, rests, signs, old and Kievan notation.
 
-Solid shapes: one outline for every weight, upright in the italics too, because notation is neither bold nor slanted. Drawn
+Solid shapes, upright in the italics too, because notation is not slanted. Their lines follow the weight (Roger, 2026-12-30). Drawn
 round (0, 0), which lands on the middle of the capitals. Notes are drawn round the middle of their head instead, which sits
 just above the baseline, so that stems, flags and articulation marks fit any head.
 
@@ -15,7 +15,7 @@ from more_grid import UPRIGHT
 from more_letters import B
 from more_shapes import around, comma6, dia, dsc, shape, union
 from skeleton import S
-from solid import Area, disc, frozen, ink, inside, poly, rect, reference, ringed
+from solid import SAME, Area, disc, frozen, ink, inside, poly, rect, reference, ringed
 
 SP = 146                                 # one staff space
 THIN, LINE, BOLD = 26, 40, 84            # line widths
@@ -23,20 +23,20 @@ HEAD_Y = 62                              # height of a note head's middle
 HEAD = 96                                # half the width of a note head
 
 
-def music(uv, fn, y=None):
-    shape(uv, fn, y)
+def music(uv, fn, y=None, **how):
+    shape(uv, fn, y, **how)
     UPRIGHT.add(name_of(uv))
 
 
-def note(uv, fn, half=HEAD):
+def note(uv, fn, half=HEAD, **how):
     """A sign that takes stems, flags and marks. half: from its left edge to the middle of the head."""
-    music(uv, fn, lambda R: HEAD_Y)
+    music(uv, fn, lambda R: HEAD_Y, **how)
     mm.NOTES[name_of(uv)] = half
 
 
 def mark(uv, cls, fn, y):
     """A combining sign, drawn round the middle of the note before it."""
-    mm.mark(uv, cls, frozen(uv, lambda R: fn().move(0, y(R))))
+    mm.mark(uv, cls, frozen(uv, lambda R: fn().move(0, y(R)), fit=False))
     UPRIGHT.add(name_of(uv))
 
 
@@ -161,9 +161,9 @@ _heads = [lambda: rect(-R_, -R_ * 0.85, R_, R_ * 0.85), lambda: poly([(-105, -88
           lambda: inside(S(-100, 30).C(-90, 110, 90, 110, 100, 30).L(0, -98).L(-100, 30))]
 _wide = (R_, 105, 98, 98, 105, 98, 108, 100)
 for _i, (_f, _w) in enumerate(zip(_heads, _wide)):
-    note(0x1D146 + 2 * _i, lambda f=_f: _outl(f()), _w); note(0x1D147 + 2 * _i, _f, _w)
+    note(0x1D146 + 2 * _i, lambda f=_f: _outl(f()), _w); note(0x1D147 + 2 * _i, _f, _w, look=SAME)
 note(0x1D156, lambda: (lambda a: a + a.mirror())(pen(((-45, 95), (-88, 45), (-88, -45), (-45, -95)), w=30)), 103)
-note(0x1D157, _void); note(0x1D158, _black)
+note(0x1D157, _void); note(0x1D158, _black, look=SAME)
 note(0x1D15A, lambda: _outl(rect(-80, -60, 80, 420)), 80); note(0x1D15B, lambda: rect(-80, -60, 80, 420), 80)
 _whole = lambda: disc(0, 0, 138, 76) - disc(0, 0, 78, 46).rot(-55)
 note(0x1D15C, lambda: _whole() + union(_bar(s * x, 24, -105, 105) for s in (1, -1) for x in (152, 200)), 212); note(0x1D15D, _whole, 138)
@@ -250,7 +250,7 @@ music(0x1D1B4, lambda: ringed(0, 0, 125, 36) + _plus(200, 36)); music(0x1D1B5, l
 _box = lambda a: rect(-a, 42, a, 92) + rect(-a, -92, a, -42) + _bar(-a + 14, 28, -125, 125)
 music(0x1D1B6, lambda: _box(220) + _bar(206, 28, -125, 400), lambda R: 130); music(0x1D1B7, lambda: _box(125) + _bar(111, 28, -125, 400), lambda R: 130); music(0x1D1B8, lambda: _box(125) + _bar(111, 28, -125, 125), lambda R: 130)
 _diam, _open = (lambda: dia(108, 0.78)), (lambda: dia(108, 0.78).outline(30))
-note(0x1D1B9, _open, 84); note(0x1D1BA, _diam, 84)
+note(0x1D1B9, _open, 84); note(0x1D1BA, _diam, 84, look=SAME)
 
 
 def mensural(head, n):

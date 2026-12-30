@@ -158,7 +158,7 @@ def shorter(path, k):
 
 def line_room(name, st, W):
     """Widest a glyph's centre lines may be: the cell less its sides and one stroke. Characters of the wide Unicode coverage
-    count the stroke they are really drawn with, and solid pictures have none, so those stay the same at every weight."""
+    count the stroke they are really drawn with. Solid pictures (tools/solid.py) have none: they are finished outlines, as large in every weight."""
     if all(isinstance(s, Cut) for s in st):
         W = 0
     elif name.split(".")[0] in NEW or name == "perthousand":

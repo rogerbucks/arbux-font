@@ -18,6 +18,7 @@ Original open font family: Arbux Sans, Mono, Easy Read, Narrow, Math, Joined, Mi
 - Clear in small text on a screen (letter width in whole pixels, open gaps in small bold): `python3 tools/qa_small.py`, a few seconds. It runs in the full build.
 - Letters follow the design language (`docs/design-language.md`): `python3 tools/qa_language.py`, 15 seconds, no build needed. Run it after any change to a drawing. `python3 tools/make_language.py` writes the page.
 - Characters that share a shape match: `python3 tools/qa_shapes.py`. It runs in the full build. After a redraw, `--map` rewrites `docs/shape-map.md`. A difference on purpose needs its reason in `WHY`.
+- After a new or changed solid shape (tiles, chess, music, maths alphabets: `frozen()` in `tools/solid.py`): `python3 tools/fit_solid.py`, three minutes, before a build. It writes how bold each can get in `tools/solid_caps.json`.
 - One overseas script, built and checked as GitHub does it: `python3 tools/check_script.py <name>`. Add `--save` when its set of characters changed: it updates `docs/preview-characters.txt`.
 - Preview fonts are downloads, never committed: `python3 tools/previews.py get` puts the newest set in `preview/`. The Previews workflow builds a new set every night from `main`, or when run by hand.
 - Hidden, swapped or altered characters: `python3 tools/qa_integrity.py`. It fails if `fonts/` differs from what `tools/` builds.

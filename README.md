@@ -154,7 +154,7 @@ computers, and full-width letters.
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | Strokes, in code | | Every weight and size | | By computer, on every change | | By eye, then by readers | | For everyone |
 
-Every glyph is drawn as centre-line strokes in `tools/`, and the build gives those strokes their thickness. One drawing gives every weight.
+Every glyph is drawn as centre-line strokes in `tools/`, and the build gives those strokes their thickness. One drawing gives every weight. Tiles, chess pieces, music and other solid signs get lighter and bolder too: their edges move instead.
 The design is original from the first line: other fonts are measured for comparison, never copied.
 
 ## Where to find things
