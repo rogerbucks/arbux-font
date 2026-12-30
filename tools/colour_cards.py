@@ -10,11 +10,12 @@ from more_tiles import LAYERS
 
 TALL = 1.18                                   # as high as a capital, so that the ranks read in a line of text; 🃏 has the same size
 FIT = 0.74                                    # from the card of Arbux Sans to card()
+FACE = 0.80                                   # the same for a rank and its suit: the rim is thinner here
 
 
 def coloured(uv):
     role, a = LAYERS[uv]()[1]
-    return sized([card(), on(a.scale(FIT), role)], TALL)
+    return sized([card(), on(a.scale(FACE), role)], TALL)
 
 
 for _suit in (0x1F0A0, 0x1F0B0, 0x1F0C0, 0x1F0D0):
@@ -25,7 +26,7 @@ gold = lambda h, y: bit(mc.centred(mc.star(), h, y).scale(FIT), "yellow", 26)
 e("\U0001F0A0", lambda: sized([card(), on(mc.back().scale(FIT), "blue")], TALL))
 e("\U0001F0E0", lambda: sized([card(), gold(440, 0)], TALL))
 for _n in range(1, 22):
-    e(chr(0x1F0E0 + _n), lambda n=_n: sized([card(), on(mc.rank(str(n)).scale(FIT), "ink"), gold(310, mc.DOWN)], TALL))
+    e(chr(0x1F0E0 + _n), lambda n=_n: sized([card(), on(mc.rank(str(n)).scale(FACE), "ink"), gold(270, mc.DOWN * FACE / FIT)], TALL))
 
 
 def joker(**to):

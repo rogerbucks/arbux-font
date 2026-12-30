@@ -37,6 +37,7 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **More languages in Easy Read and Narrow:** 169 rarer letters of living languages, such as Ɓ ɗ ƭ in Fula and ɣ ʋ in Ewe. Web pages load them only when they are used.
 - **Rare bold letters as dark as the others:** Ɣ ɣ ɬ ǥ ⱥ Ҵ ҵ and other letters of living languages were too pale in Bold and ExtraBold. Only the line struck through a letter stays a little lighter.
 - **Clear signs in Arbux Micro:** *, ", &, @, ©, ½ and about 40 others were lumps of pixels. They are redrawn pixel by pixel.
+- **Playing cards with room to breathe:** the rank stood almost against the top edge. Rank and suit now have even space around them, in one colour and in colour, and the star on tarot cards has five even points.
 - **Ɋ and ɋ have their own shape.** Ɋ looked the same as Q.
 - **† and ‡ are raised,** like the asterisk.
 - **Arbux Joined is redrawn** with the upright, narrower letters of semi-joined school handwriting. The joins are a little lighter than the letters and end where the pen starts the next letter. r joins on, and f has no tail. Letters of one language, such as ß, þ, æ, œ and ł, follow the handwriting taught in that country's schools.

@@ -6,22 +6,22 @@ of rows of pips or portraits, which close up at the size of text.
 Imported in glyphs.py after more_music.py.
 """
 from more_enclosed import DIGITS
-from more_letters import B
 from more_music import letters
 from more_tiles import block, tile
-from more_shapes import union
+from more_shapes import star as five, union
 from skeleton import S
-from solid import disc, ink, inside, rect, reference, soft
+from solid import disc, ink, inside, rect, soft
 
 CW, CH = 580, 800
-UP, DOWN = 190, -192                     # the middle of the upper and the lower half
+UP, DOWN = 163, -171                     # the middle of the rank and of the suit: about 60 clear of the rim, above and below, and as much between them
+SUIT, STAR = 262, 250                    # how high a suit is, and the star of a trump
 RANKS = ["A", *map(str, range(2, 11)), "J", "C", "Q", "K"]          # C: the knight (cavalier)
 _rim = lambda: ("edge", block(CW, CH))
 
 
 def rank(text):
     """A number or a letter for the upper half of a card."""
-    return letters([DIGITS[int(c)] if c.isdigit() else c for c in text], 284, 60, 0, 72 if len(text) > 1 else 0).move(0, UP)
+    return letters([DIGITS[int(c)] if c.isdigit() else c for c in text], 250, 56, 0, 72 if len(text) > 1 else 0).move(0, UP)
 
 
 def centred(a, h, y):
@@ -31,7 +31,8 @@ def centred(a, h, y):
 
 
 def star():
-    return ink(B(0x2605, reference()), 60)
+    """★ with even points, like the sign itself."""
+    return five(5, 270, 0.44).grow(28)
 
 
 def heart():
@@ -49,7 +50,7 @@ CLUB = lambda: union(disc(x, y, 76) for x, y in ((0, 84), (-86, -34), (86, -34))
 SUITS = ((0x1F0A0, SPADE, "ink"), (0x1F0B0, heart, "red"), (0x1F0C0, DIAMOND, "red"), (0x1F0D0, CLUB, "ink"))
 for _first, _suit, _role in SUITS:
     for _i, _r in enumerate(RANKS):
-        tile(_first + 1 + _i, lambda r=_r, s=_suit, c=_role: [_rim(), (c, rank(r) + centred(s(), 280, DOWN))])
+        tile(_first + 1 + _i, lambda r=_r, s=_suit, c=_role: [_rim(), (c, rank(r) + centred(s(), SUIT, DOWN))])
 
 
 # ================================================================ jokers: a fool's cap, its three points hanging down with bells
@@ -91,4 +92,4 @@ def back():
 tile(0x1F0A0, lambda: [_rim(), ("blue", back())])
 tile(0x1F0E0, lambda: [_rim(), ("ink", centred(star(), 400, 0))])           # the fool is the star alone
 for _n in range(1, 22):
-    tile(0x1F0E0 + _n, lambda n=_n: [_rim(), ("ink", rank(str(n)) + centred(star(), 262, DOWN))])
+    tile(0x1F0E0 + _n, lambda n=_n: [_rim(), ("ink", rank(str(n)) + centred(star(), STAR, DOWN))])
