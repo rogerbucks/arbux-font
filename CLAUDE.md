@@ -7,6 +7,14 @@ Original open font family: Arbux Sans, Mono, Easy Read, Narrow, Math, Joined, Mi
 - Outstanding work: GitHub issues, in the milestones Next version, 1.0 and Later. Open one, with a "Done when" line, for anything found and not fixed. Put `Fixes #<number>` in the pull request that finishes it.
 - Wiki: edit `wiki/`, never the wiki on GitHub. A merge to `main` publishes it.
 
+## Board card
+Keep the issue's card on the project board current. Add a label, and `project-status.yml` moves the card and removes the label:
+- `assessing`: as soon as you pick up the issue, before reading the code.
+- `awaiting-feedback`: when a question for Roger holds the issue up. Ask the question too, because the label does not.
+- `in-progress`: when Roger has answered and work resumes. Opening a pull request that says `Fixes #<number>` also does this.
+
+`gh api -X POST repos/{owner}/{repo}/issues/N/labels -f 'labels[]=assessing'`
+
 ## Commands
 - Install if missing: `uv pip install --system --break-system-packages -r requirements.txt`. skia also needs the system package `libegl1`.
 - Full build: `python3 tools/build_all.py`. It takes about 10 minutes, so run it in the background.
