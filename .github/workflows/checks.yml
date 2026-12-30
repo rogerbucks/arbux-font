@@ -108,7 +108,8 @@ jobs:
       - &install
         name: Install the font tools
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 fonts-dejavu-core fonts-liberation
+          sudo apt-get update -qq || true    # a source that we do not use may be down
+          sudo apt-get install -y -qq libegl1 libgl1 fonts-dejavu-core fonts-liberation
           pip install -q -r requirements.txt
       - name: Build Sans, Sans Italic, Mono and Mono Italic side by side
         run: |
@@ -192,7 +193,7 @@ jobs:
           - name: Colour emoji build and pass their checks
             run: >-
               python tools/build_colour.py && python tools/qa_colour.py && python tools/qa_integrity.py colour &&
-              fontbakery check-universal --succinct -x fontdata_namecheck -l FAIL -e FAIL build/colour/ArbuxColour-Regular.ttf
+              fontbakery check-universal --succinct -x fontdata_namecheck -l FAIL -e FAIL build/colour/ArbuxColour-Regular.ttf && fontbakery check-universal --succinct -x fontdata_namecheck -l FAIL -e FAIL "build/colour/ArbuxColour[wght].ttf"
           - name: README pictures match the fonts
             run: python tools/make_readme.py --check
           - name: Look-alike letters

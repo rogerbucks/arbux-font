@@ -29,7 +29,7 @@ VARIABLE = [f"{f}{i}[opsz,wght]" for f in ("ArbuxSans", "ArbuxMono", "ArbuxEasyR
 VARIABLE += ["ArbuxJoined[wght]"]
 STATIC = [f"{f}-{style_name(w, i)}" for f in ("ArbuxSans", "ArbuxMono", "ArbuxEasyRead", "ArbuxNarrow", "ArbuxJoined") for i in (False, True) if not (i and f == "ArbuxJoined") for _, w in weights(f)]
 STATIC += ["ArbuxMicro-Regular", "ArbuxMath-Regular"]
-COLOUR = "ArbuxColour-Regular"
+COLOUR = "ArbuxColour[wght]"
 INSTALL = f"""Arbux {VERSION}
 
 {{what}}
@@ -117,7 +117,7 @@ Keep the folders and file names as they are, so the stylesheet can find them.
 variable/  the fonts arbux.css uses, in every weight and size. The file without a group name has the everyday characters. The others:
 {groups}
 static/    one file per weight, without the rarer letters and symbols, for tools that can't use variable fonts.
-colour/    Arbux Colour, every emoji in one file. A page that has no emoji doesn't download it.
+colour/    Arbux Colour, every emoji: one file for Regular, one for the other weights. A page that has no emoji downloads neither.
 arbux-zoom.js  optional, for apps that zoom: it picks the letter design that suits the size on screen.
 """
 

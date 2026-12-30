@@ -6,7 +6,7 @@ tiles keep the colours named there. The circles have the colours of a real set, 
 import more_xiangqi
 from colour_activities import card
 from colour_cards import FIT, TALL
-from colour_kit import box, body, disc, e, on, rect, sized
+from colour_kit import box, body, disc, e, on, rect, sized, still
 from more_tiles import DL, DS, LAYERS, PIPS, _COINS, _a, coin
 
 # ================================================================ mahjong
@@ -39,7 +39,7 @@ def half(s, n):
 
 def domino(top, bottom, deg):
     parts = [blank(), on(rect(-DS / 2 + 70, -14, DS / 2 - 70, 14).scale(K), "ink")]
-    parts += [on(p, PIP[n]) for s, n in ((1, top), (-1, bottom)) for p in half(s, n)]
+    parts += [still(p, PIP[n]) for s, n in ((1, top), (-1, bottom)) for p in half(s, n)]
     return sized([(p[0], p[1].rot(deg), *p[2:]) for p in parts], TALL)
 
 
