@@ -235,6 +235,18 @@ stay in force where these don't change them.
 - 💡 **Claude:** watch thin strokes at small sizes, because the default is fairly light.
 - 💡 **Claude, 2026-12-28 (review of 0.500):** shapes that change unevenly between weights. fontTools' check flags 12 in Sans (ѵ, ⑮, ⋐ ⋑ ⋒ ⋓, 🆠 and five rare phonetic and sign letters). Each was drawn at 400, 500, 550, 600, 650, 700 and 800: none shows a kink or a thin spot. Nothing was changed.
 - ✅ **Roger, 2026-12-22 (book test, Option 3):** Sans is slightly bolder at every size. Regular looks as the old 440 did (stroke 72, was 66) and Light as the old 240; ExtraBold is unchanged and the weights between follow. Mono matches Sans (✅ Roger, 2026-12-22: "Yes, match Sans"), keeping its fixed character width.
+- ✅ **Roger, 2026-12-30:** every set of characters follows the weight, not only letters and figures. "Is there any reason that numbers, symbols, edges etc
+  shouldn't be glyph based with weight levels?" There was none. 🚧 **In progress:** the fonts still draw the sets below in one weight until this line says otherwise.
+
+  | Set | From Light to ExtraBold | Decided by |
+  |---|---|---|
+  | Mahjong tiles, dominoes, playing cards | Lighter than today in Light and Regular, bolder in Bold | ✅ Roger, 2026-12-30 |
+  | Chess, music, hexagrams and similar signs | The same | ✅ Roger, 2026-12-30 |
+  | Stars, weather, ornaments, arrows, shapes | Where they have lines. A solid shape has no line to thicken | ✅ Roger, 2026-12-30 |
+  | Mathematical alphabets | They move together: bold 𝐀 is clearly bolder than plain 𝖠 at every weight, so each still reads as itself | ✅ Roger, 2026-12-30 |
+  | Pictures and blocks of old computers | Lines get bolder and still join up with their neighbours | ✅ Roger, 2026-12-30 |
+  | Solid blocks of old computers | No change: they fill their part of the cell exactly | 💡 Claude's reading of the row above |
+  | Arbux Colour | Weights too, as the last step. Bold outlines must leave the colours clear | ✅ Roger, 2026-12-30 |
 
 ## 5. Spacing and size
 
@@ -367,15 +379,16 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - 💡 **Claude, 2026-12-26:** dots inside a sign grow a third as fast as its lines in bold, so that they stay clear of them.
 - 💡 **Claude, not included in Sans and Mono:** emoji pictures (🌍 🚗), which Arbux Colour has, and the sets that are preview fonts of their own, such as
   Byzantine music, Znamenny chant and Siyaq numbers.
-- 💡 **Claude, 2026-12-24:** music and tiles keep one weight and stay upright in italics. A note written as head, stem and flag is drawn
+- 💡 **Claude, 2026-12-24:** music and tiles stay upright in italics. They kept one weight until Roger's decision of 2026-12-30 (section 4). A note written as head, stem and flag is drawn
   as one note. Alchemy signs and full-width letters get bolder and lean like text.
 - 💡 **Claude, 2026-12-24:** a full-width character is one em wide in Sans and exactly two cells in Mono, so columns stay in line.
 - 💡 **Claude, 2026-12-24:** the tiles are drawn in one colour in Sans and Mono. Their drawings name each part (frame, sign, dots) in `LAYERS` of
   `tools/more_tiles.py`, which Arbux Colour paints.
-- 💡 **Claude:** the mathematical alphabets mean something by their weight and slant, so each looks the same in every font: they never
-  get bolder or lean. Arbux has no serifs, so its "sans-serif" maths letters share the plain maths drawings. Script letters are one flowing line,
+- 💡 **Claude:** the mathematical alphabets mean something by their weight and slant, so they never lean with the text. ✅ **Roger, 2026-12-30:** they
+  do get bolder with it, all together, so that bold and plain stay apart (section 4). Arbux has no serifs, so its "sans-serif" maths letters share the plain maths drawings. Script letters are one flowing line,
   black letter is a broad pen, and double-struck letters double their main stroke.
-- 💡 **Claude:** solid pictures (stars, ornaments, chess, weather) keep one weight in every font, which keeps the files small.
+- ✅ **Roger, 2026-12-30:** stars, ornaments, chess and weather follow the weight where they have lines (section 4). This replaces Claude's choice of one weight, made
+  to keep the files small.
 - 💡 **Claude:** coloured circles and squares (🟥 🟦 🟩) are drawn in one colour with the hatching that heralds use: red upright lines,
   blue level lines, green and purple slanted lines, yellow dots, orange dots and lines, brown crossed lines.
 - 💡 **Claude, 2026-12-23:** ♥ and ❤ are now smooth curves. The old ones were made of short straight pieces.
@@ -401,7 +414,7 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger, 2026-12-25:** the playing cards have colour. Hearts and diamonds are red, spades and clubs dark, and tarot trumps have a gold
   star. In Sans and Mono they stay in one colour.
 - 💡 **Claude, 2026-12-25:** coloured cards, 🃏 included, are as high as a capital letter, so that the ranks read in a line of text.
-- 💡 **Claude:** one weight, never slanted. In bold the outline would swallow the colour.
+- 💡 **Claude:** never slanted. ✅ **Roger, 2026-12-30:** weights here too, as the last step (section 4). It had one weight, because a bold outline can swallow the colour.
 - 💡 **Claude:** the format is COLR version 0, because Safari can't show version 1. Apps without colour fonts show a one-colour drawing. For a
   country's flag that is its two letters.
 - 💡 **Claude:** the outline follows the text colour, so every emoji shows on light and dark. Details inside a colour use a fixed dark ink.
