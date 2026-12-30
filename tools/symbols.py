@@ -89,6 +89,7 @@ def xform(strokes, sx, sy, dx, dy):
         if isinstance(s, Dot):
             out.append(Dot(s.x * sx + dx, s.y * sy + dy, s.r * min(sx, sy)))
         else:
+            if sx * sy < 0: s.cut = -getattr(s, "cut", 0.0)
             s.p.transform(mt); out.append(s)
     return out
 

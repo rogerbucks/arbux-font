@@ -45,7 +45,8 @@ The fifteen rules behind every drawing, with pictures: [design-language.md](desi
 | d | No foot in Sans, Mono, Narrow and Math. A small tail in Easy Read and with `ss01` | ✅ |
 | q | Flicks up at 45 degrees from a sharp point, with a little air beside the stem: 5% in Regular, 10% in ExtraBold | ✅ |
 | i j | A large dot, high enough to see on its own | ✅ |
-| e | In bold the tail ends lower, so its opening stays open | 💡 |
+| e | The leg turns up towards the bar and stops with a clear gap. The bar stays at the same height in every weight, and is thinner than the other strokes in bold | ✅ |
+| s S | The top stands in the middle over the bottom, not to the left of it | ✅ |
 | f t | Bars move down as the weight grows. Bar ends stay square | ✅ |
 | ß | Open, so it doesn't read as B | ✅ |
 | Q | The leg goes right through the bowl at 45 degrees, and leans with the italic | ✅ |

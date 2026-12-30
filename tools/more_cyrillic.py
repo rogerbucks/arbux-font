@@ -105,7 +105,7 @@ mm.alone(0xA67F, lambda P: _shift(_payerok(P), 0, P.cap * 0.62))
 
 # ---------------------------------------------------------------- Abkhaz and Ossetic of the 1800s
 pair(0xA680, "D", "D", lambda P: scripts.De(P) + [S(P.capw * 0.52, cm(P)["C"]).L(P.capw * 0.52, P.cap * 1.16)])
-pair(0xA682, "O", "O", lambda P: (lambda st: st + [S(x1(st) - P.capw * 0.10, P.cap * 0.74).L(x1(st) - P.capw * 0.02, P.cap * 1.06)])(B("S", P)))
+pair(0xA682, "O", "O", lambda P: (lambda st: st + [S(x1(st) - P.capw * 0.07, P.cap * 0.74).L(x1(st) - P.capw * -0.01, P.cap * 1.06)])(B("S", P)))
 pair(0xA684, "O", "D", lambda P: (lambda z: z + _shift([S(0, P.cap * 0.52).L(P.capw * 0.40, P.cap * 0.52), S(P.capw * 0.40, P.w).L(P.capw * 0.40, cm(P)["C"]), S(P.capw * 1.10, cm(P)["C"]).L(P.capw * 0.40, P.cap * 0.52).L(P.capw * 1.10, P.w)], x1(z) - P.capw * 0.10))(scripts.Ze(P)))
 pair(0xA686, "S", "S", lambda P: (lambda w: [S(0, cm(P)["C"]).L(0, P.cap * 0.56).C(0, P.cap * 0.40, w * 0.12, P.cap * 0.36, w * 0.26, P.cap * 0.36).L(w, P.cap * 0.36), S(w / 2, cm(P)["C"]).L(w / 2, P.cap * 0.36), S(w, cm(P)["C"]).L(w, P.w)])(P.capw * 1.24))
 _curl_tail = lambda P, x: S(x, P.w).C(x + P.nw * 0.42, P.w * 0.4, x + P.nw * 0.44, P.desc * 0.92, x + P.nw * 0.04, P.desc * 0.92).C(x - P.nw * 0.24, P.desc * 0.92, x - P.nw * 0.24, P.desc * 0.44, x + P.nw * 0.02, P.desc * 0.46)

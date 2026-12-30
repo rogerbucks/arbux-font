@@ -68,14 +68,16 @@ def adjust(strokes, p, W, wght, small, slant=0.0, still=0):
         if isinstance(s, Dot):
             e = Dot(s.x, s.y / k, s.r); e.tall = 1 / k; out.append(e); continue
         mark = i >= len(strokes) - still; up = skia.Matrix(); up.setSkew(-lean, 0, 0, p.xh / 2); path = skia.Path(s.p); path.transform(up)
-        b = path.computeTightBounds(); lo, hi = b.top(), b.bottom(); mid = (lo + hi) / 2
-        bend = [] if mark or hi - lo < 60 else rounds(path, stops)
+        side = getattr(s, "flush", 0); less = side * w * (1 - s.wf)                 # the edges of a thin bar and of the thicker stroke drawn after it stay level
+        beside = skia.Path(strokes[i + 1].p if side else s.p); beside.transform(up)
+        b = beside.computeTightBounds(); lo, hi = b.top(), b.bottom(); mid = (lo + hi) / 2
+        bend = [] if mark or hi - lo < 60 else rounds(beside, stops)
 
         def y_of(y):
-            z = y + d if mark else level(y)
+            y -= less; z = y + d if mark else level(y)
             for h, way in bend:
                 if (y - mid) * way > 0: z += way * OVER * min(1, (y - mid) / (h - mid))
-            return z
+            return z + less * k
         new = skia.PathBuilder(); at = lambda q: skia.Point(q.x() + lean * (y_of(q.y()) - q.y()) + lean * (q.y() - p.xh / 2), y_of(q.y()) / k)
         for verb, q in path:
             q = [at(v) for v in q]

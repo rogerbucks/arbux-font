@@ -376,7 +376,7 @@ def _classify(runs, solid, tan):
     return out
 
 
-def _cap(p, t, w, r, kind, other, option, tan):
+def _cap(p, t, w, r, kind, other, option, tan, cut=0.0):
     """Stroke end at p facing t, from the left edge to the right edge.
     Returns (first point, ops, first point is off the plain edge, last point is off the plain edge)."""
     n = (-t[1], t[0])
@@ -439,6 +439,7 @@ def _cap(p, t, w, r, kind, other, option, tan):
         return x[0], [("Q", x[1], x[2]), ("Q", x[3], x[4]), ("L", y[4]), ("Q", y[3], y[2]), ("Q", y[1], y[0])], True, True
     if kind == SQUARE:
         d = _square_cut(t, tan)
+        if cut: a = math.radians(cut); d = (d[0] * math.cos(a) - d[1] * math.sin(a), d[0] * math.sin(a) + d[1] * math.cos(a))
         (c1, u1), (c2, u2) = corner(n, d, r), corner(neg, d, r)
         if option and heavy:                                # no further up or down than the round end reached
             back = (w - r) * (max(0.0, 1 + option) if option < 0 else 1 - option * min(1.0, (1 - abs(t[0])) / abs(t[1])))
@@ -569,14 +570,16 @@ def _slim(strokes, W, corner, tan):
     out = []
     parts = []                                              # (stroke, runs, ring) or a Dot
     pf = []                                                 # width factor of each part (S.wf)
+    pc = []                                                 # how far the cut of its last end is turned (S.cut)
     for s in strokes:
         if isinstance(s, (Dot, Fill)):
-            parts.append(s); pf.append(1.0)
+            parts.append(s); pf.append(1.0); pc.append(0.0)
         else:
             sub = [_stroke_runs(sp) for sp in _split_moves(s.p)]
-            parts += sub; pf += [getattr(s, "wf", 1.0)] * len(sub)
+            parts += sub; pf += [getattr(s, "wf", 1.0)] * len(sub); pc += [0.0] * (len(sub) - 1) + [getattr(s, "cut", 0.0)] * bool(sub)
     flat = [(k, run) for k, x in enumerate(parts) if not isinstance(x, (Dot, Fill)) and not x[1] for run in x[0]]
     fw = [pf[k] for k, x in enumerate(parts) if not isinstance(x, (Dot, Fill)) and not x[1] for run in x[0]]
+    cuts = [pc[k] if run is x[0][-1] else 0.0 for k, x in enumerate(parts) if not isinstance(x, (Dot, Fill)) and not x[1] for run in x[0]]
     solid = [x[0][0] for x in parts if not isinstance(x, (Dot, Fill)) and x[1]]
     if _PLAN is None or _PLAN.recording:
         kinds = _decide(_classify(flat, solid, tan))
@@ -594,7 +597,7 @@ def _slim(strokes, W, corner, tan):
         run = flat[i][1]
         kind, other, option = kinds[i, end]
         return _cap(run[-1][-1] if end else run[0][1], facing((i, end)), w * fw[i], corner / 2 * fw[i], kind,
-                    facing(other) if other else None, option, tan)
+                    facing(other) if other else None, option, tan, cuts[i] if end else 0.0)
 
     i = 0
     for x, f in zip(parts, pf):
