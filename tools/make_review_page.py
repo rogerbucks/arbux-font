@@ -27,6 +27,7 @@ GROUPS = ["Everyday", "Greek and Cyrillic", "Symbols", "Rare letters", "Emoji in
 WEB = {"Music": "Music", "Tiles": "Tiles and cards", "Chess": "Chess", "Computers": "Old computers", "Counting": "Counting signs", "Alchemy": "Alchemy", "FullWidth": "Full-width letters"}
 EMOJI = {"smileys": "Smileys", "people": "People", "nature": "Animals and nature", "food": "Food and drink", "travel": "Travel and places", "activities": "Activities",
          "objects": "Objects", "symbols": "Signs", "flags": "Flags"}
+COLOUR = (("colour.woff2", "400"), ("colour-weights.woff2", "200 399"), ("colour-weights.woff2", "401 800"))      # Regular has a file of its own, as in web/arbux.css
 EVERYDAY = {"Capitals": "Capitals", "Small letters": "Small letters", "Figures": "Figures", "Punctuation and signs": "Punctuation", "Symbols": "Everyday signs",
             "Accented letters": "Accented letters", "Other letters": "Other letters"}
 SHAPES = {"ss01": "Clearer b d p q (ss01)", "ss02": "Printed a (ss02)", "zero": "Slashed zero", "case": "Beside capitals", "tnum": "Figures of one width", "pnum": "Figures of their own width",
@@ -62,7 +63,8 @@ def faces(made):
         for slope, parts in slopes.items():
             for name, _, part, cps in sorted(parts, key=lambda x: x[2] != ""):
                 css.append(f"@font-face{{font-family:R-{key}{slope};src:url({name}) format('woff2');font-weight:200 800;font-display:block;unicode-range:{css_range(cps)}}}")
-    return "\n".join(css) + "\n@font-face{font-family:R-colour;src:url(fonts/colour.woff2) format('woff2');font-display:block}\n@font-face{font-family:Page;src:url(fonts/sans.woff2) format('woff2');font-weight:200 800;font-display:swap}\n"
+    colour = "\n".join(f"@font-face{{font-family:R-colour;src:url(fonts/{f}) format('woff2');font-weight:{w};font-display:block}}" for f, w in COLOUR)
+    return "\n".join(css) + "\n" + colour + "\n@font-face{font-family:Page;src:url(fonts/sans.woff2) format('woff2');font-weight:200 800;font-display:swap}\n"
 
 
 def heading(u):
@@ -152,7 +154,8 @@ def other_shapes(made):
 
 def emoji_sets():
     """Every emoji, from the list the colour font is built from, then the single characters it adds."""
-    font = f"{ROOT}/fonts/colour/ArbuxColour-Regular.woff2"; shutil.copy(font, f"{OUT}/fonts/colour.woff2"); sets = {k: [] for k in EMOJI}; seen = set()
+    font = f"{ROOT}/fonts/colour/ArbuxColour-Regular.woff2"; shutil.copy(font, f"{OUT}/fonts/colour.woff2"); shutil.copy(f"{ROOT}/fonts/colour/ArbuxColour[wght].woff2", f"{OUT}/fonts/colour-weights.woff2")
+    sets = {k: [] for k in EMOJI}; seen = set()
     for line in open(f"{HERE}/colour_emoji.txt", encoding="utf8"):
         if line[0] == "#": continue
         cps, group, name = line.rstrip("\n").split(";"); cps = [int(c, 16) for c in cps.split()]; seen.update(cps if len(cps) == 1 else ())
