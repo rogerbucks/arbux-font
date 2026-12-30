@@ -30,6 +30,7 @@ VARIABLE += ["ArbuxJoined[wght]"]
 STATIC = [f"{f}-{style_name(w, i)}" for f in ("ArbuxSans", "ArbuxMono", "ArbuxEasyRead", "ArbuxNarrow", "ArbuxJoined") for i in (False, True) if not (i and f == "ArbuxJoined") for _, w in weights(f)]
 STATIC += ["ArbuxMicro-Regular", "ArbuxMath-Regular"]
 COLOUR = "ArbuxColour[wght]"
+COLOUR_REGULAR = "ArbuxColour-Regular"              # web only: Regular alone, half the size
 INSTALL = f"""Arbux {VERSION}
 
 {{what}}
@@ -143,6 +144,7 @@ def main(argv=None):
     otf = [(f"{st}/{n}.otf", f"{n}.otf") for n in STATIC]
     web = [(s[:-4] + ".woff2", d[:-4] + ".woff2") for s, d in ttf]
     web += [(f"{var}/{x}.woff2", f"variable/{x}.woff2") for n in VARIABLE if "Joined" not in n for _, x in parts(n)]
+    web.append((f"{bv.ROOT}/build/colour/{COLOUR_REGULAR}.woff2", f"colour/{COLOUR_REGULAR}.woff2"))
     src = [(p, os.path.relpath(p, f"{ROOT}/build/sources")) for p in
            sorted(glob.glob(f"{ROOT}/build/sources/**/*", recursive=True)) if os.path.isfile(p)]
     missing = [s for s, _ in ttf + otf + web if not os.path.exists(s)] + ([] if src else ["build/sources"])
