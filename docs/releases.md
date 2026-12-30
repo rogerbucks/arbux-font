@@ -32,12 +32,12 @@ Each zip carries the licence. The TTF and OTF zips also have install steps.
 
 | Font | Also needs |
 |---|---|
-| **Arbux Sans** | A type designer's review ([#148](https://github.com/rogerbucks/arbux-font/issues/148)), reader results ([#149](https://github.com/rogerbucks/arbux-font/issues/149)), and its spacing and weight settled ([#150](https://github.com/rogerbucks/arbux-font/issues/150), [#152](https://github.com/rogerbucks/arbux-font/issues/152)) |
+| **Arbux Sans** | A type designer's review ([#148](https://github.com/rogerbucks/arbux-font/issues/148)), reader results ([#149](https://github.com/rogerbucks/arbux-font/issues/149)), and its spacing and weight confirmed by readers ([#150](https://github.com/rogerbucks/arbux-font/issues/150)). Roger signed off the spacing by eye on 2026-12-28 |
 | **Arbux Mono** | Nothing more: it shares its design with Sans, so changes from the review of Sans are carried over first |
 | **Arbux Easy Read** | Results from dyslexic readers and children ([#149](https://github.com/rogerbucks/arbux-font/issues/149)). It is made from Sans, so Sans passes first |
 | **Arbux Narrow** | Readers have tried it ([#171](https://github.com/rogerbucks/arbux-font/issues/171)). It is made from the drawings of Sans, so Sans passes first |
 | **Arbux Math** | It has been tried in Word, LibreOffice, Safari and TeX ([#172](https://github.com/rogerbucks/arbux-font/issues/172)) |
-| **Arbux Joined** | Results from dyslexic readers and children ([#149](https://github.com/rogerbucks/arbux-font/issues/149)), and joins that work in Word ([#145](https://github.com/rogerbucks/arbux-font/issues/145)) |
+| **Arbux Joined** | Results from dyslexic readers and children ([#149](https://github.com/rogerbucks/arbux-font/issues/149)), and joins that work in Word ([#145](https://github.com/rogerbucks/arbux-font/issues/145)). Two fonts, Neat and Quick, will take its place (Roger, 2026-12-29); each then gets this row |
 | **Arbux Micro** | Nothing more |
 | **Arbux Colour** | Nothing more |
 | **Each living script** | Approval by native readers ([#151](https://github.com/rogerbucks/arbux-font/issues/151)) |
@@ -47,7 +47,7 @@ A new font gets a row here in the pull request that adds it. All fonts share one
 
 ## Making a release
 
-1. Set `VERSION` in `tools/build_var.py`, add a section for it to `CHANGELOG.md` (it goes into the release notes), update the known issues in `tools/build_release.py`, run `tools/build_all.py` and merge the rebuilt fonts. Then run the Previews workflow on `main`: a new version number counts as a changed drawing.
+1. Set `VERSION` in `tools/build_var.py` and in `tools/build_obsidian.py`, add a section for it to `CHANGELOG.md` (it goes into the release notes), update the known issues in `tools/build_release.py`, run `tools/build_all.py` and merge the rebuilt fonts. Then run the Previews workflow on `main`: a new version number counts as a changed drawing.
 2. Run the [Release workflow](https://github.com/rogerbucks/arbux-font/actions/workflows/release.yml) on `main` with **draft** ticked. It builds
    everything from `tools/`, checks it and leaves a draft with every file attached. It stops if that version is already published.
 3. Open the draft on the [Releases page](https://github.com/rogerbucks/arbux-font/releases) and choose **Publish release**. Publishing makes the tag.
@@ -67,6 +67,8 @@ folder. A new family joins the page by itself. The run stops if a letter's merge
 ✅ Roger, 2026-12-28: a full list of every character, to give feedback on before a release. `python3 tools/previews.py get`, then `python3 tools/make_review_page.py`
 makes it in `build/review/` in about 5 minutes: every character of every main font, the other shapes behind font features, all emoji and all overseas scripts. After a
 change to the main fonts alone, add `--main` (about a minute and a half) and publish everything but `packs/`. `--label "0.600 draft"` sets the version shown. The run stops if a character is left out.
+The menu has seven kinds of review: letters, pairs, look-alikes, letters in a text, handwriting, every join, and what Roger marked. For a trial of the
+handwriting styles in place of Joined, add `--hand <folder>` with `neat.woff2` and `quick.woff2`.
 
 The page needs the `db` capability, with the collections `marks` (what Roger flagged: character, font, weight, reasons, note) and `done` (groups looked through), both written by the owner only.
 A flag is stored by font and character code, so flags survive a new version of the page. Keep it private.

@@ -24,8 +24,8 @@ place of native readers.
 ## What to know before using one
 
 - Everyday Chinese characters take the shape of the reader's country (China, Taiwan, Japan or Korea) when the text says its language. The rare ones have one shape for all, and Hong Kong gets the shapes of Taiwan.
-- Chinese and Korean have no vertical layout yet.
-- Lines that mix scripts can have uneven heights.
+- Vertical text works in Chinese, Japanese and Korean. The punctuation for it is in the Kana font.
+- The fonts share seven line heights, so most lines that mix scripts stay even. Scripts that stack signs, such as Burmese and Tibetan, need taller lines.
 - Egyptian signs stack into groups, but SignWriting can't place signs freely on a page: that is beyond what a font can do.
 
 ## More

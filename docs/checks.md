@@ -1,11 +1,11 @@
 # Automatic checks
 
-`.github/workflows/checks.yml` runs on every pull request into `main` or `design-directions`. One result, **Font checks**,
-sums up the rest. Make that one required in the repository settings.
+`.github/workflows/checks.yml` runs on every pull request into `main`. One result, **Font checks**,
+sums up the rest. The repository's rules require it before a merge.
 
 | Check | Runs on a pull request | Blocks |
 |---|---|---|
-| Leaked secrets, code errors | Always | Yes |
+| Leaked secrets, code errors, and built preview fonts that were committed by mistake | Always | Yes |
 | Characters in no Arbux font (`qa_coverage.py`): Sans, Mono, Colour and the preview fonts together against all of Unicode | Always, and at the end of every full build | Yes, for characters not in `docs/coverage-gaps.txt` |
 | Build of the variable fonts | When `tools/`, `fonts/`, `requirements.txt` or `.github/` change | Yes |
 | Gaps and counters in bold (`qa_separation.py`) | Same | Yes, for problems not in `qa_separation_known.txt` |
@@ -23,17 +23,26 @@ sums up the rest. Make that one required in the repository settings.
 | Colour emoji: all 3,963, and the game tiles, playing cards and Chinese chess pieces, are there, in colour, each as one picture (`qa_colour.py`), and Font Bakery | Same | Yes |
 | Nothing hidden, swapped or altered (`qa_integrity.py`): keyboard characters show their own shapes, no default letter changes, no unexpected text or data, and the web fonts in `fonts/` match the drawings | Same | Yes |
 | README pictures and facts match the fonts in `fonts/` (`make_readme.py --check`) | Same | Yes |
+| Look-alike letters (`qa_confusables.py`) | Same | Yes, for results not in `tools/qa_confusables_known.txt`, and for listed ones that get worse |
 | Overseas scripts: build, all their checks, and the font has the characters listed for it in `docs/preview-characters.txt` (`check_script.py`) | For each script the change touches | Yes, for misses not in `docs/known-misses/` |
 | Stroke width (`qa_weight.py`): each script as dark as English by eye, and no character much paler or heavier than its own script. `python3 tools/qa_weight.py` measures every preview font in about 2 minutes | For each script the change touches | No, it only warns |
-| Look-alike letters (`qa_confusables.py`) | Same | Yes, for results not in `tools/qa_confusables_known.txt`, and for listed ones that get worse |
 
-- The full `tools/build_all.py` runs nightly on `main`, once this workflow is on `main`.
+- The full `tools/build_all.py` runs nightly on `main`, at 2 am in Brisbane.
 - Every overseas script is checked weekly on `main`, early on Sunday in Brisbane. To check some now: Actions, Checks, Run workflow, and type their names or `all`.
 - Font Bakery's `fontdata_namecheck` is left out because it depends on an outside website.
-- The checks rebuild the fonts from `tools/` and compare them with the files in `fonts/`. A change to how Sans, Mono, Micro or Colour is drawn
+- The checks rebuild the fonts from `tools/` and compare them with the files in `fonts/`. A change to how a main font is drawn
   therefore needs `tools/build_all.py` and the rebuilt `fonts/` in the same pull request.
 - Tool versions are pinned in `.github/constraints.txt`.
 - No fixed waits (`sleep`) in tests, and speed tests count operations, not seconds.
+
+## Other workflows
+
+| Workflow | What it does | When |
+|---|---|---|
+| `previews.yml` | Builds the overseas scripts that changed and publishes them as downloads ([releases.md](releases.md#between-releases)) | Every night at 5 am in Brisbane, or by hand |
+| `release.yml` | Builds a release, checks it and leaves a draft ([releases.md](releases.md#making-a-release)) | By hand. As a dry run on pull requests that change the release tools |
+| `wiki.yml` | Copies the `wiki` folder to the GitHub wiki | When a change to it reaches `main` |
+| `project-status.yml` | Moves issues along on the project board: a linked pull request puts one in progress, closing it makes it done | On those events, and every 15 minutes |
 
 ## New emoji
 `tools/colour_emoji.txt` is the list Arbux Colour must cover, and names its Unicode version. The nightly run warns when unicode.org has emoji it lacks.
@@ -43,10 +52,6 @@ sums up the rest. Make that one required in the repository settings.
 `tools/qa_coverage.py` counts what is in no Arbux font and writes `build/qa/coverage.md`; on GitHub the same report is on the run's summary page.
 `docs/coverage-gaps.txt` is the open list of known gaps: `codes | to draw, or left out | why`. Take a line out once its characters are drawn.
 `tools/unicode.txt` holds the Unicode version that counts. The nightly run says when unicode.org has a newer one; `qa_coverage.py --update` fetches it.
-
-## New emoji
-`tools/colour_emoji.txt` is the list Arbux Colour must cover, and names its Unicode version. The nightly run warns when unicode.org has emoji it lacks.
-`python3 tools/emoji_list.py --update` fetches the new list; `qa_colour.py` then fails and names each new emoji until it is drawn.
 
 ## Overseas scripts
 `tools/changed_scripts.py` picks the scripts. A script is checked when its drawing, description, known misses, list of characters or a file its drawing

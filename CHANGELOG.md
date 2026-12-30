@@ -4,7 +4,7 @@ What changed in each release. `tools/build_release.py` copies the section for th
 
 ## 0.600
 
-**⚠️ Before you update: lines of text get taller.** The line height built into the main fonts rises from 1.2 to 1.4 times the text size, about 17%, so that no accent is cut off. Documents and pages that use the fonts' own line height get longer, and page breaks can move. Text with a line height of its own, such as `line-height: 1.5` on a web page, stays as it is. Arbux Joined is redrawn, so text set in it runs to new lengths too. On a website, replace the whole folder, `arbux.css` included.
+**⚠️ Before you update: lines of text get taller.** The line height built into the main fonts rises from 1.2 to 1.4 times the text size, about 17%, so that no accent is cut off. Documents and pages that use the fonts' own line height get longer, and page breaks can move. Text with a line height of its own, such as `line-height: 1.5` on a web page, stays as it is. Arbux Joined is redrawn, so text set in it runs to new lengths too. Lines of code in Arbux Mono get 0.8% longer, and text in Arbux Sans can run slightly shorter or longer. The switch `ss02` now gives the printed a; it used to give the simple one, which is now the ordinary a. On a website, replace the whole folder, `arbux.css` included.
 
 ### New fonts
 

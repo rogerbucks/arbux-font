@@ -2,9 +2,9 @@ Every open item is a GitHub issue. The lists below are live, so this page never 
 
 | Milestone | What it holds |
 |---|---|
-| 🔨 [Next version](https://github.com/rogerbucks/arbux-font/milestone/1) | Faults found in the review of 0.500, and work already agreed |
+| 🔨 [Next version](https://github.com/rogerbucks/arbux-font/milestone/1) | Faults found in reviews of the letters, and work already agreed |
 | 🎯 [1.0](https://github.com/rogerbucks/arbux-font/milestone/2) | What the fonts need to be finished. Each gets there on its own, Sans and Mono first: [the checks for each font](https://github.com/rogerbucks/arbux-font/blob/main/docs/releases.md#what-10-means) |
-| 🗂 [Later](https://github.com/rogerbucks/arbux-font/milestone/3) | Worth doing, not holding anything up |
+| 🗂 [Later](https://github.com/rogerbucks/arbux-font/milestone/3) | Worth doing, not holding anything up. Includes a reader test for each language |
 
 ## Who is each item waiting for?
 

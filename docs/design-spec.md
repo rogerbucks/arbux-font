@@ -3,7 +3,7 @@
 The reference for every change to Arbux Sans, Arbux Mono, Arbux Easy Read, Arbux Joined, Arbux Narrow, Arbux Math and Arbux Micro. If the fonts and this page disagree, one of
 them is wrong: fix it or ask Roger.
 
-**Last updated:** 28 December 2026, after the review of release 0.500. Section 10's last column says which commit or date each result is from.
+**Last updated:** 30 December 2026. Section 10's last column says which commit or date each result is from.
 
 | Label | Meaning |
 |---|---|
@@ -235,6 +235,18 @@ stay in force where these don't change them.
 - 💡 **Claude:** watch thin strokes at small sizes, because the default is fairly light.
 - 💡 **Claude, 2026-12-28 (review of 0.500):** shapes that change unevenly between weights. fontTools' check flags 12 in Sans (ѵ, ⑮, ⋐ ⋑ ⋒ ⋓, 🆠 and five rare phonetic and sign letters). Each was drawn at 400, 500, 550, 600, 650, 700 and 800: none shows a kink or a thin spot. Nothing was changed.
 - ✅ **Roger, 2026-12-22 (book test, Option 3):** Sans is slightly bolder at every size. Regular looks as the old 440 did (stroke 72, was 66) and Light as the old 240; ExtraBold is unchanged and the weights between follow. Mono matches Sans (✅ Roger, 2026-12-22: "Yes, match Sans"), keeping its fixed character width.
+- ✅ **Roger, 2026-12-30:** every set of characters follows the weight, not only letters and figures. "Is there any reason that numbers, symbols, edges etc
+  shouldn't be glyph based with weight levels?" There was none. 🚧 **In progress:** the fonts still draw the sets below in one weight until this line says otherwise.
+
+  | Set | From Light to ExtraBold | Decided by |
+  |---|---|---|
+  | Mahjong tiles, dominoes, playing cards | Lighter than today in Light and Regular, bolder in Bold | ✅ Roger, 2026-12-30 |
+  | Chess, music, hexagrams and similar signs | The same | ✅ Roger, 2026-12-30 |
+  | Stars, weather, ornaments, arrows, shapes | Where they have lines. A solid shape has no line to thicken | ✅ Roger, 2026-12-30 |
+  | Mathematical alphabets | They move together: bold 𝐀 is clearly bolder than plain 𝖠 at every weight, so each still reads as itself | ✅ Roger, 2026-12-30 |
+  | Pictures and blocks of old computers | Lines get bolder and still join up with their neighbours | ✅ Roger, 2026-12-30 |
+  | Solid blocks of old computers | No change: they fill their part of the cell exactly | 💡 Claude's reading of the row above |
+  | Arbux Colour | Weights too, as the last step. Bold outlines must leave the colours clear | ✅ Roger, 2026-12-30 |
 
 ## 5. Spacing and size
 
@@ -311,8 +323,8 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 
 - **Small print:** short passages only, and never for anything people must read. Low-vision readers will need to zoom.
 - **Column width:** up to about 34 times the text size, or roughly 65 characters.
-- **Allow extra width:** at 16px, Arbux runs about 13% wider than the Mac system font, 8% wider than Inter and 16% wider
-  than Helvetica (Sans, regular weight, one test paragraph).
+- **Allow extra width:** at 16px, Arbux runs about 16% wider than the Mac system font, 10% wider than Inter and 18% wider
+  than Helvetica (Sans, regular weight, one test paragraph, measured again on 30 December 2026; it was 13, 8 and 16% on 22 December).
 
 ## 7. Characters
 
@@ -367,15 +379,16 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - 💡 **Claude, 2026-12-26:** dots inside a sign grow a third as fast as its lines in bold, so that they stay clear of them.
 - 💡 **Claude, not included in Sans and Mono:** emoji pictures (🌍 🚗), which Arbux Colour has, and the sets that are preview fonts of their own, such as
   Byzantine music, Znamenny chant and Siyaq numbers.
-- 💡 **Claude, 2026-12-24:** music and tiles keep one weight and stay upright in italics. A note written as head, stem and flag is drawn
+- 💡 **Claude, 2026-12-24:** music and tiles stay upright in italics. They kept one weight until Roger's decision of 2026-12-30 (section 4). A note written as head, stem and flag is drawn
   as one note. Alchemy signs and full-width letters get bolder and lean like text.
 - 💡 **Claude, 2026-12-24:** a full-width character is one em wide in Sans and exactly two cells in Mono, so columns stay in line.
 - 💡 **Claude, 2026-12-24:** the tiles are drawn in one colour in Sans and Mono. Their drawings name each part (frame, sign, dots) in `LAYERS` of
   `tools/more_tiles.py`, which Arbux Colour paints.
-- 💡 **Claude:** the mathematical alphabets mean something by their weight and slant, so each looks the same in every font: they never
-  get bolder or lean. Arbux has no serifs, so its "sans-serif" maths letters share the plain maths drawings. Script letters are one flowing line,
+- 💡 **Claude:** the mathematical alphabets mean something by their weight and slant, so they never lean with the text. ✅ **Roger, 2026-12-30:** they
+  do get bolder with it, all together, so that bold and plain stay apart (section 4). Arbux has no serifs, so its "sans-serif" maths letters share the plain maths drawings. Script letters are one flowing line,
   black letter is a broad pen, and double-struck letters double their main stroke.
-- 💡 **Claude:** solid pictures (stars, ornaments, chess, weather) keep one weight in every font, which keeps the files small.
+- ✅ **Roger, 2026-12-30:** stars, ornaments, chess and weather follow the weight where they have lines (section 4). This replaces Claude's choice of one weight, made
+  to keep the files small.
 - 💡 **Claude:** coloured circles and squares (🟥 🟦 🟩) are drawn in one colour with the hatching that heralds use: red upright lines,
   blue level lines, green and purple slanted lines, yellow dots, orange dots and lines, brown crossed lines.
 - 💡 **Claude, 2026-12-23:** ♥ and ❤ are now smooth curves. The old ones were made of short straight pieces.
@@ -401,7 +414,7 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger, 2026-12-25:** the playing cards have colour. Hearts and diamonds are red, spades and clubs dark, and tarot trumps have a gold
   star. In Sans and Mono they stay in one colour.
 - 💡 **Claude, 2026-12-25:** coloured cards, 🃏 included, are as high as a capital letter, so that the ranks read in a line of text.
-- 💡 **Claude:** one weight, never slanted. In bold the outline would swallow the colour.
+- 💡 **Claude:** never slanted. ✅ **Roger, 2026-12-30:** weights here too, as the last step (section 4). It had one weight, because a bold outline can swallow the colour.
 - 💡 **Claude:** the format is COLR version 0, because Safari can't show version 1. Apps without colour fonts show a one-colour drawing. For a
   country's flag that is its two letters.
 - 💡 **Claude:** the outline follows the text colour, so every emoji shows on light and dark. Details inside a colour use a fixed dark ink.
@@ -434,8 +447,8 @@ small print values. None of them has been tested with readers. Sizes are at 100%
 - ✅ **Roger:** the variable fonts come first, because zooming needs them. Single-weight files are a separate, extra output.
 - ✅ **Roger:** make the files smaller and faster in the same formats, with no visible change.
 - ✅ **Roger:** optimise the fonts at every major build, using the standard below. The four main web fonts went from
-  1,396 KB to 715 KB. The flatter bold ends then added about 18%: now 841 KB (Sans 169, Sans Italic 197, Mono 223 and
-  Mono Italic 252).
+  1,396 KB to 715 KB. The flatter bold ends then added about 18%. Since the split of 24 December an English page loads only the everyday
+  files: 682 KB for all four on 30 December (Sans 155, Sans Italic 176, Mono 165 and Mono Italic 187).
 - ✅ **Roger, 2026-12-24:** split the web files so that a page downloads only the characters it uses, in sensible groups. The person using
   them copies one folder and links one stylesheet, `arbux.css`.
 - 💡 **Claude, 2026-12-24:** the groups are listed in `tools/webfonts.py`. The everyday file has every common Latin letter, figures,
@@ -479,7 +492,7 @@ separate-parts test.
 
 | Check | How | Pass | Result, with its date where it is newer than `c8855b9` (22 December) |
 |---|---|---|---|
-| Look-alike letters | `tools/qa_confusables.py`, run on every font in `build/var/`. It blocks on GitHub since 2026-12-28 | Every pair scores 0.25 or more, or is listed in `tools/qa_confusables_known.txt` and no worse than listed | 🟡 2026-12-28: 13 results under 0.25, down from 19, each listed with its reason: 5/S at the limit in Sans and Easy Read ExtraBold; 5/S, 8/B and I/1 in Mono, where the fixed cell makes bold figures and capitals share most of their pixels; 9/g and 8/B in Joined |
+| Look-alike letters | `tools/qa_confusables.py`, run on every font in `build/var/`. It blocks on GitHub since 2026-12-28 | Every pair scores 0.25 or more, or is listed in `tools/qa_confusables_known.txt` and no worse than listed | 🟡 2026-12-30: 105 results are listed, each with its reason. 54 are a and o, and 40 a and q, which come from Roger's choices of the simple a and the flick on q. The rest are mostly 8 and B in ExtraBold and thin strokes at 11px |
 | Separate parts stay separate | `tools/qa_separation.py`, run in every full build. Every character in the four variable fonts at weight 800 and 8, 11, 16, 24, 36 and 72px. The wide coverage of section 7 is checked from 16px up, except solid pictures, which are the same at every weight (💡 Claude) | Nothing joins or fills in, and gaps meet the minimums below | 🟡 g is clear at every size. No unlisted problems, but about 300 characters still have known ones |
 | Open gaps stay open in bold | `tools/qa_separation.py`, same run (💡 Claude, 2026-12-23). A slit of background too narrow for the gap minimum may not grow longer than 2.5 minimums in ExtraBold unless Regular already has one nearly as long. Corners make short wedges and don't count. `tools/fit_bold.py` applies the same rule when it picks the bold stroke for the wide coverage | Bars of = ≠ € ŧ, ™, @ and ¶ keep a clear gap in bold | 🟡 = ≠ € ŧ ™ @ ¶ fixed (bars move apart with weight; ™ @ ¶ thicken a third as fast past Medium). About 220 rarer characters listed, mostly breve cups at 36 to 72px and small figures at 8 to 11px |
 | Smooth rounds at every weight | By eye at 400, 500, 600, 700 and 800, plus a scan of 964 common characters for notches that appear only between Regular and ExtraBold (💡 Claude, 2026-12-24) | No kinks or dents in curves | ✅ Squarish rounds (0 and other superellipse curves) were kinked where they cross the centre lines; curve handles are now capped at 0.4 of the chord (`tools/skeleton.py`) |

@@ -1,7 +1,8 @@
 # Overseas scripts
 
 Scripts beyond Latin, Greek and Cyrillic, one at a time. ✅ Roger, 2026-12-24: every one is drawn as an Arbux original, and
-nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unicode, living and historic, one after another. Full plan (order, sizes, splits): https://claude.ai/artifact/SPqzF2Yk5eBAPRx9LNrqDk
+nothing is taken from another font. ✅ Roger, 2026-12-25: every script in Unicode, living and historic. All are drawn since
+2026-12-27, as 195 preview fonts, and wait for readers.
 
 | Stage | Meaning |
 |---|---|
@@ -28,8 +29,8 @@ python3 tools/qa_zoom.py thai faults.png     # faults that only show when zoomed
 python3 tools/make_reader_page.py hebrew     # page for check 5
 ```
 
-To add a script: write `tools/script_<name>.py` like `script_hebrew.py`, then add it to `TAGS` in `build_script.py` and to
-`SCRIPTS` in `qa_script.py` and `make_reader_page.py`.
+To add a script: write `tools/script_<name>.py` with a `SCRIPT` line, which the tools read by themselves (see "The smaller scripts"). Only the first scripts, such as
+Hebrew, are listed by hand in `TAGS` in `build_script.py` and in `SCRIPTS` in `qa_script.py` and `make_reader_page.py`.
 
 ## Checked by GitHub
 ✅ Roger, 2026-12-26: GitHub tests each script before it goes in, with known misses listed openly. ✅ Roger, 2026-12-28: only the drawings stay in the
