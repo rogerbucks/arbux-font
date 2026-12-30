@@ -96,7 +96,7 @@ def draw(code):
 def drawn(code):
     """(code, advance, one-colour outline, [(outline, colour)]) of one emoji."""
     import colour_kit as k
-    parts = DRAW[code](); given = None; group = {**wanted(), **games()}.get(code, ("",))[0].lower()
+    parts = DRAW[code](); given = None; group = "games" if code in ((0x1F004,), (0x1F0CF,)) else {**wanted(), **games()}.get(code, ("",))[0].lower()
     if isinstance(parts, dict):                  # a sign from Arbux Sans brings its own outline and width
         parts, given, adv = parts["parts"], parts["plain"], parts["advance"]
     else:
