@@ -46,7 +46,7 @@ def mirror_x(strokes, cx):
         if isinstance(s, Dot):
             out.append(Dot(2 * cx - s.x, s.y, s.r))
         else:
-            s.p.transform(m)
+            s.p.transform(m); s.cut = -getattr(s, "cut", 0.0)
             out.append(s)
     return out
 
@@ -58,7 +58,7 @@ def rotate180(strokes, cx, cy):
         if isinstance(s, Dot):
             out.append(Dot(2 * cx - s.x, 2 * cy - s.y, s.r))
         else:
-            s.p.transform(m)
+            s.p.transform(m); s.flush = -getattr(s, "flush", 0)
             out.append(s)
     return out
 
@@ -265,13 +265,18 @@ def g_c(P):
 def g_e(P):
     k = m(P); rx = P.nw * 0.52
     b = getattr(P, "bold", 0.0)          # 0 at the text weight, 1 at the heaviest master
-    ye = P.xh * (0.52 - 0.07 * b)        # heavy strokes: lower the bar so the eye stays open (option: lower still, e ≠ a)
-    yv = k["cy"] + P.xh * 0.04           # the right side leaves the bar upright, whatever the bar's height, so their corner is clean
-    s = S(rx - rx * 0.92, ye).L(2 * rx, ye).L(2 * rx, yv)
+    ye, thin = P.xh * 0.52, 1 - 0.25 * b                    # a thinner bar in bold: a full one leaves the eye or the opening almost closed (Roger, 2026-12-31)
+    y0 = ye - P.w * thin + P.w                              # the right side ends level with the underside of the bar
+    yv = max(k["cy"] + P.xh * 0.04, y0 + 10 + 20 * b)       # and leaves it upright, so their corner is clean
+    bar = S(rx - rx * 0.92, ye).L(2 * rx - P.w * 0.5 * b, ye); bar.wf = thin; bar.flush = -1
+    s = S(2 * rx, y0).L(2 * rx, yv)
     s.arc(rx, yv, rx, k["cy"] + k["ry"] - yv, 0, 90, P.n, join=False)
     s.arc(rx, k["cy"], rx, k["ry"], 90, 270, P.n, join=False, k=8)              # to the lowest point, the same in every weight, so e stands on the line in between too
-    s.arc(rx, k["cy"], rx, k["ry"], 270, 328 - 24 * b, P.n, join=False, k=3)    # and open the aperture
-    return [s], "R", "O"
+    end, reach = 332 - 21 * b, rx * (1.03 + 0.12 * b)      # up towards the bar with a clear gap; bold has less height for it, so there the leg reaches further sideways
+    s.arc(rx, k["cy"], reach, k["ry"], 270, end, P.n, join=False, k=3)
+    (x0, y0), (x1, y1) = (_se(0, 0, reach, k["ry"], math.radians(a), P.n) for a in (end - 1, end))
+    s.cut = 0.5 * (90 - math.degrees(math.atan2(y1 - y0, x1 - x0)))             # its end faces halfway up (Roger, 2026-12-31: as if it returned to the bar)
+    return [bar, s], "R", "O"
 
 
 @glyph("s", 0x73)
@@ -288,6 +293,8 @@ def s_shape(P, sw, top, bot):
     s = S(*_se(cx, yU, rxU, ryU, math.radians(32), P.n))
     s.arc(cx, yU, rxU, ryU, 32, 270, P.n, join=False)
     s.arc(cx, yL, rxL, ryL, 90, -148, P.n)
+    m = skia.Matrix(); m.setSkew(0.05, 0, 0, (top + bot) / 2); s.p.transform(m)          # the top is narrower and open on the right: without this it looks pushed to the left
+    # (Roger, 2026-12-31). More would pinch the inside of the turns in bold italic
     return [s]
 
 

@@ -4639,3 +4639,6 @@ uniA7B2 Sans 72  # a rare letter: the softer end of a bold stroke fills a wedge;
 uniA7BB Sans 24  # a rare letter: the softer end of a bold stroke fills a wedge
 uniA7BD Sans 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
 uniA7BF Sans 24  # a rare letter: the softer end of a bold stroke fills a wedge
+Scedilla Mono 36  # the top of S moved 5% to the right (2026-12-31): the wedge above the cedilla is just under the limit, at this size only
+scedilla Mono 36  # the top of s moved 5% to the right (2026-12-31): the wedge above the cedilla is just under the limit, at this size only
+uni24A0 Mono 24  # a tiny e in brackets, with the longer leg of 2026-12-31: 0.73 px, just under the limit

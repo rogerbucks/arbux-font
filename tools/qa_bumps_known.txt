@@ -68,6 +68,8 @@ ArbuxSans-Italic | ṹ ṏ ṍ ȭ | 34 | a nick of about one unit in a small mar
 # the tail leaves the letter in a corner of about one unit; too small to see at 500 px
 ArbuxEasyRead | ş | 23 | the tail leaves the letter in a corner of about one unit; too small to see at 500 px
 ArbuxJoined | Ş Į Ę | 25 | the tail leaves the letter in a corner of about one unit; too small to see at 500 px
+ArbuxEasyRead-Italic | ḑ Ş | 21 | the tail leaves the letter in a corner of about one unit; too small to see at 500 px
+ArbuxSans-Italic | Ş | 21 | the tail leaves the letter in a corner of about one unit; too small to see at 500 px
 ArbuxMono | ḑ ş | 24 | the tail leaves the letter in a corner of about one unit; too small to see at 500 px
 ArbuxNarrow | ḑ ş Ş | 25 | the tail leaves the letter in a corner of about one unit; too small to see at 500 px
 ArbuxSans | ḑ ş | 24 | the tail leaves the letter in a corner of about one unit; too small to see at 500 px
@@ -132,11 +134,11 @@ ArbuxMono | ⅗ | 31 | a nick of one or two units where two strokes meet, becaus
 # --- softer ends of bold strokes (Roger, 2026-12-30)
 ArbuxEasyRead-Italic | ¾ µ | 22 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
 ArbuxEasyRead | ỉ | 161 | the hook of the accent ends in a wedge a few units deep in ExtraBold
-ArbuxEasyRead | ṩ ṧ ṥ ṣ ṡ ѕ ș š ŝ ś ½ s | 24 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
+ArbuxEasyRead | ½ | 24 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
 ArbuxJoined | √ | 10 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
 ArbuxMono-Italic | Ω | 17 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
 ArbuxMono | Ự ḁ Ư | 22 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
 ArbuxNarrow-Italic | Ӟ Ҙ З Ŏ Å | 22 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
 ArbuxSans-Italic | ¾ µ | 22 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
 ArbuxSans | ỉ | 161 | the hook of the accent ends in a wedge a few units deep in ExtraBold
-ArbuxSans | ṩ ṧ ṥ ṣ ṡ ѕ ș š ŝ ś ½ s | 24 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
+ArbuxSans | ½ | 24 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px

@@ -20,6 +20,8 @@ class S:
         self.p.moveTo(x, y)
         self.cur = (x, y)
         self.wf = 1.0          # stroke width factor (1 = the glyph's stroke; accents can be lighter in bold)
+        self.cut = 0.0         # degrees that the last end's cut is turned from square, anticlockwise (e: its end faces up)
+        self.flush = 0         # a thinner level stroke whose underside (-1) or top (1) runs on into the end of a thicker upright one (e: its bar)
 
     def L(self, x, y):
         self.p.lineTo(x, y)

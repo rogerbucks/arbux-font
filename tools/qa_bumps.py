@@ -5,6 +5,7 @@ cross or meet, but there it turns a lot; an inside corner of a few degrees is a 
 inside corner beside a rounded outside corner is a shoulder (M, Z: the slanting stroke leaves the rounded corner) and is right.
 
     python3 tools/qa_bumps.py                     # the finished fonts in build/var/, everyday characters, Greek, Cyrillic and symbols
+    python3 tools/qa_bumps.py --large             # the same in headline sizes. Not in the full build yet: issue 341
     python3 tools/qa_bumps.py <font file> --list  # prints lines for tools/qa_bumps_known.txt
 
 A result fails if tools/qa_bumps_known.txt does not list it, or if it turns more than the list says:
@@ -31,6 +32,8 @@ HAIR = 150                                           # degrees: a short spike th
 NEAR = 30                                            # units to each side in which a shoulder's rounded corner lies
 ROUNDED = 30                                         # degrees that corner turns there, at least
 SLACK = 3                                            # degrees a listed result may turn more before it fails
+AT = ((200, 16), (400, 16), (600, 16), (800, 16))      # weight and size
+LARGE = ((400, 72), (800, 72))                       # --large: headlines have a drawing of their own (tools/headline.py), but not in Mono
 APART = 40                                           # a shoulder has no other corner this near
 
 
@@ -153,17 +156,17 @@ def _font(path):
 
 
 def _one(job):
-    path, weight, name = job
+    path, weight, size, name = job
     font = _font(path); axes = {a.axisTag for a in font["fvar"].axes}
-    where = {k: v for k, v in dict(wght=weight, opsz=16).items() if k in axes}
+    where = {k: v for k, v in dict(wght=weight, opsz=size).items() if k in axes}
     glyphs, results = font.getGlyphSet(location=where), []
     for step in (None, 1):                                                  # joining strokes can go wrong by itself where edges lie on top of each other:
         whole = pathops.Path(); pen = whole.getPen(glyphSet=glyphs)         # a real fault is still there when the points have moved a little
         if step: pen = RoundingPen(pen)
         glyphs[name].draw(_Whole(glyphs, pen))
         results.append(bumps(whole, between=weight not in (200, 400, 800)))
-        if not results[-1]: return name, weight, []
-    return name, weight, [b for b in results[0] if any(math.dist(b[:2], c[:2]) < 8 for c in results[1])]
+        if not results[-1]: return name, (weight, size), []
+    return name, (weight, size), [b for b in results[0] if any(math.dist(b[:2], c[:2]) < 8 for c in results[1])]
 
 
 def wanted(font):
@@ -183,9 +186,9 @@ def main(args):
     known = [(font, {chr(int(c[2:], 16)) if c.startswith("U+") else c for c in chars.split()}, int(most)) for font, chars, most, _ in known]
     failed = 0
     for path in paths:
-        stem = os.path.basename(path).split("[")[0]; chars = wanted(TTFont(path)); faults = {}
+        stem = os.path.basename(path).split("[")[0]; font = TTFont(path); chars = wanted(font); large = "--large" in args and any(a.axisTag == "opsz" for a in font["fvar"].axes) and "Mono" not in stem; faults = {}
         with Pool() as pool:
-            for name, weight, found in pool.imap_unordered(_one, [(path, w, n) for w in (200, 400, 600, 800) for n in chars], 100):
+            for name, weight, found in pool.imap_unordered(_one, [(path, w, z, n) for w, z in (LARGE if large else AT) for n in chars], 100):
                 if found: faults.setdefault(name, {})[weight] = found
         new = 0
         for name, char in chars.items():
