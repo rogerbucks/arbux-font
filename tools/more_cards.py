@@ -5,23 +5,25 @@ keeps the parts apart for a colour version. A card shows its rank above its suit
 of rows of pips or portraits, which close up at the size of text.
 Imported in glyphs.py after more_music.py.
 """
-from more_enclosed import DIGITS
-from more_music import letters
+from more_enclosed import DIGITS, line
+from more_music import reference
 from more_tiles import block, tile
 from more_shapes import star as five, union
 from skeleton import S
 from solid import disc, ink, inside, rect, soft
 
 CW, CH = 580, 800
-UP, DOWN = 163, -171                     # the middle of the rank and of the suit: about 60 clear of the rim, above and below, and as much between them
-SUIT, STAR = 262, 250                    # how high a suit is, and the star of a trump
+RANK, STROKE = 280, 46                   # how high a rank is, and its stroke: thin enough to leave the 4 a hole (Roger, 2026-12-30)
+UP, DOWN = 153, -174                     # the middle of the rank and of the suit: about 67 clear of the rim, above and below, and as much between them
+SUIT, STAR = 238, 227                    # how high a suit is, and the star of a trump
 RANKS = ["A", *map(str, range(2, 11)), "J", "C", "Q", "K"]          # C: the knight (cavalier)
 _rim = lambda: ("edge", block(CW, CH))
 
 
 def rank(text):
     """A number or a letter for the upper half of a card."""
-    return letters([DIGITS[int(c)] if c.isdigit() else c for c in text], 250, 56, 0, 72 if len(text) > 1 else 0).move(0, UP)
+    R = reference(); k = RANK / R.cap; two = len(text) > 1
+    return ink(line(R, [DIGITS[int(c)] if c.isdigit() else c for c in text], k, 72 if two else 0, 0, 0, sx=k * (1 if two else 1.08)), STROKE).move(0, UP)     # one alone has room to be wider
 
 
 def centred(a, h, y):

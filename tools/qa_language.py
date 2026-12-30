@@ -8,15 +8,19 @@
 3. Turned and mirrored letters are the plain letter, turned or mirrored: И is N, Я is R, ɔ is c (TURNED, and every letter that Unicode calls so).
 4. Letters are drawn with one stroke, at full strength in Regular.
 5. Two accents side by side (Vietnamese ấ ầ ẩ) never touch, upright or slanted, at any weight or size.
-6. On a playing card the rank and its suit stand evenly: as much room above and below them as between them.
+6. On a playing card the rank and its suit stand evenly: as much room above and below them as between them, and
+   the holes in its letters and figures stay open.
+7. A fraction is in balance: its two figures have the same air between them and the bar.
 WHY holds what differs on purpose, with the reason. Characters that hold a whole other letter are the business of qa_shapes.py."""
 import itertools, math, os, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import pathops, skia
+import numpy as np, pathops, skia
+from scipy import ndimage
 import varstroke as vs
 import glyphs, accents, build_var as bv, extras, on_lines
 from glyphs import G, P
 from skeleton import Dot
+from more_cards import DOWN, RANK, SUIT, UP
 from more_tiles import LAYERS
 
 SLACK = 1.5
@@ -78,7 +82,7 @@ FAMILIES = [        # (what, the letters, what is measured)
     ("bar of the straight capitals", "EHÆ", lambda c, p: (level(c, p, 0.45, 0.6),)), ("bar in the middle of round capitals", "ΘЭЄ", lambda c, p: (level(c, p, 0.45, 0.6),)),
     ("bar of tall letters", "ħđƀђћ", lambda c, p: (level(c, p, 0.7, 0.95),)), ("bar of f and t", "ft", lambda c, p: (level(c, p, 0.7, 1.0),)),
     ("dot of i and j", "ijі", dots), ("dot of the punctuation", ".:;!?…", dots), ("width of H N U T", "HNUTИП", lambda c, p: (size(c, p)[0],)),
-    ("width of the figures 6 8 9", "689", lambda c, p: (size(c, p)[0],)),
+    ("width of the figures 6 8 9", "689", lambda c, p: (size(c, p)[0],)), ("width of the figures 2 and 4", "24", lambda c, p: (size(c, p)[0],)),
 ]
 TURNED = {"И": ("N", "mirror"), "Я": ("R", "mirror"), "ʌ": ("v", "turn"), "Λ": ("V", "turn")}
 
@@ -132,8 +136,50 @@ def cards():
     for uv, layers in LAYERS.items():
         if 0x1F0A1 <= uv <= 0x1F0F5 and uv not in (0x1F0BF, 0x1F0CF, 0x1F0DF, 0x1F0E0):
             edge, (_, face) = (a for a in layers()); half = edge[1].box[3] - 40; parts = sorted((c.bounds[1], c.bounds[3]) for c in face.p.contours)
-            low = max(t for _, t in parts if t < 0); high = min(b for b, _ in parts if b > 0)
+            mid = (UP - RANK / 2 + DOWN + SUIT / 2) / 2; low = max(t for _, t in parts if t < mid); high = min(b for b, _ in parts if b > mid)
             yield chr(uv), half - face.box[3], high - low, face.box[1] + half
+
+
+def picture(path):
+    """A path as a grid of dots, two units each."""
+    s = skia.Surface(700, 560); c = s.getCanvas(); c.clear(0xFFFFFFFF); c.translate(100, 440); c.scale(0.5, -0.5); c.drawPath(path, skia.Paint(AntiAlias=False))
+    return np.asarray(s.makeImageSnapshot().toarray())[:, :, 0] < 128
+
+
+HOLE = 36              # units across the smallest hole in the rank of a card; the 4 had 16 until 2026-12-30
+
+
+def holes():
+    """How wide the holes in the rank of a card are: the largest circle that fits in each."""
+    import more_cards as mc
+    for r in mc.RANKS:
+        a = mc.rank(r).move(300, 200); p = skia.Path()
+        for ops in a.contours():
+            for o in ops: p.moveTo(*o[1]) if o[0] == "M" else p.lineTo(*o[1]) if o[0] == "L" else p.quadTo(*o[1], *o[2])
+            p.close()
+        white = ~picture(p); lab, k = ndimage.label(white); far = ndimage.distance_transform_edt(white)
+        for i in range(1, k + 1):
+            if i != lab[0, 0] and (lab == i).sum() > 4: yield r, 4 * far[lab == i].max()
+
+
+BALANCE = 14           # units between the air on the two sides of a fraction's bar: ¼, which looks good, has 4; ½ had 31 and ¾ 66 until 2026-12-30
+
+
+def balance(c, W, p):
+    """The air between each figure of a fraction and the bar: the average distance over the height of the figure, the near parts counting most."""
+    class Pen:
+        def __init__(s): s.p = skia.Path()
+        def moveTo(s, a): s.p.moveTo(*a)
+        def lineTo(s, a): s.p.lineTo(*a)
+        def qCurveTo(s, a, b): s.p.quadTo(*a, *b)
+        def closePath(s): s.p.close()
+    st = draw(c, p); n = max(range(len(st)), key=lambda i: st[i].p.getBounds().height()); w = W * extras.wscale(CODE[c], W); part = []
+    for k in (st[:n], [st[n]], st[n + 1:]):
+        out = Pen(); vs.draw(vs.slim_contours(k, w, regular=min(w, bv.WGHT[400])), out, dx=0, nd=2); part.append(picture(out.p))
+    far = 2 * ndimage.distance_transform_edt(~part[1]); air = []
+    for a, side in ((part[0], -1), (part[2], 0)):
+        air.append(1 / np.mean([1 / far[y, np.flatnonzero(a[y])[side]] for y in np.flatnonzero(a.any(1))]))
+    return air
 
 
 def main():
@@ -168,6 +214,13 @@ def main():
     for c, *gaps in cards():
         n += 1
         if max(gaps) - min(gaps) > 15: bad.append(f"{c}: {gaps[0]:.0f} above the rank, {gaps[1]:.0f} between it and the suit, {gaps[2]:.0f} below: they should be about even")
+    for r, wide in holes():
+        n += 1
+        if wide < HOLE: bad.append(f"card {r}: a hole is {wide:.0f} wide, at least {HOLE}")
+    for c in map(chr, extras.VULGAR):
+        for W, p in PS.items():
+            n += 1; top, low = balance(c, W, p)
+            if abs(top - low) > BALANCE: bad.append(f"{c}: {top:.0f} of air above the bar, {low:.0f} below it: they should be within {BALANCE} (stroke {W})")
     for b in bad: print("   ", b)
     print(f"Design language: {n} measurements, {len(bad)} break a rule")
     return 1 if bad else 0

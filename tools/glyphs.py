@@ -645,8 +645,9 @@ def g_3(P):
 
 @glyph("four", 0x34)
 def g_4(P):
-    k = cm(P); f = fw(P); xs = f * 0.70; yb = P.cap * 0.30
-    return [S(xs, k["B"]).L(xs, k["C"]).L(0, yb).L(f * 1.02, yb)], "D", "O"
+    """As wide as the 2, with a low bar: the weight sits low and the hole is large, or it looks shorter than the 2 (Roger, 2026-12-30)."""
+    k = cm(P); f = fw(P); xs = f * 0.686; yb = P.cap * 0.23
+    return [S(xs, k["B"]).L(xs, k["C"]).L(0, yb).L(f, yb)], "D", "O"
 
 
 @glyph("five", 0x35)

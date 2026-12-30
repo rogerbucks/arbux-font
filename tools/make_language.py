@@ -64,6 +64,7 @@ half = lambda P: P.W / 2
 C = lambda *cs: [(c, (), "") for c in cs]
 ALL = lambda c, k, label="": (c, (k,), label)
 xl = [(0, "0"), (p.xh, r(p.xh)), (700, "700")]
+LINE = {c: max(range(len(st)), key=lambda i: st[i].p.getBounds().height()) for c in "¼½¾" for st in [ql.draw(c, p)]}      # which stroke is the bar
 RULES = [
     ("One pen", f"Every letter is drawn with one round pen, {W} thick in Regular. Level, upright and slanting strokes are equally thick, and ends are round.",
      "Even strokes hold up at tiny sizes, where thin parts vanish first.", picture([("n", (0, 1), ""), ("e", (0,), ""), ("k", (0, 1, 2), ""), ("S", (0,), ""), ("A", (0, 1), "")])),
@@ -96,6 +97,8 @@ RULES = [
      "All holes and gaps stay open, so bold stays as readable as Regular.", picture(C("a", "e", "s", "g", "ħ", "R", "8"), P=B)),
     ("Small text on a screen", f"Below 16px small letters get taller. Light and Regular get heavier, and bold gets lighter: ExtraBold's pen is {bv.WGHT[800] + bv.small_add(800, 10)} at 10px, against {bv.WGHT[800]} in large text. A letter of a font with one width is a whole number of pixels wide at the common sizes, so Mono's is 625 wide. `tools/qa_small.py` tests every font, new ones too.",
      "Bold strokes would fill the gaps in e and s. Letters that start at a different part of a pixel each time look uneven, as if printed badly.", picture(C("e", "a", "s", "B", "8", "g"), P=SMALL)),
+    ("Balance", "What stands on two sides of a line has the same air on both. In ½ ¼ ¾ and every other fraction, the average gap between each figure and the bar is the same, with the near parts counting most. On a playing card the space above, between and below the rank and the suit is about even.",
+     "The eye compares the white, not the distance between two corners, so equal distances can still look lopsided.", picture([("¼", (LINE["¼"],), "even"), ("½", (LINE["½"],), "even"), ("¾", (LINE["¾"],), "even")], gap=150)),
 ]
 DIFFER = [
     ("Mono", "Every character has one width, so wide letters are squeezed, and M W m w have shallower middles. i, j and l have extra feet and flags. The width, 625, is a whole number of pixels at 16 and 24px, and at 12 and 20px on a Retina screen."),
@@ -105,7 +108,7 @@ DIFFER = [
     ("Italic", "Leans 12 degrees. The leg of Q leans with it."),
     ("Rare letters", "A few follow another rule on purpose. `tools/qa_language.py` lists each one with its reason."),
 ]
-INTRO = "What makes a letter look like Arbux: fourteen rules that every drawing follows. Numbers are in thousandths of the text size, for Sans Regular."
+INTRO = "What makes a letter look like Arbux: fifteen rules that every drawing follows. Numbers are in thousandths of the text size, for Sans Regular."
 STYLE = "<style>.i{fill:#12162b}.h{fill:none;stroke:#e8590c;stroke-linecap:round;stroke-linejoin:round}.l{stroke:#1746d1;stroke-width:4;fill:none}.m{stroke:#1746d1;stroke-width:8;fill:none}text{font:64px system-ui,sans-serif;fill:#1746d1}@media(prefers-color-scheme:dark){.i{fill:#eef0fb}.h{stroke:#ff8a3d}.l,.m{stroke:#a9bdff}text{fill:#a9bdff}}</style>"
 
 
