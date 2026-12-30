@@ -30,7 +30,15 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **Colour emoji in every weight:** the outlines of Arbux Colour get thinner and thicker with the text, and the colours stay clear. The other weights are in a web file of their own, so pages in Regular load no more than before.
 - **Fractions you can read:** in ½, ¼, ¾ and the others, and in 1/2 with `frac`, the figures stand clear of a bar that leans, with the same air on both sides of it. ‰ and ‱ have separate noughts, in Arbux Mono too.
 - **A steadier 4:** as wide as the 2, with a lower bar and a larger hole. It looked shorter than the figures beside it, although it wasn't.
-- **Round letters stand on the line:** a, b, e, o, t, O, 3 and all other curves went 1% of the text size past every line. Next to n or h that showed as a step. Every letter, capital and figure now ends exactly on its line.
+- **Nothing touches:** in large bold text, pairs such as TT, LI and TY in Arbux Narrow ran into each other, and so did ľ and ť with a tall letter after them. Every pair of letters, figures and marks now keeps a gap, in every font, weight and size. A 4 after a comma has more room too, as in 2,480.
+- **Level quotes:** the opening “ ‘ stood higher than the closing ” ’. All four now hang level with the capitals. In bold, the tails of commas and quotes are shorter and lighter.
+- **Softer bold:** the ends of bold strokes are rounder, half way between flat and round.
+- **Larger signs:** + − = < > × ÷ ± are about a third wider, the arrow is longer with a larger head, and the bullet • no longer looks like a full stop. In bold, arrows, stars, boxes and other signs share one stroke, and their heads and holes stay open.
+- **Headlines corrected for the eye:** above 24px, level strokes get a little thinner and round letters a little taller, so both look even beside upright strokes and flat letters. Text sizes stay as they are. In Sans, Narrow and Easy Read.
+- **Even capitals in bold Mono:** M and W were much thinner than I and L.
+- **Larger emoji:** 25% larger, with a white ☁️. The outline is dark on every page, so there are no white outlines on dark pages, and it is no thicker in bold.
+- **Clearer Arbux Micro:** ½ has a readable 2, and * has six arms.
+- **Round letters stand on the line:** a, b, e, o, t, O, 3 and all other curves went 1% of the text size past every line. Next to n or h that showed as a step. Every letter, capital and figure now ends exactly on its line, except in headlines (above).
 - **A more open bold e:** the opening at the bottom of e was nearly closed in ExtraBold. Its tail is now shorter there.
 - **Clearer bold in small text:** below 16px, SemiBold, Bold and ExtraBold are drawn with a lighter stroke, so the gaps inside e, a and s stay open. In Sans, Mono, Easy Read and Narrow. Small bold text runs slightly shorter in Sans, Easy Read and Narrow.
 - **Even strokes in Arbux Mono:** each letter is now 625 wide instead of 620, a whole number of pixels at 16 and 24px, and at 12 and 20px on Retina screens. Copies of a letter used to look different in small text. Lines of code are 0.8% longer.

@@ -110,9 +110,19 @@ def clear(c):
     p.rule(160)
     p.text(W * 0.25, 240, 80, "bdpq", anchor="middle")
     p.text(W * 0.25, 284, 22, "Standard", colour="mute", anchor="middle")
-    p.text(W * 0.75, 240, 80, "bdpq", colour="acc", anchor="middle", ss01=True)
+    footed(p, W * 0.75, 240, 80)
     p.text(W * 0.75, 284, 22, "Dyslexia-friendly option", colour="mute", anchor="middle")
     return p
+
+
+def footed(p, middle, y, size):
+    """b d p q with the foot of d, the only thing that ss01 changes, in the accent colour (Roger, 2026-12-30)."""
+    plain = Picture(0, p.c).text(0, 0, size, "b"); stem = Picture(0, p.c).text(0, 0, size, "bd") - size * .13
+    width = Picture(0, p.c).text(0, 0, size, "bdpq", ss01=True); x = middle - width / 2
+    p.body.append(f'<clipPath id="foot"><path d="M{x + stem:.1f} {y - size * .2:.1f}h{size * .2:.1f}v{size * .3:.1f}h{-size * .2:.1f}z"/></clipPath>')
+    p.text(x, y, size, "b"); p.text(x + plain, y, size, "d")
+    p.body.append('<g clip-path="url(#foot)">'); p.text(x + plain, y, size, "d", colour="acc", ss01=True); p.body.append("</g>")
+    p.text(x + width - Picture(0, p.c).text(0, 0, size, "pq"), y, size, "pq")
 
 
 def weights(c):
@@ -194,7 +204,7 @@ def characters():
 def facts():
     sizes = " · ".join(f"{n} {round(os.path.getsize(path_of(k)) / 1024)} KB" for k, n in
                        [("sans", "Sans"), ("italic", "Sans Italic"), ("mono", "Mono"), ("monoitalic", "Mono Italic")])
-    return (f"| Version | Characters | Weights | Web font sizes |\n|---|---|---|---|\n"
+    return (f"| Version | Characters you can see | Weights | Web font sizes |\n|---|---|---|---|\n"
             f"| {FONTS['sans', '']['head'].fontRevision:.3f} | {characters():,} | 200 to 800, plus italics | {sizes} |\n")
 
 

@@ -2,7 +2,7 @@
 
 Status: replaced on 22 December 2026. The plug-in will not bundle fonts: Arbux is its own Obsidian theme instead (see
 `obsidian/README.md`), and the ThoughtKnot font subsets were removed. The plan below is kept for its findings.
-The size problem is solved: the everyday web file of Arbux Sans is about 155 KB.
+The size problem is solved: the everyday web file of Arbux Sans is about 176 KB.
 
 ## What I found in ThoughtKnot
 

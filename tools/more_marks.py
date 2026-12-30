@@ -13,7 +13,7 @@ import accents
 import extras
 import more_letters as ml
 from accents import name_of, _bounds, _shift, _h, _gap, _dot_r, _light, _make, ABOVE, BELOW
-from glyphs import comma_strokes, G, S, Dot, ring, rotate180, mirror_x, grow, clear
+from glyphs import comma_strokes, high_comma, G, S, Dot, ring, rotate180, mirror_x, grow, clear
 from more_letters import NEW, SHARE, B, _mid
 from scripts import arc
 from symbols import xform, sym
@@ -239,7 +239,7 @@ _cap_y = lambda P, h=1.0: P.cap - P.w - _h(P, 1) * h
 for _uv, _fn in {
     0x2B9: lambda P: [S(P.nw * 0.10, P.cap - P.w).L(-P.nw * 0.02, P.cap * 0.72)],
     0x2BA: lambda P: two(P, lambda d: [S(d + P.nw * 0.06, P.cap - P.w).L(d - P.nw * 0.06, P.cap * 0.72)]),
-    0x2BD: lambda P: mirror_x(comma_strokes(P, P.cap - P.w * 2.3), 0), 0x2EE: lambda P: B("quotedblright", P),
+    0x2BD: lambda P: mirror_x(high_comma(P), 0), 0x2EE: lambda P: B("quotedblright", P),
     0x2BE: lambda P: half_ring(P, 0, P.cap - P.w - P.nw * 0.30, True, 1.15), 0x2BF: lambda P: half_ring(P, 0, P.cap - P.w - P.nw * 0.30, False, 1.15),
     0x2C2: lambda P: arrowhead(P, 0, P.cap * 0.62, "L", 1.2), 0x2C3: lambda P: arrowhead(P, 0, P.cap * 0.62, "R", 1.2),
     0x2C4: lambda P: arrowhead(P, 0, P.cap * 0.66, "U", 1.2), 0x2C5: lambda P: arrowhead(P, 0, P.cap * 0.66, "D", 1.2),

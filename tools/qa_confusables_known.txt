@@ -6,7 +6,6 @@ ArbuxEasyRead-Italic[opsz,wght].ttf | ao | 11 | 400 | 0.21 | Roger chose the sim
 ArbuxEasyRead-Italic[opsz,wght].ttf | ao | 11 | 800 | 0.23 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxEasyRead-Italic[opsz,wght].ttf | ao | 16 | 200 | 0.21 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxEasyRead-Italic[opsz,wght].ttf | ao | 16 | 800 | 0.21 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
-ArbuxEasyRead-Italic[opsz,wght].ttf | ao | 32 | 200 | 0.22 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxEasyRead-Italic[opsz,wght].ttf | ao | 32 | 400 | 0.21 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxEasyRead-Italic[opsz,wght].ttf | ao | 32 | 800 | 0.17 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxEasyRead-Italic[opsz,wght].ttf | aq | 16 | 200 | 0.24 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a
@@ -16,8 +15,6 @@ ArbuxEasyRead[opsz,wght].ttf | ao | 11 | 200 | 0.18 | Roger chose the simple a w
 ArbuxEasyRead[opsz,wght].ttf | ao | 11 | 400 | 0.18 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxEasyRead[opsz,wght].ttf | ao | 16 | 200 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxEasyRead[opsz,wght].ttf | ao | 16 | 400 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
-ArbuxEasyRead[opsz,wght].ttf | ao | 16 | 800 | 0.17 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
-ArbuxEasyRead[opsz,wght].ttf | ao | 32 | 200 | 0.23 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxEasyRead[opsz,wght].ttf | ao | 32 | 800 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxEasyRead[opsz,wght].ttf | aq | 11 | 200 | 0.20 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a
 ArbuxEasyRead[opsz,wght].ttf | aq | 11 | 400 | 0.24 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a
@@ -41,13 +38,9 @@ ArbuxNarrow-Italic[opsz,wght].ttf | ao | 11 | 200 | 0.07 | Roger chose the simpl
 ArbuxNarrow-Italic[opsz,wght].ttf | ao | 11 | 800 | 0.19 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxNarrow-Italic[opsz,wght].ttf | ao | 16 | 200 | 0.14 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxNarrow-Italic[opsz,wght].ttf | ao | 16 | 400 | 0.23 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
-ArbuxNarrow-Italic[opsz,wght].ttf | ao | 16 | 800 | 0.24 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxNarrow-Italic[opsz,wght].ttf | ao | 32 | 200 | 0.24 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
-ArbuxNarrow-Italic[opsz,wght].ttf | ao | 32 | 400 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
-ArbuxNarrow-Italic[opsz,wght].ttf | ao | 32 | 800 | 0.24 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxNarrow-Italic[opsz,wght].ttf | aq | 16 | 200 | 0.18 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a
 ArbuxNarrow-Italic[opsz,wght].ttf | aq | 16 | 400 | 0.21 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a
-ArbuxNarrow-Italic[opsz,wght].ttf | aq | 32 | 200 | 0.25 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a
 ArbuxNarrow[opsz,wght].ttf | 8B | 16 | 800 | 0.22 | just under the limit; to the eye the straight side of B tells them apart
 ArbuxNarrow[opsz,wght].ttf | Il | 11 | 200 | 0.22 | strokes are under a pixel at 11px ExtraLight, so the result turns on one pixel
 ArbuxNarrow[opsz,wght].ttf | ao | 11 | 200 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
@@ -68,7 +61,6 @@ ArbuxSans-Italic[opsz,wght].ttf | ao | 11 | 400 | 0.18 | Roger chose the simple 
 ArbuxSans-Italic[opsz,wght].ttf | ao | 16 | 200 | 0.23 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxSans-Italic[opsz,wght].ttf | ao | 16 | 400 | 0.17 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxSans-Italic[opsz,wght].ttf | ao | 16 | 800 | 0.21 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
-ArbuxSans-Italic[opsz,wght].ttf | ao | 32 | 200 | 0.24 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxSans-Italic[opsz,wght].ttf | ao | 32 | 400 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxSans-Italic[opsz,wght].ttf | ao | 32 | 800 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxSans-Italic[opsz,wght].ttf | aq | 11 | 200 | 0.20 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a
@@ -80,13 +72,10 @@ ArbuxSans[opsz,wght].ttf | ao | 11 | 200 | 0.18 | Roger chose the simple a with 
 ArbuxSans[opsz,wght].ttf | ao | 11 | 400 | 0.18 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxSans[opsz,wght].ttf | ao | 16 | 200 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxSans[opsz,wght].ttf | ao | 16 | 400 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
-ArbuxSans[opsz,wght].ttf | ao | 16 | 800 | 0.17 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
-ArbuxSans[opsz,wght].ttf | ao | 32 | 200 | 0.23 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxSans[opsz,wght].ttf | ao | 32 | 800 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxSans[opsz,wght].ttf | aq | 11 | 200 | 0.16 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a
 ArbuxSans[opsz,wght].ttf | aq | 11 | 400 | 0.24 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a
 ArbuxSans[opsz,wght].ttf | aq | 16 | 400 | 0.21 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a
-ArbuxSans[opsz,wght].ttf | aq | 16 | 800 | 0.22 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a
 ArbuxSans[opsz,wght].ttf | aq | 32 | 800 | 0.24 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a
 ArbuxEasyRead-Italic[opsz,wght].ttf | aq | 11 | 800 | 0.22 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a; since small bold is lighter and Mono wider (2026-12-29)
 ArbuxEasyRead[opsz,wght].ttf | ao | 11 | 800 | 0.15 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a; since small bold is lighter and Mono wider (2026-12-29)
@@ -106,3 +95,16 @@ ArbuxNarrow[opsz,wght].ttf | aq | 11 | 800 | 0.15 | Roger chose q's pointed flic
 ArbuxSans-Italic[opsz,wght].ttf | ao | 11 | 800 | 0.15 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a
 ArbuxSans[opsz,wght].ttf | ao | 11 | 800 | 0.15 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a; since small bold is lighter and Mono wider (2026-12-29)
 ArbuxSans[opsz,wght].ttf | aq | 11 | 800 | 0.19 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a; since small bold is lighter and Mono wider (2026-12-29)
+ArbuxSans[opsz,wght].ttf | ao | 16 | 800 | 0.16 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a; the softer ends of bold strokes (Roger, 2026-12-30) take 0.01 off
+ArbuxSans[opsz,wght].ttf | aq | 16 | 800 | 0.21 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a; the softer ends of bold strokes (Roger, 2026-12-30) take 0.01 off
+ArbuxSans[opsz,wght].ttf | ao | 32 | 400 | 0.23 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a; from 24px up the headline corrections (Roger, 2026-12-30, "Full") thin the level strokes of both
+ArbuxSans-Italic[opsz,wght].ttf | ao | 32 | 200 | 0.22 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a; from 24px up the headline corrections (Roger, 2026-12-30, "Full") thin the level strokes of both
+ArbuxSans-Italic[opsz,wght].ttf | aq | 16 | 800 | 0.24 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a; the softer ends of bold strokes (Roger, 2026-12-30) take 0.01 off
+ArbuxNarrow-Italic[opsz,wght].ttf | ao | 32 | 400 | 0.17 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a; from 24px up the headline corrections (Roger, 2026-12-30, "Full") thin the level strokes of both
+ArbuxNarrow-Italic[opsz,wght].ttf | ao | 16 | 800 | 0.21 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a; the softer ends of bold strokes (Roger, 2026-12-30) take 0.01 off
+ArbuxNarrow-Italic[opsz,wght].ttf | ao | 32 | 800 | 0.23 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a; from 24px up the headline corrections (Roger, 2026-12-30, "Full") thin the level strokes of both
+ArbuxNarrow-Italic[opsz,wght].ttf | aq | 32 | 400 | 0.24 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a; from 24px up the headline corrections (Roger, 2026-12-30, "Full") thin the level strokes of both
+ArbuxNarrow-Italic[opsz,wght].ttf | aq | 32 | 200 | 0.24 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a; from 24px up the headline corrections (Roger, 2026-12-30, "Full") thin the level strokes of both
+ArbuxMono[opsz,wght].ttf | 8B | 11 | 800 | 0.23 | bold capitals of Mono have nearly even, thinner strokes (Roger, 2026-12-30), so B is as light as 8 here; the flat stem of B tells it from 8
+ArbuxEasyRead[opsz,wght].ttf | ao | 16 | 800 | 0.16 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a; the softer ends of bold strokes (Roger, 2026-12-30) take 0.01 off
+ArbuxEasyRead-Italic[opsz,wght].ttf | ao | 32 | 200 | 0.20 | Roger chose the simple a with a small tail (2026-12-29), knowing that it comes closer to o; ss02 gives the printed a; from 24px up the headline corrections (Roger, 2026-12-30, "Full") thin the level strokes of both

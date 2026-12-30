@@ -4386,3 +4386,256 @@ uni2134 MonoItalic 16,24,36,72  # script o: its small loop fills in. Letters kee
 uni262B MonoItalic 16,24,36,72  # farsi symbol, squeezed into the cell: one of its slits fills in (2026-12-30)
 uni2481 Mono 16,24,36  # ⒁ in one cell: the 4 is as wide as the 2 since 2026-12-30 and stands a hair nearer to its bracket, like ⒀ and ⒂
 uni2481 MonoItalic 16,24,36  # ⒁ in one cell: the 4 is as wide as the 2 since 2026-12-30 and stands a hair nearer to its bracket, like ⒀ and ⒂
+# --- Roger's choices of 2026-12-30: softer bold ends, wider signs, larger arrowheads. All in ExtraBold; everyday letters are clear
+theta1 MonoItalic 16,36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+u10157 MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u10789 MonoItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+u1D244 MonoItalic 24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+u1F105 MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1F760 MonoItalic 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1F779 MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni01F6 MonoItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge
+uni0263 MonoItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni02AC MonoItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge
+uni03EF MonoItalic 24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni0409 MonoItalic 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni0432.bg MonoItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge
+uni0469 MonoItalic 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1D6C MonoItalic 36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1D75 MonoItalic 24  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1D9D MonoItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1F2D MonoItalic 36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1F9D MonoItalic 36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni21F4 MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni21FC MonoItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni21FD MonoItalic 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni21FF MonoItalic 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni221B MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2254 MonoItalic 24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2255 MonoItalic 24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni226E MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni226F MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni22E6 MonoItalic 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni22E7 MonoItalic 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni22EA MonoItalic 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni22EB MonoItalic 16,24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni230D MonoItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni230E MonoItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni247A MonoItalic 16,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2644 MonoItalic 16,24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni26A6 MonoItalic 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni26A8 MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2902 MonoItalic 24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2903 MonoItalic 24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2904 MonoItalic 24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni290C MonoItalic 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni290E MonoItalic 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni291D MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni291E MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni291F MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2920 MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni29AD MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni29AE MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2A20 MonoItalic 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A53 MonoItalic 16,24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A54 MonoItalic 16,24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A74 MonoItalic 24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A79 MonoItalic 36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A7A MonoItalic 36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2AA5 MonoItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2AA9 MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2AD7 MonoItalic 24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2AF7 MonoItalic 24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2AF8 MonoItalic 24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B30 MonoItalic 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B5F MonoItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2B72 MonoItalic 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2C7A MonoItalic 16,24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni2DF4 MonoItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni2DF5 MonoItalic 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA662 MonoItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA70D MonoItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uniA720 MonoItalic 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uniA743 MonoItalic 16,24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA744 MonoItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA753 MonoItalic 24,36  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA7A9 MonoItalic 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7BA MonoItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7D7 MonoItalic 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+theta1 Mono 16,24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+u10789 Mono 16,24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+u1D244 Mono 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+u1DF12 Mono 72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+u1DF12.ss01 Mono 24,72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+u1DF18 Mono 36  # a rare letter: the softer end of a bold stroke fills a wedge
+u1DF33 Mono 24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1DFF5 Mono 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1DFF8 Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1F8D7 Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni02A3.ss01 Mono 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1F0D Mono 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1F2D Mono 72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni1F8D Mono 72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni1F9D Mono 72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni21FC Mono 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni21FD Mono 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni21FF Mono 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2254 Mono 16,24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2255 Mono 16,24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni226E Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni226F Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni22EA Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni22EB Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni22ED Mono 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni23CD Mono 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni24B5 Mono 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2644 Mono 16,24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni26A6 Mono 24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni27FF Mono 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2902 Mono 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2904 Mono 36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2905 Mono 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni290C Mono 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni290D Mono 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni290E Mono 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni290F Mono 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2918 Mono 24,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni291B Mono 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni291C Mono 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni291D Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni291E Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni291F Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni29AD Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2A53 Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A54 Mono 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A74 Mono 16,24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A79 Mono 36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A7A Mono 24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2AA1 Mono 24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2AA2 Mono 24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2AA3 Mono 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2AA5 Mono 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2AD7 Mono 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2AF7 Mono 16,24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2AF8 Mono 16,24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B33 Mono 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B36 Mono 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B5F Mono 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2B6C Mono 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B70 Mono 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B72 Mono 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B92 Mono 36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2C7A Mono 16,24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni2DF4 Mono 16  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA743 Mono 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA753 Mono 16  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA7BD Mono 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni030B NarrowItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni01E5 Narrow 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni030B Narrow 16  # a rare letter: the softer end of a bold stroke fills a wedge
+uni04BC Narrow 24  # a rare letter: the softer end of a bold stroke fills a wedge
+uni04BE Narrow 24  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1EBA Narrow 36  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+u107AE SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+u1D244 SansItalic 24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+u1DF05 SansItalic 16,24,72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+u1DF12 SansItalic 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+u1DF12.ss01 SansItalic 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+u1DF19 SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+u1DF20 SansItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1DF20.ss01 SansItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1DF3B SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1DFE0 SansItalic 24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+u1DFFC SansItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+u1F75D SansItalic 16,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1F8D7 SansItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1F8D8 SansItalic 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni01BA SansItalic 36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni01BE SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni01E4 SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni026E SansItalic 16,24  # a rare letter: the softer end of a bold stroke fills a wedge
+uni02A4 SansItalic 24  # a rare letter: the softer end of a bold stroke fills a wedge
+uni02A6 SansItalic 24  # a rare letter: the softer end of a bold stroke fills a wedge
+uni044E.bg SansItalic 11  # a rare letter: the softer end of a bold stroke fills a wedge
+uni0463 SansItalic 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni048D SansItalic 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1D6C SansItalic 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1D75 SansItalic 24  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1DA8 SansItalic 36,72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni1DB2 SansItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni1DC0 SansItalic 24  # a rare letter: the softer end of a bold stroke fills a wedge
+uni20C3 SansItalic 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2181 SansItalic 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni226E SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni226F SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni22E9 SansItalic 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni22EB SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2370 SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2405 SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2406 SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni24A1 SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2644 SansItalic 16,24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni26A8 SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2905 SansItalic 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni29C1 SansItalic 16,24,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A79 SansItalic 36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A7A SansItalic 36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B36 SansItalic 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B5F SansItalic 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2B93 SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2DF4 SansItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni2DF5 SansItalic 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA64E SansItalic 24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA688 SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA70D SansItalic 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uniA74D SansItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA762 SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA76E SansItalic 16  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7A2 SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7B2 SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA7BA SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7BB SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7BD SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7BF SansItalic 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uniAB67 SansItalic 24  # a rare letter: the softer end of a bold stroke fills a wedge
+u1D244 Sans 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+u1DF12.ss01 Sans 36  # a rare letter: the softer end of a bold stroke fills a wedge
+u1DF19 Sans 24,36,72  # a rare letter: the softer end of a bold stroke fills a wedge
+u1DFF5 Sans 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1DFF8 Sans 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1F75C Sans 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+u1F8D7 Sans 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni01BA Sans 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni01BE Sans 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni01E4 Sans 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni0327 Sans 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni042E Sans 72  # a rare letter: the softer end of a bold stroke fills a wedge
+uni0463 Sans 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni048D Sans 36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1D6C Sans 16,24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1D6D Sans 24  # a rare letter: the softer end of a bold stroke fills a wedge
+uni1D9E Sans 36,72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni1DA8 Sans 36,72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uni20C3 Sans 24  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni221B Sans 36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2230 Sans 72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni22EA Sans 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni22EB Sans 16  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni22ED Sans 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni249F.ss01 Sans 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2644 Sans 16,24,36  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2910 Sans 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni297A Sans 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2A79 Sans 36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2A7A Sans 24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts
+uni2B37 Sans 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2B44 Sans 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2B5F Sans 16,24,36,72  # a crowded sign: wider, or with a larger head, it leaves less room between its parts; a small hole closes at some sizes
+uni2DF4 Sans 16  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA75F Sans 24  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA762 Sans 72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA770 Sans 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7B2 Sans 72  # a rare letter: the softer end of a bold stroke fills a wedge; a small hole closes at some sizes
+uniA7BB Sans 24  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7BD Sans 24,36  # a rare letter: the softer end of a bold stroke fills a wedge
+uniA7BF Sans 24  # a rare letter: the softer end of a bold stroke fills a wedge

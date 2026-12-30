@@ -487,13 +487,13 @@ def expand(master_fea, order, kept, forms, onward, entry, marks):
     out.append(" } JOIN;\n} calt;\nfeature kern {")
     kern = master_fea[master_fea.index("feature kern {"):]; kern = kern[:kern.index("} kern;")]
     tops = {n for n in joining if onward[n] in TOP}
+    for (a, b), v in NEAR.items():                      # pair by pair and first, so that no group of the Sans kerning comes before them
+        out.append(f" enum pos {group([n for n in forms if n[0] in a and n not in onward])} {group([n for n in forms if n[0] in b])} {v};")
     for a, b, v in re.findall(r"pos (\[[^\]]*\]|\S+) (\[[^\]]*\]|\S+) (-?\d+);", kern):
         a, b = names(a), names(b)
         free = [n for n in a if n not in onward]; top = [n for n in a if n in tops]; signs = [n for n in b if n not in forms]
         if free and b: out.append(f" pos {group(free)} {group(every(b))} {v};")
         if top and signs: out.append(f" pos {group(top)} {group(signs)} {v};")
-    for (a, b), v in NEAR.items():
-        out.append(f" pos {group([n for n in forms if n[0] in a and n not in onward])} {group([n for n in forms if n[0] in b])} {v};")
     out.append("} kern;")
     # accents that are typed on their own
     for line in marks.splitlines():

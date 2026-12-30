@@ -161,7 +161,7 @@ for _u, _sx, _hi in ((0x231C, 1, 1), (0x231D, -1, 1), (0x231E, 1, 0), (0x231F, -
     add(_u, lambda P, sx=_sx, hi=_hi: (lambda q, y, s: [S(0, y - s * q).L(0, y).L(sx * q, y)])(P.nw * 0.38, P.cap if hi else 0, 1 if hi else -1), "S", "S")
 mk(0x2322, lambda P: [arc(0, -P.nw * 0.30, P.nw * 0.62, P.nw * 0.50, 170, 10)]); mk(0x2323, lambda P: [arc(0, P.nw * 0.30, P.nw * 0.62, P.nw * 0.50, 190, 350)])
 at_mid(0x2324, lambda P: (lambda w, h: [S(-w, h * 0.55).L(-w * 0.45, h * 0.55), S(w * 0.45, h * 0.55).L(w, h * 0.55), S(-w * 0.45, -h * 0.5).L(0, h * 0.95).L(w * 0.45, -h * 0.5)])(P.nw * 0.70, P.xh * 0.34))
-at_mid(0x2325, lambda P: (lambda w, h: [S(-w, h).L(-w * 0.35, h).L(w * 0.35, -h).L(w, -h), S(w * 0.10, h).L(w, h)])(P.nw * 0.72, P.xh * 0.32))
+at_mid(0x2325, lambda P: (lambda w, h: [S(-w, h).L(-w * 0.35, h).L(w * 0.35, -h).L(w, -h), S(w * 0.10 + max(0, P.W - 72), h).L(w, h)])(P.nw * 0.72, P.xh * 0.32))
 _key = lambda P: (lambda w, h, c: [spoly([(-w, h), (w - c, h), (w + c * 0.4, 0), (w - c, -h), (-w, -h)]), S(-w * 0.60, h * 0.42).L(w * 0.10, -h * 0.42), S(-w * 0.60, -h * 0.42).L(w * 0.10, h * 0.42)])(P.nw * 0.80, P.xh * 0.46, P.nw * 0.36)
 at_mid(0x2326, _key, cap=84); at_mid(0x232B, lambda P: mirror_x(_key(P), 0), cap=84)
 at_mid(0x2327, lambda P: (lambda w, h: [spoly([(-w, h), (w, h), (w, -h), (-w, -h)]), S(-w * 0.40, h * 0.42).L(w * 0.40, -h * 0.42), S(-w * 0.40, -h * 0.42).L(w * 0.40, h * 0.42)])(P.nw * 0.76, P.xh * 0.46), cap=84)

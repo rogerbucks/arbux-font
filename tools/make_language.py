@@ -27,7 +27,7 @@ def outline(c, P):
         def lineTo(s, a): out.append(f"L{a[0]:.0f} {-a[1]:.0f}")
         def qCurveTo(s, a, b): out.append(f"Q{a[0]:.0f} {-a[1]:.0f} {b[0]:.0f} {-b[1]:.0f}")
         def closePath(s): out.append("Z")
-    vs.draw(vs.slim_contours(ql.draw(c, P), P.W, regular=bv.CORNER_W if P.W > W else W, slant=0), Pen(), nd=2); return "".join(out)
+    vs.draw(vs.slim_contours(ql.draw(c, P), P.W, regular=bv.corner(P.W), slant=0), Pen(), nd=2); return "".join(out)
 
 
 def middle(s, t0=0.0, t1=1.0):
@@ -66,9 +66,9 @@ ALL = lambda c, k, label="": (c, (k,), label)
 xl = [(0, "0"), (p.xh, r(p.xh)), (700, "700")]
 LINE = {c: max(range(len(st)), key=lambda i: st[i].p.getBounds().height()) for c in "¼½¾" for st in [ql.draw(c, p)]}      # which stroke is the bar
 RULES = [
-    ("One pen", f"Every letter is drawn with one round pen, {W} thick in Regular. Level, upright and slanting strokes are equally thick, and ends are round.",
+    ("One pen", f"Every letter is drawn with one round pen, {W} thick in Regular. Level, upright and slanting strokes are equally thick, and ends are round. Headlines are the exception: from 48px up level strokes are thinner, by 14% in Regular.",
      "Even strokes hold up at tiny sizes, where thin parts vanish first.", picture([("n", (0, 1), ""), ("e", (0,), ""), ("k", (0, 1, 2), ""), ("S", (0,), ""), ("A", (0, 1), "")])),
-    ("Lines", f"Flat and pointed ends stand exactly on the line: 0, {r(p.xh)} for small letters, 700 for capitals, 750 for tall letters, −210 for tails. Curves end on it too.",
+    ("Lines", f"Flat and pointed ends stand exactly on the line: 0, {r(p.xh)} for small letters, 700 for capitals, 750 for tall letters, −210 for tails. Curves end on it too. Only in headlines, from 48px up, do curves go 9 past it.",
      "Many fonts let curves dip past the line, so that they look as large as flat letters. On screen that shows as a step between t and h, so Arbux does not.", picture(C("H", "x", "o", "d", "g", "O"), [(0, "0"), (p.xh, r(p.xh)), (700, "700"), (750, "750"), (-210, "−210")])),
     ("One bowl", f"b d g o p q share one round bowl, {r(bowl_w + W)} wide. The bowl of a is 2% narrower, which keeps it further from o. c and e are narrower too, because they are open on one side.",
      "Equal bowls give text an even rhythm. The stems and tails tell the letters apart.", picture([ALL("a", 1), ALL("b", 1), ALL("d", 1), ALL("g", 1), ("o", (0,), ""), ALL("p", 1), ALL("q", 1)])),
@@ -93,7 +93,7 @@ RULES = [
      "Classic proportions: words get a shape of their own, which helps you to recognise them.", picture([("E", (), "narrow"), ("L", (), "narrow"), ("H", (), "middle"), ("N", (), "middle"), ("U", (), "middle"), ("O", (), "wide"), ("D", (), "wide")])),
     ("The same shape is the same drawing", "å holds the plain a. Cyrillic а is the Latin a. И is N and Я is R in the mirror, and ɔ is c. Accents have one drawing for small letters and one for capitals. The full list, with measurements, is in the [shape map](shape-map.md).",
      "Different versions of one letter look like mistakes.", picture([("a", (0, 1), ""), ("å", (0, 1), ""), ("а", (0, 1), "Cyrillic"), ("N", (0,), ""), ("И", (0,), "Cyrillic"), ("c", (0,), ""), ("ɔ", (0,), "")])),
-    ("Bold", f"The pen grows from {W} to {bv.WGHT[800]}, and the letters get wider with it. Ends turn flat with Regular's corners, dots stay round, and curled marks and the bars of ħ and đ take only part of the weight. In a solid sign, such as an arrow or a chess piece, the edge moves as if a pen of that breadth drew it.",
+    ("Bold", f"The pen grows from {W} to {bv.WGHT[800]}, and the letters get wider with it. Ends turn flat with soft corners, dots stay round, and curled marks and the bars of ħ and đ take only part of the weight. In a solid sign, such as an arrow or a chess piece, the edge moves as if a pen of that breadth drew it.",
      "All holes and gaps stay open, so bold stays as readable as Regular.", picture(C("a", "e", "s", "g", "ħ", "R", "8"), P=B)),
     ("Small text on a screen", f"Below 16px small letters get taller. Light and Regular get heavier, and bold gets lighter: ExtraBold's pen is {bv.WGHT[800] + bv.small_add(800, 10)} at 10px, against {bv.WGHT[800]} in large text. A letter of a font with one width is a whole number of pixels wide at the common sizes, so Mono's is 625 wide. `tools/qa_small.py` tests every font, new ones too.",
      "Bold strokes would fill the gaps in e and s. Letters that start at a different part of a pixel each time look uneven, as if printed badly.", picture(C("e", "a", "s", "B", "8", "g"), P=SMALL)),

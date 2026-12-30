@@ -24,7 +24,7 @@ Working notes that drive the design rules and the automated checks.
 ## Reading conditions
 
 - Lowercase reads 10 to 14% faster than all caps. Italics slow reading a little, so italics stay low-slant and open.
-- Medium and bold read at the same speed; readers prefer medium. Regular is tuned slightly heavier for screens.
+- Medium and bold read at the same speed; readers prefer medium. Arbux Regular is lighter than other screen fonts: its stroke is 72 thousandths of the text size, against 81 in Nunito, 84 in Atkinson Hyperlegible, 88 in Inter and 103 in Lexend (measured on 30 December 2026). Use Medium where text looks pale.
 
 ## Production standard
 

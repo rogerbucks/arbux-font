@@ -129,3 +129,14 @@ ArbuxSans-Italic | ⅛ ⅜ ⅝ ⅞ | 23 | a nick of one or two units where two s
 ArbuxEasyRead-Italic | ⅛ ⅜ ⅝ ⅞ | 23 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
 ArbuxMono-Italic | ⅑ | 18 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
 ArbuxMono | ⅗ | 31 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
+# --- softer ends of bold strokes (Roger, 2026-12-30)
+ArbuxEasyRead-Italic | ¾ µ | 22 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
+ArbuxEasyRead | ỉ | 161 | the hook of the accent ends in a wedge a few units deep in ExtraBold
+ArbuxEasyRead | ṩ ṧ ṥ ṣ ṡ ѕ ș š ŝ ś ½ s | 24 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
+ArbuxJoined | √ | 10 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
+ArbuxMono-Italic | Ω | 17 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
+ArbuxMono | Ự ḁ Ư | 22 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
+ArbuxNarrow-Italic | Ӟ Ҙ З Ŏ Å | 22 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
+ArbuxSans-Italic | ¾ µ | 22 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
+ArbuxSans | ỉ | 161 | the hook of the accent ends in a wedge a few units deep in ExtraBold
+ArbuxSans | ṩ ṧ ṥ ṣ ṡ ѕ ș š ŝ ś ½ s | 24 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px

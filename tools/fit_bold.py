@@ -67,7 +67,7 @@ def ink(n, W, mono, italic=False, nd=2, dx=0):
         st, sw, like = bm.fitted(n, st, p, W, REG)
     if italic:
         st = bv.slant(st, p)
-    R = bv.CORNER_W if W > REG else REG
+    R = bv.corner(W)
     path = skia.Path()
 
     class Pen:

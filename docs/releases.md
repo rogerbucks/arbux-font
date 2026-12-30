@@ -79,7 +79,7 @@ For before and after, keep a copy of the `fonts/` of the page Roger looked at (p
 
 ✅ Roger, 2026-12-29: a public domain text in many languages, "so that I can see all the different characters in context". `tools/make_texts.py` (part of the page's build) takes the Universal
 Declaration of Human Rights in 529 languages and 37 writing systems from the open source package [udhr](https://www.npmjs.com/package/udhr) (MIT licence) and writes `texts/`. Claude chose it: no book is free in
-nearly as many languages. It is not in the repository or in any font download. It holds 658 of the 10,309 characters of the main fonts; the page lists the rest by group. Publish `texts/` with the fonts.
+nearly as many languages. It is not in the repository or in any font download. It holds 658 of the 10,309 characters of the main fonts (hidden ones included; 9,954 of them can be seen); the page lists the rest by group. Publish `texts/` with the fonts.
 
 ## The previews
 

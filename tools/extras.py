@@ -21,7 +21,7 @@ import os
 import accents
 import scripts
 from accents import name_of, _bounds, _shift, _make, _register, ABOVE, mk_acute, mk_dieresis, mk_dot, _gap, _h, _light
-from glyphs import G, S, Dot, m, cm, _se, ring, rotate180, mirror_x, fw, pdot, pr, comma_strokes, foot_tail, grow, clear
+from glyphs import G, S, Dot, m, cm, _se, ring, rotate180, mirror_x, fw, pdot, pr, comma_strokes, high_comma, high_turned, foot_tail, grow, clear
 import symbols
 from symbols import sym, xform, arc, poly, ax
 
@@ -55,6 +55,22 @@ def load_bold_caps():
                     table[n] = int(cap)
                     if int(cap) <= 72:
                         (SYM_RATE if key == "sans" else MONO_RATE)[n] = 0.0
+    even_signs()
+
+
+SIGN_BOLD = 96                       # one stroke for signs in ExtraBold, three quarters of the letters' (Roger, 2026-12-30: "All medium-bold")
+SIGN_BLOCKS = ((0x2190, 0x2200), (0x2300, 0x239B), (0x23B4, 0x2400), (0x25A0, 0x27C0), (0x27F0, 0x2800), (0x2900, 0x2980), (0x2B00, 0x2C00))
+SIGNS_UP = (0x2325, 0x2601, 0x2324)           # ⌥ ☁ ⌤: they stayed as thin as in Regular
+
+
+def even_signs():
+    """Arrows, keys, boxes, stars and other signs drawn with a pen: none is bolder than SIGN_BOLD, and the common thin ones come up to it.
+    A sign whose gaps would close there (bold_caps.json) stays lighter."""
+    for n, (u, _) in G.items():
+        if u is None or WSCALE.get(n, 1) != 1 or not any(a <= u < b for a, b in SIGN_BLOCKS): continue
+        for caps, rates in ((SYM_CAP, SYM_RATE), (MONO_CAP, MONO_RATE)):
+            if u in SIGNS_UP and caps is SYM_CAP or caps.get(n, SYM_CAP.get(n)) is None or wscale(n, 128, caps is MONO_CAP) * 128 > SIGN_BOLD:
+                caps[n] = SIGN_BOLD; rates[n] = 0.0
 
 
 HAND_CAP = {}
@@ -307,12 +323,12 @@ def g_dialytikatonos(P):
 
 @sym(0x2BC, "S", "S")
 def g_apostrophemod(P):
-    return comma_strokes(P, P.cap - P.w * 2.3)
+    return high_comma(P)
 
 
 @sym(0x2BB, "S", "S")
 def g_commaturnedmod(P):
-    return rotate180(comma_strokes(P, P.cap - P.w * 2.3), 0, P.cap - P.w * 1.6)
+    return high_turned(P)
 
 
 scripts.alias(0x37E, "semicolon")
@@ -333,7 +349,7 @@ def g_Germandbls(P):
 _register(0x1E9E, g_Germandbls)
 _register(0x17F, lambda P: ([G["f"][1](P)[0][0]], "O", "O"))                         # ſ
 _register(0x149, lambda P: (lambda q, n: (q + _shift(n, _bounds(q)[2] + P.sb * 0.9 + (P.W if getattr(P, "mono_room", None) else grow(P, 0.8)) - _bounds(n)[0]), "S", "S"))(
-    comma_strokes(P, P.cap - P.w * 2.3), _strokes("n", P)))                           # ŉ
+    high_comma(P), _strokes("n", P)))                           # ŉ
 _register(0x237, lambda P: ([x for x in _strokes("j", P) if not isinstance(x, Dot)], "N", "S"))   # ȷ
 accents.COMPOSITE.pop("uni0237", None)
 

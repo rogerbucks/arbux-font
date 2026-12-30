@@ -117,7 +117,7 @@ def _dash(P, n, k=1.15, dots=False):
 
 arrows({R: 0x290D, L: 0x290C}, lambda P: _dash(P, 2) + head(P, 1.15), **B_); arrows({R: 0x290F, L: 0x290E}, lambda P: _dash(P, 3) + head(P, 1.15), **B_)
 arrows({R: 0x2910, L: 0x2B37}, lambda P: _dash(P, 3, 1.3) + head(P, 1.3) + head(P, 1.3 - max(0.42, gapb(P) * 1.35 / hw(P))), **B_); arrows({R: 0x2911, L: 0x2B38}, lambda P: _dash(P, 0, 1.15, True), **B_)
-arrows({U: 0x2912, D: 0x2913}, lambda P: line(P) + [tick(P, 1, 0.30)] + head(P))
+arrows({U: 0x2912, D: 0x2913}, lambda P: line(P) + [tick(P, 1, 0.44)] + head(P))
 arrows({R: 0x2914, L: 0x2B39}, lambda P: tailed(P) + head(P) + [tick(P, 0)], **B_); arrows({R: 0x2915, L: 0x2B3A}, lambda P: tailed(P) + head(P) + tick2(P, 0), **B_)
 arrows({R: 0x2916, L: 0x2B3B}, lambda P: _long(P, 0), **B_)
 arrows({R: 0x2917, L: 0x2B3C}, lambda P: _long(P, 1), **B_); arrows({R: 0x2918, L: 0x2B3D}, lambda P: _long(P, 2), **B_)

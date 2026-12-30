@@ -6,7 +6,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from skeleton import outline, to_ttglyph
 from glyphs import G, GLYPH_ORDER, P, LINE_TOP, LINE_BOTTOM
 from accents import COMPOSITE, SPECIAL, BELOW_ONLY, kern_fea
-from spacing import optical_sidebearings, auto_kern
+from spacing import optical_sidebearings, auto_kern, carons
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import features
 import accents
@@ -63,7 +63,7 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
             continue
         scale = wscale(name, p.W)
         if getattr(p, "regular", p.W) < p.W:            # heavier than Regular: spacing sees the real, squarer ends
-            pp = vs.union(vs.slim_contours(strokes, p.W * scale, regular=p.regular * wscale(name, p.regular)))
+            pp = vs.union(vs.slim_contours(strokes, p.W * scale, regular=vs.corner(p.W * scale)))
         else:
             pp = outline(strokes, p.W * scale)
         xmin, ymin, xmax, ymax = pp.bounds
@@ -161,6 +161,7 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
         kn = [n for n in shapes if (len(n) == 1 and n.isalpha()) or n in FIGS or n in KERN_MARKS or n in script]
         kerns = match["kerns"] if match else auto_kern(shapes, p, kn, factor=getattr(p, 'kern_factor', 0.7), minimum=getattr(p, 'kern_min', 20),
                                                        small=small, script=script)
+        if not match: kerns.update(carons({n: s for n, s in shapes.items()}, kerns, G, COMPOSITE))
         LAST["kerns"] = kerns
         fea = features.gsub_fea(GLYPH_ORDER) + kern_fea(kerns)
         addOpenTypeFeaturesFromString(fb.font, fea)

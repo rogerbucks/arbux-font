@@ -200,7 +200,7 @@ cloud = lambda x=0, y=0, k=1.0, c="pale": body(join(disc(-150, -20, 130), disc(1
 little_sun = lambda x, y, r=115: [text(join(line(at(r + 45, a, x, y), at(r + 95, a, x, y), w=38) for a in range(0, 360, 45))), body(disc(x, y, r), "yellow")]
 drops = lambda *ps, k=36: [on(join(droplet(x, y, k).rot(-18, x, y) for x, y in ps), "blue")]
 bolt = lambda x, y, k=0.5: body(poly([(70, 300), (-190, -30), (-20, -30), (-90, -300), (190, 60), (15, 60)]).scale(k).move(x, y).grow(10), "yellow", 26)
-d("🌤️", lambda: [*little_sun(-20, 70, 150), cloud(120, -170, 0.6)]); d("⛅", lambda: [*little_sun(100, 120, 125), cloud(-40, -100, 0.85)]); d("🌥️", lambda: [*little_sun(130, 150, 105), cloud(-10, -60, 1.0)])
+d("☁️", lambda: [cloud(0, 0, 1.0, "white")]); d("🌤️", lambda: [*little_sun(-20, 70, 150), cloud(120, -170, 0.6)]); d("⛅", lambda: [*little_sun(100, 120, 125), cloud(-40, -100, 0.85)]); d("🌥️", lambda: [*little_sun(130, 150, 105), cloud(-10, -60, 1.0)])
 d("🌦️", lambda: [*little_sun(-120, 170, 95), cloud(20, 30, 0.85), *drops((-120, -230), (20, -230), (160, -230))]); d("🌧️", lambda: [cloud(0, 90), *drops((-170, -190), (-30, -190), (110, -190), (-90, -280), (50, -280), (210, -270))])
 d("🌨️", lambda: [cloud(0, 90), on(join(fan(line((0, 0), (52, 0), w=20), 6).move(x, y) for x, y in ((-160, -200), (0, -230), (160, -200))), "blue")])
 d("🌩️", lambda: [cloud(0, 100), bolt(10, -160, 0.55)]); d("⛈️", lambda: [cloud(0, 100), bolt(10, -160, 0.55), *drops((-180, -190), (190, -190))])

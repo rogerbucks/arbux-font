@@ -102,12 +102,21 @@ def drawn(code):
     else:
         parts = k.moved(parts, k.ADVANCE / 2, k.MID); adv = k.ADVANCE
     ls = [(in_weights(a, how, rims=PACKED if group == "games" else RIMS), c) for a, c, how in k.layers(parts, signs=group in ("symbols", "games"))]
-    return code, adv, in_weights(given if given is not None else k.one_colour(parts), k.LINES, frame=group == "flags"), [(c, n) for c, n in ls if c[0]]
+    f = 1 if group == "games" or code in games() else k.EMOJI_SIZE
+    return code, round(adv * f), larger(f, in_weights(given if given is not None else k.one_colour(parts), k.LINES, frame=group == "flags")), [(larger(f, c), n) for c, n in ls if c[0]]
 
 
-RIMS = (0.62, 1.0, 1.45)                     # how thick rims are in the weights 200, 400 and 800, against the drawing
+RIMS = (0.62, 1.0, 1.0)                      # how thick rims are in the weights 200, 400 and 800, against the drawing: no thicker in bold, or they cover small faces (Roger, 2026-12-30; it was 1.45)
+def larger(f, looks):
+    """The outlines of every weight, f times as large, with the middle at the same height."""
+    if f == 1: return looks
+    at = lambda q: (round(q[0] * f), round((q[1] - MIDDLE) * f + MIDDLE))
+    return tuple(tuple(tuple((o[0], *map(at, o[1:])) for o in c) for c in cs) for cs in looks)
+
+
+MIDDLE = 350                                 # colour_kit.MID
 PACKED = (0.62, 1.0, 1.2)                    # tiles, dominoes and cards: the room goes to what stands on them
-TOLERANCE = 2.0                              # units: how far a point may be off in the other weights, for a smaller file
+TOLERANCE = 2.5                              # units: how far a point may be off in the other weights, for a smaller file
 CLEAR = 0.6                                  # share of its width that a coloured part keeps in bold
 
 
@@ -221,7 +230,7 @@ def build(only=None):
             area = k.box(-300, -300, 300, 300, 90).move(k.ADVANCE / 2, k.MID); put(n, in_weights(area - area.shrink(k.RIM), k.LINES), k.ADVANCE)
         elif c in SWATCH:                        # a skin tone or hair by itself is a colour swatch
             adv = widths[n] = k.ADVANCE; area = k.box(-200, -200, 200, 200, 80).move(adv / 2, k.MID)
-            glyphs[n] = glyph(contours(area)); colr[n] = [(store(in_weights(x, how), adv), i) for x, i, how in ((area, k.TEXT, k.STILL), (area.shrink(k.RIM), k.NAMES.index(SWATCH[c]), k.RIM))]
+            glyphs[n] = glyph(contours(area)); colr[n] = [(store(in_weights(x, how), adv), i) for x, i, how in ((area, k.NAMES.index("ink"), k.STILL), (area.shrink(k.RIM), k.NAMES.index(SWATCH[c]), k.RIM))]
     fb = FontBuilder(1000, isTTF=True)
     fb.setupGlyphOrder(list(glyphs)); fb.setupCharacterMap(cmap, [(u, VS15, n) for u, n in plain.items()] + [(u, VS16, None) for u in plain])
     fb.setupGlyf(glyphs)
