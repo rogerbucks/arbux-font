@@ -58,7 +58,6 @@ The fifteen rules behind every drawing, with pictures: [design-language.md](desi
 | “ ” ‘ ’ | All level with the capitals. The two marks of a double quote stand 110 apart in bold (118 in ExtraBold) | ✅ |
 | • | 180 across in Regular, 300 in ExtraBold | ✅ |
 | / \\ | From 75 below the figures to 75 above them, in the middle of the space between two figures: 90 on both sides | ✅ |
-| 7/ and /4 | An exception to the 90 above: 130, because their straight strokes run along the slash | 💡 |
 | - – — | Three lengths that can be told apart. In Mono 330, 460 and 585 | ✅ |
 | _ | Several in a row join into one line. In Mono they stay apart | ✅ |
 | 9–5 | In a range, the dash stands a third closer to the figures than it did: 110 in Regular | ✅ |

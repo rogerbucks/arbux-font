@@ -241,11 +241,10 @@ def auto_kern(shapes, p, names, factor=0.7, minimum=20, small=None, script=None)
     # A slash stands midway between two figures (Roger, 2026-12-31, "90 on both sides"; in 24/7 it had 161 before it and 68 after)
     # A range, 9–5, holds together: the dash had 165 of air in Regular (the same day, "A third tighter in Regular")
     flat = lambda a, b: float(np.min(shapes[a][2] - prof[a][1][zc]) + np.min(prof[b][0][zc]))
-    # The straight strokes of 7 and 4 run along the slash, so 90 looked half as wide in 7/4 as in 1/2: more there (Claude, the same day; to undo, SLANT_AIR = 90)
+    # Also beside 7 and 4, whose strokes run along it. 130 there was tried and turned down (Roger, 2027-01-01: "90 everywhere is better")
     for f in [n for n in names if n in FIGS_]:
         for a, b in ((f, "slash"), ("slash", f)):
-            air = SLANT_AIR if (a, b) in (("seven", "slash"), ("slash", "four")) else SLASH_AIR
-            if "slash" in prof: kerns[(a, b)] = int(round((air + TIGHT - near_by(prof[a], shapes[a][2], prof[b])) / 2) * 2)
+            if "slash" in prof: kerns[(a, b)] = int(round((SLASH_AIR + TIGHT - near_by(prof[a], shapes[a][2], prof[b])) / 2) * 2)
         for a, b in ((f, "endash"), ("endash", f)):
             if "endash" in names: kerns[(a, b)] = min(kerns.get((a, b), 0), int(round((RANGE_AIR + TIGHT - flat(a, b)) / 2) * 2))
     # Underscores join up to a line (Roger, 2026-12-31: "completely joined together if they are adjacent"): the round end of one lies inside the next
@@ -261,7 +260,7 @@ def auto_kern(shapes, p, names, factor=0.7, minimum=20, small=None, script=None)
     return kerns
 
 
-SLASH_AIR, SLANT_AIR, RANGE_AIR = 90, 130, 110
+SLASH_AIR, RANGE_AIR = 90, 110
 TIGHT = 20                 # units that text sizes take off every pair (TIGHTEN in build_var.py)
 HOOKED = {"bracketleft", "bracketright", "braceleft", "braceright", "ampersand", "parenleft", "parenright", "semicolon", "comma", "backslash", "slash", "quotesinglbase", "quotedblbase", "underscore", "sterling"}
 LOOSE = 1.20

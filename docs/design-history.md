@@ -673,7 +673,7 @@ Roger asked for another adversarial review with a font designer and a graphic ar
 
 **How it was built** (💡 Claude's choices)
 
-- An exception to the gap of 90 beside a slash: 130 between 7 and a slash and between a slash and 4. Their straight strokes run along the slash, so 90 looked half as wide in 7/4 as in 1/2. To go back to 90 everywhere, set `SLANT_AIR` to 90 in `tools/spacing.py`.
+- 130 instead of 90 was tried between 7 and a slash and between a slash and 4, because their straight strokes run along the slash. ✅ Roger, 1 January 2027: "90 everywhere is better."
 - ExtraBold is drawn at 148 and the weight axis has a bend at 700, so nothing changes up to Bold. The corrections for bold letters run on past the point where they were full before.
 - At 10px and less ExtraBold stays at 114, as Roger chose on 29 December.
 - About 220 crowded characters of Sans (`tools/calm.txt`) and 270 of Mono (`tools/calm_mono.txt`), such as Æ, ₹, circled letters and arrows with a stroke through them, keep a lighter stroke in ExtraBold. With the full one their gaps closed. Those of Mono are also drawn for the broad pen of Sans first and thinned after that, because drawn for a lighter pen their parts moved together.
