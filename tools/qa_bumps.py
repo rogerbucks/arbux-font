@@ -5,7 +5,7 @@ cross or meet, but there it turns a lot; an inside corner of a few degrees is a 
 inside corner beside a rounded outside corner is a shoulder (M, Z: the slanting stroke leaves the rounded corner) and is right.
 
     python3 tools/qa_bumps.py                     # the finished fonts in build/var/, everyday characters, Greek, Cyrillic and symbols
-    python3 tools/qa_bumps.py --large             # the same in headline sizes. Not in the full build yet: issue 341
+    python3 tools/qa_bumps.py --large             # the same in headline sizes
     python3 tools/qa_bumps.py <font file> --list  # prints lines for tools/qa_bumps_known.txt
 
 A result fails if tools/qa_bumps_known.txt does not list it, or if it turns more than the list says:

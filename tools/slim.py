@@ -22,12 +22,14 @@ from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphComponent, GlyphCoordina
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 from fontTools.ttLib.tables import ttProgram, otTables as ot
 from fontTools.varLib.models import VariationModel, normalizeLocation
-from fontTools.varLib.iup import iup_delta_optimize
+from fontTools.varLib.iup import iup_delta, iup_delta_optimize
 from fontTools.misc.roundTools import otRound
 from build_var import place
+from more_letters import NEW
 
 TOL = 0.15      # IUP tolerance, units
 IMP = 0.25      # implied on-curve tolerance, units
+KINK = 12       # degrees: how far rounding may turn a smooth joint
 HELPERS = 1     # make helper glyphs for shared contours of at least this many points
 
 
@@ -135,6 +137,18 @@ def _decompose(C, order_all, helpers):
     return simple, comp, H
 
 
+def kinked(want, got, ends):
+    """Does rounding put a kink where the drawing runs on smoothly? want, got: the points of one master, ends: the last point of each contour."""
+    i = np.arange(ends[-1] + 1); before, after = i - 1, i + 1; first = 0
+    for e in ends: before[first] = e; after[e] = first; first = e + 1
+
+    def turns(p):
+        a, b = p[i] - p[before], p[after] - p[i]
+        return np.degrees(np.arctan2(a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0], (a * b).sum(1))), np.minimum(np.hypot(*a.T), np.hypot(*b.T))
+    (t, size), (u, _) = turns(want), turns(got)
+    return bool(np.any((np.abs(t) < 12) & (size > 3) & (np.abs(u - t) > KINK)))
+
+
 def slim(vf_path, raw, master, out_woff2, out_ttf=None, tol=TOL, imp=IMP, helpers=HELPERS):
     """Write a slimmed WOFF2 (post format 3, no glyph names) of vf_path, and optionally a slimmed desktop TTF
     that keeps its glyph names. Returns the WOFF2 size in bytes and a summary."""
@@ -165,13 +179,28 @@ def slim(vf_path, raw, master, out_woff2, out_ttf=None, tol=TOL, imp=IMP, helper
         ph[:, 1, 0] = adv[n]
         return ph
 
+    def deltas(A, settle, ends=None):
+        """The deltas in whole units. Rounded each by itself they are small, but together they can move a point by 2 units, and curves in headlines
+        got kinks (issue 341). Where that happens each delta makes up for the rounding of those before it: first at the points that would be more than
+        0.75 off, and if that is not enough at all of them, so that every master comes out within half a unit."""
+        put = [A[k] for k in model.reverseMapping]; alone = model.getDeltas([a.copy() for a in A])          # copies: getDeltas works in place
+        for most in (9, 0.75, 0):
+            used = [_rnd(put[0])]; out = []; got = used[:]
+            for a, d, weights in zip(put[1:], alone[1:], model.deltaWeights[1:]):
+                before = sum(w * used[j] for j, w in weights.items())
+                d = np.where(np.abs(a - before - _rnd(d)) > most, a - before, d)
+                kept, real = settle(d); used.append(real); out.append(kept); got.append(before + real)
+            if ends is None or not any(kinked(a, g, ends) for a, g in zip(put, got)): break
+        return out
+
+    rare = lambda n: n.split(".")[0] in NEW
+    common = {b for n, cs in comp.items() if not rare(n) for b, _ in cs}      # parts of everyday characters
     for n in simple:
         A = np.concatenate([c[0] for c in C[n]], 1)
         t = [x for c in C[n] for x in c[1]]
         ends = list(np.cumsum([len(c[1]) for c in C[n]]) - 1)
         A = np.concatenate([A, phantoms(n)], 1)
         co = _rnd(A[base])
-        D = model.getDeltas(list(A))
         g = Glyph()
         g.numberOfContours = len(ends)
         g.endPtsOfContours = [int(e) for e in ends]
@@ -183,23 +212,20 @@ def slim(vf_path, raw, master, out_woff2, out_ttf=None, tol=TOL, imp=IMP, helper
         g.recalcBounds(glyf)
         hm.metrics[n] = (adv[n][base], g.xMin)
         cl = [tuple(map(float, p)) for p in co]
-        vs = []
-        for s, d in zip(sup[1:], D[1:]):
+        size = lambda q: sum(map(len, q.compile(tags)))
+
+        def settle(d, g=g, cl=cl):
+            whole = _rnd(d)
             o = iup_delta_optimize([tuple(map(float, p)) for p in d], cl, g.endPtsOfContours, tolerance=tol)
             o = [None if p is None else (otRound(p[0]), otRound(p[1])) for p in o]
-            if all(p is None or p == (0, 0) for p in o):
-                continue
-            v = TupleVariation(s, o)
+            if all(p is None or p == (0, 0) for p in o): return None, np.zeros_like(d)
             if None in o:                                  # keep whichever encoding is smaller
-                w = TupleVariation(s, [(otRound(x), otRound(y)) for x, y in d])
-                size = lambda q: sum(map(len, q.compile(tags)))
-                if size(w) < size(v):
-                    v = w
-            vs.append(v)
-        V[n] = vs
+                v, w = (TupleVariation(sup[1], q) for q in (o, [(int(x), int(y)) for x, y in whole]))
+                if size(v) <= size(w): return o, np.array(iup_delta(o, cl, g.endPtsOfContours), float)
+            return [(int(x), int(y)) for x, y in whole], whole
+        V[n] = [TupleVariation(s, o) for s, o in zip(sup[1:], deltas(A, settle, ends if n in common or not rare(n) and not n.startswith("_c") else None)) if o]
     for n, cs in comp.items():
         A = np.concatenate([np.stack([o for _, o in cs], 1), phantoms(n)], 1)
-        D = model.getDeltas(list(A))
         co = _rnd(A[base])
         g = Glyph()
         g.numberOfContours = -1
@@ -211,14 +237,11 @@ def slim(vf_path, raw, master, out_woff2, out_ttf=None, tol=TOL, imp=IMP, helper
             c.flags = 0x0002 | (0x0400 if i == 0 else 0)     # ARGS_ARE_XY_VALUES, OVERLAP_COMPOUND
             g.components.append(c)
         glyf.glyphs[n] = g
-        vs = []
-        for s, d in zip(sup[1:], D[1:]):
-            o = [(otRound(x), otRound(y)) for x, y in d]
-            o = [None if p == (0, 0) else p for p in o]
-            if all(p is None for p in o):
-                continue
-            vs.append(TupleVariation(s, o))
-        V[n] = vs
+
+        def settle(d):
+            o = [None if x == y == 0 else (int(x), int(y)) for x, y in _rnd(d)]
+            return (o if any(o) else None), _rnd(d)
+        V[n] = [TupleVariation(s, o) for s, o in zip(sup[1:], deltas(A, settle)) if o]
     for n in comp:
         g = glyf.glyphs[n]
         g.recalcBounds(glyf)

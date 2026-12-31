@@ -1,0 +1,217 @@
+# Crowded characters of Arbux Sans that keep the stroke of 128 in ExtraBold, where letters have 148 since 2026-12-31: their gaps close with more
+# (tools/qa_separation.py). Read by calm() in tools/extras.py. Take a glyph out once it is redrawn with room.
+# A number after the name is another stroke: 114 is that of Bold, for those that need still more room.
+AE
+AEacute
+Hbar
+IJ
+Theta
+eight.dnom
+five.dnom
+nine.dnom
+onethird
+six.dnom
+tbar
+three.dnom
+u1014A
+u10153
+u10156
+u10174
+u1017B
+u10781
+u10784
+u10785
+u10792 114
+u10794 114
+u10797
+u1079E
+u1079F
+u107A3
+u107A4 114
+u1CEC3
+u1CEC6
+u1CEC7
+u1CEF8
+u1D21A
+u1D244
+u1D2C9
+u1D2CE
+u1D36F
+u1D370
+u1D371
+u1D4D0
+u1DF05 114
+u1DF06
+u1DF0C 114
+u1DF0E
+u1DF12
+u1DF12.ss01
+u1DF15
+u1DF1B
+u1DF1D
+u1DF2E
+u1DF36
+u1DF39
+u1DF3B
+u1DF42
+u1DFE9
+u1DFEF.ss01
+u1DFF0
+u1E032
+u1E037
+u1E047
+u1E053
+u1E058
+u1E066
+u1F16F
+u1F1A5.ss01
+u1F1A9
+u1F1E6
+u1F1E7
+u1F1E8
+u1F1E9
+u1F1EA
+u1F1EB
+u1F1EC
+u1F1ED
+u1F1EE
+u1F1EF
+u1F1F0
+u1F1F1
+u1F1F2
+u1F1F3
+u1F1F4
+u1F1F5
+u1F1F6
+u1F1F7
+u1F1F8
+u1F1F9
+u1F1FA
+u1F1FB
+u1F1FC
+u1F1FD
+u1F1FE
+u1F1FF
+u1F72F
+u1F737
+u1F75C
+u1F77D
+u1F77E
+uni00B3
+uni01A2 114
+uni01E2
+uni0221 114
+uni0235 114
+uni0236 114
+uni0286
+uni02A4.ss01
+uni02A9
+uni02AD
+uni032B
+uni033C
+uni037C
+uni037D
+uni03DB
+uni03F1 114
+uni03F4
+uni0402
+uni042E
+uni044E.bg 114
+uni0472
+uni0473
+uni048A
+uni048B
+uni04A9 114
+uni04B9
+uni04CC
+uni04D4
+uni0505 114
+uni1ACC
+uni1AE6
+uni1AE7
+uni1D43 114
+uni1D4B 114
+uni1D51
+uni1D8E
+uni1D9D
+uni1D9F 114
+uni1DD5
+uni1DD6
+uni1DDB 114
+uni1DE4 114
+uni1DFB
+uni2052
+uni2074
+uni2075
+uni2076
+uni2078
+uni2079
+uni2083
+uni2084
+uni2085
+uni2086
+uni2088
+uni2089
+uni20A0 114
+uni20A6
+uni2117
+uni2151
+uni2155
+uni2157
+uni2159
+uni215A
+uni2187
+uni2189
+uni21CD 114
+uni21CF 114
+uni222F 114
+uni2299
+uni229A
+uni22E6
+uni22E8
+uni22E9
+uni22F9 114
+uni24D1
+uni24D7
+uni24E0
+uni24F5
+uni24F6
+uni24F9
+uni24FB
+uni2644 114
+uni26E2
+uni2784
+uni2902
+uni29BE
+uni29C8
+uni29C9
+uni29CC 114
+uni2A33
+uni2ADA
+uni2AF6
+uni2BE0
+uni2DF4
+uni2E13
+uni2E16
+uni2E18
+uni2E1A
+uni2E4E
+uniA64E
+uniA679
+uniA695
+uniA717
+uniA718
+uniA72F
+uniA75D
+uniA763
+uniA771
+uniA779 114
+uniA7B2
+uniA7C6
+uniA7D6
+uniAB32
+uniAB50
+uniAB51
+uniFB01
+uniFB02
+uniFFFC

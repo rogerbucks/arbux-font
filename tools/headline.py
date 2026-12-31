@@ -13,15 +13,20 @@ import math, unicodedata
 import skia
 from skeleton import Dot, Fill
 
-LEVEL = {200: 0.93, 400: 0.86, 800: 0.79}      # thickness of a level stroke, as a share of an upright one
+LEVEL = {200: 0.93, 400: 0.86, 800: 0.765}      # thickness of a level stroke, as a share of an upright one
 OVER = 9                                        # units a round letter goes past its line
 
 
+SIGNS = {*map(ord, "!#$%&()*+-/:;<=>?@[\\]_{}~¡¢£¥§¬±¿×÷–—†‡‰−≈≠≤≥"), *range(0x20A0, 0x20C2)}
+
+
 def corrected(name, uni):
-    """Letters and figures drawn with a pen. Signs, small print in other characters and full-width letters stay as they are."""
+    """Letters, figures and the common signs, drawn with a pen (signs since 2026-12-31: beside a corrected 25, the € looked too dark). Arrows, small
+    print in other characters and full-width letters stay as they are."""
     if uni is None and "." in name:
         from glyphs import G
         uni = G.get(name.split(".")[0], (None,))[0]
+    if uni is not None and uni in SIGNS: return True
     return uni is not None and (uni < 0x2000 or 0xA720 <= uni < 0xAC00) and unicodedata.category(chr(uni))[0] in "LN" and uni not in range(0xB2, 0xBF)
 
 
@@ -29,7 +34,7 @@ def small(name, uni):
     if uni is None:
         from glyphs import G
         uni = G.get(name.split(".")[0], (None,))[0]
-    return unicodedata.category(chr(uni)) not in ("Lu", "Lt") and not chr(uni).isdigit()
+    return unicodedata.category(chr(uni)) not in ("Lu", "Lt") and not chr(uni).isdigit() and uni not in SIGNS
 
 
 def lines(p, w, small):
@@ -65,18 +70,19 @@ def adjust(strokes, p, W, wght, small, slant=0.0, still=0):
         for (a, s), (b, t) in zip(stops, stops[1:]):
             if a <= y <= b: return y + d * (s + (t - s) * (y - a) / (b - a))
     for i, s in enumerate(strokes):
+        fine = getattr(s, "fine", 0)                      # a thinner stroke lies that much further out (s in ExtraBold)
         if isinstance(s, Dot):
             e = Dot(s.x, s.y / k, s.r); e.tall = 1 / k; out.append(e); continue
         mark = i >= len(strokes) - still; up = skia.Matrix(); up.setSkew(-lean, 0, 0, p.xh / 2); path = skia.Path(s.p); path.transform(up)
         side = getattr(s, "flush", 0); less = side * w * (1 - s.wf)                 # the edges of a thin bar and of the thicker stroke drawn after it stay level
         beside = skia.Path(strokes[i + 1].p if side else s.p); beside.transform(up)
         b = beside.computeTightBounds(); lo, hi = b.top(), b.bottom(); mid = (lo + hi) / 2
-        bend = [] if mark or hi - lo < 60 else rounds(beside, stops)
+        bend = [] if mark or hi - lo < 60 else rounds(beside, lines(p, w - fine, small))
 
         def y_of(y):
             y -= less; z = y + d if mark else level(y)
             for h, way in bend:
-                if (y - mid) * way > 0: z += way * OVER * min(1, (y - mid) / (h - mid))
+                if (y - mid) * way > 0: z += way * (OVER - fine * (1 - k)) * min(1, (y - mid) / (h - mid))
             return z + less * k
         new = skia.PathBuilder(); at = lambda q: skia.Point(q.x() + lean * (y_of(q.y()) - q.y()) + lean * (q.y() - p.xh / 2), y_of(q.y()) / k)
         for verb, q in path:

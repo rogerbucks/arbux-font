@@ -247,7 +247,7 @@ def g_a(P):
 def g_g(P):
     k = m(P); rx = P.nw * 0.53; xs = 2 * rx
     rg = P.nw * 0.48
-    ry = P.xh * 0.33 - 0.85 * max(0.0, P.W - 66)    # heavy strokes: flatter hook, so its end stays clear of the bowl
+    ry = P.xh * 0.33 - 0.85 * max(0.0, P.W - 66) - 36 * max(0.0, getattr(P, "bold", 0.0) - 1)    # heavy strokes: flatter hook, so its end stays clear of the bowl
     st = S(xs, k["X"]).L(xs, k["D"] - P.ov + ry)
     st.arc(xs - rg, k["D"] - P.ov + ry, rg, ry, 0, -158, 2.0, join=False)
     return [st, bowl_left(P, xs, k["X"], k["B"], rx)], "R", "S"
@@ -284,7 +284,11 @@ def g_s(P):
     return s_shape(P, P.nw * 0.86, m(P)["X"], m(P)["B"]), "O", "O"
 
 
+FINER = 0.12         # how much thinner s is than the other letters in ExtraBold, past the stroke of Bold: its two gaps would close at 16px (tools/qa_small.py)
+
+
 def s_shape(P, sw, top, bot):
+    finer = FINER * max(0.0, heavy(P) - 1) / 0.36; fine = P.w * finer; top += fine; bot -= fine
     ym = (top + bot) / 2 + (top - bot) * 0.03
     ryU = (top + P.ov - ym) / 2; yU = ym + ryU
     ryL = (ym - (bot - P.ov)) / 2; yL = ym - ryL
@@ -295,6 +299,7 @@ def s_shape(P, sw, top, bot):
     s.arc(cx, yL, rxL, ryL, 90, -148, P.n)
     m = skia.Matrix(); m.setSkew(0.05, 0, 0, (top + bot) / 2); s.p.transform(m)          # the top is narrower and open on the right: without this it looks pushed to the left
     # (Roger, 2026-12-31). More would pinch the inside of the turns in bold italic
+    s.wf, s.fine = 1 - finer, fine
     return [s]
 
 
@@ -750,6 +755,11 @@ def clear(P):
 LINE_TOP, LINE_BOTTOM = 1075, -330
 
 
+def heavy(P, most=1.36):
+    """How bold the drawing is: 0 at Regular, 1 at a stroke of 128, 1.36 in ExtraBold."""
+    return min(most, max(0.0, P.W - 72) / 56)
+
+
 def grow(P, k=1.0):
     """Extra room for heavy weights: 0 at Regular (W 66) and lighter, k units per added unit of stroke."""
     return k * max(0.0, P.W + P.air - 66)
@@ -767,22 +777,37 @@ def g_period(P):
 
 def comma_strokes(P, y0):
     """A dot whose right side runs straight on into the tail, as one shape: the tail starts with its outer edge on the dot's edge."""
-    b = min(1.0, max(0.0, P.W - 72) / 56)                      # bold: a shorter, thinner tail on a slightly smaller dot (Roger, 2026-12-30: it hung low and heavy)
+    b = heavy(P)                      # bold: a shorter, thinner tail on a slightly smaller dot (Roger, 2026-12-30: it hung low and heavy)
     r = comma_dot(P); t = 1 - 0.14 * b; d = 1 - 0.25 * b
     x, up = r - P.w * t, 0.25 + grow(P, 0.0035)                             # up: how far below the middle of the dot it starts, so that its end stays inside the dot
     if getattr(P, "lean", False):                            # italic: the dot stays round and the tail leans, so they touch lower down
-        x, up = r * (1.035 - 0.015 * b) - P.w * t, 0.30 + 0.50 * b
+        x, up = r * (1.035 - 0.015 * b) - P.w * t, 0.30 + 0.40 * b
     tail = S(x, y0 + r - P.w * up).C(x, y0 - r * 0.5 * d, x - r * 0.45, y0 - r * 1.6 * d, -r * 0.9, y0 - r * 2.4 * d); tail.wf = t
     return [Dot(0, y0 + r, r), tail]
 
 
 def comma_dot(P):
-    return pr(P) * (1 - 0.08 * min(1.0, max(0.0, P.W - 72) / 56))
+    return pr(P) * (1 - 0.08 * heavy(P))
 
 
 def high_comma(P):
     """The closing quote and the apostrophe: a comma whose top is level with the capitals (Roger, 2026-12-30)."""
     return comma_strokes(P, P.cap - 2 * comma_dot(P))
+
+
+def quote_gap(P, k):
+    """The air between the two marks of a double quote: k strokes up to Regular, and hardly more in bold, or they read as two single quotes
+    (Roger, 2026-12-31, "Gap 110"; it was 161 in ExtraBold)."""
+    return k * P.W if P.W <= 72 else k * 72 + (118 - k * 72) * min(1.0, (P.W - 72) / 76)
+
+
+def pair_apart(P):
+    """From one mark of a curly double quote to the other."""
+    import varstroke as vs
+    if P.W <= 72: return P.W * 2.6
+    wide = lambda Q: (lambda b: b[2] - b[0])(vs.bounds(vs.slim_contours(comma_strokes(Q, 0), Q.W, regular=vs.corner(Q.W))))
+    Q = type(P)(**dict(P.__dict__, W=72.0)); air = 72 * 2.6 - wide(Q)
+    return wide(P) + air + (118 - air) * min(1.0, (P.W - 72) / 76)
 
 
 def high_turned(P):
@@ -846,7 +871,7 @@ def g_qs(P):
 
 @glyph("quotedbl", 0x22)
 def g_qd(P):
-    k = cm(P); d = P.W * 2.2
+    k = cm(P); d = P.W + quote_gap(P, 1.2)
     return [S(0, k["C"]).L(0, P.cap * 0.70), S(d, k["C"]).L(d, P.cap * 0.70)], "S", "S"
 
 
@@ -869,10 +894,12 @@ def g_pr(P):
     return mirror_x(st, P.nw * 0.3), r, l
 
 
+SLASH = (-75, 775)       # it reaches as far below the figures as above them (Roger, 2026-12-31: beside one that only hung below, the 7 looked short)
+
+
 @glyph("slash", 0x2F)
 def g_slash(P):
-    k = cm(P)
-    return [S(0, P.desc * 0.55).L(P.nw * 0.85, k["C"])], "D", "D"
+    return [S(0, SLASH[0] + P.w).L(P.nw * 0.85, SLASH[1] - P.w)], "D", "D"
 
 
 import accents  # noqa: E402  (registers accented + extra Western European letters)

@@ -19,6 +19,7 @@ from accents import _bounds
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import features
 import local_forms
+import extras
 from extras import WSCALE, wscale
 import build_var as bv
 import more_marks as mm
@@ -156,7 +157,16 @@ def shorter(path, k):
     return out
 
 
-CAPITALS = (104, 112)      # strokes of capitals in ExtraBold: from 98 to 128 before, so words looked patchy (Roger, 2026-12-30: "Nearly even")
+# Strokes in ExtraBold, thinnest and thickest. Capitals had 98 to 128, so words looked patchy (Roger, 2026-12-30: "Nearly even"). Since 2026-12-31 small
+# letters and figures too: "Everything 112, m and w 104". Letters with more strokes than these (æ щ ж …) stay as thin as their gaps need.
+EVEN = (104, 112)
+EVERYDAY = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ßþðøØÞ")
+EVERYDAY |= set("абвгдеёзийклмнопрстухцчьэяіїјѕһүұґєАБВГДЕЁЗИЙКЛМНОПРСТУХЦЧЬЭЯІЇЈЅҺҮҐЄԚԜԛԝαβγδεζηθικλμνξοπρσςτυχΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΧΩϹϲϳӀӏԁ")
+FRACTIONS = {features.name_of(u) for u in (0xBC, 0xBD, 0xBE, *range(0x2150, 0x215F), 0x2189)}
+CROWDED = {name for name, (u, _) in _G.items() if u and chr(u) in "mwMWмМΜԝԜды"}
+
+# Three dashes that can be told apart in a cell (Roger, 2026-12-31, "Three clear lengths"); – and — were both as wide as the cell allows
+DASHES = {**dict.fromkeys(("hyphen", "uni00AD", "uni2010", "uni2011"), 330), **dict.fromkeys(("endash", "uni2012"), 460), **dict.fromkeys(("emdash", "uni2015"), 585)}
 
 
 def capital(name):
@@ -191,12 +201,18 @@ def fitted(name, st, p, W, base):
     nm = marks(name, st, p); own, st = (st[-nm:], st[:-nm]) if nm else ([], st); like = root(name) if nm else name
     x0, _, x1, _ = _bounds(st)
     sw = W; f = 1
+    if name.split(".")[0] in DASHES:
+        return squeeze(st, (DASHES[name.split(".")[0]] - W) / (x1 - x0), x0), W, name
     room = line_room(like, st, W)
     if x1 - x0 > room and name not in GRID and name not in mm.MARKS and FIXED.get(name, (1, 0.5))[1] is not None:
         f = room / (x1 - x0)
-        sw, st = thinner(squeeze(st, f, x0), f, W, base)
-    if capital(like) and W > base and all(isinstance(s, S) and not isinstance(s, Cut) for s in st):
-        lo, hi = (base + (W - base) * (v - 72) / 56 for v in CAPITALS); sw = min(hi, max(sw, min(lo, sw + (W - base) * 6 / 56)))
+        st = squeeze(st, f, x0)
+        if name not in FRACTIONS: sw, st = thinner(st, f, W, base)      # theirs is set in tools/extras.py
+    everyday = like in G and chr(G[like][0] or 0) in EVERYDAY
+    if (capital(like) or everyday) and W > base and not any(isinstance(s, Cut) for s in st):
+        lo, hi = (base + (W - base) * (v - 72) / (EVEN[1] - 72) for v in EVEN); was = sw
+        sw = min(hi, max(sw, (lo if like in CROWDED else hi) if everyday else min(lo, sw + (W - base) * 6 / 56)))
+        st = [Dot(d.x, d.y, d.r * sw / was) if isinstance(d, Dot) else d for d in st]
     if sw != W: st = full_height(like, st, p, (W - sw) * wscale(like, W, mono=True) / 2)
     if not nm: return st, sw, name
     tail = "\u0328" in decomposed(name)
@@ -213,19 +229,29 @@ def fitted(name, st, p, W, base):
     return st, sw, like
 
 
+def broad(name):
+    """Is this one of the crowded signs of tools/calm_mono.txt? They are drawn for the broad pen of Arbux Sans and then get their own thinner stroke.
+    Drawn for the lighter pen of Mono, their parts would move towards each other. Letters keep the size of the letters beside them."""
+    return (name in extras.CALM_MONO and name not in FRACTIONS and not capital(name) and root(name) == name
+            and chr(G[name.split(".")[0]][0] or 0) not in EVERYDAY)
+
+
 def master(wght, opsz, italic=False, grade=0):
     at = (wght, opsz, grade) if grade else (wght, opsz); thin = round(bv.GRADE * grade / 100)
-    W = bv.MONO_WGHT[wght] + bv.small_add(wght, opsz) + thin
-    wp = bv.weight_params(bv.MONO_WGHT[wght])
+    W = bv.MONO_WGHT[wght] + bv.small_add(wght, opsz, bv.MONO_WGHT) + thin
+    wp = bv.weight_params(bv.MONO_WGHT[wght], bv.MONO_WGHT[800])
     if "xh" in bv.MONO_OPSZ[opsz]:
         wp["xh"] = bv.MONO_OPSZ[opsz]["xh"] + (wp["xh"] - bv.AIRYK["xh"])
-    p = P(**dict(bv.AIRYK, **dict(bv.MONO_OPSZ[opsz], **wp), W=W, air=bv.small_air(wght, opsz), zero="slash", mono_room=CELL * (1 - 2 * MIN_SIDE), **(bv.ITALIC if italic else {})))
+    p = P(**dict(bv.AIRYK, **dict(bv.MONO_OPSZ[opsz], **wp), W=W, air=bv.small_air(wght, opsz, bv.MONO_WGHT), zero="slash", mono_room=CELL * (1 - 2 * MIN_SIDE), **(bv.ITALIC if italic else {})))
+    p_own, W_own = p, W; W_broad = bv.WGHT[wght] + thin
+    p_broad = P(**dict(bv.AIRYK, **bv.weight_params(W_broad), W=W_broad, zero="slash", mono_room=p.mono_room, **(bv.ITALIC if italic else {})))
     glyphs, metrics, cmap = {}, {}, {0x20: "space"}
     glyphs[".notdef"] = bv.missing_box(); metrics[".notdef"] = (CELL, 50)
     glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (CELL, 0)
     anchors, mark_box, middle = {}, {}, {}
     takes_accents = set(mm.bases()); still = bv.still_glyphs()
     for name, (uni, fn) in sorted(G.items(), key=lambda g: g[0] in accents.COMPOSITE):      # plain letters first
+        p, W = (p_broad, W_broad) if wght > 400 and opsz >= 16 and broad(name) else (p_own, W_own)
         st = mono_forms(name, fn(p)[0], p)
         if not st:                                                # the blank braille cell
             glyphs[name] = TTGlyphPen(None).glyph(); metrics[name] = (CELL, 0); cmap[uni] = name
@@ -260,6 +286,7 @@ def master(wght, opsz, italic=False, grade=0):
         metrics[name] = (0 if name in mm.MARKS else cells(name), round(bx0 + dx))
         if uni is not None:
             cmap[uni] = name
+    p = p_own
     for name, (uni, wf) in features.SPACES.items():
         glyphs[name] = TTGlyphPen(None).glyph()
         metrics[name] = (0 if name in features.ZERO_WIDTH else 2 * CELL if uni == 0x3000 else CELL, 0)

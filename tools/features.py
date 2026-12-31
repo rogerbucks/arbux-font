@@ -216,6 +216,18 @@ import local_forms  # noqa: E402  (letters that one language draws its own way, 
 KERN_LIKE.update(local_forms.LIKE)
 
 
+def small_forms(kind):
+    """[(glyph, its raised or lowered form)] for letters and signs; figures have forms of their own."""
+    out = {}
+    for u in (*range(0x2B0, 0x2E5), *range(0x1D2C, 0x1D6B), *range(0x1D9B, 0x1DC0), *range(0x2070, 0x209D), *range(0x2C7C, 0x2C7E), *range(0xA7F2, 0xA7FA)):
+        d = unicodedata.decomposition(chr(u)).split()
+        if len(d) == 2 and d[0] == kind and not chr(int(d[1], 16)).isdigit(): out.setdefault(int(d[1], 16), u)
+    if kind == "<super>": out.setdefault(0x2D, 0x207B)
+    else: out.setdefault(0x2D, 0x208B)
+    plain = {u: n for n, (u, _) in extras.G.items() if u is not None}
+    return [(plain[a], plain[b]) for a, b in sorted(out.items()) if a in plain and b in plain]
+
+
 def gsub_fea(glyph_names, mono=False):
     """GSUB feature code for a font that holds glyph_names (alternates missing from a font are skipped)."""
     have = set(glyph_names)
@@ -250,9 +262,11 @@ def gsub_fea(glyph_names, mono=False):
     sups = [(f, s) for f, s in zip(FIG, extras.SUP_NAMES)]
     subs = [(f, s) for f, s in zip(FIG, extras.SUB_NAMES)]
     dnom = [(f, s) for f, s in zip(FIG, extras.DNOM_NAMES)]
-    single("sups", sups, None)
-    single("subs", subs, None)
-    single("sinf", subs, None)
+    # Every raised or lowered letter and sign that Unicode has, so that 21st and xⁿ⁺¹ come out whole (Roger, 2026-12-31, "Connect all the raised letters too")
+    raised, lowered = small_forms("<super>"), small_forms("<sub>")
+    single("sups", sups + raised, None)
+    single("subs", subs + lowered, None)
+    single("sinf", subs + lowered, None)
     single("numr", sups, None)
     single("dnom", dnom, None)
     if all(f in have for f in FIG) and all(n in have for n in extras.SUP_NAMES + extras.DNOM_NAMES) and "fraction" in have:

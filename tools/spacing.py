@@ -141,8 +141,8 @@ def auto_kern(shapes, p, names, factor=0.7, minimum=20, small=None, script=None)
     # tighter than no and oo (Roger, 2026-12-29), so no kern goes below what n and o have.
     room = None
     if "n" in prof and "o" in prof:
-        gap = lambda a, b: (shapes[a][2] - prof[a][1][zx]) + prof[b][0][zx]; most = 1.1 * float(np.median(gap("n", "n")))
-        room = lambda a, b: float(np.mean(np.minimum(gap(a, b), most))); plain = (room("n", "n") + room("o", "o")) / 2
+        white_ = lambda a, b: (shapes[a][2] - prof[a][1][zx]) + prof[b][0][zx]; most = 1.1 * float(np.median(white_("n", "n")))
+        room = lambda a, b: float(np.mean(np.minimum(white_(a, b), most))); plain = (room("n", "n") + room("o", "o")) / 2
 
     dx_, dc_ = 0.16 * p.xh, 0.16 * p.cap
     kerns = {}
@@ -216,6 +216,42 @@ def auto_kern(shapes, p, names, factor=0.7, minimum=20, small=None, script=None)
             least = CAPITALS_APART + TIGHT if CAPITALS_APART and a in caps and b in caps else APART
             need = least - near_by(prof[a], shapes[a][2], prof[b]) - kerns.get((a, b), 0)
             if need > 1: kerns[(a, b)] = int(round((kerns.get((a, b), 0) + need) / 2) * 2)
+    # Small letters that still stand far apart, such as а and ч in ExtraBold, come together until they are LOOSE times as far as n and o (tools/qa_rhythm.py)
+    if room:
+        from accents import name_of
+        open_right, open_left = ({name_of(ord(c)) for c in side} for side in (OPEN_RIGHT, OPEN_LEFT))
+        for a in names:
+            for b in names:
+                if not (is_low(a) and is_low(b)) or a in MARKS or b in MARKS: continue
+                k = kerns.get((a, b), 0); over = room(a, b) + k - LOOSE * plain
+                if over > 1: k = max(k - over, min(k, APART - near_by(prof[a], shapes[a][2], prof[b])))
+                if p.W > 128 and a in script and b in script and a not in open_right and b not in open_left:      # Greek and Cyrillic have few kerns of their own: count their whole gap
+                    seen = lambda k: float(np.mean(np.minimum(white_(a, b) + k, most)))
+                    while seen(k) > 1.07 * plain and near_by(prof[a], shapes[a][2], prof[b]) + k > APART: k -= 2
+                if kerns.get((a, b), 0) - k >= 4: kerns[(a, b)] = int(round(k / 2) * 2)
+    # The hook of j reaches back under the character before it (J_CLOSER in build_preview.py). Beside brackets and behind capitals it needs its room, also in
+    # small text, where it sits higher: there count what is a little above and below as beside it
+    for n in sorted(HOOKED):
+        if n in shapes and n not in prof: prof[n] = _prof_arrays(shapes[n][0], shapes[n][1], lo, hi)
+    for n in [n for n in prof if n in shapes and (n in caps or n in HOOKED)] if "j" in prof else []:
+        need = APART - near_by(prof[n], shapes[n][2], prof["j"], round(90 * SCALE)) - kerns.get((n, "j"), 0)
+        if need > 1: kerns[(n, "j")] = int(round((kerns.get((n, "j"), 0) + need) / 2) * 2)
+    for n in ("k", "z") if "j" in prof else ():                  # their feet reach out as far as the hook of j does, which leaves no room at 5px
+        if n in prof: kerns[(n, "j")] = kerns.get((n, "j"), 0) + 12
+    # A slash stands midway between two figures (Roger, 2026-12-31, "90 on both sides"; in 24/7 it had 161 before it and 68 after)
+    # A range, 9–5, holds together: the dash had 165 of air in Regular (the same day, "A third tighter in Regular")
+    flat = lambda a, b: float(np.min(shapes[a][2] - prof[a][1][zc]) + np.min(prof[b][0][zc]))
+    # The straight strokes of 7 and 4 run along the slash, so 90 looked half as wide in 7/4 as in 1/2: more there (Claude, the same day; to undo, SLANT_AIR = 90)
+    for f in [n for n in names if n in FIGS_]:
+        for a, b in ((f, "slash"), ("slash", f)):
+            air = SLANT_AIR if (a, b) in (("seven", "slash"), ("slash", "four")) else SLASH_AIR
+            if "slash" in prof: kerns[(a, b)] = int(round((air + TIGHT - near_by(prof[a], shapes[a][2], prof[b])) / 2) * 2)
+        for a, b in ((f, "endash"), ("endash", f)):
+            if "endash" in names: kerns[(a, b)] = min(kerns.get((a, b), 0), int(round((RANGE_AIR + TIGHT - flat(a, b)) / 2) * 2))
+    # Underscores join up to a line (Roger, 2026-12-31: "completely joined together if they are adjacent"): the round end of one lies inside the next
+    if "underscore" in shapes:
+        a = _prof_arrays(shapes["underscore"][0], shapes["underscore"][1], lo, hi); w = shapes["underscore"][2]
+        kerns[("underscore", "underscore")] = -int(math.ceil(w - np.max(a[1]) + np.min(a[0]) + p.W))
     # The 4 leans back over a comma or full stop before it (Roger, 2026-12-30: "Gap 100"; it was 10 in Regular)
     if "four" in names:
         for m in ("comma", "period"):
@@ -225,7 +261,11 @@ def auto_kern(shapes, p, names, factor=0.7, minimum=20, small=None, script=None)
     return kerns
 
 
+SLASH_AIR, SLANT_AIR, RANGE_AIR = 90, 130, 110
 TIGHT = 20                 # units that text sizes take off every pair (TIGHTEN in build_var.py)
+HOOKED = {"bracketleft", "bracketright", "braceleft", "braceright", "ampersand", "parenleft", "parenright", "semicolon", "comma", "backslash", "slash", "quotesinglbase", "quotedblbase", "underscore", "sterling"}
+LOOSE = 1.20
+OPEN_RIGHT, OPEN_LEFT = "ζκλξγςτχкгтжхуэзсеч", "τχγλжхутлдзэя"            # a side with a deep opening (as in tools/qa_rhythm.py)
 APART = 40 + 22            # no pair of letters, figures or marks may come closer: 22 units are left in headlines
 CAPITALS_APART = 0         # Arbux Narrow: room between capitals and figures
 

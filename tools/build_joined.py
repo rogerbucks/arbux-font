@@ -21,6 +21,7 @@ Roger, 2026-12-28: the upright, narrower letters of semi-joined school handwriti
     python3 tools/build_joined.py       # after build_var.py
 """
 import math, os, re, sys, unicodedata
+from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools import subset, varLib
 from fontTools.designspaceLib import AxisDescriptor, DesignSpaceDocument, InstanceDescriptor, SourceDescriptor
@@ -507,8 +508,21 @@ def expand(master_fea, order, kept, forms, onward, entry, marks):
     return "\n".join(out)
 
 
+SPACED_FOR = 128     # the stroke of the Arbux Sans that the ExtraBold spacing comes from. It has 148 itself since 2026-12-31; this pen stayed as it was
+
+
+def spaced(wght=None):
+    """The Text masters of Arbux Sans with its earlier ExtraBold, which is as heavy as this font's: the spacing and kerning of capitals and signs."""
+    if wght: return wght, bv.reference(bv.WGHT[wght])
+    with Pool(3) as pool: refs = dict(pool.map(spaced, bv.WGHT))
+    still = bv.still_glyphs()
+    for r in refs.values(): r["metrics"].update({n: refs[400]["metrics"][n] for n in still}); r["still"] = still
+    bv.line_up(refs); pairs = sorted(set().union(*(r["kerns"] for r in refs.values())))
+    for w in (400, 200, 800): bv.master(w, 16, refs[w], pairs)
+
+
 def master(wght):
-    path = f"{OUT}/masters/ArbuxSans-wght{wght}-opsz16"
+    path = f"{bv.OUT}/masters/ArbuxSans-wght{wght}-opsz16"
     font, fea = TTFont(path + ".ttf"), open(path + ".fea").read()
     o = subset.Options(); o.layout_features = ["ccmp", "tnum", "pnum", "sups", "subs", "sinf", "numr", "dnom", "frac", "case", "ss03"]
     o.notdef_outline = o.glyph_names = True; o.name_IDs = o.name_languages = ["*"]; o.recalc_timestamp = False; o.drop_tables = []
@@ -562,10 +576,17 @@ def master(wght):
 
 def main():
     accents.box_all()                                # nothing rises above or sinks below the line box
+    keep = bv.OUT, bv.WGHT[800], bv.RAW, bv.FEA
+    bv.OUT, bv.WGHT[800], bv.RAW, bv.FEA = f"{OUT}/joined", SPACED_FOR, {}, {}
+    os.makedirs(f"{bv.OUT}/masters", exist_ok=True); os.makedirs(f"{OUT}/masters", exist_ok=True)
+    try:
+        spaced(); paths = {w: master(w) for w in (400, 200, 800)}      # Regular first: it settles the structure of each outline
+    finally:
+        bv.OUT, bv.WGHT[800], bv.RAW, bv.FEA = keep
     ds = DesignSpaceDocument()
     a = AxisDescriptor(); a.tag, a.name, a.minimum, a.default, a.maximum = "wght", "Weight", 200, 400, 800; ds.addAxis(a)
-    for wg in (400, 200, 800):                                # Regular first: it settles the structure of each outline
-        s = SourceDescriptor(); s.path = master(wg); s.location = {"Weight": wg}; ds.addSource(s)
+    for wg in paths:
+        s = SourceDescriptor(); s.path = paths[wg]; s.location = {"Weight": wg}; ds.addSource(s)
     for wg, sty in [(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")]:
         i = InstanceDescriptor(); i.familyName = FAMILY; i.location = {"Weight": wg}; i.styleName = sty; ds.addInstance(i)
     vf, _, _ = varLib.build(ds)

@@ -27,7 +27,7 @@ from accents import _bounds
 from skeleton import Dot
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bold_caps.json")
-CAPS = (None, 120, 112, 104, 92, 84, 76, 72)          # None: no cap. 72: stays at Regular's stroke
+CAPS = (None, 136, 120, 112, 104, 92, 84, 76, 72)          # None: no cap. 72: stays at Regular's stroke
 LETTER_MIN = 84
 LIVING = set()                              # letters of living languages: as dark as their neighbours (issue 307)
 for _l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "living_letters.txt"), encoding="utf-8"):
@@ -37,18 +37,18 @@ MOST = {("uni04B4", True): 92, ("uni0257.ss01", False): 92, ("uni0246", False): 
         ("uni1DB6", False): 104, ("uni1DB6", True): 104}                                       # slanted style, in Narrow or at 8 to 16px
 LIVING_MIN = 92                             # and never lighter than this in Sans
 GAP = 37.5                                  # units: qa_separation's limit at 16px, the hardest size of the text design
-REG, BOLD = bv.WGHT[400], bv.WGHT[800]
+REG, BOLD = bv.WGHT[400], {False: bv.WGHT[800], True: bv.MONO_WGHT[800]}      # by font: not Mono, Mono
 D = GAP * qa.EM_PX / 1000.0                 # the same limit in raster pixels, for open gaps
 
 
 def params(W, mono, italic):
-    k = dict(bv.AIRYK, **bv.weight_params(W), W=W, **(bv.ITALIC if italic else {}))
+    k = dict(bv.AIRYK, **bv.weight_params(W, BOLD[mono]), W=W, **(bv.ITALIC if italic else {}))
     if mono:
         k.update(zero="slash", mono_room=bm.CELL * (1 - 2 * bm.MIN_SIDE))
     return g.P(**k)
 
 
-PS = {(w, m, i): params(w, m, i) for w in (REG, BOLD) for m in (False, True) for i in (False, True)}
+PS = {(w, m, i): params(w, m, i) for m in (False, True) for w in (REG, BOLD[m]) for i in (False, True)}
 
 
 class _Drawn:
@@ -107,7 +107,7 @@ def fit(job):
                 return n, mono, None, True
             want = [qa.topology(a)[:2] for a in reg]
             slit = [max(qa.NOTCH, 1.5 * qa.narrow(a, D)) for a in reg]
-        heavy = [ink(n, BOLD, mono, i) for i in (False, True)]
+        heavy = [ink(n, BOLD[mono], mono, i) for i in (False, True)]
         got = [qa.topology(b) for b in heavy]
         same = all(b[:2] == a for a, b in zip(want, got))
         open_ = min(min(b[2:]) for b in got)

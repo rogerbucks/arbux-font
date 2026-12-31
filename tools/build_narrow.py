@@ -16,15 +16,15 @@ import more_marks as mm
 
 LETTERS = 0.80       # width of the letters, as a share of Arbux Sans
 SIDES = 0.80         # room between them, the same way
-HEAVIEST = 104       # stroke of ExtraBold (128 in Sans): the same share of the letter's width as there, so bold looks as bold
+HEAVIEST = 116       # stroke of ExtraBold (Roger, 2026-12-31: "ExtraBold goes to 116"; at 104 it looked like Bold)
+BOLD = 96            # and of Bold, which stays as it was
+FULL = 104
+SMALL_BOLD = 106     # of ExtraBold at 10px and less: its letters have less room inside than those of Sans
 SMALL_PARTS = {"percent", "perthousand", "at", "copyright", "registered", "trademark", "ordfeminine", "ordmasculine", "onequarter", "onehalf", "threequarters", "uni042B", "uni044B", "uni0452", "uni045B", "uni0180", "yen", "uni0432.bg", "cedilla", "breve", "dieresis", "ogonek", "ring",
                *extras.SUP_NAMES, *extras.SUB_NAMES, *extras.DNOM_NAMES}
 
 
 ROOMIER = {"AE", "uni042E", "uni0402", "uni044E.bg", "uni04B9", "numbersign", "Theta", "guillemotleft", "guillemotright"}      # crowded: halfway between the two widths
-
-
-APART = {"yen": (-1, -34)}      # bold: which bar moves up, and how far, away from the arch or bar beside it
 
 
 def keep_width(full):
@@ -42,14 +42,6 @@ def keep_width(full):
             G[n] = (u, wide(fn))
         elif n in ROOMIER:
             G[n] = (u, wide(fn, 0.5))
-    for n, (bar, dy) in APART.items():
-        u, fn = G[n]
-
-        def moved(P, fn=fn, bar=bar, dy=dy):
-            st, ls, rs = fn(P)
-            accents._shift([st[bar]], 0, dy * P.bold)
-            return st, ls, rs
-        G[n] = (u, moved)
     for table in (accents.ABOVE, accents.BELOW):
         table.update({u: wide(fn) for u, fn in table.items() if fn})
     accents.VIET_ROOM.update({k: (reg + 12, bold + 36) for k, (reg, bold) in accents.VIET_ROOM.items()})      # ấ ầ: marks as wide as in Sans, on letters that are not
@@ -96,7 +88,7 @@ def wide_map(finalize):
 
 
 def main(italic=False):
-    trim(); keep_width(dict(bv.AIRYK)); bv.WGHT[800] = HEAVIEST
+    trim(); keep_width(dict(bv.AIRYK)); bv.WGHT[800] = HEAVIEST; bv.BOLD, bv.FULL, bv.SMALL_BOLD = BOLD, FULL, SMALL_BOLD
     bv.LARGE_TIGHTEN = 0                 # large sizes keep the spacing of text: tightened, L and I touched (Roger, 2026-12-30: "Looser everywhere")
     spacing.CAPITALS_APART = 70          # and capitals keep this much between them
     bv.FAMILY = "Arbux Narrow"; bv.finalize = wide_map(bv.finalize)

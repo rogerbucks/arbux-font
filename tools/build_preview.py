@@ -31,6 +31,7 @@ SIDE = {"S": 1.0, "R": 0.82, "O": 0.62, "D": 0.30, "N": -0.35, "F": -0.98, "f": 
 
 LAST = {}
 ACCENT_AIR = (0.03, 0.09)  # extra sidebearing (in sb) each side of accented letters: (lightest, heaviest)
+J_CLOSER, J_BOLD = 0.62, 24      # j stands half as far from an even gap as its hook put it (Roger, 2026-12-31, "Half way"): in sidebearings, and units more in bold
 FIG_AIR = 0.10        # extra sidebearing each side of figures
 SPACE_W = 0.92        # word space, in n-widths (Roger: space between numbers too tight at 0.78)
 LOW_MARKS = {"period", "comma", "colon", "semicolon"}
@@ -84,7 +85,7 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
             # accented letter: exactly the base letter's position and advance
             # accented letter: the base letter's position, plus a little air on both sides so
             # marks don't crowd their neighbours (Roger: accented text too tight at all weights)
-            t = min(1.0, max(0.0, (p.W - 44) / (128 - 44)))
+            t = min(1.24, max(0.0, (p.W - 44) / (128 - 44)))
             extra = round(p.sb * (ACCENT_AIR[0] + (ACCENT_AIR[1] - ACCENT_AIR[0]) * t)) if name not in BELOW_ONLY else 0
             dx, adv = shapes[COMPOSITE[name]][1] + extra, shapes[COMPOSITE[name]][2] + 2 * extra
             glyphs[name] = to_ttglyph(pp, dx)
@@ -102,6 +103,7 @@ def build(key, weight_name="Regular", W=None, out="build/preview", over=None, ta
             lsb, rsb = optical_sidebearings(pp, zone, ref, depth)
             lsb = max(lsb, -p.sb * 0.6) + p.track / 2
             rsb = max(rsb, -p.sb * 0.6) + p.track / 2
+            if name == "j": lsb -= J_CLOSER * p.sb + J_BOLD * p.bold      # its hook pushed it away from the letter before it
             if name in FIGS:      # Roger: figures a smidge more spaced
                 lsb += p.sb * FIG_AIR; rsb += p.sb * FIG_AIR
         else:
