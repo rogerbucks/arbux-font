@@ -263,9 +263,10 @@ class Hand:
             return [S((W * .92, X * .88), ((W * .80, X * .97), (W * .66, X), (W * .50, X)), ((W * .22, X), (W * .05, X * .90), (W * .05, X * .74)), ((W * .05, X * .42), (W, X * .62), (W, X * .27)),
                       ((W, X * .09), (W * .76, 0), (W * .48, 0)), ((W * .28, 0), (W * .12, X * .05), (0, X * .14)), pieces=4)], W - 20, None
         if c in "vw":
-            w = N * (1.02 if c == "v" else self.mix(.82, .82, .88)); k = 1 if c == "v" else 2; st = []; low = self.mix(4, *((8, 4) if c == "v" else (10, 4)))          # the pen is thinner at the foot: lower it, to stand on the baseline
+            w = N * (1.02 if c == "v" else self.mix(.82, .82, .88)); k = 1 if c == "v" else 2; st = []; low = self.mix(4, *((8, 6.5) if c == "v" else (10, 6.5)))          # the pen is thinner at the foot: lower it, to stand on the baseline
+            p, y = self.mix(.04, .04, .06), self.mix(.06, .06, .09)                # half the width of the foot, and its height: wider in ExtraBold, or its outside edge shows a notch
             for i in range(k):
-                a = i * w; st.append(S((a + (self.w * self.thin * 1.35 if i else 0), X), (a + w * .46, X * .06 - low), ((a + w * .485, -X * .02 - low), (a + w * .515, -X * .02 - low), (a + w * .54, X * .06 - low)), (a + w, X), sharp=3))
+                a = i * w; st.append(S((a + (self.w * self.thin * 1.35 if i else 0), X), (a + w * (.5 - p), X * y - low), ((a + w * (.5 - p * .375), -X * .02 - low), (a + w * (.5 + p * .375), -X * .02 - low), (a + w * (.5 + p), X * y - low)), (a + w, X), sharp=3))
             return st, k * w, (k * w, X)
         if c == "x": d = self.mix(0, 0, 4); return [S((0, X - d), (N * .72, X * .16), ((N * .82, X * .05), (N * .92, 0), (N * 1.08, 0))), S((N * .90, X - d), (0, d))], N * .88, (N * 1.08, 0)
         if c == "y":

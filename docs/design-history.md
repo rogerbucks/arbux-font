@@ -691,6 +691,8 @@ ExtraBold of Joined had a stroke of 118 and the overseas previews one of 128, be
 - Capitals and signs of Joined come from Sans with 148. Those that Sans keeps lighter keep 118.
 - The web file of Joined grew from 223 KB to 307 KB, because Bold and ExtraBold are now stored apart. A version that stored only small letters twice saved 30 KB, and was not worth a second way of building.
 - **Overseas:** `tools/fit_overseas.py` draws each letter at 148 and then lighter, and keeps the heaviest stroke at which no part joins another, no space closes and no new dent shows when zoomed in. Small signs above and below the letters keep 128, because in Hindi two of them ran into one another. If more than a quarter of the letters of a script need less, the whole script gets less, so that words stay even. Letters that join share one stroke, or the joins would show a step.
+- The first check on GitHub failed about half of the scripts, for two reasons. Heavy letters are set tighter, so some came within 45 units of each other: they keep the space of before now. And small loops shrank or moved. The fitting tool now builds the ExtraBold of each script, runs the same checks on it, and gives a letter with a fault a lighter stroke until none is left.
+- The feet of v and w in Joined had a small notch, because the pen turned too sharply there. The foot is a little wider now.
 - A crowded letter that takes less in ExtraBold is up to 10% lighter in Bold too, as in Sans.
 - **Chinese** stays at 128. With 148 about half of a sample of 160 characters closed up or had parts run together, simple characters as often as dense ones.
 - The weight axis of each script bends at 700, so that Bold keeps the stroke of 114.

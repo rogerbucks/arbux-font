@@ -2,6 +2,7 @@
 
     python3 tools/fit_overseas.py              # every script: about 10 minutes on four processors
     python3 tools/fit_overseas.py thai hindi   # these only; the others keep their lines
+    python3 tools/fit_overseas.py --settle [names]    # only the second half: start from the strokes in the file
 
 ExtraBold has the stroke of Arbux Sans, 148 (Roger, 2027-01-01, "Do both"). A crowded letter closes up with it. For each letter this tries the full
 stroke first and then lighter ones, down to the 128 that every letter had before, and keeps the heaviest with
@@ -14,10 +15,14 @@ A letter that was closed at 128 already may not get worse.
   Signs               the small signs above and below letters keep 128: with more they run into one another.
   KEEP                these keep 128: with more, the parts of half the characters run together.
 
+The second half builds the ExtraBold alone and runs the checks of a finished font on it: the description of each letter (tools/qa_describe.py),
+words and pairs (tools/qa_script.py) and the zoomed letters. A letter with a fault that it doesn't have at 128 gets a lighter stroke, until none is left.
+
 Writes tools/overseas_bold.txt, which params() in tools/build_script.py reads: script | stroke of the script | stroke: letters ...
 Run it after drawing or changing letters, before a build.
 """
-import importlib, os, sys
+import contextlib, functools, importlib, io, multiprocessing, os, sys, tempfile
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
@@ -25,6 +30,8 @@ import skia
 from scipy import ndimage as nd
 import build_script as bs
 import changed_scripts
+import qa_describe as qd
+import qa_script as qs
 import qa_separation as qa
 import qa_zoom
 import varstroke as vs
@@ -121,7 +128,86 @@ def level(script, own):
     row = sorted(own.values()); return row[len(row) // (10 if hasattr(importlib.import_module(f"script_{script}"), "BARE") else 4)]
 
 
+_plans = {}
+def dented(mod, n, opsz):
+    """Has the letter a fault when zoomed in? With outlines of its own, as in tools/qa_zoom.py: a finished font settles some of them otherwise."""
+    kept, vs.PLANS = vs.PLANS, _plans
+    try:
+        if (mod.__name__, n) not in _plans: qa_zoom.letter(mod, n, 400, 16)
+        return qa_zoom.letter(mod, n, 800, opsz)[0]
+    finally: vs.PLANS = kept
+
+
+def faults(script, mod):
+    """{(kind, what): the letters it is about} in the ExtraBold of a script with the strokes of now."""
+    from unittest import mock
+    ref = bs.reference(mod, 800); path = bs.master(script, mod, 800, 16, ref, sorted(ref[1]), {}); face = qs.Face(path); out = {}
+    drawn = lambda text: {face.names[g] for g, *_ in face.shape(text)[0]} & set(mod.LETTERS)
+    for n in mod.LETTERS:
+        if n not in qa_zoom.KNOWN.get(script, {}) and n not in accepted(mod):
+            for o in (16, 72)[:1 + (len(getattr(mod, "SIZES", (1, 2))) > 1)]:
+                if dented(mod, n, o): out["zoom", n] = {n}
+    if hasattr(mod, "QA") and "codes" in mod.QA: return out                       # hieroglyphs and other sets of signs: tools/qa_signs.py
+    if os.path.exists(f"{bs.bv.ROOT}/docs/scripts/{script}.txt") and not (script not in qs.SCRIPTS and qs.config(script).get("strokes")):
+        check = qd.check_hanging if qd.is_hanging(script) else qd.check_simple if qd.is_simple(script) else qd.check_joined
+        for cp, name, form, say in check(script, path)[0]:
+            out["description", cp, form, say.split(" ")[0] if say[0].isalpha() else ""] = drawn(form if form and form not in qd.FORMS else qd.text(chr(cp), form or "alone"))
+    cfg = qs.config(script); found = {}
+    with mock.patch.object(qs, "word_list", words):
+        qs.real_text(cfg, path, 700, script, at=((800, 16),), found=found)
+    out.update({(kind, w): drawn(w) for kind, ex in found.items() for w, *_ in ex}); return out
+
+
+_words = qs.word_list; qs.config = functools.lru_cache(None)(qs.config)
+def words(cfg, n):
+    try: return _words(cfg, n)
+    except (OSError, IndexError): return []                 # its word list is not on this computer: the pairs of letters are looked at all the same
+
+
+def accepted(mod):
+    return {n for cs in getattr(mod, "ACCEPTED", {}).values() for c in cs for n in ((c,) if len(c) > 1 else (f"uni{ord(c):04X}", f"u{ord(c):04X}"))}
+
+
+def settle(script):
+    """Lighter strokes for the letters with which the built ExtraBold has a fault that it doesn't have at 128."""
+    all_, own = bs.BOLD[script]; own = dict(own); say = []
+    if all_ == TRIES[-1]: return script, all_, own, "stays"
+    with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        bs.OUT = d; mod = importlib.import_module(f"script_{script}"); refs = {w: bs.reference(mod, w) for w in (200, 400)}
+        if hasattr(mod, "features"): mod.RULES = mod.features(refs[400][0], mod.K(bs.params(400, 16)))
+        bs.master(script, mod, 200, next(iter(getattr(mod, "SIZES", bs.bv.OPSZ))), refs[200], sorted(refs[200][1]), {})       # it settles the structure of the outlines
+        bs.BOLD[script] = TRIES[-1], {}; old = faults(script, mod); joined = hasattr(mod, "BARE")
+        while all_ > TRIES[-1]:
+            bs.BOLD[script] = all_, own; new = {k: v for k, v in faults(script, mod).items() if k not in old}; say.append(len(new))
+            if not new: break
+            step = False
+            for n in set().union(*new.values()):
+                at = own.get(n, all_); less = next((w for w in TRIES if w < at), None)
+                if less is None or joined and less < all_ - STEP: step = True; continue
+                same = {n, mod.COMPOSED.get(n, n)}; own.update({m: less for m in {*same, *(m for m, b in mod.COMPOSED.items() if b in same)} if own.get(m, all_) > less})
+            if step or not any(new.values()): all_ = next(w for w in TRIES if w < all_)
+            own = {n: w for n, w in own.items() if w < all_}
+    return script, all_, own, " ".join(map(str, say))
+
+
+def save(keep):
+    with open(bs.BOLD_FILE, "w", encoding="utf8") as f:
+        f.write("# Strokes in ExtraBold of the overseas scripts, written by tools/fit_overseas.py: script | all letters | crowded letters that stay lighter\n")
+        for s, (a, o) in sorted(keep.items()):
+            f.write(f"{s} | {a} | " + " ".join(f"{w}: " + " ".join(sorted(n for n in o if o[n] == w)) for w in sorted(set(o.values()))) + "\n")
+
+
+def settled(names):
+    """Several scripts side by side; each writes its line as soon as it is ready."""
+    with ProcessPoolExecutor(os.cpu_count(), max_tasks_per_child=1, mp_context=multiprocessing.get_context("spawn")) as pool:
+        for job in as_completed(jobs := {pool.submit(settle, s): s for s in names}):
+            try: s, all_, own, say = job.result()
+            except Exception as e: print(jobs[job], "NOT SETTLED:", repr(e)[:300], flush=True); continue
+            bs.BOLD[s] = all_, own; save(bs.BOLD); print(s, all_, len(own), "lighter; faults:", say, flush=True)
+
+
 def main(only):
+    if "--settle" in only: return settled([s for s in only if s != "--settle"] or [s for s, (a, _) in bs.BOLD.items() if a > TRIES[-1]])
     every = changed_scripts.every(); names = [s for s in only or every if not s.startswith(KEEP)]; keep = {s: v for s, v in bs.BOLD.items() if s in every and s not in names}
     with Pool() as pool:
         own = fitted(pool, {s: FULL for s in names}); all_ = {s: level(s, o) for s, o in own.items()}
@@ -135,10 +221,7 @@ def main(only):
         o.update(dict.fromkeys(mod.MARKS, TRIES[-1])); keep[s] = all_[s], {n: w for n, w in o.items() if w < all_[s]}
         print(s, all_[s], len(keep[s][1]), "lighter", flush=True)
     keep.update({s: (TRIES[-1], {}) for s in every if s.startswith(KEEP)})
-    with open(bs.BOLD_FILE, "w", encoding="utf8") as f:
-        f.write("# Strokes in ExtraBold of the overseas scripts, written by tools/fit_overseas.py: script | all letters | crowded letters that stay lighter\n")
-        for s, (a, o) in sorted(keep.items()):
-            f.write(f"{s} | {a} | " + " ".join(f"{w}: " + " ".join(sorted(n for n in o if o[n] == w)) for w in sorted(set(o.values()))) + "\n")
+    save(keep); bs.BOLD.update(keep); settled([s for s in names if keep[s][0] > TRIES[-1]])
 
 
 if __name__ == "__main__":

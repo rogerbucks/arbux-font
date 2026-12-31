@@ -5,7 +5,7 @@
 A preview stays out of fonts/, web/arbux.css and the releases until native readers approve it (docs/overseas-scripts.md).
 A script module (tools/script_<name>.py) gives LETTERS, MARKS, COMPOSED, anchors() and height().
 """
-import ast, glob, importlib, multiprocessing, os, re, sys
+import math, ast, glob, importlib, multiprocessing, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
@@ -20,7 +20,7 @@ from build_weights_demo import AIRYK
 from glyphs import P
 import numpy as np
 from scipy.ndimage import maximum_filter1d, minimum_filter1d
-from spacing import SCALE, _prof_arrays, optical_sidebearings, auto_kern
+from spacing import SCALE, _prof_arrays, auto_kern, near_by, optical_sidebearings
 
 OUT = f"{bv.ROOT}/build/scripts"
 WGHT = bv.WGHT                           # the strokes of Arbux Sans. Crowded letters stay lighter in ExtraBold: BOLD
@@ -83,6 +83,9 @@ def outline(mod, name, st, p, wght, opsz):
     ways(mod); return vs.planned((mod.__name__, name), st, p.W, regular=R)
 
 
+NEAR = 40.7                # the least space beside a letter, before the text is set a little tighter: with less, heavy letters look as if they touch
+
+
 def reference(mod, wght):
     """Spacing and kerning at the Text size: {letter: (advance, left side, ink width)}, {(left, right): kern}."""
     if hasattr(mod, "BARE"):
@@ -100,12 +103,21 @@ def reference(mod, wght):
         z = mod.zone(n, p) if hasattr(mod, "zone") else ((0, T), 1.18)
         l = r = p.sb * mod.SIDES[n] if z is None else 0
         if z:
-            l, r = (max(v, p.sb * 0.45) for v in optical_sidebearings(pp, z[0], p.sb * z[1], 0.16 * (z[0][1] - z[0][0])))
+            l, r = (max(v, p.sb * 0.45, NEAR) for v in optical_sidebearings(pp, z[0], p.sb * z[1], 0.16 * (z[0][1] - z[0][0])))
         l, r = (v - t * p.cap for v, t in zip((l, r), getattr(mod, "TUCK", {}).get(n, (0, 0))))      # a sign that reaches under or over its neighbours
         met[n] = (round(l + x1 - x0 + r), round(l), x1 - x0); shapes[n] = (pp, round(l - x0), met[n][0])
     p = params(wght, 16, mod); kern = {} if not mod.KERNED else auto_kern(shapes, p, [n for n, (u, _) in mod.LETTERS.items() if u in mod.KERNED], factor=0.5, minimum=12)
+    if wght == 800 and kern: keep_apart(shapes, p, kern)
     ok = getattr(mod, "kerned", lambda a, b: True); u = lambda n: mod.LETTERS[n][0]
     return met, {k: v for k, v in kern.items() if k[0] in shapes and k[1] in shapes and ok(u(k[0]), u(k[1]))}      # auto_kern adds Arbux Sans's own pairs
+
+
+def keep_apart(shapes, p, kern, least=2 * NEAR):
+    """Kerning in ExtraBold may not bring two letters nearer than `least`: with the heavy stroke they would look as if they touched."""
+    prof = {n: _prof_arrays(shapes[n][0], shapes[n][1], p.desc, p.asc) for n in {n for k in kern for n in k if n in shapes}}; slack = round(least * SCALE)
+    for (a, b), v in kern.items():
+        if v < 0 and a in prof and b in prof:
+            kern[a, b] = min(0, max(v, math.ceil(least - near_by(prof[a], shapes[a][2], prof[b], slack))))
 
 
 def hanging_body(mod, n, p, wght, opsz):
@@ -157,7 +169,7 @@ def joined_reference(mod, wght):
         p = params(wght, 16, mod, n); st, given = fn(p); key = mod.BARE.get(n, n)
         if key not in side:
             pp = vs.union(outline(mod, f"{n}|bare", mod.bare(n, p), p, wght, 16)); (z, f) = mod.zone(n, p)
-            side[key] = pp, [max(v, p.sb * 0.45) for v in optical_sidebearings(pp, z, p.sb * f, 0.16 * p.xh)]
+            side[key] = pp, [max(v, p.sb * 0.45, NEAR) for v in optical_sidebearings(pp, z, p.sb * f, 0.16 * p.xh)]
         pp, (l, r) = side[key]; full = vs.bounds(outline(mod, n, st, p, wght, 16)); b = pp.bounds
         l, r = max(l, 26 + b[0] - full[0]), max(r, 26 + full[2] - b[2])      # wide signs keep their own room
         l, r = (v + max(0, -t) * p.cap for v, t in zip((l, r), getattr(mod, "TUCK", {}).get(n, (0, 0))))      # a letter that asks for more room

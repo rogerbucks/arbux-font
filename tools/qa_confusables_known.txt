@@ -32,7 +32,6 @@ ArbuxJoined[wght].ttf | ao | 16 | 400 | 0.20 | the handwritten a of a joined fon
 ArbuxJoined[wght].ttf | aq | 11 | 200 | 0.20 | the handwritten a of a joined font; the joins tell it from o
 ArbuxJoined[wght].ttf | aq | 11 | 800 | 0.24 | the handwritten a of a joined font; the joins tell it from o
 ArbuxJoined[wght].ttf | aq | 16 | 200 | 0.20 | the handwritten a of a joined font; the joins tell it from o
-ArbuxJoined[wght].ttf | aq | 32 | 800 | 0.24 | the handwritten a of a joined font; the joins tell it from o
 ArbuxMono-Italic[opsz,wght].ttf | Il | 11 | 200 | 0.22 | the serifs of I are thin in ExtraLight; they and the foot of l tell them apart; since small bold is lighter and Mono wider (2026-12-29)
 ArbuxMono-Italic[opsz,wght].ttf | ao | 11 | 800 | 0.23 | ExtraBold got a heavier stroke on 2026-12-31 (Roger), so the two cover more of the same pixels; Bold is as before
 ArbuxMono-Italic[opsz,wght].ttf | aq | 11 | 200 | 0.20 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a
