@@ -7,7 +7,7 @@ ArbuxJoined | Ỏ Ở Ủ Ỷ | 168 | a nick of about one unit in a small mark, 
 ArbuxNarrow-Italic | Ỷ | 24 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
 # a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
 ArbuxEasyRead | ẩ | 165 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
-ArbuxJoined | Ẩ Ể Ổ | 158 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
+ArbuxJoined | Ẩ Ẻ Ể Ổ | 168 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
 ArbuxSans | ẩ | 165 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
 # a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
 ArbuxEasyRead | ắ ằ | 45 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
