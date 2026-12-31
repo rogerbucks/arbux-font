@@ -131,7 +131,10 @@ Joined has lines of its own: 520, 735, 775 and −222.
 - ✅ Weights run from 200 to 800 without steps. The default is a light stroke, named Regular (400).
 - ✅ Strokes: 48 in ExtraLight, 72 in Regular, 114 in Bold and 148 in ExtraBold. The steps from Bold to ExtraBold are therefore larger.
 - ✅ Narrow: the same up to Regular, then 96 in Bold and 116 in ExtraBold. Mono: the same up to Regular, then 102 and 112.
-- 💡 Joined and the overseas previews keep the ExtraBold they had (118 and 128): issue #344.
+- ✅ Joined and the overseas previews follow the ExtraBold of Sans (Roger, 1 January 2027: "Do both"). Bold stays as it was.
+- 💡 Joined: 148 in upright strokes and about 134 in level ones, so that the eye of e and the gaps of s stay open.
+- 💡 Overseas: 148 where the letters have room for it, and 128 to 143 where they would close up. Crowded letters are lighter than the others of their script. Chinese stays at 128. The list is `tools/overseas_bold.txt`.
+- 💡 Overseas in small text: 114 in ExtraBold at 10px and less, as in Sans. Fonts with one drawing for every size, such as Chinese, don't have this.
 - ✅ Bold letters are wider and sit closer together.
 - ✅ Below 16px bold gets lighter: 114 in ExtraBold at 10px and less. Light and Regular get a little heavier.
 - ✅ Letters and figures of Mono have even strokes: 112 in ExtraBold, and 104 for m w M W. 💡 Crowded ones, such as æ and щ, are lighter.

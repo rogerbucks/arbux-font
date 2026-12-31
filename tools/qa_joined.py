@@ -23,7 +23,7 @@ from fontTools.ttLib import TTFont
 from scipy.ndimage import label
 import build_joined as bj
 
-LIMIT_KB = 230
+LIMIT_KB = 320                   # 230 until 2027-01-01. Bold and ExtraBold are drawn apart since then, which costs 80 KB
 KEEP = 0.94                      # share of the top half of a letter that its joined forms must cover; a little less for r, whose arm runs on into the join
 OPEN = 1500                      # square units of white, at least, inside a round letter
 WEIGHTS = (200, 400, 800)

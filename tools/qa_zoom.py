@@ -100,7 +100,7 @@ def dents(pts, step=2.0):
 
 def letter(mod, n, wght, opsz):
     """(faults, path) of one letter or sign."""
-    p = b.params(wght, opsz); st = mod.LETTERS[n][1](p)[0] if n in mod.LETTERS else mod.MARKS[n][2](p)
+    p = b.params(wght, opsz, mod, n); st = mod.LETTERS[n][1](p)[0] if n in mod.LETTERS else mod.MARKS[n][2](p)
     pp = vs.union(b.outline(mod, n, st, p, wght, opsz)); path, cs = flat(pp); out = []
     for c in cs:
         # ink lies on the left of every contour when outer ones run anticlockwise and holes clockwise

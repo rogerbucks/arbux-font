@@ -44,11 +44,13 @@ SLANT = 0            # degrees
 THIN = (.26, .40)    # how much thinner a stroke gets on its way up to the right, in Regular and in ExtraBold
 JOIN = .58           # how thick a join is where it is thinnest, as a share of the pen
 JOIN_MIN = 26        # but never below this width, or it would vanish in the light weights
-PEN = {200: 54, 400: 80, 800: 134}       # the pen, full width
-SIGN = {200: 51, 400: 74, 800: 118}      # the stroke of capitals and signs: the pen as its upright strokes come out
+PEN = {200: 54, 400: 80, 700: 120.5, 800: 168}      # the pen, full width. ExtraBold is as heavy as that of Arbux Sans since 2027-01-01 (Roger, "Do both"); up to Bold nothing changed
+SIGN = {200: 51, 400: 74, 700: 107, 800: 148}       # the stroke of capitals and signs: the pen as its upright strokes come out
+FLAT = {800: .2}                                    # how much thinner level strokes are than the pen: with all of it the eye of e and the gaps of s would close
+CROWDED = 118                                       # the ExtraBold stroke of signs and letters that Arbux Sans keeps lighter
 HEIGHTS = dict(xh=520, cap=735, asc=775, desc=-262)
 SPACE = 262
-NEAR = {("gjy", "j"): 90, ("q", "j"): 125, ("bprs", "j"): 40, ("ry", "t"): 35}                        # room for the tail of j and the bar of t
+NEAR = {("gjy", "j"): 90, ("q", "j"): 125, ("bprs", "j"): 40, ("ry", "t"): 35}; MORE = {800: (60, 20)}                        # room for the tail of j and the bar of t
 AZ = "abcdefghijklmnopqrstuvwxyz"
 BREAK = set("bgjpqsy")
 TOP = set("ovwfr")   # these join from the top, the others from the baseline
@@ -127,12 +129,12 @@ class Stroke:
         cut = [(h - v) * (1 if self.ring else min(1, i / 30, (n - 1 - i) / 30)) for i, (h, v) in enumerate(zip(half, low))]         # nothing at the ends, which are round
         return [h - sum(cut[at(j)] for j in range(i - 20, i + 21)) / 41 for i, h in enumerate(half)] if max(cut) > 0 else half
 
-    def outline(self, w, thin, key=None):
+    def outline(self, w, thin, key=None, flat=0):
         """Contours at half width w, before slanting. key: which stroke of which letter this is. The number of points never depends on the weight."""
         pts, nodes, lines = self.path(); n, reach = len(pts), REACH
         at = (lambda i: pts[i % (n - 1)]) if self.ring else (lambda i: pts[min(n - 1, max(0, i))])
         t = [vs._norm(vs._v(at(i - 1), at(i + 1))) for i in range(n)]
-        f = [1 - thin * max(0, math.cos(2 * (math.atan2(v, u) - math.radians(56)))) for u, v in t]
+        f = [1 - thin * max(0, math.cos(2 * (math.atan2(v, u) - math.radians(56)))) - flat * u * u for u, v in t]
         def near(i):                                         # a stroke's end keeps the width of its own direction, so that it fits inside the stroke it ends in
             if self.ring: return [f[j % (n - 1)] for j in range(i - reach, i + reach + 1)]
             r = min(reach, i, n - 1 - i, *(max(0, a - i, i - b) for a, b in straight)); return f[i - r:i + r + 1]
@@ -183,19 +185,21 @@ class Hand:
 
     def __init__(self, wght, settled=False):
         if not settled and not WAVY: self.settle()
-        W = PEN[wght]; self.w = w = W / 2; heavy = (W - PEN[400]) / (PEN[800] - PEN[400])
-        mix = lambda a, b: a + (b - a) * heavy
+        W = PEN[wght]; self.w = w = W / 2; self.flat = FLAT.get(wght, 0); self.h = w * (1 - self.flat); top = wght == 800
+        heavy = 1 if top else .75 * (W - PEN[400]) / (PEN[700] - PEN[400])
+        mix = lambda a, b, c=None: c if top and c is not None else a + (b - a) * heavy         # Regular, what Bold is drawn towards, ExtraBold
         self.thin = mix(*THIN) if heavy > 0 else THIN[0]
-        self.mix = lambda a, b: mix(a, b) if heavy > 0 else a
-        self.X, self.A, self.D = HEIGHTS["xh"] - W, HEIGHTS["asc"] - W, HEIGHTS["desc"] + PEN[400] / 2          # tails reach the same depth in every weight
-        self.N, self.R, self.r = mix(294, 322), mix(169, 180), mix(94, 108)          # width of n, half width of o, the turn at the foot
-        self.stub = mix(34, 30)                                                      # how far the bar of f shows on its left
+        self.mix = lambda a, b, c=None: mix(a, b, c) if heavy > 0 else a
+        self.X, self.A, self.D = HEIGHTS["xh"] - 2 * self.h, HEIGHTS["asc"] - 2 * self.h, HEIGHTS["desc"] + PEN[400] / 2          # tails reach the same depth in every weight
+        self.N, self.R, self.r = mix(294, 322, 345), mix(169, 180, 191), mix(94, 108, 128)          # width of n, half width of o, the turn at the foot
+        self.stub = mix(34, 30, 42)                                                      # how far the bar of f shows on its left
         self.cross = mix(150, 120)                                                   # how far t stands above its bar
-        more = mix(0, 38)
+        more = mix(0, 38, 56)
         self.low = {k: v + more for k, v in dict(stem=302, tall=306, bar=310, hook=296, round=266, eye=266, ess=285, tip=326).items()}
         self.high = {k: v + more for k, v in dict(stem=267, tall=272, bar=297, hook=268, round=227, eye=212, ess=247, tip=257, cross=257).items()}
-        self.left = {k: v + mix(0, 20) for k, v in dict(stem=120, tall=120, bar=135, hook=98, round=78, eye=78, ess=80, tip=65, cross=65).items()}
-        self.right = mix(121, 143)                                                   # room after a letter that doesn't join
+        self.left = {k: v + mix(0, 20, 32) for k, v in dict(stem=120, tall=120, bar=135, hook=98, round=78, eye=78, ess=80, tip=65, cross=65).items()}
+        self.eye = mix(.47, .47, .43)                                                # how high the bar of e starts: lower in ExtraBold, to leave its eye room
+        self.right = mix(121, 143, 152)                                                   # room after a letter that doesn't join
 
     def on(self, a):
         """A point on the round letters at angle a, and the way the pen moves there going clockwise."""
@@ -208,9 +212,9 @@ class Hand:
         """Where a join meets the next letter, and the way it is going there."""
         X, N, R = self.X, self.N, self.R
         if high:
-            return dict(stem=((0, X * .97), 34), tall=((0, X * 1.02), 40), bar=((-N * .34, X), 6), hook=((-self.stub, X), 4), round=self.on(112), eye=((R * .22, X * .47), 16),
+            return dict(stem=((0, X * .97), 34), tall=((0, X * 1.02), 40), bar=((-N * .34, X), 6), hook=((-self.stub, X), 4), round=self.on(112), eye=((R * .22, X * self.eye), 16),
                         ess=((N * .15, X * .91), 40), tip=((0, X), 30), cross=((0, X), 26))[cls]
-        return dict(stem=((0, X * .95), 58), tall=((0, X), 58), bar=((0, X * .88), 58), hook=((0, X * .88), 58), round=self.on(141), eye=((R * .22, X * .47), 24),
+        return dict(stem=((0, X * .95), 58), tall=((0, X), 58), bar=((0, X * .88), 58), hook=((0, X * .88), 58), round=self.on(141), eye=((R * .22, X * self.eye), 24),
                     ess=((N * .05, X * .80), 70), tip=((0, X), 52))[cls]
 
     def letter(self, c):
@@ -236,22 +240,22 @@ class Hand:
         if c in "bp": return [S((0, A if c == "b" else X), (0, 0 if c == "b" else D)), bowl(True)], 2 * R - 22, None
         if c == "c": return [S.oval(R, X / 2, R, X / 2, 45, 270)], 2 * R - 40, (R, 0)
         if c == "e":
-            return [S((R * .22, X * .47), ((R * .9, X * .50), (R * 1.9, X * .54), (R * 1.9, X * .74)), ((R * 1.9, X * .92), (R * 1.4, X), (R * 1.06, X)),
+            return [S((R * .22, X * self.eye), ((R * .9, X * (self.eye + .03)), (R * 1.9, X * (self.eye + .07)), (R * 1.9, X * .74)), ((R * 1.9, X * .92), (R * 1.4, X), (R * 1.06, X)),
                       ((R * .38, X), (0, X * .78), (0, X * .47)), ((0, X * .18), (R * .42, 0), (R * 1.12, 0)))], 2 * R - 38, (R * 1.12, 0)
         if c == "o": return [S.oval(R, X / 2, R, X / 2, 60, 420)], 2 * R, self.on(58)[0]
         if c == "i": f, e = foot(0, X); return [f, "dot"], 0, e
-        if c == "j": return [S((0, X), (0, D * .45), ((0, D * .86), (-R * .4, D), (-R * .95, D)), ((-R * 1.1, D), (-R * 1.2, D * .97), (-R * 1.3, D * .90))), "dot"], 0, None
+        if c == "j": m = self.mix; return [S((0, X), (0, D * m(.45, .45, .3)), ((0, D * m(.86, .86, .8)), (-R * .4, D), (-R * m(.95, .95, .85), D)), ((-R * m(1.1, 1.1, 1.08), D), (-R * m(1.2, 1.2, 1.28), D * m(.97, .97, .96)), (-R * m(1.3, 1.3, 1.45), D * m(.90, .90, .84)))), "dot"], 0, None
         if c == "l": f, e = foot(0, A); return [f], 0, e
         if c in "hn": a, e = arch(0, N); return [S((0, A if c == "h" else X), (0, 0)), a], N, e
         if c == "m": a, e = arch(N * .84, N * .84); return [S((0, X), (0, 0)), arch(0, N * .84, False), a], N * 1.68, e
         if c == "u":
             f, e = foot(N, X)
-            return [S((0, X), (0, X * .38), ((0, X * .14), (N * .14, 0), (N * .42, 0)), ((N * .72, 0), (N, X * .18), (N, X * .48)), into="z"), f], N, e
+            return [S((0, X), (0, X * self.mix(.38, .38, .46)), ((0, X * self.mix(.14, .14, .18)), (N * .14, 0), (N * .42, 0)), ((N * .72, 0), (N, X * .18), (N, X * .48)), into="z"), f], N, e
         if c == "r": return [S((0, X), (0, 0)), S((0, X * .52), ((0, X * .82), (N * .24, X), (N * .48, X)), ((N * .56, X), (N * .62, X * .985), (N * .68, X * .95)), into="a")], N * .62 - 14, (N * .46, X)
         if c == "t": f, e = foot(0, X + self.cross); return [f, S((-N * .34, X), (N * .31, X))], 0, e
         if c == "f":
-            m = self.mix; t = m(78, 112)                                    # how wide the hook turns: a round quarter, wider than the pen, or its inside closes in bold
-            return [S((m(144, 182), A - m(12, 3)), ((m(128, 164), A - m(4, 1)), (m(108, 142), A), (t, A)), ((t * .36, A), (0, A - t * .36), (0, A - t)), (0, 0)),
+            m = self.mix; t = m(78, 112, 128)                                    # how wide the hook turns: a round quarter, wider than the pen, or its inside closes in bold
+            return [S((m(144, 182, 202), A - m(12, 3)), ((m(128, 164, 183), A - m(4, 1)), (m(108, 142, 160), A), (t, A)), ((t * .36, A), (0, A - t * .36), (0, A - t)), (0, 0)),
                     S((-self.stub, X), (N * .46, X))], N * .42, (N * .46, X)
         if c == "k": return [S((0, A), (0, 0)), S((N * .86, X), (N * .02, X * .40)), S((N * .30 + self.w * .25, X * .58 - self.w * .25), (N * .70, X * .17), ((N * .80, X * .05), (N * .92, 0), (N * 1.10, 0)))], N * .86, (N * 1.10, 0)
         if c == "s":
@@ -259,13 +263,13 @@ class Hand:
             return [S((W * .92, X * .88), ((W * .80, X * .97), (W * .66, X), (W * .50, X)), ((W * .22, X), (W * .05, X * .90), (W * .05, X * .74)), ((W * .05, X * .42), (W, X * .62), (W, X * .27)),
                       ((W, X * .09), (W * .76, 0), (W * .48, 0)), ((W * .28, 0), (W * .12, X * .05), (0, X * .14)), pieces=4)], W - 20, None
         if c in "vw":
-            w = N * (1.02 if c == "v" else .82); k = 1 if c == "v" else 2; st = []; low = self.mix(4, 8 if c == "v" else 10)          # the pen is thinner at the foot: lower it, to stand on the baseline
+            w = N * (1.02 if c == "v" else self.mix(.82, .82, .88)); k = 1 if c == "v" else 2; st = []; low = self.mix(4, *((8, 4) if c == "v" else (10, 4)))          # the pen is thinner at the foot: lower it, to stand on the baseline
             for i in range(k):
                 a = i * w; st.append(S((a + (self.w * self.thin * 1.35 if i else 0), X), (a + w * .46, X * .06 - low), ((a + w * .485, -X * .02 - low), (a + w * .515, -X * .02 - low), (a + w * .54, X * .06 - low)), (a + w, X), sharp=3))
             return st, k * w, (k * w, X)
-        if c == "x": return [S((0, X), (N * .72, X * .16), ((N * .82, X * .05), (N * .92, 0), (N * 1.08, 0))), S((N * .90, X), (0, 0))], N * .88, (N * 1.08, 0)
+        if c == "x": d = self.mix(0, 0, 4); return [S((0, X - d), (N * .72, X * .16), ((N * .82, X * .05), (N * .92, 0), (N * 1.08, 0))), S((N * .90, X - d), (0, d))], N * .88, (N * 1.08, 0)
         if c == "y":
-            return [S((0, X), (0, X * .38), ((0, X * .14), (N * .14, 0), (N * .42, 0)), ((N * .72, 0), (N, X * .18), (N, X * .48)), into="z"),
+            return [S((0, X), (0, X * self.mix(.38, .38, .46)), ((0, X * self.mix(.14, .14, .18)), (N * .14, 0), (N * .42, 0)), ((N * .72, 0), (N, X * .18), (N, X * .48)), into="z"),
                     S((N, X), (N, D * .45), ((N, D * .86), (N - R * .4, D), (N - R, D)), ((N - R * 1.3, D), (N - R * 1.55, D * .96), (N - R * 1.72, D * .84)))], N, None
         if c == "ŋ":
             return [S((0, X), (0, 0)), S((0, X * .52), ((0, X * .82), (N * .30, X), (N * .58, X)), ((N * .88, X), (N, X * .84), (N, X * .62)), (N, D * .45),
@@ -273,7 +277,7 @@ class Hand:
         if c == "þ": return [S((0, A), (0, D)), bowl(True)], 2 * R - 22, (R * 1.05, 0)
         if c in "æœ":                                                   # a or o run on into e; the upright of a keeps them apart
             x = 2 * R + self.w * .16; at = lambda px, py: (x + px, py)
-            e = S(at(self.w * .2, X * .47), (at(R * .7, X * .50), at(R * 1.9, X * .54), at(R * 1.9, X * .74)), (at(R * 1.9, X * .92), at(R * 1.4, X), at(R * 1.06, X)),
+            e = S(at(self.w * .2, X * self.eye), (at(R * .7, X * (self.eye + .03)), at(R * 1.9, X * (self.eye + .07)), at(R * 1.9, X * .74)), (at(R * 1.9, X * .92), at(R * 1.4, X), at(R * 1.06, X)),
                   (at(R * .38, X), at(0, X * .78), at(0, X * .47)), (at(0, X * .18), at(R * .42, 0), at(R * 1.12, 0)))
             return [bowl(), S((2 * R, X), (2 * R, 0)), e] if c == "æ" else [S.oval(R, X / 2, R, X / 2, 60, 420), e], x + 2 * R - 38, at(R * 1.12, 0)
         if c == "ł":                                                    # the Polish bar: high on the upright, clear of the height of the bar of t
@@ -355,9 +359,9 @@ class Hand:
         tips = [(s, q) for s in st if s != "dot" for q in (s.path()[0][0], s.path()[0][-1])]
         corner = [any(o is not e[0] and math.dist(q, e[3]) < 1 for o, q in tips) for e in ends]          # two strokes end at one point
         for (s, i, k, (x, y), (u, v)), shared in zip(ends, corner):
-            if min(abs(y - h) for h in (0, self.X, self.A, self.D)) > .5 or abs(v) < .6: continue
+            if min(abs(y - h) for h in (0, self.X, self.A, self.D)) > 5 or abs(v) < .6: continue
             if shared and abs(v) < .97: continue             # the corners of z, the tail of q
-            more = self.w * self.thin * max(0, math.cos(2 * (math.atan2(v, u) - math.radians(56)))) / abs(v)
+            more = (self.w * self.thin * max(0, math.cos(2 * (math.atan2(v, u) - math.radians(56)))) - self.w * self.flat * v * v) / abs(v)
             p = list(s.parts[i]); p[k] = (x + u * more, y + v * more); s.parts[i] = tuple(p)
 
     def draw(self, c, cls=None, dotless=False):
@@ -370,19 +374,19 @@ class Hand:
         else:
             go = edge + self.right
             if a and c not in TOP and c not in "ßþ":                           # a short tail at the end of a word
-                self.ends(st, a).parts.append(("C", a, (a[0] + 46, 0), (a[0] + 74, 20), (a[0] + 92, 50), 1)); go = max(edge, a[0] + 47) + self.right
+                m = self.mix; self.ends(st, a).parts.append(("C", a, (a[0] + 46, 0), (a[0] + m(74, 74, 80), 20), (a[0] + m(92, 92, 104), m(50, 50, 52)), 1)); go = max(edge, a[0] + 47) + self.right
         if cls == "tee": st.append(Stroke((0, self.X), (self.low["bar"] + self.N * .31, self.X)))      # tt: one stroke crosses both
         self.stand(st)
         out = []
         for k, s in enumerate(st):
-            out += s.outline(self.w, self.thin, (c, cls, k)) if s != "dot" else [] if dotless else [(DOT, 0)]
+            out += s.outline(self.w, self.thin, (c, cls, k), self.flat) if s != "dot" else [] if dotless else [(DOT, 0)]
         return out, go
 
     def ring(self, c):
         """The ring of å and ů: large enough to stay open."""
         r = 58 + self.w * .14; pen = min(self.w, 20 + self.w * .18)
-        s = Stroke.oval(self.middle(c), self.X + self.w + 34 + pen + r, r, r, 0, 360, n=2); s.narrow = lambda q: pen / self.w
-        return place(s.outline(self.w, 0), 0, self.w)
+        s = Stroke.oval(self.middle(c), self.X + self.h + 34 + pen + r, r, r, 0, 360, n=2); s.narrow = lambda q: pen / self.w
+        return place(s.outline(self.w, 0), 0, self.h)
 
     def middle(self, c):
         """The middle of a letter without its ending, for accents."""
@@ -437,7 +441,7 @@ def aligned(hand, p, c, base, u):
 def small_letters(hand, p, font, letts):
     """Draw every form. Returns {glyph: [its forms]}, the outlines with their advances, and where combining accents go."""
     forms, made, anchors = {}, {}, {}
-    lift = TAN * (p.xh / 2 - hand.w)                                     # bv.slant() turns about another height
+    lift = TAN * (p.xh / 2 - hand.h)                                     # bv.slant() turns about another height
     takes = set(mm.bases())
     for n, (c, u, onward) in letts.items():
         left = hand.left[ENTRY[c]]; forms[n] = [n]
@@ -456,7 +460,7 @@ def small_letters(hand, p, font, letts):
             if 0x30A in over and len(over) == 1: marks = hand.ring(c)
         for cls in [None, *classes]:
             cs, go = hand.draw(c, cls, dotless)
-            cs = [spot(left + k[1] + TAN * (hand.A - 12), hand.A - 12 + hand.w, hand.w * 1.3)[0] if k[0] == DOT else place([k], left, hand.w)[0] for k in cs] + [[(o[0], *((q[0] + left + lift, q[1]) for q in o[1:])) for o in k] for k in marks]
+            cs = [spot(left + k[1] + TAN * (hand.A - 12), hand.A - 12 + hand.h, hand.h * 1.3)[0] if k[0] == DOT else place([k], left, hand.h)[0] for k in cs] + [[(o[0], *((q[0] + left + lift, q[1]) for q in o[1:])) for o in k] for k in marks]
             if cls: adv = left + go - hand.left["bar" if cls == "tee" else cls]
             else:
                 adv = left + go
@@ -471,7 +475,7 @@ def small_letters(hand, p, font, letts):
     return forms, made, anchors
 
 
-def expand(master_fea, order, kept, forms, onward, entry, marks):
+def expand(master_fea, order, kept, forms, onward, entry, marks, more=(0, 0)):
     """The feature code of this font: kerning and accent positions of Arbux Sans, for the letters and forms that it has."""
     kept = set(kept); out = []
     names = lambda text: [x for x in text.strip("[]").split() if x in kept]
@@ -489,7 +493,7 @@ def expand(master_fea, order, kept, forms, onward, entry, marks):
     kern = master_fea[master_fea.index("feature kern {"):]; kern = kern[:kern.index("} kern;")]
     tops = {n for n in joining if onward[n] in TOP}
     for (a, b), v in NEAR.items():                      # pair by pair and first, so that no group of the Sans kerning comes before them
-        out.append(f" enum pos {group([n for n in forms if n[0] in a and n not in onward])} {group([n for n in forms if n[0] in b])} {v};")
+        out.append(f" enum pos {group([n for n in forms if n[0] in a and n not in onward])} {group([n for n in forms if n[0] in b])} {v + more[b != 'j']};")
     for a, b, v in re.findall(r"pos (\[[^\]]*\]|\S+) (\[[^\]]*\]|\S+) (-?\d+);", kern):
         a, b = names(a), names(b)
         free = [n for n in a if n not in onward]; top = [n for n in a if n in tops]; signs = [n for n in b if n not in forms]
@@ -508,17 +512,14 @@ def expand(master_fea, order, kept, forms, onward, entry, marks):
     return "\n".join(out)
 
 
-SPACED_FOR = 128     # the stroke of the Arbux Sans that the ExtraBold spacing comes from. It has 148 itself since 2026-12-31; this pen stayed as it was
-
-
 def spaced(wght=None):
-    """The Text masters of Arbux Sans with its earlier ExtraBold, which is as heavy as this font's: the spacing and kerning of capitals and signs."""
+    """The Text masters of Arbux Sans, and one more for Bold: the spacing and kerning of capitals and signs."""
     if wght: return wght, bv.reference(bv.WGHT[wght])
     with Pool(3) as pool: refs = dict(pool.map(spaced, bv.WGHT))
     still = bv.still_glyphs()
     for r in refs.values(): r["metrics"].update({n: refs[400]["metrics"][n] for n in still}); r["still"] = still
     bv.line_up(refs); pairs = sorted(set().union(*(r["kerns"] for r in refs.values())))
-    for w in (400, 200, 800): bv.master(w, 16, refs[w], pairs)
+    for w in (400, 200, 700, 800): bv.master(w, 16, refs[w], pairs)
 
 
 def master(wght):
@@ -541,6 +542,7 @@ def master(wght):
         for n in [*order, *(m for m in mm.MARKS if m not in order)]:         # capitals, figures, signs and typed accents: the same places, slanted
             mark, still = n in mm.MARKS, n in GRID or n in UPRIGHT
             if n in made or n not in G or still and not mark: continue
+            if wght == 800: p.W = max(CROWDED, SIGN[800] * bv.wscale(n, SIGN[800]))         # crowded signs keep the stroke they had
             st = G[n][1](p)[0]
             if not st: continue
             if mark: dx = mm.default_dx(n, hmtx["n"][0])
@@ -554,6 +556,7 @@ def master(wght):
             if n not in order: continue
             pen = TTGlyphPen(None); vs.draw(cs, pen, dx=dx); g = pen.glyph(); g.flags[0] |= 0x40; g.recalcBounds(glyf)
             glyf.glyphs[n] = g; hmtx.metrics[n] = (hmtx[n][0], g.xMin)
+        p.W = SIGN[wght]
         entry = {k: [n for n, (c, _, _) in letts.items() if ENTRY[c] == k] for k in CLASSES}
         kept = {n: a for n, a in anchors.items() if n in made or n in order}
         marks = mm.mark_fea(kept, box, p, mm.default_dx("", hmtx["n"][0]), bv.slant_x(p))
@@ -567,7 +570,7 @@ def master(wght):
     font["OS/2"].sxHeight, font["OS/2"].sCapHeight = HEIGHTS["xh"], HEIGHTS["cap"]
     bv.lines(font, SIGN[wght], HEIGHTS["xh"])
     onward = {n: c for n, (c, _, on) in letts.items() if on}
-    text = expand(fea, font.getGlyphOrder(), order, forms, onward, entry, marks)
+    text = expand(fea, font.getGlyphOrder(), order, forms, onward, entry, marks, MORE.get(wght, (0, 0)))
     addOpenTypeFeaturesFromString(font, text); mm.mark_classes(font)
     out = f"{OUT}/masters/ArbuxJoined-wght{wght}.ttf"
     font.save(out); open(out[:-4] + ".fea", "w").write(text)
@@ -576,13 +579,13 @@ def master(wght):
 
 def main():
     accents.box_all()                                # nothing rises above or sinks below the line box
-    keep = bv.OUT, bv.WGHT[800], bv.RAW, bv.FEA
-    bv.OUT, bv.WGHT[800], bv.RAW, bv.FEA = f"{OUT}/joined", SPACED_FOR, {}, {}
+    keep = bv.OUT, bv.WGHT, bv.RAW, bv.FEA
+    bv.OUT, bv.WGHT, bv.RAW, bv.FEA = f"{OUT}/joined", {**bv.WGHT, 700: bv.BOLD}, {}, {}
     os.makedirs(f"{bv.OUT}/masters", exist_ok=True); os.makedirs(f"{OUT}/masters", exist_ok=True)
     try:
-        spaced(); paths = {w: master(w) for w in (400, 200, 800)}      # Regular first: it settles the structure of each outline
+        spaced(); paths = {w: master(w) for w in (400, 200, 700, 800)}      # Regular first: it settles the structure of each outline
     finally:
-        bv.OUT, bv.WGHT[800], bv.RAW, bv.FEA = keep
+        bv.OUT, bv.WGHT, bv.RAW, bv.FEA = keep
     ds = DesignSpaceDocument()
     a = AxisDescriptor(); a.tag, a.name, a.minimum, a.default, a.maximum = "wght", "Weight", 200, 400, 800; ds.addAxis(a)
     for wg in paths:
