@@ -39,7 +39,8 @@ import qa_zoom
 import varstroke as vs
 
 FULL = bs.WGHT[800]; TRIES = (FULL, 143, 138, 133, 128); STEP = 8; LAST = (127, 122, 117)
-HAND = {"khitan": {"uni18C49": FULL}}         # with less, simplifying the outlines cuts a corner off this one in ExtraLight, and a leg comes loose
+HAND = {"khitan": {"uni18C49": FULL},          # with less, simplifying the outlines cuts a corner off this one in ExtraLight, and a leg comes loose
+        "medefaidrin": {"uni16E6B": 130}}      # every other stroke from 116 to 138 leaves a dent, or closes it
 KEEP = ("chinese_", "seal")
 HOLE = 30                                    # units: a space at least this wide is open enough
 SLIT = 37.5 * qa.EM_PX / 1000                # pixels: narrower than this counts as a slit
@@ -141,15 +142,21 @@ def dented(mod, n, opsz):
     finally: vs.PLANS = kept
 
 
+def zoomed(script, mod):
+    out = {}
+    for n in mod.LETTERS:
+        if n not in qa_zoom.KNOWN.get(script, {}) and n not in accepted(mod):
+            for o in (16, 72)[:1 + (len(getattr(mod, "SIZES", (1, 2))) > 1)]:
+                if dented(mod, n, o): out["zoom", n] = {n}
+    return out
+
+
 def faults(script, mod):
     """{(kind, what): the letters it is about} in the ExtraBold of a script with the strokes of now."""
     from unittest import mock
     ref = bs.reference(mod, 800); path = bs.master(script, mod, 800, 16, ref, sorted(ref[1]), {}); face = qs.Face(path); out = {}
     drawn = lambda text: {face.names[g] for g, *_ in face.shape(text)[0]} & set(mod.LETTERS)
-    for n in mod.LETTERS:
-        if n not in qa_zoom.KNOWN.get(script, {}) and n not in accepted(mod):
-            for o in (16, 72)[:1 + (len(getattr(mod, "SIZES", (1, 2))) > 1)]:
-                if dented(mod, n, o): out["zoom", n] = {n}
+    out.update(zoomed(script, mod))
     if hasattr(mod, "QA") and "codes" in mod.QA: return out                       # hieroglyphs and other sets of signs: tools/qa_signs.py
     if os.path.exists(f"{bs.bv.ROOT}/docs/scripts/{script}.txt") and not (script not in qs.SCRIPTS and qs.config(script).get("strokes")):
         check = qd.check_hanging if qd.is_hanging(script) else qd.check_simple if qd.is_simple(script) else qd.check_joined
@@ -192,7 +199,7 @@ def built(script, mod):
         check = qd.check_hanging if qd.is_hanging(script) else qd.check_simple if qd.is_simple(script) else qd.check_joined
         for cp, name, form, say in check(script, path, w, o)[0]:
             out["description", cp, form, w] = drawn(form if form and form not in qd.FORMS else qd.text(chr(cp), form or "alone"))
-    return out
+    return {**out, **zoomed(script, mod)}
 
 
 def settle(script, look=None):
