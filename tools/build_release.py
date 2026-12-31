@@ -182,12 +182,12 @@ def main(argv=None):
     open(f"{OUT}/notes.md", "w").write(f"""An original font family built to be easy to read, on screens, in long text and at any zoom level.
 
 - **Arbux Sans** and **Arbux Mono**, upright and italic, in seven weights that adjust themselves from tiny to large text.
-- **Arbux Easy Read**, for dyslexic readers, children and schools: Arbux Sans with letters that are not mirror images, a simple a that can't be taken for o, and more room between letters and words. Pick it by name, no settings needed.
+- **Arbux Easy Read**, for dyslexic readers, children and schools: Arbux Sans with a tail on the d, so that b and d are not mirror images, and more room between letters and words. Pick it by name, no settings needed.
 - **Arbux Narrow**, about a fifth narrower than Sans, for labels, tables and buttons from 12px up.
-- **Arbux Joined**, joined-up school handwriting for about 16px and up, with upright letters, lighter joins and roomy spacing.
+- **Arbux Joined**, joined-up school handwriting for about 16px and up, with upright letters, lighter joins and roomy spacing. Two more natural styles will take its place in a later version.
 - **Arbux Math**, for equations on web pages.
 - **Arbux Micro**, a pixel font for crisp 8px text.
-- **Arbux Colour**, every Unicode 18 emoji in flat colours with an outline, skin tones and flags included. It is a separate font, so nothing changes unless you use it.
+- **Arbux Colour**, every Unicode 18 emoji in flat colours with an outline that follows the weight, skin tones and flags included. It is a separate font, so nothing changes unless you use it.
 - Every Latin, Greek and Cyrillic letter in Unicode, plus maths, arrows, music and other symbols.
 - In Arbux Sans and Mono, optional letter shapes for dyslexic readers (`ss01`), the printed a with two levels (`ss02`), and a style that shows hidden characters (`ss03`).
 
@@ -224,8 +224,8 @@ This is an early version, so letter shapes and spacing may still change before 1
 
 ## Known issues
 
-- In ExtraBold (800), small gaps get very narrow or close up in about 1,300 characters, mostly rare letters and symbols.
-- Some pairs are still hard to tell apart in Arbux Mono ExtraBold: 5 and S, 8 and B, a and e, and at 11px O and 0. In Arbux Narrow, a and e, and 8 and B, look alike at 11px: use it from 12px up.
+- In ExtraBold (800), small gaps get very narrow or close up in about 1,500 characters, mostly rare letters and symbols.
+- In most of the fonts a is still close to o and q, mainly in text of 16px and smaller, and in ExtraBold also 5 to S and 8 to B, mostly in Arbux Mono and Arbux Narrow. Every pair is listed with its reason in [tools/qa_confusables_known.txt](https://github.com/{REPO}/blob/v{VERSION}/tools/qa_confusables_known.txt).
 - No dyslexic readers, children or schools have tested Arbux Easy Read or Arbux Joined yet. Neither has been tried in Word.
 - Arbux Narrow, Arbux Math and the dark-background strokes (`GRAD`) are new, and no readers have tested them. Arbux Math has been tried in Chrome only, not in Word or TeX.
 - No Bulgarian reader has checked the Bulgarian letter shapes, and no reader of Chinese, Japanese or Korean the shapes that Chinese characters take for each country.
