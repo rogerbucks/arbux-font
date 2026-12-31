@@ -58,6 +58,7 @@ def bold():
     return out
 
 
+UNTIL_2026 = 128           # the ExtraBold of before: a letter with less in that file has the heights and widths of then too
 BOLD_FILE = f"{os.path.dirname(os.path.abspath(__file__))}/overseas_bold.txt"
 BOLD = bold()
 
@@ -68,6 +69,7 @@ def params(wght, opsz, mod=None, n=None):
     all_ = W = WGHT[wght]
     if wght == 800 and mod:
         all_, own = BOLD.get(mod.__name__[7:], (W, {})); W = own.get(n, all_)
+        if W < UNTIL_2026: all_ = UNTIL_2026
     wp = dict(bv.weight_params(all_), wght=wght)
     if "xh" in bv.OPSZ[opsz]:
         wp["xh"] = bv.OPSZ[opsz]["xh"] + (wp["xh"] - AIRYK["xh"])

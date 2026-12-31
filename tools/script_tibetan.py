@@ -284,7 +284,7 @@ QA = dict(
     code="Tibt", ocr="bod", again=True, letters=[*_c], words="tesseract:bod", ref="པ", joined=False, bases=[*_c],
     trusted=["npm/noto-serif-tibetan", "npm/jomolhari", "tibetan-machine/TibetanMachineUni.ttf"], taught=("jomolhari", "TibetanMachineUni"),      # the recogniser learned from these two (tesseract-ocr/langdata_lstm, bod/okfonts.txt): printed, but not the pass mark
     # Second letters below, and the small a below, may join the letter above: in Noto Serif Tibetan and Tibetan Machine Uni they join in 22 to 37 of the 37 letters (counted 2026-12-26)
-    marks=[*"ིེོུ", "ྱ", "ྲ", "ླ", "ྭ", "ྱི", "ྲུ", "ཱི", "ཾ", "ྒ", "ྐྱ"], leading=2.6, room=(-1600, 1330), under=0.24, may_meet=("marks touch",), touch="[ྐ-ྼཱ]",
+    marks=[*"ིེོུ", "ྱ", "ྲ", "ླ", "ྭ", "ྱི", "ྲུ", "ཱི", "ཾ", "ྒ", "ྐྱ"], leading=2.6, room=(-1600, 1360), under=0.24, may_meet=("marks touch",), touch="[ྐ-ྼཱ]",
     # The start of the Universal Declaration of Human Rights in Tibetan, and syllables with stacks of every kind
     pointed="འགྲོ་བ་མིའི་རིགས་རྒྱུད་ཡོངས་ལ་སྐྱེས་ཙམ་ཉིད་ནས་ཆེ་མཐོངས་དང༌། ཐོབ་ཐངགི་རང་དབང་འདྲ་མཉམ་དུ་ཡོད་ལ། ཁོང་ཚོར་རང་བྱུང་གི་བློ་རྩལ་དང་བསམ་ཚུལ་བཟང་པོ་འདོན་པའི་འོས་བབས་ཀྱང་ཡོད། "
             "བོད་ཡིག བཀྲ་ཤིས་བདེ་ལེགས། རྫོང་ཁ འབྲུག་ཡུལ བསྒྲུབས རྒྱལ་པོ སྤྱན་རས་གཟིགས ཧཱུྃ༔ པདྨེ་ ཨོཾ་མ་ཎི་ གྲྭ་ཚང ལྷ་ས སྔགས རྗེ རྙིང་མ བརྒྱད ༡༢༣༤༥༦༧༨༩༠ ། ༎ ཀྵ གྷ དྷ བྷ ཌྷ ཛྷ ཧྲཱིཿ")

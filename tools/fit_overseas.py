@@ -1,6 +1,6 @@
 """Find the ExtraBold stroke for the letters of the overseas scripts, so that their gaps stay open.
 
-    python3 tools/fit_overseas.py              # every script: about 10 minutes on four processors
+    python3 tools/fit_overseas.py              # every script: about an hour and a half on four processors
     python3 tools/fit_overseas.py thai hindi   # these only; the others keep their lines
     python3 tools/fit_overseas.py --settle [names]    # only the second half: start from the strokes in the file
 
@@ -16,7 +16,9 @@ A letter that was closed at 128 already may not get worse.
   KEEP                these keep 128: with more, the parts of half the characters run together.
 
 The second half builds the ExtraBold alone and runs the checks of a finished font on it: the description of each letter (tools/qa_describe.py),
-words and pairs (tools/qa_script.py) and the zoomed letters. A letter with a fault that it doesn't have at 128 gets a lighter stroke, until none is left.
+words and pairs (tools/qa_script.py) and the zoomed letters. A letter with a fault that it doesn't have at 128 gets a lighter stroke, until none is left, in a few cases
+less than 128, with the heights of before. The variable font is built at the end, and its letters
+are compared with their description once more.
 
 Writes tools/overseas_bold.txt, which params() in tools/build_script.py reads: script | stroke of the script | stroke: letters ...
 Run it after drawing or changing letters, before a build.
@@ -36,7 +38,8 @@ import qa_separation as qa
 import qa_zoom
 import varstroke as vs
 
-FULL = bs.WGHT[800]; TRIES = (FULL, 143, 138, 133, 128); STEP = 8
+FULL = bs.WGHT[800]; TRIES = (FULL, 143, 138, 133, 128); STEP = 8; LAST = (127, 122, 117)
+HAND = {"khitan": {"uni18C49": FULL}}         # with less, simplifying the outlines cuts a corner off this one in ExtraLight, and a leg comes loose
 KEEP = ("chinese_", "seal")
 HOLE = 30                                    # units: a space at least this wide is open enough
 SLIT = 37.5 * qa.EM_PX / 1000                # pixels: narrower than this counts as a slit
@@ -154,7 +157,9 @@ def faults(script, mod):
             out["description", cp, form, say.split(" ")[0] if say[0].isalpha() else ""] = drawn(form if form and form not in qd.FORMS else qd.text(chr(cp), form or "alone"))
     cfg = qs.config(script); found = {}
     with mock.patch.object(qs, "word_list", words):
-        qs.real_text(cfg, path, 700, script, at=((800, 16),), found=found)
+        for o in (16, 5)[:1 + (bool(mod.MARKS) and 5 in getattr(mod, "SIZES", bs.bv.OPSZ))]:         # signs stack up higher in tiny text
+            some = {}; qs.real_text(cfg, path if o == 16 else bs.master(script, mod, 800, o, ref, sorted(ref[1]), {}), 700, script, at=((800, o),), found=some)
+            for kind, ex in some.items(): found.setdefault(kind, []).extend(ex)
     out.update({(kind, w): drawn(w) for kind, ex in found.items() for w, *_ in ex}); return out
 
 
@@ -168,25 +173,52 @@ def accepted(mod):
     return {n for cs in getattr(mod, "ACCEPTED", {}).values() for c in cs for n in ((c,) if len(c) > 1 else (f"uni{ord(c):04X}", f"u{ord(c):04X}"))}
 
 
-def settle(script):
+def signs(script, mod, all_, own):
+    """Small signs keep 128, but at the heights of a heavier script a few get a dent from that: they take the nearest stroke without one."""
+    sizes = (16, 72)[:1 + (len(getattr(mod, "SIZES", (1, 2))) > 1)]; own = dict(own)
+    for n in mod.MARKS:
+        if n in qa_zoom.KNOWN.get(script, {}) or n in accepted(mod): continue
+        for w in (own.get(n, all_), *(w for w in TRIES[::-1] if w <= all_)):
+            bs.BOLD[script] = all_, {**own, n: w}
+            if not any(dented(mod, n, o) for o in sizes): own[n] = w; break
+    return {n: w for n, w in own.items() if w < all_}
+
+
+def built(script, mod):
+    """The same faults in the finished variable font, which has rounded and simplified the outlines: a letter at its limit can just miss."""
+    if not os.path.exists(f"{bs.bv.ROOT}/docs/scripts/{script}.txt") or "codes" in getattr(mod, "QA", {}): return {}
+    path = bs.main(script); face = qs.Face(path); out = {}; drawn = lambda text: {face.names[g] for g, *_ in face.shape(text)[0]} & set(mod.LETTERS)
+    for w, o in ((800, 16),):
+        check = qd.check_hanging if qd.is_hanging(script) else qd.check_simple if qd.is_simple(script) else qd.check_joined
+        for cp, name, form, say in check(script, path, w, o)[0]:
+            out["description", cp, form, w] = drawn(form if form and form not in qd.FORMS else qd.text(chr(cp), form or "alone"))
+    return out
+
+
+def settle(script, look=None):
     """Lighter strokes for the letters with which the built ExtraBold has a fault that it doesn't have at 128."""
-    all_, own = bs.BOLD[script]; own = dict(own); say = []
-    if all_ == TRIES[-1]: return script, all_, own, "stays"
+    all_, own = bs.BOLD[script]; own = {**own, **HAND.get(script, {})}; say = []
+    if all_ == TRIES[-1]: look = built                      # as heavy as before: only the letters that miss their description in the finished font
     with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
         bs.OUT = d; mod = importlib.import_module(f"script_{script}"); refs = {w: bs.reference(mod, w) for w in (200, 400)}
         if hasattr(mod, "features"): mod.RULES = mod.features(refs[400][0], mod.K(bs.params(400, 16)))
         bs.master(script, mod, 200, next(iter(getattr(mod, "SIZES", bs.bv.OPSZ))), refs[200], sorted(refs[200][1]), {})       # it settles the structure of the outlines
-        bs.BOLD[script] = TRIES[-1], {}; old = faults(script, mod); joined = hasattr(mod, "BARE")
-        while all_ > TRIES[-1]:
-            bs.BOLD[script] = all_, own; new = {k: v for k, v in faults(script, mod).items() if k not in old}; say.append(len(new))
+        look = look or faults; bs.BOLD[script] = TRIES[-1], {}; old = faults(script, mod) if look is faults else {}; joined = hasattr(mod, "BARE")
+        own.update({n: TRIES[-1] for ns in old.values() for n in ns if not joined})     # at the limit already: no heavier than before
+        while True:
+            bs.BOLD[script] = all_, own; new = {k: v for k, v in look(script, mod).items() if k not in old}; say.append(len(new))
             if not new: break
             step = False
-            for n in set().union(*new.values()):
-                at = own.get(n, all_); less = next((w for w in TRIES if w < at), None)
+            for n in set().union(*new.values()) - set(HAND.get(script, {})):
+                at = own.get(n, all_); less = next((w for w in (*TRIES, *LAST) if w < at), None)
                 if less is None or joined and less < all_ - STEP: step = True; continue
                 same = {n, mod.COMPOSED.get(n, n)}; own.update({m: less for m in {*same, *(m for m, b in mod.COMPOSED.items() if b in same)} if own.get(m, all_) > less})
-            if step or not any(new.values()): all_ = next(w for w in TRIES if w < all_)
+            if (step or not any(new.values())) and all_ == TRIES[-1]: break
+            if step or not any(new.values()): say.append("(all lighter for " + " ".join(sorted(str(k[1]) for k, v in new.items() if not v or any(n in v and own.get(n, all_) <= (all_ - STEP if joined else LAST[-1]) for n in v)))[:60] + ")"); all_ = next(w for w in TRIES if w < all_)
             own = {n: w for n, w in own.items() if w < all_}
+        own = signs(script, mod, all_, own)
+    if look is faults:
+        bs.BOLD[script] = all_, own; _, all_, own, more = settle(script, built); say.append("| built: " + more)
     return script, all_, own, " ".join(map(str, say))
 
 
@@ -203,11 +235,11 @@ def settled(names):
         for job in as_completed(jobs := {pool.submit(settle, s): s for s in names}):
             try: s, all_, own, say = job.result()
             except Exception as e: print(jobs[job], "NOT SETTLED:", repr(e)[:300], flush=True); continue
-            bs.BOLD[s] = all_, own; save(bs.BOLD); print(s, all_, len(own), "lighter; faults:", say, flush=True)
+            save({**bs.bold(), s: (all_, own)}); print(s, all_, len(own), "lighter; faults:", say, flush=True)
 
 
 def main(only):
-    if "--settle" in only: return settled([s for s in only if s != "--settle"] or [s for s, (a, _) in bs.BOLD.items() if a > TRIES[-1]])
+    if "--settle" in only: return settled([s for s in only if s != "--settle"] or [s for s in bs.BOLD if not s.startswith(KEEP)])
     every = changed_scripts.every(); names = [s for s in only or every if not s.startswith(KEEP)]; keep = {s: v for s, v in bs.BOLD.items() if s in every and s not in names}
     with Pool() as pool:
         own = fitted(pool, {s: FULL for s in names}); all_ = {s: level(s, o) for s, o in own.items()}
@@ -221,7 +253,7 @@ def main(only):
         o.update(dict.fromkeys(mod.MARKS, TRIES[-1])); keep[s] = all_[s], {n: w for n, w in o.items() if w < all_[s]}
         print(s, all_[s], len(keep[s][1]), "lighter", flush=True)
     keep.update({s: (TRIES[-1], {}) for s in every if s.startswith(KEEP)})
-    save(keep); bs.BOLD.update(keep); settled([s for s in names if keep[s][0] > TRIES[-1]])
+    save(keep); bs.BOLD.update(keep); settled(names)
 
 
 if __name__ == "__main__":
