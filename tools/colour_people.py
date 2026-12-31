@@ -72,7 +72,9 @@ d("🫶", lambda: [skin(both(join(line((250, -300), (190, -60), w=150), line((20
 d("👐", lambda: [*moved(turned(mini(hand(spread=0.25), 0.68), 25), -165, 0), *moved(turned(mini(mirrored(hand(spread=0.25)), 0.68), -25), 165, 0)])
 d("🤲", lambda: [*moved(turned(mini(mirrored(hand(spread=0.1)), 0.78), 6), -142, -10), *moved(turned(mini(hand(spread=0.1), 0.78), -6), 142, -10)])
 d("🤝", lambda: [body(join(box(-330, -170, -150, 150, 50), line((-180, 60), (40, 90), (160, 0), w=130), *[line((-60, -20), (x, y), w=78) for x, y in ((20, -190), (100, -160), (170, -110))]), "skin", 28), body(join(box(150, -170, 330, 150, 50), line((190, 40), (40, 90), (-90, -20), w=100), line((190, 0), (180, -60), w=150)), "skinb", 28), ink(line((20, -110), (60, -160), w=18), line((90, -80), (130, -130), w=18))])
-d("🙏", lambda: [skin(both(join(line((60, -120), (45, 290), w=92), line((90, -300), (90, -60), w=150), line((110, -60), (120, 100), w=60)))), ink(line((0, 290), (0, -200), w=20)), body(both(box(10, -325, 200, -220, 14)), "blue", 26)])
+palms = lambda: [*moved(turned([skin(join(line((8, -200), (4, -30), w=150), line((-26, -60), (-14, 292), w=92), line((40, -70), (44, 150), w=78))), ink(line((26, 40), (22, 190), w=16)), body(box(-88, -320, 104, -195, 16), "blue", 26)], 8), 98, -10)]
+# Two hands that meet at the fingertips, with air between the palms (Roger, 2026-12-31): pressed flat they looked like one blade
+d("🙏", lambda: [*mirrored(palms()), *palms(), ink(line((0, 262), (0, 40), w=18))])
 d("✍️", lambda: [*moved(turned(mini(EMOJI["🖊️"](), 0.8), -8), -40, 40), skin(join(box(-60, -260, 260, 20, 100), line((40, 0), (-90, -50), w=80), line((20, -100), (-110, -130), w=80))), ink(line((60, -20), (150, -60), w=18)), text(line((-310, -290), (-180, -290), w=34))])
 d("💅", lambda: [*moved(turned([skin(join(box(-170, -260, 170, 0, 80), *[line((x, -40), (x, 180), w=80) for x in XS])), on(join(box(x - 26, 110, x + 26, 205, 24) for x in XS), "pink")], 20), -40, -40), *moved(turned([body(box(-40, 0, 40, 170, 10), "dark", 24), body(line((0, 0), (0, -60), w=50), "pink", 14)], -30), 200, 190)])
 d("🤳", lambda: [skin(join(line((310, -310), (150, -60), w=150), line((130, -60), (-20, 60), w=170))), *moved(turned(mini(EMOJI["📱"](), 0.62), 20), -110, 110), *bit(join(line((40, 0), (-60, -30), w=66), line((80, 80), (-20, 60), w=66)), "skin", 18)])
@@ -182,7 +184,9 @@ trio("💁", lambda k: person(k, "pink", front=[arm((250, -290), (290, -110)), a
 trio("🧏", lambda k: person(k, "teal", front=[arm((270, -290), (255, -60), (195, 50), w=78)]))
 trio("🙇", lambda k: [body(curve((-300, -310), (-300, -60, 300, -60, 300, -310)), "navy"), *mini(person(k, "navy", face="shut")[:-1], 0.85, 0, -90), ink(both(line((35, -60), (50, -80, 75, -80, 90, -60), w=18))), arm((-290, -300), (-130, -270), w=80), arm((290, -300), (130, -270), w=80)])
 trio("🤦", lambda k: person(k, "orange", face=[ink(line((-48, -45), (-25, -12, 25, -12, 48, -45), w=22))], front=[arm((275, -290), (200, -40), w=88), *bit(box(-95, 15, 215, 165, 60), "skin", 22), ink(line((-70, 115), (60, 115), w=16), line((-70, 65), (60, 65), w=16))]))
-trio("🤷", lambda k: person(k, "yellow", face="eyes", front=[ink(line((-40, -30), (40, -30), w=22)), arm((-240, -260), (-290, -140), w=88), arm((240, -260), (290, -140), w=88)]))
+# Open hands held up on both sides (Roger, 2026-12-31): without fingers they looked like bars
+shrug_hand = lambda: [arm((236, -300), (262, -175), w=76), skin(join(line((225, -112), (280, -120), w=84), line((262, -112), (330, -52), w=48), line((250, -104), (296, -18), w=48), line((222, -100), (236, -10), w=48), line((216, -112), (178, -52), w=46)), 20)]
+trio("🤷", lambda k: person(k, "yellow", face=[ink(eyes_(60), line((-42, -26), (42, -26), w=22), both(line((44, 134), (98, 120), w=18)))], front=[*mirrored(shrug_hand()), *shrug_hand()]))
 
 # ---------------------------------------------------------------- jobs: clothes, a hat, or a tool in the corner
 corner = lambda ch, k=0.42, x=205, y=-190, deg=0: prop(ch, k, x, y, deg)

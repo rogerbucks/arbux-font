@@ -250,7 +250,7 @@ def mk_hungarumlaut(P, cx, y, s):
 
 def mk_cedilla(P, cx, y, s):
     k = m(P); r = P.nw * 0.14                          # (lighter in bold: a full stroke can't turn that tightly)
-    st = S(cx, k["B"] - P.w * 0.2).L(cx, -P.xh * 0.08)
+    st = S(cx, k["B"] - P.w * (0.2 + 0.25 * getattr(P, "bold", 0.0))).L(cx, -P.xh * 0.08)      # its round end stays inside the letter, whose foot is thinner in headlines
     st.arc(cx, -P.xh * 0.08 - r, r, r, 90, -150, 2.0)
     return _light(P, [st], 0.75)
 
@@ -358,7 +358,7 @@ BELOW = {0x327: mk_cedilla, 0x328: mk_ogonek, 0x323: mk_dotbelow, 0x32D: mk_circ
 def _beside(P, mk):
     """More room between a circumflex and the accent beside it (ấ ầ ẩ), so that they never touch, upright or slanted."""
     reg, bold = VIET_ROOM[mk, bool(getattr(P, "lean", False))]
-    return reg + (bold - reg) * getattr(P, "bold", 0.0)
+    return reg + (bold - reg) * min(1.0, getattr(P, "bold", 0.0))
 
 
 # (accent, slanted): room at Regular and at ExtraBold, for a gap of 36 or more in every size (BESIDE in tools/qa_language.py).
@@ -415,7 +415,7 @@ def _make(uv, base, marks, bchar=None):
                 continue
             prev = mk
             if mk == 0x30C and ch in CARON_VERT:
-                out += mk_caronvert(P, _grow(P, 2.1 if ch == "t" else 1.1) + (x1 + P.nw * 0.12 if ch != "L" else x0 + P.capw * 0.30),
+                out += mk_caronvert(P, _grow(P, 2.1 if ch == "t" else 1.1) + (46 * min(1.0, getattr(P, "bold", 0.0)) if ch == "d" else 0) + 100 * max(0.0, getattr(P, "bold", 0.0) - 1) + (x1 + P.nw * 0.12 if ch != "L" else x0 + P.capw * 0.30),
                                     (P.asc if ch != "L" else P.cap) - P.w, s)
             elif mk in ABOVE:
                 if ch == "g":
@@ -432,6 +432,8 @@ def _make(uv, base, marks, bchar=None):
                     out += _shift(mk_commabelow(P, cx, 0, s), 0, -_grow(P))
             elif mk == 0x327:
                 out += mk_cedilla(P, cx, 0, s)
+            elif mk == 0x323 and ch == "y":
+                out += _shift(mk_dotbelow(P, cx, 0, s), 90 * max(0.0, getattr(P, "bold", 0.0) - 1), -_grow(P))      # clear of the tail in ExtraBold
             elif mk in (0x326, 0x323, 0x32D, 0x331, 0x325, 0x330, 0x32E, 0x324):
                 out += _shift(BELOW[mk](P, cx, 0, s), 0, -_grow(P))   # heavy: drop below-marks clear of the letter
             elif mk == 0x328:
@@ -501,7 +503,7 @@ _register(0x167, _with("t", lambda P, st: _strike(st, P, -P.nw * 0.02, P.nw * 0.
 _register(0x142, _with("l", lambda P, st: st + [S(-P.nw * 0.16, P.xh * 0.42).L(P.nw * 0.20, P.xh * 0.78)]))
 _register(0x141, _with("L", lambda P, st: st + [S(-P.nw * 0.14, P.cap * 0.36).L(P.nw * 0.28, P.cap * 0.62)]))
 _register(0x131, lambda P: (_base_strokes("i", P, True)[0], "S", "S"))
-_register(0x140, _with("l", lambda P, st: st + [Dot(P.nw * 0.42, P.xh * 0.55, _dot_r(P))]))
+_register(0x140, _with("l", lambda P, st: st + [Dot(P.nw * 0.42 + 60 * max(0.0, getattr(P, "bold", 0.0) - 1), P.xh * 0.55, _dot_r(P))]))
 _register(0x13F, _with("L", lambda P, st: st + [Dot(P.capw * 0.46, P.cap * 0.48, _dot_r(P))]))
 
 

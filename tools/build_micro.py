@@ -4,8 +4,10 @@ The Arbux Micro (opsz 5) skeletons are drawn with a one-pixel stroke on an 8-pix
 (cap 6 px, x-height 5 px, descender 2 px) and snapped to whole pixels. Each lit pixel run
 becomes a rectangle, so at 8px (and 16, 24 …) every edge lands on the pixel grid.
 Use it at exactly 8px, or whole multiples.
+
+Vietnamese letters with two accents (ấ) and the circled numbers don't fit in 8 pixels: they show, but not clearly.
 """
-import os, sys
+import os, sys, unicodedata
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
 import skia
@@ -24,6 +26,7 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 G = {n: g for n, g in _glyphs.G.items() if n.split(".")[0] not in NEW and not n.endswith((".bg", ".acute", ".ss02")) and n not in local_forms.SANS_ONLY}
 GLYPH_ORDER = [n for n in _glyphs.GLYPH_ORDER if n in G or n not in _glyphs.G]
 
+BY_CODE = {u: n for n, (u, _) in G.items() if u is not None}
 PX = 125                 # font units per pixel (UPM 1000 = 8 px)
 OUT = bv.OUT
 
@@ -102,10 +105,43 @@ PIX = {
     "D": (5, ["####.", "#...#", "#...#", "#...#", "#...#", "####."]),
     "I": (5, ["###", ".#.", ".#.", ".#.", ".#.", "###"]),                    # both serifs: with the left ones only it read as J or ]
     "ae": (4, [".##.##.", "...#..#", ".######", "#..#...", ".##.###"]),
-    "oslash": (4, [".####", "#..##", "#.#.#", "##..#", "####."]),
+    "oslash": (5, ["....#", ".###.", "#..##", "#.#.#", "##..#", ".###.", "#...."]),
     "SF100000": (2, ["###"]),                                                  # ─ (too thin for the rasteriser)
     "hidden": (5, ["####", "#..#", "#..#", "#..#", "#..#", "####"]),
     "uni03B5": (4, [".###", "#...", ".##.", "#...", ".###"]),
+    # Roger, 2026-12-31, "Redraw every unclear letter": B was an 8, S a 5, and w x k v y were knots
+    "B": (5, ["####.", "#...#", "####.", "#...#", "#...#", "####."]),
+    "eight": (5, [".##.", "#..#", ".##.", "#..#", "#..#", ".##."]),
+    "Z": (5, ["#####", "...#.", "..#..", ".#...", "#....", "#####"]),
+    "z": (4, ["####", "..#.", ".#..", "#...", "####"]),
+    "S": (5, [".####", "#....", ".###.", "....#", "....#", "####."]),
+    "five": (5, ["####", "#...", "###.", "...#", "#..#", ".##."]),
+    "six": (5, [".##.", "#...", "###.", "#..#", "#..#", ".##."]),
+    "nine": (5, [".##.", "#..#", "#..#", ".###", "...#", ".##."]),
+    "three": (5, ["###.", "...#", ".##.", "...#", "#..#", ".##."]),
+    "x": (4, ["#...#", ".#.#.", "..#..", ".#.#.", "#...#"]),
+    "w": (4, ["#...#", "#...#", "#.#.#", "#.#.#", ".#.#."]),
+    "k": (5, ["#...", "#..#", "#.#.", "##..", "#.#.", "#..#"]),
+    "q": (4, [".####", "#...#", "#...#", "#...#", ".####", "....#", "....#"]),
+    "v": (4, ["#...#", "#...#", ".#.#.", ".#.#.", "..#.."]),
+    "y": (4, ["#...#", "#...#", ".#.#.", ".#.#.", "..#..", "..#..", ".#..."]),
+    "O": (5, [".###.", "#...#", "#...#", "#...#", "#...#", ".###."]),
+    "G": (5, [".###.", "#...#", "#....", "#.###", "#...#", ".###."]),
+    "R": (5, ["####.", "#...#", "####.", "#.#..", "#..#.", "#...#"]),
+    "N": (5, ["#...#", "##..#", "#.#.#", "#..##", "#...#", "#...#"]),
+    "uni044E": (4, ["#..#.", "#.#.#", "###.#", "#.#.#", "#..#."]),
+    "uni042E": (5, ["#..#.", "#.#.#", "###.#", "#.#.#", "#.#.#", "#..#."]),
+    "uni0259": (4, [".###.", "....#", "#####", "#...#", ".###."]),
+    "uni018F": (5, ["####.", "....#", "#####", "#...#", "#...#", ".###."]),
+    "eth": (6, [".#.#.", "..#..", ".#.#.", ".####", "#...#", "#...#", ".###."]),
+    "eng": (4, ["####.", "#...#", "#...#", "#...#", "#...#", "....#", "..##."]),
+    "oe": (4, [".##.##.", "#..#..#", "#..####", "#..#...", ".##.###"]),
+    "OE": (5, [".######", "#..#...", "#..###.", "#..#...", "#..#...", ".######"]),
+    "AE": (5, ["..#####", ".#.#...", ".#.###.", "####...", "#..#...", "#..####"]),
+    "Oslash": (6, ["....#", ".###.", "#..##", "#.#.#", "#.#.#", "##..#", ".###.", "#...."]),
+    "dcroat": (6, ["...#.", "..###", "...#.", ".###.", "#..#.", "#..#.", ".###."]),
+    "Dcroat": (5, [".###..", ".#..#.", "###..#", ".#...#", ".#..#.", ".###.."]),
+    "Eth": (5, [".###..", ".#..#.", "###..#", ".#...#", ".#..#.", ".###.."]),
     # Signs: the rasteriser filled their small gaps, so * " © read as lumps (review of 0.600, 2026-12-29). + and × share a middle (y 2) with - and =.
     "exclam": (5, ["#", "#", "#", "#", ".", "#"]),
     "question": (5, [".##.", "#..#", "...#", "..#.", "....", "..#."]),
@@ -158,6 +194,37 @@ PIX = {
 }
 
 
+# Accents, one clear row above or below the letter (Roger, 2026-12-31, "Redraw the European accents"): in the rasteriser's drawing they melted into it, so
+# é ê ë looked the same. Rows from top to bottom, for a letter that is an odd number of pixels wide, and for an even one where that differs.
+ABOVE = {0x300: ("#. .#",), 0x301: (".# #.",), 0x302: (".#. #.#", ".##. #..#"), 0x303: (".#.# #.#.",), 0x304: ("###", "####"), 0x306: ("#...# .###.", "#..# .##."),
+         0x307: ("#", "##"), 0x308: ("#.#", "#..#"), 0x30A: (".#. #.# .#.", ".##. #..# .##."), 0x30B: (".#..# #..#.",), 0x30C: ("#.# .#.",), 0x309: ("##. ..# .#.",)}
+BELOW = {0x323: ("#", "##"), 0x326: (".# #.",), 0x327: (".# ##",), 0x328: ("#. ##",), 0x331: ("###", "####"), 0x32D: (".#. #.#", ".##. #..#"), 0x330: (".#.# #.#.",), 0x324: ("#.#", "#..#"), 0x32E: ("#...# .###.", "#..# .##.")}
+TOP_ROW, LOW_ROW = 9, -3            # the rows of the line box
+
+
+def accented(name, uni, p):
+    """Lit pixels of a letter with one accent above and up to one below it, or None: those go to the rasteriser. Two accents on top (ấ) don't fit in the line."""
+    d = unicodedata.normalize("NFD", chr(uni or 32)); marks = [ord(c) for c in d[1:]]; plain = BY_CODE.get({"i": 0x131, "j": 0x237}.get(d[0], ord(d[0])) if any(m in ABOVE for m in marks) else ord(d[0]))
+    if not marks or not plain or not d[0].isalpha() or any(m not in ABOVE and m not in BELOW for m in marks) or sum(m in ABOVE for m in marks) > 1 or sum(m in BELOW for m in marks) > 1: return None
+    if 0x370 <= ord(d[0]) < 0x3AC: return None                   # the accent of a Greek capital stands before it
+    px = pixels(plain, G[plain][1], p); x0, x1 = min(x for x, _ in px), max(x for x, _ in px); lo, hi = min(y for _, y in px), max(y for _, y in px); out = set(px)
+    for m in marks:
+        if m == 0x30C and d[0] in "dtlL":                       # ď ť ľ Ľ: a stroke beside the letter
+            x = x1 + 2 if d[0] in "dtl" else x0 + 3
+            out |= {(x, 5), (x, 4)}; continue
+        kinds = (ABOVE if m in ABOVE else BELOW)[m]; rows = kinds[int((x1 - x0) % 2 == 1 and len(kinds) > 1)].split()
+        if d[0] == "g" and m == 0x327: m, rows = 0x301, ABOVE[0x301][0].split()                   # ģ: a comma above
+        wide = len(rows[0]); x = x0 + (x1 - x0 + 1 - wide) // 2
+        if m == 0x328: x = x1 - 1; top = lo - 1                  # it hangs from the right foot
+        elif m == 0x327: top = lo - 1 if d[0] in "cCsStTeE" else lo - 2
+        elif m in ABOVE: top = hi + 1 + len(rows)
+        else: top = lo - 2
+        if m == 0x327 and d[0] not in "cCsStTeE": rows = BELOW[0x326][0].split()                 # ķ ļ ņ ŗ: a comma below
+        if top > TOP_ROW or top - len(rows) + 1 < LOW_ROW: return None
+        out |= {(x + c, top - r) for r, row in enumerate(rows) for c, ch in enumerate(row) if ch == "#"}
+    return out
+
+
 def _raster(strokes, W):
     bm, x0, y0 = bitmap(snap(strokes), W)
     if bm is None:
@@ -192,7 +259,7 @@ def main():
     glyphs[".notdef"] = bv.missing_box(PX, 0, 5 * PX, 6 * PX, PX); metrics[".notdef"] = (6 * PX, PX)
     glyphs["space"] = TTGlyphPen(None).glyph(); metrics["space"] = (3 * PX, 0)
     for name, (uni, fn) in G.items():
-        px = pixels(name, fn, p)
+        px = name not in PIX and accented(name, uni, p) or pixels(name, fn, p)
         pen = TTGlyphPen(None)
         if not px:
             glyphs[name] = pen.glyph(); metrics[name] = (3 * PX, 0)

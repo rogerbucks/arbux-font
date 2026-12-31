@@ -144,7 +144,8 @@ outlined(0x24EA, in_circle(["zero"]))
 
 def _info(P):
     """ⓘ: the information button of apps, so it follows the weight like other signs; its dot keeps clear of the ring (Roger, 2026-12-30)."""
-    cy, r = size(P); w = INFO(P.W) / 2; rx = min(r, P.mono_room / 2 - w) if getattr(P, "mono_room", None) else r
+    w = INFO(P.W) / 2; cy, r = P.cap / 2, P.cap / 2 - w;       # as tall as a capital, like © (Roger, 2026-12-31)
+    rx = min(r, P.mono_room / 2 - w) if getattr(P, "mono_room", None) else r
     d = max(w * 1.3, 48); air = 34; top = cy + r - w - air - 2 * d              # from the top: ring, air, dot, air, stem
     return [ring(rx, cy, rx, r, 2.0), Dot(rx, top + d, d), S(rx, cy - r * 0.46).L(rx, top - air - w)]
 

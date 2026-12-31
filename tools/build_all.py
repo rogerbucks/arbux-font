@@ -50,7 +50,7 @@ if __name__ == "__main__":
     build_joined.main()                     # from the masters of Sans
     if qa_joined.main():
         sys.exit("the joins of Arbux Joined failed")
-    if qa_bumps.main([]):
+    if qa_bumps.main([]) or qa_bumps.main(["--large"]):
         sys.exit("strokes meet with a bump that tools/qa_bumps_known.txt does not list")
     webfonts.css(f"{ROOT}/web/arbux.css", TTFont(f"{build_var.OUT}/ArbuxSans[opsz,wght].ttf"))
     separation()

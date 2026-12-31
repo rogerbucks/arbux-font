@@ -12,7 +12,7 @@ import math
 import skia
 from fontTools.agl import UV2AGL
 from skeleton import Fill
-from glyphs import G, S, Dot, m, cm, _se, ring, mirror_x, comma_strokes, high_comma, high_turned, pdot, pr, clear, grow, neck
+from glyphs import G, S, Dot, m, cm, _se, ring, mirror_x, comma_strokes, high_comma, high_turned, pdot, pr, clear, grow, neck, heavy, pair_apart, SLASH
 
 SYMBOL = set()
 
@@ -41,7 +41,7 @@ def head_size(P):
 
 def bolder(P, k=0.10):
     """How much larger a sign with something inside is drawn in bold: 1 at Regular, 1 + k in ExtraBold (Roger, 2026-12-30)."""
-    return 1 + k * min(1.0, max(0.0, P.W - 72) / 56)
+    return 1 + k * heavy(P)
 
 
 def ax(P):
@@ -113,7 +113,7 @@ def arrow(P, x0, y0, x1, y1, head=None):
 # ---------------------------------------------------------------- ASCII
 @sym(0x23)
 def g_numbersign(P):
-    k = cm(P); w = P.nw * 0.95; h = P.cap * 0.82; t = P.nw * 0.10
+    k = cm(P); w = P.nw * 1.04; h = P.cap * 0.90; t = P.nw * 0.11              # 2026-12-31: a tenth larger, as + − = grew the day before (Roger)
     return [S(w * 0.32 + t, h).L(w * 0.32 - t, 0 + P.w), S(w * 0.72 + t, h).L(w * 0.72 - t, P.w),
             S(0, h * 0.66).L(w, h * 0.66), S(0, h * 0.30).L(w, h * 0.30)]
 
@@ -129,7 +129,7 @@ def g_dollar(P):
 
 @sym(0x25)
 def g_percent(P):
-    k = cm(P); r = P.nw * 0.20; w = P.nw * 1.25
+    k = cm(P); r = P.nw * 0.225; w = P.nw * 1.44
     return [arc(r, P.cap - r * 1.3, r, r * 1.3, 0, 360), arc(w - r, r * 1.3, r, r * 1.3, 0, 360),
             S(P.w, k["B"]).L(w - P.w, k["C"])]
 
@@ -148,7 +148,7 @@ def g_ampersand(P):
 
 @sym(0x2A, "O", "O")
 def g_asterisk(P):
-    r = P.nw * 0.33; cy = min(P.cap * 0.74, P.cap - P.w - r)
+    r = P.nw * 0.38; cy = min(P.cap * 0.74, P.cap - P.w - r)
     return [S(r, cy).L(r + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))) for a in (90, 162, 234, 306, 18)]
 
 
@@ -209,14 +209,14 @@ def g_notequal(P):
     return [S(0, y + d).L(2 * r, y + d), S(0, y - d).L(2 * r, y - d), S(r * 0.55, y - r * 1.1).L(r * 1.45, y + r * 1.1)]
 
 
-def _tilde_line(P, y, w):
-    h = P.xh * 0.10
+def _tilde_line(P, y, w, h=0.10):
+    h = P.xh * h
     return S(0, y - h * 0.3).C(w * 0.25, y + h, w * 0.30, y + h, w * 0.5, y).C(w * 0.7, y - h, w * 0.75, y - h, w, y + h * 0.3)
 
 
 @sym(0x7E)
 def g_asciitilde(P):
-    return [_tilde_line(P, ax(P), P.nw * 0.70)]
+    return [_tilde_line(P, ax(P), P.nw * 0.875, 0.118)]
 
 
 @sym(0x2248)
@@ -228,8 +228,8 @@ def g_approxequal(P):
 @sym(0xB1)
 def g_plusminus(P):
     r = P.nw * 0.464; apart = P.W + clear(P)                                # from the foot of the plus to the bar: they ran together in bold
-    v = min(r, (P.cap - P.W - apart) / 2); y = max(ax(P) + P.xh * 0.10, P.w + apart + v)
-    low = min(y - r * 1.45, y - v - apart)
+    h = 531 + 29 * min(1.0, heavy(P)) - P.W; low = ax(P) - h / 2                # as a whole level with +, at every weight (Roger, 2026-12-31: it jumped up in ExtraBold)
+    v = min(r, (h - apart) / 2); y = low + h - v
     return [S(0, y).L(2 * r, y), S(r, y - v).L(r, y + v), S(0, low).L(2 * r, low)]
 
 
@@ -299,14 +299,13 @@ def g_whitesquarebracketright(P):
 
 @sym(0x5C, "D", "D")
 def g_backslash(P):
-    k = cm(P)
-    return [S(0, k["C"]).L(P.nw * 0.85, P.desc * 0.55)]
+    return [S(0, SLASH[1] - P.w).L(P.nw * 0.85, SLASH[0] + P.w)]
 
 
 @sym(0x5E)
 def g_asciicircum(P):
-    r = P.nw * 0.30
-    return [S(0, P.cap * 0.55).L(r, P.cap - P.w).L(2 * r, P.cap * 0.55)]
+    r = P.nw * 0.36
+    return [S(0, P.cap * 0.50).L(r, P.cap - P.w).L(2 * r, P.cap * 0.50)]
 
 
 @sym(0x5F, "S", "S")
@@ -407,9 +406,10 @@ def g_sterling(P):
 
 @sym(0xA5, "D", "D")
 def g_yen(P):
-    k = cm(P); w = P.capw * 1.0; ym = P.cap * 0.48
+    k = cm(P); w = P.capw * 1.0; more = max(0.0, P.W - 72)                          # bold: the bars move apart, or their gap closes at 16px
+    ym = P.cap * 0.48 + 0.3 * more; low = P.cap * 0.32 - 0.95 * more
     return [S(0, k["C"]).L(w / 2, ym).L(w, k["C"]), S(w / 2, ym).L(w / 2, k["B"]),
-            S(w * 0.18, ym).L(w * 0.82, ym), S(w * 0.18, ym - P.cap * 0.16).L(w * 0.82, ym - P.cap * 0.16)]
+            S(w * 0.18, ym).L(w * 0.82, ym), S(w * 0.18, low).L(w * 0.82, low)]
 
 
 @sym(0x20AC, "R", "O")
@@ -457,9 +457,12 @@ def g_copyright(P):
 
 @sym(0xAE, "R", "R")
 def g_registered(P):
-    r = P.cap * 0.54; cy = P.cap * 0.50; x0 = r * 0.68; t = cy + r * 0.45; b = cy - r * 0.45
-    return [circle(r, cy, r - P.w)] + _inside(P, r, cy, [S(x0, b).L(x0, t).L(r * 1.05, t).arc(r * 1.05, cy + r * 0.22, r * 0.26, r * 0.23, 90, -90, 2.0)
-            .L(x0, cy - r * 0.01), S(r * 1.0, cy - r * 0.01).L(r * 1.35, b)], r * 0.5)
+    """Small and raised, as after a brand name (Roger, 2026-12-31). In bold the R inside has a finer pen than the ring, so its eye stays open."""
+    pen = P.W * 0.70; R = 230; cy = P.cap - R; b = min(1.36, max(0.0, P.W - 72) / 25)
+    h = 104 - 3 * b; x0 = R - 62 - 4 * b; x1 = R + 66 + 6 * b; t, low, mid = cy + h, cy - h, cy - 6 - 8 * b; eye = (t - mid) / 2
+    st = [S(x0, low).L(x0, t).L(x1 - eye, t).arc(x1 - eye, mid + eye, eye, eye, 90, -90, 2.0).L(x0, mid), S(R + 6, mid).L(x1 + 6, low)]
+    for x in st: x.wf = 0.94 - 0.16 * b
+    return [circle(R, cy, R - pen / 2)] + st
 
 
 @sym(0x2122, "S", "S")
@@ -483,7 +486,7 @@ def g_periodcentered(P):
 
 @sym(0x2022, "S", "S")
 def g_bullet(P):
-    r = 90 + 0.3 * (P.W - 72)                              # Roger, 2026-12-30: 180 wide in Regular; it was 111, hardly more than the middle dot
+    r = 90 + (0.3 if P.W < 72 else 60 / 76) * (P.W - 72)   # Roger, 2026-12-30: 180 wide in Regular; 2026-12-31: 300 in ExtraBold, where it was nearly the middle dot
     return filled_circle(r, ax(P), r)
 
 
@@ -512,18 +515,18 @@ def g_quotesinglbase(P):
 @sym(0x201C, "S", "S")
 def g_quotedblleft(P):
     a = g_quoteleft(P); b = g_quoteleft(P)
-    return a + xform(b, 1, 1, P.W * 2.6, 0)
+    return a + xform(b, 1, 1, pair_apart(P), 0)
 
 
 @sym(0x201D, "S", "S")
 def g_quotedblright(P):
-    d = P.W * 2.6
+    d = pair_apart(P)
     return high_comma(P) + xform(high_comma(P), 1, 1, d, 0)
 
 
 @sym(0x201E, "S", "S")
 def g_quotedblbase(P):
-    d = P.W * 2.6
+    d = pair_apart(P)
     return comma_strokes(P, 0) + xform(comma_strokes(P, 0), 1, 1, d, 0)
 
 
@@ -615,15 +618,28 @@ _arr(0x2921, 135, double=True)      # ⤡
 _arr(0x2922, 45, double=True)       # ⤢
 
 
+def double_arrow(P, two=False, n=2):
+    """Arrow with n lines and one wide head, round (0, 0), as long and as high as → (Roger, 2026-12-31). With a head at both ends it is longer, or the
+    heads run together into a diamond."""
+    t = min(1.36, heavy(P)); L = P.nw * 1.35; H = P.nw * (0.52 + 0.012 * t) * (1 if n == 2 else 1.3); D = H * 0.8; q = P.nw * (0.242 + 0.008 * t) * (1 if n == 2 else 1.5)
+    if two: L += P.nw * 0.46
+    a = L / 2; ys = (q, -q) if n == 2 else (q, 0, -q); st = []
+    for y in ys:
+        x = D * abs(y) / H + (0 if y else P.w * 0.5)
+        st.append(S(-a + x if two else -a, y).L(a - x, y))
+    st.append(S(a - D, H).L(a, 0).L(a - D, -H))
+    if two: st.append(S(-a + D, H).L(-a, 0).L(-a + D, -H))
+    return st
+
+
 @sym(0x21D2)
 def g_arrowdblright(P):
-    y = ax(P); L = P.nw; d = P.xh * 0.13                 # bars further apart (was 0.11)
-    return [S(0, y + d).L(L * 0.74, y + d), S(0, y - d).L(L * 0.74, y - d), S(L * 0.58, y + d * 3).L(L, y).L(L * 0.58, y - d * 3)]
+    return xform(double_arrow(P), 1, 1, P.nw * 0.675, ax(P) + P.xh * 0.04)
 
 
 @sym(0x21D0)
 def g_arrowdblleft(P):
-    return mirror_x(g_arrowdblright(P), P.nw / 2)
+    return mirror_x(g_arrowdblright(P), P.nw * 0.675)
 
 
 @sym(0x21C4)
@@ -643,6 +659,9 @@ def g_arrowupdown(P):
 
 
 # ---------------------------------------------------------------- shapes
+SQUARE, ROUND = 562, 600     # how wide ■ □ and ● ○ are, in every weight (Roger, 2026-12-31: "Fixed sizes, and ● as large as ○")
+
+
 def _sq(P, scale=1.0):
     b, t, s = box(P)
     s *= scale; y0 = (t + b) / 2 - s / 2
@@ -651,12 +670,12 @@ def _sq(P, scale=1.0):
 
 @sym(0x25A1)
 def g_whitesquare(P):
-    return [poly(_sq(P, 0.78))]
+    return [poly(_sq(P, (SQUARE - P.W) / (P.cap - P.W)))]
 
 
 @sym(0x25A0)
 def g_blacksquare(P):
-    return filled_poly(P, _sq(P, 0.78))
+    return filled_poly(P, _sq(P, (SQUARE - P.W) / (P.cap - P.W)))
 
 
 @sym(0x2610)
@@ -677,7 +696,7 @@ def g_ballotboxx(P):
 
 
 def _tri(P, rot, scale=0.86):
-    b, t, s = box(P); s *= scale; cy = (t + b) / 2; r = s * 0.58
+    s = 628 * scale; cy = P.cap / 2; r = s * 0.58 - (P.W - 72)           # as large in every weight
     return [(s / 2 + r * math.cos(math.radians(rot + a)), cy + r * math.sin(math.radians(rot + a))) for a in (90, 210, 330)]
 
 
@@ -690,7 +709,7 @@ for uv, rot, solid, sc in [(0x25B2, 0, True, 0.86), (0x25B3, 0, False, 0.86), (0
 
 
 def _diamond(P, scale=0.86):
-    b, t, s = box(P); s *= scale; cy = (t + b) / 2
+    s = 628 * scale - math.sqrt(2) * (P.W - 72); cy = P.cap / 2             # as large in every weight
     return [(s / 2, cy + s / 2), (s, cy), (s / 2, cy - s / 2), (0, cy)]
 
 
@@ -706,14 +725,14 @@ def g_blackdiamond(P):
 
 @sym(0x25CB, "R", "R")
 def g_whitecircle(P):
-    b, t, s = box(P); r = s * 0.42
-    return [circle(r, (t + b) / 2, r)]
+    r = (ROUND - P.W) / 2
+    return [circle(r, P.cap / 2, r)]
 
 
 @sym(0x25CF, "R", "R")
 def g_blackcircle(P):
-    b, t, s = box(P); r = s * 0.42; cy = (t + b) / 2
-    return [circle(r, cy, r - P.w), disc(r, cy, r - P.w)]
+    r = (ROUND - P.W) / 2; cy = P.cap / 2
+    return [circle(r, cy, r), disc(r, cy, r)]
 
 
 @sym(0x25CC, "R", "R")
@@ -724,7 +743,7 @@ def g_dottedcircle(P):
 
 @sym(0x25D0, "R", "R")
 def g_circlelefthalfblack(P):
-    b, t, s = box(P); r = s * 0.42; cy = (t + b) / 2
+    r = (ROUND - P.W) / 2; cy = P.cap / 2
     c = r - P.w                                            # black edge sits exactly on the centre line
     fill = [arc(c, cy, (r - P.w) * f, (r - P.w) * f, 90, 270) for f in (0.9, 0.68, 0.46, 0.24)]   # stays inside the ring
     return [circle(r, cy, r), S(c, cy + r - P.w).L(c, cy - r + P.w)] + fill

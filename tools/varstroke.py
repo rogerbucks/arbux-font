@@ -744,12 +744,49 @@ def bounds(cs):
 PLANS = {}
 
 
+SMOOTH_JOINT = 12    # degrees: two curves that meet at less than this in the first drawing are one curve in every weight
+JOINT_MOVE = 14      # units: a point is moved no further than this to make them so
+
+
+def _joints(cs):
+    """Where two curves run on into each other: per contour the numbers of the operations that end there."""
+    out = []
+    for c in cs:
+        n = len(c); on = []
+        for i in range(1, n):
+            j = i + 1 if i + 1 < n else 1
+            if c[i][0] != "Q" or c[j][0] != "Q" or i + 1 == n and math.dist(c[i][2], c[0][1]) > 2: continue
+            a, b = _v(c[i][1], c[i][2]), _v(c[i][2], c[j][1])
+            if math.hypot(*a) > 0.5 and math.hypot(*b) > 0.5 and _angle(_norm(a), _norm(b)) < SMOOTH_JOINT: on.append(i)
+        out.append(on)
+    return out
+
+
+def _smoothed(cs, joints):
+    """The same contours, with the point between two curves on the line between their control points, so that no kink is left where a tight inner edge
+    bunches up in bold (issues 338 and 341)."""
+    if len(joints) != len(cs): return cs
+    out = []
+    for c, on in zip(cs, joints):
+        c = [tuple(o) for o in c]; n = len(c)
+        for i in on:
+            j = i + 1 if i + 1 < n else 1
+            if i >= n or c[i][0] != "Q" or c[j][0] != "Q": continue
+            a, p, b = c[i][1], c[i][2], c[j][1]; d = _v(a, b); size = d[0] ** 2 + d[1] ** 2
+            t = 0.5 if size < 1e-6 else min(0.9, max(0.1, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / size)); q = (a[0] + d[0] * t, a[1] + d[1] * t)
+            if math.dist(p, q) > JOINT_MOVE: continue
+            c[i] = ("Q", a, q)
+            if j == 1: c[0] = ("M", q)
+        out.append(c)
+    return out
+
+
 def planned(key, strokes, W, regular=None, slant=0.0):
     """slim_contours with the structure decisions shared by every master drawn under the same key."""
     pl = PLANS.get(key)
     if pl is None:
         pl = PLANS[key] = Plan()
-        cs = slim_contours(strokes, W, pl, regular, slant)
+        cs = slim_contours(strokes, W, pl, regular, slant); pl.joints = _joints(cs) if SMOOTH_ENDS else []
         pl.replay()
-        return cs
-    return slim_contours(strokes, W, pl.replay(), regular, slant)
+        return _smoothed(cs, pl.joints)
+    return _smoothed(slim_contours(strokes, W, pl.replay(), regular, slant), pl.joints)

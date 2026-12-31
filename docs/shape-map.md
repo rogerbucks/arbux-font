@@ -10,9 +10,9 @@ Numbers are in thousandths of the text size, at Regular and 16px. How far curves
 
 | Font | Regular | ExtraBold |
 |---|---|---|
-| Sans | 72 | 128 |
-| Narrow | 72 | 104 |
-| Mono | 72 | 128 |
+| Sans | 72 | 148 |
+| Narrow | 72 | 116 |
+| Mono | 72 | 112 |
 
 ## Letters
 
@@ -141,7 +141,7 @@ One drawing for small letters and one for capitals. Narrow letters (i j l t f) c
 | breve | 245 x 182 | 214 x 162 |
 | dot | 79 x 79 | 79 x 79 |
 | dieresis | 216 x 79 | 210 x 79 |
-| ring | 187 x 187 | 187 x 187 |
+| ring | 187 x 187 | 188 x 187 |
 | caron | 249 x 184 | 218 x 164 |
 
 ## What differs on purpose

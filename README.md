@@ -13,7 +13,7 @@ It is for general readers, dyslexic readers, low-vision readers and children.
 <!-- facts:start (written by tools/make_readme.py) -->
 | Version | Characters you can see | Weights | Web font sizes |
 |---|---|---|---|
-| 0.600 | 9,954 | 200 to 800, plus italics | Sans 172 KB · Sans Italic 196 KB · Mono 161 KB · Mono Italic 181 KB |
+| 0.600 | 9,954 | 200 to 800, plus italics | Sans 224 KB · Sans Italic 261 KB · Mono 168 KB · Mono Italic 198 KB |
 <!-- facts:end -->
 
 This page describes the fonts in this repository. The newest download can be a version behind: [Releases](https://github.com/rogerbucks/arbux-font/releases) shows its number.

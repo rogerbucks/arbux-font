@@ -54,7 +54,7 @@ def apply(kerns, sb, W=66):
         for b in "abcdefghijklmnopqrstuvwxyz":
             if (a + b) not in HALVE:
                 kerns[(a, b)] = int(round((kerns.get((a, b), 0) - f * sb) / 2) * 2)
-    t = min(1.0, max(0.0, (W - W_LIGHT) / (W_HEAVY - W_LIGHT)))
+    t = min(1.24, max(0.0, (W - W_LIGHT) / (W_HEAVY - W_LIGHT)))
     for lefts, rights, (lo, hi) in BY_WEIGHT:
         f = lo + (hi - lo) * t
         for a in lefts:

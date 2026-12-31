@@ -21,7 +21,7 @@ import os
 import accents
 import scripts
 from accents import name_of, _bounds, _shift, _make, _register, ABOVE, mk_acute, mk_dieresis, mk_dot, _gap, _h, _light
-from glyphs import G, S, Dot, m, cm, _se, ring, rotate180, mirror_x, fw, pdot, pr, comma_strokes, high_comma, high_turned, foot_tail, grow, clear
+from glyphs import G, S, Dot, m, cm, _se, ring, rotate180, mirror_x, fw, pdot, pr, comma_strokes, high_comma, high_turned, foot_tail, grow, clear, quote_gap
 import symbols
 from symbols import sym, xform, arc, poly, ax
 
@@ -34,11 +34,35 @@ SYM_RATE = {}        # glyph -> how fast it grows past SYM_CAP, if not a third (
 
 def wscale(name, W, mono=False):
     """Stroke factor for a glyph at stroke W: WSCALE, and for capped symbols a slower climb past SYM_CAP."""
+    pen = None if mono else CALM.get(name)
+    if pen and W > pen: return wscale(name, pen, mono) * pen / W
     f = WSCALE.get(name, 1.0) * (MONO_WSCALE.get(name, 1.0) if mono else 1.0)
     cap = MONO_CAP.get(name, SYM_CAP.get(name)) if mono else SYM_CAP.get(name)
     if cap and W > cap:
         f *= (cap + (W - cap) * (MONO_RATE.get(name, SYM_RATE.get(name, 1 / 3)) if mono else SYM_RATE.get(name, 1 / 3))) / W
-    return f
+    return min(f, CALM_MONO[name] / W) if mono and W > 72 and name in CALM_MONO else f
+
+
+def _strokes(file, usual):
+    """Glyph -> stroke in ExtraBold, for the crowded characters listed in calm.txt and calm_mono.txt."""
+    lines = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), file), encoding="utf-8")
+    return {l.split()[0]: int((l.split() + [usual])[1]) for l in lines if l.strip() and l[0] != "#"}
+
+
+CALM, CALM_MONO = _strokes("calm.txt", 128), _strokes("calm_mono.txt", 102)
+CALM.update(dict.fromkeys(("uni0437", "uni0499", "uni04DF", "uni0511"), 134))      # з ҙ ӟ ԑ: three level strokes, like s
+
+
+def calm():
+    """The characters of tools/calm.txt are drawn for a finer pen, at their full height and size."""
+    def drawn(fn, pen):
+        def draw(P):
+            if P.W <= pen: return fn(P)
+            Q = copy.copy(P); more = P.W - pen; Q.W = pen; Q.nw -= 0.75 * more; Q.capw -= 0.75 * more; Q.bold = max(0.0, P.bold - more / 56)
+            return fn(Q)
+        return draw
+    for n, pen in CALM.items():
+        if n in G: G[n] = (G[n][0], drawn(G[n][1], pen))
 
 
 def load_bold_caps():
@@ -56,9 +80,11 @@ def load_bold_caps():
                     if int(cap) <= 72:
                         (SYM_RATE if key == "sans" else MONO_RATE)[n] = 0.0
     even_signs()
+    own_pens()
+    calm()
 
 
-SIGN_BOLD = 96                       # one stroke for signs in ExtraBold, three quarters of the letters' (Roger, 2026-12-30: "All medium-bold")
+SIGN_BOLD = 104                      # one stroke for signs in ExtraBold, about 70% of the letters' (Roger, 2026-12-30: "All medium-bold"; 90 in Bold)
 SIGN_BLOCKS = ((0x2190, 0x2200), (0x2300, 0x239B), (0x23B4, 0x2400), (0x25A0, 0x27C0), (0x27F0, 0x2800), (0x2900, 0x2980), (0x2B00, 0x2C00))
 SIGNS_UP = (0x2325, 0x2601, 0x2324)           # ⌥ ☁ ⌤: they stayed as thin as in Regular
 
@@ -69,8 +95,29 @@ def even_signs():
     for n, (u, _) in G.items():
         if u is None or WSCALE.get(n, 1) != 1 or not any(a <= u < b for a, b in SIGN_BLOCKS): continue
         for caps, rates in ((SYM_CAP, SYM_RATE), (MONO_CAP, MONO_RATE)):
-            if u in SIGNS_UP and caps is SYM_CAP or caps.get(n, SYM_CAP.get(n)) is None or wscale(n, 128, caps is MONO_CAP) * 128 > SIGN_BOLD:
+            if u in SIGNS_UP and caps is SYM_CAP or caps.get(n, SYM_CAP.get(n)) is None or wscale(n, 148, caps is MONO_CAP) * 148 > SIGN_BOLD:
                 caps[n] = SIGN_BOLD; rates[n] = 0.0
+
+
+# Signs drawn for the pen they get in bold, so that they keep their full height and size: (share of the letters' added weight, the same in Mono)
+OWN = {**{u: (0.55, 0.85) for u in (0x24, 0xA2, 0xA3, 0xA5, *range(0x20A0, 0x20C2))},       # currency: one tone, 114 (Roger, 2026-12-31, "All 108")
+       0xB1: (0.63, 1.0), 0xAE: (0.33, 0.42),                                               # ± ®
+       **{u: None for u in (0xA9, 0x25CB, 0x25CF, 0x25D0, 0x25A0, 0x25A1, 0x25B2, 0x25B3, 0x25B4, 0x25B6, 0x25BC, 0x25BD, 0x25BE, 0x25C0, 0x25C6, 0x25C7)}}
+
+
+def own_pens():
+    """The drawing of a sign in OWN gets the pen that it is outlined with, not that of the letters. None: the pen of all signs, SIGN_BOLD."""
+    def drawn(n, fn):
+        def draw(P):
+            Q = copy.copy(P); Q.W = P.W * wscale(n, P.W, bool(getattr(P, "mono_room", None))) / WSCALE.get(n, 1.0)
+            return fn(Q)
+        return draw
+    for u, rate in OWN.items():
+        n = name_of(u)
+        if n not in G: continue
+        if rate and u >= 0x20A0 and u not in (0x20AC, 0x20B9, 0x20BA) and wscale(n, 148) * 148 < 72 + 76 * rate[0]: continue      # rarer signs stay lighter where their gaps need it
+        if rate: SYM_CAP[n] = MONO_CAP[n] = 72; SYM_RATE[n], MONO_RATE[n] = rate
+        G[n] = (u, drawn(n, G[n][1]))
 
 
 HAND_CAP = {}
@@ -226,7 +273,7 @@ def _noughts(P, n):
 @sym(0x2030, "O", "O")
 def g_perthousand(P):
     if getattr(P, "mono_room", None): return _noughts(P, 2)
-    st = G["percent"][1](P)[0]; r = P.nw * 0.20
+    st = G["percent"][1](P)[0]; r = P.nw * 0.225
     return st + [arc(_bounds(st)[2] + P.W + clear(P) + r, r * 1.3, r, r * 1.3, 0, 360)]      # a nought of its own, not one half of an ∞ (Roger, 2026-12-28)
 
 
@@ -246,7 +293,7 @@ def g_minute(P):
 
 @sym(0x2033, "S", "S")
 def g_second(P):
-    d = P.W * 2.0
+    d = P.W + quote_gap(P, 1.0)
     return [S(P.nw * 0.08, P.cap).L(-P.nw * 0.06, P.cap * 0.68), S(P.nw * 0.08 + d, P.cap).L(-P.nw * 0.06 + d, P.cap * 0.68)]
 
 
@@ -516,8 +563,8 @@ for uv in list(range(0x180, 0x250)) + list(range(0x1E00, 0x1F00)):
 
 
 # ---------------------------------------------------------------- symbol stroke caps and heavy shapes (symbols review)
-for _n in ["uni%04X" % (0x2460 + i) for i in range(20)] + ["copyright", "registered", "uni27E6", "uni27E7", "uni26A0",
-                                                           "arrowdblleft", "arrowdblright", "uni21C4", "uni21C5", "uni2328", "uni270E",
+for _n in ["uni%04X" % (0x2460 + i) for i in range(20)] + ["copyright", "uni27E6", "uni27E7", "uni26A0",
+                                                           "uni21C4", "uni21C5", "uni2328", "uni270E",
                                                            "uni2600", "uni263C", "infinity",
                                                            "trademark", "at", "paragraph"]:   # open-gap check (2026-12-23)
     SYM_CAP[_n] = 80                     # past Medium, these thicken a third as fast so gaps stay open
@@ -535,8 +582,8 @@ def circled_stroke(k, mono, W):
 SYM_CAP.update(percent=80, perthousand=80, uni2031=80)      # bold: their small noughts stay open
 MONO_CAP.update(percent=72, perthousand=60); MONO_WSCALE.update(perthousand=0.62, uni2031=0.42, uni2152=0.70); MONO_CAP["uni2152"] = 72      # Mono: narrower still
 MONO_CAP.update({name_of(uv): 72 for uv in (0xBC, 0xBD, 0xBE, *range(0x2150, 0x215F), 0x2189)})      # Mono: three figures' worth of ink in one cell; lighter in bold, or the holes of 6 8 9 0 fill
-MONO_RATE.update({name_of(uv): 0.0 for uv in (0xBC, 0xBE, 0x2158)})      # the hole of the 4 is the smallest: ¼ ¾ ⅘ keep Regular's stroke
-SYM_CAP["registered"] = 66                   # ® has the busiest inside: same slow climb
+MONO_RATE.update({name_of(uv): 0.65 for uv in (0xBC, 0xBD, 0xBE, *range(0x2150, 0x215F), 0x2189)})      # 78 in ExtraBold (Roger, 2026-12-31); they had 58 to 78
+WSCALE["registered"] = 0.70                  # ® is small and raised (Roger, 2026-12-31)
 SYM_CAP[name_of(0x2601)] = 72; SYM_RATE[name_of(0x2601)] = 0.25      # ☁: a stub grows where two puffs meet
 SYM_CAP.update({name_of(uv): 104 for uv in (0x1E5, 0x24C, 0x48C)})      # ǥ Ɍ Ҍ: the gaps beside the bar at 16px
 for _n in ["uni2600", "uni26A0"]:

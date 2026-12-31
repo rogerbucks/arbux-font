@@ -111,12 +111,28 @@ def small(font):
     return first(font) | LIVING & set(font.getBestCmap())
 
 
+RAISED = set("abcdefghijklmnopqrstuvwxyz0123456789+=()\u2212-")      # what sups and subs raise and lower in web files: 21st, 3e, xⁿ⁺¹. The installed fonts have every letter
+
+
+def common_only(font):
+    """Leave the rarer raised letters out of sups and subs, or every page would download them with the everyday letters."""
+    name = {u: g for u, g in font.getBestCmap().items()}; keep = {name[ord(c)] for c in RAISED if ord(c) in name}
+    gsub = font["GSUB"].table
+    for r in gsub.FeatureList.FeatureRecord:
+        if r.FeatureTag not in ("sups", "subs", "sinf"): continue
+        for i in r.Feature.LookupListIndex:
+            for t in gsub.LookupList.Lookup[i].SubTable:
+                t = getattr(t, "ExtSubTable", t)
+                t.mapping = {a: b for a, b in t.mapping.items() if a in keep}
+
+
 def write(src, out, codes):
     o = subset.Options()
     o.layout_features = ["*"]; o.notdef_outline = True; o.name_IDs = ["*"]; o.name_languages = ["*"]
     o.glyph_names = False; o.flavor = "woff2"; o.recalc_timestamp = False; o.recalc_average_width = False
     o.legacy_kern = False; o.hinting = True; o.drop_tables = []
     f = TTFont(src)
+    if "GSUB" in f: common_only(f)
     s = subset.Subsetter(o); s.populate(unicodes=sorted(codes)); s.subset(f)
     f["post"].formatType = 3.0
     f.flavor = "woff2"

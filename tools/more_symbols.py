@@ -10,9 +10,9 @@ import skia
 import extras
 import symbols
 from accents import name_of, _bounds, _shift
-from glyphs import G, S, Dot, m, cm, ring, mirror_x, rotate180, pr, clear, comma_strokes, high_comma
+from glyphs import G, S, Dot, m, cm, ring, mirror_x, rotate180, pr, clear, comma_strokes, high_comma, pair_apart
 from more_letters import NEW, SHARE, B, over, rev, turn, x1, _mid, slash
-from symbols import ax, poly, arc, circle, xform, _tilde_line, filled_poly
+from symbols import double_arrow, ax, poly, arc, circle, xform, _tilde_line, filled_poly
 
 CAP = 96             # bold stroke of the small signs and arrows: 128 would close their gaps
 CAP_CUT = 84         # with a slash through them
@@ -73,7 +73,7 @@ add(0x2016, lambda P: B("bar", P) + _shift(B("bar", P), max(gap(P), P.nw * 0.36)
 add(0x2017, lambda P: _hb(P, P.nw * 0.95, P.desc * 0.40) + _hb(P, P.nw * 0.95, P.desc * 0.40 - gap(P)), "S", "S")
 _rev9 = lambda P: mirror_x(high_comma(P), 0)
 add(0x201B, _rev9, "S", "S")
-add(0x201F, lambda P: _rev9(P) + _shift(_rev9(P), P.W * 2.6), "S", "S")
+add(0x201F, lambda P: _rev9(P) + _shift(_rev9(P), pair_apart(P)), "S", "S")
 _tri = lambda P, s, right=True: (lambda y: [(0, y + s * 0.58), (s, y), (0, y - s * 0.58)] if right else [(s, y + s * 0.58), (0, y), (s, y - s * 0.58)])(ax(P))
 add(0x2023, lambda P: filled_poly(P, _tri(P, P.nw * 0.36)))
 _dots = lambda n: (lambda P: (lambda r, d: [Dot(i * d, r, r) for i in range(n)])(pr(P), max(P.nw * 0.42, 2 * pr(P) + clear(P))))
@@ -176,8 +176,8 @@ add(0x20A4, lambda P: B("sterling", P) + [S(0, P.cap * 0.46 - max(P.cap * 0.14, 
 add(0x20A5, lambda P: slash(B("m", P), P, P.xh, 0.14), "S", "S")
 _two_bars = lambda P, y=0.5: (P.cap * y + max(P.cap * 0.08, gapb(P) / 2), P.cap * y - max(P.cap * 0.08, gapb(P) / 2))
 add(0x20A6, lambda P: (lambda st, ys: _hbar(_hbar(st, P, ys[0], .22, .22), P, ys[1], 0, 0))(B("N", P), _two_bars(P)), "O", "O", busy=True)
-add(0x20A7, lambda P: B("P", P) + _shift([S(0, P.cap * 0.80).L(0, P.cap * 0.18).C(0, P.w, P.nw * 0.10, P.w, P.nw * 0.30, P.w), S(-P.nw * 0.20, P.xh).L(P.nw * 0.32, P.xh)], P.capw * 1.36), "S", "O")
-add(0x20A8, lambda P: B("R", P) + _shift(xform(B("s", P), 0.86, 1, 0, 0), P.capw * 1.06 + P.W * 0.9), "S", "O")
+add(0x20A7, lambda P: B("P", P) + _shift([S(0, P.cap * 0.80).L(0, P.cap * 0.18).C(0, P.w, P.nw * 0.10, P.w, P.nw * 0.30, P.w), S(-P.nw * (0.08 if getattr(P, "mono_room", None) else 0.20), P.xh).L(P.nw * 0.32, P.xh)], P.capw * 1.36), "S", "O")
+add(0x20A8, lambda P: B("R", P) + _shift(xform(B("s", P), 0.86, 1, 0, 0), P.capw * 1.06 + P.W * (1.5 if getattr(P, "mono_room", None) else 0.9)), "S", "O")
 add(0x20A9, lambda P: (lambda st: _hbar(st, P, P.cap * 0.50, .10, .10))(B("W", P)), "O", "O")
 add(0x20AA, lambda P: (lambda w: [S(0, P.w).L(0, m(P)["X"] * 1.1).L(w * 0.42, m(P)["X"] * 1.1).C(w * 0.66, m(P)["X"] * 1.1, w * 0.68, P.xh * 0.86, w * 0.68, P.xh * 0.66).L(w * 0.68, P.xh * 0.42),
                                   S(w, m(P)["X"] * 1.1).L(w, P.w).L(w * 0.58, P.w).C(w * 0.34, P.w, w * 0.32, P.xh * 0.24, w * 0.32, P.xh * 0.44).L(w * 0.32, P.xh * 0.68)])(P.nw * 1.45), "S", "S")
@@ -206,9 +206,9 @@ add(0x20B6, lambda P: (lambda x: [S(0, cm(P)["C"]).L(0, P.cap * 0.10).L(P.nw * 0
 add(0x20B7, lambda P: B("S", P) + (lambda x: [S(x, P.cap * 0.62).L(x, P.desc * 0.4), S(x, P.cap * 0.46).C(x + P.nw * 0.05, P.cap * 0.62, x + P.nw * 0.46, P.cap * 0.66, x + P.nw * 0.46, P.cap * 0.40).L(x + P.nw * 0.46, P.w)])(P.capw * 0.90), "O", "S", busy=True)
 add(0x20B8, lambda P: (lambda w, d: [S(0, cm(P)["C"]).L(w, cm(P)["C"]), S(0, cm(P)["C"] - d).L(w, cm(P)["C"] - d), S(w / 2, cm(P)["C"] - d).L(w / 2, P.w)])(P.capw * 0.98, max(P.cap * 0.18, gap(P))), "O", "O")
 add(0x20B9, lambda P: (lambda w, d: [S(0, cm(P)["C"]).L(w, cm(P)["C"]), S(0, cm(P)["C"] - d).L(w, cm(P)["C"] - d),
-                                     S(w * 0.20, cm(P)["C"]).C(w * 0.98, cm(P)["C"], w * 0.92, P.cap * 0.44, w * 0.08, P.cap * 0.44).L(w * 0.76, P.w)])(P.capw * 0.92, max(P.cap * 0.19, gapb(P))), "O", "O", busy=True)
+                                     S(w * 0.20, cm(P)["C"]).C(w * 0.98, cm(P)["C"], w * 0.92, P.cap * 0.44, w * 0.08, P.cap * 0.44).L(w * 0.76, P.w)])(P.capw * 0.92, max(P.cap * 0.19, gapb(P)) + 0.5 * max(0.0, P.W - 72)), "O", "O", busy=True)
 add(0x20BA, lambda P: (lambda w: [S(w * 0.26, cm(P)["C"]).L(w * 0.26, P.w).C(w * 0.70, P.w, w, P.cap * 0.16, w, P.cap * 0.44)]
-                       + [S(0, P.cap * y).L(w * 0.72, P.cap * (y + 0.18)) for y in (0.50, 0.50 - max(0.17, gap(P) / P.cap * 1.08))])(P.capw * 0.94), "O", "R")
+                       + [S(0, P.cap * y).L(w * 0.72 - 0.7 * max(0.0, P.W - 72), P.cap * (y + 0.18 - 0.0003 * max(0.0, P.W - 72))) for y in (0.50, 0.50 - max(0.17, gap(P) / P.cap * 1.08) - 0.0005 * max(0.0, P.W - 72))])(P.capw * 0.94), "O", "R")
 add(0x20BB, lambda P: (lambda w: [S(0, P.w).L(0, cm(P)["C"]).L(w * 0.5, P.cap * 0.40).L(w, cm(P)["C"]).L(w, P.w), S(w, P.xh * 0.66).C(w * 1.06, P.xh * 0.95, w * 1.24, P.xh * 0.98, w * 1.42, P.xh * 0.94)])(P.capw * 1.0), "S", "O")
 add(0x20BC, lambda P: (lambda r, h: [S(0, P.w).L(0, h - r * 0.9).arc(r, h - r * 0.9, r, r * 0.9 - P.w + P.ov, 180, 0, P.n).L(2 * r, P.w), S(r, P.cap).L(r, P.w)])(P.capw * 0.56, P.cap * 0.88), "S", "S")
 add(0x20BD, lambda P: B("P", P) + [S(-P.capw * 0.20, P.cap * 0.44).L(0, P.cap * 0.44), S(-P.capw * 0.20, P.cap * 0.44 - max(P.cap * 0.18, gap(P))).L(P.capw * 0.56, P.cap * 0.44 - max(P.cap * 0.18, gap(P)))], "O", "R")
@@ -343,18 +343,7 @@ add(0x21CC, lambda P: place(P, _eq(_h2(1), lambda Q: rot(_h2(1)(Q), 180))(P)), c
 add(0x21CB, lambda P: place(P, _eq(lambda Q: rot(_h2(-1)(Q), 180), _h2(-1))(P)), cap=CAP)
 
 
-def _double(P, two=False, n=2):
-    """Double (or triple) shaft with one wide head."""
-    d = max(P.xh * 0.13, gap(P) * 0.52) * (1 if n == 2 else 1.35); h = P.nw * 0.55; w = d * 3
-    q = min(w * 0.86, h - P.w * 0.2) if two else w * 0.86         # the two heads of ⇔ must not cross
-    st = []
-    for y in ((d, -d) if n == 2 else (d, 0, -d)):
-        cut = abs(y) * 0.86 + P.w * 0.5 if y else 0
-        st.append(S((-h + cut) if two else -h, y).L(h - cut, y))
-    st.append(S(h - q, w).L(h, 0).L(h - q, -w))
-    if two:
-        st.append(S(-h + q, w).L(-h, 0).L(-h + q, -w))
-    return st
+_double = double_arrow
 
 
 arrows({U: 0x21D1, D: 0x21D3, 135: 0x21D6, 45: 0x21D7, -45: 0x21D8, -135: 0x21D9}, _double, busy=True)
@@ -675,7 +664,7 @@ def lt_over(P, *below, right=False, shape=lt):
 for _uv, _rt in ((0x2266, False), (0x2267, True)):
     rel(_uv, lambda P, q=_rt: lt_over(P, "-", "-", right=q), busy=True)
     mk(_uv + 2, lambda P, q=_rt: (lambda st, g_, b: st + [S(-r_(P) * 0.34, b - P.nw * 0.10).L(r_(P) * 0.34, b + g_ * 1.05 + P.nw * 0.10)])(lt_over(P, "-", "-", right=q), max(P.xh * 0.19, gap(P)), _bounds(lt_over(P, "-", "-", right=q))[1]), busy=True)
-_much = lambda P, q=False: (lambda d: _shift(lt(P, 0, q, 0.9, 0.86), -d) + _shift(lt(P, 0, q, 0.9, 0.86), d))(max(gap(P) * 0.80, r_(P) * 0.52))
+_much = lambda P, q=False: (lambda d: _shift(lt(P, 0, q, 0.9, 0.86), -d) + _shift(lt(P, 0, q, 0.9, 0.86), d))(max(gap(P) * 0.80, r_(P) * 0.52) * (1.35 if getattr(P, "mono_room", None) else 1))      # Mono squeezes the two closer
 mk(0x226A, lambda P: _much(P)); mk(0x226B, lambda P: _much(P, True))
 mk(0x226C, lambda P: (lambda a, h: [S(-a, h).C(a * 1.4, h * 0.45, a * 1.4, -h * 0.45, -a, -h), S(a, h).C(-a * 1.4, h * 0.45, -a * 1.4, -h * 0.45, a, -h)])(P.nw * 0.24, P.cap * 0.42))
 SHAPES.update({0x3C: lambda P: lt(P, h=0.9), 0x3E: lambda P: lt(P, right=True, h=0.9), 0x2264: lambda P: lt_over(P, "-"), 0x2265: lambda P: lt_over(P, "-", right=True)})

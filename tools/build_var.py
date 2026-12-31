@@ -45,8 +45,13 @@ TIGHTEN = 0.02                     # em removed per glyph at >= 16px (Roger: D a
 # Roger 2026-12-22 (book test, Option 3): Sans is slightly bolder at every size. Each master is drawn as the old
 # font looked 40 weight units heavier (Regular = old 440, Light = old 240); ExtraBold stays as it was.
 # Mono matches (Roger 2026-12-22, "Yes, match Sans").
-WGHT = {200: 48, 400: 72, 800: 128}
-MONO_WGHT = WGHT
+# ExtraBold: 148 (Roger, 2026-12-31, "Stroke 148"; it was 128, about as dark as the SemiBold of other fonts). Bold keeps the 114 it had:
+# heavy_step() bends the axis there, so nothing up to Bold changes.
+# Mono: 112 in ExtraBold, for every letter and figure ("Everything 112, m and w 104"; docs/design-spec.md, Weight).
+WGHT = {200: 48, 400: 72, 800: 148}
+MONO_WGHT = {200: 48, 400: 72, 800: 112}
+BOLD = 114                         # the stroke at 700
+FULL = 128                         # the stroke at which the corrections for bold letters (P.bold) count in full
 corner = vs.corner                 # how round the ends of a stroke are
 # Small sizes (Roger 2026-12-22, Option 2 shapes): tall letters (h d l) stand taller and small letters a little
 # lower, so h is not read as n below 16px.
@@ -55,17 +60,17 @@ MONO_OPSZ = OPSZ                   # Mono: same small-size shapes as Sans (Roger
 WADD = {16: 0, 72: 0, 10: 10, 5: 18}       # small sizes: a little heavier, added (not scaled) so bold stays sane
 # ExtraBold goes the other way (Roger 2026-12-29, "lighter small bold"): with its full stroke the gaps inside e and s
 # close at 10 to 13px. Bold and SemiBold, between it and Regular, get lighter with it. Tested in qa_small.py.
-BOLD_WADD = {**WADD, 10: -14, 5: -14}
+SMALL_BOLD = 114                           # the stroke of ExtraBold at 10px and less
 
 
-def small_add(wght, opsz):
+def small_add(wght, opsz, strokes=None):
     """Stroke added to a master of the main fonts at a small size."""
-    return (BOLD_WADD if wght > 400 else WADD)[opsz]
+    return min(WADD[opsz], SMALL_BOLD - (strokes or WGHT)[wght]) if wght > 400 and WADD[opsz] else WADD[opsz]
 
 
-def small_air(wght, opsz):
+def small_air(wght, opsz, strokes=None):
     """What small bold gave up of its stroke. The gaps between accents and letters keep the room they had for it (P.air)."""
-    return WADD[opsz] - small_add(wght, opsz)
+    return WADD[opsz] - small_add(wght, opsz, strokes)
 
 
 # Display sizes (Roger: "slightly tighter on letters above 28pt", and a-d in "Reading"). The 72 master has the
@@ -92,21 +97,23 @@ def place(at):
 W_TEXT = 66
 
 
-def weight_params(W):
+def weight_params(W, top=None):
     """Weight compensation, so heavy weights keep their counters and their spacing balance.
 
     Strokes grow inward as well as outward, so without help the counters of a, e, s, 8, B shrink
     while the gaps between letters stay the same: the eye reads that as loose spacing and clogged
     letters. Heavy masters therefore get wider letters (most of the added weight goes to width),
     smaller sidebearings, a touch more x-height, and per-glyph fixes keyed on `bold`.
+    top: the stroke of an ExtraBold that is lighter than FULL (Arbux Mono). Its letters are as wide as with FULL, or those inside circles shrink.
     """
-    d = W - W_TEXT
+    d = W - W_TEXT; bold = max(0.0, d) / (FULL - W_TEXT)
+    if top and top < FULL and W > WGHT[400]: d = WGHT[400] + (W - WGHT[400]) * (FULL - WGHT[400]) / (top - WGHT[400]) - W_TEXT
     hv = max(0.0, d)
-    lo, mid, hi = (WGHT[w] for w in (200, 400, 800))
+    lo, mid, hi = WGHT[200], WGHT[400], top or WGHT[800]
     wght = 400 + 200 * (W - mid) / (mid - lo) if W < mid else 400 + 400 * (W - mid) / (hi - mid)
     return dict(wght=wght, nw=AIRYK["nw"] + 0.75 * hv, capw=AIRYK["capw"] + 0.75 * hv,
                 sb=AIRYK["sb"] + 0.15 * min(d, 0) - 0.35 * hv, xh=round(AIRYK["xh"] + 0.25 * hv),
-                bold=hv / (WGHT[800] - W_TEXT))
+                bold=bold)
 
 
 ITALIC = dict(lean=True)      # italic: slanted
@@ -418,12 +425,18 @@ def finalize(font, family, style, ps_family=None, maker=True):
     return font
 
 
-def add_avar(vf):
+def heavy_step():
+    """How far Bold stands on the way from Regular to ExtraBold. A straight line would make it bolder than BOLD."""
+    return round((BOLD - WGHT[400]) / (WGHT[800] - WGHT[400]), 4) if BOLD else None
+
+
+def add_avar(vf, bend=True):
     """Hold opsz 16-LARGE_FROM at the Text design; display tightening ramps in to full at LARGE_FULL."""
     from fontTools.ttLib import newTable
     av = newTable("avar")
     nz = lambda px: (px - 16) / (72 - 16)
-    av.segments = {"wght": {-1.0: -1.0, 0.0: 0.0, 1.0: 1.0},
+    step = heavy_step() if bend else None
+    av.segments = {"wght": {-1.0: -1.0, 0.0: 0.0, **({0.75: step} if step else {}), 1.0: 1.0},
                    "opsz": {-1.0: -1.0, 0.0: 0.0, nz(LARGE_FROM): 0.0, nz(LARGE_MID[0]): LARGE_MID[1],
                             nz(LARGE_FULL): 1.0, 1.0: 1.0},
                    "GRAD": {-1.0: -1.0, 0.0: 0.0, 1.0: 1.0}}

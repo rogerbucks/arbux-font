@@ -3,7 +3,7 @@
 The rules in force, one line each. If the fonts and this page disagree, one of them is wrong: fix it or ask Roger.
 Why each rule exists, when it was decided and what was tried before: [design-history.md](design-history.md).
 
-**Last updated:** 30 December 2026. Numbers are thousandths of the text size unless they say px.
+**Last updated:** 31 December 2026. Numbers are thousandths of the text size unless they say px.
 
 | Label | Meaning |
 |---|---|
@@ -44,7 +44,7 @@ The fifteen rules behind every drawing, with pictures: [design-language.md](desi
 | b d g p q | The round part runs straight into the stem, without a knob | ✅ |
 | d | No foot in Sans, Mono, Narrow and Math. A small tail in Easy Read and with `ss01` | ✅ |
 | q | Flicks up at 45 degrees from a sharp point, with a little air beside the stem: 5% in Regular, 10% in ExtraBold | ✅ |
-| i j | A large dot, high enough to see on its own | ✅ |
+| i j | A large dot, high enough to see on its own. j stands half as far from the letter before it as an even gap would put it, because its hook reaches back | ✅ |
 | e | The leg turns up towards the bar and stops with a clear gap. The bar stays at the same height in every weight, and is thinner than the other strokes in bold | ✅ |
 | s S | The top stands in the middle over the bottom, not to the left of it | ✅ |
 | f t | Bars move down as the weight grows. Bar ends stay square | ✅ |
@@ -55,8 +55,12 @@ The fifteen rules behind every drawing, with pictures: [design-language.md](desi
 | 4 | As wide as 2, with its bar at 23% of the height | ✅ |
 | 5 | A higher bowl and a longer flag in bold, away from S | 💡 |
 | . , : ; ! ? | Larger dots. Comma, semicolon and quotes are one shape; in bold the tail is shorter and lighter | ✅ |
-| “ ” ‘ ’ | All level with the capitals | ✅ |
-| • | 180 across | ✅ |
+| “ ” ‘ ’ | All level with the capitals. The two marks of a double quote stand 110 apart in bold (118 in ExtraBold) | ✅ |
+| • | 180 across in Regular, 300 in ExtraBold | ✅ |
+| / \\ | From 75 below the figures to 75 above them, in the middle of the space between two figures: 90 on both sides | ✅ |
+| - – — | Three lengths that can be told apart. In Mono 330, 460 and 585 | ✅ |
+| _ | Several in a row join into one line. In Mono they stay apart | ✅ |
+| 9–5 | In a range, the dash stands a third closer to the figures than it did: 110 in Regular | ✅ |
 | $ | One line through the whole S; lighter than the S above Regular (💡) | ✅ |
 | & § @ | & is one motion. § is two linked hooks. @ has a clear gap at the leg of the a, which runs into the ring | ✅ |
 | † ‡ | Raised: they hang from the height of the capitals | ✅ |
@@ -64,9 +68,15 @@ The fifteen rules behind every drawing, with pictures: [design-language.md](desi
 | % ‰ ‱ | Separate noughts, beside a bar of full height | ✅ |
 | ą į ơ ư ΅ | The ogonek opens to the right. The horn grows out of the letter. The stroke of ΅ stands between its dots | ✅ |
 | \| | From above the tall letters to the foot of g, away from l | 💡 |
-| + − = < > ÷ × ± * | + − = < > ÷ are 436 wide in Regular. × ± and * go with them, a little smaller | ✅ |
+| + − = < > ÷ × ± | + − = < > ÷ are 436 wide in Regular. × goes with them, a little smaller. ± is no taller than + and stands on the same middle | ✅ |
+| ~ ^ # * % | Large enough to read as signs, not as accents or dots: 15 to 25% larger than before 31 December 2026 | ✅ |
+| € £ $ ¥ ₹ ₺ and other currency | One stroke for all: 114 in ExtraBold, beside letters of 148. 💡 Crowded ones, such as ₩, are lighter | ✅ |
+| ● ○ ■ □ ▲ △ ◆ ◇ | As large in every weight. ● is as large as ○ and ■ as □ | ✅ |
+| ® © ⓘ | ® is small and raised. © and ⓘ are as tall as a capital | ✅ |
+| ⇒ ⇐ ⇔ ⇑ … | As long as →, with a head as high | ✅ |
+| `sups`, `subs` | Every raised or lowered letter and sign that Unicode has, not only figures | ✅ |
 | Italic | Leans 12 degrees, with a few handwritten forms. Not cursive | ✅ |
-| Micro | Signs and capital I are set pixel by pixel. ½ has a wide 2, and * has six arms (✅) | 💡 |
+| Micro | Letters that looked alike (B 8, S 5, Z 2), signs and the accents of European languages are set pixel by pixel. ½ has a wide 2, and * has six arms. 💡 Letters with two accents (ấ) and circled numbers don't fit in 8 pixels and are not clear | ✅ |
 
 **Bold** (above Regular):
 
@@ -119,13 +129,16 @@ Joined has lines of its own: 520, 735, 775 and −222.
 ## 4. Weight
 
 - ✅ Weights run from 200 to 800 without steps. The default is a light stroke, named Regular (400).
-- ✅ Strokes: 48 in ExtraLight, 72 in Regular, 128 in ExtraBold. Mono matches Sans.
+- ✅ Strokes: 48 in ExtraLight, 72 in Regular, 114 in Bold and 148 in ExtraBold. The steps from Bold to ExtraBold are therefore larger.
+- ✅ Narrow: the same up to Regular, then 96 in Bold and 116 in ExtraBold. Mono: the same up to Regular, then 102 and 112.
+- 💡 Joined and the overseas previews keep the ExtraBold they had (118 and 128): issue #344.
 - ✅ Bold letters are wider and sit closer together.
 - ✅ Below 16px bold gets lighter: 114 in ExtraBold at 10px and less. Light and Regular get a little heavier.
-- ✅ Capitals of bold Mono have nearly even strokes, 104 to 112 in ExtraBold.
+- ✅ Letters and figures of Mono have even strokes: 112 in ExtraBold, and 104 for m w M W. 💡 Crowded ones, such as æ and щ, are lighter.
+- ✅ Fractions of Mono have a stroke of 78 in ExtraBold.
 - ✅ Grade (`GRAD`, 0 to −100) thins the strokes for dark backgrounds, and no text moves. 💡 −50 is the suggested value.
 - ✅ Every set of characters follows the weight: tiles, cards, chess, music, arrows, stars, maths alphabets, old computers and colour emoji.
-  💡 A plain solid shape such as ♥ or ■ stays as it is, and blocks that must join up keep their size.
+  💡 A plain solid shape such as ♥ stays as it is (✅ ● and ■), and blocks that must join up keep their size.
 - ✅ In the maths alphabets, bold stays bolder than plain at every weight.
 - 💡 Crowded signs take less of the weight, so that their gaps stay open (`tools/fit_bold.py`, `tools/fit_solid.py`).
 - ✅ Overseas scripts look as dark as the English beside them.
@@ -134,15 +147,15 @@ Joined has lines of its own: 520, 735, 775 and −222.
 
 ✅ They start above 24px and are complete from 48px up, in Sans, Easy Read and Narrow. Text sizes keep even strokes and exact lines.
 
-- Level strokes of letters and figures are thinner than upright ones: by 7% in ExtraLight, 14% in Regular and 21% in ExtraBold.
+- Level strokes of letters, figures and common signs (€ + = ( ) & ? …) are thinner than upright ones: by 7% in ExtraLight, 14% in Regular and 23% in ExtraBold.
 - Round letters go 9 past their line.
 
 ### Signs in bold
 
-✅ Arrows, stars, boxes and other line signs have one medium-bold stroke, 96 in ExtraBold where letters have 128. Heads and shapes are larger, so that the lines keep room.
+✅ Arrows, stars, boxes and other line signs have one medium-bold stroke, 104 in ExtraBold where letters have 148, and 90 in Bold. Heads and shapes are larger, so that the lines keep room.
 
 - ✅ An arrow is 1.35 times as long as n is wide. ☆ ★ ☐ ☑ ☒ ✉ are 10% larger in ExtraBold.
-- 💡 About 75 crowded signs, such as ⌫, keep Regular's stroke.
+- 💡 Crowded signs, such as ⌫, keep Regular's stroke.
 
 ## 5. Spacing and size
 
@@ -159,10 +172,10 @@ Joined has lines of its own: 520, 735, 775 and −222.
 - ✅ Tightening comes equally from the left and the right of a letter.
 - ✅ Figures have their own widths, with even gaps. `tnum` gives one width, the same at every weight.
 - ✅ Word spaces are wide enough to separate numbers. a and d in "Reading" sit 1.6% closer still.
-- ✅ Mono is 625 wide, a whole number of pixels at common sizes. Any new font with one width needs that too (`tools/qa_small.py`).
-- ✅ No character is cut off. Every font's line reaches from 1,075 above the baseline to 330 below (`tools/qa_linebox.py`).
+- ✅ Mono is 625 wide, a whole number of pixels at common sizes. It is sharpest at 8, 16, 24 and 32px, and on Retina screens also at 12, 20 and 28px. Any new font with one width needs that too (`tools/qa_small.py`).
+- ✅ No character is cut off. Every font's line reaches from 1,075 above the baseline to 330 below, and Micro's from 1,250 to 375 (`tools/qa_linebox.py`).
 - ✅ The small-size design is never removed to save space.
-- ✅ Below 8px on ordinary screens, use Arbux Micro, at 8px or whole multiples only.
+- ✅ For text of 8px on ordinary screens, use Arbux Micro. It is sharp at 8px and whole multiples only, so smaller text needs 8px too.
 - **Zooming apps** must set the optical size from *text size × zoom*: `web/arbux-zoom.js`.
 
 ### Nothing touches
@@ -193,7 +206,7 @@ Columns hold about 65 characters. At 16px, Arbux runs about 10% wider than Inter
 |---|---|---|
 | **Mono** | One width of 625. Slashed 0. `i j l` have extra feet and flags | ✅ |
 | **Easy Read** | Sans with `ss01` always on, for dyslexic readers, children and small print. 💡 3% more room per letter, 19% per word | ✅ |
-| **Narrow** | 80% as wide, with the same stroke. 💡 For short text from 12px up | ✅ |
+| **Narrow** | 80% as wide. The same stroke up to Regular, lighter in bold (section 4). 💡 For short text from 12px up | ✅ |
 | **Math** | Equations. One weight. Brackets, roots and sums grow | ✅ |
 | **Joined** | School handwriting from about 16px up. ⏳ Becomes two fonts, Neat (leans 3 degrees) and Quick (leans 8 degrees) | ✅ |
 | **Micro** | Pixel text at 8px | ✅ |

@@ -105,7 +105,7 @@ Capitals come in three widths: narrow (E F L), middle (H N U T, all 486) and wid
 
 <img src="language/bold.svg" alt="Bold" height="190">
 
-The pen grows from 72 to 128, and the letters get wider with it. Ends turn flat with soft corners, dots stay round, and curled marks and the bars of ħ and đ take only part of the weight. In a solid sign, such as an arrow or a chess piece, the edge moves as if a pen of that breadth drew it.
+The pen grows from 72 to 148, and the letters get wider with it. Ends turn flat with soft corners, dots stay round, and curled marks and the bars of ħ and đ take only part of the weight. In a solid sign, such as an arrow or a chess piece, the edge moves as if a pen of that breadth drew it.
 
 **Why:** All holes and gaps stay open, so bold stays as readable as Regular.
 
@@ -113,7 +113,7 @@ The pen grows from 72 to 128, and the letters get wider with it. Ends turn flat 
 
 <img src="language/small-text-on-a-screen.svg" alt="Small text on a screen" height="190">
 
-Below 16px small letters get taller. Light and Regular get heavier, and bold gets lighter: ExtraBold's pen is 114 at 10px, against 128 in large text. A letter of a font with one width is a whole number of pixels wide at the common sizes, so Mono's is 625 wide. `tools/qa_small.py` tests every font, new ones too.
+Below 16px small letters get taller. Light and Regular get heavier, and bold gets lighter: ExtraBold's pen is 114 at 10px, against 148 in large text. A letter of a font with one width is a whole number of pixels wide at the common sizes, so Mono's is 625 wide. `tools/qa_small.py` tests every font, new ones too.
 
 **Why:** Bold strokes would fill the gaps in e and s. Letters that start at a different part of a pixel each time look uneven, as if printed badly.
 

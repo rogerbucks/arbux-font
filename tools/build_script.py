@@ -23,6 +23,7 @@ from scipy.ndimage import maximum_filter1d, minimum_filter1d
 from spacing import SCALE, _prof_arrays, optical_sidebearings, auto_kern
 
 OUT = f"{bv.ROOT}/build/scripts"
+WGHT = {200: 48, 400: 72, 800: 128}      # ExtraBold of Arbux Sans has 148 since 2026-12-31. The overseas letters are still drawn for 128 (issue #344)
 TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang", "arabic": "arab", "thai": "thai", "lao": "lao ", "hindi": "dev2", "bengali": "bng2", "punjabi": "gur2", "gujarati": "gjr2", "odia": "ory2", "tamil": "tml2", "telugu": "tel2", "kannada": "knd2", "malayalam": "mlm2", "sinhala": "sinh", "cherokee": "cher",
         "lisu": "lisu", "osage": "osge", "deseret": "dsrt", "shavian": "shaw", "olchiki": "olck", "tifinagh": "tfng",
         "osmanya": "osma", "sorasompeng": "sora", "mro": "mroo", "wancho": "wcho",
@@ -45,10 +46,10 @@ CORNER_W = 66        # the tight bold ends of before 2026-12-30: the softer ones
 
 
 def params(wght, opsz):
-    wp = bv.weight_params(bv.WGHT[wght])
+    wp = bv.weight_params(WGHT[wght], WGHT[800])
     if "xh" in bv.OPSZ[opsz]:
         wp["xh"] = bv.OPSZ[opsz]["xh"] + (wp["xh"] - AIRYK["xh"])
-    return P(**dict(AIRYK, **dict(bv.OPSZ[opsz], **wp), W=bv.WGHT[wght] + bv.WADD[opsz]))
+    return P(**dict(AIRYK, **dict(bv.OPSZ[opsz], **wp), W=WGHT[wght] + bv.WADD[opsz]))
 
 
 def outline(mod, name, st, p, wght, opsz):
@@ -119,7 +120,7 @@ def joined_reference(mod, wght):
     Kerning is between groups of letters that share a shape: {letter: (left side, right side)}, {(left group, right group): kern}."""
     p = params(wght, 16); met, side, shapes = {}, {}, {}; mod.GROUPS.clear()
     if not mod.WIDE:                                        # letters with a sign wider than themselves, at any weight
-        for w in bv.WGHT:
+        for w in WGHT:
             q = params(w, 16)
             for n in mod.BARE:
                 a, b = (vs.bounds(outline(mod, n + x, s, q, w, 16)) for x, s in (("", mod.LETTERS[n][1](q)[0]), ("|bare", mod.bare(n, q))))
@@ -297,7 +298,7 @@ def _run(wo): return _job(wo)
 def main(script):
     import slim
     mod = importlib.import_module(f"script_{script}")
-    refs = {w: reference(mod, w) for w in bv.WGHT}
+    refs = {w: reference(mod, w) for w in WGHT}
     if hasattr(mod, "features"):
         mod.RULES = mod.features(refs[400][0], mod.K(params(400, 16)))
     pairs = sorted(set().union(*(k for _, k in refs.values())))
@@ -305,7 +306,7 @@ def main(script):
     sizes = getattr(mod, "SIZES", list(bv.OPSZ))            # (16,): one drawing for every size, for the very large Chinese fonts
     for tag, name, lo, df, hi in [("wght", "Weight", 200, 400, 800), ("opsz", "Optical size", 5, 16, 72)][:1 + (len(sizes) > 1)]:
         a = AxisDescriptor(); a.tag, a.name, a.minimum, a.default, a.maximum = tag, name, lo, df, hi; ds.addAxis(a)
-    where = [(w, o) for w in bv.WGHT for o in sizes]; paths = [master(script, mod, *where[0], refs[where[0][0]], pairs, raw)]
+    where = [(w, o) for w in WGHT for o in sizes]; paths = [master(script, mod, *where[0], refs[where[0][0]], pairs, raw)]
     global _job                                             # the first master settles every stroke's plan; the others follow it, side by side
     _job = lambda wo: (lambda r: (master(script, mod, *wo, refs[wo[0]], pairs, r), r))({})
     with multiprocessing.get_context("fork").Pool(min(4, os.cpu_count())) as pool:
@@ -318,7 +319,7 @@ def main(script):
         i = InstanceDescriptor(); i.familyName, i.styleName, i.location = family(script), sty, {"Weight": w, "Optical size": 16} if len(sizes) > 1 else {"Weight": w}; ds.addInstance(i)
     vf, _, _ = varLib.build(ds)
     if len(sizes) > 1:
-        bv.add_avar(vf)
+        bv.add_avar(vf, bend=False)
     bv.add_stat(vf, False); bv.finalize(vf, family(script), "Regular")
     base = font_path(script)[:-4]
     os.makedirs(f"{OUT}/unslimmed", exist_ok=True)

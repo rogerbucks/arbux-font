@@ -1,144 +1,83 @@
 # Bumps that are known (tools/qa_bumps.py): font | characters | most degrees | why. A listed character fails when its corner turns more than this.
 # Take a character out once it is drawn without the bump.
-# two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
-ArbuxEasyRead | ✎ ♪ ⌂ √ ұ ү | 25 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
-ArbuxEasyRead-Italic | ✎ ♪ ӹ ұ ү ы | 25 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
-ArbuxJoined | ⚑ ♪ ⑭ ④ ∆ ⅘ ™ № ₄ ⁴ Ṋ Ṉ Ṇ Ṅ Ṃ Ṁ Ḿ Ǽ Ǹ Ǣ Ŋ Ň Ņ Ń ð Æ ¾ ¼ N M 4 | 21 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
-ArbuxMono | ♪ № Ṃ Ṁ Ḿ ұ ү М Μ Ǽ Ǣ Œ Æ | 24 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
-ArbuxMono-Italic | ✎ ♪ № Ṃ Ṁ Ḿ ұ ү в М Μ Ǽ Ǣ Œ Æ | 25 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
-ArbuxNarrow | ✎ ♪ ⌂ √ ẟ Ḵ Ḳ Ḱ ұ Ұ ү Ү Ҡ Ҝ Қ К Ќ δ Κ Ǩ Ķ K | 25 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
-ArbuxNarrow-Italic | ✎ ♪ Ỹ Ỵ Ỳ ẟ Ẏ ұ Ұ ү Ү љ л Л Љ δ Ϋ Υ Ύ Ȳ Ÿ Ŷ ł Ý Y | 25 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
-ArbuxSans | ✎ ♪ ⌂ √ ұ ү | 25 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
-ArbuxSans-Italic | ✎ ♪ ӹ ұ ү ы | 25 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+# ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
+ArbuxJoined | √ | 10 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
+# a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
+ArbuxJoined | Ỏ Ở Ủ Ỷ | 168 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
+ArbuxNarrow-Italic | Ỷ | 24 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
+# a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
+ArbuxEasyRead | ẩ | 165 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
+ArbuxJoined | Ẩ Ể Ổ | 158 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
+ArbuxSans | ẩ | 165 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
+# a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
+ArbuxEasyRead | ắ ằ | 45 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
+ArbuxSans | ắ ằ | 45 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
+# a nick of one to three units where strokes meet, because points lie on whole units; too small to see at 500 px
+ArbuxEasyRead | ŧ | 30 | a nick of one to three units where strokes meet, because points lie on whole units; too small to see at 500 px
+ArbuxEasyRead | ẵ | 45 | a nick of one to three units where strokes meet, because points lie on whole units; too small to see at 500 px
+ArbuxJoined | Ử | 168 | a nick of one to three units where strokes meet, because points lie on whole units; too small to see at 500 px
+ArbuxNarrow | э ӭ | 40 | a nick of one to three units where strokes meet, because points lie on whole units; too small to see at 500 px
+ArbuxNarrow | { | 63 | a nick of one to three units where strokes meet, because points lie on whole units; too small to see at 500 px
+ArbuxNarrow-Italic | Σ | 38 | a nick of one to three units where strokes meet, because points lie on whole units; too small to see at 500 px
+ArbuxSans | ŧ | 30 | a nick of one to three units where strokes meet, because points lie on whole units; too small to see at 500 px
+ArbuxSans | ẵ | 45 | a nick of one to three units where strokes meet, because points lie on whole units; too small to see at 500 px
+# bold Mono squeezes the pair of quotes but not their dots: a step of about two units where the tail leaves the dot (issue 288)
+ArbuxEasyRead | ŉ | 22 | bold Mono squeezes the pair of quotes but not their dots: a step of about two units where the tail leaves the dot (issue 288)
+ArbuxMono | “ ” „ | 14 | bold Mono squeezes the pair of quotes but not their dots: a step of about two units where the tail leaves the dot (issue 288)
+ArbuxMono | ŉ | 24 | bold Mono squeezes the pair of quotes but not their dots: a step of about two units where the tail leaves the dot (issue 288)
+ArbuxMono-Italic | “ | 15 | bold Mono squeezes the pair of quotes but not their dots: a step of about two units where the tail leaves the dot (issue 288)
+ArbuxSans | ŉ | 22 | bold Mono squeezes the pair of quotes but not their dots: a step of about two units where the tail leaves the dot (issue 288)
 # sharp corners on purpose
-ArbuxEasyRead | ━ ─ | 90 | sharp corners on purpose
+ArbuxEasyRead | ─ ━ | 90 | sharp corners on purpose
 ArbuxEasyRead | ♥ | 99 | sharp corners on purpose
 ArbuxEasyRead | ❤ | 102 | sharp corners on purpose
-ArbuxEasyRead-Italic | ━ ─ | 90 | sharp corners on purpose
-ArbuxEasyRead-Italic | ♥ | 101 | sharp corners on purpose
-ArbuxEasyRead-Italic | ❤ | 104 | sharp corners on purpose
-ArbuxJoined | ━ ─ | 90 | sharp corners on purpose
+ArbuxEasyRead-Italic | ─ ━ | 90 | sharp corners on purpose
+ArbuxEasyRead-Italic | ♥ ❤ | 104 | sharp corners on purpose
+ArbuxJoined | ─ ━ | 90 | sharp corners on purpose
 ArbuxJoined | ♥ | 99 | sharp corners on purpose
 ArbuxJoined | ❤ | 102 | sharp corners on purpose
-ArbuxMono | ━ ─ | 90 | sharp corners on purpose
-ArbuxMono | ♥ | 99 | sharp corners on purpose
-ArbuxMono | ❤ | 101 | sharp corners on purpose
-ArbuxMono-Italic | ━ ─ | 90 | sharp corners on purpose
+ArbuxMono | ─ ━ | 90 | sharp corners on purpose
+ArbuxMono | ♥ ❤ | 102 | sharp corners on purpose
+ArbuxMono-Italic | ─ ━ | 90 | sharp corners on purpose
 ArbuxMono-Italic | ♥ | 101 | sharp corners on purpose
-ArbuxMono-Italic | ❤ | 103 | sharp corners on purpose
-ArbuxNarrow | ━ ─ | 90 | sharp corners on purpose
+ArbuxMono-Italic | ❤ | 106 | sharp corners on purpose
+ArbuxNarrow | ─ ━ | 90 | sharp corners on purpose
 ArbuxNarrow | ♥ | 99 | sharp corners on purpose
 ArbuxNarrow | ❤ | 102 | sharp corners on purpose
-ArbuxNarrow-Italic | ━ ─ | 90 | sharp corners on purpose
-ArbuxNarrow-Italic | ♥ | 101 | sharp corners on purpose
-ArbuxNarrow-Italic | ❤ | 104 | sharp corners on purpose
-ArbuxSans | ━ ─ | 90 | sharp corners on purpose
+ArbuxNarrow-Italic | ─ ━ | 90 | sharp corners on purpose
+ArbuxNarrow-Italic | ♥ ❤ | 104 | sharp corners on purpose
+ArbuxSans | ─ ━ | 90 | sharp corners on purpose
 ArbuxSans | ♥ | 99 | sharp corners on purpose
 ArbuxSans | ❤ | 102 | sharp corners on purpose
-ArbuxSans-Italic | ━ ─ | 90 | sharp corners on purpose
-ArbuxSans-Italic | ♥ | 101 | sharp corners on purpose
-ArbuxSans-Italic | ❤ | 104 | sharp corners on purpose
-# a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxEasyRead | U+033A | 18 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxEasyRead | ổ | 45 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxEasyRead | ử ủ | 63 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxEasyRead-Italic | ǻ | 16 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxEasyRead-Italic | ḁ | 22 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxEasyRead-Italic | Ỷ | 25 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxEasyRead-Italic | ỹ ữ ỡ ẽ ṽ ũ õ ñ ã | 32 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxEasyRead-Italic | ṹ ṏ ṍ ȭ | 34 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxJoined | Ñ | 21 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxJoined | Ỷ Ủ Ở Ỏ Ả | 170 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxMono | Ễ Ẽ Ṹ Ũ Ñ | 14 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxMono | Ȃ | 19 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxMono | Ỉ | 51 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxMono-Italic | ṹ ã | 32 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxMono-Italic | ȭ ũ ñ | 34 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxMono-Italic | Ẳ | 63 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxNarrow | ỉ | 24 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxNarrow-Italic | Ỷ | 24 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxNarrow-Italic | U+032E | 63 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxSans | U+033A | 18 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxSans | ổ | 45 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxSans | ử ủ | 63 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxSans-Italic | ǻ | 16 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxSans-Italic | Ỷ | 25 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxSans-Italic | ỹ ữ ỡ ẽ ṽ ũ õ ñ ã | 32 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxSans-Italic | ṹ ṏ ṍ ȭ | 34 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-# the tail leaves the letter in a corner of about one unit; too small to see at 500 px
-ArbuxEasyRead | ş | 23 | the tail leaves the letter in a corner of about one unit; too small to see at 500 px
-ArbuxJoined | Ş Į Ę | 25 | the tail leaves the letter in a corner of about one unit; too small to see at 500 px
-ArbuxEasyRead-Italic | ḑ Ş | 21 | the tail leaves the letter in a corner of about one unit; too small to see at 500 px
-ArbuxSans-Italic | Ş | 21 | the tail leaves the letter in a corner of about one unit; too small to see at 500 px
-ArbuxMono | ḑ ş | 24 | the tail leaves the letter in a corner of about one unit; too small to see at 500 px
-ArbuxNarrow | ḑ ş Ş | 25 | the tail leaves the letter in a corner of about one unit; too small to see at 500 px
-ArbuxSans | ḑ ş | 24 | the tail leaves the letter in a corner of about one unit; too small to see at 500 px
-# small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
-ArbuxEasyRead-Italic | ⑰ | 17 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
-ArbuxJoined | ⑲ ⑱ ⑰ ⑯ ⑮ ⑬ ⑫ ⑪ ⑩ | 23 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
-ArbuxMono | ⟧ ⅝ ⅜ | 23 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
-ArbuxMono-Italic | ⅚ | 37 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
-ArbuxNarrow-Italic | ⅑ ₉ ⁹ | 14 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
-ArbuxNarrow-Italic | ⑰ | 17 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
-ArbuxNarrow-Italic | ⑱ | 45 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
-ArbuxSans-Italic | ⑰ | 17 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
-ArbuxMono | “ ” „ ŉ | 25 | bold Mono squeezes the pair of quotes but not their dots: a step of about two units where the tail leaves the dot (issue 288)
-ArbuxMono-Italic | “ ” „ | 24 | bold Mono squeezes the pair of quotes but not their dots: a step of about two units where the tail leaves the dot (issue 288)
-ArbuxNarrow-Italic | „ ” ‚ ’ U+037E ʼ ŉ ; , | 15 | the leaning tail meets the round dot a unit off, at the heaviest weight only (issue 288)
-ArbuxNarrow-Italic | ǭ ǫ Ų | 25 | the ogonek leaves the round letter in a corner of about one unit, at the lightest weight only
-Arbux* | ą | 26 | the ogonek leaves the small tail of a in a corner, at the heaviest weight only
-ArbuxNarrow-Italic | & | 22 | inside corner where the two strokes cross, at the heaviest weight only
-ArbuxMono | ↉ ⅔ ¾ | 72 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
-ArbuxMono-Italic | ↉ ⅓ | 34 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
-ArbuxJoined | ⅐ | 15 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
-ArbuxMono | ở | 47 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxMono-Italic | ⁷ ₇ | 20 | small figures, where points on whole units turn an edge by a unit; too small to see at 500 px
-ArbuxNarrow-Italic | ḁ | 63 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxMono | ǻ | 34 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxMono | Ỹ Ữ Ỗ Ẵ Ẫ Ṽ Ṏ Ṍ Ȭ Õ Ã | 14 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxMono | ổ | 63 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxMono | ḝ ȩ | 37 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxMono-Italic | ữ ⅖ | 32 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxMono-Italic | Ḁ | 22 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-ArbuxNarrow-Italic | ƈ | 18 | a nick of about one unit in a small mark, because points lie on whole units; too small to see at 500 px
-# slanted letters stand on other whole units since they were moved to even gaps (2026-12-29); the drawings are the same
-ArbuxEasyRead | ⅓ ⅔ ↉ | 49 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
-ArbuxEasyRead-Italic | K Ķ Ǩ Κ Ќ К Қ Ҝ Ҡ Ḱ Ḳ Ḵ | 15 | the arm leaves its rounded end at a slight angle: a natural shoulder
-ArbuxEasyRead-Italic | s ś ŝ ş š ș Ƀ β ѕ ṡ ṣ ṥ ṧ ṩ Ẳ ⁸ ₃ ☼ | 35 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
-ArbuxMono | з ҙ ӟ ⅛ | 30 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
-ArbuxMono-Italic | K Ķ Ǩ Κ Ќ К Қ Ҝ Ḱ Ḳ Ḵ | 15 | the arm leaves its rounded end at a slight angle: a natural shoulder
-ArbuxMono-Italic | ´ Å å ą Ů ů Ư ǻ ˚ U+0301 U+030A ΄ ắ ằ ẳ Ự ₃ ⅛ ⌂ ⑰ | 53 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
-ArbuxNarrow | ⁶ ⁹ ₆ ₉ ⅑ ⅙ ⅚ | 12 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
-ArbuxNarrow-Italic | å Ǻ ˚ U+030A Ḫ ḫ ḱ ṥ “ | 63 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
-ArbuxSans | ⅓ ⅔ ↉ | 49 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
-ArbuxSans-Italic | K Ķ Ǩ Κ Ќ К Қ Ҝ Ҡ Ḱ Ḳ Ḵ | 15 | the arm leaves its rounded end at a slight angle: a natural shoulder
-ArbuxSans-Italic | s ś ŝ ş š ș Ƀ β ѕ ṡ ṣ ṥ ṧ ṩ Ẳ ⁸ ₃ ☼ | 35 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
-ArbuxEasyRead | ả | 63 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
-ArbuxMono | ể | 63 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
-ArbuxSans | ả | 63 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
-# --- Mono 625 wide (2026-12-29): its letters fall on other whole units
-ArbuxMono | ✎ ⑫ ₉ ₆ ⁹ ⁶ ḩ | 40 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
-ArbuxMono | √ | 20 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
-ArbuxMono | ẩ | 80 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
-ArbuxMono-Italic | ⇒ ḝ ӗ ў й ŭ ŏ ğ ĕ | 20 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
-ArbuxMono-Italic | ⅒ | 75 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
-ArbuxMono-Italic | ³ | 40 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
-ArbuxSans | ể ẩ | 63 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
-ArbuxEasyRead | ể ẩ | 63 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
-ArbuxJoined | Ổ Ể Ẩ | 158 | a nick of one or two units where the hook above curls in, because points lie on whole units; too small to see at 500 px
-# --- fractions in balance (2026-12-30): their figures fall on other whole units
-ArbuxSans-Italic | ⅛ ⅜ ⅝ ⅞ | 23 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
-ArbuxEasyRead-Italic | ⅛ ⅜ ⅝ ⅞ | 23 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
-ArbuxMono-Italic | ⅑ | 18 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
-ArbuxMono | ⅗ | 31 | a nick of one or two units where two strokes meet, because points lie on whole units; too small to see at 500 px
-# --- softer ends of bold strokes (Roger, 2026-12-30)
-ArbuxEasyRead-Italic | ¾ µ | 22 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
-ArbuxEasyRead | ỉ | 161 | the hook of the accent ends in a wedge a few units deep in ExtraBold
-ArbuxEasyRead | ½ | 24 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
-ArbuxJoined | √ | 10 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
-ArbuxMono-Italic | Ω | 17 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
-ArbuxMono | Ự ḁ Ư | 22 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
-ArbuxNarrow-Italic | Ӟ Ҙ З Ŏ Å | 22 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
-ArbuxSans-Italic | ¾ µ | 22 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
-ArbuxSans | ỉ | 161 | the hook of the accent ends in a wedge a few units deep in ExtraBold
-ArbuxSans | ½ | 24 | ExtraBold only: a nick of one to three units where the round end of a stroke meets its curve; under 2 px at 500 px
+ArbuxSans-Italic | ─ ━ | 90 | sharp corners on purpose
+ArbuxSans-Italic | ♥ ❤ | 104 | sharp corners on purpose
+# the leaning tail meets the round dot a unit off, at the heaviest weight only (issue 288)
+ArbuxEasyRead | ʼ | 22 | the leaning tail meets the round dot a unit off, at the heaviest weight only (issue 288)
+ArbuxSans | ʼ | 22 | the leaning tail meets the round dot a unit off, at the heaviest weight only (issue 288)
+# the ogonek leaves the small tail of a in a corner, at the heaviest weight only
+ArbuxEasyRead | ą | 22 | the ogonek leaves the small tail of a in a corner, at the heaviest weight only
+ArbuxSans | ą | 22 | the ogonek leaves the small tail of a in a corner, at the heaviest weight only
+# two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxEasyRead | λ | 10 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxEasyRead | ♪ | 15 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxEasyRead | √ | 16 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxEasyRead | δ ẟ ү ұ | 25 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxEasyRead-Italic | λ | 12 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxEasyRead-Italic | δ ẟ Æ Ǣ Ǽ ү ұ ✎ | 25 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxJoined | ♪ ð | 15 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxJoined | Æ Ǣ Ǽ | 19 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxMono | ♪ | 15 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxMono | ү ұ Œ | 24 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxMono-Italic | ✎ ү ұ Œ | 24 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxNarrow | ♪ | 15 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxNarrow | ү ұ | 20 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxNarrow | δ ẟ | 21 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxNarrow-Italic | R Ŕ Ŗ Ř Ȑ Ȓ Ṙ Ṛ Ṝ Ṟ | 9 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxNarrow-Italic | Ѝ И Й Ӣ Ӥ ү ұ | 20 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxNarrow-Italic | Y Ý Ŷ Ÿ Ȳ Ύ Υ Ϋ Ү Ұ Ẏ Ỳ Ỵ Ỹ ł δ ẟ ✎ | 25 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxSans | λ | 10 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxSans | ♪ | 15 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxSans | √ | 16 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxSans | δ ẟ ү ұ | 25 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxSans-Italic | λ | 12 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder
+ArbuxSans-Italic | δ ẟ Æ Ǣ Ǽ ү ұ ✎ | 25 | two strokes meet at a slight angle, or a slanting stroke leaves a rounded corner: a natural shoulder

@@ -635,6 +635,51 @@ How full the gaps inside e and s are at 12px on an ordinary screen (0% open, 100
 
 On a Retina screen ExtraBold was up to 14% closed at 12px, and 25% when slanted. Now every gap is open there from 10px up.
 
+## 13. Third review, 31 December 2026
+
+Roger asked for another adversarial review with a font designer and a graphic artist. It had 24 findings, each with drawn options, and Roger picked one for each on the same day (issue #343).
+
+| # | What was wrong | Roger's pick |
+|---|---|---|
+| 1 | A hole in front of j: its hook reached back and pushed it away | "Half way". Not fully even: that would bring j too close to g and a comma |
+| 2, 21 | Micro: B read as 8, S as 5, and é ê ë looked the same | Redraw every unclear letter, and the European accents |
+| 3 | Double quotes were wider apart in bold than two letters (143 and 161) | A gap of 110 |
+| 4 | ExtraBold (128) was as dark as the SemiBold of other fonts | A stroke of 148 |
+| 5 | Narrow ExtraBold (104) looked like Bold | 116, with Bold unchanged |
+| 6 | Letters of bold Mono had strokes from 92 to 128 | Everything 112, m and w 104 |
+| 7 | In headlines the signs were darker than the corrected letters beside them | Correct the signs too |
+| 8 | The slash in 24/7 stood 161 from the 4 and 68 from the 7 | 90 on both sides |
+| 9 | Dashes in ranges stood far from the figures (165 in Regular) | A third tighter in Regular |
+| 10 | Underscores in a row left gaps | Joined |
+| 11 | – and — were equally long in Mono | Three clear lengths |
+| 12 | ~ ^ # * % looked small | 15 to 25% larger |
+| 13 | Currency signs had strokes from 74 to 128 | One stroke. The drawing showed 108 beside letters of 128. Beside the heavier letters of 148 it is 114, or ₹ and ₺ close up |
+| 14 | The bullet hardly grew in bold | 300 in ExtraBold |
+| 15 | ± was taller than + and stood lower | Slightly smaller and centred |
+| 16 | ● was smaller than ○, and shapes changed size with the weight | Fixed sizes, ● as large as ○ |
+| 17 | © and ® had different sizes, and ⓘ another | ® small and raised, © and ⓘ as tall as a capital |
+| 18 | ⇒ was shorter than →, and ⇔ closed into a diamond in bold | Redrawn to match → |
+| 19 | Mono's bold fractions had strokes from 58 to 78 | About 78 |
+| 20 | Superscript changed figures only, so 21st and xⁿ⁺¹ broke | All raised letters too |
+| 22 | Joins in headline sizes had small kinks | All of them before 0.600 |
+| 23 | 🙏 looked like one blade and 🤷 had bars for hands | Redraw both |
+| 24 | The spec was out of date in five places | Correct it |
+
+**Roger's questions**
+
+- "Why is the bold 7 so short? It looks like it's above the 4's line. Should the slash be both above and below the numbers?" The 7 is exactly as tall as the 4 at every weight. The old slash hung below the figures only, from −151 to 700 in Regular, and that pulled the 7 up to the eye. It now reaches as far above as below: from −75 to 775.
+- "Is there a way to make two underscores look completely joined together if they are adjacent?" Yes: kerning lays the round end of one inside the next, so no notch shows. In Mono every character keeps its own cell, so they stay apart there.
+- "Add a little more space in the bold r internal text" (®). The R in bold ® has a finer pen than its ring, and a larger eye.
+
+**How it was built** (💡 Claude's choices)
+
+- ExtraBold is drawn at 148 and the weight axis has a bend at 700, so nothing changes up to Bold. The corrections for bold letters run on past the point where they were full before.
+- At 10px and less ExtraBold stays at 114, as Roger chose on 29 December.
+- About 220 crowded characters of Sans (`tools/calm.txt`) and 270 of Mono (`tools/calm_mono.txt`), such as Æ, ₹, circled letters and arrows with a stroke through them, keep a lighter stroke in ExtraBold. With the full one their gaps closed. Those of Mono are also drawn for the broad pen of Sans first and thinned after that, because drawn for a lighter pen their parts moved together.
+- The kinks in headlines came from rounding: each of the twelve steps of a variable font was rounded by itself, and together they moved points by up to 2 units. `tools/slim.py` now lets each step make up for the ones before it. `tools/varstroke.py` also keeps the point between two curves on their common line in every weight. The check now covers headline sizes too (`tools/qa_bumps.py --large`).
+- Joined and the overseas previews keep the ExtraBold they had. Their letters are drawn for it.
+- On web pages, `sups` and `subs` raise the letters a to z, figures and + − = ( ). All other raised letters work in the installed fonts only: they would make every page about 25% heavier.
+
 ## Where the exact numbers live
 
 | Topic | File |

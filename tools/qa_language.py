@@ -12,7 +12,7 @@
    the holes in its letters and figures stay open.
 7. A fraction is in balance: its two figures have the same air between them and the bar.
 WHY holds what differs on purpose, with the reason. Characters that hold a whole other letter are the business of qa_shapes.py."""
-import itertools, math, os, sys, unicodedata
+import copy, itertools, math, os, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, pathops, skia
 from scipy import ndimage
@@ -69,8 +69,15 @@ def bowl(c, p):
     return (b[0][2] - b[0][0], b[0][3] - b[0][1]) if b else None
 
 
+def ends(c, p):
+    q = pts(next(s for s in draw(c, p) if not isinstance(s, Dot))); return q[0][1], q[-1][1]
+
+
 def gap(c, p):
     """The opening of a c: heights at which its stroke ends."""
+    if c == "€":                                                     # its pen is finer than that of the letters in bold: it opens as a C does with that pen
+        fine = copy.copy(p); fine.W = p.W * extras.wscale("Euro", p.W) if "Euro" in glyphs.G else p.W * extras.wscale(CODE[c], p.W)
+        if gap("C", fine) == tuple(sorted((round(v, 1) for v in ends(c, p)))): return gap("C", p)
     q = pts(next(s for s in draw(c, p) if not isinstance(s, Dot))); return tuple(sorted((round(q[0][1], 1), round(q[-1][1], 1))))
 
 
@@ -190,7 +197,8 @@ def main():
     for c, name in CODE.items():
         if unicodedata.category(c)[0] != "L" or not unicodedata.name(c, "").startswith(("LATIN", "GREEK", "CYRILLIC")) or name in accents.COMPOSITE or c in WHY or 0x1F00 <= ord(c) < 0x2000: continue
         for W, p in PS.items():
-            for s, up, d in on_lines.off(draw(c, p), p):
+            pen = copy.copy(p); pen.W = min(p.W, extras.CALM.get(name, p.W))      # a crowded letter has a finer pen, so its middle line lies further out
+            for s, up, d in on_lines.off(draw(c, p), pen):
                 n += 1
                 if SLACK < abs(d) <= on_lines.NEAR: bad.append(f"{c}: a curve ends {abs(d):.0f} {'short of' if d * up > 0 else 'further than'} where curves turn (stroke {W})")
         if extras.WSCALE.get(name, 1) != 1 and unicodedata.category(c) != "Lm" and c not in "ªº" and ord(c) < 0x530: bad.append(f"{c}: drawn with a thinner stroke than its neighbours")

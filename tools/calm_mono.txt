@@ -1,0 +1,272 @@
+# Crowded characters of Arbux Mono that get no thicker than this in ExtraBold, where letters have 112 since 2026-12-31: their gaps close with more
+# (tools/qa_separation.py). Read by wscale() in tools/extras.py and broad() in tools/build_mono.py. Without a number: 102, the stroke of Bold.
+guillemotleft
+guillemotright
+hungarumlaut
+peseta 72
+u10144 72
+u1014A
+u1016B 72
+u10789.ss01
+u10793
+u1CEC4 50
+u1CEC6 50
+u1DB05 72
+u1DB06 72
+u1DF24 72
+u1DF2E 89
+u1DF45 100
+u1DF5B 112
+u1DF91
+u1DFE0 57
+u1DFF5
+u1DFFC 58
+u1E04A
+u1E08F 92
+u1F103 93
+u1F104 112
+u1F109 104
+u1F111
+u1F113
+u1F116
+u1F118 62
+u1F119
+u1F11E
+u1F11F
+u1F122
+u1F16C 67
+u1F190
+u1F1A6
+u1F1AD
+u1F725
+u1F726
+u1F727
+u1F731
+u1F756 72
+u1F8D8 76
+uni01BA
+uni01C4 72
+uni01C5 72
+uni01C6 72
+uni01C7
+uni01F1 72
+uni01F2 72
+uni01F3 72
+uni0221.ss01 72
+uni029D
+uni02A3 89
+uni02AD 112
+uni030B 99
+uni0356 52
+uni044E.bg
+uni0452
+uni0479 93
+uni048A
+uni049C 96
+uni049D 96
+uni04B4
+uni04B5
+uni0520 90
+uni1ADA 76
+uni1D4D
+uni1D9E
+uni1DA2
+uni1DDB 54
+uni1DF3 84
+uni1DF4
+uni1F0B
+uni1F0D
+uni1F1C
+uni1F1D
+uni1F2A
+uni1F2B
+uni1F2C
+uni1F4B
+uni1F5B
+uni1F6C
+uni1F8A
+uni1F8B
+uni1F8C 72
+uni1F8D
+uni1F9A
+uni1F9B
+uni1F9C
+uni1FAC 72
+uni203B
+uni2052 76
+uni205C 96
+uni20A5 94
+uni20A8 72
+uni20AA 88
+uni20AF 84
+uni20C3 72
+uni2109
+uni2121
+uni2150 61
+uni2159 61
+uni2162 50
+uni2163
+uni2168 60
+uni216A 60
+uni2177 54
+uni217B 65
+uni2181 96
+uni2188 36
+uni219A
+uni219E 104
+uni21A0 104
+uni21AE
+uni21CD 96
+uni21CF 96
+uni21F2 96
+uni21FF
+uni222C 112
+uni222F 76
+uni225F
+uni226A 72
+uni226B 72
+uni226E
+uni226F
+uni229B
+uni229D
+uni22B9
+uni22C9
+uni22E8
+uni22E9
+uni22ED 72
+uni22F9 72
+uni2318 76
+uni232C
+uni234B 84
+uni234E
+uni2350 96
+uni2355
+uni2357 96
+uni238B 76
+uni2404 48
+uni2409
+uni240A
+uni240D 62
+uni2419 47
+uni2421
+uni2424
+uni2425 99
+uni2475 72
+uni2476
+uni2477
+uni2478
+uni2479
+uni247B
+uni247C
+uni2486
+uni248C 89
+uni248F 99
+uni249D
+uni249E
+uni24A0
+uni24A5
+uni24A7
+uni24AA
+uni24AB
+uni24AD
+uni24AE
+uni24AF
+uni24B6
+uni24B7 53
+uni24B8
+uni24B9
+uni24BD
+uni24C0
+uni24C2
+uni24C3
+uni24C6
+uni24C9
+uni24CA
+uni24CB
+uni24CC
+uni24CD
+uni24CE
+uni24D3.ss01
+uni24D6
+uni24DC
+uni24DD 53
+uni24E4 53
+uni24E5
+uni24E6
+uni2644 96
+uni26A6
+uni26A8
+uni26B8
+uni27BE 72
+uni27C8 93
+uni27CE
+uni27D0 76
+uni27FF
+uni290C 72
+uni290D 72
+uni290E 72
+uni290F 72
+uni2918 96
+uni291D
+uni291E
+uni291F
+uni2920
+uni2926 96
+uni298B 96
+uni298C 96
+uni2994 72
+uni29B9
+uni29BC
+uni29C0
+uni29C1 63
+uni29C9 96
+uni29CC 57
+uni2A0C 72
+uni2A10 72
+uni2A20
+uni2A53
+uni2A54
+uni2A74 72
+uni2AA2 93
+uni2ABB
+uni2AF7
+uni2AF8
+uni2AFB 72
+uni2B30 96
+uni2B31
+uni2B33
+uni2B35 72
+uni2B3D 72
+uni2B5A 84
+uni2B5E 96
+uni2B6A 72
+uni2B6C 72
+uni2B70 72
+uni2B72 72
+uni2B76 72
+uni2B7E 72
+uni2B7F 93
+uni2B93 72
+uni2BE0 72
+uni2BE5 84
+uni2DE1 60
+uni2DFC
+uni2E1B
+uniA665 100
+uniA66C
+uniA66D
+uniA721
+uniA73D
+uniA74C 72
+uniA759
+uniA770 57
+uniA778 104
+uniA79B 72
+uniA7BB
+uniA7BD
+uniA7BF
+uniAB34
+uniAB4A
+uniFB03 79
+uniFE56
+uniFE57
