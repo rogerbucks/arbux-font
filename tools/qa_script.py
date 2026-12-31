@@ -600,7 +600,8 @@ def crossing(path, words):
     return out
 
 
-def real_text(cfg, path, n, script=None):
+def real_text(cfg, path, n, script=None, at=((200, 16), (400, 16), (400, 5), (800, 16), (800, 5)), found=None):
+    """at: weights and sizes to look at. found: a dictionary that gets the faulty words of each kind (tools/fit_overseas.py)."""
     attached = getattr(__import__(f"script_{script}"), "ATTACHED", set()) if script else set()      # signs that run on from their letter's stem
     TT = TTFont(path); marks = {g for g, k in TT["GDEF"].table.GlyphClassDef.classDefs.items() if k == 3} if "GDEF" in TT and TT["GDEF"].table.GlyphClassDef else set()
     bad = collections.Counter(); ex = {}
@@ -670,10 +671,12 @@ def real_text(cfg, path, n, script=None):
     _look = look
     from multiprocessing import get_context
     with get_context("fork").Pool() as pool:
-        for b, e in pool.imap(_look_job, [(wo, k) for wo in ((200, 16), (400, 16), (400, 5), (800, 16), (800, 5)) for k in range(4)], chunksize=1):
+        for b, e in pool.imap(_look_job, [(wo, k) for wo in at for k in range(4)], chunksize=1):
             bad.update(b)
             for k, v in e.items():
                 ex.setdefault(k, []).extend(v)
+    if found is not None:
+        found.update(ex); return not bad
     if cross:
         print(f"  {len(cross)} words left out of the touching check: a published font also draws one part through another there")
     print(f"4 real text: {len(words)} words and letter-and-point pairs, 5 weights and sizes:", "PASS" if not bad else dict(bad))

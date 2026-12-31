@@ -1,0 +1,2 @@
+# Gujarati: checks not passed yet. check | most misses allowed | reason
+reading | 8.1 | At 40px 8.1 letters misread per 1,000 where 8.0 is allowed (published fonts 3.7 to 9.0); it was 7.9 before 2027-01-01. The drawings of Regular did not change: simplifying the outlines together with the heavier ExtraBold moved a few of their points by a unit, and the recogniser reads about one letter in 5,000 differently

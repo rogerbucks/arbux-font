@@ -5,7 +5,7 @@
 A preview stays out of fonts/, web/arbux.css and the releases until native readers approve it (docs/overseas-scripts.md).
 A script module (tools/script_<name>.py) gives LETTERS, MARKS, COMPOSED, anchors() and height().
 """
-import ast, glob, importlib, multiprocessing, os, re, sys
+import math, ast, glob, importlib, multiprocessing, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
@@ -20,10 +20,10 @@ from build_weights_demo import AIRYK
 from glyphs import P
 import numpy as np
 from scipy.ndimage import maximum_filter1d, minimum_filter1d
-from spacing import SCALE, _prof_arrays, optical_sidebearings, auto_kern
+from spacing import SCALE, _prof_arrays, auto_kern, near_by, optical_sidebearings
 
 OUT = f"{bv.ROOT}/build/scripts"
-WGHT = {200: 48, 400: 72, 800: 128}      # ExtraBold of Arbux Sans has 148 since 2026-12-31. The overseas letters are still drawn for 128 (issue #344)
+WGHT = bv.WGHT                           # the strokes of Arbux Sans. Crowded letters stay lighter in ExtraBold: BOLD
 TAGS = {"hebrew": "hebr", "armenian": "armn", "georgian": "geor", "korean": "hang", "arabic": "arab", "thai": "thai", "lao": "lao ", "hindi": "dev2", "bengali": "bng2", "punjabi": "gur2", "gujarati": "gjr2", "odia": "ory2", "tamil": "tml2", "telugu": "tel2", "kannada": "knd2", "malayalam": "mlm2", "sinhala": "sinh", "cherokee": "cher",
         "lisu": "lisu", "osage": "osge", "deseret": "dsrt", "shavian": "shaw", "olchiki": "olck", "tifinagh": "tfng",
         "osmanya": "osma", "sorasompeng": "sora", "mro": "mroo", "wancho": "wcho",
@@ -45,17 +45,47 @@ SPACE = 0.92               # word space in n-widths, as in Arbux Sans
 CORNER_W = 66        # the tight bold ends of before 2026-12-30: the softer ones of the main fonts put dents in these drawings (docs/design-history.md)
 
 
-def params(wght, opsz):
-    wp = bv.weight_params(WGHT[wght], WGHT[800])
+def bold():
+    """{script: (stroke of its ExtraBold, {letter: its own, if it is lighter})}, from tools/fit_overseas.py."""
+    out = {}
+    for line in open(BOLD_FILE, encoding="utf8") if os.path.exists(BOLD_FILE) else ():
+        if line[0] != "#":
+            script, all_, own = (x.strip() for x in line.split("|")); at, few = 0, {}
+            for word in own.split():
+                if word[-1] == ":": at = int(word[:-1])
+                else: few[word] = at
+            out[script] = int(all_), few
+    return out
+
+
+UNTIL_2026 = 128           # the ExtraBold of before: a letter with less in that file has the heights and widths of then too
+BOLD_FILE = f"{os.path.dirname(os.path.abspath(__file__))}/overseas_bold.txt"
+BOLD = bold()
+
+
+def params(wght, opsz, mod=None, n=None):
+    """The measures of a weight and size: of a script, or of one of its letters. All letters of a script have the same heights and widths, whatever
+    their own stroke. At 10px and less ExtraBold is lighter, as in Arbux Sans."""
+    all_ = W = WGHT[wght]
+    if wght == 800 and mod:
+        all_, own = BOLD.get(mod.__name__[7:], (W, {})); W = own.get(n, all_)
+        if W < UNTIL_2026: all_ = UNTIL_2026
+    wp = dict(bv.weight_params(all_), wght=wght)
     if "xh" in bv.OPSZ[opsz]:
         wp["xh"] = bv.OPSZ[opsz]["xh"] + (wp["xh"] - AIRYK["xh"])
-    return P(**dict(AIRYK, **dict(bv.OPSZ[opsz], **wp), W=WGHT[wght] + bv.WADD[opsz]))
+    return P(**dict(AIRYK, **dict(bv.OPSZ[opsz], **wp), W=min(W, WGHT[wght] + bv.small_add(wght, opsz)) if wght > 400 else W + bv.WADD[opsz]))
+
+
+def ways(mod):
+    vs.SMOOTH_ENDS = False; vs.BENDS = True; vs.LEANING = getattr(mod, "LEANING", 0); vs.FOLD = getattr(mod, "FOLD", False)
 
 
 def outline(mod, name, st, p, wght, opsz):
     R = (CORNER_W if wght > 400 else bv.WGHT[400]) + bv.WADD[opsz]
-    vs.SMOOTH_ENDS = False; vs.BENDS = True; vs.LEANING = getattr(mod, "LEANING", 0); vs.FOLD = getattr(mod, "FOLD", False)
-    return vs.planned((mod.__name__, name), st, p.W, regular=R)
+    ways(mod); return vs.planned((mod.__name__, name), st, p.W, regular=R)
+
+
+NEAR = 40.7                # the least space beside a letter, before the text is set a little tighter: with less, heavy letters look as if they touch
 
 
 def reference(mod, wght):
@@ -66,20 +96,30 @@ def reference(mod, wght):
         return hanging_reference(mod, wght), {}
     if hasattr(mod, "advance"):                             # a script on a square grid: fixed widths, no kerning
         return None, {}
-    p = params(wght, 16); T = mod.height(p); met, shapes = {}, {}
+    p = params(wght, 16, mod); T = mod.height(p); met, shapes = {}, {}
     for n, (u, fn) in mod.LETTERS.items():
         if n in mod.COMPOSED:
             continue
+        p = params(wght, 16, mod, n)
         pp = vs.union(outline(mod, n, fn(p)[0], p, wght, 16)); x0, _, x1, _ = pp.bounds
         z = mod.zone(n, p) if hasattr(mod, "zone") else ((0, T), 1.18)
         l = r = p.sb * mod.SIDES[n] if z is None else 0
         if z:
-            l, r = (max(v, p.sb * 0.45) for v in optical_sidebearings(pp, z[0], p.sb * z[1], 0.16 * (z[0][1] - z[0][0])))
+            l, r = (max(v, p.sb * 0.45, NEAR) for v in optical_sidebearings(pp, z[0], p.sb * z[1], 0.16 * (z[0][1] - z[0][0])))
         l, r = (v - t * p.cap for v, t in zip((l, r), getattr(mod, "TUCK", {}).get(n, (0, 0))))      # a sign that reaches under or over its neighbours
         met[n] = (round(l + x1 - x0 + r), round(l), x1 - x0); shapes[n] = (pp, round(l - x0), met[n][0])
-    kern = {} if not mod.KERNED else auto_kern(shapes, p, [n for n, (u, _) in mod.LETTERS.items() if u in mod.KERNED], factor=0.5, minimum=12)
+    p = params(wght, 16, mod); kern = {} if not mod.KERNED else auto_kern(shapes, p, [n for n, (u, _) in mod.LETTERS.items() if u in mod.KERNED], factor=0.5, minimum=12)
+    if wght == 800 and kern: keep_apart(shapes, p, kern)
     ok = getattr(mod, "kerned", lambda a, b: True); u = lambda n: mod.LETTERS[n][0]
     return met, {k: v for k, v in kern.items() if k[0] in shapes and k[1] in shapes and ok(u(k[0]), u(k[1]))}      # auto_kern adds Arbux Sans's own pairs
+
+
+def keep_apart(shapes, p, kern, least=2 * NEAR):
+    """Kerning in ExtraBold may not bring two letters nearer than `least`: with the heavy stroke they would look as if they touched."""
+    prof = {n: _prof_arrays(shapes[n][0], shapes[n][1], p.desc, p.asc) for n in {n for k in kern for n in k if n in shapes}}; slack = round(least * SCALE)
+    for (a, b), v in kern.items():
+        if v < 0 and a in prof and b in prof:
+            kern[a, b] = min(0, max(v, math.ceil(least - near_by(prof[a], shapes[a][2], prof[b], slack))))
 
 
 def hanging_body(mod, n, p, wght, opsz):
@@ -90,8 +130,9 @@ def hanging_body(mod, n, p, wght, opsz):
 
 def hanging_reference(mod, wght):
     """Letters that hang from a headline: {letter: (space on the left, space on the right, width of the body)}. No kerning: the headline must not break."""
-    p = params(wght, 16); T = mod.height(p); met = {}
+    p = params(wght, 16, mod); T = mod.height(p); met = {}
     for n in mod.LETTERS:
+        p = params(wght, 16, mod, n)
         cs, _, at = hanging_body(mod, n, p, wght, 16); pp = vs.union(cs); x0, _, x1, _ = pp.bounds
         l = r = p.sb * 0.9 + at.get("pad", 0) * T
         if not at.get("bare") and "pad" not in at:
@@ -118,19 +159,19 @@ def gap_kern(shapes, lefts, rights, p, same):
 def joined_reference(mod, wght):
     """The same for a script whose letters join. A joined side has no space; a free side is measured on the letter without its dots.
     Kerning is between groups of letters that share a shape: {letter: (left side, right side)}, {(left group, right group): kern}."""
-    p = params(wght, 16); met, side, shapes = {}, {}, {}; mod.GROUPS.clear()
+    p = params(wght, 16, mod); met, side, shapes = {}, {}, {}; mod.GROUPS.clear()
     if not mod.WIDE:                                        # letters with a sign wider than themselves, at any weight
         for w in WGHT:
-            q = params(w, 16)
             for n in mod.BARE:
+                q = params(w, 16, mod, n)
                 a, b = (vs.bounds(outline(mod, n + x, s, q, w, 16)) for x, s in (("", mod.LETTERS[n][1](q)[0]), ("|bare", mod.bare(n, q))))
                 if b[0] - a[0] > 8 or a[2] - b[2] > 8:
                     mod.WIDE.add(n)
     for n, (_, fn) in mod.LETTERS.items():
-        st, given = fn(p); key = mod.BARE.get(n, n)
+        p = params(wght, 16, mod, n); st, given = fn(p); key = mod.BARE.get(n, n)
         if key not in side:
             pp = vs.union(outline(mod, f"{n}|bare", mod.bare(n, p), p, wght, 16)); (z, f) = mod.zone(n, p)
-            side[key] = pp, [max(v, p.sb * 0.45) for v in optical_sidebearings(pp, z, p.sb * f, 0.16 * p.xh)]
+            side[key] = pp, [max(v, p.sb * 0.45, NEAR) for v in optical_sidebearings(pp, z, p.sb * f, 0.16 * p.xh)]
         pp, (l, r) = side[key]; full = vs.bounds(outline(mod, n, st, p, wght, 16)); b = pp.bounds
         l, r = max(l, 26 + b[0] - full[0]), max(r, 26 + full[2] - b[2])      # wide signs keep their own room
         l, r = (v + max(0, -t) * p.cap for v, t in zip((l, r), getattr(mod, "TUCK", {}).get(n, (0, 0))))      # a letter that asks for more room
@@ -143,7 +184,7 @@ def joined_reference(mod, wght):
                 dx = l - x0 if given["xl"] is None else -given["xl"]; shapes[g] = (qq, dx, dx + (x1 + r if given["xr"] is None else given["xr"]))
     if not shapes:
         return met, {}
-    free = {g: (mod.LETTERS[ns[0]][1](p)[1]) for g, ns in mod.GROUPS.items()}
+    p = params(wght, 16, mod); free = {g: (mod.LETTERS[ns[0]][1](p)[1]) for g, ns in mod.GROUPS.items()}
     return met, gap_kern(shapes, [g for g in shapes if free[g]["xr"] is None], [g for g in shapes if free[g]["xl"] is None], p, mod.KERN_TO)
 
 
@@ -179,7 +220,7 @@ def mark_code(mod, at, box, p, rtl):
 
 
 def master(script, mod, wght, opsz, ref, pairs, raw):
-    p = params(wght, opsz); met, kerns = ref
+    p = params(wght, opsz, mod); met, kerns = ref
     tight = round(bv.TIGHTEN * 1000) if opsz in (16, 72) else 0
     adv_tight = tight + (round(bv.LARGE_TIGHTEN * 1000) if opsz == 72 else 0)
     glyphs, metrics, cmap, dxs, at, box = {}, {}, {0x20: "space"}, {}, {}, {}
@@ -191,7 +232,7 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
     raw[(wght, opsz)] = {}
 
     def add(n, st, dx, adv):
-        cs = outline(mod, n, st, p, wght, opsz); pen = TTGlyphPen(None); vs.draw(cs, pen, dx=dx, nd=5)
+        cs = outline(mod, n, st, params(wght, opsz, mod, n), wght, opsz); pen = TTGlyphPen(None); vs.draw(cs, pen, dx=dx, nd=5)
         raw[(wght, opsz)][n] = (list(pen.points), list(pen.endPts), list(pen.types))
         g = pen.glyph(); glyphs[n] = g
         if st:                                              # a blank, such as the full-width space, has no points
@@ -199,9 +240,9 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
         metrics[n] = (adv, 0)
 
     for n in sorted(mod.LETTERS, key=lambda n: n in mod.COMPOSED):
-        u, fn = mod.LETTERS[n]; st, given = fn(p)
+        u, fn = mod.LETTERS[n]; own = params(wght, opsz, mod, n); st, given = fn(own)
         if hasattr(mod, "BARE"):                            # letters that join: the joined edges stay where they are drawn
-            l, r = met[n]; x0, _, x1, _ = vs.bounds(outline(mod, f"{n}|bare", mod.bare(n, p), p, wght, opsz))
+            l, r = met[n]; x0, _, x1, _ = vs.bounds(outline(mod, f"{n}|bare", mod.bare(n, own), own, wght, opsz))
             dx = -given["xl"] if given["xl"] is not None else l - tight / 2 - x0
             add(n, st, dx, round(dx + (given["xr"] if given["xr"] is not None else x1 + r - tight / 2 - (adv_tight - tight))))
             if u is not None:
@@ -209,11 +250,12 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
             given = dict(given, low=given.get("low", given["bot"])) if "bot" in given else given; at[n] = {c: (given[c][0] + dx, given[c][1]) for c in ("top", "bot", "low") if c in given}
             continue
         if hasattr(mod, "features"):                        # a headline: laid over the whole advance, so that neighbours run into one another
-            cs, st, _ = hanging_body(mod, n, p, wght, opsz); x0, _, x1, _ = vs.bounds(cs); k = mod.K(p); l, r, _ = met[n]
+            cs, st, _ = hanging_body(mod, n, own, wght, opsz); x0, _, x1, _ = vs.bounds(cs); k = mod.K(own); top = mod.K(p); l, r, _ = met[n]
             a = given["lx"] * k.q if "lx" in given else x0 - l + tight / 2; z = given["rx"] * k.q if "rx" in given else x1 + r - tight / 2 - (adv_tight - tight)
             if not given.get("nohead"):
                 g0, g1 = (v * k.q for v in given.get("gap", (0, 0)))      # a gap in the headline: two pieces
-                st = ([mod.hg.headline(k, a, g0), mod.hg.headline(k, g1, z)] if g1 else [mod.hg.headline(k, given["head"] * k.q if "head" in given else a, z)]) + st[1:]
+                st = ([mod.hg.headline(top, a, g0), mod.hg.headline(top, g1, z)] if g1 else [mod.hg.headline(top, given["head"] * k.q if "head" in given else a, z)]) + st[1:]
+                for s in st[:2 if g1 else 1]: s.wf *= p.W / own.W      # as thick over a crowded letter as over its neighbours
             add(n, st, -a, round(z - a)); at[n] = {c: (x - a, y) for c, (x, y) in getattr(mod, "hang", mod.hg.anchors)(k, st[0 if given.get("nohead") else 1:], given).items()}
             if u is not None:
                 cmap[u] = n
@@ -225,14 +267,14 @@ def master(script, mod, wght, opsz, ref, pairs, raw):
             continue
         base = mod.COMPOSED.get(n, n); adv, lsb, w = met[base]
         if n == base:
-            x0, _, x1, _ = vs.bounds(outline(mod, n, st, p, wght, opsz))
+            x0, _, x1, _ = vs.bounds(outline(mod, n, st, own, wght, opsz))
             dxs[n] = lsb - (x1 - x0 - w) / 2 - tight / 2 - x0
         add(n, st, dxs[base], adv - adv_tight)
         if u is not None:
             cmap[u] = n
-        at[n] = {c: (x + dxs[base], y) for c, (x, y) in mod.anchors(n, p, mod.LETTERS[base][1](p)[0], given).items()}
+        at[n] = {c: (x + dxs[base], y) for c, (x, y) in mod.anchors(n, own, mod.LETTERS[base][1](own)[0], given).items()}
     for n, (u, c, fn) in mod.MARKS.items():
-        st = fn(p); box[n] = vs.bounds(outline(mod, n, st, p, wght, opsz)); add(n, st, 0, 0)
+        own = params(wght, opsz, mod, n); st = fn(own); box[n] = vs.bounds(outline(mod, n, st, own, wght, opsz)); add(n, st, 0, 0)
         if u is not None:
             cmap[u] = n
     fb = FontBuilder(1000, isTTF=True)
@@ -318,8 +360,8 @@ def main(script):
     for w, sty in ((200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")):
         i = InstanceDescriptor(); i.familyName, i.styleName, i.location = family(script), sty, {"Weight": w, "Optical size": 16} if len(sizes) > 1 else {"Weight": w}; ds.addInstance(i)
     vf, _, _ = varLib.build(ds)
-    if len(sizes) > 1:
-        bv.add_avar(vf, bend=False)
+    bv.add_avar(vf, bend=False)                             # Bold keeps the stroke that it has in Arbux Sans, however heavy ExtraBold is
+    vf["avar"].segments["wght"][0.75] = min(0.75, round((bv.BOLD - WGHT[400]) / (BOLD.get(script, (WGHT[800],))[0] - WGHT[400]), 4))
     bv.add_stat(vf, False); bv.finalize(vf, family(script), "Regular")
     base = font_path(script)[:-4]
     os.makedirs(f"{OUT}/unslimmed", exist_ok=True)

@@ -30,7 +30,7 @@ What changed in each release. `tools/build_release.py` copies the section for th
 
 ### Weight
 
-- **A real ExtraBold.** Its strokes are about 16% thicker in Arbux Sans and Easy Read. In Arbux Mono they are thinner, and even from letter to letter.
+- **A real ExtraBold.** Its strokes are about 16% thicker in Arbux Sans and Easy Read. In Arbux Mono they are thinner, and even from letter to letter. Arbux Joined follows Arbux Sans, and so do the overseas previews as far as their letters have room: 101 fully, 71 in part, and 23 crowded ones, such as Chinese, stay as they were.
 - **Clearer bold:** e, a and s stay open, stroke ends are softer, and below 16px bold gets lighter by itself.
 - **Everything follows the weight:** mahjong tiles, dominoes, playing cards, chess, music, stars, arrows, the mathematical alphabets and the outlines of Arbux Colour used to have one weight.
 - **Thinner strokes for dark backgrounds:** light text on dark looks bolder than it is. A new setting, grade (`GRAD`, 0 to -100), thins the strokes of Sans, Mono, Easy Read and Narrow without moving the text. On a web page, add `class="arbux-dark"`.

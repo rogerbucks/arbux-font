@@ -26,12 +26,12 @@ ArbuxEasyRead[opsz,wght].ttf | aq | 11 | 800 | 0.19 | Roger chose q's pointed fl
 ArbuxEasyRead[opsz,wght].ttf | aq | 16 | 400 | 0.20 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a
 ArbuxEasyRead[opsz,wght].ttf | aq | 16 | 800 | 0.23 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a; ExtraBold got a heavier stroke on 2026-12-31 (Roger)
 ArbuxJoined[wght].ttf | 6b | 11 | 200 | 0.24 | strokes are under a pixel at 11px ExtraLight, so the result turns on one pixel
-ArbuxJoined[wght].ttf | 9g | 16 | 800 | 0.25 | since 2026-12-29 curves end exactly on the line (Roger), so a round letter is as high as a flat one and one pixel row fewer tells them apart; the drawings differ as before
+ArbuxJoined[wght].ttf | 8B | 11 | 800 | 0.16 | ExtraBold got the heavier stroke of Arbux Sans on 2027-01-01 (Roger), so the two cover more of the same pixels; Bold is as before. Joined is for 16px and up
+ArbuxJoined[wght].ttf | 8B | 32 | 800 | 0.24 | ExtraBold got the heavier stroke of Arbux Sans on 2027-01-01 (Roger), so the two cover more of the same pixels; Bold is as before
 ArbuxJoined[wght].ttf | ao | 16 | 400 | 0.20 | the handwritten a of a joined font; the joins tell it from o
 ArbuxJoined[wght].ttf | aq | 11 | 200 | 0.20 | the handwritten a of a joined font; the joins tell it from o
 ArbuxJoined[wght].ttf | aq | 11 | 800 | 0.24 | the handwritten a of a joined font; the joins tell it from o
 ArbuxJoined[wght].ttf | aq | 16 | 200 | 0.20 | the handwritten a of a joined font; the joins tell it from o
-ArbuxJoined[wght].ttf | aq | 32 | 800 | 0.24 | the handwritten a of a joined font; the joins tell it from o
 ArbuxMono-Italic[opsz,wght].ttf | Il | 11 | 200 | 0.22 | the serifs of I are thin in ExtraLight; they and the foot of l tell them apart; since small bold is lighter and Mono wider (2026-12-29)
 ArbuxMono-Italic[opsz,wght].ttf | ao | 11 | 800 | 0.23 | ExtraBold got a heavier stroke on 2026-12-31 (Roger), so the two cover more of the same pixels; Bold is as before
 ArbuxMono-Italic[opsz,wght].ttf | aq | 11 | 200 | 0.20 | Roger chose q's pointed flick with just enough air beside its stem (2026-12-29); the tail below the line tells it from a

@@ -678,8 +678,24 @@ Roger asked for another adversarial review with a font designer and a graphic ar
 - At 10px and less ExtraBold stays at 114, as Roger chose on 29 December.
 - About 220 crowded characters of Sans (`tools/calm.txt`) and 270 of Mono (`tools/calm_mono.txt`), such as Æ, ₹, circled letters and arrows with a stroke through them, keep a lighter stroke in ExtraBold. With the full one their gaps closed. Those of Mono are also drawn for the broad pen of Sans first and thinned after that, because drawn for a lighter pen their parts moved together.
 - The kinks in headlines came from rounding: each of the twelve steps of a variable font was rounded by itself, and together they moved points by up to 2 units. `tools/slim.py` now lets each step make up for the ones before it. `tools/varstroke.py` also keeps the point between two curves on their common line in every weight. The check now covers headline sizes too (`tools/qa_bumps.py --large`).
-- Joined and the overseas previews keep the ExtraBold they had. Their letters are drawn for it.
+- Joined and the overseas previews kept the ExtraBold they had, because their letters were drawn for it. Section 14 has what followed.
 - On web pages, `sups` and `subs` raise the letters a to z, figures and + − = ( ). All other raised letters work in the installed fonts only: they would make every page about 25% heavier.
+
+## 14. ExtraBold of Joined and the overseas fonts, 1 January 2027
+
+ExtraBold of Joined had a stroke of 118 and the overseas previews one of 128, beside 148 in Sans. Roger: "why hold off on the lighter extra bold issue?", and then "Do both and then release 0.6 please" (issue #344).
+
+**How it was built** (💡 Claude's choices)
+
+- **Joined** has a drawing of its own for Bold now, so nothing changes up to Bold. ExtraBold is drawn with a pen of 168 instead of 134. A pen is widest in curves, so upright strokes come out at about 148. Level strokes take 20% less, or e and s would close. Letters are up to 23 units wider, the bar of e starts lower, and v, w and the hook of j have more room.
+- Capitals and signs of Joined come from Sans with 148. Those that Sans keeps lighter keep 118.
+- The web file of Joined grew from 223 KB to 307 KB, because Bold and ExtraBold are now stored apart. A version that stored only small letters twice saved 30 KB, and was not worth a second way of building.
+- **Overseas:** `tools/fit_overseas.py` draws each letter at 148 and then lighter, and keeps the heaviest stroke at which no part joins another, no space closes and no new dent shows when zoomed in. Small signs above and below the letters keep 128, because in Hindi two of them ran into one another. If more than a quarter of the letters of a script need less, the whole script gets less, so that words stay even. Letters that join share one stroke, or the joins would show a step.
+- The first check on GitHub failed about half of the scripts, for two reasons. Heavy letters are set tighter, so some came within 45 units of each other: they keep the space of before now. And small loops shrank or moved. The fitting tool now builds the ExtraBold of each script, runs the same checks on it, and gives a letter with a fault a lighter stroke until none is left. A few letters stand at the limit already, and get a little less than before.
+- The feet of v and w in Joined had a small notch, because the pen turned too sharply there. The foot is a little wider now.
+- A crowded letter that takes less in ExtraBold is up to 10% lighter in Bold too, as in Sans.
+- **Chinese** stays at 128. With 148 about half of a sample of 160 characters closed up or had parts run together, simple characters as often as dense ones.
+- The weight axis of each script bends at 700, so that Bold keeps the stroke of 114.
 
 ## Where the exact numbers live
 
