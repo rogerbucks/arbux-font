@@ -4864,3 +4864,12 @@ uniFE66 Mono 16  # heavier ExtraBold (2026-12-31), issue 311
 uniFE66 MonoItalic 16  # heavier ExtraBold (2026-12-31), issue 311
 uniFFE5 Sans 16,24,36,72  # heavier ExtraBold (2026-12-31), issue 311
 uniFFE5 SansItalic 16,24,36,72  # heavier ExtraBold (2026-12-31), issue 311
+u1F109 MonoItalic 16  # heavier ExtraBold (2026-12-31), issue 311
+uni0478 MonoItalic 72  # heavier ExtraBold (2026-12-31), issue 311
+uni1F2A MonoItalic 36  # heavier ExtraBold (2026-12-31), issue 311
+uni1F2B MonoItalic 36  # heavier ExtraBold (2026-12-31), issue 311
+uni2177 MonoItalic 16  # heavier ExtraBold (2026-12-31), issue 311
+uni2ABB MonoItalic 72  # heavier ExtraBold (2026-12-31), issue 311
+uni01BA Mono 72  # heavier ExtraBold (2026-12-31), issue 311
+uni2B35 Mono 36  # heavier ExtraBold (2026-12-31), issue 311
+uni2B3D Mono 36  # heavier ExtraBold (2026-12-31), issue 311
