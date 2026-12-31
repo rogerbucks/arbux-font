@@ -133,7 +133,7 @@ Joined has lines of its own: 520, 735, 775 and −222.
 - ✅ Narrow: the same up to Regular, then 96 in Bold and 116 in ExtraBold. Mono: the same up to Regular, then 102 and 112.
 - ✅ Joined and the overseas previews follow the ExtraBold of Sans (Roger, 1 January 2027: "Do both"). Bold stays as it was.
 - 💡 Joined: 148 in upright strokes and about 134 in level ones, so that the eye of e and the gaps of s stay open.
-- 💡 Overseas: 148 where the letters have room for it, and 128 to 143 where they would close up. Crowded letters are lighter than the others of their script. Chinese stays at 128. The list is `tools/overseas_bold.txt`.
+- 💡 Overseas: 148 in the 105 scripts whose letters have room for it, 133 to 143 in 67, and still 128 in Chinese, Small Seal and seven joined scripts. Crowded letters are lighter than the others of their script, and small signs above and below keep 128. The list is `tools/overseas_bold.txt`.
 - 💡 Overseas in small text: 114 in ExtraBold at 10px and less, as in Sans. Fonts with one drawing for every size, such as Chinese, don't have this.
 - ✅ Bold letters are wider and sit closer together.
 - ✅ Below 16px bold gets lighter: 114 in ExtraBold at 10px and less. Light and Regular get a little heavier.

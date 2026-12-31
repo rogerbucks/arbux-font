@@ -7,7 +7,7 @@ ExtraBold has the stroke of Arbux Sans, 148 (Roger, 2027-01-01, "Do both"). A cr
 stroke first and then lighter ones, down to the 128 that every letter had before, and keeps the heaviest with
   the same separate parts and enclosed spaces as Regular, and no new long slit (tools/qa_separation.py)
   the same structure of its outline as in Regular, or the variable font does not build
-  no dent or filled ring when zoomed in (tools/qa_zoom.py).
+  no dent or filled ring when zoomed in that it doesn't have at 128 (tools/qa_zoom.py).
 A letter that was closed at 128 already may not get worse.
   Letters that join   one stroke for the whole script, or the joins would show a step. A crowded letter may be STEP lighter.
   Other scripts       if more than a quarter of the letters need a lighter stroke, all of them get it.
@@ -68,6 +68,13 @@ def look(mod, n, wght):
     wide = wide[wide >= qa.SPECK + 2]; return (parts, len(wide)), wide.min(initial=999), qa.narrow(ink, SLIT), kinds
 
 
+def worse(mod, n, W, all_):
+    """Are there more dents than with the lightest stroke?"""
+    faults = len(qa_zoom.letter(mod, n, 800, 16)[0])
+    if not faults: return False
+    bs.BOLD[mod.__name__[7:]] = all_, {n: TRIES[-1]}; return faults > len(qa_zoom.letter(mod, n, 800, 16)[0])
+
+
 def most(mod, n, all_):
     """The heaviest stroke, up to that of the script, with which a letter stays as open as it must."""
     script = mod.__name__[7:]; zoom = "codes" not in getattr(mod, "QA", {}) and n not in qa_zoom.KNOWN.get(script, {})
@@ -83,7 +90,7 @@ def most(mod, n, all_):
         if not new or new[3] != reg[3]: continue
         same = new[0] == reg[0] and new[1] >= HOLE and new[2] <= max(qa.NOTCH, 1.5 * reg[2])
         no_worse = new[0] == old[0] and new[1] >= min(HOLE, old[1] - 4) and new[2] <= max(qa.NOTCH, 1.5 * reg[2], 1.15 * old[2])
-        if (same or no_worse) and not (zoom and qa_zoom.letter(mod, n, 800, 16)[0]):
+        if (same or no_worse) and not (zoom and worse(mod, n, W, all_)):
             return W
     return TRIES[-1]
 
