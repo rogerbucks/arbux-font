@@ -31,6 +31,11 @@ body:
     attributes:
       label: What should change?
   - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Opens this character on the review page
+  - type: input
     id: version
     attributes:
       label: Version

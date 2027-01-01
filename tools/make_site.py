@@ -59,7 +59,7 @@ def check():
     for p in glob.glob(f"{OUT}/**/*.html", recursive=True):
         text = read(p); name = os.path.relpath(p, OUT)
         for what, bad in (("another site", r"https?://(?!github\.com/rogerbucks/arbux-font)[^\s'\"<]+"), ("a way to send data", r"sendBeacon|XMLHttpRequest|WebSocket|<form|method:\s*'POST"), ("an email address", r"[\w.]+@[\w-]+\.[a-z]{2,}"),
-                          ("a question about the person", r"(?i)how old|your name(?! *,)(?<!GitHub name)|your age|hard work")):
+                          ("a question about the person", r"(?i)how old|your name(?! *,)(?<!GitHub name)|your age|is reading often")):
             if found := re.search(bad, text): sys.exit(f"{name} holds {what}: {found[0]}")
 
 

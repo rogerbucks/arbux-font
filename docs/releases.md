@@ -74,7 +74,7 @@ The page needs the `db` capability, with the collections `marks` (what Roger fla
 A flag is stored by font and character code, so flags survive a new version of the page. Keep it private.
 
 ✅ Roger, 2026-12-28, also asked for: very large characters, letter pairs inside words (`tools/review_pairs.txt`), look-alikes (`tools/review_lookalikes.txt`). Tapping a character shows everything about it in one view (Roger: no "Look closer" step): the outline, the strokes,
-before and after, one character in every font and weight, and small sizes in light and dark. The strokes come from the variable fonts, which keep each pen stroke as a shape of its own. Publish `strokes/` and `before/` with the fonts.
+before and after. "Every font and weight" adds words, look-alikes, letter pairs and small sizes in light and dark. The strokes come from the variable fonts, which keep each pen stroke as a shape of its own. Publish `strokes/` and `before/` with the fonts.
 For before and after, keep a copy of the `fonts/` of the page Roger looked at (project folder, `arbux/review/before-1`) and pass it as `--before <folder>`. A flag then takes "Fixed" or "Still wrong" (field `verdict`).
 
 ✅ Roger, 2026-12-29: a public domain text in many languages, "so that I can see all the different characters in context". `tools/make_texts.py` (part of the page's build) takes the Universal
@@ -88,7 +88,8 @@ in `build/site/` from `build/review/`, `fonts/`, `web/` and `workshop/reader-tes
 
 | Address on the site | What |
 |---|---|
-| `/` | A short front page that leads to the review page |
+| `/` | What Arbux is for, its design goals in order, and links to everything else. The words follow `docs/design-spec.md`, sections 1 and 2: change both together |
+| `/review/#capitals/0047/sans-i-400` | One character, in one font, slant and weight. `#find=arrow` is a search |
 | `/review/` | The review page for everyone. Flags stay in the visitor's browser. "Send feedback" opens a filled-in GitHub issue |
 | `/reader-test/`, `/reader-test/settings/` | The two reading tests (#149) |
 | `/fonts/`, `/web/arbux.css` | The newest web fonts at an address that stays the same |
@@ -99,6 +100,11 @@ in `build/site/` from `build/review/`, `fonts/`, `web/` and `workshop/reader-tes
   `reading-test.yml`, with the label "reading test", and stay off the board. Someone without an account copies the answers and gives them to whoever sent the link.
 - **Address:** arbuxfont.thoughtknot.app (Roger, 2027-01-01). The README links to it.
 - **Once:** Settings, Pages, Source: GitHub Actions. Only Roger can do this, and until then a run stops at its last step. Everything on the site is public.
+- ✅ Roger, 2027-01-01: Back, Forward and links work in the review page and in the tests. The address of the character goes into the feedback form, so a click on it in the issue opens that character. In a test, Back returns to the step before.
+- ✅ Roger, 2027-01-02: the strip at the top of the review page has the view first, then the font, every weight from 200 to 800, and sizes from 1 point. Words, look-alikes and pairs of a
+  character are in "Every font and weight", not in Designer, and "Your feedback" is an area of its own. 💡 Sizes go up to 600 points. Up to 6 points the page also enlarges the pixels of each letter, because
+  nobody can judge them by eye. Below 5 pixels (about 4 points) the fonts have no design of their own, so the 5 pixel one is used. On a phone the strip is at the bottom.
+- ✅ Roger, 2027-01-02: the front page shows every font with what it is for and a sample. Change it together with "Which font do I need?" in the README.
 - All links inside the site are relative, so it also works at an address of its own.
 - The answers name the version of the fonts, because a release can change the letters between two readers.
 - Flags that Roger made on his private page are not in the files, so they can't reach the site.
