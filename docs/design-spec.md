@@ -86,6 +86,7 @@ The fifteen rules behind every drawing, with pictures: [design-language.md](desi
 | Italic | Leans 12 degrees, with a few handwritten forms. Not cursive | ✅ |
 | ы Ы | The bar stands well clear of the bowl, at every weight as far as in ExtraBold | ✅ |
 | б | An upright stem rises from the oval, turns a round shoulder, runs almost level and lifts at its end. A firm stem is Roger's; the slope is Claude's | 💡 |
+| √ in Arbux Math | No short top bar of its own: it ends where the browser's bar begins, because Chrome draws that bar half a line high. Arbux Sans keeps it | 💡 |
 | Micro | Letters that looked alike (B 8, S 5, Z 2), signs and the accents of European languages are set pixel by pixel. ½ has a wide 2, and * has six arms. 💡 Letters with two accents (ấ) and circled numbers don't fit in 8 pixels and are not clear | ✅ |
 
 **Bold** (above Regular):

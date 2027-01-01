@@ -21,6 +21,7 @@ from accents import _bounds
 FAMILY = "Arbux Math"
 AXIS = 281                       # height of the middle of + and =, and of fraction lines
 RULE = 64                        # thickness of fraction lines and root bars, a little under the letters' stroke
+JOIN = 36                        # how far the root bar overlaps the end of the root sign, half its stroke
 HEIGHTS = [1.35, 1.8, 2.4, 3.2]  # taller brackets and roots, against the ordinary one
 WIDER = [1.1, 1.2, 1.3, 1.4]     # their width, the same way
 FENCES = ["parenleft", "parenright", "bracketleft", "bracketright", "braceleft", "braceright", "uni27E8", "uni27E9", "uni2308", "uni2309", "uni230A", "uni230B"]
@@ -121,6 +122,20 @@ def assembly(font, names):
     return out
 
 
+def bare_radical(P):
+    """The root sign without its short bar at the top. Chrome draws the bar of the root centred on the top of the sign, half a line higher than
+    other browsers, so a bar of the sign's own shows as a step (issue 381). The sign ends where the browser's bar begins."""
+    w = P.w
+    return [S(0, P.cap * 0.44).L(P.nw * 0.16, P.cap * 0.50).L(P.nw * 0.42, w).L(P.nw * 0.80, P.cap - w)], "O", "O"
+
+
+def join_radical(font, names):
+    """The browser starts the bar at the advance width: end the advance on the sign's last stroke, not a side space further on."""
+    glyf, hmtx = font["glyf"], font["hmtx"]
+    for n in names:
+        glyf[n].recalcBounds(glyf); hmtx[n] = (glyf[n].xMax - JOIN, hmtx[n][1])
+
+
 def lean(font):
     """Slanted maths letters: how far each leans past its own width (for powers), and where an accent goes."""
     cmap, glyf, hmtx, tilt = font.getBestCmap(), font["glyf"], font["hmtx"], math.tan(math.radians(bv.SLANT)); past, top = {}, {}
@@ -141,10 +156,15 @@ def main():
     o = subset.Options(); o.layout_features = ["*"]; o.notdef_outline = o.glyph_names = True; o.name_IDs = o.name_languages = ["*"]; o.drop_tables = []; o.recalc_timestamp = False
     cmap = font.getBestCmap(); lost = [n for n in (*FENCES, *BARS, *BIG, *ACROSS, *ARROWS, "radical") if n not in font["glyf"].glyphs]
     s = subset.Subsetter(o); s.populate(unicodes=codes); s.subset(font)
+    G["radical"] = (G["radical"][0], bare_radical)
+    st, w = stretched("radical", 1, 1, AXIS)
+    add(font, "radical", "radical", vs.planned(("math", "radical"), st, w, regular=w, slant=0))
+    join_radical(font, ["radical"])
     up, wide = {}, {}
     for n in FENCES + BARS + ["radical"]:
         if n not in lost:
             up[n] = grow(font, n, list(zip([1] * 4 if n in BARS else WIDER, HEIGHTS)), AXIS)
+    join_radical(font, up["radical"][1:])
     for n, k in BIG.items():
         if n not in lost:
             up[n] = grow(font, n, [((1 + k) / 2, k)], AXIS)

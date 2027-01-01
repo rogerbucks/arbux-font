@@ -714,6 +714,12 @@ Roger also asked for a review of Cyrillic "rather than reusing the latin design 
 - **б:** the bar leaves the stem at 3 degrees and ends at 15. In bold the oval is up to 4% lower and the stroke 14% thinner. The wedge between bar and oval is a little long in bold and in the tiny forms; it is listed in `tools/qa_separation_known.txt`, because giving it more room by lowering the bar broke the stroke. Roger has not seen this slope confirmed.
 - **Alchemy:** the curves that grow out of bars start and end level (`Level` in `tools/more_ancient.py`). The foot of 🝫 went, as the level bowl makes it.
 
+## 17. The square root on web pages, 2 January 2027
+
+✅ **Roger** saw that the root sign and the bar of an equation did not join, and asked for the gap and the step in height to be fixed.
+
+💡 Claude's choice: the sign in Arbux Math ends at the top of its long stroke, and its width ends there too. A short bar of its own always showed as a step in Chrome, which centres the bar of a root on the top of the sign. Firefox and Safari have not been tried.
+
 ## Where the exact numbers live
 
 | Topic | File |

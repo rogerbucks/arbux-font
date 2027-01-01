@@ -7,6 +7,7 @@ What changed in each release. `tools/build_release.py` copies the section for th
 - **Cyrillic ы, Ы, ӹ and Ӹ:** clear room between the bowl and the bar, which nearly touched (Arbux Mono Italic joined them in ExtraBold).
 - **Cyrillic б** has an upright stem out of the oval and a bar that lifts at its end, so that it is no longer taken for 6.
 - **Alchemy signs 🜆 🜇 🝈 🝫 🝬:** the round part runs on from the top bar without a lump.
+- **Arbux Math, square roots:** the root sign has lost its short top bar and runs straight into the bar of the equation, which left a gap and a step on web pages.
 
 ## 0.600
 
