@@ -3,7 +3,7 @@
 The rules in force, one line each. If the fonts and this page disagree, one of them is wrong: fix it or ask Roger.
 Why each rule exists, when it was decided and what was tried before: [design-history.md](design-history.md).
 
-**Last updated:** 31 December 2026. Numbers are thousandths of the text size unless they say px.
+**Last updated:** 1 January 2027. Numbers are thousandths of the text size unless they say px.
 
 | Label | Meaning |
 |---|---|
@@ -20,6 +20,14 @@ Why each rule exists, when it was decided and what was tried before: [design-his
 - **Original:** nothing is copied from another font.
 
 ## 2. Priorities, in order
+
+✅ **Principle: native readers come first** (Roger, 1 January 2027). Text in any language must read naturally and easily to the people who grew up reading it.
+It holds for every priority below. In practice (💡):
+
+- Each script follows its own conventions. Scripts share a look, so that they go together on a page, but no script is drawn by the rules of Latin where that makes it harder to read.
+- Where a language or country has its own form of a letter, its readers get that form.
+- If the Arbux look and a native reader's ease of reading clash, the reader wins.
+- People who read the language judge it. Computer checks don't replace them.
 
 ✅ When two rules clash, the higher one wins.
 

@@ -697,6 +697,13 @@ ExtraBold of Joined had a stroke of 118 and the overseas previews one of 128, be
 - **Chinese** stays at 128. With 148 about half of a sample of 160 characters closed up or had parts run together, simple characters as often as dense ones.
 - The weight axis of each script bends at 700, so that Bold keeps the stroke of 114.
 
+## 15. Native readers come first, 1 January 2027
+
+✅ **Roger:** "Make native language understandability a principle please". It came up with the Cyrillic б, which looked like a 6, and ы, whose two parts nearly touched.
+Roger also asked for a review of Cyrillic "rather than reusing the latin design system. They should be compatible but not hinder native language user's reading."
+
+💡 Claude chose the wording and the place: above the priorities in section 2 of the design spec, because it holds for all of them. It changes no letter by itself. The work it leads to is in the issues.
+
 ## Where the exact numbers live
 
 | Topic | File |

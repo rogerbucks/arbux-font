@@ -3,6 +3,7 @@ Original open font family: Arbux Sans, Mono, Easy Read, Narrow, Math, Joined, Mi
 
 ## Where decisions live
 - Design rules in force: `docs/design-spec.md`; why, when and what was tried: `docs/design-history.md`; the rules behind the letters, with pictures: `docs/design-language.md`. Only Roger changes rows marked Roger. Update both in the same pull request as any font change.
+- Native readers come first (`docs/design-spec.md`, section 2): before drawing or changing a letter of any script, check how its own readers write and print it, and whether a country or language has a form of its own.
 - File size and speed: `docs/optimisation-standard.md`
 - Traps, build times and shortcuts: `docs/working-notes.md`. Trial code for unfinished work: `workshop/README.md`
 - Outstanding work: GitHub issues, in the milestones Next version, 1.0 and Later. Open one, with a "Done when" line, for anything found and not fixed. Put `Fixes #<number>` in the pull request that finishes it.

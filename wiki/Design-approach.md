@@ -1,5 +1,9 @@
 The [design spec](https://github.com/rogerbucks/arbux-font/blob/main/docs/design-spec.md) holds every rule, and says who decided it. This page is the short version.
 
+## Native readers come first
+
+Text in any language must read naturally and easily to the people who grew up reading it. Each script follows its own conventions. They share a look, but if that look makes reading harder, the reader wins.
+
 ## Priorities, in order
 
 When two rules clash, the higher one wins.
