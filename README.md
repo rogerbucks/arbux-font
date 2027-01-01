@@ -96,6 +96,16 @@ Arbux Colour is a separate font, so nothing changes unless you ask for it. Its o
 **You can use every font now, previews included.** They are free to download and use. "Preview" means that people have not finished checking a font, so its
 shapes and spacing may still change. Each font reaches 1.0 on its own, Sans and Mono first: [what 1.0 needs](docs/releases.md#what-10-means).
 
+**Try it and tell us, in your browser:**
+
+| | |
+|---|---|
+| [Review the characters](https://arbuxfont.thoughtknot.app/review/) | Look at any character up close and say what should change |
+| [Set the letters your way](https://arbuxfont.thoughtknot.app/reader-test/settings/) | Reading test: move two sliders until reading feels easy |
+| [Which is easiest to read?](https://arbuxfont.thoughtknot.app/reader-test/) | Reading test: read three tiny stories in three styles |
+
+These pages collect nothing. You choose whether to send your answers, as a public GitHub issue that shows your GitHub name.
+
 **Can you help?** [How to help](CONTRIBUTING.md) takes a minute to read. Native readers, dyslexic readers and type designers are what Arbux needs most:
 see [work that is waiting for people](https://github.com/rogerbucks/arbux-font/issues?q=is%3Aissue+is%3Aopen+label%3A%22needs+people%22).
 

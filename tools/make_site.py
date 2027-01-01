@@ -5,14 +5,13 @@
     python3 tools/make_site.py              # build/site/, a few seconds
 
 Every page uses the one set of web fonts in fonts/, so no page has a font inside it and a new release reaches them all. web/arbux.css names
-the fonts for any other page. The reading tests are not linked from anywhere, and ask search engines to stay away, until Roger shares them (#149).
-Nobody's flags are in here: the review page keeps them in the visitor's own browser. .github/workflows/pages.yml publishes it.
+the fonts for any other page. Roger, 2027-01-01: nothing is collected. There is no database, flags and answers stay in the visitor's own browser, and the only way out is a
+GitHub issue that the visitor submits. No page asks for or holds personal details. .github/workflows/pages.yml publishes it.
 """
 import glob, hashlib, os, re, shutil, subprocess, sys, tempfile, urllib.parse
 from fontTools.ttLib import TTFont
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); OUT = f"{ROOT}/build/site"; TESTS = f"{ROOT}/workshop/reader-test"
 LIMIT = 1_000_000_000                       # GitHub's limit for a site
-HIDE = '<meta name="robots" content="noindex">\n'
 read = lambda p: open(p, encoding="utf8").read()
 digest = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
 variable = lambda name, axes="opsz,wght": "fonts/variable/" + urllib.parse.quote(f"{name}[{axes}].woff2")
@@ -48,12 +47,20 @@ def reading_test(source, to, fonts, title, version):
     page = re.sub(r'<meta name="claude:search"[^>]*>\n', "", read(source)); up = "../" * (to.count("/") + 1)
     for mark, (face, path) in fonts.items():
         page = swap(page, f"font-family:{face};font-weight:200 800;src:url(data:font/woff2;base64,%{mark}%)", f"font-family:{face};font-weight:200 800;font-display:block;src:url({up}{path}) format('woff2')")
-    page = swap(page, '<meta name="viewport"', HIDE + '<meta name="viewport"')
     page = swap(page, title, f"{title[:-1]}+', fonts {version}',")             # answers from different fonts must not be mixed up
     faces = [f for f, _ in fonts.values()]
     page = swap(page, "else start();\n", f"""else Promise.all({faces}.map(f=>document.fonts.load('20px '+f))).then(r=>{{if(!r.every(x=>x.length))throw 0;start()}})
  .catch(()=>{{$('view').innerHTML='<h1>The letters did not load</h1><p>Check the connection, then open this page again.</p>'}});\n""")
     write(f"{OUT}/{to}/index.html", page)
+
+
+def check():
+    """Roger, 2027-01-01: no database and no personal details. A page may only fetch the site's own files and may only name GitHub."""
+    for p in glob.glob(f"{OUT}/**/*.html", recursive=True):
+        text = read(p); name = os.path.relpath(p, OUT)
+        for what, bad in (("another site", r"https?://(?!github\.com/rogerbucks/arbux-font)[^\s'\"<]+"), ("a way to send data", r"sendBeacon|XMLHttpRequest|WebSocket|<form|method:\s*'POST"), ("an email address", r"[\w.]+@[\w-]+\.[a-z]{2,}"),
+                          ("a question about the person", r"(?i)how old|your name(?! *,)(?<!GitHub name)|your age|hard work")):
+            if found := re.search(bad, text): sys.exit(f"{name} holds {what}: {found[0]}")
 
 
 def main():
@@ -63,12 +70,13 @@ def main():
     version = f"{TTFont(f'{ROOT}/fonts/variable/ArbuxSans[opsz,wght].woff2', lazy=True)['head'].fontRevision:.3f}"
     review()
     sans, easy = variable("ArbuxSans"), variable("ArbuxEasyRead")
-    reading_test(f"{TESTS}/page.html", "reader-test", {"Sans": ("F0", sans), "Easy": ("F1", easy), "Joined": ("F2", variable("ArbuxJoined", "wght"))}, "'Arbux reader test, version 1',", version)
+    reading_test(f"{TESTS}/page.html", "reader-test", {"Sans": ("F0", sans), "Easy": ("F1", easy), "Joined": ("F2", variable("ArbuxJoined", "wght"))}, "'Arbux reader test, version 2',", version)
     with tempfile.TemporaryDirectory() as tmp:          # Easy Read with a plain a exists only for this test, so it is made from today's fonts
         subprocess.run([sys.executable, f"{TESTS}/settings/make_fonts.py", ROOT, tmp], check=True, stdout=subprocess.DEVNULL)
         os.makedirs(f"{OUT}/reader-test/settings"); shutil.copy(f"{tmp}/EasyPlain.woff2", f"{OUT}/reader-test/settings/")
     reading_test(f"{TESTS}/settings/page.html", "reader-test/settings", {"Sans": ("Sans", sans), "EasyTail": ("Tail", easy), "EasyPlain": ("Plain", "reader-test/settings/EasyPlain.woff2")}, "'Arbux settings test, version '+VERSION,", version)
     write(f"{OUT}/index.html", swap(read(f"{HERE}/site_page.html"), "%VERSION%", version))
+    check()
     files = [p for p in glob.glob(f"{OUT}/**/*", recursive=True) if os.path.isfile(p)]; size = sum(map(os.path.getsize, files))
     if size > LIMIT: sys.exit(f"{size / 1e6:.0f} MB is over GitHub's limit for a site, {LIMIT / 1e6:.0f} MB")
     print(f"Arbux {version}: {len(files)} files, {size / 1e6:.0f} MB in build/site/")

@@ -1,0 +1,24 @@
+# The two reading tests open this form with the answers filled in (workshop/reader-test/). The ids below are used there.
+# It asks for nothing about the person, and please keep it so: the issue is public and shows who sent it.
+name: Reading test answers
+description: Send the answers from one of the reading tests
+title: "Reading test answers"
+labels: [reading test]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. **This is public, and shows your GitHub name.** Please don't add names, ages, health or other private details. For a child, an adult should send it.
+  - type: textarea
+    id: answers
+    attributes:
+      label: Answers
+      description: The test fills this in. If it is empty, paste the answers you copied.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: letters
+    attributes:
+      label: Did any letters look odd or confusing?
+      description: Only about the letters, please

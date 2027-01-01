@@ -90,12 +90,17 @@ in `build/site/` from `build/review/`, `fonts/`, `web/` and `workshop/reader-tes
 |---|---|
 | `/` | A short front page that leads to the review page |
 | `/review/` | The review page for everyone. Flags stay in the visitor's browser. "Send feedback" opens a filled-in GitHub issue |
-| `/reader-test/`, `/reader-test/settings/` | The two reading tests. Nothing links to them and search engines are asked to stay away, until Roger shares them (#149) |
+| `/reader-test/`, `/reader-test/settings/` | The two reading tests (#149) |
 | `/fonts/`, `/web/arbux.css` | The newest web fonts at an address that stays the same |
 
+- ✅ Roger, 2027-01-01: no database and no personal details on these pages; people send feedback through GitHub issues. So the tests no longer ask for an age, whether reading is hard work, or a
+  free note. `tools/make_site.py` stops if a page names another site, can send data, or asks about the person.
+- **How answers arrive:** the page fills in a form on GitHub and the visitor submits it. Characters use `.github/ISSUE_TEMPLATE/font-feedback.yml` and go on the board. Reading tests use
+  `reading-test.yml`, with the label "reading test", and stay off the board. Someone without an account copies the answers and gives them to whoever sent the link.
+- **Address:** arbuxfont.thoughtknot.app (Roger, 2027-01-01). The README links to it.
 - **Once:** Settings, Pages, Source: GitHub Actions. Only Roger can do this, and until then a run stops at its last step. Everything on the site is public.
 - All links inside the site are relative, so it also works at an address of its own.
-- The answers of a reading test name the version of the fonts, because a release can change the letters between two readers.
+- The answers name the version of the fonts, because a release can change the letters between two readers.
 - Flags that Roger made on his private page are not in the files, so they can't reach the site.
 
 ## The previews

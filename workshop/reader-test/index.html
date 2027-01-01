@@ -33,7 +33,8 @@ input[type=radio]{width:22px;height:22px;margin:0;accent-color:var(--act)}
 .same{border-top:2px solid var(--line);padding:16px 0}.same:first-child{border:0;padding-top:0}.same:last-child{padding-bottom:0}.same p{margin:0;font-size:24px}.same b{font-size:16px}
 textarea{display:block;width:100%;min-height:90px;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;margin:8px 0 24px}
 nav{display:flex;flex-wrap:wrap;gap:12px}nav button,.act{min-height:54px;padding:10px 26px;border-radius:12px;border:2px solid var(--act);background:none}
-.act{background:var(--act)!important;color:var(--on);font-weight:700}.quiet{border-color:transparent!important;text-decoration:underline;margin-left:auto;padding-inline:8px!important}
+.act{background:var(--act)!important;color:var(--on);font-weight:700}a.act{display:inline-flex;align-items:center;text-decoration:none}.copy{min-height:54px;padding:10px 26px;border-radius:12px;border:2px solid var(--act);background:none}
+.quiet{border-color:transparent!important;text-decoration:underline;margin-left:auto;padding-inline:8px!important}
 :focus-visible{outline:4px solid var(--act);outline-offset:3px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 Verdana,"DejaVu Sans",sans-serif;margin:0}
 </style></head><body><main><div id="bar" role="progressbar" aria-label="How far through" aria-valuemin="0" aria-valuemax="9"><i></i></div><div id="view"></div><nav id="nav"></nav></main>
@@ -46,7 +47,7 @@ const STORIES=[
 const HUNTS=[['bad','dad','pad','had'],['bay','day','pay','hay'],['bug','dug','pug','hug']];
 const GRID=[1,0,2,3,0,1,1,2,0,3,1,0];
 const ORDERS=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
-const SAME='The brown dog jumped up and barked at a big purple bird.',KEY='arbux-reader-test-1',LAST=9;
+const SAME='The brown dog jumped up and barked at a big purple bird.',KEY='arbux-reader-test-2',LAST=9;
 const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n);
 const fresh=()=>({step:0,order:ORDERS[rnd(6)],shift:rnd(3),trip:[{},{},{}],hunt:[{},{},{}],a:{}});
 let st=fresh();
@@ -55,6 +56,8 @@ const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const story=n=>(st.order[n]+st.shift)%3;
 const radios=(id,q,opts)=>`<fieldset><legend>${q}</legend><div class="pick">${opts.map((o,i)=>`<label for="${id}-${i}"><input type="radio" id="${id}-${i}" name="${id}" value="${o}"${st.a[id]===o?' checked':''}>${o}</label>`).join('')}</div></fieldset>`;
 const book=`<svg viewBox="0 0 420 190" aria-hidden="true"><path d="M20 168Q115 140 210 172Q305 140 400 168V40Q305 12 210 44Q115 12 20 40Z" fill="#16204a"/><path d="M32 154Q120 128 210 160V46Q120 12 32 40Z" fill="#fffdf5"/><path d="M388 154Q300 128 210 160V46Q300 12 388 40Z" fill="#f3ecd2"/><g fill="none" stroke="#16204a" stroke-width="6" stroke-linecap="round"><path d="M56 62Q118 44 184 70M56 86Q118 68 184 94M56 110Q100 97 146 105"/><path d="M236 70Q302 44 364 62M236 94Q302 68 364 86M236 118Q280 100 324 103"/></g><path d="M330 22V84L343 72L356 84V26Q343 23 330 22Z" fill="#e4472f"/></svg>`;
+const FORM='https://github.com/rogerbucks/arbux-font/issues/new?';
+const end=()=>`<h1 tabindex="-1">Thank you!</h1><p>Nothing has been sent. Your answers are only in this browser.</p><p><a class="act" id="send" target="_blank" rel="noopener" href="${esc(FORM+new URLSearchParams({template:'reading-test.yml',title:'Reading test: which is easiest',answers:report()}))}">Send on GitHub</a></p><p>It opens a form with your answers filled in. You need a free GitHub account, and you press the last button yourself. <b>Anyone can read what you send, and it shows your GitHub name.</b> For a child, an adult should send it.</p><p><b>No account?</b> Copy the answers and give them to the person who sent you this link.</p><p><button class="copy" id="copy">Copy the answers</button> <span id="said" role="status"></span></p><div class="card"><pre id="out">${esc(report())}</pre></div>`;
 const views=()=>{
  const s=st.step;
  if(s===0)return book+`<h1 tabindex="-1">Which is easiest to read?</h1><p>You will see three styles of writing. Read a tiny story in each one, find some words, then tell us which was easiest.</p><ul><li>This tests the letters. It does not test you.</li><li>There is no clock. Take as long as you like.</li><li>It is fine to read out loud, skip a part or stop.</li></ul><p><b>Helping a child?</b> Read the instructions to them, but let them read the stories. Try not to say which style you like. We don't ask for names.</p>`;
@@ -63,14 +66,14 @@ const views=()=>{
   const h=HUNTS[p];return `<h1 tabindex="-1">${NTH[n]} style: word hunt</h1><p>Tap every word that is the same as this one:</p><p class="goal s${f}">${h[0]}</p><div class="card hunt s${f}">${GRID.map((g,i)=>`<button data-k="hunt" data-n="${n}" data-i="${i}" aria-pressed="${!!st.hunt[n][i]}">${h[g]}</button>`).join('')}</div>`}
  const opts=[...NTH,'All the same'];
  if(s===7)return `<h1 tabindex="-1">Now compare all three</h1><div class="card">${st.order.map((f,n)=>`<div class="same"><b>${NTH[n]}</b><p class="s${f}">${SAME}</p></div>`).join('')}</div>${radios('easiest','Which is easiest to read?',opts)}${radios('hardest','Which is hardest to read?',opts)}${radios('book','Which would you pick for a whole book?',[...NTH,'None of them'])}`;
- if(s===8)return `<h1 tabindex="-1">Last questions</h1><p>You can skip any of these. Please don't write your name.</p>${radios('age','How old is the reader?',['Under 8','8 to 11','12 to 17','18 or over'])}${radios('effort','Is reading often hard work?',['Yes','Sometimes','No','Rather not say'])}${radios('how','How did you read the stories?',['On my own','With help'])}<label for="note"><b>Did any letters look odd or confusing?</b></label><textarea id="note">${esc(st.a.note||'')}</textarea>`;
- return `<h1 tabindex="-1">Thank you!</h1><p>Copy the answers and send them to the person who gave you this link. Nothing is sent by itself.</p><p><button class="act" id="copy">Copy the answers</button> <span id="said" role="status"></span></p><div class="card"><pre id="out">${esc(report())}</pre></div>`};
+ if(s===8)return `<h1 tabindex="-1">One last question</h1><p>You can skip it.</p>${radios('how','How did you read the stories?',['On my own','With help'])}`;
+ return end()};
 const report=()=>{
  const name=v=>NTH.includes(v)?FONTS[st.order[NTH.indexOf(v)]]:v||'no answer';
- const L=['Arbux reader test, version 1','Order shown: '+st.order.map(f=>FONTS[f]).join(', ')];
+ const L=['Arbux reader test, version 2','Order shown: '+st.order.map(f=>FONTS[f]).join(', ')];
  st.order.forEach((f,n)=>{const p=story(n),w=STORIES[p][1].split(' '),bad=w.filter((_,i)=>st.trip[n][i]),taps=GRID.filter((_,i)=>st.hunt[n][i]),hit=taps.filter(g=>!g).length,miss=taps.filter(g=>g).map(g=>HUNTS[p][g]);
   L.push('',FONTS[f]+' (story: '+STORIES[p][0]+')','Felt: '+(st.a['feel'+n]||'no answer'),'Hard words: '+(bad.length?bad.length+' of '+w.length+' ('+bad.join(' ')+')':'none marked'),'Word hunt: '+(taps.length?`found ${hit} of ${GRID.filter(g=>!g).length}, wrong taps ${miss.length}${miss.length?' ('+HUNTS[p][0]+' mixed up with '+miss.join(', ')+')':''}`:'not done'))});
- L.push('','Easiest: '+name(st.a.easiest),'Hardest: '+name(st.a.hardest),'For a whole book: '+name(st.a.book),'Age: '+(st.a.age||'no answer'),'Reading is often hard work: '+(st.a.effort||'no answer'),'Read: '+(st.a.how||'no answer'),'Odd letters: '+((st.a.note||'').trim()||'none given'));
+ L.push('','Easiest: '+name(st.a.easiest),'Hardest: '+name(st.a.hardest),'For a whole book: '+name(st.a.book),'Read: '+(st.a.how||'no answer'));
  return L.join('\n')};
 const show=focus=>{const s=st.step;$('view').innerHTML=views();$('bar').firstElementChild.style.width=s/LAST*100+'%';$('bar').setAttribute('aria-valuenow',s);
  $('nav').innerHTML=s===LAST?'<button id="back">Back</button><button id="again">Start again for another reader</button>':`${s?'<button id="back">Back</button>':''}<button class="act" id="next">${s?'Next':'Start'}</button>${s&&s<8?'<button class="quiet" id="stop">Stop early</button>':''}`;
