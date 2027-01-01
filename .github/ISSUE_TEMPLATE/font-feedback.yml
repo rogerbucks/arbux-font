@@ -1,0 +1,36 @@
+# The public review page opens this form, filled in: "Send feedback" in tools/review_page.html uses the ids below.
+# The assessing label puts the issue on the project board (project-status.yml), then is removed.
+name: Feedback on a character
+description: Something in an Arbux font that should change
+title: "Feedback: "
+labels: [letters, assessing]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. **This is public, and shows your GitHub name.** Please leave out private details.
+  - type: input
+    id: character
+    attributes:
+      label: Character
+      description: The character itself, with its code or name if you know it
+    validations:
+      required: true
+  - type: input
+    id: font
+    attributes:
+      label: Font and weight
+      placeholder: Sans, Regular
+  - type: input
+    id: reasons
+    attributes:
+      label: What is wrong
+      placeholder: Shape, Too thick, Spacing
+  - type: textarea
+    id: note
+    attributes:
+      label: What should change?
+  - type: input
+    id: version
+    attributes:
+      label: Version
