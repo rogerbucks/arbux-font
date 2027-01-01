@@ -81,6 +81,23 @@ For before and after, keep a copy of the `fonts/` of the page Roger looked at (p
 Declaration of Human Rights in 529 languages and 37 writing systems from the open source package [udhr](https://www.npmjs.com/package/udhr) (MIT licence) and writes `texts/`. Claude chose it: no book is free in
 nearly as many languages. It is not in the repository or in any font download. It holds 658 of the 10,309 characters of the main fonts (hidden ones included; 9,954 of them can be seen); the page lists the rest by group. Publish `texts/` with the fonts.
 
+## The website
+
+Roger, 2027-01-01, asked for the review page and the reading tests to be online, with the newest web fonts linked instead of embedded. `tools/make_site.py` puts the site together
+in `build/site/` from `build/review/`, `fonts/`, `web/` and `workshop/reader-test/`: about 217 MB, and GitHub allows 1 GB. The Website workflow publishes it from `main` after each release, or when run by hand.
+
+| Address on the site | What |
+|---|---|
+| `/` | A short front page that leads to the review page |
+| `/review/` | The review page for everyone. Flags stay in the visitor's browser. "Send feedback" opens a filled-in GitHub issue |
+| `/reader-test/`, `/reader-test/settings/` | The two reading tests. Nothing links to them and search engines are asked to stay away, until Roger shares them (#149) |
+| `/fonts/`, `/web/arbux.css` | The newest web fonts at an address that stays the same |
+
+- **Once:** Settings, Pages, Source: GitHub Actions. Only Roger can do this, and until then a run stops at its last step. Everything on the site is public.
+- All links inside the site are relative, so it also works at an address of its own.
+- The answers of a reading test name the version of the fonts, because a release can change the letters between two readers.
+- Flags that Roger made on his private page are not in the files, so they can't reach the site.
+
 ## The previews
 
 ✅ Roger, 2026-12-27: overseas previews go into the release as three separate downloads, clearly marked, and the main fonts stay as they are.

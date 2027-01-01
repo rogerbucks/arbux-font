@@ -26,7 +26,7 @@ def swaps(font, tag):
 src = lambda n: cut(TTFont(f"{repo}/fonts/variable/{n}[opsz,wght].woff2"))
 sans, tail, plain = src("ArbuxSans"), src("ArbuxEasyRead"), src("ArbuxSans")
 easy = {**swaps(plain, "ss01"), **swaps(plain, "ss02")}
-assert {"a", "d", "q"} <= set(easy), easy
+assert {"a", "d"} <= set(easy), easy                                     # the q of Sans is already the easy one (#313)
 for t in plain["cmap"].tables:
     if t.isUnicode():
         t.cmap.update({u: easy[g] for u, g in t.cmap.items() if g in easy})
@@ -43,5 +43,6 @@ for at in ({"wght": 400, "opsz": 16}, {"wght": 700, "opsz": 11}):         # noth
         if any(abs(p - q) > 1 for p, q in zip(*boxes)):
             diff.append((chr(u), boxes))
     print(at, "differ:", diff)
+    assert {c for c, _ in diff} <= set("aá"), "more than the a differs"
 for f, n in ((sans, "Sans"), (tail, "EasyTail"), (plain, "EasyPlain")):
     f.flavor = "woff2"; f.save(f"{out}/{n}.woff2")

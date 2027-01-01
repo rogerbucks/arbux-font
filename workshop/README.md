@@ -13,3 +13,5 @@ The fonts in `reader-test/` are copies from 0.300, and those in `reader-test/set
 
 The **character review page** is not here, because it is over 200 MB when finished. `tools/make_review_page.py` makes it (`docs/releases.md`, "The review page"). To include the
 two handwriting trials, add `--hand workshop/joined/styles`. What is left to review: [#374](https://github.com/rogerbucks/arbux-font/issues/374).
+
+The website has both reading tests too, with the fonts of the newest release instead of the ones here: `docs/releases.md`, "The website".
