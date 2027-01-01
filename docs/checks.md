@@ -40,7 +40,7 @@ sums up the rest. The repository's rules require it before a merge.
 
 | Workflow | What it does | When |
 |---|---|---|
-| `previews.yml` | Builds the overseas scripts that changed and publishes them as downloads ([releases.md](releases.md#between-releases)) | Every night at 5 am in Brisbane, or by hand |
+| `previews.yml` | Builds the overseas scripts that changed and publishes them as downloads, keeping only the newest set ([releases.md](releases.md#between-releases)) | Every night at 5 am in Brisbane, or by hand |
 | `release.yml` | Builds a release, checks it and leaves a draft ([releases.md](releases.md#making-a-release)) | By hand. As a dry run on pull requests that change the release tools |
 | `wiki.yml` | Copies the `wiki` folder to the GitHub wiki | When a change to it reaches `main` |
 | `project-status.yml` | Moves issues along on the project board: a linked pull request puts one in progress, closing it makes it done | On those events, and every 15 minutes |

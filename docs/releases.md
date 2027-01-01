@@ -97,7 +97,8 @@ The release workflow installs every variable font, previews included, on a Mac a
 [all sets](https://github.com/rogerbucks/arbux-font/releases?q=previews). Each is a release of its own, tagged `previews-<date>` and marked as a pre-release,
 so "latest release" stays the main fonts. It has every font as a file, three zips, and the commit it was built from.
 
-Nothing deletes old sets. Anyone who can edit releases may delete them, except the newest: the tools and the next set start from it.
+✅ Roger, 2027-01-01: only the newest set is kept. Once a new set is complete and published, the same run deletes the older ones. It never touches the main
+releases, and on a night without a new set it deletes nothing. Never delete the newest set by hand: the tools and the next set start from it.
 GitHub [sets no limit](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) on the total size of a release or on downloads.
 
 ## Locked releases

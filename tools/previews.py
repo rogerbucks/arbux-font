@@ -8,10 +8,10 @@
 
     python3 tools/previews.py plan [--all]           # which scripts to build again, shared out over a number of machines
     python3 tools/previews.py pack <folder>          # the newest set with the new fonts from the folder: build/previews-set/
-    python3 tools/previews.py publish                # puts that on the Releases page, if any font differs from the newest set
+    python3 tools/previews.py publish                # puts that on the Releases page, if any font differs from the newest set, and deletes the older sets
 
 A set is a release of its own, tagged previews-<date>, with one file for each font and three zips. It says from which commit it was built.
-A published set is locked, so a new one never changes an old one. Old sets can be deleted: any set can be built again from its commit.
+A published set is locked, so a new one never changes an old one. Only the newest is kept: any set can be built again from its commit.
 """
 import concurrent.futures, datetime, glob, hashlib, json, os, re, shutil, subprocess, sys, time, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -35,15 +35,20 @@ def fetch(url, tries=4):
             time.sleep(5 * 2 ** n)
 
 
-def newest():
-    """The newest published set, or None."""
+def published():
+    """Every published set."""
+    sets = []
     for page in range(1, 11):
         found = json.loads(fetch(f"https://api.github.com/repos/{REPO}/releases?per_page=100&page={page}"))
-        sets = [r for r in found if r["tag_name"].startswith(TAG) and not r["draft"]]
-        if sets:
-            return max(sets, key=lambda r: r["published_at"])
+        sets += [r for r in found if r["tag_name"].startswith(TAG) and not r["draft"]]
         if len(found) < 100:
-            return None
+            break
+    return sets
+
+
+def newest():
+    """The newest published set, or None."""
+    return max(published(), key=lambda r: r["published_at"], default=None)
 
 
 def commit(release):
@@ -160,6 +165,17 @@ def gh(*args, tries=1):
     sys.exit(f"gh {' '.join(args[:3])} failed")
 
 
+def clean(tag):
+    """Delete the sets older than the one just published. Main releases and drafts are never touched, and nothing is deleted unless that set is the newest."""
+    sets = [r for r in published() if r["prerelease"] and re.fullmatch(TAG + r"\d{4}-\d\d-\d\d([.]\d+)?", r["tag_name"])]
+    last = max(sets, key=lambda r: r["published_at"], default=None)
+    if not last or last["tag_name"] != tag:
+        sys.exit(f"{tag} is published, but GitHub does not list it as the newest set, so no older set was deleted")
+    for r in sets:
+        if r["published_at"] < last["published_at"]:        # its tag stays, so the commit it was built from can still be found
+            gh("api", "-X", "DELETE", f"repos/{REPO}/releases/{r['id']}", tries=3); print(f"Deleted the older set {r['tag_name']}")
+
+
 def publish():
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip(); last = newest(); text = f"{ROOT}/build/previews-notes.md"
     if last and not open(f"{SET}/changed.txt").read():      # the same fonts: note that they are up to date, so that nobody builds them again tomorrow
@@ -182,6 +198,7 @@ def publish():
     if there != {os.path.basename(p): os.path.getsize(p) for p in files}:
         sys.exit(f"{tag} is not complete, so it stays a draft")
     gh("release", "edit", tag, "--repo", REPO, "--draft=false", "--prerelease", "--latest=false"); print(f"Published: https://github.com/{REPO}/releases/tag/{tag}")
+    clean(tag)
 
 
 def main(args):
