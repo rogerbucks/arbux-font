@@ -20,8 +20,7 @@ Roger, 2026-12-28: the upright, narrower letters of semi-joined school handwriti
 
     python3 tools/build_joined.py       # after build_var.py
 """
-import math
-import numpy as np, os, re, sys, unicodedata
+import math, os, re, sys, unicodedata
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(__file__))
 from fontTools import subset, varLib
@@ -126,16 +125,9 @@ class Stroke:
             (a, b), (c, d) = t[at(i - 3)], t[at(i + 3)]; turn = math.atan2(a * d - b * c, a * c + b * d) * sign
             way = sum(math.dist(pts[at(j)], pts[at(j + 1)]) for j in range(i - 3, i + 3))
             limit.append(ROOM * way / turn if turn > 1e-3 else 1e6)
-        def around(reach):                                    # for each point, the points within reach of it (in arrays: this was a third of the build)
-            j = np.arange(n)[:, None] + np.arange(-reach, reach + 1)
-            return j % (n - 1) if self.ring else np.clip(j, 0, n - 1)
-        width = np.array(half, float)
-        low = np.minimum(width, np.array(limit)[around(14)].min(1))
-        ends = 1 if self.ring else np.minimum(1, np.minimum(np.arange(n) / 30, (n - 1 - np.arange(n)) / 30))
-        cut = (width - low) * ends                           # nothing at the ends, which are round
-        if not cut.max() > 0:
-            return half
-        return (width - np.cumsum(cut[around(20)], axis=1)[:, -1] / 41).tolist()          # cumsum adds in the order of sum()
+        low = [min(h, min(limit[at(j)] for j in range(i - 14, i + 15))) for i, h in enumerate(half)]
+        cut = [(h - v) * (1 if self.ring else min(1, i / 30, (n - 1 - i) / 30)) for i, (h, v) in enumerate(zip(half, low))]         # nothing at the ends, which are round
+        return [h - sum(cut[at(j)] for j in range(i - 20, i + 21)) / 41 for i, h in enumerate(half)] if max(cut) > 0 else half
 
     def outline(self, w, thin, key=None, flat=0):
         """Contours at half width w, before slanting. key: which stroke of which letter this is. The number of points never depends on the weight."""
