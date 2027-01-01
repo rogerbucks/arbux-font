@@ -81,6 +81,28 @@ For before and after, keep a copy of the `fonts/` of the page Roger looked at (p
 Declaration of Human Rights in 529 languages and 37 writing systems from the open source package [udhr](https://www.npmjs.com/package/udhr) (MIT licence) and writes `texts/`. Claude chose it: no book is free in
 nearly as many languages. It is not in the repository or in any font download. It holds 658 of the 10,309 characters of the main fonts (hidden ones included; 9,954 of them can be seen); the page lists the rest by group. Publish `texts/` with the fonts.
 
+## The website
+
+Roger, 2027-01-01, asked for the review page and the reading tests to be online, with the newest web fonts linked instead of embedded. `tools/make_site.py` puts the site together
+in `build/site/` from `build/review/`, `fonts/`, `web/` and `workshop/reader-test/`: about 217 MB, and GitHub allows 1 GB. The Website workflow publishes it from `main` after each release, or when run by hand.
+
+| Address on the site | What |
+|---|---|
+| `/` | A short front page that leads to the review page |
+| `/review/` | The review page for everyone. Flags stay in the visitor's browser. "Send feedback" opens a filled-in GitHub issue |
+| `/reader-test/`, `/reader-test/settings/` | The two reading tests (#149) |
+| `/fonts/`, `/web/arbux.css` | The newest web fonts at an address that stays the same |
+
+- ✅ Roger, 2027-01-01: no database and no personal details on these pages; people send feedback through GitHub issues. So the tests no longer ask for an age, whether reading is hard work, or a
+  free note. `tools/make_site.py` stops if a page names another site, can send data, or asks about the person.
+- **How answers arrive:** the page fills in a form on GitHub and the visitor submits it. Characters use `.github/ISSUE_TEMPLATE/font-feedback.yml` and go on the board. Reading tests use
+  `reading-test.yml`, with the label "reading test", and stay off the board. Someone without an account copies the answers and gives them to whoever sent the link.
+- **Address:** arbuxfont.thoughtknot.app (Roger, 2027-01-01). The README links to it.
+- **Once:** Settings, Pages, Source: GitHub Actions. Only Roger can do this, and until then a run stops at its last step. Everything on the site is public.
+- All links inside the site are relative, so it also works at an address of its own.
+- The answers name the version of the fonts, because a release can change the letters between two readers.
+- Flags that Roger made on his private page are not in the files, so they can't reach the site.
+
 ## The previews
 
 ✅ Roger, 2026-12-27: overseas previews go into the release as three separate downloads, clearly marked, and the main fonts stay as they are.
@@ -97,7 +119,8 @@ The release workflow installs every variable font, previews included, on a Mac a
 [all sets](https://github.com/rogerbucks/arbux-font/releases?q=previews). Each is a release of its own, tagged `previews-<date>` and marked as a pre-release,
 so "latest release" stays the main fonts. It has every font as a file, three zips, and the commit it was built from.
 
-Nothing deletes old sets. Anyone who can edit releases may delete them, except the newest: the tools and the next set start from it.
+✅ Roger, 2027-01-01: only the newest set is kept. Once a new set is complete and published, the same run deletes the older ones. It never touches the main
+releases, and on a night without a new set it deletes nothing. Never delete the newest set by hand: the tools and the next set start from it.
 GitHub [sets no limit](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) on the total size of a release or on downloads.
 
 ## Locked releases

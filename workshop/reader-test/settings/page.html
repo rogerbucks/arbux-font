@@ -33,7 +33,8 @@ input[type=radio]{width:22px;height:22px;margin:0;accent-color:var(--act)}
 .same{border-top:2px solid var(--line);padding:16px 0}.same:first-child{border:0;padding-top:0}.same:last-child{padding-bottom:0}.same p{margin:0;font-size:24px}.same b{font-size:16px}
 textarea{display:block;width:100%;min-height:90px;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;margin:8px 0 24px}
 nav{display:flex;flex-wrap:wrap;gap:12px}nav button,.act{min-height:54px;padding:10px 26px;border-radius:12px;border:2px solid var(--act);background:none}
-.act{background:var(--act)!important;color:var(--on);font-weight:700}.quiet{border-color:transparent!important;text-decoration:underline;margin-left:auto;padding-inline:8px!important}
+.act{background:var(--act)!important;color:var(--on);font-weight:700}a.act{display:inline-flex;align-items:center;text-decoration:none}.copy{min-height:54px;padding:10px 26px;border-radius:12px;border:2px solid var(--act);background:none}
+.quiet{border-color:transparent!important;text-decoration:underline;margin-left:auto;padding-inline:8px!important}
 :focus-visible{outline:4px solid var(--act);outline-offset:3px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 Verdana,"DejaVu Sans",sans-serif;margin:0}
 .sans{font-family:Sans}.tail{font-family:Tail}.plain{font-family:Plain}
@@ -51,8 +52,8 @@ input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var
 </style></head><body><main><div id="bar" role="progressbar" aria-label="How far through" aria-valuemin="0"><i></i></div><div id="view"></div><nav id="nav"></nav></main>
 <script>{
 // PAIRS shows the word pairs. The fonts have the kerning of pull request 166.
-const PAIRS=true,VERSION='4',KEY='arbux-settings-test-4';
-const NORMAL={w:400,s:0},STEPS=['intro','big','small','big2','small2','check','checkSmall','huntA','huntB','compare','pairs','about','end'],LAST=STEPS.length-1;
+const PAIRS=true,VERSION='5',KEY='arbux-settings-test-5';
+const NORMAL={w:400,s:0},STEPS=['intro','big','small','big2','small2','check','checkSmall','huntA','huntB','compare','pairs','end'],LAST=STEPS.length-1;
 const STORY=['Ben put his old boat on the pond. A big duck paddled by and dipped its head. Then a gust of wind pushed the boat to the far side.','Dad and Poppy baked bread on a wet day. An hour later the dough had pushed the cloth right off the top! They put it in the hot oven.','Abdul built a den behind the shed. At dusk a brown toad hopped in and sat by his boot. It puffed up, blinked and went to sleep.','Poppy found a plain brown box by the pond. She pulled the lid up and a big blue ball popped out. It bounced down the path and off into the dark.'];
 const HUNTS=[['cat','cot'],['hat','hot']],GRID=[1,0,1,1,0,0,1,0,1,0,1,0];
 const DUELS=[['Reading',-25],['T-shirt','k'],['Handgloves',25],['\u201cTo Ava\u201d','k'],['Dvo\u0159\u00e1k',-25],['1,048',25],['Yes \u2013 To','k'],['T-bone','k'],['Reading',25],['Handgloves',-25],['LAVA','k'],['\u201cAva\u201d','k']];
@@ -77,6 +78,8 @@ const duel=()=>{const i=st.duel.length;if(!PAIRS)return `<h1 tabindex="-1">Word 
  const [t,o]=DUELS[i],alt=o==='k'?'font-kerning:none':`letter-spacing:${o/1000}em`,b=ours=>`<button data-pick="${ours?'ours':'other'}" style="${ours?'':alt}">${t}</button>`;
  return `<h1 tabindex="-1">Which looks better?</h1><p>Pair ${i+1} of ${DUELS.length}. Tap the word with the more even gaps. Go with your first feeling.</p><div class="duel">${b(st.ours[i])}${b(!st.ours[i])}</div><button class="same-btn" data-pick="same">No difference</button>`};
 const check=(id,k,px,t,first,h)=>{const p=d=>`<p class="sans" style="font-size:${px}px;line-height:1.6;${look(d)}">${t}</p>`,m=p(chosen(k)),n=p(NORMAL);return `<h1 tabindex="-1">${h}</h1><p>Both say the same thing.</p>`+two(id,'Which is easier?',first?m:n,first?n:m)};
+const FORM='https://github.com/rogerbucks/arbux-font/issues/new?';
+const end=()=>`<h1 tabindex="-1">Thank you!</h1><p>Nothing has been sent. Your answers are only in this browser.</p><p><a class="act" id="send" target="_blank" rel="noopener" href="${esc(FORM+new URLSearchParams({template:'reading-test.yml',title:'Reading test: set the letters',answers:report()}))}">Send on GitHub</a></p><p>It opens a form with your answers filled in. You need a free GitHub account, and you press the last button yourself. <b>Anyone can read what you send, and it shows your GitHub name.</b> For a child, an adult should send it.</p><p><b>No account?</b> Copy the answers and give them to the person who sent you this link.</p><p><button class="copy" id="copy">Copy the answers</button> <span id="said" role="status"></span></p><div class="card"><pre id="out">${esc(report())}</pre></div>`;
 const views={
  intro:()=>book+`<h1 tabindex="-1">Set the letters your way</h1><p>Move two sliders until the letters feel easy to read. You do it twice, to be sure. Then find some words and compare a few letters.</p><ul><li>This tests the letters. It does not test you.</li><li>There is no clock. Take as long as you like.</li><li>It is fine to skip a part or stop.</li></ul><p><b>Helping a child?</b> Read the instructions to them, but let them choose. We don't ask for names.</p>`,
  big:()=>dials('big','Make this easy to read','Move both sliders, one at a time. Go all the way to both ends first, then stop where reading feels easiest.',20,STORY[0]),
@@ -88,8 +91,7 @@ const views={
  huntA:()=>hunt(0),huntB:()=>hunt(1),
  compare:()=>{const p=f=>`<p class="${f}" style="font-size:24px;line-height:1.6">A black cat sat on a hot mat and ate a bag of oats.</p>`;return `<h1 tabindex="-1">Look at the letter a</h1><p>The letter a is a little different in these two.</p>`+two('aEasier','Which is easier to read?',p(st.tailTop?'tail':'plain'),p(st.tailTop?'plain':'tail'))+radios('aNicer','Which a do you like more?',['First','Second','No difference'])},
  pairs:duel,
- about:()=>`<h1 tabindex="-1">Last questions</h1><p>You can skip any of these. Your age group and the reading question stay out of your answers unless you add them on the next page. Please don't write your name.</p>${radios('age','How old is the reader?',['Under 8','8 to 11','12 to 17','18 or over'])}${radios('effort','Is reading often hard work?',['Yes','Sometimes','No','Rather not say'])}<label for="note"><b>Anything else about the letters?</b></label><textarea id="note">${esc(st.a.note||'')}</textarea>`,
- end:()=>`<h1 tabindex="-1">Thank you!</h1><p>Nothing is sent by itself. Copy the answers, then:</p><ul><li><b>If someone gave you this link:</b> send the answers to them.</li><li><b>If you found it on GitHub:</b> paste them as a comment on <a href="https://github.com/rogerbucks/arbux-font/issues/149" target="_blank" rel="noopener">the Arbux reading test page</a>. You need a GitHub account. <b>Anyone can read what you post there, and it shows your GitHub name.</b> For a child, an adult should post.</li></ul>${st.a.age||st.a.effort?`<label class="tick" for="include"><input type="checkbox" id="include"${st.a.include?' checked':''}> <span>Add my age group and whether reading is hard work. Leave this off if you will post in public.</span></label>`:''}<p>Check the text below for anything private before you send it.</p><p><button class="act" id="copy">Copy the answers</button> <span id="said" role="status"></span></p><div class="card"><pre id="out">${esc(report())}</pre></div>`};
+ end};
 const report=()=>{
  const no='no answer',signed=n=>(n>0?'+':'')+n;
  const part=(k,d,from,f)=>{const v=mid(k,d);return v===null?'not moved':`${f(v)} (${[st[k],st[k+'2']].map(x=>x['m'+d]?`${f(x[d])} from the ${x[from]} end`:`one left at the ${x[from]} end`).join(', ')})`};
@@ -101,7 +103,6 @@ const report=()=>{
  for(const f of ['tail','plain']){const n=(f==='tail')===st.tailFirst?0:1,h=HUNTS[(n===0)===st.catFirst?0:1],taps=GRID.filter((_,i)=>st.hunt[n][i]);L.push(`Word hunt, ${f==='tail'?'a with a tail':'plain a'} (${h.join('/')}): `+(taps.length?`found ${taps.filter(g=>!g).length} of ${GRID.filter(g=>!g).length}, wrong taps ${taps.filter(g=>g).length}`:'not done'))}
  L.push('Easier to read: '+side(st.a.aEasier,st.tailTop,'a with a tail','plain a'),'Liked more: '+side(st.a.aNicer,st.tailTop,'a with a tail','plain a'),'');
  if(PAIRS){const n=v=>st.duel.filter(d=>d===v).length;L.push(`Word pairs: ours ${n('ours')}, other ${n('other')}, no difference ${n('same')}, of ${DUELS.length}`);st.duel.forEach((d,i)=>{if(d!=='ours')L.push(`  ${DUELS[i][0]}, against ${DUELS[i][1]==='k'?'no kerning':DUELS[i][1]<0?'closer':'wider'}: ${d==='same'?'no difference':'other'}`)})}else L.push('Word pairs: not in this version yet');
- L.push('',...(st.a.include?['Age: '+(st.a.age||no),'Reading is often hard work: '+(st.a.effort||no)]:[(st.a.age||st.a.effort)?'Age and reading question: left out by the reader':'Age and reading question: no answer']),'Anything else: '+((st.a.note||'').trim()||'nothing'));
  return L.join('\n')};
 const show=focus=>{const s=st.step;$('view').innerHTML=views[STEPS[s]]();$('bar').firstElementChild.style.width=s/LAST*100+'%';$('bar').setAttribute('aria-valuemax',LAST);$('bar').setAttribute('aria-valuenow',s);
  $('nav').innerHTML=s===LAST?'<button id="back">Back</button><button id="again">Start again for another reader</button>':`${s?'<button id="back">Back</button>':''}<button class="act" id="next">${s?STEPS[s]==='pairs'&&st.duel.length<DUELS.length?'Skip the pairs':'Next':'Start'}</button>${s&&s<LAST-1?'<button class="quiet" id="stop">Stop early</button>':''}`;
@@ -114,7 +115,7 @@ const next=()=>{const m=missed();if(!m.length||asked===st.step)return go(st.step
  asked=st.step;tell(m);
  const e=$(STEPS[st.step]+'-'+m[0][0]);e.focus({preventScroll:true});$('miss').scrollIntoView({block:'center'})};
 const go=n=>{asked=-1;st.step=n;save();show(true)};
-$('nav').addEventListener('click',e=>{const id=e.target.id;if(id==='next')next();if(id==='back'){if(STEPS[st.step]==='pairs'&&st.duel.length){st.duel.pop();go(st.step)}else go(st.step-1)}if(id==='stop')go(LAST-1);if(id==='again'){st=fresh();go(0)}});
+$('nav').addEventListener('click',e=>{const id=e.target.id;if(id==='next')next();if(id==='back'){if(STEPS[st.step]==='pairs'&&st.duel.length){st.duel.pop();go(st.step)}else go(st.step-1)}if(id==='stop')go(LAST);if(id==='again'){st=fresh();go(0)}});
 $('view').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='copy'){try{await navigator.clipboard.writeText(report());$('said').textContent='Copied. Now paste it into a message.'}catch{getSelection().selectAllChildren($('out'));$('said').textContent='The text is selected. Press copy on your device.'}return}
  if(b.dataset.pick){st.duel.push(b.dataset.pick);go(st.duel.length<DUELS.length?st.step:st.step+1);return}

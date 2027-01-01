@@ -1,0 +1,85 @@
+# The public website: the web fonts at a fixed address, the character review page and the reading tests (tools/make_site.py).
+# After a release is published it builds the site from main and puts it online. To do it now: Actions, Website, Run workflow, on main.
+# It needs Settings, Pages, Source: GitHub Actions, once. On a pull request it builds the site and publishes nothing.
+name: Website
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+  pull_request:
+    paths: [.github/workflows/pages.yml, tools/make_site.py, tools/site_page.html, tools/make_review_page.py, tools/review_page.html, workshop/reader-test/**]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PYTHONPATH: tools
+  PIP_CONSTRAINT: ${{ github.workspace }}/.github/constraints.txt
+
+jobs:
+  start:
+    name: Start from main              # GitHub only lets the main branch put a site online, and a release runs on its tag
+    if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+  build:
+    name: Build the website
+    if: github.event_name != 'release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Get the newest preview fonts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/previews.py get
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            .github/constraints.txt
+      - name: Install the font tools
+        run: |
+          sudo apt-get update -qq || true    # a source that we do not use may be down
+          sudo apt-get install -y -qq libegl1 libgl1
+          pip install -q -r requirements.txt
+      - name: Build the review page
+        run: python tools/make_review_page.py
+      - name: Put the website together
+        run: python tools/make_site.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: build/site
+
+  publish:
+    name: Put it online
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
