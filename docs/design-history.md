@@ -710,8 +710,8 @@ Roger also asked for a review of Cyrillic "rather than reusing the latin design 
 
 💡 Claude's choices:
 
-- **ы:** 45 more room up to Regular in Sans, fading to none in ExtraBold, which Roger found about right. Mono keeps the 45 and gains up to 45 more in bold, because the squeeze into the cell takes room away.
-- **б:** the bar leaves the stem at 3 degrees and ends at 15. In bold the oval is up to 7% lower and the stroke 14% thinner. Roger has not seen this slope confirmed.
+- **ы:** 45 more room up to Regular in Sans, fading to none in ExtraBold, which Roger found about right. Mono keeps the 45 and gains up to 45 more in bold, because the squeeze into the cell takes room away. The tiny ы (raised, lowered, above a letter) gets more room in bold, because its stroke is thick for its size.
+- **б:** the bar leaves the stem at 3 degrees and ends at 15. In bold the oval is up to 4% lower and the stroke 14% thinner. The wedge between bar and oval is a little long in bold and in the tiny forms; it is listed in `tools/qa_separation_known.txt`, because giving it more room by lowering the bar broke the stroke. Roger has not seen this slope confirmed.
 - **Alchemy:** the curves that grow out of bars start and end level (`Level` in `tools/more_ancient.py`). The foot of 🝫 went, as the level bowl makes it.
 
 ## Where the exact numbers live
