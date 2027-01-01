@@ -1,22 +1,61 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Arbux fonts</title>
-<meta name="description" content="A free, open font family. Look at every character and say what should change.">
+<title>Arbux: a font that makes reading easy</title>
+<meta name="description" content="Arbux is a free, open font family made to be easy to read, from tiny text to huge. What it is for, its design goals in order, and how you can help.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="web/arbux.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1322);--ink:light-dark(#12162b,#eef0fb);--soft:light-dark(#565c78,#a9afca);--act:light-dark(#1746d1,#a9bdff)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 'Arbux Sans',system-ui,sans-serif}
-main{max-width:720px;margin:auto;padding:clamp(32px,10vh,110px) 20px 48px}
-h1{font-size:clamp(56px,14vw,120px);line-height:1;font-weight:650;margin:0 0 20px}
-p{margin:0 0 24px;max-width:34em}a{color:var(--act);text-underline-offset:4px}
-.go{display:inline-block;background:var(--act);color:var(--bg);font-weight:650;text-decoration:none;padding:14px 24px;border-radius:8px}
-.soft{color:var(--soft);font-size:16px}:focus-visible{outline:3px solid var(--act);outline-offset:3px}
-</style></head><body><main>
-<h1>Arbux</h1>
-<p>A free, open font family. Look at any character up close, and tell us what should change.</p>
-<p><a class="go" href="review/">Review the characters</a></p>
-<p><b>Is it easy to read?</b> Try <a href="reader-test/settings/">setting the letters your way</a>, or find out <a href="reader-test/">which style is easiest</a>. No names, and nothing is sent unless you send it.</p>
-<p class="soft">Version %VERSION%. <a href="https://github.com/rogerbucks/arbux-font/releases/latest">Download the fonts</a> or <a href="https://github.com/rogerbucks/arbux-font">see the project on GitHub</a>.</p>
-</main></body></html>
+/* The words come from docs/design-spec.md, sections 1 and 2: change them there first */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1322);--ink:light-dark(#12162b,#eef0fb);--soft:light-dark(#565c78,#a9afca);--line:light-dark(#dcdfec,#2c3350);--act:light-dark(#1746d1,#a9bdff);--band:light-dark(#eef2ff,#181e35)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 'Arbux Sans',system-ui,sans-serif}
+.in{max-width:1000px;margin:auto;padding-inline:20px}
+header{padding-block:clamp(36px,9vh,96px) clamp(36px,7vh,72px)}
+h1{font-size:clamp(44px,9vw,92px);line-height:1.04;font-weight:650;margin:0 0 24px;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,40px);line-height:1.15;font-weight:650;margin:0 0 14px;text-wrap:balance}
+h3{font-size:22px;line-height:1.25;font-weight:650;margin:0 0 4px}
+p{margin:0 0 18px;max-width:36em}a{color:var(--act);text-underline-offset:4px}
+section{padding-block:clamp(36px,7vh,68px)}.band{background:var(--band)}
+.acts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:28px}
+.go{display:inline-flex;align-items:center;min-height:52px;background:var(--act);color:var(--bg);font-weight:650;text-decoration:none;padding:10px 24px;border-radius:8px}
+ol{list-style:none;margin:28px 0 0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:10px 48px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
+li p{margin:0}.show{font-size:clamp(44px,7vw,68px);line-height:1.15;white-space:nowrap;overflow:hidden}
+.sizes{display:flex;align-items:baseline;gap:.35em}.sizes span:nth-child(1){font-size:12px}.sizes span:nth-child(2){font-size:20px}.sizes span:nth-child(3){font-size:36px}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 32px;margin-top:28px}.who p{margin:0;color:var(--soft)}
+footer{padding-block:28px 48px;color:var(--soft);font-size:16px}:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+@media(max-width:680px){li{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="in">
+<h1>Reading should be easy.</h1>
+<p>Arbux is a free, open font family for everyone who reads, and most of all for people who find it hard work. Every letter is drawn to be clear, from tiny text to huge.</p>
+<div class="acts"><a class="go" href="review/">Look at the letters</a><a href="reader-test/settings/">Take a reading test</a><a href="https://github.com/rogerbucks/arbux-font/releases/latest">Download the fonts</a></div>
+</header>
+<section class="band"><div class="in">
+<h2>Why another font?</h2>
+<p>In many fonts, letters look alike: I, l and 1, or O and 0. Text that is clear at one size turns muddy when it is small. And a font made for one alphabet often treats the others as an afterthought.</p>
+<p>Arbux sets out to fix all three in one family. It is made for screens first, above all for apps that zoom, where the same words can be tiny or fill the page.</p>
+<div class="who"><div><h3>Dyslexic readers</h3><p>Letters that are harder to mix up, and a roomier version called Easy Read.</p></div><div><h3>Low-vision readers</h3><p>Open shapes, and seven weights to choose from.</p></div><div><h3>Children</h3><p>Simple letters, close to the ones they learn to write.</p></div><div><h3>Everyone else</h3><p>A calm, friendly font for long reading.</p></div></div>
+</div></section>
+<section class="in">
+<h2>Five design goals, in order</h2>
+<p>When two goals clash, the higher one wins.</p>
+<ol>
+<li><div class="show" aria-hidden="true">Il1 O0 rn m</div><div><h3>1. Clear letters</h3><p>You can tell each letter on its own, without guessing from the word around it.</p></div></li>
+<li><div class="show sizes" aria-hidden="true"><span>Page</span><span>Page</span><span>Page</span><span>Page</span></div><div><h3>2. Readable at every size</h3><p>The letters change shape as they shrink: taller, wider and further apart, so small text stays open.</p></div></li>
+<li><div class="show" aria-hidden="true">minimum</div><div><h3>3. Even spacing</h3><p>Gaps look equal to the eye, not just to a ruler, so your eye moves along without a bump.</p></div></li>
+<li><div class="show" aria-hidden="true">hug &amp; joy</div><div><h3>4. A warm look</h3><p>Rounded and friendly, without serifs. Clear doesn't have to be cold.</p></div></li>
+<li><div class="show" aria-hidden="true">quick</div><div><h3>5. Small files</h3><p>Pages open fast. A file gets smaller only if nothing you can see changes.</p></div></li>
+</ol>
+</section>
+<section class="band"><div class="in">
+<h2>Native readers come first</h2>
+<p>Text in any language should read naturally to the people who grew up reading it. Each writing system follows its own customs. They share a look, but where that look makes reading harder, the reader wins.</p>
+</div></section>
+<section class="in">
+<h2>Help us find out if it works</h2>
+<p>Computers check every letter, but only people can say whether reading gets easier, and we need more of them. We don't promise that a font cures anything.</p>
+<p><a href="reader-test/settings/">Set the letters your way</a>, find out <a href="reader-test/">which style is easiest</a>, or <a href="review/">look at any character</a> and say what should change. The site keeps nothing about you. If you choose to send feedback, it goes to GitHub, where anyone can read it and see your GitHub name.</p>
+</section>
+<footer class="in">Version %VERSION%. Original drawings, free under the <a href="OFL.txt">Open Font License</a>. <a href="https://github.com/rogerbucks/arbux-font">The project on GitHub</a>.</footer>
+</body></html>

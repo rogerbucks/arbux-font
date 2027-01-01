@@ -149,7 +149,8 @@ const PUBLIC='public' in document.documentElement.dataset;      // the page on t
 const FORM='https://github.com/rogerbucks/arbux-font/issues/new?';
 const sendable=m=>{                                       // a filled-in form: .github/ISSUE_TEMPLATE/font-feedback.yml. A long note is cut, because GitHub refuses a long address
   const what=m.whole?`All of ${m.setName}`:`${m.text} ${m.code} ${m.name}`.trim();
-  return FORM+new URLSearchParams({template:'font-feedback.yml',title:`Feedback: ${what}`.slice(0,120),character:what,font:`${m.every?'Every font':m.fontName}, ${WEIGHTS[m.weight]||m.weight}`,reasons:(m.why||[]).join(', '),note:[...(m.note||'')].slice(0,600).join(''),version:m.version})};
+  const first=m.set==='search'?setOf(m.text)?.id:m.set,link=first?`${location.href.split('#')[0]}#${first}${m.whole?'':`/${m.code.replace(/U\+/g,'').replace(/ /g,'-')}${m.feature?'_'+encodeURIComponent(m.feature):''}/${fam[m.family]?m.family:st.fam}${m.slanted?'-i':''}-${m.weight}`}`:'';
+  return FORM+new URLSearchParams({template:'font-feedback.yml',link,title:`Feedback: ${what}`.slice(0,120),character:what,font:`${m.every?'Every font':m.fontName}, ${WEIGHTS[m.weight]||m.weight}`,reasons:(m.why||[]).join(', '),note:[...(m.note||'')].slice(0,600).join(''),version:m.version})};
 const line=m=>`${m.whole?'Whole group: '+m.setName:`${m.text} ${m.code} ${m.name}`} | ${m.every?'every font':m.fontName} | ${m.verdict||'open'} | ${(m.why||[]).join(', ')} | ${m.note}`;
 const sendAll=l=>{                                        // every flag in one issue. A list too long for an address is copied, and pasted in the form
   const text=l.map(line).join('\n'),q=note=>FORM+new URLSearchParams({template:'font-feedback.yml',title:`Feedback on ${l.length} characters`,character:`${l.length} characters, in the list below`,font:'In the list below',note,version:D.version});
@@ -268,20 +269,43 @@ const twinOf=(t,colour)=>TWIN[colour?'main':'emoji'].get(bare1(t));      // the 
 const aboutTwin=s=>{if(s.kind!=='main'||!s.parts)return'';const l=s.parts.flatMap(p=>p[1]),t=l.filter(i=>twinOf(i[0]));return t.length*2<l.length?'':`. One colour here, as Sans and Mono draw them. <button class="lnk" data-twin="${esc(t[0][0])}">See them in colour</button>`};
 const about=(s,n,note)=>aboutText(s,n,note)+aboutTwin(s);
 const aboutText=(s,n,note)=>`${fmt(n)} ${s.kind==='joins'?'pairs. Capitals never join. Click one to look closely and say what is wrong':s.kind==='looks'?'sets, at 12, 16 and 24px':s.kind==='pairs'?'pairs, each inside real words':'characters'}${s.about&&s.about!==s.name?'. '+esc(s.about):''}${note?'. '+esc(note):''}`;
+/* ---- the address. Every group, search, character and view has its own, so Back, Forward, reload and a link work:
+   #capitals, #capitals/0047/sans-i-400, #capitals/0047/sans-400/fonts, #find=arrow */
+const tops={};let at='',depth=0,quiet=false;              // at: the address on show. tops: how far down each list was. quiet: the next change is no new page
+const address=()=>{
+  const x=cells[sel],p=now.id==='search'?'find='+encodeURIComponent(query.trim()):now.id;if(!x||whole||$('panel').hidden)return p;
+  return`${p}/${hex(x.own||x.t)}${x.f?'_'+encodeURIComponent(x.f):''}/${st.fam}${st.slant?'-i':''}-${st.w}${tabNow()==='fonts'?'/fonts':''}`};
+const sync=()=>{                                          // a new page for a new group, a character that opens or closes, and another view. Typing, scrolling, next and another font only change the address
+  if(depth||!now)return;const a=address(),old=at,still=quiet;quiet=false;if(a===old)return;at=a;if(still&&!cells[sel])tops[a]=$('main').scrollTop;
+  const[p,c,,v]=a.split('/'),[P,C,,V]=old.split('/'),typed=!c&&!C&&p.startsWith('find=')&&P.startsWith('find='),font=p===P&&c===C&&v===V;
+  const x=c&&cells[sel];document.title=`${x?`${x.n||x.t}, `:''}${now.name||'What you marked'} \u00b7 Arbux character review`;
+  try{history[!old||still||typed||font?'replaceState':'pushState'](null,'','#'+a)}catch{}};
+const travel=f=>async(...a)=>{depth++;try{return await f(...a)}finally{depth--;sync()}};
+const arrive=travel(async a=>{                            // show what an address names
+  quiet=true;if($('huge').open)$('huge').close();flush();back=null;
+  const[p,c,font,view]=a.split('/'),[,f,i,w]=/^([a-z]+)(-i)?-([2-8]00)$/.exec(font||'')||[];if(fam[f]){st.fam=f;st.slant=!!i;st.w=+w}
+  let pick;if(c){st.tab=view==='fonts'?'fonts':'designer';try{const[h,s]=c.split('_');pick={t:String.fromCodePoint(...h.split('-').map(n=>parseInt(n,16))),f:decodeURIComponent(s||'')}}catch{}}
+  const found=p.startsWith('find=');try{$('q').value=query=found?decodeURIComponent(p.slice(5)):''}catch{$('q').value=query=''}
+  if(!c&&now?.id===p&&!$('panel').hidden&&cells.length)await shut();
+  else if(found&&query){await find();const n=pick?cells.findIndex(y=>y.t===pick.t):-1;if(n>=0)select(n,true)}
+  else await go(byId[p]||['text','write','flagged'].includes(p)&&(p!=='write'||fam.neat)?p:byId[st.set]?st.set:'capitals',pick);
+  if(!c&&tops[a]!==undefined)$('main').scrollTop=tops[a]});
+addEventListener('popstate',()=>{at=location.hash.slice(1);arrive(at)});
+
 let hashT;const enter=r=>{                                // another group of the run is on show: the heading, the list of groups and the marks follow
-  now={...r.s,fam:r.fam};st.set=st.last=now.id;keep();clearTimeout(hashT);hashT=setTimeout(()=>{if(now.id===r.s.id&&location.hash.slice(1)!==now.id)history.replaceState(null,'','#'+now.id)},400);
+  now={...r.s,fam:r.fam};st.set=st.last=now.id;keep();clearTimeout(hashT);hashT=setTimeout(()=>{if(!depth){quiet=true;sync()}},400);
   const h=$('head');if(h){h.querySelector('.name').textContent=now.name;h.querySelector('p').innerHTML=about(now,r.to-r.from,r.note)}drawBar();drawSide();drawOk();const g=$('groups').querySelector('[aria-current=true]');if(g){const a=g.getBoundingClientRect(),b=$('side').getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom)g.scrollIntoView({block:'center'})}};
 const headH=()=>$('head')?.offsetHeight||0;
 const spot=(i,el)=>{const c=chunks.find(c=>i>=c.from&&i<c.to);if(!c)return 0;return c.el.offsetTop+Math.floor((i-c.from)/cols)*(c.el.offsetHeight+5)/Math.ceil((c.to-c.from)/cols)};
 const jump=(i,extra=8)=>{const c=chunks.find(c=>i>=c.from&&i<c.to);if(c)$('main').scrollTop=runs.length&&runAt(i)?.from===i&&i?c.el.set.offsetTop-headH()-4:i?spot(i)-headH()-extra:0};
 const topCell=()=>{const y=$('main').scrollTop+headH();for(const c of chunks){const h=c.el.offsetHeight,top=c.el.offsetTop;if(top+h>y){const rows=Math.ceil((c.to-c.from)/cols);return Math.min(c.to-1,c.from+Math.max(0,Math.ceil((y-top-20)/((h+5)/rows)))*cols)}}return cells.length-1};
-const go=async(id,pick,stay)=>{
+const go=travel(async(id,pick,stay)=>{
   const mine=++turn;clearTimeout(hashT);whole=false;sel=-1;if(!stay){$('panel').hidden=true;$('main').inert=$('side').inert=false}$('side').classList.remove('on');$('wait').hidden=false;$('view').innerHTML='';
   runs=[];
-  if(id==='text'){now={kind:'text',id,name:'In a text'};cells=[];if(location.hash!=='#text')history.replaceState(null,'','#text');drawBar();drawSide();return drawText()}
-  if(id==='write'){now={kind:'write',id,name:'Handwriting'};cells=[];if(location.hash!=='#write')history.replaceState(null,'','#write');drawBar();drawSide();return drawWrite()}
+  if(id==='text'){now={kind:'text',id,name:'In a text'};cells=[];drawBar();drawSide();return drawText()}
+  if(id==='write'){now={kind:'write',id,name:'Handwriting'};cells=[];drawBar();drawSide();return drawWrite()}
   if(id==='flagged'){st.set=id;now={kind:'list',id};drawBar();drawSide();drawList();return}
-  const s=byId[id]||byId.capitals;now={...s};st.set=s.id;if(!APART.includes(s.kind))st.last=s.id;keep();if(location.hash.slice(1)!==s.id)history.replaceState(null,'','#'+s.id);
+  const s=byId[id]||byId.capitals;now={...s};st.set=s.id;if(!APART.includes(s.kind))st.last=s.id;keep();
   let parts,note='';
   if(s.kind==='script'){
     $('wait').textContent=`Loading ${s.name}…`;drawBar();drawSide();
@@ -300,7 +324,7 @@ const go=async(id,pick,stay)=>{
   drawBar();drawSide();drawOk();drawGrid();run?jump(run.from):$('main').scrollTop=0;
   $('wholebtn').onclick=()=>{whole=true;sel=-1;markSel();drawPanel();$('note').focus()};
   $('ok').onclick=()=>setDone(!done[doneId()]);if(next)$('nextset').onclick=()=>{if(runs.length)enter(runs.at(-1));setDone(true);go(next.id)};
-  if(pick!==undefined){const same=x=>(x.own||x.t)===pick.t&&(x.f||'')===(pick.f||''),j=run?cells.findIndex((x,i)=>i>=run.from&&same(x)):-1,i=j>=0?j:cells.findIndex(same);if(i>=0)pick.only?jump(i):select(i,true)}};
+  if(pick!==undefined){const same=x=>(x.own||x.t)===pick.t&&(x.f||'')===(pick.f||''),j=run?cells.findIndex((x,i)=>i>=run.from&&same(x)):-1,i=j>=0?j:cells.findIndex(same);if(i>=0)pick.only?jump(i):select(i,true)}});
 const setDone=on=>{const id=doneId();if(on)done[id]={set:now.id,name:now.name,font:fontName(),at:new Date().toISOString()};else delete done[id];put('done/'+id);drawOk();drawSide()};
 const drawOk=()=>{const b=$('ok');if(!b)return;const on=!!done[doneId()];b.textContent=on?'✓ Checked':'Mark as checked';b.className='btn'+(on?' on':'');b.setAttribute('aria-pressed',on)};
 const fontName=()=>now.kind==='script'?now.name:now.kind==='emoji'?'Colour':fam[shownFam()].name+(st.slant&&fam[shownFam()].slanted?' slanted':'');
@@ -314,28 +338,28 @@ const drawList=()=>{
 
 /* ---- one character */
 const markSel=()=>{for(const b of $('view').querySelectorAll('.c.sel'))b.classList.remove('sel');const b=$('view').querySelector(`.c[data-i="${sel}"]`);if(b){for(const o of $('view').querySelectorAll('.c[tabindex="0"]'))o.tabIndex=-1;b.classList.add('sel');b.tabIndex=0}return b};
-const select=async(i,centre)=>{
+const select=travel(async(i,centre)=>{
   if(i<0||i>=cells.length)return;whole=false;sel=i;const q=runs.length&&runAt(i);if(q&&q.s.id!==now.id)enter(q);drawPanel();await fill(chunks.find(c=>i>=c.from&&i<c.to));if(sel!==i)return;
-  markSel()?.scrollIntoView({block:centre?'center':'nearest'})};
+  markSel()?.scrollIntoView({block:centre?'center':'nearest'})});
 // The next or previous group of characters. Pairs and look-alikes repeat characters, so a walk from character to character passes them by
 const beyond=(id,d)=>{let i=order.findIndex(s=>s.id===id);if(i<0)return;const skip=s=>s&&['pairs','looks','joins'].includes(s.kind);do i+=d;while(skip(order[i]));return order[i]};
 let walking=false;
-const step=async d=>{
-  if(walking)return;const to=sel+d;if(to>=0&&to<cells.length){if((d>0?cells.length-to:to)<4){const n=beyond(now.id,d);if(n?.kind==='script')loadScript(n.id).catch(()=>{})}return select(to)}
+const step=travel(async d=>{
+  if(walking)return;quiet=true;const to=sel+d;if(to>=0&&to<cells.length){if((d>0?cells.length-to:to)<4){const n=beyond(now.id,d);if(n?.kind==='script')loadScript(n.id).catch(()=>{})}return select(to)}
   walking=true;const mine=turn;flush();
   try{for(let s=beyond(now.id,d);s;s=beyond(s.id,d)){
     if(s.kind==='script'){$('code').textContent=`Loading ${s.name}…`;try{await loadScript(s.id)}catch{say(`${s.name} did not load. Check the connection, then try again.`);if(mine===turn)drawPanel();return}if(mine!==turn||$('panel').hidden)return}
-    const t=turn;await go(s.id,undefined,true);if(turn!==t+1)return;const q=runs.find(r=>r.s.id===s.id);if(cells.length)return select(q?d>0?q.from:q.to-1:d>0?0:cells.length-1)}}finally{walking=false}};
+    const t=turn;await go(s.id,undefined,true);if(turn!==t+1)return;const q=runs.find(r=>r.s.id===s.id);if(cells.length)return select(q?d>0?q.from:q.to-1:d>0?0:cells.length-1)}}finally{walking=false}});
 const roomy=()=>$('main').clientWidth-(innerWidth<=820?24:36);
 const needCols=()=>{const w=roomy(),z=st.zoom;return now.kind==='looks'?Math.max(1,Math.floor((w+5)/405)):now.kind==='pairs'?Math.max(1,Math.floor((w+5)/(z*.42*13.5+33))):Math.max(z>200?1:z>128?2:3,Math.floor((w+5)/(z+5)))};
 const words=t=>{const l=t.toLowerCase()===t&&t.toUpperCase()!==t,u=t.toUpperCase()===t&&!l&&t.toLowerCase()!==t;
   if(isMark(t))return'o'+t+'n';if(/^\p{Script=Latin}$/u.test(t))return u?`H${t}O${t}n`:`n${t}o${t}n`;if(/^\p{Script=Cyrillic}$/u.test(t))return u?`Н${t}О${t}н`:`н${t}о${t}н`;if(/^\p{Script=Greek}$/u.test(t))return u?`Η${t}Ο${t}η`:`η${t}ο${t}η`;if(/^\d$/.test(t))return`1${t}0${t}5`;return t};
 const tabNow=()=>now?.kind==='text'?'text':$('panel').hidden||whole?'':st.tab==='fonts'&&!place()&&now?.kind!=='joins'&&!cells[sel]?.hidden?'fonts':'designer';
 const tabs=()=>{const t=tabNow();$('tabs').hidden=!cells.length||!$('grid')||now?.kind==='text';$('tabs').firstChild.textContent={pairs:'All pairs',looks:'All sets',joins:'All joins'}[now?.kind]||'All letters';$('panel').classList.toggle('fonts',t==='fonts');if(t==='fonts')$('wrow').hidden=true;for(const b of $('tabs').children){b.setAttribute('aria-pressed',b.dataset.tab===t);if(b.dataset.tab==='fonts')b.hidden=!!place()||now?.kind==='joins'}};
-const show=t=>{                                           // one of the views: all letters, one letter in one of two ways, or a text
+const show=travel(async t=>{                                           // one of the views: all letters, one letter in one of two ways, or a text
   if(now?.kind==='text'){if(t==='text')return;const c=mark.t||'a',s=home(c),k=t||st.tab;return go(s?.id||'capitals',s?{t:c,only:!t}:undefined).then(()=>{if(t){st.tab=k;keep();if(sel<0)select(topCell(),true);else{drawBar();drawPanel()}}})}
   if(t==='text'){const x=cells[sel];flush();mark={t:x&&!whole&&[...(x.own||x.t)].length===1?x.own||x.t:''};return go('text')}
-  if(!cells.length||!$('grid'))return;flush();const on=!$('panel').hidden&&!whole;if(!t)return on&&shut();st.tab=t;keep();if(on){drawBar();drawPanel();$('panel').scrollTop=0}else select(topCell(),true)};
+  if(!cells.length||!$('grid'))return;flush();const on=!$('panel').hidden&&!whole;if(!t)return on&&shut();st.tab=t;keep();if(on){drawBar();drawPanel();$('panel').scrollTop=0}else select(topCell(),true)});
 const drawPanel=()=>{                                   // one character with everything about it, or the note on a whole group
   const x=cells[sel],m=here(),p=$('panel'),shown=!p.hidden&&!p.classList.contains('whole');p.hidden=!whole&&!x;tabs();if(p.hidden)return;
   p.classList.toggle('whole',whole);$('main').inert=$('side').inert=!whole;$('zoom').parentNode.hidden=true;$('prev').hidden=$('next').hidden=$('tiles').hidden=$('was').hidden=$('more').hidden=whole;$('prev').disabled=$('hprev').disabled=sel<=0&&!beyond(now.id,-1);$('next').disabled=$('hnext').disabled=sel>=cells.length-1&&!beyond(now.id,1);
@@ -486,7 +510,7 @@ const change=(edit,quiet)=>{
   if(!m.why.length&&!m.note.trim()&&!m.every&&!quiet)delete marks[id];else marks[id]=m;put('marks/'+id);after()};
 const after=()=>{const x=cells[sel],m=here();$('view').querySelector(`.c[data-i="${sel}"]`)?.classList.toggle('bad',open(m));drawVerdict(m);$('unflag').hidden=!m;for(const b of $('why').children)b.setAttribute('aria-pressed',!!m?.why?.includes(b.textContent));$('all').checked=!!m?.every;drawSide()};
 const refresh=()=>{if(!D||!now)return;drawSide();if(now.kind==='list')return drawList();drawOk();for(const b of $('view').querySelectorAll('.c[data-i]'))b.classList.toggle('bad',open(marks[markId(cells[b.dataset.i])]));if(!$('panel').hidden&&document.activeElement!==$('note'))drawPanel()};
-const shut=()=>{if(back){const b=back;back=null;mark={t:b.t,c:b.c};return go('text').then(()=>{if(b.top!==undefined)$('main').scrollTop=b.top})}$('panel').hidden=true;$('main').inert=$('side').inert=false;const b=markSel();whole=false;sel=-1;drawBar();b?.scrollIntoView({block:'center'});b?.focus({preventScroll:true})};
+const shut=travel(async()=>{if(back){const b=back;back=null;mark={t:b.t,c:b.c};return go('text').then(()=>{if(b.top!==undefined)$('main').scrollTop=b.top})}$('panel').hidden=true;$('main').inert=$('side').inert=false;const b=markSel();whole=false;sel=-1;drawBar();b?.scrollIntoView({block:'center'});b?.focus({preventScroll:true})});
 const unflag=()=>{const id=whole?wholeId():markId(cells[sel]),old=marks[id];if(!old)return;delete marks[id];put('marks/'+id);drawPanel();after();say('Flag removed.',()=>{marks[id]=old;put('marks/'+id);refresh();if(!$('panel').hidden)drawPanel()})};
 
 /* ---- a real text in many languages: the Universal Declaration of Human Rights */
@@ -547,7 +571,7 @@ const drawContext=x=>{                                     // below one characte
     el.lastChild.onclick=e=>{const b=e.target.closest('button');if(b){flush();back=null;mark={t,c:b.dataset.c,w:b.dataset.w};go('text')}}}).catch(()=>{})};
 
 /* ---- find */
-const find=()=>{
+const find=travel(async()=>{
   const q=query.trim(),l=q.toLowerCase();if(!q)return go(byId[st.set]?st.set:'capitals');
   const one=[...q].length===1?q:/^(u\+)?[0-9a-f]{4,6}$/i.test(q)&&parseInt(q.replace(/^u\+/i,''),16)<0x110000?String.fromCodePoint(parseInt(q.replace(/^u\+/i,''),16)):null,u=one?.codePointAt(0);
   const scripts=order.filter(s=>s.kind==='script'&&(s.name+' '+s.about).toLowerCase().includes(l)||one&&s.kind==='script'&&s.cmap.some(([a,b])=>u>=a&&u<=b)),sets=order.filter(s=>s.kind!=='script'&&s.name.toLowerCase().includes(l));
@@ -556,7 +580,7 @@ const find=()=>{
   turn++;runs=[];sel=-1;whole=false;$('panel').hidden=true;$('main').inert=$('side').inert=false;now={kind:'main',id:'search',name:'Found',fam:null};$('wait').hidden=true;
   cells=hit.map(i=>item(i,{fam:firstFam(i[0]),part:'',hidden:/^[\p{Z}\p{C}]$/u.test(i[0]),space:/^\p{Zs}$/u.test(i[0])}));
   $('view').innerHTML=`<div id="head"><div><h2 class="name">${cells.length||scripts.length||sets.length?'Found':'Nothing found'}</h2><p class="soft">${cells.length?fmt(cells.length)+(cells.length>=500?' or more':'')+' in the main fonts':scripts.length||sets.length?'':'Try one character, a word such as arrow, or a language.'}</p></div></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${[...sets,...scripts].slice(0,40).map(s=>`<button class="btn" data-set="${s.id}">${esc(s.name)}</button>`).join('')}</div><div id="grid" style="margin-top:14px"></div>`;
-  $('view').onclick=null;for(const b of $('view').querySelectorAll('[data-set]'))b.onclick=()=>{$('q').value=query='';go(b.dataset.set,one?{t:one}:pair?{t:q}:undefined)};drawBar();drawSide();drawGrid()};
+  $('view').onclick=null;for(const b of $('view').querySelectorAll('[data-set]'))b.onclick=()=>{$('q').value=query='';go(b.dataset.set,one?{t:one}:pair?{t:q}:undefined)};drawBar();drawSide();drawGrid()});
 const setOf=t=>order.find(s=>s.kind==='main'&&s.parts.some(([,l])=>l.some(i=>i[0]===t)));
 
 /* ---- events */
@@ -567,9 +591,9 @@ let qt;$('q').oninput=e=>{query=e.target.value;clearTimeout(qt);qt=setTimeout(fi
 const restyle=()=>{keep();if(now.kind==='write')return drawBar();if(now.kind==='text'){const top=$('main').scrollTop;drawBar();drawSide();return drawText().then(()=>$('main').scrollTop=top)}const x=cells[sel],w=whole;if(now.kind==='list'){drawBar();return drawSide()}if(now.id==='search')return find();const top=$('main').scrollTop,down=$('panel').scrollTop,y=runs.length&&!x&&top>0?cells[topCell()]:null;go(now.id,x?{t:x.own||x.t,f:x.f}:y?{t:y.t,f:y.f,only:true}:undefined).then(()=>{if(!x&&!y)$('main').scrollTop=top;else if(x)$('panel').scrollTop=down;if(w){whole=true;drawPanel()}})};
 $('fams').onclick=e=>{const b=e.target.closest('button');if(b){if(now?.kind==='joins')st.hand=b.dataset.f;else st.fam=b.dataset.f;restyle()}};$('etable').onclick=e=>{const b=e.target.closest('button');if(b){flush();const {f,i,w}=b.dataset;if(fam[f].weights)st.w=+w;if(fam[f].slanted)st.slant=!!i;st.fam=f;restyle()}};
 $('slant').onclick=()=>{st.slant=!st.slant;restyle()};
-$('weight').oninput=e=>{st.w=+e.target.value;keep();drawBar();if(!$('panel').hidden)drawPanel()};
+let wt;$('weight').oninput=e=>{st.w=+e.target.value;keep();drawBar();if(!$('panel').hidden)drawPanel();clearTimeout(wt);wt=setTimeout(sync,300)};
 $('zoom').oninput=e=>{st.zoom=ZOOM[e.target.value];keep();if($('text'))$('text').style.fontSize=textSize();for(const e of $('view').querySelectorAll('.own'))e.style.fontSize=ownSize()+'px';if($('grid')){const i=sel,at=topCell(),away=$('main').scrollTop>0;drawGrid();if(i<0){if(away)jump(at)}else fill(chunks.find(c=>i>=c.from&&i<c.to)).then(()=>markSel()?.scrollIntoView({block:'center'}))}};
-let look=0;$('main').onscroll=()=>{look||=requestAnimationFrame(()=>{look=0;if(!runs.length||!$('panel').hidden)return;const y=$('main').scrollTop+headH()+40,c=chunks.findLast(c=>(c.el.set?.offsetTop??0)<=y);const q=c&&runs.find(r=>r.s.id===cells[c.from].set);if(q&&q.s.id!==now.id)enter(q)})};
+let look=0;$('main').onscroll=()=>{look||=requestAnimationFrame(()=>{look=0;if(!depth&&$('panel').hidden)tops[at]=$('main').scrollTop;if(!runs.length||!$('panel').hidden)return;const y=$('main').scrollTop+headH()+40,c=chunks.findLast(c=>(c.el.set?.offsetTop??0)<=y);const q=c&&runs.find(r=>r.s.id===cells[c.from].set);if(q&&q.s.id!==now.id)enter(q)})};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.tab)};
 $('main').onclick=e=>{const c=e.target.closest('.c[data-i]'),r=e.target.closest('.row');if(c)return select(+c.dataset.i);if(r){const m=marks[r.dataset.id];if(!m)return;if(fam[m.family]){st.fam=m.family;st.slant=!!m.slanted;st.w=m.weight||400}
   const id=m.set==='search'?setOf(m.text)?.id:m.set;go(id,{t:m.text,f:m.feature}).then(()=>{if(m.whole){whole=true;drawPanel()}})}};
@@ -604,12 +628,11 @@ addEventListener('keydown',e=>{
   else if(d){e.preventDefault();select(Math.max(0,Math.min(cells.length-1,at<0?0:at+d)))}else if(/^t$/i.test(e.key)&&!whole){e.preventDefault();show('text')}else if(/^[de]$/i.test(e.key)){e.preventDefault();const t=e.key.toLowerCase()==='d'?'designer':'fonts';if(t!=='fonts'||!place())show(tabNow()===t?'':t)}else if(e.key.toLowerCase()==='f'&&sel>=0&&!whole){e.preventDefault();here()?unflag():change({},true)}});
 let rt,rw=innerWidth;addEventListener('resize',()=>{if(innerWidth===rw){clearTimeout(rt);rt=setTimeout(()=>{if(!$('panel').hidden&&!whole&&cells[sel])$('huge').open?drawHuge():drawTiles(cells[sel])},150);return}rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{if($('grid')){const at=topCell(),away=$('main').scrollTop>0;drawGrid();if(away)jump(at)}if(!$('panel').hidden)drawPanel()},150)});
 addEventListener('click',e=>{const b=e.target.closest?.('[data-twin]');if(!b)return;const w=twinOf(b.dataset.twin,now.kind==='emoji');if(!w)return;flush();go(w.id,{t:w.t,only:b.id!=='twin'})});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId[h]&&h!==st.set||['text','write'].includes(h)&&now?.kind!==h)go(h)});
 
 fetch('list.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   D=d;for(const f of D.families){fam[f.key]=f;has[f.key]=new Set(f.has.flatMap(([a,b])=>Array.from({length:b-a+1},(_,i)=>a+i)))}if(!fam[st.fam])st.fam='sans';
   const kinds=D.sets.map(s=>({...s,kind:s.group.startsWith('Emoji')?'emoji':'main'})),first=kinds.findIndex(s=>s.kind==='emoji');kinds.splice(kinds.findIndex(s=>s.group!=='Everyday'),0,{id:'letter-pairs',group:'Everyday',name:'Letter pairs',kind:'pairs'},{id:'look-alikes',group:'Everyday',name:'Look-alikes',kind:'looks'},...(fam.neat?[{id:'joins',group:'Everyday',name:'Every join',kind:'joins'}]:[]));const some=fam.neat?3:2;
   order=[...kinds.slice(0,first+some),{id:'other-shapes',group:'Rare letters',name:'Alternate shapes',kind:'shapes'},...kinds.slice(first+some),...D.scripts.map(s=>({...s,id:s.key,group:s.region,kind:'script'}))];for(const s of order)byId[s.id]=s;
   for(const s of order)if(TWIN[s.kind])for(const [,l] of s.parts)for(const [t] of l)TWIN[s.kind].set(bare1(t),{id:s.id,t});
-  const h=location.hash.slice(1);connect();go(byId[h]||['text','write','flagged'].includes(h)&&(h!=='write'||fam.neat)?h:st.set)}).catch(()=>{$('wait').textContent='The characters did not load. Check the connection and open the page again.'});
+  connect();arrive(location.hash.slice(1)||st.set)}).catch(()=>{$('wait').textContent='The characters did not load. Check the connection and open the page again.'});
 }</script></body></html>

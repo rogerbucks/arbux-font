@@ -60,7 +60,7 @@ const DUELS=[['Reading',-25],['T-shirt','k'],['Handgloves',25],['\u201cTo Ava\u2
 const $=i=>document.getElementById(i),coin=()=>Math.random()<.5;
 // Each size is set twice, from opposite ends, because people tend to stop near where a slider starts. The middle of the two counts.
 const dial=(w,s)=>({w:w?620:230,s:s?90:-45,fw:w?'thick':'thin',fs:s?'wide':'close',mw:false,ms:false});
-const fresh=()=>{const w=coin(),s=coin();return{step:0,big:dial(w,s),small:dial(!w,!s),big2:dial(!w,!s),small2:dial(w,s),mineFirst:coin(),mineFirstSmall:coin(),tailFirst:coin(),catFirst:coin(),tailTop:coin(),hunt:[{},{}],duel:[],ours:DUELS.map(coin),a:{}}};
+const fresh=()=>{const w=coin(),s=coin();return{run:Math.random(),step:0,big:dial(w,s),small:dial(!w,!s),big2:dial(!w,!s),small2:dial(w,s),mineFirst:coin(),mineFirstSmall:coin(),tailFirst:coin(),catFirst:coin(),tailTop:coin(),hunt:[{},{}],duel:[],ours:DUELS.map(coin),a:{}}};
 let st=fresh();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -114,15 +114,20 @@ const tell=m=>{$('miss').textContent=m.length?`You haven't moved ${m.map(x=>'\u2
 const next=()=>{const m=missed();if(!m.length||asked===st.step)return go(st.step+1);
  asked=st.step;tell(m);
  const e=$(STEPS[st.step]+'-'+m[0][0]);e.focus({preventScroll:true});$('miss').scrollIntoView({block:'center'})};
-const go=n=>{asked=-1;st.step=n;save();show(true)};
-$('nav').addEventListener('click',e=>{const id=e.target.id;if(id==='next')next();if(id==='back'){if(STEPS[st.step]==='pairs'&&st.duel.length){st.duel.pop();go(st.step)}else go(st.step-1)}if(id==='stop')go(LAST);if(id==='again'){st=fresh();go(0)}});
+// Each step is a page of its own for the browser, so its Back and Forward work. The button on the page does the same as the browser's.
+const mine=i=>({i,step:st.step,run:st.run,duel:st.duel.length});
+const go=n=>{asked=-1;st.step=n;save();try{history.pushState(mine((history.state?.i||0)+1),'')}catch{}show(true)};
+const back=()=>{if(history.state?.i>0)return history.back();asked=-1;if(STEPS[st.step]==='pairs'&&st.duel.length)st.duel.pop();else st.step=Math.max(0,st.step-1);save();try{history.replaceState(mine(0),'')}catch{}show(true)};
+addEventListener('popstate',e=>{const s=e.state;if(!s||s.run!==st.run){try{history.replaceState(mine(s?.i||0),'')}catch{}return}      // steps of an earlier reader stay closed
+ asked=-1;if(STEPS[s.step]==='pairs')st.duel.length=Math.min(st.duel.length,s.duel);st.step=s.step;save();show(true)});
+$('nav').addEventListener('click',e=>{const id=e.target.id;if(id==='next')next();if(id==='back')back();if(id==='stop')go(LAST);if(id==='again'){st=fresh();go(0)}});
 $('view').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='copy'){try{await navigator.clipboard.writeText(report());$('said').textContent='Copied. Now paste it into a message.'}catch{getSelection().selectAllChildren($('out'));$('said').textContent='The text is selected. Press copy on your device.'}return}
  if(b.dataset.pick){st.duel.push(b.dataset.pick);go(st.duel.length<DUELS.length?st.step:st.step+1);return}
  const o=st.hunt[b.dataset.n],i=b.dataset.i;if(o[i])delete o[i];else o[i]=1;b.setAttribute('aria-pressed',!!o[i]);save()});
 $('view').addEventListener('input',e=>{const t=e.target;if(t.type==='range'){const d=st[t.dataset.k];d[t.dataset.d]=+t.value;d['m'+t.dataset.d]=true;if(asked===st.step)tell(missed());$('sample').style.cssText=$('sample').style.cssText.replace(/(font-weight|letter-spacing|word-spacing):[^;]*;?/g,'')+look(d)}else if(t.type==='checkbox'){st.a[t.id]=t.checked;$('out').textContent=report();$('said').textContent=''}else st.a[t.type==='radio'?t.name:t.id]=t.value;save()});
 const ok=d=>d&&d.big&&d.small&&d.big2&&d.small2&&d.hunt&&d.duel&&d.ours&&d.a&&d.step>=0&&d.step<=LAST;
-const start=d=>{let s=ok(d)?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}if(ok(s))st=s;save();show()};
+const start=d=>{let s=ok(d)?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}if(ok(s))st=s;st.run??=Math.random();save();try{if(history.state?.run!==st.run)history.replaceState(mine(0),'');else if(history.state.step!==st.step)history.replaceState(mine(history.state.i),'')}catch{}show()};
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>st);
 if(hot&&hot.ready)hot.ready(start);else start();
