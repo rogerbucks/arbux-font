@@ -1,5 +1,5 @@
 # The preview fonts of the overseas scripts, as downloads on the Releases page (tools/previews.py). Every night: builds the scripts whose drawings
-# changed since the newest set, and publishes a new set if a font came out different. To do it now: Actions, Previews, Run workflow, on main.
+# changed since the newest set, and publishes a new set if a font came out different, then deletes the older sets. To do it now: Actions, Previews, Run workflow, on main.
 # On a pull request that changes these tools it builds a few scripts and publishes nothing.
 name: Previews
 
@@ -107,6 +107,6 @@ jobs:
           path: build/new
       - name: Put the new fonts into the newest set, check every font and pack the zips
         run: python tools/previews.py pack build/new
-      - name: Publish it if a font changed
+      - name: Publish it if a font changed, then delete the older sets
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: python tools/previews.py publish
