@@ -14,7 +14,7 @@ header{padding-block:clamp(36px,9vh,96px) clamp(36px,7vh,72px)}
 h1{font-size:clamp(44px,9vw,92px);line-height:1.04;font-weight:650;margin:0 0 24px;text-wrap:balance}
 h2{font-size:clamp(28px,4.4vw,40px);line-height:1.15;font-weight:650;margin:0 0 14px;text-wrap:balance}
 h3{font-size:22px;line-height:1.25;font-weight:650;margin:0 0 4px}
-p{margin:0 0 18px;max-width:36em}a{color:var(--act);text-underline-offset:4px}
+p{margin:0 0 18px;max-width:36em}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}a{color:var(--act);text-underline-offset:4px}
 section{padding-block:clamp(36px,7vh,68px)}.band{background:var(--band)}
 .acts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:28px}
 .go{display:inline-flex;align-items:center;min-height:52px;background:var(--act);color:var(--bg);font-weight:650;text-decoration:none;padding:10px 24px;border-radius:8px}
@@ -22,6 +22,10 @@ ol{list-style:none;margin:28px 0 0;padding:0}
 li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:10px 48px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
 li p{margin:0}.show{font-size:clamp(44px,7vw,68px);line-height:1.15;white-space:nowrap;overflow:hidden}
 .sizes{display:flex;align-items:baseline;gap:.35em}.sizes span:nth-child(1){font-size:12px}.sizes span:nth-child(2){font-size:20px}.sizes span:nth-child(3){font-size:36px}
+.fonts li{grid-template-columns:minmax(0,1fr);gap:8px;padding:30px 0;content-visibility:auto;contain-intrinsic-size:auto 250px}.fonts p{max-width:42em}.fonts li div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 24px}
+.try{font-size:clamp(30px,5.4vw,54px);line-height:1.3;overflow-wrap:anywhere}.fonts code{font:clamp(17px,2.4vw,24px)/1.5 'Arbux Mono',monospace;white-space:pre-wrap}.fonts math{font-size:clamp(28px,4.4vw,44px)}
+.try[role]{font-size:clamp(38px,5.4vw,54px)}
+#words{display:block;width:100%;max-width:30em;height:52px;margin-top:6px;padding:0 14px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:8px}
 .who{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 32px;margin-top:28px}.who p{margin:0;color:var(--soft)}
 footer{padding-block:28px 48px;color:var(--soft);font-size:16px}:focus-visible{outline:3px solid var(--act);outline-offset:3px}
 @media(max-width:680px){li{grid-template-columns:minmax(0,1fr)}}
@@ -49,13 +53,31 @@ footer{padding-block:28px 48px;color:var(--soft);font-size:16px}:focus-visible{o
 </ol>
 </section>
 <section class="band"><div class="in">
-<h2>Native readers come first</h2>
-<p>Text in any language should read naturally to the people who grew up reading it. Each writing system follows its own customs. They share a look, but where that look makes reading harder, the reader wins.</p>
+<h2>Eight fonts, one family</h2>
+<p>Each has its own job, and they look right together. Type your own words to see them in the fonts for text.</p>
+<label for="words">Your words</label><input id="words" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Reading should be easy">
+<ol class="fonts">
+<li><div><h3>Arbux Sans</h3><a href="review/#capitals//sans-400">See every character<span class="sr"> of Arbux Sans</span></a></div><p>The main font, for almost everything. Seven weights, upright and slanted, and letters that adapt from tiny to large.</p><p class="try" style="font-family:'Arbux Sans';">Reading should be easy</p></li>
+<li><div><h3>Arbux Easy Read</h3><a href="review/#small-letters//easy-400">See every character<span class="sr"> of Arbux Easy Read</span></a></div><p>For dyslexic readers, children and small print. The d has a tail, so it is not a mirrored b, and there is more room between letters and words.</p><p class="try" style="font-family:'Arbux Easy Read';">Reading should be easy</p></li>
+<li><div><h3>Arbux Narrow</h3><a href="review/#capitals//narrow-400">See every character<span class="sr"> of Arbux Narrow</span></a></div><p>For labels, tables and buttons, where room is short. About a fifth narrower than Sans, with the same stroke.</p><p class="try" style="font-family:'Arbux Narrow';">Reading should be easy</p></li>
+<li><div><h3>Arbux Mono</h3><a href="review/#figures//mono-400">See every character<span class="sr"> of Arbux Mono</span></a></div><p>For code and columns of figures. Every character has the same width, and the zero has a slash.</p><code>if total &gt;= 100:
+    print("O0 Il1", total)</code></li>
+<li><div><h3>Arbux Joined</h3><a href="review/#small-letters//joined-400">See every character<span class="sr"> of Arbux Joined</span></a></div><p>Joined-up school handwriting, in Latin letters. Two more natural styles will take its place.</p><p class="try" style="font-family:'Arbux Joined';">Reading should be easy</p></li>
+<li><div><h3>Arbux Math</h3><a href="review/#small-letters//math-400">See every character<span class="sr"> of Arbux Math</span></a></div><p>For equations on web pages. Brackets, roots and sums grow with what they hold.</p><p><math displaystyle="true"><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math></p></li>
+<li><div><h3>Arbux Micro</h3><a href="review/#capitals//micro-400">See every character<span class="sr"> of Arbux Micro</span></a></div><p>For the smallest screens. Every letter is set pixel by pixel, to be crisp at 8 pixels high. Here it is four times as large.</p><p class="try" style="font-family:'Arbux Micro';font-size:32px">Reading should be easy</p></li>
+<li><div><h3>Arbux Colour</h3><a href="review/#smileys-colour">See every character<span class="sr"> of Arbux Colour</span></a></div><p>Every emoji in flat colours with a clear outline, and game tiles and playing cards. The outlines get bolder with the text.</p><p class="try" style="font-family:'Arbux Colour';font-variant-emoji:emoji" role="img" aria-label="Eight emoji in colour">😀 🥳 👋🏽 🐢 🍓 🚲 🎈 🌈</p></li>
+</ol>
+<p>There are also 195 preview fonts for other writing systems, from Arabic and Hindi to Chinese and hieroglyphs. People who read them still have to check them. <a href="https://github.com/rogerbucks/arbux-font/releases?q=previews">Download the previews</a></p>
 </div></section>
 <section class="in">
+<h2>Native readers come first</h2>
+<p>Text in any language should read naturally to the people who grew up reading it. Each writing system follows its own customs. They share a look, but where that look makes reading harder, the reader wins.</p>
+</section>
+<section class="band"><div class="in">
 <h2>Help us find out if it works</h2>
 <p>Computers check every letter, but only people can say whether reading gets easier, and we need more of them. We don't promise that a font cures anything.</p>
 <p><a href="reader-test/settings/">Set the letters your way</a>, find out <a href="reader-test/">which style is easiest</a>, or <a href="review/">look at any character</a> and say what should change. The site keeps nothing about you. If you choose to send feedback, it goes to GitHub, where anyone can read it and see your GitHub name.</p>
-</section>
+</div></section>
 <footer class="in">Version %VERSION%. Original drawings, free under the <a href="OFL.txt">Open Font License</a>. <a href="https://github.com/rogerbucks/arbux-font">The project on GitHub</a>.</footer>
+<script>{const w=document.getElementById('words');w.value='';w.oninput=()=>{for(const p of document.querySelectorAll('.try:not([role])'))p.textContent=w.value.trim()||w.placeholder}}</script>
 </body></html>
