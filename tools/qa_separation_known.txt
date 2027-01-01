@@ -4873,3 +4873,5 @@ uni2ABB MonoItalic 72  # heavier ExtraBold (2026-12-31), issue 311
 uni01BA Mono 72  # heavier ExtraBold (2026-12-31), issue 311
 uni2B35 Mono 36  # heavier ExtraBold (2026-12-31), issue 311
 uni2B3D Mono 36  # heavier ExtraBold (2026-12-31), issue 311
+uni0431 Mono 16  # ExtraBold: the slit between the bar and the oval is a hair long at 16px (2.65 of 2.5). The bar stays as drawn for native readers (issue 368)
+uni0431 MonoItalic 16  # as Mono

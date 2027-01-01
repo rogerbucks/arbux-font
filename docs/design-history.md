@@ -704,6 +704,16 @@ Roger also asked for a review of Cyrillic "rather than reusing the latin design 
 
 💡 Claude chose the wording and the place: above the priorities in section 2 of the design spec, because it holds for all of them. It changes no letter by itself. The work it leads to is in the issues.
 
+## 16. ы, б and the alchemy bowls, 1 January 2027
+
+✅ **Roger** asked: ы needs "a smidge more space", then "make sure there is clear distance". He approved the trial ("Proposed is better"). б should have "a harder top stem for the left join into the main oval", and on the first trial, whose bar was nearly level: "The bar at the top is more nuanced in its slope". Then: "fix those issues please".
+
+💡 Claude's choices:
+
+- **ы:** 45 more room up to Regular in Sans, fading to none in ExtraBold, which Roger found about right. Mono keeps the 45 and gains up to 45 more in bold, because the squeeze into the cell takes room away.
+- **б:** the bar leaves the stem at 3 degrees and ends at 15. In bold the oval is up to 7% lower and the stroke 14% thinner. Roger has not seen this slope confirmed.
+- **Alchemy:** the curves that grow out of bars start and end level (`Level` in `tools/more_ancient.py`). The foot of 🝫 went, as the level bowl makes it.
+
 ## Where the exact numbers live
 
 | Topic | File |

@@ -12,6 +12,7 @@ import math
 import unicodedata
 import accents
 from accents import name_of, _bounds, _shift, _make, ABOVE, BELOW
+from symbols import xform
 from glyphs import G, S, Dot, m, cm, _se, ring, mirror_x, rotate180, cap_bowl, arch, bowl_right, bowl_left, foot_tail, grow
 
 ALIAS = set()
@@ -411,9 +412,19 @@ def Soft(P):
     return [S(0, k["C"]).L(0, k["B"]), _B_low(P, k, ym, w)]
 
 
-def Yeru(P):
-    k = cm(P); w = P.capw * 0.88; x = w + P.capw * 0.18 + grow(P, 1.4)    # heavy: stem stays clear of the bowl
+def Yeru(P, more=0):
+    k = cm(P); w = P.capw * 0.88; up = grow(P, 1) / 76                    # 0 up to Regular, 1 in ExtraBold of Sans
+    if getattr(P, "mono_room", None):                                      # the squeeze into the cell takes room away again
+        air = 45 + 45 * min(1.0, grow(P, 1) / 40)
+    else:
+        air = 45 * (1 - min(1.0, up))                                      # ExtraBold has this air already
+    x = w + P.capw * 0.18 + grow(P, 1.4) + air + more * min(1.0, grow(P, 1) / 40)                            # the stem stays clear of the bowl
     return Soft(P) + [S(x, k["C"]).L(x, k["B"])]
+
+
+def yeru_apart(P):
+    """ы drawn small, above or below another letter: its stroke stays thick for its size, so bold needs more room."""
+    return Yeru(small(P), 100)
 
 
 def E_rev(P):
@@ -449,10 +460,24 @@ for _uv, _ch, _ls, _rs in [(0x43A, "K", "S", "D"), (0x43C, "M", "S", "S"), (0x43
     new(_uv, _ls, _rs)(lambda P, _ch=_ch: G[_ch][1](small(P))[0])
 
 
+# б in ExtraBold: how much lower the oval, how much lighter the top stroke, how much lower the bar, how much higher its end
+BE_ROOM = (0.13, 0.11, 0.11, 9)
+
+
 @new(0x431, "R", "R")
 def _be(P):
-    k = m(P); rx = P.nw * 0.53
-    return latin("o", P) + [S(0, k["cy"]).C(0, P.xh * 1.0, rx * 0.4, k["A"] - P.w, rx * 1.9, k["A"])]
+    """б: an upright stem out of the oval, a round shoulder, and a bar that runs almost level and lifts at its end."""
+    k = m(P); rx = P.nw * 0.53; top = k["A"]; heavy = min(1.0, grow(P, 1) / 76)
+    q = 1 - BE_ROOM[0] * heavy                                                  # bold: a lower oval and a thinner stroke keep the gap open
+    oval = xform(latin("o", P), 1, q, 0, P.w * (1 - q)); cy = P.w + (k["cy"] - P.w) * q
+    end = rx * 1.92; r = rx; dx = -0.14 * heavy * P.w
+    rise = top + BE_ROOM[3] * heavy                                    # the slanted flat end of a thick pen reaches a little less high
+    level, lift = math.tan(math.radians(3)), math.tan(math.radians(15))
+    y = top - (0.045 + BE_ROOM[2] * heavy) * P.xh; turn = y - 0.95 * r; run = end - r
+    s = S(dx, cy).L(dx, turn).C(dx, turn + 0.6 * (y - turn), 0.42 * r, y - 0.58 * r * level, r, y)
+    s.C(r + 0.4 * run, y + 0.4 * run * level, end - 0.36 * run, rise - 0.36 * run * lift, end, rise)
+    s.wf = 1 - BE_ROOM[1] * heavy
+    return oval + [s]
 
 
 @new(0x432, "S", "R")
