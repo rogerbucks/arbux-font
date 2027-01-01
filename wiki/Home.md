@@ -23,4 +23,6 @@
 | Understand the design | [[Design approach]] |
 | Know how it is built, checked and released | [[How we work]] |
 | Use or check another writing system | [[Other writing systems]] |
+| Look at any character up close, and say what should change | [Review the characters](https://arbuxfont.thoughtknot.app/review/) |
+| Try a reading test | [Set the letters your way](https://arbuxfont.thoughtknot.app/reader-test/settings/) or [Which is easiest to read?](https://arbuxfont.thoughtknot.app/reader-test/) |
 | Help by reading or reviewing | [[Reader tests]] |

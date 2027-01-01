@@ -6,6 +6,7 @@
 - [[How we work]]
 - [[Other writing systems]]
 - [[Reader tests]]
+- [Review the characters](https://arbuxfont.thoughtknot.app/review/)
 
 **Links**
 
