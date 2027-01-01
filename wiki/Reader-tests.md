@@ -1,5 +1,17 @@
 **No reader has tested Arbux yet.** Computers have checked it thoroughly, but only people can say whether it is easier to read.
 
+## Try one now
+
+| Page | What you do |
+|---|---|
+| [Set the letters your way](https://arbuxfont.thoughtknot.app/reader-test/settings/) | Move two sliders until reading feels easy, then compare a few letters |
+| [Which is easiest to read?](https://arbuxfont.thoughtknot.app/reader-test/) | Read three tiny stories in three unnamed styles, and pick the easiest |
+| [Review the characters](https://arbuxfont.thoughtknot.app/review/) | Look at any character up close, and say what should change |
+
+These pages collect nothing. To send your answers, press the button at the end: it opens a GitHub form, filled in, and you submit it. **It is public and shows your GitHub name.** For a child, an adult should send it.
+
+## Who is needed
+
 | Who is needed | What they would do | Issue |
 |---|---|---|
 | Dyslexic readers and children | Read three short stories in three unnamed fonts, hunt for letters, and pick the easiest | [149](https://github.com/rogerbucks/arbux-font/issues/149) |
@@ -12,7 +24,7 @@ Each language also has an issue of its own, from Arabic to Yi: [find yours](http
 ## How the reading test works
 
 - The page doesn't name the fonts, and their order is random.
-- There is no clock and no score, and it doesn't ask for a name.
+- There is no clock and no score, and it asks nothing about you.
 - Answers are sent only when the reader copies and shares them.
 
 ## What the answers will decide
