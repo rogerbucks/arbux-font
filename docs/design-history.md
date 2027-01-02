@@ -697,6 +697,29 @@ ExtraBold of Joined had a stroke of 118 and the overseas previews one of 128, be
 - **Chinese** stays at 128. With 148 about half of a sample of 160 characters closed up or had parts run together, simple characters as often as dense ones.
 - The weight axis of each script bends at 700, so that Bold keeps the stroke of 114.
 
+## 15. Native readers come first, 1 January 2027
+
+✅ **Roger:** "Make native language understandability a principle please". It came up with the Cyrillic б, which looked like a 6, and ы, whose two parts nearly touched.
+Roger also asked for a review of Cyrillic "rather than reusing the latin design system. They should be compatible but not hinder native language user's reading."
+
+💡 Claude chose the wording and the place: above the priorities in section 2 of the design spec, because it holds for all of them. It changes no letter by itself. The work it leads to is in the issues.
+
+## 16. ы, б and the alchemy bowls, 1 January 2027
+
+✅ **Roger** asked: ы needs "a smidge more space", then "make sure there is clear distance". He approved the trial ("Proposed is better"). б should have "a harder top stem for the left join into the main oval", and on the first trial, whose bar was nearly level: "The bar at the top is more nuanced in its slope". Then: "fix those issues please".
+
+💡 Claude's choices:
+
+- **ы:** 45 more room up to Regular in Sans, fading to none in ExtraBold, which Roger found about right. Mono keeps the 45 and gains up to 45 more in bold, because the squeeze into the cell takes room away. The tiny ы (raised, lowered, above a letter) gets more room in bold, because its stroke is thick for its size.
+- **б:** the bar leaves the stem at 3 degrees and ends at 15. In bold the oval is up to 4% lower and the stroke 14% thinner. The wedge between bar and oval is a little long in bold and in the tiny forms; it is listed in `tools/qa_separation_known.txt`, because giving it more room by lowering the bar broke the stroke. Roger has not seen this slope confirmed.
+- **Alchemy:** the curves that grow out of bars start and end level (`Level` in `tools/more_ancient.py`). The foot of 🝫 went, as the level bowl makes it.
+
+## 17. The square root on web pages, 2 January 2027
+
+✅ **Roger** saw that the root sign and the bar of an equation did not join, and asked for the gap and the step in height to be fixed.
+
+💡 Claude's choice: the sign in Arbux Math ends at the top of its long stroke, and its width ends there too. A short bar of its own always showed as a step in Chrome, which centres the bar of a root on the top of the sign. Firefox and Safari have not been tried.
+
 ## Where the exact numbers live
 
 | Topic | File |

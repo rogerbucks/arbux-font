@@ -12,11 +12,16 @@ from more_letters import B, rev, turn
 from more_cyrillic import over_letter
 from more_marks import mark, _top
 from more_phonetics import quarter
+from scripts import yeru_apart
 from more_symbols import add
 from symbols import circle, xform
 
 
 # ================================================================ a small notation
+class Level(tuple):
+    """A curve that starts and ends level: a bowl that grows out of bars."""
+
+
 def sign(uv, *parts, ls="O", rs="O", cap=None, w=None):
     """parts: a list of (x, y) is a line with corners, a tuple of points a smooth curve, ("o", x, y, r) a ring,
     (".", x, y) a dot (a fourth number is its largest radius), and ("Δ", x, y, h) that letter at height h, centred on x, y. The grid is one capital high."""
@@ -30,7 +35,7 @@ def sign(uv, *parts, ls="O", rs="O", cap=None, w=None):
                     s.L(X(x), Y(y))
                 out.append(s)
             elif isinstance(q[0], tuple):
-                out.append(flow([(X(x), Y(y)) for x, y in q], 1))
+                out.append(flow([(X(x), Y(y)) for x, y in q], 1, level=isinstance(q, Level)))
             elif q[0] == "o":
                 out.append(circle(X(q[1]), Y(q[2]), q[3] * P.cap / 100))
             elif q[0] == ".":
@@ -168,8 +173,8 @@ for _uv, _t in ((0x1D242, (1,)), (0x1D243, (-1, 1)), (0x1D244, (-1, 0, 1))):
 # ================================================================ Cyrillic Extended-D
 over_letter(0x1E08F, 0x456)
 for _uv, _c in zip(range(0x1E030, 0x1E051), "абвгдежзиклмопрстуфхцчшыэюꚉәіјөүӏ"):
-    ml.raised(_uv, ord(_c))
+    ml.raised(_uv, yeru_apart if _c == "ы" else ord(_c))
 for _uv, _c in zip(range(0x1E051, 0x1E06B), "абвгдежзиклопсуфхцчшъыґіѕџ"):
-    ml.raised(_uv, ord(_c), ml.SUB_Y)
+    ml.raised(_uv, yeru_apart if _c == "ы" else ord(_c), ml.SUB_Y)
 for _uv, _c in zip(range(0x1E06B, 0x1E06E), "ҫꙑұ"):
     ml.raised(_uv, ord(_c))

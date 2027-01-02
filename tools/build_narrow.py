@@ -55,10 +55,11 @@ class _Every:
         return {**{u: n for n, (u, _) in glyphs.G.items() if u is not None}, **{u: n for n, (u, _) in features.SPACES.items()}, 0x20: "space", **features.SHARED}
 
 
-def trim():
-    """Drop the glyphs that Narrow doesn't have, before anything is drawn. Changes the shared glyph list, so only in a process of its own."""
-    G = glyphs.G; codes = webfonts.small(_Every())
-    keep = {n for n, (u, _) in G.items() if u in codes}
+def trim(only=None, codes_too=()):
+    """Drop the glyphs that Narrow doesn't have, before anything is drawn. Changes the shared glyph list, so only in a process of its own.
+    only: keep just these names and what they need, and codes_too: characters without a glyph of their own (tools/quick.py)."""
+    G = glyphs.G; codes = webfonts.small(_Every()) if only is None else {G[n][0] for n in only if n in G and G[n][0] is not None} | set(codes_too)
+    keep = {n for n, (u, _) in G.items() if u in codes} | {n for n in only or () if n in G}
     keep |= {n for n, (u, _) in G.items() if u is None and (n.split(".")[0] in keep or n == features.HIDDEN_MARK)}
     keep |= {*extras.SUP_NAMES, *extras.SUB_NAMES, *extras.DNOM_NAMES, "uni00AD"}
     for n in list(keep):

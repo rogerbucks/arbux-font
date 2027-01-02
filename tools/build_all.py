@@ -7,7 +7,7 @@ the build stops if a glyph not in tools/qa_separation_known.txt loses a gap or c
     python3 tools/build_all.py            # everything
     python3 tools/build_all.py --no-ufo   # skip the UFO export
 """
-import glob, os, shutil, subprocess, sys
+import glob, os, shutil, subprocess, sys, traceback
 sys.path.insert(0, os.path.dirname(__file__))
 from multiprocessing import get_context
 from fontTools.ttLib import TTFont
@@ -27,8 +27,7 @@ def separation():
     r = subprocess.run([sys.executable, f"{ROOT}/tools/qa_separation.py"], capture_output=True, text=True)
     open(f"{ROOT}/build/qa/separation.txt", "w").write(r.stdout + r.stderr)
     print("separation:", (r.stdout.strip().splitlines() or ["?"])[-1])
-    if r.returncode:
-        sys.exit("separation test failed: see build/qa/separation.txt")
+    return r.returncode
 
 
 def copy_woff2():
@@ -48,33 +47,30 @@ if __name__ == "__main__":
         pool.map(variable, [("sans", False), ("sans", True), ("mono", False), ("mono", True), ("narrow", False), ("narrow", True)], chunksize=1)
     build_easy.main()                       # from the finished Sans
     build_joined.main()                     # from the masters of Sans
-    if qa_joined.main():
-        sys.exit("the joins of Arbux Joined failed")
-    if qa_bumps.main([]) or qa_bumps.main(["--large"]):
-        sys.exit("strokes meet with a bump that tools/qa_bumps_known.txt does not list")
+    wrong = []                              # every check runs, and all faults are reported together (issue 380)
+
+    def check(run, why):
+        try:
+            if run():
+                wrong.append(why)
+        except (Exception, SystemExit) as e:
+            traceback.print_exc()
+            wrong.append(f"{why} ({e})")
+
+    check(qa_joined.main, "the joins of Arbux Joined failed")
+    check(lambda: qa_bumps.main([]) + qa_bumps.main(["--large"]), "strokes meet with a bump that tools/qa_bumps_known.txt does not list")
     webfonts.css(f"{ROOT}/web/arbux.css", TTFont(f"{build_var.OUT}/ArbuxSans[opsz,wght].ttf"))
-    separation()
-    import qa_linebox
-    if qa_linebox.main():
-        sys.exit("line box check failed: a character would be cut off")
-    import qa_lines
-    if qa_lines.main():
-        sys.exit("a letter ends off its line: docs/design-spec.md, Where letters end")
-    import qa_rhythm
-    if qa_rhythm.main():
-        sys.exit("uneven gaps, or a slanted letter out of its place: tools/qa_rhythm.py")
-    import qa_touching
-    if qa_touching.main():
-        sys.exit("two characters touch: tools/qa_touching.py")
-    import qa_small
-    if qa_small.main():
-        sys.exit("unclear in small text on a screen: tools/qa_small.py")
-    import qa_language
-    if qa_language.main():
-        sys.exit("a letter breaks a rule of docs/design-language.md, or that page is out of date")
-    import qa_shapes
-    if qa_shapes.main():
-        sys.exit("characters that share a shape differ, or docs/shape-map.md is out of date")
+    check(separation, "separation test failed: see build/qa/separation.txt")
+    import qa_linebox, qa_lines, qa_rhythm, qa_touching, qa_small, qa_language, qa_shapes
+    check(qa_linebox.main, "line box check failed: a character would be cut off")
+    check(qa_lines.main, "a letter ends off its line: docs/design-spec.md, Where letters end")
+    check(qa_rhythm.main, "uneven gaps, or a slanted letter out of its place: tools/qa_rhythm.py")
+    check(qa_touching.main, "two characters touch: tools/qa_touching.py")
+    check(qa_small.main, "unclear in small text on a screen: tools/qa_small.py")
+    check(qa_language.main, "a letter breaks a rule of docs/design-language.md, or that page is out of date")
+    check(qa_shapes.main, "characters that share a shape differ, or docs/shape-map.md is out of date")
+    if wrong:
+        sys.exit(f"{len(wrong)} checks failed:\n  " + "\n  ".join(wrong))
     build_micro.main()
     build_static.main()
     build_math.main()                       # from the finished Sans

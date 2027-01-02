@@ -3,6 +3,7 @@ Original open font family: Arbux Sans, Mono, Easy Read, Narrow, Math, Joined, Mi
 
 ## Where decisions live
 - Design rules in force: `docs/design-spec.md`; why, when and what was tried: `docs/design-history.md`; the rules behind the letters, with pictures: `docs/design-language.md`. Only Roger changes rows marked Roger. Update both in the same pull request as any font change.
+- Native readers come first (`docs/design-spec.md`, section 2): before drawing or changing a letter of any script, check how its own readers write and print it, and whether a country or language has a form of its own.
 - File size and speed: `docs/optimisation-standard.md`
 - Traps, build times and shortcuts: `docs/working-notes.md`. Trial code for unfinished work: `workshop/README.md`
 - Outstanding work: GitHub issues, in the milestones Next version, 1.0 and Later. Open one, with a "Done when" line, for anything found and not fixed. Put `Fixes #<number>` in the pull request that finishes it.
@@ -18,7 +19,8 @@ Keep the issue's card on the project board current. Add a label, and `project-st
 
 ## Commands
 - Install if missing: `uv pip install --system --break-system-packages -r requirements.txt`. skia also needs the system package `libegl1`.
-- Full build: `python3 tools/build_all.py`. It takes about 10 minutes, so run it in the background.
+- Full build: `python3 tools/build_all.py`. It takes about 30 minutes, so run it in the background. It runs every check and lists all faults at the end.
+- After a fix to a few letters, first: `python3 tools/quick.py`, about 6 minutes. It finds which glyphs changed, copies included, builds them into small fonts in `build/quick/` and runs every check on them.
 - Release: `docs/releases.md`. A draft can be made any time; publish it only when Roger asks. Never push a `v*` tag.
 - Look-alike letters: `python3 tools/qa_confusables.py [font file]`, on each font in `build/var/`. The full build doesn't include it, and GitHub blocks on it. Known results: `tools/qa_confusables_known.txt`.
 - Nothing cut off: `python3 tools/qa_linebox.py`. Every letter must stay inside the line box (`LINE_TOP`, `LINE_BOTTOM` in `tools/glyphs.py`). It runs in the full build.

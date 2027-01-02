@@ -4873,3 +4873,14 @@ uni2ABB MonoItalic 72  # heavier ExtraBold (2026-12-31), issue 311
 uni01BA Mono 72  # heavier ExtraBold (2026-12-31), issue 311
 uni2B35 Mono 36  # heavier ExtraBold (2026-12-31), issue 311
 uni2B3D Mono 36  # heavier ExtraBold (2026-12-31), issue 311
+uni0431 Sans 16,24,36,72  # ExtraBold: the wedge between the bar of б and its oval is a little long. It is the drawing itself; more room broke the stroke (issue 368)
+uni0431 SansItalic 11,16,24,36,72  # ExtraBold: the wedge between the bar of б and its oval is a little long. It is the drawing itself; more room broke the stroke (issue 368)
+u1E031 Sans 16,24,36,72  # ExtraBold: the wedge between the bar of б and its oval is a little long. It is the drawing itself; more room broke the stroke (issue 368)
+u1E052 Sans 16,24,36,72  # ExtraBold: the wedge between the bar of б and its oval is a little long. It is the drawing itself; more room broke the stroke (issue 368)
+u1E031 SansItalic 72  # ExtraBold: the wedge between the bar of б and its oval is a little long. It is the drawing itself; more room broke the stroke (issue 368)
+u1E052 SansItalic 72  # ExtraBold: the wedge between the bar of б and its oval is a little long. It is the drawing itself; more room broke the stroke (issue 368)
+u1E031 Mono 16,24,36,72  # ExtraBold: the wedge between the bar of б and its oval is a little long. It is the drawing itself; more room broke the stroke (issue 368)
+u1E052 Mono 16,24,36,72  # ExtraBold: the wedge between the bar of б and its oval is a little long. It is the drawing itself; more room broke the stroke (issue 368)
+u1E031 MonoItalic 16,24,36,72  # ExtraBold: the wedge between the bar of б and its oval is a little long. It is the drawing itself; more room broke the stroke (issue 368)
+u1E052 MonoItalic 16,24,36,72  # ExtraBold: the wedge between the bar of б and its oval is a little long. It is the drawing itself; more room broke the stroke (issue 368)
+uni2DE0 Mono 72  # ExtraBold: the wedge between the bar of б and its oval is a little long. It is the drawing itself; more room broke the stroke (issue 368)

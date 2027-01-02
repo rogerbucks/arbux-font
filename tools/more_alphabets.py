@@ -117,12 +117,17 @@ def mono_letter(base):
 
 
 # ================================================================ script: one flowing line, drawn upright and then slanted
-def flow(pts, k, fine=False):
+def flow(pts, k, fine=False, level=False):
     """A smooth line through the points, like one movement of the pen (a cubic spline: its bend never jumps).
-    fine: in twice as many pieces, for a line that gets a broad pen: its tight turns need more points."""
+    fine: in twice as many pieces, for a line that gets a broad pen: its tight turns need more points.
+    level: it starts and ends level, so that it runs on from a bar or into one without a corner."""
     q = np.array(pts, float) * k
     t = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(q, axis=0).T) ** 0.6)])
-    d = CubicSpline(t, q, bc_type="natural").derivative()(t); s = S(*q[0])
+    d = CubicSpline(t, q, bc_type="natural").derivative()(t)
+    if level:
+        ends = [(1, [math.copysign(math.hypot(*d[i]), d[i][0]), 0.0]) for i in (0, -1)]
+        d = CubicSpline(t, q, bc_type=ends).derivative()(t)
+    s = S(*q[0])
     for a, b, da, db, h in zip(q, q[1:], d, d[1:], np.diff(t)):
         u, v = a + da * h / 3, b - db * h / 3
         if not fine:
