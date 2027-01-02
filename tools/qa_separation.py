@@ -259,7 +259,7 @@ def main():
     sizes = [int(x) for x in a.sizes.split(",")]
     names = set(a.glyphs.split(",")) if a.glyphs else None
     from multiprocessing import Pool
-    todo = set(names or TTFont(a.fonts[0]).getGlyphOrder())
+    todo = set(names or ()) or {n for f in a.fonts for n in TTFont(f).getGlyphOrder()}      # Sans and Narrow have glyphs Mono lacks
     parts = [{n for n in todo if zlib.crc32(n.encode()) % 3 == k} for k in range(3)]           # even shares of the work
     jobs = [(f, group, part) for f in a.fonts for group in by_design(f, sizes) for part in parts]
     with Pool() as pool:
