@@ -4,7 +4,7 @@ Ends and outside corners of Arbux are rounded, so a sharp corner that sticks out
 cross or meet, but there it turns a lot; an inside corner of a few degrees is a stroke that just misses the one it should run into. An
 inside corner beside a rounded outside corner is a shoulder (M, Z: the slanting stroke leaves the rounded corner) and is right.
 
-    python3 tools/qa_bumps.py                     # the finished fonts in build/var/, everyday characters, Greek, Cyrillic and symbols
+    python3 tools/qa_bumps.py                     # the finished fonts in build/var/, every letter, the everyday characters, symbols and alchemy signs
     python3 tools/qa_bumps.py --large             # the same in headline sizes
     python3 tools/qa_bumps.py <font file> --list  # prints lines for tools/qa_bumps_known.txt
 
@@ -21,7 +21,8 @@ from fontTools.ttLib import TTFont
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 KNOWN = f"{HERE}/qa_bumps_known.txt"
-GROUPS = ("", "Greek", "Cyrillic", "Symbols")            # and the everyday characters: what a logo is likely to need (tools/make_letter_picker.py)
+GROUPS = ("", "Greek", "Cyrillic", "Symbols", "Alchemy", "MoreLetters")   # the everyday characters, every letter, and the signs drawn in strokes.
+# Left out: Music, Tiles, Chess, Computers, Counting, FullWidth and MoreSymbols, mostly pictures with corners on purpose (not yet sorted through)
 OUT = 5                                              # degrees: an outside corner sharper than this is a bump
 IN = (8, 25)                                         # an inside corner between these is a stroke that just misses
 BETWEEN = 14                                         # both start here for the weights between the drawn ones, where a turning end leaves a kink of half a unit
